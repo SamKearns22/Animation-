@@ -1,3 +1,6 @@
+Dumbsday: plan chat 1 done (18 Dec): trailer references found, shots proposed, 8 questions sent.
+Waiting: Sam's answers 1-8.
+Next: plan chat 2 (Opus, high): lock shots, beat sheet, likeness photos.
 Vetoed: plan and board done; the aide's tie fixed for width but Sam found the knot, tip and collar not good (note 2).
 Waiting: Sam's Y to the tie and collar fix; his answers to chat 2's board.
 Next: tie and collar fix (Opus, high) from branch claude/admiring-fermi-cv5dgr, then kit tests, then the main line.

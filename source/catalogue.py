@@ -101,11 +101,13 @@ ENTRIES = [
     ('Effects', 'Sparks, smoke', 'prepper_fx.py', ('saved', '35-sparks-smoke.jpg')),
     ('Effects', 'Plasma bolt, blade arc', 'prepper_fx.py', ('saved', '36-plasma-bolt-blade-arc.jpg')),
     ('Effects', 'Flames', 'prepper_fx.py', ('saved', '37-flames.jpg')),
-    ('Props', 'Axe chopping a desk (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '38-axe-chop-on-a-desk.jpg')),
-    ('Effects', 'Kerosene pour, wet patch (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '39-kerosene-pour-and-wet-patch.jpg')),
-    ('Effects', 'Match strike, desk catching fire (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '40-match-strike-and-desk-fire.jpg')),
+    ('Movement', 'Front-on walk towards the lens (Vetoed; APPROVED)', 'moves.py', ('saved', '41-front-walk-towards-the-lens.jpg')),
+    ('Props', 'Axe swing onto a desk (Vetoed; APPROVED: vetoed_axe)', 'notes/learn/vetoed-props/vetoed_axe.py', ('saved', '42-axe-swing-approved-vetoed.jpg')),
+    ('Props', 'Kerosene pour (Vetoed; APPROVED: pourmatch)', 'notes/learn/vetoed-props/pourmatch.py', ('saved', '43-kerosene-pour-approved-vetoed.jpg')),
+    ('Effects', 'Match dropped, desk catching (Vetoed; APPROVED: pourmatch)', 'notes/learn/vetoed-props/pourmatch.py', ('saved', '44-match-and-desk-fire-approved-vetoed.jpg')),
+    ('Effects', 'Fire spreading over the desk and rug (Vetoed)', 'vetoed.py', ('saved', '45-floor-fire-spreading-vetoed.jpg')),
 ]
-SECTIONS = ['Sets', 'People', 'Creatures', 'Props', 'Effects']
+SECTIONS = ['Sets', 'People', 'Creatures', 'Props', 'Effects', 'Movement']
 
 
 def draw_one(k, out):
@@ -185,7 +187,7 @@ def faults(path=None):
     """Each entry's file exists, and every file a catalogue row names (`source/...`, `story/...`, `notes/...`,
     `references/...`) is where it says (a catalogue that points at nothing is worse than none)."""
     out = [f'catalogue: {name}: {f} not found' for _, name, f, _ in ENTRIES
-           if not any(os.path.exists(os.path.join(d, f)) for d in (HERE, STORE))]
+           if not any(os.path.exists(os.path.join(d, f)) for d in (HERE, STORE, os.path.join(HERE, '..')))]
     out += [f'catalogue: {name}: its saved picture {how[1]} not found' for _, name, _, how in ENTRIES
             if how[0] == 'saved' and not os.path.exists(os.path.join(TILES, how[1]))]
     root = os.path.join(HERE, '..')

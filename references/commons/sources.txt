@@ -1,0 +1,25 @@
+House of Commons, Thursday 17 December 2026: Prime Minister's statement "Government 10-year Plan" (Hope for Britain).
+Reference use only (Parliamentary copyright; Parliament TV footage). Gathered 18 Dec 2026.
+
+Hansard (official record), via Parliament's open data service:
+  https://hansard-api.parliament.uk/debates/debate/4C0D357F-BEBA-434B-A49D-0C8BC4AA7E6D.json
+  (web page: https://hansard.parliament.uk/Commons/2026-12-17/debates/4C0D357F-BEBA-434B-A49D-0C8BC4AA7E6D/Government10-YearPlan
+   refuses scripts behind a browser check; the open data address above works)
+  Text: hansard-17dec-statement.txt
+
+Parliament TV, House of Commons, 17 Dec 2026 (event 6b3896a1-a7a5-4957-8b9f-56b83126612a):
+  https://parliamentlive.tv/Event/Index/6b3896a1-a7a5-4957-8b9f-56b83126612a
+  Timed speaker log: https://parliamentlive.tv/Event/Logs/6b3896a1-a7a5-4957-8b9f-56b83126612a -> parliamenttv-17dec-timeline.txt
+  A still at ANY moment (UTC = UK time in December), widths 1280 or 1920:
+  https://exposure.api.redbee.live:443/v1/customer/UKParliament/businessunit/ParliamentLive/content/asset/6b3896a1-a7a5-4957-8b9f-56b83126612a_0D62A9b/thumbnail?w=1280&time=2026-12-17T12:26:30Z
+  stills/HHMMSS.jpg are named by that clock.
+
+Members (identities): https://members-api.parliament.uk/api/Members/467 (Sir Lindsay Hoyle, Speaker),
+  /1427 (Andy Burnham, Makerfield), /4048 (Caroline Nokes, Deputy Speaker).
+
+News, same day:
+  https://www.spectator.com.au/2026/12/watch-badenoch-blasts-burnhams-ten-year-plan/ (Parliament TV still of Badenoch)
+  https://uk.news.yahoo.com/gowth-every-postcode-andy-burnham-132337876.html (plan page: plan-page-gowth.jpg; PA photo: burnham-holding-plan-cover.jpg, not in the chamber)
+  https://ca.news.yahoo.com/andy-burnham-latest-pm-warns-051540194.html (Independent live blog; names John Healey as Chancellor)
+  https://www.express-gazette.com/world/kemi-badenoch-calls-andy-burnham-s-ten-year-plan-a-decade-of-tax-rises-292766
+  https://www.freemalaysiatoday.com/category/world/2026/12/17/pm-burnham-to-unveil-10-year-plan-to-reset-britain (AFP)

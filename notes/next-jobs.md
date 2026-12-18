@@ -1,5 +1,14 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
+## House of Commons set (Sam, 18 Dec: Q2 Y, Q3 Y, Q4 Y; plan chat session_01U3pKR1rafkLyt4q8xV6mey, Opus high)
+Plan: notes/commons/construction-plan.md (read its sections 3, 4, 6, 7, "Sam's answers" and "For Claude" only). References: references/commons/.
+Order: (a) name the front-benchers beside Burnham (besides Healey) and beside Badenoch from named photos of 17 Dec 2026 (Parliament TV stills + captioned news photos; Q2); (b) fix the room's sizes by lining our cameras up with the 12 stills on notes/commons/camera-angles.jpg; build the chamber once in 3D in metres (places kit + solid room + the Prepper house pattern), empty, looked at through all 12 cameras at phone size, new pieces critiqued alone (rule 89); (c) the practice shot: the full room from camera 2 (hundreds seated, stepped rows); (d) long hair, the solid long cut (Q3; costed on its own line: learning, not a film). Q1 needs no answer until a script.
+Chat 2 (18 Dec, session_01U3pKR2kByQZKYbUhVCJgBb): (a) DONE: no news photo names them, so faces matched to
+Parliament's official portraits; sheet notes/commons/front-benchers.jpg sent; sure: Rayner, Mahmood, Burghart;
+likely Powell; unsure: Reeves (red jacket), Whately or Trott (purple dress): asked Sam. (b) BUILT, partly lined up:
+source/commons_set.py; sheet notes/commons/empty-chamber-12-cameras.jpg sent; camera 1 not lined up, camera 9 off, no
+carving yet, no critique yet. (c) and (d) NOT STARTED. Next: the plan file's "Next chat (build chat 3)".
+
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
 Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) done and proven live (9 Dec); 9 known fixes (R9) done; 5 (R15) labelled and test planned, Sam said N to running it (5 Dec); 10-12 closed (R2-R5, R11).
@@ -9,6 +18,19 @@ Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit ch
 For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4 not in films.json; who-uses-this index older than hairsheet/hat_size/huangderful; kittests_late_nov MAP stale.
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
+
+## Rule 100's wider reach (Sam's Y to 1-3, 18 Dec; tool job, process cost; chat session_01U3pKR1GrdZTZn5pqSyVYLH): BUILT
+- Sam's Y: 1 plans mark "NEW prop" / "KNOWN prop", one per row (template says so); 2 the bill is a new prop; 3 build.
+- Built in source/propsheet.py ("props named in the plan"): plan_props reads the plan table; a NEW prop row names its
+  drawing functions ("NEW prop, drawn in MODULE.function, ..."); the sheet cuts the prop from the film's own frames
+  (sampled every 0.5 s; up to 3 per shot drawn at 2x with and without it). send_faults finds films by their plan too.
+  Kittest prop_sheet_plan_reach (red on the old tool: the send step said nothing about Vetoed; green now);
+  prop_sheet_rule still green. override_word was red before this change (rule 93 made sends advise): marked out-of-date.
+- Vetoed: 5 rows marked (Axe, Kerosene bottle, Matchbox, Match, The bill; "Matchbox and match" split); all 5 sheets
+  drawn (notes/props/vetoed/), none has a photo line or a look yet: the Vetoed chat's job (about 0.1% of a week each).
+  The sheets show the matchbox almost wholly hidden in the fist and the match as a red dot, then a thin line.
+- Limit: KNOWN reused props (the pistol, note 10) are outside the rule, as before.
+- Branch not merged, named (start rule): claude/vetoed-lessons-repair-2 (another chat's work, 18 Dec).
 
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
@@ -38,7 +60,7 @@ Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head sha
 - R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG: DONE 17 Dec
 - R6 half-turn heads, analyse kit and recent films, plan only (Opus high): session_01J1JB7YD4AmoiTP3NJaNLWR. DONE 17 Dec: plan in notes/r6-turned-heads.md; Sam Y to all; build chat opened
 - R1 body shapes, visual plan only (Opus high): session_01J1JB7XWKTYM7UkNqmiFtWR: DONE 17 Dec, sheet and plan sent; waiting on Sam's numbered answers (notes/plans/r1-body-shapes.md)
-- R1 reopened (Sam 17 Dec: "Open the body shapes reserve job"), session_01GznaAVCHXB1sacCytrVCiE: sheet redrawn with the R22 arms (notes/proposals/body-shapes/sheet-new-arms/), sent; Sam: Q1 Y (Athletic renamed Jacked), Q3 Y, added Athletic man, Athletic and Jacked women (15 shapes, sent). Waiting on Sam's Y/N to build into the kit (route 1). On Y: step 1 learn (Opus high), heavy man's box shoulders and the muscle swell on the R22 arm included.
+- R1 reopened (Sam 17 Dec: "Open the body shapes reserve job"), session_01GznaAVCHXB1sacCytrVCiE: sheet redrawn with the R22 arms (notes/proposals/body-shapes/sheet-new-arms/), sent; Sam: Q1 Y (Athletic renamed Jacked), Q3 Y, added Athletic man, Athletic and Jacked women (15 shapes, sent). Sam: Y to build into the kit (route 1). Step 1 learn DONE (17 Dec, chat 3): arms round the body in every pose, men's legs, side belly, turned from width and depth, seated by the written table (blind judge T 3, M 1, same 2); sheet notes/proposals/body-shapes/learn/ s1-s5 sent with the step 2 price (about 3.5%). Sam: "Y" (18 Dec). Step 2 DONE (18 Dec, chat 4, session_01GznaAVZxzyzyfEdjSgj7gV): one description per shape in the kit (source/bodyshape.py), new films only (body_r1), finished films pixel-identical; kittest one_body_description; kit sheet notes/proposals/body-shapes/kit/k1-k5 sent with the step 3 price (about 1.5%). Sam: "Y" (18 Dec) to step 3. NEXT: step 3, clothes over the shape (Opus high, fresh chat opened by chat 4). Record: notes/plans/r1-body-shapes.md 'Step 2 build'.
 ## DONE 7 Dec (notes/tool-health-fix.md): mend the eight partly-working helper tools. Coplifting resumes (Sam: "Once the fixes are done, switch back to the film")
 Asked in Coplifting's plan chat (session_01GznaARi3KVNDuGwoUZpPfZ). Coplifting is HELD at the beat sheet until this is done.
 Process work: cost it with `ledger.py appcost tool-health-fix COST --stage process`, never under the film (Sam, 2 Dec).

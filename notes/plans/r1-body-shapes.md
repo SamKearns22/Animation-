@@ -90,3 +90,63 @@ of athletic, heavy, stocky, heavy woman, pear).
 - Q2 answered plainly: the shapes exist only on the practice sheet (the kit patched while it draws); films cannot
   use them yet. Route: my pick 1 (Sam asked me to choose for him). Asked: Y/N go ahead with the build, step by step
   (about 8.5-10% of a week over about four chats; step 1 learn first, about 2.5%).
+- Sam, 17 Dec (after a 5 h gap): "Y" to building the shapes into the kit, step by step (route 1). Step 1 (learn,
+  about 2.5%) opened as a fresh chat, Opus high, from this handover.
+
+## Step 1 learn (17 Dec, session_01GznaAVCHXB1sacCytrVCiE chat 3, Opus high; trial only, source/ untouched)
+Code: notes/proposals/body-shapes/trial/learn.py (patched in while drawing), learn_sheet.py, draw.py (the sheet's
+helpers, split from sheet.py). Sheet: notes/proposals/body-shapes/learn/s1-s5 (all 15: front, turned, side, turned
+away, back, seated), seat-test-1/2 (route test), seat-key.txt. Looked at phone size (s1-s5) and full size (arm/body
+joins: heavy man, stocky man, pear, jacked woman; front, turned, seated).
+- Arms go round the body (any pose): each arm tested along its length against the body's oval at that height (front
+  half width, front depth, back depth from the description; may rest into it 0.55 of its half width, as the house
+  man's does). Hanging: the whole arm swings out from the shoulder until it rests on the body. Placed hand (seated):
+  the elbow swings round the shoulder-hand line; if the belly covers the hand, it slides along the thigh to the knee.
+  The heavy man's stiff box and splay are gone (arms rest on the belly); this replaces the first sheet's fixed splay.
+- Side on: the heavy man's belly now shows ahead of the arm: the man's side template has a round belly (deepest at
+  350, the hem tucked under, 0.9) and the heavy description's belly 1.56 -> 1.8, waist 1.42 -> 1.5 (a look choice: Sam
+  may say less).
+- Turned: each edge from the oval's reach at 45 degrees (width AND depth) over the house body's. Measured: it was
+  already close to the front-width scaling (pear hips 1.48 of the waist turned); the "lost hips" were the arms over
+  them and thin thighs, both fixed above.
+- Men's legs: hip joints and feet move out so the thigh's outer edge sits under the hem as the house man's does (0.81
+  of the hem's half width); thickness from 'legs' (heavy 28 units out, stocky 22, others 0-9).
+- Seated (route 1): T = the solid seated body's legs thickened about their bones by 'legs', hips and seat by the
+  description; M = the 3D body's own weight and muscle numbers. Measured: the 3D weight moves the thighs about 10%
+  from thinnest to heaviest (the shapes need 30-45%). Blind judge (fresh, unlabelled, seat-test pages): T 3 (heavy
+  man, pear, heavy woman), M 1 (jacked man: its muscle number reads), same 2 (slim man, slim woman). Kept: T, with
+  the 3D muscle number tried on the jacked shapes in step 2.
+- Muscle swell on the R22 arm: 0.14 (shapes.MUSCLE_R22) holds on jacked man and woman at full size; step 2 sets the
+  kit's 'arms N muscle' to it for new films.
+- Not fixed, named: seated front, the heavy man's arms still lie over his belly's sides (reads heavy; the jacket shows
+  past them below); seated front, the pear's narrow waist shows the chair back through the gap by the arm (true to
+  life, reads as a dark fleck at full size); a small bump on the far shoulder's top, turned (heavy man, jacked woman:
+  the kit's own, there before this step).
+- Step 2 price: about 3.5% of a week (one description read by the eight hand-set places, the arm and leg tools above
+  moved into the kit behind the new-film switch, old build names mapped, finished films' bookmark kept; the arm tool
+  touches every pose, so a bit over the 3% planned). Step 1 itself: about the 2.5% planned.
+- Sam, 18 Dec: "Y" to step 2. Opened as a fresh chat (Opus high) from this handover.
+
+## Step 2 build (18 Dec, session_01GznaAVZxzyzyfEdjSgj7gV chat 4, Opus high; in the kit, new films only)
+- ONE description per shape: source/bodyshape.py SHAPES (the fifteen, plus the five older builds man, woman, female,
+  straight, stout word for word). Read by: body.FIGS/FIG_HEM/WOMEN_FIGS and seat_hem; views_c's side outline
+  (side_points) and turned outline (old builds: TURNED_* tables now made from the descriptions; new shapes:
+  turned_oval, width and depth); views.WOMAN_LEGS (every description with a woman's legs); standing's arm hang
+  (the description's arm_hang); sitting_b's knees (through WOMAN_LEGS); solid_seat.build and rest (route T:
+  seat_scale/seat_rest; the jacked shapes' own 3D muscle). The old comments by name: notes/archive/body-figs.md.
+- Moved in from learn.py: arms round the body in any pose (clear_arms; a placed hand keeps its place, a hand on the
+  body is the pose's, only a seated hand on the thigh slides to the knee), men's legs out to the hem (legs_out),
+  turned oval, seated table. Run from views_d.person (fit_pose) only for a person with the switch 'body_r1'.
+- Switch: people.NEW_FILM_KEYS + 'body_r1'; BEFORE_BODY_R1 = every film cast before (all 13). 'arms N muscle' on the
+  R22 arm: 0.14 (new films). Body line: `build slim|average|athletic|jacked|stocky|heavy|older` (man),
+  `slim|hourglass|straight|athletic|jacked|pear|full|heavy` (woman); the shape gives shoulders, arms, legs unless
+  the line says them. In a new film 'female' is drawn as the Hourglass and 'straight' as the Straight (bodyshape.MAPPED).
+- Fixed on the way: model_body cached the seated 3D body by build only, so every woman sat on the first one's body
+  (step 1's seated pictures: jagged jacket hems and chair "flaps" by the pear and heavy woman); now keyed by the
+  shape's seat too. Kit sheet: the seated pear and heavy woman read a little slimmer at the hips than step 1's.
+- Proven: pixel lock of 196 drawings of nine finished films (6 views + seated) identical before and after;
+  kittest one_body_description; sheet notes/proposals/body-shapes/kit/k1-k5 (kit_sheet.py, nothing patched),
+  close-1/2 (arm meets body, full size), muscle.jpg (jacked seated: the 3D muscle number barely shows; kept on).
+- Still named, not fixed: heavy man's seated arms over his belly sides; the chair showing by the pear's seated waist;
+  far shoulder bump turned (the kit's own). Crowds and the size check are step 4; clothes over the shape step 3.
+- Sam, 18 Dec: "Y" to step 3. Opened as a fresh chat (Opus high) from this handover.

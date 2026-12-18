@@ -34364,73 +34364,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.63,
+   "cost": 1.38,
    "src": "estimate",
    "sid": "session_01GznaAVCHXB1sacCytrVCiE",
-   "steps": 52,
-   "hist_k": 138,
+   "steps": 62,
+   "hist_k": 154,
    "kinds": {
-    "film-file search": 0.3,
-    "tool search": 19.0,
-    "whole-file .py read": 1.4,
-    "page.py": 0.2,
-    "renders": 2.2,
-    "pictures": 7.4,
-    "git and saving": 0.6,
-    "reading notes": 5.4,
-    "app tools (chats, files sent)": 1.4,
-    "small shell commands (listing, moving, copying)": 1.0,
-    "Claude's words (thinking and writing)": 28.4,
-    "start-up reading": 24.0,
-    "messages and reminders": 8.6
+    "film-file search": 0.2,
+    "tool search": 10.1,
+    "whole-file .py read": 0.6,
+    "page.py": 0.1,
+    "renders": 1.0,
+    "pictures": 3.8,
+    "git and saving": 0.3,
+    "reading notes": 2.5,
+    "app tools (chats, files sent)": 1.5,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 41.8,
+    "Claude's words (thinking and writing)": 17.5,
+    "start-up reading": 14.0,
+    "messages and reminders": 6.3
    },
    "calls": {
     "film-file search": 1,
-    "tool search": 20,
+    "tool search": 23,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
     "renders": 1,
     "pictures": 12,
-    "other": 16
+    "other": 20
    },
    "split": {
-    "usd": 2.3031,
-    "total": 2.3031,
+    "usd": 5.0668,
+    "total": 5.0668,
     "floor_k": 57,
     "blocks": {
-     "start-up floor": 30.2,
-     "new writes": 28.1,
-     "Claude's words": 24.3,
-     "carried history": 17.4
+     "new writes": 61.4,
+     "start-up floor": 15.4,
+     "Claude's words": 12.8,
+     "carried history": 10.4
     },
     "origins": {
-     "Claude's words": 35.7,
-     "start-up floor": 30.2,
-     "result: tool search": 13.8,
-     "messages and reminders": 10.8,
-     "result: pictures": 8.9,
-     "result: other": 0.3,
-     "result: film-file search": 0.2,
-     "result: page.py": 0.1
+     "cache re-write": 46.1,
+     "Claude's words": 19.3,
+     "start-up floor": 15.4,
+     "result: tool search": 7.1,
+     "messages and reminders": 7.0,
+     "result: pictures": 4.5,
+     "result: other": 0.4,
+     "result: film-file search": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 30.2,
-     "commands": 11.0,
-     "thinking": 10.8,
-     "writing notes": 10.1,
-     "looking at pictures": 8.9,
-     "reading notes": 8.3,
-     "the app's notices and reminders": 6.4,
-     "our hooks (start-up, checks after each step)": 4.3,
-     "start-up and handover tools": 3.0,
-     "messages to Sam": 2.1,
-     "writing code": 1.5,
-     "small shell commands (listing, moving, copying)": 1.3,
-     "reading kit code": 1.3,
-     "git and saving": 0.3,
-     "helper and chat prompts": 0.3,
-     "app tools (chats, files sent)": 0.2,
+     "memory lapses (re-paying for the whole chat)": 46.1,
+     "start-up reading (rules, tools, first files)": 15.4,
+     "commands": 5.5,
+     "writing notes": 5.4,
+     "thinking": 5.4,
+     "the app's notices and reminders": 4.6,
+     "looking at pictures": 4.5,
+     "reading notes": 4.1,
+     "our hooks (start-up, checks after each step)": 2.4,
+     "start-up and handover tools": 1.7,
+     "messages to Sam": 1.5,
+     "helper and chat prompts": 0.8,
+     "writing code": 0.7,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading kit code": 0.6,
+     "app tools (chats, files sent)": 0.4,
+     "git and saving": 0.2,
+     "reading guides": 0.1,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -34443,75 +34446,80 @@
      [
       "/tmp/claude-limits/sheet.jpg",
       4.8,
-      0.0591
+      0.0678
      ],
      [
       "notes/plans/r1-body-shapes.md",
       3.4,
-      0.0559
+      0.062
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/full.jpg",
       3.5,
-      0.0391
+      0.0454
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p1-men.jpg",
       1.6,
-      0.0237
+      0.0266
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/ath.jpg",
       1.6,
-      0.0209
+      0.0237
      ],
      [
       "notes/proposals/body-shapes/trial/sheet.py",
       1.2,
-      0.0198
-     ],
-     [
-      "notes/proposals/body-shapes/trial/shapes.py",
-      1.0,
-      0.0155
-     ],
-     [
-      "notes/r22-arms.md",
-      1.0,
-      0.0155
+      0.0221
      ],
      [
       "/tmp/claude-limits/sheet2.jpg",
       1.6,
-      0.0145
+      0.0174
+     ],
+     [
+      "notes/proposals/body-shapes/trial/shapes.py",
+      1.0,
+      0.0173
+     ],
+     [
+      "notes/r22-arms.md",
+      1.0,
+      0.0173
      ],
      [
       "source/limbs.py",
       0.4,
-      0.0051
+      0.0058
      ],
      [
       "source/people.py",
       0.4,
-      0.0051
+      0.0058
+     ],
+     [
+      "guides/film-quality-rules.md",
+      0.4,
+      0.0039
      ],
      [
       "story/proposal-route-page.md",
       0.3,
-      0.0028
+      0.0033
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p3-turned-seated.jpg",
       0.2,
-      0.0023
+      0.0026
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p2-women.jpg",
       0.2,
-      0.0023
+      0.0026
      ]
     ],
-    "base_pct": 23.0
+    "base_pct": 12.5
    },
    "search": {
     "show": 1,
@@ -34522,12 +34530,13 @@
     },
     "other": {
      "other": 8,
-     "shared:handover.py": 2,
+     "shared:handover.py": 4,
      "film notes": 4,
      "shared:people.py": 1,
      "shared:limbs.py": 3,
      "shared:ledger.py": 1,
-     "shared:limits.py": 1
+     "shared:limits.py": 1,
+     "guides": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -34720,6 +34729,1853 @@
       "^men =",
       "",
       123
+     ],
+     [
+      52,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/film-quality-rules.md",
+      "open the next chat\\|next chat yourself\\|handover.py open\\|create_session",
+      "",
+      3206
+     ],
+     [
+      53,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 225,240p guides/film-quality-rules.md",
+      "",
+      1696
+     ],
+     [
+      54,
+      "other",
+      "shared:handover.py",
+      "notes/plans/r1-body-shapes.md notes/proposal-route.md notes/next-jobs.md source/",
+      "python3 - <<'EOF' p='notes/plans/r1-body-shapes.md'; s=open(p).read() s+=\"\"\"- Sa",
+      "",
+      66
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "4e90e40e",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.3,
+   "src": "estimate",
+   "sid": "session_01GznaAVZxzyzyfEdjSgj7gV",
+   "steps": 92,
+   "hist_k": 248,
+   "kinds": {
+    "tool search": 24.5,
+    "whole-file .py read": 0.5,
+    "page.py": 0.3,
+    "renders": 0.1,
+    "pictures": 4.1,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "edit results": 2.6,
+    "reading notes": 0.4,
+    "helper results": 0.2,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 27.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 19.4,
+    "start-up reading": 15.2,
+    "messages and reminders": 4.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 65,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 14,
+    "other": 11
+   },
+   "split": {
+    "usd": 7.9622,
+    "total": 7.9622,
+    "floor_k": 59,
+    "blocks": {
+     "new writes": 42.0,
+     "Claude's words": 20.4,
+     "carried history": 19.5,
+     "start-up floor": 18.1
+    },
+    "origins": {
+     "Claude's words": 32.2,
+     "cache re-write": 23.0,
+     "start-up floor": 18.1,
+     "result: tool search": 12.9,
+     "result: pictures": 6.3,
+     "messages and reminders": 5.5,
+     "result: whole-file .py read": 0.9,
+     "Claude's edits": 0.7,
+     "result: other": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 23.0,
+     "start-up reading (rules, tools, first files)": 18.1,
+     "thinking": 16.7,
+     "writing notes": 6.5,
+     "looking at pictures": 6.3,
+     "reading notes": 6.3,
+     "reading kit code": 5.9,
+     "commands": 3.9,
+     "writing code": 3.6,
+     "our hooks (start-up, checks after each step)": 3.3,
+     "the app's notices and reminders": 2.0,
+     "messages to Sam": 1.4,
+     "start-up and handover tools": 1.4,
+     "helper and chat prompts": 0.8,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "background-job notices": 0.2,
+     "running checks and tools": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/d1.png",
+      6.4,
+      0.0881
+     ],
+     [
+      "source/views_b.py",
+      3.2,
+      0.0662
+     ],
+     [
+      "source/views_d.py",
+      2.9,
+      0.059
+     ],
+     [
+      "notes/plans/r1-body-shapes.md",
+      2.4,
+      0.0556
+     ],
+     [
+      "source/views_c.py",
+      2.3,
+      0.0486
+     ],
+     [
+      "notes/proposals/body-shapes/trial/sheet.py",
+      2.0,
+      0.046
+     ],
+     [
+      "notes/proposals/body-shapes/trial/shapes.py",
+      1.7,
+      0.0398
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/r1a/p3-turned-seated.jpg",
+      1.6,
+      0.0364
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/l0.png",
+      1.6,
+      0.0318
+     ],
+     [
+      "source/body.py",
+      1.8,
+      0.0305
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/d0.png",
+      1.6,
+      0.0292
+     ],
+     [
+      "source/solid_seat.py",
+      1.6,
+      0.0289
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/wt.png",
+      1.6,
+      0.0284
+     ],
+     [
+      "notes/proposals/body-shapes/learn/s1-men-1.jpg",
+      1.6,
+      0.0194
+     ],
+     [
+      "source/limbs.py",
+      1.0,
+      0.019
+     ],
+     [
+      "notes/proposals/body-shapes/learn/s2.jpg",
+      1.6,
+      0.0188
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/full.png",
+      1.8,
+      0.0188
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/all5.jpg",
+      1.6,
+      0.018
+     ],
+     [
+      "/tmp/claude-0/s/162989311394/scratchpad/seat.jpg",
+      1.6,
+      0.0165
+     ],
+     [
+      "source/views.py",
+      0.8,
+      0.0163
+     ],
+     [
+      "source/mhuman.py",
+      0.6,
+      0.0102
+     ],
+     [
+      "source/people.py",
+      0.3,
+      0.0065
+     ],
+     [
+      "notes/proposals/body-shapes/learn/seat-key.txt",
+      0.0,
+      0.0004
+     ]
+    ],
+    "base_pct": 12.3
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 32,
+     "shared:handover.py": 2,
+     "film notes": 5,
+     "shared:views_c.py": 4,
+     "shared:views.py": 2,
+     "shared:people.py": 1,
+     "shared:limbs.py": 3,
+     "shared:body.py": 5,
+     "shared:views_b.py": 2,
+     "shared:views_d.py": 3,
+     "shared:solid_seat.py": 2,
+     "shared:mhuman.py": 2,
+     "shared:limits.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      378
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      11463
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/next-jobs.md notes/proposals/body-shapes/tri",
+      "^#",
+      "",
+      23215
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md",
+      "sed -n 1,94p notes/plans/r1-body-shapes.md",
+      "",
+      9257
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/sheet.py",
+      "sed -n '71,138p' /tmp/claude-limits/print-949-28533.txt && cat notes/proposals/b",
+      "",
+      4850
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/sheet.py",
+      "sed -n '1,70p' notes/proposals/body-shapes/trial/sheet.py",
+      "",
+      3074
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/sheet.py",
+      "mkdir -p /tmp/claude-0/s/162989311394/scratchpad/r1a && time R1_OUT=/tmp/claude-",
+      "",
+      48
+     ],
+     [
+      10,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views.py source/body.py source/people.py source/limbs.p",
+      "def _built_outline\\|TURNED_SIDE\\b\\|def person\\b\\|def _turned\\|WOMAN_LEGS\\|def le",
+      "",
+      1565
+     ],
+     [
+      11,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 636,790p source/views_c.py",
+      "",
+      8013
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "sed -n '71,125p' /tmp/claude-limits/print-1132-6124.txt",
+      "",
+      3350
+     ],
+     [
+      13,
+      "other",
+      "shared:views_c.py",
+      "source/*.py source/views_c.py source/views.py",
+      "leg_k",
+      "",
+      1644
+     ],
+     [
+      14,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_b.py",
+      "sed -n 318,420p source/views.py; sed -n 75,100p source/views_b.py; sed -n 400,42",
+      "",
+      6029
+     ],
+     [
+      15,
+      "other",
+      "shared:people.py",
+      "source/people.py source/views_b.py source/views*.py source/body.py source/limbs.",
+      "def legs\\|def standing_legs\\|def _legs",
+      "",
+      2407
+     ],
+     [
+      16,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py source/body.py",
+      "^def legs\\|^def leg\\b\\|^def _leg",
+      "",
+      1908
+     ],
+     [
+      17,
+      "other",
+      "shared:body.py",
+      "source/body.py source/views*.py source/limbs.py",
+      "def legs\\|def leg(",
+      "",
+      185
+     ],
+     [
+      18,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 420,470p source/views_b.py",
+      "",
+      3831
+     ],
+     [
+      19,
+      "other",
+      "shared:views.py",
+      "source/views*.py source/views.py",
+      "^def person",
+      "",
+      106
+     ],
+     [
+      20,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "lap\\b\\|j.get('lap')\\|torso_outline(\\|_built_outline\\|solid_seat\\|SS\\.\\|def _tors",
+      "",
+      3156
+     ],
+     [
+      21,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 596,705p source/views_d.py",
+      "",
+      8369
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cat > /tmp/claude-0/s/162989311394/scratchpad/probe.py <<'EOF' import sys; sys.p",
+      "",
+      800
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial notes/proposals/body-shapes/trial/sheet.py not",
+      "T=notes/proposals/body-shapes/trial && python3 - <<'EOF' src=open('notes/proposa",
+      "",
+      279
+     ],
+     [
+      25,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/sitting.py source/sitting_b.py",
+      "sp_draw =\\|sp_draw\\[.figure\\|'figure'",
+      "",
+      1395
+     ],
+     [
+      26,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "^def fig_half\\|^def front_outline\\|^def seat_hem\\|^FIGS\\|^FIG_HEM\\|^HEM",
+      "",
+      1893
+     ],
+     [
+      27,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "def torso\\b\\|^def torso",
+      "",
+      115
+     ],
+     [
+      28,
+      "other",
+      "shared:body.py",
+      "source/body.py source/*.py",
+      "outline\\|fig\\|bottom",
+      "",
+      1277
+     ],
+     [
+      29,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/solid_seat.py",
+      "^def draw\\|^def lay_over\\|torso\\|'body'",
+      "",
+      4913
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cat > /tmp/claude-0/s/162989311394/scratchpad/meas.py <<'EOF' import sys sys.pat",
+      "",
+      173
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "sed -i 's/m=(np.abs(im-jc).sum(2)<30)/m=(np.abs(im-jc).sum(2)<45)/; s/int(np.ptp",
+      "",
+      1152
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cat > /tmp/claude-0/s/162989311394/scratchpad/dbg.py <<'EOF' import sys sys.path",
+      "",
+      31
+     ],
+     [
+      34,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "sed -n 86,135p source/solid_seat.py; sed -n 691,730p source/solid_seat.py",
+      "",
+      4964
+     ],
+     [
+      35,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "^def _posed\\|^def posed\\|weight\\b",
+      "",
+      1427
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cat > /tmp/claude-0/s/162989311394/scratchpad/wt.py <<'EOF' import sys sys.path.",
+      "",
+      31
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -5 import sys sys.path.insert(0,'/home",
+      "",
+      271
+     ],
+     [
+      39,
+      "other",
+      "shared:mhuman.py",
+      "source/mhuman.py",
+      "def macro_values\\|def apply_macros\\|weight",
+      "",
+      1139
+     ],
+     [
+      40,
+      "other",
+      "shared:mhuman.py",
+      "source/mhuman.py",
+      "sed -n 107,160p source/mhuman.py",
+      "",
+      2366
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -6 import sys; sys.path.insert(0,'sour",
+      "",
+      381
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -8 import sys; sys.path.insert(0,'sour",
+      "",
+      455
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -12 import sys sys.path.insert(0,'/hom",
+      "",
+      384
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cat > /tmp/claude-0/s/162989311394/scratchpad/span.py <<'EOF' import sys sys.pat",
+      "",
+      1252
+     ],
+     [
+      46,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "arm_w",
+      "",
+      237
+     ],
+     [
+      47,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 300,335p source/limbs.py",
+      "",
+      2226
+     ],
+     [
+      48,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "sed -n 749,800p source/body.py",
+      "",
+      3720
+     ],
+     [
+      49,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views*.py",
+      "^def _side_depths",
+      "",
+      1063
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "python3 - <<'EOF' 2>&1 | tail -5 import sys sys.path.insert(0,'/home/user/Animat",
+      "",
+      701
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial notes/proposals/body-shapes/trial/shapes.py /h",
+      "T=notes/proposals/body-shapes/trial && python3 - <<'EOF' p='notes/proposals/body",
+      "",
+      31
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "python3 - <<'EOF' 2>&1 | tail -12 import sys sys.path.insert(0,'/home/user/Anima",
+      "",
+      349
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn.py",
+      "el",
+      "",
+      31
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys sys.path.insert(0,'/home/user/Animat",
+      "",
+      51
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn.py /home/user/Animation-/notes/proposals",
+      "sed -i 's/ a = sg \\* math.radians(deg) # shoulder/ a = -sg * math.radians(deg) #",
+      "",
+      192
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn.py",
+      "ARMPIT",
+      "",
+      318
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn.py",
+      "python3 - <<'EOF' p='notes/proposals/body-shapes/trial/learn.py' s=open(p).read(",
+      "",
+      31
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/shapes.py",
+      "belly'\\] \\* .9\\|belly=1.8",
+      "",
+      368
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn.py notes/proposals/body-shapes/learn not",
+      "python3 - <<'EOF' p='notes/proposals/body-shapes/trial/learn.py' s=open(p).read(",
+      "",
+      651
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "notes/proposal-route.md notes/archive/",
+      "^## \\|^- \\*\\*",
+      "",
+      7256
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/learn_sheet.py notes/proposals/body-shapes /ho",
+      ", 180, False), (",
+      "",
+      330
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/learn",
+      "sed -i 's/ D.SC = 0.225 / D.SC = 0.28 /' trial/learn_sheet.py && (R1_OUT=/home/u",
+      "",
+      433
+     ],
+     [
+      72,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/notes/proposals/body-shapes/learn /home/user/Animation-/.c",
+      "cd /home/user/Animation-/notes/proposals/body-shapes/learn && python3 /home/user",
+      "",
+      48
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial",
+      "cd /home/user/Animation- && cat > /tmp/claude-0/s/162989311394/scratchpad/full.p",
+      "",
+      12
+     ],
+     [
+      77,
+      "other",
+      "shared:limits.py",
+      "notes/proposals/body-shapes/learn/seat-key.txt .claude/hooks/limits.py notes/pro",
+      "cat notes/proposals/body-shapes/learn/seat-key.txt && python3 .claude/hooks/limi",
+      "",
+      162
+     ],
+     [
+      81,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/proposals/body-shapes/trial/learn.py notes/p",
+      "cat >> notes/plans/r1-body-shapes.md <<'EOF' ## Step 1 learn (17 Dec, session_01",
+      "",
+      354
+     ],
+     [
+      83,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 600 python3 source/handover.py end session_01GznaAVCHXB1sacCytrVCiE --fi",
+      "",
+      59
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A notes/ 2>/dev/null; git diff --cached -",
+      "",
+      1615
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      339
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "notes/proposals/body-shapes",
+      "git status --short | head; git fetch -q origin claude/create-claude-md-oe8z4g &&",
+      "",
+      168
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "notes/proposal-route.md notes/next-jobs.md notes/plans/r1-body-shapes.md",
+      "git merge -q origin/claude/create-claude-md-oe8z4g 2>&1|tail -2; python3 - <<'EO",
+      "",
+      130
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "22709b93",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.16,
+   "src": "estimate",
+   "sid": "session_01GznaAT2vuFqhXusMyRnKJ7",
+   "steps": 125,
+   "hist_k": 256,
+   "kinds": {
+    "tool search": 29.6,
+    "whole-file .py read": 1.6,
+    "page.py": 0.5,
+    "renders": 1.9,
+    "pictures": 2.8,
+    "small shell commands (listing, moving, copying)": 4.2,
+    "edit results": 3.6,
+    "reading notes": 0.3,
+    "reading chat records": 0.1,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 35.2,
+    "start-up reading": 15.0,
+    "messages and reminders": 4.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 89,
+    "whole-file .py read": 2,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 10,
+    "other": 20
+   },
+   "split": {
+    "usd": 7.9089,
+    "total": 7.9089,
+    "floor_k": 59,
+    "blocks": {
+     "carried history": 35.4,
+     "Claude's words": 25.7,
+     "new writes": 19.9,
+     "start-up floor": 19.0
+    },
+    "origins": {
+     "Claude's words": 44.5,
+     "result: tool search": 21.9,
+     "start-up floor": 19.0,
+     "messages and reminders": 6.2,
+     "result: pictures": 3.3,
+     "result: whole-file .py read": 2.1,
+     "Claude's edits": 1.8,
+     "result: page.py": 0.6,
+     "result: other": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.0,
+     "thinking": 18.2,
+     "writing code": 16.4,
+     "reading notes": 10.6,
+     "reading kit code": 9.7,
+     "commands": 6.6,
+     "our hooks (start-up, checks after each step)": 5.5,
+     "looking at pictures": 3.3,
+     "messages to Sam": 2.8,
+     "small shell commands (listing, moving, copying)": 2.4,
+     "writing notes": 2.2,
+     "start-up and handover tools": 2.1,
+     "background-job notices": 0.5,
+     "running checks and tools": 0.2,
+     "reading chat records": 0.2,
+     "the app's notices and reminders": 0.2,
+     "helper and chat prompts": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": 34,
+    "work_pct": 0.61,
+    "reads": [
+     [
+      "source/people.py",
+      4.7,
+      0.1328
+     ],
+     [
+      "notes/proposals/body-shapes/trial/learn.py",
+      3.2,
+      0.0942
+     ],
+     [
+      "notes/plans/r1-body-shapes.md",
+      1.9,
+      0.0551
+     ],
+     [
+      "source/views_c.py",
+      1.9,
+      0.0533
+     ],
+     [
+      "notes/proposals/body-shapes/trial/shapes.py",
+      1.7,
+      0.0487
+     ],
+     [
+      "source/views.py",
+      1.7,
+      0.0464
+     ],
+     [
+      "source/body.py",
+      1.5,
+      0.0417
+     ],
+     [
+      "notes/proposals/body-shapes/trial/draw.py",
+      0.9,
+      0.024
+     ],
+     [
+      "notes/proposals/body-shapes/trial/learn_sheet.py",
+      0.9,
+      0.024
+     ],
+     [
+      "source/kittests_health.py",
+      0.9,
+      0.023
+     ],
+     [
+      "source/kittests.py",
+      0.8,
+      0.0213
+     ],
+     [
+      "source/sitting_b.py",
+      0.7,
+      0.0206
+     ],
+     [
+      "source/solid_seat.py",
+      0.7,
+      0.0206
+     ],
+     [
+      "source/views_d.py",
+      0.8,
+      0.02
+     ],
+     [
+      "source/freeze.py",
+      0.4,
+      0.0117
+     ]
+    ],
+    "base_pct": 16.8
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 28,
+     "shared:handover.py": 2,
+     "film notes": 4,
+     "shared:people.py": 7,
+     "shared:body.py": 1,
+     "shared:sitting_b.py": 2,
+     "shared:views_c.py": 4,
+     "shared:views.py": 4,
+     "shared:kittests.py": 5,
+     "shared:kittests_health.py": 1,
+     "shared:freeze.py": 2,
+     "shared:castsheet.py": 7,
+     "shared:views_b.py": 2,
+     "shared:views_d.py": 1,
+     "shared:solid_seat.py": 7,
+     "shared:bodyshape.py": 2,
+     "shared:model_body.py": 4,
+     "shared:kittests_body.py": 4,
+     "shared:limits.py": 1,
+     "shared:kitmarks.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      259
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      9903
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/next-jobs.md",
+      "^#",
+      "",
+      23418
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md",
+      "sed -n 26,61p notes/plans/r1-body-shapes.md && sed -n 96,128p notes/plans/r1-bod",
+      "",
+      7446
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/ notes/proposals/body-shapes/trial/*.py notes/",
+      "ls -la notes/proposals/body-shapes/trial/ && wc -l notes/proposals/body-shapes/t",
+      "",
+      6621
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "sed -n 71,150p /tmp/claude-limits/print-943-4835.txt",
+      "",
+      3423
+     ],
+     [
+      8,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "NEW_FILM_KEYS\\|BEFORE_\\w* *=",
+      "",
+      6991
+     ],
+     [
+      9,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 255,290p source/people.py && sed -n 1040,1080p source/people.py",
+      "",
+      6185
+     ],
+     [
+      10,
+      "other",
+      "shared:people.py",
+      "notes/people/ source/people.py source/body.py",
+      "def people_file",
+      "",
+      995
+     ],
+     [
+      11,
+      "other",
+      "shared:body.py",
+      "story/*-people.txt source/body.py",
+      "ls story/*-people.txt | sed 's/.*story\\///;s/-people.txt//' | tr '\\n' ' '; echo;",
+      "",
+      5886
+     ],
+     [
+      12,
+      "other",
+      "shared:sitting_b.py",
+      "source/views*.py source/sitting_b.py source/solid_seat.py source/limbs.py source",
+      "TURNED_SIDE\\|TURNED_BUST\\|WOMAN_LEGS\\|WOMAN_LEG\\b\\|seat_hem(\\|'stout'\\|'straight",
+      "",
+      6163
+     ],
+     [
+      13,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 615,800p source/views_c.py",
+      "",
+      7619
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "sed -n 71,156p /tmp/claude-limits/print-1148-19322.txt",
+      "",
+      5546
+     ],
+     [
+      15,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sed -n 214,262p source/views.py; sed -n 316,360p source/views.py; sed -n 390,400",
+      "",
+      6717
+     ],
+     [
+      16,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/solid_seat.py",
+      "sed -n 274,330p source/sitting_b.py; sed -n 80,130p source/solid_seat.py",
+      "",
+      5996
+     ],
+     [
+      17,
+      "other",
+      "shared:people.py",
+      "source/people.py notes/proposals/body-shapes/trial/draw.py notes/proposals/body-",
+      "sed -n 296,318p source/people.py; sed -n 680,740p source/people.py; cat notes/pr",
+      "",
+      10550
+     ],
+     [
+      18,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "def finished_films_keep_their_bookmark",
+      "",
+      336
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests.py",
+      "source/*.py source/kittests.py",
+      "finished_films_keep_their_bookmark",
+      "",
+      3165
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py",
+      "sed -n 1205,1260p source/kittests_health.py",
+      "",
+      3444
+     ],
+     [
+      21,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/freeze.py",
+      "timeout 600 python3 source/kittests.py finished_films_keep_their_bookmark 2>&1 |",
+      "",
+      1318
+     ],
+     [
+      22,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "def count\\b\\|def _kit_loads\\|kit_files_loading",
+      "",
+      155
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import freeze as F r=F.sta",
+      "",
+      109
+     ],
+     [
+      24,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 425,460p source/freeze.py",
+      "",
+      1788
+     ],
+     [
+      25,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "def _setup",
+      "",
+      1186
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/990375902303/scratchpad && cat > /tmp/claude-0/s/990375",
+      "",
+      1132
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "story/patriots5-people.txt story/brexit-is-done-people.txt story/vetoed-people.t",
+      "figure\\|build",
+      "",
+      782
+     ],
+     [
+      29,
+      "other",
+      "shared:views_c.py",
+      "story/*-people.txt source/*.py source/views_c.py source/body.py source/views.py ",
+      "build stout\\|build man\\|build woman\\|build female",
+      "",
+      2793
+     ],
+     [
+      30,
+      "other",
+      "shared:views.py",
+      "story/coplifting-people.txt story/dwpd-people.txt story/huangderful-people.txt s",
+      "build [a-z]*",
+      "",
+      327
+     ],
+     [
+      31,
+      "other",
+      "shared:views_b.py",
+      "source/views*.py source/views_b.py",
+      "def person(",
+      "",
+      103
+     ],
+     [
+      32,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 280,330p source/views_d.py",
+      "",
+      3233
+     ],
+     [
+      33,
+      "other",
+      "shared:people.py",
+      "source/people.py source/solid_seat.py source/sitting*.py source/views*.py",
+      "BODY_KEYS\\|_sexed(",
+      "",
+      946
+     ],
+     [
+      34,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 878,900p source/people.py; sed -n 948,962p source/people.py",
+      "",
+      2292
+     ],
+     [
+      37,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py notes/archive/body-figs.md",
+      "):\"\"\",\"\"\"    if BS.SHAPES[fig].get(",
+      "",
+      371
+     ],
+     [
+      38,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "import",
+      "",
+      90
+     ],
+     [
+      39,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "views_c\\|^import\\|^from",
+      "",
+      769
+     ],
+     [
+      40,
+      "other",
+      "shared:views.py",
+      "source/views.py notes/learn/womans-build source/views_d.py source/views_c.py sou",
+      "def standing",
+      "",
+      37
+     ],
+     [
+      41,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "_REST\\[key\\] = \\|return _REST\\[key\\]\\|^def _cloth",
+      "",
+      303
+     ],
+     [
+      42,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "sed -n 130,140p source/solid_seat.py",
+      "",
+      400
+     ],
+     [
+      43,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/people.py notes/plans/r1-body-shapes.md",
+      "python3 - <<'EOF' p='source/solid_seat.py'; s=open(p).read() old=''' return dict",
+      "",
+      596
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "L=\"vetoed coplifting brexit-is-done huang dwpd patriots5 disgraced huangderful b",
+      "",
+      193
+     ],
+     [
+      45,
+      "other",
+      "shared:bodyshape.py",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      ", 180, False), (",
+      "",
+      364
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial /home/user/Animation-/no",
+      ", 180, False), (",
+      "",
+      651
+     ],
+     [
+      49,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests_body.py",
+      "^def ",
+      "",
+      1798
+     ],
+     [
+      50,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "sed -n 450,496p source/castsheet.py; sed -n 784,803p source/castsheet.py; sed -n",
+      "",
+      5737
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/990375902303/scratchpad && python3 -c \" import pickle, numpy ",
+      "",
+      2566
+     ],
+     [
+      56,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/*.py",
+      "rest(\\|build(",
+      "",
+      704
+     ],
+     [
+      57,
+      "other",
+      "shared:model_body.py",
+      "source/model_body.py source/solid_seat.py",
+      "def pose",
+      "",
+      2665
+     ],
+     [
+      58,
+      "other",
+      "shared:model_body.py",
+      "source/model_body.py source/bodyshape.py source/*.py",
+      "_R\\[key\\]\\|_R = ",
+      "",
+      56
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/990375902303/scratchpad; N=m_slim,m_average,m_athletic,m_jacke",
+      "",
+      651
+     ],
+     [
+      61,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "^def test\\|^def _test\\|test =",
+      "",
+      2277
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py notes/plans/r1-body-shapes.md source/bodyshape.py source",
+      "^MAP\\|^  one_body\\|readable_check_not_applicable()",
+      "",
+      291
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      "cat > /tmp/claude-0/s/990375902303/scratchpad/trace.py <<'EOF' import sys, os sy",
+      "",
+      242
+     ],
+     [
+      65,
+      "other",
+      "shared:model_body.py",
+      "source/model_body.py source/solid_seat.py source/views_b.py source/body_pose.py",
+      "\\['build'\\]\\|build(sp)\\|_CACHE\\|lru_cache\\|cache\\[",
+      "",
+      463
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      "cat > /tmp/claude-0/s/990375902303/scratchpad/trace2.py <<'EOF' import sys, os s",
+      "",
+      44
+     ],
+     [
+      69,
+      "other",
+      "shared:model_body.py",
+      "source/model_body.py source/views_b.py",
+      "^import\\|^from\\|SSE =\\|as SSE",
+      "",
+      668
+     ],
+     [
+      70,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 325,350p source/views_b.py",
+      "",
+      1824
+     ],
+     [
+      71,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "^def draw",
+      "",
+      175
+     ],
+     [
+      72,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "sed -n 228,260p source/solid_seat.py",
+      "",
+      2118
+     ],
+     [
+      73,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "sed -n 700,730p source/solid_seat.py",
+      "",
+      2652
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      "cat > /tmp/claude-0/s/990375902303/scratchpad/trace3.py <<'EOF' import sys, os, ",
+      "",
+      82
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^print(a.shape, b.shape, c.shape)/print((np.abs(a.astype(int)-b).sum(2",
+      "",
+      40
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/kit/kit_sheet.py notes/proposals/body-shapes/learn/s",
+      "timeout 900 python3 notes/proposals/body-shapes/kit/kit_sheet.py 2>&1 | tail -1 ",
+      "",
+      320
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      "cat > /tmp/claude-0/s/990375902303/scratchpad/side.py <<'EOF' import sys sys.pat",
+      "",
+      104
+     ],
+     [
+      88,
+      "other",
+      "shared:limits.py",
+      "notes/proposals/body-shapes/kit/kit_close.py .claude/hooks/limits.py notes/propo",
+      "cat > notes/proposals/body-shapes/kit/kit_close.py <<'EOF' \"\"\"R1 step 2: full-si",
+      "",
+      52
+     ],
+     [
+      90,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(L=\"vetoed coplifting brexit-is-done huang dwpd patriots5 disgraced huangderful ",
+      "",
+      651
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "notes/proposal-route.md notes/archive/",
+      "^## Where things stand",
+      "",
+      1801
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import touch idx=touch.loa",
+      "",
+      5259
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "kittests.py one_body",
+      "",
+      981
+     ],
+     [
+      100,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "WOMAN_HIP_WAIST =\\|SHAPE_VIEWS =",
+      "",
+      1249
+     ],
+     [
+      101,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "^BANDS\\|^WOMAN_HIP_WAIST",
+      "",
+      907
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/kit /home/user/Animation-/note",
+      "cat > /tmp/claude-0/s/990375902303/scratchpad/reads.py <<'EOF' import sys sys.pa",
+      "",
+      791
+     ],
+     [
+      103,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "s\n\n\ndef shape_faults(w, sp, desc):\n    \\\"\\\"\\\"R1 step 2: a person on a described ",
+      "",
+      70
+     ],
+     [
+      104,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/maps.py",
+      "python3 - <<'EOF' p='source/castsheet.py'; s=open(p).read() old=\"\"\" desc = _BS()",
+      "",
+      1753
+     ],
+     [
+      105,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/castsheet.py",
+      "build_faults\\|reads_as",
+      "",
+      382
+     ],
+     [
+      107,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "appcost",
+      "",
+      2177
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -5 /tmp/claude-0/s/990375902303/scratchpad/kt.log",
+      "",
+      49
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -5 /tmp/claude-0/s/990375902303/scratchpad/kt.log",
+      "",
+      49
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -5 /tmp/claude-0/s/990375902303/scratchpad/kt.log",
+      "",
+      49
+     ],
+     [
+      112,
+      "other",
+      "shared:bodyshape.py",
+      "source/bodyshape.py source/body.py source/views.py source/views_c.py source/view",
+      "git add -A source/bodyshape.py source/body.py source/views.py source/views_c.py ",
+      "",
+      744
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -8 /tmp/claude-0/s/990375902303/scratchpad/kt.log",
+      "",
+      49
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -8 /tmp/claude-0/s/990375902303/scratchpad/kt.log; ps aux | grep",
+      "",
+      51
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "kittests",
+      "",
+      2684
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "^PASS\\|^ok\\|^  ok",
+      "",
+      898
+     ],
+     [
+      117,
+      "other",
+      "shared:people.py",
+      "source/people.py notes/kittest-marks* source/data/*marks*",
+      "^BEFORE_BODY = ",
+      "",
+      37
+     ],
+     [
+      118,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL\\|failed\\|passed",
+      "",
+      355
+     ],
+     [
+      119,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py notes/kittest-marks.tsv",
+      "git worktree remove --force /tmp/claude-0/s/990375902303/scratchpad/wt; python3 ",
+      "",
+      395
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "one_body_description",
+      "",
+      80
+     ],
+     [
+      121,
+      "other",
+      "shared:kittests_body.py",
+      "notes/kittest-marks.tsv notes/kittest-stamps.tsv source/kittests_body.py source/",
+      "git add -A notes/kittest-marks.tsv notes/kittest-stamps.tsv source/kittests_body",
+      "",
+      385
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; for i in 1 2 3; do git push -q origin claude/r1-st",
+      "",
+      37
      ]
     ]
    },

@@ -18,6 +18,11 @@ Only items whose file exists in the project are listed.
 5. **Photos of a real person must be of that person.** Every photo needs a caption line naming them in the folder's
    `who.txt`, or the face tool refuses. Where: `source/whophotos.py`; `references/faces/NAME/who.txt`.
 
+5b. **Parliament: Hansard's web pages refuse scripts (a browser check), and there are no chamber photos in the news.**
+   Fix: the official record comes whole from Parliament's open data service (hansard-api.parliament.uk/debates/debate/ID.json),
+   and Parliament TV gives a still of the chamber at any second of a sitting (its thumbnail service, time=...).
+   Where: `references/commons/sources.txt` (House of Commons set, 18 Dec).
+
 ## Sound and speech
 6. **Word times for a spoken line: never guess.** Hear Sam's take once and save each word's start and end. The speech
    model is kept in the project (no downloading); the sound is decoded with the project's ffmpeg, as the other reader

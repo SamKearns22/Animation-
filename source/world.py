@@ -249,6 +249,21 @@ def _tap_world(r, stage, img, kw):
         r.person = dict(who=who)
         j = kw.get('j')
         c = r.cam
+        staged3 = None
+        import placed
+        if j is not None and (not c or c.get('sets_cam')) and placed.new_film(getattr(rc, 'film', None)):
+            #                                                  a 3D set's tool (sets.Cam) put them on a floor point:
+            #                                                  that camera, levelled, and their true place in it
+            m = placed.match(*placed.soles(kw))              # (placed.py; Sam, 17 Dec: no film list needed)
+            if m is not None:
+                lc, why = placed.level(m[0])
+                if lc is None:
+                    r.blind.append((who, why))
+                    r.person = None
+                    return
+                r.cam = c = lc
+                X3, _, Z3 = placed.to_level(m[0], m[1])
+                staged3 = (X3, Z3)
         if j is None or not c:
             r.blind.append((who, 'no pose or no places camera'))
             r.person = None
@@ -264,7 +279,7 @@ def _tap_world(r, stage, img, kw):
         by_feet = up * lens / (sole - hz) if sole - hz > 4.0 and not j.get('seated') else None
         cd = by_feet if by_feet is not None else by_size  # the soles on the floor: depth from where they meet it
         cx = (sx - cen) * cd / lens
-        staged = sp.get('_plan_at')                       # R19 (Sam's Y, 9 Dec: one set of numbers): a film that hands
+        staged = sp.get('_plan_at') or staged3                       # R19 (Sam's Y, 9 Dec: one set of numbers): a film that hands
         if staged is not None:                            # over its staging (camera metres across, away) is read as is
             by_feet = cd if by_feet is not None else None
             cx, cd = float(staged[0]), float(staged[1])
@@ -303,14 +318,57 @@ def recording():
     S._tint, S._product, S._card = _tint(S._tint), _product(S._product), _card(S._card)
     cover.view, cover._tap = _view(cover.view), _tap(cover._tap)
     _patch_view_users(cover.view)
+    import sets as _sets, placed
+    _dp0 = _sets.draw_parts
+    _dp1 = _draw_parts(_dp0)
+    for m in list(sys.modules.values()):            # the modules that took `from sets import draw_parts` too
+        if m is not None and getattr(m, 'draw_parts', None) is _dp0:
+            saved.append((m, 'draw_parts', _dp0))
+            m.draw_parts = _dp1
+    placed.start()
     REC[0] = _World()
     try:
         yield REC[0]
     finally:
         REC[0] = None
+        placed.stop()
         for obj, name, fn in saved:
             setattr(obj, name, fn)
         _patch_view_users(cover.view)
+
+
+_PARTS_DEPTH = [0]
+
+
+def _draw_parts(orig):
+    """A 3D set's pieces (sets.draw_parts: midterminal_set's desk, chairs, credenza ...) as plates in the camera's
+    level metres, named as the clipping check names them (placed.py: no film list needed)."""
+    def draw_parts(img, cam, parts, p=None, cover_name=None, cover_flat=False, per_pixel=False):
+        r = REC[0]
+        import cover as _cv
+        rc = _cv.REC[0]
+        if r is not None and _PARTS_DEPTH[0] == 0:
+            try:
+                import placed
+                if not placed.new_film(getattr(rc, 'film', None)):
+                    raise StopIteration           # a finished film keeps its old reading
+                lc, why = placed.level(cam)
+                if lc is not None and (not r.cam or r.cam.get('sets_cam')):
+                    r.cam = lc
+                    owner = cover_name or 'unnamed piece'
+                    for part in parts:
+                        for f in part:
+                            if len(f.pts) >= 3:
+                                r.plates.append(dict(owner=owner, kind=owner, glass=False, drawn=True, opaque=True,
+                                                     pts=np.array([placed.to_level(cam, q) for q in f.pts], float)))
+            except Exception:
+                pass
+        _PARTS_DEPTH[0] += 1
+        try:
+            return orig(img, cam, parts, p, cover_name, cover_flat, per_pixel)
+        finally:
+            _PARTS_DEPTH[0] -= 1
+    return draw_parts
 
 
 def _patch_view_users(fn):

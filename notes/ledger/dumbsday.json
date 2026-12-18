@@ -1,0 +1,515 @@
+{
+ "film": "dumbsday",
+ "estimate": 33.5,
+ "chats": [
+  {
+   "date": "2026-12-18",
+   "chat": "cc8e83d7",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.8,
+   "src": "estimate",
+   "sid": "session_01GznaASVG9EBLGmbcnRJaKY",
+   "steps": 52,
+   "hist_k": 159,
+   "kinds": {
+    "tool search": 26.2,
+    "renders": 1.7,
+    "pictures": 3.3,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 5.4,
+    "small shell commands (listing, moving, copying)": 3.6,
+    "reading chat records": 0.2,
+    "start-up reading": 29.2,
+    "Claude's words (thinking and writing)": 25.3,
+    "messages and reminders": 5.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 30,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 7,
+    "other": 18
+   },
+   "split": {
+    "usd": 2.9376,
+    "total": 2.9376,
+    "floor_k": 60,
+    "blocks": {
+     "start-up floor": 35.1,
+     "new writes": 27.0,
+     "Claude's words": 21.3,
+     "carried history": 16.6
+    },
+    "origins": {
+     "start-up floor": 35.1,
+     "Claude's words": 30.4,
+     "result: tool search": 19.2,
+     "messages and reminders": 6.1,
+     "result: other": 5.6,
+     "result: pictures": 3.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 35.1,
+     "thinking": 11.5,
+     "writing code": 8.8,
+     "commands": 8.7,
+     "reading guides": 7.2,
+     "reading notes": 6.0,
+     "our hooks (start-up, checks after each step)": 5.7,
+     "app tools (chats, files sent)": 4.4,
+     "looking at pictures": 3.5,
+     "reading chat records": 2.7,
+     "small shell commands (listing, moving, copying)": 1.9,
+     "start-up and handover tools": 1.5,
+     "messages to Sam": 1.4,
+     "running checks and tools": 0.4,
+     "the app's notices and reminders": 0.3,
+     "reading kit code": 0.2,
+     "tool lookups": 0.2,
+     "git and saving": 0.2,
+     "renders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "guides/film-quality-rules.md",
+      6.3,
+      0.1034
+     ],
+     [
+      "notes/vetoed.md",
+      3.0,
+      0.0427
+     ],
+     [
+      "guides/job-packs.md",
+      2.4,
+      0.0392
+     ],
+     [
+      "notes/_template.md",
+      1.6,
+      0.0236
+     ],
+     [
+      "/home/user/Animation-/references/dumbsday/nerds-image-18.png",
+      1.6,
+      0.0209
+     ],
+     [
+      "/tmp/cbm.jpg",
+      1.6,
+      0.0197
+     ],
+     [
+      "/tmp/k4sheet0.jpg",
+      1.6,
+      0.0177
+     ],
+     [
+      "/tmp/k4sheet1.jpg",
+      1.6,
+      0.0177
+     ],
+     [
+      "/tmp/k4sheet2.jpg",
+      1.6,
+      0.0177
+     ],
+     [
+      "guides/satire.md",
+      1.2,
+      0.0176
+     ],
+     [
+      "guides/preflight.md",
+      1.2,
+      0.0176
+     ],
+     [
+      "/home/user/Animation-/animations/dumbsday-references.jpg",
+      1.6,
+      0.0151
+     ],
+     [
+      "source/handover.py",
+      0.7,
+      0.0118
+     ],
+     [
+      "notes/dumbsday.md",
+      1.0,
+      0.0105
+     ],
+     [
+      "story/status.md",
+      0.7,
+      0.0094
+     ],
+     [
+      "notes/ledger/vetoed.md",
+      0.3,
+      0.0035
+     ],
+     [
+      "/home/user/Animation-/references/dumbsday/03-doom-sentinels-hd.jpg",
+      0.1,
+      0.0015
+     ]
+    ],
+    "base_pct": 18.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "guides": 6,
+     "film notes": 9,
+     "other": 6,
+     "shared:handover.py": 4,
+     "shared:kitfilm.py": 2,
+     "shared:catalogue.py": 1,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git log --oneline | head -5 && ls && python3 source/bran",
+      "",
+      673
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      1743
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/ledger/sam/bcnrjaky.md notes/ledger/sam guides/job-packs.md",
+      "git show HEAD:notes/ledger/sam/bcnrjaky.md | head -50; ls notes/ledger/sam | tai",
+      "",
+      9430
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^#",
+      "",
+      732
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 1,70p guides/film-quality-rules.md",
+      "",
+      14863
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 70,251p guides/film-quality-rules.md",
+      "",
+      10532
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sed -n '71,123p' /tmp/claude-limits/print-960-7246.txt",
+      "",
+      4987
+     ],
+     [
+      7,
+      "other",
+      "shared:handover.py",
+      "source/handover.py story/status.md",
+      "python3 source/handover.py start --help 2>&1 | head -30; cat story/status.md | h",
+      "",
+      1897
+     ],
+     [
+      8,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 1130,1170p source/handover.py",
+      "",
+      2989
+     ],
+     [
+      9,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_none --film dumbsday 2>&1 | tail -30",
+      "",
+      3044
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git log --onelin",
+      "",
+      1033
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/ledger/sam/bcnrjaky.md",
+      "git restore --staged notes/ledger/sam/bcnrjaky.md && git restore notes/ledger/sa",
+      "",
+      161
+     ],
+     [
+      12,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "timeout 300 python3 source/kitfilm.py begin dumbsday 2>&1 | tail -40",
+      "",
+      1750
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/_template.md",
+      "cat notes/_template.md | head -120; wc -l notes/_template.md",
+      "",
+      6367
+     ],
+     [
+      14,
+      "other",
+      "guides",
+      "guides/satire.md guides/preflight.md",
+      "^#",
+      "",
+      947
+     ],
+     [
+      15,
+      "other",
+      "guides",
+      "guides/satire.md guides/preflight.md",
+      "sed -n 1,82p guides/satire.md; sed -n 1,40p guides/preflight.md",
+      "",
+      9707
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/*.md notes/vetoed.md notes/commons.md",
+      "ls -t notes/*.md | head -8; wc -w notes/vetoed.md notes/commons.md 2>/dev/null; ",
+      "",
+      11942
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "cat notes/dumbsday.md | head -40; ls references/faces | head -80 | tr '\\n' ' '",
+      "",
+      834
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/cc8e83d7-ff9b-505a-93be-a739dd568c6",
+      "cd /root/.claude/projects/-home-user-Animation-/cc8e83d7-ff9b-505a-93be-a739dd56",
+      "",
+      7823
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/cc8e83d7-ff9b-505a-93be-a739dd568c6",
+      "cd /root/.claude/projects/-home-user-Animation-/cc8e83d7-ff9b-505a-93be-a739dd56",
+      "",
+      3714
+     ],
+     [
+      42,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "cd /home/user/Animation- && for q in \"giant robot\" \"cape flowing\" \"shield held o",
+      "",
+      3527
+     ],
+     [
+      43,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger source/ledger.py",
+      "ls notes/ledger | head; python3 source/ledger.py 2>&1 | head -20",
+      "",
+      424
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "notes/ledger/vetoed.md notes/ledger/",
+      "total\\|whole film",
+      "",
+      1360
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "notes/ledger notes/ledger/",
+      "commons|huang|disgrac|copl|dwp",
+      "",
+      1047
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "notes/ledger/sam/bcnrjaky.md",
+      ":",
+      "",
+      3
+     ],
+     [
+      50,
+      "other",
+      "shared:kitfilm.py",
+      "notes/dumbsday.md source/kitfilm.py",
+      "sed -i 's/^6\\. Coaster: .*/6. Coaster: front of the train coming at us, Doom and",
+      "",
+      3321
+     ],
+     [
+      52,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py end --film dumbsday 2>&1 | tail -25",
+      "",
+      53
+     ],
+     [
+      53,
+      "other",
+      "film notes",
+      "story/status.md notes/dumbsday.md notes/ledger",
+      "printf 'Dumbsday: plan chat 1 done (18 Dec): trailer references found, shots pro",
+      "",
+      859
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "notes/kittest-films.tsv notes/logs story/status.md",
+      "git add -A notes/kittest-films.tsv notes/logs story/status.md && git commit -q -",
+      "",
+      445
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "git stash -q && git fetch -q origin claude/create-claude-md-oe8z4g && git merge ",
+      "",
+      186
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {},
+ "stages": [
+  {
+   "name": "plan",
+   "pct": 2.0,
+   "done": {
+    "date": "2026-12-18",
+    "spent": 0,
+    "steps": 50
+   }
+  },
+  {
+   "name": "cast",
+   "pct": 10.5,
+   "done": null
+  },
+  {
+   "name": "sets",
+   "pct": 4.0,
+   "done": null
+  },
+  {
+   "name": "board",
+   "pct": 1.5,
+   "done": null
+  },
+  {
+   "name": "moves",
+   "pct": 5.5,
+   "done": null
+  },
+  {
+   "name": "animatic1",
+   "pct": 2.5,
+   "done": null
+  },
+  {
+   "name": "round",
+   "pct": 6.0,
+   "done": null
+  },
+  {
+   "name": "final",
+   "pct": 1.5,
+   "done": null
+  }
+ ]
+}

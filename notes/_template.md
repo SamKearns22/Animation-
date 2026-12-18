@@ -18,6 +18,8 @@ break; eyelines and holds per shot; every sound effect (what, when, needed by); 
 
 Every person, set, prop, pose and move in the brief gets a row: KNOWN (its kit-catalogue line, pose-gallery row or
 "Passed the critique" row: almost free) or NEW (priced; drawn alone and critiqued before the cast sheet, rule 89).
+A prop's cell starts "NEW prop" or "KNOWN prop", one prop per row (Sam's Y, 18 Dec); once built, a NEW prop's cell
+names every function that draws it: "NEW prop, drawn in MODULE.function, ..." (rule 100: its sheet beside a photo).
 
 First line: how much of the total is unmeasured. Each cost is the nearest measured past cost in `notes/ledger/`
 (name the film and row), or 'unmeasured'; no padding, no multipliers. Each row names its stage (cast, sets, board, moves,
@@ -55,6 +57,9 @@ rule 14)
 
 ## Notes
 Send all notes in ONE message, each with the shot and the time, e.g. "shot 2, 10.3 s, left: the man never looks at the zombie".
+Every chat on this film (side chats too: practice, final, a garment) writes each of Sam's notes as a ROW here, with
+"should have caught" and "given before" (new kind / seen before / choice) filled; `handover.py end` stops until it has
+(Vetoed lessons fix 4, Sam's Y 18 Dec).
 
 Kind first (Sam, 3 Dec): every note is an ARTISTIC CHOICE (taste and direction: Sam's instructions change, or he
 only knew what he wanted once he saw it) or a MISTAKE (what was described did not come out right: drawing, body,

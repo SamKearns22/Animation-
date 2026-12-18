@@ -1,0 +1,6 @@
+1 m_slim: A=M B=T
+2 m_heavy: A=T B=M
+3 m_athletic: A=M B=T
+4 w_slim: A=T B=M
+5 w_pear: A=T B=M
+6 w_heavy: A=T B=M

@@ -13389,68 +13389,84 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.14,
+   "cost": 1.07,
    "src": "estimate",
    "sid": "session_01GznaARdyjm6fQczxXPD3fS",
-   "steps": 21,
-   "hist_k": 72,
+   "steps": 107,
+   "hist_k": 190,
    "kinds": {
     "film-file search": 3.8,
-    "tool search": 6.5,
-    "routine": 1.9,
-    "renders": 4.5,
-    "pictures": 1.4,
-    "reading kit code": 0.6,
-    "app tools (chats, files sent)": 1.6,
-    "start-up reading": 58.5,
-    "Claude's words (thinking and writing)": 17.7,
-    "messages and reminders": 3.5
+    "tool search": 7.2,
+    "whole-file .py read": 0.6,
+    "page.py": 0.4,
+    "routine": 0.7,
+    "renders": 3.1,
+    "pictures": 4.8,
+    "reading kit code": 0.1,
+    "app tools (chats, files sent)": 1.0,
+    "running checks and tools": 0.2,
+    "reading notes": 0.2,
+    "reading chat records": 0.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 28.9,
+    "Claude's words (thinking and writing)": 21.2,
+    "start-up reading": 18.8,
+    "messages and reminders": 8.8
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 8,
-    "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 2,
-    "renders": 4,
-    "pictures": 1,
-    "other": 3
+    "film-file search": 15,
+    "tool search": 38,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 4,
+    "renders": 15,
+    "pictures": 13,
+    "other": 11
    },
    "split": {
-    "usd": 0.5057,
-    "total": 0.5057,
+    "usd": 3.9296,
+    "total": 3.9296,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 69.1,
-     "Claude's words": 16.0,
-     "new writes": 11.6,
-     "carried history": 3.4
+     "new writes": 46.0,
+     "start-up floor": 21.3,
+     "carried history": 17.1,
+     "Claude's words": 15.5
     },
     "origins": {
-     "start-up floor": 69.1,
-     "Claude's words": 20.9,
-     "messages and reminders": 4.1,
-     "result: film-file search": 2.5,
-     "result: tool search": 1.8,
-     "result: pictures": 1.1,
-     "result: routine": 0.4,
-     "result: renders": 0.1,
-     "result: other": 0.1
+     "cache re-write": 32.8,
+     "Claude's words": 24.1,
+     "start-up floor": 21.3,
+     "messages and reminders": 10.0,
+     "result: pictures": 5.5,
+     "result: film-file search": 2.9,
+     "result: tool search": 2.2,
+     "result: other": 0.6,
+     "result: page.py": 0.4,
+     "result: routine": 0.2,
+     "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 69.1,
-     "commands": 15.5,
-     "our hooks (start-up, checks after each step)": 3.7,
-     "renders": 2.9,
-     "thinking": 2.2,
-     "messages to Sam": 2.0,
-     "start-up and handover tools": 1.5,
-     "looking at pictures": 1.1,
-     "writing code": 1.1,
-     "background-job notices": 0.4,
-     "reading kit code": 0.2,
-     "app tools (chats, files sent)": 0.1,
-     "git and saving": 0.1
+     "memory lapses (re-paying for the whole chat)": 32.8,
+     "start-up reading (rules, tools, first files)": 21.3,
+     "commands": 8.1,
+     "thinking": 6.8,
+     "writing code": 5.9,
+     "looking at pictures": 5.5,
+     "the app's notices and reminders": 5.4,
+     "our hooks (start-up, checks after each step)": 4.2,
+     "messages to Sam": 2.8,
+     "reading notes": 1.7,
+     "reading kit code": 1.3,
+     "renders": 1.1,
+     "start-up and handover tools": 0.9,
+     "reading film code": 0.6,
+     "helper and chat prompts": 0.4,
+     "background-job notices": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "reading chat records": 0.2,
+     "running checks and tools": 0.2,
+     "reading guides": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -13459,16 +13475,24 @@
     "work_step": 2,
     "work_pct": 0.07,
     "reads": [],
-    "base_pct": 23.0
+    "base_pct": 15.7
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 3
+     "before show": 3,
+     "miss": 4,
+     "after show": 8
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 7
+     "other": 21,
+     "shared:limits.py": 4,
+     "guides": 3,
+     "shared:filmkit.py": 1,
+     "shared:preflight.py": 4,
+     "shared:permanence.py": 1,
+     "film notes": 3
     },
     "ticked": 0,
     "edited film code": true,
@@ -13571,6 +13595,3887 @@
       "cd /home/user/Animation-; git diff --name-only --diff-filter=U; sed -i '/^<<<<<<",
       "",
       166
+     ],
+     [
+      24,
+      "film",
+      "miss",
+      "source/vetoed.py",
+      "^T = \\|^T\\[\\|'out1'\\|'in1'\\|'out2'\\|def cam\\|CAMS\\|def camera",
+      "",
+      2152
+     ],
+     [
+      25,
+      "film",
+      "miss",
+      "source/vetoed.py",
+      "def cam_at\\|def shot_at\\|def camera_at",
+      "",
+      1581
+     ],
+     [
+      26,
+      "film",
+      "miss",
+      "source/still.py source/vetoed.py",
+      "cd /home/user/Animation-; D=/tmp/claude-0/s/641134445867/scratchpad; python3 sou",
+      "",
+      373
+     ],
+     [
+      32,
+      "film",
+      "miss",
+      "source/vetoed.py source/vetoed_props.py notes/learn/vetoed-props/",
+      "ss\\b\\|scale",
+      "",
+      4399
+     ],
+     [
+      33,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; D=/tmp/claude-0/s/641134445867/scratchpad; python3 - <",
+      "",
+      49
+     ],
+     [
+      35,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; D=/tmp/claude-0/s/641134445867/scratchpad; python3 - <",
+      "",
+      47
+     ],
+     [
+      37,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; D=/tmp/claude-0/s/641134445867/scratchpad; python3 - <",
+      "",
+      823
+     ],
+     [
+      42,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; D=/tmp/claude-0/s/641134445867/scratchpad; mkdir -p $D",
+      "",
+      53
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "notes/logs source/data/vetoed-clean.mp4.bodycheck.json",
+      "cd /home/user/Animation-; git add animations/vetoed-vertical.mp4 notes/logs anim",
+      "",
+      134
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git add -A notes animations",
+      "",
+      702
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "source/data/vetoed-fixed.mp4",
+      "cd /home/user/Animation-; rm source/data/vetoed-fixed.mp4; git add story; git co",
+      "",
+      1
+     ],
+     [
+      52,
+      "film",
+      "after show",
+      "source/vetoed.py source/moves.py source/midterminal.py",
+      "Transparency\\|two",
+      "",
+      1731
+     ],
+     [
+      54,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "cd /home/user/Animation-; git add source/vetoed.py animations notes; git commit ",
+      "",
+      31
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short|head -3; python3 - <<'E' import sys",
+      "",
+      94
+     ],
+     [
+      59,
+      "film",
+      "after show",
+      "source/vetoed.py source/vetoed_props.py",
+      "bottle\\|kerosene",
+      "",
+      2681
+     ],
+     [
+      60,
+      "film",
+      "after show",
+      "source/vetoed.py source/vetoed_props.py notes/learn/vetoed-props/*.py",
+      "bottle\\|stand\\|set_down\\|def ",
+      "",
+      3413
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "notes/learn/vetoed-props/pourmatch.py source/vetoed.py",
+      "standing\\|stand_bottle\\|def .*bottle\\|'drop'\\|AFTER\\|T_UP\\|gone\\|vanish",
+      "",
+      2400
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/pourmatch.py",
+      "cd /home/user/Animation-; sed -n 760,776p notes/learn/vetoed-props/pourmatch.py",
+      "",
+      861
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git push -q origin HEAD 2>&1|tail -2; git push -q orig",
+      "",
+      204
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "source/data/vetoed-clean.mp4 source/*.py notes/learn/vetoed-props/*.py",
+      "bottle_desk_item",
+      "",
+      350
+     ],
+     [
+      66,
+      "other",
+      "guides",
+      "notes/learn/vetoed-props/pourmatch.py guides/film-quality-rules.md",
+      "permanen\\|vanish\\|disappear",
+      "",
+      1542
+     ],
+     [
+      67,
+      "film",
+      "after show",
+      "source/vetoed.py guides/film-quality-rules.md guides/*.md",
+      "_pm().items\\|pm().items\\|\\.items(t)\\|def people_at",
+      "",
+      59
+     ],
+     [
+      68,
+      "film",
+      "after show",
+      "source/vetoed.py notes/vetoed.md",
+      "permanen",
+      "",
+      5475
+     ],
+     [
+      69,
+      "film",
+      "after show",
+      "guides/satire.md source/audit.py source/preflight.py source/filmkit.py source/ve",
+      "permanent",
+      "",
+      371
+     ],
+     [
+      70,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/*.py guides/preflight.md",
+      "probe_marks",
+      "",
+      1771
+     ],
+     [
+      71,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/audit.py",
+      "audit\\.\\|def \\|import audit\\|A\\.\\w*(",
+      "",
+      1723
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' 2>&1 | tail -30 import sys; sys.path.i",
+      "",
+      858
+     ],
+     [
+      75,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "cd /home/user/Animation-; sed -n 640,700p source/preflight.py",
+      "",
+      5204
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/vetoed_axe.py",
+      "def axe_items",
+      "",
+      574
+     ],
+     [
+      79,
+      "other",
+      "shared:permanence.py",
+      "notes/vetoed.md source/permanence.py guides/rule-history.md",
+      "cd /home/user/Animation-; cat >> notes/vetoed.md <<'E' ## 17 Dec, final chat: th",
+      "",
+      69
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      69
+     ],
+     [
+      81,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "cd /home/user/Animation-; sed -n 532,640p source/preflight.py",
+      "",
+      7920
+     ],
+     [
+      82,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "^KINDS\\|^SKIP_WHY",
+      "",
+      4740
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' 2>&1 | tail -5 import sys; sys.path.in",
+      "",
+      414
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short|head -3; git fetch -q origin claude",
+      "",
+      69
+     ],
+     [
+      85,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md notes/jobs",
+      "^## \\|^### ",
+      "",
+      745
+     ],
+     [
+      86,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; sed -n 39,43p guides/film-quality-rules.md",
+      "",
+      741
+     ],
+     [
+      87,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/checks-from-the-start-job.md",
+      "^| 10[0-9] ",
+      "",
+      12
+     ],
+     [
+      88,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/checks-from-the-start-job.md",
+      "cd /home/user/Animation-; python3 - <<'E' p='guides/film-quality-rules.md'; L=op",
+      "",
+      69
+     ],
+     [
+      92,
+      "other",
+      "film notes",
+      "notes/checks-from-the-start-plan.md",
+      "question\\|^## ",
+      "",
+      381
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short|head -3; git push -q origin HEAD 2>",
+      "",
+      183
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      69
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "5ca98459",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.05,
+   "src": "estimate",
+   "sid": "session_01GznaAUDerQZAmsnQrkdxv3",
+   "steps": 128,
+   "hist_k": 226,
+   "kinds": {
+    "film-file search": 5.1,
+    "tool search": 25.8,
+    "page.py": 0.2,
+    "renders": 0.4,
+    "pictures": 0.2,
+    "reading chat records": 0.2,
+    "reading notes": 0.3,
+    "edit results": 4.8,
+    "app tools (chats, files sent)": 0.8,
+    "reading kit code": 1.9,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "start-up and handover tools": 0.3,
+    "Claude's words (thinking and writing)": 32.0,
+    "start-up reading": 16.0,
+    "memory lapses (re-paying for the whole chat after a gap)": 6.4,
+    "messages and reminders": 5.6
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 97,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 1,
+    "other": 21
+   },
+   "split": {
+    "usd": 7.5009,
+    "total": 7.5009,
+    "floor_k": 59,
+    "blocks": {
+     "carried history": 29.7,
+     "new writes": 25.9,
+     "Claude's words": 24.2,
+     "start-up floor": 20.2
+    },
+    "origins": {
+     "Claude's words": 40.5,
+     "start-up floor": 20.2,
+     "result: tool search": 17.1,
+     "cache re-write": 8.1,
+     "messages and reminders": 7.1,
+     "result: film-file search": 3.5,
+     "Claude's edits": 2.0,
+     "result: other": 1.2,
+     "result: pictures": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.2,
+     "thinking": 16.7,
+     "writing code": 13.8,
+     "reading kit code": 12.5,
+     "memory lapses (re-paying for the whole chat)": 8.1,
+     "commands": 7.6,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "reading film code": 2.7,
+     "messages to Sam": 2.6,
+     "reading notes": 2.4,
+     "start-up and handover tools": 2.1,
+     "writing notes": 1.6,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "renders": 0.7,
+     "app tools (chats, files sent)": 0.5,
+     "background-job notices": 0.4,
+     "the app's notices and reminders": 0.3,
+     "reading chat records": 0.3,
+     "helper and chat prompts": 0.3,
+     "looking at pictures": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": 20,
+    "work_pct": 0.25,
+    "reads": [
+     [
+      "source/preflight.py",
+      5.7,
+      0.1702
+     ],
+     [
+      "source/world.py",
+      3.5,
+      0.0996
+     ],
+     [
+      "source/data/preflight-vetoed/vetoed-preflight.txt",
+      2.5,
+      0.071
+     ],
+     [
+      "source/midterminal_set.py",
+      1.6,
+      0.0449
+     ],
+     [
+      "source/cover.py",
+      1.5,
+      0.0431
+     ],
+     [
+      "source/vetoed.py",
+      1.0,
+      0.0288
+     ],
+     [
+      "notes/checks-from-the-start-job.md",
+      0.7,
+      0.0208
+     ],
+     [
+      "source/kitinputs.py",
+      0.7,
+      0.0202
+     ],
+     [
+      "source/permanence.py",
+      0.7,
+      0.0202
+     ]
+    ],
+    "base_pct": 18.0
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 2,
+     "miss": 3,
+     "after show": 3
+    },
+    "other": {
+     "other": 74,
+     "shared:handover.py": 3,
+     "shared:finish.py": 1,
+     "shared:preflight.py": 3,
+     "shared:kitinputs.py": 1,
+     "shared:world.py": 6,
+     "film notes": 3,
+     "shared:cover.py": 2,
+     "shared:midterminal_set.py": 1,
+     "shared:branches.py": 2,
+     "shared:hookcheck.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git status | head -3 && git log --oneline -1",
+      "",
+      231
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAUDerQZAmsnQrkdxv3 --film vetoed ",
+      "",
+      11737
+     ],
+     [
+      4,
+      "other",
+      "shared:finish.py",
+      "source/preflight*.py source/finish.py source/world*.py source/cover*.py source/c",
+      "ls source | head -200 && ls source | wc -l && wc -l source/preflight*.py source/",
+      "",
+      1822
+     ],
+     [
+      5,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "sed -n 1,80p source/preflight.py",
+      "",
+      5687
+     ],
+     [
+      6,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "def main",
+      "",
+      7796
+     ],
+     [
+      7,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "sed -n 590,700p source/preflight.py",
+      "",
+      9396
+     ],
+     [
+      8,
+      "other",
+      "shared:kitinputs.py",
+      "source/kitinputs.py source/seenchecks.py source/permanence.py",
+      "wc -l source/kitinputs.py source/seenchecks.py && sed -n 1,60p source/kitinputs.",
+      "",
+      5496
+     ],
+     [
+      9,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py",
+      "COULD NOT\\|could not\\|cannot read",
+      "",
+      7679
+     ],
+     [
+      10,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "BLIND\\|could not be placed",
+      "",
+      2187
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "source/data/preflight-vetoed/vetoed-preflight.txt",
+      "COULD NOT|DID NOT|BLIND|not run|no scene|untested|keep.clear|KEEP_CLEAR|Checks:",
+      "",
+      553
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "source/data/preflight-vetoed/vetoed-preflight.txt notes/vetoed.md",
+      "Exceptions",
+      "",
+      9897
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/vetoed*.py source/midterminal_set.py source/vetoed.py",
+      "wc -l source/vetoed*.py source/midterminal_set.py && sed -n 1,60p source/vetoed.",
+      "",
+      4046
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/midterminal_set.py source/vetoed.py",
+      "^def \\|^class ",
+      "",
+      1987
+     ],
+     [
+      16,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 1,62p source/cover.py && sed -n 340,380p source/cover.py",
+      "",
+      6120
+     ],
+     [
+      17,
+      "film",
+      "miss",
+      "source/midterminal_set.py source/vetoed.py source/vetoed_props.py source/midterm",
+      "cover\\|world\\|kitinputs",
+      "",
+      5951
+     ],
+     [
+      18,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py source/world.py",
+      "no pose or no places camera",
+      "",
+      465
+     ],
+     [
+      19,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 150,300p source/world.py",
+      "",
+      3992
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "(getattr|hasattr)\\((film|kf|f|mod|m), '[A-Za-z_]+'",
+      "",
+      1660
+     ],
+     [
+      21,
+      "film",
+      "miss",
+      "source/vetoed.py source/finish.py",
+      "^(def )?$a\\b",
+      "",
+      3657
+     ],
+     [
+      22,
+      "film",
+      "miss",
+      "source/*.py source/vetoed_props.py source/fxsprites.py notes/vetoed-beats.md",
+      "S.Cam(\\|sets.Cam(\\|Cam(",
+      "",
+      2068
+     ],
+     [
+      23,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "timeout 120 python3 source/branches.py scan 2>&1 | tail -15",
+      "",
+      4
+     ],
+     [
+      25,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git checkout -q -b claude/",
+      "",
+      90
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/checks-from-the-start-plan.md",
+      "git add notes/checks-from-the-start-plan.md && git commit -qm \"Plan: checks fill",
+      "",
+      196
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      30
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "git add notes/logs/handover-end.log && git commit -qm \"Handover end log (checks ",
+      "",
+      74
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "git pull -q --no-rebase origin claude/create-claude-md-oe8z4g 2>&1|tail -2; git ",
+      "",
+      71
+     ],
+     [
+      34,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status --short | head; git fetch -q origin claude/create-claude-md-oe8z4g &&",
+      "",
+      341
+     ],
+     [
+      35,
+      "film",
+      "after show",
+      "notes/checks-from-the-start-plan.md source/vetoed.py source/world.py source/cove",
+      "^class Cam",
+      "",
+      2052
+     ],
+     [
+      36,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 200,262p source/world.py; sed -n 300,420p source/world.py",
+      "",
+      3909
+     ],
+     [
+      37,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "def _poly3",
+      "",
+      3753
+     ],
+     [
+      38,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "\\.cam\\b\\|\\.cam\\[\\|\\.cam\\.\\|'lens'\\|'horizon'\\|'up'\\|camera\\b",
+      "",
+      4547
+     ],
+     [
+      39,
+      "film",
+      "after show",
+      "source/vetoed.py source/sets.py",
+      "def draw_parts",
+      "",
+      6675
+     ],
+     [
+      40,
+      "other",
+      "shared:hookcheck.py",
+      "source/hookcheck.py source/views.py source/fxsprites.py",
+      "props",
+      "",
+      3724
+     ],
+     [
+      41,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/views.py",
+      "_tap(\\|tap(",
+      "",
+      3894
+     ],
+     [
+      42,
+      "film",
+      "after show",
+      "source/vetoed.py source/*.py source/stage.py",
+      "stage\\.py\\|^import stage",
+      "",
+      2763
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && ls placed.py 2>&1 | head -1; time timeout 600",
+      "",
+      266
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "^def put(img, cm, sp, x, z\\|^def put_seated(img, cm, sp, x, z",
+      "",
+      495
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "r.view",
+      "",
+      4122
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "^class Face\\|^def box\\b\\|^def box(",
+      "",
+      665
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "def begin\\|def end",
+      "",
+      680
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "who in r.depths",
+      "",
+      432
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "who = ",
+      "",
+      171
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "^import\\|^from",
+      "",
+      429
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "time timeout 900 python3 world.py vetoed 9.0 9.3 --fps 4 --out /tmp/claude-0/s/5",
+      "",
+      698
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "timeout 120 python3 vetoed.py shots 2>&1 | head -40",
+      "",
+      1112
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "time timeout 1200 python3 world.py vetoed 3.9 38 --fps 1 --out /tmp/claude-0/s/5",
+      "",
+      1805
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 - <<'EOF' 2>&1 | tail -12 import contextlib, vetoed, cover @",
+      "",
+      343
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "SAME|DIFF|Error",
+      "",
+      501
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "SAME|DIFF",
+      "",
+      157
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "sed -n 1,30p kitstamps.py | head -30",
+      "",
+      1940
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "timeout 120 python3 -c \" import kitstamps s, secs = kitstamps.stale(kitstamps.te",
+      "",
+      1027
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "stale",
+      "",
+      534
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "def cam_for",
+      "",
+      2392
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 permanence.py vetoed 2>&1 | tail -4; echo ---; timeout 900 p",
+      "",
+      1462
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 - <<'EOF' 2>&1 | tail -4 import vetoed, permanence orig = ve",
+      "",
+      226
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='permanence.py' s=open(p).read() old=s[s.index('def _alone_b",
+      "",
+      1085
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/589353854552/scratchpad/bottle.py <<'EOF' import sys; sys.",
+      "",
+      865
+     ],
+     [
+      70,
+      "other",
+      "film notes",
+      "../notes/vetoed.md",
+      "^## ",
+      "",
+      1140
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "def read_boxes",
+      "",
+      2996
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "kind='",
+      "",
+      580
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "sed -n 460,490p cover.py",
+      "",
+      1949
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "def picture_faults",
+      "",
+      3967
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 - <<'EOF' 2>&1 | tail -5 import sys; sys.path.insert(0,'.') ",
+      "",
+      33
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 - <<'EOF' 2>&1 | tail -3 import sys, types; sys.path.insert(",
+      "",
+      152
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "^def stamp_lines\\|^def check(",
+      "",
+      696
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "^def stamp_lines",
+      "",
+      1898
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "def \\(stage\\|switch\\|end\\)\\|'stage'\\|--stage",
+      "",
+      101
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "^def \\|sys.argv\\[1\\] ==\\|cmd ==",
+      "",
+      1799
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "^STAGE\\|STAGE:",
+      "",
+      1614
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "def _end_checks",
+      "",
+      31
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "time timeout 900 python3 ready.py vetoed 2>&1 | tail -14; time timeout 900 pytho",
+      "",
+      1349
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "^def _safe",
+      "",
+      543
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "time timeout 1800 python3 preflight.py vetoed /tmp/claude-0/s/589353854552/scrat",
+      "",
+      651
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "timeout 110 python3 kittests.py --changed --list 2>&1 | tail -5; python3 kittest",
+      "",
+      184
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "sleep 240; cat /tmp/claude-0/-home-user-Animation-/5ca98459-0f4b-5f21-b693-8803e",
+      "",
+      651
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -c 1500 /tmp/claude-0/-home-user-Animation-/5ca98459-0f4b-5f21-b",
+      "",
+      1918
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "^Checks|Checks:",
+      "",
+      4510
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "^(FAIL|PASS|ok|kittests)",
+      "",
+      279
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      " /tmp/claude-0/s/589353854552/scratchpad/kt.txt; grep -nE ",
+      "",
+      759
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "sed -n 1,30p /tmp/claude-0/s/589353854552/scratchpad/kt.txt | cut -c1-250",
+      "",
+      1739
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed|PASS",
+      "",
+      395
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "../notes/kittest-stamps.tsv",
+      "git checkout -- ../notes/kittest-stamps.tsv && mv placed.py /tmp/claude-0/s/5893",
+      "",
+      454
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "def bin_in_front_of_chair",
+      "",
+      2992
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 - <<'EOF' 2>&1 | tail -12 import sys; sys.path.insert(0,'.')",
+      "",
+      244
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "def put\\|def _put\\|V.person(",
+      "",
+      368
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "sed -n 655,690p dwpd.py",
+      "",
+      1419
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "def new_film",
+      "",
+      1042
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "def \\(finished\\|frozen\\|is_frozen\\)",
+      "",
+      349
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "film = \\|\\.film",
+      "",
+      151
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed",
+      "",
+      109
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "import\\|^@\\|def ",
+      "",
+      402
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "kittests_complex\\|kittests_turned",
+      "",
+      1886
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "kittests_ready",
+      "",
+      162
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed|all passed",
+      "",
+      267
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "SAME|DIFF|Error",
+      "",
+      312
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed",
+      "",
+      31
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed",
+      "",
+      484
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "def true_distance_not_guessed",
+      "",
+      1711
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "^def _scene\\|^def _draw\\|^def _rec\\|^def _blank",
+      "",
+      2254
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "def finished_before",
+      "",
+      1401
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "kittests_ready\\|PLACED_ALL\\|frozen\\|films.json",
+      "",
+      849
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "^FAIL|passed|failed",
+      "",
+      557
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation- && git add -A && git commit -qm \"Checks fill themselves",
+      "",
+      411
+     ],
+     [
+      125,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git ls-remote origin claude/create-claude-md-oe8z4g | cut -c1-9; git rev-parse -",
+      "",
+      71
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Handover end log (checks build) Co-Authored-By: Cl",
+      "",
+      963
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "fd74f68b",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.16,
+   "src": "estimate",
+   "sid": "session_01GznaAVFtKYCQejDS85dEJR",
+   "steps": 117,
+   "hist_k": 222,
+   "kinds": {
+    "film-file search": 1.9,
+    "tool search": 21.9,
+    "page.py": 0.7,
+    "renders": 0.3,
+    "pictures": 1.9,
+    "running checks and tools": 0.1,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "reading chat records": 2.1,
+    "app tools (chats, files sent)": 1.2,
+    "edit results": 1.6,
+    "Claude's words (thinking and writing)": 23.3,
+    "memory lapses (re-paying for the whole chat after a gap)": 19.1,
+    "start-up reading": 18.6,
+    "messages and reminders": 6.5
+   },
+   "calls": {
+    "film-file search": 9,
+    "tool search": 79,
+    "whole-file .py read": 0,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 5,
+    "other": 15
+   },
+   "split": {
+    "usd": 7.9019,
+    "total": 7.9019,
+    "floor_k": 56,
+    "blocks": {
+     "new writes": 37.7,
+     "carried history": 26.3,
+     "start-up floor": 20.4,
+     "Claude's words": 15.6
+    },
+    "origins": {
+     "Claude's words": 25.6,
+     "cache re-write": 21.0,
+     "start-up floor": 20.4,
+     "result: tool search": 19.4,
+     "messages and reminders": 7.1,
+     "result: pictures": 3.3,
+     "result: other": 2.3,
+     "result: film-file search": 0.6,
+     "Claude's edits": 0.3,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 21.0,
+     "start-up reading (rules, tools, first files)": 20.4,
+     "thinking": 11.4,
+     "reading notes": 9.7,
+     "commands": 7.4,
+     "our hooks (start-up, checks after each step)": 6.9,
+     "small shell commands (listing, moving, copying)": 4.0,
+     "looking at pictures": 3.3,
+     "writing notes": 2.4,
+     "messages to Sam": 2.2,
+     "reading kit code": 2.1,
+     "writing code": 1.7,
+     "reading chat records": 1.7,
+     "git and saving": 1.6,
+     "reading guides": 1.5,
+     "helper and chat prompts": 0.8,
+     "start-up and handover tools": 0.5,
+     "app tools (chats, files sent)": 0.5,
+     "running checks and tools": 0.5,
+     "renders": 0.3,
+     "the app's notices and reminders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": 26,
+    "work_pct": 0.4,
+    "reads": [
+     [
+      "notes/ledger/vetoed.md",
+      3.1,
+      0.0833
+     ],
+     [
+      "notes/vetoed-handover-final.md",
+      2.5,
+      0.0702
+     ],
+     [
+      "notes/vetoed.md",
+      2.5,
+      0.0702
+     ],
+     [
+      "notes/learn/vetoed-props/handover.md",
+      1.9,
+      0.0456
+     ],
+     [
+      "notes/process-breakdown.md",
+      1.7,
+      0.0451
+     ],
+     [
+      "guides/job-packs.md",
+      1.4,
+      0.0392
+     ],
+     [
+      "source/kitfilm.py",
+      1.1,
+      0.0309
+     ],
+     [
+      "source/stepcost.py",
+      0.6,
+      0.0157
+     ],
+     [
+      "notes/next-chat-prompt.md",
+      0.3,
+      0.0078
+     ],
+     [
+      "notes/logs/vetoed-show.log",
+      0.2,
+      0.0046
+     ]
+    ],
+    "base_pct": 14.8
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 3,
+     "after show": 6
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "guides": 12,
+     "other": 21,
+     "film notes": 23,
+     "shared:kitfilm.py": 3,
+     "shared:ledger.py": 2,
+     "shared:stepcost.py": 1,
+     "shared:popcheck.py": 1,
+     "shared:views_d.py": 1,
+     "shared:preflight.py": 2,
+     "shared:waivers.py": 1,
+     "shared:costline.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:satire_template.py": 1,
+     "shared:freeze.py": 3,
+     "shared:finderwarn.py": 1,
+     "shared:handover.py": 3,
+     "shared:permanence.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "cd /home/user/Animation-; git branch -a | head; git log --oneline -5; ls; ls gui",
+      "",
+      904
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      1024
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "rule 90\\|^90\\.\\|lessons",
+      "",
+      5527
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "cd /home/user/Animation-; ls notes | head -80; ls notes | grep -i veto; ls anima",
+      "",
+      1444
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/next-chat-prompt.md notes/vetoed.md notes/vetoed-handover-final.md",
+      "cd /home/user/Animation-; cat notes/next-chat-prompt.md | head -60; wc -l notes/",
+      "",
+      1120
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/vetoed-handover-final.md notes/vetoed.md",
+      "cd /home/user/Animation-; cat notes/vetoed-handover-final.md; sed -n 1,191p note",
+      "",
+      20194
+     ],
+     [
+      6,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "def lessons\\|def cmd_lessons\\|'lessons'",
+      "",
+      5051
+     ],
+     [
+      7,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "cd /home/user/Animation-; sed -n 290,420p source/kitfilm.py",
+      "",
+      4506
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n 129,196p /tmp/claude-limits/print-912-15134.txt",
+      "",
+      13403
+     ],
+     [
+      10,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger source/ledger.py notes/ledger/*",
+      "cd /home/user/Animation-; ls notes/ledger | head; python3 source/ledger.py 2>&1 ",
+      "",
+      1632
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/ledger/vetoed.md notes/ledger/vetoed",
+      "cd /home/user/Animation-; cat notes/ledger/vetoed.md | head -80; ls notes/ledger",
+      "",
+      12393
+     ],
+     [
+      13,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "cd /home/user/Animation-; sed -n 140,200p source/stepcost.py",
+      "",
+      2372
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/process-breakdown.md notes/cost-fixes.md notes/cost-diagnosis.md notes/nex",
+      "tool search",
+      "",
+      31
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      ".claude/hooks/*.py notes/process-breakdown.md notes/next-jobs.md",
+      "hand search\\|by hand first\\|FINDER",
+      "",
+      6884
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/logs notes/learn notes/learn/vetoed-props",
+      "veto|front-walk|process",
+      "",
+      575
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "notes/ledger/sam notes/ledger/sam/*.md",
+      "veto\\|axe\\|aide\\|tie\\b\\|kerosene",
+      "",
+      959
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/ledger/sam/",
+      "^\\s*$",
+      "",
+      10330
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "not found in the chat record",
+      "",
+      7625
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "notes/ledger/sam/",
+      "not found in the chat record",
+      "",
+      5119
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "message saved",
+      "",
+      3264
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git show fc1eaa2 --stat | head -20; git show 0015c83 |",
+      "",
+      6911
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/logs/vetoed-show.log notes/vetoed.md notes/learn/vetoed-props/handover.md ",
+      "disappear",
+      "",
+      737
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "notes/learn/vetoed-props/handover.md",
+      "cd /home/user/Animation-; sed -n 60,130p notes/learn/vetoed-props/handover.md | ",
+      "",
+      7419
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/pourmatch.py",
+      "bottle.*gone\\|put away\\|pocket\\|stow\\|hide the bottle\\|bottle_away\\|after the po",
+      "",
+      1255
+     ],
+     [
+      26,
+      "film",
+      "after show",
+      "notes/learn/vetoed-props/pourmatch.py source/vetoed.py",
+      "def bottle_desk_item",
+      "",
+      1401
+     ],
+     [
+      27,
+      "film",
+      "after show",
+      "source/vetoed.py notes/learn/vetoed-props/pourmatch-plan.json",
+      "def final",
+      "",
+      15
+     ],
+     [
+      28,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "final\\|SS\\b\\|scale=2\\|2x\\|W2\\|1080 \\* 2\\|2160",
+      "",
+      1055
+     ],
+     [
+      29,
+      "film",
+      "after show",
+      "notes/learn/vetoed-props/pourmatch-plan.json source/vetoed.py",
+      "cd /home/user/Animation-; python3 -c \" import json;d=json.load(open('notes/learn",
+      "",
+      1547
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; mkdir -p /tmp/vb; timeout 600 python3 -c \" import sys;",
+      "",
+      2
+     ],
+     [
+      37,
+      "film",
+      "after show",
+      "source/vetoed.py notes/learn/vetoed-props/pourmatch.py",
+      "def items",
+      "",
+      880
+     ],
+     [
+      39,
+      "film",
+      "miss",
+      "source/popcheck.py source/preflight.py source/finish.py source/vetoed.py guides/",
+      "popcheck",
+      "",
+      1739
+     ],
+     [
+      40,
+      "other",
+      "shared:popcheck.py",
+      "source/popcheck.py",
+      "cd /home/user/Animation-; mkdir -p /tmp/vb/pop; ffmpeg -loglevel error -y -ss 28",
+      "",
+      379
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "notes/logs/vetoed-show.log",
+      "frames\\|small\\|glitch",
+      "",
+      897
+     ],
+     [
+      45,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "message saved",
+      "",
+      2619
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/vetoed.md notes/checks-from-the-start-job.md",
+      "^| 100 \\|^| 102 ",
+      "",
+      3479
+     ],
+     [
+      49,
+      "other",
+      "film notes",
+      "notes/vetoed.md guides/film-quality-rules.md notes/ledger/vetoed.md",
+      "estimate\\|% of a week",
+      "",
+      320
+     ],
+     [
+      50,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/vetoed-beats.md notes/ledger/sam/erhenvmc.md ",
+      "^| 24 \\|^| 44 ",
+      "",
+      391
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "notes/process-breakdown.md notes/*.md",
+      "search",
+      "",
+      820
+     ],
+     [
+      55,
+      "other",
+      "film notes",
+      "notes/cost-spike-fix.md notes/check-repairs.md",
+      "tool search",
+      "",
+      1278
+     ],
+     [
+      56,
+      "other",
+      "film notes",
+      "notes/learn/process/ notes/learn/process/complex-move-fixes.md",
+      "wrap\\|drawn hand\\|own frame\\|prop solid\\|bottle\\|pour\\|draw order\\|drawing order",
+      "",
+      256
+     ],
+     [
+      57,
+      "other",
+      "film notes",
+      "notes/learn/process/complex-move-fixes.md",
+      "cd /home/user/Animation-; git show FETCH_HEAD:notes/learn/process/complex-move-f",
+      "",
+      5950
+     ],
+     [
+      58,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/kittests*.py source/held3d.py source/moveplan.py",
+      "'wrap'",
+      "",
+      648
+     ],
+     [
+      59,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md notes/learn/vetoed-props/*.py",
+      "axe\\|pour\\|kerosene\\|match\\b\\|matchbox\\|front_walk\\|front-on walk\\|tie",
+      "",
+      2345
+     ],
+     [
+      60,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "axe\\|pour\\|kerosene\\|front_walk\\|walk toward\\|walks toward\\|bottle",
+      "",
+      925
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/vetoed.py source/vetoed_props.py guides/film-quality-rules.md guides/kit-",
+      "PROP_K\\s*=",
+      "",
+      647
+     ],
+     [
+      62,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| 100 ",
+      "",
+      31
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cat /tmp/vetoed-lessons.log 2>/dev/null | tail -30",
+      "",
+      144
+     ],
+     [
+      64,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "props from a photo\\|real size\\|PROP_SIZES",
+      "",
+      500
+     ],
+     [
+      65,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "life size\\|bigger than\\|prop.*size\\|sizes.*prop",
+      "",
+      523
+     ],
+     [
+      66,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "chosen",
+      "",
+      402
+     ],
+     [
+      68,
+      "other",
+      "shared:waivers.py",
+      "source/waivers.py",
+      "chosen\\|sam",
+      "",
+      3533
+     ],
+     [
+      69,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "15\\b\\|15\\.0\\|AIM\\|TARGET",
+      "",
+      341
+     ],
+     [
+      70,
+      "other",
+      "guides",
+      "notes/*.md guides/*.md",
+      "estimate.*over the aim\\|over 15%\\|above the 15\\|estimate above\\|estimate over",
+      "",
+      521
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/real-cost-answer.md",
+      "cd /home/user/Animation-; sed -n 1,25p notes/real-cost-answer.md | cut -c1-400",
+      "",
+      879
+     ],
+     [
+      72,
+      "other",
+      "shared:costline.py",
+      "source/costline.py",
+      "cd /home/user/Animation-; sed -n 1,25p source/costline.py | cut -c1-250; python3",
+      "",
+      1344
+     ],
+     [
+      73,
+      "film",
+      "miss",
+      "source/vetoed.py source/satire_template.py source/midterminal.py",
+      "preflight\\|render_lock\\|stamp",
+      "",
+      31
+     ],
+     [
+      74,
+      "other",
+      "shared:preflight.py",
+      "source/*.py source/preflight.py",
+      "preflight",
+      "",
+      631
+     ],
+     [
+      75,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/filmkit.py guides/film-quality-rules.md",
+      "preflight",
+      "",
+      591
+     ],
+     [
+      76,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/midterminal.py",
+      "film_engine\\|preflight\\|def clip\\|def final",
+      "",
+      1051
+     ],
+     [
+      77,
+      "film",
+      "miss",
+      "source/vetoed.py",
+      "film_engine\\|import.*engine",
+      "",
+      150
+     ],
+     [
+      78,
+      "other",
+      "film notes",
+      "source/data/freeze/films.json notes/vetoed.md",
+      "veto",
+      "",
+      144
+     ],
+     [
+      79,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "cd /home/user/Animation-; git merge --no-edit FETCH_HEAD 2>&1 | tail -2; python3",
+      "",
+      2575
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head -10; git merge --no-edit FET",
+      "",
+      354
+     ],
+     [
+      81,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "cd /home/user/Animation-; git diff --stat; git diff notes/vetoed.md | head -20",
+      "",
+      2184
+     ],
+     [
+      83,
+      "other",
+      "shared:finderwarn.py",
+      ".claude/hooks/finderwarn.py",
+      "cd /home/user/Animation-; sed -n 1,30p .claude/hooks/finderwarn.py | cut -c1-220",
+      "",
+      2166
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -5 /tmp/vetoed-lessons.log",
+      "",
+      463
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "^  File\\|^Traceback\\|AttributeError\\|^    ",
+      "",
+      3067
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "end-of-film check",
+      "",
+      3450
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "^FAIL ",
+      "",
+      2667
+     ],
+     [
+      89,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "cd /home/user/Animation-; python3 source/kitfilm.py status vetoed; python3 sourc",
+      "",
+      493
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "notes/vetoed-end-reds.md",
+      "soundfile\\|not in this copy's history",
+      "",
+      352
+     ],
+     [
+      91,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "cd /home/user/Animation-; git diff notes/vetoed.md | head -40",
+      "",
+      2594
+     ],
+     [
+      92,
+      "other",
+      "shared:freeze.py",
+      "notes/vetoed.md notes/vetoed-lessons.md notes/vetoed-end-reds.md source/freeze.p",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      1001
+     ],
+     [
+      93,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "cd /home/user/Animation-; python3 - <<'E' import json p='source/data/freeze/film",
+      "",
+      106
+     ],
+     [
+      94,
+      "other",
+      "shared:handover.py",
+      "notes/vetoed-lessons.md notes/vetoed-end-reds.md source/data/freeze/films.json s",
+      "cd /home/user/Animation-; git add -A notes/vetoed-lessons.md notes/vetoed-end-re",
+      "",
+      1410
+     ],
+     [
+      95,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; python3 source/handover.py end --film vetoed 2>&1 | ta",
+      "",
+      794
+     ],
+     [
+      96,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md notes/*.md",
+      "popcheck\\|clipcheck.py",
+      "",
+      580
+     ],
+     [
+      97,
+      "other",
+      "shared:permanence.py",
+      "guides/kit-catalogue.md source/permanence.py notes/vetoed.md source/handover.py",
+      "STOP|REFUSED|Checks:|OK|passed",
+      "",
+      51
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/vetoed.md",
+      "cd /home/user/Animation-; git add -A guides/kit-catalogue.md notes/vetoed.md; gi",
+      "",
+      272
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status -sb | head -3; git log --oneline origin/cla",
+      "",
+      268
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; for i in 1 2 3; do git push -q -u origin claude/quirky",
+      "",
+      540
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git push -q origin claude/quirky-bohr-ga6w4r 2>&1 | ta",
+      "",
+      76
+     ],
+     [
+      104,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "open the next chat\\|For the end of every chat",
+      "",
+      358
+     ],
+     [
+      105,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; git merge -q --no-edit FETCH_HEAD 2>/dev/null; git fet",
+      "",
+      1698
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/vetoed-lessons.md. notes/vetoed-end-reds.md. n",
+      "cd /home/user/Animation-; cat > notes/vetoed-lessons-job.md <<'E' # Job: Vetoed'",
+      "",
+      11
+     ],
+     [
+      107,
+      "other",
+      "shared:handover.py",
+      "notes/vetoed-lessons.md source/handover.py",
+      "^Y: 1",
+      "",
+      278
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/vetoed-lessons.md",
+      "pending",
+      "",
+      4
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "notes/vetoed-end-reds.md",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      4417
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "59c3ce95",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 1.02,
+   "src": "estimate",
+   "sid": "session_01U3pKQz1imyi8EDHnZ7c8DS",
+   "steps": 86,
+   "hist_k": 269,
+   "kinds": {
+    "film-file search": 0.2,
+    "tool search": 30.1,
+    "page.py": 0.7,
+    "renders": 1.0,
+    "pictures": 0.1,
+    "app tools (chats, files sent)": 5.7,
+    "reading notes": 4.8,
+    "reading chat records": 4.5,
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 12.7,
+    "messages and reminders": 5.1
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 58,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 1,
+    "other": 24
+   },
+   "split": {
+    "usd": 3.7317,
+    "total": 3.7317,
+    "floor_k": 57,
+    "blocks": {
+     "Claude's words": 35.3,
+     "carried history": 23.0,
+     "new writes": 22.4,
+     "start-up floor": 19.4
+    },
+    "origins": {
+     "Claude's words": 53.4,
+     "start-up floor": 19.4,
+     "result: tool search": 12.6,
+     "messages and reminders": 7.7,
+     "result: other": 4.6,
+     "result: renders": 1.6,
+     "result: page.py": 0.7,
+     "result: pictures": 0.1
+    },
+    "named": {
+     "thinking": 31.3,
+     "start-up reading (rules, tools, first files)": 19.4,
+     "writing code": 12.1,
+     "reading notes": 10.8,
+     "our hooks (start-up, checks after each step)": 7.5,
+     "commands": 5.6,
+     "start-up and handover tools": 3.6,
+     "messages to Sam": 3.3,
+     "reading chat records": 2.8,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "helper and chat prompts": 0.7,
+     "running checks and tools": 0.6,
+     "writing notes": 0.4,
+     "app tools (chats, files sent)": 0.3,
+     "reading guides": 0.2,
+     "reading kit code": 0.2,
+     "the app's notices and reminders": 0.2,
+     "renders": 0.1,
+     "looking at pictures": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/archive/dwpd-notes.md",
+      6.8,
+      0.034
+     ],
+     [
+      "notes/ledger/vetoed.md",
+      2.8,
+      0.0332
+     ],
+     [
+      "notes/cost-diagnosis.md",
+      1.8,
+      0.0211
+     ],
+     [
+      "source/ledger.py",
+      1.6,
+      0.0194
+     ],
+     [
+      "/home/user/Animation-/out/audit/pg-1.png",
+      1.6,
+      0.0166
+     ],
+     [
+      "source/stepcost.py",
+      1.4,
+      0.0146
+     ],
+     [
+      "notes/archive/coplifting-notes.md",
+      2.6,
+      0.0137
+     ],
+     [
+      "notes/coplifting.md",
+      1.5,
+      0.011
+     ],
+     [
+      "notes/huangderful.md",
+      1.5,
+      0.0108
+     ],
+     [
+      "source/page.py",
+      1.0,
+      0.0092
+     ],
+     [
+      "notes/catalogue-finder-job.md",
+      1.0,
+      0.0092
+     ],
+     [
+      "notes/r16-startup-trim.md",
+      0.9,
+      0.0092
+     ],
+     [
+      "notes/archive/r16-startup-trim-notes.md",
+      0.8,
+      0.008
+     ],
+     [
+      "guides/film-quality-rules.md",
+      0.6,
+      0.0069
+     ],
+     [
+      "notes/ledger/app-check.tsv",
+      0.5,
+      0.006
+     ],
+     [
+      "notes/vetoed.md",
+      0.7,
+      0.0054
+     ],
+     [
+      "source/propsheet.py",
+      0.7,
+      0.0043
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      0.3,
+      0.004
+     ],
+     [
+      "notes/archive/coplifting-handovers.md",
+      0.8,
+      0.0038
+     ],
+     [
+      "source/notesteps.py",
+      0.4,
+      0.0023
+     ],
+     [
+      "source/costwatch.py",
+      0.2,
+      0.0016
+     ],
+     [
+      "notes/_template.md",
+      0.3,
+      0.0015
+     ]
+    ],
+    "base_pct": 13.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "other": 23,
+     "shared:ledger.py": 4,
+     "shared:stepcost.py": 3,
+     "film notes": 22,
+     "guides": 2,
+     "shared:costwatch.py": 2,
+     "shared:propsheet.py": 1,
+     "shared:notesteps.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "cost\\|budget\\|allowance",
+      "",
+      3721
+     ],
+     [
+      2,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "ledger\\|cost",
+      "",
+      6307
+     ],
+     [
+      3,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger source/ledger.py",
+      "ls notes/ledger | head -80; ls notes/ledger | wc -l; python3 source/ledger.py au",
+      "",
+      1419
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv notes/ledger/*.json",
+      "head -3 notes/ledger/app-costs.tsv; wc -l notes/ledger/app-costs.tsv; ls -t note",
+      "",
+      1309
+     ],
+     [
+      9,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py notes/ledger/",
+      "tool search",
+      "",
+      2834
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/ledger/ guides/film-quality-rules.md notes/cost-diagnosis.md",
+      "model",
+      "",
+      7347
+     ],
+     [
+      11,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger/app-check.tsv source/ledger.py",
+      "week\\|allowance",
+      "",
+      2101
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/ledger/ notes/ledger/app-check.tsv",
+      "^|",
+      "",
+      2294
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv",
+      "Vetoed",
+      "",
+      5724
+     ],
+     [
+      14,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "messages and reminders",
+      "",
+      4005
+     ],
+     [
+      16,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 221,245p guides/film-quality-rules.md",
+      "",
+      2548
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "notes/ledger/ notes/ledger/app-costs.tsv notes/*.md",
+      "python3 - <<'E' import json,statistics as S for f in ['dwpd','huangderful','copl",
+      "",
+      1112
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/ledger/app-check.tsv",
+      "awk -F'\\t' '$1>=\"2026-12-09\"{print $1,$3,$4,$5,$10}' notes/ledger/app-check.tsv",
+      "",
+      483
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "s own record shows the kind of thing that came back: the pistol drawn 1.8x too b",
+      "",
+      269
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "pdftoppm -r 50 -png cost-audit.pdf pg >/dev/null 2>&1; ls; pdfinfo cost-audit.pd",
+      "",
+      99
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "Don't We",
+      "",
+      144
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20",
+      "",
+      53
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "notes/ledger/vetoed.json notes/ledger/vetoed.md",
+      "git add notes/ledger/vetoed.json notes/ledger/vetoed.md && git commit -qm \"Ledge",
+      "",
+      1
+     ],
+     [
+      26,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger/ source/ledger.py notes/r16-startup-trim.md",
+      "spent at its end\\|spent_at",
+      "",
+      3741
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "notes/archive/r16-startup-trim-notes.md",
+      "floor\\|system prompt\\|tokens\\|k )",
+      "",
+      3438
+     ],
+     [
+      28,
+      "other",
+      "film notes",
+      "notes/archive/r16-startup-trim-notes.md",
+      "sed -n 150,200p notes/archive/r16-startup-trim-notes.md",
+      "",
+      3338
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/out/audit && python3 - <<'E' s=open('cost-audit.md').re",
+      "",
+      31
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "source/*.py",
+      "before show\\|after show\\|'miss'\\|no show\\|\\",
+      "",
+      1322
+     ],
+     [
+      34,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "^MISS",
+      "",
+      1538
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git push -q -u origin HEAD:claude/eager-heisenberg-u7",
+      "",
+      1
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "notes/ledger/*.json story/status.md",
+      "status\\|posted",
+      "",
+      5333
+     ],
+     [
+      37,
+      "other",
+      "shared:costwatch.py",
+      "source/costwatch.py .claude/hooks/costwatch.py notes/archive",
+      "WEEK_USD",
+      "",
+      732
+     ],
+     [
+      38,
+      "other",
+      "shared:costwatch.py",
+      "notes/dwpd.md notes/huangderful.md notes/coplifting.md notes/vetoed.md notes/arc",
+      "WEEK_USD\\|one week",
+      "",
+      1087
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "cut -c1-330 notes/dwpd.md | head -90",
+      "",
+      7434
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "for f in dwpd huangderful coplifting vetoed; do echo \"=========== $f\"; awk '/^##",
+      "",
+      892
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "^## \\|^# ",
+      "",
+      2599
+     ],
+     [
+      42,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/coplifting.md notes/vetoed.md",
+      "sed -n 17,35p notes/huangderful.md | cut -c1-300; echo ======; sed -n 109,128p n",
+      "",
+      7852
+     ],
+     [
+      43,
+      "other",
+      "film notes",
+      "notes/archive/vetoed-handovers.md notes/archive/dwpd-handovers.md notes/archive/",
+      "^## \\|^### ",
+      "",
+      1289
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "notes/archive/vetoed-handovers.md",
+      "cut -c1-260 notes/archive/vetoed-handovers.md | sed -n 1,95p",
+      "",
+      10333
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      "notes/coplifting.md notes/archive/coplifting-*.md notes/archive/",
+      "animatic [0-9]\\+",
+      "",
+      1360
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "animatic",
+      "",
+      1565
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "$p",
+      "",
+      2300
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/out/audit && cat > cost-audit.md <<'E' --- title: \"Cost",
+      "",
+      18
+     ],
+     [
+      57,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-notes.md notes/huangderful.md notes/logs",
+      "^## \\|^### ",
+      "",
+      3207
+     ],
+     [
+      58,
+      "other",
+      "film notes",
+      "notes/dwpd.md notes/archive/dwpd-notes.md notes/huangderful.md notes/archive/hua",
+      "should have caught\\|^| # ",
+      "",
+      746
+     ],
+     [
+      61,
+      "other",
+      "film notes",
+      "notes/coplifting.md notes/archive/coplifting-notes.md",
+      "sed -n 4,19p notes/coplifting.md | cut -c1-700; echo ----; sed -n 64,72p notes/a",
+      "",
+      7055
+     ],
+     [
+      62,
+      "other",
+      "guides",
+      "guides/*.md source/*.py",
+      "own reference photo\\|refuses to draw\\|prop proof\\|propsheet\\|prop sheet",
+      "",
+      2340
+     ],
+     [
+      63,
+      "other",
+      "shared:propsheet.py",
+      "source/*.py source/propsheet.py source/vetoed*.py notes/learn/vetoed-props/*.py",
+      "need_photo\\|propsheet",
+      "",
+      2761
+     ],
+     [
+      64,
+      "film",
+      "before show",
+      "source/vetoed*.py source/vetoed_props.py",
+      "propsheet\\|need_photo",
+      "",
+      182
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "s plan already lists every NEW prop. The prop sheet should be required for each ",
+      "",
+      18
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "notes/archive/",
+      "should have caught",
+      "",
+      2706
+     ],
+     [
+      69,
+      "other",
+      "film notes",
+      "guides/rule-history.md guides/film-quality-rules.md notes/_template.md",
+      "should have caught",
+      "",
+      285
+     ],
+     [
+      70,
+      "other",
+      "shared:notesteps.py",
+      "notes/_template.md source/notesteps.py",
+      "should have caught",
+      "",
+      1614
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/archive/huangderful-notes.md notes/brexit-is-done.md ",
+      "git log --reverse --format='%ad %h %s' --date=short -S\"should have caught\" -- no",
+      "",
+      1090
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/out/audit && python3 - <<'E' s=open('cost-audit.md').re",
+      "",
+      31
+     ],
+     [
+      74,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 96,117p notes/archive/dwpd-notes.md | cut -c1-420; echo =====; sed -n 134",
+      "",
+      4923
+     ],
+     [
+      75,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 194,254p notes/archive/dwpd-notes.md | cut -c1-360",
+      "",
+      6244
+     ],
+     [
+      76,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 261,340p notes/archive/dwpd-notes.md | cut -c1-330",
+      "",
+      8372
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 1,30p notes/archive/dwpd-notes.md | cut -c1-300; echo ....; sed -n 118,13",
+      "",
+      7509
+     ],
+     [
+      78,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-notes.md",
+      "sed -n 50,63p notes/archive/coplifting-notes.md | cut -c1-380; echo ....; sed -n",
+      "",
+      3559
+     ],
+     [
+      79,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md notes/coplifting.md notes/archive/coplifti",
+      "sam's note\\|sam's round\\|sam, [0-9]* dec\\|sam (\\|sam:\\|sam said\\|sam asked",
+      "",
+      9334
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md notes/archive/coplifting-notes.md",
+      "for n in 7 18 20 33 39 45 46; do echo \"--- L$n\"; sed -n ${n}p notes/archive/copl",
+      "",
+      6541
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "s bottle and salad (7 Dec) came back as Vetoed",
+      "",
+      18
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      247
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "80b23736",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.21,
+   "src": "estimate",
+   "sid": "session_01U3pKR1GrdZTZn5pqSyVYLH",
+   "steps": 83,
+   "hist_k": 166,
+   "kinds": {
+    "film-file search": 4.5,
+    "tool search": 24.6,
+    "whole-file .py read": 0.7,
+    "page.py": 0.5,
+    "renders": 11.4,
+    "pictures": 1.9,
+    "reading chat records": 0.3,
+    "git and saving": 0.1,
+    "app tools (chats, files sent)": 0.7,
+    "running checks and tools": 0.5,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "reading notes": 0.2,
+    "Claude's words (thinking and writing)": 35.0,
+    "start-up reading": 15.7,
+    "messages and reminders": 3.9
+   },
+   "calls": {
+    "film-file search": 9,
+    "tool search": 46,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 11,
+    "pictures": 4,
+    "other": 9
+   },
+   "split": {
+    "usd": 4.4333,
+    "total": 4.4333,
+    "floor_k": 45,
+    "blocks": {
+     "Claude's words": 32.2,
+     "start-up floor": 23.1,
+     "carried history": 22.9,
+     "new writes": 21.9
+    },
+    "origins": {
+     "Claude's words": 51.5,
+     "start-up floor": 23.1,
+     "result: tool search": 13.0,
+     "messages and reminders": 5.8,
+     "result: pictures": 2.7,
+     "result: film-file search": 2.3,
+     "result: whole-file .py read": 0.9,
+     "result: other": 0.5,
+     "result: page.py": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.1,
+     "thinking": 22.3,
+     "writing code": 12.2,
+     "commands": 9.6,
+     "reading notes": 5.5,
+     "writing notes": 5.2,
+     "our hooks (start-up, checks after each step)": 4.8,
+     "reading kit code": 4.6,
+     "start-up and handover tools": 3.2,
+     "looking at pictures": 2.7,
+     "reading film code": 1.8,
+     "messages to Sam": 1.6,
+     "the app's notices and reminders": 0.9,
+     "reading guides": 0.9,
+     "helper and chat prompts": 0.6,
+     "reading chat records": 0.5,
+     "git and saving": 0.2,
+     "background-job notices": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 29,
+    "work_pct": 0.39,
+    "reads": [
+     [
+      "source/propsheet.py",
+      4.4,
+      0.0955
+     ],
+     [
+      "source/vetoed_props.py",
+      1.4,
+      0.0245
+     ],
+     [
+      "notes/_template.md",
+      0.9,
+      0.0191
+     ],
+     [
+      "notes/vetoed.md",
+      0.7,
+      0.0156
+     ],
+     [
+      "notes/coplifting.md",
+      0.7,
+      0.0156
+     ],
+     [
+      "notes/huangderful.md",
+      0.7,
+      0.0135
+     ],
+     [
+      "notes/dwpd.md",
+      0.7,
+      0.0135
+     ],
+     [
+      "source/humancheck.py",
+      0.5,
+      0.0099
+     ],
+     [
+      "source/kittests_proposals.py",
+      0.5,
+      0.0099
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.0054
+     ],
+     [
+      "notes/props/coplifting/record.json",
+      0.2,
+      0.0035
+     ]
+    ],
+    "base_pct": 15.0
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 2,
+     "miss": 6,
+     "after show": 1
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "guides": 5,
+     "shared:propsheet.py": 9,
+     "other": 10,
+     "film notes": 7,
+     "shared:ledger.py": 1,
+     "shared:kittests.py": 6,
+     "shared:kittests_proposals.py": 1,
+     "shared:override.py": 1,
+     "shared:humancheck.py": 1,
+     "shared:placed.py": 3
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQz1imyi8EDHnZ7c8DS --film vetoed ",
+      "",
+      15450
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      684
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "git status | head -5; sed -n 129,136p guides/job-packs.md; git fetch origin clau",
+      "",
+      981
+     ],
+     [
+      3,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/*.py",
+      "propsheet",
+      "",
+      898
+     ],
+     [
+      5,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '71,250p' source/propsheet.py # all",
+      "",
+      6741
+     ],
+     [
+      6,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '250,345p' source/propsheet.py # all",
+      "",
+      4081
+     ],
+     [
+      7,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/humancheck.py source/kittests_proposals.py",
+      "sed -n '345,378p' source/propsheet.py # all sed -n 515,540p source/humancheck.py",
+      "",
+      5562
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "plan extras\\|KNOWN or NEW\\|KNOWN/NEW\\|| *NEW *|",
+      "",
+      772
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/coplifting.md",
+      "sed -n 25,60p notes/vetoed.md; echo ====; sed -n 109,135p notes/coplifting.md",
+      "",
+      5944
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/dwpd.md",
+      "sed -n 17,50p notes/huangderful.md; echo ====; sed -n 75,100p notes/dwpd.md",
+      "",
+      5204
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/archive/vetoed*.md",
+      "KNOWN (where) or NEW",
+      "",
+      2608
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/_template.md notes/props/",
+      "prop sheet\\|propsheet\\|rule 100",
+      "",
+      2653
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "notes/_template.md source/vetoed_props.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      1090
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/coplifting.md notes/props/coplifting/record.json",
+      "prop sheet\\|propsheet",
+      "",
+      694
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "a reference photo line",
+      "",
+      702
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "axe|bottle|kerosene|match|vetoed",
+      "",
+      19
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "rule 100\\|prop sheet\\|propsheet",
+      "",
+      1354
+     ],
+     [
+      18,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "appcost",
+      "",
+      569
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/learn/process/propsheet-plan-reach-demo.py notes/next-jobs.md notes/FILM.m",
+      "cp /tmp/claude-0/s/971513553533/scratchpad/plan_props_demo.py notes/learn/proces",
+      "",
+      222
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      875
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "source/vetoed_props.py",
+      "sed -n 1,135p source/vetoed_props.py",
+      "",
+      5472
+     ],
+     [
+      27,
+      "film",
+      "miss",
+      "source/views.py source/people_parts.py source/burnham.py source/vetoed.py",
+      "\\['props'\\]\\|props'\\]",
+      "",
+      113
+     ],
+     [
+      28,
+      "film",
+      "miss",
+      "source/*.py source/vetoed source/vetoed.py",
+      "props')\\|get('props'\\|\\['props'\\]",
+      "",
+      961
+     ],
+     [
+      29,
+      "film",
+      "miss",
+      "source/vetoed.py source/*.py",
+      "for .* in j.get('props'\\|for pr in j\\[.props.\\]\\|in j\\['props'\\]",
+      "",
+      4309
+     ],
+     [
+      30,
+      "film",
+      "miss",
+      "source/*.py source/vetoed_props.py",
+      "def bottle\\|def matchbox\\|def axe\\b\\|def _axe\\|def _pm\\|vetoed_props\\.\\|VP\\.\\(bo",
+      "",
+      326
+     ],
+     [
+      31,
+      "film",
+      "miss",
+      "source/vetoed.py notes/learn/vetoed-props/pourmatch.py",
+      "^def \\|vetoed_props\\|import",
+      "",
+      2963
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/pourmatch.py notes/learn/vetoed-props/vetoed_axe.py",
+      "^def \\|VP\\.\\|vetoed_props",
+      "",
+      1909
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && time python3 -c \" import time,vetoed as F pri",
+      "",
+      170
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "../notes/learn/vetoed-props",
+      "held_paper\\|def paper_item\\|VP\\.axe\\|VP\\.bottle\\|VP\\.match",
+      "",
+      3447
+     ],
+     [
+      35,
+      "film",
+      "miss",
+      "/home/user/Animation-/source/vetoed.py",
+      "import\\|PR\\b",
+      "",
+      1166
+     ],
+     [
+      36,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py notes/*.tsv guides/*.md",
+      "prop_sheet_rule",
+      "",
+      7797
+     ],
+     [
+      37,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py guides/film-quality-rules.md",
+      "kittests_proposals",
+      "",
+      2239
+     ],
+     [
+      39,
+      "film",
+      "after show",
+      "/home/user/Animation-/notes/learn/vetoed-props /home/user/Animation-/source/veto",
+      "cd /home/user/Animation-/notes/learn/vetoed-props && for f in bottle_fall_item b",
+      "",
+      743
+     ],
+     [
+      42,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py notes/learn/vetoed-props/pourmatch.py",
+      "box_prop\\|match_prop\\|bottle_prop",
+      "",
+      1017
+     ],
+     [
+      44,
+      "other",
+      "shared:propsheet.py",
+      "notes/vetoed.md source/propsheet.py",
+      "^| The bill | NEW prop",
+      "",
+      248
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -15 import sys; sys.path.insert(0,'source') import",
+      "",
+      115
+     ],
+     [
+      48,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "time python3 source/propsheet.py sheet vetoed \"Kerosene bottle\" 2>&1 | tail -2",
+      "",
+      104
+     ],
+     [
+      51,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/kittests.py",
+      "cp source/propsheet.py /tmp/claude-0/s/971513553533/scratchpad/propsheet.new.py ",
+      "",
+      545
+     ],
+     [
+      53,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "touching",
+      "",
+      611
+     ],
+     [
+      54,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL|kittests:",
+      "",
+      267
+     ],
+     [
+      55,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "100",
+      "",
+      1925
+     ],
+     [
+      57,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 488,520p source/kittests.py",
+      "",
+      2128
+     ],
+     [
+      58,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL|kittests:|NEW RED",
+      "",
+      535
+     ],
+     [
+      59,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL|passed|failed",
+      "",
+      370
+     ],
+     [
+      60,
+      "other",
+      "shared:override.py",
+      "source/kittests*.py source/override.py",
+      "def override_word",
+      "",
+      708
+     ],
+     [
+      62,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/rule-history.md",
+      "^| 100 \\|^| *100 *|",
+      "",
+      1180
+     ],
+     [
+      63,
+      "other",
+      "guides",
+      "guides/rule-history.md",
+      "sed -n 249p guides/rule-history.md; sed -n 226,240p guides/rule-history.md | cut",
+      "",
+      2031
+     ],
+     [
+      66,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "'sendgate'",
+      "",
+      624
+     ],
+     [
+      67,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "^LOOK",
+      "",
+      251
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q FETCH_HEAD 2>",
+      "",
+      133
+     ],
+     [
+      74,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py end --film vetoed 2>&1 | head -30",
+      "",
+      537
+     ],
+     [
+      75,
+      "other",
+      "shared:placed.py",
+      "source/placed.py notes/vetoed.md",
+      "^| not kit |",
+      "",
+      780
+     ],
+     [
+      76,
+      "other",
+      "shared:placed.py",
+      "guides/kit-catalogue.md source/placed.py",
+      "cover.py\\|world.py",
+      "",
+      1703
+     ],
+     [
+      77,
+      "other",
+      "shared:placed.py",
+      "guides/kit-catalogue.md source/placed.py source/world.py source/handover.py",
+      "python3 - <<'EOF' p='guides/kit-catalogue.md' L=open(p).read().split('\\n') i=nex",
+      "",
+      51
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Kit catalogue: placed.py's line (handover check) C",
+      "",
+      58
      ]
     ]
    },
@@ -13579,20 +17484,21 @@
  ],
  "checks": {
   "pre-flight": {
-   "runs": 5,
-   "faults": 34,
+   "runs": 6,
+   "faults": 46,
    "kinds": {
     "ACTING": 1,
     "EFFECT SHAPES": 2,
     "S7": 1,
     "drawing": 9,
     "house style": 3,
-    "rule 38": 3,
+    "rule 38": 5,
     "rule 75": 1,
     "seenchecks COULD NOT TEST": 2,
     "solid room COULD NOT TEST": 10,
     "rule 57": 1,
-    "clipcheck": 1
+    "clipcheck": 1,
+    "other": 10
    }
   }
  },

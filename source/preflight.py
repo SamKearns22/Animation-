@@ -125,12 +125,19 @@ def probe(t, draw):
     w0 = len(waivers.LOG)
     err, pic = None, None
     handcheck.begin()
+    import placed                                   # which camera drew the frame (placed.py: the shot's, or a fault)
+    placed.start()
+    placed.USED.clear()
     try:
         pic = draw(t)
     except Exception as e:
         err = (str(e), isinstance(e, ValueError), traceback.format_exc())
+    cam_bad = placed.frame_camera_fault(film, t)
+    placed.stop()
     hands = handcheck.end(t, F.CONTEXT['where'])    # rule 41: every arm ends in a visible hand
     turned = viewchecks.turn_faults(kitchecks.POSES[p0:], _TURNED)   # rule 20: every held prop through every view
+    if cam_bad:
+        turned = list(turned) + [cam_bad]
     del kitchecks.POSES[p0:]
     heads = (sorted(set(turnhead.SEEN[s0:])), sorted(set(turnhead.MISSING[m0:])))   # Job I faces: turned heads drawn
     generic = sorted(set(turnhead.GENERIC[g0:]))
@@ -681,6 +688,10 @@ def main():
         import mounts
         shared += mounts.check()
     shared += kitchecks.marks(film)             # rule 13: marks on real surfaces
+    import permanence                           # Sam, 17 Dec (Vetoed): nothing drawn goes missing on its own
+    shared += permanence.faults(film)
+    if hasattr(film, 'people_at'):
+        print('Checks: ' + permanence.ran_line())   # what went on purpose, and why (never in silence)
     shared += kitchecks.sounds(film)            # rule 13: a sound tied to a thing only with it in frame, once a hit
     shared += hookcheck.faults(film)            # the Hook Text clear of the signs and readouts listed
     import setcheck

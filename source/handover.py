@@ -15,6 +15,9 @@ MAP
                      not carry (asks(): each sentence of a message is one ask; carried(): a notes line holds most of
                      its words, and its note number when it has one: note 47's 'face' half), (3) "clip sent" with no
                      file sent, (4) an 'override' Sam never typed (chat 5 read "don't stop for any Y" as one)
+  table ............ in end (Vetoed lessons fix 4, Sam's Y 18 Dec): each NOTE of Sam's (a time, or a word for what looked
+                     wrong: is_note) needs its own row in the film's one notes table, "should have caught" and "given
+                     before" filled (table_faults; STOP lines), side chats included
   start ............ first thing in the next chat: `start PARENT_SESSION` reads the saved log from (1) and runs (2)
                      against the notes as they stand; a chat with no log falls back to `dump`
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
@@ -423,6 +426,101 @@ def check(tr, lines, old=None):
                 tag = f'note {note}' if note else t[11:16]
                 faults.append(f'NOT CARRIED {tag}: "{a[:100]}" (no line in the notes holds it)')
     return faults
+
+
+# Vetoed lessons fix 4 (Sam's Y, 18 Dec): Vetoed's cost record counted 0 notes and its table held 2 (the tie): the
+# notes Sam gave in the side chats (axe, pour, walk-in, fish eyes, chair jump, the 15-16 s glitch, the bottle) were
+# "carried" by a side file or a loose line, so "what should have caught it?" and "has Sam said it before?" were never
+# asked. Every chat on a film (side chats too: practice, final, tie) writes each note of Sam's as a ROW of that film's
+# one notes table (notes/FILM.md, "## Notes"), with both answered; the end check stops until it has.
+NOTE_SIGN = re.compile(r'(?i)\b\d+(\.\d+)?\s*(-\s*\d+(\.\d+)?\s*)?(s|secs?|seconds)\b|\bseconds?\s+\d|\b(glitch\w*|'
+                       r'pops? (in|out|up)|popping|vanish\w*|disappear\w*|clipping(?! checks?)|(goes|went|going|cuts?) through|'
+                       r'jump(s|ed|ing)?|small(er)?|bigger|far away|too (big|small|far|close|fast|slow|high|low|stiff)|'
+                       r'wrong|odd|weird|strange|freak\w*|fish|stiff|floating|cut off|out of (frame|shot)|backwards|'
+                       r'upside down)\b')
+SEED = re.compile(r'Read CLAUDE\.md|handover\.py start|READ THIS FIRST')   # a parent chat's opening prompt, not Sam
+GIVEN = re.compile(r'(?i)\b(new kind|seen before|given before|said before|choice)\b')
+
+
+def is_note(text):
+    """Sam's message remarks on what he saw (a time, or a word for what looked wrong): a note, not an answer."""
+    return bool(NOTE_SIGN.search(text))
+
+
+def the_film(film):
+    """A film's name when it is a film (its story file exists), else None (a process job, a tool job)."""
+    return film if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')) else None
+
+
+def table_rows(notes_path):
+    """The rows of the film's one notes table (under "## Notes"), each a list of its cells; header and rule left out."""
+    rows, inside = [], False
+    for ln in open(notes_path, encoding='utf-8'):
+        if ln.startswith('## '):
+            inside = ln.strip() == '## Notes' or ln.startswith('## Notes ')
+            continue
+        if inside and ln.startswith('|'):
+            cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+            if cells and cells[0] not in ('#', '') and not set(cells[0]) <= set('-: '):
+                rows.append(cells)
+    return rows
+
+
+def table_faults(tr, film, old=None, path=None):
+    """STOP lines: each note of Sam's in this chat with no row in the film's one notes table, or a row with
+    "should have caught" or "given before" (new kind / seen before / choice) left blank."""
+    film = the_film(film)
+    if not film:
+        return []
+    p = path or os.path.join(ROOT, 'notes', f'{film}.md')
+    if not os.path.exists(p):
+        return [f'STOP: {film} has no notes file notes/{film}.md for its notes table']
+    rows = table_rows(p)
+    lines = [' | '.join(r) for r in rows]
+    by_line = dict(zip(lines, rows))
+    by_norm = {_norm(k): v for k, v in by_line.items()}
+    faults = []
+    for t, who, text, _ in tr:
+        text = '\n'.join(x for x in text.splitlines() if not x.startswith('(handover log:'))
+        if who != 'sam' or not is_note(text) or SEED.search(text):
+            continue
+        o = old(t) if callable(old) else old
+        new = None if o is None else set(lines) - set(o)
+        for note, a in asks(text):
+            if not is_note(a) and len(asks(text)) > 1:
+                continue
+            ln = carried(a, lines, None, new)        # Sam's own numbering (his "1." answers) is not the table's
+            tag = f'note {note}' if note else t[11:16]
+            if not ln or ln == 'no words':
+                faults.append(f'STOP: NO NOTES ROW {tag}: "{a[:90]}" (add its row to the "## Notes" table of '
+                              f'notes/{film}.md: should have caught, given before; Vetoed lessons fix 4)')
+                continue
+            cells = by_line.get(ln) or by_norm.get(_norm(ln), [])
+            caught = cells[5] if len(cells) > 5 else ''
+            if not caught or not GIVEN.search(ln):
+                faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "should have caught" and "new kind" / '
+                              '"seen before" / "choice" (given before?)')
+    return faults
+
+
+def _table_run(tr, film):
+    f = the_film(film)
+    seen = {}
+    old = (lambda t: seen.setdefault(t, _rows_before(f, t))) if f else None
+    return table_faults(tr, film, old)
+
+
+def _rows_before(film, when):
+    """The table's rows as they stood just before `when`, from git (None: git has no copy)."""
+    rel = f'notes/{film}.md'
+    c = subprocess.run(['git', '-C', ROOT, 'log', '--all', '-1', '--format=%H', f'--before={when}', '--', rel],
+                       capture_output=True, text=True).stdout.strip()
+    if not c:
+        return None
+    import tempfile
+    q = os.path.join(tempfile.mkdtemp(), 'old.md')
+    open(q, 'w').write(subprocess.run(['git', '-C', ROOT, 'show', f'{c}:{rel}'], capture_output=True, text=True).stdout)
+    return [' | '.join(r) for r in table_rows(q)]
 
 
 def _film_notes(film, notes=None):
@@ -1031,10 +1129,16 @@ def main(argv):
             import ledger
             film = ledger.film_of(rec)
         nf = opt('--notes')
-        checks = [('notes', lambda: _run(turns(rec), film, nf))]     # Sam, 7 Dec: only this one stays
+        checks = [('notes', lambda: _run(turns(rec), film, nf)),     # Sam, 7 Dec: only this one stays
+                  ('notes table', lambda: _table_run(turns(rec), film))]   # Vetoed lessons fix 4 (Sam's Y, 18 Dec)
         if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
             import catalogue                                            # a film's new build with no kit list row
             checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
+        if film and os.path.exists(os.path.join(ROOT, 'source', film.replace('-', '_') + '.py')) and \
+                os.path.exists(os.path.join(ROOT, 'notes', film + '.md')):   # a film being built: is every check
+            import ready                                                    # filled in at this stage? (advice,
+            checks.append(('ready', lambda: [x for x in ready.card(film.replace('-', '_'))   # rule 93; Sam, 17 Dec)
+                                             if x.startswith('NOT READY')]))
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
         return report(faults, f'(end of chat, {film})')
