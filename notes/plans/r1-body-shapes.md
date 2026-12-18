@@ -149,3 +149,4 @@ joins: heavy man, stocky man, pear, jacked woman; front, turned, seated).
   close-1/2 (arm meets body, full size), muscle.jpg (jacked seated: the 3D muscle number barely shows; kept on).
 - Still named, not fixed: heavy man's seated arms over his belly sides; the chair showing by the pear's seated waist;
   far shoulder bump turned (the kit's own). Crowds and the size check are step 4; clothes over the shape step 3.
+- Sam, 18 Dec: "Y" to step 3. Opened as a fresh chat (Opus high) from this handover.
