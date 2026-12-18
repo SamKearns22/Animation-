@@ -9117,79 +9117,80 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.75,
+   "cost": 2.01,
    "src": "estimate",
    "sid": "session_01U3pKR3EUpXiaGtV2JGRhJT",
-   "steps": 108,
-   "hist_k": 202,
+   "steps": 143,
+   "hist_k": 232,
    "kinds": {
-    "film-file search": 14.9,
-    "tool search": 19.3,
+    "film-file search": 13.2,
+    "tool search": 17.6,
     "page.py": 0.2,
-    "renders": 1.5,
-    "pictures": 3.5,
-    "start-up and handover tools": 0.2,
-    "edit results": 0.9,
-    "small shell commands (listing, moving, copying)": 1.0,
-    "app tools (chats, files sent)": 1.1,
+    "renders": 2.4,
+    "pictures": 4.3,
+    "start-up and handover tools": 0.1,
+    "edit results": 0.7,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "app tools (chats, files sent)": 2.3,
     "git and saving": 0.1,
-    "Claude's words (thinking and writing)": 31.9,
-    "start-up reading": 19.0,
-    "messages and reminders": 6.4
+    "Claude's words (thinking and writing)": 33.3,
+    "start-up reading": 17.7,
+    "messages and reminders": 7.3
    },
    "calls": {
-    "film-file search": 29,
-    "tool search": 53,
+    "film-file search": 33,
+    "tool search": 62,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 1,
-    "pictures": 10,
-    "other": 15
+    "renders": 5,
+    "pictures": 14,
+    "other": 24
    },
    "split": {
-    "usd": 5.4131,
-    "total": 5.4131,
+    "usd": 7.3518,
+    "total": 7.3518,
     "floor_k": 44,
     "blocks": {
-     "carried history": 31.3,
-     "new writes": 23.4,
-     "Claude's words": 22.8,
-     "start-up floor": 22.5
+     "carried history": 38.0,
+     "Claude's words": 21.2,
+     "start-up floor": 20.4,
+     "new writes": 20.4
     },
     "origins": {
-     "Claude's words": 37.8,
-     "start-up floor": 22.5,
-     "result: tool search": 15.2,
-     "result: film-file search": 10.3,
-     "messages and reminders": 7.6,
-     "result: pictures": 4.6,
-     "result: other": 1.4,
+     "Claude's words": 38.3,
+     "start-up floor": 20.4,
+     "result: tool search": 14.7,
+     "result: film-file search": 9.8,
+     "messages and reminders": 8.4,
+     "result: pictures": 5.8,
+     "result: other": 1.9,
      "Claude's edits": 0.5,
+     "result: renders": 0.1,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 22.5,
-     "thinking": 14.8,
-     "writing code": 8.9,
+     "start-up reading (rules, tools, first files)": 20.4,
+     "thinking": 13.4,
      "commands": 8.6,
-     "reading kit code": 8.1,
-     "reading notes": 6.7,
-     "reading film code": 6.3,
-     "our hooks (start-up, checks after each step)": 6.3,
-     "looking at pictures": 4.6,
-     "writing notes": 3.7,
-     "small shell commands (listing, moving, copying)": 2.8,
-     "messages to Sam": 2.1,
-     "reading guides": 0.8,
-     "the app's notices and reminders": 0.8,
+     "writing code": 8.1,
+     "reading kit code": 7.9,
+     "our hooks (start-up, checks after each step)": 6.7,
+     "reading notes": 6.5,
+     "reading film code": 6.1,
+     "looking at pictures": 5.8,
+     "writing notes": 4.9,
+     "small shell commands (listing, moving, copying)": 2.6,
+     "messages to Sam": 2.5,
+     "helper and chat prompts": 1.2,
+     "the app's notices and reminders": 1.0,
+     "app tools (chats, files sent)": 1.0,
      "tool lookups": 0.8,
-     "app tools (chats, files sent)": 0.5,
-     "background-job notices": 0.5,
+     "reading guides": 0.8,
+     "background-job notices": 0.6,
      "renders": 0.4,
-     "helper and chat prompts": 0.3,
+     "start-up and handover tools": 0.3,
      "git and saving": 0.1,
-     "start-up and handover tools": 0.1,
      "running checks and tools": 0.1
     },
     "leftover": 0.0
@@ -9202,49 +9203,51 @@
      [
       "notes/dumbsday.md",
       3.4,
-      0.0878
+      0.109
      ],
      [
       "source/dumbsday.py",
       3.1,
-      0.0791
+      0.0987
      ],
      [
       "source/vetoed.py",
       1.2,
-      0.0295
+      0.0369
      ],
      [
       "source/coaster.py",
       0.4,
-      0.0092
+      0.0114
      ],
      [
       "source/coaster_practice.py",
       0.4,
-      0.0092
+      0.0114
      ]
     ],
-    "base_pct": 15.9
+    "base_pct": 15.6
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 29
+     "no show": 33
     },
     "other": {
-     "other": 22,
-     "shared:handover.py": 2,
+     "other": 26,
+     "shared:handover.py": 3,
      "film notes": 5,
      "shared:coaster.py": 2,
      "shared:vetoed.py": 4,
      "shared:midterminal_set.py": 1,
      "shared:people.py": 1,
-     "shared:rough.py": 9,
+     "shared:rough.py": 10,
      "shared:coaster_practice.py": 3,
      "shared:ready.py": 2,
      "shared:views.py": 1,
-     "shared:touching.py": 1
+     "shared:touching.py": 1,
+     "shared:people_heroes.py": 2,
+     "guides": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -9986,6 +9989,123 @@
       "git add notes/phone && git commit -qm \"Dumbsday: phone-look records Co-Authored-",
       "",
       1
+     ],
+     [
+      109,
+      "film",
+      "before show",
+      "source/dumbsday_plan.py source/dumbsday.py",
+      "('D', 6.0",
+      "",
+      2095
+     ],
+     [
+      111,
+      "film",
+      "before show",
+      "story/dumbsday-board.txt",
+      "Sam Wilson close",
+      "",
+      436
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 -c \" import dumbsday as D, body, burnham body.SS=D.B.SS=burn",
+      "",
+      31
+     ],
+     [
+      114,
+      "film",
+      "before show",
+      "notes/dumbsday.md story/dumbsday-board.txt source/dumbsday_plan.py source/dumbsd",
+      "Sam picked 1 (close-ups)",
+      "",
+      1
+     ],
+     [
+      118,
+      "other",
+      "shared:people_heroes.py",
+      "notes/dumbsday.md source/people_heroes.py",
+      "costume",
+      "",
+      2518
+     ],
+     [
+      119,
+      "other",
+      "shared:people_heroes.py",
+      "source/people_heroes.py source/*.py source/cloth.py",
+      "thor_cape",
+      "",
+      1296
+     ],
+     [
+      120,
+      "film",
+      "before show",
+      "source/dumbsday.py",
+      "python3 - <<'EOF' p='source/dumbsday.py' s=open(p).read() old=\"\"\" pts = V.person",
+      "",
+      31
+     ],
+     [
+      122,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "cd /home/user/Animation- && timeout 1700 python3 source/rough.py board dumbsday ",
+      "",
+      205
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git log --oneline -2; for i in 1 2 3; do git push ",
+      "",
+      274
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      189
+     ],
+     [
+      132,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 900 python3 source/handover.py end --film dumbsday 2>&1 | tail -40",
+      "",
+      2988
+     ],
+     [
+      134,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## \\|^### ",
+      "",
+      205
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A notes story source animations 2>/dev/null;",
+      "",
+      30
      ]
     ]
    },
