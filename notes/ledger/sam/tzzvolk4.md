@@ -12,3 +12,6 @@ You are making Pedro Pascal out to be a very unhandsome person, and he is very h
 ### 2026-12-18T17:15:18
 Otherwise use B for the rest
 
+### 2026-12-18T17:17:23
+open the next chat for the shot board
+
