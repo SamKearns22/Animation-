@@ -70,7 +70,7 @@ def _slot(bn):
 
 def rest(sp):
     R0 = SSE.rest(sp)                           # the build's mesh, skeleton, trouser shell (shared with solid_seat)
-    key = tuple(sorted(R0['build'].items()))
+    key = (tuple(sorted(R0['build'].items())), R0.get('seat_scale'))   # R1: a shape's seat (bodyshape.seat_rest)
     if key in _R:
         return _R[key]
     import mesh_sdf as MSD

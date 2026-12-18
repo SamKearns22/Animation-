@@ -646,33 +646,8 @@ def _built_outline(sp, view, bottom, o, fig):
     sw = sp.get('shoulders', 150)
     if view in ('front', 'back'):
         return B.front_outline(sw, bottom, o, fig, sp.get('arm_w', 30.0), B.seat_hem(sp))
-    if view == 'side':
-        d = 0.6 * sw
-        if fig == 'woman':
-            pts = [(-34, -8), (-d * 0.92, 22), (-d * 0.98, 130), (-d * 0.84, 270), (-d * 1.04, 380), (-d * 0.98, bottom),
-                   (d * 0.92, bottom), (d * 0.86, 290), (d * 0.84, 250), (d * 1.2, 150), (d * 1.0, 90), (d * 0.86, 30),
-                   (30, -6)]
-        elif fig == 'female':                     # Open Wounds: the bust, the waist at 225, the seat out at 350
-            pts = [(-34, -8), (-d * 0.92, 22), (-d * 0.98, 120), (-d * 0.82, 225), (-d * 1.1, 350), (-d * 1.08, bottom),
-                   (d * 0.96, bottom), (d * 0.9, 330), (d * 0.8, 225), (d * 1.24, 140), (d * 1.04, 80), (d * 0.86, 30),
-                   (30, -6)]
-        elif fig == 'straight':                   # Open Wounds chat 6 (Kemi, measured front only: no side photo):
-            # between 'female' and the house side, each dip scaled by the front's (waist 0.85 not 0.70): the bust,
-            # a shallow waist at 275, the seat a little out at 400
-            # Chat 7: the back's own curve deeper (in at the small of the back 0.92 -> 0.84, the seat out 1.03 -> 1.1;
-            # the upper back slimmer, 0.94/1.0 -> 0.88/0.93: seated, a deep upper back read as a hunch, "bulky")
-            # and the bust lower and fuller (1.2 at 145 -> 1.26 at 165): a woman's profile is curved even when her
-            # front is straight (no side photo of her: a woman's general profile, never her front widths, which
-            # stay as measured); the blind judge, turned and seated: "blocky, straight back and torso, no curves"
-            pts = [(-34, -8), (-d * 0.88, 22), (-d * 0.93, 120), (-d * 0.84, 275), (-d * 1.1, 400), (-d * 1.04, bottom),
-                   (d * 0.96, bottom), (d * 0.94, 340), (d * 0.9, 260), (d * 1.26, 165), (d * 1.04, 80), (d * 0.86, 30),
-                   (30, -6)]
-        elif fig == 'stout':                      # Patriots 5: the belly out in front, round under the chest
-            pts = [(-34, -8), (-d * 0.96, 22), (-d * 1.06, 130), (-d * 0.94, 320), (-d * 0.94, bottom), (d * 1.12, bottom),
-                   (d * 1.38, 400), (d * 1.42, 300), (d * 1.26, 190), (d * 1.16, 120), (d * 0.92, 30), (30, -6)]
-        else:
-            pts = [(-34, -8), (-d * 0.96, 22), (-d * 1.06, 130), (-d * 0.92, 320), (-d * 0.92, bottom), (d * 0.94, bottom),
-                   (d * 0.94, 300), (d * 1.18, 150), (d * 0.92, 30), (30, -6)]
+    if view == 'side':                            # R1 step 2: the build's side points are its description's
+        pts = BS.side_points(fig, 0.6 * sw, bottom)   # (bodyshape.SHAPES; the older builds' word for word)
         out = curve(pts, 3)
         if B.seat_hem(sp):                        # chat 7: a short jacket's seat runs into the thighs, at the back
             out = _seat_into_thighs(sp, out, view, bottom)   # and the front (was square corners: boxy shorts)
@@ -682,6 +657,8 @@ def _built_outline(sp, view, bottom, o, fig):
     for (x0, y0), (x1, y1) in zip(base, base[1:] + base[:1]):
         n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 18))
         dense += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n)]
+    if BS.SHAPES[fig].get('turned') == 'oval' and view in ('three', 'three_back'):
+        return BS.turned_oval(sp, view, bottom, o, fig, sys.modules['views'], B)   # R1: width and depth
     hem = B.seat_hem(sp)
     if fig in TURNED_SIDE and view in ('three', 'three_back'):
         # Open Wounds chat 6 (the blind judge: Kemi three-quarter "boxy straight torso, no waist", May "fairly
@@ -770,15 +747,15 @@ def _seat_into_thighs(sp, out, view, bottom):
             x = x + ((te[0] if x < mid else te[1]) - x) * f
         res.append((x, y))
     return res
-TURNED_SIDE = {'female': 0.7, 'straight': 0.7, 'stout': 0.8}
+TURNED_SIDE, TURNED_BUST, TURNED_BUST_Y, TURNED_BUST_SD = BS.turned_tables()   # R1 step 2: from the descriptions
 # Open Wounds chat 7 (the blind judge, Kemi three-quarter: "straight side-on body with no waist"; measured: her
 # turned front edge ran straight in from the shoulder, 124 to 90, under the near arm, which covers 89-116 there:
 # the side shape's bust is barely deeper than the house man's chest, d 1.20 against 1.18, so turned it never showed).
 # Turned, a woman's bust stands out in front of the near arm (her walking photo, a little turned: the white top's
 # curve ahead of her arm): a bump on the front edge only, at the bust's height. Units: the body's.
-TURNED_BUST = {'female': 27.0, 'straight': 30.0, 'stout': 0.0}
-TURNED_BUST_Y = {'female': 145.0, 'straight': 170.0, 'stout': 170.0}   # at each build's own bust (the side shapes': 'female' 140,
-TURNED_BUST_SD = {'female': 52.0, 'straight': 42.0, 'stout': 42.0}    # 'straight' 165); at 170 May's waist already narrowed behind the arm.
+#
+# at each build's own bust (the side shapes': 'female' 140,
+# 'straight' 165); at 170 May's waist already narrowed behind the arm.
 # Chat 9 (handover's known fault: May turned, the bump 28 at 140 over SD 42 read pointed, a cone): 'female' wider,
 # 27 over SD 52 at 145, so the front edge swells and eases back into the waist. 22 over SD 62 (softer still) lost her
 # to the blind judges (three-quarter woman 2: "neutral"); 27/52 brought it back to 3 from all three (record v6b)    # how much of the side's shape a three-quarter edge carries

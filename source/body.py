@@ -623,28 +623,11 @@ def ink_units(p):
 # the shoulders. None is the house body (the sides out to sw + 6 at 200, then in to the hem): every film before keeps it.
 # 'man': a broad chest tapering to the waist (the game's Jason: waist 0.78 of the shoulders); 'woman': a chest
 # narrower than the shoulders, a real waist (Lucia: 0.63) and hips back out to the hem (0.85, rule: hips 15% under).
-FIGS = {'man': ((110, 0.98), (190, 0.92), (300, 0.81), (420, 0.85)),
-        'woman': ((100, 0.95), (170, 0.86), (275, 0.67), (360, 0.80), (430, 0.85)),
-        # 'female' (Open Wounds chat 4, 23 Nov; Sam's note 5 "I'm not sure we have female bodies?"): the body every
-        # person marked `woman` gets. Measured from sewing-pattern size charts (notes/learn/womans-build/learn.md):
-        # hips as wide as the shoulders (charts about 1.0; 'woman' above had a man's 0.80), the waist higher (about
-        # 225 below the neck) at 0.70, the bust 0.92; the jacket shaped over the hip and in a little to the hem.
-        'female': ((100, 0.92), (150, 0.86), (225, 0.70), (300, 0.86), (370, 0.96), (430, 0.95)),
-        # 'straight' (Open Wounds chat 6, 24 Nov; Sam's note 7 "Kemi Badenoch just does not have that body. Looks good
-        # for May though!" and "I don't think Kemi Badenoch is 'slimmer' than Theresa May"): a woman's straighter,
-        # fuller build, MEASURED from her own photos (notes/learn/kemi-build/measures.json, Sam's three photos):
-        # widths over the outer shoulder (arm tops) put in body units (outer shoulder = 2 (sw + 20.5), depth below
-        # the collar in the same units; the photos' depths land on the body's own: bust 199, waist 273, hip 482):
-        # bust 0.87, the waist barely in (0.85, and low: at the elbow, 275), the hips the widest part (0.97, at the
-        # hip joint), wider than the chest; a man's box is widest at the chest (1.04) and narrows to the hip (0.85);
-        # 'female' pinches to 0.70 just under the bust (the hourglass Sam said is May's; Kemi's photo: 0.76 there).
-        'straight': ((100, 0.92), (200, 0.87), (275, 0.85), (470, 0.97)),
-        # 'stout' (Patriots 5, 27 Nov; Sam's note: "strange vertical lines in the belly area": the Patriot's belly was
-        # Patriots 3's swell pieces drawn over a body they no longer fitted): a thick-set man's belly in the body's own
-        # outline, widest over the belly (300), the jacket's hem wide; the side view's belly out in front (views_c).
-        'stout': ((110, 0.99), (200, 1.0), (300, 1.06), (420, 1.0))}
-FIG_HEM = {'female': 0.92, 'straight': 0.96, 'stout': 0.94}   # the hem's width over the shoulders (else HEM)
-WOMEN_FIGS = ('female', 'straight', 'woman')   # the builds a woman is drawn on (castsheet's build check)
+import bodyshape as _BS                         # R1 step 2 (18 Dec): every build is ONE description in bodyshape.py
+# (the comments that stood here, on how each build was measured, are kept word for word in notes/archive/body-figs.md)
+FIGS = _BS.figs()
+FIG_HEM = _BS.fig_hems()                        # the hem's width over the shoulders (else HEM)
+WOMEN_FIGS = ('woman',) + _BS.women_legs()      # the builds a woman is drawn on (castsheet's build check)
 
 
 def fig_half(fig, y, sw, bottom, hem=None):
@@ -668,7 +651,7 @@ SEAT_BACK_CORNER = False   # True: chat 14's seat back line round the flat botto
 
 def seat_hem(sp):
     """The hem width a person's outline ends on (None: the build's own)."""
-    return SEAT_HEM if sp.get('jacket_hem') and sp.get('figure') in ('female', 'straight') else None
+    return SEAT_HEM if sp.get('jacket_hem') and (_BS.of(sp) or {}).get('seat_hem') else None
 
 
 def trouser_seat(p, sp, body, view_bottom, thighs=None, r7=False, rear=False):

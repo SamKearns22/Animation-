@@ -91,11 +91,21 @@ def build(sp):
     """MakeHuman's build numbers from the kit spec (no new numbers to tune per person: woman/man, age band)."""
     w = woman(sp)
     age = 0.75 if str((sp.get('kit_house') or {}).get('age', {}).get('age') or '') >= '60' else 0.55
-    return dict(gender=0.0 if w else 1.0, age=age, muscle=0.5, weight=0.55 if w else 0.5, height=0.5,
-                proportions=0.5)
+    import bodyshape as BS                     # R1 step 2: a new film's jacked shapes take their own 3D muscle
+    return BS.seat_build(sp, dict(gender=0.0 if w else 1.0, age=age, muscle=0.5, weight=0.55 if w else 0.5,
+                                  height=0.5, proportions=0.5))
 
 
 def rest(sp):
+    """The rest body for this build, its legs, hips and seat from a new film's shape description (R1 step 2, route
+    T: bodyshape.seat_scale; step 1's blind judge kept it over the 3D body's own weight)."""
+    import bodyshape as BS
+    R = _rest_built(sp)
+    sc = BS.seat_scale(sp)
+    return BS.seat_rest(R, sc, _cloth) if sc else R
+
+
+def _rest_built(sp):
     """The rest body for this build (cached by build): MakeHuman decimetres, y up, face +z."""
     b = build(sp)
     key = tuple(sorted(b.items()))
