@@ -292,3 +292,5 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   thor: no pose or places camera yet).
 - The sheet's own grain reads 0 to the send check (each tile already carries the paper look; the white tiles
   dilute it): same as the earlier head sheets.
+- Sam picked A (18 Dec): references/faces/pugh/pick (picked A, by Sam), people file cut dd_yelena_a. Yelena's head is
+  done; the costume chat owns her suit.
