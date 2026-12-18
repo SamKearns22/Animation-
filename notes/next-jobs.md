@@ -10,6 +10,13 @@ For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 
+## Rule 100's wider reach (Sam's Y, 18 Dec; tool job, process cost; chat session_01U3pKR1GrdZTZn5pqSyVYLH): steps 1-2 done, WAITING on Sam
+- Step 1 (read-only): all four plan tables read (vetoed 23 rows, coplifting 12, huangderful 12, dwpd 8: dwpd's is the older 4-column "Estimate" table). Only Vetoed marks props ("NEW prop": Axe, Kerosene bottle, Matchbox and match = 3). The bill ("NEW, small"), Coplifting's bag for life (in a cast row) and DWP'd's note and bin (no row) are props the tool cannot tell apart: the format is too loose outside Vetoed.
+- Proposed (asked Sam, not changed): every prop row's KNOWN/NEW cell starts "NEW prop" or "KNOWN prop", one prop per row; the template line says so.
+- Step 2: notes/learn/process/propsheet-plan-reach-demo.py (read-only): today the send gate passes a Vetoed picture (propsheet.film_of finds no places file, so faults() never runs); the wider reach refuses it for all three props (no photo line, no sheet).
+- Honest limit: note 10 (pistol) was a KNOWN reused prop and a size choice; the wider reach (NEW only) would not have caught it. It covers note 9.
+- Step 3 on Sam's Y: plan rows feed propsheet.uses/faults; code_key for a plan prop = hash of its drawing file (named in the row once built); send_faults finds films by notes/FILM.md too; kittest plan_props_reach (old reach misses a plan prop drawn in a film's own file); Vetoed's three are NEW (not added to props-before.txt). Estimated cost: one photo line, one sheet, one look per new prop (unmeasured; about 0.1% of a week each).
+
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
 - DONE 17 Dec (in the kit, guides/acting-set.md "Uncanny guards"): head shake pupils ride with the face (no

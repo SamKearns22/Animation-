@@ -16069,73 +16069,74 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.76,
+   "cost": 1.02,
    "src": "estimate",
    "sid": "session_01U3pKQz1imyi8EDHnZ7c8DS",
-   "steps": 67,
-   "hist_k": 223,
+   "steps": 86,
+   "hist_k": 269,
    "kinds": {
-    "film-file search": 0.3,
-    "tool search": 29.6,
+    "film-file search": 0.2,
+    "tool search": 30.1,
     "page.py": 0.7,
-    "renders": 1.1,
+    "renders": 1.0,
     "pictures": 0.1,
-    "app tools (chats, files sent)": 4.0,
-    "reading notes": 6.2,
-    "reading chat records": 5.1,
-    "Claude's words (thinking and writing)": 33.9,
-    "start-up reading": 14.2,
-    "messages and reminders": 4.7
+    "app tools (chats, files sent)": 5.7,
+    "reading notes": 4.8,
+    "reading chat records": 4.5,
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 12.7,
+    "messages and reminders": 5.1
    },
    "calls": {
     "film-file search": 1,
-    "tool search": 44,
+    "tool search": 58,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
     "renders": 1,
     "pictures": 1,
-    "other": 20
+    "other": 24
    },
    "split": {
-    "usd": 2.7843,
-    "total": 2.7843,
+    "usd": 3.7317,
+    "total": 3.7317,
     "floor_k": 57,
     "blocks": {
-     "Claude's words": 36.3,
-     "new writes": 23.6,
-     "start-up floor": 22.0,
-     "carried history": 18.1
+     "Claude's words": 35.3,
+     "carried history": 23.0,
+     "new writes": 22.4,
+     "start-up floor": 19.4
     },
     "origins": {
-     "Claude's words": 52.6,
-     "start-up floor": 22.0,
-     "result: tool search": 10.8,
-     "messages and reminders": 7.3,
+     "Claude's words": 53.4,
+     "start-up floor": 19.4,
+     "result: tool search": 12.6,
+     "messages and reminders": 7.7,
      "result: other": 4.6,
-     "result: renders": 1.8,
+     "result: renders": 1.6,
      "result: page.py": 0.7,
      "result: pictures": 0.1
     },
     "named": {
-     "thinking": 31.7,
-     "start-up reading (rules, tools, first files)": 22.0,
-     "writing code": 12.2,
-     "reading notes": 8.8,
-     "our hooks (start-up, checks after each step)": 7.2,
-     "commands": 5.4,
-     "start-up and handover tools": 4.0,
-     "reading chat records": 2.9,
-     "messages to Sam": 2.8,
+     "thinking": 31.3,
+     "start-up reading (rules, tools, first files)": 19.4,
+     "writing code": 12.1,
+     "reading notes": 10.8,
+     "our hooks (start-up, checks after each step)": 7.5,
+     "commands": 5.6,
+     "start-up and handover tools": 3.6,
+     "messages to Sam": 3.3,
+     "reading chat records": 2.8,
      "small shell commands (listing, moving, copying)": 0.8,
-     "running checks and tools": 0.7,
-     "writing notes": 0.6,
+     "helper and chat prompts": 0.7,
+     "running checks and tools": 0.6,
+     "writing notes": 0.4,
+     "app tools (chats, files sent)": 0.3,
      "reading guides": 0.2,
      "reading kit code": 0.2,
-     "app tools (chats, files sent)": 0.2,
+     "the app's notices and reminders": 0.2,
      "renders": 0.1,
-     "looking at pictures": 0.1,
-     "the app's notices and reminders": 0.1
+     "looking at pictures": 0.1
     },
     "leftover": 0.0
    },
@@ -16145,97 +16146,117 @@
     "work_pct": null,
     "reads": [
      [
+      "notes/archive/dwpd-notes.md",
+      6.8,
+      0.034
+     ],
+     [
       "notes/ledger/vetoed.md",
       2.8,
-      0.0279
+      0.0332
      ],
      [
       "notes/cost-diagnosis.md",
       1.8,
-      0.0176
+      0.0211
      ],
      [
       "source/ledger.py",
       1.6,
-      0.0164
+      0.0194
      ],
      [
       "/home/user/Animation-/out/audit/pg-1.png",
       1.6,
-      0.0136
+      0.0166
      ],
      [
       "source/stepcost.py",
       1.4,
-      0.012
+      0.0146
+     ],
+     [
+      "notes/archive/coplifting-notes.md",
+      2.6,
+      0.0137
      ],
      [
       "notes/coplifting.md",
       1.5,
-      0.0081
+      0.011
      ],
      [
       "notes/huangderful.md",
       1.5,
-      0.0081
-     ],
-     [
-      "notes/r16-startup-trim.md",
-      0.9,
-      0.0074
+      0.0108
      ],
      [
       "source/page.py",
       1.0,
-      0.0073
+      0.0092
      ],
      [
       "notes/catalogue-finder-job.md",
       1.0,
-      0.0073
+      0.0092
+     ],
+     [
+      "notes/r16-startup-trim.md",
+      0.9,
+      0.0092
      ],
      [
       "notes/archive/r16-startup-trim-notes.md",
       0.8,
-      0.0064
+      0.008
      ],
      [
       "guides/film-quality-rules.md",
       0.6,
-      0.0057
+      0.0069
      ],
      [
       "notes/ledger/app-check.tsv",
       0.5,
-      0.005
+      0.006
      ],
      [
       "notes/vetoed.md",
       0.7,
-      0.0041
-     ],
-     [
-      "notes/archive/coplifting-notes.md",
-      0.9,
-      0.004
-     ],
-     [
-      "notes/ledger/app-costs.tsv",
-      0.3,
-      0.0033
+      0.0054
      ],
      [
       "source/propsheet.py",
       0.7,
-      0.003
+      0.0043
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      0.3,
+      0.004
+     ],
+     [
+      "notes/archive/coplifting-handovers.md",
+      0.8,
+      0.0038
+     ],
+     [
+      "source/notesteps.py",
+      0.4,
+      0.0023
      ],
      [
       "source/costwatch.py",
       0.2,
-      0.0012
+      0.0016
+     ],
+     [
+      "notes/_template.md",
+      0.3,
+      0.0015
      ]
     ],
-    "base_pct": 13.7
+    "base_pct": 13.2
    },
    "search": {
     "show": 0,
@@ -16243,13 +16264,14 @@
      "no show": 1
     },
     "other": {
-     "other": 19,
+     "other": 23,
      "shared:ledger.py": 4,
      "shared:stepcost.py": 3,
-     "film notes": 13,
+     "film notes": 22,
      "guides": 2,
      "shared:costwatch.py": 2,
-     "shared:propsheet.py": 1
+     "shared:propsheet.py": 1,
+     "shared:notesteps.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -16658,6 +16680,453 @@
       "s plan already lists every NEW prop. The prop sheet should be required for each ",
       "",
       18
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "notes/archive/",
+      "should have caught",
+      "",
+      2706
+     ],
+     [
+      69,
+      "other",
+      "film notes",
+      "guides/rule-history.md guides/film-quality-rules.md notes/_template.md",
+      "should have caught",
+      "",
+      285
+     ],
+     [
+      70,
+      "other",
+      "shared:notesteps.py",
+      "notes/_template.md source/notesteps.py",
+      "should have caught",
+      "",
+      1614
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/archive/huangderful-notes.md notes/brexit-is-done.md ",
+      "git log --reverse --format='%ad %h %s' --date=short -S\"should have caught\" -- no",
+      "",
+      1090
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/out/audit && python3 - <<'E' s=open('cost-audit.md').re",
+      "",
+      31
+     ],
+     [
+      74,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 96,117p notes/archive/dwpd-notes.md | cut -c1-420; echo =====; sed -n 134",
+      "",
+      4923
+     ],
+     [
+      75,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 194,254p notes/archive/dwpd-notes.md | cut -c1-360",
+      "",
+      6244
+     ],
+     [
+      76,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 261,340p notes/archive/dwpd-notes.md | cut -c1-330",
+      "",
+      8372
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "notes/archive/dwpd-notes.md",
+      "sed -n 1,30p notes/archive/dwpd-notes.md | cut -c1-300; echo ....; sed -n 118,13",
+      "",
+      7509
+     ],
+     [
+      78,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-notes.md",
+      "sed -n 50,63p notes/archive/coplifting-notes.md | cut -c1-380; echo ....; sed -n",
+      "",
+      3559
+     ],
+     [
+      79,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md notes/coplifting.md notes/archive/coplifti",
+      "sam's note\\|sam's round\\|sam, [0-9]* dec\\|sam (\\|sam:\\|sam said\\|sam asked",
+      "",
+      9334
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md notes/archive/coplifting-notes.md",
+      "for n in 7 18 20 33 39 45 46; do echo \"--- L$n\"; sed -n ${n}p notes/archive/copl",
+      "",
+      6541
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "s bottle and salad (7 Dec) came back as Vetoed",
+      "",
+      18
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      247
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "80b23736",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.33,
+   "src": "estimate",
+   "sid": "session_01U3pKR1GrdZTZn5pqSyVYLH",
+   "steps": 25,
+   "hist_k": 83,
+   "kinds": {
+    "film-file search": 0.8,
+    "tool search": 30.8,
+    "whole-file .py read": 1.3,
+    "reading chat records": 0.5,
+    "git and saving": 0.3,
+    "app tools (chats, files sent)": 1.2,
+    "start-up reading": 37.2,
+    "Claude's words (thinking and writing)": 24.6,
+    "messages and reminders": 3.2
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 18,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 4
+   },
+   "split": {
+    "usd": 1.226,
+    "total": 1.226,
+    "floor_k": 45,
+    "blocks": {
+     "start-up floor": 45.2,
+     "new writes": 24.8,
+     "Claude's words": 21.9,
+     "carried history": 8.1
+    },
+    "origins": {
+     "start-up floor": 45.2,
+     "Claude's words": 29.9,
+     "result: tool search": 18.3,
+     "messages and reminders": 3.9,
+     "result: whole-file .py read": 1.6,
+     "result: other": 0.8,
+     "result: film-file search": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 45.2,
+     "thinking": 11.7,
+     "commands": 8.5,
+     "reading kit code": 8.0,
+     "start-up and handover tools": 5.9,
+     "reading notes": 5.8,
+     "writing code": 4.2,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "writing notes": 3.1,
+     "messages to Sam": 1.4,
+     "helper and chat prompts": 1.0,
+     "reading chat records": 0.8,
+     "reading guides": 0.2,
+     "git and saving": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/propsheet.py",
+      4.4,
+      0.0495
+     ],
+     [
+      "notes/_template.md",
+      0.9,
+      0.0093
+     ],
+     [
+      "notes/vetoed.md",
+      0.7,
+      0.0078
+     ],
+     [
+      "notes/coplifting.md",
+      0.7,
+      0.0078
+     ],
+     [
+      "notes/huangderful.md",
+      0.7,
+      0.0067
+     ],
+     [
+      "notes/dwpd.md",
+      0.7,
+      0.0067
+     ],
+     [
+      "source/humancheck.py",
+      0.5,
+      0.005
+     ],
+     [
+      "source/kittests_proposals.py",
+      0.5,
+      0.005
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.0029
+     ],
+     [
+      "notes/props/coplifting/record.json",
+      0.2,
+      0.0017
+     ]
+    ],
+    "base_pct": 15.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "guides": 2,
+     "shared:propsheet.py": 4,
+     "other": 3,
+     "film notes": 7,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQz1imyi8EDHnZ7c8DS --film vetoed ",
+      "",
+      15450
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      684
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "git status | head -5; sed -n 129,136p guides/job-packs.md; git fetch origin clau",
+      "",
+      981
+     ],
+     [
+      3,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/*.py",
+      "propsheet",
+      "",
+      898
+     ],
+     [
+      5,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '71,250p' source/propsheet.py # all",
+      "",
+      6741
+     ],
+     [
+      6,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '250,345p' source/propsheet.py # all",
+      "",
+      4081
+     ],
+     [
+      7,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/humancheck.py source/kittests_proposals.py",
+      "sed -n '345,378p' source/propsheet.py # all sed -n 515,540p source/humancheck.py",
+      "",
+      5562
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "plan extras\\|KNOWN or NEW\\|KNOWN/NEW\\|| *NEW *|",
+      "",
+      772
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/coplifting.md",
+      "sed -n 25,60p notes/vetoed.md; echo ====; sed -n 109,135p notes/coplifting.md",
+      "",
+      5944
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/dwpd.md",
+      "sed -n 17,50p notes/huangderful.md; echo ====; sed -n 75,100p notes/dwpd.md",
+      "",
+      5204
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/archive/vetoed*.md",
+      "KNOWN (where) or NEW",
+      "",
+      2608
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/_template.md notes/props/",
+      "prop sheet\\|propsheet\\|rule 100",
+      "",
+      2653
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "notes/_template.md source/vetoed_props.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      1090
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/coplifting.md notes/props/coplifting/record.json",
+      "prop sheet\\|propsheet",
+      "",
+      694
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "a reference photo line",
+      "",
+      702
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "axe|bottle|kerosene|match|vetoed",
+      "",
+      19
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "rule 100\\|prop sheet\\|propsheet",
+      "",
+      1354
+     ],
+     [
+      18,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "appcost",
+      "",
+      569
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/learn/process/propsheet-plan-reach-demo.py notes/next-jobs.md notes/FILM.m",
+      "cp /tmp/claude-0/s/971513553533/scratchpad/plan_props_demo.py notes/learn/proces",
+      "",
+      222
      ]
     ]
    },
