@@ -3,3 +3,6 @@
 ### 2026-12-18T14:06:12
 Find the Dumbsday Handover and proceed on the film.
 
+### 2026-12-18T14:17:32
+Perhaps you should look at character stills specifically from posters for the film to help you?
+
