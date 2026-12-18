@@ -9,3 +9,6 @@ From scratch
 ### 2026-12-18T17:08:03
 You are making Pedro Pascal out to be a very unhandsome person, and he is very handsome. Try him again from scratch and investigate why you are missing the mark.
 
+### 2026-12-18T17:15:18
+Otherwise use B for the rest
+
