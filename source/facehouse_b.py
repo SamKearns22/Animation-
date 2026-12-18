@@ -570,8 +570,9 @@ def goatee(p, f, L, skin, bd, ink=True):
         hm = max(hm * 1.2, L['nw'] * 0.72)                # past the nose's wings (Reed, doo17; a narrow one read as
     #                                                       a toothbrush blob)
     mt = max(ny + 0.03, l0 - 0.05)                        # the moustache fills the lip's top up under the nose
-    mt2 = (mt + l0) / 2
-    tip = l13 + (0.045 if bd.get('style') == 'moustache' else 0.006)   # Reed's droops past the corners (doo17)
+    mt = max(ny + 0.012, l0 - (l0 - mt) * bd.get('tash_thick', 1.0))   # Dumbsday (Sam on Reed, 18 Dec: "very
+    mt2 = (mt + l0) / 2                                   # unhandsome"): a fuller moustache, its ends level with the
+    tip = l13 + bd.get('tash_droop', 0.045 if bd.get('style') == 'moustache' else 0.006)   # mouth, not hanging past it
     top = [(-hm * 1.05, tip), (-hm * 0.98, l0 + 0.002), (-hm * 0.6, mt2), (-hm * 0.15, mt),
            (0.0, mt + 0.006), (hm * 0.15, mt), (hm * 0.6, mt2), (hm * 0.98, l0 + 0.002), (hm * 1.05, tip)]
     low = [(hm * 0.9, tip - 0.004), (hm * 0.75, l0 + 0.004), (0.0, l0 + 0.002), (-hm * 0.75, l0 + 0.004),

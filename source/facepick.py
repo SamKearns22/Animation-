@@ -64,6 +64,7 @@ from ink import INK, Pen, curve                           # noqa: E402
 FONT = os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf')
 KEYS = [k for k, *_ in LK.MEASURES]
 GAIN = 1.6            # the drawing differs from the average this many times as far as the photo (check wants 0.9+)
+                     # (satire's caricature; a handsome hero in a role: --gain 0.7, Dumbsday's Reed, Sam 18 Dec)
 ROUNDS = 6            # search rounds per head at most (it stops once the check passes with nothing timid)
 POP = 6               # heads drawn per round (about 1 s each)
 SC = 3                # canvas pixels per person unit (the head is ~200 units tall)

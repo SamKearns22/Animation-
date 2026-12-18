@@ -45,7 +45,7 @@ body: 1.78 m, man
 # glasses-free, neutral fronts (references/faces/pascal-v2, likeness 79%, first in the line-up), and his cut has short
 # sides (hair3d dd_reed). No settings over the measures.
 head: house pascal, hair back, look detail
-house: cut back_slick, age_boost 0.3, mouth_max 0.72, lip_k 0.6, brow_c 46 34 28
+house: cut back_slick, age_boost 0.2, mouth_max 0.72, lip_k 0.6, brow_c 46 34 28, set_brow_slope 0, lid 0.04, tash_droop 0.012, tash_thick 1.5, jaw_k 1.12, eye_scale 1.25
 hair colour: 42 34 32
 skin: 200 150 122
 lips: 178 116 102

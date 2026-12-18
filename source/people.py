@@ -993,6 +993,7 @@ def _house(d):
         bd = dict(kh.get('beard') or {}, colour=list(d['beard']), moustache=list(d['beard']))
         if d.get('beard_style'):                  # B1: `beard: short C` (the solid short beard on a house head)
             bd['style'] = d['beard_style']
+        bd.update({k: kh[k] for k in ('tash_droop', 'tash_thick') if k in kh})   # Dumbsday: `house: tash_droop D`
         sp['kit_house'] = dict(kh, beard=bd)
     return sp
 

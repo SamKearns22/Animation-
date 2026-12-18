@@ -1261,8 +1261,8 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
 for k, h in {'a': 1.0, 'b': 0.7, 'c': 1.35}.items():
     CUTS['dd_reed_' + k] = _cut('swept_side_v5', lean=0.0, top=_lift(0.03, 0.085 * h),
                                 low=[(0, 0.03), (40, 0.022), (70, 0.012), (100, 0.01), (140, 0.012), (180, 0.012)],
-                                tufts=(0.04, 0.006, 7), loose=(0, 0.0, 7), bumps=[], smooth=220,
-                                wedge=dict(face=(0.3, 0.85), front=1.2, below=0.04))
+                                edge=_E_FADE, tufts=(0.04, 0.006, 7), loose=(0, 0.0, 7), bumps=[], smooth=220,
+                                wedge=dict(face=(0.25, 0.8), front=1.2, outer=0.7, below=0.04))
 # Gambit: thick, longer on top, standing over the headband; differs: how much stands above it
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
     CUTS['dd_gambit_' + k] = _cut('swept_side_v5', lean=0.04, top=_lift(0.08 * h, 0.15 * h), part=(-0.17, 0.0, 0.03),

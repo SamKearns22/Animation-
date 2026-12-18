@@ -232,4 +232,15 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   - Thor: his photos were fine (front, neutral). The cut's top was 0.15 high, a tall block: now 0.09. Face width eased
     (`face_k 1.15, jaw_k 1.12`, was 1.3, 1.18), skin less orange, brows dark brown (`brow_c`).
   - Not drawn yet (no tool): Reed's grey temples; his moustache is thinner than the film's.
+- Sam on v5 (the FOURTH note on Reed): "You are making Pedro Pascal out to be a very unhandsome person, and he is
+  very handsome. Try him again from scratch and investigate why you are missing the mark." Why (rule 30): the face
+  tool is a caricature tool: `--gain 1.6` draws each feature 1.6 times as far from average as the photo, and it keeps
+  the head easiest to name. Pascal's strongest differences are low brows over the eyes (-1.8) and a long chin (+1.1),
+  so every version had brows pressing on the eyes and a long narrow lower face; on top of that the house drew
+  drooping brows, hanging lids and a moustache hanging past the mouth. Fix: facepick run again with `--gain 0.7`
+  (A x0.5, B x0.7, C x0.9; likeness up to 88%, still first; the duplicate photo 64 left out); new `house:` words
+  `tash_droop`, `tash_thick` (facehouse_b.goatee, through people.py); Reed: straight brows, lighter lid, full
+  moustache level with the mouth, `jaw_k 1.12`, `eye_scale 1.25`; his cut now has faded short sides (`_E_FADE`,
+  wedge like Shang-Chi's). The lesson is in guides/job-packs.md Plan ("A handsome hero, not satire") and at
+  facepick.GAIN. Sheet `animations/dumbsday-heads-v6.jpg`.
 - Next: Sam's picks, then the steps under "Likeness chat 4" Next.
