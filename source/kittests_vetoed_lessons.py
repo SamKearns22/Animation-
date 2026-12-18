@@ -296,3 +296,55 @@ def pose(j, t):
     if 'kitreuse' not in open(handover.__file__, encoding='utf-8').read():
         bad.append('handover end does not run kitreuse')
     return not bad, '; '.join(bad) or 'carried sets wrap by the camera; the old pour and the axe flagged, carried passes'
+
+
+@test
+def hand_searches_measured_and_practice_found():
+    """Fix 11 (Sam's Y, 18 Dec): hand searches were 25-26% of Vetoed (16-19% before) and the once-a-chat finder line had
+    not lowered them. Measured (stepcost.searched, from the ledger's search lists): the rise over Coplifting is the
+    practice code in notes/learn (7.3% of Vetoed), which the one-step finder could not reach; about a fifth of the
+    searches were not project searches at all (a command's own printout). Now page.py reaches the practice code (the
+    film's own first), the finder line names it, and every film's end prints its hand-search share against Vetoed's.
+    The old finder (only source/) fails the reach."""
+    import page
+    import stepcost
+    sys.path.insert(0, os.path.join(HERE, '..', '.claude', 'hooks'))
+    import finderwarn
+    bad = []
+    pm = os.path.join(HERE, '..', 'notes', 'learn', 'vetoed-props', 'pourmatch.py')
+    fs = [os.path.abspath(f) for f in page.files('vetoed')]
+    if os.path.abspath(pm) not in fs:
+        bad.append('the finder does not reach the practice code')
+    elif 'notes/learn/vetoed-props/pourmatch.py' not in page.files.reach:
+        bad.append('the film\'s own practice is not in its reach')
+    hits = page.find('vetoed', 'kerosene bottle label wraps round the body', 5, 'all')
+    if not any(h[1].startswith('notes/learn/vetoed-props/pourmatch.py:') for h in hits):
+        bad.append(f'find missed pourmatch\'s bottle: {[h[1] for h in hits[:3]]}')
+    w, ln = next((h[1].rsplit(':', 1) for h in hits if h[1].startswith('notes/')), ('', 0))
+    if w and not os.path.exists(page.path_of(w)):
+        bad.append(f'a found practice file does not open: {w}')
+    old_reach = [f for f in fs if os.path.dirname(f) == os.path.abspath(HERE)]
+    if os.path.abspath(pm) in old_reach:
+        bad.append('the old reach (source/ only) would have found it: the test proves nothing')
+    m = stepcost.searched('vetoed')
+    if not (24 <= m['_tool search'] <= 27):
+        bad.append(f"Vetoed's tool search measured {m['_tool search']}%, not about 25%")
+    singles = {k: v[1] for k, v in m.items() if not k.startswith(('_', 'shared:'))}
+    if max(singles, key=singles.get) != 'practice code':
+        bad.append(f'the commonest look is not practice code: {singles}')
+    for e, want in (([1, 'other', 'other', '', 'git status --short | head'], 'own output'),
+                    ([1, 'other', 'other', 'notes/learn/x/a.py', 'def hold'], 'practice code'),
+                    ([1, 'other', 'shared:views.py', 'source/views.py', 'def arm'], 'shared:views.py')):
+        if stepcost.look_for(e + ['', 10]) != want:
+            bad.append(f'look_for {e[3] or e[4]} -> {stepcost.look_for(e + ["", 10])}')
+    tmp = tempfile.mkdtemp(prefix='kt-fw-')
+    tr = os.path.join(tmp, 't.jsonl')
+    open(tr, 'w').close()
+    got = finderwarn.decide({'tool_name': 'Bash', 'tool_input': {'command': 'grep -n "def pose" notes/learn/a/b.py'},
+                             'transcript_path': tr}, state_dir=tmp)
+    if not got:
+        bad.append('the finder line stays quiet on a hand search of practice code')
+    if 'searched_lines' not in open(os.path.join(HERE, 'kitfilm.py'), encoding='utf-8').read():
+        bad.append("the film's end does not print the hand-search line")
+    return not bad, '; '.join(bad) or (f"Vetoed {m['_tool search']}%: practice code {singles['practice code']}% "
+                                       'now reached; every film end measured against it')

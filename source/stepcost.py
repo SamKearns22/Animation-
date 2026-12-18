@@ -32,6 +32,7 @@ MAP
                  trimmed to usage and tool calls) and on this chat's own transcript when there is one
 
     python3 source/stepcost.py TRANSCRIPT.jsonl [--film FILM]     (prints the measure)
+    python3 source/stepcost.py searched FILM     (fix 11: what its hand searches looked for, against Vetoed's 26%)
     python3 source/stepcost.py test
 
 Called by ledger.py auto (the Stop hook) on every chat; the figures go into the chat's ledger row.
@@ -1026,6 +1027,76 @@ def _load_fixture_facts():
         pass
 
 
+# ---------------------------------------------------------------- Vetoed lessons fix 11 (Sam's Y, 18 Dec): what hand
+# searches look for. Vetoed: 'tool search' 25-26% of the film (16-19% on the four before); the once-a-chat finder line
+# had not lowered it. Measured from the ledger rows' search lists (search_record), each chat's search cost shared out
+# by printout size. Vetoed's commonest real look was practice code (notes/learn), which the finder could not reach
+# (page.py reaches it since); about a fifth were not project searches at all (a command's own printout, git, the
+# limits tool's cut printouts), counted apart here so the next film is measured like for like.
+BASELINE = {'film': 'vetoed', 'tool search': 25.2}     # % of the film's cost; the next film is measured against it
+OWN_OUTPUT = re.compile(r'/tmp/|scratchpad|claude-limits|\bgit (?:add|commit|push|status|fetch|log|show|diff|merge|'
+                        r'checkout|branch|rev-parse)\b|kittests|FAIL|passed')
+
+
+def look_for(e):
+    """One search_record list entry -> what it looked for: 'practice code', 'film code', 'film notes', 'guides',
+    'shared:FILE.py', 'own output' (a command's own printout, git, the cut printouts: not a project search),
+    'other files'."""
+    f, pat = e[3] or '', e[4] or ''
+    if 'notes/learn' in f + ' ' + pat:
+        return 'practice code'
+    if e[1] == 'film':
+        return 'film code'
+    t = e[2]
+    if t != 'other':
+        return t
+    if OWN_OUTPUT.search(pat) or not f:
+        return 'own output'
+    return 'other files'
+
+
+def searched(film, rows=None):
+    """Fix 11: a film's hand searches by what they looked for: {look: [searches, % of the film's cost]}, plus
+    '_tool search' (the old figure: 'tool search' % of the film) and '_real' (without own output)."""
+    if rows is None:
+        path = os.path.join(ROOT, 'notes', 'ledger', film.replace('-', '_') + '.json')
+        if not os.path.exists(path):
+            path = os.path.join(ROOT, 'notes', 'ledger', film + '.json')
+        rows = json.load(open(path, encoding='utf-8')).get('chats', [])
+    total = sum(r.get('cost') or 0 for r in rows) or 1.0
+    out, tool = {}, 0.0
+    for r in rows:
+        cost, kinds = r.get('cost') or 0, r.get('kinds') or {}
+        tool += kinds.get('tool search', 0) * cost / 100
+        lst = (r.get('search') or {}).get('list') or []
+        for kind, key in (('other', 'tool search'), ('film', 'film-file search')):
+            mine = [e for e in lst if e[1] == kind]
+            usd = kinds.get(key, 0) * cost / 100
+            size = sum(max(1, e[6] if len(e) > 6 else 1) for e in mine) or 1
+            for e in mine:
+                a = out.setdefault(look_for(e), [0, 0.0])
+                a[0] += 1
+                a[1] += usd * max(1, e[6] if len(e) > 6 else 1) / size
+    res = {k: [n, round(100 * u / total, 1)] for k, (n, u) in sorted(out.items(), key=lambda kv: -kv[1][1])}
+    res['_tool search'] = round(100 * tool / total, 1)
+    res['_real'] = round(res['_tool search'] - res.get('own output', [0, 0.0])[1], 1)   # like for like: tool search only
+    return res
+
+
+def searched_lines(film, rows=None):
+    """The film-end lines (kitfilm.lessons): the old figure against Vetoed's, and what the searches looked for."""
+    m = searched(film, rows)
+    kit = {k: v for k, v in m.items() if k.startswith('shared:')}
+    looks = [(k, v) for k, v in m.items() if not k.startswith(('_', 'shared:'))]
+    looks.append((f'shared kit code, {len(kit)} files (top: ' + ', '.join(k[7:] for k in list(kit)[:3]) + ')',
+                  [sum(v[0] for v in kit.values()), round(sum(v[1] for v in kit.values()), 1)]))
+    looks = ', '.join(f'{k} {v[1]:g}% ({v[0]})' for k, v in sorted(looks, key=lambda kv: -kv[1][1]))
+    return [f"HAND SEARCHES (Vetoed lessons fix 11): 'tool search' {m['_tool search']:g}% of {film}'s cost "
+            f"(against {BASELINE['film'].title()}'s {BASELINE['tool search']:g}%); real project searches "
+            f"{m['_real']:g}% (without own output). Looked for (% of the film; film code is apart from 'tool search'): "
+            f"{looks}"]
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'test':
@@ -1034,6 +1105,9 @@ if __name__ == '__main__':
     if not a:
         print(__doc__)
         sys.exit(1)
+    if a[0] == 'searched':                          # fix 11: python3 source/stepcost.py searched FILM
+        print('\n'.join(searched_lines(a[1])))
+        sys.exit(0)
     film = a[a.index('--film') + 1] if '--film' in a else None
     m = measure(a[0], film)
     print(line(m))

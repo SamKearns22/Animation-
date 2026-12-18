@@ -62,6 +62,29 @@ def own_files(film):
     return sorted(f for f in glob.glob(os.path.join(HERE, f'{film}*.py')) if re.match(rf'{film}(_\w+)?\.py$', os.path.basename(f)))
 
 
+def label(f):
+    """How the page names a file: its bare name in source/, else its path from the project root (practice code in
+    notes/learn: Vetoed lessons fix 11, the commonest hand search was practice code the finder could not reach)."""
+    return os.path.basename(f) if os.path.dirname(os.path.abspath(f)) == HERE else os.path.relpath(f, ROOT)
+
+
+def path_of(name):
+    """A page name back to its file: a path from the root, a bare .py in source/, else a story list."""
+    return os.path.join(ROOT, name) if '/' in name else os.path.join(HERE, name) if name.endswith('.py') else \
+        os.path.join(ROOT, 'story', name)
+
+
+def practice_files(film=None):
+    """Practice code (notes/learn/**/*.py): the film's own (a folder named for it: notes/learn/vetoed-props for vetoed)
+    when film is given, else every one."""
+    got = sorted(glob.glob(os.path.join(ROOT, 'notes', 'learn', '**', '*.py'), recursive=True))
+    if film is None:
+        return got
+    stem = names(film)[1]
+    return [f for f in got if os.path.relpath(f, os.path.join(ROOT, 'notes', 'learn')).split(os.sep)[0]
+            .startswith(stem)]
+
+
 def _film_mods():
     """Every film's own modules (source/NAME*.py for each notes/NAME.md, as finderwarn.film_re): another film's code is
     never part of this film's reach, even when a shared file imports it for a test or an old fix."""
@@ -103,16 +126,16 @@ def files(film):
             if m not in seen and m not in others:
                 seen.add(m); todo += parts.family(os.path.join(HERE, m + '.py'))   # its parts' imports are followed too
     shared = sorted(os.path.join(HERE, m + '.py') for m in seen - {os.path.basename(f)[:-3] for f in mine} - {'page'})
-    reach = mine + [x for f in shared for x in parts.family(f)]
-    files.reach = {os.path.basename(f) for f in reach}       # find(): the film and its kit come first (R16)
+    reach = mine + practice_files(film) + [x for f in shared for x in parts.family(f)]   # fix 11: its practice too
+    files.reach = {label(f) for f in reach}                  # find(): the film and its kit come first (R16)
     # R16 (Sam, 29 Nov: "I was assured the code lookup could now reach 100% of the project"): every other file too, so a
     # check run from outside (blankcheck, eyesread, whophotos), kit the film has not used yet, and a new film with no
     # code at all are found in one step. Order: the film, what it imports, the rest of the kit, other films, the tests
     # (find() weighs the last two down, so the film and its kit still win a tie).
     got = set(reach)
-    rest = [f for f in sorted(glob.glob(os.path.join(HERE, '*.py'))) if f not in got]
+    rest = [f for f in sorted(glob.glob(os.path.join(HERE, '*.py'))) + practice_files() if f not in got]
     kind = lambda f: 2 if os.path.basename(f).startswith('kittests') or f == os.path.abspath(__file__) else \
-        1 if os.path.basename(f)[:-3] in others else 0
+        1 if os.path.basename(f)[:-3] in others or label(f).startswith('notes/') else 0
     return reach + sorted(rest, key=lambda f: (kind(f), f))
 
 
@@ -131,11 +154,11 @@ def build(film):
         src = open(f, encoding='utf-8').read()
         code += src if f in mine else ''          # the saving printed is against the film's own code, as before
         if f in mine:                             # R16: the page a round reads keeps the short lines (under 15%);
-            parts.append(f'\n## {os.path.basename(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src, False)))
-            shared.append(f'\n## +{os.path.basename(f)} (more of the same file, for a whole-project find)\n' +
+            parts.append(f'\n## {label(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src, False)))
+            shared.append(f'\n## +{label(f)} (more of the same file, for a whole-project find)\n' +
                           '\n'.join(_codemap(src)))   # the long lines go to the map nobody reads whole
         else:
-            shared.append(f'\n## {os.path.basename(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src)))
+            shared.append(f'\n## {label(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src)))
     import people                                 # item 4: each person's description lines (story/FILM-people.txt)
     ppl = people.lines(film)
     if ppl:
@@ -421,10 +444,10 @@ def _deep(film, want, seen):
     or, when the note asks for more or less of something, a table's key holds one of its words. -> [(0, where, name)]."""
     size, things = (want & SIZE) or not show.gate, want - SIZE
     out = []
-    for f in [x for x in files(film) if os.path.basename(x) in files.reach]:   # R16: the film's reach, as before
+    for f in [x for x in files(film) if label(x) in files.reach]:   # R16: the film's reach, as before
         lines, defs, blocks, lw = _parsed(f)
         for ln, (end, name) in {**blocks, **defs}.items():
-            where = f'{os.path.basename(f)}:{ln}'
+            where = f'{label(f)}:{ln}'
             if where in seen:
                 continue
             best = max((len(want & lw[k - 1]) for k in range(ln, min(end, len(lw)) + 1)), default=0)
@@ -572,8 +595,8 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
             lines = open(f, encoding='utf-8').read().splitlines()
             for ln, (end, name) in _defs(f).items():
                 own = any(name == n or name.startswith(n + '_') or name.endswith('_' + n) for n in sh)
-                if (own or any(quoted.search(x) for x in lines[ln - 1:end])) and f'{os.path.basename(f)}:{ln}' not in seen:
-                    hits.append((0, f'{os.path.basename(f)}:{ln}', name))
+                if (own or any(quoted.search(x) for x in lines[ln - 1:end])) and f'{label(f)}:{ln}' not in seen:
+                    hits.append((0, f'{label(f)}:{ln}', name))
     if show.deep:                                 # change 2: tables, and defs whose one line names the note's thing
         hits += _deep(film, want, {w for _, w, _ in hits})
     layer = _layer_callers(film, note, set()) if GONE.search(note) else []
@@ -584,7 +607,7 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
     rescored, mine = [], set(own_files(film))
     for score, where, what in hits:
         f, ln = where.rsplit(':', 1)
-        path, ln = os.path.join(HERE, f) if f.endswith('.py') else os.path.join(ROOT, 'story', f), int(ln)
+        path, ln = path_of(f), int(ln)
         body = 0
         if f.endswith('.py'):
             end = _defs(path).get(ln, (ln, ''))[0]

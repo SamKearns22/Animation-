@@ -317,6 +317,11 @@ def lessons(film, sid=None, path=None, run_fn=None):
             print('\n'.join(costbook.rebuild()))
         except Exception as e:
             print(f'BROKEN (costbook): the process breakdown\'s numbers could not be rebuilt ({e})')
+        try:                                     # Vetoed lessons fix 11 (Sam's Y, 18 Dec): hand searches against
+            import stepcost                      # Vetoed's 25-26%, and what they looked for
+            print('\n'.join(stepcost.searched_lines(_norm(film))))
+        except Exception as e:
+            print(f'BROKEN (stepcost searched): the hand-search measure could not run ({e})')
     return ok
 
 

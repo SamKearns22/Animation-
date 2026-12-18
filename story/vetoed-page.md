@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## vetoed.py (1054 lines)
+## vetoed.py (1058 lines)
 - 38: HERE (data)
 - 50: FPS (data)
 - 55: NAME (data)
@@ -33,85 +33,86 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 186: LOOKS_AT (data)
 - 192: CAMS (data)
 - 194: BOARD_BEATS (data)
-- 200: HOOK (data)
-- 203: DESK_FRONT (data)
-- 204: MARKS (data)
-- 214: PAPER (data)
-- 215: DOOR_PATH (data)
-- 218: WALK (data)
-- 225: AIDE_START (data)
-- 233: `shot_of` 
-- 237: `cam_for` 
-- 242: `_ease` 
-- 247: `_between` A plan point eased between (time, (x, z)) keys.
-- 258: `aide_at` (x, z, walking) for the aide: shot 1 along the door path from just behind the door; shot 2 between marks.
-- 276: `trump_at` ('seated' | 'standing', x, z): seated until he stands; out left and back twice (face-on always: rule 38).
-- 292: `aide_sp` 
-- 302: `trump_sp` 
-- 307: `_hold_paper` Both hands in front at the waist, the bill held flat between them, its face to us.
-- 316: `_track` (target, pole, shape) at t from timed hand keys [(time, target, pole, shape)]: held before the first and after
-- 333: `_put_track` 
-- 339: `_blip` 0..1: a jolt arriving `rise` s after `at` and easing away over `fall` s (a flinch, a recoil).
-- 348: AIDE_CARRY (data)
-- 349: AIDE_LAY (data)
-- 350: AIDE_TOGETHER (data)
-- 353: `_aide_keys` The lay-down by numbers: he arrives turning to the desk (0.3 s), reaches the bill down (0.45 s, leaning in),
-- 372: `_aide_moved` Metres the aide has walked in shot 2 since he arrived (sampled along aide_at), for the feet.
-- 379: `aide_pose` (joints, facing) for the aide in shot 2, moved between the board's key poses by numbers: carrying the bill in,
-- 425: FACE_MAX (data)
-- 426: WALK_SPS (data)
-- 432: `_walk_in` Shot 1: the aide along the door path (MidTerminal's walk-in path and doorway clipping), walking by
-- 468: `aide_item` 
-- 491: `_chop_phase` 'raised' | 'bite' | 'low' within the chops: each heave wound up overhead 0.9 s before, biting from the beat.
-- 501: `_shot_flash` 
-- 505: STAND_S (data)
-- 511: TR_REST (data)
-- 512: GUN_LAPEL (data)
-- 513: GUN_AIM (data)
-- 514: GUN_KICK (data)
-- 515: GUN_WIND (data)
-- 516: GUN_FLING (data)
-- 518: WALK_HAND (data)
-- 521: `_gun_keys` 
-- 533: `_recoil` 
-- 537: `_practice` A practice-folder module, loaded WITHOUT its side effects on the shared kits (Sam, 17 Dec: the desk chair
-- 557: `_axe` The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time).
-- 562: `_pm` The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time).
-- 567: `trump_pose` (joints, forward): his body for the beat at t; forward = hands reach out over the desk top (drawn over it).
-- 602: PROP_K (data)
-- 604: REC (data)
-- 607: `_lens_d` A person's chest's distance from the lens (m), for the picture check (source/cover.py).
-- 612: `_layer` 
-- 618: `trump_items` Trump as set items: his body (behind the desk) and, when his hands reach out over the desk top, his arms,
-- 666: `stream` The kerosene falling from the bottle's mouth onto the desk top, and the wet patch spreading under it.
-- 679: `_scale` 
-- 683: HOLES (data)
-- 686: `paper_item` The bill on the desk top in front of Trump from the lay-down, and what each act leaves (rule 5, cause and
-- 728: `fire_item` The kerosene alight from where the match landed (pourmatch.fire_item, by numbers); then, once the bill has gon
-- 755: DESK_FIRE_CELL (data)
-- 756: DESK_FIRE_AFTER (data)
-- 757: DESK_FIRE_SPEED (data)
-- 761: `_desk_fire_cells` [(centre, time alight, height, seed)] over the desk top (Resolute desk, 1.83 x 0.91 m), lit from the nearest
-- 782: P_TOP (data)
-- 783: FLOOR_FIRE_DELAY (data)
-- 784: FLOOR_FIRE_SPEED (data)
-- 785: FLOOR_FIRE_CLEAR (data)
-- 789: `_floor_fire_cells` The fire spreading even further (Sam, 17 Dec, the held stare): off the burning desk top onto the rug round its
-- 814: `floor_fire_item` The rug alight round the desk's base (its own item: sorted by its nearest flames, so the desk front is behind
-- 833: `_effect_flames` The fire's flames alone (the desk top and the rug use the same drawer), for the shape check (rule S7).
-- 838: EFFECTS (data)
-- 841: `flying_gun_item` The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and ou
-- 872: `flying_gun_item` The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and ou
-- 903: `people_at` 
-- 929: `picture` The frame WITHOUT captions (they go on last, so wording notes never re-render a picture).
-- 938: `frame_image` The frame as shown (captions join it at the animatic stage, from Sam's takes).
-- 943: `draw_order` Rule 57: back to front, as MS.render sorts by distance from the camera (the fire sits on the desk).
-- 961: `still` A still for Sam: the paper look on the whole frame (rule S7).
-- 967: `_frame_job` 
-- 980: `voice_track` Sam's cleaned takes (_cleaned) on the film's clock between t0 and t1. Nothing else: Sam adds every other sound
-- 996: `clip` A clip at 12 a second, 1080 x 1920. ss=1: the animatic (drawn at size); ss=2: the final (guides/satire.md
-- 1020: `main` 
-- 1048: `caption_at` Captions (rule 62) from the kit, on Sam's two takes.
+- 202: LEAVES (data)
+- 204: HOOK (data)
+- 207: DESK_FRONT (data)
+- 208: MARKS (data)
+- 218: PAPER (data)
+- 219: DOOR_PATH (data)
+- 222: WALK (data)
+- 229: AIDE_START (data)
+- 237: `shot_of` 
+- 241: `cam_for` 
+- 246: `_ease` 
+- 251: `_between` A plan point eased between (time, (x, z)) keys.
+- 262: `aide_at` (x, z, walking) for the aide: shot 1 along the door path from just behind the door; shot 2 between marks.
+- 280: `trump_at` ('seated' | 'standing', x, z): seated until he stands; out left and back twice (face-on always: rule 38).
+- 296: `aide_sp` 
+- 306: `trump_sp` 
+- 311: `_hold_paper` Both hands in front at the waist, the bill held flat between them, its face to us.
+- 320: `_track` (target, pole, shape) at t from timed hand keys [(time, target, pole, shape)]: held before the first and after
+- 337: `_put_track` 
+- 343: `_blip` 0..1: a jolt arriving `rise` s after `at` and easing away over `fall` s (a flinch, a recoil).
+- 352: AIDE_CARRY (data)
+- 353: AIDE_LAY (data)
+- 354: AIDE_TOGETHER (data)
+- 357: `_aide_keys` The lay-down by numbers: he arrives turning to the desk (0.3 s), reaches the bill down (0.45 s, leaning in),
+- 376: `_aide_moved` Metres the aide has walked in shot 2 since he arrived (sampled along aide_at), for the feet.
+- 383: `aide_pose` (joints, facing) for the aide in shot 2, moved between the board's key poses by numbers: carrying the bill in,
+- 429: FACE_MAX (data)
+- 430: WALK_SPS (data)
+- 436: `_walk_in` Shot 1: the aide along the door path (MidTerminal's walk-in path and doorway clipping), walking by
+- 472: `aide_item` 
+- 495: `_chop_phase` 'raised' | 'bite' | 'low' within the chops: each heave wound up overhead 0.9 s before, biting from the beat.
+- 505: `_shot_flash` 
+- 509: STAND_S (data)
+- 515: TR_REST (data)
+- 516: GUN_LAPEL (data)
+- 517: GUN_AIM (data)
+- 518: GUN_KICK (data)
+- 519: GUN_WIND (data)
+- 520: GUN_FLING (data)
+- 522: WALK_HAND (data)
+- 525: `_gun_keys` 
+- 537: `_recoil` 
+- 541: `_practice` A practice-folder module, loaded WITHOUT its side effects on the shared kits (Sam, 17 Dec: the desk chair
+- 561: `_axe` The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time).
+- 566: `_pm` The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time).
+- 571: `trump_pose` (joints, forward): his body for the beat at t; forward = hands reach out over the desk top (drawn over it).
+- 606: PROP_K (data)
+- 608: REC (data)
+- 611: `_lens_d` A person's chest's distance from the lens (m), for the picture check (source/cover.py).
+- 616: `_layer` 
+- 622: `trump_items` Trump as set items: his body (behind the desk) and, when his hands reach out over the desk top, his arms,
+- 670: `stream` The kerosene falling from the bottle's mouth onto the desk top, and the wet patch spreading under it.
+- 683: `_scale` 
+- 687: HOLES (data)
+- 690: `paper_item` The bill on the desk top in front of Trump from the lay-down, and what each act leaves (rule 5, cause and
+- 732: `fire_item` The kerosene alight from where the match landed (pourmatch.fire_item, by numbers); then, once the bill has gon
+- 759: DESK_FIRE_CELL (data)
+- 760: DESK_FIRE_AFTER (data)
+- 761: DESK_FIRE_SPEED (data)
+- 765: `_desk_fire_cells` [(centre, time alight, height, seed)] over the desk top (Resolute desk, 1.83 x 0.91 m), lit from the nearest
+- 786: P_TOP (data)
+- 787: FLOOR_FIRE_DELAY (data)
+- 788: FLOOR_FIRE_SPEED (data)
+- 789: FLOOR_FIRE_CLEAR (data)
+- 793: `_floor_fire_cells` The fire spreading even further (Sam, 17 Dec, the held stare): off the burning desk top onto the rug round its
+- 818: `floor_fire_item` The rug alight round the desk's base (its own item: sorted by its nearest flames, so the desk front is behind
+- 837: `_effect_flames` The fire's flames alone (the desk top and the rug use the same drawer), for the shape check (rule S7).
+- 842: EFFECTS (data)
+- 845: `flying_gun_item` The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and ou
+- 876: `flying_gun_item` The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and ou
+- 907: `people_at` 
+- 933: `picture` The frame WITHOUT captions (they go on last, so wording notes never re-render a picture).
+- 942: `frame_image` The frame as shown (captions join it at the animatic stage, from Sam's takes).
+- 947: `draw_order` Rule 57: back to front, as MS.render sorts by distance from the camera (the fire sits on the desk).
+- 965: `still` A still for Sam: the paper look on the whole frame (rule S7).
+- 971: `_frame_job` 
+- 984: `voice_track` Sam's cleaned takes (_cleaned) on the film's clock between t0 and t1. Nothing else: Sam adds every other sound
+- 1000: `clip` A clip at 12 a second, 1080 x 1920. ss=1: the animatic (drawn at size); ss=2: the final (guides/satire.md
+- 1024: `main` 
+- 1052: `caption_at` Captions (rule 62) from the kit, on Sam's two takes.
 
 ## vetoed_props.py (148 lines)
 - 17: HERE (data)
@@ -138,4 +139,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ## vetoed-people.txt (1 people; a note on a person changes their lines)
 - 4: aide (The Republican aide (Sam's brief: a Republican aide; Sam's answer , Dec: "Make him in his thirties").): body: , shoulders , head x , neck , man; skin: hair: side, ; face: jaw_wide , chin_long , face_wide , eye_size , nose_long , mouth_wide ; eyes: lips: brows: , width ; rest smile: ; outfit: suit , shirt , tie , trousers , shoes ; tailoring: tie_w , v_wide
 
-(The shared code this film uses, 382 files, is mapped in story/vetoed-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 420 files, is mapped in story/vetoed-page-shared.md: show and find search it too; do not read it whole.)
