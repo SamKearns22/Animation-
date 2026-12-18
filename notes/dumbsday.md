@@ -184,7 +184,7 @@ Acting notes sent to Sam: 18 Dec 2026
 NEW gestures (not in the passed set; built by numbers, rule 102, and shown in clips first): arms drop from a pose,
 touching a visor, shield arm lowering, slapping the sides, a wave-off hand, Sentinels sagging.
 
-Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes/; clip sent, Sam's pass or fail asked in that chat); practice (b) the coaster ride moved to session_01GznaAVMaNBzj15oVVq9buL. Kit faults the practice chat found, not fixed: moves.front_walk drops the hips 4 cm at each heel strike; knee_of flips mid-stride (a process job, offered to Sam). Branches not on the main line, named: claude/dumbsday-likeness (the likeness chat's work in progress; it merges its own); claude/vetoed-lessons-repair-2 (not this film's).
+Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes/; clip sent, Sam's pass or fail asked in that chat); practice (b) the coaster ride moved to session_01GznaAVMaNBzj15oVVq9buL. Kit faults the practice chat found: FIXED in the tool job (18 Dec, Sam's Y): the walk's hips smooth, the knee smooth, the feet roll heel to toe (notes/learn/front-walk/README.md; kit tests kittests_walk.py). Runs still jump at each leap (offered to Sam). Branch claude/vetoed-lessons-repair-2 merged into the main line by the tool job. Branches not on the main line, named: claude/dumbsday-likeness (the likeness chat's work in progress; it merges its own); claude/vetoed-lessons-repair-2 (not this film's).
 
 ## Likeness chat (stopped 18 Dec by Sam, out of usage)
 - Heads are NOT done. Carry on from `notes/dumbsday-likeness-handover.md` (Sam: build the characters from in-character references, not the actors).

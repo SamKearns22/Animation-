@@ -74,6 +74,7 @@ Built to order: everything here is ready, but a film only uses what its script n
 - CHECKS: `check_*` functions return faults in plain words (feet sliding, facing the wrong way, a blow that doesn't
   reach, a reaction before the contact, a body not on the floor).
 """
+import functools
 import math
 import os
 import sys
@@ -215,6 +216,82 @@ def open_back(j, kind, k=1.4, yaw=None):
     return j
 
 
+def _walk_swing(k, c1, sweep, lift_max, duty):
+    """A walking foot `k` (0 .. 1) through its swing: (z, lift); lift 0 at both ends. The foot leaves the floor and
+    meets it again AT REST on the floor, so in the body's frame it moves back at the body's speed at both ends, then
+    speeds forward between (front-walk tool job, 18 Dec: the old 1 - (1 - k) ** 1.6 left at full speed forward, so the
+    foot changed direction in an instant at toe-off and the knee flicked 6-14 m/s)."""
+    m = -sweep * (1 - duty) / duty                      # dz/dk of a planted foot
+    h00, h10 = 2 * k ** 3 - 3 * k ** 2 + 1, k ** 3 - 2 * k ** 2 + k
+    h01, h11 = -2 * k ** 3 + 3 * k ** 2, k ** 3 - k ** 2
+    z = h00 * c1 + h10 * m + h01 * (c1 + sweep) + h11 * m
+    return z, lift_max * math.sin(math.pi * min(1.0, k * 1.15)) ** 1.2
+
+
+def _ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def stance_toe(p):
+    """The foot's roll through its time on the floor, p 0 .. 1 (degrees, + = toes up, as the shoe is drawn): the heel
+    strikes toes up and the foot rolls flat (the first 15%), then the heel peels up onto the toes (the last 20%)."""
+    return 8.0 * (1 - _ease(p / 0.15)) - 14.0 * max(0.0, (p - 0.8) / 0.2)
+
+
+def swing_toe(k):
+    """Through the swing, k 0 .. 1: leaves on its toes (toes down), meets the floor heel first (toes up)."""
+    return -14.0 * (1 - k) ** 2 + 8.0 * k ** 2
+
+
+def sole_rise(toe):
+    """How far the ankle rises so a foot rolled `toe` degrees rests on the floor and never through it: on the toe tip
+    as the heel peels, on the heel as the toes lift (the shoe's sole 36 below the ankle, heel 28 behind, toe 92 ahead)."""
+    a = math.radians(toe)                     # the older shoe (views.shoe_frame) tilts the toe without turning the sole
+    return max(0.0, max(-dz * math.sin(a) for dz in (-28.0, 92.0)))     # down: its drop, the larger, is the one used
+
+
+def _walk_foot(u, duty, sweep, bias, lift_max):
+    """A walking foot `u` (0 .. 1) through its cycle: (z, lift, toe). On the floor until `duty`, then the swing."""
+    c0, c1 = sweep / 2 - bias, -sweep / 2 - bias
+    if u < duty:
+        toe = stance_toe(u / duty)
+        return c0 - sweep * (u / duty), sole_rise(toe), toe
+    k = (u - duty) / (1 - duty)
+    z, lift = _walk_swing(k, c1, sweep, lift_max, duty)
+    toe = swing_toe(k)
+    return z, lift + sole_rise(toe), toe
+
+
+WALK_DROP_N, WALK_DROP_W = 400, 0.04     # the hip curve's samples over one cycle, and its smoothing (a share of a cycle)
+
+
+@functools.lru_cache(maxsize=512)
+def walk_drop_curve(duty, sweep, bias, lift_max):
+    """How far a walk's hips sit below standing through one cycle (WALK_DROP_N samples; person units, + = lower).
+    Front-walk tool job (18 Dec, Sam's Y): the hips were set from the planted feet alone, so they fell 2-4 cm in one
+    instant at each heel strike (a limp) and jumped back up as the back foot left, snapping the standing knee straight
+    6-13 cm in a 2000th of a second (the 'knee flip'). Counting every foot with its lift still left a 2 cm fall in a
+    fiftieth of a second. Now: what each foot needs to reach the floor (its lift included), the most over a window
+    either side, then averaged twice over half that window: a smooth curve that is never higher than any foot needs,
+    so planted feet stay on the floor. Depends only on the stride, so worked out once per walk."""
+    reach = 0.99 * (V.THIGH + V.SHIN)
+    N = WALK_DROP_N
+    r = max(1, round(WALK_DROP_W * N))
+    raw = []
+    for i in range(N):
+        need = 0.0
+        for ph0 in (0.0, 0.5):
+            z, lift, _ = _walk_foot((i / N + ph0) % 1.0, duty, sweep, bias, lift_max)
+            need = max(need, V.ANKLE_Y - lift - V.HIP_Y - math.sqrt(max(0.0, reach * reach - z * z)))
+        raw.append(need)
+    m = [max(raw[(i + d) % N] for d in range(-2 * r, 2 * r + 1)) for i in range(N)]
+
+    def box(a):
+        return [sum(a[(i + d) % N] for d in range(-r, r + 1)) / (2 * r + 1) for i in range(N)]
+    return tuple(box(box(m)))
+
+
 def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
     """A pose `t` seconds into a gait. Feet planted on the floor slide back exactly as fast as the body moves on.
     `stride`: step length in person units (default from GAITS)."""
@@ -240,9 +317,12 @@ def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
         run = g.get('kick', 0.0) > 0                          # brisk to sprint: the stride opens up behind (Sam's refs)
         bias = g.get('bias', 0.0) * sweep                     # contact a little ahead, toe-off well behind the hips
         c0, c1 = sweep / 2 - bias, -sweep / 2 - bias
-        if u < duty:                                          # on the ground
+        if not run:                                           # a walk (_walk_foot: also walk_drop_curve's)
+            z, lift, j['toe' + side] = _walk_foot(u, duty, sweep, bias, g['lift'])
+        elif u < duty:                                        # on the ground
             z, lift = c0 - sweep * (u / duty), 0.0
-            j['toe' + side] = 14 * max(0.0, (u / duty - 0.8) / 0.2)       # heel peels up just before toe-off
+            j['toe' + side] = stance_toe(u / duty)            # heel strike rolls flat; heel peels up before toe-off
+            lift += sole_rise(j['toe' + side])
         else:
             k = (u - duty) / (1 - duty)
             if run:                                           # (k, z, lift): pushed long behind, foot just off the floor;
@@ -256,11 +336,10 @@ def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
                         w = w * w * (3 - 2 * w)
                         z, lift = z0 + (z1 - z0) * w, l0 + (l1 - l0) * w
                         break
-            else:                                             # a walk's swing: picks up slowly, puts down fast
-                e = 1 - (1 - k) ** 1.6
-                z = c1 + sweep * e
-                lift = g['lift'] * math.sin(math.pi * min(1.0, k * 1.15)) ** 1.2
-            j['toe' + side] = 14 * (1 - k) ** 2 - 8 * k ** 2              # toes down leaving, toes up to meet the floor
+            # toes down leaving, toes up to meet the floor (front-walk tool job, 18 Dec: the signs were the wrong way
+            # round for the drawn shoe, + = toes UP: the toes lifted at push-off and pointed down at heel strike)
+            j['toe' + side] = swing_toe(k)
+            lift += sole_rise(j['toe' + side])
         planted[side] = u < duty
         j['foot' + side] = (sg * 50, V.ANKLE_Y - lift, z)
         other = 'R' if side == 'L' else 'L'                   # the OPPOSITE arm comes forward with this leg (fixed 14 Oct:
@@ -272,9 +351,15 @@ def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
             fwd = g['swing'] * (swing if swing > 0 else 0.35 * swing) + 0.12
             V.set_arm(j, other, fwd, g['bend'] + 0.15)
     drop = 0.0
+    if not run:                                               # walks: the smooth hip curve (walk_drop_curve)
+        bias = g.get('bias', 0.0) * sweep
+        curve = walk_drop_curve(round(duty, 6), round(sweep, 4), round(bias, 4), g['lift'])
+        x = cyc * len(curve)
+        i0 = int(x) % len(curve)
+        drop = curve[i0] + (curve[(i0 + 1) % len(curve)] - curve[i0]) * (x - int(x))
     for side in 'LR':
         fx, fy, fz = j['foot' + side]
-        if planted[side]:
+        if run and planted[side]:
             drop = max(drop, fy - V.HIP_Y - math.sqrt(max(0.0, reach * reach - fz * fz)))
     if not any(planted.values()):                             # the float: both feet off, highest mid-air
         fu = ((cyc % 0.5) - (duty - 0.5 if duty > 0.5 else 0)) / max(1e-6, 0.5 - duty) if duty < 0.5 else 0.5
