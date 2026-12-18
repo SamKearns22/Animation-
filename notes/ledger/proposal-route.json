@@ -34364,26 +34364,26 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.0,
+   "cost": 1.38,
    "src": "estimate",
    "sid": "session_01GznaAVCHXB1sacCytrVCiE",
-   "steps": 58,
-   "hist_k": 144,
+   "steps": 62,
+   "hist_k": 154,
    "kinds": {
     "film-file search": 0.2,
-    "tool search": 13.7,
-    "whole-file .py read": 0.9,
+    "tool search": 10.1,
+    "whole-file .py read": 0.6,
     "page.py": 0.1,
-    "renders": 1.4,
-    "pictures": 5.0,
-    "git and saving": 0.4,
-    "reading notes": 3.4,
-    "app tools (chats, files sent)": 1.6,
-    "small shell commands (listing, moving, copying)": 0.7,
-    "memory lapses (re-paying for the whole chat after a gap)": 26.3,
-    "Claude's words (thinking and writing)": 22.1,
-    "start-up reading": 17.6,
-    "messages and reminders": 6.7
+    "renders": 1.0,
+    "pictures": 3.8,
+    "git and saving": 0.3,
+    "reading notes": 2.5,
+    "app tools (chats, files sent)": 1.5,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 41.8,
+    "Claude's words (thinking and writing)": 17.5,
+    "start-up reading": 14.0,
+    "messages and reminders": 6.3
    },
    "calls": {
     "film-file search": 1,
@@ -34393,47 +34393,48 @@
     "routine": 0,
     "renders": 1,
     "pictures": 12,
-    "other": 18
+    "other": 20
    },
    "split": {
-    "usd": 3.6621,
-    "total": 3.6621,
+    "usd": 5.0668,
+    "total": 5.0668,
     "floor_k": 57,
     "blocks": {
-     "new writes": 49.3,
-     "start-up floor": 20.4,
-     "Claude's words": 17.2,
-     "carried history": 13.0
+     "new writes": 61.4,
+     "start-up floor": 15.4,
+     "Claude's words": 12.8,
+     "carried history": 10.4
     },
     "origins": {
-     "cache re-write": 30.4,
-     "Claude's words": 25.6,
-     "start-up floor": 20.4,
-     "result: tool search": 9.5,
-     "messages and reminders": 7.7,
-     "result: pictures": 6.0,
-     "result: other": 0.3,
+     "cache re-write": 46.1,
+     "Claude's words": 19.3,
+     "start-up floor": 15.4,
+     "result: tool search": 7.1,
+     "messages and reminders": 7.0,
+     "result: pictures": 4.5,
+     "result: other": 0.4,
      "result: film-file search": 0.1
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 30.4,
-     "start-up reading (rules, tools, first files)": 20.4,
-     "commands": 7.5,
-     "writing notes": 7.4,
-     "thinking": 7.2,
-     "looking at pictures": 6.0,
-     "reading notes": 5.5,
+     "memory lapses (re-paying for the whole chat)": 46.1,
+     "start-up reading (rules, tools, first files)": 15.4,
+     "commands": 5.5,
+     "writing notes": 5.4,
+     "thinking": 5.4,
      "the app's notices and reminders": 4.6,
-     "our hooks (start-up, checks after each step)": 3.1,
-     "start-up and handover tools": 2.2,
-     "messages to Sam": 1.7,
-     "writing code": 1.0,
-     "helper and chat prompts": 0.9,
-     "small shell commands (listing, moving, copying)": 0.9,
-     "reading kit code": 0.8,
-     "app tools (chats, files sent)": 0.2,
+     "looking at pictures": 4.5,
+     "reading notes": 4.1,
+     "our hooks (start-up, checks after each step)": 2.4,
+     "start-up and handover tools": 1.7,
+     "messages to Sam": 1.5,
+     "helper and chat prompts": 0.8,
+     "writing code": 0.7,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading kit code": 0.6,
+     "app tools (chats, files sent)": 0.4,
      "git and saving": 0.2,
-     "reading guides": 0.1
+     "reading guides": 0.1,
+     "background-job notices": 0.1
     },
     "leftover": 0.0
    },
@@ -34445,80 +34446,80 @@
      [
       "/tmp/claude-limits/sheet.jpg",
       4.8,
-      0.0643
+      0.0678
      ],
      [
       "notes/plans/r1-body-shapes.md",
       3.4,
-      0.0596
+      0.062
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/full.jpg",
       3.5,
-      0.0429
+      0.0454
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p1-men.jpg",
       1.6,
-      0.0255
+      0.0266
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/ath.jpg",
       1.6,
-      0.0226
+      0.0237
      ],
      [
       "notes/proposals/body-shapes/trial/sheet.py",
       1.2,
-      0.0212
-     ],
-     [
-      "notes/proposals/body-shapes/trial/shapes.py",
-      1.0,
-      0.0166
-     ],
-     [
-      "notes/r22-arms.md",
-      1.0,
-      0.0166
+      0.0221
      ],
      [
       "/tmp/claude-limits/sheet2.jpg",
       1.6,
-      0.0163
+      0.0174
+     ],
+     [
+      "notes/proposals/body-shapes/trial/shapes.py",
+      1.0,
+      0.0173
+     ],
+     [
+      "notes/r22-arms.md",
+      1.0,
+      0.0173
      ],
      [
       "source/limbs.py",
       0.4,
-      0.0056
+      0.0058
      ],
      [
       "source/people.py",
       0.4,
-      0.0056
+      0.0058
      ],
      [
       "guides/film-quality-rules.md",
       0.4,
-      0.0036
+      0.0039
      ],
      [
       "story/proposal-route-page.md",
       0.3,
-      0.0031
+      0.0033
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p3-turned-seated.jpg",
       0.2,
-      0.0025
+      0.0026
      ],
      [
       "/tmp/claude-0/s/737438300890/scratchpad/r1/p2-women.jpg",
       0.2,
-      0.0025
+      0.0026
      ]
     ],
-    "base_pct": 16.2
+    "base_pct": 12.5
    },
    "search": {
     "show": 1,
