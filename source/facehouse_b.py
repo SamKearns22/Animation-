@@ -194,6 +194,16 @@ def face_layout(kh):
     meas = dict(kh['meas'])
     lo = EYE_OPEN_HEAD if kh.get('head') and kh.get('head_m') else EYE_OPEN_MIN
     meas['eye_open'] = max(meas.get('eye_open', lo), lo)
+    mw0 = meas['mouth_wide']
+    for w, v in kh.items():                                # Dumbsday (Sam on Reed, 18 Dec: "diminished"): `house:
+        if w.startswith('set_') and w[4:] in meas:         # set_brow_slope 2` sets a measure outright where the
+            meas[w[4:]] = float(v)                         # actor's photo differs from the character (sad brows)
+    if kh.get('mouth_k'):                                  # Dumbsday (Sam, 18 Dec: "extremely long and off-putting
+        meas['mouth_wide'] *= kh['mouth_k']                # mouth on Steve and Thor"): the mouth's WIDTH (pupil
+    if kh.get('mouth_max'):                                # distances) scaled or capped: a grinning photo measured
+        meas['mouth_wide'] = min(meas['mouth_wide'], kh['mouth_max'])   # it wide. The lips' heights are fractions
+    meas['lip_top'] *= mw0 / meas['mouth_wide']            # of the width, so kept as they were (lip_k does those)
+    meas['lip_low'] *= mw0 / meas['mouth_wide']
     if kh.get('lip_k'):                                    # Dumbsday (Sam on Steve, 18 Dec: "massive lips"): the
         meas['lip_top'] *= kh['lip_k']                     # lips' height scaled (a grinning photo measured them tall)
         meas['lip_low'] *= kh['lip_k']

@@ -205,3 +205,19 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   animations/dumbsday-heads-v4.jpg steve thor reed gambit shangchi mystique nightcrawler beast`); ask Sam for picks.
 - Cost: the film was about 12.9% of a week before chat 4; chat 4 cost about 2.5%, so about 15.4% now, just over the
   15% budget: be lean (three heads only, one sheet).
+
+## Likeness chat 5 (18 Dec): Sam's v3 notes fixed, heads v4 sent, waiting for picks
+- Mouths (Steve, Thor), fixed in the tool: `facehouse_b.face_layout` reads `house: mouth_max W` (the mouth's width in
+  pupil distances, capped; `mouth_k K` scales it) and keeps the lips' heights as they were. Steve and Thor have
+  `mouth_max 0.72` (Sam's pictures steve-06/07, thor-07/08: about three-quarters of the pupil distance). The face tool
+  had measured 1.31 (grinning photos); chat 4 cut only the lips' height, so the line stayed long.
+- Reed, rule 30 (why chats 2 and 4 drew him puffy and sad): the face tool copies the actor's photo measures, and
+  Pascal's own brows droop 18 degrees at the ends (sad), his eyes measured at the lowest opening (sleepy), a wide
+  round face with a jaw nearly as wide (puffy), eye bags from `age_boost 0.5`. Chat 4's `rest_frown` and `lid` only
+  patched the look. Fix: `house: set_MEASURE V` sets a measure outright where the character differs from the actor's
+  photo; Reed has `set_brow_slope 2, set_eye_open 0.34, face_k 0.93, jaw_k 1.12, age_boost 0.15, rest_frown 0.015,
+  lid 0.02, brow_thick 0.065` (the reasons are written above his entry in the people file).
+- Learned: a people-file comment line that starts `# word:` starts a new person (`people.parse`); it silently cut
+  Reed's lines once. Keep comments from starting with a word and a colon.
+- Looked: phone size, then full size, all three plus the turned view. Sheet: `animations/dumbsday-heads-v4.jpg`
+  (the other five as on v3). Next: Sam's picks, then the steps under "Likeness chat 4" Next.
