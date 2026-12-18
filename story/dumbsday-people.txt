@@ -15,18 +15,19 @@
 # rule 97 guard); turns need the solid long cut practised first (guides/methods.md).
 # Character look (references/dumbsday/character-steve-poster.jpg): light brown hair, sun-streaked; full beard a shade darker.
 head: house evans, hair back, look detail
-house: cut back_long
+house: cut back_long, lip_k 0.4
 hair colour: 128 92 62
+lips: 176 112 100
 beard: short 104 74 50
 body: 1.83 m, man
 
 # thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
 # Character look (character-thor-poster.jpg): brown hair swept back off the face, short full beard.
 head: house hemsworth, hair swept, look detail
-house: cut back_slick
+house: cut back_slick, face_k 1.2, jaw_k 1.12
 hair colour: 98 70 48
 beard: short 102 72 50
-body: 1.90 m, man
+body: 1.90 m, man, neck 1.35
 
 # cyclops: Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).
 # Character look (character-cyclops-poster.jpg, trailer-42): dark brown hair, the ruby visor over both eyes.

@@ -962,12 +962,13 @@ def _turn_person(sp):
     key = _turn_key(kh)
     if key not in TH.PEOPLE:
         L = face_layout(kh)
-        prof = TH.fitted(L, -0.42, 1.06, **TURN_PROF[kh['hair']])
+        cr = kh.get('crown', -0.42)                                 # Dumbsday (Steve, Sam: "massive hair"): a
+        prof = TH.fitted(L, cr, 1.06, **TURN_PROF[kh['hair']])      # lower skull top where the pictures' is lower
         w = _turn_widths(L)                                         # the house outline's rows are few: between the
         wv = lambda v: float(np.interp(v, [q[0] for q in w], [q[1] for q in w]))   # crown's end and the temples
         c0 = prof['crown'][-1][1]                                   # the skull stepped in (a notch, spikes in the
         prof['crown'] = prof['crown'] + [(v, max(c0, wv(v))) for v in (0.15, 0.3, 0.43)]   # hair); held round here
-        TH.register(TH.Person(key, lambda sp2, _kh=kh: face_layout(_kh), -0.42, 0.4, lambda L, _p=prof: _p,
+        TH.register(TH.Person(key, lambda sp2, _kh=kh: face_layout(_kh), cr, 0.4, lambda L, _p=prof: _p,
                               sp['skin'], tuple(kh.get('iris_c') or kh['eyes'].get('iris') or (66, 46, 34)),
                               sp['brow_c'], kh['lip'], _turn_mood, _turn_mouth, _turn_hair, face=_turn_face,
                               over=_turn_over, brow_thick=kh.get('brow_thick', 0.05), widths=_turn_widths))

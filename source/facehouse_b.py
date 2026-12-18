@@ -357,7 +357,7 @@ def _head(img, p, sp, t, hx, hy):
         braids_behind(p, f, L, hc, kh, sp)
     if not curtains:                                      # her plaits cover the ears
         ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0), sp.get('_ear_turn', 0.0), kh.get('ear_point', 0.0))
-    o = curve(f.pts(face_outline(L, -0.42 if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
+    o = curve(f.pts(face_outline(L, kh.get('crown', -0.42) if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
     if tf is not None:                                    # tipped: the outline is the solid head's own edge
         import turnhead as TH
         o = [(x, y) for x, y, _, _ in TH.silhouette(tf)]

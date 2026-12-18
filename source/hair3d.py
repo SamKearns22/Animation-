@@ -1232,14 +1232,16 @@ def _lift(t0, t1):
 
 _E_LONG = [(0, -0.07), (22, -0.06), (34, 0.0), (44, 0.06), (52, 0.12), (60, 0.28), (68, 0.48), (76, 0.56), (88, 0.6),
            (102, 0.6), (118, 0.62), (145, 0.64), (180, 0.66)]
-# Steve: wavy, to the jaw at the sides and over the collar, pushed back off the forehead with locks at the temples,
-# FLAT on top; differs: how much falls over the temples
-for k, (lock, low) in {'a': (0.0, 1.0), 'b': (0.06, 1.15), 'c': (-0.04, 0.9)}.items():
-    CUTS['dd_steve_' + k] = _cut('swept_back', lean=0.0, top=_flat(0.035), low=[(d, t * 1.35 * low) for d, t in
-                                 [(0, 0.04), (40, 0.05), (70, 0.06), (100, 0.06), (140, 0.05), (180, 0.04)]],
+# Steve, redone from scratch (Sam, 18 Dec: "still has massive hair"; the second note on it, rule 30: the first
+# fix thinned the top but kept Huang's thick sides and a curtain behind the neck, so the outline stayed wide and
+# tall). Now: the hair LIES FLAT on the skull (top thin everywhere), the sides close to the face, wavy (lumps), down
+# to the jaw, parted just left of centre, pushed back off the forehead; differs: how much falls over the temples
+for k, lock in {'a': 0.0, 'b': 0.05, 'c': -0.04}.items():
+    CUTS['dd_steve_' + k] = _cut('swept_back', lean=0.0, top=_flat(0.016),
+                                 low=[(0, 0.018), (40, 0.022), (70, 0.03), (100, 0.032), (140, 0.03), (180, 0.026)],
                                  edge=[(d, v + (lock if 26 <= d <= 56 else 0.0)) for d, v in _E_LONG],
-                                 part=(-0.06, 0.03, 0.03), sweep=0.0, tufts=(0.35, 0.04, 11), loose=(12, 0.08, 11),
-                                 smooth=150, ramp=0.03)
+                                 part=(-0.05, 0.012, 0.03), sweep=0.0, tufts=(0.45, 0.03, 11), loose=(8, 0.05, 11),
+                                 smooth=170, ramp=0.03, fall=1.5)
 # Thor: sides cut very short (faded above the ears), top 5-8 cm swept up and back with a little height at the
 # front; differs: top height
 _E_FADE = [(0, -0.09), (22, -0.1), (38, -0.13), (50, -0.15), (58, -0.13), (66, -0.06), (74, 0.03), (88, 0.08),
