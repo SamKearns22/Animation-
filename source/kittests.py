@@ -232,13 +232,14 @@ def _seen_faults(commit, shot, times):
 VANCE_TURNED_MD5 = 'd060e9f4dd0faec864fb5ea831162aea'   # side, 3/4 behind, behind: as main line c6b007a (yaw 90-180)
 
 
-def _finish_fake(tmp, caption=True):
-    """A 3 s made-up film (12 fps, a 440 Hz tone, one caption, a Hook Text) run through finish.py in this process."""
+def _finish_fake(tmp, caption=True, vf=None):
+    """A 3 s made-up film (12 fps, a 440 Hz tone, one caption, a Hook Text) run through finish.py in this process.
+    vf: an ffmpeg filter drawn on the clean picture (e.g. a box that vanishes)."""
     import subprocess
     import types
     import finish
     clean = os.path.join(tmp, 'clean.mp4')
-    subprocess.run([finish.FF, '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=0x203040:s=540x960:r=12:d=3',
+    subprocess.run([finish.FF, '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=0x203040:s=540x960:r=12:d=3' + (',' + vf if vf else ''),
                     '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=3', '-c:v', 'libx264',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', clean], check=True)
     with open(clean + '.readable.json', 'w') as fh:                 # what the render keeps beside it (could-not-test 3)
