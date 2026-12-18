@@ -47,6 +47,152 @@ def riders():
 
 
 CP.riders = riders
+_MAKE = CP.make_cloths
+
+
+def make_cloths(k, j):
+    """Doom's hood opens wider and higher than the practice's, so its rim clears the whole mask (Sam, 18 Dec: his face
+    was covered by his clothes on the ride)."""
+    out = _MAKE(k, j)
+    if CP.SEATS[k][4] == 'cloak':
+        out = [c for c in out if getattr(c, 'name', '') != 'hood']
+        out.append(CP.CL.hood(j, colour=CP.CLOAK_GREEN, name='hood', brow=-340.0, jaw=-40.0, open_w=132.0))
+    return out
+
+
+CP.make_cloths = make_cloths
+
+
+# ---------------------------------------------------------------------------------------------- the park around the ride
+# (Sam, 18 Dec: "the environment around the roller coaster needs filling in, a lot"). The practice's background was a
+# flat green field with a grid. This one is a theme park, fixed in the world (the train passes it): clouds, far hills,
+# a Ferris wheel, a second coaster's red arches, striped tents with flags, paths, fences, lamp posts and trees.
+def _park():
+    import random
+    rnd = random.Random(18)
+    things = []
+    for _ in range(150):                                   # trees: a trunk and one to three round crowns
+        x = rnd.choice((-1, 1)) * rnd.uniform(7, 75)
+        z = rnd.uniform(-230, 220)
+        if abs(x) < 7 and z < 20:
+            continue
+        g = rnd.choice(((58, 140, 64), (74, 156, 70), (46, 120, 58), (96, 168, 72)))
+        things.append(('tree', x, z, rnd.uniform(5, 11), g))
+    for _ in range(26):                                    # striped tents with a flag
+        x = rnd.choice((-1, 1)) * rnd.uniform(10, 50)
+        z = rnd.uniform(-220, 200)
+        col = rnd.choice(((232, 80, 90), (250, 196, 60), (80, 160, 230), (240, 140, 60)))
+        things.append(('tent', x, z, rnd.uniform(4, 6.5), col))
+    for k in range(40):                                    # lamp posts down the paths
+        things.append(('lamp', (-1) ** k * 6.0, -230 + 12.0 * k, 4.0, (250, 230, 150)))
+    things += [('wheel', 30.0, 70.0, 16.0, (240, 240, 245)), ('wheel', -44.0, -90.0, 13.0, (250, 200, 80)),
+               ('arches', -26.0, 60.0, 14.0, (214, 52, 48)), ('arches', 34.0, -60.0, 11.0, (60, 120, 220)),
+               ('castle', -20.0, 150.0, 18.0, (226, 214, 196))]
+    return things
+
+
+_THINGS = _park()
+
+
+def _draw_thing(g, cam, kind, x, z, size, col):
+    import numpy as np
+    d = cam.depth((x, 1.0, z))
+    if d < 4.0 or d > 330:
+        return
+    def P(px, py, pz):
+        return cam.P((px, py, pz))
+    (X, Y), ppm = cam.project((x, 0.0, z))
+    ink = (40, 50, 40)
+    if kind == 'tree':
+        g.rectangle([X - 0.25 * ppm, Y - size * 0.45 * ppm, X + 0.25 * ppm, Y], fill=(110, 78, 52))
+        for dx, dy, r in ((0, 0.78, 0.36), (-0.22, 0.6, 0.28), (0.22, 0.62, 0.28)):
+            cx, cy, rr = X + dx * size * ppm, Y - dy * size * ppm, r * size * ppm
+            c2 = tuple(max(0, v - 14) for v in col)
+            g.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col if dx == 0 else c2, outline=ink, width=2)
+    elif kind == 'tent':
+        w, h = size * ppm * 0.55, size * ppm
+        g.rectangle([X - w, Y - h * 0.45, X + w, Y], fill=col, outline=ink, width=2)
+        g.polygon([(X - w * 1.15, Y - h * 0.45), (X + w * 1.15, Y - h * 0.45), (X, Y - h * 0.95)],
+                  fill=tuple(min(255, v + 20) for v in col), outline=ink)
+        for k in range(-2, 3):
+            g.line([(X + k * w * 0.4, Y - h * 0.45), (X + k * w * 0.4, Y)], fill=(255, 255, 255), width=max(2, int(w * 0.08)))
+        g.line([(X, Y - h * 0.95), (X, Y - h * 1.2)], fill=ink, width=2)
+        g.polygon([(X, Y - h * 1.2), (X + w * 0.5, Y - h * 1.1), (X, Y - h * 1.0)], fill=(230, 60, 60))
+    elif kind == 'lamp':
+        g.line([(X, Y), (X, Y - size * ppm)], fill=(70, 74, 80), width=max(2, int(0.12 * ppm)))
+        g.ellipse([X - 0.3 * ppm, Y - size * ppm - 0.3 * ppm, X + 0.3 * ppm, Y - size * ppm + 0.3 * ppm], fill=col)
+    elif kind == 'wheel':
+        R = size * ppm
+        cx, cy = X, Y - (size + 1.5) * ppm
+        g.ellipse([cx - R, cy - R, cx + R, cy + R], outline=col, width=max(3, int(0.35 * ppm)))
+        g.ellipse([cx - R * 0.7, cy - R * 0.7, cx + R * 0.7, cy + R * 0.7], outline=col, width=max(2, int(0.2 * ppm)))
+        import math as _m
+        for a in range(0, 360, 30):
+            ax, ay = cx + R * _m.cos(_m.radians(a)), cy + R * _m.sin(_m.radians(a))
+            g.line([(cx, cy), (ax, ay)], fill=col, width=max(2, int(0.15 * ppm)))
+            g.rounded_rectangle([ax - 0.6 * ppm, ay - 0.5 * ppm, ax + 0.6 * ppm, ay + 0.8 * ppm], 3,
+                                fill=((232, 80, 90), (80, 160, 230), (250, 196, 60))[a // 30 % 3], outline=ink)
+        g.polygon([(cx - R * 0.35, Y), (cx, cy), (cx + R * 0.35, Y)], fill=(130, 134, 144), outline=ink)
+    elif kind == 'arches':
+        R = size * ppm
+        for k in range(4):
+            cx = X + (k - 1.5) * 0.9 * size * ppm
+            g.arc([cx - R * 0.5, Y - R * 1.0, cx + R * 0.5, Y + R * 0.0], 180, 360, fill=col, width=max(3, int(0.3 * ppm)))
+        g.line([(X - 2.0 * size * ppm, Y), (X + 2.0 * size * ppm, Y)], fill=(60, 60, 70), width=max(2, int(0.2 * ppm)))
+    elif kind == 'castle':
+        w, h = size * ppm * 1.2, size * ppm
+        g.rectangle([X - w, Y - h * 0.6, X + w, Y], fill=col, outline=ink, width=2)
+        for dx in (-w, 0, w):
+            g.rectangle([X + dx - w * 0.22, Y - h, X + dx + w * 0.22, Y - h * 0.4], fill=col, outline=ink, width=2)
+            g.polygon([(X + dx - w * 0.3, Y - h), (X + dx + w * 0.3, Y - h), (X + dx, Y - h * 1.35)], fill=(214, 70, 90), outline=ink)
+
+
+def background(cam, cs):
+    """The park: sky and clouds, far hills, a flat green ground with paths, then everything standing on it, far first."""
+    import math
+    import numpy as np
+    from PIL import Image, ImageDraw
+    img = Image.new('RGBA', (CP.W, CP.H), CP.SKY + (255,))
+    g = ImageDraw.Draw(img)
+    far = 3000.0
+    z0 = cs.pos[2]
+    gq = CP._poly(cam, [(-far, 0.0, z0 - far), (far, 0.0, z0 - far), (far, 0.0, z0 + far), (-far, 0.0, z0 + far)])
+    for k in range(12):                                     # the sky a little paler towards the horizon
+        pass
+    for cx, cz, cy, cw in ((-60, 260, 120, 60), (50, 320, 150, 80), (-10, 200, 90, 45), (90, 150, 110, 50),
+                           (-90, 120, 100, 55), (20, 420, 170, 110), (0, -250, 120, 60)):
+        (X, Y), ppm = cam.project((cx, cy, cz))
+        if cam.depth((cx, cy, cz)) > 5:
+            for dx, dy, r in ((0, 0, 1.0), (-0.9, 0.2, 0.75), (0.95, 0.15, 0.8), (0.3, -0.3, 0.7)):
+                rr = cw * 0.5 * r * ppm
+                g.ellipse([X + dx * cw * ppm * 0.5 - rr, Y + dy * cw * ppm * 0.3 - rr * 0.6,
+                           X + dx * cw * ppm * 0.5 + rr, Y + dy * cw * ppm * 0.3 + rr * 0.6], fill=(250, 252, 255))
+    for d, col, amp in ((520.0, (150, 196, 150), 34), (430.0, CP.GROUND_FAR, 20)):
+        hill = []
+        for a in np.linspace(-1.3, 1.3, 70):
+            x, zz = d * math.sin(a), z0 + d * math.cos(a)
+            hill.append((x, amp + 0.5 * amp * math.sin(a * 6.0 + d) + 0.3 * amp * math.sin(a * 15.0), zz))
+        pts = CP._poly(cam, [hill[0][:1] + (0.0,) + hill[0][2:]] + hill + [hill[-1][:1] + (0.0,) + hill[-1][2:]])
+        if len(pts) >= 3:
+            g.polygon(pts, fill=col)
+    if len(gq) >= 3:
+        # the ground only below the far hills' foot: it is drawn over their lower part, as a plain field
+        g.polygon(gq, fill=CP.GROUND)
+    for zz in np.arange(-240.0, 240.0, 60.0):                # cross paths
+        pq = CP._poly(cam, [(-80, 0.0, zz), (80, 0.0, zz), (80, 0.0, zz + 5), (-80, 0.0, zz + 5)])
+        if len(pq) >= 3:
+            g.polygon(pq, fill=(226, 208, 168))
+    for xx in (-6.0, 6.0):                                  # the long paths beside the track
+        pq = CP._poly(cam, [(xx - 1.6, 0.0, -260), (xx + 1.6, 0.0, -260), (xx + 1.6, 0.0, 300), (xx - 1.6, 0.0, 300)])
+        if len(pq) >= 3:
+            g.polygon(pq, fill=(226, 208, 168))
+    items = sorted(_THINGS, key=lambda t: -cam.depth((t[1], 1.0, t[2])))
+    for kind, x, z, size, col in items:
+        _draw_thing(g, cam, kind, x, z, size, col)
+    return img
+
+
+CP.background = background
 _SIM = {}
 
 

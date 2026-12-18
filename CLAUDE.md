@@ -82,6 +82,7 @@ is in `guides/job-packs.md`.
   the next chat yourself (the rulebook's "For the end of every chat").
 
 # Making the films
+- **No CranbriJoos sign-off any more (Sam, 18 Dec):** finish every video with `finish.py ... --no-signoff`.
 - **One main line:** `claude/create-claude-md-oe8z4g` holds everything. **At the start, merge or name (in the notes) every
   branch the start lists (only branches with work not on the main line; `source/branches.py scan`) before building. At the end, push to the main
   line as well as the chat's own branch** (this file is my standing permission). If the main-line push is refused,
