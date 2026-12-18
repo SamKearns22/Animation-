@@ -7,8 +7,8 @@ The satire: the Avengers blame Doom for making everything look like shit; Doom i
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 11 (shot board before movement), 86 (learn first: capes, the coaster ride), 89 (critique pack for Doom, Sentinels, set)
 - **Done (build chat 1, 18 Dec):** source/dumbsday.py from the template (STORY: 12 lines by number, 11 locked shots, HAS); the world in metres (source/dumbsday_plan.py: heroes tightened to 3.7 m wide for the tall frame, Doom 14 m off floating 1 m, cameras L, D, Dmid, Dclose and four singles, all on the west side of the line); the murky battlefield (dumbsday_set.py, rule 3 list in BENCHMARK); Sentinels (dumbsday_sentinel.py, copied from prepper_robot: sway, sag); Doom (dumbsday_doom.py on the people engine: hood, mask, plate, brooches, chain, mantle, gauntlets, plain cloak, ground shadow; garmentcheck "doom costume" looked); Mjolnir and the shield (dumbsday_props.py, photos in references/props/dumbsday/, props.txt lines). Sheet sent: animations/dumbsday-build1-sheet.jpg.
-- **Next:** Sam's pass or fail on the sheet; then the shot board (rule 11) once the likeness chat's heads land: replace the template's picture() with dumbsday_set.render + people (Vetoed's way); propsheet sheets once film frames exist.
-- **Needs Sam:** the sheet's questions (sent 18 Dec).
+- **Next:** the shot board (rule 11) once the likeness chat's heads land: replace the template's picture() with dumbsday_set.render + people (Vetoed's way); propsheet sheets once film frames exist.
+- **Needs Sam:** nothing. Sam passed the build sheet, 18 Dec ("Looks good!"): Doom, the Sentinel, the battlefield from both cameras, the shield and hammer, all as drawn.
 - **Read:** guides/job-packs.md Build; this file's plan rows.
 - **Lost / Added:** Added: Doom's shadow on the ground under him (shows the float). Changed (my plan, not Sam's): the heroes stand closer together than the first plan (5.5 m to 3.7 m) so faces are bigger in the tall frame.
 - **Open rule requests:** none.
