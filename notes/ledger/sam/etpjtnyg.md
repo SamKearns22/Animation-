@@ -8,3 +8,6 @@
 ### 2026-12-19T14:01:39
 Why were prop sheets skipped during building and planning? That's when they are supposed to be useful
 
+### 2026-12-19T14:03:11
+Do both jobs on Opus High to the best of your ability, run and fix all checks/fresh eye, only get back to me once through quality and rigour has been applied.
+
