@@ -18863,65 +18863,71 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.23,
+   "cost": 0.71,
    "src": "estimate",
    "sid": "session_01J1JB7WxQ5wi8R9WyMKUsuX",
-   "steps": 17,
-   "hist_k": 81,
+   "steps": 65,
+   "hist_k": 132,
    "kinds": {
-    "film-file search": 13.0,
-    "tool search": 20.4,
-    "renders": 4.6,
-    "pictures": 2.1,
-    "small shell commands (listing, moving, copying)": 1.8,
-    "app tools (chats, files sent)": 0.9,
-    "Claude's words (thinking and writing)": 29.4,
-    "start-up reading": 22.6,
-    "messages and reminders": 5.3
+    "film-file search": 13.6,
+    "tool search": 16.3,
+    "renders": 3.4,
+    "pictures": 4.2,
+    "small shell commands (listing, moving, copying)": 1.9,
+    "app tools (chats, files sent)": 3.2,
+    "reading kit code": 0.3,
+    "Claude's words (thinking and writing)": 30.8,
+    "start-up reading": 20.1,
+    "messages and reminders": 6.2
    },
    "calls": {
-    "film-file search": 7,
-    "tool search": 6,
+    "film-file search": 19,
+    "tool search": 23,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 1,
-    "pictures": 1,
-    "other": 2
+    "renders": 3,
+    "pictures": 7,
+    "other": 13
    },
    "split": {
-    "usd": 0.8575,
-    "total": 0.8575,
+    "usd": 2.5843,
+    "total": 2.5843,
     "floor_k": 46,
     "blocks": {
-     "new writes": 32.9,
-     "start-up floor": 31.2,
-     "Claude's words": 30.1,
-     "carried history": 5.8
+     "new writes": 26.7,
+     "start-up floor": 25.8,
+     "Claude's words": 25.4,
+     "carried history": 22.2
     },
     "origins": {
-     "Claude's words": 40.6,
-     "start-up floor": 31.2,
-     "result: film-file search": 12.6,
-     "messages and reminders": 7.3,
-     "result: tool search": 4.9,
-     "result: pictures": 3.1,
-     "result: renders": 0.2,
-     "result: other": 0.1
+     "Claude's words": 39.5,
+     "start-up floor": 25.8,
+     "result: film-file search": 11.8,
+     "messages and reminders": 8.0,
+     "result: tool search": 7.8,
+     "result: pictures": 5.4,
+     "result: other": 1.5,
+     "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 31.2,
-     "thinking": 19.1,
-     "writing code": 13.3,
-     "reading film code": 12.6,
-     "commands": 7.2,
-     "our hooks (start-up, checks after each step)": 5.2,
-     "git and saving": 3.3,
-     "looking at pictures": 3.1,
-     "the app's notices and reminders": 2.1,
-     "reading kit code": 1.6,
-     "messages to Sam": 1.0,
-     "renders": 0.2
+     "start-up reading (rules, tools, first files)": 25.8,
+     "thinking": 15.2,
+     "reading film code": 11.6,
+     "writing code": 10.6,
+     "commands": 9.6,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "looking at pictures": 5.4,
+     "reading kit code": 5.0,
+     "messages to Sam": 2.0,
+     "helper and chat prompts": 2.0,
+     "git and saving": 2.0,
+     "app tools (chats, files sent)": 1.5,
+     "the app's notices and reminders": 1.5,
+     "renders": 0.9,
+     "background-job notices": 0.5,
+     "running checks and tools": 0.2,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -18933,30 +18939,35 @@
      [
       "source/dumbsday_coaster.py",
       5.7,
-      0.0561
+      0.1055
      ],
      [
       "/tmp/claude-0/s/628590303750/scratchpad/c0.jpg",
       1.6,
-      0.0157
+      0.0295
      ],
      [
       "source/coaster_practice.py",
       0.7,
-      0.0067
+      0.013
      ]
     ],
-    "base_pct": 15.5
+    "base_pct": 20.6
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 7
+     "no show": 19
     },
     "other": {
      "film notes": 1,
      "shared:coaster_practice.py": 2,
-     "other": 3
+     "other": 6,
+     "shared:coaster.py": 1,
+     "shared:body.py": 1,
+     "shared:world.py": 10,
+     "shared:cover.py": 1,
+     "shared:kittests.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -19077,6 +19088,267 @@
       "cd /tmp/claude-0/s/628590303750/scratchpad && python3 - <<'EOF' 2>&1 | tail -14 ",
       "",
       1278
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/dumbsday.py",
+      "ring_level\\|ring glow\\|def _ring\\|_hero_item",
+      "",
+      416
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "source/dumbsday.py",
+      "ring_glow\\|_rings(",
+      "",
+      5662
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/dumbsday.py source/cloth.py source/thingcheck.py",
+      "^def person",
+      "",
+      3013
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/dumbsday.py source/*.py",
+      "^import\\|^from",
+      "",
+      2866
+     ],
+     [
+      24,
+      "film",
+      "before show",
+      "source/dumbsday_coaster.py source/dumbsday.py",
+      "^SHOTS\\|def shot_start\\|def cam_for\\|SHOTS = \\|SHOTS\\.append",
+      "",
+      560
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "source/dumbsday_coaster.py",
+      "python3 - <<'EOF' p='source/dumbsday_coaster.py'; s=open(p).read() old=\"\"\" if CP",
+      "",
+      288
+     ],
+     [
+      26,
+      "other",
+      "shared:coaster.py",
+      "source/coaster.py",
+      "def project",
+      "",
+      31
+     ],
+     [
+      27,
+      "other",
+      "shared:body.py",
+      "source/coaster*.py source/cam*.py source/body.py",
+      "def project",
+      "",
+      31
+     ],
+     [
+      28,
+      "film",
+      "before show",
+      "source/dumbsday_coaster.py",
+      "dumbsday\\|ring",
+      "",
+      962
+     ],
+     [
+      29,
+      "film",
+      "before show",
+      "source/dumbsday_coaster.py",
+      "PPM|Error",
+      "",
+      30
+     ],
+     [
+      30,
+      "film",
+      "before show",
+      "source/dumbsday_coaster.py",
+      "np.mean(ppm)\\|ring_glow",
+      "",
+      317
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -2 import sys; sys.path.insert(0,'source') import ",
+      "",
+      2
+     ],
+     [
+      40,
+      "film",
+      "before show",
+      "source/world.py source/dumbsday.py",
+      "cam_for\\|def .*cam\\|plan_cam\\|camera",
+      "",
+      2772
+     ],
+     [
+      41,
+      "other",
+      "shared:world.py",
+      "source/world.py source/*.py",
+      "__main__\\|def main\\|sys.argv\\|def run\\|def check_clip\\|def for_render\\|def film_",
+      "",
+      5174
+     ],
+     [
+      42,
+      "other",
+      "shared:world.py",
+      "source/world.py source/placed.py",
+      "def level\\b\\|def level(",
+      "",
+      5234
+     ],
+     [
+      43,
+      "other",
+      "shared:world.py",
+      "source/world.py source/placed.py",
+      "def match\\|def soles",
+      "",
+      4013
+     ],
+     [
+      44,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def check\\b\\|^def check(",
+      "",
+      867
+     ],
+     [
+      45,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def measure\\|^def _measure\\|^def frame_rec\\|def _one",
+      "",
+      4619
+     ],
+     [
+      46,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def _frame",
+      "",
+      4492
+     ],
+     [
+      47,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def picture_fn",
+      "",
+      1089
+     ],
+     [
+      48,
+      "film",
+      "before show",
+      "source/dumbsday.py source/*.py",
+      "^def picture\\|^def frame_image\\|^def frame\\b\\|^def frame(",
+      "",
+      256
+     ],
+     [
+      49,
+      "film",
+      "before show",
+      "source/dumbsday.py source/clipstamp.py",
+      "sed -n 786,850p source/dumbsday.py; sed -n 55,80p source/clipstamp.py",
+      "",
+      3738
+     ],
+     [
+      50,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "time python3 source/world.py dumbsday 0 6 --fps 2 --out /tmp/claude-0/s/62859030",
+      "",
+      644
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -25 import sys; sys.path.insert(0,'source') import",
+      "",
+      612
+     ],
+     [
+      54,
+      "other",
+      "shared:world.py",
+      "source/*.py source/world.py",
+      "_plan_at",
+      "",
+      134
+     ],
+     [
+      55,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "world-\\|def _ring\\|def ring\\|crop",
+      "",
+      311
+     ],
+     [
+      56,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def _screen",
+      "",
+      2503
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -5 import sys; sys.path.insert(0,'source') import ",
+      "",
+      59
+     ],
+     [
+      61,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 580 python3 source/kittests.py --changed 2>&1 | tail -15",
+      "",
+      768
      ]
     ]
    },
