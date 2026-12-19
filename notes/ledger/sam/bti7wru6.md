@@ -73,3 +73,7 @@ Rogers has the bald patch too when he nods
 ### 2026-12-19T23:33:53
 Putting you on opus to fix these things
 
+### 2026-12-19T23:33:34
+Investigate why the haircuts aren't wrapping over the whole head
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
