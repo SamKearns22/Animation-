@@ -329,4 +329,16 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
 - Sam asked (19 Dec) why our solid hair reads like a WIG (head and hair disconnected). Diagnosis given: (1) the full
   heavy ink line along the hairline, the same weight as the head's outer edge; (2) the hair stands off the head by
   its full thickness right to its edge (a raised rim); (3) nothing ties them (no shadow under the hairline). Asked
-  Y/N to test fixes on the practice sheet, new films only. NOT YET DONE: faults() check run, critique (rule 89).
+  Sam: Y. BUILT: `grown` in a cut (_grown_line): the hairline (forehead and temples) a thin line in the hair's own
+  dark, a soft shadow on the skin under it, a longer thinning ramp; the heavy ink kept for the outside edge and hair
+  over the cheek. On long_a/b/c only (new films opt in; posted films unchanged).
+- Also: the hair check (faults) no longer counts a face showing through long hair as ink inside it; the long hair's
+  inner shadow uses the strands' dark (0.74); a centre parting is a thin LIGHT line (scalp). All three cuts pass.
+- Critique (source/data/long-hair/spec.json, packs r0-p1, r0-p2, then `fixed`): fixed hood look (face 72, less side
+  drape), weak waves, blocky chest ends, 2's parting and length, lower crowns. False alarms: the crowd body's face,
+  neck and collar (not the hair).
+- Sent: notes/commons/long-hair-practice-v2.jpg (before + three versions), long-hair-hairline-before-after.jpg.
+### Next chat (build chat 5; Opus high), after Sam's answers
+1. Sam's pick of the long cuts, and Y/N the grown hairline for every new film's solid hair (then: default `grown`
+   for new cuts, kittest that a posted film's frames are unchanged).
+2. Step 5, the cast: faces from photos for the named front-benchers (Sam, 18 Dec: "go with your guesses").

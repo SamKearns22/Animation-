@@ -529,6 +529,9 @@ def _curtain(S, c, sg):
     own = sg * cols                                       # the person's own side: + their left as they face us
     share = np.where(own >= 0, fl, fr)
     in_front = ap < psi0 + share * (180.0 - psi0)
+    split = psi0 + share * (180.0 - psi0)                 # (critique r0: hair on the chest ended in a square block)
+    mid, half = (psi0 + split) / 2, np.maximum((split - psi0) / 2, 1e-6)   # the hair in front ends in a rounded
+    end = end - np.where(in_front, 0.3 * ((ap - mid) / half) ** 2, 0.0)   # point: its outer locks shorter
     _, zf0 = f.ring(0.0, 0.3)
     _, zb0 = f.ring(180.0, 0.3)
     z0 = (float(zf0) + float(zb0)) / 2
@@ -591,7 +594,7 @@ def _curtain(S, c, sg):
             o2 /= np.maximum(np.linalg.norm(o2, axis=-1, keepdims=True), 1e-9)
             k = amp * (0.25 + 0.75 * s) * np.sin(2 * np.pi * (v - v[0]) / per + ph) * _smooth01(s / 0.15)
             x, z = x + o2[:, 0] * k, z + o2[:, 1] * k
-        th = (th0 + flare * s) * (1 - 0.7 * _smooth01((s - 0.85) / 0.15))   # the ends thin out
+        th = (th0 + flare * s) * (1 - 0.85 * _smooth01((s - 0.75) / 0.25))   # the ends thin out
         out = np.stack([x - z0 * 0, z - z0], -1)
         out /= np.maximum(np.linalg.norm(out, axis=-1, keepdims=True), 1e-9)
         for k in np.linspace(0.0, 1.0, 5):
@@ -1121,6 +1124,10 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
             if len(run) < 10:
                 continue
             run = run[::3] + run[-1:]
+            if kind == 'part' and S.cut.get('flow') == 'down':   # (long hair, 19 Dec) a parting the hair falls
+                d.line(run, fill=tuple(min(255, int(c + (255 - c) * 0.4)) for c in hc) + (255,),   # away from on both
+                       width=base.w(S.cut.get('part_w', 1.1)))   # sides: a thin light line, the scalp showing
+                continue
             if kind == 'part':                            # (chat 4) the parting reads as a gap: a dark line,
                 wide = S.cut.get('part_w', 1.6)               # wider where it opens at the hairline
                 d.line(run, fill=tuple(int(c * 0.5) for c in hc) + (255,), width=base.w(wide))
@@ -1166,9 +1173,89 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
     if cut.get('curls'):
         _curls(img, base, fill, tuple(hc), cut['curls'])
     dd = ImageDraw.Draw(img)
+    if cut.get('grown'):                                  # (19 Dec, Sam: "looks sort of like they are wearing a wig")
+        _grown_line(img, base, f, S, hz, x0, y0, loops, fill, tuple(hc), head_poly, lw)
+        return np.asarray(fill) > 0
     for q in loops:
         dd.line(q + q[:1], fill=INK, width=base.w(lw), joint='curve')
     return np.asarray(fill) > 0
+
+
+# ---------------------------------------------------------------------------------------------- hair that grows
+# (19 Dec; Sam: "some aspect of it makes the head and hair feel disconnected", like a wig; his Y to fix it in the
+# tool, new films only). Three causes, each fixed here for a cut that sets `grown`:
+#  1 the hairline (where hair grows out of the skin: the forehead and temples) was inked as heavily as the head's
+#    outer edge, which says "one object ends here": now only a thin line in the hair's own dark, the heavy ink kept
+#    for the outside edge and for hair lying in front of the face;
+#  2 the hair stood its full thickness right to its edge (a raised rim): a grown cut thins over a longer ramp;
+#  3 nothing joined them: a soft shadow of the hair falls on the skin just under the hairline.
+#   grown  dict(angle, skip, ramp)  the hairline is the edge for |angle| < angle (degrees round the head), except a
+#          fringe's cut ends over the forehead (|angle| < skip: inked, it ends in the air)
+def _grown_points(S, cam, f, hz, x0, y0):
+    """The hairline on screen: the shell's edge where it meets the skin, only where it is seen."""
+    g = S.cut['grown']
+    ap = np.abs(S.psi)
+    cols = np.nonzero((ap < g.get('angle', 70)) & (ap >= g.get('skip', 0)))[0]
+    P = []
+    for j in cols:
+        i = np.nonzero(S.inside[:, j])[0]
+        if len(i) and S.vs[i[-1]] < g.get('below', 0.32):   # down to the temples; lower, hair lies over the cheek
+            P.append(S.skull[i[-1], j])
+    if not P:
+        return np.zeros((0, 2))
+    P = np.array(P)
+    sx, sy, Z = _screen(cam, f, P)
+    ix, iy = np.round(sx - x0).astype(int), np.round(sy - y0).astype(int)
+    ok = (ix >= 0) & (ix < hz.shape[1]) & (iy >= 0) & (iy < hz.shape[0])
+    ok[ok] = Z[ok] >= hz[iy[ok], ix[ok]] - 0.06
+    return np.c_[sx[ok], sy[ok]]
+
+
+def _grown_line(img, base, f, S, hz, x0, y0, loops, fill, hc, head_poly, lw):
+    from PIL import Image, ImageDraw, ImageFilter
+    cam = base.cam
+    G = _grown_points(S, cam, f, hz, x0, y0)
+    a_, b_ = _screen(cam, f, np.array([[0.0, 0.0, 0.0], [0.0, 1.0, 0.0]]))[:2]
+    sc = float(np.hypot(a_[1] - a_[0], b_[1] - b_[0]))   # pixels a face height (down the head: any turn)
+    near = max(3.0, sc * 0.03)
+    W, Hh = img.size
+    gm = np.zeros((Hh, W), np.uint8)
+    for x, y in G:
+        cv2.circle(gm, (int(round(x)), int(round(y))), int(near), 255, -1)
+    runs = []                                             # each loop split into runs: hairline or edge
+    for q in loops:
+        a = np.array(q + q[:1])
+        xi, yi = np.clip(np.round(a[:, 0]).astype(int), 0, W - 1), np.clip(np.round(a[:, 1]).astype(int), 0, Hh - 1)
+        k = gm[yi, xi] > 0
+        k = cv2.morphologyEx(k.astype(np.uint8)[:, None], cv2.MORPH_OPEN, np.ones((9, 1), np.uint8))[:, 0] > 0
+        s0 = 0
+        for i in range(1, len(a) + 1):
+            if i == len(a) or k[i] != k[s0]:
+                runs.append((bool(k[s0]), [tuple(t) for t in a[max(0, s0 - 1):i]]))
+                s0 = i
+    hm = Image.new('L', img.size, 0)                      # the head, for the shadow on the skin
+    ImageDraw.Draw(hm).polygon([cam.P(*pt) for pt in head_poly], fill=255)
+    sh = Image.new('L', img.size, 0)                      # 3 the shadow: the hairline drawn thick, a little lower
+    ds = ImageDraw.Draw(sh)
+    off = sc * 0.025
+    for grown, r in runs:
+        if grown and len(r) > 1:
+            ds.line([(x, y + off) for x, y in r], fill=255, width=max(2, int(sc * 0.05)), joint='curve')
+    sh = sh.filter(ImageFilter.GaussianBlur(max(1.0, sc * 0.015)))
+    a = (np.asarray(sh).astype(np.float32) / 255 * 0.55 * (np.asarray(hm) > 0) * (np.asarray(fill) == 0))
+    if a.max() > 0:
+        rgb = np.asarray(img).astype(np.float32)
+        k = 1 - 0.16 * a[..., None]
+        rgb[..., :3] *= k
+        img.paste(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)))
+    dd = ImageDraw.Draw(img)
+    thin = tuple(int(c * 0.55) for c in hc)
+    for grown, r in runs:                                 # 1 the hairline thin, in the hair's own dark
+        if grown and len(r) > 1:
+            dd.line(r, fill=thin, width=max(1, base.w(lw * 0.4)), joint='curve')
+    for grown, r in runs:
+        if not grown and len(r) > 1:
+            dd.line(r, fill=INK, width=base.w(lw), joint='curve')
 
 
 def _inner_shade(img, base, f, S, hz, x0, y0, fill, hc):
@@ -1192,7 +1279,7 @@ def _inner_shade(img, base, f, S, hz, x0, y0, fill, hc):
     full = np.zeros((img.size[1], img.size[0]), np.uint8)
     full[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] = m
     full = (full.astype(np.uint16) * (np.asarray(fill) > 0)).astype(np.uint8)
-    img.paste(Image.new('RGBA', img.size, tuple(int(c * 0.62) for c in hc) + (255,)), (0, 0), Image.fromarray(full))
+    img.paste(Image.new("RGBA", img.size, tuple(int(c * 0.74) for c in hc) + (255,)), (0, 0), Image.fromarray(full))
 
 
 def _curls(img, base, fill, hc, curls):
@@ -1377,6 +1464,11 @@ def measure(sp, yaws=CHECK_YAWS):
         cv2.drawContours(solid, cs, -1, 255, -1)
         ys, xs = np.nonzero(solid)
         sk = np.abs(a - np.array(sp['skin'])).sum(2) < 24
+        holes = ((solid > 0) & ~(hm > 0)).astype(np.uint8)  # (long hair, 19 Dec) hair all round the face: the face
+        nh, lh, sth, _ = cv2.connectedComponentsWithStats(holes, 8)   # is a hole in it, not hair: its eyes and mouth
+        for q in range(1, nh):                              # were counted as lines inside the hair. A seam (a
+            if sth[q, cv2.CC_STAT_AREA] > 300 or sk[lh == q].mean() > 0.3:   # thin line) is closed over above; a
+                solid[lh == q] = 0                          # wide gap left is not hair (the face, a pocket of skin)
         sy = np.nonzero(sk.any(1))[0]
         unit = (sy.max() - ys.min()) / 1.5                # crown of hair to the chin's bottom ~ 1.5 face heights
         inner = cv2.erode(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
@@ -1617,21 +1709,22 @@ for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
 #   long_a  straight, just past the shoulders, all of it behind them, parted near the middle (Reeves, Mahmood)
 #   long_b  longer, falling in front of both shoulders, layered round the face, a side parting
 #   long_c  long and wavy with a straight fringe to the brows, one side forward over the shoulder (Rayner)
-_E_HANG = [(0, -0.06), (12, -0.02), (22, 0.04), (32, 0.12), (42, 0.22), (52, 0.36), (62, 0.52), (72, 0.64),
+_E_HANG = [(0, -0.06), (12, -0.03), (22, 0.01), (32, 0.06), (42, 0.12), (50, 0.22), (58, 0.38), (66, 0.55), (74, 0.65),
            (88, 0.7), (102, 0.7), (118, 0.7), (145, 0.7), (180, 0.7)]
-CUTS['long_a'] = _cut('swept_back', lean=0.0, top=_flat(0.03), flow='down',
+CUTS['long_a'] = _cut('swept_back', lean=0.0, top=_flat(0.018), flow='down',
                       low=[(0, 0.02), (40, 0.03), (70, 0.04), (100, 0.045), (140, 0.04), (180, 0.04)],
                       edge=_E_HANG, part=(0.04, 0.02, 0.03), sweep=0.0, tufts=(0.06, 0.01, 5), loose=(4, 0.05, 5),
-                      smooth=200, ramp=0.03, fall=1.5, bumps=[],
-                      long=dict(face=66, side=1.5, back=1.7, thick=0.045, flare=0.02, drape=(0.1, 0.17), front=(0.0, 0.0),
+                      smooth=200, ramp=0.07, fall=1.5, bumps=[], grown=dict(angle=64),
+                      long=dict(face=72, side=1.5, back=1.7, thick=0.045, flare=0.02, drape=(0.03, 0.17), front=(0.0, 0.0),
                                 frame=0.0, tips=(0.05, 40, 5)))
-CUTS['long_b'] = dict(CUTS['long_a'], part=(0.13, 0.02, 0.03), edge_side=[(-60, 0.0), (-30, -0.03), (0, 0.02),
-                                                                       (30, 0.06), (60, 0.0), (180, 0.0)],
-                      long=dict(CUTS['long_a']['long'], side=1.85, back=2.0, thick=0.05, flare=0.04,
+CUTS['long_b'] = dict(CUTS['long_a'], part=(0.16, 0.03, 0.03), part_w=2.2, lean=0.1, edge_side=[(-60, 0.0), (-30, -0.02), (0, 0.01),
+                                                                       (22, 0.03), (40, 0.0), (180, 0.0)],
+                      long=dict(CUTS['long_a']['long'], side=2.15, back=2.25, thick=0.05, flare=0.04,
                                 front=(0.32, 0.32), frame=0.22, tips=(0.08, 30, 6)))
 CUTS['long_c'] = dict({k: v for k, v in CUTS['long_a'].items() if k != 'part'}, tufts=(0.25, 0.02, 8), loose=(10, 0.06, 8),
-                      edge=[(0, 0.17), (14, 0.17), (24, 0.16), (34, 0.17), (44, 0.24), (52, 0.36), (62, 0.52),
-                            (72, 0.64), (88, 0.7), (180, 0.7)],
+                      grown=dict(angle=64, skip=34),
+                      edge=[(0, 0.1), (14, 0.1), (24, 0.095), (32, 0.09), (40, 0.09), (48, 0.2), (56, 0.36),
+                            (64, 0.53), (74, 0.65), (88, 0.7), (180, 0.7)],
                       bumps=[(0, 0.08, 0.025, 30, 0.08)],
                       long=dict(CUTS['long_a']['long'], side=1.8, back=1.95, thick=0.06, flare=0.06,
-                                front=(0.4, 0.0), frame=0.1, tips=(0.12, 22, 8), wave=(0.035, 0.32, 8)))
+                                front=(0.4, 0.0), frame=0.1, tips=(0.12, 22, 8), wave=(0.075, 0.42, 8)))

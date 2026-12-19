@@ -1,0 +1,38 @@
+{
+ "round": 0,
+ "stage": "long-hair",
+ "panels": [
+  {
+   "img": "source/data/long-hair/long_a.png",
+   "crop": null,
+   "parts": "P",
+   "refs": [
+    "notes/learn/long-hair/refs/reeves-portrait.jpg",
+    "notes/learn/long-hair/refs/mahmood-portrait.jpg"
+   ],
+   "is": "One woman's head drawn at five turns (front, three-quarter, side, back three-quarter, back) and small whole, wearing long straight brown hair parted in the middle, falling behind her shoulders",
+   "beat": "practice of a hairstyle alone (no scene)"
+  },
+  {
+   "img": "source/data/long-hair/long_b.png",
+   "crop": null,
+   "parts": "P",
+   "refs": [
+    "notes/learn/long-hair/refs/reeves-portrait.jpg",
+    "notes/learn/long-hair/refs/mahmood-portrait.jpg"
+   ],
+   "is": "The same woman at five turns with longer straight brown hair, a side parting, falling in front of both shoulders onto her chest",
+   "beat": "practice of a hairstyle alone (no scene)"
+  },
+  {
+   "img": "source/data/long-hair/long_c.png",
+   "crop": null,
+   "parts": "P",
+   "refs": [
+    "notes/learn/long-hair/refs/rayner-portrait.jpg"
+   ],
+   "is": "The same woman at five turns with long wavy brown hair and a straight fringe above the brows, one side falling forward over her shoulder",
+   "beat": "practice of a hairstyle alone (no scene)"
+  }
+ ]
+}
