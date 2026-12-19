@@ -17087,5 +17087,79 @@
    "pct": 1.5,
    "done": null
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "animatic",
+    "date": "2026-12-19",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 0,
+    "open": [
+     "4 A1 P2: the red visor reads as a red blindfold band; he laughs with mouth wide open, not a visor-side gesture.",
+     "4-5 P6: P4 raised hand is a plain ball, no two fingers to the visor's side; P5 hands hang out at waist level, not palms up at chest height.",
+     "2,6,9 P2: Doom stands flat-footed on the ground with arms hanging (P2 not floating a metre up with arms out; P6 not gesturing; P9 not waving off). Wrong acting.",
+     "1,8 P2: heroes stand upright and huddled; no action stances, no lightning or glow on hammer, none visibly looking back at Doom.",
+     "4-5 P12: mouths wide open, teeth showing, with nobody speaking.",
+     "7 P1: Sam holds the shield low at his hip beside the body, not at his chest; the hand is beside the shield's stripes, not clearly gripping it.",
+     "3 P2: lightning at Thor's hand is a tiny squiggle that does not read at phone size.",
+     "10 A1: ten tiny faces crammed in a pile; arms tangle, screams and joy hard to read; the track beneath is an unclear ladder, the car looks to float above it (P7)",
+     "2 A2: only one Sentinel clearly shows, brief wants two; Doom is tiny against the reference's big, close figure."
+    ]
+   }
+  ],
+  "lines": {
+   "A1": {
+    "faults": 2,
+    "false": 0
+   },
+   "P2": {
+    "faults": 4,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P12": {
+    "faults": 1,
+    "false": 0
+   },
+   "P1": {
+    "faults": 1,
+    "false": 0
+   },
+   "A2": {
+    "faults": 1,
+    "false": 0
+   },
+   "1": {
+    "faults": 0,
+    "false": 1
+   },
+   "2": {
+    "faults": 0,
+    "false": 1
+   },
+   "3": {
+    "faults": 0,
+    "false": 1
+   },
+   "4": {
+    "faults": 0,
+    "false": 1
+   },
+   "5": {
+    "faults": 0,
+    "false": 1
+   },
+   "9": {
+    "faults": 0,
+    "false": 1
+   }
+  }
+ }
 }

@@ -1,0 +1,9 @@
+The solid room: dumbsday 0.00-2.50 s, 31 frames at 12 a second
+  THROUGH: RAN on 31 frames of 31
+  SEEN: RAN on 31 frames of 31
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 71 frames of 31
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 31 frames of 31
+  0.00-1.83 s  LAYER    gambit thighR is drawn over steve forearmL, who stands nearer the camera  [world-01.jpg]
+  2.00-2.50 s  LAYER    gambit thighR is drawn over steve forearmL, who stands nearer the camera  [world-02.jpg]
