@@ -297,7 +297,13 @@ class Solid:
             t = t * (1 + tufts[0] * _lumps(sg * P2, V, tufts[2]) * (0.35 + 0.65 * s) * (1 - (1 - fr) * s))
         t = np.maximum(t, 0.006)
         d = edge[None, :] - V
-        r = np.clip(d / cut['ramp'], 0, 1)
+        ramp = cut['ramp']
+        g = cut.get('grown')
+        if g and g.get('ramp'):                             # (hairline rollout, 19 Dec) a grown hairline thins over a
+            a0 = g.get('angle', 70)                         # longer ramp at the forehead and temples only (the outside
+            k = np.clip((a0 + 15 - np.abs(psi)) / 15, 0, 1)  # edge and the back keep the cut's own)
+            ramp = cut['ramp'] + (max(g['ramp'], cut['ramp']) - cut['ramp']) * (k * k * (3 - 2 * k))[None, :]
+        r = np.clip(d / ramp, 0, 1)
         t = t * (r * r * (3 - 2 * r))
         self.inside = d >= 0                                  # the skull under hair
         self.skull = skull + n * 0.004
@@ -506,9 +512,23 @@ def _body_at(v, k=1.0):
             k * np.interp(v, LONG_V, LONG_FRONT))
 
 
+# The grown hairline for every new film's solid hair (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too
+# (in that order)"; House of Commons note 1). A person carrying the new-film switch `hair_grown` (people.NEW_FILM_KEYS;
+# films cast before are named in people.BEFORE_GROWN_HAIR and keep their hair as passed) has GROWN laid on their cut,
+# with the cut's own tuning from GROWN_CUT (a fringe's cut ends over the forehead stay inked: `skip`, degrees each side
+# of the middle; `angle` where the forehead-and-temples hairline ends). A cut that already sets `grown` keeps its own.
+GROWN = dict(angle=100, ramp=0.06)
+GROWN_CUT = {}                                          # filled below the cuts, by name
+
+
 def for_person(cut, sp):
-    """The person's cut as drawn on them: a long cut learns their shoulders (the body it falls over)."""
+    """The person's cut as drawn on them: a long cut learns their shoulders (the body it falls over); a new film's
+    person (`hair_grown`) has the grown hairline."""
     c = CUTS[cut] if isinstance(cut, str) else cut
+    if sp.get('hair_grown') and not c.get('grown'):
+        name = cut if isinstance(cut, str) else c.get('name')
+        c = dict(c, grown=dict(GROWN, **GROWN_CUT.get(name, {})))
+        cut = c
     if not c.get('long') or c.get('body_k'):
         return cut
     return dict(c, body_k=float(sp.get('shoulders', 150)) / 150.0)
@@ -1702,6 +1722,12 @@ for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
                                        (74, 0.12), (88, 0.2), (102, 0.4), (118, 0.6), (145, 0.78), (180, 0.82)],
                                  tufts=(0.3, 0.04, 8), loose=(12, 0.09, 8), smooth=160)
 
+# The grown hairline's tuning per cut (hairline rollout, 19 Dec): where every edge seen is a cut end or hair hanging
+# over the face, it stays inked. Yelena: the fringe across the forehead and the hair over her cheeks (no hairline
+# shows). Gambit: the front hangs over his headband (cut ends), the sides grow.
+for k in 'abc':
+    GROWN_CUT['dd_yelena_' + k] = dict(angle=0, ramp=0)
+    GROWN_CUT['dd_gambit_' + k] = dict(skip=40)
 
 # ---------------------------------------------------------------------------------------------- long hair (House of Commons)
 # (19 Dec; Sam's Q3 Y: the solid long cut, learned before any film uses it). The shell lies close on the top, parted,

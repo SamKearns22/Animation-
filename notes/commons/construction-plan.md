@@ -342,6 +342,20 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
 to Dumbsday and existing hair kits too (in that order)"; 3 "Sure" (a new chat starts the named front-bench faces).
 Two chats opened from chat 4: the HAIRLINE ROLLOUT (tool job: Dumbsday first, then the existing hair kits) and
 BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
+## Hairline rollout (19 Dec, tool job, process cost; opened by build chat 4)
+- BUILT: the grown hairline is a new-film switch, `hair_grown` (people.NEW_FILM_KEYS; people.BEFORE_GROWN_HAIR names
+  every film cast before: they keep their hair). hair3d.for_person lays hair3d.GROWN (angle 100: forehead, temples and
+  round the ear for short sides; ramp 0.06) on any cut that has no `grown` of its own, tuned per cut in GROWN_CUT.
+  `grown.ramp` now works: the longer thinning edge at the hairline only (the outside edge keeps the cut's own).
+- Dumbsday (all ten heroes, dd_* cuts and crop/side_part): grown. Yelena none (fringe and hair over the cheeks are
+  all cut ends); Gambit skip 40 (his front hangs over the headband). hair3d.faults: no hero worse than before (the
+  check reads dark hair as ink: Cyclops, Reed, Sam Wilson, Shang-Chi carry the same old false alarms either way).
+  Sheet sent: notes/commons/dumbsday-hairline-before-after.jpg. WAITING: Sam's yes before any Dumbsday clip re-renders.
+- Kit cuts (swept_*, back_*, crop, side_part, back_long, pony_low*, braid_bun*): grown for new films; the long_* keep
+  their own. bob3d unchanged by design (its edges are a fringe and hair over the cheeks: all cut ends).
+  Sheet sent: notes/commons/kit-hairline-before-after.jpg.
+- Proof: kittest grown_hairline_new_films_only (Coplifting and Huang-derful solid-cut heads pixel-identical with the
+  rollout's code taken out; Dumbsday Steve changes), and once against the code before this chat (6 heads, 0 px).
 ### (old) Next chat (build chat 5; Opus high), after Sam's answers
 1. Sam's pick of the long cuts, and Y/N the grown hairline for every new film's solid hair (then: default `grown`
    for new cuts, kittest that a posted film's frames are unchanged).
