@@ -1,0 +1,8 @@
+name: Louise Haigh / Haigh
+01-front-parliament.jpg: "Official portrait of Louise Haigh MP" (UK Parliament, members-api portrait)
+02-front-govuk.jpg: "The Rt Hon Louise Haigh MP" (GOV.UK, government/people/louise-haigh)
+03-front-bbc-dpmqs.jpg: "Haigh and Burghart clash over taxes and new BBC funding plans at DPMQs" (BBC News, Dec 2026; left half)
+04-tq-standard.jpg: Louise Haigh (Evening Standard topic page louise-haigh, Nov 2026)
+05-front-standard-conference.jpg: Louise Haigh (Evening Standard topic page louise-haigh, Sep 2026)
+06-front-bbc.jpg: Louise Haigh (BBC News search "Louise Haigh", 2026)
+07-front-parliamenttv-17dec.jpg: Louise Haigh in the red jacket, Speaker-end side of the PM, House of Commons, 17 Dec 2026, 12:26:16 (Parliament TV; matched to Haigh by the BBC DPMQs photo: same hair and face)

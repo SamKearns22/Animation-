@@ -44,9 +44,17 @@ shot Dmid
 camera: Doom waist up (plan cam Dmid)
 lead: Doom
 focus: the mask saying something reasonable; his hands come into frame
-next focus: Sam Wilson's face
+next focus: Steve in the line-up
 match: Doom looks down camera-right
-choices: arms in for this line (palms up, hand to chest)
+choices: arms in for this line (palms up, a point on "Moana", palms out on "vomit")
+
+shot L 2
+camera: the line-up again, wide (plan cam L; Sam's new line 7, 19 Dec)
+lead: Steve, looking sceptically round at the heroes on each side
+focus: Steve's sceptical face and his open palm on "warthog corpse"
+next focus: Sam Wilson's face
+match: as shot 1
+choices: the others glance back at him, Thor and Shang-Chi nod
 
 shot samw
 camera: Sam Wilson close, knees up, from Doom's side and above (Sam's framing 1)
@@ -64,7 +72,7 @@ next focus: the line-up again
 match: as shot 2
 choices: Sentinels' heads tip down on "terrible"
 
-shot L 2
+shot L 3
 camera: the line-up again (plan cam L)
 lead: Thor, then Reed
 focus: the whole team melting

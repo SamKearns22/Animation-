@@ -592,6 +592,24 @@ def goatee(p, f, L, skin, bd, ink=True):
             p.poly(curve(f.pts(pts), 2), col, edge[0], edge[1])
 
 
+BEARD_GROW = 0.011   # face units the beard's foot lies outside the jaw line (more than the tufts' 0.004 cut plus the
+#                      outline's half width), so no line or skin shows below a front-on beard
+
+
+def grow_out(pts, d, centre=(0.0, 0.5)):
+    """A face-unit polyline moved d outward (away from `centre`) along its own normals: a beard's foot over the jaw."""
+    out = []
+    for i, (u, v) in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        tu, tv = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(tu, tv) or 1.0
+        nu, nv = -tv / n, tu / n
+        if nu * (u - centre[0]) + nv * (v - centre[1]) < 0:
+            nu, nv = -nu, -nv
+        out.append((u + nu * d, v + nv * d))
+    return out
+
+
 def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     """B1 (replay test 2, Sam's Y, 27 Nov: El-Sayed's beard drawn as stubble with skin through it read grey-brown at
     phone size even in black). A short, full, trimmed beard as one solid shape in the beard's own colour, no skin
@@ -611,12 +629,18 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     i1 = next(i for i in range(n - 1, -1, -1) if o[i][0] < 0 and o[i][1] > vs)
     low = o[i0:i1 + 1]
     if not turned:                                        # the chin a little fuller than the jaw
-        low = FA.tufts(low, 0.004, 0.02, out=-1.0, seed=seed)   # critique r1: trimmed, following the jaw
+        # Dumbsday (Sam on Thor, 19 Dec: "thin lines of Thor's face at the bottom aren't covered by beard"): the tufts
+        # cut IN from the jaw line let the head's own outline and a sliver of skin show under the beard's foot; the
+        # foot is first grown out past the outline's ink (BEARD_GROW), so the tufts stay over it
+        low = FA.tufts(grow_out(low, BEARD_GROW), 0.004, 0.02, out=-1.0, seed=seed)   # critique r1: trimmed, following the jaw
     else:                                                 # turned: round the side of the head to the ear and under
         jw, fw = L['jw'], L['fw']                         # the jaw (people_famous.full_beard's way): no skin strip
         low = ([(fw * 0.5 + 0.004, vs), (fw * 0.5 + 0.004, 0.62), (jw * 0.46, 0.84), (jw * 0.32, 0.985),
                 (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02), (-jw * 0.32, 0.985)]
                + [(f.wrap(v, -96), v) for v in (0.83, 0.62, 0.44)])
+        # Sam on Thor turned, 19 Dec ("the bottom of his chin isn't covered by beard", given once already for the
+        # front: that fix reached the front only): the foot under the jaw and chin grown out past the outline too
+        low = low[:2] + grow_out(low[2:8], 2.5 * BEARD_GROW) + low[8:]
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),
@@ -836,9 +860,9 @@ def bald(p, f, L, hc, kh, skin):
         p.poly(curve(f.pts(sd), 2), sh['grey'], INK, 1.8)
     top = face_outline(L)[0][1]
     w = _face_u(L, top + 0.12)
-    cx, cy = -w * 0.42, top + 0.1
-    shine = [(cx + w * 0.26 * math.cos(a), cy + 0.045 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24)]
-    p.poly(f.pts(shine), blend(skin, (255, 250, 244), 0.32), None)
+    cx, cy = -w * 0.3, top + 0.12                         # Commons chat 6 (Healey): a small bright oval read as a
+    shine = [(cx + w * 0.4 * math.cos(a), cy + 0.06 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 32)]
+    p.poly(f.pts(shine), blend(skin, (255, 250, 244), 0.14), None)   # spot on the crown: a broad faint sheen
 
 
 # ---------------------------------------------------------------------------------------------- hair: bob, back

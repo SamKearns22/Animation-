@@ -1,0 +1,8 @@
+name: Angela Rayner / Rayner
+01-front-parliament.jpg: "Official portrait of Angela Rayner MP" (UK Parliament)
+02-front-govuk.jpg: "The Rt Hon Angela Rayner MP" (GOV.UK)
+03-front-standard.jpg: "Rayner: Residents evacuated from unsafe towers should be compensated" (Evening Standard)
+04-front-standard.jpg: "Angela Rayner says housing target still possible despite rising costs" (Evening Standard)
+05-front-standard-b.jpg: "Angela Rayner backs Mr London Sadiq Khan for fourth term as Mayor" (Evening Standard; left panel)
+06-front-standard.jpg: "Rayner: Pensioners may be willing to back triple lock reform to fund social care" (Evening Standard)
+07-front-parliamenttv-17dec.jpg: Angela Rayner (white suit, glasses), House of Commons, 17 Dec 2026, 12:26:16 (Parliament TV)

@@ -1,0 +1,6 @@
+name: Lucy Powell / Powell
+01-front-parliament.jpg: "Official portrait of Lucy Powell MP" (UK Parliament)
+02-front-govuk.jpg: "The Rt Hon Lucy Powell MP" (GOV.UK)
+03-front-standard.jpg: "Lucy Powell vows to be country's tiger mum with curriculum reforms" (Evening Standard)
+04-front-standard-b.jpg: "Lucy Powell criticises media for amplifying Russell Brand's prison message" (Evening Standard)
+05-tq-standard-c.jpg: "No 10 boys club briefing culture will change under Andy Burnham - Lucy Powell" (Evening Standard)

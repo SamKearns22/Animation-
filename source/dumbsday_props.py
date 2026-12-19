@@ -6,11 +6,19 @@ take the grip from any camera), each from its own photo (rule 100; references/pr
   block 20 x 12 x 10 cm with bevelled long edges and a raised panel on each end engraved with knotwork, a band round
   its middle; the handle 23 cm, dark brown leather wound with a silver strip in a spiral, a steel collar under the
   head, a steel pommel and the brown leather wrist strap hanging from it. Real size, drawn at real size.
+- GAMBIT'S STAFF (shot 1 and 9, the line-up; photo references/props/dumbsday/gambit-staff.jpg, cut from Sam's
+  trailer still): a plain bo staff 1.5 m long, 2.5 cm thick, charged: the whole rod glows hot magenta with a near-
+  white core and a soft pink haze round it. Real size, drawn at real size (through Cutout, at his own scale).
 - THE SHIELD (Sam Wilson, shots 1, 7, 9; photo references/props/dumbsday/shield-replica.jpg): a round dish 76 cm
   across: a red outer ring, a silver ring, a red ring, a blue middle, a silver five-pointed star in two facets per
   point (lit and shadow halves); a dark rim. Real size, drawn at real size.
+- THE PISTOL (Yelena, the line-up; photo references/props/dumbsday/pistol-glock17.jpg, a Glock 17): a matte black
+  polymer pistol 18.6 cm long, 13.8 cm high, 2.6 cm thick: a squared slide with rear serrations, the frame's dust cover
+  under its front, a trigger guard, the grip raked back about 20 degrees with its finger grooves, the magazine base.
+  Real size, drawn at real size (through Cutout, at her own scale), its flat side turned to the lens.
 
     python3 source/dumbsday_props.py sheet OUT.jpg     each prop alone, close, from three angles, beside its photo
+    python3 source/dumbsday_props.py pistol OUT.jpg    the pistol alone the same way
 """
 import math
 import os
@@ -60,6 +68,35 @@ def _basis(normal, up):
     return n, r, u
 
 
+class Cutout:
+    """The camera a held prop is drawn through so it matches the flat person holding it (19 Dec, the line-up shield
+    a third too big): the kit's people are flat drawings sized by their neck-to-sole height ON SCREEN, so under a
+    camera looking steeply down they come out smaller than a true 3D thing beside them (heights foreshorten, widths
+    do not). The prop is drawn through the real camera, then scaled about its anchor by k, the person's own drawn
+    pixels per metre over the camera's at that depth (cutout_k). A level camera gives k = 1: nothing changes."""
+
+    def __init__(self, cam, anchor, k):
+        self.cam, self.k = cam, float(k)
+        self.a = cam.P(tuple(anchor))
+
+    def P(self, q):
+        x, y = self.cam.P(q)
+        return (self.a[0] + (x - self.a[0]) * self.k, self.a[1] + (y - self.a[1]) * self.k)
+
+    def project(self, q):
+        _, ppm = self.cam.project(q)
+        return self.P(q), ppm * self.k
+
+    def __getattr__(self, name):
+        return getattr(self.cam, name)
+
+
+def cutout_k(cam, s, m_per_unit, at):
+    """A flat person's drawn size against a true 3D thing at `at`: (s / m_per_unit) / (camera pixels per metre)."""
+    _, ppm = cam.project(tuple(at))
+    return (s / m_per_unit) / ppm if ppm else 1.0
+
+
 # ------------------------------------------------------------------------------------------------ the shield
 def shield(img, cam, centre, normal, up=(0, 1, 0), lw=2.2):
     """The shield at `centre` (m) facing `normal` (its front), star point towards `up`. Returns its outline points
@@ -102,6 +139,37 @@ def shield(img, cam, centre, normal, up=(0, 1, 0), lw=2.2):
         ImageDraw.Draw(img).line(_ss([cam.P(tuple(c + n * 0.012)), cam.P(tuple(tip))]), fill=SILVER_D,
                                  width=max(1, int(round(lw * 0.5 * B.SS))))
     return ring(SHIELD_R)
+
+
+# ------------------------------------------------------------------------------------------------ Gambit's staff
+STAFF_L, STAFF_R = 1.5, 0.0125
+STAFF_GLOW, STAFF_HOT, STAFF_CORE = (236, 70, 196), (226, 52, 178), (255, 222, 246)
+
+
+def staff(img, a, b, px_per_m, lw=2.0, length=STAFF_L):
+    """Gambit's charged staff on the picture: the rod runs through his two fists a and b (picture points) and on to
+    its full length each side, centred between them. px_per_m: the length's pixels per metre ALONG the rod as the
+    picture shows it (the fists' picture distance over their true distance: so a rod turned into depth shortens as
+    his arms do). Returns the rod's two picture ends."""
+    from PIL import ImageFilter
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    mid, d = (a + b) / 2, b - a
+    n = np.linalg.norm(d)
+    u = d / n if n > 1e-6 else np.array([1.0, 0.0])
+    px_per_m = float(np.asarray(px_per_m).ravel()[0])
+    half = length / 2 * px_per_m
+    e0, e1 = mid - u * half, mid + u * half
+    w = max(3.0, 2 * STAFF_R * px_per_m * 1.0)
+    glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_GLOW + (150,), width=max(1, int(round(w * 5 * B.SS))))
+    glow = glow.filter(ImageFilter.GaussianBlur(w * 2.2 * B.SS))
+    img.alpha_composite(glow)
+    d_ = ImageDraw.Draw(img)
+    d_.line(_ss([tuple(e0), tuple(e1)]), fill=(150, 24, 110), width=max(1, int(round((w + lw * 1.2) * B.SS))))
+    d_.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_HOT, width=max(1, int(round(w * B.SS))))
+    d_.line(_ss([tuple(e0 + u * w), tuple(e1 - u * w)]), fill=STAFF_CORE, width=max(1, int(round(w * 0.4 * B.SS))))
+    return tuple(e0), tuple(e1)
 
 
 # ------------------------------------------------------------------------------------------------ Mjolnir
@@ -204,6 +272,55 @@ def mjolnir(img, cam, grip, shaft=(0, 1, 0), face=(1, 0, 0), lw=2.0, light=(-0.4
     return [head_c, pommel]
 
 
+# ------------------------------------------------------------------------------------------------ the pistol
+PISTOL_W = 0.026
+SLIDE, FRAME, PISTOL_LIT = (44, 44, 48), (30, 30, 33), (96, 98, 104)
+# its side profile (metres; b along the barrel, muzzle forward; u up, the slide on top; the photo: 18.6 cm long, the
+# grip raked back ~20 degrees); the grip's middle, where the fist closes, sits 1.7 cm behind b = 0
+_GUN = [(0.150, 0.095), (-0.036, 0.095), (-0.036, 0.061), (-0.030, 0.056),     # slide top, rear, under the rear
+        (-0.040, 0.030), (-0.058, -0.038),                                      # the back strap, raked back
+        (-0.060, -0.050), (-0.016, -0.050),                                     # the magazine base
+        (-0.010, -0.040), (0.006, -0.026), (0.010, -0.012), (0.016, 0.000),    # finger grooves up the front strap
+        (0.020, 0.012), (0.024, 0.012),                                         # into the trigger guard's back
+        (0.030, 0.008), (0.064, 0.008), (0.074, 0.020), (0.076, 0.046),         # the guard's bottom and front
+        (0.128, 0.046), (0.150, 0.050)]                                         # the dust cover to the muzzle
+_GUN_SLIDE = [(0.150, 0.095), (-0.036, 0.095), (-0.036, 0.061), (0.150, 0.061)]
+_GUN_HOLE = [(0.030, 0.017), (0.064, 0.017), (0.068, 0.044), (0.027, 0.047)]   # the trigger opening
+_GUN_TRIGGER = [(0.040, 0.047), (0.046, 0.024)]
+
+
+def pistol(img, cam, grip, barrel, side=None, lw=1.6):
+    """The pistol held at `grip` (the grip's middle, m), the muzzle along `barrel`, its flat side facing `side` (by
+    default the side nearest the lens). Returns its world points (muzzle, magazine base) for the checks."""
+    g = np.asarray(grip, float)
+    b = _unit(barrel)
+    to = np.asarray(cam.pos, float) - g
+    n = _unit(side if side is not None else to - b * float(np.dot(to, b)))
+    u = np.cross(n, b)
+    if u[1] < 0:                                        # the slide always on top
+        n, u = -n, -u
+    W = lambda q, d: tuple(g + b * (q[0] + 0.017) + u * q[1] + n * d)
+    near = 1.0 if np.dot(n, to) >= 0 else -1.0
+    d = near * PISTOL_W / 2
+    _poly(img, [cam.P(W(q, -d)) for q in _GUN], FRAME, INK, lw)
+    for i in range(len(_GUN)):                          # the sides between the two faces
+        q0, q1 = _GUN[i], _GUN[(i + 1) % len(_GUN)]
+        _poly(img, [cam.P(W(q0, -d)), cam.P(W(q1, -d)), cam.P(W(q1, d)), cam.P(W(q0, d))], FRAME, None)
+    _poly(img, [cam.P(W(q, d)) for q in _GUN], FRAME, INK, lw)
+    _poly(img, [cam.P(W(q, d)) for q in _GUN_SLIDE], SLIDE, INK, lw * 0.8)
+    _poly(img, [cam.P(W(q, d)) for q in _GUN_HOLE], (14, 14, 16), None)
+    dr = ImageDraw.Draw(img)
+    dr.line(_ss([cam.P(W(q, d)) for q in _GUN_TRIGGER]), fill=INK, width=max(1, int(round(lw * B.SS))))
+    dr.line(_ss([cam.P(W((0.146, 0.091), d)), cam.P(W((-0.032, 0.091), d))]), fill=PISTOL_LIT,
+            width=max(1, int(round(lw * 0.8 * B.SS))))       # the lit top edge of the slide
+    for k in range(5):                                  # the rear serrations
+        x = -0.030 + k * 0.006
+        dr.line(_ss([cam.P(W((x, 0.066), d)), cam.P(W((x + 0.004, 0.090), d))]), fill=PISTOL_LIT,
+                width=max(1, int(round(lw * 0.5 * B.SS))))
+    return [W((0.150, 0.070), 0), W((-0.038, -0.050), 0)]
+
+
+
 # ------------------------------------------------------------------------------------------------ the sheet
 def sheet(out):
     """Each prop alone, close, at three angles, beside its photo (rule 100)."""
@@ -236,8 +353,31 @@ def sheet(out):
     sh.save(out, quality=90)
 
 
+def pistol_sheet(out):
+    """The pistol alone, close, from three angles (side, turned, from above at the line-up's angle), beside its photo."""
+    import body
+    B.SS = body.SS = 1
+    tiles = []
+    for yaw, el, bar in ((0, 0.0, (1, 0, 0)), (40, 0.25, (1, 0, -0.4)), (20, 0.9, (0.8, -0.5, 0.3))):
+        im = Image.new('RGB', (600, 600), (176, 170, 160))
+        a = math.radians(yaw)
+        cam = S.Cam((math.sin(a) * 0.6, el * 0.6, math.cos(a) * 0.6), (0, 0, 0), focal=800.0)
+        cam.shake = (-240, -660)
+        pistol(im, cam, (0, 0, 0), bar)
+        tiles.append(im)
+    ref = Image.open(os.path.join(HERE, '..', 'references', 'props', 'dumbsday', 'pistol-glock17.jpg')).convert('RGB')
+    ref = ref.resize((int(ref.width * 600 / ref.height), 600))
+    sh = Image.new('RGB', (610 * 3 + ref.width, 600), (255, 255, 255))
+    for i, t in enumerate(tiles):
+        sh.paste(t, (i * 610, 0))
+    sh.paste(ref, (1830, 0))
+    sh.save(out, quality=90)
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'sheet':
         sheet(sys.argv[2])
+    elif len(sys.argv) >= 3 and sys.argv[1] == 'pistol':
+        pistol_sheet(sys.argv[2])
     else:
         print(__doc__)

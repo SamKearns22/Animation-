@@ -1,0 +1,85 @@
+{
+ "film": "long-hair",
+ "estimate": null,
+ "chats": [],
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 0,
+    "pass": 1,
+    "stage": "long-hair",
+    "date": "2026-12-19",
+    "hunt": 1,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "3 A1 A2 P3: all five turns and the small whole - the brief asks for long WAVY hair; it is drawn as straight vertical strands with only a slight wobble at the en",
+     "1-3 A2 P4: faces - the same stern, heavy-browed, narrow half-lidded face with dark lips and lines under the eyes on all three. It looks older and unlike the ref",
+     "2 A2: hair does not read as \"longer than panel 1\". The back and back three-quarter views end higher than panel 1's, and the front length is hidden. The side par",
+     "2-3 P13: front and three-quarter chest - hair ends in a blocky, square-cut gap over the white shirt and lapel, and the lapel and shirt shapes break where hair c",
+     "1-2 P13: front turn - a small pink triangle at the bottom of the shirt V reads as skin or a tie, not clothing.",
+     "1-3 P8: side-on turn - a stray white collar flap sticks out at the back of the neck, under the hair, and does not match the front collar.",
+     "1 A1: front and three-quarter turns - the hair is a tight tube hugging the face, like a helmet or hood. It does not read as \"falling behind the shoulders\". The ",
+     "1-3 P14: eyes are small and half-lidded; a crop at full size would show if the iris and shine sit inside the outline.",
+     "1-3 P15: side-on eye is tiny and partly covered by hair; a full-size crop would show whether it looks forward."
+    ]
+   },
+   {
+    "round": 0,
+    "pass": 2,
+    "stage": "long-hair",
+    "date": "2026-12-19",
+    "hunt": 2,
+    "faults": 5,
+    "cant_tell": 3,
+    "open": [
+     "2 P2 A2: front and three-quarter heads - the side parting is not visible; the top of the hair looks the same as panel 1's middle parting, so the two styles are ",
+     "2 P2 A2: front view, shoulders and chest - \"longer, falling in front of both shoulders onto her chest\" is barely met; strands only just cross the shoulder tops ",
+     "1-3 P11: front and three-quarter heads - chin runs straight into the collar with almost no neck; the small whole figures show none either.",
+     "1-3 A2 P4: all head views - the hair is a tall, wide dome standing out past the skull, like a helmet or beehive; the references' hair lies flat to the head and ",
+     "1-3 P8: back three-quarter heads - the hair's lower edge flicks out to the left and over the jacket shoulder, so hair and shoulder tangle; the back views show n",
+     "1-3 P14: eyes in front and three-quarter views - lids cut across the irises; a full-size crop of one eye would show whether the pupil and shine stay inside the ",
+     "1-3 P15: side-on eye - a full-size profile crop would show whether the eye sits at the front and looks forward.",
+     "1-3 P6 P5 P1: arms and hands are mostly cropped on the head views; the whole figures are too small to judge the shoulder lines or hands."
+    ],
+    "fixed": "parting wider and the top fuller on one side on 2; 2 longer (2.15/2.25); crowns lower on all three; hood and waves and blocky chest ends fixed after hunt 1",
+    "left": []
+   }
+  ],
+  "lines": {
+   "P4": {
+    "faults": 2,
+    "false": 1
+   },
+   "P8": {
+    "faults": 2,
+    "false": 2
+   },
+   "A1": {
+    "faults": 2,
+    "false": 0
+   },
+   "A2": {
+    "faults": 6,
+    "false": 0
+   },
+   "P3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P13": {
+    "faults": 2,
+    "false": 0
+   },
+   "P11": {
+    "faults": 1,
+    "false": 1
+   },
+   "P2": {
+    "faults": 2,
+    "false": 0
+   }
+  }
+ }
+}

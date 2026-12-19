@@ -1,0 +1,117 @@
+{
+ "stage": "cast",
+ "round": 1,
+ "panels": [
+  {
+   "img": "notes/commons/critique/burnham.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/burnham/a01-front-parliament2026.jpg",
+    "/home/user/Animation-/references/faces/burnham/a02-front-national2026.jpg",
+    "/home/user/Animation-/references/faces/burnham/a03-front-smiling-ap2026.jpg",
+    "/home/user/Animation-/references/faces/burnham/a04-threequarter-ap2026.jpg"
+   ],
+   "is": "Andy Burnham: a man, the Prime Minister; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/healey.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/healey/06-front-parliamenttv-17dec.jpg",
+    "/home/user/Animation-/references/faces/healey/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/healey/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/healey/03-tq-standard.jpg"
+   ],
+   "is": "John Healey: a bald man, Chancellor; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/haigh.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/haigh/07-front-parliamenttv-17dec.jpg",
+    "/home/user/Animation-/references/faces/haigh/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/haigh/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/haigh/03-front-bbc-dpmqs.jpg"
+   ],
+   "is": "Louise Haigh: a woman with auburn hair to the collarbone, red jacket; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/rayner.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/rayner/07-front-parliamenttv-17dec.jpg",
+    "/home/user/Animation-/references/faces/rayner/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/rayner/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/rayner/03-front-standard.jpg"
+   ],
+   "is": "Angela Rayner: a woman with long copper-red hair and a fringe, big glasses, white suit; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/mahmood.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/mahmood/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/mahmood/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/mahmood/03-front-standard.jpg",
+    "/home/user/Animation-/references/faces/mahmood/04-front-standard-speech.jpg"
+   ],
+   "is": "Shabana Mahmood: a woman with long black hair, black jacket, purple top; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/powell.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/powell/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/powell/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/powell/03-front-standard.jpg",
+    "/home/user/Animation-/references/faces/powell/04-front-standard-b.jpg"
+   ],
+   "is": "Lucy Powell: a woman with a dark brown jaw-length bob, brown jacket; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/badenoch.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/badenoch/k01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/badenoch/k02-front-politicshome2025.jpg",
+    "/home/user/Animation-/references/faces/badenoch/k03-front-jc2026.jpg",
+    "/home/user/Animation-/references/faces/badenoch/k04-talking-nationcymru2026.jpg"
+   ],
+   "is": "Kemi Badenoch: a Black woman with braids pulled back into a bun, rust suit; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/burghart.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/burghart/07-front-parliamenttv-17dec.jpg",
+    "/home/user/Animation-/references/faces/burghart/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/burghart/02-front-govuk.jpg",
+    "/home/user/Animation-/references/faces/burghart/03-front-bbc-dpmqs.jpg"
+   ],
+   "is": "Alex Burghart: a man with dark hair and black-rimmed glasses, navy suit; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/trott.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/trott/06-front-parliamenttv-17dec.jpg",
+    "/home/user/Animation-/references/faces/trott/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/trott/02-front-bbc-radio4.jpg",
+    "/home/user/Animation-/references/faces/trott/03-tq-bbc.jpg"
+   ],
+   "is": "Laura Trott: a woman with long light-brown wavy hair, purple dress; the cartoon head front on (left) and turned (right), as the film draws them"
+  },
+  {
+   "img": "notes/commons/critique/speaker.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/faces/hoyle/01-front-parliament.jpg",
+    "/home/user/Animation-/references/faces/hoyle/03-front-standard.jpg",
+    "/home/user/Animation-/references/faces/hoyle/04-front-standard-b.jpg",
+    "/home/user/Animation-/references/faces/hoyle/05-front-standard-chair.jpg"
+   ],
+   "is": "Sir Lindsay Hoyle (Speaker): an older man with grey hair and glasses, black suit, blue tie (the Speaker); the cartoon head front on (left) and turned (right), as the film draws them"
+  }
+ ],
+ "taste": 1
+}

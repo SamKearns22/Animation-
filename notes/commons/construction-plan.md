@@ -313,3 +313,139 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
 2. If Sam answers the front-bench questions (red jacket: Reeves?; patterned purple dress: Whately or Trott?), record
    them in "(a)" above; faces after that.
 3. Optional, ask Sam first: a "seen from high" seated person for cameras 1, 2 and 8 (the practice shot's limit).
+
+## Build chat 4 (19 Dec, session_01U3pKQyMdZm6z3bikDdKPjw): long hair (learning, its own cost line)
+- BUILT in source/hair3d.py: `long` in a cut = the CURTAIN (`_curtain`): each column of hair from the face's edge
+  round the back hangs from the head's widest point, eases in towards the neck and back (`drape`), slides over the
+  shoulders in front or behind (`front`, per side), spreads across the chest when in front (`spread`), uneven ends
+  (`tips`), optional loose waves (`wave`). The drawn body under it measured off the kit's own figures (LONG_* tables,
+  scaled by the person's shoulders: `for_person`, wired into people_parts, people_turned, facehouse_c). The neck,
+  shoulders and back hide it where nearer; the inside of the hanging hair is shaded darker (`_inner_shade`).
+  New strand direction `flow='down'` (`_down_paths`): from the parting down the sides; a fringe gets strands down
+  over the forehead. hairpractice.py takes a crowd member (`commons mps:6`).
+- Three versions on the practice sheet (notes/commons/long-hair-practice-v1.jpg): long_a straight, behind the
+  shoulders, centre parting; long_b longer, in front of both shoulders, side parting; long_c wavy with a fringe,
+  one side forward (Rayner's look).
+- Sam asked (19 Dec) why our solid hair reads like a WIG (head and hair disconnected). Diagnosis given: (1) the full
+  heavy ink line along the hairline, the same weight as the head's outer edge; (2) the hair stands off the head by
+  its full thickness right to its edge (a raised rim); (3) nothing ties them (no shadow under the hairline). Asked
+  Sam: Y. BUILT: `grown` in a cut (_grown_line): the hairline (forehead and temples) a thin line in the hair's own
+  dark, a soft shadow on the skin under it, a longer thinning ramp; the heavy ink kept for the outside edge and hair
+  over the cheek. On long_a/b/c only (new films opt in; posted films unchanged).
+- Also: the hair check (faults) no longer counts a face showing through long hair as ink inside it; the long hair's
+  inner shadow uses the strands' dark (0.74); a centre parting is a thin LIGHT line (scalp). All three cuts pass.
+- Critique (source/data/long-hair/spec.json, packs r0-p1, r0-p2, then `fixed`): fixed hood look (face 72, less side
+  drape), weak waves, blocky chest ends, 2's parting and length, lower crowns. False alarms: the crowd body's face,
+  neck and collar (not the hair).
+- Sent: notes/commons/long-hair-practice-v2.jpg (before + three versions), long-hair-hairline-before-after.jpg.
+### Sam's answers (19 Dec): 1 "2" (the front-bench women get long_b, longer, in front of the shoulders); 2 "Y, apply
+to Dumbsday and existing hair kits too (in that order)"; 3 "Sure" (a new chat starts the named front-bench faces).
+Two chats opened from chat 4: the HAIRLINE ROLLOUT (tool job: Dumbsday first, then the existing hair kits) and
+BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
+## Hairline rollout (19 Dec, tool job, process cost; opened by build chat 4)
+- BUILT: the grown hairline is a new-film switch, `hair_grown` (people.NEW_FILM_KEYS; people.BEFORE_GROWN_HAIR names
+  every film cast before: they keep their hair). hair3d.for_person lays hair3d.GROWN (angle 100: forehead, temples and
+  round the ear for short sides; ramp 0.06) on any cut that has no `grown` of its own, tuned per cut in GROWN_CUT.
+  `grown.ramp` now works: the longer thinning edge at the hairline only (the outside edge keeps the cut's own).
+- Dumbsday (all ten heroes, dd_* cuts and crop/side_part): grown. Yelena none (fringe and hair over the cheeks are
+  all cut ends); Gambit skip 40 (his front hangs over the headband). hair3d.faults: no hero worse than before (the
+  check reads dark hair as ink: Cyclops, Reed, Sam Wilson, Shang-Chi carry the same old false alarms either way).
+  Sheet sent: notes/commons/dumbsday-hairline-before-after.jpg. WAITING: Sam's yes before any Dumbsday clip re-renders.
+- Kit cuts (swept_*, back_*, crop, side_part, back_long, pony_low*, braid_bun*): grown for new films; the long_* keep
+  their own. bob3d unchanged by design (its edges are a fringe and hair over the cheeks: all cut ends).
+  Sheet sent: notes/commons/kit-hairline-before-after.jpg.
+- Sam (19 Dec, after the sheets): "Make it so the new hairstyles are automatically adopted by the next animatic and
+  onwards". Done: the picture cache (film_engine) remembers each film's drawing switches; when they change, no old
+  frame is kept, even with --redo (kittest new_drawing_redraws_whole_film). Dumbsday's next animatic draws whole.
+- Proof: kittest grown_hairline_new_films_only (Coplifting and Huang-derful solid-cut heads pixel-identical with the
+  rollout's code taken out; Dumbsday Steve changes), and once against the code before this chat (6 heads, 0 px).
+### (old) Next chat (build chat 5; Opus high), after Sam's answers
+1. Sam's pick of the long cuts, and Y/N the grown hairline for every new film's solid hair (then: default `grown`
+   for new cuts, kittest that a posted film's frames are unchanged).
+2. Step 5, the cast: faces from photos for the named front-benchers (Sam, 18 Dec: "go with your guesses").
+
+## Build chat 5 (19 Dec, session_01U3pKQzq767NQVJSyRURRgv): the front bench's faces (step 5), STOPPED at the cost line
+- Who sat where, corrected from closer evidence (Parliament TV 1920 stills of 17 Dec + this month's news photos):
+  the red jacket is **Louise Haigh** (First Secretary of State; BBC's DPMQs photo, Dec 2026: same auburn
+  collarbone hair, round face), not Ellie Reeves (long blonde: Standard photo); Bridget Phillipson ruled out (16 Dec
+  Parliament TV: dark bob). The purple dress is **Laura Trott** (Shadow Education; BBC Radio 4 photo: same long wavy
+  light-brown hair, centre parting, narrow face), not Helen Whately (shorter straighter hair). Asked Sam to confirm.
+  Burghart is now the Tory deputy leader (BBC), so beside Badenoch fits. Powell (4th, brown) still only "likely".
+- Photos: references/faces/{healey,haigh,rayner,mahmood,powell,burghart,trott,hoyle}/ (5-7 each, who.txt captions,
+  whophotos passes). Sources: UK Parliament portraits, GOV.UK, Evening Standard, BBC News, Parliament TV (16 and 17
+  Dec), City AM. Wikimedia refused every request (429) this chat; Guardian and Sky refuse (403).
+  The 16 Dec Commons event (a8a8a6b1-..., same `_0D62A9b` suffix) also serves stills.
+- Face tool: notes/faces-work/commons/ (A, B, C each; every head first in its line-up; likeness 76-93%). Picks filed
+  in references/faces/NAME/pick (this chat's choice, Sam can overrule): healey B, haigh B, rayner A, mahmood B,
+  powell C, burghart A, trott A, hoyle A; brows measured (facehouse brows; notes/faces-work/commons/brows/).
+- Lines: story/commons-people.txt (burnham, healey, haigh, rayner, mahmood, powell, badenoch, burghart, trott,
+  speaker). Long hair: hair3d cm_haigh, cm_rayner (long_c's fringe), cm_mahmood, cm_trott (all long_b with her
+  parting, length, wave). Badenoch: braid_bun (braids pulled back). Burnham and Badenoch: Sam's finished heads.
+- Sheet tool: source/commons_cast.py (`sheet OUT.jpg [WHO]`: photos, A, B, C as the film draws them, turned).
+  notes/commons/front-bench-cast-v1.jpg is NOT for Sam yet. Faults seen on it (fix all before sending):
+  1. Burghart and the Speaker have NO GLASSES: their first photo (the portrait) has none, so facepick read none
+     (`--says glasses=yes` did not force them). Rerun with a glasses photo first (burghart 04-front-bbc, hoyle
+     05-front-standard-chair) or `facepick redraw` with the glasses; Rayner's and Burnham's glasses are fine.
+  2. Powell's `bob` piece: a grey blob on the crown, a boyish shape, and it breaks when turned. Needs a solid cut
+     (rule 97): a jaw-length bob in hair3d (practise against her photos), not the flat piece.
+  3. Trott's `dress 92 34 62` draws red with purple sleeves: check the dress colour path (and the pale-pink swirl
+     pattern is not drawn: say so or add `extras: pattern`).
+  4. Rayner's skin line was swallowed by a comment ("# skin: ..." read as a person); fixed, not yet seen redrawn.
+  5. Healey's bald piece: a small shine dot on the crown reads as a spot; the turned grey side is a flat patch.
+  6. Haigh's hair shortened to the collarbone (cm_haigh side 1.4), not yet seen redrawn.
+- Not done: the blind name test (nametest.py pack per new head, namer helper), the critique (rule 89: one pack,
+  two hunts, then fixed), the one cast sheet to Sam, the catalogue row.
+### Next chat (build chat 6; Opus high)
+1. Merge the main line; read this section only. Fix faults 1-6 above, redraw the sheet, look at it at phone size.
+2. Name test each new head; critique (one pack); then send Sam ONE cast sheet with Sam's answer on the names.
+- Branches the start listed (other chats' work, not merged here; Commons chats 2 and 3's work is on the main line): claude/dumbsday-board-1 claude/great-hamilton-c3kw2n claude/dumbsday-costumes-1 claude/dumbsday-likeness-4 claude/front-walk-fix-1797604953 claude/relaxed-edison-q6uxf1 claude/dumbsday-likeness-3 claude/great-turing-23u2h9 claude/nifty-gates-6cvkr1 claude/dumbsday-likeness claude/coaster-practice-1797602158 claude/dumbsday-build-1 claude/practice-capes-coaster claude/prop-real-size-rows claude/commons-build-3 claude/vetoed-health-job claude/commons-build-2 claude/eloquent-pascal-3g1h3y claude/propsheet-plan-reach claude/vetoed-lessons-repair-2 claude/checks-from-start-plan claude/eager-heisenberg-u7au2y claude/r1-body-shapes-step3 claude/r1-step2-build claude/vetoed-lessons-repair-1 claude/quirky-bohr-ga6w4r claude/r1-step1-learn claude/vetoed-final-zxxpd3fs claude/r1-body-shapes-new-arms freeze/vetoed claude/optimistic-shannon-iotu7h claude/jolly-meitner-fqpg5w claude/r22-arms-chat2 claude/complex-move-fixes-1797519199 claude/elegant-cray-xnz9qw claude/kind-carson-fjw6ak claude/r6-ring-close-cut claude/vetoed-gun-size claude/vibrant-babbage-bhac3l claude/vetoed-animatic-sonnet claude/vetoed-pour-match-3 claude/r6-turned-heads-check-2 claude/vetoed-pour-match claude/great-goldberg-xe0hd0 claude/armpit-line-chat2 claude/armpit-line-1797495994 claude/r6-turned-heads-build-1 claude/vetoed-axe-chat3 claude/upbeat-fermat-al6e4h claude/gallant-curie-o5h00p claude/vigilant-carson-u7trba claude/admiring-fermi-cv5dgr claude/vetoed-build-1797500141 claude/vetoed-props-practice claude/tool-health-fix-17dec claude/hopeful-newton-5jjmi1 claude/intelligent-hypatia-bss9ms claude/r7-crossed-legs-1797497083 claude/r1-body-shapes-plan claude/r6-turned-heads-plan claude/sleepy-curie-9vpuel claude/r15-chain-model-fix claude/epic-planck-ke4azu 
+
+## Build chat 6 (19 Dec, opened by chat 5): the six sheet faults fixed, name test, critique, ONE cast sheet to Sam
+- Sam's answer on the names (red jacket Haigh, purple dress Trott): none yet in his messages; still asked on the sheet.
+- Faults 1-6, each fixed in a tool:
+  1. Glasses: facepick `--says glasses=yes` now looks past the first photo (glasses_any, in make and redraw); Burghart
+     from 04-front-bbc, the Speaker from 05-front-standard-chair (low on the nose); filed into their picks.
+  2. Powell: a solid bob, hair3d `cm_powell` (jaw length, parted to her right, fringe swept across, blunt ends:
+     `blunt`); the house head's dark-behind-the-neck stops under a cut that ends above the collar (facehouse_c,
+     braids_behind: it hung as a box below the bob).
+  3. Trott's dress: people.py set only the jacket from `outfit: dress R G B`, and a face-tool person dropped `dress`
+     (kit test face_tool_people_keep_their_clothes). Now 108 46 118 (the critique read 92 34 62 as maroon). The pale
+     pink swirl is not drawn (no pattern piece for a dress yet).
+  4. Rayner's skin: seen redrawn, fair. 6. Haigh: collarbone length seen; hair made more auburn (150 74 46).
+  5. Healey: hair3d `bare` (a bald pate: hair only in a band round the sides and back), cut `cm_healey`, grey 170 166
+     160; the bald piece's crown shine now a broad faint sheen.
+- The hair check (hair3d.measure) read dark hair's own shading as ink (Mahmood 600,000 px): it now draws dark hair in
+  a light stand-in colour; a `bare` cut may show two pieces from the front.
+- Blind name test (notes/commons/nametest, packs *-pack): no head named cold (all low confidence, lesser-known MPs);
+  first in the line-up: Rayner, Mahmood, Trott (retest); 2nd Burghart; 3rd Healey, Haigh, Hoyle; Powell 5th. Powell
+  (C) and Trott read as MEN: fixed (Powell pick A, not C: C's near-black heavy brows; the new women get lashes and
+  tapered brows in their lines; Trott's age lines boost 0.35 in her pick); retest both read as women.
+- Picture guard fault: namers run side by side share the chat's id, so the picture guard (.claude/hooks/limits.py)
+  blocked two of them from ever seeing their picture. Changing the hook was refused to this chat (self-modification):
+  run namers ONE AT A TIME until Sam allows the fix (exempt review/np/ and data/critique/ from the guard).
+- Critique (rule 89, source/data/critique/commons r1-p1, r1-p2, then fixed). Left as they are: Burnham and Badenoch
+  (Sam's finished heads; Badenoch's suit rust-red as on 17 Dec); the turned collar's small tick and turned glasses
+  past the cheek (the kit's, on Sam's passed Burnham too). Powell's bob was shortened after hunt 2 (fixed, though the
+  `fixed` line printed it as open).
+- Sheet sent to Sam: notes/commons/front-bench-cast-v3.jpg.
+### Next chat (build chat 7; Opus high), after Sam's answers on the sheet
+1. Sam's answers: the names (Haigh, Trott), the picks, any notes (each its own row in notes/commons.md's table).
+2. Then build order step 6 (the Speaker's gown) per section 7, or what Sam asks.
+
+## Build chat 7 (19 Dec, session_01U3pKQxdggUQPrzpwRERUgr, opened by chat 6)
+- Sam's answers on the sheet: 1 "Y" (red jacket Haigh, purple dress Trott); 2 "Y" (the picks pass, Powell's A
+  included; all eight were already in references/faces/NAME/pick, picked_by now says so); 3 "I don't understand"
+  (the picture guard): asked again in plain words; namers stay ONE AT A TIME until he answers.
+- Sam's new note (19 Dec): "I do not want you to offer three versions of a character's face for me to choose from. I
+  want you to create a single correct one using intelligent tools." Done in the tools: facepick `choose()` picks one
+  head of its three tuning tries (likeness passed, no dome fault, line-up place, score; Healey's test chose B, as chat 5
+  did); its sheet and name test pack show that one head; commons_cast's sheet shows photos, the head, turned.
+  Rulebook "Making the films", "One face, never three". Seen: facepick's own sheet draws a work-folder head without
+  the people file's cut (Healey's bald `bare` showed as full hair there); the cast sheet, which Sam sees, is right.
+- Step 6 not started: the Speaker's gown is a new piece; this chat handed over rather than start it half-way.
+### Next chat (build chat 8; Opus high)
+1. Sam's answer to the plain-words picture guard question (in build chat 7's messages), its own row in the table.
+2. Build order step 6: the Speaker's gown, then the chair moves test (section 5, "The Speaker"). Kit start: the
+   `robe` extra in people_parts (robe_torso, robe_back) is a judge's red robe, front and back only; the gown needs
+   full-length photos of the Speaker standing (front, side, back: the open sleeves, the fronts, the length), then a
+   piece for front, turned, back and seated (over the lap), seen at phone size. Price it first (new build).

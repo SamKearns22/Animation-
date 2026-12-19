@@ -4,7 +4,7 @@ person's head with each version of a solid haircut (hair3d.CUTS), each a row, at
 three-quarter and back, cropped round the head by its own 3D frame (the cast sheet's crop found hair by its colour
 and lost a dark-haired head against a dark jumper); a small whole figure at the end of each row (the phone's view).
 
-    python3 source/hairpractice.py FILM WHO OUT.png CUT [CUT ...]
+    python3 source/hairpractice.py FILM WHO OUT.png CUT [CUT ...]     (WHO may be a crowd member, CROWD:i)
 
 Map: the sheet 20
 """
@@ -49,7 +49,11 @@ def sheet(film, who, out, cuts, labels=None):
     import people_parts as PP
     install_circle_hands(PP.B)
     PP.B.SS = 1
-    base = PE.install(dict(PE.load(film)))[who]
+    if ':' in who:                                      # a crowd member, CROWD:i (House of Commons, 19 Dec: an
+        name, i = who.split(':')                        # invented MP practised on before any named face)
+        base = PE.install({who: PE.crowd_person(PE.crowds(film)[name], int(i))})[who]
+    else:
+        base = PE.install(dict(PE.load(film)))[who]
     font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'DejaVuSans-Bold.ttf'), 30)
     T, gap, top = 420, 10, 60
     rows = []

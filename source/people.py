@@ -287,6 +287,11 @@ BEFORE_ARM_R22 = BEFORE_REAL_TIE + ('vetoed',)
 # seated legs and seat from the description, 'arms N muscle' at bodyshape.MUSCLE_R22 on the R22 arm); every film
 # with a cast before then keeps its drawing.
 BEFORE_BODY_R1 = BEFORE_ARM_R22
+# The grown hairline (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too (in that order)"; House of
+# Commons note 1, the hair "sort of like they are wearing a wig"): a new film's solid hair grows from the skin
+# (hair3d.for_person lays hair3d.GROWN on the cut: the hairline thin in the hair's dark, a soft shadow under it, a
+# longer thinning edge); every film cast before then keeps its hair as passed. Dumbsday (not yet posted) takes it.
+BEFORE_GROWN_HAIR = BEFORE_BODY_R1
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -820,6 +825,8 @@ def _fact(d, key, val, people):
         d['outfit'] = kind
         if c:
             d['jacket'] = d['sleeve'] = colour(c)
+            if kind == 'dress':                        # Commons chat 6: 'dress 92 34 62' set only the jacket, and
+                d['dress'] = d['jacket']               # the body drew the dress its default red (Trott's purple)
         for p in parts[1:]:
             if p == 'no tie':
                 d['tie'] = None
@@ -843,8 +850,7 @@ def _fact(d, key, val, people):
                     d['sole_c'] = colour(p[8:].strip())
                 continue
             if p == 'sleeves short':                   # a short-sleeved shirt (GTA, 20 Nov: midterminal's sleeve)
-                d['short_sleeve'] = True
-                d['sleeve_up'], d['sleeve_w'], d['sleeve_taper'] = 0.27, 39, 0.88    # over the shoulder's top (no skin corner shows)
+                d['short_sleeve'] = True                # views_b.short_sleeve: the arm's own shape (no box, ever)
                 continue
             w, _, c = p.partition(' ')
             if c.startswith('darker '):                # 'trousers darker jacket 0.6': the jacket's colour, darker
@@ -983,6 +989,8 @@ def _house(d):
     for k in ('short_sleeve', 'sleeve_up', 'sleeve_w', 'sleeve_taper', 'bangles'):   # Dumbsday costumes (18 Dec):
         if k in d:                                # Steve's T-shirt came out long-sleeved (`sleeves short` dropped)
             sp[k] = d[k]
+    if d.get('dress'):                            # Commons chat 6: a face tool person's dress colour was dropped
+        sp['dress'] = tuple(d['dress'])           # (Trott's purple drawn the body's default red)
     if 'shoe' in d:                               # Patriots 5 (Danny): the line's shoes were dropped for a face tool
         sp['shoe'] = tuple(d['shoe'])             # person (his white trainers came out black)
     if 'skin' in d:                               # replay test 2 (Sam's Y, 27 Nov): the file's skin, lips and beard
@@ -1126,7 +1134,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1', 'hair_grown')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1156,6 +1164,8 @@ def new_film_flags(film):
         out['body_r1'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
+    if film not in BEFORE_GROWN_HAIR:
+        out['hair_grown'] = True
     out['hair_solid'] = True
     return out
 
@@ -1304,7 +1314,7 @@ def _head_parts():
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
           'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
-          'mystique', 'tactical', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
+          'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 

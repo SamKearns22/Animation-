@@ -18,16 +18,16 @@ Plan view: x east, z north, y up; facings in degrees (0 = north, 90 = east).
 LIFT = 1.0                       # Doom floats this far up (m)
 DOOM_AT = (0.0, 14.0)
 HEROES = {                       # (x, z): spread evenly in three staggered rows (Sam, 18 Dec: "spread evenly ... a bit too bunched")
-    'gambit':       (1.55, 0.70),
+    'gambit':       (1.30, 0.35),   # 19 Dec: 25 cm in and back, so the line-up's closer camera keeps him whole
     'steve':        (0.75, 0.85),
     'samw':         (-1.00, 0.65),
-    'nightcrawler': (0.95, -0.75),
+    'nightcrawler': (0.30, -0.45),   # 19 Dec: from behind Steve to the gap between him and Thor (crouched, he was hidden)
     'thor':         (-0.35, -0.65),
     'reed':         (-1.95, -0.80),
     'mystique':     (1.60, -2.15),
     'cyclops':      (0.55, -2.20),
-    'shangchi':     (-0.75, -2.15),
-    'yelena':       (-1.60, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
+    'shangchi':     (-1.00, -2.10),  # 19 Dec: out from behind Thor's shoulder and cape
+    'yelena':       (-1.85, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place); 19 Dec: 25 cm out (Sam: beside Shang-Chi they read as holding hands)
 }
 SPEAKERS = ('steve', 'thor', 'cyclops', 'reed', 'samw')
 SENTINELS = {                    # (x, z, facing): 18 m tall, all turned towards the middle of the field
@@ -45,7 +45,7 @@ SEEN = 1.6                       # m of frame height at the hero (Sam, 18 Dec, f
 #                                  ups are too close ... from Doomsday's perspective, so slightly from above": knees up)
 
 
-def _single(who, dist=2.4, eye=2.25, west=0.2):
+def _single(who, dist=2.4, eye=2.25, west=0.2, seen=SEEN):
     """A close single of a hero seen from Doom's side and a little above (Sam's option 1): on the line from the hero
     to Doom, `dist` m from the hero, `eye` m up, a little west (the same side of the line as the wide cameras)."""
     import math
@@ -53,18 +53,19 @@ def _single(who, dist=2.4, eye=2.25, west=0.2):
     dx, dz = DOOM_AT[0] - x, DOOM_AT[1] - z
     n = math.hypot(dx, dz)
     return dict(pos=(x + dx / n * dist - west, eye, z + dz / n * dist), look=(x, TALL[who] - 0.65, z),
-                focal=1920.0 * dist / SEEN)
+                focal=1920.0 * dist / seen)
 
 
 CAMS = {
-    'L': dict(pos=(-0.2, 2.9, 3.0), look=(-0.2, 0.85, -0.9), focal=1190.0),            # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9)
+    'L': dict(pos=(-0.15, 3.365, 3.885), look=(-0.15, 0.85, -0.9), focal=1200.0),       # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9):
+    #   the closest centred framing with all ten whole (19 Dec: focal 1190 nearer cut Gambit out of the frame)
     'D': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1100.0),       # Doom, wide: all of him (shot 8)
     'D1': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1500.0),      # shot 2: closer (Sam, 18 Dec, option 2)
     # Doom's closer shots: the lens sized so the frame shows what the shot list says (waist up 1.9 m, chest up 1.15 m
     # of the frame's height: the house heads are big; board chat 1: at focal 1100 both showed all of him)
     'Dmid': dict(pos=(-0.35, 2.25, 11.5), look=(0.0, 2.25, 14.0), focal=1920.0 * 2.5 / 1.9),    # waist up (shot 6)
     'Dclose': dict(pos=(-0.25, 2.6, 12.3), look=(0.0, 2.42, 14.0), focal=1920.0 * 1.7 / 1.15),  # chest up (shot 10)
-    'thor': _single('thor'),                                                        # shot 3
+    'thor': _single('thor', seen=1.75),     # shot 3 (Sam, 19 Dec: "Zoom out a tiny bit": 1.75 m of frame, was 1.6)
     'cyclops': _single('cyclops'),                                                  # shot 4
     'reed': _single('reed'),                                                        # shot 5
     'samw': _single('samw'),                                                        # shot 7

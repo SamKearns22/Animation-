@@ -15,3 +15,5 @@ mjolnir: references/props/dumbsday/mjolnir-replica.jpg
 shield: references/props/dumbsday/shield-replica.jpg
 Mjolnir (Steve): references/props/dumbsday/mjolnir-replica.jpg
 The shield (Sam Wilson): references/props/dumbsday/shield-replica.jpg
+Gambit's staff (Gambit): references/props/dumbsday/gambit-staff.jpg   # cut from Sam's trailer still (01): the charged magenta staff
+Pistol (Yelena): references/props/dumbsday/pistol-glock17.jpg   # Wikimedia Commons "Glock17.jpg" (a Glock 17)

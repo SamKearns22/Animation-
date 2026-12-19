@@ -1,0 +1,235 @@
+{
+ "title": "powell",
+ "fronts": [
+  "references/faces/powell/01-front-parliament.jpg",
+  "references/faces/powell/02-front-govuk.jpg",
+  "references/faces/powell/03-front-standard.jpg",
+  "references/faces/powell/04-front-standard-b.jpg"
+ ],
+ "tq": [
+  "references/faces/powell/05-tq-standard-c.jpg"
+ ],
+ "unsure": [
+  "eyes_apart",
+  "nose_wide",
+  "eye_size"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.1625,
+   "crows_feet": 0.0751,
+   "eye_bags": 0.1706,
+   "forehead": 0.0048,
+   "marionette": 0.1347,
+   "cheek_hollow": 0.0096
+  },
+  "strength": {
+   "nasolabial": 1.13,
+   "crows_feet": 0.83,
+   "eye_bags": 0.48,
+   "forehead": 0.0,
+   "marionette": 1.13,
+   "cheek_hollow": 0.0
+  },
+  "rank": {
+   "nasolabial": "12 of 13",
+   "crows_feet": "10 of 13",
+   "eye_bags": "12 of 13",
+   "forehead": "1 of 13",
+   "marionette": "13 of 13",
+   "cheek_hollow": "0 of 13"
+  },
+  "age": "52",
+  "age_factor": 0.91,
+  "fold_out": 0.082
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.68,
+  "sock": 0.5,
+  "iris_r": 1.2,
+  "pupil_r": 0.52,
+  "iris": [
+   53,
+   36,
+   33
+  ],
+  "shade": 0.48
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   190,
+   158,
+   142
+  ],
+  "hair": [
+   39,
+   27,
+   21
+  ],
+  "lip": [
+   158,
+   86,
+   95
+  ],
+  "brow": [
+   24,
+   13,
+   9
+  ],
+  "cloth": [
+   205,
+   50,
+   51
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "close-set eyes, a narrow nose, big eyes (as the photo)",
+   "measures": {
+    "face_wide": 0.9610897489655887,
+    "jaw_wide": 0.8033733794967719,
+    "forehead_wide": 0.903683871477334,
+    "eyes_apart": 0.9825729953534067,
+    "eye_size": 0.19540070211963007,
+    "eye_open": 0.4860888490845646,
+    "eye_tilt": 5.956179574807944,
+    "brow_high": 0.24621739076453547,
+    "brow_slope": -6.11365629512888,
+    "nose_long": 0.4503045980931667,
+    "nose_wide": 0.6740082311722806,
+    "mouth_wide": 0.9403761554991894,
+    "lip_top": 0.02295557851985988,
+    "lip_low": 0.1352542898411671,
+    "philtrum": 0.13171159839209948,
+    "chin_long": 0.3262213178266563
+   },
+   "score": 75.93691524528741,
+   "good": 5,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "eyes apart half as far, nose wide half as far, eye size half as far",
+   "measures": {
+    "face_wide": 0.9579205234421139,
+    "jaw_wide": 0.8159674265086343,
+    "forehead_wide": 0.8198167493058435,
+    "eyes_apart": 1.202431727207524,
+    "eye_size": 0.1883454427099967,
+    "eye_open": 0.4751641668711045,
+    "eye_tilt": 15.487967801219707,
+    "brow_high": 0.29552186546851494,
+    "brow_slope": -4.2115991644300355,
+    "nose_long": 0.42227600139984606,
+    "nose_wide": 0.7620890927028772,
+    "mouth_wide": 0.9586209053690341,
+    "lip_top": 0.044177614620681455,
+    "lip_low": -0.03580812295561145,
+    "philtrum": 0.15894635719959233,
+    "chin_long": 0.3718658195763421
+   },
+   "score": 71.17284982781501,
+   "good": 4,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "eyes apart further, nose wide the other way, eye size further",
+   "measures": {
+    "face_wide": 1.052592703211257,
+    "jaw_wide": 0.8107668555175016,
+    "forehead_wide": 0.8691098787712617,
+    "eyes_apart": 0.6076261232412143,
+    "eye_size": 0.20019447341618998,
+    "eye_open": 0.4635521384052246,
+    "eye_tilt": 9.91906435051676,
+    "brow_high": 0.21233802567089,
+    "brow_slope": 0.6158315502634224,
+    "nose_long": 0.44714983366437977,
+    "nose_wide": 0.8346273069384808,
+    "mouth_wide": 0.9691896605055976,
+    "lip_top": 0.013534762462127745,
+    "lip_low": 0.08366866874757725,
+    "philtrum": 0.11542826254643221,
+    "chin_long": 0.3041322863006732
+   },
+   "score": 79.66553002601094,
+   "good": 5,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": 0.05,
+  "jaw_wide": 0.97,
+  "forehead_wide": -2.58,
+  "eyes_apart": -1.19,
+  "eye_size": 0.71,
+  "eye_open": 0.4,
+  "eye_tilt": 1.08,
+  "brow_high": -1.59,
+  "brow_slope": 1.94,
+  "nose_long": 0.18,
+  "nose_wide": -0.87,
+  "mouth_wide": -0.07,
+  "lip_top": -0.58,
+  "lip_low": -0.59,
+  "philtrum": 0.62,
+  "chin_long": 0.57
+ },
+ "shapes_card": {
+  "hair_top": 0.42793494420644423,
+  "hair_wide": 1.7235719710190225,
+  "hairline": -0.09597234801050353,
+  "fringe": 0.6675145348837209,
+  "hair_rgb": [
+   35,
+   21,
+   13
+  ],
+  "hair_below_ears": 0.7270922208346816,
+  "skin_rgb": [
+   202,
+   160,
+   142
+  ],
+  "beard": 0.12,
+  "moustache": 0.31,
+  "glasses": 0.0,
+  "skin_face": [
+   185,
+   148,
+   130
+  ]
+ },
+ "hair_piece": "long",
+ "skin_way": "face",
+ "picked": "A",
+ "picked_by": "the face tool; Sam passed it on the Commons cast sheet (19 Dec)",
+ "brow": {
+  "high": 0.471,
+  "peak": 0.134,
+  "photos": [
+   "references/faces/powell/01-front-parliament.jpg",
+   "references/faces/powell/02-front-govuk.jpg",
+   "references/faces/powell/03-front-standard.jpg",
+   "references/faces/powell/04-front-standard-b.jpg"
+  ]
+ }
+}

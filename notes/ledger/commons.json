@@ -1606,6 +1606,4412 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-19",
+   "chat": "a0597b6c",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.41,
+   "src": "estimate",
+   "sid": "session_01U3pKQyMdZm6z3bikDdKPjw",
+   "steps": 128,
+   "hist_k": 264,
+   "kinds": {
+    "film-file search": 0.5,
+    "tool search": 35.1,
+    "page.py": 0.6,
+    "renders": 2.3,
+    "pictures": 3.9,
+    "app tools (chats, files sent)": 0.5,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading kit code": 0.1,
+    "helper results": 0.2,
+    "Claude's words (thinking and writing)": 36.1,
+    "start-up reading": 16.0,
+    "messages and reminders": 4.1
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 95,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 16,
+    "other": 11
+   },
+   "split": {
+    "usd": 8.5523,
+    "total": 8.5523,
+    "floor_k": 59,
+    "blocks": {
+     "carried history": 31.9,
+     "Claude's words": 27.5,
+     "start-up floor": 21.5,
+     "new writes": 19.1
+    },
+    "origins": {
+     "Claude's words": 48.6,
+     "start-up floor": 21.5,
+     "result: tool search": 17.5,
+     "messages and reminders": 5.5,
+     "result: pictures": 5.0,
+     "result: page.py": 0.8,
+     "result: other": 0.6,
+     "result: film-file search": 0.5
+    },
+    "named": {
+     "thinking": 24.7,
+     "start-up reading (rules, tools, first files)": 21.5,
+     "writing code": 16.9,
+     "reading kit code": 10.2,
+     "our hooks (start-up, checks after each step)": 5.0,
+     "looking at pictures": 5.0,
+     "commands": 4.6,
+     "reading notes": 3.6,
+     "reading guides": 1.8,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "writing notes": 1.1,
+     "messages to Sam": 1.1,
+     "start-up and handover tools": 1.0,
+     "app tools (chats, files sent)": 0.5,
+     "running checks and tools": 0.3,
+     "background-job notices": 0.3,
+     "the app's notices and reminders": 0.2,
+     "helper and chat prompts": 0.2,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": 32,
+    "work_pct": 0.62,
+    "reads": [
+     [
+      "source/hair3d.py",
+      10.4,
+      0.2893
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      5.2,
+      0.1544
+     ],
+     [
+      "guides/pose-kits.md",
+      2.2,
+      0.0647
+     ],
+     [
+      "notes/commons/front-benchers.jpg",
+      1.6,
+      0.0428
+     ],
+     [
+      "guides/job-packs.md",
+      0.9,
+      0.0249
+     ],
+     [
+      "guides/methods.md",
+      0.9,
+      0.0249
+     ],
+     [
+      "source/hairpractice.py",
+      0.5,
+      0.0151
+     ],
+     [
+      "story/commons-people.txt",
+      0.5,
+      0.0121
+     ],
+     [
+      "notes/commons.md",
+      0.2,
+      0.0046
+     ]
+    ],
+    "base_pct": 15.9
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 2
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "other": 58,
+     "film notes": 5,
+     "guides": 3,
+     "shared:hair3d.py": 13,
+     "shared:turnhead.py": 1,
+     "shared:hairpractice.py": 8,
+     "shared:critique.py": 5,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git log --oneline -5 && python3 source/branches.py scan ",
+      "",
+      1017
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "house of commons",
+      "",
+      1798
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/commons.md notes/commons/construction-plan.md notes/commons",
+      "git merge --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2; cat no",
+      "",
+      611
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md notes/next-jobs.md",
+      "House of Commons set",
+      "",
+      10788
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^## \\|^### ",
+      "",
+      1171
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 164,215p notes/commons/construction-plan.md; sed -n 269,346p notes/common",
+      "",
+      8189
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/ledger/sam notes/ledger/sam/",
+      "ls -t notes/ledger/sam | head -5; for f in $(ls -t notes/ledger/sam | head -4); ",
+      "",
+      3748
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/kit-catalogue.md guides/methods.md",
+      "^## \\|^# ",
+      "",
+      5803
+     ],
+     [
+      10,
+      "other",
+      "shared:hair3d.py",
+      "guides/pose-kits.md source/hair3d.py source/hairpractice.py source/bob3d.py",
+      "^#",
+      "",
+      535
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "guides/pose-kits.md",
+      "sed -n 1,89p guides/pose-kits.md",
+      "",
+      8956
+     ],
+     [
+      12,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def \\|^class \\|^[A-Z_]* = \\|^    def ",
+      "",
+      6635
+     ],
+     [
+      13,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 71,91p /tmp/claude-limits/print-1525-4384.txt; sed -n 95,160p source/hair",
+      "",
+      8052
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "sed -n 71,140p /tmp/claude-limits/print-1547-18769.txt",
+      "",
+      4330
+     ],
+     [
+      15,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/*.py",
+      "wedge\\|chop",
+      "",
+      5235
+     ],
+     [
+      16,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 214,530p source/hair3d.py",
+      "",
+      6632
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "sed -n 71,200p /tmp/claude-limits/print-1610-25387.txt",
+      "",
+      5708
+     ],
+     [
+      18,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def ring",
+      "",
+      4356
+     ],
+     [
+      19,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py source/hair3d.py",
+      "cat source/hairpractice.py; sed -n 474,486p source/hair3d.py; sed -n 936,970p so",
+      "",
+      4365
+     ],
+     [
+      20,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 474,486p source/hair3d.py; sed -n 537,640p source/hair3d.py",
+      "",
+      7158
+     ],
+     [
+      21,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 357,372p source/hair3d.py; sed -n 881,936p source/hair3d.py; sed -n 1112,",
+      "",
+      5198
+     ],
+     [
+      22,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1116,1192p source/hair3d.py; sed -n 71,120p /tmp/claude-limits/print-1673",
+      "",
+      5617
+     ],
+     [
+      23,
+      "film",
+      "after show",
+      "notes/commons/construction-plan.md story/commons-people.txt",
+      "sed -n 216,232p notes/commons/construction-plan.md; head -40 story/commons-peopl",
+      "",
+      3612
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && timeout 120 python3 -c \" import people as PE ",
+      "",
+      4
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "def crowds\\|def crowd_person\\|def load\\|def install",
+      "",
+      134
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "sed -n 1163,1175p people.py; timeout 120 python3 -c \" import people as PE c=PE.c",
+      "",
+      1732
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "'cut'\\|\\",
+      "",
+      1262
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "sed -n 335,360p people_parts.py; sed -n 405,420p people_parts.py; sed -n 95,110p",
+      "",
+      3781
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "LONG_STYLES =",
+      "",
+      3051
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "s widest point straight down by its weight, eases in under the\n# jaw towards the",
+      "",
+      257
+     ],
+     [
+      32,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      ", lean=0.0, top=_flat(0.03), flow=",
+      "",
+      301
+     ],
+     [
+      34,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "crowd_person\\|install",
+      "",
+      188
+     ],
+     [
+      35,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "python3 - <<'EOF' p='source/hairpractice.py' src=open(p).read() old=\" base = PE.",
+      "",
+      54
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && timeout 300 python3 - <<'EOF' 2>&1 | tail -30",
+      "",
+      825
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      293
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      310
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "LONG_HAIR",
+      "",
+      564
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "hair_info\\|_hair_kind\\|kind == 'long'\\|long_len\\|, kind, ",
+      "",
+      2870
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      125
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "def _flicks",
+      "",
+      1449
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      86
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      209
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "sed -n 684,725p hair3d.py",
+      "",
+      2840
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H im",
+      "",
+      65
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H, c",
+      "",
+      687
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "^def seen_mask\\|^def _box\\|^def draw\\|seen_mask =\\|_box =",
+      "",
+      435
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'EOF' 2>&1 | tail -30 import numpy as np, hair3d as H, c",
+      "",
+      197
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/bodymeasure.py <<'EOF' import numpy as np, hair3d as H, sys import ha",
+      "",
+      171
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "PYTHONPATH=. timeout 300 python3 /tmp/bodymeasure.py mps:6 mps:0 2>&1 | tail -8",
+      "",
+      301
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/ real=H.draw; H.draw=stub/ sp=dict(sp); sp['kit_face']=dict(sp['kit_fa",
+      "",
+      3538
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "s neck, shoulders, chest and upper back).\"\"\"\n    return np.interp(v, BODY_V, BOD",
+      "",
+      97
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "^def _hair(img, p, f, L, sp, look)",
+      "",
+      1412
+     ],
+     [
+      56,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "python3 - <<'EOF' import re for p,old,new in [ ('people_parts.py',\" hair3d.draw(",
+      "",
+      11
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "^def _tones",
+      "",
+      1390
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "),\n(",
+      "",
+      640
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "sed -n 619,632p hair3d.py",
+      "",
+      528
+     ],
+     [
+      61,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "sed -i 's/ iz = _grow(iz, max(2, int(round(sc \\* 0.012))))/ iz = _grow(iz, max(2",
+      "",
+      11
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "^def _strand_paths",
+      "",
+      596
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "flow",
+      "",
+      1731
+     ],
+     [
+      65,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "s own strands continue them.\"\"\"\n    O, ins, psi = S.even, S.inside, S.psi\n    pa",
+      "",
+      93
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "long_c",
+      "",
+      498
+     ],
+     [
+      68,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "\nnew=",
+      "",
+      11
+     ],
+     [
+      71,
+      "other",
+      "shared:hairpractice.py",
+      "source/hairpractice.py",
+      "\nassert old in src; src=src.replace(old,new,1)\nsrc=src.replace(",
+      "",
+      823
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit -q FET",
+      "",
+      283
+     ],
+     [
+      78,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def draw",
+      "",
+      1725
+     ],
+     [
+      79,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1166,1176p source/hair3d.py",
+      "",
+      512
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && cat > /tmp/ba.py <<'EOF' import sys; sys.path",
+      "",
+      155
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "sed -i 's/ img.paste(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), img.",
+      "",
+      155
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "File",
+      "",
+      892
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\" sc = abs(_screen(cam, f,",
+      "",
+      11
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\" sc = float(abs(_screen(c",
+      "",
+      24
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" i = np.nonzero(S.insid",
+      "",
+      585
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" solid = np.zeros_like(",
+      "",
+      585
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/dbg.py <<'EOF' import sys; sys.path.insert(0,'.') import numpy as np,",
+      "",
+      15
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "c \\* 0.74) for c in hc) + (255,)), (0, 0), Image.fromarray(full)",
+      "",
+      701
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/dbg.py <<'EOF' hc_=cv2.morphologyEx(hair.astype(np.uint8),cv2.MORPH_",
+      "",
+      322
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "if kind == 'part':",
+      "",
+      356
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 /tmp/dbg.py 2>&1 | tail -2",
+      "",
+      306
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" if kind == 'part': # (",
+      "",
+      153
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" for q in range(1, nh):",
+      "",
+      575
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/dbg.py <<'EOF' o=a.copy().astype(np.uint8); o[inner]=(o[inner]*0.5+n",
+      "",
+      150
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\"_E_HANG = [(0, -0.06), ",
+      "",
+      421
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "cut=sys.argv",
+      "",
+      376
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" edge=[(0, 0.17), (14, ",
+      "",
+      29
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "timeout 1500 python3 /tmp/ba.py /tmp/ba.png 2>&1 | tail -1; python3 critique.py ",
+      "",
+      2877
+     ],
+     [
+      110,
+      "other",
+      "guides",
+      "guides/critique-checklist.md",
+      "^## \\|^### ",
+      "",
+      296
+     ],
+     [
+      111,
+      "other",
+      "shared:critique.py",
+      "notes/learn/long-hair/refs source/data/long-hair notes/commons/front-benchers.jp",
+      ",",
+      "",
+      1506
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "source/data/critique/long-hair/r0-p1/result.md",
+      "cat source/data/critique/long-hair/r0-p1/result.md | head -60",
+      "",
+      2603
+     ],
+     [
+      114,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "long=dict(face=66\\|wave=(0.035\\|CUTS\\['long_b'\\] = dict(CUTS\\['long_a'\\], part=",
+      "",
+      453
+     ],
+     [
+      115,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      ",",
+      "",
+      41
+     ],
+     [
+      117,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/long-hair/r0-p1 source/data/long-hair/ s",
+      "s own shirt, not the hair (the hair job does not change clothes)\" 2>&1|tail -1; ",
+      "",
+      955
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "source/data/critique/long-hair/r0-p2/result.md",
+      "sed -n '/## Faults/,/## Checked/p' source/data/critique/long-hair/r0-p2/result.m",
+      "",
+      1592
+     ],
+     [
+      120,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/critique.py source/data/critique/long-hair/r0-p2",
+      ", lean=0.0, top=_flat(0.03), flow=",
+      "",
+      251
+     ],
+     [
+      121,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/notes/commons/long-hair-practice-v2.jpg /home/user/Animati",
+      ",font=f); d.text((620,8),",
+      "",
+      41
+     ],
+     [
+      123,
+      "other",
+      "shared:critique.py",
+      "source/critique.py guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      1234
+     ],
+     [
+      124,
+      "other",
+      "shared:critique.py",
+      "guides/kit-catalogue.md source/critique.py",
+      "Passed the critique",
+      "",
+      205
+     ],
+     [
+      125,
+      "other",
+      "shared:critique.py",
+      "source/critique.py guides/kit-catalogue.md",
+      "python3 source/critique.py fixed long-hair 2>&1; python3 source/critique.py stat",
+      "",
+      5723
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/ledger/long-hair.json notes/ledger/long-hair.md notes/ledger/long-hair",
+      "git add notes/ledger/long-hair.json notes/ledger/long-hair.md notes/ledger/long-",
+      "",
+      33
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-19",
+   "chat": "b15cc0d4",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.45,
+   "src": "estimate",
+   "sid": "session_01U3pKR1YNY55URQvHAqLi79",
+   "steps": 95,
+   "hist_k": 178,
+   "kinds": {
+    "tool search": 27.3,
+    "renders": 2.0,
+    "pictures": 5.5,
+    "edit results": 1.1,
+    "reading notes": 0.1,
+    "app tools (chats, files sent)": 0.6,
+    "Claude's words (thinking and writing)": 28.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 15.8,
+    "start-up reading": 14.3,
+    "messages and reminders": 5.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 73,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 13,
+    "other": 10
+   },
+   "split": {
+    "usd": 5.3199,
+    "total": 5.3199,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 38.7,
+     "carried history": 23.8,
+     "Claude's words": 20.6,
+     "start-up floor": 17.0
+    },
+    "origins": {
+     "Claude's words": 33.3,
+     "cache re-write": 18.7,
+     "result: tool search": 17.3,
+     "start-up floor": 17.0,
+     "result: pictures": 7.1,
+     "messages and reminders": 6.2,
+     "Claude's edits": 0.3
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 18.7,
+     "start-up reading (rules, tools, first files)": 17.0,
+     "thinking": 13.1,
+     "reading kit code": 12.2,
+     "writing code": 9.4,
+     "commands": 7.1,
+     "looking at pictures": 7.1,
+     "our hooks (start-up, checks after each step)": 5.3,
+     "reading notes": 2.5,
+     "messages to Sam": 2.1,
+     "start-up and handover tools": 1.6,
+     "writing notes": 1.5,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "the app's notices and reminders": 0.6,
+     "running checks and tools": 0.3,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 25,
+    "work_pct": 0.28,
+    "reads": [
+     [
+      "source/hair3d.py",
+      8.6,
+      0.1976
+     ],
+     [
+      "source/people.py",
+      3.5,
+      0.0747
+     ],
+     [
+      "notes/commons/long-hair-hairline-before-after.jpg",
+      1.6,
+      0.0361
+     ],
+     [
+      "source/hairpractice.py",
+      1.4,
+      0.0317
+     ],
+     [
+      "source/dumbsday_heads.py",
+      0.9,
+      0.0204
+     ],
+     [
+      "source/kittests_drawing.py",
+      0.5,
+      0.0101
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.4,
+      0.0084
+     ]
+    ],
+    "base_pct": 14.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 3,
+     "shared:branches.py": 2,
+     "film notes": 4,
+     "shared:hair3d.py": 13,
+     "shared:dumbsday_heads.py": 1,
+     "shared:hairpractice.py": 1,
+     "other": 18,
+     "shared:people.py": 8,
+     "shared:kittests_drawing.py": 1,
+     "shared:kittests_turned.py": 5,
+     "shared:kittests.py": 5,
+     "shared:ledger.py": 4,
+     "shared:dumbsday.py": 1,
+     "shared:film_engine.py": 4,
+     "shared:facehouse_c.py": 1,
+     "shared:framestore.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQyMdZm6z3bikDdKPjw 2>&1 | tail -6",
+      "",
+      2184
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "python3 source/handover.py start session_01U3pKQyMdZm6z3bikDdKPjw --notes notes/",
+      "",
+      2848
+     ],
+     [
+      2,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | tail -20; git fetch origin claude/create-",
+      "",
+      321
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "grep -n \"\" notes/commons.md | sed -n '1,80p'",
+      "",
+      890
+     ],
+     [
+      4,
+      "other",
+      "shared:branches.py",
+      "source/branches.py notes/commons/construction-plan.md",
+      "Build chat 4",
+      "",
+      3540
+     ],
+     [
+      5,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "grown\\|^def \\|^CUTS\\|'dd_\\|\\",
+      "",
+      5745
+     ],
+     [
+      6,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1146,1262p source/hair3d.py; sed -n 1560,1730p source/hair3d.py",
+      "",
+      6753
+     ],
+     [
+      7,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1214,1260p source/hair3d.py",
+      "",
+      2474
+     ],
+     [
+      8,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1595,1712p source/hair3d.py",
+      "",
+      10597
+     ],
+     [
+      9,
+      "other",
+      "shared:hair3d.py",
+      "notes/learn source/*.py source/hair3d.py",
+      "hairline-before-after\\|grown",
+      "",
+      417
+     ],
+     [
+      10,
+      "other",
+      "shared:hair3d.py",
+      "source/*.py source/hair3d.py source/data/",
+      "grown",
+      "",
+      2167
+     ],
+     [
+      11,
+      "other",
+      "shared:dumbsday_heads.py",
+      "source/dumbsday_heads.py source/hairpractice.py",
+      "def \\|grown\\|argv",
+      "",
+      3538
+     ],
+     [
+      12,
+      "other",
+      "shared:hairpractice.py",
+      "story/dumbsday-people.txt source/hairpractice.py",
+      "cut\\|hair",
+      "",
+      5524
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "story/dumbsday-people.txt notes/commons/ notes/commons/construction-plan.md",
+      "^house:\\|^# [a-z]*:",
+      "",
+      529
+     ],
+     [
+      15,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/*.py",
+      "'ramp'\\|\\",
+      "",
+      703
+     ],
+     [
+      16,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 280,332p source/hair3d.py; sed -n 1565,1573p source/hair3d.py",
+      "",
+      3637
+     ],
+     [
+      17,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 205,279p source/hair3d.py",
+      "",
+      5162
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "source/*.py",
+      "BEFORE_SOLID_HAIR\\|FAITHFUL\\b\\|FAITHFUL =",
+      "",
+      1752
+     ],
+     [
+      19,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/people.py source/data/freeze/ source/data/freeze/films.j",
+      "sed -n 1505,1545p source/hair3d.py; sed -n 1085,1100p source/people.py; sed -n 1",
+      "",
+      4636
+     ],
+     [
+      20,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def new_film_flags",
+      "",
+      2335
+     ],
+     [
+      21,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py source/people_turned.py source/facehouse",
+      "hair_solid\\|'cut'\\]\\|get('cut')",
+      "",
+      6086
+     ],
+     [
+      22,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/coplifting.py source/acting.py source/kittests_late_nov.",
+      "dd_",
+      "",
+      4348
+     ],
+     [
+      23,
+      "other",
+      "shared:people.py",
+      "source/people.py story/*-people.txt",
+      "sed -n 1098,1112p source/people.py; sed -n 1176,1190p source/people.py; ls story",
+      "",
+      2751
+     ],
+     [
+      24,
+      "other",
+      "shared:people.py",
+      "source/people.py source/kittests*.py",
+      "def new_film_people_all_new",
+      "",
+      3753
+     ],
+     [
+      25,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests*.py source/*.py source/kittests_drawing.py",
+      "new_film_people_all_new",
+      "",
+      1956
+     ],
+     [
+      27,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/bob3d.py",
+      "'ramp'\\]\\|\\.ramp\\b",
+      "",
+      178
+     ],
+     [
+      30,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BEFORE_GROWN_HAIR\\|'hair_grown'",
+      "",
+      570
+     ],
+     [
+      31,
+      "other",
+      "shared:people.py",
+      "source/people.py source/hairpractice.py",
+      "sed -i \"s/^BEFORE_GROWN_HAIR = BEFORE_BODY_R1 + ('vetoed',)/BEFORE_GROWN_HAIR = ",
+      "",
+      1676
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "/home/user/Animation-/source/fonts/DejaVuSans-Bold.ttf",
+      "mkdir -p /tmp/claude-0/s/819326581409/scratchpad && cat > /tmp/claude-0/s/819326",
+      "",
+      91
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/819326581409/scratchpad && sed -i 's/^P = PE.install/import j",
+      "",
+      47
+     ],
+     [
+      43,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "python3 - <<'EOF' p='source/hair3d.py'; s=open(p).read() anchor = \"\\n\\n# -------",
+      "",
+      2266
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/819326581409/scratchpad/ddfaults.py <<'EOF' import sys; sy",
+      "",
+      651
+     ],
+     [
+      45,
+      "other",
+      "shared:people.py",
+      "story/*-people.txt source/people.py",
+      "cut [a-z_0-9]*",
+      "",
+      841
+     ],
+     [
+      46,
+      "other",
+      "shared:people.py",
+      "source/people.py source/crowdkit*.py source/people_parts.py",
+      "swept_\\|CUTS\\|hair_cut\\|'cut'",
+      "",
+      1200
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "sleep 60; cat /tmp/claude-0/-home-user-Animation-/b15cc0d4-3053-523c-a835-7b2fde",
+      "",
+      5978
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "notes/commons/dumbsday-hairline-before-after.jpg",
+      "timeout 600 python3 /tmp/claude-0/s/819326581409/scratchpad/ddsheet.py dumbsday ",
+      "",
+      153
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "/home/user/Animation-/source/fonts/DejaVuSans-Bold.ttf",
+      "cd /tmp/claude-0/s/819326581409/scratchpad && cat > kitsheet.py <<'EOF' import o",
+      "",
+      273
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 /tmp/claude-0/s/819326581409/scratchpad/kitsheet.py commons ",
+      "",
+      46
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 /tmp/claude-0/s/819326581409/scratchpad/kitsheet.py commons ",
+      "",
+      46
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "notes/commons/kit-hairline-before-after.jpg",
+      "S=/tmp/claude-0/s/819326581409/scratchpad && (timeout 900 python3 $S/kitsheet.py",
+      "",
+      106
+     ],
+     [
+      59,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py",
+      "^@test",
+      "",
+      2280
+     ],
+     [
+      60,
+      "other",
+      "shared:kittests.py",
+      "story/*-people.txt source/kittests.py",
+      "cut [a-z]",
+      "",
+      608
+     ],
+     [
+      61,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py source/kittests.py",
+      "kit_house\\|kit_face",
+      "",
+      599
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py",
+      "sed -n 30,60p source/kittests_turned.py",
+      "",
+      931
+     ],
+     [
+      63,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_turned.py'; s=open(p).read() s=s.replace(\"\"",
+      "",
+      87
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import kittests_turned as ",
+      "",
+      86
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(timeout 3000 python3 source/kittests.py new_film_people_all_new back_head_ends_",
+      "",
+      60
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md notes/commons/dumbsday-hairline-before-after.",
+      "git worktree remove --force /tmp/claude-0/s/819326581409/scratchpad/old; python3",
+      "",
+      80
+     ],
+     [
+      67,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^(PASS|FAIL|ok|kittests: [0-9]+ (passed|failed))",
+      "",
+      175
+     ],
+     [
+      68,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py appcost 2>&1 | head -15",
+      "",
+      242
+     ],
+     [
+      69,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/commons/construction-plan.md guides/job-packs.md",
+      "appcost",
+      "",
+      1315
+     ],
+     [
+      70,
+      "other",
+      "shared:ledger.py",
+      "guides/job-packs.md source/ledger.py notes/ledger/app-costs.tsv",
+      "sed -n 120,140p guides/job-packs.md; python3 source/ledger.py estimate -h 2>&1 |",
+      "",
+      2346
+     ],
+     [
+      71,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/hair3d.py source/people.py source/kittests_turned.py not",
+      "python3 source/ledger.py appcost hairline-rollout 0 --stage process 2>&1 | tail ",
+      "",
+      416
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git add notes/kittest-stamps.tsv && git commit -q -F - <<'EOF' Hairline rollout:",
+      "",
+      196
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "git pull --no-rebase -q origin claude/create-claude-md-oe8z4g 2>&1 | tail -5; gi",
+      "",
+      270
+     ],
+     [
+      74,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/handover.py",
+      "git diff --stat HEAD~1 HEAD | tail -3; timeout 600 python3 source/kittests.py gr",
+      "",
+      89
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git log --oneline -3",
+      "",
+      359
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv notes/logs/handover-end.log",
+      "git add notes/kittest-stamps.tsv notes/logs/handover-end.log && git commit -q -m",
+      "",
+      73
+     ],
+     [
+      80,
+      "other",
+      "shared:dumbsday.py",
+      "source/dumbsday*.py source/dumbsday.py",
+      "people.load\\|PE.load\\|P.load\\|install(\\|crowd_person\\|hair_grown\\|cache",
+      "",
+      825
+     ],
+     [
+      81,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cache",
+      "",
+      1572
+     ],
+     [
+      82,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 60,100p source/film_engine.py; sed -n 400,420p source/film_engine.py",
+      "",
+      3785
+     ],
+     [
+      83,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "def _code_print",
+      "",
+      1867
+     ],
+     [
+      84,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/dumbsday.py",
+      "^def render\\|    name = \\|name=",
+      "",
+      226
+     ],
+     [
+      87,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/people_parts.py source/people_turned.py source/hair",
+      "lru_cache\\|_CACHE\\b\\|_CACHE =\\|cache = {}\\|_cache\\b",
+      "",
+      31
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def drawn_frames_are_kept",
+      "",
+      3489
+     ],
+     [
+      89,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py source/kittests_late_nov.py",
+      "kittest",
+      "",
+      893
+     ],
+     [
+      90,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      "def fetch\\|def save",
+      "",
+      1027
+     ],
+     [
+      92,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_turned.py'; s=open(p).read() s=s.replace(\"\"",
+      "",
+      119
+     ],
+     [
+      93,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/dumbsday.md",
+      "^## ",
+      "",
+      1031
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "sed -n 7,36p notes/dumbsday.md",
+      "",
+      8972
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "git commit -q -F - <<'EOF' New hair adopted by the next animatic: cache redraws ",
+      "",
+      166
+     ],
+     [
+      97,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -3; git",
+      "",
+      195
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "git add notes/logs/handover-end.log && git commit -q -m \"Hairline rollout: hando",
+      "",
+      44
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-19",
+   "chat": "8398688a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.22,
+   "src": "estimate",
+   "sid": "session_01U3pKQzq767NQVJSyRURRgv",
+   "steps": 150,
+   "hist_k": 261,
+   "kinds": {
+    "film-file search": 1.0,
+    "tool search": 26.6,
+    "whole-file .py read": 1.3,
+    "page.py": 0.3,
+    "renders": 1.2,
+    "pictures": 5.1,
+    "small shell commands (listing, moving, copying)": 4.3,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.9,
+    "reading kit code": 0.3,
+    "running checks and tools": 0.5,
+    "reading notes": 1.1,
+    "edit results": 1.0,
+    "Claude's words (thinking and writing)": 33.6,
+    "start-up reading": 15.7,
+    "messages and reminders": 6.8
+   },
+   "calls": {
+    "film-file search": 5,
+    "tool search": 87,
+    "whole-file .py read": 4,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 16,
+    "other": 41
+   },
+   "split": {
+    "usd": 8.1336,
+    "total": 8.1336,
+    "floor_k": 45,
+    "blocks": {
+     "carried history": 35.0,
+     "Claude's words": 24.1,
+     "new writes": 21.2,
+     "start-up floor": 19.7
+    },
+    "origins": {
+     "Claude's words": 42.2,
+     "result: tool search": 19.8,
+     "start-up floor": 19.7,
+     "messages and reminders": 8.5,
+     "result: pictures": 7.4,
+     "result: other": 1.7,
+     "result: film-file search": 0.3,
+     "Claude's edits": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.7,
+     "writing code": 14.7,
+     "thinking": 14.4,
+     "commands": 8.7,
+     "looking at pictures": 7.4,
+     "our hooks (start-up, checks after each step)": 7.1,
+     "reading notes": 5.5,
+     "reading kit code": 4.9,
+     "small shell commands (listing, moving, copying)": 4.4,
+     "start-up and handover tools": 3.7,
+     "writing notes": 2.6,
+     "messages to Sam": 1.7,
+     "reading guides": 1.6,
+     "background-job notices": 1.0,
+     "tool lookups": 0.9,
+     "running checks and tools": 0.7,
+     "the app's notices and reminders": 0.4,
+     "helper and chat prompts": 0.4,
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 125,
+    "work_pct": 1.72,
+    "reads": [
+     [
+      "notes/dumbsday-likeness-handover.md",
+      3.7,
+      0.1161
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      2.2,
+      0.0738
+     ],
+     [
+      "source/hair3d.py",
+      3.3,
+      0.0487
+     ],
+     [
+      "source/likeness.py",
+      2.0,
+      0.0486
+     ],
+     [
+      "notes/commons/front-benchers.jpg",
+      1.6,
+      0.0451
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/tvsheet.jpg",
+      1.6,
+      0.0428
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/crops2.jpg",
+      1.6,
+      0.0416
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/s2.jpg",
+      1.6,
+      0.0407
+     ],
+     [
+      "source/wikifetch.py",
+      1.3,
+      0.0399
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/tvsheet2.jpg",
+      1.6,
+      0.0353
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/cands.jpg",
+      1.6,
+      0.0341
+     ],
+     [
+      "source/people.py",
+      2.2,
+      0.0321
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/news3.jpg",
+      1.8,
+      0.032
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/newssheet.jpg",
+      1.6,
+      0.0315
+     ],
+     [
+      "source/people_famous.py",
+      1.0,
+      0.0313
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/news2.jpg",
+      1.6,
+      0.0301
+     ],
+     [
+      "source/facepick.py",
+      1.5,
+      0.0269
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/filed.jpg",
+      1.6,
+      0.0266
+     ],
+     [
+      "source/dumbsday_heads.py",
+      1.6,
+      0.0222
+     ],
+     [
+      "source/whophotos.py",
+      0.6,
+      0.0189
+     ],
+     [
+      "source/facehouse.py",
+      1.3,
+      0.0186
+     ],
+     [
+      "notes/faces-work/commons/progress.log",
+      1.2,
+      0.0171
+     ],
+     [
+      "guides/kit-catalogue.md",
+      1.0,
+      0.0152
+     ],
+     [
+      "story/commons-people.txt",
+      0.5,
+      0.015
+     ],
+     [
+      "guides/job-packs.md",
+      0.4,
+      0.0147
+     ],
+     [
+      "story/brexit-is-done-people.txt",
+      0.5,
+      0.0087
+     ],
+     [
+      "notes/ledger/sam/ikddkpjw.md",
+      0.1,
+      0.0048
+     ],
+     [
+      "/tmp/claude-0/s/909470390826/scratchpad/crops1.jpg",
+      0.2,
+      0.004
+     ],
+     [
+      "notes/faces-work/commons/healey.log",
+      0.1,
+      0.0016
+     ],
+     [
+      "notes/ledger/sam/session_01U3pKQyMdZm6z3bikDdKPjw.md",
+      0.0,
+      0.0003
+     ]
+    ],
+    "base_pct": 15.2
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 1,
+     "miss": 0,
+     "after show": 4
+    },
+    "other": {
+     "shared:handover.py": 3,
+     "shared:branches.py": 3,
+     "film notes": 9,
+     "other": 43,
+     "guides": 3,
+     "shared:people_famous.py": 1,
+     "shared:whophotos.py": 2,
+     "shared:wikifetch.py": 3,
+     "shared:likeness.py": 3,
+     "shared:facepick.py": 1,
+     "shared:hair3d.py": 6,
+     "shared:people.py": 4,
+     "shared:facehouse.py": 4,
+     "shared:dumbsday_heads.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQyMdZm6z3bikDdKPjw 2>&1 | head -8",
+      "",
+      2088
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/branches.py",
+      "python3 source/handover.py --help 2>&1 | head -30; ls notes | head -50; git fetc",
+      "",
+      7552
+     ],
+     [
+      2,
+      "other",
+      "shared:branches.py",
+      "source/branches.py source/handover.py",
+      "^BROKEN\\|^KIT TEST",
+      "",
+      4027
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md notes/next-jobs.md",
+      "^BROKEN\\|^KIT TEST",
+      "",
+      6706
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^#",
+      "",
+      1515
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 49,76p notes/commons/construction-plan.md; sed -n 164,232p notes/commons/",
+      "",
+      8698
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sed -n 71,118p /tmp/claude-limits/print-1524-2348.txt",
+      "",
+      3922
+     ],
+     [
+      7,
+      "other",
+      "guides",
+      "guides/job-packs.md notes/ledger/sam/",
+      "^## \\|^### ",
+      "",
+      551
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/ledger/sam/session_01U3pKQyMdZm6z3bikDdKPjw.md",
+      "cat notes/ledger/sam/session_01U3pKQyMdZm6z3bikDdKPjw.md 2>/dev/null | tail -60",
+      "",
+      31
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      "notes/ledger/sam/ notes/ledger/sam/* guides/job-packs.md",
+      "ikDdKPjw\\|KQyMdZm6z3bikDdKPjw",
+      "",
+      1761
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ikddkpjw.md",
+      "tail -40 notes/ledger/sam/ikddkpjw.md",
+      "",
+      578
+     ],
+     [
+      11,
+      "other",
+      "shared:branches.py",
+      "notes/commons/construction-plan.md notes/commons.md source/branches.py",
+      "branch",
+      "",
+      1476
+     ],
+     [
+      12,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>/dev/null | wc -l; for b in commons-build-3 co",
+      "",
+      1550
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "^UU\\|^AA",
+      "",
+      51
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "git merge --no-commit --no-ff origin/claude/commons-build-3 2>&1 | tail -5; git ",
+      "",
+      114
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "git show --stat --format=%s 17a6aa18a | head -20; git show --stat --format=%s 2c",
+      "",
+      1078
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "source/data/commons-sets/",
+      "ls source/data/commons-sets/ 2>&1 | head; for f in $(git show --name-only --form",
+      "",
+      144
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "story/commons-people.txt",
+      "git push --dry-run origin HEAD:claude/create-claude-md-oe8z4g 2>&1 | tail -2; gi",
+      "",
+      1875
+     ],
+     [
+      19,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py",
+      "sed -n 1,60p source/people_famous.py",
+      "",
+      3959
+     ],
+     [
+      20,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "from photos\\|likeness\\|nametest\\|real person\\|real-person",
+      "",
+      8651
+     ],
+     [
+      21,
+      "other",
+      "film notes",
+      "notes/dumbsday-likeness-handover.md",
+      "head -60 notes/dumbsday-likeness-handover.md",
+      "",
+      5367
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "notes/dumbsday-likeness-handover.md story/dumbsday-people.txt",
+      "^head\\|^house\\|^hair\\|^# ",
+      "",
+      9557
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "",
+      "house burnham\\|house badenoch",
+      "",
+      1342
+     ],
+     [
+      25,
+      "other",
+      "shared:whophotos.py",
+      "source/whophotos.py",
+      "photo\\|fetch\\|image",
+      "",
+      2478
+     ],
+     [
+      26,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "sed -n 1,40p source/wikifetch.py; cat references/faces/badenoch/who.txt 2>/dev/n",
+      "",
+      3924
+     ],
+     [
+      36,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "cd /home/user/Animation- && for n in \"John Healey\" \"Ellie Reeves\" \"Angela Rayner",
+      "",
+      4539
+     ],
+     [
+      37,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "sed -n 40,80p source/wikifetch.py",
+      "",
+      1393
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "notes/commons",
+      "front-benchers.jpg",
+      "",
+      347
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "ps aux | grep wsearch | grep -v grep | head -3; curl -s -o /dev/null -w \"%{http_",
+      "",
+      2857
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "head -30 references/commons/parliamenttv-17dec-timeline.txt; ls references/commo",
+      "",
+      2450
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/909470390826/scratchpad/tv && cd /tmp/claude-0/s/909470",
+      "",
+      1095
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "curl -s -i \"https://exposure.api.redbee.live:443/v1/customer/UKParliament/busine",
+      "",
+      695
+     ],
+     [
+      59,
+      "other",
+      "shared:likeness.py",
+      "notes/commons/lineup source/likeness.py",
+      "^def ",
+      "",
+      2745
+     ],
+     [
+      60,
+      "other",
+      "shared:likeness.py",
+      "source/likeness.py",
+      "sed -n 214,300p source/likeness.py",
+      "",
+      3769
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/909470390826/scratchpad; python3 -c \" from PIL import Image Im",
+      "",
+      595
+     ],
+     [
+      62,
+      "other",
+      "shared:likeness.py",
+      "source/likeness.py",
+      "sed -n 300,332p source/likeness.py",
+      "",
+      1288
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "Warning\\|^W0000\\|^I0000\\|Exception ignored\\|Traceback\\|File \\|AttributeError\\|^ ",
+      "",
+      415
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/8398688a-097d-598f-bebe-c5332e267188/tas",
+      "",
+      3985
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "curl -s \"https://www.gov.uk/api/search.json?filter_people=john-healey&fields=tit",
+      "",
+      5175
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "^File:.*\\(pdf\\|Enumeration\\)",
+      "",
+      55
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "redbee\\|parliamentlive",
+      "",
+      582
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "<title>[^<]*",
+      "",
+      991
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "healey\\|powell\\|speaker\\|phillipson\\|burghart\\|mahmood\\|rayner\\|whately\\|trott\\|",
+      "",
+      1849
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "a8a8a6b1-bfe4-4731-85f4-33225d60c99f_[0-9A-Za-z]*",
+      "",
+      31
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/commons/*.md",
+      "0D62A9b\\|redbee[^\"]*\\|exposure[^\"]*\\|assetId[^,]*\\|businessunit[^\"]*",
+      "",
+      278
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "E=\"https://exposure.api.redbee.live/v1/customer/UKParliament/businessunit/Parlia",
+      "",
+      1515
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "curl -s -A \"Mozilla/5.0\" \"https://parliamentlive.tv/Event/Logs/a8a8a6b1-bfe4-473",
+      "",
+      676
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "^q_\\|^cand",
+      "",
+      370
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "pdf\\|DPLA\\|IA ",
+      "",
+      285
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "https://i.guim.co.uk/img/[^\" ]*",
+      "",
+      31
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "curl -s -o /dev/null -w \"%{http_code}\\n\" -A \"Mozilla/5.0\" \"https://www.theguardi",
+      "",
+      208
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      1622
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      497
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      1958
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      1153
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      193
+     ],
+     [
+      98,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "sed -n 1,80p source/facepick.py",
+      "",
+      5955
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/references/faces && rm -rf reeves whately && mkdir -p h",
+      "",
+      2735
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      389
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "<img[^>]*>",
+      "",
+      1950
+     ],
+     [
+      104,
+      "other",
+      "shared:whophotos.py",
+      "../../source/whophotos.py",
+      " (Evening Standard)',\n '07-front-parliamenttv-17dec.jpg':'Angela Rayner (white s",
+      "",
+      471
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "python3 -c \" from PIL import Image im=Image.open('/tmp/claude-0/s/909470390826/s",
+      "",
+      80
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "notes/faces-work/ notes/faces-work/*",
+      "cd /home/user/Animation- && nproc; free -g | head -2; ls notes/faces-work/; ls n",
+      "",
+      376
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "story/brexit-is-done-people.txt",
+      "^$",
+      "",
+      2176
+     ],
+     [
+      113,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1,60p source/hair3d.py | cut -c1-220",
+      "",
+      4547
+     ],
+     [
+      114,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py guides/kit-catalogue.md",
+      "^    '[a-z_0-9]*': dict\\|^    '[a-z_0-9]*':",
+      "",
+      1588
+     ],
+     [
+      115,
+      "other",
+      "shared:hair3d.py",
+      "guides/kit-catalogue.md source/hair3d.py",
+      "braid\\|bun\\|long_b\\|'long_\\|tied",
+      "",
+      3944
+     ],
+     [
+      116,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/*.py",
+      "long_a\\|long_b\\|long_c\\|'grown'",
+      "",
+      1130
+     ],
+     [
+      117,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1700,1770p source/hair3d.py; sed -n 520,535p source/hair3d.py",
+      "",
+      5886
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "source/*.py notes/faces-work/commons/progress.log",
+      "hair_grown",
+      "",
+      1148
+     ],
+     [
+      119,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def parse\\b\\|'house'\\|house:",
+      "",
+      2273
+     ],
+     [
+      120,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 955,1012p source/people.py",
+      "",
+      4053
+     ],
+     [
+      121,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py notes/faces-work/commons/progress.log notes/faces-work/commo",
+      "^def person\\|^HAIR\\|^CAST\\|pick/\\|'picked'",
+      "",
+      872
+     ],
+     [
+      122,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "sed -n 20,60p source/facehouse.py; sed -n 120,140p source/facehouse.py",
+      "",
+      5264
+     ],
+     [
+      123,
+      "other",
+      "shared:people.py",
+      "story/dumbsday-people.txt source/people.py",
+      "src\\|variant\\|pick ",
+      "",
+      2619
+     ],
+     [
+      124,
+      "other",
+      "shared:dumbsday_heads.py",
+      "source/dumbsday_heads.py notes/faces-work/commons/progress.log",
+      "variant\\|src\\|def ",
+      "",
+      360
+     ],
+     [
+      125,
+      "other",
+      "shared:dumbsday_heads.py",
+      "source/dumbsday_heads.py",
+      "sed -n 1,140p source/dumbsday_heads.py",
+      "",
+      6534
+     ],
+     [
+      126,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py notes/faces-work/commons/progress.log",
+      "burnham\\|badenoch",
+      "",
+      480
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "notes/faces-work/commons/progress.log notes/faces-work/commons/ notes/faces-work",
+      "WARN\\|^$",
+      "",
+      651
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "notes/faces-work/commons/progress.log notes/faces-work/commons/",
+      "WARN\\|^$",
+      "",
+      1913
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "notes/faces-work/commons/haigh.log",
+      "WARN\\|^$\\|File \\|Attribute\\|Exception\\|Traceback",
+      "",
+      998
+     ],
+     [
+      130,
+      "other",
+      "shared:people.py",
+      "source/people.py story/dumbsday-people.txt",
+      "OUTFITS\\s*=\\|'dress'\\|outfit kinds\\|def _outfit",
+      "",
+      1167
+     ],
+     [
+      131,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "wave=",
+      "",
+      2791
+     ],
+     [
+      136,
+      "film",
+      "after show",
+      "source/commons_cast.py",
+      "time python3 source/commons_cast.py sheet /tmp/claude-0/s/909470390826/scratchpa",
+      "",
+      93
+     ],
+     [
+      138,
+      "other",
+      "film notes",
+      "notes/faces-work/commons/progress.log notes/faces-work/commons/ story/dumbsday-p",
+      "^skin\\|skin:",
+      "",
+      809
+     ],
+     [
+      139,
+      "film",
+      "after show",
+      "story/commons-people.txt source/hair3d.py",
+      ",",
+      "",
+      217
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "notes/faces-work/commons/",
+      "for n in healey haigh rayner mahmood; do echo \"== $n\"; python3 -c \" import json ",
+      "",
+      408
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "notes/faces-work/commons/progress.log notes/faces-work/commons/",
+      "for i in $(seq 1 18); do grep -q ALL notes/faces-work/commons/progress.log && br",
+      "",
+      255
+     ],
+     [
+      143,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/facehouse*.py",
+      "'brows'",
+      "",
+      493
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "^def browcheck",
+      "",
+      259
+     ],
+     [
+      145,
+      "film",
+      "after show",
+      "source/commons_cast.py notes/faces-work/commons/brows source/facehouse.py notes/",
+      "for p in healey:B haigh:B rayner:A mahmood:B powell:C burghart:A trott:A speaker",
+      "",
+      440
+     ],
+     [
+      149,
+      "film",
+      "after show",
+      "story/commons-people.txt",
+      "^# [a-z_]*:",
+      "",
+      1340
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-19",
+   "chat": "4cd22a45",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.73,
+   "src": "estimate",
+   "sid": "session_01U3pKR2t2m8t492852eyjSg",
+   "steps": 157,
+   "hist_k": 270,
+   "kinds": {
+    "film-file search": 3.5,
+    "tool search": 22.5,
+    "page.py": 0.3,
+    "renders": 2.9,
+    "pictures": 6.8,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading chat records": 1.0,
+    "reading notes": 0.6,
+    "helper results": 2.1,
+    "tool lookups": 0.1,
+    "reading kit code": 0.3,
+    "app tools (chats, files sent)": 1.6,
+    "Claude's words (thinking and writing)": 32.1,
+    "start-up reading": 14.9,
+    "messages and reminders": 10.8
+   },
+   "calls": {
+    "film-file search": 13,
+    "tool search": 85,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 20,
+    "other": 45
+   },
+   "split": {
+    "usd": 7.9902,
+    "total": 7.9902,
+    "floor_k": 45,
+    "blocks": {
+     "carried history": 38.5,
+     "new writes": 22.5,
+     "Claude's words": 21.2,
+     "start-up floor": 17.8
+    },
+    "origins": {
+     "Claude's words": 38.4,
+     "start-up floor": 17.8,
+     "result: tool search": 16.3,
+     "messages and reminders": 12.9,
+     "result: pictures": 10.1,
+     "result: other": 2.2,
+     "result: film-file search": 2.0,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 17.8,
+     "reading kit code": 11.9,
+     "thinking": 10.4,
+     "commands": 10.3,
+     "looking at pictures": 10.1,
+     "writing code": 7.5,
+     "our hooks (start-up, checks after each step)": 6.9,
+     "background-job notices": 5.8,
+     "writing notes": 5.7,
+     "reading notes": 4.2,
+     "helper and chat prompts": 3.0,
+     "messages to Sam": 1.5,
+     "start-up and handover tools": 1.0,
+     "running checks and tools": 0.9,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "helper results": 0.8,
+     "reading chat records": 0.5,
+     "reading film code": 0.5,
+     "the app's notices and reminders": 0.2,
+     "app tools (chats, files sent)": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 20,
+    "work_pct": 0.2,
+    "reads": [
+     [
+      "source/facepick.py",
+      2.1,
+      0.0689
+     ],
+     [
+      "story/commons-people.txt",
+      1.7,
+      0.0591
+     ],
+     [
+      "notes/commons/front-bench-cast-v1.jpg",
+      1.6,
+      0.0537
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      1.4,
+      0.0465
+     ],
+     [
+      "notes/commons.md",
+      0.9,
+      0.0331
+     ],
+     [
+      "notes/faces-work/commons/burghart.log",
+      0.5,
+      0.018
+     ],
+     [
+      "notes/faces-work/commons/burghart-pick.json",
+      0.5,
+      0.018
+     ],
+     [
+      "source/commons_cast.py",
+      0.5,
+      0.0176
+     ]
+    ],
+    "base_pct": 16.1
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 3,
+     "miss": 5,
+     "after show": 5
+    },
+    "other": {
+     "other": 17,
+     "shared:handover.py": 3,
+     "shared:branches.py": 1,
+     "film notes": 2,
+     "shared:facepick.py": 8,
+     "shared:people.py": 6,
+     "shared:kitchecks.py": 1,
+     "shared:kittests_health.py": 1,
+     "shared:kittests_houseline.py": 1,
+     "shared:kittests_faces.py": 3,
+     "shared:hair3d.py": 14,
+     "shared:facehouse.py": 2,
+     "shared:facehouse_b.py": 5,
+     "shared:people_turned.py": 1,
+     "shared:facehouse_c.py": 1,
+     "shared:nametest.py": 4,
+     "shared:critique.py": 10,
+     "shared:limits.py": 3,
+     "shared:kittests.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      116
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "git branch --show-current; git log --oneline -1; git checkout --detach origin/cl",
+      "",
+      651
+     ],
+     [
+      3,
+      "other",
+      "shared:branches.py",
+      "notes/commons.md source/branches.py",
+      "git merge-base --is-ancestor e7bbf7281 HEAD && echo e7-in-main; git log --onelin",
+      "",
+      3739
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^#",
+      "",
+      1763
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 364,430p notes/commons/construction-plan.md",
+      "",
+      5450
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "story/commons-people.txt",
+      "git checkout -b claude/commons-build-6 2>&1|tail -1 && git push -u origin claude",
+      "",
+      4895
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "story/commons-people.txt source/commons_cast.py",
+      "sed -n 80,200p story/commons-people.txt; wc -l source/commons_cast.py; sed -n 1,",
+      "",
+      4170
+     ],
+     [
+      14,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons/",
+      "python3 source/facepick.py --help 2>&1 | head -60; ls notes/faces-work/commons/ ",
+      "",
+      1199
+     ],
+     [
+      15,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons/burghart.log notes/faces-work/common",
+      "sed -n 1,80p source/facepick.py; head -5 notes/faces-work/commons/burghart.log; ",
+      "",
+      6506
+     ],
+     [
+      16,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons/rayner-pick.json notes/faces-work/co",
+      "glasses",
+      "",
+      2513
+     ],
+     [
+      17,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "sed -n 499,523p source/facepick.py; sed -n 840,870p source/facepick.py; sed -n 1",
+      "",
+      4388
+     ],
+     [
+      18,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons/burghart.log",
+      "def colours\\|'rim'",
+      "",
+      1823
+     ],
+     [
+      19,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "meta = dict(title",
+      "",
+      604
+     ],
+     [
+      20,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons",
+      "sed -i '949s/glasses=g,$/glasses=g, says=says or None,/' source/facepick.py && s",
+      "",
+      1001
+     ],
+     [
+      21,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py notes/faces-work/commons notes/faces-work/commons/",
+      "WARN\\|File \\",
+      "",
+      1357
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/facehouse.py source/commons_cast.py",
+      "glasses",
+      "",
+      2003
+     ],
+     [
+      25,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "dress",
+      "",
+      577
+     ],
+     [
+      26,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py source/*.py",
+      "'dress'\\|\\",
+      "",
+      5750
+     ],
+     [
+      27,
+      "film",
+      "miss",
+      "story/commons-people.txt source/people.py",
+      "OUTFITS\\|outfit",
+      "",
+      430
+     ],
+     [
+      28,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "'dress'",
+      "",
+      1148
+     ],
+     [
+      29,
+      "film",
+      "miss",
+      "source/people.py story/commons-people.txt",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() old=\"\"\" if c: d['jacket",
+      "",
+      4
+     ],
+     [
+      30,
+      "film",
+      "miss",
+      "story/commons-people.txt source/people.py",
+      "def person",
+      "",
+      703
+     ],
+     [
+      31,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "dress\\|KEEP\\|for k in\\|sp\\[",
+      "",
+      1709
+     ],
+     [
+      32,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 960,995p source/people.py",
+      "",
+      2630
+     ],
+     [
+      33,
+      "film",
+      "miss",
+      "source/people.py story/commons-people.txt",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() old=\"\"\" if 'shoe' in d:",
+      "",
+      12
+     ],
+     [
+      34,
+      "other",
+      "shared:kitchecks.py",
+      "source/kitchecks.py",
+      "sed -n 375,410p source/kitchecks.py",
+      "",
+      1821
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def test_.*house\\|people.person",
+      "",
+      54
+     ],
+     [
+      36,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests*.py",
+      "people.person\\|^def \\|^    def ",
+      "",
+      1799
+     ],
+     [
+      37,
+      "other",
+      "shared:kittests_houseline.py",
+      "source/kittests_houseline.py",
+      "^def \\|^TESTS\\|^ALL",
+      "",
+      4087
+     ],
+     [
+      38,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "^@test\\|^def \\|@test",
+      "",
+      2787
+     ],
+     [
+      39,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "tail -30 source/kittests_faces.py",
+      "",
+      1981
+     ],
+     [
+      40,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "WARN\\|INFO\\|^W0\\|^I0",
+      "",
+      92
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "source/hair3d*.py source/hair3d*",
+      "cm_haigh\\|cm_trott\\|'long_b'\\|long_b =\\|def cut\\b\\|CUTS\\b\\|^CUT",
+      "",
+      1581
+     ],
+     [
+      42,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^CUTS\\['",
+      "",
+      5928
+     ],
+     [
+      43,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "bob",
+      "",
+      8311
+     ],
+     [
+      44,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "def _curtain",
+      "",
+      2415
+     ],
+     [
+      47,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "def _curtain",
+      "",
+      4105
+     ],
+     [
+      49,
+      "film",
+      "after show",
+      "source/commons_cast.py",
+      "WARN\\|INFO\\|^W0\\|^I0",
+      "",
+      90
+     ],
+     [
+      57,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "shine\\|'bald'",
+      "",
+      31
+     ],
+     [
+      59,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 810,870p source/facehouse_b.py",
+      "",
+      4122
+     ],
+     [
+      61,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/turnhead.py source/facehouse.py",
+      "bald",
+      "",
+      2237
+     ],
+     [
+      62,
+      "film",
+      "miss",
+      "source/commons_cast.py source/people_turned.py",
+      "house\\|facehouse",
+      "",
+      1679
+     ],
+     [
+      63,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/facehouse_b.py",
+      "def turned\\|yaw\\b.*bald\\|'bald'",
+      "",
+      165
+     ],
+     [
+      64,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 340,375p source/facehouse_b.py",
+      "",
+      2259
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -2 import sys,os;sys.path.insert(0,'source') impor",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 395,440p source/facehouse_b.py",
+      "",
+      2715
+     ],
+     [
+      71,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "bald\\|horseshoe\\|receding\\|pate",
+      "",
+      429
+     ],
+     [
+      72,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 300,420p source/hair3d.py",
+      "",
+      5440
+     ],
+     [
+      73,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 255,300p source/hair3d.py",
+      "",
+      3729
+     ],
+     [
+      74,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1586,1606p source/hair3d.py; sed -n 225,255p source/hair3d.py",
+      "",
+      3647
+     ],
+     [
+      75,
+      "film",
+      "after show",
+      "source/hair3d.py story/commons-people.txt",
+      "ramp",
+      "",
+      25
+     ],
+     [
+      77,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "WARN\\|INFO",
+      "",
+      31
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "WARN\\|INFO",
+      "",
+      31
+     ],
+     [
+      83,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def faults",
+      "",
+      655
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "WARN\\|INFO",
+      "",
+      632
+     ],
+     [
+      85,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def measure",
+      "",
+      1994
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "WARN\\|INFO",
+      "",
+      437
+     ],
+     [
+      87,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def measure",
+      "",
+      899
+     ],
+     [
+      88,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "WARN\\|INFO",
+      "",
+      501
+     ],
+     [
+      89,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def measure",
+      "",
+      2139
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "WARN\\|INFO",
+      "",
+      35
+     ],
+     [
+      93,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "^def braids_behind",
+      "",
+      63
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "def braids_behind",
+      "",
+      2116
+     ],
+     [
+      95,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "WARN\\|INFO",
+      "",
+      2
+     ],
+     [
+      99,
+      "other",
+      "shared:nametest.py",
+      "source/nametest.py",
+      "sed -n 1,40p source/nametest.py | head -50",
+      "",
+      2102
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "notes/commons/nametest notes/commons/nametest/",
+      "WARN\\|INFO",
+      "",
+      92
+     ],
+     [
+      101,
+      "other",
+      "shared:nametest.py",
+      "notes/commons/nametest source/nametest.py",
+      "John Healey,Nick Hurd,Bob Neill,Michael Fabricant,Graham Stuart,Jonathan Ashwort",
+      "",
+      770
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "notes/commons/nametest/",
+      "review/np/[0-9a-f]*",
+      "",
+      233
+     ],
+     [
+      111,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "sed -n 1,45p source/critique.py",
+      "",
+      3988
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "source/data/critique/commons notes/commons/",
+      "commons\\|cast",
+      "",
+      452
+     ],
+     [
+      113,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/",
+      "def pack",
+      "",
+      479
+     ],
+     [
+      114,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "sed -n 460,560p source/critique.py",
+      "",
+      4986
+     ],
+     [
+      117,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "second picture\\|def .*pict\\|review/np\\|STATE\\|state",
+      "",
+      1083
+     ],
+     [
+      118,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "sed -n 152,182p .claude/hooks/limits.py",
+      "",
+      1881
+     ],
+     [
+      132,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facehouse*.py",
+      "def _sexed",
+      "",
+      2074
+     ],
+     [
+      133,
+      "other",
+      "shared:nametest.py",
+      "source/nametest.py notes/commons/nametest/ source/people.py",
+      "$v",
+      "",
+      1122
+     ],
+     [
+      134,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "kh.get('[a-z_]*'",
+      "",
+      911
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "WARN\\|INFO",
+      "",
+      2670
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "notes/faces-work/commons/",
+      "python3 -c \" import json for n in ['powell','trott']: d=json.load(open(f'notes/f",
+      "",
+      228
+     ],
+     [
+      139,
+      "film",
+      "after show",
+      "source/commons_cast.py notes/faces-work/commons/powell-pick.json",
+      "sed -n 56,70p source/commons_cast.py; python3 -c \" import json;d=json.load(open(",
+      "",
+      575
+     ],
+     [
+      140,
+      "film",
+      "after show",
+      "source/commons_cast.py",
+      "def file_pick",
+      "",
+      798
+     ],
+     [
+      141,
+      "film",
+      "after show",
+      "notes/faces-work/commons/powell-pick.json notes/faces-work/commons/powell-A.png ",
+      "^PICKS",
+      "",
+      225
+     ],
+     [
+      142,
+      "other",
+      "shared:nametest.py",
+      "notes/commons/nametest notes/commons/nametest/ source/nametest.py",
+      "WARN\\|INFO",
+      "",
+      37
+     ],
+     [
+      149,
+      "other",
+      "shared:critique.py",
+      "source/commons*.py source/critique.py",
+      "^PARTS\\|^def _film_module",
+      "",
+      1331
+     ],
+     [
+      150,
+      "other",
+      "shared:critique.py",
+      "guides/critique-checklist.md source/critique.py",
+      "^## \\|^- \\*\\*[A-Z]",
+      "",
+      457
+     ],
+     [
+      151,
+      "other",
+      "shared:critique.py",
+      "notes/commons/critique notes/commons/critique/ notes/commons/critique/spec.json ",
+      "WARN\\|INFO",
+      "",
+      580
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "source/data/critique/commons/r1-p1",
+      "P=source/data/critique/commons/r1-p1; ls $P; cat $P/result.md | head -60",
+      "",
+      2596
+     ],
+     [
+      154,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/commons/r1-p1 source/facehouse*.py sourc",
+      "'boost'\\|\\['boost'\\]\\|get('boost'",
+      "",
+      786
+     ],
+     [
+      157,
+      "other",
+      "shared:critique.py",
+      "notes/commons/critique/spec.json source/critique.py",
+      "WARN\\|INFO",
+      "",
+      301
+     ],
+     [
+      159,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/commons/r1-p2 source/critique.py",
+      "P=source/data/critique/commons/r1-p2; sed -n '/## Faults/,/## Checked/p' $P/resu",
+      "",
+      1398
+     ],
+     [
+      162,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/kittests.py",
+      "WARN\\|INFO\\|^W0\\|^I0",
+      "",
+      667
+     ],
+     [
+      163,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "^def .*hair.*solid\\|^def solid_haircut\\|^def .*haircut",
+      "",
+      96
+     ],
+     [
+      164,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "WARN\\|INFO\\|^W0\\|^I0",
+      "",
+      35
+     ],
+     [
+      165,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "WARN\\|INFO\\|^W0\\|^I0",
+      "",
+      71
+     ],
+     [
+      166,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py 2>&1 | head -30",
+      "",
+      2949
+     ],
+     [
+      167,
+      "other",
+      "shared:limits.py",
+      "notes/commons/construction-plan.md notes/commons/nametest .claude/hooks/limits.p",
+      "python3 - <<'EOF' p='notes/commons/construction-plan.md'; s=open(p).read() add='",
+      "",
+      1236
+     ],
+     [
+      168,
+      "other",
+      "other",
+      "",
+      "^A \\|^M ",
+      "",
+      368
+     ],
+     [
+      170,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "WARN\\|INFO",
+      "",
+      52
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-19",
+   "chat": "72966a35",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.52,
+   "src": "estimate",
+   "sid": "session_01U3pKQxdggUQPrzpwRERUgr",
+   "steps": 52,
+   "hist_k": 109,
+   "kinds": {
+    "film-file search": 4.9,
+    "tool search": 17.7,
+    "page.py": 0.9,
+    "renders": 8.6,
+    "pictures": 2.8,
+    "reading chat records": 3.8,
+    "app tools (chats, files sent)": 2.4,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "reading notes": 1.6,
+    "Claude's words (thinking and writing)": 30.2,
+    "start-up reading": 20.8,
+    "messages and reminders": 6.0
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 24,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 3,
+    "other": 10
+   },
+   "split": {
+    "usd": 1.898,
+    "total": 1.898,
+    "floor_k": 45,
+    "blocks": {
+     "start-up floor": 29.0,
+     "Claude's words": 28.4,
+     "new writes": 26.6,
+     "carried history": 16.0
+    },
+    "origins": {
+     "Claude's words": 42.0,
+     "start-up floor": 29.0,
+     "result: tool search": 9.0,
+     "messages and reminders": 8.3,
+     "result: other": 5.7,
+     "result: film-file search": 3.1,
+     "result: pictures": 2.6,
+     "result: renders": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 29.0,
+     "writing code": 14.5,
+     "commands": 11.3,
+     "thinking": 10.0,
+     "reading chat records": 6.2,
+     "our hooks (start-up, checks after each step)": 6.1,
+     "reading notes": 3.4,
+     "looking at pictures": 2.6,
+     "reading kit code": 2.6,
+     "helper and chat prompts": 2.3,
+     "writing notes": 2.1,
+     "reading film code": 1.9,
+     "the app's notices and reminders": 1.8,
+     "renders": 1.7,
+     "messages to Sam": 1.7,
+     "reading guides": 1.4,
+     "background-job notices": 0.4,
+     "start-up and handover tools": 0.3,
+     "app tools (chats, files sent)": 0.3,
+     "git and saving": 0.2,
+     "running checks and tools": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 23,
+    "work_pct": 0.23,
+    "reads": [
+     [
+      "source/facepick.py",
+      3.7,
+      0.0509
+     ],
+     [
+      "source/commons_cast.py",
+      1.7,
+      0.0247
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      0.9,
+      0.0131
+     ],
+     [
+      "notes/commons.md",
+      0.2,
+      0.0033
+     ]
+    ],
+    "base_pct": 22.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 8
+    },
+    "other": {
+     "other": 5,
+     "shared:handover.py": 2,
+     "film notes": 6,
+     "shared:facepick.py": 8,
+     "guides": 2,
+     "shared:people_parts.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      116
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && py",
+      "",
+      651
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/72966a35-481a-53a2-ad15-0e96b6e5b96",
+      "cd /root/.claude/projects/-home-user-Animation-/72966a35-481a-53a2-ad15-0e96b6e5",
+      "",
+      1017
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/72966a35-481a-53a2-ad15-0e96b6e5b96",
+      "cd /root/.claude/projects/-home-user-Animation-/72966a35-481a-53a2-ad15-0e96b6e5",
+      "",
+      2965
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "date -u && git log -1 --format='%h %ci %s' && git push --dry-run origin HEAD:cla",
+      "",
+      183
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^#",
+      "",
+      1960
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 179,187p notes/commons/construction-plan.md && sed -n 400,460p notes/comm",
+      "",
+      3531
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/commons_cast.py",
+      "def \\|argv\\|add_parser\\|sub\\b",
+      "",
+      3215
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/commons_cast.py notes/commons.md",
+      "^|",
+      "",
+      1927
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "for n in healey haigh rayner mahmood powell burghart trott hoyle; do python3 -c ",
+      "",
+      933
+     ],
+     [
+      15,
+      "other",
+      "shared:facepick.py",
+      "guides/film-quality-rules.md guides/job-packs.md source/facepick.py source/namet",
+      "heads A, B\\|three heads\\|A, B and C\\|A/B/C\\|three versions\\|three faces",
+      "",
+      884
+     ],
+     [
+      16,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py guides/film-quality-rules.md",
+      "def \\|argv\\[\\|== '",
+      "",
+      4678
+     ],
+     [
+      17,
+      "other",
+      "shared:facepick.py",
+      "guides/film-quality-rules.md guides/job-packs.md source/facepick.py",
+      "sam picks\\|picks one\\|he picks\\|pick one\\|choose from\\|three heads\\|heads to cho",
+      "",
+      2942
+     ],
+     [
+      18,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "'rank'\\|\\['rank'\\]\\|'pass'\\|'named'\\|'score'\\]",
+      "",
+      3407
+     ],
+     [
+      19,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/*.py",
+      "def make",
+      "",
+      2087
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/commons_cast.py source/facepick.py",
+      "sed -n 66,114p source/commons_cast.py; sed -n 955,966p source/facepick.py; sed -",
+      "",
+      3568
+     ],
+     [
+      22,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/*.py",
+      "named_place\\|'named'\\]\\|\\['named'\\] =",
+      "",
+      1056
+     ],
+     [
+      23,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/nametest.py",
+      "named",
+      "",
+      514
+     ],
+     [
+      24,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "nametest.pack",
+      "",
+      254
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/commons_cast.py source/kittests*.py",
+      "pick A, B\\|'ABC'\\]\\|htiles\\|commons_cast",
+      "",
+      53
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/commons.md guides/film-quality-rules.md",
+      "^| [0-9]",
+      "",
+      756
+     ],
+     [
+      32,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/*.md",
+      "rule 49\\|^| 49",
+      "",
+      2415
+     ],
+     [
+      33,
+      "other",
+      "guides",
+      "guides/rule-history.md",
+      "tail -5 guides/rule-history.md | cut -c1-250",
+      "",
+      786
+     ],
+     [
+      35,
+      "film",
+      "before show",
+      "notes/commons.md source/commons_cast.py source/facepick.py",
+      "git checkout -b claude/commons-build-7 2>&1 | tail -1 && git add -A guides notes",
+      "",
+      205
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..FE",
+      "",
+      697
+     ],
+     [
+      37,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 129,178p notes/commons/construction-plan.md",
+      "",
+      3132
+     ],
+     [
+      39,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py",
+      "robe",
+      "",
+      7413
+     ],
+     [
+      40,
+      "film",
+      "before show",
+      "story/commons-people.txt source/people.py source/people*.py source/views.py",
+      "^speaker\\|^\\[speaker\\|speaker",
+      "",
+      2520
+     ],
+     [
+      41,
+      "film",
+      "before show",
+      "story/commons-people.txt",
+      "sed -n 100,115p story/commons-people.txt; ls references/faces/hoyle/ | head -20",
+      "",
+      621
+     ],
+     [
+      44,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "python3 source/handover.py end\\|end [A-Z]\\|  end ",
+      "",
+      270
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md notes/logs",
+      "git add -A notes/commons/construction-plan.md notes/logs 2>/dev/null; git add -A",
+      "",
+      145
+     ],
+     [
+      46,
+      "film",
+      "before show",
+      "story/commons-page.md",
+      "git diff --stat story/ && git diff story/commons-page.md | head -20",
+      "",
+      982
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -1657,6 +6063,52 @@
     "left": [
      "6-8 A2 P3: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps."
     ]
+   },
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-19",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 1,
+    "open": [
+     "9 P4: hair and clothes - hair is straight, reference is long and wavy; top is maroon, brief says purple dress; face drawn with heavy age lines, references are y",
+     "7 P4: skin is mid-brown, references are much deeper; top is bright red, brief says rust suit and references show navy.",
+     "3 P4: hair is light tan-brown, brief says auburn; reads as plain brown.",
+     "6 P4: skin is a dull grey-taupe, references are fair/olive; looks muddy.",
+     "2 P4: grey side hair is a small tuft front on but a big smudge-like patch turned; the two views disagree and the patch hides the ear.",
+     "1 P4: grey side hair appears only in the turned view, none front on.",
+     "4 P4: mouth is large full lips front on, small pursed mouth turned; glasses frames thinner than references.",
+     "1,8,10 P15 P8: turned view - glasses frame runs past the cheek outline on the far side, so the lens sits off the face like a second front eye.",
+     "2,8,10 P13: turned view - small stray \"V\" tick under the tie at the collar, not in the front view. CAN'T TELL on 1: a close crop of its turned collar would show",
+     "7 P15: far eye sits very near the head edge; a full-size crop of the turned face would show if it is a profile eye."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-19",
+    "hunt": 2,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.",
+     "6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair.",
+     "9 P4: hair is straight, not wavy; fixed face lines (cheek and mouth creases) age her well beyond the references.",
+     "2 P4: turned view - grey patch over the ear is a flat blob that covers the ear and reads as a smudge or earmuff; front view shows only two small tufts, so the t",
+     "2,8,10 P13: turned view - stray \"V\" tick marks under the tie knot; tie sits at body centre while head is turned (also P8 on 1).",
+     "4 P4: brief says white suit; ours is a cream blouse with a pink triangle, no suit jacket. Mouth is much bigger and fuller than any reference.",
+     "1 P4: grey side hair appears only on the turned view, not the front view.",
+     "2,8 P11: neck looks long and thin against the head; a full-size head-and-neck crop beside the body would show it.",
+     "1-10 P14: eye shine and pupil edges at phone size; a full-size crop of each turned eye would show whether they stay inside the outline."
+    ],
+    "fixed": "Trott: purple dress, fuller wave, softer age lines; Haigh auburn; Powell warmer skin, bob to the jaw, pick A (C read as a man); Burnham and Badenoch are Sam's finished heads, unchanged; Healey's band ",
+    "left": [
+     "7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.",
+     "6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair."
+    ]
    }
   ],
   "lines": {
@@ -1685,7 +6137,7 @@
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 15,
     "false": 0
    },
    "P3": {
@@ -1709,7 +6161,7 @@
     "false": 1
    },
    "P8": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "O2": {
@@ -1719,6 +6171,18 @@
    "S7": {
     "faults": 2,
     "false": 1
+   },
+   "P15": {
+    "faults": 1,
+    "false": 0
+   },
+   "P13": {
+    "faults": 2,
+    "false": 0
+   },
+   "P7": {
+    "faults": 1,
+    "false": 0
    }
   }
  }

@@ -12,6 +12,8 @@ Chat 3 (18 Dec, session_01U3pKQyDuUWbQk81QLCQEnz): (1) DONE cameras 1 and 9 line
 cameras; the Mace's crown points to the government side). (2) DONE carving and dressing, critique two hunts, fixed;
 sheets sent. (3) DONE practice shot from camera 2, 240 MPs (story/commons-people.txt, source/commons_crowd.py), sent;
 limit: people drawn as seen from level. (4) long hair NOT STARTED. Next: the plan file's "Next chat (build chat 4)".
+Chat 4 (19 Dec, session_01U3pKQyMdZm6z3bikDdKPjw): long hair BUILT (three cuts, critiqued, sent) and the wig-look hairline fix (Sam's Y); waits on Sam's pick. Next: the plan file's "Next chat (build chat 5)".
+Chat 5 (19 Dec, session_01U3pKQzq767NQVJSyRURRgv): faces from photos for all ten BUILT and picked (face tool, people lines, long cuts cm_*); red jacket = Haigh, purple dress = Trott (asked Sam); sheet has 6 faults, not sent. Next: the plan file's "Next chat (build chat 6)".
 
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).

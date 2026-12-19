@@ -30,6 +30,8 @@ back of the head; + is our right when he faces us):
   loose  (n, length, seed)  loose ends: short strands springing out of the top and sides, drawn where they stand
                      off the hair against the background
   smooth n           the outline's smoothing (more: less smoothed; 90 as before)
+  bare   [(deg, v)]  a bald pate (Commons chat 6): no hair above this row, so the hair is a band round the sides and
+                     back from the temples (a row below the edge's: no hair at that angle at all)
 A cut is the person's own: seen mirrored (the film draws a person turned to our left as the right turn flipped),
 draw() mirrors the cut first, so a side parting stays on its own side.
 
@@ -297,7 +299,15 @@ class Solid:
             t = t * (1 + tufts[0] * _lumps(sg * P2, V, tufts[2]) * (0.35 + 0.65 * s) * (1 - (1 - fr) * s))
         t = np.maximum(t, 0.006)
         d = edge[None, :] - V
-        r = np.clip(d / cut['ramp'], 0, 1)
+        if 'bare' in cut:                                   # (Commons chat 6, Healey) a bald pate: no hair above this
+            d = np.minimum(d, V - _table(cut['bare'], psi)[None, :])   # row, a band round the sides and back
+        ramp = cut['ramp']
+        g = cut.get('grown')
+        if g and g.get('ramp'):                             # (hairline rollout, 19 Dec) a grown hairline thins over a
+            a0 = g.get('angle', 70)                         # longer ramp at the forehead and temples only (the outside
+            k = np.clip((a0 + 15 - np.abs(psi)) / 15, 0, 1)  # edge and the back keep the cut's own)
+            ramp = cut['ramp'] + (max(g['ramp'], cut['ramp']) - cut['ramp']) * (k * k * (3 - 2 * k))[None, :]
+        r = np.clip(d / ramp, 0, 1)
         t = t * (r * r * (3 - 2 * r))
         self.inside = d >= 0                                  # the skull under hair
         self.skull = skull + n * 0.004
@@ -317,6 +327,8 @@ class Solid:
             _tail(self, cut['tail'], sg)
         if cut.get('bun'):
             _bun(self, cut['bun'], sg)
+        if cut.get('long'):
+            _curtain(self, cut['long'], sg)
 
     def points(self, layers=7):
         """Every point of the solid between the skull and the outer surface: (x, v, z)."""
@@ -471,12 +483,166 @@ def _bun(S, b, sg):
 
 
 # the body that hides a hanging tail (the neck and the upper back, face heights round the head's own frame)
+# Long hair (House of Commons, 19 Dec; Sam's Q3 Y, 18 Dec: "learn long hair first, the solid long cut"). Hair past
+# the shoulders is the shell on the skull PLUS a CURTAIN: each column of hair (an angle round the head, from the
+# face's edge round the back) hangs from the head's widest point straight down by its weight, eases in under the
+# jaw towards the neck a little (drape), and where the shoulders, chest or upper back are in its way it slides over
+# them, in FRONT of the shoulder or BEHIND it (each column's own choice, `front`), never through the body. Its ends
+# are uneven locks and thin out. One solid, so every view is cut from the same shape (rule 97); the neck, shoulders
+# and back hide it where they are nearer (the body occluder, as the ponytail).
+#   long  dict(face, back, side, thick, flare, drape, front, frame, tips)
+#     face   the angle round the head where the hanging hair starts (smaller: more of the face's sides covered)
+#     back, side   the row the hair ends at the back of the head and at the sides (face heights; the shoulders' top
+#            is about 1.35, the shoulder blades 1.9)
+#     thick  how thick the hanging hair is (face heights); flare: how much thicker it gets towards its ends
+#     drape  how far the hair eases in under the jaw towards the neck (face heights, at most)
+#     front  (ours, theirs)... in the person's own sides (left, right): the share of each side's hair that falls IN
+#            FRONT of the shoulder (0: all behind; 0.35: the hair just behind the ear and forward)
+#     frame  the locks by the face cut shorter by this much (a layered, face-framing cut)
+#     tips   (jag, n, seed): the ends cut in n uneven locks, up to jag long
+# The drawn body under long hair, measured 19 Dec off the people kit's own figures (a man with shoulders 150 and a
+# woman with 138, front and side, in the head's frame): the shoulders rise far higher and wider than BODY_* (which
+# was read for a ponytail down the middle of the back, and is kept for it); widths and depths go with the person's
+# shoulders (the woman's were 0.92 of the man's, both ways). `body_k` in the cut: shoulders / 150 (for_person).
+LONG_V = [0.95, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.4]
+LONG_W = [0.17, 0.2, 0.4, 0.8, 0.89, 0.91, 0.915, 0.93, 0.947, 0.96]
+LONG_BACK = [-0.14, -0.15, -0.345, -0.425, -0.448, -0.459, -0.466, -0.468, -0.466, -0.46]
+LONG_FRONT = [0.16, 0.16, 0.27, 0.37, 0.416, 0.452, 0.473, 0.503, 0.51, 0.51]
+
+
+def _body_at(v, k=1.0):
+    """The drawn body's half width, back and front (z) at row v under long hair (neck, shoulders, chest, back)."""
+    return (k * np.interp(v, LONG_V, LONG_W), k * np.interp(v, LONG_V, LONG_BACK),
+            k * np.interp(v, LONG_V, LONG_FRONT))
+
+
+# The grown hairline for every new film's solid hair (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too
+# (in that order)"; House of Commons note 1). A person carrying the new-film switch `hair_grown` (people.NEW_FILM_KEYS;
+# films cast before are named in people.BEFORE_GROWN_HAIR and keep their hair as passed) has GROWN laid on their cut,
+# with the cut's own tuning from GROWN_CUT (a fringe's cut ends over the forehead stay inked: `skip`, degrees each side
+# of the middle; `angle` where the forehead-and-temples hairline ends). A cut that already sets `grown` keeps its own.
+GROWN = dict(angle=100, ramp=0.06)
+GROWN_CUT = {}                                          # filled below the cuts, by name
+
+
+def for_person(cut, sp):
+    """The person's cut as drawn on them: a long cut learns their shoulders (the body it falls over); a new film's
+    person (`hair_grown`) has the grown hairline."""
+    c = CUTS[cut] if isinstance(cut, str) else cut
+    if sp.get('hair_grown') and not c.get('grown'):
+        name = cut if isinstance(cut, str) else c.get('name')
+        c = dict(c, grown=dict(GROWN, **GROWN_CUT.get(name, {})))
+        cut = c
+    if not c.get('long') or c.get('body_k'):
+        return cut
+    return dict(c, body_k=float(sp.get('shoulders', 150)) / 150.0)
+
+
+def _curtain(S, c, sg):
+    f = S.f
+    dv = 0.006
+    psi0 = float(c.get('face', 60.0))
+    cols = np.concatenate([np.arange(psi0, 180.0, STEP_PSI), np.arange(-180.0, -psi0 + 1e-9, STEP_PSI)])
+    ap = np.abs(cols)
+    end = np.interp(ap, [psi0, 100.0, 180.0], [c['side'], c['side'] + 0.6 * (c['back'] - c['side']), c['back']])
+    end = end - c.get('frame', 0.0) * (1 - _smooth01((ap - psi0) / 35.0))
+    tips = c.get('tips')
+    if tips:
+        end = end + tips[0] * (_locks(sg * cols, tips[2], tips[1]) - 0.35)
+    fl, fr = c.get('front', (0.0, 0.0))
+    own = sg * cols                                       # the person's own side: + their left as they face us
+    share = np.where(own >= 0, fl, fr)
+    in_front = ap < psi0 + share * (180.0 - psi0)
+    split = psi0 + share * (180.0 - psi0)                 # (critique r0: hair on the chest ended in a square block)
+    mid, half = (psi0 + split) / 2, np.maximum((split - psi0) / 2, 1e-6)   # the hair in front ends in a rounded
+    end = end - np.where(in_front, 0.3 * ((ap - mid) / half) ** 2, 0.0)   # point: its outer locks shorter
+    _, zf0 = f.ring(0.0, 0.3)
+    _, zb0 = f.ring(180.0, 0.3)
+    z0 = (float(zf0) + float(zb0)) / 2
+    v_lo = f.v0 + 0.05
+    vmax = float(end.max()) + 0.02
+    rows = np.arange(v_lo, vmax, dv)
+    th0, flare = c.get('thick', 0.05), c.get('flare', 0.03)
+    dr = c.get('drape', (0.08, 0.14))
+    dr = (dr, dr) if np.isscalar(dr) else dr
+    drapes = np.interp(ap, [psi0, 100.0, 180.0], [dr[0], dr[0], dr[1]])
+    HX, HZ = np.zeros((len(rows), len(cols))), np.zeros((len(rows), len(cols)))
+    for i, v in enumerate(rows):                          # the head's rings under every column
+        HX[i], HZ[i] = f.ring(cols, float(min(max(v, f.v0), f.v1)))
+    pts, outs, S.curtain_cols = [], [], []
+    spread = c.get('spread', 3.0)
+    wave = c.get('wave')
+    xf = [float(f.ring(np.array([q]), 0.5)[0][0]) for q in cols[in_front]] if in_front.any() else [0.4]
+    xmid = float(np.mean(np.abs(xf)))
+    for j, (p, e) in enumerate(zip(cols, end)):
+        xs, zs = HX[:, j], HZ[:, j]
+        head_in = rows <= f.v1
+        d = np.array([xs[len(rows) // 3], zs[len(rows) // 3] - z0])
+        d /= max(np.linalg.norm(d), 1e-9)                 # the column's own way out from the head's axis
+        rh = np.where(head_in, xs * d[0] + (zs - z0) * d[1], 0.0)   # the head under it, along that way
+        ji = int(np.argmin(np.abs((S.psi - p + 180) % 360 - 180)))  # the shell's thickness over the head
+        sh = S.outer[:, ji]
+        r_sh = np.interp(rows, S.vs, sh[:, 0] * d[0] + (sh[:, 2] - z0) * d[1], right=0.0)
+        r_sh = np.where(rows <= S.edge[ji], r_sh, 0.0)
+        r_need = np.maximum(rh + 0.006, r_sh - th0)          # (its outside flush with the shell's: no step)
+        w = int(np.argmax(r_need))                        # it hangs from the widest point
+        r = np.maximum.accumulate(r_need)
+        sag = np.clip((rows - rows[w]) * 0.6, 0, drapes[j])   # under it, eased in towards the neck and back
+        r = np.where(np.arange(len(rows)) > w, np.maximum(r - sag, r_need), r)
+        bw, bb, bf = _body_at(rows, S.cut.get('body_k', 1.0))
+        neck = rows < 1.2                                 # the neck (a round column) never inside the hair
+        rn = np.where(neck, np.hypot(bw * d[0], ((bf - bb) / 2) * d[1]) - z0 * d[1] * 0, 0.0)
+        r = np.maximum(r, np.where(neck & ~head_in, rn + 0.01, 0.0))
+        x, z = r * d[0], z0 + r * d[1]
+        zc, bz = (bf + bb) / 2, (bf - bb) / 2             # the shoulders, chest and back: slid over, front or back
+        q = 1 - (x / np.maximum(bw + 0.01, 1e-6)) ** 2
+        surf = np.sqrt(np.clip(q, 0, 1)) * (bz + 0.012)
+        if in_front[j]:
+            need = np.where(q > 0, zc + surf - z, -9.0)
+            dz = np.maximum.accumulate(np.maximum(need, 0.0))
+            z = z + dz                                    # over the shoulder the hair lies flat on the chest and
+            xc = np.sign(x[w]) * xmid                     # spreads out across it (a band, not a ribbon)
+            x = xc + (x - xc) * (1 + spread * _smooth01(dz / 0.3))
+        else:
+            need = np.where(q > 0, z - (zc - surf), -9.0)
+            z = z - np.maximum.accumulate(np.maximum(need, 0.0))
+        keep = (np.arange(len(rows)) >= max(0, w - 6)) & (rows <= e)
+        if keep.sum() < 3:
+            continue
+        x, z, v = x[keep], z[keep], rows[keep]
+        s = (v - v[0]) / max(v[-1] - v[0], 1e-6)
+        if wave:                                          # loose waves, growing towards the ends, the same phase
+            amp, per, seed = wave                         # across neighbouring columns (they move as locks)
+            ph = 2 * np.pi * (_locks(np.array([sg * p]), seed, 12)[0] * 0.5 + sg * p / 90.0)
+            o2 = np.stack([x, z - z0], -1)
+            o2 /= np.maximum(np.linalg.norm(o2, axis=-1, keepdims=True), 1e-9)
+            k = amp * (0.25 + 0.75 * s) * np.sin(2 * np.pi * (v - v[0]) / per + ph) * _smooth01(s / 0.15)
+            x, z = x + o2[:, 0] * k, z + o2[:, 1] * k
+        th = (th0 + flare * s) * (1 - (0.55 if c.get('blunt') else 0.85) * _smooth01((s - 0.75) / 0.25))   # the
+        # ends thin out (a bob's are cut blunt: `blunt`, Commons chat 6, Powell)
+        out = np.stack([x - z0 * 0, z - z0], -1)
+        out /= np.maximum(np.linalg.norm(out, axis=-1, keepdims=True), 1e-9)
+        for k in np.linspace(0.0, 1.0, 5):
+            pts.append(np.stack([x + out[:, 0] * th * k, v, z + out[:, 1] * th * k], -1))
+            outs.append(out)
+        S.curtain_cols.append((p, np.stack([x + out[:, 0] * th, v, z + out[:, 1] * th], -1)))
+    if pts:
+        S.extra = np.concatenate([S.extra] + pts)
+        S.curtain_pts, S.curtain_out = np.concatenate(pts), np.concatenate(outs)
+    for p, P in S.curtain_cols[::5]:                      # strands down the hair, every few columns
+        S.extra_paths.append(P[: max(3, int(len(P) * 0.97))])
+        S.extra_kinds.append('long')
+    S.curtain_low = float(end.max())
+
+
 def _body_points(S):
     out = []
     a = np.radians(np.arange(0, 360, 2.0))
     for v in np.arange(0.55, 2.3, 0.01):
         aw = np.interp(v, BODY_V, BODY_W)
         zb, zf = np.interp(v, BODY_V, BODY_BACK), np.interp(v, BODY_V, BODY_FRONT)
+        if S.cut.get('long'):                              # (long hair) the drawn body, the person's own size
+            aw, zb, zf = _body_at(v, S.cut.get('body_k', 1.0))
         out.append(np.stack([aw * np.sin(a), np.full(len(a), v), (zb + zf) / 2 + (zf - zb) / 2 * np.cos(a)], -1))
     return np.concatenate(out)
 
@@ -591,8 +757,9 @@ def seen_mask(img_size, cam, f, cut, head_poly):
         cut = mirror_cut(cut)                             # so the flip puts its parting back on its own side
     S = Solid(f, cut)
     tail = getattr(S, 'tail_c', None)
-    high = float(S.extra[:, 1].min()) if len(S.extra) else None
-    box, sc = _box(img_size, cam, f, None if tail is None else float(tail[:, 1].max()), high)
+    low = float(tail[:, 1].max()) if tail is not None else getattr(S, 'curtain_low', None)
+    high = float(S.extra[:, 1].min()) if len(S.extra) and not cut.get('long') else None
+    box, sc = _box(img_size, cam, f, low, high)
     if box is None:
         return None
     x0, y0 = box[:2]
@@ -616,7 +783,7 @@ def seen_mask(img_size, cam, f, cut, head_poly):
     q = np.array([cam.P(*pt) for pt in head_poly], float) - (x0, y0)
     cv2.fillPoly(hm, [np.round(q).astype(np.int32)], 255)
     behind = (hm > 0) & ~(hz > headz)
-    if tail is not None:                                  # (Coplifting) the neck and back hide a hanging tail
+    if tail is not None or low is not None:               # (Coplifting) the neck and back hide a hanging tail
         bp = _body_points(S)
         bz, _ = _splat(cam, f, bp[:, 0], bp[:, 2], bp[:, 1], box)
         bz = _grow(bz, r + 1)
@@ -636,11 +803,75 @@ def seen_mask(img_size, cam, f, cut, head_poly):
 
 
 # ---------------------------------------------------------------------------------------------- strands
+def _down_paths(S):
+    """(Long hair, flow 'down') strands falling from the parting down the sides: each in an upright plane across the
+    head (front to back position held), from the parting out over the side and down; at the back of the head, from
+    the crown straight down (upright planes along the head). The hanging hair's own strands continue them."""
+    O, ins, psi = S.even, S.inside, S.psi
+    part = S.cut.get('part')
+    xp = part[0] if part else 0.0
+    paths, kinds = [], []
+    Zf = float(np.max(O[..., 2][ins]))
+    fringe = float(_table(S.cut['edge'], np.array([0.0]))[0]) > 0.05   # a fringe over the forehead
+    for zs in np.linspace(S.z0 - 0.05, Zf - (0.3 if fringe else 0.06), 9):   # the sides: planes front to back
+        for side in (1.0, -1.0):
+            pts = []
+            for i in range(len(S.vs)):
+                j = np.nonzero(ins[i] & (side * psi > 0) & (np.abs(psi) < 175))[0]
+                if len(j) < 2:
+                    continue
+                z = O[i, j, 2]
+                o = np.argsort(-z)                         # front to back along the row
+                z, jj = z[o], j[o]
+                if not (z[-1] <= zs <= z[0]):
+                    continue
+                k = int(np.searchsorted(-z, -zs))
+                k = min(max(k, 1), len(z) - 1)
+                a, b = jj[k - 1], jj[k]
+                t = (z[k - 1] - zs) / max(z[k - 1] - z[k], 1e-9)
+                P = O[i, a] + (O[i, b] - O[i, a]) * t
+                if side * (P[0] - xp) < 0.005:               # starts at the parting, on its own side
+                    continue
+                pts.append(P)
+            if len(pts) > 10:
+                paths.append(np.array(pts))
+                kinds.append('strand')
+    for xs, half in [(x, 'back') for x in np.linspace(-0.3, 0.3, 9)] + \
+            ([(x, 'front') for x in np.linspace(-0.28, 0.28, 10)] if fringe else []):
+        pts = []                                             # the back: from the crown straight down; a fringe:
+        for i in range(len(S.vs)):                           # from the crown forward and down over the forehead
+            j = np.nonzero(ins[i] & ((np.abs(psi) > 100) if half == 'back' else (np.abs(psi) < 50)))[0]
+            if len(j) < 2:
+                continue
+            x = O[i, j, 0]
+            o = np.argsort(x)
+            x, jj = x[o], j[o]
+            if not (x[0] <= xs <= x[-1]):
+                continue
+            k = min(max(int(np.searchsorted(x, xs)), 1), len(x) - 1)
+            a, b = jj[k - 1], jj[k]
+            t = (xs - x[k - 1]) / max(x[k] - x[k - 1], 1e-9)
+            pts.append(O[i, a] + (O[i, b] - O[i, a]) * t)
+        if len(pts) > 10:
+            paths.append(np.array(pts))
+            kinds.append('strand')
+    if part:
+        top = [O[i, int(np.argmin(np.abs(O[i, :, 0] - xp) + 9 * ~ins[i] + 9 * (O[i, :, 2] < S.z0)))]
+               for i in range(len(S.vs)) if ins[i].any()]
+        top = [q for q in top if abs(q[0] - xp) < 0.02]
+        if len(top) > 5:
+            paths.append(np.array(top))
+            kinds.append('part')
+    return paths, kinds
+
+
 def _strand_paths(S):
     """Strands on the outer surface as 3D paths, combed back ('back' flow): over the top, each strand in one upright
     plane across the head (front hairline, up over the crown, down the back); on the sides, rows from the temple's
     edge back round the head to the back. With a sweep (chat 3) the planes lean across the head as they go back,
     away from the parting on both sides, and the parting itself is a path of its own (kind 'part')."""
+    if S.cut.get('flow') == 'down':
+        return _down_paths(S)
     O, ins, psi = S.even, S.inside, S.psi
     cut = S.cut
     k0 = cut.get('sweep', 0.0)
@@ -918,6 +1149,10 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
             if len(run) < 10:
                 continue
             run = run[::3] + run[-1:]
+            if kind == 'part' and S.cut.get('flow') == 'down':   # (long hair, 19 Dec) a parting the hair falls
+                d.line(run, fill=tuple(min(255, int(c + (255 - c) * 0.4)) for c in hc) + (255,),   # away from on both
+                       width=base.w(S.cut.get('part_w', 1.1)))   # sides: a thin light line, the scalp showing
+                continue
             if kind == 'part':                            # (chat 4) the parting reads as a gap: a dark line,
                 wide = S.cut.get('part_w', 1.6)               # wider where it opens at the hairline
                 d.line(run, fill=tuple(int(c * 0.5) for c in hc) + (255,), width=base.w(wide))
@@ -956,14 +1191,120 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
         _tones(img, base, f, S, x0, y0, fill, tuple(hc), cut['tones'])
     if cut.get('roots'):
         _roots(img, base, f, S, fill, tuple(hc), cut['roots'])
+    if getattr(S, 'curtain_pts', None) is not None:
+        _inner_shade(img, base, f, S, hz, x0, y0, fill, tuple(hc))
     if strands:
         _strands(img, base, f, S, hz, fill, x0, y0, tuple(hc))
     if cut.get('curls'):
         _curls(img, base, fill, tuple(hc), cut['curls'])
     dd = ImageDraw.Draw(img)
+    if cut.get('grown'):                                  # (19 Dec, Sam: "looks sort of like they are wearing a wig")
+        _grown_line(img, base, f, S, hz, x0, y0, loops, fill, tuple(hc), head_poly, lw)
+        return np.asarray(fill) > 0
     for q in loops:
         dd.line(q + q[:1], fill=INK, width=base.w(lw), joint='curve')
     return np.asarray(fill) > 0
+
+
+# ---------------------------------------------------------------------------------------------- hair that grows
+# (19 Dec; Sam: "some aspect of it makes the head and hair feel disconnected", like a wig; his Y to fix it in the
+# tool, new films only). Three causes, each fixed here for a cut that sets `grown`:
+#  1 the hairline (where hair grows out of the skin: the forehead and temples) was inked as heavily as the head's
+#    outer edge, which says "one object ends here": now only a thin line in the hair's own dark, the heavy ink kept
+#    for the outside edge and for hair lying in front of the face;
+#  2 the hair stood its full thickness right to its edge (a raised rim): a grown cut thins over a longer ramp;
+#  3 nothing joined them: a soft shadow of the hair falls on the skin just under the hairline.
+#   grown  dict(angle, skip, ramp)  the hairline is the edge for |angle| < angle (degrees round the head), except a
+#          fringe's cut ends over the forehead (|angle| < skip: inked, it ends in the air)
+def _grown_points(S, cam, f, hz, x0, y0):
+    """The hairline on screen: the shell's edge where it meets the skin, only where it is seen."""
+    g = S.cut['grown']
+    ap = np.abs(S.psi)
+    cols = np.nonzero((ap < g.get('angle', 70)) & (ap >= g.get('skip', 0)))[0]
+    P = []
+    for j in cols:
+        i = np.nonzero(S.inside[:, j])[0]
+        if len(i) and S.vs[i[-1]] < g.get('below', 0.32):   # down to the temples; lower, hair lies over the cheek
+            P.append(S.skull[i[-1], j])
+    if not P:
+        return np.zeros((0, 2))
+    P = np.array(P)
+    sx, sy, Z = _screen(cam, f, P)
+    ix, iy = np.round(sx - x0).astype(int), np.round(sy - y0).astype(int)
+    ok = (ix >= 0) & (ix < hz.shape[1]) & (iy >= 0) & (iy < hz.shape[0])
+    ok[ok] = Z[ok] >= hz[iy[ok], ix[ok]] - 0.06
+    return np.c_[sx[ok], sy[ok]]
+
+
+def _grown_line(img, base, f, S, hz, x0, y0, loops, fill, hc, head_poly, lw):
+    from PIL import Image, ImageDraw, ImageFilter
+    cam = base.cam
+    G = _grown_points(S, cam, f, hz, x0, y0)
+    a_, b_ = _screen(cam, f, np.array([[0.0, 0.0, 0.0], [0.0, 1.0, 0.0]]))[:2]
+    sc = float(np.hypot(a_[1] - a_[0], b_[1] - b_[0]))   # pixels a face height (down the head: any turn)
+    near = max(3.0, sc * 0.03)
+    W, Hh = img.size
+    gm = np.zeros((Hh, W), np.uint8)
+    for x, y in G:
+        cv2.circle(gm, (int(round(x)), int(round(y))), int(near), 255, -1)
+    runs = []                                             # each loop split into runs: hairline or edge
+    for q in loops:
+        a = np.array(q + q[:1])
+        xi, yi = np.clip(np.round(a[:, 0]).astype(int), 0, W - 1), np.clip(np.round(a[:, 1]).astype(int), 0, Hh - 1)
+        k = gm[yi, xi] > 0
+        k = cv2.morphologyEx(k.astype(np.uint8)[:, None], cv2.MORPH_OPEN, np.ones((9, 1), np.uint8))[:, 0] > 0
+        s0 = 0
+        for i in range(1, len(a) + 1):
+            if i == len(a) or k[i] != k[s0]:
+                runs.append((bool(k[s0]), [tuple(t) for t in a[max(0, s0 - 1):i]]))
+                s0 = i
+    hm = Image.new('L', img.size, 0)                      # the head, for the shadow on the skin
+    ImageDraw.Draw(hm).polygon([cam.P(*pt) for pt in head_poly], fill=255)
+    sh = Image.new('L', img.size, 0)                      # 3 the shadow: the hairline drawn thick, a little lower
+    ds = ImageDraw.Draw(sh)
+    off = sc * 0.025
+    for grown, r in runs:
+        if grown and len(r) > 1:
+            ds.line([(x, y + off) for x, y in r], fill=255, width=max(2, int(sc * 0.05)), joint='curve')
+    sh = sh.filter(ImageFilter.GaussianBlur(max(1.0, sc * 0.015)))
+    a = (np.asarray(sh).astype(np.float32) / 255 * 0.55 * (np.asarray(hm) > 0) * (np.asarray(fill) == 0))
+    if a.max() > 0:
+        rgb = np.asarray(img).astype(np.float32)
+        k = 1 - 0.16 * a[..., None]
+        rgb[..., :3] *= k
+        img.paste(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)))
+    dd = ImageDraw.Draw(img)
+    thin = tuple(int(c * 0.55) for c in hc)
+    for grown, r in runs:                                 # 1 the hairline thin, in the hair's own dark
+        if grown and len(r) > 1:
+            dd.line(r, fill=thin, width=max(1, base.w(lw * 0.4)), joint='curve')
+    for grown, r in runs:
+        if not grown and len(r) > 1:
+            dd.line(r, fill=INK, width=base.w(lw), joint='curve')
+
+
+def _inner_shade(img, base, f, S, hz, x0, y0, fill, hc):
+    """(Long hair) where we see the INSIDE of the hanging hair (behind the neck from the front, under the far side
+    from three-quarter), a flat darker area: the hair's own shadow, so the neck stands in front of it."""
+    from PIL import Image
+    P, O = S.curtain_pts, S.curtain_out
+    if getattr(f, 'tipped', False):
+        facing = f.dir3(O[:, 0], np.zeros(len(O)), O[:, 1])[2]
+    else:
+        facing = f.view(O[:, 0], O[:, 1])[1]
+    P = P[facing < -0.15]
+    if not len(P):
+        return
+    box = (x0, y0, hz.shape[1], hz.shape[0])
+    iz, sc = _splat(base.cam, f, P[:, 0], P[:, 2], P[:, 1], box)
+    iz = _grow(iz, max(2, int(round(abs(sc) * 0.012))))
+    m = (np.isfinite(iz) & (iz >= hz - 0.02)).astype(np.uint8) * 255
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    m = cv2.GaussianBlur(m, (0, 0), 1.2)
+    full = np.zeros((img.size[1], img.size[0]), np.uint8)
+    full[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] = m
+    full = (full.astype(np.uint16) * (np.asarray(fill) > 0)).astype(np.uint8)
+    img.paste(Image.new("RGBA", img.size, tuple(int(c * 0.74) for c in hc) + (255,)), (0, 0), Image.fromarray(full))
 
 
 def _curls(img, base, fill, hc, curls):
@@ -1124,7 +1465,9 @@ def measure(sp, yaws=CHECK_YAWS):
     """Each view's hair read off the drawn pixels: {yaw: dict(top, low, ink, bits)} in face heights from the hair's
     top: its top over the eyes (the glasses' line), its lowest row, ink inside it, separate pieces of hair."""
     import bob3d
-    hc = np.array(sp['hair_c'])
+    if np.abs(np.array(sp['hair_c']) - np.array(INK)).sum() < 200:   # (Commons chat 6) dark hair's own shading read
+        sp = dict(sp, hair_c=(170, 130, 90))              # as ink (Mahmood: 600,000 px): the shape is what is checked,
+    hc = np.array(sp['hair_c'])                           # so dark hair is drawn here in a light stand-in colour
     out = {}
     bare = {}
     if sp.get('kit_house', {}).get('glasses'):            # the same views drawn without the glasses
@@ -1148,6 +1491,11 @@ def measure(sp, yaws=CHECK_YAWS):
         cv2.drawContours(solid, cs, -1, 255, -1)
         ys, xs = np.nonzero(solid)
         sk = np.abs(a - np.array(sp['skin'])).sum(2) < 24
+        holes = ((solid > 0) & ~(hm > 0)).astype(np.uint8)  # (long hair, 19 Dec) hair all round the face: the face
+        nh, lh, sth, _ = cv2.connectedComponentsWithStats(holes, 8)   # is a hole in it, not hair: its eyes and mouth
+        for q in range(1, nh):                              # were counted as lines inside the hair. A seam (a
+            if sth[q, cv2.CC_STAT_AREA] > 300 or sk[lh == q].mean() > 0.3:   # thin line) is closed over above; a
+                solid[lh == q] = 0                          # wide gap left is not hair (the face, a pocket of skin)
         sy = np.nonzero(sk.any(1))[0]
         unit = (sy.max() - ys.min()) / 1.5                # crown of hair to the chin's bottom ~ 1.5 face heights
         inner = cv2.erode(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
@@ -1175,7 +1523,8 @@ def faults(sp, yaws=CHECK_YAWS):
             continue
         if g['ink'] > 30:
             out.append(f"{yaw} degrees: lines inside the hair ({g['ink']} px of ink): one shape has one outline")
-        if g['bits'] > 1:
+        bald = 'bare' in (_cut_of(sp) or {})              # a bald pate's band: its two sides from the front
+        if g['bits'] > (2 if bald else 1):
             out.append(f"{yaw} degrees: the hair in {g['bits']} pieces")
         if g['width'] > 1.25:
             out.append(f"{yaw} degrees: the hair {g['width']:.2f} face heights wide (a shelf)")
@@ -1188,6 +1537,12 @@ def faults(sp, yaws=CHECK_YAWS):
 # films whose people were drawn before rule 97 (3 Dec): they keep their hair as it was passed
 BEFORE_SOLID_HAIR = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
                      'patriots5', 'protest-tiers')
+
+
+def _cut_of(sp):
+    """The person's solid cut (a dict), or None."""
+    c = (sp.get('kit_house') or {}).get('cut') or sp.get('hair_cut')
+    return CUTS.get(c) if isinstance(c, str) else c
 
 
 def covers_ears(cut, below=0.5):
@@ -1305,6 +1660,13 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
                                 low=[(0, 0.04), (40, 0.02), (70, 0.005), (100, 0.004), (140, 0.006), (180, 0.008)],
                                 edge=_E_FADE, tufts=(0.12, 0.012, 5), smooth=200,
                                 wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
+# Thor 'd' (Sam, 19 Dec, animatic 5: "Thor's hair is too big in comparison to the provided references"; the
+# references/faces/hemsworth photos: the sides clipped to the skull, the top short with only a little lift): half the
+# top's height of 'b' and the sides thinner, so the outline hugs the head above the temples
+CUTS['dd_thor_d'] = _cut('swept_back', lean=0.0, top=_lift(0.012, 0.04),
+                         low=[(0, 0.026), (40, 0.012), (70, 0.003), (100, 0.003), (140, 0.004), (180, 0.006)],
+                         edge=_E_FADE, tufts=(0.1, 0.01, 5), smooth=200,
+                         wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
 # Reed: side part on his right, combed back, a lifted front wave; differs: front height
 # Likeness chat 5 (Sam, 18 Dec: "re-attempt Pedro ... from scratch"; the THIRD note on Reed, rule 30): his cut was
 # the one short cut with no `wedge`, so the top's thickness ran far down the sides (the dark helmet chat 4 learned
@@ -1363,6 +1725,15 @@ for k, (fr, ln, jag) in {'a': (0.25, 0.0, 0.26), 'b': (0.16, 0.0, 0.26), 'c': (0
                                   bumps=[(18, -0.02, 0.3 * fr, 26, 0.09), (-40, 0.0, 0.03, 20, 0.1)],
                                   smooth=420, ramp=0.03, fall=1.2)
 CUTS['dd_yelena_c'].update(tufts=(0.8, 0.1, 9), loose=(40, 0.1, 9))   # C: messier, more loose ends
+# D (Sam, 19 Dec: "not recognisable as Florence Pugh"): pulled back off the face, as in her photos (references/faces/
+# pugh 14, 20) and Black Widow: no fringe, lying close over the crown from a side parting, gathered behind the ears
+# (a low knot at the nape), so her round face and strong brows show
+CUTS['dd_yelena_d'] = _cut('swept_back', lean=-0.04, top=_flat(0.022),
+                           low=[(0, 0.02), (40, 0.025), (70, 0.03), (100, 0.05), (140, 0.07), (180, 0.08)],
+                           edge=[(0, -0.17), (22, -0.15), (38, -0.11), (50, -0.07), (58, -0.03), (66, 0.0), (74, 0.04),
+                                 (88, 0.1), (102, 0.18), (118, 0.3), (145, 0.44), (180, 0.5)],
+                           part=(-0.13, 0.03, 0.02), sweep=0.6, tufts=(0.3, 0.04, 9), loose=(8, 0.06, 9),
+                           roots=((158, 132, 96), 0.06, 0.05), smooth=300, ramp=0.03)
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),
@@ -1380,3 +1751,73 @@ for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
                                  edge=[(0, -0.1), (22, -0.1), (38, -0.1), (50, -0.06), (58, 0.0), (66, 0.06),
                                        (74, 0.12), (88, 0.2), (102, 0.4), (118, 0.6), (145, 0.78), (180, 0.82)],
                                  tufts=(0.3, 0.04, 8), loose=(12, 0.09, 8), smooth=160)
+
+# The grown hairline's tuning per cut (hairline rollout, 19 Dec): where every edge seen is a cut end or hair hanging
+# over the face, it stays inked. Yelena: the fringe across the forehead and the hair over her cheeks (no hairline
+# shows). Gambit: the front hangs over his headband (cut ends), the sides grow.
+for k in 'abc':
+    GROWN_CUT['dd_yelena_' + k] = dict(angle=0, ramp=0)
+    GROWN_CUT['dd_gambit_' + k] = dict(skip=40)
+
+# ---------------------------------------------------------------------------------------------- long hair (House of Commons)
+# (19 Dec; Sam's Q3 Y: the solid long cut, learned before any film uses it). The shell lies close on the top, parted,
+# down over the ears; the curtain (`long`, _curtain) hangs from it past the shoulders. Three versions for Sam:
+#   long_a  straight, just past the shoulders, all of it behind them, parted near the middle (Reeves, Mahmood)
+#   long_b  longer, falling in front of both shoulders, layered round the face, a side parting
+#   long_c  long and wavy with a straight fringe to the brows, one side forward over the shoulder (Rayner)
+_E_HANG = [(0, -0.06), (12, -0.03), (22, 0.01), (32, 0.06), (42, 0.12), (50, 0.22), (58, 0.38), (66, 0.55), (74, 0.65),
+           (88, 0.7), (102, 0.7), (118, 0.7), (145, 0.7), (180, 0.7)]
+CUTS['long_a'] = _cut('swept_back', lean=0.0, top=_flat(0.018), flow='down',
+                      low=[(0, 0.02), (40, 0.03), (70, 0.04), (100, 0.045), (140, 0.04), (180, 0.04)],
+                      edge=_E_HANG, part=(0.04, 0.02, 0.03), sweep=0.0, tufts=(0.06, 0.01, 5), loose=(4, 0.05, 5),
+                      smooth=200, ramp=0.07, fall=1.5, bumps=[], grown=dict(angle=64),
+                      long=dict(face=72, side=1.5, back=1.7, thick=0.045, flare=0.02, drape=(0.03, 0.17), front=(0.0, 0.0),
+                                frame=0.0, tips=(0.05, 40, 5)))
+CUTS['long_b'] = dict(CUTS['long_a'], part=(0.16, 0.03, 0.03), part_w=2.2, lean=0.1, edge_side=[(-60, 0.0), (-30, -0.02), (0, 0.01),
+                                                                       (22, 0.03), (40, 0.0), (180, 0.0)],
+                      long=dict(CUTS['long_a']['long'], side=2.15, back=2.25, thick=0.05, flare=0.04,
+                                front=(0.32, 0.32), frame=0.22, tips=(0.08, 30, 6)))
+CUTS['long_c'] = dict({k: v for k, v in CUTS['long_a'].items() if k != 'part'}, tufts=(0.25, 0.02, 8), loose=(10, 0.06, 8),
+                      grown=dict(angle=64, skip=34),
+                      edge=[(0, 0.1), (14, 0.1), (24, 0.095), (32, 0.09), (40, 0.09), (48, 0.2), (56, 0.36),
+                            (64, 0.53), (74, 0.65), (88, 0.7), (180, 0.7)],
+                      bumps=[(0, 0.08, 0.025, 30, 0.08)],
+                      long=dict(CUTS['long_a']['long'], side=1.8, back=1.95, thick=0.06, flare=0.06,
+                                front=(0.4, 0.0), frame=0.1, tips=(0.12, 22, 8), wave=(0.075, 0.42, 8)))
+
+# ---------------------------------------------------------------------------------------------- the Commons front bench
+# (build chat 5, 19 Dec; Sam's pick 1 "2": the front-bench women with long hair get long_b, longer and in front of
+# the shoulders, "coloured and parted as each one's photos show": references/faces/NAME, the 17 Dec stills first).
+# Each is long_b with only the parting, the length and the wave changed to her photos; colour comes from her lines.
+#   cm_haigh    Louise Haigh: auburn, to the collarbone, a soft wave, parted to her right (our left as she faces us)
+#   cm_rayner   Angela Rayner: long, red, a straight fringe to the glasses' top (long_c's fringe), no parting
+#   cm_mahmood  Shabana Mahmood: long, black, straight, parted near the middle
+#   cm_trott    Laura Trott: long, light brown, loose waves at the ends, a centre parting
+CUTS['cm_haigh'] = dict(CUTS['long_b'], part=(-0.12, 0.03, 0.03), lean=-0.08,
+                        long=dict(CUTS['long_b']['long'], side=1.4, back=1.5, front=(0.3, 0.3), frame=0.18, wave=(0.04, 0.6, 5)))
+CUTS['cm_rayner'] = dict({k: v for k, v in CUTS['long_b'].items() if k not in ('part', 'part_w', 'edge_side')},
+                         lean=0.0, edge=CUTS['long_c']['edge'], bumps=CUTS['long_c']['bumps'],
+                         grown=CUTS['long_c']['grown'], tufts=(0.1, 0.012, 6),
+                         long=dict(CUTS['long_b']['long'], side=2.2, back=2.3, front=(0.34, 0.34), frame=0.16))
+CUTS['cm_mahmood'] = dict(CUTS['long_b'], part=(0.03, 0.03, 0.03), lean=0.0, edge_side=[(0, 0.0), (180, 0.0)],
+                          long=dict(CUTS['long_b']['long'], side=2.2, back=2.3, front=(0.3, 0.3), frame=0.12))
+CUTS['cm_trott'] = dict(CUTS['long_b'], part=(0.0, 0.03, 0.03), lean=0.0, edge_side=[(0, 0.0), (180, 0.0)],
+                        long=dict(CUTS['long_b']['long'], side=2.35, back=2.4, front=(0.34, 0.34), frame=0.2,
+                                  wave=(0.1, 0.42, 8), tips=(0.1, 26, 7)))   # (chat 6: the wave fuller, read as straight)
+#   cm_powell   Lucy Powell (build chat 6): dark brown, a full bob to the jaw, parted to her right with a fringe swept
+#               across to her left; full at the crown and sides, the ends blunt (a cut line, not thinned tips), all of
+#               it behind the shoulders (a bob, not long hair: the flat `bob` piece broke when turned, chat 5 fault 2)
+CUTS['cm_powell'] = dict(CUTS['long_b'], part=(-0.13, 0.03, 0.03), lean=0.12, sweep=0.6,
+                         edge_side=[(-60, 0.0), (-30, 0.02), (-14, 0.07), (0, 0.13), (14, 0.17), (28, 0.15), (42, 0.08),
+                                    (56, 0.02), (70, 0.0), (180, 0.0)],
+                         bumps=[(20, 0.05, 0.02, 30, 0.08), (65, 0.3, 0.02, 30, 0.25), (-65, 0.3, 0.02, 30, 0.25)],
+                         tufts=(0.12, 0.012, 4), loose=(4, 0.04, 4),
+                         long=dict(CUTS['long_b']['long'], side=0.97, back=1.0, thick=0.065, flare=0.0, drape=(0.05, 0.08),
+                                   front=(0.0, 0.0), frame=0.12, tips=(0.03, 30, 4), blunt=True))
+#   cm_healey   John Healey (build chat 6): bald on top, short grey hair cut close in a band from the temples round
+#               over the ears to the back of the head (the flat bald piece's side patch broke when turned, fault 5)
+CUTS['cm_healey'] = _cut('crop', 0.35, 0.45, bare=[(0, 9.0), (52, 9.0), (60, 0.1), (72, 0.04), (90, 0.03), (120, 0.04),
+                                                   (150, 0.02), (180, 0.0)],
+                         edge=[(0, 0.5), (52, 0.5), (60, 0.2), (72, 0.26), (88, 0.27), (102, 0.29), (118, 0.4),
+                               (145, 0.55), (180, 0.6)], ramp=0.05, tufts=(0.1, 0.01, 3), loose=(0, 0.0, 3),
+                         grown=dict(angle=64))

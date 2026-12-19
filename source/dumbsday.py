@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dumbsday (notes/dumbsday.md; beats notes/dumbsday-beats.md, agreed by Sam 18 Dec: the shots are LOCKED). The Avengers
 blame Doctor Doom for making everything look like shit; Doom insists that's not his plan. Built from the satire
-template: STORY below (11 shots, lines by number, HAS). The world in metres: source/dumbsday_plan.py; the battlefield:
+template: STORY below (12 shots, lines by number, HAS). The world in metres: source/dumbsday_plan.py; the battlefield:
 dumbsday_set.py; the Sentinels: dumbsday_sentinel.py; Doom: dumbsday_doom.py; Mjolnir and the shield: dumbsday_props.py.
 The heroes' heads come from the likeness chat; the cloak's swing and the coaster from the practice chat.
 STAGE: build chat 1 (18 Dec): the set, cameras, Doom, Sentinels, props. Below STORY the template is untouched: the
@@ -75,7 +75,7 @@ FPS, SR = 12, MA.SR
 #   shots and lines: STORY below; smoke: line N; paths: file/line. Write it as the film grows.
 NAME = 'dumbsday'
 HAS = {'people', 'voices', 'effects', 'props'}      # outdoors: no rooms
-TITLE = ('DUMBSDAY',)                              # Cranberry Title style, on for 2 s
+TITLE = ()                                        # no title card (Sam, 19 Dec: none for twenty films; his brief's "Title: Dumbsday" is the film's name)
 TITLE_AT = dict(cap=116, top=310)
 import people                    # noqa: E402  the heroes (story/dumbsday-people.txt: heads, costume colours)
 CAST = {('samw' if k == 'samwilson' else k): v for k, v in people.install(people.load(NAME)).items()}
@@ -83,32 +83,68 @@ HEROES_ALL = list(CAST)          # Doom: dumbsday_doom.DOOM (his own drawing)
 LOOKS_AT = {'steve': 'doom', 'thor': 'doom', 'cyclops': 'doom', 'reed': 'doom', 'samw': 'doom', 'doom': 'steve'}
 FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gambit', 'Nightcrawler', 'Mystique',
           'Beast', 'Shang-Chi']
-CUT_RESTS_OK = []
+CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
-# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (lines 1, 3 'turd'), wank (6), fuck (11).
+# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
 LINES = [
-    dict(n=1, who='steve', shot=1, text="Hey, Doomsday. We're here to stop you from making everything look like shit "
-                                        "for some reason.", start=0.4, end=5.6),
-    dict(n=2, who='doom', shot=2, text="Um. That wasn't me. I didn't do that.", start=6.3, end=9.3),
-    dict(n=3, who='thor', shot=3, text="Don't lie to us. We know that you are somehow responsible for our huge "
-                                       "expensive movie looking like warmed-up turd.", start=10.1, end=17.1),
-    dict(n=4, who='cyclops', shot=4, text="Everything looks flat and cheap and muddy.", start=17.8, end=20.0),
-    dict(n=5, who='reed', shot=5, text="Only a villain would turn millions and millions of dollars into a "
-                                       "PlayStation One cutscene.", start=20.7, end=25.0),
-    dict(n=6, who='doom', shot=6, text="I literally don't know what to tell you. Disney makes all of their films look "
-                                       "like total wank now, I had nothing to do with it.", start=25.7, end=33.0),
-    dict(n=7, who='samw', shot=7, text="Then... then why are you here? Why are we here?", start=33.7, end=37.0),
-    dict(n=8, who='doom', shot=8, text="The script is terrible! I honestly couldn't tell you!", start=37.7, end=40.3),
-    dict(n=9, who='thor', shot=9, text="The script is really bad, guys.", start=41.0, end=42.8),
-    dict(n=10, who='reed', shot=9, text="Literally so bad.", start=43.1, end=44.1),
-    dict(n=11, who='doom', shot=10, text="Fuck this. Let's go on a rollercoaster.", start=44.9, end=47.2),
-    dict(n=12, who='all', shot=11, text="(screams of joy)", start=47.9, end=52.3),
+    dict(n=1, who='steve', shot=1, audio='dumbsday-1',
+         text="Hey, Doom, we're here to stop you from making everything look like shit for some reason."),
+    dict(n=2, who='doom', shot=2, audio='dumbsday-2', text="Um, that wasn't me. I didn't do that."),
+    dict(n=3, who='thor', shot=3, audio='dumbsday-3',
+         text="Don't lie to us. We know you are responsible for our expensive movie looking like microwave turd."),
+    dict(n=4, who='cyclops', shot=4, audio='dumbsday-4', text="Everything looks flat and cheap and muddy."),
+    dict(n=5, who='reed', shot=5, audio='dumbsday-5',
+         text="Only a villain would turn millions and millions of dollars into a PlayStation 2 cutscene."),
+    dict(n=6, who='doom', shot=6, audio='dumbsday-6',
+         text="I don't know what to tell you. Disney makes all of their movies look like wank now. I mean, did you see "
+              "the trailer for Moana? It looked like they had ironed vomit into a brown carpet."),
+    dict(n=7, who='steve', shot=7, audio='dumbsday-7',
+         text="That Mandalorian movie looked like it had been rendered through a warthog corpse."),
+    dict(n=8, who='samw', shot=8, audio='dumbsday-8', text="Then... then why are you here? Why are any of us here?"),
+    dict(n=9, who='doom', shot=9, audio='dumbsday-9', text="I could not tell you. The script is fucking terrible."),
+    dict(n=10, who='thor', shot=10, audio='dumbsday-10', text="The script is really terrible, you guys."),
+    dict(n=11, who='reed', shot=10, audio='dumbsday-11', text="Literally so bad."),
+    dict(n=12, who='doom', shot=11, audio='dumbsday-12', text="Fuck this. Let's go on a rollercoaster."),
+    dict(n=13, who='all', shot=12, audio='dumbsday-13', text="(screams of joy)"),
 ]
-# The 11 locked shots (notes/dumbsday.md shot list): (camera, start, end); camera names are dumbsday_plan.CAMS
-# ('coaster' is the practice chat's place).
-SHOTS = [('L', 0.0, 6.0), ('D1', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
-         ('Dmid', 25.4, 33.4), ('samw', 33.4, 37.4), ('D', 37.4, 40.7), ('L', 40.7, 44.6), ('Dclose', 44.6, 47.6),
-         ('coaster', 47.6, 52.6)]
+# Sam's recordings (19 Dec; the takes as sent: source/audio/dumbsday-takes; each trimmed to its speech, Doom's line 6
+# joined from his two takes, the three coaster screams mixed into line 13): the text is what each take SAYS (Sam's own
+# words over the written script). The shots are laid out from the takes' lengths (shot_layout): a lead-in before the
+# first line of a shot, a gap between two lines in one shot, a tail after the last; the coaster's 5 s ride is fixed.
+# Shot order and cameras are Sam's, locked; their lengths now follow his voices.
+SHOT_CAMS = ['L', 'D1', 'thor', 'cyclops', 'reed', 'Dmid', 'L', 'samw', 'D', 'L', 'Dclose', 'coaster']
+LEAD, GAP, TAIL, RIDE = 0.35, 0.35, 0.55, 5.0
+
+
+def _take_len(ln):
+    path = os.path.join(HERE, 'audio', ln['audio'] + '.m4a') if ln.get('audio') else None
+    if path and os.path.exists(path):
+        v = MA.line(ln['audio'])
+        ln['_voice'], ln['_stretches'] = v, MA.pauses(v, 0.12)
+        return len(v) / SR
+    ln['_voice'] = None
+    n = len(ln['text'].split()) / 3.3                 # stand-in: Sam's 3.3 words a second
+    ln['_stretches'] = [(0.0, n)]
+    return n
+
+
+def shot_layout():
+    """Each line's start and end and each shot's span, from the takes' lengths (frame-rounded cuts)."""
+    q = lambda x: round(x * 12) / 12.0                # noqa: E731  cuts on a drawing
+    t, shots = 0.0, []
+    for k, cam in enumerate(SHOT_CAMS, 1):
+        a = t
+        t += LEAD
+        for ln in [ln for ln in LINES if ln['shot'] == k]:
+            ln['start'] = round(t, 3)
+            ln['end'] = round(t + _take_len(ln), 3)
+            t = ln['end'] + GAP
+        t = q(a + RIDE) if cam == 'coaster' else q(t - GAP + TAIL)
+        shots.append((cam, q(a), t))
+    return shots
+
+
+SHOTS = shot_layout()
 # Rule 1: the world in metres (source/dumbsday_plan.py: the heroes, Doom 14 m away floating 1 m up, the fountain,
 # the Sentinels, and every camera). `python3 source/plan.py dumbsday sketch OUT.jpg` draws it.
 from dumbsday_plan import PLAN                     # noqa: E402
@@ -128,10 +164,11 @@ BENCHMARK = [dict(place='battlefield', at=1.0, refs=['references/dumbsday/01-sam
                          ('bare dead trees and dark scrub at the edges', 'dumbsday_set.trees, scrub'),
                          ('dead grass in tufts', 'dumbsday_set.tufts')])]
 SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena',
-                 'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'], 7: ['samw'],
-             8: ['doom'], 9: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler', 'mystique',
-                              'yelena', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
-DUR = 52.6
+                 'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'],
+             7: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena', 'shangchi'],
+             8: ['samw'], 9: ['doom'], 10: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler',
+                                         'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
+DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
 SUBS_IN_PICTURE = True
@@ -142,6 +179,9 @@ OUTFIT = {}
 HEIGHTS = {'doom': 1.85}
 ALLOWED, CONTACTS, MOMENTUM, PUSHES = [], [], [], []
 ALLOWED_CONTACTS = []
+# the hand check's false flag, named (19 Dec): on the coaster Mystique rides with her hands in her lap, 0.9 m in front of
+# Shang-Chi in the seat behind her; from the ride's camera her hands lie over his body by depth, never touching him
+HANDS_OK = [('mystique', '*', 'over shangchi', SHOTS[-1][1], SHOTS[-1][2], 'her hands in her lap, in front of Shang-Chi seated behind her')]
 ALLOWED_POPS = []
 SET_EXCLUDE = []
 TOUCHES = []
@@ -166,15 +206,34 @@ NECK_Y = FY - F.SOLE_Y * S
 PX_M = 1.41 / (F.SOLE_Y * S)                       # metres per pixel (neck to soles: 1.41 m)
 XS = {w: 540 + p['at'][0] / PX_M for w, p in PLAN['PEOPLE'].items()}   # where each stands, from the plan
 BLACK_AT = DUR
-for ln in LINES:                                  # time each line to its recording when there is one
-    ln['_voice'], ln['_stretches'] = None, [(0.0, ln['end'] - ln['start'])]
-    if ln.get('audio') and os.path.exists(os.path.join(HERE, 'audio', ln['audio'] + '.m4a')):
-        v = MA.line(ln['audio'])
-        ln['_voice'], ln['end'] = v, ln['start'] + len(v) / SR
-        ln['_stretches'] = MA.pauses(v, 0.12)
+for ln in LINES:
     ln['_dur'] = ln['end'] - ln['start']           # (subtitles.py times each piece from this and the recording)
-TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(ln['text'], ln['_stretches'])] for w in HEROES_ALL + ['doom']}
+import words as _WD                                # noqa: E402  word times heard in Sam's takes (saved .words.json)
+
+
+def heard(ln):
+    """The words of line ln as heard in its take, [(start, end, word)] in film seconds, or None (no take)."""
+    if ln.get('_voice') is None:
+        return None
+    if '_heard' not in ln:
+        w = _WD.times(os.path.join(HERE, 'audio', ln['audio'] + '.m4a'))
+        ln['_heard'] = [(a + ln['start'], b + ln['start'], SPOKEN(x)) for a, b, x in w]
+    return ln['_heard']
+
+
+def SPOKEN(text):
+    """The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure)."""
+    return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
+
+
+def _lips(ln):
+    h = heard(ln) if ln['who'] != 'all' else None
+    if h:
+        return _WD.track(h)
+    return [(a + ln['start'], b + ln['start'], sh) for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])]
+
+
+TRACK = {w: sorted(x for ln in LINES if ln['who'] == w for x in _lips(ln)) for w in HEROES_ALL + ['doom']}
 BLINKS = {w: F.blinks(7 + i, 0.5, DUR, talking=True) for i, w in enumerate(HEROES_ALL)}
 
 
@@ -190,7 +249,33 @@ def cam_for(t):
     if s == 'coaster':
         import dumbsday_coaster as DC
         return DC.camera(t - SHOTS[-1][1])
+    if s == 'L':
+        return sweep_cam(t if t < SHOTS[0][2] else SHOTS[0][1])   # the later line-ups at the sweep's first framing
+    #   (Sam, 19 Dec, on shot 1: "too distant ... they look small on a phone"; the same camera, so the line-ups that
+    #   cut back to it start where shot 1 starts: Steve's new line and Thor and Reed's lines read at phone size)
     return dumbsday_set.cam(s)
+
+
+SWEEP = (0.8, 1.7, 0.35)       # shot 1 sweeps in (Sam, 19 Dec: "still a bit too distant ... small on a phone. Let's sweep
+#                                in a little closer"): metres along the lens at the start and the end, and how far (m)
+#                                the aim drifts east towards Steve, the speaker (the later line-ups keep plan cam L)
+
+
+def sweep_cam(t):
+    """Shot 1's camera: plan cam L moved in along its own line of sight, eased over the shot (a slow push, never a
+    jump), its aim drifting towards Steve."""
+    import dumbsday_set as DS
+    import dumbsday_plan as P
+    c = P.CAMS['L']
+    a, b = SHOTS[0][1], SHOTS[0][2]
+    u = min(1.0, max(0.0, (t - a) / (b - a)))
+    u = u * u * (3 - 2 * u)
+    pos, look = np.array(c['pos'], float), np.array(c['look'], float)
+    d = (look - pos) / np.linalg.norm(look - pos)
+    m = SWEEP[0] + (SWEEP[1] - SWEEP[0]) * u
+    shift = np.array([SWEEP[2] * u, 0.0, 0.0])
+    return DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
+                    focal=float(c.get('focal', 1150.0)))
 
 
 # ================================================================================================ the acting
@@ -213,6 +298,12 @@ def word_at(n, words, k=1):
     letters, as mouths.track spreads the lips); Sam's takes replace this."""
     import re
     ln = LINES[n - 1]
+    h = heard(ln)
+    if h:                                         # Sam's take: the moment the word is really said
+        try:
+            return _WD.at_word(h, words, k)
+        except KeyError:
+            pass                                  # (a word the speech-to-text misheard: the spread below)
     raw = ln['text'].replace('\u2026', ' ').split()
     ws = [re.sub(r"[^a-z']", '', w.lower()) for w in raw]
     lens = [len(w) + 1 for w in raw]
@@ -307,62 +398,110 @@ def _at(who):
     return PLAN['PEOPLE'][who]['at']
 
 
-# The line-up's action stance (Sam, 18 Dec: "in 'action pose' like they are in the trailer"): knees bent, feet wide and
-# one forward, leaning in, the body turned a little off Doom with the head still on him; arms up as guarded fists
-# unless the hero holds Mjolnir or the shield (those arms stay as drawn). (yaw turn in degrees, crouch units, lean).
-ACTION = {'gambit': (-35, 90, 6), 'steve': (25, 40, 4), 'samw': (-30, 30, 4), 'nightcrawler': (35, 120, 10),
-          'thor': (-20, 0, 0), 'reed': (-30, 25, 3), 'mystique': (30, 40, 4), 'cyclops': (35, 55, 4),
-          'shangchi': (-35, 80, 4), 'yelena': (30, 70, 6)}
-# Each hero's own guard (Sam, 19 Dec, from the trailer still): (left elbow, left wrist, right elbow, right wrist) as
-# offsets from that shoulder (x out, y down, z forward), and the hands' shapes. Steve, Sam Wilson and Thor keep theirs.
+# The line-up's action stance (Sam, 18-19 Dec: "in 'action pose' like they are in the trailer"; each hero individual and
+# confident, as in references/dumbsday/01-sam-heroes-together.jpg): (body turn off Doom in degrees, crouch units,
+# lean, stride: how far the front foot goes ahead and the back foot behind). The HEAD is not turned with the body: it
+# looks at the lens (Doom stands behind the camera in the line-up), carried round by HEADK of the body's turn.
+ACTION = {'gambit': (-6, 200, 16, (120, -110)),         # down low, knees wide, the glowing staff across in both hands
+          'nightcrawler': (25, 300, 34, (90, -70)),      # crouched right down, knees wide, one hand low to the ground
+          'steve': (12, 55, 6, (110, -70)),              # striding in, hammer low at his side, grinning
+          'thor': (-28, 0, 0, (40, -30)),                # tall and still, turned a little off, the crackle in his hand
+          'shangchi': (-14, 120, 6, (110, -90)),         # martial guard, low and wide (body front on: turned to three-quarter, his near
+          #                                                arm drew a line over the shoulder top: the kit's cap fault)
+          'samw': (-26, 80, 6, (100, -70)),              # shield up across his chest
+          'reed': (-24, 40, 4, (80, -50)),               # one arm stretched out at Doom
+          'cyclops': (26, 70, 5, (90, -60)),             # two fingers at the visor, ready to fire
+          'yelena': (10, 110, 8, (100, -70)),            # low and ready, fists up (front on, as Shang-Chi)
+          'mystique': (20, 25, 0, (50, -30))}            # weight on one hip, arms loose and out: unbothered
+KNEEL = ()                         # (a back knee on the ground, as the kit's kneel: under Gambit's long coat it read as standing)
+NO_AIM = ('gambit',)
+WIDE_OF = {'gambit': 1.35}          # his knees kept off Steve beside him (the solid room's LAYER: his thigh over Steve's arm)               # his hands stay square on the staff across his body
+WIDE = 1.9                         # a crouch's feet this much wider than standing, the knees opening out over them:
+#                                    seen nearly front on, knees bent straight at the lens only shorten the legs (the
+#                                    animatic 4 crouches read as standing); opened out, the bend shows
+
+# Each hero's own arms (from the still): (left elbow, left wrist, right elbow, right wrist) as offsets from that
+# shoulder in the BODY's frame (x out, y down, z forward), and the hands' shapes. Bones are kept at the rig's lengths.
+# Forward hands are turned round with the head (_aim), so a hand held out is held out where the face looks (the
+# solid room's LOOK check). Elbows stay below the shoulder (a raised elbow in the three-quarter view drew a line over
+# the shoulder top: the hand check's cap fault).
 GUARD = {
-    'gambit': ((40, 170, 60), (20, 330, 150), (60, 120, 90), (30, 40, 240), 'fist', 'fist'),             # staff low, one hand ahead
-    'nightcrawler': ((60, 190, 40), (90, 380, 90), (-10, 100, 120), (-20, 20, 260), 'open', 'fist'),      # one hand down to the ground
-    'shangchi': ((50, 130, 90), (20, 50, 230), (80, 170, -30), (110, 280, 20), 'fist', 'fist'),           # martial guard: lead fist up, rear back
-    'reed': ((70, 120, 40), (70, 150, 190), (60, 30, 150), (70, 20, 360), 'fist', 'open'),                # one arm stretched out at Doom
-    'cyclops': ((50, 150, 60), (40, 60, 200), (30, 90, 120), (10, -40, 190), 'fist', 'point'),            # a hand up at the visor
-    'yelena': ((60, 160, 70), (30, 280, 200), (50, 150, 70), (20, 270, 190), 'fist', 'fist'),             # low and ready, fists down
-    'mystique': ((90, 140, 60), (150, 120, 220), (90, 140, 60), (150, 120, 220), 'open', 'open'),         # arms wide, palms out
+    'gambit': ((40, 200, 50), (-10, 330, 150), (40, 200, 50), (-10, 330, 150), 'fist', 'fist'),       # both fists on the staff across, waist high
+    'nightcrawler': ((120, 170, 60), (270, 200, 110), (110, 150, -20), (220, 250, 60), 'open', 'open'),  # left hand low, both on top of and outside his knees (lower, his legs hid them)
+    'shangchi': ((60, 200, 60), (40, 40, 140), (90, 200, 20), (70, 60, 90), 'fist', 'fist'),          # lead fist up at chin height, rear fist up by his chest (forearms upright: at the lens they hid the hands)
+    'reed': ((50, 190, 20), (50, 360, 40), (100, 70, 160), (125, 80, 320), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
+    'cyclops': ((50, 190, 60), (60, 330, 120), (40, 150, 130), (-40, -10, 200), 'fist', 'point'),     # two fingers up to the visor
+    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 0), (90, 300, 150), 'fist', 'fist'),           # left fist up; the pistol low and ready in her right
+    'mystique': ((80, 180, 20), (170, 330, 60), (80, 190, 20), (90, 350, 50), 'open', 'open'),        # left hand loose out, right easy at her side
+    'samw': ((70, 170, 80), (-30, 70, 170), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
 }
-HEADK = 0.3
-_ARMS_KEPT = ('steve', 'samw', 'thor')
+ON_HEAD = {'cyclops': {'R': ((185.0, -175.0, 70.0), 'down', 'point')}}   # (out past the head's edge: nearer, the head hid the hand)   # two fingers at the visor's side (body frame,
+#                                    neck base origin; the head's centre is 150 up), ready to fire
+HEADK = 0.15                       # the share of the body's turn the head is carried round by (the rest: at the lens)
+_ARMS_KEPT = ('steve', 'thor')     # their arms act in the line-up (the hammer point; the crackle and slump)
 
 
-def action_pose(who, j, hy, acted):
-    """The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept)."""
-    turn, crouch, lean = ACTION[who]
+def _aim(v, rel):
+    """A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks
+    (views.project: a body-frame direction (sin rel, 0, cos rel) is the head's forward)."""
+    a = math.radians(rel)
+    x, y, z = v
+    return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a))
+
+
+def _aim_world(v, deg):
+    """A world direction turned deg degrees about the vertical."""
+    a = math.radians(deg)
+    return (v[0] * math.cos(a) - v[2] * math.sin(a), v[1], v[0] * math.sin(a) + v[2] * math.cos(a))
+
+
+def action_pose(who, j, hy, speaking, lens=0.0, body=0.0):
+    """The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw at
+    which a head looks into the lens; body: the body's view yaw before the turn. Returns (joints, head view yaw)."""
+    import figure as _F
+    turn, crouch, lean, (ahead, behind) = ACTION[who]
+    head = lens + turn * HEADK + (hy or 0.0)           # the moves file's glance, if any, rides on top
+    rel = head - (body + turn)                         # where the face looks, from the body's own forward
     j = dict(j)
     j['hand'] = dict(j.get('hand', {}))
     j['bob'] = j.get('bob', 0.0) + crouch
     j['lean'] = j.get('lean', 0.0) + lean
-    for k, side in enumerate('LR'):
+    front = 'R' if turn > 0 else 'L'
+    for side in 'LR':
         sg = -1 if side == 'L' else 1
         fx, fy, fz = j['foot' + side]
-        fwd = 70 if (side == 'R') == (turn > 0) else -35         # the back foot behind, the front foot ahead
-        j['foot' + side] = (fx * 1.55, fy - crouch, fz + fwd)
-    resting = all(j['wr' + k][1] - j['sh' + k][1] > 300 for k in 'LR')      # arms only hanging: a gesture is kept
-    if (resting or not acted) and who not in _ARMS_KEPT:
-        g = GUARD.get(who)
+        if who in KNEEL and side != front:             # the kneeling leg: foot back, the knee down on the ground
+            j['foot' + side] = (sg * 55, fy - crouch, behind)
+            j['knee_pole' + side] = (0.0, 1.0, 1.0)
+            j['toe' + side] = 0.0
+            continue
+        wide = WIDE_OF.get(who, WIDE) if crouch >= 90 else 1.0 + (WIDE - 1.0) * crouch / 90.0
+        j['foot' + side] = (fx * wide, fy - crouch, fz + (ahead if side == front else behind))
+        open_ = min(1.0, crouch / 150.0) * 0.75        # the knee opens out over the foot as the crouch deepens
+        j['knee_pole' + side] = (sg * (0.12 + open_), 0.0, 1.0 - 0.5 * open_)
+    gesture = not all(j['wr' + k][1] - j['sh' + k][1] > 300 for k in 'LR')
+    if who not in _ARMS_KEPT and who in GUARD and not (speaking and gesture):   # held throughout, unless their own line gestures
+        g = GUARD[who]
         for side in 'LR':
             sg = -1 if side == 'L' else 1
-            sh = j['sh' + side]
-            if g:
-                e, w = (g[0], g[1]) if side == 'L' else (g[2], g[3])
-                import figure as _F
-                eo = np.array([sg * e[0], e[1], e[2]], float)
-                eo *= _F.UPPER / np.linalg.norm(eo)                   # each bone exactly the rig's length
-                wd = np.array([sg * w[0], w[1], w[2]], float) - eo
-                wd *= _F.FORE / np.linalg.norm(wd)
-                j['el' + side] = tuple(np.array(sh, float) + eo)
-                j['wr' + side] = tuple(np.array(sh, float) + eo + wd)
-                j['hand'][side] = g[4] if side == 'L' else g[5]
-            else:
-                j['el' + side] = (sh[0] + sg * 70, sh[1] + 150, sh[2] + 95)
-                j['wr' + side] = (sh[0] + sg * 10, sh[1] + 40, sh[2] + 215)
-                j['hand'][side] = 'fist'
-    return j, (hy or 0.0) - turn * HEADK
-
-
+            sh = np.array(j['sh' + side], float)
+            e, w = (g[0], g[1]) if side == 'L' else (g[2], g[3])
+            eo = np.array([sg * e[0], e[1], e[2]], float)
+            eo *= _F.UPPER / np.linalg.norm(eo)                   # each bone exactly the rig's length
+            wd = np.array([sg * w[0], w[1], w[2]], float) - eo
+            wd *= _F.FORE / np.linalg.norm(wd)
+            k = 0.85 if (eo + wd)[2] > 0.3 * (_F.UPPER + _F.FORE) else 0.4   # a hand held out turns with the face
+            k = 0.0 if who in NO_AIM else k
+            if who == 'reed' and k > 0.5:
+                k = 1.0                                # his held-out hand follows his glance fully (solid room LOOK: face 73 deg off it, 70 allowed)
+            eo, wd = np.array(_aim(eo, rel * k)), np.array(_aim(wd, rel * k))
+            j['el' + side] = tuple(sh + eo)
+            j['wr' + side] = tuple(sh + eo + wd)
+            j['hand'][side] = g[4] if side == 'L' else g[5]
+        for side, (tgt, pole, shape) in ON_HEAD.get(who, {}).items():   # a hand at the head: the head is turned rel
+            V.arm_to(j, side, _aim(tgt, rel), pole, shape)                 # from the body, so the spot turns with it
+            j['point_bent'] = True                     # bent at the elbow on purpose (acting.RAISED: 'visor')
+    return j, head
 
 
 def in_shot(t):
@@ -398,8 +537,13 @@ def _hero_item(who, t, cam):
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
         if shot_of(t) == 'L':                           # the line-up stands in the action stance
-            j, hy = action_pose(who, j, hy, acted(who, t) is not None)
+            lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
+            j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
+                                lens=lens, body=yaw)
             yaw += ACTION[who][0]
+        if who == 'samw' and shot_of(t) == 'samw':
+            j = _shield_up(j)                           # his close-up: the shield arm kept up at his chest
+        before = img.copy() if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
@@ -409,27 +553,154 @@ def _hero_item(who, t, cam):
             else:
                 pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
         if who == 'thor' and isinstance(pts, dict):
-            lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who), 'L'), s, t)
-        if who not in ('steve', 'samw') or not isinstance(pts, dict):
+            lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), 'L'), s, t)
+        if who == 'shangchi' and isinstance(pts, dict):
+            ring_glow(img, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
             return
-        pl = TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who)
-        side = 'R' if who == 'steve' else 'L'
+        if who == 'nightcrawler' and isinstance(pts, dict):
+            nc_tail(img, before, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
+            return
+        if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
+            # his charged staff across both fists (the trailer still): along the line his fists make on the picture,
+            # sized from them (their picture distance over their true distance), so it turns with his arms
+            pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
+            hl, hr = np.array(TC.hand_point(pl, 'L')), np.array(TC.hand_point(pl, 'R'))
+            true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * m
+            DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
+            return
+        if who not in ('steve', 'samw', 'yelena') or not isinstance(pts, dict):
+            return
+        pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
+        side = 'L' if who == 'samw' else 'R'
         hx, hy = TC.hand_point(pl, side)
         d = c.depth((x, neck, z))
         # the hand's picture point back into the world at the hero's depth (the camera's own maths)
         k = c.focal / d
         g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
-        if who == 'steve':
+        cc = DP.Cutout(c, g, DP.cutout_k(c, s, m, g))   # the prop at the flat person's own scale (a steep camera)
+        fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
+        if who == 'yelena':
+            # her pistol (Sam, 19 Dec: "probably needs a pistol"): the grip in her right fist, the muzzle on along her
+            # forearm and tipped down (low ready), its flat side to the lens
+            # muzzle down and out to her right, a little forward (at the lens it shrank to a dark nub)
+            fw = np.array((fz, 0.0, -fx)) * 0.55 + np.array((0.0, -0.8, 0.0)) + np.array((fx, 0.0, fz)) * 0.2
+            DP.pistol(img, cc, tuple(g), tuple(fw))
+        elif who == 'steve':
             # the handle runs on along his forearm (hanging at rest, aimed at Doom on "stop"): the pose's elbow to
             # wrist, turned from his body's frame (x to his right, y down, z forward) into the world
-            fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
             fa = np.subtract(j['wrR'], j['elR'])
             sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
-            DP.mjolnir(img, c, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
+            DP.mjolnir(img, cc, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
         else:
-            DP.shield(img, c, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
+            if shot_of(t) in ('L', 'samw'):             # the line-up and his close-up: up across his chest, its face to Doom (at the
+                to = np.subtract(c.pos, g)              # lens), turned a little with his body (the still's shield)
+                to[1] *= 0.3
+                n = np.array(DP._unit(to))
+                n = np.array(_aim_world(n, ACTION['samw'][0] * 0.4))
+                DP.shield(img, cc, tuple(np.asarray(g) + n * 0.09), normal=tuple(n))   # in front of the fist on its grip
+            else:
+                DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
     return ((x, 1.0, z), draw)
+
+
+def _shield_up(j):
+    """Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
+    held across his chest, the fist in front of his breastbone; the moves file's lowering ("the shield arm lowers a
+    little") kept as a quarter of its drop. Body frame, neck base origin, y down (shoulders 60, hips 450)."""
+    j = dict(j)
+    drop = max(0.0, j['wrL'][1] - 297.0)               # the acted wrist's drop below "shield up"
+    V.arm_to(j, 'L', (-10.0, 185.0 + 0.25 * drop, 150.0), 'down', 'fist')
+    return j
+
+
+def ring_level(t):
+    """Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
+    dimming from line 10 (moves s10: "rings dim")."""
+    lv = 0.85 + 0.15 * math.sin(t * 2 * math.pi / 2.2)
+    if t >= T['l10']:
+        lv *= max(0.3, 1.0 - 0.7 * (t - T['l10']) / 1.5)
+    return lv
+
+
+def ring_glow(img, pl, s, t):
+    """Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
+    round the wrist end of each forearm and bright gold bands across it, sized from his drawn scale."""
+    from PIL import ImageDraw, ImageFilter
+    lv = ring_level(t)
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    segs = []
+    for side in 'LR':
+        w = np.array(pl.screen(*pl.pts['wr' + side][:2])) * B.SS
+        e = np.array(pl.screen(*pl.pts['el' + side][:2])) * B.SS
+        a = w + (e - w) * 0.42                          # the rings stack up the forearm from the wrist
+        segs.append((w, a))
+        g.line([tuple(w), tuple(a)], fill=(255, 150, 40, int(230 * lv)), width=max(4, int(170 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(2.0, 30 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:
+        g.line([tuple(w), tuple(a)], fill=(255, 205, 100, int(200 * lv)), width=max(3, int(70 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 6 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:                                   # the bright bands, across the forearm
+        d = a - w
+        n = np.array((-d[1], d[0])) / (np.linalg.norm(d) or 1.0)
+        for f in np.linspace(0.08, 0.92, 5):
+            m = w + d * f
+            r = 34 * k
+            g.line([tuple(m - n * r), tuple(m + n * r)], fill=(255, 236, 150, int(255 * lv)), width=max(2, int(9 * k)))
+    img.alpha_composite(lay)
+
+
+NC_BLUE = (40, 52, 112)                                 # his tail: darker than his skin (66 90 156), as in the films
+
+
+def nc_tail(img, before, pl, s, t):
+    """Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
+    behind him, out along the ground beside his crouch and curling up to a spade (arrow-head) tip that flicks slowly.
+    Drawn on its own layer with everything his body covers masked out, so it comes from behind him."""
+    from PIL import ImageDraw, ImageChops
+    hl, hr = np.array(pl.pts['hipL'][:2], float), np.array(pl.pts['hipR'][:2], float)
+    fr = np.array(pl.pts['footR'][:2], float)
+    root = (hl + hr) / 2 + (0.0, -30.0)
+    gy = max(pl.pts['footL'][1], pl.pts['footR'][1]) - 20.0
+    out = 1.0 if fr[0] >= root[0] else -1.0             # out past his right foot
+    ph = math.sin(t * 2 * math.pi / 2.6)                # the slow idle flick
+    ctrl = [root, root + (out * 40, 170), (fr[0] + out * 120, gy + 10), (fr[0] + out * 260, gy - 10),
+            (fr[0] + out * (360 + 30 * ph), gy - 240 - 40 * ph)]
+    pts = []
+    for i in range(len(ctrl) - 1):                      # a smooth curve through the controls (Catmull-Rom)
+        p0, p1, p2, p3 = (np.array(ctrl[max(0, i - 1)]), np.array(ctrl[i]), np.array(ctrl[i + 1]),
+                          np.array(ctrl[min(len(ctrl) - 1, i + 2)]))
+        for u in np.linspace(0, 1, 10, endpoint=False):
+            pts.append(0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                              + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+    pts.append(np.array(ctrl[-1]))
+    scr = [np.array(pl.screen(*q)) * B.SS for q in pts]
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    tip, prev = scr[-1], scr[-4]
+    d = (tip - prev) / (np.linalg.norm(tip - prev) or 1.0)
+    n = np.array((-d[1], d[0]))
+    L, Wd = 80 * k, 40 * k
+    spade = [tuple(tip + d * L), tuple(tip + d * L * 0.25 + n * Wd), tuple(tip - d * L * 0.05),
+             tuple(tip + d * L * 0.25 - n * Wd)]
+    for col, extra in (((26, 24, 30, 255), 5 * k), (NC_BLUE + (255,), 0.0)):   # the ink outline, then the blue
+        for i in range(len(scr) - 1):
+            wdt = (26 - 12 * i / len(scr)) * k + extra
+            g.line([tuple(scr[i]), tuple(scr[i + 1])], fill=col, width=max(2, int(wdt)))
+        if extra:
+            g.polygon(spade, fill=col)
+            g.line(spade + [spade[0]], fill=col, width=max(2, int(extra * 1.6)), joint='curve')
+        else:
+            g.polygon(spade, fill=col)
+    if before is not None:                              # what he covers hides the tail (it comes from behind him)
+        body = ImageChops.difference(img.convert('RGB'), before.convert('RGB')).convert('L').point(lambda v: 0 if v > 2 else 255)
+        lay.putalpha(ImageChops.multiply(lay.getchannel('A'), body))
+    img.alpha_composite(lay)
 
 
 _CAPE = {}
@@ -437,12 +708,12 @@ _CAPE = {}
 
 def lightning_level(t):
     """How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
-    "turd" (line 3), dying away from "really bad" (line 9, the team melting)."""
+    "turd" (line 3), dying away from "really bad" (line 10, the team melting)."""
     base = 0.35
     f = word_at(3, 'turd')
     flare = max(0.0, 1.0 - abs(t - (f + 0.15)) / 0.7)
-    if t >= T['l9']:
-        base *= max(0.0, 1.0 - (t - word_at(9, 'really')) / 1.4)
+    if t >= T['l10']:
+        base *= max(0.0, 1.0 - (t - word_at(10, 'really')) / 1.4)
     return min(1.0, base + 0.75 * flare)
 
 
@@ -460,23 +731,32 @@ def lightning(img, at, s, t):
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
     g = ImageDraw.Draw(lay)
     bolts = []
-    for _ in range(2 + int(4 * lv)):
+    # Sam, 19 Dec (animatic 5: "his lightning effect is too small"; critique: "a tiny squiggle at phone size"): about
+    # twice the reach, thicker, more bolts, each with a forked branch, and a bigger glow round the hand
+    for _ in range(3 + int(5 * lv)):
         a = rnd.uniform(0, 2 * math.pi)
-        reach = (40 + 150 * lv) * rnd.uniform(0.6, 1.0)
+        reach = (95 + 260 * lv) * rnd.uniform(0.6, 1.0)
         pts, (x, y) = [(hx, hy)], (hx, hy)
-        for i in range(1, 6):
-            x = hx + math.cos(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
-            y = hy + math.sin(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
+        for i in range(1, 7):
+            x = hx + math.cos(a) * reach * i / 6 * k + rnd.uniform(-22, 22) * k
+            y = hy + math.sin(a) * reach * i / 6 * k + rnd.uniform(-22, 22) * k
             pts.append((x, y))
         bolts.append(pts)
+        bx, by = pts[3]                                # a fork off the bolt's middle
+        b2 = a + rnd.choice((-1, 1)) * rnd.uniform(0.4, 0.9)
+        fork = [(bx, by)]
+        for i in range(1, 4):
+            fork.append((bx + math.cos(b2) * reach * 0.4 * i / 3 * k + rnd.uniform(-14, 14) * k,
+                         by + math.sin(b2) * reach * 0.4 * i / 3 * k + rnd.uniform(-14, 14) * k))
+        bolts.append(fork)
     for pts in bolts:
-        g.line(pts, fill=(120, 190, 255, int(150 * min(1.0, lv + 0.3))), width=max(2, int(12 * k)))
-    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 5 * k)))
+        g.line(pts, fill=(120, 190, 255, int(170 * min(1.0, lv + 0.3))), width=max(3, int(22 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.5, 8 * k)))
     g = ImageDraw.Draw(lay)
     for pts in bolts:
-        g.line(pts, fill=(240, 248, 255, 255), width=max(1, int(4 * k)))
-    r = (18 + 30 * lv) * k
-    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(90 * lv)))
+        g.line(pts, fill=(240, 248, 255, 255), width=max(2, int(7 * k)))
+    r = (34 + 50 * lv) * k
+    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(110 * lv)))
     img.alpha_composite(lay)
 
 
@@ -499,6 +779,9 @@ def people_at(t):
 
 def mouths_seen(t):
     """Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth."""
+    if shot_of(t) == 'coaster':                   # the riders who scream on their own takes (dumbsday_coaster.TAKES)
+        import dumbsday_coaster as DC
+        return [(w, DC.mouth_for(w, t - SHOTS[-1][1]), 0.0, 120.0) for w in DC.TAKES]
     return [(w, state(w, t)['mouth'], 0.0, 120.0) for w in in_shot(t) if w != 'doom']
 
 
@@ -515,8 +798,8 @@ def picture(t):
         return DC.frame(t - SHOTS[-1][1])
     img = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 255))
     sag = 0.0
-    if shot_of(t) == 'D' and t >= SHOTS[7][1]:     # shot 8: the Sentinels behind Doom sag on "terrible", heavy and slow
-        u = min(1.0, max(0.0, (t - word_at(8, 'terrible')) / 1.1))
+    if shot_of(t) == 'D' and t >= SHOTS[8][1]:     # shot 9: the Sentinels behind Doom sag on "terrible", heavy and slow
+        u = min(1.0, max(0.0, (t - word_at(9, 'terrible')) / 1.1))
         sag = u * u * (3 - 2 * u)
     DS.render(img, cam_for(t), t, sag, people_at(t))
     return img
@@ -546,7 +829,7 @@ def overlay(img, t):
         c = caption_at(t) if SUBS_IN_PICTURE else None
         if c:
             SUB.draw(img, c)                        # the kit's look (rule 62): Montserrat Black, outline and shadow
-        if t < 2.0:
+        if TITLE and t < 2.0:
             B.title_lines(img, TITLE, **TITLE_AT, alpha=1.0 if t < 1.75 else max(0.0, 1.0 - (t - 1.75) / 0.25))
     return img
 
@@ -579,7 +862,11 @@ def checks():
     """Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread."""
     E.print_subtitles(caption_at, BLACK_AT, FPS)
     windows = [(ln['start'] + a, ln['start'] + b) for ln in LINES for a, b in ln['_stretches']]
-    faults = E.check_mouths(sorted(x for w in TRACK for x in TRACK[w]), windows)
+    import dumbsday_coaster as DC                 # the coaster riders who scream on their own takes
+    for w in DC.TAKES:
+        DC.mouth_for(w, 0.0)
+    ride = [(a + SHOTS[-1][1], b + SHOTS[-1][1], sh) for w in DC.TAKES for a, b, sh in DC._LIPS[w]]
+    faults = E.check_mouths(sorted([x for w in TRACK for x in TRACK[w]] + ride), windows)
     if any(ln['_voice'] is not None for ln in LINES):
         _, voice, rest = soundtrack(stems=True)
         faults += filmkit.voice_balance(voice, rest, SR, windows)
@@ -621,6 +908,8 @@ def alone(who, t):
 
 def title_check():
     """The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows."""
+    if not TITLE:
+        return []
     t = 1.0
     title = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 0))
     B.title_lines(title, TITLE, **TITLE_AT)

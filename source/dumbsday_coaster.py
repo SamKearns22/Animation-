@@ -41,12 +41,80 @@ def riders():
     import dumbsday_doom as DD
     out = []
     for name, *_ in CP.SEATS:
-        sp = dict(DD.DOOM) if name == 'doom' else dict(D.CAST[name])
+        sp = dict(DD.DOOM, mask_smile=True) if name == 'doom' else dict(D.CAST[name])   # Sam, 19 Dec: his mask grins on the ride
         out.append(dict(sp, name=name, seat_solid='body'))
     return out
 
 
 CP.riders = riders
+
+# Sam's coaster takes (19 Dec: Doom's "Weeee", Steve's "YEAH! YEAH!", Thor's "Whoa-ho-ho"), mixed into line 13 with
+# Steve 0.35 s and Thor 0.7 s after Doom (dumbsday.py, the voices): each of their mouths follows his own take (Doom is
+# masked); the other riders hold the practice's open scream.
+TAKES = {'steve': ('Steve_Rogers_enjoying_Coaster', 0.35, 'yeah yeah'),
+         'thor': ('Thor_enjoying_Coaster', 0.70, 'whoa ho ho whoa ho ho')}
+_LIPS = {}
+
+
+def mouth_for(name, tc):
+    """The rider's mouth at shot time tc: his own take's lips where he has one, else the practice's scream."""
+    if name not in TAKES:
+        return CP.mouth_at(tc)
+    if name not in _LIPS:
+        import audiokit as MA
+        import mouths
+        import dumbsday as D
+        take, off, said = TAKES[name]
+        x = MA.load(os.path.join(HERE, 'audio', 'dumbsday-takes', take + '.m4a'))
+        st = MA.pauses(x, 0.12)
+        t0 = st[0][0] - 0.06                                 # the take as trimmed for the mix
+        at = D.LEAD + off                                    # line 13 starts LEAD into the shot
+        _LIPS[name] = [(a + at, b + at, sh) for a, b, sh in mouths.track(said, [(p - t0, q - t0) for p, q in st])]
+    import mouths
+    shape = mouths.at(_LIPS[name], tc)
+    return 'v:E' if shape == 'rest' else 'v:' + shape        # between shouts a wide grin, never a closed mouth
+
+# Each rider's own arms (19 Dec: three riders moved in step, one pose frame after frame, and wide V's crossed over the
+# neighbour or the rider behind: the hand check's "hand over someone's body"): (left, right), each 'up' (the springs'
+# V), 'high' (narrow, straight up), 'fist' (a fist pumped up, bent) or 'grip' (holding on in front of the chest). On a
+# seat left of the car's middle the right hand is the inner one, so the inner hand holds on and the outer one goes up.
+STYLE = {'thor': ('up', 'fist'), 'reed': ('fist', 'up'), 'steve': ('fist', 'fist'), 'doom': ('up', 'up'),
+         'gambit': ('up', 'fist'), 'nightcrawler': ('fist', 'wide'), 'samw': ('wide', 'fist'),
+         'cyclops': ('fist', 'up'), 'shangchi': ('up', 'wide'), 'mystique': ('lap', 'lap'),
+         'yelena': ('fist', 'up')}
+# Mystique rides unimpressed, hands in her lap (any raised arm drew a line across her yoke's shoulder, and her hands
+# came over Shang-Chi behind her). ('grip', holding on in front of the chest, aimed its forearm at the lens: the hand pushed into the sleeve; 'up' on
+# Mystique's left drew a line where the arm meets her jumper: 'high' draws clean)
+
+
+def _pose(sp, mo, i, scream):
+    """coaster_practice.pose with each rider's own arms (STYLE); the springs still drive every raised hand."""
+    hx, hy, hz = float(mo['hx'][i]), float(mo['hy'][i]), float(mo['hz'][i])
+    base = CP.S.spec_upright(sp, CP.SEAT)
+    arms = {}
+    for side, st in zip('LR', STYLE.get(sp.get('name'), ('up', 'up'))):
+        if st == 'high':
+            arms[side] = CP.S.arm_free((hx * 1.05, hy - 30.0, hz + 20.0), (1.0, 0.2, -0.3), 'palm')   # higher and a little forward of the V (narrower, a heavy jolt dropped the hands behind the head)
+        elif st == 'wide':                             # a wider, lower V (higher, the wind at speed pushed the hands
+            arms[side] = CP.S.arm_free((hx * 1.25, hy + 45.0, hz + 20.0), (1.0, 0.2, -0.3), 'palm')   # behind the head)
+        elif st == 'lap':
+            arms[side] = CP.S.arm_free((110.0, 430.0, 110.0), (0.4, 1.0, -0.3), 'fist')
+        elif st == 'fist':
+            arms[side] = CP.S.arm_free((hx * 0.85, hy + 70.0, hz + 40.0), (1.0, 0.6, -0.2), 'fist')
+        elif st == 'grip':
+            arms[side] = CP.S.arm_free((120.0, 170.0 + (hy + 275.0) * 0.3, 190.0), (0.5, 1.0, -0.2), 'fist')
+        else:
+            arms[side] = CP.S.arm_free((hx, hy, hz), (1.0, 0.2, -0.3), 'palm')
+    j = CP.S.realize(sp, CP.SEAT, dict(base, arms=arms))
+    j['chair_draw'] = lambda *a, **k: None
+    j['mid'] = []
+    j['head_dy'] = float(mo['head_dy'][i])
+    j['nod'] = float(mo['nod'][i])
+    j['head_roll'] = float(mo['roll'][i])
+    return j
+
+
+CP.pose = _pose
 _MAKE = CP.make_cloths
 
 
@@ -92,6 +160,65 @@ def _park():
 
 
 _THINGS = _park()
+
+
+def _crowd():
+    """Visitors milling round the park (Sam, 19 Dec: "Add some people milling around the park"): on the paths beside
+    the track and the cross paths, each strolling slowly one way or standing about, in bright holiday colours."""
+    import random
+    rnd = random.Random(19)
+    out = []
+    for _ in range(170):
+        if rnd.random() < 0.6:                           # along the long paths beside the track
+            x = rnd.choice((-6.0, 6.0)) + rnd.uniform(-1.3, 1.3)
+            z = rnd.uniform(-220, 220)
+            v = (0.0, rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.3))
+        else:                                            # on a cross path, out on the grass between the rides
+            x = rnd.choice((-1, 1)) * rnd.uniform(8, 60)
+            z = rnd.choice(range(-240, 240, 60)) + rnd.uniform(0.5, 4.5)
+            v = (rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.3), 0.0)
+        if rnd.random() < 0.3:
+            v = (0.0, 0.0)                               # some stand about, watching the ride
+        shirt = rnd.choice(((232, 80, 90), (250, 196, 60), (80, 160, 230), (240, 140, 60), (250, 250, 250),
+                            (120, 200, 120), (180, 110, 200)))
+        legs = rnd.choice(((60, 70, 110), (40, 40, 48), (200, 180, 140), (90, 120, 170)))
+        skin = rnd.choice(((240, 200, 170), (214, 160, 130), (170, 120, 90), (110, 74, 54)))
+        out.append((x, z, v, rnd.uniform(1.25, 1.85), shirt, legs, skin, rnd.uniform(0, 6.28)))
+    return out
+
+
+_CROWD = _crowd()
+_NOW = [0.0]
+
+
+def _draw_crowd(g, cam):
+    """The visitors far first, each a little flat person (legs, body, arms swinging as they walk, a round head)."""
+    import math
+    t = _NOW[0]
+    ink = (40, 44, 48)
+    seen = []
+    for x, z, (vx, vz), h, shirt, legs, skin, ph in _CROWD:
+        px, pz = x + vx * t, z + vz * t
+        d = cam.depth((px, 1.0, pz))
+        if d < 3.0 or d > 160:
+            continue
+        seen.append((d, px, pz, vx or vz, h, shirt, legs, skin, ph))
+    for d, px, pz, walk, h, shirt, legs, skin, ph in sorted(seen, key=lambda q: -q[0]):
+        (X, Y), ppm = cam.project((px, 0.0, pz))
+        k = h * ppm
+        if k < 6:
+            continue
+        sw = math.sin(t * 7.0 + ph) * 0.12 * k if walk else 0.0
+        lw = max(1, int(0.09 * k))
+        for sg in (-1, 1):                               # legs, swinging when walking
+            g.line([(X + sg * 0.05 * k, Y - 0.48 * k), (X + sg * 0.06 * k + sg * sw, Y)], fill=legs, width=max(1, int(0.11 * k)))
+        g.rounded_rectangle([X - 0.12 * k, Y - 0.82 * k, X + 0.12 * k, Y - 0.46 * k], max(1, int(0.05 * k)),
+                            fill=shirt, outline=ink, width=max(1, lw // 2))
+        for sg in (-1, 1):                               # arms
+            g.line([(X + sg * 0.12 * k, Y - 0.78 * k), (X + sg * 0.16 * k - sg * sw * 0.6, Y - 0.52 * k)],
+                   fill=shirt, width=max(1, int(0.07 * k)))
+        r = 0.09 * k
+        g.ellipse([X - r, Y - 0.92 * k - r, X + r, Y - 0.92 * k + r], fill=skin, outline=ink, width=max(1, lw // 2))
 
 
 def _draw_thing(g, cam, kind, x, z, size, col):
@@ -189,6 +316,7 @@ def background(cam, cs):
     items = sorted(_THINGS, key=lambda t: -cam.depth((t[1], 1.0, t[2])))
     for kind, x, z, size, col in items:
         _draw_thing(g, cam, kind, x, z, size, col)
+    _draw_crowd(g, cam)                                     # the visitors over the far things (all stand nearer the track)
     return img
 
 
@@ -216,7 +344,23 @@ def _frame_of(k, t, j=None):
     heave = float(R['motion'][k]['heave'][fi])
     bob = (j or R['poses'][k][0])['bob'] * CP.U
     up = CP.FLOOR_UP + raised + CP.STAND_NECK - bob + heave
-    return CP.CL.Frame(CO.car_point(cs, ax, up, fw), CO.car_axes(cs)), cs
+    return CP.CL.Frame(CO.car_point(cs, ax, up, fw), CO.car_axes(cs), walls(ax, fw, up)), cs
+
+
+def walls(ax, fw, up, hw=0.80, thick=0.5):
+    """The car's two side walls as solids in a rider's own frame (kit units: x across, y down, z forward), so the
+    cloth stays inside the tub (Sam, 19 Dec: "Doom's cloak is clipping through the sides"): each wall a slab from the
+    car's side outwards, from the floor to a little over its top, nose to tail. A cloak pushed into a slab from
+    inside leaves by its inner face."""
+    K = CP.CL.K
+    y0, y1 = 0.05, CP.TOP + 0.35                            # car heights (m above the track)
+    z0, z1 = -1.50, 0.86
+    out = []
+    for sx in (-1, 1):
+        cx = sx * (hw + thick / 2) - ax
+        out.append(((cx / K, (up - (y0 + y1) / 2) / K, ((z0 + z1) / 2 - fw) / K),
+                    (thick / 2 / K, (y1 - y0) / 2 / K, (z1 - z0) / 2 / K)))
+    return out
 
 
 CP.frame_of = _frame_of
@@ -263,6 +407,7 @@ def draw(i):
     import views as V
     R = CP._RUN
     t = i / CP.FPS
+    _NOW[0] = t
     cs0 = CO.car(t)
     cam = CO.camera(cs0, R['secs'])
     img = CP.background(cam, cs0)
@@ -288,15 +433,23 @@ def draw(i):
                 d = np.asarray(cam.pos) - fr.pos
                 upv = CO.car_axes(cs)[:, 1] * -1
                 e = float(np.clip(np.dot(d, upv) / np.linalg.norm(d), 0.05, 0.5))
-                sp = dict(R['men'][k], mouth=CP.mouth_at(t), sing_smile=t >= 1.1)
+                sp = dict(R['men'][k], mouth=mouth_for(CP.SEATS[k][0], t), sing_smile=t >= 1.1)
                 cl = [(R['cloths'][(k, q)], R['sims'][(k, q)][min(i, len(R['sims'][(k, q)]) - 1)][1])
                       for q in range(len(CP.make_cloths(k, j))) if (k, q) in R['sims']]
                 old = V._E[0]
                 V._E[0] = e
                 try:
                     with cover.person(lay, CP.SEATS[k][0], float(np.linalg.norm(d))):
-                        CP.CL.person(lay, B.Cam(1.0, 540, 960), X, Y, ppm * CP.U, sp, t, 0.0, j, cl,
-                                     tilt=(e, math.sqrt(1 - e * e)))
+                        pts = CP.CL.person(lay, B.Cam(1.0, 540, 960), X, Y, ppm * CP.U, sp, t, 0.0, j, cl,
+                                           tilt=(e, math.sqrt(1 - e * e)))
+                    if CP.SEATS[k][0] == 'shangchi' and isinstance(pts, dict):
+                        # his rings glow on his forearms on the ride too (the battlefield's ring_glow; given the shot
+                        # time, so the glow breathes at full strength: the battlefield's line-10 dimming is over)
+                        import dumbsday as D
+                        import touching as TC
+                        s = float(np.mean(ppm)) * CP.U
+                        D.ring_glow(lay, TC.Placed(X, Y + 928 * s, s, 0.0, bob=j.get('bob', 0.0), pts=pts,
+                                                   name='shangchi'), s, t)
                 finally:
                     V._E[0] = old
             if not backed:
@@ -312,7 +465,11 @@ def draw(i):
 
 
 def camera(tc):
-    return CO.camera(CO.car(max(0.0, min(SECS, tc))), SECS)
+    """The shot's camera at shot time tc: at the drawing's own time (frame() draws drawing round(tc * FPS)), so the
+    checks see the frame through the camera it was drawn with (animatic 4: 59 CAMERA lines, 8 cm apart)."""
+    _ready()
+    i = min(CP._RUN['n'], max(0, int(round(tc * CP.FPS))))
+    return CO.camera(CO.car(i / CP.FPS), SECS)
 
 
 def frame(tc):

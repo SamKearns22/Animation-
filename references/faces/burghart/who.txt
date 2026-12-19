@@ -1,0 +1,8 @@
+name: Alex Burghart / Burghart
+01-front-parliament.jpg: "Official portrait of Alex Burghart MP" (UK Parliament)
+02-front-govuk.jpg: "Alex Burghart MP" (GOV.UK, government/people/alex-burghart)
+03-front-bbc-dpmqs.jpg: "Haigh and Burghart clash over taxes and new BBC funding plans at DPMQs" (BBC News, Dec 2026; right half)
+04-front-bbc.jpg: "Alex Burghart becomes Tory deputy leader in major reshuffle" (BBC News)
+05-front-bbc-b.jpg: "Alex Burghart: Shadow secretary says he hasn't visited NI due to lack of funds" (BBC News)
+06-front-bbc-c.jpg: "Alex Burghart says Labour nervous of advocating for union" (BBC News)
+07-front-parliamenttv-17dec.jpg: Alex Burghart beside Kemi Badenoch, House of Commons, 17 Dec 2026, 12:13:30 (Parliament TV)

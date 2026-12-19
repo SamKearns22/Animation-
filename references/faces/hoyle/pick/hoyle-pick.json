@@ -1,0 +1,250 @@
+{
+ "title": "hoyle",
+ "fronts": [
+  "references/faces/hoyle/01-front-parliament.jpg",
+  "references/faces/hoyle/05-front-standard-chair.jpg",
+  "references/faces/hoyle/04-front-standard-b.jpg",
+  "references/faces/hoyle/03-front-standard.jpg"
+ ],
+ "tq": [
+  "references/faces/hoyle/07-front-cityam.jpg"
+ ],
+ "unsure": [
+  "jaw_wide",
+  "lip_low",
+  "nose_long"
+ ],
+ "gain": 1.6,
+ "glasses": {
+  "cx": 0.3439839978374174,
+  "w": 2.2648889270531996,
+  "top": 0.04958571164851927,
+  "bot": 1.3814420329915893,
+  "rim_w": 0.1598227585611684,
+  "colr": [
+   87,
+   56,
+   54
+  ],
+  "from": "references/faces/hoyle/05-front-standard-chair.jpg"
+ },
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.0742,
+   "crows_feet": 0.0946,
+   "eye_bags": 0.2453,
+   "forehead": 0.1685,
+   "marionette": 0.0586,
+   "cheek_hollow": 0.0918
+  },
+  "strength": {
+   "nasolabial": 0.61,
+   "crows_feet": 1.25,
+   "eye_bags": 1.22,
+   "forehead": 1.25,
+   "marionette": 0.45,
+   "cheek_hollow": 1.25
+  },
+  "rank": {
+   "nasolabial": "5 of 13",
+   "crows_feet": "12 of 13",
+   "eye_bags": "13 of 13",
+   "forehead": "13 of 13",
+   "marionette": "7 of 13",
+   "cheek_hollow": "13 of 13"
+  },
+  "age": "69",
+  "age_factor": 1.25,
+  "fold_out": 0.17
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.82,
+  "sock": 0.7,
+  "iris_r": 1.4,
+  "pupil_r": 0.6,
+  "iris": [
+   74,
+   41,
+   39
+  ],
+  "shade": 0.0
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   218,
+   172,
+   155
+  ],
+  "hair": [
+   161,
+   145,
+   135
+  ],
+  "lip": [
+   199,
+   119,
+   115
+  ],
+  "brow": [
+   129,
+   91,
+   74
+  ],
+  "cloth": [
+   26,
+   33,
+   36
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a narrow, tapering jaw, a full lower lip, a long nose (as the photo)",
+   "measures": {
+    "face_wide": 0.7516333000466995,
+    "jaw_wide": 0.7731710658564288,
+    "forehead_wide": 0.9155655565566894,
+    "eyes_apart": 1.9027499049693,
+    "eye_size": 0.13159545395922617,
+    "eye_open": 0.12321898600867218,
+    "eye_tilt": 1.0959845735522782,
+    "brow_high": 1.1596089301247563,
+    "brow_slope": -13.88706124415318,
+    "nose_long": 0.38446161585054417,
+    "nose_wide": 0.8523836429862565,
+    "mouth_wide": 1.0069446303300442,
+    "lip_top": 0.049188722446758454,
+    "lip_low": 0.08577342526005192,
+    "philtrum": 0.14585484865138013,
+    "chin_long": 0.3837745882338064
+   },
+   "score": 93.20991723351972,
+   "good": 6,
+   "timid": 5,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "jaw wide half as far, lip low half as far, nose long half as far",
+   "measures": {
+    "face_wide": 0.8015659061852509,
+    "jaw_wide": 0.8272229909455799,
+    "forehead_wide": 0.9305674993624017,
+    "eyes_apart": 1.8671658523063734,
+    "eye_size": 0.12632394126866175,
+    "eye_open": 0.13534435606996026,
+    "eye_tilt": 2.8545974621825794,
+    "brow_high": 1.0548384716235037,
+    "brow_slope": -16.90435545981146,
+    "nose_long": 0.3958729229786093,
+    "nose_wide": 0.8435918371154533,
+    "mouth_wide": 0.9450783142444295,
+    "lip_top": 0.052385383670741026,
+    "lip_low": 0.08921773828231917,
+    "philtrum": 0.1403190421902939,
+    "chin_long": 0.3842123397644238
+   },
+   "score": 78.42089943868,
+   "good": 8,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "jaw wide the other way, lip low further, nose long the other way",
+   "measures": {
+    "face_wide": 0.7467658150153166,
+    "jaw_wide": 0.9000025295374366,
+    "forehead_wide": 0.8974668975814721,
+    "eyes_apart": 1.49649473857294,
+    "eye_size": 0.15162369832821312,
+    "eye_open": 0.10432692153792594,
+    "eye_tilt": 2.1941385097511295,
+    "brow_high": 1.1596089301247563,
+    "brow_slope": -15.361643756087703,
+    "nose_long": 0.33305513436250106,
+    "nose_wide": 0.641629982793196,
+    "mouth_wide": 1.0656588881818503,
+    "lip_top": 0.05008347220769421,
+    "lip_low": -0.04235848480835547,
+    "philtrum": 0.13396247421553825,
+    "chin_long": 0.4129861306296326
+   },
+   "score": 81.80345248568337,
+   "good": 6,
+   "timid": 5,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -0.05,
+  "jaw_wide": -1.7,
+  "forehead_wide": -0.13,
+  "eyes_apart": 0.42,
+  "eye_size": -0.63,
+  "eye_open": -0.84,
+  "eye_tilt": -0.16,
+  "brow_high": 2.69,
+  "brow_slope": -0.84,
+  "nose_long": 1.13,
+  "nose_wide": -1.11,
+  "mouth_wide": -1.44,
+  "lip_top": 0.01,
+  "lip_low": 1.41,
+  "philtrum": 0.76,
+  "chin_long": 0.21
+ },
+ "shapes_card": {
+  "hair_top": 0.26382216538223424,
+  "hair_wide": 1.135652370316507,
+  "hairline": 0.1350226489267838,
+  "fringe": 0.14583857178777973,
+  "hair_rgb": [
+   168,
+   145,
+   134
+  ],
+  "hair_below_ears": 0.0936640336096294,
+  "skin_rgb": [
+   236,
+   172,
+   153
+  ],
+  "beard": 0.14,
+  "moustache": 0.35,
+  "glasses": 0.0,
+  "skin_face": [
+   214,
+   161,
+   141
+  ]
+ },
+ "hair_piece": "bob",
+ "skin_way": "face",
+ "picked": "A",
+ "picked_by": "the face tool; Sam passed it on the Commons cast sheet (19 Dec)",
+ "brow": {
+  "high": 0.826,
+  "peak": 0.243,
+  "photos": [
+   "references/faces/hoyle/01-front-parliament.jpg",
+   "references/faces/hoyle/05-front-standard-chair.jpg",
+   "references/faces/hoyle/04-front-standard-b.jpg",
+   "references/faces/hoyle/03-front-standard.jpg"
+  ]
+ },
+ "says": {
+  "glasses": "yes"
+ }
+}

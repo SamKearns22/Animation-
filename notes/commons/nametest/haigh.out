@@ -1,0 +1,6 @@
+(the helper reads /home/user/Animation-/review/np/17d2333c: a neutral name; the key is in notes/commons/nametest/haigh-pack-key)
+You are a fresh pair of eyes for a cartoon studio. Look at these pictures and nothing else: /home/user/Animation-/review/np/17d2333c/a.jpg.
+Each shows a flat cartoon caricature of one real, famous person (the small copy is about phone size; b.jpg, if there,
+is a frame from the film). Who is it? Give your top 3 guesses (real people), each with a confidence 0-100, and the 3
+visual cues behind your first guess. If it looks like nobody in particular, say so with low confidence. Write JSON to
+/home/user/Animation-/review/np/17d2333c/answer.json: {"guesses": [["name", conf], ...], "cues": ["...", ...]}, then reply with the same JSON only.

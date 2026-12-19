@@ -1,0 +1,58 @@
+== critique, round 0 pass 1 (2026-12-19): 7 fault(s), 2 can't tell
+-- look.md --
+1: Woman, long brown hair, dark jacket, turning from front to back, five heads plus full body; calm. Words: "1"
+2: Same woman turnaround, front to back, hair parted, dark jacket, small full-body figure; neutral. Words: "2"
+3: Woman turnaround again, fringe, long brown hair, dark jacket, front to back, full body; neutral. Words: "3"
+-- result.md --
+## Faults
+FAULT A1 A2 P3 [3]: all five turns and the small whole - the brief asks for long WAVY hair; it is drawn as straight vertical strands with only a slight wobble at the ends. The reference (red hair) has big loose waves. Reads as straight hair with a fringe.
+FAULT A2 P4 [1-3]: faces - the same stern, heavy-browed, narrow half-lidded face with dark lips and lines under the eyes on all three. It looks older and unlike the references, which have open eyes and softer brows. The hair colour is brown against a blonde and a black reference (brief says brown, so only the face is the fault).
+FAULT A2 [2]: hair does not read as "longer than panel 1". The back and back three-quarter views end higher than panel 1's, and the front length is hidden. The side parting is barely visible on the front turn (the line sits near the centre).
+FAULT P13 [2, 3]: front and three-quarter chest - hair ends in a blocky, square-cut gap over the white shirt and lapel, and the lapel and shirt shapes break where hair crosses them. A hard rectangular notch shows at the chest.
+FAULT P13 [1, 2]: front turn - a small pink triangle at the bottom of the shirt V reads as skin or a tie, not clothing.
+FAULT P8 [1-3]: side-on turn - a stray white collar flap sticks out at the back of the neck, under the hair, and does not match the front collar.
+FAULT A1 [1]: front and three-quarter turns - the hair is a tight tube hugging the face, like a helmet or hood. It does not read as "falling behind the shoulders". The crown is bulbous and flat.
+CAN'T TELL P14 [1-3]: eyes are small and half-lidded; a crop at full size would show if the iris and shine sit inside the outline.
+CAN'T TELL P15 [1-3]: side-on eye is tiny and partly covered by hair; a full-size crop would show whether it looks forward.
+
+## Checked
+1-3
+
+## Cold look
+look.md said "calm/neutral" and named the fringe and parting, which is right. It missed that panel 3 does not read as wavy (it showed no waves), that panel 1 reads as a helmet and not hair behind the shoulders, and that the faces are stern and older. It did not name the stray collar flap or the pink triangle.
+
+## Not on the list
+- Same face repeated, no age or ethnicity match to references; suggested line: "P16 the drawn face's age, skin and features match the reference's, not a generic face."
+- Hair texture (waves, straight, curl) matches the reference; suggested line: "P17 hair type and length match the brief and the reference at phone size."
+- Hair shape reads as hair, not a helmet or hood; suggested line: "P18 hair has a visible crown, parting and loose ends, not a solid cap."
+
+== critique, round 0 pass 2 (2026-12-19): 5 fault(s), 3 can't tell
+-- look.md --
+1: Woman, long brown hair, dark jacket, turning from front to back; small full-body figure; label "1".
+2: Same woman turning front to back, long brown hair, dark jacket, calm face; label "2".
+3: Same woman turning front to back, brown hair with fringe, dark jacket; label "3".
+-- result.md --
+## Faults
+FAULT P2 A2 [2]: front and three-quarter heads - the side parting is not visible; the top of the hair looks the same as panel 1's middle parting, so the two styles are not told apart.
+FAULT P2 A2 [2]: front view, shoulders and chest - "longer, falling in front of both shoulders onto her chest" is barely met; strands only just cross the shoulder tops and end about as low as panel 1's, so length differs little from panel 1.
+FAULT P11 [1-3]: front and three-quarter heads - chin runs straight into the collar with almost no neck; the small whole figures show none either.
+FAULT A2 P4 [1-3]: all head views - the hair is a tall, wide dome standing out past the skull, like a helmet or beehive; the references' hair lies flat to the head and hangs thin. Brows are also thick, heavy black bars and the faces look older, with mouth lines, than the smooth hair suggests.
+FAULT P8 [1-3]: back three-quarter heads - the hair's lower edge flicks out to the left and over the jacket shoulder, so hair and shoulder tangle; the back views show no collar or neckline, so the back and front do not clearly belong to one body.
+CAN'T TELL P14 [1-3]: eyes in front and three-quarter views - lids cut across the irises; a full-size crop of one eye would show whether the pupil and shine stay inside the outline.
+CAN'T TELL P15 [1-3]: side-on eye - a full-size profile crop would show whether the eye sits at the front and looks forward.
+CAN'T TELL P6 P5 P1 [1-3]: arms and hands are mostly cropped on the head views; the whole figures are too small to judge the shoulder lines or hands.
+
+## Checked
+1-3
+
+## Cold look
+My look.md named a woman, long brown hair, dark jacket and a turn from front to back. It missed the parting, hair length, straight versus wavy hair, and which side the hair falls on in panel 2. So panels 1 and 2 read as the same picture at phone size (A1). I named panel 3's fringe. I did not say the five turns are five separate heads plus a small whole figure.
+
+## Not on the list
+- The face is blank and identical in all three panels, and the whole-figure head looks tiny beside the jacket; suggested line: "the small whole figure's head and hair keep the proportions of the big heads."
+- The hair has thin pale vertical streaks that look like stripes or a bar code, not strands; suggested line: "hair texture reads as hair, with no ruler-straight stripes, at phone size."
+- The back-turn heads look nearly the same in all three panels; suggested line: "each hairstyle is different from behind (length, waves, parting)."
+- A hairstyle is not told apart from the jacket and background by colour; suggested line: "hair edge stays clear against jacket and shirt where they meet."
+
+critique, pass 2: faults fixed as one list: parting wider and the top fuller on one side on 2; 2 longer (2.15/2.25); crowns lower on all three; hood and waves and blocky chest ends fixed after hunt 1
+

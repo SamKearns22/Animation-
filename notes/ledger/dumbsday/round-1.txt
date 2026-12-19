@@ -77,3 +77,40 @@ look.md named every costume piece. Missed: Mystique's hair reads as a hard hat, 
 
 critique, pass 2: faults fixed as one list: costumes: Sam Wilson's stripes now run side to side of the body; left open: ['9 P4 P8: Nightcrawler - grey straight hair; reference is dark, curly, swept up.', '8 P4: Mystique - hair is a hard orange cap like a helmet; reference is a red-magenta swept bob.', '6 P4: Gambit - fringe hangs over the eyes, no headband; reference has a band and spiky hair.', '2 P4: Thor - hair is a flat brown slab, not short swept-up dark hair; beard too light.', '1,5-6,8-9 P11: head sits straight on the shoulders, almost no neck, heads small for wide shoulders.', '4 P13: Reed Richards - pale-blue side strip and collar do not carry onto the sleeves; blue roll-neck is a small blob.']
 
+== critique, round 1 pass 1 (2026-12-19): 9 fault(s), 0 can't tell
+-- look.md --
+1: wide misty ruined plaza, fountain, giant robots behind, nine costumed heroes huddled, wary; no text
+2: hooded armored figure in green cloak stands before looming stone robot, cold menace; no text
+3: bearded caped man in armor stands center, stern; masked blindfolded man in blue beside him; no text
+4: blindfolded man in blue-yellow suit grins, hand at head, cheerful, confident; no text
+5: smiling mustached man in white jacket, blonde woman in green behind; no text
+6: iron-masked hooded figure in green cloak, scowling, stern, arms down; no text
+7: man in star-shield costume, worried look, caped bearded man and blonde woman behind; no text
+8: wide plaza again, heroes huddled around fountain, giant robots behind, tense standoff; no text
+9: close-up iron mask with angry slanted eyes, hooded green cloak, armored chest; no text
+10: heroes and masked villain screaming on red roller coaster car against blue sky; no text
+-- result.md --
+## Faults
+FAULT A1 P2 [4]: the red visor reads as a red blindfold band; he laughs with mouth wide open, not a visor-side gesture.
+FAULT P6 [4, 5]: P4 raised hand is a plain ball, no two fingers to the visor's side; P5 hands hang out at waist level, not palms up at chest height.
+FAULT P2 [2, 6, 9]: Doom stands flat-footed on the ground with arms hanging (P2 not floating a metre up with arms out; P6 not gesturing; P9 not waving off). Wrong acting.
+FAULT P2 [1, 8]: heroes stand upright and huddled; no action stances, no lightning or glow on hammer, none visibly looking back at Doom.
+FAULT P12 [4, 5]: mouths wide open, teeth showing, with nobody speaking.
+FAULT P1 [7]: Sam holds the shield low at his hip beside the body, not at his chest; the hand is beside the shield's stripes, not clearly gripping it.
+FAULT P2 [3]: lightning at Thor's hand is a tiny squiggle that does not read at phone size.
+FAULT A1 [10]: ten tiny faces crammed in a pile; arms tangle, screams and joy hard to read; the track beneath is an unclear ladder, the car looks to float above it (P7).
+FAULT A2 [2]: only one Sentinel clearly shows, brief wants two; Doom is tiny against the reference's big, close figure.
+CAN'T TELL A4 [1-10]: no Hook Text frame supplied; a frame with the box and buttons overlaid would show it.
+CAN'T TELL M1-M5, P10 [1-10]: only single stills; strips of frames with times would show them.
+
+## Checked
+1-10
+
+## Cold look
+Missed: panel 1 holds ten heroes and I counted nine, so I cannot name the missing one. Named wrong: the visor in panels 3 and 4 as a "blindfold" (A1), and Doom's mask as "iron-masked", which fits. I called the plaza "tense standoff" and called Doom in panel 2 floating nowhere; I saw no float or wave. I named no lightning in panel 3.
+
+## Not on the list
+- Stray pale dome shape at the bottom edge of panel 4, cropped by the frame. suggested line: "No stray object or cropped fragment touches a frame edge."
+- Cropped neighbours (panels 3, 5, 7) cut mid-face or mid-body at the edges. suggested line: "Background people cropped at the frame are not distracting or cut awkwardly."
+- Sentinels in the haze are faint and low contrast against the ground. suggested line: "Every brief background threat is visible at phone size."
+

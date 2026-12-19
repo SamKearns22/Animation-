@@ -1,0 +1,238 @@
+{
+ "title": "trott",
+ "fronts": [
+  "references/faces/trott/01-front-parliament.jpg",
+  "references/faces/trott/05-front-standard-speech.jpg",
+  "references/faces/trott/06-front-parliamenttv-17dec.jpg",
+  "references/faces/trott/02-front-bbc-radio4.jpg"
+ ],
+ "tq": [
+  "references/faces/trott/03-tq-bbc.jpg",
+  "references/faces/trott/04-tq-bbc-verify.jpg"
+ ],
+ "unsure": [
+  "mouth_wide",
+  "philtrum",
+  "forehead_wide"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.1154,
+   "crows_feet": 0.0404,
+   "eye_bags": 0.1036,
+   "forehead": 0.0108,
+   "marionette": 0.1416,
+   "cheek_hollow": 0.0207
+  },
+  "strength": {
+   "nasolabial": 0.64,
+   "crows_feet": 0.23,
+   "eye_bags": 0.09,
+   "forehead": 0.0,
+   "marionette": 0.85,
+   "cheek_hollow": 0.01
+  },
+  "rank": {
+   "nasolabial": "9 of 13",
+   "crows_feet": "9 of 13",
+   "eye_bags": "8 of 13",
+   "forehead": "6 of 13",
+   "marionette": "13 of 13",
+   "cheek_hollow": "9 of 13"
+  },
+  "age": "42",
+  "age_factor": 0.68,
+  "fold_out": 0.107,
+  "boost": 0.35
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.77,
+  "sock": 0.47,
+  "iris_r": 1.33,
+  "pupil_r": 0.57,
+  "iris": [
+   64,
+   43,
+   45
+  ],
+  "shade": 0.67
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   216,
+   183,
+   157
+  ],
+  "hair": [
+   116,
+   97,
+   77
+  ],
+  "lip": [
+   187,
+   107,
+   98
+  ],
+  "brow": [
+   78,
+   50,
+   34
+  ],
+  "cloth": [
+   50,
+   46,
+   47
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a wide mouth, a short gap from nose to lip, a narrow forehead (as the photo)",
+   "measures": {
+    "face_wide": 0.7718672325925433,
+    "jaw_wide": 0.8147574924954293,
+    "forehead_wide": 0.8825796666043675,
+    "eyes_apart": 1.1558167682256786,
+    "eye_size": 0.20808236886398335,
+    "eye_open": 0.38016458609832493,
+    "eye_tilt": 6.265714740526466,
+    "brow_high": 0.4022973139765462,
+    "brow_slope": -6.882353904347858,
+    "nose_long": 0.5055607994566489,
+    "nose_wide": 0.6532117998755598,
+    "mouth_wide": 1.0012297894612825,
+    "lip_top": 0.08647633207448903,
+    "lip_low": 0.031163268079380413,
+    "philtrum": 0.06037858801812147,
+    "chin_long": 0.34348845708888015
+   },
+   "score": 90.98511366563557,
+   "good": 7,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "mouth wide half as far, philtrum half as far, forehead wide half as far",
+   "measures": {
+    "face_wide": 0.7476935329749433,
+    "jaw_wide": 0.81750300935614,
+    "forehead_wide": 0.9442952784480022,
+    "eyes_apart": 1.2845587766676048,
+    "eye_size": 0.2032018180992089,
+    "eye_open": 0.35917710618179133,
+    "eye_tilt": 7.6357882522153115,
+    "brow_high": 0.4327685300130694,
+    "brow_slope": -8.21749098697779,
+    "nose_long": 0.5158535240037978,
+    "nose_wide": 0.7131534512854479,
+    "mouth_wide": 0.9583597618130497,
+    "lip_top": 0.10631031601083639,
+    "lip_low": 0.12638136660909727,
+    "philtrum": 0.08606128174045503,
+    "chin_long": 0.28242765614467896
+   },
+   "score": 84.64987684754597,
+   "good": 7,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "mouth wide further, philtrum further, forehead wide further",
+   "measures": {
+    "face_wide": 0.7880782771752941,
+    "jaw_wide": 0.842334027511994,
+    "forehead_wide": 0.8791855038587318,
+    "eyes_apart": 1.101712364434448,
+    "eye_size": 0.2118808097213727,
+    "eye_open": 0.26728292847281104,
+    "eye_tilt": 7.385403532818846,
+    "brow_high": 0.4183867534839294,
+    "brow_slope": -7.161592335172501,
+    "nose_long": 0.5138181887130001,
+    "nose_wide": 0.6400482814980776,
+    "mouth_wide": 1.093235640515874,
+    "lip_top": 0.09771959665759937,
+    "lip_low": 0.11176319724490999,
+    "philtrum": 0.0582353134008408,
+    "chin_long": 0.2565707583149643
+   },
+   "score": 82.24542660068707,
+   "good": 8,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -1.35,
+  "jaw_wide": -0.62,
+  "forehead_wide": -0.97,
+  "eyes_apart": -1.25,
+  "eye_size": 1.48,
+  "eye_open": 0.51,
+  "eye_tilt": 1.05,
+  "brow_high": -0.76,
+  "brow_slope": 0.13,
+  "nose_long": 0.2,
+  "nose_wide": 0.69,
+  "mouth_wide": 1.92,
+  "lip_top": -0.04,
+  "lip_low": 0.25,
+  "philtrum": -1.04,
+  "chin_long": -1.58
+ },
+ "shapes_card": {
+  "hair_top": 0.5035652800738176,
+  "hair_wide": 2.1872883019800065,
+  "hairline": 0.13457739074807637,
+  "fringe": 0.2153558052434457,
+  "hair_rgb": [
+   120,
+   97,
+   73
+  ],
+  "hair_below_ears": 1.0009876020487203,
+  "skin_rgb": [
+   230,
+   194,
+   160
+  ],
+  "beard": 0.26,
+  "moustache": 0.62,
+  "glasses": 0.0,
+  "skin_face": [
+   211,
+   173,
+   143
+  ]
+ },
+ "hair_piece": "long",
+ "skin_way": "face",
+ "picked": "A",
+ "picked_by": "the face tool; Sam passed it on the Commons cast sheet (19 Dec)",
+ "brow": {
+  "high": 0.363,
+  "peak": 0.694,
+  "photos": [
+   "references/faces/trott/01-front-parliament.jpg",
+   "references/faces/trott/05-front-standard-speech.jpg",
+   "references/faces/trott/06-front-parliamenttv-17dec.jpg",
+   "references/faces/trott/02-front-bbc-radio4.jpg"
+  ]
+ },
+ "age_note": "chat 6: boost 0.35 (hunt 2 still read her older), the critique and both namers read her (42) as much older / a man from the cheek lines"
+}

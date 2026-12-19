@@ -2149,3 +2149,27 @@ def gesture_ends_without_a_snap():
     if abs(end - after) > 0.05:
         out.append(f'a sigh jumps back when it ends (nod {end:.2f} -> {after:.2f})')
     return not out, '; '.join(out) or 'every gesture ends at rest or held; the startle flinches first and never freezes'
+
+
+@test
+def face_tool_people_keep_their_clothes():
+    """Commons chat 6 (19 Dec): a face tool person's line lost a colour again (Trott's 'outfit: dress 92 34 62' drew
+    the body's default red dress with purple sleeves; before it, Dumbsday's hair colour and Patriots 5's shoes). Every
+    colour a people line gives a face tool person reaches the drawing, and 'wears glasses' comes from any photo that
+    shows them (facepick.glasses_any: Burghart's and the Speaker's first photo had none)."""
+    import people
+    import facepick
+    out = []
+    txt = ('# t: test\nhead: house trott, hair long, look detail\nhouse: cut cm_trott\nhair colour: 156 120 86\n'
+           'outfit: dress 92 34 62, shoes 20 22 24\nbody: 1.7 m, woman, shoulders 134\n')
+    d = people.parse(txt)['t']
+    sp = people.person(dict(d, name='t'))
+    for k, want in (('dress', (92, 34, 62)), ('jacket', (92, 34, 62)), ('hair_c', (156, 120, 86)), ('shoe', (20, 22, 24))):
+        if tuple(sp.get(k) or ()) != want:
+            out.append(f'{k} {sp.get(k)} (the line says {want})')
+    if not hasattr(facepick, 'glasses_any'):
+        out.append('facepick has no glasses_any (glasses from a later photo)')
+    import inspect
+    if 'glasses_any' not in inspect.getsource(facepick.make) or 'glasses_any' not in inspect.getsource(facepick.redraw):
+        out.append("`--says glasses=yes` does not look past the first photo in make and redraw")
+    return not out, '; '.join(out) or 'the dress, jacket, hair and shoe colours reach a face tool person; glasses from any photo'
