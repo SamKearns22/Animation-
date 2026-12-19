@@ -362,3 +362,7 @@ Reading (Claude, 19 Dec):
 - Weak spots: TikTok comments (0.95 per 1,000, target 5+; Instagram drew 63) and followers (1.6 per 1,000, target 3+):
   people send it on but don't follow. Both police films (this and Power Crime Action) are among the channel's best: the
   same two officers on a new call-out is the clearest recurring series we have (roadmap Stage 1).
+
+Update (Sam's message, Sat 19 Dec, later the same day): Coplifting is now over 40K views on Instagram and over 40K on
+TikTok (so 80K+ together). TikTok has gone from 15.8K to 40K+ since 14:17: the biggest TikTok film so far, double
+Bingo Bingo (20.2K). Exact figures not sent.
