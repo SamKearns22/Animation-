@@ -136,7 +136,7 @@ def thor_cape(sp, j=None, secs=2.5):
     import cloth as CL
     j = j or V.standing(sp)
     fr = CL.Frame.facing(0.0, 1.45, 0.0, 0.0)
-    c = CL.cape(j, length=1.12, top_w=0.72, hem_w=0.98, span=1.02, colour=CAPE_RED, lining=CAPE_LINING, name='thor cape')
+    c = CL.cape(j, length=1.12, top_w=0.72, hem_w=0.98, span=1.02, rise=55.0, colour=CAPE_RED, lining=CAPE_LINING, name='thor cape')
     c.start(fr, j)
     c.run(lambda tt: (fr, j, np.zeros(3)), -secs, 0.0, keep=False)
     return [(c, c.body_points(fr))]

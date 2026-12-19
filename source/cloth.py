@@ -526,7 +526,7 @@ def _flare(top_w, hem_w, r, rows):
 
 
 def cape(j, length=1.04, top_w=0.62, hem_w=1.30, rows=16, cols=15, colour=(176, 46, 44), lining=None,
-         name='cape', span=0.78, back=92.0, folds=4):
+         name='cape', span=0.78, back=92.0, folds=4, rise=0.0):
     """A cape hanging from the shoulders: pinned along the shoulder tops (span: the share of the shoulder width the
     pins reach out to) and round behind the neck, down the back to the calves (length m). The cut (the flat pattern)
     is top_w across at the top and hem_w at the hem (m): wider than the pins are apart, so it is GATHERED at the
@@ -540,10 +540,10 @@ def cape(j, length=1.04, top_w=0.62, hem_w=1.30, rows=16, cols=15, colour=(176, 
         for c in range(cols):
             u = c / (cols - 1)                                    # 0 = left end, 1 = right end
             x = (shL[0] + (shR[0] - shL[0]) * u) * span
-            yb = (shL[1] + (shR[1] - shL[1]) * u) - 40.0          # the shoulder's top
+            yb = (shL[1] + (shR[1] - shL[1]) * u) - 40.0 - rise   # the shoulder's top (rise: a collar standing above it)
             k = math.sin(math.pi * u) ** 0.5                      # round the back of the neck
             z = -55.0 - (back - 55.0) * k
-            out.append(V.leaned((x, yb + 6.0 * k, z), lean))
+            out.append(V.leaned((x, yb + 6.0 * k - rise * 0.6 * k, z), lean))
         return on_body(np.array(out, float), jj)
 
     top = pin_at(j)
