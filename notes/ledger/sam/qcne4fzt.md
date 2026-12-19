@@ -20,3 +20,7 @@ Override kit tests, you only do those at the end of a film, don't you?
 I've told the render that to stop until all film fixes are in and you're actually ready to go.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T21:27:04
+Why is this so terrible?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
