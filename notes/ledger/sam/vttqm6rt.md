@@ -10,3 +10,6 @@ Thor's eyebrows arch diagonally downwards until they are below his eye -- please
 ### 2026-12-19T20:33:32
 If it's quicker to get to the next animatic, split this work into other chats that can work on the notes in synchronicity
 
+### 2026-12-19T21:01:04
+Yes keep them? What else is left to do
+
