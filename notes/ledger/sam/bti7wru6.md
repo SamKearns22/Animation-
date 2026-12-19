@@ -32,3 +32,12 @@ Render animatic = produce animatic and then run checks. I need to see what the o
 ?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:18:37
+Hahaha brilliant.
+
+Okay, we need to beep out the swear words, which should be standard practice, please investigate why that didn't kick in like it used to. Wank, shit, fucking etc.
+
+The opening shot -- for some reason all the heroes are sliding towards us across the ground? Can you investigate why that is happening please.
+
+Continue with your other fixes.
+
