@@ -16,7 +16,19 @@
   "jaw_wide"
  ],
  "gain": 1.6,
- "glasses": null,
+ "glasses": {
+  "cx": 0.30679273780026284,
+  "w": 2.737744825030137,
+  "top": -0.5075411936649512,
+  "bot": 0.8827765569166033,
+  "rim_w": 0.16683813006978654,
+  "colr": [
+   29,
+   19,
+   18
+  ],
+  "from": "references/faces/burghart/04-front-bbc.jpg"
+ },
  "beard": false,
  "age": {
   "depth": {
@@ -232,5 +244,8 @@
    "references/faces/burghart/06-front-bbc-c.jpg",
    "references/faces/burghart/07-front-parliamenttv-17dec.jpg"
   ]
+ },
+ "says": {
+  "glasses": "yes"
  }
 }

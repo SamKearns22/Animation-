@@ -28,7 +28,7 @@ SHOWN = {'burnham': 'Andy Burnham', 'healey': 'John Healey', 'haigh': 'Louise Ha
          'mahmood': 'Shabana Mahmood', 'powell': 'Lucy Powell', 'badenoch': 'Kemi Badenoch',
          'burghart': 'Alex Burghart', 'trott': 'Laura Trott', 'speaker': 'Sir Lindsay Hoyle (Speaker)'}
 FINISHED = ('burnham', 'badenoch')               # Sam's heads from earlier films: drawn from their picks, unchanged
-PICKS = dict(healey='B', haigh='B', rayner='A', mahmood='B', powell='C', burghart='A', trott='A', speaker='A')   # this chat's picks (likeness score, first in every line-up; filed in pick/)
+PICKS = dict(healey='B', haigh='B', rayner='A', mahmood='B', powell='A', burghart='A', trott='A', speaker='A')   # the picks (likeness score, first in every line-up; filed in pick/; Powell A not C: chat 6, C read as a man)
 
 
 def face(n):

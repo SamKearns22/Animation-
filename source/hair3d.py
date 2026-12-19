@@ -30,6 +30,8 @@ back of the head; + is our right when he faces us):
   loose  (n, length, seed)  loose ends: short strands springing out of the top and sides, drawn where they stand
                      off the hair against the background
   smooth n           the outline's smoothing (more: less smoothed; 90 as before)
+  bare   [(deg, v)]  a bald pate (Commons chat 6): no hair above this row, so the hair is a band round the sides and
+                     back from the temples (a row below the edge's: no hair at that angle at all)
 A cut is the person's own: seen mirrored (the film draws a person turned to our left as the right turn flipped),
 draw() mirrors the cut first, so a side parting stays on its own side.
 
@@ -297,6 +299,8 @@ class Solid:
             t = t * (1 + tufts[0] * _lumps(sg * P2, V, tufts[2]) * (0.35 + 0.65 * s) * (1 - (1 - fr) * s))
         t = np.maximum(t, 0.006)
         d = edge[None, :] - V
+        if 'bare' in cut:                                   # (Commons chat 6, Healey) a bald pate: no hair above this
+            d = np.minimum(d, V - _table(cut['bare'], psi)[None, :])   # row, a band round the sides and back
         ramp = cut['ramp']
         g = cut.get('grown')
         if g and g.get('ramp'):                             # (hairline rollout, 19 Dec) a grown hairline thins over a
@@ -614,7 +618,8 @@ def _curtain(S, c, sg):
             o2 /= np.maximum(np.linalg.norm(o2, axis=-1, keepdims=True), 1e-9)
             k = amp * (0.25 + 0.75 * s) * np.sin(2 * np.pi * (v - v[0]) / per + ph) * _smooth01(s / 0.15)
             x, z = x + o2[:, 0] * k, z + o2[:, 1] * k
-        th = (th0 + flare * s) * (1 - 0.85 * _smooth01((s - 0.75) / 0.25))   # the ends thin out
+        th = (th0 + flare * s) * (1 - (0.55 if c.get('blunt') else 0.85) * _smooth01((s - 0.75) / 0.25))   # the
+        # ends thin out (a bob's are cut blunt: `blunt`, Commons chat 6, Powell)
         out = np.stack([x - z0 * 0, z - z0], -1)
         out /= np.maximum(np.linalg.norm(out, axis=-1, keepdims=True), 1e-9)
         for k in np.linspace(0.0, 1.0, 5):
@@ -1460,7 +1465,9 @@ def measure(sp, yaws=CHECK_YAWS):
     """Each view's hair read off the drawn pixels: {yaw: dict(top, low, ink, bits)} in face heights from the hair's
     top: its top over the eyes (the glasses' line), its lowest row, ink inside it, separate pieces of hair."""
     import bob3d
-    hc = np.array(sp['hair_c'])
+    if np.abs(np.array(sp['hair_c']) - np.array(INK)).sum() < 200:   # (Commons chat 6) dark hair's own shading read
+        sp = dict(sp, hair_c=(170, 130, 90))              # as ink (Mahmood: 600,000 px): the shape is what is checked,
+    hc = np.array(sp['hair_c'])                           # so dark hair is drawn here in a light stand-in colour
     out = {}
     bare = {}
     if sp.get('kit_house', {}).get('glasses'):            # the same views drawn without the glasses
@@ -1516,7 +1523,8 @@ def faults(sp, yaws=CHECK_YAWS):
             continue
         if g['ink'] > 30:
             out.append(f"{yaw} degrees: lines inside the hair ({g['ink']} px of ink): one shape has one outline")
-        if g['bits'] > 1:
+        bald = 'bare' in (_cut_of(sp) or {})              # a bald pate's band: its two sides from the front
+        if g['bits'] > (2 if bald else 1):
             out.append(f"{yaw} degrees: the hair in {g['bits']} pieces")
         if g['width'] > 1.25:
             out.append(f"{yaw} degrees: the hair {g['width']:.2f} face heights wide (a shelf)")
@@ -1529,6 +1537,12 @@ def faults(sp, yaws=CHECK_YAWS):
 # films whose people were drawn before rule 97 (3 Dec): they keep their hair as it was passed
 BEFORE_SOLID_HAIR = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
                      'patriots5', 'protest-tiers')
+
+
+def _cut_of(sp):
+    """The person's solid cut (a dict), or None."""
+    c = (sp.get('kit_house') or {}).get('cut') or sp.get('hair_cut')
+    return CUTS.get(c) if isinstance(c, str) else c
 
 
 def covers_ears(cut, below=0.5):
@@ -1773,4 +1787,21 @@ CUTS['cm_mahmood'] = dict(CUTS['long_b'], part=(0.03, 0.03, 0.03), lean=0.0, edg
                           long=dict(CUTS['long_b']['long'], side=2.2, back=2.3, front=(0.3, 0.3), frame=0.12))
 CUTS['cm_trott'] = dict(CUTS['long_b'], part=(0.0, 0.03, 0.03), lean=0.0, edge_side=[(0, 0.0), (180, 0.0)],
                         long=dict(CUTS['long_b']['long'], side=2.35, back=2.4, front=(0.34, 0.34), frame=0.2,
-                                  wave=(0.06, 0.5, 8), tips=(0.1, 26, 7)))
+                                  wave=(0.1, 0.42, 8), tips=(0.1, 26, 7)))   # (chat 6: the wave fuller, read as straight)
+#   cm_powell   Lucy Powell (build chat 6): dark brown, a full bob to the jaw, parted to her right with a fringe swept
+#               across to her left; full at the crown and sides, the ends blunt (a cut line, not thinned tips), all of
+#               it behind the shoulders (a bob, not long hair: the flat `bob` piece broke when turned, chat 5 fault 2)
+CUTS['cm_powell'] = dict(CUTS['long_b'], part=(-0.13, 0.03, 0.03), lean=0.12, sweep=0.6,
+                         edge_side=[(-60, 0.0), (-30, 0.02), (-14, 0.07), (0, 0.13), (14, 0.17), (28, 0.15), (42, 0.08),
+                                    (56, 0.02), (70, 0.0), (180, 0.0)],
+                         bumps=[(20, 0.05, 0.02, 30, 0.08), (65, 0.3, 0.02, 30, 0.25), (-65, 0.3, 0.02, 30, 0.25)],
+                         tufts=(0.12, 0.012, 4), loose=(4, 0.04, 4),
+                         long=dict(CUTS['long_b']['long'], side=0.97, back=1.0, thick=0.065, flare=0.0, drape=(0.05, 0.08),
+                                   front=(0.0, 0.0), frame=0.12, tips=(0.03, 30, 4), blunt=True))
+#   cm_healey   John Healey (build chat 6): bald on top, short grey hair cut close in a band from the temples round
+#               over the ears to the back of the head (the flat bald piece's side patch broke when turned, fault 5)
+CUTS['cm_healey'] = _cut('crop', 0.35, 0.45, bare=[(0, 9.0), (52, 9.0), (60, 0.1), (72, 0.04), (90, 0.03), (120, 0.04),
+                                                   (150, 0.02), (180, 0.0)],
+                         edge=[(0, 0.5), (52, 0.5), (60, 0.2), (72, 0.26), (88, 0.27), (102, 0.29), (118, 0.4),
+                               (145, 0.55), (180, 0.6)], ramp=0.05, tufts=(0.1, 0.01, 3), loose=(0, 0.0, 3),
+                         grown=dict(angle=64))

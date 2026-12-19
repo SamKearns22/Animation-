@@ -1,0 +1,76 @@
+== critique, round 1 pass 1 (2026-12-19): 9 fault(s), 1 can't tell
+-- look.md --
+1: Two views of a dark-haired man, glasses, black suit, red tie; neutral. No words.
+2: Two views of a bald man, navy suit, red tie; neutral, small grey ear patch. No words.
+3: Two views of a brown-haired woman, red jacket, black top; neutral. No words.
+4: Two views of a red-haired woman with fringe, glasses, cream blouse; neutral. No words.
+5: Two views of a long black-haired woman, black jacket, purple top; neutral. No words.
+6: Two views of a brown-haired woman, brown jacket, black top; neutral. No words.
+7: Two views of a dark-skinned woman, hair up, red top, cream collar; neutral. No words.
+8: Two views of a dark-haired man, glasses, navy suit, dark tie; neutral. No words.
+9: Two views of a long light-brown-haired woman, maroon top; neutral. No words.
+10: Two views of a grey-haired man, glasses, black suit, blue tie; neutral. No words.
+-- result.md --
+## Faults
+FAULT P4 [9]: hair and clothes - hair is straight, reference is long and wavy; top is maroon, brief says purple dress; face drawn with heavy age lines, references are young.
+FAULT P4 [7]: skin is mid-brown, references are much deeper; top is bright red, brief says rust suit and references show navy.
+FAULT P4 [3]: hair is light tan-brown, brief says auburn; reads as plain brown.
+FAULT P4 [6]: skin is a dull grey-taupe, references are fair/olive; looks muddy.
+FAULT P4 [2]: grey side hair is a small tuft front on but a big smudge-like patch turned; the two views disagree and the patch hides the ear.
+FAULT P4 [1]: grey side hair appears only in the turned view, none front on.
+FAULT P4 [4]: mouth is large full lips front on, small pursed mouth turned; glasses frames thinner than references.
+FAULT P15 P8 [1, 8, 10]: turned view - glasses frame runs past the cheek outline on the far side, so the lens sits off the face like a second front eye.
+FAULT P13 [2, 8, 10]: turned view - small stray "V" tick under the tie at the collar, not in the front view. CAN'T TELL on 1: a close crop of its turned collar would show it.
+CAN'T TELL P15 [7]: far eye sits very near the head edge; a full-size crop of the turned face would show if it is a profile eye.
+
+## Checked
+1-10
+
+## Cold look
+Missed or wrong against brief.md: the sheet carries no names, so none of the ten can be told apart except by hair and clothes. I did not catch that 3's hair is not auburn, that 7 is meant to be in a rust suit with a bun (front view shows no bun, and dark strands hang beside the neck), or that 9 should be a purple dress with wavy hair. I called 2's grey patch an "ear patch", which shows it reads as something other than hair.
+
+## Not on the list
+- The pink or dark inverted triangle at the neckline of 3, 4, 5 and 6 reads as a warning sign or logo, not a top. suggested line: "Every garment detail reads as clothing at phone size."
+- All faces are blank and neutral, so none can be told apart by feeling. suggested line: "Each head has its own recognisable expression or pose, not only a copy of the template."
+- Turned bodies are nearly front on with only the head turned. suggested line: "Shoulders turn with the head in every turned view."
+- Hair-edge cut-outs look cropped (7, 9). suggested line: "Hair outlines are clean and match the reference length."
+- Faces share one template, so likeness depends on hair alone. suggested line: "Face shape, nose and jaw differ between people as in the references."
+
+== critique, round 1 pass 2 (2026-12-19): 7 fault(s), 2 can't tell
+-- look.md --
+1: Man, dark hair, round glasses, black suit, red tie; front and three-quarter views, neutral.
+2: Bald man, navy suit, red tie; front and three-quarter views, grey patch at ear, neutral.
+3: Woman, long auburn hair, red jacket, black top; front and three-quarter views, neutral.
+4: Woman, orange fringe hair, round glasses, cream blouse; front and three-quarter views, neutral.
+5: Woman, long black hair, black jacket, purple top; front and three-quarter views, neutral.
+6: Woman, brown bob hair, brown jacket, black top; front and three-quarter views, neutral.
+7: Dark-skinned woman, black hair up, red top, cream collar; front and three-quarter views, neutral.
+8: Man, dark brown hair, glasses, navy suit, navy tie; front and three-quarter views, neutral.
+9: Woman, long light-brown hair, purple top; front and three-quarter views, neutral.
+10: Older man, grey hair, thin glasses, black suit, blue tie; front and three-quarter views, neutral.
+-- result.md --
+## Faults
+FAULT P4 P7 [7]: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.
+FAULT P4 [6]: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair.
+FAULT P4 [9]: hair is straight, not wavy; fixed face lines (cheek and mouth creases) age her well beyond the references.
+FAULT P4 [2]: turned view - grey patch over the ear is a flat blob that covers the ear and reads as a smudge or earmuff; front view shows only two small tufts, so the two views do not match.
+FAULT P13 [2, 8, 10]: turned view - stray "V" tick marks under the tie knot; tie sits at body centre while head is turned (also P8 on 1).
+FAULT P4 [4]: brief says white suit; ours is a cream blouse with a pink triangle, no suit jacket. Mouth is much bigger and fuller than any reference.
+FAULT P4 [1]: grey side hair appears only on the turned view, not the front view.
+CAN'T TELL P11 [2, 8]: neck looks long and thin against the head; a full-size head-and-neck crop beside the body would show it.
+CAN'T TELL P14 [1-10]: eye shine and pupil edges at phone size; a full-size crop of each turned eye would show whether they stay inside the outline.
+
+## Checked
+1-10
+
+## Cold look
+look.md matched the brief on people and hair but I called 4 a "cream blouse" (brief: white suit), 7 a "red top" (brief: rust suit) and 9 a "purple top" (brief: dress); I never noticed 6's hair was longer than a bob, nor the missing bun on 7. I missed the stray ticks at the ties. I named no real person.
+
+## Not on the list
+Same face template on every head (same nose, mouth, ear): the people look alike. suggested line: P16 heads differ from each other in shape, nose and mouth as the references do.
+Turned views are three-quarter, not true profile, so P15 cannot be judged. suggested line: A5 state whether turned means three-quarter or profile.
+Skin tone does not always match the references (8 pale pink-grey, 2 pink). suggested line: P17 skin colour sampled against the references.
+Ages: lined faces on young sitters (9). suggested line: P18 apparent age matches the reference.
+
+critique, pass 2: faults fixed as one list: Trott: purple dress, fuller wave, softer age lines; Haigh auburn; Powell warmer skin, bob to the jaw, pick A (C read as a man); Burnham and Badenoch are Sam's finished heads, unchanged; Healey's band is one solid shape (front sees its edge); turned-collar tick and Rayner's mouth are the kit's, left; left open: ['7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.', '6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair.']
+

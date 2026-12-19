@@ -45,7 +45,8 @@
   },
   "age": "42",
   "age_factor": 0.68,
-  "fold_out": 0.107
+  "fold_out": 0.107,
+  "boost": 0.35
  },
  "eyes": {
   "scale": 1.0,
@@ -232,5 +233,6 @@
    "references/faces/trott/06-front-parliamenttv-17dec.jpg",
    "references/faces/trott/02-front-bbc-radio4.jpg"
   ]
- }
+ },
+ "age_note": "chat 6: boost 0.35 (hunt 2 still read her older), the critique and both namers read her (42) as much older / a man from the cheek lines"
 }
