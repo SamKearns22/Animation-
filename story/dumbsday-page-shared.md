@@ -46,65 +46,68 @@
 - 208: BLACK_AT (data)
 - 214: `heard` The words of line ln as heard in its take, [(start, end, word)] in film seconds, or None (no take).
 - 224: `SPOKEN` The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure).
-- 229: `_lips` 
-- 236: TRACK (data)
-- 237: BLINKS (data)
-- 240: `shot_of` 
-- 244: `cam_for` The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster shot's is the ride ¦ 's own rig ahead of the train (coaster.camera, proven in the practice chat).
-- 259: SWEEP (data)
-- 264: `sweep_cam` Shot 1's camera: plan cam L moved in along its own line of sight, eased over the shot (a slow push, never a ¦ jump), its aim drifting towards Steve.
-- 285: ACT_ID (data)
-- 286: ACT_SPAN (data)
-- 287: T (data)
-- 292: `act_of` 
-- 296: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its ¦ letters, as mouths.track spreads the lips); Sam's takes replace this.
-- 324: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit). ¦ Doom: his own drawing's build (a mask: no lips, no blinks).
-- 337: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
-- 351: `_acting_side` 
-- 364: _MOVES (data)
-- 367: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
-- 379: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling ¦ from the passed set) where the shot has a block for them.
-- 386: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
-- 397: `_at` 
-- 405: ACTION (data)
-- 416: KNEEL (data)
-- 417: NO_AIM (data)
-- 418: WIDE_OF (data)
-- 419: WIDE (data)
-- 428: GUARD (data)
-- 438: ON_HEAD (data)
-- 440: HEADK (data)
-- 441: _ARMS_KEPT (data)
-- 444: `_aim` A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks ¦ (views.project: a body-frame direction (sin rel, 0, cos rel) is the head's forward).
-- 452: `_aim_world` A world direction turned deg degrees about the vertical.
-- 458: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw  ¦ at which a head looks into the lens; body: the body's view yaw before the turn. Returns (joints, head view yaw).
-- 507: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
-- 519: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance; ¦ Steve holds Mjolnir and Sam Wilson the shield (each placed at the hand as drawn, checked by the touching tool).
-- 607: `_shield_up` Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm ¦ held across his chest, the fist in front of his breastbone; the moves file's lowering ("the shield arm lowers a little") kept as a quarter of its drop. Body frame, neck base origin, y down (shoulders 60, hips 450).
-- 617: `ring_level` Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light, ¦ dimming from line 10 (moves s10: "rings dim").
-- 626: `ring_glow` Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze ¦ round the wrist end of each forearm and bright gold bands across it, sized from his drawn scale.
-- 657: NC_BLUE (data)
-- 660: `nc_tail` Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down ¦ behind him, out along the ground beside his crouch and curling up to a spade (arrow-head) tip that flicks slowly. Drawn on its own layer with everything his body covers masked out, so it comes from behind him.
-- 706: _CAPE (data)
-- 709: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on ¦ "turd" (line 3), dying away from "really bad" (line 10, the team melting).
-- 720: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts, ¦ a fresh shape every drawing (12 a second), their reach and number from lightning_level.
-- 763: `_doom_item` 
-- 770: `people_at` 
-- 780: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
-- 788: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde ¦ r (Vetoed's way); the coaster shot from dumbsday_coaster (the practice chat's ride, heroes as the riders).
-- 808: _T (data)
-- 811: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
-- 823: `caption_at` 
-- 827: `overlay` 
-- 837: `frame_image` 
-- 841: `soundtrack` 
-- 861: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
-- 896: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
-- 909: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
-- 919: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the ¦ eyelines; then the moves library's own checks and the NEW gestures' records (dumbsday_moves). Returns faults.
-- 943: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py ¦ (PAPER=1 python3 source/dumbsday_costume_sheet.py OUT all 260); the template's A/B sheet is gone.
-- 951: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
-- 962: `main` 
+- 229: `_set_bleeps` 
+- 234: `_lips` 
+- 241: TRACK (data)
+- 242: BLINKS (data)
+- 245: `shot_of` 
+- 249: `cam_for` The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster shot's is the ride ¦ 's own rig ahead of the train (coaster.camera, proven in the practice chat).
+- 264: SWEEP (data)
+- 269: `sweep_cam` Shot 1's camera: plan cam L moved in along its own line of sight, eased over the shot (a slow push, never a ¦ jump), its aim drifting towards Steve.
+- 290: ACT_ID (data)
+- 291: ACT_SPAN (data)
+- 292: T (data)
+- 297: `act_of` 
+- 301: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its ¦ letters, as mouths.track spreads the lips); Sam's takes replace this.
+- 329: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit). ¦ Doom: his own drawing's build (a mask: no lips, no blinks).
+- 342: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
+- 356: `_acting_side` 
+- 369: _MOVES (data)
+- 372: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
+- 384: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling ¦ from the passed set) where the shot has a block for them.
+- 391: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
+- 402: `_at` 
+- 410: ACTION (data)
+- 421: KNEEL (data)
+- 422: NO_AIM (data)
+- 423: WIDE_OF (data)
+- 424: WIDE (data)
+- 433: GUARD (data)
+- 443: ON_HEAD (data)
+- 445: HEADK (data)
+- 446: _ARMS_KEPT (data)
+- 449: `_aim` A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks ¦ (views.project: a body-frame direction (sin rel, 0, cos rel) is the head's forward).
+- 457: `_aim_world` A world direction turned deg degrees about the vertical.
+- 463: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw  ¦ at which a head looks into the lens; body: the body's view yaw before the turn. Returns (joints, head view yaw).
+- 512: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
+- 524: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance; ¦ Steve holds Mjolnir and Sam Wilson the shield (each placed at the hand as drawn, checked by the touching tool).
+- 612: `_shield_up` Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm ¦ held across his chest, the fist in front of his breastbone; the moves file's lowering ("the shield arm lowers a little") kept as a quarter of its drop. Body frame, neck base origin, y down (shoulders 60, hips 450).
+- 622: `ring_level` Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light, ¦ dimming from line 10 (moves s10: "rings dim").
+- 631: `ring_glow` Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze ¦ round the wrist end of each forearm and bright gold bands across it, sized from his drawn scale.
+- 662: NC_BLUE (data)
+- 665: `nc_tail` Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down ¦ behind him, out along the ground beside his crouch and curling up to a spade (arrow-head) tip that flicks slowly. Drawn on its own layer with everything his body covers masked out, so it comes from behind him.
+- 711: _CAPE (data)
+- 714: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on ¦ "turd" (line 3), dying away from "really bad" (line 10, the team melting).
+- 725: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts, ¦ a fresh shape every drawing (12 a second), their reach and number from lightning_level.
+- 768: `_doom_item` 
+- 775: `people_at` 
+- 785: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
+- 793: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde ¦ r (Vetoed's way); the coaster shot from dumbsday_coaster (the practice chat's ride, heroes as the riders).
+- 813: _T (data)
+- 816: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
+- 828: `caption_at` 
+- 832: `overlay` 
+- 842: `frame_image` 
+- 846: `bleep_spans_of` Where each swear is heard in line ln's take, [(start, end)] seconds into the take, from the saved word times.
+- 854: `bleeped` The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped).
+- 868: `soundtrack` 
+- 888: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
+- 923: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
+- 936: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
+- 946: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the ¦ eyelines; then the moves library's own checks and the NEW gestures' records (dumbsday_moves). Returns faults.
+- 970: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py ¦ (PAPER=1 python3 source/dumbsday_costume_sheet.py OUT all 260); the template's A/B sheet is gone.
+- 978: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 989: `main` 
 
 ## +dumbsday_coaster.py (more of the same file, for a whole-project find)
 - 1: (the file) Dumbsday, shot 11: the coaster ride (the practice chat's ride, coaster.py and coaster_practice.py, passed by Sam 18 Dec), with the heroes in place of the grey riders and the bright sunny theme park Sam picked (Q5: 1) in place of the practice's grey field. Front row: Steve and Doom (Sam's Q6); row 2: Thor (his red cape, the practice's cape) and Reed; two more cars behind for the other seven (animatic chat 1). python3 source/dumbsday_coaster.py still OUT.jpg T [T ...] stills at these shot times (0-5 s)
@@ -1669,7 +1672,7 @@
 - 345: HAIRLINE_SLACK (data)
 - 348: `head_overlay` Each front photo with the drawn head laid over: the face outline (yellow) and the hair's edge (cyan).
 
-## facehouse_b.py (1339 lines)
+## facehouse_b.py (1342 lines)
 - 1: (the file) PART OF facehouse.py (cost-spike fix 5c): runs inside facehouse (one module, parts.py); import facehouse, never this file. It holds the old facehouse.py lines 351-1181: the brows checked. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _photo_brows() .... One front photo's brows: each brow's MIDDLE LINE over the eye's middle above the upp browcheck() ....... The drawn brows against the person's own (chat 10, Sam on Kemi: "her eyebrows are re house_tone() ...... The photo's colour moved k of the way to the nearest house skin tone at the same lig face_layout() ..... The layout the head is drawn on: the pick's measures, the brows kept their measured _cheek() .......... The face's widest half width from the temples to the jaw (the cheeks), from (v, half feature_scale() ... Chat 17: the face's width against its features. The features are laid out on the pic proportions() ..... The drawn head's proportion factors from the person's card (z-scores against real fa _smooth() ......... drawn_head() ...... The measured head (measure_head()) as the drawing uses it: rows (v, face half width, _sil() ............ The head's measured silhouette (hair and skin) half width at row v. _brow_gap() ....... The drawn brow's middle line over the eye's middle, above the drawn upper lid, in ey _peak() ........... Where the brow peaks (eye widths out from the eye's middle): the photos' own (browch house_head() ...... The people kit's head part 'house': sp['kit_house'] holds the pick (load()), the loo _head() ........... _tipped_front() ... The solid head (turnhead.TurnFace, looking straight at us) tipped sp['pitch3d'] degr _focus_room() ..... How far the far eye, brow and lens may slide under focus: the outline's half width a ears() ............ The house ears (FA.ears); `ear_k` in the person's lines (Milburn chat 5, McFadden's) _ear_L() .......... The ears sit on the face's edge: the measured head's own (chat 17: on the house widt _eye() ............ The person's own eye line (eye_scale, liner), else the measured head's (HEAD_EYES), stubble() ......... A measured beard as the house draws stubble (blessed_walliams.beard made general, ch beard() ........... The pick's beard: a solid short full beard where its lines say style 'short' (new pi short_beard() ..... B1 (replay test 2, Sam's Y, 27 Nov: El-Sayed's beard drawn as stubble with skin thro lashes() .......... Long dark lashes along each upper lid, longest at the outer corner (chat 8: Burnham' sockets() ......... The socket shade (the test's, kept for the 'detail' look): one flat crescent of dark _swept_shapes() ... The swept hair's pieces in face units: the two clipped sides, the cap (tufted top an _swept_measured() .. Chat 16: the swept hair on the head's measured shape: the cap's outer edge the photo class _Squeeze .... A face frame whose rows above `v0` are squeezed by k towards it (the house hair's st _swept_strokes() .. The strokes brushed up and over, the light on the quiff, the grey flecks (the look ' swept() ........... Short, thick hair brushed up and over to our right into a low quiff (Walliams' hand- bald_shapes() ..... Milburn chat 5 (McFadden): a bald crown, the hair a short clipped fringe at each sid bald() ............ The bald piece: the side fringes (bald_shapes) and a soft shine high on the dome, to bob_shapes() ...... Open Wounds (23 Nov, May): a short layered bob. The mass from a full crown down both _bob_strokes() .... The layers: strokes from the parting sweeping across the fringe and down each side, bob() ............. earrings() ........ Pearl studs at the lobes (`pearls` in the person's lines), drawn over the hair; turn hard_hat() ........ Open Wounds (23 Nov, Kemi on site): a white safety helmet sat on the hair, its brim _hard_hat_parts() .. turned_hat() ...... The helmet from any turned view: a shell over the head's rings (each ring 1.18 times back_shapes() ..... Open Wounds (23 Nov, Blair): grey hair brushed straight back off a high forehead, th _round_strokes() .. The hair's strokes on the side and back of a turned head, drawn on the hair's own su _back_strokes() ... Combed straight back: strokes from the hairline up over the crown, fanning to the si back() ............ tables: SHARP, LOOKS, EYE_OPEN_MIN, LID0, SHAPE_PUSH, PROP_ROWS, SQUARE, SKIN_BIAS, HEAD_EYES, EYE_OPEN_HEAD tables: SHORT_BEARD
 - 52: `_photo_brows` One front photo's brows: each brow's MIDDLE LINE over the eye's middle above the upper lid (159 / 386), and ¦ where the brow PEAKS, found in the pixels (the darkest band in each column, searched round the mesh's brow points, which are a stock shape, not hers), both in eye widths; the points to lay the drawing over. In a small photo (an eye under SHARP pixels wide) the brow is a blur of 3 or 4 pixels: its middle is the mesh's (between 52 and 105 / 282 and 334) and the photo counts only when no sharp one does (chat 10: Kemi's two small photos put 52 mid-brow). The middle line, not the lower edge: the shadow between brow and lid passes for brow in the pixels.
 - 99: SHARP (data)
@@ -1707,37 +1710,37 @@
 - 595: BEARD_GROW (data)
 - 599: `grow_out` A face-unit polyline moved d outward (away from `centre`) along its own normals: a beard's foot over the jaw.
 - 613: `short_beard` B1 (replay test 2, Sam's Y, 27 Nov: El-Sayed's beard drawn as stubble with skin through it read grey-brown at ¦ phone size even in black). A short, full, trimmed beard as one solid shape in the beard's own colour, no skin mixed in: up each side from the jaw to a sideburn at the ear's middle, a cheek line running down and in to the mouth's corners, the moustache joined over the lip, a little fuller than the jaw at the chin (front on), a few short lighter strokes of grain falling down the face, an ink edge round its foot. Turned, the same shape inside the face (turnhead's outline inks it). Lips are drawn over it.
-- 686: `lashes` Long dark lashes along each upper lid, longest at the outer corner (chat 8: Burnham's, the cartoonists' cue); ¦ k (0..1) their length and count. The lid's curve is FA.eyes' own.
-- 702: `sockets` The socket shade (the test's, kept for the 'detail' look): one flat crescent of darker skin under the brow, ¦ no ink, softer than the test's.
-- 715: `_swept_shapes` The swept hair's pieces in face units: the two clipped sides, the cap (tufted top and fringe) and the light.
-- 742: `_swept_measured` Chat 16: the swept hair on the head's measured shape: the cap's outer edge the photos' silhouette from the ¦ crown down the temples (as wide as it is: his box), the fringe's edge on the measured hairline, the clipped sides from under the cap down to where the side hair ends, their inner edge laid on the face's own edge. The house's look kept: the tufted top, the sweep rising higher on our right, the strokes and the light (scaled to the hair's own depth, crown to hairline).
-- 787: `class _Squeeze` A face frame whose rows above `v0` are squeezed by k towards it (the house hair's strokes on a shallower or ¦ deeper head of hair).
-- 806: `_swept_strokes` The strokes brushed up and over, the light on the quiff, the grey flecks (the look 'detail').
-- 828: `swept` Short, thick hair brushed up and over to our right into a low quiff (Walliams' hand-made hair, made general): ¦ the cap as wide as the cheeks, rising higher on the sweep's side; the sides clipped close and greying.
-- 839: `bald_shapes` Milburn chat 5 (McFadden): a bald crown, the hair a short clipped fringe at each side from the temple ¦ (`side_top`, face units) down to the ear's top (`side_low`), laid on the face's own edge and standing a little proud of it; its colour `grey` (the person's lines), else the hair colour greyed.
-- 853: `bald` The bald piece: the side fringes (bald_shapes) and a soft shine high on the dome, to our left.
-- 866: `bob_shapes` Open Wounds (23 Nov, May): a short layered bob. The mass from a full crown down both sides over the tops of ¦ the ears to just under the lobe (`bob_low`, face units), the tips flicked out; a side-swept fringe from a parting on our left (`part`) across the forehead, its edge falling to the brow on our right. Lighter streaks (`light`).
-- 896: `_bob_strokes` The layers: strokes from the parting sweeping across the fringe and down each side, alternating light and dark ¦ .
-- 918: `bob` 
-- 924: `earrings` Pearl studs at the lobes (`pearls` in the person's lines), drawn over the hair; turned, only the `near` side's ¦ (-1: our left).
-- 936: `hard_hat` Open Wounds (23 Nov, Kemi on site): a white safety helmet sat on the hair, its brim at the forehead ¦ (`hat_v`, face units) and a peak over the eyes, a ridge front to back. Front view in face units (`hw`: the hair's half width); turned views as a solid on the head's own rings (turned_hat).
-- 954: `_hard_hat_parts` 
-- 965: `turned_hat` The helmet from any turned view: a shell over the head's rings (each ring 1.18 times out, an ellipsoid from ¦ the brim's ring up to above the crown), its outline the shell's silhouette; the brim a band round the ring, the peak at the face (psi 0) reaching further; the ridge the face's centre meridian.
-- 1021: `back_shapes` Open Wounds (23 Nov, Blair): grey hair brushed straight back off a high forehead, the temples receded ¦ (`recede`), a little lift over the front (`lift`); the sides short and lying back over the ears' tops.
-- 1045: `_round_strokes` The hair's strokes on the side and back of a turned head, drawn on the hair's own surface (turnhead.hair_point ¦ , so they follow the shell): 'back' combed straight back, rows running from the temple round to the back of the head and falling to the nape; 'bob' the layers falling from the crown to the ends. Only where the surface faces us (Brexit chat 2, Sam on cast v1: Blair's side and back were a plain grey cap).
-- 1086: `_back_strokes` Combed straight back: strokes from the hairline up over the crown, fanning to the sides.
-- 1099: `back` 
-- 1112: `_seen` The run of points facing us (a turned head's far side dropped); front on, all of them.
-- 1120: `visor` Cyclops' visor: one ruby lens wrapped across both eyes from temple to temple, a dark metal frame round it, ¦ a lighter glint along the top, the strap back over each ear. Hides the eyes (they are drawn first, under it).
-- 1151: `headband` Gambit's headband: a cloth band laid over the hairline, a little lower at the middle (round the brow), knotted ¦ out of sight behind; drawn over the hair (poster 3: the hair stands up over it).
-- 1199: `_rand` 
-- 1204: `_clear` True where the references leave the blue skin clear of scales: the eyes, the nose bridge, the lips.
-- 1216: `scales` Mystique's raised scale patches (character-looks.txt: dark raised patches over forehead, round the eyes, cheek ¦ s and chin, leopard-like; the nose bridge and lips clearer). Each patch a small irregular blob in a dark blue, a light rim on its upper edge (raised, lit from above); some are rings with a lighter middle (the rosettes).
-- 1248: `markings` Nightcrawler's raised markings (character-looks.txt: darker raised lines on forehead and cheeks, fainter than ¦ Mystique's): three arcs over each brow towards the middle, two curves down each cheek from under the eye, one mark on the chin. Each a dark line with a light line just under it (raised).
-- 1274: `tiara` Mystique's small gold tiara: a V at the middle of the hairline, its point down the forehead (references 02-05) ¦ .
-- 1285: `oval_uv` 
-- 1289: `ear_shape` An ear's outline drawn out to a point at its top, up and back (sgn: +1 the ear on our right, the tip leans tha ¦ t way, away from the face); k 0 is the house oval.
-- 1300: `fur` Beast's fur head over the measured face (character-looks.txt, 7 pictures): fur sideburns flaring out past the ¦ cheeks and down into the collar, a very heavy brow ridge shading small deep eyes, two lower fangs. The mane is the hair cut; the fur on the jaw is the solid short beard, both in the fur's colour.
+- 689: `lashes` Long dark lashes along each upper lid, longest at the outer corner (chat 8: Burnham's, the cartoonists' cue); ¦ k (0..1) their length and count. The lid's curve is FA.eyes' own.
+- 705: `sockets` The socket shade (the test's, kept for the 'detail' look): one flat crescent of darker skin under the brow, ¦ no ink, softer than the test's.
+- 718: `_swept_shapes` The swept hair's pieces in face units: the two clipped sides, the cap (tufted top and fringe) and the light.
+- 745: `_swept_measured` Chat 16: the swept hair on the head's measured shape: the cap's outer edge the photos' silhouette from the ¦ crown down the temples (as wide as it is: his box), the fringe's edge on the measured hairline, the clipped sides from under the cap down to where the side hair ends, their inner edge laid on the face's own edge. The house's look kept: the tufted top, the sweep rising higher on our right, the strokes and the light (scaled to the hair's own depth, crown to hairline).
+- 790: `class _Squeeze` A face frame whose rows above `v0` are squeezed by k towards it (the house hair's strokes on a shallower or ¦ deeper head of hair).
+- 809: `_swept_strokes` The strokes brushed up and over, the light on the quiff, the grey flecks (the look 'detail').
+- 831: `swept` Short, thick hair brushed up and over to our right into a low quiff (Walliams' hand-made hair, made general): ¦ the cap as wide as the cheeks, rising higher on the sweep's side; the sides clipped close and greying.
+- 842: `bald_shapes` Milburn chat 5 (McFadden): a bald crown, the hair a short clipped fringe at each side from the temple ¦ (`side_top`, face units) down to the ear's top (`side_low`), laid on the face's own edge and standing a little proud of it; its colour `grey` (the person's lines), else the hair colour greyed.
+- 856: `bald` The bald piece: the side fringes (bald_shapes) and a soft shine high on the dome, to our left.
+- 869: `bob_shapes` Open Wounds (23 Nov, May): a short layered bob. The mass from a full crown down both sides over the tops of ¦ the ears to just under the lobe (`bob_low`, face units), the tips flicked out; a side-swept fringe from a parting on our left (`part`) across the forehead, its edge falling to the brow on our right. Lighter streaks (`light`).
+- 899: `_bob_strokes` The layers: strokes from the parting sweeping across the fringe and down each side, alternating light and dark ¦ .
+- 921: `bob` 
+- 927: `earrings` Pearl studs at the lobes (`pearls` in the person's lines), drawn over the hair; turned, only the `near` side's ¦ (-1: our left).
+- 939: `hard_hat` Open Wounds (23 Nov, Kemi on site): a white safety helmet sat on the hair, its brim at the forehead ¦ (`hat_v`, face units) and a peak over the eyes, a ridge front to back. Front view in face units (`hw`: the hair's half width); turned views as a solid on the head's own rings (turned_hat).
+- 957: `_hard_hat_parts` 
+- 968: `turned_hat` The helmet from any turned view: a shell over the head's rings (each ring 1.18 times out, an ellipsoid from ¦ the brim's ring up to above the crown), its outline the shell's silhouette; the brim a band round the ring, the peak at the face (psi 0) reaching further; the ridge the face's centre meridian.
+- 1024: `back_shapes` Open Wounds (23 Nov, Blair): grey hair brushed straight back off a high forehead, the temples receded ¦ (`recede`), a little lift over the front (`lift`); the sides short and lying back over the ears' tops.
+- 1048: `_round_strokes` The hair's strokes on the side and back of a turned head, drawn on the hair's own surface (turnhead.hair_point ¦ , so they follow the shell): 'back' combed straight back, rows running from the temple round to the back of the head and falling to the nape; 'bob' the layers falling from the crown to the ends. Only where the surface faces us (Brexit chat 2, Sam on cast v1: Blair's side and back were a plain grey cap).
+- 1089: `_back_strokes` Combed straight back: strokes from the hairline up over the crown, fanning to the sides.
+- 1102: `back` 
+- 1115: `_seen` The run of points facing us (a turned head's far side dropped); front on, all of them.
+- 1123: `visor` Cyclops' visor: one ruby lens wrapped across both eyes from temple to temple, a dark metal frame round it, ¦ a lighter glint along the top, the strap back over each ear. Hides the eyes (they are drawn first, under it).
+- 1154: `headband` Gambit's headband: a cloth band laid over the hairline, a little lower at the middle (round the brow), knotted ¦ out of sight behind; drawn over the hair (poster 3: the hair stands up over it).
+- 1202: `_rand` 
+- 1207: `_clear` True where the references leave the blue skin clear of scales: the eyes, the nose bridge, the lips.
+- 1219: `scales` Mystique's raised scale patches (character-looks.txt: dark raised patches over forehead, round the eyes, cheek ¦ s and chin, leopard-like; the nose bridge and lips clearer). Each patch a small irregular blob in a dark blue, a light rim on its upper edge (raised, lit from above); some are rings with a lighter middle (the rosettes).
+- 1251: `markings` Nightcrawler's raised markings (character-looks.txt: darker raised lines on forehead and cheeks, fainter than ¦ Mystique's): three arcs over each brow towards the middle, two curves down each cheek from under the eye, one mark on the chin. Each a dark line with a light line just under it (raised).
+- 1277: `tiara` Mystique's small gold tiara: a V at the middle of the hairline, its point down the forehead (references 02-05) ¦ .
+- 1288: `oval_uv` 
+- 1292: `ear_shape` An ear's outline drawn out to a point at its top, up and back (sgn: +1 the ear on our right, the tip leans tha ¦ t way, away from the face); k 0 is the house oval.
+- 1303: `fur` Beast's fur head over the measured face (character-looks.txt, 7 pictures): fur sideburns flaring out past the ¦ cheeks and down into the collar, a very heavy brow ridge shading small deep eyes, two lower fangs. The mane is the hair cut; the fur on the jaw is the solid short beard, both in the fur's colour.
 
 ## facehouse_c.py (1394 lines)
 - 1: (the file) PART OF facehouse.py (cost-spike fix 5c): runs inside facehouse (one module, parts.py); import facehouse, never this file. It holds the old facehouse.py lines 1182-2122: hair: braids. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) pick_hair() ....... The hair Sam picked, measured off the pick's picture (facepick traced it from the ph face_outline() .... The face's outline (fractions, crown first, round by our right): the house's (PP._ou _face_u() ......... The face outline's half width at row v (our right side). _hair() ........... The braids' shape: the measured hair (pick_hair) or, without one, a round cap; kept _out() ............ _resample() ....... A path resampled to n points evenly along its length. _crown_paths() .... The crown's two edges (our right side), each from the parting to the curtain's top a _edges() .......... A curtain's inner and outer edge (our right side) at each row VS: the inner edge on _band() ........... Plaits as bands across a strip whose edges are P(0) and P(1) (P(a) a path from top t _looks() .......... braids_behind() ... Behind the face: the plaits that fall behind the neck (the photos: dark between the braids() .......... Box braids, all one piece over the face (K2, Sam 14 Nov: "her plaits go all the way _strands() ........ Long straight hair's strands (B2): n long lines down a strip whose edges are P(0) an _long_tones() ..... _long_tips() ...... The straight cut across a curtain's foot, from its outer corner a to its inner corne long_hair() ....... B2 (replay test 2, Sam's Y, 27 Nov: Ocasio-Cortez came out in May's bob; no piece fo glasses() ......... The measured frames (face tool: each lens's centre, width, top and bottom in eye wid age_lines() ....... The measured age lines (agelines' strengths) drawn the house way, the hand-made Wall hair_fit() ........ Replay test 2 (Sam's Y, 27 Nov): Ocasio-Cortez's long straight hair has no piece, an class _Screen ..... A frame that leaves points as they are: _band() drawn on paths already on screen (a _turn_key() ....... _turn_mood() ...... _turn_mouth() ..... _turn_face() ...... _turn_over() ...... _turn_hair() ...... hair_shell() ...... The front hair piece's outline as half widths row by row [(v, half width)], crown do skin_edge_ink() ... Ink a just-filled hair piece (pts, filled with `fill`) only along its border where i solid_cut_front() .. Rule 97: the front view of a solid haircut (hair3d), the same 3D shape the turned vi _turn_hair0() ..... _turned_braids() .. The plaits from three-quarter, the side and behind: the crown's mass (the front's cr _long_turned() .... B2 turned, hunt 2 (rule 89 critique r1: from behind the long hair read as a HOOD, a _outside() ........ draw(pen) kept OUTSIDE the head's outline (poly, head units): what hangs behind the _turn_widths() .... The face's half widths the turned views go round on: the measured head's drawn outli _turn_person() .... install_turned() .. Once: a house head's turned views (three-quarter, side, three-quarter behind, behind caricature() ...... The caricaturist's push (chat 8, Sam: "we are allowed to play with face shapes in th person() .......... The engine's person (views.person) for one picked face in one look, on the people ki install() ......... dome_faults() ..... Rule 49's head-shape step (Milburn note 4, 17 Nov: Pat McFadden's bald dome passed t line_faults() ..... Open Wounds note 21 (Sam, 26 Nov): "Kemi, the lines around her mouth and eyes mak doll_faults() ..... Open Wounds note 20 (Sam, 26 Nov): "make sure Tony matches the house style: if yo draw() ............ One head and shoulders, front on, on white: the people kit's person with the house h turns() ........... Each person turned (front, three-quarter, side, three-quarter behind, behind), head compare() ......... The whole-head sheet (chat 16): two front photos, a head Sam knows (`beside`: a peop sheet() ........... The design sheet: each person's front photo, the face tool's pick as Sam chose it, t _fit() ............ tables: VJ, VS, HAIR, TURN_PROF, NECKS, CAST, KEPT
@@ -4417,7 +4420,7 @@
 - 92: `hardhat` A site hard hat in sp['hat_c']: a high dome over the crown with a raised ridge down the middle, a brim all rou ¦ nd (wider at the front: the peak), sitting at the brow so the face shows below it.
 - 114: `draw` views.HEAD_WEAR: the kit's hat on a crowd member who has one (never over a film's own headwear).
 
-## people_heroes.py (447 lines)
+## people_heroes.py (455 lines)
 - 1: (the file) people_heroes: superhero costumes for the people kit (Dumbsday costumes chat 1, 18 Dec; Sam: "stop the board and do the costumes now"). Each costume is a people-file extra (`extras: thor`, `extras: cyclops` ...), drawn in the front torso's own units (neck foot y 0, torso hem `bottom`, feet about 928) and wrapped round the turned body by the kit (views.WrapPen: one outfit in every view), people_work's way. The base cloth is the outfit line (`outfit: jumper C, trousers C, sleeves C, shoes C`); a piece adds only what lies on it. Arm pieces (`extras: rings`, `bracers`, `stripes`) are drawn over the sleeve and under the hand (views_b.sleeved_arm, people.ARM). What each is drawn from (the film's own pictures, references/dumbsday: 01-sam-heroes-together, the team posters 3/4/5/8/11/12, the concept art character-*-05-wdwnt, Thunderbolts* stills for Yelena): tee_belt ....... Steve: the black T-shirt tucked into brown trousers, a dark leather belt with a silver buckle (01) thor ........... Thor: a sleeveless dark armour shell: a raised centre ridge, three pairs of silver discs down the chest (01, poster 4), dark shoulder guards over bare arms, a dark belt; the red cape is the cloth tool's (thor_cape: hangs and swings by weight); `bracers` dark leather forearm guards cyclops ........ Cyclops: the navy suit with the yellow harness: two straps from the shoulders crossing at a round silver buckle on the breastbone and running on to the hips (an X), a yellow belt with an X buckle (01, poster 5); `stripes` a yellow band round each upper arm reed ........... Reed: the white jacket zipped up, its big pointed light-blue collar lying out over the shoulders, a blue roll-neck under it, light-blue stripes down the sides (01, concept art, doo17); teal trousers, white boots are the outfit line cap ............ Sam Wilson: the navy Captain America suit: a white star on the chest, red panels from the shoulders, red and white stripes down the belly to a brown belt (01, poster 5) gambit ......... Gambit: the long brown coat worn open over a dark maroon top: a high collar standing round the neck, wide lapels, the tails to the calves split at the front (01, poster 3, concept art) shangchi ....... Shang-Chi: the dark red jacket: a black centre panel with a grey diamond lattice, a black mandarin collar, black side panels (01, poster 11, concept art); `rings` the gold rings stacked on each forearm (01: five a wrist) mystique ....... Mystique: the long pale cream dress to the ankles, a blue V yoke from the shoulders to a point on the chest, a dark belt with a pouch (01, poster 8) tactical ....... Yelena: the dark olive tactical suit: a darker chest rig with two pouches and shoulder straps, a centre zip, a belt with pouches (Thunderbolts* stills 02-06) python3 source/people_heroes.py test every piece drawn front and turned once (no faults raised)
 - 39: HERE (data)
 - 52: YELLOW (data)
@@ -4434,27 +4437,28 @@
 - 99: `tee_belt_back` 
 - 105: `thor` The sleeveless armour shell: dark, a raised ridge down the middle, three pairs of silver discs (each a ring ¦ round a domed centre), the shoulder guards over the bare arms' tops, a dark belt.
 - 124: `thor_back` 
-- 129: `thor_cape` Thor's red cape from cloth.py (the passed practice: hangs and swings by weight), settled in still air for ¦ `secs`: returns [(Cloth, points)] for cloth.person. Red outside, a deeper red lining.
-- 142: `guards` Thor's shoulder guards, on the arm (Sam, 19 Dec: a torso piece's guard clipped into the cape when he turned): ¦ a dark plate over the shoulder's round top, down a third of the upper arm, drawn in the arm's own frame so it sits on the arm in every view and is hidden with it (the far arm behind the body).
-- 160: `bracers` Dark leather forearm guards from below the elbow to the wrist (Thor, 01: black, a lighter seam).
-- 178: `cyclops` The yellow harness (an X: shoulder to the opposite hip, crossing at a round silver buckle on the breastbone), ¦ the yellow belt with its X buckle.
-- 194: `cyclops_back` 
-- 201: `stripes` A yellow band round the upper arm (Cyclops, poster 5).
-- 215: `reed` The white jacket zipped up: the blue roll-neck at the throat, the big pointed light-blue collar lying out over ¦ the shoulders, the zip, a light-blue stripe down each side.
-- 236: `reed_back` From behind: the collar's band across the shoulders.
-- 244: `cap` The Captain America suit: red panels from the shoulders down to the chest's sides, the white star on the ¦ chest, red and white stripes down the belly to the belt.
-- 264: `cap_back` 
-- 273: `gambit` The long brown coat worn open: the dark maroon top between the fronts, a high collar standing round the neck, ¦ wide lapels, the tails down over the legs to the calves, split at the front.
-- 296: `gambit_back` 
-- 307: `shangchi` The dark red jacket: a black centre panel with a grey diamond lattice from the collar to the hem, black side ¦ panels, a black mandarin collar.
-- 333: `rings` Five gold rings stacked round each forearm, near the wrist (Shang-Chi's ten rings, still 01).
-- 351: `mystique` The long cream dress: the skirt falling straight from the hips to the ankles (a slight flare, soft folds), the ¦ blue V yoke from the shoulders to a point on the chest, a dark belt with a pouch on her right hip.
-- 374: `mystique_back` 
-- 387: `tactical` The dark olive tactical suit: a darker chest rig (two straps over the shoulders into a panel across the chest, ¦ two pouches), the zip down the middle, a belt with pouches at the hips.
-- 411: `tactical_back` 
-- 420: TORSO (data)
-- 423: ARM (data)
-- 426: `_test` 
+- 129: CAPE_SPLIT (data)
+- 134: `thor_cape` Thor's red cape from cloth.py (the passed practice: hangs and swings by weight), settled in still air for ¦ `secs`: returns [(Cloth, points)] for cloth.person. Red outside, a deeper red lining.
+- 148: `guards` Thor's shoulder guards, on the arm (Sam, 19 Dec: a torso piece's guard clipped into the cape when he turned): ¦ a dark plate over the shoulder's round top, down a third of the upper arm, drawn in the arm's own frame so it sits on the arm in every view and is hidden with it (the far arm behind the body).
+- 168: `bracers` Dark leather forearm guards from below the elbow to the wrist (Thor, 01: black, a lighter seam).
+- 186: `cyclops` The yellow harness (an X: shoulder to the opposite hip, crossing at a round silver buckle on the breastbone), ¦ the yellow belt with its X buckle.
+- 202: `cyclops_back` 
+- 209: `stripes` A yellow band round the upper arm (Cyclops, poster 5).
+- 223: `reed` The white jacket zipped up: the blue roll-neck at the throat, the big pointed light-blue collar lying out over ¦ the shoulders, the zip, a light-blue stripe down each side.
+- 244: `reed_back` From behind: the collar's band across the shoulders.
+- 252: `cap` The Captain America suit: red panels from the shoulders down to the chest's sides, the white star on the ¦ chest, red and white stripes down the belly to the belt.
+- 272: `cap_back` 
+- 281: `gambit` The long brown coat worn open: the dark maroon top between the fronts, a high collar standing round the neck, ¦ wide lapels, the tails down over the legs to the calves, split at the front.
+- 304: `gambit_back` 
+- 315: `shangchi` The dark red jacket: a black centre panel with a grey diamond lattice from the collar to the hem, black side ¦ panels, a black mandarin collar.
+- 341: `rings` Five gold rings stacked round each forearm, near the wrist (Shang-Chi's ten rings, still 01).
+- 359: `mystique` The long cream dress: the skirt falling straight from the hips to the ankles (a slight flare, soft folds), the ¦ blue V yoke from the shoulders to a point on the chest, a dark belt with a pouch on her right hip.
+- 382: `mystique_back` 
+- 395: `tactical` The dark olive tactical suit: a darker chest rig (two straps over the shoulders into a panel across the chest, ¦ two pouches), the zip down the middle, a belt with pouches at the hips.
+- 419: `tactical_back` 
+- 428: TORSO (data)
+- 431: ARM (data)
+- 434: `_test` 
 
 ## people_parts.py (1645 lines)
 - 1: (the file) The people kit's drawing parts (ranking item 4, overnight chat 4, 14 Nov), LIFTED out of blessed_cast.py unchanged in look: every invented face is the average face (patriots4) pushed its own way, at the house's bigger head size, with lips, brows, a nose, ears, eye bags, shaped hair, stubble or a beard, glasses, freckles. A person's face card rides in their own spec (sp['kit_face']), so nothing is keyed by name. people.py reads the descriptions and hangs these parts on the engine; no film imports this file until Sam approves the kit. Map: gaze 23 | head size 31 | outline 49 | hair cap 62 | torsos (robe, officer; their backs, the open collar: chat 15) 70 | wig | the front face 129 | hair mass 241 | hair front 279 | glasses 313
