@@ -62,3 +62,7 @@ No, it used to happen automatically across all our satire films. This is not a n
 ### 2026-12-19T23:32:32
 Roger's eyes are a bit closed when he talks.
 
+### 2026-12-19T23:32:15
+Reed appears to have a bald cone behind his hair when he nods. Or when the coaster dips.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
