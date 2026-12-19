@@ -77,3 +77,7 @@ Putting you on opus to fix these things
 Investigate why the haircuts aren't wrapping over the whole head
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:35:27
+Thor has the hair problem too.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
