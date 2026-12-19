@@ -8,3 +8,7 @@ Hey, Steve Roger's appears to have the old boxy arms
 You shouldn't even have access to the old straight box model, ever
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T21:21:39
+It shouldn't be in the kit
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
