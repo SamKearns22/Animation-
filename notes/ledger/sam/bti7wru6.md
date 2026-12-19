@@ -24,3 +24,7 @@ Done?
 ### 2026-12-19T23:11:32
 Send the render you have and then fix
 
+### 2026-12-19T23:14:06
+Render animatic = produce animatic and then run checks. I need to see what the overall thing looks like whilst you work out the fine details. Just post it.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
