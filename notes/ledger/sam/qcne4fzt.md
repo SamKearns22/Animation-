@@ -31,3 +31,7 @@ If we don't use this pose in the film, set the render going. If we do, fix it fi
 Genuinely, no part of our current kits should produce a model that poor. You shouldn't even be able to. We've built a range of flowing body shapes for you to use so how did this happen?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T21:33:55
+Don't delay the animatic for it but in this picture Thor's shoulder outfit clips into his cape, there's a stray line on his arm, and the bottom of his chin isn't covered by beard. Fix these problems for future models.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
