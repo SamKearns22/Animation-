@@ -28,3 +28,7 @@ What do you mean fix the heads?
 Thor's cape is still on the front of his body, not the back
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T11:50:46
+Yes the action poses need adjusting, everyone should be individual to their character. Also we need to zoom in on them a bit on that scene, so they really fill the frame, we are a bit distant from them
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
