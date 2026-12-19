@@ -10,3 +10,6 @@ Insta and TikTok over 40k views now
 ### 2026-12-19T22:22:53
 N. We make new topical satirical films.
 
+### 2026-12-19T22:24:25
+Sometimes we do recurring characters but we don't force it. We let the ideas and the current events come to us.
+
