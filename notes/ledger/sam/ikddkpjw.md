@@ -10,3 +10,8 @@ What is the quality about our current way or building hair that looks sort of li
 ### 2026-12-19T18:00:47
 Y
 
+### 2026-12-19T18:48:20
+1. 2
+2. Y, apply to Dumbsday and existing hair kits too (in that order)
+3. Sure
+
