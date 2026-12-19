@@ -366,3 +366,7 @@ Reading (Claude, 19 Dec):
 Update (Sam's message, Sat 19 Dec, later the same day): Coplifting is now over 40K views on Instagram and over 40K on
 TikTok (so 80K+ together). TikTok has gone from 15.8K to 40K+ since 14:17: the biggest TikTok film so far, double
 Bingo Bingo (20.2K). Exact figures not sent.
+
+**Series (Sam, 19 Dec): N, do not suggest it again.** Asked whether to make another call-out with the same two officers,
+Sam said: "N. We make new topical satirical films." Every film is a new topical satire; a hit is not followed by a
+series or sequel. Read the "recurring series" advice above and in research/roadmap-10k.md (Stage 1) as overruled.
