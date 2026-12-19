@@ -101,3 +101,7 @@ Turd doesn't need censoring.
 Don't forget to fix the 'sliding' in the first scene
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:43:28
+Why would our characters use an 'older' anything? The rule is that we are always using our most up to date kits and that's all you have access to.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
