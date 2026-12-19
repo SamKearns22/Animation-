@@ -21,3 +21,6 @@ Looking at Steve's and Thor's arms on the coaster -- I feel like they've lost th
 
 Which begs the question, has everyone been given the appropriate body shape for their characters? If not you may need to halt the render until fixed
 
+### 2026-12-19T21:11:56
+Well most are going to be athletic and Thor is going to be jacked.
+
