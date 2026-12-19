@@ -1314,7 +1314,7 @@ def _head_parts():
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
           'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
-          'mystique', 'tactical', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
+          'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 
