@@ -1,0 +1,223 @@
+{
+ "title": "mahmood",
+ "fronts": [
+  "references/faces/mahmood/01-front-parliament.jpg",
+  "references/faces/mahmood/02-front-govuk.jpg",
+  "references/faces/mahmood/03-front-standard.jpg",
+  "references/faces/mahmood/04-front-standard-speech.jpg"
+ ],
+ "tq": [
+  "references/faces/mahmood/05-tq-standard-signing.jpg"
+ ],
+ "unsure": [
+  "lip_low",
+  "lip_top",
+  "mouth_wide"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.1406,
+   "crows_feet": 0.0664,
+   "eye_bags": 0.182,
+   "forehead": 0.0102,
+   "marionette": 0.0879,
+   "cheek_hollow": 0.1821
+  },
+  "strength": {
+   "nasolabial": 0.95,
+   "crows_feet": 0.59,
+   "eye_bags": 0.46,
+   "forehead": 0.0,
+   "marionette": 0.56,
+   "cheek_hollow": 0.96
+  },
+  "rank": {
+   "nasolabial": "12 of 13",
+   "crows_feet": "10 of 13",
+   "eye_bags": "12 of 13",
+   "forehead": "5 of 13",
+   "marionette": "9 of 13",
+   "cheek_hollow": "13 of 13"
+  },
+  "age": "46",
+  "age_factor": 0.77,
+  "fold_out": 0.101
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.78,
+  "sock": 0.43,
+  "iris_r": 1.36,
+  "pupil_r": 0.58,
+  "iris": [
+   55,
+   38,
+   36
+  ],
+  "shade": 0.87
+ },
+ "braids": true,
+ "colours": {
+  "skin": [
+   207,
+   155,
+   134
+  ],
+  "hair": [
+   35,
+   30,
+   28
+  ],
+  "lip": [
+   195,
+   102,
+   96
+  ],
+  "brow": [
+   41,
+   27,
+   22
+  ],
+  "cloth": [
+   39,
+   34,
+   35
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a thin lower lip, a thin upper lip, a wide mouth (as the photo)",
+   "measures": {
+    "face_wide": 0.961813145175211,
+    "jaw_wide": 0.8144175383925433,
+    "forehead_wide": 0.8198167493058435,
+    "eyes_apart": 0.7521359365892589,
+    "eye_size": 0.20779567819001712,
+    "eye_open": 0.3847610747999732,
+    "eye_tilt": -1.769859943666126,
+    "brow_high": 0.5563643636075725,
+    "brow_slope": 1.4014926048366583,
+    "nose_long": 0.41106350575822714,
+    "nose_wide": 0.767943063653384,
+    "mouth_wide": 1.2929155579650793,
+    "lip_top": -0.05609692256708365,
+    "lip_low": 0.10796905294688768,
+    "philtrum": 0.06880337060467764,
+    "chin_long": 0.37214588004328514
+   },
+   "score": 78.04449712584326,
+   "good": 6,
+   "timid": 4,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "lip low half as far, lip top half as far, mouth wide half as far",
+   "measures": {
+    "face_wide": 0.8477514303689696,
+    "jaw_wide": 0.8361059549902605,
+    "forehead_wide": 0.8543811124618406,
+    "eyes_apart": 0.886910364441257,
+    "eye_size": 0.2238257694320258,
+    "eye_open": 0.2899769423316771,
+    "eye_tilt": 3.6363068962859866,
+    "brow_high": 0.6046535790343175,
+    "brow_slope": -1.9464753730254882,
+    "nose_long": 0.4305312889352235,
+    "nose_wide": 0.7688552478881902,
+    "mouth_wide": 0.8960292363765864,
+    "lip_top": 0.0687518289636834,
+    "lip_low": 0.07997313732608911,
+    "philtrum": 0.11240444001278972,
+    "chin_long": 0.36089290272968777
+   },
+   "score": 91.69329612415041,
+   "good": 2,
+   "timid": 8,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "lip low further, lip top further, mouth wide further",
+   "measures": {
+    "face_wide": 0.933635428767232,
+    "jaw_wide": 0.8342664804802952,
+    "forehead_wide": 0.8503625619793825,
+    "eyes_apart": 0.740808253576943,
+    "eye_size": 0.24343172437094404,
+    "eye_open": 0.37324222527168405,
+    "eye_tilt": 0.8320984468103187,
+    "brow_high": 1.1160767292501892,
+    "brow_slope": 6.127061206202145,
+    "nose_long": 0.41875203943919215,
+    "nose_wide": 0.6642406235873022,
+    "mouth_wide": 1.2743968827543817,
+    "lip_top": -0.04661242339990307,
+    "lip_low": -0.08471330520094161,
+    "philtrum": 0.13971621202755327,
+    "chin_long": 0.5236925800521706
+   },
+   "score": 80.58111193393151,
+   "good": 6,
+   "timid": 4,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": 0.3,
+  "jaw_wide": -0.23,
+  "forehead_wide": -2.28,
+  "eyes_apart": -1.47,
+  "eye_size": 1.04,
+  "eye_open": -0.17,
+  "eye_tilt": 0.23,
+  "brow_high": 0.11,
+  "brow_slope": 2.22,
+  "nose_long": 0.64,
+  "nose_wide": 0.85,
+  "mouth_wide": 1.23,
+  "lip_top": -1.43,
+  "lip_low": -1.97,
+  "philtrum": -0.28,
+  "chin_long": 1.05
+ },
+ "shapes_card": {
+  "hair_top": 0.4298609864525936,
+  "hair_wide": 2.09210919935462,
+  "hairline": 0.09006924582687469,
+  "fringe": 0.18585858585858586,
+  "hair_rgb": [
+   27,
+   20,
+   18
+  ],
+  "hair_below_ears": 0.9630824403741901,
+  "skin_rgb": [
+   235,
+   169,
+   140
+  ],
+  "beard": 0.2,
+  "moustache": 0.43,
+  "glasses": 0.0,
+  "skin_face": [
+   204,
+   145,
+   120
+  ]
+ },
+ "hair_piece": "braids",
+ "skin_way": "face"
+}
