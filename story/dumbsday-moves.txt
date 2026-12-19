@@ -77,7 +77,7 @@ idle: roll 2.5 shifts 87 1.1 2.0
 row: 1 (listening) | proud (clear) | weight shifts; a slow turn to Steve from "we're", eyes back on "everything"
 face: proud clear
 keys head_yaw: 0 at start | 0 at "Doom" +0.3 | -19 at "here" +0.2 | -19 at "stop" +0.25 | 0 at "everything" +0.1
-idle: roll 1.5 shifts 88 1.0 1.9
+idle: roll 3 shifts 88 0.8 1.4
 
 ## s1: shangchi, line 1
 row: 1 (listening) | proud (clear) | wrist rings glow (habit); a small glance, slow out and slow back
@@ -90,7 +90,7 @@ row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out a
 both: grand at start | grand at "Um" -0.1 | hang fwd at "Um" +0.3 | rest at "Um" +0.75
 R: rest at "that" -0.35 | heart at "wasn't" -0.05 | heart at "me" +0.35 | rest at "didn't" +0.1   # hand on his heart on "that wasn't me" (Sam, 19 Dec)
 body: slump 0.6 from "Um" -0.05 over 0.5
-gesture: palms up from "do" -0.3                 # its settle falls after the cut (rule 72)
+gesture: palms up from "do" +0.15                # its settle falls after the cut (rule 72; Sam's new take is shorter: moved later, 19 Dec)
 
 ## s3: thor, line 3, lands on "lie"
 row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point (jabbing finger); lightning flare in the other hand (effect)
@@ -112,6 +112,13 @@ face: smug slight
 R: rest at start | palms chest at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
 L: rest at start | palms chest at "millions" | rest at "playstation" -0.3   # at chest height: the low palm read as a reach he never looks at (solid room LOOK)
 idle: roll 1 shifts 92 1.0 1.8
+
+## s5: yelena, line 5
+row: 5 (listening): behind Reed, in shot | sceptical (slight) | turns to Reed as he starts, a weight shift on "millions", a small scoff-nod on "cutscene" (Sam, 19 Dec: "She doesn't look at who is speaking and stands stock still")
+face: proud slight
+keys head_yaw: 0 at start | -22 at "villain" | -22 at "dollars" | -14 at "playstation" | -22 at "cutscene" | -22 at cut
+gesture: nod from "cutscene" -0.1
+idle: roll 3 shifts 93 0.8 1.4
 
 ## s6: doom, line 6, lands on "know"
 row: 6 "I literally don't know what to tell you... I mean, did you see the trailers for 'Moana'? It looked like vomit had been ironed into a brown carpet." | mask (none) | palms up (both, elbows low); a point on "Moana"; both palms out, disgusted, on "vomit"
@@ -170,8 +177,8 @@ idle: roll 2.5 shifts 87 1.1 2.0
 ## s7: yelena, line 7
 row: 7 (listening) | proud (clear) | a glance at Steve on "warthog"
 face: proud clear
-keys head_yaw: 0 at start | 0 at "through" | -18 at "warthog" | -18 at cut
-idle: roll 1.5 shifts 88 1.0 1.9
+keys head_yaw: 0 at start | -20 at "movie" | -20 at "rendered" | 0 at "through" | -18 at "warthog" | -18 at cut
+idle: roll 3 shifts 88 0.8 1.4
 
 ## s7: shangchi, line 7
 row: 7 (listening) | proud (clear) | a small nod
@@ -184,6 +191,13 @@ row: 8 "Then... then why are you here? Why are any of us here?" | hopeful slight
 face: hopeful slight | sad slight from "why are any"
 L: shield up at start | shield up at "why are you" -0.2 | rest at "why are you" +0.5
 keys head_yaw: 0 at start | 0 at "why are any" | -28 at "why are any" +0.4 | 28 at "of us here" +0.2 | 0 at "of us here" +0.9
+
+## s8: yelena, line 8
+row: 8 (listening): behind Sam Wilson, in shot | sad (slight) | looks down at Sam Wilson as he asks, then away on "why are any of us here", a shift of weight (Sam, 19 Dec)
+face: sad slight
+keys head_yaw: 0 at start | -16 at "then" | -16 at "why are any" | 10 at "of us here" +0.2 | 10 at cut
+keys gaze: 0 at start | 0.3 at "then" | 0.3 at "why are any" | 0 at "of us here"
+idle: roll 3 shifts 94 0.8 1.4
 
 ## s9: doom, line 9, lands on "terrible"
 row: 9 "I could not tell you. The script is fucking terrible." | mask (none) | shrug big (both arms up, palms open) on "couldn't tell you"; NEW gesture: arms drop and slap his sides on "terrible"
@@ -203,7 +217,7 @@ keys shoulders: 0 at start | 0 at "really" -0.1 | 10 at "terrible" | 10 at cut
 ## s10: reed, line 11, lands on "so"
 row: 11 "Literally so bad." | sheepish (clear) | turns to Thor as he speaks, then back to us: his hand flung out wide on "literally", a big nod on "so bad"
 face: sheepish clear
-L: rest at start | rest at "literally" -0.4 | palm wide at "literally" | palm wide at "bad" | rest at "bad" +0.6   # the hand on the frame's inner side (his other hand went out past the frame's edge)
+L: rest at start | rest at "literally" -0.4 | palm wide at "literally" | palm wide at "bad" | palm wide at cut | rest at cut +0.4   # held through the cut (rule 72)   # the hand on the frame's inner side (his other hand went out past the frame's edge)
 keys head_yaw: 0 at start | 0 at "literally" -1.9 | -22 at "literally" -1.4 | -22 at "literally" -0.2 | 0 at "so" | 0 at cut
 gesture: nod from "so" -0.1
 
