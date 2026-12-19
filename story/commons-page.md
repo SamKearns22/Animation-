@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## commons_cast.py (134 lines)
+## commons_cast.py (126 lines)
 - 20: HERE (data)
 - 21: ROOT (data)
 - 23: SRC (data)
@@ -18,7 +18,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 53: `tile` Head and shoulders as the film draws them, with the paper look (rule S7).
 - 66: `photos` 
 - 73: `sheet` 
-- 115: `file_pick` After Sam passes a head: the face tool's files for it into references/faces/NAME/pick, 'picked' set.
+- 107: `file_pick` The face tool's chosen head into references/faces/NAME/pick, 'picked' set.
 
 ## commons_crowd.py (86 lines)
 - 18: HERE (data)
@@ -99,14 +99,14 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ## commons-people.txt (11 people; a note on a person changes their lines)
 - 6: mps (Member of Parliament (a crowd: member i fills a bench seat; dress from the Dec stills: dark suits, white or): crowd: mps; mix: london; hats: ; body: , head x ; outfit ( i+s): suit, shirt white, tie , shoes ; suit, shirt white, tie , shoes ; suit, shirt , tie , shoes ; suit, shirt white, tie , shoes ; suit, shirt white, tie , shoes ; suit, shirt , tie , shoes ; eyes: brows: darker hair ; + i; hair (i s): short; side; bob; crop; bald; receding; long; short; side; pony; face (i s): face_wide , jaw_wide ; face_wide , chin_long ; ; jaw_wide ; face_wide ; face_wide ; face_wide , jaw_wide ; jaw_wide ; hair (i s): ; ; ; ; ; ; ; ; hair colour (i+s): ; ; ; ; ; ; ; skin (i): pale; pink; pale; olive; brown; pale; pink; jacket ( i+s): navy; charcoal; ; ; ; navy; ; trousers (i): darker jacket ; body (i): shoulders ; shoulders ; shoulders ; taller ( i+s): ; ; ; when hair bob; pony; long: body: , shoulders , head x outfit: suit, shirt , no tie jacket (i): ; navy; ; ; ; ; ; when hair bald: hair colour:
 - 28: burnham (Andy Burnham, the Prime Minister, at the government despatch box: black suit, light blue shirt, dark red): head: house burnham, hair swept, look detail; outfit: suit , shirt , tie ; body: , man
-- 34: healey (John Healey, Chancellor, beside the PM on his door-end side: navy suit, white shirt, bright red tie; bald on): head: house healey, hair bald, look detail; outfit: suit , shirt white, tie ; body: , man
-- 40: haigh (Louise Haigh, First Secretary of State, the PM's Speaker-end side: red jacket, black top; auburn hair to the): head: house haigh, hair long, look detail; house: cut cm_haigh; hair colour: ; outfit: suit , shirt , no tie; body: , woman, shoulders
-- 48: rayner (Angela Rayner, Housing Secretary, next along: white suit, cream blouse; long copper-red hair with a straight): head: house rayner, hair long, look detail; house: cut cm_rayner; hair colour: ; skin: ; lips: ; outfit: suit , shirt , no tie; body: , woman, shoulders
-- 59: mahmood (Shabana Mahmood, Home Secretary, next along: black jacket, purple top; long black hair parted near the): head: house mahmood, hair long, look detail; house: cut cm_mahmood; hair colour: ; outfit: suit , shirt , no tie; body: , woman, shoulders
-- 67: powell (Lucy Powell, Education Secretary, fourth along (likely: chat ): brown jacket; dark brown bob to the jaw,): head: house powell, hair long, look detail; house: cut cm_powell; hair colour: ; outfit: suit , shirt , no tie; body: , woman, shoulders
-- 75: badenoch (Kemi Badenoch, Leader of the Opposition, at the opposition despatch box: rust-red suit, cream blouse;): head: house badenoch, hair braids, look detail; house: cut braid_bun; hair colour: ; outfit: suit , shirt , no tie; body: , woman, build straight, shoulders
-- 83: burghart (Alex Burghart, deputy leader of the Opposition, on Badenoch's Speaker-end side: navy suit, white shirt,): head: house burghart, hair back, look detail; house: cut side_part; hair colour: ; outfit: suit , shirt white, tie ; body: , man
-- 91: trott (Laura Trott, Shadow Education Secretary, on Badenoch's door-end side: a purple dress with a pale pink swirl;): head: house trott, hair long, look detail; house: cut cm_trott; hair colour: ; outfit: dress ; body: , woman, shoulders
-- 99: speaker (Sir Lindsay Hoyle, the Speaker, in the big green chair: grey hair parted to the side, glasses low on the): head: house hoyle, hair back, look detail; house: cut side_part; hair colour: ; outfit: suit , shirt white, tie ; body: , man
+- 34: healey (John Healey, Chancellor, beside the PM on his door-end side: navy suit, white shirt, bright red tie; bald on): head: house healey, hair bald, look detail; house: cut cm_healey; hair colour: ; outfit: suit , shirt white, tie ; body: , man
+- 42: haigh (Louise Haigh, First Secretary of State, the PM's Speaker-end side: red jacket, black top; auburn hair to the): head: house haigh, hair long, look detail; house: cut cm_haigh, lashes , brow_taper ; hair colour: ; outfit: suit , shirt , no tie; body: , woman, shoulders
+- 50: rayner (Angela Rayner, Housing Secretary, next along: white suit, cream blouse; long copper-red hair with a straight): head: house rayner, hair long, look detail; house: cut cm_rayner, lashes , brow_taper ; hair colour: ; skin: ; lips: ; outfit: suit , shirt , no tie; body: , woman, shoulders
+- 61: mahmood (Shabana Mahmood, Home Secretary, next along: black jacket, purple top; long black hair parted near the): head: house mahmood, hair long, look detail; house: cut cm_mahmood, lashes , brow_taper ; hair colour: ; outfit: suit , shirt , no tie; body: , woman, shoulders
+- 69: powell (Lucy Powell, Education Secretary, fourth along (likely: chat ): brown jacket; dark brown bob to the jaw,): head: house powell, hair long, look detail; house: cut cm_powell, lashes , brow_thick , brow_taper ; brows: ; hair colour: ; outfit: suit , shirt , no tie; skin: ; body: , woman, shoulders
+- 79: badenoch (Kemi Badenoch, Leader of the Opposition, at the opposition despatch box: rust-red suit, cream blouse;): head: house badenoch, hair braids, look detail; house: cut braid_bun; hair colour: ; outfit: suit , shirt , no tie; body: , woman, build straight, shoulders
+- 87: burghart (Alex Burghart, deputy leader of the Opposition, on Badenoch's Speaker-end side: navy suit, white shirt,): head: house burghart, hair back, look detail; house: cut side_part; hair colour: ; outfit: suit , shirt white, tie ; body: , man
+- 95: trott (Laura Trott, Shadow Education Secretary, on Badenoch's door-end side: a purple dress with a pale pink swirl;): head: house trott, hair long, look detail; house: cut cm_trott, lashes , brow_thick , brow_taper ; hair colour: ; outfit: dress ; body: , woman, shoulders
+- 103: speaker (Sir Lindsay Hoyle, the Speaker, in the big green chair: grey hair parted to the side, glasses low on the): head: house hoyle, hair back, look detail; house: cut side_part; hair colour: ; outfit: suit , shirt white, tie ; body: , man
 
 (The shared code this film uses, 443 files, is mapped in story/commons-page-shared.md: show and find search it too; do not read it whole.)

@@ -87,33 +87,64 @@ CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
 # replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
 LINES = [
-    dict(n=1, who='steve', shot=1, text="Hey, Doomsday. We're here to stop you from making everything look like shit "
-                                        "for some reason.", start=0.4, end=5.6),
-    dict(n=2, who='doom', shot=2, text="Um. That wasn't me. I didn't do that.", start=6.3, end=9.3),
-    dict(n=3, who='thor', shot=3, text="Don't lie to us. We know you are responsible for our expensive movie looking "
-                                       "like microwaved turd.", start=10.1, end=17.1),     # Sam's edit, 19 Dec
-    dict(n=4, who='cyclops', shot=4, text="Everything looks flat and cheap and muddy.", start=17.8, end=20.0),
-    dict(n=5, who='reed', shot=5, text="Only a villain would turn millions and millions of dollars into a "
-                                       "PlayStation 2 cutscene.", start=20.7, end=25.0),   # Sam's edit, 19 Dec
-    dict(n=6, who='doom', shot=6, text="I literally don't know what to tell you. Disney makes all of their films look "
-                                       "like total wank now. I mean, did you see the trailers for 'Moana'? It looked "
-                                       "like vomit had been ironed into a brown carpet.", start=25.7, end=36.7),
-    dict(n=7, who='steve', shot=7, text="That Mandalorian movie looked like it had been rendered through a warthog "
-                                        "corpse.", start=37.7, end=41.7),                 # Sam's new line, 19 Dec
-    dict(n=8, who='samw', shot=8, text="Then... then why are you here? Why are any of us here?", start=42.3, end=46.1),
-    dict(n=9, who='doom', shot=9, text="I couldn't tell you! This script is fucking terrible!", start=46.8, end=49.4),
-    dict(n=10, who='thor', shot=10, text="The script is really bad, guys.", start=50.1, end=51.9),
-    dict(n=11, who='reed', shot=10, text="Literally so bad.", start=52.2, end=53.2),
-    dict(n=12, who='doom', shot=11, text="Fuck this. Let's go on a rollercoaster.", start=54.0, end=56.3),
-    dict(n=13, who='all', shot=12, text="(screams of joy)", start=57.0, end=61.4),
+    dict(n=1, who='steve', shot=1, audio='dumbsday-1',
+         text="Hey, Doom, we're here to stop you from making everything look like shit for some reason."),
+    dict(n=2, who='doom', shot=2, audio='dumbsday-2', text="Um, that wasn't me. I didn't do that."),
+    dict(n=3, who='thor', shot=3, audio='dumbsday-3',
+         text="Don't lie to us. We know you are responsible for our expensive movie looking like microwave turd."),
+    dict(n=4, who='cyclops', shot=4, audio='dumbsday-4', text="Everything looks flat and cheap and muddy."),
+    dict(n=5, who='reed', shot=5, audio='dumbsday-5',
+         text="Only a villain would turn millions and millions of dollars into a PlayStation 2 cutscene."),
+    dict(n=6, who='doom', shot=6, audio='dumbsday-6',
+         text="I don't know what to tell you. Disney makes all of their movies look like wank now. I mean, did you see "
+              "the trailer for Moana? It looked like they had ironed vomit into a brown carpet."),
+    dict(n=7, who='steve', shot=7, audio='dumbsday-7',
+         text="That Mandalorian movie looked like it had been rendered through a warthog corpse."),
+    dict(n=8, who='samw', shot=8, audio='dumbsday-8', text="Then... then why are you here? Why are any of us here?"),
+    dict(n=9, who='doom', shot=9, audio='dumbsday-9', text="I could not tell you. The script is fucking terrible."),
+    dict(n=10, who='thor', shot=10, audio='dumbsday-10', text="The script is really terrible, you guys."),
+    dict(n=11, who='reed', shot=10, audio='dumbsday-11', text="Literally so bad."),
+    dict(n=12, who='doom', shot=11, audio='dumbsday-12', text="Fuck this. Let's go on a rollercoaster."),
+    dict(n=13, who='all', shot=12, audio='dumbsday-13', text="(screams of joy)"),
 ]
-# The 11 locked shots (notes/dumbsday.md shot list): (camera, start, end); camera names are dumbsday_plan.CAMS
-# ('coaster' is the practice chat's place).
-SHOTS = [('L', 0.0, 6.0), ('D1', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
-         ('Dmid', 25.4, 37.4), ('L', 37.4, 42.0), ('samw', 42.0, 46.5), ('D', 46.5, 49.8), ('L', 49.8, 53.7),
-         ('Dclose', 53.7, 56.7), ('coaster', 56.7, 61.7)]
-# (Sam's script edits, 19 Dec: Doom's line 6 grew by four seconds, Steve's new line 7 is a new line-up shot, Sam
-# Wilson's line 8 half a second longer; every other shot keeps its length)
+# Sam's recordings (19 Dec; the takes as sent: source/audio/dumbsday-takes; each trimmed to its speech, Doom's line 6
+# joined from his two takes, the three coaster screams mixed into line 13): the text is what each take SAYS (Sam's own
+# words over the written script). The shots are laid out from the takes' lengths (shot_layout): a lead-in before the
+# first line of a shot, a gap between two lines in one shot, a tail after the last; the coaster's 5 s ride is fixed.
+# Shot order and cameras are Sam's, locked; their lengths now follow his voices.
+SHOT_CAMS = ['L', 'D1', 'thor', 'cyclops', 'reed', 'Dmid', 'L', 'samw', 'D', 'L', 'Dclose', 'coaster']
+LEAD, GAP, TAIL, RIDE = 0.35, 0.35, 0.55, 5.0
+
+
+def _take_len(ln):
+    path = os.path.join(HERE, 'audio', ln['audio'] + '.m4a') if ln.get('audio') else None
+    if path and os.path.exists(path):
+        v = MA.line(ln['audio'])
+        ln['_voice'], ln['_stretches'] = v, MA.pauses(v, 0.12)
+        return len(v) / SR
+    ln['_voice'] = None
+    n = len(ln['text'].split()) / 3.3                 # stand-in: Sam's 3.3 words a second
+    ln['_stretches'] = [(0.0, n)]
+    return n
+
+
+def shot_layout():
+    """Each line's start and end and each shot's span, from the takes' lengths (frame-rounded cuts)."""
+    q = lambda x: round(x * 12) / 12.0                # noqa: E731  cuts on a drawing
+    t, shots = 0.0, []
+    for k, cam in enumerate(SHOT_CAMS, 1):
+        a = t
+        t += LEAD
+        for ln in [ln for ln in LINES if ln['shot'] == k]:
+            ln['start'] = round(t, 3)
+            ln['end'] = round(t + _take_len(ln), 3)
+            t = ln['end'] + GAP
+        t = q(a + RIDE) if cam == 'coaster' else q(t - GAP + TAIL)
+        shots.append((cam, q(a), t))
+    return shots
+
+
+SHOTS = shot_layout()
 # Rule 1: the world in metres (source/dumbsday_plan.py: the heroes, Doom 14 m away floating 1 m up, the fountain,
 # the Sentinels, and every camera). `python3 source/plan.py dumbsday sketch OUT.jpg` draws it.
 from dumbsday_plan import PLAN                     # noqa: E402
@@ -137,7 +168,7 @@ SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcra
              7: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena', 'shangchi'],
              8: ['samw'], 9: ['doom'], 10: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler',
                                          'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
-DUR = 61.7
+DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
 SUBS_IN_PICTURE = True
@@ -150,7 +181,7 @@ ALLOWED, CONTACTS, MOMENTUM, PUSHES = [], [], [], []
 ALLOWED_CONTACTS = []
 # the hand check's false flag, named (19 Dec): on the coaster Mystique rides with her hands in her lap, 0.9 m in front of
 # Shang-Chi in the seat behind her; from the ride's camera her hands lie over his body by depth, never touching him
-HANDS_OK = [('mystique', '*', 'over shangchi', 56.7, 61.7, 'her hands in her lap, in front of Shang-Chi seated behind her')]
+HANDS_OK = [('mystique', '*', 'over shangchi', SHOTS[-1][1], SHOTS[-1][2], 'her hands in her lap, in front of Shang-Chi seated behind her')]
 ALLOWED_POPS = []
 SET_EXCLUDE = []
 TOUCHES = []
@@ -175,20 +206,34 @@ NECK_Y = FY - F.SOLE_Y * S
 PX_M = 1.41 / (F.SOLE_Y * S)                       # metres per pixel (neck to soles: 1.41 m)
 XS = {w: 540 + p['at'][0] / PX_M for w, p in PLAN['PEOPLE'].items()}   # where each stands, from the plan
 BLACK_AT = DUR
-for ln in LINES:                                  # time each line to its recording when there is one
-    ln['_voice'], ln['_stretches'] = None, [(0.0, ln['end'] - ln['start'])]
-    if ln.get('audio') and os.path.exists(os.path.join(HERE, 'audio', ln['audio'] + '.m4a')):
-        v = MA.line(ln['audio'])
-        ln['_voice'], ln['end'] = v, ln['start'] + len(v) / SR
-        ln['_stretches'] = MA.pauses(v, 0.12)
+for ln in LINES:
     ln['_dur'] = ln['end'] - ln['start']           # (subtitles.py times each piece from this and the recording)
+import words as _WD                                # noqa: E402  word times heard in Sam's takes (saved .words.json)
+
+
+def heard(ln):
+    """The words of line ln as heard in its take, [(start, end, word)] in film seconds, or None (no take)."""
+    if ln.get('_voice') is None:
+        return None
+    if '_heard' not in ln:
+        w = _WD.times(os.path.join(HERE, 'audio', ln['audio'] + '.m4a'))
+        ln['_heard'] = [(a + ln['start'], b + ln['start'], SPOKEN(x)) for a, b, x in w]
+    return ln['_heard']
+
+
 def SPOKEN(text):
     """The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure)."""
-    return text.replace(' 2 ', ' two ')
+    return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
 
 
-TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])] for w in HEROES_ALL + ['doom']}
+def _lips(ln):
+    h = heard(ln) if ln['who'] != 'all' else None
+    if h:
+        return _WD.track(h)
+    return [(a + ln['start'], b + ln['start'], sh) for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])]
+
+
+TRACK = {w: sorted(x for ln in LINES if ln['who'] == w for x in _lips(ln)) for w in HEROES_ALL + ['doom']}
 BLINKS = {w: F.blinks(7 + i, 0.5, DUR, talking=True) for i, w in enumerate(HEROES_ALL)}
 
 
@@ -204,8 +249,10 @@ def cam_for(t):
     if s == 'coaster':
         import dumbsday_coaster as DC
         return DC.camera(t - SHOTS[-1][1])
-    if s == 'L' and t < SHOTS[0][2]:
-        return sweep_cam(t)
+    if s == 'L':
+        return sweep_cam(t if t < SHOTS[0][2] else SHOTS[0][1])   # the later line-ups at the sweep's first framing
+    #   (Sam, 19 Dec, on shot 1: "too distant ... they look small on a phone"; the same camera, so the line-ups that
+    #   cut back to it start where shot 1 starts: Steve's new line and Thor and Reed's lines read at phone size)
     return dumbsday_set.cam(s)
 
 
@@ -251,6 +298,12 @@ def word_at(n, words, k=1):
     letters, as mouths.track spreads the lips); Sam's takes replace this."""
     import re
     ln = LINES[n - 1]
+    h = heard(ln)
+    if h:                                         # Sam's take: the moment the word is really said
+        try:
+            return _WD.at_word(h, words, k)
+        except KeyError:
+            pass                                  # (a word the speech-to-text misheard: the spread below)
     raw = ln['text'].replace('\u2026', ' ').split()
     ws = [re.sub(r"[^a-z']", '', w.lower()) for w in raw]
     lens = [len(w) + 1 for w in raw]
@@ -726,6 +779,9 @@ def people_at(t):
 
 def mouths_seen(t):
     """Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth."""
+    if shot_of(t) == 'coaster':                   # the riders who scream on their own takes (dumbsday_coaster.TAKES)
+        import dumbsday_coaster as DC
+        return [(w, DC.mouth_for(w, t - SHOTS[-1][1]), 0.0, 120.0) for w in DC.TAKES]
     return [(w, state(w, t)['mouth'], 0.0, 120.0) for w in in_shot(t) if w != 'doom']
 
 
@@ -806,7 +862,11 @@ def checks():
     """Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread."""
     E.print_subtitles(caption_at, BLACK_AT, FPS)
     windows = [(ln['start'] + a, ln['start'] + b) for ln in LINES for a, b in ln['_stretches']]
-    faults = E.check_mouths(sorted(x for w in TRACK for x in TRACK[w]), windows)
+    import dumbsday_coaster as DC                 # the coaster riders who scream on their own takes
+    for w in DC.TAKES:
+        DC.mouth_for(w, 0.0)
+    ride = [(a + SHOTS[-1][1], b + SHOTS[-1][1], sh) for w in DC.TAKES for a, b, sh in DC._LIPS[w]]
+    faults = E.check_mouths(sorted([x for w in TRACK for x in TRACK[w]] + ride), windows)
     if any(ln['_voice'] is not None for ln in LINES):
         _, voice, rest = soundtrack(stems=True)
         faults += filmkit.voice_balance(voice, rest, SR, windows)

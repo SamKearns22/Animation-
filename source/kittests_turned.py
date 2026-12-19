@@ -13,6 +13,8 @@ MAP
   bald_ring_close_cut() .. from behind a bald man's ring is close-cut hair: thin, a shade toward the skin (fix chat 3)
   grown_hairline_new_films_only() finished films' solid hair drawn pixel for pixel as before the grown hairline;
                            a new film's (Dumbsday) changes (hairline rollout, 19 Dec)
+  new_drawing_redraws_whole_film() a kit switch changed since the cached frames: a --redo of one shot still draws
+                           every frame (no shot left on the old hair); switches the same: only the named shot
 """
 import numpy as np
 
@@ -341,3 +343,57 @@ def grown_hairline_new_films_only():
     ok &= bool(sp.get('hair_grown')) and d > 500 and heads >= 4
     return ok, (f'{heads} finished-film heads unchanged; ' if not out else '; '.join(out) + '; ') + \
         f"Dumbsday Steve grown {bool(sp.get('hair_grown'))}, {d} px changed"
+
+
+@test
+def new_drawing_redraws_whole_film():
+    """Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and onwards". The
+    picture cache keeps frames whose code stamp matches, and `--redo SHOT` restamps every other shot's frames as kept:
+    after the grown hairline went in, a two-shot redo would have left the rest of the film on the old hair. The cache
+    now remembers the film's new-film switches (film_engine._switches); a made-up 12-frame film in two shots, drawn,
+    then redone for shot b: with a switch added every frame is drawn; with the switches the same only shot b's."""
+    import os
+    import sys
+    import tempfile
+    from PIL import Image
+    import film_engine as E
+    from audiokit import write_wav
+    d = tempfile.mkdtemp()
+    calls = os.path.join(d, 'calls')
+    os.makedirs(calls)
+
+    def pic(t):                                         # (drawn in worker processes: counted by files)
+        open(os.path.join(calls, f'{int(round(t * 12)):02d}'), 'w').close()
+        return Image.new('RGB', (216, 384), (150, 190, 225))
+
+    def go(code, sw, redo=None):
+        for f in os.listdir(calls):
+            os.remove(os.path.join(calls, f))
+        oc, os_ = E._code_print, E._switches
+        E._code_print, E._switches = (lambda: code), (lambda name: sw)
+        argv = list(sys.argv)
+        sys.argv = argv + (['--redo', redo] if redo else [])
+        try:
+            E.render('kittest-switch', os.path.join(d, 'k.mp4'), size=(216, 384), ss=1, fps=12, dur=1.0, picture=pic,
+                     overlay=lambda im, t: im, shot_of=lambda t: 'a' if t < 0.5 else 'b',
+                     sound=lambda: np.zeros(48000, np.float32), write_wav=write_wav, set_ss=lambda v: None, crf=1,
+                     preset='ultrafast', stamp=False, lock=False, look=False)
+        finally:
+            E._code_print, E._switches = oc, os_
+            sys.argv = argv
+        return sorted(int(f) for f in os.listdir(calls))
+
+    real = os.environ.get('FILM_CACHE')
+    os.environ['FILM_CACHE'] = d
+    try:
+        go('c1', ['one_line'])
+        same = go('c2', ['one_line'], 'b')
+        new = go('c3', ['hair_grown', 'one_line'], 'b')
+        after = go('c4', ['hair_grown', 'one_line'], 'b')
+    finally:
+        if real is None:
+            os.environ.pop('FILM_CACHE', None)
+        else:
+            os.environ['FILM_CACHE'] = real
+    ok = same == list(range(6, 12)) and new == list(range(12)) and after == list(range(6, 12))
+    return ok, f'same switches: drew {len(same)} (shot b); switch added: drew {len(new)} of 12; then again {len(after)}'

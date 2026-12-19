@@ -362,3 +362,6 @@ Removed: `source/plainwords.py` (the after-reply stop check, the caption/notific
 
 ## Change of 18 Dec 2026 (Vetoed lessons fix 10, Sam's Y: "practice work calls the shared parts")
 - Rule 86 gained: practice calls the shared parts (held3d, moveplan, film_engine); a missing part is built into the kit. Check: `kitreuse.end_faults` in `handover.py end` (STOP for practice files the chat changed); new shared part `held3d.carried` (the pour practice set its own grip and lost 'wrap'). Kittest `practice_calls_the_shared_kit`.
+
+## Change of 19 Dec 2026 (Sam, Commons build chat 7: "I do not want you to offer three versions of a character's face for me to choose from. I want you to create a single correct one using intelligent tools.")
+- One face, never three: facepick still tunes three tries (A, B, C) but `choose()` picks one by its own checks (likeness passed, no dome fault, line-up place, likeness score); its sheet, the name test pack and the Commons cast sheet show that one head only. Rulebook: "Making the films", "One face, never three".

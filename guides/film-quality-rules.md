@@ -151,6 +151,9 @@ _For planning and building:_
 - **Which film, which guide** (satire film, motion-led, flat people, Yuletide): `guides/job-packs.md`,
   "Film types". **Reuse before building** (`guides/kit-catalogue.md`); build new only where nothing fits, and say so.
 - **Reference photos:** the search order is in `guides/job-packs.md`, Plan.
+- **One face, never three (Sam, 19 Dec):** "I do not want you to offer three versions of a character's face for me to
+  choose from. I want you to create a single correct one using intelligent tools." The face tool tunes its tries
+  and chooses one itself (`facepick.choose`); every sheet Sam sees shows one head per person.
 - **Earlier chats can be read** (`list_sessions`, `list_events`): before asking me anything I may have answered
   already, or when a handover is unclear, look in that film's earlier chats first and say what you found.
 - **Sound:** voices only, no sound effects unless the script names them or I ask. **I record every voice; never ask
