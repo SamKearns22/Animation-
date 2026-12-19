@@ -57,7 +57,7 @@ def _single(who, dist=2.4, eye=2.25, west=0.2):
 
 
 CAMS = {
-    'L': dict(pos=(0.0, 3.5, 3.9), look=(0.0, 0.7, -1.0), focal=1150.0),             # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9)
+    'L': dict(pos=(-0.2, 2.9, 3.0), look=(-0.2, 0.85, -0.9), focal=1190.0),            # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9)
     'D': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1100.0),       # Doom, wide: all of him (shot 8)
     'D1': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1500.0),      # shot 2: closer (Sam, 18 Dec, option 2)
     # Doom's closer shots: the lens sized so the frame shows what the shot list says (waist up 1.9 m, chest up 1.15 m

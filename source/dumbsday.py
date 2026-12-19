@@ -310,9 +310,21 @@ def _at(who):
 # The line-up's action stance (Sam, 18 Dec: "in 'action pose' like they are in the trailer"): knees bent, feet wide and
 # one forward, leaning in, the body turned a little off Doom with the head still on him; arms up as guarded fists
 # unless the hero holds Mjolnir or the shield (those arms stay as drawn). (yaw turn in degrees, crouch units, lean).
-ACTION = {'gambit': (-45, 150, 14), 'steve': (30, 85, 8), 'samw': (-35, 80, 8), 'nightcrawler': (40, 170, 16),
-          'thor': (-30, 60, 7), 'reed': (-40, 100, 10), 'mystique': (35, 75, 8), 'cyclops': (45, 100, 10),
-          'shangchi': (-40, 110, 12), 'yelena': (38, 115, 10)}
+ACTION = {'gambit': (-35, 90, 6), 'steve': (25, 40, 4), 'samw': (-30, 30, 4), 'nightcrawler': (35, 120, 10),
+          'thor': (-20, 0, 0), 'reed': (-30, 25, 3), 'mystique': (30, 40, 4), 'cyclops': (35, 55, 4),
+          'shangchi': (-35, 80, 4), 'yelena': (30, 70, 6)}
+# Each hero's own guard (Sam, 19 Dec, from the trailer still): (left elbow, left wrist, right elbow, right wrist) as
+# offsets from that shoulder (x out, y down, z forward), and the hands' shapes. Steve, Sam Wilson and Thor keep theirs.
+GUARD = {
+    'gambit': ((40, 170, 60), (20, 330, 150), (60, 120, 90), (30, 40, 240), 'fist', 'fist'),             # staff low, one hand ahead
+    'nightcrawler': ((60, 190, 40), (90, 380, 90), (-10, 100, 120), (-20, 20, 260), 'open', 'fist'),      # one hand down to the ground
+    'shangchi': ((50, 130, 90), (20, 50, 230), (80, 170, -30), (110, 280, 20), 'fist', 'fist'),           # martial guard: lead fist up, rear back
+    'reed': ((70, 120, 40), (70, 150, 190), (60, 30, 150), (70, 20, 360), 'fist', 'open'),                # one arm stretched out at Doom
+    'cyclops': ((50, 150, 60), (40, 60, 200), (30, 90, 120), (10, -40, 190), 'fist', 'point'),            # a hand up at the visor
+    'yelena': ((60, 160, 70), (30, 280, 200), (50, 150, 70), (20, 270, 190), 'fist', 'fist'),             # low and ready, fists down
+    'mystique': ((90, 140, 60), (150, 120, 220), (90, 140, 60), (150, 120, 220), 'open', 'open'),         # arms wide, palms out
+}
+HEADK = 0.3
 _ARMS_KEPT = ('steve', 'samw', 'thor')
 
 
@@ -328,15 +340,27 @@ def action_pose(who, j, hy, acted):
         fx, fy, fz = j['foot' + side]
         fwd = 70 if (side == 'R') == (turn > 0) else -35         # the back foot behind, the front foot ahead
         j['foot' + side] = (fx * 1.55, fy - crouch, fz + fwd)
-    if not acted and who not in _ARMS_KEPT:
+    resting = all(j['wr' + k][1] - j['sh' + k][1] > 300 for k in 'LR')      # arms only hanging: a gesture is kept
+    if (resting or not acted) and who not in _ARMS_KEPT:
+        g = GUARD.get(who)
         for side in 'LR':
             sg = -1 if side == 'L' else 1
             sh = j['sh' + side]
-            el = (sh[0] + sg * 70, sh[1] + 150, sh[2] + 95)          # elbow out and down, forearm up and in: a guard
-            wr = (sh[0] + sg * 10, sh[1] + 40, sh[2] + 215)
-            j['el' + side], j['wr' + side] = el, wr
-            j['hand'][side] = 'fist'
-    return j, (hy or 0.0) - turn * 0.8
+            if g:
+                e, w = (g[0], g[1]) if side == 'L' else (g[2], g[3])
+                import figure as _F
+                eo = np.array([sg * e[0], e[1], e[2]], float)
+                eo *= _F.UPPER / np.linalg.norm(eo)                   # each bone exactly the rig's length
+                wd = np.array([sg * w[0], w[1], w[2]], float) - eo
+                wd *= _F.FORE / np.linalg.norm(wd)
+                j['el' + side] = tuple(np.array(sh, float) + eo)
+                j['wr' + side] = tuple(np.array(sh, float) + eo + wd)
+                j['hand'][side] = g[4] if side == 'L' else g[5]
+            else:
+                j['el' + side] = (sh[0] + sg * 70, sh[1] + 150, sh[2] + 95)
+                j['wr' + side] = (sh[0] + sg * 10, sh[1] + 40, sh[2] + 215)
+                j['hand'][side] = 'fist'
+    return j, (hy or 0.0) - turn * HEADK
 
 
 
@@ -380,7 +404,7 @@ def _hero_item(who, t, cam):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
                 import people_heroes as PH
-                _CAPE.setdefault('thor', PH.thor_cape(sp, j))
+                _CAPE.setdefault('thor', PH.thor_cape(sp))   # always from the standing pose: the same cape whichever frame a render worker draws first
                 pts = CL.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, _CAPE['thor'], head_yaw=hy)
             else:
                 pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)

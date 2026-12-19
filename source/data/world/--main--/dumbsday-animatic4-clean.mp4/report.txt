@@ -1,0 +1,32 @@
+The solid room: __main__ 0.00-52.50 s, 211 frames at 12 a second
+  THROUGH: RAN on 191 frames of 211
+  SEEN: RAN on 191 frames of 211
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 319 frames of 211
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 118 frames of 211
+  BLIND: cyclops could not be placed in the room (no pose or no places camera)
+  BLIND: doom could not be placed in the room (no pose or no places camera)
+  BLIND: gambit could not be placed in the room (no pose or no places camera)
+  BLIND: mystique could not be placed in the room (no pose or no places camera)
+  BLIND: nightcrawler could not be placed in the room (no pose or no places camera)
+  BLIND: reed could not be placed in the room (no pose or no places camera)
+  BLIND: samw could not be placed in the room (no pose or no places camera)
+  BLIND: shangchi could not be placed in the room (no pose or no places camera)
+  BLIND: steve could not be placed in the room (no pose or no places camera)
+  BLIND: thor could not be placed in the room (no pose or no places camera)
+  BLIND: yelena could not be placed in the room (no pose or no places camera)
+  DEPTH: doom placed by the feet (or the staging); the other agrees within 210 cm (worst 698 cm, 73 frames)
+  0.00-5.75 s  LOOK     cyclops reaches with handR while his face points 73 degrees away from it  [world-01.jpg]
+  0.00-5.75 s  LOOK     mystique reaches with handR while his face points 75 degrees away from it  [world-02.jpg]
+  0.00-5.75 s  LOOK     reed reaches with handL while his face points 71 degrees away from it  [world-03.jpg]
+  0.00-5.75 s  LOOK     shangchi reaches with handL while his face points 74 degrees away from it  [world-04.jpg]
+  0.00-5.75 s  LOOK     yelena reaches with handR while his face points 95 degrees away from it  [world-05.jpg]
+  0.50-1.75 s  LOOK     gambit reaches with handR while his face points 74 degrees away from it  [world-06.jpg]
+  40.75-42.00 s  LOOK     cyclops reaches with handR while his face points 73 degrees away from it  [world-07.jpg]
+  40.75-44.50 s  LOOK     mystique reaches with handR while his face points 75 degrees away from it  [world-08.jpg]
+  40.75-43.25 s  LOOK     reed reaches with handL while his face points 78 degrees away from it  [world-09.jpg]
+  40.75-44.50 s  LOOK     shangchi reaches with handL while his face points 74 degrees away from it  [world-10.jpg]
+  40.75-42.50 s  LOOK     yelena reaches with handR while his face points 89 degrees away from it  [world-11.jpg]
+  43.25-44.50 s  LOOK     cyclops reaches with handR while his face points 76 degrees away from it  [world-12.jpg]
+  43.75-44.50 s  LOOK     yelena reaches with handR while his face points 85 degrees away from it  [world-13.jpg]

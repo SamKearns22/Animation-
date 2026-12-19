@@ -1,15 +1,12 @@
-picture checks (dumbsday): 24 fault(s)
+picture checks (dumbsday): 21 fault(s)
 - CUT: shot cyclops (cut at 20.40 s): cyclops's R arm drops back to rest by 20.00 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
 - CUT: shot D (cut at 40.70 s): Doom's L arm drops back to rest by 40.33 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
-- FACING: L 0.00s: gambit's head turned 100 degrees from the body (first of these)
-- FACING: L 0.42s: yelena's head turned 96 degrees from the body (first of these)
-- HANDS: L 0.00s: shangchi's left arm: an arm with no hand (the hand covered) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
+- FACING: L 0.42s: gambit's head turned 96 degrees from the body (first of these)
+- HANDS: L 0.00s: yelena's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
+- HANDS: L 0.00s: cyclops's right arm: pointing with the elbow bent 119 degrees: the finger aims off the target (views.aim straightens it; set j["point_bent"] for a point at himself) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
+- HANDS: L 0.00s: cyclops's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
 - HANDS: L 0.00s: shangchi's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: mystique's left arm: a line or gap where the arm meets the body (3 of 7 lines across the shoulder cross one; rule 81: one piece, one outline) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: nightcrawler's left arm: an arm with no hand (the hand covered) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: nightcrawler's right arm: an arm with no hand (the hand covered) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: gambit's left arm: an arm with no hand (the hand covered) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: gambit's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
+- HANDS: L 0.00s: nightcrawler's right arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 53% of its length, the hand 53% of a forearm back towards the shoulder) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
 - HANDS: cyclops 19.25s: cyclops's right arm: the pointing finger hidden (38% shows; rule 41) (19.25 s; rule 41)
 - HANDS: reed 21.83s: reed's left arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 49% of its length, the hand 27% of a forearm back towards the shoulder) (21.83-22.00 s, 3 frames checked; rule 41)
 - HANDS: reed 21.83s: reed's right arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 49% of its length, the hand 27% of a forearm back towards the shoulder) (21.83-22.33 s, 7 frames checked; rule 41)
