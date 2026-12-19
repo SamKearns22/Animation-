@@ -1,0 +1,234 @@
+{
+ "title": "haigh",
+ "fronts": [
+  "references/faces/haigh/06-front-bbc.jpg",
+  "references/faces/haigh/01-front-parliament.jpg",
+  "references/faces/haigh/05-front-standard-conference.jpg",
+  "references/faces/haigh/07-front-parliamenttv-17dec.jpg"
+ ],
+ "tq": [
+  "references/faces/haigh/04-tq-standard.jpg",
+  "references/faces/haigh/03-front-bbc-dpmqs.jpg"
+ ],
+ "unsure": [
+  "chin_long"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.1164,
+   "crows_feet": 0.0844,
+   "eye_bags": 0.1221,
+   "forehead": 0.0211,
+   "marionette": 0.0547,
+   "cheek_hollow": 0.0174
+  },
+  "strength": {
+   "nasolabial": 0.58,
+   "crows_feet": 0.65,
+   "eye_bags": 0.15,
+   "forehead": 0.01,
+   "marionette": 0.19,
+   "cheek_hollow": 0.0
+  },
+  "rank": {
+   "nasolabial": "10 of 13",
+   "crows_feet": "12 of 13",
+   "eye_bags": "10 of 13",
+   "forehead": "9 of 13",
+   "marionette": "6 of 13",
+   "cheek_hollow": "7 of 13"
+  },
+  "age": "39",
+  "age_factor": 0.61,
+  "fold_out": 0.082
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.67,
+  "sock": 0.44,
+  "iris_r": 1.2,
+  "pupil_r": 0.52,
+  "iris": [
+   57,
+   42,
+   42
+  ],
+  "shade": 0.79
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   215,
+   162,
+   147
+  ],
+  "hair": [
+   66,
+   33,
+   21
+  ],
+  "lip": [
+   197,
+   71,
+   77
+  ],
+  "brow": [
+   84,
+   46,
+   33
+  ],
+  "cloth": [
+   200,
+   196,
+   195
+  ],
+  "rim": [
+   69,
+   26,
+   18
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a short chin (as the photo)",
+   "measures": {
+    "face_wide": 0.8447598679445656,
+    "jaw_wide": 0.7540926138156306,
+    "forehead_wide": 0.9453660905703412,
+    "eyes_apart": 1.3449651930025177,
+    "eye_size": 0.20172504598337457,
+    "eye_open": 0.33312515530126835,
+    "eye_tilt": 6.093896766925109,
+    "brow_high": 0.2070375183471302,
+    "brow_slope": -3.4328243000869776,
+    "nose_long": 0.4297502122577681,
+    "nose_wide": 0.48503326235604693,
+    "mouth_wide": 0.6351560687045104,
+    "lip_top": 0.1623060478261746,
+    "lip_low": 0.19317965154996997,
+    "philtrum": 0.1648878543774173,
+    "chin_long": 0.26399036367143774
+   },
+   "score": 83.29236205731357,
+   "good": 7,
+   "timid": 0,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "chin long half as far",
+   "measures": {
+    "face_wide": 0.8292569749940343,
+    "jaw_wide": 0.7842394135522497,
+    "forehead_wide": 0.9722278723823182,
+    "eyes_apart": 1.3838813785724309,
+    "eye_size": 0.193252215745003,
+    "eye_open": 0.36112217071295644,
+    "eye_tilt": -0.896223192338808,
+    "brow_high": 0.17418064631230284,
+    "brow_slope": -5.481145791493662,
+    "nose_long": 0.4758862074376072,
+    "nose_wide": 0.47732155001440535,
+    "mouth_wide": 0.6676176764989128,
+    "lip_top": 0.13270644746964352,
+    "lip_low": 0.1796889339963374,
+    "philtrum": 0.12748986761181585,
+    "chin_long": 0.2726939938658918
+   },
+   "score": 91.8990934323717,
+   "good": 6,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "chin long the other way",
+   "measures": {
+    "face_wide": 0.8119992306950229,
+    "jaw_wide": 0.7655177914214597,
+    "forehead_wide": 0.9641697190606174,
+    "eyes_apart": 1.5174696003737287,
+    "eye_size": 0.17609095267602679,
+    "eye_open": 0.37684812391822137,
+    "eye_tilt": 2.2221231320473107,
+    "brow_high": 0.21634214839064203,
+    "brow_slope": -7.171132144466041,
+    "nose_long": 0.4529906301915784,
+    "nose_wide": 0.5415927482389804,
+    "mouth_wide": 0.6211480440777334,
+    "lip_top": 0.17440609132241133,
+    "lip_low": 0.24812632189045866,
+    "philtrum": 0.12082942543813531,
+    "chin_long": 0.33527847303079694
+   },
+   "score": 89.6288385907368,
+   "good": 6,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -0.63,
+  "jaw_wide": -1.39,
+  "forehead_wide": 1.17,
+  "eyes_apart": -0.5,
+  "eye_size": 1.15,
+  "eye_open": 0.61,
+  "eye_tilt": 0.42,
+  "brow_high": -0.67,
+  "brow_slope": -0.32,
+  "nose_long": 0.18,
+  "nose_wide": -0.31,
+  "mouth_wide": 0.25,
+  "lip_top": -0.43,
+  "lip_low": 0.29,
+  "philtrum": -0.7,
+  "chin_long": -0.65
+ },
+ "shapes_card": {
+  "hair_top": 0.530584711379256,
+  "hair_wide": 1.4247611543904708,
+  "hairline": 0.11814608286727721,
+  "fringe": 0.20741138560687433,
+  "hair_rgb": [
+   56,
+   7,
+   15
+  ],
+  "hair_below_ears": 0.07145970620372238,
+  "skin_rgb": [
+   196,
+   149,
+   133
+  ],
+  "beard": 0.25,
+  "moustache": 0.44,
+  "glasses": 0.0,
+  "skin_face": [
+   212,
+   151,
+   133
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face",
+ "picked": "B",
+ "picked_by": "build chat 5 (Commons), passed on the cast sheet",
+ "brow": {
+  "high": 0.315,
+  "peak": 0.489,
+  "photos": [
+   "references/faces/haigh/06-front-bbc.jpg",
+   "references/faces/haigh/01-front-parliament.jpg",
+   "references/faces/haigh/05-front-standard-conference.jpg",
+   "references/faces/haigh/07-front-parliamenttv-17dec.jpg"
+  ]
+ }
+}

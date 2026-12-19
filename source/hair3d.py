@@ -1754,3 +1754,23 @@ CUTS['long_c'] = dict({k: v for k, v in CUTS['long_a'].items() if k != 'part'}, 
                       bumps=[(0, 0.08, 0.025, 30, 0.08)],
                       long=dict(CUTS['long_a']['long'], side=1.8, back=1.95, thick=0.06, flare=0.06,
                                 front=(0.4, 0.0), frame=0.1, tips=(0.12, 22, 8), wave=(0.075, 0.42, 8)))
+
+# ---------------------------------------------------------------------------------------------- the Commons front bench
+# (build chat 5, 19 Dec; Sam's pick 1 "2": the front-bench women with long hair get long_b, longer and in front of
+# the shoulders, "coloured and parted as each one's photos show": references/faces/NAME, the 17 Dec stills first).
+# Each is long_b with only the parting, the length and the wave changed to her photos; colour comes from her lines.
+#   cm_haigh    Louise Haigh: auburn, to the collarbone, a soft wave, parted to her right (our left as she faces us)
+#   cm_rayner   Angela Rayner: long, red, a straight fringe to the glasses' top (long_c's fringe), no parting
+#   cm_mahmood  Shabana Mahmood: long, black, straight, parted near the middle
+#   cm_trott    Laura Trott: long, light brown, loose waves at the ends, a centre parting
+CUTS['cm_haigh'] = dict(CUTS['long_b'], part=(-0.12, 0.03, 0.03), lean=-0.08,
+                        long=dict(CUTS['long_b']['long'], side=1.4, back=1.5, front=(0.3, 0.3), frame=0.18, wave=(0.04, 0.6, 5)))
+CUTS['cm_rayner'] = dict({k: v for k, v in CUTS['long_b'].items() if k not in ('part', 'part_w', 'edge_side')},
+                         lean=0.0, edge=CUTS['long_c']['edge'], bumps=CUTS['long_c']['bumps'],
+                         grown=CUTS['long_c']['grown'], tufts=(0.1, 0.012, 6),
+                         long=dict(CUTS['long_b']['long'], side=2.2, back=2.3, front=(0.34, 0.34), frame=0.16))
+CUTS['cm_mahmood'] = dict(CUTS['long_b'], part=(0.03, 0.03, 0.03), lean=0.0, edge_side=[(0, 0.0), (180, 0.0)],
+                          long=dict(CUTS['long_b']['long'], side=2.2, back=2.3, front=(0.3, 0.3), frame=0.12))
+CUTS['cm_trott'] = dict(CUTS['long_b'], part=(0.0, 0.03, 0.03), lean=0.0, edge_side=[(0, 0.0), (180, 0.0)],
+                        long=dict(CUTS['long_b']['long'], side=2.35, back=2.4, front=(0.34, 0.34), frame=0.2,
+                                  wave=(0.06, 0.5, 8), tips=(0.1, 26, 7)))

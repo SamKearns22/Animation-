@@ -1,0 +1,7 @@
+name: Laura Trott / Trott
+01-front-parliament.jpg: "Official portrait of Laura Trott MP" (UK Parliament)
+02-front-bbc-radio4.jpg: Laura Trott (BBC News search "Laura Trott", Radio 4 studio)
+03-tq-bbc.jpg: Laura Trott (BBC News search "Laura Trott")
+04-tq-bbc-verify.jpg: Laura Trott (BBC Verify, BBC News search "Laura Trott")
+05-front-standard-speech.jpg: Laura Trott (Evening Standard topic page laura-trott)
+06-front-parliamenttv-17dec.jpg: Laura Trott (patterned purple dress) beside Kemi Badenoch, House of Commons, 17 Dec 2026, 12:13:30 (Parliament TV; matched to Trott by the BBC Radio 4 photo: same hair, parting and face)

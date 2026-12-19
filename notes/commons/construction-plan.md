@@ -360,3 +360,39 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 1. Sam's pick of the long cuts, and Y/N the grown hairline for every new film's solid hair (then: default `grown`
    for new cuts, kittest that a posted film's frames are unchanged).
 2. Step 5, the cast: faces from photos for the named front-benchers (Sam, 18 Dec: "go with your guesses").
+
+## Build chat 5 (19 Dec, session_01U3pKQzq767NQVJSyRURRgv): the front bench's faces (step 5), STOPPED at the cost line
+- Who sat where, corrected from closer evidence (Parliament TV 1920 stills of 17 Dec + this month's news photos):
+  the red jacket is **Louise Haigh** (First Secretary of State; BBC's DPMQs photo, Dec 2026: same auburn
+  collarbone hair, round face), not Ellie Reeves (long blonde: Standard photo); Bridget Phillipson ruled out (16 Dec
+  Parliament TV: dark bob). The purple dress is **Laura Trott** (Shadow Education; BBC Radio 4 photo: same long wavy
+  light-brown hair, centre parting, narrow face), not Helen Whately (shorter straighter hair). Asked Sam to confirm.
+  Burghart is now the Tory deputy leader (BBC), so beside Badenoch fits. Powell (4th, brown) still only "likely".
+- Photos: references/faces/{healey,haigh,rayner,mahmood,powell,burghart,trott,hoyle}/ (5-7 each, who.txt captions,
+  whophotos passes). Sources: UK Parliament portraits, GOV.UK, Evening Standard, BBC News, Parliament TV (16 and 17
+  Dec), City AM. Wikimedia refused every request (429) this chat; Guardian and Sky refuse (403).
+  The 16 Dec Commons event (a8a8a6b1-..., same `_0D62A9b` suffix) also serves stills.
+- Face tool: notes/faces-work/commons/ (A, B, C each; every head first in its line-up; likeness 76-93%). Picks filed
+  in references/faces/NAME/pick (this chat's choice, Sam can overrule): healey B, haigh B, rayner A, mahmood B,
+  powell C, burghart A, trott A, hoyle A; brows measured (facehouse brows; notes/faces-work/commons/brows/).
+- Lines: story/commons-people.txt (burnham, healey, haigh, rayner, mahmood, powell, badenoch, burghart, trott,
+  speaker). Long hair: hair3d cm_haigh, cm_rayner (long_c's fringe), cm_mahmood, cm_trott (all long_b with her
+  parting, length, wave). Badenoch: braid_bun (braids pulled back). Burnham and Badenoch: Sam's finished heads.
+- Sheet tool: source/commons_cast.py (`sheet OUT.jpg [WHO]`: photos, A, B, C as the film draws them, turned).
+  notes/commons/front-bench-cast-v1.jpg is NOT for Sam yet. Faults seen on it (fix all before sending):
+  1. Burghart and the Speaker have NO GLASSES: their first photo (the portrait) has none, so facepick read none
+     (`--says glasses=yes` did not force them). Rerun with a glasses photo first (burghart 04-front-bbc, hoyle
+     05-front-standard-chair) or `facepick redraw` with the glasses; Rayner's and Burnham's glasses are fine.
+  2. Powell's `bob` piece: a grey blob on the crown, a boyish shape, and it breaks when turned. Needs a solid cut
+     (rule 97): a jaw-length bob in hair3d (practise against her photos), not the flat piece.
+  3. Trott's `dress 92 34 62` draws red with purple sleeves: check the dress colour path (and the pale-pink swirl
+     pattern is not drawn: say so or add `extras: pattern`).
+  4. Rayner's skin line was swallowed by a comment ("# skin: ..." read as a person); fixed, not yet seen redrawn.
+  5. Healey's bald piece: a small shine dot on the crown reads as a spot; the turned grey side is a flat patch.
+  6. Haigh's hair shortened to the collarbone (cm_haigh side 1.4), not yet seen redrawn.
+- Not done: the blind name test (nametest.py pack per new head, namer helper), the critique (rule 89: one pack,
+  two hunts, then fixed), the one cast sheet to Sam, the catalogue row.
+### Next chat (build chat 6; Opus high)
+1. Merge the main line; read this section only. Fix faults 1-6 above, redraw the sheet, look at it at phone size.
+2. Name test each new head; critique (one pack); then send Sam ONE cast sheet with Sam's answer on the names.
+- Branches the start listed (other chats' work, not merged here; Commons chats 2 and 3's work is on the main line): claude/dumbsday-board-1 claude/great-hamilton-c3kw2n claude/dumbsday-costumes-1 claude/dumbsday-likeness-4 claude/front-walk-fix-1797604953 claude/relaxed-edison-q6uxf1 claude/dumbsday-likeness-3 claude/great-turing-23u2h9 claude/nifty-gates-6cvkr1 claude/dumbsday-likeness claude/coaster-practice-1797602158 claude/dumbsday-build-1 claude/practice-capes-coaster claude/prop-real-size-rows claude/commons-build-3 claude/vetoed-health-job claude/commons-build-2 claude/eloquent-pascal-3g1h3y claude/propsheet-plan-reach claude/vetoed-lessons-repair-2 claude/checks-from-start-plan claude/eager-heisenberg-u7au2y claude/r1-body-shapes-step3 claude/r1-step2-build claude/vetoed-lessons-repair-1 claude/quirky-bohr-ga6w4r claude/r1-step1-learn claude/vetoed-final-zxxpd3fs claude/r1-body-shapes-new-arms freeze/vetoed claude/optimistic-shannon-iotu7h claude/jolly-meitner-fqpg5w claude/r22-arms-chat2 claude/complex-move-fixes-1797519199 claude/elegant-cray-xnz9qw claude/kind-carson-fjw6ak claude/r6-ring-close-cut claude/vetoed-gun-size claude/vibrant-babbage-bhac3l claude/vetoed-animatic-sonnet claude/vetoed-pour-match-3 claude/r6-turned-heads-check-2 claude/vetoed-pour-match claude/great-goldberg-xe0hd0 claude/armpit-line-chat2 claude/armpit-line-1797495994 claude/r6-turned-heads-build-1 claude/vetoed-axe-chat3 claude/upbeat-fermat-al6e4h claude/gallant-curie-o5h00p claude/vigilant-carson-u7trba claude/admiring-fermi-cv5dgr claude/vetoed-build-1797500141 claude/vetoed-props-practice claude/tool-health-fix-17dec claude/hopeful-newton-5jjmi1 claude/intelligent-hypatia-bss9ms claude/r7-crossed-legs-1797497083 claude/r1-body-shapes-plan claude/r6-turned-heads-plan claude/sleepy-curie-9vpuel claude/r15-chain-model-fix claude/epic-planck-ke4azu 

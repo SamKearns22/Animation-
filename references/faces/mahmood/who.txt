@@ -1,0 +1,6 @@
+name: Shabana Mahmood / Mahmood
+01-front-parliament.jpg: "Official portrait of Shabana Mahmood MP" (UK Parliament)
+02-front-govuk.jpg: "The Rt Hon Shabana Mahmood MP" (GOV.UK)
+03-front-standard.jpg: "Mahmood U-turns on plans to make foreign carers wait 15 years for settlement" (Evening Standard)
+04-front-standard-speech.jpg: "Mahmood calls for urgent review of security for politicians & royals" (Evening Standard)
+05-tq-standard-signing.jpg: "Mahmood agrees Channel migrant intelligence deal with Belgium" (Evening Standard; right half)
