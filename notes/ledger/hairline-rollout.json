@@ -1,0 +1,124 @@
+{
+ "film": "hairline-rollout",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-19",
+   "chat": "vHAqLi79",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR1YNY55URQvHAqLi79",
+   "src": "app",
+   "usd": 0.0,
+   "cost": 0.0,
+   "stage": "process",
+   "account": "C",
+   "model": "opus",
+   "steps": 67,
+   "hist_k": 151,
+   "kinds": {
+    "tool search": 36.3,
+    "renders": 0.8,
+    "pictures": 7.6,
+    "edit results": 1.4,
+    "reading notes": 0.1,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 30.9,
+    "start-up reading": 17.5,
+    "messages and reminders": 5.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 53,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 13,
+    "other": 5
+   },
+   "split": {
+    "usd": 2.9965,
+    "total": 2.9965,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 28.1,
+     "Claude's words": 26.4,
+     "carried history": 23.0,
+     "start-up floor": 22.5
+    },
+    "origins": {
+     "Claude's words": 39.8,
+     "start-up floor": 22.5,
+     "result: tool search": 21.7,
+     "result: pictures": 9.1,
+     "messages and reminders": 6.5,
+     "Claude's edits": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 22.5,
+     "thinking": 17.1,
+     "reading kit code": 15.7,
+     "writing code": 10.9,
+     "looking at pictures": 9.1,
+     "commands": 8.5,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "reading notes": 2.5,
+     "start-up and handover tools": 2.1,
+     "messages to Sam": 2.0,
+     "writing notes": 1.8,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "running checks and tools": 0.4,
+     "background-job notices": 0.3,
+     "the app's notices and reminders": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 25,
+    "work_pct": 0.28,
+    "reads": [
+     [
+      "source/hair3d.py",
+      8.6,
+      0.1541
+     ],
+     [
+      "source/people.py",
+      3.5,
+      0.0569
+     ],
+     [
+      "notes/commons/long-hair-hairline-before-after.jpg",
+      1.6,
+      0.0281
+     ],
+     [
+      "source/hairpractice.py",
+      1.4,
+      0.0247
+     ],
+     [
+      "source/dumbsday_heads.py",
+      0.9,
+      0.016
+     ],
+     [
+      "source/kittests_drawing.py",
+      0.5,
+      0.0076
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.4,
+      0.0064
+     ]
+    ],
+    "base_pct": 18.2
+   }
+  }
+ ],
+ "checks": {}
+}
