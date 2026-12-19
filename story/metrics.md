@@ -338,3 +338,27 @@ Reading (Claude, 19 Nov): Facebook's crowd for this film is the opposite of TikT
 Other UK-politics reels on the same Page (Milburn 216, riot 270) did not move, so "UK figure" alone is not the cause: a person in
 the headlines this week is the common thread, with the film sitting there when Facebook went looking. Elder Scrolls did the same on
 Instagram (stalled elsewhere, 23.1K there): a film can break out on one platform, days after posting.
+
+## Snapshot: Fri 19 Dec 2026, 14:17-14:18 (Coplifting; TikTok Studio Video analysis and Instagram post; Sam's phone screens)
+
+Posted Thu 18 Dec, 5:19pm; age about 21 h; 51.80 s; Hook Text "Attending A Shoplifting Call Out"; Instagram caption
+"When You Call The Police About A Shoplifter". Views still rising.
+
+| Film | Posted | Age | Length | Views | Avg watch (share) | Watched in full | Likes /100 | Shares /1,000 | Saves /1,000 | Comments /1,000 | New followers (/1,000) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Coplifting | Thu 18 Dec, 5:19pm | 21 h | 51.8 s | 15.8K | 23.1 s (45%) | 16.31% | 7.1 | 9.0 | 5.6 | 0.95 | 25 (1.6) |
+
+Raw TikTok numbers: 1,114 likes, 15 comments, 142 shares, 88 saves, total play time 103 h 48 m.
+
+Instagram (same time): 32.9K views, 1,004 likes, 63 comments, 52 reposts, 583 sends (17.7 per 1,000 views).
+
+Reading (Claude, 19 Dec):
+- About 48.7K views across the two in under a day. On TikTok it matches Russell Brand at the same age (15.9K, 104 h play
+  time) but with 4x the likes (1,114 vs 285), 5x the shares (142 vs 29), more saves (88 vs 50) and more people to the end
+  (16.3% vs 11.7%). It is on course to pass Bingo Bingo (20.2K) as the biggest TikTok film.
+- Best share rate recorded on TikTok (9.0 per 1,000; Poker Mon 8.9 was the best) and the longest average watch in the log
+  (23.1 s). 45% of the film watched on average for a 52 s film; the Met police film (Power Crime Action, 49 s) had 35% at 25 h.
+- Instagram doubled TikTok and is where it is passed on: 583 sends, the second most shared film after Elder Scrolls (1,266).
+- Weak spots: TikTok comments (0.95 per 1,000, target 5+; Instagram drew 63) and followers (1.6 per 1,000, target 3+):
+  people send it on but don't follow. Both police films (this and Power Crime Action) are among the channel's best: the
+  same two officers on a new call-out is the clearest recurring series we have (roadmap Stage 1).
