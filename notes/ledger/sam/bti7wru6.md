@@ -47,3 +47,7 @@ With swears. We usually keep the first letter.
 Even if the opening shot is our camera moving, the visible result is the characters sliding across the ground.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:26:21
+And the beep usually covers the middle of the word, so for example you would hear w**k (wank) or f***ing (fucking)
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
