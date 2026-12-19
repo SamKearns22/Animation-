@@ -41,7 +41,7 @@ def riders():
     import dumbsday_doom as DD
     out = []
     for name, *_ in CP.SEATS:
-        sp = dict(DD.DOOM) if name == 'doom' else dict(D.CAST[name])
+        sp = dict(DD.DOOM, mask_smile=True) if name == 'doom' else dict(D.CAST[name])   # Sam, 19 Dec: his mask grins on the ride
         out.append(dict(sp, name=name, seat_solid='body'))
     return out
 
@@ -134,6 +134,65 @@ def _park():
 
 
 _THINGS = _park()
+
+
+def _crowd():
+    """Visitors milling round the park (Sam, 19 Dec: "Add some people milling around the park"): on the paths beside
+    the track and the cross paths, each strolling slowly one way or standing about, in bright holiday colours."""
+    import random
+    rnd = random.Random(19)
+    out = []
+    for _ in range(170):
+        if rnd.random() < 0.6:                           # along the long paths beside the track
+            x = rnd.choice((-6.0, 6.0)) + rnd.uniform(-1.3, 1.3)
+            z = rnd.uniform(-220, 220)
+            v = (0.0, rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.3))
+        else:                                            # on a cross path, out on the grass between the rides
+            x = rnd.choice((-1, 1)) * rnd.uniform(8, 60)
+            z = rnd.choice(range(-240, 240, 60)) + rnd.uniform(0.5, 4.5)
+            v = (rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.3), 0.0)
+        if rnd.random() < 0.3:
+            v = (0.0, 0.0)                               # some stand about, watching the ride
+        shirt = rnd.choice(((232, 80, 90), (250, 196, 60), (80, 160, 230), (240, 140, 60), (250, 250, 250),
+                            (120, 200, 120), (180, 110, 200)))
+        legs = rnd.choice(((60, 70, 110), (40, 40, 48), (200, 180, 140), (90, 120, 170)))
+        skin = rnd.choice(((240, 200, 170), (214, 160, 130), (170, 120, 90), (110, 74, 54)))
+        out.append((x, z, v, rnd.uniform(1.25, 1.85), shirt, legs, skin, rnd.uniform(0, 6.28)))
+    return out
+
+
+_CROWD = _crowd()
+_NOW = [0.0]
+
+
+def _draw_crowd(g, cam):
+    """The visitors far first, each a little flat person (legs, body, arms swinging as they walk, a round head)."""
+    import math
+    t = _NOW[0]
+    ink = (40, 44, 48)
+    seen = []
+    for x, z, (vx, vz), h, shirt, legs, skin, ph in _CROWD:
+        px, pz = x + vx * t, z + vz * t
+        d = cam.depth((px, 1.0, pz))
+        if d < 3.0 or d > 160:
+            continue
+        seen.append((d, px, pz, vx or vz, h, shirt, legs, skin, ph))
+    for d, px, pz, walk, h, shirt, legs, skin, ph in sorted(seen, key=lambda q: -q[0]):
+        (X, Y), ppm = cam.project((px, 0.0, pz))
+        k = h * ppm
+        if k < 6:
+            continue
+        sw = math.sin(t * 7.0 + ph) * 0.12 * k if walk else 0.0
+        lw = max(1, int(0.09 * k))
+        for sg in (-1, 1):                               # legs, swinging when walking
+            g.line([(X + sg * 0.05 * k, Y - 0.48 * k), (X + sg * 0.06 * k + sg * sw, Y)], fill=legs, width=max(1, int(0.11 * k)))
+        g.rounded_rectangle([X - 0.12 * k, Y - 0.82 * k, X + 0.12 * k, Y - 0.46 * k], max(1, int(0.05 * k)),
+                            fill=shirt, outline=ink, width=max(1, lw // 2))
+        for sg in (-1, 1):                               # arms
+            g.line([(X + sg * 0.12 * k, Y - 0.78 * k), (X + sg * 0.16 * k - sg * sw * 0.6, Y - 0.52 * k)],
+                   fill=shirt, width=max(1, int(0.07 * k)))
+        r = 0.09 * k
+        g.ellipse([X - r, Y - 0.92 * k - r, X + r, Y - 0.92 * k + r], fill=skin, outline=ink, width=max(1, lw // 2))
 
 
 def _draw_thing(g, cam, kind, x, z, size, col):
@@ -231,6 +290,7 @@ def background(cam, cs):
     items = sorted(_THINGS, key=lambda t: -cam.depth((t[1], 1.0, t[2])))
     for kind, x, z, size, col in items:
         _draw_thing(g, cam, kind, x, z, size, col)
+    _draw_crowd(g, cam)                                     # the visitors over the far things (all stand nearer the track)
     return img
 
 
@@ -258,7 +318,23 @@ def _frame_of(k, t, j=None):
     heave = float(R['motion'][k]['heave'][fi])
     bob = (j or R['poses'][k][0])['bob'] * CP.U
     up = CP.FLOOR_UP + raised + CP.STAND_NECK - bob + heave
-    return CP.CL.Frame(CO.car_point(cs, ax, up, fw), CO.car_axes(cs)), cs
+    return CP.CL.Frame(CO.car_point(cs, ax, up, fw), CO.car_axes(cs), walls(ax, fw, up)), cs
+
+
+def walls(ax, fw, up, hw=0.80, thick=0.5):
+    """The car's two side walls as solids in a rider's own frame (kit units: x across, y down, z forward), so the
+    cloth stays inside the tub (Sam, 19 Dec: "Doom's cloak is clipping through the sides"): each wall a slab from the
+    car's side outwards, from the floor to a little over its top, nose to tail. A cloak pushed into a slab from
+    inside leaves by its inner face."""
+    K = CP.CL.K
+    y0, y1 = 0.05, CP.TOP + 0.35                            # car heights (m above the track)
+    z0, z1 = -1.50, 0.86
+    out = []
+    for sx in (-1, 1):
+        cx = sx * (hw + thick / 2) - ax
+        out.append(((cx / K, (up - (y0 + y1) / 2) / K, ((z0 + z1) / 2 - fw) / K),
+                    (thick / 2 / K, (y1 - y0) / 2 / K, (z1 - z0) / 2 / K)))
+    return out
 
 
 CP.frame_of = _frame_of
@@ -305,6 +381,7 @@ def draw(i):
     import views as V
     R = CP._RUN
     t = i / CP.FPS
+    _NOW[0] = t
     cs0 = CO.car(t)
     cam = CO.camera(cs0, R['secs'])
     img = CP.background(cam, cs0)

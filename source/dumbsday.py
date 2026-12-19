@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dumbsday (notes/dumbsday.md; beats notes/dumbsday-beats.md, agreed by Sam 18 Dec: the shots are LOCKED). The Avengers
 blame Doctor Doom for making everything look like shit; Doom insists that's not his plan. Built from the satire
-template: STORY below (11 shots, lines by number, HAS). The world in metres: source/dumbsday_plan.py; the battlefield:
+template: STORY below (12 shots, lines by number, HAS). The world in metres: source/dumbsday_plan.py; the battlefield:
 dumbsday_set.py; the Sentinels: dumbsday_sentinel.py; Doom: dumbsday_doom.py; Mjolnir and the shield: dumbsday_props.py.
 The heroes' heads come from the likeness chat; the cloak's swing and the coaster from the practice chat.
 STAGE: build chat 1 (18 Dec): the set, cameras, Doom, Sentinels, props. Below STORY the template is untouched: the
@@ -83,32 +83,37 @@ HEROES_ALL = list(CAST)          # Doom: dumbsday_doom.DOOM (his own drawing)
 LOOKS_AT = {'steve': 'doom', 'thor': 'doom', 'cyclops': 'doom', 'reed': 'doom', 'samw': 'doom', 'doom': 'steve'}
 FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gambit', 'Nightcrawler', 'Mystique',
           'Beast', 'Shang-Chi']
-CUT_RESTS_OK = [('Doom', 'D', 'shot 8: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
+CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
-# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (lines 1, 3 'turd'), wank (6), fuck (11).
+# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
 LINES = [
     dict(n=1, who='steve', shot=1, text="Hey, Doomsday. We're here to stop you from making everything look like shit "
                                         "for some reason.", start=0.4, end=5.6),
     dict(n=2, who='doom', shot=2, text="Um. That wasn't me. I didn't do that.", start=6.3, end=9.3),
-    dict(n=3, who='thor', shot=3, text="Don't lie to us. We know that you are somehow responsible for our huge "
-                                       "expensive movie looking like warmed-up turd.", start=10.1, end=17.1),
+    dict(n=3, who='thor', shot=3, text="Don't lie to us. We know you are responsible for our expensive movie looking "
+                                       "like microwaved turd.", start=10.1, end=17.1),     # Sam's edit, 19 Dec
     dict(n=4, who='cyclops', shot=4, text="Everything looks flat and cheap and muddy.", start=17.8, end=20.0),
     dict(n=5, who='reed', shot=5, text="Only a villain would turn millions and millions of dollars into a "
-                                       "PlayStation One cutscene.", start=20.7, end=25.0),
+                                       "PlayStation 2 cutscene.", start=20.7, end=25.0),   # Sam's edit, 19 Dec
     dict(n=6, who='doom', shot=6, text="I literally don't know what to tell you. Disney makes all of their films look "
-                                       "like total wank now, I had nothing to do with it.", start=25.7, end=33.0),
-    dict(n=7, who='samw', shot=7, text="Then... then why are you here? Why are we here?", start=33.7, end=37.0),
-    dict(n=8, who='doom', shot=8, text="The script is terrible! I honestly couldn't tell you!", start=37.7, end=40.3),
-    dict(n=9, who='thor', shot=9, text="The script is really bad, guys.", start=41.0, end=42.8),
-    dict(n=10, who='reed', shot=9, text="Literally so bad.", start=43.1, end=44.1),
-    dict(n=11, who='doom', shot=10, text="Fuck this. Let's go on a rollercoaster.", start=44.9, end=47.2),
-    dict(n=12, who='all', shot=11, text="(screams of joy)", start=47.9, end=52.3),
+                                       "like total wank now. I mean, did you see the trailers for 'Moana'? It looked "
+                                       "like vomit had been ironed into a brown carpet.", start=25.7, end=36.7),
+    dict(n=7, who='steve', shot=7, text="That Mandalorian movie looked like it had been rendered through a warthog "
+                                        "corpse.", start=37.7, end=41.7),                 # Sam's new line, 19 Dec
+    dict(n=8, who='samw', shot=8, text="Then... then why are you here? Why are any of us here?", start=42.3, end=46.1),
+    dict(n=9, who='doom', shot=9, text="I couldn't tell you! This script is fucking terrible!", start=46.8, end=49.4),
+    dict(n=10, who='thor', shot=10, text="The script is really bad, guys.", start=50.1, end=51.9),
+    dict(n=11, who='reed', shot=10, text="Literally so bad.", start=52.2, end=53.2),
+    dict(n=12, who='doom', shot=11, text="Fuck this. Let's go on a rollercoaster.", start=54.0, end=56.3),
+    dict(n=13, who='all', shot=12, text="(screams of joy)", start=57.0, end=61.4),
 ]
 # The 11 locked shots (notes/dumbsday.md shot list): (camera, start, end); camera names are dumbsday_plan.CAMS
 # ('coaster' is the practice chat's place).
 SHOTS = [('L', 0.0, 6.0), ('D1', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
-         ('Dmid', 25.4, 33.4), ('samw', 33.4, 37.4), ('D', 37.4, 40.7), ('L', 40.7, 44.6), ('Dclose', 44.6, 47.6),
-         ('coaster', 47.6, 52.6)]
+         ('Dmid', 25.4, 37.4), ('L', 37.4, 42.0), ('samw', 42.0, 46.5), ('D', 46.5, 49.8), ('L', 49.8, 53.7),
+         ('Dclose', 53.7, 56.7), ('coaster', 56.7, 61.7)]
+# (Sam's script edits, 19 Dec: Doom's line 6 grew by four seconds, Steve's new line 7 is a new line-up shot, Sam
+# Wilson's line 8 half a second longer; every other shot keeps its length)
 # Rule 1: the world in metres (source/dumbsday_plan.py: the heroes, Doom 14 m away floating 1 m up, the fountain,
 # the Sentinels, and every camera). `python3 source/plan.py dumbsday sketch OUT.jpg` draws it.
 from dumbsday_plan import PLAN                     # noqa: E402
@@ -128,10 +133,11 @@ BENCHMARK = [dict(place='battlefield', at=1.0, refs=['references/dumbsday/01-sam
                          ('bare dead trees and dark scrub at the edges', 'dumbsday_set.trees, scrub'),
                          ('dead grass in tufts', 'dumbsday_set.tufts')])]
 SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena',
-                 'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'], 7: ['samw'],
-             8: ['doom'], 9: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler', 'mystique',
-                              'yelena', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
-DUR = 52.6
+                 'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'],
+             7: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena', 'shangchi'],
+             8: ['samw'], 9: ['doom'], 10: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler',
+                                         'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
+DUR = 61.7
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
 SUBS_IN_PICTURE = True
@@ -144,7 +150,7 @@ ALLOWED, CONTACTS, MOMENTUM, PUSHES = [], [], [], []
 ALLOWED_CONTACTS = []
 # the hand check's false flag, named (19 Dec): on the coaster Mystique rides with her hands in her lap, 0.9 m in front of
 # Shang-Chi in the seat behind her; from the ride's camera her hands lie over his body by depth, never touching him
-HANDS_OK = [('mystique', '*', 'over shangchi', 47.6, 52.6, 'her hands in her lap, in front of Shang-Chi seated behind her')]
+HANDS_OK = [('mystique', '*', 'over shangchi', 56.7, 61.7, 'her hands in her lap, in front of Shang-Chi seated behind her')]
 ALLOWED_POPS = []
 SET_EXCLUDE = []
 TOUCHES = []
@@ -176,8 +182,13 @@ for ln in LINES:                                  # time each line to its record
         ln['_voice'], ln['end'] = v, ln['start'] + len(v) / SR
         ln['_stretches'] = MA.pauses(v, 0.12)
     ln['_dur'] = ln['end'] - ln['start']           # (subtitles.py times each piece from this and the recording)
+def SPOKEN(text):
+    """The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure)."""
+    return text.replace(' 2 ', ' two ')
+
+
 TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(ln['text'], ln['_stretches'])] for w in HEROES_ALL + ['doom']}
+             for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])] for w in HEROES_ALL + ['doom']}
 BLINKS = {w: F.blinks(7 + i, 0.5, DUR, talking=True) for i, w in enumerate(HEROES_ALL)}
 
 
@@ -193,7 +204,31 @@ def cam_for(t):
     if s == 'coaster':
         import dumbsday_coaster as DC
         return DC.camera(t - SHOTS[-1][1])
+    if s == 'L' and t < SHOTS[0][2]:
+        return sweep_cam(t)
     return dumbsday_set.cam(s)
+
+
+SWEEP = (0.8, 1.7, 0.35)       # shot 1 sweeps in (Sam, 19 Dec: "still a bit too distant ... small on a phone. Let's sweep
+#                                in a little closer"): metres along the lens at the start and the end, and how far (m)
+#                                the aim drifts east towards Steve, the speaker (the later line-ups keep plan cam L)
+
+
+def sweep_cam(t):
+    """Shot 1's camera: plan cam L moved in along its own line of sight, eased over the shot (a slow push, never a
+    jump), its aim drifting towards Steve."""
+    import dumbsday_set as DS
+    import dumbsday_plan as P
+    c = P.CAMS['L']
+    a, b = SHOTS[0][1], SHOTS[0][2]
+    u = min(1.0, max(0.0, (t - a) / (b - a)))
+    u = u * u * (3 - 2 * u)
+    pos, look = np.array(c['pos'], float), np.array(c['look'], float)
+    d = (look - pos) / np.linalg.norm(look - pos)
+    m = SWEEP[0] + (SWEEP[1] - SWEEP[0]) * u
+    shift = np.array([SWEEP[2] * u, 0.0, 0.0])
+    return DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
+                    focal=float(c.get('focal', 1150.0)))
 
 
 # ================================================================================================ the acting
@@ -506,12 +541,12 @@ _CAPE = {}
 
 def lightning_level(t):
     """How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
-    "turd" (line 3), dying away from "really bad" (line 9, the team melting)."""
+    "turd" (line 3), dying away from "really bad" (line 10, the team melting)."""
     base = 0.35
     f = word_at(3, 'turd')
     flare = max(0.0, 1.0 - abs(t - (f + 0.15)) / 0.7)
-    if t >= T['l9']:
-        base *= max(0.0, 1.0 - (t - word_at(9, 'really')) / 1.4)
+    if t >= T['l10']:
+        base *= max(0.0, 1.0 - (t - word_at(10, 'really')) / 1.4)
     return min(1.0, base + 0.75 * flare)
 
 
@@ -529,23 +564,32 @@ def lightning(img, at, s, t):
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
     g = ImageDraw.Draw(lay)
     bolts = []
-    for _ in range(2 + int(4 * lv)):
+    # Sam, 19 Dec (animatic 5: "his lightning effect is too small"; critique: "a tiny squiggle at phone size"): about
+    # twice the reach, thicker, more bolts, each with a forked branch, and a bigger glow round the hand
+    for _ in range(3 + int(5 * lv)):
         a = rnd.uniform(0, 2 * math.pi)
-        reach = (40 + 150 * lv) * rnd.uniform(0.6, 1.0)
+        reach = (95 + 260 * lv) * rnd.uniform(0.6, 1.0)
         pts, (x, y) = [(hx, hy)], (hx, hy)
-        for i in range(1, 6):
-            x = hx + math.cos(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
-            y = hy + math.sin(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
+        for i in range(1, 7):
+            x = hx + math.cos(a) * reach * i / 6 * k + rnd.uniform(-22, 22) * k
+            y = hy + math.sin(a) * reach * i / 6 * k + rnd.uniform(-22, 22) * k
             pts.append((x, y))
         bolts.append(pts)
+        bx, by = pts[3]                                # a fork off the bolt's middle
+        b2 = a + rnd.choice((-1, 1)) * rnd.uniform(0.4, 0.9)
+        fork = [(bx, by)]
+        for i in range(1, 4):
+            fork.append((bx + math.cos(b2) * reach * 0.4 * i / 3 * k + rnd.uniform(-14, 14) * k,
+                         by + math.sin(b2) * reach * 0.4 * i / 3 * k + rnd.uniform(-14, 14) * k))
+        bolts.append(fork)
     for pts in bolts:
-        g.line(pts, fill=(120, 190, 255, int(150 * min(1.0, lv + 0.3))), width=max(2, int(12 * k)))
-    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 5 * k)))
+        g.line(pts, fill=(120, 190, 255, int(170 * min(1.0, lv + 0.3))), width=max(3, int(22 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.5, 8 * k)))
     g = ImageDraw.Draw(lay)
     for pts in bolts:
-        g.line(pts, fill=(240, 248, 255, 255), width=max(1, int(4 * k)))
-    r = (18 + 30 * lv) * k
-    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(90 * lv)))
+        g.line(pts, fill=(240, 248, 255, 255), width=max(2, int(7 * k)))
+    r = (34 + 50 * lv) * k
+    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(110 * lv)))
     img.alpha_composite(lay)
 
 
@@ -584,8 +628,8 @@ def picture(t):
         return DC.frame(t - SHOTS[-1][1])
     img = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 255))
     sag = 0.0
-    if shot_of(t) == 'D' and t >= SHOTS[7][1]:     # shot 8: the Sentinels behind Doom sag on "terrible", heavy and slow
-        u = min(1.0, max(0.0, (t - word_at(8, 'terrible')) / 1.1))
+    if shot_of(t) == 'D' and t >= SHOTS[8][1]:     # shot 9: the Sentinels behind Doom sag on "terrible", heavy and slow
+        u = min(1.0, max(0.0, (t - word_at(9, 'terrible')) / 1.1))
         sag = u * u * (3 - 2 * u)
     DS.render(img, cam_for(t), t, sag, people_at(t))
     return img

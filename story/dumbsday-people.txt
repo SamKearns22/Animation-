@@ -26,7 +26,7 @@ outfit: jumper 26 26 30, sleeves short, trousers 74 56 42, shoes 36 28 24 | extr
 # thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
 # Character look (character-thor-poster.jpg): brown hair swept back off the face, short full beard.
 head: house hemsworth, hair swept, look detail
-house: cut dd_thor_b, face_k 1.15, jaw_k 1.12, lip_k 0.6, mouth_max 0.72, brow_c 84 58 40
+house: cut dd_thor_d, crown -0.31, face_k 1.15, jaw_k 1.12, lip_k 0.6, mouth_max 0.72, brow_c 84 58 40
 hair colour: 98 70 48
 skin: 214 160 130
 lips: 180 108 92
