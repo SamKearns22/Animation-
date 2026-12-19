@@ -370,3 +370,5 @@ Bingo Bingo (20.2K). Exact figures not sent.
 **Series (Sam, 19 Dec): N, do not suggest it again.** Asked whether to make another call-out with the same two officers,
 Sam said: "N. We make new topical satirical films." Every film is a new topical satire; a hit is not followed by a
 series or sequel. Read the "recurring series" advice above and in research/roadmap-10k.md (Stage 1) as overruled.
+Sam added: "Sometimes we do recurring characters but we don't force it. We let the ideas and the current events come to
+us." So a character can come back when the news brings them back (Patriots, the Met officers), never planned in because a film did well.
