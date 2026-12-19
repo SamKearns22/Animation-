@@ -165,6 +165,14 @@ NOT_DRAWING = ('kittests', 'handover', 'ledger', 'propose', 'branches', 'plainwo
                'freeze', 'finish', 'seeing', 'critique', 'nametest', 'chainguard', 'cost', 'check_audit', 'framestore')
 
 
+def _switches(name):
+    """The film's new-film drawing switches (people.new_film_flags), a sorted list: the cache's frames were drawn with
+    these (hairline rollout, 19 Dec)."""
+    import people
+    film = name.replace('_', '-')
+    return sorted(k for k, v in people.new_film_flags(film).items() if v)
+
+
 def _code_print():
     """A fingerprint of the drawing code: every .py in source/ except the tools that never draw (kit tests, handover,
     ledger, finishing...). Taken from the files, not from what is loaded, so it is the same before and after a crash
@@ -407,6 +415,21 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     if '--redo' in sys.argv:
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
     code = _code_print()
+    # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
+    # onwards"): the cache remembers the film's new-film drawing switches (people.new_film_flags: the grown hairline and
+    # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
+    # --redo: a redo of two shots must never leave the rest of the film on the old hair.
+    switches = _switches(name)
+    sw_path = os.path.join(cache, 'switches.json')
+    try:
+        with open(sw_path) as fh:
+            old_sw = json.load(fh)
+    except (OSError, ValueError):
+        old_sw = None
+    if old_sw != switches and redo:
+        print(f'picture cache: the kit drawing changed since these frames ({", ".join(sorted(set(switches) ^ set(old_sw or [])))}'
+              f'): every frame drawn again, --redo ignored', flush=True)
+        redo = ()
     if redo:                                      # Sam, 2 Dec: "--redo SHOT" must mean every OTHER shot is kept as drawn. A frame's
         for i in range(first, n):                 # stamp names the whole code, so any edit made every frame stale and a 2-shot
             if shot_of(i / fps) not in redo:      # fix redrew the film (45 min). The caller names what changed; the rest keep
@@ -513,6 +536,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')
     print(f'done: {out} ({os.path.getsize(out) / 1e6:.2f} MB)', flush=True)
+    with open(sw_path, 'w') as fh:                # (written once every frame is drawn: a stopped render keeps the old
+        json.dump(switches, fh)                   # switches, so the next --redo still draws the old frames again)
     framestore.save(cache, name)                  # kept online for the next chat's machine (framestore.py)
 
 
