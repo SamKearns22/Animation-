@@ -116,7 +116,10 @@ outfit: jumper 40 38 52, trousers 72 34 40, shoes 30 28 30
 # stills, no Doomsday picture of her found yet): platinum hair darker at the roots, a choppy cut above the shoulders
 # parted to one side, a fringe swept across; dark olive tactical suit. Face: facepick --gain 0.7 (a hero, not satire).
 head: house pugh, hair swept, look detail
-house: cut dd_yelena_a, mouth_max 0.85, brow_c 182 154 116, brow_thick 0.03, brow_taper 0.5, lashes 0.6, iris_c 104 116 84
+# Likeness (Sam, 19 Dec: "not recognisable as Florence Pugh"; compared beside references/faces/pugh 14 and 20): her
+# hair pulled back off the face (cut D, as in her photos and Black Widow), her strong darker brows, the face a little wider
+house: cut dd_yelena_d, mouth_max 0.85, brow_c 132 100 70, brow_thick 0.065, brow_taper 0.25, lashes 0.6, iris_c 104 116 84
+face: size 1.08
 hair colour: 222 208 176
 skin: 236 192 170
 lips: 196 118 108

@@ -378,9 +378,9 @@ GUARD = {
     'shangchi': ((60, 200, 60), (40, 40, 140), (90, 200, 20), (70, 60, 90), 'fist', 'fist'),          # lead fist up at chin height, rear fist up by his chest (forearms upright: at the lens they hid the hands)
     'reed': ((50, 190, 20), (50, 360, 40), (100, 70, 160), (125, 80, 320), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
     'cyclops': ((50, 190, 60), (60, 330, 120), (40, 150, 130), (-40, -10, 200), 'fist', 'point'),     # two fingers up to the visor
-    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 40), (80, 90, 110), 'fist', 'fist'),           # fists up, ready (lead high, rear low)
+    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 0), (90, 300, 150), 'fist', 'fist'),           # left fist up; the pistol low and ready in her right
     'mystique': ((80, 180, 20), (170, 330, 60), (80, 190, 20), (90, 350, 50), 'open', 'open'),        # left hand loose out, right easy at her side
-    'samw': ((80, 190, 90), (-40, 150, 200), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
+    'samw': ((70, 170, 80), (-30, 70, 170), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
 }
 ON_HEAD = {'cyclops': {'R': ((185.0, -175.0, 70.0), 'down', 'point')}}   # (out past the head's edge: nearer, the head hid the hand)   # two fingers at the visor's side (body frame,
 #                                    neck base origin; the head's centre is 150 up), ready to fire
@@ -488,6 +488,9 @@ def _hero_item(who, t, cam):
             j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
                                 lens=lens, body=yaw)
             yaw += ACTION[who][0]
+        if who == 'samw' and shot_of(t) == 'samw':
+            j = _shield_up(j)                           # his close-up: the shield arm kept up at his chest
+        before = img.copy() if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
@@ -498,6 +501,12 @@ def _hero_item(who, t, cam):
                 pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
         if who == 'thor' and isinstance(pts, dict):
             lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), 'L'), s, t)
+        if who == 'shangchi' and isinstance(pts, dict):
+            ring_glow(img, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
+            return
+        if who == 'nightcrawler' and isinstance(pts, dict):
+            nc_tail(img, before, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
+            return
         if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
             # his charged staff across both fists (the trailer still): along the line his fists make on the picture,
             # sized from them (their picture distance over their true distance), so it turns with his arms
@@ -506,25 +515,31 @@ def _hero_item(who, t, cam):
             true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * m
             DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
             return
-        if who not in ('steve', 'samw') or not isinstance(pts, dict):
+        if who not in ('steve', 'samw', 'yelena') or not isinstance(pts, dict):
             return
         pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
-        side = 'R' if who == 'steve' else 'L'
+        side = 'L' if who == 'samw' else 'R'
         hx, hy = TC.hand_point(pl, side)
         d = c.depth((x, neck, z))
         # the hand's picture point back into the world at the hero's depth (the camera's own maths)
         k = c.focal / d
         g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
         cc = DP.Cutout(c, g, DP.cutout_k(c, s, m, g))   # the prop at the flat person's own scale (a steep camera)
-        if who == 'steve':
+        fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
+        if who == 'yelena':
+            # her pistol (Sam, 19 Dec: "probably needs a pistol"): the grip in her right fist, the muzzle on along her
+            # forearm and tipped down (low ready), its flat side to the lens
+            # muzzle down and out to her right, a little forward (at the lens it shrank to a dark nub)
+            fw = np.array((fz, 0.0, -fx)) * 0.55 + np.array((0.0, -0.8, 0.0)) + np.array((fx, 0.0, fz)) * 0.2
+            DP.pistol(img, cc, tuple(g), tuple(fw))
+        elif who == 'steve':
             # the handle runs on along his forearm (hanging at rest, aimed at Doom on "stop"): the pose's elbow to
             # wrist, turned from his body's frame (x to his right, y down, z forward) into the world
-            fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
             fa = np.subtract(j['wrR'], j['elR'])
             sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
             DP.mjolnir(img, cc, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
         else:
-            if shot_of(t) == 'L':                       # the line-up: up across his chest, its face to Doom (at the
+            if shot_of(t) in ('L', 'samw'):             # the line-up and his close-up: up across his chest, its face to Doom (at the
                 to = np.subtract(c.pos, g)              # lens), turned a little with his body (the still's shield)
                 to[1] *= 0.3
                 n = np.array(DP._unit(to))
@@ -534,6 +549,105 @@ def _hero_item(who, t, cam):
                 DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
     return ((x, 1.0, z), draw)
+
+
+def _shield_up(j):
+    """Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
+    held across his chest, the fist in front of his breastbone; the moves file's lowering ("the shield arm lowers a
+    little") kept as a quarter of its drop. Body frame, neck base origin, y down (shoulders 60, hips 450)."""
+    j = dict(j)
+    drop = max(0.0, j['wrL'][1] - 297.0)               # the acted wrist's drop below "shield up"
+    V.arm_to(j, 'L', (-10.0, 185.0 + 0.25 * drop, 150.0), 'down', 'fist')
+    return j
+
+
+def ring_level(t):
+    """Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
+    dimming from line 10 (moves s10: "rings dim")."""
+    lv = 0.85 + 0.15 * math.sin(t * 2 * math.pi / 2.2)
+    if t >= T['l10']:
+        lv *= max(0.3, 1.0 - 0.7 * (t - T['l10']) / 1.5)
+    return lv
+
+
+def ring_glow(img, pl, s, t):
+    """Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
+    round the wrist end of each forearm and bright gold bands across it, sized from his drawn scale."""
+    from PIL import ImageDraw, ImageFilter
+    lv = ring_level(t)
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    segs = []
+    for side in 'LR':
+        w = np.array(pl.screen(*pl.pts['wr' + side][:2])) * B.SS
+        e = np.array(pl.screen(*pl.pts['el' + side][:2])) * B.SS
+        a = w + (e - w) * 0.42                          # the rings stack up the forearm from the wrist
+        segs.append((w, a))
+        g.line([tuple(w), tuple(a)], fill=(255, 150, 40, int(230 * lv)), width=max(4, int(170 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(2.0, 30 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:
+        g.line([tuple(w), tuple(a)], fill=(255, 205, 100, int(200 * lv)), width=max(3, int(70 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 6 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:                                   # the bright bands, across the forearm
+        d = a - w
+        n = np.array((-d[1], d[0])) / (np.linalg.norm(d) or 1.0)
+        for f in np.linspace(0.08, 0.92, 5):
+            m = w + d * f
+            r = 34 * k
+            g.line([tuple(m - n * r), tuple(m + n * r)], fill=(255, 236, 150, int(255 * lv)), width=max(2, int(9 * k)))
+    img.alpha_composite(lay)
+
+
+NC_BLUE = (40, 52, 112)                                 # his tail: darker than his skin (66 90 156), as in the films
+
+
+def nc_tail(img, before, pl, s, t):
+    """Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
+    behind him, out along the ground beside his crouch and curling up to a spade (arrow-head) tip that flicks slowly.
+    Drawn on its own layer with everything his body covers masked out, so it comes from behind him."""
+    from PIL import ImageDraw, ImageChops
+    hl, hr = np.array(pl.pts['hipL'][:2], float), np.array(pl.pts['hipR'][:2], float)
+    fr = np.array(pl.pts['footR'][:2], float)
+    root = (hl + hr) / 2 + (0.0, -30.0)
+    gy = max(pl.pts['footL'][1], pl.pts['footR'][1]) - 20.0
+    out = 1.0 if fr[0] >= root[0] else -1.0             # out past his right foot
+    ph = math.sin(t * 2 * math.pi / 2.6)                # the slow idle flick
+    ctrl = [root, root + (out * 40, 170), (fr[0] + out * 120, gy + 10), (fr[0] + out * 260, gy - 10),
+            (fr[0] + out * (360 + 30 * ph), gy - 240 - 40 * ph)]
+    pts = []
+    for i in range(len(ctrl) - 1):                      # a smooth curve through the controls (Catmull-Rom)
+        p0, p1, p2, p3 = (np.array(ctrl[max(0, i - 1)]), np.array(ctrl[i]), np.array(ctrl[i + 1]),
+                          np.array(ctrl[min(len(ctrl) - 1, i + 2)]))
+        for u in np.linspace(0, 1, 10, endpoint=False):
+            pts.append(0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                              + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+    pts.append(np.array(ctrl[-1]))
+    scr = [np.array(pl.screen(*q)) * B.SS for q in pts]
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    tip, prev = scr[-1], scr[-4]
+    d = (tip - prev) / (np.linalg.norm(tip - prev) or 1.0)
+    n = np.array((-d[1], d[0]))
+    L, Wd = 80 * k, 40 * k
+    spade = [tuple(tip + d * L), tuple(tip + d * L * 0.25 + n * Wd), tuple(tip - d * L * 0.05),
+             tuple(tip + d * L * 0.25 - n * Wd)]
+    for col, extra in (((26, 24, 30, 255), 5 * k), (NC_BLUE + (255,), 0.0)):   # the ink outline, then the blue
+        for i in range(len(scr) - 1):
+            wdt = (26 - 12 * i / len(scr)) * k + extra
+            g.line([tuple(scr[i]), tuple(scr[i + 1])], fill=col, width=max(2, int(wdt)))
+        if extra:
+            g.polygon(spade, fill=col)
+            g.line(spade + [spade[0]], fill=col, width=max(2, int(extra * 1.6)), joint='curve')
+        else:
+            g.polygon(spade, fill=col)
+    if before is not None:                              # what he covers hides the tail (it comes from behind him)
+        body = ImageChops.difference(img.convert('RGB'), before.convert('RGB')).convert('L').point(lambda v: 0 if v > 2 else 255)
+        lay.putalpha(ImageChops.multiply(lay.getchannel('A'), body))
+    img.alpha_composite(lay)
 
 
 _CAPE = {}

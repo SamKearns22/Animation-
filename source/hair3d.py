@@ -1725,6 +1725,15 @@ for k, (fr, ln, jag) in {'a': (0.25, 0.0, 0.26), 'b': (0.16, 0.0, 0.26), 'c': (0
                                   bumps=[(18, -0.02, 0.3 * fr, 26, 0.09), (-40, 0.0, 0.03, 20, 0.1)],
                                   smooth=420, ramp=0.03, fall=1.2)
 CUTS['dd_yelena_c'].update(tufts=(0.8, 0.1, 9), loose=(40, 0.1, 9))   # C: messier, more loose ends
+# D (Sam, 19 Dec: "not recognisable as Florence Pugh"): pulled back off the face, as in her photos (references/faces/
+# pugh 14, 20) and Black Widow: no fringe, lying close over the crown from a side parting, gathered behind the ears
+# (a low knot at the nape), so her round face and strong brows show
+CUTS['dd_yelena_d'] = _cut('swept_back', lean=-0.04, top=_flat(0.022),
+                           low=[(0, 0.02), (40, 0.025), (70, 0.03), (100, 0.05), (140, 0.07), (180, 0.08)],
+                           edge=[(0, -0.17), (22, -0.15), (38, -0.11), (50, -0.07), (58, -0.03), (66, 0.0), (74, 0.04),
+                                 (88, 0.1), (102, 0.18), (118, 0.3), (145, 0.44), (180, 0.5)],
+                           part=(-0.13, 0.03, 0.02), sweep=0.6, tufts=(0.3, 0.04, 9), loose=(8, 0.06, 9),
+                           roots=((158, 132, 96), 0.06, 0.05), smooth=300, ramp=0.03)
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),
