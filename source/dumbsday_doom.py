@@ -71,8 +71,10 @@ def hood_back(p, hx, hy, hw, hh):
             (hx - hw - 20, hy + 10), (hx - hw - 4, hy - hh + 14)], GREEN_IN, INK, 2.2)
 
 
-def mask(p, hx, hy, hw, hh):
-    """The steel mask (02, 03): brow band, eye slots, nose ridge, cheek seams, mouth slot with grille, rivets."""
+def mask(p, hx, hy, hw, hh, smile=False):
+    """The steel mask (02, 03): brow band, eye slots, nose ridge, cheek seams, mouth slot with grille, rivets.
+    smile: the coaster's mask (Sam, 19 Dec: "Turn Doomsday's mask's face into a big happy smile"): a wide grin slot
+    curving up to the cheeks, the eye slots tipped up at the outer ends (happy, not stern), the folds lifted."""
     w = hw - 6
     outline = [(hx - w + 6, hy - hh + 8), (hx + w - 6, hy - hh + 8), (hx + w, hy - hh + 24), (hx + w + 2, hy + 6),
                (hx + w - 8, hy + 40), (hx + w - 24, hy + 72), (hx + 30, hy + hh), (hx + 12, hy + hh + 8),
@@ -84,8 +86,12 @@ def mask(p, hx, hy, hw, hh):
             (hx - 8, hy - 18), (hx - w, hy - 26)], STEEL, STEEL_D, 1.8)
     for sg in (-1, 1):
         # eye slots: deep, angled down towards the nose (stern)
-        p.poly([(hx + sg * 12, hy - 8), (hx + sg * 50, hy - 20), (hx + sg * 54, hy - 10), (hx + sg * 16, hy + 4)],
-               SLOT, INK, 1.6)
+        if smile:                                         # happy: arched up, the outer ends lifted
+            p.poly([(hx + sg * 12, hy - 6), (hx + sg * 30, hy - 18), (hx + sg * 52, hy - 10), (hx + sg * 50, hy - 2),
+                    (hx + sg * 30, hy - 9), (hx + sg * 14, hy + 2)], SLOT, INK, 1.6)
+        else:
+            p.poly([(hx + sg * 12, hy - 8), (hx + sg * 50, hy - 20), (hx + sg * 54, hy - 10), (hx + sg * 16, hy + 4)],
+                   SLOT, INK, 1.6)
         # cheek seams: from under the eye's outer end down to the jaw corner
         p.line([(hx + sg * 50, hy - 4), (hx + sg * 44, hy + 38), (hx + sg * 30, hy + 84)], STEEL_D, 1.8)
         # cheekbone plate: a lighter facet under each eye
@@ -99,6 +105,14 @@ def mask(p, hx, hy, hw, hh):
     p.poly([(hx, hy - 12), (hx - 9, hy + 34), (hx, hy + 40)], STEEL_L, None)
     p.poly([(hx, hy - 12), (hx + 9, hy + 34), (hx, hy + 40)], STEEL_D, None)
     p.poly([(hx, hy - 12), (hx - 9, hy + 34), (hx, hy + 40), (hx + 9, hy + 34)], None, INK, 1.6)
+    if smile:                                             # a big open grin: a wide crescent up to the cheeks
+        top = [(hx + 44 * math.cos(a), hy + 50 + 10 * math.sin(a)) for a in np.linspace(math.pi, 0, 13)]
+        low = [(hx + 44 * math.cos(a), hy + 52 + 32 * math.sin(a)) for a in np.linspace(0, math.pi, 13)]
+        p.poly(top + low, SLOT, INK, 1.8)
+        p.poly([(hx - 30, hy + 52), (hx + 30, hy + 52), (hx + 26, hy + 60), (hx - 26, hy + 60)], STEEL_L, None)  # top teeth
+        for sg in (-1, 1):                                # the folds lifted round the grin's ends, cheeks pushed up
+            p.line([(hx + sg * 40, hy + 30), (hx + sg * 52, hy + 46), (hx + sg * 48, hy + 62)], STEEL_D, 1.6)
+        return
     # the mouth: a narrow grim slot turned down at the corners (02, 03: never a grin), sculpted lips round it
     p.poly([(hx - 28, hy + 64), (hx - 12, hy + 55), (hx + 12, hy + 55), (hx + 28, hy + 64), (hx + 24, hy + 67),
             (hx + 10, hy + 61), (hx - 10, hy + 61), (hx - 24, hy + 67)], SLOT, INK, 1.4)
@@ -110,7 +124,7 @@ def mask(p, hx, hy, hw, hh):
 def doom_head(img, p, sp, t, hx, hy):
     hw, hh = sp.get('hw', 74), sp.get('hh', 94)
     hood_back(p, hx, hy, hw, hh)
-    mask(p, hx, hy, hw, hh)
+    mask(p, hx, hy, hw, hh, smile=sp.get('mask_smile', False))
     return hx
 
 

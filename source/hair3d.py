@@ -1660,6 +1660,13 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
                                 low=[(0, 0.04), (40, 0.02), (70, 0.005), (100, 0.004), (140, 0.006), (180, 0.008)],
                                 edge=_E_FADE, tufts=(0.12, 0.012, 5), smooth=200,
                                 wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
+# Thor 'd' (Sam, 19 Dec, animatic 5: "Thor's hair is too big in comparison to the provided references"; the
+# references/faces/hemsworth photos: the sides clipped to the skull, the top short with only a little lift): half the
+# top's height of 'b' and the sides thinner, so the outline hugs the head above the temples
+CUTS['dd_thor_d'] = _cut('swept_back', lean=0.0, top=_lift(0.012, 0.04),
+                         low=[(0, 0.026), (40, 0.012), (70, 0.003), (100, 0.003), (140, 0.004), (180, 0.006)],
+                         edge=_E_FADE, tufts=(0.1, 0.01, 5), smooth=200,
+                         wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
 # Reed: side part on his right, combed back, a lifted front wave; differs: front height
 # Likeness chat 5 (Sam, 18 Dec: "re-attempt Pedro ... from scratch"; the THIRD note on Reed, rule 30): his cut was
 # the one short cut with no `wedge`, so the top's thickness ran far down the sides (the dark helmet chat 4 learned

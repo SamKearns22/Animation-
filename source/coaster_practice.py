@@ -266,17 +266,22 @@ def background(cam, cs):
     return img
 
 
+AHEAD = 30.0                # m of track drawn ahead of the front car (clipped at the lens's near plane)
+
+
 def track_lines(img, cam, cs):
-    """The track behind the train (and a little under it): two rails, ties, and supports to the ground."""
+    """The track behind the train, under it and AHEAD of it to the lens (Dumbsday, Sam 19 Dec: "ensure the front of
+    the tracks can be seen, that there is a rail before the cart": drawn only behind, the car looked to float): two
+    rails, ties, and supports to the ground."""
     tr = CO.track()
     g = ImageDraw.Draw(img)
     s0 = cs.s
-    idx = np.flatnonzero((tr['s'] > s0 - 70.0) & (tr['s'] < s0 + 1.0))[::10]
+    idx = np.flatnonzero((tr['s'] > s0 - 70.0) & (tr['s'] < s0 + AHEAD))[::10]
     P = np.stack([np.zeros(len(idx)), tr['y'][idx], tr['z'][idx]], axis=1)
     th = tr['th'][idx]
     Up = np.stack([np.zeros(len(idx)), np.cos(th), np.sin(th)], axis=1)
     # supports every 4 m (two legs splayed out to the ground), far first
-    for si in np.arange(math.ceil((s0 - 70) / 4.0) * 4.0, s0 - 1.5, 4.0)[::1]:
+    for si in np.arange(math.ceil((s0 - 70) / 4.0) * 4.0, s0 + AHEAD, 4.0)[::1]:
         k = int(np.argmin(np.abs(tr['s'] - si)))
         y, z = tr['y'][k], tr['z'][k]
         if y < 0.8:
@@ -344,6 +349,12 @@ def car_front(g, cam, cs):
         y = FLOOR_UP + raised + 0.58
         _face(g, cam, cs, [(ax - 0.18, y, fw + 0.26), (ax + 0.18, y, fw + 0.26), (ax + 0.18, y + 0.10, fw + 0.30),
                            (ax - 0.18, y + 0.10, fw + 0.30)], STEEL_D, w=3)
+    # the nose's two sides, joining the tub's sides to the front face (Dumbsday, Sam 19 Dec: "you can see the sides of
+    # the carriage separate from the main body as it goes down": seen from above on the drop, the nose had no sides,
+    # so the front face floated apart from the tub's walls)
+    for sx in (-1, 1):
+        _face(g, cam, cs, [(sx * hw, TOP, 0.35), (sx * 0.66, 0.74, 0.72), (sx * 0.60, 0.05, 0.86), (sx * hw, 0.05, 0.60)],
+              CAR_D)
     # the nose: its top deck slopes down and forward from the riders' waists, then the front face
     _face(g, cam, cs, [(-hw, TOP, 0.35), (hw, TOP, 0.35), (0.66, 0.74, 0.72), (-0.66, 0.74, 0.72)], CAR_L)
     _face(g, cam, cs, [(-0.66, 0.74, 0.72), (0.66, 0.74, 0.72), (0.60, 0.05, 0.86), (-0.60, 0.05, 0.86)], CAR)

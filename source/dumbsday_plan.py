@@ -45,7 +45,7 @@ SEEN = 1.6                       # m of frame height at the hero (Sam, 18 Dec, f
 #                                  ups are too close ... from Doomsday's perspective, so slightly from above": knees up)
 
 
-def _single(who, dist=2.4, eye=2.25, west=0.2):
+def _single(who, dist=2.4, eye=2.25, west=0.2, seen=SEEN):
     """A close single of a hero seen from Doom's side and a little above (Sam's option 1): on the line from the hero
     to Doom, `dist` m from the hero, `eye` m up, a little west (the same side of the line as the wide cameras)."""
     import math
@@ -53,7 +53,7 @@ def _single(who, dist=2.4, eye=2.25, west=0.2):
     dx, dz = DOOM_AT[0] - x, DOOM_AT[1] - z
     n = math.hypot(dx, dz)
     return dict(pos=(x + dx / n * dist - west, eye, z + dz / n * dist), look=(x, TALL[who] - 0.65, z),
-                focal=1920.0 * dist / SEEN)
+                focal=1920.0 * dist / seen)
 
 
 CAMS = {
@@ -65,7 +65,7 @@ CAMS = {
     # of the frame's height: the house heads are big; board chat 1: at focal 1100 both showed all of him)
     'Dmid': dict(pos=(-0.35, 2.25, 11.5), look=(0.0, 2.25, 14.0), focal=1920.0 * 2.5 / 1.9),    # waist up (shot 6)
     'Dclose': dict(pos=(-0.25, 2.6, 12.3), look=(0.0, 2.42, 14.0), focal=1920.0 * 1.7 / 1.15),  # chest up (shot 10)
-    'thor': _single('thor'),                                                        # shot 3
+    'thor': _single('thor', seen=1.75),     # shot 3 (Sam, 19 Dec: "Zoom out a tiny bit": 1.75 m of frame, was 1.6)
     'cyclops': _single('cyclops'),                                                  # shot 4
     'reed': _single('reed'),                                                        # shot 5
     'samw': _single('samw'),                                                        # shot 7

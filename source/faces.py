@@ -426,6 +426,9 @@ def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.4
         eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r / k, pupil_r=pupil_r / k, lashes=lashes)
 
 
+BROW_FLOOR = 0.15     # the least gap between a brow's lower edge and the eye's top, in eye heights (brow_uv)
+
+
 def brow_uv(L, thick=0.034, up=0.0, frown=0.0, arch=0.0, taper=0.0, peak=0.21):
     """One brow's outline (our right side, x from the face's middle) in the layout's fractions. arch bends the two
     ENDS down from the peak (face tool chat 10: lifting the peak instead lifted the whole brow off the measured
@@ -438,6 +441,15 @@ def brow_uv(L, thick=0.034, up=0.0, frown=0.0, arch=0.0, taper=0.0, peak=0.21):
     yo = y_m - L['slope'] * (xo - xm) + arch
     ym = y_m - 0.008
     th = thick
+    # BROW_FLOOR (Sam, 19 Dec, Thor in Dumbsday: "eyebrows arch diagonally downwards until they are below his eye ...
+    # I've seen this before in other films"): a measured down-slope, a frown and an arch all add at the ends, and
+    # nothing stopped the sum, so a cross face drew the outer end down beside the eye. Every brow's lower edge now
+    # stops above the eye's top (each end, every film): the brow can tilt as far as that, never past it.
+    if 'eye_y' in L and 'eh' in L:
+        floor = L['eye_y'] - L['eh'] / 1.8 - BROW_FLOOR * L['eh']
+        yo = min(yo, floor - th * 0.15 * (1 - taper))
+        yi = min(yi, floor - th * 0.55)
+        ym = min(ym, floor - th * 0.45)
     return [(xi, yi - th * 0.45), (xm, ym - th * 0.6), (xo, yo - th * 0.2 * (1 - taper)), (xo + 0.01, yo + th * 0.15 * (1 - taper)),
             (xm, ym + th * 0.45), (xi, yi + th * 0.55)]
 
