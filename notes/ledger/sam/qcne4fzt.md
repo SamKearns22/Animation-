@@ -12,3 +12,7 @@ You shouldn't even have access to the old straight box model, ever
 It shouldn't be in the kit
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T21:24:00
+Override kit tests, you only do those at the end of a film, don't you?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
