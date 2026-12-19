@@ -255,14 +255,23 @@ def probe(img, args):
     return out
 
 
-def _part(pp, other):
-    """The other person's body, in this person's box."""
+def _part(pp, other, arms=False):
+    """The other person's body, in this person's box; arms=True: with their sleeves and hands too (Dumbsday, Sam 19
+    Dec: Shang-Chi's fist lay on Yelena's arm beside him and they read as holding hands; on her body only, it passed)."""
     ax0, ay0, ax1, ay1 = pp['at']
     bx0, by0, bx1, by1 = other['at']
     out = np.zeros(pp['body'].shape, bool)
     ix0, iy0, ix1, iy1 = max(ax0, bx0), max(ay0, by0), min(ax1, bx1), min(ay1, by1)
     if ix1 > ix0 and iy1 > iy0:
-        out[iy0 - ay0:iy1 - ay0, ix0 - ax0:ix1 - ax0] = other['body'][iy0 - by0:iy1 - by0, ix0 - bx0:ix1 - bx0]
+        whole = other['body']
+        if arms:
+            whole = whole.copy()
+            for a2 in other.get('arms', {}).values():
+                for key in ('sleeve', 'hand'):
+                    m = a2.get(key) if isinstance(a2, dict) else None
+                    if m is not None and getattr(m, 'shape', None) == whole.shape:
+                        whole |= m
+        out[iy0 - ay0:iy1 - ay0, ix0 - ax0:ix1 - ax0] = whole[iy0 - by0:iy1 - by0, ix0 - bx0:ix1 - bx0]
     return out
 
 
@@ -326,9 +335,11 @@ def frame_faults(people):
             if vis_hand.sum():
                 for o, other in enumerate(people):
                     if o < i and abs(other['k'] / pp['k'] - 1) < NEAR and \
-                            (vis_hand & _part(pp, other)).sum() > OVER * vis_hand.sum():
+                            (vis_hand & _part(pp, other, arms=True)).sum() > OVER * vis_hand.sum():
+                        on_body = (vis_hand & _part(pp, other)).sum() > OVER * vis_hand.sum()
                         out.append(dict(who=pp['name'], side=sd, kind=f"over {other['name']}", box=box,
-                                        text=f"the hand over {other['name']}'s body (a touch not listed)"))
+                                        text=f"the hand over {other['name']}'s {'body' if on_body else 'arm or hand'} "
+                                             f"(a touch not listed{'' if on_body else ': it reads as holding hands'})"))
         for f in out[first:]:                       # what the drawing says it means (figure.meant, a gait's mark)
             why = F.meant_for(f['kind'], pp.get('meant', ()))
             if why:

@@ -27,7 +27,7 @@ HEROES = {                       # (x, z): spread evenly in three staggered rows
     'mystique':     (1.60, -2.15),
     'cyclops':      (0.55, -2.20),
     'shangchi':     (-1.00, -2.10),  # 19 Dec: out from behind Thor's shoulder and cape
-    'yelena':       (-1.60, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
+    'yelena':       (-1.85, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place); 19 Dec: 25 cm out (Sam: beside Shang-Chi they read as holding hands)
 }
 SPEAKERS = ('steve', 'thor', 'cyclops', 'reed', 'samw')
 SENTINELS = {                    # (x, z, facing): 18 m tall, all turned towards the middle of the field
