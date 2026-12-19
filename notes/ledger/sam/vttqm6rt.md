@@ -13,3 +13,6 @@ If it's quicker to get to the next animatic, split this work into other chats th
 ### 2026-12-19T21:01:04
 Yes keep them? What else is left to do
 
+### 2026-12-19T21:02:33
+Fix those before animatic 6
+
