@@ -89,3 +89,7 @@ Can I check that you still follow the rule that all films are produced at 1.1 sp
 Pugh's characters needs some acting notes. She doesn't look at who is speaking and stands stock still most of the time.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:40:50
+Doom's shadow needs to be reduced by half, currently too big. There's no continuity between Cap America's dialogue pose and his pose in the previous scene
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
