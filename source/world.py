@@ -1192,6 +1192,7 @@ def _frame(args):
     """One frame measured and checked (a worker: everything it returns is small and plain)."""
     film_name, t = args
     film = sys.modules.get(film_name) or importlib.import_module(film_name)
+    _one_size()                                     # a worker started afresh draws at the room's size too
     r, fr, items = measure(film, t)
     res = dict(t=t, blind=list(r.blind), rows={c: [] for c in CHECKS}, ran={c: 0 for c in CHECKS}, snap=None)
     if r.cam is None:
@@ -1231,10 +1232,33 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     import clipcheck as _C
     keep = _C.DEEP[0]
     _C.DEEP[0] = not _C.finished_before(film)
+    ss = _one_size()
     try:
         return _check(film, t0, t1, fps, out, log, times, pool)
     finally:
         _C.DEEP[0] = keep
+        for m, v in ss.items():
+            sys.modules[m].SS = v
+
+
+def _one_size():
+    """Draw at the size the room measures in (1080 x 1920: body.SS = burnham.SS = 1), as the render's own check does
+    (clipstamp.check sets it before the room runs). Dumbsday, 19 Dec: run on its own (world.py FILM T0 T1) the film drew
+    at the kit's default double size (2160 x 3840) while every screen point stayed in 1080 x 1920, so the pixel checks
+    (SEEN, LAYER, hidden touches) read the wrong pixels and the ringed pictures cropped the wrong corner (empty
+    ground): the standalone run and the render's check disagreed. Returns the old sizes, to put back."""
+    import body
+    old = {}
+    for m in ('body', 'burnham'):
+        if m == 'burnham':
+            try:
+                import burnham  # noqa: F401
+            except Exception:
+                continue
+        old[m] = sys.modules[m].SS
+        sys.modules[m].SS = 1
+    del body
+    return old
 
 
 def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
