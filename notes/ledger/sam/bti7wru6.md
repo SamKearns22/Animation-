@@ -41,3 +41,9 @@ The opening shot -- for some reason all the heroes are sliding towards us across
 
 Continue with your other fixes.
 
+### 2026-12-19T23:23:07
+With swears. We usually keep the first letter.
+
+Even if the opening shot is our camera moving, the visible result is the characters sliding across the ground.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
