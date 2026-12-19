@@ -81,3 +81,7 @@ Investigate why the haircuts aren't wrapping over the whole head
 Thor has the hair problem too.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:36:44
+Can I check that you still follow the rule that all films are produced at 1.1 speed?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
