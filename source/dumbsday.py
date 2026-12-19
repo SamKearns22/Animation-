@@ -226,9 +226,33 @@ def SPOKEN(text):
     return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
 
 
+def _hidden(w):
+    """(first, last) letter index (last exclusive) of the middle of swear w that the bleep covers: the first letter and
+    the last letter stay, or the first letter and an 'ing' ending (w**k, s**t, f***ing)."""
+    n = len(w)
+    i1 = n - 3 if w.lower().endswith('ing') and n > 5 else n - 1
+    return 1, max(2, i1)
+
+
+def _starred(text):
+    """Each swear with its middle starred, as the bleep covers it: w**k, s**t, t**d, f***ing, f**k."""
+    import re
+    import voices as _V
+
+    def one(m):
+        w = m.group(0)
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if (_V.SWEARS.match(bare or '-') or bare == 'turd') and '*' not in w:
+            i0, i1 = _hidden(w)
+            return w[:i0] + '*' * (i1 - i0) + w[i1:]
+        return w
+    return re.sub(r"[A-Za-z*]+", one, text)
+
+
 def _set_bleeps():
     for ln in LINES:
         ln['bleep'] = bleep_spans_of(ln)      # rule 26: every swear heard in Sam's takes is bleeped (soundtrack)
+        ln['text'] = _starred(ln['text'])     # and starred in the subtitles, first letter kept (Sam, 19 Dec)
 
 
 def _lips(ln):
@@ -844,14 +868,21 @@ def frame_image(t):
 
 
 def bleep_spans_of(ln):
-    """Where each swear is heard in line ln's take, [(start, end)] seconds into the take, from the saved word times."""
+    """Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle of
+    the word (its letters' share of the word's time), as the subtitle stars it."""
+    import re
     import voices as _V
-    h = heard(ln) or []
-    return [(a - ln['start'], b - ln['start']) for a, b, w in h
-            if (lambda x: _V.SWEARS.match(x or '-') or x == 'turd')(__import__('re').sub(r"[^a-z*]", '', w.lower()))]
+    out = []
+    for a, b, w in (heard(ln) or []):
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if _V.SWEARS.match(bare or '-') or bare == 'turd':
+            i0, i1 = _hidden(bare)
+            n = len(bare)
+            out.append((a - ln['start'] + (b - a) * i0 / n, a - ln['start'] + (b - a) * i1 / n))
+    return out
 
 
-def bleeped(ln, pad=0.04):
+def bleeped(ln, pad=0.02):
     """The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped)."""
     v = ln['_voice'].copy()
     for a, b in bleep_spans_of(ln):

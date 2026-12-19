@@ -250,6 +250,13 @@ def main():
     if not hasattr(film, 'caption_at'):
         sys.exit(f'finish REFUSED (rule 62): {name[0]}.py has no caption_at(t), so the film would go out with no '
                  'captions (start from the template: subtitles.caption_at)')
+    import swearcheck                             # rule 26 (Sam, 19 Dec): every swear heard in a take is beeped in the sound and
+    swear = [] if name[0].endswith('_story') else swearcheck.faults(film, src)    # starred in the subtitles: listened for
+    for f in swear:                               # on the sound itself, whatever way the film made it
+        print('SWEAR FAULT: ' + f)
+    if swear:
+        __import__('override').advise('finish REFUSED (rule 26): a swear is not beeped or not starred: fix it in the film\'s '
+                                      'sound/subtitles (swearcheck.py explains)')
     import paperlook                              # rule S7 guard (Sam, 30 Nov): the render must carry the paper look
     why = paperlook.faults(src, film)
     if why:
