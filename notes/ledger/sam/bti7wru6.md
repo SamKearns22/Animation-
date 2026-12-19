@@ -59,3 +59,6 @@ Please make sure these profanity rules are ironclad in our process and please in
 No, it used to happen automatically across all our satire films. This is not a new concept, it just used to happen without me asking because we've worked on it and codified it into our process.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:32:32
+Roger's eyes are a bit closed when he talks.
+
