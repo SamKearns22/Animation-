@@ -5,3 +5,6 @@
 
 2. These props are already built. What is the advantage of doing these sheets now?
 
+### 2026-12-19T14:01:39
+Why were prop sheets skipped during building and planning? That's when they are supposed to be useful
+
