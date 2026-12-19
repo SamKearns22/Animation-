@@ -102,7 +102,7 @@ def _hair(img, p, f, L, sp, look):
     fc = sp['kit_face']
     if fc.get('cut'):                                          # Coplifting (rule 97): the person's one solid haircut
         import hair3d
-        hair3d.draw(img, p, f, fc['cut'], hc, [(x, y) for x, y, _, _ in TH.silhouette(f)])
+        hair3d.draw(img, p, f, hair3d.for_person(fc['cut'], sp), hc, [(x, y) for x, y, _, _ in TH.silhouette(f)])
         return
     if style == 'bob' and fc.get('hair_solid'):                # DWP'd (Sam's 1 Y, 2 Dec): one 3D bob for every view
         import bob3d

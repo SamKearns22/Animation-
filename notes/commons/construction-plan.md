@@ -313,3 +313,20 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
 2. If Sam answers the front-bench questions (red jacket: Reeves?; patterned purple dress: Whately or Trott?), record
    them in "(a)" above; faces after that.
 3. Optional, ask Sam first: a "seen from high" seated person for cameras 1, 2 and 8 (the practice shot's limit).
+
+## Build chat 4 (19 Dec, session_01U3pKQyMdZm6z3bikDdKPjw): long hair (learning, its own cost line)
+- BUILT in source/hair3d.py: `long` in a cut = the CURTAIN (`_curtain`): each column of hair from the face's edge
+  round the back hangs from the head's widest point, eases in towards the neck and back (`drape`), slides over the
+  shoulders in front or behind (`front`, per side), spreads across the chest when in front (`spread`), uneven ends
+  (`tips`), optional loose waves (`wave`). The drawn body under it measured off the kit's own figures (LONG_* tables,
+  scaled by the person's shoulders: `for_person`, wired into people_parts, people_turned, facehouse_c). The neck,
+  shoulders and back hide it where nearer; the inside of the hanging hair is shaded darker (`_inner_shade`).
+  New strand direction `flow='down'` (`_down_paths`): from the parting down the sides; a fringe gets strands down
+  over the forehead. hairpractice.py takes a crowd member (`commons mps:6`).
+- Three versions on the practice sheet (notes/commons/long-hair-practice-v1.jpg): long_a straight, behind the
+  shoulders, centre parting; long_b longer, in front of both shoulders, side parting; long_c wavy with a fringe,
+  one side forward (Rayner's look).
+- Sam asked (19 Dec) why our solid hair reads like a WIG (head and hair disconnected). Diagnosis given: (1) the full
+  heavy ink line along the hairline, the same weight as the head's outer edge; (2) the hair stands off the head by
+  its full thickness right to its edge (a raised rim); (3) nothing ties them (no shadow under the hairline). Asked
+  Y/N to test fixes on the practice sheet, new films only. NOT YET DONE: faults() check run, critique (rule 89).

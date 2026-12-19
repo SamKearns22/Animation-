@@ -682,7 +682,7 @@ def solid_cut(img, p, f, L, sp, outl, hair_f=None, ears_f=None):
     import focus as FO                                   # Sam 8 Dec, twice ("the hair slips when she turns her head"): the
     fo, _, tn = FO.amounts(sp)                           # first fix only slid the flat shape 6%; the solid haircut now
     tf = hair3d.front_frame(f, L, prof, widths, yaw=FO.HAIR_YAW * fo * tn * HAIR_YAW_SIGN)   # turns by the head's own angle
-    hair3d.draw(img, p, tf, sp['kit_face']['cut'], sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
+    hair3d.draw(img, p, tf, hair3d.for_person(sp['kit_face']['cut'], sp), sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
     if ears_f is not None and sp['kit_face']['hair'] not in ('bob', 'long', 'curly', 'shag'):
         # Sam, 14 Dec ("she turns to her left, revealing more of her right, yet the right ear is gone"): the turning
         # haircut swept over the ear the turn reveals. Her hair is behind her ears: draw them again over it, then the
