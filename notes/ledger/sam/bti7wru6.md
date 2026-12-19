@@ -85,3 +85,7 @@ Thor has the hair problem too.
 Can I check that you still follow the rule that all films are produced at 1.1 speed?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:38:28
+Pugh's characters needs some acting notes. She doesn't look at who is speaking and stands stock still most of the time.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
