@@ -83,7 +83,7 @@ HEROES_ALL = list(CAST)          # Doom: dumbsday_doom.DOOM (his own drawing)
 LOOKS_AT = {'steve': 'doom', 'thor': 'doom', 'cyclops': 'doom', 'reed': 'doom', 'samw': 'doom', 'doom': 'steve'}
 FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gambit', 'Nightcrawler', 'Mystique',
           'Beast', 'Shang-Chi']
-CUT_RESTS_OK = []
+CUT_RESTS_OK = [('Doom', 'D', 'shot 8: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
 # replace them: 'audio': 'dumbsday-N'). Bleeped: shit (lines 1, 3 'turd'), wank (6), fuck (11).
 LINES = [
@@ -142,6 +142,9 @@ OUTFIT = {}
 HEIGHTS = {'doom': 1.85}
 ALLOWED, CONTACTS, MOMENTUM, PUSHES = [], [], [], []
 ALLOWED_CONTACTS = []
+# the hand check's false flag, named (19 Dec): on the coaster Mystique rides with her hands in her lap, 0.9 m in front of
+# Shang-Chi in the seat behind her; from the ride's camera her hands lie over his body by depth, never touching him
+HANDS_OK = [('mystique', '*', 'over shangchi', 47.6, 52.6, 'her hands in her lap, in front of Shang-Chi seated behind her')]
 ALLOWED_POPS = []
 SET_EXCLUDE = []
 TOUCHES = []
@@ -307,62 +310,108 @@ def _at(who):
     return PLAN['PEOPLE'][who]['at']
 
 
-# The line-up's action stance (Sam, 18 Dec: "in 'action pose' like they are in the trailer"): knees bent, feet wide and
-# one forward, leaning in, the body turned a little off Doom with the head still on him; arms up as guarded fists
-# unless the hero holds Mjolnir or the shield (those arms stay as drawn). (yaw turn in degrees, crouch units, lean).
-ACTION = {'gambit': (-35, 90, 6), 'steve': (25, 40, 4), 'samw': (-30, 30, 4), 'nightcrawler': (35, 120, 10),
-          'thor': (-20, 0, 0), 'reed': (-30, 25, 3), 'mystique': (30, 40, 4), 'cyclops': (35, 55, 4),
-          'shangchi': (-35, 80, 4), 'yelena': (30, 70, 6)}
-# Each hero's own guard (Sam, 19 Dec, from the trailer still): (left elbow, left wrist, right elbow, right wrist) as
-# offsets from that shoulder (x out, y down, z forward), and the hands' shapes. Steve, Sam Wilson and Thor keep theirs.
+# The line-up's action stance (Sam, 18-19 Dec: "in 'action pose' like they are in the trailer"; each hero individual and
+# confident, as in references/dumbsday/01-sam-heroes-together.jpg): (body turn off Doom in degrees, crouch units,
+# lean, stride: how far the front foot goes ahead and the back foot behind). The HEAD is not turned with the body: it
+# looks at the lens (Doom stands behind the camera in the line-up), carried round by HEADK of the body's turn.
+ACTION = {'gambit': (-6, 200, 16, (120, -110)),         # down low, knees wide, the glowing staff across in both hands
+          'nightcrawler': (25, 300, 34, (90, -70)),      # crouched right down, knees wide, one hand low to the ground
+          'steve': (12, 55, 6, (110, -70)),              # striding in, hammer low at his side, grinning
+          'thor': (-28, 0, 0, (40, -30)),                # tall and still, turned a little off, the crackle in his hand
+          'shangchi': (-14, 120, 6, (110, -90)),         # martial guard, low and wide (body front on: turned to three-quarter, his near
+          #                                                arm drew a line over the shoulder top: the kit's cap fault)
+          'samw': (-26, 80, 6, (100, -70)),              # shield up across his chest
+          'reed': (-24, 40, 4, (80, -50)),               # one arm stretched out at Doom
+          'cyclops': (26, 70, 5, (90, -60)),             # two fingers at the visor, ready to fire
+          'yelena': (10, 110, 8, (100, -70)),            # low and ready, fists up (front on, as Shang-Chi)
+          'mystique': (20, 25, 0, (50, -30))}            # weight on one hip, arms loose and out: unbothered
+KNEEL = ()                         # (a back knee on the ground, as the kit's kneel: under Gambit's long coat it read as standing)
+NO_AIM = ('gambit',)
+WIDE_OF = {'gambit': 1.35}          # his knees kept off Steve beside him (the solid room's LAYER: his thigh over Steve's arm)               # his hands stay square on the staff across his body
+WIDE = 1.9                         # a crouch's feet this much wider than standing, the knees opening out over them:
+#                                    seen nearly front on, knees bent straight at the lens only shorten the legs (the
+#                                    animatic 4 crouches read as standing); opened out, the bend shows
+
+# Each hero's own arms (from the still): (left elbow, left wrist, right elbow, right wrist) as offsets from that
+# shoulder in the BODY's frame (x out, y down, z forward), and the hands' shapes. Bones are kept at the rig's lengths.
+# Forward hands are turned round with the head (_aim), so a hand held out is held out where the face looks (the
+# solid room's LOOK check). Elbows stay below the shoulder (a raised elbow in the three-quarter view drew a line over
+# the shoulder top: the hand check's cap fault).
 GUARD = {
-    'gambit': ((40, 170, 60), (20, 330, 150), (60, 120, 90), (30, 40, 240), 'fist', 'fist'),             # staff low, one hand ahead
-    'nightcrawler': ((60, 190, 40), (90, 380, 90), (-10, 100, 120), (-20, 20, 260), 'open', 'fist'),      # one hand down to the ground
-    'shangchi': ((50, 130, 90), (20, 50, 230), (80, 170, -30), (110, 280, 20), 'fist', 'fist'),           # martial guard: lead fist up, rear back
-    'reed': ((70, 120, 40), (70, 150, 190), (60, 30, 150), (70, 20, 360), 'fist', 'open'),                # one arm stretched out at Doom
-    'cyclops': ((50, 150, 60), (40, 60, 200), (30, 90, 120), (10, -40, 190), 'fist', 'point'),            # a hand up at the visor
-    'yelena': ((60, 160, 70), (30, 280, 200), (50, 150, 70), (20, 270, 190), 'fist', 'fist'),             # low and ready, fists down
-    'mystique': ((90, 140, 60), (150, 120, 220), (90, 140, 60), (150, 120, 220), 'open', 'open'),         # arms wide, palms out
+    'gambit': ((40, 200, 50), (-10, 330, 150), (40, 200, 50), (-10, 330, 150), 'fist', 'fist'),       # both fists on the staff across, waist high
+    'nightcrawler': ((120, 170, 60), (270, 200, 110), (110, 150, -20), (220, 250, 60), 'open', 'open'),  # left hand low, both on top of and outside his knees (lower, his legs hid them)
+    'shangchi': ((60, 200, 60), (40, 40, 140), (90, 200, 20), (70, 60, 90), 'fist', 'fist'),          # lead fist up at chin height, rear fist up by his chest (forearms upright: at the lens they hid the hands)
+    'reed': ((50, 190, 20), (50, 360, 40), (110, 70, 150), (170, 80, 310), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
+    'cyclops': ((50, 190, 60), (60, 330, 120), (40, 150, 130), (-40, -10, 200), 'fist', 'point'),     # two fingers up to the visor
+    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 40), (80, 90, 110), 'fist', 'fist'),           # fists up, ready (lead high, rear low)
+    'mystique': ((80, 180, 20), (170, 330, 60), (80, 190, 20), (90, 350, 50), 'open', 'open'),        # left hand loose out, right easy at her side
+    'samw': ((80, 190, 90), (-40, 150, 200), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
 }
-HEADK = 0.3
-_ARMS_KEPT = ('steve', 'samw', 'thor')
+ON_HEAD = {'cyclops': {'R': ((185.0, -175.0, 70.0), 'down', 'point')}}   # (out past the head's edge: nearer, the head hid the hand)   # two fingers at the visor's side (body frame,
+#                                    neck base origin; the head's centre is 150 up), ready to fire
+HEADK = 0.15                       # the share of the body's turn the head is carried round by (the rest: at the lens)
+_ARMS_KEPT = ('steve', 'thor')     # their arms act in the line-up (the hammer point; the crackle and slump)
 
 
-def action_pose(who, j, hy, acted):
-    """The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept)."""
-    turn, crouch, lean = ACTION[who]
+def _aim(v, rel):
+    """A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks
+    (views.project: a body-frame direction (sin rel, 0, cos rel) is the head's forward)."""
+    a = math.radians(rel)
+    x, y, z = v
+    return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a))
+
+
+def _aim_world(v, deg):
+    """A world direction turned deg degrees about the vertical."""
+    a = math.radians(deg)
+    return (v[0] * math.cos(a) - v[2] * math.sin(a), v[1], v[0] * math.sin(a) + v[2] * math.cos(a))
+
+
+def action_pose(who, j, hy, speaking, lens=0.0, body=0.0):
+    """The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw at
+    which a head looks into the lens; body: the body's view yaw before the turn. Returns (joints, head view yaw)."""
+    import figure as _F
+    turn, crouch, lean, (ahead, behind) = ACTION[who]
+    head = lens + turn * HEADK + (hy or 0.0)           # the moves file's glance, if any, rides on top
+    rel = head - (body + turn)                         # where the face looks, from the body's own forward
     j = dict(j)
     j['hand'] = dict(j.get('hand', {}))
     j['bob'] = j.get('bob', 0.0) + crouch
     j['lean'] = j.get('lean', 0.0) + lean
-    for k, side in enumerate('LR'):
+    front = 'R' if turn > 0 else 'L'
+    for side in 'LR':
         sg = -1 if side == 'L' else 1
         fx, fy, fz = j['foot' + side]
-        fwd = 70 if (side == 'R') == (turn > 0) else -35         # the back foot behind, the front foot ahead
-        j['foot' + side] = (fx * 1.55, fy - crouch, fz + fwd)
-    resting = all(j['wr' + k][1] - j['sh' + k][1] > 300 for k in 'LR')      # arms only hanging: a gesture is kept
-    if (resting or not acted) and who not in _ARMS_KEPT:
-        g = GUARD.get(who)
+        if who in KNEEL and side != front:             # the kneeling leg: foot back, the knee down on the ground
+            j['foot' + side] = (sg * 55, fy - crouch, behind)
+            j['knee_pole' + side] = (0.0, 1.0, 1.0)
+            j['toe' + side] = 0.0
+            continue
+        wide = WIDE_OF.get(who, WIDE) if crouch >= 90 else 1.0 + (WIDE - 1.0) * crouch / 90.0
+        j['foot' + side] = (fx * wide, fy - crouch, fz + (ahead if side == front else behind))
+        open_ = min(1.0, crouch / 150.0) * 0.75        # the knee opens out over the foot as the crouch deepens
+        j['knee_pole' + side] = (sg * (0.12 + open_), 0.0, 1.0 - 0.5 * open_)
+    gesture = not all(j['wr' + k][1] - j['sh' + k][1] > 300 for k in 'LR')
+    if who not in _ARMS_KEPT and who in GUARD and not (speaking and gesture):   # held throughout, unless their own line gestures
+        g = GUARD[who]
         for side in 'LR':
             sg = -1 if side == 'L' else 1
-            sh = j['sh' + side]
-            if g:
-                e, w = (g[0], g[1]) if side == 'L' else (g[2], g[3])
-                import figure as _F
-                eo = np.array([sg * e[0], e[1], e[2]], float)
-                eo *= _F.UPPER / np.linalg.norm(eo)                   # each bone exactly the rig's length
-                wd = np.array([sg * w[0], w[1], w[2]], float) - eo
-                wd *= _F.FORE / np.linalg.norm(wd)
-                j['el' + side] = tuple(np.array(sh, float) + eo)
-                j['wr' + side] = tuple(np.array(sh, float) + eo + wd)
-                j['hand'][side] = g[4] if side == 'L' else g[5]
-            else:
-                j['el' + side] = (sh[0] + sg * 70, sh[1] + 150, sh[2] + 95)
-                j['wr' + side] = (sh[0] + sg * 10, sh[1] + 40, sh[2] + 215)
-                j['hand'][side] = 'fist'
-    return j, (hy or 0.0) - turn * HEADK
-
-
+            sh = np.array(j['sh' + side], float)
+            e, w = (g[0], g[1]) if side == 'L' else (g[2], g[3])
+            eo = np.array([sg * e[0], e[1], e[2]], float)
+            eo *= _F.UPPER / np.linalg.norm(eo)                   # each bone exactly the rig's length
+            wd = np.array([sg * w[0], w[1], w[2]], float) - eo
+            wd *= _F.FORE / np.linalg.norm(wd)
+            k = 0.85 if (eo + wd)[2] > 0.3 * (_F.UPPER + _F.FORE) else 0.4   # a hand held out turns with the face
+            k = 0.0 if who in NO_AIM else k
+            eo, wd = np.array(_aim(eo, rel * k)), np.array(_aim(wd, rel * k))
+            j['el' + side] = tuple(sh + eo)
+            j['wr' + side] = tuple(sh + eo + wd)
+            j['hand'][side] = g[4] if side == 'L' else g[5]
+        for side, (tgt, pole, shape) in ON_HEAD.get(who, {}).items():   # a hand at the head: the head is turned rel
+            V.arm_to(j, side, _aim(tgt, rel), pole, shape)                 # from the body, so the spot turns with it
+            j['point_bent'] = True                     # bent at the elbow on purpose (acting.RAISED: 'visor')
+    return j, head
 
 
 def in_shot(t):
@@ -398,7 +447,9 @@ def _hero_item(who, t, cam):
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
         if shot_of(t) == 'L':                           # the line-up stands in the action stance
-            j, hy = action_pose(who, j, hy, acted(who, t) is not None)
+            lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
+            j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
+                                lens=lens, body=yaw)
             yaw += ACTION[who][0]
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
@@ -409,25 +460,41 @@ def _hero_item(who, t, cam):
             else:
                 pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
         if who == 'thor' and isinstance(pts, dict):
-            lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who), 'L'), s, t)
+            lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), 'L'), s, t)
+        if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
+            # his charged staff across both fists (the trailer still): along the line his fists make on the picture,
+            # sized from them (their picture distance over their true distance), so it turns with his arms
+            pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
+            hl, hr = np.array(TC.hand_point(pl, 'L')), np.array(TC.hand_point(pl, 'R'))
+            true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * m
+            DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
+            return
         if who not in ('steve', 'samw') or not isinstance(pts, dict):
             return
-        pl = TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who)
+        pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
         side = 'R' if who == 'steve' else 'L'
         hx, hy = TC.hand_point(pl, side)
         d = c.depth((x, neck, z))
         # the hand's picture point back into the world at the hero's depth (the camera's own maths)
         k = c.focal / d
         g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
+        cc = DP.Cutout(c, g, DP.cutout_k(c, s, m, g))   # the prop at the flat person's own scale (a steep camera)
         if who == 'steve':
             # the handle runs on along his forearm (hanging at rest, aimed at Doom on "stop"): the pose's elbow to
             # wrist, turned from his body's frame (x to his right, y down, z forward) into the world
             fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
             fa = np.subtract(j['wrR'], j['elR'])
             sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
-            DP.mjolnir(img, c, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
+            DP.mjolnir(img, cc, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
         else:
-            DP.shield(img, c, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
+            if shot_of(t) == 'L':                       # the line-up: up across his chest, its face to Doom (at the
+                to = np.subtract(c.pos, g)              # lens), turned a little with his body (the still's shield)
+                to[1] *= 0.3
+                n = np.array(DP._unit(to))
+                n = np.array(_aim_world(n, ACTION['samw'][0] * 0.4))
+                DP.shield(img, cc, tuple(np.asarray(g) + n * 0.09), normal=tuple(n))   # in front of the fist on its grip
+            else:
+                DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
     return ((x, 1.0, z), draw)
 

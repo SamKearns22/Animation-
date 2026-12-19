@@ -614,7 +614,15 @@ def install():
         j2 = real(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt=tilt)
         hidden = getattr(sys.modules.get('cover'), 'HIDDEN', [0])[0]    # a measuring draw (cover.unseen)
         if ACTIVE[0] and not V.PROBE and not hidden:
-            got = probe(img, (cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt))
+            # The probe's redraw must never reach the picture (Dumbsday, Thor's cape, Sam's 4th note, 19 Dec): a
+            # 'pre' step that paints onto the picture it was made for (cloth.person's cape layer) ran again in the
+            # redraw, AFTER the finished person, so every animatic (checks on) drew the cape over his front while
+            # stills (checks off) never did. The picture is put back exactly as it was drawn.
+            keep = img.copy()
+            try:
+                got = probe(img, (cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt))
+            finally:
+                img.paste(keep, (0, 0))
             if got:
                 FRAME.append(got)
         return j2

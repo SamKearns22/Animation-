@@ -47,6 +47,48 @@ def riders():
 
 
 CP.riders = riders
+
+# Each rider's own arms (19 Dec: three riders moved in step, one pose frame after frame, and wide V's crossed over the
+# neighbour or the rider behind: the hand check's "hand over someone's body"): (left, right), each 'up' (the springs'
+# V), 'high' (narrow, straight up), 'fist' (a fist pumped up, bent) or 'grip' (holding on in front of the chest). On a
+# seat left of the car's middle the right hand is the inner one, so the inner hand holds on and the outer one goes up.
+STYLE = {'thor': ('up', 'fist'), 'reed': ('fist', 'up'), 'steve': ('fist', 'fist'), 'doom': ('up', 'up'),
+         'gambit': ('up', 'fist'), 'nightcrawler': ('fist', 'wide'), 'samw': ('wide', 'fist'),
+         'cyclops': ('fist', 'up'), 'shangchi': ('up', 'wide'), 'mystique': ('lap', 'lap'),
+         'yelena': ('fist', 'up')}
+# Mystique rides unimpressed, hands in her lap (any raised arm drew a line across her yoke's shoulder, and her hands
+# came over Shang-Chi behind her). ('grip', holding on in front of the chest, aimed its forearm at the lens: the hand pushed into the sleeve; 'up' on
+# Mystique's left drew a line where the arm meets her jumper: 'high' draws clean)
+
+
+def _pose(sp, mo, i, scream):
+    """coaster_practice.pose with each rider's own arms (STYLE); the springs still drive every raised hand."""
+    hx, hy, hz = float(mo['hx'][i]), float(mo['hy'][i]), float(mo['hz'][i])
+    base = CP.S.spec_upright(sp, CP.SEAT)
+    arms = {}
+    for side, st in zip('LR', STYLE.get(sp.get('name'), ('up', 'up'))):
+        if st == 'high':
+            arms[side] = CP.S.arm_free((hx * 1.05, hy - 30.0, hz + 20.0), (1.0, 0.2, -0.3), 'palm')   # higher and a little forward of the V (narrower, a heavy jolt dropped the hands behind the head)
+        elif st == 'wide':                             # a wider, lower V (higher, the wind at speed pushed the hands
+            arms[side] = CP.S.arm_free((hx * 1.25, hy + 45.0, hz + 20.0), (1.0, 0.2, -0.3), 'palm')   # behind the head)
+        elif st == 'lap':
+            arms[side] = CP.S.arm_free((110.0, 430.0, 110.0), (0.4, 1.0, -0.3), 'fist')
+        elif st == 'fist':
+            arms[side] = CP.S.arm_free((hx * 0.85, hy + 70.0, hz + 40.0), (1.0, 0.6, -0.2), 'fist')
+        elif st == 'grip':
+            arms[side] = CP.S.arm_free((120.0, 170.0 + (hy + 275.0) * 0.3, 190.0), (0.5, 1.0, -0.2), 'fist')
+        else:
+            arms[side] = CP.S.arm_free((hx, hy, hz), (1.0, 0.2, -0.3), 'palm')
+    j = CP.S.realize(sp, CP.SEAT, dict(base, arms=arms))
+    j['chair_draw'] = lambda *a, **k: None
+    j['mid'] = []
+    j['head_dy'] = float(mo['head_dy'][i])
+    j['nod'] = float(mo['nod'][i])
+    j['head_roll'] = float(mo['roll'][i])
+    return j
+
+
+CP.pose = _pose
 _MAKE = CP.make_cloths
 
 
@@ -312,7 +354,11 @@ def draw(i):
 
 
 def camera(tc):
-    return CO.camera(CO.car(max(0.0, min(SECS, tc))), SECS)
+    """The shot's camera at shot time tc: at the drawing's own time (frame() draws drawing round(tc * FPS)), so the
+    checks see the frame through the camera it was drawn with (animatic 4: 59 CAMERA lines, 8 cm apart)."""
+    _ready()
+    i = min(CP._RUN['n'], max(0, int(round(tc * CP.FPS))))
+    return CO.camera(CO.car(i / CP.FPS), SECS)
 
 
 def frame(tc):

@@ -18,15 +18,15 @@ Plan view: x east, z north, y up; facings in degrees (0 = north, 90 = east).
 LIFT = 1.0                       # Doom floats this far up (m)
 DOOM_AT = (0.0, 14.0)
 HEROES = {                       # (x, z): spread evenly in three staggered rows (Sam, 18 Dec: "spread evenly ... a bit too bunched")
-    'gambit':       (1.55, 0.70),
+    'gambit':       (1.30, 0.35),   # 19 Dec: 25 cm in and back, so the line-up's closer camera keeps him whole
     'steve':        (0.75, 0.85),
     'samw':         (-1.00, 0.65),
-    'nightcrawler': (0.95, -0.75),
+    'nightcrawler': (0.30, -0.45),   # 19 Dec: from behind Steve to the gap between him and Thor (crouched, he was hidden)
     'thor':         (-0.35, -0.65),
     'reed':         (-1.95, -0.80),
     'mystique':     (1.60, -2.15),
     'cyclops':      (0.55, -2.20),
-    'shangchi':     (-0.75, -2.15),
+    'shangchi':     (-1.00, -2.10),  # 19 Dec: out from behind Thor's shoulder and cape
     'yelena':       (-1.60, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
 }
 SPEAKERS = ('steve', 'thor', 'cyclops', 'reed', 'samw')
@@ -57,7 +57,8 @@ def _single(who, dist=2.4, eye=2.25, west=0.2):
 
 
 CAMS = {
-    'L': dict(pos=(-0.2, 2.9, 3.0), look=(-0.2, 0.85, -0.9), focal=1190.0),            # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9)
+    'L': dict(pos=(-0.15, 3.365, 3.885), look=(-0.15, 0.85, -0.9), focal=1200.0),       # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9):
+    #   the closest centred framing with all ten whole (19 Dec: focal 1190 nearer cut Gambit out of the frame)
     'D': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1100.0),       # Doom, wide: all of him (shot 8)
     'D1': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1500.0),      # shot 2: closer (Sam, 18 Dec, option 2)
     # Doom's closer shots: the lens sized so the frame shows what the shot list says (waist up 1.9 m, chest up 1.15 m

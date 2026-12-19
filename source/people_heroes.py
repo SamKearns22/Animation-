@@ -344,8 +344,11 @@ def mystique(img, p, sp, t):
                   (-xe - 26, hem), (-xe - 30, hem - 20)], 2), cream, INK, 2.4)
     for u in (-0.5, 0.1, 0.6):
         p.line(open_curve([(u * xe, bottom + 10), (u * (xe + 16), hem - 20)], 2), dk(cream, 0.82), 1.4)
-    p.poly(PW._inside(out, edge, curve([(-sw * 0.95, 8), (-44, 2), (44, 2), (sw * 0.95, 8), (sw * 0.74, 44), (0, 196),
-                                        (-sw * 0.74, 44)], 2)), YOKE_BLUE, INK, 2.0)
+    # its top edge drawn above the shoulders and trimmed to her outline (Dumbsday coaster, 19 Dec: with her arms up the
+    # shoulder line rose above the yoke's own top edge, which then ran as a dark line across each shoulder: the hand
+    # check's seam and cap faults, rules 41 and 81)
+    p.poly(PW._inside(out, edge, curve([(-sw * 0.95, -40), (-44, -14), (44, -14), (sw * 0.95, -40), (sw * 0.74, 44),
+                                        (0, 196), (-sw * 0.74, 44)], 2)), YOKE_BLUE, INK, 2.0)
     p.poly(curve([(-38, 0), (38, 0), (34, 18), (0, 28), (-34, 18)], 3), cream, INK, 1.6)        # the high neck
     _belt(p, edge, bottom, (44, 40, 44), SILVER_D)
     px = -edge(bottom) * 0.62

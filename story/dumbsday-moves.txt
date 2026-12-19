@@ -12,10 +12,11 @@ place slap: sw-12, 468, 4, down, palm                # the palm flat on the outs
 place wave in: 0.2sw+0, 170, 150, down, palm         # the wave-off: hand up in front of the chest
 place wave out: sw-30, 90, 230, out, palm          # ... flicked out and away
 place arms open: sw-50, 220, 260, down, palm         # inviting, wide and forward
-place visor: hw+18, -165, 70, out, point             # two fingers to the side of Cyclops's visor
+place visor: hw+30, -172, 90, out, point             # two fingers to the side of Cyclops's visor (out and forward of the head, so the finger shows: 38% hidden at hw+18)
 place shield up: 0.4sw+0, 300, 150, down, fist       # Sam Wilson's shield arm held ready, forearm forward
 place jab: sw+216, 40, 368, down, point         # a straight-armed point at Doom, 32 deg off the lens so the forearm reads (handcheck READ 45%, BENT 40)
 place palm wide: sw+130, 190, 190, down, palm        # Reed's hand opening wider, out to his side (palm open aimed its forearm at the lens)
+place palms chest: sw+110, 215, 150, down, palm       # Reed's palms up at chest height, elbows out, forearms across not at the lens (palm up chest pushed both hands into the sleeves, 21.8 s)
 place hammer point: sw+200, 50, 370, out, fist       # Steve aims Mjolnir at Doom, arm out straight a little off the lens (the forearm at the lens hid the hand)
 
 
@@ -98,14 +99,14 @@ idle: roll 1 shifts 91 1.0 1.8
 ## s4: cyclops, line 4, lands on "everything"
 row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | NEW gesture: touches his visor; head shake (small)
 face: irritated slight
-R: rest at start | visor at "everything" | visor at "cheap" | rest at "muddy" -0.15   # back down well before the cut (rule 72)
+R: rest at start | visor at "everything" | visor at "cheap" | visor at cut | rest at cut +0.4   # held through the cut (rule 72: the return before it read as dropping back)
 gesture: head shake slight from "muddy" -0.7
 
 ## s5: reed, line 5, lands on "millions"
 row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening wider), then point
 face: smug slight
-R: rest at start | palm up chest at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
-L: rest at start | palm up chest at "millions" | rest at "playstation" -0.3   # at chest height: the low palm read as a reach he never looks at (solid room LOOK)
+R: rest at start | palms chest at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
+L: rest at start | palms chest at "millions" | rest at "playstation" -0.3   # at chest height: the low palm read as a reach he never looks at (solid room LOOK)
 idle: roll 1 shifts 92 1.0 1.8
 
 ## s6: doom, line 6, lands on "know"

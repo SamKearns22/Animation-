@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dumbsday.py (624 lines)
+## dumbsday.py (723 lines)
 - 57: HERE (data)
 - 76: NAME (data)
 - 77: HAS (data)
@@ -53,39 +53,61 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 233: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit).
 - 246: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
 - 260: `_acting_side` 
-- 272: _MOVES (data)
-- 275: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
-- 287: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
-- 294: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
-- 305: `_at` 
-- 309: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
-- 321: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
-- 371: _CAPE (data)
-- 374: `_doom_item` 
-- 381: `people_at` 
-- 391: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
-- 396: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde
-- 413: _T (data)
-- 416: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
-- 428: `caption_at` 
-- 432: `overlay` 
-- 442: `frame_image` 
-- 446: `soundtrack` 
-- 466: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
-- 500: `title_check` The title must not cover anyone: the title and each person alone, on a frame where the title shows.
-- 514: `audits` The general audit: each person alone over every frame they are on screen, the actions on every frame,
-- 544: `cast_sheet` Everyone side by side, with the body landmarks (waist, hips, knee) drawn across to check the clothes against,
-- 563: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
-- 574: `main` 
+- 273: _MOVES (data)
+- 276: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
+- 288: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
+- 295: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
+- 306: `_at` 
+- 313: ACTION (data)
+- 318: GUARD (data)
+- 327: HEADK (data)
+- 328: _ARMS_KEPT (data)
+- 331: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept).
+- 368: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
+- 380: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
+- 435: _CAPE (data)
+- 438: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
+- 449: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts,
+- 483: `_doom_item` 
+- 490: `people_at` 
+- 500: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
+- 505: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde
+- 525: _T (data)
+- 528: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
+- 540: `caption_at` 
+- 544: `overlay` 
+- 554: `frame_image` 
+- 558: `soundtrack` 
+- 578: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
+- 609: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
+- 622: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
+- 630: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the
+- 654: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py
+- 662: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 673: `main` 
 
-## dumbsday_coaster.py (72 lines)
-- 12: HERE (data)
-- 17: SECS (data)
-- 29: `riders` 
-- 40: _SIM (data)
-- 43: `_ready` 
-- 51: `camera` 
-- 55: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
+## dumbsday_coaster.py (336 lines)
+- 13: HERE (data)
+- 18: SECS (data)
+- 34: CAR_OF (data)
+- 35: CARS (data)
+- 36: GAP (data)
+- 39: `riders` 
+- 50: _MAKE (data)
+- 53: `make_cloths` Doom's hood opens wider and higher than the practice's, so its rim clears the whole mask (Sam, 18 Dec: his fac
+- 70: `_park` 
+- 94: _THINGS (data)
+- 97: `_draw_thing` 
+- 150: `background` The park: sky and clouds, far hills, a flat green ground with paths, then everything standing on it, far first
+- 196: _SIM (data)
+- 199: `car_at` Car c's state at clip time tc: the same track GAP * c metres further back (it meets each bump and the drop
+- 210: `_frame_of` coaster_practice.frame_of, in the rider's own car.
+- 225: `_simulate` coaster_practice.simulate, but one job after another inside a render worker (animatic chat 1: the engine's
+- 242: _SIM_POOL (data)
+- 246: `_ready` 
+- 254: `draw` The train at drawing i: the back car first, each car's tub, its row 2, row 1's seat back, row 1, then its
+- 314: `camera` 
+- 318: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
 
 ## dumbsday_costume_sheet.py (64 lines)
 - 24: HEADLESS (data)
@@ -130,6 +152,15 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 41: `cast` The people file's heroes with facepick's head `variant` (before Sam picks).
 - 58: `tile` Head and shoulders as the film draws them.
 - 71: `sheet` 
+
+## dumbsday_moves.py (126 lines)
+- 26: HERE (data)
+- 31: MOVES (data)
+- 43: `_film` 
+- 49: `pose_at` 
+- 56: `contact_fault` The contact by numbers, in the body's own frame (person units: x out, y down, z forward).
+- 72: `plan_one` 
+- 115: `main` 
 
 ## dumbsday_plan.py (83 lines)
 - 18: LIFT (data)
@@ -236,6 +267,10 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 492: `standins` Grey upright stand-ins (1.8 m capsules) where the plan puts each person: for my own framing look only.
 - 506: `sheet` The empty battlefield from each camera, side by side (full frames at half size).
 
+## dumbsday_stills.py (34 lines)
+- 14: `still` 
+- 20: `sheet` 
+
 ## dumbsday-people.txt (10 people; a note on a person changes their lines)
 - 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair back, look detail; house: cut dd_steve_b, lip_k , crown , mouth_max ; hair colour: ; lips: ; beard: short ; body: , man; outfit: jumper , sleeves short, trousers , shoes extras: tee_belt
 - 26: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; house: cut dd_thor_b, face_k , jaw_k , lip_k , mouth_max , brow_c ; hair colour: ; skin: ; lips: ; beard: short ; body: , man, neck ; outfit: jumper , sleeves , trousers , shoes extras: thor, bracers
@@ -248,174 +283,175 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 103: nightcrawler (Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.): head: house cumming, hair swept, look detail; house: cut dd_nightcrawler_b, iris_c , iris_r , pupil_r , brow_c , beard , markings , ear_point ; skin: hair colour: ; lips: ; body: , man; outfit: jumper , trousers , shoes
 - 114: yelena (Yelena Belova (Florence Pugh), in Beast's place (Sam, Dec: "I also feel like Florence Pugh's character): head: house pugh, hair swept, look detail; house: cut dd_yelena_a, mouth_max , brow_c , brow_thick , brow_taper , lashes , iris_c ; hair colour: ; skin: ; lips: ; body: , woman; outfit: jumper , trousers , shoes extras: tactical
 
-## dumbsday-moves.txt (110 lines; a note on a move changes its line: open that line)
+## dumbsday-moves.txt (111 lines; a note on a move changes its line: open that line)
 ### s1 (steve)
-- 21: row: 1 "Hey, Doomsday. We're here to stop you..." | proud (clear), grin as in the still 
+- 23: row: 1 "Hey, Doomsday. We're here to stop you..." | proud (clear), grin as in the still 
 ### s steve
-- 22: face: proud clear
-- 23: R: rest start | rest here | hammer point stop | hammer point everything | rest everything
-- 24: L: rest start | rest some | palm open reason | rest reason
-- 25: body: lean stop everything
-- 26: keys shoulders: some | reason | reason | reason
-- 27: idle: roll shifts
+- 24: face: proud clear
+- 25: R: rest start | rest here | hammer point stop | hammer point everything | rest everything
+- 26: L: rest start | rest some | palm open reason | palm open cut | rest cut # held through the cut rule
+- 27: body: lean stop everything
+- 28: keys shoulders: some | reason | reason | reason
+- 29: idle: roll shifts
 ### s1 (thor)
-- 30: row: 1 (listening): the other 10 | proud (clear) | poster poses, habits; heads turn to St
+- 32: row: 1 (listening): the other 10 | proud (clear) | poster poses, habits; heads turn to St
 ### s thor
-- 31: face: proud clear
-- 32: keys head_yaw: start | Hey | here | stop
-- 33: idle: roll shifts
+- 33: face: proud clear
+- 34: keys head_yaw: start | Hey | here | stop
+- 35: idle: roll shifts
 ### s1 (cyclops)
-- 36: row: 1 (listening) | proud (clear) | still; glance at Steve
+- 38: row: 1 (listening) | proud (clear) | still; glance at Steve
 ### s cyclops
-- 37: face: proud clear
-- 38: keys head_yaw: start | Hey | here | stop
+- 39: face: proud clear
+- 40: keys head_yaw: start | Hey | here | stop
 ### s1 (reed)
-- 41: row: 1 (listening) | proud (clear) | folds and unfolds his arms (habit: lean shifts); gla
+- 43: row: 1 (listening) | proud (clear) | folds and unfolds his arms (habit: lean shifts); gla
 ### s reed
-- 42: face: proud clear
-- 43: keys head_yaw: start | Hey | here | stop
-- 44: idle: lean shifts
+- 44: face: proud clear
+- 45: keys head_yaw: start | Hey | here | stop
+- 46: idle: lean shifts
 ### s1 (samw)
-- 47: row: 1 (listening) | proud (clear) | shield arm settles; glance at Steve
+- 49: row: 1 (listening) | proud (clear) | shield arm settles; glance at Steve
 ### s samw
-- 48: face: proud clear
-- 49: L: shield up start | shield up Hey | rest here
-- 50: keys head_yaw: start | Hey | here | stop
+- 50: face: proud clear
+- 51: L: shield up start | shield up Hey | rest here
+- 52: keys head_yaw: start | Hey | here | stop
 ### s1 (gambit)
-- 53: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+- 55: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
 ### s gambit
-- 54: face: proud clear
-- 55: keys head_yaw: start | Hey | here | stop
-- 56: idle: roll shifts
+- 56: face: proud clear
+- 57: keys head_yaw: start | Hey | here | stop
+- 58: idle: roll shifts
 ### s1 (nightcrawler)
-- 59: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+- 61: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
 ### s nightcrawler
-- 60: face: proud clear
-- 61: keys head_yaw: start | Hey | here | stop
-- 62: idle: roll shifts
+- 62: face: proud clear
+- 63: keys head_yaw: start | Hey | here | stop
+- 64: idle: roll shifts
 ### s1 (mystique)
-- 65: row: 1 (listening) | proud (clear) | shifts her weight (habit); glance at Steve
+- 67: row: 1 (listening) | proud (clear) | shifts her weight (habit); glance at Steve
 ### s mystique
-- 66: face: proud clear
-- 67: keys head_yaw: start | Hey | here | stop
-- 68: idle: roll shifts
+- 68: face: proud clear
+- 69: keys head_yaw: start | Hey | here | stop
+- 70: idle: roll shifts
 ### s1 (yelena)
-- 71: row: 1 (listening) | proud (clear) | weight shifts; glance at Steve
+- 73: row: 1 (listening) | proud (clear) | weight shifts; glance at Steve
 ### s yelena
-- 72: face: proud clear
-- 73: keys head_yaw: start | Hey | here | stop
-- 74: idle: roll shifts
+- 74: face: proud clear
+- 75: keys head_yaw: start | Hey | here | stop
+- 76: idle: roll shifts
 ### s1 (shangchi)
-- 77: row: 1 (listening) | proud (clear) | wrist rings glow (habit); glance at Steve
+- 79: row: 1 (listening) | proud (clear) | wrist rings glow (habit); glance at Steve
 ### s shangchi
-- 78: face: proud clear
-- 79: keys head_yaw: start | Hey | here | stop
-- 80: idle: roll shifts
+- 80: face: proud clear
+- 81: keys head_yaw: start | Hey | here | stop
+- 82: idle: roll shifts
 ### s2 (doom)
-- 83: row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out as the sti
+- 85: row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out as the sti
 ### s doom
-- 84: both: grand start | grand Um | hang fwd Um | rest Um
-- 85: body: slump Um
-- 86: gesture: palms up didn't
+- 86: both: grand start | grand Um | hang fwd Um | rest Um
+- 87: body: slump Um
+- 88: gesture: palms up do # its settle falls after the cut rule
 ### s3 (thor)
-- 89: row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point 
+- 91: row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point 
 ### s thor
-- 90: face: furious slight | irritated slight know
-- 91: R: rest start | point lie | rest lie | point us | rest know | point turd | rest turd
-- 92: body: lean lie us
-- 93: idle: roll shifts
+- 92: face: furious slight | irritated slight know
+- 93: R: rest start | rest lie | jab fist lie | jab lie | jab us | jab fist us | rest know | rest turd | ja
+- 95: body: lean lie us
+- 96: idle: roll shifts
 ### s4 (cyclops)
-- 96: row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | 
+- 99: row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | 
 ### s cyclops
-- 97: face: irritated slight
-- 98: R: rest start | visor everything | visor cheap | rest muddy
-- 99: gesture: head shake slight muddy
+- 100: face: irritated slight
+- 101: R: rest start | visor everything | visor cheap | rest muddy # back down well before the cut rule
+- 102: gesture: head shake slight muddy
 ### s5 (reed)
-- 102: row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening
+- 105: row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening
 ### s reed
-- 103: face: smug slight
-- 104: R: rest start | palm up millions | palm open millions millions | palm open playstation | point cutsce
-- 105: L: rest start | palm up millions | rest playstation
-- 106: idle: roll shifts
+- 106: face: smug slight
+- 107: R: rest start | palm up chest millions | palm wide millions millions | jab fist cutscene | jab cutsce
+- 108: L: rest start | palm up chest millions | rest playstation # chest height: the low palm read as a reac
+- 109: idle: roll shifts
 ### s6 (doom)
-- 109: row: 6 "I literally don't know what to tell you..." | mask (none) | palms up (both, elbow
+- 112: row: 6 "I literally don't know what to tell you..." | mask (none) | palms up (both, elbow
 ### s doom
-- 110: both: rest start | rest don't | palms out near know | palms out near disney | rest films
-- 111: R: rest nothing | g chest nothing | g chest it | rest it
+- 113: both: rest start | rest don't | palms out near know | palms out near disney | rest films
+- 114: R: rest nothing | g chest nothing | g chest it | rest it
 ### s7 (samw)
-- 114: row: 7 "Then... then why are you here? Why are we here?" | hopeful slight -> sad slight |
+- 117: row: 7 "Then... then why are you here? Why are we here?" | hopeful slight -> sad slight |
 ### s samw
-- 115: face: hopeful slight | sad slight why are we
-- 116: L: shield up start | shield up why are you | rest why are you
-- 117: keys head_yaw: start | why are we | why are we | we here | we here
+- 118: face: hopeful slight | sad slight why are we
+- 119: L: shield up start | shield up why are you | rest why are you
+- 120: keys head_yaw: start | why are we | why are we | we here | we here
 ### s8 (doom)
-- 120: row: 8 "The script is terrible! I honestly couldn't tell you!" | mask (none) | shrug big 
+- 123: row: 8 "The script is terrible! I honestly couldn't tell you!" | mask (none) | shrug big 
 ### s doom
-- 121: both: rest start | arms up terrible | arms up couldn't | slap tell | slap tell | rest tell
-- 122: body: dip tell tell
-- 123: keys shoulders: start | terrible | couldn't | tell | tell
+- 124: both: rest start | arms up terrible | arms up couldn't | slap tell | slap cut | rest cut # held on hi
+- 125: body: dip tell tell
+- 126: keys shoulders: start | terrible | couldn't | tell | tell
 ### s9 (thor)
-- 126: row: 9 "The script is really bad, guys." | defeated (clear) | slump (slight); lightning d
+- 129: row: 9 "The script is really bad, guys." | defeated (clear) | slump (slight); lightning d
 ### s thor
-- 127: face: defeated clear
-- 128: body: slump really
-- 129: keys shoulders: start | really | bad | cut
+- 130: face: defeated clear
+- 131: body: slump really
+- 132: keys shoulders: start | really | bad | cut
 ### s9 (reed)
-- 132: row: 10 "Literally so bad." | sheepish (clear) | nod
+- 135: row: 10 "Literally so bad." | sheepish (clear) | nod
 ### s reed
-- 133: face: sheepish clear
-- 134: gesture: nod so
+- 136: face: sheepish clear
+- 137: gesture: nod so
 ### s9 (steve)
-- 137: row: 9 (listening): the other 10 | defeated / sheepish (clear) | nod (slow), poster pose
+- 140: row: 9 (listening): the other 10 | defeated / sheepish (clear) | nod (slow), poster pose
 ### s steve
-- 138: face: defeated clear
-- 139: gesture: nod bad
-- 140: body: slump really
+- 141: face: defeated clear
+- 142: gesture: nod bad
+- 143: body: slump really
 ### s9 (cyclops)
-- 143: row: 9 (listening) | defeated (clear) | nod (slow)
+- 146: row: 9 (listening) | defeated (clear) | nod (slow)
 ### s cyclops
-- 144: face: defeated clear
-- 145: gesture: nod bad
+- 147: face: defeated clear
+- 148: gesture: nod bad
 ### s9 (samw)
-- 148: row: 9 (listening) | sheepish (clear) | nod, the shield arm hangs
+- 151: row: 9 (listening) | sheepish (clear) | nod, the shield arm hangs
 ### s samw
-- 149: face: sheepish clear
-- 150: gesture: nod bad
+- 152: face: sheepish clear
+- 153: gesture: nod bad
 ### s9 (gambit)
-- 153: row: 9 (listening) | defeated (clear) | poster pose loosening
+- 156: row: 9 (listening) | defeated (clear) | poster pose loosening
 ### s gambit
-- 154: face: defeated clear
-- 155: body: slump bad
-- 156: idle: roll shifts
+- 157: face: defeated clear
+- 158: body: slump bad
+- 159: idle: roll shifts
 ### s9 (nightcrawler)
-- 159: row: 9 (listening) | sheepish (clear) | nod
+- 162: row: 9 (listening) | sheepish (clear) | nod
 ### s nightcrawler
-- 160: face: sheepish clear
-- 161: gesture: nod bad
+- 163: face: sheepish clear
+- 164: gesture: nod bad
 ### s9 (mystique)
-- 164: row: 9 (listening) | defeated (clear) | poster pose loosening
+- 167: row: 9 (listening) | defeated (clear) | poster pose loosening
 ### s mystique
-- 165: face: defeated clear
-- 166: body: slump really
+- 168: face: defeated clear
+- 169: body: slump really
+- 170: idle: roll shifts # her habit carries on frozen s without it
 ### s9 (yelena)
-- 169: row: 9 (listening) | sheepish (clear) | nod
+- 173: row: 9 (listening) | sheepish (clear) | nod
 ### s yelena
-- 170: face: sheepish clear
-- 171: gesture: nod bad
+- 174: face: sheepish clear
+- 175: gesture: nod bad
 ### s9 (shangchi)
-- 174: row: 9 (listening) | defeated (clear) | poster pose loosening; rings dim
+- 178: row: 9 (listening) | defeated (clear) | poster pose loosening; rings dim
 ### s shangchi
-- 175: face: defeated clear
-- 176: body: slump bad
+- 179: face: defeated clear
+- 180: body: slump bad
 ### s10 (doom)
-- 179: row: 11 "Fuck this. Let's go on a rollercoaster." | mask (none) | NEW gesture: a wave-of
+- 183: row: 11 "Fuck this. Let's go on a rollercoaster." | mask (none) | NEW gesture: a wave-of
 ### s doom
-- 180: R: rest start | wave in fuck | wave out this | rest let's | arms open rollercoaster | arms open rolle
-- 181: L: rest start | rest let's | arms open rollercoaster | arms open rollercoaster
-- 182: body: lean rollercoaster
+- 184: R: rest start | wave in fuck | wave out this | rest let's | arms open rollercoaster | arms open rolle
+- 185: L: rest start | rest let's | arms open rollercoaster | arms open rollercoaster
+- 186: body: lean rollercoaster
 ### s11 (doom)
-- 185: row: 12 (screams) | all: proud big / startled big, mouths open, screaming with joy | arm
+- 189: row: 12 (screams) | all: proud big / startled big, mouths open, screaming with joy | arm
 ### s doom
-- 186: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
+- 190: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
 
-(The shared code this film uses, 440 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 442 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)

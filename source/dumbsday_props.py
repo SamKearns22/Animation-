@@ -6,6 +6,9 @@ take the grip from any camera), each from its own photo (rule 100; references/pr
   block 20 x 12 x 10 cm with bevelled long edges and a raised panel on each end engraved with knotwork, a band round
   its middle; the handle 23 cm, dark brown leather wound with a silver strip in a spiral, a steel collar under the
   head, a steel pommel and the brown leather wrist strap hanging from it. Real size, drawn at real size.
+- GAMBIT'S STAFF (shot 1 and 9, the line-up; photo references/props/dumbsday/gambit-staff.jpg, cut from Sam's
+  trailer still): a plain bo staff 1.5 m long, 2.5 cm thick, charged: the whole rod glows hot magenta with a near-
+  white core and a soft pink haze round it. Real size, drawn at real size (through Cutout, at his own scale).
 - THE SHIELD (Sam Wilson, shots 1, 7, 9; photo references/props/dumbsday/shield-replica.jpg): a round dish 76 cm
   across: a red outer ring, a silver ring, a red ring, a blue middle, a silver five-pointed star in two facets per
   point (lit and shadow halves); a dark rim. Real size, drawn at real size.
@@ -60,6 +63,35 @@ def _basis(normal, up):
     return n, r, u
 
 
+class Cutout:
+    """The camera a held prop is drawn through so it matches the flat person holding it (19 Dec, the line-up shield
+    a third too big): the kit's people are flat drawings sized by their neck-to-sole height ON SCREEN, so under a
+    camera looking steeply down they come out smaller than a true 3D thing beside them (heights foreshorten, widths
+    do not). The prop is drawn through the real camera, then scaled about its anchor by k, the person's own drawn
+    pixels per metre over the camera's at that depth (cutout_k). A level camera gives k = 1: nothing changes."""
+
+    def __init__(self, cam, anchor, k):
+        self.cam, self.k = cam, float(k)
+        self.a = cam.P(tuple(anchor))
+
+    def P(self, q):
+        x, y = self.cam.P(q)
+        return (self.a[0] + (x - self.a[0]) * self.k, self.a[1] + (y - self.a[1]) * self.k)
+
+    def project(self, q):
+        _, ppm = self.cam.project(q)
+        return self.P(q), ppm * self.k
+
+    def __getattr__(self, name):
+        return getattr(self.cam, name)
+
+
+def cutout_k(cam, s, m_per_unit, at):
+    """A flat person's drawn size against a true 3D thing at `at`: (s / m_per_unit) / (camera pixels per metre)."""
+    _, ppm = cam.project(tuple(at))
+    return (s / m_per_unit) / ppm if ppm else 1.0
+
+
 # ------------------------------------------------------------------------------------------------ the shield
 def shield(img, cam, centre, normal, up=(0, 1, 0), lw=2.2):
     """The shield at `centre` (m) facing `normal` (its front), star point towards `up`. Returns its outline points
@@ -102,6 +134,37 @@ def shield(img, cam, centre, normal, up=(0, 1, 0), lw=2.2):
         ImageDraw.Draw(img).line(_ss([cam.P(tuple(c + n * 0.012)), cam.P(tuple(tip))]), fill=SILVER_D,
                                  width=max(1, int(round(lw * 0.5 * B.SS))))
     return ring(SHIELD_R)
+
+
+# ------------------------------------------------------------------------------------------------ Gambit's staff
+STAFF_L, STAFF_R = 1.5, 0.0125
+STAFF_GLOW, STAFF_HOT, STAFF_CORE = (236, 70, 196), (226, 52, 178), (255, 222, 246)
+
+
+def staff(img, a, b, px_per_m, lw=2.0, length=STAFF_L):
+    """Gambit's charged staff on the picture: the rod runs through his two fists a and b (picture points) and on to
+    its full length each side, centred between them. px_per_m: the length's pixels per metre ALONG the rod as the
+    picture shows it (the fists' picture distance over their true distance: so a rod turned into depth shortens as
+    his arms do). Returns the rod's two picture ends."""
+    from PIL import ImageFilter
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    mid, d = (a + b) / 2, b - a
+    n = np.linalg.norm(d)
+    u = d / n if n > 1e-6 else np.array([1.0, 0.0])
+    px_per_m = float(np.asarray(px_per_m).ravel()[0])
+    half = length / 2 * px_per_m
+    e0, e1 = mid - u * half, mid + u * half
+    w = max(3.0, 2 * STAFF_R * px_per_m * 1.0)
+    glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_GLOW + (150,), width=max(1, int(round(w * 5 * B.SS))))
+    glow = glow.filter(ImageFilter.GaussianBlur(w * 2.2 * B.SS))
+    img.alpha_composite(glow)
+    d_ = ImageDraw.Draw(img)
+    d_.line(_ss([tuple(e0), tuple(e1)]), fill=(150, 24, 110), width=max(1, int(round((w + lw * 1.2) * B.SS))))
+    d_.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_HOT, width=max(1, int(round(w * B.SS))))
+    d_.line(_ss([tuple(e0 + u * w), tuple(e1 - u * w)]), fill=STAFF_CORE, width=max(1, int(round(w * 0.4 * B.SS))))
+    return tuple(e0), tuple(e1)
 
 
 # ------------------------------------------------------------------------------------------------ Mjolnir
