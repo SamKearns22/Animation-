@@ -27,3 +27,7 @@ Why is this so terrible?
 ### 2026-12-19T21:28:42
 If we don't use this pose in the film, set the render going. If we do, fix it first. If we don't, set the render going and investigate this seperately. You shouldn't be able to produce work this poor with our current flowing body kits.
 
+### 2026-12-19T21:29:51
+Genuinely, no part of our current kits should produce a model that poor. You shouldn't even be able to. We've built a range of flowing body shapes for you to use so how did this happen?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
