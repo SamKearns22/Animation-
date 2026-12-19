@@ -11,3 +11,6 @@ Why were prop sheets skipped during building and planning? That's when they are 
 ### 2026-12-19T14:03:11
 Do both jobs on Opus High to the best of your ability, run and fix all checks/fresh eye, only get back to me once through quality and rigour has been applied.
 
+### 2026-12-19T14:03:50
+Did you fix Thor's cape?
+
