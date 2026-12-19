@@ -48,6 +48,32 @@ def riders():
 
 CP.riders = riders
 
+# Sam's coaster takes (19 Dec: Doom's "Weeee", Steve's "YEAH! YEAH!", Thor's "Whoa-ho-ho"), mixed into line 13 with
+# Steve 0.35 s and Thor 0.7 s after Doom (dumbsday.py, the voices): each of their mouths follows his own take (Doom is
+# masked); the other riders hold the practice's open scream.
+TAKES = {'steve': ('Steve_Rogers_enjoying_Coaster', 0.35, 'yeah yeah'),
+         'thor': ('Thor_enjoying_Coaster', 0.70, 'whoa ho ho whoa ho ho')}
+_LIPS = {}
+
+
+def mouth_for(name, tc):
+    """The rider's mouth at shot time tc: his own take's lips where he has one, else the practice's scream."""
+    if name not in TAKES:
+        return CP.mouth_at(tc)
+    if name not in _LIPS:
+        import audiokit as MA
+        import mouths
+        import dumbsday as D
+        take, off, said = TAKES[name]
+        x = MA.load(os.path.join(HERE, 'audio', 'dumbsday-takes', take + '.m4a'))
+        st = MA.pauses(x, 0.12)
+        t0 = st[0][0] - 0.06                                 # the take as trimmed for the mix
+        at = D.LEAD + off                                    # line 13 starts LEAD into the shot
+        _LIPS[name] = [(a + at, b + at, sh) for a, b, sh in mouths.track(said, [(p - t0, q - t0) for p, q in st])]
+    import mouths
+    shape = mouths.at(_LIPS[name], tc)
+    return 'v:E' if shape == 'rest' else 'v:' + shape        # between shouts a wide grin, never a closed mouth
+
 # Each rider's own arms (19 Dec: three riders moved in step, one pose frame after frame, and wide V's crossed over the
 # neighbour or the rider behind: the hand check's "hand over someone's body"): (left, right), each 'up' (the springs'
 # V), 'high' (narrow, straight up), 'fist' (a fist pumped up, bent) or 'grip' (holding on in front of the chest). On a
@@ -407,7 +433,7 @@ def draw(i):
                 d = np.asarray(cam.pos) - fr.pos
                 upv = CO.car_axes(cs)[:, 1] * -1
                 e = float(np.clip(np.dot(d, upv) / np.linalg.norm(d), 0.05, 0.5))
-                sp = dict(R['men'][k], mouth=CP.mouth_at(t), sing_smile=t >= 1.1)
+                sp = dict(R['men'][k], mouth=mouth_for(CP.SEATS[k][0], t), sing_smile=t >= 1.1)
                 cl = [(R['cloths'][(k, q)], R['sims'][(k, q)][min(i, len(R['sims'][(k, q)]) - 1)][1])
                       for q in range(len(CP.make_cloths(k, j))) if (k, q) in R['sims']]
                 old = V._E[0]
