@@ -93,3 +93,7 @@ Pugh's characters needs some acting notes. She doesn't look at who is speaking a
 Doom's shadow needs to be reduced by half, currently too big. There's no continuity between Cap America's dialogue pose and his pose in the previous scene
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:42:09
+Turd doesn't need censoring.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
