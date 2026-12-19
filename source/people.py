@@ -292,6 +292,12 @@ BEFORE_BODY_R1 = BEFORE_ARM_R22
 # (hair3d.for_person lays hair3d.GROWN on the cut: the hairline thin in the hair's dark, a soft shadow under it, a
 # longer thinning edge); every film cast before then keeps its hair as passed. Dumbsday (not yet posted) takes it.
 BEFORE_GROWN_HAIR = BEFORE_BODY_R1
+# The solid tipped head on every nod and lean (Sam, 19 Dec: "Why would our characters use an 'older' anything? The
+# rule is that we are always using our most up to date kits"): the head-tip kit (note 32, views_d._tips) was left
+# behind a per-pose switch (j['tip3d']), so a new film's nods fell back to the flat bend (views.Pitched) and the solid
+# hair, laid on by three corners, left the crown bald behind it. A new film's people all carry it; films cast before
+# keep their passed heads.
+BEFORE_TIP3D = BEFORE_GROWN_HAIR
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1134,7 +1140,8 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1', 'hair_grown')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1', 'hair_grown',
+                 'tip3d')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1166,6 +1173,8 @@ def new_film_flags(film):
         out['grin_scaled'] = True
     if film not in BEFORE_GROWN_HAIR:
         out['hair_grown'] = True
+    if film not in BEFORE_TIP3D:
+        out['tip3d'] = True
     out['hair_solid'] = True
     return out
 

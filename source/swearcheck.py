@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 16000
 SWEAR = re.compile(r"^(\w*fuck\w*|f\*+\w*|shit\w*|s\*+t?|bullshit|cunt\w*|c\*+t|wank\w*|twat\w*|bastard\w*|"
                    r"bitch\w*|bollock\w*|dickhead\w*|prick\w*|cock(sucker|head)\w*|pussy|pussies|arsehole\w*|"
-                   r"asshole\w*|motherf\w*|turd\w*)$")
+                   r"asshole\w*|motherf\w*)$")
 
 
 def _bare(w):

@@ -159,6 +159,27 @@ class Pitched:
     def S(self, v):
         return self.L.S(v)
 
+    def P_many(self, xs, ys):
+        """P for many points at once (arrays; the haircut's thousands of points, Sam 19 Dec: the solid hair laid on a
+        nodding head by three corners only, while the skull bent with the nod point by point, so the crown came out
+        bald behind the hair). The same turn as P; the frame under it (L) is taken as straight (checked on 4 points)."""
+        xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+        u, v = (xs - self.cx) / self.rx, (ys - self.cy) / self.ry
+        if NOD_SOLID[0] is not None:
+            cx, yb, w, h = NOD_SOLID[0]
+            a, b = (xs - cx) / w, np.minimum(0.0, ys - yb) / h
+            dz = self.rz * w / self.rx * np.sqrt(np.maximum(0.0, 1.0 - a * a - b * b))
+        else:
+            q = u * u + np.where(v > 0, 0.5 * v * v, v * v)
+            dz = self.rz * np.sqrt(np.maximum(0.0, 1.0 - q))
+        V = np.stack([xs, ys, dz], -1) - self.pv
+        a = self.a
+        r = V * self.co + np.cross(a, V) * self.si + np.outer(V @ a, a) * (1 - self.co)
+        X, Y = self.pv[0] + r[..., 0], self.pv[1] + r[..., 1]
+        o, ex, ey = (np.array(self.L.P(*q), float) for q in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)])
+        ex, ey = ex - o, ey - o
+        return o[0] + X * ex[0] + Y * ey[0], o[1] + X * ex[1] + Y * ey[1]
+
 
 WHITE = (250, 250, 248)                       # the whites of the eyes, in every head the kit draws
 

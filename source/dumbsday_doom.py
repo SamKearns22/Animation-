@@ -252,11 +252,15 @@ def bob(t):
     return 0.03 * math.sin(2 * math.pi * t / 2.4)
 
 
+SHADOW_SIZE = 0.5   # his shadow half its first size (Sam, 19 Dec)
+
+
 def shadow(img, cam, x, z, lift):
     """His shadow on the mud straight below him (the float reads by the gap between his hem and it): a flat dark
     oval, fainter and wider the higher he floats; under the hazy sun it falls a little towards the lens."""
     k = max(0.25, 1.0 - lift * 0.35)
-    ring = [(x + 0.62 * (1 + lift * 0.15) * math.cos(a), 0.0, z - 0.25 + 0.38 * math.sin(a))
+    h = SHADOW_SIZE                                # Sam, 19 Dec: "Doom's shadow needs to be reduced by half"
+    ring = [(x + h * 0.62 * (1 + lift * 0.15) * math.cos(a), 0.0, z - h * 0.25 + h * 0.38 * math.sin(a))
             for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
     q = [(px * B.SS, py * B.SS) for px, py in cam.clip(ring)]
     if len(q) >= 3:

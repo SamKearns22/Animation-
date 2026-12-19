@@ -150,11 +150,21 @@ def _flat_dirs(c):
     return f, r
 
 
+def _ground_frame(c):
+    """Where the ground's scatter (mud bands, puddles, gravel, grass tufts) is laid from: a FIXED place in the world,
+    never the moving camera (Sam, 19 Dec, shot 1: "all the heroes are sliding towards us across the ground"; the
+    scatter was laid from the camera itself, so on the push-in the stones travelled with the lens and the heroes,
+    fixed to their marks, slid over them). A camera that moves carries `ground_anchor`, the still camera its shot
+    is based on; a still camera is its own anchor."""
+    a = getattr(c, 'ground_anchor', None) or c
+    f, r = _flat_dirs(a)
+    return f, r, np.array([a.pos[0], 0.0, a.pos[2]])
+
+
 def ground(img, c):
     """The muddy plain in flat bands, each fading further into the haze (aerial perspective in flat colour), with
     ragged far edges; the far band meets the sky's haze."""
-    f, r = _flat_dirs(c)
-    base = np.array([c.pos[0], 0.0, c.pos[2]])
+    f, r, base = _ground_frame(c)
     edges = [0.2, 5, 9, 14, 20, 30, 45, 70, 110, 180, 320, 3000]
     rr = _rng(11)
     for i in range(len(edges) - 1, 0, -1):          # far to near
@@ -163,7 +173,8 @@ def ground(img, c):
         col = _mix(MUD if i % 2 else _mix(MUD, MUD_D, 0.35), HAZE, k)
         W = d1 * 2.5 + 30
         far = [base + f * (d1 + rr.uniform(-0.04, 0.04) * d1) + r * u for u in np.linspace(-W, W, 40)]
-        near = [base + f * 0.2 + r * W, base + f * 0.2 - r * W]
+        here = np.array([c.pos[0], 0.0, c.pos[2]])   # the band's near edge just ahead of the lens itself (never behind it)
+        near = [here + f * 0.2 + r * W, here + f * 0.2 - r * W]
         pts = [c.P(tuple(q)) for q in far] + [c.P(tuple(q)) for q in near]
         _poly(img, pts, col)
     # mud patches: darker puddles of wet earth lying on the ground (flat, outlined faintly)
@@ -183,14 +194,15 @@ def ground(img, c):
 def gravel(img, c, seed=5):
     """Gravel and small stones over the mud near the heroes (01, 55): flat chips, each in one of four stone tones,
     the near ones with a thin dark edge; sized by their real size (2-9 cm) through the lens."""
-    f, r = _flat_dirs(c)
-    base = np.array([c.pos[0], 0.0, c.pos[2]])
+    f, r, base = _ground_frame(c)
     rr = _rng(seed)
     for k in range(1500):
         d = 1.5 + rr.uniform(0, 1) ** 1.4 * 32
         u = rr.uniform(-1, 1) * (d * 0.55 + 1)
         cen = base + f * d + r * u
         sz = rr.uniform(0.02, 0.09)
+        if c.depth(tuple(cen)) < 0.3:                 # behind the lens (the scatter is laid from a fixed place now)
+            continue
         (x, y), ppm = c.project(tuple(cen))
         rad = sz * ppm
         if rad < 0.7 or not (-20 < x < 1100 and -20 < y < 1940):
@@ -203,8 +215,7 @@ def gravel(img, c, seed=5):
 
 def tufts(c, seed=9):
     """Dead grass in tufts over the mud (01): a few blades each, straw-grey, standing up from the ground."""
-    f, r = _flat_dirs(c)
-    base = np.array([c.pos[0], 0.0, c.pos[2]])
+    f, r, base = _ground_frame(c)
     rr = _rng(seed)
     out = []
     for k in range(90):

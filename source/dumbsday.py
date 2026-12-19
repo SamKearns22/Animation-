@@ -85,7 +85,7 @@ FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gam
           'Beast', 'Shang-Chi']
 CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
-# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
+# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), wank (6), fucking (9), fuck (12).
 LINES = [
     dict(n=1, who='steve', shot=1, audio='dumbsday-1',
          text="Hey, Doom, we're here to stop you from making everything look like shit for some reason."),
@@ -235,14 +235,14 @@ def _hidden(w):
 
 
 def _starred(text):
-    """Each swear with its middle starred, as the bleep covers it: w**k, s**t, t**d, f***ing, f**k."""
+    """Each swear with its middle starred, as the bleep covers it: w**k, s**t, f***ing, f**k (turd is never starred: Sam, 19 Dec)."""
     import re
     import voices as _V
 
     def one(m):
         w = m.group(0)
         bare = re.sub(r"[^a-z*]", '', w.lower())
-        if (_V.SWEARS.match(bare or '-') or bare == 'turd') and '*' not in w:
+        if (_V.SWEARS.match(bare or '-')) and '*' not in w:
             i0, i1 = _hidden(w)
             return w[:i0] + '*' * (i1 - i0) + w[i1:]
         return w
@@ -303,8 +303,10 @@ def sweep_cam(t):
     d = (look - pos) / np.linalg.norm(look - pos)
     m = SWEEP[0] + (SWEEP[1] - SWEEP[0]) * u
     shift = np.array([SWEEP[2] * u, 0.0, 0.0])
-    return DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
-                    focal=float(c.get('focal', 1150.0)))
+    cam = DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
+                   focal=float(c.get('focal', 1150.0)))
+    cam.ground_anchor = DS.cam('L')               # the ground's stones stay put as the lens moves in (Sam, 19 Dec)
+    return cam
 
 
 # ================================================================================================ the acting
@@ -565,7 +567,9 @@ def _hero_item(who, t, cam):
         aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
-        if shot_of(t) == 'L':                           # the line-up stands in the action stance
+        if shot_of(t) == 'L' or (who == 'samw' and shot_of(t) == 'samw'):   # the line-up stands in the action stance;
+            #   Sam Wilson keeps it into his own line (Sam, 19 Dec: "no continuity between Cap America's dialogue pose
+            #   and his pose in the previous scene": the line-up cuts straight to him)
             lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
             j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
                                 lens=lens, body=yaw)
@@ -875,7 +879,7 @@ def bleep_spans_of(ln):
     out = []
     for a, b, w in (heard(ln) or []):
         bare = re.sub(r"[^a-z*]", '', w.lower())
-        if _V.SWEARS.match(bare or '-') or bare == 'turd':
+        if _V.SWEARS.match(bare or '-'):
             i0, i1 = _hidden(bare)
             n = len(bare)
             out.append((a - ln['start'] + (b - a) * i0 / n, a - ln['start'] + (b - a) * i1 / n))

@@ -661,8 +661,11 @@ def _splat(cam, f, x, z, v, box):
     o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
     ex, ey = a - o, d - o
     sx = ex[0]
-    gx = o[0] + X * ex[0] + v * ey[0]
-    gy = o[1] + X * ex[1] + v * ey[1]
+    if hasattr(_base_cam(cam), 'P_many'):                         # a nodding head (views.Pitched): every point bent
+        gx, gy = _many(cam, f.cx + X * TH.H, f.top + v * TH.H)    # with the nod as the skull is (Sam, 19 Dec: bald crown)
+    else:
+        gx = o[0] + X * ex[0] + v * ey[0]
+        gy = o[1] + X * ex[1] + v * ey[1]
     x0, y0, w, h = box
     ix, iy = np.round(gx - x0).astype(int), np.round(gy - y0).astype(int)
     ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
@@ -740,9 +743,38 @@ def _screen(cam, f, P):
     else:
         X, Z = f.view(P[..., 0], P[..., 2])
         Yv = P[..., 1]
+    if hasattr(_base_cam(cam), 'P_many'):                         # a nodding head: bent with the skull (as _splat)
+        gx, gy = _many(cam, f.cx + X * TH.H, f.top + Yv * TH.H)
+        return gx, gy, Z
     o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
     ex, ey = a - o, d - o
     return o[0] + X * ex[0] + Yv * ey[0], o[1] + X * ex[1] + Yv * ey[1], Z
+
+
+def _base_cam(cam):
+    """The nodding frame under any wrappers that only shift or mirror it (their own .cam / .L), or cam itself."""
+    seen = 0
+    while not hasattr(cam, 'P_many') and seen < 6:
+        nxt = getattr(cam, 'base', None) or getattr(cam, 'inner', None)
+        if nxt is None:
+            break
+        cam, seen = nxt, seen + 1
+    return cam
+
+
+def _many(cam, xs, ys):
+    """cam.P for arrays: the nod's own P_many, then any straight wrappers (found from 3 points of each)."""
+    if hasattr(cam, 'P_many'):
+        shp = np.shape(xs)
+        gx, gy = cam.P_many(np.ravel(xs), np.ravel(ys))
+        return gx.reshape(shp), gy.reshape(shp)
+    b = _base_cam(cam)
+    gx, gy = _many(b, xs, ys)
+    o, ex, ey = (np.array(cam.P(*q), float) for q in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)])
+    bo, bex, bey = (np.array(b.P(*q), float) for q in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)])
+    M = np.array([ex - o, ey - o]).T @ np.linalg.inv(np.array([bex - bo, bey - bo]).T)
+    dx, dy = gx - bo[0], gy - bo[1]
+    return o[0] + M[0, 0] * dx + M[0, 1] * dy, o[1] + M[1, 0] * dx + M[1, 1] * dy
 
 
 def _mirrored(cam, f):

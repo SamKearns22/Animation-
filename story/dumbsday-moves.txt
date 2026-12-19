@@ -28,6 +28,8 @@ L: rest at start | rest at "we're" -0.3 | g chest at "we're" | g chest at "here"
 body: lean 3 from "stop" -0.2 to "everything" +0.4, rise 0.3, fall 0.4
 gesture: nod from "Hey" -0.15
 gesture: lean in from "shit" -0.25
+keys lid: 0 at start | 0 at cut                       # Sam, 19 Dec: "Rogers's eyes are a bit closed when he talks": the grin and smirk stay, the eyes open
+keys squint: 0.1 at start | 0.1 at cut
 keys shoulders: 0 at "some" -0.3 | -22 at "reason" | -22 at "reason" +0.3 | 0 at "reason" +0.8
 idle: roll 1 shifts 81 1.0 1.8
 
