@@ -226,6 +226,11 @@ def SPOKEN(text):
     return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
 
 
+def _set_bleeps():
+    for ln in LINES:
+        ln['bleep'] = bleep_spans_of(ln)      # rule 26: every swear heard in Sam's takes is bleeped (soundtrack)
+
+
 def _lips(ln):
     h = heard(ln) if ln['who'] != 'all' else None
     if h:
@@ -838,13 +843,35 @@ def frame_image(t):
     return overlay(picture(t), t)
 
 
+def bleep_spans_of(ln):
+    """Where each swear is heard in line ln's take, [(start, end)] seconds into the take, from the saved word times."""
+    import voices as _V
+    h = heard(ln) or []
+    return [(a - ln['start'], b - ln['start']) for a, b, w in h
+            if (lambda x: _V.SWEARS.match(x or '-') or x == 'turd')(__import__('re').sub(r"[^a-z*]", '', w.lower()))]
+
+
+def bleeped(ln, pad=0.04):
+    """The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped)."""
+    v = ln['_voice'].copy()
+    for a, b in bleep_spans_of(ln):
+        b0, b1 = max(0, int((a - pad) * SR)), min(len(v), int((b + pad) * SR))
+        k = np.arange(b1 - b0)
+        ramp = np.minimum(1, np.minimum(k, len(k) - k) / (0.006 * SR))
+        v[b0:b1] = 0.18 * np.sin(2 * math.pi * 1000 * k / SR) * ramp
+    return v
+
+
+_set_bleeps()
+
+
 def soundtrack(stems=False):
     n = int((DUR + 0.3) * SR)
     voice, rest = np.zeros(n), np.zeros(n)        # no room tone: white noise under a film comes up as a hiss (Sam, 19 Oct)
     for ln in LINES:
         if ln['_voice'] is not None:
             s = int(ln['start'] * SR)
-            seg = ln['_voice'][:max(0, n - s)]
+            seg = bleeped(ln)[:max(0, n - s)]
             voice[s:s + len(seg)] += seg
     # Sound effects go in by the moment they really start, not the start of their file, e.g.
     #   filmkit.place(rest, load('source/audio/NAME-slam.mp3'), at=1.6, sr=SR)   (lands the slam on the contact frame)
