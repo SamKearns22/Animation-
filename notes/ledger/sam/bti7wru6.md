@@ -55,3 +55,7 @@ And the beep usually covers the middle of the word, so for example you would hea
 Please make sure these profanity rules are ironclad in our process and please investigate why they were dropped when they were working fine not too long ago.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:29:44
+No, it used to happen automatically across all our satire films. This is not a new concept, it just used to happen without me asking because we've worked on it and codified it into our process.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
