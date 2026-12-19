@@ -21,3 +21,6 @@ We don't put cranberry titles on our videos anymore, weird that you put one in.
 
 The avengers should be spread evenly around the shot when they're together, they're a bit too bunched up, and it would be good if they were in 'action pose' like they are in the trailer.
 
+### 2026-12-19T11:49:37
+What do you mean fix the heads?
+
