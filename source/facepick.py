@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """MAP  facepick (13 Nov, ranking item 2, "likeness in one sitting"; Sam: Y). From a likeness pack, one command
-makes THREE heads that differ on the card's unsure measures, each tuned until likeness.py's check passes, and lays
-them on one sheet beside the photos at phone size, with the name test packed. Sam picks one; the film builds on it.
+tunes THREE tries that differ on the card's unsure measures, each tuned until likeness.py's check passes, CHOOSES the
+best itself (choose(): Sam, 19 Dec, one correct face, never three to pick from) and lays that one head on a sheet
+beside the photos at phone size, with the name test packed. The film builds on it.
 
 Why: Walliams' face took five chats (18.6% of a week) because every step was by hand: measures read off the card,
 a drawing pushed by eye (x2 when it needed x8), the silhouette guessed (a pear, then a box), the check run, the
@@ -38,7 +39,7 @@ push changed, again. The steps that worked are now done by the tool:
     EYES (eye_look, 14 Nov): the eyes' dark share and socket shade measured from the photos; fuller, darker irises
                 and a flat socket shade, drawn after the check like the glasses (the face finder reads either one as
                 a brow or eye change: Burnham C 62% -> 34%, two the wrong way). Bigger eyes break the check too.
-    PICKS      references/faces/NAME/pick/: Sam's pick (NAME-pick.json 'picked') and its head; the film reads these.
+    PICKS      references/faces/NAME/pick/: the chosen head (NAME-pick.json 'picked', 'picked_by'); the film reads these.
 
 Map: pack and card 66 | the frame 85 | traced shapes 132 | the head 284 | glasses 379 | tuning 430 |
      the sheet 576 | main 706
@@ -763,18 +764,50 @@ def house_heads(out_dir, name, meta, th, look='detail'):
     return out
 
 
+def _place(rank):
+    """'3 of 12' -> 3 (the line-up's place; 99 when the check could not read one)."""
+    try:
+        return int(str(rank).split()[0])
+    except (ValueError, IndexError):
+        return 99
+
+
+def choose(out_dir, name, meta):
+    """ONE HEAD (Sam, 19 Dec: "I do not want you to offer three versions of a character's face for me to choose
+    from. I want you to create a single correct one using intelligent tools."). A, B and C are the tool's own tuning
+    candidates; the tool picks, never Sam: likeness check passed, then no dome fault (rule 49), then the line-up
+    place, then the likeness score. The blind name test then runs on that one head; a head it reads wrongly is fixed
+    in the tool, not swapped for another try. A head Sam or a chat chose before (`picked_by` set) is kept."""
+    if meta.get('picked') and meta.get('picked_by'):
+        return meta['picked']
+    import facehouse as FH
+
+    def key(v):
+        h = meta['heads'][v]
+        dome = bool(FH.dome_faults(name, None, out_dir, v)) if name in FH.CAST else False
+        return (not h['pass'], dome, _place(h['rank']), -h['score'])
+    v = min(meta['heads'], key=key)
+    h = meta['heads'][v]
+    meta['picked'] = v
+    meta['picked_by'] = (f"the face tool (likeness {h['score']:.0f}%, line-up {h['rank']}"
+                         f"{', passed' if h['pass'] else ', NOT passed: a fault to fix before Sam sees it'})")
+    return v
+
+
 def sheet(out_dir, name):
     meta = json.load(open(os.path.join(out_dir, f'{name}-pick.json')))
+    one = choose(out_dir, name, meta)
+    json.dump(meta, open(os.path.join(out_dir, f'{name}-pick.json'), 'w'), indent=1)
     th = 420
     photos = [((_find(q, out_dir), n), 'photo') for q, n in map(_split, meta['fronts'])] + \
              [((_find(q, out_dir), n), '3/4') for q, n in map(_split, meta['tq'])]
     ptiles = [(_face_tile(p, n, th)[0], lab) for (p, n), lab in photos]
-    htiles = [(house_heads(out_dir, name, meta, th)[v], v) for v in 'ABC']
+    htiles = [(house_heads(out_dir, name, meta, th)[one], 'the head')]   # one head: the tool's choice, never A/B/C
     lines = []
-    for v in 'ABC':
+    for v in one:
         h = meta['heads'][v]
         nt = h.get('named', '')
-        lines.append((f"{v}: {h['what']}", (0, 0, 0)))
+        lines.append((f"the head (the tool's choice of its tuning tries): {h['what']}", (0, 0, 0)))
         lines.append((f"    likeness {h['score']:.0f}% ({h['good']} good, {h['timid']} timid, {h['wrong']} wrong way), "
                       f"line-up {h['rank']}{nt}", (0, 110, 40) if h['pass'] else (170, 90, 0)))
         import facehouse as FH                       # rule 49: a carrot dome fails, whatever the likeness score
@@ -792,7 +825,7 @@ def sheet(out_dir, name):
     H = 60 + th + 50 + th + 70 + small_h + 40 + 30 * len(lines) + 30
     img = Image.new('RGB', (W, H), (238, 236, 232))
     d = ImageDraw.Draw(img)
-    d.text((14, 14), f"{meta['title']}: pick A, B or C (photos on top, the heads drawn the house way below, phone size underneath)",
+    d.text((14, 14), f"{meta['title']}: photos on top, the head drawn the house way below, phone size underneath",
            font=_font(28), fill=(20, 20, 20))
     x, y = 14, 60
     for t, lab in ptiles:
@@ -802,10 +835,9 @@ def sheet(out_dir, name):
     x, y = 14, 60 + th + 50
     for t, v in htiles:
         img.paste(t, (x, y))
-        d.text((x + 8, y + 6), v, font=_font(54), fill=(20, 20, 20))
         x += t.width + 12
     y = 60 + 2 * th + 110
-    d.text((14, y - 30), 'phone size (the face 70 px tall in a 1920 video): photos, then A, B, C', font=_font(20),
+    d.text((14, y - 30), 'phone size (the face 70 px tall in a 1920 video): photos, then the head', font=_font(20),
            fill=(60, 60, 60))
     x = 14
     for i, s in enumerate(strip):
@@ -955,12 +987,12 @@ def make(name, out_dir, fronts, tq=(), lineup=(), gain=GAIN, says=None, log=prin
     meta.update(shapes_card=bs, hair_piece=piece, skin_way='face')   # the card's big shapes, for the cast sheet's colour check
     log(f'{name}: hair piece: {piece}: {why}' if piece else
         f'{name}: NEW: {why}: price it as a new build in the estimate before the cast sheet')
+    v = choose(out_dir, name, meta)                  # one head (Sam, 19 Dec): the name test tests the one chosen
     json.dump(meta, open(os.path.join(out_dir, f'{name}-pick.json'), 'w'), indent=1)
     if lineup:
         import nametest
-        for v in 'ABC':
-            nametest.pack(os.path.join(out_dir, f'nt-{name}-{v}'), os.path.join(out_dir, f'{name}-{v}.png'),
-                          lineup=lineup)
+        nametest.pack(os.path.join(out_dir, f'nt-{name}-{v}'), os.path.join(out_dir, f'{name}-{v}.png'),
+                      lineup=lineup)
     return sheet(out_dir, name)
 
 

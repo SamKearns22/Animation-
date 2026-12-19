@@ -5460,79 +5460,124 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.11,
+   "cost": 0.52,
    "src": "estimate",
    "sid": "session_01U3pKQxdggUQPrzpwRERUgr",
-   "steps": 11,
-   "hist_k": 59,
+   "steps": 52,
+   "hist_k": 109,
    "kinds": {
-    "tool search": 14.5,
-    "reading chat records": 11.5,
-    "app tools (chats, files sent)": 3.6,
-    "start-up reading": 42.9,
-    "Claude's words (thinking and writing)": 23.3,
-    "messages and reminders": 4.1
+    "film-file search": 4.9,
+    "tool search": 17.7,
+    "page.py": 0.9,
+    "renders": 8.6,
+    "pictures": 2.8,
+    "reading chat records": 3.8,
+    "app tools (chats, files sent)": 2.4,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "reading notes": 1.6,
+    "Claude's words (thinking and writing)": 30.2,
+    "start-up reading": 20.8,
+    "messages and reminders": 6.0
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 5,
+    "film-file search": 8,
+    "tool search": 24,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 2,
     "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 5
+    "renders": 4,
+    "pictures": 3,
+    "other": 10
    },
    "split": {
-    "usd": 0.4126,
-    "total": 0.4126,
+    "usd": 1.898,
+    "total": 1.898,
     "floor_k": 45,
     "blocks": {
-     "start-up floor": 51.3,
-     "new writes": 25.5,
-     "Claude's words": 21.1,
-     "carried history": 2.2
+     "start-up floor": 29.0,
+     "Claude's words": 28.4,
+     "new writes": 26.6,
+     "carried history": 16.0
     },
     "origins": {
-     "start-up floor": 51.3,
-     "Claude's words": 27.9,
-     "result: other": 13.5,
-     "messages and reminders": 4.9,
-     "result: tool search": 2.4
+     "Claude's words": 42.0,
+     "start-up floor": 29.0,
+     "result: tool search": 9.0,
+     "messages and reminders": 8.3,
+     "result: other": 5.7,
+     "result: film-file search": 3.1,
+     "result: pictures": 2.6,
+     "result: renders": 0.2,
+     "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 51.3,
-     "reading chat records": 15.4,
-     "writing code": 12.2,
-     "commands": 6.2,
-     "thinking": 5.1,
-     "our hooks (start-up, checks after each step)": 4.2,
-     "helper and chat prompts": 2.7,
+     "start-up reading (rules, tools, first files)": 29.0,
+     "writing code": 14.5,
+     "commands": 11.3,
+     "thinking": 10.0,
+     "reading chat records": 6.2,
+     "our hooks (start-up, checks after each step)": 6.1,
+     "reading notes": 3.4,
+     "looking at pictures": 2.6,
+     "reading kit code": 2.6,
+     "helper and chat prompts": 2.3,
+     "writing notes": 2.1,
+     "reading film code": 1.9,
+     "the app's notices and reminders": 1.8,
+     "renders": 1.7,
      "messages to Sam": 1.7,
-     "background-job notices": 0.6,
-     "start-up and handover tools": 0.2,
-     "app tools (chats, files sent)": 0.2
+     "reading guides": 1.4,
+     "background-job notices": 0.4,
+     "start-up and handover tools": 0.3,
+     "app tools (chats, files sent)": 0.3,
+     "git and saving": 0.2,
+     "running checks and tools": 0.2
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 45,
-    "work_step": null,
-    "work_pct": null,
-    "reads": [],
-    "base_pct": 20.1
+    "work_step": 23,
+    "work_pct": 0.23,
+    "reads": [
+     [
+      "source/facepick.py",
+      3.7,
+      0.0509
+     ],
+     [
+      "source/commons_cast.py",
+      1.7,
+      0.0247
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      0.9,
+      0.0131
+     ],
+     [
+      "notes/commons.md",
+      0.2,
+      0.0033
+     ]
+    ],
+    "base_pct": 22.2
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 8
     },
     "other": {
-     "other": 4,
-     "shared:handover.py": 1
+     "other": 5,
+     "shared:handover.py": 2,
+     "film notes": 6,
+     "shared:facepick.py": 8,
+     "guides": 2,
+     "shared:people_parts.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -5578,6 +5623,249 @@
       "date -u && git log -1 --format='%h %ci %s' && git push --dry-run origin HEAD:cla",
       "",
       183
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^#",
+      "",
+      1960
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 179,187p notes/commons/construction-plan.md && sed -n 400,460p notes/comm",
+      "",
+      3531
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/commons_cast.py",
+      "def \\|argv\\|add_parser\\|sub\\b",
+      "",
+      3215
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/commons_cast.py notes/commons.md",
+      "^|",
+      "",
+      1927
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "for n in healey haigh rayner mahmood powell burghart trott hoyle; do python3 -c ",
+      "",
+      933
+     ],
+     [
+      15,
+      "other",
+      "shared:facepick.py",
+      "guides/film-quality-rules.md guides/job-packs.md source/facepick.py source/namet",
+      "heads A, B\\|three heads\\|A, B and C\\|A/B/C\\|three versions\\|three faces",
+      "",
+      884
+     ],
+     [
+      16,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py guides/film-quality-rules.md",
+      "def \\|argv\\[\\|== '",
+      "",
+      4678
+     ],
+     [
+      17,
+      "other",
+      "shared:facepick.py",
+      "guides/film-quality-rules.md guides/job-packs.md source/facepick.py",
+      "sam picks\\|picks one\\|he picks\\|pick one\\|choose from\\|three heads\\|heads to cho",
+      "",
+      2942
+     ],
+     [
+      18,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "'rank'\\|\\['rank'\\]\\|'pass'\\|'named'\\|'score'\\]",
+      "",
+      3407
+     ],
+     [
+      19,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/*.py",
+      "def make",
+      "",
+      2087
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/commons_cast.py source/facepick.py",
+      "sed -n 66,114p source/commons_cast.py; sed -n 955,966p source/facepick.py; sed -",
+      "",
+      3568
+     ],
+     [
+      22,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/*.py",
+      "named_place\\|'named'\\]\\|\\['named'\\] =",
+      "",
+      1056
+     ],
+     [
+      23,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/nametest.py",
+      "named",
+      "",
+      514
+     ],
+     [
+      24,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "nametest.pack",
+      "",
+      254
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/commons_cast.py source/kittests*.py",
+      "pick A, B\\|'ABC'\\]\\|htiles\\|commons_cast",
+      "",
+      53
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/commons.md guides/film-quality-rules.md",
+      "^| [0-9]",
+      "",
+      756
+     ],
+     [
+      32,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/*.md",
+      "rule 49\\|^| 49",
+      "",
+      2415
+     ],
+     [
+      33,
+      "other",
+      "guides",
+      "guides/rule-history.md",
+      "tail -5 guides/rule-history.md | cut -c1-250",
+      "",
+      786
+     ],
+     [
+      35,
+      "film",
+      "before show",
+      "notes/commons.md source/commons_cast.py source/facepick.py",
+      "git checkout -b claude/commons-build-7 2>&1 | tail -1 && git add -A guides notes",
+      "",
+      205
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..FE",
+      "",
+      697
+     ],
+     [
+      37,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 129,178p notes/commons/construction-plan.md",
+      "",
+      3132
+     ],
+     [
+      39,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py",
+      "robe",
+      "",
+      7413
+     ],
+     [
+      40,
+      "film",
+      "before show",
+      "story/commons-people.txt source/people.py source/people*.py source/views.py",
+      "^speaker\\|^\\[speaker\\|speaker",
+      "",
+      2520
+     ],
+     [
+      41,
+      "film",
+      "before show",
+      "story/commons-people.txt",
+      "sed -n 100,115p story/commons-people.txt; ls references/faces/hoyle/ | head -20",
+      "",
+      621
+     ],
+     [
+      44,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "python3 source/handover.py end\\|end [A-Z]\\|  end ",
+      "",
+      270
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md notes/logs",
+      "git add -A notes/commons/construction-plan.md notes/logs 2>/dev/null; git add -A",
+      "",
+      145
+     ],
+     [
+      46,
+      "film",
+      "before show",
+      "story/commons-page.md",
+      "git diff --stat story/ && git diff story/commons-page.md | head -20",
+      "",
+      982
      ]
     ]
    },

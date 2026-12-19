@@ -431,3 +431,21 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 ### Next chat (build chat 7; Opus high), after Sam's answers on the sheet
 1. Sam's answers: the names (Haigh, Trott), the picks, any notes (each its own row in notes/commons.md's table).
 2. Then build order step 6 (the Speaker's gown) per section 7, or what Sam asks.
+
+## Build chat 7 (19 Dec, session_01U3pKQxdggUQPrzpwRERUgr, opened by chat 6)
+- Sam's answers on the sheet: 1 "Y" (red jacket Haigh, purple dress Trott); 2 "Y" (the picks pass, Powell's A
+  included; all eight were already in references/faces/NAME/pick, picked_by now says so); 3 "I don't understand"
+  (the picture guard): asked again in plain words; namers stay ONE AT A TIME until he answers.
+- Sam's new note (19 Dec): "I do not want you to offer three versions of a character's face for me to choose from. I
+  want you to create a single correct one using intelligent tools." Done in the tools: facepick `choose()` picks one
+  head of its three tuning tries (likeness passed, no dome fault, line-up place, score; Healey's test chose B, as chat 5
+  did); its sheet and name test pack show that one head; commons_cast's sheet shows photos, the head, turned.
+  Rulebook "Making the films", "One face, never three". Seen: facepick's own sheet draws a work-folder head without
+  the people file's cut (Healey's bald `bare` showed as full hair there); the cast sheet, which Sam sees, is right.
+- Step 6 not started: the Speaker's gown is a new piece; this chat handed over rather than start it half-way.
+### Next chat (build chat 8; Opus high)
+1. Sam's answer to the plain-words picture guard question (in build chat 7's messages), its own row in the table.
+2. Build order step 6: the Speaker's gown, then the chair moves test (section 5, "The Speaker"). Kit start: the
+   `robe` extra in people_parts (robe_torso, robe_back) is a judge's red robe, front and back only; the gown needs
+   full-length photos of the Speaker standing (front, side, back: the open sleeves, the fronts, the length), then a
+   piece for front, turned, back and seated (over the lap), seen at phone size. Price it first (new build).
