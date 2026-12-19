@@ -532,17 +532,8 @@ def arm(p, j2, side, sp, shape=None):
     """A short-sleeved top (Epstein's polo): the bare arm, then the sleeve over the top third of the upper arm."""
     if not sp.get('short_sleeve') or V.PROBE:
         return _arm(p, j2, side, sp, shape)
-    sh, el = j2['sh' + side], j2['el' + side]
     _arm(p, j2, side, dict(sp, sleeve=sp['skin'], jacket=sp['skin']), shape)
-    end = (sh[0] + (el[0] - sh[0]) * 0.55, sh[1] + (el[1] - sh[1]) * 0.55)
-    up, half = sp.get('sleeve_up', 0.2), sp.get('sleeve_w', 36)        # GTA (20 Nov): higher and wider, so no skin
-    sh = (sh[0] - (el[0] - sh[0]) * up, sh[1] - (el[1] - sh[1]) * up)     # up over the shoulder's round top
-    dx, dy = end[0] - sh[0], end[1] - sh[1]
-    n = math.hypot(dx, dy) or 1.0
-    nx, ny = -dy / n * half, dx / n * half
-    tp = sp.get('sleeve_taper', 0.95)                                   # GTA: the sleeve narrows round the arm
-    p.poly([(sh[0] + nx, sh[1] + ny), (end[0] + nx * tp, end[1] + ny * tp), (end[0] - nx * tp, end[1] - ny * tp),
-            (sh[0] - nx, sh[1] - ny)], sp['jacket'], INK, 2.4)
+    V.short_sleeve(p, j2, side, sp)                 # the kit's one short sleeve (Sam, 19 Dec: no box sleeve, ever)
 
 
 def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None):

@@ -19,7 +19,7 @@ house: cut dd_steve_b, lip_k 0.4, crown -0.29, mouth_max 0.72
 hair colour: 128 92 62
 lips: 176 112 100
 beard: short 104 74 50
-body: 1.83 m, man
+body: 1.83 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 26 26 30, sleeves short, trousers 74 56 42, shoes 36 28 24 | extras: tee_belt
 
@@ -31,7 +31,7 @@ hair colour: 98 70 48
 skin: 214 160 130
 lips: 180 108 92
 beard: short 102 72 50
-body: 1.90 m, man, neck 1.35
+body: 1.90 m, man, neck 1.35, build jacked
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 46 48 54, sleeves 214 160 130, trousers 34 34 38, shoes 34 30 30 | extras: thor, bracers
 
@@ -40,7 +40,7 @@ outfit: jumper 46 48 54, sleeves 214 160 130, trousers 34 34 38, shoes 34 30 30 
 head: house marsden, hair swept, look detail
 house: cut side_part, visor
 hair colour: 50 38 32
-body: 1.78 m, man
+body: 1.78 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 34 46 86, trousers 28 38 72, shoes 30 32 44 | extras: cyclops, stripes
 
@@ -56,7 +56,7 @@ hair colour: 42 34 32
 skin: 200 150 122
 lips: 178 116 102
 beard: moustache 40 32 30
-body: 1.73 m, man
+body: 1.73 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 236 236 230, trousers 46 112 140, shoes 236 236 232 | extras: reed
 
@@ -66,7 +66,7 @@ head: house mackie, hair swept, look detail
 house: cut crop
 hair colour: 26 22 22
 beard: goatee 34 28 28
-body: 1.78 m, man
+body: 1.78 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 34 44 78, trousers 28 34 58, shoes 70 30 32 | extras: cap
 
@@ -76,7 +76,7 @@ head: house tatum, hair swept, look detail
 house: cut dd_gambit_b, headband 30 28 30, band_over
 hair colour: 92 62 44
 skin: 224 168 138
-body: 1.85 m, man
+body: 1.85 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 112 72 44, trousers 40 34 36, shoes 50 36 28 | extras: gambit
 
@@ -85,7 +85,7 @@ outfit: jumper 112 72 44, trousers 40 34 36, shoes 50 36 28 | extras: gambit
 head: house simu-liu, hair swept, look detail
 house: cut dd_shangchi_b, age_boost 0.25, rest_frown 0.035
 hair colour: 28 24 24
-body: 1.80 m, man
+body: 1.80 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 124 32 36, sleeves 40 32 34, trousers 30 28 30, shoes 26 24 26 | extras: shangchi, rings
 
@@ -96,7 +96,7 @@ head: house romijn, hair back, look detail
 house: cut dd_mystique_b, iris_c 236 196 40, brow_c 40 56 112, brow_thick 0.02, scales 1, tiara 214 170 60
 skin: 62 92 158 | hair colour: 196 84 40
 lips: 92 104 156
-body: 1.80 m, woman
+body: 1.80 m, woman, build athletic
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 224 214 194, trousers 200 190 172, shoes 210 200 180 | extras: mystique
 
@@ -107,7 +107,7 @@ head: house cumming, hair swept, look detail
 house: cut dd_nightcrawler_b, iris_c 240 204 46, iris_r 1.15, pupil_r 0.18, brow_c 46 62 120, beard 0, markings 1, ear_point 0.9
 skin: 66 90 156 | hair colour: 178 180 190
 lips: 96 100 150
-body: 1.73 m, man
+body: 1.73 m, man, build athletic, arms 34 muscle
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 40 38 52, trousers 72 34 40, shoes 30 28 30
 
@@ -123,6 +123,6 @@ face: size 1.08
 hair colour: 222 208 176
 skin: 236 192 170
 lips: 196 118 108
-body: 1.63 m, woman
+body: 1.63 m, woman, build athletic
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
 outfit: jumper 68 72 52, trousers 58 62 44, shoes 34 32 28 | extras: tactical

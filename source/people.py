@@ -850,8 +850,7 @@ def _fact(d, key, val, people):
                     d['sole_c'] = colour(p[8:].strip())
                 continue
             if p == 'sleeves short':                   # a short-sleeved shirt (GTA, 20 Nov: midterminal's sleeve)
-                d['short_sleeve'] = True
-                d['sleeve_up'], d['sleeve_w'], d['sleeve_taper'] = 0.27, 39, 0.88    # over the shoulder's top (no skin corner shows)
+                d['short_sleeve'] = True                # views_b.short_sleeve: the arm's own shape (no box, ever)
                 continue
             w, _, c = p.partition(' ')
             if c.startswith('darker '):                # 'trousers darker jacket 0.6': the jacket's colour, darker

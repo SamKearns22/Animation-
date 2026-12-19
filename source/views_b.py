@@ -645,6 +645,24 @@ def _no_arm(*a, **k):
     """solid_seat mode 'whole': the arms and hands are in the solid body."""
 
 
+def short_sleeve_half(sp):
+    """A new film's short sleeve's half width at the shoulder: the arm's own there (limbs._arm_spine: 1.15 x arm_w),
+    its muscle swell (arm_bulge) and the cloth's ease."""
+    return float(sp.get('arm_w') or 30.0) * 1.15 * (1 + float(sp.get('arm_bulge', 0.0))) * 1.06
+
+
+def _root_off_cloth_path(p, pts, cloth):
+    """_root_off_cloth along a path of points: the runs of it lying off `cloth`, joined where they meet."""
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        for run in _root_off_cloth(p, a, b, cloth, n=4):
+            if out and out[-1][-1] == run[0]:
+                out[-1].extend(run[1:])
+            else:
+                out.append(list(run))
+    return out
+
+
 def _root_off_cloth(p, a, b, cloth, n=24, tol=24):
     """The parts of segment a-b (person units) lying on anything but `cloth` in what is drawn so far (each a list of
     points): where an unlined sleeve root still needs its line."""
@@ -674,34 +692,42 @@ def _root_off_cloth(p, a, b, cloth, n=24, tol=24):
 
 
 def arm(p, j2, side, sp, shape=None):
-    """An arm and its hand; a short-sleeved top (sp['short_sleeve']): the bare arm, then the sleeve over the top of
-    the upper arm (from MidTerminal's polo, 20 Nov: higher and wider for Grand Theft Autism, so no skin shows over the
-    shoulder's round top; the sleeve narrows round the arm)."""
+    """An arm and its hand; a short-sleeved top (sp['short_sleeve']): the bare arm, then short_sleeve over it."""
     if sp.get('short_sleeve') and not PROBE:
-        sh, el = j2['sh' + side], j2['el' + side]
         sleeved_arm(p, j2, side, dict(sp, sleeve=sp['skin'], jacket=sp['skin']), shape)
-        end = (sh[0] + (el[0] - sh[0]) * 0.55, sh[1] + (el[1] - sh[1]) * 0.55)
-        up, half = sp.get('sleeve_up', 0.2), sp.get('sleeve_w', 36)
-        sh = (sh[0] - (el[0] - sh[0]) * up, sh[1] - (el[1] - sh[1]) * up)
-        dx, dy = end[0] - sh[0], end[1] - sh[1]
-        n = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / n * half, dx / n * half
-        tp = sp.get('sleeve_taper', 0.95)
-        quad = [(sh[0] + nx, sh[1] + ny), (end[0] + nx * tp, end[1] + ny * tp), (end[0] - nx * tp, end[1] - ny * tp),
-                (sh[0] - nx, sh[1] - ny)]
-        if sp.get('one_line'):             # Right first time, limit 1 (new films): the sleeve's root end lies on the dress's own
-            root = _root_off_cloth(p, quad[3], quad[0], sp['jacket'])   # where the root crosses anything but its own
-            p.poly(quad, sp['jacket'], None)  # cloth, so it has no line there (a black bar across her shoulder); the two sides
-            f0 = up / (0.55 + up)                     # the sleeve's first part, from its root to the shoulder joint, lies on
-            a = (quad[0][0] + (quad[1][0] - quad[0][0]) * f0, quad[0][1] + (quad[1][1] - quad[0][1]) * f0)   # the dress:
-            b = (quad[3][0] + (quad[2][0] - quad[3][0]) * f0, quad[3][1] + (quad[2][1] - quad[3][1]) * f0)   # no sides there
-            p.line([a, quad[1], quad[2], b], INK, 2.4)   # the two sides from the joint, and the cuff, keep their line
-            for run in root:                  # cloth (side-on: the bare skin of the neck opening) it keeps its line
-                p.line(run, INK, 2.4)         # (Huang-derful scene-2 chat 4: onepart on Xia, Yan, Hua side-on)
-        else:
-            p.poly(quad, sp['jacket'], INK, 2.4)
+        short_sleeve(p, j2, side, sp)
         return
     sleeved_arm(p, j2, side, sp, shape)
+
+
+def short_sleeve(p, j2, side, sp):
+    """The ONE short sleeve, for every film (Sam, 19 Dec: "Steve Rogers appears to have the old boxy arms" ... "You
+    shouldn't even have access to the old straight box model, ever" ... "It shouldn't be in the kit": the old
+    straight box, its square corners standing out past the round shoulder, is gone from the kit). The sleeve is the
+    arm's own shape: as wide as the arm at the shoulder (its muscle swell included) plus the cloth's ease, a round
+    cap on the shoulder joint, narrowing to a cuff that hugs the arm halfway to the elbow. Kittest short_sleeve_round."""
+    sh0, el = j2['sh' + side], j2['el' + side]
+    end = (sh0[0] + (el[0] - sh0[0]) * 0.55, sh0[1] + (el[1] - sh0[1]) * 0.55)
+    dx, dy = end[0] - sh0[0], end[1] - sh0[1]
+    n = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / n, dy / n
+    half = short_sleeve_half(sp)
+    hx, hy = -uy * half, ux * half
+    tp = 0.92                                         # the cuff hugs the arm below its biceps
+    cap = []
+    for k in range(13):                               # the half circle round the joint, away from the elbow
+        a = math.pi * k / 12
+        cap.append((sh0[0] + hx * math.cos(a) - ux * half * math.sin(a),
+                    sh0[1] + hy * math.cos(a) - uy * half * math.sin(a)))
+    quad = cap + [(end[0] - hx * tp, end[1] - hy * tp), (end[0] + hx * tp, end[1] + hy * tp)]
+    if sp.get('one_line'):                            # a new film: the cap's line only where it lies off the top's
+        root = _root_off_cloth_path(p, cap, sp['jacket'])   # own cloth (no black bar across the shoulder)
+        p.poly(quad, sp['jacket'], None)
+        p.line([cap[0], quad[-1], quad[-2], cap[-1]], INK, 2.4)    # the sides and the cuff keep their line
+        for run in root:
+            p.line(run, INK, 2.4)
+    else:
+        p.poly(quad, sp['jacket'], INK, 2.4)
 
 
 def sleeve_colour(sp, yaw=None):
