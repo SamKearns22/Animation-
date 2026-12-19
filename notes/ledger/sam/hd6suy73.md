@@ -32,3 +32,7 @@ Thor's cape is still on the front of his body, not the back
 Yes the action poses need adjusting, everyone should be individual to their character. Also we need to zoom in on them a bit on that scene, so they really fill the frame, we are a bit distant from them
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T11:51:26
+Their action poses currently look like nervous crouches, they also need to be looking at doomsday or the robots
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
