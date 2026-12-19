@@ -396,3 +396,35 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 1. Merge the main line; read this section only. Fix faults 1-6 above, redraw the sheet, look at it at phone size.
 2. Name test each new head; critique (one pack); then send Sam ONE cast sheet with Sam's answer on the names.
 - Branches the start listed (other chats' work, not merged here; Commons chats 2 and 3's work is on the main line): claude/dumbsday-board-1 claude/great-hamilton-c3kw2n claude/dumbsday-costumes-1 claude/dumbsday-likeness-4 claude/front-walk-fix-1797604953 claude/relaxed-edison-q6uxf1 claude/dumbsday-likeness-3 claude/great-turing-23u2h9 claude/nifty-gates-6cvkr1 claude/dumbsday-likeness claude/coaster-practice-1797602158 claude/dumbsday-build-1 claude/practice-capes-coaster claude/prop-real-size-rows claude/commons-build-3 claude/vetoed-health-job claude/commons-build-2 claude/eloquent-pascal-3g1h3y claude/propsheet-plan-reach claude/vetoed-lessons-repair-2 claude/checks-from-start-plan claude/eager-heisenberg-u7au2y claude/r1-body-shapes-step3 claude/r1-step2-build claude/vetoed-lessons-repair-1 claude/quirky-bohr-ga6w4r claude/r1-step1-learn claude/vetoed-final-zxxpd3fs claude/r1-body-shapes-new-arms freeze/vetoed claude/optimistic-shannon-iotu7h claude/jolly-meitner-fqpg5w claude/r22-arms-chat2 claude/complex-move-fixes-1797519199 claude/elegant-cray-xnz9qw claude/kind-carson-fjw6ak claude/r6-ring-close-cut claude/vetoed-gun-size claude/vibrant-babbage-bhac3l claude/vetoed-animatic-sonnet claude/vetoed-pour-match-3 claude/r6-turned-heads-check-2 claude/vetoed-pour-match claude/great-goldberg-xe0hd0 claude/armpit-line-chat2 claude/armpit-line-1797495994 claude/r6-turned-heads-build-1 claude/vetoed-axe-chat3 claude/upbeat-fermat-al6e4h claude/gallant-curie-o5h00p claude/vigilant-carson-u7trba claude/admiring-fermi-cv5dgr claude/vetoed-build-1797500141 claude/vetoed-props-practice claude/tool-health-fix-17dec claude/hopeful-newton-5jjmi1 claude/intelligent-hypatia-bss9ms claude/r7-crossed-legs-1797497083 claude/r1-body-shapes-plan claude/r6-turned-heads-plan claude/sleepy-curie-9vpuel claude/r15-chain-model-fix claude/epic-planck-ke4azu 
+
+## Build chat 6 (19 Dec, opened by chat 5): the six sheet faults fixed, name test, critique, ONE cast sheet to Sam
+- Sam's answer on the names (red jacket Haigh, purple dress Trott): none yet in his messages; still asked on the sheet.
+- Faults 1-6, each fixed in a tool:
+  1. Glasses: facepick `--says glasses=yes` now looks past the first photo (glasses_any, in make and redraw); Burghart
+     from 04-front-bbc, the Speaker from 05-front-standard-chair (low on the nose); filed into their picks.
+  2. Powell: a solid bob, hair3d `cm_powell` (jaw length, parted to her right, fringe swept across, blunt ends:
+     `blunt`); the house head's dark-behind-the-neck stops under a cut that ends above the collar (facehouse_c,
+     braids_behind: it hung as a box below the bob).
+  3. Trott's dress: people.py set only the jacket from `outfit: dress R G B`, and a face-tool person dropped `dress`
+     (kit test face_tool_people_keep_their_clothes). Now 108 46 118 (the critique read 92 34 62 as maroon). The pale
+     pink swirl is not drawn (no pattern piece for a dress yet).
+  4. Rayner's skin: seen redrawn, fair. 6. Haigh: collarbone length seen; hair made more auburn (150 74 46).
+  5. Healey: hair3d `bare` (a bald pate: hair only in a band round the sides and back), cut `cm_healey`, grey 170 166
+     160; the bald piece's crown shine now a broad faint sheen.
+- The hair check (hair3d.measure) read dark hair's own shading as ink (Mahmood 600,000 px): it now draws dark hair in
+  a light stand-in colour; a `bare` cut may show two pieces from the front.
+- Blind name test (notes/commons/nametest, packs *-pack): no head named cold (all low confidence, lesser-known MPs);
+  first in the line-up: Rayner, Mahmood, Trott (retest); 2nd Burghart; 3rd Healey, Haigh, Hoyle; Powell 5th. Powell
+  (C) and Trott read as MEN: fixed (Powell pick A, not C: C's near-black heavy brows; the new women get lashes and
+  tapered brows in their lines; Trott's age lines boost 0.35 in her pick); retest both read as women.
+- Picture guard fault: namers run side by side share the chat's id, so the picture guard (.claude/hooks/limits.py)
+  blocked two of them from ever seeing their picture. Changing the hook was refused to this chat (self-modification):
+  run namers ONE AT A TIME until Sam allows the fix (exempt review/np/ and data/critique/ from the guard).
+- Critique (rule 89, source/data/critique/commons r1-p1, r1-p2, then fixed). Left as they are: Burnham and Badenoch
+  (Sam's finished heads; Badenoch's suit rust-red as on 17 Dec); the turned collar's small tick and turned glasses
+  past the cheek (the kit's, on Sam's passed Burnham too). Powell's bob was shortened after hunt 2 (fixed, though the
+  `fixed` line printed it as open).
+- Sheet sent to Sam: notes/commons/front-bench-cast-v3.jpg.
+### Next chat (build chat 7; Opus high), after Sam's answers on the sheet
+1. Sam's answers: the names (Haigh, Trott), the picks, any notes (each its own row in notes/commons.md's table).
+2. Then build order step 6 (the Speaker's gown) per section 7, or what Sam asks.

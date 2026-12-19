@@ -220,8 +220,8 @@
  },
  "hair_piece": "long",
  "skin_way": "face",
- "picked": "C",
- "picked_by": "build chat 5 (Commons), passed on the cast sheet",
+ "picked": "A",
+ "picked_by": "build chat 6 (Commons): A not C, C read as a man in the blind name test (near-black heavy brows); Sam can overrule",
  "brow": {
   "high": 0.471,
   "peak": 0.134,

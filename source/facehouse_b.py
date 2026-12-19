@@ -836,9 +836,9 @@ def bald(p, f, L, hc, kh, skin):
         p.poly(curve(f.pts(sd), 2), sh['grey'], INK, 1.8)
     top = face_outline(L)[0][1]
     w = _face_u(L, top + 0.12)
-    cx, cy = -w * 0.42, top + 0.1
-    shine = [(cx + w * 0.26 * math.cos(a), cy + 0.045 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24)]
-    p.poly(f.pts(shine), blend(skin, (255, 250, 244), 0.32), None)
+    cx, cy = -w * 0.3, top + 0.12                         # Commons chat 6 (Healey): a small bright oval read as a
+    shine = [(cx + w * 0.4 * math.cos(a), cy + 0.06 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 32)]
+    p.poly(f.pts(shine), blend(skin, (255, 250, 244), 0.14), None)   # spot on the crown: a broad faint sheen
 
 
 # ---------------------------------------------------------------------------------------------- hair: bob, back

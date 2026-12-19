@@ -4453,6 +4453,52 @@
     "left": [
      "6-8 A2 P3: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps."
     ]
+   },
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-19",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 1,
+    "open": [
+     "9 P4: hair and clothes - hair is straight, reference is long and wavy; top is maroon, brief says purple dress; face drawn with heavy age lines, references are y",
+     "7 P4: skin is mid-brown, references are much deeper; top is bright red, brief says rust suit and references show navy.",
+     "3 P4: hair is light tan-brown, brief says auburn; reads as plain brown.",
+     "6 P4: skin is a dull grey-taupe, references are fair/olive; looks muddy.",
+     "2 P4: grey side hair is a small tuft front on but a big smudge-like patch turned; the two views disagree and the patch hides the ear.",
+     "1 P4: grey side hair appears only in the turned view, none front on.",
+     "4 P4: mouth is large full lips front on, small pursed mouth turned; glasses frames thinner than references.",
+     "1,8,10 P15 P8: turned view - glasses frame runs past the cheek outline on the far side, so the lens sits off the face like a second front eye.",
+     "2,8,10 P13: turned view - small stray \"V\" tick under the tie at the collar, not in the front view. CAN'T TELL on 1: a close crop of its turned collar would show",
+     "7 P15: far eye sits very near the head edge; a full-size crop of the turned face would show if it is a profile eye."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-19",
+    "hunt": 2,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.",
+     "6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair.",
+     "9 P4: hair is straight, not wavy; fixed face lines (cheek and mouth creases) age her well beyond the references.",
+     "2 P4: turned view - grey patch over the ear is a flat blob that covers the ear and reads as a smudge or earmuff; front view shows only two small tufts, so the t",
+     "2,8,10 P13: turned view - stray \"V\" tick marks under the tie knot; tie sits at body centre while head is turned (also P8 on 1).",
+     "4 P4: brief says white suit; ours is a cream blouse with a pink triangle, no suit jacket. Mouth is much bigger and fuller than any reference.",
+     "1 P4: grey side hair appears only on the turned view, not the front view.",
+     "2,8 P11: neck looks long and thin against the head; a full-size head-and-neck crop beside the body would show it.",
+     "1-10 P14: eye shine and pupil edges at phone size; a full-size crop of each turned eye would show whether they stay inside the outline."
+    ],
+    "fixed": "Trott: purple dress, fuller wave, softer age lines; Haigh auburn; Powell warmer skin, bob to the jaw, pick A (C read as a man); Burnham and Badenoch are Sam's finished heads, unchanged; Healey's band ",
+    "left": [
+     "7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.",
+     "6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair."
+    ]
    }
   ],
   "lines": {
@@ -4481,7 +4527,7 @@
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 15,
     "false": 0
    },
    "P3": {
@@ -4505,7 +4551,7 @@
     "false": 1
    },
    "P8": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "O2": {
@@ -4515,6 +4561,18 @@
    "S7": {
     "faults": 2,
     "false": 1
+   },
+   "P15": {
+    "faults": 1,
+    "false": 0
+   },
+   "P13": {
+    "faults": 2,
+    "false": 0
+   },
+   "P7": {
+    "faults": 1,
+    "false": 0
    }
   }
  }

@@ -825,6 +825,8 @@ def _fact(d, key, val, people):
         d['outfit'] = kind
         if c:
             d['jacket'] = d['sleeve'] = colour(c)
+            if kind == 'dress':                        # Commons chat 6: 'dress 92 34 62' set only the jacket, and
+                d['dress'] = d['jacket']               # the body drew the dress its default red (Trott's purple)
         for p in parts[1:]:
             if p == 'no tie':
                 d['tie'] = None
@@ -988,6 +990,8 @@ def _house(d):
     for k in ('short_sleeve', 'sleeve_up', 'sleeve_w', 'sleeve_taper', 'bangles'):   # Dumbsday costumes (18 Dec):
         if k in d:                                # Steve's T-shirt came out long-sleeved (`sleeves short` dropped)
             sp[k] = d[k]
+    if d.get('dress'):                            # Commons chat 6: a face tool person's dress colour was dropped
+        sp['dress'] = tuple(d['dress'])           # (Trott's purple drawn the body's default red)
     if 'shoe' in d:                               # Patriots 5 (Danny): the line's shoes were dropped for a face tool
         sp['shoe'] = tuple(d['shoe'])             # person (his white trainers came out black)
     if 'skin' in d:                               # replay test 2 (Sam's Y, 27 Nov): the file's skin, lips and beard

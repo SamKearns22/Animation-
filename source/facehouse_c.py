@@ -240,6 +240,12 @@ def braids_behind(p, f, L, hc, kh, sp):
     inner, _ = _edges(L, hs)
     yc = -11.0                                              # the collar's top in the body's units (views.torso)
     vc = (yc - f.top) / FA.H
+    c = kh.get('cut')                                       # (Commons chat 6, Powell) a solid cut that ends above the
+    if isinstance(c, str):                                  # collar (a bob): the dark behind the neck stops under the
+        import hair3d                                       # hair's own ends, never a box hanging below them
+        c = hair3d.CUTS.get(c)
+    if c and c.get('long') and c['long'].get('side', 9.0) - c['long'].get('frame', 0.0) < vc:
+        vc = c['long']['side'] - c['long'].get('frame', 0.0) - 0.12
     rows = VS[VS <= vc]
     right = [(u + 0.01, v) for u, v in zip(inner[:len(rows)], rows)] + [(inner[len(rows) - 1] + 0.01, vc)]
     p.poly(f.pts(right + [(-u, v) for u, v in right[::-1]]), dk(hc, 0.8), None)

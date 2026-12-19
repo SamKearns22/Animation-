@@ -15,7 +15,19 @@
   "nose_long"
  ],
  "gain": 1.6,
- "glasses": null,
+ "glasses": {
+  "cx": 0.3439839978374174,
+  "w": 2.2648889270531996,
+  "top": 0.04958571164851927,
+  "bot": 1.3814420329915893,
+  "rim_w": 0.1598227585611684,
+  "colr": [
+   87,
+   56,
+   54
+  ],
+  "from": "references/faces/hoyle/05-front-standard-chair.jpg"
+ },
  "beard": false,
  "age": {
   "depth": {
@@ -219,5 +231,8 @@
   ]
  },
  "hair_piece": "bob",
- "skin_way": "face"
+ "skin_way": "face",
+ "says": {
+  "glasses": "yes"
+ }
 }

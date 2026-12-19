@@ -33,7 +33,7 @@ push changed, again. The steps that worked are now done by the tool:
         NAME-pick.json (each head's measures: what the film's head code reads), check sheets, name-test packs.
     python3 source/facepick.py sheet OUT_DIR NAME     redraw the sheet, adding the name test's answers once in
     python3 source/facepick.py head OUT_DIR NAME A OUT.png [--size 600]   one picked head, for the cast code
-    python3 source/facepick.py redraw OUT_DIR NAME    the heads again from NAME-pick.json's checked measures with
+    python3 source/facepick.py redraw OUT_DIR NAME [--says glasses=yes]   the heads again from NAME-pick.json's checked measures with
                                today's extras (eyes, braids, age lines, glasses): seconds, no tuning
     EYES (eye_look, 14 Nov): the eyes' dark share and socket shade measured from the photos; fuller, darker irises
                 and a flat socket shade, drawn after the check like the glasses (the face finder reads either one as
@@ -520,6 +520,26 @@ def glasses_of(fr, shapes):
     return g
 
 
+def glasses_any(F, log=print):
+    """Glasses from the first of these photos that shows them (Commons chat 6, 19 Dec: `--says glasses=yes` was
+    lost when the first photo, a portrait, had none: Burghart and the Speaker came out bare). None if none shows."""
+    for p, n in F:
+        try:
+            fr = photo_frame(p, n)
+            sh = traced(fr)
+            g = glasses_of(fr, sh)
+        except Exception as e:                             # a photo the face finder cannot read: try the next
+            log(f'   glasses: {os.path.basename(p)} unreadable ({e})')
+            continue
+        if g:
+            g['colr'] = list(colours(fr, sh)['rim'])
+            g['from'] = _rel(p)
+            log(f'   glasses from {os.path.basename(p)}: {g["w"]:.2f} eye widths wide')
+            return g
+    log('   glasses: said yes, but no photo shows them')
+    return None
+
+
 def draw_glasses(p, f, L, g, colr=(30, 28, 30)):
     """Thick flat frames (house style): a rounded box round each eye, sized and placed in the CARTOON's eye widths
     from the photo's (centre, width, top, bottom about each eye), the bridge, the arms. The lens top never rises
@@ -859,6 +879,8 @@ def make(name, out_dir, fronts, tq=(), lineup=(), gain=GAIN, says=None, log=prin
         g = None
     if g:
         g['colr'] = list(col['rim'])
+    elif says.get('glasses') == 'yes':
+        g = glasses_any(F[1:], log)
     beard = None
     bs = A['shapes'] or {}
     hint = bs.get('beard', 0) > 0.2 or bs.get('moustache', 0) > 0.4
@@ -924,7 +946,7 @@ def make(name, out_dir, fronts, tq=(), lineup=(), gain=GAIN, says=None, log=prin
                 f'the check rules)')
         draw_head(meas, fr, shapes, col, png, extras=True, beard=beard, glasses=g)
         heads[v] = dict(what=what[v], measures=meas, **res)
-    meta = dict(title=name, fronts=[_rel(a) for a in fronts], tq=[_rel(a) for a in tq], unsure=unsure, gain=gain, glasses=g,
+    meta = dict(title=name, fronts=[_rel(a) for a in fronts], tq=[_rel(a) for a in tq], unsure=unsure, gain=gain, glasses=g, says=says or None,
                 beard=_beard_word(beard, col['hair'], says), age=shapes.get('age'), eyes=shapes.get('eyes'), braids=bool(shapes['braids']), colours={k: list(c) for k, c in col.items() if c}, heads=heads,
                 card={k: round(dev[k], 2) for k in KEYS})
     import facehouse
@@ -1019,11 +1041,17 @@ def _beard(name, F, out_dir):
     return best
 
 
-def redraw(out_dir, name):
+def redraw(out_dir, name, says=None):
     """The picked heads drawn again from NAME-pick.json's measures with today's extras (glasses, beard, age lines,
     eyes, braids), no tuning: the faces stay exactly as checked, so a fix to an extra costs seconds, not minutes."""
     meta = json.load(open(os.path.join(out_dir, f'{name}-pick.json')))
     F = [(_find(p, out_dir), n) for p, n in (_split(a) for a in meta['fronts'])]
+    says = dict(meta.get('says') or {}, **(says or {}))
+    if says.get('glasses') == 'no':
+        meta['glasses'] = None
+    elif says.get('glasses') == 'yes' and not meta.get('glasses'):
+        meta['glasses'] = glasses_any(F[1:] + [(_find(q, out_dir), n) for q, n in map(_split, meta.get('tq', []))])
+    meta['says'] = says or meta.get('says')
     fr = photo_frame(*F[0])
     shapes = traced(fr)
     col = colours(fr, shapes, meta.get('skin_way') == 'face')   # B4: a pick made before keeps its cheek-measured skin
@@ -1078,7 +1106,7 @@ if __name__ == '__main__':
     if args[0] == 'sheet':
         print(sheet(args[1], args[2]))
     elif args[0] == 'redraw':
-        print(redraw(args[1], args[2]))
+        print(redraw(args[1], args[2], _says(o.get('--says'))))
     elif args[0] == 'head':
         out_dir, name, v, out = args[1:5]
         print(os.path.join(out_dir, f'{name}-{v}.png'), '->', out)
