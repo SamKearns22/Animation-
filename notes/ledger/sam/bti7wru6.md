@@ -66,3 +66,7 @@ Roger's eyes are a bit closed when he talks.
 Reed appears to have a bald cone behind his hair when he nods. Or when the coaster dips.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:33:14
+Rogers has the bald patch too when he nods
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
