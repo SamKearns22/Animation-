@@ -24,3 +24,6 @@ Which begs the question, has everyone been given the appropriate body shape for 
 ### 2026-12-19T21:11:56
 Well most are going to be athletic and Thor is going to be jacked.
 
+### 2026-12-19T21:12:09
+Yes I like your plan
+
