@@ -19379,64 +19379,87 @@
    "round": null,
    "notes": 0,
    "repeats": [],
-   "model": "sonnet",
-   "cost": 0.09,
+   "model": "opus",
+   "cost": 2.32,
    "src": "estimate",
    "sid": "session_01J1JB7ZMtWJPXjvbti7WRu6",
-   "steps": 12,
-   "hist_k": 61,
+   "steps": 200,
+   "hist_k": 267,
    "kinds": {
-    "tool search": 7.8,
+    "film-file search": 8.9,
+    "tool search": 11.5,
+    "page.py": 0.4,
+    "routine": 0.1,
     "renders": 1.3,
-    "tool lookups": 0.3,
-    "app tools (chats, files sent)": 3.2,
-    "small shell commands (listing, moving, copying)": 1.1,
-    "start-up reading": 68.4,
-    "Claude's words (thinking and writing)": 11.7,
-    "messages and reminders": 6.1
+    "pictures": 2.2,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 2.8,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "running checks and tools": 2.8,
+    "reading kit code": 0.1,
+    "edit results": 0.4,
+    "Claude's words (thinking and writing)": 30.8,
+    "start-up reading": 14.7,
+    "memory lapses (re-paying for the whole chat after a gap)": 13.0,
+    "messages and reminders": 10.7
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 7,
+    "film-file search": 46,
+    "tool search": 83,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 0,
-    "renders": 1,
-    "pictures": 0,
-    "other": 4
+    "page.py": 2,
+    "routine": 1,
+    "renders": 13,
+    "pictures": 11,
+    "other": 47
    },
    "split": {
-    "usd": 0.3361,
-    "total": 0.3361,
+    "usd": 8.5093,
+    "total": 8.5093,
     "floor_k": 45,
     "blocks": {
-     "start-up floor": 69.4,
-     "new writes": 18.8,
-     "Claude's words": 9.5,
-     "carried history": 2.3
+     "carried history": 35.3,
+     "new writes": 30.1,
+     "Claude's words": 18.3,
+     "start-up floor": 16.3
     },
     "origins": {
-     "start-up floor": 69.4,
-     "Claude's words": 11.9,
-     "result: other": 7.4,
-     "messages and reminders": 6.2,
-     "result: tool search": 5.0,
-     "result: renders": 0.2
+     "Claude's words": 34.1,
+     "start-up floor": 16.3,
+     "cache re-write": 14.4,
+     "messages and reminders": 11.8,
+     "result: tool search": 9.9,
+     "result: film-file search": 5.4,
+     "result: other": 4.6,
+     "result: pictures": 2.3,
+     "result: page.py": 0.4,
+     "result: renders": 0.3,
+     "Claude's edits": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 69.4,
-     "commands": 8.4,
-     "small shell commands (listing, moving, copying)": 4.6,
-     "tool lookups": 4.3,
-     "app tools (chats, files sent)": 3.1,
-     "the app's notices and reminders": 2.8,
-     "messages to Sam": 1.9,
-     "our hooks (start-up, checks after each step)": 1.7,
-     "background-job notices": 1.6,
-     "thinking": 1.6,
-     "reading kit code": 0.2,
-     "renders": 0.2,
-     "start-up and handover tools": 0.1
+     "start-up reading (rules, tools, first files)": 16.3,
+     "memory lapses (re-paying for the whole chat)": 14.4,
+     "commands": 12.0,
+     "thinking": 11.8,
+     "our hooks (start-up, checks after each step)": 7.1,
+     "reading kit code": 6.8,
+     "writing code": 6.7,
+     "reading film code": 4.1,
+     "background-job notices": 3.7,
+     "app tools (chats, files sent)": 2.9,
+     "messages to Sam": 2.9,
+     "looking at pictures": 2.3,
+     "small shell commands (listing, moving, copying)": 1.6,
+     "tool lookups": 1.6,
+     "renders": 1.2,
+     "the app's notices and reminders": 1.0,
+     "writing notes": 1.0,
+     "reading notes": 0.9,
+     "reading files outside the project (scratch, logs)": 0.8,
+     "start-up and handover tools": 0.5,
+     "reading guides": 0.2,
+     "running checks and tools": 0.2,
+     "helper and chat prompts": 0.1
     },
     "leftover": 0.0
    },
@@ -19445,19 +19468,39 @@
     "work_step": 5,
     "work_pct": 0.07,
     "reads": [],
-    "base_pct": 15.0
+    "base_pct": 10.7
    },
    "search": {
-    "show": 0,
+    "show": 2,
     "film": {
-     "no show": 0
+     "before show": 3,
+     "miss": 13,
+     "after show": 30
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 6
+     "other": 44,
+     "shared:finish.py": 5,
+     "film notes": 2,
+     "shared:milburn_voice.py": 1,
+     "guides": 1,
+     "shared:film_engine.py": 2,
+     "shared:words.py": 1,
+     "shared:patriots3.py": 1,
+     "shared:hair3d.py": 5,
+     "shared:kittests_late_nov.py": 1,
+     "shared:views_c.py": 1,
+     "shared:facehouse_c.py": 1,
+     "shared:sheet.py": 4,
+     "shared:views_d.py": 2,
+     "shared:turnhead.py": 4,
+     "shared:people.py": 3,
+     "shared:acting.py": 2,
+     "shared:notesteps.py": 1,
+     "shared:limits.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -19521,6 +19564,1104 @@
       "sleep 595; tail -1 /tmp/claude-0/s/437853070714/scratchpad/render.log",
       "",
       611
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/dumbsday.py source/data/dumbsday-animatic6-clean.mp4",
+      "git status --short | head -5; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      60
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      482
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "source/data/dumbsday-animatic6-clean.mp4 source/dumbsday.py",
+      "tail -1 /tmp/claude-0/s/437853070714/scratchpad/render.log; pkill -f \"dumbsday.p",
+      "",
+      62
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20",
+      "",
+      23
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "notes/phone/made.tsv",
+      "git add notes/phone/made.tsv && git commit -qm \"Handover log update (dumbsday re",
+      "",
+      287
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "git diff --stat HEAD~1 HEAD | tail -4; tail -1 /tmp/claude-0/s/437853070714/scra",
+      "",
+      264
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      420
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "tail -1 /tmp/claude-0/s/437853070714/scratchpad/render.log",
+      "",
+      13
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      21
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      667
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "tail -4 /tmp/claude-0/s/437853070714/scratchpad/render.log",
+      "",
+      55
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "tail -3 /tmp/claude-0/s/437853070714/scratchpad/render.log; git status --short |",
+      "",
+      99
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      651
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "dumbsday.py|world.py|ffmpeg",
+      "",
+      636
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "/home/user/animation-/source/data/dumbsday-animatic6-clean.mp4",
+      "tail -12 /tmp/claude-0/s/437853070714/scratchpad/render.log; ls -la /home/user/a",
+      "",
+      1597
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "source/data/dumbsday-picture-checks.txt",
+      "tail -3 /tmp/claude-0/s/437853070714/scratchpad/render.log | cut -c1-200; cut -c",
+      "",
+      3606
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Dumbsday animatic 6 clean render (19 picture-check",
+      "",
+      116
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "finish.py",
+      "",
+      692
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "pgrep -fa finish.py | head -2; tail -5 /tmp/claude-0/-home-user-animation-/55282",
+      "",
+      2376
+     ],
+     [
+      42,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "source/finish.py",
+      "",
+      133
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit origin",
+      "",
+      206
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "source/*.py guides/*.md notes/dumbsday.md guides/film-quality-rules.md",
+      "beep\\|bleep",
+      "",
+      562
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "slid\\|glid\\|travel\\|walk\\|dolly\\|push",
+      "",
+      1885
+     ],
+     [
+      46,
+      "film",
+      "before show",
+      "source/dumbsday.py source/voices.py guides/satire.md",
+      "bleep\\|beep",
+      "",
+      2301
+     ],
+     [
+      48,
+      "film",
+      "miss",
+      "source/dumbsday.py source/voices.py",
+      "bleep\\|BLEEP",
+      "",
+      5417
+     ],
+     [
+      49,
+      "film",
+      "miss",
+      "source/voices.py source/dumbsday*.py source/milburn_voice.py source/dumbsday.py ",
+      "bleep",
+      "",
+      1982
+     ],
+     [
+      50,
+      "film",
+      "miss",
+      "source/dumbsday.py source/voices.py",
+      "audit\\|bleeped\\|tone\\|sine\\|def mix\\|def .*audio\\|MA\\.\\|^import\\|^from",
+      "",
+      6667
+     ],
+     [
+      51,
+      "film",
+      "miss",
+      "source/dumbsday.py source/voices.py",
+      "sed -n 825,880p source/dumbsday.py | cut -c1-200; sed -n 357,400p source/voices.",
+      "",
+      5162
+     ],
+     [
+      52,
+      "other",
+      "shared:milburn_voice.py",
+      "source/milburn_voice.py source/audiokit.py source/filmkit.py source/data/dumbsda",
+      "def .*bleep\\|bleep",
+      "",
+      1546
+     ],
+     [
+      53,
+      "film",
+      "miss",
+      "source/audio/dumbsday-takes/Cap_America_1.words.json source/dumbsday.py source/a",
+      "dumbsday-[0-9]",
+      "",
+      2067
+     ],
+     [
+      56,
+      "film",
+      "miss",
+      "source/dumbsday.py",
+      "voices\\.\\|import voices\\|_take_len(",
+      "",
+      1195
+     ],
+     [
+      57,
+      "other",
+      "guides",
+      "guides/satire.md guides/film-quality-rules.md",
+      "asterisk\\|starred\\|\\*\\*\\*",
+      "",
+      136
+     ],
+     [
+      59,
+      "film",
+      "after show",
+      "source/dumbsday_plan.py source/dumbsday.py",
+      "'L'",
+      "",
+      698
+     ],
+     [
+      60,
+      "film",
+      "after show",
+      "source/dumbsday.py",
+      "sed -n 255,330p source/dumbsday.py | cut -c1-200",
+      "",
+      3661
+     ],
+     [
+      64,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "reuse\\|--redo\\|--audio\\|sound-only\\|--sound",
+      "",
+      1444
+     ],
+     [
+      65,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 20,30p source/film_engine.py | cut -c1-220; git status --short | head",
+      "",
+      1302
+     ],
+     [
+      66,
+      "film",
+      "miss",
+      "source/dumbsday.py",
+      "git add source/dumbsday.py && git commit -qm \"Dumbsday: bleep every swear heard ",
+      "",
+      186
+     ],
+     [
+      67,
+      "film",
+      "miss",
+      "source/dumbsday.py source/data/dumbsday-animatic6-clean.mp4",
+      "nohup sh -c 'python3 source/dumbsday.py final source/data/dumbsday-animatic6-cle",
+      "",
+      329
+     ],
+     [
+      68,
+      "film",
+      "miss",
+      "source/dumbsday.py source/data/dumbsday-animatic6-clean.mp4",
+      "picture cache\\|frame \\|WARNING",
+      "",
+      692
+     ],
+     [
+      69,
+      "film",
+      "miss",
+      "source/dumbsday.py source/subtitles.py",
+      "def captions\\|def caption_at\\|SUBS_IN_PICTURE\\|'sub'",
+      "",
+      434
+     ],
+     [
+      70,
+      "film",
+      "miss",
+      "source/dumbsday.py",
+      "PIECE_FIX",
+      "",
+      1490
+     ],
+     [
+      71,
+      "film",
+      "miss",
+      "source/dumbsday*.py story/dumbsday-moves.txt",
+      "word_at([0-9]*, *'[^']*\\(shit\\|turd\\|wank\\|fuck\\)",
+      "",
+      895
+     ],
+     [
+      72,
+      "film",
+      "miss",
+      "source/film_engine.py source/dumbsday.py",
+      "reuse",
+      "",
+      2781
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "cd /root/.cache/filmcache/dumbsday-540x960-ss1 && ls | head -8; ls | wc -l; ls *",
+      "",
+      1056
+     ],
+     [
+      77,
+      "other",
+      "shared:finish.py",
+      "source/data/dumbsday-animatic6-clean.mp4 source/finish.py",
+      "S=/tmp/claude-0/s/437853070714/scratchpad && cp animations/drafts/dumbsday-clean",
+      "",
+      692
+     ],
+     [
+      80,
+      "film",
+      "after show",
+      "source/dumbsday.py source/*.py source/voices.py source/kittest*.py",
+      "bleep_check\\|swears_in",
+      "",
+      1123
+     ],
+     [
+      81,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "args.film\\|--film\\|def main\\|sys.exit\\|refus\\|film_mod\\|import_module",
+      "",
+      1255
+     ],
+     [
+      82,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -n 240,310p source/finish.py | cut -c1-210",
+      "",
+      5311
+     ],
+     [
+      83,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "^def ",
+      "",
+      2565
+     ],
+     [
+      87,
+      "other",
+      "shared:patriots3.py",
+      "source/patriots3.py source/shocking.py source/terfwarts.py source/prepper.py sou",
+      "bleep",
+      "",
+      2662
+     ],
+     [
+      89,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "source/finish.py",
+      "",
+      7
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "sleep 150; cat /tmp/claude-0/-home-user-animation-/55282637-d8da-5ae5-9dff-066b3",
+      "",
+      692
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "source/*.py",
+      "hair_grown\\|hair_solid",
+      "",
+      1329
+     ],
+     [
+      97,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1,60p source/hair3d.py | cut -c1-190",
+      "",
+      4600
+     ],
+     [
+      98,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/turnhead.py",
+      "pitch\\|nod\\|tilt",
+      "",
+      884
+     ],
+     [
+      99,
+      "other",
+      "shared:hair3d.py",
+      "/home/user/animation-/source/hair3d.py",
+      "pitch|nod\\b|tilt",
+      "",
+      16
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-animation-/55282637-d8da-5ae5-9dff-066b325dfaff/tas",
+      "",
+      185
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "finish.py|sheet.py",
+      "",
+      1319
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "def .*nod|head_pitch|'pitch'|\\bnod_",
+      "",
+      2872
+     ],
+     [
+      103,
+      "other",
+      "shared:kittests_late_nov.py",
+      "/home/user/animation-/source/kittests_late_nov.py",
+      "lines 469+30",
+      "",
+      1202
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "class Pitched",
+      "",
+      166
+     ],
+     [
+      105,
+      "other",
+      "shared:views_c.py",
+      "/home/user/animation-/source/views_c.py",
+      "lines 125+80",
+      "",
+      4493
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "sleep 60; ls -la /tmp/claude-0/s/437853070714/scratchpad/reed.jpg 2>&1; tail -3 ",
+      "",
+      692
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "hair3d\\.draw\\(|H3\\.draw\\(|def draw\\(img, p, f, cut",
+      "",
+      737
+     ],
+     [
+      108,
+      "other",
+      "shared:facehouse_c.py",
+      "/home/user/animation-/source/facehouse_c.py",
+      "lines 600+60",
+      "",
+      3470
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/claude-0/s/437853070714/scratchpad/reed.jpg 2>&1; pgrep -f sheet.py ",
+      "",
+      107
+     ],
+     [
+      115,
+      "film",
+      "after show",
+      "/home/user/animation-/story/dumbsday-moves.txt",
+      "nod|head_pitch|keys pitch",
+      "",
+      1219
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "sleep 100; ls -la /tmp/claude-0/s/437853070714/scratchpad/nod.jpg 2>&1; tail -4 ",
+      "",
+      692
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Dumbsday animatic 6: beeps over the middle of ever",
+      "",
+      186
+     ],
+     [
+      122,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "timeout 500 python3 source/sheet.py dumbsday 66.9 67.1 67.3 67.5 --clean --crop ",
+      "",
+      48
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "pitch3d|\\['_tf'\\]",
+      "",
+      1792
+     ],
+     [
+      125,
+      "other",
+      "shared:views_d.py",
+      "/home/user/animation-/source/views_d.py",
+      "lines 415+75",
+      "",
+      4362
+     ],
+     [
+      126,
+      "other",
+      "shared:turnhead.py",
+      "/home/user/animation-/source/turnhead.py",
+      "lines 1140+95",
+      "",
+      6406
+     ],
+     [
+      127,
+      "other",
+      "shared:hair3d.py",
+      "/home/user/animation-/source/hair3d.py",
+      "tip|\\.pitch|\\.tipped",
+      "",
+      2842
+     ],
+     [
+      128,
+      "other",
+      "shared:turnhead.py",
+      "/home/user/animation-/source/turnhead.py",
+      "^def silhouette|^def outline|def screen3|def hidden_by_tip",
+      "",
+      212
+     ],
+     [
+      129,
+      "other",
+      "shared:turnhead.py",
+      "/home/user/animation-/source/turnhead.py",
+      "lines 380+90",
+      "",
+      5106
+     ],
+     [
+      130,
+      "other",
+      "shared:turnhead.py",
+      "/home/user/animation-/source/turnhead.py",
+      "lines 564+40",
+      "",
+      1836
+     ],
+     [
+      131,
+      "other",
+      "shared:hair3d.py",
+      "/home/user/animation-/source/hair3d.py",
+      "lines 640+110",
+      "",
+      6154
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/437853070714/scratchpad/catch.py <<'E' import sys, pickle;",
+      "",
+      692
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "shadow",
+      "",
+      1104
+     ],
+     [
+      142,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday_doom.py",
+      "cat /tmp/claude-0/-home-user-animation-/55282637-d8da-5ae5-9dff-066b325dfaff/tas",
+      "",
+      1546
+     ],
+     [
+      145,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/437853070714/scratchpad/catch2.py <<'E' import sys; sys.pa",
+      "",
+      240
+     ],
+     [
+      146,
+      "film",
+      "after show",
+      "source/dumbsday.py source/swearcheck.py",
+      "turd",
+      "",
+      722
+     ],
+     [
+      147,
+      "film",
+      "after show",
+      "source/dumbsday.py source/swearcheck.py",
+      "motherf",
+      "",
+      692
+     ],
+     [
+      148,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday_set.py",
+      "^def render|def put_person|def _person|people\\b.*cam|cam\\.project\\(\\(",
+      "",
+      54
+     ],
+     [
+      149,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "def people_at|def _at\\(|def person_at|def place",
+      "",
+      39
+     ],
+     [
+      150,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday_set.py",
+      "lines 474+60",
+      "",
+      2200
+     ],
+     [
+      151,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "lines 426+20",
+      "",
+      1937
+     ],
+     [
+      152,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "lines 799+25",
+      "",
+      1306
+     ],
+     [
+      153,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "def _hero_item",
+      "",
+      2565
+     ],
+     [
+      154,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday_set.py",
+      "^def gravel|^def ground|^def tufts",
+      "",
+      3946
+     ],
+     [
+      155,
+      "film",
+      "after show",
+      "source/dumbsday_set.py",
+      "_flat_dirs(c)\\|base = np.array(\\[c.pos\\[0\\]",
+      "",
+      831
+     ],
+     [
+      156,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "def _tips|tip3d",
+      "",
+      855
+     ],
+     [
+      157,
+      "other",
+      "shared:views_d.py",
+      "/home/user/animation-/source/views_d.py",
+      "lines 395+22",
+      "",
+      1074
+     ],
+     [
+      158,
+      "other",
+      "shared:people.py",
+      "/home/user/animation-/source/people.py",
+      "NEW_FILM_KEYS|def new_film_flags",
+      "",
+      3137
+     ],
+     [
+      159,
+      "other",
+      "shared:people.py",
+      "/home/user/animation-/source/people.py",
+      "lines 1155+28",
+      "",
+      1505
+     ],
+     [
+      160,
+      "other",
+      "shared:people.py",
+      "/home/user/animation-/source/people.py",
+      "^BEFORE_HAIR_GROWN|^BEFORE_TURNED_R6|^BEFORE_BODY_R1",
+      "",
+      1404
+     ],
+     [
+      162,
+      "film",
+      "after show",
+      "source/dumbsday_set.py",
+      "sed -n 392,402p source/dumbsday_set.py",
+      "",
+      574
+     ],
+     [
+      164,
+      "film",
+      "after show",
+      "source/dumbsday_set.py",
+      "def draw(img, c, cen=cen",
+      "",
+      187
+     ],
+     [
+      165,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "S=/tmp/claude-0/s/437853070714/scratchpad && (timeout 900 python3 source/sheet.p",
+      "",
+      267
+     ],
+     [
+      166,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "^row\\|^face\\|^person\\|^who\\|lids\\|squint",
+      "",
+      3029
+     ],
+     [
+      167,
+      "other",
+      "shared:acting.py",
+      "/home/user/animation-/source/acting.py",
+      "'smug'|'proud'|lid_drop|'lids'|squint",
+      "",
+      464
+     ],
+     [
+      168,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/perform.py source/faces.py",
+      "squint",
+      "",
+      845
+     ],
+     [
+      169,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 - <<'E' 2>&1 | tail -20 import sys; sys.path.insert(0,'sourc",
+      "",
+      553
+     ],
+     [
+      170,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "^def face_sp",
+      "",
+      1503
+     ],
+     [
+      171,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "S=/tmp/claude-0/s/437853070714/scratchpad && cat $S/v.log | tail -4 | cut -c1-20",
+      "",
+      147
+     ],
+     [
+      175,
+      "other",
+      "other",
+      "/home/user/animation-/source",
+      "lid4|'squint'\\]|\\['squint'\\]",
+      "",
+      2112
+     ],
+     [
+      176,
+      "other",
+      "shared:acting.py",
+      "/home/user/animation-/source/acting.py",
+      "lines 1086+60",
+      "",
+      2902
+     ],
+     [
+      177,
+      "film",
+      "after show",
+      "source/acting.py story/dumbsday-moves.txt",
+      "^EYES",
+      "",
+      1700
+     ],
+     [
+      178,
+      "film",
+      "after show",
+      "source/acting.py story/dumbsday-moves.txt",
+      "python3 - <<'E' p='source/acting.py'; s=open(p).read() s=s.replace(\"EYES = ('loo",
+      "",
+      129
+     ],
+     [
+      179,
+      "film",
+      "after show",
+      "/home/user/animation-/source/dumbsday.py",
+      "^def action_pose|^def _shield_up",
+      "",
+      5106
+     ],
+     [
+      180,
+      "film",
+      "after show",
+      "source/notesteps.py source/dumbsday.py",
+      "if who == 'samw' and shot_of(t) == 'samw':",
+      "",
+      54
+     ],
+     [
+      181,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import dumbsday as D print([",
+      "",
+      276
+     ],
+     [
+      182,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "timeout 900 python3 source/sheet.py dumbsday 52.3 52.5 54.0 2.0 4.7 --clean --wi",
+      "",
+      46
+     ],
+     [
+      184,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "yelena",
+      "",
+      81
+     ],
+     [
+      191,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "keys head_yaw",
+      "",
+      1772
+     ],
+     [
+      192,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "^## s5\\|^## s8",
+      "",
+      1830
+     ],
+     [
+      193,
+      "film",
+      "after show",
+      "source/notesteps.py story/dumbsday-moves.txt",
+      "python3 source/notesteps.py note \"Yelena acting: looks at speakers, not stock st",
+      "",
+      87
+     ],
+     [
+      194,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "timeout 900 python3 source/sheet.py dumbsday 24.6 26.0 30.6 52.6 53.5 56.8 --cle",
+      "",
+      46
+     ],
+     [
+      198,
+      "film",
+      "after show",
+      "source/notesteps.py story/dumbsday-moves.txt",
+      "^## s2: doom",
+      "",
+      1446
+     ],
+     [
+      199,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/dumbsday.py",
+      "point_bent\\|'Dmid'",
+      "",
+      1266
+     ],
+     [
+      200,
+      "film",
+      "after show",
+      "source/dumbsday.py source/data/dumbsday-animatic6-clean.mp4",
+      "^frame",
+      "",
+      671
      ]
     ]
    },
