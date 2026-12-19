@@ -51,3 +51,7 @@ Even if the opening shot is our camera moving, the visible result is the charact
 And the beep usually covers the middle of the word, so for example you would hear w**k (wank) or f***ing (fucking)
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T23:26:56
+Please make sure these profanity rules are ironclad in our process and please investigate why they were dropped when they were working fine not too long ago.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
