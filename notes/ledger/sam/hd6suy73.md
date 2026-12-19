@@ -24,3 +24,7 @@ The avengers should be spread evenly around the shot when they're together, they
 ### 2026-12-19T11:49:37
 What do you mean fix the heads?
 
+### 2026-12-19T11:50:05
+Thor's cape is still on the front of his body, not the back
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
