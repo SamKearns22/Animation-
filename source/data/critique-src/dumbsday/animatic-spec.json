@@ -1,0 +1,87 @@
+{
+ "round": 1,
+ "stage": "animatic",
+ "panels": [
+  {
+   "t": 1.0,
+   "is": "Shot 1, the line-up: ten heroes stand in a muddy battlefield in action stances, looking at Doom (off camera, behind us), grey Sentinel robots in the smoke behind. Flat cartoon house style.",
+   "parts": "APM",
+   "refs": [
+    "references/dumbsday/01-sam-heroes-together.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 7.5,
+   "is": "Shot 2: Doctor Doom, green hooded cloak and metal mask, floating about a metre up with arms out, two Sentinel robots behind.",
+   "parts": "APM",
+   "refs": [
+    "references/dumbsday/02-sam-doom-sentinels.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 12.0,
+   "is": "Shot 3: Thor close, chest up: long red cape hanging BEHIND him, beard, lightning crackling at one hand.",
+   "parts": "APM",
+   "refs": [],
+   "closeups": false
+  },
+  {
+   "t": 19.0,
+   "is": "Shot 4: Cyclops close: red visor, two fingers raised to the visor's side.",
+   "parts": "APM",
+   "refs": [],
+   "closeups": false
+  },
+  {
+   "t": 22.5,
+   "is": "Shot 5: Reed Richards close: white jacket, palms up at chest height.",
+   "parts": "APM",
+   "refs": [],
+   "closeups": false
+  },
+  {
+   "t": 30.0,
+   "is": "Shot 6: Doom waist up, hands gesturing.",
+   "parts": "APM",
+   "refs": [
+    "references/dumbsday/02-sam-doom-sentinels.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 35.0,
+   "is": "Shot 7: Sam Wilson close with the Captain America shield held at his chest.",
+   "parts": "APM",
+   "refs": [],
+   "closeups": false
+  },
+  {
+   "t": 42.0,
+   "is": "Shot 9, the line-up again.",
+   "parts": "APM",
+   "refs": [
+    "references/dumbsday/01-sam-heroes-together.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 46.0,
+   "is": "Shot 10: Doom close, chest up, waving off.",
+   "parts": "APM",
+   "refs": [
+    "references/dumbsday/02-sam-doom-sentinels.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 50.0,
+   "is": "Shot 11: the front of a theme-park rollercoaster train coming at us, Doom and Steve in front, the heroes behind, all screaming with joy, arms up.",
+   "parts": "APM",
+   "refs": [],
+   "closeups": false
+  }
+ ],
+ "notes": []
+}

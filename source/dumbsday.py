@@ -75,7 +75,7 @@ FPS, SR = 12, MA.SR
 #   shots and lines: STORY below; smoke: line N; paths: file/line. Write it as the film grows.
 NAME = 'dumbsday'
 HAS = {'people', 'voices', 'effects', 'props'}      # outdoors: no rooms
-TITLE = ('DUMBSDAY',)                              # Cranberry Title style, on for 2 s
+TITLE = ()                                        # no title card (Sam, 19 Dec: none for twenty films; his brief's "Title: Dumbsday" is the film's name)
 TITLE_AT = dict(cap=116, top=310)
 import people                    # noqa: E402  the heroes (story/dumbsday-people.txt: heads, costume colours)
 CAST = {('samw' if k == 'samwilson' else k): v for k, v in people.install(people.load(NAME)).items()}
@@ -341,7 +341,7 @@ GUARD = {
     'gambit': ((40, 200, 50), (-10, 330, 150), (40, 200, 50), (-10, 330, 150), 'fist', 'fist'),       # both fists on the staff across, waist high
     'nightcrawler': ((120, 170, 60), (270, 200, 110), (110, 150, -20), (220, 250, 60), 'open', 'open'),  # left hand low, both on top of and outside his knees (lower, his legs hid them)
     'shangchi': ((60, 200, 60), (40, 40, 140), (90, 200, 20), (70, 60, 90), 'fist', 'fist'),          # lead fist up at chin height, rear fist up by his chest (forearms upright: at the lens they hid the hands)
-    'reed': ((50, 190, 20), (50, 360, 40), (110, 70, 150), (170, 80, 310), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
+    'reed': ((50, 190, 20), (50, 360, 40), (100, 70, 160), (125, 80, 320), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
     'cyclops': ((50, 190, 60), (60, 330, 120), (40, 150, 130), (-40, -10, 200), 'fist', 'point'),     # two fingers up to the visor
     'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 40), (80, 90, 110), 'fist', 'fist'),           # fists up, ready (lead high, rear low)
     'mystique': ((80, 180, 20), (170, 330, 60), (80, 190, 20), (90, 350, 50), 'open', 'open'),        # left hand loose out, right easy at her side
@@ -404,6 +404,8 @@ def action_pose(who, j, hy, speaking, lens=0.0, body=0.0):
             wd *= _F.FORE / np.linalg.norm(wd)
             k = 0.85 if (eo + wd)[2] > 0.3 * (_F.UPPER + _F.FORE) else 0.4   # a hand held out turns with the face
             k = 0.0 if who in NO_AIM else k
+            if who == 'reed' and k > 0.5:
+                k = 1.0                                # his held-out hand follows his glance fully (solid room LOOK: face 73 deg off it, 70 allowed)
             eo, wd = np.array(_aim(eo, rel * k)), np.array(_aim(wd, rel * k))
             j['el' + side] = tuple(sh + eo)
             j['wr' + side] = tuple(sh + eo + wd)
@@ -613,7 +615,7 @@ def overlay(img, t):
         c = caption_at(t) if SUBS_IN_PICTURE else None
         if c:
             SUB.draw(img, c)                        # the kit's look (rule 62): Montserrat Black, outline and shadow
-        if t < 2.0:
+        if TITLE and t < 2.0:
             B.title_lines(img, TITLE, **TITLE_AT, alpha=1.0 if t < 1.75 else max(0.0, 1.0 - (t - 1.75) / 0.25))
     return img
 
@@ -688,6 +690,8 @@ def alone(who, t):
 
 def title_check():
     """The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows."""
+    if not TITLE:
+        return []
     t = 1.0
     title = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 0))
     B.title_lines(title, TITLE, **TITLE_AT)
