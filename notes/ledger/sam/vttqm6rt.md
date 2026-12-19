@@ -7,3 +7,6 @@
 Thor's eyebrows arch diagonally downwards until they are below his eye -- please fix in overall settings as I've seen this before in other films.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T20:33:32
+If it's quicker to get to the next animatic, split this work into other chats that can work on the notes in synchronicity
+
