@@ -440,8 +440,16 @@ def draw(i):
                 V._E[0] = e
                 try:
                     with cover.person(lay, CP.SEATS[k][0], float(np.linalg.norm(d))):
-                        CP.CL.person(lay, B.Cam(1.0, 540, 960), X, Y, ppm * CP.U, sp, t, 0.0, j, cl,
-                                     tilt=(e, math.sqrt(1 - e * e)))
+                        pts = CP.CL.person(lay, B.Cam(1.0, 540, 960), X, Y, ppm * CP.U, sp, t, 0.0, j, cl,
+                                           tilt=(e, math.sqrt(1 - e * e)))
+                    if CP.SEATS[k][0] == 'shangchi' and isinstance(pts, dict):
+                        # his rings glow on his forearms on the ride too (the battlefield's ring_glow; given the shot
+                        # time, so the glow breathes at full strength: the battlefield's line-10 dimming is over)
+                        import dumbsday as D
+                        import touching as TC
+                        s = float(np.mean(ppm)) * CP.U
+                        D.ring_glow(lay, TC.Placed(X, Y + 928 * s, s, 0.0, bob=j.get('bob', 0.0), pts=pts,
+                                                   name='shangchi'), s, t)
                 finally:
                     V._E[0] = old
             if not backed:
