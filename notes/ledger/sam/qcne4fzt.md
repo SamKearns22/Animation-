@@ -35,3 +35,8 @@ Genuinely, no part of our current kits should produce a model that poor. You sho
 Don't delay the animatic for it but in this picture Thor's shoulder outfit clips into his cape, there's a stray line on his arm, and the bottom of his chin isn't covered by beard. Fix these problems for future models.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-19T22:26:29
+Yo, why is there a 'not fixed yet' section, there should just be a 'fixed' section
+
+Fix it but don't interrupt our current render
+
