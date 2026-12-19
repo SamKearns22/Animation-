@@ -338,7 +338,11 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
   drape), weak waves, blocky chest ends, 2's parting and length, lower crowns. False alarms: the crowd body's face,
   neck and collar (not the hair).
 - Sent: notes/commons/long-hair-practice-v2.jpg (before + three versions), long-hair-hairline-before-after.jpg.
-### Next chat (build chat 5; Opus high), after Sam's answers
+### Sam's answers (19 Dec): 1 "2" (the front-bench women get long_b, longer, in front of the shoulders); 2 "Y, apply
+to Dumbsday and existing hair kits too (in that order)"; 3 "Sure" (a new chat starts the named front-bench faces).
+Two chats opened from chat 4: the HAIRLINE ROLLOUT (tool job: Dumbsday first, then the existing hair kits) and
+BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
+### (old) Next chat (build chat 5; Opus high), after Sam's answers
 1. Sam's pick of the long cuts, and Y/N the grown hairline for every new film's solid hair (then: default `grown`
    for new cuts, kittest that a posted film's frames are unchanged).
 2. Step 5, the cast: faces from photos for the named front-benchers (Sam, 18 Dec: "go with your guesses").
