@@ -126,6 +126,11 @@ def thor_back(img, p, sp, t):
     _belt(p, edge, bottom, (30, 28, 30), back=True)
 
 
+CAPE_SPLIT = 30.0    # the cape is fixed behind the shoulder guards (Sam, 19 Dec, Thor turned: the cape's top over his
+#                      near shoulder cut across the guard, a sliver of it showing through): only cloth this far in
+#                      front of the body's middle counts as in front of him (cloth.paint's split, in kit units)
+
+
 def thor_cape(sp, j=None, secs=2.5):
     """Thor's red cape from cloth.py (the passed practice: hangs and swings by weight), settled in still air for
     `secs`: returns [(Cloth, points)] for cloth.person. Red outside, a deeper red lining."""
@@ -134,6 +139,7 @@ def thor_cape(sp, j=None, secs=2.5):
     j = j or V.standing(sp)
     fr = CL.Frame.facing(0.0, 1.45, 0.0, 0.0)
     c = CL.cape(j, length=1.12, top_w=0.72, hem_w=0.98, span=1.02, rise=55.0, colour=CAPE_RED, lining=CAPE_LINING, name='thor cape')
+    c.split = CAPE_SPLIT
     c.start(fr, j)
     c.run(lambda tt: (fr, j, np.zeros(3)), -secs, 0.0, keep=False)
     return [(c, c.body_points(fr))]
@@ -148,8 +154,10 @@ def guards(p, sh, el, wr, w, side, sp):
     ux, uy, nx, ny = dx / n, dy / n, -dy / n, dx / n
     r = w * 1.22
     end = (sh[0] + dx * 0.34, sh[1] + dy * 0.34)
-    cap = [(sh[0] + nx * r * math.cos(a) - ux * r * 1.3 * math.sin(a),
-            sh[1] + ny * r * math.cos(a) - uy * r * 1.3 * math.sin(a)) for a in [math.pi * k / 12 for k in range(13)]]
+    def sq(c):                                    # a fuller round (a squircle's): the plate covers the shoulder's
+        return math.copysign(abs(c) ** 0.6, c)    # top corners, where the turned body's back shoulder showed past it
+    cap = [(sh[0] + nx * r * sq(math.cos(a)) - ux * r * 1.3 * sq(math.sin(a)),
+            sh[1] + ny * r * sq(math.cos(a)) - uy * r * 1.3 * sq(math.sin(a))) for a in [math.pi * k / 16 for k in range(17)]]
     col = sp.get('jacket', (44, 46, 52))
     p.poly(cap + [(end[0] - nx * r * 0.96, end[1] - ny * r * 0.96), (end[0] + nx * r * 0.96, end[1] + ny * r * 0.96)],
            dk(col, 0.86), INK, 2.0)
