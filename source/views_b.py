@@ -701,33 +701,59 @@ def arm(p, j2, side, sp, shape=None):
 
 
 def short_sleeve(p, j2, side, sp):
-    """The ONE short sleeve, for every film (Sam, 19 Dec: "Steve Rogers appears to have the old boxy arms" ... "You
-    shouldn't even have access to the old straight box model, ever" ... "It shouldn't be in the kit": the old
-    straight box, its square corners standing out past the round shoulder, is gone from the kit). The sleeve is the
-    arm's own shape: as wide as the arm at the shoulder (its muscle swell included) plus the cloth's ease, a round
-    cap on the shoulder joint, narrowing to a cuff that hugs the arm halfway to the elbow. Kittest short_sleeve_round."""
-    sh0, el = j2['sh' + side], j2['el' + side]
-    end = (sh0[0] + (el[0] - sh0[0]) * 0.55, sh0[1] + (el[1] - sh0[1]) * 0.55)
-    dx, dy = end[0] - sh0[0], end[1] - sh0[1]
-    n = math.hypot(dx, dy) or 1.0
-    ux, uy = dx / n, dy / n
-    half = short_sleeve_half(sp)
-    hx, hy = -uy * half, ux * half
-    tp = 0.92                                         # the cuff hugs the arm below its biceps
-    cap = []
-    for k in range(13):                               # the half circle round the joint, away from the elbow
-        a = math.pi * k / 12
-        cap.append((sh0[0] + hx * math.cos(a) - ux * half * math.sin(a),
-                    sh0[1] + hy * math.cos(a) - uy * half * math.sin(a)))
-    quad = cap + [(end[0] - hx * tp, end[1] - hy * tp), (end[0] + hx * tp, end[1] + hy * tp)]
-    if sp.get('one_line'):                            # a new film: the cap's line only where it lies off the top's
-        root = _root_off_cloth_path(p, cap, sp['jacket'])   # own cloth (no black bar across the shoulder)
-        p.poly(quad, sp['jacket'], None)
-        p.line([cap[0], quad[-1], quad[-2], cap[-1]], INK, 2.4)    # the sides and the cuff keep their line
-        for run in root:
-            p.line(run, INK, 2.4)
-    else:
-        p.poly(quad, sp['jacket'], INK, 2.4)
+    """The ONE short sleeve, for every film (Sam, 19 Dec: "Steve Rogers appears to have the old boxy arms" ... "It
+    shouldn't be in the kit" ... "no part of our current kits should produce a model that poor ... We've built a
+    range of flowing body shapes"). Why it was poor: the sleeve was a shape pasted over a bare arm, so it never got
+    the flowing arm's join to the body, its muscle, or its rim; turned, a black sleeve on a black top was a slab.
+    Now the sleeve IS the flowing arm: the whole arm is drawn again in the top's cloth (a touch looser than the
+    skin, joined to the body as any long sleeve), and only its part above the cuff is kept, the cuff a line across
+    the arm halfway to the elbow. Kittest short_sleeve_round."""
+    import numpy as np
+    from PIL import Image
+    import body as B
+    import limbs as LB
+    img = getattr(p, 'img', None)
+    if img is None:
+        return
+    sh, el = j2['sh' + side], j2['el' + side]
+    cf = (sh[0] + (el[0] - sh[0]) * 0.55, sh[1] + (el[1] - sh[1]) * 0.55)
+    base = img.copy()
+    q = B.Pen(base, p.cam)
+    for k, v in p.__dict__.items():                    # the pen's own settings (not its picture)
+        if k not in ('img', 'd'):
+            setattr(q, k, v)
+    key = (LB._who(p.cam), id(img))
+    nkey = (LB._who(q.cam), id(base))
+    had = key in LB.BODY
+    if had:                                            # the copy joins the same body the arm joined
+        LB.BODY[nkey] = LB.BODY[key]
+    cloth = dict(sp, sleeve=sp['jacket'], arm_w=float(sp.get('arm_w') or 30.0) * SLEEVE_EASE,
+                 kit_extras=None, bangles=None)
+    try:
+        sleeved_arm(q, j2, side, cloth, 'none')
+    finally:
+        if had:
+            LB.BODY.pop(nkey, None)
+    A, Bb = np.asarray(img).astype(np.int16), np.asarray(base).astype(np.int16)
+    drawn = np.abs(A - Bb).sum(axis=2) > 0             # what the sleeve's drawing changed
+    (sx, sy), (cx, cy) = p.cam.P(*sh), p.cam.P(*cf)
+    ux, uy = cx - sx, cy - sy
+    H, W = drawn.shape
+    yy, xx = np.mgrid[0:H, 0:W]
+    keep = drawn & (((xx - cx) * ux + (yy - cy) * uy) <= 0)      # above the cuff only
+    img.paste(base, (0, 0), Image.fromarray((keep * 255).astype(np.uint8), 'L'))
+    n = math.hypot(el[0] - sh[0], el[1] - sh[1]) or 1.0     # the cuff: a line across, on the sleeve only
+    nx, ny = -(el[1] - sh[1]) / n, (el[0] - sh[0]) / n
+    r = float(cloth['arm_w']) * 1.6
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    B.Pen(lay, p.cam).line([(cf[0] + nx * r, cf[1] + ny * r), (cf[0] - nx * r, cf[1] - ny * r)], INK, 2.4)
+    m = Image.fromarray((drawn * 255).astype(np.uint8), 'L')
+    from PIL import ImageFilter, ImageChops
+    m = ImageChops.multiply(m.filter(ImageFilter.MaxFilter(3)), lay.split()[3])
+    img.paste(lay, (0, 0), m)
+
+
+SLEEVE_EASE = 1.08   # the sleeve's cloth over the bare arm's width
 
 
 def sleeve_colour(sp, yaw=None):
