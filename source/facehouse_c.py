@@ -339,6 +339,25 @@ def long_hair(p, f, L, hc, lk, kh):
 
 
 # ---------------------------------------------------------------------------------------------- glasses
+LENS_CLEAR = -0.2         # eye widths from the eye's centre line: a lens's top rim must be at least this far above
+#                           it (the open eye's upper lid), or the rim crosses the eye
+LENS_TOP = -0.45          # where a mis-measured lens's top rim is re-seated (the filed heads' frames: -0.45 to -0.84)
+
+
+def lens_rows(g):
+    """(top, bottom) of each lens in eye widths from the eye's centre line, the eye always INSIDE the lens (Sam, 20
+    Dec, the Speaker: "His eyes are not visible": his frames were measured from a photo where he looks over glasses
+    pushed down his nose: top 0.05 BELOW the eye's centre, so the top rim crossed his eyes and only a sliver showed
+    over it, gone at film size). A lens whose top rim is not above the eye's upper lid (LENS_CLEAR), or whose bottom
+    is above the eye's middle, is re-seated over the eye keeping its measured depth; every sound measure (all the other
+    filed heads) is kept exactly as it was."""
+    top, bot = float(g['top']), float(min(g['bot'], 1.0))
+    if top <= LENS_CLEAR and bot >= 0.1:
+        return top, bot
+    depth = float(g['bot']) - float(g['top'])
+    return LENS_TOP, min(LENS_TOP + depth, 1.0)
+
+
 def glasses(p, f, L, g, thin=None, view=None):
     """The measured frames (face tool: each lens's centre, width, top and bottom in eye widths) in house ink: a
     rounded box round each eye, an ink edge either side of the frame's colour, the bridge, the arms to the ears.
@@ -351,8 +370,9 @@ def glasses(p, f, L, g, thin=None, view=None):
     colr = tuple(g.get('colr', (30, 28, 30)))
     half, ew = L['ecx'], L['ew']
     lw = min(g['rim_w'], 0.17) * ew * FA.H
-    y0 = max(L['eye_y'] + g['top'] * ew, L['brow_y'] - 0.02)
-    y1 = L['eye_y'] + min(g['bot'], 1.0) * ew
+    top, bot = lens_rows(g)                                # the eye always inside the lens (Sam, 20 Dec)
+    y0 = max(L['eye_y'] + top * ew, L['brow_y'] - 0.02)
+    y1 = L['eye_y'] + bot * ew
     xi = max(half + g['cx'] * ew - g['w'] * ew / 2, 0.035)
     for sgn in (-1, 1):
         c, w = half + g['cx'] * ew, g['w'] * ew * g.get('w_k', 1.0)
@@ -401,8 +421,9 @@ def _near_arm(p, f, L, g, thin=None):
     out of sight (held on its edge), the only part of the glasses seen."""
     colr = tuple(g.get('colr', (30, 28, 30)))
     ew = L['ew']
-    y0 = max(L['eye_y'] + g['top'] * ew, L['brow_y'] - 0.02)
-    y1 = L['eye_y'] + min(g['bot'], 1.0) * ew
+    top, bot = lens_rows(g)                                # the eye always inside the lens (Sam, 20 Dec)
+    y0 = max(L['eye_y'] + top * ew, L['brow_y'] - 0.02)
+    y1 = L['eye_y'] + bot * ew
     ya = y0 + (y1 - y0) * 0.28
     lo, hi = f.visible(ya)
     for sgn in (-1, 1):
