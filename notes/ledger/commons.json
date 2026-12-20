@@ -5602,78 +5602,82 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.52,
+   "cost": 0.79,
    "src": "estimate",
    "sid": "session_01U3pKQxdggUQPrzpwRERUgr",
-   "steps": 52,
-   "hist_k": 109,
+   "steps": 62,
+   "hist_k": 118,
    "kinds": {
-    "film-file search": 4.9,
-    "tool search": 17.7,
-    "page.py": 0.9,
-    "renders": 8.6,
-    "pictures": 2.8,
-    "reading chat records": 3.8,
-    "app tools (chats, files sent)": 2.4,
-    "small shell commands (listing, moving, copying)": 0.4,
-    "reading notes": 1.6,
-    "Claude's words (thinking and writing)": 30.2,
-    "start-up reading": 20.8,
-    "messages and reminders": 6.0
+    "film-file search": 3.4,
+    "tool search": 14.6,
+    "page.py": 0.6,
+    "renders": 5.7,
+    "pictures": 2.1,
+    "reading chat records": 2.7,
+    "app tools (chats, files sent)": 1.9,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "reading notes": 1.1,
+    "reading kit code": 1.8,
+    "Claude's words (thinking and writing)": 26.7,
+    "start-up reading": 17.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 17.1,
+    "messages and reminders": 5.2
    },
    "calls": {
     "film-file search": 8,
-    "tool search": 24,
+    "tool search": 29,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
     "renders": 4,
     "pictures": 3,
-    "other": 10
+    "other": 14
    },
    "split": {
-    "usd": 1.898,
-    "total": 1.898,
+    "usd": 2.9019,
+    "total": 2.9019,
     "floor_k": 45,
     "blocks": {
-     "start-up floor": 29.0,
-     "Claude's words": 28.4,
-     "new writes": 26.6,
-     "carried history": 16.0
+     "new writes": 41.5,
+     "Claude's words": 22.4,
+     "start-up floor": 21.7,
+     "carried history": 14.3
     },
     "origins": {
-     "Claude's words": 42.0,
-     "start-up floor": 29.0,
-     "result: tool search": 9.0,
-     "messages and reminders": 8.3,
-     "result: other": 5.7,
-     "result: film-file search": 3.1,
-     "result: pictures": 2.6,
-     "result: renders": 0.2,
+     "Claude's words": 33.9,
+     "start-up floor": 21.7,
+     "cache re-write": 21.7,
+     "result: tool search": 7.4,
+     "messages and reminders": 6.6,
+     "result: other": 4.2,
+     "result: film-file search": 2.3,
+     "result: pictures": 1.9,
+     "result: renders": 0.1,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 29.0,
-     "writing code": 14.5,
-     "commands": 11.3,
-     "thinking": 10.0,
-     "reading chat records": 6.2,
-     "our hooks (start-up, checks after each step)": 6.1,
-     "reading notes": 3.4,
-     "looking at pictures": 2.6,
-     "reading kit code": 2.6,
-     "helper and chat prompts": 2.3,
-     "writing notes": 2.1,
-     "reading film code": 1.9,
-     "the app's notices and reminders": 1.8,
-     "renders": 1.7,
-     "messages to Sam": 1.7,
-     "reading guides": 1.4,
-     "background-job notices": 0.4,
-     "start-up and handover tools": 0.3,
-     "app tools (chats, files sent)": 0.3,
+     "start-up reading (rules, tools, first files)": 21.7,
+     "memory lapses (re-paying for the whole chat)": 21.7,
+     "writing code": 11.6,
+     "commands": 8.6,
+     "thinking": 7.6,
+     "our hooks (start-up, checks after each step)": 4.9,
+     "reading chat records": 4.5,
+     "writing notes": 2.7,
+     "reading kit code": 2.7,
+     "reading notes": 2.5,
+     "looking at pictures": 1.9,
+     "helper and chat prompts": 1.9,
+     "messages to Sam": 1.6,
+     "reading film code": 1.4,
+     "the app's notices and reminders": 1.4,
+     "renders": 1.2,
+     "reading guides": 1.0,
+     "background-job notices": 0.3,
+     "start-up and handover tools": 0.2,
+     "app tools (chats, files sent)": 0.2,
      "git and saving": 0.2,
-     "running checks and tools": 0.2
+     "running checks and tools": 0.1
     },
     "leftover": 0.0
    },
@@ -5685,25 +5689,25 @@
      [
       "source/facepick.py",
       3.7,
-      0.0509
+      0.0576
      ],
      [
       "source/commons_cast.py",
       1.7,
-      0.0247
+      0.0278
      ],
      [
       "notes/commons/construction-plan.md",
       0.9,
-      0.0131
+      0.0147
      ],
      [
       "notes/commons.md",
       0.2,
-      0.0033
+      0.0038
      ]
     ],
-    "base_pct": 22.2
+    "base_pct": 17.4
    },
    "search": {
     "show": 0,
@@ -5711,12 +5715,13 @@
      "no show": 8
     },
     "other": {
-     "other": 5,
+     "other": 6,
      "shared:handover.py": 2,
-     "film notes": 6,
+     "film notes": 7,
      "shared:facepick.py": 8,
      "guides": 2,
-     "shared:people_parts.py": 1
+     "shared:people_parts.py": 1,
+     "shared:limits.py": 3
     },
     "ticked": 0,
     "edited film code": true,
@@ -6008,6 +6013,51 @@
       "git diff --stat story/ && git diff story/commons-page.md | head -20",
       "",
       982
+     ],
+     [
+      51,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "picture\\|image\\|png\\|jpg\\|review/np\\|critique\\|nametest\\|exempt\\|session_id\\|age",
+      "",
+      2769
+     ],
+     [
+      52,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py source/data/critique source/nametest.py",
+      "review/np",
+      "",
+      3772
+     ],
+     [
+      54,
+      "other",
+      "shared:limits.py",
+      "notes/commons.md .claude/hooks/limits.py notes/commons/construction-plan.md",
+      "python3 - <<'EOF' p='notes/commons.md' s=open(p).read() old=\"asked again in plai",
+      "",
+      961
+     ],
+     [
+      55,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "git status --short | head -5; python3 - <<'EOF' p='notes/commons.md' s=open(p).r",
+      "",
+      140
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      66
      ]
     ]
    },
