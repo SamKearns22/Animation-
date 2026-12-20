@@ -46,3 +46,18 @@ Why fewer notes is the whole game on cost: across the 17 ledgers with 10+ chats,
 - Likeness gate: it passed 8 of 9 heads Sam failed 7 of; no measure that agrees with Sam is proven to exist yet.
 - Framing size: "too distant" came back three times, but Sam said N to the size tool on 18 Dec (vetoed-lessons-job 7).
 - The animatic-5 batch (~20 notes) is missing from the saved message log; cause not found.
+
+## Where things stand (the ONE handover)
+- **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
+- **Next, chat 1 (Opus, high; tool job, ledger name dumbsday-lessons):** build and verify, in order: 1 (turns() reads
+  Sam's typed messages, drops seeds; kittest on a record shaped like session 8421f59b's: origin "human", promptSource
+  "sdk"); 3 (template TITLE = (); finish.py no sign-off unless asked, flag kept as --signoff; rulebook ~161 corrected;
+  the two kittests updated); 5 (ready.card lists a new film's person with no build word; rule-history's stale lines
+  corrected); 4 (listening from word timings carrying out the rule-94 pick; film keys win; unison.py on named groups).
+  Each: a kittest that fails the old way and passes the new; proof on Dumbsday's own data (its notes now counted, a
+  listener's head on a Dumbsday frame). Then chat 2: point 2 (one kit route: lists and flag-off branches out, kittest
+  old_sides_only_for_finished_films over every list and unwaivable, Milburn test moved to freeze recut, re-baselines
+  named; freeze.py check on the posted films). Then chat 3: run this exercise again (Sam's question of 20 Dec in
+  notes/ledger/sam/ksvpgemc.md, independent rounds, only certain points) and send Sam the result.
+- **Needs Sam:** nothing until chat 3's result (Lost/Added lines for anything a change takes away).
+- **Read:** this file only; guides/job-packs.md "Tool job" if it exists.
