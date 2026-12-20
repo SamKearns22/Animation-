@@ -585,12 +585,24 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
   sinks up to 8 points 9 mm+ into him as he sits (7.96-8.58 s; hidden under him at phone size) and drifts 0.6-1.1 cm
   a drawing 0.55-0.7 s after the "Order" arm stops (5.25-5.38 s: the side the arm lifted settling back). A body-wide
   damping change (1.5-3) only moved these about (tried, reverted).
+- Parked, not merged (chat 9 fixed Sam's note 8 at the same time as chats 10-11; their fix is the main line):
+  branch claude/commons-build-9 holds chat 9's other way, to borrow from if useful: sitting `Seat.solids(j)` (a
+  chair's solids from the numbers that draw it), cloth `person(under=)` (the chair's near arm drawn again over
+  cloth inside the chair), cloth friction (GRIP, STICK, STICK_TAUT, sat-on cloth held), gown `still_faults()` (a
+  check that cloth is still while the body is). Its chair test v2 there had no "moving without reason" faults left.
 ### Next chat (build chat 12; Opus high; the LAST the chain allows: lineage depth 8 of 8)
 1. Sam's answers on chair test v3 in chat 11's messages (and chat 10's, in case he answered v2 there); each its own
    row in notes/commons.md. Fix his notes in the tools.
 2. If none yet: build order step 6's other half, the PM / Opposition leader at the box (one short test), which does
    not wait on the chair. Before ending, say in the handover that the chain's next chat must be opened fresh by Sam
    (depth limit), and ask him in the closing message.
+- LATE MESSAGE (chat 10 sent it at 01:43; it reached this chat only after the push): "build chat 9 is still running
+  and fixing the same chair note in parallel: do not change gown.py, cloth.py, sitting*.py or facehouse_c.py until
+  chat 9 says both are merged". This chat had already changed gown.py (only that file). Chat 9 was told exactly what
+  changed and asked to merge the main line into its work; chat 12 was told to keep off those files until chat 9
+  says it's merged.
+- Chat 9's answer (02:26): no clash; the main line (chats 10 and 11) stands; chat 9's own gown version is parked
+  unmerged on claude/commons-build-9; it told chat 12 it may work on the gown files.
 
 ## Build chat 12 (20 Dec, opened by chat 11; the LAST the chain allows, lineage depth 8 of 8)
 - Sam's answers on chair test v3: NONE (chat 11's and chat 10's typed messages read: none after v3 was sent). No new
