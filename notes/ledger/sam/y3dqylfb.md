@@ -58,3 +58,7 @@ At the end: push to the main line and the chat's own branch, then run python3 so
 
 Please also continue Dumbsday lessons
 
+### 2026-12-20T11:45:10
+Can we make it so that kit tests are done once the work is complete? And I don't think the Domesday work is complete yet. It really slows everything down if we run a 90-minute kit test in the middle of work.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
