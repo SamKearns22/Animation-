@@ -596,3 +596,5 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
   chat 9 says both are merged". This chat had already changed gown.py (only that file). Chat 9 was told exactly what
   changed and asked to merge the main line into its work; chat 12 was told to keep off those files until chat 9
   says it's merged.
+- Chat 9's answer (02:26): no clash; the main line (chats 10 and 11) stands; chat 9's own gown version is parked
+  unmerged on claude/commons-build-9; it told chat 12 it may work on the gown files.
