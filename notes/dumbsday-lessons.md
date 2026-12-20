@@ -188,3 +188,19 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   plus chat 1's Lost/Added lines.
 - **Needs Sam:** nothing until chat 3's result.
 - **Read:** this file only ("Chat 2c" and this section); guides/job-packs.md "A tool job".
+
+## Chat 2d (20 Dec, Sonnet): the once-only run
+- 0: tip_switch_off_unchanged fixed: its Huang test drew on a 600x700 canvas and drew nothing (blank = same hash), so the
+  old switch never showed. On the film's 1080x1920 canvas the old code's switch changes all 3 views; today none. Green.
+- 1: kittests --stale (400 run, 42 min): 55 reds. 4 were already marked; 15 are red on 6b31c082d too (marked known,
+  "other work"); **29 are green at 6b31c082d and red now = made red by the one kit route; marked out-of-date, NOT yet
+  updated to old_way/old_picture** (arm_judged_against_the_head arms_one_outline_by_default back_clip
+  back_head_ends_at_nape back_neck_flares balaclava_every_view body_check_headless crowd_pool disguise_worn_over
+  facehouse_walliams_kit_person facehouse_whole_head fold_stub grin_small_same grin_turned_in_proportion
+  head_moves_not_comic held_over_or_behind_the_head lashes_ride_the_lid long_hair_one_piece old_seated_legs_refused
+  open_collar_from_the_side print_never_on_collar r22_arm_proportions rib_band_is_the_hem side_collar_on_body
+  solid_room_lists_only_seen_touches standing_legs_part_in_the_kit tie_real_width turned_smile_widens wolf_house_line).
+  Next job: update each as chat 2c did (old_way/old_picture), by name.
+- 2: freeze check: blessed, brexit-is-done, disgraced, dwpd, milburn, patriots5, protest-tiers, huangderful, vetoed ok;
+  grand-theft-autism LOOK (same-time diff 33.3, best 22.0 at 13.8 s: needs a look); coplifting NOT DRAWN (its save
+  e9ea63a72 is not in this copy; no frame_image).
