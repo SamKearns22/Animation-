@@ -16,3 +16,6 @@ And sign off text: Followers ASSEMBLE
 And then final render
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-20T03:54:08
+Move onto final with these fixes
+
