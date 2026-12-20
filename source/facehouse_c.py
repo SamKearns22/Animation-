@@ -352,10 +352,18 @@ def lens_rows(g):
     is above the eye's middle, is re-seated over the eye keeping its measured depth; every sound measure (all the other
     filed heads) is kept exactly as it was."""
     top, bot = float(g['top']), float(min(g['bot'], 1.0))
-    if top <= LENS_CLEAR and bot >= 0.1:
-        return top, bot
-    depth = float(g['bot']) - float(g['top'])
-    return LENS_TOP, min(LENS_TOP + depth, 1.0)
+    if not (top <= LENS_CLEAR and bot >= 0.1):
+        depth = float(g['bot']) - float(g['top'])
+        top, bot = LENS_TOP, min(LENS_TOP + depth, 1.0)
+    k = float(g.get('down', 0.0))                          # reading glasses low on the nose, looked OVER (the
+    if k > 0:                                              # Speaker looking up from his papers): the top rim slid
+        lo = LENS_LOW                                      # below the open eye's lower lid, never across the eye
+        top, bot = top + (lo - top) * k, bot + (min(lo + (bot - top) * 0.8, LENS_LOW_BOT) - bot) * k
+    return top, bot
+
+
+LENS_LOW = 0.30           # eye widths below the eye's centre line: a lowered lens's top rim, under the lower lid
+LENS_LOW_BOT = 1.30       # and its bottom no lower than this (on the nose, above the mouth)
 
 
 def glasses(p, f, L, g, thin=None, view=None):

@@ -519,3 +519,37 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    question: already Y).
 2. Fix the chair test's (a)-(c) in the tools (gown/sitting), then (d) papers, (e) lowered glasses; re-run, look at
    phone size and full size; gown critique hunt 2 on the fixed sheet and the test frames together.
+
+## Build chat 10 (20 Dec, opened by chat 9)
+- Sam's message in chat 9 (note 8, row 8): "Gown clips through chair, it is drawn over chair. It is moving without
+  reason when he's sat down. Once fixed continue build". The picture guard question was already Y (row 4).
+- Start warnings (other work, not this film's): propose.py/plangate.py Stop hooks never seen running; FREEZE counts
+  (6 -> 15, 0 -> 29); film/coplifting off its save; practice clips in no film (the commons chair test clips too: a
+  test, not a film's video). This chat loaded no finished film's file and swapped no kit step. Branches: none listed.
+- FIXED in the tools (all new behaviour switched on only for the gown: older films' capes come out pixel-identical,
+  checked against the save's cloth.py):
+  - cloth.py `hide` (paint/layer/person): gown behind a solid box the set draws (the chair's near arm, seat, back)
+    is cut away inside that box's outline, found per point by the ray to the lens (hidden_depth), the edge between
+    points, the box's own ink edge left showing. gown.chair_boxes: the chair's solids at the size sitting.Seat DRAWS
+    it (they had lain 22 units inside the drawn arms).
+  - cloth.py `grip` (friction on the seat), `_push_boxes_mem` (a point goes back out the face it came in by),
+    `body_last` (sleeves: the arm has the last word; points under the arm flickered 10 units a drawing), and the
+    new check: cloth still moving 0.5 s after the body's pins AND solids stopped is a fault ("moved ... while the
+    body held still").
+  - (a) he steps forward 0.18 m off the chair after standing and back before sitting (gown._step): the gown hangs
+    clear of the seat. (c) the reading bow is a nod (READ_NOD 8: the neck's most, the eyes the rest).
+    (d) papers: gown.hold_papers, an A4 sheaf held by the left hand all through (read in both hands on the lap,
+    hanging by his side standing), drawn by grips.held. (e) facehouse lens_rows `down`: reading glasses slid below
+    the eye (top rim 0.30 eye widths under its centre); the Speaker's set from his bow (looking up = over them).
+  - The sleeve's seam band (two rows) is held, not one: seam-to-row stretches fell from 82-220% everywhere to
+    the moments below. Two cut changes tried and reverted (worse).
+- Gown critique round 2 hunt 2: 5 faults; fixed: the test clip's framing (the Order hand left the frame), the
+  sheet's seated views in his green chair (speaker-gown-v3.jpg). False alarms: glasses (he wears them), grey gown /
+  no waistcoat or lanyard (house lift; kit limit). Left: sheet captions small. Gate cleared (`fixed`).
+- STILL OPEN (named to Sam as a Checks line): the sleeves still read as stretched at a few moments: under the
+  holding arm while seated reading (77%, a few cm at the armpit, held still, not seen at phone size), and peaks as he
+  stands, pushes down and sits (to 216% at 6.4 s). Wants: a sleeve cut whose armhole and tube rows match (a flat
+  pattern) instead of the 3D guess. (f) the chair is still the kit armchair in green.
+### Next chat (build chat 11; Opus high)
+1. Sam's answers on chair test v2 (animations/commons-speaker-chair-test-v2.mp4).
+2. The sleeve's flat-pattern cut (above) if Sam's notes allow; then carry on the build order (section 7).

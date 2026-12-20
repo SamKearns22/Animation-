@@ -7712,19 +7712,42 @@
      "1-2 P15: the profile eye is too small at this size. A full-size crop of the side faces would show it.",
      "1-2 P6: the hands are tiny and I can't tell if one is lost in the sleeve. A full-size hand crop would show it."
     ]
+   },
+   {
+    "round": 2,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-20",
+    "hunt": 2,
+    "faults": 5,
+    "cant_tell": 3,
+    "open": [
+     "1-2 P4: all standing and seated figures wear round gold glasses; the reference Speaker wears none in these views. Only the reading moments of panel 3 should hav",
+     "1,3 A1 P2: \"arm out calling order\" and \"flat hand pressing down\" do not read. Panel 1 views 5-6 show arms at the sides or a hand holding the gown open. Panel 3 ",
+     "2 A2: the chair is red-brown; the reference chair is dark green. Panel 3 uses green, so the two panels disagree.",
+     "1-2 A1: the captions over each view are too small to read at phone size. I could not read a single word.",
+     "1-3 A2: the reference gown is full black and closed over a black waistcoat, with a green lanyard and a bright patterned blue tie. Ours is dark grey, open over a",
+     "2 P7: front view shows two round shapes at lap level, which could be knee balls or hands. A full-size crop of the lap would show it.",
+     "3 P7: moments 2-3 are meant to be \"stepped forward off the chair\", but the figure still overlaps the chair. A full-size crop of the feet would show whether the ",
+     "1-3 P14: eyes sit behind glasses at this size. A full-size face crop would show whether the pupils stay inside the eyes."
+    ],
+    "fixed": "chair test reframed so the Order hand and the push-down show; the sheet's seated views in his green chair; captions bigger",
+    "left": [
+     "1-2 A1: the captions over each view are too small to read at phone size. I could not read a single word."
+    ]
    }
   ],
   "lines": {
    "A2": {
-    "faults": 12,
-    "false": 0
+    "faults": 14,
+    "false": 1
    },
    "O3": {
     "faults": 2,
     "false": 0
    },
    "P2": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "S5": {
@@ -7740,8 +7763,8 @@
     "false": 0
    },
    "P4": {
-    "faults": 16,
-    "false": 1
+    "faults": 17,
+    "false": 2
    },
    "P3": {
     "faults": 4,
@@ -7788,7 +7811,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 2,
+    "faults": 4,
     "false": 1
    },
    "P11": {
