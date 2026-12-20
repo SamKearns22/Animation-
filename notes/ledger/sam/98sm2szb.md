@@ -28,3 +28,6 @@ WHY. I left you to do this overnight, you said it would take 70 minutes and that
 ### 2026-12-20T10:19:22
 Honestly unacceptable
 
+### 2026-12-20T10:23:46
+You need to ensure that all future animatics and final renders have updates at 25%, 50% and 75%. This should never have happened. You should have been able to pick up on the fact that nothing was working and responded to it really quickly. It's just unacceptable.
+
