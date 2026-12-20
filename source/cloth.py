@@ -196,6 +196,49 @@ def _push_threads(P, I, J, A, B, Rr, skin):
 
 
 @njit(cache=True)
+def _push_boxes_mem(P, C, H, skin, M):
+    """As _push_boxes, but a point that got inside goes back out through the face it came in by (M: per point and
+    box, bit k set for each face it was outside of last step, k = axis*2 + (0 on the + side, 1 on the - side); -1 not
+    yet seen). Pushed out by
+    the NEAREST face, a sleeve coming down onto a chair's arm was split round both sides of it and stretched 160%
+    (Commons chair test, 20 Dec)."""
+    n = 0
+    for i in range(P.shape[0]):
+        for b in range(C.shape[0]):
+            ox, oy, oz = P[i, 0] - C[b, 0], P[i, 1] - C[b, 1], P[i, 2] - C[b, 2]
+            hx, hy, hz = H[b, 0] + skin, H[b, 1] + skin, H[b, 2] + skin
+            dx, dy, dz = abs(ox) - hx, abs(oy) - hy, abs(oz) - hz
+            if dx < 0 and dy < 0 and dz < 0:
+                m = M[i, b]
+                # the faces it was outside of last step; of those, out through the one it is least deep behind
+                best, f = 1e18, -1
+                for k in range(6):
+                    if m >= 0 and not (m >> k) & 1:
+                        continue
+                    ax = k // 2
+                    o = ox if ax == 0 else (oy if ax == 1 else oz)
+                    hh = hx if ax == 0 else (hy if ax == 1 else hz)
+                    pen = hh - o if k % 2 == 0 else hh + o
+                    if pen < best:
+                        best, f = pen, k
+                ax = f // 2
+                sg = 1.0 if f % 2 == 0 else -1.0
+                hh = hx if ax == 0 else (hy if ax == 1 else hz)
+                P[i, ax] = C[b, ax] + sg * hh
+                n += 1
+            else:
+                m = 0
+                if dx >= 0:
+                    m |= 1 if ox >= 0 else 2
+                if dy >= 0:
+                    m |= 4 if oy >= 0 else 8
+                if dz >= 0:
+                    m |= 16 if oz >= 0 else 32
+                M[i, b] = m
+    return n
+
+
+@njit(cache=True)
 def _push_boxes(P, C, H, skin):
     n = 0
     for i in range(P.shape[0]):
@@ -301,6 +344,9 @@ class Cloth:
         self.pins = [r * self.cols + c for r, c in pins]
         self.pin_at = pin_at
         self.front_ok = front_ok
+        self.body_last = False                          # True: pushed out of its solids after the threads each step
+        self.grip = 0.0                                 # friction where it rests on a solid, per step (0: none, as
+        #                                                 every film before the Commons gown was made)
         self.ink_w = ink_w
         p = CLOTHS[kind]
         self.bend_k, self.drag, self.damp = p['bend'], p['drag'], p['damp']
@@ -359,6 +405,7 @@ class Cloth:
         self.V = None
         self.t = 0.0
         self.log = []                                           # per drawing: (t, worst stretch, inside, jump)
+        self.still_log = []                                     # (t, pins' most movement, cloth's most), when grip
 
     def tether(self):
         """Each free point tied to the pin at the top of its own column: no further than the cloth's length down it."""
@@ -439,8 +486,15 @@ class Cloth:
             U[~free] = frame.to_body(Xn[~free])
             Uf = np.ascontiguousarray(U[free])
             _push_caps(Uf, A, B, Rr, SKIN / K)
+            Uc = Uf.copy() if self.grip else None
             if len(Cb):
-                _push_boxes(Uf, Cb, Hb, SKIN / K)
+                if self.grip:                           # (the Commons gown on: films before keep their push)
+                    mem = getattr(self, '_boxmem', None)
+                    if mem is None or mem.shape != (len(Uf), len(Cb)):
+                        mem = self._boxmem = np.full((len(Uf), len(Cb)), -1, np.int64)
+                    _push_boxes_mem(Uf, Cb, Hb, SKIN / K, mem)
+                else:
+                    _push_boxes(Uf, Cb, Hb, SKIN / K)
             U[free] = Uf
             X0 = Xn
             Xn = frame.to_world(U)
@@ -449,8 +503,22 @@ class Cloth:
             # contact soaks up most of a push (cloth is carried by a moving leg, never kicked off it: the first
             # walk flung the cape 75 cm back and stretched it 18%); CONTACT_KEEP of it stays as speed
             self.Xp[moved] += (1.0 - CONTACT_KEEP) * (Xn[moved] - X0[moved])
+            if self.grip:                               # friction: cloth resting on something slides only when
+                fi = np.flatnonzero(free)               # pulled (no grip: a gown on a seat crept and fanned out
+                on_box = np.zeros(len(Xn), bool)        # sideways while he sat still: Commons chair test v1)
+                on_box[fi[np.any(np.abs(Uf - Uc) > 1e-6, axis=1)]] = True
+                self.Xp[on_box] = Xn[on_box] - (Xn[on_box] - self.Xp[on_box]) * (1.0 - self.grip)   # the chair
+                #   stands still (on the body no grip: held to the pins' speed, a sleeve on a swinging forearm
+                #   was dragged back and stretched 220%)
             Xn[self.pins] = frame.to_world(self.pin_at(j))
             _limit(Xn, self.W, self.I, self.J, self.L, STRAIN_CAP, 6)   # after the body's push too
+        if self.body_last:                              # the body has the last word: a point the seam pulls into the
+            U = frame.to_body(Xn)                       # arm and the arm pushes out, each winning in turn, flickered
+            Uf = np.ascontiguousarray(U[free])          # 10 units a drawing while he sat still (chair test, 20 Dec)
+            _push_caps(Uf, A, B, Rr, SKIN / K)
+            U[free] = Uf
+            Xn = frame.to_world(U)
+            Xn[self.pins] = frame.to_world(self.pin_at(j))
         self.X = Xn
 
     def run(self, frame_at, t0, t1, wind=(0, 0, 0), gravity=(0, -G, 0), fps=24, sub=SUB, keep=True):
@@ -494,6 +562,15 @@ class Cloth:
             mv = np.linalg.norm(self.X - prev, axis=1)
             pin_mv = float(np.max(mv[self.pins])) if self.pins else 0.0
             jump = float(np.max(mv)) - pin_mv
+            if self.grip:                               # still body, moving cloth (Sam, 20 Dec, the Speaker sat
+                vb = np.linalg.norm(self.X[self.pins].mean(axis=0) - prev[self.pins].mean(axis=0))   # still:
+                ends = frame.to_world(np.concatenate([A, B]))                                     # "moving
+                pc = getattr(self, '_last_caps', None)                                           # without
+                body_mv = pin_mv if pc is None or pc.shape != ends.shape else max(               # reason"); the
+                    pin_mv, float(np.max(np.linalg.norm(ends - pc, axis=1))))                    # body still: its
+                self.still_log.append((self.t, body_mv, float(np.max(mv[self.W > 0])) - vb))     # pins and solids
+        if self.grip:
+            self._last_caps = frame.to_world(np.concatenate([A, B]))
         self._last = self.X.copy()
         return (self.t, st, int(inside), jump)
 
@@ -511,7 +588,22 @@ def faults(cloth, where=''):
             bad.append('jumped %.2f m' % jump)
         if bad:
             out.append('%s%s %.2f s: %s' % (where, cloth.name, t, ', '.join(bad)))
+    still_since = None
+    for t, pin_mv, mv in getattr(cloth, 'still_log', ()):
+        if pin_mv >= STILL_PIN:
+            still_since = None
+            continue
+        still_since = t if still_since is None else still_since
+        if mv > CREEP_MAX and t - still_since >= STILL_FOR:
+            out.append('%s%s %.2f s: moved %.1f cm while the body held still' % (where, cloth.name, t, mv * 100))
     return out
+
+
+STILL_PIN = 0.001           # m a pin moves in one drawing (1/24 s) for the body to count as still
+STILL_FOR = 0.5             # s the body has held still before the cloth must have stopped (a swing settling after
+#                             a move has a cause; still moving half a second later it has none)
+CREEP_MAX = 0.006           # m any cloth point may then move in a drawing (15 cm a second): more is the cloth
+#                             moving by itself (checked on cloths with grip: the Commons gown on, 20 Dec)
 
 
 def on_body(U, j):
@@ -712,17 +804,17 @@ def _smooth_grid(U, rows, cols, k=3):
     return cr(cr(G0, 0), 1)
 
 
-def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None):
+def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None, hide=()):
     """The part of the cloths' picture behind the body's middle ('behind': drawn before the person) or in front of it
     ('front': after). The whole cloth is painted and inked ONCE (paint), then split by which faces each pixel came
     from, so the cut between the two layers carries no line of its own (the first cape: stair steps there)."""
     from PIL import Image
     key = (id(L), view_deg, size, split, pw, tuple(id(c) for c, _ in cloths),
-           tuple(float(U.sum()) for _, U in cloths))
+           tuple(float(U.sum()) for _, U in cloths), repr(hide))
     if _PAINTED.get('key') != key:
         _PAINTED.clear()
         _PAINTED['key'] = key
-        _PAINTED['pic'] = paint(cloths, L, view_deg, size, ss, split, pw)
+        _PAINTED['pic'] = paint(cloths, L, view_deg, size, ss, split, pw, hide)
     rgba, lay = _PAINTED['pic']
     out = rgba.copy()
     out[lay != (1 if part == 'behind' else 2)] = 0
@@ -732,7 +824,57 @@ def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None):
 _PAINTED = {}
 
 
-def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
+def hidden_by(P, hide, view_deg):
+    """Which body-frame points (kit units) are hidden from the camera behind one of the solid boxes `hide` ((centre,
+    half sizes), body frame): the ray from the point towards the lens (views.project: screen x and y kept, depth
+    rising) passes through a box. A chair's arm, seat or back drawn by the set: cloth behind it is not drawn over it."""
+    if not len(hide):
+        return np.zeros(len(np.asarray(P).reshape(-1, 3)), bool)
+    return hidden_depth(P, hide, view_deg) > 0
+
+
+def hidden_depth(P, hide, view_deg):
+    """How far (kit units along the ray to the lens) each point's ray runs inside the nearest-hiding box: + hidden,
+    - clear (so the hidden edge can be found BETWEEN points, not on whole faces: stair steps otherwise)."""
+    import views as V
+    P = np.asarray(P, float).reshape(-1, 3)
+    best = np.full(len(P), -1e9)
+    a = math.radians(view_deg)
+    n = np.array([-math.sin(a), -V._E[0], math.cos(a)])
+    for c, h in hide:
+        c, h = np.asarray(c, float), np.asarray(h, float)
+        t0 = np.full(len(P), 1e-6)
+        t1 = np.full(len(P), 1e9)
+        ok = np.ones(len(P), bool)
+        for k in range(3):
+            lo, hi = c[k] - h[k] - P[:, k], c[k] + h[k] - P[:, k]
+            if abs(n[k]) < 1e-9:
+                ok &= (lo <= 0) & (hi >= 0)
+                continue
+            ta, tb = lo / n[k], hi / n[k]
+            t0 = np.maximum(t0, np.minimum(ta, tb))
+            t1 = np.minimum(t1, np.maximum(ta, tb))
+        best = np.maximum(best, np.where(ok, np.clip(t1, -1e6, 1e6) - t0, -1e9))
+    return best
+
+
+def _hull(pts):
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    def half(seq):
+        h = []
+        for q in seq:
+            while len(h) >= 2 and ((h[-1][0] - h[-2][0]) * (q[1] - h[-2][1]) -
+                                   (h[-1][1] - h[-2][1]) * (q[0] - h[-2][0])) <= 0:
+                h.pop()
+            h.append(q)
+        return h
+    lo, hi = half(pts), half(reversed(pts))
+    return lo[:-1] + hi[:-1]
+
+
+def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None, hide=()):
     """The cloths as one RGBA picture and a layer map (1 behind the body's middle, 2 in front, 0 none): each point
     through views.project at the drawn view (with the kit's ELEV), then the person's own Local L (scale, place,
     mirror). Fills: outer colour where the face looks at us, lining where it looks away (each patch cut exactly along
@@ -763,18 +905,21 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                 S[r, c] = L.P(sx, sy)
                 D[r, c] = d
         mir = L.P(1.0, 0.0)[0] < L.P(0.0, 0.0)[0]
+        Hd = hidden_depth(Gs.reshape(-1, 3), hide, view_deg).reshape(R2, C2) if len(hide) else np.full((R2, C2), -1.0)
         if not taper:
             F = _facing(S, Gs, mir, L)
             for r in range(R2 - 1):
                 for c in range(C2 - 1):
                     vs = [(r, c), (r, c + 1), (r + 1, c + 1), (r + 1, c)]
                     for outer in (True, False):
-                        poly = _clip_sign([(S[v], F[v], D[v]) for v in vs], outer, 1)
+                        poly = _clip_sign([(S[v], F[v], D[v], Hd[v]) for v in vs], outer, 1)
                         for front in (False, True):
                             q = _clip_sign(poly, front, 2, getattr(cl, 'split', split))
                             if len(q) >= 3:
                                 dmean = sum(pt[2] for pt in q) / len(q)
-                                faces.append((dmean, ci, outer, front, [tuple(pt[0] * ss) for pt in q]))
+                                hq = _clip_sign(q, True, 3) if len(hide) else []
+                                hd = [tuple(pt[0] * ss) for pt in hq] if len(hq) >= 3 else None
+                                faces.append((dmean, ci, outer, front, [tuple(pt[0] * ss) for pt in q], hd))
             folds.append((ci, _fold_lines(S, D, F) + _edge_lines(S, D, F, sides=not wrap), cl))
             continue
         for r in range(R2 - 1):
@@ -787,14 +932,21 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                 quad = [m0 + (S[r, c] - m0) * tw0, m0 + (S[r, c + 1] - m0) * tw0,
                         m1 + (S[r + 1, c + 1] - m1) * tw, m1 + (S[r + 1, c] - m1) * tw]
                 dmean = (D[r, c] + D[r, c + 1] + D[r + 1, c] + D[r + 1, c + 1]) / 4
-                faces.append((dmean, ci, True, dmean >= getattr(cl, 'split', split), [tuple(q * ss) for q in quad]))
+                faces.append((dmean, ci, True, dmean >= getattr(cl, 'split', split), [tuple(q * ss) for q in quad],
+                              False))
     order = [getattr(cl, 'over', 0) for cl, _ in cloths]     # a cloth that passes through another (a sleeve through
     faces.sort(key=lambda f: (order[f[1]], f[0]))               # its gown: no cloth-on-cloth contact) drawn wholly over
     #                                                             (over 1) or under (-1) it; far first within each
-    for dmean, ci, outer, front, q in faces:
+    hid = Image.new('L', (W * ss, H * ss), 0) if len(hide) else None
+    dh = ImageDraw.Draw(hid) if hid is not None else None
+    for dmean, ci, outer, front, q, hd in faces:
         dl.polygon(q, fill=1 + 2 * ci + (0 if outer else 1))
         dd.polygon(q, fill=int(dmean + 10000))
         dy_.polygon(q, fill=2 if front else 1)
+        if dh is not None:
+            dh.polygon(q, fill=0)                    # a nearer face covers what was hidden under it
+            if hd:
+                dh.polygon(hd, fill=255)
     labs = np.array(lab)
     deps = np.array(dep)
     lays = np.array(lyr)
@@ -842,6 +994,22 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                     keep = []
             if len(keep) >= 2:
                 g.line(keep, fill=INK + (255,), width=fw, joint='curve')
+    if hid is not None:                              # cloth behind a solid the set draws (a chair's near arm):
+        from scipy.ndimage import binary_dilation    # cut away inside that solid's outline (widened by half a pen,
+        sil = Image.new('L', (W * ss, H * ss), 0)     # so the solid's own ink edge shows), where the cloth seen is
+        ds = ImageDraw.Draw(sil)                      # behind it
+        for c, h in hide:
+            corners = [tuple(L.P(*V.project((c[0] + sx * h[0], c[1] + sy * h[1], c[2] + sz * h[2]), view_deg)[0]))
+                       for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+            hl = _hull([(x * ss, y * ss) for x, y in corners])
+            if len(hl) >= 3:
+                ds.polygon(hl, fill=255)
+        hm, sm = np.array(hid) > 0, binary_dilation(np.array(sil) > 0, iterations=max(1, lw))
+        seen = (labs > 0) & ~hm                       # cloth in front of the solid: kept, with its ink
+        cut = sm & binary_dilation(hm, iterations=lw + 1) & ~seen   # the hidden cloth's own outline ink too
+        a = np.array(out)
+        a[cut] = 0
+        out = Image.fromarray(a)
     rgba = np.array(out.resize((W, H), Image.LANCZOS))
     lay_small = np.array(Image.fromarray(lays).resize((W, H), Image.NEAREST))
     return rgba, lay_small
@@ -873,7 +1041,7 @@ def _clip_sign(pts, keep_pos, slot, at=0.0):
             out.append(a)
         if ia != ib:
             u = fa / (fa - fb)
-            out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u))
+            out.append(tuple(a[k] + (b[k] - a[k]) * u for k in range(len(a))))
     return out
 
 
@@ -932,7 +1100,7 @@ def binary_near(m, r):
     return binary_dilation(m, iterations=max(1, r))
 
 
-def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, **kw):
+def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, hide=(), **kw):
     """views.person with cloths (a list of (Cloth, kit-unit points in this body's frame)): the part behind the body's
     middle drawn first (j['pre']), the rest over the finished person. Returns what views.person returns."""
     import body as B
@@ -945,13 +1113,13 @@ def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, **kw):
     def pre(p, j2, view):
         box['L'] = p.cam
         lw = p.w(4)
-        lay = layer(cloths, p.cam, view_deg, img.size, 'behind', split=split, pw=lw)
+        lay = layer(cloths, p.cam, view_deg, img.size, 'behind', split=split, pw=lw, hide=hide)
         img.alpha_composite(lay)
     j['pre'] = list(j.get('pre', [])) + [pre]
     out = V.person(img, cam, x, y, s, sp, t, yaw, j, **kw)
     if 'L' in box and any(c.front_ok for c, _ in cloths):
         lay = layer([(c, U) for c, U in cloths if c.front_ok], box['L'], view_deg, img.size, 'front', split=split,
-                    pw=B.Pen(img, box['L']).w(4))
+                    pw=B.Pen(img, box['L']).w(4), hide=hide)
         img.alpha_composite(lay)
     del Image
     return out

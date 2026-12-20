@@ -122,17 +122,38 @@ def sleeve(j, side, colour=GOWN, lining=LINING, rows=11, cols=14):
             wob = 1.0 + 0.25 * min(1.0, 3 * f) * math.cos(5 * ang)       # seeds a few folds; the cloth settles them
             rest[r, c] = mid + a * (r * dl) + rad * wob * (math.cos(ang) * u + math.sin(ang) * v)
     rest[0] = top
-    cl = CL.Cloth(rest, [(0, c) for c in range(cols)], ring, 'gown', colour, lining, 'sleeve' + side, wrap=True)
+
+    def seam(jj):
+        # the armhole seam and its facing, a band one row deep sewn into the gown: both rows held (only the seam
+        # held, the arm's solid pushed the row under it away from it, threads a few cm long stretched 80-220% as he
+        # stood, sat and reached: chair test v1 fault b)
+        r0 = ring(jj)
+        sh_ = np.array(V.leaned(tuple(jj['sh' + side]), jj.get('lean', 0.0)), float)
+        el_ = np.array(V.leaned(tuple(jj['el' + side]), jj.get('lean', 0.0)), float)
+        a_ = (el_ - sh_) / (np.linalg.norm(el_ - sh_) + 1e-9)
+        r1 = _on_arm(r0 + a_ * dl, jj, side)
+        return np.concatenate([r0, r1])
+    rest[1] = seam(j)[cols:]
+    cl = CL.Cloth(rest, [(0, c) for c in range(cols)] + [(1, c) for c in range(cols)], seam, 'gown', colour, lining,
+                  'sleeve' + side, wrap=True)
     cl.side = side
     cl.solids = arm_solids(side)
+    cl.body_last = True
     cl.ink_apart = True
     return cl
+
+
+GRIP = 0.15                         # wool on leather and on his suit: the share of its sliding lost each step where
+#                                     it rests (none: the gown crept over the seat and fanned out: chair test v1)
 
 
 def gown(j, colour=GOWN, lining=LINING):
     b = body(j, colour, lining)
     b.ink_apart = True
-    return [b, sleeve(j, 'L', colour, lining), sleeve(j, 'R', colour, lining)]
+    out = [b, sleeve(j, 'L', colour, lining), sleeve(j, 'R', colour, lining)]
+    for cl in out:
+        cl.grip = GRIP
+    return out
 
 
 def settle(cloths, frame_at, secs, pre=3.0):
@@ -144,6 +165,7 @@ def settle(cloths, frame_at, secs, pre=3.0):
         cl.start(fr0, j0)
         cl.run(lambda t: (fr0, j0, np.zeros(3)), -pre, 0.0, keep=False)
         cl.log.clear()
+        cl.still_log.clear()
         out[cl.name] = cl.run(frame_at, 0.0, secs) if secs > 0 else [(0.0, cl.body_points(fr0))]
         bad += CL.faults(cl)
     return out, bad
@@ -196,19 +218,35 @@ def seated(sp, kind='armchair', seat=None):
     import sitting as ST
     seat = seat or ST.Seat(kind)
     j = ST.realize(sp, seat, ST.spec_upright(sp, seat))
-    ys = seat.surface()
-    depth = (seat.front - seat.rear) / 2
-    zc = (seat.front + seat.rear) / 2
-    boxes = [((0.0, ys + 60.0, zc), (seat.width + 40.0, 60.0, depth)),                       # the seat
-             ((0.0, ys - seat.back_top / 2, -140.0), (seat.width + 40.0, seat.back_top / 2, 38.0))]   # the back,
-    #                                     its face 102 behind the hips: behind the torso's solid (its back at about -90)
-    if seat.arms:
-        for sx in (-1, 1):
-            boxes.append(((sx * (seat.width + 40.0), ys - seat.arms / 2, zc), (18.0, seat.arms / 2, depth)))
+    boxes, hide = chair_boxes(seat, j)
 
     def frame(yaw):
-        return CL.Frame.facing(0.0, (ST.FLOOR - j['bob']) * CL.K, 0.0, yaw, boxes)
+        f = CL.Frame.facing(0.0, (ST.FLOOR - j['bob']) * CL.K, 0.0, yaw, boxes)
+        f.hide = hide
+        return f
     return j, frame
+
+
+def chair_boxes(seat, j):
+    """The chair as solid boxes in the seated body's frame (kit units, (centre, half sizes)), each the size the
+    sitting kit DRAWS it (sitting.Seat.draw): the seat and its base, the two arms, the back. `boxes` the gown must
+    stay out of; `hide` the same boxes for drawing: gown behind one of them is cut away where the chair shows (chair
+    test v1, Sam 20 Dec: "Gown clips through chair, it is drawn over chair": the gown's arm solids lay 22 units
+    inside the drawn arms, and the gown in front of the body was drawn over the chair's near arm)."""
+    ys = seat.surface()                          # the seat's top (sitting.Seat.draw: top)
+    w = seat.width
+    floor = ys + seat.h
+    depth = (seat.front - seat.rear) / 2
+    zc = (seat.front + seat.rear) / 2
+    base = ((0.0, (ys + floor - 30.0) / 2, zc), (w + 50.0, (floor - 30.0 - ys) / 2, depth))
+    arms = [((sx * (w + 25.0), ys - (seat.arms - 10.0) / 2, zc), (25.0, (seat.arms + 10.0) / 2, depth))
+            for sx in (-1, 1)] if seat.arms else []
+    bz = min(-86.0, j.get('_back_face', -86.0))
+    back_drawn = ((0.0, ys - (seat.back_top + 8.0) / 2, bz - 30.0), (w + 50.0, (seat.back_top - 8.0) / 2, 30.0))
+    back_solid = ((0.0, ys - seat.back_top / 2, -140.0), (w + 50.0, seat.back_top / 2, 38.0))   # its face 102
+    #                    behind the hips: behind the torso's solid (its back at about -90; the drawn face at -86 is
+    #                    inside it, where no cloth can lie)
+    return [base, back_solid] + arms, [base, back_drawn] + arms
 
 
 def speaker_chair():
@@ -233,9 +271,120 @@ def _arm_target(j, side, k, goal):
     return tuple(here + (np.array(goal, float) - here) * k)
 
 
+PAPER_W, PAPER_H = 138.0, 195.0     # an A4 sheaf (0.21 x 0.297 m) in kit units
+READ_NOD = 8.0                      # nod units reading his papers: the neck's most (5) and the eyes the rest down
+#                                     (head_dy 30 barely read as a bow: chair test v1 fault c)
+
+
+def _unit(v):
+    v = np.asarray(v, float)
+    return v / (np.linalg.norm(v) or 1.0)
+
+
+def paper_frame(j, m):
+    """The papers as a rigid sheet held by the LEFT hand: (centre, across, up the page), torso frame. m 1: read in
+    both hands on the lap, the page tipped up to his face; m 0: hanging from the left hand by his side (standing).
+    The sheet always moves with the left hand (never floats free of it)."""
+    import grips
+    hL = np.array(grips.hand_centre(j, 'L'), float)
+    u_r, v_r = np.array([1.0, 0.0, 0.0]), _unit((0.0, -0.6, 0.8))
+    off_r = u_r * PAPER_W * 0.45 + v_r * PAPER_H * 0.15            # from the left grip to the sheet's middle
+    u_h, v_h = np.array([0.0, 0.0, 1.0]), np.array([0.0, -1.0, 0.0])
+    off_h = np.array([0.0, PAPER_H * 0.38, 12.0])
+    u = _unit(u_h + (u_r - u_h) * m)
+    v = _unit(v_h + (v_r - v_h) * m)
+    v = _unit(v - u * float(u @ v))
+    return hL + off_h + (off_r - off_h) * m, u, v
+
+
+READ_AT = (0.0, 372.0, 178.0)       # the sheet's middle reading on his lap (hands at the lap's front, 0.27 m apart)
+
+
+def _grips(c, u, v):
+    """The two hands' contact points on the sheet's sides, a little below its middle."""
+    return (tuple(c - u * PAPER_W * 0.45 - v * PAPER_H * 0.15), tuple(c + u * PAPER_W * 0.45 - v * PAPER_H * 0.15))
+
+
+def hold_papers(j, sp, kL, kR):
+    """The papers in his hands: the left hand moved a share kL of the way to its grip on the sheet read on the lap,
+    the right hand a share kR to the other side (both by views.arm_to: every bone keeps its length); the sheet drawn
+    from the left hand (grips.held: hidden by his body where behind it, the hand over it)."""
+    import grips
+    import people_parts as PPt
+    V = PPt.V
+    u_r, v_r = np.array([1.0, 0.0, 0.0]), _unit((0.0, -0.6, 0.8))
+    gl, gr = _grips(np.array(READ_AT), u_r, v_r)
+    if kL > 0:
+        V.arm_to(j, 'L', _arm_target(j, 'L', kL, gl), 'down', 'fist')
+    c, u, v = paper_frame(j, kR)
+    if kR > 0:
+        V.arm_to(j, 'R', _arm_target(j, 'R', kR, _grips(c, u, v)[1]), 'down', 'fist')
+    lean = j.get('lean', 0.0)
+    corners = [c + u * (sx * PAPER_W / 2) + v * (sy * PAPER_H / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+    def draw(p, j2):
+        yaw = j2['yaw']
+        P = [V.project(V.leaned(tuple(q), lean), yaw)[0] for q in corners]
+        p.poly(P, (250, 250, 246), INK_C, 2.2)
+        n = np.cross(u, v)
+        if V.project(V.leaned(tuple(c + n * 10), lean), yaw)[1] > V.project(V.leaned(tuple(c), lean), yaw)[1]:
+            for k in range(6):                                     # the printed names, on the face we see
+                y = PAPER_H * (0.36 - 0.13 * k)
+                e = 0.36 if k % 2 else 0.30
+                a = V.project(V.leaned(tuple(c - u * PAPER_W * 0.36 + v * y), lean), yaw)[0]
+                b = V.project(V.leaned(tuple(c + u * PAPER_W * e + v * y), lean), yaw)[0]
+                p.line([a, b], (150, 150, 160), 2.6)
+    grips.held(j, 'L', sp, draw, at=tuple(c))
+    if kR > 0.5:
+        grips.held(j, 'R', sp, lambda p, j2: None)                 # the right hand drawn over the sheet too
+    j['_paper'] = (c, u, v)
+    return j
+
+
+INK_C = (30, 26, 28)
+
+
+def glasses_down(sp, k):
+    """The Speaker's reading glasses, low on his nose: k 1 his eyes over the top rim (looking up at the House over
+    them), 0 through the lenses (reading, head bowed). A copy of his face settings with the glasses' 'down' share
+    (facehouse_c.lens_rows); the people kit draws the copy."""
+    kh = dict(sp['kit_house'])
+    if not kh.get('glasses'):
+        return sp
+    kh['glasses'] = dict(kh['glasses'], down=float(k))
+    return dict(sp, kit_house=kh)
+
+
+def _step(sp, spec, u, dist, back=False):
+    """One small step straight forward (or back: `back`) by `dist`, the right foot then the left, each lifted as it
+    moves, the body carried over them (the Speaker steps off his chair's front so his gown hangs clear of the seat:
+    chair test v1 fault a)."""
+    import sitting as ST
+    s = dict(spec)
+    k = 1.0 - u if back else u
+    win = {'R': (0.0, 0.55), 'L': (0.4, 0.95)} if not back else {'L': (0.0, 0.55), 'R': (0.4, 0.95)}
+    feet = dict(s.get('feet') or {})
+    up = {}
+    for sd in 'LR':
+        a, b = win[sd]
+        f = ST.seg(u, a, b)
+        kk = 1.0 - f if back else f
+        x, z = feet[sd]
+        feet[sd] = (x, z + dist * kk)
+        up[sd] = 20.0 * math.sin(math.pi * f)
+    s['feet'] = feet
+    s['foot_up'] = up
+    s['dz'] = s.get('dz', 0.0) + dist * ST.ease(k if not back else k)
+    return s
+
+
+STEP = 120.0                        # 0.18 m: the step off the chair
+
+
 def chair_moves(sp, seat=None):
-    """The Speaker's chair moves (section 5, "The Speaker"): reading his papers (head down), looks up, stands, the
-    open hand out ("Order"), the flat hand pushed down ("sit down"), sits again, head back down. pose(t) -> j, SECS."""
+    """The Speaker's chair moves (section 5, "The Speaker"): reading his papers (head bowed, through his glasses),
+    looks up over them, stands and steps forward off the chair, the open hand out ("Order"), the flat hand pushed
+    down ("sit down"), steps back and sits again, head back down to the papers. pose(t) -> (j, sp at t), SECS."""
     import sitting as ST
     import people_parts as PPt
     V = PPt.V
@@ -244,8 +393,9 @@ def chair_moves(sp, seat=None):
     order = (sw + 140, 190.0, 170.0)                     # as arm_out: out to the side at chest height
     push_hi, push_lo = (sw + 90, 300.0, 230.0), (sw + 90, 390.0, 210.0)   # palm flat, pressed down in front
     up = ST.spec_upright(sp, seat)
-    T_UP, T_DN = 2.4, 7.1
-    secs = 9.6
+    T_UP, T_DN = 2.4, 7.3
+    S_FWD, S_BACK = (3.5, 4.1), (6.6, 7.2)
+    secs = 9.8
 
     def sm(t, a, b):
         return ST.ease(min(1.0, max(0.0, (t - a) / (b - a))))
@@ -257,25 +407,32 @@ def chair_moves(sp, seat=None):
             spec = ST.stand_up(sp, seat, (t - T_UP) / ST.DUR['stand_up'])
         elif t < T_DN:
             spec = ST.stand_up(sp, seat, 1.0)
+            if t >= S_BACK[0]:
+                spec = _step(sp, spec, min(1.0, (t - S_BACK[0]) / (S_BACK[1] - S_BACK[0])), STEP, back=True)
+            elif t >= S_FWD[0]:
+                spec = _step(sp, spec, min(1.0, (t - S_FWD[0]) / (S_FWD[1] - S_FWD[0])), STEP)
         elif t < T_DN + ST.DUR['sit_down']:
             spec = ST.sit_down(sp, seat, (t - T_DN) / ST.DUR['sit_down'])
         else:
             spec = dict(up)
         j = ST.realize(sp, seat, spec)
-        read = 1.0 - sm(t, 1.6, 2.3) + sm(t, 8.8, 9.4)   # head bowed over the papers, then up, then down again
-        j['head_dy'] = j.get('head_dy', 0.0) + 30.0 * read
-        k_out = sm(t, 3.9, 4.5) * (1 - sm(t, 5.6, 6.0))
-        k_push = sm(t, 5.6, 6.0) * (1 - sm(t, 6.7, 7.1))
+        read = 1.0 - sm(t, 1.6, 2.3) + sm(t, 9.0, 9.6)   # head bowed over the papers, then up, then down again
+        j['nod'] = j.get('nod', 0.0) + READ_NOD * read
+        k_out = sm(t, 4.1, 4.7) * (1 - sm(t, 5.7, 6.1))
+        k_push = sm(t, 5.7, 6.1) * (1 - sm(t, 6.8, 7.2))
         if k_out > 0 or k_push > 0:
-            pr = sm(t, 6.0, 6.35) * (1 - sm(t, 6.35, 6.7) * 0.5)
+            pr = sm(t, 6.1, 6.45) * (1 - sm(t, 6.45, 6.8) * 0.5)
             push = tuple(np.array(push_hi) + (np.array(push_lo) - np.array(push_hi)) * pr)
             goal = push if k_push >= k_out else order
             V.arm_to(j, 'R', _arm_target(j, 'R', max(k_out, k_push), goal), 'down', 'palm')
-        return j
+        kL = 1.0 - sm(t, T_UP + 0.1, T_UP + 0.6) + sm(t, T_DN + 0.9, T_DN + 1.5)   # the left hand keeps the papers;
+        kR = 1.0 - sm(t, T_UP, T_UP + 0.3) + sm(t, T_DN + 1.3, T_DN + 1.9)          # the right lets go to stand
+        hold_papers(j, sp, kL, kR)
+        return j, glasses_down(sp, 1.0 - read)
     return pose, secs, seat
 
 
-def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
+def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920), only=None):
     """The chair moves drawn as a clip (12 drawings a second), the gown worked out over the whole move."""
     import subprocess
     import tempfile
@@ -288,17 +445,24 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
     j0, _ = seated(sp, seat=seat)
     _, box_frame = seated(sp, seat=seat)
     boxes0 = box_frame(yaw).boxes
+    hide0 = box_frame(yaw).hide
     bob0 = j0['bob']
 
+    def moved(bxs, j, back=0.0):
+        return [((c[0], c[1] + (bob0 - j['bob']), c[2] - j.get('dz', 0.0) - back), h) for c, h in bxs]
+
     def frame_of(j, back=0.0):
-        bx = [((c[0], c[1] + (bob0 - j['bob']), c[2] - j.get('dz', 0.0) - back), h) for c, h in boxes0]
-        return CL.Frame.facing(0.0, (ST_FLOOR() - j['bob']) * CL.K, -j.get('dz', 0.0) * CL.K, yaw, bx)
+        f = CL.Frame.facing(0.0, (ST_FLOOR() - j['bob']) * CL.K, -j.get('dz', 0.0) * CL.K, yaw, moved(boxes0, j, back))
+        f.hide = moved(hide0, j, back)
+        return f
 
     cache = {}
 
     import sitting as ST
     stand_j = ST.realize(sp, seat, ST.stand_up(sp, seat, 1.0))
-    PRE, DOWN = 4.0, ST.DUR['sit_down']
+    DOWN = ST.DUR['sit_down']
+    PRE = 2.0 + DOWN + 2.5          # 2.5 s still in the chair before the clip (0.7 s left the gown still settling
+    #                                 as the clip began: Sam 20 Dec, "It is moving without reason when he's sat down")
 
     def at(t):
         # Before the clip (t < 0) he puts the gown on standing, the chair is slid in behind him and he sits down in it,
@@ -316,7 +480,7 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
                     j, back = j0, 0.0
                 cache[key] = (frame_of(j, back), j)
             else:
-                j = pose(t)
+                j = pose(t)[0]
                 cache[key] = (frame_of(j), j)
         return cache[key]
     cloths = gown(stand_j)
@@ -328,6 +492,7 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
         cl.log.clear()
         cl.run(at, -PRE, 0.0, keep=False)
         cl.log.clear()
+        cl.still_log.clear()
         sims[cl.name] = cl.run(at, 0.0, secs)
         bad += CL.faults(cl)
     tmp = tempfile.mkdtemp()
@@ -335,18 +500,30 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
     n = int(secs * fps)
     for i in range(n):
         t = i / fps
-        j = pose(t)
+        if only is not None and not any(abs(t - o) < 0.5 / fps for o in only):
+            continue
+        j, spt = pose(t)
         k = min(len(sims[cloths[0].name]) - 1, int(round(t * 24)))
         img = Image.new('RGBA', size, (236, 233, 226, 255))
         splits(cloths, j, view_deg)
         pts = [(cl, sims[cl.name][k][1]) for cl in cloths]
-        CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2, 700, 1.15, sp, t, yaw, j, pts)
+        CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2 - 120, 760, 0.95, spt, t, yaw, j, pts,
+                  hide=moved(hide0, j))
         img.convert('RGB').save('%s/f%04d.png' % (tmp, i))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', tmp + '/f%04d.png',
-                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-vf', 'scale=540:960', out], check=True)
-    print(out)
+    if only is None:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', tmp + '/f%04d.png',
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-vf', 'scale=540:960', out], check=True)
+        print(out)
     print('\n'.join(bad) or 'cloth: no faults')
     return tmp, bad
+
+
+def _font(size):
+    from PIL import ImageFont
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
 
 
 def ST_FLOOR():
@@ -370,7 +547,8 @@ def still(sp, j, yaw, frame=None, size=(1080, 1920), secs=0.0, cloths=None, sims
     view_deg, _ = V.drawn_snap(yaw)
     splits(cloths, j, view_deg)
     pts = [(cl, sims[cl.name][-1][1]) for cl in cloths]
-    CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2, 560, 1.15, sp, 0.0, yaw, j, pts)
+    CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2, 560, 1.15, sp, 0.0, yaw, j, pts,
+              hide=getattr(fr, 'hide', ()))
     return img.convert('RGB'), bad
 
 
@@ -380,7 +558,7 @@ def sheet(out):
     V = PPt.V
     sp = _speaker()
     j0 = V.standing(sp)
-    js, sframe = seated(sp)
+    js, sframe = seated(sp, seat=speaker_chair())     # his own green chair (the kit's red armchair read as wrong)
     tiles, bad = [], []
     for label, j, yaw, fr in (('front', j0, 0.0, None), ('turned', j0, 45.0, None), ('side', j0, 90.0, None),
                               ('back', j0, 180.0, None), ('"Order": arm out', arm_out(sp, j0), 0.0, None),
@@ -395,7 +573,7 @@ def sheet(out):
     g = ImageDraw.Draw(s)
     for i, (label, im) in enumerate(tiles):
         s.paste(im.resize((W, H)), (i * W, 40))
-        g.text((i * W + 10, 12), label, fill=(20, 20, 20))
+        g.text((i * W + 10, 6), label, fill=(20, 20, 20), font=_font(26))   # readable at phone size
     s.save(out, quality=88)
     print(out)
     print('\n'.join(bad) or 'cloth: no faults')
