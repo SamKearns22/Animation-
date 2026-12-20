@@ -10,6 +10,7 @@ MAP
                     average. Faults: a man with no movement of his own; two men whose movements match (correlation
                     over lim) at any offset up to max_lag frames: the same move a moment later is still the same move
                     (the old walking boat: one walk for all, each at his own moment, read as a machine)
+  named_faults(head_of, names, t0, t1) .. named people in one shot: no two heads turning together (Dumbsday lessons 4)
   LIM ............. the line (0.8: shoulder_tower.unison_faults' own, set on the practice tower: men 2-5 95% alike)
 
 The tower's own check (shoulder_tower.unison_faults) is the zero-offset case of this one (move to shared: chat 13
@@ -60,3 +61,23 @@ def faults(sig, lim=LIM, max_lag=0, names=None, fps=12):
                 when = 'at the same time' if lag == 0 else f'{abs(lag) / fps:.2f} s apart'
                 out.append(f'{nm[i]} and {nm[m]} move in unison ({100 * c:.0f}% alike, {when})')
     return out
+
+
+def named_faults(head_of, names, t0, t1, fps=12, lim=LIM):
+    """Dumbsday lessons 4 (Sam's Y, 20 Dec): named people in one shot (not only a crowd) must not turn their heads
+    together. head_of(who, t) -> head yaw in degrees. Compared on the turning itself (degrees a frame, a clear turn
+    about 1), at the same moment: Dumbsday's line-up turned in perfect sync. A person who never turns is no fault
+    here (a held look, or Sam's "still" pick)."""
+    n = max(4, int((t1 - t0) * fps))
+    ts = [t0 + i / fps for i in range(n)]
+    sig, keep = [], []
+    for w in names:
+        y = np.array([float(head_of(w, t) or 0.0) for t in ts])
+        v = np.diff(y) / 4.0
+        if np.sqrt((v ** 2).mean()) >= STILL:
+            sig.append(v[:, None])
+            keep.append(w)
+    if len(sig) < 2:
+        return []
+    return [f.replace('his own', 'their own') for f in faults(np.array(sig), lim, 0, keep, fps)
+            if 'no move of' not in f]

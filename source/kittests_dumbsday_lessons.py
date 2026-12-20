@@ -105,3 +105,106 @@ def _title_ink(B, title):
     img = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
     B.title_lines(img, title, cap=116, top=310)
     return img.getbbox() is not None
+
+
+@test
+def card_names_person_with_no_build():
+    """Dumbsday lessons 5 (Sam's Y, 20 Dec): Dumbsday's ten heroes had height and sex only (19 Dec, 20:34, save
+    312fbdc64) until Sam saw the coaster; a missing build word silently gives the house shape and no gate said so.
+    The readiness card (ready.card, the film being made only) now has a cast line naming each person with no build:
+    on that day's people file it names all ten, on today's none; the old card (no cast line) named nobody."""
+    import subprocess
+    import ready
+    old = subprocess.run(['git', '-C', os.path.dirname(HERE), 'show', '312fbdc64:story/dumbsday-people.txt'],
+                         capture_output=True, text=True).stdout
+    if not old:
+        return False, 'save 312fbdc64 not in this copy (git fetch the main line)'
+    bad = []
+    then, now = ready.no_build('dumbsday', old), ready.no_build('dumbsday')
+    if len(then) != 10:
+        bad.append(f'19 Dec people file: named {then}, want all 10')
+    if now:
+        bad.append(f"today's people file: named {now}, want none")
+    p = os.path.join(tempfile.mkdtemp(prefix='kt-build-'), 'p.txt')
+    import people
+    real = people.people_file
+    people.people_file = lambda film: p               # a made-up film: its people file is the 19 Dec one
+    open(p, 'w', encoding='utf-8').write(old)
+    try:
+        lines = [x for x in ready.card('kt_no_such_film') if 'cast:' in x]
+    finally:
+        people.people_file = real
+    if not (lines and lines[0].startswith('NOT READY') and 'thor' in lines[0]):
+        bad.append(f'the card does not name them: {lines}')
+    return not bad, '; '.join(bad) or f'card names {len(then)} with no build on 19 Dec, none today; the old card had no cast line'
+
+
+@test
+def listeners_turn_to_the_speaker():
+    """Dumbsday lessons 4 (Sam's Y, 20 Dec): Sam picked "glances at whoever speaks" (Q4, 18 Dec), yet the line-up's
+    heads turned in perfect sync (moves file of 19 Dec 16:45, save 33fffd952: shot 1's turns 100% alike) and were
+    fixed by hand in the film's own file. On that day's shot 1: (old) the hand keys trip the named-group unison
+    check; (new) with its head keys taken out and `listen: glance` written, the kit turns the listeners to Steve as he
+    speaks, each toward him (look_at's side), in their own time: no two alike; Steve stays at rest on his own line;
+    a block that keeps its own `keys head_yaw` is drawn from them (the film's keys win); no pick: the kit turns no one."""
+    import re
+    import subprocess
+    import acting as A
+    import listening as L
+    import unison as U
+    import dumbsday as M
+    old_text = subprocess.run(['git', '-C', os.path.dirname(HERE), 'show', '33fffd952:story/dumbsday-moves.txt'],
+                              capture_output=True, text=True).stdout
+    if not old_text:
+        return False, 'save 33fffd952 not in this copy (git fetch the main line)'
+    film = A.film_side('dumbsday')
+    a, c = film['span']('s1')
+    bad = []
+    old = A.parse(old_text)
+    names = sorted({b['who'] for b in old['shots'].values() if b['shot'] == 's1'})
+    f_old = U.named_faults(lambda w, t: A.head_yaw_at(old, film, 's1', w, t), names, a, c)
+    if not f_old:
+        bad.append('the old hand keys did not trip the unison check (the test cannot tell them apart)')
+    keep = 'thor'                                       # one block keeps its own head keys: they must win
+    out, cur = [], None
+    for ln in old_text.splitlines():
+        m = re.match(r'## (\w+): (\w+)', ln)
+        if m:
+            cur = m.groups()
+        if ln.startswith('keys head_yaw') and cur and cur[0] == 's1' and cur[1] != keep:
+            continue
+        out.append(ln)
+    new = A.parse('listen: glance\n' + '\n'.join(out))
+    L._CACHE.clear()
+    f_new = U.named_faults(lambda w, t: A.head_yaw_at(new, film, 's1', w, t), names, a, c)
+    if f_new:
+        bad.append(f'with the kit: {f_new[:3]}')
+    s, e = M.LINES[0]['start'], M.LINES[0]['end']
+    turned, due = 0, 0
+    lines = [x for x in L.speech(film) if x[1] > a - 1.0 and x[0] < c]
+    for w in L.turners([x for x in names if x != 'steve'], [x[2] for x in lines].index('steve')):
+        if w == keep:
+            continue
+        rest = M.look_at('s1', w, None, s)
+        want = M.look_at('s1', w, 'steve', s) - rest
+        got = max((A.head_yaw_at(new, film, 's1', w, t) - rest for t in [s + i * 0.1 for i in range(int((e - s) / 0.1))]),
+                  key=abs)
+        if abs(want) > 6:
+            due += 1
+            if abs(got) > L.SWAY + 1 and got * want > 0:
+                turned += 1
+            else:
+                bad.append(f'{w} did not turn to Steve (turned {got:.0f}; Steve is {want:.0f} off their rest)')
+    if not due:
+        bad.append('nobody this line was due to turn (the test proves nothing)')
+    st = [abs(A.head_yaw_at(new, film, 's1', 'steve', t) - M.look_at('s1', 'steve', None, s)) for t in (s + 0.8, e - 0.3)]
+    if max(st) > L.SWAY + 0.5:
+        bad.append(f'Steve turned during his own line ({max(st):.1f})')
+    t = s + 1.5
+    if abs(A.head_yaw_at(new, film, 's1', keep, t) - A.head_yaw_at(old, film, 's1', keep, t)) > 0.01:
+        bad.append(f"{keep}'s own keys did not win")
+    bare = A.parse('\n'.join(out))
+    if any(A._listen(bare, film, 's1', w, t) is not None for w in names):
+        bad.append('with no pick the kit still turned someone')
+    return not bad, '; '.join(bad) or (f'old hand keys: {len(f_old)} pairs alike; kit: none alike, {turned} turned to '
+                                       f'Steve, he stayed at rest, the kept keys won')

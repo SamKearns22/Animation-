@@ -302,6 +302,11 @@ def parse(text):
                 out['places'][name] = _place(rest)
             elif kind == 'body':
                 out['body'][name] = _channels(rest)
+            elif kind == 'listen':                  # Dumbsday lessons 4: Sam's rule-94 pick, carried out by the kit
+                import listening
+                if rest not in listening.PICKS:
+                    raise ValueError(f'moves: listen {rest!r}: one of {", ".join(listening.PICKS)}')
+                out['listen'] = rest
             else:
                 raise ValueError(f'moves: unknown library line {line!r}')
             continue
@@ -1143,10 +1148,72 @@ def person(desc, film, key, t):
             sp[c] = eyes[c]
     sp.update(ex)
     hy = j.pop('head_yaw', None)
+    if not any(kl['ch'] == 'head_yaw' for kl in b['keys']):     # the film's own keys win (Dumbsday lessons 4)
+        hy = _listen(desc, film, shot, who, t, hy)
     hy = hy if hy is not None and abs(hy) > 0.5 else None
     if mark is None:
         mark = film['mark'](shot, who)
     return sp, mark, yaw, j, hy
+
+
+def _listen(desc, film, shot, who, t, hy=None):
+    """The kit's listening turn (listening.py) carrying out the film's `listen:` pick, added to any head yaw a
+    gesture gave; hy unchanged when the film has no pick."""
+    import listening
+    if not desc.get('listen'):
+        return hy
+    gk = ('_group', shot)
+    if gk not in desc:
+        desc[gk] = tuple(sorted({b['who'] for b in desc['shots'].values() if b['shot'] == shot} |
+                                set((film.get('listeners') or (lambda s: ()))(shot))))
+    v = listening.head(film, shot, who, t, desc['listen'], desc[gk])
+    return hy if v is None else v + (hy or 0.0)
+
+
+def listener(film_name, shot, who, t):
+    """The head yaw for a person the moves file has no block for in this shot (a silent hero standing in the
+    line-up), or None: so the film's people with no block of their own listen too."""
+    desc, film = _LISTEN.get(film_name) or _LISTEN.setdefault(film_name, (load(film_name), film_side(film_name)))
+    return _listen(desc, film, shot, who, t)
+
+
+_LISTEN = {}
+
+
+def listen_faults(film_name):
+    """Pre-flight (Dumbsday lessons 4): the named people in each shot must not turn their heads together
+    (unison.named_faults, on what is drawn: the block's own keys or the kit's turns), and a film with a `listen:`
+    pick must hand the kit look_at (else the pick is never carried out)."""
+    path = os.path.join(ROOT, 'story', f'{film_name}-moves.txt')
+    if not os.path.exists(path) or film_name not in FILMS:
+        return []
+    desc, film = load(film_name), film_side(film_name)
+    out = []
+    if desc.get('listen') in ('glance', 'watch') and 'look_at' not in film:
+        out.append(f"LISTEN: {film_name}'s moves file picks listen: {desc['listen']}, but the film's acting side "
+                   "hands the kit no look_at(shot, who, other, t): nobody turns (listening.py)")
+    import unison
+    for shot in film.get('shot_names') or []:
+        names = sorted({b['who'] for b in desc['shots'].values() if b['shot'] == shot} |
+                       set((film.get('listeners') or (lambda s: ()))(shot)))
+        if len(names) < 2:
+            continue
+        a, c = film['span'](shot)
+        fn = film.get('head_yaw_of') or (lambda s, w, t: head_yaw_at(desc, film, s, w, t))
+        out += [f'UNISON {shot}: ' + f for f in unison.named_faults(lambda w, t: fn(shot, w, t), names, a, c)]
+    return out
+
+
+def head_yaw_at(desc, film, shot, who, t):
+    """The head yaw the moves give `who` at t (the block's keys, else the kit's listening turn; 0 when neither)."""
+    key = block_key(shot, who, desc['shots'])
+    if key in desc['shots'] and desc['shots'][key]['who'] == who:
+        b = block_for(desc, key)
+        kl = [k for k in b['keys'] if k['ch'] == 'head_yaw']
+        if kl:
+            return channel(desc, film, key, 'head_yaw', t)
+    v = _listen(desc, film, shot, who, t)
+    return 0.0 if v is None else v
 
 
 # A deadpan film (Coplifting, Sam 10 Dec: "some parts not appropriate or too much"): the set's slight faces still
