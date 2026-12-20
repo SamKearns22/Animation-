@@ -102,7 +102,7 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   way (6b31c082d, kept in notes/learn/dumbsday-lessons/route-probe-before.json): under a finished name 15 of 15
   differ, by hand 14 of 15; and the old kit's new-film drawings equal today's, 14 of 14. kitmarks.NEVER_KNOWN: it
   can never be marked known.
-- Proof on Dumbsday (24 frames, old code vs new, pixel for pixel): 18 identical; the 6 that differ are all Doctor
+- Proof on Dumbsday (24 frames, old code vs new, pixel for pixel): 14 identical; the 10 that differ are all Doctor
   Doom, whom Dumbsday builds in its own code: he was the lesson's fault itself (not loaded through people.load, so
   the old drawing): now shaped shoes instead of round lumps, R22 arm widths. For Sam: "Added: Doom on the newest kit".
 - Found, not this job's: freeze registry names coplifting.mp4's save e9ea63a72, which is not in this copy; the
@@ -125,7 +125,7 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   patriots5, protest-tiers, huangderful, coplifting, vetoed (each drawn from its saved copy and matched to the post).
 - **Then chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in notes/ledger/sam/ksvpgemc.md,
   independent rounds, only certain points) and send Sam the result, with: "Added: Doctor Doom drawn by the newest kit
-  (shaped shoes, not round lumps; the arm's width) in 6 of 24 sample frames; Dumbsday's other people unchanged",
+  (shaped shoes, not round lumps; the arms' width, on the ground and on the coaster) in 10 of 24 sample frames; Dumbsday's other people unchanged",
   plus chat 1's Lost/Added lines.
 - **Needs Sam:** nothing until chat 3's result.
 - **Read:** this file only; guides/job-packs.md "A tool job".
