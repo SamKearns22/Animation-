@@ -372,3 +372,19 @@ Sam said: "N. We make new topical satirical films." Every film is a new topical 
 series or sequel. Read the "recurring series" advice above and in research/roadmap-10k.md (Stage 1) as overruled.
 Sam added: "Sometimes we do recurring characters but we don't force it. We let the ideas and the current events come to
 us." So a character can come back when the news brings them back (Patriots, the Met officers), never planned in because a film did well.
+
+## Snapshot: Sun 20 Dec 2026, 21:41 (Coplifting; TikTok Studio Video analysis; Sam's phone screen)
+
+| Film | Posted | Age | Length | Views | Avg watch (share) | Watched in full | Likes /100 | Shares /1,000 | Saves /1,000 | Comments /1,000 | New followers (/1,000) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Coplifting | Fri 18 Dec, 5:19pm | 52 h | 51.8 s | 100.4K | 24.1 s (47%) | 17.32% | 7.1 | 13.0 | 5.2 | 1.4 | 116 (1.2) |
+
+Raw numbers: 7,153 likes, 139 comments, 1,306 shares, 519 saves, total play time 690 h 58 m. Daily chart peaks at about
+83K views in one day.
+
+Reading (Claude, 20 Dec):
+- First TikTok film past 100K: five times Bingo Bingo (20.2K), the old best. 116 new followers from one film (Patriots 3,
+  the old best, brought 45).
+- It got better as it spread: average watch 23.1 s to 24.1 s and full views 16.3% to 17.3% since day 1, where films usually
+  slip as they reach colder crowds. Shares rose from 9.0 to 13.0 per 1,000: the sharing is what is carrying it.
+- Still the weak spot: followers per 1,000 fell from 1.6 to 1.2 (target 3+), and comments are 1.4 per 1,000 (target 5+).
