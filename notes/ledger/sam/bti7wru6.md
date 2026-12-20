@@ -108,3 +108,6 @@ Why would our characters use an 'older' anything? The rule is that we are always
 ### 2026-12-20T00:03:25
 Does it need every frame redone? The whole 70 mins?
 
+### 2026-12-20T00:03:51
+Alrighty.
+
