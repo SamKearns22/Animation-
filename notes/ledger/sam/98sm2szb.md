@@ -55,3 +55,6 @@ It's not noticeable in line up shots, what if just fixed on close up?
 ### 2026-12-20T16:29:03
 1. And make it 1x2
 
+### 2026-12-20T16:29:15
+1.2x
+
