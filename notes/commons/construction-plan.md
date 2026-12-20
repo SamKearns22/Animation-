@@ -869,6 +869,11 @@ from eye height; seated bodies seen from above need learning first: 1-2 chats. T
   standing arms-folded look, Terfwarts note 9); the palms-up gesture from the front shows two round palms on the chest
   (as v3, the passed acting set).
 
+- The end check (handover.py) fixed twice: it read the Commons notes table's "should have caught" from the films'
+  sixth column (now from the header, caught_column), and it read the app's own summary of a full chat as Sam's asks
+  (now skipped). The handover kit tests: 27 pass; facehouse_whole_head and facehouse_walliams_kit_person fail, and
+  fail the same at 4d71b6523 (before this chat's face changes): red since another chat after 18 Dec, not this one.
+
 ### Next chat (build chat 16; Opus, high)
 Sam's answers to this chat's questions first (the jaw for every turned head; the box test v4). Then the estimate's
 order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high

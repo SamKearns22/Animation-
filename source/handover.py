@@ -89,7 +89,9 @@ def _text(content):
 
 def _is_sam(text):
     t = text.strip()
-    return bool(t) and not t.startswith(NOT_SAM) and not CHAIN_RE.search(t) and not _seed(t)
+    return (bool(t) and not t.startswith(NOT_SAM) and not CHAIN_RE.search(t) and not _seed(t)
+            and 'continued from a previous conversation that ran out of context' not in t[:400])
+    # the app's own summary when a chat's context fills (Commons build chat 15: its 59 lines were read as Sam's asks)
 
 
 def _seed(text):
@@ -470,6 +472,24 @@ def the_film(film):
     return film if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')) else None
 
 
+def caught_column(notes_path):
+    """The index of the notes table's "should have caught" column, read from its header (the films' tables have it
+    sixth; the House of Commons set table, # | note | fixed how | should have caught | given before, fourth: read
+    as sixth, every Commons note failed the check, Commons build chat 15)."""
+    inside = False
+    for ln in open(notes_path, encoding='utf-8'):
+        if ln.startswith('## '):
+            inside = ln.strip() == '## Notes' or ln.startswith('## Notes ')
+            continue
+        if inside and ln.startswith('|'):
+            cells = [c.strip().lower() for c in ln.strip().strip('|').split('|')]
+            if cells and cells[0] == '#':
+                for i, c in enumerate(cells):
+                    if 'should have caught' in c:
+                        return i
+    return 5
+
+
 def table_rows(notes_path):
     """The rows of the film's one notes table (under "## Notes"), each a list of its cells; header and rule left out."""
     rows, inside = [], False
@@ -494,6 +514,7 @@ def table_faults(tr, film, old=None, path=None):
     if not os.path.exists(p):
         return [f'STOP: {film} has no notes file notes/{film}.md for its notes table']
     rows = table_rows(p)
+    ci = caught_column(p)
     lines = [' | '.join(r) for r in rows]
     by_line = dict(zip(lines, rows))
     by_norm = {_norm(k): v for k, v in by_line.items()}
@@ -514,7 +535,7 @@ def table_faults(tr, film, old=None, path=None):
                               f'notes/{film}.md: should have caught, given before; Vetoed lessons fix 4)')
                 continue
             cells = by_line.get(ln) or by_norm.get(_norm(ln), [])
-            caught = cells[5] if len(cells) > 5 else ''
+            caught = cells[ci] if len(cells) > ci else ''
             if not caught or not GIVEN.search(ln):
                 faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "should have caught" and "new kind" / '
                               '"seen before" / "choice" (given before?)')
