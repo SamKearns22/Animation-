@@ -24,4 +24,6 @@ Next: chat 6, Opus high: the Patriot's eyes-only rows, then the look-alike pairs
 
 Huang-derful: animatic 7 approved for the final (Sam, 6 Dec); chairs, shoulders and crowd fixed; the glow view built.
 Needs Sam: the Hook Text.
-Next: scene-2 chat 11, Sonnet: the final render, send it.
+Next: scene-2 chat 11, Sonnet: the final render, send it.House of Commons: set built; Speaker's chair test v3 and PM despatch box test v1 sent (20 Dec, build chat 12).
+Waiting: Sam's answers on both tests.
+Next: build chat 13 (Opus, high), opened by Sam (the chain's limit): his notes, then the Opposition leader at her box.
