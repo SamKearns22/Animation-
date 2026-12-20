@@ -37,9 +37,9 @@
   "result": 3
  },
  "tip_switch_off_unchanged": {
-  "code": "646fb87264",
+  "code": "f327639ed3",
   "commit": "6b31c082d",
-  "result": 0
+  "result": 3
  },
  "unnamed_piece_could_not_test": {
   "code": "27011704c1",

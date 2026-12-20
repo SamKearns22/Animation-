@@ -433,8 +433,9 @@ def may_heads(tip):
         j['nod'] = 6.0
         if tip:
             sp['tip3d'] = j['tip3d'] = True
-        img = Image.new('RGBA', (600, 700), (0, 0, 0, 0))
-        V.person(img, B.Cam(1.0, 300, 350), 300, 420, 0.6, sp, 0.0, yaw, j)
+        img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))     # the film's own canvas: a smaller one drew nothing
+        V.person(img, B.Cam(), 540, 700, 1.0, sp, 0.0, yaw, j)
+        assert np.asarray(img)[..., 3].any(), 'nothing drawn'
         got.append(hashlib.md5(np.asarray(img).tobytes()).hexdigest())
     return got
 MAY = sum(a != b for a, b in zip(may_heads(False), may_heads(True)))
