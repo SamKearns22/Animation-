@@ -6,3 +6,13 @@
 ### 2026-12-20T03:46:57
 Thor's beard has regressed in this animatic. There are now larger patches on his lower face not covered by a beard.
 
+### 2026-12-20T03:51:28
+Zoom out on Cyclops and Richard by 25%
+
+Once finished with current notes, add hook text Avengers Demand Better Looking Movie 🎥 
+
+And sign off text: Followers ASSEMBLE
+
+And then final render
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
