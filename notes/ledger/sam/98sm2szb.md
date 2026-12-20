@@ -3,3 +3,6 @@
 ### 2026-12-20T03:41:59
 1
 
+### 2026-12-20T03:46:57
+Thor's beard has regressed in this animatic. There are now larger patches on his lower face not covered by a beard.
+
