@@ -53,7 +53,9 @@ SPEC = dict(
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
     table_w=2.655, table_l=4.56, table_h=0.80,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8, 9
     clerk_l=1.94, clerk_h=0.56,   # the clerks' raised end of the table (its north part) and how far it rises
-    box_z=0.705, box_l=0.96, box_w=0.48, box_h=0.30,   # box_w from cameras 1 and 9 (face 1.85x its height)
+    box_z=0.705, box_l=0.55, box_w=0.42, box_h=0.25,   # measured on Badenoch at her box (camera 8, 12:10, her
+    #                    shoulders 0.4 m): 0.55 along the Table, 0.42 across, 0.25 tall, top at her belt (it was 0.96 long:
+    #                    from across the Table it read as a desk by the PM; Sam, 20 Dec: reanalyse the room)
     chair_z=7.4,          # the Speaker's chair (front of its seat)
     bar_z=-7.4,           # the Bar of the House: a white line across the floor
     gal_y=4.6, gal_d=1.7, # the galleries: their front's underside height, how far they stand out from the wall

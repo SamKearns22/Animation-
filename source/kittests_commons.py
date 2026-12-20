@@ -47,3 +47,15 @@ def hands_onto_side_on():
     _, _, (x, y, s, yaw), miss = K.moves(0.5)
     ok = all(m is not None and m <= 2.0 for m in miss.values())
     return ok, f'view {yaw:.0f} deg, misses {miss}'
+
+
+@test
+def front_house_head_kept():
+    """Sam, 20 Dec (the PM is filmed front on): a house head with flat hair pieces (Burnham's swept cut) is drawn front
+    on with its passed flat drawing, nodding by the flat bend, never the solid tipped head (whose narrow top gathered
+    the hair to a spike); a three-quarter view still tips."""
+    import commons_box as K
+    import views as V
+    sp = K._pm()
+    front, three = V._tips({}, sp, sp, 'front'), V._tips({}, sp, sp, 'three')
+    return (not front and three), f'front tipped {front}, three-quarter tipped {three}'

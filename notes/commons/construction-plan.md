@@ -641,3 +641,19 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    fix his notes in the tools.
 2. Then: the Opposition leader at her box (the same tool, camera 4 or 7, her habits from the behaviour study), and
    fault (a) above before any film shows Burnham front on.
+
+### Build chat 12, after Sam's notes 9-12 (20 Dec)
+- v1 (side on, drawn by hand) was sent without being judged as a viewer: Sam "REALLY terrible". He: the PM is filmed
+  front or front diagonal; use the up-to-date satire kits; the box is not a school desk; reanalyse the room.
+- 24 stills of the PM at the box (references/commons/pm-box/, 11:52-13:12): almost all camera 3, straight across the
+  Table from the Opposition side, waist up; he reads head down, looks up over his glasses, opens both hands.
+- v2 `source/commons_pmq.py` (MAP at its top): camera 3 lowered to 2.6 m and aimed at his chest, lens x0.61 (the
+  frame's foot at his belt, as 115300); the government benches seated behind him (commons_crowd seats, looking at him
+  or reading; Healey in his place, out of the tall frame); his own words from Hansard, timed at about 3 words a second
+  (no recording: silent); mouths, head life, blinks, the passed 'palms up' (its timing; its hands lifted to his chest,
+  as 12:25:40) and 'smug' slight. Clip animations/commons-pm-box-test-v2.mp4.
+- Kit: views_d._tips: a house head with flat hair pieces is drawn front on with its passed flat drawing (the solid
+  tipped head's narrow top made a spike of the swept quiff); kittest front_house_head_kept.
+- Room: SPEC box 0.55 x 0.42 x 0.25 m (was 0.96 x 0.48 x 0.30), measured on Badenoch at her box; the camera 8
+  line-up outline still sits on the Table, Mace and boxes. Not re-run: the full line-up solve.
+- Not right yet (said to Sam): the gesture is small; the benches behind are still; no voice.

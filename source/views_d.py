@@ -405,8 +405,15 @@ def _tips(j, sp, sp_draw, hv):
     view that tips (one kit route, 20 Dec: no per-pose or per-person switch)."""
     if hv not in TIP_VIEWS:
         return False
+    kh = sp_draw.get('kit_house')
+    if hv == 'front' and kh and not kh.get('cut') and kh.get('hair') not in (None, 'bald'):
+        # A house head with the flat hair pieces (Burnham's swept cut) keeps its passed front drawing and nods by the
+        # flat bend: on the solid head the hair above the skull's narrow top gathered to a spike and showed the crown
+        # (Commons build chat 12; Sam, 20 Dec: the PM is filmed front on). The solid tip is for solid cuts (hair3d),
+        # whose crown the flat bend left bald (Dumbsday, 19 Dec): those still tip.
+        return False
     import turnhead as TH
-    return sp_draw.get('who') in TH.PEOPLE or bool(sp_draw.get('kit_house'))   # (a house head turns by its own Person)
+    return sp_draw.get('who') in TH.PEOPLE or bool(kh)   # (a house head turns by its own Person)
 
 
 def _tip_hy(sp):
