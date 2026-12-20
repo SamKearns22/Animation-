@@ -388,3 +388,18 @@ Reading (Claude, 20 Dec):
 - It got better as it spread: average watch 23.1 s to 24.1 s and full views 16.3% to 17.3% since day 1, where films usually
   slip as they reach colder crowds. Shares rose from 9.0 to 13.0 per 1,000: the sharing is what is carrying it.
 - Still the weak spot: followers per 1,000 fell from 1.6 to 1.2 (target 3+), and comments are 1.4 per 1,000 (target 5+).
+
+Instagram (Sam's screen, Sun 20 Dec, 21:45): 52.9K views, 1,425 likes, 90 comments, 66 reposts, 763 sends, 141 saves.
+Together with TikTok: about 153K views in 52 h.
+
+What Coplifting means for the next films (Claude, 20 Dec; one hit, so read as a lead to test, not a law):
+- **The kind of topical film that spread:** a real national problem (shoplifting nobody stops) shown where the viewer
+  lives it (a Greggs, the manager who is robbed daily), not through a politician. The viewer is in the joke, so they send
+  it on: shares 13 per 1,000 on TikTok, 763 Instagram sends, against likes-led politician films. Same pattern, smaller,
+  in Power Crime Action (the Met, 9.9K) and Patriots 3 (small boats, 15.3K). When a news story comes in, ask: where does an
+  ordinary person run into this? Set the film there.
+- **A place everyone knows does part of the joke:** Greggs reads in the first second, before a word is said.
+- **Deadpan holds people:** 24 s average on a 52 s film and rising as it spread. A long film is fine when every beat lands.
+- **Followers lag (1.2 per 1,000):** strangers come for one film and visit the profile. What they find there in the next
+  few days decides if they follow.
+- Not changed: posting times, hashtags, sign-off, series (Sam's standing notes above).
