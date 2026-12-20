@@ -170,7 +170,7 @@ SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcra
                                          'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
 DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
-HOOK = None                                         # Sam's own (never suggested)
+HOOK = ('Avengers Demand Better Looking Movie \U0001F3A5', {'until': 3.9})   # Sam's own words, 20 Dec
 SUBS_IN_PICTURE = True
 PIECE_FIX = {}
 KEEP_CLEAR = []

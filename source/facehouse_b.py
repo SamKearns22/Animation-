@@ -641,6 +641,16 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         # Sam on Thor turned, 19 Dec ("the bottom of his chin isn't covered by beard", given once already for the
         # front: that fix reached the front only): the foot under the jaw and chin grown out past the outline too
         low = low[:2] + grow_out(low[2:8], 2.5 * BEARD_GROW) + low[8:]
+        if getattr(f, 'tipped', False):
+            # Sam on Thor, 20 Dec (animatic 6: "larger patches on his lower face not covered by a beard"): drawn on
+            # the solid head (every head now), the jaw's lower corners are wider than the flat head's guess
+            # (jw * 0.46 at 0.84, jw * 0.32 at 0.985) and bare skin showed there. The foot is laid on the solid
+            # head's own surface, ring angles at each height, the same way on both sides, then grown out past the ink.
+            side = [(f.wrap(v, 96), v) for v in (0.44, 0.62, 0.83)]
+            under = [(f.wrap(0.93, 70), 0.93), (f.wrap(0.985, 40), 0.985), (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02),
+                     (f.wrap(0.985, -40), 0.985), (f.wrap(0.93, -70), 0.93)]
+            low = low[:1] + grow_out(side + under + [(f.wrap(v, -96), v) for v in (0.83, 0.62, 0.44)],
+                                     2.5 * BEARD_GROW)
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),

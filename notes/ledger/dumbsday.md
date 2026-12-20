@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 33.5% of a week; spent 52.72% (+19.22); 25 chats, 0 rounds, 10 notes, 0 repeated.**
+**Estimate 33.5% of a week; spent 53.41% (+19.91); 26 chats, 0 rounds, 12 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -46,6 +46,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-19 | 55282637 | est | opus | auto |  | 2.88 |  | 10 | 0 |
 | 2026-12-19 | 4cbf3340 | est | opus | auto |  | 1.99 |  | 0 | 0 |
 | 2026-12-20 | 8421f59b | est | opus | auto |  | 3.88 |  | 0 | 0 |
+| 2026-12-20 | 268f7907 | est | sonnet | auto |  | 0.69 |  | 2 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-18 cc8e83d7 (auto): 71 steps, history 186k at the end; Claude's words (thinking and writing) 29.9%, tool search 26.2%, start-up reading 23.3%, app tools (chats, files sent) 6.6%, messages and reminders 4.7%, renders 3.5%, pictures 2.9%, small shell commands (listing, moving, copying) 2.7%, reading chat records 0.2%, tool lookups 0.1%, git and saving 0.1%
@@ -73,6 +74,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-19 55282637 (auto): 233 steps, history 287k at the end; Claude's words (thinking and writing) 32.5%, start-up reading 14.7%, messages and reminders 12.1%, tool search 11.5%, memory lapses (re-paying for the whole chat after a gap) 10.8%, film-file search 8.1%, app tools (chats, files sent) 3%, pictures 2.3%, running checks and tools 2.3%, renders 1.4%, page.py 0.3%, small shell commands (listing, moving, copying) 0.3%, edit results 0.3%, routine 0.2%, tool lookups 0.1%, reading kit code 0.1%
 - 2026-12-19 4cbf3340 (auto): 151 steps, history 235k at the end; Claude's words (thinking and writing) 33%, tool search 18.2%, start-up reading 15.1%, pictures 10.4%, messages and reminders 9%, film-file search 8.9%, app tools (chats, files sent) 2.9%, page.py 0.9%, small shell commands (listing, moving, copying) 0.8%, edit results 0.4%, renders 0.2%, git and saving 0.1%
 - 2026-12-20 8421f59b (auto): 105 steps, history 244k at the end; Claude's words (thinking and writing) 31.2%, tool search 27.8%, start-up reading 19.6%, messages and reminders 6%, reading notes 4.7%, film-file search 2.6%, reading files outside the project (scratch, logs) 2.3%, small shell commands (listing, moving, copying) 1.8%, edit results 1.6%, helper results 1.4%, page.py 0.3%, pictures 0.3%, app tools (chats, files sent) 0.1%, git and saving 0.1%
+- 2026-12-20 268f7907 (auto): 106 steps, history 158k at the end; Claude's words (thinking and writing) 23.8%, start-up reading 22.6%, memory lapses (re-paying for the whole chat after a gap) 14.2%, tool search 13.3%, messages and reminders 7.2%, film-file search 6.3%, pictures 4%, renders 3.5%, reading notes 1.3%, app tools (chats, files sent) 1.1%, page.py 1%, reading chat records 0.7%, reading kit code 0.5%, routine 0.4%, git and saving 0.1%, small shell commands (listing, moving, copying) 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-18 cc8e83d7 (auto): start-up floor 29.6%, Claude's words 25.9%, new writes 23.8%, carried history 20.7%. Biggest origins: Claude's words 38%, start-up floor 29.6%, result: tool search 17.7%. Leftover 0%
@@ -100,9 +102,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-19 55282637 (auto): carried history 41.6%, new writes 25.7%, Claude's words 16.9%, start-up floor 15.8%. Biggest origins: Claude's words 34.9%, start-up floor 15.8%, messages and reminders 13%. Leftover 0%
 - 2026-12-19 4cbf3340 (auto): carried history 37.3%, Claude's words 23%, new writes 20.7%, start-up floor 19%. Biggest origins: Claude's words 41.4%, start-up floor 19%, result: tool search 11.4%. Leftover 0%
 - 2026-12-20 8421f59b (auto): carried history 31.7%, start-up floor 23.1%, new writes 22.7%, Claude's words 22.6%. Biggest origins: Claude's words 36.8%, start-up floor 23.1%, result: tool search 19.6%. Leftover 0%
+- 2026-12-20 268f7907 (auto): new writes 34.2%, start-up floor 26.2%, carried history 22%, Claude's words 17.6%. Biggest origins: Claude's words 27.6%, start-up floor 26.2%, cache re-write 16.5%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 20% of the film (10.74% of a week over 25 chats: start 10.36, re-learning 0.38; 0.43% a chat; step-1 context re-read is 15% of a chat on average).
+A new chat's start and re-learning cost 20% of the film (10.95% of a week over 26 chats: start 10.56, re-learning 0.39; 0.42% a chat; step-1 context re-read is 15% of a chat on average).
 - 2026-12-18 cc8e83d7: step-1 context 60k; first real work at step 68 (1.08% of a week); read before it: guides/film-quality-rules.md 6.3k, notes/vetoed.md 3k, guides/job-packs.md 2.4k, notes/_template.md 1.6k, /home/user/Animation-/references/dumbsday/nerds-image-18.png 1.6k, guides/satire.md 1.6k
 - 2026-12-18 a65315f0: step-1 context 59k; first real work at step 50 (0.7% of a week); read before it: source/prepper_robot.py 3.7k, source/satire_template.py 2.8k, source/sets.py 2.4k, notes/dumbsday-beats.md 1.9k, source/views_d.py 2.3k, /home/user/Animation-/references/dumbsday/02-sam-doom-sentinels.jpg 1.6k
 - 2026-12-18 d23cd350: step-1 context 59k; first real work at step 34 (0.66% of a week); read before it: source/views_d.py 4.2k, guides/pose-kits.md 2k, source/pose_test.py 2.2k, source/moveplan.py 1.9k, source/views.py 1.9k, /tmp/claude-0/s/968353871531/scratchpad/t1.png 1.6k
@@ -128,3 +131,4 @@ A new chat's start and re-learning cost 20% of the film (10.74% of a week over 2
 - 2026-12-19 55282637: step-1 context 45k; first real work at step 5 (0.07% of a week); read before it: 
 - 2026-12-19 4cbf3340: step-1 context 46k; first real work at step 6 (0.09% of a week); read before it: source/bodyshape.py 1.6k, story/dumbsday-people.txt 1.5k, source/people.py 1.5k
 - 2026-12-20 8421f59b: step-1 context 57k; first real work at step 57 (0.97% of a week); read before it: notes/dumbsday.md 8.1k, notes/ledger/dumbsday.md 5.8k, /tmp/sam_dd.txt 6.4k, notes/archive/dumbsday-handovers.md 5k, source/people.py 1.9k, notes/framing-research.md 1.4k
+- 2026-12-20 268f7907: step-1 context 45k; first real work at step 39 (0.2% of a week); read before it: notes/dumbsday.md 2.2k, source/handcheck.py 2k, /tmp/claude-0/s/119393713257/scratchpad/s1.jpg 1.6k, story/dumbsday-moves.txt 1.6k, source/page.py 1k, source/data/dumbsday-picture-checks.txt 0.8k
