@@ -20,3 +20,6 @@ What are the implications for my future videos after this result?
 ### 2026-12-20T21:47:49
 Agree?
 
+### 2026-12-20T21:49:43
+Does it say that? It says 0.5-1.5 conversion rate is healthy, and ours is over 1%
+
