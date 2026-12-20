@@ -87,3 +87,9 @@ is in `guides/job-packs.md`.
   branch the start lists (only branches with work not on the main line; `source/branches.py scan`) before building. At the end, push to the main
   line as well as the chat's own branch** (this file is my standing permission). If the main-line push is refused,
   say so; the handover's first line names the branch with the newest work, and the next chat merges it first.
+
+# Renders must report (Sam, 20 Dec; a final sat dead six hours unseen)
+- **Every animatic and final render reports at 25%, 50% and 75%** (the render prints `PROGRESS n%`). Start it in the
+  background (`nohup ... &`), and within 2 minutes read its log to see frames advancing; if not, say so to Sam at once.
+- Watch the log with Monitor for the `PROGRESS` lines and tell Sam each one in a single line; if no new frame line
+  appears for 10 minutes, tell Sam it has stalled and restart it. Never say "rendering" without having seen frames move.

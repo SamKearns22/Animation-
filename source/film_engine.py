@@ -35,6 +35,7 @@ import glob
 import hashlib
 import json
 import os
+import time
 import subprocess
 import sys
 
@@ -488,6 +489,10 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                     recs.append(rec)
                 if k % 48 == 0:
                     print(f'frame {k}/{n - first}', flush=True)
+                tot = n - first            # Sam, 20 Dec: every animatic and final reports at 25%, 50%, 75% (a render
+                for pc in (25, 50, 75):    # once sat dead for six hours unseen): a line the watcher turns into a message
+                    if k + 1 == max(1, tot * pc // 100):
+                        print(f'PROGRESS {pc}% (frame {k + 1}/{tot}) {time.strftime("%H:%M")}', flush=True)
         p.stdin.close()
         p.wait()
         if p.returncode:
