@@ -339,7 +339,9 @@ def readable_check_not_applicable():
 def nod_reads_on_screen():
     """Open Wounds chat 32 (saved example: the fresh-eye review, notes/ledger/brexit-is-done/round-27.txt: "never
     leaning in as she talks", "no nod reads"): May's moves named a lean in and nods, but 'lean in 0.8' was 0.8 degrees
-    and a nod of 0.8 dropped her head 5 px. movesize must flag those amounts and pass the film's own."""
+    and a nod of 0.8 dropped her head 5 px. movesize must flag too-small amounts and pass the film's own. One kit
+    route (20 Dec): her head now tips with her body in 3D, so a 0.8 degree lean moves it 10 px, just enough to read;
+    the too-small lean is 0.3 (5 px), the nod still 0.8."""
     import acting as A
     import movesize as MS
     real = A.load
@@ -349,7 +351,7 @@ def nod_reads_on_screen():
         b = d['shots']['1']
         keep = [m for m in b['body'] if m['move'] == 'lean in'][:1] + [m for m in b['body'] if m['move'] == 'nod'][:1]
         if old:
-            keep = [dict(m, amount=0.8) for m in keep]
+            keep = [dict(m, amount=0.3 if m['move'] == 'lean in' else 0.8) for m in keep]
         b['body'] = keep
         return d
     import brexit_is_done as F
@@ -1812,24 +1814,33 @@ def dwpd_arms_on_screen_side():
 def quiet_checks_say_could_not_test():
     """Right first time (Sam, 4 Dec: a check that stays silent when a film isn't set up for it should stop and say
     "couldn't check"). Huwbris's own fixes (the room lined up, the looks, the closed mouths) came with the setup those
-    checks need; a new film without it got no check and no warning. Saved fault: Huwbris with its setup taken away,
-    judged as a new film: all five named (5 Dec: the one-light and level checks too, which stayed silent with no
-    PLACE_VIEWS or LEVEL_PIECES); Huwbris as made, plus the light and level setup: none; a film from before 4 Dec: none
-    (old silence)."""
+    checks need; a new film without it got no check and no warning. Saved fault: Huwbris with its setup taken away:
+    all five named (5 Dec: the one-light and level checks too, which stayed silent with no PLACE_VIEWS or
+    LEVEL_PIECES); Huwbris as made, plus the light and level setup: none. One kit route (20 Dec): no film keeps the
+    old silence, so Milburn (before 4 Dec) with nothing set up is named too; the old way (people.BEFORE_ONE_LINE, run
+    on the old code: kittests_dumbsday_lessons.old_way) left it silent, which this test must see as red."""
     import types
-    import seenchecks as S, people, disgraced
-    keep = people.BEFORE_ONE_LINE
+    import seenchecks as S, disgraced
+    import kittests_dumbsday_lessons as KD
     made_ns = types.SimpleNamespace(**{a: getattr(disgraced, a) for a in ('frame_at', 'SHOTS', 'LOOK_AWAY', 'ROOM_SHIFT')},
                                     PLACE_VIEWS={}, LEVEL_PIECES=[])
-    try:
-        people.BEFORE_ONE_LINE = ()
-        made = S.untested(made_ns, 'disgraced')
-        bare = S.untested(types.SimpleNamespace(frame_at=disgraced.frame_at), 'disgraced')
-    finally:
-        people.BEFORE_ONE_LINE = keep
-    old = S.untested(types.SimpleNamespace(), 'disgraced')
+    made = S.untested(made_ns, 'disgraced')
+    bare = S.untested(types.SimpleNamespace(frame_at=disgraced.frame_at), 'disgraced')
+    old_film = S.untested(types.SimpleNamespace(), 'milburn')
+    was = KD.old_way('quiet_checks_say_could_not_test',
+                     'import types, seenchecks as S\nOUT(S.untested(types.SimpleNamespace(), "milburn"))\n')
     kinds = [k for k in ('eyelines', 'closed mouths', 'one room', 'one light', 'level') if any(k in x for x in bare)]
-    return len(kinds) == 5 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'
+    bad = []
+    if len(kinds) != 5 or made:
+        bad.append(f'setup taken away: {kinds}; as made: {made}')
+    if not old_film:
+        bad.append('Milburn with nothing set up: silent')
+    if was is None:
+        bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+    elif was:
+        bad.append(f'the old way named Milburn too (the red proof proves nothing): {was[:1]}')
+    return not bad, '; '.join(bad) or (f'setup taken away: {kinds}; as made: none; Milburn, nothing set up: '
+                                       f'{len(old_film)} named (the old way: silent)')
 
 
 @test
@@ -2181,7 +2192,8 @@ def one_body_description():
     'fig') with a written name. The fifteen shapes, each named by its word in a new film's cast file only, drawn
     front, turned both ways, side, away and back, and seated both ways, with no fault: none fails to draw; each
     reads as their sex in every view (castsheet's build check); standing, no arm inside the body (the arm tool);
-    seated, the sitting checks (knees, bottom). Finished films keep their drawing (people.BEFORE_BODY_R1)."""
+    seated, the sitting checks (knees, bottom). One kit route (20 Dec): every film's people are drawn from it (no
+    'body_r1' switch any more)."""
     import ast
     import tempfile
     import bodyshape as BS
@@ -2217,8 +2229,8 @@ def one_body_description():
         drawn = 0
         for n in BS.ORDER:
             sp = cast[n]
-            if sp.get('figure') != n or not sp.get('body_r1'):
-                bad.append(f"{n}: drawn on {sp.get('figure')!r} (body_r1 {sp.get('body_r1')})")
+            if sp.get('figure') != n:
+                bad.append(f"{n}: drawn on {sp.get('figure')!r}")
                 continue
             for yaw in (0, 45, 90, 135, 180, 315):
                 try:

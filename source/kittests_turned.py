@@ -34,13 +34,22 @@ def _cast(film):
 
 
 def _draw(sp, yaw, new):
-    """sp drawn standing at yaw, the neck at y 1100, with the new turned heads on or off -> RGB array."""
+    """sp drawn standing at yaw, the neck at y 1100 -> (RGB array, sp). new False: the old drawing before R6's turned
+    heads, which one kit route (20 Dec) can no longer make: drawn once by the old code and kept
+    (kittests_dumbsday_lessons.old_picture), the red proof of these tests."""
     from PIL import Image
     import people_parts as PP
     B, V = PP.B, PP.V
+    if not new:
+        import kittests_dumbsday_lessons as KD
+        got = KD.old_picture('kittests_turned', '_draw', (dict(sp), yaw, False),
+                             'import people, people_parts\npeople.install({"x": args[0]})\npeople_parts.B.SS = 1\n')
+        if got is None:
+            raise RuntimeError(f'COULD NOT TEST the old drawing: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+        return got, dict(sp)
     from satire_style import install_circle_hands
     install_circle_hands(B)
-    sp = dict(sp, turned_r6=new)
+    sp = dict(sp)
     im = Image.new('RGBA', (1080, 1920), PAPER + (255,))
     V.person(im, B.Cam(1.0, 540, 960), 540, 1100, S, sp, 0.0, yaw, V.standing(sp))
     return np.asarray(im.convert('RGB')).astype(int), sp
@@ -297,12 +306,12 @@ def bald_ring_close_cut():
 @test
 def grown_hairline_new_films_only():
     """The hairline rollout (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too (in that order)"; House of
-    Commons note 1, hair "sort of like they are wearing a wig"): every new film's solid hair has the grown hairline
-    (hair3d.GROWN through for_person, the person's 'hair_grown'). Finished films keep their frames: each one's people
-    carry no 'hair_grown', and each solid-cut head, front and turned, is drawn pixel for pixel as with the rollout's
-    code taken out (for_person as it was). Dumbsday's Steve (a new film) must differ, or the switch does nothing."""
+    Commons note 1, hair "sort of like they are wearing a wig"): every film's solid hair has the grown hairline
+    (hair3d.GROWN through for_person). One kit route (20 Dec): finished films too (their posted frames are kept by
+    their saved copies, freeze.py), and no person carries a 'hair_grown' switch. Each long solid-cut head in
+    Coplifting and Huang-derful, front and turned, and Dumbsday's Steve, must differ from the same head drawn with the
+    rollout's code taken out (for_person as it was, the red proof: the old way kept finished films' heads so)."""
     import hair3d
-    import people as P
     real = hair3d.for_person
 
     def old(cut, sp):                                   # for_person before the rollout
@@ -317,32 +326,32 @@ def grown_hairline_new_films_only():
     def both(sp, yaw):
         hair3d.for_person = old
         try:
-            a = _draw(sp, yaw, sp.get('turned_r6', False))[0]
+            a = _draw(sp, yaw, True)[0]
         finally:
             hair3d.for_person = real
-        return a, _draw(sp, yaw, sp.get('turned_r6', False))[0]
+        return a, _draw(sp, yaw, True)[0]
 
-    out, ok, heads = [], True, 0
+    out, same, heads, switched = [], [], 0, []
     for film in ('coplifting', 'huangderful'):
         cast = _cast(film)
-        grown = [w for w, sp in cast.items() if sp.get('hair_grown')]
-        ok &= not grown and film in P.BEFORE_GROWN_HAIR
+        switched += [f'{film} {w}' for w, sp in cast.items() if 'hair_grown' in sp]
         for w, sp in cast.items():
             if not cut_of(sp):
                 continue
             for yaw in (0, 40):
                 a, b = both(sp, yaw)
-                heads += 1
                 d = int((np.abs(a - b).sum(2) > 0).sum())
-                if d:
-                    ok = False
-                    out.append(f'{film} {w} at {yaw}: {d} px changed')
+                out.append(d)
+                heads += 1
+                if not d:
+                    same.append(f'{film} {w} at {yaw}')
     sp = _cast('dumbsday')['steve']
     a, b = both(sp, 0)
     d = int((np.abs(a - b).sum(2) > 0).sum())
-    ok &= bool(sp.get('hair_grown')) and d > 500 and heads >= 4
-    return ok, (f'{heads} finished-film heads unchanged; ' if not out else '; '.join(out) + '; ') + \
-        f"Dumbsday Steve grown {bool(sp.get('hair_grown'))}, {d} px changed"
+    ok = not same and not switched and d > 500 and heads >= 4
+    return ok, (f'{heads} finished-film heads on the grown hairline ({min(out) if out else 0}+ px changed each)'
+                if not same else 'kept the old hairline: ' + ', '.join(same[:4])) + \
+        (f'; switch still carried: {switched[:3]}' if switched else '') + f"; Dumbsday Steve {d} px changed"
 
 
 @test

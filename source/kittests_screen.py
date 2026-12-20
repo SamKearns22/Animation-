@@ -78,38 +78,33 @@ def legs_gap_see_through():
 @test
 def shoulder_cap_seen():
     """DWP'd chat 8 (Sam, 3 Dec: the coach three-quarter, "a clear barrier between the shoulder and the torso"). Two
-    causes: the desk's 80-odd perforation holes, drawn between her body and her arms, pushed her jumper out of the
-    arm's 80-long memory (limbs.BIG_ONLY), so the near arm joined nothing; and the far arm, drawn behind her, had the
-    jumper's outline run over its shoulder top (dwpd: forward arms drawn over, j['over']). handcheck.cap_faults must
-    catch both old drawings (seam_faults saw only the first) and pass the two-shot now."""
+    causes: the desk's 80-odd perforation holes pushed her jumper out of the arm's 80-long memory (limbs.BIG_ONLY), so
+    the near arm joined nothing (the memory is gone: one kit route, 20 Dec); and the far arm, drawn behind her, had
+    the jumper's outline run over its shoulder top (dwpd: forward arms drawn over, j['over']; the kit still puts a
+    three-quarter far arm behind unless the film says it is forward). The two-shot has since been reframed (the coach
+    small, so the replay at 30 s no longer lands), so the check is proven on the coach alone, large, three-quarter
+    both ways, her forearms forward as at 30 s: handcheck.cap_faults must catch the far arm drawn behind (the old
+    replay, j['over'] emptied) and pass her as drawn."""
+    import body as B
     import dwpd as F
     import handcheck as H
-    import limbs
+    import views as V
     H.install()
-    real = F.coach_j
 
-    def run():
+    def run(yaw, fault):
+        sp, j = F.coach_j(30.0, None)
+        j = dict(j)
+        if fault:
+            j['over'] = set()
+        img = B.canvas((235, 232, 226))
         H.begin()
-        F.frame('two', 30.0)
-        return {(g['side'], g['kind']) for g in H.end(30.0)}
-
-    def behind(t=0.0, typing=None):
-        sp, j = real(t, typing)
-        j['over'] = set()
-        return sp, j
-    try:
-        limbs.BIG_ONLY[0] = False
-        F.coach_j = behind
-        old = run()
-        limbs.BIG_ONLY[0] = True
-        mid = run()
-    finally:
-        limbs.BIG_ONLY[0] = True
-        F.coach_j = real
-    now = run()
-    caps = lambda got: {s for s, k in got if k == 'cap'}       # noqa: E731
-    ok = caps(old) == {'L', 'R'} and caps(mid) == {'R'} and not now
-    return ok, f'old: {sorted(old)}; memory fixed only: {sorted(mid)}; now: {sorted(now) or "clean"}'
+        V.person(img, B.Cam(1.0, 540, 960), 540, 700, 1.0, dict(sp), 0.0, yaw, j)
+        return sorted({(g['side'], g['kind']) for g in H.end(30.0)})
+    got = {(yaw, f): run(yaw, f) for yaw in (45, -45) for f in (True, False)}
+    caught = all(any(k == 'cap' for _, k in got[y, True]) for y in (45, -45))
+    clean = all(not got[y, False] for y in (45, -45))
+    return caught and clean, '; '.join(f'{y}: far arm behind {got[y, True] or "NOT caught"}, as drawn '
+                                      f'{got[y, False] or "clean"}' for y in (45, -45))
 
 
 @test
@@ -134,19 +129,35 @@ def bin_in_front_of_chair():
 def unnamed_piece_could_not_test():
     """Right first time (Sam, 4 Dec: a check missing what it needs should stop and say "there's an object I can't
     see"). DWP'd's bin was drawn by the film's own code with no name, so the clipping check never knew it was there.
-    Now a new film's piece drawn by sets.draw_parts with no cover_name is a COULD NOT TEST (a stop). Saved fault:
-    DWP'd judged as a new film with the bin's name taken away: the stop names it; DWP'd as made (a film before 4
-    Dec): no new line."""
-    import cover, people, sets as S, dwpd as F
-    orig, keep = S.draw_parts, people.BEFORE_ONE_LINE
+    Now any film's piece drawn by sets.draw_parts with no cover_name is a COULD NOT TEST (a stop). Saved fault: DWP'd
+    with the bin's name taken away: the stop names it; DWP'd as made: the bin is not named (its own desks and walls,
+    drawn unnamed before the rule, are: DWP'd is posted and kept by its saved copy). One kit route (20 Dec): no film
+    is excused, DWP'd included; the old way (it was excused, people.BEFORE_ONE_LINE; run on the old code by
+    kittests_dumbsday_lessons.old_way) said nothing, which this test must see as red."""
+    import cover, sets as S, dwpd as F
+    import kittests_dumbsday_lessons as KD
+    orig = S.draw_parts
 
     def bin_unnamed(img, cam, parts, p=None, cover_name=None, cover_flat=False):
         return orig(img, cam, parts, p, None if cover_name == 'bin' else cover_name, cover_flat)
-    made = cover.cover_faults(F, [52.0], pool=False)[1]
+    made = [x for x in cover.cover_faults(F, [52.0], pool=False)[1] if 'bin_unnamed' in x]
     try:
-        people.BEFORE_ONE_LINE = tuple(x for x in keep if x != 'dwpd')
         S.draw_parts = bin_unnamed
         new = [x for x in cover.cover_faults(F, [52.0], pool=False)[1] if 'cannot see' in x]
     finally:
-        S.draw_parts, people.BEFORE_ONE_LINE = orig, keep
-    return bool(new) and 'bin_unnamed' in new[0] and not made, f'bin unnamed, as new: {new[:1]}; as made: {made}'
+        S.draw_parts = orig
+    was = KD.old_way('unnamed_piece_could_not_test', """import cover, sets as S, dwpd as F
+orig = S.draw_parts
+def bin_unnamed(img, cam, parts, p=None, cover_name=None, cover_flat=False):
+    return orig(img, cam, parts, p, None if cover_name == 'bin' else cover_name, cover_flat)
+S.draw_parts = bin_unnamed
+OUT([x for x in cover.cover_faults(F, [52.0], pool=False)[1] if 'cannot see' in x])
+""")
+    bad = []
+    if not any('bin_unnamed' in x for x in new) or made:
+        bad.append(f'bin unnamed: {new[:1] or "no stop"}; as made: {made}')
+    if was is None:
+        bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+    elif was:
+        bad.append(f'the old way stopped too (the red proof proves nothing): {was[:1]}')
+    return not bad, '; '.join(bad) or f'bin unnamed: {new[:1]}; as made: none; the old way: silent'

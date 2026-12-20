@@ -131,25 +131,60 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
      the change (the probe at ONE_ROUTE_BEFORE's child), then check the 11 by eye.
   seam_after_many_shapes is not a test name (the list above named it in error).
 
+## Chat 2c (20 Dec, session_01GznaARTmpT3gMxticFZsk2): the 21 reds fixed, by name
+- Red proofs now come from the old code itself: kittests_dumbsday_lessons `_run_at` (any save, its tree made once per
+  run), `old_way(key, code)` (a result, kept in notes/learn/dumbsday-lessons/old-way/results.json, worked out again
+  only if the code changes) and `old_picture(...)` (a drawing the old code made, kept there as a PNG). Never a switch
+  put back.
+- old_sides_only_for_finished_films: compares at the change (ONE_ROUTE_AT dfb20ac4e, its probe kept in
+  route-probe-at.json): a new film drew there exactly as the old kit did (14 of 14). The 11 that differ today, looked
+  at side by side: all beards (Thor, Steve, a few px of Reed's moustache), from Sam's Thor-beard note (c90278e8c,
+  the beard laid on the jaw): intended. new_film_people_all_new folded into it (its crowd members are in the probe).
+- Switch tests, now one-route promises with the old way as red: real_tie_shared_kit (every man with a tie in every
+  people file on the real tie; Brexit's Blair kept the old tie the old way), quiet_checks_say_could_not_test and
+  unnamed_piece_could_not_test (no film excused; DWP'd as made is now named for its own unnamed desks: posted, kept
+  by its copy), acting_set_automatic (every film on the set), one_body_description, grown_hairline_new_films_only
+  (finished films' heads now differ from the pre-rollout drawing), shoulder_join_one_line (the old join: three kept
+  pictures), knee_one_shape (upright: the old way's faults, today clean; crossed: the old drawing's loose mark now
+  falls on Kemi, not May), tip_switch_off_unchanged (heads alike with and without the old tip switch, locked.py
+  takes `tip`: holds today). **Its red proof is not found yet** (marked out of date for chat 2d): in the old code the
+  switch changed none of the lock set, Brexit's May, Dumbsday's Steve, or Huang with sp['tip3d'] removed (Huang tips
+  there anyway: find what asks for it, V.standing or huangderful's j['tip3d'], and take that out in the old_way code).
+- **knee_one_shape stays red, marked real (a drawing job, seated legs R7):** Kemi, now on the new body, crossed knee
+  over knee at -45: the line between the legs kinks where the top shin passes the under knee (the step Sam circled on
+  Blair, 6 Dec). Seen at full size; small, but real. Not fixed here (a drawing change, not a test).
+- kittests_turned's old/new pairs: `_draw(sp, yaw, False)` gives the old code's kept picture (glasses_arms_turned,
+  turned_hair_has_strands green; the rest of that file uses it too).
+- Out of date, brought up to date: shoulder_cap_seen (proven on the coach alone, large: the two-shot was reframed),
+  turned_heads_for_anyone (a missing turned head is refused outright since 5 Dec; the draft's slab is a kept picture,
+  measured down to the nape; Vance's pixel lock dropped: his film is posted), nod_is_a_turn (a 3D tip counts as a
+  turn), nod_reads_on_screen (the head tips with a lean now, so 0.8 deg reads: the too-small lean is 0.3),
+  huw_closed_mouth_level (finds the mouth; 36.9 s, as 32.4 s became a two-shot), disgraced_animatic3_beats (Sam's
+  later first line and gesture), override_word (tests override.refuse: send checks only advise since rule 93).
+- santa_hat_one_size: the machine lacked `soundfile`: added to .claude/hooks/setup.sh (also fixes neck_flows_into_torso,
+  set_piece_parts_in_order, tipped_head_whole's environment marks).
+- Found, not this job's: (1) three-quarter behind with a nod, Thor's and Steve's neck shows a flat skin-coloured block
+  (already so at the change: route probe pictures 2 and 10); (2) the kit puts a three-quarter far arm behind the body
+  unless the film says it reaches forward (DWP'd's coach_j does; a new film would get the shoulder cap, caught by
+  handcheck): the kit could decide it from the wrist's depth itself.
+
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
-- **Chats 1 and 2 done (points 1, 3, 5, 4; point 2 built: see "Chat 2").**
-- **Sam, 20 Dec: Y to its own chat.** **Next, chat 2c (Opus, high; tool job, ledger name dumbsday-lessons): fix the 21 reds listed in "Chat 2b" (run
-  them by name only: never the full check mid-work, Sam 20 Dec).** Then, the work complete, the full check once:
-  `python3 source/kittests.py --stale --jobs 3 --work-done "Dumbsday lessons"`. Every red that is new against the old code (chat 2's full runs did not
-  finish: the old code's stopped at its 50-minute limit; compare with the open marks, kitmarks.py list) is a test that held the old way: update it so its promise holds on one route (its
-  red proof by a saved picture, or by running the old code: kittests_dumbsday_lessons._probe_at shows how), never by
-  putting a switch back. Expected (they name removed lists or switches): solid_bob, tied_hair_solid (done: hair_flat),
-  quiet_checks_say_could_not_test, one_body_description, shoulder_join_one_line, real_tie_shared_kit,
-  acting_set_automatic, seated_r7_switch (done), knee_one_shape, new_film_people_all_new (fold into
-  old_sides_only_for_finished_films), shoulder_cap_seen and seam_after_many_shapes (the arm memory is gone),
-  unnamed_piece_could_not_test, grown_hairline_new_films_only, tip_switch_off_unchanged, kittests_turned's old/new
-  pairs; named_lines_shared_inputs_milburn moves to freeze recut (draw Milburn from its saved copy). Then
-  `python3 source/freeze.py check` on blessed, brexit-is-done, disgraced, dwpd, grand-theft-autism, milburn,
-  patriots5, protest-tiers, huangderful, coplifting, vetoed (each drawn from its saved copy and matched to the post).
+- **Chats 1, 2 and 2c done** (points 1-5 built; the 21 reds fixed by name, see "Chat 2c"; knee_one_shape left red,
+  marked real, for a seated-legs drawing job).
+- **Next, chat 2d (Sonnet, medium; tool job, ledger name dumbsday-lessons): the checks once, the work being complete.**
+  0. Finish tip_switch_off_unchanged's red proof (see "Chat 2c"), by name only.
+  1. `python3 source/kittests.py --stale --jobs 3 --work-done "Dumbsday lessons"` (Sam, 20 Dec: only now, once). Any
+     red not already marked (kitmarks.py list) that holds the old way: update it as chat 2c did (old_way /
+     old_picture in kittests_dumbsday_lessons, never a switch back); anything else: mark it with its owner.
+     named_lines_shared_inputs_milburn moves to freeze recut (draw Milburn from its saved copy).
+  2. `python3 source/freeze.py check` on blessed, brexit-is-done, disgraced, dwpd, grand-theft-autism, milburn,
+     patriots5, protest-tiers, huangderful, coplifting, vetoed (each drawn from its saved copy and matched to the
+     post). Known: the registry names coplifting.mp4's save e9ea63a72, not in this copy; the bookmark film/coplifting
+     is at 3afc08d1.
 - **Then chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in notes/ledger/sam/ksvpgemc.md,
   independent rounds, only certain points) and send Sam the result, with: "Added: Doctor Doom drawn by the newest kit
   (shaped shoes, not round lumps; the arms' width, on the ground and on the coaster) in 10 of 24 sample frames; Dumbsday's other people unchanged",
   plus chat 1's Lost/Added lines.
 - **Needs Sam:** nothing until chat 3's result.
-- **Read:** this file only; guides/job-packs.md "A tool job".
+- **Read:** this file only ("Chat 2c" and this section); guides/job-packs.md "A tool job".

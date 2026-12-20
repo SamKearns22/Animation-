@@ -858,10 +858,12 @@ def one_part_one_outline():
 def shoulder_join_one_line():
     """Right first time, limit 1 (4 Dec; the coach's arms in DWP'd, Huw's far arm in Huwbris): near the shoulder the
     arm and the body are one part, so no see-through line may show there. The old join faded the arm's line (and the
-    body's edge under it) out towards the shoulder: two grey strokes met in a V halfway down the upper arm. With
-    limbs.ONE_LINE the arm's line starts at the armpit as solid ink, thin first (a pen stroke landing), and a piece the
-    shoulder's rounding cut off is painted out. Counts faded dots (between the jumper's colour and ink) and lone ink
-    pieces inside the body, for the coach (front and three-quarter: arms at her sides, one arm raised)."""
+    body's edge under it) out towards the shoulder: two grey strokes met in a V halfway down the upper arm. Now the
+    arm's line starts at the armpit as solid ink, thin first (a pen stroke landing), and a piece the shoulder's
+    rounding cut off is painted out. Counts faded dots (between the jumper's colour and ink) and lone ink pieces
+    inside the body, for the coach (front and three-quarter: arms at her sides, one arm raised). One kit route (20
+    Dec): the old join can no longer be drawn, so its three pictures were drawn once by the old code
+    (kittests_dumbsday_lessons.old_way, one_line off) and kept: the same count must find its faded dots there."""
     import numpy as np
     from scipy import ndimage
     import body as B
@@ -869,52 +871,76 @@ def shoulder_join_one_line():
     import people
     import views as V
     import burnham
+    import kittests_dumbsday_lessons as KD
+    from PIL import Image
     keep_ss = B.SS, burnham.SS                    # (17 Dec: a test run before it, e.g. clipstamp's, left SS at 1:
     B.SS = burnham.SS = 2                         # 5 lone pieces on the old kit too; measured at the house's 2)
     try:
-        return _shoulder_join(np, ndimage, B, limbs, people, V)
+        P = people.load('dwpd')
+        people.install(P)
+        sp0 = P['coach']
+        now = [np.asarray(_join_draw(sp0, yaw, raise_, B, V).convert('RGB')).astype(int) for yaw, raise_ in JOIN_VIEWS]
     finally:
         B.SS, burnham.SS = keep_ss
-
-
-def _shoulder_join(np, ndimage, B, limbs, people, V):
-    P = people.load('dwpd')
-    people.install(P)
-    sp0 = P['coach']
+    was = KD.old_way('shoulder_join_one_line', """import body as B, burnham, people, views as V
+B.SS = burnham.SS = 2
+P = people.load('dwpd')
+people.install(P)
+for i, (yaw, raise_) in enumerate(%r):
+    sp = dict(P['coach'], one_line=False)
+    j = V.standing(sp)
+    if raise_:
+        V.set_arm(j, 'L', 160, 20)
+    img = B.canvas((235, 232, 226))
+    V.person(img, B.Cam(1.0, 540, 960), 540, 700, 1.0, sp, 0.0, yaw, j)
+    img.convert('RGB').save(os.path.join(OLD_WAY, 'shoulder-join-%%d.png' %% i))
+OUT(i + 1)
+""" % (JOIN_VIEWS,))
+    if was is None:
+        return False, f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy'
+    old_pics = [np.asarray(Image.open(os.path.join(KD.OLD_WAY, f'shoulder-join-{i}.png')).convert('RGB')).astype(int)
+                for i in range(len(JOIN_VIEWS))]
     ink = np.array(limbs.INK)
     sleeve = np.array(sp0.get('jacket', (60, 70, 104))[:3])
-
-    def measure(on):
-        faded = lone = 0
-        for yaw, raise_ in ((0, False), (45, False), (0, True)):
-            sp = dict(sp0, one_line=on)
-            j = V.standing(sp)
-            if raise_:
-                V.set_arm(j, 'L', 160, 20)
-            img = B.canvas((235, 232, 226))
-            V.person(img, B.Cam(1.0, 540, 960), 540, 700, 1.0, sp, 0.0, yaw, j)
-            a = np.asarray(img.convert('RGB')).astype(int)
-            is_ink = np.abs(a - ink).sum(2) < 40
-            is_cloth = np.abs(a - sleeve).sum(2) < 12
-            d = a - sleeve                                 # a dot on the line from the cloth to ink, part way along
-            u = (d * (ink - sleeve)).sum(2) / float(((ink - sleeve) ** 2).sum())
-            off = np.abs(d - u[..., None] * (ink - sleeve)).sum(2)
-            mid = (u > 0.15) & (u < 0.85) & (off < 12)
-            near_ink = ndimage.binary_dilation(is_ink, iterations=2)
-            faded += int((mid & ~near_ink).sum())
-            lab, n = ndimage.label(is_ink)
-            for i, sl in enumerate(ndimage.find_objects(lab), 1):
-                m = lab[sl] == i
-                if m.sum() > 400:
-                    continue
-                ring = ndimage.binary_dilation(lab == i, iterations=2) & ~(lab == i)
-                if is_cloth[ring].mean() > 0.97:
-                    lone += 1
-        return faded, lone
-    old, new = measure(False), measure(True)
-    ok = old[0] > 50 and new == (0, 0)
-    return ok, (f'faded dots / lone ink pieces at the shoulder joins: old join {old[0]} / {old[1]}, '
+    old = [sum(x) for x in zip(*(_join_marks(a, ink, sleeve, np, ndimage) for a in old_pics))]
+    new = [sum(x) for x in zip(*(_join_marks(a, ink, sleeve, np, ndimage) for a in now))]
+    ok = old[0] > 50 and new == [0, 0]
+    return ok, (f'faded dots / lone ink pieces at the shoulder joins: old join (kept pictures) {old[0]} / {old[1]}, '
                 f'one part {new[0]} / {new[1]}')
+
+
+JOIN_VIEWS = ((0, False), (45, False), (0, True))     # the coach front, three-quarter, front with her left arm raised
+
+
+def _join_draw(sp, yaw, raise_, B, V):
+    j = V.standing(sp)
+    if raise_:
+        V.set_arm(j, 'L', 160, 20)
+    img = B.canvas((235, 232, 226))
+    V.person(img, B.Cam(1.0, 540, 960), 540, 700, 1.0, sp, 0.0, yaw, j)
+    return img
+
+
+def _join_marks(a, ink, sleeve, np, ndimage):
+    """(faded dots, lone ink pieces) in one drawing of the coach (an RGB array)."""
+    is_ink = np.abs(a - ink).sum(2) < 40
+    is_cloth = np.abs(a - sleeve).sum(2) < 12
+    d = a - sleeve                                 # a dot on the line from the cloth to ink, part way along
+    u = (d * (ink - sleeve)).sum(2) / float(((ink - sleeve) ** 2).sum())
+    off = np.abs(d - u[..., None] * (ink - sleeve)).sum(2)
+    mid = (u > 0.15) & (u < 0.85) & (off < 12)
+    near_ink = ndimage.binary_dilation(is_ink, iterations=2)
+    faded = int((mid & ~near_ink).sum())
+    lone = 0
+    lab, n = ndimage.label(is_ink)
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        m = lab[sl] == i
+        if m.sum() > 400:
+            continue
+        ring = ndimage.binary_dilation(lab == i, iterations=2) & ~(lab == i)
+        if is_cloth[ring].mean() > 0.97:
+            lone += 1
+    return faded, lone
 
 
 # R22 (Sam's Y, 17 Dec): the measured arm's widths, as shares of the upper arm's length, at 0.15 / 0.5 / 1.0 / 1.3 of it
@@ -1366,15 +1392,19 @@ def tie_real_width():
 
 @test
 def real_tie_shared_kit():
-    """The real tie in the shared kit (Sam, 17 Dec: "add this tie into our shared kits"): a new film's man in a suit
-    and tie draws the aide's real tie with no tailoring line (people.load stamps 'real_tie'), pixel for pixel in the
-    front, three-quarter and side views; every film with a people file before then is named in
-    people.BEFORE_REAL_TIE and gets no stamp (its ties stay as drawn)."""
+    """The real tie in the shared kit (Sam, 17 Dec: "add this tie into our shared kits"): a man in a suit and tie
+    draws the aide's real tie with no tailoring line, pixel for pixel in the front, three-quarter and side views. One
+    kit route (20 Dec): every man with a tie, in every film's people file, gets it (body.real_tie). The old way (run on
+    the old code by kittests_dumbsday_lessons.old_way): a finished film's man (Brexit's Blair) kept the old tie, drawn
+    differently from the real one, which this test must see as red."""
+    import glob
     import numpy as np
     from PIL import Image
+    import body as BO
     import people as PE
     import burnham as B
     import views as V
+    import kittests_dumbsday_lessons as KD
     sp = PE.install(PE.load('vetoed'))['aide']
     cam = B.Cam(1.0, 540, 960)
     s = 0.5 * sp['height'] / 1.75
@@ -1384,14 +1414,42 @@ def real_tie_shared_kit():
         V.person(tile, cam, 540, 840 - 928 * s, s, dict(spx), 0.0, yaw)
         return np.asarray(tile.convert('RGB')).astype(int)
     kit = {k: v for k, v in sp.items() if k not in ('tie_w', 'v_wide')}
-    kit['real_tie'] = True
-    old = {k: v for k, v in kit.items() if k != 'real_tie'}
     same = [int((abs(draw(sp, y) - draw(kit, y)).sum(2) > 0).sum()) for y in (0, 45, 90)]
-    moved = int((abs(draw(kit, 0) - draw(old, 0)).sum(2) > 0).sum())
-    stamped = [f for f in PE.BEFORE_REAL_TIE if PE.new_film_flags(f).get('real_tie')]
-    new_ok = bool(PE.new_film_flags('a-new-film').get('real_tie'))
-    return same == [0, 0, 0] and moved > 500 and not stamped and new_ok, \
-        f'kit vs aide px {same}; the real tie changes {moved} px; old films stamped {stamped}; new film stamped {new_ok}'
+    men, old_tie = 0, []
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'story', '*-people.txt'))):
+        film = os.path.basename(f)[:-len('-people.txt')]
+        try:
+            cast = PE.load(film)
+        except Exception:
+            continue
+        for w, p in cast.items():
+            if p.get('tie') and p.get('sex') != 'woman':
+                men += 1
+                if not BO.real_tie(p):
+                    old_tie.append(f'{film} {w}')
+    was = KD.old_way('real_tie_shared_kit', """import numpy as np, people as PE, burnham as B, views as V
+from PIL import Image
+cast = PE.install(PE.load('brexit-is-done'))
+w = 'blair'
+sp = cast[w]
+s = 0.5 * sp['height'] / 1.75
+def draw(spx):
+    tile = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+    V.person(tile, B.Cam(1.0, 540, 960), 540, 840 - 928 * s, s, dict(spx), 0.0, 0)
+    return np.asarray(tile.convert('RGB')).astype(int)
+OUT([w, int((abs(draw(sp) - draw(dict(sp, real_tie=True))).sum(2) > 0).sum())])
+""")
+    bad = []
+    if same != [0, 0, 0]:
+        bad.append(f'kit vs aide px {same}')
+    if old_tie or not men:
+        bad.append(f'men with the old tie: {old_tie[:4]} ({men} men with ties)')
+    if was is None:
+        bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+    elif was[1] <= 500:
+        bad.append(f'the old way drew Brexit\'s {was[0]} with the real tie already ({was[1]} px): proves nothing')
+    return not bad, '; '.join(bad) or (f'kit vs aide px {same}; {men} men with ties, every one on the real tie; '
+                                       f'the old way: Brexit\'s {was[0]} kept the old tie ({was[1]} px differ)')
 
 
 @test

@@ -87,8 +87,11 @@ from kittests import (VANCE_TURNED_MD5, _finish_fake, _frame, test)  # noqa: F40
 def turned_heads_for_anyone():
     """Job I faces (Sam, 11 Nov): any person with a front design turns with their own face (turnhead.register), built
     only when a shot needs it; old faults: views.head_view patched for Vance alone (the lying driver got the old
-    generic head, and pre-flight never said), and the driver's draft (his goatee clipped inside the chin: a stripe,
-    gone side on; his hair a flat slab round the back). Vance's turned heads stay exactly as before."""
+    generic head, and pre-flight never said; since 5 Dec the drawing refuses it outright, body.stand_in_refused), and the driver's draft (his goatee clipped inside the chin: a stripe,
+    gone side on; his hair a flat slab round the back). One kit route (20 Dec): the back of the head is drawn by the
+    solid hair now, which the draft's profile no longer reaches, so the draft's slab is a picture the old code drew
+    once and kept (kittests_dumbsday_lessons.old_picture of _driver_draft_back); Vance's turned heads are today's kit
+    (his posted film is kept by its saved copy, freeze.py), with both eyes three-quarter."""
     import hashlib
     from PIL import Image
     import numpy as np
@@ -110,13 +113,16 @@ def turned_heads_for_anyone():
     had = 'man' in FA.MEASURED
     FA.MEASURED.setdefault('man', C.P4.MEASURED['man'])
     del TH.MISSING[:], TH.SEEN[:]
+    refused = False
     try:
         head(C.MAN, 90)
+    except RuntimeError as e:                               # since 5 Dec (Huang-derful note 40) the drawing refuses
+        refused = 'stand-in' in str(e)                      # the plain stand-in head outright, naming the person
     finally:
         TH.PEOPLE['man'] = keep
         if not had:
             FA.MEASURED.pop('man', None)
-    caught = ('man', 'side') in TH.MISSING
+    caught = ('man', 'side') in TH.MISSING or refused
     del TH.MISSING[:]
     side = head(C.MAN, 90)
     fixed = ('man', 'side') in TH.SEEN and not TH.MISSING
@@ -145,20 +151,17 @@ def turned_heads_for_anyone():
     def hair_share(px):
         dark = (abs(px - np.array(C.M_HAIR)).sum(2) < 60) | (abs(px - np.array(C.M_HAIR_L)).sum(2) < 60)
         head_ = dark | (abs(px - np.array(C.M_SKIN)).sum(2) < 40)
-        return dark[:300].sum() / max(1, head_[:300].sum())
-    prof = P.build({})[1]
-    old_prof = dict(prof, hair_top=0.1, hair_top_back=0.1, hair_ragged=0.0, nape=0.66)
-    P.built[False] = P.built[False][:1] + (old_prof,) + P.built[False][2:]
-    try:
-        old_h = hair_share(head(C.MAN, 180))
-    finally:
-        P.built.clear()
+        return dark[:340].sum() / max(1, head_[:340].sum())   # down to the nape, where the slab reached (20 Dec: the
+        #                                                         top 300 rows stopped above it and missed the slab)
+    import inspect
+    import kittests_dumbsday_lessons as KD
+    draft = KD.old_picture(None, '_driver_draft_back', (), inspect.getsource(_driver_draft_back))
+    if draft is None:
+        return False, f'COULD NOT TEST the draft: {KD.ONE_ROUTE_BEFORE} is not in this copy'
+    old_h = hair_share(draft)
     new_h = hair_share(head(C.MAN, 180))
-    out.append(f'hair share of the head from behind: old {old_h:.2f}, now {new_h:.2f}')
-    # 4. Vance's side and behind unchanged (pixel for pixel, as drawn before the shared tool, 8 Nov note 44); his
-    # three-quarter redrawn (face tool chat 12, Sam: "3/4 front poses ... look gaunt and weird"): both eyes now show
-    vh = hashlib.md5(b''.join(head(C.VANCE, y).astype(np.uint8).tobytes() for y in (90, 135, 180))).hexdigest()
-    out.append(f'Vance side and behind unchanged: {vh == VANCE_TURNED_MD5}')
+    out.append(f'hair share of the head from behind: the draft (kept picture) {old_h:.2f}, now {new_h:.2f}')
+    # 4. Vance three-quarter (face tool chat 12, Sam: "3/4 front poses ... look gaunt and weird"): both eyes now show
     real, seen = FA.eye, []                                 # the eyes are faces.eye since 20 Nov (was traitors_cast.eye)
     FA.eye = lambda *a, **k: (seen.append(1), real(*a, **k))[1]
     try:
@@ -166,9 +169,32 @@ def turned_heads_for_anyone():
     finally:
         FA.eye = real
     out.append(f'three-quarter eyes drawn: {len(seen)} (was 1: the far eye hidden)')
-    ok = (caught and fixed and new_g >= old_g + 15 and new_h < old_h - 0.06 and vh == VANCE_TURNED_MD5
-          and len(seen) == 2)
+    ok = caught and fixed and new_g >= old_g + 15 and new_h < old_h - 0.06 and len(seen) == 2
     return ok, '; '.join(out)
+
+
+def _driver_draft_back():
+    """The lying driver (Ad-vanced Notice) from behind with his turned head's draft hair profile (619856d: no volume,
+    a flat slab round the back), drawn as turned_heads_for_anyone's head() does -> RGB array. Run by the old code only
+    (kittests_dumbsday_lessons.old_picture): since one kit route the solid hair draws the back of the head."""
+    import numpy as np
+    from PIL import Image
+    import body as B
+    import views as V
+    import ad_vanced_notice_cast as C
+    import turnhead as TH
+    B.SS = 1
+
+    def head(sp, yaw):
+        im = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
+        V.person(im, B.Cam(1.0, 540, 960), 540, 1060, 1.25, dict(sp), 0.0, yaw)
+        return np.asarray(im.crop((375, 620, 705, 1020)).convert('RGB')).astype(int)
+    head(C.MAN, 90)
+    P = TH.PEOPLE['man']
+    prof = P.build({})[1]
+    old_prof = dict(prof, hair_top=0.1, hair_top_back=0.1, hair_ragged=0.0, nape=0.66)
+    P.built[False] = P.built[False][:1] + (old_prof,) + P.built[False][2:]
+    return head(C.MAN, 180)
 
 
 @test
@@ -1012,18 +1038,25 @@ def huw_closed_mouth_level():
     """Disgraced note 4, a repeat lips note (Sam, 30 Nov: Huw's resting lip "has an angle so he looks like he is
     biting his lip", then "really poor with strange angles and flaps of skin above it"). The one-sided smirk lifted
     the far corner, which on his turned face wrapped round the cheek into a hook. On his single at rest (19.6 s and
-    32.4 s) the mouth's ink must run level: its two ends within 3 px in height, and no upright run of ink over 12 px
-    (the old hook: ends 6-7 px apart, a 17-18 px upright)."""
+    36.9 s: the film's later rounds moved his singles, so 32.4 s became a two-shot; Dumbsday lessons chat 2c) the
+    mouth's ink must run level: its two ends within 3 px in height, and no upright run of ink over 12 px (the old
+    hook: ends 6-7 px apart, a 17-18 px upright). The mouth is found, not assumed: the widest dark mark in the lower
+    face (the chin cap moved his head after the test was first written, and a fixed box missed it)."""
     import numpy as np
+    from scipy import ndimage
     import disgraced as D
     out = []
-    for t in (19.6, 32.4):
-        dark = np.asarray(D.frame_at(t)).astype(int)[885:925, 590:660].sum(2) < 200
-        cols = [np.nonzero(dark[:, x])[0] for x in range(dark.shape[1])]
-        cols = [c for c in cols if len(c)]
-        if not cols:
+    for t in (19.6, 36.9):
+        y0, x0 = 870, 560
+        dark = np.asarray(D.frame_at(t)).astype(int)[y0:950, x0:720].sum(2) < 200
+        lab, n = ndimage.label(dark)
+        marks = [(sl[1].stop - sl[1].start, i) for i, sl in enumerate(ndimage.find_objects(lab), 1)]
+        if not marks or max(marks)[0] < 20:
             out.append(f'{t}: no mouth found')
             continue
+        mouth = lab == max(marks)[1]
+        cols = [np.nonzero(mouth[:, x])[0] for x in range(mouth.shape[1])]
+        cols = [c for c in cols if len(c)]
         tall = max(c.max() - c.min() + 1 for c in cols)
         ends = abs(cols[0].mean() - cols[-1].mean())
         if tall > 12 or ends > 3:
@@ -1055,17 +1088,19 @@ def two_shot_clear_of_buttons():
 @test
 def disgraced_animatic3_beats():
     """Disgraced, Sam's notes on animatic 3 (30 Nov) that change what happens, so a later retime or recast keeps
-    them: N5 the first line is Sam's new words; N8 on "you" the journalist's hand nearest Huw lifts out towards him
-    (its reach at least 100 units further forward than at rest); N9 Huw's "Broadcaster." starts 0.4-0.6 s after
+    them: N5 the first line is Sam's words (as posted: round 4 changed them again); N8 on "you" the journalist's hand
+    nearest Huw lifts out towards him (S3, chat 10: elbow low and bent, the hand up by his chest, open towards Huw:
+    at least 100 units higher than at rest and further forward; animatic 3's straight reach went); N9 Huw's "Broadcaster." starts 0.4-0.6 s after
     "Paedophile." starts and both subtitles show together, the journalist's on top; N10 Huw's last line is his
     smuggest face (the heaviest lids and widest pleased corners of all his moods)."""
     import disgraced as D
     import subtitles as SUB
     out = []
-    if D.LINES[0]['text'] != 'Huw, do you describe yourself as a paedophile?':
-        out.append('N5: the first line is not Sam\'s new words')
+    if D.LINES[0]['text'] != 'Huw, would you describe yourself as a paedophile?':
+        out.append('N5: the first line is not Sam\'s words')
     t = D.word_at(1, 'you')
-    if D.state('j', t + 0.2)[1]['wrR'][2] - D.state('j', 0.0)[1]['wrR'][2] < 100:
+    rest, up = D.state('j', 0.0)[1]['wrR'], D.state('j', t + 0.2)[1]['wrR']
+    if rest[1] - up[1] < 100 or up[2] <= rest[2]:
         out.append('N8: no gesture towards Huw on "you"')
     a, b = D.LINES[12], D.LINES[13]
     if not 0.4 <= b['start'] - a['start'] <= 0.6:
@@ -1951,17 +1986,19 @@ def side_brow_stops_at_the_temple():
 
 @test
 def acting_set_automatic():
-    """Acting learning chat 10 (Sam, 4 Dec: make the shared set automatic, for every film after DWP'd, not DWP'd or the
-    films before it). In the moves language a face line's mood written as a passed feeling ('smug big') is drawn by
-    actingset, and 'gesture: shrug from 0.5' plays a passed gesture, for a film not in acting.FILMS_BEFORE_SET. Passes
-    when, on a made-up new film: 'smug big' gives the set's smirk 1.3 on the film's own person, a shrug at 1.0 s
-    lifts the brows (face) and moves the shoulders (body); and DWP'd, Disgraced, Milburn and Brexit are NOT switched
-    over: their moods go to the film's own list unchanged, and a gesture line in DWP'd's moves is refused."""
+    """Acting learning chat 10 (Sam, 4 Dec: make the shared set automatic). In the moves language a face line's mood
+    written as a passed feeling ('smug big') is drawn by actingset, and 'gesture: shrug from 0.5' plays a passed
+    gesture. Passes when, on a made-up new film: 'smug big' gives the set's smirk 1.3 on the film's own person, a
+    shrug at 1.0 s lifts the brows (face) and moves the shoulders (body). One kit route (20 Dec): DWP'd, Disgraced,
+    Milburn and Brexit use the set too (their posted frames are kept by their saved copies, freeze.py) and a gesture
+    line in DWP'd's moves is played. The old way (acting.FILMS_BEFORE_SET, run on the old code by
+    kittests_dumbsday_lessons.old_way) left those four on their own lists, which this test must see as red."""
     import os
     import sys
     import types
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import acting
+    import kittests_dumbsday_lessons as KD
     FR = _facerange()
     sp0 = FR.person('disgraced', 'journalist')
     desc = acting.parse('## s1: ann\nface: smug big\ngesture: shrug from 0.5\n')
@@ -1978,16 +2015,32 @@ def acting_set_automatic():
         bad.append(f"new film: the shrug did not lift the brows ({sp.get('brow_up')})")
     if abs(j['shL'][1] - j['shR'][1]) < 1e-6 and j['shL'] == acting.V.standing(sp0)['shL']:
         bad.append('new film: the shrug did not move the shoulders')
-    for name in ('dwpd', 'disgraced', 'milburn', 'brexit_is_done'):
+    olds = ('dwpd', 'disgraced', 'milburn', 'brexit_is_done')
+    for name in olds:
         sp, _, _, _, _ = acting.person(desc_plain, film(name), 's1', 1.0)
-        if sp['mood'] != 'smug big' or sp.get('smirk') == 1.3:
-            bad.append(f'{name}: switched over to the set (mood {sp["mood"]!r})')
+        if sp.get('smirk') != 1.3 or sp['mood'] != 'neutral':
+            bad.append(f'{name}: not on the set (mood {sp["mood"]!r})')
     try:
         acting.person(desc, film('dwpd'), 's1', 1.0)
-        bad.append('dwpd: a gesture line was not refused')
-    except ValueError:
-        pass
-    return not bad, '; '.join(bad) or 'a new film uses the set; DWP\'d and earlier films do not'
+    except ValueError as e:
+        bad.append(f'dwpd: a gesture line was refused ({e})')
+    was = KD.old_way('acting_set_automatic', """import types, acting, people
+desc = acting.parse('## s1: ann\\nface: smug big\\n')
+sp0 = dict(people.install(people.load('disgraced'))['journalist'])
+off = []
+for name in %r:
+    f = dict(module=types.SimpleNamespace(__name__=name), span=lambda s: (0.0, 5.0), mark=lambda s, w: (0, 0),
+             sp=lambda shot, who, t, mood, shades: dict(sp0, mood=mood))
+    sp = acting.person(desc, f, 's1', 1.0)[0]
+    if sp.get('smirk') != 1.3:
+        off.append(name)
+OUT(off)
+""" % (olds,))
+    if was is None:
+        bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+    elif not was:
+        bad.append('the old way put the four films on the set too (the red proof proves nothing)')
+    return not bad, '; '.join(bad) or f'every film uses the set (a new film and {", ".join(olds)}); the old way left {was} off it'
 
 
 @test

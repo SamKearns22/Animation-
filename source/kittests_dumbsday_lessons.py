@@ -213,16 +213,18 @@ def listeners_turn_to_the_speaker():
 
 # ---------------------------------------------------------------------------------------- lesson 2: one kit route
 ONE_ROUTE_BEFORE = '6b31c082d'   # the main line just before one kit route (20 Dec): the old way, for the red proof
+ONE_ROUTE_AT = 'dfb20ac4e'       # its child, the one-route change itself: what a new film drew on the day
 ROUTE_PEOPLE = ('thor', 'reed', 'steve')   # Dumbsday's nods drew bald crowns on these three (notes/dumbsday-lessons.md)
 ROUTE_CROWD = '# m: Marchers\ncrowd: m\nmix: london\n'
 
 
-def _route_probe(people_txt):
+def _route_probe(people_txt, save=None):
     """{route: [md5 of each drawing]}: Dumbsday's own people (ROUTE_PEOPLE, from its people file) and a crowd drawn
     every way the kit can be reached: 'film' loaded as a new film, 'finished' loaded under a finished film's name
     (milburn), 'hand' built from the description without people.load (people.person + seat_body), as a test cast or a
     film's own extra is. Each person: standing at 0, 45 and 135 degrees with a nod, seated upright at 45; two crowd
-    members; and whether each route draws its acting from the shared set. One kit route: the three are identical."""
+    members; and whether each route draws its acting from the shared set. One kit route: the three are identical.
+    `save`: a folder to keep each route's drawings in (ROUTE-N.png, for looking at by eye)."""
     import hashlib
     import acting
     import castsheet
@@ -258,6 +260,9 @@ def _route_probe(people_txt):
                 s = 0.5 * sp['height'] / 1.75
                 V.person(img, B.Cam(2.0, 540, 470), 540, 840 - 928 * s, s, dict(sp), 0.0, yaw, j)
                 got.append(hashlib.md5(img.tobytes()).hexdigest()[:10])
+                if save:
+                    os.makedirs(save, exist_ok=True)
+                    img.convert('RGB').save(os.path.join(save, f'{name}-{len(got) - 1}.png'))
             for w in ROUTE_PEOPLE:
                 sp = cast[w]
                 for yaw in (0, 45, 135):
@@ -284,35 +289,118 @@ def route_faults(probe):
             for name, got in probe.items() if got != base]
 
 
-def _probe_at(commit):
-    """_route_probe run on the source and story as they were at `commit` (the old way), in its own folder; None when
-    the commit is not in this copy. The 3D models (gitignored) and today's pictures (references, ...) are linked in."""
-    import shutil
-    tmp = tempfile.mkdtemp()
-    try:
-        tar = subprocess.run(['git', 'archive', commit, 'source', 'story'], cwd=os.path.dirname(HERE),
-                             capture_output=True).stdout
-        if not tar:
-            return None
-        subprocess.run(['tar', '-x', '-C', tmp], input=tar, check=True)
-        src = os.path.join(tmp, 'source')
-        shutil.copy(os.path.join(HERE, 'kittests_dumbsday_lessons.py'), src)
-        if os.path.isdir(os.path.join(HERE, 'models')) and not os.path.exists(os.path.join(src, 'models')):
-            os.symlink(os.path.join(HERE, 'models'), os.path.join(src, 'models'))
-        root = os.path.dirname(HERE)
-        for name in os.listdir(root):             # the pictures the drawing reads (references, faces' picks)
-            if name not in ('source', 'story', '.git') and not os.path.exists(os.path.join(tmp, name)):
-                os.symlink(os.path.join(root, name), os.path.join(tmp, name))
-        code = ('import sys, json; sys.path.insert(0, %r)\nimport kittests_dumbsday_lessons as K\n'
-                'print("PROBE " + json.dumps(K._route_probe(%r)))' % (src, os.path.join(tmp, 'story', 'dumbsday-people.txt')))
-        r = subprocess.run([sys.executable, '-c', code], cwd=src, capture_output=True, text=True, timeout=1200)
-        line = next((ln for ln in r.stdout.splitlines() if ln.startswith('PROBE ')), None)
-        if line is None:
-            raise RuntimeError(f'{commit}: the probe crashed: {(r.stderr.strip().splitlines() or ["no output"])[-1]}')
-        return json.loads(line[6:])
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+def _run_at(commit, code, timeout=1200):
+    """Run `code` (Python) on the source and story as they were at `commit` (the old way), in its own folder, and
+    return what it reported with OUT(value) (any JSON value); None when the commit is not in this copy. The 3D models
+    (gitignored) and today's pictures (references, ...) are linked in; today's copy of this file is put beside the old
+    source (import kittests_dumbsday_lessons as K)."""
+    tmp = _old_tree(commit)
+    if tmp is None:
+        return None
+    src = os.path.join(tmp, 'source')
+    head = ('import sys, os, json; sys.path.insert(0, %r)\nSTORY = %r\n'
+            'def OUT(v):\n    print("OLDWAY " + json.dumps(v), flush=True)\n' % (src, os.path.join(tmp, 'story')))
+    r = subprocess.run([sys.executable, '-c', head + code], cwd=src, capture_output=True, text=True,
+                       timeout=timeout)
+    line = next((ln for ln in r.stdout.splitlines() if ln.startswith('OLDWAY ')), None)
+    if line is None:
+        raise RuntimeError(f'{commit}: the old way crashed: {(r.stderr.strip().splitlines() or ["no output"])[-1]}')
+    return json.loads(line[7:])
 
+
+_TREES = {}
+
+
+def _old_tree(commit):
+    """A folder holding the source and story as they were at `commit` (made once per run, removed at exit); None when
+    the commit is not in this copy."""
+    import atexit
+    import shutil
+    if commit in _TREES:
+        return _TREES[commit]
+    tmp = tempfile.mkdtemp()
+    tar = subprocess.run(['git', 'archive', commit, 'source', 'story'], cwd=os.path.dirname(HERE),
+                         capture_output=True).stdout
+    if not tar:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None
+    subprocess.run(['tar', '-x', '-C', tmp], input=tar, check=True)
+    src = os.path.join(tmp, 'source')
+    shutil.copy(os.path.join(HERE, 'kittests_dumbsday_lessons.py'), src)
+    if os.path.isdir(os.path.join(HERE, 'models')) and not os.path.exists(os.path.join(src, 'models')):
+        os.symlink(os.path.join(HERE, 'models'), os.path.join(src, 'models'))
+    root = os.path.dirname(HERE)
+    for name in os.listdir(root):                 # the pictures the drawing reads (references, faces' picks)
+        if name not in ('source', 'story', '.git') and not os.path.exists(os.path.join(tmp, name)):
+            os.symlink(os.path.join(root, name), os.path.join(tmp, name))
+    atexit.register(shutil.rmtree, tmp, True)
+    _TREES[commit] = tmp
+    return tmp
+
+
+def _probe_at(commit, save=None):
+    """_route_probe run on the source and story as they were at `commit` (the old way); None when the commit is not
+    in this copy."""
+    return _run_at(commit, 'import kittests_dumbsday_lessons as K\n'
+                           'OUT(K._route_probe(os.path.join(STORY, "dumbsday-people.txt"), %r))' % save)
+
+
+OLD_WAY = os.path.join(HERE, '..', 'notes', 'learn', 'dumbsday-lessons', 'old-way')
+
+
+def old_way(key, code):
+    """A kit test's red proof after one kit route (Dumbsday lessons chat 2c, 20 Dec): what the old way did (`code` run
+    on ONE_ROUTE_BEFORE by _run_at, reporting with OUT), worked out once and kept in OLD_WAY/results.json under `key`
+    (worked out again only if `code` changes). Pictures the code saves go in OLD_WAY (the name OLD_WAY is set for it).
+    None when the old save is not in this copy (the test then says COULD NOT TEST)."""
+    import hashlib
+    os.makedirs(OLD_WAY, exist_ok=True)
+    keep = os.path.join(OLD_WAY, 'results.json')
+    try:
+        got = json.load(open(keep))
+    except (OSError, ValueError):
+        got = {}
+    sig = hashlib.md5(code.encode()).hexdigest()[:10]
+    if key in got and got[key].get('code') == sig and got[key].get('commit') == ONE_ROUTE_BEFORE:
+        return got[key]['result']
+    res = _run_at(ONE_ROUTE_BEFORE, 'OLD_WAY = %r\n' % os.path.abspath(OLD_WAY) + code)
+    if res is None:
+        return None
+    try:                                          # read again: another test may have written its own meanwhile
+        got = json.load(open(keep))
+    except (OSError, ValueError):
+        got = {}
+    got[key] = dict(commit=ONE_ROUTE_BEFORE, code=sig, result=res)
+    json.dump(got, open(keep, 'w'), indent=1, sort_keys=True)
+    return res
+
+
+
+def old_picture(module, func, args, setup=''):
+    """A drawing the old way made (`module`.`func`(*args) on ONE_ROUTE_BEFORE; its first value if it returns several,
+    an RGB array) -> RGB array, drawn once and kept as OLD_WAY/pic-KEY.png (KEY from the call and its arguments, so a
+    changed person is drawn again). `setup`: code run first in the old source (the person's install, ...); with
+    `module` None, `func` is a function `setup` defines (inspect.getsource of a test's own helper). For kit
+    tests whose red proof is the old drawing, which one kit route can no longer make (Dumbsday lessons chat 2c).
+    None when the old save is not in this copy."""
+    import base64
+    import hashlib
+    import pickle
+    import numpy as np
+    from PIL import Image
+    blob = pickle.dumps((module, func, args, setup), protocol=4)
+    path = os.path.join(OLD_WAY, f'pic-{hashlib.md5(blob).hexdigest()[:12]}.png')
+    if not os.path.exists(path):
+        os.makedirs(OLD_WAY, exist_ok=True)
+        code = ('import base64, pickle, numpy as np\nfrom PIL import Image\n'
+                'module, func, args, setup = pickle.loads(base64.b64decode(%r))\nexec(setup)\n'
+                'got = (getattr(__import__(module), func) if module else globals()[func])(*args)\n'
+                'got = got[0] if isinstance(got, tuple) else got\n'
+                'Image.fromarray(np.asarray(got).astype(np.uint8)).save(%r)\nOUT(1)\n'
+                % (base64.b64encode(blob).decode(), path))
+        if _run_at(ONE_ROUTE_BEFORE, code) is None:
+            return None
+    return np.asarray(Image.open(path).convert('RGB')).astype(int)
 
 @test
 def full_kit_run_only_when_work_done():
