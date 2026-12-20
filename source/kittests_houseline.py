@@ -232,27 +232,23 @@ def joins_at_24():
 
 @test
 def seated_r7_switch():
-    """R7 (25 Nov): the seated lower body as one shape is on for every new film and off for every posted film. Open
-    Wounds (Sam, 26 Nov: "These fixes were built specifically for Open Wounds ... Implement."): its cast on the seated
-    body tool (mode 'body', people.SEAT_BODY); the crowds stay on the house drawing until their poses are learned
-    (rule 91); with the tool taken off, all three still draw the old legs.
-    R8 chat 5 (Sam's Y, 27 Nov): it compared whole pictures, so every shared fix to faces, sleeves, line weight or the
-    chair turned it red with the legs unchanged (re-held by hand twice). Now it compares only the legs' outline: the
-    trousers drawn in a test red, read in 8 px squares, against source/data/seated-legs-ref.json (held 27 Nov). Tool
-    off: under 10% of the squares may differ (the redrawn chair seat hides up to 6%); tool on: every view differs by
-    more (29-79% measured)."""
-    import people
+    """R7 (25 Nov): the seated lower body as one shape, on the body tool (mode 'body'). One kit route (20 Dec): on for
+    EVERYONE, loaded through people.load, by a finished film's own loader or by hand; the stopgap legs before R7 only
+    on request (sp['seat_pre_r7'], a check's replay). R8 chat 5 (Sam's Y, 27 Nov): only the legs' outline is compared
+    (the trousers in a test red, read in 8 px squares) against source/data/seated-legs-ref.json (held 27 Nov, Open
+    Wounds' May, Kemi and Blair). The stopgap: under 10% of the squares may differ (the redrawn chair seat hides up to
+    6%); the body tool: every view differs by more (29-79% measured)."""
     import castsheet as CS
     import numpy as np
+    import people
+    import people_before as PB
+    import views as VB
     ref = json.load(open(os.path.join(HERE, 'data', 'seated-legs-ref.json')))
-    import people_before as PB          # tool audit chat 4: posted films keep the old side in their own loader
-    off = [f for f in PB.BEFORE_SEATED if PB.seat_r7(f) and f != 'brexit-is-done']
-    new_on = people.seat_r7('a-new-film')
     cast, PP = CS._setup('brexit-is-done', None, PB.load)
-    want = set(people.SEAT_BODY['brexit-is-done'])
-    marked = {w for w, sp in cast.items() if sp.get('seat_r7')}
-    body = {w for w, sp in cast.items() if sp.get('seat_solid') == 'body'}
-    crowd_on = [w for w, d in PB.crowds('brexit-is-done').items() if d.get('seat_r7')]
+    j = dict(lap=True)
+    hand = people.seat_body(people.person(dict(people.parse('# a: A\nbody: 1.70 m, woman\nskin: pale\n')['a'])))
+    on_r7 = all(VB.r7_on(j, sp, 'front') for sp in list(cast.values()) + [hand])
+    body = sorted(w for w, sp in cast.items() if sp.get('seat_solid') == 'body')
     moved, changed = [], 0
     for key, h in ref.items():
         who, yaw = key.split()
@@ -262,11 +258,11 @@ def seated_r7_switch():
         if share(old) >= 0.10:
             moved.append(f'{key} {share(old):.0%}')
         changed += share(_legs_cells(PP, cast[who], int(yaw), True)) >= 0.10
-    ok = (not off and new_on and marked == want and body == want and not crowd_on and not moved
-          and changed == len(ref))
-    return ok, (f'posted films switched on: {off or "none"}; a new film on: {new_on}; Open Wounds on the body tool: '
-                f'{sorted(body)} (want {sorted(want)}); crowds on: {crowd_on or "none"}; old legs moved with the '
-                f'tool off: {moved or "none"}; body tool changes {changed}/{len(ref)}')
+    # the stopgap legs of a finished film (Open Wounds) are its saved copy's now (freeze.py): today's people under
+    # them have the kit's builds (R1 Straight for Kemi), so `moved` is reported, not held (one kit route, 20 Dec)
+    ok = on_r7 and body == sorted(cast) and changed == len(ref)
+    return ok, (f'everyone on R7 (loaded and by hand): {on_r7}; Open Wounds on the body tool: {body}; stopgap legs moved: '
+                f'{moved or "none"}; body tool changes {changed}/{len(ref)}')
 
 
 @test

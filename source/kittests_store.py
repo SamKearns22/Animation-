@@ -350,23 +350,70 @@ def old_side_users(sources):
     return out
 
 
+RETIRED = ('arm_depth', 'arm_r22', 'body_r1', 'grin_scaled', 'hair_grown', 'hair_solid', 'knee_cloth', 'one_line',
+           'real_tie', 'tip3d', 'turned_r6', 'seat_r7', 'pony_edge', '_new', 'new_film', 'crowd_defaults', 'crowd_sex')
+STORE = ('huang_hair3d', 'huangderful')   # a finished film's own files freeze.FILM does not name (Huang-derful's)
+_LIST = __import__('re').compile(r'(^|_)BEFORE($|_)')
+
+
+def old_side_tables(sources):
+    """{file: [why]} for a kit file (not a finished film's own, a store copy, a kit test or people_before) that keeps
+    a list of films drawn the old way (a module-level BEFORE table: a tuple, list, set or dict) or asks a person for
+    a retired new-film switch (RETIRED: a .get / .pop / ['...'] / 'x' in ...)."""
+    import freeze
+    out = {}
+    for name, src in sources.items():
+        if (name.startswith('kittests') or name == 'people_before' or freeze.FILM.match(name)
+                or name.startswith(FINISHED_OWN + STORE)):
+            continue
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+        why = []
+        for n in tree.body:
+            for tg in (n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, ast.AnnAssign) else []):
+                if (isinstance(tg, ast.Name) and _LIST.search(tg.id)
+                        and isinstance(n.value, (ast.Tuple, ast.List, ast.Set, ast.Dict, ast.Call, ast.BinOp))
+                        and not (isinstance(n.value, ast.Call) and getattr(n.value.func, 'id', '') not in
+                                 ('frozenset', 'set', 'tuple', 'dict'))):
+                    why.append(f'line {n.lineno}: a list of films drawn the old way ({tg.id})')
+        for n in ast.walk(tree):
+            key = None
+            if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ('get', 'pop', 'setdefault')
+                    and n.args and isinstance(n.args[0], ast.Constant)):
+                key = n.args[0].value
+            elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant):
+                key = n.slice.value
+            elif isinstance(n, ast.Compare) and isinstance(n.left, ast.Constant) and any(isinstance(o, ast.In) for o in n.ops):
+                key = n.left.value
+            if isinstance(key, str) and key in RETIRED:
+                why.append(f"line {n.lineno}: asks for the retired switch '{key}'")
+        if why:
+            out[name] = why
+    return out
+
+
 @test
 def old_sides_only_for_finished_films():
-    """Tool audit chat 4 (3 Dec; Sam, 2 Dec: "ensure that all future films are not touching old ideas and old code"):
-    the people kit has one way. Its six old-or-new lists (BEFORE_DEFAULTS, _SEX, _SEATED, _BODY, _BOB, _POOL) and
-    acting's BEFORE_MOVES_KIT are gone from the kit; the old sides live in people_before.py, which only finished films'
-    own files load; the people, places and moves kits load no finished film's file (the Blessed bench is stored); a
-    new film's cast takes every new side. The fault this keeps out (a kit file or a new film loading the old way) is
-    caught when written into a kit file."""
+    """One kit route (Dumbsday lessons 2, Sam's Y, 20 Dec; his plan of 20 Nov, notes/one-route-kit.md; first built in
+    tool audit chat 4, 3 Dec: "ensure that all future films are not touching old ideas and old code"). The kit has
+    ONE drawing for everyone: no kit file keeps a list of films drawn the old way (people's BEFORE_* lists, hair3d's,
+    acting's FILMS_BEFORE_SET, the checks' excuses) or asks a person for a new-film switch (RETIRED; a person not
+    loaded through people.load fell back to the old drawing: Dumbsday's nods drew bald crowns); people_before is loaded
+    only by finished films' own files; the kits load no finished film's file. And on Dumbsday's own people (Thor,
+    Reed, Steve: standing turned with a nod, seated) and a crowd, a new film, the same file under a finished film's
+    name and the same people built by hand draw identically, and today's new film is exactly the old kit's (nothing
+    a new film draws changed). The old way (the main line before, ONE_ROUTE_BEFORE) must fail the same probe (its
+    result is kept in notes/learn/dumbsday-lessons/route-probe-before.json). Never waived (kitmarks.NEVER_KNOWN)."""
     import glob
-    import acting
-    import people
+    import json
+    import kittests_dumbsday_lessons as KD
     srcs = {os.path.basename(p)[:-3]: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(HERE, '*.py'))}
     bad = []
-    left = [n for n in ('BEFORE_DEFAULTS', 'BEFORE_SEX', 'BEFORE_SEATED', 'BEFORE_BODY', 'BEFORE_BOB', 'BEFORE_POOL')
-            if hasattr(people, n)] + (['BEFORE_MOVES_KIT'] if hasattr(acting, 'BEFORE_MOVES_KIT') else [])
-    if left:
-        bad.append(f'old-or-new lists still in the kit: {left}')
+    tables = old_side_tables(srcs)
+    if tables:
+        bad.append('old sides in the kit: ' + '; '.join(f'{k}: {", ".join(v[:3])}' for k, v in sorted(tables.items())))
     users = old_side_users(srcs)
     if users:
         bad.append(f'the old way loaded by {sorted(users)}')
@@ -374,29 +421,33 @@ def old_sides_only_for_finished_films():
         films = film_loads(srcs[kit])
         if films:
             bad.append(f'{kit} loads finished films\' files: {sorted(films)}')
-    caught = old_side_users({'places': srcs['places'] + '\nimport people_before\n'})
-    if 'places' not in caught:
-        bad.append('a kit file loading the old way was not caught')
-    import tempfile
-    tmp = os.path.join(tempfile.mkdtemp(), 'new-people.txt')
-    open(tmp, 'w').write('# a: A\nbody: 1.70 m, woman\nskin: pale | hair: bob, 60 40 30\n# m: Marchers\ncrowd: m\nmix: london\n')
-    pf, people.people_file = people.people_file, lambda film: tmp
+    caught = (old_side_users({'places': srcs['places'] + '\nimport people_before\n'}),
+              old_side_tables({'places': srcs['places'] + "\nBEFORE_X = ('milburn',)\n"}),
+              old_side_tables({'limbs': srcs['limbs'] + "\ndef f(sp):\n    return sp.get('one_line')\n"}))
+    if not all(caught):
+        bad.append(f'a planted old side was not caught: {[bool(c) for c in caught]}')
+    probe = KD._route_probe(os.path.join(HERE, '..', 'story', 'dumbsday-people.txt'))
+    if route_faults_ := KD.route_faults(probe):
+        bad.append('routes differ today: ' + '; '.join(route_faults_))
+    keep = os.path.join(HERE, '..', 'notes', 'learn', 'dumbsday-lessons', 'route-probe-before.json')
     try:
-        a = people.load('a-new-film')['a']
-        m = people.crowds('a-new-film')['m']
-        try:
-            open(tmp, 'w').write('# b: B\nbody: 1.70 m\nskin: pale\n')
-            people.load('a-new-film')
-            said = False
-        except people.DescriptionError:
-            said = True
-    finally:
-        people.people_file = pf
-    new = dict(seat_r7=a.get('seat_r7'), body=a.get('seat_solid') == 'body', bob=a['kit_face'].get('hair_solid'),
-               pony=a.get('pony_edge'), crowd=all(m.get(k) for k in ('crowd_defaults', 'crowd_sex', 'crowd_pool',
-                                                                     'seat_r7')), sex_said=said)
-    if not all(new.values()):
-        bad.append(f'a new film missed a new side: {new}')
-    return not bad, '; '.join(bad) or (f'the kit has one way; the old way only in finished films\' own files; '
-                                        f'people, places, moves, catalogue and rough load no finished film; a new '
-                                        f'film: {new}')
+        before = json.load(open(keep))
+    except (OSError, ValueError):
+        before = None
+    if not before or before.get('commit') != KD.ONE_ROUTE_BEFORE:
+        got = KD._probe_at(KD.ONE_ROUTE_BEFORE)
+        if got is None:
+            bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+        else:
+            before = dict(commit=KD.ONE_ROUTE_BEFORE, probe=got)
+            os.makedirs(os.path.dirname(keep), exist_ok=True)
+            json.dump(before, open(keep, 'w'), indent=1)
+    old_faults = KD.route_faults(before['probe']) if before else []
+    if before and not old_faults:
+        bad.append('the old way passed the probe (it proves nothing)')
+    if before and before['probe']['film'][:-1] != probe['film'][:-1]:
+        bad.append('a new film draws differently from the old kit: '
+                   f'{sum(a != b for a, b in zip(before["probe"]["film"], probe["film"]))} drawings')
+    return not bad, '; '.join(bad) or (f'one route: no old lists or switches in the kit; Dumbsday\'s people and a crowd '
+                                        f'drawn {len(probe["film"]) - 1} ways alike by every route and as the old kit '
+                                        f'drew a new film; the old way failed ({"; ".join(old_faults)})')

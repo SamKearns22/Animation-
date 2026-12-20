@@ -314,14 +314,12 @@ class Lean:
 
 def torso_view(img, p, sp, view, seated=False):
     """The torso for each non-front view, facing right, in the person's own clothes, then what is worn over them
-    (TORSO_EXTRAS). New films: what lies on the body's cloth (shirt, collar, lapels) is recorded (pen.cover) so a
-    print cannot cover it (people.PRINTS)."""
-    if sp.get('one_line') and hasattr(p, 'cover'):
+    (TORSO_EXTRAS). What lies on the body's cloth (shirt, collar, lapels) is recorded (pen.cover) so a print cannot
+    cover it (people.PRINTS)."""
+    if hasattr(p, 'cover'):
         with p.cover():
             _torso_cloth(img, p, sp, view, seated)
     else:
-        if hasattr(p, 'cover'):
-            p.covered = None
         _torso_cloth(img, p, sp, view, seated)
     for extra in TORSO_EXTRAS:                    # what a person wears over the clothes (the people kit's extras), in
         extra(img, p, sp, view, seated)           # this view too (face tool chat 15: one outfit in every view)
@@ -584,9 +582,9 @@ BACK_COLLAR_SAG = 4.0       # the line curves down this much to the neck's sides
 
 
 def back_collar_risen(sp):
-    """A person whose clothes rise up the back of the neck: new films (people.NEW_FILM_KEYS 'turned_r6'), clothed
-    to the neck (a bare top or an open dress keeps its skin), not lying with the neck drawn by the bed's pose."""
-    return bool(sp.get('turned_r6')) and not B.skin_foot(sp) and not sp.get('neck_off') and not sp.get('collar_off')
+    """A person whose clothes rise up the back of the neck: anyone clothed to the neck (a bare top or an open
+    dress keeps its skin), not lying with the neck drawn by the bed's pose."""
+    return not B.skin_foot(sp) and not sp.get('neck_off') and not sp.get('collar_off')
 
 
 def back_rise(p, jc, nw=1.0, nx=0.0, ny=0.0, view='back', sw=150.0):

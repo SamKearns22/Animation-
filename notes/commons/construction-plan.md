@@ -449,3 +449,107 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    `robe` extra in people_parts (robe_torso, robe_back) is a judge's red robe, front and back only; the gown needs
    full-length photos of the Speaker standing (front, side, back: the open sleeves, the fronts, the length), then a
    piece for front, turned, back and seated (over the lap), seen at phone size. Price it first (new build).
+
+## Build chat 8 (20 Dec, opened by chat 7)
+- Picture guard question: Sam has NOT answered yet (chat 7's last messages: "Y / Y / I don't understand", then the
+  one-face note); asked again in plain words in this chat's message. Namers stay one at a time.
+- Price (step 6): the gown about 2% of a week (one chat; it reuses the cloth tool Sam passed), the chair moves test
+  about 2% more. The Commons set has cost 14.5% so far (7 chats) before this one.
+- Photos: full-length photos of the Speaker standing in his everyday gown NOT found. Tried: Wikimedia (his category;
+  two downloads, then refused for too many requests, the rest unread: "Principal Doorkeepers ... rehearsal",
+  "Sir Lindsay Hoyle and the 81st Speaker's Chaplain", "Swearing in of new MP for Wellingborough", "Prime Minister's
+  Questions, 7 February 2024 12" are the likely ones; use iiurlwidth=1280, slowly); Parliament TV 17 Dec (the cameras
+  cut away when he stands; the chair handover at 15:10 not shown); web search (no pictures); an image search page
+  (junk). Built from the 17 Dec close-ups instead (references/commons/speaker-gown/: seated, arm out, standing at
+  the chair): shoulders, fronts, sleeves. The length (mid-calf) and back are from how such gowns are made, not seen.
+- BUILT: source/gown.py (the gown body = cloth.cloak cut as a light gown; each sleeve a tube of cloth sewn round,
+  hung from a sideways armhole, feeling only its own arm; seated in a chair with arms: seat, back and arms as solids).
+  cloth.py gained, all optional (the cape test unchanged): `Cloth(wrap=True)`, `cloth.solids`, `ink_apart`, `over`,
+  `cloak(kind=, over_sh=)`, 'gown' cloth. Sheet: notes/commons/speaker-gown-v1.jpg (sent). Faults found and fixed on
+  the way: drawn at double size (B.SS); sleeves floated up into puffs (the torso's solid swallows the kit's arm, so a
+  sleeve feels only its arm); jagged edges where sleeve and gown crossed (each sleeve now wholly over or under);
+  horns at the sleeve tops (the armhole faces sideways); the hand hidden when held out at us (the sleeve goes behind).
+- Sam's note 6 (20 Dec) "His eyes are not visible": fixed in the face tool (facehouse_c `lens_rows`, facepick
+  `glasses_any`): the glasses always sit in front of the eyes. Only the Speaker's head changed.
+- Not done: the rule 89 critique of the gown (cost: this chat stopped at the cost line); the chair moves test.
+- Limits (Statement Two): no waistcoat in the kit (the dark suit stands in); seated, the gown's sides hang straight
+  down like a tent (the Speaker's chair arms will hide most of it); few fold lines on black.
+### Next chat (build chat 9; Opus high)
+1. Sam's answers in chat 8's messages: the gown sheet. The picture guard: Sam's Y (20 Dec), fixed in chat 8
+   (limits.py HELPER_PICS); first run its kit tests: python3 source/kittests.py --names
+   limits_keep_faults_and_reach,limits_pictures_one_sheet,limits_proven_live (refused to chat 8 by the safety check).
+2. The gown's critique (rule 89), then the chair moves test (section 5, "The Speaker"): sit reading names, look over
+   his glasses (the glasses lowered for that move only), stand with the open hand out ("Order"), the flat hand pushed
+   down, sit again; seated in the Speaker's chair from commons_set.py (its solids for the cloth: gown.seated's boxes
+   sized to that chair). Gown kit: `gown.gown(j)`, `gown.settle`, `gown.splits`, `cloth.person` (see gown.still).
+
+## Build chat 9 (20 Dec, opened by chat 8)
+- Sam's messages in chat 8: "His eyes are not visible" (note 6, fixed in chat 8) and "Continue". The picture guard
+  question WAS answered (Sam's Y, row 4; chats 7 and 8 told this chat late): limits.py HELPER_PICS is on the main
+  line and its kit tests pass, so namers and critics may run side by side.
+- Branches: the scan lists only freeze/vetoed (a finished film's saved copy, not to be merged).
+- The start's other warnings, named (other work, not this film's): the propose.py and plangate.py Stop hooks never
+  seen running; FREEZE counts rose (kit files loading a finished film's file 6 -> 15, old films reached 0 -> 29);
+  film/coplifting off its registry save; two practice clips (acting-startle-retimed, acting-talking-strip-practice)
+  in no film. This chat loaded no finished film's file and swapped no kit step.
+- Gown critique (rule 89), cast round 2 pass 1 (the cast's round 1 had used its two hunts): 7 faults. Fixed: the
+  "Order" arm read as hanging by the body front on (it reached at the camera) -> gown.arm_out now out to the SIDE at
+  chest height (sheet notes/commons/speaker-gown-v2.jpg). False alarms marked: the two-picture split (my crop),
+  glasses/hair (his passed face), neck (house style). Left open: seated front knees read as round blobs (P7); no
+  hand in the side view under the sleeve (P5); no waistcoat or lanyard (kit limit). Hunt 2 not run yet.
+- BUILT: gown.speaker_chair() (the Speaker's chair as a sitting Seat, true width 1.0 m between the arms),
+  gown.chair_moves() (seated reading, looks up, stand_up, "Order" arm, flat hand pushed down, sit_down, head down;
+  9.6 s), gown.chair_test(OUT, yaw) (`python3 source/gown.py chair OUT.mp4 30`): before the clip he stands in the
+  gown, the chair slides in behind him and he sits (so the gown is caught between him and the chair).
+  gown.seated() takes `seat=`.
+- Faults found and fixed on the way: chair drawn narrow (0.29 m half: widths are true size, only heights scale) ->
+  gown and sleeves rested on the arms and were dragged and crumpled when he stood; the gown started round a seated
+  body partly behind the chair back -> a tail dragged out when he stood (fixed by sitting down in it first).
+- Still wrong in animations/commons-speaker-chair-test-v1.mp4 (v3 run): (a) standing, the gown's back lies on the
+  seat behind him and fans out sideways at seat height (he stands only 144 units in front of the hips' seated place;
+  the Speaker steps forward off the chair: add a step forward after stand_up, feet moved, or a shallower seat front);
+  (b) the sleeves overstretch (to 82%) and poke into the body during sit_down 7.5-7.9 s; the gown body has points
+  inside the body 0-2 s and 7-9 s; (c) the head bow (head_dy 30) barely reads; (d) no papers in his hands (the kit's
+  held document not wired in); (e) the glasses are not lowered for the look over them (needs a face tool option);
+  (f) the chair is the kit's armchair in green, not the Speaker's tall carved chair (commons_set draws that in the
+  room; the test has no room behind him).
+- Price: this chat about 3% of a week (gown critique + fix, three chair test runs of ~5 min each).
+### Next chat (build chat 10; Opus high)
+1. Sam's answers in chat 9's messages (the chair test clip and gown sheet v2; ignore chat 9's repeat of the guard
+   question: already Y).
+2. Fix the chair test's (a)-(c) in the tools (gown/sitting), then (d) papers, (e) lowered glasses; re-run, look at
+   phone size and full size; gown critique hunt 2 on the fixed sheet and the test frames together.
+
+## Build chat 10 (20 Dec, opened by chat 9)
+- Sam's message in chat 9 (note 8, row 8): "Gown clips through chair, it is drawn over chair. It is moving without
+  reason when he's sat down. Once fixed continue build". The picture guard question was already Y (row 4).
+- Start warnings (other work, not this film's): propose.py/plangate.py Stop hooks never seen running; FREEZE counts
+  (6 -> 15, 0 -> 29); film/coplifting off its save; practice clips in no film (the commons chair test clips too: a
+  test, not a film's video). This chat loaded no finished film's file and swapped no kit step. Branches: none listed.
+- FIXED in the tools (all new behaviour switched on only for the gown: older films' capes come out pixel-identical,
+  checked against the save's cloth.py):
+  - cloth.py `hide` (paint/layer/person): gown behind a solid box the set draws (the chair's near arm, seat, back)
+    is cut away inside that box's outline, found per point by the ray to the lens (hidden_depth), the edge between
+    points, the box's own ink edge left showing. gown.chair_boxes: the chair's solids at the size sitting.Seat DRAWS
+    it (they had lain 22 units inside the drawn arms).
+  - cloth.py `grip` (friction on the seat), `_push_boxes_mem` (a point goes back out the face it came in by),
+    `body_last` (sleeves: the arm has the last word; points under the arm flickered 10 units a drawing), and the
+    new check: cloth still moving 0.5 s after the body's pins AND solids stopped is a fault ("moved ... while the
+    body held still").
+  - (a) he steps forward 0.18 m off the chair after standing and back before sitting (gown._step): the gown hangs
+    clear of the seat. (c) the reading bow is a nod (READ_NOD 8: the neck's most, the eyes the rest).
+    (d) papers: gown.hold_papers, an A4 sheaf held by the left hand all through (read in both hands on the lap,
+    hanging by his side standing), drawn by grips.held. (e) facehouse lens_rows `down`: reading glasses slid below
+    the eye (top rim 0.30 eye widths under its centre); the Speaker's set from his bow (looking up = over them).
+  - The sleeve's seam band (two rows) is held, not one: seam-to-row stretches fell from 82-220% everywhere to
+    the moments below. Two cut changes tried and reverted (worse).
+- Gown critique round 2 hunt 2: 5 faults; fixed: the test clip's framing (the Order hand left the frame), the
+  sheet's seated views in his green chair (speaker-gown-v3.jpg). False alarms: glasses (he wears them), grey gown /
+  no waistcoat or lanyard (house lift; kit limit). Left: sheet captions small. Gate cleared (`fixed`).
+- STILL OPEN (named to Sam as a Checks line): the sleeves still read as stretched at a few moments: under the
+  holding arm while seated reading (77%, a few cm at the armpit, held still, not seen at phone size), and peaks as he
+  stands, pushes down and sits (to 216% at 6.4 s). Wants: a sleeve cut whose armhole and tube rows match (a flat
+  pattern) instead of the 3D guess. (f) the chair is still the kit armchair in green.
+### Next chat (build chat 11; Opus high)
+1. Sam's answers on chair test v2 (animations/commons-speaker-chair-test-v2.mp4).
+2. The sleeve's flat-pattern cut (above) if Sam's notes allow; then carry on the build order (section 7).

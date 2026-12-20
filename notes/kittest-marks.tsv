@@ -52,3 +52,4 @@
 2026-12-18T15:48+00:00	far_collar_wing_turned	green	environment		01J1JB7ZcNeMGdR4b5M5pprA	passed again (was out-of-date)
 2026-12-18T15:49+00:00	hair_fits_photos	out-of-date	Huangderful record (finished film)		01J1JB7ZcNeMGdR4b5M5pprA	fails the same on the code before the front-walk job (18 Dec); the film is finished, so the test needs updating
 2026-12-18T15:49+00:00	kit_people_never_generic	known	Dumbsday likeness chat	2026-12-25	01J1JB7ZcNeMGdR4b5M5pprA	references/faces/evans has photos but no pick yet (that chat's work in progress), 18 Dec
+2026-12-20T01:24+00:00	catalogue_rows_before_build_ends	green	Vetoed practice chat		01GznaAVfGVeUBeuUB21xTMm	passed again (was known)

@@ -310,7 +310,7 @@ def spec_upright(sp, seat, hands='thighs', apart=False):
             ank[sd] = _ankle_spec(j0, A)
         sp0.update(ankle=ank, knee_pole=pole, lap_open=True, leg_gap=R7_APART_GAP)
         return sp0
-    if sp.get('figure') in V.WOMAN_LEGS and sp.get('seat_r7'):   # R7 chat 3 (new films): knees together TOUCHING, not
+    if sp.get('figure') in V.WOMAN_LEGS and not sp.get('seat_pre_r7'):   # R7 chat 3: knees together TOUCHING, not
         # pinched through each other (they were 14 apart, each 60 across), the feet under them (ref woman-front-a)
         return _spec(arms=arms, feet={'L': (-R7_WOMAN['feet'], 235.0 + R7_STAGGER), 'R': (R7_WOMAN['feet'],
                                                                                         235.0 - R7_STAGGER)},
@@ -319,7 +319,7 @@ def spec_upright(sp, seat, hands='thighs', apart=False):
         # seated outline: "seated and bulky"): knees and feet together, as a man's sit apart (feet at 64)
         return _spec(arms=arms, feet={'L': (-WOMAN_FEET, 235.0), 'R': (WOMAN_FEET, 235.0)},
                      knee_pole={sd: (-sg * 0.3, -1.0, 0.7) for sd, sg in (('L', -1), ('R', 1))})
-    if sp.get('seat_r7'):     # R7 chat 4 (new films): one foot a little forward, as people sit, so the two shoes
+    if not sp.get('seat_pre_r7'):     # R7 chat 4: one foot a little forward, as people sit, so the two shoes
         # never merge into one from a turned view (judges, chat 3: "shoes overlap")
         return _spec(arms=arms, feet={'L': (-64.0, 235.0 + R7_STAGGER), 'R': (64.0, 235.0 - R7_STAGGER)})
     return _spec(arms=arms)
@@ -468,7 +468,7 @@ def spec_cross_knee(sp, seat, top='R'):
     kn, j = knees(sp, seat, base)
     KL = kn[lo]
     hip = j['hip' + top]
-    if sp.get('seat_r7'):     # R7 (new films): the top knee rests ON the fuller R7 thigh (its knee's radius over the
+    if not sp.get('seat_pre_r7'):     # R7: the top knee rests ON the fuller R7 thigh (its knee's radius over the
         #   lower thigh's), not sunk into it (blind judges, chat 2: "the knee over knee join muddled, a swollen top
         #   thigh"); the shin hangs forward across the lower shin, its foot well off the floor at about the middle of
         #   the lower shin, toes down (Commons refs notes/learn/seated/refs: woman-3q-crossed, man-side-crossed)

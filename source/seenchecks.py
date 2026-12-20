@@ -34,7 +34,7 @@ def run(film):
 
 def untested(film, name):
     """Right first time (Sam, 4 Dec: checks that stay silent when a film isn't set up for them should stop and say
-    "couldn't check"): for a NEW film (films before 4 Dec, people.BEFORE_ONE_LINE, keep the old silence), a COULD NOT
+    "couldn't check"): for every film (one kit route, 20 Dec: no film keeps the old silence), a COULD NOT
     TEST line for each check above that applies to the film but was not given what it needs. Pre-flight treats these
     as a stop (excused only by the notes' Exceptions, with Sam's Y). Applies:
       eyelines ...... two or more people in the cast: needs LOOK_AWAY (an empty list if no one looks away) and frame_at
@@ -49,7 +49,7 @@ def untested(film, name):
     Not covered: armrests (nothing yet says a film's chair has arms; it stays silent without SEAT_POSE)."""
     import people
     film_name = (name or '').replace('_', '-')
-    if not film_name or film_name in people.BEFORE_ONE_LINE:
+    if not film_name:
         return []
     try:
         cast = people.load(film_name)

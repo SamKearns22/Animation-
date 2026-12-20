@@ -805,9 +805,8 @@ def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
 
 def real_tie(sp):
     """The shared kit's real shirt, tie and suit (Vetoed note 2, Sam 17 Dec: "Phenomenal work"; kit since 17 Dec):
-    a man in a suit with a tie, in a film after people.BEFORE_REAL_TIE (people.load stamps 'real_tie'), or anyone
-    whose tailoring sets tie_w. Earlier films keep their ties as drawn."""
-    return bool(sp.get('tie')) and sp.get('sex') != 'woman' and ('tie_w' in sp or bool(sp.get('real_tie')))
+    every man in a suit with a tie (one kit route, 20 Dec: no film keeps an older tie)."""
+    return bool(sp.get('tie')) and sp.get('sex') != 'woman'
 
 
 def tie_sizes(sp):
@@ -1038,11 +1037,7 @@ def lap_open(p, sp, bottom):
 def torso(img, p, sp, t):
     """The body in its outfit, then the look's own torso pieces (TORSOS). New films: what lies on the body's cloth
     (shirt, collar, lapels) is recorded (pen.cover) so a print cannot cover it."""
-    if sp.get('one_line'):
-        with p.cover():
-            plain_torso(img, p, sp, t)
-    else:
-        p.covered = None
+    with p.cover():
         plain_torso(img, p, sp, t)
     f = TORSOS.get(sp.get('who'))
     if f:

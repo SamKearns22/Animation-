@@ -342,7 +342,7 @@ def _front_head(img, p, sp, t, hx, hy):
     skin, hc = sp['skin'], sp.get('hair_c', (40, 32, 28))
     fw, fhw = L['fw'], L['fhw']
     e, c = fw * 0.5, fhw * 0.5
-    solid = fc['hair'] == 'bob' and fc.get('hair_solid')      # DWP'd (Sam's 1 Y, 2 Dec): the bob as one 3D haircut,
+    solid = fc['hair'] == 'bob' and not fc.get('hair_flat')   # DWP'd (Sam's 1 Y, 2 Dec): the bob as one 3D haircut,
     if fc.get('cut'):                                         # Coplifting (rule 97): an invented person's solid cut
         solid = 'cut'                                         # (hair3d), drawn after the face like the bob
     if fc['hair'] in LONG_STYLES and not solid:               # drawn after the face (bob3d), front and turned alike
@@ -381,9 +381,9 @@ def _front_head(img, p, sp, t, hx, hy):
             u, v = sgn * rng.uniform(L['nw'] * 0.4, L['ecx'] + 0.04), rng.uniform(L['eye_y'] + 0.08, L['nose_y'])
             p.poly(oval(*FF.lines(u, v), 2.0, 2.0, 6), dk(skin, 0.74), None)
     # Lashes ride ON the upper lid wherever it is ('lid', faces.eye): asked for (DWP'd chat 7, Sam, 3 Dec: "2 stray
-    # black lines above her eyes": the fixed-height flicks floated over a heavy lid), and for every new film
-    # (people.load stamps 'one_line'; right first time, limit 1, chat 4), so no lash can float off its lid.
-    lid_lash = fc.get('lashes') == 'lid' or bool(fc.get('lashes') and sp.get('one_line'))
+    # black lines above her eyes": the fixed-height flicks floated over a heavy lid), and for everyone (right first
+    # time, limit 1, chat 4; one kit route, 20 Dec), so no lash can float off its lid.
+    lid_lash = bool(fc.get('lashes'))
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, eyes_dy(sp)), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
             liner=2.6, lashes='lid' if lid_lash else False,
             wide=max(0.0, min(1.0, sp.get('wide', 0.0))))     # acting learning, chat 2: the stare was ignored here
@@ -413,7 +413,7 @@ def _front_head(img, p, sp, t, hx, hy):
     elif solid:
         solid_bob(img, p, f, L, sp, outl)
     elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
-        _hair_front(p, f, L, fc, hc, skin, close=bool(sp.get('turned_r6')))
+        _hair_front(p, f, L, fc, hc, skin, close=True)
     elif fc['hair'] == 'crop' and fc.get('hair_buzz'):         # GTA chat 9 (Jason): a buzz cut
         buzz_front(p, f, L, hc)
     elif fc['hair'] == 'crop':                                  # a short crop: a low straight hairline, the skull's shape
@@ -424,7 +424,7 @@ def _front_head(img, p, sp, t, hx, hy):
         pass
     elif fc['hair'] == 'bald':                                # shaved: a shine on the dome, dark short sides
         for sgn in (-1, 1):
-            bare_patch(p, f, L, e, sgn, hc, skin, bool(sp.get('turned_r6')))
+            bare_patch(p, f, L, e, sgn, hc, skin, True)
         if bare_skull(fc):                                    # the shine where the lower dome turns over
             p.poly(oval(*f(0.1, SKULL_CROWN * 0.72), 15, 7, 16, -0.3), B.lt(skin, 1.18), None)
         else:
@@ -1583,7 +1583,7 @@ def workwear_torso(img, p, sp, t):
     p.poly([(-edge(ya), ya), (edge(ya), ya), (edge(yb), yb), (-edge(yb), yb)], orange, INK, 2.0)
     sa, sb = ya + 30, ya + 56
     p.poly([(-edge(sa), sa), (edge(sa), sa), (edge(sb), sb), (-edge(sb), sb)], silver, INK, 1.6)
-    zend = min(bottom, hem) if sp.get('seat_r7') else bottom   # new films (R7 chat 2): the zip ends at the hem (it
+    zend = min(bottom, hem) if not sp.get('seat_pre_r7') else bottom   # R7 chat 2: the zip ends at the hem (it
     p.line([(0, 60), (1, zend)], dk(navy, 0.5), 2.4)       # ran on to a standing jacket's length, a stray line
     #   under the hi-vis when seated). The zip (no stand-up collar: hidden by the braids
     # from the front, it read as a navy scarf turned; chat 2 critique of Sam's n3 picture)

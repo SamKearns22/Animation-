@@ -850,7 +850,7 @@ R7_YAWS = (0, 45, -45, 90)
 
 def seated_look_faults(film, who=None, cast=None, force=False, raw=False):
     """Every cast member drawn seated (R7_POSES, from the front, three-quarter both ways and the side), each picture
-    read as a viewer (seated_look). Only people on R7's lower body (sp['seat_r7']: every new film); force: as if on.
+    read as a viewer (seated_look). Everyone is on R7's lower body (force: kept for callers; it changes nothing).
     raw: the drawing as Sam saw it (the ring knee, no bottom), to prove the look still catches it."""
     import sitting as S
     from PIL import Image
@@ -867,17 +867,13 @@ def seated_look_faults(film, who=None, cast=None, force=False, raw=False):
     out = []
     try:
         for name, sp0 in cast.items():
-            if not (force or sp0.get('seat_r7')) and not raw:
-                continue
             for pose in R7_POSES:
                 for yaw in R7_YAWS:
                     sp = dict(sp0, trousers=R7_TEST_TROUSERS)
-                    if force and not raw:
-                        sp['seat_r7'] = True
                     if not sp.get('seat_solid'):
                         sp['seat_old'] = True       # this check looks at the old flat legs on purpose
                     if raw:
-                        sp.pop('seat_r7', None)
+                        sp['seat_pre_r7'] = True     # the drawing before R7, as Sam saw it
                     s_ = 0.5 * sp['height'] / 1.75
                     j = S.pose(sp, pose)
                     img = Image.new('RGBA', (1080, 1920), BG + (255,))
@@ -945,8 +941,9 @@ def seated_faults(film, who=None, cast=None, raw=False):
             for yaw in (45, -45):
                 sp = dict(sp0)
                 if raw:                           # R8 chat 5: the old drawing has no seated body tool (Open Wounds
-                    for k in ('seat_r7', 'seat_solid', 'turned_curves', 'turned_bust'):   # put its cast on it, so
-                        sp.pop(k, None)           # the replay drew no knee at all and the test went red)
+                    for k in ('seat_solid', 'turned_curves', 'turned_bust'):   # put its cast on it, so the
+                        sp.pop(k, None)           # replay drew no knee at all and the test went red)
+                    sp['seat_pre_r7'] = True
                 s_ = 0.5 * sp['height'] / 1.75
                 j = S.pose(sp, 'upright')
                 rings.clear()

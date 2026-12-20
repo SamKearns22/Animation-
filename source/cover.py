@@ -66,13 +66,9 @@ AUTO = 'unnamed piece'   # Right first time (Sam, 4 Dec: the bin the check could
 
 
 def new_film(r=None):
-    """Is the film being recorded one made after 4 Dec (people.BEFORE_ONE_LINE keep their old recording)?"""
+    """Is a film being recorded (every film is a new one: one kit route, 20 Dec)?"""
     r = r or REC[0]
-    name = getattr(r, 'film', None)
-    if not name:
-        return False
-    import people
-    return name not in people.BEFORE_ONE_LINE
+    return bool(getattr(r, 'film', None))
 
 
 def recording():
