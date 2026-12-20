@@ -403,3 +403,8 @@ What Coplifting means for the next films (Claude, 20 Dec; one hit, so read as a 
 - **Followers lag (1.2 per 1,000):** strangers come for one film and visit the profile. What they find there in the next
   few days decides if they follow.
 - Not changed: posting times, hashtags, sign-off, series (Sam's standing notes above).
+
+**Follower benchmark (20 Dec):** Sam sent a Google AI answer giving 0.5-1.5% of views becoming followers (0.6% "average").
+No published study backs that (web search, 20 Dec: benchmark reports measure likes per view and views per follower, not
+follows per view). Use our own baseline instead: 1-3 per 1,000 views (0.1-0.3%); best Patriots 3, about 3 per 1,000;
+Coplifting 1.2 per 1,000 but 116 followers, the most from one film. Target stays 3 per 1,000.
