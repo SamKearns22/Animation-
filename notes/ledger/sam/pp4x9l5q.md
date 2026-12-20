@@ -23,3 +23,6 @@ Agree?
 ### 2026-12-20T21:49:43
 Does it say that? It says 0.5-1.5 conversion rate is healthy, and ours is over 1%
 
+### 2026-12-20T21:50:44
+Fair. Does having a 100k video increase the chance of success of other videos
+
