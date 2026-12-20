@@ -559,7 +559,7 @@ def install(B):
                 fm = ImageDraw.Draw(fill_m)
                 for (x_, y_), r_ in zip(dense, hwd):
                     X_, Y_ = cam.P(x_, y_)
-                    R_ = cam.S(r_) - 1
+                    R_ = max(0.0, cam.S(r_) - 1)      # never below 0: a small person (a far MP) raised here
                     fm.ellipse([X_ - R_, Y_ - R_, X_ + R_, Y_ + R_], fill=255)
                 keep_a = a * (1 - zone * inside)
                 ap = r22_armpit()

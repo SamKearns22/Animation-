@@ -657,3 +657,27 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 - Room: SPEC box 0.55 x 0.42 x 0.25 m (was 0.96 x 0.48 x 0.30), measured on Badenoch at her box; the camera 8
   line-up outline still sits on the Table, Mace and boxes. Not re-run: the full line-up solve.
 - Not right yet (said to Sam): the gesture is small; the benches behind are still; no voice.
+
+### Room against the references (build chat 12, Sam's note 14, 20 Dec)
+Tools: `source/commons_compare.py` (`sheet OUTDIR`: the 12 TV cameras, real full, real nearly empty, ours empty, ours
+full, in the TV's wide frame; `sam OUT`: Sam's photos beside ours from cameras placed by hand from each photo).
+References added: references/commons/empty/ (Parliament TV 17 Dec 16:45-17:16, the chamber nearly empty: cameras 2, 6,
+9, 11, 5) and references/commons/sam-photos/ (Sam's 4 empty and 5 packed photos, README). Wikimedia refused this
+machine (error page); the page reader found only one Parliament still there.
+- Right: the plan and sizes. The Table, Mace, boxes, red lines and bench rows sit on the TV pictures (line-up
+  outlines, cameras 2 and 8); camera 2's view matches point for point.
+- Wrong, in order of how much it shows:
+  1. Walls: ours are rows of tall pointed arches; the real walls are square oak panels with carved bands, under
+     galleries with turned wooden balustrades on both sides and both ends; above them windows, hanging lanterns and a
+     skylight ceiling (ours stops at the gallery tops: nothing above).
+  2. Benches: real ones are tall, deeply buttoned leather with rolled tops and backs, the ends carved oak posts;
+     ours are thin flat green strips.
+  3. The Speaker's chair: real is a tall carved canopy with the royal arms over a green buttoned chair; ours is a flat
+     block (camera 5 shows only a green slab).
+  4. The Table: real has square panels of vertical grilles; ours has church arches.
+  5. The packed House: real MPs are shoulder to shoulder, many standing at the Bar and the ends; ours are sparser,
+     all the same upright pose; on the close cameras crowd members come too near the lens (camera 6: one huge head).
+  6. The close cameras (3, 4, 5, 7, 10, 11, 12) were placed by guess to frame a person: empty, they show only bench
+     backs or a wall; they need lining up on their stills like 1, 2, 8, 9.
+- Kit fixes on the way: limbs.arm never draws a negative radius (a far MP crashed it); commons_crowd skips (and
+  counts, SKIPPED) MPs under 40 px tall through a wide lens.

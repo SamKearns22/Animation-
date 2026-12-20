@@ -366,6 +366,11 @@ LENS_LOW = 0.30           # eye widths below the eye's centre line: a lowered le
 LENS_LOW_BOT = 1.30       # and its bottom no lower than this (on the nose, above the mouth)
 
 
+GLASS_EDGE = 0.86     # the lenses' outer rims stop at this share of the face's half width, the hinge and arm carrying
+#                       on to the ear: frames measured wider than the drawn face (Burnham's: 0.49 against a face of
+#                       0.46) were held at the face's very edge and wrapped it like goggles (Sam, 20 Dec, PM box test v2)
+
+
 def glasses(p, f, L, g, thin=None, view=None):
     """The measured frames (face tool: each lens's centre, width, top and bottom in eye widths) in house ink: a
     rounded box round each eye, an ink edge either side of the frame's colour, the bridge, the arms to the ears.
@@ -384,7 +389,8 @@ def glasses(p, f, L, g, thin=None, view=None):
     xi = max(half + g['cx'] * ew - g['w'] * ew / 2, 0.035)
     for sgn in (-1, 1):
         c, w = half + g['cx'] * ew, g['w'] * ew * g.get('w_k', 1.0)
-        x0, x1 = sorted((sgn * max(c - w / 2, 0.035), sgn * min(c + w / 2, L['fw'] * 0.5)))
+        edge = max(L['ecx'] + ew * 0.5 + 0.05, L['fw'] * 0.5 * GLASS_EDGE)   # never out to the face's edge (goggles)
+        x0, x1 = sorted((sgn * max(c - w / 2, 0.035), sgn * min(c + w / 2, edge)))
         r = g.get('round', 0.16)                             # 0.16 a rounded box; ~0.45 round lenses
         box = [(x0, y0 + (y1 - y0) * r), (x0 + (x1 - x0) * r, y0), (x1 - (x1 - x0) * r, y0), (x1, y0 + (y1 - y0) * r),
                (x1, y1 - (y1 - y0) * r * 1.2), (x1 - (x1 - x0) * r * 1.4, y1), (x0 + (x1 - x0) * r * 1.4, y1),

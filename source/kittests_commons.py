@@ -59,3 +59,26 @@ def front_house_head_kept():
     sp = K._pm()
     front, three = V._tips({}, sp, sp, 'front'), V._tips({}, sp, sp, 'three')
     return (not front and three), f'front tipped {front}, three-quarter tipped {three}'
+
+
+@test
+def glasses_not_goggles():
+    """Sam, 20 Dec (PM box test v2: "His glasses are stretching around his face like goggles"): the lenses' outer rims
+    stop inside the face (GLASS_EDGE of its half width), clear of the eyes' outer corners, for every filed head with
+    glasses."""
+    import facehouse as FC
+    import commons_cast as CC
+    bad, n = [], 0
+    for who, sp in CC.cast('A', who=CC.ORDER).items():
+        kh = sp.get('kit_house') or {}
+        g = kh.get('glasses')
+        if not g:
+            continue
+        L = FC.face_layout(kh)
+        ew = L['ew']
+        edge = max(L['ecx'] + ew * 0.5 + 0.05, L['fw'] * 0.5 * FC.GLASS_EDGE)
+        outer = min(L['ecx'] + g['cx'] * ew + g['w'] * ew / 2, edge)
+        n += 1
+        if outer > L['fw'] * 0.5 * 0.95 or outer < L['ecx'] + ew * 0.5:
+            bad.append(f"{who}: rim {outer:.3f}, face {L['fw'] * 0.5:.3f}, eye corner {L['ecx'] + ew * 0.5:.3f}")
+    return not bad and n > 0, f'{n} heads with glasses; ' + ('; '.join(bad) or 'every rim inside the face, outside the eye')

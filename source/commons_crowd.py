@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 import commons_set as CS                                                               # noqa: E402
 from sets import draw_parts, FLAT                                                     # noqa: E402
 
+SKIPPED = [0]       # MPs too small to draw in the last full() (see put_on_bench)
 PITCH = 0.62          # m of bench per seated MP (shoulder to shoulder, as the packed stills show)
 
 
@@ -50,6 +51,9 @@ def put_on_bench(img, cam, sp, x, yp, z, facing, t=0.0):
     yaw = cam.yaw_of((x, yp, z), fd)
     j = moves.seated(sp)
     j['seated'] = False                                  # the bench is the set's
+    if sc * 928 < 40:                   # under 40 px tall (the far rows through a wide TV lens): too small for the
+        SKIPPED[0] += 1                 # kit's hands and ink to draw (it raised); counted, never silently lost
+        return None
     return V.person(img, FLAT, Xf, Yf - 928 * sc, sc, dict(sp, full=True, pose='custom'), t, yaw, j)
 
 

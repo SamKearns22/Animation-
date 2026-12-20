@@ -471,7 +471,8 @@ def _focus_room(L, kh):
     outer = L['ecx'] + ew * 0.5 * _eye(kh, 'eye_scale', 1.0)
     g = kh.get('glasses')
     if g:
-        outer = max(outer, min(L['ecx'] + g['cx'] * ew + g['w'] * ew * g.get('w_k', 1.0) / 2, L['fw'] * 0.5))
+        outer = max(outer, min(L['ecx'] + g['cx'] * ew + g['w'] * ew * g.get('w_k', 1.0) / 2,
+                               max(L['ecx'] + ew * 0.5 + 0.05, L['fw'] * 0.5 * GLASS_EDGE)))   # as glasses() draws them
     return _face_u(L, L['eye_y']) - outer - 0.012
 
 
