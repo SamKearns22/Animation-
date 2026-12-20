@@ -591,3 +591,8 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 2. If none yet: build order step 6's other half, the PM / Opposition leader at the box (one short test), which does
    not wait on the chair. Before ending, say in the handover that the chain's next chat must be opened fresh by Sam
    (depth limit), and ask him in the closing message.
+- LATE MESSAGE (chat 10 sent it at 01:43; it reached this chat only after the push): "build chat 9 is still running
+  and fixing the same chair note in parallel: do not change gown.py, cloth.py, sitting*.py or facehouse_c.py until
+  chat 9 says both are merged". This chat had already changed gown.py (only that file). Chat 9 was told exactly what
+  changed and asked to merge the main line into its work; chat 12 was told to keep off those files until chat 9
+  says it's merged.
