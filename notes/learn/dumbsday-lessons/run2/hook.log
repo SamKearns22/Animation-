@@ -1,0 +1,4 @@
+with KEEP_CLEAR = [] : clear of everything listed
+Checks: Hook Text against 10 thing(s) read from the drawing: cyclops head, gambit head, mystique head, nightcrawler head, reed head, samw head, shangchi head, steve head, thor head, yelena head
+without it           : ['0.00 s: the Hook Text (70, 750, 894, 1031) covers gambit head (10, 926, 99, 1065)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers nightcrawler head (388, 920, 457, 1035)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers samw head (782, 941, 859, 1074)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers shangchi head (679, 655, 738, 752)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers steve head (182, 966, 273, 1096)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers thor head (553, 698, 628, 808)', '0.00 s: the Hook Text (70, 750, 894, 1031) covers yelena head (843, 684, 896, 766)']
+took 543 s

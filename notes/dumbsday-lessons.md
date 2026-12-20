@@ -169,25 +169,14 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   handcheck): the kit could decide it from the wrist's depth itself.
 
 ## Where things stand (the ONE handover)
-- **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
-- **Chats 1, 2 and 2c done** (points 1-5 built; the 21 reds fixed by name, see "Chat 2c"; knee_one_shape left red,
-  marked real, for a seated-legs drawing job).
-- **Next, chat 2d (Sonnet, medium; tool job, ledger name dumbsday-lessons): the checks once, the work being complete.**
-  0. Finish tip_switch_off_unchanged's red proof (see "Chat 2c"), by name only.
-  1. `python3 source/kittests.py --stale --jobs 3 --work-done "Dumbsday lessons"` (Sam, 20 Dec: only now, once). Any
-     red not already marked (kitmarks.py list) that holds the old way: update it as chat 2c did (old_way /
-     old_picture in kittests_dumbsday_lessons, never a switch back); anything else: mark it with its owner.
-     named_lines_shared_inputs_milburn moves to freeze recut (draw Milburn from its saved copy).
-  2. `python3 source/freeze.py check` on blessed, brexit-is-done, disgraced, dwpd, grand-theft-autism, milburn,
-     patriots5, protest-tiers, huangderful, coplifting, vetoed (each drawn from its saved copy and matched to the
-     post). Known: the registry names coplifting.mp4's save e9ea63a72, not in this copy; the bookmark film/coplifting
-     is at 3afc08d1.
-- **Then chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in notes/ledger/sam/ksvpgemc.md,
-  independent rounds, only certain points) and send Sam the result, with: "Added: Doctor Doom drawn by the newest kit
-  (shaped shoes, not round lumps; the arms' width, on the ground and on the coaster) in 10 of 24 sample frames; Dumbsday's other people unchanged",
-  plus chat 1's Lost/Added lines.
-- **Needs Sam:** nothing until chat 3's result.
-- **Read:** this file only ("Chat 2c" and this section); guides/job-packs.md "A tool job".
+- **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."** Run 2 done (chat 3, below);
+  result sent to Sam with two new points (6, 7) and Q1 (build both: Y/N).
+- **Next (only on Sam's Y to Q1): chat 4 (Opus, medium; tool job, ledger name dumbsday-lessons): build points 6 and 7**
+  exactly as written in notes/learn/dumbsday-lessons/run2/suggestions-final.md (each fix, its reach and cost, its
+  kittest with the old way as red; the proofs and scripts are beside it). Run only the tests the change touches.
+- Still open, told to Sam: 29 kit tests red and only marked out of date (chat 2d's list); knee_one_shape real (seated
+  legs job); Grand Theft Autism's freeze check says LOOK; Coplifting not drawn (its save e9ea63a72 is not in this copy).
+- **Read:** this file ("Chat 3" and this section); guides/job-packs.md "A tool job".
 
 ## Chat 2d (20 Dec, Sonnet): the once-only run
 - 0: tip_switch_off_unchanged fixed: its Huang test drew on a 600x700 canvas and drew nothing (blank = same hash), so the
@@ -204,3 +193,24 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 - 2: freeze check: blessed, brexit-is-done, disgraced, dwpd, milburn, patriots5, protest-tiers, huangderful, vetoed ok;
   grand-theft-autism LOOK (same-time diff 33.3, best 22.0 at 13.8 s: needs a look); coplifting NOT DRAWN (its save
   e9ea63a72 is not in this copy; no frame_image).
+
+## Chat 3 (20 Dec, session_01GznaAUf6YYMyCGwGPDVPrZ, Opus): the exercise run again
+Method as run 1: Sam's Dumbsday messages (17-20 Dec) checked against the code for notes the five built points do not
+cover; each candidate proved on the film itself, then three independent reviewers (round 1: two, told to disprove;
+round 2: one, fresh; round 3: one, on point 6 alone). Final text, proofs and scripts: notes/learn/dumbsday-lessons/run2/.
+- **6 (survived three rounds, last round's two details written in): the Hook Text check passed Dumbsday's Hook Text over
+  the heroes.** The template's `KEEP_CLEAR = []` is "a list", so hookcheck never read the faces from the drawing (rule
+  105's own fix of 18 Dec, switched off). Proof: Dumbsday's first Hook Text place: "clear" with the empty list; 7 heads
+  covered without it (hook.log). Also a typed Hook Text is never checked yet prints "clear" (finish.py ~276, ~289).
+- **7 (survived two rounds): a check that draws on the picture shows only in renders.** Thor's cape (Sam's note twice)
+  was the hand check's redraw painting the cape over him in every animatic, never in stills; fixed in handcheck only;
+  no test guards the others. Proof: Dumbsday line-up, checks on vs off: 0 pixels today; with handcheck's paste-back
+  taken out, 1.33% / 1.21% (pp-old.log), the cape over his front (cape-pair.png).
+- Not suggested (not certain): cutmatch for every film (on Dumbsday's cut to Sam Wilson it names 9 people today,
+  cutprobe.log); a beard bare-skin measure (Thor's beard, 4 notes); a kit-wide slide check (the film's own ground
+  code); the freeze count's "29 old films reached" (an import chain, likely the measure).
+- Found, not this job's: freeze count risen (kit files loading a film file 6 -> 15; old films reached 0 -> 29), 13
+  animations not in the freeze registry; watcher BROKEN lines for propose.py and plangate.py hooks (since 10 and 17 Dec).
+- Found, not this job's: the Override logger saved two helper agents' reports (they quoted the word) as Sam's
+  "Override" lines in notes/logs/overrides.log (removed by hand): it should skip <agent-message> turns, as the
+  message saver skips robot turns.
