@@ -647,11 +647,15 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
             # the solid head (every head now), the jaw's lower corners are wider than the flat head's guess
             # (jw * 0.46 at 0.84, jw * 0.32 at 0.985) and bare skin showed there. The foot is laid on the solid
             # head's own surface, ring angles at each height, the same way on both sides, then grown out past the ink.
-            side = [(f.wrap(v, 96), v) for v in (0.44, 0.62, 0.83)]
+            side = [(f.wrap(v, 98), v) for v in (0.36, 0.44, 0.53, 0.62, 0.72, 0.83)]
             under = [(f.wrap(0.93, 70), 0.93), (f.wrap(0.985, 40), 0.985), (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02),
                      (f.wrap(0.985, -40), 0.985), (f.wrap(0.93, -70), 0.93)]
-            low = low[:1] + grow_out(side + under + [(f.wrap(v, -96), v) for v in (0.83, 0.62, 0.44)],
-                                     2.5 * BEARD_GROW)
+            kp = min(2.5, 1.0 + abs(math.degrees(getattr(f, 'pt', 0.0))) / 15.0)   # more as the chin tips down (Sam, 20
+            #                                       Dec: a pale line along the jaw when Steve looks down); the chin's
+            #                                       own bottom points keep the plain growth (grown more they cross)
+            lside = [(f.wrap(v, -98), v) for v in (0.83, 0.72, 0.62, 0.53, 0.44, 0.36)]
+            low = (grow_out(side + under[:2], 3.5 * BEARD_GROW * kp) + grow_out(under[2:5], 3.5 * BEARD_GROW)
+                   + grow_out(under[5:] + lside, 3.5 * BEARD_GROW * kp))
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),
@@ -667,6 +671,14 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     edge_c, body_c = blend(col, skin, 0.45), blend(col, skin, 0.16)
     shape = low + FA.tufts(top, 0.009, 0.014, out=1.0, seed=seed + 1)
     p.poly(f.pts(shape), edge_c, None)
+    if turned and getattr(f, 'tipped', False):
+        # Sam on Thor, 20 Dec ("gaps with blank skin and no hair on the edges", after the jaw was fixed): the soft tone
+        # that thins the beard onto the cheek ran along the head's own outline too, so a skin-coloured strip showed
+        # down each side. Along the outline the beard is the full body tone, soft only on its inner (cheek) edge.
+        for sgn, run in ((1, low[:7]), (-1, low[-7:])):
+            run = [q for q in run if abs(q[0]) > 0.05]
+            strip = run + [(u - sgn * 0.11, v) for u, v in run[::-1]]
+            p.poly(f.pts(strip), body_c, None)
     for k, (dv, t) in enumerate(((0.022, 0.3), (0.045, 0.16))):   # two soft steps in from the cheek edge
         inset = [(u * (1 - dv * 0.6), min(v + dv, l13 + 0.004) if abs(u) < mw * 0.8 else v + dv) for u, v in top]
         p.poly(f.pts(low + FA.tufts(inset, 0.01, 0.014, out=1.0, seed=seed + 4 + k * 7)), blend(col, skin, t), None)
