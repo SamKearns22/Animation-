@@ -408,3 +408,8 @@ What Coplifting means for the next films (Claude, 20 Dec; one hit, so read as a 
 No published study backs that (web search, 20 Dec: benchmark reports measure likes per view and views per follower, not
 follows per view). Use our own baseline instead: 1-3 per 1,000 views (0.1-0.3%); best Patriots 3, about 3 per 1,000;
 Coplifting 1.2 per 1,000 but 116 followers, the most from one film. Target stays 3 per 1,000.
+
+**Does a hit lift the next films? (20 Dec):** only a little. TikTok (Newsroom, June 2020) says follower count and past
+hits are not direct factors: each film is tested on its own with strangers. Our own proof: after Bingo Bingo (17.9K) the
+next films sat at about 1K (20 Oct snapshot). Indirect help: new followers see the next film early; profile visitors
+watch older films. Check: the next films' first-day views against the usual (about 1K) and older films' views this week.
