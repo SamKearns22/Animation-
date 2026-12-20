@@ -696,3 +696,39 @@ Sam's Y (20 Dec, row 15): rebuild the room's look from his photos, in this order
 After each: `python3 source/commons_compare.py sam OUT.jpg` and `sheet OUTDIR`, look as a viewer against the photos,
 then send Sam the sheet. Also open: the crowd's same stiff pose and sparseness; the PM test's small gesture and still
 benches; no voice.
+
+## Build chat 13 (20 Dec, session_01GznaASBaXjwCWWY3dqyLFB, opened by Sam from the handover he pasted)
+The room rebuilt from Sam's photos (row 15), all five steps, each judged against his photos on the way:
+1. Walls, galleries, ceiling (commons_set: _raised_panels, gallery_front, _windows, _pilasters, _stone_band,
+   ceiling_parts, lantern): square raised oak panels in three rows under the galleries; gallery fronts a panelled
+   base, upright balusters with square posts against the dark gallery, a handrail with post caps; each side gallery
+   rises in a second tier to a second rail (empty-3 shows two rails up each side); stone walls above with tall
+   leaded windows every 3 m; SPEC ceil_h 5.0 (the ceiling 9.6 m up), a dark timber grid, a skylight in a sunk well
+   down the middle (sky_*), two pairs of glass lanterns on chains; pale stone band with small windows high on the
+   end walls. The Sam-photo camera for empty-3 re-placed (5.9 m, -9 deg, 650).
+2. Benches (bench_rows: _pleats, _seat_seams, _roll_line, _carved_end): pleated, buttoned backs with a rolled
+   green top, the oak rail on top (its front top edge where cameras 1, 2, 8, 9 measured it), a rolled seat front,
+   carved bench ends with a round boss. Far away the pleats thin out (under 3 px apart: every other, no buttons).
+3. The Speaker's chair (speaker_parts, canopy_parts, _royal_arms, _pleats_z, _arch_top): a buttoned green back with a
+   rounded top under the canopy's carved oak back (2.9 m); side screens of raised panels; the royal arms free
+   standing on the hood (quartered shield, crown, gold lion, white unicorn, motto). The chair's size unchanged (the
+   gown test uses gown.speaker_chair). Camera 5's still shows the real chair's arms as tall rolled wings (top about
+   1.3 m): ours stop at 1.1 m. Not changed (the gown kit's seat would need the same).
+4. The Table (_grilles): square panels of upright turned bars under a carved rail, on its sides, door end and the
+   clerks' end.
+5. Cameras: points picked on the stills (notes/commons/lineup/landmarks.json): 3 the government front bench rail
+   behind the PM + his head; 4 mirror; 5 the chair arms' outer edges + the Speaker's head; 7 the Opposition front
+   bench rail, its box top, her head. solve() now frees the camera's height (and, for 7, its place along the room)
+   and uses the head's size on the still for the lens. Results: 3 at 3.17 m, off 9.6 px; 4 at 3.78 m, 5.8 px; 5 at
+   1.92 m, 6.6 px; 7 north of the box at z 3.78 looking south-east, 37.6 px. solve_all prefers picked points over
+   the head-only estimate. 10, 11, 12 kept (head only): their stills show no room feature the room has yet (11's
+   "empty" frame is another camera). commons_pmq takes camera 3's lens (3% wider now).
+Sheets: notes/commons/room-vs-sams-photos.jpg, room-tv-cameras-1..4.jpg (sent to Sam).
+Still open: the crowd (sparse, one stiff pose, too near and too big on cameras 3 and 4: they stand at the bench);
+lanterns read as boxy; the doors at the Bar end a plain block (camera 1); the PM test's gesture and still benches;
+no voice; Speaker's chair test 3 unanswered.
+
+### Next chat (build chat 14; Opus, high)
+Sam's answers to this chat's questions first. Then the crowd on the rebuilt benches: seated on the seats (not standing
+in front of them), shoulder to shoulder, varied poses (rule 94: offer Sam the crowd variety), and its size checked on
+cameras 3 and 4 against the stills.
