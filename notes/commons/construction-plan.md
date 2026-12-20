@@ -480,3 +480,38 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    his glasses (the glasses lowered for that move only), stand with the open hand out ("Order"), the flat hand pushed
    down, sit again; seated in the Speaker's chair from commons_set.py (its solids for the cloth: gown.seated's boxes
    sized to that chair). Gown kit: `gown.gown(j)`, `gown.settle`, `gown.splits`, `cloth.person` (see gown.still).
+
+## Build chat 9 (20 Dec, opened by chat 8)
+- Sam's messages in chat 8: only "His eyes are not visible" (note 6, fixed in chat 8) and "Continue". The picture
+  guard question is STILL unanswered (asked again in this chat's message); namers stay one at a time.
+- Branches: the scan lists only freeze/vetoed (a finished film's saved copy, not to be merged).
+- The start's other warnings, named (other work, not this film's): the propose.py and plangate.py Stop hooks never
+  seen running; FREEZE counts rose (kit files loading a finished film's file 6 -> 15, old films reached 0 -> 29);
+  film/coplifting off its registry save; two practice clips (acting-startle-retimed, acting-talking-strip-practice)
+  in no film. This chat loaded no finished film's file and swapped no kit step.
+- Gown critique (rule 89), cast round 2 pass 1 (the cast's round 1 had used its two hunts): 7 faults. Fixed: the
+  "Order" arm read as hanging by the body front on (it reached at the camera) -> gown.arm_out now out to the SIDE at
+  chest height (sheet notes/commons/speaker-gown-v2.jpg). False alarms marked: the two-picture split (my crop),
+  glasses/hair (his passed face), neck (house style). Left open: seated front knees read as round blobs (P7); no
+  hand in the side view under the sleeve (P5); no waistcoat or lanyard (kit limit). Hunt 2 not run yet.
+- BUILT: gown.speaker_chair() (the Speaker's chair as a sitting Seat, true width 1.0 m between the arms),
+  gown.chair_moves() (seated reading, looks up, stand_up, "Order" arm, flat hand pushed down, sit_down, head down;
+  9.6 s), gown.chair_test(OUT, yaw) (`python3 source/gown.py chair OUT.mp4 30`): before the clip he stands in the
+  gown, the chair slides in behind him and he sits (so the gown is caught between him and the chair).
+  gown.seated() takes `seat=`.
+- Faults found and fixed on the way: chair drawn narrow (0.29 m half: widths are true size, only heights scale) ->
+  gown and sleeves rested on the arms and were dragged and crumpled when he stood; the gown started round a seated
+  body partly behind the chair back -> a tail dragged out when he stood (fixed by sitting down in it first).
+- Still wrong in animations/commons-speaker-chair-test-v1.mp4 (v3 run): (a) standing, the gown's back lies on the
+  seat behind him and fans out sideways at seat height (he stands only 144 units in front of the hips' seated place;
+  the Speaker steps forward off the chair: add a step forward after stand_up, feet moved, or a shallower seat front);
+  (b) the sleeves overstretch (to 82%) and poke into the body during sit_down 7.5-7.9 s; the gown body has points
+  inside the body 0-2 s and 7-9 s; (c) the head bow (head_dy 30) barely reads; (d) no papers in his hands (the kit's
+  held document not wired in); (e) the glasses are not lowered for the look over them (needs a face tool option);
+  (f) the chair is the kit's armchair in green, not the Speaker's tall carved chair (commons_set draws that in the
+  room; the test has no room behind him).
+- Price: this chat about 3% of a week (gown critique + fix, three chair test runs of ~5 min each).
+### Next chat (build chat 10; Opus high)
+1. Sam's answers in chat 9's messages (picture guard question; the chair test clip and gown sheet v2).
+2. Fix the chair test's (a)-(c) in the tools (gown/sitting), then (d) papers, (e) lowered glasses; re-run, look at
+   phone size and full size; gown critique hunt 2 on the fixed sheet and the test frames together.
