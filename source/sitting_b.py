@@ -256,7 +256,7 @@ def realize(sp, seat, spec, lap=True):
         j['tucked'] = spec['tucked']
     if spec.get('hold'):                         # a seated hold from the standing kit's own parts (moves.pose):
         import moves as _M                       # 'clutch' (arms folded) or 'paper' (a sheet in both hands)
-        j['props'] = [_M._clutch(sp)] if spec['hold'] == 'clutch' else [_M._paper]
+        j['props'] = [_M._clutch(sp)] if spec['hold'] == 'clutch' else [paper_sheet(lean)]
         if spec['hold'] == 'paper':
             j['grip'] = {'L', 'R'}                 # the hands over the sheet
     if spec.get('on_face'):                      # a hand at the face is drawn over it (moves' facepalm, mug_sip)
@@ -951,9 +951,31 @@ CHIN = dict(hand=(16.0, -42.0, 88.0), pole=(-0.2, 0.7, 1.0), prop=(-60.0, 150.0,
 #  chin on hand (build chat 15): the right fist under the chin, drawn over the face (on_face, as moves' facepalm and
 #  mug_sip), its elbow propped on the left forearm held across the chest: the house forearm is too short to reach
 #  the chin from an elbow on the stomach or the knee, so the propping arm is high
-READ = dict(hand=(100.0, 300.0, 175.0), pole=(0.4, 1.0, -0.1), head_dy=14.0, head_lean=14.0, nod=4.0)
-#  reading papers (build chat 15): moves.pose('paper')'s sheet (moves._paper) held in both hands over the lap,
-#  the head bent down to it
+READ = dict(hand=(100.0, 300.0, 175.0), pole=(0.4, 1.0, -0.1), head_dy=14.0, head_lean=14.0, nod=4.0,
+            sheet=(105.0, 116.0, 45.0))
+#  reading papers (build chat 15): a sheet held by its sides in both hands over the lap, the head bent down to it.
+#  sheet: half its width and half its height (body units: an A4 page at the room's size) and its tilt back towards
+#  the face from upright (degrees). A real sheet in the body's own space (the kit's phone slab's way, moves.phone_at_ear):
+#  moves._paper is flat to the screen between the wrists, so side on it shrank to an upright white strip (a candle;
+#  build chat 15, cameras 9 and 10)
+
+
+def paper_sheet(lean=0.0):
+    """The reader's sheet (READ): drawn through the person's own view, white with the house ink and a few lines of
+    print, foreshortened as the body turns (a thin slanted sliver side on, the page front on)."""
+    hx, hy, hz = READ['hand']
+    w, h, tilt = READ['sheet']
+    t = math.radians(tilt)
+    up = (0.0, -math.cos(t), -math.sin(t))          # from the hands towards the top edge, leaning back to the face
+    pt = lambda u, v: (u * w, hy + up[1] * v * h, hz + up[2] * v * h)   # noqa: E731  u, v in -1..1
+
+    def draw(p, j2):
+        P = lambda q: V.project(V.leaned(q, lean), j2['yaw'])[0]        # noqa: E731
+        p.poly([P(pt(u, v)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], (250, 250, 246), INK, 2.2)
+        for k in range(5):
+            v = 0.7 - 0.3 * k
+            p.line([P(pt(-0.75, v)), P(pt(0.75 - 0.25 * (k % 2), v))], (150, 150, 160), 3)
+    return draw
 
 
 def spec_arms_folded(sp, seat, base=None):
