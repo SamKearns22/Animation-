@@ -626,6 +626,8 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     n = len(o)
     vs = bd.get('side_top', 0.36)                         # the sideburn's top: meets the clipped sides (no skin
                                                           # strip by the ear: a strap-on beard, this chat's own look)
+    if getattr(f, 'tipped', False):
+        vs = min(vs, 0.27)                                # Sam on Thor, 20 Dec: a skin patch left above the sideburn, by the ear
     i0 = next(i for i, q in enumerate(o) if q[0] > 0 and q[1] > vs)
     i1 = next(i for i in range(n - 1, -1, -1) if o[i][0] < 0 and o[i][1] > vs)
     low = o[i0:i1 + 1]
@@ -647,13 +649,13 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
             # the solid head (every head now), the jaw's lower corners are wider than the flat head's guess
             # (jw * 0.46 at 0.84, jw * 0.32 at 0.985) and bare skin showed there. The foot is laid on the solid
             # head's own surface, ring angles at each height, the same way on both sides, then grown out past the ink.
-            side = [(f.wrap(v, 98), v) for v in (0.36, 0.44, 0.53, 0.62, 0.72, 0.83)]
+            side = [(f.wrap(v, 98), v) for v in (vs, 0.36, 0.44, 0.53, 0.62, 0.72, 0.83)]
             under = [(f.wrap(0.93, 70), 0.93), (f.wrap(0.985, 40), 0.985), (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02),
                      (f.wrap(0.985, -40), 0.985), (f.wrap(0.93, -70), 0.93)]
             kp = min(2.5, 1.0 + abs(math.degrees(getattr(f, 'pt', 0.0))) / 15.0)   # more as the chin tips down (Sam, 20
             #                                       Dec: a pale line along the jaw when Steve looks down); the chin's
             #                                       own bottom points keep the plain growth (grown more they cross)
-            lside = [(f.wrap(v, -98), v) for v in (0.83, 0.72, 0.62, 0.53, 0.44, 0.36)]
+            lside = [(f.wrap(v, -98), v) for v in (0.83, 0.72, 0.62, 0.53, 0.44, 0.36, vs)]
             low = (grow_out(side + under[:2], 3.5 * BEARD_GROW * kp) + grow_out(under[2:5], 3.5 * BEARD_GROW)
                    + grow_out(under[5:] + lside, 3.5 * BEARD_GROW * kp))
     us = _face_u(L, vs)
