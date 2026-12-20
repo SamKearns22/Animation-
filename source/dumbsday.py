@@ -85,7 +85,7 @@ FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gam
           'Beast', 'Shang-Chi']
 CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
-# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
+# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), wank (6), fucking (9), fuck (12).
 LINES = [
     dict(n=1, who='steve', shot=1, audio='dumbsday-1',
          text="Hey, Doom, we're here to stop you from making everything look like shit for some reason."),
@@ -226,6 +226,35 @@ def SPOKEN(text):
     return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
 
 
+def _hidden(w):
+    """(first, last) letter index (last exclusive) of the middle of swear w that the bleep covers: the first letter and
+    the last letter stay, or the first letter and an 'ing' ending (w**k, s**t, f***ing)."""
+    n = len(w)
+    i1 = n - 3 if w.lower().endswith('ing') and n > 5 else n - 1
+    return 1, max(2, i1)
+
+
+def _starred(text):
+    """Each swear with its middle starred, as the bleep covers it: w**k, s**t, f***ing, f**k (turd is never starred: Sam, 19 Dec)."""
+    import re
+    import voices as _V
+
+    def one(m):
+        w = m.group(0)
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if (_V.SWEARS.match(bare or '-')) and '*' not in w:
+            i0, i1 = _hidden(w)
+            return w[:i0] + '*' * (i1 - i0) + w[i1:]
+        return w
+    return re.sub(r"[A-Za-z*]+", one, text)
+
+
+def _set_bleeps():
+    for ln in LINES:
+        ln['bleep'] = bleep_spans_of(ln)      # rule 26: every swear heard in Sam's takes is bleeped (soundtrack)
+        ln['text'] = _starred(ln['text'])     # and starred in the subtitles, first letter kept (Sam, 19 Dec)
+
+
 def _lips(ln):
     h = heard(ln) if ln['who'] != 'all' else None
     if h:
@@ -274,8 +303,10 @@ def sweep_cam(t):
     d = (look - pos) / np.linalg.norm(look - pos)
     m = SWEEP[0] + (SWEEP[1] - SWEEP[0]) * u
     shift = np.array([SWEEP[2] * u, 0.0, 0.0])
-    return DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
-                    focal=float(c.get('focal', 1150.0)))
+    cam = DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
+                   focal=float(c.get('focal', 1150.0)))
+    cam.ground_anchor = DS.cam('L')               # the ground's stones stay put as the lens moves in (Sam, 19 Dec)
+    return cam
 
 
 # ================================================================================================ the acting
@@ -348,9 +379,30 @@ def screen_s(shot, who, t):
     return max(1e-3, (Yf - Yn) / 928.0)
 
 
+def look_at(shot, who, other, t):
+    """The moves kit's listening seam (Dumbsday lessons 4): the head yaw, in the units the moves file's
+    `keys head_yaw` uses here, that has `who` look at `other` (None: at rest, eyes on Doom). The line-up (and Sam
+    Wilson's own shot) rides the action stance: an offset from looking into the lens (action_pose); elsewhere the
+    head's view yaw itself."""
+    import dumbsday_set as DS
+    cam = SHOTS[ACT_ID.index(shot)][0]
+    if cam == 'coaster' or who == 'doom' or other == 'all':
+        return None
+    c = DS.cam(cam)
+    x, z = _at(who)
+    stance = cam == 'L' or (who == 'samw' and cam == 'samw')
+    body = c.yaw_of((x, 0, z), (DOOM_AT[0] - x, DOOM_AT[1] - z))
+    base = (c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z)) + ACTION[who][0] * HEADK) if stance else 0.0
+    if other is None:
+        return 0.0 if stance else body
+    ox, oz = DOOM_AT if other == 'doom' else _at(other)
+    v = c.yaw_of((x, 0, z), (ox - x, oz - z)) - base
+    return (v + 180.0) % 360.0 - 180.0
+
+
 def _acting_side():
     import dumbsday as M
-    return dict(
+    return dict(look_at=M.look_at, lines=[(ln['n'], ln['who']) for ln in M.LINES],
         module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
         line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.ACT_SPAN[shot],
         ground=lambda on, x, d: None, props={}, extras={}, seats={},
@@ -388,6 +440,10 @@ def pose_of(who, t, sp=None):
     got = acted(who, t)
     if got:
         return got[1], got[2]
+    if who != 'doom':                                  # no block of their own: the kit's listening (Dumbsday lessons
+        hy = _AC.listener(NAME, act_of(t), who, t)     # 4; nothing unless the moves file picks `listen:`)
+        if hy is not None and abs(hy) > 0.5:
+            return V.standing(sp or face_sp(None, who, t)), hy
     if who == 'doom':
         import dumbsday_doom as DD
         return DD.arms_out(1.0), None
@@ -536,7 +592,9 @@ def _hero_item(who, t, cam):
         aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
-        if shot_of(t) == 'L':                           # the line-up stands in the action stance
+        if shot_of(t) == 'L' or (who == 'samw' and shot_of(t) == 'samw'):   # the line-up stands in the action stance;
+            #   Sam Wilson keeps it into his own line (Sam, 19 Dec: "no continuity between Cap America's dialogue pose
+            #   and his pose in the previous scene": the line-up cuts straight to him)
             lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
             j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
                                 lens=lens, body=yaw)
@@ -838,13 +896,42 @@ def frame_image(t):
     return overlay(picture(t), t)
 
 
+def bleep_spans_of(ln):
+    """Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle of
+    the word (its letters' share of the word's time), as the subtitle stars it."""
+    import re
+    import voices as _V
+    out = []
+    for a, b, w in (heard(ln) or []):
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if _V.SWEARS.match(bare or '-'):
+            i0, i1 = _hidden(bare)
+            n = len(bare)
+            out.append((a - ln['start'] + (b - a) * i0 / n, a - ln['start'] + (b - a) * i1 / n))
+    return out
+
+
+def bleeped(ln, pad=0.02):
+    """The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped)."""
+    v = ln['_voice'].copy()
+    for a, b in bleep_spans_of(ln):
+        b0, b1 = max(0, int((a - pad) * SR)), min(len(v), int((b + pad) * SR))
+        k = np.arange(b1 - b0)
+        ramp = np.minimum(1, np.minimum(k, len(k) - k) / (0.006 * SR))
+        v[b0:b1] = 0.18 * np.sin(2 * math.pi * 1000 * k / SR) * ramp
+    return v
+
+
+_set_bleeps()
+
+
 def soundtrack(stems=False):
     n = int((DUR + 0.3) * SR)
     voice, rest = np.zeros(n), np.zeros(n)        # no room tone: white noise under a film comes up as a hiss (Sam, 19 Oct)
     for ln in LINES:
         if ln['_voice'] is not None:
             s = int(ln['start'] * SR)
-            seg = ln['_voice'][:max(0, n - s)]
+            seg = bleeped(ln)[:max(0, n - s)]
             voice[s:s + len(seg)] += seg
     # Sound effects go in by the moment they really start, not the start of their file, e.g.
     #   filmkit.place(rest, load('source/audio/NAME-slam.mp3'), at=1.6, sr=SR)   (lands the slam on the contact frame)

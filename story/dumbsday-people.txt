@@ -33,7 +33,7 @@ lips: 180 108 92
 beard: short 102 72 50
 body: 1.90 m, man, neck 1.35, build jacked
 # costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
-outfit: jumper 46 48 54, sleeves 214 160 130, trousers 34 34 38, shoes 34 30 30 | extras: thor, bracers
+outfit: jumper 46 48 54, sleeves 214 160 130, trousers 34 34 38, shoes 34 30 30 | extras: thor, guards, bracers
 
 # cyclops: Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).
 # Character look (character-cyclops-poster.jpg, trailer-42): dark brown hair, the ruby visor over both eyes.

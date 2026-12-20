@@ -166,11 +166,10 @@ NOT_DRAWING = ('kittests', 'handover', 'ledger', 'propose', 'branches', 'plainwo
 
 
 def _switches(name):
-    """The film's new-film drawing switches (people.new_film_flags), a sorted list: the cache's frames were drawn with
-    these (hairline rollout, 19 Dec)."""
+    """The kit drawing's improvements (people.KIT_SWITCHES), a sorted list: the cache's frames were drawn with these
+    (hairline rollout, 19 Dec). The same for every film since one kit route (20 Dec)."""
     import people
-    film = name.replace('_', '-')
-    return sorted(k for k, v in people.new_film_flags(film).items() if v)
+    return sorted(people.KIT_SWITCHES)
 
 
 def _code_print():
@@ -416,7 +415,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
     code = _code_print()
     # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
-    # onwards"): the cache remembers the film's new-film drawing switches (people.new_film_flags: the grown hairline and
+    # onwards"): the cache remembers the film's new-film drawing switches (people.KIT_SWITCHES: the grown hairline and
     # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
     # --redo: a redo of two shots must never leave the rest of the film on the old hair.
     switches = _switches(name)

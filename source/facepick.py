@@ -533,6 +533,12 @@ def glasses_any(F, log=print):
             log(f'   glasses: {os.path.basename(p)} unreadable ({e})')
             continue
         if g:
+            import facehouse as FH
+            top, bot = FH.lens_rows(g)
+            if (top, bot) != (g['top'], min(g['bot'], 1.0)):   # the frames not over the eyes in this photo (pushed down
+                log(f'   glasses: {os.path.basename(p)} frames not over the eyes '   # to read over, or the mask ran
+                    f'(top {g["top"]:.2f}, depth {g["bot"] - g["top"]:.2f}); re-seated over the eyes')   # down the nose)
+                g['top'], g['bot'] = top, bot
             g['colr'] = list(colours(fr, sh)['rim'])
             g['from'] = _rel(p)
             log(f'   glasses from {os.path.basename(p)}: {g["w"]:.2f} eye widths wide')

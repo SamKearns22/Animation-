@@ -24,7 +24,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 | 38 | Front on by default (within about 25 degrees of the lens); a three-quarter view only as a last resort, named in the plan with its shot and reason; characters are built in 2D first: front, side and back. Why: the flat style breaks some angles. | `plan.py` (`SHOT_MARKS`, `THREE_QUARTER_OK`); `posecheck.py` (drawn angle, kittest `drawn_angle_every_film`); `focus.py`; the cast sheet |
 | 24 | Track the estimate quietly: each brief item KNOWN or NEW, each new thing priced from the nearest measured past cost; nothing about cost is shown to Sam; quality is never cut to fit. Why: Statement One. | `ledger.py estimate FILM PCT --stages`, `ledger.py stage`, `ledger.py auto` (quiet); kittests `quiet_cost_line`, `cost_rows_reach_the_main_line`; the template's estimate table |
 | 28 | Reuse first: look in the kit catalogue before building, and add every new build to it when building ends. Why: reused pieces are already proven. | `catalogue.py` sheet; updating by hand |
-| 26 | At planning, list every sound effect and ask for them in one message; Sam says every swear and I bleep over it (never ask). Why: one ask, no surprises. | `voices.bleep_check` (kittest `bleeps_every_swear`); where the bleep sits: by the sound |
+| 26 | At planning, list every sound effect and ask for them in one message; Sam says every swear and I bleep over it (never ask). Why: one ask, no surprises. | `voices.bleep_check` (kittest `bleeps_every_swear`); where the bleep sits: by the sound. **Sam, 19 Dec (permanent): this happens by itself on every film, never asked for.** The beep covers the MIDDLE of the word (w**k, f***ing, s**t, f**k) and the subtitle stars the same letters; `source/swearcheck.py` listens to the finished sound in `finish.py` and refuses if any swear heard in a take has no beep or is written out in full. A film's own mix must beep every swear in its takes (dumbsday.py `bleeped`, from the saved word times) |
 | 94 | When a film puts a group on screen together, offer Sam a few ways to vary their behaviour before their moves are built; yes or no either way; the notes record "Crowd variety offered to Sam: DATE". | `handover.crowd_offer_faults` (kittest `crowd_variety_offered`) |
 
 ## Building
@@ -158,8 +158,8 @@ _For planning and building:_
   already, or when a handover is unclear, look in that film's earlier chats first and say what you found.
 - **Sound:** voices only, no sound effects unless the script names them or I ask. **I record every voice; never ask
   who voices them.**
-- **TikTok** (`guides/tiktok-design.md`): no title by default; Hook Text in TikTok's white-box style. **Every video
-  ends with the CranbriJoos sign-off**: the command is in `guides/job-packs.md`, Checks and animatic.
+- **TikTok** (`guides/tiktok-design.md`): no title by default; Hook Text in TikTok's white-box style. **No CranbriJoos sign-off
+  (Sam, 18 Dec)**: `finish.py` adds none unless given `--signoff`; the command is in `guides/job-packs.md`, Checks and animatic.
 - **My accounts** (CranbriJoos, TikTok first, YouTube Shorts second): `guides/job-packs.md`, Final and posting.
 - **Process work is costed apart (Sam, 2 Dec):** work on improving the process between films is costed separately
   and never counts toward a film's 15% of a week. It is filed under its own job (stage "process"), shown on its own
@@ -178,7 +178,7 @@ _For clips, animatics and finals:_
 - **No quick looks; animatics only (Sam, 29 Nov):** "To be honest you may as well delete quick looks and keep
   animatics, they seem to not be quick." A whole-film look is always the animatic (finish.py, with subtitles); never
   a silent stand-in render of the whole film (kittest `no_quick_looks`). Short movement clips stay as below.
-- **Every animatic carries the Hook Text and the CranbriJoos sign-off**, made as the final is (`finish.py` on its
+- **Every animatic carries the Hook Text** (no sign-off, Sam 18 Dec), made as the final is (`finish.py` on its
   clean render); a check sheet, when I ask for one, shows the Hook Text frame.
 - **The Hook Text is mine (Sam, 27 Nov):** "You never need to suggest hook texts to me. Leave that blank until I
   provide it." Never offer a wording; if none is given by the first animatic, ask for it (checked: the plain-words

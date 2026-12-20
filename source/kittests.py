@@ -172,10 +172,12 @@ def _legs_cells(PP, sp0, yaw, on):
     import sitting as S
     from PIL import Image
     sp = dict(sp0, trousers=(220, 20, 20))
-    for k in ('seat_r7', 'seat_solid', 'turned_curves', 'turned_bust'):
+    for k in ('seat_solid', 'turned_curves', 'turned_bust'):
         sp.pop(k, None)
     if on:
         people.seat_body(sp)
+    else:
+        sp['seat_pre_r7'] = True                  # the stopgap legs before R7 (one kit route: only on request)
     s = 0.5 * sp['height'] / 1.75
     img = Image.new('RGBA', (1080, 1920), (235, 235, 230, 255))
     PP.V.person(img, PP.B.Cam(2.0, 540, 470), 540, 840 - 928 * s, s, sp, 0.0, yaw, S.pose(sp, 'upright'))
@@ -232,9 +234,9 @@ def _seen_faults(commit, shot, times):
 VANCE_TURNED_MD5 = 'd060e9f4dd0faec864fb5ea831162aea'   # side, 3/4 behind, behind: as main line c6b007a (yaw 90-180)
 
 
-def _finish_fake(tmp, caption=True, vf=None):
+def _finish_fake(tmp, caption=True, vf=None, extra=(), out='out.mp4'):
     """A 3 s made-up film (12 fps, a 440 Hz tone, one caption, a Hook Text) run through finish.py in this process.
-    vf: an ffmpeg filter drawn on the clean picture (e.g. a box that vanishes)."""
+    vf: an ffmpeg filter drawn on the clean picture (e.g. a box that vanishes); extra: more finish.py flags."""
     import subprocess
     import types
     import finish
@@ -254,9 +256,9 @@ def _finish_fake(tmp, caption=True, vf=None):
     with open(lines, 'w', encoding='utf-8') as f:
         f.write('- [ ] Test line. Follow 👉\n')
     os.environ['FOLLOW_LINES'] = lines
-    out = os.path.join(tmp, 'out.mp4')
+    out = os.path.join(tmp, out)
     argv = sys.argv
-    sys.argv = ['finish.py', clean, out, '--film', 'kt_film']
+    sys.argv = ['finish.py', clean, out, '--film', 'kt_film'] + list(extra)
     import propose                                  # the test film's own proposal log: empty (lesson 7 step 3's stop
     props, propose.PROPS = propose.PROPS, tmp       # on a real let-through is tested in rule_proofs_gate)
     try:
@@ -423,7 +425,7 @@ def _mh_one(_):
 # here with @test, in the order they always ran (drawing first, the late-November checks last).
 if __name__ == '__main__':
     sys.modules.setdefault('kittests', sys.modules['__main__'])   # one TESTS list when run as a program
-TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk')
+TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons')
 for _topic in TOPICS:
     __import__(_topic)
 

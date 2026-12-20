@@ -48,7 +48,7 @@ def kit_sp(base=None, **kw):
     """Any male spec worn as the bare seated kit (its own trousers and shoe colours)."""
     import people
     sp = dict(base or people.load('disgraced')['huw'])
-    sp.update(seat_solid='legs', seat_r7=True, bare_seat=True)
+    sp.update(seat_solid='legs', bare_seat=True)
     sp.setdefault('trousers', sp['skin'])
     sp.update(kw)
     return sp

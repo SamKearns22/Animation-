@@ -25,17 +25,17 @@ from kittests import test
 @test
 def solid_bob():
     """Sam, 2 Dec, on the work coach's turned bob: "This angle is incorrect." then "No, it's terrible. Doesn't match
-    at all. Looks weird." The old turned bob (pieces placed per view: hair_solid off) must be flagged (lines inside the
+    at all. Looks weird." The old turned bob (pieces placed per view: hair_flat on) must be flagged (lines inside the
     hair, no hair beside the far cheek, the fringe line off the front's); the solid bob (bob3d) must pass, and its
     front must keep the kit's front bob shape (under 5% of the hair's area differs)."""
     import people as PE
     import bob3d
     sp = PE.install(dict(PE.load('dwpd')))['coach']
-    assert sp['kit_face'].get('hair_solid'), 'a new film bob is solid (people.load: every film)'
+    assert not sp['kit_face'].get('hair_flat'), 'a bob is solid for everyone (one kit route)'
     new = bob3d.faults(sp)
-    sp['kit_face']['hair_solid'] = False
+    sp['kit_face']['hair_flat'] = True
     old = bob3d.faults(sp)
-    sp['kit_face']['hair_solid'] = True
+    sp['kit_face']['hair_flat'] = False
     d = bob3d.front_match(sp)
     caught = any('lines inside' in f for f in old) and any('far side' in f for f in old) and \
         any('fringe line' in f for f in old)

@@ -406,7 +406,7 @@ def _head(img, p, sp, t, hx, hy):
         pass
     elif m:                                               # the person's own resting mouth (chat 8: the likeness push)
         FA.talk_or(p, dict(sp, lips=True, lip_c=kh['lip']), 0.0, fx, my - 6, lambda: FA.house_mouth(
-            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', FA.GRIN_WIDE), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop'), kh.get('grin_scaled', False)))
+            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', FA.GRIN_WIDE), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop'), True))   # the grin's lines shrink with it
     else:
         FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', 0.0), lopsided=None), kh['lip'], (fx, my - 6))
     if kh.get('cut'):                                     # rule 97 (Sam, 3 Dec): one solid 3D haircut, every view
@@ -638,6 +638,9 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         low = ([(fw * 0.5 + 0.004, vs), (fw * 0.5 + 0.004, 0.62), (jw * 0.46, 0.84), (jw * 0.32, 0.985),
                 (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02), (-jw * 0.32, 0.985)]
                + [(f.wrap(v, -96), v) for v in (0.83, 0.62, 0.44)])
+        # Sam on Thor turned, 19 Dec ("the bottom of his chin isn't covered by beard", given once already for the
+        # front: that fix reached the front only): the foot under the jaw and chin grown out past the outline too
+        low = low[:2] + grow_out(low[2:8], 2.5 * BEARD_GROW) + low[8:]
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),

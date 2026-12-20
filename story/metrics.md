@@ -339,14 +339,14 @@ Other UK-politics reels on the same Page (Milburn 216, riot 270) did not move, s
 the headlines this week is the common thread, with the film sitting there when Facebook went looking. Elder Scrolls did the same on
 Instagram (stalled elsewhere, 23.1K there): a film can break out on one platform, days after posting.
 
-## Snapshot: Fri 19 Dec 2026, 14:17-14:18 (Coplifting; TikTok Studio Video analysis and Instagram post; Sam's phone screens)
+## Snapshot: Sat 19 Dec 2026, 14:17-14:18 (Coplifting; TikTok Studio Video analysis and Instagram post; Sam's phone screens)
 
-Posted Thu 18 Dec, 5:19pm; age about 21 h; 51.80 s; Hook Text "Attending A Shoplifting Call Out"; Instagram caption
+Posted Fri 18 Dec, 5:19pm; age about 21 h; 51.80 s; Hook Text "Attending A Shoplifting Call Out"; Instagram caption
 "When You Call The Police About A Shoplifter". Views still rising.
 
 | Film | Posted | Age | Length | Views | Avg watch (share) | Watched in full | Likes /100 | Shares /1,000 | Saves /1,000 | Comments /1,000 | New followers (/1,000) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Coplifting | Thu 18 Dec, 5:19pm | 21 h | 51.8 s | 15.8K | 23.1 s (45%) | 16.31% | 7.1 | 9.0 | 5.6 | 0.95 | 25 (1.6) |
+| Coplifting | Fri 18 Dec, 5:19pm | 21 h | 51.8 s | 15.8K | 23.1 s (45%) | 16.31% | 7.1 | 9.0 | 5.6 | 0.95 | 25 (1.6) |
 
 Raw TikTok numbers: 1,114 likes, 15 comments, 142 shares, 88 saves, total play time 103 h 48 m.
 
@@ -362,3 +362,13 @@ Reading (Claude, 19 Dec):
 - Weak spots: TikTok comments (0.95 per 1,000, target 5+; Instagram drew 63) and followers (1.6 per 1,000, target 3+):
   people send it on but don't follow. Both police films (this and Power Crime Action) are among the channel's best: the
   same two officers on a new call-out is the clearest recurring series we have (roadmap Stage 1).
+
+Update (Sam's message, Sat 19 Dec, later the same day): Coplifting is now over 40K views on Instagram and over 40K on
+TikTok (so 80K+ together). TikTok has gone from 15.8K to 40K+ since 14:17: the biggest TikTok film so far, double
+Bingo Bingo (20.2K). Exact figures not sent.
+
+**Series (Sam, 19 Dec): N, do not suggest it again.** Asked whether to make another call-out with the same two officers,
+Sam said: "N. We make new topical satirical films." Every film is a new topical satire; a hit is not followed by a
+series or sequel. Read the "recurring series" advice above and in research/roadmap-10k.md (Stage 1) as overruled.
+Sam added: "Sometimes we do recurring characters but we don't force it. We let the ideas and the current events come to
+us." So a character can come back when the news brings them back (Patriots, the Met officers), never planned in because a film did well.

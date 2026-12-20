@@ -50,8 +50,8 @@ if __name__ == 'views_b': raise ImportError('views_b is part of views.py: import
 # knee over its shin, one leg over the other), never across the lap. Proportions from figure-drawing measures, body
 # units (1 unit = 1.5 mm): the bottom 12-13 cm behind the hip joints and 9 cm below them to the seat, spreading on the
 # seat to about 1.15 times the hip width; the thigh 18 cm across at its root, flattened on the seat, 10 cm at the knee (narrower than the calf below it, 11 cm).
-# On for every new film; off (the stopgap above: seat_bottom, knee_cap) for brexit-is-done and every film already
-# posted (people_before.BEFORE_SEATED, finished films' own loader), so their frames stay pixel for pixel.
+# On for everyone (one kit route, 20 Dec); the stopgap above (seat_bottom, knee_cap) only for a check's replay of the
+# old drawing (sp['seat_pre_r7'], castsheet raw). Finished films are drawn as posted from their saved copies.
 SEATED_R7_VIEWS = ('front', 'three', 'side')
 R7 = dict(back=84.0, front=46.0, spread=64.0, drop=58.0, rise=70.0,      # the bottom: reach behind the hips, in front,
           thigh=(58.0, 46.0), knee=(33.0, 34.0), calf=37.0, ankle=26.0)  # past each hip joint, to the seat, its top;
@@ -68,7 +68,7 @@ def r7_on(j, sp, view):
     building the bodies works when standing and running": Open Wounds' Kemi)."""
     if sp.get('stand_solid') and sp.get('seat_solid') and view in SEATED_R7_VIEWS:
         return True
-    return bool(sp.get('seat_r7') and j.get('lap') and view in SEATED_R7_VIEWS and sp.get('leg_cover') is None)
+    return bool(not sp.get('seat_pre_r7') and j.get('lap') and view in SEATED_R7_VIEWS and sp.get('leg_cover') is None)
 
 
 R7_CLOTH = dict(man=dict(thigh=(58.0, 46.0), knee=(46.0, 40.0), hem=40.0),     # R7 chat 3: trouser legs as CLOTH
@@ -335,8 +335,8 @@ def seated_lower(p, j, yaw, sp, order, top=None):
     if not sp.get('seat_old'):                              # DWP'd, 2 Dec (Sam: "Analyze why you started to use the
         raise ValueError(                                   # old style of drawing"): a hand-built spec fell through to
             'old flat seated legs refused: a new film sits on the solid body; set '   # these old legs with no warning.
-            "seat_solid='body' (a person) or 'legs' (no torso), or seat_old=True for a posted film "
-            '(people_before.load stamps it for finished films); kit catalogue, seated lower body')
+            "seat_solid='body' (a person) or 'legs' (no torso); seat_old=True only for a check's replay of the old "
+            'drawing (castsheet raw); kit catalogue, seated lower body')
     col = sp.get('trousers', (40, 40, 46))
     seat_y = _r7_seat(j)
     hulls = [_r7_hull(_r7_bottom(j, sp, seat_y), yaw)[0]]
@@ -451,7 +451,7 @@ def shoe(p, j, side, yaw, sp):
     if sp.get('shoe_style') == 'trainer':         # a trainer (GTA, 20 Nov: the cast sheet's slab shoes): low and
         _trainer(p, foot_pt, yaw, sp)              # round at the toe, high at the ankle, a pale sole
         return
-    if sp.get('seat_r7'):                         # new films (R7 chat 3): a shaped shoe turned whole with the foot
+    if not sp.get('seat_pre_r7'):                 # R7 chat 3: a shaped shoe turned whole with the foot
         _r7_shoe(p, j, side, yaw, sp)              # (the box above sheared when its toes dropped: a "floating lump")
         return
     f = WOMAN_SHOE if sp.get('figure') in WOMAN_LEGS else 1.0
