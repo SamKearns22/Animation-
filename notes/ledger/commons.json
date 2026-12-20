@@ -6989,11 +6989,31 @@
      "7 P4 P7: front view - braids show no bun (flat cap, braids hang at neck) though brief says pulled back into a bun; jacket is bright red, not rust.",
      "6 P4: hair hangs past the jaw to the chest and flares, not a jaw-length bob; reads as long hair."
     ]
+   },
+   {
+    "round": 2,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-20",
+    "hunt": 1,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "1-2 A1 A2 P3: \"Order\", arm out (panel 1 front) and \"Arm out, turned\" (panel 2) - the arm is not held out. It hangs down by the body, but both references show th",
+     "1-2 A1 A2: the brief puts all standing views, front and turned arm-out included, in panel 1. \"Arm out, turned\" is in panel 2 instead, so panel 1 has 5 views, no",
+     "2 P7: seated views - front shows round knee shapes at the lens with no real thighs or lap. The side view has the body leaning back with straight legs, the botto",
+     "1-2 P4 A2: ours wears round glasses and the references show none. The hair is a smooth helmet shape, not the swept-up grey hair in the references. Check the gla",
+     "1-2 A2 P13: ours leaves out the dark waistcoat and the green lanyard visible in every reference. The gown reads as a short cape that ends above the knee, where ",
+     "1-2 P11: the head sits straight on the collar with no believable neck, and it looks small against the broad shoulders. Seen in all views.",
+     "1 P5: side and back views show no arm at all. In the side view nothing grows from the shoulder.",
+     "1-2 P15: the profile eye is too small at this size. A full-size crop of the side faces would show it.",
+     "1-2 P6: the hands are tiny and I can't tell if one is lost in the sleeve. A full-size hand crop would show it."
+    ]
    }
   ],
   "lines": {
    "A2": {
-    "faults": 8,
+    "faults": 12,
     "false": 0
    },
    "O3": {
@@ -7017,15 +7037,15 @@
     "false": 0
    },
    "P4": {
-    "faults": 15,
-    "false": 0
+    "faults": 16,
+    "false": 1
    },
    "P3": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "P5": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "S8": {
@@ -7057,12 +7077,20 @@
     "false": 0
    },
    "P13": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P7": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
+   },
+   "A1": {
+    "faults": 2,
+    "false": 1
+   },
+   "P11": {
+    "faults": 1,
+    "false": 1
    }
   }
  }
