@@ -134,7 +134,7 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
 - **Chats 1 and 2 done (points 1, 3, 5, 4; point 2 built: see "Chat 2").**
-- **Next, chat 2c (Opus, high; tool job, ledger name dumbsday-lessons): fix the 21 reds listed in "Chat 2b" (run
+- **Sam, 20 Dec: Y to its own chat.** **Next, chat 2c (Opus, high; tool job, ledger name dumbsday-lessons): fix the 21 reds listed in "Chat 2b" (run
   them by name only: never the full check mid-work, Sam 20 Dec).** Then, the work complete, the full check once:
   `python3 source/kittests.py --stale --jobs 3 --work-done "Dumbsday lessons"`. Every red that is new against the old code (chat 2's full runs did not
   finish: the old code's stopped at its 50-minute limit; compare with the open marks, kitmarks.py list) is a test that held the old way: update it so its promise holds on one route (its

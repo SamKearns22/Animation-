@@ -732,3 +732,6 @@ no voice; Speaker's chair test 3 unanswered.
 Sam's answers to this chat's questions first. Then the crowd on the rebuilt benches: seated on the seats (not standing
 in front of them), shoulder to shoulder, varied poses (rule 94: offer Sam the crowd variety), and its size checked on
 cameras 3 and 4 against the stills.
+Sam's answers (20 Dec, "Yyy"): 1 Y the crowd first (above); 3 Y the Speaker's chair arms as tall rolled wings (top about
+1.3 m, camera 5's still), and gown.speaker_chair's arms the same so the gown test still fits; 2 Y Dumbsday lessons runs
+in its own chat (not here).
