@@ -7,6 +7,9 @@
   hands_onto_side_on() .......... contact by screen from the side: the PM's palms land on the despatch box drawn in
                                   front of him (hands_onto moved only the body's x, so side on they stayed at his chest)
 
+  crowd_mix_sits_on_the_bench ... the crowd's poses (Sam's Y, build chat 15) pass the sitting kit's checks on the
+                                  bench; about a third read; the PM at the room's size
+
 Run from kittests.py like every topic: python3 source/kittests.py --names tipped_house_hair_kept,hands_onto_side_on
 """
 import os
@@ -82,3 +85,42 @@ def glasses_not_goggles():
         if outer > L['fw'] * 0.5 * 0.95 or outer < L['ecx'] + ew * 0.5:
             bad.append(f"{who}: rim {outer:.3f}, face {L['fw'] * 0.5:.3f}, eye corner {L['ecx'] + ew * 0.5:.3f}")
     return not bad and n > 0, f'{n} heads with glasses; ' + ('; '.join(bad) or 'every rim inside the face, outside the eye')
+
+
+@test
+def crowd_mix_sits_on_the_bench():
+    """Sam's Y, 20 Dec (build chat 15, the crowd mix): every pose of commons_crowd.MIX (upright, legs crossed, leaning
+    back, arms folded, chin on hand, reading) passes the sitting kit's checks on the bench at the room's size (hips
+    on the cushion, feet on the platform, nothing through the seat or the other leg, a back leaning on the bench's
+    back), for men and women of the crowd; about a third read; the heads turn no more than TURN_MAX; the PM at the
+    box is drawn at the room's size (CS.PEOPLE), as the MPs."""
+    import commons_crowd as C
+    import commons_box as K
+    import commons_set as CS
+    import people
+    import sitting as ST
+    mps = people.crowds('commons')['mps']
+    bad = []
+    for i in range(6):
+        sp = people.crowd_person(mps, i)
+        f = sp.get('height', 1.75) / 1.75 * CS.PEOPLE
+        for name, _ in C.MIX:
+            bad += [f'MP {i} {name}: {x}' for x in ST.check_frame(C.seated_pose(sp, f, name), 0.0, name)]
+    n = 600
+    reading = sum('reading' in C.pose_for(i) for i in range(n)) / n
+    if not 0.28 <= reading <= 0.38:
+        bad.append(f'{reading:.0%} reading (about a third)')
+    turn = max(abs(C.head_turn(x, z, 90.0, C.SPEAKER) - 90.0) for x in (-4.0, -2.0) for z in (-12.0, 0.0, 12.0))
+    if turn > C.TURN_MAX + 1e-6:
+        bad.append(f'a head turned {turn:.0f} degrees')
+    sp, cm = K._pm(), K.cam()
+    room = K.place(sp, cm)[2]
+    keep, CS.PEOPLE = CS.PEOPLE, 1.0
+    try:
+        kit = K.place(sp, cm)[2]
+    finally:
+        CS.PEOPLE = keep
+    if abs(room / kit - CS.PEOPLE) > 0.03:
+        bad.append(f'the PM drawn at {room / kit:.2f} of the kit size (the room: {CS.PEOPLE})')
+    return not bad, '; '.join(bad[:4]) or (f'{len(C.MIX)} poses x 6 MPs pass; {reading:.0%} reading; the PM at '
+                                           f'{room / kit:.2f} of the kit size')

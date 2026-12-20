@@ -5,6 +5,9 @@ chamber from high up", the practice shot from camera 2 before any film uses came
 MAP
   seats() .......... every seat place: (side, row, x, platform height, z), PITCH (0.52 m) a person, gangway clear
   bench_seat(), seated_pose()  the bench as the sitting kit's Seat at the room's size; the kit's seated pose on it
+  MIX, pose_for(), crowd_spec()  the crowd mix (Sam's Y, 20 Dec): upright, legs crossed, leaning back (onto the
+                     bench's back, the lean found per body), arms folded, chin on hand, a third reading; fixed by seat
+  head_turn() ...... heads turned to the speaker (SPEAKER, at most TURN_MAX); readers keep their eyes on the page
   put_on_bench() ... one person seated at a seat place through a set camera, at the room's size (CS.PEOPLE),
                      hips on the cushion; near_camera(): no one sits where a TV camera stands
   full() ........... the chamber through a camera with every seat filled from the MPs crowd (story/commons-people.txt): drawn
@@ -13,6 +16,7 @@ MAP
   `python3 source/commons_crowd.py still OUT.png [CAM]`  the practice frame (house look), default camera 2
 """
 import math
+import zlib
 import os
 import sys
 
@@ -63,12 +67,55 @@ def bench_seat(f, hip_in=None, cushion=None):
                    cushion=cu / u, swivel=False, col=CS.GREEN, top=CS.GREEN_L)
 
 
+LEAN_BACK = 20.0     # degrees (at least) an MP leaning back tips till the shoulders rest on the bench's back (it does not
+#                       recline: give 0; at 16-20 the kit's check_back finds a gap behind the shoulders)
+HEAD_LEVEL = 12.0    # ... the head carried back up towards level, so he still looks across the floor (as the kit's
+#                       'armchair, head level')
+MIX = [('upright', 3), ('legs crossed', 2), ('leaning back', 2), ('arms folded', 2), ('chin on hand', 1),
+       ('reading', 3), ('reading, legs crossed', 2), ('arms folded, legs crossed', 1)]
+#  the crowd mix (Sam's Y, 20 Dec, build chat 15): upright, legs crossed, leaning back, arms folded, chin on hand;
+#  about a third reading papers (5 of 16); each MP's pose fixed by their seat (pose_for)
+
+
+def pose_for(i):
+    """The pose of the i-th MP in the mix (spread so neighbours differ; the same seat keeps its pose every frame)."""
+    names = [n for n, w in MIX for _ in range(w)]
+    return names[(i * 7 + i // len(names)) % len(names)]
+
+
+def crowd_spec(sp, seat, name):
+    """A sitting-kit spec for a pose of the mix: the legs ('legs crossed': knee over knee, the top leg alternating;
+    else 'upright, apart'), the trunk ('leaning back': against the bench's back, hands on the stomach), the arms."""
+    import sitting as ST
+    if 'legs crossed' in name:
+        base = ST.spec_cross_knee(sp, seat, top='R' if zlib.crc32(sp.get('name', '').encode()) % 2 else 'L')   # stable run to run
+    else:
+        base = ST.spec_upright(sp, seat, apart=True)
+    if 'leaning back' in name:
+        belly = ST.spec_lean_back(sp, seat, 'belly', LEAN_BACK)
+        base.update(lean=-LEAN_BACK, arms=belly['arms'], back_on='shoulders', give=0.0,
+                    head_lean=HEAD_LEVEL)   # the bench never reclines
+        for lean in range(int(LEAN_BACK), 33):   # each body till the shoulders meet the bench's back (build chat 15:
+            base['lean'] = -float(lean)          # a shorter MP's stayed 9 units clear at LEAN_BACK; kittest
+            j = ST.realize(sp, seat, base)       # crowd_mix_sits_on_the_bench)
+            g = next((g for g in (ST.back_gap(j, hb) for hb in range(60, 420, 20)) if g is not None), None)
+            if g is not None and g <= 6:
+                break
+    if 'arms folded' in name:
+        base = ST.spec_arms_folded(sp, seat, base)
+    elif 'chin on hand' in name:
+        base = ST.spec_chin_on_hand(sp, seat, base)
+    elif 'reading' in name:
+        base = ST.spec_reading(sp, seat, base)
+    return base
+
+
 def seated_pose(sp, f, name='upright'):
     """The sitting kit's pose on the bench: hips on the cushion, the thighs over the front edge, feet on the
-    platform, hands on the thighs (front on the lap and knees show, rule 80). ST.check_frame and check_legs pass."""
+    platform (front on the lap and knees show, rule 80); `name` one of MIX. ST.check_frame and check_legs pass."""
     import sitting as ST
     seat = bench_seat(f)
-    spec = ST.spec_upright(sp, seat, apart=True) if name == 'upright' else ST.POSES[name][0](sp, seat)
+    spec = crowd_spec(sp, seat, name) if name in dict(MIX) else ST.POSES[name][0](sp, seat)
     j = ST.realize(sp, seat, spec)        # 'upright, apart' (R7 chat 11): each thigh sloped until its foot finds the
     #                                       floor, the shin straight down: on the high bench the default feet put
     #                                       the shins through the seat (the kit's check_legs, build chat 14)
@@ -77,8 +124,22 @@ def seated_pose(sp, f, name='upright'):
     return j
 
 
-def put_on_bench(img, cam, sp, x, yp, z, facing, t=0.0, pose='upright'):
-    """One MP seated at a seat place (x, platform yp, z) through a set camera, at the room's size (CS.PEOPLE)."""
+TURN_MAX = 70.0       # degrees: the most an MP's head turns from the body towards the speaker (more reads as owl-like)
+SPEAKER = (-1.45, 0.72)   # (x, z) m: who is speaking, the heads turn to it (default the PM at the government box,
+#                           commons_box.STAND)
+
+
+def head_turn(x, z, facing, speaker):
+    """The plan direction an MP at (x, z) facing `facing` degrees looks: towards the speaker, at most TURN_MAX
+    off the body's facing."""
+    want = math.degrees(math.atan2(speaker[0] - x, speaker[1] - z))
+    d = (want - facing + 180.0) % 360.0 - 180.0
+    return facing + max(-TURN_MAX, min(TURN_MAX, d))
+
+
+def put_on_bench(img, cam, sp, x, yp, z, facing, t=0.0, pose='upright', speaker=None):
+    """One MP seated at a seat place (x, platform yp, z) through a set camera, at the room's size (CS.PEOPLE);
+    `pose` one of MIX; `speaker` (x, z): the head turned to whoever speaks (a reader keeps his eyes on his paper)."""
     import views as V
     import people
     M = V.M_PER_UNIT
@@ -102,7 +163,11 @@ def put_on_bench(img, cam, sp, x, yp, z, facing, t=0.0, pose='upright'):
     sp = people.seat_body(dict(sp, full=True, pose='custom'))      # the seated body tool (the spec Sam passed)
     y0 = Yh - (V.HIP_Y + j['bob']) * sc  # pinned by the hips to the seat (from a high camera the floor point
     #                                     lies far below them on screen: drawn upright, the kit's eye-level view)
-    return V.person(img, FLAT, Xh, y0, sc, sp, t, yaw, j)
+    hy = None
+    if speaker is not None and 'reading' not in pose:
+        h = math.radians(head_turn(x, z, facing, speaker))
+        hy = cam.yaw_of((x, yp, z), (math.sin(h), math.cos(h)))
+    return V.person(img, FLAT, Xh, y0, sc, sp, t, yaw, j, head_yaw=hy)
 
 
 def near_camera(p, cam):
@@ -110,13 +175,17 @@ def near_camera(p, cam):
     return math.hypot(p[2] - cam.pos[0], p[4] - cam.pos[2]) < CAMERA_ROOM
 
 
-def full(cam, img=None, limit=None):
+def full(cam, img=None, limit=None, speaker=SPEAKER, mix=True):
+    """The chamber through `cam`, every seat filled; mix: each MP in their pose of the mix (pose_for, fixed by the
+    seat), heads turned to `speaker` (x, z), None: facing straight across."""
     import people
     st = [p for p in seats() if not near_camera(p, cam)]
     if limit:
         st = st[::max(1, len(st) // limit)]
     mps = people.crowds('commons')['mps']                # story/commons-people.txt: suits, ties, no hats
-    cast = {p: people.crowd_person(mps, i) for i, p in enumerate(sorted(st, key=lambda q: (q[4], q[1], q[0])))}
+    order = sorted(st, key=lambda q: (q[4], q[1], q[0]))
+    cast = {p: people.crowd_person(mps, i) for i, p in enumerate(order)}
+    posed = {p: pose_for(i) if mix else 'upright' for i, p in enumerate(order)}
     people.install({str(i): sp for i, sp in enumerate(cast.values())})
     img = CS.draw(cam, img)
     for k in range(4, -1, -1):
@@ -125,7 +194,7 @@ def full(cam, img=None, limit=None):
             row.sort(key=lambda p: -math.dist((p[2], p[3] + 1.0, p[4]), cam.pos))
             for p in row:
                 s, kk, x, yp, z = p
-                put_on_bench(img, cam, cast[p], x, yp, z, 90.0 if s < 0 else -90.0)
+                put_on_bench(img, cam, cast[p], x, yp, z, 90.0 if s < 0 else -90.0, pose=posed[p], speaker=speaker)
             if k > 0:                                    # the bench in front hides this row's legs
                 only = {(side, k - 1)}
                 draw_parts(img, cam, CS.bench_rows(only) + CS.bench_end_posts(only), per_pixel=True)

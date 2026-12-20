@@ -787,3 +787,66 @@ Sam's answers (20 Dec, "Y / Y / N -- keep standard"): 1 Y the crowd mix (my pick
 back, arms folded, chin on hand; heads turned to whoever speaks; about a third reading papers; arms folded and chin
 on hand are new seated poses: practise them first, sitting kit); 2 Y the PM at the room's size (CS.PEOPLE in
 commons_box.place) and his box test redone; 3 N the heads stay the standard size.
+
+## Build chat 15 (20 Dec, session_01GznaASg7kqHQdaKdfv4buk, opened by build chat 14)
+Opened with no repository attached: added and cloned it, ran the setup (cv2 and the rest were missing).
+Sam's answers (row 18), in order:
+1. The crowd mix. Practised first in the sitting kit (sitting_b): three new seated poses built from the standing
+   kit's own parts (moves.pose): 'arms folded' (FOLD: arms_folded's numbers, moves._clutch, tucked), 'chin on hand'
+   (CHIN: the right fist under the chin drawn over the face (on_face), its elbow propped on the left forearm held
+   across the chest: the house forearm is too short to reach the chin from the stomach or a knee), 'reading' (READ:
+   moves._paper in both hands over the lap, the head bent). realize() takes spec 'hold' ('clutch' | 'paper') and
+   'on_face'. Practised on the solid seated body from five views (scratch practice sheet): front and three-quarter
+   read; the hidden hands are the tucked ones. (The kit's own `sitting.py sheet` still draws G.MODEL on the refused
+   old flat legs: it no longer runs.)
+   commons_crowd: MIX (upright 3, legs crossed 2, leaning back 2, arms folded 2, chin on hand 1, reading 3, reading
+   with legs crossed 2, arms folded with legs crossed 1: 31% reading), pose_for(i) fixed by the seat; crowd_spec():
+   'legs crossed' = the kit's knee over knee (top leg by a stable crc32 of the name); 'leaning back' = hands on the
+   stomach, the bench's back never reclines (give 0), the lean found per body till the shoulders meet it (20-25
+   degrees; the kit's check_back), head carried back up 12 (HEAD_LEVEL). head_turn(): heads turned to SPEAKER (the PM
+   at the government box), at most TURN_MAX 70 degrees; readers keep their eyes on the page. full(cam, speaker=,
+   mix=). Kittest crowd_mix_sits_on_the_bench (new; it caught a short MP's shoulders 9 units off the bench's back at
+   a fixed 22 degrees: the lean is now solved per body).
+   Sheets: room-tv-cameras-1..4 and room-vs-sams-photos redrawn (commons_compare) and judged against the stills.
+   They were started before the per-body lean: a few leaning-back MPs in them lean 22 instead of 20-25 degrees.
+2. The PM at the room's size: commons_box.place (used by both box tests, commons_box side on and commons_pmq front
+   on) now draws him at CS.PEOPLE. Hands still land on the box within about a pixel (kittest hands_onto_side_on).
+   The box test was NOT redone and NOT sent: Sam's note 20 (below) came first and names what is wrong with it;
+   the half-drawn v4 clip was stopped and deleted.
+3. N: heads stay the standard size (nothing done).
+
+### The PM, Sam's note 20 (20 Dec), with his four photos (references/commons/pm-at-box-sam/1-4)
+Causes found (not yet fixed):
+- **Not leaning on a physical desk:** the box's top is 1.05 m (table 0.80 + box 0.25, real, measured on Badenoch).
+  Our PM at the room's size: belt 0.69 m, elbow 0.87, shoulders 1.14. The box top is at his shoulders, so his hands
+  reach UP to it. Sam's photos: the box top at his belt, arms straight down to it when he leans, upright behind it.
+  Row 12 measured the box against a real person's belt, never ours (short cartoon legs, then 0.85). The bench seat
+  was lowered for the same reason in chat 14 (0.44 -> 0.36). Asked Sam (question 1).
+- **Glasses:** row 13's fix (GLASS_EDGE) and its kittest measure only the front-on face layout. Turned, glasses()
+  lays each lens on the skin through the turned face (f.pts), so the near lens wraps round the cheek to the ear:
+  goggles again from the side. Front on (commons_pmq at the room's size) the rims still reach the face's edge.
+  Fix in the face tool (facehouse_c.glasses): the frame a flat plane in front of the eyes, projected, so turned it
+  foreshortens to a sliver with the arm running back to the ear, as in photos 1, 3, 4; a kittest at 45 and 75
+  degrees comparing the lens with the eye.
+- **Hair:** turned, his swept cut draws as a two-tone helmet (a dark cap over a grey band with a flap above the
+  ear); photos: one short dark cut greying at the sides, side parting. Look at the tipped head's hair pieces
+  (turnhead / facehouse swept shapes) from 45 and 75 degrees against photos 1 and 3.
+- **Face shape:** turned, a long hanging jaw with a notch under the chin; photos: a fuller, rounder face, straight
+  nose, short chin. The turned profile (TurnFace PROFILE 'front' / 'back') against photo 3.
+- **Framing:** commons_pmq's camera 3 was framed for him at the kit's full size; at the room's size he drops to the
+  bottom edge (cut at the chest). The framing follows him (his belt, as broadcast), never the reverse.
+- commons_pmq's background MPs are still in one pose: it should draw the crowd mix (commons_crowd.put_on_bench
+  with pose_for and SPEAKER).
+
+### Estimate (Sam's question 19)
+The PM-at-the-box model right, from the front, front diagonal and side, against Sam's four photos: about 2 chats
+(the box height; glasses as a flat frame, hair and face turned; leaning with his weight; the test redone and judged
+against the photos). The Opposition leader at the other box (long hair, the mirror): 1 chat. The Speaker standing
+("Order", hand out, sitting down again): 1 chat. The high cameras (1, 2, 8): the crowd is drawn level-on, as if seen
+from eye height; seated bodies seen from above need learning first: 1-2 chats. Then a silent scene: beat sheet
+(Sam agrees it), animatic, final: 2-3 chats. In all about 8-10 chats.
+
+### Next chat (build chat 16; Opus, high)
+After Sam's answers: the PM's note 20, in the order above (box height per his answer 1, glasses as a flat frame,
+hair and face turned, leaning, framing), then his box test redone (commons_pmq, at the room's size) and judged
+against references/commons/pm-at-box-sam before sending.
