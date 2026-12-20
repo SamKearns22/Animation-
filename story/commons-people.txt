@@ -101,8 +101,8 @@ outfit: dress 108 46 118
 body: 1.7 m, woman, shoulders 134
 
 # speaker: Sir Lindsay Hoyle, the Speaker, in the big green chair: grey hair parted to the side, glasses low on the
-# nose (the pick's own), blue tie. His black gown over a dark waistcoat is a new piece (build order step 6), not yet
-# made, so he wears a black suit for now.
+# nose (the pick's own), blue tie. His black gown is source/gown.py (build chat 8; drawn over the suit with
+# gown.gown(j) and cloth.person; the kit has no waistcoat, so the dark suit stands in for it).
 head: house hoyle, hair back, look detail
 house: cut side_part
 hair colour: 196 194 190

@@ -449,3 +449,34 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    `robe` extra in people_parts (robe_torso, robe_back) is a judge's red robe, front and back only; the gown needs
    full-length photos of the Speaker standing (front, side, back: the open sleeves, the fronts, the length), then a
    piece for front, turned, back and seated (over the lap), seen at phone size. Price it first (new build).
+
+## Build chat 8 (20 Dec, opened by chat 7)
+- Picture guard question: Sam has NOT answered yet (chat 7's last messages: "Y / Y / I don't understand", then the
+  one-face note); asked again in plain words in this chat's message. Namers stay one at a time.
+- Price (step 6): the gown about 2% of a week (one chat; it reuses the cloth tool Sam passed), the chair moves test
+  about 2% more. The Commons set has cost 14.5% so far (7 chats) before this one.
+- Photos: full-length photos of the Speaker standing in his everyday gown NOT found. Tried: Wikimedia (his category;
+  two downloads, then refused for too many requests, the rest unread: "Principal Doorkeepers ... rehearsal",
+  "Sir Lindsay Hoyle and the 81st Speaker's Chaplain", "Swearing in of new MP for Wellingborough", "Prime Minister's
+  Questions, 7 February 2024 12" are the likely ones; use iiurlwidth=1280, slowly); Parliament TV 17 Dec (the cameras
+  cut away when he stands; the chair handover at 15:10 not shown); web search (no pictures); an image search page
+  (junk). Built from the 17 Dec close-ups instead (references/commons/speaker-gown/: seated, arm out, standing at
+  the chair): shoulders, fronts, sleeves. The length (mid-calf) and back are from how such gowns are made, not seen.
+- BUILT: source/gown.py (the gown body = cloth.cloak cut as a light gown; each sleeve a tube of cloth sewn round,
+  hung from a sideways armhole, feeling only its own arm; seated in a chair with arms: seat, back and arms as solids).
+  cloth.py gained, all optional (the cape test unchanged): `Cloth(wrap=True)`, `cloth.solids`, `ink_apart`, `over`,
+  `cloak(kind=, over_sh=)`, 'gown' cloth. Sheet: notes/commons/speaker-gown-v1.jpg (sent). Faults found and fixed on
+  the way: drawn at double size (B.SS); sleeves floated up into puffs (the torso's solid swallows the kit's arm, so a
+  sleeve feels only its arm); jagged edges where sleeve and gown crossed (each sleeve now wholly over or under);
+  horns at the sleeve tops (the armhole faces sideways); the hand hidden when held out at us (the sleeve goes behind).
+- Sam's note 6 (20 Dec) "His eyes are not visible": fixed in the face tool (facehouse_c `lens_rows`, facepick
+  `glasses_any`): the glasses always sit in front of the eyes. Only the Speaker's head changed.
+- Not done: the rule 89 critique of the gown (cost: this chat stopped at the cost line); the chair moves test.
+- Limits (Statement Two): no waistcoat in the kit (the dark suit stands in); seated, the gown's sides hang straight
+  down like a tent (the Speaker's chair arms will hide most of it); few fold lines on black.
+### Next chat (build chat 9; Opus high)
+1. Sam's answers in chat 8's messages: the gown sheet, the picture guard question.
+2. The gown's critique (rule 89), then the chair moves test (section 5, "The Speaker"): sit reading names, look over
+   his glasses (the glasses lowered for that move only), stand with the open hand out ("Order"), the flat hand pushed
+   down, sit again; seated in the Speaker's chair from commons_set.py (its solids for the cloth: gown.seated's boxes
+   sized to that chair). Gown kit: `gown.gown(j)`, `gown.settle`, `gown.splits`, `cloth.person` (see gown.still).

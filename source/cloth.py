@@ -73,6 +73,7 @@ CLOTHS = {
     'cloak': dict(density=0.70, bend=0.65, drag=0.8, damp=0.9),
     'hood': dict(density=0.70, bend=0.9, drag=0.6, damp=0.8),
     'hair': dict(density=0.25, bend=0.35, drag=1.2, damp=0.6),
+    'gown': dict(density=0.30, bend=0.45, drag=0.9, damp=0.85),   # a Speaker's or barrister's gown: light wool crepe
 }
 
 
@@ -287,8 +288,12 @@ class Cloth:
     `kind` picks the weight and stiffness (CLOTHS). `colour`, `lining`: outer and inner colours."""
 
     def __init__(self, rest_units, pins, pin_at, kind='cape', colour=(170, 40, 40), lining=None, name='cape',
-                 area=None, front_ok=True, ink_w=4, cut=None):
+                 area=None, front_ok=True, ink_w=4, cut=None, wrap=False):
         self.name, self.kind = name, kind
+        self.wrap = wrap                                # True: the last column sewn to the first (a sleeve's tube)
+        self.solids = None                              # j -> the solids this cloth feels (None: the whole body;
+        #                                                 a sleeve feels only its own arm: the kit's arm lies half inside
+        #                                                 the torso's solid, whose top pushed a sleeve up off the arm)
         self.colour = tuple(colour)
         self.lining = tuple(lining or tuple(int(v * 0.72) for v in colour))
         self.rows, self.cols = rest_units.shape[:2]
@@ -308,6 +313,8 @@ class Cloth:
                                       (1, -1, 0.9, 0.08), (0, 2, self.bend_k, self.bend_k * 0.12),
                                       (2, 0, self.bend_k, self.bend_k * 0.12)):
                     r2, c2 = r + dr, c + dc
+                    if wrap and dc:
+                        c2 %= self.cols
                     if 0 <= r2 < self.rows and 0 <= c2 < self.cols:
                         I.append(idx(r, c))
                         J.append(idx(r2, c2))
@@ -332,8 +339,9 @@ class Cloth:
         self.tether()
         tri = []
         for r in range(self.rows - 1):
-            for c in range(self.cols - 1):
-                a, b, d, e = idx(r, c), idx(r, c + 1), idx(r + 1, c), idx(r + 1, c + 1)
+            for c in range(self.cols if wrap else self.cols - 1):
+                c1 = (c + 1) % self.cols
+                a, b, d, e = idx(r, c), idx(r, c1), idx(r + 1, c), idx(r + 1, c1)
                 tri += [(a, b, e), (a, e, d)]
         self.T = np.array(tri, np.int64)
         if area is None and cut is not None:
@@ -411,7 +419,7 @@ class Cloth:
         self.Xp = X
         Xn[self.pins] = frame.to_world(self.pin_at(j))
         self.Xp[self.pins] = Xn[self.pins]                      # pins carry no speed of their own into the cloth
-        caps = body_solids(j)
+        caps = (self.solids or body_solids)(j)
         A = np.array([c[0] for c in caps], float)
         B = np.array([c[1] for c in caps], float)
         Rr = np.array([c[2] for c in caps], float)
@@ -473,7 +481,7 @@ class Cloth:
         d = np.linalg.norm(self.X[self.J] - self.X[self.I], axis=1)
         st = float(np.max((d / self.L - 1.0)[self.main]))
         U = frame.to_body(self.X)
-        caps = body_solids(j)
+        caps = (self.solids or body_solids)(j)
         A = np.array([c[0] for c in caps], float)
         B = np.array([c[1] for c in caps], float)
         Rr = np.array([c[2] for c in caps], float)
@@ -565,7 +573,7 @@ def cape(j, length=1.04, top_w=0.62, hem_w=1.30, rows=16, cols=15, colour=(176, 
 
 
 def cloak(j, length=1.36, rows=18, cols=19, colour=(54, 78, 58), lining=None, name='cloak', front_deg=52.0,
-          flare=0.75, split=-70.0):
+          flare=0.75, split=-70.0, kind='cloak', over_sh=66.0):
     """A cloak: pinned round the shoulders from the front of the left shoulder, round the back of the neck, to the
     front of the right one (front_deg past the side: the shoulder's front, never across the chest), so it hangs OVER
     the arms and is OPEN down the front, the chest showing between its edges. Longer and heavier than a cape (to the
@@ -574,7 +582,7 @@ def cloak(j, length=1.36, rows=18, cols=19, colour=(54, 78, 58), lining=None, na
     def ring(jj):
         import views as V
         lean = jj.get('lean', 0.0)
-        shx = abs(jj["shR"][0]) + 66.0          # round the outside of the shoulder and the top of the arm
+        shx = abs(jj["shR"][0]) + over_sh       # round the outside of the shoulder and the top of the arm
         out = []
         top = math.radians(90.0 + front_deg)
         for c in range(cols):
@@ -593,7 +601,7 @@ def cloak(j, length=1.36, rows=18, cols=19, colour=(54, 78, 58), lining=None, na
         for c in range(cols):
             x, y, z = top[c]
             rest[r, c] = (x * f, y + r * dy, z * f if z < 0 else z)
-    cl = Cloth(rest, [(0, c) for c in range(cols)], ring, 'cloak', colour, lining, name)
+    cl = Cloth(rest, [(0, c) for c in range(cols)], ring, kind, colour, lining, name)
     cl.split = split            # over the shoulders it is in front of the drawn body: all but the back is drawn after
     return cl
 
@@ -741,6 +749,10 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
     for ci, (cl, U) in enumerate(cloths):
         rows, cols = cl.rows, cl.cols
         taper = getattr(cl, 'taper', False)
+        wrap = getattr(cl, 'wrap', False)
+        if wrap:                                       # a tube: painted with its first column again at the end
+            U = np.concatenate([U.reshape(rows, cols, 3), U.reshape(rows, cols, 3)[:, :1]], axis=1).reshape(-1, 3)
+            cols += 1
         Gs = _smooth_grid(U, rows, cols, 4) if not taper else U.reshape(rows, cols, 3)
         R2, C2 = Gs.shape[:2]
         S = np.zeros((R2, C2, 2))
@@ -763,7 +775,7 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                             if len(q) >= 3:
                                 dmean = sum(pt[2] for pt in q) / len(q)
                                 faces.append((dmean, ci, outer, front, [tuple(pt[0] * ss) for pt in q]))
-            folds.append((ci, _fold_lines(S, D, F) + _edge_lines(S, D, F), cl))
+            folds.append((ci, _fold_lines(S, D, F) + _edge_lines(S, D, F, sides=not wrap), cl))
             continue
         for r in range(R2 - 1):
             for c in range(C2 - 1):
@@ -776,7 +788,9 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                         m1 + (S[r + 1, c + 1] - m1) * tw, m1 + (S[r + 1, c] - m1) * tw]
                 dmean = (D[r, c] + D[r, c + 1] + D[r + 1, c] + D[r + 1, c + 1]) / 4
                 faces.append((dmean, ci, True, dmean >= getattr(cl, 'split', split), [tuple(q * ss) for q in quad]))
-    faces.sort(key=lambda f: f[0])                              # far first
+    order = [getattr(cl, 'over', 0) for cl, _ in cloths]     # a cloth that passes through another (a sleeve through
+    faces.sort(key=lambda f: (order[f[1]], f[0]))               # its gown: no cloth-on-cloth contact) drawn wholly over
+    #                                                             (over 1) or under (-1) it; far first within each
     for dmean, ci, outer, front, q in faces:
         dl.polygon(q, fill=1 + 2 * ci + (0 if outer else 1))
         dd.polygon(q, fill=int(dmean + 10000))
@@ -789,13 +803,17 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
         img[labs == 1 + 2 * ci] = cl.colour + (255,)
         img[labs == 2 + 2 * ci] = cl.lining + (255,)
     lw = max(1, int(round((pw or 3) * ss / 2)))
+    apart = np.zeros(2 + 2 * len(cloths), bool)       # cloths inked where they meet another flagged cloth (ink_apart)
+    for ci, (cl, U) in enumerate(cloths):
+        apart[1 + 2 * ci] = apart[2 + 2 * ci] = bool(getattr(cl, 'ink_apart', False))
     if faces:
         from scipy.ndimage import binary_dilation, grey_dilation
         edge = np.zeros(labs.shape, bool)
         for dy, dx in ((0, 1), (1, 0)):
             a, b = labs[:labs.shape[0] - dy, :labs.shape[1] - dx], labs[dy:, dx:]
             da, db = deps[:deps.shape[0] - dy, :deps.shape[1] - dx], deps[dy:, dx:]
-            e = (a != b) & ((a == 0) | (b == 0) | (np.abs(da - db) > 400))   # the outline (and one cloth far
+            e = (a != b) & ((a == 0) | (b == 0) | (np.abs(da - db) > 400) |   # the outline (and one cloth far
+                             (apart[a] & apart[b] & ((a - 1) // 2 != (b - 1) // 2)))   # (a sleeve over its gown)
             edge[:edge.shape[0] - dy, :edge.shape[1] - dx] |= e              # over another); its own edges and
             edge[dy:, dx:] |= e                                              # turn lines are traced below
         if lw > 1:
@@ -859,14 +877,15 @@ def _clip_sign(pts, keep_pos, slot, at=0.0):
     return out
 
 
-def _edge_lines(S, D, F):
+def _edge_lines(S, D, F, sides=True):
     """The cloth's own edges (both sides and the hem; the top is on the body) and its turn-over curves (where it
     turns from facing us to facing away: facing = 0, found between grid points), as lines of (screen point, depth)."""
     R2, C2 = F.shape
     top = int(R2 * 0.04)
-    lines = [[(tuple(S[r, 0]), D[r, 0]) for r in range(top, R2)],
-             [(tuple(S[r, C2 - 1]), D[r, C2 - 1]) for r in range(top, R2)],
-             [(tuple(S[R2 - 1, c]), D[R2 - 1, c]) for c in range(C2)]]
+    lines = [[(tuple(S[R2 - 1, c]), D[R2 - 1, c]) for c in range(C2)]]
+    if sides:                                        # a tube (sleeve) has no side edges: its seam is sewn
+        lines += [[(tuple(S[r, 0]), D[r, 0]) for r in range(top, R2)],
+                  [(tuple(S[r, C2 - 1]), D[r, C2 - 1]) for r in range(top, R2)]]
     for r in range(top, R2 - 1):                     # marching squares on the facing: short pieces of the turn line
         for c in range(C2 - 1):
             vs = [(r, c), (r, c + 1), (r + 1, c + 1), (r + 1, c)]
