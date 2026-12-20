@@ -783,3 +783,7 @@ is still drawn at the kit's full size (asked).
 ### Next chat (build chat 15; Opus, high)
 Sam's answers first (this chat's questions 1-3). Then, if he says Y: the crowd's varied poses and looks (question 1),
 the PM at the room's size with his box test redone (question 2).
+Sam's answers (20 Dec, "Y / Y / N -- keep standard"): 1 Y the crowd mix (my pick: upright, legs crossed, leaning
+back, arms folded, chin on hand; heads turned to whoever speaks; about a third reading papers; arms folded and chin
+on hand are new seated poses: practise them first, sitting kit); 2 Y the PM at the room's size (CS.PEOPLE in
+commons_box.place) and his box test redone; 3 N the heads stay the standard size.
