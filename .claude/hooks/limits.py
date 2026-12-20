@@ -43,6 +43,7 @@ CAP, HEAD, TAIL = 120, 70, 30           # past 120 lines: first 70 + last 30 com
 MCP_CHARS = 12000                       # an outside tool's answer longer than this is cut too
 GREP_CAP = 80                           # search results: at most 80 lines unless a cap is given
 NEAR = 3                                # a second picture within 3 steps of the last is refused once
+HELPER_PICS = ('/review/np/', '/source/data/critique/')   # the name test's and the critique's packs: never locked
 IMG = re.compile(r'\.(png|jpe?g|gif|webp)$', re.I)
 MARK = 'limits.py cut'                  # a wrapped command carries this; never wrapped twice
 
@@ -168,7 +169,10 @@ def decide(inp, state_dir=STATE):
                f'[LIMITS: search results capped at {GREP_CAP}; give head_limit and offset to see more.]'}}
     elif name == 'Read':
         path = tin.get('file_path', '')
-        if IMG.search(path):
+        if IMG.search(path) and any(h in path.replace('\\', '/') for h in HELPER_PICS):
+            pass        # a helper's own pack (Sam's Y, 20 Dec): helpers run side by side share the chat's id, and the
+            #             lock refused two of them their only picture (Commons build chat 6); never counted or blocked
+        elif IMG.search(path):
             last = st.get('pic') or {}
             if st.get('again') == path or 'sheet' in os.path.basename(path).lower():
                 st['again'] = None

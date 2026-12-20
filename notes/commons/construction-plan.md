@@ -475,7 +475,9 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 - Limits (Statement Two): no waistcoat in the kit (the dark suit stands in); seated, the gown's sides hang straight
   down like a tent (the Speaker's chair arms will hide most of it); few fold lines on black.
 ### Next chat (build chat 9; Opus high)
-1. Sam's answers in chat 8's messages: the gown sheet, the picture guard question.
+1. Sam's answers in chat 8's messages: the gown sheet. The picture guard: Sam's Y (20 Dec), fixed in chat 8
+   (limits.py HELPER_PICS); first run its kit tests: python3 source/kittests.py --names
+   limits_keep_faults_and_reach,limits_pictures_one_sheet,limits_proven_live (refused to chat 8 by the safety check).
 2. The gown's critique (rule 89), then the chair moves test (section 5, "The Speaker"): sit reading names, look over
    his glasses (the glasses lowered for that move only), stand with the open hand out ("Order"), the flat hand pushed
    down, sit again; seated in the Speaker's chair from commons_set.py (its solids for the cloth: gown.seated's boxes
