@@ -1,0 +1,26 @@
+== critique, round 2 pass 1 (2026-12-20): 7 fault(s), 2 can't tell
+-- look.md --
+1: Gray-haired man, black robe, standing; Front, Turned, Side, Back, "Order", arm out. Calm.
+2: Same man, arm out turned, Seated, Seated, turned, Seated, side; red-brown chair. Stern.
+-- result.md --
+## Faults
+FAULT A1 A2 P3 [1, 2]: "Order", arm out (panel 1 front) and "Arm out, turned" (panel 2) - the arm is not held out. It hangs down by the body, but both references show the forearm raised and reaching out sideways. Panel 1 front shows no raised arm at all.
+FAULT A1 A2 [1, 2]: the brief puts all standing views, front and turned arm-out included, in panel 1. "Arm out, turned" is in panel 2 instead, so panel 1 has 5 views, not 6, and panel 2 has a standing figure among the seated ones.
+FAULT P7 [2]: seated views - front shows round knee shapes at the lens with no real thighs or lap. The side view has the body leaning back with straight legs, the bottom not clearly on the seat, and the legs read longer than the torso. The chair is barely there in the front view, so the figure looks to float.
+FAULT P4 A2 [1, 2]: ours wears round glasses and the references show none. The hair is a smooth helmet shape, not the swept-up grey hair in the references. Check the glasses on every view.
+FAULT A2 P13 [1, 2]: ours leaves out the dark waistcoat and the green lanyard visible in every reference. The gown reads as a short cape that ends above the knee, where the references show a long gown. The sleeves are not clear on the side and back views.
+FAULT P11 [1, 2]: the head sits straight on the collar with no believable neck, and it looks small against the broad shoulders. Seen in all views.
+FAULT P5 [1]: side and back views show no arm at all. In the side view nothing grows from the shoulder.
+CAN'T TELL P15 [1, 2]: the profile eye is too small at this size. A full-size crop of the side faces would show it.
+CAN'T TELL P6 [1, 2]: the hands are tiny and I can't tell if one is lost in the sleeve. A full-size hand crop would show it.
+
+## Checked
+1-2
+
+## Cold look
+look.md missed the arm-out being only a drooping arm, the glasses, and the missing waistcoat and lanyard. It called the mood "calm" and "stern", while the references show a speaking, gesturing man. It named the labels, but "arm out" does not read as such in the picture itself. It also put "arm out, turned" under panel 2, which matches the misplacement.
+
+## Not on the list
+- Real Speaker's chair is green leather. Ours is red-brown; suggested line: "A chair stand-in still matches the reference's colour family".
+- Brief says "worn open", and ours looks closed or caped; suggested line: "Garment opening matches the reference".
+
