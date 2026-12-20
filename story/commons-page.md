@@ -3,6 +3,33 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
+## commons_box.py (231 lines)
+- 28: HERE (data)
+- 33: CAM (data)
+- 34: STAND (data)
+- 36: FACING (data)
+- 38: PAN (data)
+- 40: FPS (data)
+- 41: SECS (data)
+- 42: _C (data)
+- 45: `_pm` 
+- 55: `cam` 
+- 62: `place` (foot x, neck y, scale, yaw) for him standing at STAND through camera cm.
+- 76: `box_top` The government box's top (m): (x west edge, x east edge, y, z south, z north).
+- 84: `box_px` Where the camera draws each hand's resting place on the box's top: `along` m in from its west (his) edge,
+- 93: `table_layer` 
+- 101: `room` 
+- 109: `_sm` 
+- 114: `_lerp` 
+- 118: READ_NOD (data)
+- 123: `beats` The shares of each move at time t (each 0..1, eased): read (head down), over (looking over his glasses),
+- 133: `moves` (pose, sp drawn at t, (x, y, s, yaw)). Both palms are landed on the drawn box first (views.hands_onto, so they
+- 165: `FLAT_CAM` 
+- 170: `frame` 
+- 183: `_render` 
+- 190: `clip` The clip, drawn by `workers` processes side by side (each drawing stands alone).
+- 206: `_clip_one_process` 
+
 ## commons_cast.py (126 lines)
 - 20: HERE (data)
 - 21: ROOT (data)
@@ -109,4 +136,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 95: trott (Laura Trott, Shadow Education Secretary, on Badenoch's door-end side: a purple dress with a pale pink swirl;): head: house trott, hair long, look detail; house: cut cm_trott, lashes , brow_thick , brow_taper ; hair colour: ; outfit: dress ; body: , woman, shoulders
 - 103: speaker (Sir Lindsay Hoyle, the Speaker, in the big green chair: grey hair parted to the side, glasses low on the): head: house hoyle, hair back, look detail; house: cut side_part; hair colour: ; outfit: suit , shirt white, tie ; body: , man
 
-(The shared code this film uses, 445 files, is mapped in story/commons-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 449 files, is mapped in story/commons-page-shared.md: show and find search it too; do not read it whole.)
