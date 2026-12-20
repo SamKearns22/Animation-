@@ -58,3 +58,7 @@ It's not noticeable in line up shots, what if just fixed on close up?
 ### 2026-12-20T16:29:15
 1.2x
 
+### 2026-12-20T16:31:20
+There should only be one render going, the 17:05 one
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
