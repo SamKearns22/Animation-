@@ -19,3 +19,6 @@ And then final render
 ### 2026-12-20T03:54:08
 Move onto final with these fixes
 
+### 2026-12-20T10:14:29
+Where is it?
+
