@@ -553,3 +553,41 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 ### Next chat (build chat 11; Opus high)
 1. Sam's answers on chair test v2 (animations/commons-speaker-chair-test-v2.mp4).
 2. The sleeve's flat-pattern cut (above) if Sam's notes allow; then carry on the build order (section 7).
+
+## Build chat 11 (20 Dec, session_01U3pKQzTmwKFaN7aKzvrpQf, opened by chat 10)
+- Sam's answers on chair test v2: NONE yet (chat 10's last message, "Does the Speaker's chair test (version 2) pass?
+  Y or N", was still unanswered when this chat read chat 10: chat 10 opened this chat a minute before asking). No new
+  rows in notes/commons.md's table. Start: the local main line was stale (cloned before chat 10's push): pulled, then
+  start re-run; handover dump of chat 10: clean. Branches: the old list only (other chats' work, named in the notes).
+- The sleeve STILL OPEN from chat 10, fixed in the tool (gown.py `sleeve`), measured on the whole chair move (every
+  thread every drawing, the same check as the clip's):
+  - why it stretched (three causes, found by measuring which threads, which rows, when): (1) the armhole stood
+    square out to the side, so the hanging arm lay IN the armhole's plane and never passed through it: the arm cut
+    the sleeve's wall just below and split its second row round it (150-230%, the big peaks); (2) the armhole was
+    laid out in the room's directions, not tipped with his upper body, so as he leaned 15-20 degrees to stand or sit
+    its pins slid round the shoulder and twisted the sleeve's top; (3) the tube's columns were a quarter turn round
+    against the armhole's, and the tube's threads were measured off the hung 3D guess (seeded folds and all).
+  - fixed: AH_OUT/AH_ALONG 0.45/0.9 (the armhole faces out AND down the arm: the arm passes through it), its centre
+    AH_X/AH_Y 4/34 from the shoulder; the armhole laid out on the unleaned body, then tipped with it (V.leaned); the
+    tube's columns the armhole's turned with the bend (_turn); the tube's threads as CUT (a flat pattern: even round
+    and down, _sleeve_r), the cap (facing to tube) the bent tube's own. A straight-tube cut for the cap was tried
+    first and was worse (187% everywhere: the armhole and the hanging tube meet at a right angle; a real sleeve has
+    a cap for that): reverted.
+  - the looser sleeve then swung on for over half a second after the arm stopped (the "moving while the body held
+    still" check, Sam's note 8's kind: 15 drawings). SLEEVE_DAMP 2.0 (was the gown cloth's 0.85): a sleeve resting on
+    the arm rubs it and settles fast. Cleared all 15.
+  - result: 202 sleeve faults (to 237%) -> 5 drawings at 6-8% (sleeveR 2.71, 4.38-4.54, 5.92 s; a few mm, not seen
+    at phone size). Sheet speaker-gown-v4.jpg: sleeves closer to the arm, less boxy at the shoulder (named to Sam
+    as a change). Clip: animations/commons-speaker-chair-test-v3.mp4 (sent).
+- Looked at (phone size, then full size at 0.6 and 8.5 s against v2): after he sits the right sleeve bunches into a
+  soft rounded bell over the bent arm (kept: loose cloth over a bent arm; named to Sam).
+- Checks NOT clear (also in v2, unchanged by this chat, never named to Sam by chat 10; named now): the gown's body
+  sinks up to 8 points 9 mm+ into him as he sits (7.96-8.58 s; hidden under him at phone size) and drifts 0.6-1.1 cm
+  a drawing 0.55-0.7 s after the "Order" arm stops (5.25-5.38 s: the side the arm lifted settling back). A body-wide
+  damping change (1.5-3) only moved these about (tried, reverted).
+### Next chat (build chat 12; Opus high; the LAST the chain allows: lineage depth 8 of 8)
+1. Sam's answers on chair test v3 in chat 11's messages (and chat 10's, in case he answered v2 there); each its own
+   row in notes/commons.md. Fix his notes in the tools.
+2. If none yet: build order step 6's other half, the PM / Opposition leader at the box (one short test), which does
+   not wait on the chair. Before ending, say in the handover that the chain's next chat must be opened fresh by Sam
+   (depth limit), and ask him in the closing message.

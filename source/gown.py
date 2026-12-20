@@ -39,6 +39,12 @@ LENGTH = 1.10                # m from the neck base: mid-calf on a 1.75 m man (n
 SLEEVE_LEN = 0.44            # m from the top of the arm: the wide end at about the wrist
 SLEEVE_TOP_R = 58.0          # kit units round the top of the arm (the arm tube is 44): an armhole about 0.6 m round
 SLEEVE_END_R = 82.0         # the open end hangs about 0.3 m across (17 Dec: the drape under the arm a forearm deep)
+AH_OUT, AH_ALONG = 0.45, 0.9  # the armhole's facing: out to the side and down the arm, so the arm passes THROUGH it
+#                              (square out to the side, 0.8 and 0: the hanging arm lay in the armhole's plane, cut
+#                              through the sleeve's wall under it and split its second row round it, 150-230%
+#                              stretched; chair test v2, build chat 11)
+AH_X, AH_Y = 4.0, 34.0        # its centre from the shoulder joint, out and down (kit units)
+SLEEVE_DAMP = 2.0
 SLEEVE_FULL = 1.3            # the cloth is cut this much fuller round than it hangs, so it falls in folds by itself
 
 
@@ -86,8 +92,24 @@ def _armhole_normal(sh, el, side):
     a little along the arm (17 Dec: with the arm out the sleeve's top still runs from the shoulder's top under the arm)."""
     a = (el - sh) / (np.linalg.norm(el - sh) + 1e-9)
     out = np.array([1.0 if side == 'R' else -1.0, 0.0, 0.0])
-    n = 0.8 * out + 0.35 * (a - np.array([0.0, 1.0, 0.0]))   # hanging: square out to the side (tilted down, its
+    n = AH_OUT * out + AH_ALONG * a + 0.35 * (a - np.array([0.0, 1.0, 0.0]))   # hanging: square out to the side (tilted down, its
     return n / np.linalg.norm(n)                              # inner top rose into horns by the collar)
+
+
+def _sleeve_r(f):
+    """The sleeve's radius (kit units) a share f of the way down: the armhole, widening to the open end, cut fuller."""
+    return (SLEEVE_TOP_R + (SLEEVE_END_R - SLEEVE_TOP_R) * f ** 0.8) * (1 + (SLEEVE_FULL - 1) * min(1.0, 3 * f))
+
+
+def _turn(p, q):
+    """The rotation (3x3) taking unit vector p to unit vector q the shortest way."""
+    ax = np.cross(p, q)
+    s, c = float(np.linalg.norm(ax)), float(np.dot(p, q))
+    if s < 1e-9:
+        return np.eye(3)
+    k = ax / s
+    Kx = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + s * Kx + (1 - c) * Kx @ Kx
 
 
 def sleeve(j, side, colour=GOWN, lining=LINING, rows=11, cols=14):
@@ -95,13 +117,15 @@ def sleeve(j, side, colour=GOWN, lining=LINING, rows=11, cols=14):
     def ring(jj):
         import views as V
         lean = jj.get('lean', 0.0)
-        sh = np.array(V.leaned(tuple(jj['sh' + side]), lean), float)
-        el = np.array(V.leaned(tuple(jj['el' + side]), lean), float)
-        n = _armhole_normal(sh, el, side)
-        u, v = _basis(n)
-        c0 = sh + np.array([(1 if side == 'R' else -1) * 10.0, 46.0, -4.0])   # round the shoulder's ball, its top
+        sh = np.array(jj['sh' + side], float)             # the armhole is sewn into the gown on his shoulders: laid
+        el = np.array(jj['el' + side], float)             # out upright, then tipped with his upper body (laid out in
+        n = _armhole_normal(sh, el, side)                 # the room's directions, its pins slid 15-20 degrees round
+        u, v = _basis(n)                                  # the shoulder as he leaned to stand or sit, twisting the
+        #                                                   sleeve's top: threads under the arm 150-230% stretched)
+        c0 = sh + np.array([(1 if side == 'R' else -1) * AH_X, AH_Y, -4.0])   # round the shoulder's ball, its top
         #                                                     level with the shoulder's (higher drew horns by the collar)
-        out = [c0 + SLEEVE_TOP_R * (math.cos(2 * math.pi * c / cols) * u + math.sin(2 * math.pi * c / cols) * v)
+        out = [V.leaned(tuple(c0 + SLEEVE_TOP_R * (math.cos(2 * math.pi * c / cols) * u
+                                                   + math.sin(2 * math.pi * c / cols) * v)), lean)
                for c in range(cols)]
         return _on_arm(np.array(out, float), jj, side)
 
@@ -110,17 +134,21 @@ def sleeve(j, side, colour=GOWN, lining=LINING, rows=11, cols=14):
     sh = np.array(V.leaned(tuple(j['sh' + side]), j.get('lean', 0.0)), float)
     el = np.array(V.leaned(tuple(j['el' + side]), j.get('lean', 0.0)), float)
     a = (el - sh) / (np.linalg.norm(el - sh) + 1e-9)
-    u, v = _basis(a)
+    u, v = (_turn(_armhole_normal(sh, el, side), a) @ w for w in _basis(_armhole_normal(sh, el, side)))
+    #   the tube's columns are the armhole's, turned with the bend from the armhole down the arm (each with its own
+    #   basis, the tube sat a quarter turn round against its armhole: threads twisted short or long)
     mid = top.mean(axis=0)
     rest = np.zeros((rows, cols, 3))
+    flat = np.zeros((rows, cols, 3))                           # the cut: the same tube laid straight, no folds
     dl = SLEEVE_LEN / CL.K / (rows - 1)
     for r in range(rows):
         f = r / (rows - 1)
-        rad = (SLEEVE_TOP_R + (SLEEVE_END_R - SLEEVE_TOP_R) * f ** 0.8) * (1 + (SLEEVE_FULL - 1) * min(1.0, 3 * f))
+        rad = _sleeve_r(f)
         for c in range(cols):
             ang = 2 * math.pi * c / cols
             wob = 1.0 + 0.25 * min(1.0, 3 * f) * math.cos(5 * ang)       # seeds a few folds; the cloth settles them
             rest[r, c] = mid + a * (r * dl) + rad * wob * (math.cos(ang) * u + math.sin(ang) * v)
+            flat[r, c] = (rad * math.cos(ang), r * dl, rad * math.sin(ang))
     rest[0] = top
 
     def seam(jj):
@@ -136,6 +164,13 @@ def sleeve(j, side, colour=GOWN, lining=LINING, rows=11, cols=14):
     rest[1] = seam(j)[cols:]
     cl = CL.Cloth(rest, [(0, c) for c in range(cols)] + [(1, c) for c in range(cols)], seam, 'gown', colour, lining,
                   'sleeve' + side, wrap=True)
+    fl = flat.reshape(-1, 3)
+    tube = (np.minimum(cl.I, cl.J) // cols) >= 2
+    cl.L[tube] = np.linalg.norm(fl[cl.J[tube]] - fl[cl.I[tube]], axis=1) * CL.K   # the tube's threads as CUT: a
+    cl.tether()       # flat pattern, even round and down (they had been measured off the hung 3D guess, its seeded
+    #                   folds in them). The cap (the threads from the armhole's facing to the tube, longer over the
+    #                   shoulder than under the arm) is the bent tube's own, now its columns line up with the armhole's
+    cl.damp = SLEEVE_DAMP
     cl.side = side
     cl.solids = arm_solids(side)
     cl.body_last = True
