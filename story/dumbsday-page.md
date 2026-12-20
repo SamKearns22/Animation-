@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dumbsday.py (1074 lines)
+## dumbsday.py (1099 lines)
 - 57: HERE (data)
 - 76: NAME (data)
 - 77: HAS (data)
@@ -64,53 +64,54 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 327: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its
 - 355: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit).
 - 368: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
-- 382: `_acting_side` 
-- 395: _MOVES (data)
-- 398: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
-- 410: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
-- 417: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
-- 428: `_at` 
-- 436: ACTION (data)
-- 447: KNEEL (data)
-- 448: NO_AIM (data)
-- 449: WIDE_OF (data)
-- 450: WIDE (data)
-- 459: GUARD (data)
-- 469: ON_HEAD (data)
-- 471: HEADK (data)
-- 472: _ARMS_KEPT (data)
-- 475: `_aim` A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks
-- 483: `_aim_world` A world direction turned deg degrees about the vertical.
-- 489: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw 
-- 538: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
-- 550: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
-- 640: `_shield_up` Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
-- 650: `ring_level` Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
-- 659: `ring_glow` Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
-- 690: NC_BLUE (data)
-- 693: `nc_tail` Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
-- 739: _CAPE (data)
-- 742: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
-- 753: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts,
-- 796: `_doom_item` 
-- 803: `people_at` 
-- 813: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
-- 821: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde
-- 841: _T (data)
-- 844: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
-- 856: `caption_at` 
-- 860: `overlay` 
-- 870: `frame_image` 
-- 874: `bleep_spans_of` Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle 
-- 889: `bleeped` The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped).
-- 903: `soundtrack` 
-- 923: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
-- 958: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
-- 971: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
-- 981: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the
-- 1005: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py
-- 1013: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
-- 1024: `main` 
+- 382: `look_at` The moves kit's listening seam (Dumbsday lessons 4): the head yaw, in the units the moves file's
+- 403: `_acting_side` 
+- 416: _MOVES (data)
+- 419: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
+- 431: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
+- 438: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
+- 453: `_at` 
+- 461: ACTION (data)
+- 472: KNEEL (data)
+- 473: NO_AIM (data)
+- 474: WIDE_OF (data)
+- 475: WIDE (data)
+- 484: GUARD (data)
+- 494: ON_HEAD (data)
+- 496: HEADK (data)
+- 497: _ARMS_KEPT (data)
+- 500: `_aim` A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks
+- 508: `_aim_world` A world direction turned deg degrees about the vertical.
+- 514: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw 
+- 563: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
+- 575: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
+- 665: `_shield_up` Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
+- 675: `ring_level` Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
+- 684: `ring_glow` Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
+- 715: NC_BLUE (data)
+- 718: `nc_tail` Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
+- 764: _CAPE (data)
+- 767: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
+- 778: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts,
+- 821: `_doom_item` 
+- 828: `people_at` 
+- 838: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
+- 846: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde
+- 866: _T (data)
+- 869: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
+- 881: `caption_at` 
+- 885: `overlay` 
+- 895: `frame_image` 
+- 899: `bleep_spans_of` Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle 
+- 914: `bleeped` The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped).
+- 928: `soundtrack` 
+- 948: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
+- 983: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
+- 996: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
+- 1006: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the
+- 1030: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py
+- 1038: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 1049: `main` 
 
 ## dumbsday_coaster.py (513 lines)
 - 33: HERE (data)
@@ -435,7 +436,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 124: row: 6 "I literally don't know what to tell you... I mean, did you see the trailers for '
 ### s doom
 - 125: both: rest start | rest don't | palms out near know | palms out near disney | rest movies
-- 126: R: rest mean | g point trailer | g point for | rest it
+- 126: R: rest mean | jab fist trailer | jab trailer | jab for | rest it
 - 127: both: rest looked | palms out near vomit | palms out near brown | rest carpet
 - 128: body: lean did for
 ### s7 (steve)
@@ -593,4 +594,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ### s doom
 - 282: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
 
-(The shared code this film uses, 446 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 451 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
