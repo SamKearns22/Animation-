@@ -79,7 +79,8 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   98% alike (written in notes/dumbsday.md). Kittest listeners_turn_to_the_speaker.
 - For chat 3's message to Sam: Lost: none. Added: pre-flight's UNISON line (a new fault a film must fix); the
   readiness card's cast line (advice); the sign-off only with --signoff.
-- Reds seen, not this job's: routine_words, every_note_gets_a_table_row (red before these changes too);
+- Reds seen, not this job's (each red before these changes too): routine_words, every_note_gets_a_table_row,
+  walking_boat_joins, check_audit_lists_and_flags_repeats, side_brow_stops_at_the_temple;
   maps_on_big_files fixed (bodyshape.py, dumbsday_coaster.py MAPs added).
 
 ## Where things stand (the ONE handover)

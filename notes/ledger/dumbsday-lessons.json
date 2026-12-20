@@ -1,0 +1,17 @@
+{
+ "film": "dumbsday-lessons",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-20",
+   "chat": "44aa9e63",
+   "model": "opus",
+   "stage": "process",
+   "round": null,
+   "cost": 2.22,
+   "notes": 0,
+   "repeats": []
+  }
+ ],
+ "checks": {}
+}
