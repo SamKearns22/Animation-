@@ -681,3 +681,18 @@ machine (error page); the page reader found only one Parliament still there.
      backs or a wall; they need lining up on their stills like 1, 2, 8, 9.
 - Kit fixes on the way: limbs.arm never draws a negative radius (a far MP crashed it); commons_crowd skips (and
   counts, SKIPPED) MPs under 40 px tall through a wide lens.
+
+### Next chat (build chat 13): opened by Sam from another account, with the handover he pastes
+Sam's Y (20 Dec, row 15): rebuild the room's look from his photos, in this order. Nothing of it is built yet.
+1. Walls, galleries, ceiling (commons_set.shell_parts): square raised oak panels in rows (not _tracery's pointed
+   arches) with a carved band under the galleries; gallery fronts a panelled base, upright balusters and a handrail
+   (not _arches_x/_arches_z); tall leaded windows on the side walls above the galleries; the ceiling raised (top
+   gal_y + ~4.4 m) with a dark timber grid, a long pale skylight down the middle and 4-6 hanging glass lanterns on
+   chains (sets.cylinder n=6 for the lantern bodies). References: references/commons/sam-photos/empty-1..3.
+2. Benches (bench_rows): tall, deeply buttoned leather, rolled tops and backs, carved oak end posts.
+3. The Speaker's chair (speaker_parts): the tall carved canopy with the royal arms over a buttoned green chair.
+4. The Table (table_parts): square panels of upright bars, not arches.
+5. Line up the seven close cameras (3, 4, 5, 7, 10, 11, 12) on their stills, as 1, 2, 8, 9 (lineup/solve).
+After each: `python3 source/commons_compare.py sam OUT.jpg` and `sheet OUTDIR`, look as a viewer against the photos,
+then send Sam the sheet. Also open: the crowd's same stiff pose and sparseness; the PM test's small gesture and still
+benches; no voice.
