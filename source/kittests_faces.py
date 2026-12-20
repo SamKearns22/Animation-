@@ -426,18 +426,21 @@ def finish_captions_by_default():
 @test
 def finish_delivers_at_one_point_one():
     """Rule 70 (tool job, 11 Nov): 1.1x was done by hand; finish.py now speeds the film after the captions with the
-    voice at its pitch, then adds the Hook Text (still popping at 0.5 s) and the sign-off (still 1 s)."""
+    voice at its pitch, then adds the Hook Text (still popping at 0.5 s). No sign-off unless asked (Sam, 18 Dec;
+    Dumbsday lessons 3, 20 Dec): the plain finish ends with the film; --signoff still adds it (still 1 s)."""
     import subprocess
     import tempfile
     import numpy as np
     import finish
     import hookcheck
     with tempfile.TemporaryDirectory() as tmp:
-        out, _ = _finish_fake(tmp)
+        plain, _ = _finish_fake(tmp, out='plain.mp4')
+        out, _ = _finish_fake(tmp, extra=['--signoff'])
         fast = os.path.join(tmp, 'fast.mp4')
         finish.speed_up(os.path.join(tmp, 'clean.mp4'), fast, 1.1)
         film_s = finish._duration(fast)
         signoff = finish._duration(out) - film_s
+        unasked = finish._duration(plain) - film_s
         raw = subprocess.run([finish.FF, '-loglevel', 'error', '-i', fast, '-f', 's16le', '-ac', '1', '-ar', '48000', '-'],
                              capture_output=True).stdout
         x = np.frombuffer(raw, np.int16).astype(float)[4800:-4800]
@@ -445,8 +448,10 @@ def finish_delivers_at_one_point_one():
         x0, y0, x1, y1 = hookcheck.hook_box('Hook here', y=880)
         box = lambda t: _frame(out, t)[y0 // 2 + 4:y1 // 2 - 4, x0 // 2 + 4:x1 // 2 - 4].mean()   # 540 wide: half
         before, after = box(0.35), box(0.85)
-    ok = abs(film_s - 3 / 1.1) < 0.12 and abs(signoff - 1.0) < 0.06 and abs(hz - 440) < 5 and before < 120 < after
-    return ok, (f'film {film_s:.2f} s (3 s at 1.1x: {3 / 1.1:.2f}); sign-off {signoff:.2f} s; tone {hz:.0f} Hz; '
+    ok = (abs(film_s - 3 / 1.1) < 0.12 and abs(signoff - 1.0) < 0.06 and abs(unasked) < 0.06 and abs(hz - 440) < 5
+          and before < 120 < after)
+    return ok, (f'film {film_s:.2f} s (3 s at 1.1x: {3 / 1.1:.2f}); sign-off {signoff:.2f} s with --signoff, '
+                f'{unasked:.2f} s without; tone {hz:.0f} Hz; '
                 f'Hook Text box brightness {before:.0f} at 0.35 s, {after:.0f} at 0.85 s')
 
 
@@ -496,7 +501,8 @@ def every_word_starts_with_a_capital():
 @test
 def follow_line_on_signoff():
     """Rule 52 (Sam, 12 Nov): each film takes the next follow line once and keeps it; finishing stops when the list
-    is used up; the card sits top left inside the safe area (x 60-900, below TikTok's tabs at y 310)."""
+    is used up; the card sits top left inside the safe area (x 60-900, below TikTok's tabs at y 310). Since 20 Dec
+    (Dumbsday lessons 3) only a finish given --signoff takes a line: a plain finish leaves the list as it was."""
     import tempfile
     import follow_line
     import signoff
@@ -525,8 +531,12 @@ def follow_line_on_signoff():
         box = (x + x0, y + y0, x + x1, y + y1)
         if box[0] < 60 or box[1] < 310 or box[2] > 900 or box[3] > 700:
             worst = (text, box)
-    ok = (a, a2, b) == ('One 👉', 'One 👉', 'Two 👉') and stopped and worst is None
-    return ok, f'film_a {a!r} then {a2!r}, film_b {b!r}, used up stops: {stopped}; card outside the safe area: {worst}'
+    with tempfile.TemporaryDirectory() as tmp:                   # a plain finish takes no follow line (20 Dec)
+        out, why = _finish_fake(tmp)
+        untouched = bool(out) and '- [ ] Test line' in open(os.path.join(tmp, 'follow-lines.md'), encoding='utf-8').read()
+    ok = (a, a2, b) == ('One 👉', 'One 👉', 'Two 👉') and stopped and worst is None and untouched
+    return ok, (f'film_a {a!r} then {a2!r}, film_b {b!r}, used up stops: {stopped}; card outside the safe area: {worst}; '
+                f'plain finish left the follow lines alone: {untouched} {why}')
 
 
 @test

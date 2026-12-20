@@ -232,9 +232,9 @@ def _seen_faults(commit, shot, times):
 VANCE_TURNED_MD5 = 'd060e9f4dd0faec864fb5ea831162aea'   # side, 3/4 behind, behind: as main line c6b007a (yaw 90-180)
 
 
-def _finish_fake(tmp, caption=True, vf=None):
+def _finish_fake(tmp, caption=True, vf=None, extra=(), out='out.mp4'):
     """A 3 s made-up film (12 fps, a 440 Hz tone, one caption, a Hook Text) run through finish.py in this process.
-    vf: an ffmpeg filter drawn on the clean picture (e.g. a box that vanishes)."""
+    vf: an ffmpeg filter drawn on the clean picture (e.g. a box that vanishes); extra: more finish.py flags."""
     import subprocess
     import types
     import finish
@@ -254,9 +254,9 @@ def _finish_fake(tmp, caption=True, vf=None):
     with open(lines, 'w', encoding='utf-8') as f:
         f.write('- [ ] Test line. Follow 👉\n')
     os.environ['FOLLOW_LINES'] = lines
-    out = os.path.join(tmp, 'out.mp4')
+    out = os.path.join(tmp, out)
     argv = sys.argv
-    sys.argv = ['finish.py', clean, out, '--film', 'kt_film']
+    sys.argv = ['finish.py', clean, out, '--film', 'kt_film'] + list(extra)
     import propose                                  # the test film's own proposal log: empty (lesson 7 step 3's stop
     props, propose.PROPS = propose.PROPS, tmp       # on a real let-through is tested in rule_proofs_gate)
     try:
@@ -423,7 +423,7 @@ def _mh_one(_):
 # here with @test, in the order they always ran (drawing first, the late-November checks last).
 if __name__ == '__main__':
     sys.modules.setdefault('kittests', sys.modules['__main__'])   # one TESTS list when run as a program
-TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk')
+TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons')
 for _topic in TOPICS:
     __import__(_topic)
 

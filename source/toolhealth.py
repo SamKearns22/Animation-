@@ -221,7 +221,25 @@ def handover_reach(R):
         return 'partly', (f'it saves {_plural(len(chain), "message")} written by a chat (a chat\'s opening '
                           f'instructions, or a system notice) as if Sam typed them, so the start check asks for them '
                           f'to be carried as his words')
+    blind = _notes_unread(R)
+    if blind:
+        return 'partly', (f'the end-of-chat checks read none of Sam\'s messages in {_plural(len(blind), "chat")} since '
+                          f'21 Dec whose saved log holds notes (e.g. chat {blind[0]}): the ledger counted 0 notes '
+                          f'(handover.turns; Dumbsday lessons 1)')
     return 'ok', 'every saved message is Sam\'s own'
+
+
+def _notes_unread(R, since='2026-12-21'):   # the first full day after the fix (on 18-20 Dec: 30 chats)
+    """Dumbsday lessons 1 (Sam's Y, 20 Dec): chats whose cost row counted 0 notes though Sam's saved log for that
+    chat holds a message that is a note (handover.turns read none: until 20 Dec it skipped every typed message)."""
+    import ledger
+    saved = {}
+    for _, x, f in _real_sam(R):
+        m = x.strip()
+        if m and not ledger.NOT_A_NOTE.match(m) and not (m.endswith('?') and '\n' not in m):
+            saved[os.path.basename(f or '')[:8].lower()] = True
+    return [r.get('chat') or r['sid'][-8:] for r in R.rows if r.get('date', '') >= since and r.get('sid')
+            and r.get('notes') == 0 and saved.get(r['sid'][-8:].lower())]
 
 
 def handover_use(R):

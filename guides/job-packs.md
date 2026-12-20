@@ -94,7 +94,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
   over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
 - **Every video
-  ends with the CranbriJoos sign-off** (the beaver sipping from the carton, my slurp, 1.6 s): `python3
+  is finished by** (no CranbriJoos sign-off, Sam 18 Dec; `--signoff` only if Sam asks for it back): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
   `HOOK`), from the clean render in `source/data/`.
 - **The solid room (world.py, Sam 8 Dec):** runs inside every clip stamp by itself; a fault stops the send. Its
@@ -109,7 +109,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Final and posting (Sonnet)
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
-- Bite: 93. Captions, sign-off, splicing and file keeping are "Built in" (`guides/kit-catalogue.md`); the Hook Text is Sam's. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
+- Bite: 93. Captions, splicing and file keeping are "Built in" (`guides/kit-catalogue.md`); the Hook Text is Sam's. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
 - Routine writing as in Checks and animatic (R16): chained commands, no written-out thinking, notes in the handover's words.
 - The day a film is posted: add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push` (its bookmark
   at the save its final video came from). The handover check refuses a video in `animations/` that no film lists.

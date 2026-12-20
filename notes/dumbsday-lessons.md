@@ -47,17 +47,49 @@ Why fewer notes is the whole game on cost: across the 17 ledgers with 10+ chats,
 - Framing size: "too distant" came back three times, but Sam said N to the size tool on 18 Dec (vetoed-lessons-job 7).
 - The animatic-5 batch (~20 notes) is missing from the saved message log; cause not found.
 
+## Sam's question (20 Dec, word for word; chat 3 asks it again)
+"Based on our production of Domesday, please suggest the most effective and powerful improvements to our tools and
+processes in order to increase the quality, speed, and cost effectiveness of our productions. Please look for elegant
+and intelligent answers, and the best way to improve is to produce more intelligent tools that make less mistakes.
+Once you have a set of answers, run them through several rounds of independent scrutiny so that you can answer the
+question, am I confident about what I'm suggesting, with 100% accuracy. Anything less than that is not worth
+suggesting." Then: "Y to all. Once verified fixed and functional, run this exercise again."
+
+## Chat 1 (20 Dec, session_01GznaAVfGVeUBeuUB21xTMm): points 1, 3, 5, 4 built and verified
+Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way back and fails it.
+- 1 DONE: handover.turns() reads typed messages (one shared test, handover._robot, with the saver) and drops chain
+  seeds by their first paragraph (handover._seed: Sam's words above a pasted handover still count). Proof: Dumbsday's
+  23 chats' saved messages in the record's shape: notes counted 0 -> 96, repeat finder 0 -> 7 hits. Kittest
+  turns_reads_typed_messages. Health line: toolhealth handover_reach names any chat from 21 Dec counted 0 notes
+  though its saved log holds one (on 18-20 Dec it names 30).
+- 3 DONE: template TITLE = (); finish.py adds no sign-off unless --signoff (--no-signoff still accepted, does
+  nothing); rulebook (TikTok line, animatic line) and job pack corrected. Kittests house_defaults_no_title_no_signoff,
+  finish_delivers_at_one_point_one and follow_line_on_signoff (a plain finish takes no follow line) updated.
+- 5 DONE: ready.card's first line: "cast: a build for every person" names anyone with no build word (ready.no_build).
+  Proof: Dumbsday's people file of 19 Dec 20:34 (312fbdc64): all 10 named; today: none. rule-history S12 corrected
+  (no gate called castsheet build; "handover end" was stale). Kittest card_names_person_with_no_build.
+- 4 DONE: source/listening.py: a moves file's `listen: glance|watch|still` (Sam's rule-94 pick) and the kit turns
+  each listener to whoever speaks on the take timings; up to 5 a line, a different few each line, each in their own
+  slot; the head 0.7 of the way; a block's own `keys head_yaw` wins; nobody turns on their own line; no pick, no
+  change. A film hands the kit look_at(shot, who, other, t) and lines (Dumbsday's added; it does not draw differently:
+  no pick written). unison.named_faults (named people, not only crowds) runs in pre-flight (acting.listen_faults).
+  Proof: Dumbsday 19 Dec 16:45 moves (33fffd952) shot 1: 7 pairs alike; kit on the same shot: none, listeners turn
+  toward Steve, Steve stays at rest; a frame (shot 7, 48.4 s) with the kit on: Reed turns to Steve
+  (notes/learn/dumbsday-lessons/listening-s7-48.4s.jpg). Found: Dumbsday's shot 10 Cyclops and Nightcrawler still
+  98% alike (written in notes/dumbsday.md). Kittest listeners_turn_to_the_speaker.
+- For chat 3's message to Sam: Lost: none. Added: pre-flight's UNISON line (a new fault a film must fix); the
+  readiness card's cast line (advice); the sign-off only with --signoff.
+- Reds seen, not this job's (each red before these changes too): routine_words, every_note_gets_a_table_row,
+  walking_boat_joins, check_audit_lists_and_flags_repeats, side_brow_stops_at_the_temple;
+  maps_on_big_files fixed (bodyshape.py, dumbsday_coaster.py MAPs added).
+
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
-- **Next, chat 1 (Opus, high; tool job, ledger name dumbsday-lessons):** build and verify, in order: 1 (turns() reads
-  Sam's typed messages, drops seeds; kittest on a record shaped like session 8421f59b's: origin "human", promptSource
-  "sdk"); 3 (template TITLE = (); finish.py no sign-off unless asked, flag kept as --signoff; rulebook ~161 corrected;
-  the two kittests updated); 5 (ready.card lists a new film's person with no build word; rule-history's stale lines
-  corrected); 4 (listening from word timings carrying out the rule-94 pick; film keys win; unison.py on named groups).
-  Each: a kittest that fails the old way and passes the new; proof on Dumbsday's own data (its notes now counted, a
-  listener's head on a Dumbsday frame). Then chat 2: point 2 (one kit route: lists and flag-off branches out, kittest
-  old_sides_only_for_finished_films over every list and unwaivable, Milburn test moved to freeze recut, re-baselines
-  named; freeze.py check on the posted films). Then chat 3: run this exercise again (Sam's question of 20 Dec in
+- **Chat 1 done (points 1, 3, 5, 4: see "Chat 1" above).**
+- **Next, chat 2 (Opus, high; tool job, ledger name dumbsday-lessons): point 2** (one kit route: lists and
+  flag-off branches out, kittest old_sides_only_for_finished_films over every list and unwaivable, Milburn test moved
+  to freeze recut, re-baselines named; freeze.py check on the posted films; acting.FILMS_BEFORE_SET too). Same bar:
+  each change a kittest that fails the old way; proof on Dumbsday's data. Then **chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in
   notes/ledger/sam/ksvpgemc.md, independent rounds, only certain points) and send Sam the result.
 - **Needs Sam:** nothing until chat 3's result (Lost/Added lines for anything a change takes away).
 - **Read:** this file only; guides/job-packs.md "Tool job" if it exists.

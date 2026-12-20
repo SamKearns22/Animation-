@@ -158,8 +158,8 @@ _For planning and building:_
   already, or when a handover is unclear, look in that film's earlier chats first and say what you found.
 - **Sound:** voices only, no sound effects unless the script names them or I ask. **I record every voice; never ask
   who voices them.**
-- **TikTok** (`guides/tiktok-design.md`): no title by default; Hook Text in TikTok's white-box style. **Every video
-  ends with the CranbriJoos sign-off**: the command is in `guides/job-packs.md`, Checks and animatic.
+- **TikTok** (`guides/tiktok-design.md`): no title by default; Hook Text in TikTok's white-box style. **No CranbriJoos sign-off
+  (Sam, 18 Dec)**: `finish.py` adds none unless given `--signoff`; the command is in `guides/job-packs.md`, Checks and animatic.
 - **My accounts** (CranbriJoos, TikTok first, YouTube Shorts second): `guides/job-packs.md`, Final and posting.
 - **Process work is costed apart (Sam, 2 Dec):** work on improving the process between films is costed separately
   and never counts toward a film's 15% of a week. It is filed under its own job (stage "process"), shown on its own
@@ -178,7 +178,7 @@ _For clips, animatics and finals:_
 - **No quick looks; animatics only (Sam, 29 Nov):** "To be honest you may as well delete quick looks and keep
   animatics, they seem to not be quick." A whole-film look is always the animatic (finish.py, with subtitles); never
   a silent stand-in render of the whole film (kittest `no_quick_looks`). Short movement clips stay as below.
-- **Every animatic carries the Hook Text and the CranbriJoos sign-off**, made as the final is (`finish.py` on its
+- **Every animatic carries the Hook Text** (no sign-off, Sam 18 Dec), made as the final is (`finish.py` on its
   clean render); a check sheet, when I ask for one, shows the Hook Text frame.
 - **The Hook Text is mine (Sam, 27 Nov):** "You never need to suggest hook texts to me. Leave that blank until I
   provide it." Never offer a wording; if none is given by the first animatic, ask for it (checked: the plain-words

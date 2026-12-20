@@ -4,6 +4,7 @@
 passes in silence: each check is READY or NOT READY with the reason.)
 
 The stage is read from what the film has, not declared:
+  cast ......... every person in the people file has a build word (Dumbsday lessons 5)
   screenplay ... the beat sheet (notes/FILM-beats.md): the things it names, what it says goes
   plan ......... a camera for each shot (cam_for(t), or the places views)
   board ........ the film draws (picture(t) / frame_image(t)): one frame a shot drawn with the recorders on:
@@ -26,11 +27,31 @@ def _mid_times(film):
     return [(str(s[0]), s[1] + 0.5 * (s[2] - s[1])) for s in getattr(film, 'SHOTS', [])]
 
 
+def no_build(name, text=None):
+    """Dumbsday lessons 5 (Sam's Y, 20 Dec): the people in this film's people file whose body line gives no build word
+    (`build athletic`, bodyshape.WORDS): each is drawn on the house shape without anyone choosing it (Dumbsday's ten
+    heroes had height and sex only until Sam saw the coaster, 19 Dec). Crowds apart (their mix picks builds)."""
+    import people
+    if text is None:
+        p = people.people_file(name.replace('_', '-'))
+        if not os.path.exists(p):
+            return []
+        text = open(p, encoding='utf-8').read()
+    return [w for w, d in people.parse(text).items() if 'crowd' not in d and not d.get('figure')]
+
+
 def card(name):
     out = []
 
     def say(ok, check, why):
         out.append(f'{"READY    " if ok else "NOT READY"}  {check}: {why}')
+    try:                                            # cast: read from the people file, before the film loads
+        bare = no_build(name)
+    except Exception as e:
+        bare = [f'(the people file does not read: {type(e).__name__}: {e})']
+    say(not bare, 'cast: a build for every person (the cast sheet build check)',
+        'every person has a build word' if not bare else
+        'no build word (drawn on the house shape unchosen; add e.g. `build athletic` to the body line): ' + ', '.join(bare))
     # screenplay
     beats = os.path.join(ROOT, 'notes', name.replace('_', '-') + '-beats.md')
     say(os.path.exists(beats), 'screenplay (object permanence: what goes on purpose)',

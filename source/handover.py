@@ -89,7 +89,23 @@ def _text(content):
 
 def _is_sam(text):
     t = text.strip()
-    return bool(t) and not t.startswith(NOT_SAM) and not CHAIN_RE.search(t)
+    return bool(t) and not t.startswith(NOT_SAM) and not CHAIN_RE.search(t) and not _seed(t)
+
+
+def _seed(text):
+    """Dumbsday lessons 1 (Sam's Y, 20 Dec): a chat's opening prompt written by the chain ("Vetoed, chat 3 (Opus,
+    high) ... handover.py start ...") is not Sam's, whatever the app stamps on it (nxtzghzw.md saved one as his). Only
+    its first paragraph is read, so Sam's own words above a pasted handover still count (94ps7nba, 17 Dec)."""
+    return bool(SEED.search(re.split(r'\n\s*\n', text.strip(), 1)[0]))
+
+
+def _robot(d):
+    """One test, shared by the saver and turns(): a record line not typed by Sam (a seed, task notice, peer). The app
+    stamps Sam's typed messages with an origin too ("human", promptSource "sdk"), so an origin alone is no sign."""
+    kind = (d.get('origin') or {}).get('kind')
+    if kind in TYPED:
+        return False
+    return bool(kind in ROBOT or d.get('promptSource') == 'system')
 
 
 def sam_messages(path):
@@ -143,8 +159,8 @@ def turns(path):
             continue
         msg, t = d.get('message') or {}, (d.get('timestamp') or '')[:19]
         if d.get('type') == 'user' and not d.get('isMeta') and not d.get('isSidechain'):
-            if (d.get('origin') or {}).get('kind') or d.get('promptSource') == 'system':
-                continue                                           # seeds, task notices, peers
+            if _robot(d):                     # seeds, task notices, peers (Dumbsday lessons 1: until 20 Dec ANY
+                continue                      # origin was skipped, so 0 of Sam's typed messages were read)
             txt = _text(msg.get('content') or '')
             if _is_sam(txt):
                 out.append((t, 'sam', txt.strip(), []))
@@ -921,10 +937,7 @@ def _not_typed(text, transcript):
         except ValueError:
             continue
         if _text((d.get('message') or {}).get('content') or '').strip() == text:
-            kind = (d.get('origin') or {}).get('kind')
-            if kind in TYPED:
-                return False
-            return bool(kind in ROBOT or d.get('promptSource') == 'system')
+            return _robot(d)
     return None
 
 

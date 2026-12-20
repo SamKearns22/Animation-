@@ -379,9 +379,30 @@ def screen_s(shot, who, t):
     return max(1e-3, (Yf - Yn) / 928.0)
 
 
+def look_at(shot, who, other, t):
+    """The moves kit's listening seam (Dumbsday lessons 4): the head yaw, in the units the moves file's
+    `keys head_yaw` uses here, that has `who` look at `other` (None: at rest, eyes on Doom). The line-up (and Sam
+    Wilson's own shot) rides the action stance: an offset from looking into the lens (action_pose); elsewhere the
+    head's view yaw itself."""
+    import dumbsday_set as DS
+    cam = SHOTS[ACT_ID.index(shot)][0]
+    if cam == 'coaster' or who == 'doom' or other == 'all':
+        return None
+    c = DS.cam(cam)
+    x, z = _at(who)
+    stance = cam == 'L' or (who == 'samw' and cam == 'samw')
+    body = c.yaw_of((x, 0, z), (DOOM_AT[0] - x, DOOM_AT[1] - z))
+    base = (c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z)) + ACTION[who][0] * HEADK) if stance else 0.0
+    if other is None:
+        return 0.0 if stance else body
+    ox, oz = DOOM_AT if other == 'doom' else _at(other)
+    v = c.yaw_of((x, 0, z), (ox - x, oz - z)) - base
+    return (v + 180.0) % 360.0 - 180.0
+
+
 def _acting_side():
     import dumbsday as M
-    return dict(
+    return dict(look_at=M.look_at, lines=[(ln['n'], ln['who']) for ln in M.LINES],
         module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
         line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.ACT_SPAN[shot],
         ground=lambda on, x, d: None, props={}, extras={}, seats={},
@@ -419,6 +440,10 @@ def pose_of(who, t, sp=None):
     got = acted(who, t)
     if got:
         return got[1], got[2]
+    if who != 'doom':                                  # no block of their own: the kit's listening (Dumbsday lessons
+        hy = _AC.listener(NAME, act_of(t), who, t)     # 4; nothing unless the moves file picks `listen:`)
+        if hy is not None and abs(hy) > 0.5:
+            return V.standing(sp or face_sp(None, who, t)), hy
     if who == 'doom':
         import dumbsday_doom as DD
         return DD.arms_out(1.0), None
