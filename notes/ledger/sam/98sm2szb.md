@@ -49,3 +49,6 @@ Reference pics
 Please answer questions when asked
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-20T16:28:05
+It's not noticeable in line up shots, what if just fixed on close up?
+
