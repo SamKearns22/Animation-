@@ -7,7 +7,8 @@ doing his own habits from the behaviour study (notes/commons/behaviour-study.md,
 reads head down with both hands on the box, looks up across at the Opposition, leans on the box with both hands,
 one finger raised for a point, a hand swept across at the Opposition, back down to the page.
 
-  place() ...... where he stands in the room (metres) and how big the camera draws him (newsdesk/midterminal `put`'s way)
+  place() ...... where he stands in the room (metres) and how big the camera draws him (newsdesk/midterminal `put`'s way),
+                 at the room's size (CS.PEOPLE, as the MPs on the benches)
   box_px() ..... where the camera draws the box's top (the papers' two sides): his hands are landed there in the
                  picture by the kit's contact-by-screen (views.hands_onto), so they rest ON the drawn box
   moves(t) ..... his pose at time t (the kit's arm solver keeps every bone its length)
@@ -63,7 +64,8 @@ def place(sp, cm):
     """(foot x, neck y, scale, yaw) for him standing at STAND through camera cm."""
     import views as V
     x, z = STAND
-    f = sp.get('height', 1.75) / 1.75
+    f = sp.get('height', 1.75) / 1.75 * CS.PEOPLE   # at the room's size, as every MP on the benches (build chat 15,
+    #                                                 Sam's Y 20 Dec; was the kit's full size, a head taller than them)
     neck = 928 * V.M_PER_UNIT * f
     (Xn, Yn), _ = cm.project((x, neck, z))
     (Xf, Yf), _ = cm.project((x, 0.0, z))
