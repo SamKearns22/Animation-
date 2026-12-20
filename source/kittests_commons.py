@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Kit tests from the House of Commons build (build chat 12, 20 Dec).
+
+  tipped_house_hair_kept() ..... Burnham's swept hair on the tipped (solid) head lands where the upright head puts it
+                                  (the quiff above the skull and past the face's edge folded over his brow once every
+                                  house head was drawn tipped: one kit route, 20 Dec)
+  hands_onto_side_on() .......... contact by screen from the side: the PM's palms land on the despatch box drawn in
+                                  front of him (hands_onto moved only the body's x, so side on they stayed at his chest)
+
+Run from kittests.py like every topic: python3 source/kittests.py --names tipped_house_hair_kept,hands_onto_side_on
+"""
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from kittests import test  # noqa: F401,E402
+
+
+@test
+def tipped_house_hair_kept():
+    """Burnham's swept cap through the tipped head (pitch 0) against the upright head, at 0, 45 and 90 degrees: every
+    point within 2 px (it was up to 171 px off before the fix in turnhead.TurnFace._at3)."""
+    import commons_box as K
+    import turnhead as TH
+    import facehouse as FC
+    sp = K._pm()
+    kh = sp['kit_house']
+    L, prof, w = TH.PEOPLE[FC._turn_person(sp)].build(sp)
+    cap = TH.dense(FC.curve(FC._swept_shapes(L, kh, sp['hair_c'])['cap'], 2))
+    worst = {}
+    for yaw in (0, 45, 90):
+        a = np.array(TH.TurnFace(0, -150, yaw, L, prof, w).pts(cap))
+        b = np.array(TH.TurnFace(0, -150, yaw, L, prof, w, pitch=0.0).pts(cap))
+        worst[yaw] = float(np.hypot(*(a - b).T).max())
+    ok = all(v <= 2.0 for v in worst.values())
+    return ok, 'worst px by view: ' + ', '.join(f'{k}: {v:.1f}' for k, v in worst.items())
+
+
+@test
+def hands_onto_side_on():
+    """The PM side on at the despatch box (commons_box, reading at 0.5 s): both palms land within 2 px of the drawn
+    box top."""
+    import commons_box as K
+    _, _, (x, y, s, yaw), miss = K.moves(0.5)
+    ok = all(m is not None and m <= 2.0 for m in miss.values())
+    return ok, f'view {yaw:.0f} deg, misses {miss}'

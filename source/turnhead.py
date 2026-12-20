@@ -287,6 +287,19 @@ class TurnFace:
         """at() on a tipped head."""
         p = self.psi(u, v)
         vv = min(max(v, self.v0), self.v1)
+        if clamp and (vv != v or self.facing(p, vv) < 0.0):
+            _, n = self.surf(p, vv)
+            if vv != v or float(self.view(n[0], n[2])[1]) < 0.0:
+                # Already away from us UPRIGHT (hair above the skull's top, a quiff past the face's edge): held as the
+                # upright head holds it (on the ring's seen edge at its own height), then tipped. hold3 moved such
+                # points towards the face's middle, so a swept quiff's outline folded down over the brow: Burnham's
+                # hair broken in every view once every house head was drawn tipped (one kit route, 20 Dec; found
+                # by Commons build chat 12). Points that tipping turned away still go to hold3 below.
+                p0 = self.hold(p, v)
+                x, z = self.ring(p0, v)
+                z = float(z) + (self.recess(u, v) + dz if abs(p0 - p) < 3.0 else 0.0)
+                X, Y, _ = self.screen3(float(x), v + self.jaw_dy(u, v), z)
+                return (self.cx + X * H, self.top + Y * H)
         p2, v2 = self.hold3(p, vv) if clamp else (p, vv)
         held = abs(p2 - p) > 3.0 or abs(v2 - vv) > 0.01
         x, z = self.ring(p2, v2)

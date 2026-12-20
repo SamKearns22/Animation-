@@ -591,3 +591,41 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 2. If none yet: build order step 6's other half, the PM / Opposition leader at the box (one short test), which does
    not wait on the chair. Before ending, say in the handover that the chain's next chat must be opened fresh by Sam
    (depth limit), and ask him in the closing message.
+
+## Build chat 12 (20 Dec, opened by chat 11; the LAST the chain allows, lineage depth 8 of 8)
+- Sam's answers on chair test v3: NONE (chat 11's and chat 10's typed messages read: none after v3 was sent). No new
+  rows in notes/commons.md's table. Chats 11 and 9 messaged: chat 9's parallel chair fix stays parked on
+  claude/commons-build-9 (not merged); the gown, cloth and sitting files are free. This chat changed none of them.
+- Build order step 6's other half: the PM at the despatch box. Tool `source/commons_box.py` (MAP at its top): Burnham
+  through camera 9 (along the government bench, side on, as the 11:54 still), turned 2 degrees towards the box (the
+  vertical crop cut the box off; a test framing, no film shot is locked). Moves from the behaviour study: reads with
+  his head down (nod 12, past the Speaker's 8: "nose on the page"), both palms on the box; looks up over his glasses;
+  leans his weight onto the box; the near hand up, one finger raised; the open hand swept out across the floor; back
+  to the box and the page. The table and boxes are drawn between his body and his arms (milburn's way). Clip:
+  animations/commons-pm-box-test-v1.mp4 (sent).
+- Kit faults found and fixed in the tools on the way (both would have reached every film):
+  1. **Burnham's hair broken in every view** (dark criss-cross strokes, a bald skin band, shards side on). Cause: one
+     kit route (Dumbsday lessons 2, 20 Dec, dfb20ac4e) draws every house head as the solid tipped head; its point
+     placing (turnhead.TurnFace._at3) moved points that face away UPRIGHT (a quiff above the skull's top, past the
+     face's edge) towards the face's middle: up to 171 px off. Fix: such points are placed as the upright head places
+     them, then tipped; points that tipping turned away still go to hold3. Result: his side and three-quarter heads
+     match the 19 Dec cast sheet Sam passed. Kittest tipped_house_hair_kept.
+  2. **Hands could not reach a surface in front of a side-on person** (views.hands_onto moved only the body's x; side
+     on, across the picture is the body's forward): his palms stayed at his chest. Fix: between 45 and 135 degrees it
+     moves the hand forward. Kittests hands_onto_lands, hands_onto_mirrored_quarter still pass; new hands_onto_side_on.
+- Open, named not fixed: (a) from straight in front, his tipped head shows a thin spike at the top of the quiff and a
+  sliver of skull over it (the solid head's top has no width above the skull: hair there gathers to the middle; the
+  front view was the flat drawing before one kit route); not in this test (he is side on). (b) Side on, his glasses
+  are two black bars across the cheek (the lens wrapped round the face), as they always were (the 19 Dec side tile
+  is the same): a lens front plus an arm would read better; not changed unasked. (c) The kit's 'L'/'R' arms are the
+  picture's sides at yaw 0, not the person's: facing right, the near arm is 'L' (commons_box picks the near arm).
+  (d) Looked at phone size (contact sheet of the clip): reads as meant. Seen: a pale patch at the back of his collar
+  side on (the real tie's collar behind the neck, kit-wide since one kit route); head bowed (0-2 s, 7.9 s on) a small
+  notch in the hair's edge above the ear; the sweep is a flat reach over the box more than a flourish.
+- Kit tests: 7 red that are red the same on the main line before this chat (checked on a clean copy): marked
+  out-of-date (owner: Dumbsday lessons, one kit route) or known (no soundfile here).
+### Next chat (build chat 13): Sam opens it himself (the chain's depth limit is reached)
+1. Sam's answers on chair test v3 and the PM box test v1 (in chats 11 and 12); each its own row in notes/commons.md;
+   fix his notes in the tools.
+2. Then: the Opposition leader at her box (the same tool, camera 4 or 7, her habits from the behaviour study), and
+   fault (a) above before any film shows Burnham front on.
