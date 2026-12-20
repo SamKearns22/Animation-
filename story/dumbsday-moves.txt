@@ -123,7 +123,7 @@ idle: roll 3 shifts 93 0.8 1.4
 ## s6: doom, line 6, lands on "know"
 row: 6 "I literally don't know what to tell you... I mean, did you see the trailers for 'Moana'? It looked like vomit had been ironed into a brown carpet." | mask (none) | palms up (both, elbows low); a point on "Moana"; both palms out, disgusted, on "vomit"
 both: rest at start | rest at "don't" -0.3 | palms out near at "know" | palms out near at "disney" | rest at "movies"
-R: rest at "mean" -0.3 | g point at "trailer" | g point at "for" +0.5 | rest at "it" +0.1
+R: rest at "mean" -0.3 | jab fist at "trailer" -0.1 | jab at "trailer" | jab at "for" +0.5 | rest at "it" +0.1
 both: rest at "looked" | palms out near at "vomit" | palms out near at "brown" | rest at "carpet" +0.6
 body: lean 3 from "did" -0.2 to "for" +0.5, rise 0.3, fall 0.4
 
