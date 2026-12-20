@@ -48,7 +48,9 @@ SPEC = dict(
     row_d=0.92,           # depth of each row
     rise=0.30,            # each row steps up this much
     step0=0.10,           # the front row's low step off the floor
-    seat_h=0.44, seat_d=0.52, back_h=0.92,
+    seat_h=0.36, seat_d=0.52, back_h=0.92,   # the seat in our people's proportions (sitting.Seat, gown.speaker_chair:
+    #                    a real 0.45 m seat is built lower for the kit's shorter legs): at 0.44 their thighs sloped
+    #                    steeply to reach the floor and front on they read as standing (build chat 14)
     bench_s=-7.6, bench_n=8.6,     # the rows run from the Bar end to the Speaker's end
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
     table_w=2.655, table_l=4.56, table_h=0.80,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8, 9
@@ -62,6 +64,12 @@ SPEC = dict(
     ceil_h=5.0,           # the ceiling above the galleries' underside (Sam's photos: windows, lanterns and a skylight)
     sky_x=1.45, sky_s=-3.6, sky_n=7.4, sky_d=0.55,   # the skylight down the middle: half width, ends, its well's depth
 )
+# Everyone in this room is drawn at this share of the kit's size (build chat 14, Sam's row 17: "too near and too big" on
+# cameras 3 and 4). The kit's people are cartoon-built (head 0.35 m, suit shoulders 0.58 m at full size); the real MPs
+# on the stills measure shoulders 0.43 m and heads 0.24 m. At 0.85 the shoulders come to 0.49 m and the heads 0.30 m (a
+# little big: the house look), the seated shoulders reach the bench's oak rail as on the stills, and the kit's short
+# legs still reach the floor from the 0.44 m seat (at 0.8 a short MP's feet hung 3 cm off it: sitting kit checks).
+PEOPLE = 0.85
 
 # ------------------------------------------------------------------------------------------------ colours (stills)
 CARPET, CARPET_D = (128, 156, 138), (110, 138, 120)
@@ -793,6 +801,35 @@ def ceiling_parts(top):
 
 
 # ------------------------------------------------------------------------------------------------ the Speaker's end
+W_IN, W_OUT, WING_TOP = 0.42, 0.61, 1.30   # the Speaker's chair: the wings' inner and outer faces (m from the middle)
+#                                           and their top over the floor (build chat 14, Sam's Y: camera 5's still,
+#                                           the wings' outer edges 1410 px apart, the gap between them 920 px; the top
+#                                           level with the Speaker's upper chest)
+
+
+def chair_wing(s, z, n=9):
+    """One of the Speaker's chair's arms as camera 5's still shows them: a tall padded green wing from the dais up to
+    WING_TOP, topped by a half-round roll the wing's thickness across, running from the front of the chair to its
+    back (from the front its top reads round). Returns parts."""
+    x0, x1 = s * W_IN, s * W_OUT
+    r = (W_OUT - W_IN) / 2
+    xc, yc = s * (W_IN + r), WING_TOP - r
+    z0, z1 = z - 0.05, z + 0.62
+    parts = [box(x0, x1, 0.30, yc, z0, z1, {'all': GREEN, 'front': GREEN, 'back': GREEN_D})]
+    arc = [(xc + r * math.cos(a), yc + r * math.sin(a)) for a in np.linspace(0, math.pi, n)]
+    roll = []
+    for (xa, ya), (xb, yb) in zip(arc, arc[1:]):
+        nx, ny = (xa + xb) / 2 - xc, (ya + yb) / 2 - yc
+        shade = GREEN_L if ny > 0.7 * r else GREEN
+        roll.append(Face([(xa, ya, z0), (xb, yb, z0), (xb, yb, z1), (xa, ya, z1)], (nx, ny, 0.0), shade, line=shade,
+                         lw=1.0))                    # no ink between the facets: one smooth roll
+    cap = [(x, y, z0) for x, y in arc]
+    roll.append(Face(cap, (0.0, 0.0, -1.0), GREEN, lw=2.0))
+    roll.append(Face([(x, y, z1) for x, y in arc], (0.0, 0.0, 1.0), GREEN_D, lw=2.0))
+    parts.append(roll)
+    return parts
+
+
 def speaker_parts():
     S = SPEC
     z = S['chair_z']
@@ -800,16 +837,16 @@ def speaker_parts():
     # the dais
     parts.append(box(-1.3, 1.3, 0.0, 0.30, z - 0.6, z + 1.2, {'all': OAK_D, 'top': CARPET_D}))
     # the chair: a green leather seat and tall back with oak arms
-    parts.append(box(-0.50, 0.50, 0.30, 0.80, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
+    parts.append(box(-W_IN, W_IN, 0.30, 0.80, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
     # rebuild step 3 (Sam's photos, empty-2): the canopy's carved oak back rises behind a buttoned green chair back
     # with a rounded top (it was one green slab 2.3 m tall: camera 5 showed only that)
     parts.append(box(-0.61, 0.61, 0.30, 2.9, z + 0.62, z + 0.80, {'all': OAK, 'back': OAK_L}, lw=2.2,
                      extras={'back': _both(_raised_panels('z', z + 0.615, -0.56, 0.56, 1.95, 2.85, 0.28, 3),
                                            _arch_top(z + 0.612, 0.50, 1.72, 0.16))}))
-    parts.append(box(-0.50, 0.50, 0.80, 1.72, z + 0.50, z + 0.62, {'all': GREEN_D, 'back': GREEN, 'top': GREEN_L},
-                     lw=2.0, extras={'back': _pleats_z(z + 0.495, -0.46, 0.46, 0.84, 1.68)}))
+    parts.append(box(-W_IN, W_IN, 0.80, 1.72, z + 0.50, z + 0.62, {'all': GREEN_D, 'back': GREEN, 'top': GREEN_L},
+                     lw=2.0, extras={'back': _pleats_z(z + 0.495, -W_IN + 0.04, W_IN - 0.04, 0.84, 1.68)}))
     for s in (-1, 1):
-        parts.append(box(s * 0.50, s * 0.61, 0.30, 1.10, z - 0.05, z + 0.62, {'all': GREEN, 'top': GREEN_L}))   # padded green arms
+        parts += chair_wing(s, z)
     parts += canopy_parts(z)
     # the Speaker's small desk in front of the chair
     parts.append(box(-0.6, 0.6, 0.30, 0.95, z - 0.55, z - 0.15, {'all': OAK, 'top': TABLE_TOP}))

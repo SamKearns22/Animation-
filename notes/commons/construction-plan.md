@@ -735,3 +735,51 @@ cameras 3 and 4 against the stills.
 Sam's answers (20 Dec, "Yyy"): 1 Y the crowd first (above); 3 Y the Speaker's chair arms as tall rolled wings (top about
 1.3 m, camera 5's still), and gown.speaker_chair's arms the same so the gown test still fits; 2 Y Dumbsday lessons runs
 in its own chat (not here).
+
+## Build chat 14 (20 Dec, opened by build chat 13's handover)
+Sam's Y (row 17), in order:
+1. The crowd seated (commons_crowd): measured why they looked "too near and too big": the TV cameras' lenses are set
+   from real heads (0.23 m), and the kit's cartoon people are bigger built (head 0.35 m, suit shoulders 0.58 m at full
+   size). New: commons_set.PEOPLE = 0.85, everyone in this room drawn at 0.85 of the kit's size (shoulders 0.49 m
+   against the stills' 0.43; heads 0.30 m, a little big, the house look). Seated with the sitting kit, not the old
+   moves.seated: bench_seat() makes the bench a sitting.Seat at the room's size (seat 0.36 m (was 0.44: thighs sloped steeply, front on they read as standing; our people's proportions, as gown.speaker_chair), hips sunk 4 cm into the
+   cushion, hip 0.22 m behind the front edge), 'upright, apart' (thighs sloped till the feet find the platform, lap
+   and knees front on), the solid seated body (people.seat_body). At 0.8 a short MP's feet hung 3 cm off the floor
+   (sitting kit check_frame / check_legs): 0.85 passes all 40 sample MPs. PITCH 0.52 m a seat (camera 4's still:
+   0.51), shoulder to shoulder. near_camera(): nobody sits within 1.3 m of a TV camera (camera 6's one huge head).
+   MPs wholly outside the picture are skipped (the solid body costs more; a long lens sees a few seats).
+   Checked on cameras 3, 4, 6 against the stills before the sheets: shoulders as wide, heads about 1.2x, the oak
+   rail at their shoulders and the row behind showing above, as on the stills.
+2. The Speaker's chair arms (commons_set.chair_wing, W_IN/W_OUT/WING_TOP): tall padded green wings to 1.30 m, a
+   half-round roll along the top (round from the front), 0.19 m thick: inner faces at 0.42 m (camera 5's still: the
+   gap between them 920 px against 1410 px outer to outer); seat and buttoned back narrowed to match.
+   gown.speaker_chair takes the same numbers (arms 329 units over the seat, half width 276: was 197 and 325).
+   gown._speaker now on the solid seated body: the chair test no longer ran (the kit refuses the old flat legs).
+   Chair test v4 (animations/commons-speaker-chair-test-v4.mp4) with the new arms: judged against v3 frame by frame
+   (1.0, 3.5, 5.6, 6.9, 9.5 s): the near sleeve rests on the taller arm, the gown no longer shows v3's white glitch
+   at 6.9 s. The cloth check still flags: the sleeve stretched up to 8% at 4.4-4.5 s (v3: to 216%), the gown moving
+   up to 2.6 cm while he holds still at 5.5-5.7 s, 4-6 gown points inside the body at 6.8-7.0 s (a dark crease at
+   the hem's front, small at phone size). Named to Sam as a Checks line.
+3. The far benches (found on the camera 2 sheet): commons_crowd skipped every MP under 40 px (the old drawing raised
+   on small hands), so at the room's size camera 2's far benches came out nearly empty. The solid seated body draws
+   cleanly down to 16 px (tested at 36, 24, 16, 10 px): SMALLEST = 16.
+- Branches the start listed (branches.py scan), not merged (another job's work, not this build): freeze/vetoed
+  (74 files: source/vetoed.py, story/vetoed-page*.md and more).
+4. Sized by distance, pinned by the hips (put_on_bench): each MP's size came from a standing height's span on screen,
+   so from camera 2 (41 deg down) the near MPs came out a fifth of their size. Now true size from the distance
+   (px a metre at the body's middle), the drawing pinned to the seat by the hips. Still the kit's eye-level drawing:
+   from the high cameras (1, 2, 8) they are drawn as if seen level (lying.py's high-camera body cannot sit yet).
+5. The bench seat lowered to 0.36 m (SPEC seat_h, was 0.44): at 0.44 the thighs sloped steeply to reach the floor
+   and front on the MPs read as standing; our people's proportions, as gown.speaker_chair. The oak rail (measured
+   on the cameras) unchanged.
+Crowd variety offered to Sam: 20 Dec 2026 (question 1).
+Sheets (sent to Sam): notes/commons/room-tv-cameras-1..4.jpg, room-vs-sams-photos.jpg (commons_compare sheet / sam),
+judged as a viewer: the far benches full; cameras 3 and 4 as the stills' scale; camera 6 without the huge head.
+Left: camera 12's bottom edge shows three heads of the row in front (our heads about 6 cm taller than real ones:
+the house look; the real still has none); from cameras 1, 2, 8 the MPs are drawn level-on (above); all MPs sit
+the same way, facing straight across (varied poses wait for Sam's answer, rule 94); the PM at the box (commons_box)
+is still drawn at the kit's full size (asked).
+
+### Next chat (build chat 15; Opus, high)
+Sam's answers first (this chat's questions 1-3). Then, if he says Y: the crowd's varied poses and looks (question 1),
+the PM at the room's size with his box test redone (question 2).
