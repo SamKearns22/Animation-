@@ -66,8 +66,8 @@ CAMS = {
     'Dmid': dict(pos=(-0.35, 2.25, 11.5), look=(0.0, 2.25, 14.0), focal=1920.0 * 2.5 / 1.9),    # waist up (shot 6)
     'Dclose': dict(pos=(-0.25, 2.6, 12.3), look=(0.0, 2.42, 14.0), focal=1920.0 * 1.7 / 1.15),  # chest up (shot 10)
     'thor': _single('thor', seen=1.75),     # shot 3 (Sam, 19 Dec: "Zoom out a tiny bit": 1.75 m of frame, was 1.6)
-    'cyclops': _single('cyclops'),                                                  # shot 4
-    'reed': _single('reed'),                                                        # shot 5
+    'cyclops': _single('cyclops', seen=SEEN * 1.25),   # (Sam, 20 Dec: zoom out by 25%: 2.0 m of frame, was 1.6)                                                  # shot 4
+    'reed': _single('reed', seen=SEEN * 1.25),         # (Sam, 20 Dec: zoom out by 25%: 2.0 m of frame, was 1.6)                                                        # shot 5
     'samw': _single('samw'),                                                        # shot 7
 }
 
