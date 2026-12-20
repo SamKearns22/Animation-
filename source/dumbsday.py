@@ -170,7 +170,7 @@ SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcra
                                          'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
 DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
-HOOK = ('Avengers Demand Better Looking Movie \U0001F3A5', {'until': 3.9})   # Sam's own words, 20 Dec
+HOOK = ('Avengers Demand Better Looking Movie \U0001F3A5', {'until': 3.9, 'x': 430, 'y': 450})   # Sam's own words, 20 Dec; moved up to the fountain's left-centre, off the heroes (his note, 20 Dec)
 SUBS_IN_PICTURE = True
 PIECE_FIX = {}
 KEEP_CLEAR = []
@@ -1066,7 +1066,7 @@ def main():
     elif a[0] == 'final':
         small = '--small' in a
         global SUBS_IN_PICTURE
-        SUBS_IN_PICTURE = '--span' in a              # rule 70: a whole render goes on to finish.py
+        SUBS_IN_PICTURE = '--span' in a and '--nosubs' not in a   # (--nosubs: a clip to splice into a clean render) rule 70: a whole render goes on to finish.py
         E.render(NAME, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=DUR,
                  picture=picture, overlay=overlay, shot_of=shot_of, sound=soundtrack, write_wav=MA.write_wav,
                  set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a,

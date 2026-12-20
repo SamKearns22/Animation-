@@ -3,11 +3,14 @@
 the head-tip kit. Draws a fixed set of heads (nods, leans, three-quarter and side turns, the flat Santa hat, May of
 a posted film) and prints one fingerprint per picture.
 
-    python3 notes/learn/head-tip/locked.py [SOURCE_DIR] > out.json     (SOURCE_DIR: a copy of source/ to draw with)
+    python3 notes/learn/head-tip/locked.py [SOURCE_DIR] [tip] > out.json     (SOURCE_DIR: a copy of source/ to draw
+                                                                             with; tip: every head asks for the old
+                                                                             switch, j['tip3d'] and sp['tip3d'])
 """
 import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', '..', 'source')
+TIP = len(sys.argv) > 2 and sys.argv[2] == 'tip'
 sys.path.insert(0, os.path.abspath(SRC))
 import numpy as np
 from PIL import Image
@@ -20,6 +23,8 @@ def case(who, yaw, nod=0.0, lean=0.0, bend=False, hat=False, roll=0.0):
     sp = dict(who) if isinstance(who, dict) else dict(HD.CAST[who])
     j = V.standing(sp)
     j['nod'], j['lean'], j['head_roll'] = nod, lean, roll
+    if TIP:
+        sp['tip3d'] = j['tip3d'] = True
     if bend:
         j['bend'] = True
     if hat:

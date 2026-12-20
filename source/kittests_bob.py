@@ -401,18 +401,57 @@ def tipped_head_whole():
 
 @test
 def tip_switch_off_unchanged():
-    """Note 32: the head-tip kit is behind a switch (j['tip3d'] / sp['tip3d']); without it every head (nods, leans, a
-    bow, turns, the flat Santa hat, May of a posted film) is pixel-identical to the main line before the kit
-    (fingerprints saved in notes/learn/head-tip/locked-mainline.json by notes/learn/head-tip/locked.py)."""
+    """Note 32: the head-tip kit was behind a switch (j['tip3d'] / sp['tip3d']), and without it every head (nods,
+    leans, a bow, turns, the flat Santa hat, May of a posted film) stayed pixel-identical to the main line before the
+    kit. One kit route (20 Dec): there is no switch; posted films are kept by their saved copies (freeze.py). So the
+    same heads (notes/learn/head-tip/locked.py) and Huang-derful's Huang without the switch in his own description (nodding, three views)
+    are drawn as they are and with the old switch asked for: pixel-identical (the switch reads nothing). The old way
+    (ONE_ROUTE_BEFORE, run by kittests_dumbsday_lessons.old_way): the switch changed Huang's nodding head, which this
+    test must see as red (the lock set did not show it: Huang's own description asked for the switch, the others
+    had no solid head there; Brexit's May and Dumbsday's Steve neither)."""
     import json
     import subprocess
+    import kittests_dumbsday_lessons as KD
     here = os.path.dirname(os.path.abspath(__file__))
-    d = os.path.join(here, '..', 'notes', 'learn', 'head-tip')
-    want = json.load(open(os.path.join(d, 'locked-mainline.json')))
-    got = json.loads(subprocess.run([sys.executable, os.path.join(d, 'locked.py')], capture_output=True, text=True,
-                                    check=True).stdout)
-    diff = [k for k in want if want[k] != got.get(k)]
-    return not diff, f'{len(want) - len(diff)} of {len(want)} heads unchanged; changed: {diff}'
+    locked = os.path.abspath(os.path.join(here, '..', 'notes', 'learn', 'head-tip', 'locked.py'))
+
+    def heads(src, tip):
+        return json.loads(subprocess.run([sys.executable, locked, src] + (['tip'] if tip else []),
+                                         capture_output=True, text=True, check=True).stdout)
+    plain, asked = heads(here, False), heads(here, True)
+    diff = [k for k in plain if plain[k] != asked.get(k)]
+    may = """import hashlib, numpy as np, views as V, body as B
+import huangderful as HD
+from PIL import Image
+sp0 = HD.CAST['huang']
+def may_heads(tip):
+    got = []
+    for yaw in (0, -40, 90):
+        sp = dict(sp0)
+        sp.pop('tip3d', None)
+        j = V.standing(sp)
+        j['nod'] = 6.0
+        if tip:
+            sp['tip3d'] = j['tip3d'] = True
+        img = Image.new('RGBA', (600, 700), (0, 0, 0, 0))
+        V.person(img, B.Cam(1.0, 300, 350), 300, 420, 0.6, sp, 0.0, yaw, j)
+        got.append(hashlib.md5(np.asarray(img).tobytes()).hexdigest())
+    return got
+MAY = sum(a != b for a, b in zip(may_heads(False), may_heads(True)))
+"""
+    ns = {}
+    exec(may, ns)
+    was = KD.old_way('tip_switch_off_unchanged', may + 'OUT(MAY)\n')
+    bad = []
+    if diff or ns['MAY']:
+        bad.append(f'the old switch still changes {len(diff)} of {len(plain)} heads {diff[:3]} and {ns["MAY"]} of '
+                   f'Huang\'s 3')
+    if was is None:
+        bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
+    elif not was:
+        bad.append('the old way\'s switch did not change Huang either (the red proof proves nothing)')
+    return not bad, '; '.join(bad) or (f'{len(plain)} heads and Huang\'s 3 alike with and without the old switch; the '
+                                       f'old way: {was} of Huang\'s 3 changed by it')
 
 
 @test

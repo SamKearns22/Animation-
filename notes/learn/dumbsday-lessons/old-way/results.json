@@ -1,0 +1,49 @@
+{
+ "acting_set_automatic": {
+  "code": "edf7851c91",
+  "commit": "6b31c082d",
+  "result": [
+   "dwpd",
+   "disgraced",
+   "milburn",
+   "brexit_is_done"
+  ]
+ },
+ "knee_one_shape": {
+  "code": "58e96d7bda",
+  "commit": "6b31c082d",
+  "result": [
+   2,
+   1,
+   1
+  ]
+ },
+ "quiet_checks_say_could_not_test": {
+  "code": "09f98c5e7f",
+  "commit": "6b31c082d",
+  "result": []
+ },
+ "real_tie_shared_kit": {
+  "code": "9173f380e6",
+  "commit": "6b31c082d",
+  "result": [
+   "blair",
+   8547
+  ]
+ },
+ "shoulder_join_one_line": {
+  "code": "e77ed83061",
+  "commit": "6b31c082d",
+  "result": 3
+ },
+ "tip_switch_off_unchanged": {
+  "code": "646fb87264",
+  "commit": "6b31c082d",
+  "result": 0
+ },
+ "unnamed_piece_could_not_test": {
+  "code": "27011704c1",
+  "commit": "6b31c082d",
+  "result": []
+ }
+}

@@ -403,9 +403,12 @@ def old_sides_only_for_finished_films():
     loaded through people.load fell back to the old drawing: Dumbsday's nods drew bald crowns); people_before is loaded
     only by finished films' own files; the kits load no finished film's file. And on Dumbsday's own people (Thor,
     Reed, Steve: standing turned with a nod, seated) and a crowd, a new film, the same file under a finished film's
-    name and the same people built by hand draw identically, and today's new film is exactly the old kit's (nothing
-    a new film draws changed). The old way (the main line before, ONE_ROUTE_BEFORE) must fail the same probe (its
-    result is kept in notes/learn/dumbsday-lessons/route-probe-before.json). Never waived (kitmarks.NEVER_KNOWN)."""
+    name and the same people built by hand draw identically (note 62, Sam 6 Dec, crowd members "from an old body
+    kit": two crowd members are in the probe; this test took over new_film_people_all_new), and at the change
+    (ONE_ROUTE_AT) a new film drew exactly as the old kit did (the change altered nothing a new film draws; compared at
+    the change, not with today, so later kit improvements never trip it: Dumbsday lessons chat 2c, 20 Dec). The old
+    way (the main line before, ONE_ROUTE_BEFORE) must fail the same probe. Both saved probes are kept in
+    notes/learn/dumbsday-lessons/route-probe-before.json and route-probe-at.json. Never waived (kitmarks.NEVER_KNOWN)."""
     import glob
     import json
     import kittests_dumbsday_lessons as KD
@@ -429,25 +432,32 @@ def old_sides_only_for_finished_films():
     probe = KD._route_probe(os.path.join(HERE, '..', 'story', 'dumbsday-people.txt'))
     if route_faults_ := KD.route_faults(probe):
         bad.append('routes differ today: ' + '; '.join(route_faults_))
-    keep = os.path.join(HERE, '..', 'notes', 'learn', 'dumbsday-lessons', 'route-probe-before.json')
-    try:
-        before = json.load(open(keep))
-    except (OSError, ValueError):
-        before = None
-    if not before or before.get('commit') != KD.ONE_ROUTE_BEFORE:
-        got = KD._probe_at(KD.ONE_ROUTE_BEFORE)
-        if got is None:
-            bad.append(f'COULD NOT TEST the old way: {KD.ONE_ROUTE_BEFORE} is not in this copy')
-        else:
-            before = dict(commit=KD.ONE_ROUTE_BEFORE, probe=got)
-            os.makedirs(os.path.dirname(keep), exist_ok=True)
-            json.dump(before, open(keep, 'w'), indent=1)
-    old_faults = KD.route_faults(before['probe']) if before else []
+    saved = {}
+    for key, commit in (('before', KD.ONE_ROUTE_BEFORE), ('at', KD.ONE_ROUTE_AT)):
+        keep = os.path.join(HERE, '..', 'notes', 'learn', 'dumbsday-lessons', f'route-probe-{key}.json')
+        try:
+            got = json.load(open(keep))
+        except (OSError, ValueError):
+            got = None
+        if not got or got.get('commit') != commit:
+            probe_ = KD._probe_at(commit)
+            if probe_ is None:
+                bad.append(f'COULD NOT TEST the {key} way: {commit} is not in this copy')
+                got = None
+            else:
+                got = dict(commit=commit, probe=probe_)
+                os.makedirs(os.path.dirname(keep), exist_ok=True)
+                json.dump(got, open(keep, 'w'), indent=1)
+        saved[key] = got and got['probe']
+    before, at = saved['before'], saved['at']
+    old_faults = KD.route_faults(before) if before else []
     if before and not old_faults:
         bad.append('the old way passed the probe (it proves nothing)')
-    if before and before['probe']['film'][:-1] != probe['film'][:-1]:
-        bad.append('a new film draws differently from the old kit: '
-                   f'{sum(a != b for a, b in zip(before["probe"]["film"], probe["film"]))} drawings')
+    if at and KD.route_faults(at):
+        bad.append('routes differed at the change: ' + '; '.join(KD.route_faults(at)))
+    if before and at and before['film'][:-1] != at['film'][:-1]:
+        bad.append('at the change, a new film drew differently from the old kit: '
+                   f'{sum(a != b for a, b in zip(before["film"], at["film"]))} drawings')
     return not bad, '; '.join(bad) or (f'one route: no old lists or switches in the kit; Dumbsday\'s people and a crowd '
-                                        f'drawn {len(probe["film"]) - 1} ways alike by every route and as the old kit '
-                                        f'drew a new film; the old way failed ({"; ".join(old_faults)})')
+                                        f'drawn {len(probe["film"]) - 1} ways alike by every route; at the change a new '
+                                        f'film drew as the old kit did; the old way failed ({"; ".join(old_faults)})')

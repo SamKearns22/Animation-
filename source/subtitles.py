@@ -41,7 +41,7 @@ import mouths
 _CACHE = {}
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, 'fonts', 'Montserrat-Black.ttf')   # Gotham Black's free stand-in (Sam, 11 Nov)
-SPEED = 1.1                    # rule 70: every animatic and final is delivered at 1.1x (finish.py)
+SPEED = float(__import__('os').environ.get('FILM_SPEED', 1.1))   # rule 70: every animatic and final is delivered at 1.1x (finish.py); Sam asked for 1.2x on Dumbsday's final, 20 Dec (FILM_SPEED=1.2)
 SIZE, WIDE, BASE, ROW = 64, 900, 1450, 84   # the look on the 1080 x 1920 frame: px size, row width, last row's y, row gap
 
 
