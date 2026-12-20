@@ -177,23 +177,24 @@ def _speaker():
 
 
 def arm_out(sp, j, side='R'):
-    """The Speaker's "Order": the arm out in front and a little to the side, the hand open, palm down (17 Dec
-    12:26:29), placed by the kit's own arm solver (views.arm_to keeps every bone its length)."""
+    """The Speaker's "Order": the forearm raised and reaching out to the side at chest height, the hand open, palm
+    down (17 Dec 12:26:29), placed by the kit's own arm solver (views.arm_to keeps every bone its length). Out to the
+    SIDE, not at the camera (critique r2: held towards us it read as an arm hanging by the body, front on)."""
     import people_parts as PPt
     j = {k: (dict(v) if isinstance(v, dict) else set(v) if isinstance(v, set) else list(v) if isinstance(v, list)
              else v) for k, v in j.items()}
     sx = 1 if side == 'R' else -1
     sw = sp.get('shoulders', 150)
-    PPt.V.arm_to(j, side, (sx * (sw + 60), 300.0, 250.0), 'down', 'palm')
+    PPt.V.arm_to(j, side, (sx * (sw + 140), 190.0, 170.0), 'down', 'palm')
     return j
 
 
-def seated(sp, kind='armchair'):
+def seated(sp, kind='armchair', seat=None):
     """(pose, cloth frame maker) for the person sitting upright in a chair with arms (the Speaker's green chair is a
     deep armchair): the sitting kit's own pose, and the chair as solids the gown must stay out of (seat, back, arms),
     in the body's frame (the cloth sits ON the seat and hangs over the arms, never through them)."""
     import sitting as ST
-    seat = ST.Seat(kind)
+    seat = seat or ST.Seat(kind)
     j = ST.realize(sp, seat, ST.spec_upright(sp, seat))
     ys = seat.surface()
     depth = (seat.front - seat.rear) / 2
@@ -208,6 +209,149 @@ def seated(sp, kind='armchair'):
     def frame(yaw):
         return CL.Frame.facing(0.0, (ST.FLOOR - j['bob']) * CL.K, 0.0, yaw, boxes)
     return j, frame
+
+
+def speaker_chair():
+    """The Speaker's chair from commons_set.speaker_parts, as the sitting kit's Seat (kit units, ~0.00152 m each,
+    seat heights in our people's proportions as sitting.Seat does: a real 0.45 m chair is 0.40 m here): the seat 0.50 m
+    over the dais (290), 0.62 m deep, the arms 0.30 m over the seat; green leather. Its WIDTH at true size (1.0 m
+    between the padded arms: half 0.5 m = 329 units; widths are not scaled as heights are): drawn narrower (0.29 m)
+    the gown's sides and the sleeves came to rest on the arms and were dragged and crumpled by them as he stood (chair
+    test v1, chat 9)."""
+    import sitting as ST
+    import commons_set as CS
+    return ST.Seat('armchair', h=290, front=205, rear=-205, width=325, arms=197, back_top=620, back_z=-96, cushion=18,
+                   col=CS.GREEN, top=CS.GREEN_L)
+
+
+def _arm_target(j, side, k, goal):
+    """The hand's contact point moved a share k of the way from where the pose holds it to `goal` (torso frame)."""
+    import figure as F
+    el, wr = np.array(j['el' + side], float), np.array(j['wr' + side], float)
+    d = wr - el
+    here = wr + d / (np.linalg.norm(d) or 1.0) * F.HAND.get('palm', 14)
+    return tuple(here + (np.array(goal, float) - here) * k)
+
+
+def chair_moves(sp, seat=None):
+    """The Speaker's chair moves (section 5, "The Speaker"): reading his papers (head down), looks up, stands, the
+    open hand out ("Order"), the flat hand pushed down ("sit down"), sits again, head back down. pose(t) -> j, SECS."""
+    import sitting as ST
+    import people_parts as PPt
+    V = PPt.V
+    seat = seat or speaker_chair()
+    sw = sp.get('shoulders', 150)
+    order = (sw + 140, 190.0, 170.0)                     # as arm_out: out to the side at chest height
+    push_hi, push_lo = (sw + 90, 300.0, 230.0), (sw + 90, 390.0, 210.0)   # palm flat, pressed down in front
+    up = ST.spec_upright(sp, seat)
+    T_UP, T_DN = 2.4, 7.1
+    secs = 9.6
+
+    def sm(t, a, b):
+        return ST.ease(min(1.0, max(0.0, (t - a) / (b - a))))
+
+    def pose(t):
+        if t < T_UP:
+            spec = dict(up)
+        elif t < T_UP + ST.DUR['stand_up']:
+            spec = ST.stand_up(sp, seat, (t - T_UP) / ST.DUR['stand_up'])
+        elif t < T_DN:
+            spec = ST.stand_up(sp, seat, 1.0)
+        elif t < T_DN + ST.DUR['sit_down']:
+            spec = ST.sit_down(sp, seat, (t - T_DN) / ST.DUR['sit_down'])
+        else:
+            spec = dict(up)
+        j = ST.realize(sp, seat, spec)
+        read = 1.0 - sm(t, 1.6, 2.3) + sm(t, 8.8, 9.4)   # head bowed over the papers, then up, then down again
+        j['head_dy'] = j.get('head_dy', 0.0) + 30.0 * read
+        k_out = sm(t, 3.9, 4.5) * (1 - sm(t, 5.6, 6.0))
+        k_push = sm(t, 5.6, 6.0) * (1 - sm(t, 6.7, 7.1))
+        if k_out > 0 or k_push > 0:
+            pr = sm(t, 6.0, 6.35) * (1 - sm(t, 6.35, 6.7) * 0.5)
+            push = tuple(np.array(push_hi) + (np.array(push_lo) - np.array(push_hi)) * pr)
+            goal = push if k_push >= k_out else order
+            V.arm_to(j, 'R', _arm_target(j, 'R', max(k_out, k_push), goal), 'down', 'palm')
+        return j
+    return pose, secs, seat
+
+
+def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
+    """The chair moves drawn as a clip (12 drawings a second), the gown worked out over the whole move."""
+    import subprocess
+    import tempfile
+    from PIL import Image
+    import people_parts as PPt
+    B, V = PPt.B, PPt.V
+    B.SS = 1
+    sp = _speaker()
+    pose, secs, seat = chair_moves(sp)
+    j0, _ = seated(sp, seat=seat)
+    _, box_frame = seated(sp, seat=seat)
+    boxes0 = box_frame(yaw).boxes
+    bob0 = j0['bob']
+
+    def frame_of(j, back=0.0):
+        bx = [((c[0], c[1] + (bob0 - j['bob']), c[2] - j.get('dz', 0.0) - back), h) for c, h in boxes0]
+        return CL.Frame.facing(0.0, (ST_FLOOR() - j['bob']) * CL.K, -j.get('dz', 0.0) * CL.K, yaw, bx)
+
+    cache = {}
+
+    import sitting as ST
+    stand_j = ST.realize(sp, seat, ST.stand_up(sp, seat, 1.0))
+    PRE, DOWN = 4.0, ST.DUR['sit_down']
+
+    def at(t):
+        # Before the clip (t < 0) he puts the gown on standing, the chair is slid in behind him and he sits down in it,
+        # so the gown is caught between him and the chair as it would be (a gown started round a seated body began
+        # partly behind the chair's back and was dragged by it when he stood: chair test v1, chat 9)
+        key = round(t, 4)
+        if key not in cache:
+            if t < 0:
+                u = t + PRE
+                if u < 2.0:
+                    j, back = stand_j, 500.0 * (1 - ST.ease(min(1.0, max(0.0, (u - 0.8) / 1.0))))
+                elif u < 2.0 + DOWN:
+                    j, back = ST.realize(sp, seat, ST.sit_down(sp, seat, (u - 2.0) / DOWN)), 0.0
+                else:
+                    j, back = j0, 0.0
+                cache[key] = (frame_of(j, back), j)
+            else:
+                j = pose(t)
+                cache[key] = (frame_of(j), j)
+        return cache[key]
+    cloths = gown(stand_j)
+    sims, bad = {}, []
+    for cl in cloths:
+        fr, jj = at(-PRE)
+        cl.start(fr, jj)
+        cl.run(lambda t: (fr, jj, np.zeros(3)), -PRE - 2.0, -PRE, keep=False)
+        cl.log.clear()
+        cl.run(at, -PRE, 0.0, keep=False)
+        cl.log.clear()
+        sims[cl.name] = cl.run(at, 0.0, secs)
+        bad += CL.faults(cl)
+    tmp = tempfile.mkdtemp()
+    view_deg, _ = V.drawn_snap(yaw)
+    n = int(secs * fps)
+    for i in range(n):
+        t = i / fps
+        j = pose(t)
+        k = min(len(sims[cloths[0].name]) - 1, int(round(t * 24)))
+        img = Image.new('RGBA', size, (236, 233, 226, 255))
+        splits(cloths, j, view_deg)
+        pts = [(cl, sims[cl.name][k][1]) for cl in cloths]
+        CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2, 700, 1.15, sp, t, yaw, j, pts)
+        img.convert('RGB').save('%s/f%04d.png' % (tmp, i))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', tmp + '/f%04d.png',
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-vf', 'scale=540:960', out], check=True)
+    print(out)
+    print('\n'.join(bad) or 'cloth: no faults')
+    return tmp, bad
+
+
+def ST_FLOOR():
+    import sitting as ST
+    return ST.FLOOR
 
 
 def still(sp, j, yaw, frame=None, size=(1080, 1920), secs=0.0, cloths=None, sims=None):
@@ -261,3 +405,5 @@ def sheet(out):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['sheet']:
         sheet(sys.argv[2])
+    elif sys.argv[1:2] == ['chair']:
+        chair_test(sys.argv[2], *(float(a) for a in sys.argv[3:4]))

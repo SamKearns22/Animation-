@@ -1,0 +1,31 @@
+{
+ "stage": "cast",
+ "round": 2,
+ "panels": [
+  {
+   "img": "notes/commons/critique/gown/standing.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/commons/speaker-gown/120035.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122627.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122629.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122631.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122633.jpg"
+   ],
+   "is": "Sir Lindsay Hoyle, the Speaker of the House of Commons, in his everyday black Speaker's gown (a long black robe with sleeves, worn open over a dark suit, white shirt, blue tie); standing: front, turned, side, back, then holding his arm out to call order (front, and turned)"
+  },
+  {
+   "img": "notes/commons/critique/gown/seated.png",
+   "parts": "AP",
+   "refs": [
+    "/home/user/Animation-/references/commons/speaker-gown/120035.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122627.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122629.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122631.jpg",
+    "/home/user/Animation-/references/commons/speaker-gown/122633.jpg"
+   ],
+   "is": "Sir Lindsay Hoyle, the Speaker of the House of Commons, in his everyday black Speaker's gown (a long black robe with sleeves, worn open over a dark suit, white shirt, blue tie); seated in a chair with arms (the chair a plain stand-in), front, turned and side"
+  }
+ ],
+ "taste": 1
+}
