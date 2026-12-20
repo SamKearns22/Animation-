@@ -484,8 +484,9 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
    sized to that chair). Gown kit: `gown.gown(j)`, `gown.settle`, `gown.splits`, `cloth.person` (see gown.still).
 
 ## Build chat 9 (20 Dec, opened by chat 8)
-- Sam's messages in chat 8: only "His eyes are not visible" (note 6, fixed in chat 8) and "Continue". The picture
-  guard question is STILL unanswered (asked again in this chat's message); namers stay one at a time.
+- Sam's messages in chat 8: "His eyes are not visible" (note 6, fixed in chat 8) and "Continue". The picture guard
+  question WAS answered (Sam's Y, row 4; chats 7 and 8 told this chat late): limits.py HELPER_PICS is on the main
+  line and its kit tests pass, so namers and critics may run side by side.
 - Branches: the scan lists only freeze/vetoed (a finished film's saved copy, not to be merged).
 - The start's other warnings, named (other work, not this film's): the propose.py and plangate.py Stop hooks never
   seen running; FREEZE counts rose (kit files loading a finished film's file 6 -> 15, old films reached 0 -> 29);
@@ -514,6 +515,7 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
   room; the test has no room behind him).
 - Price: this chat about 3% of a week (gown critique + fix, three chair test runs of ~5 min each).
 ### Next chat (build chat 10; Opus high)
-1. Sam's answers in chat 9's messages (picture guard question; the chair test clip and gown sheet v2).
+1. Sam's answers in chat 9's messages (the chair test clip and gown sheet v2; ignore chat 9's repeat of the guard
+   question: already Y).
 2. Fix the chair test's (a)-(c) in the tools (gown/sitting), then (d) papers, (e) lowered glasses; re-run, look at
    phone size and full size; gown critique hunt 2 on the fixed sheet and the test frames together.
