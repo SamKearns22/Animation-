@@ -1,0 +1,23 @@
+The solid room: __main__ 0.00-77.25 s, 310 frames at 12 a second
+  THROUGH: RAN on 290 frames of 310
+  SEEN: RAN on 290 frames of 310
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 120 frames of 310
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 169 frames of 310
+  BLIND: cyclops could not be placed in the room (no pose or no places camera)
+  BLIND: doom could not be placed in the room (no pose or no places camera)
+  BLIND: gambit could not be placed in the room (no pose or no places camera)
+  BLIND: mystique could not be placed in the room (no pose or no places camera)
+  BLIND: nightcrawler could not be placed in the room (no pose or no places camera)
+  BLIND: reed could not be placed in the room (no pose or no places camera)
+  BLIND: samw could not be placed in the room (no pose or no places camera)
+  BLIND: shangchi could not be placed in the room (no pose or no places camera)
+  BLIND: steve could not be placed in the room (no pose or no places camera)
+  BLIND: thor could not be placed in the room (no pose or no places camera)
+  BLIND: yelena could not be placed in the room (no pose or no places camera)
+  DEPTH: doom placed by the feet (or the staging); the other agrees within 210 cm (worst 698 cm, 121 frames)
+  50.75-51.00 s  LOOK     steve reaches with handL while his face points 79 degrees away from it  [world-01.jpg]
+  2.00-2.75 s  LAYER    gambit thighR is drawn over steve armL, who stands nearer the camera  [world-02.jpg]
+  2.00-2.00 s  LAYER    gambit thighR is drawn over steve forearmL, who stands nearer the camera  [world-03.jpg]
+  2.75-2.75 s  LAYER    gambit thighR is drawn over steve forearmL, who stands nearer the camera  [world-04.jpg]
