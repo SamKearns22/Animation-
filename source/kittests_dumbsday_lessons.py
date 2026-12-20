@@ -312,3 +312,29 @@ def _probe_at(commit):
         return json.loads(line[6:])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def full_kit_run_only_when_work_done():
+    """Sam, 20 Dec: "Can we make it so that kit tests are done once the work is complete? ... It really slows
+    everything down if we run a 90-minute kit test in the middle of work." (a chat started the full run mid-job because
+    its handover said so). A run of more than kittests.WIDE tests is refused unless it names the finished work; a small
+    run, a named finished run and a parallel run's own workers go through; a film's end and a final pass the name."""
+    import kittests
+    bad = []
+    if not kittests.wide_run_fault(len(kittests.TESTS), None):
+        bad.append('a full run mid-work went through')
+    if kittests.wide_run_fault(5, None):
+        bad.append('a 5-test run was refused')
+    if kittests.wide_run_fault(len(kittests.TESTS), 'Dumbsday lessons'):
+        bad.append('a full run naming the finished work was refused')
+    if kittests.wide_run_fault(len(kittests.TESTS), None, inner='1'):
+        bad.append("a parallel run's worker was refused")
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'kittests.py'), '--jobs', '3'], capture_output=True,
+                       text=True, timeout=120, env={k: v for k, v in os.environ.items() if k != 'KITTESTS_RUNNING'})
+    if r.returncode != 2 or 'once the work is complete' not in r.stdout:
+        bad.append(f'the command line did not refuse a full run (exit {r.returncode})')
+    for f, want in (('kitfilm.py', "'--work-done', f'{film} (its end)'"), ('kitstamps.py', "'--work-done', 'a final'")):
+        if want not in open(os.path.join(HERE, f), encoding='utf-8').read():
+            bad.append(f'{f} no longer names the finished work')
+    return not bad, '; '.join(bad) or 'a full run waits for the finished work; small runs go through'

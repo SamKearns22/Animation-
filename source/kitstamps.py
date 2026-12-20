@@ -631,7 +631,7 @@ def run_stale(log=None):
     log = log or os.path.join(ROOT, 'notes', 'logs', 'kittests-last.log')
     os.makedirs(os.path.dirname(log), exist_ok=True)
     with open(log, 'w') as f:
-        subprocess.run([sys.executable, KITTESTS, '--stale'], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2400)
+        subprocess.run([sys.executable, KITTESTS, '--stale', '--work-done', 'a final'], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2400)
     return log
 
 

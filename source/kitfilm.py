@@ -307,7 +307,8 @@ def lessons(film, sid=None, path=None, run_fn=None):
     if run_fn is not None:
         ok = run_fn()
     elif st:
-        ok = subprocess.run([sys.executable, os.path.join(HERE, 'kittests.py'), '--stale', '--jobs', str(JOBS)],
+        ok = subprocess.run([sys.executable, os.path.join(HERE, 'kittests.py'), '--stale', '--jobs', str(JOBS),
+                             '--work-done', f'{film} (its end)'],
                             cwd=ROOT).returncode == 0
     _add(_norm(film), 'end', sid or sid_now(), path)
     if run_fn is None:
@@ -373,8 +374,8 @@ def major_line(sid=None, stale_now=None, start_path=None, secs=None):
         mins = f', about {max(1, round(sum(secs.get(n, 60.0) for n in made) / 60))} min'
     return (f'KIT CHANGE (not a stop; rule 90): this chat changed shared tools that {len(made)} kit checks rely on. '
             f'Ask Sam in plain words, numbered with the other questions: "N. Run the full kit check now (it re-checks '
-            f'that the faults you caught stay fixed{mins})? Y or N". Run `python3 source/kittests.py --stale` only on '
-            'his Y; on N the film\'s final runs them.')
+            f'that the faults you caught stay fixed{mins})? Y or N". Run `python3 source/kittests.py --stale --work-done "Sam\'s Y"` '
+            'only on his Y; on N the film\'s final runs them.')
 
 
 def setup_faults(text=None):

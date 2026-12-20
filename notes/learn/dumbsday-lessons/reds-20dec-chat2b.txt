@@ -1,0 +1,27 @@
+kittests: COULD NOT TEST 1 named kit test(s) that do not exist: ['seam_after_many_shapes']
+kittests: 26 tests in 2 runs at once; about 7 min
+FAIL one_body_description: m_slim: drawn on 'm_slim' (body_r1 None); m_average: drawn on 'm_average' (body_r1 None); m_athletic: drawn on 'm_athletic' (body_r1 None); m_jacked: drawn on 'm_jacked' (body_r1 None); m_stocky: drawn on 'm_stocky' (body_r1 None); m_heavy: drawn on 'm_heavy' (body_r1 None)
+kittests: 1 failed (1 run in 9 min)
+FAIL shoulder_join_one_line: faded dots / lone ink pieces at the shoulder joins: old join 0 / 0, one part 0 / 0
+FAIL real_tie_shared_kit: crashed: module 'people' has no attribute 'BEFORE_REAL_TIE'
+FAIL knee_one_shape: crashed: module 'people' has no attribute 'BEFORE_KNEE_CLOTH'
+FAIL override_word: no Override: refused False; Sam typed it: sent True; chat wrote it: ignored True; older message: ignored True; a chat's opening prompt: ignored True; skip logged False
+FAIL turned_heads_for_anyone: crashed: The driver (side): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install, or traitors_cast.hang for an older film's cast)
+FAIL huw_closed_mouth_level: 32.4: no mouth found
+FAIL disgraced_animatic3_beats: N5: the first line is not Sam's new words; N8: no gesture towards Huw on "you"
+FAIL acting_set_automatic: dwpd: switched over to the set (mood 'neutral'); disgraced: switched over to the set (mood 'neutral'); milburn: switched over to the set (mood 'neutral'); brexit_is_done: switched over to the set (mood 'neutral'); dwpd: a gesture line was not refused
+FAIL nod_reads_on_screen: old amounts: 1 flagged; the film now: []
+FAIL quiet_checks_say_could_not_test: crashed: module 'people' has no attribute 'BEFORE_ONE_LINE'
+FAIL nod_is_a_turn: may front crown/face 0.29; kemi front crown/face 0.28; blair front crown/face 0.29; FAULTS: ['may 90: no turn drawn', 'kemi 90: no turn drawn', 'blair 90: no turn drawn']; old bob crown/face 1.00 (fails)
+FAIL santa_hat_one_size: crashed: No module named 'soundfile'
+FAIL new_film_people_all_new: crashed: module 'people' has no attribute 'new_film_flags'
+FAIL tip_switch_off_unchanged: crashed: Command '['/usr/local/bin/python3', '/home/user/Animation-/source/../notes/learn/head-tip/locked.py']' returned non-zero exit status 1.
+FAIL old_sides_only_for_finished_films: a new film draws differently from the old kit: 11 drawings
+FAIL shoulder_cap_seen: crashed: module 'limbs' has no attribute 'BIG_ONLY'
+FAIL unnamed_piece_could_not_test: crashed: module 'people' has no attribute 'BEFORE_ONE_LINE'
+FAIL glasses_arms_turned: glasses across / head: 45 deg 0.61 (old 0.61), 90 deg 0.33 (old 0.33)
+FAIL turned_hair_has_strands: officer1: strands 14/18 per 1000, foot rise 0.050 level 0.39 (old 0.050, 0.39); officer2: strands 11/18 per 1000, foot rise 0.030 level 0.60 (old 0.030, 0.60); robber: strands 13/19 per 1000, foot rise 0.045 level 0.39 (old 0.045, 0.39)
+FAIL grown_hairline_new_films_only: crashed: module 'people' has no attribute 'BEFORE_GROWN_HAIR'
+KNOWN named_lines_shared_inputs_milburn: 1 known red not shown (other work until 2026-12-24; python3 source/kitmarks.py list)
+kittests: 21 failed (8 new, not marked; 1 known) (25 run in 9 min)
+kittests: 2 of the runs had reds (above) (26 run in 9 min)

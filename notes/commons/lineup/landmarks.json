@@ -404,5 +404,156 @@
     ]
    ]
   }
+ },
+ "3": {
+  "cam": [
+   5.2,
+   4.4,
+   1.0
+  ],
+  "points": {
+   "pm head": [
+    1070,
+    285
+   ]
+  },
+  "lines": {
+   "front bench W rail": [
+    [
+     0,
+     525
+    ],
+    [
+     600,
+     524
+    ],
+    [
+     1500,
+     520
+    ],
+    [
+     1900,
+     518
+    ]
+   ]
+  },
+  "note": "build chat 13: the oak rail of the government front bench behind the PM (top edge), his head",
+  "size": 320,
+  "size_of": "pm head"
+ },
+ "4": {
+  "cam": [
+   -5.2,
+   4.4,
+   1.0
+  ],
+  "points": {
+   "lo head": [
+    985,
+    300
+   ]
+  },
+  "lines": {
+   "front bench E rail": [
+    [
+     0,
+     370
+    ],
+    [
+     450,
+     368
+    ],
+    [
+     1500,
+     366
+    ],
+    [
+     1900,
+     365
+    ]
+   ]
+  },
+  "note": "build chat 13: the Opposition front bench rail behind Badenoch, her head",
+  "size": 290,
+  "size_of": "lo head"
+ },
+ "7": {
+  "cam": [
+   -5.2,
+   4.4,
+   -1.5
+  ],
+  "points": {
+   "box E top": [
+    1162,
+    867
+   ],
+   "lo head": [
+    978,
+    560
+   ]
+  },
+  "lines": {
+   "front bench E rail": [
+    [
+     0,
+     622
+    ],
+    [
+     300,
+     600
+    ],
+    [
+     600,
+     578
+    ],
+    [
+     840,
+     567
+    ]
+   ]
+  },
+  "note": "build chat 13: the Opposition front bench rail (north of her), the Opposition box top",
+  "size": 190,
+  "size_of": "lo head",
+  "free_z": true
+ },
+ "5": {
+  "cam": [
+   0.0,
+   4.4,
+   -7.3
+  ],
+  "points": {
+   "speaker head": [
+    990,
+    240
+   ]
+  },
+  "note": "build chat 13: the chair arms outer edges, the Speaker head",
+  "size": 300,
+  "size_of": "speaker head",
+  "lines": {
+   "chair arm W edge": [
+    [
+     285,
+     620
+    ],
+    [
+     285,
+     900
+    ]
+   ],
+   "chair arm E edge": [
+    [
+     1695,
+     620
+    ],
+    [
+     1695,
+     900
+    ]
+   ]
+  }
  }
 }

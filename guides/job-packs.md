@@ -131,6 +131,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
 - Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).
+- Mid-job, run only the kit tests your change touches (`--touching`, `--changed`, `--names`); the full kit check runs once, in the job's last chat, with `--work-done "JOB"` (Sam, 20 Dec).
 - An essential tool also gets its line in `source/toolhealth.py` TOOLS: a plain promise, a reach test worked out from the project now, a real-use test on last week's records (R14).
 
 ## A pose kit job (Opus, high to build a new pose; medium for notes on it)

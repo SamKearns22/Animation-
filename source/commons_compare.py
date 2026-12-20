@@ -31,7 +31,7 @@ GROUPS = [('Whole room', (2, 1, 8)), ('Government and Opposition at the despatch
 # ones stand at the Bar-end gallery's front (z -7.3, as camera 2): further back they were behind the end wall
 SAM = [('empty-2.jpg', 'From the floor at the Bar, straight at the Speaker', (0.0, 1.6, -6.0, 0.0, -4.0, 1750.0)),
        ('empty-1.jpg', 'Low on the government side near the Bar', (-1.2, 1.3, -8.2, 14.0, -6.0, 1150.0)),
-       ('empty-3.jpg', 'High from the Bar-end gallery: the whole room', (0.0, 5.6, -7.3, 0.0, -20.0, 900.0)),
+       ('empty-3.jpg', 'High from the Bar-end gallery: the whole room', (0.0, 5.9, -7.3, 0.0, -9.0, 650.0)),
        ('full-1.jpg', 'Straight down from high over the Bar end', (0.0, 8.5, -7.3, 0.0, -45.0, 950.0)),
        ('full-3.jpg', 'High from the Bar end, the House on its feet', (0.0, 5.8, -7.3, 0.0, -25.0, 1000.0))]
 

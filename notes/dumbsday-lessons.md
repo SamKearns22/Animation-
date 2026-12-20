@@ -108,11 +108,35 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 - Found, not this job's: freeze registry names coplifting.mp4's save e9ea63a72, which is not in this copy; the
   bookmark film/coplifting is at 3afc08d1 (the grab). freeze.py check on the posted films not run yet.
 
+## Chat 2b (20 Dec, Commons build chat 13's session, alongside the room rebuild): the kit-test reds, listed
+- **Sam, 20 Dec: "Can we make it so that kit tests are done once the work is complete? And I don't think the Domesday
+  work is complete yet. It really slows everything down if we run a 90-minute kit test in the middle of work."** Done:
+  kittests.py refuses a run of more than 40 tests unless it names the finished work (`--work-done "Dumbsday
+  lessons"`); a film's end (kitfilm lessons) and a final (kitstamps.run_stale) pass it; mid-work, run only the tests a
+  change touches (`--names`, `--touching`, `--changed`). Rulebook and the tool-job pack say so. Kittest
+  full_kit_run_only_when_work_done (passed). The full run this chat started was stopped at once.
+- Ran only the tests point 2 could break (26, by name, 9 min): 21 red. Saved: notes/learn/dumbsday-lessons/reds-20dec-chat2b.txt.
+  1. They held a removed switch (update each to its one-route promise, red proof by a saved picture or
+     `_probe_at`): real_tie_shared_kit (BEFORE_REAL_TIE), knee_one_shape (BEFORE_KNEE_CLOTH),
+     quiet_checks_say_could_not_test and unnamed_piece_could_not_test (BEFORE_ONE_LINE), new_film_people_all_new
+     (new_film_flags: fold into old_sides_only_for_finished_films), grown_hairline_new_films_only (BEFORE_GROWN_HAIR),
+     shoulder_cap_seen (limbs.BIG_ONLY), one_body_description (body_r1 None), acting_set_automatic (old films now on
+     the set), shoulder_join_one_line (old join 0/0: cannot tell them apart).
+  2. Already marked out of date: glasses_arms_turned, turned_hair_has_strands, nod_is_a_turn, nod_reads_on_screen,
+     override_word, huw_closed_mouth_level, disgraced_animatic3_beats, turned_heads_for_anyone (stand-in head
+     refused), tip_switch_off_unchanged; santa_hat_one_size needs `soundfile` (environment, not code).
+  3. old_sides_only_for_finished_films (marked real): "a new film draws differently from the old kit: 11 drawings".
+     Likely cause, not proved: the test compares today's new-film drawings with the old kit's forever, so any later
+     kit improvement trips it (Commons chat 12 changed every pair of glasses, GLASS_EDGE). Fix the test to compare at
+     the change (the probe at ONE_ROUTE_BEFORE's child), then check the 11 by eye.
+  seam_after_many_shapes is not a test name (the list above named it in error).
+
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
 - **Chats 1 and 2 done (points 1, 3, 5, 4; point 2 built: see "Chat 2").**
-- **Next, chat 2b (Opus, high; tool job, ledger name dumbsday-lessons): finish point 2's kit tests.** Run
-  `python3 source/kittests.py --jobs 3`; every red that is new against the old code (chat 2's full runs did not
+- **Next, chat 2c (Opus, high; tool job, ledger name dumbsday-lessons): fix the 21 reds listed in "Chat 2b" (run
+  them by name only: never the full check mid-work, Sam 20 Dec).** Then, the work complete, the full check once:
+  `python3 source/kittests.py --stale --jobs 3 --work-done "Dumbsday lessons"`. Every red that is new against the old code (chat 2's full runs did not
   finish: the old code's stopped at its 50-minute limit; compare with the open marks, kitmarks.py list) is a test that held the old way: update it so its promise holds on one route (its
   red proof by a saved picture, or by running the old code: kittests_dumbsday_lessons._probe_at shows how), never by
   putting a switch back. Expected (they name removed lists or switches): solid_bob, tied_hair_solid (done: hair_flat),
