@@ -172,10 +172,12 @@ def _legs_cells(PP, sp0, yaw, on):
     import sitting as S
     from PIL import Image
     sp = dict(sp0, trousers=(220, 20, 20))
-    for k in ('seat_r7', 'seat_solid', 'turned_curves', 'turned_bust'):
+    for k in ('seat_solid', 'turned_curves', 'turned_bust'):
         sp.pop(k, None)
     if on:
         people.seat_body(sp)
+    else:
+        sp['seat_pre_r7'] = True                  # the stopgap legs before R7 (one kit route: only on request)
     s = 0.5 * sp['height'] / 1.75
     img = Image.new('RGBA', (1080, 1920), (235, 235, 230, 255))
     PP.V.person(img, PP.B.Cam(2.0, 540, 470), 540, 840 - 928 * s, s, sp, 0.0, yaw, S.pose(sp, 'upright'))

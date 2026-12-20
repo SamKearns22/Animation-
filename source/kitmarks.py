@@ -80,9 +80,14 @@ def open_marks(rows=None, path=None):
     return {t: r for t, r in last.items() if r['mark'] in KINDS}
 
 
+NEVER_KNOWN = ('old_sides_only_for_finished_films',)   # one kit route (Sam's Y, 20 Dec): a red here is always real
+
+
 def state(test, marks, today=None):
     """What a red test's mark says now: 'new' (no open mark), 'real', 'out-of-date', 'known' (in its limit) or
-    'overdue' (known, past its limit date)."""
+    'overdue' (known, past its limit date). A test in NEVER_KNOWN is always 'real' when red, whatever its mark."""
+    if test in NEVER_KNOWN and test in marks:
+        return 'real'
     r = marks.get(test)
     if not r:
         return 'new'
@@ -96,6 +101,8 @@ def mark(test, kind, owner, why, days=LIMIT_DAYS, path=None, when=None, sid=None
     """Add one mark row. A known mark needs an owner; its limit is DAYS from now."""
     if kind not in KINDS:
         raise ValueError(f'mark must be one of {", ".join(KINDS)}')
+    if kind == 'known' and test in NEVER_KNOWN:
+        raise ValueError(f'{test} is never waived (one kit route, Sam 20 Dec): fix the kit, or mark it real')
     if kind == 'known' and not owner.strip():
         raise ValueError('a known red needs an owner (whose unfinished work it is)')
     fin = finished_film_named(owner + ' ' + why)

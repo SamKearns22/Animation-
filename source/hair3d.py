@@ -516,9 +516,9 @@ def _body_at(v, k=1.0):
             k * np.interp(v, LONG_V, LONG_FRONT))
 
 
-# The grown hairline for every new film's solid hair (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too
-# (in that order)"; House of Commons note 1). A person carrying the new-film switch `hair_grown` (people.NEW_FILM_KEYS;
-# films cast before are named in people.BEFORE_GROWN_HAIR and keep their hair as passed) has GROWN laid on their cut,
+# The grown hairline for all solid hair (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too (in that
+# order)"; House of Commons note 1). Every person (one kit route, 20 Dec: no film keeps the older hair) has GROWN laid
+# on their cut,
 # with the cut's own tuning from GROWN_CUT (a fringe's cut ends over the forehead stay inked: `skip`, degrees each side
 # of the middle; `angle` where the forehead-and-temples hairline ends). A cut that already sets `grown` keeps its own.
 GROWN = dict(angle=100, ramp=0.06)
@@ -526,10 +526,10 @@ GROWN_CUT = {}                                          # filled below the cuts,
 
 
 def for_person(cut, sp):
-    """The person's cut as drawn on them: a long cut learns their shoulders (the body it falls over); a new film's
-    person (`hair_grown`) has the grown hairline."""
+    """The person's cut as drawn on them: a long cut learns their shoulders (the body it falls over); everyone has
+    the grown hairline."""
     c = CUTS[cut] if isinstance(cut, str) else cut
-    if sp.get('hair_grown') and not c.get('grown'):
+    if not c.get('grown'):
         name = cut if isinstance(cut, str) else c.get('name')
         c = dict(c, grown=dict(GROWN, **GROWN_CUT.get(name, {})))
         cut = c
@@ -1566,11 +1566,6 @@ def faults(sp, yaws=CHECK_YAWS):
     return out
 
 
-# films whose people were drawn before rule 97 (3 Dec): they keep their hair as it was passed
-BEFORE_SOLID_HAIR = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
-                     'patriots5', 'protest-tiers')
-
-
 def _cut_of(sp):
     """The person's solid cut (a dict), or None."""
     c = (sp.get('kit_house') or {}).get('cut') or sp.get('hair_cut')
@@ -1594,15 +1589,13 @@ def flat_hair(film, people_=None):
     people in a film after rule 97 whose hair is still drawn with flat pieces per view (no solid cut). Bald heads
     have nothing to cut; a people-kit bob drawn solid (bob3d) counts. [] = every haircut is one solid shape."""
     import people as PE
-    if film in BEFORE_SOLID_HAIR:
-        return []
     out = []
     for who, sp in (people_ or PE.install(dict(PE.load(film)))).items():
         kh, fc = sp.get('kit_house'), sp.get('kit_face') or {}
         if kh:
             if kh.get('hair') != 'bald' and not kh.get('cut'):
                 out.append(f"{who}: hair '{kh.get('hair')}' drawn as flat pieces per view (give it a solid cut)")
-        elif fc.get('hair') not in (None, 'bald', 'none') and not (fc.get('hair') == 'bob' and fc.get('hair_solid')) \
+        elif fc.get('hair') not in (None, 'bald', 'none') and not (fc.get('hair') == 'bob' and not fc.get('hair_flat')) \
                 and not fc.get('cut'):
             out.append(f"{who}: hair '{fc.get('hair')}' drawn as flat pieces per view (give it a solid cut)")
     return out

@@ -8,12 +8,20 @@ the lists live here, word for word, with the load and crowds they steered, so th
 Wounds, Grand Theft Autism, Milburn, Patriots 5, Protest Tiers, Huwbris) still draws them as posted when a test or
 the freeze check runs it. A posted film is redrawn from its saved copy (freeze.py); this file goes to the store with
 the last of the finished films' code. No kit file and no film in work may load it (kittest
-old_sides_only_for_finished_films); the drawing under the stamps it sets (seat_old, crowd_defaults off, ...) is
-the kit's, person by person, until its last caller goes.
+old_sides_only_for_finished_films).
+
+One kit route (Dumbsday lessons point 2, Sam's Y, 20 Dec): the kit's drawing has no old sides left, so the stamps
+this sets steer nothing; a finished film's live files still load with it (some of their people files say neither
+woman nor man), but draw with today's kit. The film AS POSTED is drawn only from its saved copy (freeze.py recut).
 
     load(film), crowds(film)    as people.load / people.crowds were before chat 4 (the same results, pixel for pixel)
 """
-from people import (DescriptionError, SEAT_BODY, STAND_BODY, parse, people_file, person, seat_body)   # noqa: F401
+from people import (DescriptionError, parse, people_file, person, seat_body)   # noqa: F401
+
+SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)}   # who came first on the body tool
+STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (stand_solid, legs_soft)
+BEFORE_SOLID_HAIR = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
+                     'patriots5', 'protest-tiers')   # was hair3d's: films drawn before rule 97 (3 Dec)
 
 BEFORE_DEFAULTS = {'blessed': 'posted before the defaults (its press pack is redrawn pixel for pixel)',
                    'protest-tiers': 'in its final rounds when they came in (16 Nov): the film dresses its own crowds'}
@@ -70,8 +78,7 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
-    import hair3d
-    if film not in hair3d.BEFORE_SOLID_HAIR:      # Huang chat 2 (Sam on cast v2, the small figure's grin "too wide and
+    if film not in BEFORE_SOLID_HAIR:      # Huang chat 2 (Sam on cast v2, the small figure's grin "too wide and
         for sp in out.values():                   # weird"): a new film's grin keeps its lines' share when drawn small
             if sp.get('kit_house') is not None:
                 sp['kit_house']['grin_scaled'] = True

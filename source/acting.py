@@ -1024,13 +1024,11 @@ def clock_for(film, b):
 
 
 # ----------------------------------------------------------------------------- the shared acting set (Sam, 4 Dec)
-# Every film AFTER DWP'd draws its acting from the passed set (actingset.py): a face line's mood written as a
-# feeling ('smug', 'sad big', 'sincere slight', 'bored 0.5') is drawn by the set, and 'gesture: shrug from "word"'
-# plays a passed gesture. DWP'd and the films before it keep the way they were (Sam: "I don't want it to apply to
-# DWP"): the films below are never switched over; a film not named here is a new one.
-FILMS_BEFORE_SET = frozenset({
-    'blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'grand-theft-autism', 'huang', 'huwbris', 'milburn',
-    'open-wounds', 'patriots3', 'patriots4', 'patriots5', 'protest-tiers', 'ad-vanced-notice', 'facetool', 'vance'})
+# Every film draws its acting from the passed set (actingset.py): a face line's mood written as a feeling ('smug',
+# 'sad big', 'sincere slight', 'bored 0.5') is drawn by the set, and 'gesture: shrug from "word"' plays a passed
+# gesture. DWP'd and the films before it keep the way they were (Sam: "I don't want it to apply to DWP") because they
+# are drawn again only from their saved copies (freeze.py); the live kit has one way (one kit route, 20 Dec: the list
+# of those films, FILMS_BEFORE_SET, is gone).
 
 
 def film_name(film):
@@ -1039,10 +1037,8 @@ def film_name(film):
 
 
 def uses_set(film):
-    """True for a film after DWP'd (a film dict, or its name): its moods and gestures come from the shared set."""
-    name = film if isinstance(film, str) else film_name(film)
-    name = name.replace('_', '-')
-    return not any(name == n or name.startswith(n + '-') for n in FILMS_BEFORE_SET)
+    """True for every film (a film dict, or its name): its moods and gestures come from the shared set."""
+    return True
 
 
 def set_mood(mood):

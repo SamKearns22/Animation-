@@ -17582,82 +17582,85 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 3.44,
+   "cost": 4.4,
    "src": "estimate",
    "sid": "session_01J1JB7WWufXSr1BvTtqm6rT",
-   "steps": 191,
-   "hist_k": 334,
+   "steps": 203,
+   "hist_k": 344,
    "kinds": {
-    "film-file search": 15.5,
-    "tool search": 13.9,
+    "film-file search": 12.4,
+    "tool search": 11.3,
     "page.py": 0.3,
-    "routine": 0.2,
-    "renders": 2.5,
-    "pictures": 4.6,
-    "reading notes": 0.9,
-    "tool lookups": 0.5,
-    "app tools (chats, files sent)": 2.9,
-    "small shell commands (listing, moving, copying)": 0.7,
-    "reading chat records": 0.8,
-    "Claude's words (thinking and writing)": 36.2,
-    "start-up reading": 12.6,
-    "messages and reminders": 8.4
+    "routine": 0.1,
+    "renders": 2.0,
+    "pictures": 3.9,
+    "reading notes": 0.8,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 2.7,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading chat records": 0.7,
+    "Claude's words (thinking and writing)": 31.6,
+    "memory lapses (re-paying for the whole chat after a gap)": 14.8,
+    "start-up reading": 11.0,
+    "messages and reminders": 7.7
    },
    "calls": {
     "film-file search": 53,
-    "tool search": 72,
+    "tool search": 73,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 1,
     "renders": 7,
     "pictures": 26,
-    "other": 36
+    "other": 42
    },
    "split": {
-    "usd": 12.5813,
-    "total": 12.5813,
+    "usd": 16.1168,
+    "total": 16.1168,
     "floor_k": 45,
     "blocks": {
-     "carried history": 44.6,
-     "Claude's words": 21.8,
-     "new writes": 18.2,
-     "start-up floor": 15.4
+     "carried history": 38.4,
+     "new writes": 31.6,
+     "Claude's words": 17.3,
+     "start-up floor": 12.6
     },
     "origins": {
-     "Claude's words": 44.3,
-     "start-up floor": 15.4,
-     "result: tool search": 11.6,
-     "messages and reminders": 10.3,
-     "result: film-file search": 9.4,
-     "result: pictures": 4.4,
-     "result: other": 3.9,
-     "result: renders": 0.4,
+     "Claude's words": 36.3,
+     "cache re-write": 17.0,
+     "start-up floor": 12.6,
+     "result: tool search": 9.6,
+     "messages and reminders": 8.8,
+     "result: film-file search": 7.7,
+     "result: pictures": 3.7,
+     "result: other": 3.6,
+     "result: renders": 0.3,
      "result: page.py": 0.3
     },
     "named": {
-     "thinking": 19.7,
-     "start-up reading (rules, tools, first files)": 15.4,
-     "writing code": 8.7,
-     "our hooks (start-up, checks after each step)": 7.8,
-     "reading film code": 6.9,
-     "commands": 6.5,
-     "reading kit code": 5.7,
-     "writing notes": 5.4,
-     "looking at pictures": 4.4,
-     "reading notes": 4.1,
-     "start-up and handover tools": 2.7,
-     "helper and chat prompts": 2.4,
-     "background-job notices": 1.9,
+     "memory lapses (re-paying for the whole chat)": 17.0,
+     "thinking": 16.0,
+     "start-up reading (rules, tools, first files)": 12.6,
+     "writing code": 7.1,
+     "our hooks (start-up, checks after each step)": 6.7,
+     "reading film code": 5.7,
+     "commands": 5.4,
+     "reading kit code": 4.8,
+     "writing notes": 4.4,
+     "looking at pictures": 3.7,
+     "reading notes": 3.4,
+     "start-up and handover tools": 2.2,
+     "helper and chat prompts": 2.0,
+     "background-job notices": 1.6,
      "messages to Sam": 1.5,
-     "small shell commands (listing, moving, copying)": 1.5,
-     "running checks and tools": 1.3,
-     "tool lookups": 0.8,
-     "app tools (chats, files sent)": 0.7,
-     "reading guides": 0.7,
-     "reading chat records": 0.6,
-     "the app's notices and reminders": 0.6,
-     "renders": 0.4,
-     "git and saving": 0.2,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "running checks and tools": 1.1,
+     "app tools (chats, files sent)": 0.9,
+     "tool lookups": 0.6,
+     "reading chat records": 0.5,
+     "reading guides": 0.5,
+     "the app's notices and reminders": 0.5,
+     "renders": 0.3,
+     "git and saving": 0.1,
      "messages from Sam": 0.1
     },
     "leftover": 0.0
@@ -17670,45 +17673,45 @@
      [
       "source/dumbsday.py",
       9.6,
-      0.3823
+      0.403
      ],
      [
       "story/dumbsday-moves.txt",
       2.7,
-      0.1115
+      0.1174
      ],
      [
       "source/acting.py",
       1.9,
-      0.0731
+      0.0773
      ],
      [
       "guides/fix-pack.md",
       1.5,
-      0.063
+      0.0663
      ],
      [
       "source/actingset.py",
       1.1,
-      0.0415
+      0.0438
      ],
      [
       "guides/job-packs.md",
       0.8,
-      0.0335
+      0.0353
      ],
      [
       "story/dumbsday-board.txt",
       0.8,
-      0.0335
+      0.0353
      ],
      [
       "story/dumbsday-shots.json",
       0.1,
-      0.0024
+      0.0025
      ]
     ],
-    "base_pct": 12.5
+    "base_pct": 10.4
    },
    "search": {
     "show": 1,
@@ -17719,7 +17722,7 @@
     },
     "other": {
      "shared:handover.py": 2,
-     "other": 20,
+     "other": 21,
      "shared:branches.py": 1,
      "guides": 1,
      "shared:subtitles.py": 1,
@@ -18868,6 +18871,15 @@
       "git checkout -q -- . 2>/dev/null; git pull -q --no-rebase --no-edit origin claud",
       "",
       137
+     ],
+     [
+      197,
+      "other",
+      "other",
+      "",
+      "git checkout -q -- . 2>/dev/null; git pull -q --no-rebase --no-edit origin claud",
+      "",
+      175
      ]
     ]
    },
@@ -19377,89 +19389,89 @@
    "chat": "55282637",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 10,
    "repeats": [],
    "model": "opus",
-   "cost": 2.57,
+   "cost": 2.88,
    "src": "estimate",
    "sid": "session_01J1JB7ZMtWJPXjvbti7WRu6",
-   "steps": 216,
-   "hist_k": 275,
+   "steps": 233,
+   "hist_k": 287,
    "kinds": {
-    "film-file search": 8.6,
-    "tool search": 11.4,
+    "film-file search": 8.1,
+    "tool search": 11.5,
     "page.py": 0.3,
-    "routine": 0.1,
-    "renders": 1.2,
+    "routine": 0.2,
+    "renders": 1.4,
     "pictures": 2.3,
     "tool lookups": 0.1,
-    "app tools (chats, files sent)": 2.8,
+    "app tools (chats, files sent)": 3.0,
     "small shell commands (listing, moving, copying)": 0.3,
-    "running checks and tools": 2.5,
+    "running checks and tools": 2.3,
     "reading kit code": 0.1,
     "edit results": 0.3,
-    "Claude's words (thinking and writing)": 31.6,
-    "start-up reading": 14.8,
-    "memory lapses (re-paying for the whole chat after a gap)": 12.0,
-    "messages and reminders": 11.5
+    "Claude's words (thinking and writing)": 32.5,
+    "start-up reading": 14.7,
+    "messages and reminders": 12.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 10.8
    },
    "calls": {
     "film-file search": 47,
-    "tool search": 88,
+    "tool search": 97,
     "whole-file .py read": 0,
     "page.py": 2,
-    "routine": 1,
-    "renders": 13,
+    "routine": 2,
+    "renders": 14,
     "pictures": 11,
-    "other": 49
+    "other": 53
    },
    "split": {
-    "usd": 9.4244,
-    "total": 9.4244,
+    "usd": 10.5249,
+    "total": 10.5249,
     "floor_k": 45,
     "blocks": {
-     "carried history": 38.8,
-     "new writes": 27.7,
-     "Claude's words": 17.3,
-     "start-up floor": 16.1
+     "carried history": 41.6,
+     "new writes": 25.7,
+     "Claude's words": 16.9,
+     "start-up floor": 15.8
     },
     "origins": {
-     "Claude's words": 34.3,
-     "start-up floor": 16.1,
-     "cache re-write": 13.0,
-     "messages and reminders": 12.5,
-     "result: tool search": 10.2,
-     "result: film-file search": 5.7,
-     "result: other": 4.7,
-     "result: pictures": 2.5,
+     "Claude's words": 34.9,
+     "start-up floor": 15.8,
+     "messages and reminders": 13.0,
+     "cache re-write": 11.6,
+     "result: tool search": 10.5,
+     "result: film-file search": 5.8,
+     "result: other": 4.6,
+     "result: pictures": 2.6,
      "result: page.py": 0.4,
      "result: renders": 0.3,
      "Claude's edits": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 16.1,
-     "memory lapses (re-paying for the whole chat)": 13.0,
+     "start-up reading (rules, tools, first files)": 15.8,
      "commands": 12.1,
-     "thinking": 11.8,
-     "our hooks (start-up, checks after each step)": 7.5,
-     "reading kit code": 7.0,
-     "writing code": 6.5,
-     "reading film code": 4.3,
-     "background-job notices": 3.9,
-     "messages to Sam": 3.2,
+     "memory lapses (re-paying for the whole chat)": 11.6,
+     "thinking": 11.6,
+     "our hooks (start-up, checks after each step)": 8.0,
+     "reading kit code": 7.3,
+     "writing code": 6.2,
+     "reading film code": 4.4,
+     "background-job notices": 4.0,
+     "messages to Sam": 3.3,
      "app tools (chats, files sent)": 2.9,
-     "looking at pictures": 2.5,
+     "looking at pictures": 2.6,
      "small shell commands (listing, moving, copying)": 1.6,
      "tool lookups": 1.6,
-     "renders": 1.2,
+     "writing notes": 1.5,
+     "renders": 1.3,
+     "reading notes": 1.1,
      "the app's notices and reminders": 1.0,
-     "reading notes": 1.0,
-     "writing notes": 1.0,
      "reading files outside the project (scratch, logs)": 0.8,
+     "helper and chat prompts": 0.5,
      "start-up and handover tools": 0.5,
      "running checks and tools": 0.2,
-     "reading guides": 0.2,
-     "helper and chat prompts": 0.1
+     "reading guides": 0.2
     },
     "leftover": 0.0
    },
@@ -19468,7 +19480,7 @@
     "work_step": 5,
     "work_pct": 0.07,
     "reads": [],
-    "base_pct": 10.4
+    "base_pct": 10.1
    },
    "search": {
     "show": 2,
@@ -19479,9 +19491,9 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 49,
+     "other": 56,
      "shared:finish.py": 5,
-     "film notes": 2,
+     "film notes": 4,
      "shared:milburn_voice.py": 1,
      "guides": 1,
      "shared:film_engine.py": 2,
@@ -20716,10 +20728,94 @@
       "BEFORE_TIP3D",
       "",
       331
+     ],
+     [
+      211,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      43
+     ],
+     [
+      212,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      651
+     ],
+     [
+      213,
+      "other",
+      "other",
+      "",
+      "^frame",
+      "",
+      2291
+     ],
+     [
+      214,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      651
+     ],
+     [
+      215,
+      "other",
+      "other",
+      "",
+      "dumbsday|world|ffmpeg",
+      "",
+      951
+     ],
+     [
+      216,
+      "other",
+      "other",
+      "source/data/dumbsday-animatic6-clean.mp4*",
+      "ls -la --time-style=+%H:%M source/data/dumbsday-animatic6-clean.mp4* | awk '{pri",
+      "",
+      172
+     ],
+     [
+      218,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "^## Where things stand",
+      "",
+      60
+     ],
+     [
+      219,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "sed -n 7,24p notes/dumbsday.md | cut -c1-220",
+      "",
+      2960
+     ],
+     [
+      222,
+      "other",
+      "other",
+      "notes/logs/modelguard.log",
+      "git checkout --theirs notes/logs/modelguard.log 2>/dev/null; python3 - <<'E' p='",
+      "",
+      96
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 10,
+   "repeats_maybe": [
+    "Putting you on opus to fix these things"
+   ]
   },
   {
    "date": "2026-12-19",
@@ -22711,6 +22807,196 @@
       "git checkout -- story/dumbsday-page-shared.md story/dumbsday-page.md && cat > no",
       "",
       129
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-20",
+   "chat": "268f7907",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.1,
+   "src": "estimate",
+   "sid": "session_01J1JB7VeiS742Kp98Sm2SZB",
+   "steps": 14,
+   "hist_k": 60,
+   "kinds": {
+    "tool search": 11.4,
+    "routine": 1.5,
+    "reading notes": 3.3,
+    "reading chat records": 2.9,
+    "app tools (chats, files sent)": 1.7,
+    "start-up reading": 59.6,
+    "Claude's words (thinking and writing)": 16.0,
+    "messages and reminders": 3.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 10,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 4
+   },
+   "split": {
+    "usd": 0.3635,
+    "total": 0.3635,
+    "floor_k": 45,
+    "blocks": {
+     "start-up floor": 66.5,
+     "new writes": 16.8,
+     "Claude's words": 14.0,
+     "carried history": 2.7
+    },
+    "origins": {
+     "start-up floor": 66.5,
+     "Claude's words": 17.9,
+     "result: other": 6.9,
+     "result: tool search": 4.4,
+     "messages and reminders": 4.1,
+     "result: routine": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 66.5,
+     "commands": 10.6,
+     "reading notes": 5.0,
+     "thinking": 4.1,
+     "our hooks (start-up, checks after each step)": 2.7,
+     "helper and chat prompts": 2.2,
+     "small shell commands (listing, moving, copying)": 2.1,
+     "reading chat records": 1.9,
+     "reading kit code": 1.4,
+     "background-job notices": 1.3,
+     "messages to Sam": 1.0,
+     "git and saving": 0.7,
+     "renders": 0.2,
+     "the app's notices and reminders": 0.1,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/dumbsday.md",
+      2.2,
+      0.0106
+     ]
+    ],
+    "base_pct": 16.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 8,
+     "shared:handover.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      287
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git diff notes/logs/overrides.log | head -20; git branch --show-current; git mer",
+      "",
+      798
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git stash -q && git checkout -q --detach origin/claude/create-claude-md-oe8z4g &",
+      "",
+      651
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "Where things stand",
+      "",
+      60
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "sleep 60; cat /tmp/claude-0/-home-user-animation-/268f7907-3cac-5ebe-8e2f-fbd361",
+      "",
+      4268
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "source/data/",
+      "cat /tmp/claude-0/-home-user-animation-/268f7907-3cac-5ebe-8e2f-fbd361931cd8/tas",
+      "",
+      755
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "source/data/dumbsday-animatic6-clean.mp4",
+      "git log --all --oneline -3 -- source/data/dumbsday-animatic6-clean.mp4; git bran",
+      "",
+      1242
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "source/data/dumbsday-animatic6-clean.mp4 source/data/",
+      "dumbsday|animatic",
+      "",
+      1376
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "animatic6",
+      "",
+      1088
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "source/data/dumbsday-animatic6-clean.mp4",
+      "git merge -q --ff-only FETCH_HEAD 2>&1 | tail -2; git log --oneline -1; ls -la s",
+      "",
+      176
      ]
     ]
    },

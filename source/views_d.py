@@ -401,9 +401,9 @@ TIP_REFUSE = [True]     # a broken tipped head stops the drawing (tip_faults); t
 
 
 def _tips(j, sp, sp_draw, hv):
-    """True when this head is drawn tipped in 3D: the pose or the person asks (j['tip3d'] / sp['tip3d']; off for
-    every locked film) and the person has a solid turned head (turnhead)."""
-    if not (j.get('tip3d') or sp.get('tip3d')) or hv not in TIP_VIEWS:
+    """True when this head is drawn tipped in 3D: always, for a person with a solid turned head (turnhead) in a
+    view that tips (one kit route, 20 Dec: no per-pose or per-person switch)."""
+    if hv not in TIP_VIEWS:
         return False
     import turnhead as TH
     return sp_draw.get('who') in TH.PEOPLE or bool(sp_draw.get('kit_house'))   # (a house head turns by its own Person)
@@ -537,8 +537,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     view = VIEWS[view_deg]
     F.SIDE_ON[0] = view == 'side'                # the arm check reads a side-on arm as side-on (Open Wounds, 24 Nov)
     j = joints or standing(sp)
-    if sp.get('arm_depth'):                       # new films: a hand never inside the skull (Right first time, limit 2)
-        j = out_of_head(j, sp)
+    j = out_of_head(j, sp)                        # a hand never inside the skull (Right first time, limit 2)
     lean = j.get('lean', 0.0)
     if j.get('dz'):                              # the whole body moved forward (+) or back in its own frame (sitting.py:
         (ox, oy), _ = project((0.0, 0.0, j['dz']), view_deg)   # rising off a seat carries the hips over the feet)
@@ -572,9 +571,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     # DWP'd chat 8 (Sam, 3 Dec: "a clear barrier between the shoulder and the torso", the coach three-quarter, both
     # forearms forward on the desk): the far arm drawn behind her had the jumper's own outline run over the top of its
     # shoulder. j['over']: arms drawn after the body, with the one-outline join at the shoulder (limbs._fillet)
-    if sp.get('one_line'):                         # Sam, 8 Dec: every new film's people are built with the best kits, never an
-        j = dict(j)                                # opt-in: an arm beside the body is ALWAYS drawn after it with the one-outline
-        j['over'] = set(j.get('over', ())) | (set('LR') - behind)     # join (limbs._fillet), never as a separate piece
+    j = dict(j)                                    # Sam, 8 Dec: every person is built with the best kits, never an opt-in:
+    j['over'] = set(j.get('over', ())) | (set('LR') - behind)     # an arm beside the body is ALWAYS drawn after it
+    #                                                with the one-outline join (limbs._fillet), never a separate piece
     behind -= set(j.get('over', ()))
     if view in ('back', 'three_back'):            # hands in front of him: hidden by his back (Sam); three-quarter back
         behind |= {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10   # too (Job G: palms together
@@ -584,7 +583,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     # AFTER the back, joined at the shoulder with one outline, and then her back covers every part of it lying over
     # her body away from the shoulder (the forearm and hand are in front of her, so hidden): _cover_far_arm
     tucked = set()
-    if view == 'back' and sp.get('one_line'):
+    if view == 'back':
         tucked = {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10
                   and (sd not in behind or j2['wr' + sd][1] < j2['sh' + sd][1] + 40)}
         behind -= tucked
@@ -765,12 +764,11 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     life = sp.get('head_life')                    # head acting from the voice (headlife.py) or set by hand in the pose
     roll, nod = life.at_time(t) if life is not None and t is not None else (0.0, 0.0)
     roll, nod = roll + j.get('head_roll', 0.0), nod + j.get('nod', 0.0)
-    if sp.get('one_line'):                        # new films: the neck always shows (Coplifting chat 16)
-        nod, sp_draw['_eye_pitch'] = neck_nod(nod)
-        if sp_draw['_eye_pitch']:                 # the eyes look the rest of the way (the coloured part up or down)
-            import faces as _FA
-            share = max(-1.0, min(1.0, sp_draw['_eye_pitch'] / EYE_DEG))
-            sp_draw['gaze_dy'] = sp_draw.get('gaze_dy', 0.0) + share * 0.0508 * _FA.H / 1.8 * 0.85
+    nod, sp_draw['_eye_pitch'] = neck_nod(nod)    # the neck always shows (Coplifting chat 16)
+    if sp_draw['_eye_pitch']:                     # the eyes look the rest of the way (the coloured part up or down)
+        import faces as _FA
+        share = max(-1.0, min(1.0, sp_draw['_eye_pitch'] / EYE_DEG))
+        sp_draw['gaze_dy'] = sp_draw.get('gaze_dy', 0.0) + share * 0.0508 * _FA.H / 1.8 * 0.85
     if roll:                                      # tipped sideways about the top of the neck
         up_head = Rolled(up_head, roll, (hdx, -50.0 + sp_draw['head_dy']))
     tip = _tips(j, sp, sp_draw, hv)
@@ -800,10 +798,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     # faded to join a body the hair now covers). The hair is never an arm's body, and what the head paints is kept
     # (hair_box/hair_was) so an arm drawn over the head afterwards is whole (outline, no fade) where it crosses it.
     hair_box, hair_was = None, None
-    longish = sp_draw.get('hair') in LONG_HAIR or (sp_draw.get('kit_face') or {}).get('hair') in ('long', 'bob', 'curly')
     try:
-        if not longish and not sp.get('arm_depth'):
-            raise ValueError('no long hair')
         bx0, by0 = L0.P(hdx - 4.0 * sp_draw.get('hw', 70), -480.0)
         bx1, by1 = L0.P(hdx + 4.0 * sp_draw.get('hw', 70), 260.0)
         hair_box = tuple(int(v) for v in (max(0, min(bx0, bx1)), max(0, min(by0, by1)),
@@ -930,7 +925,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
                 draw(p, j2)
             if mine and sd in grip:                # a gripping hand is over what it holds
                 hand(p, j2, sd, sp, j2.get('hand', {}).get(sd, 'fist'))
-    if sp.get('arm_depth') and head_paint is not None and img.mode == 'RGBA':
+    if head_paint is not None and img.mode == 'RGBA':
         for sd in 'LR':                            # Right first time, limit 2: the rest of any arm in front of the face
             if sd in overed or sd in film_behind:  # an arm the film puts behind (Coplifting chat 16: the far
                 continue                           # arm to the top shelf was laid over his face, j['behind'] ignored)
@@ -952,7 +947,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     _props_over_head(img, p, j, j2, sp, held_behind)
     for draw in j.get('face_props', []):
         draw(p, j2)
-    if sp.get('one_line') and view in ('back', 'three_back'):   # last: after the arms, the neck's guard, the head
+    if view in ('back', 'three_back'):                          # last: after the arms, the neck's guard, the head
         for sd in 'LR':                                         # and any arm laid over it
             _shoulder_specks(img, p, j2, sd, sp)
     return j2

@@ -104,7 +104,7 @@ def _hair(img, p, f, L, sp, look):
         import hair3d
         hair3d.draw(img, p, f, hair3d.for_person(fc['cut'], sp), hc, [(x, y) for x, y, _, _ in TH.silhouette(f)])
         return
-    if style == 'bob' and fc.get('hair_solid'):                # DWP'd (Sam's 1 Y, 2 Dec): one 3D bob for every view
+    if style == 'bob' and not fc.get('hair_flat'):             # DWP'd (Sam's 1 Y, 2 Dec): one 3D bob for every view
         import bob3d
         bob3d.draw(img, p, f, L, hc, [(x, y) for x, y, _, _ in TH.silhouette(f)], curve(PP._outline(L), 4))
         return
@@ -147,18 +147,9 @@ def _hair(img, p, f, L, sp, look):
         if own and fc['hair'] == 'crop':                       # a crop's own texture, not long strands
             PP.crop_front(pen, f, L, hc, fill=False)
             return
-        if style == 'receding' and sp.get('turned_r6'):        # R6 fix chat 3: turnhead's own stubble
+        if style == 'receding':                                # R6 fix chat 3: turnhead's own stubble
             return
-        if style == 'receding':                                # Huang-derful (5 Dec, critique hunts 1 AND 2: the
-            for k in range(46):                                # fringe behind "reads as a grey beard or mask"): short
-                x0 = bx + rng.uniform(-0.5, 0.5) * H               # combed strokes all over it, so it reads as hair
-                y0 = f.top + rng.uniform(0.12, 0.66) * H
-                pen.line([(x0, y0), (x0 + rng.uniform(-2, 2), y0 + 0.07 * H)], dk(hc, 0.7), 1.3)
-            return
-        for k in range(14 if not st.get('curls') and not sp.get('turned_r6') else 0):   # R6: turnhead's own strands
-            u = rng.uniform(-0.42, 0.42)
-            x0, y0 = bx + u * H * 0.8, f.top - 0.36 * H + abs(u) * 0.2 * H
-            pen.line(open_curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
+        #                                                      R6: the fall's strands are turnhead's own
         if st.get('curls'):                                    # curls: little loops all over
             for k in range(40):
                 x, y = bx + rng.uniform(-0.5, 0.5) * H, f.top + rng.uniform(-0.45, 0.65) * H
@@ -172,7 +163,7 @@ def _hair(img, p, f, L, sp, look):
         TH.clipped(img, p, mask, strands)
     if st.get('pony'):                                         # a ponytail from the back of the head, a band round it
         x, y = bx, f.top + (0.36 if not fc.get('pony_high') else -0.12) * H   # GTA: a high ponytail (Lucia)
-        if sp.get('pony_edge') and yaw < 88:                   # crowd pool chat 1: turned less than side-on, the back of
+        if yaw < 88:                                           # crowd pool chat 1: turned less than side-on, the back of
             sil = TH.silhouette(f, 0.02)                       # the skull is behind the head, so the tail hangs from the
             v = min(max((y - f.top) / H, f.v0 + 0.05), f.v1 - 0.1)   # head's back edge, not over the cheek (new films)
             x = min((r for r in sil if r[3] == 'near'), key=lambda r: abs(r[2] - v))[0] + 0.03 * H
@@ -316,7 +307,7 @@ def seen(f, k=0.18):
 
 def _over(img, p, f, L, sp, view):
     g = sp['kit_face'].get('glasses')
-    if g and sp.get('turned_r6') and not sp['kit_face'].get('glasses_thick') and view in ('three', 'side', 'three_back'):
+    if g and not sp['kit_face'].get('glasses_thick') and view in ('three', 'side', 'three_back'):
         PP.glasses_turned(p, f, L, g, view)                    # R6: lenses, bridge and arms to the ears (one drawing)
     elif g and view in ('three', 'side'):
         PP._glasses(p, f, L, g)

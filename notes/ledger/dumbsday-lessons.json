@@ -11,6 +11,1518 @@
    "cost": 2.22,
    "notes": 0,
    "repeats": []
+  },
+  {
+   "date": "2026-12-20",
+   "chat": "7f4615a3",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.75,
+   "src": "estimate",
+   "sid": "session_01GznaAUAtuahiBzfzzwHhQE",
+   "steps": 160,
+   "hist_k": 294,
+   "kinds": {
+    "tool search": 41.1,
+    "renders": 0.8,
+    "pictures": 0.5,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "running checks and tools": 0.4,
+    "reading kit code": 0.4,
+    "reading notes": 0.1,
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 14.1,
+    "messages and reminders": 6.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 143,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 4,
+    "other": 13
+   },
+   "split": {
+    "usd": 10.0629,
+    "total": 10.0629,
+    "floor_k": 60,
+    "blocks": {
+     "carried history": 37.2,
+     "Claude's words": 25.3,
+     "start-up floor": 18.8,
+     "new writes": 18.7
+    },
+    "origins": {
+     "Claude's words": 46.9,
+     "result: tool search": 25.1,
+     "start-up floor": 18.8,
+     "messages and reminders": 8.3,
+     "result: pictures": 0.5,
+     "result: other": 0.2,
+     "result: renders": 0.1
+    },
+    "named": {
+     "reading kit code": 19.0,
+     "start-up reading (rules, tools, first files)": 18.8,
+     "writing code": 18.1,
+     "thinking": 17.9,
+     "commands": 9.2,
+     "our hooks (start-up, checks after each step)": 8.0,
+     "reading notes": 3.7,
+     "running checks and tools": 1.7,
+     "messages to Sam": 1.0,
+     "writing notes": 0.8,
+     "looking at pictures": 0.5,
+     "start-up and handover tools": 0.5,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "reading guides": 0.2,
+     "background-job notices": 0.1,
+     "the app's notices and reminders": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 50,
+    "work_pct": 0.65,
+    "reads": [
+     [
+      "source/people.py",
+      7.3,
+      0.2355
+     ],
+     [
+      "source/kitmarks.py",
+      2.5,
+      0.0879
+     ],
+     [
+      "notes/dumbsday-lessons.md",
+      2.3,
+      0.083
+     ],
+     [
+      "source/people_before.py",
+      1.9,
+      0.0559
+     ],
+     [
+      "source/freeze.py",
+      1.5,
+      0.051
+     ],
+     [
+      "source/kittests_store.py",
+      1.4,
+      0.0492
+     ],
+     [
+      "source/limbs.py",
+      1.5,
+      0.0442
+     ],
+     [
+      "source/kittests.py",
+      1.1,
+      0.0384
+     ],
+     [
+      "source/bodyshape.py",
+      0.8,
+      0.023
+     ],
+     [
+      "source/kittests_houseline.py",
+      0.8,
+      0.0213
+     ],
+     [
+      "source/kittests_bob.py",
+      0.8,
+      0.0213
+     ],
+     [
+      "source/body.py",
+      0.6,
+      0.0202
+     ],
+     [
+      "source/hair3d.py",
+      0.6,
+      0.0201
+     ],
+     [
+      "source/acting.py",
+      0.6,
+      0.0201
+     ],
+     [
+      "source/film_engine.py",
+      0.6,
+      0.0187
+     ],
+     [
+      "source/waivers.py",
+      0.6,
+      0.0183
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.0175
+     ],
+     [
+      "notes/huang.md",
+      0.3,
+      0.0115
+     ],
+     [
+      "source/dumbsday.py",
+      0.3,
+      0.0098
+     ]
+    ],
+    "base_pct": 17.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 9,
+     "guides": 1,
+     "shared:kittests_store.py": 1,
+     "shared:kittests.py": 6,
+     "shared:kitmarks.py": 2,
+     "shared:people.py": 20,
+     "other": 44,
+     "shared:freeze.py": 3,
+     "shared:hair3d.py": 2,
+     "shared:body.py": 2,
+     "shared:acting.py": 3,
+     "shared:film_engine.py": 2,
+     "shared:waivers.py": 1,
+     "shared:bodyshape.py": 2,
+     "shared:limbs.py": 10,
+     "shared:dumbsday.py": 2,
+     "shared:people_before.py": 2,
+     "shared:views_b.py": 5,
+     "shared:bob3d.py": 3,
+     "shared:views.py": 1,
+     "shared:kittests_houseline.py": 1,
+     "shared:views_c.py": 2,
+     "shared:views_d.py": 2,
+     "shared:turnhead.py": 7,
+     "shared:people_turned.py": 1,
+     "shared:people_famous.py": 1,
+     "shared:faces.py": 1,
+     "shared:facehouse_c.py": 1,
+     "shared:facehouse_b.py": 1,
+     "shared:castsheet.py": 1,
+     "shared:kittests_dumbsday_lessons.py": 2,
+     "shared:cloth.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAVfGVeUBeuUB21xTMm --film dumbsda",
+      "",
+      4507
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md",
+      "^## \\|^### ",
+      "",
+      1011
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md guides/job-packs.md",
+      "Tool job\\|A tool job",
+      "",
+      9207
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 129,175p guides/job-packs.md; git fetch origin claude/create-claude-md-oe",
+      "",
+      1947
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "source/data notes/next-jobs.md",
+      "old_sides_only_for_finished_films",
+      "",
+      265
+     ],
+     [
+      5,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py",
+      "sed -n 300,460p source/kittests_store.py",
+      "",
+      5536
+     ],
+     [
+      6,
+      "other",
+      "shared:kittests.py",
+      "source/kittest*.py source/kittests.py source/data notes/*.md",
+      "^def \\|argparse\\|sys.argv",
+      "",
+      2509
+     ],
+     [
+      7,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py",
+      "waive\\|WAIVE",
+      "",
+      4368
+     ],
+     [
+      8,
+      "other",
+      "shared:kitmarks.py",
+      "notes/*.tsv source/data/*.* source/kitmarks.py",
+      "old_sides",
+      "",
+      10050
+     ],
+     [
+      9,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py old_sides_only_for_finished_films --verbo",
+      "",
+      336
+     ],
+     [
+      10,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^[A-Z_0-9]* *= *\\(frozenset\\|set\\|(\\|{\\|\\[\\)",
+      "",
+      6237
+     ],
+     [
+      11,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 220,312p source/people.py; sed -n 1095,1185p source/people.py",
+      "",
+      7283
+     ],
+     [
+      12,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1100,1150p source/people.py # all",
+      "",
+      3322
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/*.py source/kittests source/people_before source/.*_test",
+      "['\\",
+      "",
+      1119
+     ],
+     [
+      14,
+      "other",
+      "shared:people.py",
+      "source/*.py source/kittests source/people_before source/people.py",
+      "['\\",
+      "",
+      5936
+     ],
+     [
+      15,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 1,80p source/freeze.py | head -90; python3 -c \" import sys; sys.path.inse",
+      "",
+      6049
+     ],
+     [
+      16,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py",
+      "BEFORE_SOLID_HAIR",
+      "",
+      4326
+     ],
+     [
+      17,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/acting.py source/*.py",
+      "FILMS_BEFORE_SET",
+      "",
+      4810
+     ],
+     [
+      18,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/data/freeze/films.json",
+      "^SHELVED",
+      "",
+      597
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "notes/huang.md notes/*.md source/data/freeze/films.json",
+      "huwbris\\|^vance\\|open_wounds\\|^huang",
+      "",
+      1398
+     ],
+     [
+      20,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py source/people_before.py source/kittests*.py",
+      "BEFORE_[A-Z_0-9]*\\|FILMS_BEFORE_SET\\|new_film_flags\\|NEW_FILM_KEYS",
+      "",
+      837
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "source/data",
+      "nproc && git worktree add -q /tmp/claude-0/s/483353635731/scratchpad/base HEAD 2",
+      "",
+      41
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "^!!",
+      "",
+      108
+     ],
+     [
+      25,
+      "other",
+      "shared:body.py",
+      "source/body.py source/bodyshape.py source/cover.py source/film_engine.py source/",
+      "BEFORE_\\|NEW_FILM",
+      "",
+      2525
+     ],
+     [
+      26,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/film_engine.py source/hair3d.py source/huang_hair3d.py s",
+      "BEFORE_\\|NEW_FILM\\|uses_set\\|new_film_flags",
+      "",
+      1615
+     ],
+     [
+      27,
+      "other",
+      "shared:film_engine.py",
+      "source/*.py source/film_engine.py",
+      "import huang_hair3d\\|huang_hair3d",
+      "",
+      2371
+     ],
+     [
+      28,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py source/people_before",
+      "def seat_body",
+      "",
+      1757
+     ],
+     [
+      29,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "def mark\\b\\|def mark(",
+      "",
+      2808
+     ],
+     [
+      30,
+      "other",
+      "shared:waivers.py",
+      "source/waivers.py",
+      "sed -n 1,25p source/waivers.py | head -30",
+      "",
+      2355
+     ],
+     [
+      31,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def person\\|^def load\\|^def install\\|^def member\\|^def crowd_person\\|^def parse",
+      "",
+      1218
+     ],
+     [
+      32,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py",
+      "'_new'\\|\\",
+      "",
+      1669
+     ],
+     [
+      33,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 915,1085p source/people.py # all",
+      "",
+      10240
+     ],
+     [
+      34,
+      "other",
+      "shared:bodyshape.py",
+      "source/bodyshape.py",
+      "sed -n 36,50p source/bodyshape.py; sed -n 400,445p source/bodyshape.py",
+      "",
+      3017
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^FAIL",
+      "",
+      65
+     ],
+     [
+      36,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "R22\\[0\\]\\|ONE_LINE\\b\\|\\.on\\b\\|self\\.r22",
+      "",
+      5861
+     ],
+     [
+      37,
+      "other",
+      "shared:dumbsday.py",
+      "source/dumbsday*.py source/dumbsday.py",
+      "^def \\|__main__",
+      "",
+      1370
+     ],
+     [
+      38,
+      "other",
+      "shared:dumbsday.py",
+      "source/dumbsday.py",
+      "^DURATION\\|^SHOTS\\|duration",
+      "",
+      1316
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/483353635731/scratchpad/tools && cat > /tmp/claude-0/s/",
+      "",
+      87
+     ],
+     [
+      41,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 244,250p source/people.py; sed -n 300,306p source/people.py",
+      "",
+      996
+     ],
+     [
+      42,
+      "other",
+      "shared:people_before.py",
+      "source/people_before.py source/*.py",
+      "people_before",
+      "",
+      4121
+     ],
+     [
+      43,
+      "other",
+      "shared:people_before.py",
+      "source/people_before.py",
+      "sed -n 40,99p source/people_before.py",
+      "",
+      3594
+     ],
+     [
+      44,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/castsheet.py source/people.py source/brexit_is_done.py ",
+      "people_before",
+      "",
+      945
+     ],
+     [
+      45,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py",
+      "def _tiles",
+      "",
+      1355
+     ],
+     [
+      46,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views*.py source/sitting*.py",
+      "^def person",
+      "",
+      176
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "source/views*.py source/*.py",
+      "def person\\b\\|def person(",
+      "",
+      573
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "knee_cloth\\|tip3d\\|turned_r6",
+      "",
+      1065
+     ],
+     [
+      49,
+      "other",
+      "shared:kittests_houseline.py",
+      "source/kittests_houseline.py source/kittests_bob.py",
+      "sed -n 270,330p source/kittests_houseline.py; sed -n 400,440p source/kittests_bo",
+      "",
+      6122
+     ],
+     [
+      50,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "real_tie\\|one_line",
+      "",
+      535
+     ],
+     [
+      51,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 140,160p source/limbs.py; sed -n 280,286p source/limbs.py; sed -n 372,400",
+      "",
+      3562
+     ],
+     [
+      52,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 455,520p source/limbs.py",
+      "",
+      4814
+     ],
+     [
+      53,
+      "other",
+      "shared:limbs.py",
+      "source/*.py source/limbs.py",
+      "ONE_LINE\\[\\|R22\\[\\|limbs\\.ONE_LINE\\|limbs\\.R22\\b\\|BIG_ONLY\\|\\bdrawn\\b",
+      "",
+      2591
+     ],
+     [
+      54,
+      "other",
+      "shared:limbs.py",
+      "source/*.py source/limbs.py",
+      "ONE_LINE\\[\\|\\.R22\\[\\|BIG_ONLY",
+      "",
+      1405
+     ],
+     [
+      55,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 578,628p source/limbs.py",
+      "",
+      3574
+     ],
+     [
+      57,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "ONE_LINE\\|R22\\[\\|drawn\\.\\|drawn =\\|BIG_ONLY\\|tables:",
+      "",
+      632
+     ],
+     [
+      58,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "drawn\\b",
+      "",
+      2147
+     ],
+     [
+      59,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "_big\\b\\|def _big\\|busy",
+      "",
+      1050
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "for spec in views_c.py:314:324 views_c.py:585:590 views_d.py:400:410 views_d.py:",
+      "",
+      6674
+     ],
+     [
+      61,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py",
+      "sed -n 324,330p source/views_c.py; sed -n 808,812p source/views_d.py",
+      "",
+      771
+     ],
+     [
+      62,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py",
+      "turned_r6",
+      "",
+      1686
+     ],
+     [
+      63,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views_c.py",
+      "tip3d\\|one_line\\|arm_depth\\|turned_r6",
+      "",
+      1713
+     ],
+     [
+      64,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "longish",
+      "",
+      6823
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "source/*.py source/turnhead",
+      "NEW\\[0\\]",
+      "",
+      2
+     ],
+     [
+      66,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "NEW\\[0\\]",
+      "",
+      721
+     ],
+     [
+      67,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 398,404p source/turnhead.py; echo ==; sed -n 834,940p source/turnhead.py;",
+      "",
+      6187
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "sed -n 64,72p /tmp/claude-limits/print-6497-27259.txt",
+      "",
+      438
+     ],
+     [
+      69,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 896,920p source/turnhead.py",
+      "",
+      1344
+     ],
+     [
+      70,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      ",",
+      "",
+      268
+     ],
+     [
+      71,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "\nassert s.count(a)==1; s=s.replace(a,b)\na=",
+      "",
+      703
+     ],
+     [
+      72,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_parts.py source/people_turned.py",
+      "\nb=",
+      "",
+      2463
+     ],
+     [
+      73,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "python3 - <<'EOF' p='source/people_turned.py'; s=open(p).read() a=\"\"\" for k in r",
+      "",
+      221
+     ],
+     [
+      74,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/solid_seat.py source/hair3d.py source/bodyshape.p",
+      "def upgrade",
+      "",
+      1961
+     ],
+     [
+      75,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/facehouse_b.py source/faces.py source/facehouse.py",
+      "grin_scaled\\|def .*scaled",
+      "",
+      329
+     ],
+     [
+      76,
+      "other",
+      "shared:faces.py",
+      "source/*.py source/faces.py",
+      "house_mouth(",
+      "",
+      599
+     ],
+     [
+      77,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/faces.py",
+      "sed -n 557,562p source/facehouse_c.py; sed -n 744,750p source/faces.py",
+      "",
+      1095
+     ],
+     [
+      78,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/faces.py source/people.py",
+      "python3 - <<'EOF' def edit(p, pairs): s=open(p).read() for a,b in pairs: assert ",
+      "",
+      2851
+     ],
+     [
+      79,
+      "other",
+      "shared:people.py",
+      "source/people.py notes/one-route-kit.md",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() def rep(a,b): global s ",
+      "",
+      1933
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "source/*.py source/people_before",
+      "STAND_BODY\\|seat_r7(",
+      "",
+      584
+     ],
+     [
+      81,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "crowd_defaults\\|crowd_sex\\|crowd_pool\\|'seat_r7'\\|seat_old\\|pony_edge\\|_new'",
+      "",
+      3422
+     ],
+     [
+      82,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 318,340p source/people.py; echo ==; sed -n 446,466p source/people.py; ech",
+      "",
+      3361
+     ],
+     [
+      83,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "awk 'NR>=321 && NR<=445 && /^def |^[A-Z_]+ =|^# /{print NR\": \"$0}' source/people",
+      "",
+      1048
+     ],
+     [
+      84,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      ")\ns=s[:i]+'''def varied(d, m, i):\n    ",
+      "",
+      19
+     ],
+     [
+      85,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 972,1060p source/people.py",
+      "",
+      5440
+     ],
+     [
+      86,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "\n    out = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'c",
+      "",
+      2950
+     ],
+     [
+      87,
+      "other",
+      "shared:people.py",
+      "source/people.py source/limbs.py source/turnhead.py source/views_c.py source/vie",
+      ",",
+      "",
+      956
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "^>",
+      "",
+      309
+     ],
+     [
+      89,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/views_d.py source/bob3d.py source/hair3d.py source/hua",
+      "hair_solid",
+      "",
+      884
+     ],
+     [
+      90,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py source/people_parts.py source/people_turned.py source/huang_hair",
+      "huang_hair3d",
+      "",
+      3600
+     ],
+     [
+      91,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py source/people_parts.py source/people_turned.py source/hair3d.py ",
+      "seat_r7\\|seat_old\\|pony_edge",
+      "",
+      2201
+     ],
+     [
+      92,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/castsheet.py",
+      "sed -n 328,350p source/views_b.py; sed -n 850,885p source/castsheet.py; sed -n 9",
+      "",
+      4174
+     ],
+     [
+      93,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/people_parts.py source/sitting_b.py source/people_turne",
+      "sed -n 66,72p source/views_b.py; sed -n 452,456p source/views_b.py; sed -n 1584,",
+      "",
+      4318
+     ],
+     [
+      94,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/people_parts.py source/sitting_b.py source/people_turne",
+      "seat_r7\\|pony_edge",
+      "",
+      121
+     ],
+     [
+      95,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/cover.py source/onepart.py source/seenchecks.py",
+      "sed -n 970,978p source/acting.py; sed -n 1112,1117p source/acting.py; sed -n 140",
+      "",
+      4406
+     ],
+     [
+      96,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/cover.py source/onepart.py source/seenchecks.py source/f",
+      "undefined\\|people'",
+      "",
+      124
+     ],
+     [
+      97,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/*.py source/people_before.py source/kittests",
+      "people_before",
+      "",
+      1621
+     ],
+     [
+      99,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "python3 - <<'EOF' p='source/views_b.py'; s=open(p).read() a=\"\"\"# On for every ne",
+      "",
+      42
+     ],
+     [
+      101,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_dumbsday_lessons.py",
+      "sed -n 191,235p source/kittests.py; sed -n 1,40p source/kittests_dumbsday_lesson",
+      "",
+      4705
+     ],
+     [
+      102,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/people.py",
+      "^def _setup",
+      "",
+      2848
+     ],
+     [
+      103,
+      "other",
+      "shared:bodyshape.py",
+      "source/dumbsday*.py source/bodyshape.py",
+      "\\.person(\\|crowd_person\\|pooled(",
+      "",
+      1277
+     ],
+     [
+      104,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "def r22_arm_w",
+      "",
+      902
+     ],
+     [
+      105,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "unused\\|unable",
+      "",
+      31
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      107
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "/tmp/claude-0/s/483353635731/scratchpad/base/notes/logs/",
+      "head -3 /tmp/claude-0/s/483353635731/scratchpad/lock-base.log; ls /tmp/claude-0/",
+      "",
+      180
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "story/dumbsday-people.txt",
+      "^# \\|crowd:",
+      "",
+      5525
+     ],
+     [
+      109,
+      "other",
+      "shared:kittests_dumbsday_lessons.py",
+      "source/kittests_dumbsday_lessons.py source/kittests_store.py",
+      "^import\\|^from",
+      "",
+      1817
+     ],
+     [
+      110,
+      "other",
+      "shared:kittests_dumbsday_lessons.py",
+      "source/kittests_dumbsday_lessons.py notes/dumbsday-lessons.md",
+      "^import subprocess",
+      "",
+      137
+     ],
+     [
+      111,
+      "other",
+      "film notes",
+      "../story/dumbsday-people.txt",
+      "cd /home/user/Animation-/source && time timeout 900 python3 -c \" import kittests",
+      "",
+      705
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/claude-0/s/483353635731/scratchpad/probe-old.txt; cd /home/user/Ani",
+      "",
+      894
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "SAME_BEFORE\\|posecheck.BEFORE\\|COVER_BEFORE\\|\\bBEFORE\\b",
+      "",
+      1131
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "COVER_BEFORE\\|SAME_BEFORE\\|posecheck.BEFORE\\|PC.BEFORE",
+      "",
+      2899
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "sed -n 648,656p preflight.py; sed -n 505,511p preflight.py",
+      "",
+      1130
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "undefined",
+      "",
+      176
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md notes/learn/dumbsday-lessons/route-probe-before.json",
+      "s nods drew bald crowns); people_before is loaded\n    only by finished films",
+      "",
+      31
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='kitmarks.py'; s=open(p).read() def rep(a,b): global s asser",
+      "",
+      31
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "BEFORE_[A-Z0-9_]*\\|new_film_flags\\|NEW_FILM_KEYS\\|SEAT_BODY\\|STAND_BODY\\|\\.seat_",
+      "",
+      751
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "kittests.py",
+      "",
+      54
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "hair_solid\\|BEFORE_BOB\\|BEFORE",
+      "",
+      457
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='kittests_bob.py'; s=open(p).read() s=s.replace(\"\"\" assert s",
+      "",
+      832
+     ],
+     [
+      127,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "coplifting\\|vetoed\\|huangderful\\|dwpd\\|disgraced",
+      "",
+      772
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -c 400 /tmp/claude-0/s/483353635731/scratchpad/base-run.txt; ech",
+      "",
+      651
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "^def seated_r7_switch",
+      "",
+      3416
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "",
+      "^def seated_r7_switch",
+      "",
+      2156
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "sed -n 167,190p kittests.py",
+      "",
+      1119
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "source/data/seated-legs-ref.json",
+      "^def .*(sp, j, view\\|^def _r7_on\\|^def uses_r7\\|^def .*r7.*(sp, j",
+      "",
+      31
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "sed -n 60,66p views_b.py",
+      "",
+      491
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "SEATED_R7_VIEWS =",
+      "",
+      195
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/ import views_b as VB\\n//\" kittests_houseline.py && python3 - <<'EOF' ",
+      "",
+      212
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "^FAIL|failed|KNOWN",
+      "",
+      51
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "",
+      "kittests.py",
+      "",
+      657
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/483353635731/scratchpad && join <(awk '{print $1, $3}' lock-b",
+      "",
+      131
+     ],
+     [
+      144,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "[k]ittests.py",
+      "",
+      2
+     ],
+     [
+      145,
+      "other",
+      "shared:kittests.py",
+      "notes/dumbsday-lessons.md notes/learn/dumbsday-lessons/route-probe-before.json s",
+      "s old/new\n  pairs; named_lines_shared_inputs_milburn moves to freeze recut (draw",
+      "",
+      305
+     ],
+     [
+      146,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md notes/learn/dumbsday-lessons/route-probe-before.json",
+      "git add -A source notes/dumbsday-lessons.md notes/learn/dumbsday-lessons/route-p",
+      "",
+      1315
+     ],
+     [
+      148,
+      "other",
+      "other",
+      "",
+      "sleep 5; cd /home/user/Animation- && git push -u origin claude/dumbsday-lessons-",
+      "",
+      169
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..FE",
+      "",
+      375
+     ],
+     [
+      150,
+      "other",
+      "other",
+      "",
+      "^??",
+      "",
+      136
+     ],
+     [
+      151,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py source/facehouse_c.py source/gown.py",
+      "^+",
+      "",
+      152
+     ],
+     [
+      152,
+      "other",
+      "other",
+      "",
+      "git push -q origin HEAD:claude/dumbsday-lessons-chat2 2>&1 | tail -1; git push o",
+      "",
+      63
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^FAIL\\|^ok\\|^FAIL ",
+      "",
+      53
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "kittests.py --jobs",
+      "",
+      133
+     ],
+     [
+      155,
+      "other",
+      "other",
+      "",
+      "[k]ittests.py --jobs",
+      "",
+      742
+     ],
+     [
+      156,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/483353635731/scratchpad && wc -l < lock-new.log; join <(awk '",
+      "",
+      129
+     ],
+     [
+      159,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md",
+      "10 of 24\\|10 that differ",
+      "",
+      239
+     ],
+     [
+      160,
+      "other",
+      "other",
+      "",
+      "kittests.py --jobs",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

@@ -552,11 +552,10 @@ def zip_top(img, p, sp, t):
 def _rib_hem(p, sp):
     """A tracksuit top's ribbed waistband: a darker band across the hem with a few ribs (Patriots 5, Danny)."""
     top, b = sp['jacket'], sp.get('bottom', 505)
-    if sp.get('one_line'):                        # a new film: cut from the body's own outline (_rib_band)
-        import limbs
-        body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
-        if body is not None:
-            return _rib_band(p, sp, body, top, b)
+    import limbs                                  # cut from the body's own outline (_rib_band)
+    body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+    if body is not None:
+        return _rib_band(p, sp, body, top, b)
     # the band is the hem of this top: exactly as wide as the top's own outline there (Patriots 5 chat 7, note 11:
     # a fixed 0.98 of the shoulders stuck out past both sides as a bar, most of all seated, where the hem rises to
     # the narrow lap; kittest rib_hem_inside_top)

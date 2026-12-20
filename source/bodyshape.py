@@ -40,8 +40,8 @@ turned numbers are the ones views_c drew by name, so every finished film draws e
 196 drawings, 18 Dec). The fifteen new shapes (Sam's sheet, 17 Dec) carry their side depths as a few numbers and are
 drawn by the step 1 tools (notes/proposals/body-shapes/trial/learn.py, moved here): the turned outline from width AND
 depth, the arms round the body in any pose, men's legs out to the hem, the seated legs and seat from the table. Those
-tools run only for a person carrying the new-film switch 'body_r1' (people.NEW_FILM_KEYS; films cast before 18 Dec
-are in people.BEFORE_BODY_R1).
+tools run for every person whose build is one of the new shapes (one kit route, 20 Dec: no film keeps the older
+drawing of a new shape).
 
 A body line names a shape by its word: `body: 1.80 m, man, build heavy` (the man's 'heavy': 'm_heavy');
 `build female`, `straight`, `stout`, `man`, `woman` are the older builds, as before.
@@ -409,7 +409,7 @@ def legs_out(j, sp, V, B):
 def fit_pose(sp, joints, V, B):
     """views.person's pose for a new film's described body: legs under the hem, arms round the body. The joints
     handed in are never changed (a copy)."""
-    if not sp.get('body_r1') or not of(sp) or not of(sp).get('r1'):
+    if not of(sp) or not of(sp).get('r1'):
         return joints
     j = dict(joints) if joints is not None else dict(V.standing(sp), _hang=True)
     j = legs_out(j, sp, V, B)
@@ -421,7 +421,7 @@ def seat_build(sp, b):
     """solid_seat.build for a new film's new shape: the house 3D weight (route T: the table thickens, below); the
     jacked shapes' own 3D muscle number (the one place the blind judge kept route M)."""
     desc = of(sp)
-    if sp.get('body_r1') and desc and desc.get('r1') and MH_MUSCLE and desc.get('muscle'):
+    if desc and desc.get('r1') and MH_MUSCLE and desc.get('muscle'):
         b = dict(b, muscle=desc['mh'][1])
     return b
 
@@ -430,7 +430,7 @@ def seat_scale(sp):
     """(legs, hips, seat) scale of the seated 3D body for a new film's new shape over the average man's or slim
     woman's (route T, step 1's blind judge); None: as built."""
     desc = of(sp)
-    if not (sp.get('body_r1') and desc and desc.get('r1')):
+    if not (desc and desc.get('r1')):
         return None
     ref = NEW['m_average'] if desc['sex'] == 'man' else NEW['w_slim']
     lk = float(sp.get('leg_k', desc.get('leg_k', 1.0))) / (1.0 if desc['sex'] == 'man' else 0.9)

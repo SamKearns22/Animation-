@@ -223,12 +223,8 @@ def faults_of(a, o, ops, sp, where=''):
 
 
 def part_faults(film, who=None, cast=None):
-    """Every person of a new film's cast in five turns: the two faults above, one line each. Films made before the
-    one-part tools (people.BEFORE_ONE_LINE) keep their drawing and are not asked."""
-    import people
+    """Every person of a film's cast in five turns: the two faults above, one line each."""
     import castsheet
-    if film in people.BEFORE_ONE_LINE:
-        return []
     PP = None
     if cast is None:
         cast, PP = castsheet._setup(film, who)
