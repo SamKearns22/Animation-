@@ -230,7 +230,7 @@ def _speaker():
     import people
     casts = CC.cast('A', who=('speaker',))
     people.install(casts)
-    return casts['speaker']
+    return people.seat_body(casts['speaker'])     # the seated body tool (build chat 14: the kit refuses the old legs)
 
 
 def arm_out(sp, j, side='R'):
@@ -287,13 +287,17 @@ def chair_boxes(seat, j):
 def speaker_chair():
     """The Speaker's chair from commons_set.speaker_parts, as the sitting kit's Seat (kit units, ~0.00152 m each,
     seat heights in our people's proportions as sitting.Seat does: a real 0.45 m chair is 0.40 m here): the seat 0.50 m
-    over the dais (290), 0.62 m deep, the arms 0.30 m over the seat; green leather. Its WIDTH at true size (1.0 m
-    between the padded arms: half 0.5 m = 329 units; widths are not scaled as heights are): drawn narrower (0.29 m)
-    the gown's sides and the sleeves came to rest on the arms and were dragged and crumpled by them as he stood (chair
-    test v1, chat 9)."""
+    over the dais (290), 0.62 m deep; green leather. The arms are the room's tall wings (commons_set.chair_wing, build
+    chat 14, Sam's Y: camera 5's still): their top WING_TOP, 0.50 m over the seat (329; arm heights at true size, as
+    before). Its WIDTH at true size (widths are not scaled as heights are): the gap between the wings 0.84 m, half
+    W_IN 0.42 m = 276 units (it was 1.0 m; drawn narrower still, 0.29 m, the gown's sides and the sleeves came to rest
+    on the arms and were dragged and crumpled by them as he stood: chair test v1, chat 9)."""
     import sitting as ST
+    import views as V
     import commons_set as CS
-    return ST.Seat('armchair', h=290, front=205, rear=-205, width=325, arms=197, back_top=620, back_z=-96, cushion=18,
+    seat_top = 0.80                                    # commons_set.speaker_parts: the seat's top over the floor
+    return ST.Seat('armchair', h=290, front=205, rear=-205, width=round(CS.W_IN / V.M_PER_UNIT),
+                   arms=round((CS.WING_TOP - seat_top) / V.M_PER_UNIT), back_top=620, back_z=-96, cushion=18,
                    col=CS.GREEN, top=CS.GREEN_L)
 
 
