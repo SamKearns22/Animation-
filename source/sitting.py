@@ -153,6 +153,35 @@ class Seat:
         """The seat's top in the body frame of a seated person."""
         return V.HIP_Y + SIT - self.cushion
 
+    def solids(self, j):
+        """The chair's solid parts in the body frame of pose j (kit units; (centre, half sizes) boxes, as cloth.Frame
+        takes), from the SAME numbers draw() uses, so cloth rests on what is drawn and never passes through it (Sam,
+        House of Commons note 8, 20 Dec: "Gown clips through chair": the solids had been set by hand beside the
+        drawing). Follows the body's travel (bob, dz) as draw() does. Armchair, stool, plastic and cot kinds."""
+        bob, dz = j.get('bob', 0.0), j.get('dz', 0.0) - j.get('roll', 0.0)
+        sh = -dz
+        floor = FLOOR - bob
+        top = floor - self.h
+        w = self.width
+        zc, zh = (self.front + self.rear) / 2 + sh, (self.front - self.rear) / 2
+        out = []
+
+        def bx(x0, x1, y0, y1, z0, z1):
+            out.append((((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), ((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2)))
+        base = w + 50 if self.kind == 'armchair' else w
+        bx(-base, base, top, floor - (30 if self.kind == 'armchair' else 0), zc - zh, zc + zh)    # seat and base
+        if self.back_top:
+            bz = -78 if self.kind in ('office', 'plastic') else -86
+            bz = min(bz, j.get('_back_face', bz))
+            thick = 28 if self.kind in ('office', 'plastic') else 60
+            bw = w - 10 if self.kind in ('office', 'plastic') else w + 50
+            bx(-bw, bw, top - self.back_top, top - 8, bz - thick + sh, bz + sh)
+        if self.arms:
+            for sx in (-1, 1):
+                x0, x1 = sorted((sx * w, sx * (w + 50)))
+                bx(x0, x1, top - self.arms, top + 10, zc - zh, zc + zh)
+        return out
+
     def draw(self, p, view, j, layer):
         if self.kind == 'desk':
             return self.as_desk.draw(p, view, j, layer, seat_frame=True)
@@ -210,11 +239,15 @@ class Seat:
                 def arm(p, sx=sx):
                     x0, x1 = sorted((sx * w, sx * (w + 50)))
                     _box(p, yaw, x0, x1, top - self.arms, top + 10, self.rear, self.front, c, ct, 0, sh)
+                arm.chair_arm = True
                 parts.append((_depth(sx * (w + 25), (self.rear + self.front) / 2 + sh, yaw), 'auto', arm))
         for d, fixed, fn in sorted(parts, key=lambda q: q[0]):
             lay = fixed if fixed != 'auto' else ('mid' if d > 70 else 'pre')
             if lay == layer:
                 fn(p)
+                over = j.get('_chair_over')
+                if lay == 'mid' and over is not None and getattr(fn, 'chair_arm', False):
+                    over.append(fn)          # cloth.person draws it again over cloth lying inside the chair
 
 
 class Desk:

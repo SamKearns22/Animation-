@@ -514,8 +514,29 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
   (f) the chair is the kit's armchair in green, not the Speaker's tall carved chair (commons_set draws that in the
   room; the test has no room behind him).
 - Price: this chat about 3% of a week (gown critique + fix, three chair test runs of ~5 min each).
+### Sam's notes 8 and 9 on the chair test v1 (same chat, after the handover; he said "Once fixed continue build")
+- Note 8 "Gown clips through chair, it is drawn over chair": sitting.Seat.solids(j) gives the chair's solids from
+  the numbers that draw it; cloth.person(under=fn) draws cloth lying inside the chair, then the chair's near arm
+  again (Seat.draw lists its mid-layer arms in j['_chair_over']), then the rest; gown.inside_chair(seat, j) marks it.
+- Note 9 "It is moving without reason when he's sat down": cause found: the gown was squeezed between his body's
+  solids and the chair's (the chair back 4 units INTO his back; thighs into the seat) and was pushed back and forth.
+  cloth.py: GRIP (0.55: sliding cloth on a solid loses that share of its speed a step), STICK/STICK_TAUT (static
+  friction unless pulled taut), cloth held still where sat on; gown.BACK_FACE -102 (chair back behind him, drawn
+  and solid); the clip starts after he sits down in the gown with 3.7 s to settle; gown.still_faults(): a check
+  that each cloth moves under 1.5 units between drawings once the body has held still 1.2 s (prints the fault).
+  Final run: no still faults. Kit tests touching cloth and sitting pass; `cloth.py test` unchanged.
+- Also: he steps 0.5 m forward off the chair after standing (and back before sitting): standing where he rose,
+  the gown's back lay on the seat and over the chair arm and he looked cut off at the hips.
+- Clip: animations/commons-speaker-chair-test-v2.mp4 (11 s; drawn smaller and left of centre so the "Order" hand stays in the picture).
+- STILL WRONG (next chat): (a) standing, a fold of the gown's left side sticks out sideways at hand height (the
+  hem corner held at y 565, x -420 at 6 s: folded up on itself after the sit-down, no self-collision; not near any
+  solid; the bend threads may lock the fold); write a check (a hem point far above where it hangs when settled
+  standing) into gown/cloth first, then fix; (b) sleeves overstretch (40-77%) while he rises (2.6-3.0 s) and sits
+  (8-9 s), sleeveR 7% with the arm out; (c) the head bow (head_dy 30) barely reads; (d) no papers; (e) glasses not
+  lowered for the look over them; (f) the chair is the kit armchair in green, not the Speaker's carved chair; (g)
+  the test camera follows him, so the chair slides back as he steps forward (test framing only).
+- Price: chat 9 in all about 7% of a week (twelve test runs of ~8 min). The Commons set: about 24% so far.
 ### Next chat (build chat 10; Opus high)
-1. Sam's answers in chat 9's messages (the chair test clip and gown sheet v2; ignore chat 9's repeat of the guard
-   question: already Y).
-2. Fix the chair test's (a)-(c) in the tools (gown/sitting), then (d) papers, (e) lowered glasses; re-run, look at
-   phone size and full size; gown critique hunt 2 on the fixed sheet and the test frames together.
+1. Sam's answers in chat 9's messages after the v2 clip.
+2. Fix (a) and (b) in the tools (a check first for each), then (c)-(e); re-run; look at phone size and full size;
+   gown critique hunt 2 on the fixed sheet and the test frames together. GOWN_SIMS=FILE keeps the cloth to study.

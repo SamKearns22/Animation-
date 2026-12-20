@@ -62,6 +62,14 @@ SUB = 10                    # steps per drawing at 24 a second (1/240 s): stiff 
 STRAIN_CAP = 0.035          # no thread solved past 3.5% over its length (_limit), under STRETCH_MAX's fault line
 STRETCH_MAX = 0.06          # a thread drawn more than 6% over its length is a fault (rubber or tearing)
 CONTACT_KEEP = 0.3          # the share of a body's push on the cloth kept as the cloth's own speed
+GRIP = 0.55                 # cloth sliding on a solid box (a seat, a chair arm) loses this share of its speed each step
+#                             (0.85 held it like mud: the gown dragged back across the seat as he stepped off)
+#                             (wool on leather or oak grips); cloth caught BETWEEN the body and a box (sat on, leant
+#                             on) is held still: both pushed it each step and it shook while the man sat still (Sam,
+#                             House of Commons note 9, 20 Dec: "It is moving without reason when he's sat down")
+STICK_TAUT = 0.01           # ... unless a thread through it is pulled more than 1% over its length
+STICK = 0.08                # m/s: cloth resting on a box slower than this sticks (static friction); without it, gown
+#                             hanging over a chair arm crept off it for 4 s after he sat (the note's "moving")
 SQUEEZE = 0.3               # a thread squeezed pushes back this share as hard as one stretched (cloth bunches)
 JUMP_MAX = 0.6              # a point moving more than this (m) further in one drawing than its pin did: exploded
 SKIN = 0.012                # cloth lies this far off the body's solids (m): its own thickness and a little air
@@ -410,6 +418,7 @@ class Cloth:
     def step(self, dt, frame, j, wind, gravity):
         """One step: forces, move (Verlet), pins to the body, threads, out of the body and the seat."""
         X = self.X
+        Xs = X.copy()                                           # where each point began this step
         pins_now = frame.to_world(self.pin_at(j))
         if getattr(self, '_pins_prev', None) is not None and len(self.pins):
             self._vbody = (pins_now - self._pins_prev).mean(axis=0) / dt
@@ -438,9 +447,14 @@ class Cloth:
             _push_threads(U, self.TI2, self.TJ2, A, B, Rr, SKIN / K)
             U[~free] = frame.to_body(Xn[~free])
             Uf = np.ascontiguousarray(U[free])
+            Ua = Uf.copy()
             _push_caps(Uf, A, B, Rr, SKIN / K)
+            by_body = np.any(np.abs(Uf - Ua) > 1e-6, axis=1)
+            by_box = np.zeros(len(Uf), bool)
             if len(Cb):
+                Ub = Uf.copy()
                 _push_boxes(Uf, Cb, Hb, SKIN / K)
+                by_box = np.any(np.abs(Uf - Ub) > 1e-6, axis=1)
             U[free] = Uf
             X0 = Xn
             Xn = frame.to_world(U)
@@ -449,6 +463,25 @@ class Cloth:
             # contact soaks up most of a push (cloth is carried by a moving leg, never kicked off it: the first
             # walk flung the cape 75 cm back and stretched it 18%); CONTACT_KEEP of it stays as speed
             self.Xp[moved] += (1.0 - CONTACT_KEEP) * (Xn[moved] - X0[moved])
+            if by_box.any():
+                fi = np.flatnonzero(free)
+                rest, held = fi[by_box & ~by_body], fi[by_box & by_body]
+                self.Xp[rest] += GRIP * (Xn[rest] - self.Xp[rest])
+                d = np.linalg.norm(Xn[self.J] - Xn[self.I], axis=1) / self.L - 1.0
+                taut = np.zeros(len(Xn))                 # a point pulled by a taut thread slides (tension beats
+                np.maximum.at(taut, self.I, d)           # friction: stuck regardless, the gown's hem stayed on the
+                np.maximum.at(taut, self.J, d)           # seat and stretched up to his shoulders as he stepped off)
+                rest = rest[taut[rest] < STICK_TAUT]
+                held = held[taut[held] < STICK_TAUT]     # sat-on cloth pulled taut slides out too (a sleeve under
+                #                                          his hand on the thigh stretched 68% as he rose)
+                slow = rest[np.linalg.norm(Xn[rest] - Xs[rest], axis=1) < STICK * dt]
+                Xn[slow] = Xs[slow]                      # stuck: it stays where it was this step began
+                self.Xp[slow] = Xs[slow]
+                self.Xp[held] = Xn[held]
+                if getattr(self, 'held', None) is None or len(self.held) != len(Xn):
+                    self.held = np.zeros(len(Xn), bool)
+                self.held[:] = False
+                self.held[held] = True
             Xn[self.pins] = frame.to_world(self.pin_at(j))
             _limit(Xn, self.W, self.I, self.J, self.L, STRAIN_CAP, 6)   # after the body's push too
         self.X = Xn
@@ -712,32 +745,33 @@ def _smooth_grid(U, rows, cols, k=3):
     return cr(cr(G0, 0), 1)
 
 
-def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None):
+def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None, under=None):
     """The part of the cloths' picture behind the body's middle ('behind': drawn before the person) or in front of it
     ('front': after). The whole cloth is painted and inked ONCE (paint), then split by which faces each pixel came
     from, so the cut between the two layers carries no line of its own (the first cape: stair steps there)."""
     from PIL import Image
     key = (id(L), view_deg, size, split, pw, tuple(id(c) for c, _ in cloths),
-           tuple(float(U.sum()) for _, U in cloths))
+           tuple(float(U.sum()) for _, U in cloths), id(under))
     if _PAINTED.get('key') != key:
         _PAINTED.clear()
         _PAINTED['key'] = key
-        _PAINTED['pic'] = paint(cloths, L, view_deg, size, ss, split, pw)
+        _PAINTED['pic'] = paint(cloths, L, view_deg, size, ss, split, pw, under)
     rgba, lay = _PAINTED['pic']
     out = rgba.copy()
-    out[lay != (1 if part == 'behind' else 2)] = 0
+    out[lay != {'behind': 1, 'front': 2, 'under': 3}[part]] = 0
     return Image.fromarray(out)
 
 
 _PAINTED = {}
 
 
-def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
+def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None, under=None):
     """The cloths as one RGBA picture and a layer map (1 behind the body's middle, 2 in front, 0 none): each point
     through views.project at the drawn view (with the kit's ELEV), then the person's own Local L (scale, place,
     mirror). Fills: outer colour where the face looks at us, lining where it looks away (each patch cut exactly along
     the turn-over line and along the layer split, never patch by patch); ink round the outline, along the cloth's
-    own edges, its turn-over curves and its folds, where that part is the one seen."""
+    own edges, its turn-over curves and its folds, where that part is the one seen. `under(points)` -> bools: the
+    front faces it marks go in layer 3, drawn before what lies over them (cloth inside a chair, under its near arm)."""
     from PIL import Image, ImageDraw
     import views as V
     W, H = size
@@ -765,6 +799,11 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
         mir = L.P(1.0, 0.0)[0] < L.P(0.0, 0.0)[0]
         if not taper:
             F = _facing(S, Gs, mir, L)
+            if under is not None:
+                cen = (Gs[:-1, :-1] + Gs[1:, :-1] + Gs[:-1, 1:] + Gs[1:, 1:]) / 4
+                UND = np.asarray(under(cen.reshape(-1, 3)), bool).reshape(R2 - 1, C2 - 1)
+            else:
+                UND = np.zeros((R2 - 1, C2 - 1), bool)
             for r in range(R2 - 1):
                 for c in range(C2 - 1):
                     vs = [(r, c), (r, c + 1), (r + 1, c + 1), (r + 1, c)]
@@ -774,7 +813,8 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
                             q = _clip_sign(poly, front, 2, getattr(cl, 'split', split))
                             if len(q) >= 3:
                                 dmean = sum(pt[2] for pt in q) / len(q)
-                                faces.append((dmean, ci, outer, front, [tuple(pt[0] * ss) for pt in q]))
+                                faces.append((dmean, ci, outer, (3 if UND[r, c] else 2) if front else False,
+                                              [tuple(pt[0] * ss) for pt in q]))
             folds.append((ci, _fold_lines(S, D, F) + _edge_lines(S, D, F, sides=not wrap), cl))
             continue
         for r in range(R2 - 1):
@@ -794,7 +834,7 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None):
     for dmean, ci, outer, front, q in faces:
         dl.polygon(q, fill=1 + 2 * ci + (0 if outer else 1))
         dd.polygon(q, fill=int(dmean + 10000))
-        dy_.polygon(q, fill=2 if front else 1)
+        dy_.polygon(q, fill=(front if front > 1 else 2) if front else 1)
     labs = np.array(lab)
     deps = np.array(dep)
     lays = np.array(lyr)
@@ -932,9 +972,11 @@ def binary_near(m, r):
     return binary_dilation(m, iterations=max(1, r))
 
 
-def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, **kw):
+def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, under=None, **kw):
     """views.person with cloths (a list of (Cloth, kit-unit points in this body's frame)): the part behind the body's
-    middle drawn first (j['pre']), the rest over the finished person. Returns what views.person returns."""
+    middle drawn first (j['pre']), the rest over the finished person. `under(points)` (body-frame points -> bools)
+    marks cloth lying INSIDE the person's chair: it is drawn, then the chair's near arms again over it, then the rest
+    (Sam, House of Commons note 8: the gown was drawn over the chair). Returns what views.person returns."""
     import body as B
     import views as V
     from PIL import Image
@@ -948,11 +990,17 @@ def person(img, cam, x, y, s, sp, t, yaw, j, cloths, split=0.0, **kw):
         lay = layer(cloths, p.cam, view_deg, img.size, 'behind', split=split, pw=lw)
         img.alpha_composite(lay)
     j['pre'] = list(j.get('pre', [])) + [pre]
+    over = []
+    j['_chair_over'] = over
     out = V.person(img, cam, x, y, s, sp, t, yaw, j, **kw)
     if 'L' in box and any(c.front_ok for c, _ in cloths):
-        lay = layer([(c, U) for c, U in cloths if c.front_ok], box['L'], view_deg, img.size, 'front', split=split,
-                    pw=B.Pen(img, box['L']).w(4))
-        img.alpha_composite(lay)
+        front = [(c, U) for c, U in cloths if c.front_ok]
+        pw = B.Pen(img, box['L']).w(4)
+        if under is not None:
+            img.alpha_composite(layer(front, box['L'], view_deg, img.size, 'under', split=split, pw=pw, under=under))
+            for fn in over:
+                fn(B.Pen(img, box['L']))
+        img.alpha_composite(layer(front, box['L'], view_deg, img.size, 'front', split=split, pw=pw, under=under))
     del Image
     return out
 

@@ -39,6 +39,9 @@ LENGTH = 1.10                # m from the neck base: mid-calf on a 1.75 m man (n
 SLEEVE_LEN = 0.44            # m from the top of the arm: the wide end at about the wrist
 SLEEVE_TOP_R = 58.0          # kit units round the top of the arm (the arm tube is 44): an armhole about 0.6 m round
 SLEEVE_END_R = 82.0         # the open end hangs about 0.3 m across (17 Dec: the drape under the arm a forearm deep)
+BACK_FACE = -102.0           # a gowned sitter's chair back stands this far behind the hips (the torso's solid back is at
+#                              about -90, the gown 8 thick): drawn and solid alike (sitting.Seat.solids reads it), so the
+#                              gown lies between back and chair instead of being squeezed through both (note 9)
 SLEEVE_FULL = 1.3            # the cloth is cut this much fuller round than it hangs, so it falls in folds by itself
 
 
@@ -196,18 +199,10 @@ def seated(sp, kind='armchair', seat=None):
     import sitting as ST
     seat = seat or ST.Seat(kind)
     j = ST.realize(sp, seat, ST.spec_upright(sp, seat))
-    ys = seat.surface()
-    depth = (seat.front - seat.rear) / 2
-    zc = (seat.front + seat.rear) / 2
-    boxes = [((0.0, ys + 60.0, zc), (seat.width + 40.0, 60.0, depth)),                       # the seat
-             ((0.0, ys - seat.back_top / 2, -140.0), (seat.width + 40.0, seat.back_top / 2, 38.0))]   # the back,
-    #                                     its face 102 behind the hips: behind the torso's solid (its back at about -90)
-    if seat.arms:
-        for sx in (-1, 1):
-            boxes.append(((sx * (seat.width + 40.0), ys - seat.arms / 2, zc), (18.0, seat.arms / 2, depth)))
+    j['_back_face'] = BACK_FACE
 
     def frame(yaw):
-        return CL.Frame.facing(0.0, (ST.FLOOR - j['bob']) * CL.K, 0.0, yaw, boxes)
+        return CL.Frame.facing(0.0, (ST.FLOOR - j['bob']) * CL.K, 0.0, yaw, seat.solids(j))
     return j, frame
 
 
@@ -244,30 +239,54 @@ def chair_moves(sp, seat=None):
     order = (sw + 140, 190.0, 170.0)                     # as arm_out: out to the side at chest height
     push_hi, push_lo = (sw + 90, 300.0, 230.0), (sw + 90, 390.0, 210.0)   # palm flat, pressed down in front
     up = ST.spec_upright(sp, seat)
-    T_UP, T_DN = 2.4, 7.1
-    secs = 9.6
+    T_UP = 2.4
+    T_STEP, T_BACK, T_DN = 3.5, 7.6, 8.4        # a step forward off the chair, and back to it before he sits
+    STEP, STEP_T = 320.0, 0.8                   # 0.5 m: the gown clear of the seat and the chair arms (standing where he rose,
+    #                                             it lay on the seat behind him and he looked cut off at the hips)
+    secs = 11.0
 
     def sm(t, a, b):
         return ST.ease(min(1.0, max(0.0, (t - a) / (b - a))))
 
+    def stepped(spec, k_body, k_feet):
+        """The standing spec moved forward a share of STEP: the body eased, each foot lifted and set down in turn."""
+        spec = dict(spec)
+        spec['dz'] = spec['dz'] + STEP * k_body
+        feet = dict(spec['feet'])
+        up_ = {}
+        for s_, kf in k_feet.items():
+            feet[s_] = (feet[s_][0], feet[s_][1] + STEP * ST.ease(kf))
+            up_[s_] = 22.0 * math.sin(math.pi * kf)
+        spec['feet'], spec['foot_up'] = feet, up_
+        return spec
+
+    def step_k(u):            # u 0-1 over the step: the right foot first, then the left; the body throughout
+        return ST.ease(u), {'R': min(1.0, max(0.0, u / 0.55)), 'L': min(1.0, max(0.0, (u - 0.45) / 0.55))}
+
     def pose(t):
+        stand = ST.stand_up(sp, seat, 1.0)
         if t < T_UP:
             spec = dict(up)
         elif t < T_UP + ST.DUR['stand_up']:
             spec = ST.stand_up(sp, seat, (t - T_UP) / ST.DUR['stand_up'])
+        elif t < T_BACK:
+            kb, kf = step_k(min(1.0, max(0.0, (t - T_STEP) / STEP_T)))
+            spec = stepped(stand, kb, kf)
         elif t < T_DN:
-            spec = ST.stand_up(sp, seat, 1.0)
+            kb, kf = step_k(1.0 - min(1.0, (t - T_BACK) / STEP_T))
+            spec = stepped(stand, kb, {'R': kf['L'], 'L': kf['R']})
         elif t < T_DN + ST.DUR['sit_down']:
             spec = ST.sit_down(sp, seat, (t - T_DN) / ST.DUR['sit_down'])
         else:
             spec = dict(up)
         j = ST.realize(sp, seat, spec)
-        read = 1.0 - sm(t, 1.6, 2.3) + sm(t, 8.8, 9.4)   # head bowed over the papers, then up, then down again
+        j['_back_face'] = BACK_FACE
+        read = 1.0 - sm(t, 1.6, 2.3) + sm(t, 10.0, 10.6)   # head bowed over the papers, then up, then down again
         j['head_dy'] = j.get('head_dy', 0.0) + 30.0 * read
-        k_out = sm(t, 3.9, 4.5) * (1 - sm(t, 5.6, 6.0))
-        k_push = sm(t, 5.6, 6.0) * (1 - sm(t, 6.7, 7.1))
+        k_out = sm(t, 4.4, 5.0) * (1 - sm(t, 6.1, 6.5))
+        k_push = sm(t, 6.1, 6.5) * (1 - sm(t, 7.2, 7.6))
         if k_out > 0 or k_push > 0:
-            pr = sm(t, 6.0, 6.35) * (1 - sm(t, 6.35, 6.7) * 0.5)
+            pr = sm(t, 6.5, 6.85) * (1 - sm(t, 6.85, 7.2) * 0.5)
             push = tuple(np.array(push_hi) + (np.array(push_lo) - np.array(push_hi)) * pr)
             goal = push if k_push >= k_out else order
             V.arm_to(j, 'R', _arm_target(j, 'R', max(k_out, k_push), goal), 'down', 'palm')
@@ -286,19 +305,17 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
     sp = _speaker()
     pose, secs, seat = chair_moves(sp)
     j0, _ = seated(sp, seat=seat)
-    _, box_frame = seated(sp, seat=seat)
-    boxes0 = box_frame(yaw).boxes
-    bob0 = j0['bob']
 
     def frame_of(j, back=0.0):
-        bx = [((c[0], c[1] + (bob0 - j['bob']), c[2] - j.get('dz', 0.0) - back), h) for c, h in boxes0]
+        bx = [((c[0], c[1], c[2] - back), h) for c, h in seat.solids(j)]     # the chair's own drawn shape
         return CL.Frame.facing(0.0, (ST_FLOOR() - j['bob']) * CL.K, -j.get('dz', 0.0) * CL.K, yaw, bx)
 
     cache = {}
 
     import sitting as ST
     stand_j = ST.realize(sp, seat, ST.stand_up(sp, seat, 1.0))
-    PRE, DOWN = 4.0, ST.DUR['sit_down']
+    stand_j['_back_face'] = BACK_FACE
+    PRE, DOWN = 7.0, ST.DUR['sit_down']          # 2 s standing (the chair slides in), sits, 3.7 s still to settle
 
     def at(t):
         # Before the clip (t < 0) he puts the gown on standing, the chair is slid in behind him and he sits down in it,
@@ -312,6 +329,7 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
                     j, back = stand_j, 500.0 * (1 - ST.ease(min(1.0, max(0.0, (u - 0.8) / 1.0))))
                 elif u < 2.0 + DOWN:
                     j, back = ST.realize(sp, seat, ST.sit_down(sp, seat, (u - 2.0) / DOWN)), 0.0
+                    j['_back_face'] = BACK_FACE
                 else:
                     j, back = j0, 0.0
                 cache[key] = (frame_of(j, back), j)
@@ -330,6 +348,11 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
         cl.log.clear()
         sims[cl.name] = cl.run(at, 0.0, secs)
         bad += CL.faults(cl)
+    bad += still_faults(pose, sims, secs, fps)
+    if os.environ.get('GOWN_SIMS'):                 # keep the worked-out cloth for looking into a fault
+        import pickle
+        pickle.dump({k: [(t, np.asarray(p)) for t, p, *_ in v] for k, v in sims.items()},
+                    open(os.environ['GOWN_SIMS'], 'wb'))
     tmp = tempfile.mkdtemp()
     view_deg, _ = V.drawn_snap(yaw)
     n = int(secs * fps)
@@ -340,13 +363,59 @@ def chair_test(out, yaw=30.0, fps=12, size=(1080, 1920)):
         img = Image.new('RGBA', size, (236, 233, 226, 255))
         splits(cloths, j, view_deg)
         pts = [(cl, sims[cl.name][k][1]) for cl in cloths]
-        CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2, 700, 1.15, sp, t, yaw, j, pts)
+        CL.person(img, B.Cam(1.0, size[0] // 2, size[1] // 2), size[0] // 2 - 200, 760, 0.98, sp, t, yaw, j, pts,
+                  under=inside_chair(seat, j))
         img.convert('RGB').save('%s/f%04d.png' % (tmp, i))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', tmp + '/f%04d.png',
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-vf', 'scale=540:960', out], check=True)
     print(out)
     print('\n'.join(bad) or 'cloth: no faults')
     return tmp, bad
+
+
+def inside_chair(seat, j):
+    """body-frame points -> bools: cloth lying INSIDE the chair (between its arms, below their tops, over the seat),
+    which its near arm covers (cloth.person draws that arm again over it: Sam, note 8 "it is drawn over chair")."""
+    if not seat.arms:
+        return None
+    top = ST_FLOOR() - j.get('bob', 0.0) - seat.h
+    sh = -(j.get('dz', 0.0) - j.get('roll', 0.0))
+
+    def under(P):
+        P = np.asarray(P, float)
+        return ((np.abs(P[:, 0]) < seat.width) & (P[:, 1] > top - seat.arms) &
+                (P[:, 2] < seat.front + sh) & (P[:, 2] > seat.rear + sh - 80.0))
+    return under
+
+
+STILL_MAX = 1.5     # kit units (about 2 mm) a cloth point may move between drawings while the body holds still
+
+
+def still_faults(pose, sims, secs, fps=12):
+    """Cloth that moves while the body does not (Sam, House of Commons note 9, 20 Dec: "It is moving without reason
+    when he's sat down"): every stretch of drawings where the pose is unchanged, after 1.2 s for the cloth to come to
+    rest from the last move, each cloth's largest move between drawings must stay under STILL_MAX."""
+    bad, prev_j, since = [], None, 0.0
+    keys = ('shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'hipL', 'hipR')
+    for i in range(int(secs * fps)):
+        t = i / fps
+        j = pose(t)
+        sig = np.concatenate([np.asarray(j[k], float) for k in keys] + [[j.get('bob', 0.0), j.get('dz', 0.0),
+                                                                          j.get('lean', 0.0), j.get('head_dy', 0.0)]])
+        if prev_j is not None and np.max(np.abs(sig - prev_j)) < 0.5:
+            since += 1.0 / fps
+        else:
+            since = 0.0
+        prev_j = sig
+        if since < 1.2 or i == 0:
+            continue
+        for name, frames in sims.items():
+            k1 = min(len(frames) - 1, int(round(t * 24)))
+            k0 = min(len(frames) - 1, int(round((t - 1.0 / fps) * 24)))
+            mv = float(np.max(np.linalg.norm(np.asarray(frames[k1][1]) - np.asarray(frames[k0][1]), axis=1)))
+            if mv > STILL_MAX:
+                bad.append('%s %.2f s: moves %.1f units while he holds still (moving without reason)' % (name, t, mv))
+    return bad
 
 
 def ST_FLOOR():
