@@ -31,3 +31,14 @@ Honestly unacceptable
 ### 2026-12-20T10:23:46
 You need to ensure that all future animatics and final renders have updates at 25%, 50% and 75%. This should never have happened. You should have been able to pick up on the fact that nothing was working and responded to it really quickly. It's just unacceptable.
 
+### 2026-12-20T16:19:01
+1. Move hook text up to left-centre of the fountain, currently it is pasted on the characters which should not be allowed according to our rules.
+
+2. See reference. Rogers chin glowing when he looks down.
+
+3. Look at Thor's beard in this image. There are clearly gaps with blank skin and no hair on the edges yet you claimed they are fixed.
+
+Keep all tests not run, I can visually confirm everything else is fine.
+
+I want this posted before 5pm. Would it take another 70 minutes to render this at 1.2x speed?
+
