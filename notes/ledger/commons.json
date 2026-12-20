@@ -9564,6 +9564,783 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-20",
+   "chat": "3cbc74d3",
+   "stage": "auto",
+   "round": null,
+   "notes": 11,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.63,
+   "src": "estimate",
+   "sid": "session_01GznaASBaXjwCWWY3dqyLFB",
+   "steps": 150,
+   "hist_k": 283,
+   "kinds": {
+    "film-file search": 12.5,
+    "tool search": 11.6,
+    "whole-file .py read": 0.8,
+    "renders": 1.4,
+    "pictures": 7.7,
+    "reading chat records": 0.1,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "edit results": 0.3,
+    "reading guides": 0.1,
+    "reading kit code": 0.3,
+    "reading notes": 1.8,
+    "running checks and tools": 6.3,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 36.0,
+    "start-up reading": 15.8,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 30,
+    "tool search": 38,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 39,
+    "other": 39
+   },
+   "split": {
+    "usd": 9.6403,
+    "total": 9.6403,
+    "floor_k": 58,
+    "blocks": {
+     "carried history": 33.8,
+     "Claude's words": 26.4,
+     "start-up floor": 21.1,
+     "new writes": 18.7
+    },
+    "origins": {
+     "Claude's words": 48.1,
+     "start-up floor": 21.1,
+     "result: tool search": 11.1,
+     "result: pictures": 7.4,
+     "result: film-file search": 5.9,
+     "messages and reminders": 5.7,
+     "result: other": 0.4,
+     "Claude's edits": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 21.1,
+     "thinking": 19.7,
+     "writing code": 19.4,
+     "looking at pictures": 7.4,
+     "commands": 7.1,
+     "our hooks (start-up, checks after each step)": 5.3,
+     "reading film code": 5.0,
+     "reading notes": 4.2,
+     "reading kit code": 3.7,
+     "start-up and handover tools": 3.3,
+     "messages to Sam": 1.1,
+     "writing notes": 1.0,
+     "renders": 0.5,
+     "running checks and tools": 0.4,
+     "background-job notices": 0.3,
+     "reading guides": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1,
+     "the app's notices and reminders": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 23,
+    "work_pct": 0.34,
+    "reads": [
+     [
+      "notes/dumbsday-lessons.md",
+      2.5,
+      0.082
+     ],
+     [
+      "source/handover.py",
+      2.2,
+      0.0726
+     ],
+     [
+      "notes/commons/construction-plan.md",
+      1.7,
+      0.0582
+     ],
+     [
+      "notes/commons.md",
+      1.7,
+      0.0582
+     ],
+     [
+      "source/kitfilm.py",
+      1.6,
+      0.0497
+     ],
+     [
+      "source/kittests_dumbsday_lessons.py",
+      0.7,
+      0.0223
+     ],
+     [
+      "source/watcher.py",
+      0.3,
+      0.0083
+     ],
+     [
+      "source/kittests.py",
+      0.1,
+      0.003
+     ]
+    ],
+    "base_pct": 16.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 30
+    },
+    "other": {
+     "other": 7,
+     "shared:handover.py": 6,
+     "shared:branches.py": 2,
+     "film notes": 5,
+     "shared:kittests.py": 6,
+     "shared:kitfilm.py": 3,
+     "shared:kittests_dumbsday_lessons.py": 3,
+     "guides": 2,
+     "shared:sets.py": 1,
+     "shared:gown.py": 1,
+     "shared:kittests_store.py": 1,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git fetch origin claude/create-claude-md-oe8z4g 2>&1 | t",
+      "",
+      451
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "git log --oneline -3 && python3 source/handover.py start session_01U3pKQybEdZZ8z",
+      "",
+      4019
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "python3 source/handover.py start session_01U3pKQybEdZZ8z2dM2nDPwV --notes notes/",
+      "",
+      3818
+     ],
+     [
+      3,
+      "other",
+      "shared:branches.py",
+      "source/branches.py source/handover.py",
+      "dump",
+      "",
+      692
+     ],
+     [
+      4,
+      "other",
+      "shared:branches.py",
+      "source/branches.py source/handover.py",
+      "python3 source/branches.py scan 2>&1 | head -40; sed -n 15,70p source/handover.p",
+      "",
+      5684
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/commons.md notes/commons/construction-plan.md",
+      "^#",
+      "",
+      783
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md notes/commons.md",
+      "sed -n 645,698p notes/commons/construction-plan.md && cat notes/commons.md",
+      "",
+      13950
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/*.md",
+      "Dumbsday lessons",
+      "",
+      1391
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md",
+      "^#",
+      "",
+      1653
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md",
+      "sed -n 1,131p notes/dumbsday-lessons.md",
+      "",
+      9982
+     ],
+     [
+      11,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "nproc && free -g | head -2 && python3 source/kittests.py --help 2>&1 | head -30",
+      "",
+      199
+     ],
+     [
+      12,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "argv\\|--\\|usage\\|Usage",
+      "",
+      366
+     ],
+     [
+      13,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "mkdir -p /tmp/kt && nohup python3 source/kittests.py --jobs 3 > /tmp/kt/full.log",
+      "",
+      692
+     ],
+     [
+      14,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "kittests.py --jobs 3",
+      "",
+      13759
+     ],
+     [
+      17,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/handover.py",
+      "kitfilm\\|kittests",
+      "",
+      5247
+     ],
+     [
+      18,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 755,830p source/handover.py",
+      "",
+      3109
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kitfilm.py source/watcher.py source/finish.py",
+      "def main",
+      "",
+      4326
+     ],
+     [
+      20,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/watcher.py source/kittests.py",
+      "def _in_parallel",
+      "",
+      2128
+     ],
+     [
+      21,
+      "other",
+      "shared:kittests_dumbsday_lessons.py",
+      "source/kittests_dumbsday_lessons.py source/kittests.py",
+      "^def \\|^TESTS\\|^from\\|^import\\|register",
+      "",
+      869
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests_dumbsday_lessons.py",
+      "source/kittests_dumbsday_lessons.py",
+      "def house_defaults_no_title_no_signoff",
+      "",
+      2892
+     ],
+     [
+      25,
+      "other",
+      "shared:kittests.py",
+      "source/*.py source/kittests.py",
+      "kittests-bg\\|kittests.py.*--stale\\|kittests.py', '--stale\\|'--jobs'",
+      "",
+      1172
+     ],
+     [
+      26,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/kitstamps.py source/*.py",
+      "run_stale",
+      "",
+      1683
+     ],
+     [
+      28,
+      "other",
+      "shared:kittests_dumbsday_lessons.py",
+      "source/kittests_dumbsday_lessons.py source/kittests.py",
+      "cat >> source/kittests_dumbsday_lessons.py <<'EOF' @test def full_kit_run_only_w",
+      "",
+      383
+     ],
+     [
+      29,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "kit test\\|kit check",
+      "",
+      1274
+     ],
+     [
+      30,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "python3 - <<'EOF' p='guides/film-quality-rules.md'; s=open(p).read() old=\" **Alw",
+      "",
+      689
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "ls references/commons/sam-photos/ && cat references/commons/sam-photos/README* |",
+      "",
+      5024
+     ],
+     [
+      34,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "^def \\|^    def ",
+      "",
+      3187
+     ],
+     [
+      35,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 279,410p source/commons_set.py",
+      "",
+      4829
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 481,530p source/commons_set.py; sed -n 568,660p source/commons_set.py",
+      "",
+      4807
+     ],
+     [
+      37,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 586,632p source/commons_set.py",
+      "",
+      3690
+     ],
+     [
+      42,
+      "film",
+      "before show",
+      "source/commons_compare.py",
+      "sed -n 1,40p source/commons_compare.py | head -40; time python3 source/commons_c",
+      "",
+      651
+     ],
+     [
+      43,
+      "film",
+      "before show",
+      "source/commons_compare.py",
+      "sed -n 1,45p source/commons_compare.py",
+      "",
+      2681
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "sleep 90; cat /tmp/claude-0/-home-user-Animation-/3cbc74d3-5169-5423-bae2-cf64b2",
+      "",
+      367
+     ],
+     [
+      48,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "^def cylinder",
+      "",
+      3045
+     ],
+     [
+      49,
+      "film",
+      "before show",
+      "source/commons_set.py source/sets.py",
+      "^def dk\\|^def lt",
+      "",
+      1603
+     ],
+     [
+      50,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "ceil_h\\|ceiling_parts\\|gallery_front",
+      "",
+      315
+     ],
+     [
+      52,
+      "film",
+      "before show",
+      "source/commons_compare.py",
+      "^def ",
+      "",
+      2018
+     ],
+     [
+      58,
+      "film",
+      "before show",
+      "source/commons_set.py source/commons_compare.py",
+      "empty-3.jpg',",
+      "",
+      111
+     ],
+     [
+      65,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 93,160p source/commons_set.py",
+      "",
+      3669
+     ],
+     [
+      66,
+      "film",
+      "before show",
+      "source/commons_set.py source/commons_crowd.py source/commons_pmq.py",
+      "back_h\\|seat_h\\|seat_d",
+      "",
+      1916
+     ],
+     [
+      67,
+      "film",
+      "before show",
+      "source/commons_set.py source/*.py",
+      ": GREEN_D}, lw=1.8,\n                                 extras={",
+      "",
+      48
+     ],
+     [
+      69,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "for ze in (z0, z1):",
+      "",
+      350
+     ],
+     [
+      72,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "python3 - <<'EOF' p='source/commons_set.py'; s=open(p).read() old=\"\"\" parts.appe",
+      "",
+      143
+     ],
+     [
+      75,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "FAIL\\|failed\\|red",
+      "",
+      4483
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/kt/step1/; cat /tmp/kt/step1/*.log | tail -5; pgrep -af commons_comp",
+      "",
+      318
+     ],
+     [
+      79,
+      "film",
+      "before show",
+      "source/commons_compare.py source/commons_set.py",
+      "kill 4432 4434; cd /home/user/Animation- && mkdir -p /tmp/kt/step2 && (nohup pyt",
+      "",
+      2387
+     ],
+     [
+      80,
+      "film",
+      "before show",
+      "source/commons_set.py source/commons_speaker*.py source/gown.py source/cloth.py",
+      "speaker_parts\\|canopy_parts\\|chair_box\\|commons_set",
+      "",
+      2564
+     ],
+     [
+      81,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "sed -n 260,330p source/gown.py",
+      "",
+      4020
+     ],
+     [
+      82,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      ": GREEN}, lw=2.2,\n                     extras={",
+      "",
+      2
+     ],
+     [
+      87,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n '/^def table_parts/,/^def rod/p' source/commons_set.py",
+      "",
+      4625
+     ],
+     [
+      91,
+      "film",
+      "before show",
+      "source/commons_compare.py source/commons_set.py",
+      "pkill -f \"commons_compare.py sam /tmp/kt/step2\"; pkill -f \"commons_compare.py sh",
+      "",
+      3586
+     ],
+     [
+      92,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "LANDMARKS\\b\\|landmarks.json\\|_load_landmarks",
+      "",
+      4481
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "notes/commons/lineup/landmarks.json",
+      "python3 -c \" import json; d=json.load(open('notes/commons/lineup/landmarks.json'",
+      "",
+      3866
+     ],
+     [
+      96,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n '/^def _residuals/,/^def outline/p' source/commons_set.py | sed -n 12,60p",
+      "",
+      1384
+     ],
+     [
+      107,
+      "film",
+      "before show",
+      "source/commons_set.py /home/user/Animation-/source/commons_set.py /home/user/Ani",
+      "^HEAD",
+      "",
+      339
+     ],
+     [
+      110,
+      "film",
+      "before show",
+      "/home/user/Animation-/source/commons_set.py /home/user/Animation-/notes/commons/",
+      "^CAMS",
+      "",
+      1179
+     ],
+     [
+      111,
+      "film",
+      "before show",
+      "source/commons_pmq.py source/commons_crowd.py source/commons_speaker*.py",
+      "CAMS\\|cam_from\\|film_cam",
+      "",
+      138
+     ],
+     [
+      112,
+      "film",
+      "before show",
+      "source/commons_pmq.py",
+      "sed -n 90,112p source/commons_pmq.py",
+      "",
+      1028
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def old_sides_only_for_finished_films",
+      "",
+      681
+     ],
+     [
+      116,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py",
+      "sed -n 398,470p source/kittests_store.py",
+      "",
+      3891
+     ],
+     [
+      121,
+      "film",
+      "before show",
+      "source/commons_set.py source/commons_compare.py source/kittests.py source/kittes",
+      "git add -A source/commons_set.py source/commons_compare.py source/kittests.py so",
+      "",
+      773
+     ],
+     [
+      122,
+      "other",
+      "film notes",
+      "notes/kittest-marks.tsv",
+      "git diff --stat notes/kittest-marks.tsv story/ && git diff notes/kittest-marks.t",
+      "",
+      1319
+     ],
+     [
+      145,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "sleep 45; ls /tmp/kt/step5/; cd /tmp/kt/step5 && python3 /home/user/Animation-/.",
+      "",
+      161
+     ],
+     [
+      147,
+      "film",
+      "before show",
+      "notes/commons/room-tv-cameras-3.jpg notes/commons/room-tv-cameras-4.jpg source/c",
+      "cp /tmp/kt/step5/room-compare-3.jpg notes/commons/room-tv-cameras-3.jpg && cp /t",
+      "",
+      2454
+     ],
+     [
+      148,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..FE",
+      "",
+      130
+     ],
+     [
+      150,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "timeout 900 python3 source/handover.py end --notes notes/commons.md 2>&1 | tail ",
+      "",
+      1101
+     ],
+     [
+      151,
+      "other",
+      "shared:handover.py",
+      "notes/commons.md source/handover.py notes/commons/construction-plan.md",
+      "return bool",
+      "",
+      231
+     ],
+     [
+      152,
+      "other",
+      "shared:handover.py",
+      "notes/commons.md source/handover.py",
+      "return bool",
+      "",
+      59
+     ]
+    ]
+   },
+   "notes_auto": 11,
+   "repeats_maybe": [
+    "Run: python3 source/handover.py start session_01U3pKQybEdZZ8z2dM2nDPwV --notes notes/commo",
+    "In notes/commons/construction-plan.md, read only the last three sections: \"Build chat 12, ",
+    "Walls, galleries and ceiling (source/commons_set.py, shell_parts):\n\u2022 square raised oak pan",
+    "The Speaker's chair: a tall carved canopy with the royal coat of arms over the buttoned gr",
+    "The Table: panels of carved upright bars, not arches."
+   ]
   }
  ],
  "checks": {},
