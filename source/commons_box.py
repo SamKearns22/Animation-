@@ -32,7 +32,9 @@ import commons_set as CS                                                        
 from sets import draw_parts                                                           # noqa: E402
 
 CAM = 9
-STAND = (-1.45, 0.72)          # (x, z) m: at the table's west edge (x -1.33), the government box (west edge x -1.23)
+STAND = (-1.38, 0.72)          # (x, z) m: up against the table's west edge (x -1.33), the government box (west edge
+#                                x -1.20): Sam's photos (note 20) stand him at it; at -1.45 his near hand could not reach the
+#                                lowered box (build chat 15)
 #                                in front of him, its papers under his hands
 FACING = 92.0                  # plan degrees: towards the Opposition (the kit draws him side-on, as the 17 Dec still)
 #                                (the still shows his tie and shirt front: three-quarter, not a flat profile)
@@ -83,7 +85,7 @@ def box_top():
             S['box_z'] - S['box_l'] / 2, S['box_z'] + S['box_l'] / 2)
 
 
-def box_px(cm, along=0.05, out=0.0):
+def box_px(cm, along=0.0, out=0.0):   # along 0: his hands at the box's near edge, as Sam's photo 4
     """Where the camera draws each hand's resting place on the box's top: `along` m in from its west (his) edge,
     either side of the papers (the near (south) hand and the far one), `out` m further east (leaning in)."""
     x0, x1, y, zs, zn = box_top()
@@ -119,7 +121,8 @@ def _lerp(a, b, k):
 
 READ_NOD = 12.0         # the head bowed over the papers, further than the Speaker's 8 (behaviour study 1: push it,
 #                         his nose on the page)
-LEAN_READ, LEAN_IN = 5.0, 11.0   # degrees forward: reading over the box, then leaning his weight onto it
+LEAN_READ, LEAN_IN = 15.0, 20.0  # degrees forward: reading over the box, then leaning his weight onto it (Sam's
+#                                  photo 4, note 20; at the box's belt height 5 left his near hand 30 px short)
 
 
 def beats(t):
@@ -146,9 +149,10 @@ def moves(t, cm=None):
     j = V.standing(sp)
     j['lean'] = LEAN_READ + (LEAN_IN - LEAN_READ) * b['lean']
     j['nod'] = READ_NOD * b['read']
-    out = 0.03 * b['lean']                                  # leaning in, the hands slide a little further onto it
+    out = 0.0                                               # leaning in, the hands stay at the box's edge (at 0.03 the
+    #                                                         near hand fell 16 px short of the lowered box, build chat 15)
     j, miss = V.hands_onto(FLAT_CAM(), x, y, s, dict(sp, full=True, pose='custom'), yaw, j, box_px(cm, out=out),
-                           shape='palm', rounds=5)
+                           shape='palm', rounds=8)
     k = max(b['finger'], b['sweep'])
     G = 'L' if yaw > 0 else 'R'     # the arm nearest the camera: facing screen right the kit shows its 'L' side
     g = -1.0 if G == 'L' else 1.0   # (views.project: depth -x sin(yaw)); its targets mirror in x

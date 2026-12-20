@@ -53,9 +53,10 @@ SPEC = dict(
     #                    steeply to reach the floor and front on they read as standing (build chat 14)
     bench_s=-7.6, bench_n=8.6,     # the rows run from the Bar end to the Speaker's end
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
-    table_w=2.655, table_l=4.56, table_h=0.80,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8, 9
-    clerk_l=1.94, clerk_h=0.56,   # the clerks' raised end of the table (its north part) and how far it rises
-    box_z=0.705, box_l=0.55, box_w=0.42, box_h=0.25,   # measured on Badenoch at her box (camera 8, 12:10, her
+    table_w=2.655, table_l=4.56, table_h=0.80 * 2 / 3,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8,
+    #                    9 (measured 0.80); every height of the Table in our people's proportions (FURNITURE below)
+    clerk_l=1.94, clerk_h=0.56 * 2 / 3,   # the clerks' raised end of the table (its north part) and how far it rises
+    box_z=0.705, box_l=0.55, box_w=0.42, box_h=0.25 * 2 / 3,   # measured on Badenoch at her box (camera 8, 12:10, her
     #                    shoulders 0.4 m): 0.55 along the Table, 0.42 across, 0.25 tall, top at her belt (it was 0.96 long:
     #                    from across the Table it read as a desk by the PM; Sam, 20 Dec: reanalyse the room)
     chair_z=7.4,          # the Speaker's chair (front of its seat)
@@ -70,6 +71,13 @@ SPEC = dict(
 # little big: the house look), the seated shoulders reach the bench's oak rail as on the stills, and the kit's short
 # legs still reach the floor from the 0.44 m seat (at 0.8 a short MP's feet hung 3 cm off it: sitting kit checks).
 PEOPLE = 0.85
+# The Table and its boxes in our people's proportions (build chat 15, Sam's note 20, 20 Dec: "seemingly not leaning on a
+# physical desk"; his photos: the box's top at the PM's belt). At their measured heights (table 0.80, box 0.25: top
+# 1.05 m) the box's top stood at our PM's shoulders (belt 0.69 m at the room's size: the kit's legs are short), so his
+# hands reached UP to it. Every height of the Table (top, the clerks' end, the boxes) is built at FURNITURE of the
+# measured one: the box's top at 0.70 m, his belt; lengths and widths stay as measured. The benches' seat was lowered
+# for the same reason (build chat 14). The cameras were solved on the measured heights and are not moved.
+FURNITURE = 2 / 3
 
 # ------------------------------------------------------------------------------------------------ colours (stills)
 CARPET, CARPET_D = (128, 156, 138), (110, 138, 120)
@@ -261,17 +269,25 @@ def table_parts():
         cx = s * (W / 2 - 0.34)
         z0, z1 = S['box_z'] - S['box_l'] / 2, S['box_z'] + S['box_l'] / 2
         parts.append(box(cx - S['box_w'] / 2, cx + S['box_w'] / 2, H, H + S['box_h'], z0, z1,
-                         {'all': OAK, 'top': OAK_L},
+                         {'all': OAK_D, 'top': OAK},     # dark carved oak (Sam's photos, note 20: OAK read as card)
                          extras={'left' if s > 0 else 'right': _bands(cx - s * S['box_w'] / 2, H, H + S['box_h'], z0, z1)}))
         for zz in (z0 + 0.04, z1 - 0.10):        # brass corner bands
-            parts.append(box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] + 0.01,
-                             zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2))
+            parts.append(box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] - 0.035,
+                             zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2))   # up to the rim: they ran over
+            #                                                    the top and read as parcel tape (camera 3, build chat 15)
         # the leaning stand: a small sloped reading board on the box's top, towards the speaker's side
         xa, xb = cx + s * 0.14, cx - s * 0.06
         zc = S['box_z']
         top = H + S['box_h']
         parts.append(quad([(xa, top + 0.01, zc - 0.17), (xa, top + 0.01, zc + 0.17),
                            (xb, top + 0.09, zc + 0.17), (xb, top + 0.09, zc - 0.17)], OAK_L, lw=1.4))
+        # the speaker's open red folder on the stand, white pages either side of its spine (Sam's photos, note 20)
+        on = lambda u, zz, up: (xa + u * (xb - xa), top + 0.01 + u * 0.08 + up, zz)
+        parts.append(quad([on(-0.05, zc - 0.20, 0.004), on(-0.05, zc + 0.20, 0.004),
+                           on(1.05, zc + 0.20, 0.004), on(1.05, zc - 0.20, 0.004)], BOOK_R, lw=1.2))
+        for za, zb in ((zc - 0.185, zc - 0.006), (zc + 0.006, zc + 0.185)):
+            parts.append(quad([on(0.04, za, 0.02), on(0.04, zb, 0.02), on(0.96, zb, 0.02), on(0.96, za, 0.02)],
+                              WHITE, lw=0.8))
         # a brass rim round the box's top
         parts.append(box(cx - S['box_w'] / 2 - 0.012, cx + S['box_w'] / 2 + 0.012, H + S['box_h'] - 0.035,
                          H + S['box_h'] + 0.005, z0 - 0.012, z1 + 0.012, {'all': BRASS, 'top': OAK_L}, lw=1.2))

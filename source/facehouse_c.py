@@ -366,6 +366,23 @@ LENS_LOW = 0.30           # eye widths below the eye's centre line: a lowered le
 LENS_LOW_BOT = 1.30       # and its bottom no lower than this (on the nose, above the mouth)
 
 
+LENS_OUT = 0.03       # a turned head's glasses: the frame's plane this far (head units) in front of the eyes' surface
+LENS_WRAP = 0.9       # ... curving back by this times u squared towards its sides (at the outer rim, u ~0.25: 0.06),
+#                       so turned three-quarter the far lens tucks in at the cheek, as on Sam's photos 1 and 4
+
+
+class _Plane:
+    """A turned face's points for a flat frame at depth z (turnhead.TurnFace.plane): f(u, v) and f.pts(uvs)."""
+    def __init__(self, f, z):
+        self.f, self.z = f, z
+
+    def __call__(self, u, v):
+        return self.f.plane(u, v, self.z - LENS_WRAP * u * u)   # real frames curve back a little at the sides
+
+    def pts(self, uvs):
+        return [self(u, v) for u, v in uvs]
+
+
 GLASS_EDGE = 0.86     # the lenses' outer rims stop at this share of the face's half width, the hinge and arm carrying
 #                       on to the ear: frames measured wider than the drawn face (Burnham's: 0.49 against a face of
 #                       0.46) were held at the face's very edge and wrapped it like goggles (Sam, 20 Dec, PM box test v2)
@@ -383,6 +400,10 @@ def glasses(p, f, L, g, thin=None, view=None):
     colr = tuple(g.get('colr', (30, 28, 30)))
     half, ew = L['ecx'], L['ew']
     lw = min(g['rim_w'], 0.17) * ew * FA.H
+    skin = f
+    if hasattr(f, 'plane') and view != 'front':      # turned: the frame is a flat plane just in front of the eyes,
+        zf = max(f.front_z(sg * half, L['eye_y']) for sg in (-1, 1)) + LENS_OUT   # never laid on the skin (Sam's
+        f = _Plane(f, zf)                            # note 20, Commons build chat 15: round the cheek to the ear)
     top, bot = lens_rows(g)                                # the eye always inside the lens (Sam, 20 Dec)
     y0 = max(L['eye_y'] + top * ew, L['brow_y'] - 0.02)
     y1 = L['eye_y'] + bot * ew
@@ -406,7 +427,7 @@ def glasses(p, f, L, g, thin=None, view=None):
             p.line(pts + pts[:1], colr, thin)
             xo = x1 if sgn > 0 else x0
             ya = y0 + (y1 - y0) * 0.28
-            p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), colr, thin * 0.85)
+            p.line([f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)], colr, thin * 0.85)
             continue
         if g.get('half'):                                  # half-rim frames (Jensen Huang, 3 Dec): a solid bar
             n = len(pts)                                   # along the top, the lens's lower edge a fine clear line
@@ -419,8 +440,9 @@ def glasses(p, f, L, g, thin=None, view=None):
             p.line(pts + pts[:1], colr, lw)
         xo = x1 if sgn > 0 else x0
         ya = y0 + (y1 - y0) * 0.28
-        p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), INK, lw * 0.7 + 2.0)
-        p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), colr, lw * 0.7)
+        arm = [f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]   # from the frame back to the ear
+        p.line(arm, INK, lw * 0.7 + 2.0)
+        p.line(arm, colr, lw * 0.7)
     yb = y0 + (y1 - y0) * 0.3
     br = open_curve(f.pts([(-xi, yb), (0.0, yb - 0.012), (xi, yb)]), 3)
     if thin:
@@ -728,6 +750,12 @@ def _turn_hair0(img, p, f, L, sp):
                 pts = curve(f.pts(sd), 2)
                 p.poly(pts, sh['grey'], None)
                 skin_edge_ink(img, p, pts, sh['grey'], 2.2)
+        if kh.get('top_band'):                                   # Commons build chat 15 (Sam's note 20, the PM side on:
+            # "not correct hair": the dark top over the grey sides met in one hard line round the head, a helmet; his
+            # photos: the grey sides shade up into the dark top): a band half way between, top_band wide, under it
+            mid = blend(hc, sh['grey'], 0.5)
+            TH.hair(img, p, f, [], mid, dict(f.prof, hair_low=kh.get('top_low', -0.16) + kh['top_band'],
+                                             nape=kh.get('top_nape', 0.12) + kh['top_band'], volume=0.025), 0)
         top = dict(f.prof, hair_low=kh.get('top_low', -0.16), nape=kh.get('top_nape', 0.12), volume=0.03)   # the thick
         #     dark top over the crown, down the back (Patriots 5: 'top_nape' shorter for a faded back and sides)
         fronts = [f.pts(TH.dense(curve(sh['cap'], 2)))] if yaw <= 90 else []
