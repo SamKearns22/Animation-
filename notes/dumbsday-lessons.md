@@ -112,8 +112,8 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
 - **Chats 1 and 2 done (points 1, 3, 5, 4; point 2 built: see "Chat 2").**
 - **Next, chat 2b (Opus, high; tool job, ledger name dumbsday-lessons): finish point 2's kit tests.** Run
-  `python3 source/kittests.py --jobs 3`; every red that is new against the old code (chat 2's run of both is in its
-  summary below, if it finished) is a test that held the old way: update it so its promise holds on one route (its
+  `python3 source/kittests.py --jobs 3`; every red that is new against the old code (chat 2's full runs did not
+  finish: the old code's stopped at its 50-minute limit; compare with the open marks, kitmarks.py list) is a test that held the old way: update it so its promise holds on one route (its
   red proof by a saved picture, or by running the old code: kittests_dumbsday_lessons._probe_at shows how), never by
   putting a switch back. Expected (they name removed lists or switches): solid_bob, tied_hair_solid (done: hair_flat),
   quiet_checks_say_could_not_test, one_body_description, shoulder_join_one_line, real_tie_shared_kit,
