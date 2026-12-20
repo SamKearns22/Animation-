@@ -354,6 +354,9 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 - Kit cuts (swept_*, back_*, crop, side_part, back_long, pony_low*, braid_bun*): grown for new films; the long_* keep
   their own. bob3d unchanged by design (its edges are a fringe and hair over the cheeks: all cut ends).
   Sheet sent: notes/commons/kit-hairline-before-after.jpg.
+- Sam (19 Dec, after the sheets): "Make it so the new hairstyles are automatically adopted by the next animatic and
+  onwards". Done: the picture cache (film_engine) remembers each film's drawing switches; when they change, no old
+  frame is kept, even with --redo (kittest new_drawing_redraws_whole_film). Dumbsday's next animatic draws whole.
 - Proof: kittest grown_hairline_new_films_only (Coplifting and Huang-derful solid-cut heads pixel-identical with the
   rollout's code taken out; Dumbsday Steve changes), and once against the code before this chat (6 heads, 0 px).
 ### (old) Next chat (build chat 5; Opus high), after Sam's answers

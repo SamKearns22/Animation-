@@ -661,8 +661,11 @@ def _splat(cam, f, x, z, v, box):
     o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
     ex, ey = a - o, d - o
     sx = ex[0]
-    gx = o[0] + X * ex[0] + v * ey[0]
-    gy = o[1] + X * ex[1] + v * ey[1]
+    if hasattr(_base_cam(cam), 'P_many'):                         # a nodding head (views.Pitched): every point bent
+        gx, gy = _many(cam, f.cx + X * TH.H, f.top + v * TH.H)    # with the nod as the skull is (Sam, 19 Dec: bald crown)
+    else:
+        gx = o[0] + X * ex[0] + v * ey[0]
+        gy = o[1] + X * ex[1] + v * ey[1]
     x0, y0, w, h = box
     ix, iy = np.round(gx - x0).astype(int), np.round(gy - y0).astype(int)
     ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
@@ -740,9 +743,38 @@ def _screen(cam, f, P):
     else:
         X, Z = f.view(P[..., 0], P[..., 2])
         Yv = P[..., 1]
+    if hasattr(_base_cam(cam), 'P_many'):                         # a nodding head: bent with the skull (as _splat)
+        gx, gy = _many(cam, f.cx + X * TH.H, f.top + Yv * TH.H)
+        return gx, gy, Z
     o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
     ex, ey = a - o, d - o
     return o[0] + X * ex[0] + Yv * ey[0], o[1] + X * ex[1] + Yv * ey[1], Z
+
+
+def _base_cam(cam):
+    """The nodding frame under any wrappers that only shift or mirror it (their own .cam / .L), or cam itself."""
+    seen = 0
+    while not hasattr(cam, 'P_many') and seen < 6:
+        nxt = getattr(cam, 'base', None) or getattr(cam, 'inner', None)
+        if nxt is None:
+            break
+        cam, seen = nxt, seen + 1
+    return cam
+
+
+def _many(cam, xs, ys):
+    """cam.P for arrays: the nod's own P_many, then any straight wrappers (found from 3 points of each)."""
+    if hasattr(cam, 'P_many'):
+        shp = np.shape(xs)
+        gx, gy = cam.P_many(np.ravel(xs), np.ravel(ys))
+        return gx.reshape(shp), gy.reshape(shp)
+    b = _base_cam(cam)
+    gx, gy = _many(b, xs, ys)
+    o, ex, ey = (np.array(cam.P(*q), float) for q in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)])
+    bo, bex, bey = (np.array(b.P(*q), float) for q in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)])
+    M = np.array([ex - o, ey - o]).T @ np.linalg.inv(np.array([bex - bo, bey - bo]).T)
+    dx, dy = gx - bo[0], gy - bo[1]
+    return o[0] + M[0, 0] * dx + M[0, 1] * dy, o[1] + M[1, 0] * dx + M[1, 1] * dy
 
 
 def _mirrored(cam, f):
@@ -1725,6 +1757,15 @@ for k, (fr, ln, jag) in {'a': (0.25, 0.0, 0.26), 'b': (0.16, 0.0, 0.26), 'c': (0
                                   bumps=[(18, -0.02, 0.3 * fr, 26, 0.09), (-40, 0.0, 0.03, 20, 0.1)],
                                   smooth=420, ramp=0.03, fall=1.2)
 CUTS['dd_yelena_c'].update(tufts=(0.8, 0.1, 9), loose=(40, 0.1, 9))   # C: messier, more loose ends
+# D (Sam, 19 Dec: "not recognisable as Florence Pugh"): pulled back off the face, as in her photos (references/faces/
+# pugh 14, 20) and Black Widow: no fringe, lying close over the crown from a side parting, gathered behind the ears
+# (a low knot at the nape), so her round face and strong brows show
+CUTS['dd_yelena_d'] = _cut('swept_back', lean=-0.04, top=_flat(0.022),
+                           low=[(0, 0.02), (40, 0.025), (70, 0.03), (100, 0.05), (140, 0.07), (180, 0.08)],
+                           edge=[(0, -0.17), (22, -0.15), (38, -0.11), (50, -0.07), (58, -0.03), (66, 0.0), (74, 0.04),
+                                 (88, 0.1), (102, 0.18), (118, 0.3), (145, 0.44), (180, 0.5)],
+                           part=(-0.13, 0.03, 0.02), sweep=0.6, tufts=(0.3, 0.04, 9), loose=(8, 0.06, 9),
+                           roots=((158, 132, 96), 0.06, 0.05), smooth=300, ramp=0.03)
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),

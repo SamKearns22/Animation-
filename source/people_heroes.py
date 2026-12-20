@@ -116,17 +116,19 @@ def thor(img, p, sp, t):
             p.ell(x, y, r, r, SILVER_D, INK, 1.8)
             p.ell(x, y, r * 0.62, r * 0.62, SILVER, INK, 1.2)
             p.ell(x - r * 0.18, y - r * 0.2, r * 0.18, r * 0.14, (236, 238, 242), None)
-    for sg in (-1, 1):                                                       # the shoulder guards
-        x0 = sg * sw
-        p.poly(curve([(sg * 52, -6), (x0 + sg * 4, 0), (x0 + sg * 20, 30), (x0 + sg * 12, 74), (x0 - sg * 26, 64),
-                      (sg * 60, 30)], 3), dk(arm_c, 0.86), INK, 2.0)
-        p.line(open_curve([(sg * 70, 22), (x0 + sg * 2, 22), (x0 + sg * 14, 52)], 3), lt(arm_c, 30), 1.4)
+    # the shoulder guards are arm pieces now (guards, below: Sam, 19 Dec, Thor turned: "his shoulder outfit clips
+    # into his cape"; a torso piece reaching past the body's outline landed on the cape when the body turned)
     _belt(p, edge, bottom, (30, 28, 30), SILVER_D)
 
 
 def thor_back(img, p, sp, t):
     sw, bottom, out, edge = _outline(sp)
     _belt(p, edge, bottom, (30, 28, 30), back=True)
+
+
+CAPE_SPLIT = 30.0    # the cape is fixed behind the shoulder guards (Sam, 19 Dec, Thor turned: the cape's top over his
+#                      near shoulder cut across the guard, a sliver of it showing through): only cloth this far in
+#                      front of the body's middle counts as in front of him (cloth.paint's split, in kit units)
 
 
 def thor_cape(sp, j=None, secs=2.5):
@@ -137,9 +139,30 @@ def thor_cape(sp, j=None, secs=2.5):
     j = j or V.standing(sp)
     fr = CL.Frame.facing(0.0, 1.45, 0.0, 0.0)
     c = CL.cape(j, length=1.12, top_w=0.72, hem_w=0.98, span=1.02, rise=55.0, colour=CAPE_RED, lining=CAPE_LINING, name='thor cape')
+    c.split = CAPE_SPLIT
     c.start(fr, j)
     c.run(lambda tt: (fr, j, np.zeros(3)), -secs, 0.0, keep=False)
     return [(c, c.body_points(fr))]
+
+
+def guards(p, sh, el, wr, w, side, sp):
+    """Thor's shoulder guards, on the arm (Sam, 19 Dec: a torso piece's guard clipped into the cape when he turned):
+    a dark plate over the shoulder's round top, down a third of the upper arm, drawn in the arm's own frame so it
+    sits on the arm in every view and is hidden with it (the far arm behind the body)."""
+    dx, dy = el[0] - sh[0], el[1] - sh[1]
+    n = math.hypot(dx, dy) or 1.0
+    ux, uy, nx, ny = dx / n, dy / n, -dy / n, dx / n
+    r = w * 1.22
+    end = (sh[0] + dx * 0.34, sh[1] + dy * 0.34)
+    def sq(c):                                    # a fuller round (a squircle's): the plate covers the shoulder's
+        return math.copysign(abs(c) ** 0.6, c)    # top corners, where the turned body's back shoulder showed past it
+    cap = [(sh[0] + nx * r * sq(math.cos(a)) - ux * r * 1.3 * sq(math.sin(a)),
+            sh[1] + ny * r * sq(math.cos(a)) - uy * r * 1.3 * sq(math.sin(a))) for a in [math.pi * k / 16 for k in range(17)]]
+    col = sp.get('jacket', (44, 46, 52))
+    p.poly(cap + [(end[0] - nx * r * 0.96, end[1] - ny * r * 0.96), (end[0] + nx * r * 0.96, end[1] + ny * r * 0.96)],
+           dk(col, 0.86), INK, 2.0)
+    p.line([(sh[0] - ux * r * 0.3 + nx * r * 0.5, sh[1] - uy * r * 0.3 + ny * r * 0.5),
+            (sh[0] - ux * r * 0.3 - nx * r * 0.5, sh[1] - uy * r * 0.3 - ny * r * 0.5)], lt(col, 30), 1.4)
 
 
 def bracers(p, sh, el, wr, w, side, sp):
@@ -405,7 +428,7 @@ def tactical_back(img, p, sp, t):
 TORSO = {'tee_belt': (tee_belt, tee_belt_back), 'thor': (thor, thor_back), 'cyclops': (cyclops, cyclops_back),
          'reed': (reed, reed_back), 'cap': (cap, cap_back), 'gambit': (gambit, gambit_back),
          'shangchi': (shangchi, None), 'mystique': (mystique, mystique_back), 'tactical': (tactical, tactical_back)}
-ARM = {'bracers': bracers, 'stripes': stripes, 'rings': rings}
+ARM = {'guards': guards, 'bracers': bracers, 'stripes': stripes, 'rings': rings}
 
 
 def _test():

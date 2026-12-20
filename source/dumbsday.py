@@ -85,35 +85,66 @@ FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gam
           'Beast', 'Shang-Chi']
 CUT_RESTS_OK = [('Doom', 'D', 'shot 9: his arms drop from the big shrug and SLAP his thighs on "tell" (the gesture\'s own end, a hit), held there through the cut: the check reads hands at the thighs as rest')]
 # The lines by number (the beat sheet's numbering; timings estimated at Sam's 3.3 words a second until his takes
-# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), turd (3), wank (6), fucking (9), fuck (12).
+# replace them: 'audio': 'dumbsday-N'). Bleeped: shit (line 1), wank (6), fucking (9), fuck (12).
 LINES = [
-    dict(n=1, who='steve', shot=1, text="Hey, Doomsday. We're here to stop you from making everything look like shit "
-                                        "for some reason.", start=0.4, end=5.6),
-    dict(n=2, who='doom', shot=2, text="Um. That wasn't me. I didn't do that.", start=6.3, end=9.3),
-    dict(n=3, who='thor', shot=3, text="Don't lie to us. We know you are responsible for our expensive movie looking "
-                                       "like microwaved turd.", start=10.1, end=17.1),     # Sam's edit, 19 Dec
-    dict(n=4, who='cyclops', shot=4, text="Everything looks flat and cheap and muddy.", start=17.8, end=20.0),
-    dict(n=5, who='reed', shot=5, text="Only a villain would turn millions and millions of dollars into a "
-                                       "PlayStation 2 cutscene.", start=20.7, end=25.0),   # Sam's edit, 19 Dec
-    dict(n=6, who='doom', shot=6, text="I literally don't know what to tell you. Disney makes all of their films look "
-                                       "like total wank now. I mean, did you see the trailers for 'Moana'? It looked "
-                                       "like vomit had been ironed into a brown carpet.", start=25.7, end=36.7),
-    dict(n=7, who='steve', shot=7, text="That Mandalorian movie looked like it had been rendered through a warthog "
-                                        "corpse.", start=37.7, end=41.7),                 # Sam's new line, 19 Dec
-    dict(n=8, who='samw', shot=8, text="Then... then why are you here? Why are any of us here?", start=42.3, end=46.1),
-    dict(n=9, who='doom', shot=9, text="I couldn't tell you! This script is fucking terrible!", start=46.8, end=49.4),
-    dict(n=10, who='thor', shot=10, text="The script is really bad, guys.", start=50.1, end=51.9),
-    dict(n=11, who='reed', shot=10, text="Literally so bad.", start=52.2, end=53.2),
-    dict(n=12, who='doom', shot=11, text="Fuck this. Let's go on a rollercoaster.", start=54.0, end=56.3),
-    dict(n=13, who='all', shot=12, text="(screams of joy)", start=57.0, end=61.4),
+    dict(n=1, who='steve', shot=1, audio='dumbsday-1',
+         text="Hey, Doom, we're here to stop you from making everything look like shit for some reason."),
+    dict(n=2, who='doom', shot=2, audio='dumbsday-2', text="Um, that wasn't me. I didn't do that."),
+    dict(n=3, who='thor', shot=3, audio='dumbsday-3',
+         text="Don't lie to us. We know you are responsible for our expensive movie looking like microwave turd."),
+    dict(n=4, who='cyclops', shot=4, audio='dumbsday-4', text="Everything looks flat and cheap and muddy."),
+    dict(n=5, who='reed', shot=5, audio='dumbsday-5',
+         text="Only a villain would turn millions and millions of dollars into a PlayStation 2 cutscene."),
+    dict(n=6, who='doom', shot=6, audio='dumbsday-6',
+         text="I don't know what to tell you. Disney makes all of their movies look like wank now. I mean, did you see "
+              "the trailer for Moana? It looked like they had ironed vomit into a brown carpet."),
+    dict(n=7, who='steve', shot=7, audio='dumbsday-7',
+         text="That Mandalorian movie looked like it had been rendered through a warthog corpse."),
+    dict(n=8, who='samw', shot=8, audio='dumbsday-8', text="Then... then why are you here? Why are any of us here?"),
+    dict(n=9, who='doom', shot=9, audio='dumbsday-9', text="I could not tell you. The script is fucking terrible."),
+    dict(n=10, who='thor', shot=10, audio='dumbsday-10', text="The script is really terrible, you guys."),
+    dict(n=11, who='reed', shot=10, audio='dumbsday-11', text="Literally so bad."),
+    dict(n=12, who='doom', shot=11, audio='dumbsday-12', text="Fuck this. Let's go on a rollercoaster."),
+    dict(n=13, who='all', shot=12, audio='dumbsday-13', text="(screams of joy)"),
 ]
-# The 11 locked shots (notes/dumbsday.md shot list): (camera, start, end); camera names are dumbsday_plan.CAMS
-# ('coaster' is the practice chat's place).
-SHOTS = [('L', 0.0, 6.0), ('D1', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
-         ('Dmid', 25.4, 37.4), ('L', 37.4, 42.0), ('samw', 42.0, 46.5), ('D', 46.5, 49.8), ('L', 49.8, 53.7),
-         ('Dclose', 53.7, 56.7), ('coaster', 56.7, 61.7)]
-# (Sam's script edits, 19 Dec: Doom's line 6 grew by four seconds, Steve's new line 7 is a new line-up shot, Sam
-# Wilson's line 8 half a second longer; every other shot keeps its length)
+# Sam's recordings (19 Dec; the takes as sent: source/audio/dumbsday-takes; each trimmed to its speech, Doom's line 6
+# joined from his two takes, the three coaster screams mixed into line 13): the text is what each take SAYS (Sam's own
+# words over the written script). The shots are laid out from the takes' lengths (shot_layout): a lead-in before the
+# first line of a shot, a gap between two lines in one shot, a tail after the last; the coaster's 5 s ride is fixed.
+# Shot order and cameras are Sam's, locked; their lengths now follow his voices.
+SHOT_CAMS = ['L', 'D1', 'thor', 'cyclops', 'reed', 'Dmid', 'L', 'samw', 'D', 'L', 'Dclose', 'coaster']
+LEAD, GAP, TAIL, RIDE = 0.35, 0.35, 0.55, 5.0
+
+
+def _take_len(ln):
+    path = os.path.join(HERE, 'audio', ln['audio'] + '.m4a') if ln.get('audio') else None
+    if path and os.path.exists(path):
+        v = MA.line(ln['audio'])
+        ln['_voice'], ln['_stretches'] = v, MA.pauses(v, 0.12)
+        return len(v) / SR
+    ln['_voice'] = None
+    n = len(ln['text'].split()) / 3.3                 # stand-in: Sam's 3.3 words a second
+    ln['_stretches'] = [(0.0, n)]
+    return n
+
+
+def shot_layout():
+    """Each line's start and end and each shot's span, from the takes' lengths (frame-rounded cuts)."""
+    q = lambda x: round(x * 12) / 12.0                # noqa: E731  cuts on a drawing
+    t, shots = 0.0, []
+    for k, cam in enumerate(SHOT_CAMS, 1):
+        a = t
+        t += LEAD
+        for ln in [ln for ln in LINES if ln['shot'] == k]:
+            ln['start'] = round(t, 3)
+            ln['end'] = round(t + _take_len(ln), 3)
+            t = ln['end'] + GAP
+        t = q(a + RIDE) if cam == 'coaster' else q(t - GAP + TAIL)
+        shots.append((cam, q(a), t))
+    return shots
+
+
+SHOTS = shot_layout()
 # Rule 1: the world in metres (source/dumbsday_plan.py: the heroes, Doom 14 m away floating 1 m up, the fountain,
 # the Sentinels, and every camera). `python3 source/plan.py dumbsday sketch OUT.jpg` draws it.
 from dumbsday_plan import PLAN                     # noqa: E402
@@ -137,7 +168,7 @@ SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcra
              7: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena', 'shangchi'],
              8: ['samw'], 9: ['doom'], 10: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler',
                                          'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
-DUR = 61.7
+DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
 SUBS_IN_PICTURE = True
@@ -150,7 +181,7 @@ ALLOWED, CONTACTS, MOMENTUM, PUSHES = [], [], [], []
 ALLOWED_CONTACTS = []
 # the hand check's false flag, named (19 Dec): on the coaster Mystique rides with her hands in her lap, 0.9 m in front of
 # Shang-Chi in the seat behind her; from the ride's camera her hands lie over his body by depth, never touching him
-HANDS_OK = [('mystique', '*', 'over shangchi', 56.7, 61.7, 'her hands in her lap, in front of Shang-Chi seated behind her')]
+HANDS_OK = [('mystique', '*', 'over shangchi', SHOTS[-1][1], SHOTS[-1][2], 'her hands in her lap, in front of Shang-Chi seated behind her')]
 ALLOWED_POPS = []
 SET_EXCLUDE = []
 TOUCHES = []
@@ -175,20 +206,63 @@ NECK_Y = FY - F.SOLE_Y * S
 PX_M = 1.41 / (F.SOLE_Y * S)                       # metres per pixel (neck to soles: 1.41 m)
 XS = {w: 540 + p['at'][0] / PX_M for w, p in PLAN['PEOPLE'].items()}   # where each stands, from the plan
 BLACK_AT = DUR
-for ln in LINES:                                  # time each line to its recording when there is one
-    ln['_voice'], ln['_stretches'] = None, [(0.0, ln['end'] - ln['start'])]
-    if ln.get('audio') and os.path.exists(os.path.join(HERE, 'audio', ln['audio'] + '.m4a')):
-        v = MA.line(ln['audio'])
-        ln['_voice'], ln['end'] = v, ln['start'] + len(v) / SR
-        ln['_stretches'] = MA.pauses(v, 0.12)
+for ln in LINES:
     ln['_dur'] = ln['end'] - ln['start']           # (subtitles.py times each piece from this and the recording)
+import words as _WD                                # noqa: E402  word times heard in Sam's takes (saved .words.json)
+
+
+def heard(ln):
+    """The words of line ln as heard in its take, [(start, end, word)] in film seconds, or None (no take)."""
+    if ln.get('_voice') is None:
+        return None
+    if '_heard' not in ln:
+        w = _WD.times(os.path.join(HERE, 'audio', ln['audio'] + '.m4a'))
+        ln['_heard'] = [(a + ln['start'], b + ln['start'], SPOKEN(x)) for a, b, x in w]
+    return ln['_heard']
+
+
 def SPOKEN(text):
     """The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure)."""
-    return text.replace(' 2 ', ' two ')
+    return text.replace(' 2 ', ' two ') if ' ' in text else ('two' if text.strip('.,') == '2' else text)
 
 
-TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])] for w in HEROES_ALL + ['doom']}
+def _hidden(w):
+    """(first, last) letter index (last exclusive) of the middle of swear w that the bleep covers: the first letter and
+    the last letter stay, or the first letter and an 'ing' ending (w**k, s**t, f***ing)."""
+    n = len(w)
+    i1 = n - 3 if w.lower().endswith('ing') and n > 5 else n - 1
+    return 1, max(2, i1)
+
+
+def _starred(text):
+    """Each swear with its middle starred, as the bleep covers it: w**k, s**t, f***ing, f**k (turd is never starred: Sam, 19 Dec)."""
+    import re
+    import voices as _V
+
+    def one(m):
+        w = m.group(0)
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if (_V.SWEARS.match(bare or '-')) and '*' not in w:
+            i0, i1 = _hidden(w)
+            return w[:i0] + '*' * (i1 - i0) + w[i1:]
+        return w
+    return re.sub(r"[A-Za-z*]+", one, text)
+
+
+def _set_bleeps():
+    for ln in LINES:
+        ln['bleep'] = bleep_spans_of(ln)      # rule 26: every swear heard in Sam's takes is bleeped (soundtrack)
+        ln['text'] = _starred(ln['text'])     # and starred in the subtitles, first letter kept (Sam, 19 Dec)
+
+
+def _lips(ln):
+    h = heard(ln) if ln['who'] != 'all' else None
+    if h:
+        return _WD.track(h)
+    return [(a + ln['start'], b + ln['start'], sh) for a, b, sh in mouths.track(SPOKEN(ln['text']), ln['_stretches'])]
+
+
+TRACK = {w: sorted(x for ln in LINES if ln['who'] == w for x in _lips(ln)) for w in HEROES_ALL + ['doom']}
 BLINKS = {w: F.blinks(7 + i, 0.5, DUR, talking=True) for i, w in enumerate(HEROES_ALL)}
 
 
@@ -204,8 +278,10 @@ def cam_for(t):
     if s == 'coaster':
         import dumbsday_coaster as DC
         return DC.camera(t - SHOTS[-1][1])
-    if s == 'L' and t < SHOTS[0][2]:
-        return sweep_cam(t)
+    if s == 'L':
+        return sweep_cam(t if t < SHOTS[0][2] else SHOTS[0][1])   # the later line-ups at the sweep's first framing
+    #   (Sam, 19 Dec, on shot 1: "too distant ... they look small on a phone"; the same camera, so the line-ups that
+    #   cut back to it start where shot 1 starts: Steve's new line and Thor and Reed's lines read at phone size)
     return dumbsday_set.cam(s)
 
 
@@ -227,8 +303,10 @@ def sweep_cam(t):
     d = (look - pos) / np.linalg.norm(look - pos)
     m = SWEEP[0] + (SWEEP[1] - SWEEP[0]) * u
     shift = np.array([SWEEP[2] * u, 0.0, 0.0])
-    return DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
-                    focal=float(c.get('focal', 1150.0)))
+    cam = DS.S.Cam(tuple(float(v) for v in pos + d * m + shift), tuple(float(v) for v in look + shift),
+                   focal=float(c.get('focal', 1150.0)))
+    cam.ground_anchor = DS.cam('L')               # the ground's stones stay put as the lens moves in (Sam, 19 Dec)
+    return cam
 
 
 # ================================================================================================ the acting
@@ -251,6 +329,12 @@ def word_at(n, words, k=1):
     letters, as mouths.track spreads the lips); Sam's takes replace this."""
     import re
     ln = LINES[n - 1]
+    h = heard(ln)
+    if h:                                         # Sam's take: the moment the word is really said
+        try:
+            return _WD.at_word(h, words, k)
+        except KeyError:
+            pass                                  # (a word the speech-to-text misheard: the spread below)
     raw = ln['text'].replace('\u2026', ' ').split()
     ws = [re.sub(r"[^a-z']", '', w.lower()) for w in raw]
     lens = [len(w) + 1 for w in raw]
@@ -378,9 +462,9 @@ GUARD = {
     'shangchi': ((60, 200, 60), (40, 40, 140), (90, 200, 20), (70, 60, 90), 'fist', 'fist'),          # lead fist up at chin height, rear fist up by his chest (forearms upright: at the lens they hid the hands)
     'reed': ((50, 190, 20), (50, 360, 40), (100, 70, 160), (125, 80, 320), 'fist', 'open'),           # right arm straight out, a little wide of the lens (at it, it foreshortens to nothing; 46 deg out, his face 83 deg off it)
     'cyclops': ((50, 190, 60), (60, 330, 120), (40, 150, 130), (-40, -10, 200), 'fist', 'point'),     # two fingers up to the visor
-    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 40), (80, 90, 110), 'fist', 'fist'),           # fists up, ready (lead high, rear low)
+    'yelena': ((60, 190, 70), (40, 40, 170), (70, 200, 0), (90, 300, 150), 'fist', 'fist'),           # left fist up; the pistol low and ready in her right
     'mystique': ((80, 180, 20), (170, 330, 60), (80, 190, 20), (90, 350, 50), 'open', 'open'),        # left hand loose out, right easy at her side
-    'samw': ((80, 190, 90), (-40, 150, 200), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
+    'samw': ((70, 170, 80), (-30, 70, 170), (60, 200, -10), (50, 360, 20), 'fist', 'fist'),          # shield arm across his chest (a forearm at the lens hid the hand)
 }
 ON_HEAD = {'cyclops': {'R': ((185.0, -175.0, 70.0), 'down', 'point')}}   # (out past the head's edge: nearer, the head hid the hand)   # two fingers at the visor's side (body frame,
 #                                    neck base origin; the head's centre is 150 up), ready to fire
@@ -483,11 +567,16 @@ def _hero_item(who, t, cam):
         aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
-        if shot_of(t) == 'L':                           # the line-up stands in the action stance
+        if shot_of(t) == 'L' or (who == 'samw' and shot_of(t) == 'samw'):   # the line-up stands in the action stance;
+            #   Sam Wilson keeps it into his own line (Sam, 19 Dec: "no continuity between Cap America's dialogue pose
+            #   and his pose in the previous scene": the line-up cuts straight to him)
             lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
             j, hy = action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES),
                                 lens=lens, body=yaw)
             yaw += ACTION[who][0]
+        if who == 'samw' and shot_of(t) == 'samw':
+            j = _shield_up(j)                           # his close-up: the shield arm kept up at his chest
+        before = img.copy() if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
@@ -498,6 +587,12 @@ def _hero_item(who, t, cam):
                 pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
         if who == 'thor' and isinstance(pts, dict):
             lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), 'L'), s, t)
+        if who == 'shangchi' and isinstance(pts, dict):
+            ring_glow(img, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
+            return
+        if who == 'nightcrawler' and isinstance(pts, dict):
+            nc_tail(img, before, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
+            return
         if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
             # his charged staff across both fists (the trailer still): along the line his fists make on the picture,
             # sized from them (their picture distance over their true distance), so it turns with his arms
@@ -506,25 +601,31 @@ def _hero_item(who, t, cam):
             true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * m
             DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
             return
-        if who not in ('steve', 'samw') or not isinstance(pts, dict):
+        if who not in ('steve', 'samw', 'yelena') or not isinstance(pts, dict):
             return
         pl = TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who)
-        side = 'R' if who == 'steve' else 'L'
+        side = 'L' if who == 'samw' else 'R'
         hx, hy = TC.hand_point(pl, side)
         d = c.depth((x, neck, z))
         # the hand's picture point back into the world at the hero's depth (the camera's own maths)
         k = c.focal / d
         g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
         cc = DP.Cutout(c, g, DP.cutout_k(c, s, m, g))   # the prop at the flat person's own scale (a steep camera)
-        if who == 'steve':
+        fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
+        if who == 'yelena':
+            # her pistol (Sam, 19 Dec: "probably needs a pistol"): the grip in her right fist, the muzzle on along her
+            # forearm and tipped down (low ready), its flat side to the lens
+            # muzzle down and out to her right, a little forward (at the lens it shrank to a dark nub)
+            fw = np.array((fz, 0.0, -fx)) * 0.55 + np.array((0.0, -0.8, 0.0)) + np.array((fx, 0.0, fz)) * 0.2
+            DP.pistol(img, cc, tuple(g), tuple(fw))
+        elif who == 'steve':
             # the handle runs on along his forearm (hanging at rest, aimed at Doom on "stop"): the pose's elbow to
             # wrist, turned from his body's frame (x to his right, y down, z forward) into the world
-            fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
             fa = np.subtract(j['wrR'], j['elR'])
             sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
             DP.mjolnir(img, cc, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
         else:
-            if shot_of(t) == 'L':                       # the line-up: up across his chest, its face to Doom (at the
+            if shot_of(t) in ('L', 'samw'):             # the line-up and his close-up: up across his chest, its face to Doom (at the
                 to = np.subtract(c.pos, g)              # lens), turned a little with his body (the still's shield)
                 to[1] *= 0.3
                 n = np.array(DP._unit(to))
@@ -534,6 +635,105 @@ def _hero_item(who, t, cam):
                 DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
     return ((x, 1.0, z), draw)
+
+
+def _shield_up(j):
+    """Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
+    held across his chest, the fist in front of his breastbone; the moves file's lowering ("the shield arm lowers a
+    little") kept as a quarter of its drop. Body frame, neck base origin, y down (shoulders 60, hips 450)."""
+    j = dict(j)
+    drop = max(0.0, j['wrL'][1] - 297.0)               # the acted wrist's drop below "shield up"
+    V.arm_to(j, 'L', (-10.0, 185.0 + 0.25 * drop, 150.0), 'down', 'fist')
+    return j
+
+
+def ring_level(t):
+    """Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
+    dimming from line 10 (moves s10: "rings dim")."""
+    lv = 0.85 + 0.15 * math.sin(t * 2 * math.pi / 2.2)
+    if t >= T['l10']:
+        lv *= max(0.3, 1.0 - 0.7 * (t - T['l10']) / 1.5)
+    return lv
+
+
+def ring_glow(img, pl, s, t):
+    """Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
+    round the wrist end of each forearm and bright gold bands across it, sized from his drawn scale."""
+    from PIL import ImageDraw, ImageFilter
+    lv = ring_level(t)
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    segs = []
+    for side in 'LR':
+        w = np.array(pl.screen(*pl.pts['wr' + side][:2])) * B.SS
+        e = np.array(pl.screen(*pl.pts['el' + side][:2])) * B.SS
+        a = w + (e - w) * 0.42                          # the rings stack up the forearm from the wrist
+        segs.append((w, a))
+        g.line([tuple(w), tuple(a)], fill=(255, 150, 40, int(230 * lv)), width=max(4, int(170 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(2.0, 30 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:
+        g.line([tuple(w), tuple(a)], fill=(255, 205, 100, int(200 * lv)), width=max(3, int(70 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 6 * k)))
+    g = ImageDraw.Draw(lay)
+    for w, a in segs:                                   # the bright bands, across the forearm
+        d = a - w
+        n = np.array((-d[1], d[0])) / (np.linalg.norm(d) or 1.0)
+        for f in np.linspace(0.08, 0.92, 5):
+            m = w + d * f
+            r = 34 * k
+            g.line([tuple(m - n * r), tuple(m + n * r)], fill=(255, 236, 150, int(255 * lv)), width=max(2, int(9 * k)))
+    img.alpha_composite(lay)
+
+
+NC_BLUE = (40, 52, 112)                                 # his tail: darker than his skin (66 90 156), as in the films
+
+
+def nc_tail(img, before, pl, s, t):
+    """Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
+    behind him, out along the ground beside his crouch and curling up to a spade (arrow-head) tip that flicks slowly.
+    Drawn on its own layer with everything his body covers masked out, so it comes from behind him."""
+    from PIL import ImageDraw, ImageChops
+    hl, hr = np.array(pl.pts['hipL'][:2], float), np.array(pl.pts['hipR'][:2], float)
+    fr = np.array(pl.pts['footR'][:2], float)
+    root = (hl + hr) / 2 + (0.0, -30.0)
+    gy = max(pl.pts['footL'][1], pl.pts['footR'][1]) - 20.0
+    out = 1.0 if fr[0] >= root[0] else -1.0             # out past his right foot
+    ph = math.sin(t * 2 * math.pi / 2.6)                # the slow idle flick
+    ctrl = [root, root + (out * 40, 170), (fr[0] + out * 120, gy + 10), (fr[0] + out * 260, gy - 10),
+            (fr[0] + out * (360 + 30 * ph), gy - 240 - 40 * ph)]
+    pts = []
+    for i in range(len(ctrl) - 1):                      # a smooth curve through the controls (Catmull-Rom)
+        p0, p1, p2, p3 = (np.array(ctrl[max(0, i - 1)]), np.array(ctrl[i]), np.array(ctrl[i + 1]),
+                          np.array(ctrl[min(len(ctrl) - 1, i + 2)]))
+        for u in np.linspace(0, 1, 10, endpoint=False):
+            pts.append(0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                              + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+    pts.append(np.array(ctrl[-1]))
+    scr = [np.array(pl.screen(*q)) * B.SS for q in pts]
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    tip, prev = scr[-1], scr[-4]
+    d = (tip - prev) / (np.linalg.norm(tip - prev) or 1.0)
+    n = np.array((-d[1], d[0]))
+    L, Wd = 80 * k, 40 * k
+    spade = [tuple(tip + d * L), tuple(tip + d * L * 0.25 + n * Wd), tuple(tip - d * L * 0.05),
+             tuple(tip + d * L * 0.25 - n * Wd)]
+    for col, extra in (((26, 24, 30, 255), 5 * k), (NC_BLUE + (255,), 0.0)):   # the ink outline, then the blue
+        for i in range(len(scr) - 1):
+            wdt = (26 - 12 * i / len(scr)) * k + extra
+            g.line([tuple(scr[i]), tuple(scr[i + 1])], fill=col, width=max(2, int(wdt)))
+        if extra:
+            g.polygon(spade, fill=col)
+            g.line(spade + [spade[0]], fill=col, width=max(2, int(extra * 1.6)), joint='curve')
+        else:
+            g.polygon(spade, fill=col)
+    if before is not None:                              # what he covers hides the tail (it comes from behind him)
+        body = ImageChops.difference(img.convert('RGB'), before.convert('RGB')).convert('L').point(lambda v: 0 if v > 2 else 255)
+        lay.putalpha(ImageChops.multiply(lay.getchannel('A'), body))
+    img.alpha_composite(lay)
 
 
 _CAPE = {}
@@ -612,6 +812,9 @@ def people_at(t):
 
 def mouths_seen(t):
     """Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth."""
+    if shot_of(t) == 'coaster':                   # the riders who scream on their own takes (dumbsday_coaster.TAKES)
+        import dumbsday_coaster as DC
+        return [(w, DC.mouth_for(w, t - SHOTS[-1][1]), 0.0, 120.0) for w in DC.TAKES]
     return [(w, state(w, t)['mouth'], 0.0, 120.0) for w in in_shot(t) if w != 'doom']
 
 
@@ -668,13 +871,42 @@ def frame_image(t):
     return overlay(picture(t), t)
 
 
+def bleep_spans_of(ln):
+    """Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle of
+    the word (its letters' share of the word's time), as the subtitle stars it."""
+    import re
+    import voices as _V
+    out = []
+    for a, b, w in (heard(ln) or []):
+        bare = re.sub(r"[^a-z*]", '', w.lower())
+        if _V.SWEARS.match(bare or '-'):
+            i0, i1 = _hidden(bare)
+            n = len(bare)
+            out.append((a - ln['start'] + (b - a) * i0 / n, a - ln['start'] + (b - a) * i1 / n))
+    return out
+
+
+def bleeped(ln, pad=0.02):
+    """The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped)."""
+    v = ln['_voice'].copy()
+    for a, b in bleep_spans_of(ln):
+        b0, b1 = max(0, int((a - pad) * SR)), min(len(v), int((b + pad) * SR))
+        k = np.arange(b1 - b0)
+        ramp = np.minimum(1, np.minimum(k, len(k) - k) / (0.006 * SR))
+        v[b0:b1] = 0.18 * np.sin(2 * math.pi * 1000 * k / SR) * ramp
+    return v
+
+
+_set_bleeps()
+
+
 def soundtrack(stems=False):
     n = int((DUR + 0.3) * SR)
     voice, rest = np.zeros(n), np.zeros(n)        # no room tone: white noise under a film comes up as a hiss (Sam, 19 Oct)
     for ln in LINES:
         if ln['_voice'] is not None:
             s = int(ln['start'] * SR)
-            seg = ln['_voice'][:max(0, n - s)]
+            seg = bleeped(ln)[:max(0, n - s)]
             voice[s:s + len(seg)] += seg
     # Sound effects go in by the moment they really start, not the start of their file, e.g.
     #   filmkit.place(rest, load('source/audio/NAME-slam.mp3'), at=1.6, sr=SR)   (lands the slam on the contact frame)
@@ -692,7 +924,11 @@ def checks():
     """Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread."""
     E.print_subtitles(caption_at, BLACK_AT, FPS)
     windows = [(ln['start'] + a, ln['start'] + b) for ln in LINES for a, b in ln['_stretches']]
-    faults = E.check_mouths(sorted(x for w in TRACK for x in TRACK[w]), windows)
+    import dumbsday_coaster as DC                 # the coaster riders who scream on their own takes
+    for w in DC.TAKES:
+        DC.mouth_for(w, 0.0)
+    ride = [(a + SHOTS[-1][1], b + SHOTS[-1][1], sh) for w in DC.TAKES for a, b, sh in DC._LIPS[w]]
+    faults = E.check_mouths(sorted([x for w in TRACK for x in TRACK[w]] + ride), windows)
     if any(ln['_voice'] is not None for ln in LINES):
         _, voice, rest = soundtrack(stems=True)
         faults += filmkit.voice_balance(voice, rest, SR, windows)

@@ -1,22 +1,20 @@
-picture checks (dumbsday): 21 fault(s)
-- CUT: shot cyclops (cut at 20.40 s): cyclops's R arm drops back to rest by 20.00 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
-- CUT: shot D (cut at 40.70 s): Doom's L arm drops back to rest by 40.33 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
-- FACING: L 0.42s: gambit's head turned 96 degrees from the body (first of these)
-- HANDS: L 0.00s: yelena's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: cyclops's right arm: pointing with the elbow bent 119 degrees: the finger aims off the target (views.aim straightens it; set j["point_bent"] for a point at himself) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: cyclops's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: shangchi's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: L 0.00s: nightcrawler's right arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 53% of its length, the hand 53% of a forearm back towards the shoulder) (0.00-5.92 s, 72 frames checked; rule 41)  [2 like it: shot L, 0.00-44.58 s]
-- HANDS: cyclops 19.25s: cyclops's right arm: the pointing finger hidden (38% shows; rule 41) (19.25 s; rule 41)
-- HANDS: reed 21.83s: reed's left arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 49% of its length, the hand 27% of a forearm back towards the shoulder) (21.83-22.00 s, 3 frames checked; rule 41)
-- HANDS: reed 21.83s: reed's right arm: the hand pushed back into its own sleeve (the forearm points at the lens and doubles back: shown at 49% of its length, the hand 27% of a forearm back towards the shoulder) (21.83-22.33 s, 7 frames checked; rule 41)
-- HANDS: coaster 47.67s: mystique's left arm: a line or gap where the arm meets the body (3 of 7 lines across the shoulder cross one; rule 81: one piece, one outline) (47.67-52.50 s, 55 frames checked; rule 41)
-- HANDS: coaster 47.75s: mystique's right arm: a line or gap where the arm meets the body (3 of 7 lines across the shoulder cross one; rule 81: one piece, one outline) (47.75-48.00 s, 2 frames checked; rule 41)  [3 like it: shot coaster, 47.75-52.50 s]
-- HANDS: coaster 48.08s: mystique's right arm: the hand over shangchi's body (a touch not listed) (48.08-48.17 s, 2 frames checked; rule 41)  [3 like it: shot coaster, 48.08-52.33 s]
-- HANDS: coaster 48.42s: mystique's right arm: a line or gap where the arm meets the body (3 of 7 lines across the shoulder cross one; rule 81: one piece, one outline) (48.42 s; rule 41)
-- HANDS: coaster 49.58s: mystique's left arm: the hand over shangchi's body (a touch not listed) (49.58-50.17 s, 8 frames checked; rule 41)  [2 like it: shot coaster, 49.58-52.50 s]
-- HANDS: coaster 49.58s: cyclops's left arm: the hand over samw's body (a touch not listed) (49.58-49.75 s, 2 frames checked; rule 41)  [3 like it: shot coaster, 49.58-51.75 s]
-- HANDS: coaster 50.33s: yelena's left arm: the hand over mystique's body (a touch not listed) (50.33-51.00 s, 9 frames checked; rule 41)
-- HANDS: coaster 52.08s: cyclops's left arm: the hand over samw's body (a touch not listed) (52.08 s; rule 41)  [2 like it: shot coaster, 52.08-52.50 s]
-- SAMENESS: 48.25 s: cyclops, gambit, shangchi move in step (one pose, frame after frame): offset each one's timing or pose, or SAME_OK with the reason
--  47.67 s: CAMERA: the frame was drawn through another camera (at (0.0, 21.538, -38.157), lens 1850.0) than the shot's (at (0.0, 21.566, -38.074), lens 1850.0)  [59 like it: shot coaster, 47.67-52.50 s]
+picture checks (dumbsday): 19 fault(s)
+- CUT: shot D1 (cut at 12.25 s): Doom's L arm drops back to rest by 12.08 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
+- CUT: shot L (cut at 68.33 s): reed's L arm drops back to rest by 68.00 s, in the last 0.4 s before the cut (rule 72: cut before the return, or hold the pose; CUT_RESTS_OK if meant)
+- HANDS: L 0.00s: thor's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (0.00-3.58 s, 44 frames checked; rule 41)  [3 like it: shot L, 0.00-68.25 s]
+- HANDS: L 0.00s: steve's left arm: the hand over gambit's body (a touch not listed) (0.00-1.75 s, 22 frames checked; rule 41)  [3 like it: shot L, 0.00-49.67 s]
+- HANDS: L 2.42s: yelena's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (2.42-3.33 s, 8 frames checked; rule 41)  [4 like it: shot L, 2.42-6.42 s]
+- HANDS: L 3.67s: yelena's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (3.67 s; rule 41)
+- HANDS: L 3.67s: nightcrawler's right arm: the hand over thor's body (a touch not listed) (3.67-4.25 s, 8 frames checked; rule 41)
+- HANDS: L 4.08s: cyclops's right arm: pointing with no finger drawn (rule 41) (4.08-4.42 s, 4 frames checked; rule 41)  [3 like it: shot L, 4.08-6.00 s]
+- HANDS: L 4.33s: nightcrawler's right arm: an arm with no hand (the hand covered) (4.33-6.42 s, 26 frames checked; rule 41)
+- HANDS: L 4.83s: steve's left arm: an arm with no hand (the hand covered) (4.83-4.92 s, 2 frames checked; rule 41)
+- HANDS: L 4.83s: steve's right arm: an arm with no hand (the hand covered) (4.83-5.83 s, 13 frames checked; rule 41)
+- HANDS: L 5.50s: cyclops's right arm: pointing with no finger drawn (rule 41) (5.50 s; rule 41)
+- HANDS: Dmid 39.08s: Doom's right arm: pointing with the elbow bent 85 degrees: the finger aims off the target (views.aim straightens it; set j["point_bent"] for a point at himself) (39.08-39.17 s, 2 frames checked; rule 41)
+- HANDS: Dmid 39.08s: Doom's right arm: pointing with no finger drawn (rule 41) (39.08-39.17 s, 2 frames checked; rule 41)
+- HANDS: Dmid 41.42s: Doom's right arm: pointing with the elbow bent 85 degrees: the finger aims off the target (views.aim straightens it; set j["point_bent"] for a point at himself) (41.42 s; rule 41)
+- HANDS: Dmid 41.42s: Doom's right arm: pointing with no finger drawn (rule 41) (41.42 s; rule 41)
+- HANDS: L 62.83s: thor's right arm: a line runs from the outline over the top of the shoulder, between the sleeve and the body (Sam, 3 Dec: "a clear barrier between the shoulder and the torso"; rule 41) (62.83-64.75 s, 22 frames checked; rule 41)
+- HANDS: L 62.83s: steve's left arm: the hand over gambit's body (a touch not listed) (62.83-68.25 s, 66 frames checked; rule 41)
+- HANDS: coaster 72.92s: yelena's left arm: the hand over shangchi's body (a touch not listed) (72.92 s; rule 41)

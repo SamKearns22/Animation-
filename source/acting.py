@@ -798,7 +798,7 @@ def walk_time(w):
     return math.hypot(w['b'][0] - w['a'][0], w['b'][1] - w['a'][1]) / moves.speed(w['gait'])
 
 
-EYES = ('look', 'gaze', 'lid', 'head_dx', 'focus', 'focus_eyes')   # channels the face draws (from sp); focus:
+EYES = ('look', 'gaze', 'lid', 'squint', 'head_dx', 'focus', 'focus_eyes')   # channels the face draws (from sp); focus:
 EYES_LEAD = 0.17                                     # front-on focus (focus.py), the eyes two drawings ahead
 ALIAS = {'roll': 'head_roll'}
 
@@ -1136,6 +1136,8 @@ def person(desc, film, key, t):
         sp['gaze_dy'] = eyes['gaze']
     if 'lid' in eyes:
         sp['lid4'] = eyes['lid']
+    if 'squint' in eyes:                          # the lower lids keyed (Dumbsday, Sam 19 Dec: Steve's grin half shut
+        sp['squint'] = eyes['squint']             # his eyes while he talked; 'keys squint: 0.1 at start')
     for c in ('focus', 'focus_eyes'):                # front-on focus (C2): 'keys focus: 0 at A | 1 at B'
         if c in eyes:
             sp[c] = eyes[c]
