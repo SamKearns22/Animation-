@@ -10374,6 +10374,1024 @@
     "The Speaker's chair: a tall carved canopy with the royal coat of arms over the buttoned gr",
     "The Table: panels of carved upright bars, not arches."
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "chat": "33590c4a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.63,
+   "src": "estimate",
+   "sid": "session_01GznaATUjvrcyvq7FdAzm52",
+   "steps": 166,
+   "hist_k": 268,
+   "kinds": {
+    "film-file search": 9.3,
+    "tool search": 17.9,
+    "page.py": 1.6,
+    "renders": 1.4,
+    "pictures": 6.6,
+    "small shell commands (listing, moving, copying)": 2.4,
+    "reading notes": 0.8,
+    "edit results": 0.1,
+    "running checks and tools": 0.6,
+    "reading kit code": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 15.8,
+    "messages and reminders": 5.2
+   },
+   "calls": {
+    "film-file search": 27,
+    "tool search": 71,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 29,
+    "other": 38
+   },
+   "split": {
+    "usd": 9.6409,
+    "total": 9.6409,
+    "floor_k": 60,
+    "blocks": {
+     "carried history": 37.1,
+     "Claude's words": 25.1,
+     "start-up floor": 20.6,
+     "new writes": 17.3
+    },
+    "origins": {
+     "Claude's words": 49.2,
+     "start-up floor": 20.6,
+     "result: tool search": 8.8,
+     "result: pictures": 8.8,
+     "messages and reminders": 6.8,
+     "result: film-file search": 4.7,
+     "result: page.py": 0.9,
+     "result: other": 0.2,
+     "Claude's edits": 0.1
+    },
+    "named": {
+     "thinking": 26.5,
+     "start-up reading (rules, tools, first files)": 20.6,
+     "writing code": 11.9,
+     "commands": 9.0,
+     "looking at pictures": 8.8,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "reading kit code": 5.9,
+     "reading film code": 2.9,
+     "start-up and handover tools": 1.4,
+     "reading notes": 1.3,
+     "messages to Sam": 1.1,
+     "running checks and tools": 1.1,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "reading guides": 0.8,
+     "writing notes": 0.6,
+     "background-job notices": 0.2,
+     "the app's notices and reminders": 0.2,
+     "renders": 0.2,
+     "helper and chat prompts": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 6,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "notes/commons/construction-plan.md",
+      0.9,
+      0.0343
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.0255
+     ],
+     [
+      "source/commons_crowd.py",
+      0.7,
+      0.0255
+     ]
+    ],
+    "base_pct": 18.7
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 7,
+     "after show": 20
+    },
+    "other": {
+     "shared:handover.py": 3,
+     "shared:branches.py": 1,
+     "film notes": 13,
+     "other": 27,
+     "shared:moves.py": 1,
+     "shared:limits.py": 5,
+     "shared:sitting.py": 3,
+     "guides": 1,
+     "shared:sitting_b.py": 1,
+     "shared:gown.py": 10,
+     "shared:views.py": 2,
+     "shared:people.py": 1,
+     "shared:sets.py": 2,
+     "shared:lying.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      4288
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py notes/commons/construction-plan.md",
+      "## Build chat 13",
+      "",
+      237
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "^| *1[4-7] ",
+      "",
+      2553
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 700,800p notes/commons/construction-plan.md",
+      "",
+      3695
+     ],
+     [
+      5,
+      "film",
+      "miss",
+      "guides/job-packs.md source/commons_crowd.py",
+      "sed -n 62,75p guides/job-packs.md; wc -l source/commons_crowd.py; sed -n 1,80p s",
+      "",
+      5534
+     ],
+     [
+      6,
+      "film",
+      "miss",
+      "source/commons_crowd.py notes/commons/ notes/commons/lineup source/commons_compa",
+      "def sam\\|def sheet\\|^def \\|argv",
+      "",
+      1276
+     ],
+     [
+      7,
+      "film",
+      "miss",
+      "source/commons_compare.py",
+      "sed -n 1,140p source/commons_compare.py",
+      "",
+      5244
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/141729212584/scratchpad/c14 && cat > /tmp/claude-0/s/14",
+      "",
+      651
+     ],
+     [
+      11,
+      "film",
+      "miss",
+      "source/commons_set.py",
+      "def bench_rows",
+      "",
+      2067
+     ],
+     [
+      13,
+      "other",
+      "shared:moves.py",
+      "source/moves.py notes/commons/lineup/landmarks.json",
+      "def seated",
+      "",
+      2013
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "sleep 45; cat /tmp/claude-0/-home-user-Animation-/33590c4a-f2b2-5e96-bb56-6dfe4b",
+      "",
+      719
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "source/*.py source/test",
+      "size_of\\|HEAD_M\\|head_m\\|'size'",
+      "",
+      1759
+     ],
+     [
+      19,
+      "film",
+      "miss",
+      "source/commons_set.py",
+      "^HEAD\\b\\|^HEAD =",
+      "",
+      1968
+     ],
+     [
+      20,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py notes/commons/room-tv-cameras-1.jpg notes/commons/room-t",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg notes/commons",
+      "",
+      28
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import views as V, moves, ",
+      "",
+      1283
+     ],
+     [
+      27,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py",
+      "sed -n 1,100p source/sitting.py | head -100",
+      "",
+      5176
+     ],
+     [
+      28,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py source/sitting_b.py",
+      "^def \\|^class \\|^POSES\\|^    def ",
+      "",
+      4340
+     ],
+     [
+      29,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py source/sitting_b.py",
+      "sed -n 101,160p source/sitting.py; sed -n 193,270p source/sitting_b.py; sed -n 4",
+      "",
+      6261
+     ],
+     [
+      30,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^94\\.\\|^\\*\\*94\\|94\\. \\*\\*\\|Rule 94\\|^- \\*\\*94",
+      "",
+      274
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "source/commons* source/gown* source/commons_*.py source/gown*.py",
+      "V.person\\|put_seated\\|put_on_bench\\|height'",
+      "",
+      1287
+     ],
+     [
+      32,
+      "film",
+      "miss",
+      "source/gown.py source/commons_box.py",
+      "def speaker_chair",
+      "",
+      5375
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "ls references/commons/stills | head -20; python3 -c \" import json; c=json.load(o",
+      "",
+      398
+     ],
+     [
+      34,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 -c \" from PIL import Image, ImageDraw for f in ('115300','121100'): a=Im",
+      "",
+      52
+     ],
+     [
+      36,
+      "film",
+      "miss",
+      "source/gown.py source/commons_pmq.py",
+      "height'\\|M_PER_UNIT\\|def chair_test\\|def test_\\|project(",
+      "",
+      904
+     ],
+     [
+      37,
+      "film",
+      "after show",
+      "source/commons_pmq.py",
+      "sed -n 182,227p source/commons_pmq.py",
+      "",
+      2149
+     ],
+     [
+      38,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/sitting_c.py source/sitting*.py",
+      "^def check_frame\\|^def check_legs\\|^def check_no_sink\\|^def check_back",
+      "",
+      6286
+     ],
+     [
+      39,
+      "other",
+      "shared:gown.py",
+      "source/gown.py source/sitting_c.py",
+      "realize\\|ST\\.pose\\|V.person\\|'seat'\\|seated'\\]",
+      "",
+      2098
+     ],
+     [
+      40,
+      "other",
+      "shared:gown.py",
+      "source/gown.py source/sitting_b.py",
+      "sed -n 245,262p source/gown.py; sed -n 445,470p source/gown.py; sed -n 230,270p ",
+      "",
+      5521
+     ],
+     [
+      41,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sp.get('leg\\|'legs'\\|leg_len\\|LEG_LEN",
+      "",
+      116
+     ],
+     [
+      42,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py",
+      "leg_k",
+      "",
+      2033
+     ],
+     [
+      43,
+      "film",
+      "after show",
+      "source/views.py source/commons_set.py",
+      "chair_draw",
+      "",
+      662
+     ],
+     [
+      44,
+      "film",
+      "after show",
+      "source/*.py source/commons_set.py",
+      "chair_draw",
+      "",
+      2764
+     ],
+     [
+      45,
+      "film",
+      "after show",
+      "source/commons_crowd.py source/commons_set.py",
+      "s one huge head)\n\n\ndef seats():\n    S = CS.SPEC\n    out = []\n    for s in (-1, 1",
+      "",
+      15
+     ],
+     [
+      46,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "sed -n 36,68p source/commons_set.py",
+      "",
+      2531
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/141729212584/scratchpad/c14/chk.py <<'EOF' import sys; sys",
+      "",
+      534
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "sed -i 's/, sitting as ST, sitting_c$/, sitting as ST/' /tmp/claude-0/s/14172921",
+      "",
+      2031
+     ],
+     [
+      50,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "python3 - <<'EOF' p='source/commons_crowd.py'; s=open(p).read() s=s.replace(\"\"\" ",
+      "",
+      2113
+     ],
+     [
+      51,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "python3 - <<'EOF' p='source/commons_crowd.py'; s=open(p).read() s=s.replace(\"\"\"d",
+      "",
+      953
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "sed -i 's/for P in (0.8, 0.85):/for P in (0.85,):/; s/for cu in (0.04, 0.05, 0.0",
+      "",
+      134
+     ],
+     [
+      53,
+      "film",
+      "after show",
+      "source/commons_set.py source/commons_crowd.py source/commons_box.py",
+      ",",
+      "",
+      59
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "def speaker_parts",
+      "",
+      443
+     ],
+     [
+      56,
+      "film",
+      "after show",
+      "source/commons_set.py notes/commons/lineup/landmarks.json",
+      "sed -n 802,830p source/commons_set.py; python3 -c \" import json; c=json.load(ope",
+      "",
+      2137
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "python3 -c \" from PIL import Image a=Image.open('references/commons/stills/12010",
+      "",
+      284
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "ls references/commons/stills-hd | head; ls references/commons/sam-photos; cat /t",
+      "",
+      1957
+     ],
+     [
+      59,
+      "other",
+      "shared:gown.py",
+      "source/gown.py source/commons_*.py source/people.py",
+      "seat_solid",
+      "",
+      134
+     ],
+     [
+      60,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BODY_SPEC",
+      "",
+      1220
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/people.py source/commons_crowd.py",
+      "sed -n 262,268p source/people.py && python3 - <<'EOF' p='source/commons_crowd.py",
+      "",
+      166
+     ],
+     [
+      63,
+      "other",
+      "shared:gown.py",
+      "source/kittest*.py source/tests source/*.py source/gown.py",
+      "speaker_chair\\|gown",
+      "",
+      31
+     ],
+     [
+      64,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "gown",
+      "",
+      1267
+     ],
+     [
+      65,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "__main__",
+      "",
+      3431
+     ],
+     [
+      66,
+      "film",
+      "after show",
+      "source/commons_set.py source/sets.py",
+      "def canopy_parts",
+      "",
+      959
+     ],
+     [
+      67,
+      "film",
+      "after show",
+      "source/sets.py source/commons_set.py",
+      "^class Face",
+      "",
+      2047
+     ],
+     [
+      68,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "    parts.append(box(-0.50, 0.50, 0.80, 1.72, z + 0.50, z + 0.62, {'all': GREEN_",
+      "",
+      417
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "r.py",
+      "",
+      651
+     ],
+     [
+      73,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "secs = \\|T_UP = \\|T_DN = \\|^T_\\|SECS",
+      "",
+      166
+     ],
+     [
+      74,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "only\\|ffmpeg\\|check\\|fault\\|print",
+      "",
+      436
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "sleep 90; cat /tmp/claude-0/s/141729212584/scratchpad/c14/r.log; ls -la --time-s",
+      "",
+      515
+     ],
+     [
+      77,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "r.py",
+      "",
+      891
+     ],
+     [
+      78,
+      "other",
+      "shared:gown.py",
+      "source/gown.py",
+      "python3 - <<'PYEOF' p='source/gown.py'; s=open(p).read() s=s.replace(\"\"\" people.",
+      "",
+      97
+     ],
+     [
+      79,
+      "film",
+      "after show",
+      "source/commons_crowd.py source/sets.py",
+      "k <= 0\\|def project",
+      "",
+      29
+     ],
+     [
+      80,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "sed -n 141,160p source/sets.py",
+      "",
+      670
+     ],
+     [
+      81,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "sed -i 's/ or Yf < 0 or k <= 0:/ or Yf < 0 or cam.depth((x, yp, z)) < 0.3:/' sou",
+      "",
+      6
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "sleep 100; cat /tmp/claude-0/s/141729212584/scratchpad/c14/r.log; tail -2 /tmp/c",
+      "",
+      20
+     ],
+     [
+      83,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "cd /tmp/claude-0/s/141729212584/scratchpad/c14 && python3 -c \" from PIL import I",
+      "",
+      73
+     ],
+     [
+      87,
+      "film",
+      "after show",
+      "source/commons_compare.py",
+      "mkdir -p /tmp/claude-0/s/141729212584/scratchpad/c14/sheets && nohup python3 -u ",
+      "",
+      31
+     ],
+     [
+      88,
+      "other",
+      "shared:handover.py",
+      "notes/*.md source/handover.py",
+      "Crowd variety",
+      "",
+      76
+     ],
+     [
+      89,
+      "other",
+      "film notes",
+      "source/*.py notes/dumbsday.md",
+      "crowd_offer\\|Crowd variety offered",
+      "",
+      1656
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "^#\\|^Crowd\\|^Sound",
+      "",
+      85
+     ],
+     [
+      91,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "sed -n 1,8p notes/commons.md | cut -c1-400; sed -n 25,26p notes/commons.md | cut",
+      "",
+      1289
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "sleep 120; tail -3 /tmp/claude-0/s/141729212584/scratchpad/c14/gown.log; cat /tm",
+      "",
+      31
+     ],
+     [
+      93,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "commons",
+      "",
+      605
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -3 /tmp/claude-0/s/141729212584/scratchpad/c14/gown.log; cat /tm",
+      "",
+      651
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -3 /tmp/claude-0/s/141729212584/scratchpad/c14/gown.log; cat /tm",
+      "",
+      156
+     ],
+     [
+      97,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "^sleeve\\|^body",
+      "",
+      553
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "held still\\|clips through\\|chair test v3",
+      "",
+      819
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n 544,556p notes/commons/construction-plan.md",
+      "",
+      1161
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -2 /tmp/claude-0/s/141729212584/scratchpad/c14/gown.log; cat /tm",
+      "",
+      127
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "gown.py|commons_compare",
+      "",
+      2852
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "notes/commons/behaviour-study.md",
+      "head -c 2500 notes/commons/behaviour-study.md",
+      "",
+      2499
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "notes/commons/behaviour-study.md",
+      "backbench\\|the benches\\|crowd\\|^## ",
+      "",
+      392
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/commons/behaviour-study.md",
+      "sed -n 56,75p notes/commons/behaviour-study.md",
+      "",
+      1528
+     ],
+     [
+      112,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "python3 /home/user/Animation-/.claude/hooks/limits.py sheet /tmp/claude-limits/s",
+      "",
+      28
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/141729212584/scratchpad/c14/tiny.py <<'EOF' import sys, tr",
+      "",
+      23
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^from sets import FLAT$/from sets import FLAT\\nCS.B.SS = 1/' /tmp/clau",
+      "",
+      43
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "git branch -a 2>/dev/null | head; git status --short | head",
+      "",
+      598
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys, math; sys.path.insert(0,'source') import commons_compar",
+      "",
+      1094
+     ],
+     [
+      134,
+      "other",
+      "shared:lying.py",
+      "source/lying.py",
+      "^import\\|^$",
+      "",
+      3381
+     ],
+     [
+      135,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "python3 - <<'PYEOF' p='source/commons_crowd.py'; s=open(p).read() a=s.index(\" im",
+      "",
+      2187
+     ],
+     [
+      143,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "def yaw_of",
+      "",
+      1137
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/141729212584/scratchpad/c14/yaws.py <<'EOF' import sys; sy",
+      "",
+      26
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "source/*.py source/commons_crowd",
+      "seat_h'\\]\\|'seat_h'",
+      "",
+      146
+     ],
+     [
+      148,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "sed -n 518,530p source/commons_set.py; python3 - <<'PYEOF' import sys; sys.path.",
+      "",
+      911
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/141729212584/scratchpad/c14/seath.py <<'EOF' import sys; s",
+      "",
+      31
+     ],
+     [
+      152,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "python3 - <<'PYEOF' p='notes/commons.md'; s=open(p).read() old=\"| build chat 14 ",
+      "",
+      273
+     ],
+     [
+      154,
+      "film",
+      "after show",
+      "source/commons_crowd.py source/commons_set.py source/gown.py notes/commons.md no",
+      "git checkout -b claude/commons-build-14 2>&1 | tail -1 && git add source/commons",
+      "",
+      138
+     ],
+     [
+      164,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "python3 /home/user/Animation-/.claude/hooks/limits.py sheet /tmp/claude-limits/s",
+      "",
+      28
+     ],
+     [
+      168,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q origin/claude",
+      "",
+      146
+     ],
+     [
+      169,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "python3 source/handover.py end --notes notes/commons.md 2>&1 | tail -40",
+      "",
+      52
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
