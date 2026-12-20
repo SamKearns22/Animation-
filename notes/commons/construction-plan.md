@@ -773,3 +773,13 @@ Sam's Y (row 17), in order:
    and front on the MPs read as standing; our people's proportions, as gown.speaker_chair. The oak rail (measured
    on the cameras) unchanged.
 Crowd variety offered to Sam: 20 Dec 2026 (question 1).
+Sheets (sent to Sam): notes/commons/room-tv-cameras-1..4.jpg, room-vs-sams-photos.jpg (commons_compare sheet / sam),
+judged as a viewer: the far benches full; cameras 3 and 4 as the stills' scale; camera 6 without the huge head.
+Left: camera 12's bottom edge shows three heads of the row in front (our heads about 6 cm taller than real ones:
+the house look; the real still has none); from cameras 1, 2, 8 the MPs are drawn level-on (above); all MPs sit
+the same way, facing straight across (varied poses wait for Sam's answer, rule 94); the PM at the box (commons_box)
+is still drawn at the kit's full size (asked).
+
+### Next chat (build chat 15; Opus, high)
+Sam's answers first (this chat's questions 1-3). Then, if he says Y: the crowd's varied poses and looks (question 1),
+the PM at the room's size with his box test redone (question 2).
