@@ -105,3 +105,6 @@ Don't forget to fix the 'sliding' in the first scene
 Why would our characters use an 'older' anything? The rule is that we are always using our most up to date kits and that's all you have access to.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-20T00:03:25
+Does it need every frame redone? The whole 70 mins?
+
