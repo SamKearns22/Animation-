@@ -5,6 +5,7 @@ Each test puts the old behaviour back for a moment and passes only if the old on
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -208,3 +209,106 @@ def listeners_turn_to_the_speaker():
         bad.append('with no pick the kit still turned someone')
     return not bad, '; '.join(bad) or (f'old hand keys: {len(f_old)} pairs alike; kit: none alike, {turned} turned to '
                                        f'Steve, he stayed at rest, the kept keys won')
+
+
+# ---------------------------------------------------------------------------------------- lesson 2: one kit route
+ONE_ROUTE_BEFORE = '6b31c082d'   # the main line just before one kit route (20 Dec): the old way, for the red proof
+ROUTE_PEOPLE = ('thor', 'reed', 'steve')   # Dumbsday's nods drew bald crowns on these three (notes/dumbsday-lessons.md)
+ROUTE_CROWD = '# m: Marchers\ncrowd: m\nmix: london\n'
+
+
+def _route_probe(people_txt):
+    """{route: [md5 of each drawing]}: Dumbsday's own people (ROUTE_PEOPLE, from its people file) and a crowd drawn
+    every way the kit can be reached: 'film' loaded as a new film, 'finished' loaded under a finished film's name
+    (milburn), 'hand' built from the description without people.load (people.person + seat_body), as a test cast or a
+    film's own extra is. Each person: standing at 0, 45 and 135 degrees with a nod, seated upright at 45; two crowd
+    members; and whether each route draws its acting from the shared set. One kit route: the three are identical."""
+    import hashlib
+    import acting
+    import castsheet
+    import people
+    import sitting as S
+    from PIL import Image
+    text = open(people_txt, encoding='utf-8').read() + '\n' + ROUTE_CROWD
+    tmp = tempfile.mktemp(suffix='-people.txt')
+    open(tmp, 'w', encoding='utf-8').write(text)
+    pf, pl = people.people_file, getattr(people, '_phone_look', None)
+    people.people_file = lambda film: tmp
+    if pl:
+        people._phone_look = lambda film, ds: None
+    out = {}
+    try:
+        ds = people.parse(text)
+        hand = {}
+        for w in ROUTE_PEOPLE:
+            sp = people.person(dict(ds[w]))
+            hand[w] = people.seat_body(sp)
+        routes = {'film': (lambda: people.load('a-new-film'), lambda: people.crowds('a-new-film')['m'], 'a-new-film'),
+                  'finished': (lambda: people.load('milburn'), lambda: people.crowds('milburn')['m'], 'milburn'),
+                  'hand': (lambda: hand, lambda: dict(people.parse(text)['m']), 'by-hand')}
+        _, PP = castsheet._setup('a-new-film', list(ROUTE_PEOPLE))
+        V, B = PP.V, PP.B
+        for name, (cast_fn, crowd_fn, film) in routes.items():
+            cast = people.install({w: v for w, v in cast_fn().items() if w in ROUTE_PEOPLE})
+            crowd = crowd_fn()
+            got = []
+
+            def shot(sp, yaw, j):
+                img = Image.new('RGBA', (1080, 1920), (232, 232, 226, 255))
+                s = 0.5 * sp['height'] / 1.75
+                V.person(img, B.Cam(2.0, 540, 470), 540, 840 - 928 * s, s, dict(sp), 0.0, yaw, j)
+                got.append(hashlib.md5(img.tobytes()).hexdigest()[:10])
+            for w in ROUTE_PEOPLE:
+                sp = cast[w]
+                for yaw in (0, 45, 135):
+                    shot(sp, yaw, dict(V.standing(sp), nod=14.0))
+                shot(sp, 45, S.pose(sp, 'upright'))
+            for i in (1, 4):
+                m = people.crowd_person(crowd, i)
+                people.install({m['who']: m})
+                shot(m, 45, dict(V.standing(m), nod=10.0))
+            got.append(f'set:{acting.uses_set(film)}')
+            out[name] = got
+    finally:
+        people.people_file = pf
+        if pl:
+            people._phone_look = pl
+        os.remove(tmp)
+    return out
+
+
+def route_faults(probe):
+    """The routes that draw differently from a new film loaded through people.load: ['finished: 9 of 15 ...']."""
+    base = probe['film']
+    return [f'{name}: {sum(a != b for a, b in zip(got, base))} of {len(base)} drawings differ from a new film\'s'
+            for name, got in probe.items() if got != base]
+
+
+def _probe_at(commit):
+    """_route_probe run on the source and story as they were at `commit` (the old way), in its own folder; None when
+    the commit is not in this copy. The 3D models (gitignored) and today's pictures (references, ...) are linked in."""
+    import shutil
+    tmp = tempfile.mkdtemp()
+    try:
+        tar = subprocess.run(['git', 'archive', commit, 'source', 'story'], cwd=os.path.dirname(HERE),
+                             capture_output=True).stdout
+        if not tar:
+            return None
+        subprocess.run(['tar', '-x', '-C', tmp], input=tar, check=True)
+        src = os.path.join(tmp, 'source')
+        shutil.copy(os.path.join(HERE, 'kittests_dumbsday_lessons.py'), src)
+        if os.path.isdir(os.path.join(HERE, 'models')) and not os.path.exists(os.path.join(src, 'models')):
+            os.symlink(os.path.join(HERE, 'models'), os.path.join(src, 'models'))
+        root = os.path.dirname(HERE)
+        for name in os.listdir(root):             # the pictures the drawing reads (references, faces' picks)
+            if name not in ('source', 'story', '.git') and not os.path.exists(os.path.join(tmp, name)):
+                os.symlink(os.path.join(root, name), os.path.join(tmp, name))
+        code = ('import sys, json; sys.path.insert(0, %r)\nimport kittests_dumbsday_lessons as K\n'
+                'print("PROBE " + json.dumps(K._route_probe(%r)))' % (src, os.path.join(tmp, 'story', 'dumbsday-people.txt')))
+        r = subprocess.run([sys.executable, '-c', code], cwd=src, capture_output=True, text=True, timeout=1200)
+        line = next((ln for ln in r.stdout.splitlines() if ln.startswith('PROBE ')), None)
+        if line is None:
+            raise RuntimeError(f'{commit}: the probe crashed: {(r.stderr.strip().splitlines() or ["no output"])[-1]}')
+        return json.loads(line[6:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

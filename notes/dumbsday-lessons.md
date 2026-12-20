@@ -83,13 +83,49 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
   walking_boat_joins, check_audit_lists_and_flags_repeats, side_brow_stops_at_the_temple;
   maps_on_big_files fixed (bodyshape.py, dumbsday_coaster.py MAPs added).
 
+## Chat 2 (20-21 Dec, session_01GznaAUAtuahiBzfzzwHhQE): point 2, one kit route, built; kit-test re-baselines left
+- DONE (code): the kit has one drawing for everyone. Gone: people.py's 10 BEFORE lists and SEAT_BODY/STAND_BODY (the
+  two finished-film picks moved to people_before.py), hair3d.BEFORE_SOLID_HAIR, acting.FILMS_BEFORE_SET (uses_set is
+  always True), the checks' film excuses (kitchecks.SAME_BEFORE, posecheck.BEFORE, preflight.COVER_BEFORE; cover,
+  onepart and seenchecks no longer excuse BEFORE_ONE_LINE films), people.new_film_flags / NEW_FILM_KEYS and every
+  flag-off branch (one_line, arm_depth, knee_cloth, real_tie, turned_r6, arm_r22, body_r1, hair_grown, tip3d,
+  grin_scaled, hair_solid, seat_r7, pony_edge, _new, crowd_defaults/sex/pool) in body, limbs (the arm-join memory
+  search went too), views_c, views_d, turnhead, people_parts, people_turned, people_famous, solid_seat, bodyshape,
+  hair3d, facehouse_b, sitting_b, views_b, castsheet. The body step (R1 build mapping, R22 arm width) moved into
+  people.person, so a person built by hand is the same as one loaded. Two opt-outs kept for checks' replays only:
+  kit_face 'hair_flat' (bob3d.front_match) and sp 'seat_pre_r7' (castsheet raw, the stopgap legs).
+  people_before.py stays as the finished films' own loader (their people files predate woman/man) but steers nothing.
+  film_engine's cache keeps people.KIT_SWITCHES (the same 11 names Dumbsday's cache holds: no forced redraw).
+- Kittest old_sides_only_for_finished_films rewritten (kittests_store.py): no BEFORE table or retired-switch read
+  in any kit file (planted ones caught); on Dumbsday's own Thor, Reed, Steve (standing turned with a nod, seated) and
+  a crowd, loaded as a new film / under 'milburn' / built by hand: 14 drawings alike by every route today. The old
+  way (6b31c082d, kept in notes/learn/dumbsday-lessons/route-probe-before.json): under a finished name 15 of 15
+  differ, by hand 14 of 15; and the old kit's new-film drawings equal today's, 14 of 14. kitmarks.NEVER_KNOWN: it
+  can never be marked known.
+- Proof on Dumbsday (24 frames, old code vs new, pixel for pixel): 18 identical; the 6 that differ are all Doctor
+  Doom, whom Dumbsday builds in its own code: he was the lesson's fault itself (not loaded through people.load, so
+  the old drawing): now shaped shoes instead of round lumps, R22 arm widths. For Sam: "Added: Doom on the newest kit".
+- Found, not this job's: freeze registry names coplifting.mp4's save e9ea63a72, which is not in this copy; the
+  bookmark film/coplifting is at 3afc08d1 (the grab). freeze.py check on the posted films not run yet.
+
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."**
-- **Chat 1 done (points 1, 3, 5, 4: see "Chat 1" above).**
-- **Next, chat 2 (Opus, high; tool job, ledger name dumbsday-lessons): point 2** (one kit route: lists and
-  flag-off branches out, kittest old_sides_only_for_finished_films over every list and unwaivable, Milburn test moved
-  to freeze recut, re-baselines named; freeze.py check on the posted films; acting.FILMS_BEFORE_SET too). Same bar:
-  each change a kittest that fails the old way; proof on Dumbsday's data. Then **chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in
-  notes/ledger/sam/ksvpgemc.md, independent rounds, only certain points) and send Sam the result.
-- **Needs Sam:** nothing until chat 3's result (Lost/Added lines for anything a change takes away).
-- **Read:** this file only; guides/job-packs.md "Tool job" if it exists.
+- **Chats 1 and 2 done (points 1, 3, 5, 4; point 2 built: see "Chat 2").**
+- **Next, chat 2b (Opus, high; tool job, ledger name dumbsday-lessons): finish point 2's kit tests.** Run
+  `python3 source/kittests.py --jobs 3`; every red that is new against the old code (chat 2's run of both is in its
+  summary below, if it finished) is a test that held the old way: update it so its promise holds on one route (its
+  red proof by a saved picture, or by running the old code: kittests_dumbsday_lessons._probe_at shows how), never by
+  putting a switch back. Expected (they name removed lists or switches): solid_bob, tied_hair_solid (done: hair_flat),
+  quiet_checks_say_could_not_test, one_body_description, shoulder_join_one_line, real_tie_shared_kit,
+  acting_set_automatic, seated_r7_switch (done), knee_one_shape, new_film_people_all_new (fold into
+  old_sides_only_for_finished_films), shoulder_cap_seen and seam_after_many_shapes (the arm memory is gone),
+  unnamed_piece_could_not_test, grown_hairline_new_films_only, tip_switch_off_unchanged, kittests_turned's old/new
+  pairs; named_lines_shared_inputs_milburn moves to freeze recut (draw Milburn from its saved copy). Then
+  `python3 source/freeze.py check` on blessed, brexit-is-done, disgraced, dwpd, grand-theft-autism, milburn,
+  patriots5, protest-tiers, huangderful, coplifting, vetoed (each drawn from its saved copy and matched to the post).
+- **Then chat 3 (Opus, high)**: run this exercise again (Sam's question of 20 Dec in notes/ledger/sam/ksvpgemc.md,
+  independent rounds, only certain points) and send Sam the result, with: "Added: Doctor Doom drawn by the newest kit
+  (shaped shoes, not round lumps; the arm's width) in 6 of 24 sample frames; Dumbsday's other people unchanged",
+  plus chat 1's Lost/Added lines.
+- **Needs Sam:** nothing until chat 3's result.
+- **Read:** this file only; guides/job-packs.md "A tool job".

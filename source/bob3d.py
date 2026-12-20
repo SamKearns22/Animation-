@@ -482,17 +482,17 @@ def faults(sp, yaws=CHECK_YAWS):
 def front_match(sp):
     """The solid bob at 0 degrees against the people kit's own front bob (drawn the old way): the share of the hair's
     shape that differs (0 = exactly the front). Sam liked the front; it must not change."""
-    a = sp['kit_face'].get('hair_solid')
+    a = sp['kit_face'].get('hair_flat')          # the kit's front bob drawn flat (this measure's reference only)
     shapes = []
     hc = np.array(sp['hair_c'])
     for on in (False, True):
-        sp['kit_face']['hair_solid'] = on
+        sp['kit_face']['hair_flat'] = not on
         img = _tiles(sp, (0,))[0][1]
         h = (np.abs(img - hc).sum(2) < 24) | (np.abs(img - (hc * 0.72).astype(int)).sum(2) < 24) | \
             (np.abs(img - np.array(INK)).sum(2) < 60)
         sk = np.abs(img - np.array(sp['skin'])).sum(2) < 24
         shapes.append((h, sk))
-    sp['kit_face']['hair_solid'] = a
+    sp['kit_face']['hair_flat'] = a
     (h0, s0), (h1, s1) = shapes
     m0 = cv2.morphologyEx((h0 | s0).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
     m1 = cv2.morphologyEx((h1 | s1).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0

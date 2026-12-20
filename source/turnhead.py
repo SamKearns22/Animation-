@@ -38,9 +38,6 @@ from ink import INK, curve, open_curve, oval
 
 LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
 PRIOR = [None]                              # R6: this head's hair drawn so far (full-frame mask): hair meeting it is one mass
-NEW = [False]                               # R6 (Sam's Y, 17 Dec): this head is a new film's (sp 'turned_r6'): the hair
-#                                             tucked in to the nape, kept to the far edge, strands round the head, pale
-#                                             hair inked (draw() sets it per head; finished films keep their drawing)
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
 NECK = {'three': (-24, 40), 'side': (-26, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
 
@@ -397,7 +394,7 @@ def silhouette(f, step=0.01):
     sil = far + bot + near[::-1]
     if f.three:
         return _smoothed(sil, f)
-    if NEW[0] and 60 <= abs(math.degrees(f.th)) <= 120:   # R6 (fault 7): side on, the flat bottom row met the chin in
+    if 60 <= abs(math.degrees(f.th)) <= 120:          # R6 (fault 7): side on, the flat bottom row met the chin in
         return _smoothed(sil, f, CHIN_ROUND)              # a hard corner (a full beard ended in a point under the jaw)
     return sil
 
@@ -834,7 +831,7 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4, skin=None):
     cam = base.cam
     W, Hh = img.size
     pts = []
-    close = NEW[0] and prof.get('hair_top') is not None
+    close = prof.get('hair_top') is not None
     if close:                                      # R6 (fault 3): a bald man's band of hair, measured (05, 04 and
         prof = dict(prof, hair_top=BAND[0], hair_top_back=BAND[1],   # references/huangderful/hair-back/01): its top
                     hair_low=BAND[2], nape=BAND[3], hair_ragged=BAND[4])   # level with the ear's top; fix chat 3:
@@ -849,17 +846,11 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4, skin=None):
     for v in vs:
         vr = max(v, vref) if shell else v          # above the skull: the ring at vref scaled to the shell's width
         lo, hi = f.visible(vr)
-        bottom_side = prof.get('hair_low', 0.36)
         for psi in np.arange(lo, hi + 1e-9, 1.5):
             ap = abs((psi + 180) % 360 - 180)
-            if NEW[0]:
-                vb = nape_row(prof, ap)
-                if v > vb or (ap < prof.get('hair_front', 84) and v > temple_row(prof, ap, f)):
-                    continue
-            else:
-                vb = bottom_side if ap < 100 else bottom_side + (prof.get('nape', 0.64) - bottom_side) * min(1, (ap - 100) / 30)
-                if v > vb or (ap < prof.get('hair_front', 84) and v > -0.2):
-                    continue
+            vb = nape_row(prof, ap)
+            if v > vb or (ap < prof.get('hair_front', 84) and v > temple_row(prof, ap, f)):
+                continue
             if v < hair_top(prof, ap, psi):        # a bald pate: hair only in a band round the sides and back
                 continue
             pts.append(cam.P(*hair_point(f, prof, psi, v)))
@@ -897,18 +888,17 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4, skin=None):
         k = max(3, len(c) // 60)
         c = np.array([c[np.arange(i - k, i + k + 1) % len(c)].mean(0) for i in range(len(c))])[::2]
         q = [(x + x0, y + y0) for x, y in c]
-        on = _on_same_hair(img, m, x0, y0, q, colour, tol=SAME_TOL if NEW[0] else 14,   # sampled before the fill
-                           prior=PRIOR[0] if NEW[0] else None)
+        on = _on_same_hair(img, m, x0, y0, q, colour, tol=SAME_TOL,   # sampled before the fill
+                           prior=PRIOR[0])
         d.polygon(q, fill=colour)
         for run in _runs(q, [not k for k in on]):
             d.line(run, fill=INK, width=base.w(lw), joint='curve')
-    if NEW[0]:
-        if PRIOR[0] is None or PRIOR[0].shape != (Hh, W):
-            PRIOR[0] = np.zeros((Hh, W), bool)
-        PRIOR[0][y0:y0 + m.shape[0], x0:x0 + m.shape[1]] |= m > 0
+    if PRIOR[0] is None or PRIOR[0].shape != (Hh, W):
+        PRIOR[0] = np.zeros((Hh, W), bool)
+    PRIOR[0][y0:y0 + m.shape[0], x0:x0 + m.shape[1]] |= m > 0
     if close and lw:
         clipped(img, p, (m, x0, y0), lambda pen: stubble(pen, f, prof, colour))
-    elif NEW[0] and prof.get('strands', True) and lw:
+    elif prof.get('strands', True) and lw:
         clipped(img, p, (m, x0, y0), lambda pen: strands_round(pen, f, prof, colour))
     return m, x0, y0
 
@@ -932,9 +922,6 @@ def line_off_hair(p, pts, colour, lw=2.4, r=4, tol=SAME_TOL, share=0.92):
     """R6 check chat: an open hairline (pen units) inked only where it meets something that is not this hair: a point
     whose dots all round (within r) are already the hair's own colour lies INSIDE the hair (turned, the long cap's
     near edge down the temple lay over the fall: Mei's ink hook at the temple, side on). The fill is drawn first."""
-    if not NEW[0]:
-        p.line(pts, INK, lw)
-        return
     from PIL import ImageDraw
     base = p.pen if hasattr(p, 'pen') else p
     a = np.asarray(base.img.convert('RGB')).astype(int)
@@ -1148,12 +1135,12 @@ def register(person):
 
 
 def draw(img, p, sp, t, view, hx, hy):
-    """draw_head with R6's switch (NEW) set for this head only, and cleared even if the drawing stops on a fault."""
-    NEW[0], PRIOR[0] = bool(sp.get('turned_r6')), None
+    """draw_head with this head's hair so far (PRIOR) cleared before and after, even if the drawing stops on a fault."""
+    PRIOR[0] = None
     try:
         return draw_head(img, p, sp, t, view, hx, hy)
     finally:
-        NEW[0], PRIOR[0] = False, None
+        PRIOR[0] = None
 
 
 def draw_head(img, p, sp, t, view, hx, hy):
@@ -1177,8 +1164,8 @@ def draw_head(img, p, sp, t, view, hx, hy):
     outline(p, f, view, skin, fill=False)
     if view in ('three_back', 'back') and not sp.get('nape_in_head'):   # lying (lying_flat): its own neck bends up
         neck_over(p, f, view, sp.get('neck_c', skin), nw=sp.get('neck_w', 1.0),
-                  v_end=0.99 if sp.get('turned_r6') else None,
-                  ends=collar_ends(view, sp.get('neck_w', 1.0)) if sp.get('turned_r6') else None)   # R6: the back collar rises to the chin                 # from the collar; drawn again over a tipped head it was a
+                  v_end=0.99,
+                  ends=collar_ends(view, sp.get('neck_w', 1.0)))   # R6: the back collar rises to the chin                 # from the collar; drawn again over a tipped head it was a
         #                                               square block, a blindfold with his hair band (Sam, 11 Nov, 18)
     if P.over:
         P.over(img, p, f, L, sp, view)
@@ -1341,8 +1328,8 @@ def mouth_frame(f, L, corners=0.0):
     Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True,
               mw_full=L['mw'])   # the measured width, for an OPEN grin (Huang chat 6: the cap is for closed lips)
     depth = ARCH
-    if NEW[0]:                                 # R6 (fault 7): side on, the full arch set the near corner so far back
-        depth *= 1 - SIDE_FLAT * math.sin(f.th) ** 4   # that the closed lips opened into a beak at the profile
+    depth *= 1 - SIDE_FLAT * math.sin(f.th) ** 4   # R6 (fault 7): side on, the full arch set the near corner so far back
+    #                                                that the closed lips opened into a beak at the profile
     return Arch(f, Lm['mw'] / 2, depth), Lm    # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
 
 

@@ -219,12 +219,9 @@ WOMEN = ('bob', 'pony', 'bun')          # cuts the kit gives women (long and cur
 SAID = {'skin': 'skin', 'hair': 'hair', 'hair colour': 'hair_c', 'face': 'face', 'body': 'body', 'taller': 'taller',
         'outfit': 'outfit', 'jacket': 'outfit', 'trousers': 'trousers', 'shoes': 'shoes', 'hair seed': 'hair_seed',
         'brows': 'brows', 'glasses': 'glasses', 'beard': 'beard', 'lashes': 'lashes', 'lips': 'lips'}
-# The old-or-new switches (BEFORE_DEFAULTS, BEFORE_SEX, BEFORE_SEATED, BEFORE_BODY, BEFORE_BOB, BEFORE_POOL) named
-# the finished films that kept an older drawing. Tool audit chat 4 (3 Dec; Sam, 2 Dec: "ensure that all future films
-# are not touching old ideas and old code"): every finished film is drawn again from its saved copy (freeze.py), so
-# the kit has one way only: every film's people say woman or man, sit on R7's lower body and the body tool, take the
-# crowd defaults and the pooled pack, and wear the solid bob. The lists, word for word, with the load and crowds they
-# steered, are in source/people_before.py, for the finished films' own files only (it goes to the store with them).
+# The old-or-new switches of tool audit chat 4 (BEFORE_DEFAULTS, _SEX, _SEATED, _BOB, _POOL) are word for word in
+# source/people_before.py, the loader of the finished films' own files; since one kit route (20 Dec) they steer
+# nothing in the kit's drawing.
 
 
 def old_cast(film):
@@ -238,76 +235,30 @@ def old_cast(film):
     return any(not d.get('sex') for d in ds.values() if 'crowd' not in d)
 
 
-def seat_r7(film):
-    """Does this film draw seated people with R7's lower body? Every film does (the old side is stored)."""
-    return True
-
-
 # R7's seated body tool (mode 'body': the measured 3D body under the posted outfit, guides/pose-kits.md) switched on
 # person by person, once proven on them in this film's poses (rule 91). Open Wounds chat 27 (Sam, 26 Nov: "These
 # fixes were built specifically for Open Wounds ... Implement."): May on the office chair; then (Sam, 26 Nov: "just
 # put those two characters in the scene now as quickly as possible"): Kemi standing on the site, Blair in his
 # armchair. Crowds stay on the house drawing.
-SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)}   # tommo: Sam, 29 Nov, "not a strong impression of a lap"
 # Every NEW film's named people are on the body tool from the start (Disgraced, Sam 29 Nov, on the knee lumps: "The
 # sitting issue shouldn't be there -- that's why we have the sitting kit"). Why it was missed: the body tool (Sam's
 # default for new poses since 26 Nov) was switched on film by film in SEAT_BODY, nothing put a new film on it, and no
 # check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
 # a people file before 29 Nov kept what they had until tool audit chat 4 (3 Dec): now every film; crowds stay on the
 # house drawing.
-# Right first time, limit 1 (4 Dec): a new film's arms join the shoulder as one part (limbs.ONE_LINE: no faded V
-# where the arm's line came in over the body); films with a people file before then keep their drawing (DWP'd is in
-# Sam's review; Huang, a new film, takes it)
-BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
-                   'patriots5', 'protest-tiers')
-# Right first time, limit 2 (4 Dec; Patriot 5 notes 29, 37, 40: the arm through his head, given three times): a new
-# film's arms are judged against the head from the 3D pose (views_d.over_head_mask, out_of_head); films before keep
-# their drawing (their shots set j['on_face'] / j['arm_front'] by hand)
-BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
-# R7 chat 17 (Sam, 5 Dec: "Y, finish the seated legs"): a new film's seated trousers span the knee's hollows
-# (solid_seat._knee_cloth: no V behind the knee, no dent at the thigh's end, no notch on the shin); every film with a
-# cast before then keeps its legs as drawn (no approved picture moves)
-BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
-# R6 (Sam's Y, 17 Dec: "Coplifting takes the new turned heads, finished films keep their look"): the turned heads
-# fixed in the shared drawing (the back collar at the chin, the hair round the head and at the nape, one glasses
-# drawing with arms, the far edge's hair, pale hair inked, the side-on lips, beard and bob); every film cast before
-# keeps its drawing (notes/r6-turned-heads.md)
-BEFORE_TURNED_R6 = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'huang',
-                    'huangderful', 'milburn', 'patriots5', 'protest-tiers')
-# The real tie (Vetoed note 2, Sam 17 Dec: "Phenomenal work ... add this tie into our shared kits"): a new film's men
-# in a suit and tie wear a real one (body.real_tie: the collar round the neck, its points over a tapering knot, the
-# blade widening and running on behind the jacket's button); every film with a people file before then keeps its ties
-BEFORE_REAL_TIE = BEFORE_KNEE_CLOTH + ('coplifting',)
-# R22 arms (Sam's Y, 17 Dec: "build the trial's arm into the kit for new films only"; notes/r22-arms.md): a new
-# film's arm is sized from the measured body per view and shows whole from the shoulder's top (limbs.R22,
-# limbs.r22_arm_w); every film with a cast before then keeps its arms as drawn.
-BEFORE_ARM_R22 = BEFORE_REAL_TIE + ('vetoed',)
-# R1 body shapes, step 2 (Sam's "Y", 18 Dec; notes/plans/r1-body-shapes.md): a new film's described body is drawn
-# by bodyshape's own tools (arms round the body in any pose, men's legs out to the hem, turned from width and depth,
-# seated legs and seat from the description, 'arms N muscle' at bodyshape.MUSCLE_R22 on the R22 arm); every film
-# with a cast before then keeps its drawing.
-BEFORE_BODY_R1 = BEFORE_ARM_R22
-# The grown hairline (Sam's Y, 19 Dec: "apply to Dumbsday and existing hair kits too (in that order)"; House of
-# Commons note 1, the hair "sort of like they are wearing a wig"): a new film's solid hair grows from the skin
-# (hair3d.for_person lays hair3d.GROWN on the cut: the hairline thin in the hair's dark, a soft shadow under it, a
-# longer thinning edge); every film cast before then keeps its hair as passed. Dumbsday (not yet posted) takes it.
-BEFORE_GROWN_HAIR = BEFORE_BODY_R1
-# The solid tipped head on every nod and lean (Sam, 19 Dec: "Why would our characters use an 'older' anything? The
-# rule is that we are always using our most up to date kits"): the head-tip kit (note 32, views_d._tips) was left
-# behind a per-pose switch (j['tip3d']), so a new film's nods fell back to the flat bend (views.Pitched) and the solid
-# hair, laid on by three corners, left the crown bald behind it. A new film's people all carry it; films cast before
-# keep their passed heads.
-BEFORE_TIP3D = BEFORE_GROWN_HAIR
-BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
+# One kit route (Dumbsday lessons point 2; Sam's Y, 20 Dec; his 20 Nov plan, notes/one-route-kit.md). The kit drew
+# each improvement for new films only and kept a list of the films drawn before it (BEFORE_ONE_LINE, _ARM_DEPTH,
+# _KNEE_CLOTH, _TURNED_R6, _REAL_TIE, _ARM_R22, _BODY_R1, _GROWN_HAIR, _TIP3D, _BODY; hair3d.BEFORE_SOLID_HAIR;
+# acting.FILMS_BEFORE_SET), with a switch on each person that people.load stamped. Anyone not loaded through
+# people.load (a crowd made on the fly, a test cast, a film's own extra) got the older drawing: Dumbsday's nods drew
+# bald crowns. Every finished film is drawn again only from its saved copy (freeze.py), so the lists and switches are
+# gone: there is one drawing, the newest, for everyone (kittest old_sides_only_for_finished_films, never waived).
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
-STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
-#                                                 legs_soft: each leg one soft mass, no crease ticks at a bent knee)
 
 
 def seat_body(sp):
     """Put one person on the seated body tool, with the spec Sam passed (R7 chat 10/15: the turned torso hangs
     straight like the boxy jacket, a very small bust bump). A person's own turned_* numbers win."""
-    sp['seat_r7'] = True
     for k, v in BODY_SPEC.items():
         sp.setdefault(k, v)
     return sp
@@ -357,73 +308,9 @@ def _cycle_sex(d, i, s=0):
 
 
 def varied(d, m, i):
-    """Member i's defaults for what the crowd's lines leave unsaid (EPR's mix; the same member in every shot)."""
-    import zlib
-    import numpy as np
-    if d.get('crowd_pool'):
-        return pool_varied(d, m, i)
-    said = _said(d)
-    r = np.random.default_rng(zlib.crc32(f"{d['crowd']['kind']}-{i}".encode()))
-    mix = d.get('crowd_mix') or MIXES['mixed']
-    g = list(mix)[int(r.choice(len(mix), p=np.array(list(mix.values())) / sum(mix.values())))]
-    if 'skin' not in said:
-        m['skin'] = SKIN_TONES[g][int(r.integers(len(SKIN_TONES[g])))]
-    woman = r.random() < .45
-    told = _cycle_sex(d, i)                           # Huang-derful, 5 Dec: the crowd's own `body (i): ..., woman` decides
-    if told:                                          # (the mix's own pick gave a woman a beard and a bald head)
-        woman = told == 'woman'
-    if d.get('crowd_sex') and 'body' not in said:     # Open Wounds: a crowd woman gets the woman's body
-        m['sex'] = 'woman' if woman else 'man'
-    if 'hair' not in said:
-        m['hair_style'] = _pick(r, WOMEN_HAIR if woman else MEN_HAIR)
-    woman = m.get('hair_style') in WOMEN or (woman and m.get('hair_style') in ('long', 'curly'))
-    if 'hair_c' not in said:
-        darker = g != 'light' or m.get('skin', (0,))[0] < 215
-        q = r.random()
-        m['hair_c'] = ((22, 18, 16) if q < .6 else (40, 30, 24)) if darker else \
-            (34, 28, 24) if q < .4 else (70, 50, 34) if q < .72 else (110, 80, 50) if q < .86 else \
-            (196, 160, 96) if q < .94 else (150, 146, 140)
-    if 'hair_seed' not in said and 'strand_seed' not in m:
-        m['strand_seed'] = 500 + i % 40
-    if 'brows' not in said:
-        m['brows_dk'] = .8
-    if 'face' not in said:
-        f = FACES[(3 * i) % len(FACES)]
-        if f:
-            _fact(m, 'face', f, {})
-        m.setdefault('face_m', {})['nose_long'] = round(float(r.uniform(-.04, .05)), 3)
-    if 'body' not in said:
-        if woman:
-            m.update(height=round(float(r.uniform(1.56, 1.72)), 2), shoulders=int(r.integers(134, 146)), hw=62, hh=94)
-        else:
-            m.update(height=round(float(r.uniform(1.66, 1.88)), 2), shoulders=int(r.integers(146, 166)), hw=66, hh=94)
-    if 'taller' not in said and 'body' in said:
-        m['taller'] = float(r.choice([-.05, -.02, 0, .03, .06]))
-    if woman and 'lashes' not in said:
-        m['lashes'] = True
-        if 'lips' not in said:
-            m['lips'] = (178, 84, 86)
-    if not woman and 'beard' not in said and r.random() < .2:
-        m['stub'] = .84
-    if 'glasses' not in said and r.random() < .08:
-        m['glasses'] = (40, 36, 34)
-    if 'outfit' not in said:
-        top = _pick(r, TOPS)
-        m.update(outfit='jumper', jacket=top, sleeve=top, shirt=top if r.random() < .5 else (236, 236, 232), tie=None)
-    if 'trousers' not in said:
-        m['trousers'] = _pick(r, LEGS)
-    if 'shoes' not in said:
-        m['shoe'] = _pick(r, SHOES)
-    share = d.get('crowd_hats', .22)
-    if d.get('crowd_hat_kind') and 'hat' not in said:           # one kind for all (a site's hard hats, Open Wounds)
-        m['kit_hat'] = d['crowd_hat_kind']
-        c = KIT_HATS_ALL[d['crowd_hat_kind']][i % len(KIT_HATS_ALL[d['crowd_hat_kind']])]
-        m['hat_c'] = (c, tuple(int(v * .72) for v in c))
-    elif 'hat' not in said and share and m.get('hair_style') not in ('bob', 'pony', 'bun', 'long') and r.random() < share:
-        m['kit_hat'] = 'beanie' if r.random() < .55 else 'cap'
-        c = HATS[(3 * i) % len(HATS)]
-        m['hat_c'] = (c, tuple(int(v * .72) for v in c))
-    return m
+    """Member i's defaults for what the crowd's lines leave unsaid: the pooled pack (pool_varied), the same member in
+    every shot. (EPR's older mix, before the pool, went with one kit route, 20 Dec.)"""
+    return pool_varied(d, m, i)
 
 
 # ------------------------------------------------------------------------------------- the pooled crowd pack
@@ -485,7 +372,6 @@ def pool_varied(d, m, i):
     import zlib
     import numpy as np
     said = _said(d)
-    m['pony_edge'] = True                            # a turned ponytail hangs from the head's back edge (people_turned)
     r = np.random.default_rng(zlib.crc32(f"pool-{d['crowd']['kind']}-{i}".encode()))
     mix = d.get('crowd_mix') or MIXES['mixed']
     place = POOL_PLACES.get(d.get('crowd_place'), dict(bright=.08, short=0))
@@ -496,7 +382,7 @@ def pool_varied(d, m, i):
     told = _cycle_sex(d, i)                          # the crowd's own `body (i): ..., woman` decides (Huang-derful, 5 Dec)
     if told:
         woman = told == 'woman'
-    if d.get('crowd_sex') and 'body' not in said:
+    if 'body' not in said:                           # Open Wounds: a crowd woman gets the woman's body
         m['sex'] = 'woman' if woman else 'man'
     if 'hair' not in said:
         cut = _pick(r, POOL_HAIR['women' if woman else 'men']).split(' ')
@@ -571,7 +457,6 @@ def pooled(i, place='mixed', kind='pool', film=None):
     """One person from the pooled pack with no people file: member i of a bare pooled crowd at this place (a test
     scene's passer-by). The same i and place give the same person. Call install() before drawing (head_faults)."""
     d = parse(f'# {kind}: Passer-by\ncrowd: {kind}\nmix: pool {place}\n')[kind]
-    d.update(crowd_defaults=True, crowd_sex=True, seat_r7=seat_r7(film or 'pool'))
     return crowd_person(d, i)
 
 
@@ -580,8 +465,7 @@ def member(d, i, s=0, job=None):
     cr = d['crowd']
     m = {k: (dict(v) if isinstance(v, dict) else v) for k, v in d.items() if k != 'crowd'}
     m["name"] = f"{d['name'].split('(')[0].strip()} {i + 1}"
-    if d.get('crowd_defaults', True):
-        varied(d, m, i)
+    varied(d, m, i)
 
     def apply(key, form, items):
         val = items[0] if form is None else items[(form[0] * i + form[1] * s) % len(items)]
@@ -901,18 +785,20 @@ TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 
 
 # ---------------------------------------------------------------------------------------------- the engine's person
 def person(d):
-    """One description -> the engine's person dict (views.person), with its face card in 'kit_face'."""
+    """One description -> the engine's person dict (views.person), with its face card in 'kit_face', and the body as
+    the kit draws it now (_kit_body). One kit route (20 Dec): whoever builds a person, a film's people file, a crowd,
+    a test cast or a film's own extra, gets the same person."""
     if d.get('house'):
         sp = _house(d)
         sp.update(d.get('tailoring') or {})
-        return sp
+        return _kit_body(sp, None if d.get('crowd_member') else d)
     sp = dict(DEFAULTS)
     style = d.get('hair_style', 'crop')
     for k in ('who', 'name', 'skin', 'hw', 'hh', 'height', 'shoulders', 'neck_w', 'bottom', 'leg_k', 'hair_c',
               'outfit', 'jacket', 'sleeve', 'trousers', 'shirt', 'tie', 'shoe', 'dress', 'seed', 'collar', 'kit_hat',
               'hat_c', 'short_sleeve', 'sleeve_up', 'sleeve_w', 'sleeve_taper', 'smile', 'figure', 'arm_w',
               'arm_bulge', 'leg_cover', 'shorts_print', 'fray', 'shoe_style', 'sole_c', 'bangles', 'jacket_hem',
-              'pony_edge'):
+              ):
         if k in d:
             sp[k] = d[k]
     _sexed(sp, d)
@@ -958,7 +844,7 @@ def person(d):
     elif d.get('measured'):
         _famous(d, sp)
     sp.update(d.get("tailoring") or {})
-    return sp
+    return _kit_body(sp, None if d.get('crowd_member') else d)
 
 
 def _house(d):
@@ -983,11 +869,10 @@ def _house(d):
         kw['hair_c'] = tuple(d['hair_c'])         # person (Mystique's red, a character's colour, not the actor's)
     sp = FH.person(h['name'], h.get('look', 'detail'), hair, outfit=out, **kw)
     sp.update(who=d.get('person', d['who']), name=d['name'], kit_extras=list(d.get('extras', ())))
-    if d.get('sex') or d.get('_new'):             # Open Wounds (chat 4): a new film's face-tool person keeps the body
-        for k in BODY_KEYS:                       # line (shoulders, build, arms, hem were silently dropped, so
-            if k in d:                            # `shoulders 138` and `build woman` never reached May or Kemi)
-                sp[k] = d[k]
-        _sexed(sp, d)
+    for k in BODY_KEYS:                           # Open Wounds (chat 4): a face-tool person keeps the body line
+        if k in d:                                # (shoulders, build, arms, hem were silently dropped, so
+            sp[k] = d[k]                          # `shoulders 138` and `build woman` never reached May or Kemi)
+    _sexed(sp, d)
     if d.get('sleeve') and d.get('jacket') and tuple(d['sleeve']) != tuple(d['jacket']):   # Open Wounds: sleeves
         sp['sleeve'] = tuple(d['sleeve'])                                                    # of their own colour
     if 'trousers' in d:                           # the line's trousers (a suit with a tie: the jacket's cloth, chat 38)
@@ -1091,92 +976,38 @@ def load(film):
         raise DescriptionError(f"{film}: {', '.join(no)}: the body line must say woman or man "
                                f"(e.g. 'body: 1.70 m, woman'; Sam's note 5)")
     _phone_look(film, ds)                         # Right first time 3: a phone-size picture of a new or changed person
-    for d in ds.values():
-        d['_new'] = True
-        d['pony_edge'] = True                     # crowd pool chat 1: turned ponytails hang from the back edge
     out = {w: person(d) for w, d in ds.items()}
-    for sp in out.values():
-        sp['seat_r7'] = True                      # R7: the seated lower body as one shape
-    for sp in out.values():                       # everyone named on the body tool (SEAT_BODY: who came first)
+    for sp in out.values():                       # everyone named on the body tool (R7's seated body, Sam's spec)
         seat_body(sp)
-    for who in STAND_BODY.get(film, ()):
-        out[who].update(stand_solid=True, legs_soft=True)
-    import hair3d
-    if film not in hair3d.BEFORE_SOLID_HAIR:      # Huang chat 2 (Sam on cast v2, the small figure's grin "too wide and
-        for sp in out.values():                   # weird"): a new film's grin keeps its lines' share when drawn small
-            if sp.get('kit_house') is not None:
-                sp['kit_house']['grin_scaled'] = True
-    for sp in out.values():                       # DWP'd (Sam's 1 Y, 2 Dec): the bob is the solid 3D bob (bob3d),
-        if sp.get('kit_face', {}).get('hair') == 'bob':   # the same haircut from every side
-            sp['kit_face']['hair_solid'] = True
-    nf = new_film_flags(film)                     # note 62: ONE list of the new-film switches, shared with crowds()
-    for w, sp in out.items():                     # limbs.ONE_LINE: the shoulder join as one part; views_d: arms
-        for k in NEW_FILM_KEYS:                   # against the head by depth; solid_seat: the trousers one shape
-            if nf.get(k):                         # over the knee (each: new films only)
-                sp[k] = True
-        if sp.get('body_r1'):                     # R1 step 2: the older builds mapped to their shape (May's
-            import bodyshape as BS                # 'female' is the Hourglass, Kemi's 'straight' the Straight)
-            BS.upgrade(sp, ds[w])
-        if sp.get('arm_r22'):                     # R22: the arm's width from the shoulders and clothes
-            import limbs
-            sp['arm_w'] = limbs.r22_arm_w(sp)
-        if sp.get('body_r1') and sp.get('arm_r22') and sp.get('arm_bulge') == 0.28:   # R1: the muscle swell
-            import bodyshape as BS                # set on the old arm doubled up on the R22 arm (step 1)
-            sp['arm_bulge'] = BS.MUSCLE_R22
-    if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
-        for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
-            if not sp.get('seat_solid'):
-                sp['seat_old'] = True
     return out
+
+
+def _kit_body(sp, d):
+    """The body as the kit draws it now, from the description d (None: a crowd member, whose build is the crowd's):
+    R1's older builds mapped to their shape (May's 'female' is the Hourglass, Kemi's 'straight' the Straight), R22's
+    arm width from the shoulders and clothes, and the R1 muscle swell set on the old arm doubled up on the R22 arm
+    (step 1). person() calls it once for everyone."""
+    import bodyshape as BS
+    import limbs
+    if d is not None:
+        BS.upgrade(sp, d)
+    sp['arm_w'] = limbs.r22_arm_w(sp)
+    if sp.get('arm_bulge') == 0.28:
+        sp['arm_bulge'] = BS.MUSCLE_R22
+    return sp
 
 
 def crowds(film):
     """The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the
-    woman's body for crowd women, R7's seated lower body and the pooled pack."""
-    out = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' in d}
-    for d in out.values():
-        d.update(crowd_defaults=True, crowd_sex=True, seat_r7=True, crowd_pool=True)   # the kit's one way (chat 4)
-        d['new_film'] = new_film_flags(film)
-    return out
+    woman's body for crowd women, R7's seated lower body and the pooled pack (one way for every film)."""
+    return {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' in d}
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1', 'hair_grown',
-                 'tip3d')   # the person switches a new film's people all carry; the
-#                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
-#                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
-#                 new_film_people_all_new)
-
-
-def new_film_flags(film):
-    """Huang-derful note 62 (Sam, 6 Dec: "some members of the crowd and all of the Chinese dancers use an old body
-    kit with necks and arms that aren't one flowing body ... I think this is from the earlier error where the film
-    wasn't initially loaded with all the correct kits"). The new-film drawing switches load() stamps on a film's
-    named people, as {key: True}; crowds() hands the same to every crowd member (crowd_person), which never had them:
-    a crowd member's arm met the shoulder as a separate part while the named cast's flowed."""
-    import hair3d
-    out = {}
-    if film not in BEFORE_ONE_LINE:
-        out['one_line'] = True
-    if film not in BEFORE_ARM_DEPTH:
-        out['arm_depth'] = True
-    if film not in BEFORE_KNEE_CLOTH:
-        out['knee_cloth'] = True
-    if film not in BEFORE_TURNED_R6:
-        out['turned_r6'] = True
-    if film not in BEFORE_REAL_TIE:
-        out['real_tie'] = True
-    if film not in BEFORE_ARM_R22:
-        out['arm_r22'] = True
-    if film not in BEFORE_BODY_R1:
-        out['body_r1'] = True
-    if film not in hair3d.BEFORE_SOLID_HAIR:
-        out['grin_scaled'] = True
-    if film not in BEFORE_GROWN_HAIR:
-        out['hair_grown'] = True
-    if film not in BEFORE_TIP3D:
-        out['tip3d'] = True
-    out['hair_solid'] = True
-    return out
+# The kit drawing's improvements every person now carries (no switch: each is simply how the kit draws). The picture
+# cache (film_engine) remembers these names with its frames: a later kit change a `--redo` must never mix with older
+# frames adds its name here, so a film's cached frames from before it are all drawn again.
+KIT_SWITCHES = ('arm_depth', 'arm_r22', 'body_r1', 'grin_scaled', 'hair_grown', 'hair_solid', 'knee_cloth',
+                'one_line', 'real_tie', 'tip3d', 'turned_r6')
 
 
 def crowd_person(d, i, s=0, job=None):
@@ -1185,28 +1016,13 @@ def crowd_person(d, i, s=0, job=None):
     if m.get('beard') and m.get('hair_style') not in ('bald', 'none'):     # note 58 (Sam, 5 Dec: "make sure crowd
         m['beard'] = tuple(m.get('hair_c', (40, 32, 28)))                  # characters have the same colour facial hair
     sp = person(m)                                                         # to their head hair"): a crowd member's
-    if d.get('seat_r7'):                                                   # beard is cut from their hair's colour
-        sp['seat_r7'] = True
-    nf = d.get('new_film') or {}                   # note 62: the new-film switches the named cast have (crowds())
-    for k in NEW_FILM_KEYS:
-        if nf.get(k):
-            sp[k] = True
-    if sp.get('arm_r22'):                          # R22: the arm's width from the shoulders and clothes
-        import limbs
-        sp['arm_w'] = limbs.r22_arm_w(sp)
-    if sp.get('body_r1') and sp.get('arm_r22') and sp.get('arm_bulge') == 0.28:   # R1: as load()
-        import bodyshape as BS
-        sp['arm_bulge'] = BS.MUSCLE_R22
-    if nf.get('grin_scaled') and sp.get('kit_house') is not None:
-        sp['kit_house']['grin_scaled'] = True
-    if nf.get('hair_solid') and sp.get('kit_face', {}).get('hair') == 'bob':
-        sp['kit_face']['hair_solid'] = True
-    if d.get('crowd_defaults', True):               # GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a member made on the fly
-        import people_parts as PP                   # was never hung on the engine, so its body's 'bald' stand-in drew
-        if sp['who'] not in PP.B.HEADS:            # (every walker and cop a bald man); hang its own head and torso.
-            PP.B.HEADS[sp['who']] = kit_head        # Open Wounds chat 12: ALWAYS, not only once the kit is installed
-            PP.B.TORSOS[sp['who']] = kit_torso      # (a film's action file made its guests at import, before the
-            #                                         install: every guest seen front-on was the same bald pale man)
+    #                                                                        beard is cut from their hair's colour
+    import people_parts as PP                      # GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a member made on the fly
+    if sp['who'] not in PP.B.HEADS:                # was never hung on the engine, so its body's 'bald' stand-in drew
+        PP.B.HEADS[sp['who']] = kit_head           # (every walker and cop a bald man); hang its own head and torso.
+        PP.B.TORSOS[sp['who']] = kit_torso         # Open Wounds chat 12: ALWAYS, not only once the kit is installed
+    #                                                (a film's action file made its guests at import, before the
+    #                                                install: every guest seen front-on was the same bald pale man)
     return sp
 
 
@@ -1276,12 +1092,6 @@ def pieces(sp):
 WORN_OVER = ('headphones',)   # props that sit on the clothes (her unicorn print was drawn over her headphones)
 
 
-def NEW_ONLY():
-    """Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones)."""
-    import people_parts as PP
-    return (PP.collar_side,)
-
-
 TURNED_ON = True     # the stored replicate (store/source/kit_replicate.py) turned the new turned pieces off to score a frame against the film (as PT.ON)
 FILM_TURNED = set()  # pieces the film being replicated draws turned itself (its own body props): left to it
 DREW = []            # the turned pieces drawn (replicate: a frame with any is scored again without them)
@@ -1296,8 +1106,6 @@ def kit_torso_view(img, p, sp, view, seated=False):
             continue
         DREW.append(e)
         own = tv[e].get('own', {}).get(view)
-        if own in NEW_ONLY() and not sp.get('one_line'):   # a film made before it keeps its old drawing
-            own = None
         if own:
             _draw_piece(e, own, img, p, sp, 0.0)
             continue
@@ -1394,12 +1202,12 @@ PRINTS = ('workwear', 'flowers', 'palms', 'unicorn')   # prints ON the clothes: 
 
 
 def _draw_piece(e, fn, img, p, sp, t):
-    """One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept
+    """One torso piece. A print (PRINTS) goes on its own layer and is kept
     off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its
     coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first
-    fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar."""
+    fix was in her drawing's coordinates only). Kittest print_never_on_collar."""
     base = getattr(p, 'base', p)                # a WrapPen: the torso's own pen, which keeps the record
-    cov = getattr(base, 'covered', None) if sp.get('one_line') else None
+    cov = getattr(base, 'covered', None)
     if cov is None:
         return fn(img, p, sp, t)
     if e not in PRINTS:                         # a piece laid on the cloth (the open collar): it joins the record

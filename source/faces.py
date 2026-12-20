@@ -745,7 +745,7 @@ def house_mouth(p, f, L, kind, lip=None, skin=None, wide=None, gap=0.0, creases=
         # flat wide band. Below the close-up's size the grin's lines shrink WITH the mouth (its look kept).
         base = p.pen if hasattr(p, 'pen') else p
         cs = getattr(getattr(base, 'cam', None), 's', GRIN_REF)
-        gk = min(1.0, (max(cs, 0.05) / GRIN_REF) ** 0.4) if scaled else 1.0   # (new films: people.install)
+        gk = min(1.0, (max(cs, 0.05) / GRIN_REF) ** 0.4) if scaled else 1.0   # (the front house grin)
         top = [(-hw, l13 - 0.03), (-hw * 0.5, l13 - 0.012), (0.0, l13 - 0.008), (hw * 0.5, l13 - 0.012), (hw, l13 - 0.03)]
         bot = [(hw * 0.55, l17 + 0.012), (0.0, l17 + 0.03), (-hw * 0.55, l17 + 0.012)]
         # (chat 7, Sam's note 11, "a stray line comes off the top of his smile on the right": `bot` began with

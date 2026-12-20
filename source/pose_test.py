@@ -77,7 +77,7 @@ SS._smooth = _smooth_crop
 
 def body(sp):
     sp = dict(sp)
-    sp.update(seat_solid='body', seat_r7=True, stand_solid=True, legs_soft=True)
+    sp.update(seat_solid='body', stand_solid=True, legs_soft=True)
     return sp
 
 

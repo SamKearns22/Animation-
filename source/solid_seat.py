@@ -786,7 +786,7 @@ def draw(p, j, yaw, sp, scale=2):
             continue
         BD._fill(np.ascontiguousarray(xy), np.ascontiguousarray(z), np.ascontiguousarray(To, np.int64),
                  np.zeros(len(To), np.int64), zb, pb, ob, oi, 0.01, ab, np.ascontiguousarray(attrs), True)
-    if mode == 'body' and sp.get('knee_cloth') and j.get('cross') and not skirt and CROSS_FIX:   # R7 chat 18: where
+    if mode == 'body' and j.get('cross') and not skirt and CROSS_FIX:   # R7 chat 18: where
         _rest_on(xy, z, T, zb, pb, ob, ab, attrs, j['cross'])   # the crossed legs lie flush, one edge between them
     m = ob >= 0
     bare = bool(sp.get('bare_seat'))
@@ -794,7 +794,7 @@ def draw(p, j, yaw, sp, scale=2):
         _smooth(zb, pb, ob, ab, SMOOTH_R * scale)   # smoother, less rugged lines"; the crotch's ragged ends): each leg's
         m = ob >= 0                             # and the trunk's outline smoothed (notches filled, steps rounded)
     crevice = 0
-    if mode == 'body' and sp.get('knee_cloth') and not skirt:   # R7 chat 17: the trouser leg spans the knee's
+    if mode == 'body' and not skirt:   # R7 chat 17: the trouser leg spans the knee's
         def _px(pt):                            # hollows (one flowing shape, thigh to shin), in every view alike
             dd = -pt[0] * math.sin(a) + pt[2] * math.cos(a)
             return np.array(p.cam.P(pt[0] * math.cos(a) + pt[2] * math.sin(a), pt[1] + V._E[0] * dd), float) * scale \
