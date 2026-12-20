@@ -60,3 +60,48 @@ def turns_reads_typed_messages():
         bad.append(f'the old way read {len(old)} messages, counted {n0} (expected 0: the test does not tell them apart)')
     os.remove(rec)
     return not bad, '; '.join(bad) or 'typed messages read (3), seeds and peers dropped; the old way read 0'
+
+
+@test
+def house_defaults_no_title_no_signoff():
+    """Dumbsday lessons 3 (Sam's Y, 20 Dec): "no title" has been the rule since 15 Oct and "no sign-off" since 18 Dec,
+    yet the template still drew a title card (9 films switched it off by hand; Dumbsday got one) and finish.py added
+    the sign-off unless told not to. Now both are the defaults: the template's TITLE draws nothing on its first frame
+    (the old ('THE TEMPLATE',) drew a card), and a plain finish ends with the film (the old default, which --signoff
+    now asks for, adds 1 s); --no-signoff is still accepted."""
+    import ast
+    import tempfile
+    import burnham as B
+    from kittests import _finish_fake
+    import finish
+    tree = ast.parse(open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read())
+    title = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+                 and getattr(n.targets[0], 'id', '') == 'TITLE')
+    ink = lambda t: _title_ink(B, t)
+    bad = []
+    if ink(title):
+        bad.append(f'the template draws a title card {title!r}')
+    if not ink(('THE TEMPLATE',)):
+        bad.append('the old title drew nothing (the test cannot tell them apart)')
+    with tempfile.TemporaryDirectory() as tmp:
+        plain, why = _finish_fake(tmp, out='plain.mp4')
+        kept, why2 = _finish_fake(tmp, out='kept.mp4', extra=['--no-signoff'])
+        old, why3 = _finish_fake(tmp, out='old.mp4', extra=['--signoff'])
+        if not (plain and kept and old):
+            return False, f'finish refused: {why or why2 or why3}'
+        fast = os.path.join(tmp, 'fast.mp4')
+        finish.speed_up(os.path.join(tmp, 'clean.mp4'), fast, 1.1)
+        film = finish._duration(fast)
+        d = {k: finish._duration(v) - film for k, v in (('plain', plain), ('--no-signoff', kept), ('--signoff', old))}
+    if abs(d['plain']) > 0.08 or abs(d['--no-signoff']) > 0.08:
+        bad.append(f'a finish not given --signoff is longer than the film: {d}')
+    if d['--signoff'] < 0.9:
+        bad.append(f'--signoff (the old default) added no sign-off: {d}')
+    return not bad, '; '.join(bad) or (f'no title card; plain finish +{d["plain"]:.2f} s, --signoff +{d["--signoff"]:.2f} s')
+
+
+def _title_ink(B, title):
+    from PIL import Image
+    img = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
+    B.title_lines(img, title, cap=116, top=310)
+    return img.getbbox() is not None

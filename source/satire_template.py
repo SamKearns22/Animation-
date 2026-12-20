@@ -68,7 +68,8 @@ NAME = 'satire-template'
 # Rule 58: what this film contains. Pre-flight runs only the checks for these and names the ones it skips. Remove what
 # the film has none of (Flying Whales: no people, no rooms), and the lists for it below can stay empty.
 HAS = {'people', 'rooms', 'voices', 'effects', 'props'}
-TITLE = ('THE TEMPLATE',)                         # Cranberry Title style, on for 2 s; one line sits highest
+TITLE = ()                                          # no title card: the house rule since 15 Oct (Dumbsday lessons 3,
+                                                    # Sam's Y 20 Dec); only if Sam asks: ('LINE',) in Cranberry Title, 2 s
 TITLE_AT = dict(cap=116, top=310)                 # its size and height: checked never to cover anyone
 CAST = {   # look and build per person (skin, hair, clothes, face); the cast sheet shows them side by side
     'A': dict(skin=B.PALE, hair='side', hair_c=(70, 56, 44), jacket=(60, 70, 90), trousers=(40, 42, 50), outfit='suit',
