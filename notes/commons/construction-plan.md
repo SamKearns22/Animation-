@@ -485,6 +485,10 @@ BUILD CHAT 5 (the faces). The old list below is replaced by those two prompts.
 - Sam's messages in chat 8: only "His eyes are not visible" (note 6, fixed in chat 8) and "Continue". The picture
   guard question is STILL unanswered (asked again in this chat's message); namers stay one at a time.
 - Branches: the scan lists only freeze/vetoed (a finished film's saved copy, not to be merged).
+- The start's other warnings, named (other work, not this film's): the propose.py and plangate.py Stop hooks never
+  seen running; FREEZE counts rose (kit files loading a finished film's file 6 -> 15, old films reached 0 -> 29);
+  film/coplifting off its registry save; two practice clips (acting-startle-retimed, acting-talking-strip-practice)
+  in no film. This chat loaded no finished film's file and swapped no kit step.
 - Gown critique (rule 89), cast round 2 pass 1 (the cast's round 1 had used its two hunts): 7 faults. Fixed: the
   "Order" arm read as hanging by the body front on (it reached at the camera) -> gown.arm_out now out to the SIDE at
   chest height (sheet notes/commons/speaker-gown-v2.jpg). False alarms marked: the two-picture split (my crop),
