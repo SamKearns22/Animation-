@@ -62,3 +62,7 @@ Please also continue Dumbsday lessons
 Can we make it so that kit tests are done once the work is complete? And I don't think the Domesday work is complete yet. It really slows everything down if we run a 90-minute kit test in the middle of work.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-20T12:11:40
+Is Dumbsday working in a separate chat?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
