@@ -16,7 +16,7 @@
 - Post 4-5 films a week, never two in one day, in the slots that have worked (`story/metrics.md`). Send me the
   analytics every Thursday to log.
 - Stay with what works: Satire style, recognisable UK news, the joke in the first 2 seconds, 15-30 s long.
-- Make a **recurring series** with the same characters and title style. A reason to follow is what turns views into
+- (Overruled by Sam, 19 Dec: "We make new topical satirical films"; no forced series. Characters recur only when the ideas and the news bring them back.) Make a **recurring series** with the same characters and title style. A reason to follow is what turns views into
   followers (both Patriots films did well).
 - Be fast on news: use the quick-video recipe to post within a day of a story (about 5% of a week's budget each).
 - Within a few days of any film that does well, make a sequel to it.

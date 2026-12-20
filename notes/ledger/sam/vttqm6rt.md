@@ -10,3 +10,20 @@ Thor's eyebrows arch diagonally downwards until they are below his eye -- please
 ### 2026-12-19T20:33:32
 If it's quicker to get to the next animatic, split this work into other chats that can work on the notes in synchronicity
 
+### 2026-12-19T21:01:04
+Yes keep them? What else is left to do
+
+### 2026-12-19T21:02:33
+Fix those before animatic 6
+
+### 2026-12-19T21:10:49
+Looking at Steve's and Thor's arms on the coaster -- I feel like they've lost their athletic/jacked body shapes in this scene
+
+Which begs the question, has everyone been given the appropriate body shape for their characters? If not you may need to halt the render until fixed
+
+### 2026-12-19T21:11:56
+Well most are going to be athletic and Thor is going to be jacked.
+
+### 2026-12-19T21:12:09
+Yes I like your plan
+
