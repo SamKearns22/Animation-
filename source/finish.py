@@ -259,6 +259,10 @@ def main():
     if swear:
         __import__('override').advise('finish REFUSED (rule 26): a swear is not beeped or not starred: fix it in the film\'s '
                                       'sound/subtitles (swearcheck.py explains)')
+    import fixcheck                               # Sam, 21 Dec: "If the problem is still picked up on, it's not fixed":
+    fx, fbad = fixcheck.status_lines(name[0], src)    # each of his notes' detectors on this film, PASS or FAIL; a FAIL
+    for ln in fx:                                 # is never told to Sam as fixed (the line goes in the message)
+        print(ln)
     import paperlook                              # rule S7 guard (Sam, 30 Nov): the render must carry the paper look
     why = paperlook.faults(src, film)
     if why:

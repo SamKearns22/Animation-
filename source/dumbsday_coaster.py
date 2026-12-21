@@ -438,6 +438,8 @@ def draw(i):
         for c in reversed(range(CARS)):
             cs = car_at(c, t)
             lay = Image.new('RGBA', (CP.W, CP.H), (0, 0, 0, 0))
+            import fixtrace
+            fx0 = len(fixtrace.REC)                   # fixcheck: the riders' traced heads turn with the car below
             CP.car_back(ImageDraw.Draw(lay), cam, cs)
             seats = [k for k in range(len(CP.SEATS)) if CAR_OF[k] == c]
             seats.sort(key=lambda k: CP.SEATS[k][2])                # row 2 (further back) first
@@ -478,6 +480,7 @@ def draw(i):
             piv = cam.P(tuple(CO.car_point(cs, 0.0, 1.0, 0.0)))
             if abs(cs.roll) > 1e-4:
                 lay = lay.rotate(math.degrees(cs.roll), resample=Image.BICUBIC, center=piv)
+                fixtrace.rotate(fx0, math.degrees(cs.roll), piv, lay.size[0])
             img.alpha_composite(lay)
     finally:
         B.SS = ss

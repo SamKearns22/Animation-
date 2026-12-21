@@ -163,7 +163,8 @@ def _checked(t):
 
 
 NOT_DRAWING = ('kittests', 'handover', 'ledger', 'propose', 'branches', 'plainwords', 'override', 'page', 'maps',
-               'freeze', 'finish', 'seeing', 'critique', 'nametest', 'chainguard', 'cost', 'check_audit', 'framestore')
+               'freeze', 'finish', 'seeing', 'critique', 'nametest', 'chainguard', 'cost', 'check_audit', 'framestore',
+               'fixcheck')
 
 
 def _switches(name):
@@ -251,6 +252,8 @@ def _frame_once(args):
     t = i / j['fps']
     j['set_ss'](j['ss'])
     path = os.path.join(j['cache'], f'{i:04d}.png')
+    import fixtrace                               # fixcheck.py (Sam, 21 Dec): each bearded head's place, beside the
+    fixtrace.start()                              # frame (NNNN.fix.json), for the fix checks
     rec = read = None
     import cover
     recp = path[:-4] + '.rec.pkl'
@@ -319,6 +322,10 @@ def _frame_once(args):
         json.dump(body, fh)
     with open(readp, 'w') as fh:
         json.dump(read, fh)
+    fx = fixtrace.take()
+    if fx or not os.path.exists(path[:-4] + '.fix.json'):   # (a frame reused from the cache keeps its own)
+        with open(path[:-4] + '.fix.json', 'w') as fh:
+            json.dump(fx, fh)
     with open(path[:-4] + '.code', 'w') as fh:    # last of all: this frame is whole and kept
         fh.write(j['code'])
     if j.get('look'):                             # rule S7: once, on the clean drawing (the cache stays clean)

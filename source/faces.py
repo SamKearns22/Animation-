@@ -686,6 +686,7 @@ def ears(p, f, L, skin, turn=0.0):
         ex, ey = f(sgn * (L['fw'] * 0.5 + 0.01), 0.42)
         ex -= sgn * 11 * (1.0 - kx)
         p.poly(oval(ex, ey, 11 * kx, 24, 20), skin, INK, 2.4)
+        __import__('fixtrace').part(p, 'ear', oval(ex, ey, 11 * kx * 1.15, 24 * 1.1, 20))   # fixcheck: skin by rights
         p.line([(ex - sgn * 2 * kx, ey - 10), (ex + sgn * 3 * kx, ey), (ex - sgn * 1 * kx, ey + 10)], dk(skin, 0.7), 1.4)
 
 

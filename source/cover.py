@@ -351,6 +351,15 @@ def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text
 def person(img, who, depth, flat_person=True):
     """A film's own person at `depth` m from the lens. Drawn by the people kit (views.person), the arms are split off
     at their real depth; drawn any other way (body.person), the whole person is one layer at that depth."""
+    import fixtrace
+    was_who, fixtrace.WHO[0] = fixtrace.WHO[0], who   # fixcheck.py: whose head each traced beard is
+    try:
+        yield from _person(img, who, depth, flat_person)
+    finally:
+        fixtrace.WHO[0] = was_who
+
+
+def _person(img, who, depth, flat_person):
     r = REC[0]
     if r is None or r.mode != 'cover':
         if r is not None:

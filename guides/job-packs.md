@@ -97,6 +97,9 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   is finished by** (no CranbriJoos sign-off, Sam 18 Dec; `--signoff` only if Sam asks for it back): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
   `HOOK`), from the clean render in `source/data/`.
+- **Fix check (rule 105, Sam 21 Dec):** every note being fixed is a `fixcheck.py` note with its detector; after
+  the render, `python3 source/fixcheck.py check FILM NOTE --after CLEAN.mp4` on every note; the message to Sam
+  says `fix check: PASS/FAIL` per note (finish.py prints them) and a FAIL is never called fixed.
 - **The solid room (world.py, Sam 8 Dec):** runs inside every clip stamp by itself; a fault stops the send. Its
   report and a ringed picture per fault: `source/data/world/FILM/T0-T1/`. Open the pictures BEFORE fixing; by hand:
   `python3 source/world.py FILM T0 T1`.

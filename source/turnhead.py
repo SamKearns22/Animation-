@@ -649,6 +649,7 @@ def _ear_at(p, f, skin, ex, ey, deg, point=0.0):
         p.poly(FHo.ear_shape(ex, ey, rx, ry, -1 if f.s > 0 else 1, float(point)), skin, INK, 2.4)
     else:
         p.poly(oval(ex, ey, rx, ry, 20), skin, INK, 2.4)
+    __import__('fixtrace').part(p, 'ear', oval(ex, ey, rx * 1.15, ry * 1.1, 20))   # fixcheck: the ear is skin by rights
     p.line(open_curve([(ex + rx * 0.35, ey - ry * 0.6), (ex - rx * 0.35, ey - ry * 0.45), (ex - rx * 0.45, ey + ry * 0.1),
                   (ex - rx * 0.1, ey + ry * 0.55)], 3), INK, 1.4)
     p.line([(ex + rx * 0.05, ey - ry * 0.1), (ex + rx * 0.3, ey + ry * 0.12)], tuple(int(c * 0.7) for c in skin), 1.6)

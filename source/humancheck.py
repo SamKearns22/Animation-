@@ -536,6 +536,11 @@ def sendgate():
             why += __import__('garmentcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
             why.append(f'garment record unreadable ({type(e).__name__}): python3 source/garmentcheck.py status')
+    for f in files:                              # Sam, 21 Dec: every note's fix checked by its own detector before
+        try:                                     # it goes to him; a FAIL is never sent as fixed
+            why += __import__('fixcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        except Exception as e:
+            why.append(f'fix check unreadable ({type(e).__name__}): python3 source/fixcheck.py status FILM')
     if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
         try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
             why += __import__('touching').send_faults()

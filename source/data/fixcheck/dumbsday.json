@@ -1,0 +1,268 @@
+{
+ "rogers-chin": {
+  "said": "Rogers' chin: a pale line along his jaw when he looks down; the fix made it worse (a chin strap of skin inside the beard's edge)",
+  "who": "steve",
+  "detector": "beard_edge",
+  "video": "source/data/dumbsday-final3-clean.mp4",
+  "times": [
+   0.5,
+   0.625,
+   0.75
+  ],
+  "spans": [
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    52.4167,
+    57.8333
+   ],
+   [
+    62.8333,
+    68.3333
+   ],
+   [
+    72.4167,
+    77.4167
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final3-clean.mp4",
+   "found": [
+    0.5,
+    0.625,
+    0.75
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 257,
+     "band": 1191,
+     "big": 106,
+     "box": [
+      170,
+      952,
+      284,
+      1118
+     ],
+     "ink_on": 0.57,
+     "sep": 180,
+     "skin": [
+      222,
+      174,
+      149
+     ],
+     "beard": [
+      103,
+      75,
+      58
+     ],
+     "hit": true
+    },
+    "0.625": {
+     "n": 285,
+     "band": 1202,
+     "big": 113,
+     "box": [
+      171,
+      954,
+      284,
+      1118
+     ],
+     "ink_on": 0.41,
+     "sep": 196,
+     "skin": [
+      223,
+      175,
+      151
+     ],
+     "beard": [
+      94,
+      68,
+      48
+     ],
+     "hit": true
+    },
+    "0.75": {
+     "n": 289,
+     "band": 1206,
+     "big": 119,
+     "box": [
+      172,
+      954,
+      284,
+      1119
+     ],
+     "ink_on": 0.49,
+     "sep": 188,
+     "skin": [
+      223,
+      175,
+      150
+     ],
+     "beard": [
+      99,
+      72,
+      52
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "thor-beard-edge": {
+  "said": "Thor's beard: bare skin patches on the lower face and jaw corners, and beside the ears (sideburn stopped short)",
+  "who": "thor",
+  "detector": "beard_edge",
+  "video": "source/data/dumbsday-animatic6-clean.mp4",
+  "times": [
+   12.5,
+   13.0,
+   13.5,
+   14.0
+  ],
+  "spans": [
+   [
+    12.25,
+    20.4167
+   ],
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    52.4167,
+    57.8333
+   ],
+   [
+    62.8333,
+    68.3333
+   ],
+   [
+    72.4167,
+    77.4167
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-animatic6-clean.mp4",
+   "found": [
+    12.5,
+    13.0,
+    13.5,
+    14.0
+   ],
+   "numbers": {
+    "12.5": {
+     "n": 3085,
+     "band": 8977,
+     "big": 935,
+     "box": [
+      380,
+      240,
+      702,
+      694
+     ],
+     "ink_on": 1.2,
+     "sep": 130,
+     "skin": [
+      208,
+      152,
+      123
+     ],
+     "beard": [
+      116,
+      84,
+      61
+     ],
+     "hit": true
+    },
+    "13.0": {
+     "n": 3082,
+     "band": 9040,
+     "big": 946,
+     "box": [
+      380,
+      249,
+      702,
+      708
+     ],
+     "ink_on": 1.24,
+     "sep": 130,
+     "skin": [
+      209,
+      153,
+      123
+     ],
+     "beard": [
+      117,
+      84,
+      62
+     ],
+     "hit": true
+    },
+    "13.5": {
+     "n": 3111,
+     "band": 9058,
+     "big": 949,
+     "box": [
+      381,
+      248,
+      703,
+      708
+     ],
+     "ink_on": 1.16,
+     "sep": 130,
+     "skin": [
+      209,
+      153,
+      123
+     ],
+     "beard": [
+      116,
+      86,
+      62
+     ],
+     "hit": true
+    },
+    "14.0": {
+     "n": 3062,
+     "band": 8950,
+     "big": 923,
+     "box": [
+      381,
+      240,
+      703,
+      694
+     ],
+     "ink_on": 1.13,
+     "sep": 132,
+     "skin": [
+      209,
+      153,
+      123
+     ],
+     "beard": [
+      116,
+      83,
+      61
+     ],
+     "hit": true
+    }
+   }
+  }
+ }
+}

@@ -113,7 +113,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 1038: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
 - 1049: `main` 
 
-## dumbsday_coaster.py (513 lines)
+## dumbsday_coaster.py (516 lines)
 - 33: HERE (data)
 - 38: SECS (data)
 - 54: CAR_OF (data)
@@ -143,8 +143,8 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 406: _SIM_POOL (data)
 - 410: `_ready` 
 - 418: `draw` The train at drawing i: the back car first, each car's tub, its row 2, row 1's seat back, row 1, then its
-- 487: `camera` The shot's camera at shot time tc: at the drawing's own time (frame() draws drawing round(tc * FPS)), so the
-- 495: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
+- 490: `camera` The shot's camera at shot time tc: at the drawing's own time (frame() draws drawing round(tc * FPS)), so the
+- 498: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
 
 ## dumbsday_costume_sheet.py (64 lines)
 - 24: HEADLESS (data)
@@ -319,6 +319,14 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ## dumbsday_stills.py (34 lines)
 - 14: `still` 
 - 20: `sheet` 
+
+## dumbsday_story.py (14 lines)
+- 6: START (data)
+- 7: DUR (data)
+- 8: FPS (data)
+- 9: HOOK (data)
+- 10: SUBS_IN_PICTURE (data)
+- 13: `caption_at` 
 
 ## dumbsday-people.txt (10 people; a note on a person changes their lines)
 - 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair back, look detail; house: cut dd_steve_b, lip_k , crown , mouth_max ; hair colour: ; lips: ; beard: short ; body: , man, build athletic, arms muscle; outfit: jumper , sleeves short, trousers , shoes extras: tee_belt
@@ -594,4 +602,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ### s doom
 - 282: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
 
-(The shared code this film uses, 451 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 459 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)

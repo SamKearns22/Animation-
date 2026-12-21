@@ -2057,3 +2057,60 @@ def beard_and_hair_advice_on_cast_sheet():
     h = castsheet.hair_advice('x', {'a': {'hair_cut': 'bob'}, 'b': {}}, bare=lambda sp: [(90, 'our left', 'skin past the hair')])
     ok = len(b) == 1 and 'tommo' in b[0] and len(h) == 1 and h[0].startswith('ADVICE a:')
     return ok, f'beard {b}; hair {h}'
+
+
+@test
+def beard_reaches_the_edge():
+    """Sam, 19-21 Dec (Dumbsday; fixcheck.py's first detector): bare skin at Thor's jaw corners and beside his ears,
+    then a pale line and a chin strap of skin along Rogers' jaw as he looked down, sent three times because each fix
+    was judged by eye on a frame or two. Thor and Rogers (their people file) drawn on the solid head nodding up, level,
+    and down to 29 degrees, front on and turned: the beard detector (skin in the band inside the head's own outline,
+    from the ear's middle round the chin) finds nothing on any of them; and with the beard's edge laid the old way
+    (the guessed jaw points: beard_base and rim off) it does find the fault, so the detector is shown to bite."""
+    import numpy as np
+    import fixtrace
+    import fixcheck as FX
+    import facehouse as FH
+    import people
+    import views as V
+    import body as B
+    from PIL import Image
+    cast = people.load('dumbsday')
+    people.install({w: cast[w] for w in ('thor', 'steve')})
+    B.SS = 1
+    prm = dict(v_top=0.30)
+
+    def sweep():
+        got = []
+        for who in ('thor', 'steve'):
+            for nod in (-3.5, 0.0, 3.5, 7.0, 10.0):
+                for hy in (0.0, 18.0):
+                    sp = dict(cast[who])
+                    j = V.standing(sp)
+                    j['nod'] = nod
+                    tile = Image.new('RGBA', (1080, 1920), (120, 120, 120, 255))
+                    fixtrace.start()
+                    fixtrace.WHO[0] = who
+                    V.person(tile, B.Cam(1.0, 540, 960), 540, 700, 2.2, sp, 0.0, 0.0, j, head_yaw=hy)
+                    fixtrace.WHO[0] = None
+                    hs = [h for h in fixtrace.take() if h.get('who') == who and h.get('sil')]
+                    img = np.asarray(tile.convert('RGB'))
+                    for h in hs:
+                        m = FX.beard_edge(img, h, prm)
+                        got.append((who, nod, hy, m.get('n', -1), bool('err' not in m and FX.beard_edge_hit(m, prm)),
+                                    m.get('err')))
+        return got
+
+    now = sweep()
+    keep = FH.beard_base, FH.rim
+    FH.beard_base, FH.rim = (lambda *a, **k: []), (lambda *a, **k: None)
+    try:
+        old = sweep()
+    finally:
+        FH.beard_base, FH.rim = keep
+    bad = [g for g in now if g[4] or g[5]]
+    bites = [g for g in old if g[4]]
+    ok = bool(now) and not bad and bool(bites)
+    return ok, (f"{len(now)} heads drawn; still found or unmeasured: "
+                + (', '.join(f'{w} nod {n} turn {h}: {c} px {e or ""}' for w, n, h, c, _, e in bad) or 'none')
+                + f"; the old edge found on {len(bites)} of {len(old)}")

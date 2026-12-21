@@ -496,6 +496,7 @@ def ears(p, f, L, skin, k=1.0, turn=0.0, point=0.0):
             ex -= sgn * 11 * k * (1.0 - kx)           # slides in behind the cheek as it narrows
         p.poly(ear_shape(ex, ey, 11 * k * 1.15 * kx, 24 * k, sgn, float(point)) if point else
                oval(ex, ey, 11 * k * 1.15 * kx, 24 * k, 20), skin, INK, 2.4)
+        __import__('fixtrace').part(p, 'ear', oval(ex, ey, 11 * k * 1.3 * kx, 24 * k * 1.1, 20))   # fixcheck: skin by rights
         p.line([(ex - sgn * 2 * k * kx, ey - 10 * k), (ex + sgn * 3 * k * kx, ey), (ex - sgn * 1 * k * kx, ey + 10 * k)], dk(skin, 0.7), 1.4)
 
 
@@ -611,28 +612,88 @@ def grow_out(pts, d, centre=(0.0, 0.5)):
     return out
 
 
-def _sil_uv(f, vs, step=0.025):
-    """The tipped solid head's outline from height vs round the chin and back up, as face (u, v) points: each
-    silhouette point's v is kept; u is found by bisecting the screen column f.at(u, v) must land on."""
+RIM_W = 0.09        # the beard's band along the solid head's own outline, face heights (fixcheck beard_edge: skin
+RIM_GROW = 0.006    # within 0.06 of the outline is a fault); grown this far out, under the outline's ink
+RIM_UP = 0.07       # the band starts this far above the sideburn's top, under the hair drawn after it (the kit test:
+#                     a notch of skin by the temple where the sideburn met the hair)
+
+
+def outline_run(f, vs):
+    """The tipped solid head's own outline (turnhead.silhouette, what is inked) below face height vs, in outline
+    order: down one side, round the chin, up the other. [(x, y, v)] in the head's units; [] if none."""
     import turnhead as TH
-    sil = [q for q in TH.silhouette(f) if q[2] >= vs - 1e-6]
-    out, last = [], {}
-    for x, y, v, part in sil:
-        if part != 'bottom' and abs(v - last.get(part, -9.0)) < step:
-            continue
-        last[part] = v
-        lo, hi = -1.2, 1.2
-        inc = f.at(0.6, v, clamp=False)[0] >= f.at(-0.6, v, clamp=False)[0]          # which way the screen column runs with u
-        for _ in range(26):
-            mid = (lo + hi) / 2
-            if (f.at(mid, v, clamp=False)[0] < x) == inc:
-                lo = mid
-            else:
-                hi = mid
-        out.append((round((lo + hi) / 2, 4), v))
-    if __import__('os').environ.get('SILDBG'):
-        print('SIL vs', vs, 'pt', round(math.degrees(getattr(f, 'pt', 0.0)), 1), [(u, round(v, 2)) for u, v in out][::3], file=sys.stderr)
-    return out
+    sil = TH.silhouette(f)
+    n = len(sil)
+    low = [q[3] == 'bottom' or q[2] >= vs for q in sil]
+    if n < 8 or all(low) or not any(low):
+        return []
+    # the lower outline as ONE run: a tipped outline's heights wobble across vs near the sideburns, so short gaps
+    # (a few points) are bridged and the longest run is kept (Rogers looking down: the first run was 0 points long)
+    gap = max(2, n // 60)
+    for i in range(n):
+        if not low[i]:
+            prev = next((d for d in range(1, gap + 1) if low[(i - d) % n]), None)
+            nxt = next((d for d in range(1, gap + 1) if low[(i + d) % n]), None)
+            if prev and nxt and prev + nxt <= gap + 1:
+                low[i] = 'bridge'
+    k0 = next(i for i in range(n) if not low[i])
+    best, cur = [], []
+    for d in range(1, n + 1):
+        i = (k0 + d) % n
+        if low[i]:
+            cur.append(sil[i][:3])
+        else:
+            best, cur = max(best, cur, key=len), []
+    return max(best, cur, key=len)
+
+
+def beard_base(p, f, vs, top, fill, grow=RIM_GROW):
+    """The beard's whole area on the tipped solid head, laid on the picture: its outer edge the head's own outline
+    below the sideburn's top (grown a touch out under the ink), its inner edge the cheek and moustache line `top`
+    (face points). On the tipped head the face points guessed for the jaw fold over or fall short of the edge (Sam:
+    Rogers' chin strap of skin and the ink line across it, 21 Dec); the outline itself never does."""
+    run = outline_run(f, vs)
+    if len(run) < 3:
+        return []
+    R = np.array([(q[0], q[1]) for q in run])
+    a, b = np.array(f.at(0.0, 0.0)), np.array(f.at(0.0, 1.0))
+    fh = float(np.hypot(*(b - a)))
+    c = R.mean(0)
+    out = [tuple(c + (q - c) * (1 + grow * fh / max(1e-6, float(np.hypot(*(q - c)))))) for q in R]
+    inner = [tuple(q) for q in f.pts(top)]
+    # the inner line runs between the two sideburns; join it from the run's end back to its start
+    if np.hypot(*np.subtract(inner[0], out[-1])) > np.hypot(*np.subtract(inner[-1], out[-1])):
+        inner = inner[::-1]
+    p.poly(out + inner, fill, None)
+    return [(q[0], q[1]) for q in run]
+
+
+def rim(p, f, vs, fill, width=RIM_W, grow=RIM_GROW):
+    """Sam on Thor and Rogers, 19-21 Dec (bare skin at the jaw's corners and beside the ears; a pale line and then a
+    chin strap of skin along Rogers' jaw as he looks down): the beard's foot was laid from face points guessed for
+    the jaw, and on the tipped solid head those points leave the outline. The beard's band along the edge is laid
+    on the picture itself: the solid head's own outline (turnhead.silhouette, what is inked) from the sideburn's top
+    down round the chin and back up, a band `width` face heights in from it and `grow` out under its ink. Whatever
+    the pose, no skin is left between the beard and the edge (fixcheck.py beard_edge measures it on every frame)."""
+    run = outline_run(f, vs)
+    if len(run) < 3:
+        return
+    import turnhead as TH
+    P = np.array([(q[0], q[1]) for q in TH.silhouette(f)])
+    cx, cy = P[:, 0].mean(), P[:, 1].mean()
+    a, b = np.array(f.at(0.0, 0.0)), np.array(f.at(0.0, 1.0))
+    fh = float(np.hypot(*(b - a)))
+    R = np.array([(q[0], q[1]) for q in run])
+    tng = np.gradient(R, axis=0)
+    nrm = np.c_[-tng[:, 1], tng[:, 0]]
+    nrm /= np.maximum(1e-9, np.hypot(nrm[:, 0], nrm[:, 1]))[:, None]
+    flip = ((np.c_[cx - R[:, 0], cy - R[:, 1]] * nrm).sum(1) < 0)
+    nrm[flip] *= -1                                       # each normal turned in, towards the head's middle
+    w = np.full(len(R), width * fh)               # full width to the sideburn's top, where it meets the hair (a
+    #                                               thinned top left a wedge of skin by the temple: the kit test)
+    outer = R - nrm * grow * fh
+    inner = R + nrm * w[:, None]
+    p.poly([tuple(q) for q in outer] + [tuple(q) for q in inner[::-1]], fill, None)
 
 
 def short_beard(p, f, L, skin, bd, seed=67, ink=True):
@@ -645,6 +706,9 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     col = tuple(int(c) for c in bd['colour'])
     must = tuple(int(c) for c in (bd.get('moustache') or col))
     turned = hasattr(f, 'th')
+    if turned and getattr(f, 'tipped', False):
+        import fixtrace                                   # fixcheck.py (Sam, 21 Dec): where this head is, for the
+        fixtrace.beard(p, f, skin, col, 'short')          # beard checks run on every fix before it is sent
     ny, l0, l13, l17, mw, nw = L['nose_y'], L['lip0'], L['lip13'], L['lip17'], L['mw'], L['nw']
     o = face_outline(L)
     n = len(o)
@@ -669,12 +733,19 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         # front: that fix reached the front only): the foot under the jaw and chin grown out past the outline too
         low = low[:2] + grow_out(low[2:8], 2.5 * BEARD_GROW) + low[8:]
         if getattr(f, 'tipped', False):
-            # Sam on Thor and Rogers, 20-21 Dec (bare skin at the jaw's corners and cheeks; a pale line along Rogers' jaw
-            # and a chin strap under his chin when he looked down): guessed jaw points (ring angles, flat-head
-            # numbers) do not stay on the solid head once it tips. The foot now follows the solid head's OWN
-            # outline (turnhead.silhouette: right side down, across the chin, left side up), each point put back
-            # into the face's own (u, v) by the screen column it must land on, then grown out past the ink.
-            low = grow_out(_sil_uv(f, vs), 1.6 * BEARD_GROW)
+            # Sam on Thor, 20 Dec (animatic 6: "larger patches on his lower face not covered by a beard"): drawn on
+            # the solid head (every head now), the jaw's lower corners are wider than the flat head's guess
+            # (jw * 0.46 at 0.84, jw * 0.32 at 0.985) and bare skin showed there. The foot is laid on the solid
+            # head's own surface, ring angles at each height, the same way on both sides, then grown out past the ink.
+            side = [(f.wrap(v, 98), v) for v in (vs, 0.36, 0.44, 0.53, 0.62, 0.72, 0.83)]
+            under = [(f.wrap(0.93, 70), 0.93), (f.wrap(0.985, 40), 0.985), (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02),
+                     (f.wrap(0.985, -40), 0.985), (f.wrap(0.93, -70), 0.93)]
+            kp = min(2.5, 1.0 + abs(math.degrees(getattr(f, 'pt', 0.0))) / 15.0)   # more as the chin tips down (Sam, 20
+            #                                       Dec: a pale line along the jaw when Steve looks down); the chin's
+            #                                       own bottom points keep the plain growth (grown more they cross)
+            lside = [(f.wrap(v, -98), v) for v in (0.83, 0.72, 0.62, 0.53, 0.44, 0.36, vs)]
+            low = (grow_out(side + under[:2], 3.5 * BEARD_GROW * kp) + grow_out(under[2:5], 3.5 * BEARD_GROW)
+                   + grow_out(under[5:] + lside, 3.5 * BEARD_GROW * kp))
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),
@@ -690,6 +761,10 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     edge_c, body_c = blend(col, skin, 0.45), blend(col, skin, 0.16)
     shape = low + FA.tufts(top, 0.009, 0.014, out=1.0, seed=seed + 1)
     p.poly(f.pts(shape), edge_c, None)
+    edge = []
+    if turned and getattr(f, 'tipped', False):
+        edge = beard_base(p, f, vs, FA.tufts(top, 0.009, 0.014, out=1.0, seed=seed + 1), edge_c)
+        rim(p, f, vs - RIM_UP, body_c)                   # up under the hair: the sideburn meets it, no notch
     if turned and getattr(f, 'tipped', False):
         # Sam on Thor, 20 Dec ("gaps with blank skin and no hair on the edges", after the jaw was fixed): the soft tone
         # that thins the beard onto the cheek ran along the head's own outline too, so a skin-coloured strip showed
@@ -726,7 +801,9 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
             soft = vv < ny + 0.11 + (abs(uu) - mw) * 0.6   # the soft cheek zone: dark hairs on the light
             a, b = f.pts([(uu, vv), (uu - uu * 0.12, vv + 0.026)])
             p.line([a, b], body_c if soft else light, 1.4)
-    if ink:                                               # front on: the beard's foot is the head's edge
+    if ink and edge:                                      # tipped: the head's own outline inked again over the
+        p.line(edge, INK, 2.6)                            # beard grown under it (never a line across the beard)
+    elif ink:                                             # front on: the beard's foot is the head's edge
         p.line(f.pts(low), INK, 2.6)
 
 
