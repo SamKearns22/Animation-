@@ -20,3 +20,8 @@ The people in the background are a bit aimless. Maybe facing towards the dancers
 ### 2026-12-21T12:20:42
 Can you add some more diverse dance moves near the beginning, and prevent their entire bodies from compressing during the big slut drop. Add a reform HQ sign
 
+### 2026-12-21T13:39:26
+Ignore prior messages. Nigel body too blocky. Add some Christmas detailing to the scene. Nigel sometimes grows weird shoulder lumps when dancing. 
+
+New line at bottom: thanks for watching my stupid jokes!
+
