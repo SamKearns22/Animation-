@@ -45,6 +45,9 @@ our new body kits." Sam asked for it made autonomously (he is busy).
 |------|------|------|------|------|------|------|------|
 | 1 | - | - | Sam's screen recording: "Store this audio for a film" | music/beat-up-chanels-slayyyter.m4a | no: new kind (a request) | - | done 21 Dec |
 | 2 | dance | 0-31.7 | "At the end I want Jenrick to catastrophically trip into the rest of the group and the music to cut off sharply." | birthday.FALLS, CUT | no: new kind (the brief) | - | built 21 Dec |
+| 3 | dance | whole | "The camera angle is so far away compared to the original" | birthday.CAM (back to the original lens), S.SPOT | yes, seen before: the original's framing was there to copy | - | done 21 Dec |
+| 4 | dance | whole | "Heads seem smaller and a bit worse than the originals" | birthday._orig_head, CAST hw/hh from shocking_cast | yes, seen before: the original's head sizes were there to copy | - | done 21 Dec |
+| 5 | dance | whole | "Nigel sometimes grows weird shoulder lumps when dancing." | story/birthday-people.txt (Farage build slim, shoulders 146) | yes, new kind: the bulky jacket's lowered-arm bulge shows at phone size | - | done 21 Dec |
 | 3 | dance | all | "I want full Slayyyter dancing. Trashy energetic hyperpop slut dropping mad bitch dancing." | birthday.KEYS, _R | no: new kind (the brief) | - | built 21 Dec |
 | 4 | all | all | "Grim. Can we please rebuild these characters with our new body kits" | story/birthday-people.txt | yes, choice: the October cast should not have been reused without asking; the kit was there | - | rebuilt 21 Dec |
 
