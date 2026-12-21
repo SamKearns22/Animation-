@@ -51,7 +51,7 @@ our new body kits." Sam asked for it made autonomously (he is busy).
 | 3 | dance | all | "I want full Slayyyter dancing. Trashy energetic hyperpop slut dropping mad bitch dancing." | birthday.KEYS, _R | no: new kind (the brief) | - | built 21 Dec |
 | 4 | all | all | "Grim. Can we please rebuild these characters with our new body kits" | story/birthday-people.txt | yes, choice: the October cast should not have been reused without asking; the kit was there | - | rebuilt 21 Dec |
 | 6 | dance | 27-30 | "Make sure the lying down faces are consistent with the others otherwise it'll look very wrong" | birthday.fallen / lying_flat._head | no: new kind (a check request) | no | looked: Braverman matches; Farage half off-frame, Jenrick and Tice turned away; Sam said N to the face test, 21 Dec |
-| 7 | dance | 28.8 | "Small half second delay between Jenrick hitting and Farage falling that needs addressing." | birthday.FALL_EXP (Farage tips from the first frame) | no: the eased start hid the hit | no | fixed in code, test clip looked fine; full render waits for Sam Y |
+| 7 | dance | 28.8 | "Small half second delay between Jenrick hitting and Farage falling that needs addressing." | birthday.FALL_EXP (Farage tips from the first frame) | no: the eased start hid the hit | no | fixed in code, test clip looked fine; full render done and sent 21 Dec |
 | 8 | dance | 0-31 | "Please make the top text bigger" | birthday.neon_layer (font 140/132, was 112/104) | no: a taste note | no | fixed in code, same test clip |
 
 ## Handover check answers (chat 1, 21 Dec)
