@@ -874,7 +874,62 @@ from eye height; seated bodies seen from above need learning first: 1-2 chats. T
   (now skipped). The handover kit tests: 27 pass; facehouse_whole_head and facehouse_walliams_kit_person fail, and
   fail the same at 4d71b6523 (before this chat's face changes): red since another chat after 18 Dec, not this one.
 
+### The side-on jaw (Sam's Y, 21 Dec: "Y to all continue"), for every person's turned head
+Why it hung long with no underside (four causes, all kit-wide):
+- turnhead TEMPLATE['back'] ran from the nape straight to the chin: no corner under the ear. Now the back line
+  drops to the jaw's corner (JAW_ANGLE 0.82, -0.10) and turns forward along the underside to the chin.
+- A side-on head's skull base was inked as an outline even where it flows into the neck: outline() leaves no ink
+  between NAPE_V 0.6 and JAW_ANGLE, behind the jaw corner.
+- The necks met the head level under the jaw, so the skull read as a wedge: the side neck (turnhead NECK side -44;
+  views_c / facehouse_c NECKS / views_d BENT_NECK side [(-42,-90),(24,-80),(34,8),(-36,8)]) and the tipped neck
+  (views_d._tipped_neck: its back rises to TIP_NAPE 0.63; TIP_NECK_TOP (0.88,-0.08,0.15,0.2)) now rise at the back
+  to the nape, as a real neck does. The level side neck's back corner tucks up into the skull (it showed a flat top).
+- Bowed side on, a strip of bare scalp showed between the hair shell and the front hair ("not correct hair", note 20):
+  the shell was drawn upright while the face and front hair tipped. hair_point now tips with the head (screen3).
+  Why the note 20 hair fix missed it: it was judged with the head level only.
+New kittests: side_jaw_has_a_corner (the back line's slope breaks at the jaw corner; the neck rises to the nape),
+nodding_hair_stays_on_head (the PM bowed 15 at 60 and 90 degrees: every hair point on the tipped skull, 1.5 px).
+Sheet: notes/commons/side-jaw-before-after.jpg (the PM and MP 8 side on; the PM bowed at the box).
+Left: bowed side on, a small tick shows where the back of the neck meets the skull (tipped neck's back corner, a
+few pixels at full size); TEMPLE_EASE_YAW 100 kept (75 changed nothing).
+Reds seen, all red before this chat (checked at 30cb57da2): turned_curves (no module sheet_solid),
+turned_smile_widens (its fake face has no .th), long_hair_one_piece, back_neck_flares (marked out of date 20 Dec).
+
+### The test scene (Sam, 21 Dec: "keep going until you have a test animatic of all our camera angles characters and scenes")
+Sam no longer wants to be asked before each step: build on, send the animatic. One silent scene (mouths move on the
+real words of 17 Dec, Hansard; no voice), every one of the twelve cameras, every character. Three parts:
+| # | Cam | Secs | What happens (words from the record) |
+|---|---|---|---|
+| 1 | 2 | 3.0 | the whole chamber full, every head on the PM at the box |
+| 2 | 5 | 3.0 | the Speaker in his chair looks up from his papers: "The Prime Minister." |
+| 3 | 1 | 3.0 | the big opening from the Speaker's end: the PM at the box, the packed government benches |
+| 4 | 3 | 6.4 | the PM reads, looks up: "...not trickle down, but power up." (commons_pmq) |
+| 5 | 6 | 3.0 | the government front bench, low and wide: Healey chin on hand, the PM at the box |
+| 6 | 9 | 3.0 | along the government bench: the PM's hand swept across at the Opposition (commons_box) |
+| 7 | 8 | 3.0 | high corner: the Opposition leader now at her box, the PM sat down |
+| 8 | 4 | 5.0 | the Opposition leader: "Hope is just a vibe. You cannot run a country on vibes." |
+| 9 | 7 | 3.0 | her front bench from the government side, three-quarter: "...Tax for Britain." |
+| 10 | 10 | 2.5 | the PM from low at the side, seated, heckling: "Point scoring!" |
+| 11 | 5 | 4.0 | the Speaker stands, hand out: "Order. When I stand up, you sit down, please." |
+| 12 | 11 | 3.0 | a party leader standing on his bench beyond the gangway, paper in hand |
+| 13 | 12 | 3.0 | a backbencher standing: "How will this all be paid for?" |
+| 14 | 2 | 3.0 | the whole chamber again: he sits, the next MPs bob up |
+How it is drawn (commons_scene): each camera's plate (the room, the Table and the seated crowd) drawn once with a
+depth for every pixel; the people who move are drawn each frame and hidden by whatever is nearer (benches, the Table,
+other MPs) from any camera, the box speakers' hands on the box by the kit's middle layer (commons_box's way).
+
+### The test scene: where it stopped (Sam: "Hold off for now. Pause", 21 Dec)
+Built (source/commons_scene.py): all 14 shots framed for the tall picture (the TV lenses framed the wrong thing);
+every shot's background with the crowd drawn once with a depth per pixel (source/data/commons_scene/, not in git:
+rebuilt by `commons_scene.py plates`); the PM and the Opposition leader at their boxes (either side, any camera);
+the Speaker in his chair with the gown worked out over the whole scene (sits, looks up, stands for "Order", sits);
+the PM heckling seated; the two standing MPs. Stills looked at: shots 1, 2, 4, 7, 8, 10, 11, 12, 13, 14 read right.
+Open: (1) place_standing now sizes a standing person from distance (a high camera shrank the standing MP); it
+made the PM on camera 3 bigger than Sam's box test v4: keep the old sizing for the box speakers, or re-frame;
+(2) the gown's checks flag a 7% sleeve stretch at "Order" and 1.5 cm of drift while the arm is held out: look at
+them in motion; (3) shots 3, 5, 6, 9 not yet looked at with people; (4) no animatic rendered yet.
+
 ### Next chat (build chat 16; Opus, high)
-Sam's answers to this chat's questions first (the jaw for every turned head; the box test v4). Then the estimate's
+Sam's answer to this chat's last question first (go on to the Opposition leader: Y/N). Then the estimate's
 order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high
 cameras (1, 2, 8), then a silent scene's beat sheet.

@@ -1,0 +1,5 @@
+name: Suella Braverman / Braverman
+01-front-parliament.jpg: "Official portrait for Suella Braverman" (UK Parliament)
+02-front-x.jpg: "Suella Braverman (@SuellaBraverman)" (X profile photo)
+03-front-sky.jpg: "Bringing back Suella Braverman after rule breach 'sets dangerous precedent', say MPs" (Sky News)
+04-front-legalcheek.jpg: "Former Home Secretary Suella Braverman slams 'snowflake' aspiring lawyers over SQE petition" (Legal Cheek, Aug 2025)

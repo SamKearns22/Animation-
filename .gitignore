@@ -73,3 +73,4 @@ notes/kittest-stamps.tsv.lock
 source/data/monitor/
 source/data/world/**/*.jpg
 source/data/fixcheck/*/probe/
+source/data/commons_scene/

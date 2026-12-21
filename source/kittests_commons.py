@@ -9,6 +9,8 @@
 
   turned_glasses_flat_frame ..... turned, the glasses are a flat frame that foreshortens, not laid round the cheek
                                   (Sam's note 20, build chat 15)
+  side_jaw_has_a_corner ......... side on, the jaw has a corner below the ear and the neck reaches the nape (note 20)
+  nodding_hair_stays_on_head .... a nodding head's hair tips with it, no strip of scalp (note 20)
   crowd_mix_sits_on_the_bench ... the crowd's poses (Sam's Y, build chat 15) pass the sitting kit's checks on the
                                   bench; about a third read; the PM at the room's size
 
@@ -109,6 +111,45 @@ def turned_glasses_flat_frame():
     w0 = near(0)
     r = {yaw: near(yaw) / w0 for yaw in (75, 90)}
     return r[75] <= 0.70 and r[90] <= 0.45, 'near lens against front: ' + ', '.join(f'{k}: {v:.2f}' for k, v in r.items())
+
+
+@test
+def side_jaw_has_a_corner():
+    """Sam's note 20 and Y (21 Dec, every turned head): side on, the skull's base curves into the neck and the jaw has
+    a corner below the ear, its underside running forward to the chin (it ran from behind the ear to the chin in one
+    slant: a long hanging jaw). The standard head's back line is steep from the nape to JAW_ANGLE and at least 1.4
+    times flatter from there to the chin; the tipped neck's back rises to the nape (views_d.TIP_NAPE, under 0.7)."""
+    import turnhead as TH
+    import views as V
+    b = TH.TEMPLATE['back']
+    z = lambda v: TH._interp(b, v)
+    va, vc = TH.JAW_ANGLE[0], b[-1][0]
+    ramus = (z(va) - z(TH.NAPE_V + 0.05)) / (va - TH.NAPE_V - 0.05)        # dz per dv: lower is steeper
+    under = (z(vc) - z(va)) / (vc - va)
+    nape = V.TIP_NAPE if hasattr(V, 'TIP_NAPE') else __import__('views_d').TIP_NAPE
+    ok = under >= 1.4 * ramus and nape < 0.7 and TH.NECK['side'][0] <= -40
+    return ok, f'back line dz/dv: nape to jaw corner {ramus:.2f}, corner to chin {under:.2f}; neck back to v {nape}'
+
+
+@test
+def nodding_hair_stays_on_head():
+    """Sam's note 20 ("not correct hair" side on, 21 Dec): a nodding head's hair shell tips with it. It was drawn
+    upright while the face, ears and front hair tipped: a strip of scalp opened between them. The PM side on, nodded
+    15 degrees: a point of the hair shell keeps its place against the ear within 1.5 px of where pure tipping puts it."""
+    import commons_box as K
+    import turnhead as TH
+    import facehouse as FC
+    sp = K._pm()
+    L, prof, w = TH.PEOPLE[FC._turn_person(sp)].build(sp)
+    worst = 0.0
+    for yaw in (60, 90):
+        f = TH.TurnFace(0, -150, yaw, L, prof, w, pitch=15.0)
+        for psi, v in ((-80, 0.0), (-60, -0.3), (-150, 0.2)):
+            got = TH.hair_point(f, dict(prof, volume=0.0), psi, v)
+            x, zz = f.ring(psi, v)
+            X, Y, _ = f.screen3(float(x), v - 0.012 * min(1.0, max(0.0, -v / 0.3)), float(zz))
+            worst = max(worst, abs(got[0] - (f.cx + X * TH.H)) + abs(got[1] - (f.top + Y * TH.H)))
+    return worst <= 1.5, f'worst hair point off the tipped head: {worst:.2f} px'
 
 
 @test

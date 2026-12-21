@@ -1,0 +1,5 @@
+name: Robert Jenrick / Jenrick
+01-front-parliament.jpg: "Official portrait for Robert Jenrick" (UK Parliament)
+02-front-bbc.jpg: "Robert Jenrick says lack of integration leads to dark place" (BBC News, Oct 2025)
+03-front-bbc-b.jpg: "Calls for Robert Jenrick to lose Tory whip over Handsworth comments" (BBC News, Oct 2025)
+04-front-guardian.jpg: "Robert Jenrick accused of fuelling 'toxic nationalism' with Birmingham claims" (The Guardian, Oct 2025)

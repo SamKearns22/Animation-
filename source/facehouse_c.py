@@ -850,7 +850,7 @@ def _turned_braids(img, p, f, L, sp, kh, hc, lk, yaw):
     TH.clipped(img, p, mask, plaits)
 
 
-NECKS = {'three': [(-26.2, -130), (36.7, -130), (46, 10), (-20, 10)], 'side': [(-26, -80), (24, -80), (34, 8), (-30, 8)]}
+NECKS = {'three': [(-26.2, -130), (36.7, -130), (46, 10), (-20, 10)], 'side': [(-42, -90), (24, -80), (34, 8), (-36, 8)]}
 #        views_c.torso_view's necks (three-quarter: turnhead.YAW 30; side: 90)
 
 

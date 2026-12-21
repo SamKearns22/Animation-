@@ -1,0 +1,42 @@
+# Birthday's people (Sam, 21 Dec: "Dance Losers, It's My Birthday"). The four dancers rebuilt with today's kits
+# (Sam, 21 Dec: "Can we please rebuild these characters with our new body kits"): faces from the face tool
+# (references/faces/NAME, Parliament's official portraits and news photos), dressed as in Shocking Behaviour.
+
+# farage: Nigel Farage (his Shocking look: bright royal-blue suit, pale pink shirt, pink tie; silver hair combed back)
+head: house farage, hair back, look detail
+hair colour: 196 194 190
+outfit: suit 46 96 196, shirt 246 214 220, tie 226 140 170, trousers 46 96 196, shoes 24 20 18
+body: 1.80 m, man, build stocky
+
+# jenrick: Robert Jenrick (navy suit, white shirt, dark green knitted tie; short mid-brown hair swept up)
+head: house jenrick, hair swept, look detail
+hair colour: 98 70 48
+outfit: suit 34 42 72, shirt white, tie 40 96 60, trousers 34 42 72, shoes 24 20 18
+body: 1.80 m, man, build average
+
+# tice: Richard Tice (navy suit, white shirt, teal tie; big sandy hair swept back)
+head: house tice, hair swept, look detail
+hair colour: 176 128 80
+outfit: suit 30 38 66, shirt white, tie 34 150 150, trousers 30 38 66, shoes 24 20 18
+body: 1.88 m, man, build athletic
+
+# braverman: Suella Braverman (her Shocking pale grey suit, now with its trousers for the slut drops; long dark hair)
+head: house braverman, hair long, look detail
+hair colour: 40 30 26
+outfit: suit 206 204 198, shirt 248 246 242, no tie, open collar, trousers 196 194 188, shoes 40 36 40
+body: 1.60 m, woman, build slim
+# The office staff behind them and the man filming at the front right: the same six people as Shocking Behaviour
+# (two men in suits, ties; women in blouses), now from the people kit (their old plain heads are retired).
+
+# staff: Office staff
+crowd: staff
+count: 6
+mix: london
+hats: 0
+seed: 1400 + i
+body (i): 1.66 m, woman; 1.78 m, man; 1.80 m, man; 1.68 m, woman; 1.76 m, man; 1.79 m, man
+outfit (i): suit 60 66 84, shirt white, no tie, trousers 40 42 52, shoes 24 20 18; suit 40 44 60, shirt white, tie 120 30 40, trousers 40 44 60, shoes 24 20 18; suit 70 74 82, shirt white, tie 40 60 110, trousers 60 62 70, shoes 24 20 18; suit 120 40 60, shirt white, no tie, trousers 34 34 40, shoes 24 20 18; suit 50 54 66, shirt white, tie 150 120 40, trousers 50 54 66, shoes 24 20 18; suit 52 60 80, shirt white, tie 90 30 50, trousers 52 60 80, shoes 24 20 18
+hair (i): bob; crop; side; long; receding; short
+hair colour (i): 90 60 40; 30 24 22; 58 44 36; 200 170 110; 170 166 162; 110 70 46
+skin (i): pale; pink; olive; pink; pale; pale
+

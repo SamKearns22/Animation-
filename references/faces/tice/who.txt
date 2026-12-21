@@ -1,0 +1,5 @@
+name: Richard Tice / Tice
+01-front-parliament.jpg: "Official portrait for Richard Tice" (UK Parliament)
+02-front-bbc.jpg: "Richard Tice investigated by parliamentary standards watchdog" (BBC News, Aug 2026)
+03-front-guardian.jpg: "Reform can learn from Lib Dems on ground campaigning, says Richard Tice" (The Guardian, Sep 2024)
+04-front-reuters.jpg: "Reform UK deputy leader Tice investigated by parliamentary watchdog" (Reuters, Aug 2026)

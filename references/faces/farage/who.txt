@@ -1,0 +1,5 @@
+name: Nigel Farage / Farage
+01-front-parliament.jpg: "Official portrait for Nigel Farage" (UK Parliament)
+02-front-reuters.jpg: "Nigel Farage, leader of Reform UK party, says migrant's TikTok video 'chilling'" (Reuters, Oct 2025)
+03-front-bbc.jpg: "I'm giving up ownership of Reform UK, says Nigel Farage" (BBC News)
+04-front-courthouse.jpg: "Far-right Farage resigns from Parliament, forcing special election" (Courthouse News, Jul 2026)

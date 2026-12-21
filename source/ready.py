@@ -115,12 +115,15 @@ def card(name):
     else:
         say(False, 'board: object permanence', 'the film draws with neither people_at(t) nor scene(t)')
     if hasattr(film, 'HOOK'):
-        if hasattr(film, 'KEEP_CLEAR'):
-            say(True, 'Hook Text', "the film's own KEEP_CLEAR")
+        import cover                               # Dumbsday lessons 6 (21 Dec): the drawing is read whenever the
+        if cover.picture_fn(film) is None and hasattr(film, 'KEEP_CLEAR'):   # film has a picture, as hookcheck does
+            say(True, 'Hook Text', "the film's own KEEP_CLEAR (no picture to read)")
         else:
             import hookcheck
             import subtitles as SUB
-            keep, said = hookcheck.drawn_keep_clear(film, film.HOOK[1].get('until', 3.6) * SUB.SPEED)
+            keep, said = hookcheck.drawn_keep_clear(film, film.HOOK[1].get('until', 3.6) * SUB.SPEED, film.HOOK)
+            if getattr(film, 'KEEP_CLEAR', None):
+                said += f", plus the film's own {len(film.KEEP_CLEAR)}-item KEEP_CLEAR"
             say(keep is not None, 'Hook Text', said)
     else:
         say(True, 'Hook Text', 'no Hook Text yet (it is Sam\'s; checked when he gives it)')
