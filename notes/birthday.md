@@ -2,9 +2,9 @@
 
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 99 (clipping check before any clip is sent), 93 (say every check concern), 30 (a repeat note: find why first)
-- **Done:** built (Opus chat 1, 21 Dec): source/birthday.py, cast rebuilt with today's kits (Sam: "Grim. Can we please rebuild these characters with our new body kits"), routine, neon sign, the trip and four falls, soundtrack. Stills checked by eye at phone size (dance 0.5-20 s, ending 27.4-31.2 s).
-- **Spent against the estimate:** no estimate made (Sam asked for it made autonomously); this chat about 2% of a week.
-- **Next:** Sonnet chat 2: render the animatic (`python3 source/birthday.py final animations/birthday-animatic1.mp4 --small`, about 10 min; nohup, PROGRESS lines), clipping check, send it to Sam in the chat, ask Y for the final.
+- **Done:** built (Opus chat 1); animatic rendered and sent (Sonnet chat 2, 21 Dec): animations/birthday-animatic1.mp4, clipping check clean. Picture checks left 28 lines: hands (staff 2,5,6, Braverman, Tice), arms held off the floor in the four falls (27.6-29.7 s), faces turned away when lying, staff 4 seated without knees.
+- **Spent against the estimate:** no estimate; chat 2 about 3% of a week.
+- **Next:** if Sam says Y: `python3 source/birthday.py final animations/birthday-vertical.mp4`, then `finish.py ... --no-signoff`, send in chat. If notes: fix the drawings (limp arms flat on floor first).
 - **Needs Sam:** Y for the final after the animatic (send with: 1. Y final, 2. notes).
 - **Read:** guides/job-packs.md "Checks and animatic"; this file.
 - **Lost / Added:** Lost: Braverman's skirt (she wears the grey suit's trousers: a straight skirt can't open into a slut drop). Added: the phone man still films it; Tice is floored by Jenrick's flailing arm first; the office lights snap back on and the neon sign sputters out when the music cuts; a thud for each body.
