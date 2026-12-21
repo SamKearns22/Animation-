@@ -22817,86 +22817,86 @@
    "chat": "268f7907",
    "stage": "auto",
    "round": null,
-   "notes": 12,
+   "notes": 13,
    "repeats": [],
    "model": "sonnet",
-   "cost": 3.45,
+   "cost": 3.95,
    "src": "estimate",
    "sid": "session_01J1JB7VeiS742Kp98Sm2SZB",
-   "steps": 270,
-   "hist_k": 285,
+   "steps": 286,
+   "hist_k": 305,
    "kinds": {
-    "film-file search": 2.7,
-    "tool search": 7.9,
-    "page.py": 0.5,
-    "routine": 1.3,
-    "renders": 2.3,
-    "pictures": 3.8,
+    "film-file search": 2.5,
+    "tool search": 7.8,
+    "page.py": 0.4,
+    "routine": 1.1,
+    "renders": 2.4,
+    "pictures": 3.7,
     "reading notes": 0.5,
     "reading chat records": 0.3,
     "app tools (chats, files sent)": 1.4,
     "reading kit code": 0.2,
-    "small shell commands (listing, moving, copying)": 0.2,
+    "small shell commands (listing, moving, copying)": 0.1,
     "tool lookups": 0.1,
-    "memory lapses (re-paying for the whole chat after a gap)": 39.4,
-    "Claude's words (thinking and writing)": 20.7,
-    "start-up reading": 10.5,
-    "messages and reminders": 8.2
+    "memory lapses (re-paying for the whole chat after a gap)": 41.8,
+    "Claude's words (thinking and writing)": 20.2,
+    "start-up reading": 9.6,
+    "messages and reminders": 7.9
    },
    "calls": {
     "film-file search": 28,
-    "tool search": 103,
+    "tool search": 110,
     "whole-file .py read": 0,
     "page.py": 3,
     "routine": 15,
-    "renders": 28,
-    "pictures": 26,
-    "other": 32
+    "renders": 33,
+    "pictures": 28,
+    "other": 33
    },
    "split": {
-    "usd": 12.6102,
-    "total": 12.6102,
+    "usd": 14.4415,
+    "total": 14.4415,
     "floor_k": 45,
     "blocks": {
-     "new writes": 50.2,
-     "carried history": 27.8,
-     "start-up floor": 11.3,
-     "Claude's words": 10.7
+     "new writes": 52.3,
+     "carried history": 26.9,
+     "Claude's words": 10.4,
+     "start-up floor": 10.3
     },
     "origins": {
-     "cache re-write": 42.5,
-     "Claude's words": 22.3,
-     "start-up floor": 11.3,
-     "messages and reminders": 8.8,
-     "result: tool search": 6.0,
-     "result: pictures": 4.3,
-     "result: other": 2.2,
-     "result: film-file search": 1.8,
+     "cache re-write": 45.0,
+     "Claude's words": 21.8,
+     "start-up floor": 10.3,
+     "messages and reminders": 8.5,
+     "result: tool search": 5.6,
+     "result: pictures": 4.2,
+     "result: other": 2.0,
+     "result: film-file search": 1.7,
      "result: page.py": 0.5,
      "result: renders": 0.2,
      "result: routine": 0.1
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 42.5,
-     "start-up reading (rules, tools, first files)": 11.3,
-     "commands": 10.0,
-     "thinking": 7.7,
-     "our hooks (start-up, checks after each step)": 6.6,
-     "reading kit code": 4.6,
-     "looking at pictures": 4.3,
-     "messages to Sam": 2.0,
-     "writing code": 1.8,
-     "reading notes": 1.7,
-     "renders": 1.3,
-     "background-job notices": 1.1,
+     "memory lapses (re-paying for the whole chat)": 45.0,
+     "start-up reading (rules, tools, first files)": 10.3,
+     "commands": 9.4,
+     "thinking": 7.6,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "reading kit code": 4.3,
+     "looking at pictures": 4.2,
+     "writing code": 2.0,
+     "messages to Sam": 1.9,
+     "reading notes": 1.6,
+     "renders": 1.2,
+     "background-job notices": 1.0,
      "the app's notices and reminders": 1.0,
      "reading film code": 0.8,
      "start-up and handover tools": 0.5,
-     "reading chat records": 0.5,
      "app tools (chats, files sent)": 0.5,
-     "writing notes": 0.5,
+     "reading chat records": 0.5,
+     "helper and chat prompts": 0.4,
+     "writing notes": 0.4,
      "small shell commands (listing, moving, copying)": 0.4,
-     "helper and chat prompts": 0.2,
      "running checks and tools": 0.2,
      "reading guides": 0.2,
      "git and saving": 0.1
@@ -22911,35 +22911,35 @@
      [
       "notes/dumbsday.md",
       2.2,
-      0.0661
+      0.0696
      ],
      [
       "source/handcheck.py",
       2.0,
-      0.0558
+      0.059
      ],
      [
       "/tmp/claude-0/s/119393713257/scratchpad/s1.jpg",
       1.6,
-      0.0438
+      0.0464
      ],
      [
       "story/dumbsday-moves.txt",
       1.6,
-      0.0437
+      0.0462
      ],
      [
       "source/page.py",
       1.0,
-      0.0272
+      0.0287
      ],
      [
       "source/data/dumbsday-picture-checks.txt",
       0.8,
-      0.0212
+      0.0224
      ]
     ],
-    "base_pct": 9.7
+    "base_pct": 9.0
    },
    "search": {
     "show": 3,
@@ -22949,7 +22949,7 @@
      "after show": 22
     },
     "other": {
-     "other": 64,
+     "other": 67,
      "shared:handover.py": 3,
      "film notes": 2,
      "shared:swearcheck.py": 1,
@@ -22957,7 +22957,7 @@
      "shared:sheet.py": 1,
      "shared:acting.py": 6,
      "shared:notesteps.py": 1,
-     "shared:facehouse_b.py": 5,
+     "shared:facehouse_b.py": 9,
      "shared:views_d.py": 1,
      "shared:facehouse_c.py": 1,
      "shared:turnhead.py": 4,
@@ -24151,10 +24151,73 @@
       "rejected|error",
       "",
       31
+     ],
+     [
+      237,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 641,665p source/facehouse_b.py",
+      "",
+      2378
+     ],
+     [
+      239,
+      "other",
+      "other",
+      "",
+      "sleep 45; ls -la /tmp/claude-0/s/119393713257/scratchpad/n1.jpg; tail -3 /tmp/cl",
+      "",
+      93
+     ],
+     [
+      240,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 1 12); do [ -f /tmp/claude-0/s/119393713257/scratchpad/n1.jpg ] &",
+      "",
+      157
+     ],
+     [
+      242,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -30 import sys sys.path.insert(0,'source') import fa",
+      "",
+      432
+     ],
+     [
+      243,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse.py source/still.py",
+      "^import sys\\|^import math",
+      "",
+      28
+     ],
+     [
+      247,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "rejected|error",
+      "",
+      126
+     ],
+     [
+      249,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "rejected|error",
+      "",
+      111
      ]
     ]
    },
-   "notes_auto": 12
+   "notes_auto": 13
   }
  ],
  "checks": {},

@@ -74,8 +74,9 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
   stays on). (The first dance faces were robotic and the moves stiff.)
 - **Song joins** are checked by `source/musiccheck.py` (the film's `SPLICE`): no beat skipped or doubled. (The old
   bridge skipped two beats; Sam heard it twice.)
-- **The Hook Text never covers a sign or readout** listed in `KEEP_CLEAR` (`source/hookcheck.py`, with the film's
-  `HOOK` set exactly as finish.py is given it). (It once sat over MILLBANK TOWER.)
+- **The Hook Text never covers a face, held thing or words** (`source/hookcheck.py` reads them from the drawing; a
+  film's own `KEEP_CLEAR` only adds boxes, and the template has none). (It once sat over MILLBANK TOWER, then over
+  Dumbsday's heroes while the template's empty list switched the read off.)
 - **`source/housestyle.py`** (run by preflight) says if the template's style is off (the smoother limbs, the arm
   checker, the general audit) or a check is missing what it needs from the film.
 

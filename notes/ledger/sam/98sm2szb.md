@@ -75,3 +75,11 @@ Fix Rogers as agreed, and you still missed a small section of Thor's beard.
 ### 2026-12-21T07:15:09
 It didn't fix Roger's, it made it worse
 
+### 2026-12-21T07:17:00
+Please explain why you delivered a 'fix' that was visibly worse? You need to check your work before you deliver it. This is how we return notes over and over again.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-21T07:20:56
+'I shouldn't have' isn't useful. Please open an opus chat and design a tool for checking your fixes before you send them to me. If the problem is still picked up on, it's not fixed
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
