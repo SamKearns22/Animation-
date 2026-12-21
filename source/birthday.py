@@ -85,6 +85,7 @@ BEAT = 0.448                     # 133.9 bpm, measured from the chorus (one grid
 B0 = 0.12                        # the first beat in the clip
 CUT = B0 + 64 * BEAT             # 28.79 s: Jenrick hits Farage on a bar's downbeat; the music cuts dead here
 TRIP = B0 + 59.5 * BEAT          # 26.78 s: his foot catches as he comes up out of the last slut drop
+START = round(B0 + 4 * BEAT, 3)  # the film starts here, 1.9 s in, on a beat (Sam, 21 Dec: cut the first two seconds)
 DUR = round(CUT + 2.9, 2)        # the heap, in silence, the sign dying
 
 
@@ -489,16 +490,20 @@ def stumble(t):
                              mood='sing', wide=90, roll=-10), v)
         k['stepR'] = 50 * math.sin(math.pi * min(1.0, v * 1.4))
         return X, Z, k
-    v = (t - TICE_HIT - 0.08) / (DIVE - TICE_HIT - 0.08)  # three stumbling steps, faster and faster
-    w = v ** 1.6
+    v = (t - TICE_HIT - 0.08) / (DIVE - TICE_HIT - 0.08)  # the lunge: sideways, ever faster, arms windmilling
+    w = v ** 1.5
     X = BACK_AT[0] + (DIVE_FROM[0] - BACK_AT[0]) * w
     Z = BACK_AT[1] + (DIVE_FROM[1] - BACK_AT[1]) * w
-    k = blend_keys(P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-22, dip=45, chin=-0.6, mood='sing',
-                     wide=90), P((-260, 120, 260), (260, 120, 260), 'down', 'down', lean=12, dip=60, chin=-0.7,
-                                 mood='sing', wide=70), ease(v))
+    th = 2 * math.pi * (1.6 * v + 0.3)                    # both arms wheeling round, half a turn apart
+    arm = lambda ph, sg: (sg * 150 + 230 * math.cos(th + ph), -40 + 330 * math.sin(th + ph), 90)
+    k = blend_keys(P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-14, dip=30, chin=-0.6, mood='sing',
+                     wide=90), P(arm(0.0, -1), arm(math.pi, 1), 'out', 'out', sway=150, hipx=60, lean=14, dip=70,
+                                 chin=-0.7, mood='sing', wide=120), ease(min(1.0, v * 2.2)))
+    k['L'], k['R'] = arm(0.0, -1), arm(math.pi, 1)
     step = (v * 3.0) % 1.0
     side = 'stepL' if int(v * 3.0) % 2 == 0 else 'stepR'
-    k[side] = 60 * math.sin(math.pi * step)
+    k[side] = 90 * math.sin(math.pi * step)
+    k['lift'] = 25 * max(0.0, math.sin(math.pi * step * 2)) * v
     return X, Z, k
 
 
@@ -523,6 +528,19 @@ def _rot(k, pivot, d, deg):
 
 
 _START = {}
+TWIST = {'tice': 25.0, 'jenrick': 55.0, 'farage': -40.0, 'braverman': -30.0}     # the spin as each goes over (degrees)
+SLIDE = {'tice': 0.25, 'jenrick': 0.9, 'farage': 0.55, 'braverman': 0.3}         # metres carried along
+_FLAIL = {}
+
+
+def _twist(k, pivot, deg):
+    a = math.radians(deg)
+    R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+    out = LY.Body()
+    for n, v in k.items():
+        v = np.asarray(v, float)
+        out[n] = R @ (v - pivot) + pivot if n in LY.POINTS else R @ v
+    return out
 
 
 def fallen(who, t):
@@ -542,11 +560,22 @@ def fallen(who, t):
         pv = (np.asarray(k0['anL']) + np.asarray(k0['anR'])) / 2
         pv[1] = 0.0
         _START[who] = (k0, pv)
+        fk = dict(k, L=(-290, -230, 90), R=(290, -230, 90), sway=0.0, hipx=0.0, dip=k.get('dip', 0.0) + 40, lean=-8,
+                  chin=-0.8, wide=120, knee=0.5, lift=0.0, on_knees=0.0, poleL=V.POLES['out'], poleR=V.POLES['out'])
+        fk['stepL'] = fk['stepR'] = 0.0
+        _FLAIL[who] = body3d(who, t0, fk, X, Z)
     k0, pv = _START[who]
     T = LANDS[who] - t0
     u = (t - t0) / T
-    deg = 86 * min(1.0, u) ** 2
-    kd = _rot(k0, pv, (d[0], d[1]), deg)
+    deg = 86 * min(1.0, u) ** 1.7
+    kf = _FLAIL[who]
+    kb = LY.blend(k0, kf, ease(u / 0.5)) if u < 0.5 else kf        # the limbs fly out while he goes over: not a statue
+    kd = _rot(kb, pv, (d[0], d[1]), deg)
+    kd = _twist(kd, pv, TWIST[who] * min(1.0, u) ** 1.5)
+    sl = SLIDE[who] * (1 - (1 - min(1.0, (t - t0) / (T + 0.5))) ** 2)   # carried along by his momentum
+    for n in kd:
+        if n in LY.POINTS:
+            kd[n] = np.asarray(kd[n], float) + np.array([d[0] * sl, 0.0, d[1] * sl])
     yaw = math.degrees(math.atan2(-d[1], d[0]))
     px, pz = float(kd['pelvis'][0]), float(kd['pelvis'][2])
     k1, surf = LY.lie(CAST[who], pose, px, pz, yaw)
@@ -722,10 +751,8 @@ THANKS = "thanks for watching my stupid jokes!"
 
 
 def thanks_line(img, t):
-    """Sam, 21 Dec: a new line at the bottom. It comes up once the music has cut and the heap lies still."""
-    a = max(0.0, min(1.0, (t - CUT - 0.5) / 0.5))
-    if a <= 0:
-        return
+    """Sam, 21 Dec: a new line at the bottom, on the whole film."""
+    a = 1.0                                           # on the whole film (Sam, 21 Dec)
     W, H = img.size
     k = W / 1080
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
@@ -832,9 +859,9 @@ def main():
         small = '--small' in a
         E.render(NAME, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=DUR,
                  picture=picture, overlay=overlay, shot_of=shot_of, sound=soundtrack, write_wav=MA.write_wav,
-                 set_ss=set_ss, crf=26 if small else 20, reuse='--reuse' in a,
+                 set_ss=set_ss, crf=26 if small else 20, stamp=False if '--nostamp' in a else None, reuse='--reuse' in a,
                  redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
-                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None)
+                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else (START, DUR))
 
 
 if __name__ == '__main__':
