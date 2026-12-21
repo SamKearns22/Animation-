@@ -46,3 +46,6 @@ Put the line on the whole film, delete off the first two seconds of film ( start
 Confident it's your best work?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-21T16:03:03
+Jenrick clips through Farage, and Farage topples a second afterwards. The timing of that needs work. Make his initial trip more believable and evidenced. Make him look panicked as he's tripping. Make sure Farage gets knocked fucking flat. Do this one as a final render. Put you on opus for those changes.
+
