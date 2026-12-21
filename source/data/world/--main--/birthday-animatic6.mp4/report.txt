@@ -1,0 +1,13 @@
+The solid room: __main__ 0.00-31.50 s, 127 frames at 12 a second
+  THROUGH: DID NOT RUN (no person could be placed in the room)
+  SEEN: DID NOT RUN (no person could be placed in the room)
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: DID NOT RUN (nobody reaches or takes anything in this span)
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: DID NOT RUN (fewer than two people placed in the room)
+  BLIND: braverman could not be placed in the room (no pose or no places camera)
+  BLIND: farage could not be placed in the room (no pose or no places camera)
+  BLIND: jenrick could not be placed in the room (no pose or no places camera)
+  BLIND: staff could not be placed in the room (no pose or no places camera)
+  BLIND: tice could not be placed in the room (no pose or no places camera)
+  nothing found
