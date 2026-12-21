@@ -131,18 +131,18 @@ KEYS = {
     'roll_a': P((-120, 150, 120), (120, 150, 120), 'out', 'out', lean=-10, chin=-0.4, mood='bliss', wide=90),
     'roll_b': P((-150, 420, 90), (150, 420, 90), 'back', 'back', lean=20, dip=60, chin=0.2, mood='pout', wide=90),
     # the slut drop: feet wide, knees open, straight down to a deep squat, hands on the knees, then pop back up
-    'drop': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=300, lean=6, wide=170, knee=1.0, on_knees=True,
+    'drop': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=205, lean=2, wide=195, knee=1.0, on_knees=True,
               chin=-0.2, mood='sing'),
-    'drop_up': P((-200, 200, 90), (200, 200, 90), 'out', 'out', dip=120, lean=4, wide=150, knee=0.8, chin=-0.5,
+    'drop_up': P((-200, 200, 90), (200, 200, 90), 'out', 'out', dip=80, lean=2, wide=160, knee=0.8, chin=-0.5,
                  mood='grin'),
     # fist pumps: one fist punched to the sky on the beat, down on the and
     'pump_up': P((-160, 380, 80), (160, UP, 60), 'back', 'out', sway=-10, dip=0, chin=-0.5, mood='sing', wide=95),
     'pump_dn': P((-160, 380, 80), (230, -20, 90), 'back', 'down', sway=-10, dip=50, chin=-0.1, mood='sing', wide=95),
     'v_arms': P((-300, -280, 40), (300, -280, 40), 'out', 'out', lift=0, chin=-0.6, mood='sing', wide=110),
     # the twerk: bent right over, hands on the knees, hips bouncing
-    'twerk_a': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=140, lean=38, wide=150, knee=0.7, on_knees=True,
+    'twerk_a': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=95, lean=24, wide=160, knee=0.7, on_knees=True,
                  chin=-0.5, mood='grin'),
-    'twerk_b': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=180, lean=44, wide=150, knee=0.7, on_knees=True,
+    'twerk_b': P((-200, 600, 90), (200, 600, 90), 'out', 'out', dip=120, lean=28, wide=160, knee=0.7, on_knees=True,
                  chin=-0.5, mood='pout'),
     # hair whip: arms up, the head thrown round side to side
     'whip_L': P((-230, UP, 40), (180, UP + 40, 40), 'out', 'out', sway=-30, head=-12, chin=-0.3, dip=30, mood='bliss',
@@ -154,6 +154,17 @@ KEYS = {
                  wide=90),
     'point_L': P((-90, 90, 330), (150, 400, 40), 'down', 'out', sway=20, hipx=-30, lean=8, head=-6, mood='smug',
                  wide=90),
+    # the opening's new moves: star jump, crossed arms, sprinkler, shoulder shimmy, lasso, dab
+    'star': P((-300, -250, 40), (300, -250, 40), 'out', 'out', lift=45, wide=135, knee=0.3, chin=-0.5, mood='sing'),
+    'arms_cross': P((130, 170, 150), (-130, 170, 150), 'in', 'in', dip=40, chin=0.1, mood='smug', wide=80),
+    'sprink_a': P((-90, -170, -20), (330, -30, 60), 'out', 'down', sway=22, head=10, dip=20, mood='grin', wide=85),
+    'sprink_b': P((-330, -30, 60), (90, -170, -20), 'down', 'out', sway=-22, head=-10, dip=20, mood='grin', wide=85),
+    'shimmy_L': P((-230, 250, 70), (230, 250, 70), 'out', 'out', sway=-34, dip=26, mood='bliss', wide=85),
+    'shimmy_R': P((-230, 250, 70), (230, 250, 70), 'out', 'out', sway=34, dip=26, mood='bliss', wide=85),
+    'lasso_a': P((-170, 330, 60), (190, -310, 60), 'back', 'out', sway=-16, hipx=24, head=8, mood='sing', wide=90),
+    'lasso_b': P((-170, 330, 60), (-60, -330, 70), 'back', 'up', sway=16, hipx=-24, head=-8, mood='sing', wide=90),
+    'dab_R': P((-300, -170, 60), (-40, -60, 130), 'out', 'out', head=-14, chin=0.5, dip=20, mood='cool', wide=85),
+    'dab_L': P((40, -60, 130), (300, -170, 60), 'out', 'out', head=14, chin=0.5, dip=20, mood='cool', wide=85),
     'pose_end': P((-140, 400, 40), (240, UP, 60), 'out', 'out', hipx=40, sway=-14, chin=-0.4, mood='smug', wide=90),
 }
 
@@ -240,9 +251,9 @@ def poses_sheet(out, who='farage', keys=None):
 # body roll and the first slut drop, then fist pumps building into the drop. Chorus (36-63): V arms on the drop,
 # hair whips, two slut drops, the twerk, double-time fist pumps, hip pops, two more drops; Jenrick's foot catches as
 # he comes up out of the last one (59.5) while the others hit their final poses.
-_R = [(0, 'hip_L'), (1, 'hip_R'), (2, 'hip_L'), (3, 'hip_R'), (4, 'hip_L'), (5, 'hip_R'), (6, 'flip_R'), (7, 'flip_L'),
-      (8, 'point_R'), (9, 'point_L'), (10, 'point_R'), (11, 'point_L'), (12, 'vogue_a'), (13, 'vogue_b'),
-      (14, 'vogue_c'), (15, 'vogue_d'),
+_R = [(0, 'star'), (1, 'arms_cross'), (2, 'star'), (3, 'arms_cross'), (4, 'sprink_a'), (5, 'sprink_b'),
+      (6, 'sprink_a'), (7, 'sprink_b'), (8, 'shimmy_L'), (9, 'shimmy_R'), (10, 'shimmy_L'), (11, 'shimmy_R'),
+      (12, 'lasso_a'), (13, 'lasso_b'), (14, 'dab_R'), (15, 'dab_L'),
       (16, 'hip_L'), (17, 'hip_R'), (18, 'flip_R'), (19, 'flip_L'), (20, 'roll_a'), (21, 'roll_b'), (22, 'roll_a'),
       (23, 'roll_b'), (24, 'vogue_a'), (25, 'vogue_b'), (26, 'vogue_c'), (27, 'vogue_d'), (28, 'drop'), (29.3, 'drop'),
       (30, 'drop_up'), (31, 'flip_R'),
@@ -583,9 +594,25 @@ def sign_wires(img, t):
         d.line([(x * k, 0), (x * k, 150 * k)], fill=(40, 40, 44), width=max(1, int(2 * k)))
 
 
+def reform_sign(img):
+    """A Reform UK HQ board hung from the ceiling on the right (Sam, 21 Dec): Reform turquoise, white lettering."""
+    W, H = img.size
+    k = W / 1080
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 760 * k, 470 * k, 1050 * k, 640 * k
+    for x in (800, 1010):
+        d.line([(x * k, 0), (x * k, y0)], fill=(40, 40, 44), width=max(1, int(2 * k)))
+    d.rounded_rectangle([x0, y0, x1, y1], radius=int(10 * k), fill=(18, 182, 207), outline=(8, 90, 105), width=max(1, int(4 * k)))
+    f1, f2 = _font(int(64 * k)), _font(int(46 * k))
+    for txt, f, cy in (('REFORM UK', f1, (y0 + 55 * k)), ('HQ', f2, (y0 + 128 * k))):
+        tw = f.getbbox(txt)[2]
+        d.text(((x0 + x1) / 2 - tw / 2, cy - f.getbbox(txt)[3] / 2), txt, font=f, fill=(255, 255, 255))
+
+
 def dance_frame(t):
     cam3 = CAM
     img = S.room(cam3)
+    reform_sign(img)
     on = music_on(t)
     if on:
         S.pop_lights(img, t, cam3)
