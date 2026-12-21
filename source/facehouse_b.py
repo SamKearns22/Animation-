@@ -611,6 +611,30 @@ def grow_out(pts, d, centre=(0.0, 0.5)):
     return out
 
 
+def _sil_uv(f, vs, step=0.025):
+    """The tipped solid head's outline from height vs round the chin and back up, as face (u, v) points: each
+    silhouette point's v is kept; u is found by bisecting the screen column f.at(u, v) must land on."""
+    import turnhead as TH
+    sil = [q for q in TH.silhouette(f) if q[2] >= vs - 1e-6]
+    out, last = [], {}
+    for x, y, v, part in sil:
+        if part != 'bottom' and abs(v - last.get(part, -9.0)) < step:
+            continue
+        last[part] = v
+        lo, hi = -1.2, 1.2
+        inc = f.at(0.6, v, clamp=False)[0] >= f.at(-0.6, v, clamp=False)[0]          # which way the screen column runs with u
+        for _ in range(26):
+            mid = (lo + hi) / 2
+            if (f.at(mid, v, clamp=False)[0] < x) == inc:
+                lo = mid
+            else:
+                hi = mid
+        out.append((round((lo + hi) / 2, 4), v))
+    if __import__('os').environ.get('SILDBG'):
+        print('SIL vs', vs, 'pt', round(math.degrees(getattr(f, 'pt', 0.0)), 1), [(u, round(v, 2)) for u, v in out][::3], file=sys.stderr)
+    return out
+
+
 def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     """B1 (replay test 2, Sam's Y, 27 Nov: El-Sayed's beard drawn as stubble with skin through it read grey-brown at
     phone size even in black). A short, full, trimmed beard as one solid shape in the beard's own colour, no skin
@@ -645,19 +669,12 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         # front: that fix reached the front only): the foot under the jaw and chin grown out past the outline too
         low = low[:2] + grow_out(low[2:8], 2.5 * BEARD_GROW) + low[8:]
         if getattr(f, 'tipped', False):
-            # Sam on Thor, 20 Dec (animatic 6: "larger patches on his lower face not covered by a beard"): drawn on
-            # the solid head (every head now), the jaw's lower corners are wider than the flat head's guess
-            # (jw * 0.46 at 0.84, jw * 0.32 at 0.985) and bare skin showed there. The foot is laid on the solid
-            # head's own surface, ring angles at each height, the same way on both sides, then grown out past the ink.
-            side = [(f.wrap(v, 98), v) for v in (vs, 0.36, 0.44, 0.53, 0.62, 0.72, 0.83)]
-            under = [(f.wrap(0.93, 70), 0.93), (f.wrap(0.985, 40), 0.985), (0.12, 1.02), (0.0, 1.03), (-0.12, 1.02),
-                     (f.wrap(0.985, -40), 0.985), (f.wrap(0.93, -70), 0.93)]
-            kp = min(2.5, 1.0 + abs(math.degrees(getattr(f, 'pt', 0.0))) / 15.0)   # more as the chin tips down (Sam, 20
-            #                                       Dec: a pale line along the jaw when Steve looks down); the chin's
-            #                                       own bottom points keep the plain growth (grown more they cross)
-            lside = [(f.wrap(v, -98), v) for v in (0.83, 0.72, 0.62, 0.53, 0.44, 0.36, vs)]
-            low = (grow_out(side + under[:2], 3.5 * BEARD_GROW * kp) + grow_out(under[2:5], 3.5 * BEARD_GROW)
-                   + grow_out(under[5:] + lside, 3.5 * BEARD_GROW * kp))
+            # Sam on Thor and Rogers, 20-21 Dec (bare skin at the jaw's corners and cheeks; a pale line along Rogers' jaw
+            # and a chin strap under his chin when he looked down): guessed jaw points (ring angles, flat-head
+            # numbers) do not stay on the solid head once it tips. The foot now follows the solid head's OWN
+            # outline (turnhead.silhouette: right side down, across the chin, left side up), each point put back
+            # into the face's own (u, v) by the screen column it must land on, then grown out past the ink.
+            low = grow_out(_sil_uv(f, vs), 1.6 * BEARD_GROW)
     us = _face_u(L, vs)
     mt = max(ny + 0.03, l0 - 0.055)                       # the moustache's top: a band over the lip
     top = [(-us + 0.06, vs), (-us + 0.07, 0.52), (-us * 0.8, 0.66), (-mw * 0.95, ny + 0.07), (-mw * 0.62, mt + 0.01),
@@ -677,7 +694,9 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         # Sam on Thor, 20 Dec ("gaps with blank skin and no hair on the edges", after the jaw was fixed): the soft tone
         # that thins the beard onto the cheek ran along the head's own outline too, so a skin-coloured strip showed
         # down each side. Along the outline the beard is the full body tone, soft only on its inner (cheek) edge.
-        for sgn, run in ((1, low[:7]), (-1, low[-7:])):
+        nr = next((k for k, q in enumerate(low) if q[1] > 0.86), 7)
+        nl = next((k for k, q in enumerate(low[::-1]) if q[1] > 0.86), 7)
+        for sgn, run in ((1, low[:nr]), (-1, low[len(low) - nl:])):
             run = [q for q in run if abs(q[0]) > 0.05]
             strip = run + [(u - sgn * 0.11, v) for u, v in run[::-1]]
             p.poly(f.pts(strip), body_c, None)
