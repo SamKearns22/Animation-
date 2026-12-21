@@ -3,4 +3,106 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-(The shared code this film uses, 457 files, is mapped in story/birthday-page-shared.md: show and find search it too; do not read it whole.)
+## birthday.py (959 lines)
+- 25: HERE (data)
+- 28: _KIT_LEG (data)
+- 38: NAME (data)
+- 40: SONG (data)
+- 55: CAST (data)
+- 56: STAFF (data)
+- 60: _MOOD (data)
+- 63: `_orig_head` 
+- 73: _STAFF (data)
+- 76: `staff` 
+- 84: BEAT (data)
+- 85: B0 (data)
+- 86: CUT (data)
+- 87: TRIP (data)
+- 88: START (data)
+- 89: DUR (data)
+- 92: `beat_t` 
+- 97: `ease` 
+- 102: `P` A key pose: the hands (L screen-left, R screen-right: x across, y down from the neck, z towards us), the
+- 115: UP (data)
+- 116: KEYS (data)
+- 173: `build` Joints for a key pose (Shocking Behaviour's build, grown for this routine): the sway moves the whole upper
+- 213: `face_of` 
+- 220: `make_person` One dancer at (X, Z) in key pose k, front view, on today's engine.
+- 232: `poses_sheet` 
+- 255: _R (data)
+- 272: ROUTINE (data)
+- 273: HOP (data)
+- 276: SNAP (data)
+- 279: `blend_keys` 
+- 292: `routine_pose` The dance at film time m: each pose hit sharply (in SNAP s, with a small overshoot), then held with a groove
+- 317: `dance_pose` Follow-through: the body leads, the hands arrive 0.04 s later and the head 0.06 s later.
+- 330: FONT (data)
+- 333: `_font` 
+- 341: NEON (data)
+- 342: SIGN_LINES (data)
+- 345: `neon_layer` 'Dance Losers, It's My Birthday' in flashing neon disco letters above them: each line a glowing tube of
+- 388: CAM (data)
+- 393: WORKERS (data)
+- 394: PHONE (data)
+- 397: `seated_worker` The office watches the dance (Sam, 21 Dec: 'a bit aimless ... facing towards the dancers, delighted, clapping,
+- 432: `phone_guy` The man at the front right filming it all on his phone, seen from behind, phone held up (as in Shocking).
+- 444: `music_on` 
+- 458: CAM3D (data)
+- 459: TICE_HIT (data)
+- 460: DIVE (data)
+- 461: BRAV_HIT (data)
+- 462: BACK_AT (data)
+- 463: DIVE_FROM (data)
+- 464: T_FALL (data)
+- 469: FALLS (data)
+- 476: T_OF (data)
+- 477: LANDS (data)
+- 480: `_u` 
+- 485: `stumble` Jenrick from the trip to the dive: (X, Z, key pose). Never steady: each catch of a foot checks him a little.
+- 522: `body3d` The dancer's views pose at t as the lying kit's 3D body, standing at (X, Z) facing us.
+- 529: `_rot` The body tipped `deg` degrees over towards direction d (on the floor), about the floor line through pivot.
+- 542: _START (data)
+- 543: TWIST (data)
+- 544: SLIDE (data)
+- 545: _FLAIL (data)
+- 548: `_twist` 
+- 558: `fallen` ('3d', Body, surfaces) for someone falling or down at t (None before their fall).
+- 600: `dancer_states` (who, X, Z, key pose or None, extra) for the four at t; a fallen one carries its 3D body in extra.
+- 621: `draw_dancer` 
+- 629: `sign_wires` The two thin wires the neon sign hangs from (it is a real sign over the dance floor, not a caption).
+- 639: `reform_sign` A Reform UK HQ board hung from the ceiling on the right (Sam, 21 Dec): Reform turquoise, white lettering.
+- 656: _XM (data)
+- 659: _MEASURING (data)
+- 662: `santa_hat` views.HEAD_WEAR: a red Santa hat, white fur band, a white bobble flopped to one side.
+- 688: `_tree` A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star. When
+- 736: SNAG (data)
+- 739: `_tugged` The lights stutter while the string is yanked.
+- 744: `_cable_path` (points behind Jenrick, points in front of him): (X, Z, Y) metres along the string at t.
+- 756: `_string` 
+- 775: `cable_front` The taut string's run from his shoe towards us, drawn over him (it is in front of his leg).
+- 782: `christmas` Fairy lights across the glass wall, a tree at the back left, tinsel and a wreath on the Reform board.
+- 807: `dance_frame` 
+- 832: `picture` 
+- 836: THANKS (data)
+- 839: `thanks_line` Sam, 21 Dec: a new line at the bottom, on the whole film.
+- 854: `overlay` 
+- 861: SHOTS (data)
+- 864: `shot_of` 
+- 868: `cam_for` 
+- 872: `frame_image` 
+- 876: `stills_sheet` 
+- 887: `load_song` Sam's screen recording's sound, as the film's mono track at the film's rate.
+- 895: `thud` A body hitting an office floor: a low thump, a short slap of cloth and limbs on carpet tiles.
+- 904: `soundtrack` The song from the first frame, cut dead on the impact (CUT: a 6 ms edge, no click), then silence but for the
+- 929: `set_ss` The drawing scale for both engines: burnham (the flat people, the office) and body (the lying kit's 3D
+- 936: `main` 
+- 957: `caption_at` No added captions (Sam, 21 Dec: Y): the film has no spoken words; its one line of writing is drawn in the pict
+
+## birthday-people.txt (5 people; a note on a person changes their lines)
+- 5: farage (Nigel Farage (his Shocking look: bright royal-blue suit, pale pink shirt, pink tie; silver hair combed back)): head: house farage, hair back, look detail; hair colour: ; outfit: suit , shirt , tie , trousers , shoes ; body: , man, build slim, shoulders
+- 11: jenrick (Robert Jenrick (navy suit, white shirt, dark green knitted tie; short mid-brown hair swept up)): head: house jenrick, hair swept, look detail; hair colour: ; outfit: suit , shirt white, tie , trousers , shoes ; body: , man, build average
+- 17: tice (Richard Tice (navy suit, white shirt, teal tie; big sandy hair swept back)): head: house tice, hair swept, look detail; hair colour: ; outfit: suit , shirt white, tie , trousers , shoes ; body: , man, build athletic
+- 23: braverman (Suella Braverman (her Shocking pale grey suit, now with its trousers for the slut drops; long dark hair)): head: house braverman, hair long, look detail; hair colour: ; outfit: suit , shirt , no tie, open collar, trousers , shoes ; body: , woman, build slim
+- 31: staff (Office staff): crowd: staff; count: ; mix: london; hats: ; + i; body (i): , woman; , man; , man; , woman; , man; , man; outfit (i): suit , shirt white, no tie, trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, no tie, trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, tie , trousers , shoes ; hair (i): bob; crop; side; long; receding; short; hair colour (i): ; ; ; ; ; ; skin (i): pale; pink; olive; pink; pale; pale
+
+(The shared code this film uses, 462 files, is mapped in story/birthday-page-shared.md: show and find search it too; do not read it whole.)
