@@ -1,3 +1,6 @@
+Birthday ("Dance Losers, It's My Birthday"): built 21 Dec (Opus chat 1): new cast from the face tool, routine, neon sign, the trip and falls.
+Next: Sonnet chat 2 renders the animatic and sends it to Sam; waiting for his Y for the final.
+
 Dumbsday: plan chat 1 done (18 Dec): trailer references found, shots proposed, 8 questions sent.
 Waiting: Sam's answers 1-8.
 Next: plan chat 2 (Opus, high): lock shots, beat sheet, likeness photos.
