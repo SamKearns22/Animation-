@@ -170,8 +170,8 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."** Run 2 done (chat 3, below);
-  result sent to Sam with two new points (6, 7) and Q1 (build both: Y/N).
-- **Next (only on Sam's Y to Q1): chat 4 (Opus, medium; tool job, ledger name dumbsday-lessons): build points 6 and 7**
+  result sent to Sam with two new points (6, 7). **Sam, 21 Dec: "Y" to Q1 (build both in one tool chat).**
+- **Next: chat 4 (Opus, medium; tool job, ledger name dumbsday-lessons): build points 6 and 7**
   exactly as written in notes/learn/dumbsday-lessons/run2/suggestions-final.md (each fix, its reach and cost, its
   kittest with the old way as red; the proofs and scripts are beside it). Run only the tests the change touches.
 - Still open, told to Sam: 29 kit tests red and only marked out of date (chat 2d's list); knee_one_shape real (seated
