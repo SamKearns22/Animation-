@@ -13,3 +13,6 @@ Make sure the lying down faces are consistent with the others otherwise it'll lo
 1. N
 2. Y I am approving it now
 
+### 2026-12-21T17:16:46
+Small half second delay between Jenrick hitting and Farage falling that needs addressing. Please make the top text bigger
+
