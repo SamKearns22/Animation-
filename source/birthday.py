@@ -952,3 +952,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def caption_at(t):
+    """No added captions (Sam, 21 Dec: Y): the film has no spoken words; its one line of writing is drawn in the picture."""
+    return None
