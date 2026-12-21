@@ -13,3 +13,7 @@ The positioning of the dancers was more spread out in the original so we could s
 ### 2026-12-21T11:57:12
 Bring them closer a little bit so Tice fits on screen. Heads seem smaller and a bit worse than the originals, but they definitely look more like the actual people
 
+### 2026-12-21T11:58:00
+The people in the background are a bit aimless. Maybe facing towards the dancers, delighted, clapping, whooping?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
