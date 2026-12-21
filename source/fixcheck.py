@@ -123,7 +123,8 @@ def _cache_dirs(film):
 
 def trace_at(film, t):
     """What the drawing recorded at t (fixtrace): from a probe of this code, else the render's cache."""
-    i, k = int(round(t * FPS)), int(math.floor(t * DRAW_FPS + 1e-6))
+    i = int(round(t * FPS))
+    k = i * DRAW_FPS // FPS                       # the drawing this video frame shows (each held FPS / DRAW_FPS frames)
     for p in [os.path.join(DATA, film, 'probe', f'{i:04d}.fix.json')] + [os.path.join(d, f'{k:04d}.fix.json')
                                                                           for d in _cache_dirs(film)]:
         if os.path.exists(p):
