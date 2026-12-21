@@ -361,9 +361,9 @@ def neon_layer(t, size=(1080, 1920)):
             on = (0.0 if int(dt * 24 + li) % 3 == 0 else 0.5) * max(0.0, 1 - dt / 0.9)
         if on <= 0:
             continue
-        f = _font(112 if li == 0 else 104)
+        f = _font(140 if li == 0 else 132)   # Sam, 21 Dec (final): 'make the top text bigger'
         tw = f.getbbox(txt)[2]
-        x, y = (W - tw) // 2, 150 + li * 130
+        x, y = (W - tw) // 2, 80 + li * 160
         tube = Image.new('L', size, 0)
         ImageDraw.Draw(tube).text((x, y), txt, font=f, fill=255)
         core = tube.filter(ImageFilter.MaxFilter(3))
@@ -473,6 +473,9 @@ FALLS = {'tice': (TICE_HIT, (-0.93, 0.2), 'back'),
 # Sam, 21 Dec: 'Jenrick clips through Farage, and Farage topples a second afterwards ... make sure Farage gets knocked
 # fucking flat': the hit and Farage's fall are the same instant (CUT); Farage, hit at a run, goes over fastest and is
 # carried furthest; Jenrick crumples a beat after, in front of him (nearer us), and stops against him, never through.
+# Sam, 21 Dec (final): 'half a second delay between Jenrick hitting and Farage falling': the hit sends Farage over at once
+# (a shove, not a slow topple: tilt from the first frame), the others keep the gravity curve.
+FALL_EXP = {'tice': 1.7, 'jenrick': 1.7, 'farage': 0.85, 'braverman': 1.7}
 T_OF = {'tice': 0.6, 'jenrick': 0.55, 'farage': 0.42, 'braverman': 0.55}
 LANDS = {w: FALLS[w][0] + T_OF[w] for w in FALLS}
 
@@ -579,7 +582,7 @@ def fallen(who, t):
     k0, pv = _START[who]
     T = LANDS[who] - t0
     u = (t - t0) / T
-    deg = 86 * min(1.0, u) ** 1.7
+    deg = 86 * min(1.0, u) ** FALL_EXP[who]
     kf = _FLAIL[who]
     kb = LY.blend(k0, kf, ease(u / 0.5)) if u < 0.5 else kf        # the limbs fly out while he goes over: not a statue
     kd = _rot(kb, pv, (d[0], d[1]), deg)
