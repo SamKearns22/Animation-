@@ -50,6 +50,7 @@ our new body kits." Sam asked for it made autonomously (he is busy).
 | 5 | dance | whole | "Nigel sometimes grows weird shoulder lumps when dancing." | story/birthday-people.txt (Farage build slim, shoulders 146) | yes, new kind: the bulky jacket's lowered-arm bulge shows at phone size | - | done 21 Dec |
 | 3 | dance | all | "I want full Slayyyter dancing. Trashy energetic hyperpop slut dropping mad bitch dancing." | birthday.KEYS, _R | no: new kind (the brief) | - | built 21 Dec |
 | 4 | all | all | "Grim. Can we please rebuild these characters with our new body kits" | story/birthday-people.txt | yes, choice: the October cast should not have been reused without asking; the kit was there | - | rebuilt 21 Dec |
+| 6 | dance | 27-30 | "Make sure the lying down faces are consistent with the others otherwise it'll look very wrong" | birthday.fallen / lying_flat._head | no: new kind (a check request) | no | looked: Braverman matches; Farage half off-frame, Jenrick and Tice turned away; Sam said N to the face test, 21 Dec |
 
 ## Handover check answers (chat 1, 21 Dec)
 - Sam's upload "/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRecording_12-21-2026_09-07-25_1.mp4": its sound is music/beat-up-chanels-slayyyter.m4a (row 1).
