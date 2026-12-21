@@ -5,3 +5,24 @@
 
 Sorry for a film
 
+### 2026-12-21T09:14:24
+My request:
+
+It's my birthday.
+
+Do you remember the Reform UK dance scene from Shocking Behaviour?
+
+I want that exact scene except a brand new showstopper dance routine to the music above. 
+
+Full synchronised pop diva dancing.
+
+I want 'Dance Losers, It's My Birthday' in flashing neon disco text above them.
+
+At the end I want Jenrick to catastrophically trip into the rest of the group and the music to cut off sharply.
+
+But mostly I want a sick as fuck synchronised dance routine with these Reform losers.
+
+Think you can do that for me?
+
+I'm going to be busy so you will need to be lately autononous making it
+
