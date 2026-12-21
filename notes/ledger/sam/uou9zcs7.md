@@ -10,3 +10,6 @@ The camera angle is so far away compared to the original
 ### 2026-12-21T11:35:30
 The positioning of the dancers was more spread out in the original so we could see them properly, and those faces are still not recognisable. I'm almost tempted to tell you to go back to the original faces. In fact, yeah, do that. It looks like our facial recognition tools aren't providing the results we need.
 
+### 2026-12-21T11:57:12
+Bring them closer a little bit so Tice fits on screen. Heads seem smaller and a bit worse than the originals, but they definitely look more like the actual people
+
