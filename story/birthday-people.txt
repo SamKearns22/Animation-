@@ -6,7 +6,7 @@
 head: house farage, hair back, look detail
 hair colour: 196 194 190
 outfit: suit 46 96 196, shirt 246 214 220, tie 226 140 170, trousers 46 96 196, shoes 24 20 18
-body: 1.80 m, man, build stocky
+body: 1.80 m, man, build slim, shoulders 146
 
 # jenrick: Robert Jenrick (navy suit, white shirt, dark green knitted tie; short mid-brown hair swept up)
 head: house jenrick, hair swept, look detail

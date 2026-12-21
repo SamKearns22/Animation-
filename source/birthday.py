@@ -399,6 +399,7 @@ def seated_worker(img, cam3, i, X, Z, yaw, t):
     hands to faces, stunned."""
     import moves
     sp = staff(i)
+    sp['santa'] = i in (0, 2, 3)
     j = moves.seated(dict(sp))
     yaw = 28 if X < 0 else -28                              # turned in towards the dancers
     n = int((S.song_clock(t) - B0) / BEAT) if t < CUT else 0
@@ -609,10 +610,92 @@ def reform_sign(img):
         d.text(((x0 + x1) / 2 - tw / 2, cy - f.getbbox(txt)[3] / 2), txt, font=f, fill=(255, 255, 255))
 
 
+# --------------------------------------------------------------------------------------------- Christmas (Sam, 21 Dec)
+import people_hats as _PH            # noqa: E402
+_XM = [(215, 40, 50), (240, 200, 60), (60, 200, 120), (70, 160, 240), (240, 110, 200)]
+
+
+_MEASURING = []
+
+
+def santa_hat(p, view, sp, hx, hy):
+    """views.HEAD_WEAR: a red Santa hat, white fur band, a white bobble flopped to one side."""
+    if not sp.get('santa') or _MEASURING:
+        return
+    _MEASURING.append(1)                   # the hat box is measured on the bare head: no hat while measuring
+    try:
+        l, r, t = _PH.head_box(sp, view)
+    finally:
+        _MEASURING.pop()
+    H = -t
+    top, brow = hy + t - 0.2 * H, hy + t + 0.5 * H
+    w = r - l
+    cx = hx + (l + r) / 2
+    cone = [(hx + l - 6, brow), (hx + l + 0.1 * w, top + 0.5 * H), (cx + 0.1 * w, top + 0.1 * H),
+            (cx + 0.55 * w, top + 0.45 * H), (cx + 0.5 * w, top + 0.7 * H), (hx + r + 6, brow)]
+    p.poly(_PH.curve(cone, 3), (200, 30, 44), _PH.INK, 2.2)
+    p.poly([(hx + l - 9, brow - 0.18 * H), (hx + r + 9, brow - 0.18 * H), (hx + r + 8, brow + 7), (hx + l - 8, brow + 7)],
+           (246, 244, 238), _PH.INK, 2.2)
+    bx, by = cx + 0.55 * w, top + 0.78 * H
+    p.poly(_PH.curve([(bx - 12, by), (bx, by - 12), (bx + 12, by), (bx, by + 12)], 3), (250, 250, 246), _PH.INK, 2.0)
+
+
+if santa_hat not in V.HEAD_WEAR:
+    V.HEAD_WEAR.append(santa_hat)
+
+
+def _tree(d, k, x, y, h, t):
+    """A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star."""
+    ink = (24, 40, 30)
+    d.rectangle([x - 0.05 * h, y - 0.1 * h, x + 0.05 * h, y], fill=(110, 76, 50), outline=ink, width=max(1, int(2 * k)))
+    tiers = [(0.1, 0.5, 0.36), (0.3, 0.72, 0.28), (0.52, 0.93, 0.2)]
+    for b, tp, hw in tiers:
+        d.polygon([(x - hw * h, y - b * h), (x + hw * h, y - b * h), (x, y - tp * h)], fill=(34, 130, 66), outline=ink)
+    rng = np.random.default_rng(5)
+    for n in range(22):
+        tier = tiers[n % 3]
+        yy = rng.uniform(tier[0] + 0.05, tier[1] - 0.08)
+        frac = (tier[1] - yy) / (tier[1] - tier[0])
+        xx = rng.uniform(-1, 1) * tier[2] * frac * 0.8
+        on = (int(S.song_clock(t) / BEAT) + n) % 3 != 0 or t >= CUT
+        c = _XM[n % 5] if on else (80, 80, 70)
+        r = 0.022 * h
+        d.ellipse([x + xx * h - r, y - yy * h - r, x + xx * h + r, y - yy * h + r], fill=c, outline=ink)
+    sx, sy, r = x, y - 0.96 * h, 0.07 * h
+    star = [(sx + (r if i % 2 == 0 else r * 0.45) * math.sin(i * math.pi / 5), sy - (r if i % 2 == 0 else r * 0.45) * math.cos(i * math.pi / 5)) for i in range(10)]
+    d.polygon(star, fill=(250, 210, 60), outline=ink)
+
+
+def christmas(img, cam3, t):
+    """Fairy lights across the glass wall, a tree at the back left, tinsel and a wreath on the Reform board."""
+    W, H = img.size
+    k = W / 1080
+    d = ImageDraw.Draw(img)
+    for x0, x1 in ((-20, 540), (540, 1100)):              # two drooping strings of lights along the glass wall
+        pts = [(x0 + (x1 - x0) * u / 24, 700 + 46 * math.sin(math.pi * u / 24)) for u in range(25)]
+        d.line([(x * k, y * k) for x, y in pts], fill=(30, 30, 34), width=max(1, int(2 * k)))
+        for n, (x, y) in enumerate(pts[1:-1:2]):
+            lit = (int(S.song_clock(t) / BEAT) + n) % 2 == 0 or t >= CUT
+            c = _XM[n % 5] if lit else (90, 90, 80)
+            d.ellipse([(x - 6) * k, (y + 2) * k, (x + 6) * k, (y + 18) * k], fill=c, outline=(30, 30, 34))
+    X, Z = -2.25, 7.0
+    x, y = cam3.pt(X, Z)
+    _tree(d, k, x * k, y * k, cam3.foc / Z * 2.3 * k, t)
+    for n in range(14):                                     # tinsel along the top of the Reform board
+        x = (760 + n * 21) * k
+        d.line([(x, 470 * k), (x + 10 * k, 458 * k)], fill=_XM[n % 5], width=max(2, int(5 * k)))
+    d.ellipse([1020 * k, 440 * k, 1068 * k, 488 * k], outline=(30, 120, 60), width=max(2, int(8 * k)))   # a wreath
+    for n in range(5):
+        a = n * 1.25
+        d.ellipse([(1044 + 22 * math.cos(a) - 4) * k, (464 + 22 * math.sin(a) - 4) * k,
+                   (1044 + 22 * math.cos(a) + 4) * k, (464 + 22 * math.sin(a) + 4) * k], fill=(215, 40, 50))
+
+
 def dance_frame(t):
     cam3 = CAM
     img = S.room(cam3)
     reform_sign(img)
+    christmas(img, cam3, t)
     on = music_on(t)
     if on:
         S.pop_lights(img, t, cam3)
@@ -635,8 +718,29 @@ def picture(t):
     return dance_frame(t)
 
 
+THANKS = "thanks for watching my stupid jokes!"
+
+
+def thanks_line(img, t):
+    """Sam, 21 Dec: a new line at the bottom. It comes up once the music has cut and the heap lies still."""
+    a = max(0.0, min(1.0, (t - CUT - 0.5) / 0.5))
+    if a <= 0:
+        return
+    W, H = img.size
+    k = W / 1080
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = _font(int(64 * k))
+    tw = f.getbbox(THANKS)[2]
+    x, y = (W - tw) / 2, 1390 * k                     # inside the phone's safe area (above y 1500)
+    d.text((x, y), THANKS, font=f, fill=(255, 255, 255, int(255 * a)), stroke_width=max(2, int(5 * k)),
+           stroke_fill=(20, 20, 30, int(255 * a)))
+    img.alpha_composite(lay)
+
+
 def overlay(img, t):
     sign_wires(img, t)
+    thanks_line(img, t)
     img.alpha_composite(neon_layer(t, img.size))
     return img
 
