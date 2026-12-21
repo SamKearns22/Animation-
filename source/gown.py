@@ -215,6 +215,7 @@ def splits(cloths, j, view_deg):
     back = abs(((view_deg + 180) % 360) - 180) >= 135
     for cl in cloths:
         side = getattr(cl, 'side', None)
+        cl.lean = 0.0 if side else j.get('lean', 0.0)       # the gown's body: behind him judged from his leaning middle
         if side:
             sh = V.leaned(tuple(j['sh' + side]), j.get('lean', 0.0))
             wr = V.leaned(tuple(j['wr' + side]), j.get('lean', 0.0))

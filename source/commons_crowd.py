@@ -175,6 +175,39 @@ def near_camera(p, cam):
     return math.hypot(p[2] - cam.pos[0], p[4] - cam.pos[2]) < CAMERA_ROOM
 
 
+WOMEN = ('bob', 'pony', 'long')     # the crowd's women's cuts (story/commons-people.txt, "when hair ...")
+
+
+def mp(mps, i):
+    """Crowd member i as an MP: no stubble on a woman, no lashes or lipstick on a man (the crowd kit rolls those
+    apart from the hair the people file gives them)."""
+    import people
+    sp = people.crowd_person(mps, i)
+    face = sp.get('kit_face', {})
+    if face.get('hair') in WOMEN:
+        face.pop('stub', None)
+    else:
+        face.pop('lashes', None)
+        sp.pop('lashes', None)
+        if 'lashes' not in face:
+            face['lip'] = (190, 120, 110)
+    return sp
+
+
+def seating(order):
+    """{seat: crowd member number}: every kind of MP mixed along the benches. (Dealt out in seat order, the ten cuts
+    fell in step with the ten seats of each line across the room: whole rows had one cut, 21 Dec.) Nobody sits beside,
+    in front of or behind someone with their own cut."""
+    import random
+    pool = list(range(len(order)))
+    random.Random(17).shuffle(pool)
+    out = {}
+    for p in sorted(order, key=lambda q: (q[0], q[1], q[4])):
+        near = {out[q] % 10 for q in out if q[0] == p[0] and abs(q[1] - p[1]) <= 1 and abs(q[4] - p[4]) < 0.6}
+        out[p] = pool.pop(next((n for n, i in enumerate(pool) if i % 10 not in near), 0))
+    return out
+
+
 def full(cam, img=None, limit=None, speaker=SPEAKER, mix=True):
     """The chamber through `cam`, every seat filled; mix: each MP in their pose of the mix (pose_for, fixed by the
     seat), heads turned to `speaker` (x, z), None: facing straight across."""
@@ -184,7 +217,7 @@ def full(cam, img=None, limit=None, speaker=SPEAKER, mix=True):
         st = st[::max(1, len(st) // limit)]
     mps = people.crowds('commons')['mps']                # story/commons-people.txt: suits, ties, no hats
     order = sorted(st, key=lambda q: (q[4], q[1], q[0]))
-    cast = {p: people.crowd_person(mps, i) for i, p in enumerate(order)}
+    cast = {p: mp(mps, i) for p, i in seating(order).items()}
     posed = {p: pose_for(i) if mix else 'upright' for i, p in enumerate(order)}
     people.install({str(i): sp for i, sp in enumerate(cast.values())})
     img = CS.draw(cam, img)

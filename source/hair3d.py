@@ -638,7 +638,9 @@ def _curtain(S, c, sg):
 def _body_points(S):
     out = []
     a = np.radians(np.arange(0, 360, 2.0))
-    for v in np.arange(0.55, 2.3, 0.01):
+    # long hair reaches lower than 2.3: the body goes on below its ends, or the hair down the back showed through the
+    # belly as loose scraps (House of Commons, the seated woman in purple, 21 Dec; kittest long_hair_no_scraps)
+    for v in np.arange(0.55, 3.4 if S.cut.get('long') else 2.3, 0.01):
         aw = np.interp(v, BODY_V, BODY_W)
         zb, zf = np.interp(v, BODY_V, BODY_BACK), np.interp(v, BODY_V, BODY_FRONT)
         if S.cut.get('long'):                              # (long hair) the drawn body, the person's own size

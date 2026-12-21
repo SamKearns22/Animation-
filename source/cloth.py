@@ -810,7 +810,8 @@ def layer(cloths, L, view_deg, size, part='behind', ss=2, split=0.0, pw=None, hi
     from, so the cut between the two layers carries no line of its own (the first cape: stair steps there)."""
     from PIL import Image
     key = (id(L), view_deg, size, split, pw, tuple(id(c) for c, _ in cloths),
-           tuple(float(U.sum()) for _, U in cloths), repr(hide))
+           tuple(float(U.sum()) for _, U in cloths), repr(hide),
+           tuple(getattr(c, 'lean', 0.0) for c, _ in cloths))
     if _PAINTED.get('key') != key:
         _PAINTED.clear()
         _PAINTED['key'] = key
@@ -904,6 +905,7 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None, hide=()):
                 (sx, sy), d = V.project(tuple(Gs[r, c]), view_deg)
                 S[r, c] = L.P(sx, sy)
                 D[r, c] = d
+        Sh = _lean_shift(Gs, getattr(cl, 'lean', 0.0), view_deg)
         mir = L.P(1.0, 0.0)[0] < L.P(0.0, 0.0)[0]
         Hd = hidden_depth(Gs.reshape(-1, 3), hide, view_deg).reshape(R2, C2) if len(hide) else np.full((R2, C2), -1.0)
         if not taper:
@@ -912,9 +914,9 @@ def paint(cloths, L, view_deg, size, ss=2, split=0.0, pw=None, hide=()):
                 for c in range(C2 - 1):
                     vs = [(r, c), (r, c + 1), (r + 1, c + 1), (r + 1, c)]
                     for outer in (True, False):
-                        poly = _clip_sign([(S[v], F[v], D[v], Hd[v]) for v in vs], outer, 1)
+                        poly = _clip_sign([(S[v], F[v], D[v], Hd[v], D[v] - Sh[v]) for v in vs], outer, 1)
                         for front in (False, True):
-                            q = _clip_sign(poly, front, 2, getattr(cl, 'split', split))
+                            q = _clip_sign(poly, front, 4, getattr(cl, 'split', split))
                             if len(q) >= 3:
                                 dmean = sum(pt[2] for pt in q) / len(q)
                                 hq = _clip_sign(q, True, 3) if len(hide) else []
@@ -1026,6 +1028,22 @@ def _facing(S, G, mir, L):
     k = abs(L.P(1.0, 0.0)[0] - L.P(0.0, 0.0)[0])            # pixels per kit unit
     n = np.linalg.norm(np.gradient(G, axis=1), axis=2) * np.linalg.norm(np.gradient(G, axis=0), axis=2) * k * k
     return -cr / (n + 1e-9)
+
+
+def _lean_shift(Gs, lean, view_deg):
+    """How much nearer the lens a leaning body's own middle is at each cloth point, against the body upright (kit
+    units; 0 upright). What lies behind the body is judged from its leaning middle: judged from the upright one, the
+    Speaker leaning forward to get up had the back of his gown drawn across his throat (Commons, 21 Dec; kittest
+    leaning_gown_stays_behind)."""
+    import views as V
+    out = np.zeros(Gs.shape[:2])
+    if abs(lean) < 0.05:
+        return out
+    for v in np.ndindex(out.shape):
+        x, y0, _ = V.leaned(tuple(Gs[v]), -lean)
+        mid = (x, y0, 0.0)
+        out[v] = V.project(V.leaned(mid, lean), view_deg)[1] - V.project(mid, view_deg)[1]
+    return out
 
 
 def _clip_sign(pts, keep_pos, slot, at=0.0):

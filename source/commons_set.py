@@ -114,9 +114,10 @@ def _segments():
     return [(S['bench_s'], g0), (g1, S['bench_n'])]
 
 
-def bench_rows(only=None):
+def bench_rows(only=None, seats=False):
     """Five stepped rows each side (only: a set of (side, row) to build just those). Each row: a platform (its riser faces the floor), a green leather seat, a green
-    buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts."""
+    buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts. seats: only the leather
+    seats (what a sitter's lap lies on: commons_scene's own_seat)."""
     S = SPEC
     parts = []
     for s in (-1, 1):
@@ -141,6 +142,9 @@ def bench_rows(only=None):
                                   'right' if s < 0 else 'left': GREEN}, lw=1.8,
                                  extras={'right' if s < 0 else 'left': _pleats(s, xs0 - 0.03, ys - 0.12, ys + 0.015,
                                                                                 z0, z1, buttons=False)}))
+                if seats:
+                    del parts[-3]                       # (the platform)
+                    continue
                 # the back: tall, deeply buttoned leather, a rolled top, the oak rail behind it
                 xb0 = xs1
                 yb1 = yp + S['back_h']
@@ -163,6 +167,8 @@ def bench_rows(only=None):
                     parts.append(box(s * xf, s * (xb0 + 0.12), yp, ys + 0.22, ze - t, ze2,
                                      {'all': OAK, 'top': OAK_L}, lw=1.8,
                                      extras={face: _carved_end(s, xf, xb0 + 0.12, yp, ys + 0.22, ze2)}))
+        if seats:
+            continue
         # the gangway steps: the cut through the rows, stepping up to the wall
         g0, g1 = S['gangway_z'] - S['gangway_w'] / 2, S['gangway_z'] + S['gangway_w'] / 2
         for k in range(5):

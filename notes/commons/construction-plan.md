@@ -929,7 +929,27 @@ made the PM on camera 3 bigger than Sam's box test v4: keep the old sizing for t
 (2) the gown's checks flag a 7% sleeve stretch at "Order" and 1.5 cm of drift while the arm is held out: look at
 them in motion; (3) shots 3, 5, 6, 9 not yet looked at with people; (4) no animatic rendered yet.
 
-### Next chat (build chat 16; Opus, high)
-Sam's answer to this chat's last question first (go on to the Opposition leader: Y/N). Then the estimate's
-order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high
-cameras (1, 2, 8), then a silent scene's beat sheet.
+## Build chat 16 (21 Dec, session_01GznaAUg3bNzdkm1ZG7iDaw, opened by Sam: "Continue House of Commons")
+The test scene finished and rendered (commons_scene.py animatic): 14 shots, all twelve cameras, 47.9 s, captions, no voice.
+- Open points of chat 15: (1) cameras 3, 9, 4 size the box speaker as box test v4 did (cm.span), the rest by distance;
+  (2) the gown at "Order" (7% sleeve stretch for a moment) reads fine; the gown's back crossed his throat as he leaned to rise: fixed (cloth._lean_shift, kittest leaning_gown_stays_behind); (3) shots 3, 5, 6, 9 looked at; camera 6
+  re-aimed so the PM at his box is whole; (4) rendered.
+- Fixed in the tools: laps lie on the seat seen along the bench (commons_scene.own_seat, _hidden); long hair down the
+  back no longer shows through the belly (hair3d._body_points); the crowd mixed so no row has one haircut, no stubbled
+  women (commons_crowd.seating, mp). Kittests laps_lie_on_the_bench, long_hair_no_scraps, crowd_mixed_along_benches.
+- Raised arms: elbow out so the forearm shows (finger, standing MPs); the standing MP's paper tilted so it is seen.
+- Words checked against Hansard: two lines not in the record replaced ("It starts with the rewiring of the country",
+  "Those were the wrong choices"). The standing party leader (Ed Davey's line) is a crowd member, not a likeness.
+- Render cost: hands_onto once per camera and lean; the Speaker drawn only in cameras that see him (43 min -> about 8).
+- kittest long_hair_one_piece FAILS (three-quarter gaps under the jaw): it failed the same before this chat's change; open.
+- Known, not fixed: Healey's chin-on-hand arm is a round lump from the side (camera 10: a foreshortened sleeve);
+  the big empty floor in the wide camera 2 shot is the TV framing in a tall picture.
+
+### Next chat (Sonnet, medium): render the test scene, send it to Sam
+One command, in the background: `export OMP_NUM_THREADS=1; nohup python3 source/commons_scene.py all
+animations/drafts/commons-scene-animatic.mp4 > /tmp/anim.log 2>&1 &` (backgrounds about 5 minutes, then the gown, then
+575 drawings with PROGRESS lines). Watch the log. Then one sheet of a frame per shot, looked at once; send the mp4 in the chat;
+commit it; push the main line and the chat's branch. Any fault seen: say so with the file, do not redesign.
+
+### Next chat after that (build chat 17; Opus, high)
+Sam's notes on the test scene first. Then a script, when he gives one: the set is ready to be used by it.

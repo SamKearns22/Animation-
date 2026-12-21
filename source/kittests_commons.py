@@ -13,6 +13,10 @@
   nodding_hair_stays_on_head .... a nodding head's hair tips with it, no strip of scalp (note 20)
   crowd_mix_sits_on_the_bench ... the crowd's poses (Sam's Y, build chat 15) pass the sitting kit's checks on the
                                   bench; about a third read; the PM at the room's size
+  long_hair_no_scraps ........... long hair down the back never shows through the body in front (build chat 16)
+  crowd_mixed_along_benches ..... no row of one cut, no stubbled woman (build chat 16)
+  laps_lie_on_the_bench ......... seen along the bench, the seat never hides its own sitter's lap (build chat 16)
+  leaning_gown_stays_behind ..... leaning forward to rise, the gown's back is not across his throat (build chat 16)
 
 Run from kittests.py like every topic: python3 source/kittests.py --names tipped_house_hair_kept,hands_onto_side_on
 """
@@ -189,3 +193,98 @@ def crowd_mix_sits_on_the_bench():
         bad.append(f'the PM drawn at {room / kit:.2f} of the kit size (the room: {CS.PEOPLE})')
     return not bad, '; '.join(bad[:4]) or (f'{len(C.MIX)} poses x 6 MPs pass; {reading:.0%} reading; the PM at '
                                            f'{room / kit:.2f} of the kit size')
+
+
+@test
+def long_hair_no_scraps():
+    """Build chat 16 (21 Dec): seated, the woman in purple had loose scraps of hair across her belly: the solid body
+    the back hair hides behind stopped above the hair's ends. Drawn front on on the bench, her hair in front ends
+    where her two locks end: no hair colour low in the middle of her belly."""
+    import commons_scene as C
+    import commons_crowd as CC
+    import sets as S
+    from PIL import Image
+    import body as B
+    B.SS = 1                                               # one drawn pixel a pixel, as commons_scene draws
+    p = C.seat_of('trott')
+    sp = dict(C.cast()['named']['trott'], hair_c=(60, 150, 70))          # green: nothing else on her is that colour
+    cm = S.Cam((p[2] - 2.6, p[3] + 0.9, p[4]), (p[2], p[3] + 0.6, p[4]), 2600.0)
+    lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    CC.put_on_bench(lay, cm, sp, *p[2:], -90.0, pose='upright')
+    a = np.asarray(lay).astype(int)
+    solid = a[..., 3] > 200
+    hc = np.array(sp['hair_c'], float)
+    hue = a[..., :3] / np.maximum(a[..., :3].sum(2, keepdims=True), 1)
+    hair = solid & (np.abs(hue - hc / hc.sum()).sum(2) < 0.05) & (a[..., :3].sum(2) > 150)
+    ys, xs = np.nonzero(solid)
+    top, low, mid = ys.min(), ys.max(), int(np.median(xs))
+    h = low - top
+    belly = hair[top + int(h * 0.40): top + int(h * 0.68), mid - int(h * 0.05): mid + int(h * 0.05)]
+    n = int(belly.sum())
+    return n < 0.01 * belly.size, f'{n} hair pixels across the belly (of {belly.size})'
+
+
+@test
+def crowd_mixed_along_benches():
+    """Build chat 16 (21 Dec): dealt out in seat order, whole rows had one haircut, and some women had stubble. No two
+    neighbours share a crowd number's cut, no row has under four cuts, no woman of the crowd has stubble."""
+    import commons_crowd as C
+    import people
+    mps = people.crowds('commons')['mps']
+    order = C.seats()
+    at = C.seating(order)
+    cut = {p: C.mp(mps, i)['kit_face'] for p, i in at.items()}
+    bad = []
+    if sorted(at.values()) != list(range(len(order))):
+        bad.append('someone seated twice or left out')
+    for s in (-1, 1):
+        for k in range(5):
+            row = sorted([p for p in order if p[:2] == (s, k)], key=lambda p: p[4])
+            if len({cut[p].get('hair') for p in row}) < 4:
+                bad.append(f'row {s},{k}: one or two cuts')
+            same = sum(at[a] % 10 == at[b] % 10 for a, b in zip(row, row[1:]))
+            if same > 1:
+                bad.append(f'row {s},{k}: {same} alike pairs')
+    bad += ['a stubbled woman' for f in cut.values() if f.get('hair') in C.WOMEN and f.get('stub')][:1]
+    return not bad, '; '.join(bad[:4]) or f'{len(order)} MPs mixed'
+
+
+@test
+def laps_lie_on_the_bench():
+    """Build chat 16 (21 Dec): seen along the bench (camera 10) the flat seat cut through the laps, because a sitter's
+    hips sink into the cushion and the drawn bench does not give. Healey's own seat hides none of him; a seat well
+    nearer the lens still hides whoever is behind it."""
+    import commons_scene as C
+    import commons_crowd as CC
+    from PIL import Image
+    import body as B
+    B.SS = 1                                               # one drawn pixel a pixel, as commons_scene draws
+    cm = C.shot_cam(9)
+    p = C.seat_of('healey')
+    lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    CC.put_on_bench(lay, cm, C.cast()['named']['healey'], *p[2:], 90.0, pose='upright')
+    m = np.asarray(lay)[..., 3] > 0
+    seat = C.own_seat(cm, *p[:2])
+    d = cm.depth(C._knee(p, C.CS.PEOPLE))
+    lost = int((m & C._hidden(d, seat, seat)).sum())
+    cut = int((m & (d > seat + C.TOL)).sum())             # what the old rule hid
+    far = C._hidden(np.float32(3.0), np.full((2, 2), 2.0, np.float32), np.full((2, 2), 2.0, np.float32)).all()
+    ok = lost < 0.02 * m.sum() and cut > lost and bool(far)
+    return ok, f'{lost} px of him behind his own seat (the old rule: {cut}); a far sitter still hidden: {bool(far)}'
+
+
+@test
+def leaning_gown_stays_behind():
+    """Build chat 16 (21 Dec): as the Speaker leaned forward to get up, the back of his gown was drawn across his
+    shirt and tie. A sheet of cloth hanging 40 units behind a body leaning 20 degrees is all behind it from the front,
+    one 40 in front all in front (the old rule put the first in front at the shoulders)."""
+    import cloth as CL
+    import views as V
+    out, old = [], []
+    for z in (-40.0, 40.0):
+        G = np.array([[V.leaned((x, y, z), 20.0) for x in (-60.0, 60.0)] for y in (20.0, 150.0, 300.0)])
+        D = np.array([[V.project(tuple(q), 0.0)[1] for q in row] for row in G])
+        out.append((D - CL._lean_shift(G, 20.0, 0.0)))
+        old.append(D)
+    ok = bool((out[0] < 0).all() and (out[1] > 0).all() and (old[0] > 0).any())
+    return ok, f'behind {out[0].max():.0f}, in front {out[1].min():.0f} (the old rule: {old[0].max():.0f} behind)'

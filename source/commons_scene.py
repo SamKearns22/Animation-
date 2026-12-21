@@ -14,8 +14,11 @@ scene"). Mouths move on the real words of 17 Dec (Hansard); no voice.
 
     python3 source/commons_scene.py still OUT.jpg SHOT [T]     (T: seconds into that shot)
     python3 source/commons_scene.py plates                     (draw and keep every shot's plate)
-    python3 source/commons_scene.py animatic OUT.mp4
+    python3 source/commons_scene.py animatic OUT.mp4 [SHOTS]
+    python3 source/commons_scene.py captioned CLEAN.mp4 OUT.mp4
+    python3 source/commons_scene.py all OUT.mp4                (everything above in order: about 15 minutes)
 """
+import copy
 import math
 import os
 import sys
@@ -156,13 +159,20 @@ def cast():
     import commons_cast as CCa
     mps = people.crowds('commons')['mps']
     order = sorted(CC.seats(), key=lambda q: (q[4], q[1], q[0]))
-    crowd = {p: people.crowd_person(mps, i) for i, p in enumerate(order)}
+    crowd = {p: CC.mp(mps, i) for p, i in CC.seating(order).items()}
     posed = {p: CC.pose_for(i) for i, p in enumerate(order)}
     names = named_seats()
     named = CCa.cast('A', who=tuple(sorted(set(names.values()))))
     for p, n in names.items():
         crowd[p] = named[n]
         posed[p] = 'upright' if n in ('burnham', 'badenoch') else posed[p]
+    long_ = lambda q: crowd[q].get('kit_face', {}).get('hair') in CC.WOMEN
+    for p in standing_mps().values():                    # long hair straight behind a standing MP's bare head read as
+        b = min((q for q in order if q[0] == p[0] and q[1] == p[1] + 1), key=lambda q: abs(q[4] - p[4]))   # his own:
+        if long_(b):       # they swap places with the nearest man in their row
+            m = min((q for q in order if q[0] == b[0] and q[1] == b[1] and q not in names and
+                     not long_(q)), key=lambda q: abs(q[4] - b[4]))
+            crowd[b], crowd[m] = crowd[m], crowd[b]
     posed[seat_of('healey')] = 'chin on hand'            # Healey listens chin on hand (plan, section 2)
     people.install({**{'mp%d' % i: crowd[p] for i, p in enumerate(order)}, **named})
     _CAST.update(crowd=crowd, posed=posed, named=named, order=order)
@@ -177,7 +187,7 @@ FRAMING = {
     1: (None, (-1.38, 1.05 * P_, 0.705), 5.0),                     # the big opening: the PM among the packed benches
     3: 'pmq',                                                     # commons_pmq.cam (Sam's box test v4 framing)
     5: (None, (0.0, 1.45, 7.65), 1.5),                            # the Speaker in his chair, waist up over the desk
-    6: (None, (-2.0, 0.85, 0.3), 2.6),                            # the government front bench, low across the Table
+    6: (None, (-1.9, 0.85, 0.52), 2.8),                           # the government front bench, low across the Table
     8: (None, (0.0, 0.7, 0.9), 5.6),                              # both boxes and front benches from the high corner
     9: 'box',                                                     # commons_box.cam (the side-on test's framing)
     4: 'pmq4',                                                    # camera 3's framing mirrored onto her box
@@ -190,7 +200,14 @@ STANDING_FRAME = {5: 2.0}      # the Speaker standing: a taller frame (shot 11)
 
 
 def shot_cam(i):
-    """Shot i's camera."""
+    """Shot i's camera. The three framed as Sam's passed box test v4 (cameras 3, 9 and 4) size the box speaker as
+    that test did (neck to floor on screen: cm.span); every other, high cameras too, by distance."""
+    cm = _shot_cam(i)
+    cm.span = isinstance(FRAMING.get(SHOTS[i][0]), str)
+    return cm
+
+
+def _shot_cam(i):
     from sets import Cam
     n, _, who, _ = SHOTS[i]
     fr = FRAMING.get(n)
@@ -245,6 +262,23 @@ def _over(rgb, a, src, m):
     rgb[:] = (src[..., :3] * k + rgb * (1 - k)).astype(np.uint8)
 
 
+LAP = 0.6             # m: how much nearer the lens the seat under someone may be and still not hide their lap
+
+
+def own_seat(cm, side, k):
+    """Depth of the leather seat of one bench row (inf elsewhere). A sitter's hips sink into the cushion, which the
+    drawn bench does not do: seen along the bench, its flat top cut through their laps (21 Dec). Where the plate
+    shows their own seat, a sitter within LAP of it is drawn over it."""
+    return _zdraw(cm, CS.bench_rows({(side, k)}, seats=True))[1]
+
+
+def _hidden(d, z, seat):
+    """Where someone at depth d is hidden: the plate (z) nearer than them, but never by the seat they sit on."""
+    with np.errstate(invalid="ignore"):                       # (inf - inf where neither draws anything)
+        lap = np.isfinite(seat) & (np.abs(z - seat) < 0.02) & (d <= z + LAP)
+    return (d > z + TOL) & ~lap
+
+
 def _knee(p, f):
     s, k, x, yp, z = p
     return (x - s * 0.40 * f, yp + CS.SPEC['seat_h'], z)
@@ -277,6 +311,7 @@ def build_plate(i):
         for side in (-1, 1):
             row = sorted([p for p in st if p[0] == side and p[1] == k],
                          key=lambda p: -math.dist((p[2], p[3] + 1.0, p[4]), cm.pos))
+            seat = own_seat(cm, side, k) if row else None
             for p in row:
                 sp = C['crowd'][p]
                 X = cm.project((p[2], p[3] + 1.0, p[4]))[0][0]
@@ -291,7 +326,7 @@ def build_plate(i):
                 lay.paste((0, 0, 0, 0), bb)
                 d = cm.depth(_knee(p, sp.get('height', 1.75) / 1.75 * f0))
                 x0, y0, x1, y1 = bb
-                m = (a[..., 3] > 0) & (d <= zroom[y0:y1, x0:x1] + TOL)
+                m = (a[..., 3] > 0) & ~_hidden(d, zroom[y0:y1, x0:x1], seat[y0:y1, x0:x1])
                 sub = rgb[y0:y1, x0:x1]
                 _over(sub, None, a, m)
                 solid = m & (a[..., 3] > 128)
@@ -307,7 +342,18 @@ def build_plate(i):
     return dict(rgb=rgb, z=z, znt=znt, tab=tab, tz=tz)
 
 
+_PLATE = {}
+
+
 def plate(i):
+    """Shot i's plate, from memory (the last one used), the saved file, or drawn now."""
+    if i not in _PLATE:
+        _PLATE.clear()
+        _PLATE[i] = _plate(i)
+    return _PLATE[i]
+
+
+def _plate(i):
     os.makedirs(DATA, exist_ok=True)
     fn = os.path.join(DATA, 'plate%02d.npz' % i)
     if os.path.exists(fn):
@@ -333,16 +379,23 @@ def words(text, t0, pace=1.0):
     return out
 
 
+def fd_(facing):
+    return (math.sin(math.radians(facing)), math.cos(math.radians(facing)))
+
+
 def place_standing(sp, cm, x, yfloor, z, facing):
     """(foot x, neck y, scale, yaw) standing at (x, z) on a floor yfloor m up (commons_box.place's way)."""
     import views as V
     f = sp.get('height', 1.75) / 1.75 * CS.PEOPLE
     (Xf, Yf), _ = cm.project((x, yfloor, z))
     _, k = cm.project((x, yfloor + 0.9 * f, z))      # px a metre at the body's middle: true size from the distance
+    if getattr(cm, 'span', False):
+        (_, Yn), _ = cm.project((x, yfloor + 928 * V.M_PER_UNIT * f, z))
+        s = max(1e-3, (Yf - Yn) / 928.0)
+        return Xf, Yf - 928 * s, s, cm.yaw_of((x, yfloor, z), fd_(facing))
     s = k * V.M_PER_UNIT * f                        # (sized by the neck-to-floor span on screen, a high camera's
     #                                                 downward look shrank a standing MP below his seated neighbours)
-    fd = (math.sin(math.radians(facing)), math.cos(math.radians(facing)))
-    return Xf, Yf - 928 * s, s, cm.yaw_of((x, yfloor, z), fd)
+    return Xf, Yf - 928 * s, s, cm.yaw_of((x, yfloor, z), fd_(facing))
 
 
 class BoxSpeaker:
@@ -358,6 +411,7 @@ class BoxSpeaker:
         self.facing = 90.0 if side == GOV else -90.0
         self.glasses = glasses
         self._life = None
+        self._landed = {}
 
     def sp(self):
         return cast()['named'][self.name]
@@ -412,8 +466,16 @@ class BoxSpeaker:
         j = V.standing(sp)
         j['lean'] = 8.0 + 10.0 * lean                     # over the box; his weight onto it (Sam's photo 4)
         j['nod'] = 12.0 * (1 - up)
-        j, _ = V.hands_onto(FLAT, x, y, s, dict(sp, full=True, pose='custom'), yaw, j, self.hands_px(cm),
-                            shape='palm', rounds=4)
+        # (the search for the palms' place draws him half a dozen times: done once per camera and lean, then kept)
+        nod, j['nod'] = j['nod'], 0.0                     # (his bowed head moves neither hand)
+        key = (tuple(cm.pos), round(cm.focal), round(j['lean'], 3))
+        if key not in self._landed:
+            if len(self._landed) > 50:
+                self._landed.clear()
+            self._landed[key] = V.hands_onto(FLAT, x, y, s, dict(sp, full=True, pose='custom'), yaw, j,
+                                             self.hands_px(cm), shape='palm', rounds=4)[0]
+        j = copy.deepcopy(self._landed[key])
+        j['nod'] = nod
         face = {}
         sw = sp.get('shoulders', 150)
         for t0 in self.k.get('palms', []):
@@ -433,7 +495,8 @@ class BoxSpeaker:
         if k > 0:
             el, wr = np.array(j['elL'], float), np.array(j['wrL'], float)
             rest = wr + (wr - el) / (np.linalg.norm(wr - el) or 1.0) * F.HAND['palm']
-            finger = (-(sw - 30.0), 10.0, 150.0)
+            finger = (-(sw + 25.0), -25.0, 150.0)      # beside the face, the forearm upright: straight in front of the
+            #                                            shoulder the forearm hid behind the hand and read as a stump
             sweep = (-(sw + 60.0), 90.0, 290.0)
             goal = sweep if ks >= kp else finger
             V.arm_to(j, 'L', tuple(rest + (np.array(goal) - rest) * k), 'down', 'point' if kp > ks else 'palm')
@@ -474,7 +537,7 @@ class Speaker:
     def __init__(self):
         self._ok = False
         self.words = (words("The Prime Minister.", T_SPK_UP + 0.6) +
-                      words("Order. When I stand up, you sit down, please.", T_SPK_STAND + 1.6, pace=0.9))
+                      words("Order. When I stand up, you sit down, please.", T_SPK_STAND + 0.7, pace=0.9))
 
     def tau(self, g):
         if g < T_SPK_UP:
@@ -586,6 +649,14 @@ class Speaker:
         yaw = cm.yaw_of((0.0, 0.3, CHAIR[1]), (0.0, -1.0))
         return Xh, Yh - (V.HIP_Y + self.j0['bob']) * sc, sc, yaw
 
+    def in_view(self, cm):
+        """Could any of him be in the picture? (he sits in his chair the whole scene: most cameras miss him)"""
+        if self.depth(cm) < 0.3:
+            return False
+        self.setup()
+        x, y, s, _ = self.place(cm)
+        return x + 600 * s > 0 and x - 600 * s < W and y - 500 * s < H and y + 1100 * s > 0
+
     def draw_into(self, lay, cm, g):
         import gown as GW
         import cloth as CL
@@ -615,13 +686,18 @@ class SeatedTalker:
     def __init__(self, name, seat_name, span, text, t0, to):
         self.name, self.seat_name, self.span, self.to = name, seat_name, span, to
         self.words = words(text, t0)
-        self._track = None
+        self._track = self._seat = None
 
     def on(self, g):
         return self.span[0] <= g < self.span[1]
 
     def spec(self):
         return cast()['named'][self.name]
+
+    def own_seat(self, cm):
+        if self._seat is None:                               # (he talks in one shot only: one camera)
+            self._seat = own_seat(cm, *seat_of(self.seat_name)[:2])
+        return self._seat
 
     def depth(self, cm):
         p = seat_of(self.seat_name)
@@ -684,13 +760,15 @@ class StandingMP:
         j = V.standing(sp)
         a0 = self.span[0]
         k = _sm(g, a0 + 0.6, a0 + 1.1) * (1 - _sm(g, self.span[1] - 0.6, self.span[1]))
-        gown.hold_papers(j, sp, 1.0, 1.0 - k)               # the paper in both hands; one lets go to make the point
+        gown.hold_papers(j, sp, 1.0, 1.0)                   # the paper in both hands, tilted up to read; one lets go
+        #                                                     to make the point (the sheet stays tilted: turned flat
+        #                                                     to his side it was edge-on to the camera, a black line)
         if k > 0:                                            # the other hand makes the point
             sw = sp.get('shoulders', 150)
             el, wr = np.array(j['elR'], float), np.array(j['wrR'], float)
             import figure as Fg
             rest = wr + (wr - el) / (np.linalg.norm(wr - el) or 1.0) * Fg.HAND['palm']
-            V.arm_to(j, 'R', tuple(rest + (np.array((sw - 10.0, 40.0, 200.0)) - rest) * k), 'down', 'palm')
+            V.arm_to(j, 'R', tuple(rest + (np.array((sw - 45.0, 165.0, 190.0)) - rest) * k), 'out', 'palm')
         hy = None
         h = math.radians(CC.head_turn(x, z, 90.0 if s < 0 else -90.0, focus('speaker')))
         hy = cm.yaw_of((x, yp, z), (math.sin(h), math.cos(h)))
@@ -715,10 +793,10 @@ def _share_keys(keys, t):
 def _pm():
     a = start(3)
     w = (words("Thank you, Mr Speaker.", start(2) + 0.6) +
-         words("It is a new direction based on a different theory of change", a + 0.6) +
+         words("based on a different theory of change,", a + 0.9) +
          words("not trickle down, but power up.", a + 4.0) +
-         words("Power in the hands of people and places.", start(4) + 0.4) +
-         words("They left this country with the wrong choices.", start(5) + 0.3))
+         words("It starts with the rewiring of the country.", start(4) + 0.3) +
+         words("Those were the wrong choices.", start(5) + 0.3))
     return BoxSpeaker('burnham', GOV, dict(
         box=(0.0, T_KB_UP), words=w,
         up=[(start(0), start(0) + 2.5), (a + 3.3, a + 6.4), (start(4), start(4) + 1.6), (start(5) + 0.2, start(6))],
@@ -739,6 +817,7 @@ def _kb():
 
 
 _ACT = {}
+_KIT = []
 
 
 def actors():
@@ -747,7 +826,7 @@ def actors():
                     heckle=SeatedTalker('burnham', 'burnham', (start(9), start(10)), "Point scoring!",
                                         start(9) + 0.7, 'kb'),
                     leader=StandingMP('leader', (start(11) - 0.5, start(12)),
-                                      "Merry Christmas, Mr Speaker. We cannot wait another decade for someone to fix it.",
+                                      "We cannot wait another decade.",
                                       start(11) + 0.3),
                     backbencher=StandingMP('backbencher', (start(12) - 0.5, start(13)),
                                            "Merry Christmas, Mr Speaker.", start(12) + 0.4))
@@ -778,22 +857,59 @@ def compose(P, cm, g):
         A = np.asarray(lay)
         m = (A[..., 3] > 0) & (d <= znt + TOL)
         _over(rgb, None, A, m)
-    others = [a for a in actors().values() if not isinstance(a, BoxSpeaker) and (isinstance(a, Speaker) or a.on(g))]
+    others = [a for a in actors().values() if not isinstance(a, BoxSpeaker) and
+              (a.in_view(cm) if isinstance(a, Speaker) else a.on(g))]
     others.sort(key=lambda a: -a.depth(cm))
     for a in others:
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         a.draw_into(lay, cm, g)
         A = np.asarray(lay)
         m = (A[..., 3] > 0) & (a.depth(cm) <= z + TOL)
+        if isinstance(a, SeatedTalker):                     # his lap lies on his seat, not behind its edge
+            m = (A[..., 3] > 0) & ~_hidden(a.depth(cm), z, a.own_seat(cm))
         _over(rgb, None, A, m)
     return Image.fromarray(rgb, 'RGB')
+
+
+_CAPS = []
+
+
+def captions():
+    """[(start, end, text)]: every spoken line in pieces of up to six words, broken at sentence ends, each timed by
+    its own words (rule 62: captions on every animatic; the scene has no voice)."""
+    if not _CAPS:
+        for a in actors().values():
+            ws = sorted(a.k['words'] if isinstance(a, BoxSpeaker) else a.words)
+            piece = []
+            for i, w in enumerate(ws):
+                piece.append(w)
+                nxt = ws[i + 1] if i + 1 < len(ws) else None
+                left = 0                                  # words left in this sentence: never one word alone
+                while nxt and i + left + 1 < len(ws) and w[2][-1] not in '.!?':
+                    left += 1
+                    if ws[i + left][2][-1] in '.!?':
+                        break
+                if nxt is None or w[2][-1] in '.!?' or nxt[0] - w[1] > 0.5 or len(piece) >= 6 and left > 1 or \
+                        w[2][-1] == ',' and len(piece) >= 3:
+                    a0, b0 = piece[0][0], piece[-1][1]
+                    end = max(b0 + 0.3, a0 + 0.9)
+                    end = min(end, nxt[0]) if nxt else end
+                    _CAPS.append((a0, min(end, max(b0, start(shot_at(a0) + 1))), ' '.join(q[2] for q in piece)))
+                    piece = []
+        _CAPS.sort()
+    return _CAPS
+
+
+def caption_at(t):
+    return next((c for a, b, c in captions() if a <= t < b), None)
 
 
 def frame(g):
     import people_parts as PP
     import mouths
     from satire_style import install_circle_hands
-    if not _ACT:
+    if not _KIT:                       # its own flag: actors() may be made first (animatic), the kits still go in
+        _KIT.append(1)
         mouths.install(PP.B)
         install_circle_hands(PP.B)
     CS.B.SS = 1
@@ -808,6 +924,38 @@ def still(out, i, t=0.0):
     return out
 
 
+def _render(args):
+    tmp, k = args
+    import house_look
+    house_look.for_sam(frame((k + 0.5) / FPS)).save('%s/f%04d.png' % (tmp, k))
+    return k
+
+
+def animatic(out, shots=None, workers=4, size='720:1280'):
+    """Every shot (or only `shots`), 12 drawings a second, drawn by `workers` processes; PROGRESS lines (Sam, 20 Dec:
+    renders must report). Consecutive drawings of a shot go to one worker, so its plate is loaded once."""
+    import subprocess
+    import tempfile
+    import time
+    from multiprocessing import Pool
+    ks = [k for k in range(int(round(secs() * FPS))) if shots is None or shot_at((k + 0.5) / FPS) in shots]
+    actors()['speaker'].setup()                      # his gown worked out once, before the workers split
+    tmp = tempfile.mkdtemp()
+    t0, told = time.time(), 0
+    with Pool(workers) as pool:
+        for n, k in enumerate(pool.imap_unordered(_render, [(tmp, k) for k in ks], chunksize=8), 1):
+            p = 100 * n // len(ks)
+            if p // 5 > told:
+                told = p // 5
+                print('PROGRESS %d%% (%d of %d drawings, %.0f s)' % (p, n, len(ks), time.time() - t0), flush=True)
+    for n, k in enumerate(ks):
+        os.rename('%s/f%04d.png' % (tmp, k), '%s/g%04d.png' % (tmp, n))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/g%04d.png', '-c:v',
+                    'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-vf', 'scale=' + size, '-movflags', '+faststart',
+                    out], check=True)
+    return out
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['still']:
@@ -816,3 +964,19 @@ if __name__ == '__main__':
         for i in ([int(v) for v in a[1].split(',')] if len(a) > 1 else range(len(SHOTS))):
             plate(i)
             print('plate', i, flush=True)
+    elif a[:1] == ['animatic']:
+        print(animatic(a[1], [int(v) for v in a[2].split(',')] if len(a) > 2 else None))
+    elif a[:1] == ['captioned']:                          # CLEAN.mp4 OUT.mp4: the captions burned in, finish.py's way
+        import finish
+        finish.burn_subtitles(sys.modules['__main__'], a[1], a[2])
+        print(a[2])
+    elif a[:1] == ['all']:                                 # OUT.mp4: plates and gown where missing, the animatic, captions
+        import subprocess
+        todo = [i for i in range(len(SHOTS)) if not os.path.exists(os.path.join(DATA, 'plate%02d.npz' % i))]
+        me = [sys.executable, os.path.abspath(__file__)]
+        jobs = [subprocess.Popen(me + ['plates', ','.join(map(str, todo[k::4]))]) for k in range(4) if todo[k::4]]
+        if any([p.wait() for p in jobs]):
+            sys.exit('a background failed to draw')
+        clean = os.path.join(DATA, 'clean.mp4')
+        subprocess.run(me + ['animatic', clean], check=True)
+        subprocess.run(me + ['captioned', clean, a[1]], check=True)
