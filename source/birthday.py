@@ -457,20 +457,24 @@ import lying as LY               # noqa: E402
 import sets as SETS              # noqa: E402
 CAM3D = SETS.Cam((0.0, CAM.h, 0.0), (0.0, CAM.h, 1.0), focal=CAM.foc, shake=(0.0, CAM.horizon - 960.0))
 TICE_HIT = TRIP + 0.42
-DIVE = CUT - 0.35                       # he goes over: his chest reaches Farage's left side on the downbeat (CUT)
-BRAV_HIT = CUT + 0.39                   # Farage's falling shoulders reach Braverman
+DIVE = CUT                              # the lunge ends slamming into Farage's left side on the downbeat (CUT)
+BRAV_HIT = CUT + 0.22                   # Farage's flung shoulders reach Braverman (he goes over fast: T_OF)
 BACK_AT = (-0.95, 3.5)                 # where his stagger back takes him (Tice's chest within his arm's reach)
-DIVE_FROM = (-0.5, 2.5)                # his feet when he topples
+DIVE_FROM = (-0.62, 2.38)              # his feet at the impact: just in front of Farage's left shoulder
 T_FALL = 0.6                            # a felled 1.8 m body, standing to floor (pushed: a little quicker than free)
 #            who: (start, direction it falls (x, z), lying pose)
 # Each fall goes the way it was pushed: Tice backwards (hit in the chest); Jenrick sideways right (his stumble's
 # momentum); Farage the way Jenrick hit him (right and a little back), which takes him onto Braverman; she goes over
 # backwards and to the right. They land touching, a heap, none through another.
 FALLS = {'tice': (TICE_HIT, (-0.93, 0.2), 'back'),
-         'jenrick': (DIVE, (0.99, 0.15), 'face_down'),
+         'jenrick': (CUT + 0.06, (0.98, -0.08), 'face_down'),
          'farage': (CUT, (0.9, 0.44), 'face_down'),
          'braverman': (BRAV_HIT, (0.6, 0.8), 'back')}
-LANDS = {w: FALLS[w][0] + T_FALL for w in FALLS}
+# Sam, 21 Dec: 'Jenrick clips through Farage, and Farage topples a second afterwards ... make sure Farage gets knocked
+# fucking flat': the hit and Farage's fall are the same instant (CUT); Farage, hit at a run, goes over fastest and is
+# carried furthest; Jenrick crumples a beat after, in front of him (nearer us), and stops against him, never through.
+T_OF = {'tice': 0.6, 'jenrick': 0.55, 'farage': 0.42, 'braverman': 0.55}
+LANDS = {w: FALLS[w][0] + T_OF[w] for w in FALLS}
 
 
 def _u(d):
@@ -482,15 +486,22 @@ def stumble(t):
     """Jenrick from the trip to the dive: (X, Z, key pose). Never steady: each catch of a foot checks him a little."""
     u = t - TRIP
     k0 = KEYS['drop_up']
-    if t < TICE_HIT + 0.08:                               # the catch: back a step, arms flung up and round
-        v = ease(u / (TICE_HIT + 0.08 - TRIP))
+    if t < TICE_HIT + 0.08:                               # the snag, then the stagger back
+        u1 = u / (TICE_HIT + 0.08 - TRIP)
+        snag = P((-210, -80, 230), (210, -80, 230), 'out', 'out', lean=22, dip=60, chin=-0.3, mood='scared', wide=110)
+        back = P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-22, dip=45, chin=-0.6, mood='scared',
+                 wide=90, roll=-10)
+        if u1 < 0.35:                                     # his left foot hooks the cable: he pitches forward, arms out
+            k = blend_keys(k0, snag, ease(u1 / 0.35))
+        else:                                             # overbalancing back, hopping on the right foot
+            k = blend_keys(snag, back, ease((u1 - 0.35) / 0.65))
+        k['mood'] = 'scared'
+        v = ease(max(0.0, (u1 - 0.2) / 0.8))
         X = S.SPOT['jenrick'][0] + (BACK_AT[0] - S.SPOT['jenrick'][0]) * v
         Z = S.SPOT['jenrick'][1] + (BACK_AT[1] - S.SPOT['jenrick'][1]) * v
-        k = blend_keys(k0, P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-22, dip=45, chin=-0.6,
-                             mood='sing', wide=90, roll=-10), v)
-        k['stepR'] = 50 * math.sin(math.pi * min(1.0, v * 1.4))
+        k['stepL'] = 80 * math.sin(math.pi * min(1.0, u1 / 0.6))     # the caught foot, yanked up behind the cable
         return X, Z, k
-    v = (t - TICE_HIT - 0.08) / (DIVE - TICE_HIT - 0.08)  # the lunge: sideways, ever faster, arms windmilling
+    v = max(0.0, min(1.0, (t - TICE_HIT - 0.08) / (DIVE - TICE_HIT - 0.08)))  # the lunge: sideways, ever faster, arms windmilling
     w = v ** 1.5
     X = BACK_AT[0] + (DIVE_FROM[0] - BACK_AT[0]) * w
     Z = BACK_AT[1] + (DIVE_FROM[1] - BACK_AT[1]) * w
@@ -500,6 +511,7 @@ def stumble(t):
                      wide=90), P(arm(0.0, -1), arm(math.pi, 1), 'out', 'out', sway=150, hipx=60, lean=14, dip=70,
                                  chin=-0.7, mood='sing', wide=120), ease(min(1.0, v * 2.2)))
     k['L'], k['R'] = arm(0.0, -1), arm(math.pi, 1)
+    k['mood'] = 'alarm' if v > 0.85 else 'scared'         # panic all the way across; teeth gritted at the hit
     step = (v * 3.0) % 1.0
     side = 'stepL' if int(v * 3.0) % 2 == 0 else 'stepR'
     k[side] = 90 * math.sin(math.pi * step)
@@ -528,8 +540,8 @@ def _rot(k, pivot, d, deg):
 
 
 _START = {}
-TWIST = {'tice': 25.0, 'jenrick': 55.0, 'farage': -40.0, 'braverman': -30.0}     # the spin as each goes over (degrees)
-SLIDE = {'tice': 0.25, 'jenrick': 0.9, 'farage': 0.55, 'braverman': 0.3}         # metres carried along
+TWIST = {'tice': 25.0, 'jenrick': 30.0, 'farage': -40.0, 'braverman': -30.0}     # the spin as each goes over (degrees)
+SLIDE = {'tice': 0.25, 'jenrick': 0.3, 'farage': 0.75, 'braverman': 0.3}         # metres carried along
 _FLAIL = {}
 
 
@@ -674,8 +686,29 @@ if santa_hat not in V.HEAD_WEAR:
 
 
 def _tree(d, k, x, y, h, t):
-    """A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star."""
+    """A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star. When
+    Jenrick's foot yanks its light string the tree is pulled over towards him, then rocks back (a damped wobble)."""
     ink = (24, 40, 30)
+    u = t - TRIP
+    lean = 0.0 if u < 0 else 0.22 * math.exp(-u / 0.45) * math.cos(u * 11.0) * min(1.0, u / 0.08)
+    _d = d
+
+    class _Lean:                                         # every point of the tree skewed over its foot by `lean`
+        def _p(self, pts):
+            return [(px + (y - py) * math.tan(lean), py) for px, py in pts]
+
+        def polygon(self, pts, **kw):
+            _d.polygon(self._p(pts), **kw)
+
+        def ellipse(self, box, **kw):
+            (cx, cy), = self._p([((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)])
+            rx, ry = (box[2] - box[0]) / 2, (box[3] - box[1]) / 2
+            _d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], **kw)
+
+        def rectangle(self, box, **kw):
+            x0, y0, x1, y1 = box
+            _d.polygon(self._p([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), fill=kw.get('fill'), outline=kw.get('outline'))
+    d = _Lean()
     d.rectangle([x - 0.05 * h, y - 0.1 * h, x + 0.05 * h, y], fill=(110, 76, 50), outline=ink, width=max(1, int(2 * k)))
     tiers = [(0.1, 0.5, 0.36), (0.3, 0.72, 0.28), (0.52, 0.93, 0.2)]
     for b, tp, hw in tiers:
@@ -686,13 +719,64 @@ def _tree(d, k, x, y, h, t):
         yy = rng.uniform(tier[0] + 0.05, tier[1] - 0.08)
         frac = (tier[1] - yy) / (tier[1] - tier[0])
         xx = rng.uniform(-1, 1) * tier[2] * frac * 0.8
-        on = (int(S.song_clock(t) / BEAT) + n) % 3 != 0 or t >= CUT
+        on = ((int(S.song_clock(t) / BEAT) + n) % 3 != 0 or t >= CUT) and not _tugged(t, n)
         c = _XM[n % 5] if on else (80, 80, 70)
         r = 0.022 * h
         d.ellipse([x + xx * h - r, y - yy * h - r, x + xx * h + r, y - yy * h + r], fill=c, outline=ink)
     sx, sy, r = x, y - 0.96 * h, 0.07 * h
     star = [(sx + (r if i % 2 == 0 else r * 0.45) * math.sin(i * math.pi / 5), sy - (r if i % 2 == 0 else r * 0.45) * math.cos(i * math.pi / 5)) for i in range(10)]
     d.polygon(star, fill=(250, 210, 60), outline=ink)
+
+
+# The trip's cause, in view from the first frame (Sam, 21 Dec: "make his initial trip more believable and evidenced"):
+# the tree's fairy-light string runs across the dance floor to a socket off the bottom left, straight between
+# Jenrick's feet. Coming up out of the last slut drop his left foot hooks it: the string goes taut from the tree to his
+# lifted shoe and every light on it and the tree stutters; then it lies where his foot dragged it.
+CABLE_A, CABLE_E = (-2.25, 7.0), (-0.2, 1.4)            # the tree's foot; the socket, off the bottom of the picture
+SNAG = 0.5                                              # seconds the foot holds it
+
+
+def _tugged(t, n):
+    """The lights stutter while the string is yanked."""
+    return TRIP <= t < TRIP + SNAG + 0.15 and int((t - TRIP) * 30 + n) % 3 != 0
+
+
+def _cable_path(t):
+    """(points behind Jenrick, points in front of him): (X, Z, Y) metres along the string at t."""
+    if t < TRIP:
+        return [CABLE_A, CABLE_E], []
+    X, Z, k = stumble(min(t, TRIP + SNAG))
+    fx, fz = X - 0.2, Z
+    if t < TRIP + SNAG:                                  # taut, up to his caught shoe
+        h = k.get('stepL', 0.0) * V.M_PER_UNIT + 0.04
+        return [CABLE_A + (0.0,), (fx, fz, h)], [(fx, fz, h), CABLE_E + (0.0,)]
+    return [CABLE_A, (fx, fz), CABLE_E], []              # dropped where he dragged it
+
+
+def _string(d, k, cam3, pts, t):
+    pts = [p if len(p) == 3 else (p[0], p[1], 0.0) for p in pts]
+    sc = []
+    for (x0, z0, y0), (x1, z1, y1) in zip(pts, pts[1:]):
+        for i in range(24):
+            u = i / 24
+            sc.append(cam3.pt(x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, y0 + (y1 - y0) * u))
+    x1, z1, y1 = pts[-1]
+    sc.append(cam3.pt(x1, z1, y1))
+    sc = [(float(x) * k, float(y) * k) for x, y in sc]
+    d.line(sc, fill=(30, 30, 34), width=max(4, int(10 * k)), joint='curve')        # a white flex, dark-edged:
+    d.line(sc, fill=(240, 240, 236), width=max(2, int(6 * k)), joint='curve')     # it reads on the coloured floor
+    for n, (x, y) in enumerate(sc[3::6]):                 # a bulb every so often: it is a string of lights
+        lit = ((int(S.song_clock(t) / BEAT) + n) % 2 == 0 or t >= CUT) and not _tugged(t, n)
+        c = _XM[n % 5] if lit else (90, 90, 80)
+        r = 9 * k
+        d.ellipse([x - r, y - r, x + r, y + r], fill=c, outline=(30, 30, 34))
+
+
+def cable_front(img, cam3, t):
+    """The taut string's run from his shoe towards us, drawn over him (it is in front of his leg)."""
+    front = _cable_path(t)[1]
+    if front:
+        _string(ImageDraw.Draw(img), img.size[0] / 1080, cam3, front, t)
 
 
 def christmas(img, cam3, t):
@@ -704,10 +788,10 @@ def christmas(img, cam3, t):
         pts = [(x0 + (x1 - x0) * u / 24, 700 + 46 * math.sin(math.pi * u / 24)) for u in range(25)]
         d.line([(x * k, y * k) for x, y in pts], fill=(30, 30, 34), width=max(1, int(2 * k)))
         for n, (x, y) in enumerate(pts[1:-1:2]):
-            lit = (int(S.song_clock(t) / BEAT) + n) % 2 == 0 or t >= CUT
+            lit = ((int(S.song_clock(t) / BEAT) + n) % 2 == 0 or t >= CUT) and not _tugged(t, n)
             c = _XM[n % 5] if lit else (90, 90, 80)
             d.ellipse([(x - 6) * k, (y + 2) * k, (x + 6) * k, (y + 18) * k], fill=c, outline=(30, 30, 34))
-    X, Z = -2.25, 7.0
+    X, Z = CABLE_A
     x, y = cam3.pt(X, Z)
     _tree(d, k, x * k, y * k, cam3.foc / Z * 2.3 * k, t)
     for n in range(14):                                     # tinsel along the top of the Reform board
@@ -729,10 +813,12 @@ def dance_frame(t):
     if on:
         S.pop_lights(img, t, cam3)
         S.ring_lights(img, cam3, S.song_clock(t))
+    _string(ImageDraw.Draw(img), img.size[0] / 1080, cam3, _cable_path(t)[0], t)   # the light string, over the floor's pools
     for i, X, Z, yaw in sorted(WORKERS, key=lambda w: -w[2]):
         seated_worker(img, cam3, i, X, Z, yaw, t)
     for who, X, Z, k, extra in sorted(dancer_states(t), key=lambda q: -q[2]):
         draw_dancer(img, cam3, who, X, Z, k, t, extra)
+    cable_front(img, cam3, t)
     S.crash_desk(img, cam3, t, top_only=None)
     phone_guy(img, cam3, t)
     if on:
