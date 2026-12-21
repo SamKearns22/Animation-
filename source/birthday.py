@@ -357,10 +357,10 @@ S.SLAM = B0 - BEAT
 S.SWIPE = CUT
 S.CRASH = 1e9
 S.SPOT = dict(S.SPOT)
-CAM = S.WIDE_CAM          # the old film's wider lens: the routine's big moves need the room
+CAM = S.DANCE_CAM         # the original dance shot's lens, close (Sam, 21 Dec: 'the camera angle is so far away compared to the original')
 # The formation as in Shocking (Farage front centre, Jenrick middle left, Braverman middle right, Tice back left),
 # spread out so no one's arms reach a neighbour in the widest moves (V arms, slut drops).
-S.SPOT.update({'farage': (0.0, 3.3), 'jenrick': (-1.05, 4.0), 'braverman': (1.05, 4.0), 'tice': (-1.75, 4.8)})
+S.SPOT.update({'farage': (0.0, 2.75), 'jenrick': (-0.74, 3.35), 'braverman': (0.74, 3.35), 'tice': (-1.0, 4.05)})
 S.PHONE_AT = (1.12, 2.1, -135)          # the phone man further right, half out of shot, clear of Braverman
 WORKERS = [(i, X, Z, yaw) for i, (_sp, X, Z, yaw) in enumerate(S.WORKERS)]      # the same desks, kit people
 PHONE = 5
@@ -408,14 +408,14 @@ CAM3D = SETS.Cam((0.0, CAM.h, 0.0), (0.0, CAM.h, 1.0), focal=CAM.foc, shake=(0.0
 TICE_HIT = TRIP + 0.42
 DIVE = CUT - 0.35                       # he goes over: his chest reaches Farage's left side on the downbeat (CUT)
 BRAV_HIT = CUT + 0.39                   # Farage's falling shoulders reach Braverman
-BACK_AT = (-1.35, 4.15)                 # where his stagger back takes him (Tice's chest within his arm's reach)
-DIVE_FROM = (-0.85, 3.1)                # his feet when he topples
+BACK_AT = (-0.95, 3.5)                 # where his stagger back takes him (Tice's chest within his arm's reach)
+DIVE_FROM = (-0.5, 2.5)                # his feet when he topples
 T_FALL = 0.6                            # a felled 1.8 m body, standing to floor (pushed: a little quicker than free)
 #            who: (start, direction it falls (x, z), lying pose)
 # Each fall goes the way it was pushed: Tice backwards (hit in the chest); Jenrick sideways right (his stumble's
 # momentum); Farage the way Jenrick hit him (right and a little back), which takes him onto Braverman; she goes over
 # backwards and to the right. They land touching, a heap, none through another.
-FALLS = {'tice': (TICE_HIT, (-0.45, 0.89), 'back'),
+FALLS = {'tice': (TICE_HIT, (-0.93, 0.2), 'back'),
          'jenrick': (DIVE, (0.99, 0.15), 'face_down'),
          'farage': (CUT, (0.9, 0.44), 'face_down'),
          'braverman': (BRAV_HIT, (0.6, 0.8), 'back')}
@@ -435,7 +435,7 @@ def stumble(t):
         v = ease(u / (TICE_HIT + 0.08 - TRIP))
         X = S.SPOT['jenrick'][0] + (BACK_AT[0] - S.SPOT['jenrick'][0]) * v
         Z = S.SPOT['jenrick'][1] + (BACK_AT[1] - S.SPOT['jenrick'][1]) * v
-        k = blend_keys(k0, P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-14, dip=30, chin=-0.6,
+        k = blend_keys(k0, P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-22, dip=45, chin=-0.6,
                              mood='sing', wide=90, roll=-10), v)
         k['stepR'] = 50 * math.sin(math.pi * min(1.0, v * 1.4))
         return X, Z, k
@@ -443,7 +443,7 @@ def stumble(t):
     w = v ** 1.6
     X = BACK_AT[0] + (DIVE_FROM[0] - BACK_AT[0]) * w
     Z = BACK_AT[1] + (DIVE_FROM[1] - BACK_AT[1]) * w
-    k = blend_keys(P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-14, dip=30, chin=-0.6, mood='sing',
+    k = blend_keys(P((-330, -120, -160), (260, -240, 60), 'out', 'up', lean=-22, dip=45, chin=-0.6, mood='sing',
                      wide=90), P((-260, 120, 260), (260, 120, 260), 'down', 'down', lean=12, dip=60, chin=-0.7,
                                  mood='sing', wide=70), ease(v))
     step = (v * 3.0) % 1.0
