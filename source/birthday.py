@@ -69,6 +69,7 @@ def _orig_head(who):
 
 for _who in ('farage', 'jenrick', 'tice', 'braverman'):
     body.HEADS[_who] = _orig_head(_who)
+    CAST[_who].update(hw=_C.CAST[_who]['hw'], hh=_C.CAST[_who]['hh'], head_dy=_C.CAST[_who]['head_dy'])   # the original head sizes
 _STAFF = {}
 
 
@@ -375,19 +376,41 @@ S.SPOT = dict(S.SPOT)
 CAM = S.DANCE_CAM         # the original dance shot's lens, close (Sam, 21 Dec: 'the camera angle is so far away compared to the original')
 # The formation as in Shocking (Farage front centre, Jenrick middle left, Braverman middle right, Tice back left),
 # spread out so no one's arms reach a neighbour in the widest moves (V arms, slut drops).
-S.SPOT.update({'farage': (0.0, 2.75), 'jenrick': (-0.95, 3.4), 'braverman': (0.95, 3.4), 'tice': (-1.55, 4.1)})
+S.SPOT.update({'farage': (0.0, 2.75), 'jenrick': (-0.85, 3.4), 'braverman': (0.85, 3.4), 'tice': (-1.3, 4.05)})
 S.PHONE_AT = (1.12, 2.1, -135)          # the phone man further right, half out of shot, clear of Braverman
 WORKERS = [(i, X, Z, yaw) for i, (_sp, X, Z, yaw) in enumerate(S.WORKERS)]      # the same desks, kit people
 PHONE = 5
 
 
 def seated_worker(img, cam3, i, X, Z, yaw, t):
+    """The office watches the dance (Sam, 21 Dec: 'a bit aimless ... facing towards the dancers, delighted, clapping,
+    whooping'): turned to the dancers, grinning, clapping on the beat or fists up whooping; when the music cuts,
+    hands to faces, stunned."""
     import moves
     sp = staff(i)
     j = moves.seated(dict(sp))
-    if abs(yaw) > 90:                                       # working: hands forward on the keyboard
+    yaw = 28 if X < 0 else -28                              # turned in towards the dancers
+    n = int((S.song_clock(t) - B0) / BEAT) if t < CUT else 0
+    beat = (S.song_clock(t) % BEAT) / BEAT
+    kind = i % 3
+    if t >= CUT:
         for side, sg in (('L', -1), ('R', 1)):
-            V.arm_to(j, side, (sg * 80, 360.0, 260.0), 'back', 'fist')
+            V.arm_to(j, side, (sg * 40, 40.0, 150.0), 'out', 'fist')           # hands up to the face
+        sp['mood'] = 'amazed'
+    else:
+        sp['mood'] = 'grin' if (i + n // 4) % 2 == 0 else 'sing'
+        if kind == 0:                                       # clapping: hands meet in front of the chest on the beat
+            gap = 150.0 * abs(math.cos(math.pi * beat)) + 10.0
+            for side, sg in (('L', -1), ('R', 1)):
+                V.arm_to(j, side, (sg * gap / 2, 300.0, 170.0), 'down', 'palm')
+        elif kind == 1:                                     # whooping: one fist pumped up on every beat
+            up = 260.0 + 90.0 * math.sin(math.pi * beat)
+            V.arm_to(j, 'R', (150.0, -up, 60.0), 'out', 'fist')
+            V.arm_to(j, 'L', (-60.0, 300.0, 170.0), 'down', 'palm')
+        else:                                               # both fists up
+            up = 200.0 + 100.0 * math.sin(math.pi * beat)
+            for side, sg in (('L', -1), ('R', 1)):
+                V.arm_to(j, side, (sg * 170.0, -up, 40.0), 'out', 'fist')
     x, y, s = cam3.person(X, Z)
     V.person(img, B.Cam(1.0, 540, 960), x, y, s, dict(sp, blink=F.blinking(t, S.BLINKS.get(f'w{i + 1}', ()))), t,
              yaw, j)
