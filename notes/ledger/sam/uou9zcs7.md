@@ -17,3 +17,6 @@ Bring them closer a little bit so Tice fits on screen. Heads seem smaller and a 
 The people in the background are a bit aimless. Maybe facing towards the dancers, delighted, clapping, whooping?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-21T12:20:42
+Can you add some more diverse dance moves near the beginning, and prevent their entire bodies from compressing during the big slut drop. Add a reform HQ sign
+
