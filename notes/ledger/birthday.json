@@ -10,25 +10,26 @@
    "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 2.8,
+   "cost": 3.52,
    "src": "estimate",
    "sid": "session_01GznaARiuezXTfP4TeCoH2m",
-   "steps": 149,
-   "hist_k": 319,
+   "steps": 151,
+   "hist_k": 322,
    "kinds": {
-    "film-file search": 2.0,
-    "tool search": 23.6,
+    "film-file search": 1.6,
+    "tool search": 18.9,
     "page.py": 0.1,
     "routine": 0.1,
-    "renders": 7.8,
-    "pictures": 4.1,
-    "app tools (chats, files sent)": 3.2,
-    "small shell commands (listing, moving, copying)": 2.8,
-    "edit results": 1.3,
+    "renders": 6.2,
+    "pictures": 3.3,
+    "app tools (chats, files sent)": 2.6,
+    "small shell commands (listing, moving, copying)": 2.2,
+    "edit results": 1.0,
     "reading kit code": 0.4,
-    "Claude's words (thinking and writing)": 35.2,
-    "start-up reading": 14.6,
-    "messages and reminders": 4.9
+    "Claude's words (thinking and writing)": 30.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 16.2,
+    "start-up reading": 12.6,
+    "messages and reminders": 4.3
    },
    "calls": {
     "film-file search": 8,
@@ -38,47 +39,49 @@
     "routine": 1,
     "renders": 14,
     "pictures": 20,
-    "other": 24
+    "other": 25
    },
    "split": {
-    "usd": 10.2313,
-    "total": 10.2313,
+    "usd": 12.8771,
+    "total": 12.8771,
     "floor_k": 57,
     "blocks": {
-     "carried history": 33.1,
-     "Claude's words": 26.9,
-     "new writes": 20.5,
-     "start-up floor": 19.4
+     "new writes": 36.3,
+     "carried history": 26.7,
+     "Claude's words": 21.5,
+     "start-up floor": 15.5
     },
     "origins": {
-     "Claude's words": 46.7,
-     "start-up floor": 19.4,
-     "result: tool search": 16.6,
-     "messages and reminders": 6.5,
-     "result: pictures": 5.0,
-     "result: other": 4.6,
-     "Claude's edits": 0.6,
-     "result: film-file search": 0.3,
+     "Claude's words": 37.4,
+     "cache re-write": 19.9,
+     "start-up floor": 15.5,
+     "result: tool search": 13.3,
+     "messages and reminders": 5.3,
+     "result: pictures": 4.0,
+     "result: other": 3.7,
+     "Claude's edits": 0.5,
+     "result: film-file search": 0.2,
      "result: renders": 0.1
     },
     "named": {
-     "thinking": 20.1,
-     "start-up reading (rules, tools, first files)": 19.4,
-     "writing code": 14.3,
-     "reading kit code": 11.1,
-     "commands": 9.5,
-     "our hooks (start-up, checks after each step)": 6.0,
-     "looking at pictures": 5.0,
-     "app tools (chats, files sent)": 4.3,
-     "reading guides": 2.2,
-     "reading notes": 1.9,
-     "messages to Sam": 1.7,
-     "writing notes": 1.5,
-     "small shell commands (listing, moving, copying)": 1.3,
-     "running checks and tools": 0.5,
-     "background-job notices": 0.4,
-     "helper and chat prompts": 0.3,
-     "renders": 0.2,
+     "memory lapses (re-paying for the whole chat)": 19.9,
+     "thinking": 16.1,
+     "start-up reading (rules, tools, first files)": 15.5,
+     "writing code": 11.4,
+     "reading kit code": 8.9,
+     "commands": 7.6,
+     "our hooks (start-up, checks after each step)": 4.9,
+     "looking at pictures": 4.0,
+     "app tools (chats, files sent)": 3.5,
+     "reading guides": 1.8,
+     "reading notes": 1.5,
+     "messages to Sam": 1.4,
+     "writing notes": 1.2,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "running checks and tools": 0.4,
+     "background-job notices": 0.3,
+     "helper and chat prompts": 0.2,
+     "renders": 0.1,
      "start-up and handover tools": 0.1,
      "the app's notices and reminders": 0.1
     },
@@ -92,52 +95,52 @@
      [
       "source/shocking.py",
       8.2,
-      0.244
+      0.2469
      ],
      [
       "guides/job-packs.md",
       3.2,
-      0.1041
+      0.1053
      ],
      [
       "source/people.py",
       2.5,
-      0.0683
+      0.0692
      ],
      [
       "source/shocking_cast.py",
       1.9,
-      0.0592
+      0.0599
      ],
      [
       "/tmp/upl/f1.png",
       1.6,
-      0.054
+      0.0546
      ],
      [
       "/tmp/upl/shock_sheet.jpg",
       1.6,
-      0.0474
+      0.0479
      ],
      [
       "source/body.py",
       1.0,
-      0.0309
+      0.0313
      ],
      [
       "source/views.py",
       0.6,
-      0.0171
+      0.0173
      ],
      [
       "notes/ledger/shocking.md",
       0.2,
-      0.0057
+      0.0058
      ],
      [
       "story/brexit-is-done-people.txt",
       0.2,
-      0.0046
+      0.0047
      ],
      [
       "/tmp/upl/f20.png",
@@ -145,7 +148,7 @@
       0.0043
      ]
     ],
-    "base_pct": 15.0
+    "base_pct": 12.0
    },
    "search": {
     "show": 1,
@@ -1048,6 +1051,1485 @@
     ]
    },
    "notes_auto": 2
+  },
+  {
+   "date": "2026-12-21",
+   "chat": "89a89bae",
+   "stage": "auto",
+   "round": null,
+   "notes": 7,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.95,
+   "src": "estimate",
+   "sid": "session_01GznaARQSAK9mnYUoU9Zcs7",
+   "steps": 256,
+   "hist_k": 308,
+   "kinds": {
+    "film-file search": 8.1,
+    "tool search": 6.7,
+    "routine": 0.5,
+    "renders": 0.9,
+    "pictures": 6.1,
+    "app tools (chats, files sent)": 1.2,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "running checks and tools": 2.8,
+    "reading notes": 0.1,
+    "Claude's words (thinking and writing)": 28.3,
+    "memory lapses (re-paying for the whole chat after a gap)": 16.9,
+    "start-up reading": 16.2,
+    "messages and reminders": 11.5
+   },
+   "calls": {
+    "film-file search": 28,
+    "tool search": 123,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 9,
+    "renders": 6,
+    "pictures": 34,
+    "other": 40
+   },
+   "split": {
+    "usd": 10.7949,
+    "total": 10.7949,
+    "floor_k": 60,
+    "blocks": {
+     "carried history": 35.5,
+     "new writes": 30.1,
+     "start-up floor": 18.4,
+     "Claude's words": 16.0
+    },
+    "origins": {
+     "Claude's words": 32.2,
+     "cache re-write": 19.2,
+     "start-up floor": 18.4,
+     "messages and reminders": 13.1,
+     "result: pictures": 7.6,
+     "result: tool search": 4.5,
+     "result: film-file search": 4.3,
+     "result: other": 0.7
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 19.2,
+     "start-up reading (rules, tools, first files)": 18.4,
+     "thinking": 12.9,
+     "writing code": 8.0,
+     "commands": 7.9,
+     "looking at pictures": 7.6,
+     "our hooks (start-up, checks after each step)": 6.6,
+     "the app's notices and reminders": 4.6,
+     "reading film code": 3.7,
+     "reading kit code": 2.3,
+     "messages to Sam": 2.0,
+     "background-job notices": 1.9,
+     "reading notes": 1.0,
+     "running checks and tools": 0.9,
+     "writing notes": 0.8,
+     "helper and chat prompts": 0.6,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "start-up and handover tools": 0.4,
+     "renders": 0.4,
+     "app tools (chats, files sent)": 0.2,
+     "reading guides": 0.1,
+     "messages from Sam": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 3,
+    "work_pct": 0.07,
+    "reads": [],
+    "base_pct": 14.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 28
+    },
+    "other": {
+     "other": 91,
+     "shared:handover.py": 4,
+     "film notes": 3,
+     "guides": 2,
+     "shared:preflight.py": 1,
+     "shared:clipcheck.py": 6,
+     "shared:limits.py": 1,
+     "shared:shocking.py": 1,
+     "shared:lying.py": 3,
+     "shared:sets.py": 1,
+     "shared:shocking_cast.py": 5,
+     "shared:views.py": 1,
+     "shared:people.py": 2,
+     "shared:people_hats.py": 1,
+     "shared:film_engine.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      317
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1; git ",
+      "",
+      4018
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/birthday.md guides/job-packs.md",
+      "sed -n 3,22p notes/birthday.md; sed -n 89,112p guides/job-packs.md; tail -3 /tmp",
+      "",
+      5067
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "/home/user/Animation-/guides/film-quality-rules.md",
+      "clipping",
+      "",
+      1085
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "/home/user/Animation-/guides/film-quality-rules.md",
+      "^| 99 ",
+      "",
+      176
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sleep 30; tail -2 /tmp/render.log; pgrep -fa birthday.py | head -3; ls /root/.ca",
+      "",
+      409
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "sleep 240; ls /root/.cache/filmcache/birthday-540x960-ss1 | wc -l; tail -2 /tmp/",
+      "",
+      651
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "ls /root/.cache/filmcache/birthday-540x960-ss1 | wc -l; tail -3 /tmp/render.log ",
+      "",
+      123
+     ],
+     [
+      10,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "timeout 100 python3 source/preflight.py birthday /tmp/pf 2>&1 | tail -15 | cut -",
+      "",
+      899
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -1 /tmp/render.log",
+      "",
+      12
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -1 /tmp/render.log",
+      "",
+      13
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -1 /tmp/render.log",
+      "",
+      13
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -1 /tmp/render.log",
+      "",
+      13
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -1 /tmp/render.log",
+      "",
+      13
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -12 /tmp/render.log | cut -c1-400; pgrep -f birthday.py | wc -l",
+      "",
+      308
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -15 /tmp/render.log | cut -c1-500; ls -la /home/user/Animation-/",
+      "",
+      1634
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "source/*.py",
+      "POSE|LAP",
+      "",
+      2803
+     ],
+     [
+      19,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "python3 source/clipcheck.py --help 2>&1 | head -8; timeout 110 python3 source/cl",
+      "",
+      574
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git rebase origin/claude/c",
+      "",
+      170
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "git add -A -- notes animations/birthday* 2>/dev/null; git commit -qam \"Ledger an",
+      "",
+      145
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20",
+      "",
+      152
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/data/world",
+      "git add -A animations source/data/world && git commit -qm \"Birthday animatic che",
+      "",
+      130
+     ],
+     [
+      29,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "camera\\|CAM\\|zoom\\|faces\\|pick",
+      "",
+      1790
+     ],
+     [
+      30,
+      "film",
+      "before show",
+      "source/birthday.py source/shocking*.py source/set*.py",
+      "shock|reform|dance",
+      "",
+      1081
+     ],
+     [
+      31,
+      "film",
+      "before show",
+      "source/birthday.py source/shocking.py",
+      "SPOT\\b.*=\\|SPOT =",
+      "",
+      4638
+     ],
+     [
+      32,
+      "film",
+      "before show",
+      "source/birthday.py source/shocking.py",
+      "^def frame\\|^def render_frame\\|def still",
+      "",
+      2380
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && SC=/tmp/claude-0/s/140186558105/scratchpad &&",
+      "",
+      2
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "^SHOTS",
+      "",
+      992
+     ],
+     [
+      37,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "^SLAM",
+      "",
+      515
+     ],
+     [
+      38,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sed -n 400,530p source/birthday.py",
+      "",
+      5616
+     ],
+     [
+      43,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py source/sets.py",
+      "class Cam",
+      "",
+      4487
+     ],
+     [
+      44,
+      "other",
+      "shared:lying.py",
+      "source/lying.py",
+      "def from_views",
+      "",
+      1948
+     ],
+     [
+      45,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sed -n 478,500p source/birthday.py; python3 - <<'E' import sys;sys.path.insert(0",
+      "",
+      1548
+     ],
+     [
+      46,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "def project",
+      "",
+      320
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -1 /tmp/render2.log",
+      "",
+      12
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "sleep 118; tail -1 /tmp/render2.log",
+      "",
+      12
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render2.log",
+      "",
+      12
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -1 /tmp/render2.log",
+      "",
+      13
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -1 /tmp/render2.log",
+      "",
+      13
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "sleep 118; tail -1 /tmp/render2.log",
+      "",
+      13
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "sleep 118; tail -1 /tmp/render2.log",
+      "",
+      34
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -8 /tmp/render2.log | cut -c1-260; ls -la /home/user/Animation-/",
+      "",
+      272
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -6 /tmp/render2.log | cut -c1-300; ls -la /home/user/Animation-/",
+      "",
+      225
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "sleep 90; tail -9 /tmp/render2.log | cut -c1-300",
+      "",
+      186
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "birthday.py final",
+      "",
+      587
+     ],
+     [
+      68,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "timeout 100 python3 source/clipcheck.py birthday animations/birthday-animatic2.m",
+      "",
+      118
+     ],
+     [
+      71,
+      "film",
+      "before show",
+      "notes/birthday.md source/birthday.py",
+      "sed -i 's/^- \\*\\*Next:\\*\\* if Sam says Y.*/- **Next:** animatic 2 sent (animatio",
+      "",
+      110
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "git add -A . 2>/dev/null; git commit -qm \"Birthday: check records and ledger\" ; ",
+      "",
+      145
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "git add -A . && git commit -qm \"Birthday animatic 2 check records Co-Authored-By",
+      "",
+      130
+     ],
+     [
+      74,
+      "film",
+      "before show",
+      "source/shocking_cast.py source/shocking.py source/birthday.py",
+      "shocking_cast\\|CAST\\b",
+      "",
+      4082
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -12 | cut -c1-400 import sys;sys.path.insert(0,'sour",
+      "",
+      671
+     ],
+     [
+      76,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py source/people.py",
+      "HEADS\\|TORSOS\\|BACKS",
+      "",
+      985
+     ],
+     [
+      77,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py source/people.py",
+      "sed -n 736,770p source/shocking_cast.py; sed -n 1150,1185p source/people.py",
+      "",
+      3929
+     ],
+     [
+      78,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py source/shocking.py source/lying.py",
+      "def rest_mouth",
+      "",
+      4293
+     ],
+     [
+      79,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/burnham.py source/views.py",
+      "kit_head\\|\\.head(\\|B\\.head\\|views\\.head\\|V\\.head\\|HEADS\\|def draw",
+      "",
+      31
+     ],
+     [
+      80,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/*.py source/shocking_cast",
+      "^def draw",
+      "",
+      932
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -1 /tmp/render3.log",
+      "",
+      12
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render3.log",
+      "",
+      12
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render3.log",
+      "",
+      13
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render3.log",
+      "",
+      13
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render3.log",
+      "",
+      13
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render3.log",
+      "",
+      13
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "birthday.py final",
+      "",
+      64
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -2 /tmp/render3.log | cut -c1-200",
+      "",
+      255
+     ],
+     [
+      93,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "timeout 100 python3 source/clipcheck.py birthday animations/birthday-animatic3.m",
+      "",
+      204
+     ],
+     [
+      96,
+      "film",
+      "before show",
+      "source/birthday.py source/shocking.py",
+      "WORKERS",
+      "",
+      2559
+     ],
+     [
+      97,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "def arm_to",
+      "",
+      893
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "sleep 118; tail -1 /tmp/render4.log",
+      "",
+      12
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render4.log",
+      "",
+      12
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render4.log",
+      "",
+      13
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render4.log",
+      "",
+      13
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render4.log",
+      "",
+      13
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render4.log",
+      "",
+      13
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -2 /tmp/render4.log | cut -c1-200",
+      "",
+      27
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -2 /tmp/render4.log | cut -c1-200",
+      "",
+      255
+     ],
+     [
+      110,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "timeout 100 python3 source/clipcheck.py birthday animations/birthday-animatic4.m",
+      "",
+      201
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "git add -A . && git commit -qm \"Birthday animatic 4 check records Co-Authored-By",
+      "",
+      130
+     ],
+     [
+      113,
+      "film",
+      "before show",
+      "source/birthday.py source/shocking.py",
+      "REFORM\\|reform\\|sign",
+      "",
+      6830
+     ],
+     [
+      114,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sed -n 255,355p source/birthday.py | cut -c1-200",
+      "",
+      4453
+     ],
+     [
+      115,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sed -n 236,256p source/birthday.py | cut -c1-200; python3 - <<'E' import sys;sys",
+      "",
+      1688
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log",
+      "",
+      12
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log",
+      "",
+      12
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log",
+      "",
+      13
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log",
+      "",
+      13
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log",
+      "",
+      13
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -2 /tmp/render5.log | cut -c1-200",
+      "",
+      27
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render5.log | cut -c1-200",
+      "",
+      200
+     ],
+     [
+      129,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "^- (HANDS|POSE|LAP|[A-Z]+):",
+      "",
+      264
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "git add -A . && git commit -qm \"Birthday animatic 5 check records Co-Authored-By",
+      "",
+      83
+     ],
+     [
+      132,
+      "film",
+      "before show",
+      "story/birthday-people.txt guides/tiktok-design.md",
+      "safe\\|bottom",
+      "",
+      2806
+     ],
+     [
+      141,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "shoulders\\|'waist'\\|taper\\|torso_w\\|hips_w\\|jacket_w",
+      "",
+      2175
+     ],
+     [
+      142,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py",
+      "arm_bulge",
+      "",
+      3046
+     ],
+     [
+      149,
+      "film",
+      "before show",
+      "story/birthday-people.txt source/people_hats.py",
+      "santa\\|def draw\\|'beanie'\\|hat_c\\|hat",
+      "",
+      1467
+     ],
+     [
+      150,
+      "other",
+      "shared:people_hats.py",
+      "source/people_hats.py",
+      "sed -n 26,64p source/people_hats.py",
+      "",
+      2011
+     ],
+     [
+      159,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      12
+     ],
+     [
+      160,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      12
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      13
+     ],
+     [
+      162,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      13
+     ],
+     [
+      163,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      13
+     ],
+     [
+      164,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      13
+     ],
+     [
+      165,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log",
+      "",
+      13
+     ],
+     [
+      166,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log | cut -c1-200",
+      "",
+      13
+     ],
+     [
+      167,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render6.log | cut -c1-200",
+      "",
+      200
+     ],
+     [
+      168,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "farage",
+      "",
+      247
+     ],
+     [
+      170,
+      "other",
+      "other",
+      "",
+      "git add -A . && git commit -qm \"Birthday animatic 6 check records Co-Authored-By",
+      "",
+      130
+     ],
+     [
+      171,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sys.argv\\|def main\\|'final'\\|def soundtrack\\|def render\\|E\\.render\\|-ss\\|SPAN\\|T",
+      "",
+      1051
+     ],
+     [
+      172,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "span",
+      "",
+      1328
+     ],
+     [
+      173,
+      "film",
+      "before show",
+      "source/birthday.py source/lying.py",
+      "def blend\\|def lie\\b",
+      "",
+      2434
+     ],
+     [
+      174,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "'roll'\\|\\",
+      "",
+      3056
+     ],
+     [
+      176,
+      "other",
+      "other",
+      "",
+      "sleep 45; ls -la /tmp/claude-0/s/140186558105/scratchpad/fall2.jpg; cat /tmp/cla",
+      "",
+      192
+     ],
+     [
+      178,
+      "film",
+      "before show",
+      "source/birthday.py source/film_engine.py",
+      "^START\\|^DUR",
+      "",
+      1288
+     ],
+     [
+      181,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render7.log",
+      "",
+      13
+     ],
+     [
+      182,
+      "other",
+      "other",
+      "",
+      "sleep 119; tail -1 /tmp/render7.log",
+      "",
+      692
+     ],
+     [
+      183,
+      "other",
+      "other",
+      "",
+      "tail -1 /tmp/render7.log | cut -c1-150; git add -A . && git commit -qm \"Birthday",
+      "",
+      144
+     ],
+     [
+      184,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -2 /tmp/render7.log | cut -c1-200",
+      "",
+      27
+     ],
+     [
+      185,
+      "other",
+      "other",
+      "",
+      "sleep 90; tail -1 /tmp/render7.log | cut -c1-200; ls -la /home/user/Animation-/a",
+      "",
+      113
+     ],
+     [
+      186,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -1 /tmp/render7.log | cut -c1-200; ls -la /home/user/Animation-/",
+      "",
+      113
+     ],
+     [
+      187,
+      "other",
+      "other",
+      "",
+      "birthday.py final",
+      "",
+      173
+     ],
+     [
+      188,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -2 /tmp/render7.log | cut -c1-220",
+      "",
+      114
+     ],
+     [
+      189,
+      "other",
+      "other",
+      "",
+      "picture checks\\|fault",
+      "",
+      258
+     ],
+     [
+      190,
+      "other",
+      "other",
+      "",
+      "birthday.py final|ffmpeg",
+      "",
+      616
+     ],
+     [
+      191,
+      "other",
+      "other",
+      "",
+      "no space\\|error\\|Traceback",
+      "",
+      138
+     ],
+     [
+      193,
+      "other",
+      "other",
+      "",
+      "sleep 100; tail -3 /tmp/render7b.log | cut -c1-250",
+      "",
+      62
+     ],
+     [
+      194,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -2 /tmp/render7b.log | cut -c1-200; ls -la /home/user/Animation-",
+      "",
+      127
+     ],
+     [
+      195,
+      "other",
+      "other",
+      "",
+      "birthday.py final",
+      "",
+      116
+     ],
+     [
+      196,
+      "other",
+      "other",
+      "",
+      "picture checks",
+      "",
+      358
+     ],
+     [
+      198,
+      "other",
+      "other",
+      "",
+      "git add -A . && git commit -qm \"Birthday animatic 7 (trimmed start, line through",
+      "",
+      140
+     ],
+     [
+      200,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "LANDS\\|T_FALL\\|DIVE\\b\\|DIVE_FROM\\|BRAV_HIT\\|TICE_HIT\\|FALLS\\[",
+      "",
+      648
+     ],
+     [
+      201,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "git rebase origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1; git log --oneli",
+      "",
+      4745
+     ],
+     [
+      202,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "def shock_eye\\|mood == 'scared'\\|mood == 'alarm'\\|def eye_state",
+      "",
+      384
+     ],
+     [
+      203,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "def jenrick_head",
+      "",
+      2292
+     ],
+     [
+      204,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "),\n         ",
+      "",
+      1026
+     ],
+     [
+      205,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "def christmas\\|    christmas(img, cam3, t)\\|    S.crash_desk(img, cam3, t, top_o",
+      "",
+      263
+     ],
+     [
+      206,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "X, Z = CABLE_A",
+      "",
+      611
+     ],
+     [
+      209,
+      "other",
+      "other",
+      "",
+      "timeout 100 python3 - <<'E' 2>&1 | tail -5 import sys;sys.path.insert(0,'source'",
+      "",
+      419
+     ],
+     [
+      210,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "v = max(0.0, min(1.0, (t - TICE_HIT",
+      "",
+      15
+     ],
+     [
+      211,
+      "other",
+      "other",
+      "",
+      "nohup python3 - > /tmp/sheet.log 2>&1 <<'E' & import sys;sys.path.insert(0,'sour",
+      "",
+      31
+     ],
+     [
+      212,
+      "other",
+      "other",
+      "",
+      "sleep 60; tail -3 /tmp/sheet.log",
+      "",
+      52
+     ],
+     [
+      214,
+      "other",
+      "other",
+      "",
+      "nohup python3 - > /tmp/sheet2.log 2>&1 <<'E' & import sys;sys.path.insert(0,'sou",
+      "",
+      31
+     ],
+     [
+      215,
+      "other",
+      "other",
+      "",
+      "sleep 60; tail -1 /tmp/sheet2.log",
+      "",
+      2
+     ],
+     [
+      218,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "_string(ImageDraw",
+      "",
+      405
+     ],
+     [
+      219,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "sed -n 786,800p source/birthday.py",
+      "",
+      650
+     ],
+     [
+      220,
+      "other",
+      "other",
+      "",
+      "nohup python3 - > /tmp/sheet3.log 2>&1 <<'E' & import sys;sys.path.insert(0,'sou",
+      "",
+      626
+     ],
+     [
+      222,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "\\",
+      "",
+      31
+     ],
+     [
+      226,
+      "film",
+      "before show",
+      "source/birthday.py",
+      "python3 - <<'E' p='source/birthday.py';s=open(p).read() a=\" d.line(sc, fill=(20,",
+      "",
+      11
+     ],
+     [
+      227,
+      "other",
+      "other",
+      "",
+      "git log --oneline -1; git status --short | head -3; git push origin HEAD:claude/",
+      "",
+      155
+     ],
+     [
+      230,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^STOP",
+      "",
+      1036
+     ],
+     [
+      231,
+      "other",
+      "film notes",
+      "notes/birthday.md notes/shocking.md story/.*-people.txt guides/kit-catalogue.md",
+      "## Notes",
+      "",
+      7027
+     ],
+     [
+      233,
+      "other",
+      "shared:handover.py",
+      "notes/birthday.md source/handover.py",
+      "STOP|REFUSED|^handover|READY:",
+      "",
+      31
+     ],
+     [
+      234,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 110 python3 source/handover.py end --film birthday 2>&1 | tail -3 | cut ",
+      "",
+      438
+     ],
+     [
+      236,
+      "other",
+      "film notes",
+      "notes/birthday.md",
+      "Next:\\*\\* Sonnet chat: the final",
+      "",
+      65
+     ]
+    ]
+   },
+   "notes_auto": 7
   }
  ],
  "checks": {}
