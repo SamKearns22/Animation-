@@ -953,3 +953,6 @@ commit it; push the main line and the chat's branch. Any fault seen: say so with
 
 ### Next chat after that (build chat 17; Opus, high)
 Sam's notes on the test scene first. Then a script, when he gives one: the set is ready to be used by it.
+
+## Render chat (Sonnet, medium): test animatic rendered
+animations/drafts/commons-scene-animatic.mp4, 47.9 s, 14 shots, 575 drawings, no stalls (about 11 min). One frame per shot looked at: no new drawing faults seen. Known for the next building chat (Opus, high): the standing party leader is a stand-in face (not Ed Davey); Healey's hand-on-chin arm reads as a round lump in the low side shot of the front bench; shot 5 (low front-bench) crowd faces are very close and several look alike; three captions are broken mid-sentence ("change,", "of", "When I stand up,") because they follow the record's cuts. Awaiting Sam's notes.
