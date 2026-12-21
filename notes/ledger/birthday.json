@@ -1,0 +1,1054 @@
+{
+ "film": "birthday",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-21",
+   "chat": "a1c0ae41",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.8,
+   "src": "estimate",
+   "sid": "session_01GznaARiuezXTfP4TeCoH2m",
+   "steps": 149,
+   "hist_k": 319,
+   "kinds": {
+    "film-file search": 2.0,
+    "tool search": 23.6,
+    "page.py": 0.1,
+    "routine": 0.1,
+    "renders": 7.8,
+    "pictures": 4.1,
+    "app tools (chats, files sent)": 3.2,
+    "small shell commands (listing, moving, copying)": 2.8,
+    "edit results": 1.3,
+    "reading kit code": 0.4,
+    "Claude's words (thinking and writing)": 35.2,
+    "start-up reading": 14.6,
+    "messages and reminders": 4.9
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 88,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 1,
+    "renders": 14,
+    "pictures": 20,
+    "other": 24
+   },
+   "split": {
+    "usd": 10.2313,
+    "total": 10.2313,
+    "floor_k": 57,
+    "blocks": {
+     "carried history": 33.1,
+     "Claude's words": 26.9,
+     "new writes": 20.5,
+     "start-up floor": 19.4
+    },
+    "origins": {
+     "Claude's words": 46.7,
+     "start-up floor": 19.4,
+     "result: tool search": 16.6,
+     "messages and reminders": 6.5,
+     "result: pictures": 5.0,
+     "result: other": 4.6,
+     "Claude's edits": 0.6,
+     "result: film-file search": 0.3,
+     "result: renders": 0.1
+    },
+    "named": {
+     "thinking": 20.1,
+     "start-up reading (rules, tools, first files)": 19.4,
+     "writing code": 14.3,
+     "reading kit code": 11.1,
+     "commands": 9.5,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "looking at pictures": 5.0,
+     "app tools (chats, files sent)": 4.3,
+     "reading guides": 2.2,
+     "reading notes": 1.9,
+     "messages to Sam": 1.7,
+     "writing notes": 1.5,
+     "small shell commands (listing, moving, copying)": 1.3,
+     "running checks and tools": 0.5,
+     "background-job notices": 0.4,
+     "helper and chat prompts": 0.3,
+     "renders": 0.2,
+     "start-up and handover tools": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": 46,
+    "work_pct": 0.6,
+    "reads": [
+     [
+      "source/shocking.py",
+      8.2,
+      0.244
+     ],
+     [
+      "guides/job-packs.md",
+      3.2,
+      0.1041
+     ],
+     [
+      "source/people.py",
+      2.5,
+      0.0683
+     ],
+     [
+      "source/shocking_cast.py",
+      1.9,
+      0.0592
+     ],
+     [
+      "/tmp/upl/f1.png",
+      1.6,
+      0.054
+     ],
+     [
+      "/tmp/upl/shock_sheet.jpg",
+      1.6,
+      0.0474
+     ],
+     [
+      "source/body.py",
+      1.0,
+      0.0309
+     ],
+     [
+      "source/views.py",
+      0.6,
+      0.0171
+     ],
+     [
+      "notes/ledger/shocking.md",
+      0.2,
+      0.0057
+     ],
+     [
+      "story/brexit-is-done-people.txt",
+      0.2,
+      0.0046
+     ],
+     [
+      "/tmp/upl/f20.png",
+      0.1,
+      0.0043
+     ]
+    ],
+    "base_pct": 15.0
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 8
+    },
+    "other": {
+     "guides": 4,
+     "other": 16,
+     "shared:shocking.py": 15,
+     "film notes": 7,
+     "shared:shocking_cast.py": 3,
+     "shared:traitors_cast.py": 1,
+     "shared:body.py": 1,
+     "shared:catalogue.py": 2,
+     "shared:views.py": 5,
+     "shared:people.py": 4,
+     "shared:lying.py": 5,
+     "shared:lying_b.py": 3,
+     "shared:views_d.py": 2,
+     "shared:facepick.py": 3,
+     "shared:wikifetch.py": 3,
+     "shared:whophotos.py": 2,
+     "shared:people_famous.py": 2,
+     "shared:sets.py": 1,
+     "shared:limits.py": 4,
+     "shared:handover.py": 3,
+     "shared:bodyshape.py": 1,
+     "shared:ready.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "audio\\|sound\\|voice",
+      "",
+      983
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRecord",
+      "cd /tmp && mkdir -p upl && ffprobe -hide_banner \"/root/.claude/uploads/a1c0ae41-",
+      "",
+      478
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRecord",
+      "Duration|Audio",
+      "",
+      504
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "source/audio guides/film-quality-rules.md guides/job-packs.md",
+      "source/audio",
+      "",
+      3248
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRecord",
+      "silence_|mean_volume|max_volume",
+      "",
+      202
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "ls music | head; cat music/README* 2>/dev/null | head -20",
+      "",
+      2520
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRecord",
+      "F=\"/root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323019e3-ScreenRec",
+      "",
+      394
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "git merge -q --no-edit FETCH_HEAD 2>&1 | tail -3; git push -q origin HEAD:claude",
+      "",
+      73
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "shock|reform|dance",
+      "",
+      581
+     ],
+     [
+      12,
+      "other",
+      "shared:shocking.py",
+      "guides/job-packs.md source/shocking.py source/shocking_cast.py",
+      "dance\\|reform\\|jenrick",
+      "",
+      12822
+     ],
+     [
+      13,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "shock|birthday|template",
+      "",
+      4619
+     ],
+     [
+      14,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "find . -iname \"*shock*\" -not -path \"./.git/*\" | head -30; sed -n 140,300p source",
+      "",
+      5522
+     ],
+     [
+      15,
+      "other",
+      "shared:shocking.py",
+      "notes/README.md notes/ledger/shocking.md source/shocking.py",
+      "shocking",
+      "",
+      715
+     ],
+     [
+      16,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py source/shocking_cast.py",
+      "^def \\|^class \\|__main__\\|argv",
+      "",
+      1943
+     ],
+     [
+      17,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "sed -n 1846,1898p source/shocking.py; sed -n 747,870p source/shocking.py",
+      "",
+      5229
+     ],
+     [
+      18,
+      "other",
+      "shared:shocking.py",
+      "source/data/shocking source/shocking.py",
+      "ls source/data/shocking 2>&1 | head; time timeout 600 python3 source/shocking.py",
+      "",
+      675
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "story/*people*.txt",
+      "farage|jenrick|braverman|tice",
+      "",
+      1182
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "story/coplifting-people.txt",
+      "farage\\|jenrick\\|braverman\\|tice",
+      "",
+      1007
+     ],
+     [
+      21,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "w5\\|def \\|install",
+      "",
+      5439
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/work && cat > /tmp/work/peek.py <<'EOF' import sys; sys.path.inser",
+      "",
+      485
+     ],
+     [
+      24,
+      "other",
+      "shared:traitors_cast.py",
+      "source/traitors_cast.py source/*.py",
+      "def hang",
+      "",
+      2794
+     ],
+     [
+      25,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "sed -n 735,773p source/shocking_cast.py",
+      "",
+      2286
+     ],
+     [
+      26,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "HEADS\\|TORSOS",
+      "",
+      4126
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/work/peek.py <<'EOF' import sys; sys.path.insert(0,'/home/user/Animat",
+      "",
+      31
+     ],
+     [
+      32,
+      "other",
+      "shared:catalogue.py",
+      "guides/methods.md source/catalogue.py",
+      "danc\\|squat\\|crouch\\|jump\\|full body\\|whole body",
+      "",
+      2477
+     ],
+     [
+      33,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "sed -n 194,268p source/shocking.py; sed -n 300,360p source/shocking.py",
+      "",
+      6199
+     ],
+     [
+      34,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "def build",
+      "",
+      108
+     ],
+     [
+      35,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py source/views.py",
+      "def stand\\b\\|def stand(\\|def knee_of\\|def joints\\|def person(",
+      "",
+      1449
+     ],
+     [
+      36,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sed -n 295,330p source/views.py",
+      "",
+      2422
+     ],
+     [
+      39,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "sed -n 660,746p source/shocking.py",
+      "",
+      4862
+     ],
+     [
+      40,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def install\\|^def load\\|^def crowd_person\\|^def crowds",
+      "",
+      9956
+     ],
+     [
+      41,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "sed -n 1345,1406p source/shocking.py; sed -n 1610,1680p source/shocking.py",
+      "",
+      4687
+     ],
+     [
+      42,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py source/people.py",
+      "def make_person",
+      "",
+      3221
+     ],
+     [
+      44,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "POOL_\\w* *=\\|MIXES *=",
+      "",
+      1600
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "story/*-people.txt",
+      "^crowd:",
+      "",
+      3335
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "story/brexit-is-done-people.txt",
+      "sed -n 34,50p story/brexit-is-done-people.txt",
+      "",
+      695
+     ],
+     [
+      47,
+      "film",
+      "after show",
+      "story/birthday-people.txt source/shocking_cast.py",
+      "cat > story/birthday-people.txt <<'EOF' # Birthday's people (Sam, 21 Dec: \"Dance",
+      "",
+      538
+     ],
+     [
+      48,
+      "film",
+      "after show",
+      "story/birthday-people.txt",
+      "sed -i 's/^skin (i): .*/skin (i): pale; pink; olive; pink; pale; pale/; s/^glass",
+      "",
+      591
+     ],
+     [
+      49,
+      "film",
+      "after show",
+      "story/birthday-people.txt source/views.py source/body.py",
+      "^THIGH\\|^SHIN\\|^ANKLE_Y\\|^HIP_Y\\|def standing",
+      "",
+      2949
+     ],
+     [
+      50,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "python3 source/catalogue.py find \"a person knocked over, falls to the floor, lyi",
+      "",
+      973
+     ],
+     [
+      51,
+      "other",
+      "shared:lying.py",
+      "source/lying.py",
+      "^def ",
+      "",
+      5428
+     ],
+     [
+      52,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py source/lying_c.py",
+      "^def \\|^class ",
+      "",
+      4977
+     ],
+     [
+      53,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py",
+      "POLES *=",
+      "",
+      1511
+     ],
+     [
+      55,
+      "other",
+      "shared:views.py",
+      "source/views.py source/body.py",
+      "j\\.get('[a-z_]*'",
+      "",
+      78
+     ],
+     [
+      56,
+      "other",
+      "shared:views.py",
+      "source/views.py source/body.py source/limbs.py",
+      "j\\[['\\",
+      "",
+      99
+     ],
+     [
+      57,
+      "other",
+      "shared:views.py",
+      "source/views.py source/body.py source/*.py source/views*.py source/body*.py",
+      "def person",
+      "",
+      483
+     ],
+     [
+      58,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views_*.py",
+      "j\\.get(\\|j\\[",
+      "",
+      721
+     ],
+     [
+      59,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views*.py",
+      "head_roll",
+      "",
+      5014
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "source/views*.py",
+      "^def leaned",
+      "",
+      501
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/birthday.py",
+      "cat >> source/birthday.py <<'EOF' def build(sp, k): \"\"\"Joints for a key pose (Sh",
+      "",
+      18
+     ],
+     [
+      68,
+      "other",
+      "shared:shocking_cast.py",
+      "source/*.py source/shocking_cast.py",
+      "knee_cloth",
+      "",
+      2046
+     ],
+     [
+      70,
+      "other",
+      "shared:facepick.py",
+      "story/brexit-is-done-people.txt source/facepick.py",
+      "^# may",
+      "",
+      5272
+     ],
+     [
+      72,
+      "other",
+      "film notes",
+      "notes/known-fixes.md",
+      "cat notes/known-fixes.md | head -60",
+      "",
+      3518
+     ],
+     [
+      73,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "for q in \"Nigel Farage 2024\" \"Robert Jenrick official portrait\" \"Richard Tice\" \"",
+      "",
+      2220
+     ],
+     [
+      74,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "sleep\\|User-Agent\\|def ",
+      "",
+      446
+     ],
+     [
+      75,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "for q in \"Official portrait of Nigel Farage\" \"Official portrait of Richard Tice\"",
+      "",
+      1643
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/learn/photos/ notes/learn/photos/*.md",
+      "ls notes/learn/photos/ && head -40 notes/learn/photos/*.md 2>/dev/null | head -5",
+      "",
+      910
+     ],
+     [
+      91,
+      "other",
+      "shared:whophotos.py",
+      "source/whophotos.py",
+      "ls references/faces/hoyle; cat references/faces/hoyle/who.txt 2>/dev/null | head",
+      "",
+      2171
+     ],
+     [
+      93,
+      "other",
+      "shared:whophotos.py",
+      "source/whophotos.py source/facepick.py",
+      "gain\\|GAIN =",
+      "",
+      973
+     ],
+     [
+      94,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "R=references/faces; mkdir -p /tmp/work/logs run(){ n=$1; shift; nohup python3 so",
+      "",
+      1577
+     ],
+     [
+      95,
+      "other",
+      "shared:people_famous.py",
+      "story/brexit-is-done-people.txt source/people_famous.py source/facehouse.py sour",
+      "^MOODS\\|HOUSE_MOODS\\|'grin':\\|'sing'\\|'pout'\\|'smug'\\|'bliss'",
+      "",
+      1136
+     ],
+     [
+      96,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/facehouse.py",
+      "def mood\\|sp.get('mood'\\|sp\\['mood'\\]",
+      "",
+      2559
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "hair piece|NEW|chose|choose|pick|wrote|error|Traceback",
+      "",
+      1985
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "faces found",
+      "",
+      2613
+     ],
+     [
+      100,
+      "other",
+      "shared:sets.py",
+      "source/sets.py source/lying_c.py",
+      "^class Cam",
+      "",
+      4637
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "faces found",
+      "",
+      2029
+     ],
+     [
+      102,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "^def coffee\\|^def crash_desk\\|^def draw_item\\|^def item_at",
+      "",
+      3326
+     ],
+     [
+      104,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1151,1200p source/people.py",
+      "",
+      2516
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "[f]acepick",
+      "",
+      539
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "grep -v WARN /tmp/work/logs/fp_farage.log | tail -30; ls /home/user/Animation-/r",
+      "",
+      5981
+     ],
+     [
+      109,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "hair piece",
+      "",
+      359
+     ],
+     [
+      111,
+      "other",
+      "shared:people.py",
+      "story/*-people.txt source/people.py",
+      "^head: house",
+      "",
+      1368
+     ],
+     [
+      112,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "WARN|SHUTTING|Traceback|File |AttributeError|Exception ignored",
+      "",
+      374
+     ],
+     [
+      113,
+      "film",
+      "after show",
+      "story/birthday-people.txt source/shocking_cast.py",
+      "WARN|INFO",
+      "",
+      987
+     ],
+     [
+      114,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py notes/phone/birthday/person-farage.png notes/phone/birth",
+      "python3 .claude/hooks/limits.py sheet /tmp/upl/people4.jpg notes/phone/birthday/",
+      "",
+      532
+     ],
+     [
+      115,
+      "film",
+      "after show",
+      "story/birthday-people.txt notes/phone",
+      "find . -name \"person-farage*\" -newer story/birthday-people.txt 2>/dev/null | hea",
+      "",
+      125
+     ],
+     [
+      116,
+      "other",
+      "shared:limits.py",
+      "notes/phone/birthday/ .claude/hooks/limits.py notes/phone/birthday/person-*.png",
+      "sleep 5; ls notes/phone/birthday/; python3 .claude/hooks/limits.py sheet /tmp/up",
+      "",
+      94
+     ],
+     [
+      121,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/lying_c.py",
+      "^class Body",
+      "",
+      2960
+     ],
+     [
+      122,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/lying_b.py source/shocking.py",
+      "^M = \\|^M=\\|^UPPER\\|^POINTS\\|^DIRS",
+      "",
+      1856
+     ],
+     [
+      125,
+      "other",
+      "shared:lying.py",
+      "source/lying.py",
+      "WARN|INFO|LOOK",
+      "",
+      2265
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "WARN|INFO|LOOK",
+      "",
+      142
+     ],
+     [
+      129,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py",
+      "size\\|SS\\|scale\\|1080\\|540\\|cam\\.",
+      "",
+      777
+     ],
+     [
+      130,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py",
+      "def _ray_dirs",
+      "",
+      516
+     ],
+     [
+      131,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/lying_b.py",
+      "^import\\|^from\\|^B = \\|as B",
+      "",
+      529
+     ],
+     [
+      135,
+      "film",
+      "after show",
+      "source/birthday.py",
+      "sed -n 478,492p source/birthday.py",
+      "",
+      568
+     ],
+     [
+      138,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "sed -n 922,962p source/shocking.py; sed -n 879,892p source/shocking.py",
+      "",
+      2529
+     ],
+     [
+      139,
+      "film",
+      "after show",
+      "source/birthday.py",
+      "s rate.\"\"\"\n    import imageio_ffmpeg\n    raw = subprocess.run([imageio_ffmpeg.ge",
+      "",
+      141
+     ],
+     [
+      141,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      2594
+     ],
+     [
+      142,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/_template.md",
+      "sed -n 252,290p guides/film-quality-rules.md; ls source | grep -i handover; cat ",
+      "",
+      4130
+     ],
+     [
+      144,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "WARN|INFO",
+      "",
+      1593
+     ],
+     [
+      145,
+      "other",
+      "shared:bodyshape.py",
+      "source/*.py notes/coplifting.md source/bodyshape.py source/people.py",
+      "draws no frame\\|cam_for(t) not given\\|no SHOTS yet\\|no build word",
+      "",
+      584
+     ],
+     [
+      146,
+      "other",
+      "shared:ready.py",
+      "source/ready.py notes/*.md",
+      "sed -n 28,95p source/ready.py; ls notes/*.md | head -30 | tr '\\n' ' '",
+      "",
+      3888
+     ],
+     [
+      147,
+      "other",
+      "shared:handover.py",
+      "notes/dumbsday.md source/handover.py",
+      "^## Notes",
+      "",
+      586
+     ],
+     [
+      148,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 505,540p source/handover.py",
+      "",
+      1866
+     ],
+     [
+      150,
+      "other",
+      "shared:limits.py",
+      "notes/birthday.md /root/.claude/uploads/a1c0ae41-8628-5bfd-af50-e7b8bece929d/323",
+      "cat >> notes/birthday.md <<'EOF' ## Handover check answers (chat 1, 21 Dec) - Sa",
+      "",
+      20
+     ],
+     [
+      152,
+      "other",
+      "film notes",
+      "story/status.md",
+      "head -5 story/status.md; git status --short | head -30",
+      "",
+      805
+     ]
+    ]
+   },
+   "notes_auto": 2
+  }
+ ],
+ "checks": {}
+}
