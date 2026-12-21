@@ -72,3 +72,6 @@ Cranberry title above: NEW VIDEO
 ### 2026-12-20T20:52:15
 Fix Rogers as agreed, and you still missed a small section of Thor's beard.
 
+### 2026-12-21T07:15:09
+It didn't fix Roger's, it made it worse
+
