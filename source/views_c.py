@@ -495,8 +495,9 @@ def _torso_cloth(img, p, sp, view, seated=False):
             p.poly([(o - 30, 196), (o + 24, 196), (o + 24, 270), (o - 30, 270)], (248, 248, 248), INK, 2.0)
     elif view == 'side':
         d = 0.6 * sw
-        if not sp.get('neck_off'):
-            p.poly([(-26, -80), (24, -80), (34, 8), (-30, 8)], sp.get('neck_c', skin), INK, 2.6)
+        if not sp.get('neck_off'):   # its back at -44 (was -26: so thin and far forward that the skull's base ran
+            #                          down to the chin in one slant: the long hanging jaw, Commons note 20, 21 Dec)
+            p.poly([(-42, -90), (24, -80), (34, 8), (-36, 8)], sp.get('neck_c', skin), INK, 2.6)
         body = torso_outline(sp, view, bottom)
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)

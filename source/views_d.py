@@ -303,7 +303,7 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
 # the head's own frame, bending through the middle. Kittest bent_neck_joined; notes/learn/shoulder-tower/.
 # Switched on per pose (j['bent_neck'] = True): posted films (Ad-Vanced Notice's beaten man, the sitting kit's slump)
 # keep their frames until a before/after shows them unchanged or Sam says.
-BENT_NECK = {'side': ([(-26, -80), (24, -80), (34, 8), (-30, 8)]),
+BENT_NECK = {'side': ([(-42, -90), (24, -80), (34, 8), (-36, 8)]),
              'three': ([(-26.2, -130), (36.7, -130), (46, 10), (-20, 10)])}
 
 
@@ -454,8 +454,12 @@ def _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean
 TIP_NECK = {'front': (-40, 40), 'three': (-24, 44), 'side': (-30, 34), 'three_back': (-34, 30), 'back': (-40, 40)}
 #           the neck's width at the collar, each view (the torso's own neck pieces: views_c.torso_view, body.torso)
 TIP_NECK_MOST = 1.5     # a tipped head's neck no longer than this times its upright length (tip_faults)
-TIP_NECK_TOP = (0.88, -0.06, 0.15, 0.17)   # the neck's top inside the head: row v, middle z, half width, half depth
+TIP_NECK_TOP = (0.88, -0.08, 0.15, 0.2)    # the neck's top inside the head: row v, middle z, half width, half depth
 #                                            (face heights; it meets the skull's underside round TIP_PIVOT)
+TIP_NAPE = 0.63   # ... its back rising to here, the nape: a real neck meets the skull higher behind than under the
+#                   jaw (Commons note 20, Sam's Y 21 Dec: level, it left the skull's base to slant down to the chin to
+#                   meet it, a long hanging jaw side on; depth 0.17 -> 0.2, middle -0.06 -> -0.08: the neck's back
+#                   under the skull, not under the ear)
 
 
 def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
@@ -473,7 +477,8 @@ def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
     cx = sp.get('head_dx', 0.0) + sp.get('turn', 0.0) * 12
     tops = []
     for a in np.linspace(0, 2 * math.pi, 24, endpoint=False):
-        X, Y = TH.tip_xy(yaw, sp.get('pitch3d', 0.0), rx * math.sin(a), v, zc + rz * math.cos(a))
+        vb = v + (TIP_NAPE - v) * max(0.0, -math.cos(a))   # its back rises to the nape (Commons note 20, 21 Dec)
+        X, Y = TH.tip_xy(yaw, sp.get('pitch3d', 0.0), rx * math.sin(a), vb, zc + rz * math.cos(a))
         tops.append(F.P(cx + X * TH.H, top_y + Y * TH.H))
     pts = np.array(base + tops, float)
     import cv2

@@ -39,7 +39,7 @@ from ink import INK, curve, open_curve, oval
 LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
 PRIOR = [None]                              # R6: this head's hair drawn so far (full-frame mask): hair meeting it is one mass
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
-NECK = {'three': (-24, 40), 'side': (-26, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
+NECK = {'three': (-24, 40), 'side': (-44, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
 
 
 # ------------------------------------------------------------------------------------------------ rings
@@ -428,6 +428,7 @@ def silhouette(f, step=0.01):
 CHIN_ROUND = 0.03       # R6: the side-on outline smoothed this much (face heights): the chin's corner rounds
 
 
+NAPE_V, JAW_ANGLE = 0.6, (0.82, -0.10)   # side on: no ink from the nape to the jaw's corner (v, z) over the neck
 TIP_PIVOT = (0.85, -0.15)   # (v, z) the tipped head turns about: behind and below the ear, the top of the neck
 #                             (photos, notes/learn/head-tip: tipped about 33 degrees down the ear rose about 0.2 face
 #                             heights over the eyes; tipped well back, 40-50, it fell 0.3-0.45 under them; this pivot
@@ -600,6 +601,9 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
 
     def inked(q):
         x, y, v, part = q
+        if view == 'side' and NAPE_V < v < JAW_ANGLE[0] and hx + n0 + 2 <= x <= hx + JAW_ANGLE[1] * H:
+            return False                           # side on, the skull's base flows into the neck's back with no
+        #                                            line; the jaw's line starts at its corner below the ear (note 20)
         if view in ('three', 'side') or v < 0.8:      # side on, the jaw overhangs the neck and the nape meets it
             return True
         on_neck = hx + n0 + 2 <= x <= hx + n1 - 2
@@ -720,8 +724,12 @@ def hair_point(f, prof, psi, v):
         if (z - zc) * (float(zf) - zc) > 0:          # the front half: 'shell_front' of the swell only (Open Wounds
             kz = 1.0 + (k - 1.0) * prof.get('shell_front', 1.0)   # chat 35: May's full width pushed forward of the
         x, z = x * k, zc + (z - zc) * kz             # brow read as a quiff, Sam's fault 1)
+    vy = v - 0.012 * min(1.0, max(0.0, -v / 0.3))
+    if f.tipped and f.pt:                            # a nodding head: the hair tips with it (Commons note 20, Sam's
+        X, Y, _ = f.screen3(x, vy, z)                # "not correct hair" side on, 21 Dec: the face, ears and front
+        return (f.cx + X * H, f.top + Y * H)         # hair tipped, this shell stayed upright: a strip of scalp)
     X, _ = f.view(x, z)
-    return (f.cx + X * H, f.top + (v - 0.012 * min(1.0, max(0.0, -v / 0.3))) * H)
+    return (f.cx + X * H, f.top + vy * H)
 
 
 # The head's dome from behind, measured (references/huangderful/hair-back/01, a short-haired head, widths row by row
@@ -752,12 +760,15 @@ def nape_row(prof, ap):
     return low + (nape - low) * (1 - (1 - t) ** NAPE_CURVE)
 
 
+TEMPLE_EASE_YAW = 100
+
+
 def temple_row(prof, ap, f):
     """R6 (fault 2): seen from behind, the hair over the temple reaches the far edge: the front skip (no hair below
     the forehead's line, -0.2, nearer the face than 'hair_front') eases down to 'hair_low' at the temple, so the far
     edge above the brow is hair, not a strip of skin up to the crown. Looking from the front it is as before."""
     yaw = abs((math.degrees(f.th) + 180) % 360 - 180)
-    if yaw < 100:
+    if yaw < TEMPLE_EASE_YAW:
         return -0.2
     hf = prof.get('hair_front', 84)
     k = min(1.0, max(0.0, (ap - 50) / max(hf - 50, 1)))
@@ -1094,8 +1105,11 @@ TEMPLATE = dict(
            (0.265, 0.495), (0.34, 0.445), (0.45, 0.46), (0.552, 0.47), (0.62, 0.49), (0.65, 0.475), (0.70, 0.485),
            (0.76, 0.44), (0.84, 0.455), (0.92, 0.47), (0.97, 0.44), (1.0, 0.40), (1.06, 0.30)],
     back=[(-0.42, -0.08), (-0.38, -0.28), (-0.3, -0.39), (-0.2, -0.47), (-0.1, -0.52), (0.0, -0.55), (0.15, -0.57),
-          (0.3, -0.56), (0.45, -0.5), (0.55, -0.44), (0.62, -0.31), (0.68, -0.21), (0.76, -0.16), (0.82, -0.14),
-          (0.9, -0.03), (1.0, 0.14), (1.06, 0.25)],
+          (0.3, -0.56), (0.45, -0.5), (0.55, -0.44), (0.6, -0.39), (0.64, -0.31), (0.68, -0.24), (0.74, -0.17),
+          (0.8, -0.12), (0.86, -0.07), (0.91, 0.02), (0.96, 0.13), (1.01, 0.24), (1.06, 0.31)],
+    # (Commons note 20, Sam's Y 21 Dec, every turned head: the skull's base curves in to the neck's back by the nape,
+    # the jaw's corner JAW_ANGLE below the ear, its underside forward to the chin; it ran down from behind the ear to
+    # the chin in one slant, a long hanging jaw with no underside)
     crown=[(-0.43, 0.000), (-0.425, 0.088), (-0.415, 0.138), (-0.4, 0.182), (-0.38, 0.222), (-0.36, 0.252),
            (-0.32, 0.296), (-0.28, 0.326), (-0.24, 0.348), (-0.2, 0.365), (-0.15, 0.379), (-0.1, 0.387),
            (-0.05, 0.391), (0.0, 0.392)],   # a round dome to the temples' width

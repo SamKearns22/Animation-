@@ -874,7 +874,28 @@ from eye height; seated bodies seen from above need learning first: 1-2 chats. T
   (now skipped). The handover kit tests: 27 pass; facehouse_whole_head and facehouse_walliams_kit_person fail, and
   fail the same at 4d71b6523 (before this chat's face changes): red since another chat after 18 Dec, not this one.
 
+### The side-on jaw (Sam's Y, 21 Dec: "Y to all continue"), for every person's turned head
+Why it hung long with no underside (four causes, all kit-wide):
+- turnhead TEMPLATE['back'] ran from the nape straight to the chin: no corner under the ear. Now the back line
+  drops to the jaw's corner (JAW_ANGLE 0.82, -0.10) and turns forward along the underside to the chin.
+- A side-on head's skull base was inked as an outline even where it flows into the neck: outline() leaves no ink
+  between NAPE_V 0.6 and JAW_ANGLE, behind the jaw corner.
+- The necks met the head level under the jaw, so the skull read as a wedge: the side neck (turnhead NECK side -44;
+  views_c / facehouse_c NECKS / views_d BENT_NECK side [(-42,-90),(24,-80),(34,8),(-36,8)]) and the tipped neck
+  (views_d._tipped_neck: its back rises to TIP_NAPE 0.63; TIP_NECK_TOP (0.88,-0.08,0.15,0.2)) now rise at the back
+  to the nape, as a real neck does. The level side neck's back corner tucks up into the skull (it showed a flat top).
+- Bowed side on, a strip of bare scalp showed between the hair shell and the front hair ("not correct hair", note 20):
+  the shell was drawn upright while the face and front hair tipped. hair_point now tips with the head (screen3).
+  Why the note 20 hair fix missed it: it was judged with the head level only.
+New kittests: side_jaw_has_a_corner (the back line's slope breaks at the jaw corner; the neck rises to the nape),
+nodding_hair_stays_on_head (the PM bowed 15 at 60 and 90 degrees: every hair point on the tipped skull, 1.5 px).
+Sheet: notes/commons/side-jaw-before-after.jpg (the PM and MP 8 side on; the PM bowed at the box).
+Left: bowed side on, a small tick shows where the back of the neck meets the skull (tipped neck's back corner, a
+few pixels at full size); TEMPLE_EASE_YAW 100 kept (75 changed nothing).
+Reds seen, all red before this chat (checked at 30cb57da2): turned_curves (no module sheet_solid),
+turned_smile_widens (its fake face has no .th), long_hair_one_piece, back_neck_flares (marked out of date 20 Dec).
+
 ### Next chat (build chat 16; Opus, high)
-Sam's answers to this chat's questions first (the jaw for every turned head; the box test v4). Then the estimate's
+Sam's answer to this chat's last question first (go on to the Opposition leader: Y/N). Then the estimate's
 order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high
 cameras (1, 2, 8), then a silent scene's beat sheet.
