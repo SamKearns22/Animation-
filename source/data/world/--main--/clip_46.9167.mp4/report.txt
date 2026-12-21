@@ -1,0 +1,8 @@
+The solid room: __main__ 46.92-57.67 s, 44 frames at 12 a second
+  THROUGH: RAN on 44 frames of 44
+  SEEN: RAN on 44 frames of 44
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 27 frames of 44
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 44 frames of 44
+  50.67-50.92 s  LOOK     steve reaches with handL while his face points 79 degrees away from it  [world-01.jpg]

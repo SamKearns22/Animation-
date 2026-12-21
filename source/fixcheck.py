@@ -77,7 +77,7 @@ def range_times(note, every=1):
     """Every frame of the note's range (each span, every `every`-th frame), and every frame Sam named, sorted."""
     ts = set(round(t, 4) for t in note['times'])
     for t0, t1 in note['spans']:
-        for i in range(int(math.ceil(t0 * DRAW_FPS - 1e-6)), int(t1 * DRAW_FPS - 1e-6) + 1, max(1, every)):
+        for i in range(int(math.ceil(t0 * DRAW_FPS - 1e-3)), int(round(t1 * DRAW_FPS)), max(1, every)):   # t1: the next shot's
             ts.add(round(i / DRAW_FPS, 4))
     return sorted(ts)
 
@@ -166,7 +166,7 @@ def beard_edge(img, tr, prm):
     box = (max(0, int(xy[:, 0].min()) - pad), max(0, int(xy[:, 1].min()) - pad),
            min(img.shape[1], int(xy[:, 0].max()) + pad), min(img.shape[0], int(xy[:, 1].max()) + pad))
     if box[2] - box[0] < 6 or box[3] - box[1] < 6:
-        return dict(err='head off the frame')
+        return dict(off=True)                     # drawn, but wholly outside the picture: nothing to see
     x0, y0, x1, y1 = box
     inside = _poly_mask([tuple(p) for p in xy], box)
     for ear in tr.get('_ears', []):              # an ear is skin by rights (drawn over the head turned)
@@ -196,7 +196,9 @@ def beard_edge(img, tr, prm):
     if sep < 25:
         return dict(err=f'skin and beard too alike to tell apart here ({sep:.0f})')
     ink = lum < min(ls, lb) - 35
-    skinlike = (ds < db) & (ds < 0.7 * sep) & ~ink
+    # skin is skin-coloured AND as light as the face's skin: the beard's light grain strokes (Thor's close-up, final4:
+    # brightness 131 against skin 166) sit between the two colours but are darker; the bare patches Sam saw read 167
+    skinlike = (ds < db) & (ds < 0.7 * sep) & (lum > ls - 20) & ~ink
     pale = (lum > ls + 12) & ~ink                 # a line paler than the skin itself (Rogers' glowing jaw)
     bad = band & (skinlike | pale)
     lab, n = ND.label(bad)
@@ -252,13 +254,15 @@ def measure(film, note, img, t):
         m = det['measure'](img, h, note.get('params', {}))
         if 'err' in m:
             return m
+        if m.get('off'):
+            continue
         if m.get('ink_on', 1.0) < float(note.get('params', {}).get('min_ink', 0.35)):
             return dict(err=f"the head's outline is not where this code draws it (ink on outline {m['ink_on']}): "
                             'the video was drawn by other code, so it cannot be compared here', box=m['box'])
         m['hit'] = bool(det['hit'](m, note.get('params', {})))
         if best is None or m[det['score']] > best[det['score']]:
             best = m
-    return best
+    return best or dict(off=True)
 
 
 # ---------------------------------------------------------------- sheets ----

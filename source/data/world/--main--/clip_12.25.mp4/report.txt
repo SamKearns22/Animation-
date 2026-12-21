@@ -1,0 +1,8 @@
+The solid room: __main__ 12.25-20.25 s, 33 frames at 12 a second
+  THROUGH: RAN on 33 frames of 33
+  SEEN: RAN on 33 frames of 33
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 14 frames of 33
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 33 frames of 33
+  nothing found
