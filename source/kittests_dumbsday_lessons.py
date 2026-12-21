@@ -426,3 +426,223 @@ def full_kit_run_only_when_work_done():
         if want not in open(os.path.join(HERE, f), encoding='utf-8').read():
             bad.append(f'{f} no longer names the finished work')
     return not bad, '; '.join(bad) or 'a full run waits for the finished work; small runs go through'
+
+
+BEFORE_6_7 = '044bdf057'   # the main line just before Dumbsday lessons 6 and 7 (21 Dec): the old way, for the red proofs
+
+
+def _old_module(name, commit=BEFORE_6_7):
+    """source/NAME.py as it was at `commit`, loaded as its own module (never replacing today's); None when the commit
+    is not in this copy."""
+    import importlib.util
+    r = subprocess.run(['git', 'show', f'{commit}:source/{name}.py'], cwd=os.path.dirname(HERE), capture_output=True)
+    if r.returncode or not r.stdout:
+        return None
+    path = os.path.join(tempfile.mkdtemp(), f'{name}_old.py')
+    with open(path, 'wb') as fh:
+        fh.write(r.stdout)
+    spec = importlib.util.spec_from_file_location(f'{name}_old', path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def _hook_film(keep=(), draw=True):
+    """A small test film with a picture: one kit person standing (the desk camera's Trump, kittests_complex._draw),
+    his head at about (366..481, 655..820) on the 1080 x 1920 frame; HOOK over his head for its first 0.5 s;
+    KEEP_CLEAR as given (the template's empty list by default). draw=False: a picture that draws nobody."""
+    import types
+    import views as V
+    import kittests_complex as KC
+    from PIL import Image
+    m = types.ModuleType('kt_hook_film')
+    m.FILM, m.FPS, m.DUR = 'kt-hook-film' if draw else 'kt-hook-blank', 12, 1.0   # each its own kept read
+    m.HOOK = ('Hook over him', {'y': 700, 'until': 0.5})
+    m.KEEP_CLEAR = list(keep)
+    m.picture = (lambda t: KC._draw(V.standing(KC._scene()[5]))) if draw else \
+        (lambda t: Image.new('RGBA', (1080, 1920), (255, 255, 255, 255)))
+    return m
+
+
+@test
+def hook_text_reads_the_drawing():
+    """Dumbsday lessons 6 (Sam's Y, 21 Dec): the template's `KEEP_CLEAR = []` is a list, so the Hook Text check never
+    read the faces from the drawing and passed Dumbsday's Hook Text over 7 heroes' heads ("clear of everything
+    listed"); and a Hook Text typed on finish.py's command line was never checked. Now: a film with a picture is
+    always read (its own list only adds), a typed Hook Text is the one checked (hookcheck and the readable check), a
+    film with no picture is unchanged, and when the drawing gives nothing the own list is still checked. The old way
+    (hookcheck.py and finish.py as they were) says "clear" and never sees the typed one."""
+    import types
+    import hookcheck
+    import finish
+    import cover
+    from kittests import _finish_fake
+    bad = []
+    with tempfile.TemporaryDirectory() as tmp:
+        cache = os.environ.get('FILM_CACHE')
+        os.environ['FILM_CACHE'] = tmp              # its own drawing reads (the test film's code is not fingerprinted)
+        try:
+            film = _hook_film()
+            got = hookcheck.faults(film)
+            if not any('covers trump head' in f for f in got):
+                bad.append(f'new: the Hook Text over his head was not named ({got})')
+            reads = os.listdir(os.path.join(tmp, 'hookread'))
+            if len(reads) != 1:
+                bad.append(f'new: the drawing read was not kept ({reads})')
+            typed = hookcheck.flags_hook('Typed late', ['--y', '700', '--until', '0.5'])
+            if not any('covers trump head' in f for f in hookcheck.faults(film, typed)):
+                bad.append('new: a typed Hook Text over his head was not named')
+            if hookcheck.faults(film, hookcheck.flags_hook('Typed low', ['--y', '300', '--until', '0.5'])):
+                bad.append('new: a typed Hook Text clear of him was faulted')
+            sign = [('sign', lambda t: (300, 650, 700, 750))]
+            blank = hookcheck.faults(_hook_film(sign, draw=False))
+            if not (any('covers sign' in f for f in blank) and any('COULD NOT TEST' in f for f in blank)):
+                bad.append(f'new: a picture that draws nothing lost its own list or the COULD NOT TEST line ({blank})')
+            fakes = {'own list': types.SimpleNamespace(HOOK=('Hook', {'y': 880}), KEEP_CLEAR=[('face', lambda t: (0, 0, 50, 50))]),
+                     'empty list': types.SimpleNamespace(HOOK=('Hook', {'y': 880}), KEEP_CLEAR=[]),
+                     'no list': types.SimpleNamespace(HOOK=('Hook', {'y': 880}))}
+            old = _old_module('hookcheck')
+            if old is None:
+                bad.append(f'COULD NOT TEST the old way: {BEFORE_6_7} is not in this copy')
+            else:
+                for k, f in fakes.items():
+                    if hookcheck.faults(f) != old.faults(f):
+                        bad.append(f'a film with no picture changed ({k}): {hookcheck.faults(f)} was {old.faults(f)}')
+                was = old.faults(_hook_film())
+                if was:
+                    bad.append(f'the old way named something ({was}): the red proof proves nothing')
+            # finish.py: the Hook Text it actually puts on (typed) goes to both checks
+            seen = {}
+            keep_f, keep_r = hookcheck.faults, cover.readable_faults
+
+            def rec_f(film, hook=None):
+                seen['hookcheck'] = hook
+                return []
+
+            def rec_r(film, data, hook=None):
+                seen['readable'] = hook
+                raise SystemExit('kittest: stopped after the checks')
+
+            def run(fin):
+                seen.clear()
+                sys.modules['finish'] = fin
+                hookcheck.faults, cover.readable_faults = rec_f, rec_r
+                try:
+                    _finish_fake(tmp, extra=['Typed', 'late', '--y', '700'])
+                finally:
+                    hookcheck.faults, cover.readable_faults = keep_f, keep_r
+                    sys.modules['finish'] = finish
+                return dict(seen)
+            want = ('Typed late', {'y': 700.0})
+            now = run(finish)
+            if now.get('hookcheck') != want or now.get('readable') != want:
+                bad.append(f'new: finish checked {now}, want the typed {want} in both')
+            oldfin = _old_module('finish')
+            if oldfin is not None:
+                then = run(oldfin)
+                if then.get('hookcheck') == want or then.get('readable') == want:
+                    bad.append(f'the old finish already checked the typed Hook Text ({then}): no red proof')
+        finally:
+            if cache is None:
+                os.environ.pop('FILM_CACHE', None)
+            else:
+                os.environ['FILM_CACHE'] = cache
+    return not bad, '; '.join(bad) or (f'over his head: {len(got)} fault ({got[0][:60]}...); typed: checked; '
+                                       f'no picture: unchanged; old way: clear, typed never checked')
+
+
+_PICTURE_PAIR = r'''
+import sys, os, json, inspect, textwrap, importlib
+sys.path.insert(0, os.path.join(os.getcwd(), 'source'))
+os.environ['BODYCHECK'] = '1'                        # the body check on, as a final's render has it
+import numpy as np
+F = importlib.import_module(MODULE)
+import views, turnhead, preflight, cover, humancheck as HC, handcheck as H
+turnhead.install(views)                              # a drawing step, not a probe: both draws have it
+pic = getattr(F, 'picture', None) or F.frame_image
+shots = list(getattr(F, 'SHOTS', None) or [])
+cands = [(s[1] + s[2]) / 2 for s in shots] or [i * 2.5 + 1 for i in range(int(getattr(F, 'DUR', 10) / 2.5))]
+n, real = [0], views.person
+def counted(*a, **k):
+    n[0] += 1
+    return real(*a, **k)
+views.person = counted                               # only to find frames with people; it draws nothing itself
+plain = []
+for t in cands[:8]:
+    n[0] = 0
+    im = pic(t)
+    if n[0]:
+        plain.append((t, np.asarray(im.convert('RGB'))))
+    if len(plain) == 2:
+        break
+views.person = real
+if OLD:                                              # the old way: handcheck's paste-back taken out
+    src = textwrap.dedent(inspect.getsource(H.install)).replace('img.paste(keep, (0, 0))', 'pass')
+    assert 'pass' in src
+    exec(compile(src, H.__file__, 'exec'), vars(H))
+preflight.install_probes(F)                          # exactly as the render draws a checked frame
+out = []
+for t, p in plain:
+    HC.frame_begin()
+    cover.begin('read')
+    try:
+        q, rec = preflight.probe(t, pic)
+    finally:
+        cover.end()
+    HC.frame_end(t)
+    if q is None:
+        out.append([t, -1, 0])
+        continue
+    q = np.asarray(q.convert('RGB'))
+    out.append([t, int((q != p).any(axis=2).sum()), int(p.shape[0] * p.shape[1])])
+OUT(out)
+'''
+
+
+def _film_now():
+    """(film name, module, folder to draw in): the film in production (started, not ended, not in the freeze
+    registry), or with none, the newest film; a finished one is drawn from its saved copy (freeze.worktree)."""
+    import freeze
+    import kitfilm
+    reg = freeze.load()
+    rows = kitfilm.rows()
+    ended = {r[0] for r in rows if r[1] == 'end'}
+    started = [r[0] for r in rows if r[1] == 'start']
+    live = [f for f in started if f not in ended and f not in reg]
+    name = (live or started)[-1]
+    if name in reg:
+        return name, reg[name]['module'], freeze.worktree(name)
+    return name, name.replace('-', '_'), os.path.dirname(HERE)
+
+
+@test
+def checks_never_change_the_picture():
+    """Dumbsday lessons 7 (Sam's Y, 21 Dec): Thor's cape went over his front in every animatic (checks on) and never in
+    stills (Sam's note twice): the hand check's redraw painted onto the real picture. Fixed in handcheck only; this
+    guards every check: frames with people from the film in production drawn twice in one process, both with turned
+    heads installed, plain first, then exactly as the render draws a checked frame (the probes, cover's read, the
+    body check on): pixel-identical. The old way (handcheck's paste-back taken out) must differ."""
+    name, module, root = _film_now()
+    head = ('import sys, os, json\nMODULE = %r\nOLD = %%s\n'
+            'def OUT(v):\n    print("OLDWAY " + json.dumps(v), flush=True)\n' % module)
+    runs = {k: subprocess.Popen([sys.executable, '-c', head % old + _PICTURE_PAIR], cwd=root, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True) for k, old in (('now', False), ('old', True))}
+    got = {}
+    for k, p in runs.items():
+        so, se = p.communicate(timeout=1800)
+        line = next((ln for ln in so.splitlines() if ln.startswith('OLDWAY ')), None)
+        got[k] = json.loads(line[7:]) if line else (se.strip().splitlines() or ['no output'])[-1]
+    bad = []
+    for k in ('now', 'old'):
+        if not isinstance(got[k], list) or not got[k]:
+            bad.append(f'COULD NOT TEST ({k}, {name}): {got[k] if not isinstance(got[k], list) else "no frame with people"}')
+    if bad:
+        return False, '; '.join(bad)
+    now = [f'{t:.2f} s: {d} px' for t, d, _ in got['now'] if d]
+    old = [f'{t:.2f} s: {d / max(n, 1):.2%}' for t, d, n in got['old'] if d]
+    if now:
+        bad.append(f'the checks changed the picture ({name}): ' + ', '.join(now))
+    if not old:
+        bad.append(f'the old way changed nothing either ({name}): the red proof proves nothing')
+    return not bad, '; '.join(bad) or (f'{name} at {", ".join(f"{t:.2f} s" for t, _, _ in got["now"])}: identical '
+                                       f'with checks on; the old way: {", ".join(old)} differ')
