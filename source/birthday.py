@@ -54,6 +54,21 @@ PF.MOODS.update({   # the dance faces (the kit's house moods: brows, lids, squin
 })
 CAST = PEO.install(PEO.load(NAME))
 STAFF = PEO.crowds(NAME)['staff']
+# Sam, 21 Dec: "those faces are still not recognisable ... go back to the original faces": the four use Shocking
+# Behaviour's own heads again (shocking_cast), on today's body kit; the dance moods map onto the moods those heads draw.
+import shocking_cast as _C           # noqa: E402
+_MOOD = {'sing': 'grin', 'bliss': 'grin', 'pout': 'cool', 'smug': 'cool', 'amazed': 'alarm'}
+
+
+def _orig_head(who):
+    def head(img, p, sp, t, hx, hy):
+        sp = dict(sp, mood=_MOOD.get(sp.get('mood'), sp.get('mood')), skin=_C.CAST[who]['skin'])
+        return _C.HEADS[who](img, p, sp, t, hx, hy)
+    return head
+
+
+for _who in ('farage', 'jenrick', 'tice', 'braverman'):
+    body.HEADS[_who] = _orig_head(_who)
 _STAFF = {}
 
 
@@ -360,7 +375,7 @@ S.SPOT = dict(S.SPOT)
 CAM = S.DANCE_CAM         # the original dance shot's lens, close (Sam, 21 Dec: 'the camera angle is so far away compared to the original')
 # The formation as in Shocking (Farage front centre, Jenrick middle left, Braverman middle right, Tice back left),
 # spread out so no one's arms reach a neighbour in the widest moves (V arms, slut drops).
-S.SPOT.update({'farage': (0.0, 2.75), 'jenrick': (-0.74, 3.35), 'braverman': (0.74, 3.35), 'tice': (-1.0, 4.05)})
+S.SPOT.update({'farage': (0.0, 2.75), 'jenrick': (-0.95, 3.4), 'braverman': (0.95, 3.4), 'tice': (-1.55, 4.1)})
 S.PHONE_AT = (1.12, 2.1, -135)          # the phone man further right, half out of shot, clear of Braverman
 WORKERS = [(i, X, Z, yaw) for i, (_sp, X, Z, yaw) in enumerate(S.WORKERS)]      # the same desks, kit people
 PHONE = 5
