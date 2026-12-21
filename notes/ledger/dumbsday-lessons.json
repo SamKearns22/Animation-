@@ -2791,18 +2791,19 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.24,
+   "cost": 0.5,
    "src": "estimate",
    "sid": "session_01GznaASZxgFmAKwsBoFEMyc",
-   "steps": 40,
-   "hist_k": 96,
+   "steps": 44,
+   "hist_k": 115,
    "kinds": {
-    "tool search": 26.8,
-    "running checks and tools": 1.7,
-    "app tools (chats, files sent)": 0.4,
-    "start-up reading": 44.1,
-    "Claude's words (thinking and writing)": 22.5,
-    "messages and reminders": 4.4
+    "tool search": 13.1,
+    "running checks and tools": 0.8,
+    "app tools (chats, files sent)": 1.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 41.6,
+    "start-up reading": 24.3,
+    "Claude's words (thinking and writing)": 13.3,
+    "messages and reminders": 5.7
    },
    "calls": {
     "film-file search": 0,
@@ -2812,39 +2813,44 @@
     "routine": 0,
     "renders": 0,
     "pictures": 0,
-    "other": 2
+    "other": 4
    },
    "split": {
-    "usd": 0.8777,
-    "total": 0.8777,
+    "usd": 1.833,
+    "total": 1.833,
     "floor_k": 60,
     "blocks": {
-     "start-up floor": 54.6,
-     "Claude's words": 20.4,
-     "new writes": 16.4,
-     "carried history": 8.6
+     "new writes": 57.8,
+     "start-up floor": 26.8,
+     "Claude's words": 10.7,
+     "carried history": 4.7
     },
     "origins": {
-     "start-up floor": 54.6,
-     "Claude's words": 27.9,
-     "result: tool search": 12.0,
-     "messages and reminders": 5.4
+     "cache re-write": 45.9,
+     "start-up floor": 26.8,
+     "Claude's words": 14.7,
+     "messages and reminders": 6.3,
+     "result: tool search": 5.9,
+     "result: other": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 54.6,
-     "commands": 12.9,
-     "thinking": 7.9,
-     "reading kit code": 6.2,
-     "our hooks (start-up, checks after each step)": 5.1,
-     "writing code": 4.0,
-     "running checks and tools": 1.9,
-     "writing notes": 1.9,
-     "reading notes": 1.8,
-     "messages to Sam": 1.2,
-     "start-up and handover tools": 1.1,
-     "small shell commands (listing, moving, copying)": 0.7,
-     "git and saving": 0.4,
-     "the app's notices and reminders": 0.3
+     "memory lapses (re-paying for the whole chat)": 45.9,
+     "start-up reading (rules, tools, first files)": 26.8,
+     "commands": 6.3,
+     "thinking": 3.9,
+     "the app's notices and reminders": 3.6,
+     "reading kit code": 3.0,
+     "our hooks (start-up, checks after each step)": 2.6,
+     "writing code": 1.9,
+     "running checks and tools": 1.0,
+     "messages to Sam": 1.0,
+     "writing notes": 0.9,
+     "reading notes": 0.9,
+     "helper and chat prompts": 0.8,
+     "start-up and handover tools": 0.5,
+     "app tools (chats, files sent)": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "git and saving": 0.2
     },
     "leftover": 0.0
    },
@@ -2856,15 +2862,15 @@
      [
       "notes/dumbsday-lessons.md",
       1.4,
-      0.0108
+      0.0114
      ],
      [
       "source/kittests_bob.py",
       1.4,
-      0.0104
+      0.0109
      ]
     ],
-    "base_pct": 27.0
+    "base_pct": 14.2
    },
    "search": {
     "show": 0,

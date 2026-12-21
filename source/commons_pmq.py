@@ -38,7 +38,7 @@ import commons_box as K                                                         
 CAM = 3
 LENS = 0.61          # camera 3 lens x this: about 1.15 m of height at his distance, his belt to above the heads behind him (the stills)
 #                      lens chat 3 solved from his real head size fills the frame with the kit's bigger head)
-STAND = (-1.45, 0.72)
+STAND = (-1.38, 0.72)   # up against the table, as commons_box (Sam's photos, note 20)
 FACING = 90.0        # towards the Opposition, square to camera 3 (straight across the table)
 FPS = 12
 READ = ("It is a new direction based on a different theory of change")
@@ -91,13 +91,18 @@ def _setup():
 CAM_Y = 2.6          # m: a little above his eye line, as the 17 Dec stills look at him (camera 3 as
 #                      chat 3 placed it, 4.4 m up and looking down 24 degrees, put a seated Healey as high as the
 #                      standing PM and the box across the frame's lower half)
-AIM_Y = 1.62         # m: the frame's foot at his belt, the box just below it, as camera 3 cuts on 17 Dec (115300)
+AIM_Y = 1.30         # m (x CS.PEOPLE): the frame's foot just under the box top, his hands and the folder on it in
+#                      frame, as Sam's camera 3 photo (references/commons/pm-at-box-sam/2; note 20: "not leaning on a
+#                      physical desk"); was 1.62, the box below the frame
 
 
 def cam():
+    """Camera 3 framed on him: its height and aim scale with him (CS.PEOPLE: build chat 15, the PM at the room's
+    size; at the full size's 1.62 m aim he dropped to the frame's foot, cut at the chest)."""
     from sets import Cam
     x, y, z, yaw, pitch, f = CS.CAMS[CAM]
-    return Cam((x, CAM_Y, z), (STAND[0], AIM_Y, STAND[1]), f * 1920 / 1080 * LENS)
+    k = CS.PEOPLE
+    return Cam((x, CAM_Y * k, z), (STAND[0], AIM_Y * k, STAND[1]), f * 1920 / 1080 * LENS)
 
 
 def _sm(t, a, b):
@@ -113,7 +118,7 @@ def beats(t):
     return dict(read=1.0 - up, up=up, palms=t - t_palms)
 
 
-def hands_px(cm, half=0.28):
+def hands_px(cm, half=0.15):   # 0.30 m apart, inside his shoulders at the room's size, on the folder (Sam's photos)
     """Where the camera draws his two palms on the box's top, either side of his papers, each hand on its own side of
     the picture (the kit's 'R' is the picture's right at a front view: with them the other way round his forearms
     crossed over his belly)."""
@@ -202,9 +207,10 @@ def background(cm):
         for p in row:
             X = cm.project((p[2], p[3] + 1.0, p[4]))[0][0]
             i = sorted(cast).index(p)
-            eyes = (dict(lid4=0.5, look=0.0) if i % 3 == 0 and cast[p] is not hc['healey'] else   # reading their papers
+            pose = 'upright' if cast[p] is hc['healey'] else CC.pose_for(i)   # the crowd mix (Sam's Y, build chat 15)
+            eyes = (dict(lid4=0.5, look=0.0) if 'reading' in pose else   # reading their papers
                     dict(look=max(-0.8, min(0.8, (540.0 - X) / 350.0))))   # the rest look at him (17 Dec stills), not at us
-            CC.put_on_bench(img, cm, dict(cast[p], **eyes), p[2], p[3], p[4], 90.0)
+            CC.put_on_bench(img, cm, dict(cast[p], **eyes), p[2], p[3], p[4], 90.0, pose=pose, speaker=STAND)
         if k > 0:
             only = {(-1, k - 1)}
             draw_parts(img, cm, CS.bench_rows(only) + CS.bench_end_posts(only), per_pixel=True)

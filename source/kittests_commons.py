@@ -7,6 +7,8 @@
   hands_onto_side_on() .......... contact by screen from the side: the PM's palms land on the despatch box drawn in
                                   front of him (hands_onto moved only the body's x, so side on they stayed at his chest)
 
+  turned_glasses_flat_frame ..... turned, the glasses are a flat frame that foreshortens, not laid round the cheek
+                                  (Sam's note 20, build chat 15)
   crowd_mix_sits_on_the_bench ... the crowd's poses (Sam's Y, build chat 15) pass the sitting kit's checks on the
                                   bench; about a third read; the PM at the room's size
 
@@ -85,6 +87,28 @@ def glasses_not_goggles():
         if outer > L['fw'] * 0.5 * 0.95 or outer < L['ecx'] + ew * 0.5:
             bad.append(f"{who}: rim {outer:.3f}, face {L['fw'] * 0.5:.3f}, eye corner {L['ecx'] + ew * 0.5:.3f}")
     return not bad and n > 0, f'{n} heads with glasses; ' + ('; '.join(bad) or 'every rim inside the face, outside the eye')
+
+
+@test
+def turned_glasses_flat_frame():
+    """Sam's note 20 (20 Dec, "bad glasses", photos references/commons/pm-at-box-sam/1, 3, 4): turned, the frame is a
+    flat plane in front of the eyes (facehouse_c._Plane, turnhead.TurnFace.plane), so the near lens foreshortens as the
+    head turns; laid on the skin it wrapped round the cheek to the ear (goggles). The PM's near lens, against its
+    front-on width: at most 0.70 at 75 degrees and 0.45 side on (on the skin: 0.87 and 0.63)."""
+    import commons_box as K
+    import turnhead as TH
+    import facehouse as FC
+    sp = K._pm()
+    L, prof, w = TH.PEOPLE[FC._turn_person(sp)].build(sp)
+    half, ew, ey = L['ecx'], L['ew'], L['eye_y']
+
+    def near(yaw):
+        f = TH.TurnFace(0, -150, yaw, L, prof, w)
+        g = FC._Plane(f, max(f.front_z(s * half, ey) for s in (-1, 1)) + FC.LENS_OUT)
+        return max(abs(g(s * (half + 0.6 * ew), ey)[0] - g(s * (half - 0.6 * ew), ey)[0]) for s in (-1, 1))
+    w0 = near(0)
+    r = {yaw: near(yaw) / w0 for yaw in (75, 90)}
+    return r[75] <= 0.70 and r[90] <= 0.45, 'near lens against front: ' + ', '.join(f'{k}: {v:.2f}' for k, v in r.items())
 
 
 @test

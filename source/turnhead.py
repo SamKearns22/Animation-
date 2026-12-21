@@ -307,6 +307,19 @@ class TurnFace:
         X, Y, _ = self.screen3(float(x), v2 + (v - vv if not held else 0.0) + self.jaw_dy(u, v), z)
         return (self.cx + X * H, self.top + Y * H)
 
+    def plane(self, u, v, z):
+        """Screen point of a FLAT thing in front of the face (a pair of glasses' frame): across at front-design u
+        (the ring's x there), down at v, at the depth z (head units) for every point, so it turns as a flat plane
+        and foreshortens (Commons build chat 15, Sam's note 20: lenses laid on the skin wrapped round the cheek to the
+        ear when turned: goggles)."""
+        x, _ = self.ring(self.psi(max(-self.a(v), min(self.a(v), u)), v), v)
+        X, Y, _ = self.screen3(float(x), v + self.jaw_dy(u, v), z)
+        return (self.cx + X * H, self.top + Y * H)
+
+    def front_z(self, u, v):
+        """The face's surface depth at front-design (u, v) (head units, + towards the face)."""
+        return float(self.ring(self.psi(u, v), v)[1])
+
     jaw = None          # acting chat 5: faces.Jaw, the dropped jaw (set by draw for a kit face that opens its mouth)
 
     def jaw_dy(self, u, v, psi=None):

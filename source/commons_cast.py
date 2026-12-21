@@ -47,7 +47,16 @@ def cast(variant, who=ORDER):
         if n not in FINISHED and not (filed and variant == PICKS.get(n)):   # the pick as filed (its measured brows);
             e['house_kw'] = dict(e.get('house_kw', {}), src=SRC, variant=variant)   # the other two from the tool's folder
         out[n] = people.person(e)
+        if TURNED_HAIR.get(n) and out[n].get('kit_house'):
+            out[n]['kit_house'] = dict(out[n]['kit_house'], **TURNED_HAIR[n])
     return out
+
+
+TURNED_HAIR = {'burnham': dict(top_nape=0.0, top_band=0.05)}
+#  Sam's note 20 (20 Dec, build chat 15), with his photos (references/commons/pm-at-box-sam): turned, the PM's dark
+#  top ran down the back to the nape over the grey sides in one hard line (a helmet). His back and sides are short and
+#  grey, the darker hair on top: the dark top stops at the crown (top_nape), shading into the grey through a band
+#  (top_band). Only the turned drawing changes (his front is Sam's finished head); only this film's cast.
 
 
 def tile(sp, yaw=0.0, T=360):

@@ -811,12 +811,11 @@ Sam's answers (row 18), in order:
    They were started before the per-body lean: a few leaning-back MPs in them lean 22 instead of 20-25 degrees.
 2. The PM at the room's size: commons_box.place (used by both box tests, commons_box side on and commons_pmq front
    on) now draws him at CS.PEOPLE. Hands still land on the box within about a pixel (kittest hands_onto_side_on).
-   The box test was NOT redone and NOT sent: Sam's note 20 (below) came first and names what is wrong with it;
-   the half-drawn v4 clip was stopped and deleted.
+   The box test was then held for Sam's note 20 (below) and redone after it (v4).
 3. N: heads stay the standard size (nothing done).
 
 ### The PM, Sam's note 20 (20 Dec), with his four photos (references/commons/pm-at-box-sam/1-4)
-Causes found (not yet fixed):
+Causes found (fixed below, "Note 20 fixed"):
 - **Not leaning on a physical desk:** the box's top is 1.05 m (table 0.80 + box 0.25, real, measured on Badenoch).
   Our PM at the room's size: belt 0.69 m, elbow 0.87, shoulders 1.14. The box top is at his shoulders, so his hands
   reach UP to it. Sam's photos: the box top at his belt, arms straight down to it when he leans, upright behind it.
@@ -846,7 +845,36 @@ against the photos). The Opposition leader at the other box (long hair, the mirr
 from eye height; seated bodies seen from above need learning first: 1-2 chats. Then a silent scene: beat sheet
 (Sam agrees it), animatic, final: 2-3 chats. In all about 8-10 chats.
 
+### Note 20 fixed (Sam: "Continue with this work until complete"; question 1 unanswered, my pick Y taken)
+- The Table, the clerks' end and the boxes at two thirds of the real heights (commons_set FURNITURE = 2/3: table 0.53,
+  box top 0.70 m = his belt). The cameras were not re-solved (they look at the room, not at the Table's height).
+- The box: dark oak (OAK read as card on camera 3), the brass corner bands stop under the rim (they ran over the top
+  like parcel tape), the speaker's open red folder with two white pages on the stand (Sam's photos).
+- Him at it: STAND x -1.38 (up against the Table's edge; at -1.45 his near hand could not reach the lowered box side
+  on), palms at the box's near edge, leaning 15 reading and 20 leaning in (photo 4). kittest hands_onto_side_on
+  passes (misses 1.7 / 0.3 px). commons_crowd.SPEAKER follows him.
+- The glasses turned: a flat frame at the eyes' depth plus LENS_OUT, curving back LENS_WRAP at the sides
+  (turnhead.TurnFace.plane, front_z; facehouse_c._Plane); the arms run from the frame to the skin at the ear. New
+  kittest turned_glasses_flat_frame (near lens against front: 0.63 at 75 degrees, 0.39 side on; on the skin it was
+  0.87 and 0.63).
+- His hair turned: commons_cast.TURNED_HAIR (this film's cast only): a mid-grey band under the dark top instead of
+  the grey helmet with a flap.
+- Camera 3 (commons_pmq): its height and aim scale with CS.PEOPLE; AIM_Y 1.30 puts his hands and the folder on the
+  box in frame, as Sam's camera 3 photo (2). Hands 0.30 m apart (inside his shoulders). The people behind him sit in
+  the crowd mix (pose_for, heads to him).
+- Box test v4 rendered (animations/commons-pm-box-test-v4.mp4) and the comparison sheets redrawn.
+- NOT fixed: the side-on jaw hangs long with no underside. It is every person's turned profile (turnhead TEMPLATE
+  front/back/chin), not his: a kit-wide change, asked Sam.
+- Seen and left: the folded-arms MPs show the clutching hand's half disc at each side from the front (the passed
+  standing arms-folded look, Terfwarts note 9); the palms-up gesture from the front shows two round palms on the chest
+  (as v3, the passed acting set).
+
+- The end check (handover.py) fixed twice: it read the Commons notes table's "should have caught" from the films'
+  sixth column (now from the header, caught_column), and it read the app's own summary of a full chat as Sam's asks
+  (now skipped). The handover kit tests: 27 pass; facehouse_whole_head and facehouse_walliams_kit_person fail, and
+  fail the same at 4d71b6523 (before this chat's face changes): red since another chat after 18 Dec, not this one.
+
 ### Next chat (build chat 16; Opus, high)
-After Sam's answers: the PM's note 20, in the order above (box height per his answer 1, glasses as a flat frame,
-hair and face turned, leaning, framing), then his box test redone (commons_pmq, at the room's size) and judged
-against references/commons/pm-at-box-sam before sending.
+Sam's answers to this chat's questions first (the jaw for every turned head; the box test v4). Then the estimate's
+order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high
+cameras (1, 2, 8), then a silent scene's beat sheet.

@@ -125,7 +125,7 @@ def seated_pose(sp, f, name='upright'):
 
 
 TURN_MAX = 70.0       # degrees: the most an MP's head turns from the body towards the speaker (more reads as owl-like)
-SPEAKER = (-1.45, 0.72)   # (x, z) m: who is speaking, the heads turn to it (default the PM at the government box,
+SPEAKER = (-1.38, 0.72)   # (x, z) m: who is speaking, the heads turn to it (default the PM at the government box,
 #                           commons_box.STAND)
 
 
