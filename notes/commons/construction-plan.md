@@ -895,6 +895,40 @@ few pixels at full size); TEMPLE_EASE_YAW 100 kept (75 changed nothing).
 Reds seen, all red before this chat (checked at 30cb57da2): turned_curves (no module sheet_solid),
 turned_smile_widens (its fake face has no .th), long_hair_one_piece, back_neck_flares (marked out of date 20 Dec).
 
+### The test scene (Sam, 21 Dec: "keep going until you have a test animatic of all our camera angles characters and scenes")
+Sam no longer wants to be asked before each step: build on, send the animatic. One silent scene (mouths move on the
+real words of 17 Dec, Hansard; no voice), every one of the twelve cameras, every character. Three parts:
+| # | Cam | Secs | What happens (words from the record) |
+|---|---|---|---|
+| 1 | 2 | 3.0 | the whole chamber full, every head on the PM at the box |
+| 2 | 5 | 3.0 | the Speaker in his chair looks up from his papers: "The Prime Minister." |
+| 3 | 1 | 3.0 | the big opening from the Speaker's end: the PM at the box, the packed government benches |
+| 4 | 3 | 6.4 | the PM reads, looks up: "...not trickle down, but power up." (commons_pmq) |
+| 5 | 6 | 3.0 | the government front bench, low and wide: Healey chin on hand, the PM at the box |
+| 6 | 9 | 3.0 | along the government bench: the PM's hand swept across at the Opposition (commons_box) |
+| 7 | 8 | 3.0 | high corner: the Opposition leader now at her box, the PM sat down |
+| 8 | 4 | 5.0 | the Opposition leader: "Hope is just a vibe. You cannot run a country on vibes." |
+| 9 | 7 | 3.0 | her front bench from the government side, three-quarter: "...Tax for Britain." |
+| 10 | 10 | 2.5 | the PM from low at the side, seated, heckling: "Point scoring!" |
+| 11 | 5 | 4.0 | the Speaker stands, hand out: "Order. When I stand up, you sit down, please." |
+| 12 | 11 | 3.0 | a party leader standing on his bench beyond the gangway, paper in hand |
+| 13 | 12 | 3.0 | a backbencher standing: "How will this all be paid for?" |
+| 14 | 2 | 3.0 | the whole chamber again: he sits, the next MPs bob up |
+How it is drawn (commons_scene): each camera's plate (the room, the Table and the seated crowd) drawn once with a
+depth for every pixel; the people who move are drawn each frame and hidden by whatever is nearer (benches, the Table,
+other MPs) from any camera, the box speakers' hands on the box by the kit's middle layer (commons_box's way).
+
+### The test scene: where it stopped (Sam: "Hold off for now. Pause", 21 Dec)
+Built (source/commons_scene.py): all 14 shots framed for the tall picture (the TV lenses framed the wrong thing);
+every shot's background with the crowd drawn once with a depth per pixel (source/data/commons_scene/, not in git:
+rebuilt by `commons_scene.py plates`); the PM and the Opposition leader at their boxes (either side, any camera);
+the Speaker in his chair with the gown worked out over the whole scene (sits, looks up, stands for "Order", sits);
+the PM heckling seated; the two standing MPs. Stills looked at: shots 1, 2, 4, 7, 8, 10, 11, 12, 13, 14 read right.
+Open: (1) place_standing now sizes a standing person from distance (a high camera shrank the standing MP); it
+made the PM on camera 3 bigger than Sam's box test v4: keep the old sizing for the box speakers, or re-frame;
+(2) the gown's checks flag a 7% sleeve stretch at "Order" and 1.5 cm of drift while the arm is held out: look at
+them in motion; (3) shots 3, 5, 6, 9 not yet looked at with people; (4) no animatic rendered yet.
+
 ### Next chat (build chat 16; Opus, high)
 Sam's answer to this chat's last question first (go on to the Opposition leader: Y/N). Then the estimate's
 order: the Opposition leader at the other box, the Speaker standing, seated bodies seen from above for the high
