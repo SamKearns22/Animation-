@@ -2536,66 +2536,80 @@
    "chat": "2685e282",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 5,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.05,
+   "cost": 0.43,
    "src": "estimate",
    "sid": "session_01GznaASe5j44VVKDPaHngtm",
-   "steps": 8,
-   "hist_k": 70,
+   "steps": 73,
+   "hist_k": 152,
    "kinds": {
-    "tool search": 12.1,
-    "routine": 1.2,
-    "tool lookups": 0.7,
-    "app tools (chats, files sent)": 1.8,
-    "start-up reading": 67.9,
-    "Claude's words (thinking and writing)": 12.6,
-    "messages and reminders": 3.7
+    "film-file search": 9.9,
+    "tool search": 10.0,
+    "page.py": 0.8,
+    "routine": 1.6,
+    "renders": 4.1,
+    "pictures": 5.1,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.6,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "start-up reading": 27.5,
+    "Claude's words (thinking and writing)": 27.3,
+    "messages and reminders": 12.8
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 5,
+    "film-file search": 11,
+    "tool search": 28,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 2
+    "page.py": 2,
+    "routine": 5,
+    "renders": 8,
+    "pictures": 10,
+    "other": 4
    },
    "split": {
-    "usd": 0.1909,
-    "total": 0.1909,
+    "usd": 1.5784,
+    "total": 1.5784,
     "floor_k": 60,
     "blocks": {
-     "start-up floor": 68.8,
-     "new writes": 19.6,
-     "Claude's words": 10.2,
-     "carried history": 1.4
+     "start-up floor": 33.4,
+     "Claude's words": 23.4,
+     "new writes": 23.1,
+     "carried history": 20.1
     },
     "origins": {
-     "start-up floor": 68.8,
-     "Claude's words": 12.8,
-     "result: tool search": 7.6,
-     "result: other": 6.7,
-     "messages and reminders": 3.7,
-     "result: routine": 0.2
+     "start-up floor": 33.4,
+     "Claude's words": 33.2,
+     "messages and reminders": 15.6,
+     "result: pictures": 7.4,
+     "result: tool search": 3.9,
+     "result: film-file search": 3.0,
+     "result: other": 2.1,
+     "result: page.py": 0.6,
+     "result: renders": 0.5,
+     "result: routine": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 68.8,
-     "commands": 9.8,
-     "tool lookups": 6.3,
-     "our hooks (start-up, checks after each step)": 3.7,
-     "start-up and handover tools": 2.9,
-     "reading guides": 2.3,
-     "messages to Sam": 2.2,
-     "reading notes": 1.9,
-     "thinking": 0.9,
-     "reading kit code": 0.4,
-     "app tools (chats, files sent)": 0.4,
-     "renders": 0.2,
-     "git and saving": 0.1,
-     "background-job notices": 0.1
+     "start-up reading (rules, tools, first files)": 33.4,
+     "thinking": 14.7,
+     "commands": 12.0,
+     "the app's notices and reminders": 10.1,
+     "looking at pictures": 7.4,
+     "our hooks (start-up, checks after each step)": 5.0,
+     "messages to Sam": 3.6,
+     "reading film code": 3.0,
+     "tool lookups": 2.0,
+     "writing code": 2.0,
+     "start-up and handover tools": 1.6,
+     "renders": 1.4,
+     "writing notes": 0.9,
+     "reading notes": 0.7,
+     "reading guides": 0.7,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "background-job notices": 0.5,
+     "reading kit code": 0.3,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -2604,21 +2618,26 @@
     "work_step": 3,
     "work_pct": 0.03,
     "reads": [],
-    "base_pct": 22.3
+    "base_pct": 27.8
    },
    "search": {
-    "show": 0,
+    "show": 2,
     "film": {
-     "no show": 0
+     "before show": 1,
+     "miss": 7,
+     "after show": 3
     },
     "other": {
-     "other": 2,
-     "shared:handover.py": 1,
-     "film notes": 1,
-     "guides": 1
+     "other": 16,
+     "shared:handover.py": 2,
+     "film notes": 5,
+     "guides": 1,
+     "shared:finish.py": 2,
+     "shared:limits.py": 1,
+     "shared:still.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -2664,10 +2683,316 @@
       "sleep 30; tail -c 300 /tmp/final.log; ps aux | grep birthday.py | head -3; uptim",
       "",
       777
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "[b]irthday.py final",
+      "",
+      256
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/birthday-clean.mp4",
+      "[b]irthday.py final",
+      "",
+      528
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "PROGRESS",
+      "",
+      580
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "sed -n 17,30p /tmp/final.log | cut -c1-900",
+      "",
+      1250
+     ],
+     [
+      13,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "rule 62",
+      "",
+      2648
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "notes/birthday.md source/birthday.py",
+      "caption\\|subtitle\\|lyric",
+      "",
+      133
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      190
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "source/data/birthday-clean.mp4.*.json source/data/world",
+      "git add source/data/birthday-clean.mp4.*.json source/data/world && git commit -q",
+      "",
+      102
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git rebase origin/claude/c",
+      "",
+      130
+     ],
+     [
+      19,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "nocaps\\|caption_at",
+      "",
+      1286
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; ls animations/birthday-vertical.mp4 2>&1 | tail -1",
+      "",
+      884
+     ],
+     [
+      23,
+      "film",
+      "miss",
+      "source/lying_flat.py source/birthday.py",
+      "face\\|head",
+      "",
+      3712
+     ],
+     [
+      27,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg /tmp/claude-0",
+      "",
+      28
+     ],
+     [
+      32,
+      "film",
+      "miss",
+      "source/birthday.py",
+      "git status --short | head -3; tail -4 source/birthday.py",
+      "",
+      37
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "sleep 90; ls -la /home/user/Animation-/animations/birthday-vertical.mp4 2>&1; ta",
+      "",
+      699
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "notes/birthday.md",
+      "^## Notes",
+      "",
+      917
+     ],
+     [
+      40,
+      "other",
+      "film notes",
+      "notes/birthday.md",
+      "^|",
+      "",
+      368
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "notes/birthday.md",
+      "awk 'NR>=43 && /^\\|/ {l=NR} NR>43 && !/^\\|/ && l {print l; exit}' notes/birthday",
+      "",
+      2
+     ],
+     [
+      42,
+      "other",
+      "shared:handover.py",
+      "notes/birthday.md source/handover.py",
+      "re.split",
+      "",
+      614
+     ],
+     [
+      43,
+      "other",
+      "film notes",
+      "notes/birthday.md",
+      "git add notes/birthday.md && git commit -q -m \"Birthday notes: row 6 (lying face",
+      "",
+      99
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      30
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "notes/logs",
+      "git add -A notes/logs && git commit -q -m \"Handover log Co-Authored-By: Claude S",
+      "",
+      83
+     ],
+     [
+      47,
+      "film",
+      "miss",
+      "source/birthday.py",
+      "CUT\\b\\|CUT =\\|FALLS =\\|DANCE LOSERS\\|def neon_layer\\|NEON_\\|SIGN_",
+      "",
+      2060
+     ],
+     [
+      50,
+      "film",
+      "miss",
+      "source/birthday.py",
+      "sed -n 447,480p source/birthday.py; sed -n 520,600p source/birthday.py",
+      "",
+      5971
+     ],
+     [
+      53,
+      "film",
+      "miss",
+      "source/birthday.py",
+      "def stumble",
+      "",
+      3867
+     ],
+     [
+      54,
+      "film",
+      "miss",
+      "source/birthday.py source/shocking.py",
+      "SPOT",
+      "",
+      2264
+     ],
+     [
+      55,
+      "film",
+      "miss",
+      "source/birthday.py source/shocking.py",
+      "cam3 *=\\|CAM *=\\|CAM3D\\|def make_person",
+      "",
+      1468
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "cd source && python3 - <<'E' 2>&1 | tail -12 import birthday as b for xz in [(0,",
+      "",
+      659
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -12 import birthday as b, numpy as np for t in (b.CU",
+      "",
+      709
+     ],
+     [
+      58,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "cd /home/user/Animation- && python3 source/still.py birthday 28.8 2>&1 | tail -2",
+      "",
+      74
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/birthday.py",
+      "def main",
+      "",
+      483
+     ],
+     [
+      63,
+      "film",
+      "after show",
+      "source/birthday.py",
+      "sed -i 's/_font(165 if li == 0 else 155)/_font(140 if li == 0 else 132)/; s/70 +",
+      "",
+      586
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "span",
+      "",
+      709
+     ],
+     [
+      67,
+      "film",
+      "after show",
+      "notes/birthday.md source/birthday.py",
+      "sed -i '/^| 6 | dance | 27-30/a | 7 | dance | 28.8 | \"Small half second delay be",
+      "",
+      130
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 5
   }
  ],
  "checks": {}
