@@ -171,9 +171,8 @@ Each has a kittest in source/kittests_dumbsday_lessons.py that puts the old way 
 ## Where things stand (the ONE handover)
 - **Sam, 20 Dec: "Y to all. Once verified fixed and functional, run this exercise again."** Run 2 done (chat 3, below);
   result sent to Sam with two new points (6, 7). **Sam, 21 Dec: "Y" to Q1 (build both in one tool chat).**
-- **Next: chat 4 (Opus, medium; tool job, ledger name dumbsday-lessons): build points 6 and 7**
-  exactly as written in notes/learn/dumbsday-lessons/run2/suggestions-final.md (each fix, its reach and cost, its
-  kittest with the old way as red; the proofs and scripts are beside it). Run only the tests the change touches.
+- **Chat 4 built points 6 and 7 (below); both kit tests green with the old way red; 18 touched tests green.**
+  Next: nothing left of this job but telling Sam; the full kit run waits for the work's end (`--work-done`).
 - Still open, told to Sam: 29 kit tests red and only marked out of date (chat 2d's list); knee_one_shape real (seated
   legs job); Grand Theft Autism's freeze check says LOOK; Coplifting not drawn (its save e9ea63a72 is not in this copy).
 - **Read:** this file ("Chat 3" and this section); guides/job-packs.md "A tool job".
@@ -214,3 +213,19 @@ round 2: one, fresh; round 3: one, on point 6 alone). Final text, proofs and scr
 - Found, not this job's: the Override logger saved two helper agents' reports (they quoted the word) as Sam's
   "Override" lines in notes/logs/overrides.log (removed by hand): it should skip <agent-message> turns, as the
   message saver skips robot turns.
+
+## Chat 4 (21 Dec, session_01GznaATsyRPrEpL55HPkvVq, Opus): points 6 and 7 built
+- 6: hookcheck.faults reads faces, held things and words from the drawing whenever the film has a picture; a film's
+  own KEEP_CLEAR only adds; no picture: unchanged (list only; no list = COULD NOT TEST); drawing gives nothing: own
+  list still checked plus the COULD NOT TEST line. faults(film, hook) takes the Hook Text actually put on;
+  hookcheck.flags_hook turns finish.py's words and flags into it; finish.py passes it to hookcheck and
+  cover.readable_faults (typed or HOOK). The read is kept in $FILM_CACHE/hookread/, keyed by film_engine._code_print +
+  film + Hook Text + place + span. ready.py on the same rule. Template's `KEEP_CLEAR = []` deleted; guides/satire.md
+  line updated. Kittest hook_text_reads_the_drawing (7 s; old hookcheck/finish from 044bdf057 by git show: "clear",
+  typed never checked).
+- 7: kittest checks_never_change_the_picture (kittests_dumbsday_lessons): the film in production (kitfilm start rows,
+  no end, not in the freeze registry; else the newest, from its saved copy) drawn in its own process, turnhead on,
+  plain first at the first 2 shot middles with people, then install_probes + probe inside cover.begin('read') with
+  BODYCHECK=1 and HC.frame_end: pixel-identical. Old way (handcheck's paste-back taken out, as probeold.py) run in
+  parallel. Result: Dumbsday 3.25 s and 9.38 s identical; old way 1.49% at 3.25 s. ~2 min.
+- Touched tests (touch.py on the diff): 18 green.

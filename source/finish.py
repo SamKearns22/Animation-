@@ -273,7 +273,8 @@ def main():
     hook, extra = hook or ftext, extra or fflags
     if hook:                                       # rule 75: the Hook Text check on every animatic and final
         import hookcheck
-        faults = hookcheck.faults(film) if (hook, extra) == (ftext, fflags) else []
+        faults = hookcheck.faults(film, hookcheck.flags_hook(hook, extra))   # the Hook Text actually put on, typed
+        #   or the film's (Dumbsday lessons 6, 21 Dec: a typed one was never checked yet printed "clear")
         for f in faults:
             print('HOOK TEXT FAULT: ' + f)
         faults = _left(film, name[0], faults, named)          # named-lines: each line its own written answer
@@ -290,8 +291,8 @@ def main():
     elif os.path.exists(side):                      # Text on the frames the render actually drew (its boxes, kept beside
         import json                               # the clean video), never re-drawn from the code
         with open(side) as fh:
-            rfaults = cover.readable_faults(film, json.load(fh), film.HOOK if hook and (hook, extra) == (ftext, fflags)
-                                            and hasattr(film, 'HOOK') else None)
+            import hookcheck
+            rfaults = cover.readable_faults(film, json.load(fh), hookcheck.flags_hook(hook, extra) if hook else None)
     elif name[0].endswith('_story'):               # rule 96 (Sam, 2 Dec): a story post is cut from a finished film, no new checks
         rfaults = []
     else:
