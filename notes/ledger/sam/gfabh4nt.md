@@ -16,3 +16,9 @@ Have you analysed all our tools such as how you see our films, how you build com
 All our used tools please
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-22T23:29:41
+Rewrite the plan to improve all future films we make in this style, not ones that already exist
+
+### 2026-12-22T23:31:20
+Then comprehensively list the improvements you'd make to every last process, tool and kit
+
