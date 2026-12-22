@@ -229,7 +229,8 @@ _For the end of every chat (the handover and the next chat):_
 ### Models and chats
 - **Models by stage:** planning (brief, staging, questions) and building anything new: **Opus, high effort**. A round
   of my notes (deciding, fixing, clips) and building from a clear plan or sound: **Opus, medium effort**. Routine work
-  (checks, check sheet, animatic, filing, final render, sending, saving), status questions: **Sonnet**.
+  (checks, check sheet, animatic, filing, final render, sending, saving), status questions: **Sonnet 5.6, low effort**
+  (`claude-sonnet-5-6`; Sam's Y, 22 Dec).
 - **Chats open the next chat themselves (create_session), with no count:** each gets the
   handover's model, effort and its place ("chat 3"); first it checks it can save to GitHub, else it stops and tells me.
   **The Animation- project is always attached** (`source_url` of the repo, revision the main line), and the reply must
