@@ -25,3 +25,6 @@ Then comprehensively list the improvements you'd make to every last process, too
 ### 2026-12-22T23:37:23
 Y to all except fable test as we won't be using fable, we must use Opus to improve our tools.  Are these all your suggestions?
 
+### 2026-12-22T23:39:45
+Explain the new ideas now
+
