@@ -16,7 +16,6 @@ sys.path.insert(0, HERE)
 
 import body as B          # noqa: E402
 import figure as F           # noqa: E402
-import kit                   # noqa: E402
 import views as V            # noqa: E402
 from ink import INK           # noqa: E402
 
@@ -50,8 +49,7 @@ class Stage:
             z += grid
 
     def draw(self, img, cam, actors):
-        """Draw everyone, the farthest first; each with a soft contact shadow under the feet."""
+        """Draw everyone, the farthest first; each with the shadow views.person gives everyone who stands."""
         for a in sorted(actors, key=lambda a: self.room.depth(a.Z), reverse=True):
             x, y, s = self.place(a.X, a.Z)
-            kit.contact_shadow(img, cam, x, y + F.SOLE_Y * s + (a.pose or {}).get('bob', 0.0) * 0 , 300 * s)
             V.person(img, cam, x, y, s, a.sp, a.t, a.yaw, a.pose, a.head_yaw)

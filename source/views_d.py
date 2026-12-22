@@ -277,6 +277,82 @@ def plain_head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
 TAP = [None]      # cover.py sets it while recording (each part of a person as its own layer); None: no cost
 
 
+# A shadow under everyone who stands, crouches or kneels (Dumbsday V2 point 3, Sam's Y, 22 Dec: no hero had one; the only
+# shadow in the film was Doom's). Drawn by the shared person drawing itself, on the ground his own feet stand on, before
+# his body, so no film has to ask for it. Not for anyone seated, lying or in a vehicle (the seat takes the weight), nor on
+# a clear layer (the checks draw people alone there); j['ground'] = False: his film draws his own, or he has none
+# (Doom floats; a ghost).
+BEFORE_BODY = [None]           # set to True to be given the picture with his shadow on it, before his body
+GROUND_E = 0.24                # how flat the shadow lies: a step nearer the lens is this far down the picture
+SHADOW_C = (18, 14, 10)
+SHADOW_POOL, SHADOW_FOOT = 88, 150     # how dark: the wide soft pool under him; close under each foot
+
+
+def ground_points(sp, j, view_deg):
+    """[(x, y, how near the ground 0..1)] in the body's units: under each foot, and each knee that is down."""
+    line = 928.0 - j.get('bob', 0.0)               # the ground his soles stand on when he stands
+    out = []
+    for sd in 'LR':
+        fx, fy, fz = j['foot' + sd]
+        gap = line - (fy + 928.0 - ANKLE_Y)
+        (X, _), d = project((fx, 0.0, fz + 18.0), view_deg)
+        out.append((X, line + _E[0] * d, max(0.0, min(1.0, 1.0 - gap / 160.0))))
+        try:
+            kx, ky, kz = knee_of(j, sd)
+        except Exception:
+            continue
+        if line - ky < 75.0:                       # kneeling: the knee is on the ground too
+            (X, _), d = project((kx, 0.0, kz), view_deg)
+            out.append((X, line + _E[0] * d, 1.0))
+    return out
+
+
+def ground_shadow(img, cam, x, y, s, sp, j, yaw):
+    """The shadow under him, drawn on `img` before his body. Returns True if drawn."""
+    if j.get('ground') is False or sp.get('ground') is False or img.mode != 'RGBA' or _sits(j) or j.get('seated') \
+            or j.get('lap') or sp.get('seat_solid') == 'whole' or 'footL' not in j or 'footR' not in j:
+        return False
+    from PIL import ImageDraw, ImageFilter
+    view_deg, mirror = drawn_snap(yaw)
+    if view_deg in (0, 180):
+        mirror = False
+    L = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, -1 if mirror else 1)
+    pts = ground_points(sp, j, view_deg)
+    q = abs(L.S(1.0))
+    W, H = img.size
+    P = [(*L.P(a, b), k) for a, b, k in pts]
+    cx, cy = (min(p[0] for p in P) + max(p[0] for p in P)) / 2, sum(p[1] for p in P) / len(P)
+    if q < 0.02 or not (0 <= cx < W and -200 * q < cy < H + 200 * q):
+        return False
+    if img.getpixel((int(min(W - 1, max(0, cx))), int(min(H - 1, max(0, cy)))))[3] < 255:
+        return False                               # (a clear layer: a check drawing him alone, not a scene)
+    near = max(p[2] for p in P)
+    w = (max(p[0] for p in P) - min(p[0] for p in P)) / 2 + (95 + 25 * sp.get('build_w', 0.0)) * q
+    h = max(w * GROUND_E, (max(p[1] for p in P) - min(p[1] for p in P)) / 2 + 34 * q)
+    pad = int(30 * q) + 3
+    box = (max(0, int(cx - w) - pad), max(0, int(cy - h) - pad), min(W, int(cx + w) + pad), min(H, int(cy + h * 1.25) + pad))
+    if box[2] <= box[0] or box[3] <= box[1]:
+        return False
+    at = lambda a, b, c, d: [a - box[0], b - box[1], c - box[0], d - box[1]]      # noqa: E731
+    lay = Image.new('L', (box[2] - box[0], box[3] - box[1]), 0)
+    ImageDraw.Draw(lay).ellipse(at(cx - w, cy - h * 0.8, cx + w, cy + h * 1.2), fill=int(SHADOW_POOL * (0.35 + 0.65 * near)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(0.6, 9 * q)))
+    foot = Image.new('L', lay.size, 0)
+    d = ImageDraw.Draw(foot)
+    for a, b, k in P:
+        if k > 0.05:
+            d.ellipse(at(a - 62 * q, b - 15 * q, a + 62 * q, b + 20 * q), fill=int(SHADOW_FOOT * k))
+    foot = foot.filter(ImageFilter.GaussianBlur(max(0.5, 3 * q)))
+    a = np.asarray(lay, np.float32) / 255
+    a = 1 - (1 - a) * (1 - np.asarray(foot, np.float32) / 255)
+    out = Image.new('RGBA', lay.size, SHADOW_C + (0,))
+    out.putalpha(Image.fromarray((a * 255).astype(np.uint8)))
+    img.alpha_composite(out, box[:2])
+    import fixtrace
+    fixtrace.ground(img, [(a, b) for a, b, k in P if k > 0.5], (cx, cy, w, h), q)
+    return True
+
+
 def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None):
     """Draw someone facing `yaw` degrees (snapped to the nearest drawn view), neck base at world (x, y), scale s,
     in the pose `joints` (standing() if none). Returns the pose's 2D points (person units) for props and checks.
@@ -286,6 +362,9 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     LAST_TURNED.clear()                           # R7 chat 10: turned_curves_fault reads this person's only
     import limbs
     joints = BS.fit_pose(sp, joints, sys.modules['views'], B)   # R1 step 2 (new films): legs under the hem, arms round the body
+    ground_shadow(img, cam, x, y, s, sp, joints or standing(sp), yaw)
+    if BEFORE_BODY[0] is not None:                # a thing of his own to go behind him (a tail) is masked by what his body
+        BEFORE_BODY[0] = img.copy()               # paints from here on: his shadow is ground, not body
     with limbs.one_line(sp, yaw):                 # a new film's shoulder join as one part (limbs.ONE_LINE)
         if tilt is None:
             return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)

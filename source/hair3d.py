@@ -1152,6 +1152,10 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
     light = tuple(min(255, int(c + (255 - c) * 0.55)) for c in hc) + (255,)
     braid = tuple(min(255, int(c + (255 - c) * 0.3)) for c in hc) + (255,) if sum(hc) < 240 else dark
     tol = 0.03
+    # Yelena (22 Dec): where the lines run together (a parting's fan at the temple, seen turned) they piled up into a
+    # grey smudge. A line stops where it comes within a few dots of one already drawn.
+    gap = max(3, int(round(4.5 * base.w(1.3))))
+    taken = np.zeros((hz.shape[0] // gap + 2, hz.shape[1] // gap + 2), bool)
     paths, kinds = _strand_paths(S)
     if (S.cut.get('bun') or {}).get('rows'):             # (Coplifting) braided: the braid rows are the strands
         paths, kinds = [], []
@@ -1182,6 +1186,20 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
                 continue
             if len(run) < 10:
                 continue
+            if kind != 'part':
+                cells = [(int(b - y0) // gap, int(a - x0) // gap) for a, b in run]
+                free = [not taken[c] for c in cells]
+                best, i0 = (0, 0), None                   # its longest clear stretch
+                for i, ok in enumerate(free + [False]):
+                    if ok and i0 is None:
+                        i0 = i
+                    elif not ok and i0 is not None:
+                        best, i0 = max(best, (i - i0, i0)), None
+                run = run[best[1]:best[1] + best[0]]
+                if len(run) < 10:
+                    continue
+                for c in cells[best[1]:best[1] + best[0]]:
+                    taken[c] = True
             run = run[::3] + run[-1:]
             if kind == 'part' and S.cut.get('flow') == 'down':   # (long hair, 19 Dec) a parting the hair falls
                 d.line(run, fill=tuple(min(255, int(c + (255 - c) * 0.4)) for c in hc) + (255,),   # away from on both
@@ -1225,6 +1243,8 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
         _tones(img, base, f, S, x0, y0, fill, tuple(hc), cut['tones'])
     if cut.get('roots'):
         _roots(img, base, f, S, fill, tuple(hc), cut['roots'])
+    if cut.get('temples'):
+        _temples(img, base, f, S, fill, tuple(hc), cut['temples'])
     if getattr(S, 'curtain_pts', None) is not None:
         _inner_shade(img, base, f, S, hz, x0, y0, fill, tuple(hc))
     if strands:
@@ -1425,14 +1445,31 @@ def _roots(img, base, f, S, fill, hc, roots):
     """Darker roots (Dumbsday, Yelena's bleached hair): `roots` (colour, depth, part_w): one flat darker area where the
     hair leaves the skull, over the crown down to `depth` (face heights from the top) and along the side parting
     (its half width part_w), its lower edge uneven (it grows out); read off the solid, so it turns with the head."""
-    from PIL import Image
     col, depth, pw = roots
     sg = -1.0 if S.cut.get('mirrored') else 1.0
-    q = 1 - np.clip((S.V - S.v_top) / depth, 0, 1)
+    q = 1 - np.clip((S.V - S.v_top) / max(depth, 1e-6), 0, 1) if depth else np.zeros_like(S.V)   # depth 0: the parting only
     q = q * (1 + 0.6 * _lumps(sg * np.broadcast_to(S.psi[None, :], S.V.shape), S.V, 5, sdeg=14.0, sv=0.05))
     if 'part' in S.cut and pw:
         xp = S.cut['part'][0]
         q = np.maximum(q, np.exp(-((S.X - xp) / pw) ** 2) * np.clip(S.w * 3.0, 0, 1))
+    _patch(img, base, f, S, fill, col, q)
+
+
+def _temples(img, base, f, S, fill, hc, temples):
+    """The sides over and in front of the ears in their own tone (`temples`: colour or a share toward grey, the height
+    it starts at): Reed's grey temples, Thor's clipped sides. Its top edge uneven; read off the solid, so it turns."""
+    col, v0 = temples
+    if not isinstance(col, (tuple, list)):
+        col = [c + (168 - c) * col for c in hc]
+    ap = np.abs(np.broadcast_to(S.psi[None, :], S.V.shape))
+    v0 = v0 + 0.03 * _lumps(np.broadcast_to(S.psi[None, :], S.V.shape), S.V, 9, sdeg=5.0, sv=0.08)
+    q = np.clip(0.5 + (S.V - v0) / 0.04, 0, 1) * np.clip(0.5 + (ap - 54) / 6, 0, 1) * np.clip(0.5 + (122 - ap) / 10, 0, 1)
+    _patch(img, base, f, S, fill, [int(c) for c in col], q)
+
+
+def _patch(img, base, f, S, fill, col, q):
+    """One flat area of the hair in its own colour where q (over the shell's grid) is above a half."""
+    from PIL import Image
     P = S.outer[S.inside]
     val = q[S.inside]
     gx, gy, Z = _screen(base.cam, f, P)
@@ -1678,8 +1715,11 @@ for k, lock in {'a': 0.0, 'b': 0.05, 'c': -0.04}.items():
                                  smooth=170, ramp=0.03, fall=1.5)
 # Thor: sides cut very short (faded above the ears), top 5-8 cm swept up and back with a little height at the
 # front; differs: top height
-_E_FADE = [(0, -0.09), (22, -0.1), (38, -0.13), (50, -0.15), (58, -0.13), (66, -0.06), (74, 0.03), (88, 0.08),
-           (102, 0.1), (118, 0.2), (145, 0.36), (180, 0.44)]
+# (Sam, 22 Dec, "double check all faces against references": all three short cuts ended in a bald band above the ear,
+# with the beard climbing to meet them; every photo has the clipped sides running down to the ear and a small sideburn
+# in front of it, then round behind the ear to the nape)
+_E_FADE = [(0, -0.09), (22, -0.1), (38, -0.13), (50, -0.13), (57, -0.08), (63, 0.02), (67, 0.12), (71, 0.24), (74, 0.34),
+           (79, 0.37), (90, 0.35), (97, 0.32), (104, 0.32), (112, 0.42), (125, 0.53), (145, 0.6), (180, 0.64)]
 # Likeness chat 5 (Sam, 18 Dec: "Reattempt Thor ... from scratch"): the top was 0.15 high at the front, a tall block
 # over a wide face; his film pictures show a short top swept back, only a little lift. Now 0.09.
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
@@ -1692,7 +1732,7 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
 # top's height of 'b' and the sides thinner, so the outline hugs the head above the temples
 CUTS['dd_thor_d'] = _cut('swept_back', lean=0.0, top=_lift(0.012, 0.04),
                          low=[(0, 0.026), (40, 0.012), (70, 0.003), (100, 0.003), (140, 0.004), (180, 0.006)],
-                         edge=_E_FADE, tufts=(0.1, 0.01, 5), smooth=200,
+                         edge=_E_FADE, temples=(0.16, 0.13), tufts=(0.1, 0.01, 5), smooth=200,
                          wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
 # Reed: side part on his right, combed back, a lifted front wave; differs: front height
 # Likeness chat 5 (Sam, 18 Dec: "re-attempt Pedro ... from scratch"; the THIRD note on Reed, rule 30): his cut was
@@ -1702,7 +1742,7 @@ CUTS['dd_thor_d'] = _cut('swept_back', lean=0.0, top=_lift(0.012, 0.04),
 for k, h in {'a': 1.0, 'b': 0.7, 'c': 1.35}.items():
     CUTS['dd_reed_' + k] = _cut('swept_side_v5', lean=0.0, top=_lift(0.03, 0.085 * h),
                                 low=[(0, 0.03), (40, 0.022), (70, 0.012), (100, 0.01), (140, 0.012), (180, 0.012)],
-                                edge=_E_FADE, tufts=(0.04, 0.006, 7), loose=(0, 0.0, 7), bumps=[], smooth=220,
+                                edge=_E_FADE, temples=((86, 79, 77), 0.1), tufts=(0.04, 0.006, 7), loose=(0, 0.0, 7), bumps=[], smooth=220,
                                 wedge=dict(face=(0.25, 0.8), front=1.2, outer=0.7, below=0.04))
 # Gambit: thick, longer on top, standing over the headband; differs: how much stands above it
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
@@ -1724,8 +1764,9 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
     CUTS['dd_mystique_' + k] = _cut('swept_back', lean=0.06, top=_lift(0.05 * h, 0.3 * h),
                                     low=[(0, 0.06), (40, 0.05), (70, 0.03), (100, 0.025), (140, 0.02), (180, 0.02)],
-                                    edge=[(0, -0.08), (22, -0.08), (38, -0.1), (50, -0.1), (58, -0.06), (66, 0.0),
-                                          (74, 0.06), (88, 0.1), (102, 0.14), (118, 0.24), (145, 0.38), (180, 0.44)],
+                                    edge=[(0, -0.08), (22, -0.08), (38, -0.1), (50, -0.1), (58, -0.04), (66, 0.08), (74, 0.24),
+                                          (80, 0.33), (90, 0.34), (102, 0.36), (118, 0.46), (145, 0.6), (180, 0.66)],
+                                    edge_side=[(-180, 0.0), (-84, 0.0), (-74, 0.3), (-66, 0.3), (-58, 0.12), (-48, 0.02), (-30, 0.0), (180, 0.0)],
                                     tufts=(0.2, 0.03, 4), loose=(6, 0.08, 4), smooth=200,
                                     bumps=[(8, -0.3, 0.09 * h, 45, 0.12), (-40, -0.1, 0.03, 20, 0.12)],
                                     across=[(-1.0, 0.45), (-0.5, 0.8), (0.0, 1.0), (0.5, 0.85), (1.0, 0.5)],
@@ -1757,18 +1798,17 @@ CUTS['dd_yelena_c'].update(tufts=(0.8, 0.1, 9), loose=(40, 0.1, 9))   # C: messi
 # (a low knot at the nape), so her round face and strong brows show
 CUTS['dd_yelena_d'] = _cut('swept_back', lean=-0.04, top=_flat(0.022),
                            low=[(0, 0.02), (40, 0.025), (70, 0.03), (100, 0.05), (140, 0.07), (180, 0.08)],
-                           edge=[(0, -0.17), (22, -0.15), (38, -0.11), (50, -0.07), (58, -0.03), (66, 0.0), (74, 0.04),
-                                 (88, 0.1), (102, 0.18), (118, 0.3), (145, 0.44), (180, 0.5)],
+                           edge=[(0, -0.17), (22, -0.15), (38, -0.11), (50, -0.07), (58, -0.02), (66, 0.08), (74, 0.2), (80, 0.27),
+                                 (90, 0.27), (102, 0.3), (118, 0.42), (145, 0.55), (180, 0.62)],
                            part=(-0.13, 0.03, 0.02), sweep=0.6, tufts=(0.3, 0.04, 9), loose=(8, 0.06, 9),
-                           roots=((158, 132, 96), 0.06, 0.05), smooth=300, ramp=0.03)
+                           roots=((190, 164, 122), 0.0, 0.03), smooth=300, ramp=0.03)
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),
                                         low=[(d, t * h) for d, t in [(0, 0.08), (40, 0.08), (70, 0.08), (100, 0.07),
                                                                      (140, 0.06), (180, 0.05)]],
-                                        edge=[(0, -0.06), (22, -0.07), (38, -0.1), (50, -0.08), (58, -0.02),
-                                              (66, 0.04), (74, 0.1), (88, 0.14), (102, 0.2), (118, 0.36), (145, 0.56),
-                                              (180, 0.62)],
+                                        edge=[(0, -0.06), (22, -0.07), (38, -0.1), (50, -0.08), (58, 0.0), (66, 0.13), (74, 0.28),
+                                              (88, 0.32), (102, 0.32), (118, 0.44), (145, 0.6), (180, 0.64)],
                                         tufts=(0.45, 0.045, 3), loose=(16, 0.06, 3), smooth=400, curls=(70, 0.035))
 # Beast's mane: long blue-grey hair swept up and back from the brow in one big wave; differs: mane height
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():

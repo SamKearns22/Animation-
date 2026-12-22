@@ -284,6 +284,7 @@ def put(img, cam, x, z, j=None, t=0.0, lift=None, facing=180.0):
     shadow(img, cam, x, z, lift)
     j = dict(j or V.standing(DOOM))
     j['pre'] = list(j.get('pre', [])) + [cloak_back]
+    j['ground'] = False                            # he floats: his shadow is the one above, straight below him
     j2 = V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(DOOM), t, yaw, j)
     p = B.Pen(img, B.Local(S.FLAT, Xf, Yf - 928 * s + j.get('bob', 0.0) * s, s, 1))
     mantle(p)

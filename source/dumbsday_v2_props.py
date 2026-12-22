@@ -151,7 +151,6 @@ def staff(img, a, b, px_per_m, lw=2.0, length=STAFF_L):
     its full length each side, centred between them. px_per_m: the length's pixels per metre ALONG the rod as the
     picture shows it (the fists' picture distance over their true distance: so a rod turned into depth shortens as
     his arms do). Returns the rod's two picture ends."""
-    from PIL import ImageFilter
     a, b = np.asarray(a, float), np.asarray(b, float)
     mid, d = (a + b) / 2, b - a
     n = np.linalg.norm(d)
@@ -160,11 +159,8 @@ def staff(img, a, b, px_per_m, lw=2.0, length=STAFF_L):
     half = length / 2 * px_per_m
     e0, e1 = mid - u * half, mid + u * half
     w = max(3.0, 2 * STAFF_R * px_per_m * 1.0)
-    glow = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_GLOW + (150,), width=max(1, int(round(w * 5 * B.SS))))
-    glow = glow.filter(ImageFilter.GaussianBlur(w * 2.2 * B.SS))
-    img.alpha_composite(glow)
+    import kit
+    kit.glow(img, [tuple(_ss([tuple(e0), tuple(e1)]))], max(w * 9, 0.24 * px_per_m) * B.SS, STAFF_GLOW, 0.85)   # the one shared light
     d_ = ImageDraw.Draw(img)
     d_.line(_ss([tuple(e0), tuple(e1)]), fill=(150, 24, 110), width=max(1, int(round((w + lw * 1.2) * B.SS))))
     d_.line(_ss([tuple(e0), tuple(e1)]), fill=STAFF_HOT, width=max(1, int(round(w * B.SS))))

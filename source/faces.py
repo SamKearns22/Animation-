@@ -13,6 +13,7 @@ import math
 
 import numpy as np
 
+import fixtrace
 import mouths
 from ink import INK, curve, open_curve, oval
 
@@ -121,6 +122,7 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
         p.poly(curve([(ex - w - 4, ey + 1), (ex - w * 0.4, ey - h - 7), (ex + w * 0.5, ey - h - 8), (ex + w + 7, ey - 3),
                       (ex + w * 0.6, ey + h + 3), (ex - w * 0.5, ey + h + 3)], 4), smoky, None)
     if st.get('closed'):
+        fixtrace.eye(p, True, [(ex + w * u, ey + v * h) for u, v in ((-1, 0), (0, -1), (1, 0), (0, 0.8))], iris, lid_c)
         p.line([(ex + w * u, ey + 1 + h * 0.45 * (1 - u * u)) for u in us], INK, liner)
         return
     lid, squint = st.get('lid', 0.0), st.get('squint', 0.0)
@@ -143,6 +145,7 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     if cheek:                                          # never past the upper lid: a slit stays open
         lo = [(x, max(y, yu + h * 0.18 * (1 - u * u))) for (x, y), (_, yu), u in zip(lo, up, us)]
     opening = up + lo[::-1][1:-1]
+    fixtrace.eye(p, lid >= EYE_SHUT, opening, iris, lid_c)
     p.poly(opening, (250, 250, 247), None)
     cx, cy = ex + st.get('look', 0.0) * w * 0.38, ey + st.get('gaze_dy', 0.0)
     circ = lambda r: [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 22, endpoint=False)]
@@ -205,6 +208,7 @@ def profile_eye(p, ex, ey, fwd, w, h, iris, st, lid_c, liner=2.6, lower=1.4, iri
     lo = [(bot[0] + (back[0] - bot[0]) * u, bot[1] + (back[1] - bot[1]) * u + h * 0.06 * math.sin(math.pi * u))
           for u in us]
     opening = up + fr + lo[:-1]
+    fixtrace.eye(p, lid >= EYE_SHUT, opening, iris, lid_c)
     p.poly(opening, (250, 250, 247), None)
     cx = X(0.30 + 0.04 * st.get('look', 0.0))
     cy = ey + st.get('gaze_dy', 0.0) - h * 0.05

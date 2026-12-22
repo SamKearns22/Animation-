@@ -54,6 +54,41 @@ def part(p, kind, pts):
         pass
 
 
+def ground(img, feet, pool, q):
+    """The shadow a standing person was given: the points his feet meet the ground, the pool (cx, cy, w, h) and one body
+    unit in dots, on the 1080 frame (fixcheck's 'grounded' reads the ground's darkness there)."""
+    if WHO[0] is None and not ON[0]:
+        return
+    k = 1080.0 / img.size[0]
+    REC.append(dict(kind='ground', who=WHO[0], feet=[(round(a * k, 1), round(b * k, 1)) for a, b in feet],
+                    pool=[round(v * k, 1) for v in pool], unit=round(q * k, 3)))
+
+
+def eye(p, who_closed, opening, iris, lid_c):
+    """One eye as drawn: its opening on the frame, whether it is shut (a blink, asleep), its colours (fixcheck's
+    'eye_open')."""
+    if WHO[0] is None and not ON[0]:
+        return
+    try:
+        k = 1080.0 / p.img.size[0]
+        cam = getattr(p, 'pen', p).cam
+        pts = [cam.P(*q) for q in opening]
+        REC.append(dict(kind='eye', who=WHO[0], closed=bool(who_closed), iris=[int(c) for c in iris[:3]],
+                        lid=[int(c) for c in lid_c[:3]], poly=[(round(a * k, 2), round(b * k, 2)) for a, b in pts]))
+    except Exception:
+        pass
+
+
+def light(img, lines, reach, level):
+    """A glow (kit.glow): its middle, its reach and strength on the 1080 frame (fixcheck's 'soft_light')."""
+    if WHO[0] is None and not ON[0]:
+        return
+    k = 1080.0 / img.size[0]
+    pts = [q for ab in lines for q in ab]
+    REC.append(dict(kind='light', who=WHO[0], at=[round(sum(q[i] for q in pts) / len(pts) * k, 1) for i in (0, 1)],
+                    reach=round(reach * k, 1), level=round(float(level), 3)))
+
+
 def rotate(n0, deg, centre, width):
     """The records since n0 were drawn on a layer then turned `deg` degrees about `centre` (PIL's Image.rotate, the
     layer's own pixels): their points turned the same way, so they stay on what the frame shows."""
@@ -68,3 +103,5 @@ def rotate(n0, deg, centre, width):
             h['beard_at'] = [turn(*q) for q in h['beard_at']]
         if 'poly' in h:
             h['poly'] = [turn(*q) for q in h['poly']]
+        if 'feet' in h:
+            h['feet'] = [turn(*q) for q in h['feet']]

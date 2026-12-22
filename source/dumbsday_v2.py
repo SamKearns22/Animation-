@@ -601,7 +601,7 @@ def _hero_item(who, t, cam):
             yaw += ACTION[who][0]
         if who == 'samw' and shot_of(t) == 'samw':
             j = _shield_up(j)                           # his close-up: the shield arm kept up at his chest
-        before = img.copy() if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
+        V.BEFORE_BODY[0] = True if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
@@ -616,6 +616,7 @@ def _hero_item(who, t, cam):
             ring_glow(img, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
             return
         if who == 'nightcrawler' and isinstance(pts, dict):
+            before, V.BEFORE_BODY[0] = V.BEFORE_BODY[0], None
             nc_tail(img, before, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
             return
         if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
@@ -687,16 +688,15 @@ def ring_glow(img, pl, s, t):
     from PIL import ImageDraw, ImageFilter
     lv = ring_level(t)
     k = s * B.SS
-    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    g = ImageDraw.Draw(lay)
     segs = []
     for side in 'LR':
         w = np.array(pl.screen(*pl.pts['wr' + side][:2])) * B.SS
         e = np.array(pl.screen(*pl.pts['el' + side][:2])) * B.SS
         a = w + (e - w) * 0.42                          # the rings stack up the forearm from the wrist
         segs.append((w, a))
-        g.line([tuple(w), tuple(a)], fill=(255, 150, 40, int(230 * lv)), width=max(4, int(170 * k)))
-    lay = lay.filter(ImageFilter.GaussianBlur(max(2.0, 30 * k)))
+    import kit
+    kit.glow(img, [(tuple(w), tuple(a)) for w, a in segs], 230 * k, (255, 150, 40), lv)   # the one shared light
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
     g = ImageDraw.Draw(lay)
     for w, a in segs:
         g.line([tuple(w), tuple(a)], fill=(255, 205, 100, int(200 * lv)), width=max(3, int(70 * k)))
@@ -813,8 +813,8 @@ def lightning(img, at, s, t):
     g = ImageDraw.Draw(lay)
     for pts in bolts:
         g.line(pts, fill=(240, 248, 255, 255), width=max(2, int(7 * k)))
-    r = (34 + 50 * lv) * k
-    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(110 * lv)))
+    import kit                                         # it lights his arm, his side and the cape (the one shared light;
+    kit.glow(img, [((hx, hy), (hx, hy))], (230 + 200 * lv) * k, (120, 185, 255), min(1.0, lv + 0.25))   # was a flat disc)
     img.alpha_composite(lay)
 
 
