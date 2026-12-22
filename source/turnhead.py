@@ -1218,7 +1218,12 @@ def draw_head(img, p, sp, t, view, hx, hy):
             nose(p, f, L, skin, prof)                        # head (seen edge on, they folded: note 32)
     if view not in ('three_back', 'back') and (not f.tipped or not f.hidden_by_tip(0.0, L['lip13'], TIP_HIDE[1])):
         fm, Lm = mouth_frame(f, L, sp.get('corners', 0.0))   # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
-        mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
+        rest = lambda: P.mouth(p, fm, Lm, sp, fx, my)        # noqa: E731    the mouths when they're closed";
+        m = sp.get('mouth', 'rest')
+        if view == 'side' and isinstance(m, str) and m.startswith('v:') and m != 'v:rest':   # 22 Dec (commons v2):
+            inside(img, p, head, lambda pen: mouth(pen, f, L, sp, P.lip_c, rest))   # side on, a talking shape stops at
+        else:                                                 # the lips' own edge (half of it hung in the air)
+            mouth(p, f, L, sp, P.lip_c, rest)
         #                                       the talking shapes "look fine, you don't need to change that")
     P.hair(img, p, f, L, sp)
     far_k = sp.get('smirk', 0.0) * (1 if f.s > 0 else -1)     # acting chat 9: a far smirk (+ is our right corner: the

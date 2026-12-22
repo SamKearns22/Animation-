@@ -974,3 +974,6 @@ animations/drafts/commons-scene-animatic-v2.mp4 (v1 kept beside it). Causes, eac
   fronts, crowned posts, a carved band of shields; commons_scene.door_end_people: 13 standing at the Bar and the cross
   benches full (still 115100), nobody near his own double. Only camera 1 draws them.
 - Not fixed, known: Healey's hand-on-chin arm a lump (camera 10); the standing leader a stand-in face.
+- **Found in the v2 check, fixed before sending.** Side on, a talking mouth was a squeezed front mouth, half of it past the
+  lips: turnhead.draw_head now draws it inside() the head (view 'side' only). Kittest side_talking_mouth_stays_on_the_face.
+  Shots at 6, 18.4 and 32.4 s redrawn and spliced into the clean film. v2 sent 22 Dec; waiting for Sam's notes.

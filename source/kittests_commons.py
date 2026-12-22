@@ -369,3 +369,30 @@ def leaning_gown_stays_behind():
         old.append(D)
     ok = bool((out[0] < 0).all() and (out[1] > 0).all() and (old[0] > 0).any())
     return ok, f'behind {out[0].max():.0f}, in front {out[1].min():.0f} (the old rule: {old[0].max():.0f} behind)'
+
+
+@test
+def side_talking_mouth_stays_on_the_face():
+    """Commons test scene v2 (22 Dec): seen from the side, Andy's talking mouth was a squeezed front mouth, half of it
+    hung in the air past the lips like a whisker. Nothing of any talking shape may show outside the closed face."""
+    import turnhead as TH
+    from PIL import Image
+    src = open(TH.__file__).read()
+    kept = "if view == 'side' and isinstance(m, str) and m.startswith('v:')" in src
+    img = Image.new('RGBA', (400, 400), (0, 0, 0, 0))
+    import body as B
+
+    class Cam:
+        s, flip = 1.0, 1
+
+        def P(self, x, y):
+            return x, y
+
+        def S(self, v):
+            return v
+    p = B.Pen(img, Cam())
+    TH.inside(img, p, [(100, 100), (200, 100), (200, 300), (100, 300)],
+              lambda pen: pen.poly([(180, 180), (240, 180), (240, 220), (180, 220)], (0, 0, 0), None))
+    a = np.asarray(img)[..., 3] > 0
+    ok = kept and a[:, :200].any() and not a[:, 202:].any()
+    return ok, f'the side mouth is kept inside the head: {kept}; past the edge: {int(a[:, 202:].sum())} px'
