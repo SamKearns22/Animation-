@@ -20,13 +20,16 @@ In this order, each part looked at enlarged beside real pictures before the next
    side and back; the paper look and house line. Fingers (Sam's Y, 22 Dec).
 2. **Everyday moves:** walk (side, three-quarter, towards camera), sit down and stand up, point, stumble. Pose by pose from real pictures, then
    in-betweens with weight, wind-up, follow-through, late cloth and hair. 12 drawings a second.
-3. **About ten gestures and three falls or trips**, each beside its reference.
+3. **Complex human movement: the heart of this job (one of Sam's three priorities).** At least eight hard moves, each beside its real reference: run and stop
+   dead, trip and fall flat, get up off the floor, climb over something, throw, a full spin, lift something heavy, stagger back from a hit. Then two joined-up
+   sequences of four or more moves with no pose jump between them (run, trip, fall, get up). Each needs: real key moments, weight on the right foot, chest
+   against hips, arcs, wind-up, follow-through, overlap, contact that holds, clothes and hair arriving late. Then a five-line recipe for learning the next one.
 4. **Acting with the whole body:** six feelings where face, shoulders, chest and hands act together, readable with no sound.
-5. **Two people together, last:** a shove, a carry, one short fight. Each body gives and pushes back. Unproven: say honestly how it went.
+5. **Two people together, last:** a shove, a carry, and a fight of several exchanges. Each body gives and pushes back. Unproven: say honestly how it went.
 6. **Stretched drawings (202)** on the fight and the fall: with and without, side by side, as a style choice for Sam.
 7. Draw the test scene (job A makes version 0) with the new body, beside version 0.
-Pass marks: an invented man and woman walk, sit, turn and stumble convincingly; each move can be named from its strip without being told.
-No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 7 to 11% of a week, over several chats.
+Pass marks: an invented man and woman walk, sit, turn and stumble convincingly; each move, the hard ones above all, can be named from its strip by a chat that has not been told (this job's next chat).
+No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 9 to 13% of a week, over several chats.
 
 ## Choices made without asking (one line each: what, why)
 

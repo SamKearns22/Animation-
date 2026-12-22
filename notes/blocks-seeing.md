@@ -5,7 +5,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
 - **Done:** nothing yet; brief written 22 Dec by session_01J1JB7VvfPHvUqvGFaBh4NT.
-- **Next:** Opus, high effort: build the looks, the verdict book and the test scene, then results.
+- **Next:** Opus, high effort: the test scene and the verdict book, then the looks and the understanding pass, then the planted-faults test judged blind by the next chat, then results.
 - **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
 - **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/audit-22-dec.md, the seeing evidence only.
 - **Open rule requests:** none
@@ -19,12 +19,22 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
    kinds Sam has noted (hat size changing between shots, hands off the arms, a pasted shoulder, beard colour change, old body in a crowd, a
    chair clipping, a late reaction, sliding feet, a frozen chest, eyes looking the wrong way, a prop changing size, hidden arms). Write the
    answer key first. Judge from the new looks and from today's small sheet, and report both counts and the false alarms. The builder knows the
-   answers, so say plainly the test is not blind; judge in a later chat of this job if there is one.
+   answers, so the judging is done BLIND by this job's next chat: put the key in notes/blocks/key-do-not-open.md, tell the next chat not to open it or
+   the code that plants the faults until its own list is written and committed, then score it.
 3. **The test scene (201):** ten seconds, invented people only, one everyday place: a man and a woman talk, one points, one reacts, one walks
    and stumbles, one sits. Today's kit draws version 0. It is the scene every later tool change is drawn on. Push it early: job C uses it.
 4. **The verdict book (200):** one page per building block (faces, bodies, hands, hair, clothes, movement, acting, places): drawings Sam passed
    and failed, Sam's own words beside each, from the notes and saved sheets. Only verdicts Sam really gave; quote, never paraphrase. Push early.
-Pass mark: the new looks find at least nine of the twelve, with few false alarms. Expected cost 2 to 3% of a week.
+5. **Understand the film, not only its drawing** (one of Sam's three priorities). Before looking for faults, write from the pictures, sound track and captions
+   alone, without the script: what happens, what each person wants and feels at each beat, where the laugh is. Then compare with the script: every
+   difference is a fault of acting, staging or timing. Plant four faults of this kind too (a joke landing before its set-up is seen, an unclear
+   action, a reaction that says the wrong thing, the eye drawn away from what matters).
+6. **See movement.** The model sees stills only, so draw the movement: the paths of head, hands, hips and feet over a span, with spacing dots per
+   drawing, holds, sudden jumps, sliding feet and parts that never move, read from the engine's own joints when it has them, from the picture when not.
+7. **From fault to improvement:** each fault gets its cause, the best fix and what better would look like, ranked by what a viewer would notice; the
+   top five first, never a long list. After a fix, the same look again, with half a second either side.
+Pass mark: at least nine of the twelve drawing faults and three of the four story faults, judged blind, with fewer than one false alarm for every two real
+faults. Expected cost 3 to 4% of a week.
 
 ## Choices made without asking (one line each: what, why)
 

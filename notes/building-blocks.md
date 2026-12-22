@@ -6,16 +6,20 @@ then we can decide what to implement." Also: "we won't be using fable, we must u
 (the verdict book, the test scene, stretched drawings, building side by side; NOT filming themself, one finished picture first, or stock extras).
 The plan Sam reads: https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . Evidence and code names: notes/audit-22-dec.md.
 
+**Sam, 22 Dec, 23:49 (this sets the priority):** "The most important tools to improve comprehensively are facial recognition construction, complex human
+animation and your ability to see and understand films so you can spot mistakes and make improvements. Please fold this into the plan and continue".
+So: go deep on these three, not wide. In job C, complex human movement gets most of the work; small gestures wait.
+
 **The one idea:** today the tools draw from numbers and mark their own work with numbers. Each now starts from real pictures, and its drawing is judged by
 eye, enlarged, beside them, and redrawn until right.
 
 ## The jobs, side by side
 | Job | Notes | Expected, % of a week |
 |---|---|---|
-| A seeing, verdict book, test scene | notes/blocks-seeing.md | 2 to 3 |
-| B faces | notes/blocks-faces.md | 2 to 3 |
-| C body, movement, acting, two people | notes/blocks-body.md | 7 to 11 |
-Sam was told about 11 to 17% in all. A job at the top of its range finishes the piece in hand, then shows what there is and says what is missing.
+| A seeing and understanding films, verdict book, test scene | notes/blocks-seeing.md | 3 to 4 |
+| B faces | notes/blocks-faces.md | 3 to 5 |
+| C body, complex human movement, acting, two people | notes/blocks-body.md | 9 to 13 |
+Sam was told about 15 to 22% in all. A job at the top of its range finishes the piece in hand, then shows what there is and says what is missing.
 
 ## What holds for all three
 - **A trial, apart from the kit.** New code only in the new files each brief names; shared tools are imported, never edited; no film changes, no finished film is
@@ -34,5 +38,5 @@ what it would replace, your pick; then the list of pictures and clips to show, i
 - C: not finished
 
 The job that finishes LAST (fetch the main line first; all three lines say finished) sends one message with `send_message` to session_01J1JB7VvfPHvUqvGFaBh4NT:
-"building-blocks results are ready on the main line". That chat, where Sam asked, shows him everything at once with numbered Y/N questions. If the
+"building-blocks results are ready on the main line". That chat, where Sam asked, shows Sam everything at once with numbered Y/N questions. If the
 message fails, the last job shows Sam the results itself. The other two end quietly with one line.
