@@ -1,6 +1,6 @@
 # A horse galloping, side-on (practice, 22 Dec)
 
-**Waits for Sam's yes.** Sam's Y (22 Dec): one short practice clip of a horse galloping side-on, to see what the new model
+**Passed by Sam: 22 Dec (Y), the look for horses in our films.** Sam's Y (22 Dec): one short practice clip of a horse galloping side-on, to see what the new model
 can do. Clips: `horse-gallop-practice.mp4` (11 s: full speed, slowed to about a fifth from 3.6 s to 8 s, full speed),
 `horse-before-and-now.mp4` (the kit's horse, source/mounts.py, above; this one below). Code: `gallop.py`.
 
@@ -15,5 +15,6 @@ can do. Clips: `horse-gallop-practice.mp4` (11 s: full speed, slowed to about a 
 
 ## Not done
 - Gallop only, facing right, no rider or tack. The kit's horse (`source/mounts.py`) has every pace and a rider but the old
-  drawing. If Sam passes this: give mounts.py this drawing and motion, then the other paces and the rider's seat.
+  drawing. The first film that needs a horse: give mounts.py
+  this drawing and motion, then the paces and rider that film asks for (not before: saves usage).
 - `mounts.py sheet` and `reel` crash today: their test rider (Zack) still has the retired stand-in head.

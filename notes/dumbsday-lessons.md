@@ -229,3 +229,27 @@ round 2: one, fresh; round 3: one, on point 6 alone). Final text, proofs and scr
   BODYCHECK=1 and HC.frame_end: pixel-identical. Old way (handcheck's paste-back taken out, as probeold.py) run in
   parallel. Result: Dumbsday 3.25 s and 9.38 s identical; old way 1.49% at 3.25 s. ~2 min.
 - Touched tests (touch.py on the diff): 18 green.
+
+## Chat 5 (22 Dec, session_01GznaAVQC8oejYEqoxXGykv): Sam asked for improvements to the film and its tools (suggested, NOT built)
+Method: every note and handover reread, the final watched as frames, each point measured on
+source/data/dumbsday-final4-clean.mp4 or in the code. Trial scripts (they patch in memory; no project code changed):
+notes/learn/dumbsday-lessons/run3/. Picture sent: animations/dumbsday-ideas-before-after.jpg.
+- 1 Eyes: last line-up (62.8-68.3 s), Thor, Steve and Yelena's eyes are a closed line at all 6 times sampled, not a blink
+  (mood 'defeated' lid4 0.42 on small measured eyes). Sam's "Rogers's eyes are a bit closed" was fixed by keys on s1
+  only. Fix: a least readable opening in the face kit (faces.eyes and turnhead), blinks excepted. Trial: lid and
+  squint capped at 0.12, eye_scale 1.35: reads.
+- 2 Frozen silent people: behind Thor (8.2 s) Cyclops changes in 0 of 96 drawings; Shang-Chi in 0 of 82 behind Reed and
+  0 of 63 behind Sam Wilson. The moves file has blocks for the speaker only in s3, s4 and s8 (s5 and s8 add Yelena); the film
+  hands listening.py no `listeners`, so `listen: glance` alone would not reach them. Fix: idle life, blinks and
+  glances for everyone the camera sees, from who is drawn, not from a list. Not tried as a clip.
+- 3 No shadow under any hero (only dumbsday_doom.shadow). kit.contact_shadow is called only by mounts, polanski and
+  stage. Fix: in the shared person drawing. Trial: reads. Note: nc_tail's `before` must be taken after the shadow.
+- 4 Lightning: dumbsday.lightning ends with an unblurred flat ellipse (a grey disc round the fist) and lights nothing.
+  Fix: one shared glow for lightning, rings, staff and hammer that lights what is near it. Trial (lightning): reads.
+- 5 Nightcrawler's forehead and eyes came into Cyclops's close-up with the 25% zoom out (animatic 6 showed only his hair top).
+  Fix: Sam's Y, then move him for that shot; after any framing change, list who has newly come into shot.
+- 6 Heads only ever shown still (front and one turn; dumbsday_heads.tile has no nod); the bald patch and chin notes came
+  from nods. Fix: nod x turn x talk x blink sheet before Sam picks. Tried on Reed, Sam Wilson, Gambit, Yelena: it
+  found Yelena's grey smudge in the hair and her lashes gone when turned. Thor and Steve timed out (100 s, six at once).
+- 7 facepick.GAIN is 1.6 (caricature) by default; only Pascal and Pugh were run at 0.7. Hemsworth and Evans are 1.6.
+  Fix: hero or satire chosen at the start. Offer Sam a gentler Thor and Steve beside today's.
