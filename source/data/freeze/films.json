@@ -587,5 +587,17 @@
   },
   "save": "41a13c321",
   "posted": "2026-12-17"
+ },
+ "dumbsday": {
+  "module": "dumbsday",
+  "videos": [
+   "dumbsday-final4.mp4",
+   "dumbsday-final5.mp4"
+  ],
+  "saves": {
+   "dumbsday-final4.mp4": "d5d5a4630",
+   "dumbsday-final5.mp4": "d5d5a4630"
+  },
+  "save": "d5d5a4630"
  }
 }
