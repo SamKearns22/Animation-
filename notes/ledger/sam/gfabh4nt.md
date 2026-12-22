@@ -22,3 +22,6 @@ Rewrite the plan to improve all future films we make in this style, not ones tha
 ### 2026-12-22T23:31:20
 Then comprehensively list the improvements you'd make to every last process, tool and kit
 
+### 2026-12-22T23:37:23
+Y to all except fable test as we won't be using fable, we must use Opus to improve our tools.  Are these all your suggestions?
+
