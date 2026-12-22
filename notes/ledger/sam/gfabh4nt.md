@@ -34,3 +34,7 @@ Explain the new ideas now
 ### 2026-12-22T23:44:27
 Y update the plan, complete all work without stopping, show me the results, and then we can decide what to implement.
 
+### 2026-12-22T23:48:39
+The most important tools to improve comprehensively are facial recognition construction, complex human animation and your ability to see and understand films so you can spot mistakes and make improvements. Please fold this into the plan and continue
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
