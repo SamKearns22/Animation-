@@ -49,7 +49,7 @@ def _runs(cmd):
 
 SAY = ("MODEL GUARD: this chat runs on {model}, and {what} is routine work for a Sonnet chat (CLAUDE.md, Models by "
        "stage). Do not run it here. Commit the fixes and clips, write the clip and finish commands in the film's "
-       "notes, then open the Sonnet chat (create_session, model claude-sonnet-5-5, the Animation- project attached) "
+       "notes, then open the Sonnet chat (create_session, model claude-sonnet-5-6, effort low, the Animation- project attached) "
        "and hand it those commands. Only if opening a Sonnet chat was refused, or the app fell back to this model, "
        "run it again with GUARD_OK=\"the reason\" in front; that is logged for the film's review.")
 
@@ -153,7 +153,7 @@ def test():
         with open(p, 'w') as f:
             f.write(json.dumps({'type': 'assistant', 'message': {'model': model, 'content': []}}) + '\n')
         return p
-    opus, sonnet = rec('claude-opus-5-5'), rec('claude-sonnet-5-5')
+    opus, sonnet = rec('claude-opus-5-6'), rec('claude-sonnet-5-6')
     ask = lambda c, t: decide({'tool_name': 'Bash', 'tool_input': {'command': c}, 'transcript_path': t,
                                'session_id': 'test'})
     cases = [  # (command, record, refused?) — the 16 Nov routine tails, and what must stay allowed

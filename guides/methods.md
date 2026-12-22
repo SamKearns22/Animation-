@@ -30,4 +30,6 @@ Written from `source/methods.py` (`python3 source/methods.py guide`): edit the l
 - hair, long (past the shoulders): BUILT 19 Dec (hair3d `long`, cuts long_a/b/c; waits for Sam's pick on the practice sheet notes/commons/long-hair-practice-v2.jpg). Still unproven: loose braids, curls, an afro: no solid cut built yet (tied hair, a ponytail or a braided bun, is proven: hair_tied): build the solid cut first (the bob's method extended down the back; hair3d's tail is the start for long hair hanging down the back), practise on the film's own person, show Sam three versions (hairpractice.py); until then rule 97's guard (hair3d.flat_hair) flags the flat pieces.
 - a leap by any animal but a wolf (dog, big cat, bird): the path tool knows them, the drawing has only the wolf: draw that animal side on in leap, ride and land poses first (attack.py raises NeedsLearning).
 - a hand wrapped round a bar seen end on (the grip shows as a closed fist): draw the wrapped hand seen end on before the shot.
-- a horse, a car crash, swimming, climbing: no proven way: say so to Sam plainly; practise it or name what would first be needed.
+- a horse: side-on only. `source/mounts.py` rides at every pace, in an old plain drawing, no longer the look. The look Sam
+  passed (22 Dec) is the gallop in notes/learn/horse-gallop: move it into mounts.py, with the paces and rider needed, first. Any other view: not built.
+- a car crash, swimming, climbing: no proven way: say so to Sam plainly; practise it or name what would first be needed.
