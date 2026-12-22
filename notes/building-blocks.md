@@ -3,8 +3,8 @@
 **Sam's words:** "What about making the tools much better at their jobs? Complex movement, facial recognition, body building and animating etc, the
 building blocks of our films." Then, to the plan and a new Opus chat: "Y update the plan, complete all work without stopping, show me the results, and
 then we can decide what to implement." Also: "we won't be using fable, we must use Opus to improve our tools"; new ideas "3 4 6 7, discard the others"
-(the verdict book, the test scene, stretched drawings, building side by side; NOT filming himself, one finished picture first, or stock extras).
-The plan he reads: https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . Evidence and code names: notes/audit-22-dec.md.
+(the verdict book, the test scene, stretched drawings, building side by side; NOT filming themself, one finished picture first, or stock extras).
+The plan Sam reads: https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . Evidence and code names: notes/audit-22-dec.md.
 
 **The one idea:** today the tools draw from numbers and mark their own work with numbers. Each now starts from real pictures, and its drawing is judged by
 eye, enlarged, beside them, and redrawn until right.

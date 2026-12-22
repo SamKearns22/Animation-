@@ -6,7 +6,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
 - **Done:** nothing yet; brief written 22 Dec by session_01J1JB7VvfPHvUqvGFaBh4NT.
 - **Next:** Opus, high effort: build the looks, the verdict book and the test scene, then results.
-- **Needs Sam:** nothing. He said "complete all work without stopping": make each choice, write it under Choices, go on.
+- **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
 - **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/audit-22-dec.md, the seeing evidence only.
 - **Open rule requests:** none
 - **For Claude:** sheet.py, seeing.py (watch), look.py, compare.py, phonelook.py, film_engine.py; new code in source/blocks_look.py
@@ -23,7 +23,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 3. **The test scene (201):** ten seconds, invented people only, one everyday place: a man and a woman talk, one points, one reacts, one walks
    and stumbles, one sits. Today's kit draws version 0. It is the scene every later tool change is drawn on. Push it early: job C uses it.
 4. **The verdict book (200):** one page per building block (faces, bodies, hands, hair, clothes, movement, acting, places): drawings Sam passed
-   and failed, his own words beside each, from the notes and saved sheets. Only verdicts he really gave; quote, never paraphrase. Push early.
+   and failed, Sam's own words beside each, from the notes and saved sheets. Only verdicts Sam really gave; quote, never paraphrase. Push early.
 Pass mark: the new looks find at least nine of the twelve, with few false alarms. Expected cost 2 to 3% of a week.
 
 ## Choices made without asking (one line each: what, why)

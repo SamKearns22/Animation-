@@ -1,7 +1,7 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
 ## The building-blocks trial (Sam's Y, 22 Dec; tool job, process cost; three Opus chats side by side): RUNNING
-notes/building-blocks.md: seeing, faces, and body with movement, built apart from the kit; results shown to Sam together, then he decides.
+notes/building-blocks.md: seeing, faces, and body with movement, built apart from the kit; results shown to Sam together, then Sam decides.
 
 ## House of Commons set (Sam, 18 Dec: Q2 Y, Q3 Y, Q4 Y; plan chat session_01U3pKR1rafkLyt4q8xV6mey, Opus high)
 Plan: notes/commons/construction-plan.md (read its sections 3, 4, 6, 7, "Sam's answers" and "For Claude" only). References: references/commons/.

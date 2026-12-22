@@ -10,9 +10,9 @@ as a test. The plan, with 199 numbered improvements (Sam may drop any by number)
 https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . The first link above is now only the evidence.
 
 ## Sam's answers (22 Dec)
-Y: the six steps in order; fingers in new films; the old bodies out of the kit once he passes the new one; one-page rules, Lost and Added first.
+Y: the six steps in order; fingers in new films; the old bodies out of the kit once the new one is passed; one-page rules, Lost and Added first.
 N: any Fable test ("we must use Opus to improve our tools"). Kept of seven new ideas: 200 verdict book, 201 test scene, 202 stretched drawings,
-203 building side by side. Steps 1 to 4 are being built as a trial first: notes/building-blocks.md. Steps 5 and 6 wait for his decision on the results.
+203 building side by side. Steps 1 to 4 are being built as a trial first: notes/building-blocks.md. Steps 5 and 6 wait for Sam's decision on the results.
 
 ## Evidence, by change
 ### 1 Seeing (source/sheet.py, look.py, seeing.py, .claude/hooks/limits.py)
