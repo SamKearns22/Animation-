@@ -1,3 +1,7 @@
+Dumbsday V2 (22 Dec): the original is locked; V2 has its own files and draws the same so far.
+Next: Opus chat 2 builds the seven improvements into the shared tools and sends a gentler Thor and Steve sheet; then the V2 animatic.
+Needs Sam: his pick on the Thor and Steve sheet when it comes.
+
 Birthday ("Dance Losers, It's My Birthday"): built 21 Dec (Opus chat 1): new cast from the face tool, routine, neon sign, the trip and falls.
 Next: Sonnet chat 2 renders the animatic and sends it to Sam; waiting for his Y for the final.
 
