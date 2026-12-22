@@ -1,0 +1,11 @@
+# Sam's messages, chat cse_01J1JB7VvfPHvUqvGFaBh4NT (handover.py log)
+
+### 2026-12-22T23:06:42
+Please do a full audit of our Satire film project, its kits, tools, and processes. 
+
+Produce a comprehensive report on how each aspect of the project can be improved in alignment with our most important rules and our goals.
+
+Analyse each of our principal tools and processes and suggest how we can make them significantly more effective in terms of both quality and cost.
+
+Please do this through the lens of understanding that you are the most powerful released model, Opus 5.6, and that you are confident that everything that we do here can be made significantly better.
+
