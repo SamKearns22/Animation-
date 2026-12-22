@@ -1,0 +1,244 @@
+{
+ "title": "hemsworth_gentle",
+ "fronts": [
+  "references/faces/hemsworth/01-front-limitless2025-alamy.jpg",
+  "references/faces/hemsworth/02-front-limitless2025-getty.jpg",
+  "references/faces/hemsworth/03-front-limitless2025-getty2.jpg",
+  "references/faces/hemsworth/04-front-limitless2025-alamy2.jpg",
+  "references/faces/hemsworth/05-front-thor-thedirect.jpg"
+ ],
+ "tq": [],
+ "unsure": [
+  "mouth_wide",
+  "eye_size",
+  "lip_low"
+ ],
+ "gain": 0.7,
+ "glasses": null,
+ "says": null,
+ "beard": {
+  "colour": [
+   68,
+   47,
+   33
+  ],
+  "moustache": [
+   68,
+   47,
+   33
+  ],
+  "coverage": 0.542,
+  "word": "ash",
+  "style": "short"
+ },
+ "age": {
+  "depth": {
+   "nasolabial": 0.1292,
+   "crows_feet": 0.0485,
+   "eye_bags": 0.0458,
+   "forehead": 0.0565,
+   "marionette": 0.1537,
+   "cheek_hollow": 0.11
+  },
+  "strength": {
+   "nasolabial": 1.1,
+   "crows_feet": 0.48,
+   "eye_bags": 0.0,
+   "forehead": 0.36,
+   "marionette": 1.25,
+   "cheek_hollow": 1.25
+  },
+  "rank": {
+   "nasolabial": "11 of 12",
+   "crows_feet": "9 of 12",
+   "eye_bags": "5 of 12",
+   "forehead": "11 of 12",
+   "marionette": "12 of 12",
+   "cheek_hollow": "12 of 12"
+  },
+  "age": null,
+  "age_factor": 1.0,
+  "fold_out": 0.132
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.52,
+  "sock": 0.7,
+  "iris_r": 0.97,
+  "pupil_r": 0.43,
+  "iris": [
+   82,
+   67,
+   55
+  ],
+  "shade": 0.0
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   232,
+   161,
+   122
+  ],
+  "hair": [
+   68,
+   47,
+   33
+  ],
+  "hair2": [
+   157,
+   117,
+   88
+  ],
+  "lip": [
+   244,
+   113,
+   79
+  ],
+  "brow": [
+   131,
+   64,
+   19
+  ],
+  "cloth": [
+   15,
+   83,
+   147
+  ],
+  "rim": [
+   131,
+   90,
+   68
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a wide mouth, small eyes, a thin lower lip (as the photo)",
+   "measures": {
+    "face_wide": 0.8110103848216347,
+    "jaw_wide": 0.8115611479556738,
+    "forehead_wide": 0.954214793300306,
+    "eyes_apart": 1.1777452144977576,
+    "eye_size": 0.17564706994409504,
+    "eye_open": 0.1951887902540637,
+    "eye_tilt": 3.128542682515498,
+    "brow_high": 0.3963479062127022,
+    "brow_slope": -10.17684334357371,
+    "nose_long": 0.40261958361586647,
+    "nose_wide": 0.6978686768858181,
+    "mouth_wide": 0.9049356714847672,
+    "lip_top": 0.08746170379249428,
+    "lip_low": 0.0800467788232429,
+    "philtrum": 0.17843449135906922,
+    "chin_long": 0.4470345725174263
+   },
+   "score": 85.04601742693063,
+   "good": 7,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "mouth wide half as far, eye size half as far, lip low half as far",
+   "measures": {
+    "face_wide": 0.8447286936371999,
+    "jaw_wide": 0.8576364347666952,
+    "forehead_wide": 0.9401925965875406,
+    "eyes_apart": 1.2163560091551866,
+    "eye_size": 0.1702130165535931,
+    "eye_open": 0.14929376656550056,
+    "eye_tilt": 2.3969082744456034,
+    "brow_high": 0.4789313566554893,
+    "brow_slope": -6.889915975036812,
+    "nose_long": 0.37039219664648215,
+    "nose_wide": 0.7418956233139451,
+    "mouth_wide": 1.0580296276150771,
+    "lip_top": 0.06475654120092256,
+    "lip_low": 0.1123698155227512,
+    "philtrum": 0.2059215663548389,
+    "chin_long": 0.3899926262084768
+   },
+   "score": 88.99039951221334,
+   "good": 8,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "mouth wide further, eye size further, lip low further",
+   "measures": {
+    "face_wide": 0.8697794426969744,
+    "jaw_wide": 0.8516954491383439,
+    "forehead_wide": 0.9333878499399906,
+    "eyes_apart": 1.264386021655946,
+    "eye_size": 0.1616740752619675,
+    "eye_open": 0.2687659625871736,
+    "eye_tilt": 1.9100572782445506,
+    "brow_high": 0.34156020483072985,
+    "brow_slope": -8.287837485385836,
+    "nose_long": 0.3906203700748821,
+    "nose_wide": 0.6878446233041251,
+    "mouth_wide": 0.9556493588966162,
+    "lip_top": 0.02802021213141484,
+    "lip_low": 0.08062074944433831,
+    "philtrum": 0.17257861240480576,
+    "chin_long": 0.3751008241525949
+   },
+   "score": 88.59241739203875,
+   "good": 7,
+   "timid": 3,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -0.39,
+  "jaw_wide": 1.08,
+  "forehead_wide": -0.25,
+  "eyes_apart": -0.23,
+  "eye_size": -0.89,
+  "eye_open": -0.39,
+  "eye_tilt": 0.63,
+  "brow_high": -0.85,
+  "brow_slope": 0.58,
+  "nose_long": -0.77,
+  "nose_wide": 1.19,
+  "mouth_wide": 1.03,
+  "lip_top": -1.25,
+  "lip_low": -0.87,
+  "philtrum": 1.25,
+  "chin_long": 1.2
+ },
+ "shapes_card": {
+  "hair_top": 0.4954838019217839,
+  "hair_wide": 1.2009563963317191,
+  "hairline": 0.08964940619863232,
+  "fringe": 0.10416666666666667,
+  "hair_rgb": [
+   67,
+   44,
+   27
+  ],
+  "hair_below_ears": -0.022599176677219307,
+  "skin_rgb": [
+   243,
+   166,
+   132
+  ],
+  "beard": 0.33,
+  "moustache": 0.35,
+  "glasses": 0.0,
+  "skin_face": [
+   232,
+   150,
+   105
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face",
+ "picked": "B",
+ "picked_by": "the face tool (likeness 89%, line-up 1 of 14, passed)"
+}

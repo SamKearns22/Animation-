@@ -1286,12 +1286,12 @@ def eyes(p, f, L, st, iris, skin, hood=False):
         if side_on:                                     # Sam, 17 Dec ("like a fish or a reptile"): side on, the eye is
             fx0 = f(0.0, L['eye_y'])[0]                 # a profile eye (faces.profile_eye), facing the way the nose
             fwd = 1 if fx0 > ex else -1                 # does, never the front almond squashed
-            FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=2.6,
+            FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=st.get('liner', 2.6),
                            iris_r=st.get('iris_r', 0.95) / kw, pupil_r=st.get('pupil_r', 0.42) / kw)
             continue
         ctx = carried(p, (ex, ey), J) if f.tipped else squashed(p, ex, k)
         with ctx:
-            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=st.get('iris_r', 0.95) / kw,
+            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=st.get('liner', 2.6), iris_r=st.get('iris_r', 0.95) / kw,
                    pupil_r=st.get('pupil_r', 0.42) / kw)      # a person's own eye (st iris_r: acting chat 6)
             if hood:
                 hd = [(ex + sgn * w * 0.05, ey - h * 1.25), (ex + sgn * w * 1.2, ey - h * 1.0),

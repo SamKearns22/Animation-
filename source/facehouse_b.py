@@ -388,9 +388,8 @@ def _head(img, p, sp, t, hx, hy):
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', kh.get('lid', 0.12)), look=FO.look(sp)), tuple(kh.get('iris_c') or ey.get('iris') or (66, 46, 34)), dk(skin, 0.8),
             liner=_eye(kh, 'liner', 2.8) + 1.6 * kh.get('lashes', 0.0), iris_r=kh.get('iris_r', min(1.15, ey.get('iris_r', 0.95))),
             pupil_r=kh.get('pupil_r', min(0.5, ey.get('pupil_r', 0.42))), scale=_eye(kh, 'eye_scale', 1.0),
+            lash_k=0.0 if sp.get('blink') else kh.get('lashes', 0.0),
             wide=sp.get('wide', 0.0))   # Sam, 29 Nov (The Patriot 5): "wide eyes as he suddenly pops up": the stare (0..1)
-    if kh.get('lashes'):
-        lashes(p, FF.eyes, L, sp, kh['lashes'], _eye(kh, 'eye_scale', 1.0))
     FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0),
              sp.get('frown', 0.0) + kh.get('rest_frown', 0.0),   # Dumbsday (Reed): a firmer resting brow
              kh.get('brow_arch', 0.0), kh.get('brow_taper', 0.0), _peak(kh))
@@ -805,22 +804,6 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
         p.line(edge, INK, 2.6)                            # beard grown under it (never a line across the beard)
     elif ink:                                             # front on: the beard's foot is the head's edge
         p.line(f.pts(low), INK, 2.6)
-
-
-def lashes(p, f, L, sp, k, scale=1.0):
-    """Long dark lashes along each upper lid, longest at the outer corner (chat 8: Burnham's, the cartoonists' cue);
-    k (0..1) their length and count. The lid's curve is FA.eyes' own."""
-    w = L['ew'] * FA.H / 2 * scale
-    h = L['eh'] * FA.H / 1.8 * scale
-    lid = sp.get('lid4', 0.12)
-    for sgn in (-1, 1):
-        ex, ey = f(sgn * L['ecx'], L['eye_y'])
-        for u in np.linspace(0.05, 1.0, 3 + int(4 * k)):
-            x, y = ex + sgn * w * u, ey - h * (1 - u * u) * (1 - lid)
-            ln = (3 + 6 * k) * (0.6 + 0.6 * u)
-            a = math.radians(100 - 55 * u)                # straight up at the middle, out at the corner
-            p.line([(x, y), (x + sgn * ln * math.cos(a) * 0.5, y - ln * math.sin(a) * 0.6),
-                    (x + sgn * ln * math.cos(a), y - ln * math.sin(a))], INK, 1.3 + 0.8 * k)
 
 
 def sockets(p, f, L, skin, shade):

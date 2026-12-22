@@ -59,9 +59,63 @@ def clip_convex(subject, window):
 CHEEK_ARCH = 1.2        # the smiling eye: how far a full cheek lifts the lower lid's middle (eye heights)
 
 
+# An eye that is not blinking always reads as open on a phone (Dumbsday V2 point 1, Sam's Y, 22 Dec; his notes "Rogers's
+# eyes are a bit closed" were fixed by keys on one shot of one film). Small on screen, a lowered lid leaves less
+# than the lid's own ink, so a sad line-up stood with its eyes shut for a whole shot (Thor's opening 1.4 dots under
+# ink 1 dot wide). Judged by the opening left on the 1080-wide picture, so a close-up's heavy or squinting eye keeps
+# all its acting and only a small one changes, smoothly as the camera comes in.
+EYE_READS = 4.2                # the least opening between the lids, in dots of a 1080-wide picture, that reads
+EYE_LID, EYE_SQUINT = 0.12, 0.10   # lid and squint come up no further open than this to reach it, then ...
+EYE_TALLER, EYE_WIDER = 1.6, 1.15  # ... the whole eye grows, at most this much (the person's own eye shape stays theirs)
+EYE_SHUT = 0.9                 # a lid down past this is shut on purpose (asleep, wincing): left shut
+
+
+def dots(p, x, y):
+    """How many dots of a 1080-wide picture one unit down the face covers at (x, y), through whatever carries the pen
+    (a tipped or squashed head)."""
+    cam = getattr(p, 'pen', p).cam
+    (x0, y0), (x1, y1) = cam.P(x, y - 1.0), cam.P(x, y + 1.0)
+    return math.hypot(x1 - x0, y1 - y0) / 2.0 / max(1e-6, p.img.size[0] / 1080.0)
+
+
+def readable(p, ex, ey, w, h, st):
+    """(ey, w, h, st) of an eye opened just enough to read at its size on screen (EYE_READS); unchanged when it is
+    blinking, shut on purpose, or already reads."""
+    lid, sq = st.get('lid', 0.0), st.get('squint', 0.0)
+    if st.get('closed') or lid >= EYE_SHUT or h <= 0:
+        return ey, w, h, st
+    gap = lambda l, q: h * ((1 - l) + 0.8 * (1 - q)) * u                    # noqa: E731
+    u = dots(p, ex, ey)
+    now = gap(lid, sq)
+    if now >= EYE_READS or u <= 0:
+        return ey, w, h, st
+    l1, q1 = min(lid, EYE_LID), min(sq, EYE_SQUINT)
+    most = gap(l1, q1)
+    k = 1.0 if most <= EYE_READS else (EYE_READS - now) / (most - now)
+    st = dict(st, lid=lid + (l1 - lid) * k, squint=sq + (q1 - sq) * k)
+    if st.get('cheek'):                                # a smiling eye's lower lid arches up over what is left
+        st['cheek'] = st['cheek'] * (1 - k)
+    g = min(EYE_TALLER, max(1.0, EYE_READS / max(most, 1e-6)))
+    wide = 1 + (EYE_WIDER - 1) * (g - 1) / (EYE_TALLER - 1)
+    return ey + 0.45 * h * (g - 1), w * wide, h * g, st   # (it grows down more than up: the brow sits just above)
+
+
+def lash_marks(p, ex, ey, sgn, w, h, lid, k):
+    """Long dark lashes along one eye's upper lid, longest at the outer corner; k (0..1) their length and count. Front
+    and turned alike (Dumbsday V2 point 6: Yelena's were gone whenever she turned her head)."""
+    for v in np.linspace(0.05, 1.0, 3 + int(4 * k)):
+        x, y = ex + sgn * w * v, ey - h * (1 - v * v) * (1 - lid)
+        ln = (3 + 6 * k) * (0.6 + 0.6 * v)
+        a = math.radians(100 - 55 * v)                 # straight up at the middle, out at the corner
+        p.line([(x, y), (x + sgn * ln * math.cos(a) * 0.5, y - ln * math.sin(a) * 0.6),
+                (x + sgn * ln * math.cos(a), y - ln * math.sin(a))], INK, 1.3 + 0.8 * k)
+
+
 def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=False, smoky=None, iris_r=0.95, pupil_r=0.42):
     """One opening between two lids, the iris cut to it (no line ever crosses the white). st: lid (0 open .. 1 shut),
-    look (-1 .. 1 across), gaze_dy (down +), squint (lower lid up), closed."""
+    look (-1 .. 1 across), gaze_dy (down +), squint (lower lid up), closed. Small on screen it opens until it reads
+    (readable); st 'lash_k' (0..1): long lashes riding the lid (lash_marks)."""
+    ey, w, h, st = readable(p, ex, ey, w, h, st)
     us = np.linspace(-1, 1, 15)
     if smoky:                                          # made-up eyes: a flat dark shadow round the opening
         p.poly(curve([(ex - w - 4, ey + 1), (ex - w * 0.4, ey - h - 7), (ex + w * 0.5, ey - h - 8), (ex + w + 7, ey - 3),
@@ -105,6 +159,8 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
         k = min(1.0, (cheek - 0.15) / 0.5)
         p.line([(ex + w * 0.85 * u, ey + h * (0.55 + 0.25 * (1 - cheek)) - h * 0.35 * cheek * (1 - u * u)) for u in us],
                dk(lid_c, 0.78), 1.0 + 1.2 * k)
+    if st.get('lash_k'):
+        lash_marks(p, ex, ey, sgn, w, h, lid, st['lash_k'])
     if lashes == 'lid':                                # DWP'd chat 7 (Sam, 3 Dec: "2 stray black lines above her eyes"):
         # the lashes ON the upper lid, wherever the lid is (the GTA flicks sat at a wide-open lid's height, so on a
         # heavy-lidded eye they floated above it); the lid line thickened, two flicks off its outer end
@@ -129,6 +185,7 @@ def profile_eye(p, ex, ey, fwd, w, h, iris, st, lid_c, liner=2.6, lower=1.4, iri
         its front; no white in front of it, the white only behind it;
     fwd: +1 if the face looks to screen right, -1 left. st as faces.eye (lid, closed, gaze_dy, squint); a glance
     across ('look') moves the iris only a little (from the side it mostly turns towards or away from us)."""
+    ey, w, h, st = readable(p, ex, ey, w, h, st)
     us = np.linspace(0.0, 1.0, 9)
     h = h * 1.25                                                           # side on the opening looks taller for its width
     X = lambda a: ex + fwd * a * w * 1.6                                   # noqa: E731  forward along the face
@@ -410,13 +467,13 @@ def outline_uv(L, chin_w=0.36, crown=-0.17):
     return [(-u, v) for u, v in top[::-1]] + top[1:] + right + left + [(-fhw * 0.5 * 0.93, 0.0), (-fhw * 0.5 * 0.7, crown * 0.6)]
 
 
-def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0, lashes=False):
+def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0, lashes=False, lash_k=0.0):
     """Both eyes (traitors_cast.eye: one opening between two lids, the iris cut to it). wide (0..1): the stare."""
     w = L['ew'] * H / 2 * scale
     k = 1 + 0.55 * wide
     h = L['eh'] * H / 1.8 * k * scale
     st = dict(lid=sp.get('lid4', 0.08) * (1 - wide), look=sp.get('look', 0.0), squint=sp.get('squint', 0.0),
-              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0), cheek=sp.get('cheek', 0.0))
+              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0), cheek=sp.get('cheek', 0.0), lash_k=lash_k)
     # Acting learning, chat 2 (3 Dec): the stare opens the LIDS, the coloured part keeps its size, so white shows
     # above it (FACS surprise: upper lid raiser). Before, the iris grew with the opening: a bigger eye, never a
     # stare (Sam, The Patriot 5: "far too big", "psycho").

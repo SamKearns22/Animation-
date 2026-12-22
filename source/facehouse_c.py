@@ -642,6 +642,8 @@ def _turn_mood(sp, f):
     for k in ('iris_r', 'pupil_r'):
         if k in kh:
             st[k] = kh[k]
+    if kh.get('lashes') and not sp.get('blink'):   # Dumbsday V2 point 6: her lashes turn with her
+        st['lash_k'], st['liner'] = kh['lashes'], _eye(kh, 'liner', 2.8) + 1.6 * kh['lashes']   # (the front's line)
     if 'eye_scale' in kh:                     # his eye's size as the front draws it (note 46: turned, the Patriot's
         st['scale'] = kh['eye_scale']         # eyes came back 1.4x the front's: "doll-like, a bit chibi")
     return st, up, sp.get('frown', 0.0) + kh.get('rest_frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
