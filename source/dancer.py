@@ -78,6 +78,14 @@ HIPW, LUMB, LOW, UPP = 50.0, 84.0, 62.0, 232.0   # hip joint out; the free spine
 SHY = 186.0                                       # shoulder joint up the chest block
 
 
+HEADART, TORSOART, HAIRS = dict(SC.HEADS), dict(SC.TORSOS), {}
+
+
+def register(who, spec, head, torso, hair=()):
+    """Another person for this kit: a build (SPEC), a head drawn by head(img, pen, sp, t, hx, hy) and a shirt front."""
+    SPEC[who], HEADART[who], TORSOART[who], HAIRS[who] = spec, head, torso, hair
+
+
 # ------------------------------------------------------------------------------------------------ turning
 def Rx(a):
     c, s = math.cos(a), math.sin(a)
@@ -437,10 +445,19 @@ def _loft(rs, th):
 
 
 # ------------------------------------------------------------------------------------------------ painted cloth
+class _PenCam:
+    def __init__(self, at, px):
+        self.P, self.s, self.z, self.k = at, 1.0, px, px
+
+    def S(self, v):
+        return v * self.k
+
+
 class ArtPen:
     """burnham.Pen's own calls (poly, line, ell), onto any picture: at = (x, y) -> pixels. Line widths as the kit's."""
     def __init__(self, img, at, px, keep=None):
         self.img, self.d, self.at, self.px, self.keep = img, ImageDraw.Draw(img), at, px, keep
+        self.cam = _PenCam(at, px)                       # (the people kit's heads ask the pen for its camera)
 
     def w(self, lw):
         return max(1, int(round(lw * .86 * self.px)))
@@ -484,7 +501,7 @@ def front_art(who):
         for sg in (-1, 1):                               # the shirt collar's two points
             p.poly([(sg * 3, 6), (sg * 40, -13), (sg * 47, 22), (sg * 24, 44)], s['shirt'], INK, 1.9)
     sp = dict(jacket=s['jacket'], shirt=s['shirt'], tie=s['tie'], skin=s['skin'])
-    SC.TORSOS[who](None, p, sp, 0.0)
+    TORSOART[who](None, p, sp, 0.0)
     for sg in (-1, 1):                                   # the pocket flaps
         p.poly([(sg * 46, 330), (sg * 92, 322), (sg * 94, 340), (sg * 48, 349)], s['jacket'], seam, 2.0)
         p.line([(sg * 66, 96), (sg * 60, 200), (sg * 64, 322)], seam, 1.6)
@@ -516,7 +533,7 @@ def tie_art(who):
         s = SPEC[who]
         im = Image.new('RGBA', (int(40 * 4), int(236 * 4)), (0, 0, 0, 0))
         p = ArtPen(im, lambda x, y: ((x + 20) * 4, (y + 4) * 4), 4, keep=lambda pts: max(abs(q[0]) for q in pts) <= 17.5)
-        SC.TORSOS[who](None, p, dict(jacket=s['jacket'], shirt=s['shirt'], tie=s['tie'], skin=s['skin']), 0.0)
+        TORSOART[who](None, p, dict(jacket=s['jacket'], shirt=s['shirt'], tie=s['tie'], skin=s['skin']), 0.0)
         _TEX['t', who] = np.array(im)
     return _TEX['t', who]
 
@@ -688,7 +705,7 @@ def tie_line(J, strands=None):
 
 
 # ------------------------------------------------------------------------------------------------ the head (approved art)
-HAIRS = {'farage': (SC.F_HAIR, SC.F_HAIR_D), 'jenrick': (SC.J_HAIR, SC.J_HAIR_D), 'tice': (SC.T_HAIR, SC.T_HAIR_L, SC.T_HAIR_D), 'braverman': ()}
+HAIRS.update({'farage': (SC.F_HAIR, SC.F_HAIR_D), 'jenrick': (SC.J_HAIR, SC.J_HAIR_D), 'tice': (SC.T_HAIR, SC.T_HAIR_L, SC.T_HAIR_D), 'braverman': ()})
 BLINK = 'blink'
 
 
@@ -736,7 +753,7 @@ def head_sprite(who, J, px, t, face):
     keep = SC.long_hair_front
     SC.long_hair_front = _only_crown
     try:
-        SC.HEADS[who](im, p, sp, t, 0.0, 0.0)
+        HEADART[who](im, p, sp, t, 0.0, 0.0)
     finally:
         SC.long_hair_front = keep
     crown = None
