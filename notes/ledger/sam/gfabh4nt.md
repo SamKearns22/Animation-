@@ -28,3 +28,6 @@ Y to all except fable test as we won't be using fable, we must use Opus to impro
 ### 2026-12-22T23:39:45
 Explain the new ideas now
 
+### 2026-12-22T23:42:34
+3 4 6 7, discard the others. What about making the tools much better at their jobs? Complex movement, facial recognition, body building and animating etc, the building blocks of our films. Answer now before proceeding
+
