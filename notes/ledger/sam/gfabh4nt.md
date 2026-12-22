@@ -9,3 +9,10 @@ Analyse each of our principal tools and processes and suggest how we can make th
 
 Please do this through the lens of understanding that you are the most powerful released model, Opus 5.6, and that you are confident that everything that we do here can be made significantly better.
 
+### 2026-12-22T23:15:34
+Have you analysed all our tools such as how you see our films, how you build complex movements, how you build faces, how you construct and animate bodies, etc? Please be comprehensive
+
+### 2026-12-22T23:17:14
+All our used tools please
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
