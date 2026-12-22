@@ -234,6 +234,7 @@ def skeleton(who, q, root=None):
         hand_dir = None
         palm = np.asarray(q['p' + sd], float) * m
         bend = np.asarray(q['w' + sd], float) * m
+        on = []
         for n in ('hip', 'kne', 'thi', 'nek'):
             u = q[n + sd]
             if u <= 0.001:
@@ -251,8 +252,12 @@ def skeleton(who, q, root=None):
             else:                                         # behind the head, elbows wide
                 pt = J['H'] + np.array([sg * 58, -10, -64])
                 hd, pm, po = np.array([-sg * .8, .5, 0]), np.array([0, 0, 1.0]), np.array([sg * 1.0, .25, .15])
-            T, pole = T + (pt - T) * u, pole + (po - pole) * u
-            palm = palm + (pm - palm) * u
+            on.append((u, pt, unit(po), unit(pm), unit(hd)))
+        if on:                                            # two places at once (sliding thigh to knee): between them
+            tot = sum(o[0] for o in on)
+            pt, po, pm, hd = (sum(o[0] * o[i] for o in on) / tot for i in (1, 2, 3, 4))
+            u = min(1.0, tot)
+            T, pole, palm = T + (pt - T) * u, pole + (po - pole) * u, palm + (pm - palm) * u
             hand_dir = (hd, u)
         E, W = _two(sh, T, UPPER, FORE, pole, lo=95)
         fa = unit(W - E)
@@ -391,7 +396,7 @@ def along(pts):
 
 # the body's cross sections: height from the hip joints when standing straight, half width, half depth
 BODY = [(-58, 60, 50), (-44, 90, 66), (-20, 104, 76), (10, 105, 78), (40, 99, 74), (70, 88, 66), (100, 80, 59), (128, 80, 58), (160, 88, 62),
-        (205, 99, 69), (250, 107, 72), (290, 112, 68), (318, 112, 60), (338, 100, 52), (354, 76, 46), (366, 56, 42), (376, 44, 38)]
+        (205, 99, 69), (250, 107, 72), (290, 112, 68), (318, 112, 60), (338, 106, 54), (354, 88, 48), (366, 60, 43), (376, 44, 38)]
 BY = np.array([b[0] for b in BODY], float)
 TOP = LOW + LUMB + UPP
 
@@ -623,7 +628,7 @@ def build(J, strands=None):
         path = bend(S0, E, Wr - fa * 10 * k, 24 * k)
         t = along(path)
         b = .9 if who == 'braverman' else 1.0
-        r = np.interp(t, [0, .15, .35, .5, .6, .85, 1], [43, 44, 39, 36, 35, 31, 32]) * k * b
+        r = np.interp(t, [0, .15, .35, .5, .6, .85, 1], [40, 43, 39, 36, 35, 31, 32]) * k * b
         m.tube(path, r, M['jacket'], [PID['armpit' + sd] if u < .16 else PID['sleeve' + sd] for u in t[:-1]], 20, cap=(True, False))
         m.tube([Wr - fa * 24 * k, Wr - fa * 1 * k], np.array([25, 25]) * k * b, M['cuff'], PID['cuff' + sd], 14, cap=(False, True))
         _hand(m, J, sd, M['skin'])
@@ -835,7 +840,7 @@ class Strands:
                 rest = lerp('tie')
                 Rc = b['Rc']
                 x, o = self.tx, self.to
-                new = x + (x - o) * (1 - 2.4 * dt) + np.array([0, -G, 0]) * dt * dt
+                new = x + (x - o) * (1 - 5.5 * dt) + np.array([0, -G, 0]) * dt * dt
                 self.to, x = x, new
                 l = np.linalg.norm(np.diff(rest, axis=0), axis=1)
                 for _ in range(6):
@@ -846,6 +851,8 @@ class Strands:
                         w = 0 if j == 1 else .5
                         x[j] += e * w
                         x[j + 1] -= e * (1 - w)
+                for j in range(1, len(x) - 1):               # silk is a little stiff: it bends, it never crumples
+                    x[j + 1] += ((2 * x[j] - x[j - 1]) - x[j + 1]) * .16
                 f = Rc[:, 2]
                 g = ((x - rest) * f).sum(1)                  # never through the shirt
                 hit = g < 0
@@ -932,8 +939,8 @@ def render(size, cam, people, t=0.0, line=1.0):
         im = np.ascontiguousarray(im)
         if crown is not None:
             crown = np.ascontiguousarray(crown)
-            _L.card(_c(crown), 2 * half, 2 * half, x0, y0, _f(zc + 16 * U), _f(0), _f(c[0]), _f(c[1]), _f(1), _f(1), PID['crown'] + base, W, H, _c(zb), _c(ib), _c(cb))
-        _L.card(_c(im), 2 * half, 2 * half, x0, y0, _f(zc), _f(45 * U), _f(c[0]), _f(c[1]), _f(80 * k), _f(115 * k), PID['head'] + base, W, H, _c(zb), _c(ib), _c(cb))
+            _L.card(_c(crown), 2 * half, 2 * half, x0, y0, _f(zc + 16 * U), _f(0), _f(c[0]), _f(c[1]), _f(1), _f(1), PID['crown'] + base, PID['neck'] + base, W, H, _c(zb), _c(ib), _c(cb))
+        _L.card(_c(im), 2 * half, 2 * half, x0, y0, _f(zc), _f(45 * U), _f(c[0]), _f(c[1]), _f(80 * k), _f(115 * k), PID['head'] + base, PID['neck'] + base, W, H, _c(zb), _c(ib), _c(cb))
         lo = np.minimum(lo, np.minimum(b[:, :2].min(0), (x0, y0)))
         hi = np.maximum(hi, np.maximum(b[:, :2].max(0), (x0 + 2 * half, y0 + 2 * half)))
         for n, j in PID.items():
@@ -1007,3 +1014,36 @@ def rods_gap(a, b):
     elif tt > 1:
         tt, s = 1, min(1, max(0, (b_ - c) / A))
     return float(np.linalg.norm(p1 + d1 * s - p2 - d2 * tt) - r1 - r2)
+
+
+NEAR = [('arm', 'chest'), ('arm', 'head'), ('shin', 'foot'), ('thigh', 'hips'), ('hand', 'fore'), ('foot', 'foot')]
+
+
+def clashes(people, deep=.035, skip=()):
+    """What passes through what among solved dancers [(name, J, X, Z)]: (a, part, b, part, metres deep), worst first.
+    One dancer's own neighbouring parts (a shoulder on its chest, a hand resting on a knee) are not counted."""
+    caps = [(n, capsules(J, X, Z), J) for n, J, X, Z in people]
+    out = []
+    for i, (a, ca, Ja) in enumerate(caps):
+        for sd in 'LR':                                  # his own hands and forearms through his own body
+            for p in ('fore' + sd, 'hand' + sd):
+                for o in ('head', 'chestL', 'chestR', 'hipsL', 'hipsR', 'thighL', 'thighR'):
+                    rest = max(Ja['q'][c + sd] for c in ('hip', 'kne', 'thi', 'nek'))
+                    if rest > .05 and (o[:4] in ('hips', 'thig') or o == 'head'):
+                        continue
+                    g = rods_gap(ca[p], ca[o])
+                    if g < -deep:
+                        out.append((a, p, a, o, -g))
+        for b, cb, Jb in caps[i + 1:]:
+            if (a, b) in skip or (b, a) in skip:
+                continue
+            if np.linalg.norm(ca['hipsL'][0] - cb['hipsL'][0]) > 2.6:
+                continue
+            for p, u in ca.items():
+                for o, v in cb.items():
+                    if np.linalg.norm((u[0] + u[1] - v[0] - v[1]) / 2) > .9:
+                        continue
+                    g = rods_gap(u, v)
+                    if g < -deep:
+                        out.append((a, p, b, o, -g))
+    return sorted(out, key=lambda x: -x[4])

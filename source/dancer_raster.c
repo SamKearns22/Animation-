@@ -58,7 +58,7 @@ void raster(int nt, const float *P, const float *UV, const float *NL, const int 
 
 /* A flat card (a head) at depth zc, bulging towards us by R: spr sw*sh RGBA, placed at x0,y0; cx,cy,rx,ry the bulge. */
 void card(const uint8_t *spr, int sw, int sh, int x0, int y0, float zc, float R, float cx, float cy, float rx, float ry,
-          int id, int W, int H, float *zb, int *ib, uint8_t *cb) {
+          int id, int neck, int W, int H, float *zb, int *ib, uint8_t *cb) {
   for (int y = MAX(0, -y0); y < sh && y + y0 < H; y++)
     for (int x = MAX(0, -x0); x < sw && x + x0 < W; x++) {
       const uint8_t *q = spr + 4 * ((long)y * sw + x);
@@ -66,7 +66,7 @@ void card(const uint8_t *spr, int sw, int sh, int x0, int y0, float zc, float R,
       float dx = (x + x0 - cx) / rx, dy = (y + y0 - cy) / ry, d = 1 - dx * dx - dy * dy;
       float z = zc - (d > 0 ? R * sqrtf(d) : 0);
       long k = (long)(y + y0) * W + x + x0;
-      if (z >= zb[k]) continue;
+      if (z >= zb[k] && !(ib[k] == neck && z - zb[k] < .16f)) continue;     /* the chin always covers its own neck */
       zb[k] = z; ib[k] = id;
       cb[3 * k] = q[0]; cb[3 * k + 1] = q[1]; cb[3 * k + 2] = q[2];
     }
