@@ -284,6 +284,67 @@ def _knee(p, f):
     return (x - s * 0.40 * f, yp + CS.SPEC['seat_h'], z)
 
 
+BAR_STAND = [(-1.72, -8.02, 0, 18), (-1.18, -8.10, 0, -8), (-0.62, -8.04, 0, 12), (-0.10, -8.12, 0, -15), (0.46, -8.02, 0, 6),
+             (1.02, -8.10, 0, -12), (-2.00, -7.60, 1, 22), (-1.50, -7.66, 0, 10), (-0.86, -7.58, 0, 24), (-0.34, -7.68, 1, -10),
+             (0.18, -7.60, 0, 14), (0.80, -7.66, 1, -20), (1.34, -7.58, 0, -6)]
+#            (x, z, papers in hand, turned so many degrees): two loose ranks shoulder to shoulder, as they crowd in
+
+
+def _alike(a, b):
+    """Two crowd MPs who read as the same person: the same haircut in the same colour on the same skin."""
+    k = [((q.get('kit_face') or {}).get('hair'), tuple(q.get('hair_c', ())), tuple(q['skin'])) for q in (a, b)]
+    return k[0] == k[1] or (k[0][0] == k[1][0] and k[0][0] in ('bob', 'bald', 'receding', 'long') and k[0][2] == k[1][2])
+
+
+def door_end_people(cm, rgb, z, znt, spk):
+    """The MPs at the Bar end, as the broadcast shows it on 17 Dec (still 115100): both rows of the cross benches full
+    and a group standing at the Bar before the doors. Far ones first; each hidden by whatever is nearer."""
+    import views as V
+    import gown
+    C, S_ = cast(), CS.SPEC
+    pool = [C['crowd'][p] for p in C['order'] if p[0] == OPP and p[1] >= 3]     # (out of this camera's sight)
+    who = []
+    for k, (yp, z1) in enumerate(CS.CROSS):
+        zs = z1 - 0.04 - CC.HIP_IN
+        for s in (-1, 1):
+            for q in np.arange(CS.CROSS_X + 0.30, S_['wall_x'] - 0.3, CC.PITCH):
+                who.append(('sit', s * float(q), yp, zs))
+    who += [('stand', x, 0.0, zz, pap, deg) for x, zz, pap, deg in BAR_STAND]
+    who.sort(key=lambda w: w[3])
+    given = []
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for n, w in enumerate(who):
+        sp = max(pool, key=lambda q: min([4 * (w[3] - ow[3]) ** 2 + (w[1] - ow[1]) ** 2 for ow, oq in given
+                                          if _alike(q, oq)] or [99.0]))   # nobody near his own double
+        given.append((w, sp))
+        kind, x, yp, zz = w[:4]
+        if cm.depth((x, 1.0, zz)) < 2.0:
+            continue
+        if kind == 'sit':
+            CC.put_on_bench(lay, cm, sp, x, yp, zz, 0.0, pose=('upright', 'arms folded', 'reading')[n % 3], speaker=spk)
+            d = cm.depth((x, yp + S_['seat_h'], zz + 0.26))
+        else:
+            X, Y, sc, yaw = place_standing(sp, cm, x, 0.0, zz, w[5])
+            j = V.standing(sp)
+            if w[4]:
+                gown.hold_papers(j, sp, 1.0, 1.0)
+            h = math.radians(CC.head_turn(x, zz, w[5], spk))
+            V.person(lay, FLAT, X, Y, sc, dict(sp, full=True, pose='custom'), 0.0, yaw, j,
+                     head_yaw=cm.yaw_of((x, 0.0, zz), (math.sin(h), math.cos(h))))
+            d = cm.depth((x, 1.0, zz))
+        bb = lay.getbbox()
+        if not bb:
+            continue
+        a = np.asarray(lay.crop(bb)).copy()
+        lay.paste((0, 0, 0, 0), bb)
+        x0, y0, x1, y1 = bb
+        m = (a[..., 3] > 0) & (d <= z[y0:y1, x0:x1] + TOL)
+        _over(rgb[y0:y1, x0:x1], None, a, m)
+        solid = m & (a[..., 3] > 128)
+        z[y0:y1, x0:x1][solid] = d
+        znt[y0:y1, x0:x1][solid] = d
+
+
 def build_plate(i):
     """Shot i's still background: rgb, depth z (everything), znt (depth ignoring the Table: a box speaker's hands lie
     on the Table, the kit's middle layer puts it between his body and arms), and the Table alone (rgb, z)."""
@@ -305,6 +366,8 @@ def build_plate(i):
     skip = empty_seats(i)
     spk = focus(who)
     st = [p for p in C['order'] if p not in skip and not CC.near_camera(p, cm)]
+    if n == 1:                                           # the one camera that looks at the Bar end
+        door_end_people(cm, rgb, z, znt, spk)
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     f0 = CS.PEOPLE
     for k in range(4, -1, -1):
@@ -405,11 +468,10 @@ class BoxSpeaker:
     'sweep' [(t0, t1)]: his right hand (the kit's 'L') raised with one finger / swept out across the floor;
     'words': [(t0, t1, word)]; 'smile' [(t0, t1)]."""
 
-    def __init__(self, name, side, script, glasses=False):
+    def __init__(self, name, side, script):
         self.name, self.side, self.k = name, side, script
         self.stand = (side * BOX_STAND, CS.SPEC['box_z'])
         self.facing = 90.0 if side == GOV else -90.0
-        self.glasses = glasses
         self._life = None
         self._landed = {}
 
@@ -505,7 +567,7 @@ class BoxSpeaker:
         j['head_roll'] = j.get('head_roll', 0.0) + roll
         j['nod'] = j.get('nod', 0.0) + nod
         shape = mouths.at(self.track, g) if self.track else 'rest'
-        spt = gown.glasses_down(sp, up) if self.glasses else dict(sp)
+        spt = dict(sp)                      # his glasses stay put when he looks up (Sam, 21 Dec: "slipping up and down")
         spt = dict(spt, mouth='rest' if shape == 'rest' else 'v:' + shape, blink=F.blinking(g, self.blinks),
                    look=0.0, lid4=0.5 * (1 - up))
         sm = self._share('smile', g)
@@ -801,7 +863,7 @@ def _pm():
         box=(0.0, T_KB_UP), words=w,
         up=[(start(0), start(0) + 2.5), (a + 3.3, a + 6.4), (start(4), start(4) + 1.6), (start(5) + 0.2, start(6))],
         lean=[(start(5), start(6))],
-        palms=[a + 3.65], sweep=[(start(5) + 0.6, start(5) + 2.6)]), glasses=True)
+        palms=[a + 3.65], sweep=[(start(5) + 0.6, start(5) + 2.6)]))
 
 
 def _kb():

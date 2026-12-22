@@ -100,7 +100,7 @@ def turned_glasses_flat_frame():
     """Sam's note 20 (20 Dec, "bad glasses", photos references/commons/pm-at-box-sam/1, 3, 4): turned, the frame is a
     flat plane in front of the eyes (facehouse_c._Plane, turnhead.TurnFace.plane), so the near lens foreshortens as the
     head turns; laid on the skin it wrapped round the cheek to the ear (goggles). The PM's near lens, against its
-    front-on width: at most 0.70 at 75 degrees and 0.45 side on (on the skin: 0.87 and 0.63)."""
+    front-on width: at most 0.70 at 75 degrees and 0.35 side on (on the skin: 0.87 and 0.63)."""
     import commons_box as K
     import turnhead as TH
     import facehouse as FC
@@ -114,7 +114,88 @@ def turned_glasses_flat_frame():
         return max(abs(g(s * (half + 0.6 * ew), ey)[0] - g(s * (half - 0.6 * ew), ey)[0]) for s in (-1, 1))
     w0 = near(0)
     r = {yaw: near(yaw) / w0 for yaw in (75, 90)}
-    return r[75] <= 0.70 and r[90] <= 0.45, 'near lens against front: ' + ', '.join(f'{k}: {v:.2f}' for k, v in r.items())
+    return r[75] <= 0.70 and r[90] <= 0.35, 'near lens against front: ' + ', '.join(f'{k}: {v:.2f}' for k, v in r.items())
+
+
+@test
+def glasses_stiff_on_a_moving_head():
+    """Sam, 21 Dec (test scene; the third goggles note): "Andy's glasses has a life of their own throughout the clip,
+    slipping up and down, stretching around the head like goggles". The two earlier tests measured still, level heads.
+    Now the head MOVES: bowed, the front-on lens keeps a level top edge and its width; the lens never moves against the
+    eye when he looks up (the PM's speaking code never lowers his glasses); side on the near lens is a narrow upright."""
+    import inspect
+    import numpy as np
+    import body as B
+    import views as V
+    import facehouse as FC
+    import turnhead as TH
+    import commons_scene as CSN
+    import commons_box as K
+    bad = []
+    if 'glasses_down' in inspect.getsource(CSN.BoxSpeaker):
+        bad.append('the PM lowers his glasses')
+    cam = B.Local(B.Cam(1.0, 0, 0), 0.0, 0.0, 1.0, 1)
+    P = V.Pitched(cam, 14.0, (0.0, -150.0), 80.0, 100.0, 'front')
+    y, half, ear = -165.0, 60.0, 82.0
+    V.NOD_SOLID[0] = ('frame', 0.0, y, half, ear)
+    try:
+        q = np.array([P.P(x, y) for x in np.linspace(-half, half, 9)])
+    finally:
+        V.NOD_SOLID[0] = None
+    skin = np.array([P.P(x, y) for x in np.linspace(-half, half, 9)])
+    if np.ptp(q[:, 1]) > 0.5:
+        bad.append(f'bowed, the frame bends {np.ptp(q[:, 1]):.1f}')
+    if np.ptp(skin[:, 1]) < 2.0:
+        bad.append('the test no longer sees the skin bend')
+    sp = K._pm()
+    L, prof, w = TH.PEOPLE[FC._turn_person(sp)].build(sp)
+    half, ew, ey = L['ecx'], L['ew'], L['eye_y']
+    wid = {}
+    for pitch in (0.0, 20.0):
+        f = TH.TurnFace(0, -150, 90, L, prof, w, 0.0, 0.0, pitch)
+        g = FC._Plane(f, max(f.front_z(s * half, ey) for s in (-1, 1)) + FC.LENS_OUT)
+        a, b = np.array(g(-(half + 0.6 * ew), ey)), np.array(g(-(half - 0.6 * ew), ey))
+        wid[pitch] = float(np.linalg.norm(a - b)) / (1.2 * ew * FC.FA.H)
+    if max(wid.values()) > 0.35 or abs(wid[0.0] - wid[20.0]) > 0.03:
+        bad.append(f'side on, near lens {wid}')
+    return not bad, '; '.join(bad) or f'stiff when bowed (skin bends {np.ptp(skin[:, 1]):.0f}); side on {wid[0.0]:.2f} of its width'
+
+
+@test
+def bowed_bob_keeps_its_crown():
+    """Sam, 21 Dec: "this one lady's hair" (a bowed bob with the forehead broken through its crown). bob3d kept its own
+    copy of the point-placing from before hair3d learnt to nod: every point now goes through hair3d's."""
+    import inspect
+    import bob3d
+    src = inspect.getsource(bob3d._splat) + inspect.getsource(bob3d._strands)
+    ok = 'hair3d._splat' in src and 'hair3d._screen' in src and 'f.view(' not in src
+    return ok, 'the bob is placed by hair3d' if ok else 'bob3d places its own points again'
+
+
+@test
+def neck_never_over_the_jacket():
+    """Sam, 21 Dec: "Andy side collar" (skin showing under the collar) and "Kemi back and neck" (the collar dropped to a
+    bar across her shoulders). The PM side on, nodding, over a far arm already black: no skin in the jacket below the
+    collar; the back collar still rises when the neck is drawn with a tipped head."""
+    import numpy as np
+    from PIL import Image
+    import body as B
+    import views as V
+    import commons_box as K
+    sp = dict(K._pm())
+    was, B.SS = B.SS, 1
+    try:
+        im = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
+        j = V.standing(sp)
+        j['nod'] = 1.0
+        V.person(im, B.Cam(1.0, 540, 960), 540, 900, 1.6, sp, 0.0, 90.0, j)
+    finally:
+        B.SS = was
+    a = np.asarray(im.convert('RGB')).astype(int)
+    box = a[int(900 + 14 * 1.6):int(900 + 40 * 1.6), int(540 - 44 * 1.6):int(540 + 10 * 1.6)]
+    skin = int((np.abs(box - np.array(sp['skin'])).max(axis=2) < 12).sum())
+    rises = V.back_collar_risen(dict(sp, neck_off=True, neck_tip=True))
+    return skin == 0 and rises, f'{skin} px of skin under the collar; back collar rises: {rises}'
 
 
 @test

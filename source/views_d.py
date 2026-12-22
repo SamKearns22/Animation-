@@ -462,6 +462,13 @@ TIP_NAPE = 0.63   # ... its back rising to here, the nape: a real neck meets the
 #                   under the skull, not under the ear)
 
 
+def _torso_edge(sp, view, up):
+    """The torso's own outline, a hair inside its ink (_tipped_neck: the neck never paints over the jacket)."""
+    if view != 'side':
+        return []
+    return [(x, y + 1.5) for x, y in torso_outline(sp, view, min(sp.get('bottom', JACKET), 200))]
+
+
 def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
     """A tipped head's neck: from the collar (the body's frame) up into the head's underside (the tipped head's
     frame), one tube (the hull of its two ends), so the head never sits off the neck, tipped back or bowed (note 32).
@@ -488,6 +495,13 @@ def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
     lp.poly([tuple(q) for q in hull], sp.get('neck_c', sp['skin']), INK, 2.6)
     now, was = np.asarray(img), np.asarray(before)
     clothes = np.any(now != was, axis=-1)          # what the body painted since: the clothes stay over the neck
+    # ... and the jacket itself: black painted on a far arm already black changed nothing, so it was taken for bare and
+    # the neck showed under the collar in a patch of skin (Sam, 21 Dec, "Andy side collar")
+    cover = Image.new('L', img.size, 0)
+    for q in list(sp.get('_over_neck') or []) + ([] if B.skin_foot(sp) else [_torso_edge(sp, view, up)]):
+        if len(q) > 2:
+            ImageDraw.Draw(cover).polygon([tuple(map(float, up.P(*c))) for c in q], fill=255)
+    clothes |= np.asarray(cover) > 0
     a_ = np.asarray(lay)[..., 3].copy()
     a_[clothes] = 0
     lay.putalpha(Image.fromarray(a_))
@@ -681,6 +695,8 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     if _tips(j, sp, sp_draw, hv0) and not solid_whole and img.mode == 'RGBA':   # a 3D-tipped head brings its own
         tip_neck = img.copy()                     # neck (drawn with the head; the clothes drawn now stay over it)
         sp_draw['neck_off'] = True
+        sp_draw['_over_neck'] = []                # the clothes' shapes that must stay over it (_tipped_neck)
+        sp_draw['neck_tip'] = True                # (his neck is still there: the clothes rise up its back as ever)
     if solid_whole:
         pass                                      # the solid body is the torso (solid_seat.draw, with its hands)
     elif view == 'front':

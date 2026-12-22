@@ -165,7 +165,7 @@ def moves(t, cm=None):
         goal = _lerp(finger, sweep, b['sweep'] / max(k, 1e-6)) if b['sweep'] > 0 else finger
         V.arm_to(j, G, _lerp(rest, goal, k), 'down', 'point' if b['finger'] >= b['sweep'] else 'palm')
     j['over'] = {G}
-    return j, gown.glasses_down(sp, b['over']), (x, y, s, yaw), miss
+    return j, sp, (x, y, s, yaw), miss
 
 
 def FLAT_CAM():

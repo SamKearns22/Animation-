@@ -142,6 +142,8 @@ class Pitched:
         a hard hat) is its own dome on a flat brim, so it tips whole (chat 39: on the face's ellipsoid the brim,
         wider than the face, bent into a V)."""
         if NOD_SOLID[0] is not None:
+            if NOD_SOLID[0][0] == 'frame':
+                return float(self.frame_depth(x))
             cx, yb, w, h = NOD_SOLID[0]
             a = (x - cx) / w
             b = min(0.0, y - yb) / h
@@ -149,6 +151,15 @@ class Pitched:
         u, v = (x - self.cx) / self.rx, (y - self.cy) / self.ry
         q = u * u + (0.5 * v * v if v > 0 else v * v)
         return self.rz * math.sqrt(max(0.0, 1.0 - q))
+
+    def frame_depth(self, x):
+        """A pair of glasses worn on the head (NOD_SOLID ('frame', cx, y, xh, xe)): the lenses one flat sheet at the
+        eyes' depth, the arms running straight back from the hinges (xh) to the ears (xe). On the face's ellipsoid a
+        bowed head lifted both outer corners: goggles (Sam, 21 Dec)."""
+        _, cx, y, xh, xe = NOD_SOLID[0]
+        u, v = 0.5 * xh / self.rx, (y - self.cy) / self.ry
+        d = self.rz * math.sqrt(max(0.0, 1.0 - u * u - (0.5 * v * v if v > 0 else v * v)))
+        return d * (1.0 - np.clip((np.abs(np.asarray(x, float) - cx) - xh) / max(xe - xh, 1e-6), 0.0, 1.0))
 
     def P(self, x, y):
         v = np.array([x, y, self.depth(x, y)]) - self.pv
@@ -165,7 +176,9 @@ class Pitched:
         bald behind the hair). The same turn as P; the frame under it (L) is taken as straight (checked on 4 points)."""
         xs, ys = np.asarray(xs, float), np.asarray(ys, float)
         u, v = (xs - self.cx) / self.rx, (ys - self.cy) / self.ry
-        if NOD_SOLID[0] is not None:
+        if NOD_SOLID[0] is not None and NOD_SOLID[0][0] == 'frame':
+            dz = self.frame_depth(xs)
+        elif NOD_SOLID[0] is not None:
             cx, yb, w, h = NOD_SOLID[0]
             a, b = (xs - cx) / w, np.minimum(0.0, ys - yb) / h
             dz = self.rz * w / self.rx * np.sqrt(np.maximum(0.0, 1.0 - a * a - b * b))
@@ -388,8 +401,15 @@ def _real_tie_side(p, sp, tie, sc, jc, body):
     sh = [(lap(y) - 2, y) for y in range(0, 92, 8)] + [(r_edge(92) - wid(92) + 1, 92)]
     p.poly([(32, -6), (44, -6), (47, 14)] + [(x - 0.5, y) for x, y in lf if y <= 92][::1][::-1][::-1] + sh[::-1], sc, None)
     p.poly(lf + rt[::-1], tie, INK, 1.8)
-    # the collar's band round the neck (above the jacket), its point at the throat
-    p.poly([(-28, -4), (-26, -20), (8, -16), (33, -12), (37, 4), (32, 22), (20, 10), (6, 0), (-6, -6)], sc, INK, 2.0)
+    # the collar's band round the neck, its back edge outside the neck's own (-42, a tipped one -30), its point at the
+    # throat; then the jacket's collar round the back of the neck over the band's foot, falling to the lapel (Sam, 21
+    # Dec, "Andy side collar": the band stopped short of the neck's back and floated, skin showing behind and under it)
+    p.poly([(-47, 12), (-44, -26), (-8, -22), (34, -13), (38, 4), (33, 24), (20, 16), (6, 16), (-20, 20)], sc, INK, 2.0)
+    jk = [(-54, 26), (-51, 2), (-47, -13), (-20, -9), (4, 0), (22, 18), (36, 44)]
+    p.poly(jk + [(30, 60), (0, 40)], jc, None)
+    if sp.get('_over_neck') is not None:
+        sp['_over_neck'].append(jk + [(30, 60), (0, 40)])
+    p.line(open_curve(jk, 3), INK if sum(jc) > 150 else B.lt(jc, 1.9), 2.2)
     # the knot, just forward of the collar at the throat
     p.poly([(33, -10), (44, -8), (48, 6), (47, 20), (42, 27), (36, 14)], tie, INK, 2.0)
     p.line([(36, 0), (44, 13)], tdk, 1.4)
@@ -584,8 +604,10 @@ BACK_COLLAR_SAG = 4.0       # the line curves down this much to the neck's sides
 
 def back_collar_risen(sp):
     """A person whose clothes rise up the back of the neck: anyone clothed to the neck (a bare top or an open
-    dress keeps its skin), not lying with the neck drawn by the bed's pose."""
-    return not B.skin_foot(sp) and not sp.get('neck_off') and not sp.get('collar_off')
+    dress keeps its skin), not lying with the neck drawn by the bed's pose. A tipped head's neck, drawn with the head
+    (neck_tip), counts: without it a nodding person's collar dropped to the shoulders behind, a straight white bar with
+    a bare neck standing on it (Sam, 21 Dec: "Kemi back and neck")."""
+    return not B.skin_foot(sp) and (not sp.get('neck_off') or bool(sp.get('neck_tip'))) and not sp.get('collar_off')
 
 
 def back_rise(p, jc, nw=1.0, nx=0.0, ny=0.0, view='back', sw=150.0):

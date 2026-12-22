@@ -173,7 +173,7 @@ def pose(t, cm):
     j['head_roll'] = j.get('head_roll', 0.0) + roll
     j['nod'] = j.get('nod', 0.0) + nod
     shape = mouths.at(C['track'], t)
-    spt = gown.glasses_down(sp, b['up'])               # over his glasses when he looks up (behaviour study 1)
+    spt = dict(sp)                                     # his glasses stay put (Sam, 21 Dec)
     spt = dict(spt, mouth='rest' if shape == 'rest' else 'v:' + shape, blink=F.blinking(t, C['blinks']),
                look=0.0, lid4=0.5 * b['read'])   # reading: lids down on the page
     smug = AS.feeling('smug', 'slight')

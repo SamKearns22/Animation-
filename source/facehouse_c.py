@@ -367,17 +367,40 @@ LENS_LOW_BOT = 1.30       # and its bottom no lower than this (on the nose, abov
 
 
 LENS_OUT = 0.03       # a turned head's glasses: the frame's plane this far (head units) in front of the eyes' surface
-LENS_WRAP = 0.9       # ... curving back by this times u squared towards its sides (at the outer rim, u ~0.25: 0.06),
-#                       so turned three-quarter the far lens tucks in at the cheek, as on Sam's photos 1 and 4
+LENS_WRAP = 0.55      # ... curving back by this times u squared towards its sides, seen only as the head TURNS (side
+#                       on the near lens is a narrow upright, about a quarter of its front width, as on real frames)
+
+
+def _far_hidden(f, sgn, v):
+    """The arm on side sgn runs to an ear on the far side of a turned head: out of sight."""
+    if not hasattr(f, 'visible'):
+        return False
+    lo, hi = f.visible(v)
+    ps = f.psi(sgn * f.a(v) * 1.0001, v)
+    return not any(lo - 1 <= q <= hi + 1 for q in (ps, ps - 360, ps + 360))
 
 
 class _Plane:
-    """A turned face's points for a flat frame at depth z (turnhead.TurnFace.plane): f(u, v) and f.pts(uvs)."""
+    """A turned or tipped face's points for one RIGID pair of glasses at depth z: f(u, v) and f.pts(uvs). Every point
+    is fixed to the skull: never to the skin, the jaw or the face's width at that row, so the frame keeps its shape
+    however the head moves (Sam, 21 Dec, the test scene: "Andy's glasses has a life of their own ... slipping up and
+    down, stretching around the head like goggles"; the third goggles note: rows 13 and 20 were judged on still, level
+    heads only). The curve back at the sides shows only as the head turns: with the head bowed it lifted both outer
+    corners into a smile."""
     def __init__(self, f, z):
         self.f, self.z = f, z
 
     def __call__(self, u, v):
-        return self.f.plane(u, v, self.z - LENS_WRAP * u * u)   # real frames curve back a little at the sides
+        f, dz = self.f, LENS_WRAP * u * u
+        side = getattr(f, 'side', None)                     # a look (focus.Piece): the pair slides across as one with
+        if side:                                            # the eyes; its head tilt turns the pair with the head
+            u = u + (side[0] + side[1]) / 2
+        X, Yw, _ = f.screen3(u, v, self.z - dz)
+        _, Yf, _ = f.screen3(u, v, self.z)
+        k = math.sin(f.th) ** 2                             # side on, the whole lens tilts with the bowed head
+        x, y = f.cx + X * FA.H, f.top + (Yf + (Yw - Yf) * k) * FA.H
+        rot = getattr(f, 'rot', None)
+        return rot(x, y) if rot else (x, y)
 
     def pts(self, uvs):
         return [self(u, v) for u, v in uvs]
@@ -388,7 +411,29 @@ GLASS_EDGE = 0.86     # the lenses' outer rims stop at this share of the face's 
 #                       0.46) were held at the face's very edge and wrapped it like goggles (Sam, 20 Dec, PM box test v2)
 
 
+def worn_flat(f, L, xo, draw):
+    """Draw a front-on pair of glasses (draw()) as one stiff frame when the head nods (views.Pitched): xo its outer
+    rim (face units)."""
+    import views as V
+    (x0, _), (x1, y), (xe, _) = f.pts([(-xo, L['eye_y']), (xo, L['eye_y']), (L['fw'] * 0.5 + 0.012, L['eye_y'])])
+    V.NOD_SOLID[0] = ('frame', (x0 + x1) / 2, y, abs(x1 - x0) / 2, max(abs(xe - (x0 + x1) / 2), abs(x1 - x0) / 2 + 1))
+    try:
+        draw()
+    finally:
+        V.NOD_SOLID[0] = None
+
+
 def glasses(p, f, L, g, thin=None, view=None):
+    """_glasses_parts, as one stiff pair whatever the head does (worn_flat front on; _Plane on a turned head)."""
+    if view == 'three_back' or hasattr(f, 'plane'):
+        return _glasses_parts(p, f, L, g, thin, view)
+    ew = L['ew']
+    xo = min(L['ecx'] + g['cx'] * ew + g['w'] * ew * g.get('w_k', 1.0) / 2,
+             max(L['ecx'] + ew * 0.5 + 0.05, L['fw'] * 0.5 * GLASS_EDGE))
+    worn_flat(f, L, xo, lambda: _glasses_parts(p, f, L, g, thin, view))
+
+
+def _glasses_parts(p, f, L, g, thin=None, view=None):
     """The measured frames (face tool: each lens's centre, width, top and bottom in eye widths) in house ink: a
     rounded box round each eye, an ink edge either side of the frame's colour, the bridge, the arms to the ears.
     thin: a line width: the frame drawn as one thin line in its colour (the people kit's invented faces, R6: the one
@@ -408,7 +453,10 @@ def glasses(p, f, L, g, thin=None, view=None):
     y0 = max(L['eye_y'] + top * ew, L['brow_y'] - 0.02)
     y1 = L['eye_y'] + bot * ew
     xi = max(half + g['cx'] * ew - g['w'] * ew / 2, 0.035)
+    side = f.f if isinstance(f, _Plane) else None
     for sgn in (-1, 1):
+        if side is not None and sgn * math.sin(side.th) > math.sin(math.radians(75)):
+            continue                                         # side on, the far lens is behind the nose's bridge
         c, w = half + g['cx'] * ew, g['w'] * ew * g.get('w_k', 1.0)
         edge = max(L['ecx'] + ew * 0.5 + 0.05, L['fw'] * 0.5 * GLASS_EDGE)   # never out to the face's edge (goggles)
         x0, x1 = sorted((sgn * max(c - w / 2, 0.035), sgn * min(c + w / 2, edge)))
@@ -427,7 +475,8 @@ def glasses(p, f, L, g, thin=None, view=None):
             p.line(pts + pts[:1], colr, thin)
             xo = x1 if sgn > 0 else x0
             ya = y0 + (y1 - y0) * 0.28
-            p.line([f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)], colr, thin * 0.85)
+            if side is None or not _far_hidden(side, sgn, ya):
+                p.line([f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)], colr, thin * 0.85)
             continue
         if g.get('half'):                                  # half-rim frames (Jensen Huang, 3 Dec): a solid bar
             n = len(pts)                                   # along the top, the lens's lower edge a fine clear line
@@ -439,10 +488,15 @@ def glasses(p, f, L, g, thin=None, view=None):
             p.line(pts + pts[:1], INK, lw + 2.4)
             p.line(pts + pts[:1], colr, lw)
         xo = x1 if sgn > 0 else x0
-        ya = y0 + (y1 - y0) * 0.28
-        arm = [f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]   # from the frame back to the ear
+        ya, yr = (y0 + (y1 - y0) * k for k in ((0.12, 0.28) if side is not None else (0.28, 0.28)))   # the hinge
+        #       near the frame's top (clear of the eye side on), the arm resting on the ear's top
+        if side is not None and _far_hidden(side, sgn, ya):
+            continue
+        arm = [f(xo, ya), skin(sgn * (L['fw'] * 0.5 + 0.012), yr + 0.01)]   # from the frame back to the ear
         p.line(arm, INK, lw * 0.7 + 2.0)
         p.line(arm, colr, lw * 0.7)
+    if side is not None and abs(math.sin(side.th)) > math.sin(math.radians(75)):
+        return                                              # side on, the bridge is behind the near lens
     yb = y0 + (y1 - y0) * 0.3
     br = open_curve(f.pts([(-xi, yb), (0.0, yb - 0.012), (xi, yb)]), 3)
     if thin:
@@ -450,6 +504,14 @@ def glasses(p, f, L, g, thin=None, view=None):
         return
     p.line(br, INK, lw * 0.8 + 2.0)
     p.line(br, colr, lw * 0.8)
+
+
+def _tied_back(kh, view):
+    """Hair pulled back into a bun or tail (hair3d _PULLED cuts) leaves the ear bare: drawn from the side and behind
+    (Sam, 21 Dec: "Kemi back and neck": from behind her cheek and neck were one blank piece of skin with no ear)."""
+    import hair3d
+    c = hair3d.CUTS.get(kh.get('cut') if isinstance(kh.get('cut'), str) else None) or {}
+    return bool(c.get('bun') or c.get('tail')) and view in ('side', 'three_back', 'back')
 
 
 def _near_arm(p, f, L, g, thin=None):
@@ -1070,7 +1132,8 @@ def install_turned():
         if kh and view in TH.YAW:
             key = _turn_person(sp)
             with PP._Big():
-                return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')) or bool(kh.get('balaclava'))
+                return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')
+                                                                     and not _tied_back(kh, view)) or bool(kh.get('balaclava'))
                                or (not kh.get('ears') and _cut_covers_ears(kh.get('cut')))),
                                t, view, hx, PP._lift(hy) - kh.get('neck_up', 0.0) * 172.0)   # note 20, as the front
         return V.NOT_MINE

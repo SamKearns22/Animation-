@@ -956,3 +956,21 @@ Sam's notes on the test scene first. Then a script, when he gives one: the set i
 
 ## Render chat (Sonnet, medium): test animatic rendered
 animations/drafts/commons-scene-animatic.mp4, 47.9 s, 14 shots, 575 drawings, no stalls (about 11 min). One frame per shot looked at: no new drawing faults seen. Known for the next building chat (Opus, high): the standing party leader is a stand-in face (not Ed Davey); Healey's hand-on-chin arm reads as a round lump in the low side shot of the front bench; shot 5 (low front-bench) crowd faces are very close and several look alike; three captions are broken mid-sentence ("change,", "of", "When I stand up,") because they follow the record's cuts. Awaiting Sam's notes.
+
+## Test scene v2 (22 Dec, session_01GznaARxWhxSdZQ5sJPVQ8B): Sam's note 25 fixed
+animations/drafts/commons-scene-animatic-v2.mp4 (v1 kept beside it). Causes, each fixed in a tool:
+- **Glasses (third goggles note).** Three faults: gown.glasses_down slid the PM's glasses down whenever he looked up (a
+  reading-glasses move from the behaviour study; now the Speaker's only); a nod bent the frame round the face's ellipsoid
+  (views_c.Pitched: now NOD_SOLID ('frame', ...), one flat sheet with straight arms); turned, the frame curved back too far
+  and its corners lifted with the bow (facehouse_c._Plane, LENS_WRAP 0.9 -> 0.55, only seen as the head turns; far lens
+  and bridge left out side on). Kittest glasses_stiff_on_a_moving_head: a MOVING head.
+- **Side collar.** _tipped_neck kept clothes over the neck only where the picture had changed: a black jacket over a far
+  arm already black had not, so skin showed. Now the torso's outline and the collar are always kept. The band reaches past
+  the neck's back, the jacket's collar goes round it. Kittest neck_never_over_the_jacket.
+- **Kemi from behind.** neck_off (a tipped head) also switched off the back collar's rise: neck_tip. Her ear shown from the
+  side and behind (front and three-quarter unchanged: Sam's finished head).
+- **The bob.** bob3d had its own old copy of _splat; now hair3d's. Kittest bowed_bob_keeps_its_crown.
+- **The Bar end.** commons_set.door_end_parts: double doors in a carved surround, two rows of cross benches a side, oak
+  fronts, crowned posts, a carved band of shields; commons_scene.door_end_people: 13 standing at the Bar and the cross
+  benches full (still 115100), nobody near his own double. Only camera 1 draws them.
+- Not fixed, known: Healey's hand-on-chin arm a lump (camera 10); the standing leader a stand-in face.

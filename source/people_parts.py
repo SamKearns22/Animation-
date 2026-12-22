@@ -400,7 +400,9 @@ def _front_head(img, p, sp, t, hx, hy):
     if fc.get('pencil'):                                      # a pencil moustache: one thin line above the lip
         pencil(p, FF.mouth, L, fc)
     if fc.get('glasses'):
-        _glasses(p, FF.lens, L, fc['glasses'], fc.get('glasses_thick'))
+        import facehouse as FC                                # one stiff pair when the head nods (Sam, 21 Dec)
+        FC.worn_flat(FF.lens, L, L['ecx'] + L['ew'] * 0.86,
+                     lambda: _glasses(p, FF.lens, L, fc['glasses'], fc.get('glasses_thick')))
     bt = fc.get('brow_thick', 0.05 if fc['hair'] != 'side' else 0.04)
     forehead_lines(p, FF.brows, L, sp.get('brow_up', 0.0), bt, skin)      # acting chat 4: high brows fold the forehead
     FA.brows(p, FF.brows, L, fc['brow'], bt, _lop_brows(sp, sp.get('brow_up', 0.012 * up)), sp.get('frown', 0.0))

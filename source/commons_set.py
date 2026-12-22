@@ -964,6 +964,109 @@ def _pleats_z(z, x0, x1, y0, y1):
 
 
 # ------------------------------------------------------------------------------------------------ floor, walls, galleries
+DOOR_X = 1.42         # half the width of the great doorway and its carved surround (Sam's photos full-1, full-3; still 130430)
+CROSS_X = 1.62        # the cross benches either side start here
+CROSS = [(0.10, -8.02), (0.40, -8.60)]     # their two rows: (platform height, z of the seat's front); they face the Table
+
+
+def _shields(axis, c, u0, u1, y0, y1):
+    """The carved band along the top of the end wall's panelling (still 123708): square bays, each a painted-looking
+    shield among cut leaves."""
+    def ex(img, cam, p):
+        n = max(1, int(round((u1 - u0) / 0.62)))
+        w = (u1 - u0) / n
+        cam.poly(p, _rect(axis, c, u0, u1, y0, y1), dk(PANEL, 0.72), INK, 0.8)
+        for i in range(n):
+            a, b = u0 + i * w + 0.03, u0 + (i + 1) * w - 0.03
+            cam.poly(p, _rect(axis, c, a, b, y0 + 0.04, y1 - 0.04), dk(PANEL, 0.86), dk(PANEL, 0.5), 0.6)
+            m, h, r = (a + b) / 2, y1 - y0, 0.13
+            top, foot = y1 - 0.12, y0 + 0.10
+            cam.poly(p, [_P3(axis, c, u, y) for u, y in ((m - r, top), (m + r, top), (m + r, (top + foot) / 2),
+                                                         (m, foot), (m - r, (top + foot) / 2))], lt(PANEL, 1.18), INK, 0.7)
+            for sg in (-1, 1):
+                cam.line(p, [_P3(axis, c, m + sg * (r + 0.03), foot + 0.02), _P3(axis, c, m + sg * (r + 0.09), (top + foot) / 2),
+                             _P3(axis, c, m + sg * (r + 0.03), top)], dk(PANEL, 0.5), 1.0)
+    return ex
+
+
+def _door_leaf(c, x0, x1, hinge):
+    """One leaf of the great doors (stills 130430, 132830): a tall field of upright folds, a rail, two square panels
+    carved with a lozenge at the foot, a brass handle by the join; carved arches along the top."""
+    wood, sunk = lt(OAK_D, 1.12), dk(OAK_D, 0.8)
+
+    def ex(img, cam, p):
+        cam.poly(p, _rect('z', c, x0 + 0.05, x1 - 0.05, 0.86, 2.14), sunk, INK, 0.9)
+        n = 9
+        w = (x1 - x0 - 0.10) / n
+        for i in range(n):
+            a = x0 + 0.05 + i * w
+            cam.poly(p, _rect('z', c, a + w * 0.18, a + w * 0.82, 0.90, 2.10), wood, dk(OAK_D, 0.6), 0.6)
+        _tracery('z', c, x0 + 0.05, x1 - 0.05, 2.22, 2.68, 3, fill=sunk)(img, cam, p)
+        h = (x1 - x0 - 0.10) / 2
+        for i in range(2):
+            a = x0 + 0.05 + i * h
+            cam.poly(p, _rect('z', c, a + 0.02, a + h - 0.02, 0.22, 0.74), sunk, INK, 0.8)
+            m, my = a + h / 2, 0.48
+            cam.poly(p, [_P3('z', c, m, my + 0.21), _P3('z', c, m + 0.17, my), _P3('z', c, m, my - 0.21),
+                         _P3('z', c, m - 0.17, my)], wood, INK, 0.8)
+            cam.poly(p, [_P3('z', c, m, my + 0.09), _P3('z', c, m + 0.07, my), _P3('z', c, m, my - 0.09),
+                         _P3('z', c, m - 0.07, my)], sunk, INK, 0.6)
+        u = x1 - 0.09 if hinge < 0 else x0 + 0.05
+        cam.poly(p, _rect('z', c, u, u + 0.04, 1.16, 1.46), BRASS, INK, 0.9)
+    return ex
+
+
+def door_end_parts():
+    """The Bar end as it is (Sam, 21 Dec: "blank and not quite correct background on other side of chamber"; his photos
+    full-1, full-3, full-5, the broadcast's 115100, 130430): double doors in a deep carved surround, and either side two
+    rows of green cross benches behind an oak front, facing the Table, a crowned post at each inner end. The benches are
+    the room's own sizes, so its MPs sit on them (commons_scene.door_end_people)."""
+    S = SPEC
+    zs, X, gy = S['south'], S['wall_x'], S['gal_y']
+    parts = []
+    c = zs + 0.05
+    for x0, x1, h in ((-1.0, -0.01, -1), (0.01, 1.0, 1)):
+        parts.append(quad([(x0, 0, c), (x1, 0, c), (x1, 2.76, c), (x0, 2.76, c)], OAK_D, (0, 0, 1), lw=1.8,
+                          extra=_door_leaf(c + 0.01, x0, x1, h)))
+    zf = zs + 0.34                                             # the surround stands out from the wall
+    for s in (-1, 1):
+        parts.append(box(s * 1.0, s * 1.30, 0.0, 2.76, zs, zf, {'all': OAK, 'left': OAK_D, 'right': OAK_D}, lw=1.8,
+                         extras={'back': _slats('z', zf + 0.005, min(s * 1.03, s * 1.27), max(s * 1.03, s * 1.27),
+                                                 0.3, 2.6, 0.08, dk(OAK, 0.55)),
+                                 'front': _slats('z', zf + 0.005, min(s * 1.03, s * 1.27), max(s * 1.03, s * 1.27),
+                                                 0.3, 2.6, 0.08, dk(OAK, 0.55))}))
+        parts.append(box(s * 0.97, s * 1.36, 0.0, 0.24, zs, zf + 0.05, {'all': OAK_D, 'top': OAK}, lw=1.6))
+    parts.append(box(-1.30, 1.30, 2.76, 3.26, zs, zf, {'all': OAK, 'bottom': SHADOW}, lw=1.8,
+                     extras={'back': _tracery('z', zf + 0.005, -1.24, 1.24, 2.82, 3.20, 8),
+                             'front': _tracery('z', zf + 0.005, -1.24, 1.24, 2.82, 3.20, 8)}))
+    parts.append(box(-1.40, 1.40, 3.26, 3.40, zs, zf + 0.09, {'all': OAK_L, 'bottom': SHADOW}, lw=1.8))
+    for s in (-1, 1):
+        x0, x1 = sorted((s * CROSS_X, s * (X - 0.02)))
+        for yp, z1 in CROSS:                                   # platform, seat, back, oak rail (bench_rows' sizes)
+            z0 = z1 - S['seat_d']
+            ys, yb = yp + S['seat_h'], yp + S['back_h']
+            zb = max(zs + 0.01, z0 - 0.09)
+            parts.append(box(x0, x1, 0.0, yp, zb, z1 + 0.05, {'all': OAK_D, 'top': (104, 92, 70)}, lw=1.4))
+            parts.append(box(x0, x1, yp, ys, z0, z1, {'all': GREEN, 'top': GREEN_L}, lw=1.6))
+            parts.append(box(x0, x1, ys, yb, zb, z0 + 0.02, {'all': GREEN}, lw=1.6,
+                             extras={k: _slats('z', z0 + 0.025, x0, x1, ys + 0.03, yb - 0.02, 0.16, GREEN_D)
+                                     for k in ('front', 'back')}))
+            parts.append(box(x0, x1, yb, yb + 0.09, zb, z0 + 0.05, {'all': OAK_D, 'top': OAK_L}, lw=1.4))
+            xe = s * CROSS_X
+            parts.append(box(xe - s * 0.07, xe, 0.0, yb + 0.02, zb, z1 + 0.05, {'all': OAK, 'top': OAK_L}, lw=1.6))
+            parts += finial(xe - s * 0.035, yb + 0.02, z0 + 0.02)
+        zq = CROSS[0][1] + 0.22                                # the oak front before the first row, up to the side benches
+        xw = s * (S['bench_x'] + 0.55)
+        a, b = sorted((s * (CROSS_X - 0.07), xw))
+        parts.append(box(a, b, 0.0, 0.78, zq - 0.06, zq, {'all': OAK, 'top': OAK_L}, lw=1.8,
+                         extras={k: _raised_panels('z', zq + 0.005, a + 0.03, b - 0.03, 0.08, 0.70, 0.5, 1)
+                                 for k in ('front', 'back')}))
+        parts.append(box(s * (CROSS_X - 0.11), s * (CROSS_X - 0.01), 0.0, 1.12, zq - 0.09, zq + 0.02,
+                         {'all': OAK, 'top': OAK_L}, lw=1.6))
+        parts += finial(s * (CROSS_X - 0.06), 1.12, zq - 0.035)
+    return parts
+
+
 def shell_parts():
     S = SPEC
     X, zs, zn = S['wall_x'], S['south'], S['north']
@@ -1011,17 +1114,18 @@ def shell_parts():
     # north wall (behind the Speaker) with the press gallery above; south wall (the Bar end) with the doors
     for zw, n, label in ((zn, (0, 0, -1), 'north'), (zs, (0, 0, 1), 'south')):
         zi = zw + n[2] * 0.01
-        parts.append(quad([(-X, 0, zw), (X, 0, zw), (X, gy, zw), (-X, gy, zw)], PANEL, n, lw=2.0,
-                          extra=_raised_panels('z', zi, -X + 0.1, X - 0.1, 0.25, gy - 0.42, 0.82, 3)))
+        lower = (_raised_panels('z', zi, -X + 0.1, X - 0.1, 0.25, gy - 0.42, 0.82, 3) if label == 'north' else
+                 _both(_raised_panels('z', zi, -X + 0.1, -DOOR_X, 0.25, gy - 0.75, 0.82, 2),
+                       _raised_panels('z', zi, DOOR_X, X - 0.1, 0.25, gy - 0.75, 0.82, 2),
+                       _shields('z', zi, -X + 0.1, X - 0.1, gy - 0.68, gy - 0.12)))
+        parts.append(quad([(-X, 0, zw), (X, 0, zw), (X, gy, zw), (-X, gy, zw)], PANEL, n, lw=2.0, extra=lower))
         parts.append(quad([(-X, gy, zw), (X, gy, zw), (X, top, zw), (-X, top, zw)], PANEL_D, n, lw=2.0,
                           extra=_both(_raised_panels('z', zi, -X + 0.1, X - 0.1, gy + 1.15, gy + 2.75, 0.8, 2),
                                       _stone_band('z', zi, -X, X, gy + 2.9, top - 0.25))))
         gz = zw + n[2] * S['gal_d']
         parts.append(box(-X, X, gy, gy + 0.25, min(gz, zw), max(gz, zw), {'all': OAK_D, 'bottom': SHADOW}))
         parts += gallery_front('z', gz, -X, X, n)
-    # the main doors at the Bar end
-    parts.append(quad([(-0.9, 0, zs + 0.02), (0.9, 0, zs + 0.02), (0.9, 2.9, zs + 0.02), (-0.9, 2.9, zs + 0.02)],
-                      OAK_D, (0, 0, 1), lw=2.2))
+    parts += door_end_parts()
     parts += ceiling_parts(top)
     return parts
 

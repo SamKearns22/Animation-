@@ -196,22 +196,12 @@ class Solid:
 
 # ---------------------------------------------------------------------------------------------- on screen
 def _splat(cam, f, x, z, v, box):
-    """Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pixel."""
-    X, Z = f.view(x, z)
-    # the frame's own across and down on screen (DWP'd chat 7: a head tipped by its head acting, Rolled, is turned
-    # on screen; read as an upright scale, the hair's depth landed off the drawn face and covered it, so a 3-degree
-    # tip on her turned head showed the back of the bob)
-    o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
-    ex, ey = a - o, d - o
-    sx = ex[0]
-    gx = o[0] + X * ex[0] + v * ey[0]
-    gy = o[1] + X * ex[1] + v * ey[1]
-    x0, y0, w, h = box
-    ix, iy = np.round(gx - x0).astype(int), np.round(gy - y0).astype(int)
-    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
-    zb = np.full((h, w), -np.inf, np.float32)
-    np.maximum.at(zb, (iy[ok], ix[ok]), Z[ok].astype(np.float32))
-    return zb, sx
+    """Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pixel. hair3d's own (one way for
+    all solid hair): a nodding or tipped head bends its points as the skull bends. This file kept a copy from before
+    that fix (19 Dec), so a bob on a bowed head sat level and the forehead broke through its crown: Sam, 21 Dec, "this
+    one lady's hair"."""
+    import hair3d
+    return hair3d._splat(cam, f, x, z, v, box)
 
 
 def _grow(zb, r):
@@ -228,13 +218,12 @@ def seen_mask(img_size, cam, f, L, head_poly, face_uv):
     S = Solid(f, L, face_uv)
     pts = S.points()
     W, Hh = img_size
-    c0 = cam.P(f.cx, f.top)
-    sc = abs(cam.P(f.cx + TH.H, f.top)[0] - c0[0])          # a mirrored camera turns the scale's sign round
-    x0, y0 = int(max(0, c0[0] - 1.1 * sc)), int(max(0, c0[1] - 0.7 * sc))
-    x1, y1 = int(min(W, c0[0] + 1.1 * sc)), int(min(Hh, c0[1] + 1.4 * sc))
-    if x1 - x0 < 2 or y1 - y0 < 2:                             # the head is off the picture: nothing to draw
+    import hair3d
+    box, sc = hair3d._box(img_size, cam, f)
+    if box is None:                                            # the head is off the picture: nothing to draw
         return None
-    box = (x0, y0, x1 - x0, y1 - y0)
+    x0, y0, w_, h_ = box
+    x1, y1 = x0 + w_, y0 + h_
     hz, _ = _splat(cam, f, pts[:, 0], pts[:, 1], pts[:, 2], box)
     r = max(1, int(round(sc * 0.006)))
     hz = _grow(hz, r)
@@ -331,9 +320,7 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
     col = tuple(int(c * 0.72) for c in hc) + (255,)
     rng = np.random.default_rng(7)
     s_all, c_all = np.sin(np.radians(S.th)), np.cos(np.radians(S.th))
-    c0 = cam.P(f.cx, f.top)
-    sc = cam.P(f.cx + TH.H, f.top)[0] - c0[0]              # across (its sign turns round when mirrored)
-    sv = cam.P(f.cx, f.top + TH.H)[1] - c0[1]              # down
+    import hair3d
     tol = 0.03
     for th0 in np.arange(-180, 180, 14.0) + rng.uniform(-5, 5, 26):
         j = int(np.argmin(np.abs(((S.th - th0) + 180) % 360 - 180)))
@@ -349,8 +336,7 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
             x, z = r * s_all[j], r * c_all[j] + S.z0
             if S.gone(np.array([x]), np.array([z]), np.array([v]))[0] or v > 0.91:
                 break
-            X, Z = f.view(x, z)
-            sx, sy = c0[0] + X * sc, c0[1] + v * sv
+            sx, sy, Z = (float(q[0]) for q in hair3d._screen(cam, f, np.array([[x, v, z]])))
             ix, iy = int(round(sx - x0)), int(round(sy - y0))
             ok = 0 <= iy < hz.shape[0] and 0 <= ix < hz.shape[1] and Z >= hz[iy, ix] - tol
             if ok:
