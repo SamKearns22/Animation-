@@ -1,5 +1,8 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
+## The building-blocks trial (Sam's Y, 22 Dec; tool job, process cost; three Opus chats side by side): RUNNING
+notes/building-blocks.md: seeing, faces, and body with movement, built apart from the kit; results shown to Sam together, then he decides.
+
 ## House of Commons set (Sam, 18 Dec: Q2 Y, Q3 Y, Q4 Y; plan chat session_01U3pKR1rafkLyt4q8xV6mey, Opus high)
 Plan: notes/commons/construction-plan.md (read its sections 3, 4, 6, 7, "Sam's answers" and "For Claude" only). References: references/commons/.
 Order: (a) name the front-benchers beside Burnham (besides Healey) and beside Badenoch from named photos of 17 Dec 2026 (Parliament TV stills + captioned news photos; Q2); (b) fix the room's sizes by lining our cameras up with the 12 stills on notes/commons/camera-angles.jpg; build the chamber once in 3D in metres (places kit + solid room + the Prepper house pattern), empty, looked at through all 12 cameras at phone size, new pieces critiqued alone (rule 89); (c) the practice shot: the full room from camera 2 (hundreds seated, stepped rows); (d) long hair, the solid long cut (Q3; costed on its own line: learning, not a film). Q1 needs no answer until a script.
