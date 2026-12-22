@@ -11996,59 +11996,81 @@
    "chat": "0f1bdb5d",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
-   "model": "sonnet",
-   "cost": 0.09,
+   "model": "opus",
+   "cost": 2.02,
    "src": "estimate",
    "sid": "session_01GznaARxWhxSdZQ5sJPVQ8B",
-   "steps": 6,
-   "hist_k": 68,
+   "steps": 88,
+   "hist_k": 365,
    "kinds": {
-    "film-file search": 0.5,
-    "tool search": 3.7,
-    "tool lookups": 0.5,
-    "app tools (chats, files sent)": 1.4,
-    "start-up reading": 83.9,
-    "Claude's words (thinking and writing)": 5.2,
-    "messages and reminders": 4.7
+    "film-file search": 8.9,
+    "tool search": 16.2,
+    "whole-file .py read": 0.1,
+    "page.py": 0.3,
+    "renders": 2.5,
+    "pictures": 11.5,
+    "app tools (chats, files sent)": 0.6,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "reading kit code": 0.1,
+    "Claude's words (thinking and writing)": 26.9,
+    "start-up reading": 12.4,
+    "messages and reminders": 12.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 8.1
    },
    "calls": {
-    "film-file search": 1,
-    "tool search": 2,
-    "whole-file .py read": 0,
-    "page.py": 0,
+    "film-file search": 23,
+    "tool search": 50,
+    "whole-file .py read": 1,
+    "page.py": 1,
     "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 3
+    "renders": 8,
+    "pictures": 29,
+    "other": 10
    },
    "split": {
-    "usd": 0.3186,
-    "total": 0.3186,
+    "usd": 7.3935,
+    "total": 7.3935,
     "floor_k": 61,
     "blocks": {
-     "start-up floor": 86.4,
-     "new writes": 8.7,
-     "Claude's words": 4.4,
-     "carried history": 0.5
+     "new writes": 40.8,
+     "carried history": 25.4,
+     "Claude's words": 19.9,
+     "start-up floor": 13.9
     },
     "origins": {
-     "start-up floor": 86.4,
-     "Claude's words": 5.4,
-     "messages and reminders": 4.8,
-     "result: tool search": 2.9,
-     "result: other": 0.4
+     "Claude's words": 30.3,
+     "start-up floor": 13.9,
+     "messages and reminders": 13.7,
+     "result: tool search": 13.6,
+     "result: pictures": 10.2,
+     "cache re-write": 9.1,
+     "result: film-file search": 8.0,
+     "result: other": 0.7,
+     "result: renders": 0.4,
+     "result: page.py": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 86.4,
-     "our hooks (start-up, checks after each step)": 4.8,
-     "commands": 4.4,
-     "start-up and handover tools": 2.9,
+     "start-up reading (rules, tools, first files)": 13.9,
+     "writing code": 13.5,
+     "looking at pictures": 10.2,
+     "reading kit code": 9.5,
+     "thinking": 9.3,
+     "memory lapses (re-paying for the whole chat)": 9.1,
+     "our hooks (start-up, checks after each step)": 7.3,
+     "reading film code": 6.0,
+     "commands": 5.7,
+     "the app's notices and reminders": 5.1,
+     "reading notes": 3.4,
+     "running checks and tools": 2.2,
+     "background-job notices": 1.2,
      "messages to Sam": 1.0,
-     "tool lookups": 0.2,
-     "app tools (chats, files sent)": 0.2,
-     "git and saving": 0.1
+     "writing notes": 0.7,
+     "start-up and handover tools": 0.7,
+     "app tools (chats, files sent)": 0.6,
+     "renders": 0.4,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -12057,19 +12079,35 @@
     "work_step": 3,
     "work_pct": 0.08,
     "reads": [],
-    "base_pct": 9.6
+    "base_pct": 7.2
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 1
+     "before show": 2,
+     "miss": 3,
+     "after show": 18
     },
     "other": {
-     "other": 1,
-     "shared:branches.py": 1
+     "other": 12,
+     "shared:branches.py": 1,
+     "shared:people_parts.py": 3,
+     "shared:facehouse_c.py": 6,
+     "film notes": 3,
+     "shared:limits.py": 1,
+     "shared:views_c.py": 3,
+     "shared:bob3d.py": 4,
+     "shared:facehouse_b.py": 4,
+     "shared:turnhead.py": 2,
+     "shared:focus.py": 1,
+     "shared:views.py": 1,
+     "shared:views_d.py": 4,
+     "shared:hair3d.py": 3,
+     "shared:body.py": 1,
+     "shared:kittests.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -12097,10 +12135,640 @@
       "mkdir -p animations/drafts && export OMP_NUM_THREADS=1 && nohup python3 source/c",
       "",
       7
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sleep 45; tail -3 /tmp/anim.log; ls -la animations/drafts/commons-scene-animatic",
+      "",
+      241
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/880988377308/scratchpad && mkdir -p $S && i=0; for t in 1.5 4.",
+      "",
+      373
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git rebase origin/claude/c",
+      "",
+      143
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git stash -q; git rebase origin/claude/create-clau",
+      "",
+      300
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "notes/logs",
+      "git status --short | head; git add -A notes/logs && git commit -qm \"Handover end",
+      "",
+      114
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "notes/commons/construction-plan.md source/commons*.py source/commons_scene.py",
+      "^## ",
+      "",
+      5316
+     ],
+     [
+      18,
+      "film",
+      "miss",
+      "source/commons_scene.py",
+      "sed -n 1,64p source/commons_scene.py; sed -n 382,530p source/commons_scene.py",
+      "",
+      6062
+     ],
+     [
+      19,
+      "film",
+      "miss",
+      "source/commons_scene.py source/commons_cast.py",
+      "sed -n 781,985p source/commons_scene.py; cat source/commons_cast.py | head -135",
+      "",
+      4986
+     ],
+     [
+      20,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people*.py source/views*.py source/face*.py source",
+      "glasses",
+      "",
+      7759
+     ],
+     [
+      21,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 362,470p source/facehouse_c.py",
+      "",
+      6080
+     ],
+     [
+      22,
+      "film",
+      "miss",
+      "source/*.py source/gown.py source/commons_scene.py",
+      "glasses_down\\|'specs_drop'\\|specs_down",
+      "",
+      5335
+     ],
+     [
+      26,
+      "other",
+      "shared:facehouse_c.py",
+      "notes/commons.md notes/commons/*.md source/facehouse_c.py source/turnhead.py",
+      "goggle\\|glasses",
+      "",
+      11304
+     ],
+     [
+      27,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/facehouse*.py source/views*.py source/people*.py so",
+      "glasses(",
+      "",
+      5195
+     ],
+     [
+      28,
+      "other",
+      "film notes",
+      "notes/commons.md notes/commons/construction-plan.md source/kittest*.py source/ki",
+      "glasses",
+      "",
+      12673
+     ],
+     [
+      29,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg /tmp/claude-0",
+      "",
+      28
+     ],
+     [
+      30,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views*.py source/body.py source/rig.py source/cloth.py",
+      "_real_tie_side\\|back_collar_risen\\|_real_tie_back\\|def .*collar",
+      "",
+      4379
+     ],
+     [
+      31,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "^def \\|door\\|panel",
+      "",
+      5119
+     ],
+     [
+      33,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "sed -n 967,1050p source/commons_set.py; sed -n 646,668p source/commons_set.py; l",
+      "",
+      5156
+     ],
+     [
+      34,
+      "film",
+      "after show",
+      "source/views_c.py source/views.py source/commons_cast.py",
+      "sed -n 540,640p source/views_c.py; sed -n 85,130p source/views.py; cat source/co",
+      "",
+      6691
+     ],
+     [
+      35,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "sed -n 1,125p source/commons_crowd.py",
+      "",
+      6141
+     ],
+     [
+      40,
+      "film",
+      "after show",
+      "source/commons_set.py source/commons_scene.py notes/commons/*.md",
+      "bar end\\|main door\\|south wall\\|members' lobby\\|doorway",
+      "",
+      5734
+     ],
+     [
+      41,
+      "film",
+      "after show",
+      "source/people_parts.py source/people_turned.py source/hair3d.py source/turnhead.",
+      "bob\\|fringe",
+      "",
+      9232
+     ],
+     [
+      47,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py",
+      "sed -n 1,95p source/bob3d.py",
+      "",
+      5102
+     ],
+     [
+      48,
+      "film",
+      "after show",
+      "source/bob3d.py source/commons_set.py",
+      "sed -n 95,260p source/bob3d.py | head -118; sed -n 85,130p source/commons_set.py",
+      "",
+      4875
+     ],
+     [
+      49,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "^SPEC",
+      "",
+      7677
+     ],
+     [
+      50,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse_c.py source/kittests_commons.py source/ki",
+      "brow_y",
+      "",
+      5743
+     ],
+     [
+      51,
+      "film",
+      "after show",
+      "source/commons_scene.py",
+      "FRAMING",
+      "",
+      4566
+     ],
+     [
+      52,
+      "film",
+      "after show",
+      "source/commons_scene.py",
+      "sed -n 105,153p source/commons_scene.py; sed -n 720,780p source/commons_scene.py",
+      "",
+      3630
+     ],
+     [
+      53,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/kittests_commons.py source/kittests_turned.py",
+      "S=/tmp/claude-0/s/880988377308/scratchpad && sed -n 218,240p source/facehouse_b.",
+      "",
+      5253
+     ],
+     [
+      55,
+      "other",
+      "shared:turnhead.py",
+      "source/facehouse*.py source/fac*.py source/front*.py source/turnhead.py source/f",
+      "FF.lens\\|class FF\\|class Front\\|def lens",
+      "",
+      3221
+     ],
+     [
+      56,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/patriots4.py source/facefx.py source/turnhead.py so",
+      "lens",
+      "",
+      1847
+     ],
+     [
+      57,
+      "other",
+      "shared:people_parts.py",
+      "source/*.py source/people_parts.py source/people_turned.py",
+      "^class Focus",
+      "",
+      5481
+     ],
+     [
+      58,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/turnhead.py source/faces.py",
+      "s photos 1 and 4\n",
+      "",
+      1600
+     ],
+     [
+      59,
+      "film",
+      "after show",
+      "source/facehouse_c.py source/commons_scene.py source/commons_box.py source/commo",
+      "gown",
+      "",
+      1238
+     ],
+     [
+      61,
+      "other",
+      "shared:focus.py",
+      "source/focus.py",
+      "^class Piece",
+      "",
+      2037
+     ],
+     [
+      62,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/turnhead.py",
+      "side = f.f",
+      "",
+      1026
+     ],
+     [
+      63,
+      "other",
+      "shared:views.py",
+      "source/views.py source/facehouse_b.py source/people_parts.py",
+      "def warp\\|def bend\\|nod",
+      "",
+      298
+     ],
+     [
+      65,
+      "other",
+      "shared:facehouse_b.py",
+      "source/*.py source/facehouse_b.py",
+      "^class Pitched",
+      "",
+      6971
+     ],
+     [
+      68,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py",
+      "_tipped_neck\\|_real_tie_side\\|collar",
+      "",
+      6615
+     ],
+     [
+      69,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views*.py",
+      "_tipped_neck\\|neck_off",
+      "",
+      7497
+     ],
+     [
+      72,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 672,725p source/facehouse_c.py; sed -n 755,830p source/facehouse_c.py; py",
+      "",
+      8154
+     ],
+     [
+      73,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 670,760p source/views_d.py; sed -n 780,812p source/views_d.py",
+      "",
+      8287
+     ],
+     [
+      76,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py source/*.py",
+      "def _bare_neck",
+      "",
+      3238
+     ],
+     [
+      77,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/turnhead.py",
+      "sed -n 95,140p source/hair3d.py; sed -n 1205,1236p source/turnhead.py; sed -n 62",
+      "",
+      7466
+     ],
+     [
+      78,
+      "other",
+      "shared:body.py",
+      "source/*.py source/body.py source/views_c.py",
+      "ears_hidden",
+      "",
+      5322
+     ],
+     [
+      79,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse_c.py",
+      "sed -n 163,285p source/people_parts.py; sed -n 1122,1132p source/facehouse_c.py ",
+      "",
+      7295
+     ],
+     [
+      80,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/*.py",
+      "NECK\\b\\|NECK\\[",
+      "",
+      5436
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "named",
+      "",
+      3883
+     ],
+     [
+      82,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "_neck_keep\\|_neck_back",
+      "",
+      316
+     ],
+     [
+      86,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views_c.py source/facehouse_c.py",
+      "Andy side collar",
+      "",
+      1274
+     ],
+     [
+      89,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py source/hair3d.py",
+      "sed -n 163,232p source/bob3d.py; sed -n 653,700p source/hair3d.py; python3 - <<'",
+      "",
+      5479
+     ],
+     [
+      90,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/bob3d.py",
+      "tipped\\|screen3\\|_base_cam",
+      "",
+      5989
+     ],
+     [
+      91,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 705,800p source/hair3d.py",
+      "",
+      4985
+     ],
+     [
+      92,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py",
+      "f.view\\|cam.P(",
+      "",
+      2893
+     ],
+     [
+      93,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py",
+      "python3 - <<'E' f='source/bob3d.py'; s=open(f).read() s=s.replace(''' X, Z = f.v",
+      "",
+      779
+     ],
+     [
+      95,
+      "film",
+      "after show",
+      "source/commons_scene.py source/commons_set.py",
+      "sed -n 309,346p source/commons_scene.py; sed -n 386,400p source/commons_scene.py",
+      "",
+      4852
+     ],
+     [
+      96,
+      "film",
+      "after show",
+      "source/commons_set.py source/commons_crowd.py",
+      "^OAK\\|^PANEL\\|^GREEN\\|^BRASS\\|^GOLD\\|^SHADOW\\|^CARPET",
+      "",
+      4933
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/views*.py source/people*.py source/sitting.py source/figure.py source/com",
+      "'folded'\\|def .*folded\\|arms_folded\\|def standing",
+      "",
+      2986
+     ],
+     [
+      99,
+      "film",
+      "after show",
+      "source/commons_scene.py source/data/commons_scene/plate*.npz",
+      "python3 - <<'E' f='source/commons_scene.py'; s=open(f).read() s=s.replace('''def",
+      "",
+      41
+     ],
+     [
+      103,
+      "film",
+      "after show",
+      "source/commons_scene.py source/data/commons_scene/plate02.npz",
+      "python3 - <<'E' f='source/commons_scene.py'; s=open(f).read() a=s.index(\"BAR_STA",
+      "",
+      31
+     ],
+     [
+      107,
+      "film",
+      "after show",
+      "source/commons_scene.py source/data/commons_scene/plate02.npz source/kittests.py",
+      "python3 - <<'E' f='source/commons_scene.py'; s=open(f).read() s=s.replace(''' sp",
+      "",
+      651
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/880988377308/scratchpad; T=\"\"; for i in 0 1 3 4 5 6 7 8 9 10 1",
+      "",
+      31
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/commons_scene",
+      "cat /tmp/plates.log | tr '\\n' ' '; ls /home/user/Animation-/source/data/commons_",
+      "",
+      292
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/commons_scene/plate02.npz",
+      "kittests\\|shoot.py",
+      "",
+      825
+     ],
+     [
+      113,
+      "film",
+      "after show",
+      "source/commons_scene.py",
+      "export OMP_NUM_THREADS=1 && cp animations/drafts/commons-scene-animatic.mp4 /tmp",
+      "",
+      38
+     ],
+     [
+      116,
+      "other",
+      "shared:kittests.py",
+      "source/kittests_*.py source/kittests.py",
+      "^def (\\w*(collar|neck|bob|nod|glasses|hat|tie_|tipped|ears?_|commons|bench|crowd",
+      "",
+      27
+     ],
+     [
+      117,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "tail -3 notes/commons.md | cut -c1-700; git status --short | head -20; tail -2 /",
+      "",
+      1899
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/commons.md notes/commons/construction-plan.md",
+      "sed -n 30,34p notes/commons.md | cut -c1-60; python3 - <<'E' import re f='notes/",
+      "",
+      399
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "kittests: .*\\(passed\\|failed\\|FAILED\\)",
+      "",
+      960
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "^[MA] ",
+      "",
+      242
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1
   }
  ],
  "checks": {},
