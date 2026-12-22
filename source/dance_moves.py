@@ -38,7 +38,7 @@ POSES = {
     'drop_flip': pose(hh=468, **wide, h_fwd=-8, c_fwd=-14, cz=22, on_thigh=1., nod=-14, neck=12, mood='bliss'),
     # 2 the hip pop: weight on one leg, that hip up and out, the other heel off the floor, the chest the other way
     'pop_R': pose(hx=74, hh=488, h_side=-17, h_yaw=22, c_side=13, c_yaw=-24, cx=-18, fL=(-92, 18, -8, 42, 0), fR=(66, 0, 20, 0, 0), kL=-10,
-                  hipR=1., aL=(.92, .28, .22), eL=(.2, -.8, -.4), wL=(.1, .7, .1), gL='flat', pL=(0, -1, .2), side=8, yaw=6, mood='grin'),
+                  hipR=1., aL=(.90, -.06, .30), eL=(.2, -.8, -.4), wL=(.1, .7, .1), gL='flat', pL=(0, -1, .2), side=8, yaw=6, mood='grin'),
     'pop_hold': pose(hx=26, hh=516, h_side=-5, h_yaw=6, c_side=4, c_yaw=-8, fL=(-92, 18, -8, 24, 0), fR=(66, 0, 20, 0, 0),
                      hipR=1., aL=(.66, -.35, .4), eL=(.5, -.7, -.3), gL='soft', side=2, mood='smug'),
     # 3 the body roll, hands behind the head, a quarter turned so the back's curve shows: chest, ribs, hips through, sink
@@ -69,9 +69,9 @@ POSES = {
     'coil': pose(hh=362, fL=(-150, 0, -30, 14, 0), fR=(150, 0, 30, 14, 0), h_fwd=18, hz=-20, c_fwd=30, cz=-14, a=(.02, -.28, .42), e=(1, -.1, 0), g='fist', p=(0, 0, -1), nod=13, neck=-14, mood='smug'),
     'shim_R': pose(hh=452, hx=22, fL=(-130, 0, -24, 0, 0), fR=(130, 0, 24, 0, 0), h_yaw=-8, h_fwd=14, c_yaw=30, c_side=6, c_fwd=16, cx=16, sR=26, sL=-10, a=(.72, -.52, .22), e=(.4, .2, -.9),
                    w=(.3, .8, 0), g='flat', p=(0, -1, 0), side=6, nod=-2, mood='grin'),
-    'sweep_R': pose(hx=88, hh=452, fL=(-190, 0, -26, 38, 0), fR=(130, 0, 36, 0, 0), h_yaw=22, h_side=-12, c_yaw=26, c_side=16, cx=12, aL=(.2, .72, .3), aR=(.92, .34, .12), eL=(.9, .2, -.2), eR=(.2, -.8, -.4),
+    'sweep_R': pose(hx=88, hh=452, fL=(-190, 0, -26, 38, 0), fR=(130, 0, 36, 0, 0), h_yaw=22, h_side=-12, c_yaw=26, c_side=16, cx=12, aL=(.2, .72, .3), aR=(.90, .02, .30), eL=(.9, .2, -.2), eR=(.2, -.8, -.4),
                     wL=(-.6, 0, 0), g='soft', pL=(0, 0, 1), pR=(0, 0, 1), side=12, yaw=12, nod=-4, mood='sing'),
-    'strut_R': pose(hx=54, hh=506, h_side=-15, h_yaw=-20, c_side=9, c_yaw=18, fL=(-60, -34, -10, 40, 0), fR=(34, 42, 12, 0, 0), kL=-6, on_hip=1., side=6, nod=-5, neck=6, mood='smug'),
+    'strut_R': pose(hx=54, hh=506, h_side=-15, h_yaw=-20, c_side=9, c_yaw=18, fL=(-60, -34, -10, 40, 0), fR=(34, 42, 12, 0, 0), kL=-6, hipL=1., aR=(.22, -.82, .42), eR=(.5, -.2, -.8), gR='soft', side=6, nod=-5, neck=6, mood='smug'),
     'kick_R': pose(hx=-34, hz=-10, hh=520, h_side=16, h_yaw=-14, h_fwd=-12, c_side=-10, c_fwd=-8, c_yaw=12, fL=(-46, 0, -20, 0, 0), fR=(330, 250, 30, 62, 385), kR=6,
                    aL=(.85, .42, .05), aR=(.9, .1, -.2), eL=(.2, -.8, -.3), eR=(.2, -.7, -.5), g='jazz', nod=-6, side=-8, mood='sing'),
     'brush_R': pose(hx=-40, hh=488, h_side=11, h_yaw=16, c_side=-9, c_yaw=-14, fL=(-90, 0, -20, 0, 0), fR=(100, 14, 14, 36, 0), kR=-8, hipL=1., aR=(.3, .42, .24), eR=(1, .7, .1), wR=(-.5, .5, -.3),

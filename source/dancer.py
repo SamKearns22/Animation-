@@ -852,6 +852,10 @@ class Strands:
                             x[:, j + 1] -= e * .5
                 self._off(x[:, 1:], hc, np.eye(3), np.array([66, 96, 66]) * k)
                 self._off(x[:, 1:], cc, Rc, np.array([112, 150, 82]) * k)
+                y = x[:, 1:] - hc                        # never a beard: hair flung across the face slides off to its own side
+                face = (np.abs(y[..., 0]) < 60 * k) & (y[..., 1] > -112 * k) & (y[..., 1] < 70 * k) & (y[..., 2] > 0)
+                own = np.where(R[:, 0] >= hc[0], 1.0, -1.0)[:, None]
+                x[:, 1:, 0] += np.where(face, (hc[0] + own * 62 * k - x[:, 1:, 0]) * .25, 0)
                 self.x = x
             if self.tx is not None:
                 rest = lerp('tie')
