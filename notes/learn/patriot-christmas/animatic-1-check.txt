@@ -1,0 +1,33 @@
+shot 1: 11 frames, 7 line(s)
+   0.04 s (shot 1): the front rope (3.05 m away) is drawn over kid5 armL (2.99 m, nearer): passes through it on screen (2 of 11 frames checked, up to 403 px)
+   1.04 s (shot 1): patriot body (3.50 m away) is drawn over dad2 armL (3.34 m, nearer): passes through it on screen (1 of 11 frames checked, up to 336 px)
+   3.04 s (shot 1): the shops (9.40 m away) is drawn over patriot armR (4.06 m, nearer): passes through it on screen (1 of 11 frames checked, up to 96 px)
+   3.04 s (shot 1): the shops (9.40 m away) is drawn over patriot armL (3.49 m, nearer): passes through it on screen (1 of 11 frames checked, up to 222 px)
+   3.04-3.04 s: solid room LOOK: dad1 reaches with handR while his face points 77 degrees away from it
+   3.54-3.54 s: solid room LAYER: mum2 body is drawn over kid1 body, who stands nearer the camera
+   3.54-3.54 s: solid room LAYER: mum2 thighL is drawn over kid1 body, who stands nearer the camera
+shot 2: 13 frames, 1 line(s)
+   6.21-6.71 s: solid room LOOK: patriot reaches with handR while his face points 93 degrees away from it
+shot 3: 15 frames, 0 line(s)
+shot 4: 10 frames, 2 line(s)
+   22.96-23.96 s: solid room LAYER: santa body is drawn over patriot handR, who stands nearer the camera
+   23.46-23.46 s: solid room LAYER: santa body is drawn over patriot forearmR, who stands nearer the camera
+shot 5: 7 frames, 0 line(s)
+shot 6: 20 frames, 5 line(s)
+   30.21-34.71 s: solid room LOOK: patriot reaches with handR while his face points 83 degrees away from it
+   30.21-34.71 s: solid room LAYER: santa armR is drawn over patriot handR, who stands nearer the camera
+   30.71-30.71 s: solid room LAYER: santa armR is drawn over patriot handL, who stands nearer the camera
+   32.71-32.71 s: solid room LAYER: santa body is drawn over patriot handR, who stands nearer the camera
+   33.71-33.71 s: solid room LAYER: santa armR is drawn over patriot handL, who stands nearer the camera
+shot 7: 24 frames, 4 line(s)
+   49.21-49.21 s: solid room LOOK: patriot reaches with handR while his face points 71 degrees away from it
+   48.71-48.71 s: solid room LAYER: santa armR is drawn over patriot handL, who stands nearer the camera
+   48.71-48.71 s: solid room LAYER: santa armR is drawn over patriot handR, who stands nearer the camera
+   48.71-50.21 s: solid room LAYER: santa body is drawn over patriot handR, who stands nearer the camera
+shot 8: 11 frames, 0 line(s)
+shot 9: 10 frames, 0 line(s)
+shot 10: 4 frames, 1 line(s)
+   61.71-63.21 s: solid room LAYER: santa forearmR is drawn over patriot handL, who stands nearer the camera
+shot 11: 9 frames, 1 line(s)
+   63.96-64.46 s: solid room LAYER: santa armR is drawn over patriot handR, who stands nearer the camera
+shot 12: 14 frames, 0 line(s)
