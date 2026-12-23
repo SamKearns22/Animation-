@@ -10,10 +10,10 @@ original is protected." Same script, takes, shots and framings as the original (
 - **Done (chat 2, 22-23 Dec):** points 1-7 are in the shared tools, each with a kit test (kittests_dumbsday_v2.py) and a detector
   proved on the original's video (fixcheck notes: source/data/fixcheck/dumbsday-v2.json). All ten faces checked against
   their references (Sam, 22 Dec): beards, short cuts to the ear, Gambit's band, Reed's grey temples, Yelena's smudge.
-- **Next (chat 3, Sonnet low): V2 animatic 1.** `nohup python3 source/dumbsday_v2.py final source/data/dumbsday-v2-animatic1-clean.mp4
-  --small > /tmp/a1.log 2>&1 &` (tell Sam 25/50/75%); `python3 source/finish.py source/data/dumbsday-v2-animatic1-clean.mp4
-  animations/dumbsday-v2-animatic1.mp4 --film dumbsday-v2 --no-signoff`; `python3 source/fixcheck.py check dumbsday-v2 NOTE --after
-  source/data/dumbsday-v2-animatic1-clean.mp4` on all 7 notes; look at it; send it. No final before Sam's clear Y.
+- **Done (chat 3, 23 Dec):** animatic 1 sent (animations/dumbsday-v2-animatic1.mp4). All 7 fixcheck notes read FAIL at half
+  size; by eye cheeks, shadows, glow look right, Thor/Steve eyes open but narrow. finish.py needs --film dumbsday_v2
+  (underscore). Open: Thor's lightning crosses Nightcrawler's head in the wide shot (as in the original; needs a tool).
+- **Next: Sam's notes on animatic 1.** No final before Sam's clear Y.
 - **Needs Sam (asked 23 Dec; his answers may come to chat 2 or 3; until then today's faces, Thor's shot as it is):** 1 Thor gentler or
   today's; 2 Steve the same (story/dumbsday-v2-people.txt only: Thor `head: house hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve
   `head: house evans_gentle`); 3 Nightcrawler and Sam Wilson out of the edges of Thor's close-up (STEPS_OUT in dumbsday_v2.py).
