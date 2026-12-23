@@ -229,7 +229,7 @@ def joints(who, F):
     J['N'] = at(NECKY)
     J['H'] = J['N'] + (R[B['neck']] @ np.array([0, .045, .004]) + R[B['head']] @ np.array([0, .135 * s['head'], .022])) * k
     if s.get('face'):                                         # a traced head (blocks_face): A is where it turns on the neck, u one of its units
-        J['u'] = u = s['unit'] * k
+        J['u'] = u = head_unit(s) * k
         J['A'] = at(COLLAR) + R[B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u])
         J['H'] = J['A'] + R[B['head']] @ np.array([0, 125 * u, 0])
     for sd, sg in SG.items():
@@ -902,6 +902,24 @@ def face_of(s):
         P['col'] = {**P['col'], **s.get('tint', {})}
         _FACES[key] = blocks_face.Face(P)
     return _FACES[key]
+
+
+HEAD = .335                                                       # an adult's head, crown to chin, metres at size 1: the seven people's size Sam picked ("Definitely 1", 23 Dec)
+
+
+def broad(s):
+    """How broad a build is beside the average of its sex (1): two parts shoulders and chest to one part waist and hips."""
+    sh, wa, hi = (.166, 1.17, 1.10) if s['sex'] == 'f' else (.1966, 1.13, 1.06)
+    return .65 * s['shx'] * s['wide'] / sh + .35 * (s['waist'] / wa + s['hips'] / hi) / 2
+
+
+def head_unit(s):
+    """How big a traced head is drawn: metres to one of its units. A person file's own 'unit' stands (the seven, The Patriot, children). A named build (blocks_shapes) gives none: its head
+    is measured from the face it wears and grows with the body under it, so nobody broad has a tiny head (Sam, 23 Dec: "these people have tiny heads")."""
+    if s.get('unit'):
+        return s['unit']
+    F = face_of(s)
+    return HEAD * max(.98, broad(s) ** .45) / float(np.clip(F.y1 - F.y0, 325, 385))       # clip: a tall hat or a big head of hair does not shrink the face
 
 
 FLIP = np.array([1.0, -1.0, 1.0])

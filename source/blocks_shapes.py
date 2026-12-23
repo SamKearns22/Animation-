@@ -8,15 +8,16 @@ plus the distinction between children and adults").
   Garments ..... plain_tee, plain_jumper: any build, front, side and back
 
 What a build may say: size, long (trunk), thigh, shin, uarm, farm, shx (shoulders), hipx, wide (chest), waist, hips, belly, bust, seat, deep (side on), limb, arms, thighs, shins
-(limbs thicker or thinner than 'limb' says), round (arms pushed out by a big middle, degrees), stoop (degrees). Sheets: notes/learn/body-kit/shapes.py. blocks_flat loads this file.
+(limbs thicker or thinner than 'limb' says), round (arms pushed out by a big middle, degrees), stoop (degrees). An adult build says no head size: blocks_body.head_unit
+works it out from the face and how broad the body is (a person's own 'unit' still wins). Sheets: notes/learn/body-kit/shapes.py. blocks_flat loads this file.
 """
 import blocks_body as B
 import blocks_flat as FL
 import blocks_wear as W
 from blocks_body import dk
 
-_M = dict(B.MAN, torso='m2', unit=.00089, long=1.25, thigh=.374, shin=.374, uarm=.315, farm=.276, neck=74, deep=1.10, shx=.168, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
-_W = dict(B.WOMAN, torso='f2', unit=.00089, size=.925, long=1.23, thigh=.376, shin=.376, uarm=.306, farm=.268, neck=74, deep=1.07, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
+_M = dict(B.MAN, torso='m2', long=1.25, thigh=.374, shin=.374, uarm=.315, farm=.276, neck=74, deep=1.10, shx=.168, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
+_W = dict(B.WOMAN, torso='f2', size=.925, long=1.23, thigh=.376, shin=.376, uarm=.306, farm=.268, neck=74, deep=1.07, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
 
 MEN = dict(
     slim=dict(size=1.0, shx=.160, wide=1.06, waist=.92, hips=.93, limb=.80, deep=.96, thigh=.380, shin=.380),
@@ -39,10 +40,10 @@ WOMEN = dict(
 )
 _K = dict(B.MAN, torso='m2', style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), hipx=.082, ankle=.080, neck=66)
 KIDS = {
-    (5, 'boy'): dict(size=.655, unit=.00118, long=1.13, thigh=.315, shin=.300, uarm=.262, farm=.228, shx=.142, wide=.98, waist=1.20, hips=1.03, belly=.026, limb=.84, deep=1.12, hand=1.02),
-    (8, 'boy'): dict(size=.745, unit=.00108, long=1.12, thigh=.348, shin=.336, uarm=.282, farm=.245, shx=.143, wide=.97, waist=1.10, hips=.98, belly=.010, limb=.78, deep=1.04, hand=1.0),
-    (11, 'boy'): dict(size=.83, unit=.00098, long=1.14, thigh=.364, shin=.360, uarm=.298, farm=.260, shx=.148, wide=.99, waist=1.05, hips=.96, limb=.80, deep=1.02, hand=1.0),
-    (15, 'boy'): dict(size=.94, unit=.00089, long=1.20, neck=72, thigh=.374, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
+    (5, 'boy'): dict(size=.655, unit=.00120, long=1.13, thigh=.315, shin=.300, uarm=.262, farm=.228, shx=.142, wide=.98, waist=1.20, hips=1.03, belly=.026, limb=.84, deep=1.12, hand=1.02),
+    (8, 'boy'): dict(size=.745, unit=.00113, long=1.12, thigh=.348, shin=.336, uarm=.282, farm=.245, shx=.143, wide=.97, waist=1.10, hips=.98, belly=.010, limb=.78, deep=1.04, hand=1.0),
+    (11, 'boy'): dict(size=.83, unit=.00107, long=1.14, thigh=.364, shin=.360, uarm=.298, farm=.260, shx=.148, wide=.99, waist=1.05, hips=.96, limb=.80, deep=1.02, hand=1.0),
+    (15, 'boy'): dict(size=.94, unit=.00098, long=1.20, neck=72, thigh=.374, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
 }
 for _a, _d in (((5), {}), (8, dict(shx=.140, wide=.95)), (11, dict(size=.835, shx=.143, wide=.97, hips=1.02)), (15, dict(size=.905, torso='f2', shx=.134, wide=1.06, waist=1.10, hips=1.02, limb=.80, bust=.004, long=1.21, hipx=.088, thigh=.378, shin=.376))):
     KIDS[_a, 'girl'] = dict(KIDS[_a, 'boy'], sex='f', **_d)

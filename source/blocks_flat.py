@@ -1197,7 +1197,7 @@ def _collar(S, G):
         return
     n = _neck_w(G)
     nk = B.face_of(s).P['neck']
-    q = (nk['front'] - nk['back']) / 2 * s['unit'] / .0685                # how deep this neck is, seen from the side, beside the first one drawn
+    q = (nk['front'] - nk['back']) / 2 * B.head_unit(s) / .0685                # how deep this neck is, seen from the side, beside the first one drawn
     if 'collar' in _garb(s):
         return _garb(s)['collar'](S, G, n, q)
     if s['wear'] == 'bomber':
@@ -1508,14 +1508,17 @@ def _shoulder(S, G, Sh, path, rr, U):
     P = o + D * rim[:, None]
     w = np.linspace(0, 1, 60)[:, None]
     best = None
-    for at in (.175, .205):
+    own = bool(G['s'].get('build')) and not G['side']                  # a named build's neck may be wide beside its shoulders: the slope starts clear of the collar, or it humps up beside it
+    for at in (.175, .205, .235, .265) if own else (.175, .205):
         i = min(int(np.searchsorted(L, at * k)), len(path) - 3)
         b, tb = path[i] + n[i] * rr[i], B.unit((path[i + 2] + n[i + 2] * rr[i + 2]) - (path[i - 2] + n[i - 2] * rr[i - 2]))
         vb = b - o
         rb = math.atan2(vb @ out, vb @ up)
-        for j in range(8, 60, 4):                                      # where the slope is left, how full the curve is: the slimmest that covers wins
+        for j in range(8, 100 if own else 60, 3 if own else 4):                                      # where the slope is left, how full the curve is: the slimmest that covers wins
             if (P[j] - Sh) @ out > -.035 * k and best is not None:         # before the shoulder's own corner, which it rounds off
                 break
+            if own and (P[j] - c) @ out < (_neck_w(G) + .024) * k:
+                continue
             a_, ta = P[j], B.unit(P[j + 3] - P[j - 3])
             R = np.linalg.norm(b - a_)
             for h in np.arange(.26, .60, .03):
