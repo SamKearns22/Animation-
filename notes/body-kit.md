@@ -29,7 +29,7 @@
 - Sam, 23 Dec: "1. 1 / Y to all expect stretching when falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality. Don't worry about the birthday as well, that was just a test so I could see your capabilities."
 - The look (23 Dec): "However, we have started to slip away from our house art style as a result" (settled by the house finish); the "Filmcow" style: "more deadpan, a little flatter, but still detailed enough to identify individuals"; never "AI generated" detailing.
 
-- Sam, 23 Dec (to The Patriot Christmas Special's chat 1, on three practice clips that used this kit's people): **"The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time"**. He has been asked whether this kit should pause and go 2D; his answer decides it.
+- Sam, 23 Dec (to The Patriot Christmas Special's chat 1, on three practice clips that used this kit's people): **"The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time"**. Asked by that chat whether to pause this kit until it shows him a flat 2D version, 23 Dec: **"Y, please make sure all new kits follow the house style as its prime directive"**. Stage 4b is that flat 2D version: nothing past it is built until his Y to it.
 
 ## Fixed for the whole job
 - **The house finish everywhere:** thin even line, one flat colour a shape, few folds and only where they say something, paper look; no shine, blush or modelling. No realistic 3D body (Sam, 25 Nov).
