@@ -772,7 +772,7 @@ class Draw:
         if not self.solo:
             self.neckwork(neck, cloth)
         for sh in P.get('shades', []):
-            self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
+            self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), face if sh.get('over') else skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
         if self.F.knit:
             self.wool(hair)
         self.features(skin, face)
