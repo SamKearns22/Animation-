@@ -629,6 +629,33 @@ def ledger_use(R):
     return 'ok', f'{len(priced)} of {len(R.rows)} chats this week are priced'
 
 
+def meter_reach(R):
+    if not any(ev == 'PostToolUse' and 'meter.py hook' in c for ev, _, c in R.hooks):
+        return 'broken', 'the step that files a reading by itself is not switched on'
+    import meter
+    seen, named = meter.measured()['now'], set(meter._letters().values())
+    if any(a.startswith('?') for a in seen):
+        return 'partly', 'an account is recording without a letter: ask Sam which it is'
+    left = sorted(named - set(seen))
+    if left:
+        return 'partly', f'no reading yet from {_plural(len(left), "account")} ({", ".join(left)}): the next chat there files it'
+    return 'ok', f'every named account has readings ({", ".join(sorted(seen))})'
+
+
+def meter_use(R):
+    import meter
+    if not os.path.exists(meter.FILE):
+        return 'broken', 'nothing has been filed'
+    m = meter.read(open(meter.FILE, encoding='utf-8').read())
+    since = R.now - timedelta(days=DAYS)
+    lately = {x[2] for x in m['worked'] if x[4] >= since}
+    read = {x[2] for x in m['meter'] if x[0] >= since}
+    none = lately - read
+    if len(none) > max(1, len(lately) // 4):
+        return 'partly', f'{len(none)} of {len(lately)} chats at work this week never read the meter'
+    return 'ok', f'{_plural(len(read), "chat")} read the meter this week'
+
+
 def save_reach(R):
     import branches
     try:
@@ -880,6 +907,7 @@ TOOLS = [
     ('packs', 'The job packs', 'each stage reads only its own short reading list, and everything it names exists', packs_reach, packs_use),
     ('kittests', 'Kit tests only when needed', 'the checks on the drawing tools run at a film\'s start and end, and only the ones whose files changed', kittests_reach, kittests_use),
     ('ledger', 'The cost records', 'every chat\'s cost is written down so each film\'s cost is known', ledger_reach, ledger_use),
+    ('meter', 'The weekly meter', 'the real share of the week each film used is recorded on every account', meter_reach, meter_use),
     ('save', 'Saving to GitHub', 'every chat\'s work reaches the main copy of the project', save_reach, save_use),
     ('body', 'The body check on finished films', 'no finished film reaches Sam without its body check and fresh critique', body_reach, body_use),
     ('cast', 'The cast check', 'every woman in a cast is drawn and read as a woman, every man as a man', cast_reach, cast_use),

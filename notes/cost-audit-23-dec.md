@@ -4,8 +4,9 @@
 Units: % of one account's week at WEEK_USD 366, about +-20%.
 
 ## Where things stand
-- **Needs Sam:** Y or N to suggestions 1 to 4 (below).
-- **Next (Opus, medium):** build only what Sam says Y to, 1 first; process work, filed apart from films.
+- Sam answered 23 Dec: yes to the agreed list; the building is notes/cost-cutting-job.md. This page is the evidence.
+- **Corrected 23 Dec on his doubt:** app-check.tsv, 75 chats with both figures: 26 within 10%, 33 out by more than a quarter, both ways; some app figures look wrong too (e.g. $2.00 against $34.97).
+  WEEK_USD went 290, 171, 366 in a week in November. So every % here is rough; disgraced and dwpd are too close to 15% to call.
 
 ## Findings
 - Last ten, ledger rows summed: brexit-is-done 71.8, patriots5 67.1, disgraced 20.7, dwpd 24.7, huangderful 35.0, coplifting 52.8, vetoed 36.9, commons 34.4,
@@ -24,7 +25,7 @@ Units: % of one account's week at WEEK_USD 366, about +-20%.
 - `blocks_look.py pack --film` draws the film again; finish.py, film_engine.py and patriot_christmas.py do not call it.
 - Old prices (costwatch PRICE): tested on 66 Opus chats, they move totals by about 2%.
 
-## Suggested to Sam (questions 1 to 4, all Y my pick)
+## First suggested to Sam (superseded by notes/cost-cutting-job.md)
 1. The next chat files the finished chat's app cost, stage and account, and the weekly meter; missing, double and misfiled rows put right. No new stop at a chat's end.
 2. A price with each script: what is new, what like things cost, go ahead or build the reusable pieces first (Job N, 13 Nov, never started). Needs his Y: it shows him a cost again (26 Nov).
 3. The animatic's own drawing saves the closer look's record, so the look always runs; kept only if it does well on Patriot Christmas.
