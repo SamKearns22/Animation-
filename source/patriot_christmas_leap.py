@@ -206,51 +206,54 @@ def picture(t):
     return P.frame('wide', actors(t), rock=rock, sink=sink)
 
 
-# ------------------------------------------------------------------------------------------------ to look at
+# ------------------------------------------------------------------------------------------------ to look at (any move of this film)
+FILMING = [None]
+
+
 def _save(a):
     t, out = a
-    picture(t).save(out)
+    FILMING[0].picture(t).save(out)
     return out
 
 
-def frames(ts, where):
+def frames(mod, ts, where):
     from multiprocessing import Pool
+    FILMING[0] = mod
     os.makedirs(where, exist_ok=True)
     with Pool(4) as p:
-        return p.map(_save, [(t, f'{where}/{i:04d}.png') for i, t in enumerate(ts)], chunksize=1)
+        yield from p.imap(_save, [(t, f'{where}/{i:04d}.png') for i, t in enumerate(ts)])
 
 
-def clip(out, t0=0.0, t1=DUR):
-    """The clip for Sam: the paper look, 12 drawings a second in a 24 a second file, its time in the corner."""
+def times(mod, t0, t1, fps=None):
+    fps = fps or mod.FPS
+    return [round(t0 * fps) / fps + i / fps for i in range(int(round((t1 - t0) * fps)))]
+
+
+def clip(mod, out, t0=0.0, t1=None):
+    """The clip for Sam: the paper look, a 24 a second file, its shot and time in the corner."""
     import subprocess
-    from multiprocessing import Pool
     import imageio_ffmpeg
     from PIL import Image, ImageDraw, ImageFont
     import house_look
-    ts = [t0 + i / FPS for i in range(int(round((t1 - t0) * FPS)))]
-    where = '/tmp/pcs-leap-clip'
-    os.makedirs(where, exist_ok=True)
-    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+    ts = times(mod, t0, mod.DUR if t1 is None else t1)
+    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(mod.FPS), '-i', '-',
                           '-r', '24', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     f, said = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 30), 0
-    with Pool(4) as pool:
-        for i, g in enumerate(pool.imap(_save, [(t, f'{where}/{k:04d}.png') for k, t in enumerate(ts)])):
-            im = house_look.for_sam(Image.open(g).convert('RGB'))
-            ImageDraw.Draw(im).text((24, 24), f'Shot 2  {ts[i]:.1f} s', font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(20, 20, 20))
-            p.stdin.write(im.tobytes())
-            while said < 100 * (i + 1) // len(ts) - 24:
-                said += 25
-                print(f'PROGRESS {said}%', flush=True)
+    for i, g in enumerate(frames(mod, ts, '/tmp/pcs-clip-' + mod.shot_of(t0))):
+        im = house_look.for_sam(Image.open(g).convert('RGB'))
+        ImageDraw.Draw(im).text((24, 24), f'Shot {mod.shot_of(ts[i])}  {ts[i]:.1f} s', font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(20, 20, 20))
+        p.stdin.write(im.tobytes())
+        while said + 25 <= 100 * (i + 1) // len(ts):
+            said += 25
+            print(f'PROGRESS {said}%', flush=True)
     p.stdin.close()
     p.wait()
 
 
-def strip(out, t0=0.0, t1=DUR, n=None, crop=(0, 400, 1080, 1560), w=300, cols=6):
+def strip(mod, out, t0=0.0, t1=None, fps=12, crop=(0, 400, 1080, 1700), w=300, cols=6):
     from PIL import Image, ImageDraw
-    ts = [round(t0 * FPS) / FPS + i / FPS for i in range(int(round((t1 - t0) * FPS)))]
-    if n:
-        ts = ts[::max(1, len(ts) // n)]
-    fs = frames(ts, '/tmp/pcs-leap-strip')
+    ts = times(mod, t0, mod.DUR if t1 is None else t1, fps)
+    fs = list(frames(mod, ts, '/tmp/pcs-strip-' + mod.shot_of(t0)))
     h = w * (crop[3] - crop[1]) // (crop[2] - crop[0])
     S = Image.new('RGB', (cols * w, (len(ts) + cols - 1) // cols * h))
     for i, (t, f) in enumerate(zip(ts, fs)):
@@ -260,10 +263,15 @@ def strip(out, t0=0.0, t1=DUR, n=None, crop=(0, 400, 1080, 1560), w=300, cols=6)
     S.save(out, quality=90)
 
 
+def main(mod, argv):
+    cmd, rest = argv[1:2], argv[2:]
+    if cmd == ['strip']:
+        strip(mod, rest[0], *[float(v) for v in rest[1:4]])
+    elif cmd == ['clip']:
+        clip(mod, rest[0], *[float(v) for v in rest[1:3]])
+    elif cmd == ['at']:
+        mod.picture(float(rest[0])).save(rest[1])
+
+
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['strip']:
-        strip(sys.argv[2], *[float(v) for v in sys.argv[3:5]])
-    elif sys.argv[1:2] == ['clip']:
-        clip(sys.argv[2], *[float(v) for v in sys.argv[3:5]])
-    elif sys.argv[1:2] == ['at']:
-        picture(float(sys.argv[2])).save(sys.argv[3])
+    main(sys.modules['__main__'], sys.argv)
