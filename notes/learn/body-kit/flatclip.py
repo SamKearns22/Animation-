@@ -36,7 +36,7 @@ def turn():
 
 
 RL.MOVES['aside'] = aside
-SHOTS = [('turn', None, 0, 96), ('walk_34', None, 0, 84), ('walk_front', None, 0, 60), ('sit', None, 0, 69), ('point', None, 0, 51), ('aside', 'front', 0, 65)]
+SHOTS = [('turn', None, 0, 96), ('walk_34', None, 0, 84), ('walk_front', None, 0, 60), ('sit', None, 0, 54), ('point', None, 0, 51), ('aside', 'front', 0, 65)]
 
 
 def back(cx):
