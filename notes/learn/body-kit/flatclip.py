@@ -25,13 +25,13 @@ def aside():
     return dict(who='burnham', m=m.mood([(0, RL.CALM), (.6, RL.CROSS), (.95, dict(RL.CROSS, mo=.6, teeth=1, lookx=.8)), (1.5, dict(RL.CROSS, mo=.2, lookx=.8)), (1.85, dict(RL.CROSS, mo=.7, teeth=1, lookx=.8)), (2.4, dict(RL.CROSS, lookx=.8))]), tall=2.2, stay=True, yaw=0)
 
 
-def turn():
+def turn(who='burnham'):
     """Standing, then right round: front, side, back, side, front."""
     q = [B.frame() for _ in range(96)]
     a = np.interp(np.arange(96), [0, 20, 24, 36, 40, 52, 56, 68, 72, 96], [0, 0, 90, 90, 180, 180, 270, 270, 360, 360])
     for i, f in enumerate(q):
         f['R'] = np.einsum('ij,njk->nik', B.Ry(a[i]), f['R']); br = .004 * np.sin(i / 24 * 2 * np.pi / 3.6); f['face'] = dict(B.FACE, open=.05 if i in (8, 9, 10, 82, 83, 84) else 1.)
-        J = B.joints('burnham', f); f['root'] = f['root'] - [0, min(J['ball' + s][1] for s in 'LR'), 0]
+        J = B.joints(who, f); f['root'] = f['root'] - [0, min(J['ball' + s][1] for s in 'LR'), 0]
     return q
 
 
@@ -50,7 +50,7 @@ def back(cx):
 
 def ready(mv, view, who='burnham'):
     if mv == 'turn':
-        F = turn(); d, w, m, pr, wav = dict(who=who, tall=2.2, stay=True, yaw=0), who, None, None, None; Js = M.loosen(who, F)
+        F = turn(who); d, w, m, pr, wav = dict(who=who, tall=2.2, stay=True, yaw=0), who, None, None, None; Js = M.loosen(who, F)
     else:
         d, w, m, F, pr = RL.ready(mv, who); Js, pr, wav = RL.dressed(d, w, m, F, pr)
     G = FL.track(who, F, view=view); x = np.array([(g['J']['P'][0] + (g['ballL'][0] + g['ballR'][0]) / 2) / 2 for g in G])
@@ -63,7 +63,7 @@ def ready(mv, view, who='burnham'):
 def one(a):
     G, x, J, pr, cam, C, out = a
     s = FL.Sheet(S, (x, .93), S[1] / TALL, bg=back(x)); FL.shadow(s, G)
-    if C is not None: FL.chair(s, C['hipR'][0] + .03 * C['face'], C['hipR'][1] - .086 * C['k'], C['face'])
+    if C is not None: FL.chair(s, **FL.seat_of(C))
     top = Image.fromarray(FL.person(s, G).done()); bot = B.small(M._pic(cam, [J], pr, None))
     im = Image.new('RGB', (S[0], S[1] * 2)); im.paste(top, (0, 0)); im.paste(bot, (0, S[1])); im = B.paper(im)
     d = ImageDraw.Draw(im); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34)
