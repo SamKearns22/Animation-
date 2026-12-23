@@ -4,8 +4,12 @@ import numpy as np, blocks_body as B, blocks_flat as FL, blocks_dd_d as D
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 def one(a):
-    kind,v=a; W,HH,tall,cy=(620,860,2.5,1.95) if kind!='close' else (900,900,.95,2.42)
-    f=D.pose(kind,1.) if kind not in('stand','close') else D.floating(0.)
+    kind,v=a; hd=0
+    if '@' in v: v,hd=v.split('@'); hd=float(hd)
+    W,HH,tall,cy=(620,860,2.5,1.95 if kind!="sat" else 1.0) if kind!='close' else (900,900,.95,2.42)
+    f=D.pose(kind,1.) if kind not in('stand','close','sat') else D.floating(0.)
+    if kind=='sat': f=D.seated(0.)
+    f['R'][B.B['head']]=B.Ry(hd)@f['R'][B.B['head']]
     f['R']=np.einsum('ij,njk->nik',B.Ry(FL.VIEWS[v]),f['R']); g=FL.track('dd_doom',[f])[0]
     s=FL.Sheet((W,HH),(0,cy),HH/tall,bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))
 if __name__=='__main__':

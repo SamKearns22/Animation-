@@ -8,7 +8,8 @@ Importing this file adds 'dd_doom' to the cast. He is drawn by blocks_flat like 
   _mantle, _hood, _mask ...... the green cloth over his shoulders, the hood, the steel mask (front, side; from behind only the hood). F['ex']['grin']=1: the rollercoaster's happy mask
   cloth(G list) .............. the cloak's weight: it hangs from the shoulders and upper arms, and its hem follows late (called by blocks_flat.track)
   floating(t) ................ a standing frame lifted LIFT metres, feet hanging, with V2's slow bob
-  POSES, perform ............. his arm moves: perform([(time, 'L'|'R'|'both', pose), ...], n) gives the frames
+  seated(t) .................. sat in the rollercoaster: arms up, happy mask, cloak blown back (F['wind'])
+  POSES, V2_PLACE, perform ... his arm moves: perform([(time, 'L'|'R'|'both', pose), ...], n) gives the frames
 """
 import math
 import os
@@ -104,7 +105,7 @@ def _spread(G, sd):
 def _hem_y(G):
     """The hem hangs just below his boots; never into the floor."""
     P = G['J']['P'][1]
-    return max(P - .93 * G['k'] + G['cloth']['y'], G['J']['F'].get('floor', 0.) + .02)
+    return max(P - .93 * G['k'] + G['cloth']['y'] + (0 if G['side'] else .55 * G['cloth']['wind']), G['J']['F'].get('floor', 0.) + .02)
 
 
 def _cloak_pts(G):
@@ -117,13 +118,13 @@ def _cloak_pts(G):
         o = sg * (1 if G['view'] == 'front' else -1)
         A, u = G['sh' + sd], B.unit(G['el' + sd] - G['sh' + sd])
         up = float(np.clip((u[1] + .97) / 1., 0, 1))
-        top = A + np.array([o * .015, .035]) * k * (1 - up) + (u * .15 + np.array([0, .035])) * k * up      # carried on the upper arm when that is raised
+        top = A + np.array([o * .015, .035]) * k * (1 - up) + (u * .11 + np.array([0, .012])) * k * up      # carried on the upper arm when that is raised
         s0 = abs(A[0] - c[0]) / k                                            # half his shoulders
         base = [s0 + .070, s0 + .105, s0 + .150]
         P = [top]
         for j, f in enumerate((.30, .64, 1.)):
             y = top[1] + (yh - top[1]) * f
-            sp = C[sd][j] * (.95, .85, .8)[j]
+            sp = C[sd][j] * (.66, .78, .88)[j]
             P.append(np.array([c[0] + o * k * (base[j] + sp) + C['x'][j] * k, y]))
         E[o] = np.array(P)
     return E, yh
@@ -209,6 +210,13 @@ def _tunic(S, G):
     k, g, s = G['k'], G['face'], G['s']
     sw = G['cloth']['x'][1] * .5
     sat = FL._lift(G)
+    if G['side'] and sat > .4:                                             # sat: the tunic lies over the thigh to the knee
+        H, K = G['hip' + G['near']], G['kn' + G['near']]
+        P = np.vstack([body(G, np.array([(-FL._w(G, .03)[2], .06), (FL._w(G, .03)[1], .06)]) * [g, 1])])
+        m = S.poly(np.vstack([P, [H + (K - H) * .3 + [0, .09 * k], H + [-g * .12 * k, -.09 * k]]]))
+        S.tube(np.linspace(H, H + (K - H) * .92, 8), np.linspace(.100, .084, 8) * k, m)
+        S.shape(FL._close(m, .10 * k * S.px), TUNIC, soft=.008 * k * S.px)
+        return
     if G['side']:
         f, b = FL._w(G, .03)[1], FL._w(G, .03)[2]
         q = [((G['kn' + sd] - G['hip' + sd])[0]) * g / k for sd in 'LR']
@@ -216,8 +224,6 @@ def _tunic(S, G):
         bk = [(-b, .06), (-b - .006, -.05), (min(-b + .005, min(q) - .085), -.40)]
         P = np.vstack([_smooth(fr, False), _smooth(bk, False)[::-1]]) * [g, 1]
         Q = body(G, P) + np.array([1, 0]) * (np.clip(-P[:, 1] / .4, 0, 1) ** 1.4 * sw * k)[:, None]
-        if sat > .05:
-            Q = FL._seated_skirt(G, P, body(G, np.c_[P[:, 0], np.maximum(P[:, 1], -.10)])) * sat + Q * (1 - sat)
     else:
         w = FL._w(G, .02)[0]
         kx = [abs((G['kn' + sd] - _on(G, 0)[0])[0]) / k for sd in 'LR']
@@ -337,20 +343,18 @@ def _gauntlet(S, G, sd):
     u = B.unit(W - E)
     n = np.array([-u[1], u[0]])
     L = np.linalg.norm(W - E)
-    out = n if n @ B.unit(E - Sh + (E - W) * .5 + 1e-6) > 0 else -n             # the elbow's outer side
-    if abs(FL._turn(Sh, E, W)) < 14:                                           # a straight arm: the side away from the body
-        mid = _on(G, .25)[0]
-        out = n if n @ (E - mid) > 0 else -n
-        if G['side']:
-            out = n if n[0] * G['face'] < 0 else -n
+    p = B.unit(E - Sh)                                                         # the cuff's point goes to the outside of the elbow's bend, and changes over little by little as the arm straightens
+    w = float(np.clip(-math.degrees(math.atan2(p[0] * u[1] - p[1] * u[0], p @ u)) / 12., -1, 1))
+    w = w * (1.5 - .5 * w * w)
+    ca, cb = .09 - .11 * w, .09 + .11 * w
     S.shape(S.disc(H, B.hand_r(s) * k), STEEL)
-    q = lambda a, b: E + u * a * L + out * b * k * lk
-    P = [q(.20, -.058), q(.20, -.058), q(.13, -.010), q(-.02, .064), q(-.02, .064), q(.22, .066), q(.55, .057), q(1.0, .043), q(1.0, .043), q(1.03, 0), q(1.0, -.043), q(1.0, -.043), q(.55, -.054)]
+    q = lambda a, b: E + u * a * L + n * b * k * lk
+    P = [q(cb, -.061), q(cb, -.061), q(.09, 0), q(ca, .061), q(ca, .061), q(.24, .063), q(.55, .055), q(1.0, .043), q(1.0, .043), q(1.03, 0), q(1.0, -.043), q(1.0, -.043), q(.55, -.055), q(.24, -.063)]
     m = S.poly(_smooth(P))
     S.shape(m, STEEL)
-    S.line(_smooth([q(.30, -.07), q(.26, -.01), q(.16, .07)], False), .8, clip=m)          # the cuff's rim
+    S.line(_smooth([q(cb + .13, -.08), q(.22, 0), q(ca + .13, .08)], False), .8, clip=m)          # the cuff's rim
     S.line([q(.86, -.06), q(.89, 0), q(.86, .06)], .8, clip=m)                                # the wrist band
-    S.line([q(.34, .012), q(.60, .010), q(.84, .006)], .7, clip=m)                            # the ridge along it
+    S.line([q(.36, 0), q(.60, 0), q(.84, 0)], .7, clip=m)                            # the ridge along it
 
 
 # ------------------------------------------------------------------------------------------------ mantle, brooches, hood
@@ -375,14 +379,30 @@ def _mantle(S, G):
         r = _smooth([(0, top), (.09, top), (.150, .492), (.215, .468), (.232, .425), (.225, .350), (.12, .330), (0, .326)], False)
     m = S.poly(body(G, np.vstack([r, (r * [-1, 1])[::-1]])))
     for sd in 'LR':
-        Sh, E = G['sh' + sd], G['el' + sd]
-        u = B.unit(E - Sh)
-        S.tube(np.linspace(Sh + [0, -.030 * k], Sh + u * .150 * k, 6), np.linspace(.066, .088, 6) * k, m, start=True)
+        _cap(S, G, sd, m)
     m = FL._close(m, .34 * k * S.px)
     S.shape(m, GREEN, soft=.010 * k * S.px)
     for sd in 'LR':
         _fold(S, G, sd, m)
     return m
+
+
+def _cap(S, G, sd, m=None):
+    """The cloth on the top of an arm: loose round one that hangs; on one held out it lies close along the top and hangs below."""
+    k = G['k']
+    Sh, u = G['sh' + sd], B.unit(G['el' + sd] - G['sh' + sd])
+    out = float(np.clip((u[1] + .9) / .6, 0, 1))
+    end = Sh + (u * .150 + np.array([0, -.016 * abs(u[0])]) * out) * k
+    return S.tube(np.linspace(Sh + [0, -.030 * k * (1 - .5 * out)], end, 6), np.linspace(.066, .088 - .012 * out, 6) * k, m, start=True)
+
+
+def _raised_side(S, G, sd):
+    """From the side, an arm lifted past the shoulder comes in front of the hood: its sleeve, and the cloth it carries."""
+    k, Sh = G['k'], G['sh' + sd]
+    _sleeve(S, G, sd)
+    root = S.disc(Sh + [0, -.02 * k], .098 * k)
+    m = _cap(S, G, sd)
+    S.shape(m, GREEN, hide=root)
 
 
 def _fold(S, G, sd, m):
@@ -484,7 +504,7 @@ def _mask(S, G, hv, hg, roll, nod):
     grin = float(G['J']['F'].get('ex', {}).get('grin', 0))
     dip = -.0011 * nod
     if hv == 'front':
-        sh = (.020 * G['p']['look'], dip)
+        sh = (.014 * G['p']['look'], dip)
         look = G['p']['look']
         h = lambda p: _hp(G, np.asarray(p, float), roll, sh)
         near = lambda p: h(np.asarray(p, float) + [.012 * look, 0])            # what stands out from the face slides a touch further
@@ -570,6 +590,8 @@ def person(S, G):
         _brooches(S, G)
         _hood(S, G, hv, hg, roll, nod)
         _mask(S, G, hv, hg, roll, nod)
+        if B.unit(G['el' + near] - G['sh' + near])[1] > .1:
+            _raised_side(S, G, near)
         _gauntlet(S, G, near)
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
@@ -632,19 +654,32 @@ POSES = dict(
     rest=((.20, -.97, .05), (.10, -.97, .20)),
     grand=((.85, -.53, .08), (.87, -.48, .15)),                # the poster pose: arms wide and a little down
     hang=((.12, -.96, .25), (-.02, -.93, .38)),                # falling past rest
-    up=((.92, .16, .10), (.34, .93, .10)),                     # both arms thrown up
+    up=((.86, .42, .10), (.30, .95, .10)),                     # both arms thrown up
     slap=((.15, -.985, .04), (-.10, -.99, .06)),                 # hands flat on the outsides of his thighs
     wave_in=((.50, -.82, .28), (-.80, .52, .30)),              # the wave-off: the hand up before the chest
     wave_out=((.80, -.50, .20), (.88, .44, .20)),              # and flicked out, away
     open=((.66, -.74, .12), (.90, .36, .25)),                  # arms open, inviting
     palms=((.40, -.90, .18), (.74, .62, .28)),                 # palms up, elbows low
-    chest=((.46, -.87, .20), (-.90, .36, .28)),                # a hand to the chest
+    chest=((.40, -.90, .16), (-.90, .42, .10)),                # a hand to the chest
     fist=((.55, -.82, .15), (.18, .95, .25)),                  # drawn back before a point
     jab=((.93, -.20, .30), (.97, .06, .25)),                   # a straight-armed point
     ride=((.55, .83, .05), (.26, .96, .05)),                   # the rollercoaster: arms in the air
 )
 V2_PLACE = {'grand': 'grand', 'hang fwd': 'hang', 'arms up': 'up', 'slap': 'slap', 'wave in': 'wave_in', 'wave out': 'wave_out', 'arms open': 'open', 'palms out near': 'palms', 'palm open': 'open', 'jab fist': 'fist', 'jab': 'jab',
             'g chest': 'chest', 'rest': 'rest'}                 # V2's own names for the same places
+
+
+def seated(t=0., arms='ride', lift=0., wind=.5, grin=1., yaw=0.):
+    """In the rollercoaster car: sat, arms in the air, the cloak and hood blown back by wind (metres at the hem), the happy mask."""
+    f = B.frame()
+    for sd in 'LR':
+        f['R'][B.B['thigh' + sd]] = B.Rx(-84) @ B.Rz(SG[sd] * 4)
+        f['R'][B.B['shin' + sd]] = B.Rx(4)
+        aim(f, sd, *_dir(arms))
+    f.update(root=np.array([0, .50 + lift, 0.]), t=t, wind=wind, ex=dict(grin=grin))
+    if yaw:
+        f['R'] = np.einsum('ij,njk->nik', B.Ry(yaw), f['R'])
+    return f
 
 
 def _dir(name):

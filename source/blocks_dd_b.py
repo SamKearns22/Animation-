@@ -24,9 +24,15 @@ from blocks_flat import _curve, _neck_w, _w, body
 ATHLETE = dict(B.MAN, torso='m2', unit=.00089, long=1.25, wide=1.27, waist=1.06, hips=1.05, limb=1.10, shx=.172, deep=1.09, thigh=.376, shin=.376, uarm=.315, farm=.276, neck=74)
 YELLOW = (232, 184, 44)
 WHITE, SKY, ROLL = (238, 238, 232), (132, 188, 224), (54, 100, 156)
+COAT, PLUM, BLACK = (122, 80, 50), (86, 32, 50), (38, 35, 39)
+RED = (134, 34, 40)
+GOLD = (224, 178, 72)
+STAFF, CORE = (226, 52, 178), (255, 222, 246)                           # Gambit's charged staff, V2's own colours (dumbsday_v2_props): 1.5 m long, 2.5 cm thick
 PEOPLE = {
     'dd_cyclops': dict(ATHLETE, face='marsden', size=.985, wear='dd_suit', kit='cyclops', top=(34, 46, 86), legs=(28, 38, 72), shoe=(30, 32, 44)),
     'dd_reed': dict(ATHLETE, face='pascal-v2', size=.956, wide=1.23, limb=1.06, waist=1.10, wear='dd_jacket', kit='reed', top=WHITE, legs=(46, 112, 140), shoe=(232, 232, 228)),
+    'dd_gambit': dict(ATHLETE, face='tatum', size=1.022, wide=1.30, limb=1.14, waist=1.10, neck=78, wear='robe', kit='gambit', top=PLUM, robe=COAT, legs=(44, 38, 42), shoe=(52, 38, 30)),
+    'dd_shangchi': dict(ATHLETE, face='simu-liu', size=.994, wear='dd_jacket', kit='shangchi', top=(42, 35, 38), legs=(34, 31, 34), shoe=(28, 26, 28)),
 }
 B.WEAR.update(dd_suit=dict(hem=-.070, grow=.014, sleeve=1.0, vneck=0), dd_jacket=dict(hem=-.075, grow=.022, sleeve=1.0, vneck=0))
 
@@ -56,6 +62,9 @@ def _band(D, P, Q, col, w=2.7, tol=30, clip=None):
     k = face & D.seen(mid, tol)
     if k.sum() < 4:
         return None
+    if np.allclose(P[0], P[-1], atol=.5) and not k.all():               # right round the head: started from a place that is hidden, so nothing is cut in two
+        j = int(np.argmin(k))
+        P, Q, k = [np.roll(v[:-1], -j, 0) for v in (P, Q, k)]
     i, best, n = 0, (0, 0), len(k)                                      # its longest unbroken stretch
     while i < n:
         j = i
@@ -117,8 +126,15 @@ def temples(D):
         D.poly(D.F.on_hair(p, 0, sd), (150, 144, 140), hair * (1 - e), seen=True)
 
 
+def headband(D):
+    """Gambit's black headband: one band right round the head, a little lower behind."""
+    a = np.linspace(-180, 180, 241)
+    drop = 10 * (1 - np.cos(np.radians(a)))
+    _band(D, _ring(D.F, -106 + drop, 5, -180, 180, 241), _ring(D.F, -66 + drop, 5, -180, 180, 241), BLACK, tol=60)
+
+
 _load = BF.load
-WORN = {'marsden': [visor], 'pascal-v2': [temples]}
+WORN = {'marsden': [visor], 'pascal-v2': [temples], 'tatum': [headband]}
 
 
 def _dressed(name, *a, **k):
@@ -300,6 +316,173 @@ def _reed_arm(S, G, sd, path, rr, m):
 
 
 FL.KIT['reed'] = dict(paint=_reed, collar=_reed_collar, arm=_reed_arm)
+
+# ------------------------------------------------------------------------------------------------ Gambit
+def _gambit(S, G, m):
+    """The plum top between the fronts of the long coat; behind, the coat's yoke, belt and vent."""
+    o = On(S, G, m)
+    if o.v == 'back':
+        o.line([(-.24, .345), (-.11, .322), (0, .316), (.11, .322), (.24, .345)], .8)
+        o.piece([(-.115, .100), (.115, .100), (.115, .064), (-.115, .064)], dk(COAT, .84), .85)
+        o.ball(-.095, .082, .0075, BLACK, .6)
+        o.ball(.095, .082, .0075, BLACK, .6)
+        o.line([(0, .064), (0, -.10)], .85)
+        return
+    ln = dk(PLUM, .55)
+    if o.side:
+        o.line([(o.f(y) - .024, y) for y in np.linspace(.42, .02, 9)], .8, ln)
+        return
+    o.line([(0, .47), (0, -.10)], .85, ln)
+    for sg in (1, -1):
+        o.line([(sg * .038, .455), (sg * .052, .34), (sg * .040, .20), (sg * .044, -.10)], .75, ln)
+    for y in (.300, .205, .110):
+        o.line([(-.20, y + .034), (0, y), (.20, y + .034)], .75, ln)
+
+
+def _lifted(G, sd):
+    """An arm held out or up, away from the chest: the collar beside it lies over its shoulder."""
+    a, e, h = G['sh' + sd], G['el' + sd], G['hand' + sd]
+    c = FL._on(G, .30)[0][0]
+    return B.unit(e - a)[1] >= -.6 and (h[0] - a[0]) * np.sign(a[0] - c) > -.02 * G['k']
+
+
+def _gambit_front(S, G, sg):
+    n = _neck_w(G)
+    p = [(n * 1.02, .470), (n * 1.10, .548), (n * 1.10, .548), (n + .050, .536), (n + .078, .492), (n + .096, .442), (n + .096, .442), (n + .078, .404), (n + .078, .404), (n + .088, .384), (n + .088, .384), (n + .072, .270), (n + .050, .190), (n + .050, .190), (n + .034, .30), (n + .014, .410)]
+    _leaf(S, G, _curve(p) * [sg, 1], dk(COAT, 1.16))
+    S.line(body(G, _curve([(n + .078, .404), (n + .048, .416), (n + .024, .424)], False) * [sg, 1]), .8)
+
+
+def _gambit_collar(S, G):
+    """A close black neck, and the coat's big collar turned up round it."""
+    stand(S, G, BLACK, .545, .455, 1.22)
+    n, v, col = _neck_w(G), G['view'], dk(COAT, 1.16)
+    if v == 'front':
+        for sg in (1, -1):
+            _gambit_front(S, G, sg)
+    elif v == 'back':
+        _leaf(S, G, _curve([(-n * 1.18, .540), (-n * 1.18, .540), (0, .530), (n * 1.18, .540), (n * 1.18, .540), (n + .056, .508), (n + .092, .462), (n + .092, .462), (.050, .424), (0, .418), (-.050, .424), (-n - .092, .462), (-n - .092, .462), (-n - .056, .508)]), col)
+    else:
+        _gambit_leaf(S, G)
+
+
+def _gambit_leaf(S, G):
+    f = lambda y: _w(G, y)[1]
+    p = [(-.094, .552), (-.094, .552), (-.030, .540), (.034, .524), (.034, .524), (.056, .488), (f(.40) - .022, .400), (f(.30) - .030, .270), (f(.24) - .034, .195), (f(.24) - .034, .195), (f(.33) - .074, .300), (f(.38) - .088, .384), (f(.38) - .088, .384), (f(.40) - .074, .404), (f(.40) - .074, .404), (.004, .440), (-.060, .452), (-.118, .452), (-.118, .452), (-.112, .500)]
+    _leaf(S, G, _curve(p) * [G['face'], 1], dk(COAT, 1.16))
+
+
+def _gambit_arm(S, G, sd, path, rr, m):
+    cuff(S, G, path, rr, m, -.066, -.0005, dk(COAT, .84), grow=.004)
+    if G['side'] and sd == G['near'] and G['el' + sd][1] < G['sh' + sd][1]:
+        _gambit_leaf(S, G)
+    if G['view'] == 'front' and _lifted(G, sd):
+        _gambit_front(S, G, B.SG[sd])
+
+
+def rod(S, a, b, k, r=.0125):
+    """The staff from a to b: flat hot magenta with a pale core, one line round it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    S.shape(S.tube(np.linspace(a, b, 24), np.full(24, r * 1.15 * k), start=False), STAFF, .9)
+    u = B.unit(b - a) * .03 * k
+    S.fill(S.tube(np.linspace(a + u, b - u, 24), np.full(24, r * .42 * k), start=False), CORE)
+
+
+def _gambit_held(S, G, sd):
+    """The staff laid over his hands: across both when they are close together in front of him (or raised level), else upright in his right hand, its foot on the floor.
+    The picture's frame may say which: F['staff'] = 'across', 'upright' or 'none'."""
+    k, how = G['k'], G['J']['F'].get('staff')
+    done = G.setdefault('armed', set())
+    done.add(sd)
+    if how == 'none':
+        return
+    a, b = G['handR'], G['handL']
+    d = b - a
+    if how is None:
+        up = all(G['z' + q] > .10 or G['hand' + q][1] > G['sh' + q][1] for q in 'LR')
+        how = 'across' if up and not G['side'] and .12 * k < abs(d[0]) < .60 * k and abs(d[1]) < .6 * abs(d[0]) else 'upright'
+    if how == 'across':
+        if G['side']:                                                    # seen end on
+            if sd == G['near']:
+                S.shape(S.disc(G['hand' + sd], .0165 * k), STAFF, .9)
+                S.fill(S.disc(G['hand' + sd], .0070 * k), CORE)
+        elif len(done) == 2:
+            u = B.unit(d) if np.linalg.norm(d) > .06 * k else np.array([1., 0.])
+            c = (a + b) / 2
+            rod(S, c - u * .75 * k, c + u * .75 * k, k)
+        return
+    if sd != 'R':
+        return
+    out = 0. if G['side'] else np.sign(a[0] - _on_mid(G)) * .05
+    u = B.unit([out, 1.])
+    c = a + u * max(0., (G['J']['F'].get('floor', 0.) + .75 * k * u[1] - a[1]) / u[1])
+    rod(S, c - u * .75 * k, c + u * .75 * k, k)
+
+
+def _on_mid(G):
+    return FL._on(G, .15)[0][0]
+
+
+FL.KIT['gambit'] = dict(paint=_gambit, collar=_gambit_collar, arm=_gambit_arm, held=_gambit_held)
+
+
+# ------------------------------------------------------------------------------------------------ Shang-Chi
+def _red(S, G, m, sg):
+    """One red panel of the jacket, front or back: from the middle to the armhole's seam and the black side panel. Laid again over a lifted arm's shoulder."""
+    o = On(S, G, m)
+    n = _neck_w(G)
+    x0 = .056 if o.v == 'front' else 0.
+    w = o.wide
+    p = [(x0, .53), (n + .01, .53), (n + .030, .52), (.158 * w, .50), (.158 * w, .50), (.150 * w, .44), (.144 * w, .38), (.150 * w, .31), (.166 * w, .250), (.166 * w, .250)]
+    p += [(o.w(max(y, -.03)) * .80 - .008, y) for y in np.linspace(.20, -.12, 8)]
+    p += [(x0 - (.006 if x0 else 0.), -.12)]
+    q = np.vstack([_curve(p[:-1], False), p[-1:], p[:1]])
+    o.piece(q * [sg, 1], RED, 1)
+
+
+def _shangchi(S, G, m):
+    """Black jacket with dark red panels, and a panel of diamonds down the front."""
+    o = On(S, G, m)
+    lat = (112, 104, 108)
+    if o.side:
+        f, b = o.f, o.b
+        o.piece(np.vstack([_curve([(.030, .53), (.062, .44), (.058, .34), (.040, .22), (.050, .06), (.054, -.12)], False), [(.4, -.12), (.4, .53)]]), RED)
+        o.piece(np.vstack([_curve([(-.030, .53), (-.066, .44), (-.062, .34), (-.046, .22), (-.056, .06), (-.060, -.12)], False), [(-.4, -.12), (-.4, .53)]]), RED)
+        o.piece(np.vstack([[(f(min(y, .455)) - .026, y) for y in np.linspace(.50, -.12, 16)], [(.4, -.12), (.4, .50)]]), BLACK)
+        for y in np.arange(.42, -.08, -.056):
+            o.line([(f(min(y, .455)) - .001, y + .022), (f(min(y, .455)) - .017, y), (f(min(y, .455)) - .001, y - .022)], .6, lat, round_=False)
+        return
+    for sg in (1, -1):
+        _red(S, G, m, sg)
+    if o.v == 'back':
+        o.line([(-.142, .350), (-.10, .334), (0, .328), (.10, .334), (.142, .350)], .8)
+        return
+    for r, y in enumerate(np.arange(.415, -.060, -.028)):
+        for x in ((-.030, 0., .030) if r % 2 == 0 else (-.015, .015)):
+            o.line([(x, y + .023), (x + .0125, y), (x, y - .023), (x - .0125, y), (x, y + .023)], .6, lat, round_=False)
+
+
+def _shangchi_collar(S, G):
+    stand(S, G, BLACK, .540, .462, 1.26)
+    if G['view'] == 'front':
+        S.line(body(G, [(0, .524), (0, .452)]), .8, (112, 104, 108))
+
+
+def _rings(S, G, sd, path, rr, m):
+    """Five gold rings stacked up each forearm."""
+    if G['side'] and sd == G['near'] and G['el' + sd][1] < G['sh' + sd][1]:       # the round top of the sleeve goes under the collar
+        _shangchi_collar(S, G)
+    if not G['side'] and G.get('torso') is not None and _lifted(G, sd):
+        _red(S, G, G['torso'], B.SG[sd])
+        _shangchi_collar(S, G)
+    L = float(np.linalg.norm(G['wr' + sd] - G['el' + sd])) / G['k']
+    q = min(1., L / G['s']['farm'])
+    for i in range(5):
+        a = -(.024 + .031 * i) * q
+        cuff(S, G, path, rr, m, a - .0165 * q, a, GOLD, .85, grow=.0065)
+
+
+FL.KIT['shangchi'] = dict(paint=_shangchi, collar=_shangchi_collar, arm=_rings, cover=True)
 
 for _n, _s in PEOPLE.items():
     B.CAST[_n] = dict(style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
