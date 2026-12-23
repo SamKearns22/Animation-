@@ -8698,6 +8698,181 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "28adb58c",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.17,
+   "src": "estimate",
+   "sid": "session_01J1JB7XNA5KaU5by7sqH9kP",
+   "steps": 8,
+   "hist_k": 83,
+   "kinds": {
+    "tool search": 22.9,
+    "pictures": 3.1,
+    "tool lookups": 0.7,
+    "reading chat records": 4.5,
+    "small shell commands (listing, moving, copying)": 2.4,
+    "app tools (chats, files sent)": 2.5,
+    "start-up reading": 32.1,
+    "Claude's words (thinking and writing)": 19.3,
+    "messages and reminders": 12.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 1,
+    "other": 6
+   },
+   "split": {
+    "usd": 0.6039,
+    "total": 0.6039,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 49.2,
+     "start-up floor": 31.7,
+     "Claude's words": 14.4,
+     "carried history": 4.7
+    },
+    "origins": {
+     "start-up floor": 31.7,
+     "result: tool search": 27.5,
+     "Claude's words": 19.1,
+     "messages and reminders": 12.3,
+     "result: other": 7.0,
+     "result: pictures": 2.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 31.7,
+     "reading notes": 19.4,
+     "commands": 12.3,
+     "our hooks (start-up, checks after each step)": 6.5,
+     "reading chat records": 6.1,
+     "start-up and handover tools": 5.8,
+     "background-job notices": 4.5,
+     "thinking": 4.1,
+     "small shell commands (listing, moving, copying)": 2.7,
+     "looking at pictures": 2.4,
+     "writing code": 1.7,
+     "the app's notices and reminders": 1.2,
+     "messages to Sam": 1.0,
+     "app tools (chats, files sent)": 0.2,
+     "tool lookups": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/dumbsday_v2_flat.py",
+      3.2,
+      0.0285
+     ],
+     [
+      "story/dumbsday-v2-flat-moves.txt",
+      2.3,
+      0.0203
+     ],
+     [
+      "/tmp/cy.jpg",
+      1.6,
+      0.0134
+     ]
+    ],
+    "base_pct": 9.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 3,
+     "shared:handover.py": 1,
+     "shared:dumbsday_v2_flat.py": 2,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; date -u; git status --short | head; git remote -v; git",
+      "",
+      1102
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/body-kit.md",
+      "^#",
+      "",
+      10722
+     ],
+     [
+      3,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "notes/body-kit.md source/dumbsday_v2_flat.py",
+      "^\\| *(12|13|14|15) *\\|",
+      "",
+      12830
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "notes/*.md",
+      "finish.py",
+      "",
+      10179
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "story/dumbsday-v2-flat-moves.txt",
+      "cd /home/user/Animation-; cat story/dumbsday-v2-flat-moves.txt | cut -c1-240 | h",
+      "",
+      9329
+     ],
+     [
+      6,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py story/dumbsday-v2-flat-moves.txt",
+      "Cyclops\\|cyclops",
+      "",
+      476
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "cd /tmp; cat cy1/log | tail -n 3; python3 -c \" from PIL import Image f=['cy1/t64",
+      "",
+      102
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
