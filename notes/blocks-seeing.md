@@ -37,5 +37,9 @@ Pass mark: at least nine of the twelve drawing faults and three of the four stor
 faults. Expected cost 3 to 4% of a week.
 
 ## Choices made without asking (one line each: what, why)
+- The test scene has its own file, source/blocks_scene.py (people: story/blocks-scene-people.txt): the other two jobs import it, so it cannot sit inside the look tool.
+- The scene: Len, a retired waiter in a red woolly hat, brags he never dropped a cup, trips on Dot's bag, sits down soaked: "Not one cup." It has a set-up, a warning, a stumble, a reaction and a payoff, so story faults can be planted in it too.
+- Voices are computer speech, never Sam's recordings.
+- Version 0 film: notes/blocks/scene/test-scene-v0.mp4. A job swaps a person with blocks_scene.HOOKS (or st['draw']) and renders with blocks_scene.render.
 
 ## Notes
