@@ -12,3 +12,6 @@ Any way of speeding up these animatic renders? Makes notes rounds very slow
 ### 2026-12-23T19:34:13
 Y
 
+### 2026-12-23T19:39:32
+1. Y, I think that should be standard practice
+
