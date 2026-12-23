@@ -1148,9 +1148,9 @@ def dense(uv, step=0.01):
 # narrowed but never under half (KMIN). Side and behind keep their old plan and pixels (kittest turned_heads_for_anyone).
 KFAR, KMIN = 0.05, 0.5   # three-quarter only: far eye shown from, narrowed to, the face's plan
 # Patriot Christmas note 8 (23 Dec): the plan by rows, so the far side reads brow, eye hollow, cheekbone, then in to
-# the chin (it was one straight line), and the skull turned 36 degrees so it rounds out behind the near ear.
+# the chin (it was one straight line), and the skull turned 35 degrees so it rounds out behind the near ear.
 PLAN3 = [(-0.42, 0.9), (0.0, 0.75), (0.24, 0.62), (0.36, 0.85), (0.50, 0.58), (0.64, 0.7), (0.80, 0.9), (1.06, 1.0)]
-YAW = {'three': 36, 'side': 90, 'three_back': 135, 'back': 180}
+YAW = {'three': 35, 'side': 90, 'three_back': 135, 'back': 180}
 
 # The standard head (Vance's, measured for Ad-Vanced Notice note 44: 1.15 face heights deep, brow to the back of the
 # skull, the ear at its middle), at the rows of his own front layout. fitted() moves it to anyone else's rows.

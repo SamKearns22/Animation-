@@ -400,7 +400,7 @@ def side_talking_mouth_stays_on_the_face():
     import turnhead as TH
     from PIL import Image
     src = open(TH.__file__).read()
-    kept = "if view == 'side' and isinstance(m, str) and m.startswith('v:')" in src
+    kept = "if view == 'side':" in src and "inside(img, p, head, lambda pen: mouth(" in src   # every side mouth, closed too
     img = Image.new('RGBA', (400, 400), (0, 0, 0, 0))
     import body as B
 

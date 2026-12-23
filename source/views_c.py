@@ -362,13 +362,13 @@ def _real_tie_three(p, sp, o, nk, fk, btn, tie, sc, jc, body):
            tie, INK, 2.0)
     p.line([(o - 14 * k * a, 2), (o + 2 * k, 13), (o + 9.5 * k * b, 24)], tdk, 1.4)
     # the shirt collar: the near point long across the throat, the far one turned away
-    p.poly([(-23, -26), (o - 26, -24), (o - 14, -18), (o - 5, -12), (o - 1, -8), (o - 11 * k * a - 1, -6),
-            (o - 32, 44), (o - 52, 9), (-17, -5)], sc, INK, 2.0)
+    p.poly([(-61, -27), (o - 26, -24), (o - 14, -18), (o - 5, -12), (o - 1, -8), (o - 11 * k * a - 1, -6),
+            (o - 32, 44), (o - 52, 9), (-57, -5)], sc, INK, 2.0)
     p.poly([(43.5, -22), (o + 1, -8), (o + 11 * k * b + 1, -6), (o + 21, 41), (o + 30, 6), (53, -3), (45.5, -9)],
            sc, INK, 2.0)
     # the jacket's collar round the neck, lower than the shirt's band, on into each shoulder
     sh = (lambda x: B._top_y(body, x)) if body else (lambda x: -7.0)
-    for P0, P2, inner in (((-21.0, -15.0), (-44.0, sh(-44.0)), [(-21.0, -15.0), (-18.0, -4.0), (-14.0, 4.0), (xn(16) - 1, 16.0)]),
+    for P0, P2, inner in (((-60.0, -15.0), (-80.0, sh(-80.0)), [(-60.0, -15.0), (-40.0, -4.0), (-18.0, 4.0), (xn(16) - 1, 16.0)]),
                           ((45.0, -9.5), (62.0, sh(62.0)), [(45.0, -9.5), (49.0, -2.0), (54.0, 5.0), (xf(16) + 1, 16.0)])):
         P1 = (P0[0] + (P2[0] - P0[0]) * 0.3, sh(P0[0] + (P2[0] - P0[0]) * 0.3))
         crv = [((1 - u) ** 2 * P0[0] + 2 * u * (1 - u) * P1[0] + u * u * P2[0],
@@ -393,7 +393,7 @@ def _real_tie_side(p, sp, tie, sc, jc, body):
         if y >= 64:
             return front(y) - 1.0
         u = (y - 22) / 42.0
-        return 46 + (front(64) - 1.0 - 46) * (1 - (1 - u) ** 2)
+        return 51 + (front(64) - 1.0 - 51) * (1 - (1 - u) ** 2)
     wid = lambda y: 9.0 * min(1.0, max(0.0, (176 - y) / 40)) ** 0.5
     rt = [(r_edge(y), y) for y in ys]
     lf = [(r_edge(y) - wid(y), y) for y in ys]
@@ -404,15 +404,15 @@ def _real_tie_side(p, sp, tie, sc, jc, body):
     # the collar's band round the neck, its back edge outside the neck's own (-42, a tipped one -30), its point at the
     # throat; then the jacket's collar round the back of the neck over the band's foot, falling to the lapel (Sam, 21
     # Dec, "Andy side collar": the band stopped short of the neck's back and floated, skin showing behind and under it)
-    p.poly([(-47, 12), (-44, -26), (-8, -22), (34, -13), (38, 4), (33, 24), (20, 16), (6, 16), (-20, 20)], sc, INK, 2.0)
-    jk = [(-54, 26), (-51, 2), (-47, -13), (-20, -9), (4, 0), (22, 18), (36, 44)]
+    p.poly([(-59, 12), (-56, -26), (-8, -22), (43, -13), (46, 4), (39, 24), (24, 16), (6, 16), (-20, 20)], sc, INK, 2.0)
+    jk = [(-66, 26), (-63, 2), (-59, -13), (-20, -9), (4, 0), (22, 18), (36, 44)]
     p.poly(jk + [(30, 60), (0, 40)], jc, None)
     if sp.get('_over_neck') is not None:
         sp['_over_neck'].append(jk + [(30, 60), (0, 40)])
     p.line(open_curve(jk, 3), INK if sum(jc) > 150 else B.lt(jc, 1.9), 2.2)
     # the knot, just forward of the collar at the throat
-    p.poly([(33, -10), (44, -8), (48, 6), (47, 20), (42, 27), (36, 14)], tie, INK, 2.0)
-    p.line([(36, 0), (44, 13)], tdk, 1.4)
+    p.poly([(39, -10), (50, -8), (54, 6), (52, 20), (46, 27), (41, 14)], tie, INK, 2.0)
+    p.line([(42, 0), (50, 13)], tdk, 1.4)
 
 
 def _torso_cloth(img, p, sp, view, seated=False):
