@@ -124,8 +124,8 @@ def foot(S, G, sd, leg, skin):
         if under > 0:
             S.shape(S.poly(hull(ring(0))), sole, clip=base)
         if kind == 'pump':                                                  # the instep shows down to the shoe's low front
-            op = S.poly(hull(ring(.046, (.66, 1), (-.070, .098)), ring(.112, (.72, 1), (-.045, .036))))
-            S.shape(FL._close(op | leg, .045 * k * S.px), skin)
+            op = S.poly(hull(ring(.046, (.66, 1), (-.070, .098)), ring(.112, (.50, 1), (-.036, .026))))
+            S.shape(FL._close(op | leg, .070 * k * S.px), skin)
         else:
             hi = .104 if kind == 'trainer' else .19
             u_ = S.poly(hull(ring(.050, (.78, 1), (-.070, .110)), ring(.104, (.80, 1), (-.058, .050))))
@@ -162,7 +162,9 @@ def cloth(S, G):
     lift = FL._lift(G)
     n = 26
     P = {sd: _path(G, sd) for sd in 'LR'}
-    top_y = WAIST if c.get('tuck', True) else .03
+    tuck = c.get('tuck', True)
+    top_y = WAIST if tuck else .03
+    t0 = 0. if tuck else .085                                       # under a shirt's hem it starts no wider than the shirt
     c0 = FL._on(G, 0.)[0]
     X = np.array([1., 0.])
     L = (s['thigh'] + s['shin']) * k
@@ -170,7 +172,7 @@ def cloth(S, G):
     out = []                                                           # (left or back edge, right or front edge) down its length
     ts = np.linspace(0, long_, n)
     if side:
-        f0, b0 = FL._w(G, .0)[1] + .006, FL._w(G, .0)[2] + .008
+        f0, b0 = FL._w(G, .0)[1] + (.006 if tuck else -.010), FL._w(G, .0)[2] + (.008 if tuck else -.010)
         for t in ts:
             i = min(int(round(t * 89)), 88)
             fr, bk = [], []
@@ -183,10 +185,11 @@ def cloth(S, G):
             F = max(fr, key=lambda q: q[0] * g + q[1] * .8 * lift)
             K_ = min(bk, key=lambda q: q[0] * g + q[1] * .8 * lift)
             drop = c0[1] - t * L
-            hang = t / long_
+            at_y = lambda sd, q: _at_y(P[sd], drop, g * q) + g * q * ease      # where that leg is at this height, its front or its back
+            hang = max(0., t - t0) / (long_ - t0)
             sw = G.get('sway', 0.) * hang
-            Fh = np.array([max(F[0] * g, c0[0] * g + (f0 - .018 * hang) * k) + (flare * .75 * hang + 0.) * k, drop]) * [g, 1] + [sw, 0]
-            Kh = np.array([min(K_[0] * g, c0[0] * g - (b0 - .034 * hang) * k) - flare * .75 * hang * k, drop]) * [g, 1] + [sw, 0]
+            Fh = np.array([max(max(at_y(sd, 1) * g for sd in 'LR'), c0[0] * g + (f0 - .018 * hang) * k) + (flare * .75 * hang + 0.) * k, drop]) * [g, 1] + [sw, 0]
+            Kh = np.array([min(min(at_y(sd, -1) * g for sd in 'LR'), c0[0] * g - (b0 - .034 * hang) * k) - flare * .75 * hang * k, drop]) * [g, 1] + [sw, 0]
             e = min(1., t / .10)                                       # sat, it starts on the body and is on the leg a hand further down
             Fs = F * e + (FL.body(G, [((f0 - .012) * g, .045)])[0]) * (1 - e) if t < .10 else F
             un = FL._under(s) * k
@@ -195,17 +198,17 @@ def cloth(S, G):
             out.append((Kh * (1 - lift) + Ks * lift, Fh * (1 - lift) + Fs * lift))
     else:
         o = 1 if G['view'] == 'front' else -1
-        w0 = FL._w(G, 0.)[0] + .006
+        w0 = FL._w(G, 0.)[0] + (.006 if tuck else -.010)
         sat = G.get('sat', 0.) if G['view'] == 'front' else 0.
         for t in ts:
             i = min(int(round(t * 89)), 88)
-            hang = t / long_
+            hang = max(0., t - t0) / (long_ - t0)
             y = c0[1] - t * L
             ed = {}
             for sd in 'LR':
                 sg = o * B.SG[sd]                                      # which side of the picture
                 p, r, u = P[sd]
-                x = p[i][0] * sg + (r[i] + ease)
+                x = _at_y(P[sd], y, sg) * sg + ease * min(1., .2 + hang * 4)
                 xh = max(x, c0[0] * sg + (w0 - .012 * hang) * k) + flare * hang * k
                 a = np.array([xh * sg + G.get('sway', 0.) * hang, y])
                 # sat facing us the lap comes forward: from the hips straight to the outside of the knees, then down the shins
@@ -213,7 +216,8 @@ def cloth(S, G):
                 q = t * L / k
                 m = H + (K - H) * min(q / s['thigh'], 1.) if q < s['thigh'] else K + (A - K) * (q - s['thigh']) / s['shin']
                 rr = .084 * k * lk * s.get('thighs', 1.) + ease
-                b = np.array([(max(m[0] * sg + rr, c0[0] * sg + w0 * k * (1 - min(1., q / .25)))) * sg, m[1] - (.050 * k * lk * min(1., q / s['thigh']))])
+                z = min(1., q / s['thigh'])
+                b = np.array([((c0[0] * sg + w0 * k) * (1 - z) + (m[0] * sg + rr) * z) * sg if z < 1 else (m[0] * sg + rr) * 1. * sg, m[1] - (.050 * k * lk * min(1., q / s['thigh']))])
                 ed[sg] = a * (1 - sat) + b * sat
             out.append((ed[-1], ed[1]))
     A_, B_ = np.array([q[0] for q in out]), np.array([q[1] for q in out])
@@ -231,6 +235,8 @@ def cloth(S, G):
             wf, wb = ([(x, max(y, .03 * G['sat'] + y * (1 - G['sat']))) for x, y in q] for q in (wf, wb))
     ya = FL.body(G, wb)
     yb = FL.body(G, wf)
+    ya, A_ = _flow(ya, A_, k)
+    yb, B_ = _flow(yb, B_, k)
     u = np.linspace(0, 1, 15)[1:-1]
     dip = (.016 if not side else .008) * k * (1 - .3 * lift)
     a, b = A_[-1], B_[-1]
@@ -244,6 +250,19 @@ def cloth(S, G):
     m = S.poly(out_)
     for i in range(n - 1):                                             # swept, so a fold over the knee never turns inside out
         S.poly(cv2.convexHull(np.array([A_[i], A_[i + 1], B_[i + 1], B_[i]], np.float32))[:, 0], m)
+    if lift > .5 and side:
+        for sd in 'LR':                                                # each thigh is covered, the far one too
+            j = int(long_ * 89)
+            m = m | S.tube(P[sd][0][:j], P[sd][1][:j] + ease)
+    if side and lift > 0:                                              # what rests on the seat is flat along it, right back under him
+        H, yb_ = G['hip' + G['near']], G['hip' + G['near']][1] - FL._under(s) * k
+        x0, x1 = A_[4:, 0][np.argmin(A_[4:, 0] * g)] + g * .035 * k, (min if g > 0 else max)(A_[-1][0], G['kn' + G['near']][0] - .06 * k * g)
+        q = S.poly([(x0, H[1]), (x0 - g * .030 * k, H[1] - .02 * k), (x0 - g * .024 * k, yb_ + .020 * k), (x0, yb_ - .003 * k), (x1, yb_ - .003 * k), (x1, H[1])])
+        if lift > .5:
+            un = FL._under(s) * k
+            t = np.linspace(0, 2 * np.pi, 40)
+            ring = lambda c_, r_: np.asarray(c_) + r_ * np.stack([np.cos(t), np.sin(t)], 1)
+            m = m | q | S.poly(cv2.convexHull(np.vstack([ring(H + [-.05 * k * g, -.03 * un], un * .97 + ease * .5), ring(H, un * .97)]).astype(np.float32))[:, 0])
     m = FL._close(m, .012 * k * S.px)
     edge = None
     if not c.get('tuck', True):
@@ -266,6 +285,30 @@ def cloth(S, G):
             S.shape((G['torso'] if G.get('torso') is not None else m) & S.poly(FL.body(G, p)) | m & S.poly(FL.body(G, p)), b_, .9)
     G['skirt'] = m
     return m
+
+
+def _at_y(leg, y, sg):
+    """The edge of a leg (sg: 1 its right, -1 its left) at one height in the picture."""
+    p, r, u = leg
+    j = int(np.argmin(p[:, 1])) + 1
+    d = np.gradient(p[:j], axis=0)
+    w = r[:j] / np.clip(np.abs(d[:, 1]) / (np.linalg.norm(d, axis=1) + 1e-9), .55, 1)
+    q = np.maximum.accumulate(-p[:j, 1])
+    return float(np.interp(-y, q + np.arange(j) * 1e-9, p[:j, 0] + sg * w))
+
+
+def _flow(a, b, k):
+    """Waist to hem as one easy line: no corner where the body ends and the cloth hangs."""
+    p = np.vstack([a, b[1:]])
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    u = np.linspace(0, L[-1], 80)
+    q = np.stack([np.interp(u, L, p[:, j]) for j in (0, 1)], 1)
+    w = np.exp(-np.arange(-9, 10) ** 2 / (2 * (.026 * k / (L[-1] / 79 + 1e-9)) ** 2))
+    e = np.vstack([2 * q[0] - q[9:0:-1], q, 2 * q[-1] - q[-2:-11:-1]])
+    q = np.stack([np.convolve(e[:, j], w / w.sum(), 'valid') for j in (0, 1)], 1)
+    n = len(a)
+    f = lambda z: np.stack([np.interp(z, u, q[:, j]) for j in (0, 1)], 1)
+    return f(L[:n]), np.vstack([f(L[n - 1:n]), f(L[n:])])
 
 
 # ------------------------------------------------------------------------------------------------ ready-made

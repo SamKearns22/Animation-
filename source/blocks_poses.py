@@ -58,7 +58,7 @@ def sit(who, h=None, lean=0., slump=0., knees=.02, feet=.05, tuck=(0., 0.), head
         d = J['hip' + sd][1] - an[1]                                # the knee straight over the foot when the thigh lies level
         z = s['thigh'] * k * .985 + feet * k - tuck[j] * k
         far = math.hypot(d, z)
-        if J['hip' + sd][1] - (s['shin'] * k + .02) > an[1] + .035 * k:  # a high seat: the feet hang, toes a little down
+        if J['hip' + sd][1] - (s['shin'] * k + .02) > an[1] + s['shin'] * k + .14 * k - (s['shin'] * k + .02):  # a high seat: the feet hang, toes a little down
             an[1] = J['hip' + sd][1] - s['shin'] * k * .97 - .012 * k
             f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 9) @ B.Rx(14)
             z = s['thigh'] * k + .035 * k
@@ -111,13 +111,13 @@ def _st(G, sd, name):
     near = not G['side'] or sd == G['near']
     w = lambda y: FL._w(G, y)[0 if not G['side'] else 1]
 
-    def by(H, d, part=1.):
+    def by(H, d, part=1., least=.84, like=None):
         """The hand at H, the forearm coming to it along d (part: how much of its length shows)."""
         H, d = np.asarray(H, float), B.unit(np.asarray(d, float))
         E = H - d * lf * part
         n = np.linalg.norm(E - Sh)
-        if n > lu or n < .80 * lu:                                      # the elbow is where the upper arm ends, never pulled up into the shoulder: turn the forearm until both reach
-            E = Sh + _two(H - Sh, min(lu, max(n, .84 * lu)), lf * part, V(.30, -1) if n < .80 * lu else E - Sh)
+        if n > lu or n < (least - .04) * lu:                                      # the elbow is where the upper arm ends, never pulled up into the shoulder: turn the forearm until both reach
+            E = Sh + _two(H - Sh, min(lu, max(n, least * lu)), lf * part, like if like is not None else V(.30, -1) if n < (least - .04) * lu else E - Sh)
         return E, H
 
     def down(a, part=1.):
@@ -137,8 +137,8 @@ def _st(G, sd, name):
         return e_, e_ + B.unit(V(-1, .20 if over else .13)) * lf * (1. if over else .93)
     if name == 'support':                                               # across the belly, under the other elbow
         if G['side']:
-            E = down(20, .96)
-            return E, E + B.unit(V(1, .16)) * lf * .25
+            E = down(8, .90)
+            return E, E + B.unit(V(1, .16)) * lf * .10
         if v == 'back':
             E = down(8, .95)
             return E, E + V(-.75, .2) * lf * .6
@@ -149,11 +149,11 @@ def _st(G, sd, name):
         if G['side']:
             H, d = dict(chin=(q['chin'] + np.array([-.004 * g * k, -.62 * r]), (.30, 1)), mouth=(q['mouth'] + np.array([.2 * r * g, 0]), (.12, 1)), mic=(q['mouth'] + np.array([.050 * k * g, -.095 * k]), (.40, 1)), cheek=(q['cheek'], (.16, 1)), eyes=(q['eyes'] + np.array([.35 * r * g, 0]), (-.10, 1)),
                         temple=(q['eyes'] + np.array([-.045 * k * g, .02 * k]), (-.06, 1)), ear=(q['ear'] + np.array([.012 * k * g, 0]), (-.18, 1)), crown=(q['crown'] + np.array([0, -.02 * k]), (-.45, .8)))[name]
-            return by(H, np.array([d[0] * g, d[1]]), .92)
+            return by(H, np.array([d[0] * g, d[1]]), .92, .72)
         x = lambda p: q['at'](p * o, 0) - q['at'](0, 0)
         H, d = dict(chin=(q['chin'] + np.array([.10 * r * o, -.55 * r]), (-.40, 1)), mouth=(q['mouth'], (-.42, 1)), mic=(q['mouth'] + np.array([.006 * k * o, -.112 * k]), (-.55, 1)), cheek=(q['cheek'] if o > 0 else q['cheek'] + x(82) * 2, (-.26, 1)), eyes=(q['eyes'] + x(8), (-.62, .8)),
                     temple=(q['eyes'] + x(88) + [0, .01 * k], (-.45, 1)), ear=(q['ear'] if o > 0 else q['ear'] + x(122) * 2, (-.30, 1)), crown=(q['crown'] + x(40) + [0, -.01 * k], (-.70, .6)))[name]
-        return by(H, np.array([d[0] * o, d[1]]), .96)
+        return by(H, np.array([d[0] * o, d[1]]), .96, *((.68, None) if name in ('chin', 'mic') else (.72, V(1, -.2))))      # up at the face the elbow is out to his side
     if name == 'hip':
         if G['side']:
             H = P(-.012, .035)
@@ -186,18 +186,18 @@ def _st(G, sd, name):
     if name == 'out':                                                   # held out to somebody
         if G['side']:
             return Sh + _two(V(.88, -.22) * (lu + lf), lu, lf, V(.2, -1)), Sh + V(.88, -.22) * (lu + lf)
-        return by(P(.30, .31), V(.70, .50), .96)
+        return by(P(s['shx'] * s['wide'] + .15, .30), V(.70, .42), .96)
     if name == 'shrug':
         if G['side']:
             return by(P(w(.2) + .16, .26), V(1, .35), .95)
-        return by(P(.400, .285), V(.80, .60), .98)
+        return by(P(s['shx'] * s['wide'] + .22, .285), V(.80, .55), .98)
     if name == 'carry':                                                 # an arm hanging with a weight in the hand
         H = Sh + (V(.13 if not G['side'] else .05, -1)) * (lu + lf) * .985
         return Sh + (H - Sh) * lu / (lu + lf) + ax * o * .006 * k * (1 if not G['side'] else -1), H
     if name == 'raise':
         if G['side']:
-            return by(Sh + V(.18, .30) * k * 1.0, V(.15, 1), 1.)
-        return by(P(.330, .60), V(.12, 1), 1.)
+            return by(Sh + V(.34, .30) * k * 1.0, V(.20, 1), 1.)
+        return by(P(s['shx'] * s['wide'] + .15, .60), V(.12, 1), 1.)
     if name in ('desk', 'wheel', 'keys'):
         t = G['J']['F'].get('at', {}).get(name)                         # set in the room by blocks_seats: (height, how far ahead of the hips, how far apart), metres
         h, z, x = t if t else (.72, .40, .13)

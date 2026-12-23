@@ -590,7 +590,7 @@ def seat_of(G):
     """The chair for someone sat in drawing G: what chair() is given (the middle of its seat, its height, which way it faces, front on or not)."""
     k = G['k']
     if G['side']:
-        return dict(x=G['hip' + G['near']][0] + .03 * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
+        return dict(x=G['hip' + G['near']][0] + (.03 - max(0., _w(G, 0.)[2] - .165) * k) * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
     return dict(x=(G['hipR'][0] + G['hipL'][0]) / 2, h=G['hipR'][1] - (_under(G['s']) - .012) * k, face=G['face'], front=True)
 
 
@@ -1272,7 +1272,7 @@ def _arm(S, G, sd):
     if not G['side']:
         c, ax, up = _on(G, B.SHY)                                     # the top of the sleeve sits under the shoulder's own slope
         o = (ax * (-1 if (Sh - c) @ ax > 0 else 1) * .002 - up * .030) * k
-    hang = float(np.clip((-B.unit(E - Sh)[1] - .45) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
+    hang = float(np.clip((-B.unit(E - Sh)[1] - (.60 if G.get('arm', {}).get(sd, 'hang') != 'hang' else .45)) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
     path = _bent(G, Sh + o, E, Wr, .05 + .10 * hang * (_turn(Sh, E, Wr) < 50))
     t = B.along(path)
     if wear == 'armour':                                             # a bare arm, muscled
@@ -1282,7 +1282,12 @@ def _arm(S, G, sd):
     if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
         cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
         ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
-        S.shape(S.tube(path[t > cut - .06], ra[t > cut - .06], start=False), skin)
+        ba = S.tube(path[t > cut - .06], ra[t > cut - .06], start=False)
+        S.shape(ba, skin)
+        crook = _turn(Sh, E, Wr) > 80 and fa[1] > .45                                # folded back on itself, the forearm lies over the sleeve
+        if crook:
+            fm = cv2.dilate(ba & S.tube(path[t > .60], ra[t > .60] * 1.05) | S.disc(G['hand' + sd], r) * (sd not in G.get('tucked', ())), np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) > 0
+            bare_ = S.im[fm].copy()
         u = np.linspace(0, cut, max(10, int((t <= cut).sum())))
         path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .35, .7, 1], [.047, .066, .067, .068]) * k * lk
     m = S.tube(path, rr)
@@ -1308,7 +1313,7 @@ def _arm(S, G, sd):
             hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         i_e = int(np.argmin(np.linalg.norm(path - E, axis=1)))
         folded = lift > 0 and Wr[1] > E[1] - .06 * k and np.linalg.norm(G['hand' + sd] - Sh) < .30 * k      # a raised arm bent back to the head: only the upper arm grows out of the shoulder
-        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], .10 * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
+        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], (.02 if G.get('arm', {}).get(sd, 'hang') != 'hang' else .10) * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
         inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
             U0, U = U, _shoulder(S, G, Sh, path, rr, U)
@@ -1345,7 +1350,9 @@ def _arm(S, G, sd):
             keep = S.im.copy()
             S.shape(m, base, hide=hide | band | inside)
             own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
-            if _kit(s, 'paint') and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
+            if s.get('short'):                                          # nothing of the bare arm under the sleeve comes back
+                own_ = own_ & (cv2.dilate(ba, np.ones((2 * int(S.lw) + 3,) * 2, np.uint8)) == 0)
+            if (_kit(s, 'paint') or G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap')) and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
                 own_ = own_ & (S.tube(path[t >= .5], rr[t >= .5]) == 0)
             if not _kit(s, 'cover'):                                    # cover: the sleeve hides the panels under it
                 S.im[own_] = keep[own_]
@@ -1361,6 +1368,11 @@ def _arm(S, G, sd):
             S.stroke(q, clip=near, closed=True)
     else:
         S.shape(m, base)
+    if s.get('short') and crook:
+        d_ = B.unit(path[-1] - path[-3])
+        n_ = np.array([-d_[1], d_[0]])
+        S.line([path[-1] + n_ * q * rr[-1] for q in (-1, 1)], 1)         # the sleeve's end, also where it lies on the chest; the forearm goes over it
+        S.im[fm] = bare_
     if hide is not None and hang > 0 and not own:
         _armhole(S, G, Sh, path, rr, hide, hang)
     if _turn(Sh, E, Wr) > 55:
@@ -1727,7 +1739,10 @@ def person(S, G):
             up_ = S.disc(G['sh' + sd] + [0, -.004 * G['k']], .118 * G['k'])     # only the top of the sleeve, where it grows out of the shoulder; lower down the body's own side is in front
             if G['arm'][sd] not in ('fold_over', 'fold_under', 'support', 'behind'):
                 up_ = up_ & ~S.tube(np.linspace(G['el' + sd], G['hand' + sd], 12), np.full(12, .070 * G['k'] * (.3 + .7 * G['s']['limb'])))
-            S.im[up_ == 0] = was[up_ == 0]
+                out_ = S.mask()
+            else:
+                out_ = ~cv2.dilate(G['torso'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # beside the body the arm is the same arm
+            S.im[(up_ | out_) == 0] = was[(up_ | out_) == 0]
     for sd in 'RL' if G.get('first') == 'R' else 'LR':
         if sd not in behind:
             _arm(S, G, sd)
