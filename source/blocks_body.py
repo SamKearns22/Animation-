@@ -106,6 +106,10 @@ TORSO = {
     'f': [(-.095, .055, .045, .06), (-.075, .120, .085, .105), (-.03, .168, .100, .130), (.02, .172, .100, .130), (.08, .150, .096, .105), (.14, .122, .088, .084),
           (.20, .118, .088, .080), (.27, .132, .112, .086), (.33, .142, .134, .092), (.38, .146, .118, .094), (.425, .140, .088, .090), (.455, .114, .070, .080),
           (.485, .082, .056, .066), (.512, .058, .046, .054), (.555, .043, .042, .046)]}
+TORSO['m2'] = [(-.095, .055, .045, .06), (-.075, .115, .085, .10), (-.03, .156, .103, .120), (.02, .162, .106, .120), (.08, .156, .106, .106), (.14, .150, .105, .097), (.20, .153, .107, .096), (.27, .165, .112, .102),
+               (.34, .176, .114, .108), (.395, .183, .106, .110), (.425, .176, .094, .104), (.450, .156, .081, .096), (.470, .126, .070, .086), (.487, .092, .062, .076), (.505, .068, .056, .066), (.56, .056, .054, .056)]
+TORSO['f2'] = [(-.095, .055, .045, .06), (-.075, .118, .085, .105), (-.03, .164, .098, .128), (.02, .166, .098, .126), (.08, .146, .095, .104), (.14, .124, .090, .086), (.20, .124, .092, .082), (.27, .140, .114, .088),
+               (.33, .152, .128, .094), (.385, .158, .110, .096), (.425, .152, .088, .092), (.450, .132, .074, .084), (.470, .100, .062, .074), (.488, .070, .052, .064), (.505, .054, .046, .056), (.555, .043, .042, .046)]
 MAN = dict(sex='m', size=1.0, thigh=.405, shin=.405, uarm=.285, farm=.25, shx=.168, hipx=.088, ankle=.085, wide=1., waist=1., hips=1., belly=0., limb=1., head=1.13, hand=1.05)
 WOMAN = dict(MAN, sex='f', size=.94, shx=.138, hipx=.092, limb=.82, head=1.12, hand=.94)
 SK = (240, 196, 164)
@@ -129,14 +133,14 @@ CAST['len'] = dict(MAN, wear='jumper', size=.985, waist=1.08, belly=.015, skin=(
                    brow=(130, 126, 122), beard=(158, 154, 150), glasses=(40, 36, 34), old=1., iris=(88, 108, 126))       # the test scene's two (blocks_scene)
 CAST['dot'] = dict(WOMAN, wear='jumper', size=.92, skin=(176, 120, 86), hair=(40, 28, 26), style='bob', top=(46, 118, 98), legs=(48, 46, 62), shoe=(34, 30, 34), brow=(36, 26, 24), lips=(166, 76, 74), iris=(62, 42, 30))
 CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
-SEVEN = {                                                  # Sam's practice people (23 Dec): traced heads on this body
-    'burnham': dict(MAN, face='burnham', unit=.00098, size=1.0, wear='suit', top=(28, 34, 58), legs=(28, 34, 58), shirt=(240, 242, 246), tie=(120, 34, 48), shoe=(30, 24, 24)),
-    'badenoch': dict(WOMAN, face='badenoch', unit=.00098, size=.935, wear='suit', top=(34, 42, 84), legs=(34, 42, 84), shirt=(244, 244, 244), shoe=(26, 24, 30)),
-    'farage': dict(MAN, face='farage', unit=.00098, size=.985, waist=1.08, belly=.012, wear='suit', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(74, 48, 34)),
-    'thor': dict(MAN, face='hemsworth', unit=.00098, size=1.05, wide=1.16, limb=1.2, shx=.186, wear='tee', top=(46, 50, 58), legs=(40, 42, 50), shoe=(36, 32, 34)),
-    'harry': dict(MAN, face='harry-potter', unit=.00110, size=.80, wide=.84, limb=.74, waist=.92, hips=.9, thigh=.385, shin=.385, wear='jumper', top=(50, 36, 48), legs=(52, 52, 58), shoe=(28, 26, 28)),
-    'ron': dict(MAN, face='ron-weasley', unit=.00110, size=.83, wide=.88, limb=.80, waist=.98, hips=.95, thigh=.385, shin=.385, wear='jumper', top=(50, 36, 48), legs=(52, 52, 58), shoe=(28, 26, 28)),
-    'patriot': dict(MAN, face='patriot', masked=True, unit=.00098, size=.985, wide=1.08, waist=1.36, hips=1.12, belly=.085, limb=1.12, wear='jumper', top=(38, 38, 44), legs=(84, 88, 62), shoe=(22, 20, 22)),
+SEVEN = {                                                  # Sam's practice people (23 Dec): traced heads on this body, dressed by blocks_wear
+    'burnham': dict(MAN, torso='m2', face='burnham', unit=.00098, size=.995, wear='two_piece', top=(28, 32, 52), legs=(28, 32, 52), shirt=(240, 241, 244), tie=(110, 36, 54), shoe=(34, 26, 26)),
+    'badenoch': dict(WOMAN, torso='f2', face='badenoch', unit=.00098, size=.935, wear='two_piece', top=(36, 42, 74), legs=(36, 42, 74), shirt=(242, 242, 244), shoe=(26, 24, 30), heel=.02),
+    'farage': dict(MAN, torso='m2', face='farage', unit=.00098, size=.985, waist=1.08, belly=.012, wear='two_piece', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(92, 58, 38)),
+    'thor': dict(MAN, torso='m2', face='hemsworth', unit=.00098, size=1.05, wide=1.14, limb=1.18, shx=.180, wear='armour', top=(50, 54, 62), legs=(42, 44, 52), cape=(136, 34, 38), metal=(170, 174, 180), shoe=(36, 33, 36)),
+    'harry': dict(MAN, torso='m2', face='harry-potter', unit=.00110, size=.80, wide=.84, limb=.78, waist=.94, hips=.92, shx=.150, neck=64, thigh=.385, shin=.385, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
+    'ron': dict(MAN, torso='m2', face='ron-weasley', unit=.00110, size=.83, wide=.89, limb=.86, waist=1.02, hips=.98, shx=.156, neck=62, thigh=.385, shin=.385, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
+    'patriot': dict(MAN, torso='m2', face='patriot', masked=True, unit=.00098, size=.985, wide=1.08, waist=1.30, hips=1.10, belly=.085, limb=1.10, wear='bomber', top=(38, 38, 44), sleeve=(62, 62, 72), legs=(82, 86, 64), shoe=(24, 22, 24)),
 }
 for _n, _s in SEVEN.items():
     CAST[_n] = dict(style='none', skin=SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
@@ -176,6 +180,28 @@ class _At:
         return self.P + np.array([np.interp(y, YS, self.c[:, j]) for j in range(3)])
 
 
+HAND = .046                                               # a plain circle hand (Sam, 23 Dec): the films' size
+
+
+def hand_r(s):
+    return HAND * s['hand'] * (.55 + .45 * s['limb'])
+
+
+def acting(s, f):
+    """The body's own words for a feeling (FACE) in the traced head's words (blocks_face ex)."""
+    c, up, io = f['mc'], f['brow'], f['brow_in']
+    ex = dict(jaw=max(0., f['mo']) * .95, smile=float(np.clip((c - .02) * 6.5, -1, 1)), wide=float(np.clip((f['mw'] - .24) * 7, -.4, .9)), pucker=float(np.clip((.22 - f['mw']) * 9, 0, .8)), brow=float(np.clip(up, -.6, 1.2)),
+              frown=float(np.clip(-io, 0, 1.2)), worry=float(np.clip(io, 0, 1.1)), squint=float(f['squint']), look=(float(f['lookx']), -float(f['looky'])))
+    lids = max(.03, float(np.clip(f['open'], 0, 1.45)))
+    if abs(lids - 1) > .02:
+        ex['lids'] = lids
+    if f['teeth'] > 1.2:
+        ex['low_teeth'] = 1
+    if f['skew']:
+        ex.update(browL=ex['brow'] + .7 * f['skew'], browR=ex['brow'] - .3 * f['skew']); ex['brow'] = 0
+    return {k: v for k, v in ex.items() if isinstance(v, tuple) and any(v) or not isinstance(v, tuple) and abs(v) > .02}
+
+
 def joints(who, F):
     """Every joint (metres, the room) of `who` in frame F."""
     s = CAST[who] if isinstance(who, str) else who
@@ -202,7 +228,7 @@ def joints(who, F):
     J['H'] = J['N'] + (R[B['neck']] @ np.array([0, .045, .004]) + R[B['head']] @ np.array([0, .135 * s['head'], .022])) * k
     if s.get('face'):                                         # a traced head (blocks_face): A is where it turns on the neck, u one of its units
         J['u'] = u = s['unit'] * k
-        J['A'] = at(COLLAR) + R[B['neck']] @ np.array([0, 84 * u, 7 * u])
+        J['A'] = at(COLLAR) + R[B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u])
         J['H'] = J['A'] + R[B['head']] @ np.array([0, 125 * u, 0])
     for sd, sg in SG.items():
         up = max(0.0, float((R[B['uarm' + sd]] @ np.array([sg, 0, 0])) @ Rc[:, 1]))        # the collar bone lifts with the arm
@@ -216,7 +242,7 @@ def joints(who, F):
         J.update({'sh' + sd: sh, 'el' + sd: el, 'wr' + sd: wr, 'hip' + sd: hp, 'kn' + sd: kn, 'an' + sd: an,
                   'ball' + sd: an + Rf @ np.array([0, -s['ankle'] - s.get('heel', 0), .115]) * k,
                   'heel' + sd: an + Rf @ np.array([0, -s['ankle'] - s.get('heel', 0), -.055]) * k,
-                  'palm' + sd: wr + R[B['hand' + sd]] @ np.array([sg * .075, -.02, 0]) * k * s['hand']})
+                  'palm' + sd: wr + R[B['hand' + sd]] @ np.array([sg * .075, -.02, 0]) * k * s['hand'] if not s.get('face') else wr + unit(wr - el) * hand_r(s) * .72 * k})
     return J
 
 
@@ -260,7 +286,7 @@ def reach(F, who, limb, target, w=1.0, pole=None):
 # ------------------------------------------------------------------------------------------------ solid shapes
 PARTS = ['none', 'top', 'seat', 'neck', 'head', 'nose', 'hair', 'earL', 'earR', 'lock', 'tail', 'collar', 'belt', 'patch', 'prop'] + [
     a + s for s in 'LR' for a in ('sleeve', 'pit', 'arm', 'cuff', 'leg', 'groin', 'shoe', 'sole', 'h0', 'h1', 'h2', 'h3', 'h4', 'h5', 'skinleg')]
-PARTS.append('face')
+PARTS += ['face', 'faceC']                                 # a traced head; faceC: in a collar, which draws a line where it meets the neck
 PID = {n: i for i, n in enumerate(PARTS)}
 NP = len(PARTS)
 GROUP = {n: i for i, n in enumerate(PARTS)}
@@ -280,7 +306,7 @@ GROUP['nose'] = GROUP['head']
 GROUP['tail'] = GROUP['top']
 GROUP['patch'] = -1
 JUMP.update(prop=.4, nose=.007, head=.014, hair=.014, lock=.014, collar=.012)
-OWN.update(patch=0., nose=.8, face=0.)
+OWN.update(patch=0., nose=.8, face=0., faceC=.001)
 CHAIN = {n: 1000 + i for i, n in enumerate(PARTS)}        # pairs that never draw a line where one simply runs into the other
 for _s in 'LR':
     CHAIN['pit' + _s] = CHAIN['sleeve' + _s]
@@ -290,8 +316,13 @@ for _s in 'LR':
 class Mesh:
     def __init__(self):
         self.P, self.C, self.part, self.st = [], [], [], []
+        self.uv, self.tex = [], []                            # painted cloth: tex is a list of pictures, uv where each corner lies on one
 
-    def grid(self, V, col, part, closed=True, inner=None):
+    def paint(self, pic):
+        self.tex.append(pic)
+        return len(self.tex) - 1
+
+    def grid(self, V, col, part, closed=True, inner=None, uv=None, tex=0):
         """V (n, m, 3): rings of points. part: a name, or one a ring gap. col: one colour, or one a ring gap."""
         V = np.asarray(V, float)
         n, m = V.shape[:2]
@@ -300,6 +331,12 @@ class Mesh:
         a, b, c, d = V[:-1][:, j], V[:-1][:, j2], V[1:][:, j2], V[1:][:, j]
         q = np.concatenate([np.stack([a, b, c], 2), np.stack([a, c, d], 2)], 1)      # (n-1, 2j, 3, 3)
         self.P.append(q.reshape(-1, 3, 3))
+        if uv is None:
+            self.uv.append(np.full((len(self.P[-1]), 3, 2), -1.0, np.float32))
+        else:                                                 # uv (n-1, j, 4, 2): each patch's four corners, in the picture's dots
+            u = np.array(uv, np.float32)
+            u[..., 0] = np.clip(u[..., 0], 0, 4095) + 4096 * tex
+            self.uv.append(np.concatenate([u[:, :, [0, 1, 2]], u[:, :, [0, 2, 3]]], 1).reshape(-1, 3, 2))
         ps = part if isinstance(part, (list, tuple)) else [part] * (n - 1)
         cs = col if isinstance(col[0], (list, tuple)) else [col] * (n - 1)
         for p, c0 in zip(ps, cs):
@@ -359,12 +396,22 @@ def along(pts):
     return d / d[-1]
 
 
+_SMOOTH = {}
+
+
 def body_ring(J, y, grow=0.0):
     """The body's cross-section at height y: centre, across, front, half width, how far to the front, to the back."""
     s, k = J['s'], J['k']
-    T = TORSO[s['sex']]
-    ty = [t[0] for t in T]
-    w, f, b = (float(np.interp(y, ty, [t[i] for t in T])) for i in (1, 2, 3))
+    key = s.get('torso', s['sex'])
+    T = TORSO[key]
+    if s.get('face'):                                         # one smooth outline, no corners
+        if key not in _SMOOTH:
+            from scipy.interpolate import PchipInterpolator
+            _SMOOTH[key] = PchipInterpolator([t[0] for t in T], [t[1:] for t in T])
+        w, f, b = (float(v) for v in _SMOOTH[key](np.clip(y, T[0][0], T[-1][0])))
+    else:
+        ty = [t[0] for t in T]
+        w, f, b = (float(np.interp(y, ty, [t[i] for t in T])) for i in (1, 2, 3))
     wz, hz = max(0.0, 1 - abs(y - .13) / .17), max(0.0, 1 - abs(y + .01) / .13)
     cz = max(0.0, 1 - wz - hz)
     m = (wz * s['waist'] + hz * s['hips'] + cz * s['wide']) / (wz + hz + cz)
@@ -709,11 +756,17 @@ def smooth_line(x, n=3):
 TH = np.linspace(-np.pi, np.pi, 40, endpoint=False)
 WEAR = {                                                 # the top's hem, how thick, how long the sleeves
     'tee': dict(hem=-.035, grow=.014, sleeve=.52, vneck=0), 'suit': dict(hem=.09, grow=.022, sleeve=1.0, vneck=1, skirt=.27, open=1), 'dress': dict(hem=.10, grow=.008, sleeve=.34, vneck=0, skirt=.50, flare=.11),
-    'coat': dict(hem=.10, grow=.030, sleeve=1.0, vneck=1, skirt=.62, open=1, flare=.05), 'cardigan': dict(hem=-.05, grow=.02, sleeve=1.0, vneck=1), 'jumper': dict(hem=-.07, grow=.020, sleeve=1.0, vneck=0)}
+    'coat': dict(hem=.10, grow=.030, sleeve=1.0, vneck=1, skirt=.62, open=1, flare=.05), 'cardigan': dict(hem=-.05, grow=.02, sleeve=1.0, vneck=1), 'jumper': dict(hem=-.07, grow=.020, sleeve=1.0, vneck=0),
+    'two_piece': dict(hem=.09, grow=.020, sleeve=1.0, vneck=1, skirt=.245, open=1, flare=.012), 'robe': dict(hem=-.05, grow=.020, sleeve=1.0, vneck=1, skirt=.80, open=1, gap=40, flare=.10, **{'from': .10}),
+    'armour': dict(hem=-.062, grow=.022, sleeve=0, vneck=0), 'bomber': dict(hem=-.075, grow=.026, sleeve=1.0, vneck=0)}
 
 
 def shapes(J, view=None):
     """The person's solid pieces. view: the way to the camera (the far arm and leg are drawn a shade darker)."""
+    if J['s'].get('face'):
+        import blocks_wear
+        J['view'] = view
+        return blocks_wear.dress(J, view)
     s, k, R = J['s'], J['k'], J['R']
     J['view'] = view
     W = WEAR[s['wear']]
@@ -783,10 +836,6 @@ def shapes(J, view=None):
                 m.line([E + q * .045 * k + sdv * w_ * .032 * k * u - unit(E - S) * .02 * k * u for u in np.linspace(.3, 1.4, 5)], .5, dk(c, .6))
         _hand(m, J, sd, cs)
     # neck
-    if s.get('face'):
-        _neck(m, J)
-        _clothes(m, J, s, W)
-        return _loose_sheets(m, J)
     N, H = J['N'], J['H']
     Rh = R[B['head']]
     nr = .057 if s['sex'] == 'm' else .043
@@ -804,13 +853,17 @@ def shapes(J, view=None):
 def _loose_sheets(m, J):
     for sh in (J.get('loose') or {}).get('sheets', []):
         V = sh['x']
-        m.grid(V, sh['col'], 'tail', closed=sh['closed'], inner=dk(sh['col'], .62))
+        m.grid(V, sh['col'], 'tail', closed=sh['closed'], inner=sh.get('in') or dk(sh['col'], .62), uv=sh.get('uv'), tex=sh.get('tex', 0))
         for cidx in sh['lines']:
             m.line(V[:, cidx], .5, dk(sh['col'], .62))
         if not sh['closed']:
             m.line(V[:, 0], .9)
             m.line(V[:, -1], .9)
     return m
+
+
+def blocks_wear_open(s):
+    return s['wear'] == 'armour' or (s['wear'] == 'two_piece' and not s.get('tie'))
 
 
 _FACES = {}
@@ -833,11 +886,11 @@ def on_head(J, X):
     return J['A'] + ((np.asarray(X, float) - (0, 130, -90)) * FLIP * J['u']) @ J['R'][B['head']].T
 
 
-def _neck(m, J):
+def _neck(J):
     """One skin from inside the jaw down into the collar: its top turns with the head, its foot with the chest, and it bends evenly between."""
     s, u = J['s'], J['u']
     F = face_of(s)
-    n, col = F.P['neck'], F.P['col']
+    n = F.P['neck']
     t = np.linspace(-np.pi, np.pi, 48, endpoint=False)
     sn, cs = np.sin(t), np.cos(t)
     # the jaw's own line, from the chin round to the nape, a little inside the head so that the head always covers it
@@ -852,8 +905,11 @@ def _neck(m, J):
     z = np.where(np.abs(np.degrees(t)) < 20, np.maximum(z, -20), z)
     jaw = np.stack([x, y, z], 1)
     rings = [on_head(J, jaw * (.7, 1, .8) - (0, 45, 20)), on_head(J, jaw)]
+    if F.knit:                                                # wool runs from the head on down the neck without a step
+        b = np.clip((np.abs(np.degrees(t)) - 80) / 40, 0, 1)[:, None]
+        rings.append(on_head(J, jaw * (1 + .07 * b * (1, 0, 0)) + b * (0, 8, 0)))
     # the neck itself
-    foot = n['foot'] + 6
+    foot = n['foot'] + 30                                         # its foot ends inside the chest, out of sight
     Rh, Rc = J['R'][B['head']], J['sq'][-3]
     top = y1 - 22
     ys = np.linspace(top, foot, 9)
@@ -868,7 +924,7 @@ def _neck(m, J):
         wd = n['w'] * (1 + n.get('flare', .12) * w + .04 * (1 - w)) * u
         dp = (n['front'] - n['back']) / 2 * u
         rings.append(h + np.outer(sn * wd, R[:, 0]) + np.outer(cs * dp, R[:, 2]))
-    m.grid(np.array(rings), F.P['knit']['c'] if F.knit else col.get('shade', col['skin']), 'neck')
+    return np.array(rings)
 
 
 def _lay_head(cam, J, zb, ib, cb, pid, line):
@@ -880,7 +936,9 @@ def _lay_head(cam, J, zb, ib, cb, pid, line):
     px, py, z = cam.pts(A)
     dist = float(np.linalg.norm(d))
     scale = u * cam.foc / z
-    im, near, box = F.layer(turn(J['R'][B['head']]), scale, J['F'].get('ex'), turn(J['sq'][-3]), line, (px, py))
+    Q = _neck(J)
+    Q = ((Q - A) @ (M * np.array([[1.], [-1.], [-1.]])).T) / u + np.array([0, 130, -90.0])     # the neck as the head's painter sees it
+    im, near, box = F.layer(turn(J['R'][B['head']]), scale, {**acting(J['s'], J['F']['face']), **J['F'].get('ex', {})}, turn(J['sq'][-3]), line, (px, py), Q)
     x0, y0 = int(round(px + (box[0] - 0) * scale)), int(round(py + (box[1] - 130) * scale))
     h, w = im.shape[:2]
     a0, b0, a1, b1 = max(0, x0), max(0, y0), min(cam.W, x0 + w), min(cam.H, y0 + h)
@@ -888,6 +946,9 @@ def _lay_head(cam, J, zb, ib, cb, pid, line):
         return
     im, near = im[b0 - y0:b1 - y0, a0 - x0:a1 - x0], near[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
     Z = np.where(near > -9000, z - (near + 90) * u, 1e9).astype(np.float32)
+    if F.P.get('hair') and F.shells[0]['ys'][-1] > F.y1 + 20:    # long hair lies on the shoulders, never in them
+        low = np.clip((np.arange(len(Z)) / scale + (y0 - 0) * 0 + box[1] + (b0 - y0) / scale - F.y1) / 25, 0, 1)[:, None]
+        Z = Z - (low * .075 * J['k'] * (im[..., :3].max(-1) < 110)).astype(np.float32)
     zr, ir, cr = zb[b0:b1, a0:a1], ib[b0:b1, a0:a1], cb[b0:b1, a0:a1]
     al = im[..., 3].astype(np.float32) / 255
     on = (Z < zr) & (al > 0)
@@ -975,13 +1036,19 @@ def rods(J):
     s, k = J['s'], J['k']
     J = dict(J, spine0=J['at'](.03), spine1=J['at'](.18), spine2=J['at'](.38))
     up = J['R'][B['head']]
-    J['H-'], J['H+'] = J['H'] + up @ np.array([0, -.04, -.012]) * k, J['H'] + up @ np.array([0, .045, -.012]) * k
+    if s.get('face'):
+        J['H-'], J['H+'] = on_head(J, (0, 78, -88)), on_head(J, (0, -82, -92))
+    else:
+        J['H-'], J['H+'] = J['H'] + up @ np.array([0, -.04, -.012]) * k, J['H'] + up @ np.array([0, .045, -.012]) * k
     out = []
     for a, b, r in RODS:
         q = s['limb'] if a[:2] in ('sh', 'el', 'kn') or b[:2] == 'kn' else s['waist'] if a == 'spine0' else s['hips'] if a == 'hipL' else s['head'] if a == 'H-' else s['wide']
         f = np.zeros(3)
         if a.startswith('spine'):                         # a round rod inside an oval trunk sits a little forward or back
             r = r * .92
+        if a == 'H-' and s.get('face'):
+            out.append((J[a], J[b], 118 * J['u']))
+            continue
         out.append((J[a] + f, J[b] + f, r * k * (.35 + .65 * q)))
     return out
 
@@ -998,11 +1065,17 @@ class Loose:
         out = []
         if W.get('skirt'):
             for i in (0, 1):
-                out.append(ring_pts(body_ring(J, W['hem'] + .012 - .03 * i, W['grow'] + .004 + .006 * i), self.th))
+                out.append(ring_pts(body_ring(J, W.get('from', W['hem']) + .012 - .03 * i, W['grow'] + .004 + .006 * i), self.th))
+        if s.get('cape'):
+            out += list(self._cape(J))
         if s['style'] == 'pony':
             h = Head(J)
             out.append(np.array([h.out(0, .52, -.98), h.out(0, .50, -1.16)]))
         return np.vstack(out) if out else np.zeros((0, 3))
+
+    def _cape(self, J):
+        g = WEAR[self.s['wear']]['grow']
+        return [ring_pts(body_ring(J, .447, g + .012), self.tc), ring_pts(body_ring(J, .405, g + .024), self.tc)]
 
     def start(self, J):
         s, k = self.s, J['k']
@@ -1012,7 +1085,8 @@ class Loose:
         self.th = np.zeros(0)
         if W.get('skirt'):
             nc, op = 28, W.get('open')
-            self.th = np.linspace(rad(3), rad(357), nc) if op else np.linspace(0, 2 * np.pi, nc, endpoint=False)
+            gp = W.get('gap', 3)
+            self.th = np.linspace(rad(gp), rad(360 - gp), nc) if op else np.linspace(0, 2 * np.pi, nc, endpoint=False)
             nr = max(5, int(W['skirt'] / .055))
             step = W['skirt'] / (nr - 1)
             rows = []
@@ -1020,11 +1094,12 @@ class Loose:
             for i in range(nr):
                 u = max(0, i - 1) / (nr - 2)
                 if i < 2:
-                    rows.append(ring_pts(body_ring(J, W['hem'] + .012 - .03 * i, W['grow'] + .004 + .006 * i), self.th))
+                    rows.append(ring_pts(body_ring(J, W.get('from', W['hem']) + .012 - .03 * i, W['grow'] + .004 + .006 * i), self.th))
                 else:
-                    y = max(-.02, W['hem'] - .02 - step * (i - 1))
+                    hm = W.get('from', W['hem'])
+                    y = max(-.02, hm - .02 - step * (i - 1))
                     c, ax, az, w, f, b = body_ring(J, y, W['grow'] + .010 + fl * u)
-                    down = min(0, (W['hem'] - .02 - step * (i - 1)) + .02)
+                    down = min(0, (hm - .02 - step * (i - 1)) + .02)
                     rows.append(ring_pts((c + J['sq'][5][:, 1] * down * k, ax, az, w, f, b), self.th, .95))
             V = np.array(rows)
             idx = np.arange(nr * nc).reshape(nr, nc) + n0
@@ -1049,7 +1124,31 @@ class Loose:
             link(idx[:-2], idx[2:], .10 if s['wear'] == 'dress' else .3)
             fall += [0.0 if i < 2 else (.62 if s['wear'] == 'dress' else .5) * step * (i - 1) * k for i in range(nr) for _ in range(nc)]
             skip += [0b1111100000000] * (nr * nc)              # a skirt ignores the arms and head
-            self.items.append(('sheet', n0, nr, nc, not op, s['top'], [0] if False else ([nc // 2] if op else [2, 9, 17, 24])))
+            hm = W.get('from', W['hem'])
+            self.items.append(('sheet', n0, nr, nc, not op, s.get('robe', s['top']), ([] if s.get('face') else [nc // 2]) if op else [2, 9, 17, 24], self.th, [hm + .012 - .03 * i if i < 2 else hm - .02 - step * (i - 1) for i in range(nr)]))
+            n0 += nr * nc
+        if s.get('cape'):                                     # hung from the back of the shoulders to the calves
+            nc, nr, drop = 24, 17, 1.12
+            self.tc = np.linspace(rad(93), rad(267), nc)
+            step = drop / (nr - 2)
+            back = -J['sq'][-3][:, 2]
+            rows = list(self._cape(J))
+            for i in range(2, nr):
+                u = (i - 1) / (nr - 2)
+                rows.append(rows[1] + (rows[1] - rows[1].mean(0)) * .30 * u + np.array([0, -step * (i - 1), 0]) * k + back * (.05 + .10 * u) * k)
+            V = np.array(rows)
+            idx = np.arange(nr * nc).reshape(nr, nc) + n0
+            X.append(V.reshape(-1, 3))
+            pin += [1] * (2 * nc) + [0] * ((nr - 2) * nc)
+            P = V.reshape(-1, 3)
+            for a, b, so in ((idx[:-1], idx[1:], 1.0), (idx[:, :-1], idx[:, 1:], .7), (idx[:, :-2], idx[:, 2:], .1), (idx[:-1, :-1], idx[1:, 1:], .2), (idx[:-2], idx[2:], .2)):
+                for p, q in zip(np.ravel(a), np.ravel(b)):
+                    lk.append((p, q))
+                    rest.append(np.linalg.norm(P[p - n0] - P[q - n0]))
+                    soft.append(so)
+            fall += [0.0] * (nr * nc)
+            skip += [0b0111110000000] * (nr * nc)
+            self.items.append(('sheet', n0, nr, nc, False, s['cape'], [5, 9, 14, 18], None, None))
             n0 += nr * nc
         if s['style'] == 'pony':
             n, L = 9, .30 * k
@@ -1081,7 +1180,7 @@ class Loose:
 
     def _hang(self, J):
         W = WEAR[self.s['wear']]
-        return np.r_[J['at'](W['hem'] - .02), J['sq'][5][:, 1]].astype(np.float64)
+        return np.r_[J['at'](W.get('from', W['hem']) - .02), J['sq'][5][:, 1]].astype(np.float64)
 
     def _full(self, J):
         """The pinned points' places, in the full list."""
@@ -1113,8 +1212,8 @@ class Loose:
         d = dict(sheets=[], ropes=[])
         for it in self.items if self.n else []:
             if it[0] == 'sheet':
-                _, a, nr, nc, cl, col, ln = it
-                d['sheets'].append(dict(x=self.x[a:a + nr * nc].reshape(nr, nc, 3).copy(), closed=cl, col=col, lines=ln))
+                _, a, nr, nc, cl, col, ln, th, ys = it
+                d['sheets'].append(dict(x=self.x[a:a + nr * nc].reshape(nr, nc, 3).copy(), closed=cl, col=col, lines=ln, th=th, ys=ys))
             else:
                 _, a, n, col, r = it
                 d['ropes'].append(dict(x=self.x[a:a + n].copy(), col=col, r=r, prof=([0, .12, .3, .6, .85, 1], [.62, .85, 1, .9, .55, .12])))
@@ -1160,6 +1259,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
     grp, chn, jmp, own = np.zeros(n, np.int32), np.zeros(n, np.int32), np.ones(n, np.float32), np.zeros(n, np.float32)
     marks = []
     view = unit(cam.at - cam.to)
+    pics = []
     for i, p in enumerate(list(people) + list(props)):
         m = p if isinstance(p, Mesh) else shapes(p, view)
         if not isinstance(p, Mesh) and p.get('warp'):          # a stretched drawing (blocks_extras)
@@ -1172,22 +1272,37 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
         if shadow and not isinstance(p, Mesh) and floor:
             _shadow(cam, p, cb, floor)
         S32, part = S.reshape(-1, 9).astype(np.float32), np.array(m.part, np.int32) + base
-        _L.raster(len(S32), _c(S32), _c(np.ascontiguousarray(col)), _c(part), W, H, _c(zb), _c(ib), _c(cb))
+        uv = None
+        if m.tex:
+            if not pics:
+                ub, vb = np.full((H, W), -1, np.float32), np.zeros((H, W), np.float32)
+            uv = np.concatenate(m.uv)
+            uv[..., 0] = np.where(uv[..., 0] < 0, -1, uv[..., 0] + 4096 * len(pics))
+            pics += m.tex
+        if uv is None and pics:
+            uv = np.full((len(S32), 3, 2), -1, np.float32)
+        if uv is None:
+            _L.raster(len(S32), _c(S32), _c(np.ascontiguousarray(col)), _c(part), W, H, _c(zb), _c(ib), _c(cb), None, None, None)
+        else:
+            uv = np.ascontiguousarray(uv.reshape(-1, 6).astype(np.float32))
+            _L.raster(len(S32), _c(S32), _c(np.ascontiguousarray(col)), _c(part), W, H, _c(zb), _c(ib), _c(cb), _c(uv), _c(ub), _c(vb))
         for nm, j in PID.items():
             grp[base + j], chn[base + j], jmp[base + j], own[base + j] = base + GROUP[nm] if GROUP[nm] >= 0 else -1, base + CHAIN[nm], JUMP[nm], OWN[nm]
         marks += [(cam.pts(a), w, c) for a, w, c in m.st]
+    if pics:                                                 # what is painted on the cloth
+        _painted(pics, ub, vb, cb)
     ppm = cam.foc / cam.d                                    # pixels a metre: the line keeps to the figure's size, within limits
     traced = any(not isinstance(p, Mesh) and p['s'].get('face') for p in people)
     r = float(np.clip(.0052 * ppm, .9 * cam.ss, 2.1 * cam.ss)) * line if not traced else float(np.clip(.00115 * ppm, .62 * cam.ss, 2.0 * cam.ss)) * line      # the house's thin even line
     for i, p in enumerate(people):
         if not isinstance(p, Mesh) and p['s'].get('face'):
-            _lay_head(cam, p, zb, ib, cb, i * NP + PID['face'], 2 * r)
+            _lay_head(cam, p, zb, ib, cb, i * NP + PID['face' if blocks_wear_open(p['s']) else 'faceC'], 2 * r)
     inner = np.ones(n, np.float32)                           # a small hand keeps its outline but not a line round every finger
     thin = float(np.clip(.0040 * ppm / r, .0, 1))
     for nm, j in PID.items():
         if nm[0] == 'h' and nm[1:2].isdigit():
             inner[j::NP] = thin if thin > .30 else 0
-            own[j::NP] = np.where(own[j::NP] > 0, float(np.clip(.0062 * ppm / r, .50, OWN[nm])), 0)
+            own[j::NP] = 1 if traced else np.where(own[j::NP] > 0, float(np.clip(.0062 * ppm / r, .50, OWN[nm])), 0)
     if marks:
         P = np.concatenate([a for a, _, _ in marks]).astype(np.float32)
         brk = np.concatenate([np.r_[1, np.zeros(len(a) - 1)] for a, _, _ in marks]).astype(np.uint8)
@@ -1200,6 +1315,23 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
         _L.ink(W, H, int(x0), int(y0), int(x1), int(y1), _c(zb), _c(ib), _c(cb), _c(grp), _c(chn), _c(jmp), _c(own), _c(inner), _f(r), _f(r * (.72 if not traced else .9)), _c(np.array(INK, np.uint8)))
     draw.ids, draw.depth = ib, zb
     return cb
+
+
+def _painted(pics, ub, vb, cb):
+    import cv2
+    ys, xs = np.nonzero(ub >= 0)
+    if not len(ys):
+        return
+    u, v = ub[ys, xs], vb[ys, xs]
+    t = (u / 4096).astype(int)
+    for i in np.unique(t):
+        k = t == i
+        n = int(k.sum())
+        w = 4096
+        q = np.zeros((2, (n + w - 1) // w * w), np.float32)
+        q[0, :n], q[1, :n] = u[k] - 4096 * i, v[k]
+        o = cv2.remap(pics[i], q[0].reshape(-1, w), q[1].reshape(-1, w), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:n]
+        cb[ys[k], xs[k]] = o
 
 
 def _shadow(cam, J, cb, floor):
