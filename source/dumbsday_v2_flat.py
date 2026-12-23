@@ -1,0 +1,503 @@
+#!/usr/bin/env python3
+"""Dumbsday V2 with the body kit's FLAT people (Sam, 23 Dec; notes/dumbsday-flat-plan.md, group E: the join). Imports dumbsday_v2 and changes nothing in
+it: the same script, shots, lengths, cameras, places, sizes, order in depth, moves (story/dumbsday-v2-moves.txt), lips and blinks. Only who draws the people differs.
+
+MAP
+  WHO, who_of() ........ which kit person draws each hero (dd_* once their group has landed, the kit's Thor until then); python3 ... who prints it
+  face_ex() ............ V2's face for this moment (lips on Sam's takes, feeling, blink) in the traced head's own words
+  Place ................ where a person stands in the picture: V2's units (neck at 0, y down) to dots; the crown and the soles are where V2 has them
+  posed() .............. V2's joints (arms, stance, lean, glance) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
+  draw_flat() .......... the kit's person on V2's picture (only the dots they cover change); returns where the hands and joints came out
+  hero(), doom() ....... one person at their mark, with what they hold laid over the circle hand (hammer, shield, staff, pistol, rings, lightning, tail)
+  coaster_frame() ...... V2's ride with all eleven seated as flat people
+  picture(), alone(), main() ... as V2's
+
+    python3 source/dumbsday_v2_flat.py stills OUT_DIR T [T ...]      one picture a time (add --full for full size, with seconds taken)
+    python3 source/dumbsday_v2_flat.py sheet OUT.jpg                 one picture a shot
+    python3 source/dumbsday_v2_flat.py who                           who is drawn by which kit person
+    python3 source/dumbsday_v2_flat.py final OUT.mp4 [--small] ...   as V2's (needs Sam's Y first)
+"""
+import math
+import os
+import sys
+import time
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import dumbsday_v2 as D             # noqa: E402  the film: read only
+import blocks_body as K             # noqa: E402  the kit's bones and people
+import blocks_flat as FL            # noqa: E402  the kit's flat drawings
+import blocks_face as BF            # noqa: E402
+
+for _g in 'abcd':                   # the groups' people, each added as it lands
+    try:
+        __import__(f'blocks_dd_{_g}')
+    except ModuleNotFoundError as e:
+        if e.name != f'blocks_dd_{_g}':
+            raise
+
+
+def __getattr__(name):              # everything not changed here is V2's own (SHOTS, DUR, soundtrack, overlay ...)
+    return getattr(D, name)
+
+
+NAME = 'dumbsday-v2-flat'
+FPS = D.FPS
+HEROES = list(D.HEROES_ALL)
+STANDIN = 'thor'
+WHO = {w: 'dd_' + w for w in HEROES + ['doom']}
+SEEN = 1185.                        # V2's people, soles to crown, in V2's units (928 to the neck)
+SIDE = {'L': 'R', 'R': 'L'}         # V2's L is the left of the picture; the kit's L is the person's own left
+
+
+def who_of(w):
+    k = WHO[w]
+    return k if k in K.CAST else STANDIN
+
+
+# ------------------------------------------------------------------------------------------------ the face
+LIPS = {'rest': {}, 'set': {}, 'MBP': BF.SPEECH['M'], 'etc': dict(jaw=.22, wide=.35), 'E': BF.SPEECH['E'], 'AI': BF.SPEECH['A'], 'O': BF.SPEECH['O'],
+        'U': BF.SPEECH['U'], 'WQ': dict(jaw=.15, pucker=1.0), 'FV': BF.SPEECH['F'], 'L': BF.SPEECH['L']}
+two = lambda v: v if isinstance(v, (tuple, list)) else (v, v)
+
+
+def face_ex(sp, look=0.):
+    """V2's face values in the traced head's words. look: where the eyes go for a turn of the head (-1 to 1)."""
+    m = str(sp.get('mouth', 'set'))
+    ex = dict(LIPS.get(m[2:] if m.startswith('v:') else m, {}))
+    talk = bool(ex)
+    c = float(np.mean(two(sp.get('corners', 0)))) + .35 * abs(float(np.mean(two(sp.get('smirk', 0)))))
+    ex['smile'] = ex.get('smile', 0) + float(np.clip(c * (.55 if not talk else .4), -.9, 1.))
+    if sp.get('jaw') and not talk:
+        ex['jaw'] = .8 * float(sp['jaw'])
+    ex['lids'] = float(np.clip(1 - .62 * sp.get('lid4', 0) + .8 * sp.get('wide', 0), .3, 1.4))
+    f = float(np.mean(two(sp.get('frown', 0))))
+    ex['frown' if f > 0 else 'worry'] = min(1.1, abs(f) * (8 if f > 0 else 11))
+    b = two(sp.get('brow_up', 0))
+    if abs(b[0] - b[1]) > .01:
+        ex['browR'], ex['browL'] = float(b[0]) * 11, float(b[1]) * 11     # V2's first is the left of the picture
+    else:
+        ex['brow'] = float(b[0]) * 11
+    ex['squint'] = float(sp.get('squint', 0))
+    ex['look'] = (float(np.clip(look + .7 * sp.get('look', 0), -1, 1)), float(np.clip(.55 * sp.get('gaze_dy', 0), -1, 1)))
+    if sp.get('blink') and sp['blink'] is not False:
+        ex['blink'] = 1. if sp['blink'] is True else float(sp['blink'])
+    return {k: v for k, v in ex.items() if k in ('lids', 'look') or v}
+
+
+# ------------------------------------------------------------------------------------------------ where they stand
+_CROWN = {}
+
+
+def crown(kw):
+    """(soles to crown, hips to soles) of a kit person standing, metres."""
+    if kw not in _CROWN:
+        J = K.joints(kw, K.frame())
+        g = min(J['heelL'][1], J['ballL'][1])
+        s, F = J['s'], K.face_of(J['s'])
+        _CROWN[kw] = (J['A'][1] + (130 - F.y0) * J['u'] - g, J['P'][1] - g)
+    return _CROWN[kw]
+
+
+class Place:
+    """X, Yf: the dots of the picture (1080 wide) where the soles stand; s: V2's dots a unit. unit: metres of the kit a V2 unit."""
+
+    def __init__(self, kw, X, Yf, s):
+        self.kw, self.X, self.Yf, self.s = kw, float(X), float(Yf), float(s)
+        self.unit = crown(kw)[0] / SEEN
+        self.ppm = self.s / self.unit
+
+    def dot(self, p):
+        return np.array([self.X + p[0] * self.ppm, self.Yf - p[1] * self.ppm])
+
+    def screen(self, x, y):                       # as V2's Placed.screen: units in, dots out
+        return self.X + x * self.s, self.Yf + (y - 928.) * self.s
+
+
+def _turned(v, yaw):
+    """A V2 body direction (x across, y down, z to us) as the kit's (y up), the body turned yaw degrees."""
+    a = math.radians(yaw)
+    x, y, z = v
+    return np.array([x * math.cos(a) + z * math.sin(a), -y, -x * math.sin(a) + z * math.cos(a)])
+
+
+TILT = .14                                         # V2 looks a little down on its people: a hand held out to us sits lower
+AT_FACE = {'cyclops': {'R': (126., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
+
+
+def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
+    """The kit's drawing G for V2's joints j. The body stays square to us (rule 38): a small turn shows in the arms, the feet and the eyes."""
+    s = K.CAST[kw]
+    f = K.frame()
+    u, bob = pl.unit, float(j.get('bob', 0.)) + .5 * float(j.get('dip', 0.))
+    f['root'] = np.array([0., crown(kw)[1] - bob * u, 0.])
+    lean = float(np.clip(j.get('lean', 0.), -12, 36))
+    for b, q in (('pelvis', .25), ('abdomen', .7), ('chest', 1.), ('neck', .8)):
+        f['R'][K.B[b]] = K.Rx(lean * q)
+    f['R'][K.B['head']] = K.Rz(-float(j.get('head_roll', 0.))) @ K.Rx(float(np.clip(j.get('nod', 0.), -14, 14)))
+    f['ex'] = ex or {}
+    for v2, sd in SIDE.items():
+        sg = K.SG[sd]
+        sh, el, wr = (np.array(j[a + v2], float) for a in ('sh', 'el', 'wr'))
+        for bone, d in (('uarm', el - sh), ('farm', wr - el)):
+            i = K.B[bone + sd]
+            f['R'][i] = K.between(f['R'][i] @ np.array([sg, 0., 0.]), _turned(d, yaw)) @ f['R'][i]
+        f['shrug'] = dict(f.get('shrug', {}), **{sd: float(np.clip((60. - sh[1]) * u, 0, .05))})
+        J = K.joints(kw, f)
+        if seated:
+            f['R'][K.B['thigh' + sd]] = K.Rz(sg * 6) @ K.Rx(-84)
+            f['R'][K.B['shin' + sd]] = np.eye(3)
+            continue
+        ft = np.array(j['foot' + v2], float)
+        fw = _turned(ft, yaw)
+        an = np.array([fw[0] * u, J['s']['ankle'] * J['k'] + max(0., 890. - bob - ft[1]) * u * (1 if bob < 1 else 0), fw[2] * u])
+        kp = j.get('knee_pole' + v2)
+        K.reach(f, kw, 'leg' + sd, an, pole=None if kp is None else _turned(kp, 0))
+        f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(22., bob * .12)))
+    p = dict(view='front', turn=0., pivot=f['root'], head=0, look=0.)
+    G = FL.flat(kw, f, p)
+    for v2, sd in SIDE.items():                    # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
+        x, y, z = D.V.leaned(j['wr' + v2], j.get('lean', 0.))
+        up = float(np.clip((400. - (j['wr' + v2][1] - j['sh' + v2][1])) / 90., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
+        if up:
+            q = _turned((x, y, z), yaw)
+            fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
+            to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
+            FL._lay_hand(G, sd, (to - G['hand' + sd]) * up)
+    for v2, (x, y) in AT_FACE.get(who, {}).items():
+        if j['wr' + v2][1] < 60:                   # only while it is up there; it travels with the arm's own rise
+            sd, uu = SIDE[v2], G['J']['u']
+            w = float(np.clip((60. - j['wr' + v2][1]) / 160., 0, 1))
+            sx = K.SG[sd]
+            A = FL._on(G, K.COLLAR)[0] + [0, s.get('neck', 84) * uu]
+            to = A + np.array([sx * x, y - 0.]) * uu
+            FL._lay_hand(G, sd, (to - G['hand' + sd]) * w)
+    G['sway'] = 0.
+    return G
+
+
+# ------------------------------------------------------------------------------------------------ the drawing
+SHEET = [None]                                     # dots drawn for each dot of the picture (None: 3 on a small picture, 2 on a full-size one)
+
+
+def draw_flat(img, G, pl, sway=0.):
+    """The kit's person on V2's picture. Only the dots they cover change."""
+    import cv2
+    SS = D.B.SS
+    ss = SHEET[0] or (3 if SS == 1 else 2)
+    G['sway'] = sway
+    k = pl.ppm * SS
+    P = np.array([v for a, v in G.items() if a[:2] in ('sh', 'el', 'wr', 'kn', 'an', 'he', 'ba', 'hi', 'ha') and isinstance(v, np.ndarray) and v.shape == (2,)])
+    top = pl.Yf - SEEN * 1.10 * pl.s
+    q = np.stack([pl.X + P[:, 0] * pl.ppm, pl.Yf - P[:, 1] * pl.ppm], 1)
+    m = .62 * pl.ppm * .7
+    x0, x1 = q[:, 0].min() - m, q[:, 0].max() + m
+    y0, y1 = min(top, q[:, 1].min() - .15 * pl.ppm), q[:, 1].max() + .35 * pl.ppm
+    x0, y0 = max(0, int(x0 * SS)), max(0, int(y0 * SS))
+    x1, y1 = min(img.size[0], int(x1 * SS) + 1), min(img.size[1], int(y1 * SS) + 1)
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return False
+    under = np.array(img.crop((x0, y0, x1, y1)))
+    w, h = x1 - x0, y1 - y0
+    at = ((x0 + w / 2) / SS - pl.X) / pl.ppm, (pl.Yf - (y0 + h / 2) / SS) / pl.ppm
+
+    def run(bg):
+        S = FL.Sheet((w, h), at, k, bg=(0, 0, 0), ss=ss)
+        S.im[:] = bg
+        S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
+        FL.person(S, G)
+        return S.im
+    big = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
+    out = run(big)
+    if under.shape[2] == 4 and under[..., 3].min() < 255:            # on a clear page (a person alone): what is drawn is what differs from a colour nobody wears
+        key = np.zeros_like(big) + np.array((1, 254, 3), np.uint8)
+        out = run(key)
+        hit = (out != key).any(-1)
+    else:
+        hit = (out != big).any(-1)
+    a = cv2.resize(hit.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
+    c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
+    if under.shape[2] == 4 and under[..., 3].min() < 255:
+        lay = Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)]))
+        img.alpha_composite(lay, (x0, y0))
+        return True
+    res = under.copy()
+    res[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
+    img.paste(Image.fromarray(res), (x0, y0))
+    return True
+
+
+class Pts:
+    """Where the drawing's joints came out, for V2's own effects: pts in dots, screen() as it is."""
+
+    def __init__(self, G, pl):
+        self.pts = {n + v2: tuple(pl.dot(G[n + sd])) for v2, sd in SIDE.items() for n in ('sh', 'el', 'wr', 'hand')}
+
+    def screen(self, x, y):
+        return x, y
+
+
+class TailPts:
+    """The same in V2's units, for the tail."""
+
+    def __init__(self, G, pl):
+        inv = lambda p: tuple(((pl.dot(p) - (pl.X, pl.Yf)) / pl.s + (0, 928.)))
+        self.pts = {n + v2: inv(G[a + sd]) for v2, sd in SIDE.items() for n, a in (('hip', 'hip'), ('foot', 'an'))}
+        self.screen = pl.screen
+
+
+def _ink_shadow(img, pl, G):
+    """The soft flat shadow under planted feet, as V2 lays it (on the mud, before the person)."""
+    from PIL import ImageDraw
+    SS = D.B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    xs = [pl.dot(G[a + sd]) for a in ('heel', 'ball') for sd in 'LR']
+    x0, x1 = min(q[0] for q in xs), max(q[0] for q in xs)
+    y = max(q[1] for q in xs) - .01 * pl.ppm
+    r = .10 * pl.ppm
+    for grow, a in ((1.0, 34), (.72, 44)):
+        c, w = (x0 + x1) / 2, (x1 - x0) / 2 + r
+        g.ellipse([(c - w * grow) * SS, (y - .055 * pl.ppm * grow) * SS, (c + w * grow) * SS, (y + .055 * pl.ppm * grow) * SS], fill=(40, 34, 28, a))
+    img.alpha_composite(lay)
+
+
+# ------------------------------------------------------------------------------------------------ what they hold
+def _prop(img, c, G, pl, who, j, aim, t, depth):
+    """V2's own props at V2's own angles, at the flat hand."""
+    import dumbsday_v2_props as DP
+    side = 'L' if who == 'samw' else 'R'
+    hx, hy = pl.dot(G['hand' + SIDE[side]])
+    k = c.focal / depth
+    g = np.asarray(c.pos) + np.asarray(c.f) * depth + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
+    _, ppm = c.project(tuple(g))
+    real = D.V.M_PER_UNIT * D.CAST[who].get('height', 1.75) / 1.75
+    cc = DP.Cutout(c, g, (pl.s / real) / float(np.mean(ppm)))
+    fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
+    if who == 'yelena':
+        fw = np.array((fz, 0.0, -fx)) * 0.55 + np.array((0.0, -0.8, 0.0)) + np.array((fx, 0.0, fz)) * 0.2
+        DP.pistol(img, cc, tuple(g), tuple(fw))
+    elif who == 'steve':
+        fa = np.subtract(j['wrR'], j['elR'])
+        sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
+        DP.mjolnir(img, cc, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
+    elif D.shot_of(t) in ('L', 'samw'):
+        to = np.subtract(c.pos, g)
+        to[1] *= 0.3
+        n = np.array(D._aim_world(np.array(DP._unit(to)), D.ACTION['samw'][0] * 0.4))
+        DP.shield(img, cc, tuple(np.asarray(g) + n * 0.09), normal=tuple(n))
+    else:
+        DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))
+
+
+def breeze(who, t):
+    """A cape or coat's hem in the battlefield's slow air, metres."""
+    return .016 * math.sin(2 * math.pi * t / 3.4 + (hash_(who) % 7))
+
+
+hash_ = lambda s: sum(ord(c) * (i + 1) for i, c in enumerate(s))
+
+
+# ------------------------------------------------------------------------------------------------ one person at their mark
+def hero(who, t, cam):
+    """V2's _hero_item, its placing and its pose line for line, the kit's flat person drawn in it."""
+    import cover
+    x, z = D._at(who)
+    sp = D.state(who, t)
+    neck = 928 * D.V.M_PER_UNIT * sp.get('height', 1.75) / 1.75
+
+    def draw(img, c):
+        d = c.depth((x, neck, z))
+        if d < 0.3:
+            return
+        (Xf, Yf), _ = c.project((x, 0.0, z))
+        (Xn, Yn), _ = c.project((x, neck, z))
+        s = max(1e-3, (Yf - Yn) / 928.0)
+        aim = (D.DOOM_AT[0] - x, D.DOOM_AT[1] - z)
+        yaw = c.yaw_of((x, 0, z), aim)
+        j, hy = D.pose_of(who, t, sp)
+        lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
+        shot = D.shot_of(t)
+        if shot == 'L' or (who == 'samw' and shot == 'samw'):
+            j, hy = D.action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in D.LINES), lens=lens, body=yaw)
+            yaw += D.ACTION[who][0]
+        if who == 'samw' and shot == 'samw':
+            j = D._shield_up(j)
+        kw = who_of(who)
+        pl = Place(kw, Xf, Yf, s)
+        if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:
+            return
+        look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
+        G = posed(kw, pl, j, yaw, hy, face_ex(sp, look), who)
+        own = K.CAST[kw].get('holds', ())                              # what the group's own drawing already carries
+        _ink_shadow(img, pl, G)
+        before = img.copy() if who == 'nightcrawler' and 'tail' not in own else None
+        with cover.person(img, who, c.depth((x, 1.0, z))):
+            draw_flat(img, G, pl, breeze(who, t))
+        P = Pts(G, pl)
+        if who == 'thor':
+            D.lightning(img, P.pts['handL'], s, t)
+        elif who == 'shangchi' and 'rings' not in own:
+            D.ring_glow(img, P, s, t)
+        elif who == 'nightcrawler' and 'tail' not in own:
+            D.nc_tail(img, before, TailPts(G, pl), s, t)
+        elif who == 'gambit' and shot == 'L' and 'staff' not in own:
+            import dumbsday_v2_props as DP
+            hl, hr = np.array(P.pts['handL']), np.array(P.pts['handR'])
+            true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * D.V.M_PER_UNIT * sp.get('height', 1.75) / 1.75
+            DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
+        elif who in ('steve', 'samw', 'yelena') and not set(own) & {'hammer', 'shield', 'pistol'}:
+            _prop(img, c, G, pl, who, j, aim, t, d)
+    return ((x, 1.0, z), draw)
+
+
+def doom(t):
+    """V2's Doom (dumbsday_v2_doom.put): floating, his shadow on the mud below him, the kit's flat Doom in his place."""
+    import cover
+    import dumbsday_v2_doom as DD
+    x, z = D.DOOM_AT
+
+    def draw(img, c):
+        if c.depth((x, 2.0, z)) < 0.3:
+            return
+        cover.at('doom', c.depth((x, 2.0, z)))
+        lift = D.PLAN['PEOPLE']['doom']['y'] + DD.bob(t)
+        neck = 928 * D.V.M_PER_UNIT * DD.DOOM['height'] / 1.75 + lift
+        (Xn, Yn), _ = c.project((x, neck, z))
+        (Xf, Yf), _ = c.project((x, lift, z))
+        s = max(1e-3, (Yf - Yn) / 928.0)
+        DD.shadow(img, c, x, z, lift)
+        j, hy = D.pose_of('doom', t)
+        kw = who_of('doom')
+        pl = Place(kw, Xf, Yf, s)
+        yaw = (c.yaw_of((x, 0, z), (0., -1.)) + 180) % 360 - 180
+        look = float(np.clip(yaw if hy is None else (hy + 180) % 360 - 180, -60, 60)) / 34.
+        G = posed(kw, pl, j, yaw, hy, face_ex({}, look), 'doom')
+        with cover.person(img, 'doom', c.depth((x, 2.0, z))):
+            draw_flat(img, G, pl, breeze('doom', t) * 1.6)
+    return ((x, 1.5, z), draw)
+
+
+def people_at(t):
+    cam = D.cam_for(t)
+    if D.shot_of(t) == 'coaster':
+        return []
+    return [doom(t) if w == 'doom' else hero(w, t, cam) for w in HEROES + ['doom'] if w not in D.STEPS_OUT.get(D.shot_of(t), ())]
+
+
+# ------------------------------------------------------------------------------------------------ the ride
+def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
+    """Stands in for cloth.person inside V2's own coaster drawing: the same seat, size, springs and wind, the flat person sat in it."""
+    import cloth as CL
+    who = sp['name']
+    kw = who_of(who)
+    s = float(np.mean(s))
+    pl = Place(kw, X, Y + 928 * s, s)
+    ex = face_ex(sp)
+    if str(sp.get('mouth')) in ('v:E', 'v:AI', 'v:O'):
+        ex['smile'] = max(ex.get('smile', 0), .45)                      # screaming with joy
+    ex.update(brow=.7, lids=1.2)
+    G = posed(kw, pl, j, 0., None, ex, who, seated=True)
+    if cloths:                                                          # the blown cape or cloak: V2's own cloth, behind him
+        L = D.B.Local(D.SFLAT, X, Y + float(j.get('bob', 0.)) * s, s, 1) if hasattr(D.B, 'Local') else None
+        if L is not None:
+            red = [(c, U) for c, U in cloths if getattr(c, 'name', '') in ('cape', 'cloak', 'thor cape')]
+            if red:
+                lay.alpha_composite(CL.layer(red, L, 0, lay.size, 'behind', pw=max(1., 4 * s)))
+    draw_flat(lay, G, pl, 0.)
+    if who == 'shangchi' and 'rings' not in K.CAST[kw].get('holds', ()):
+        D.ring_glow(lay, Pts(G, pl), s, t)
+    return None
+
+
+def coaster_frame(tc):
+    import dumbsday_v2_coaster as DC
+    CL = DC.CP.CL
+    DC._ready()
+    was, CL.person = CL.person, _rider
+    try:
+        return DC.frame(tc)
+    finally:
+        CL.person = was
+
+
+# ------------------------------------------------------------------------------------------------ the film
+def picture(t):
+    if t >= D.BLACK_AT or D.shot_of(t) != 'coaster':
+        was, D.people_at = D.people_at, people_at                       # V2's own picture (set, Sentinels, order), these people in it
+        try:
+            return D.picture(t)
+        finally:
+            D.people_at = was
+    import burnham
+    burnham.SS = D.B.SS
+    return coaster_frame(t - D.SHOTS[-1][1])
+
+
+def alone(who, t):
+    lay = Image.new('RGBA', (1080 * D.B.SS, 1920 * D.B.SS), (0, 0, 0, 0))
+    if D.shot_of(t) == 'coaster' or t >= D.BLACK_AT:
+        return lay
+    import burnham
+    burnham.SS = D.B.SS
+    c = D.cam_for(t)
+    (doom(t) if who == 'doom' else hero(who, t, c))[1](lay, c)
+    return lay
+
+
+def frame_image(t):
+    return D.overlay(picture(t), t)
+
+
+SHEET_AT = (1.5, 7.5, 15.0, 22.5, 27.0, 40.0, 50.0, 55.0, 60.5, 65.0, 71.0, 75.0)   # one picture a shot
+
+
+def _still(a):
+    t, full = a
+    D.B.SS = 2 if full else 1
+    t0 = time.time()
+    im = frame_image(t).convert('RGB')
+    return np.array(im), time.time() - t0
+
+
+def _many(ts, full=False, n=4):
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(min(n, len(ts))) as ex:
+        yield from zip(ts, ex.map(_still, [(t, full) for t in ts]))
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] not in ('stills', 'sheet', 'who', 'final'):
+        print(__doc__)
+    elif a[0] == 'who':
+        for w in HEROES + ['doom']:
+            print(f'{w:13s} {who_of(w)}' + ('' if who_of(w) != STANDIN else '   (stand-in: the group has not landed)'))
+    elif a[0] == 'stills':
+        os.makedirs(a[1], exist_ok=True)
+        full = '--full' in a
+        for t, (im, sec) in _many([float(x) for x in a[2:] if not x.startswith('--')], full, 1 if full else 4):
+            Image.fromarray(im).save(os.path.join(a[1], f't{t:.2f}.jpg'), quality=90)
+            print(f'{t:.2f} {D.shot_of(t)} {sec:.1f} s', flush=True)
+    elif a[0] == 'sheet':
+        r = [im for _, (im, _) in _many(SHEET_AT)]
+        w, h = 432, 768
+        o = Image.new('RGB', (6 * w, 2 * h))
+        for i, im in enumerate(r):
+            o.paste(Image.fromarray(im).resize((w, h), Image.LANCZOS), (i % 6 * w, i // 6 * h))
+        o.save(a[1], quality=92)
+    else:
+        import film_engine as E
+        small = '--small' in a
+        D.SUBS_IN_PICTURE = '--span' in a and '--nosubs' not in a
+        E.render(NAME, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=D.DUR, picture=picture, overlay=D.overlay,
+                 shot_of=D.shot_of, sound=D.soundtrack, write_wav=D.MA.write_wav, set_ss=lambda v: setattr(D.B, 'SS', v), crf=26 if small else 20,
+                 reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
+                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None)
+
+
+if __name__ == '__main__':
+    main()
