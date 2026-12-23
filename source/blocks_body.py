@@ -125,6 +125,7 @@ CAST = {
     'gran': dict(WOMAN, wear='dress', size=.88, waist=1.22, hips=1.12, belly=.02, limb=.88, skin=(242, 204, 182), hair=(214, 212, 216), style='bun', top=(126, 100, 158), legs=(214, 176, 152), shoe=(92, 72, 66),
                  brow=(190, 188, 190), old=1., glasses=(96, 60, 60), lips=(188, 110, 106)),
 }
+CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
 FACE = dict(lookx=0., looky=0., open=1., brow=0., brow_in=0., brow_out=0., mw=.24, mc=.02, mo=0., teeth=0., skew=0., squint=0.)
 
 

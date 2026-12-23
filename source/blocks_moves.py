@@ -263,13 +263,80 @@ def posed(keys):
     return Move(f(np.array([k[1]['root'] for k in keys], float)), q2R(Q), G)
 
 
+def _limb(d, up):
+    """A bone's turn from the way it points (x) and the way its thumb side faces (z)."""
+    x = unit(d)
+    z = np.asarray(up, float) - x * float(np.dot(up, x))
+    if np.linalg.norm(z) < 1e-3:
+        z = np.cross(x, (0, 1.0, .01))
+    z = unit(z)
+    return x, np.cross(z, x), z
+
+
+def pose(root=(0, .945, 0), spine=0, yaw=0, twist=0, roll=0, head=None, legL=(0, 0), legR=(0, 0), armL=(5, -10), armR=(5, -10), out=(8, 8), splay=(4, 4), turnout=(8, 8), footL=None, footR=None,
+         anL=None, anR=None, handL=None, handR=None, palmL=None, palmR=None, g=None, gL='loose', gR='loose', pole=None):
+    """A key pose, facing +z, in degrees off the plumb line. spine: how far the hips, waist and chest tip forward (one
+    number or three); yaw: the hips' turn; twist: the chest's turn against them; roll: the hips' and chest's tip to the own
+    left; head: (nod, turn, tilt) or the nod; legL (thigh, shin): forward of straight down; armL (upper, fore): 0 hanging,
+    90 straight out ahead, 180 up; out: arms away from the side; footL: the sole's pitch (+ heel up). anL / handL: a place to put
+    the ankle / wrist (from the floor point under the pose); palmL: (the way the fingers point, the way the palm faces)."""
+    F = frame()
+    R = F['R']
+    sp = np.broadcast_to(np.asarray(spine, float), 3) if np.ndim(spine) == 0 else np.asarray(spine, float)
+    rl = np.broadcast_to(np.asarray(roll, float), 2) if np.ndim(roll) == 0 else np.asarray(roll, float)
+    Y = BB.Ry
+    R[B['pelvis']] = Y(yaw) @ BB.Rz(-rl[0]) @ BB.Rx(sp[0])
+    R[B['abdomen']] = Y(yaw + twist * .5) @ BB.Rz(-(rl[0] + rl[1]) / 2) @ BB.Rx(sp[1])
+    C = R[B['chest']] = Y(yaw + twist) @ BB.Rz(-rl[1]) @ BB.Rx(sp[2])
+    h = (head, 0, 0) if head is None or np.ndim(head) == 0 else tuple(head) + (0,) * (3 - len(head))
+    nod = sp[2] * .5 if h[0] is None else h[0]
+    R[B['head']] = Y(yaw + twist * .6 + h[1]) @ BB.Rz(-h[2]) @ BB.Rx(nod)
+    R[B['neck']] = BB.ortho(R[B['head']] + C)
+    for j, s in enumerate('LR'):
+        sg = SG[s]
+        R[B['clav' + s]] = C
+        lg, ar = (legL, legR)[j], (armL, armR)[j]
+        T = Y(yaw)
+        R[B['thigh' + s]] = T @ BB.Rz(sg * splay[j]) @ BB.Rx(-lg[0])
+        R[B['shin' + s]] = T @ BB.Rz(sg * splay[j] * .6) @ BB.Rx(-lg[1])
+        ft = (footL, footR)[j]
+        R[B['foot' + s]] = T @ Y(sg * turnout[j]) @ BB.Rx(0 if ft is None else ft)
+        Ca = Y(yaw + twist)
+        for b, p, o in (('uarm', ar[0], out[j]), ('farm', ar[1], out[j] * (.4 if len(ar) < 3 else 1)), ('hand', ar[1], out[j] * .4)):
+            if b == 'farm' and len(ar) > 2:
+                o = ar[2]
+            pr, oo = math.radians(p), math.radians(o)
+            d = Ca @ np.array([sg * math.sin(oo), -math.cos(oo) * math.cos(pr), math.cos(oo) * math.sin(pr)])
+            x, y, z = _limb(d, Ca @ np.array([0, math.sin(pr), math.cos(pr)]))
+            R[B[b + s]] = np.stack([x * sg, -np.cross(x * sg, z), z], 1)
+    F['root'] = np.asarray(root, float)
+    F['grip'] = {'L': BB.GRIP[g or gL], 'R': BB.GRIP[g or gR]}
+    for s, an, hd, pl in (('L', anL, handL, palmL), ('R', anR, handR, palmR)):
+        if an is not None:
+            BB.reach(F, '_rec', 'leg' + s, an)
+        if hd is not None:
+            BB.reach(F, '_rec', 'arm' + s, hd, pole=None if pole is None else pole[s])
+        if pl is not None:
+            x, y, z = _limb(pl[0], np.cross(np.asarray(pl[0], float), np.asarray(pl[1], float)) * SG[s])
+            R[B['hand' + s]] = np.stack([x * SG[s], -np.cross(x * SG[s], z), z], 1)
+        elif hd is not None:
+            R[B['hand' + s]] = R[B['farm' + s]].copy()
+    return F
+
+
+def turned(F, yaw=0, x=0, z=0):
+    """A key pose turned and set down elsewhere."""
+    Y = BB.Ry(yaw)
+    return dict(F, root=Y @ F['root'] + [x, 0, z], R=Y @ F['R'])
+
+
 def key(m, i=0):
     """Drawing i of a move, as a frame."""
     return dict(root=m.root[i].copy(), R=m.R[i].copy(), grip={'L': tuple(m.grip[i, 0]), 'R': tuple(m.grip[i, 1])}, face=dict(BB.FACE, **m.face[i]))
 
 
 # ------------------------------------------------------------------------------------------------ learning from a recording
-def learn(name, path, t0, t1, low=None):
+def learn(name, path, t0, t1, low=None, settle=False):
     """low: the height of the ground in the recording, when it is known (a climb); else found."""
     import blocks_mocap as M
     P, R, par, fps = M.recording(path, FPS)
@@ -289,10 +356,27 @@ def learn(name, path, t0, t1, low=None):
         C = between(*rest[n]) if n in rest else np.eye(3)
         out[:, B[n]] = R[src][a:b] @ C
     root = (P['lThigh'][a:b] + P['rThigh'][a:b]) / 2
-    # the recording's own floor: as low as this person's soles (or knees, hands, back) get
-    sole = [P[l + 'Foot'][a:b, 1] + (R[l + 'Foot'][a:b] @ np.array([0, -.085, z]))[:, 1] for l in 'lr' for z in (.115, -.055)]
-    rest_y = [P[l + 'Shin'][a:b, 1] - .055 for l in 'lr'] + [P[l + 'Hand'][a:b, 1] - .02 for l in 'lr'] + [root[:, 1] - .10]
-    root[:, 1] -= np.percentile(np.min(sole + rest_y, 0), 10) if low is None else low
+    # the recording's own floor: as low as this person's soles (or knees, hands, back) get. settle: people recorded on a
+    # raised mat: the ground is wherever the lowest part of them is, moment by moment
+    pts = [P[l + 'Foot'][a:b, 1] + (R[l + 'Foot'][a:b] @ np.array([0, -.085, z]))[:, 1] for l in 'lr' for z in (.115, -.055)]
+    pts += [P[l + 'Shin'][a:b, 1] - .055 for l in 'lr'] + [P[l + 'Hand'][a:b, 1] - .02 for l in 'lr'] + [root[:, 1] - .10, P['chest'][a:b, 1] - .12, P['neck'][a:b, 1] - .08, P['head'][a:b, 1] - .10]
+    lowest = np.min(pts, 0)
+    if settle:
+        from scipy.ndimage import gaussian_filter1d, minimum_filter1d
+        root[:, 1] -= gaussian_filter1d(minimum_filter1d(lowest, 5, mode='nearest'), 3, mode='nearest')
+    else:
+        root[:, 1] -= np.percentile(lowest, 10) if low is None else low
+    # some recordings wear the head tipped back all through: that is the marker cap, not the person
+    rel = np.swapaxes(out[:, B['chest']], -1, -2) @ out[:, B['head']]
+    tip = np.degrees(np.arctan2(-rel[:, 2, 1], rel[:, 1, 1]))
+    roll = np.degrees(np.arctan2(rel[:, 0, 1], rel[:, 1, 1]))
+    ok = out[:, B['chest'], 1, 1] > .94                    # judged only while they stand upright
+    t_, r_ = (float(np.median(tip[ok])), float(np.median(roll[ok]))) if ok.sum() > 8 else (0., 0.)
+    if t_ > 6 or abs(r_) > 6:
+        fixr = BB.Rx(max(0, t_)) @ BB.Rz(r_)
+        out[:, B['head']] = out[:, B['head']] @ fixr
+        out[:, B['neck']] = out[:, B['neck']] @ BB.Rx(max(0, t_) * .5)
+        print('  head tipped back', round(t_), 'and to the side', round(r_), 'on average: taken out')
     store = dict(np.load(STORE)) if os.path.exists(STORE) else {}
     store[name + '.root'] = root.astype(np.float32)
     store[name + '.q'] = R2q(out).astype(np.float32)
@@ -599,7 +683,7 @@ def strip(out, who, F, n=10, yaw=90, tall=2.2, size=(200, 330), up=.10, follow=T
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['learn']:
-        learn(a[1], a[2], float(a[3]), float(a[4]), float(a[5]) if len(a) > 5 else None)
+        learn(a[1], a[2], float(a[3]), float(a[4]), None if len(a) < 6 or a[5] == 'settle' else float(a[5]), a[5:6] == ['settle'])
     elif a[:1] == ['strip']:
         m = move(a[3])
         F = fit(a[2], m)
