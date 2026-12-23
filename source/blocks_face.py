@@ -60,6 +60,15 @@ def mir(pts):
     return [(-x, y) for x, y in pts]
 
 
+def ring(n):
+    """Angles all the way round, closer together where a squared-off ring runs flat."""
+    f = np.geomspace(2e-4, .06, 26); a = [np.linspace(-np.pi, np.pi, n)]
+    for c in (-np.pi, -np.pi / 2, 0, np.pi / 2, np.pi):
+        a += [c + f, c - f]
+    a = np.unique(np.concatenate(a))
+    return a[(a >= -np.pi) & (a <= np.pi)]
+
+
 class Sdf:
     """Signed distance to a polygon (inside positive), sampled anywhere."""
 
@@ -130,7 +139,7 @@ class Face:
         o = np.argsort(q[:, 1]); self._hy, self._hx = q[o, 1], np.maximum(q[o, 0], 0.5)
         pf = np.asarray(P['profile'], float)                  # (y, z) down the middle, crown to chin
         self.zf = PchipInterpolator(pf[:, 0], pf[:, 1])
-        ed = np.asarray(P.get('edge', [(self.y0, -95), (-60, -98), (35, -92), (125, -62), (165, -30), (self.y1, 5)]), float)
+        ed = np.asarray(P.get('edge', [(self.y0, -95), (-60, -98), (35, -92), (90, -92), (.62 * self.y1, -80), (.77 * self.y1, -58), (.9 * self.y1, -26), (self.y1, 5)]), float)
         self.ze = PchipInterpolator(ed[:, 0], ed[:, 1])
         bk = np.asarray(P['back'], float)
         self.zb = PchipInterpolator(bk[:, 0], bk[:, 1])
@@ -173,6 +182,9 @@ class Face:
             C.append(X); I.append(np.full(len(X), i, np.uint8))
         push = P.get('push', [])
         hp = P.get('hair_push', [])
+        self.shells = []
+        for h in P.get('hair', []):
+            self._hair(h, add, push + hp)
         ys = np.arange(self.y0, self.y1, 0.5)
         u = np.linspace(-1, 1, 520); u = np.unique(np.r_[u, np.sign(u) * (1 - (1 - np.abs(u)) ** 2)])
         Y, S = np.meshgrid(ys, u, indexing='ij')
@@ -192,14 +204,17 @@ class Face:
             X = X + grow * cx * 0.8; Zs = Zs + grow * (1 - np.abs(cx)) * 0.8
             Y = Y + grow * b.get('down', 1.0) * ss(Y, self.y1 - 60, self.y1)
         for k in (SKIN, BEARD):
-            m = ids == k
+            m = (ids == k) & ~self.under_hair(X, Y, Zs)
             if m.any():
                 add(X[m], Y[m], Zs[m], k, push)
         yb = np.arange(self.y0, min(P.get('skull_to', 112), self.y1), 0.7)
         t = np.linspace(0, np.pi, 260)
         Y, T = np.meshgrid(yb, t, indexing='ij')
         ze, zb, w = self.ze(yb)[:, None], self.zb(yb)[:, None], self.hw(yb)[:, None]
-        add(np.cos(T) * w, Y, ze - (ze - zb) * np.sin(T), SKIN, push)
+        X, Zk = np.cos(T) * w, ze - (ze - zb) * np.sin(T)
+        nk = (Y > 62) & (Zk < ze - 80 * np.clip(1 - (Y - 62) / 50, 0, 1) ** .6)
+        sk = ~nk & ~self.under_hair(X, Y, Zk)
+        add(X[sk], Y[sk], Zk[sk], SKIN, push); add(X[nk], Y[nk], Zk[nk], NECK, push)
         # neck
         n = P['neck']                                         # half width, front z, back z, top y, foot y, lean
         yn = np.arange(n['top'], n['foot'], 0.7); t = np.linspace(0, 2 * np.pi, 460)
@@ -210,7 +225,7 @@ class Face:
         add(np.sin(T) * hw, Y, zm + zr * np.cos(T) - 0 * k, NECK, [])
         # bust
         b = np.asarray(P['bust'], float)                      # (y, half width, half depth)
-        yb = np.arange(b[0, 0], b[-1, 0], 0.8); t = np.linspace(0, 2 * np.pi, 900)
+        yb = np.arange(b[0, 0], b[-1, 0], 0.8); t = ring(900)
         bw, bd = PchipInterpolator(b[:, 0], b[:, 1])(yb), PchipInterpolator(b[:, 0], b[:, 2])(yb)
         Y, T = np.meshgrid(yb, t, indexing='ij'); s, c = np.sin(T), np.cos(T)
         zc = P.get('bust_z', -95)
@@ -226,11 +241,8 @@ class Face:
             for sg, i in ((-1, EARL), (1, EARR)):
                 f = self._earmap(sg)
                 add(*f(A[ins], B[ins]).T, i, push)
-        # hair shell(s)
-        self.shells = []
-        for h in P.get('hair', []):
-            self._hair(h, add, push + hp)
         self.C = np.vstack(C).astype(np.float32); self.I = np.concatenate(I)
+        self.mid = ((np.abs(self.C[:, 0]) < 62) & (self.C[:, 2] > -10) & (self.I == SKIN)).astype(np.uint8)
 
     def _earmap(self, sg):
         e = self.P['ear']; al = np.radians(e.get('flare', 32))
@@ -242,36 +254,55 @@ class Face:
         return f
 
     def _hair(self, h, add, push):
-        fr, sd = Sdf(h['front'] if isinstance(h['front'][0], list) else [h['front']]), Sdf([h['side']])
-        of = Sdf([h.get('outer', h['front'])]) if 'outer' in h else fr
+        fr = Sdf([h['front']]); of = Sdf([h['outer']]) if 'outer' in h else fr
+        fy = np.flatnonzero(of.m.any(1)) / of.k + of.b[1]; q = smooth(h['side'], 200, True)[:, 1]
+        fit = lambda p: [(z, float(np.interp(y, [q.min(), -100, 50, q.max()], [fy[0], -100, 50, fy[-1]]))) for z, y in p]   # one height front and side
+        side = fit(h['side']); sd = Sdf([side]); self.side_fit = fit
         ys = np.arange(-330, 560, 0.6)
-        xl, xr = of.rows(ys); zb, zf = Sdf([h.get('side_outer', h['side'])]).rows(ys)
+        xl, xr = of.rows(ys); zb, zf = sd.rows(ys)
         ok = ~(np.isnan(xl) | np.isnan(zb)); ys, xl, xr, zb, zf = [a[ok] for a in (ys, xl, xr, zb, zf)]
         g = lambda v: cv2.GaussianBlur(v.astype(np.float32).reshape(-1, 1), (1, 13), 3).ravel() if len(v) > 20 else v
         zb, zf = g(zb), g(zf)
         zm = np.minimum(np.interp(ys, *np.array(h.get('mid', [(-200, -110), (300, -110)])).T), zf - 6)
         zm = np.maximum(zm, zb + 6)
-        t = np.linspace(-np.pi, np.pi, 1100); q = h.get('square', .85)
+        t = ring(1100); q = h.get('square', .85)
         Y, T = np.meshgrid(ys, t, indexing='ij'); s, c = np.sin(T), np.cos(T)
         S_, C_ = np.sign(s) * np.abs(s) ** q, np.sign(c) * np.abs(c) ** q
         X = ((xl + xr) / 2)[:, None] + ((xr - xl) / 2)[:, None] * S_
         Z = zm[:, None] + np.where(c > 0, (zf - zm)[:, None], (zm - zb)[:, None]) * C_
         inface = (Y > self.y0) & (Y < self.y1) & (np.abs(X) < self.hw(np.clip(Y, self.y0, self.y1))) & (c > 0)
-        Z = np.where(inface, np.maximum(Z, self.Z(X, Y) + h.get('lift', 5)), Z)
+        li = h.get('lift', 6)
+        Z = np.where(inface, np.maximum(Z, self.Z(X, Y) + li * .7), Z)
+        X = np.where(inface, X + np.sign(X) * li * ss(np.abs(X) / self.hw(np.clip(Y, self.y0, self.y1)), .4, .95), X)
         yc = np.clip(Y, self.y0, self.y1); ze, zb_, w_ = self.ze(yc), self.zb(yc), self.hw(yc)
-        r = np.hypot(X / w_, np.minimum(Z - ze, 0) / np.maximum(ze - zb_, 1)); k = np.where((r < 1.035) & (r > .05) & (Z < ze + 12) & (Y < self.P.get('skull_to', 112) + 8), 1.035 / np.maximum(r, .05), 1)
+        r = np.hypot(X / w_, np.minimum(Z - ze, 0) / np.maximum(ze - zb_, 1)); k = np.where((r < 1.05) & (r > .05) & (Z < ze + 2) & (Y < self.P.get('skull_to', 112) + 8), 1.05 / np.maximum(r, .05), 1)
         X = X * k; Z = np.where(Z < ze, ze + (Z - ze) * k, Z)                # the hair never sinks into the skull
         a, b = h.get('turn', (50, 78))
-        w = ss(np.degrees(np.abs(T)), a, b)
-        w = np.where(np.degrees(np.abs(T)) > 100, 1, w)
-        d = fr(X, Y) * (1 - w) + sd(Z, Y) * w
+        H = dict(ys=ys, xl=xl, xr=xr, zf=zf, zb=zb, zm=zm, q=q, push=push, lift=h.get('lift', 5), fr=fr, sd=sd, turn=(a, b))
+        d = self._there(H, X, Y, Z)
         on = d > 0
         add(X[on], Y[on], Z[on], HAIR, push)
         inn = on & (Y > h.get('inner_from', 70))
         k = h.get('inner', .93)                               # the shell's dark inside
         xc = ((xl + xr) / 2)[:, None]
         add((xc + (X - xc) * k)[inn], Y[inn], (zm[:, None] + (Z - zm[:, None]) * k)[inn], HAIRIN, push)
-        self.shells.append(dict(ys=ys, xl=xl, xr=xr, zf=zf, zb=zb, zm=zm, q=q, push=push, lift=h.get('lift', 5)))
+        self.shells.append(H)
+
+    @staticmethod
+    def _there(H, X, Y, Z):
+        """How far inside the hair a place is: the front outline decides in front, the side outline at the sides."""
+        I = lambda k: np.interp(Y, H['ys'], H[k])
+        xl, xr, zf, zm = I('xl'), I('xr'), I('zf'), I('zm')
+        an = np.degrees(np.arctan2(np.abs(X - (xl + xr) / 2) / np.maximum((xr - xl) / 2, 1), (Z - zm) / np.maximum(zf - zm, 1)))
+        w = ss(an, *H['turn'])
+        xc = (xl + xr) / 2; d = H['fr'](xc + (X - xc) * .955, Y) * (1 - w) + H['sd'](zm + (Z - zm) * .97, Y) * w
+        return np.where((Y < H['ys'][0]) | (Y > H['ys'][-1]), -9, d)
+
+    def under_hair(self, X, Y, Z):
+        o = np.zeros(X.shape, bool)
+        for H in self.shells:
+            o |= self._there(H, X, Y, Z) > 1.2
+        return o
 
     # -- lifting drawn curves
     def on_skin(self, p, up=1.0):
@@ -293,6 +324,8 @@ class Face:
         else:
             s = np.where(p[:, 0] > zm, (p[:, 0] - zm) / np.maximum(zf - zm, 1), (zm - p[:, 0]) / np.maximum(zm - zb, 1))
             X = np.c_[xc + side * (hw * (1 - np.clip(s, 0, 1) ** e) ** (1 / e) + up), y, p[:, 0]]
+        nx = (X[:, 0] - xc) / np.maximum(hw, 1) ** 2; dz = np.where(X[:, 2] > zm, zf - zm, zm - zb); nz = (X[:, 2] - zm) / np.maximum(dz, 1) ** 2
+        self.normal = np.c_[nx, 0 * nx, nz] / np.hypot(nx, nz)[:, None]
         return pushed(X, H['push'])
 
     def on_bust(self, p, up=2):
@@ -360,11 +393,12 @@ class Draw:
         o = np.argsort(z, kind='stable'); flat = (iy * w + ix)[o]
         D = np.full(w * h, -9999, np.float32); N = np.zeros(w * h, np.uint8)
         D[flat] = z[o]; N[flat] = i[o]
+        mid = np.zeros(w * h, np.uint8); mid[flat] = (F.mid[ok])[o]; self.midface = cv2.dilate(mid.reshape(h, w), np.ones((3, 3), np.uint8)) > 0
         D, N = D.reshape(h, w), N.reshape(h, w)
         full = cv2.copyMakeBorder(D, 3, 3, 3, 3, cv2.BORDER_REPLICATE)
         el = np.ones((5, 5), np.uint8)
         clo = cv2.morphologyEx(full, cv2.MORPH_CLOSE, el)[3:-3, 3:-3]     # gaps between points: a pit under 5 pixels wide
-        hy, hx = np.nonzero(clo - D > 5)
+        hy, hx = np.nonzero(clo - D > 3.5)
         best, who = np.full(len(hy), -9998, np.float32), np.zeros(len(hy), np.uint8)
         for dy in (-2, -1, 0, 1, 2):
             for dx in (-2, -1, 0, 1, 2):
@@ -373,6 +407,12 @@ class Draw:
         g = who > 0
         N[hy[g], hx[g]] = who[g]; D[hy[g], hx[g]] = np.minimum(clo[hy, hx], best)[g]
         N = cv2.medianBlur(N, 3)
+        big = cv2.medianBlur(N, 13)                            # specks left where two pieces lie close go to their surroundings
+        for i in range(0, CLOTH + 1):
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((N == i).astype(np.uint8), connectivity=4)
+            small = np.flatnonzero(st[:, 4] < (60 if i in (EARL, EARR) else 500 if i in (HAIR, HAIRIN) else 150)); small = small[small > 0]
+            if len(small):
+                m = np.isin(lab, small); N[m] = big[m]
         self.D, self.N = D, N
 
     def field(self, mask, sig=1.5):
@@ -455,9 +495,11 @@ class Draw:
             self.paint(m * a, col, at)
         return m, at
 
-    def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0):
+    def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0, facing=None):
         """A pen line: w wide, thinning to `ends` of that at each tip; hidden stretches are left out."""
         T = self.turn(X, R); k = self.seen(T, tol) if seen else np.ones(len(T), bool)
+        if facing is not None:
+            k = k & ((facing[0] @ self.R.T)[:, 2] > facing[1])
         n = len(T); u = np.linspace(0, 1, n)
         wd = w * np.minimum(1, np.minimum(ends[0] + (1 - ends[0]) * u / .22, ends[1] + (1 - ends[1]) * (1 - u) / .22)) * (1 + belly * np.sin(np.pi * u))
         p = self.px(T); i = 0; pgs, dots = [], []
@@ -512,12 +554,14 @@ class Draw:
                 for ln in P['ear'].get('lines', []):
                     q = smooth(ln, 40); X = pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', []))
                     self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
+        for sh in P.get('shine', []):
+            self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
         for n, st in enumerate(P.get('strands', [])):
             sides = (-1, 1) if st.get('side') else (0,)
             for sd in sides:
                 if st.get('only') and sd != st['only']:
                     continue
-                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12)
+                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42)))
         # ink round every piece
         for i, k in enumerate(order):
             m = self.N == k
@@ -538,7 +582,8 @@ class Draw:
         """The nose (or lips, brow) standing out against what is behind it."""
         s = np.isin(self.N, (SKIN,)); D = np.where(s, self.D, 9999).astype(np.float32)
         far = cv2.erode(D, np.ones((3, 3), np.uint8))
-        j = s & (D - far > 9) & (D < 9000)
+        inn = cv2.erode(s.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=3) > 0
+        j = s & inn & self.midface & (D - far > 9) & (D < 9000)
         lab, l, st, _ = cv2.connectedComponentsWithStats(j.astype(np.uint8), connectivity=8)
         for i in range(1, lab):
             if st[i, 4] < 14:
@@ -737,7 +782,7 @@ class Draw:
             if g.get('edge'):
                 self.stroke(R, g['edge'], INK, (1, 1), tol=14)
             a = up(np.array([[sg * g['arm'][0], g['arm'][1]]]))[0]
-            e = P['ear']; b = pushed(np.array([[sg * (float(F.hw(e['y'])) + 3), g['arm'][2], e['z'] - 6]]), P.get('push', []))[0]
+            e = P.get('ear', dict(y=30, z=-118)); b = pushed(np.array([[sg * (float(F.hw(e['y'])) + 3), g['arm'][2], e['z'] - 6]]), P.get('push', []))[0]
             t = np.linspace(0, 1, 50)[:, None]; mid = (a + b) / 2 + [sg * 7, 0, 0]
             arm = (1 - t) ** 2 * a + 2 * t * (1 - t) * mid + t ** 2 * b
             self.stroke(arm, g.get('arm_w', g['w']), g['c'], (1, 1), tol=7)
