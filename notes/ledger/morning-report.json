@@ -2056,6 +2056,562 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "c738ef49",
+   "stage": "auto",
+   "round": null,
+   "notes": 3,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.76,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZrCMjY3VceCbnJudQ",
+   "steps": 45,
+   "hist_k": 336,
+   "kinds": {
+    "tool search": 25.6,
+    "renders": 6.4,
+    "pictures": 8.4,
+    "reading chat records": 1.8,
+    "small shell commands (listing, moving, copying)": 4.8,
+    "reading notes": 3.3,
+    "app tools (chats, files sent)": 1.1,
+    "reading kit code": 0.9,
+    "Claude's words (thinking and writing)": 35.0,
+    "start-up reading": 7.9,
+    "messages and reminders": 4.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 33,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 12,
+    "pictures": 21,
+    "other": 23
+   },
+   "split": {
+    "usd": 6.4442,
+    "total": 6.4442,
+    "floor_k": 44,
+    "blocks": {
+     "new writes": 36.0,
+     "Claude's words": 33.9,
+     "carried history": 19.1,
+     "start-up floor": 11.0
+    },
+    "origins": {
+     "Claude's words": 48.5,
+     "result: tool search": 14.9,
+     "start-up floor": 11.0,
+     "result: other": 10.1,
+     "result: pictures": 8.4,
+     "messages and reminders": 6.5,
+     "result: renders": 0.5
+    },
+    "named": {
+     "writing code": 28.3,
+     "thinking": 12.5,
+     "start-up reading (rules, tools, first files)": 11.0,
+     "reading notes": 8.8,
+     "looking at pictures": 8.4,
+     "reading kit code": 7.7,
+     "commands": 6.7,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "small shell commands (listing, moving, copying)": 4.3,
+     "reading chat records": 2.5,
+     "running checks and tools": 1.1,
+     "messages to Sam": 1.0,
+     "renders": 0.5,
+     "the app's notices and reminders": 0.4,
+     "app tools (chats, files sent)": 0.4,
+     "reading guides": 0.3,
+     "git and saving": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 27,
+    "work_pct": 0.88,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      14.6,
+      0.1906
+     ],
+     [
+      "notes/blocks-faces.md",
+      3.5,
+      0.0471
+     ],
+     [
+      "notes/job-k-ai-tells.md",
+      2.8,
+      0.0371
+     ],
+     [
+      "notes/morning-report.md",
+      2.8,
+      0.0371
+     ],
+     [
+      "notes/birthday2.md",
+      2.1,
+      0.0322
+     ],
+     [
+      "notes/dumbsday-v2.md",
+      2.1,
+      0.0322
+     ],
+     [
+      "source/house_look.py",
+      2.2,
+      0.0247
+     ],
+     [
+      "notes/blocks/faces/1-old-and-new.jpg",
+      1.6,
+      0.024
+     ],
+     [
+      "notes/blocks-body.md",
+      1.9,
+      0.0238
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0232
+     ],
+     [
+      "/tmp/claude-limits/sheet3.jpg",
+      1.6,
+      0.0223
+     ],
+     [
+      "/tmp/claude-limits/house.jpg",
+      1.6,
+      0.0206
+     ],
+     [
+      "/tmp/claude-limits/s4.jpg",
+      1.6,
+      0.0197
+     ],
+     [
+      "/tmp/look/hr.jpg",
+      1.7,
+      0.0195
+     ],
+     [
+      "notes/blocks/results-seeing.md",
+      1.3,
+      0.0193
+     ],
+     [
+      "notes/building-blocks.md",
+      1.3,
+      0.0193
+     ],
+     [
+      "/tmp/claude-limits/hp.jpg",
+      1.6,
+      0.0191
+     ],
+     [
+      "/tmp/look/grid4.jpg",
+      1.6,
+      0.0186
+     ],
+     [
+      "notes/blocks/results-B.md",
+      1.1,
+      0.0169
+     ],
+     [
+      "notes/blocks/results-body.md",
+      1.1,
+      0.0169
+     ],
+     [
+      "guides/handover-log.md",
+      1.0,
+      0.0159
+     ],
+     [
+      "guides/satire.md",
+      1.0,
+      0.0137
+     ],
+     [
+      "source/wikifetch.py",
+      0.5,
+      0.0067
+     ],
+     [
+      "source/whophotos.py",
+      0.5,
+      0.0067
+     ],
+     [
+      "source/blocks_body.py",
+      0.5,
+      0.0067
+     ],
+     [
+      "source/blocks_mocap.py",
+      0.5,
+      0.0067
+     ],
+     [
+      "source/terfwarts_cast.py",
+      0.5,
+      0.0063
+     ],
+     [
+      "/tmp/look/body.jpg",
+      0.1,
+      0.0022
+     ],
+     [
+      "/tmp/look/bday.jpg",
+      0.1,
+      0.0022
+     ],
+     [
+      "/tmp/look/dumb.jpg",
+      0.1,
+      0.0022
+     ]
+    ],
+    "base_pct": 5.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 11,
+     "guides": 4,
+     "film notes": 3,
+     "shared:limits.py": 2,
+     "shared:blocks_face.py": 8,
+     "shared:facehouse.py": 1,
+     "shared:terfwarts.py": 1,
+     "shared:wikifetch.py": 1,
+     "shared:blocks_body.py": 1,
+     "shared:house_look.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status | head -5; git fetch origin 2>&1 | tail -20",
+      "",
+      782
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "[g]it.*fetch",
+      "",
+      705
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/handover-log.md",
+      "cd /home/user/Animation-; git diff --stat=160 --diff-filter=AM cc1eb8bc~1 HEAD -",
+      "",
+      4148
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "\\.(mp4|png|jpg|gif)$",
+      "",
+      1495
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/blocks-body.md notes/blocks/*.md notes/blocks/faces notes/blocks/body note",
+      "licen[cs]e|CMU|free to use|free for",
+      "",
+      7742
+     ],
+     [
+      18,
+      "other",
+      "guides",
+      "notes/faces-work/dumbsday-v2/ guides/film-quality-rules.md",
+      "ledger|merge|log",
+      "",
+      1870
+     ],
+     [
+      22,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "^== ",
+      "",
+      3140
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; M=origin/claude/create-claude-md-oe8z4g; for b in orig",
+      "",
+      1027
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/blocks-faces.md source/blocks_face*.py source/*trace*.py notes/*.md",
+      "block|trace|face|head",
+      "",
+      14073
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "$n",
+      "",
+      4752
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ls -la animations/*.mp4 | awk '{print $5,$9}' | head -",
+      "",
+      3155
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "notes/job-k-ai-tells.md notes/morning-report.md",
+      "cd /home/user/Animation-; cat notes/job-k-ai-tells.md | cut -c1-900; sed -n 30,6",
+      "",
+      22437
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 1,330p source/blocks_face.py # all",
+      "",
+      17268
+     ],
+     [
+      31,
+      "other",
+      "guides",
+      "guides/satire.md notes/terf* source/terf* notes/terfwarts*.md",
+      "harry|ron\\b",
+      "",
+      4147
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 330,640p source/blocks_face.py # all",
+      "",
+      17706
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 640,923p source/blocks_face.py; cat references/",
+      "",
+      23256
+     ],
+     [
+      36,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "def \\|MAP",
+      "",
+      1828
+     ],
+     [
+      37,
+      "other",
+      "shared:terfwarts.py",
+      "source/terfwarts.py source/wikifetch.py source/whophotos.py source/blocks_body.p",
+      "cd /home/user/Animation-; (timeout 100 python3 source/terfwarts.py cast /tmp/loo",
+      "",
+      8510
+     ],
+     [
+      39,
+      "other",
+      "shared:wikifetch.py",
+      "/home/user/Animation-/source/wikifetch.py",
+      "cd /tmp/look; UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 ",
+      "",
+      8753
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "^[WIE0-9]",
+      "",
+      2495
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/whophotos.py",
+      "cd /home/user/Animation-; F=references/faces; mkdir -p $F/harry-potter $F/ron-we",
+      "",
+      902
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/satire_style.py source/kit.py",
+      "def paper",
+      "",
+      1542
+     ],
+     [
+      50,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "cd /tmp/look; python3 pair.py /tmp/look/hr.jpg 1300 g-harry-potter.png g-ron-wea",
+      "",
+      8638
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "hair=\\[",
+      "",
+      6342
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "E",
+      "",
+      42
+     ],
+     [
+      61,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/whophotos.py",
+      "cd /home/user/Animation-; F=references/faces; B=/tmp/look/hbo rm $F/harry-potter",
+      "",
+      925
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "E",
+      "",
+      42
+     ],
+     [
+      70,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "def _text_or\\|SAME\\|within 3\\|truly must",
+      "",
+      347
+     ],
+     [
+      74,
+      "other",
+      "guides",
+      "notes/blocks/faces guides/job-packs.md",
+      "cd /home/user/Animation-; ls notes/blocks/faces; sed -n 1,30p guides/job-packs.m",
+      "",
+      3642
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "notes/blocks/faces/0-who-are-they.jpg",
+      "cd /home/user/Animation-; for i in $(seq 11); do grep -q done /tmp/look/clip.log",
+      "",
+      43
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "sleep 20; grep -v WARN /tmp/look/clip.log | tr '\\n' ' '; ls /tmp/look/cf | wc -l",
+      "",
+      35
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; timeout 80 python3 /tmp/look/sheet.py /tmp/look/S1.jpg",
+      "",
+      255
+     ],
+     [
+      87,
+      "other",
+      "shared:blocks_face.py",
+      "notes/blocks/faces/7-house-style-six.jpg notes/blocks/faces/8-house-style-talkin",
+      "cd /home/user/Animation-; cp review/faces-house/six-faces-house-style.jpg notes/",
+      "",
+      572
+     ]
+    ]
+   },
+   "notes_auto": 3
   }
  ],
  "checks": {}
