@@ -1,6 +1,75 @@
 # blocks-body: the shared code this film uses (R12: the kit and checks it imports). Never read whole: show/find search it with the page and point to the lines.
 
 
+## +blocks_body.py (more of the same file, for a whole-project find)
+- 1: (the file) blocks_body: one body for anyone (building-blocks trial, job C, Dec 2026). A trial: no film uses it. A solid body drawn flat, like the Birthday dancer it grew from (branch claude/birthday2-chat1, commit 1ae1f6d2b: the one depth picture, one ink line, hands and planted feet are its ideas), but for any build, any clothes, any turn, and moved by whole-bone turns, so a recorded real movement and a posed one are the same kind of thing. BONES / frame ... a FRAME is where the hips are and how each bone is turned: {root (3), R (17,3,3), grip, face} at rest: standing, arms straight out, facing +z, own LEFT hand at +x, palms down. Metres, y up. CAST ............ the invented people: build, clothes, hair joints .......... every joint of a person in a frame (bones never stretch; the spine is one smooth bend) shapes .......... the solid pieces: body, limbs, hands with fingers, shoes, clothes, head with a face Loose ........... skirts, coat tails, ponytails: real little cloth, late and heavy, kept off the body Cam / draw ...... any camera; everyone (and any props) in one picture with one ink line; paper() lays the house look python3 source/blocks_body.py turn OUT.jpg [WHO ...] each person from eight sides
+- 28: HERE (data)
+- 30: INK (data)
+- 34: `_lib` 
+- 44: _L (data)
+- 50: `unit` 
+- 55: `Rx` 
+- 60: `Ry` 
+- 65: `Rz` 
+- 70: `ortho` 
+- 75: `between` The smallest turn that takes direction a to direction b.
+- 86: `dk` 
+- 91: BONES (data)
+- 92: B (data)
+- 93: PARENT (data)
+- 97: SG (data)
+- 98: GRIP (data)
+- 102: TORSO (data)
+- 109: MAN (data)
+- 110: WOMAN (data)
+- 111: SK (data)
+- 112: CAST (data)
+- 129: FACE (data)
+- 132: `frame` A standing frame, arms hanging. Bones named in k are given as 3x3 turns.
+- 152: YS (data)
+- 156: `class _At` The spine's point at a height (metres up the straight body from the hip joints).
+- 165: `joints` Every joint (metres, the room) of `who` in frame F.
+- 205: `two` The middle joint between a and b, bent towards pole; b comes in if it is out of reach. Returns (middle, b).
+- 218: `reach` Bend a leg ('legL') or arm ('armR') so its ankle or wrist is at target (w: how much). Changes F's bones; the ¦ knee or elbow keeps pointing the way it did.
+- 243: PARTS (data)
+- 245: PID (data)
+- 246: NP (data)
+- 247: GROUP (data)
+- 248: JUMP (data)
+- 249: OWN (data)
+- 265: CHAIN (data)
+- 271: `class Mesh` 
+- 328: `bend` The line a-b-c with its corner rounded.
+- 338: `along` 
+- 343: `body_ring` The body's cross-section at height y: centre, across, front, half width, how far to the front, to the back.
+- 361: `on_body` The point on the front (or back) of the body x metres to the person's left of the middle, at height y.
+- 369: `ring_pts` 
+- 376: `strip` A patch lying on a surface: pt(x, y) between xl(y) and xr(y).
+- 383: `_hand` 
+- 406: `_shoe` 
+- 441: HEAD (data)
+- 443: HH (data)
+- 444: EX (data)
+- 447: `class Head` The head's surface: pt(az, y) round it, at(x, y) straight onto the face; lift pushes out from it.
+- 483: `_hairline` How far down the hair comes, going round from the front (a: degrees from straight ahead).
+- 497: `_head` 
+- 543: `_face` 
+- 623: `_hair` 
+- 671: `smooth_line` 
+- 682: TH (data)
+- 683: WEAR (data)
+- 688: `shapes` The person's solid pieces. view: the way to the camera (the far arm and leg are drawn a shade darker).
+- 781: `_clothes` What is drawn on the clothes: necklines, shirt front, lapels, tie, seams, belt, pockets.
+- 840: RODS (data)
+- 844: `rods` The body as rounded rods (from, to, radius).
+- 860: `class Loose` A person's skirt, coat tails and ponytail, stepped through time: step(J, t) -> what shapes() draws.
+- 996: `class Cam` at: where it stands; to: what it looks at; lens: how tall the picture is, in metres, at `to`.
+- 1019: `draw` Everyone in one picture (RGB, at cam.ss times the size). people: joints from joints() (with J['loose']); props ¦ : Mesh objects. bg: a colour or a picture that size. floor: (colour, y) a flat floor with a horizon.
+- 1070: `_shadow` One soft flat shadow on the floor: under everything near it, smaller and fainter as the person leaves the grou ¦ nd.
+- 1102: `small` 
+- 1108: `paper` The house look: laid on paper (the shared tool, unchanged).
+- 1114: `turnsheet` 
+
 ## actcheck.py (311 lines)
 - 1: (the file) actcheck: does the drawn acting carry the acting list? (Sam, 29 Nov, Patriots 5 notes on animatic 6: "the acting notes you provided earlier in the build have not been convincingly implemented in many scenes. Often, you describe the acting required in context very well in your plan but only get it right when I ask you to take a look at those same notes a second time.") Why it was missed: rule 74's checks proved the acting list was written and sent, and that a talking head moves at all (preflight.head_life_faults); nothing measured the drawing against the list. A head that bobs 2 px passed, so shots 3, 5, 6 and 10 of Patriots 5 went to Sam with the list's "eager", "sincerely touched", "big hand gestures" and "startles" barely visible. This check measures, from the recorded drawing (cover.py splits every person into body, arms and head), how much each acting person moves, at phone size, in head-heights, and compares it with Sam's own good example: the Patriot's "Jesus Christ, lads" in Patriots 3 (a new big arm pose about twice a second, eyes darting). MAP sample 40 ........ track(film, who, t0, t1, fps): per time, each part's box, centre and far point (the hand end of an arm: hand_end, the arm pixel furthest from the body's centre, or from the frame edge cutting it) and a small grey copy of the head (the face) measure 90 ....... energy(track): hand beats a second (a hand moving more than BEAT_HH head-heights in a third of a second, counted once per move), hand travel a second, head travel, face changes (the head's own drawing changing inside its box: eyes, brows, mouth) rows 150 ......... ROWS in the film (ACT_ROWS: (shot, who, kind, t0, t1) shot-relative, kind 'talk' or 'react'); face_step(), face_faults() .. the face from the settings the drawing used (views_d.face_settings, recorded by cover): a change is the settings moving FACE_UNIT; saucer eyes (WIDE_MAX) where Sam did not ask for them (the film's FACE_ASKED), and wide eyes then a half-shut droop (Sam's notes 36, 44) faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19) example .......... notes/learn/acting-weak/ (Sam's 29 Nov words; the measured numbers of the good and weak shots) python3 source/actcheck.py FILM every ACT_ROWS row of the film python3 source/actcheck.py FILM SHOT WHO [KIND] one row (the whole shot) gate ............. gate(name): finish.py stops an animatic unless the last full run was on this code, all PASS
 - 38: HERE (data)
@@ -649,6 +718,250 @@
 - 21: PATCH (data)
 - 24: `blank` 
 - 49: `faults` 
+
+## blocks_duel.py (305 lines)
+- 1: (the file) blocks_duel: two people together (building-blocks trial, job C, part 5, Dec 2026). A trial: no film uses it. jolt ............ a blow's shock running through a body: the struck part first, the rest after, then it dies away land ............ a fist, palm or foot made to arrive exactly on the other person, for as long as they touch freeze .......... the drawing held a beat on the blow (both people), so the eye reads it SCENES .......... fight (six exchanges), shove, carry: name -> (who, frames) for each, the camera, the length python3 source/blocks_duel.py strip OUT.jpg NAME T0 T1 [n] python3 source/blocks_duel.py clip OUTDIR NAME ...
+- 18: HERE (data)
+- 25: LOOSE (data)
+- 28: `jolt` parts: {bone: (x, y, z, delay)} degrees at the worst, delay (s) after the blow.
+- 38: `sway` Push the whole person along by keys [(seconds, metres)] (0: across, 1: up, 2: towards us).
+- 48: `land` The limb ('armR', 'legL') arrives at target (wrist or ankle, or a function of the picture) at picture i.
+- 56: `face_of` 
+- 61: `chest_of` 
+- 66: `knuckle` From the wrist to the front of the fist.
+- 72: `freeze` Everyone holds picture t (seconds) for n more pictures, at each of times. Returns new casts and the time map.
+- 81: `bob` 
+- 89: `fight` Jab to the face. Swing: ducked. Up from the duck into the belly. Hook to the jaw: he reels back. He comes on a ¦ gain with a kick to the chest: down flat.
+- 168: `shove` Both palms to the chest: he leans his weight in, she goes back in quick steps and only just stays up.
+- 210: `carry` Carried in both arms: he leans back and walks shorter and lower under the weight; she hangs from his forearms, ¦ an arm round his neck, her legs swinging a beat late.
+- 260: SCENES (data)
+- 263: `cam_of` 
+
+## blocks_faults.py (147 lines)
+- 1: (the file) DO NOT OPEN THIS FILE IF YOU ARE JUDGING THE BLIND TEST (notes/blocks-seeing.md says when it may be opened). blocks_faults: the planted faults of the seeing trial, laid over blocks_scene by its HOOKS and AFTER; nothing else changes. The answer key is notes/blocks/key-do-not-open.md. python3 source/blocks_faults.py 1|2 OUT.mp4 REC.json | frame 1|2 T OUT.jpg
+- 9: HERE (data)
+- 16: G (data)
+- 19: `_swap` 
+- 25: `drawing` 
+- 88: `chair_over` 
+- 103: `story` 
+- 116: `balloon` 
+- 128: `setup` 
+
+## blocks_look.py (864 lines)
+- 1: (the file) blocks_look: seeing a draft properly (building-blocks trial, job A, 22 Dec). ONE command turns a draft into a few phone-size pages, each readable in one look, plus a short list of what the numbers say. Advice only: it stops nothing. Apart from the kit: it imports the engine's own tap (views.TAP) and edits nothing. In use only if Sam says so. python3 source/blocks_look.py pack VIDEO.mp4 OUTDIR [--record REC.json | --film MODULE] python3 source/blocks_look.py record MODULE REC.json the engine's record alone (who is where, every drawing) python3 source/blocks_look.py again OLD.mp4 NEW.mp4 T OUT.jpg [--who NAME --record REC.json] after a fix: before over after, half a second either side of T python3 source/blocks_look.py rank FAULTS.md the fault list, worst first, the top five on top THE PAGES (OUTDIR), in the order to open them 1-film-N.jpg the whole film small, four pictures a second, and under each row the SOUND: its loudness, what is said, and how much each person is moving, on one clock: a late reaction is a gap you can see story.md the UNDERSTANDING form: filled in from 1-film alone, before the script is opened (STORY below) 2-person-WHO-N that person cut out by the engine and enlarged at every beat: body, face, both hands 3-same-WHO the same head, body and held thing from every shot, drawn at ONE size, so a change shows 4-move-N the MOVEMENT: each part's path through the shot, a dot per drawing (bunched = slow, spread = fast), and its speed underneath; a flat line is a part that never moves numbers.md what the record measures: jumps, sliding feet, frozen parts, sizes and colours that change faults.md the form for step 7: each fault, its cause, its best fix, what better looks like (FAULTS below) THE RECORD {'fps', 'dur', 'shots': [[name, t0, t1]], 'lines': [[t0, t1, who, text]], 'frames': [{'t', 'shot', 'people': [{'who', 'yaw', 'k' (picture dots per body unit), 'at' {part: [x, y]}, 'head': box, 'props': [box], 'face': {...}}], 'things': [[name, box]]}]}. Recorder() takes it from any film that draws people with the kit (views.person). With no record (somebody else's film) people come from a body finder on the picture (from_picture: seeing.py's), rougher. Recorder 68 | from_picture 207 | sound 391 | film page 397 | person page 453 | same page 541 | movement 606 | numbers 665 | forms 768 | pack, again, rank, main 803
+- 36: HERE (data)
+- 42: W (data)
+- 43: PARTS (data)
+- 44: COL (data)
+- 46: WHO_COL (data)
+- 49: JUMP (data)
+- 50: JUMP_X (data)
+- 51: SLIDE (data)
+- 52: SLIDE_N (data)
+- 53: FROZEN (data)
+- 54: FROZEN_S (data)
+- 55: SIZE (data)
+- 56: COLOUR (data)
+- 59: `font` 
+- 64: MEASURING (data)
+- 67: `class Recorder` with Recorder() as r: film.picture(t)  ->  r.people: everyone views.person drew, with their joints on the pict ¦ e.
+- 127: `film_facts` (shots, lines, fps, length) from the names films use for them.
+- 135: `frame_record` 
+- 141: _F (data)
+- 144: `_rec_one` 
+- 150: `record` 
+- 161: `save` 
+- 167: `class Video` 
+- 195: `cuts` Shot changes read from the picture (when there is no record).
+- 206: `from_picture` No engine record: people found on the finished pictures by a ready-made body finder (seeing.py's models). It ¦ misses cartoon people often; every page says which way the people were found.
+- 255: `people_in` 
+- 263: `tracks` {'t': [...], part: array of (x, y) in body units, 'k'} for who in the shot (gaps left out).
+- 276: `speed` 
+- 280: `energy` (times, how much the person moves in each drawing: the busiest part, body units, plus the face's own change).
+- 299: `body_box` 
+- 309: `fit` The box grown to the tile's shape (width / height).
+- 317: `on_screen` 
+- 323: `beats` The moments worth enlarging for who: each shot's first drawing and its settled end, the middle of each line th ¦ ey say, each burst of movement (its fastest drawing and where it lands), then the biggest gaps filled.
+- 359: `who_at` 
+- 364: `page` Rows of (image) stacked under a title.
+- 381: `tag` 
+- 390: `sound` 
+- 396: `film_pages` 
+- 452: `person_pages` 
+- 487: `_safe` 
+- 492: VIEW (data)
+- 495: `in_hand` The boxes of what is really in a hand (its middle within a hand's reach of a wrist), biggest first.
+- 505: `samples` Per shot, the drawing nearest its start and its end where who is well on screen: [(shot, frame, person)].
+- 518: `lab` 
+- 524: `patches` Colours at fixed places on the person: the top of the head (hat or hair), the chin (beard or skin), the chest.
+- 540: `same_page` 
+- 583: `things_page` Loose things (a bag, a chair) from every shot, sized against the nearest person's scale.
+- 605: `move_pages` 
+- 664: `numbers` [(kind, when, words)]: only what the record or the picture measures plainly.
+- 744: `late_from_sound` Each sudden loud sound that is not speech, and how long until each person on screen starts to move.
+- 767: STORY (data)
+- 779: FAULTS (data)
+- 785: `rank` The rows of a faults.md, worst first (notice x spoils).
+- 802: `pack` 
+- 822: `again` After a fix: the same look, before over after, half a second either side.
+- 838: `main` 
+
+## blocks_mocap.py (146 lines)
+- 1: (the file) blocks_mocap: reads one recorded human movement and turns it into plain bones (building-blocks trial, job C). The recordings are Carnegie Mellon's motion capture library ("free for all uses"), taken from the "Huge FBX Mocap Library" on archive.org: real people with markers on. Nothing of its look is used: only how each bone turned, and when. The files themselves stay out of the project; blocks_moves keeps only the bones of the few moments used. recording ....... {joint: (T,3) metres, y up}, {joint: (T,3,3) how it is turned}, {joint: its parent}, pictures a second Everyone at rest stands with arms straight out, facing +z, their own left hand at +x. python3 source/blocks_mocap.py info FILE.fbx python3 source/blocks_mocap.py strip OUT.jpg FILE.fbx ... a stick-figure strip of each, side on
+- 19: KT (data)
+- 22: `eul` Rotation matrices (T,3,3) for degrees x, y, z; FBX order 0 = x first, then y, then z.
+- 33: `recording` 
+- 98: BONES (data)
+- 103: `strip` 
+
+## blocks_moves.py (715 lines)
+- 1: (the file) blocks_moves: how the blocks_body people move (building-blocks trial, job C, Dec 2026). A trial: no film uses it. A MOVE is frames at 24 a second: where the hips are and how every bone is turned. Most are LEARNED from a real person's recorded movement (blocks_mocap); what no recording has (a trip's landing, a stagger, a shove) is POSED from key poses. Both become the same thing, so they join, and the same steps make either ready for any build: learn ........... a stretch of a recording -> a move, kept in blocks_moves.npz (only its bones) Move ............ cut, turn, place, mirror, retime (hold the strong poses, hurry between), push (stronger poses) join ............ one move into the next with no jump: the difference at the join dies away over a few drawings posed ........... a move from key poses, eased through time fit ............. a move onto one person: their own bones, planted feet and hands that do not slide, nothing in the floor play ............ cloth and hair stepped along, then drawings: 12 a second, each held for two pictures python3 source/blocks_moves.py learn FOLDER [NAME ...] from the recordings LEARNED names, in FOLDER python3 source/blocks_moves.py strip OUT.jpg WHO MOVE [n] [yaw]
+- 24: HERE (data)
+- 29: FPS (data)
+- 30: STORE (data)
+- 31: NB (data)
+- 35: `R2q` 
+- 40: `q2R` 
+- 45: `logR` 
+- 50: `expR` 
+- 55: `unroll` Quaternions through time with no sign flips.
+- 64: `smooth` 
+- 70: `class Move` 
+- 221: `join` a, then b carrying on from where a ended: b is set down there facing the same way, and what is still different ¦ at the join (pose and speed) dies away over `over` seconds.
+- 246: `posed` A move from key poses [(seconds, frame, ease)]: ease 'in' slams into the key, 'out' leaves it slowly, None: ea ¦ sed.
+- 266: `_limb` A bone's turn from the way it points (x) and the way its thumb side faces (z).
+- 276: `pose` A key pose, facing +z, in degrees off the plumb line. spine: how far the hips, waist and chest tip forward (on ¦ e number or three); yaw: the hips' turn; twist: the chest's turn against them; roll: the hips' and chest's tip to the own left; head: (nod, turn, tilt) or the nod; legL (thigh, shin): forward of straight down; armL (upper, fore): 0 hanging, 90 straight out ahead, 180 up; out: arms away from the side; footL: the sole's pitch (+ heel up). anL / handL: a place to put the ankle / wrist (from the floor point under the pose); palmL: (the way the fingers point, the way the palm faces).
+- 327: `turned` A key pose turned and set down elsewhere.
+- 333: `key` Drawing i of a move, as a frame.
+- 339: `learn` low: the height of the ground in the recording, when it is known (a climb); else found.
+- 384: `keep` Put learned moves in the store: one writer at a time, and the file is swapped in whole.
+- 398: LEARNED (data)
+- 406: `learn_all` 
+- 413: _S (data)
+- 416: `move` 
+- 423: LEG (data)
+- 427: `_runs` Stretches of True, short gaps closed, very short stretches dropped: [(first, last)].
+- 442: `_spread` Corrections known inside the runs, eased across what lies between them.
+- 464: `fit` The move on one person: [frame]. Feet (and hands) that are still near the ground are nailed there; the legs fo ¦ llow. ground: a function (x, z) -> height of what is stood on (steps, a box), else the flat floor.
+- 571: `on_ground` 
+- 576: `check` What a viewer would see as a fault, in numbers: feet that slide while planted (m/s, worst), joints that jump ¦ between pictures (degrees, worst, and which), anything in the floor (cm).
+- 601: `loosen` The joints of every picture with cloth and hair stepped along.
+- 612: `stage` A plain room: a wall, a floor with boards, so travel can be seen.
+- 648: `_one` 
+- 657: `_pic` 
+- 664: `play` A clip: cast [(who, frames)] all the same length; cam: a Cam, or cam(i) for picture i; props(i) -> [Mesh]. ¦ on: pictures each drawing is held for (2 = 12 drawings a second).
+- 682: `_quiet` 
+- 687: `strip` n drawings of a move in a row.
+
+## blocks_reel.py (597 lines)
+- 1: (the file) blocks_reel: the moves, put together and filmed (building-blocks trial, job C, Dec 2026). A trial: no film uses it. fall_flat ....... after a trip: hands out, chest down, legs kicked up, a skid, still (posed; no recording has it) MOVES ........... name -> how to make it: (who, move facing the way it goes, notes) strip / clip .... a picture strip, or a clip with a camera that follows python3 source/blocks_reel.py strip OUT.jpg NAME ... python3 source/blocks_reel.py clip OUTDIR NAME ... python3 source/blocks_reel.py beside OUT.jpg RECORDINGS_FOLDER NAME ...
+- 18: HERE (data)
+- 24: DOWN (data)
+- 27: `going` The way a move travels, in degrees (0 towards us, 90 to our right).
+- 33: `ahead` The move set down at the middle, travelling straight ahead (+z).
+- 38: `fall_flat` Key poses of falling flat, hips at z0 when it starts, speed (m/s) carried in. The foot 'lead' was the one caug ¦ ht.
+- 61: `trip_fall` Run, catch a foot, two lurching steps, fall flat, lie, get up.
+- 83: `block` A box: middle c, size (across, up, deep).
+- 102: `ball` 
+- 109: `sidebyside` Hold a box between both hands from picture i0 to i1. Before: where it lies; after: where it is left. -> props( ¦ i).
+- 151: `across` Set down travelling to our right, the first drawing at x.
+- 156: CALM (data)
+- 157: STRAIN (data)
+- 158: FRIGHT (data)
+- 159: PAIN (data)
+- 160: DAZED (data)
+- 161: CROSS (data)
+- 162: SMILE (data)
+- 163: EFFORT (data)
+- 166: `stop_dead` 
+- 173: `trip` 
+- 178: `get_up` 
+- 184: `climb` Over a wall as high as the chest: hands on top, up on one knee, the other leg across, drop, land (posed).
+- 212: `throw` 
+- 229: `spin` 
+- 236: `heavy` A crate too heavy for him: grip, a held strain, up in stages, then he leans back under it, shaking.
+- 250: `hit_back` A blow to the face from our right: the head goes first, then the shoulders, then the feet must catch up.
+- 273: `nose_of` 
+- 278: `flight` A ball along path [(seconds, point or None: this person's nose then)], falling in an arc between them.
+- 292: `stagger` A football in the face: the head goes, he reels back, catches his balance on wide feet and holds his nose.
+- 314: `dive` 
+- 320: `leap` 
+- 326: `hurdle` 
+- 333: `kick` 
+- 339: `sit_down_hard` Backwards off the feet: seat first, roll back, legs up, then flat (posed, facing +z, falling to -z).
+- 351: `back_down` a, then falling back onto the seat and flat out.
+- 359: `sequence_ball` Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up.
+- 393: `walking` 
+- 400: `chair` 
+- 409: `sit` 
+- 425: `point` 
+- 439: SAD (data)
+- 440: JOY (data)
+- 441: LAUGH (data)
+- 442: FURY (data)
+- 443: SLY (data)
+- 446: `feel_sad` 
+- 451: `feel_joy` 
+- 456: `feel_fear` 
+- 463: `feel_laugh` Holding his belly, folded over, a slapped knee, up again pointing at what is so funny, helpless.
+- 486: `feel_sly` 
+- 491: `feel_fury` Fists dragged up, then both slammed down with a stamp, twice; then he leans in and shakes one (posed).
+- 502: FEELINGS (data)
+- 503: MOVES (data)
+- 507: `ready` 
+- 515: `cams` 
+- 527: REAL (data)
+- 529: OURS (data)
+- 532: `beside` Each move under the real person it was learned from (their recorded joints as a stick figure).
+
+## blocks_scene.py (599 lines)
+- 1: (the file) blocks_scene: the TEST SCENE (building-blocks trial, 22 Dec; Sam's pick 4 of seven): ten seconds, two invented people, one cafe. Every later change to a drawing tool is drawn on it, so old and new can be put side by side. It is a trial piece, apart from the kit: it imports the kit and edits none of it. THE SCRIPT (12 drawings a second, 120 drawings) s1 0.0-2.6 wide Len stands with a full cup; Dot sits at the table; her bag lies on the floor between them. LEN: "Forty years a waiter. Never dropped a cup." s2 2.6-3.9 Dot, near her eyes drop to the bag, then she points at it. DOT: "Mind the bag." s3 3.9-6.3 wide He walks to the table looking at her, not the floor; his foot catches the bag (4.75), three stumbling steps, the coffee leaves the cup, he steadies himself: the cup still in his hand. s4 6.3-7.4 Dot, near her shock from the trip (she jumped as he fell), and it turns into a grin. s5 7.4-10 wide He sits down with dignity, coffee all down his shirt, and holds up the cup. LEN: "Not one cup." She looks at the shirt, and laughs. ACTING len_at(t) / dot_at(t): dict(x, d, yaw, sp, j, head_yaw): change a person here picture(t) one drawing, no captions (1080 x 1920) overlay(img, t) the caption on it HOOKS [fn(t, shot, people)] called before the drawing (a tool on trial swaps a person here; people = {'len': dict, 'dot': dict, 'bag': dict}); AFTER: [fn(t, shot, img, people)] on the picture sound() (samples, rate): two computer voices standing in, footsteps, the trip, the splash render(OUT) the film as MP4; --fps 12 python3 source/blocks_scene.py render OUT.mp4 [--small] [--record REC.json] python3 source/blocks_scene.py frame T OUT.jpg
+- 32: HERE (data)
+- 46: NAME (data)
+- 48: SR (data)
+- 49: SHOTS (data)
+- 50: LINES (data)
+- 57: FLOOR_D (data)
+- 59: CAMS (data)
+- 60: VIEW (data)
+- 62: CUP (data)
+- 63: COFFEE (data)
+- 66: `cast` 
+- 79: `shot_of` 
+- 83: `ease` 
+- 88: `bump` 
+- 93: `_espeak` 
+- 104: _VOICE (data)
+- 107: `voice` Line n's stand-in voice, squeezed to its slot (computer speech: Sam's real recordings are never used in tests) ¦ .
+- 120: _TRACK (data)
+- 123: `mouth` The mouth's shape for who at t from the voice ('' when silent).
+- 150: `cup_prop` A cafe mug in the hand: held upright, the hand's fingers drawn over it.
+- 164: `stain_prop` Coffee down the shirt front, in the torso's own frame, k 0-1 of its full size.
+- 178: `bag` Dot's shoulder bag on the floor, its strap in a loop towards him.
+- 193: `drops` The coffee in the air between the trip and the splash.
+- 206: `_face` 
+- 212: `blink` 
+- 216: `len_at` Len at t: where he stands (metres), the way he faces, his pose and face.
+- 266: `_stumble` The trip: the back foot is caught by the bag, the body goes on over it, three catching steps, he steadies. Eve ¦ ry foot is planted in the ROOM (metres from where the trip began) and swings through the air between, so none slides.
+- 299: `_walk` 
+- 304: `_shock` Dot's start: back in her chair, both hands up; the grin lets the far hand down.
+- 312: `_breath` Nobody is a statue: a slow breath lifts the chest a little, whatever else they do.
+- 317: `dot_at` Dot at t: seated at the table the whole scene, facing him.
+- 372: `_room` 
+- 405: `_chair` A bent-wood cafe chair, side-on; face +1 looks right.
+- 421: `_table` 
+- 434: `scale_of` 
+- 438: `draw_person` 
+- 447: `people_at` 
+- 460: `picture` 
+- 485: `look_things` [(name, box on the picture)] of the loose things that matter, for blocks_look's record.
+- 494: `overlay` 
+- 503: `sound` 
+- 538: `write_wav` 
+- 546: _REC (data)
+- 549: `_one` 
+- 564: `render` The whole scene as an MP4 (24 a second, each drawing held for two). setup: called first (a tool on trial). ¦ record: also write blocks_look's record of the film (who is where in every drawing) to this file.
 
 ## bob3d.py (534 lines)
 - 1: (the file) The solid bob (DWP'd's work coach, Sam's "1 Y", 2 Dec 2026): a straight chin-length bob with a full fringe, built ONCE as a 3D haircut round the kit head, and every view (front included) cut from it with one outline. Why: Sam on the turned bob, "This angle is incorrect" and then "No, it's terrible. Doesn't match at all. Looks weird." The turned haircut was put together per view from separate flat pieces (turnhead.hair's top, people_famous. _turned_long's hanging part, a far-side strip), each placed by eye, so the front and the turned views disagreed (fringe, both side curtains, length, inner lines where the pieces overlapped). Now there is one shape: * the head is turnhead's own rings (TurnFace.ring), the hair a solid shell round them, so it turns with the head; * its sizes are read off the people kit's FRONT bob (people_parts._hair_mass and _hair_front): the outer half width row by row, the fringe line, the temples, the ends at the jaw; so at 0 degrees it IS the front bob; * below the temples the hair hangs straight down (each ring is the widest of the head's rings above it), so it never follows the jaw in; its front edge is a straight drop in front of the ear (Sam's photos in notes/learn/bob-3d/refs: front and side); * drawn: every point of the solid is put on screen with its depth; the hair is seen wherever it is nearer than the head (or off the head), and that one shape is filled and inked round once. No inner lines can exist. draw(img, p, f, L, hc, head_poly) the bob in frame f (a TurnFace; the front uses front_frame), after the face front_frame(f, sp, L) a TurnFace at 0 degrees laid exactly on the front head's frame seen_mask(...) the hair's visible shape on screen (draw and the check use it) faults(sp) the check: each turned view against the front (bob_faults; kittest solid_bob) sheet(out) close-ups at 0, 45, 90, 135, 180 and the full figures (for Sam) Map: the front's numbers 40 | the solid 95 | on screen 170 | draw 230 | the check 290 | sheet 370
@@ -1994,6 +2307,99 @@
 - 117: `record` {who: (pose, face)} for everyone the film draws at t (views.person's calls, the picture thrown away).
 - 137: `compare` The parts of one person's pose and face that jump between two records: [(part, size)].
 - 148: `faults` 
+
+## dance_moves.py (518 lines)
+- 1: (the file) dance_moves: poses, moves and their timing for source/dancer.py (Birthday, made again, 22 Dec 2026). Any film. POSES ........... key poses, each taken from a real dancer's key moment (references/birthday2/key-moments.jpg) Line ............ one dancer's dance: keys (time, pose, how) -> the pose at any time. The hips arrive first, then the chest, then the hands ON the beat, then the head; each arrival overshoots a touch and settles. A planted foot does not move: a foot that must be elsewhere is picked up, carried and put down. how ............. d: how long the change takes (s); smooth: no snap (rolls, sinks); hop: height (units) of a jump that lands on the key; spin: whole turns made on the way; groove: the bounce's size (0: held breath) python3 source/dance_moves.py proof OUT.jpg REFS the six signature moves beside their references python3 source/dance_moves.py clip OUT.mp4 Farage alone, the six moves, moving
+- 20: HERE (data)
+- 25: W (data)
+- 27: ROLL (data)
+- 28: STAND (data)
+- 30: POSES (data)
+- 104: CHAN (data)
+- 109: LEAD (data)
+- 110: NAMES (data)
+- 113: `smooth` 
+- 118: `hit` 0 before, a small wind-up, 1 at the beat (tau 0), a touch past it, then settled.
+- 128: `_polar` A hand's way from a to b round its shoulder (never through it).
+- 145: `_mix` 
+- 157: `class Line` keys: (t, pose, dict(how)). Everything in units from one fixed spot; a pose's own place is added with at=(x, z ¦ ).
+- 296: `solve` The joints for a pose out of Line.at (a spin turns the whole body about its own feet).
+- 312: `seq` items: (beats from b, pose name or pose, how) -> Line keys.
+- 321: `get` 
+- 325: S_ (data)
+- 326: MOVES (data)
+- 336: `track` Everything render() needs for `who` at each of `times` (rising): joints, hair and tie stepped through time, th ¦ e jacket's skirt and the hair lagging the body, blinks.
+- 371: `measure` The dance in numbers: {bone: how far its length strays (share)}, the furthest a planted foot moves (cm), the ¦ fastest joint (cm a drawing), when the hands land against each beat asked (s), and per bar how far the chest and the hips turn and the weight goes from foot to foot.
+- 415: `_still` 
+- 441: `clip` The proof, moving: the six moves in order on the film's song.
+- 476: REFS (data)
+- 484: `proof` Each signature move: the real dancer's key moments over ours, in order. refs: a folder of the clips (ID.gif).
+
+## dancer.py (1070 lines)
+- 1: (the file) dancer: a person who can really dance (Birthday, made again, 22 Dec 2026). For any film. The old dancers were flat boxes: a pose held only hand places, a lean and a height. Here each dancer is a solid body drawn flat: a chest block and a hips block on a bending spine (each turns, tips and shifts by itself), legs solved up from feet fixed to the floor, arms of one length always, fingers, clothes that follow, and the film's approved heads (shocking_cast) unchanged on top. Everything goes through one depth buffer (dancer_raster.c), so an arm in front of a face, a leg behind a leg or four people in a heap are always layered right, with one ink line wherever a thing ends. SPEC ............ the four dancers' builds and clothes POSE ............ every number a pose can hold (see POSE below), pose() makes one, mirror() flips it, mix() blends two skeleton ........ the joints from a pose: hips and feet first, then legs, spine, chest, arms, head. Bones never stretch Mesh / build .... the solid shapes of one dancer from the joints Strands ......... hair and ties as weighted strands in time (gravity, their own weight, kept off the body) render .......... everyone in one picture: RGBA layer + who is where (for the seen / touching checks) capsules ........ the body as rounded rods in metres, for the clipping check python3 source/dancer.py sheet OUT.jpg [who] every pose of dance_moves, one dancer Units: 1 unit = 1.52 mm (the kit's). A person's own axes: x to our right, y up from the floor, z towards us.
+- 33: HERE (data)
+- 38: U (data)
+- 39: INK (data)
+- 44: `_lib` 
+- 55: _L (data)
+- 61: `dk` 
+- 65: SPEC (data)
+- 78: SHY (data)
+- 84: `register` Another person for this kit: a build (SPEC), a head drawn by head(img, pen, sp, t, hx, hy) and a shirt front.
+- 90: `Rx` 
+- 95: `Ry` 
+- 100: `Rz` 
+- 105: `turn3` yaw: front turns to our right; side: the top leans to our right; fwd: the top leans the way it faces.
+- 110: `unit` 
+- 123: POSE (data)
+- 129: HAND (data)
+- 133: `pose` 
+- 150: `mirror` The same pose the other way round.
+- 165: `_two` The middle joint between a and b (bones l1, l2) bent towards pole; b is pulled in when it is out of reach.
+- 181: `_foot` (ball, ankle, forward, up) of a foot (x, z, yaw, heel up, lift).
+- 192: `skeleton` Every joint of `who` in pose q, in units from the spot on the floor. root (3x3, pivot, to): the whole body tur ¦ ned over about pivot and put at `to` (someone falling or lying).
+- 298: DIRS (data)
+- 302: PARTS (data)
+- 304: PID (data)
+- 305: NP (data)
+- 306: GROUP (data)
+- 312: CHAIN (data)
+- 315: LIGHT (data)
+- 318: `class Mesh` 
+- 389: `bend` The line a-b-c with the corner at b rounded: a limb's middle.
+- 400: `along` 
+- 406: BODY (data)
+- 408: BY (data)
+- 409: TOP (data)
+- 412: `_rings` Rings of the body at heights ys (hip joints 0), each on the bent spine; returns centres, across, towards-front ¦ , sizes.
+- 440: `_loft` 
+- 448: `class _PenCam` 
+- 456: `class ArtPen` burnham.Pen's own calls (poly, line, ell), onto any picture: at = (x, y) -> pixels. Line widths as the kit's.
+- 486: _TEX (data)
+- 487: HEM (data)
+- 490: `front_art` The jacket's front, painted flat once (the approved shirt, lapels, badge), then wrapped round the turning ches ¦ t.
+- 519: `back_art` 
+- 531: `tie_art` 
+- 542: `_hand` 
+- 570: `_shoe` 
+- 597: `surface` The point on the front of the chest at (x across, y down from the neck), off units proud of it.
+- 604: `build` The dancer's solid shapes: (Mesh, colours) from the joints.
+- 690: `tie_line` The tie's middle line and its across direction, lying down the shirt front or swinging (strands).
+- 709: BLINK (data)
+- 712: `_only_crown` 
+- 716: `head_sprite` The approved head drawn by its own code, tilted; its hair lags the head a little (face['lag'], units). Returns ¦ RGBA, its corner, the crown (hair only, for the ink) and the middle.
+- 771: G (data)
+- 774: `class Strands` Hair and a tie as weighted strands, stepped through the dance in time order: they fall, they are flung, they a ¦ re kept off the head and chest, and they settle. step(J, t, origin) -> what build() draws (units from the spot).
+- 899: `_smooth` More points on a strand, on a smooth curve through its own.
+- 911: `class Cam` The film's camera (shocking.Cam3: focal length in px of a 1080 wide frame, height, horizon row) at `scale`.
+- 923: `to_world` 
+- 928: `render` people: dicts (J, X, Z, face, strands). size (w, h) px already at cam.scale. Returns (RGB, id buffer, depth): ¦ id = 0 empty, else 1000 * (person + 1) + part, negative = ink over the background.
+- 978: `back_head` The head from behind (a spin's two or three drawings): the hair's own colour, the ears, the nape.
+- 996: `flat` The dancers over a background (RGB array the same size), brought down to size.
+- 1003: `capsules` The body as rounded rods: name -> (from, to, radius) in metres of the room.
+- 1023: `rods_gap` The gap (metres, negative = overlap) between two rounded rods.
+- 1040: NEAR (data)
+- 1043: `clashes` What passes through what among solved dancers [(name, J, X, Z)]: (a, part, b, part, metres deep), worst first. ¦ One dancer's own neighbouring parts (a shoulder on its chest, a hand resting on a knee) are not counted.
 
 ## daughter.py (299 lines)
 - 1: (the file) The daughter: a slight, fair girl of about six or seven, "a straw hair waif with curious eyes", in a droopy felt Santa hat. Blank, mildly curious. (See story/animation-test.md.) MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) body() .......... deps() .......... head_parts() .... Her head and neck with her expression, in head coordinates: ((lo, d, voxel), eyes). hand_parts() .... Her right and left hands lying relaxed, as (grid, wrist, forearm direction, wrist ax hat_parts() ..... eyes_mid_rest() .. solve() ......... Her pose from a shot's description. spec keys: position, yaw where she stands and wh prepare() ....... build() ......... pieces() ........ Every grid of her in the scene, as (grid, origin, rotation). fill_params() ... head_test() ..... tables: SHAPE, FACE, IRIS, CURIOUS, TOP, HAIRLINE, HAIR, BENDS, _BODY, LIPS, BROWS Built like her mother on MakeHuman's measured body (rig.py, character.py). Her face is her own - drawn from the qualities the director's reference photos share, not copied from any one face: large, wide-set, pale eyes under soft lids and fairly straight light brows; a soft, rounded face with full cheeks; a small nose turned up at the tip; small closed lips; a small rounded chin; and the small asymmetries every real face has. python3 daughter.py head OUT.png quick look at her head: front, three-quarter, profile, close
@@ -11969,6 +12375,106 @@
 - 932: `set_ss` The drawing scale for both engines: burnham (the flat people, the office) and body (the lying kit's 3D ¦ people read body.SS; left at 2 they came out twice the size, half off the picture).
 - 939: `main` 
 - 960: `caption_at` No added captions (Sam, 21 Dec: Y): the film has no spoken words; its one line of writing is drawn in the pict ¦ ure.
+
+## birthday2.py (1066 lines)
+- 1: (the file) birthday2: "Dance Losers, It's My Birthday", made again (Sam, 22 Dec 2026; the job: notes/birthday2-prompt.md). One wide shot (Shocking Behaviour's office, its own dance lens). The four are source/dancer.py bodies danced by source/dance_moves.py; the old film (source/birthday.py) is only read, never changed. the clock ....... BEAT .448, B0 .12; bars start on beats 3 mod 4; booms 19 23 27, strikes 31 32 33, held breath 34, the DROP 35; the hit and the music's cut on beat 64 (drawing 691 of 24 a second) SPOTS, ROUTINE .. who stands where on each beat; the moves in eights CAUSE ........... the light string, his foot, the tree, the run; FALLS: the hit and the heap, in numbers STAFF ........... six of them, clapping and whooping, then frozen picture ......... the room, the lights, the people, the neon python3 source/birthday2.py sheet OUT.jpg T T T ... stills (film seconds) python3 source/birthday2.py numbers the promises, measured python3 source/birthday2.py final OUT.mp4 [--small] the whole film (--small: the animatic)
+- 27: HERE (data)
+- 43: CAM (data)
+- 44: HIT (data)
+- 45: FOUR (data)
+- 49: `bt` 
+- 55: SPOTS (data)
+- 65: SM (data)
+- 66: G0 (data)
+- 68: ROUTINE (data)
+- 89: RIPPLE (data)
+- 90: CHAR (data)
+- 96: FACES (data)
+- 101: P (data)
+- 129: `spot` 
+- 137: `at` 
+- 142: `line_of` 
+- 159: `_k` 
+- 167: SNAGGED (data)
+- 168: RUN (data)
+- 169: RAM (data)
+- 172: `CAUSE` Jenrick from the last drop to the hit: the foot caught, the jerk back, the wheeling run.
+- 181: CLIP (data)
+- 182: REACT (data)
+- 191: `basis` A body turned so that its spine goes `up` and its chest faces `front` (x right, y up, z towards us).
+- 199: `slerp` 
+- 204: FLAIL (data)
+- 205: LIE (data)
+- 217: FALLS (data)
+- 232: `local` The pose about its own hips' spot.
+- 242: `blend` 
+- 252: `class Fall` 
+- 300: STAFF_AT (data)
+- 301: SANTA (data)
+- 304: `_staff_head` 
+- 321: `_staff_torso` 
+- 330: `staff_people` 
+- 341: `staff_line` 
+- 363: `words` When the song is singing (film seconds): the four mouth it.
+- 369: FIRST (data)
+- 370: LAST (data)
+- 371: _TR (data)
+- 374: `_mood` 
+- 388: `tracks` {who: [render() person for every drawing]}: solved once, in time order (hair, ties), kept beside the code's pr ¦ int.
+- 421: `class Joined` A dance line that becomes a fall.
+- 437: `_solve2` 
+- 446: `people_at` 
+- 453: A_ (data)
+- 454: GL (data)
+- 473: WIDE (data)
+- 474: ROWS (data)
+- 475: BOARD (data)
+- 476: NEON (data)
+- 479: `_rows` 
+- 494: LOSERS (data)
+- 497: `neon_on` 0..1: how brightly letter i of line li burns.
+- 514: _NEON (data)
+- 517: `neon` The sign over them: a dark board hung on wires, letters of glass tube; the light it throws lands on the ceilin ¦ g. bg: the picture (float array), changed in place.
+- 565: TREE (data)
+- 566: TIE_UP (data)
+- 567: XM (data)
+- 570: `foot_at` The front of his right ankle, where the string is hooked (room metres).
+- 577: LIE_STRING (data)
+- 580: `string_path` [(room points, bulb number)]: the light string from the tree over the open floor in front of Jenrick to a sock ¦ et at the front. His foot lifts it into a peak; the slack runs out; then it is one straight line from the tree to his ankle, the loose end dragged after him.
+- 603: `smooth3` 
+- 615: `tree_lean` Radians towards the dancers: a lurch as his foot is caught, a second as he bolts, then it hangs there, held.
+- 630: `flicker` The lights on the string and the tree stutter while it is yanked.
+- 635: `lit` 
+- 639: `tree` 
+- 673: `string` The string of lights drawn along W3 (room points): a white flex, dark edged, with fat coloured bulbs.
+- 690: `CAM_ARR` 
+- 696: SS (data)
+- 697: _BG (data)
+- 698: WASH (data)
+- 701: `set_ss` 
+- 707: `beat_env` 
+- 712: `static_room` 
+- 725: `fairy` 
+- 734: `lights` The office lights down, beams sweeping, pools on the floor, all brighter on the beat; never a white-out.
+- 765: `shadows` 
+- 785: `rim` Coloured light on the edges of the people, from the two sides, hardest on the beat; faces only touched.
+- 805: `picture` 
+- 871: `split_string` What of the string lies behind the people and what crosses in front of Jenrick's leg: by its depth beside his  ¦ foot.
+- 892: THANKS (data)
+- 895: `thanks` 
+- 903: `overlay` 
+- 909: SHOTS (data)
+- 912: `shot_of` 
+- 916: `caption_at` 
+- 920: `cam_for` 
+- 924: `frame_image` 
+- 928: `sheet` 
+- 946: `_one` 
+- 952: `soundtrack` The song, cut dead on the hit; then only bodies landing, a baubled tree shivering, and the sign's last buzz.
+- 985: `numbers` 
+- 1015: `_faces` 
+- 1032: `faces` How much of each face is seen: the share of drawings on which at least 85% of it is clear.
+- 1045: `main` 
 
 ## blessed.py (2035 lines)
 - 1: (the file) BLESSED (Sam, 11 Nov): Russell Brand, sentenced, repeats his 'feeling blessed' line at arrival, the oath, the sentence and in prison, until the early release scheme frees him. From satire_template.py, drawn the Vance way (views.person on flat paintings, one per camera). Guide: guides/satire.md. MAP (rule 61: keep it in step; a note is answered by reading only these lines) the cast: blessed_cast.py; the sets: blessed_sets.py (each has its own MAP). Here: STORY (LINES, the timeline T, SHOTS) 60 | checks' lists 130 | people on the sets (put, put_seated, press) 175 | faces and moods 215 | each shot's drawing 245 | picture, captions, sound 380 | checks 430 | sheets, main 470. The moves stage (next) replaces the held poses in the shot functions with the acting list's moves. python3 source/blessed.py stills OUT_DIR T [T ...] python3 source/blessed.py check python3 source/blessed.py final OUT.mp4 [--small] [--span T0 T1]

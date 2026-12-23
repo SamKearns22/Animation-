@@ -34,9 +34,10 @@ void raster(int nt, const float *P, const uint8_t *col, const int *part, int W, 
 }
 
 /* Ink. group[part]: parts of one group meet without a line; jump[part]: how much nearer (m) a part must be than what is
-   behind it before its edge is drawn; own[part] 0: never inked. rs, rw: strong and weak line radius in px. */
+   behind it before its edge is drawn; own[part] 0: never inked;
+   inner[part]: how much of the line is kept where the part meets its own group (fingers against the palm). rs, rw: strong and weak line radius in px. */
 void ink(int W, int H, int xa, int ya, int xb, int yb, float *zb, int *ib, uint8_t *cb, const int *group, const int *chain, const float *jump,
-         const float *own, float rs, float rw, const uint8_t *col) {
+         const float *own, const float *inner, float rs, float rw, const uint8_t *col) {
   int w = xb - xa, h = yb - ya;
   if (w <= 0 || h <= 0) return;
   float *E = calloc((size_t)w * h, sizeof(float));
@@ -53,7 +54,7 @@ void ink(int W, int H, int xa, int ya, int xb, int yb, float *zb, int *ib, uint8
         int pq = ib[q];
         if (pq == 0) { e = rs; break; }
         float dz = zb[q] - zb[k];
-        if (dz > jump[p]) e = MAX(e, dz > 3 * jump[p] || dz > .05f ? rs : rw);
+        if (dz > jump[p]) e = MAX(e, (dz > 3 * jump[p] || dz > .05f ? rs : rw) * (pq > 0 && group[pq] == group[p] ? inner[p] : 1.f));
         else if (pq > 0 && group[pq] != group[p] && chain[pq] != chain[p] && own[pq] > 0 && (dz > 0 || (dz == 0 && pq < p))) e = MAX(e, rw);
       }
       E[(long)(y - ya) * w + x - xa] = e * own[p];

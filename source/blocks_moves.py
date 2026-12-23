@@ -400,7 +400,7 @@ LEARNED = {
     'jumpover': ('127_25', .06, 1.9), 'getup_front': ('140_01', .3, 6.9, 'settle'), 'getup_side': ('139_16', .3, 5.4, 'settle'), 'getup_back': ('139_18', .2, 6, 'settle'), 'sitstand': ('113_15', .1, 20),
     'sitdown': ('143_18', .1, 20), 'lift': ('115_06', .1, 9), 'pitch': ('124_01', .1, 9), 'throw': ('113_24', .1, 12), 'spin': ('05_11', 1.0, 2.9), 'pirouette': ('05_10', .1, 20), 'over': ('143_17', .1, 6),
     'kick': ('135_07', 5.2, 7.4), 'backstep': ('143_39', .4, 4.2), 'punches': ('144_20', .5, 18), 'punches2': ('144_13', .5, 16),
-    'sad': ('142_05', 1.5, 8), 'joy': ('142_09', .8, 6), 'fear': ('142_16', 26, 37), 'laugh': ('14_18', 5, 14), 'sneak': ('142_22', 1, 9), 'shrug': ('141_21', .1, 2.3), 'shy': ('142_19', 1, 8)}
+    'sad': ('142_05', 1.5, 8), 'joy': ('142_09', .8, 6), 'fear': ('142_16', 26, 37), 'laugh': ('14_18', 5, 14), 'laugh2': ('13_15', 12.4, 18.6), 'sneak': ('142_22', 1, 9), 'shrug': ('141_21', .1, 2.3), 'shy': ('142_19', 1, 8)}
 
 
 def learn_all(folder, names=None):
@@ -661,13 +661,13 @@ def _pic(cam, Js, props, bg, line=1.0):
     return BB.draw(cam, Js, bg=b, props=props, line=line)
 
 
-def play(out, cast, cam, on=2, paper=True, props=None, line=1.0, post=None, workers=4):
+def play(out, cast, cam, on=2, paper=True, props=None, line=1.0, post=None, workers=4, Js=None, sound=None):
     """A clip: cast [(who, frames)] all the same length; cam: a Cam, or cam(i) for picture i; props(i) -> [Mesh].
-    on: pictures each drawing is held for (2 = 12 drawings a second)."""
+    on: pictures each drawing is held for (2 = 12 drawings a second). Js: the joints ready made (stretched); sound: a WAV."""
     import subprocess
     import tempfile
     from multiprocessing import get_context
-    Js = [loosen(w, F) for w, F in cast]
+    Js = Js or [loosen(w, F) for w, F in cast]
     n = min(len(j) for j in Js)
     with tempfile.TemporaryDirectory() as tmp:
         jobs = [(cam(i) if callable(cam) else cam, [j[i] for j in Js], props(i) if props else [], None, f'{tmp}/{i // on:05d}.png', paper, line) for i in range(0, n, on)]
@@ -675,7 +675,7 @@ def play(out, cast, cam, on=2, paper=True, props=None, line=1.0, post=None, work
             po.map(_one, jobs, chunksize=4)
         if post:
             post(tmp)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', f'{FPS / on}', '-i', f'{tmp}/%05d.png', '-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', out], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', f'{FPS / on}', '-i', f'{tmp}/%05d.png', *(['-i', sound, '-c:a', 'aac', '-b:a', '128k', '-shortest'] if sound else []), '-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', out], check=True)
     return n / FPS
 
 

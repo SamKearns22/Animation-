@@ -7,6 +7,7 @@
 
     python3 source/blocks_reel.py strip OUT.jpg NAME ...
     python3 source/blocks_reel.py clip OUTDIR NAME ...
+                                                                NAME+1: with stretched drawings
     python3 source/blocks_reel.py beside OUT.jpg RECORDINGS_FOLDER NAME ...
 """
 import math
@@ -129,11 +130,17 @@ def sidebyside(F, who, i0, i1, half, col=(176, 128, 84), size=None, rest=None, a
         J = BB.joints(who, F[i])
         for sd, sg in BB.SG.items():
             pal = P[n] + R @ np.array([sg * (half + .012), -s[1] * .18, -fwd])
-            F[i]['R'][BB.B['hand' + sd]] = np.stack([R @ np.array([0, .25, .97]) * sg, R @ np.array([sg, 0, 0]), R @ np.array([0, .97, -.25]) * sg], 1) if False else F[i]['R'][BB.B['hand' + sd]]
             BB.reach(F[i], who, 'arm' + sd, pal + (J['wr' + sd] - J['palm' + sd]))
             x, y_, z = M._limb(R @ np.array([0, -.15, 1.0]), R @ np.array([0, 1.0, .15]))
             F[i]['R'][BB.B['hand' + sd]] = np.stack([x * sg, -np.cross(x * sg, z), z], 1)
             F[i]['grip'][sd] = BB.GRIP['flat']
+            if i == i0:                                    # the hands come to the box over a third of a second, not in one drawing
+                for q in range(1, 9):
+                    if i0 - q >= 0:
+                        w, f = M.smooth(1 - q / 9), F[i0 - q]
+                        BB.reach(f, who, 'arm' + sd, BB.joints(who, F[i0])['wr' + sd], w)
+                        h = f['R'][BB.B['hand' + sd]]
+                        f['R'][BB.B['hand' + sd]] = M.expR(M.logR(F[i0]['R'][BB.B['hand' + sd]] @ h.T) * w) @ h
 
     def props(i):
         if i < i0:
@@ -172,7 +179,7 @@ def stop_dead():
 
 def trip():
     m = across(trip_fall())
-    return dict(who='grey', m=m.mood([(0, CALM), (1.75, CALM), (1.95, FRIGHT), (2.5, FRIGHT), (2.62, PAIN), (3.6, PAIN), (4.6, DAZED), (6.2, DAZED), (6.8, CROSS)]), tall=2.3)
+    return dict(who='grey', m=m.mood([(0, CALM), (1.75, CALM), (1.95, FRIGHT), (2.5, FRIGHT), (2.62, PAIN), (3.6, PAIN), (4.6, DAZED), (6.2, DAZED), (6.8, CROSS)]), tall=2.8)
 
 
 def get_up():
@@ -210,7 +217,8 @@ def climb():
 
 
 def throw():
-    m = move('pitch').cut(1.9, 4.6)
+    from blocks_extras import calm_hands
+    m = calm_hands(move('pitch').cut(1.9, 4.6), 2.5)
     v = m.cut(1.0, 1.7)
     m = m.turn(90 - going(v)).place(0, 0)
     m = m.retime([(0, 0), (.95, 1.0), (1.15, 1.35), (1.75, 1.90), (2.7, 3.1)])
@@ -270,9 +278,45 @@ def hit_back(power=1.0, travel=1.6):
     return m
 
 
+def nose_of(who, f, d=(0, 0, 0)):
+    J = BB.joints(who, f)
+    return J['H'] + J['R'][BB.B['head']] @ (np.array([0, -.03, .16 * J['s']['head']]) + d) * J['k']
+
+
+def flight(F, who, path, r=.11, col=(236, 120, 52)):
+    """A ball along path [(seconds, point or None: this person's nose then)], falling in an arc between them."""
+    ks = [(t, np.asarray(nose_of(who, F[int(t * FPS)], (0, 0, r * .8)) if p is None else p, float)) for t, p in path]
+
+    def at(i):
+        t = i / FPS
+        for (a, p), (b, q) in zip(ks, ks[1:]):
+            if a <= t <= b:
+                u = (t - a) / (b - a)
+                return [ball(p + (q - p) * u + np.array([0, 4.9 * (b - a) ** 2 * u * (1 - u), 0]), r, col)]
+        return []
+    return at
+
+
 def stagger():
-    m = hit_back().turn(90)
-    return dict(who='big', m=m.mood([(0, CALM), (.4, CALM), (.5, PAIN), (1.0, PAIN), (1.3, FRIGHT), (1.9, DAZED)]).hands([(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (1.8, 'spread'), (2.2, 'loose')], [(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (1.8, 'spread'), (2.2, 'loose')]), tall=2.4, stay=False)
+    """A football in the face: the head goes, he reels back, catches his balance on wide feet and holds his nose."""
+    h = hit_back().cut(0, 1.75).turn(90)
+    st = lambda s, y=.86, l=0: pose(root=(0, y, -.02 * s), spine=(2 + 2 * l, 8 + 4 * l, 14 + 6 * l), head=(12 + 8 * l, 12 * s, 6 * s), roll=(2 * s, 4 * s), legL=(24, -10), legR=(-22, -34), splay=(8, 8), armL=(18, 40), armR=(30, 118, -30), out=(34, 18), gL='spread', gR='soft', footR=12)
+    y0 = h.yaw(-1)
+    e = posed([(0, st(1)), (.35, st(-1, .84, 1)), (.70, st(1, .85)), (1.05, st(-.5, .86, 1)), (1.6, st(0, .865))])
+    m = join(h, e, .34)
+
+    def make(F, who):
+        n = len(F)
+        for i in range(n):                                 # the hand comes up to the nose and stays
+            w = M.smooth((i / FPS - 1.45) / .30)
+            if w > 0:
+                q = nose_of(who, F[i], (-.02, -.07, .03))
+                J = BB.joints(who, F[i])
+                BB.reach(F[i], who, 'armR', q + (J['wrR'] - J['palmR']), w)
+        X = F[0]['root'][0]
+        z = F[0]['root'][2]
+        return flight(F, who, [(.05, (X + 3.6, 1.35, z)), (.46, None), (1.05, (X + 1.7, .11, z + .5)), (1.6, (X + 2.9, .11, z + .8))])
+    return dict(who='big', m=m.mood([(0, SMILE), (.38, SMILE), (.47, PAIN), (1.0, PAIN), (1.3, FRIGHT), (1.9, PAIN), (3.4, PAIN)]).hands([(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (3, 'spread')], [(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (1.5, 'spread'), (1.75, 'soft')]), tall=2.4, make=make, noise=[(.46, 'slap'), (.46, 'thud'), (1.05, 'step')])
 
 
 def dive():
@@ -324,7 +368,8 @@ def sequence_ball():
     """Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up."""
     a = stop_dead()['m']
     a = a.cut(0, 3.3)
-    p = move('pitch').cut(2.3, 4.3)
+    from blocks_extras import calm_hands
+    p = calm_hands(move('pitch').cut(2.3, 4.3), 2.5)
     p = p.turn(90 - going(p.cut(.6, 1.3)))
     m = join(a, p.retime([(0, 0), (.55, .6), (.75, .95), (1.35, 1.5), (2.0, 2.3)]), .4, turn=False)
     t1 = len(m) / FPS
@@ -337,7 +382,21 @@ def sequence_ball():
     g = move('getup_back')
     g = g.turn(m.yaw(-1) - g.yaw(0))
     m = join(m.hold(.5), g, .5, turn=False)
-    return dict(who='nell', m=m, t=(t1, t2, t3), tall=2.4)
+
+    def make(F, who):
+        """The ball: in her hand, thrown at a wall, straight back into her face, away along the floor."""
+        P = np.array([BB.joints(who, f)['palmR'] for f in F])
+        i1 = int(t1 * FPS)
+        a0 = i1 - int(1.6 * FPS)
+        k = a0 + int(np.argmax(np.gradient(P[a0:i1, 0])))
+        hit = t1 + .10
+        wx = P[k, 0] + 1.9
+        go = P[k]
+        fl = flight(F, who, [(k / FPS, go), (k / FPS + .16, (wx - .1, 1.75, go[2])), (max(hit, k / FPS + .36), None), (hit + .55, (go[0] + .9, .1, .5)), (hit + 1.6, (go[0] + 1.7, .1, .9))], r=.095)
+        w = block((wx + .08, 1.05, 0), (.16, 2.1, 1.5), col=(170, 104, 82))
+        make.at = (k / FPS, hit)
+        return lambda i: [w] + ([ball(P[i] + [0, .03, 0], .095, (236, 120, 52))] if a0 - 14 <= i < k else fl(i))
+    return dict(who='nell', m=m, t=(t1, t2, t3), tall=2.4, make=make)
 
 
 def walking(yaw, who='tom', name='walk'):
@@ -411,8 +470,26 @@ def feel_fear():
 
 
 def feel_laugh():
-    m = move('laugh').cut(1.3, 5.3)
-    return dict(who='big', m=m.turn(10 - m.yaw(0)).place(0, 0).mood([(0, SMILE), (.4, LAUGH), (4, LAUGH)]), tall=2.4, yaw=0, travel=True)
+    """Holding his belly, folded over, a slapped knee, up again pointing at what is so funny, helpless."""
+    m = move('laugh2').cut(.35, 5.0).push(1.15, win=2)
+    m = m.turn(38 - m.yaw(10)).place(0, 0)
+    ha = lambda t: abs(math.sin(t * 2 * math.pi * 2.3))    # ha, ha, ha: about four and a half a second
+    amp = lambda t: float(np.interp(t, [0, .5, 1, 4.6], [.3, 1, 1, .8]))
+    m = m.add('abdomen', lambda t: (3.5 * ha(t) * amp(t), 0, 0)).add('chest', lambda t: (5 * ha(t) * amp(t), 0, 0)).add('head', lambda t: (-9 * ha(t + .05) * amp(t) - 8, 0, 0))
+    m.root[:, 1] -= [.014 * ha(i / FPS) * amp(i / FPS) for i in range(len(m))]
+    m = m.mood([(0, SMILE), (.3, LAUGH), (4.7, LAUGH)]).hands('soft', [(0, 'soft'), (.75, 'flat'), (1.7, 'flat'), (2.0, 'point'), (3.1, 'point'), (3.4, 'soft')])
+
+    def make(F, who):
+        for i, f in enumerate(F):
+            J = BB.joints(who, f)
+            belly = BB.on_body(J, .03, .17, .05)
+            BB.reach(f, who, 'armL', belly, M.smooth((i / FPS - .1) / .4), pole=J['R'][BB.B['chest']] @ np.array([1, -.4, .1]))
+            u = i / FPS
+            slap = max(0, 1 - abs(u - 1.0) / .14, 1 - abs(u - 1.45) / .14)
+            if slap > 0:
+                BB.reach(f, who, 'armR', J['knR'] + np.array([0, .10, 0]) + J['R'][BB.B['pelvis']] @ np.array([-.02, 0, .03]), M.smooth(slap))
+        return None
+    return dict(who='big', m=m, tall=2.4, yaw=0, travel=True, make=make)
 
 
 def feel_sly():
@@ -444,9 +521,46 @@ def ready(name):
     return d, who, m, F, pr
 
 
+def falls_of(who, F):
+    """Pictures where the body hits the floor: the hips or the chest come down fast and stop."""
+    J = [BB.joints(who, f) for f in F]
+    y = np.array([min(j['P'][1], j['at'](.33)[1]) for j in J])
+    v = np.gradient(y) * FPS
+    out = []
+    for i in range(2, len(y) - 2):
+        if y[i] < .24 and v[max(0, i - 4):i].min(initial=0) < -1.1 and v[i] > -.6 and (not out or i - out[-1] > FPS):
+            out.append(i)
+    return out, J
+
+
+def dressed(d, who, m, F, pr, stretched=0.0, name=None):
+    """Dust where a body lands, a sound for every step, landing and blow, stretched drawings if asked: (Js, props, WAV)."""
+    import blocks_extras as X
+    hits, J = falls_of(who, F)
+    Js = M.loosen(who, F)
+    if stretched:
+        Js = X.stretch(Js, 2, stretched, [h + h % 2 for h in hits])
+    ps = [pr] + [X.dust(J[h]['at'](.2) * [1, 0, 1], h, 8, .09) for h in hits]
+    S = X.Sounds(len(F) / FPS)
+    if getattr(m, 'contacts', None):
+        S.feet(m.contacts)
+    for h in hits:
+        S.thud(h / FPS, 1.2, 62).scuff(h / FPS + .06, .3)
+    for t, kind in d.get('noise', ()):
+        getattr(S, kind)(t)
+    wav = S.write(f'/tmp/blocks_sound_{os.getpid()}.wav')
+    return Js, (X.both(*ps) if any(ps) else None), wav
+
+
 def cams(d, F, size, ss=2):
+    """Follows the middle of the whole person, heads, hands and feet, so that one lying down is not cut off."""
     from scipy.ndimage import gaussian_filter1d
     X = np.array([f['root'] for f in F])
+    for i, f in enumerate(F):
+        J = BB.joints(d['who'], f)
+        for a in (0, 2):
+            v = [J[k][a] for k in ('H', 'ballL', 'ballR', 'P')]
+            X[i, a] = X[i, a] * .4 + .6 * (min(v) + max(v)) / 2
     x = gaussian_filter1d(X[:, 0], FPS * .5, mode='nearest') if not d.get('stay') else np.full(len(X), (X[:, 0].min() + X[:, 0].max()) / 2)
     z = float(np.median(X[:, 2]))
     y = d.get('yaw', 12)
@@ -522,8 +636,10 @@ if __name__ == '__main__':
         beside(a[1], a[3:], a[2])
     elif a[:1] == ['clip']:
         for n in a[2:]:
+            n, _, k = n.partition('+')                         # 'trip+1': with stretched drawings
             d, who, m, F, pr = ready(n)
-            M.play(os.path.join(a[1], f'{n}.mp4'), [(who, F)], cams(d, F, (720, 720)), props=pr)
+            Js, pr, wav = dressed(d, who, m, F, pr, float(k or 0))
+            M.play(os.path.join(a[1], f'{n}{"-stretched" if k else ""}.mp4'), [(who, F)], cams(d, F, (720, 720)), props=pr, Js=[Js], sound=wav)
             print(n, 'done')
     else:
         print(__doc__)
