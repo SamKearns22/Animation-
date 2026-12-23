@@ -2219,75 +2219,75 @@
    "notes": 4,
    "repeats": [],
    "model": "opus",
-   "cost": 2.77,
+   "cost": 3.06,
    "src": "estimate",
    "sid": "session_01J1JB7WYVf27PCbzA7vbgws",
-   "steps": 108,
-   "hist_k": 391,
+   "steps": 121,
+   "hist_k": 403,
    "kinds": {
-    "tool search": 16.7,
-    "whole-file .py read": 0.3,
-    "renders": 2.9,
-    "pictures": 14.7,
-    "reading notes": 1.5,
-    "small shell commands (listing, moving, copying)": 2.3,
-    "app tools (chats, files sent)": 4.4,
+    "tool search": 16.1,
+    "whole-file .py read": 0.2,
+    "renders": 2.7,
+    "pictures": 14.1,
+    "reading notes": 1.4,
+    "small shell commands (listing, moving, copying)": 2.1,
+    "app tools (chats, files sent)": 4.8,
     "reading kit code": 0.2,
     "running checks and tools": 0.5,
     "reading chat records": 0.8,
-    "Claude's words (thinking and writing)": 34.9,
-    "messages and reminders": 11.6,
-    "start-up reading": 9.2
+    "Claude's words (thinking and writing)": 34.7,
+    "messages and reminders": 12.7,
+    "start-up reading": 9.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 65,
+    "tool search": 67,
     "whole-file .py read": 1,
     "page.py": 0,
     "routine": 0,
     "renders": 13,
     "pictures": 42,
-    "other": 69
+    "other": 76
    },
    "split": {
-    "usd": 10.1391,
-    "total": 10.1391,
+    "usd": 11.1985,
+    "total": 11.1985,
     "floor_k": 46,
     "blocks": {
-     "carried history": 40.5,
-     "new writes": 27.3,
-     "Claude's words": 22.1,
-     "start-up floor": 10.1
+     "carried history": 43.6,
+     "new writes": 25.6,
+     "Claude's words": 21.0,
+     "start-up floor": 9.9
     },
     "origins": {
-     "Claude's words": 38.5,
-     "result: pictures": 17.8,
-     "result: tool search": 15.6,
-     "messages and reminders": 12.8,
-     "start-up floor": 10.1,
-     "result: other": 4.8,
+     "Claude's words": 37.5,
+     "result: pictures": 17.5,
+     "result: tool search": 15.2,
+     "messages and reminders": 13.7,
+     "start-up floor": 10.5,
+     "result: other": 5.2,
      "result: renders": 0.3
     },
     "named": {
-     "looking at pictures": 17.8,
-     "thinking": 11.1,
-     "our hooks (start-up, checks after each step)": 10.9,
-     "start-up reading (rules, tools, first files)": 10.1,
-     "writing code": 9.9,
-     "commands": 6.7,
-     "reading kit code": 5.6,
-     "reading notes": 5.3,
-     "writing notes": 4.0,
-     "helper and chat prompts": 3.8,
-     "small shell commands (listing, moving, copying)": 3.8,
-     "messages to Sam": 3.0,
+     "looking at pictures": 17.5,
+     "our hooks (start-up, checks after each step)": 11.5,
+     "thinking": 10.5,
+     "start-up reading (rules, tools, first files)": 10.5,
+     "writing code": 9.6,
+     "commands": 6.4,
+     "reading kit code": 5.5,
+     "reading notes": 5.2,
+     "helper and chat prompts": 4.1,
+     "writing notes": 3.7,
+     "small shell commands (listing, moving, copying)": 3.7,
+     "messages to Sam": 3.1,
      "running checks and tools": 2.0,
-     "app tools (chats, files sent)": 1.4,
+     "app tools (chats, files sent)": 1.8,
      "the app's notices and reminders": 1.2,
+     "background-job notices": 1.0,
      "reading chat records": 0.8,
      "renders": 0.8,
-     "background-job notices": 0.8,
-     "reading guides": 0.5,
+     "reading guides": 0.4,
      "start-up and handover tools": 0.4,
      "git and saving": 0.1
     },
@@ -2301,60 +2301,60 @@
      [
       "source/blocks_flat.py",
       7.5,
-      0.1984
+      0.2119
      ],
      [
       "notes/body-kit.md",
       5.1,
-      0.1379
+      0.1472
      ],
      [
       "/tmp/res/m4.jpg",
       1.7,
-      0.0435
+      0.0466
      ],
      [
       "/tmp/bk/before.jpg",
       1.6,
-      0.0422
+      0.0451
      ],
      [
       "/tmp/res/m1.jpg",
       1.6,
-      0.041
+      0.0439
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0407
+      0.0436
      ],
      [
       "guides/satire.md",
       1.2,
-      0.0323
+      0.0345
      ],
      [
       "notes/learn/body-kit/flatarms.py",
       0.4,
-      0.0101
+      0.0108
      ],
      [
       "notes/learn/body-kit/zoom.py",
       0.4,
-      0.0101
+      0.0108
      ],
      [
       "/tmp/res/m2.jpg",
       0.1,
-      0.0032
+      0.0035
      ],
      [
       "/tmp/res/m3.jpg",
       0.1,
-      0.0032
+      0.0035
      ]
     ],
-    "base_pct": 8.8
+    "base_pct": 8.9
    },
    "search": {
     "show": 0,
@@ -2362,7 +2362,7 @@
      "no show": 0
     },
     "other": {
-     "other": 26,
+     "other": 27,
      "shared:handover.py": 4,
      "guides": 1,
      "shared:blocks_flat.py": 14,
@@ -2370,7 +2370,7 @@
      "shared:blocks_face.py": 4,
      "shared:blocks_body.py": 1,
      "shared:house_look.py": 4,
-     "film notes": 7,
+     "film notes": 8,
      "shared:dumbsday_v2.py": 2
     },
     "ticked": 0,
@@ -2960,6 +2960,24 @@
       "python3 - <<'E' p='notes/body-kit.md'; t=open(p).read() t=t.replace(\"## Sam's wo",
       "",
       411
+     ],
+     [
+      192,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g; git merge -q --no-edit origi",
+      "",
+      162
+     ],
+     [
+      196,
+      "other",
+      "film notes",
+      "notes/dumbsday-flat-plan.md notes/learn/body-kit/dd-A.jpg notes/body-kit.md",
+      "Please pause all work except the Patriot",
+      "",
+      254
      ]
     ]
    },
