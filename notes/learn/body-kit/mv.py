@@ -14,6 +14,6 @@ def one(a):
         im.paste(B.small(M._pic(cam(i),[Js[i]],pr(i) if callable(pr) else (pr or []),None)),(c*S[0],0))
     return np.array(im)
 if __name__=='__main__':
-    n=7
+    n=8
     with ProcessPoolExecutor(4) as ex: r=list(ex.map(one,[(s,n) for s in sys.argv[2:]]))
     Image.fromarray(np.vstack(r)).save(sys.argv[1],quality=90); print(np.vstack(r).shape)
