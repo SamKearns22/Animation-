@@ -125,7 +125,7 @@ def _turned(v, yaw):
 
 
 TILT = .14                                         # V2 looks a little down on its people: a hand held out to us sits lower
-AT_FACE = {'cyclops': {'R': (126., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
+AT_FACE = {'cyclops': {'R': (160., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
 
 
 def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
@@ -183,7 +183,23 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
 SHEET = [None]                                     # dots drawn for each dot of the picture (None: 3 on a small picture, 2 on a full-size one)
 
 
-def draw_flat(img, G, pl, sway=0.):
+class Quick(FL.Sheet):
+    """The kit's page, laying each colour only where there is some (the same picture, about twice as fast on a big one)."""
+
+    def _ink(self, a, x0, y0, col):
+        import cv2
+        x, y, w, h = cv2.boundingRect(a)
+        if not w or not h:
+            return
+        a = a[y:y + h, x:x + w]
+        r = self.im[y0 + y:y0 + y + h, x0 + x:x0 + x + w]
+        some = (a > 0) & (a < 255)
+        k = a[some][:, None].astype(np.float32) / 255
+        r[some] = np.round(r[some] * (1 - k) + np.array(col, np.float32) * k).astype(np.uint8)
+        r[a == 255] = np.round(np.array(col, np.float32)).astype(np.uint8)
+
+
+def draw_flat(img, G, pl, sway=0., inside=None):
     """The kit's person on V2's picture. Only the dots they cover change."""
     import cv2
     SS = D.B.SS
@@ -205,19 +221,24 @@ def draw_flat(img, G, pl, sway=0.):
     at = ((x0 + w / 2) / SS - pl.X) / pl.ppm, (pl.Yf - (y0 + h / 2) / SS) / pl.ppm
 
     def run(bg):
-        S = FL.Sheet((w, h), at, k, bg=(0, 0, 0), ss=ss)
+        S = Quick((w, h), at, k, bg=(0, 0, 0), ss=ss)
         S.im[:] = bg
         S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
         FL.person(S, G)
         return S.im
     big = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
     out = run(big)
-    if under.shape[2] == 4 and under[..., 3].min() < 255:            # on a clear page (a person alone): what is drawn is what differs from a colour nobody wears
-        key = np.zeros_like(big) + np.array((1, 254, 3), np.uint8)
+    if under.shape[2] == 4 and under[..., 3].min() < 255:            # on a clear page (a person alone): what is drawn is what differs from a colour nobody wears, all but the ink's own so that no edge carries a rim of it
+        key = np.zeros_like(big) + np.array(np.array(K.INK) + 2, np.uint8)
         out = run(key)
         hit = (out != key).any(-1)
     else:
         hit = (out != big).any(-1)
+    if inside:
+        l, r, y = ((inside[0] * SS - x0) * ss, (inside[1] * SS - x0) * ss, (inside[2] * SS - y0) * ss)
+        y = max(0, int(y))
+        hit[y:, :max(0, int(l))] = False
+        hit[y:, max(0, int(r)):] = False
     a = cv2.resize(hit.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
     if under.shape[2] == 4 and under[..., 3].min() < 255:
@@ -375,7 +396,18 @@ def doom(t):
         pl = Place(kw, Xf, Yf, s)
         yaw = (c.yaw_of((x, 0, z), (0., -1.)) + 180) % 360 - 180
         look = float(np.clip(yaw if hy is None else (hy + 180) % 360 - 180, -60, 60)) / 34.
-        G = posed(kw, pl, j, yaw, hy, face_ex({}, look), 'doom')
+        make = lambda jj, tt: posed(kw, pl, jj, yaw, hy, face_ex({}, look), 'doom')
+        G = make(j, t)
+        G['J']['F']['t'] = t
+        cloth = K.CAST[kw].get('cloth')
+        if cloth:                                                       # his cloak follows his arms late: the pictures just before this one, in this shot
+            t0 = max(next(a for _, a, b in D.SHOTS if a <= t < b), t - 1.75)
+            run = []
+            for i in range(int(math.ceil(t0 * FPS - 1e-6)), int(round(t * FPS))):
+                q = make(D.pose_of('doom', i / FPS)[0], i / FPS)
+                q['J']['F']['t'] = i / FPS
+                run.append(q)
+            cloth(run + [G], fps=float(FPS))
         with cover.person(img, 'doom', c.depth((x, 2.0, z))):
             draw_flat(img, G, pl, breeze('doom', t) * 1.6)
     return ((x, 1.5, z), draw)
@@ -389,6 +421,16 @@ def people_at(t):
 
 
 # ------------------------------------------------------------------------------------------------ the ride
+def _tub(who):
+    """(left, right, top) of the car's inside at this rider's seat, in dots: below its rim nothing of them comes out through its sides (Sam, 19 Dec: "Doom's cloak is clipping through the sides")."""
+    import dumbsday_v2_coaster as DC
+    k = [q[0] for q in DC.CP.SEATS].index(who)
+    cs = DC.car_at(DC.CAR_OF[k], DC._NOW[0])
+    cam = DC.CO.camera(DC.CO.car(DC._NOW[0]), DC.CP._RUN['secs'])
+    a, b = (cam.P(tuple(DC.CO.car_point(cs, x, DC.CP.TOP, DC.CP.SEATS[k][2]))) for x in (-.78, .78))
+    return min(a[0], b[0]), max(a[0], b[0]), (a[1] + b[1]) / 2
+
+
 def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     """Stands in for cloth.person inside V2's own coaster drawing: the same seat, size, springs and wind, the flat person sat in it."""
     import cloth as CL
@@ -397,17 +439,22 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     s = float(np.mean(s))
     pl = Place(kw, X, Y + 928 * s, s)
     ex = face_ex(sp)
-    if str(sp.get('mouth')) in ('v:E', 'v:AI', 'v:O'):
-        ex['smile'] = max(ex.get('smile', 0), .45)                      # screaming with joy
-    ex.update(brow=.7, lids=1.2)
+    if who != 'doom':
+        ex.update(smile=.9, jaw=.85 + .8 * ex.get('jaw', 0), wide=.7, pucker=.5 * ex.get('pucker', 0))     # screaming with joy, wider as the take is
+        ex.pop('close', None)
+    ex.update(brow=1.6, lids=1.35, frown=0, worry=0, grin=1. if sp.get('mask_smile') else 0.)      # Doom's mask grins on the ride
+    import dumbsday_v2_coaster as DC
     G = posed(kw, pl, j, 0., None, ex, who, seated=True)
+    G['J']['F'].update(wind=.30, t=DC._NOW[0])
+    if K.CAST[kw].get('cloth'):
+        K.CAST[kw]['cloth']([G])
     if cloths:                                                          # the blown cape or cloak: V2's own cloth, behind him
         L = D.B.Local(D.SFLAT, X, Y + float(j.get('bob', 0.)) * s, s, 1) if hasattr(D.B, 'Local') else None
         if L is not None:
             red = [(c, U) for c, U in cloths if getattr(c, 'name', '') in ('cape', 'cloak', 'thor cape')]
             if red:
                 lay.alpha_composite(CL.layer(red, L, 0, lay.size, 'behind', pw=max(1., 4 * s)))
-    draw_flat(lay, G, pl, 0.)
+    draw_flat(lay, G, pl, 0., inside=_tub(who))
     if who == 'shangchi' and 'rings' not in K.CAST[kw].get('holds', ()):
         D.ring_glow(lay, Pts(G, pl), s, t)
     return None
