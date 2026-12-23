@@ -5,20 +5,14 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
 - **Rules that bite next:** 11, 38 and Statement Three (flat 2D), 41 (plain circle hands), 87 (notes), "Renders must report"
-- **Locked by Sam (23 Dec, "Otherwise proceed"):** script, shots, order, framings; shots 1 and 2's camera is his own change (row 15).
-- **Done (chat 8):** the whole film looked at, phone size and large. Two faults mended in patriot_christmas_talk.py and shots 3 and 7 redrawn: his clasped hands (elbow was in Santa's beard: `CHIN`, elbows down) and Santa's pat (it stopped short of him: `PAT`). Rows 16 and 17 seen right in the film. Cuts landed three frames late (rounded shot times) and the words of lines 6 and 7 flashed by (0.17 s): both mended in patriot_christmas.py (`shot_at`, `drawn_at`, `caption_at`; that caption timing goes when the recordings come). Shots 3, 6 and 7 redrawn here and put into the video; the drawings kept on the render chat's machine are out of date, so the next animatic draws the whole film afresh.
-- **Next (Opus, high; chat 9):** Sam answered animatic 1 in chat 7, 23 Dec: notes, not yet a yes. Rows 18 to 22 below are open, 23 waits for his voice. Mend all five, then a new animatic 2 to him; no final, and his recordings only after his clear yes.
-- **Animatic 1:** animatic 1 (76 s, notes/learn/patriot-christmas/animatic-1.mp4) sent to Sam in chat 8, 23 Dec; waiting for his Y or notes. blocks_look never finished on this film (over 30 minutes, stopped): looked at from sheets of the video instead.
-- **Looked at and fine:** the check flags in shots 4, 6, 7, 10, 11 (every hand whole, in front), the present changing hands, the chest tap, the counting, the cut from shot 1 to 2, the words on screen (never over a face), the word on the balaclava. Shot 10's low bend is the board Sam approved: he looks small there on purpose, so the glance passes over his head.
-- **After that:** Sam's clear yes or his notes. No final before his yes.
-- **Then:** his voice recordings; each line's row in patriot_christmas_lines.py gets `words` (heard starts, source/words.py), the shot lengths follow, the mouths, words on screen and moves follow by themselves; shot 1's `POINT`, `FACES`, `hit` and shots 8 and 9's `YANKS`, `HOPS`, `FALL`, `READ`, `TURN` are their own clocks: check them against the take.
-- **The code:** patriot_christmas.py (the film: `picture`, `animatic`, `check`), patriot_christmas_lines.py (every timing), patriot_christmas_talk.py (`s2` to `s12`, one function a shot), _shove.py, _leap.py, _fabric.py. A note on shot X: change it, then `python3 source/patriot_christmas.py animatic OUT.mp4 --redo X` (the other shots are kept in ~/.cache/patriot-christmas on the same machine).
-- **For the final:** film_engine.render is not wired in yet (the animatic has its own small render); 24 drawings a second only in shots 1 and 2, the rest on twos (`drawn_at`).
-- **Known, small:** flags on people overlapping where he shoves (looked: whole, in front); four kit tests out of date before this film (open_collar_from_the_side, back_neck_flares, back_head_ends_at_nape, side_collar_on_body); garment_photo_rule a known red.
-- **Needs Sam:** Y or notes on animatic 1; after his Y, his recordings. (His questions on the render chats, "Do you currently have two chats running this render?" and "What is the running task?", 23 Dec, were answered: one chat renders; the task was a leftover watcher, stopped.) The handover check's NOT READY lines (a camera for each shot, people_at or scene) stand: `cam_for` gives a view name and a place, not yet the form that check reads.
-- **Read:** notes/patriot-christmas-beats.md; the MAPs of patriot_christmas_lines.py and patriot_christmas_talk.py; guides/fix-pack.md for a note.
-- **Lost / Added:** Added: the end of the queue behind him at the take-off; Santa's hand on his belly for the laugh (shot 12).
-- **For Claude:** `gaze_dy` is a share, -1 to 1; The Patriot's narrowed eyes are `sly`/`squint`, his scowl into a shove `hate`; a negative `frown` is his pleading brow; `wide` only on comic moments. Facing right, his `L` arm is the one near us. Every question to Sam also sends a PushNotification.
+- **Locked by Sam (23 Dec):** script, shots, order, framings. His own changes since: shots 1 and 2 are one shot (row 18); shot 12 cuts closer for the last line only (row 21).
+- **Done (chat 9):** rows 18 to 22 mended in the code, looked at large and at phone size; the whole film's poses build with no fault.
+- **Next:** animatic 2 drawn whole in a Sonnet chat (`python3 source/patriot_christmas.py animatic notes/learn/patriot-christmas/animatic-2.mp4`; nothing kept from animatic 1 can be used), looked at by chat 9, sent to Sam with a push notification. No final before his clear yes.
+- **After his yes:** ask for his voice recordings; row 23 (the pace of the seated middle) waits for them. Each line's row in patriot_christmas_lines.py then gets `words` (source/words.py), the shot lengths follow; shot 1's `POINT`, `FACES`, `hit` and shots 8 and 9's `YANKS`, `HOPS`, `FALL`, `READ`, `TURN` are their own clocks.
+- **The code:** patriot_christmas.py (the film; `push`: the one camera of shots 1 and 2), patriot_christmas_lines.py (every timing; `LATE`), patriot_christmas_talk.py (`s2` to `s12`; `STAGE`: Santa's four faces; `ON_SANTA`: his eyes on him), _shove.py, _leap.py, _fabric.py. One shot again: `animatic OUT.mp4 --redo X` on the machine that drew it.
+- **For the final:** film_engine.render is not wired in yet; 24 drawings a second only in shots 1 and 2, the rest on twos (`drawn_at`).
+- **Known, small:** people overlapping where he shoves (looked: whole, in front); four kit tests out of date before this film; garment_photo_rule a known red. blocks_look never finishes on this film: do not run it. The handover check's NOT READY lines (a camera for each shot, people_at or scene) stand.
+- **For Claude:** every `look` is the picture's (- our left, + our right) whoever is turned which way; `gaze_dy` a share, -1 up to 1 down; a brow's slope: `frown` + pulls the inner end down, - lifts it (his pleading, Santa's worry); `wide` only on comic moments. Every question to Sam also sends a PushNotification.
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -127,11 +121,11 @@ Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sa
 | 15 | 1, 2 | the camera | "Initial camera: centre on crowd, P comes in from left, then it starts to follow along with him and follows with him in centre when he leaps" (23 Dec) | - | choice | no critique | fixed (chat 7): patriot_christmas_shove.cam_at (still on the crowd, picks him up over 1.1 s, then him in the middle), patriot_christmas_leap.cam_at (him in the middle to the lap); he now takes off from the queue's lane; clips sent 23 Dec |
 | 16 | 1 | 3.8 to 4.3 s | "I don't like the bit where he closes his eyes as he walks but the rest of the approach is great." (Sam, 23 Dec) | - | choice (my own idea, listed to him) | no critique | fixed (chat 7): eyes open and fixed ahead on "this is important" (patriot_christmas_shove.FACES); the rest of shot 1 is approved, leave it alone; seen next in animatic 1 |
 | 17 | 2 and on | all | "Have the employee continue to look concerned at the scene." (Sam, 23 Dec) | - | choice (the beat sheet had her pretend all is well) | no critique | fixed (chat 7): no fixed smile in shot 2 (patriot_christmas_leap.elf), and concerned, watching the two of them, in shots 3, 5, 7 and 12 (patriot_christmas_talk.elf); seen next in animatic 1 |
-| 18 | 1, 2 | the join | "I want shot one to two to be a continued shot." (Sam, 23 Dec, on animatic 1, typed in chat 7) | - | choice | no critique | open: no cut: the side camera (patriot_christmas_shove, view side) becomes the front one (patriot_christmas_leap, view wide) in one move while he stays in the middle, up to and through the leap (row 15 stands). He overlaps himself by a third of a second at today's cut: that goes. Both cameras look the same way, so it is a slide and a push-in |
-| 19 | 3 to 12 | his eyes | "I notice the Patriot doesn't look at Santa much. I think his eye acting isn't always right for the moment." (Sam, 23 Dec, on animatic 1, typed in chat 7) | - | no check compares who he talks to with where his eyes go | no critique | open: go through every line: whom he is speaking to, where his eyes should be, then set it. Cause to start from: in shots 6 and 11 his head is square to us (head_yaw=0) with `look` mostly 0, in 8 and 9 his body is too (yaw=0), so he talks to the viewer; Santa is on our left (`look` negative). Rows 10 and 13 were about how wide his eyes are and how much his face moves, not where he looks: not given before |
-| 20 | 3 to 12 | Santa's face | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Give Santa a clear build, from polite to worried to horrified to cross?") | - | none: his face was judged shot by shot, never as one line through the film | no critique | open: his parted lips and startled eyes are nearly the same from shot 4 to 11 (patriot_christmas_talk, the `sf` faces); four clear stages, readable at phone size |
-| 21 | 12 | the last line | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Cut closer to Santa for 'Get the f**k off my lap'? It changes a shot you've approved.") | - | choice | no critique | open: Sam unlocked this shot's framing for the last line only: a cut in to Santa after "little boy"; his cross face large, The Patriot still hugging beside him |
-| 22 | 9, 10 | the word | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Make the word on the balaclava bigger?") | - | none: no check reads a word on a prop at phone size | no critique | open: seen before (row 14 made it plainer, not bigger, and it was judged large, not at phone size); now bigger, and read at phone size before it is sent |
+| 18 | 1, 2 | the join | "I want shot one to two to be a continued shot." (Sam, 23 Dec, on animatic 1, typed in chat 7) | - | choice | no critique | fixed (chat 9): one camera (patriot_christmas.push, view "run"): it stays on him, and from the chair coming into sight (4.9 s) to the landing its lens and height glide from the queue framing to the chair framing; the third of a second he did twice is gone, so the film is that much shorter; Santa and she are the same drawing through the join. His acting and timing untouched |
+| 19 | 3 to 12 | his eyes | "I notice the Patriot doesn't look at Santa much. I think his eye acting isn't always right for the moment." (Sam, 23 Dec, on animatic 1, typed in chat 7) | - | no check compares who he talks to with where his eyes go | no critique | fixed (chat 9), and the cause was a tool: a person turned to our left is drawn mirrored, and the pupils were mirrored too, so every look set at Santa in shots 2, 3, 4, 5, 7, 11, 12 was drawn looking AWAY from him. Tool: views.screen_look (patriot_christmas.stand uses it for everyone; kittest look_goes_the_way_the_picture_needs). Then every line set by whom he speaks to: the list under "His eyes, line by line" |
+| 20 | 3 to 12 | Santa's face | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Give Santa a clear build, from polite to worried to horrified to cross?") | - | none: his face was judged shot by shot, never as one line through the film | no critique | fixed (chat 9): STAGE in patriot_christmas_talk: polite, worried, horrified (the colour goes from his face), cross (it comes back red). Tool: his white brows had no edge and slid under the hat fur, so they said nothing; now inked and over the fur (people_christmas.santa_cap, _brows_over). Read at a 70 px head. Added: the pale and the red face |
+| 21 | 12 | the last line | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Cut closer to Santa for 'Get the f**k off my lap'? It changes a shot you've approved.") | - | choice | no critique | fixed (chat 9): view "cross": the cut comes after "little boy" while he still smiles, the smile drops in close, then the line; the line now has its own words on screen |
+| 22 | 9, 10 | the word | "Your pick for all" (Sam, 23 Dec, chat 7: Y to "Make the word on the balaclava bigger?") | - | none: no check reads a word on a prop at phone size | no critique | fixed (chat 9): two rows, DICK over HEAD, on a slightly larger balaclava: each letter about twice as wide; read at 360 px and 240 px wide frames in shots 9 and 10. Seen before (row 14): it had been judged large, never at phone size |
 | 23 | 3 to 7 | the pace | "Your pick for all" (Sam, 23 Dec, chat 7: 1, wait, to "Tighten the seated middle now, or wait for your voice?") | - | choice | no critique | waiting: tightened when his recordings set the timing; the caption breaks too ("traitors" and the last line each on their own) |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
@@ -139,6 +133,35 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - Length: 162 words, 45 to 54 s of talking at his pace, about 70 s with the action.
 
 Screenplay and title: given 23 Dec 2026 (the film's start: kit tests, rule 90)
+
+
+## His eyes, line by line (note 19)
+| shot | the words or moment | he is speaking to, or thinking | his eyes |
+|---|---|---|---|
+| 2 | lands; "And what would you like for Christmas, young man?" | delighted, then all hope | out front for half a second, then on Santa to the end |
+| 3 | "I want you to stop the boats." | telling Santa his wish | on Santa, wide, the whole line |
+| 3 | "Erm, well, Christmas is about..." | listening, then not convinced | on Santa, narrowing on "giving" |
+| 4 | "Christmas is about Christ being King" | putting Santa right | on Santa; shut on "Christ" with the shake |
+| 4 | "and everything being white" | picturing it | up and out for a moment, back on Santa on "white" |
+| 4 | "look it up" | the tap | down to Santa's chest, then up into his eyes |
+| 5 | "naughty or nice this year?" | listening, a little guilty | on Santa; after the line, up and away, thinking |
+| 6 | "Well," | thinking | up; then on Santa from "sparked out" |
+| 6 | "police officers", "Baileys" | counting | a glance down at his counting hand, straight back to Santa |
+| 6 | "and I threw" | remembering | up |
+| 6 | "at the missus before I came here" | telling him, no shame | on Santa |
+| 6 | "so all in all" / "I've been bloody excellent" | weighing it / proud, to Santa | up / on Santa to the end, narrowing, pleased |
+| 7 | "Well, my boy ... smash the gangs." | hoping | on Santa, wider and wider |
+| 7 | "Aww." | let down | down and away: he can't look at him |
+| 7 | "But perhaps this would bring a smile" | what is it? is it for me? | the present, up to Santa on "smile", back to the present to take it |
+| 7 | the gasp | Christmas morning | the present, up at Santa, down at the present again |
+| 8 | "Oh my god," / "traitor." | the fabric / Santa | on it / on Santa, his head round to him |
+| 8 | "brand new" / "militant fascist balaclava?!" | lifting it / asking Santa | up at it / on Santa through the bounces |
+| 9 | the silence | reading | along the word, twice, narrowing |
+| 9 | "It says dickhead on it." | telling Santa, suspicious | only his eyes slide round to Santa and stay |
+| 10 | (the glance) | reading it again | down on it |
+| 11 | "I love it." / "This is the" / "best Christmas ever." | thanking Santa / the balaclava / Santa | on Santa / down at it / on Santa, wet |
+| 12 | "I am glad you like it, little boy." | happy | on Santa; shut in bliss through "Get the" |
+| 12 | "f**k off my lap." | none of it has gone in | gazing at Santa |
 
 ## Kit found at the start
 (kitfilm begin, 23 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)

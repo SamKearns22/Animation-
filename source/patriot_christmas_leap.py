@@ -139,7 +139,7 @@ def flight(t):
     if turn > 0:
         at['R'] = (_reach('R', .5, .8, 1.0), (.5, 1.0, -.2))
     return P.on_lap(turn, head_yaw=0 if turn > 0 else -45, x=x, d=d, up=h - P.LAP - SIT, lean=keys(u, (TURN, -2.0), (1.0, -7.0)), arms=at,
-                    shin=keys(u, (TURN, 62.0), (.8, 58.0), (1.0, 34.0)), front=4.6 if u < .8 else 4.8, shadow=max(.05, h - .5), **his_face(u))
+                    shin=keys(u, (TURN, 62.0), (.8, 58.0), (1.0, 34.0)), front=4.6 if u < .8 else 4.8, shadow=max(.05, h - .5), **dict(his_face(u), look=-.6 if turn < 0 else .5, gaze_dy=.5))
 
 
 LAPPED = {'L': (-15, 400, 150), 'R': (15, 400, 150)}
@@ -163,9 +163,9 @@ def face_landed(q):
     if q < .15:
         return dict(blink=True, frown=.07, brow_up=-.02)
     if q < 1.0:
-        return dict(wide=keys(q, (.15, .5), (.28, .9, 'out'), (.7, .7), (1.0, .25)), brow_up=.055, look=.35 if .55 < q else 0.0)
+        return dict(wide=keys(q, (.15, .5), (.28, .9, 'out'), (.7, .7), (1.0, .25)), brow_up=.055, look=-.75 * (q > .5), gaze_dy=.22 * (q > .5))
     a = smooth((q - 1.15) / .2)
-    return dict(look=-.65 * (q > 1.05), brow_up=.05 - .01 * a, frown=-.045 * a, wide=.25 + .05 * a, smile=.5 * a, blink=1.94 < q < 2.05)
+    return dict(look=-.75, gaze_dy=.22, brow_up=.05 - .01 * a, frown=-.045 * a, wide=.25 + .05 * a, smile=.5 * a, blink=1.94 < q < 2.05)
 
 
 SHOCK = .30                             # Santa sees him this long before he lands
@@ -187,9 +187,9 @@ def santa(t):
         rest = {'L': (-105, 418, 170), 'R': (105, 418, 170)}
         up = {'L': (-215, 70, 90), 'R': (215, 70, 90)}
         arms = {s: (tuple(m + (n - m) * a for m, n in zip(rest[s], up[s])), 'down' if a > .5 else 'out') for s in 'LR'}
-        calm = 1.2 * math.sin(2 * math.pi * t / 1.7)
+        calm = 1.2 * math.sin(2 * math.pi * on_one(t) / 1.7)
         return P.santa_sits(lean=-4 + calm * (1 - a) - 8 * a, arms=arms, look=-.8 if q < -SHOCK else -1.0, wide=.3 + .65 * a,
-                            smile=.6 * (1 - a), corners=.5 * (1 - a) - .4 * a, brow_up=.04 + .015 * a, tilt=-2.0 - 13 * a, mouth='v:O' if a > .5 else None)
+                            smile=1.0 * (1 - a), corners=1.5 * (1 - a) - .4 * a, brow_up=.03 + .02 * a, frown=-.02 - .07 * a, tilt=-2.0 - 13 * a, mouth='v:O' if a > .5 else None)
     f = bounce(q, .55, .55)                                # the fold: down hard, a long slow way back up
     lean = keys(q, (0, -8.0), (.10, 25.0, 'out'), (.42, 21.0), (1.15, 4.0), (1.9, -1.0))
     nod = keys(q, (0, -1.0), (.12, 4.4, 'out'), (.45, 3.4), (1.2, .6), (1.9, 0.0))
@@ -217,9 +217,9 @@ def elf(t):
     if a > .6:
         j['on_face'] = ('L', 'R')
     j['bob'] = 5 * bounce(q - .04, .16, 2.0)               # she starts
-    see = t > .4
+    k = smooth((t - .4) / .3)                              # she saw him coming in shot 1 (patriot_christmas_shove.waiting)
     if q < 1.75:
-        face = dict(wide=.35 + .55 * smooth((t - .4) / .3), brow_up=.03 + .02 * see, corners=-.3, look=-1.0 if see else -.3)
+        face = dict(wide=.85 + .05 * k, brow_up=.03 + .02 * k, corners=-.3, look=-1.0)
         if .72 < t:                                       # he goes over: her mouth falls open and her head follows him in
             face.update(look=-.8 if q < 0 else -.4, wide=.95, brow_up=.055, mouth='v:O')
     else:                                                  # her hands come down but she stays concerned, her eyes on the two of them (Sam, 23 Dec)
@@ -233,8 +233,8 @@ def queue(t):
     import patriot_christmas_shove as S
     then = S.when(X0) - UP + t
     c = cam_at(t)
-    return [S.grown(r, then) for r in S.QUEUE if r['x'] > -3.5 and abs(r['x'] + r['go'][0] - c) < 1.9] + \
-           [S.child(r, then) for r in S.KIDS if r['x'] > -3 and abs(r['x'] - c) < 1.5]
+    return [S.grown(r, then) for r in S.QUEUE if r['x'] > -3.5 and abs(r['x'] + r['go'][0] - c) < 2.4] + \
+           [S.child(r, then) for r in S.KIDS if r['x'] > -3 and abs(r['x'] - c) < 2.2]
 
 
 def his_x(t):
@@ -254,9 +254,15 @@ def actors(t):
     return queue(t) + [santa(t), patriot(t), elf(t)]
 
 
+def on_one(t):
+    """t on shot 1's clock (shots 1 and 2 are one shot)."""
+    import patriot_christmas_shove as S
+    return S.when(X0) - UP + t
+
+
 def picture(t):
     sink, rock = give(t)
-    return P.frame('wide', actors(t), at=cam_at(t), rock=rock, sink=sink)
+    return P.frame(P.push(on_one(t)), actors(t), at=cam_at(t), rock=rock, sink=sink)
 
 
 # ------------------------------------------------------------------------------------------------ to look at (any move of this film)

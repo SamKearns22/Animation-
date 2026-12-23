@@ -394,6 +394,7 @@ def _head(img, p, sp, t, hx, hy):
     FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0),
              sp.get('frown', 0.0) + kh.get('rest_frown', 0.0),   # Dumbsday (Reed): a firmer resting brow
              kh.get('brow_arch', 0.0), kh.get('brow_taper', 0.0), _peak(kh))
+    kh['_brows'] = _brow_edges(FF.brows, L, kh, sp)       # on the picture: a hat's fur may need them again over it (santa_cap)
     hide = (lambda v, least: tf.hidden_by_tip(0.0, v, least)) if tf is not None else (lambda v, least: False)
     if not hide(L['nose_y'], 0.12):                       # tipped far down, the nose and mouth go under the head
         FA.nose(p, FF.nose, L, skin, kh.get('nose'))
@@ -448,6 +449,16 @@ def _head(img, p, sp, t, hx, hy):
         if kh.get('kufi'):
             kufi_front(img, p, f, L, kh, sp)
     return fx
+
+
+def _brow_edges(f, L, kh, sp):
+    """Both brows' outlines where they are drawn (_head's own FA.brows, this head's size)."""
+    up, out = sp.get('brow_up', 0.0), []
+    for sg in (-1, 1):
+        u1 = up[0 if sg < 0 else 1] if isinstance(up, (tuple, list)) else up
+        uv = FA.brow_uv(L, kh.get('brow_thick', 0.05), u1, sp.get('frown', 0.0) + kh.get('rest_frown', 0.0), kh.get('brow_arch', 0.0), kh.get('brow_taper', 0.0), _peak(kh))
+        out.append(curve(f.pts([(sg * u, v) for u, v in uv]), 3))
+    return out
 
 
 def _tipped_front(sp, hx, hy):

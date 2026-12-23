@@ -51,3 +51,11 @@ people: santa 4.9
 ## view: side (side on along the queue: shot 1, the camera slides along x)
 camera: up 1.25, horizon 1040, lens 1280, at -7 0, facing 0
 people: patriot 3.6
+
+## view: run (shots 1 and 2 as one: starts as "side", its lens and height move to "wide" while he runs and leaps; patriot_christmas.push)
+camera: up 1.25, horizon 1040, lens 1280, at -7 0, facing 0
+people: patriot 3.6
+
+## view: cross (close on Santa, The Patriot hugging beside him: the last line of shot 12; Sam's Y, 23 Dec)
+camera: up 1.42, horizon 935, lens 8000, at -0.01 0, facing 0
+people: santa 4.9

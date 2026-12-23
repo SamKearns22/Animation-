@@ -22,13 +22,14 @@ sys.path.insert(0, HERE)
 import mouths as MO                    # noqa: E402
 
 COMMA, STOP = .17, .34                  # the breath after a comma, after a full stop
-LENGTH = [('1', 5 + 2 / 3), ('2', 6.5), ('3', 7.75), ('4', 5.0), ('5', 3.75), ('6', 10.0), ('7', 12.0), ('8', 5.75), ('9', 5.25),
+LENGTH = [('1', 5 + 2 / 3), ('2', 6.5 - 1 / 3), ('3', 7.75), ('4', 5.0), ('5', 3.75), ('6', 10.0), ('7', 12.0), ('8', 5.75), ('9', 5.25),
           ('10', 2.25), ('11', 4.75), ('12', 7.0)]
 SHOTS = []
 for _n, _l in LENGTH:
     _t = SHOTS[-1][2] if SHOTS else 0.0
     SHOTS.append((_n, round(_t, 4), round(_t + _l, 4)))
 DUR = SHOTS[-1][2]
+LATE = {'2': .3207}                     # shot 2 carries shot 1 straight on (no cut): its own clock is already here when it begins
 
 LINES = [
     dict(shot='1', who='patriot', text='Out of the way. Move, traitors. This is important.', words=[.72, .84, .94, 1.08, 2.40, 2.80, 3.84, 3.98, 4.10], end=4.60),
@@ -47,8 +48,8 @@ LINES = [
          words=[1.50, 1.67, 1.83, 2.25, 2.92, 3.0, 3.1, 3.17, 3.42, 3.75, 4.08, 4.50], end=5.25),
     dict(shot='9', who='patriot', text='It says dickhead on it.', words=[3.08, 3.25, 3.58, 4.17, 4.29], end=4.50),
     dict(shot='11', who='patriot', text='I love it. This is the best Christmas ever.', at=.55, pace=.26, stress=('love', 'best', 'ever.')),
-    dict(shot='12', who='santa', text='Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap.', sub='Ho ho ho! I am glad you like it, little boy. Get the f**k off my lap.',
-         at=.45, pace=.20, stress=('glad', 'boy.', 'fuck', 'lap.'), slow={'Ho': .30, 'ho': .30, 'ho!': .32}, wait={'boy.': .75}),
+    dict(shot='12', who='santa', text='Ho ho ho! I am glad you like it, little boy.', at=.45, pace=.20, stress=('glad', 'boy.'), slow={'Ho': .30, 'ho': .30, 'ho!': .32}),
+    dict(shot='12', who='santa', text='Get the fuck off my lap.', sub='Get the f**k off my lap.', at=4.43, pace=.20, stress=('fuck', 'lap.')),      # a cut in to him first (note 21)
 ]
 
 
@@ -132,7 +133,7 @@ def film_lines():
     at = {s: a for s, a, _ in SHOTS}
     out = []
     for ln in LINES:
-        o = at[ln['shot']]
+        o = at[ln['shot']] - LATE.get(ln['shot'], 0.0)
         out.append(dict(n=ln['n'], who=ln['who'], text=ln['text'], start=o + ln['start0'], end=o + ln['end0'], _dur=ln['end0'] - ln['start0'],
                         words=[(o + a, o + b) for a, b in ln['laid']], **({'sub': ln['sub']} if 'sub' in ln else {})))
     return out
