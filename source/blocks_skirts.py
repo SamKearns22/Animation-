@@ -263,6 +263,12 @@ def cloth(S, G):
             t = np.linspace(0, 2 * np.pi, 40)
             ring = lambda c_, r_: np.asarray(c_) + r_ * np.stack([np.cos(t), np.sin(t)], 1)
             m = m | q | S.poly(cv2.convexHull(np.vstack([ring(H + [-.05 * k * g, -.03 * un], un * .97 + ease * .5), ring(H, un * .97)]).astype(np.float32))[:, 0])
+        if lift > .5:                                                  # one easy line down his back to the seat: no lump of cloth behind him
+            behind = S.poly([(H[0], H[1] + .30 * k), (H[0] - g * .6 * k, H[1] + .30 * k), (H[0] - g * .6 * k, H[1] - .4 * k), (H[0], H[1] - .4 * k)])
+            r_ = int(.035 * k * S.px)
+            c_ = FL._close(m | (G['torso'] if G.get('torso') is not None else m), .22 * k * S.px)
+            c_ = cv2.morphologyEx(c_, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2)) & S.poly([(H[0] - .6 * k, FL.body(G, [(0, .06)])[0][1]), (H[0] + .6 * k, FL.body(G, [(0, .06)])[0][1]), (H[0] + .6 * k, yb_ - .003 * k), (H[0] - .6 * k, yb_ - .003 * k)])
+            m = np.where((behind > 0) & (c_ > 0), 255, m).astype(np.uint8)
     m = FL._close(m, .012 * k * S.px)
     edge = None
     if not c.get('tuck', True):

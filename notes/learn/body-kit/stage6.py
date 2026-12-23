@@ -96,7 +96,8 @@ def drive(who):
     return go
 def sitdown(who,v):
     def go(n):
-        F=RL.ready('sit',who)[3]; m=int(np.argmin([f['root'][1] for f in F]))+14; F=F[max(0,m-44):m]; F=F+[F[-1]]*(n-len(F)); G=FL.track(who,F,view=v); return [(who,G,0,FL.seat_of(G[int(np.argmin([f['root'][1] for f in F]))]))]
+        F=RL.ready('sit',who)[3]; y=np.array([f['root'][1] for f in F]); on=np.nonzero(y<y.min()+.035)[0][0]+16; F=F[max(0,on-n+14):on]; F=F+[F[-1]]*(n-len(F))
+        G=FL.track(who,F,view=v); return [(who,G,0,FL.seat_of(G[-1]))]
     return go
 CLIP=[(60,walkers([('d_slim',-.55),('d_heavy',.55)],'right',1.),'Dresses, walking'),(54,walkers([('g_8',-.35),('k_hourglass',.35)],'front',1.),'Walking to us'),(66,sitdown('d_pear','right'),'Sitting down in a dress'),
       (120,acts('m_heavy','front',[(0,{}),(1.0,'folded'),(2.4,'thinking'),(3.9,'hips')]),'Arms folded, hand to the chin, hands on hips'),(44,acts('w_full','front',[(0,'read')],{'R':dict(kind='paper')}),'Reading a paper'),(60,acts('boy_8','front',[(0,{}),(.9,'shrug'),(2.1,{})]),'A shrug'),
@@ -131,4 +132,11 @@ def clip(out,m=5):
     if q: q.stdin.close(); q.wait()
     else: Image.fromarray(np.vstack([np.hstack(r[a:a+m]) for a in range(0,len(r),m)])).save(out,quality=92)
     print(out,len(J))
-if __name__=='__main__': sheet(sys.argv[2]) if sys.argv[1]=='sheet' else clip(sys.argv[2],*map(int,sys.argv[3:]))
+def redo(out,k):
+    """One shot of a finished clip drawn again and put back in its place."""
+    a=sum(CLIP[i][0]//2 for i in range(k)); n=CLIP[k][0]//2; tmp='/tmp/bk/redo'; os.makedirs(tmp,exist_ok=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',out,tmp+'/%04d.png'],check=True)
+    with ProcessPoolExecutor(4) as ex:
+        for j,f in enumerate(ex.map(frame,[(k,2*i) for i in range(n)],chunksize=4)): Image.fromarray(f).save(f'{tmp}/{a+j+1:04d}.png')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-r','12','-i',tmp+'/%04d.png','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True); print(out,a,n)
+if __name__=='__main__': redo(sys.argv[2],int(sys.argv[3])) if sys.argv[1]=='redo' else sheet(sys.argv[2]) if sys.argv[1]=='sheet' else clip(sys.argv[2],*map(int,sys.argv[3:]))
