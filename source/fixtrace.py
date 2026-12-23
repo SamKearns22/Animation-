@@ -23,8 +23,10 @@ def take():
     return out
 
 
-def beard(p, f, skin, colour, kind):
-    """A solid (turnhead) head with a beard, as drawn by facehouse_b: its outline on the frame and sample points."""
+def beard(p, f, skin, colour, kind, grows=None, grid=None):
+    """A solid (turnhead) head with a beard, as drawn by facehouse_b: its outline on the frame and sample points.
+    grows, grid (short_beard on the solid head): the beard's upper edge round the head and the head's own surface; from
+    them, which outline points the beard should cover ('covers') and the bare cheeks above it ('cheeks')."""
     try:
         import turnhead as TH
         k = 1080.0 / p.img.size[0]
@@ -32,7 +34,27 @@ def beard(p, f, skin, colour, kind):
         sil = [(*P(x, y), round(float(v), 3), part) for x, y, v, part in TH.silhouette(f)]
         at = lambda u, v: P(*f.at(u, v))
         top, chin = at(0.0, 0.0), at(0.0, 1.0)
-        REC.append(dict(kind=kind, who=WHO[0], skin=[int(c) for c in skin[:3]], beard=[int(c) for c in colour[:3]],
+        more = {}
+        if grows is not None:
+            import numpy as np
+            ps, rows, G, faces = grid
+            flat, edge, covers = G.reshape(-1, 2), grows(ps), []
+            for x, y, v, part in TH.silhouette(f):         # each outline point: the nearest point of the head's surface
+                i, j = divmod(int(np.argmin(((flat - (x, y)) ** 2).sum(1))), len(ps))
+                covers.append(bool(rows[i] >= edge[j] + 0.045))
+            bare = []
+            for sg in (-1, 1):                              # each cheek: from beside the nose to in front of the ear
+                js = [j for j in range(len(ps) - 1) if 26 <= sg * ps[j] <= 64]
+                up, dn = [], []
+                for j in js:
+                    a, b = np.searchsorted(rows[:-1], (max(0.40, 0.53 - 0.004 * abs(ps[j])), edge[j] - 0.03))
+                    if b > a and faces[a, j] and faces[b, j]:
+                        up.append(P(*G[a, j]))
+                        dn.append(P(*G[b, j]))
+                if len(up) > 2:
+                    bare.append(up + dn[::-1])
+            more = dict(covers=covers, cheeks=bare)
+        REC.append(dict(more, kind=kind, who=WHO[0], skin=[int(c) for c in skin[:3]], beard=[int(c) for c in colour[:3]],
                         sil=sil, fh=round(math.hypot(chin[0] - top[0], chin[1] - top[1]), 2),
                         skin_at=[at(u, v) for u in (-0.18, 0.0, 0.18) for v in (0.30, 0.40)],
                         beard_at=[at(u, v) for u in (-0.12, 0.0, 0.12) for v in (0.90, 0.95)],
@@ -79,13 +101,15 @@ def eye(p, who_closed, opening, iris, lid_c):
         pass
 
 
-def light(img, lines, reach, level):
+def visored(who):
+    """A visor covers this person's eyes: their eye records say nothing about what is seen."""
+    REC[:] = [h for h in REC if not (h.get('kind') == 'eye' and h.get('who') == who)]
+
+
+def light(img, lines, reach, level, colour):
     """A glow (kit.glow): its middle, its reach and strength on the 1080 frame (fixcheck's 'soft_light')."""
-    if WHO[0] is None and not ON[0]:
-        return
     k = 1080.0 / img.size[0]
-    pts = [q for ab in lines for q in ab]
-    REC.append(dict(kind='light', who=WHO[0], at=[round(sum(q[i] for q in pts) / len(pts) * k, 1) for i in (0, 1)],
+    REC.append(dict(kind='light', who=WHO[0], colour=[int(c) for c in colour[:3]], lines=[[[round(c * k, 1) for c in q] for q in ab] for ab in lines],
                     reach=round(reach * k, 1), level=round(float(level), 3)))
 
 
@@ -101,6 +125,8 @@ def rotate(n0, deg, centre, width):
             h['sil'] = [(*turn(q[0], q[1]), q[2], q[3]) for q in h['sil']]
             h['skin_at'] = [turn(*q) for q in h['skin_at']]
             h['beard_at'] = [turn(*q) for q in h['beard_at']]
+        if 'cheeks' in h:
+            h['cheeks'] = [[turn(*q) for q in c] for c in h['cheeks']]
         if 'poly' in h:
             h['poly'] = [turn(*q) for q in h['poly']]
         if 'feet' in h:

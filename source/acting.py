@@ -1146,6 +1146,8 @@ def person(desc, film, key, t):
     hy = j.pop('head_yaw', None)
     if not any(kl['ch'] == 'head_yaw' for kl in b['keys']):     # the film's own keys win (Dumbsday lessons 4)
         hy = _listen(desc, film, shot, who, t, hy)
+    if any(kl['ch'] == 'head_yaw' for kl in b['keys']) or 'listening' not in (b.get('row') or 'listening'):
+        sp['alive_head'] = False                  # (alive.py) their own keys, or their own line: only the breath is added
     hy = hy if hy is not None and abs(hy) > 0.5 else None
     if mark is None:
         mark = film['mark'](shot, who)

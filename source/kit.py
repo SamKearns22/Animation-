@@ -83,7 +83,7 @@ def glow(img, lines, reach, colour, level=1.0, falls=1.6):
     a[..., :3] = 255 - (255 - a[..., :3]) * (1 - g[..., None] * np.array(colour[:3], np.float32) / 255)
     img.paste(Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), part.mode), box)
     import fixtrace
-    fixtrace.light(img, lines, reach, level)
+    fixtrace.light(img, lines, reach, level, colour)
 
 
 def feet_shadow(img, cam, x, y, s, stance=0.0, alpha=0.28):

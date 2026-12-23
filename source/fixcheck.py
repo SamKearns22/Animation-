@@ -171,9 +171,15 @@ def beard_edge(img, tr, prm):
     inside = _poly_mask([tuple(p) for p in xy], box)
     for ear in tr.get('_ears', []):              # an ear is skin by rights (drawn over the head turned)
         inside &= ~_poly_mask([tuple(q) for q in ear], box)
-    low = [(q[0] - x0, q[1] - y0) for q in sil if q[3] == 'bottom' or q[2] >= v_top]
+    covers = tr.get('covers') or [q[3] == 'bottom' or q[2] >= v_top for q in sil]   # (22 Dec: the beard's own edge round
+    low = [(q[0] - x0, q[1] - y0) for q, c in zip(sil, covers) if c]     # the head: above it the outline is bare cheek)
     line = Image.new('L', (x1 - x0, y1 - y0), 0)
-    ImageDraw.Draw(line).line(low, fill=1, width=1)
+    if tr.get('covers'):
+        for (a, ca), (b, cb) in zip(zip(sil, covers), zip(sil[1:], covers[1:])):
+            if ca and cb:
+                ImageDraw.Draw(line).line([(a[0] - x0, a[1] - y0), (b[0] - x0, b[1] - y0)], fill=1, width=1)
+    elif len(low) > 1:
+        ImageDraw.Draw(line).line(low, fill=1, width=1)
     # each run of the outline below v_top is drawn on its own (the far side down, the near side up): no chord
     # across the face where the list wraps
     import scipy.ndimage as ND
@@ -183,6 +189,16 @@ def beard_edge(img, tr, prm):
     d = ND.distance_transform_edt(~line)
     w = max(2.5, float(prm.get('band', 0.06)) * fh)
     band = inside & (d <= w)
+    if tr.get('covers'):                          # the slim sideburn beside the ear: its own width only, the cheek is bare
+        jaw = Image.new('L', (x1 - x0, y1 - y0), 0)
+        for (a, ca), (b, cb) in zip(zip(sil, covers), zip(sil[1:], covers[1:])):
+            if ca and cb and (a[2] >= 0.74 or a[3] == 'bottom'):
+                ImageDraw.Draw(jaw).line([(a[0] - x0, a[1] - y0), (b[0] - x0, b[1] - y0)], fill=1, width=1)
+        jaw = np.asarray(jaw, bool)
+        dj = ND.distance_transform_edt(~jaw) if jaw.any() else np.full(d.shape, 1e9)
+        band = inside & ((dj <= w) | (d <= max(1.5, 0.015 * fh)))
+        for c in tr.get('cheeks', []):
+            band &= ~_poly_mask([tuple(q) for q in c], box)
     crop = img[y0:y1, x0:x1].astype(np.float32)
     skin = _median_at(img, tr['skin_at'])
     beard = _median_at(img, tr['beard_at'])
@@ -215,12 +231,136 @@ def beard_edge_hit(m, prm):
     return m['big'] >= int(prm.get('min_blob', 6)) or m['n'] >= float(prm.get('min_frac', 0.04)) * max(1, m['band'])
 
 
+def beard_high(img, tr, prm):
+    """Beard on the bare cheeks (Sam, 22 Dec: "Thor's sideburns go up to his eyes which can't be right"): the share of
+    the cheek between the eye's height and the beard's edge, beside the nose round to the ear, in the beard's colour."""
+    if tr.get('error') or 'cheeks' not in tr:
+        return dict(err=tr.get('error', 'the head did not say where its cheeks are'))
+    skin, beard = np.array(tr['skin'], np.float32), np.array(tr['beard'], np.float32)
+    box = _box_of([q for c in tr['cheeks'] for q in c], img, 6)
+    if box is None:
+        return dict(off=True)
+    x0, y0, x1, y1 = box
+    crop = img[y0:y1, x0:x1].astype(np.float32)
+    seen = _median_at(img, tr['skin_at'])
+    if seen is None:
+        return dict(err='samples off the frame')
+    beard = beard * (seen.sum() / max(1.0, skin.sum()))            # the film's light on both
+    way = beard - seen
+    along = ((crop - seen) @ way) / float(way @ way)               # 0 his skin, 1 the beard's own colour
+    off = np.linalg.norm(crop - seen - along[..., None] * way, axis=-1)
+    hair = (along > 0.35) & (along < 1.25) & (off < 26)
+    best, mask = 0.0, np.zeros(crop.shape[:2], bool)
+    for c in tr['cheeks']:
+        m = _poly_mask([tuple(q) for q in c], box)
+        if m.sum() < 30:
+            continue
+        best = max(best, float((hair & m).sum()) / m.sum())
+        mask |= hair & m
+    return dict(n=int(mask.sum()), share=round(best, 3), box=box, mask=mask)
+
+
+def _box_of(pts, img, pad):
+    a = np.array(pts, float).reshape(-1, 2)
+    if not len(a):
+        return None
+    x0, y0 = max(0, int(a[:, 0].min()) - pad), max(0, int(a[:, 1].min()) - pad)
+    x1, y1 = min(img.shape[1], int(a[:, 0].max()) + pad), min(img.shape[0], int(a[:, 1].max()) + pad)
+    return (x0, y0, x1, y1) if x1 - x0 > 3 and y1 - y0 > 3 else None
+
+
+def eye_open(img, tr, prm):
+    """An eye that is not blinking must show its white or its iris on a phone (V2 point 1, Sam's Y, 22 Dec): the tallest
+    unbroken run, down the picture, of dots that are neither ink nor the lid's skin, inside the eye's own opening."""
+    if tr.get('closed'):
+        return dict(off=True)
+    box = _box_of(tr['poly'], img, 4)
+    if box is None:
+        return dict(off=True)
+    x0, y0, x1, y1 = box
+    crop = img[y0:y1, x0:x1].astype(np.float32)
+    lum = crop @ np.array([0.299, 0.587, 0.114], np.float32)
+    sat = crop.max(-1) - crop.min(-1)
+    # how much white or iris each column of dots adds up to (part dots count as parts: eyes are 2 to 6 dots tall)
+    white = np.clip((lum - 60) / 100, 0, 1) * np.clip((78 - sat) / 30, 0, 1)
+    white *= np.clip(np.linalg.norm(crop - np.array(tr['lid'], np.float32), axis=-1) / 22 - 0.7, 0, 1)   # not a pale lid
+    ir = np.array(tr['iris'], np.float32)
+    iris = np.clip(1.6 - np.linalg.norm(crop - ir, axis=-1) / 40, 0, 1) if ir.max() - ir.min() > 30 or ir.max() > 90 else 0 * lum
+    show = np.maximum(white, iris) * _poly_mask([tuple(q) for q in tr['poly']], box)
+    cols = np.sort(show.sum(0))[::-1]
+    tall = float(cols[:3].mean())                                  # three dots wide at least
+    return dict(n=round(max(0.0, float(prm.get('dots', 1.6)) - tall), 2), tall=round(tall, 2), box=box, mask=show > 0.5)
+
+
+def grounded(img, tr, prm):
+    """A shadow where he stands (V2 point 3): the ground right beside each foot against the same ground further out."""
+    x, y, w, h = tr['pool']
+    q, H, W = tr['unit'], img.shape[0], img.shape[1]
+    lum = img.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+
+    def patch(cx, cy):
+        r = max(2, int(9 * q))
+        a, b = int(cx), int(cy)
+        return lum[b - r // 2:b + r // 2 + 1, a - r:a + r + 1] if r <= a < W - r and r <= b < H - r else None
+    got = []
+    for fx, fy in tr['feet']:                                   # just below the shoe, and as far again past the pool
+        near, far = patch(fx, fy + 26 * q), [patch(fx + sg * 2.4 * w, fy + 26 * q) for sg in (-1, 1)]
+        far = [np.median(f) for f in far if f is not None]
+        if near is not None and far:
+            got.append(1 - float(np.median(near)) / max(1.0, float(np.median(far))))
+    if not got:
+        return dict(off=True)
+    dark = max(got)
+    return dict(n=max(0, round(100 * (float(prm.get('dark', 0.08)) - dark))), dark=round(dark, 3),
+                box=_box_of([(x - 1.3 * w, y - 4 * h), (x + 1.3 * w, y + 2 * h)], img, 2) or (0, 0, W, H))
+
+
+def soft_light(img, tr, prm):
+    """No disc round a light (V2 point 4): ring by ring out from the light, the share of the way round where the picture
+    just inside the ring is the picture just outside it with the light's colour laid flat over it (a disc's rim, all
+    round at one distance). A light that falls away softly changes too little from ring to ring to count."""
+    R = tr['reach']
+    cx, cy = np.array(tr['lines'], float).reshape(-1, 2).mean(0)
+    c = np.array(tr.get('colour', (200, 228, 255)), np.float32)
+    box = _box_of([(cx, cy)], img, int(R) + 2)
+    if any(a != b for a, b in tr['lines']) or box is None or R < 12 or not (0 <= cx < img.shape[1] and 0 <= cy < img.shape[0]):
+        return dict(off=True)
+    import cv2
+    soft = cv2.blur(img[box[1]:box[3], box[0]:box[2]].astype(np.float32), (3, 3))
+    an = np.linspace(0, 2 * math.pi, 72, endpoint=False)
+
+    def ring(r):
+        x, y = np.round(cx + r * np.cos(an) - box[0]).astype(int), np.round(cy + r * np.sin(an) - box[1]).astype(int)
+        ok = (x >= 0) & (y >= 0) & (x < soft.shape[1]) & (y < soft.shape[0])
+        return soft[np.clip(y, 0, soft.shape[0] - 1), np.clip(x, 0, soft.shape[1] - 1)], ok
+    best, at = 0.0, 0
+    rs = np.arange(max(9.0, 0.06 * R), max(12.0, 0.75 * R), 1.0)   # (past the bright thing itself)
+    for r in rs:
+        (a, oa), (b, ob) = ring(r - 2.5), ring(r + 2.5)
+        way = c - b
+        k = ((a - b) * way).sum(1) / np.maximum(1.0, (way ** 2).sum(1))
+        off = np.linalg.norm(a - b - k[:, None] * way, axis=1)
+        hit = (k > float(prm.get('least', 0.045))) & (k < 0.5) & (off < 9) & oa & ob
+        sh = float(hit.sum()) / max(24, int((oa & ob).sum()))
+        if sh > best:
+            best, at = sh, int(r)
+    return dict(n=round(100 * best), rim=round(best, 3), at=at, box=box)
+
+
 # A detector: measure(img, trace_head, params) -> dict (err=... when it cannot see), hit(m, params) -> bool, the
 # number compared before/after ('n'), and which traced kind it reads. New kinds go here (rule 6: a note a tool could
 # have caught becomes a detector here, kept for every later film).
 DETECTORS = {
     'beard_edge': dict(measure=beard_edge, hit=beard_edge_hit, score='n', trace='short',
                        about='skin showing inside a beard\'s edge (jaw, chin, sideburns)'),
+    'beard_high': dict(measure=beard_high, hit=lambda m, p: m['share'] >= float(p.get('share', 0.12)), score='share',
+                       trace='short', about='beard climbing the cheeks above its proper edge'),
+    'eye_open': dict(measure=eye_open, hit=lambda m, p: m['n'] > 0, score='n', trace='eye',
+                     about='an eye too shut to read on a phone, not in a blink'),
+    'grounded': dict(measure=grounded, hit=lambda m, p: m['n'] > 0, score='n', trace='ground',
+                     about='a standing, crouching or kneeling person with no shadow under them'),
+    'soft_light': dict(measure=soft_light, hit=lambda m, p: m['rim'] >= float(p.get('rim', 0.4)), score='n', trace='light',
+                       anyone=True, about='a glow with a hard rim (a disc)'),
     'look': dict(measure=None, hit=None, score=None, trace=None,
                  about='no measurement yet: a fresh helper looks at the before/after sheet with Sam\'s words'),
 }
@@ -244,7 +384,11 @@ def measure(film, note, img, t):
     if img is None:
         return dict(err='no frame')
     det = DETECTORS[note['detector']]
-    hs = heads(film, t, note['who'], det['trace'])
+    if det.get('anyone'):                         # not a person's: every light of the frame
+        tr = trace_at(film, t)
+        hs = None if tr is None else [h for h in tr if h.get('kind') == det['trace']]
+    else:
+        hs = heads(film, t, note['who'], det['trace'])
     if hs is None:
         return dict(err='no trace for this frame (probe it, or render it)')
     if not hs:
@@ -312,7 +456,7 @@ def sheet(out, rows, title):
 def _film(film):
     sys.path.insert(0, HERE)
     import importlib
-    return importlib.import_module(film)
+    return importlib.import_module(film.replace('-', '_'))
 
 
 def _probe_one(args):
@@ -420,7 +564,8 @@ def cmd_proves(film, nid):
     found = [t for t, m in res.items() if m.get('hit')]
     for t, m in sorted(res.items()):
         print(f'  {t:7.3f} s: ' + (m['err'] if 'err' in m else 'not in shot' if m.get('off') else
-                                     f"{m['n']} skin px in a band of {m['band']} (biggest patch {m['big']})"
+                                     (f"{m['n']} skin px in a band of {m['band']} (biggest patch {m['big']})" if 'band' in m else
+                                          ', '.join(f'{k} {v}' for k, v in m.items() if k not in ('mask', 'box', 'hit')))
                                      + (' FOUND' if m.get('hit') else ' not found')))
     note['proved'] = dict(video=note['video'], found=found, numbers={str(t): _slim(m) for t, m in res.items()})
     note['state'] = 'open' if found else 'detector-misses'

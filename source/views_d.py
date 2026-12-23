@@ -362,6 +362,10 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     LAST_TURNED.clear()                           # R7 chat 10: turned_curves_fault reads this person's only
     import limbs
     joints = BS.fit_pose(sp, joints, sys.modules['views'], B)   # R1 step 2 (new films): legs under the hem, arms round the body
+    import alive
+    import fixtrace
+    if fixtrace.WHO[0] is not None and sp.get('mask') is None:   # a film's person: breathing, blinking, glancing (V2 point 2)
+        sp, joints, head_yaw = alive.live(sp, joints or standing(sp), head_yaw, yaw, t, fixtrace.WHO[0])
     ground_shadow(img, cam, x, y, s, sp, joints or standing(sp), yaw)
     if BEFORE_BODY[0] is not None:                # a thing of his own to go behind him (a tail) is masked by what his body
         BEFORE_BODY[0] = img.copy()               # paints from here on: his shadow is ground, not body

@@ -1150,6 +1150,8 @@ def head_faults(sp):
 
 def install(cast):
     """Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person)."""
+    import alive
+    alive.ORDER[:] = [w for w in cast if isinstance(w, str)]   # one glance turn each
     import people_parts as PP
     TC = PP.B                                    # the engine holds each look's head and torso (HEADS, TORSOS)
     import people_famous as PF

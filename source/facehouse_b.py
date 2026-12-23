@@ -686,7 +686,7 @@ def solid_beard(p, f, L, skin, bd, seed):
                 right = [(tuple(P[r, j + 1]) if r >= len(vs) or vs[r] > top[j + 1] else at(j + 1, top[j + 1])) for r in range(i, k + 1)]
                 p.poly(left + right[::-1], fill, None)
                 i = k
-    return line
+    return line, (ps, rows, P, faces)
 
 
 def short_beard(p, f, L, skin, bd, seed=67, ink=True):
@@ -699,9 +699,6 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     col = tuple(int(c) for c in bd['colour'])
     must = tuple(int(c) for c in (bd.get('moustache') or col))
     turned = hasattr(f, 'th')
-    if turned and getattr(f, 'tipped', False):
-        import fixtrace                                   # fixcheck.py (Sam, 21 Dec): where this head is, for the
-        fixtrace.beard(p, f, skin, col, 'short')          # beard checks run on every fix before it is sent
     ny, l0, l13, l17, mw, nw = L['nose_y'], L['lip0'], L['lip13'], L['lip17'], L['mw'], L['nw']
     o = face_outline(L)
     n = len(o)
@@ -741,7 +738,9 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     edge_c, body_c = blend(col, skin, 0.45), blend(col, skin, 0.16)
     edge, grows = [], None
     if solid:
-        grows = solid_beard(p, f, L, skin, bd, seed)
+        grows, grid = solid_beard(p, f, L, skin, bd, seed)
+        import fixtrace                                   # fixcheck.py (Sam, 21 Dec): where this head is, for the
+        fixtrace.beard(p, f, skin, col, 'short', grows, grid)   # beard checks run on every fix before it is sent
         edge = [(q[0], q[1]) for q in TH_sil(f) if q[2] >= 0.45 or q[3] == 'bottom']
     else:
         shape = low + FA.tufts(top, 0.009, 0.014, out=1.0, seed=seed + 1)
@@ -1204,6 +1203,8 @@ def _seen(f, uvs, least=0.04):
 def visor(p, f, L, kh):
     """Cyclops' visor: one ruby lens wrapped across both eyes from temple to temple, a dark metal frame round it,
     a lighter glint along the top, the strap back over each ear. Hides the eyes (they are drawn first, under it)."""
+    import fixtrace
+    fixtrace.visored(fixtrace.WHO[0])
     col = tuple(kh.get('visor_c', (200, 28, 44)))
     frame = (70, 66, 74)
     ew, ey = L['ew'], L['eye_y']
@@ -1249,7 +1250,7 @@ def headband(p, f, L, kh, hc=None):
             return f(f.wrap(v, d), v) if hasattr(f, 'wrap') else f(_face_u(L, v) * math.sin(math.radians(d)), v)
         import turnhead as TH
         x, z = f.ring(d, v)
-        g = 1.015 + out + 0.075 * min(max((abs(d) - 48) / 18.0, 0.0), 1.0)
+        g = 1.015 + out + 0.13 * min(max((abs(d) - 48) / 22.0, 0.0), 1.0)
         X, Y, _ = f.screen3(float(x) * g, v, float(z) * g)
         return f.cx + X * TH.H, f.top + Y * TH.H
     seen = (lambda d, v: f.facing(d, v) > 0.0) if solid else (lambda d, v: abs(d) <= 90)

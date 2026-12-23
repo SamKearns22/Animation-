@@ -1187,6 +1187,13 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
             if len(run) < 10:
                 continue
             if kind != 'part':
+                q = np.array(run)[::3]                    # a line that doubles back on itself is a scribble (the
+                st = np.diff(q, axis=0)                   # smudge itself): it ends at its first turn back
+                back = np.nonzero((st[1:] * st[:-1]).sum(1) < 0)[0]
+                if len(back):
+                    run = run[:3 * int(back[0]) + 1]
+                    if len(run) < 10:
+                        continue
                 cells = [(int(b - y0) // gap, int(a - x0) // gap) for a, b in run]
                 free = [not taken[c] for c in cells]
                 best, i0 = (0, 0), None                   # its longest clear stretch
