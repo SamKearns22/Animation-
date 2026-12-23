@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import ledger  # noqa: E402
+import meter  # noqa: E402
 
 DOC = os.path.join(ROOT, 'notes', 'process-breakdown.md')
 KINDS = os.path.join(ROOT, 'notes', 'ledger', 'kinds.tsv')
@@ -137,8 +138,9 @@ def build(ledger_dir=None, kinds_path=KINDS, notes_dir=None, today=None):
                      'first': min(dates), 'last': max(dates),
                      'week': sum(_cost(c) for _, c in rows if c['date'] >= week_ago)})
     proc.sort(key=lambda r: -r['cost'])
+    names = {name: title for name, _, title, _ in recs}
     return {'films': films, 'stages': stages, 'process': proc, 'accounts': accounts, 'guessed': guessed,
-            'today': str(today)}
+            'today': str(today), 'meter': meter.lines(meter.measured(), lambda j: names.get(j, j))}
 
 
 def _p(x):
@@ -154,12 +156,16 @@ def _d(a, b):
 def render(n):
     """The NUMBERS part of the document, in markdown."""
     L = [START, '## The numbers, rebuilt from the cost records', '',
-         f'_Rebuilt {n["today"]} from every chat\'s cost record, from all three accounts. Costs are shares of one '
-         'week\'s allowance. Work on the process between films is counted on its own and never toward a film\'s 15% '
+         f'_Rebuilt {n["today"]} from every chat\'s record, on every account. Work on the process between films is counted on its own and never toward a film\'s 15% '
          '(Sam, 2 Dec). The ratings in the stage pages above are judged by a chat each time these numbers change; '
          'the worked-out usage below is only a guide for that._', '',
-         '### Films', '',
-         '| Film | Dates | Planned | Spent | Chats | Notes from Sam | Notes given before | Cost with a stage named |',
+         '### Real cost, read off the weekly meter', '',
+         'The app\'s own weekly percentage on each account, recorded since 23 Dec 2026. A rise while two jobs ran at '
+         'once is shown as shared, never split by guess.', ''] + n['meter'] + ['',
+         '### Films: our own estimates', '',
+         '**Every percentage from here down is our own estimate, good only for comparing one chat with another. It has '
+         'often been wrong and is not the real cost (Sam, 23 Dec).**', '',
+         '| Film | Dates | Planned (estimate) | Spent (estimate) | Chats | Notes from Sam | Notes given before | Cost with a stage named |',
          '| --- | --- | --- | --- | --- | --- | --- | --- |']
     for t, f in sorted(n['films'].items(), key=lambda x: x[1]['first']):
         L.append(f'| {t} | {_d(f["first"], f["last"])} | {_p(f["estimate"]) if f["estimate"] else "none"} | '
@@ -167,7 +173,7 @@ def render(n):
                  f'{_p(100 * f["staged"] / f["cost"]) if f["cost"] else "-"} |')
     tot = sum(f['cost'] for f in n['films'].values())
     nf = len(n['films']) or 1
-    L += ['', f'All films: {_p(tot)} of a week, about {_p(tot / nf)} each against the 15% aim.', '',
+    L += ['', f'All films, by the same estimate: {_p(tot)} of a week, about {_p(tot / nf)} each against the 15% aim.', '',
           '### Cost per stage', '',
           'Only chats whose stage was written down count here; older chats were often written down only as "auto".', '',
           '| # | Stage | Films with it recorded | Average per film | Usage, worked out |',

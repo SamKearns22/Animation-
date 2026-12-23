@@ -6,3 +6,11 @@ Please run a full cost audit of our project based on our last ten films and your
 ### 2026-12-23T18:28:12
 Real cost measures in the past have proven consistently inaccurate in terms of actual spend and predicted costs, this is my concern
 
+### 2026-12-23T21:32:05
+Yes that would all be fine but please note I have a few different accounts working on the films and they all need to maintain an accurate record.
+
+Most of your points have been about cost tracking rather than cost reduction by making tools processes and information more intelligent and capable
+
+### 2026-12-23T21:50:11
+Y to all
+

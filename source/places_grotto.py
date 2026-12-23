@@ -64,8 +64,8 @@ def _on(pc, x0, x1, d, pad=0.3):
 
 
 # ================================================================================================ the shopping centre
-@kind('mall shops', params={'wall': 'c', 'unit': 'n', 'floor': 'n', 'names': 's', 'seed': 'n'},
-      defaults={'wall': (226, 222, 216), 'unit': 3.4, 'floor': 3.3, 'seed': 3,
+@kind('mall shops', params={'wall': 'c', 'unit': 'n', 'floor': 'n', 'names': 's', 'seed': 'n', 'lettering': 'n'},
+      defaults={'wall': (226, 222, 216), 'unit': 3.4, 'floor': 3.3, 'seed': 3, 'lettering': 1.9,
                 'names': 'SHOES;TOY BOX;GIFTS;HOMEWARE;CARDS;MENSWEAR'}, plan=True)
 def mall_shops(p, img, cam, a, t):
     """Two floors of shops across the back of a shopping centre: lit glass fronts under named fascias, pale pilasters;
@@ -103,10 +103,10 @@ def mall_shops(p, img, cam, a, t):
             mid = (g0 + g1) / 2                                                             # the doorway, a lit gap
             for x in (mid - 0.55, mid + 0.55):
                 _rect(p, P, x - 0.03, x + 0.03, b, gz, d, pale((110, 114, 120), k), 1.0)
-            _rect(p, P, x0 + 0.16, x1 - 0.16, gz, gz + 0.55, d, pale(hue, k), 1.4)           # the fascia
+            _rect(p, P, x0 + 0.16, x1 - 0.16, gz, gz + 0.55, d, pale(hue, k * .45), 1.4)     # the fascia, stronger than its shop: its name is read (Patriot Christmas note 27)
             F = Face(pc, '-d', 0, pc.x1 - pc.x0, 0)
             nm = names[(i + lvl * 3) % len(names)]
-            _text(img, cam, pc, F, nm, mid - pc.x0, 0.0, gz + 0.27, min(1.9, 0.27 * len(nm)), WHITE)
+            _text(img, cam, pc, F, nm, mid - pc.x0, 0.0, gz + 0.27, min(a['lettering'], 0.27 * len(nm)), WHITE)
     b = z0 + fl                                                                             # the walkway above
     e = d - 1.4
     _flat(p, pc, pc.x0, pc.x1, e, d, b, pale((190, 184, 176), 0.2), 1.2)

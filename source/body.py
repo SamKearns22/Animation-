@@ -68,6 +68,13 @@ class Local:
         return self.cam.S(v * self.k)
 
 
+# Lines that keep still (Patriot Christmas note 32, Sam, 23 Dec: "a strange effect where shading or lines pop in and out ... this happens a
+# lot in the films"): lines were whole dots wide with hard edges, so a faint wrinkle one dot wide broke into dashes that changed with
+# every small move, and came and went when the picture was made smaller. SMOOTH[0] = True: true width and soft edges. On for
+# The Patriot Christmas Special (patriot_christmas_cast.cast); on for every new film once the kit tests have run with it on.
+SMOOTH = [False]
+
+
 class Pen:
     """Flat fills with clean black outlines. Line widths grow more slowly than the drawing, so small
     people in a crowd keep readable outlines and close-ups do not get cartoon-heavy ones."""
@@ -96,7 +103,31 @@ class Pen:
                 self._part[1] = max(self._part[1], self.w(lw))
                 return
         if line:
-            self.d.line(q + [q[0]], fill=line, width=self.w(lw), joint='curve')
+            self._stroke(q + [q[0]], line, lw)
+        elif fill is not None and SMOOTH[0]:              # a soft shape with no outline: its own edge smoothed (shading crawled too)
+            self._stroke(q + [q[0]], fill, None)
+
+    def _stroke(self, q, colr, lw):
+        """One line as it should look: its true width, soft at the edge (SMOOTH). lw None: only a shape's hard edge softened."""
+        if not SMOOTH[0] or self.img.mode not in ('RGB', 'RGBA') or len(q) < 2:
+            if lw is not None:
+                self.d.line(q, fill=colr, width=self.w(lw), joint='curve')
+            return
+        import cv2
+        w = 1.0 if lw is None else max(1.0, lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6)
+        a, m = np.asarray(q, float), w / 2 + 2
+        x0, y0 = (max(0, int(v)) for v in np.floor(a.min(0) - m))
+        x1, y1 = (min(int(e), int(v)) for v, e in zip(np.ceil(a.max(0) + m), self.img.size))
+        if x1 <= x0 or y1 <= y0:
+            return
+        t = max(1, math.ceil(2 * w - 1e-6))                # drawn at twice the size, then brought down
+        mask = np.zeros(((y1 - y0) * 2, (x1 - x0) * 2), np.uint8)
+        cv2.polylines(mask, [np.round(((a - (x0, y0)) * 2 + .5) * 16).astype(np.int32)], False, 255, t, cv2.LINE_AA, 4)
+        mask = cv2.resize(mask, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+        if t > 2 * w:
+            mask = cv2.convertScaleAbs(mask, alpha=2 * w / t)
+        c = tuple(int(v) for v in colr) + ((255,) if len(colr) == 3 and self.img.mode == 'RGBA' else ())
+        self.img.paste(c, (x0, y0, x1, y1), Image.fromarray(mask, 'L'))
 
     def cover(self, started=False):
         """Right first time, limit 1 (Open Wounds cast v2, Sam's n6: "Kemi's orange detailing travels over her white
@@ -164,7 +195,7 @@ class Pen:
         self.poly(pts, fill, line, lw)
 
     def line(self, pts, colr=INK, lw=4):
-        self.d.line([self.cam.P(*p) for p in pts], fill=colr, width=self.w(lw), joint='curve')
+        self._stroke([self.cam.P(*p) for p in pts], colr, lw)
 
 
 def canvas(colr=(0, 0, 0)):

@@ -1133,6 +1133,7 @@ def install_turned():
         kh = sp.get('kit_house')
         if kh and view in TH.YAW:
             key = _turn_person(sp)
+            TH.PEOPLE[key].skin = sp['skin']            # as he is NOW: a face that reddens kept its first colour once turned (Patriot Christmas note 26)
             with PP._Big():
                 return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')
                                                                      and not _tied_back(kh, view)) or bool(kh.get('balaclava'))

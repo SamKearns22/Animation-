@@ -1,0 +1,9 @@
+The solid room: patriot-christmas 68.38-74.88 s, 14 frames at 12 a second
+  THROUGH: RAN on 14 frames of 14; 56 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 14 frames of 14
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 4 frames of 14
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 14 frames of 14
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 92 cm, 14 frames)
+  nothing found

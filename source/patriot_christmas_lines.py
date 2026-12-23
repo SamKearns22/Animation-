@@ -23,7 +23,7 @@ import mouths as MO                    # noqa: E402
 
 COMMA, STOP = .17, .34                  # the breath after a comma, after a full stop
 LENGTH = [('1', 5 + 2 / 3), ('2', 6.5 - 1 / 3), ('3', 7.75), ('4', 5.0), ('5', 3.75), ('6', 10.0), ('7', 12.0), ('8', 5.75), ('9', 5.25),
-          ('10', 2.25), ('11', 4.75), ('12', 7.0)]
+          ('10', 4.75), ('11', 4.75), ('12', 7.0)]
 SHOTS = []
 for _n, _l in LENGTH:
     _t = SHOTS[-1][2] if SHOTS else 0.0
@@ -49,7 +49,7 @@ LINES = [
     dict(shot='9', who='patriot', text='It says dickhead on it.', words=[3.08, 3.25, 3.58, 4.17, 4.29], end=4.50),
     dict(shot='11', who='patriot', text='I love it. This is the best Christmas ever.', at=.55, pace=.26, stress=('love', 'best', 'ever.')),
     dict(shot='12', who='santa', text='Ho ho ho! I am glad you like it, little boy.', at=.45, pace=.20, stress=('glad', 'boy.'), slow={'Ho': .30, 'ho': .30, 'ho!': .32}),
-    dict(shot='12', who='santa', text='Get the fuck off my lap.', sub='Get the f**k off my lap.', at=4.43, pace=.20, stress=('fuck', 'lap.')),      # a cut in to him first (note 21)
+    dict(shot='12', who='santa', text='Now, get the fuck off of my lap.', sub='Now, get the f*** off of my lap.', at=4.40, pace=.20, stress=('Now,', 'fuck', 'lap.')),      # a cut in to him first (note 21); his new words (note 31)
 ]
 
 

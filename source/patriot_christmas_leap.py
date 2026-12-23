@@ -232,9 +232,7 @@ def queue(t):
     """The end of the queue he has just burst out of, still staggering and gaping, carried straight on from shot 1."""
     import patriot_christmas_shove as S
     then = S.when(X0) - UP + t
-    c = cam_at(t)
-    return [S.grown(r, then) for r in S.QUEUE if r['x'] > -3.5 and abs(r['x'] + r['go'][0] - c) < 2.4] + \
-           [S.child(r, then) for r in S.KIDS if r['x'] > -3 and abs(r['x'] - c) < 2.2]
+    return [S.grown(r, then) for r in S.QUEUE] + [S.child(r, then) for r in S.KIDS]      # everybody: the picture leaves out whoever is out of it (note 24)
 
 
 def his_x(t):
