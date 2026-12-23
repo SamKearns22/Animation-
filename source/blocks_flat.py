@@ -383,11 +383,11 @@ class Sheet:
             out.append(np.stack([np.convolve(e[:, i], g, 'valid') for i in (0, 1)], 1))
         return out
 
-    def shape(self, m, col, w=1., hide=None, clip=None):
+    def shape(self, m, col, w=1., hide=None, clip=None, soft=None):
         """One flat colour with one even line round it."""
         if clip is not None:
             m = m & clip
-        E = self.edge(m)
+        E = self.edge(m, soft)
         f = np.zeros_like(m)
         for e in E:
             cv2.fillPoly(f, [np.round(e * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
@@ -582,9 +582,11 @@ def _torso(S, G):
         right = [(0, .499), (n * .6, .503), (n - .002, .516), (n - .002, .516), (n + .020, .500), (.115 * s['wide'], .487), (.165 * s['wide'], .470), (.186 * s['wide'], .440), (.180 * s['wide'], .415)]
         if s['wear'] == 'armour':                                      # a bare neck slopes into the shoulder
             n0 = n / (1 + B.face_of(s).P['neck'].get('flare', .12)) * 1.05
-            right[:6] = [(0, .514), (n0, .514), (n0, .514), (n0 + .003, .511), (n + .004, .503), (n + .036, .492)]
+            right[:6] = [(0, .534), (n0, .534), (n0, .534), (n0 + .003, .518), (n + .004, .503), (n + .036, .492)]
         for y in ys:
             w = (_drape if s['wear'] == 'robe' else _w)(G, max(y, -.03))[0]
+            if s['wear'] == 'robe' and v == 'front' and y < .08:          # the jumper's foot stays inside the robe
+                w = min(w, _w(G, max(y, -.03))[0]) - .012
             right.append((w + (.006 * (hem - y) / hem if y < 0 else 0) - (.004 if .1 < y < .3 else 0) - gath(y), y))
         c = _curve(np.array(right), False)
         P = np.vstack([c, (c * [-1, 1])[::-1]])
@@ -599,6 +601,9 @@ def _torso(S, G):
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
     Q = body(G, P)
+    if s['wear'] == 'armour' and not G['side']:                         # a bare neck leans the way the head does
+        c0, _, up0 = _on(G, B.COLLAR)
+        Q = Q + (B.unit(G['A'] - c0) - up0) * (np.maximum(0., P[:, 1] - .503) * k)[:, None]
     if G['side']:
         Q = _seated_skirt(G, P, Q)
     elif G.get('sat'):                                                # sat facing us the jacket ends in the lap, and the thighs show under it
@@ -610,8 +615,8 @@ def _torso(S, G):
         m = m | S.poly(_skirt(G)['back'])
     bare = None
     if not G['side'] and (s['wear'] == 'armour' or not s.get('tie') and s['wear'] == 'two_piece' and v == 'front'):      # a bare neck runs down into the chest with no line across it
-        n0 = n * .985 if s['wear'] != 'armour' else n0 - .0025
-        bare = S.poly(body(G, [(-n0, .47), (n0, .47), (n0, .56), (-n0, .56)]))
+        n0 = n * .985 if s['wear'] != 'armour' else n0 + .0015
+        bare = S.poly(body(G, [(-n0, .47), (n0, .47), (n0, .512), (n0 + .02, .56), (-n0 - .02, .56), (-n0, .512)]))
     S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
     if not G['side']:
         for d in W.DESIGN[s['wear']](s, n):
@@ -845,7 +850,7 @@ def _skirt(G):
     lift = np.array([0, .016 * k])
     out['far'] = np.vstack([e[1] + lift, hem(e[1][-1] + lift, e[-1][-1] + lift, .010), (e[-1] + lift)[::-1]])
     if sat > 0:                                                    # sat on it: only what hangs beside him shows, never a sheet in front of the chair
-        y1 = c0[1] + (yh - c0[1]) * (1 - sat)
+        y1 = min(c0[1] + (yh - c0[1]) * (1 - sat), c0[1] - (.095 * k if cape else 0.))
         out['cut'] = y1
         out['far'] = out['far'] if cape or c0[1] - y1 > .10 * k else None
     if not cape:
@@ -909,7 +914,7 @@ def _robe(S, G, m):
         S.stroke(S.edge(m)[0], 1, closed=True)
         up = [(.030, .53), (f(.455) - .062, .490), (f(.42) - .058, .43), (f(.36) - .046, .36), (f(.25) - .036, .25), (f(.16) - .034, .16)]
         body_part = m & S.poly(np.vstack([at(_curve(up, False)), at([(f(.10) - .034, .10), (f(.06) - .036, .04), (-.30, .04), (-.30, .56)])]))
-        S.shape(_close(body_part | S.poly(P['near']), .12 * k * S.px), r)
+        S.shape(_close(body_part | S.poly(P['near']), .12 * k * S.px), r, soft=.012 * k * S.px)
         hood = [(-.052, .528), (-.052, .528), (-b(.45) - .008, .480), (-b(.39) - .020, .390), (-b(.33) - .022, .315), (-b(.29) - .006, .290), (-b(.30) + .040, .325), (-.052, .40), (-.030, .49)]
         S.shape(S.poly(at(_curve(hood))), r, .9)
         return
@@ -934,7 +939,7 @@ def _cape(S, G):
         bk = [(-b(.14) - .010, .14), (-b(.28) - .014, .28), (-b(.40) - .016, .40), (-b(.45) - .010, .455), (-.082, .487), (-.082, .487), (-.02, .483), (.018, .475)]
         q = np.vstack([at(_curve(up, False)), P['near'], at(_curve(bk, False))])
         G['caped'] = S.poly(q)
-        S.shape(G['caped'], c)
+        S.shape(G['caped'], c, soft=.014 * k * S.px)
         f, bb = P['front'], P['back']
         for t in (.42,):
             S.line((bb * (1 - t) + f * t)[2:-1], .6)
@@ -1153,9 +1158,16 @@ def _badge(S, G, sd, Sh, path, rr, m):
 
 def _close(m, z):
     """The mask with its narrow hollows filled; what is cut by the picture's edge grows no lump there."""
-    z = int(z) | 1
-    U = cv2.copyMakeBorder(m, z, z, z, z, cv2.BORDER_CONSTANT, value=0)
-    return cv2.morphologyEx(U, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (z, z)))[z:-z, z:-z] | m
+    ys, xs = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]
+    if not len(ys):
+        return m
+    r, y0, y1, x0, x1 = z / 2, ys[0], ys[-1] + 1, xs[0], xs[-1] + 1      # by distance, so a wide reach costs no more than a small one
+    q = cv2.copyMakeBorder((m[y0:y1, x0:x1] > 0).astype(np.uint8), int(r) + 2, int(r) + 2, int(r) + 2, int(r) + 2, cv2.BORDER_CONSTANT, value=0)
+    big = (cv2.distanceTransform(1 - q, cv2.DIST_L2, 5) <= r).astype(np.uint8)
+    e = int(r) + 2
+    out = m.copy()
+    out[y0:y1, x0:x1] |= ((cv2.distanceTransform(big, cv2.DIST_L2, 5) > r)[e:-e, e:-e] * 255).astype(np.uint8)
+    return out
 
 
 def _armhole(S, G, Sh, path, rr, hide, hang):
@@ -1198,6 +1210,7 @@ def _head(S, G):
     A2 = _on(G, B.COLLAR)
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
+    G['A'] = A
     turnR = B.Rz(-roll) @ B.Ry(yaw) @ B.Rx(nod)
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
@@ -1234,6 +1247,8 @@ def _head(S, G):
         fx = X * np.sign(wrap(yaw)) if not facing else 60 + 0 * X
         fore[Y > np.interp(fx, [-60, 40], [F.P.get('skull_to', 112) - 6, F.y1 + 1])] = 0
     head = (cv2.dilate(fore, e) > 0) & ~behind
+    if G['side'] and not facing and not F.P.get('hair') and not F.knit:
+        im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
 
     def lay(over=False):
         h, w = im.shape[:2]
@@ -1247,6 +1262,46 @@ def _head(S, G):
         r = S.im[b0:b1, a0:a1]
         r[:] = np.round(r * (1 - al) + c[..., :3] * al).astype(np.uint8)
     return lay
+
+
+def _bald_nape(S, F, im, N, box, scale, roll, g):
+    """A bald head from the side: the back of the skull runs down into the neck in one line, all of it skin (a hairline hides that join on everybody else)."""
+    import blocks_face as BF
+    c = F.P['col']
+    Y, X = np.mgrid[:im.shape[0], :im.shape[1]].astype(np.float32)
+    X, Y = X / scale + box[0], Y / scale + box[1] - 130
+    c_, s_ = math.cos(rad(roll)), math.sin(rad(roll))
+    X, Y = (X * c_ + Y * s_) * g, Y * c_ - X * s_ + 130
+    ear = np.isin(N, (BF.EARL, BF.EARR))
+    if not ear.any():
+        return im
+    x0 = float(np.percentile(X[ear], 1)) - 2                          # everything behind the ear
+    im = im.copy()
+    nk = cv2.erode((N == BF.NECK).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    im[nk & (im[..., 3] > 250) & (np.abs(im[..., :3].astype(int) - np.array(c['shade'])).sum(-1) < 40), :3] = c['skin']
+    on = (N > 0).astype(np.uint8) * 255
+    f = min(1., .25 / scale)                                          # worked out small: only the broad shape matters
+    lo = cv2.resize(on, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+    p = 60
+    lo = cv2.copyMakeBorder((lo > 127).astype(np.uint8), p, p, p, p, cv2.BORDER_REPLICATE)
+    el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(r * scale * f) | 1,) * 2)
+    lo = cv2.morphologyEx(cv2.morphologyEx(lo, cv2.MORPH_OPEN, el(120)), cv2.MORPH_CLOSE, el(300))[p:-p, p:-p]
+    lo = cv2.GaussianBlur(lo.astype(np.float32), (0, 0), 6 * scale * f)
+    q = cv2.resize(lo, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC) > .5
+    far = lambda m: cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 3) - cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 3)
+    w = np.clip((Y + 30) / 90, 0, 1)
+    q = cv2.GaussianBlur(far(on > 127) * (1 - w) + far(q) * w, (0, 0), 3 * scale) > 0      # the skull's own line turns into the new one little by little
+    zone = (X < x0) & (Y > -30) | (X < x0 + 22) & (Y > 40) & (cv2.dilate(ear.astype(np.uint8), np.ones((5, 5), np.uint8)) == 0)
+    a = np.clip(cv2.GaussianBlur((q * 255.).astype(np.float32), (0, 0), .6 * S.ss), 0, 255)
+    im[zone] = np.dstack([np.broadcast_to(np.array(c['skin'], np.float32), im.shape[:2] + (3,)), a])[zone].astype(np.uint8)
+    cs, _ = cv2.findContours(q.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    ln = np.zeros(im.shape[:2], np.uint8)
+    cv2.drawContours(ln, cs, -1, 255, max(1, int(round(S.lw))), cv2.LINE_AA)
+    ln[:3], ln[-3:], ln[:, :3], ln[:, -3:] = 0, 0, 0, 0
+    w = (ln * zone / 255.)[..., None]
+    im[..., :3] = (im[..., :3] * (1 - w) + np.array(INK) * w).astype(np.uint8)
+    im[..., 3] = np.maximum(im[..., 3], ln * zone)
+    return im
 
 
 def _hair_over(S, G, lay, *arms):
