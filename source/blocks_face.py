@@ -821,6 +821,8 @@ class Draw:
                 X = self.F.on_hair(smooth(st['p'], 40), 0, sd)
                 self.stroke(X, st.get('w', 2), st.get('c', INK), seen=True, tol=30)
         self.glasses()
+        for fn in P.get('worn', []):                               # a visor, a headband ...: drawn by the film's own file, fn(this Draw)
+            fn(self)
         im = cv2.resize(np.clip(self.im, 0, 255), (int(round(self.W / self.k)), int(round(self.H / self.k))), interpolation=cv2.INTER_AREA)
         return im.astype(np.uint8)
 
