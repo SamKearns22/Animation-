@@ -2121,3 +2121,63 @@ def beard_reaches_the_edge():
     return ok, (f"{len(now)} heads drawn; still found or unmeasured: "
                 + (', '.join(f'{w} nod {n} turn {h}: {c} px {e or ""}' for w, n, h, c, _, e in bad) or 'none')
                 + f"; the old edge found on {len(bites)} of {len(old)}")
+
+
+@test
+def house_style_first():
+    """Statement Three (Sam's Y, 23 Dec; saved example: his note on notes/learn/patriot-christmas/1-shoving.mp4, "the
+    characters you've shown are 3D. And also we use circle hands"). The shove drawn again by its own code: the send
+    names it as 3D, straight from the program, as a copy, and as a video made from it after; the film's picture check
+    names it; every trial person has circle hands; a flat picture and one from before are left alone; one shot allowed
+    by Sam is named as the only one; and every chat that builds a drawing tool is told to read the house style."""
+    import shutil
+    import subprocess
+    import tempfile
+    import time
+    import flat2d
+    import blocks_body as BB
+    out = []
+    root = os.path.dirname(HERE)
+    d = tempfile.mkdtemp()
+    log, pic = os.path.join(d, 'log'), os.path.join(d, 'shove.jpg')
+    old, flat = os.path.join(d, 'old.png'), os.path.join(d, 'flat.png')
+    from PIL import Image
+    Image.new('RGB', (40, 40), (200, 60, 60)).save(old)
+    os.utime(old, (time.time() - 9000,) * 2)
+    code = ('import sys; sys.path.insert(0, %r)\nimport flat2d, os; flat2d.LOG = %r\nimport blocks_queue as Q\n'
+            'Q.main(["strip", sys.argv[1], "1.6", "2.4", "2"])\n'
+            'print("FILM", flat2d.film_faults("demo"))\n' % (HERE, log))
+    r = subprocess.run([sys.executable, '-c', code, pic], capture_output=True, text=True, cwd=root)
+    if r.returncode:
+        return False, 'the shove could not be drawn: ' + r.stderr[-300:]
+    if 'HOUSE STYLE' not in r.stderr:
+        out.append('drawing solids said nothing')
+    if 'solid 3D' not in r.stdout:
+        out.append("the film's picture check let solid people through")
+    if not any('is drawn with solid 3D' in x for x in flat2d.send_faults(pic, log)):
+        out.append('the 3D shove went to Sam unnamed')
+    copy = os.path.join(d, 'copy.jpg')
+    shutil.copy(pic, copy)
+    os.utime(copy, (time.time() + 90000,) * 2)
+    if not flat2d.send_faults(copy, log):
+        out.append('a copy of the 3D shove went unnamed')
+    Image.new('RGB', (40, 40), (60, 60, 200)).save(flat)
+    if not any('may show' in x for x in flat2d.send_faults(flat, log)):
+        out.append('a file made just after solids was not questioned')
+    if flat2d.send_faults(old, log) or flat2d.send_faults(flat, os.path.join(d, 'none')):
+        out.append('a flat picture was called 3D')
+    ok = os.path.join(d, 'ok.tsv')
+    open(ok, 'w').write('shove\tshot 4\tthe leap\t"Y", 23 Dec\n')
+    if not any('only for: shot 4' in x for x in flat2d.send_faults(pic, log, ok)):
+        out.append("Sam's yes to one shot was not shown as that shot only")
+    for who, s in BB.CAST.items():
+        if s.get('fingers'):
+            out.append(f'{who} has fingers')
+    packs = open(os.path.join(root, 'guides', 'job-packs.md'), encoding='utf-8').read()
+    tool = packs.split('## A tool job')[1].split('\n## ')[0]
+    if 'The look' not in tool or 'prime directive' not in tool:
+        out.append('a tool job is not told to read the house style')
+    if 'House style first.' not in open(os.path.join(root, 'CLAUDE.md'), encoding='utf-8').read():
+        out.append('Statement Three has gone from CLAUDE.md')
+    shutil.rmtree(d)
+    return not out, '; '.join(out) or 'the 3D shove is named at the drawing, the film check and the send; circles on all'

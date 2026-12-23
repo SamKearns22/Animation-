@@ -1,7 +1,7 @@
 The Patriot Christmas Special: planned (chat 1, 23 Dec): beat sheet agreed.
 practice clips (shoving, leap, fabric) sent.
 the movement passed, the people must be 2D with circle hands.
-Waiting: Sam's answers 1 and 2; his voice recordings.
+Waiting: Sam's voice recordings (answers 1 and 2: Y, Y).
 Next: Opus, high: the grotto, Santa, the elf and the queue in 2D, then one board of all 12 shots.
 
 Human body kit (Sam, 23 Dec): all seven practice people drawn whole in the house style, with circle hands; five small mends, then the sheet and clip for Sam (notes/body-kit.md).
