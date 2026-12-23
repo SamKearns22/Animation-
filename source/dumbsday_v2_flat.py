@@ -136,6 +136,10 @@ TILT = .14                                         # V2 looks a little down on i
 AT_FACE = {'cyclops': {'R': (168., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
 
 
+GUARD = {'shangchi': ((66., -205.), (112., -58.))}  # fists up in the line-up, as V2's picture shows them: elbow and hand from the shoulder (outwards, up; V2's units). Told to
+#                                                    the rig as pointing at us, they came out folded behind his own arms
+
+
 def _bring(G, sd, to):
     """The hand to a place in the picture, the elbow half as far with it. The bones already point as V2's do, so this is a small shift; nothing is solved from two answers, so an
     elbow never snaps from one side to the other (it did: notes/learn/body-kit/ddjumps.py)."""
@@ -197,6 +201,10 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
             _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * up)
+    if who in GUARD and bob > 50 and view == 'front':
+        for sd in 'LR':
+            e, h = (G['sh' + sd] + np.array([K.SG[sd] * x, y]) * u for x, y in GUARD[who])
+            G['el' + sd], G['hand' + sd], G['wr' + sd] = e, h, h - K.unit(h - e) * K.hand_r(s) * G['k'] * .72
     for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
         if j['wr' + v2][1] < 60:                   # only while it is up there; it travels with the arm's own rise
             sd, uu = SIDE[v2], G['J']['u']
