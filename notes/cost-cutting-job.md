@@ -7,8 +7,9 @@
   closer_look_kept_while_drawing, medium_effort_on_notes_rounds. The full kit check has NOT run: it runs once in this job's last chat.
 - **Watch:** accounts B and C have no reading until their next chat starts (`toolhealth` says so). The closer look on Patriot Christmas is its own chats' to compare
   (its notes say "never finishes": that was the second drawing of 934 frames, 6-9 s each; the next animatic keeps the record itself).
-- **Next (Opus, medium):** only when Sam answers F to I: build the ones he says Y to; then the full kit check with `--work-done "cost cutting job"`. If all N, just that check.
-- **Needs Sam:** his Y or N to F to I, asked in the audit chat (session_01GznaASCaoGrSpibBcxpkn3). Build none of them without it.
+- **Next (Opus, medium; chat 2):** build F, then G, then H, one at a time, each proven before the next. Then I in its own chat with its own plan, only once the body kit is
+  finished. The full kit check (`--work-done "cost cutting job"`) runs once, in the last chat.
+- **Needs Sam:** one number, asked 23 Dec by chat 1: the weekly percentage his usage screen shows for account A, with the time he looked, to set beside the meter's reading.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
 ## Sam's words
