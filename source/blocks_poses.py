@@ -1,0 +1,451 @@
+"""MAP  blocks_poses: the flat people sat down, stood about and holding things (body kit stage 6, part 1; Sam, 23 Dec). All of it flat drawings, for every build.
+
+  sit(who, h=None, ...) ......... a frame of someone sat facing +z (turn() it to the side); h: the seat's height in metres, None: a seat that fits them. A child on a high seat dangles its feet
+  stand(who, ...) ............... a plain standing frame, soles on the floor
+  turn(f, view) ................. the same frame seen 'front', 'right', 'left' or 'back'
+  arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
+                                  between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
+  go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
+  HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen: f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
+
+A hand is placed on the DRAWING (chin, ear, hip, the other arm), so it lands there on a child, a heavy man or a woman alike. The elbow comes from the forearm's own direction; an arm is only
+ever drawn shorter than it is (it points at us), never longer (guides/figure-rig.md 3). blocks_flat calls lay() at the end of flat(). Seats, desk, car: blocks_seats. Skirts: blocks_skirts.
+"""
+import math
+
+import numpy as np
+
+import blocks_body as B
+import blocks_flat as FL
+import blocks_moves as M
+from blocks_body import dk, rad
+
+rot = lambda v, a: np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)])
+
+
+# ------------------------------------------------------------------------------------------------ whole frames
+def ground(J):
+    return min(J[a + sd][1] for a in ('ball', 'heel') for sd in 'LR')
+
+
+def stand(who, wide=0.):
+    """Standing. wide: feet this much further apart (metres)."""
+    f = B.frame()
+    if wide:
+        for sd in 'LR':
+            for b in ('thigh', 'shin'):
+                f['R'][B.B[b + sd]] = B.Rz(B.SG[sd] * math.degrees(wide / 1.5)) @ f['R'][B.B[b + sd]]
+    f['root'] = f['root'] - [0, ground(B.joints(who, f)), 0]
+    return f
+
+
+def seat_h(who):
+    """The seat a person fits: shins straight down, thighs a touch lower at the knee."""
+    s = B.CAST[who] if isinstance(who, str) else who
+    return (s['ankle'] + s.get('heel', 0) + s['shin'] - FL._under(s) + .030) * s['size']
+
+
+def sit(who, h=None, lean=0., slump=0., knees=.02, feet=.05, tuck=(0., 0.), head=0.):
+    """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips),
+    feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right)."""
+    s = B.CAST[who] if isinstance(who, str) else who
+    k = s['size']
+    h = seat_h(who) if h is None else h
+    f = M.pose(root=(0, h + (FL._under(s) - .012) * k, 0), spine=(lean * .55 - slump * .8, lean * .8 + slump * .2, lean + slump), head=head, armL=(24, 62), armR=(24, 62), out=(10, 10))
+    J = B.joints(who, f)
+    for j, sd in enumerate('LR'):
+        an = np.array([J['hip' + sd][0] + B.SG[sd] * knees * k, (s['ankle'] + s.get('heel', 0)) * k, 0.])
+        d = J['hip' + sd][1] - an[1]                                # the knee straight over the foot when the thigh lies level
+        z = s['thigh'] * k * .985 + feet * k - tuck[j] * k
+        far = math.hypot(d, z)
+        if J['hip' + sd][1] - (s['shin'] * k + .02) > an[1] + .035 * k:  # a high seat: the feet hang, toes a little down
+            an[1] = J['hip' + sd][1] - s['shin'] * k * .97 - .012 * k
+            f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 9) @ B.Rx(14)
+            z = s['thigh'] * k + .035 * k
+        else:
+            f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 9)
+        an[2] = J['hip' + sd][2] + min(z, .9995 * math.sqrt(max(((s['thigh'] + s['shin']) * k) ** 2 - (J['hip' + sd][1] - an[1]) ** 2, .01)))
+        B.reach(f, who, 'leg' + sd, an, pole=np.array([B.SG[sd] * .10, 1., .25]))
+    f['seat'] = h
+    f['arms'] = dict(L='lap', R='lap')
+    return f
+
+
+def turn(f, view):
+    return dict(f, root=B.Ry(FL.VIEWS[view]) @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[view]), f['R']))
+
+
+# ------------------------------------------------------------------------------------------------ where the head is, before it is drawn
+def spots(G):
+    """Places on the head in the picture: chin, mouth, eyes, ear, crown. Side on they are on the outline of the face."""
+    s, u, J = G['s'], G['J']['u'], G['J']
+    F = B.face_of(s)
+    c, ax, up = FL._on(G, B.COLLAR)
+    n = J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u])
+    A = c + np.array([n[0], n[1] - (0 if G['side'] else FL.TIP * .6) * n[2]])
+    Rh = J['R'][B.B['head']]
+    if G['side']:
+        roll = math.atan2(Rh[0, 1], Rh[1, 1]) * .9
+    else:
+        o = 1 if G['view'] == 'front' else -1
+        roll = float(np.clip(-math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3) * 1.3, -.45, .45))
+    at = lambda x, y: A + rot(np.array([x * (G['face'] if G['side'] else 1), 130 - y]), -roll) * u
+    e = F.P.get('ear') or {}
+    y1 = F.y1
+    if G['side']:
+        return dict(at=at, u=u, chin=at(62, y1 - 6), mouth=at(98, y1 - 60), eyes=at(80, y1 - 190), ear=at(-8, y1 - 135), cheek=at(48, y1 - 70), crown=at(0, F.y0))
+    return dict(at=at, u=u, chin=at(0, y1), mouth=at(0, y1 - 50), eyes=at(0, y1 - 172), ear=at(122, y1 - 135), cheek=at(82, y1 - 80), crown=at(0, F.y0))
+
+
+# ------------------------------------------------------------------------------------------------ where a hand can be
+def _st(G, sd, name):
+    """(elbow, middle of the hand) of one named place, in the picture."""
+    s, k, g, v = G['s'], G['k'], G['face'], G['view']
+    r = B.hand_r(s) * k
+    c, ax, up = FL._on(G, .25)
+    o = (1. if (G['sh' + sd] - c) @ ax > 0 else -1.) if not G['side'] else g
+    P = lambda x, y: FL.body(G, [(x * o, y)])[0]                       # out from the middle on his own side; side on: ahead of him
+    V = lambda x, y: ax * x * o + up * y
+    Sh = G['sh' + sd]
+    lu, lf = s['uarm'] * k, s['farm'] * k + .72 * r
+    near = not G['side'] or sd == G['near']
+    w = lambda y: FL._w(G, y)[0 if not G['side'] else 1]
+
+    def by(H, d, part=1.):
+        """The hand at H, the forearm coming to it along d (part: how much of its length shows)."""
+        H, d = np.asarray(H, float), B.unit(np.asarray(d, float))
+        E = H - d * lf * part
+        n = np.linalg.norm(E - Sh)
+        if n > lu or n < .80 * lu:                                      # the elbow is where the upper arm ends, never pulled up into the shoulder: turn the forearm until both reach
+            E = Sh + _two(H - Sh, min(lu, max(n, .84 * lu)), lf * part, V(.30, -1) if n < .80 * lu else E - Sh)
+        return E, H
+
+    def down(a, part=1.):
+        """The elbow, the upper arm hanging a degrees out (side on: ahead)."""
+        return Sh + (ax * o * math.sin(rad(a)) - up * math.cos(rad(a))) * lu * part
+    q = spots(G) if name in ('chin', 'cheek', 'eyes', 'ear', 'mouth', 'crown', 'temple', 'mic') else None
+    if name in ('fold_over', 'fold_under'):
+        over = name == 'fold_over'
+        if G['side']:
+            E = down(15 if near else 24, .95)                           # they cross away from us: the forearms are short, and stop in front of the chest
+            return E, E + V(.98, .16 if near else .26) * lf * (.62 if near else .25)
+        if v == 'back':
+            E = down(9, .93)
+            return E, E + V(-.75, .30) * lf * .6
+        E = down(-9 if over else -7, .90 if over else .86)
+        e_ = E if over else E + V(0, -.012 * k)
+        return e_, e_ + B.unit(V(-1, .20 if over else .13)) * lf * (1. if over else .93)
+    if name == 'support':                                               # across the belly, under the other elbow
+        if G['side']:
+            E = down(20, .96)
+            return E, E + B.unit(V(1, .16)) * lf * .25
+        if v == 'back':
+            E = down(8, .95)
+            return E, E + V(-.75, .2) * lf * .6
+        E = down(-8, .97)
+        return E, E + B.unit(V(-1, .10)) * lf * .97
+    if q is not None:
+        up2 = np.array([0., 1.])
+        if G['side']:
+            H, d = dict(chin=(q['chin'] + np.array([-.004 * g * k, -.62 * r]), (.30, 1)), mouth=(q['mouth'] + np.array([.2 * r * g, 0]), (.12, 1)), mic=(q['mouth'] + np.array([.050 * k * g, -.095 * k]), (.40, 1)), cheek=(q['cheek'], (.16, 1)), eyes=(q['eyes'] + np.array([.35 * r * g, 0]), (-.10, 1)),
+                        temple=(q['eyes'] + np.array([-.045 * k * g, .02 * k]), (-.06, 1)), ear=(q['ear'] + np.array([.012 * k * g, 0]), (-.18, 1)), crown=(q['crown'] + np.array([0, -.02 * k]), (-.45, .8)))[name]
+            return by(H, np.array([d[0] * g, d[1]]), .92)
+        x = lambda p: q['at'](p * o, 0) - q['at'](0, 0)
+        H, d = dict(chin=(q['chin'] + np.array([.10 * r * o, -.55 * r]), (-.40, 1)), mouth=(q['mouth'], (-.42, 1)), mic=(q['mouth'] + np.array([.006 * k * o, -.112 * k]), (-.55, 1)), cheek=(q['cheek'] if o > 0 else q['cheek'] + x(82) * 2, (-.26, 1)), eyes=(q['eyes'] + x(8), (-.62, .8)),
+                    temple=(q['eyes'] + x(88) + [0, .01 * k], (-.45, 1)), ear=(q['ear'] if o > 0 else q['ear'] + x(122) * 2, (-.30, 1)), crown=(q['crown'] + x(40) + [0, -.01 * k], (-.70, .6)))[name]
+        return by(H, np.array([d[0] * o, d[1]]), .96)
+    if name == 'hip':
+        if G['side']:
+            H = P(-.012, .035)
+            return by(H, V(.86, -.44), .80)
+        H = P(w(.045) + .006, .045)
+        return by(H, V(-.80, -.55), .96)
+    if name == 'lap':                                                   # sat, a hand on the thigh
+        H, K = G['hip' + (G['near'] if G['side'] else sd)], G['kn' + (G['near'] if G['side'] else sd)]
+        lk = .35 + .65 * s['limb']
+        if G['side']:
+            th = B.unit(K - H)
+            h = H + (K - H) * (.66 if near else .78) + np.array([-th[1], th[0]]) * g * (np.interp(.7, [.5, 1], [.080, .062]) * k * lk * s.get('thighs', 1.) + r * .80)
+            return by(h, V(.80, -.62), 1.)
+        return by(K + [-.012 * k * o, .046 * k * lk + r * .2], V(-.12, -1), 1.)
+    if name == 'clasp':
+        H = P(.030 if not G['side'] else w(.0) + .045, -.030)
+        return by(H, V(-.62, -.72) if not G['side'] else V(.42, -1), .98)
+    if name == 'behind':
+        if G['side']:
+            return by(P(-(FL._w(G, .02)[2] + .02), .015), V(-.42, -1), .95)
+        return by(P(.045, .01), V(-.72, -.6), .92)
+    if name == 'hold':                                                  # something held up in front of the chest
+        if G['side']:
+            return by(P(w(.22) + .165, .245), V(1, .30), .98)
+        return by(P(.095 * s['wide'] ** .5, .250), V(-.62, .62), .90)
+    if name == 'read':                                                  # a little lower, to look down at
+        if G['side']:
+            return by(P(w(.20) + .185, .215), V(1, .16), 1.)
+        return by(P(.055, .205), V(-.80, .42), .92)
+    if name == 'out':                                                   # held out to somebody
+        if G['side']:
+            return Sh + _two(V(.88, -.22) * (lu + lf), lu, lf, V(.2, -1)), Sh + V(.88, -.22) * (lu + lf)
+        return by(P(.30, .31), V(.70, .50), .96)
+    if name == 'shrug':
+        if G['side']:
+            return by(P(w(.2) + .16, .26), V(1, .35), .95)
+        return by(P(.400, .285), V(.80, .60), .98)
+    if name == 'carry':                                                 # an arm hanging with a weight in the hand
+        H = Sh + (V(.13 if not G['side'] else .05, -1)) * (lu + lf) * .985
+        return Sh + (H - Sh) * lu / (lu + lf) + ax * o * .006 * k * (1 if not G['side'] else -1), H
+    if name == 'raise':
+        if G['side']:
+            return by(Sh + V(.18, .30) * k * 1.0, V(.15, 1), 1.)
+        return by(P(.330, .60), V(.12, 1), 1.)
+    if name in ('desk', 'wheel', 'keys'):
+        t = G['J']['F'].get('at', {}).get(name)                         # set in the room by blocks_seats: (height, how far ahead of the hips, how far apart), metres
+        h, z, x = t if t else (.72, .40, .13)
+        y = h - (0. if G['side'] else FL.TIP) * z + r * .80
+        if G['side']:
+            H = np.array([G['J']['P'][0] + g * z, y])
+            return by(H, V(1, -.12), 1.)
+        H = np.array([G['J']['P'][0] + o * x, y])
+        return by(H, V(-.55, -.22) if name != 'wheel' else V(-.42, .55), .82)
+    raise KeyError(f'no such place for a hand: {name}')
+
+
+def _two(d, l1, l2, like):
+    """The elbow of an arm reaching d, on the side `like` is."""
+    n = float(np.clip(np.linalg.norm(d), abs(l1 - l2) * 1.001 + 1e-6, (l1 + l2) * .9995))
+    u = B.unit(d)
+    x = (l1 * l1 - l2 * l2 + n * n) / (2 * n)
+    p = np.array([-u[1], u[0]])
+    return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
+
+
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys')
+BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
+            wheel=dict(L='wheel', R='wheel'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
+
+
+def named(a):
+    """'folded' or {'R': 'chin'} or {'R': [('hang', .4), ('chin', .6)]} -> {'R': [(name, weight), ..]}."""
+    a = BOTH[a] if isinstance(a, str) else a
+    return {sd: [(q, 1.)] if isinstance(q, str) else q for sd, q in (a or {}).items()}
+
+
+def lay(G, arms):
+    """Put the arms of drawing G where they are named. Says who is drawn over whom (G['first'], 'z'), and which hand is tucked away."""
+    k, s = G['k'], G['s']
+    r = B.hand_r(s) * k
+    for sd, q in named(arms).items():
+        w = sum(a for _, a in q) or 1.
+        E0, H0 = G['el' + sd].copy(), G['hand' + sd].copy()
+        E, H, near = np.zeros(2), np.zeros(2), []
+        for name, a in q:
+            e, h = (E0, H0) if name == 'hang' else _st(G, sd, name)
+            E, H = E + e * a / w, H + h * a / w
+            near.append((a / w, name))
+        if len(q) > 1:                                              # on its way: the arm keeps its length and the hand swings out round the body, not through it
+            Sh = G['sh' + sd]
+            l1 = sum(a * np.linalg.norm((E0 if n == 'hang' else _st(G, sd, n)[0]) - Sh) for n, a in q) / w
+            l2 = sum(a * np.linalg.norm(np.subtract(*((H0, E0) if n == 'hang' else _st(G, sd, n)[::-1]))) for n, a in q) / w
+            E = Sh + B.unit(E - Sh) * l1
+            H = E + B.unit(H - E) * l2
+        G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - B.unit(H - E) * r * .72
+        G['lap' + sd] = np.zeros(2)
+        a, top = max(near)
+        G.setdefault('arm', {})[sd] = top
+        if top in ('fold_under', 'support'):
+            G['first'] = sd
+        if top == 'behind':
+            G['z' + sd] = -.4 if G['view'] == 'front' else .3
+        elif top != 'hang':
+            G['z' + sd] = .3 if G['view'] == 'front' or G['side'] or top in ('hip', 'carry', 'raise') else -.4
+        if top == 'fold_under' and a > .8 and G['view'] == 'front':
+            G.setdefault('tucked', set()).add(sd)
+        if G['side'] and top in ('fold_under', 'support') and sd != G['near']:
+            G.setdefault('tucked', set()).add(sd)
+        if G['side'] and a > .8 and top in ('fold_under', 'support') and sd != G['near']:      # the far hand comes round and lies on the near arm
+            G['round'] = sd
+
+
+def go(who, F, keys, over=.5):
+    """The arms of a whole move. keys: [(seconds, arms)] as named(); each change is eased over `over` seconds and ends at its time. F: the frames (24 a second)."""
+    K = [(t, named(a)) for t, a in keys]
+    for i, f in enumerate(F):
+        t = i / M.FPS
+        out = {}
+        for sd in 'LR':
+            get = lambda a: a.get(sd, [('hang', 1.)])
+            now = get(K[0][1])
+            for (ta, a), (tb, b) in zip(K, K[1:]):
+                d = min(over, tb - ta)
+                u = float(M.smooth(np.clip((t - tb + d) / d, 0, 1)))
+                if u > 0:
+                    now = get(b) if u >= 1 else [(n, w * (1 - u)) for n, w in now] + [(n, w * u) for n, w in get(b)]
+            out[sd] = now
+        f['arms'] = out
+    return F
+
+
+# ------------------------------------------------------------------------------------------------ things in a hand (laid over the circle)
+def _prop(S, G, sd, how):
+    """(at: dots of the prop's own plane into the picture, which way it is held). Upright in the picture unless told: tilt (degrees, top towards where he faces)."""
+    k = max(G['k'], .80) * how.get('scale', 1.)                         # a child holds a real-sized mug, not a toy one
+    h, a = G['hand' + sd], rad(how.get('tilt', 0.)) * (G['face'] if G['side'] else 1)
+    X, Y = np.array([math.cos(a), -math.sin(a)]), np.array([math.sin(a), math.cos(a)])
+    c, ax, _ = FL._on(G, .25)
+    o = G['face'] if G['side'] else (1. if (G['sh' + sd] - c) @ ax > 0 else -1.)
+    return (lambda p: h + (np.asarray(p, float) @ np.stack([X, Y])) * k), o, k
+
+
+def _box(x0, x1, y0, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def _over_hand(S, G, sd, m=None, cut=None):
+    """A bit of the circle hand in front of what it holds (its thumb side)."""
+    r = B.hand_r(G['s']) * G['k']
+    h = G['hand' + sd]
+    return S.disc(h, r)
+
+
+def mug(S, G, sd, how):
+    at, o, k = _prop(S, G, sd, how)
+    c = how.get('col', (222, 226, 224))
+    q = -o                                                              # the handle in the fist, the mug on the inside
+    if G['side']:
+        q = G['face']
+    x = .052 * q
+    t = np.linspace(-1.35, 1.35, 15)
+    ring = lambda r_: [(x - q * .036 - q * r_ * math.cos(a) * .9, .012 + r_ * math.sin(a)) for a in t]
+    S.shape(S.poly(at(ring(.030) + ring(.018)[::-1])), c, .9)
+    S.shape(S.poly(at(_box(x - .038, x + .038, -.036, .060))), c, soft=.9 * S.ss)
+    S.shape(S.poly(at([(x + .038 * math.cos(a), .060 + .008 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)[:-1]])), dk(c, .55), .8)
+
+
+def pint(S, G, sd, how):
+    at, o, k = _prop(S, G, sd, how)
+    c = how.get('col', (206, 142, 44))
+    S.shape(S.poly(at([(-.032, -.075), (.032, -.075), (.044, .085), (-.044, .085)])), c, soft=.8 * S.ss)
+    S.shape(S.poly(at([(-.0405, .055), (.0405, .055), (.044, .085), (-.044, .085)])), (244, 238, 220), .8)
+    S.shape(S.disc(G['hand' + sd] + np.array([0, -.004 * k]), B.hand_r(G['s']) * G['k'] * .98) & S.poly(at(_box(-.2 * (o > 0) - .0 * (o < 0), .2 * (o < 0), -.2, .2))), _skin(G), .9)
+
+
+def _skin(G):
+    return B.face_of(G['s']).P['col']['skin']
+
+
+def phone(S, G, sd, how):
+    """At an ear it stands along the cheek; anywhere else its back is to us (front on) or it is seen edge on."""
+    how = dict(how)
+    ear = G.get('arm', {}).get(sd) == 'ear'
+    how.setdefault('tilt', (12 if G['side'] else -10 * (1 if G['hand' + sd][0] > G['sp'][:, 0].mean() else -1)) if ear else 0)
+    at, o, k = _prop(S, G, sd, how)
+    w, h, y = (.036, .074, .0) if (not G['side'] or ear) else (.007, .074, .030)
+    y = .046 if not ear else .030
+    S.shape(S.poly(at(_box(-w, w, y - h, y + h))), how.get('col', (44, 46, 54)), soft=1.5 * S.ss)
+    if w > .02 and not ear and G['view'] == 'back':
+        S.shape(S.poly(at(_box(-w + .005, w - .005, y - h + .008, y + h - .008))), (170, 200, 214), .7)
+    elif w > .02:
+        S.shape(S.poly(at(_box(.010, .026, y + h - .028, y + h - .010))), (84, 88, 98), .6)
+    S.shape(S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']), _skin(G))      # the fist round its lower half
+
+
+def _sheet(S, G, sd, how, w, h, col, lines=True, board=None):
+    at, o, k = _prop(S, G, sd, how)
+    both = G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read'
+    if G['side']:                                                       # edge on, tipped back towards the eyes
+        p = np.array([(-.004, -.05), (.004, -.05), (.004, h * 2 - .05), (-.004, h * 2 - .05)])
+        g, a = G['face'], rad(28)
+        p = np.stack([p[:, 0] * math.cos(a) + p[:, 1] * math.sin(a), p[:, 1] * math.cos(a) - p[:, 0] * math.sin(a)], 1) * [g, 1]
+        S.shape(S.poly(at(p)), board or col, .9, soft=.6 * S.ss)
+        S.shape(S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']) & S.poly(at([(0, -.2), (-g * .2, -.2), (-g * .2, .2), (g * .06, .2)])), _skin(G), .9)
+        return None
+    if both:
+        c = (G['handL'] + G['handR']) / 2
+        at0 = at
+        d = c - G['hand' + sd]
+        at = lambda p: at0(p) + d
+    y0 = -.030
+    if board:
+        S.shape(S.poly(at(_box(-w - .010, w + .010, y0 - .012, y0 + 2 * h + .016))), board, soft=1. * S.ss)
+    m = S.poly(at(_box(-w, w, y0, y0 + 2 * h)))
+    S.shape(m, col, .9, soft=.7 * S.ss)
+    if G['view'] == 'front':
+        return at                                                       # we see its back
+    if lines:
+        for i, y in enumerate(np.linspace(y0 + 2 * h - .03, y0 + .03, 7)):
+            S.line(at([(-w + .015, y), (w - .015 - .03 * (i % 3 == 2), y)]), .6, (120, 122, 126))
+    return at
+
+
+def paper(S, G, sd, how):
+    if G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read' and sd == 'L' and not G['side']:
+        return                                                          # held in both hands: drawn once, with the second
+    _sheet(S, G, sd, how, .082, .115, how.get('col', (244, 241, 232)))
+    _thumbs(S, G, sd)
+
+
+def _thumbs(S, G, sd):
+    if G['side']:
+        return
+    two = G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read'
+    r = B.hand_r(G['s']) * G['k']
+    for q in 'LR' if two else sd:
+        S.shape(S.disc(G['hand' + q], r), _skin(G))
+
+
+def book(S, G, sd, how):
+    if G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read' and sd == 'L' and not G['side']:
+        return
+    c = how.get('col', (124, 48, 52))
+    at = _sheet(S, G, sd, how, .118, .085, c, lines=False)
+    if at is not None:
+        S.line(at([(0, -.030), (0, .140)]), .9)
+    _thumbs(S, G, sd)
+
+
+def clipboard(S, G, sd, how):
+    at = _sheet(S, G, sd, how, .084, .118, (240, 238, 230), board=(132, 92, 58), lines=True)
+    if at is not None:
+        if G['view'] == 'front':
+            S.shape(S.poly(at(_box(-.094, .094, -.042, .222))), (132, 92, 58), soft=1. * S.ss)
+        S.shape(S.poly(at(_box(-.030, .030, .205, .232))), (150, 154, 160), .9)
+    _thumbs(S, G, sd)
+
+
+def mic(S, G, sd, how):
+    how = dict(how)
+    how.setdefault('tilt', -14 if G['side'] else 0)
+    at, o, k = _prop(S, G, sd, how)
+    S.shape(S.poly(at([(-.013, -.075), (.013, -.075), (.019, .062), (-.019, .062)])), (46, 48, 54), soft=.8 * S.ss)
+    S.shape(S.disc(at([(0, .082)])[0], .029 * k), how.get('col', (120, 124, 130)))
+    r = B.hand_r(G['s']) * G['k']
+    S.shape(S.disc(G['hand' + sd], r) & S.poly(at(_box(-.2, .2, -.2, .030))), _skin(G), .9)
+
+
+def pen(S, G, sd, how):
+    how = dict(how)
+    how.setdefault('tilt', -32 * (1 if G['side'] else np.sign(G['hand' + sd][0] - G['sp'][:, 0].mean()) or 1))
+    at, o, k = _prop(S, G, sd, how)
+    S.shape(S.poly(at([(-.0055, -.040), (0, -.062), (.0055, -.040), (.0055, .085), (-.0055, .085)])), how.get('col', (40, 62, 120)), .8, soft=.6 * S.ss)
+
+
+def bag(S, G, sd, how):
+    """A carrier bag or briefcase hanging from the fist by its handle."""
+    at, o, k = _prop(S, G, sd, how)
+    c = how.get('col', (120, 74, 46))
+    w, h = (.175, .125) if G['side'] else (.055, .125)
+    if how.get('shop'):
+        w, h, c = (.130, .165, how.get('col', (232, 228, 214))) if G['side'] else (.105, .165, how.get('col', (232, 228, 214)))
+    t = np.linspace(0, np.pi, 17)
+    hw = min(.055, w * .7)
+    arc = lambda q: [(hw * q * math.cos(a), -.062 + .062 * q * math.sin(a)) for a in t]
+    S.shape(S.poly(at(arc(1.) + [(x, y) for x, y in arc(.74)][::-1])), dk(c, .8), .9, soft=.8 * S.ss)
+    S.shape(S.poly(at(_box(-w, w, -.062 - 2 * h, -.060))), c, soft=2. * S.ss)
+    if not how.get('shop'):
+        S.line(at([(-w, -.062 - h * .62), (w, -.062 - h * .62)]), .8)
+        S.shape(S.poly(at(_box(-.014, .014, -.080 - h * .62, -.044 - h * .62))), (196, 164, 90), .8)
+    r = B.hand_r(G['s']) * G['k']
+    S.shape(S.disc(G['hand' + sd], r), _skin(G))
+
+
+FL.HELD.update(mug=mug, pint=pint, phone=phone, paper=paper, book=book, clipboard=clipboard, mic=mic, pen=pen, bag=bag)
