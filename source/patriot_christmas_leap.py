@@ -10,7 +10,7 @@ Santa's lap. The camera keeps him in the middle all the way (Sam, 23 Dec: note 1
   flight(t) ............. him in the air: the split (side on), the gather, then sitting on nothing until the lap is there
   landed(t) ............. him on the lap: pressed down, a small bounce, shins swinging, then still and pleased
   santa(t), elf(t) ...... she sees him coming; Santa smiles for the next child until the last moment (note 11); the fold, the boots off the floor, the pained smile;
-                          her hands to her mouth, then pretending all is well
+                          her hands to her mouth, then concerned, watching them
   give(t) ............... how far the cushion is pressed (metres) and how far the chair rocks (degrees)
   picture(t) ............ the frame at t (the clip's own clock)
 
@@ -222,9 +222,9 @@ def elf(t):
         face = dict(wide=.35 + .55 * smooth((t - .4) / .3), brow_up=.03 + .02 * see, corners=-.3, look=-1.0 if see else -.3)
         if .72 < t:                                       # he goes over: her mouth falls open and her head follows him in
             face.update(look=-.8 if q < 0 else -.4, wide=.95, brow_up=.055, mouth='v:O')
-    else:                                                  # all is well: a fixed smile, straight out at the shoppers
+    else:                                                  # her hands come down but she stays concerned, her eyes on the two of them (Sam, 23 Dec)
         k = smooth((q - 1.75) / .3)
-        face = dict(wide=.95 - .55 * k, brow_up=.055, smile=.9 * k, corners=-.3 + 1.1 * k, look=0.0)
+        face = dict(wide=.95 - .4 * k, brow_up=.055, frown=-.04 * k, corners=-.3 - .5 * k, look=-.4 - .35 * k)
     return P.stand('elf', .98, 5.95, -20.0, P.STAGE, j, head_yaw=-45 if .6 < t and q < -.05 else None, **face)
 
 

@@ -111,7 +111,7 @@ def santa(t, f, hand=((0, OPEN),), n=None, lean=0.0, nod=0.0, tilt=0.0, pole='ou
 
 
 def elf(t, f, hands='clasp', x=.98, yaw=-20.0):
-    f = dict(dict(brow_up=.03, wide=.35, corners=-.3), **f)
+    f = dict(dict(brow_up=.045, frown=-.035, wide=.45, corners=-.6, look=-.75), **f)          # concerned, her eyes on the two of them (Sam, 23 Dec)
     return P.elf(x=x, yaw=yaw, hands=hands, **alive('elf', t, f))
 
 
@@ -174,8 +174,8 @@ def s3(t):
               (erm + .62, dict(brow_up=.045, frown=.015, corners=-.1, look=.7)), (giv - .1, dict(brow_up=.055, smile=.45, corners=.2, look=.6)),
               (T.ends(b) + .1, dict(brow_up=.05, smile=.4, corners=-.1, look=.75)))
     sh = ((0, OPEN), (giv - .28, OPEN), (giv + .02, SPREAD, 'out'), (T.ends(b) - .1, SPREAD), (T.ends(b) + .4, OPEN))
-    ef = face(t, (0, dict(look=-.5)), (boats + .2, dict(wide=.7, brow_up=.05, look=-.6)), (erm + .15, dict(wide=.6, brow_up=(.05, .03), look=-.7, corners=-.7)),
-              (erm + .65, dict(wide=.45, brow_up=.05, look=.55, corners=-.5)), (giv, dict(wide=.35, smile=.35, look=-.4)))                # he wants help; she finds something else to look at
+    ef = face(t, (0, dict(look=-.75)), (boats + .2, dict(wide=.7, brow_up=.05, look=-.6)), (erm + .15, dict(wide=.6, brow_up=(.05, .03), look=-.7, corners=-.7)),
+              (erm + .65, dict(wide=.55, brow_up=.055, frown=-.04, look=-.75, corners=-.8)))                                          # he wants help; she has none to give
     return 'two', [santa(t, sf, sh, b, nod=.6 * smooth((t - giv + .3) / .4)), patriot(t, pf, hands, a, tilt=-3.5 * smooth((t - w) / .3) * (1 - smooth((t - giv) / .4))), elf(t, ef)]
 
 
@@ -211,7 +211,7 @@ def s5(t):
     th = smooth((t - e - .02) / .3)
     turn = 0 if t > e else -45                                                   # up and away, honestly thinking
     return 'two', [santa(t, sf, n=n), patriot(t, pf, nod=-1.6 * th, tilt=4.0 * th * (1 if t < e + .75 else -1 + 2 * (1 - smooth((t - e - .75) / .3))), head_yaw=turn),
-                   elf(t, dict(look=-.4, smile=.3))]
+                   elf(t, {})]
 
 
 # ------------------------------------------------------------------------------------------------ shot 6
@@ -275,7 +275,7 @@ def s7(t):
     if m:
         pf['mouth'] = 'v:O' if t < aw + .5 else 'v:U'
     hands = {s: ((0, LAP[s]), (took - .38, LAP[s]), (took, TAKE[s], 'out'), (took + .25, TAKE[s]), (took + .6, HAVE[s])) for s in 'LR'}
-    ef = face(t, (0, dict(look=-.5, smile=.25)), (per - .1, dict(wide=.6, brow_up=.05, look=-.5, gaze_dy=.4)), (this + .1, dict(wide=1.0, brow_up=.06, corners=-.8, look=-.5, gaze_dy=.3)), (took + .4, dict(wide=1.0, brow_up=.06, corners=-1.0, look=0.0)))
+    ef = face(t, (0, dict(look=-.75)), (per - .1, dict(wide=.6, brow_up=.05, look=-.5, gaze_dy=.4)), (this + .1, dict(wide=1.0, brow_up=.06, corners=-.8, look=-.5, gaze_dy=.3)), (took + .4, dict(wide=1.0, brow_up=.06, corners=-1.0, look=-.75)))
     give = (P.gift('L'),) if per + .02 <= t < took else ()
     s = giver(t, sf, hand, a if t < aw else b, give, 1.6 * keys(t, (per - .35, 0.0), (per + .05, 1.0), (this - .25, 1.0), (this + .1, 0.0)))
     pat_on = [on_shoulder(s, P.LAST['santa'])] if boy - .20 < t < sure + .12 else []
@@ -359,7 +359,7 @@ def s12(t):
     p = patriot(t, pf, hug, up=up, lean=-2 * b, nod=.8 * b, tilt=rock * math.sin(2 * math.pi * .45 * t), over=(P.fabric('folded', wide=150),), head_yaw=-45)
     br = am + .15                                                                 # she breathes out for the first time
     sigh = keys(t, (br, 0.0), (br + .35, -.6), (br + 1.1, 1.0), (br + 1.7, .5))
-    ef = face(t, (0, dict(wide=.9, brow_up=.055, corners=-.8, look=-.7)), (br, dict(wide=.5, brow_up=.06, look=-.4, mouth='v:O')), (br + .45, dict(blink=True, brow_up=.035, mouth='v:U')), (br + 1.2, dict(smile=.7, corners=.4, brow_up=.03, wide=.1, look=-.3)),
+    ef = face(t, (0, dict(wide=.9, brow_up=.055, corners=-.8, look=-.7)), (br, dict(wide=.5, brow_up=.06, look=-.4, mouth='v:O')), (br + .45, dict(blink=True, brow_up=.035, mouth='v:U')), (br + 1.2, dict(corners=-.45, frown=-.03, brow_up=.045, wide=.35, look=-.7)),
               (get + .15, dict(wide=.8, brow_up=.06, corners=-.2, look=-.8)))
     sp, j = P.C.who('elf')
     P.arm(j, 'L', (-14, 330 + 8 * sigh, 74), 'out'), P.arm(j, 'R', (14, 330 + 8 * sigh, 74), 'out')

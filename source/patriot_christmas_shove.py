@@ -235,8 +235,8 @@ EFFORT = dict(frown=.11, brow_up=-.04, hate=1, squint=1.0)
 SHOUT = dict(frown=.11, brow_up=-.03, wide=.45)
 FACES = [(0.0, 90, GLARE), (.70, 45, dict(frown=.10, brow_up=-.03, look=.2)), (1.56, 45, dict(GLARE, look=-.7)),    # on our side of them, and one look back at the dad
          (1.90, 90, GLARE), (2.36, 90, SHOUT), (2.74, 45, dict(SHOUT, look=.7, wide=.7)), (3.30, 90, EFFORT),
-         (3.80, 45, dict(blink=True, brow_up=.06)),                                                          # "this is important": eyes shut, brows high, entirely in the right
-         (4.30, 45, dict(brow_up=(.05, -.01), sly=.5)), (4.52, 90, EFFORT), (4.86, 90, GLARE),
+         (3.80, 45, dict(frown=.05, brow_up=(.05, -.02), wide=.3, look=.35)),                                # "this is important": eyes open, fixed on where he is going (Sam, 23 Dec: "I don't like the bit where he closes his eyes as he walks")
+         (4.30, 45, dict(GLARE, look=.35)), (4.52, 90, EFFORT), (4.86, 90, GLARE),
          (SEES, 90, dict(brow_up=.05, wide=.8)), (SEES + .30, 45, dict(brow_up=.06, wide=.75, look=.45, frown=-.03))]   # the chair: a child's face
 
 
