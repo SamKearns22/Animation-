@@ -138,7 +138,7 @@ def one_soft_light():
     import fixtrace
     import kit
     rng = np.random.default_rng(3)
-    base = Image.fromarray(np.clip(rng.normal(95, 5, (700, 700, 1)) + np.array([[[4, 0, -8]]]), 0, 255).astype(np.uint8)).convert('RGBA')
+    base = Image.fromarray(np.clip(rng.normal(95, 2.5, (700, 700, 1)) + np.array([[[4, 0, -8]]]), 0, 255).astype(np.uint8)).convert('RGBA')
     res = {}
     for level in (0.35, 1.0):
         im = base.copy().resize((1080, 1080))
@@ -150,7 +150,7 @@ def one_soft_light():
         lit = float(a[530:550, 530:550].mean() - a[:60, :60].mean())
     disc = base.copy().resize((1080, 1080))
     lay = Image.new('RGBA', disc.size, (0, 0, 0, 0))
-    ImageDraw.Draw(lay).ellipse([490, 490, 590, 590], fill=(200, 230, 255, 60))
+    ImageDraw.Draw(lay).ellipse([490, 490, 590, 590], fill=(120, 190, 255, 60))
     disc.alpha_composite(lay)
     old = FX.soft_light(np.asarray(disc.convert('RGB')), h, {})['rim']
     return max(res.values()) < 0.4 <= old and lit > 30, f'rim share {res}; a flat disc reads {old}; what is beside it lit by {lit:.0f}'

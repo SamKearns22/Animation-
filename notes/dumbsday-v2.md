@@ -5,13 +5,15 @@ original is protected." Same script, takes, shots and framings as the original (
 
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 105 (each fix its own detector, proved on the original's video), 96 (everyone on screen acts), 41 (hands)
-- **Done (chat 1, 22 Dec):** the original is protected: bookmark film/dumbsday = branch freeze/dumbsday at d5d5a4630, in
-  source/data/freeze/films.json. V2 has its own files (source/dumbsday_v2*.py, story/dumbsday-v2-*.txt): never edit
-  source/dumbsday*.py or story/dumbsday-*.txt. V2 draws pixel for pixel as the original at 16, 36, 49 and 75 s before any change.
-- **Next (chat 2, Opus high):** first the Thor and Steve sheet (Q4 below; Sam's pick is needed, the build goes on
-  meanwhile), then build points 1-7 in the shared tools, each tested on V2; then a Sonnet 5.6 low chat renders V2
-  animatic 1 (PROGRESS lines, 25/50/75%) and sends it. No final before Sam's Y.
-- **Needs Sam:** nothing yet.
+- **Done (chat 1, 22 Dec):** the original is protected (bookmark freeze/dumbsday at d5d5a4630); V2 has its own files: never
+  edit source/dumbsday*.py (other than dumbsday_v2*) or story/dumbsday-*.txt (other than dumbsday-v2-*).
+- **Done (chat 2, 22-23 Dec):** points 1-7 are in the shared tools, each with a kit test (kittests_dumbsday_v2.py) and a detector
+  proved on the original's video (fixcheck notes: source/data/fixcheck/dumbsday-v2.json). All ten faces checked against
+  their references (Sam, 22 Dec): beards, short cuts to the ear, Gambit's band, Reed's grey temples, Yelena's smudge.
+- **Next (chat 3, Sonnet low):** render V2 animatic 1 (PROGRESS 25/50/75%), run `fixcheck.py check dumbsday-v2 NOTE --after CLEAN`
+  on every note, send it. No final before Sam's clear Y.
+- **Needs Sam:** gentler or today's Thor and Steve (sheet animations/dumbsday-v2-faces-checked.jpg). Pick gentler: in
+  story/dumbsday-v2-people.txt only: Thor `head: house hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve `head: house evans_gentle`.
 - **Read:** guides/job-packs.md "A tool job"; "The seven points" below; notes/dumbsday-lessons.md "Chat 5" (the measures).
 - **For Claude:** trial code that worked: notes/learn/dumbsday-lessons/run3/proto.py (eyes, shadows, glow), nods.py (head
   range), bg.py (who is frozen). Sam's picture: animations/dumbsday-ideas-before-after.jpg.
@@ -19,13 +21,13 @@ original is protected." Same script, takes, shots and framings as the original (
 ## The seven points (Sam's Y to all, 22 Dec)
 | # | point | build it in | proof it works | status |
 |---|---|---|---|---|
-| 1 | eyes never too shut to read on a phone, blinks excepted | the face kit: faces.eyes and turnhead's eyes (front and turned alike), by on-screen size; not a film key | Thor, Steve, Yelena at 62.8-68.3 s: iris or white seen in every drawing that is not a blink; fails on the original's video | |
-| 2 | everyone the camera sees breathes, blinks and glances | acting and listening, from who is DRAWN in the shot (no film list); a film's own keys still win; never in step (unison) | Cyclops and Shang-Chi behind Thor, Shang-Chi behind Reed, Thor and Shang-Chi behind Sam Wilson: bg.py no longer finds them still; small enough not to pull the eye from the speaker | |
-| 3 | a shadow under every standing, crouching or kneeling person | the shared person drawing, on the ground they stand on (kit.contact_shadow is the start); not under Doom, who floats and has his own | every hero, L and the close-ups; Nightcrawler's tail stays whole (nc_tail masks by what changed since `before`: take it after the shadow) | |
-| 4 | one shared glow that lights what is near it | a new kit piece; the flat ellipse at the end of lightning() goes | Thor's lightning, Shang-Chi's rings, Gambit's staff, the hammer if it glows; no hard-edged disc | |
-| 5 | Nightcrawler out of Cyclops's close-up (Sam's Y) | V2's own code, that shot only; the tool: after a framing change, name who has newly come into the shot | 20.4-24.3 s: nobody at the bottom edge; the tool names Nightcrawler on the original's zoom | |
-| 6 | heads tested moving before Sam picks | the head sheet: nod x turn x talk x blink, with fixcheck's detectors | fix what it found: Yelena's grey smudge in the hair and lashes gone when turned; run Thor and Steve (not yet run) | |
-| 7 | heroes not caricatured | facepick: hero or satire asked at the start (GAIN 1.6 is satire; 0.7 was Reed's) | the job-pack line and the tool agree | |
+| 1 | eyes never too shut to read on a phone, blinks excepted | the face kit: faces.eyes and turnhead's eyes (front and turned alike), by on-screen size; not a film key | Thor, Steve, Yelena at 62.8-68.3 s: iris or white seen in every drawing that is not a blink; fails on the original's video | done: faces.readable; detector eye_open |
+| 2 | everyone the camera sees breathes, blinks and glances | acting and listening, from who is DRAWN in the shot (no film list); a film's own keys still win; never in step (unison) | Cyclops and Shang-Chi behind Thor, Shang-Chi behind Reed, Thor and Shang-Chi behind Sam Wilson: bg.py no longer finds them still; small enough not to pull the eye from the speaker | done: source/alive.py, hooked in views.person; still drawings behind the speakers 100% before, 0-7% now |
+| 3 | a shadow under every standing, crouching or kneeling person | the shared person drawing, on the ground they stand on (kit.contact_shadow is the start); not under Doom, who floats and has his own | every hero, L and the close-ups; Nightcrawler's tail stays whole (nc_tail masks by what changed since `before`: take it after the shadow) | done: views_d.ground_shadow; detector grounded |
+| 4 | one shared glow that lights what is near it | a new kit piece; the flat ellipse at the end of lightning() goes | Thor's lightning, Shang-Chi's rings, Gambit's staff, the hammer if it glows; no hard-edged disc | done: kit.glow; detector soft_light |
+| 5 | Nightcrawler out of Cyclops's close-up (Sam's Y) | V2's own code, that shot only; the tool: after a framing change, name who has newly come into the shot | 20.4-24.3 s: nobody at the bottom edge; the tool names Nightcrawler on the original's zoom | done: STEPS_OUT in dumbsday_v2.py; tool source/inshot.py (pre-flight runs it) |
+| 6 | heads tested moving before Sam picks | the head sheet: nod x turn x talk x blink, with fixcheck's detectors | fix what it found: Yelena's grey smudge in the hair and lashes gone when turned; run Thor and Steve (not yet run) | done: source/headtest.py; all ten pass |
+| 7 | heroes not caricatured | facepick: hero or satire asked at the start (GAIN 1.6 is satire; 0.7 was Reed's) | the job-pack line and the tool agree | done: facepick needs --hero or --satire |
 | Q4 | Sam's Y: gentler Thor and Steve beside today's | facepick at 0.7 for hemsworth and evans; today's heads kept (references/faces/*/pick untouched until he picks) | one sheet, today's against gentler, front, turned and nodding; his pick goes only into story/dumbsday-v2-people.txt | |
 
 Shared picks: people files share references/faces/NAME/pick, so a new Thor or Steve needs its own name (not hemsworth/evans).

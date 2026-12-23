@@ -303,15 +303,16 @@ def grounded(img, tr, prm):
         a, b = int(cx), int(cy)
         return lum[b - r // 2:b + r // 2 + 1, a - r:a + r + 1] if r <= a < W - r and r <= b < H - r else None
     got = []
-    for fx, fy in tr['feet']:                                   # just below the shoe, and as far again past the pool
+    for fx, fy in tr['feet']:                                   # just below the shoe, and past the pool (the lighter
+        # side: the other often falls on somebody's boots)
         near, far = patch(fx, fy + 26 * q), [patch(fx + sg * 2.4 * w, fy + 26 * q) for sg in (-1, 1)]
         far = [np.median(f) for f in far if f is not None]
         if near is not None and far:
-            got.append(1 - float(np.median(near)) / max(1.0, float(np.median(far))))
+            got.append(1 - float(np.median(near)) / max(1.0, max(far)))
     if not got:
         return dict(off=True)
     dark = max(got)
-    return dict(n=max(0, round(100 * (float(prm.get('dark', 0.08)) - dark))), dark=round(dark, 3),
+    return dict(n=max(0, round(100 * (float(prm.get('dark', 0.15)) - dark))), dark=round(dark, 3),
                 box=_box_of([(x - 1.3 * w, y - 4 * h), (x + 1.3 * w, y + 2 * h)], img, 2) or (0, 0, W, H))
 
 

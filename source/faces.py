@@ -67,7 +67,7 @@ CHEEK_ARCH = 1.2        # the smiling eye: how far a full cheek lifts the lower 
 # all its acting and only a small one changes, smoothly as the camera comes in.
 EYE_READS = 5.0                # the least opening between the lids, in dots of a 1080-wide picture, that reads
 EYE_LID, EYE_SQUINT = 0.12, 0.10   # lid and squint come up no further open than this to reach it, then ...
-EYE_TALLER, EYE_WIDER = 1.6, 1.15  # ... the whole eye grows, at most this much (the person's own eye shape stays theirs)
+EYE_TALLER, EYE_WIDER = 2.0, 1.2  # ... the whole eye grows, at most this much (the person's own eye shape stays theirs)
 EYE_SHUT = 0.9                 # a lid down past this is shut on purpose (asleep, wincing): left shut
 
 
