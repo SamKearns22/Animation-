@@ -1,6 +1,7 @@
 The Patriot Christmas Special: planned (chat 1, 23 Dec): beat sheet agreed.
-Waiting: Sam's voice recordings.
-Next: Opus, high: practice clips, then the grotto, props and board; people from the human body kit as its steps land.
+practice clips (shoving, leap, fabric) sent.
+Waiting: Sam's notes on the clips; his voice recordings.
+Next: Opus, high: the grotto, props, Santa and the elf, then one board of all 12 shots.
 
 Human body kit (Sam, 23 Dec): all seven practice people drawn whole in the house style, with circle hands; five small mends, then the sheet and clip for Sam (notes/body-kit.md).
 Next: chat 2 (Opus, high) makes the small mends, then one sheet and clip to Sam.

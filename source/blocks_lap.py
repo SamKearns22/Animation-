@@ -255,7 +255,7 @@ BB.CAST['santa0'] = dict(BB.CAST['elder'], wear='jumper', size=.98, wide=1.12, w
                          beard=(244, 243, 240), hair=(244, 243, 240), brow=(232, 231, 228), old=1.)       # a stand-in for practice only
 
 
-def cam(size=(540, 960), tall=2.5, x=-.12, ss=2):
+def cam(size=(540, 960), tall=3.1, x=-.42, ss=2):
     return BB.Cam((x, 1.25, 7.0), (x, 1.02, 0), tall, size, ss)
 
 

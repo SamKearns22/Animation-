@@ -4,15 +4,15 @@ Title: The Patriot Christmas Special. Satire-style film (guides/satire.md). Scre
 The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He is our recurring Patriot.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
-- **Rules that bite next:** 94 (queue variety offered), 11 (one board of every shot before any move), 102 (moves by numbers: the leap, the shoving)
-- **Done:** chat 1 (Opus, 23 Dec): brief saved, kit searched, 12 shots and the beat sheet proposed (notes/patriot-christmas-beats.md), questions sent and answered (brief row 28); beat sheet agreed.
-- **Spent against the estimate (rules 24 and 44):** see ledger (plan stage).
-- **Next:** ASAP (Sam): practice clips (children, leap, shoving, fabric), then the grotto and props, then the board; people from the new body kit as its stages land on the main line, today's approved people for anything not finished by the morning of 24 Dec.
-- **Needs Sam:** his voice recordings. Sam, 23 Dec: "Please push notification whenever you require my input": every chat on this film sends one (PushNotification) each time it stops on a question.
-- **Read:** guides/job-packs.md "Plan"; notes/body-kit.md stage table (what has landed); notes/patriot-christmas-beats.md
+- **Rules that bite next:** 3 (the grotto from real photos, 8-10 features listed first, never from memory), 104 (Santa's suit beside real photos), 11 (one board of every shot before any more movement)
+- **Done:** chat 1 (Opus, 23 Dec, session_01J1JB7WrAnrBXeYrCpx1GvX): brief, plan, beat sheet agreed by Sam; three practice clips made and sent (shoving, leap, fabric), on the body kit's new people.
+- **Spent against the estimate (rules 24 and 44):** learn stage: three moves built in one chat; see ledger.
+- **Next (Opus, high), Sam says ASAP:** (1) find real shopping-centre grotto, Santa chair and Santa suit photos; (2) build the grotto in metres as solid pieces the blocks camera draws (two directions: side on along the queue, front on at the chair), the chair, tree, presents; (3) Santa and the elf employee as real cast (heads traced like The Patriot's, suit and costume in blocks_wear, circle hands), front, side, back; (4) one board of all 12 shots to Sam. Queue people and children: from the body kit when its shapes land; else the stand-ins' builds, dressed for winter.
+- **Needs Sam:** his notes on the three clips (they go to chat 1); his voice recordings.
+- **Read:** guides/job-packs.md "Plan"; notes/patriot-christmas-beats.md; notes/learn/patriot-christmas/README.md; notes/body-kit.md "Where things stand".
 - **Lost / Added:** Added (told Sam 23 Dec): grown-ups are shoved, children are pulled clear.
 - **Open rule requests:** none
-- **For Claude:** body kit chat 1 is session_01J1JB7WbhPpjqAtSMinPNNP (neck to feet, stages 1-4); children are its stage 5, sitting its stage 6. Never build a part given to that chat; merge the main line before each stage.
+- **For Claude:** moves are shared code: `source/blocks_queue.py` (barge, LINE, ANGRY), `source/blocks_lap.py` (leap_lap, on_lap, seated, Chair, cam), `source/blocks_fabric.py` (Fabric, Holding, sides). The body kit runs in its own chats (branches claude/body-kit-1, -2: merge the newest before each stage; never edit blocks_body, blocks_face or blocks_wear's existing people, and never build its stages: children are its stage 5). `santa0`, `kid1`, `kid2` are practice stand-ins only. Every question to Sam also sends a PushNotification (Sam, 23 Dec: "Please push notification whenever you require my input").
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -48,7 +48,7 @@ Gate (Statement One and Right first time):
 - 6 note given twice: The Patriot's collar and body faults (Patriots 5 notes 1, 3, 4) are held by the shared collar and body tools; look at them again on the new body.
 - 7 choices not mistakes: wording, tone and the fabric's staging are asked as numbered questions.
 
-Rehearsal clips sent: (not yet; Sam's Y, 23 Dec: children, the leap onto the lap, the shoving, the fabric falling open)
+Rehearsal clips sent: 23 Dec 2026: notes/learn/patriot-christmas/1-shoving.mp4, 2-leap.mp4, 3-fabric.mp4 (children in clip 1 are stand-ins; the real ones come from the body kit)
 
 Shot board sent: (not yet)
 
