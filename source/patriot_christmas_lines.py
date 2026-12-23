@@ -23,7 +23,7 @@ import mouths as MO                    # noqa: E402
 
 COMMA, STOP = .17, .34                  # the breath after a comma, after a full stop
 LENGTH = [('1', 5 + 2 / 3), ('2', 6.5 - 1 / 3), ('3', 7.75), ('4', 5.0), ('5', 3.75), ('6', 10.0), ('7', 12.0), ('8', 5.75), ('9', 5.25),
-          ('10', 2.25), ('11', 4.75), ('12', 7.0)]
+          ('10', 4.75), ('11', 4.75), ('12', 7.0)]
 SHOTS = []
 for _n, _l in LENGTH:
     _t = SHOTS[-1][2] if SHOTS else 0.0

@@ -8,7 +8,8 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   animatic, checked .......... the rough film for Sam (small, words on, time in the corner; --redo SHOTS keeps the rest as drawn);
                               its clipping and solid-room checks, four at a time, written beside it
 
-  frame(view, actors, at) .... one picture: the place and its people painted far to near
+  frame(view, actors, at) .... one picture: the place and its people painted far to near; it alone leaves out whoever is wholly
+                              out of the picture (in_sight), so a shot hands over everybody and nobody can vanish in view
   stand(name, x, d, ...) ..... someone standing (z: the floor under them; `raise_`: metres off it)
   santa_sits, on_lap ......... Santa in his chair; The Patriot sideways across his lap (legs over, feet off the floor)
   arm, both .................. a hand to a place in the body's own frame
@@ -131,6 +132,7 @@ def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=N
                 fn(B.Pen(im, lc), im, lc, j, yaw)
         dd = d if front is None else front
         return dd, draw, (x - .28, x + .28, z, z + sp.get('height', 1.75), dd - .03, dd + .03)
+    make.at, make.who = (x, d), name
     return make
 
 
@@ -317,6 +319,16 @@ def push(t):
     return 'run'
 
 
+REACH = 1.0                             # the furthest any part of somebody is drawn from where he stands (an arm flung out, a lean, a bag), metres
+
+
+def in_sight(view, x, d):
+    """Whether any of somebody at x, d can be in the picture. Asked of where he is NOW, at his own depth (note 24: the queue was left
+    out by where each had stood before the shove, so a dad vanished while half of him was still in view)."""
+    L = lens(view)
+    return L.p(across(view, x + REACH), d, 0.0)[0] > 0 and L.p(across(view, x - REACH), d, 0.0)[0] < 1080
+
+
 def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     D = desc()
     v = D['views'][view]
@@ -333,6 +345,8 @@ def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     cam = B.Cam(1.0, 540, 960)
     got = []
     for a in actors:
+        if hasattr(a, 'at') and not in_sight(view, *a.at):
+            continue
         d, draw, box = a(view)
         got.append((d, lambda im, draw=draw: draw(im, cam), box))
     PL.paint_with(img, D, view, cam, 0.0, got, layers=('back', 'mid', 'front'))
@@ -465,13 +479,10 @@ def _p9b():
     return frame('waist', [santa_sits(brow_up=.05, wide=.7, corners=-.8, look=.7), on_lap(yaw=0, lid4=.5, squint=.6, frown=.05, mouth='v:E', arms=hold(10), over=(fabric('open', True),)), elf(wide=.9)])
 
 
-def reading():
-    """The Patriot bent low over his present, still reading it, so the glance passes over his head."""
-    return on_lap(yaw=0, lean=30, sag=1.6, lid4=.3, gaze_dy=.6, frown=.03, arms=hold(130), over=(fabric('open', True),))
-
-
 def _p10():
-    return frame('glance', [santa_sits(brow_up=.05, wide=.6, corners=-.7, look=1.0), reading(), elf(x=.86, wide=.9, brow_up=.05, look=-1.0, yaw=0, corners=-.7)])
+    import patriot_christmas_talk as K                      # the stare at its worst (note 26: it took the worried glance's place)
+    v, who = K.take(3.75)
+    return frame(v, who)
 
 
 def _p11():
@@ -486,7 +497,7 @@ PANELS = [('1', 'He barges along the queue', _p1a), ('1', '... until we arrive a
           ('2', 'The landing: oof', _p2b), ('3', '"I want you to stop the boats"', _p3), ('4', '"... look it up"', _p4),
           ('5', '"Naughty or nice?"', _p5), ('6', '"I sparked out a few police officers"', _p6), ('7', 'The present', _p7),
           ('8', '"Oh my god, traitor!"', _p8), ('9', 'He reads it. Silence', _p9a), ('9', '"It says dickhead on it"', _p9b),
-          ('10', 'The worried glance', _p10), ('11', '"I love it"', _p11), ('12', '"Get the f*** off my lap"', _p12)]
+          ('10', 'He stares, angrier and angrier', _p10), ('11', '"I love it"', _p11), ('12', '"Get the f*** off my lap"', _p12)]
 
 
 def panels(out, only=None):
@@ -562,7 +573,7 @@ SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
-VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'glance', '11': 'close', '12': 'wide'}
+VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'close', '11': 'close', '12': 'wide'}
 
 
 def shot_at(t):
