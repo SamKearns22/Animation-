@@ -104,6 +104,8 @@ def floor_shadow(im, view, x, d, z, up, wide=.34):
 def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), shadow=0.0, ground=0.0, **face):
     """An actor: {view -> (depth, draw, plan box)}. front: the depth it is painted at (a sitter, before his chair).
     shadow: how high he is in the air, metres (> 0): his shadow is then on the floor under him (z + ground), not at his feet."""
+    if face.get('look'):                                # every look in this film is the picture's: - our left, + our right
+        face['look'] = V.screen_look(face['look'], yaw, head_yaw)
     sp, j0 = C.who(name, **face)
     j = j or j0
     if shadow:
@@ -242,27 +244,33 @@ def gift(side='R', size=88, paper=(34, 104, 66), rib=(226, 60, 56), torn=0.0):
 
 KNIT, RIB, SEAM = (50, 50, 57), (66, 66, 75), (112, 112, 124)        # the practice clip's colours: a shade off his jacket
 _ART = {}
+WORD = 'DICK/HEAD'                       # two rows (note 22): each letter twice the size of eight in a row
 
 
 def _flag_word(w, h, word='DICKHEAD'):
     """The word in bold capitals, one Union Jack running across all the letters: a heavy letter, a black edge (Sam, 23 Dec: "dickhead
     doesn't read clearly enough, it might be the white outline against white interior") and the flag's blue brightened, so no part of
     a letter melts into its edge or into the dark cloth at phone size."""
-    if (w, h) not in _ART:
+    if (w, h, word) not in _ART:
         import blocks_fabric as BF
         import cv2
         import numpy as np
         from PIL import Image, ImageDraw, ImageFont
         W, H = w * 2, h * 2
         f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Montserrat-Black.ttf'), 400)
-        bx = [f.getbbox(c) for c in word]
-        top, bot, gap = min(v[1] for v in bx), max(v[3] for v in bx), 84
-        wid = sum(v[2] - v[0] for v in bx) + gap * (len(word) - 1)
-        m = Image.new('L', (wid + 44, bot - top + 44), 0)
-        d, x = ImageDraw.Draw(m), 22
-        for c, v in zip(word, bx):
-            d.text((x - v[0], 22 - top), c, fill=255, font=f)
-            x += v[2] - v[0] + gap
+        rows = [word] if '/' not in word else word.split('/')
+        bx = {c: f.getbbox(c) for c in ''.join(rows)}
+        top, bot, gap, lead = min(v[1] for v in bx.values()), max(v[3] for v in bx.values()), 84 if len(rows) == 1 else 46, 58
+        wid = lambda r: sum(bx[c][2] - bx[c][0] for c in r) + gap * (len(r) - 1)
+        wide = max(wid(r) for r in rows)
+        m = Image.new('L', (wide + 44, len(rows) * (bot - top) + (len(rows) - 1) * lead + 44), 0)
+        d = ImageDraw.Draw(m)
+        for i, r in enumerate(rows):
+            x, k = 22, (wide - wid(r)) / max(1, len(r) - 1)                  # each row out to both edges
+            for c in r:
+                v = bx[c]
+                d.text((x - v[0], 22 - top + i * (bot - top + lead)), c, fill=255, font=f)
+                x += v[2] - v[0] + gap + k
         m = np.asarray(m.resize((W, H), Image.LANCZOS)) > 127
 
         def grown(a, share):
@@ -273,13 +281,13 @@ def _flag_word(w, h, word='DICKHEAD'):
         out = np.zeros((H, W, 4), np.uint8)
         out[grown(m, .018)] = (12, 12, 14, 255)
         out[m, :3] = flag[m]
-        _ART[(w, h)] = Image.fromarray(out, 'RGBA').resize((w, h), Image.BOX)
-    return _ART[(w, h)]
+        _ART[(w, h, word)] = Image.fromarray(out, 'RGBA').resize((w, h), Image.BOX)
+    return _ART[(w, h, word)]
 
 
 def word_art():
     """The word big, with nothing round its letters: patriot_christmas_fabric lays it on the cloth however the cloth is turned."""
-    return _flag_word(900, 486)
+    return _flag_word(900, 700, WORD)
 
 
 def fabric(state='open', word=False, wide=262):   # a real one laid flat is 0.31 x 0.40 m; the knit pulled taut between two hands: 0.40 x 0.42
@@ -293,6 +301,22 @@ def fabric(state='open', word=False, wide=262):   # a real one laid flat is 0.31
 
 
 # ================================================================================================ the picture
+PUSH = (4.90, 6.84)                     # shot 1's clock: the push-in starts as he makes for the chair, and rests with the landing
+
+
+def push(t):
+    """Shots 1 and 2 are one shot (Sam, 23 Dec: "a continued shot"): at t on shot 1's clock (running on through shot 2) the one
+    camera's lens, height and horizon go from the queue's framing ('side') to the chair's ('wide'). Sets the view 'run'."""
+    a, b = (desc()['views'][v]['camera'] for v in ('side', 'wide'))
+    u = max(0.0, min(1.0, (t - PUSH[0]) / (PUSH[1] - PUSH[0])))
+    u = u * u * u * (u * (6 * u - 15) + 10)             # no jolt at either end
+    c = desc()['views']['run']['camera']
+    c['lens'] = a['lens'] * (b['lens'] / a['lens']) ** u
+    for k in ('up', 'horizon'):
+        c[k] = a[k] + (b[k] - a[k]) * u
+    return 'run'
+
+
 def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     D = desc()
     v = D['views'][view]
@@ -538,7 +562,7 @@ SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
-VIEW = {'1': 'side', '2': 'wide', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'glance', '11': 'close', '12': 'wide'}
+VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'glance', '11': 'close', '12': 'wide'}
 
 
 def shot_at(t):
@@ -564,14 +588,12 @@ def cam_for(t):
     """(the camera's name in the plan, where it stands across the place, metres)."""
     one_film()
     s, a, _ = shot_at(t)
-    if s == '1':
+    if s in SMOOTH_SHOTS:
         import patriot_christmas_shove as S
-        return 'side', S.cam_at(t - a)
-    if s == '2':
-        import patriot_christmas_leap as L
-        return 'wide', L.cam_at(t - a)
+        return push(t), S.cam_on(t)
     import patriot_christmas_talk as K
-    return VIEW[s], K.AT[VIEW[s]]
+    v = 'cross' if s == '12' and K.close_in(t - a) else VIEW[s]
+    return v, K.AT[v]
 
 
 def picture(t):
@@ -585,7 +607,7 @@ def picture(t):
         import patriot_christmas_fabric as FA
         return FA.picture(t - SHOTS[7][1])
     import patriot_christmas_talk as K
-    return K.picture(s, t - a)
+    return K.picture(s, t - a + LN.LATE.get(s, 0.0))
 
 
 def caption_at(t):
@@ -605,7 +627,7 @@ def overlay(img, t):
     img = img.convert('RGBA')
     c = caption_at(t)
     if c:
-        img = subtitles.draw(img, c) or img
+        img = subtitles.draw(img, c, ss=max(1, round(img.size[0] / 1080))) or img
     return img
 
 

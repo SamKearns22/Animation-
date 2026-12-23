@@ -431,6 +431,15 @@ def santa_cap(p, view, sp, hx, hy):
         up += _puffed(top[i], top[i + 1], -5, 24)[:-1]
         dn += _puffed(low[i], low[i + 1], -5, 24)[:-1]
     p.poly(up + [top[-1], (cx + e + 7, band - 2 + dip(1))] + dn + [low[-1], (cx - e - 7, band - 2 + dip(1) + (10 if view == 'side' else 0))], FUR, INK, 2.2)
+    if view == 'front':
+        _brows_over(p, sp)
+
+
+def _brows_over(p, sp):
+    """Santa's bushy white brows, inked, over the hat's fur (Patriot Christmas note 20: white with no edge on pale skin, and
+    sliding under the fur when they rose, his brows said nothing at phone size, and they carry most of a bearded face)."""
+    for pts in (sp.get('kit_house') or {}).get('_brows') or ():
+        p.poly(pts, sp['brow_c'], INK, 2.2)
 
 
 def _solid_beard(f, L):
