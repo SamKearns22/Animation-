@@ -353,8 +353,9 @@ class Mesh:
             self.part += [PID[p]] * (2 * len(j))
             self.C.append(np.broadcast_to(np.array((tuple(c0[:3]) + tuple((inner or c0)[:3])), np.uint8), (2 * len(j), 6)))
 
-    def tube(self, pts, r, col, part, m=18, flat=None, cap=(True, True)):
-        """A tube through pts, radii r (one number, or (across, deep), each); flat: the way 'deep' points."""
+    def tube(self, pts, r, col, part, m=18, flat=None, cap=(True, True), limb=False):
+        """A tube through pts, radii r (one number, or (across, deep), each); flat: the way 'deep' points.
+        limb: past its middle joint the way round is carried on from the bone above, so a limb bent square never twists or pinches."""
         pts, r = np.asarray(pts, float), np.asarray(r, float)
         r = np.stack([r, r], 1) if r.ndim == 1 else r
         T = np.gradient(pts, axis=0)
@@ -363,7 +364,7 @@ class Mesh:
         th = np.linspace(0, 2 * np.pi, m, endpoint=False)
         rings, prev = [], None
         for p, t, (ra, rb) in zip(pts, T, r):
-            f = ref - t * ref.dot(t) if prev is None or flat is not None else prev - t * prev.dot(t)
+            f = ref - t * ref.dot(t) if prev is None or flat is not None and not (limb and len(rings) > len(pts) * .3) else prev - t * prev.dot(t)
             if np.linalg.norm(f) < 1e-2:
                 f = np.cross(t, (0, 1.0, 0)) if abs(t[1]) < .9 else np.cross(t, (1.0, 0, 0))
             prev = f = unit(f)
@@ -917,7 +918,10 @@ def _neck(J):
     rings = [on_head(J, jaw * (.7, 1, .8) - (0, 45, 20)), on_head(J, jaw)]
     if F.knit:                                                # wool runs from the head on down the neck without a step
         b = np.clip((np.abs(np.degrees(t)) - 80) / 40, 0, 1)[:, None]
-        rings.append(on_head(J, jaw * (1 + .07 * b * (1, 0, 0)) + b * (0, 8, 0)))
+        ys_ = F.P.get('skull_to', 112) - 2                    # behind, exactly the head's own wool where the head stops
+        w_, e_, z_, g_ = float(F.hw(ys_)), float(F.ze(ys_)), float(F.zb(ys_)), F.knit['thick']
+        nape = np.stack([sn * w_ * (1 - .30 * np.abs(cs)) * (1 + g_ / max(w_, 30)), 0 * sn + ys_, e_ + (z_ - e_) * np.abs(cs) * (1 + g_ / 150)], 1)
+        rings.append(on_head(J, jaw * (1 - b) + nape * b))
     # the neck itself
     foot = n['foot'] + 30                                         # its foot ends inside the chest, out of sight
     Rh, Rc = J['R'][B['head']], J['sq'][-3]
@@ -954,11 +958,12 @@ def _lay_head(cam, J, zb, ib, cb, pid, line):
     a0, b0, a1, b1 = max(0, x0), max(0, y0), min(cam.W, x0 + w), min(cam.H, y0 + h)
     if a1 <= a0 or b1 <= b0:
         return
+    hairy = F.hairy[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
     im, near = im[b0 - y0:b1 - y0, a0 - x0:a1 - x0], near[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
     Z = np.where(near > -9000, z - (near + 90) * u, 1e9).astype(np.float32)
     if F.P.get('hair') and F.shells[0]['ys'][-1] > F.y1 + 20:    # long hair lies on the shoulders, never in them
         low = np.clip((np.arange(len(Z)) / scale + (y0 - 0) * 0 + box[1] + (b0 - y0) / scale - F.y1) / 25, 0, 1)[:, None]
-        Z = Z - (low * .075 * J['k'] * (im[..., :3].max(-1) < 110)).astype(np.float32)
+        Z = Z - (low * .075 * J['k'] * hairy).astype(np.float32)
     zr, ir, cr = zb[b0:b1, a0:a1], ib[b0:b1, a0:a1], cb[b0:b1, a0:a1]
     al = im[..., 3].astype(np.float32) / 255
     on = (Z < zr) & (al > 0)
@@ -1188,6 +1193,16 @@ class Loose:
         self.rest, self.soft, self.skip = np.array(rest, np.float64), np.array(soft, np.float64), np.array(skip, np.int32)
         self.fall = np.array(fall, np.float64)
 
+    def _back(self, J):
+        """The trunk as it is really drawn, its oval back and flanks with the clothes on, for a cape to lie on: nothing pokes through when he bends."""
+        g = WEAR[self.s['wear']]['grow'] + .006
+        C = []
+        for y in (-.055, .06, .17, .28, .40):
+            c, ax, az, w, _, b = body_ring(J, y, g)
+            r = min(b, w * .6)
+            C.append([(c + ax * x * (w - r) - az * (b - r), r) for x in (-1, 0, 1)])
+        return [(p[i][0], q[i][0], (p[i][1] + q[i][1]) / 2) for p, q in zip(C, C[1:]) for i in range(3)]
+
     def _hang(self, J):
         W = WEAR[self.s['wear']]
         if self.s.get('cape'):                                # the plane a cape stays behind: through the spine, facing the way the hips and chest do
@@ -1202,7 +1217,7 @@ class Loose:
         return P
 
     def step(self, J, t):
-        caps = np.array([np.r_[a, b, r] for a, b, r in rods(J)])
+        caps = np.array([np.r_[a, b, r] for a, b, r in rods(J) + (self._back(J) if self.s.get('cape') else [])])
         if self.t is None:
             self.start(J)
             self.t = t

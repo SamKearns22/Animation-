@@ -448,6 +448,10 @@ KIT_LEG = leg   # the kit's own leg: a film's code may replace views.leg when im
 def shoe(p, j, side, yaw, sp):
     """One shoe at the ankle (the end of leg(); R7 draws the seated legs itself and calls this)."""
     foot_pt = shoe_frame(j, side)
+    if sp.get('shoe_style') in ('santa boot', 'elf shoe'):   # The Patriot Christmas Special (23 Dec)
+        import people_christmas
+        people_christmas.SHOES[sp['shoe_style']](p, j, side, yaw, sp)
+        return
     if sp.get('shoe_style') == 'trainer':         # a trainer (GTA, 20 Nov: the cast sheet's slab shoes): low and
         _trainer(p, foot_pt, yaw, sp)              # round at the toe, high at the ankle, a pale sole
         return

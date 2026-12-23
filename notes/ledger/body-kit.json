@@ -441,6 +441,500 @@
    "notes_auto": 0,
    "usd": 5.66,
    "account": "B"
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "92d5a1f2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.65,
+   "src": "estimate",
+   "sid": "session_01J1JB7YF7gpqr1JgyeMZozp",
+   "steps": 56,
+   "hist_k": 325,
+   "kinds": {
+    "tool search": 21.4,
+    "whole-file .py read": 1.0,
+    "renders": 8.2,
+    "pictures": 14.5,
+    "reading chat records": 0.2,
+    "reading notes": 1.2,
+    "running checks and tools": 0.8,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 35.6,
+    "start-up reading": 8.6,
+    "messages and reminders": 7.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 36,
+    "whole-file .py read": 3,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 30,
+    "other": 11
+   },
+   "split": {
+    "usd": 6.0393,
+    "total": 6.0393,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 37.0,
+     "carried history": 27.6,
+     "Claude's words": 25.8,
+     "start-up floor": 9.6
+    },
+    "origins": {
+     "Claude's words": 39.8,
+     "result: tool search": 23.5,
+     "result: pictures": 15.6,
+     "start-up floor": 9.6,
+     "messages and reminders": 8.8,
+     "result: other": 1.4,
+     "result: renders": 1.0,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "thinking": 17.0,
+     "writing code": 16.9,
+     "looking at pictures": 15.6,
+     "reading kit code": 14.2,
+     "start-up reading (rules, tools, first files)": 9.6,
+     "our hooks (start-up, checks after each step)": 7.4,
+     "running checks and tools": 5.0,
+     "reading notes": 4.8,
+     "commands": 3.9,
+     "renders": 1.6,
+     "writing notes": 1.2,
+     "the app's notices and reminders": 1.1,
+     "messages to Sam": 0.8,
+     "background-job notices": 0.3,
+     "reading chat records": 0.2,
+     "reading guides": 0.2,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 11,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      8.1,
+      0.132
+     ],
+     [
+      "source/blocks_body.py",
+      7.6,
+      0.1256
+     ],
+     [
+      "source/blocks_wear.py",
+      5.5,
+      0.0942
+     ],
+     [
+      "notes/body-kit.md",
+      3.0,
+      0.0524
+     ],
+     [
+      "/tmp/bk/b.jpg",
+      1.7,
+      0.0284
+     ],
+     [
+      "notes/learn/body-kit/seven-so-far.jpg",
+      1.6,
+      0.0278
+     ],
+     [
+      "/tmp/bk/a.jpg",
+      1.6,
+      0.0266
+     ],
+     [
+      "/tmp/bk/c.jpg",
+      1.6,
+      0.0258
+     ],
+     [
+      "notes/learn/body-kit/look.py",
+      0.7,
+      0.0122
+     ],
+     [
+      "notes/learn/body-kit/mv.py",
+      0.7,
+      0.0122
+     ],
+     [
+      "notes/learn/body-kit/poses.py",
+      0.7,
+      0.0122
+     ],
+     [
+      "../../../source/blocks_faults.py",
+      0.4,
+      0.0072
+     ]
+    ],
+    "base_pct": 7.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 2,
+     "shared:handover.py": 1,
+     "other": 8,
+     "guides": 1,
+     "shared:blocks_body.py": 5,
+     "shared:blocks_wear.py": 3,
+     "shared:blocks_face.py": 7,
+     "shared:kittests.py": 2,
+     "shared:blocks_moves.py": 5,
+     "shared:blocks_reel.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "git status | head -5 && git branch -a | head && git log --oneline -3 && git fetc",
+      "",
+      847
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git commit -q --allow-empty -m \"Body kit chat 2: started Co-Authored-By: Claude ",
+      "",
+      651
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/blocks_*.py notes/learn/body-kit/*.py",
+      "sleep 20; cat /tmp/claude-0/-home-user-Animation-/92d5a1f2-d53e-5db9-acdd-800ec7",
+      "",
+      3103
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "source/blocks_ notes/learn/body-kit/*.py guides/job-packs.md",
+      "tool job",
+      "",
+      6843
+     ],
+     [
+      7,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "sed -n 1,90p source/blocks_body.py",
+      "",
+      3280
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py",
+      "sed -n 60,175p source/blocks_wear.py",
+      "",
+      8732
+     ],
+     [
+      9,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py",
+      "sed -n 175,290p source/blocks_wear.py",
+      "",
+      6083
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py",
+      "sed -n 290,390p source/blocks_wear.py",
+      "",
+      7354
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/learn/body-kit/look.py notes/learn/body-kit/mv.py notes/learn/body-kit/pos",
+      "cat notes/learn/body-kit/look.py notes/learn/body-kit/mv.py notes/learn/body-kit",
+      "",
+      8606
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/learn/body-kit",
+      "git fetch -q origin && git log --oneline -1 origin/claude/create-claude-md-oe8z4",
+      "",
+      722
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      10451
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      11145
+     ],
+     [
+      18,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 514,662p source/blocks_face.py",
+      "",
+      7166
+     ],
+     [
+      19,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 713,790p source/blocks_face.py; sed -n 789,811p source/blocks_face.py; se",
+      "",
+      13346
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 129,310p source/blocks_face.py # all",
+      "",
+      11927
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "sed -n 300,460p source/blocks_body.py; sed -n 1086,1100p source/blocks_body.py; ",
+      "",
+      16642
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "'armour'\\|WEAR = ",
+      "",
+      7231
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "/home/user/Animation-/notes/learn/body-kit ../../../source/kittests.py ../../../",
+      "blocks_\\(body\\|face\\|wear\\)",
+      "",
+      1785
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_*.py source/blocks_face.py source/blocks_body.py source/blocks_wea",
+      "\\.layer(",
+      "",
+      341
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "hairy",
+      "",
+      1235
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_moves.py source/blocks_reel.py notes/learn/b",
+      "sn = on",
+      "",
+      6804
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/blocks_reel.py source/data/blocks* notes/learn/bod",
+      "^def \\|^    def \\|^# --",
+      "",
+      5116
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py",
+      "sed -n 534,537p source/blocks_reel.py; cat > /tmp/bk/slide.py <<'E' import sys; ",
+      "",
+      5592
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/blocks_reel.py",
+      "^def sit",
+      "",
+      13212
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "cd /home/user/Animation- && sed -i \"s/st,on=m.contacts\\[sd\\]/st,on,ch=m.contacts",
+      "",
+      7182
+     ],
+     [
+      51,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "cat > /tmp/bk/edit5.py <<'E' p='source/blocks_moves.py'; s=open(p).read() def re",
+      "",
+      8985
+     ],
+     [
+      55,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/blocks_body.py source/blocks_engine.c",
+      "void cloth",
+      "",
+      11895
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py source/blocks_moves.py source/finish.py guides/job-packs.m",
+      "^remote",
+      "",
+      7291
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "^remote",
+      "",
+      2797
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "clip.py",
+      "",
+      332
+     ],
+     [
+      74,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py guides/film-quality-rules.md",
+      "blocks\\|def test_\\|^def t_",
+      "",
+      2849
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "^remote",
+      "",
+      338
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "sleep 8; tail -1 /tmp/bk/clip.log; ffprobe -v error -show_entries stream=codec_t",
+      "",
+      116
+     ],
+     [
+      81,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_wear.py notes/learn/body-kit/at.py",
+      "^+",
+      "",
+      714
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/learn/body-kit/clip.py",
+      "nohup python3 notes/learn/body-kit/clip.py review/body-kit-clip.mp4 > /tmp/bk/cl",
+      "",
+      12
+     ],
+     [
+      88,
+      "other",
+      "film notes",
+      "notes/learn/body-kit/sheet7.py notes/body-kit.md",
+      "^remote",
+      "",
+      143
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

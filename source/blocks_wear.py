@@ -14,6 +14,7 @@ import os
 
 import cv2
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 import blocks_body as B
 from blocks_body import INK, SG, TH, YS, along, bend, body_ring, dk, on_body, rad, ring_pts, unit
@@ -55,12 +56,6 @@ def patch_uv(X, Y, F, C):
 
 
 # ------------------------------------------------------------------------------------------------ the drawn clothes
-def wings(n, top=.505, low=.0):
-    """A shirt collar's two points, as in the passed heads and shoulders."""
-    q = dbl((n - .006, top + .012), (n + .011, top - .006), (n - .020, top - .068 - low), (.0105, top - .024), (.013, top - .010))
-    return [q, mir(q)]
-
-
 def two_piece(s, n):
     """A suit: shirt, tie, lapels, one button, breast pocket, pocket flaps; without a tie the collar is open (a woman's trouser suit)."""
     f = s['sex'] == 'f'
@@ -74,13 +69,10 @@ def two_piece(s, n):
     if s.get('tie'):
         t = s['tie']
         b = [(min(w, max(0, half(y) - .001)), y) for w, y in ((.0115, .464), (.017, .41), (.024, .34), (.030, .28), (.034, .235), (.034, .20), (.030, .18), (0, bot))]
-        D += [dict(p=b + mir(b)[::-1], c=t, w=.85, raw=1), dict(p=dbl((-.0185, .494), (.0185, .494), (.0125, .462), (-.0125, .462)), c=t, w=.85)]
+        D += [dict(p=b + mir(b)[::-1], c=t, w=.85, raw=1)]          # the knot and the collar's points are real pieces: _collars
     else:
         sk = 'skin'
         D += [dict(p=dbl((-n - .004, .520), (n + .004, .520), (0, .365)), c=sk, w=0), dict(p=[(0, .365), (0, bot + .01)], closed=0, w=.7)]
-    D += [dict(p=q, c=sh, w=.95) for q in (wings(n) if s.get('tie') else [[(n - .002, .516), (n - .002, .516), (n + .016, .505), (n + .030, .462), (n + .016, .420), (n + .016, .420), (.004, .368), (.004, .368), (n - .022, .44)]] )]
-    if not s.get('tie'):
-        D.append(dict(p=mir(D[-1]['p']), c=sh, w=.95))
     a = n + .010
     k = .9 if f else 1
     lap = [(a, .503), (a, .503), (a + .020 * k, .478), (a + .032 * k, .432), (a + .032 * k, .432), (a + .010 * k, .427), (a + .010 * k, .427), (a + .036 * k, .404), (a + .036 * k, .404), (a + .030 * k, .355), (a + .004, .262), (.018, bot + .012), (.004, bot), (.004, bot)] \
@@ -104,8 +96,6 @@ def robe(s, n):
     D = [dict(p=vee(.021, v), c=tr[0], w=.8), dict(p=vee(.014, v), c=tr[1], w=0), dict(p=vee(.007, v), c=tr[0], w=0), dict(p=vee(0, v), c=(238, 238, 236), w=.8),
          dict(p=dbl((-.0105, .463), (.0105, .463), (.020, .372), (0, v + .004), (-.020, .372)), c=tr[0], w=.8)]
     D += [dict(p=dbl((-a, y - .012), (a, y), (a, y - .008), (-a, y - .020)), c=tr[1], w=0) for y, a in ((.450, .0118), (.420, .0142), (.390, .0172))]
-    D += [dict(p=dbl((-.0170, .492), (.0170, .492), (.0115, .461), (-.0115, .461)), c=tr[0], w=.8)]
-    D += [dict(p=q, c=(238, 238, 236), w=.95) for q in wings(n)]
     r = s['robe']
     fr = [(n + .030, .520), (n + .030, .520), (n + .050, .460), (n + .062, .36), (n + .070, .20), (n + .074, .08), (n + .074, .08), (.35, .08), (.35, .08), (.35, .52), (.35, .52)]
     D += [dict(p=q, c=r, w=1) for q in (fr, mir(fr))]
@@ -122,9 +112,11 @@ def armour(s, n):
     """Thor: a dark sleeveless breastplate with two silver discs at the collar bones, plates below, a belt; the cape's red over each shoulder."""
     m, c, top = s['metal'], s['cape'], s['top']
     circ = lambda x, y, r: [(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 17)[:-1]]
-    nk = [(-n - .018, .490), (-n - .010, .468), (-.045, .440), (0, .432), (.045, .440), (n + .010, .468), (n + .018, .490)]
-    D = [dict(p=dbl((-n - .018, .60)) + nk + dbl((n + .018, .60)), c='skin', w=0), dict(p=nk, closed=0, w=1)]
-    red = [(n + .019, .505), (n + .019, .505), (n + .040, .470), (.128, .418), (.128, .418), (.170, .390), (.36, .385), (.36, .385), (.36, .505), (.36, .505)]
+    ys, xs = .480, n + .027                                       # the neckline meets itself on the side of the neck, at one height back and front
+    nk = [(-xs, ys), (-n - .006, .466), (-.045, .440), (0, .432), (.045, .440), (n + .006, .466), (xs, ys)]
+    above = dbl((-.36, .60), (-.36, ys))
+    D = [dict(p=above + nk + mir(above)[::-1], c='skin', w=0), dict(p=nk + [(xs + .02, ys)], closed=0, w=1), dict(p=[(-xs - .02, ys), (-xs, ys)], closed=0, w=1)]
+    red = [(n + .024, ys - .001), (n + .024, ys - .001), (n + .034, .462), (.128, .418), (.128, .418), (.170, .390), (.36, .385), (.36, .385), (.36, ys - .001), (.36, ys - .001)]
     D += [dict(p=q, c=c, w=1) for q in (red, mir(red))]
     D += [dict(p=circ(x, .392, .026), c=m, w=1) for x in (-.098, .098)] + [dict(p=circ(x, .392, .013), c=dk(m, .78), w=.6) for x in (-.098, .098)]
     D += [dict(p=q, closed=0, w=.85) for q in ([(.098, .366), (.100, .27), (.086, .17), (.078, .09)], mir([(.098, .366), (.100, .27), (.086, .17), (.078, .09)]), [(-.093, .235), (-.03, .215), (0, .222), (.03, .215), (.093, .235)], [(-.082, .15), (0, .135), (.082, .15)], [(0, .432), (0, .222)])]
@@ -132,6 +124,8 @@ def armour(s, n):
         D.append(dict(p=dbl((-.35, .085), (.35, .085), (.35, .038), (-.35, .038)), c=(74, 56, 46), w=1, back=bk))
     D.append(dict(p=dbl((-.030, .092), (.030, .092), (.036, .061), (.030, .030), (-.030, .030), (-.036, .061)), c=m, w=1))
     D.append(dict(p=dbl((-.36, .53), (.36, .53), (.36, .40), (-.36, .40)), c=c, w=0, back=1))
+    nb = [(-xs, ys), (-n * .6, ys - .003), (0, ys - .004), (n * .6, ys - .003), (xs, ys)]                      # the cape's own neckline behind: skin above it all the way round
+    D += [dict(p=above + nb + mir(above)[::-1], c='skin', w=0, back=1), dict(p=[(-xs - .02, ys)] + nb + [(xs + .02, ys)], closed=0, w=1, back=1)]
     return D
 
 
@@ -234,8 +228,11 @@ def dress(J, view):
         q = []
         for x, y in list(p) + [(9, 9)]:                       # each stretch that lies on the body; never a line straight across a gap
             if hem - .001 < y < .507 and abs(x) * k < body_ring(J, y, gy(y))[3] * .985:
-                q.append(on_body(J, x, y, gy(y) + .003, bk))
+                q.append(on_body(J, x, y, gy(y) + .0018, bk))
             else:
+                if q and hem - .001 < y < .507:                   # the line runs on to the very side of the body, where the other side takes it up
+                    r = body_ring(J, y, gy(y) + .0018)
+                    q.append(r[0] + r[1] * math.copysign(r[3], x))
                 if len(q) > 2:
                     m.line(q, w, c)
                 q = []
@@ -271,14 +268,50 @@ def _collars(m, J, s, n, nw):
             V.append(c + np.outer(np.sin(A) * nw * k * r, Rc[:, 0]) + np.outer(np.cos(A) * dep * r, Rc[:, 2]))
         m.grid(np.array(V), col, part, inner=dk(col, .72))
         return np.array(V)
+    def leaf(fold, outer, col, lift=.004, nc=30, nr=6):
+        """One turned-down side of a collar, a real piece from its fold to its outer edge, left and right. Each place on an edge is ('b', x, y): on the chest, or
+        ('r', degrees round from the front, y, r): round the neck."""
+        g = B.WEAR[s['wear']]['grow']
+        for sg in (1, -1):
+            def at(e):
+                if e[0] == 'b':
+                    return on_body(J, sg * e[1], e[2], g + lift)
+                a = rad(e[1])
+                return J['at'](.505) + Rc[:, 1] * (e[2] - .505) * k + Rc[:, 0] * sg * math.sin(a) * nw * k * e[3] + Rc[:, 2] * math.cos(a) * dep * e[3]
+            E = []
+            for edge in (fold, outer):
+                q = np.array([at(e) for e in edge]); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+                E.append(PchipInterpolator(d / d[-1], q)(np.linspace(0, 1, nc)))
+            V = np.array([E[0] * (1 - v) + E[1] * v for v in np.linspace(0, 1, nr)])
+            for i in range(nr):                                   # it lies on the clothes, never in them
+                for j in range(nc):
+                    d = V[i, j] - J['at'](.505); x, y = float(d @ Rc[:, 0]) / k, .505 + float(d @ Rc[:, 1]) / k
+                    if y < .505 and float(d @ Rc[:, 2]) > -.01 * k:
+                        c, _, az, w, f, _ = body_ring(J, y, g * min(1, max(.35, (.53 - y) / .06)) + lift)
+                        o = float((c + az * f * (1 - min(.985, abs(x) * k / w) ** 2.3) ** (1 / 2.3) - V[i, j]) @ Rc[:, 2])
+                        V[i, j] += Rc[:, 2] * max(0., o)
+            m.grid(V if sg > 0 else V[:, ::-1], col, 'collar', closed=False, inner=dk(col, .8))
+            for q in (V[0], V[-1], V[:, 0]):
+                m.line(q, .9)
+
     if s['wear'] in ('two_piece', 'robe') and (s.get('tie') or s['wear'] == 'robe'):
-        band(.480 + 0 * A, .505 + .022 * ca, 1.05, 1.04, s.get('shirt', (238, 238, 236)))
+        sh, g = s.get('shirt', (238, 238, 236)), B.WEAR[s['wear']]['grow']
+        tie = s.get('tie') or (122, 34, 42)
+        band(.470 + 0 * A, .492 + .030 * ca, 1.03, 1.03, sh)
         w = np.clip((np.abs(np.degrees(A)) - 55) / 40, 0, 1)
-        band(.455 + .015 * w, .462 + .050 * w, 1.10, 1.13, s['top'] if s['wear'] == 'two_piece' else s['robe'])
-    elif s['wear'] == 'two_piece':                               # an open collar stands only behind
+        band(.455 + .015 * w, .462 + .046 * w, 1.13, 1.16, s['top'] if s['wear'] == 'two_piece' else s['robe'])
+        leaf([('r', 6, .491, 1.06), ('r', 40, .497, 1.06), ('r', 90, .510, 1.05), ('r', 180, .524, 1.05)],
+             [('b', nw - .018, .434), ('b', nw + .008, .478), ('r', 100, .494, 1.14), ('r', 180, .502, 1.11)], sh)
+        hw = lambda y: .0125 + .0060 * (y - .456) / .036             # the knot: a real piece, in front of the band and between the points
+        kn = lambda u, y: on_body(J, u * hw(y), y, g * min(1, max(.35, (.53 - y) / .06)) + .002 + .008 * (y - .456) / .037 + .006 * (1 - u * u))
+        U, Yk = np.linspace(-1, 1, 7), np.linspace(.493, .456, 6)
+        m.grid([[kn(u, y) for u in U] for y in Yk], tie, 'patch', closed=False)
+        m.line([kn(u, .493) for u in U] + [kn(1, y) for y in Yk[1:]] + [kn(u, .456) for u in U[::-1][1:]] + [kn(-1, y) for y in Yk[::-1][1:]], .85)
+    elif s['wear'] == 'two_piece':                               # an open collar: one turned-down leaf each side, from the back of the neck to the top button
+        leaf([('b', .003, .366), ('b', nw * .55, .432), ('b', nw - .004, .485), ('r', 95, .512, 1.06), ('r', 180, .522, 1.05)],
+             [('b', .005, .362), ('b', nw + .014, .416), ('b', nw + .026, .462), ('r', 105, .494, 1.20), ('r', 180, .500, 1.12)], s['shirt'])
         w = np.clip((np.abs(np.degrees(A)) - 62) / 30, 0, 1)
-        band(.470 + 0 * A, .480 + .036 * w, 1.06, 1.10, s['shirt'])
-        band(.465 + 0 * A, .472 + .032 * w, 1.13, 1.18, s['top'])
+        band(.465 + 0 * A, .470 + .034 * w, 1.15, 1.19, s['top'])
     elif s['wear'] == 'bomber':                                  # the stand collar, zipped up under his chin
         V = band(.468 + .004 * ca, .540 + .010 * ca, 1.32, 1.14, dk(s['top'], 1.12), rows=6)
         z = int(np.argmin(np.abs(A)))
@@ -302,9 +335,9 @@ def _arms(m, J, s, W, far):
         if s['wear'] == 'armour':                                 # a bare arm, muscled, with a bracer
             sc = dk(skin, f)
             ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.046, .066, .061, .058, .047, .046, .052, .038, .032]) * k * (.3 + .7 * lk)
-            m.tube(path, ra, sc, ['pit' + sd if u < .10 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False))
+            m.tube(path, ra, sc, ['pit' + sd if u < .10 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False), limb=True)
             q = int(np.searchsorted(t, .17)) + 1                  # the cape's red cap over the top of the arm
-            m.tube(path[:q], ra[:q] + np.linspace(.003, .012, q) * k, dk(s['cape'], f), ['pit' + sd if u < .08 else 'cuff' + sd for u in t[:q - 1]], 24, flat=fwd, cap=(True, False))
+            m.tube(path[:q], ra[:q] + np.linspace(.003, .012, q) * k, dk(s['cape'], f), ['pit' + sd if u < .08 else 'cuff' + sd for u in t[:q - 1]], 24, flat=fwd, cap=(True, False), limb=True)
             a, b = E + (Wr - E) * .34, E + (Wr - E) * .93
             m.tube([a, a + (b - a) * .5, b], np.array([.0545, .050, .042]) * k * (.3 + .7 * lk), dk(s['top'], f), 'cuff' + sd, 20, flat=fwd, cap=(False, False))
         else:
@@ -315,7 +348,7 @@ def _arms(m, J, s, W, far):
                 _tube_uv(m, path, rs, c, ['pit' + sd if u < .12 else 'sleeve' + sd for u in t[:-1]], fwd, (im * f).astype(np.uint8), k, sg)
                 m.tube([Wr - fa * .034 * k, Wr + fa * .004 * k], np.array([.046, .043]) * k * (.4 + .6 * lk), dk(s['top'], f * .8), 'cuff' + sd, 18, flat=fwd)
             else:
-                m.tube(path, rs, c, ['pit' + sd if u < .14 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False))
+                m.tube(path, rs, c, ['pit' + sd if u < .14 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False), limb=True)
                 if s['wear'] == 'two_piece':
                     m.tube([Wr - fa * .02 * k, Wr + fa * .011 * k], np.array([.038, .038]) * k * (.4 + .6 * lk), s['shirt'], 'cuff' + sd, 18, flat=fwd)
                 else:                                             # the jumper's cuff inside the robe's wide one
@@ -338,7 +371,7 @@ def ball(m, c, r, col, part, n=18):
 def _tube_uv(m, path, r, col, part, flat, im, k, sg):
     """A sleeve with paint on it: the way round is measured from the outside of the arm towards the front, the same on both arms."""
     n0 = len(m.P)
-    m.tube(path, r, col, part, 36, flat=flat, cap=(True, False))
+    m.tube(path, r, col, part, 36, flat=flat, cap=(True, False), limb=True)
     nq = len(m.P[-1]) // 72                                       # rings of patches, the cap's first
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))] / k
     s = np.r_[[s[0]] * (nq + 1 - len(s)), s]
@@ -369,7 +402,7 @@ def _legs(m, J, s, W, far):
         r = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], [.090, .091, .081, .068, .065, .064, .060, .060, .063])
         r = r * k * (.35 + .65 * lk) * (.7 + .3 * s['hips']) * (np.interp(t, [0, .3, .5], [.88, .94, 1]) if W.get('skirt') else np.interp(t, [0, .5, .8, 1], [1, 1, .9, .8]) if s['wear'] == 'armour' else 1)
         fwd = R[B.B['thigh' + sd]][:, 2]
-        m.tube(path, r, c, ['groin' + sd if u < .13 else 'leg' + sd for u in t[:-1]], 26, flat=fwd, cap=(True, False))
+        m.tube(path, r, c, ['groin' + sd if u < .13 else 'leg' + sd for u in t[:-1]], 26, flat=fwd, cap=(True, False), limb=True)
         B._shoe(m, J, sd, dk(s['shoe'], far['leg' + sd]))
         if s['wear'] == 'armour':                                 # tall boots
             a = Kn + (A - Kn) * .30
