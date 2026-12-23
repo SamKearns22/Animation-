@@ -1184,6 +1184,9 @@ def _arm(S, G, sd):
         if not own:
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
             S._ink(near & U & ~G['torso'] & ~cv2.erode(m, e), 0, 0, base)
+            if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
+                r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
+                S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
@@ -1580,9 +1583,15 @@ def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all'):
         S.shape(q(*r), col)
 
 
-for _m in 'abcd':                                                 # Dumbsday's people, each group in a file of its own
-    try:
-        __import__(f'blocks_dd_{_m}')
-    except ModuleNotFoundError as _e:
-        if _e.name != f'blocks_dd_{_m}':
-            raise
+def people():
+    """Dumbsday's people, each group in a file of its own, put into the cast."""
+    for m in 'abcd':
+        try:
+            __import__(f'blocks_dd_{m}')
+        except ModuleNotFoundError as e:
+            if e.name != f'blocks_dd_{m}':
+                raise
+
+
+if not {'blocks_dd_b', 'blocks_dd_c'} & set(__import__('sys').modules):      # one of these was opened first and is only half read: blocks_dd_b calls people() at its end (c builds on b)
+    people()
