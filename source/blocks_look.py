@@ -498,8 +498,8 @@ def eyes_page(v, rec, outdir):
         for i, t in enumerate(ts):
             f, p = who_at(rec, who, t)
             h, y = p['head'], (p['head'][3] - p['head'][1])
-            r_ = 0.24 * y
-            c = [(h[0] + h[2]) / 2, h[1] + 0.55 * y]
+            r_ = 0.155 * y
+            c = [(h[0] + h[2]) / 2, h[1] + 0.53 * y]
             tl = v.crop(f['t'], [c[0] - r_ * (tw - 4) / th, c[1] - r_, c[0] + r_ * (tw - 4) / th, c[1] + r_], (tw - 4, th))
             o = [q for q in f['people'] if q['who'] != who and q['head'] and on_screen(q['head']) > 0.5]
             side = '' if not o else f"   {o[0]['who']} is {'to the right' if o[0]['head'][0] > h[0] else 'to the left'}"
