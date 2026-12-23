@@ -20,10 +20,11 @@ they looked. Falls, shoves and other moves nobody had recorded were posed by han
   with the cup held up, and sits down. She points with a finger, starts back, grins and laughs.
 
 ## What did not, or not yet
+- **I judge from still drawings, one after another, and measurements.** I cannot watch a clip at speed or hear it as Sam does, so how it feels in motion is Sam's to judge.
 - **The heads are stand-ins.** The new faces from the other trial have not been put on these bodies. That is the first job if both are kept.
 - **Heads are smaller, closer to life,** than in our films now. In our films they are bigger, which helps faces read on a phone. It is one number to change, and a choice for Sam.
 - **Stretched drawings: only partly.** Stretching a falling body and flattening it as it lands helps a little. Stretched hands look like big mittens when paused.
-- **Small faults still there:** in the spin, one hand turns over in a single drawing (I could not see it at speed); in the shove, his arms stay out a moment too long, so their hands seem to touch;
+- **Small faults still there:** in the spin, one arm turns over in a single drawing (measured; I could not see it in the drawings); in the shove, his arms stay out a moment too long, so their hands seem to touch;
   the fight's sounds are plain made-up thuds.
 - **Not tried:** crowds, holding hands or dancing as a pair, animals, very loose clothes such as robes, and a whole film.
 - **Moves nobody has recorded cost more**, because each has to be posed and looked at several times.
