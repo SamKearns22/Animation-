@@ -861,7 +861,7 @@ def flat_body_shapes_apart():
         m[w] = np.array([c[0][0], c[1][0], c[2][0], c[1][1], c[2][2], .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1), .06 * s['limb'] * s.get('arms', 1), s.get('stoop', 0) * .003])
     near = min((float(np.abs(m[a] - m[b]).max()), a, b) for a in m for b in m if a < b and a[:2] == b[:2] and a[:2] in ('m_', 'w_'))
     q = {w: FL.proportions(w) for w in SH.STAND_INS}
-    grown = min(q[w]['heads'] for w in q if w[:2] in ('m_', 'w_'))
+    grown = min(q[w]['heads'] for w in ('m_average', 'm_slim', 'w_slim', 'w_straight'))           # an adult of ordinary breadth; a broad one's head is bigger (flat_heads_fit_the_body)
     kids = [[q[f'{g}_{a}']['heads'] for a in (5, 8, 11, 15)] for g in ('boy', 'girl')]
     B.CAST['_small'] = dict(B.CAST['m_average'], size=.65)                # an adult only made smaller: what a child must never be
     small = FL.proportions('_small')['heads']
@@ -869,6 +869,64 @@ def flat_body_shapes_apart():
     rise = all(a < b for k in kids for a, b in zip(k, k[1:])) and max(k[2] for k in kids) < grown - .2
     ok = len(SH.MEN) >= 6 and len(SH.WOMEN) >= 6 and near[0] > .008 and rise and small > max(k[2] for k in kids)
     return ok, f'{len(SH.MEN)} men, {len(SH.WOMEN)} women, the two most alike ({near[1]}, {near[2]}) {near[0] * 100:.1f} cm apart (over .8); children {kids[0][0]:.1f}, {kids[0][1]:.1f}, {kids[0][2]:.1f}, {kids[0][3]:.1f} heads tall at 5, 8, 11, 15, adults {grown:.1f} or more, a shrunk adult ({small:.1f}) told apart'
+
+
+@test
+def flat_heads_fit_the_body():
+    """Sam, 23 Dec, on a muscular man and two full women: "these people have tiny heads". Every adult build's head is as big as the size he picked for the seven or bigger, and grows with a
+    broader body; one head size for every build (what he saw) is caught. A person file's own size stands."""
+    import blocks_flat as FL
+    import blocks_shapes as SH
+    B = FL.B
+    adults = [w for w in SH.STAND_INS if w[:2] in ('m_', 'w_')]
+    q = {w: FL.proportions(w) for w in SH.STAND_INS}
+    bad = {w: q[w]['faults'] for w in q if q[w]['faults']}
+    old = []
+    for w in adults:
+        B.CAST['_tiny'] = dict(B.CAST[w], unit=.00089)
+        if not FL.proportions('_tiny')['faults']:
+            old.append(w)
+    del B.CAST['_tiny']
+    size = lambda w: q[w]['height'] / q[w]['heads'] / B.CAST[w]['size']
+    grows = size('m_jacked') > size('m_average') * 1.06 and size('m_heavy') > size('m_average') * 1.06 and size('w_full') > size('w_straight') * 1.06
+    kept = B.head_unit(B.CAST['burnham']) == .00089 and B.head_unit(B.CAST['patriot']) == .00089
+    return not bad and not old and grows and kept, f'{len(q)} builds, faults {bad or "none"}; the old single head size passes on {old or "none"}; a muscular man\'s head {size("m_jacked") / size("m_average"):.2f} times an average one\'s; the picked sizes kept: {kept}'
+
+
+@test
+def flat_side_heads_whole():
+    """Sam, 23 Dec, of the invented woman side on: "Scary": a hole behind the ear and a jagged nape. From the side the hair runs down the back of the head to the neck: no background shows
+    between hair, ear and neck on any invented head, and the woman as he saw her is caught."""
+    import blocks_face as BF
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import cv2
+    import numpy as np
+    B = FL.B
+
+    def gap(w):
+        G = FL.track(w, [PO.turn(PO.stand(w), 'right')], view='right')[0]
+        A, k = G['J']['A'], G['J']['u']
+        S = FL.Sheet((420, 420), (A[0], A[1]), .8 / k)                    # the head's pivot in the middle, .8 of a pixel to a face unit
+        im = FL.person(S, G).done().astype(int)
+        on = (np.abs(im - im[2, 410]).sum(-1) > 24).astype(np.uint8)
+        full = cv2.morphologyEx(on, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        x, y = lambda z: int(210 + .8 * (z + 90)), lambda q: int(210 + .8 * (q - 130))
+        return int((full - on)[y(0):y(135), x(-205):x(-100)].sum())       # behind the ear, above the collar, in front of a ponytail
+    out = {w: gap(w) for w in ('m_average', 'w_straight', 'boy_5', 'boy_15', 'girl_8', 'girl_15')}
+    P = BF.load('invented-woman')
+    P['hair'] = [dict(P['hair'][0], side=[(-104, 18), (-104, 18), (-82, -16), (-34, -84), (30, -124), (30, -124), (26, -150), (-72, -200), (-200, -172), (-262, -78), (-262, 0), (-252, -20), (-238, 34), (-214, 66),
+                                          (-188, 66), (-164, 38), (-154, -4), (-142, -18), (-126, -16), (-114, 2)])]
+    P['back'], P['neck'] = BF.skull(-166), dict(P['neck'], back=-158)
+    P.pop('jaw', None)
+    s = B.joints('w_straight', B.frame())['s']
+    key = next(q for q in B._FACES if q[0] == s['face'])
+    good, B._FACES[key] = B._FACES[key], BF.Face(P)
+    try:
+        was = gap('w_straight')
+    finally:
+        B._FACES[key] = good
+    return max(out.values()) < 110 < was - 100, f'background showing behind the ear, pixels: {out}; as Sam saw her {was}'
 
 
 @test

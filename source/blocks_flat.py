@@ -1774,7 +1774,7 @@ def proportions(who):
     m = dict(height=crown, heads=crown / head, trunk=trunk / crown, legs=hip / crown, shoulders=(abs(G['shL'][0] - G['shR'][0]) + .092 * J['k'] * (.3 + .7 * s['limb'])) / head)
     lim = dict(heads=(4.0, 5.2) if child else (5.0, 6.4), trunk=(.32, .40), legs=(.42, .485), shoulders=(.95, 1.35) if child else (1.28, 1.9) if s['sex'] == 'f' else (1.42, 1.9))
     if b_:                                                         # a named build is meant to be broader or narrower than most; a small child's legs are shorter (blocks_shapes)
-        lim.update(shoulders=(.88, 1.42) if child else (1.12, 2.1), legs=(.39, .485), heads=(4.0, 6.0) if child else lim['heads'])
+        lim.update(shoulders=(.88, 1.42) if child else (1.0, 1.8), legs=(.39, .485), trunk=(.31, .40), heads=(4.0, 5.45) if child else (4.7, 5.65))       # broad shoulders on a small head: "these people have tiny heads" (Sam, 23 Dec)
     m['faults'] = [f'{k} {m[k]:.2f}, wanted {a} to {b}' for k, (a, b) in lim.items() if not a <= m[k] <= b]
     return m
 
