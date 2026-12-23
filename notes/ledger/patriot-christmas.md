@@ -11,7 +11,7 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 | plan | 1.4 |  |  |  |
 | learn | 4.5 |  |  |  |
 | sets | 2.3 |  |  |  |
-| cast | 7.3 |  |  |  |
+| cast | 7.3 | 2026-12-23 | 1.96 | 79 |
 | board | 1 |  |  |  |
 | moves | 4 |  |  |  |
 | animatic1 | 1.5 |  |  |  |

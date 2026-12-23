@@ -734,7 +734,11 @@
   {
    "name": "cast",
    "pct": 7.3,
-   "done": null
+   "done": {
+    "date": "2026-12-23",
+    "spent": 1.96,
+    "steps": 79
+   }
   },
   {
    "name": "board",
