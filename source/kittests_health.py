@@ -753,6 +753,26 @@ def flat_sleeve_seam_stops_low():
 
 
 @test
+def flat_walk_towards_us_is_plain():
+    """Sam, 23 Dec: "The walking forward is a bit too jolly and swaying". The walk is never exaggerated: walking towards us the head keeps within 10 cm of a straight
+    path, the shoulders tilt under 7 degrees, no hand crosses the chest and the feet do not cross."""
+    import blocks_reel as RL
+    import numpy as np
+    d, who, m, F, pr = RL.ready('walk_front', 'burnham')
+    J = [RL.BB.joints(who, f) for f in F]
+    at = lambda k: np.array([np.ravel(j[k])[:3] for j in J])
+    n = np.arange(len(J))
+    h = at('H')[:, 0]
+    sway = np.ptp(h - np.polyval(np.polyfit(n, h, 1), n))
+    s = at('shL') - at('shR')
+    tilt = np.ptp(np.degrees(np.arctan2(s[:, 1], np.abs(s[:, 0]))))
+    hand = min(np.abs((at('palm' + k) - at('P'))[:, 0]).min() for k in 'LR')
+    apart = (at('ballL') - at('ballR'))[:, 0].min()
+    ok = sway < .10 and tilt < 7 and hand > .12 and apart > .02
+    return ok, f'head sways {sway * 100:.0f} cm (under 10), shoulders tilt {tilt:.0f} degrees (under 7), nearest hand {hand * 100:.0f} cm from the middle, feet never closer than {apart * 100:.0f} cm'
+
+
+@test
 def flat_people_dressed_and_in_proportion():
     """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
     "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,

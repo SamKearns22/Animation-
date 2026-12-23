@@ -621,7 +621,7 @@ def _torso(S, G):
         bk = ([(-.060, .514), (-.082, .494)] if s.get('short') else [(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
-    if not G['side'] and (s.get('guard')):                              # a raised arm takes the corner of the chest up with it
+    if not G['side'] and s.get('guard') and not s.get('soft_guard'):                              # a raised arm takes the corner of the chest up with it
         P = np.array(P, float)
         for sd in 'LR':
             up_ = float(np.clip((B.unit(G['el' + sd] - G['sh' + sd])[1] + .1) / .5, 0, 1))
@@ -1109,7 +1109,8 @@ def _arm(S, G, sd):
     skin = dk(B.face_of(s).P['col']['skin'], .5 + .5 * f)
     wear = s['wear']
     base = skin if wear == 'armour' else dk(s['robe'] if wear == 'robe' else s.get('sleeve', s['top']), f)
-    own = wear in ('armour', 'bomber') or bool(s.get('guard') or _kit(s, 'own'))                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
+    soft_ = bool(s.get('soft_guard')) and not G['side'] and B.unit(E - Sh)[1] > .0          # a coloured shoulder of cloth, not a plate: a raised arm lifts it like any sleeve
+    own = (wear in ('armour', 'bomber') or bool(s.get('guard') or _kit(s, 'own'))) and not soft_                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
     S.shape(S.disc(G['hand' + sd], r), skin)
     if wear in ('two_piece', 'robe') and not _kit(s, 'paint'):
         S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'] if wear == 'two_piece' else s['top'], f), .85)
@@ -1197,6 +1198,9 @@ def _arm(S, G, sd):
         if not own:
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
             S._ink(near & U & ~G['torso'] & ~cv2.erode(m, e), 0, 0, base)
+            if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
+                r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
+                S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
@@ -1211,6 +1215,11 @@ def _arm(S, G, sd):
         n = np.array([-d[1], d[0]])
         a, w = path[i], .30 * k
         S.recolour(cv2.dilate(painted, np.ones((3, 3), np.uint8)) & S.poly([a + n * w, a - n * w, a - n * w - d * w, a + n * w - d * w]), base, s.get('guard') or s['cape'])
+        if soft_:                                                    # one piece of cloth, chest and sleeve: no thread of the sleeve's colour left where they join
+            r_ = np.ones((2 * int(.024 * k * S.px) + 1,) * 2, np.uint8)
+            in_ = cv2.erode(U if hide is not None else G["torso"] | painted, np.ones((3, 3), np.uint8)) & cv2.dilate(painted, r_) & S.poly([a + n * w, a - n * w, a - n * w - d * w, a + n * w - d * w]) & S.disc(Sh, .19 * k)
+            y_, x_ = np.nonzero(in_ & (S.im.max(2) > 78).astype(np.uint8) * 255)
+            S.im[y_, x_] = np.array(s['guard'], np.uint8)
         x = np.linspace(-1, 1, 9)
         S.line([a + n * q * (rr[i] + .004 * k) for q in x], 1.1, clip=cv2.dilate(m, np.ones((3, 3), np.uint8)))
     if wear == 'armour':                                             # and a bracer
@@ -1593,9 +1602,15 @@ def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all'):
         S.shape(q(*r), col)
 
 
-for _m in 'abcd':                                                 # Dumbsday's people, each group in a file of its own
-    try:
-        __import__(f'blocks_dd_{_m}')
-    except ModuleNotFoundError as _e:
-        if _e.name != f'blocks_dd_{_m}':
-            raise
+def people():
+    """Dumbsday's people, each group in a file of its own, put into the cast."""
+    for m in 'abcd':
+        try:
+            __import__(f'blocks_dd_{m}')
+        except ModuleNotFoundError as e:
+            if e.name != f'blocks_dd_{m}':
+                raise
+
+
+if not {'blocks_dd_b', 'blocks_dd_c'} & set(__import__('sys').modules):      # one of these was opened first and is only half read: blocks_dd_b calls people() at its end (c builds on b)
+    people()
