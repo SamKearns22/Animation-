@@ -67,6 +67,17 @@ def smooth(u):
 
 
 # ------------------------------------------------------------------------------------------------ a move
+def limb(m, bone):
+    """The way an upper arm or a thigh points, down its length, one arrow a picture."""
+    R = m.R[:, B[bone]]
+    return -R[:, :, 1] if bone.startswith('thigh') else R[:, :, 0] * (1 if bone.endswith('L') else -1)
+
+
+def joints_side(m, sd):
+    """From the hips' middle out to this side's hip, one arrow a picture (the pelvis's own sideways axis)."""
+    return m.R[:, B['pelvis']][:, :, 0] * (1 if sd == 'L' else -1)
+
+
 class Move:
     def __init__(self, root, R, grip=None, face=None, src=None):
         self.root, self.R = np.asarray(root, float), np.asarray(R, float)
@@ -150,6 +161,50 @@ class Move:
             if p:
                 L[:, B[n]] = np.swapaxes(self.R[:, B[p]], -1, -2) @ self.R[:, B[n]]
         return L
+
+    def plain(self, body=.35, arms=.6, sway=.25, bounce=.6, apart=4.5, arm_out=9):
+        """A plain, deadpan walk (Sam, 23 Dec: "a bit too jolly and swaying"): the body straight up its own path. body, arms: how much of each
+        bone's swing away from its average is kept; sway, bounce: how much of the hips' side-to-side and up-and-down is kept. The legs stride as recorded,
+        but each foot lands under its own hip (apart: degrees outward; no catwalk crossing) and neither arm flicks out wider than arm_out degrees."""
+        L, out = self.local(), self.copy()
+        q = unroll(R2q(L))
+        for n, k in [(b, body) for b in ('pelvis', 'abdomen', 'chest', 'neck', 'head', 'clavL', 'clavR')] + [(b, arms) for b in ('uarmL', 'uarmR', 'farmL', 'farmR')]:
+            i = B[n]
+            m = q[:, i].mean(0)
+            M = q2R((m / np.linalg.norm(m))[None])[0]
+            L[:, i] = M @ expR(logR(M.T @ L[:, i]) * k)
+        legs = [B[b + s] for b in ('thigh', 'shin', 'foot') for s in 'LR']
+        keep = self.R[:, legs].copy()
+        out.R = self._from_local(L).R
+        out.R[:, legs] = keep
+        go = (self.root[-1] - self.root[0]) * [1, 0, 1]
+        if np.linalg.norm(go) > .3:
+            side = np.cross([0, 1, 0], go / np.linalg.norm(go))
+            s = (self.root - self.root[0]) @ side
+            out.root = self.root - np.outer(s * (1 - sway), side)
+            fwd = go / np.linalg.norm(go)
+            for sd in 'LR':
+                own = np.sign(((joints_side(out, sd)) @ side).mean()) or 1.0        # which way is outward for this limb
+                w = limb(out, 'uarm' + sd) + limb(out, 'farm' + sd)      # the way the whole arm points, shoulder to wrist
+                lat = np.degrees(np.arctan2(own * (w @ side), -w[:, 1]))
+                roll = lambda deg: np.array([expR(fwd * np.radians(d) * own) for d in deg])
+                over = -np.maximum(0, lat - arm_out) * .8
+                tryR = roll(over)
+                if (own * ((tryR @ w[..., None])[..., 0] @ side)).mean() > (own * (w @ side)).mean():
+                    tryR = np.swapaxes(tryR, -1, -2)
+                for b in ('uarm', 'farm', 'hand'):
+                    out.R[:, B[b + sd]] = tryR @ out.R[:, B[b + sd]]
+                v = limb(out, 'thigh' + sd)
+                T = roll(np.full(len(self), apart))
+                if (own * ((T @ v[..., None])[..., 0] @ side)).mean() < (own * (v @ side)).mean():
+                    T = np.swapaxes(T, -1, -2)
+                for b in ('thigh', 'shin'):
+                    out.R[:, B[b + sd]] = T @ out.R[:, B[b + sd]]
+        else:
+            out.root = self.root.copy()
+        y = out.root[:, 1]
+        out.root[:, 1] = y.mean() + (y - y.mean()) * bounce
+        return out
 
     def push(self, k=1.25, bones=('abdomen', 'chest', 'neck', 'head', 'clavL', 'clavR', 'uarmL', 'uarmR', 'farmL', 'farmR'), win=None):
         """Stronger poses: each bone's bend away from its own average (over win seconds, or the whole move) grows by k."""
@@ -459,6 +514,41 @@ def _spread(off, runs, n):
             e = p[-1] if len(p) else q[0]
             out[i] = out[e]
     return out
+
+
+def tracks(who, F, toe=6, width=.078, droop=.72):
+    """Tidy feet for a walk (Sam, 23 Dec: "Feet positioning is a bit loose and sloppy"). The frames of fit(), each foot put on its own straight line along the path:
+    the same width apart at every step, the toes always turned out by toe degrees and never twisting in the air; a lifted foot hangs droop as steeply as recorded."""
+    k = BB.CAST[who]['size']
+    n = len(F)
+    r = np.array([f['root'] for f in F])[:, [0, 2]]
+    i = np.arange(n) - (n - 1) / 2
+    go = (r * i[:, None]).sum(0)
+    if n < 6 or np.linalg.norm(go) / (i @ i) * (n - 1) < .3:              # going nowhere: nothing to line up
+        return F
+    u = go / np.linalg.norm(go)
+    c = r.mean(0)
+    side = np.array([u[1], -u[0]])                                       # to the walker's own left
+    head = math.degrees(math.atan2(u[0], u[1]))
+    for f in F:
+        J = joints(who, f)
+        for sd, g in (('L', 1), ('R', -1)):
+            b = B['foot' + sd]
+            z = f['R'][b][:, 2]
+            pitch = math.degrees(math.atan2(-z[1], z[0] * u[0] + z[2] * u[1]))
+            old = J['ball' + sd]
+            low = min(old[1], J['heel' + sd][1])
+            f['R'][b] = BB.Ry(head + g * toe) @ BB.Rx(pitch * (droop if pitch > 25 else 1 - (1 - droop) * max(0, pitch) / 25))
+            along = (old[[0, 2]] - c) @ u
+            for nm in ('thigh', 'shin'):                                 # the knee bends straight ahead, never bowed out to the side
+                y = -f['R'][B[nm + sd]][:, 1]
+                f['R'][B[nm + sd]] = BB.Ry(head + g * toe * .5) @ BB.Rx(-math.degrees(math.atan2(y[0] * u[0] + y[2] * u[1], -y[1])))
+            x, zz = c + u * along + side * g * width * k
+            q = joints(who, f)
+            a = q['an' + sd] - q['ball' + sd] + np.array([x, old[1], zz])
+            a[1] += max(0, low - (a[1] + min(q['ball' + sd][1], q['heel' + sd][1]) - q['an' + sd][1]))        # no lower than it was
+            BB.reach(f, who, 'leg' + sd, a)
+    return F
 
 
 def fit(who, m, floor=0.0, plant=True, hands=True, scale=True, keepoff=True, ground=None, speed=.55):

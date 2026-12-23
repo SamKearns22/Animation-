@@ -424,8 +424,8 @@ def sequence_ball():
 def walking(yaw, who='tom', name='walk'):
     w = ahead(move(name))
     c = w.cut(.3, 2.5)
-    m = join(c, c, .3).turn(yaw).place(0, 0).push(1.12, win=1.6)
-    return dict(who=who, m=m.mood([(0, dict(mc=.08))]), tall=2.2, yaw=0, travel=True)
+    m = join(c, c, .3).turn(yaw).place(0, 0).plain()
+    return dict(who=who, m=m.mood([(0, dict(mc=.08))]), tall=2.2, yaw=0, travel=True, tracks=True)
 
 
 def chair(x, z, yaw=0, h=.46, col=(150, 104, 66)):
@@ -540,6 +540,8 @@ def ready(name, who=None):
     d['who'] = who or d['who']
     who, m = d['who'], d['m']
     F = fit(who, m, speed=d.get('plant', .55))
+    if d.get('tracks'):
+        F = M.tracks(who, F)
     pr = d['make'](F, who) if 'make' in d else d.get('props')
     return d, who, m, F, pr
 

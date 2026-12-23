@@ -732,6 +732,51 @@ def drawn_angle_every_film():
 
 
 @test
+def flat_sleeve_seam_stops_low():
+    """Sam, 23 Dec, twice: "maybe the inner arm seam doesn't go up as far, or as straight? So there's a natural curve from shoulder to arm?" In every view a hanging sleeve's
+    inner line stops a third to half way down the upper arm and its end bends out with the arm; front on there is one line an arm, on the inner side only."""
+    import blocks_body as BB
+    import blocks_flat as FL
+    import numpy as np
+    bad, n = [], 0
+    for who in ('burnham', 'badenoch', 'harry'):
+        for view in ('front', 'back', 'right'):
+            f = BB.frame()
+            f['R'] = np.einsum('ij,njk->nik', BB.Ry(FL.VIEWS[view]), f['R'])
+            g = FL.track(who, [f])[0]
+            FL.person(FL.Sheet((150, 300), (0, .92), 140), g)
+            q = g.get('seam', [])
+            n += len(q)
+            if len(q) != (1 if view == 'right' else 2) or not all(.30 < a < .52 and b > .008 for a, b in q):
+                bad.append((who, view, q))
+    return not bad, f'{n} inner sleeve lines, stopping low and bending out; wrong: {bad or "none"}'
+
+
+@test
+def flat_walk_towards_us_is_plain():
+    """Sam, 23 Dec: "The walking forward is a bit too jolly and swaying". The walk is never exaggerated: walking towards us the head keeps within 10 cm of a straight
+    path, the shoulders tilt under 7 degrees, no hand crosses the chest and the feet do not cross.
+    Then: "Feet positioning is a bit loose and sloppy": each foot keeps to its own straight line, always turned out the same."""
+    import blocks_reel as RL
+    import numpy as np
+    d, who, m, F, pr = RL.ready('walk_front', 'burnham')
+    J = [RL.BB.joints(who, f) for f in F]
+    at = lambda k: np.array([np.ravel(j[k])[:3] for j in J])
+    n = np.arange(len(J))
+    h = at('H')[:, 0]
+    sway = np.ptp(h - np.polyval(np.polyfit(n, h, 1), n))
+    s = at('shL') - at('shR')
+    tilt = np.ptp(np.degrees(np.arctan2(s[:, 1], np.abs(s[:, 0]))))
+    hand = min(np.abs((at('palm' + k) - at('P'))[:, 0]).min() for k in 'LR')
+    apart = (at('ballL') - at('ballR'))[:, 0].min()
+    line = lambda b: np.ptp(b[:, 0] - np.polyval(np.polyfit(b[:, 2], b[:, 0], 1), b[:, 2]))       # each foot against its own straight line along the floor
+    loose = max(line(at('ball' + k)) for k in 'LR')
+    turn = max(np.ptp([np.degrees(np.arctan2(*f['R'][RL.BB.B['foot' + k]][[0, 2], 0])) for f in F]) for k in 'LR')
+    ok = loose < .02 and turn < 3 and sway < .10 and tilt < 7 and hand > .12 and apart > .02
+    return ok, f'head sways {sway * 100:.0f} cm (under 10), shoulders tilt {tilt:.0f} degrees (under 7), nearest hand {hand * 100:.0f} cm from the middle, feet never closer than {apart * 100:.0f} cm, each within {loose * 100:.1f} cm of its line (under 2) and twisting {turn:.0f} degrees (under 3)'
+
+
+@test
 def flat_people_dressed_and_in_proportion():
     """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
     "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,
