@@ -633,6 +633,160 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "3749fbaa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.11,
+   "src": "estimate",
+   "sid": "session_01GznaAR28xuRtatSzNENqzK",
+   "steps": 12,
+   "hist_k": 75,
+   "kinds": {
+    "tool search": 5.3,
+    "routine": 1.1,
+    "small shell commands (listing, moving, copying)": 3.6,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 3.3,
+    "start-up reading": 71.1,
+    "Claude's words (thinking and writing)": 11.9,
+    "messages and reminders": 3.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 5
+   },
+   "split": {
+    "usd": 0.4167,
+    "total": 0.4167,
+    "floor_k": 60,
+    "blocks": {
+     "start-up floor": 74.4,
+     "new writes": 13.7,
+     "Claude's words": 9.6,
+     "carried history": 2.2
+    },
+    "origins": {
+     "start-up floor": 74.4,
+     "Claude's words": 12.4,
+     "result: other": 8.7,
+     "messages and reminders": 3.5,
+     "result: tool search": 0.9,
+     "result: routine": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 74.4,
+     "commands": 8.0,
+     "small shell commands (listing, moving, copying)": 5.4,
+     "tool lookups": 3.3,
+     "helper and chat prompts": 2.5,
+     "our hooks (start-up, checks after each step)": 2.1,
+     "background-job notices": 1.4,
+     "thinking": 0.9,
+     "messages to Sam": 0.9,
+     "reading kit code": 0.6,
+     "renders": 0.2,
+     "app tools (chats, files sent)": 0.2,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 3,
+    "work_pct": 0.08,
+    "reads": [],
+    "base_pct": 16.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 6
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git fetch origin claude/birthday2-chat1 && git checko",
+      "",
+      651
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "touch /tmp/m.old; sleep 40; tail -5 /tmp/render.log",
+      "",
+      269
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -5 /tmp/render.log",
+      "",
+      90
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "sleep 290; tail -3 /tmp/render.log",
+      "",
+      41
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "^frame ",
+      "",
+      906
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "[b]irthday2.py final",
+      "",
+      1103
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add animations/birthday2-animatic1.mp4* && git com",
+      "",
+      284
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
