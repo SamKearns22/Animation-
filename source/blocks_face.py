@@ -23,6 +23,7 @@ REFS = os.path.join(HERE, '..', 'references', 'faces')
 INK = (24, 20, 22)
 SKIN, HAIRIN, HAIR, BEARD, EARL, EARR, NECK, CLOTH = range(1, 9)
 JAWCUT = 16
+BATCH = 32768                                      # points worked out at a time
 RES = 1.6                                         # raster pixels per unit when finding what hides what
 
 
@@ -276,6 +277,16 @@ class Face:
         self.solo = (self.I != NECK) & (self.I != CLOTH) & (self.I < JAWCUT); self.I = self.I % JAWCUT       # what a head joined to a body draws
         self.mid = ((np.abs(self.C[:, 0]) < 62) & (self.C[:, 2] > -10) & (self.C[:, 1] > -50) & (self.C[:, 1] < P['mouth_y'] + (30 if not P.get('house') else -14)) & (self.I == SKIN)).astype(np.uint8)
 
+    def batches(self):
+        """The points of a head joined to a body, in their own order, a batch at a time (a batch fits the processor's own memory, so four heads at once do not wait for each other):
+        (start, points, names, midface, which of them the jaw can move, which are hair)."""
+        if not hasattr(self, '_batches'):
+            C, I, mid = self.C[self.solo], self.I[self.solo], self.mid[self.solo]; ym = self.P['mouth_y']; self._batches = []
+            for a in range(0, len(C), BATCH):
+                c, i = C[a:a + BATCH], I[a:a + BATCH]
+                self._batches.append((a, c, i, mid[a:a + BATCH], np.flatnonzero((c[:, 1] > ym - 2) & (c[:, 2] > -101)), np.flatnonzero(((i == HAIR) | (i == HAIRIN)) & (c[:, 1] > 39))))
+        return self._batches
+
     def on_knit(self, X, Y, w=1.0, up=0.0):
         """The wool over the face at (x, y): stretched from nose to cheek, `thick` clear of the skin. w: 0 at the hole's edge, 1 away from it."""
         th = self.knit['thick']; G = self._g[2]
@@ -527,26 +538,46 @@ class Draw:
         return (X[:, :2] - [self.box[0], self.box[1]]) * self.S
 
     # -- what hides what
+    def _turned(self, C, jaw, hair):
+        """turn() for one batch of a head joined to a body: only the points the jaw or the shoulders really move are worked out twice."""
+        X = C.astype(float)
+        if self.ex.get('jaw', 0) * self.P.get('jaw_drop', 30) and len(jaw):
+            X[jaw] = self.jaw(X[jaw])
+        T = (X - PIVOT) @ self.R.T + PIVOT
+        if self.hang is not None and len(hair):
+            q = X[hair]; w = ss(q[:, 1], 40, self.F.y1 + 110); on = w > 0
+            if on.any():
+                hair, q, w = hair[on], q[on], w[on][:, None]
+                T[hair] = T[hair] * (1 - w) + ((q - PIVOT) @ self.hang.T + PIVOT) * w
+        return T.astype(np.float32)
+
+    def _nearest(self, T, I, mid_, D, N, mid, w, h):
+        """Lay a batch of points into the raster: the nearest to us wins, and of two just as near the later one."""
+        ix = np.floor((T[:, 0] - self.box[0]) * RES).astype(np.int32); iy = np.floor((T[:, 1] - self.box[1]) * RES).astype(np.int32)
+        ok = np.flatnonzero((ix >= 0) & (iy >= 0) & (ix < w) & (iy < h))
+        at = (iy[ok] * w + ix[ok]).astype(np.intp); z = T[ok, 2]
+        far = z >= D[at]; at, z, ok = at[far], z[far], ok[far]     # already hidden by an earlier batch
+        np.maximum.at(D, at, z)
+        win = z == D[at]; at, ok = at[win], ok[win]
+        N[at] = I[ok]; mid[at] = mid_[ok]
+
     def solids(self):
         F = self.F; r = RES
         w, h = int((self.box[2] - self.box[0]) * r), int((self.box[3] - self.box[1]) * r)
-        C_, I_, mid_ = F.C, F.I, F.mid
+        D = np.full(w * h, -9999, np.float32); N = np.zeros(w * h, np.uint8); mid = np.zeros(w * h, np.uint8)
         if self.solo:
-            C_, I_, mid_ = F.C[F.solo], F.I[F.solo], F.mid[F.solo]; T = self.turn(C_, None, np.isin(I_, (HAIR, HAIRIN))).astype(np.float32)
+            for a, C_, I_, mid_, jaw_, hair_ in F.batches():
+                self._nearest(self._turned(C_, jaw_, hair_), I_, mid_, D, N, mid, w, h)
             if self.nk is not None:
-                T = np.vstack([T, self.nk]); I_ = np.r_[I_, np.full(len(self.nk), HAIR if F.knit else NECK, np.uint8)]; mid_ = np.r_[mid_, np.zeros(len(self.nk), np.uint8)]
+                for a in range(0, len(self.nk), BATCH):
+                    q = self.nk[a:a + BATCH]; self._nearest(q, np.full(len(q), HAIR if F.knit else NECK, np.uint8), np.zeros(len(q), np.uint8), D, N, mid, w, h)
         else:
-            T = np.empty((len(C_), 3), np.float32)
+            T = np.empty((len(F.C), 3), np.float32)
             for grp, R in (((SKIN, BEARD, HAIR, HAIRIN, EARL, EARR), None), ((NECK,), self.Rn), ((CLOTH,), self.Rb)):
-                m = np.isin(I_, grp)
-                T[m] = self.turn(C_[m], R)
-        ix = np.floor((T[:, 0] - self.box[0]) * r).astype(int); iy = np.floor((T[:, 1] - self.box[1]) * r).astype(int)
-        ok = (ix >= 0) & (iy >= 0) & (ix < w) & (iy < h)
-        ix, iy, z, i = ix[ok], iy[ok], T[ok, 2], I_[ok]
-        o = np.argsort(z, kind='stable'); flat = (iy * w + ix)[o]
-        D = np.full(w * h, -9999, np.float32); N = np.zeros(w * h, np.uint8)
-        D[flat] = z[o]; N[flat] = i[o]
-        mid = np.zeros(w * h, np.uint8); mid[flat] = (mid_[ok])[o]; self.midface = cv2.dilate(mid.reshape(h, w), np.ones((3, 3), np.uint8)) > 0
+                m = np.isin(F.I, grp)
+                T[m] = self.turn(F.C[m], R)
+            self._nearest(T, F.I, F.mid, D, N, mid, w, h)
+        self.midface = cv2.dilate(mid.reshape(h, w), np.ones((3, 3), np.uint8)) > 0
         D, N = D.reshape(h, w), N.reshape(h, w)
         full = cv2.copyMakeBorder(D, 3, 3, 3, 3, cv2.BORDER_REPLICATE)
         el = np.ones((5, 5), np.uint8)
