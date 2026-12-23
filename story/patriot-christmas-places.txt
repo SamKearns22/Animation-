@@ -52,6 +52,10 @@ people: patriot 3.6
 camera: up 1.25, horizon 1040, lens 1280, at -7 0, facing 0
 people: patriot 3.6
 
+## view: stare (shots 10 and 11, on from shot 9 with no cut: starts as "waist", closes in to "close"; patriot_christmas_talk.closing)
+camera: up 1.42, horizon 925, lens 5050, at 0.1 0, facing 0
+people: santa 4.9
+
 ## view: cross (close on Santa, The Patriot hugging beside him: the last line of shot 12; Sam's Y, 23 Dec)
 camera: up 1.42, horizon 935, lens 8000, at -0.01 0, facing 0
 people: santa 4.9

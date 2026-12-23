@@ -121,6 +121,9 @@ IRKED = dict(frown=.06, brow_up=-.02, lid4=.3, corners=-.9)
 OW = dict(brow_up=.045, wide=.7, mouth='v:O')
 WAIT = dict(corners=-.1)
 
+# Four families, a gap between each (note 29, Sam, 23 Dec: "more consistent family units (same race per family unless mixed race, all with
+# young children)"): dad2 + kid5 | mum1 + dad1 + kid2 | mum2 + kid1 + kid4 | dad3 + mum3 + kid3. Skin and hair in the people file.
+FAMILIES = (('dad2', 'kid5'), ('mum1', 'dad1', 'kid2'), ('mum2', 'kid1', 'kid4'), ('dad3', 'mum3', 'kid3'))
 QUEUE = [
     # name, x, d, how, go (dx, dd) moved: + dd away from us, yaw: waiting / as he comes / knocked / after, head: as he comes / after,
     # lean at the hit (+ pitched forward), hands: comes / hit / after, faces: comes / after, see: s before the hit, back: s after it
@@ -134,8 +137,8 @@ QUEUE = [
 KIDS = [
     dict(name='kid5', x=-8.02, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.5), dict(brow_up=(.05, 0.0), wide=.3, corners=-.4)), hands=('rest', 'clasp'), go=(.04, -.01)),
     dict(name='kid2', x=-6.52, d=3.62, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05, mouth='v:O'), dict(corners=-1.0, brow_up=.02, tears=.8)), hands=('rest', 'rest'), go=(.03, .36), early=.60),
-    dict(name='kid1', x=-4.22, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.05, -.01)),
-    dict(name='kid4', x=-3.62, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.3, corners=-.3), dict(brow_up=(.05, 0.0), wide=.5, corners=-.5)), hands=('rest', 'rest'), go=(.05, -.01)),
+    dict(name='kid1', x=-4.50, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.05, -.01)),
+    dict(name='kid4', x=-3.98, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.3, corners=-.3), dict(brow_up=(.05, 0.0), wide=.5, corners=-.5)), hands=('rest', 'rest'), go=(.05, -.01)),
     dict(name='kid3', x=-2.62, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05), dict(wide=.9, brow_up=.05, mouth='v:O')), hands=('rest', 'clasp'), go=(.06, -.01)),
 ]
 
