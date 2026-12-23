@@ -8,7 +8,10 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   track(who, F, cam) ... every picture of a move laid flat (x to the right, y up, metres); flat() does one
   Sheet ................ the page: shape() one flat colour with one even line, join() where a shape grows out of another with no line
   person(sheet, G) ..... legs, shoes, body with its drawn clothes, arms and circle hands, the traced head; back to front in the order for that view
-  chair(sheet, ...) .... a flat chair, side or front
+  chair(sheet, **seat_of(G)) .... a flat chair, side or front, under whoever sits in drawing G
+  proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
+  Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
+  jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
   Rule 38's check reads every person drawn here and every solid one (blocks_body.told -> posecheck.kit_person).
 
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
@@ -1354,6 +1357,22 @@ def person(S, G):
         _cape(S, G)
         lay(True)
     return S
+
+
+def proportions(who):
+    """Someone's measures standing, beside the size Sam picked (23 Dec, "Definitely 1"; before it: "a puppet-like feel to the proportions"). faults: what is off."""
+    f = B.frame()
+    J = B.joints(who, f)
+    s, u, F = J['s'], J['u'], B.face_of(J['s'])
+    g = min(J['heelL'][1], J['ballL'][1])
+    G = flat(who, f, plan(who, [f])[0])
+    head, hip = (F.y1 - F.y0) * u, J['P'][1] - g
+    crown, trunk = J['A'][1] + (130 - F.y0) * u - g, J['at'](.505)[1] - J['P'][1]
+    child = s['size'] < .88
+    m = dict(height=crown, heads=crown / head, trunk=trunk / crown, legs=hip / crown, shoulders=(abs(G['shL'][0] - G['shR'][0]) + .092 * J['k'] * (.3 + .7 * s['limb'])) / head)
+    lim = dict(heads=(4.0, 5.2) if child else (5.0, 6.4), trunk=(.32, .40), legs=(.42, .485), shoulders=(.95, 1.35) if child else (1.28, 1.9) if s['sex'] == 'f' else (1.42, 1.9))
+    m['faults'] = [f'{k} {m[k]:.2f}, wanted {a} to {b}' for k, (a, b) in lim.items() if not a <= m[k] <= b]
+    return m
 
 
 def shadow(S, G, floor=0.):

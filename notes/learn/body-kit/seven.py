@@ -5,9 +5,7 @@ from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 ALL=list(B.SEVEN)
 def meas(n):
-    f=B.frame(); J=B.joints(n,f); u=J['u']; F=B.face_of(J['s']); head=(F.y1-F.y0)*u; g=min(J['heelL'][1],J['ballL'][1])
-    G=FL.flat(n,f,FL.plan(n,[f])[0]); hip=J['P'][1]-g; neck=J['at'](.505)[1]-J['P'][1]; sh=abs(G['shL'][0]-G['shR'][0])+2*.046*J['k']*(.3+.7*J['s']['limb']); crown=J['A'][1]+(130-F.y0)*u-g; chin=J['A'][1]+(130-F.y1)*u-g
-    return f'{n:9s} height {crown:.2f} m = {crown/head:.1f} heads; trunk {neck/crown:.0%}, legs {hip/crown:.0%}, shoulders {sh/head:.2f} heads, chin above collar {(chin-(hip+neck))/head:.2f}'
+    m=FL.proportions(n); return f"{n:12s} height {m['height']:.2f} m = {m['heads']:.1f} heads; trunk {m['trunk']:.0%}, legs {m['legs']:.0%}, shoulders {m['shoulders']:.2f} heads  {m['faults'] or 'fine'}"
 def one(a):
     who,v,solid=a
     if not solid: return X.stand((who,v,0))
@@ -15,7 +13,7 @@ def one(a):
     return np.array(B.small(B.draw(B.Cam.round((0,.92,0),0,2.05,X.SZ,ss=2),[J],bg=(203,208,199)),2))
 if __name__=='__main__':
     if sys.argv[1]=='meas':
-        for n in ALL: print(meas(n))
+        for n in ALL+list(B.BARE): print(meas(n))
         print('finished films (the figure guide): 5.9 heads; trunk 39%, legs 44%, shoulders 1.64 heads'); sys.exit()
     so=sys.argv[2:3]==['solid']; ws=sys.argv[3].split(',') if len(sys.argv)>3 else ALL; vs=sys.argv[4].split(',') if len(sys.argv)>4 else ['front','right','back']
     with ProcessPoolExecutor(4) as ex: r=list(ex.map(one,[(w,v,so) for w in ws for v in vs]))
