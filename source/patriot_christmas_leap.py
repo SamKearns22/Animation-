@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""MAP  patriot_christmas_leap: shot 2's leap (The Patriot Christmas Special, 23 Dec), flat 2D, pose by pose, 12 drawings a
-second. He comes in from our left in one long split leap, turns in the air, and lands sideways on Santa's lap.
+"""MAP  patriot_christmas_leap: shot 2's leap (The Patriot Christmas Special, 23 Dec), flat 2D, 24 drawings a second
+because the camera moves: he runs out of the queue, takes off in one long split leap, turns in the air, and lands sideways on
+Santa's lap. The camera keeps him in the middle all the way (Sam, 23 Dec: note 15) and rests there.
 
-  UP, AIR, HIT .......... seconds: his foot leaves the stage (out of the picture), how long he is in the air, the landing
+  UP, AIR, HIT .......... seconds: his foot leaves the floor, how long he is in the air, the landing
+  queue(t) .............. the end of the queue behind him, carried on from shot 1 (patriot_christmas_shove)
+  cam_at(t) ............. the camera: on his hips, softened over a fifth of a second
   hips(u) ............... where his hips are, u 0 to 1 through the air: a thrown thing's path, ending exactly on the lap
   flight(t) ............. him in the air: the split (side on), the gather, then sitting on nothing until the lap is there
   landed(t) ............. him on the lap: pressed down, a small bounce, shins swinging, then still and pleased
-  santa(t), elf(t) ...... they see him coming before he arrives; the fold, the boots off the floor, the pained smile;
-                          her hands to her mouth, then pretending all is well
+  santa(t), elf(t) ...... she sees him coming; Santa smiles for the next child until the last moment (note 11); the fold, the boots off the floor, the pained smile;
+                          her hands to her mouth, then concerned, watching them
   give(t) ............... how far the cushion is pressed (metres) and how far the chair rocks (degrees)
   picture(t) ............ the frame at t (the clip's own clock)
 
@@ -24,13 +27,14 @@ import patriot_christmas as P           # noqa: E402
 
 FILM = P.FILM
 V = P.V
-UP, AIR = 0.75, 14 / 12
+UP, AIR = 1 / 3, 14 / 12
 HANG = .28                              # how much he hangs at the top: slower there, quicker into the lap
 HIT = UP + AIR
-DUR = 4.75
-FPS = 12
+DUR = 4.4
+FPS = 24
+SMOOTH_WHY = 'the camera follows his leap: at 12 a second it judders'
 SHOTS = [('2', 0.0, DUR)]
-X0, D0, PEAK = -2.42, 4.55, .70         # where he leaves the stage, his depth, how far the path rises over a straight line
+X0, D0, PEAK = -1.75, 3.62, .92         # where he leaves the floor (the end of the queue's lane, where shot 1 left him), his depth, how far the path rises over a straight line
 HIP = (928 - V.HIP_Y) * 0.00152 * 1.78 / 1.75       # his hips over his own soles, standing, metres
 SIT = .0615                             # his hips over what he sits on
 
@@ -72,7 +76,7 @@ def bounce(t, down, rate):
 
 # ------------------------------------------------------------------------------------------------ the chair
 def give(t):
-    q = t - HIT + 1 / FPS * .5
+    q = t - HIT + 1 / 24
     if q <= 0:
         return 0.0, 0.0
     return .035 * (1 - math.exp(-q / .06)) + .05 * bounce(q, .20, 2.4), 5.2 * bounce(q - .03, .34, 1.25)
@@ -81,7 +85,7 @@ def give(t):
 # ------------------------------------------------------------------------------------------------ The Patriot
 def hips(u):
     """(x, depth, height over the stage) of his hips."""
-    z0, z1 = HIP + .06, P.LAP + SIT
+    z0, z1 = HIP + .02 - P.STAGE, P.LAP + SIT
     return X0 + (P.LAP_X - X0) * u, D0 + (P.LAP_D - D0) * smooth(u), z0 + (z1 - z0) * u + 4 * PEAK * u * (1 - u)
 
 
@@ -96,7 +100,21 @@ def _reach(side, fwd, up, out, far=.97):
 
 
 TURN = .64
-GLEE = dict(wide=.55, brow_up=.035)
+
+
+def his_face(u):
+    """In the air (note 13): a gasp of joy at the take-off, eyes shut and brows high like a ballet dancer over the top, and the
+    wide eye only when the lap comes up at him."""
+    if u < .20:
+        return dict(wide=.7, brow_up=.055, frown=-.03, look=.5, mouth='v:O')
+    if u < .60:
+        return dict(blink=True, brow_up=.06, frown=-.02)
+    return dict(wide=keys(u, (.60, .3), (.72, .9)), brow_up=.06, mouth='v:AI' if u > .74 else None)
+
+
+def under(d):
+    """How high what is under him stands: the stage behind its front edge, the shop's floor before it."""
+    return 0.0 if d > 4.3 else -P.STAGE
 
 
 def flight(t):
@@ -105,7 +123,7 @@ def flight(t):
     x, d, h = hips(u)
     if u < TURN:                                            # side on: the long split, chest up, arms like a dancer's
         sp, j = P.C.who('patriot')
-        foot = dict(L=keys(u, (0, (-34, 742, 250)), (.30, (-30, 548, 408)), (.50, (-30, 558, 412)), (TURN, (-32, 620, 385))),
+        foot = dict(L=keys(u, (0, (-34, 742, 250)), (.30, (-30, 488, 412)), (.50, (-30, 498, 415)), (TURN, (-32, 620, 385))),
                     R=keys(u, (0, (34, 858, -120)), (.30, (34, 588, -396)), (.50, (34, 580, -398)), (TURN, (34, 660, -340))))
         for s in 'LR':
             j['foot' + s] = foot[s]
@@ -113,15 +131,15 @@ def flight(t):
         j['lean'] = keys(u, (0, 12.0), (.32, 1.0), (TURN, -3.0))
         P.arm(j, 'R', _reach('R', *keys(u, (0, (.8, -.5, .3)), (.30, (1.0, .42, .25)), (TURN, (.9, .62, .5)))), (.3, 1.0, -.2))
         P.arm(j, 'L', _reach('L', *keys(u, (0, (-.7, -.7, .3)), (.30, (-1.0, .34, .45)), (TURN, (-.7, .5, .9)))), (-.3, 1.0, -.2))
-        return P.stand('patriot', x, d, 90, P.STAGE, j, raise_=h - HIP, front=4.6, shadow=max(.05, h - HIP), **GLEE)
+        return P.stand('patriot', x, d, 90, P.STAGE, j, raise_=h - HIP, head_yaw=45 if .06 < u else None, front=min(d, 4.6), shadow=max(.05, h - HIP - under(d)), ground=under(d), **his_face(u))
     turn = 45 if u < TURN + .09 else -45                   # the turn: one drawing to the next, his head already round
     # the arm on Santa's side drops into his own lap before he lands, clear of Santa's face; the other stays flung out
-    at = {'R': (keys(u, (TURN, _reach('R', .5, .8, 1.0)), (.82, _reach('R', .8, .1, .5)), (1.0, LAPPED['R'])), (.6, .8, -.2)),
+    at = {'R': (keys(u, (TURN, _reach('R', .5, .8, 1.0)), (.78, LAPPED['R']), (1.0, LAPPED['R'])), (.6, .8, -.2)),
           'L': (_reach('L', *keys(u, (TURN, (.5, .8, 1.0)), (.80, (.35, .55, 1.0)), (1.0, (.4, .25, 1.0)))), (-.5, 1.0, -.2))}
     if turn > 0:
         at['R'] = (_reach('R', .5, .8, 1.0), (.5, 1.0, -.2))
     return P.on_lap(turn, head_yaw=0 if turn > 0 else -45, x=x, d=d, up=h - P.LAP - SIT, lean=keys(u, (TURN, -2.0), (1.0, -7.0)), arms=at,
-                    shin=keys(u, (TURN, 62.0), (.8, 58.0), (1.0, 34.0)), front=4.6 if u < .8 else 4.8, shadow=max(.05, h - .5), **GLEE)
+                    shin=keys(u, (TURN, 62.0), (.8, 58.0), (1.0, 34.0)), front=4.6 if u < .8 else 4.8, shadow=max(.05, h - .5), **his_face(u))
 
 
 LAPPED = {'L': (-15, 400, 150), 'R': (15, 400, 150)}
@@ -137,13 +155,26 @@ def landed(t):
     at = {'R': (LAPPED['R'], 'out'), 'L': (tuple(m + (n - m) * k for m, n in zip(fl, LAPPED['L'])), 'out' if k > .4 else (-.5, 1.0, -.2))}
     return P.on_lap(up=up, lean=keys(q, (0, -7.0), (.10, 9.0, 'out'), (.42, -3.0), (.8, 0.0)), nod=keys(q, (0, 0.0), (.12, 3.0, 'out'), (.45, -.6), (.8, 0.0)),
                     shin=34 * math.exp(-q / .34) * math.cos(2 * math.pi * 1.15 * q) + 3 + 11 * smooth((q - 1.0) / .6) * math.sin(2 * math.pi * .8 * (q - 1.0)), arms=at,   # his feet swing, a happy child
-                    look=0.0 if q < 1.25 else -.55, smile=smooth((q - .8) / .5) * .5,
-                    wide=keys(q, (0, .55), (.3, .3), (1.1, 0.0)), brow_up=keys(q, (0, .035), (1.1, .02)))
+                    **face_landed(q))
+
+
+def face_landed(q):
+    """On the lap (note 13): screwed up by the bump, delighted with himself, looking round at Santa, then all hope: brows up in the middle."""
+    if q < .15:
+        return dict(blink=True, frown=.07, brow_up=-.02)
+    if q < 1.0:
+        return dict(wide=keys(q, (.15, .5), (.28, .9, 'out'), (.7, .7), (1.0, .25)), brow_up=.055, look=.35 if .55 < q else 0.0)
+    a = smooth((q - 1.15) / .2)
+    return dict(look=-.65 * (q > 1.05), brow_up=.05 - .01 * a, frown=-.045 * a, wide=.25 + .05 * a, smile=.5 * a, blink=1.94 < q < 2.05)
+
+
+SHOCK = .30                             # Santa sees him this long before he lands
 
 
 def patriot(t):
-    if t < UP:
-        return None
+    if t < UP:                                             # the last steps of shot 1's run, sinking into the push
+        import patriot_christmas_shove as S
+        return S.patriot(S.when(X0) - (UP - t))
     return flight(t) if t < HIT - 1e-6 else landed(t)
 
 
@@ -151,14 +182,14 @@ def patriot(t):
 def santa(t):
     q = t - HIT
     sink, _ = give(t)
-    if q < -1e-6:                                          # he has seen him: eyes first, then the head, then the hands
-        a = smooth((t - .42) / .42)
+    if q < -1e-6:                                          # note 11: beaming at the queue for the next child, no idea, until the shadow is on him
+        a = smooth((q + SHOCK) / .16)
         rest = {'L': (-105, 418, 170), 'R': (105, 418, 170)}
         up = {'L': (-215, 70, 90), 'R': (215, 70, 90)}
         arms = {s: (tuple(m + (n - m) * a for m, n in zip(rest[s], up[s])), 'down' if a > .5 else 'out') for s in 'LR'}
-        brace = smooth((q + .30) / .28)
-        return P.santa_sits(lean=-4 - 5 * a - 3 * brace, arms=arms, look=-1.0 if t > .16 else -.2, wide=.95 * smooth((t - .16) / .2) + .1,
-                            smile=.55 * (1 - a), corners=.4 * (1 - a), brow_up=.02 + .035 * a, mouth='v:O' if a > .5 else None, head_yaw=-45 if .5 < t and q < -.22 else None)
+        calm = 1.2 * math.sin(2 * math.pi * t / 1.7)
+        return P.santa_sits(lean=-4 + calm * (1 - a) - 8 * a, arms=arms, look=-.8 if q < -SHOCK else -1.0, wide=.3 + .65 * a,
+                            smile=.6 * (1 - a), corners=.5 * (1 - a) - .4 * a, brow_up=.04 + .015 * a, tilt=-2.0 - 13 * a, mouth='v:O' if a > .5 else None)
     f = bounce(q, .55, .55)                                # the fold: down hard, a long slow way back up
     lean = keys(q, (0, -8.0), (.10, 25.0, 'out'), (.42, 21.0), (1.15, 4.0), (1.9, -1.0))
     nod = keys(q, (0, -1.0), (.12, 4.4, 'out'), (.45, 3.4), (1.2, .6), (1.9, 0.0))
@@ -170,7 +201,7 @@ def santa(t):
         dict(squint=keys(q, (.62, .9), (1.7, .35)), frown=keys(q, (.62, .055), (1.8, .02)), brow_up=keys(q, (.62, 0.0), (1.9, .035)),
              smile=keys(q, (1.1, 0.0), (1.8, .5)), corners=keys(q, (.62, -.7), (1.2, -.4), (1.8, .35)), look=keys(q, (1.0, 0.0), (1.05, .8)))
     lean += .9 * math.sin(2 * math.pi * q / 2.6) * smooth((q - 1.2) / .6)         # getting his breath back
-    return P.santa_sits(lean=lean, nod=nod, tilt=keys(q, (0, 0.0), (.12, -7.0, 'out'), (1.2, -4.0), (2.0, -2.0)), sink=sink,
+    return P.santa_sits(lean=lean, nod=nod, tilt=keys(q, (0, -15.0), (.12, -7.0, 'out'), (1.2, -4.0), (2.0, -2.0)), sink=sink,
                         kick=.13 * max(0.0, f) * (q < .5) * smooth((.5 - q) / .3), arms=arms, **face)
 
 
@@ -186,24 +217,46 @@ def elf(t):
     if a > .6:
         j['on_face'] = ('L', 'R')
     j['bob'] = 5 * bounce(q - .04, .16, 2.0)               # she starts
-    see = t > .3
+    see = t > .4
     if q < 1.75:
-        face = dict(wide=.35 + .55 * smooth((t - .3) / .3), brow_up=.03 + .02 * see, corners=-.3, look=-1.0 if see else -.3)
-        if 1.12 < t:                                       # he goes over: her mouth falls open and her head follows him in
+        face = dict(wide=.35 + .55 * smooth((t - .4) / .3), brow_up=.03 + .02 * see, corners=-.3, look=-1.0 if see else -.3)
+        if .72 < t:                                       # he goes over: her mouth falls open and her head follows him in
             face.update(look=-.8 if q < 0 else -.4, wide=.95, brow_up=.055, mouth='v:O')
-    else:                                                  # all is well: a fixed smile, straight out at the shoppers
+    else:                                                  # her hands come down but she stays concerned, her eyes on the two of them (Sam, 23 Dec)
         k = smooth((q - 1.75) / .3)
-        face = dict(wide=.95 - .55 * k, brow_up=.055, smile=.9 * k, corners=-.3 + 1.1 * k, look=0.0)
-    return P.stand('elf', .98, 5.95, -20.0, P.STAGE, j, head_yaw=-45 if 1.0 < t and q < -.05 else None, **face)
+        face = dict(wide=.95 - .4 * k, brow_up=.055, frown=-.04 * k, corners=-.3 - .5 * k, look=-.4 - .35 * k)
+    return P.stand('elf', .98, 5.95, -20.0, P.STAGE, j, head_yaw=-45 if .6 < t and q < -.05 else None, **face)
+
+
+def queue(t):
+    """The end of the queue he has just burst out of, still staggering and gaping, carried straight on from shot 1."""
+    import patriot_christmas_shove as S
+    then = S.when(X0) - UP + t
+    c = cam_at(t)
+    return [S.grown(r, then) for r in S.QUEUE if r['x'] > -3.5 and abs(r['x'] + r['go'][0] - c) < 1.9] + \
+           [S.child(r, then) for r in S.KIDS if r['x'] > -3 and abs(r['x'] - c) < 1.5]
+
+
+def his_x(t):
+    if t < UP:
+        import patriot_christmas_shove as S
+        return X0 - S.SP * (UP - t)
+    w = min(1.0, (t - UP) / AIR)
+    return hips(w + HANG * math.sin(2 * math.pi * w) / (2 * math.pi))[0]
+
+
+def cam_at(t):
+    """On his hips, him in the middle; softened over a fifth of a second so that it comes to rest with the landing, not with a jolt."""
+    return sum(his_x(t + (i - 6) / 60) for i in range(13)) / 13
 
 
 def actors(t):
-    return [a for a in (santa(t), patriot(t), elf(t)) if a]
+    return queue(t) + [santa(t), patriot(t), elf(t)]
 
 
 def picture(t):
     sink, rock = give(t)
-    return P.frame('wide', actors(t), rock=rock, sink=sink)
+    return P.frame('wide', actors(t), at=cam_at(t), rock=rock, sink=sink)
 
 
 # ------------------------------------------------------------------------------------------------ to look at (any move of this film)

@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""MAP  patriot_christmas: The Patriot Christmas Special (chat 2, 23 Dec). Flat 2D house people (patriot_christmas_cast)
+"""MAP  patriot_christmas: The Patriot Christmas Special, the whole film. Flat 2D house people (patriot_christmas_cast)
 in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order and framings locked (the beat sheet).
+
+  picture(t) ................. the film's frame at t: shot 1 patriot_christmas_shove, 2 _leap (its line: _talk), 3 to 7 and 10 to 12
+                              _talk, 8 and 9 _fabric; every line's timing and every shot's length: patriot_christmas_lines
+  SHOTS, LINES, cam_for ...... the shots on the film's clock; the words on screen; which camera and where it stands
+  animatic, checked .......... the rough film for Sam (small, words on, time in the corner; --redo SHOTS keeps the rest as drawn);
+                              its clipping and solid-room checks, four at a time, written beside it
 
   frame(view, actors, at) .... one picture: the place and its people painted far to near
   stand(name, x, d, ...) ..... someone standing (z: the floor under them; `raise_`: metres off it)
@@ -9,6 +15,7 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   gift, fabric ............... the wrapped present; the black fabric (folded, its plain back, its front with the word)
   PANELS, board .............. the shot board: fifteen pictures of the twelve shots
 
+    python3 source/patriot_christmas.py animatic OUT.mp4 [--redo 3,7]    |    check OUT.mp4 [EVERY]    |    stills OUT_DIR T [T ...]
     python3 source/patriot_christmas.py panels OUT_DIR [N,N]    |    clip (nobody through anybody)    |    board OUT.jpg
 """
 import math
@@ -39,6 +46,7 @@ def desc():
 
 
 MEASURE = [False]
+LAST = {}                               # each sitter's last pose (patriot_christmas_talk lays a hand of his over somebody)
 STOOD = []                              # everyone the last picture placed: clip() measures them as solids
 
 
@@ -93,9 +101,9 @@ def floor_shadow(im, view, x, d, z, up, wide=.34):
     im.alpha_composite(out)
 
 
-def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), shadow=0.0, **face):
+def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), shadow=0.0, ground=0.0, **face):
     """An actor: {view -> (depth, draw, plan box)}. front: the depth it is painted at (a sitter, before his chair).
-    shadow: how high he is in the air, metres (> 0): his shadow is then on the floor under him (z), not at his feet."""
+    shadow: how high he is in the air, metres (> 0): his shadow is then on the floor under him (z + ground), not at his feet."""
     sp, j0 = C.who(name, **face)
     j = j or j0
     if shadow:
@@ -112,7 +120,7 @@ def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=N
             import cover
             cover.at(name, d if front is None else front)
             if shadow:
-                floor_shadow(im, view, x, d, z, shadow)
+                floor_shadow(im, view, x, d, z + ground, shadow)
             if j.get('seated'):
                 cam = rocked(view, d, cam)
             V.person(im, cam, sx, sole - 928 * k, k, sp, 0.0, yaw, j, head_yaw=head_yaw)
@@ -148,7 +156,7 @@ def _boots(p, img, cam, j, yaw):
         PX.santa_boot(p, j, s, yaw, sp)
 
 
-def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, nod=0.0, tilt=0.0, kick=0.0, head_yaw=None, **face):
+def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, nod=0.0, tilt=0.0, kick=0.0, head_yaw=None, over=(), **face):
     """Santa back in his chair, boots flat on the platform, hands on his thighs unless `arms` says {side: (at, pole)}.
     sink: the cushion pressed down, metres; nod, tilt: his head (nod units, degrees); kick: his boots off the floor, metres."""
     sp, _ = C.who('santa')
@@ -163,7 +171,8 @@ def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, nod=0.0, tilt
     arms = dict({'R': ((96, 405, 150), (.05, .5, -1.0))}, **(arms or {}))     # his arm on the lap side tucked back, clear of the sitter
     for s, (at, pole) in arms.items():
         arm(j, s, at, pole)
-    return stand('santa', x, SANTA_D, yaw, STAGE, j, head_yaw=head_yaw, front=4.9, over=(_boots,), **face)
+    LAST['santa'] = j
+    return stand('santa', x, SANTA_D, yaw, STAGE, j, head_yaw=head_yaw, front=4.9, over=(_boots,) + tuple(over), **face)
 
 
 def on_lap(yaw=-45.0, head_yaw=None, x=LAP_X, up=0.0, lean=0.0, sag=0.0, arms=None, over=(), hand='rest', d=LAP_D, shin=0.0,
@@ -516,8 +525,174 @@ def board(out, src='/tmp/pcs-board', cols=3, w=560):
     S.save(out, quality=88)
 
 
+# ================================================================================================ the film
+import patriot_christmas_lines as LN    # noqa: E402
+
+NAME = FILM
+HAS = {'people', 'rooms', 'voices', 'props'}
+TITLE = ()
+FPS = 24                                # the file; only the first two shots, whose camera moves, are drawn at 24, the rest at 12
+SMOOTH_WHY = 'the camera follows The Patriot through shots 1 and 2: at 12 a second it judders; every other shot is drawn on twos'
+SMOOTH_SHOTS = ('1', '2')
+SHOTS, DUR = LN.SHOTS, LN.DUR
+LINES = LN.film_lines()
+SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
+             **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
+VIEW = {'1': 'side', '2': 'wide', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'glance', '11': 'close', '12': 'wide'}
+
+
+def shot_at(t):
+    return next((s for s in SHOTS if s[1] - 1e-6 <= t < s[2] - 1e-6), SHOTS[-1])
+
+
+def shot_of(t):
+    return shot_at(t)[0]
+
+
+def drawn_at(t):
+    """The time a frame is drawn for: every other shot than the two with a moving camera holds each drawing for two frames."""
+    s, a, _ = shot_at(t)
+    return t if s in SMOOTH_SHOTS else a + math.floor((t - a) * 12 + 1e-4) / 12
+
+
+def one_film():
+    """Run as a script, this file is also what the shots import: one copy, never two."""
+    sys.modules.setdefault('patriot_christmas', sys.modules[__name__])
+
+
+def cam_for(t):
+    """(the camera's name in the plan, where it stands across the place, metres)."""
+    one_film()
+    s, a, _ = shot_at(t)
+    if s == '1':
+        import patriot_christmas_shove as S
+        return 'side', S.cam_at(t - a)
+    if s == '2':
+        import patriot_christmas_leap as L
+        return 'wide', L.cam_at(t - a)
+    import patriot_christmas_talk as K
+    return VIEW[s], K.AT[VIEW[s]]
+
+
+def picture(t):
+    one_film()
+    t = drawn_at(t)
+    s, a, _ = shot_at(t)
+    if s == '1':
+        import patriot_christmas_shove as S
+        return S.picture(t - a)
+    if s in ('8', '9'):
+        import patriot_christmas_fabric as FA
+        return FA.picture(t - SHOTS[7][1])
+    import patriot_christmas_talk as K
+    return K.picture(s, t - a)
+
+
+def caption_at(t):
+    import subtitles
+    return subtitles.caption_at(LINES, t)
+
+
+def overlay(img, t):
+    import subtitles
+    img = img.convert('RGBA')
+    c = caption_at(t)
+    if c:
+        img = subtitles.draw(img, c) or img
+    return img
+
+
+SMALL = (720, 1280)
+KEEP = os.path.expanduser('~/.cache/patriot-christmas')
+
+
+def _drawn(i):
+    """One drawing of the film, kept: (its path, the body check's faults)."""
+    import humancheck as HC
+    f = f'{KEEP}/{i:04d}'
+    if os.path.exists(f + '.png') and os.path.exists(f + '.json'):
+        return f
+    import json
+    HC.frame_begin()
+    im = picture(i / FPS)
+    body = HC.frame_end(i / FPS)
+    im.save(f + '.png', compress_level=1)
+    with open(f + '.json', 'w') as fh:
+        json.dump([list(b) for b in body], fh)
+    return f
+
+
+def animatic(out, redo=()):
+    """The rough film for Sam: the paper look, the words on screen, no voice (a silent track), the time and shot in the corner."""
+    import json
+    import subprocess
+    import time
+    from multiprocessing import Pool
+    import cv2
+    import imageio_ffmpeg
+    from PIL import Image
+    import film_engine
+    import house_look
+    import humancheck as HC
+    one_film()
+    cv2.setNumThreads(1)
+    os.makedirs(KEEP, exist_ok=True)
+    n = int(round(DUR * FPS))
+    first = [int(round(drawn_at(i / FPS) * FPS + 1e-3)) for i in range(n)]
+    if redo:
+        for i in set(first):
+            if shot_of(i / FPS) in redo and os.path.exists(f'{KEEP}/{i:04d}.json'):
+                os.remove(f'{KEEP}/{i:04d}.json')
+    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % SMALL, '-r', str(FPS), '-i', '-',
+                          '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest', '-c:v', 'libx264', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    hc, ids, said, last = HC.Writer(os.path.basename(out)), sorted(set(first)), 0, None
+    with Pool(4) as pool:
+        got = pool.imap(_drawn, ids)
+        for i in range(n):
+            if first[i] != last:
+                last, f = first[i], next(got)
+                pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
+                with open(f + '.json') as fh:
+                    hc.frame(i / FPS, [tuple(b) for b in json.load(fh)])
+            im = overlay(pic.copy(), i / FPS).convert('RGB').resize(SMALL, Image.LANCZOS)
+            p.stdin.write(film_engine.stamp(im, i / FPS, shot_of(i / FPS)).tobytes())
+            if i % 48 == 0:
+                print(f'frame {i}/{n}', flush=True)
+            while said + 25 <= 100 * (i + 1) // n:
+                said += 25
+                print(f'PROGRESS {said}% (frame {i + 1}/{n}) {time.strftime("%H:%M")}', flush=True)
+    p.stdin.close()
+    p.wait()
+    hc.finish(out)
+    print('ANIMATIC DONE', out, flush=True)
+
+
+def checked(out, every=.5):
+    """The clipping check and the solid room on the whole film, one shot at a time, written beside the video (clipstamp)."""
+    import clipstamp
+    one_film()
+    me = sys.modules['patriot_christmas']
+    faults, untested, ran = [], [], []
+    for s, a, b in SHOTS:
+        ts = [round((round(a * FPS) + 1 + k * round(every * FPS)) / FPS, 4) for k in range(max(1, int((b - a) / every)))]
+        f, u = clipstamp.check(me, ts)
+        wf, wu, wr = clipstamp.world_check(me, ts, f'{out}-shot{s}')
+        faults, untested, ran = faults + f + wf, untested + u + wu, ran + wr
+        print(f'shot {s}: {len(ts)} frames, {len(f + wf)} line(s)', *f, *wf, *u, *wu, sep='\n   ', flush=True)
+    clipstamp.write(out, dict(kind='checked', film='patriot_christmas', times=[0.0, DUR], faults=faults, untested=untested, world=ran))
+
+
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['panels']:
+    if sys.argv[1:2] == ['animatic']:
+        animatic(sys.argv[2], sys.argv[4].split(',') if '--redo' in sys.argv else ())
+    elif sys.argv[1:2] == ['check']:
+        checked(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else .5)
+    elif sys.argv[1:2] == ['stills']:
+        import house_look
+        os.makedirs(sys.argv[2], exist_ok=True)
+        for v in sys.argv[3:]:
+            overlay(house_look.apply(picture(float(v))), float(v)).convert('RGB').save(f'{sys.argv[2]}/t{v}.jpg', quality=90)
+    elif sys.argv[1:2] == ['panels']:
         panels(sys.argv[2], [int(v) for v in sys.argv[3].split(',')] if len(sys.argv) > 3 else None)
     elif sys.argv[1:2] == ['clip']:
         print('\n'.join(clip()) or 'clip: nobody passes through anybody')

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""MAP  patriot_christmas_shove: shot 1 (The Patriot Christmas Special, 23 Dec), flat 2D: he barges along the queue side on,
-the camera sliding with him, until we arrive at Santa. 24 drawings a second, because the camera moves.
+"""MAP  patriot_christmas_shove: shot 1 (The Patriot Christmas Special, 23 Dec), flat 2D: the queue, the camera still on it;
+he comes in from our left barging through, the camera picks him up and keeps him in the middle until we arrive at Santa.
+24 drawings a second, because the camera moves.
 
   X0, V, px(t) .......... where he starts, his speed (the kit's brisk walk, feet never sliding), where he is at t
   QUEUE ................. one row a grown-up: place, how he moves them ('shoulder', 'sweep', 'brush'), how far they go, which way
                           they face before / as he comes / after, their hands and faces
   KIDS .................. one row a child: before, as he comes, after; one is snatched clear by their mum
+  CROWD, cam_at(t) ...... the camera: still on the front of the queue, then him in the middle (Sam, 23 Dec: note 15)
+  WORDS, POINT, FACES ... the clock: a stand-in for Sam's voice, the pointing finger ("traitors"), his face beat by beat
   hit(r) ................ when he reaches somebody (his chest at theirs)
   grown(r, t) ........... a grown-up at t: waiting, looking round, knocked (two staggered steps, feet planted between), glaring
   picture(t) ............ the frame at t (the clip's own clock)
@@ -28,9 +31,11 @@ FILM, V, C = P.FILM, P.V, P.C
 FPS = 24
 SMOOTH_WHY = 'the camera slides along the queue: at 12 a second it judders'
 U = 0.00152
-X0, LANE = -8.95, 3.62
+X0, LANE = -9.56, 3.62               # he starts out of the picture on our left
+PHASE = -.134                           # his step's own clock, set so that his right foot is behind him where shot 2 leaps
 SP = M.GAITS['brisk']['sps'] * M.GAITS['brisk']['step'] * 1.78 / 1.75
-DUR = 5.4
+END = -1.75                             # where he is when we cut to shot 2
+DUR = round((END - X0) / SP * 24) / 24
 SHOTS = [('1', 0.0, DUR)]
 GAP = .46                               # his chest to theirs when he meets them, metres
 
@@ -57,6 +62,7 @@ def _j(name):
 HANDS = {                               # (L target, R target), the body's own frame; None: hanging at the side
     'rest': (None, None),
     'fling': ((-318, 60, 20), (205, 40, 150)),
+    'reel': ((-318, 60, 20), (120, 330, 130)),
     'pitch': ((-75, 235, 165), (170, 140, 200)),          # thrown forward, the arm on his side caught in close
     'pitch_near': ((-160, 140, 200), (75, 235, 165)),
     'what_far': (None, (205, 205, 130)),
@@ -71,14 +77,14 @@ HANDS = {                               # (L target, R target), the body's own f
 }
 
 
-def solve(j, s, at):
+def solve(j, s, at, shape='fist'):
     """A hand to a place with the first natural elbow the drawing kit accepts (its own check, asked before drawing)."""
     import figure as F
     sg = 1 if s == 'R' else -1
     down, err = (.5 * sg, 1.0, -.25), None
     for pole in ((down, 'out') if at[1] < 120 else ('out', down)) + ('depth', 'back'):
         try:
-            P.arm(j, s, at, pole)
+            P.arm(j, s, at, pole, shape)
             V.check_arm3(j, s, 'arm')
             return
         except F.FigureError as e:
@@ -120,7 +126,7 @@ QUEUE = [
     # lean at the hit (+ pitched forward), hands: comes / hit / after, faces: comes / after, see: s before the hit, back: s after it
     dict(name='dad2', x=-7.72, d=3.60, how='shoulder', go=(.62, .52), yaw=(45, 45, 45, 45), head=(0, 90), lean=24, hands=('rest', 'pitch', 'fist'), face=(WAIT, ANGRY), see=.10, back=.92),
     dict(name='mum1', x=-6.06, d=4.00, how='brush', go=(.12, .08), yaw=(45, -45, -45, 45), head=(None, 90), lean=-6, hands=('draw', 'draw', 'draw'), face=(OW, CROSS), see=.62, back=.55),
-    dict(name='dad1', x=-5.30, d=3.57, how='sweep', go=(.56, -.44), yaw=(45, -45, 45, 45), head=(None, 90), lean=25, hands=('what', 'pitch_near', 'fistL'), face=(IRKED, OUTRAGE), see=.70, back=.98),
+    dict(name='dad1', x=-5.30, d=3.57, how='sweep', go=(.76, .48), yaw=(45, -45, -45, 45), head=(None, 90), lean=-20, hands=('what', 'reel', 'fistL'), face=(IRKED, OUTRAGE), see=.70, back=.98),
     dict(name='mum2', x=-4.22, d=3.64, how='shoulder', go=(.70, .46), yaw=(45, -45, -45, 45), head=(None, 90), lean=-21, hands=('protest', 'fling', 'chest'), face=(CROSS, OUTRAGE), see=.80, back=.90),
     dict(name='dad3', x=-3.00, d=3.64, how='shoulder', go=(.62, .48), yaw=(45, 45, 45, 45), head=(-45, 90), lean=23, hands=('rest', 'pitch', 'what_far'), face=(IRKED, OUTRAGE), see=.55, back=.80),
     dict(name='mum3', x=-1.86, d=3.96, how='brush', go=(.14, .16), yaw=(45, 45, 45, 45), head=(-45, 90), lean=11, hands=('rest', 'clasp', 'rest'), face=(IRKED, IRKED), see=.80, back=.50),
@@ -128,9 +134,9 @@ QUEUE = [
 KIDS = [
     dict(name='kid5', x=-8.02, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.5), dict(brow_up=(.05, 0.0), wide=.3, corners=-.4)), hands=('rest', 'clasp'), go=(.04, -.01)),
     dict(name='kid2', x=-6.52, d=3.62, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05, mouth='v:O'), dict(corners=-1.0, brow_up=.02, tears=.8)), hands=('rest', 'rest'), go=(.03, .36), early=.60),
-    dict(name='kid1', x=-4.72, d=3.98, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.10, .04)),
+    dict(name='kid1', x=-4.22, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.05, -.01)),
     dict(name='kid4', x=-3.62, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.3, corners=-.3), dict(brow_up=(.05, 0.0), wide=.5, corners=-.5)), hands=('rest', 'rest'), go=(.05, -.01)),
-    dict(name='kid3', x=-2.28, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05), dict(wide=.9, brow_up=.05, mouth='v:O')), hands=('rest', 'clasp'), go=(.06, -.01)),
+    dict(name='kid3', x=-2.62, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05), dict(wide=.9, brow_up=.05, mouth='v:O')), hands=('rest', 'clasp'), go=(.06, -.01)),
 ]
 
 
@@ -170,6 +176,8 @@ def grown(r, t):
         j['toe' + s] = 16.0 * up
     j['bob'] = 4 + (26 if far else 9) * keys(q, (0, 0.0), (.16, 1.0, 'out'), (.45, .6), (.75, 0.0))
     j['lean'] = r['lean'] * keys(q, (-.02, 0.0), (.13, 1.0, 'out'), (T * .8, .72), (T + .22, -.10), (T + .42, 0.0)) + 2.5 * smooth((q - r['back']) / .25) * (name != 'mum3')
+    if name == POINT[2]:                                               # the finger in her face: she leans away from it
+        j['lean'] -= 7 * keys(t, (POINT[0] + .04, 0.0), (POINT[0] + .20, 1.0, 'out'), (hit(r), .6), (hit(r) + .1, 0.0))
     j['nod'] = keys(q, (0, 0.0), (.08, -2.0 if r['lean'] > 0 else 2.4, 'out'), (.45, 0.0))      # the head is left behind for a moment
     # hands: waiting, as he comes, thrown by the shove, then their own answer
     comes, thrown, own = r['hands']
@@ -184,7 +192,7 @@ def grown(r, t):
     elif q < 0:
         face = r['face'][0]
     elif not after:
-        face = OW
+        face = OW if name != POINT[2] or q < .30 else dict(wide=.9, brow_up=.055, mouth='v:U', look=0.0)
     else:
         face = r['face'][1]
         if face.get('mouth') and (q * 5.2) % 1 > .62:                  # shouting after him, not one held shape
@@ -214,59 +222,104 @@ def child(r, t):
 
 
 # ------------------------------------------------------------------------------------------------ The Patriot
-WORDS = [(.30, .42, 'AI'), (.42, .52, 'U'), (.52, .62, 'AI'), (.66, .80, 'etc'), (.80, 1.12, 'E'),           # stand-in: out of the way
-         (2.02, 2.32, 'U'), (2.42, 2.58, 'E'), (2.58, 2.86, 'O'),                                              # move, traitors
-         (3.36, 3.46, 'E'), (3.50, 3.58, 'E'), (3.62, 3.80, 'O'), (3.80, 4.10, 'etc')]                         # this is important
+WORDS = [(.72, .84, 'AI'), (.84, .94, 'U'), (.94, 1.04, 'AI'), (1.08, 1.22, 'etc'), (1.22, 1.54, 'E'),       # stand-in: out of the way
+         (2.40, 2.68, 'U'), (2.80, 2.96, 'E'), (2.96, 3.24, 'O'),                                              # move, traitors
+         (3.84, 3.94, 'E'), (3.98, 4.06, 'E'), (4.10, 4.28, 'O'), (4.28, 4.58, 'etc')]                         # this is important
+POINT = (2.80, 3.20, 'dad1')            # the finger goes out, starts back; at whom
+SEES = 5.05                             # he sees the chair
+
+# his face, beat by beat: (from, which way his head is, the face); note 13: brows, lids and eyes do it, his mouth only pushes the
+# wool; the wide eye is kept for "traitors" and for the chair (note 10)
+GLARE = dict(frown=.10, brow_up=-.035, sly=.45)
+EFFORT = dict(frown=.11, brow_up=-.04, hate=1, squint=1.0)
+SHOUT = dict(frown=.11, brow_up=-.03, wide=.45)
+FACES = [(0.0, 90, GLARE), (.70, 45, dict(frown=.10, brow_up=-.03, look=.2)), (1.56, 45, dict(GLARE, look=-.7)),    # on our side of them, and one look back at the dad
+         (1.90, 90, GLARE), (2.36, 90, SHOUT), (2.74, 45, dict(SHOUT, look=.7, wide=.7)), (3.30, 90, EFFORT),
+         (3.80, 45, dict(frown=.05, brow_up=(.05, -.02), wide=.3, look=.35)),                                # "this is important": eyes open, fixed on where he is going (Sam, 23 Dec: "I don't like the bit where he closes his eyes as he walks")
+         (4.30, 45, dict(GLARE, look=.35)), (4.52, 90, EFFORT), (4.86, 90, GLARE),
+         (SEES, 90, dict(brow_up=.05, wide=.8)), (SEES + .30, 45, dict(brow_up=.06, wide=.75, look=.45, frown=-.03))]   # the chair: a child's face
+
+
+def face_at(t):
+    """(which way his head is, his face): each new face eased in over a tenth of a second."""
+    i = max(k for k, f in enumerate(FACES) if f[0] <= t + 1e-6 or k == 0)
+    t0, yaw, face = FACES[i]
+    out = dict(face)
+    if i:
+        u, old = smooth((t - t0) / .10), FACES[i - 1][2]
+        for k in ('frown', 'wide', 'sly', 'squint'):
+            a, b = old.get(k, 0.0), face.get(k, 0.0)
+            if a != b:
+                out[k] = a + (b - a) * u
+    return yaw, out
 
 
 def patriot(t):
     sp, _ = C.who('patriot')
-    j = M.gait(sp, t, 'brisk')
-    lean, reach, side = 7.0, 0.0, 0.0
+    j = M.gait(sp, t + PHASE, 'brisk')
+    lean, reach, side, nod = 7.0, 0.0, 0.0, 0.0
     for r in QUEUE:
         q = t - hit(r)
         if r['how'] == 'shoulder':                                      # he drops the shoulder into it
             a = keys(q, (-.26, 0.0), (0.0, 1.0, 'in'), (.12, .9), (.45, 0.0))
             lean += 10 * a
+            nod += 1.4 * a
             side = max(side, a)
         elif r['how'] == 'sweep':                                       # an arm on the chest, then swept aside
             reach = max(reach, keys(q, (-.30, 0.0), (-.02, 1.0), (.20, 1.0), (.52, 0.0)))
             lean += 5 * keys(q, (-.2, 0.0), (0.0, 1.0), (.4, 0.0))
             if -.30 < q < .52:
                 out = keys(q, (0.0, 0.0), (.22, 1.0, 'out'))
-                aim = (-128 - 30 * out, 150 + 25 * out, 262 - 45 * out)
+                aim = (128 + 30 * out, 150 + 25 * out, 262 - 45 * out)
     j['lean'] = lean
+    j['nod'] = nod - 1.6 * keys(t, (3.76, 0.0), (3.92, 1.0), (4.5, 1.0), (4.62, 0.0))      # chin up: "this is important"
     if reach > 0:
-        w = j['wrL']
-        solve(j, 'L', tuple(m + (n - m) * reach for m, n in zip(w, aim)))
+        w = j['wrR']
+        solve(j, 'R', tuple(m + (n - m) * reach for m, n in zip(w, aim)))
     if side > 0:                                                        # the near arm tucked across his front, the shoulder leads
         w = j['wrL']
         solve(j, 'L', tuple(m + (n - m) * side for m, n in zip(w, (-96, 235, 150))))
-    face = dict(frown=.05, brow_up=-.02)
+    if POINT[0] - .12 < t < POINT[1] + .22:                             # the accusing finger: thrown out straight, one jab, back
+        k = keys(t, (POINT[0] - .12, 0.0), (POINT[0] + .06, 1.0, 'out'), (POINT[1], 1.0), (POINT[1] + .22, 0.0))
+        jab = keys(t, (POINT[0] + .10, 0.0), (POINT[0] + .18, 1.0), (POINT[0] + .27, 0.0, 'out'))
+        far = L._reach('L', 1.0, .60, -.04, .995 - .05 * jab)
+        w = j['wrL']
+        solve(j, 'L', tuple(m + (n - m) * k for m, n in zip(w, far)), 'point' if k > .35 else 'fist')
+    yaw, face = face_at(t)
     m = next((s for a, b, s in WORDS if a <= t < b), None)
     if m:
         face['mouth'] = 'v:' + m
-    if t > 4.5:                                                        # he sees him
-        face = dict(brow_up=.035, wide=.55 * smooth((t - 4.5) / .15))
-    return P.stand('patriot', px(t), LANE, 90, 0.0, j, **face)
+    elif t > SEES + .30:
+        face['mouth'] = 'v:O'                                           # a small breath in
+    return P.stand('patriot', px(t), LANE, 90, 0.0, j, head_yaw=yaw if yaw != 90 else None, **face)
 
 
 def waiting(t):
-    """Santa smiling for the next child, then he sees what is coming; so does she."""
-    s = smooth((t - 4.85) / .16)
-    return [P.santa_sits(smile=.6 * (1 - s), corners=.5 - .9 * s, brow_up=.04 + .015 * s, wide=.3 + .6 * s, look=-1.0, mouth='v:O' if s > .8 else None, lean=-4 - 3 * s),
-            P.elf(look=-1.0 if t > 4.4 else -.2, wide=.35 + .5 * smooth((t - 4.4) / .15))]
+    """Santa smiling for the next child, with no idea (note 11: no shock before the landing in shot 2); she sees him coming."""
+    return [P.santa_sits(smile=.6, corners=.5, brow_up=.04, wide=.3, look=-.8, lean=-4 + 1.2 * math.sin(2 * math.pi * t / 1.7), tilt=-2.0),
+            P.elf(look=-1.0 if t > 4.8 else -.2, wide=.35 + .5 * smooth((t - 4.8) / .15))]
+
+
+CROWD = -7.05                           # the middle of the first people in the queue
+CATCH = 1.1                             # how long the camera takes to get up to his speed
 
 
 def cam_at(t):
-    """A little ahead of him; at the end it lets the chair in."""
-    return px(t) + .17 + .07 * smooth((t - 3.6) / 1.4)
+    """Still on the crowd; as he barges past its middle it moves off with him, and from then on he is the middle."""
+    t0 = when(CROWD) - CATCH / 2                                       # it gathers speed evenly, so it is exactly on him at the end
+    q = t - t0
+    if q <= 0:
+        return CROWD
+    if q < CATCH:
+        u = q / CATCH
+        return CROWD + SP * CATCH * (u ** 3 - u ** 4 / 2)              # its speed eases from 0 to his
+    return px(t)
 
 
 def actors(t):
     c = cam_at(t)
     got = [grown(r, t) for r in QUEUE if abs(r['x'] - c) < 2.4] + [child(r, t) for r in KIDS if abs(r['x'] - c) < 2.2]
-    return got + [patriot(t)] + (waiting(t) if c > -3.1 else [])
+    return got + ([patriot(t)] if px(t) > c - 2.1 else []) + (waiting(t) if c > -3.1 else [])
 
 
 def picture(t):

@@ -23,7 +23,7 @@ The leap (no words)
 - Santa: folds with a big "oof"; the chair rocks.
 - Notice: how elegant the leap is, then how heavy the landing.
 - Laugh: the oof.
-- The employee: hands fly to her mouth, then she pretends all is well.
+- The employee: hands fly to her mouth, then she stays concerned, watching them (Sam, 23 Dec: "Have the employee continue to look concerned at the scene"), here and in the shots after.
 Santa: "And what would you like for Christmas, young man?"
 - Wants: to get through this like any other child.
 - Feels: real pain, on top of a professional smile.
