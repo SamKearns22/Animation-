@@ -34,7 +34,7 @@ U = 0.00152
 X0, LANE = -9.56, 3.62               # he starts out of the picture on our left
 PHASE = -.134                           # his step's own clock, set so that his right foot is behind him where shot 2 leaps
 SP = M.GAITS['brisk']['sps'] * M.GAITS['brisk']['step'] * 1.78 / 1.75
-END = -1.75                             # where he is when we cut to shot 2
+END = -1.75                             # where he is when shot 2 takes over (no cut: patriot_christmas.push)
 DUR = round((END - X0) / SP * 24) / 24
 SHOTS = [('1', 0.0, DUR)]
 GAP = .46                               # his chest to theirs when he meets them, metres
@@ -296,7 +296,7 @@ def patriot(t):
 
 def waiting(t):
     """Santa smiling for the next child, with no idea (note 11: no shock before the landing in shot 2); she sees him coming."""
-    return [P.santa_sits(smile=.6, corners=.5, brow_up=.04, wide=.3, look=-.8, lean=-4 + 1.2 * math.sin(2 * math.pi * t / 1.7), tilt=-2.0),
+    return [L.santa(t - when(L.X0) + L.UP),                            # shot 2's own Santa: one shot, so one man
             P.elf(look=-1.0 if t > 4.8 else -.2, wide=.35 + .5 * smooth((t - 4.8) / .15))]
 
 
@@ -316,14 +316,21 @@ def cam_at(t):
     return px(t)
 
 
+def cam_on(t):
+    """The one camera of shots 1 and 2 (Sam, 23 Dec: no cut), t running on from shot 1's clock: him in the middle, then the lap."""
+    q = t - when(L.X0) + L.UP                                          # shot 2's own clock
+    if q <= L.UP - .12:
+        return cam_at(t)
+    return L.cam_at(q)
+
+
 def actors(t):
-    c = cam_at(t)
-    got = [grown(r, t) for r in QUEUE if abs(r['x'] - c) < 2.4] + [child(r, t) for r in KIDS if abs(r['x'] - c) < 2.2]
-    return got + ([patriot(t)] if px(t) > c - 2.1 else []) + (waiting(t) if c > -3.1 else [])
+    """Everybody, always: the picture itself leaves out whoever is out of it (patriot_christmas.in_sight; note 24)."""
+    return [grown(r, t) for r in QUEUE] + [child(r, t) for r in KIDS] + [patriot(t)] + waiting(t)
 
 
 def picture(t):
-    return P.frame('side', actors(t), at=cam_at(t))
+    return P.frame(P.push(t), actors(t), at=cam_on(t))
 
 
 if __name__ == '__main__':

@@ -8,7 +8,8 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   animatic, checked .......... the rough film for Sam (small, words on, time in the corner; --redo SHOTS keeps the rest as drawn);
                               its clipping and solid-room checks, four at a time, written beside it
 
-  frame(view, actors, at) .... one picture: the place and its people painted far to near
+  frame(view, actors, at) .... one picture: the place and its people painted far to near; it alone leaves out whoever is wholly
+                              out of the picture (in_sight), so a shot hands over everybody and nobody can vanish in view
   stand(name, x, d, ...) ..... someone standing (z: the floor under them; `raise_`: metres off it)
   santa_sits, on_lap ......... Santa in his chair; The Patriot sideways across his lap (legs over, feet off the floor)
   arm, both .................. a hand to a place in the body's own frame
@@ -104,6 +105,8 @@ def floor_shadow(im, view, x, d, z, up, wide=.34):
 def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), shadow=0.0, ground=0.0, **face):
     """An actor: {view -> (depth, draw, plan box)}. front: the depth it is painted at (a sitter, before his chair).
     shadow: how high he is in the air, metres (> 0): his shadow is then on the floor under him (z + ground), not at his feet."""
+    if face.get('look'):                                # every look in this film is the picture's: - our left, + our right
+        face['look'] = V.screen_look(face['look'], yaw, head_yaw)
     sp, j0 = C.who(name, **face)
     j = j or j0
     if shadow:
@@ -129,6 +132,7 @@ def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=N
                 fn(B.Pen(im, lc), im, lc, j, yaw)
         dd = d if front is None else front
         return dd, draw, (x - .28, x + .28, z, z + sp.get('height', 1.75), dd - .03, dd + .03)
+    make.at, make.who = (x, d), name
     return make
 
 
@@ -242,27 +246,33 @@ def gift(side='R', size=88, paper=(34, 104, 66), rib=(226, 60, 56), torn=0.0):
 
 KNIT, RIB, SEAM = (50, 50, 57), (66, 66, 75), (112, 112, 124)        # the practice clip's colours: a shade off his jacket
 _ART = {}
+WORD = 'DICK/HEAD'                       # two rows (note 22): each letter twice the size of eight in a row
 
 
 def _flag_word(w, h, word='DICKHEAD'):
     """The word in bold capitals, one Union Jack running across all the letters: a heavy letter, a black edge (Sam, 23 Dec: "dickhead
     doesn't read clearly enough, it might be the white outline against white interior") and the flag's blue brightened, so no part of
     a letter melts into its edge or into the dark cloth at phone size."""
-    if (w, h) not in _ART:
+    if (w, h, word) not in _ART:
         import blocks_fabric as BF
         import cv2
         import numpy as np
         from PIL import Image, ImageDraw, ImageFont
         W, H = w * 2, h * 2
         f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Montserrat-Black.ttf'), 400)
-        bx = [f.getbbox(c) for c in word]
-        top, bot, gap = min(v[1] for v in bx), max(v[3] for v in bx), 84
-        wid = sum(v[2] - v[0] for v in bx) + gap * (len(word) - 1)
-        m = Image.new('L', (wid + 44, bot - top + 44), 0)
-        d, x = ImageDraw.Draw(m), 22
-        for c, v in zip(word, bx):
-            d.text((x - v[0], 22 - top), c, fill=255, font=f)
-            x += v[2] - v[0] + gap
+        rows = [word] if '/' not in word else word.split('/')
+        bx = {c: f.getbbox(c) for c in ''.join(rows)}
+        top, bot, gap, lead = min(v[1] for v in bx.values()), max(v[3] for v in bx.values()), 84 if len(rows) == 1 else 46, 58
+        wid = lambda r: sum(bx[c][2] - bx[c][0] for c in r) + gap * (len(r) - 1)
+        wide = max(wid(r) for r in rows)
+        m = Image.new('L', (wide + 44, len(rows) * (bot - top) + (len(rows) - 1) * lead + 44), 0)
+        d = ImageDraw.Draw(m)
+        for i, r in enumerate(rows):
+            x, k = 22, (wide - wid(r)) / max(1, len(r) - 1)                  # each row out to both edges
+            for c in r:
+                v = bx[c]
+                d.text((x - v[0], 22 - top + i * (bot - top + lead)), c, fill=255, font=f)
+                x += v[2] - v[0] + gap + k
         m = np.asarray(m.resize((W, H), Image.LANCZOS)) > 127
 
         def grown(a, share):
@@ -273,13 +283,13 @@ def _flag_word(w, h, word='DICKHEAD'):
         out = np.zeros((H, W, 4), np.uint8)
         out[grown(m, .018)] = (12, 12, 14, 255)
         out[m, :3] = flag[m]
-        _ART[(w, h)] = Image.fromarray(out, 'RGBA').resize((w, h), Image.BOX)
-    return _ART[(w, h)]
+        _ART[(w, h, word)] = Image.fromarray(out, 'RGBA').resize((w, h), Image.BOX)
+    return _ART[(w, h, word)]
 
 
 def word_art():
     """The word big, with nothing round its letters: patriot_christmas_fabric lays it on the cloth however the cloth is turned."""
-    return _flag_word(900, 486)
+    return _flag_word(900, 700, WORD)
 
 
 def fabric(state='open', word=False, wide=262):   # a real one laid flat is 0.31 x 0.40 m; the knit pulled taut between two hands: 0.40 x 0.42
@@ -293,6 +303,32 @@ def fabric(state='open', word=False, wide=262):   # a real one laid flat is 0.31
 
 
 # ================================================================================================ the picture
+PUSH = (4.90, 6.84)                     # shot 1's clock: the push-in starts as he makes for the chair, and rests with the landing
+
+
+def push(t):
+    """Shots 1 and 2 are one shot (Sam, 23 Dec: "a continued shot"): at t on shot 1's clock (running on through shot 2) the one
+    camera's lens, height and horizon go from the queue's framing ('side') to the chair's ('wide'). Sets the view 'run'."""
+    a, b = (desc()['views'][v]['camera'] for v in ('side', 'wide'))
+    u = max(0.0, min(1.0, (t - PUSH[0]) / (PUSH[1] - PUSH[0])))
+    u = u * u * u * (u * (6 * u - 15) + 10)             # no jolt at either end
+    c = desc()['views']['run']['camera']
+    c['lens'] = a['lens'] * (b['lens'] / a['lens']) ** u
+    for k in ('up', 'horizon'):
+        c[k] = a[k] + (b[k] - a[k]) * u
+    return 'run'
+
+
+REACH = 1.0                             # the furthest any part of somebody is drawn from where he stands (an arm flung out, a lean, a bag), metres
+
+
+def in_sight(view, x, d):
+    """Whether any of somebody at x, d can be in the picture. Asked of where he is NOW, at his own depth (note 24: the queue was left
+    out by where each had stood before the shove, so a dad vanished while half of him was still in view)."""
+    L = lens(view)
+    return L.p(across(view, x + REACH), d, 0.0)[0] > 0 and L.p(across(view, x - REACH), d, 0.0)[0] < 1080
+
+
 def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     D = desc()
     v = D['views'][view]
@@ -309,6 +345,8 @@ def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     cam = B.Cam(1.0, 540, 960)
     got = []
     for a in actors:
+        if hasattr(a, 'at') and not in_sight(view, *a.at):
+            continue
         d, draw, box = a(view)
         got.append((d, lambda im, draw=draw: draw(im, cam), box))
     PL.paint_with(img, D, view, cam, 0.0, got, layers=('back', 'mid', 'front'))
@@ -441,13 +479,10 @@ def _p9b():
     return frame('waist', [santa_sits(brow_up=.05, wide=.7, corners=-.8, look=.7), on_lap(yaw=0, lid4=.5, squint=.6, frown=.05, mouth='v:E', arms=hold(10), over=(fabric('open', True),)), elf(wide=.9)])
 
 
-def reading():
-    """The Patriot bent low over his present, still reading it, so the glance passes over his head."""
-    return on_lap(yaw=0, lean=30, sag=1.6, lid4=.3, gaze_dy=.6, frown=.03, arms=hold(130), over=(fabric('open', True),))
-
-
 def _p10():
-    return frame('glance', [santa_sits(brow_up=.05, wide=.6, corners=-.7, look=1.0), reading(), elf(x=.86, wide=.9, brow_up=.05, look=-1.0, yaw=0, corners=-.7)])
+    import patriot_christmas_talk as K                      # the stare at its worst (note 26: it took the worried glance's place)
+    v, who = K.take(3.75)
+    return frame(v, who)
 
 
 def _p11():
@@ -462,7 +497,7 @@ PANELS = [('1', 'He barges along the queue', _p1a), ('1', '... until we arrive a
           ('2', 'The landing: oof', _p2b), ('3', '"I want you to stop the boats"', _p3), ('4', '"... look it up"', _p4),
           ('5', '"Naughty or nice?"', _p5), ('6', '"I sparked out a few police officers"', _p6), ('7', 'The present', _p7),
           ('8', '"Oh my god, traitor!"', _p8), ('9', 'He reads it. Silence', _p9a), ('9', '"It says dickhead on it"', _p9b),
-          ('10', 'The worried glance', _p10), ('11', '"I love it"', _p11), ('12', '"Get the f*** off my lap"', _p12)]
+          ('10', 'He stares, angrier and angrier', _p10), ('11', '"I love it"', _p11), ('12', '"Get the f*** off my lap"', _p12)]
 
 
 def panels(out, only=None):
@@ -538,11 +573,11 @@ SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
-VIEW = {'1': 'side', '2': 'wide', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'glance', '11': 'close', '12': 'wide'}
+VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'close', '11': 'close', '12': 'wide'}
 
 
 def shot_at(t):
-    return next((s for s in SHOTS if s[1] - 1e-6 <= t < s[2] - 1e-6), SHOTS[-1])
+    return next((s for s in SHOTS if s[1] - 1e-3 <= t < s[2] - 1e-3), SHOTS[-1])      # the shots' times are rounded: a cut lands on its own frame
 
 
 def shot_of(t):
@@ -552,7 +587,7 @@ def shot_of(t):
 def drawn_at(t):
     """The time a frame is drawn for: every other shot than the two with a moving camera holds each drawing for two frames."""
     s, a, _ = shot_at(t)
-    return t if s in SMOOTH_SHOTS else a + math.floor((t - a) * 12 + 1e-4) / 12
+    return t if s in SMOOTH_SHOTS else a + max(0, math.floor((t - a) * 12 + 1e-2)) / 12
 
 
 def one_film():
@@ -564,14 +599,12 @@ def cam_for(t):
     """(the camera's name in the plan, where it stands across the place, metres)."""
     one_film()
     s, a, _ = shot_at(t)
-    if s == '1':
+    if s in SMOOTH_SHOTS:
         import patriot_christmas_shove as S
-        return 'side', S.cam_at(t - a)
-    if s == '2':
-        import patriot_christmas_leap as L
-        return 'wide', L.cam_at(t - a)
+        return push(t), S.cam_on(t)
     import patriot_christmas_talk as K
-    return VIEW[s], K.AT[VIEW[s]]
+    v = 'cross' if s == '12' and K.close_in(t - a) else VIEW[s]
+    return v, K.AT[v]
 
 
 def picture(t):
@@ -585,11 +618,18 @@ def picture(t):
         import patriot_christmas_fabric as FA
         return FA.picture(t - SHOTS[7][1])
     import patriot_christmas_talk as K
-    return K.picture(s, t - a)
+    return K.picture(s, t - a + LN.LATE.get(s, 0.0))
 
 
 def caption_at(t):
     import subtitles
+    for ln in LINES:                                        # no voice yet: his fastest lines keep to their words, or the
+        if ln['n'] in (6, 7) and '_pieces' not in ln:       # first words flash by (0.17 s) to make room for the rest
+            k, out = 0, []
+            for c, _ in subtitles.chunks(ln['text']):
+                out.append((c, max(0.0, ln['words'][k][0] - ln['start'] - .06)))
+                k += len(c.split())
+            ln['_pieces'] = out
     return subtitles.caption_at(LINES, t)
 
 
@@ -598,7 +638,7 @@ def overlay(img, t):
     img = img.convert('RGBA')
     c = caption_at(t)
     if c:
-        img = subtitles.draw(img, c) or img
+        img = subtitles.draw(img, c, ss=max(1, round(img.size[0] / 1080))) or img
     return img
 
 

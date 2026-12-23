@@ -5,6 +5,7 @@ end of shot 2. Flat 2D, 12 drawings a second. Every move lands on a word of patr
   path(t, *keys) ........ a hand's way through places in its owner's own frame
   life(who, t) .......... blinks and a breath, each person their own, so nobody is ever a still picture
   s2 ... s12(t) ......... each shot's people at t on the shot's own clock -> (view, actors, more for P.frame)
+  take(t) ............... shots 10 and 11, one take: the stare that turns to anger, then delight (LOWERED ... BREAKS: its clock)
   picture(shot, t) ...... the frame
   pats, taps, giving .... Santa's pat on the shoulder, his tap on Santa's chest, the present from hand to hand (PAT, TAP, GIFT: places)
 """
@@ -34,18 +35,21 @@ def life(who, t):
 path = keys
 
 
+REST = dict(lip_scale=1.0, skin=(238, 186, 164))         # what a face is when it does not say (the rest: 0)
+
+
 def mix(a, b, u):
     """One face u of the way to another (numbers and pairs of brows; a mouth or a blink changes over at half way)."""
     out = {}
     for k in set(a) | set(b):
-        x, y = a.get(k, 0.0), b.get(k, 0.0)
+        x, y = a.get(k, REST.get(k, 0.0)), b.get(k, REST.get(k, 0.0))
         if isinstance(x, (str, bool)) or isinstance(y, (str, bool)):
             v = (a if u < .5 else b).get(k)
             if v:
                 out[k] = v
         elif isinstance(x, tuple) or isinstance(y, tuple):
             x, y = (v if isinstance(v, tuple) else (v, v) for v in (x, y))
-            out[k] = tuple(p + (q - p) * u for p, q in zip(x, y))
+            out[k] = tuple(p + (q - p) * u for p, q in zip(x, y)) if len(x) == 2 else tuple(round(p + (q - p) * u) for p, q in zip(x, y))   # (a colour)
         else:
             out[k] = x + (y - x) * u
     return out
@@ -96,6 +100,23 @@ def alive(who, t, f):
 KNEE = (-105, 418, 170)                       # his free hand on his own thigh
 OPEN = (-190, 330, 110)                       # out on the arm of the chair
 SPREAD = (-262, 205, 175)                     # an open hand offered to the room
+# Santa's four stages (note 20), each a face that reads at phone size: polite, worried, horrified (the colour goes), cross (it comes back red)
+SKIN, PALE, RED = (238, 186, 164), (246, 216, 200), (241, 168, 146)
+STAGE = dict(polite=dict(smile=1.0, corners=1.5, squint=.3, brow_up=.03, frown=-.02, skin=SKIN),
+             uneasy=dict(smile=.5, corners=.5, brow_up=.0, frown=-.07, wide=.15, lip_scale=.85, skin=SKIN),          # the smile is still on, the brows have given up
+             worried=dict(corners=-1.4, brow_up=-.01, frown=-.12, wide=.25, lip_scale=.75, skin=SKIN),
+             horrified=dict(corners=-1.8, brow_up=.035, frown=-.10, wide=1.0, lip_scale=.6, skin=PALE),
+             kind=dict(smile=.5, corners=.6, brow_up=.01, frown=-.10, wide=.35, lip_scale=.8, skin=PALE),            # still white, being kind anyway
+             laugh=dict(smile=1.0, corners=1.8, squint=.9, brow_up=.05, frown=-.02, skin=SKIN),
+             cross=dict(corners=-1.8, frown=.17, brow_up=.02, lid4=.25, squint=.3, lip_scale=.7, skin=RED))
+PALED = dict(skin=PALE)
+HIM = dict(look=.8, gaze_dy=-.2)              # his eyes on The Patriot, a little above him
+
+
+def st(stage, **more):
+    return dict(STAGE[stage], **dict(HIM, **more))
+
+
 ACHE = dict(squint=.25, frown=.01, brow_up=.025, corners=-.2)
 
 
@@ -131,6 +152,9 @@ def patriot(t, f, hands=None, n=None, yaw=-45.0, size=1.0, pole='out', nod=0.0, 
     return P.on_lap(yaw=yaw, arms=arms, nod=nod + nd, tilt=tilt + tl, lean=lean + .4 * br, shin=5 + 6 * swing * math.sin(2 * math.pi * .55 * t), **more, **alive('patriot', t, f))
 
 
+# The Patriot's eyes (note 19): whom he speaks to and what he thinks decides where he looks. ON_SANTA: Santa, on our left and a
+# little lower than him. Anything else is a thought (up), a thing (the present, his counting hand) or shame (down and away).
+ON_SANTA = dict(look=-.75, gaze_dy=.22)
 PLEAD = dict(brow_up=.045, frown=-.05, wide=.45)                          # puppy brows
 CALM = dict(brow_up=.0)
 
@@ -144,9 +168,8 @@ def s2(t):
         return got
     q = smooth((t - a + .5) / .35)
     shift = keys(t, (c - .12, 0.0), (c + .10, 1.0, 'out'), (c + .45, .6), (c + 1.0, 0.0))      # the strained shift in the chair
-    f = face(t, (0, dict(ACHE, look=.8, smile=.3)), (a - .15, dict(smile=.75, corners=.4, squint=.5, brow_up=.04, look=.75)),
-             (c - .08, dict(smile=.3, corners=-.8, squint=1.0, frown=.06, brow_up=-.005, look=.3)), (c + .42, dict(smile=.75, corners=.35, squint=.45, brow_up=.045, look=.75)),
-             (T.ends(n) + .25, dict(smile=.55, corners=.1, squint=.3, brow_up=.045, look=.8)))
+    f = face(t, (0, dict(ACHE, **HIM, smile=.3, skin=SKIN)), (a - .15, st('polite', squint=.5)),
+             (c - .08, dict(smile=.3, corners=-1.4, squint=1.0, frown=.12, brow_up=.0, look=.3, skin=SKIN)), (c + .42, st('polite', squint=.45)), (T.ends(n) + .25, st('polite')))
     tl, nd = T.beat(n, t)
     m = T.mouth(n, t)
     if m:
@@ -160,23 +183,22 @@ def s2(t):
 
 
 # ------------------------------------------------------------------------------------------------ shot 3
-CHIN = {'L': (-10, 34, 140), 'R': (21, 34, 140)}
+CHIN = {'L': (-15, 66, 215), 'R': (15, 66, 215)}        # both hands seen, clear in front of him, elbows hanging: never an elbow in Santa's beard
 
 
 def s3(t):
     a, b = T.line('3', 'patriot'), T.line('3', 'santa')
     w, boats, erm, giv = T.word(a, 'want'), T.word(a, 'boats'), T.word(b, 'erm'), T.word(b, 'giving')
     hands = {s: ((w - .30, LAP[s]), (w + .05, CHIN[s], 'out'), (giv - .5, CHIN[s]), (giv + .1, (LAP[s][0], 330, 150))) for s in 'LR'}
-    pf = face(t, (0, dict(PLEAD, look=-.6)), (w - .1, dict(brow_up=.06, frown=-.05, wide=1.0, look=-.6)), (boats, dict(brow_up=.065, frown=-.03, wide=1.0, look=0.0, gaze_dy=-.55)),
-              (T.ends(a) + .55, dict(PLEAD, wide=.7, look=-.65)), (giv, dict(CALM, sly=.35, brow_up=(.045, .0), look=-.6)))          # already not convinced
-    sf = face(t, (0, dict(smile=.5, corners=.2, squint=.2, brow_up=.045, look=.75)), (boats + .12, dict(brow_up=.055, wide=.5, corners=-.35, look=.6)),
-              (T.ends(a) + .30, dict(brow_up=.05, frown=.02, wide=.3, corners=-.5, look=-.1)), (erm - .05, dict(brow_up=.05, frown=.02, corners=-.4, wide=.25, look=1.0, gaze_dy=.1)),   # "erm": round to her for help
-              (erm + .62, dict(brow_up=.045, frown=.015, corners=-.1, look=.7)), (giv - .1, dict(brow_up=.055, smile=.45, corners=.2, look=.6)),
-              (T.ends(b) + .1, dict(brow_up=.05, smile=.4, corners=-.1, look=.75)))
+    pf = face(t, (0, dict(PLEAD, **ON_SANTA)), (w - .1, dict(ON_SANTA, brow_up=.06, frown=-.05, wide=1.0)),                   # a child telling Santa: never off him
+              (T.ends(a) + .55, dict(PLEAD, **dict(ON_SANTA, wide=.7))), (giv, dict(ON_SANTA, sly=.35, brow_up=(.045, .0))))              # already not convinced
+    sf = face(t, (0, st('polite')), (boats + .12, st('uneasy', wide=.5)), (T.ends(a) + .30, st('worried', look=-.1, gaze_dy=0.0)),
+              (erm - .05, st('worried', look=1.0, gaze_dy=0.0)),                                                              # "erm": round to her for help
+              (erm + .62, st('uneasy')), (giv - .1, st('polite', frown=-.06, brow_up=.02)), (T.ends(b) + .1, st('uneasy')))
     sh = ((0, OPEN), (giv - .28, OPEN), (giv + .02, SPREAD, 'out'), (T.ends(b) - .1, SPREAD), (T.ends(b) + .4, OPEN))
     ef = face(t, (0, dict(look=-.75)), (boats + .2, dict(wide=.7, brow_up=.05, look=-.6)), (erm + .15, dict(wide=.6, brow_up=(.05, .03), look=-.7, corners=-.7)),
               (erm + .65, dict(wide=.55, brow_up=.055, frown=-.04, look=-.75, corners=-.8)))                                          # he wants help; she has none to give
-    return 'two', [santa(t, sf, sh, b, nod=.6 * smooth((t - giv + .3) / .4)), patriot(t, pf, hands, a, tilt=-3.5 * smooth((t - w) / .3) * (1 - smooth((t - giv) / .4))), elf(t, ef)]
+    return 'two', [santa(t, sf, sh, b, nod=.6 * smooth((t - giv + .3) / .4)), patriot(t, pf, hands, a, pole='down', tilt=-3.5 * smooth((t - w) / .3) * (1 - smooth((t - giv) / .4))), elf(t, ef)]
 
 
 # ------------------------------------------------------------------------------------------------ shot 4
@@ -192,12 +214,15 @@ def s4(t):
     near = (150, 240, 150)
     # one tap on Santa's chest: up on "look", on it at "up", off, away
     R_ = ((0, LAP['R']), (lk - .30, LAP['R']), (lk + .02, near, 'out'), (up - .10, near), (up, TAP, 'in'), (up + .14, TAP), (up + .40, near, 'out'), (up + .9, LAP['R']))
-    pf = face(t, (0, dict(sly=.6, brow_up=.05, look=-.5)), (ch - .1, dict(blink=True, brow_up=.055)), (ch + .45, dict(sly=.7, brow_up=.045, look=-.5)),
-              (T.word(n, 'everything') + .1, dict(sly=.4, brow_up=.05, look=0.0)), (wh - .05, dict(wide=.35, brow_up=.06, look=-.2)), (wh + .4, dict(sly=.8, squint=.4, brow_up=(.055, -.01), look=-.6)),
-              (up + .5, dict(sly=.9, squint=.5, brow_up=(.05, .03), look=-.6)))
+    pf = face(t, (0, dict(ON_SANTA, sly=.6, brow_up=.05)), (ch - .1, dict(ON_SANTA, blink=True, brow_up=.055)), (ch + .30, dict(ON_SANTA, sly=.45, brow_up=.045)),
+              (T.word(n, 'everything') - .05, dict(sly=.2, brow_up=.055, look=.35, gaze_dy=-.6)), (wh - .05, dict(ON_SANTA, wide=.35, brow_up=.06)), (wh + .4, dict(ON_SANTA, sly=.7, brow_up=(.055, -.01))),
+              (up - .16, dict(sly=.5, brow_up=.04, look=-.7, gaze_dy=.8)),                                                    # where he is about to tap
+              (up + .28, dict(ON_SANTA, sly=.8, squint=.3, brow_up=(.055, .02))))                                                  # and up into his eyes
+    if t < ch - .1:
+        pf.setdefault('blink', False)                                              # his one shut-eyed moment is on "Christ"
     hit = keys(t, (up - .02, 0.0), (up + .08, 1.0, 'out'), (up + .5, 0.0))
-    sf = face(t, (0, dict(brow_up=.045, corners=-.2, look=.7)), (ch + .3, dict(brow_up=(.055, .02), corners=-.35, look=.7)), (wh + .1, dict(brow_up=.055, wide=.6, corners=-.6, look=.8)),
-              (wh + .9, dict(brow_up=.05, frown=.03, wide=.35, corners=-.7, look=.2)), (up - .04, dict(brow_up=.05, frown=.03, wide=.6, corners=-.8, look=.5, gaze_dy=.5)), (up + .45, dict(brow_up=.05, frown=.035, corners=-.8, look=.0)))
+    sf = face(t, (0, st('uneasy')), (ch + .3, st('worried', brow_up=(.03, -.01))), (wh + .1, st('worried', wide=.7)),
+              (wh + .9, st('worried', look=.2, gaze_dy=0.0)), (up - .04, st('worried', wide=.7, look=.5, gaze_dy=.5)), (up + .45, st('worried')))
     return 'close', [santa(t, sf, lean=-2.5 * hit, nod=.6 * hit), patriot(t, pf, {'R': R_}, n, pole={'R': 'down'}, nod=-.8, tilt=shake, size=.8, head_yaw=-45), elf(t, {})]
 
 
@@ -205,9 +230,8 @@ def s4(t):
 def s5(t):
     n = T.line('5')
     nau, nice, e = T.word(n, 'naughty'), T.word(n, 'nice'), T.ends(n)
-    sf = face(t, (0, dict(smile=.35, brow_up=.045, corners=.05, look=.75)), (nau, dict(smile=.2, brow_up=.05, squint=.3, corners=-.1, look=.75)), (nice - .05, dict(smile=.6, brow_up=.055, corners=.3, look=.75)),
-              (e + .35, dict(smile=.35, brow_up=.05, frown=.02, corners=-.3, look=.75)), (e + .85, dict(brow_up=.055, frown=.025, wide=.2, corners=-.6, look=.8)))
-    pf = face(t, (0, dict(sly=.3, brow_up=.02, look=-.6)), (nau + .1, dict(PLEAD, wide=.3, look=-.6)), (e + .05, dict(brow_up=.05, look=.55, gaze_dy=-.8)), (e + .75, dict(brow_up=(.055, .01), sly=.2, look=-.3, gaze_dy=-.85)))
+    sf = face(t, (0, st('uneasy')), (nice - .05, st('polite', frown=-.06, brow_up=.02)), (e + .35, st('uneasy')), (e + .85, st('worried')))
+    pf = face(t, (0, dict(ON_SANTA, sly=.3, brow_up=.02)), (nau + .1, dict(PLEAD, **dict(ON_SANTA, wide=.4))), (e + .05, dict(brow_up=.05, look=.55, gaze_dy=-.8)), (e + .75, dict(brow_up=(.055, .01), sly=.2, look=-.3, gaze_dy=-.85)))
     th = smooth((t - e - .02) / .3)
     turn = 0 if t > e else -45                                                   # up and away, honestly thinking
     return 'two', [santa(t, sf, n=n), patriot(t, pf, nod=-1.6 * th, tilt=4.0 * th * (1 if t < e + .75 else -1 + 2 * (1 - smooth((t - e - .75) / .3))), head_yaw=turn),
@@ -231,21 +255,21 @@ def s6(t):
     L_ = tuple(m + (c - m) * up + d * k for m, c, d in zip(LAP['L'], COUNT['L'], (62, 26, -6)))
     R_ = tuple(m + (c - m) * up + d * max(0.0, k) for m, c, d in zip(LAP['R'], COUNT['R'], (0, 8, 0)))
     proud = smooth((t - bl + .3) / .4)
-    pf = face(t, (0, dict(brow_up=(.055, .01), look=.3, gaze_dy=-.8)), (well + .5, dict(brow_up=.045, look=-.4, gaze_dy=-.55)), (pol - .1, dict(brow_up=.03, look=0.0, gaze_dy=.35)),
-              (port, dict(brow_up=(.05, .02), look=0.0)), (thr - .1, dict(brow_up=.05, frown=-.02, look=.5, gaze_dy=-.6)), (bai - .1, dict(brow_up=.03, look=0.0, gaze_dy=.35)), (mis, dict(brow_up=.05, wide=.3, look=0.0)),
-              (came, dict(brow_up=.03, look=-.45)), (allin, dict(sly=.3, brow_up=.045, look=.2, gaze_dy=-.3)), (bl - .05, dict(wide=.55, brow_up=.06, look=0.0)), (e - .1, dict(sly=.7, squint=.7, smile=.6, brow_up=.05, look=0.0)))
+    hand_ = dict(look=-.25, gaze_dy=.85)                                                                            # the hand he counts on
+    pf = face(t, (0, dict(brow_up=(.055, .01), look=.3, gaze_dy=-.8)), (well + .42, dict(ON_SANTA, brow_up=.045)), (pol - .1, dict(hand_, brow_up=.03)),
+              (off + .1, dict(ON_SANTA, brow_up=(.05, .02))), (thr - .1, dict(brow_up=.05, frown=-.02, look=.5, gaze_dy=-.6)), (bai - .1, dict(hand_, brow_up=.03)), (mis - .05, dict(ON_SANTA, brow_up=.05, wide=.3)),
+              (allin, dict(sly=.3, brow_up=.045, look=.3, gaze_dy=-.6)), (bl - .05, dict(ON_SANTA, wide=.55, brow_up=.06)), (e - .1, dict(ON_SANTA, sly=.55, squint=.4, smile=.6, brow_up=.05)))
+    head = 0 if t < well + .42 or allin - .04 <= t < bl - .08 else -45                                                # square to us only while he thinks
     yes = keys(t, (ex - .05, 0.0), (ex + .15, 1.0), (ex + .45, 0.0), (ex + .65, .7), (ex + .95, 0.0))       # a satisfied nod
-    sf = face(t, (0, dict(smile=.45, corners=.2, brow_up=.045, look=.7)), (off + .15, dict(smile=.15, corners=-.2, brow_up=.055, wide=.4, look=.7)), (port + .3, dict(corners=-.5, brow_up=.055, frown=.02, wide=.55, look=.7)),
-              (bai + .2, dict(corners=-.65, brow_up=.05, frown=.035, wide=.6, look=.7)), (mis + .15, dict(corners=-.9, brow_up=.06, frown=.02, wide=1.0, look=.7, mouth='v:O')),
-              (mis + 1.0, dict(corners=-.9, brow_up=.055, frown=.03, wide=.8, look=.2)), (allin + .4, dict(corners=-.9, brow_up=.055, frown=.03, wide=.6, look=-.2)), (ex + .1, dict(corners=-1.0, brow_up=.03, frown=.04, squint=.5, look=0.0)),
-              (e + .25, dict(corners=-.8, brow_up=.05, frown=.03, wide=.3, look=.7)))
+    sf = face(t, (0, st('uneasy')), (off + .15, st('worried', wide=.5)), (port + .3, st('worried')), (bai + .2, st('worried', wide=.7)),
+              (mis + .15, st('horrified', mouth='v:O')), (mis + 1.0, st('horrified', look=.1, gaze_dy=0.0)), (allin + .5, st('horrified')))
     back = smooth((t - off) / .5) * 1.5 + smooth((t - mis) / .3) * 2.5
-    return 'close', [santa(t, sf, lean=-back, tilt=-1.5 * smooth((t - mis) / .3)), patriot(t, pf, {'L': ((0, L_),), 'R': ((0, R_),)}, n, nod=-1.2 * (1 - smooth((t - pol + .4) / .4)) + 2.2 * yes - 1.0 * proud, size=.75, head_yaw=0),
+    return 'close', [santa(t, sf, lean=-back, tilt=-1.0 * smooth((t - off) / .4) - 4.0 * smooth((t - mis) / .3)), patriot(t, pf, {'L': ((0, L_),), 'R': ((0, R_),)}, n, nod=-1.2 * (1 - smooth((t - pol + .4) / .4)) + 2.2 * yes - 1.0 * proud, size=.75, head_yaw=head),
                      elf(t, {})]
 
 
 # ------------------------------------------------------------------------------------------------ shot 7
-PAT = (150, 86, 184)                                       # his near shoulder, in Santa's own frame
+PAT = (260, 34, 150)                                       # his near shoulder, in Santa's own frame
 GIVE = (30, 196, 200)                                     # where the present changes hands, in Santa's frame
 TAKE = {'L': (-44, 262, 262), 'R': (-14, 262, 262)}       # the same place in The Patriot's
 HAVE = {'L': (-47, 268, 215), 'R': (47, 268, 215)}        # shot 8 starts with it here
@@ -263,12 +287,14 @@ def s7(t):
             (this + .15, GIVE, 'out'), (took + .1, GIVE), (took + .6, OPEN))
     sag = keys(t, (g + .1, 0.0), (aw + .55, 1.0), (this, 1.0), (this + .3, .55), (took + .08, .4), (took + .25, -.25, 'out'), (took + .5, 0.0))
     gasp = took + .12
-    sf = face(t, (0, dict(smile=.35, brow_up=.05, frown=-.01, look=.75)), (boy, dict(smile=.55, corners=.3, brow_up=.055, look=.75)), (sure, dict(smile=.2, corners=-.1, brow_up=.06, look=.7)),
-              (pw, dict(brow_up=.055, corners=-.2, look=.75)), (sm, dict(smile=.4, corners=.2, brow_up=.06, look=.75)), (aw + .25, dict(brow_up=.055, corners=-.5, frown=.02, look=.75)),
-              (per - .3, dict(brow_up=.055, wide=.25, smile=.2, look=.2, gaze_dy=.6)), (this - .1, dict(smile=.6, corners=.4, brow_up=.06, look=.75)), (took + .5, dict(smile=.7, corners=.5, brow_up=.06, look=.75)))
-    pf = face(t, (0, dict(PLEAD, look=-.6)), (boy, dict(PLEAD, wide=.55, look=-.6)), (sm + .1, dict(PLEAD, wide=.7, brow_up=.06, look=-.6)), (g + .25, dict(brow_up=.03, frown=-.06, wide=.2, look=-.3)),
-              (aw - .05, dict(brow_up=.04, frown=-.08, sly=.35, look=-.1, gaze_dy=.7)), (this + .05, dict(brow_up=(.06, .02), wide=.2, look=-.5, gaze_dy=.5)), (gasp - .06, dict(brow_up=.065, wide=1.0, look=-.35, gaze_dy=.45)),
-              (gasp + 1.0, dict(brow_up=.065, wide=.9, frown=-.03, look=0.0, gaze_dy=.75)))
+    sf = face(t, (0, st('worried', skin=PALE)), (boy - .3, st('kind')), (sure, st('worried', skin=PALE)), (sm, st('kind')), (aw + .25, st('worried', skin=PALE)),
+              (per - .3, st('kind', look=.2, gaze_dy=.6)), (this - .1, st('kind', smile=.8, corners=1.2)), (took + .5, st('kind', smile=.8, corners=1.2)))
+    this_ = dict(look=-.6, gaze_dy=.85)                                                                             # the present
+    pf = face(t, (0, dict(PLEAD, **ON_SANTA)), (boy, dict(PLEAD, **dict(ON_SANTA, wide=.55))), (sm + .1, dict(PLEAD, **dict(ON_SANTA, wide=.7, brow_up=.06))), (g + .25, dict(ON_SANTA, brow_up=.03, frown=-.06, wide=.2)),
+              (aw - .05, dict(brow_up=.04, frown=-.08, sly=.35, look=.15, gaze_dy=.8)),                                       # let down: he can't look at him
+              (this + .05, dict(this_, brow_up=(.06, .02), wide=.2)), (smile - .05, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.45)),      # for me?
+              (took - .40, dict(this_, brow_up=.06, wide=.6)), (gasp - .06, dict(this_, brow_up=.065, wide=1.0)), (gasp + .45, dict(ON_SANTA, brow_up=.065, wide=.95, frown=-.03)),
+              (gasp + 1.15, dict(this_, brow_up=.065, wide=.9, frown=-.03)))
     if gasp <= t < gasp + .45:
         pf['mouth'] = 'v:O'                                                        # the small gasp
     m = T.mouth(w, t)
@@ -294,65 +320,113 @@ def giver(t, f, hand, n, over, nod):
     return P.santa_sits(lean=-4 + .5 * br + .8 * nd + 3 * nod, nod=nod + nd, tilt=tl, arms={'L': (path(t, *hand), 'out')}, over=over, **alive('santa', t, f))
 
 
-# ------------------------------------------------------------------------------------------------ shot 10
-def s10(t):
-    sw = keys(t, (1.42, 0.0), (1.55, 1.0), (1.75, 0.0))                          # her gulp
-    sf = face(t, (0, dict(brow_up=.05, wide=.5, corners=-.6, look=.3, gaze_dy=.5)), (.40, dict(brow_up=.055, wide=.7, corners=-.8, look=1.0)))
-    ef = face(t, (0, dict(wide=.8, brow_up=.05, look=-.6, gaze_dy=.6, corners=-.6)), (.55, dict(wide=.95, brow_up=.055, look=-1.0, corners=-.8)), (1.42, dict(wide=.95, brow_up=.06, look=-1.0, corners=-1.0)), (1.75, dict(wide=1.0, brow_up=.055, look=-1.0, corners=-.9)))
-    if .9 < t < 1.02:
-        sf['blink'] = True
-    sp, j = P.C.who('elf')
-    j['bob'] = 0.0
-    P.arm(j, 'L', (-14, 330 - 10 * sw, 74), 'out'), P.arm(j, 'R', (14, 330 - 10 * sw, 74), 'out')
-    j['nod'] = 1.6 * sw
-    she = P.stand('elf', .86, 5.95, 0, P.STAGE, j, **ef)
-    look = .45 - .9 * ((t * 1.1) % 1.0)                                          # he is still reading
-    he = P.on_lap(yaw=0, lean=30, sag=1.6, lid4=.3, sly=.6, gaze_dy=.6, look=look, frown=.03, arms=P.hold(130), over=(P.fabric('open', True),))
-    return 'glance', [P.santa_sits(**sf), he, she]
+# ------------------------------------------------------------------------------------------------ shots 10 and 11: one take
+# He lowers the balaclava, turns to Santa and stares, angrier and angrier; then it breaks into delight (note 26). One framing, no cut:
+# shot 11 runs on from shot 10's last drawing. Shot 10's clock:
+LOWERED, TO_HIM, ROUND = .55, .65, 1.0         # the balaclava is down; his eyes go to Santa; his head follows them round
+SETS, DARKENS, BOILS = 1.55, 2.35, 3.15         # the three steps of the anger
+BREAKS = 4.40                                   # it goes: a blank moment, then delight
+FURY = (230, 130, 110)                            # his face at its worst
+HELD = {'L': (-128, 222, 160), 'R': (128, 222, 160)}
+SHOWN = {'L': (-132, 60, 150), 'R': (132, 60, 150)}       # near where shot 9 leaves it, on its way down
+HUG = {'L': (-15, 130, 118), 'R': (15, 130, 118)}
 
 
-# ------------------------------------------------------------------------------------------------ shot 11
-def s11(t):
-    n = T.line('11')
-    lo, best, ev, e = T.word(n, 'love'), T.word(n, 'best'), T.word(n, 'ever'), T.ends(n)
-    hug = keys(t, (lo - .28, 0.0), (lo + .10, 1.0, 'out'))
+def gathered(u):
+    """The open balaclava, its word to us, gathered up into the pack he hugs: u 0 to 1."""
+    def draw(p, img, cam, j, yaw):
+        import patriot_christmas_fabric as FA
+        a, b = sorted((P._hand(j, 'L', yaw), P._hand(j, 'R', yaw)))
+        pack = u > .72
+        FA.cloth(p, img, cam, a, b, FA.OPEN + (FA.PACK - FA.OPEN) * u, 126 - 31 * u, turn=None if pack else (lambda v: math.pi), sway=.8 * math.sin(math.pi * u),
+                 phase=5 * u, folded=pack, hands=lambda: FA.hands_over(p, j, yaw))
+    return draw
+
+
+def take(t):
+    """The one take: t on shot 10's clock, running on through shot 11."""
+    n, cut = T.line('11'), dict(T.LENGTH)['10']
+    lo, this, best, ev, e = (cut + v for v in (T.word(n, 'love'), T.word(n, 'this'), T.word(n, 'best'), T.word(n, 'ever'), T.ends(n)))
+    q = t - cut                                                                  # the line's own clock
+    boil = keys(t, (ROUND, 0.0), (SETS, .15), (DARKENS, .45), (BOILS + .5, 1.0), (BREAKS - .05, 1.0), (BREAKS + .15, 0.0))
+    shake = 0.0 if t < BOILS + .3 or t > BREAKS else (1 if int(t * 12) % 2 else -1)                 # he is shaking with it
+    # the hands: down, held there, the knuckles tightening; then swept up into a hug on "love"
+    hug = keys(t, (lo - .34, 0.0), (lo + .06, 1.0, 'out'))
     sq = keys(t, (best - .05, 0.0), (best + .2, 1.0), (best + .6, .3), (ev + .1, 1.0), (e + .5, .5))
-    held = {'L': (-15, 250, 170), 'R': (15, 250, 170)}
-    chest = {'L': (-15, 130, 118), 'R': (15, 130, 118)}
-    hands = {s: ((0, tuple(m + (c - m) * hug + d * sq for m, c, d in zip(held[s], chest[s], (0, -12, -4)))),) for s in 'LR'}
-    tears = min(1.0, .35 + .65 * smooth((t - lo - .3) / 1.4))
-    pf = face(t, (0, dict(brow_up=.05, frown=-.05, wide=.45, tears=.2, look=0.0, gaze_dy=.7)), (lo - .1, dict(brow_up=.06, frown=-.08, wide=.7, look=-.5)), (best - .1, dict(brow_up=.06, frown=-.08, wide=.6, look=0.0)),
-              (ev, dict(brow_up=.055, frown=-.09, wide=.35, look=-.4)), (e + .1, dict(brow_up=.055, frown=-.09, look=0.0)))
-    pf['tears'] = tears
-    pf.pop('blink', None)
-    if e + .35 < t < e + .75:
-        pf['blink'] = True
-    sf = face(t, (0, dict(brow_up=.055, wide=.7, corners=-.8, look=.7)), (lo + .25, dict(brow_up=(.06, .035), wide=.5, corners=-.4, look=.7)), (best, dict(brow_up=.055, wide=.35, corners=-.05, look=.7)),
-              (ev + .1, dict(brow_up=.055, smile=.6, corners=.4, look=.6)))
-    return 'close', [santa(t, sf, lean=-2.5 * (1 - smooth((t - best) / .6)), nod=.8 * smooth((t - ev) / .4)),
-                     patriot(t, pf, hands, n, nod=1.4 * (1 - hug) - .5 * hug, tilt=-3.0 * smooth((t - lo) / .4), size=.8, head_yaw=0, over=(P.fabric('folded', wide=190),)), elf(t, {})]
+    down = smooth(t / LOWERED)
+    hands = {}
+    for s in 'LR':
+        at = tuple(a + (b - a) * down for a, b in zip(SHOWN[s], HELD[s]))
+        at = (at[0] * (1 - .10 * boil), at[1] - 10 * boil + 1.5 * shake, at[2])
+        hands[s] = ((0, tuple(a + (b - a) * hug + d * sq for a, b, d in zip(at, HUG[s], (0, -12, -4)))),)
+    CALM_ = dict(ON_SANTA, sly=.35, squint=.35, brow_up=.0, frown=.03)            # as shot 9 left him: suspicious
+    pf = face(t, (0, dict(CALM_, look=.0, gaze_dy=.85)), (TO_HIM, CALM_), (SETS, dict(ON_SANTA, sly=.5, squint=.5, brow_up=-.015, frown=.07)),
+              (DARKENS, dict(ON_SANTA, sly=.5, squint=.7, brow_up=-.015, frown=.095)), (BOILS, dict(ON_SANTA, wide=.7, brow_up=-.012, frown=.118)),
+              (BREAKS, dict(ON_SANTA, brow_up=.0, frown=.0, wide=.2)), (BREAKS + .20, dict(ON_SANTA, brow_up=.065, frown=-.05, wide=1.0)),       # blank, then a child on Christmas morning
+              (lo - .2, dict(ON_SANTA, brow_up=.06, frown=-.08, wide=.7)),
+              (this - .05, dict(brow_up=.06, frown=-.08, wide=.4, look=-.2, gaze_dy=.85)), (best - .1, dict(ON_SANTA, brow_up=.06, frown=-.09, wide=.6)), (e + .1, dict(ON_SANTA, brow_up=.055, frown=-.09, wide=.3)), over=.22)
+    pf['blink'] = SETS - .12 < t < SETS or BREAKS <= t < BREAKS + .08 or e + .35 < t < e + .75       # one slow blink before it starts, one as it goes
+    red = keys(t, (SETS, 0.0), (BOILS + .6, 1.0), (BREAKS, 1.0), (BREAKS + .3, 0.0))              # it comes up red in the slot, as Santa's will in shot 12
+    pf['skin'] = tuple(round(a + (b - a) * red) for a, b in zip(P.C.who('patriot')[0]['skin'], FURY))
+    if q > -.25:
+        pf['tears'] = min(1.0, .2 + .8 * smooth((t - lo - .1) / 1.4))
+    # Santa: white, staring back, leaning away as it comes; he cannot look away; then he dares to hope
+    sf = face(t, (0, st('horrified', look=.6, gaze_dy=.35)), (TO_HIM + .15, st('horrified', wide=.7)), (DARKENS + .1, st('horrified', brow_up=.045)), (BOILS + .1, st('horrified', wide=1.0, brow_up=.06, frown=-.12, mouth='v:E')),
+              (BREAKS + .25, st('horrified', wide=.9, brow_up=(.06, .02))), (lo + .25, st('horrified', wide=.5, brow_up=(.06, .02), corners=-.8, lip_scale=.7)), (best, st('kind', skin=SKIN)), (ev + .1, st('polite')))
+    sf['blink'] = DARKENS - .45 < t < DARKENS - .36 or q > .9 and life('santa', t)[0]
+    away = keys(t, (ROUND, 0.0), (DARKENS, .45), (BOILS + .4, 1.0), (BREAKS + .2, 1.0), (best + .3, 0.0))
+    gulp = keys(t, (BOILS + .55, 0.0), (BOILS + .68, 1.0), (BOILS + .9, 0.0))
+    s = santa(t, sf, lean=-3.0 * away, tilt=-5.0 * away, nod=.8 * smooth((t - ev) / .4) + 1.2 * gulp - .6 * away)
+    joy = keys(t, (BREAKS + .1, 0.0), (BREAKS + .32, 1.0, 'out'), (lo, .3))                                         # he sits up with it
+    m = T.mouth(n, q)
+    if m:
+        pf['mouth'] = m
+    elif BREAKS + .28 <= t < cut + T.LINES[n]['start0'] - .08:
+        pf['mouth'] = 'v:O'                                                      # the breath before "I love it"
+    tl, nd = T.beat(n, q, .8)
+    p = patriot(t, pf, hands, pole='down', lean=6.0 * boil - 1.0 * joy, up=.012 * joy, tilt=tl + 3.0 * boil + .5 * shake - 3.0 * smooth((t - lo) / .4),       # his head pushed at Santa
+                nod=nd + 1.4 * (1 - smooth((t - TO_HIM) / .3)) + 1.0 * boil - .9 * joy - .5 * hug, swing=1 - .95 * smooth((t - .3) / .4) + .95 * smooth((t - BREAKS) / .5),
+                head_yaw=0 if t < ROUND else -45, over=(gathered(hug),))
+    ef = face(t, (0, dict(wide=.8)), (BOILS, dict(wide=1.0, brow_up=.06)), (best, {}))
+    return 'close', [s, p, elf(t, ef)]
+
+
+def s10(t):
+    return take(t)
+
+
+def s11(t):
+    return take(dict(T.LENGTH)['10'] + t)
 
 
 # ------------------------------------------------------------------------------------------------ shot 12
+def close_in(t):
+    """The one cut inside shot 12 (note 21, Sam's Y): after "little boy" the camera is close on Santa for the last line."""
+    n = T.line('12')
+    return t >= T.word(n, 'boy') + 10 / 24
+
+
 def s12(t):
     n = T.line('12')
+    last = T.line('12', k=1)
     ho = [T.word(n, 'ho', k) for k in range(3)]
-    am, like, boy, get = (T.word(n, w) for w in ('am', 'like', 'boy', 'get'))
+    am, like, boy = (T.word(n, w) for w in ('am', 'like', 'boy'))
+    get = T.word(last, 'get')
     b = max(keys(t, (h - .04, 0.0), (h + .09, 1.0, 'out'), (h + .30, 0.0, 'in')) for h in ho)        # the belly laugh: each one bounces him
-    cross = smooth((t - boy - .42) / .3)                                         # the smile drops after "little boy"
-    if t < boy + .42:
-        sf = face(t, (0, dict(smile=.7, corners=.5, brow_up=.05, look=.6)), (ho[0] - .05, dict(smile=1.0, corners=.8, squint=.9, brow_up=.05)), (am, dict(smile=1.0, corners=.7, squint=.5, brow_up=.055, look=.7)))
+    cross = smooth((t - boy - .56) / .3)                                         # the smile drops after "little boy"
+    if t < boy + .56:
+        sf = face(t, (0, st('polite')), (ho[0] - .05, st('laugh')), (am, st('polite', squint=.5)))
     else:
-        sf = face(t, (0, dict(smile=1.0, corners=.7, squint=.5, brow_up=.055, look=.7)), (boy + .42, dict(corners=-.6, frown=.02, brow_up=.01, look=.8)), (get - .22, dict(corners=-.9, frown=.10, brow_up=-.035, lid4=.15, look=.8)), over=.24)
+        sf = face(t, (0, st('polite', squint=.5)), (boy + .56, dict(HIM, corners=-1.0, frown=.03, brow_up=.02, lip_scale=.7, skin=SKIN)), (get - .20, st('cross')), over=.18)
     hand = ((0, OPEN), (ho[0] - .2, OPEN), (ho[0] + .05, (-96, 300, 175)), (am, (-96, 300, 175)), (am + .5, OPEN))   # a hand on his belly for the laugh
-    tl, nd = T.beat(n, t)
-    m = T.mouth(n, t)
+    tl, nd = T.beat(n if t < boy + .4 else last, t)
+    m = T.mouth(n, t) or T.mouth(last, t)
     if m:
         sf['mouth'] = m
     s = P.santa_sits(lean=-4 - 5 * b + 3.0 * cross + .8 * nd * (1 - cross), nod=-1.2 * b + nd * (1 - .6 * cross) + .5 * cross, tilt=tl * (1 - cross), sink=.012 * b, arms={'L': (path(t, *hand), 'out')},
                      **(sf if cross > 0 else alive('santa', t, sf)))
-    pf = face(t, (0, dict(brow_up=.055, frown=-.06, tears=.8, blink=True)), (am + .3, dict(brow_up=.055, frown=-.05, wide=.5, look=-.6)), (like, dict(brow_up=.05, frown=-.03, smile=.8, squint=.5, look=0.0)),
-              (get + .2, dict(brow_up=.05, frown=-.03, smile=.8, blink=True)))
+    pf = face(t, (0, dict(brow_up=.055, frown=-.06, tears=.8, blink=True)), (am - .1, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.5)), (like, dict(ON_SANTA, brow_up=.05, frown=-.03, smile=.8, squint=.35)),
+              (boy + .9, dict(brow_up=.05, frown=-.03, smile=.8, blink=True)), (get + .55, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.4)))      # blissful, then gazing at him: none of it has gone in
     hug = {k: ((0, (x, 230, 120)),) for k, x in (('L', -15), ('R', 15))}
     up = .055 * b
     rock = 3.0 * smooth((t - am) / .5)
@@ -366,7 +440,7 @@ def s12(t):
     j['bob'] = 7 * max(0.0, sigh)
     j['nod'] = 1.0 * max(0.0, sigh) * (1 - smooth((t - get) / .2))
     she = P.stand('elf', .98, 5.95, -20.0, P.STAGE, j, **alive('elf', t, ef))
-    return 'wide', [s, p, she], dict(sink=.012 * b, rock=.8 * b)
+    return 'cross' if close_in(t) else 'wide', [s, p, she], dict(sink=.012 * b, rock=.8 * b)
 
 
 SHOT = {'3': s3, '4': s4, '5': s5, '6': s6, '7': s7, '10': s10, '11': s11, '12': s12}
@@ -375,12 +449,12 @@ SHOT = {'3': s3, '4': s4, '5': s5, '6': s6, '7': s7, '10': s10, '11': s11, '12':
 def picture(shot, t):
     if shot == '2':
         sink, rock = L.give(t)
-        return P.frame('wide', s2(t), at=L.cam_at(t), rock=rock, sink=sink)
+        return P.frame(P.push(L.on_one(t)), s2(t), at=L.cam_at(t), rock=rock, sink=sink)
     view, who, *more = SHOT[shot](t)
     return P.frame(view, who, at=AT[view], **(more[0] if more else {}))
 
 
-AT = {'wide': 0.0, 'two': .24, 'close': .075, 'waist': .17, 'glance': .33}      # each locked camera's own place (story/patriot-christmas-places.txt)
+AT = {'wide': 0.0, 'two': .24, 'close': .075, 'waist': .10, 'cross': -.01}      # each locked camera's own place (story/patriot-christmas-places.txt)
 
 if __name__ == '__main__':
     from PIL import Image, ImageDraw

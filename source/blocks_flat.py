@@ -135,7 +135,7 @@ def flat(who, f, p):
             G['sh' + sd] = sh[0] + [np.clip((J['sh' + sd][0] - sh[0][0]) * .8, -.07, .07), np.clip(lift, -.02, .09)]
             G['hip' + sd] = pt(J['P']) + [np.clip((J['hip' + sd][0] - J['P'][0]) * .6, -.03, .03), 0]
         else:
-            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k + [0, np.clip(lift, -.02, .09)]
+            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k + [0, np.clip(lift, -.045, .09)]
             G['hip' + sd] = pt(J['P']) + [o * sg * s['hipx'] * k, 0]
         for a, b, c, L1, L2, e in (('sh', 'el', 'wr', s['uarm'], s['farm'], 0), ('hip', 'kn', 'an', s['thigh'], s['shin'], 1)):
             G[b + sd], G[c + sd] = _limb(G, sd, a, b, c, L1 * k, L2 * k, e)
@@ -488,7 +488,7 @@ def _legs(S, G, sides):
         else:
             r, end = [.084, .085, .079, .069, .066, .065, .061, .060, .062], A + (K - A) * .02
         end = A - B.unit(A - K) * .012 * k
-        path = _bent(G, H, K, end, .06)
+        path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
         rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
         m = S.tube(path, rr)
@@ -513,7 +513,7 @@ def _legs(S, G, sides):
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
         be = _turn(H, K, A)
-        if be > 45 and G['side']:
+        if be > 45 and G['side'] or be > 30 and 'knee' in G:
             _folds(S, G, H, K, A, .050 * lk)
         if s['wear'] == 'bomber':
             _cargo(S, G, sd, path, rr, m)
@@ -883,7 +883,20 @@ def _skirt(G):
     side = lambda sg, a, z, e=1.: np.stack([c0[0] + k * (sg * (a + (z - a) * u ** e) + sw * u ** 1.4), Y(u)], 1)
     top = lambda sg, x, y: body(G, [(sg * x, y)])
     out = {}
-    e = {sg: np.vstack([top(sg, w - .002, .10), top(sg, w - .001, .05), side(sg, w + .001, hx)]) for sg in (1, -1)}
+    out_ = {}                                                      # a crouch with the knees wide: a coat hangs over them, and parts so that the legs show between its fronts
+    for sd in 'LR' if not cape and sat < .05 else ():
+        q = G['kn' + sd]
+        x, h = abs(q[0] - c0[0]) / k, np.maximum(Y(u) - q[1], 0) / k
+        if x > .20:
+            out_[int(np.sign(q[0] - c0[0]))] = x * np.exp(-(h / .22) ** 2) * min(1., (x - .20) / .06)
+
+    def pushed(sg, P, r):
+        if sg in out_:
+            n = len(u)
+            now = (P[-n:, 0] - c0[0]) * sg / k
+            P[-n:, 0] = c0[0] + sg * k * (now + np.logaddexp(0, (out_[sg] + r - now) / .02) * .02)
+        return P
+    e = {sg: pushed(sg, np.vstack([top(sg, w - .002, .10), top(sg, w - .001, .05), side(sg, w + .001, hx)]), .080 * lk + .014) for sg in (1, -1)}
     hem = lambda a, z, dip: np.array([a + (z - a) * t + [0, -dip * k * math.sin(math.pi * t)] for t in np.linspace(.1, .9, 9)])
     out['back'] = np.vstack([e[1], hem(e[1][-1], e[-1][-1], .022), e[-1][::-1]])
     lift = np.array([0, .016 * k])
@@ -896,7 +909,7 @@ def _skirt(G):
         n = _neck_w(G)
         for sd, sg in (('a', 1), ('b', -1)):
             xi = max(n + .066, .105) + .055 * sat
-            inn = np.vstack([side(sg, n + .070, xi)])
+            inn = pushed(sg, np.vstack([side(sg, n + .070, xi)]), -.02)
             up_ = body(G, np.array([(sg * (n + .030), .520), (sg * (n + .040), .47), (sg * (n + .056), .38), (sg * (n + .066), .22), (sg * (n + .070), .08)]))
             out[sd] = (np.vstack([_curve(up_, False), inn]), e[sg])
     return out
@@ -1139,7 +1152,9 @@ def _arm(S, G, sd):
         hide = S.disc(Sh + [0, -.004 * k], (.094 + (s.get('seam', SEAM) - .094) * hang) * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         if lift > 0:
             hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
-        U = _close(m | G['torso'], .10 * k * S.px)
+        i_e = int(np.argmin(np.linalg.norm(path - E, axis=1)))
+        folded = lift > 0 and Wr[1] > E[1] - .06 * k and np.linalg.norm(G['hand' + sd] - Sh) < .30 * k      # a raised arm bent back to the head: only the upper arm grows out of the shoulder
+        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], .10 * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
         inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
             U0, U = U, _shoulder(S, G, Sh, path, rr, U)

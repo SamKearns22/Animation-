@@ -48,7 +48,10 @@ WORDS = [(1.50, 1.67, 'O'), (1.67, 1.83, 'AI'), (1.83, 2.08, 'O'), (2.25, 2.42, 
          (4.50, 4.67, 'AI'), (4.67, 4.75, 'etc'), (4.75, 5.08, 'O'), (5.08, 5.25, 'AI'),                                       # balaclava
          (8.83, 8.92, 'E'), (9.0, 9.17, 'E'), (9.33, 9.5, 'E'), (9.58, 9.83, 'E'), (9.92, 10.0, 'O'), (10.0, 10.17, 'E')]        # it says dickhead on it
 UNIT = 0.00152 * 1.78 / 1.75            # metres to one unit of his body
-WIDE, PACK, OPEN = 131.0, 84.0, 276.0   # the fabric's half width, its folded and its open height, his units
+WIDE, PACK, OPEN = 146.0, 84.0, 320.0   # the fabric's half width, its folded and its open height, his units
+
+
+WORD_V = (.31, .92)                     # the word on the front, top to bottom (shares of the cloth's height)
 
 
 def shot_of(t):
@@ -182,18 +185,19 @@ def cloth(p, img, cam, a, b, h, half=WIDE, turn=None, sway=0.0, phase=0.0, folde
             for u in (.34, .67):
                 p.line([at(s * .98, u) for s in across_], SEAM, 2.2)
         if front and word:
-            lo, hi = max(v0, .13), min(v1, .27)
+            lo, hi = max(v0, .10), min(v1, .24)
             if hi - lo > .1:
                 hole = []
                 for i in range(40):
                     q = i * math.pi / 20
-                    hole.append(at(.6 * math.copysign(abs(math.cos(q)) ** .5, math.cos(q)), .20 + .07 * math.copysign(abs(math.sin(q)) ** .6, math.sin(q))))
+                    hole.append(at(.6 * math.copysign(abs(math.cos(q)) ** .5, math.cos(q)), .17 + .07 * math.copysign(abs(math.sin(q)) ** .6, math.sin(q))))
                 p.poly(hole, (14, 14, 17), SEAM, 4.0)
-            lo, hi = max(v0, .37), min(v1, .86)
+            lo, hi = max(v0, WORD_V[0]), min(v1, WORD_V[1])
             if hi - lo > .05:
                 art = P.word_art()
                 W, H = art.size
-                art = art.crop((0, int((lo - .37) / .49 * H), W, max(int((lo - .37) / .49 * H) + 2, int((hi - .37) / .49 * H))))
+                q0, q1 = ((v - WORD_V[0]) / (WORD_V[1] - WORD_V[0]) * H for v in (lo, hi))
+                art = art.crop((0, int(q0), W, max(int(q0) + 2, int(q1))))
                 _lay(img, cam, art, at, -.955, .955, lo, hi)
     if hands:
         hands()
@@ -251,8 +255,8 @@ def _px(t0):
     """Pixels a metre, and where the middle of the present is on the picture."""
     lens = P.lens('waist')
     k = lens.ppm(P.LAP_D)
-    x, _ = lens.p(P.across('waist', P.LAP_X), P.LAP_D, 0.0)
-    return k, x, 1260.0
+    x, y = lens.p(P.across('waist', P.LAP_X), P.LAP_D, 1.056)
+    return k, x, y
 
 
 def _scraps():
@@ -381,6 +385,7 @@ def patriot(t):
     if m:
         face['mouth'] = 'v:' + m
     lean = nod = tilt = 0.0
+    head = None                                             # which way his head is (None: with his body, square to us)
     if t < SPREAD:                                          # head down over it, all hurry
         nod = 2.2
         for q, s in YANKS:
@@ -392,9 +397,14 @@ def patriot(t):
         joy = smooth((t - SPREAD) / .2)
         face.update(wide=.35 + .65 * joy, brow_up=.02 + .035 * joy, gaze_dy=.9 * (1 - smooth((t - 1.33) / .1)))
         nod = 2.2 * (1 - joy) - 1.0 * keys(t, (3.08, 0.0), (3.42, 1.0, 'out'), (3.9, 0.0))
-        if 2.25 <= t < 2.92:
-            face['look'] = -.55                             # "traitor", to Santa, as if it were "mate"
-            tilt = -3.0
+        if t < 1.95:                                        # "oh my god": all eyes on it
+            face['look'] = 0.0
+        elif t < 3.02 or t >= 3.62:                         # "traitor", to Santa, as if it were "mate"; and he is asking him: "militant fascist balaclava?!"
+            face.update(look=-.75, gaze_dy=.2)
+            head = -45
+            tilt = -3.0 * (t < 3.02)
+        else:                                               # "brand new": up it goes, and his eyes with it
+            face.update(gaze_dy=-.5)
         nod += 1.2 * max(0.0, -going) * (t > 3.7)
         lean = 2.0 * going * (t > 3.7)
     elif t < TURN:                                          # it falls open; he looks; he reads; he does not like it
@@ -402,20 +412,21 @@ def patriot(t):
         w = keys(t, (CUT + .30, 1.0), (READ, 0.0))
         face.update(wide=w, sly=n, squint=.75 * n, frown=.05 * n, brow_up=.055 * (1 - smooth((t - FALL) / .5)), gaze_dy=.75 * smooth((t - FALL) / .2), look=reading(t) or 0.0)
         nod = 1.3 * smooth((t - FALL) / .4)
-    else:                                                   # straight out at us, flat
-        face.update(sly=1.0, squint=.75, frown=.05, gaze_dy=.0, brow_up=0.0)
+    else:                                                   # flat, and to Santa: only his narrowed eyes slide round to him (note 19)
+        k = smooth((t - TURN - .02) / .22)
+        face.update(sly=1.0 - .35 * k, squint=.75 - .3 * k, frown=.05, gaze_dy=.15 * k, look=-1.0 * k, brow_up=0.0)
         nod = 1.3 * (1 - smooth((t - TURN) / .35))
     P_shin = 6 + 26 * max(0.0, going) if 3.7 < t < HOPS[-1] else 6 * math.exp(-max(0.0, t - HOPS[-1]) / .2) * (t > 3.7)
     arms = {s: (at[s], 'down') for s in 'LR'}
     over = (parcel(t),) if t < SPREAD else (cloth_in_hands(t),)
-    return P.on_lap(yaw=0, up=up - sink, lean=lean, nod=nod, tilt=tilt, shin=P_shin, arms=arms, over=over, **face)
+    return P.on_lap(yaw=0, head_yaw=head, up=up - sink, lean=lean, nod=nod, tilt=tilt, shin=P_shin, arms=arms, over=over, **face)
 
 
 # ------------------------------------------------------------------------------------------------ the two who watch
 def santa(t):
+    import patriot_christmas_talk as K                      # his four stages (note 20)
     up, sink, going = hop(t)
     if t < CUT + .30:
-        hope = 1 - smooth((t - 1.7) / .5)                   # he hoped it would do; "militant" ends that
         ow = 0.0
         for t0, top in zip(HOPS[:-1], HIGH):
             q = t - t0
@@ -423,23 +434,23 @@ def santa(t):
                 ow = max(ow, min(1.0, .45 + top / .11) * (1 - .45 * smooth(q / HOP)))
         if t >= HOPS[-1]:
             ow = keys(t, (HOPS[-1], 1.0), (CUT, .65), (CUT + .30, 0.0))
-        worry = smooth((t - 1.7) / .4)
-        face = dict(smile=.5 * hope, corners=.4 * hope - .7 * max(ow, .5 * worry), brow_up=(.04 + .01 * worry) * (1 - ow), wide=.35 * worry * (1 - ow), squint=.95 * ow, frown=.05 * ow,
-                    look=.7 * (1 - ow))
+        worry = smooth((t - 3.62) / .4)                     # he hoped it would do; "militant" ends that
+        face = K.mix(K.st('kind', smile=.8, corners=1.2), K.st('horrified'), worry)      # still white from what he was told; now it is worse
+        face = K.mix(face, dict(K.PALED, corners=-1.4, squint=1.0, frown=.12, brow_up=.0, lip_scale=.75), ow)
         if ow > .8:
             face['mouth'] = 'v:E'
         return P.santa_sits(lean=-4 + 5 * ow, nod=1.4 * ow, tilt=-3.5 * ow, sink=sink, **face)
     d = smooth((t - FALL - .5) / .25)                      # he can see the front of it from where he sits
     s = smooth((t - TURN - .1) / .3)
-    face = dict(brow_up=.03 + .022 * d, wide=.25 + .5 * d, corners=-.4 - .4 * d, look=.7, gaze_dy=.55 * d * (1 - s) if 7.0 < t < TURN - .7 or t > TURN else 0.0)
-    if t > TURN + .55:                                      # the word is out: he swallows
-        face.update(gaze_dy=0.0)
-    return P.santa_sits(lean=-4 - 2.5 * d, tilt=-1.5 * d, sink=0.0, **face)
+    face = K.st('horrified', wide=.6 + .4 * d, gaze_dy=.55 * d * (1 - s) if 7.0 < t < TURN - .7 or TURN < t < TURN + .55 else -.2)
+    if t > TURN + .55:                                      # the word is out: anywhere but at him
+        face.update(look=-.15, gaze_dy=-.3)
+    return P.santa_sits(lean=-4 - 2.5 * d, tilt=-1.5 * d - 3.0 * s, sink=0.0, **face)
 
 
-def actors(t):
+def actors(t):                               # (she stands a hand further off here: no elbow of hers at the picture's edge)
     worry = smooth((t - 1.9) / .4)
-    return [santa(t), patriot(t), P.elf(wide=.5 + .4 * worry, brow_up=.04 + .01 * worry, look=-.6)]
+    return [santa(t), patriot(t), P.elf(x=1.12, wide=.5 + .4 * worry, brow_up=.04 + .01 * worry, look=-.6)]
 
 
 def picture(t):

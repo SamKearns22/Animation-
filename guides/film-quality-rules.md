@@ -179,6 +179,9 @@ _For clips, animatics and finals:_
 - **No quick looks; animatics only (Sam, 29 Nov):** "To be honest you may as well delete quick looks and keep
   animatics, they seem to not be quick." A whole-film look is always the animatic (finish.py, with subtitles); never
   a silent stand-in render of the whole film (kittest `no_quick_looks`). Short movement clips stay as below.
+- **Each animatic goes to Sam in the chat as soon as it is drawn, saying it is unchecked, while the checks run (Sam, 23 Dec,
+  asked "Send you the unchecked video here while the checks run?": "1. Y, I think that should be standard practice").** The
+  checked one, with captions and Hook Text, follows. In the chat only: what is saved online still waits for its checks.
 - **Every animatic carries the Hook Text** (no sign-off, Sam 18 Dec), made as the final is (`finish.py` on its
   clean render); a check sheet, when I ask for one, shows the Hook Text frame.
 - **The Hook Text is mine (Sam, 27 Nov):** "You never need to suggest hook texts to me. Leave that blank until I
