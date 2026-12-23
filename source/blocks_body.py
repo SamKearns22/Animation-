@@ -1192,6 +1192,16 @@ class Loose:
         self.rest, self.soft, self.skip = np.array(rest, np.float64), np.array(soft, np.float64), np.array(skip, np.int32)
         self.fall = np.array(fall, np.float64)
 
+    def _back(self, J):
+        """The trunk as it is really drawn, its oval back and flanks with the clothes on, for a cape to lie on: nothing pokes through when he bends."""
+        g = WEAR[self.s['wear']]['grow'] + .006
+        C = []
+        for y in (-.055, .06, .17, .28, .40):
+            c, ax, az, w, _, b = body_ring(J, y, g)
+            r = min(b, w * .6)
+            C.append([(c + ax * x * (w - r) - az * (b - r), r) for x in (-1, 0, 1)])
+        return [(p[i][0], q[i][0], (p[i][1] + q[i][1]) / 2) for p, q in zip(C, C[1:]) for i in range(3)]
+
     def _hang(self, J):
         W = WEAR[self.s['wear']]
         if self.s.get('cape'):                                # the plane a cape stays behind: through the spine, facing the way the hips and chest do
@@ -1206,7 +1216,7 @@ class Loose:
         return P
 
     def step(self, J, t):
-        caps = np.array([np.r_[a, b, r] for a, b, r in rods(J)])
+        caps = np.array([np.r_[a, b, r] for a, b, r in rods(J) + (self._back(J) if self.s.get('cape') else [])])
         if self.t is None:
             self.start(J)
             self.t = t

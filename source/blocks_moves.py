@@ -574,18 +574,17 @@ def on_ground(m, sd, i):
 
 # ------------------------------------------------------------------------------------------------ is it sound?
 def check(who, F, m=None):
-    """What a viewer would see as a fault, in numbers: feet that slide while planted (m/s, worst), joints that jump
+    """What a viewer would see as a fault, in numbers: feet that slide along the floor while planted (m/s, worst), joints that jump
     between pictures (degrees, worst, and which), anything in the floor (cm)."""
     J = [joints(who, f) for f in F]
     out = {}
     if m is not None and getattr(m, 'contacts', None):
         w = 0
         for sd in 'LR':
-            P = np.array([j['ball' + sd] for j in J])
+            v = [np.linalg.norm(np.diff(np.array([j[q + sd] for j in J])[:, [0, 2]], axis=0), axis=1) * FPS for q in ('ball', 'heel')]
+            v = np.minimum(*v)                                # a planted foot may rock or pivot, but its ball or its heel stays put
             for a, b in m.contacts[sd][0]:
-                ib = [i for i in range(a, b) if m.contacts[sd][1][i] and m.contacts[sd][1][i + 1]]
-                for i in ib:
-                    w = max(w, np.linalg.norm(P[i + 1] - P[i]) * FPS)
+                w = max([w] + [v[i] for i in range(a, b)])
         out['slide'] = round(float(w), 2)
     R = np.array([f['R'] for f in F])
     d = np.degrees(np.linalg.norm(logR(R[1:] @ np.swapaxes(R[:-1], -1, -2)), axis=-1))
