@@ -1660,7 +1660,7 @@ def _head(S, G):
     head = (cv2.dilate(fore, e) > 0) & ~behind
     if G['side'] and not facing and not F.P.get('hair') and not F.knit:
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
-    elif v == 'back' and not F.P.get('hair') and not F.knit:            # a bald head from behind is one skin with its nape
+    elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
         c = F.P['col']
         q = (im[..., 3] > 0) & (np.abs(im[..., :3].astype(int) - np.array(c['shade'])).sum(-1) < 30)
         im = im.copy()
