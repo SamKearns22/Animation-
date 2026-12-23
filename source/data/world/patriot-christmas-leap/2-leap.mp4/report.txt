@@ -1,10 +1,13 @@
-The solid room: patriot-christmas 0.00-4.50 s, 19 frames at 12 a second
-  THROUGH: RAN on 19 frames of 19; 91 touches hidden from the lens not listed (behind a body or a solid panel)
-  SEEN: RAN on 19 frames of 19
+The solid room: patriot-christmas 0.00-4.25 s, 18 frames at 12 a second
+  THROUGH: RAN on 18 frames of 18; 93 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 18 frames of 18
   ITEMS: DID NOT RUN (nobody carries a product in this span)
-  LOOK: RAN on 5 frames of 19
+  LOOK: RAN on 4 frames of 18
   SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
-  LAYER: RAN on 19 frames of 19
-  DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 92 cm, 19 frames)
-  DEPTH: patriot placed by the feet (or the staging); the other agrees within 646 cm (worst 842 cm, 4 frames)
-  nothing found
+  LAYER: RAN on 18 frames of 18
+  DEPTH: dad3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 5 frames)
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 92 cm, 18 frames)
+  DEPTH: kid3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 3 frames)
+  DEPTH: mum3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 6 frames)
+  DEPTH: patriot placed by the feet (or the staging); the other agrees within 273 cm (worst 1115 cm, 5 frames)
+  0.50-1.00 s  LOOK     patriot reaches with handR while his face points 92 degrees away from it  [world-01.jpg]
