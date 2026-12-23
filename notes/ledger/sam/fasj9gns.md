@@ -6,3 +6,6 @@
 2. Please notice that there are stylistic differences between adults and children that need to be brought back into alignment: the children have different style eyes and mouths
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T10:12:42
+The 3/4 head shape may also need your analysis and adjustments
+

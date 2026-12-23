@@ -25,7 +25,7 @@ FIR, FIR_D, FIR_L = (38, 92, 58), (26, 68, 44), (62, 120, 78)
 SNOW, SNOW_D = (248, 250, 252), (212, 222, 232)
 WHITE = (255, 255, 255)
 LIGHT = (255, 226, 140)
-BAUBLES = [(200, 34, 40), (226, 178, 66), (200, 34, 40), (240, 240, 236), (60, 110, 170)]
+BAUBLES = [(200, 34, 40), (226, 178, 66), (200, 34, 40), (232, 190, 84), (240, 240, 236)]     # red and gold, as the photo's trees
 
 
 def _g(a):
@@ -289,12 +289,24 @@ def throne(p, img, cam, a, t):
     p.poly(curve([P(u, h, d1) for u, h in both(half)], 5), GOLD, INK, 2.4)
     inn = [(0.0, 1.73), (0.13, 1.71), (0.24, 1.64), (0.33, 1.52), (0.4, 1.4), (0.41, 1.15), (0.41, 0.8), (0.39, 0.45)]
     p.poly(curve([P(u, h, d1) for u, h in both(inn)], 5), pl, INK, 1.8)
-    for h, us in ((1.52, (-.14, .14)), (1.32, (-.27, 0, .27)), (1.12, (-.14, .14)), (0.92, (-.27, 0, .27)), (0.72, (-.14, .14))):
-        for u in us:                                                      # the buttons, each pulling two short creases
+    rows = ((1.62, (0,)), (1.5, (-.15, .15)), (1.35, (-.3, 0, .3)), (1.2, (-.15, .15)), (1.05, (-.3, 0, .3)), (.9, (-.15, .15)), (.75, (-.3, 0, .3)), (.6, (-.15, .15)))
+    shade = tuple(int(c * .72) for c in pl)
+    for (h, us), (h2, us2) in zip(rows, rows[1:]):                        # deep buttoning: creases from button to button make diamonds
+        for u in us:
+            for u2 in us2:
+                if abs(abs(u - u2) - .15) < .01:
+                    m = ((u + u2) / 2 + .012 * (1 if u2 > u else -1), (h + h2) / 2 + .012)
+                    p.line(open_curve([P(u, h, d1), P(*m, d1), P(u2, h2, d1)], 3), shade, 1.7)
+    for h, us in rows:
+        for u in us:
             q = P(u, h, d1)
-            for v in (-1, 1):
-                p.line([q, (q[0] + v * s * .055, q[1] - s * .05)], RED_D, 1.3)
-            p.ell(q[0], q[1], s * .016, s * .016, RED_D, INK, 0.9)
+            p.ell(q[0], q[1], s * .017, s * .017, tuple(int(c * .82) for c in pl), INK, 1.0)
+    bead = [(u * 1.1, h + .028) for u, h in inn[1:5]]                     # a carved bead round the plush
+    for sg in (-1, 1):
+        for u, h in bead:
+            q = P(sg * u, h, d1)
+            p.ell(q[0], q[1], s * .013, s * .013, GOLD_L, GOLD_D, 1.0)
+        p.line(open_curve([P(sg * u, h, d1) for u, h in ((.50, 1.52), (.565, 1.535), (.59, 1.47), (.565, 1.40), (.515, 1.40), (.505, 1.35))], 4), GOLD_D, 1.5)
     for sg in (-1, 1):                                                    # rolled shoulders, carved lines on the frame
         q = P(sg * 0.545, 1.45, d1)
         p.ell(q[0], q[1], s * .052, s * .052, GOLD_L, INK, 1.4)

@@ -35,6 +35,12 @@ GARMENTS = {
     'doom costume': (('dumbsday_doom.mask', 'dumbsday_doom.hood_back', 'dumbsday_doom.doom_torso',
                       'dumbsday_doom.brooches', 'dumbsday_doom.mantle', 'dumbsday_doom.gauntlets',
                       'dumbsday_doom.cloak_back'), 'references/garments/doom'),   # Dumbsday build chat 1, 18 Dec
+    'santa suit': (('people_christmas.santa_suit', 'people_christmas._santa_belt_hem', 'people_christmas.santa_back', 'people_christmas.fur_cuffs',
+                    'people_christmas.santa_cap', 'people_christmas.santa_boot'), 'references/patriot-christmas/santa'),   # 23 Dec
+    'elf costume': (('people_christmas.elf_tunic', 'people_christmas._elf_halves', 'people_christmas._points', 'people_christmas.elf_back',
+                     'people_christmas.elf_sleeves', 'people_christmas.elf_hat', 'people_christmas.elf_shoe'), 'references/patriot-christmas/elf'),
+    'winter coats': (('people_christmas.puffer', 'people_christmas.parka', 'people_christmas.overcoat', 'people_christmas.winter_scarf',
+                      'people_christmas.bobble_hat'), 'references/garments/winter-coats'),
 }
 
 
