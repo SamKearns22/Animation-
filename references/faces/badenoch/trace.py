@@ -28,6 +28,12 @@ for k in range(6):                                           # the same plaits f
     while y < 312:
         _pl.append(_v(z, y, 8, side=1, face=.72)); y += 13
     _pl.append(dict(p=[(z - 12, -50 - 5 * k), (z - 12, 120), (z - 12, 316)], w=2.2, c=(18, 15, 17), side=1, face=.72))
+for k in range(5):                                           # and across the back of her head
+    x = -46 + 23 * k; y = -70 + 6 * abs(k - 2)
+    while y < 312:
+        _pl.append(_v(x, y, 8, back=1, face=.3)); y += 13
+    if k < 4:
+        _pl.append(dict(p=[(x + 11.5, -76), (x + 11.5, 120), (x + 11.5, 316)], w=2.2, c=(18, 15, 17), back=1, face=.3))
 P = dict(house=True, lw=2.7, mouth_y=101, jaw_drop=26, rest=dict(lids=1.02),
     push=[dict(at=(0, 100), r=(60, 28), s=(1.08, 1.12)), dict(at=(54, -2), r=(40, 24), s=(1.08, 1.1), both=1), dict(at=(0, 70), r=(120, 60), s=(1.04, 1.0))],
     col=dict(skin=(140, 98, 70), neck=(126, 87, 61), shade=(114, 77, 53), hair=(34, 29, 31), hair_in=(24, 20, 22), strand=(98, 90, 93), brow=(44, 30, 25), lip=(122, 66, 60), line=(66, 40, 30), iris=(54, 34, 26), nostril=(62, 36, 28), cloth=(34, 38, 62)),

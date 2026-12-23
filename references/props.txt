@@ -17,3 +17,14 @@ Mjolnir (Steve): references/props/dumbsday/mjolnir-replica.jpg
 The shield (Sam Wilson): references/props/dumbsday/shield-replica.jpg
 Gambit's staff (Gambit): references/props/dumbsday/gambit-staff.jpg   # cut from Sam's trailer still (01): the charged magenta staff
 Pistol (Yelena): references/props/dumbsday/pistol-glock17.jpg   # Wikimedia Commons "Glock17.jpg" (a Glock 17)
+mall shops: references/patriot-christmas/grotto/05-fareham-centre-staff-cision.jpg; references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg
+hung stars: references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg; references/patriot-christmas/grotto/03-buchanan-galleries-throne-atrium-scottishnews.jpg
+grotto hut: references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg; references/patriot-christmas/grotto/02-the-base-hamilton-grotto-1news.jpg
+red stage: references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg
+floor carpet: references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg
+throne: references/patriot-christmas/chair/01-sylvia-park-throne-1news.jpg; references/patriot-christmas/chair/02-mall-throne-nzherald.jpg; references/patriot-christmas/chair/03-brunel-swindon-throne-swindon24.jpg
+christmas tree: references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg
+presents: references/patriot-christmas/santa/03-seated-presents-history.jpg; references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg
+picket fence: references/patriot-christmas/grotto/02-the-base-hamilton-grotto-1news.jpg
+rope line: references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg
+candy cane: references/patriot-christmas/santa/04-north-city-full-length-poriruanews.jpg

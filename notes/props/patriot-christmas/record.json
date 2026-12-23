@@ -1,0 +1,96 @@
+{
+ "candy cane": {
+  "code": "65b2dac62a54",
+  "looked": null,
+  "photos": [
+   "references/patriot-christmas/santa/04-north-city-full-length-poriruanews.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/candy-cane.jpg"
+ },
+ "christmas tree": {
+  "code": "816162bca193",
+  "looked": "Beside the Sylvia Park trees: slim, full, dark green tiers with warm lights and a gold star match; baubles changed from blue mix to mostly red and gold as in the photo.",
+  "photos": [
+   "references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/christmas-tree.jpg"
+ },
+ "floor carpet": {
+  "code": "816162bca193",
+  "looked": "Beside the Warrawong set: plain deep red carpet running out from the stage; thin gold border is ours, a tidy edge, kept.",
+  "photos": [
+   "references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/floor-carpet.jpg"
+ },
+ "grotto hut": {
+  "code": "816162bca193",
+  "looked": "Beside Sylvia Park and The Base: vertical planks, garland with lights, arched sign over the way in all match; snow roof and striped posts are our additions, told to Sam.",
+  "photos": [
+   "references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg",
+   "references/patriot-christmas/grotto/02-the-base-hamilton-grotto-1news.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/grotto-hut.jpg"
+ },
+ "hung stars": {
+  "code": "816162bca193",
+  "looked": "Beside the atrium photos: simple gold stars and red balls hung on wires from the ceiling; small background pieces, sizes sensible.",
+  "photos": [
+   "references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg",
+   "references/patriot-christmas/grotto/03-buchanan-galleries-throne-atrium-scottishnews.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/hung-stars.jpg"
+ },
+ "mall shops": {
+  "code": "816162bca193",
+  "looked": "Beside Fareham and Sylvia Park: lit fronts with coloured sign bands, pale walls, white ceiling, balcony rail; made-up shop names, pale so the people stand out.",
+  "photos": [
+   "references/patriot-christmas/grotto/05-fareham-centre-staff-cision.jpg",
+   "references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/mall-shops.jpg"
+ },
+ "picket fence": {
+  "code": "816162bca193",
+  "looked": "Beside The Base's fence: pointed upright boards on two rails at waist height with greenery; ours is white with snow at its foot, not dark bark.",
+  "photos": [
+   "references/patriot-christmas/grotto/02-the-base-hamilton-grotto-1news.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/picket-fence.jpg"
+ },
+ "presents": {
+  "code": "816162bca193",
+  "looked": "Beside the heaped presents photos: boxes of different sizes in red, green, gold and cream with crossed ribbon and bows, heaped by the tree; matches.",
+  "photos": [
+   "references/patriot-christmas/santa/03-seated-presents-history.jpg",
+   "references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/presents.jpg"
+ },
+ "red stage": {
+  "code": "816162bca193",
+  "looked": "Beside the Warrawong set: low step covered in red carpet over its front edge, gold trim line; snow at its ends is our addition.",
+  "photos": [
+   "references/patriot-christmas/grotto/04-warrawong-plaza-set-illawarra-mercury.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/red-stage.jpg"
+ },
+ "rope line": {
+  "code": "816162bca193",
+  "looked": "Beside Sylvia Park's queue: brass posts with ball tops on round bases, red rope sagging between them; matches.",
+  "photos": [
+   "references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/rope-line.jpg"
+ },
+ "throne": {
+  "code": "816162bca193",
+  "looked": "Beside three mall thrones: plush was brown and flat, now bright red with diamond buttoning; carved bead and scroll added to the gold frame; arched back, crest, curled arms and feet match. Left: flat gold, no shine.",
+  "photos": [
+   "references/patriot-christmas/chair/01-sylvia-park-throne-1news.jpg",
+   "references/patriot-christmas/chair/02-mall-throne-nzherald.jpg",
+   "references/patriot-christmas/chair/03-brunel-swindon-throne-swindon24.jpg"
+  ],
+  "sheet": "notes/props/patriot-christmas/throne.jpg"
+ }
+}

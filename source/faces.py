@@ -471,6 +471,20 @@ def outline_uv(L, chin_w=0.36, crown=-0.17):
     return [(-u, v) for u, v in top[::-1]] + top[1:] + right + left + [(-fhw * 0.5 * 0.93, 0.0), (-fhw * 0.5 * 0.7, crown * 0.6)]
 
 
+def welling(p, ex, ey, w, h, k, squint=0.0):
+    """Eyes filling up (sp['tears'] 0..1; The Patriot Christmas Special, 23 Dec): water standing on the lower lid, a light in
+    it, and past a half a drop swelling over the lid."""
+    us = np.linspace(-0.86, 0.86, 11)
+    lo = [(ex + w * u, ey + h * 0.8 * (1 - squint) * (1 - u * u)) for u in us]
+    d = h * (0.22 + 0.30 * k)
+    p.poly([(x, y - d * (1 - (u / 0.9) ** 2)) for (x, y), u in zip(lo, us)] + lo[::-1], (176, 214, 236), None)
+    p.line([(ex + w * u, ey + h * 0.8 * (1 - squint) * (1 - u * u) - d * 0.55) for u in (-0.45, -0.2, 0.05)], (250, 253, 255), 2.0)
+    if k > 0.5:
+        x, y, r = ex + w * 0.30, ey + h * 0.74 * (1 - squint), h * 0.62 * k
+        p.poly(curve([(x, y - r * 0.5), (x + r * 0.42, y + r * 0.45), (x + r * 0.34, y + r * 0.95), (x, y + r * 1.15), (x - r * 0.34, y + r * 0.95), (x - r * 0.42, y + r * 0.45)], 3),
+               (176, 214, 236), (92, 132, 160), 1.5)
+
+
 def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0, lashes=False, lash_k=0.0):
     """Both eyes (traitors_cast.eye: one opening between two lids, the iris cut to it). wide (0..1): the stare."""
     w = L['ew'] * H / 2 * scale
@@ -485,6 +499,8 @@ def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.4
         ex, ey = f(sgn * L['ecx'], L['eye_y'])
         ww = w * (1 - 0.3 * f.tq if sgn < 0 else 1.0)
         eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r / k, pupil_r=pupil_r / k, lashes=lashes)
+        if sp.get('tears'):
+            welling(p, ex, ey, ww, h, sp['tears'], sp.get('squint', 0.0))
 
 
 BROW_FLOOR = 0.15     # the least gap between a brow's lower edge and the eye's top, in eye heights (brow_uv)

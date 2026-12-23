@@ -371,7 +371,7 @@ def _head(img, p, sp, t, hx, hy):
     curtains = piece in ('braids', 'long')                # B2: long straight hair hangs as the plaits do
     if curtains:
         braids_behind(p, f, L, hc, kh, sp)
-    if not curtains:                                      # her plaits cover the ears
+    if not curtains and not kh.get('balaclava'):          # her plaits cover the ears; so does a balaclava (23 Dec)
         ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0), sp.get('_ear_turn', 0.0), kh.get('ear_point', 0.0))
     o = curve(f.pts(face_outline(L, kh.get('crown', -0.42) if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
     if tf is not None:                                    # tipped: the outline is the solid head's own edge
@@ -439,7 +439,10 @@ def _head(img, p, sp, t, hx, hy):
     if kh.get('visor'):                                   # Dumbsday: Cyclops' ruby visor over both eyes
         visor(p, FF.lens, L, kh)
     if kh.get('balaclava'):                               # Patriots 5: the knit over it all but the eyes
-        balaclava_front(img, p, f, L, kh, sp)
+        if tf is not None:                                # the solid head (every house head since 20 Dec): the knit follows its
+            balaclava_turned(img, p, tf, L, sp, 'front')  # own outline; the flat pattern came to a spike at the crown, bared the chin
+        else:
+            balaclava_front(img, p, f, L, kh, sp)
         if kh.get('niqab'):                               # (the disguise, brief row 17: a veil, a prayer cap)
             niqab_front(img, p, f, L, kh, sp)
         if kh.get('kufi'):
@@ -555,6 +558,9 @@ SHORT_BEARD = 0.4    # B1 (Sam's Y, 27 Nov): beardkit's coverage from which a ne
 def beard(p, f, L, skin, bd, ink=True):
     """The pick's beard: a solid short full beard where its lines say style 'short' (new picks since B1), else the
     house stubble (every face picked before keeps exactly its drawing)."""
+    if bd.get('style') == 'santa':                       # The Patriot Christmas Special (23 Dec): full, white, long
+        import people_christmas
+        return people_christmas.santa_beard(p, f, L, skin, bd, ink=ink)
     if bd.get('style') in ('goatee', 'moustache'):       # Dumbsday: Sam Wilson's moustache and goatee, Reed's moustache
         return goatee(p, f, L, skin, bd, ink=ink)
     (short_beard if bd.get('style') == 'short' else stubble)(p, f, L, skin, bd, ink=ink)

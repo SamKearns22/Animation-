@@ -732,6 +732,55 @@ def drawn_angle_every_film():
 
 
 @test
+def body_kit_read_by_rule_38():
+    """Rule 38 reads the body kit's people (Sam, 23 Dec: "we use 2D over 3D unless when a shot absolutely demands it"; until then its checks read
+    only views.py people, so a solid body passed unseen). A solid person is a fault, front on or not, until Sam's yes to its shot is on the one list (notes/solid-allowed.tsv); one
+    turned 45 degrees is also flagged as turned; a flat one, front on, is clean; a flat one drawn from the side needs THREE_QUARTER_OK like anyone;
+    and a flat person is only ever drawn square on, whichever way the move faces."""
+    import blocks_body as BB
+    import numpy as np
+    import blocks_flat as FL
+    import flat2d
+    import posecheck as P
+
+    class Film:
+        SHOTS = [('a', 0, 2)]
+        SHOT_MARKS = {'a': ['burnham']}
+
+    def frame(yaw):
+        f = BB.frame()
+        f['R'] = np.einsum('ij,njk->nik', BB.Ry(yaw), f['R'])
+        return f
+
+    def solid(yaw):
+        BB.draw(BB.Cam.round((0, .92, 0), 0, 2.05, (60, 120)), [BB.joints('burnham', frame(yaw))])
+        return sorted(f['kind'] for f in P.take(1.0))
+
+    def flat(yaw):
+        f = frame(yaw)
+        p = FL.plan('burnham', [f])[0]
+        FL.person(FL.Sheet((60, 120), (0, .92), 58), FL.flat('burnham', f, p))
+        return p['view'], [q['kind'] for q in P.take(1.0)]
+    P.set_marks(Film)
+    P.take()
+    a, b, c, d = solid(0), solid(45), flat(20), flat(80)
+    import tempfile
+    was = flat2d.ALLOWED
+    with tempfile.TemporaryDirectory() as tmp:
+        flat2d.ALLOWED = os.path.join(tmp, 'ok.tsv')
+        with open(flat2d.ALLOWED, 'w') as fh:
+            fh.write('Film\ta\tthe camera circles him\tY, 23 Dec\n')
+        try:
+            e = solid(0)
+        finally:
+            flat2d.ALLOWED = was
+    P.MARKS.clear()
+    ok = (a == ['a solid body'] and b == ['a solid body', 'turned from the lens'] and c == ('front', []) and d == ('right', ['turned from the lens'])
+          and not e)
+    return ok, f'solid front {a}; solid at 45 {b}; flat at 20 {c}; flat at 80 {d}; solid with a reason {e or "clean"}'
+
+
+@test
 def focus_front_heads():
     """C2 (front-on focus, Sam: Y to all, 19 Nov): the focus setting on both front heads (focus.py). At focus 0 every
     drawing is pixel for pixel what it is with the focus code taken out: Andy and Kemi on the house head, a Milburn
@@ -2121,3 +2170,63 @@ def beard_reaches_the_edge():
     return ok, (f"{len(now)} heads drawn; still found or unmeasured: "
                 + (', '.join(f'{w} nod {n} turn {h}: {c} px {e or ""}' for w, n, h, c, _, e in bad) or 'none')
                 + f"; the old edge found on {len(bites)} of {len(old)}")
+
+
+@test
+def house_style_first():
+    """Statement Three (Sam's Y, 23 Dec; saved example: his note on notes/learn/patriot-christmas/1-shoving.mp4, "the
+    characters you've shown are 3D. And also we use circle hands"). The shove drawn again by its own code: the send
+    names it as 3D, straight from the program, as a copy, and as a video made from it after; the film's picture check
+    names it; every trial person has circle hands; a flat picture and one from before are left alone; one shot allowed
+    by Sam is named as the only one; and every chat that builds a drawing tool is told to read the house style."""
+    import shutil
+    import subprocess
+    import tempfile
+    import time
+    import flat2d
+    import blocks_body as BB
+    out = []
+    root = os.path.dirname(HERE)
+    d = tempfile.mkdtemp()
+    log, pic = os.path.join(d, 'log'), os.path.join(d, 'shove.jpg')
+    old, flat = os.path.join(d, 'old.png'), os.path.join(d, 'flat.png')
+    from PIL import Image
+    Image.new('RGB', (40, 40), (200, 60, 60)).save(old)
+    os.utime(old, (time.time() - 9000,) * 2)
+    code = ('import sys; sys.path.insert(0, %r)\nimport flat2d, os; flat2d.LOG = %r\nimport blocks_queue as Q\n'
+            'Q.main(["strip", sys.argv[1], "1.6", "2.4", "2"])\n'
+            'print("FILM", flat2d.film_faults("demo"))\n' % (HERE, log))
+    r = subprocess.run([sys.executable, '-c', code, pic], capture_output=True, text=True, cwd=root)
+    if r.returncode:
+        return False, 'the shove could not be drawn: ' + r.stderr[-300:]
+    if 'HOUSE STYLE' not in r.stderr:
+        out.append('drawing solids said nothing')
+    if 'solid 3D' not in r.stdout:
+        out.append("the film's picture check let solid people through")
+    if not any('is drawn with solid 3D' in x for x in flat2d.send_faults(pic, log)):
+        out.append('the 3D shove went to Sam unnamed')
+    copy = os.path.join(d, 'copy.jpg')
+    shutil.copy(pic, copy)
+    os.utime(copy, (time.time() + 90000,) * 2)
+    if not flat2d.send_faults(copy, log):
+        out.append('a copy of the 3D shove went unnamed')
+    Image.new('RGB', (40, 40), (60, 60, 200)).save(flat)
+    if not any('may show' in x for x in flat2d.send_faults(flat, log)):
+        out.append('a file made just after solids was not questioned')
+    if flat2d.send_faults(old, log) or flat2d.send_faults(flat, os.path.join(d, 'none')):
+        out.append('a flat picture was called 3D')
+    ok = os.path.join(d, 'ok.tsv')
+    open(ok, 'w').write('shove\tshot 4\tthe leap\t"Y", 23 Dec\n')
+    if not any('only for: shot 4' in x for x in flat2d.send_faults(pic, log, ok)):
+        out.append("Sam's yes to one shot was not shown as that shot only")
+    for who, s in BB.CAST.items():
+        if s.get('fingers'):
+            out.append(f'{who} has fingers')
+    packs = open(os.path.join(root, 'guides', 'job-packs.md'), encoding='utf-8').read()
+    tool = packs.split('## A tool job')[1].split('\n## ')[0]
+    if 'The look' not in tool or 'prime directive' not in tool:
+        out.append('a tool job is not told to read the house style')
+    if 'House style first.' not in open(os.path.join(root, 'CLAUDE.md'), encoding='utf-8').read():
+        out.append('Statement Three has gone from CLAUDE.md')
+    shutil.rmtree(d)
+    return not out, '; '.join(out) or 'the 3D shove is named at the drawing, the film check and the send; circles on all'

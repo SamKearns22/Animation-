@@ -161,15 +161,11 @@ def seen_from(desc, view, it):
         return True                                    # a piece in the camera's own metres is in its view
     L = PL.level(v)
     d1 = pc.d1 if pc.d1 is not None else pc.d0
-    for x in (pc.x0, pc.x1):
-        for d in (pc.d0, d1):
-            for z in (pc.z0, pc.z1):
-                cx, cd = pc.cam_xd(x, d)
-                if cd > 0.2:
-                    X, Y = L.p(cx, cd, z)
-                    if -50 <= X <= 1130 and -50 <= Y <= 1970:
-                        return True
-    return False
+    XY = [L.p(*pc.cam_xd(x, d), z) for x in (pc.x0, pc.x1) for d in (pc.d0, d1) for z in (pc.z0, pc.z1) if pc.cam_xd(x, d)[1] > 0.2]
+    if not XY:
+        return False
+    xs, ys = zip(*XY)                                  # its whole span against the frame (corners alone missed a hut, a
+    return min(xs) <= 1130 and max(xs) >= -50 and min(ys) <= 1970 and max(ys) >= -50     # stage or a fence wider than the picture)
 
 
 # ================================================================================================ the sheet
@@ -210,9 +206,11 @@ def _paint_alone(desc, view, it, item, close=True):
     try:                                               # (no people drawn: nothing else of the people kit is set)
         img = PPa.B.canvas((255, 255, 255))
         cam = PPa.B.Cam(1.0, 540, 960)
+        PL._SORTED.clear()                             # (kept by view: the last kind's piece came out on this one's sheet)
         PL.paint_with(img, d2, view, cam, 0.0, [], layers=('back', 'mid', 'front'))
     finally:
         PPa.B.SS = ss
+        PL._SORTED.clear()
     img = img.convert('RGB')
     if close and pc.turned:
         return img.crop((0, 420, 1080, 1500)), True

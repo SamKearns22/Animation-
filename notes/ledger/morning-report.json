@@ -2062,75 +2062,77 @@
    "chat": "c738ef49",
    "stage": "auto",
    "round": null,
-   "notes": 3,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 1.76,
+   "cost": 2.51,
    "src": "estimate",
    "sid": "session_01J1JB7ZrCMjY3VceCbnJudQ",
-   "steps": 45,
-   "hist_k": 336,
+   "steps": 68,
+   "hist_k": 167,
    "kinds": {
-    "tool search": 25.6,
-    "renders": 6.4,
-    "pictures": 8.4,
-    "reading chat records": 1.8,
-    "small shell commands (listing, moving, copying)": 4.8,
-    "reading notes": 3.3,
-    "app tools (chats, files sent)": 1.1,
-    "reading kit code": 0.9,
-    "Claude's words (thinking and writing)": 35.0,
-    "start-up reading": 7.9,
-    "messages and reminders": 4.7
+    "tool search": 23.1,
+    "renders": 7.0,
+    "pictures": 7.6,
+    "reading chat records": 3.4,
+    "small shell commands (listing, moving, copying)": 4.0,
+    "reading notes": 2.4,
+    "app tools (chats, files sent)": 1.5,
+    "reading kit code": 0.6,
+    "Claude's words (thinking and writing)": 33.0,
+    "start-up reading": 12.3,
+    "messages and reminders": 5.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 33,
+    "tool search": 50,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 12,
-    "pictures": 21,
-    "other": 23
+    "renders": 16,
+    "pictures": 27,
+    "other": 39
    },
    "split": {
-    "usd": 6.4442,
-    "total": 6.4442,
+    "usd": 9.199,
+    "total": 9.199,
     "floor_k": 44,
     "blocks": {
-     "new writes": 36.0,
-     "Claude's words": 33.9,
-     "carried history": 19.1,
-     "start-up floor": 11.0
+     "new writes": 33.8,
+     "Claude's words": 31.6,
+     "carried history": 17.7,
+     "start-up floor": 16.9
     },
     "origins": {
-     "Claude's words": 48.5,
-     "result: tool search": 14.9,
-     "start-up floor": 11.0,
-     "result: other": 10.1,
-     "result: pictures": 8.4,
-     "messages and reminders": 6.5,
-     "result: renders": 0.5
+     "Claude's words": 45.3,
+     "start-up floor": 16.9,
+     "result: tool search": 13.8,
+     "result: other": 9.2,
+     "result: pictures": 7.3,
+     "messages and reminders": 7.1,
+     "result: renders": 0.4
     },
     "named": {
-     "writing code": 28.3,
-     "thinking": 12.5,
-     "start-up reading (rules, tools, first files)": 11.0,
-     "reading notes": 8.8,
-     "looking at pictures": 8.4,
-     "reading kit code": 7.7,
-     "commands": 6.7,
-     "our hooks (start-up, checks after each step)": 6.0,
-     "small shell commands (listing, moving, copying)": 4.3,
-     "reading chat records": 2.5,
-     "running checks and tools": 1.1,
-     "messages to Sam": 1.0,
-     "renders": 0.5,
+     "writing code": 24.9,
+     "start-up reading (rules, tools, first files)": 16.9,
+     "thinking": 12.0,
+     "reading notes": 8.7,
+     "looking at pictures": 7.3,
+     "our hooks (start-up, checks after each step)": 6.6,
+     "commands": 6.5,
+     "reading kit code": 5.7,
+     "reading chat records": 3.4,
+     "small shell commands (listing, moving, copying)": 3.2,
+     "messages to Sam": 1.1,
+     "running checks and tools": 0.8,
+     "helper and chat prompts": 0.7,
+     "start-up and handover tools": 0.6,
+     "renders": 0.4,
      "the app's notices and reminders": 0.4,
-     "app tools (chats, files sent)": 0.4,
-     "reading guides": 0.3,
-     "git and saving": 0.1,
-     "background-job notices": 0.1
+     "app tools (chats, files sent)": 0.3,
+     "reading guides": 0.2,
+     "background-job notices": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -2142,155 +2144,155 @@
      [
       "source/blocks_face.py",
       14.6,
-      0.1906
+      0.2037
      ],
      [
       "notes/blocks-faces.md",
       3.5,
-      0.0471
+      0.0503
      ],
      [
       "notes/job-k-ai-tells.md",
       2.8,
-      0.0371
+      0.0396
      ],
      [
       "notes/morning-report.md",
       2.8,
-      0.0371
+      0.0396
      ],
      [
       "notes/birthday2.md",
       2.1,
-      0.0322
+      0.0341
      ],
      [
       "notes/dumbsday-v2.md",
       2.1,
-      0.0322
+      0.0341
      ],
      [
       "source/house_look.py",
       2.2,
-      0.0247
-     ],
-     [
-      "notes/blocks/faces/1-old-and-new.jpg",
-      1.6,
-      0.024
+      0.0266
      ],
      [
       "notes/blocks-body.md",
       1.9,
-      0.0238
+      0.0255
+     ],
+     [
+      "notes/blocks/faces/1-old-and-new.jpg",
+      1.6,
+      0.0255
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0232
+      0.0246
      ],
      [
       "/tmp/claude-limits/sheet3.jpg",
       1.6,
-      0.0223
+      0.0237
      ],
      [
       "/tmp/claude-limits/house.jpg",
       1.6,
-      0.0206
+      0.022
      ],
      [
       "/tmp/claude-limits/s4.jpg",
       1.6,
-      0.0197
+      0.0212
      ],
      [
       "/tmp/look/hr.jpg",
       1.7,
-      0.0195
-     ],
-     [
-      "notes/blocks/results-seeing.md",
-      1.3,
-      0.0193
-     ],
-     [
-      "notes/building-blocks.md",
-      1.3,
-      0.0193
+      0.021
      ],
      [
       "/tmp/claude-limits/hp.jpg",
       1.6,
-      0.0191
+      0.0206
+     ],
+     [
+      "notes/blocks/results-seeing.md",
+      1.3,
+      0.0205
+     ],
+     [
+      "notes/building-blocks.md",
+      1.3,
+      0.0205
      ],
      [
       "/tmp/look/grid4.jpg",
       1.6,
-      0.0186
+      0.02
      ],
      [
       "notes/blocks/results-B.md",
       1.1,
-      0.0169
+      0.0179
      ],
      [
       "notes/blocks/results-body.md",
       1.1,
-      0.0169
+      0.0179
      ],
      [
       "guides/handover-log.md",
       1.0,
-      0.0159
+      0.0169
      ],
      [
       "guides/satire.md",
       1.0,
-      0.0137
+      0.0146
      ],
      [
       "source/wikifetch.py",
       0.5,
-      0.0067
+      0.0072
      ],
      [
       "source/whophotos.py",
       0.5,
-      0.0067
+      0.0072
      ],
      [
       "source/blocks_body.py",
       0.5,
-      0.0067
+      0.0072
      ],
      [
       "source/blocks_mocap.py",
       0.5,
-      0.0067
+      0.0072
      ],
      [
       "source/terfwarts_cast.py",
       0.5,
-      0.0063
+      0.0068
      ],
      [
       "/tmp/look/body.jpg",
       0.1,
-      0.0022
+      0.0023
      ],
      [
       "/tmp/look/bday.jpg",
       0.1,
-      0.0022
+      0.0023
      ],
      [
       "/tmp/look/dumb.jpg",
       0.1,
-      0.0022
+      0.0023
      ]
     ],
-    "base_pct": 5.5
+    "base_pct": 5.9
    },
    "search": {
     "show": 0,
@@ -2298,16 +2300,20 @@
      "no show": 0
     },
     "other": {
-     "other": 11,
-     "guides": 4,
-     "film notes": 3,
+     "other": 13,
+     "guides": 5,
+     "film notes": 10,
      "shared:limits.py": 2,
      "shared:blocks_face.py": 8,
      "shared:facehouse.py": 1,
      "shared:terfwarts.py": 1,
      "shared:wikifetch.py": 1,
-     "shared:blocks_body.py": 1,
-     "shared:house_look.py": 1
+     "shared:blocks_body.py": 2,
+     "shared:house_look.py": 1,
+     "shared:handover.py": 3,
+     "shared:ledger.py": 1,
+     "shared:dumbsday_v2.py": 1,
+     "shared:commons_set.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -2608,10 +2614,163 @@
       "cd /home/user/Animation-; cp review/faces-house/six-faces-house-style.jpg notes/",
       "",
       572
+     ],
+     [
+      90,
+      "other",
+      "shared:handover.py",
+      "guides/film-quality-rules.md source/handover.py",
+      "For the end of every chat",
+      "",
+      7384
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md story/status.md guides/kit-catalogue.md",
+      "^## |^\\| ",
+      "",
+      12903
+     ],
+     [
+      99,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py notes/tool-job-universal-handover.md notes/audit-22-dec.md",
+      "_head\\b\\|class Head\\|def _hand\\|grip\\|finger",
+      "",
+      3901
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md story/*page.md guides/job-packs.md",
+      "create_session\\|source_url\\|chat 2\\|opens",
+      "",
+      3685
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md guides/job-packs.md story/dumbsday-v2-page.md notes",
+      "RGB",
+      "",
+      7514
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/blocks-body.md guides/film-quality-rules.md guides/kit-catalogue.md notes/",
+      "circle hand\\|hands circle\\|circle hands\\|round hands",
+      "",
+      11662
+     ],
+     [
+      106,
+      "other",
+      "shared:ledger.py",
+      "guides/job-packs.md guides/film-quality-rules.md source/ledger.py notes/building",
+      "86",
+      "",
+      8295
+     ],
+     [
+      107,
+      "other",
+      "shared:dumbsday_v2.py",
+      "story/dumbsday-v2-people.txt source/dumbsday_v2.py source/blocks_body.py notes/b",
+      "^MAP",
+      "",
+      6524
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "notes/ledger/sam/*.md notes/ledger/sam/",
+      "dumbsday",
+      "",
+      823
+     ],
+     [
+      110,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md notes/*commons*.md",
+      "commons",
+      "",
+      1486
+     ],
+     [
+      111,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "WARN",
+      "",
+      65
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "^#\\|^- \\*\\*",
+      "",
+      887
+     ],
+     [
+      113,
+      "other",
+      "shared:commons_set.py",
+      "notes/commons source/commons_set.py source/commons_scene.py source/commons_cast.",
+      "cd /home/user/Animation-; ls notes/commons | head -20; ls -t animations | grep -",
+      "",
+      1076
+     ],
+     [
+      115,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "cd /home/user/Animation-; sed -n 1,60p notes/commons.md | cut -c1-560; tail -9 /",
+      "",
+      12466
+     ],
+     [
+      117,
+      "other",
+      "shared:handover.py",
+      "guides/kit-catalogue.md notes/blocks/faces/10* notes/body-kit.md notes/blocks-fa",
+      "The Patriot\\b",
+      "",
+      2397
+     ],
+     [
+      118,
+      "other",
+      "shared:handover.py",
+      "notes/body-kit.md source/handover.py story/status.md source/blocks_face.py",
+      "cd /home/user/Animation-; python3 - <<'E' f='notes/body-kit.md'; t=open(f).read(",
+      "",
+      349
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "sleep 45; cd /home/user/Animation-; git status --short | head -5; git log -1 --f",
+      "",
+      131
      ]
     ]
    },
-   "notes_auto": 3
+   "notes_auto": 5
   }
  ],
  "checks": {}

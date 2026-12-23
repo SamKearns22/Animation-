@@ -405,6 +405,12 @@ def patriot_jacket(p, view, sp):
             w = 64 if view == 'front' else 56
             p.poly([(o - w, -24), (o + w * (1 if view == 'front' else 0.8), -24), (o + w * (1.18 if view == 'front' else 0.9), 30),
                     (o - w * 1.18, 30)], B.lt(JACKET, 1.35), INK, 2.4)
+        if sp.get('figure') == 'stout':                # sitting, the body's cloth stops short of the ribbed hem: a gap
+            xs = [x for x, y_ in V.torso_outline(sp, view, bottom) if y_ > bottom - 90]   # showed the chair through (23 Dec)
+            if xs:
+                p.poly([(min(xs) + 3, bottom - 44), (max(xs) - 3, bottom - 44), (max(xs) - 3, bottom - 22), (min(xs) + 3, bottom - 22)], JACKET, None)
+                for x in (min(xs) + 2, max(xs) - 2):
+                    p.line([(x, bottom - 44), (x, bottom - 22)], INK, 2.4)
         zp = [(o, 30), (o + 6, 200), (o + 12, 340), (o + 6, bottom - 26)]
         if sp.get('figure') == 'stout' and view == 'side':   # the zip round the belly, just in from its edge
             zp = [(max(x for x, y_ in edge if abs(y_ - y) < 40) - 8, y) for y in (30, 120, 200, 300, 400, bottom - 26)]
@@ -659,7 +665,11 @@ def _patch_under_forearm(p, j2, side, sh, el, kind):
     r = abs(p.cam.S(38))
     c = P(hx, hy)
     d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=255)
-    lay.putalpha(ImageChops.subtract(lay.getchannel('A'), mask))
+    whole = lay.getchannel('A')
+    left = ImageChops.subtract(whole, mask)
+    if np.count_nonzero(np.asarray(left)) < .45 * np.count_nonzero(np.asarray(whole)):
+        return                                      # mostly behind the forearm: a sliver of it read as a pale speck (23 Dec)
+    lay.putalpha(left)
     p.img.alpha_composite(lay)
 
 

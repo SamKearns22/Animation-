@@ -6,6 +6,7 @@ by number (`grep -n '^| 41 ' guides/film-quality-rules.md`), a kit piece by name
 guides/kit-catalogue.md`), only when a note or a fault names it. The whole rulebook, satire.md or the catalogue is
 never read end to end in a film chat. Each pack's "Bite" rules are the ones its stage breaks most.
 
+**Every pack that draws anything, or builds a tool that draws (Statement Three, Sam's Y, 23 Dec):** first read `guides/satire.md` "The look" (`sed -n '/^## The look/,/^## Movement/p' guides/satire.md`): flat 2D, circle hands. Solid 3D only for a shot Sam has said yes to, written in `notes/solid-allowed.tsv`.
 Every pack: the rulebook's "Working with Sam" (word for word from CLAUDE.md) has a part for each stage; the pack names
 it. `guides/rule-history.md` is read only when a rule is being changed.
 **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
@@ -93,6 +94,8 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
   over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
+- **The next new film's FIRST animatic gets the closer look (Sam's Y, 23 Dec):** `python3 source/blocks_look.py pack VIDEO.mp4 review/look --film MODULE`, its pages read in order and the faults mended or named BEFORE the
+  animatic goes to Sam (an Opus chat reads them). Then set what it found beside Sam's own notes, write the comparison in notes/blocks-seeing.md, and ask him whether to keep it. One film only until then; advice, it stops nothing.
 - **Every video
   is finished by** (no CranbriJoos sign-off, Sam 18 Dec; `--signoff` only if Sam asks for it back): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
@@ -132,13 +135,14 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 ## A tool job (Opus, high to design; medium to build)
 - Its cost is process work (Sam, 2 Dec): `ledger.py appcost JOB COST_USD --stage process`, never under a film.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
+- **If the tool draws: the house style is its prime directive (Sam, 23 Dec).** Read `guides/satire.md` "The look" before designing it; its first sheet to Sam shows one flat 2D person or thing beside a passed film's.
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
 - Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).
 - Mid-job, run only the kit tests your change touches (`--touching`, `--changed`, `--names`); the full kit check runs once, in the job's last chat, with `--work-done "JOB"` (Sam, 20 Dec).
 - An essential tool also gets its line in `source/toolhealth.py` TOOLS: a plain promise, a reach test worked out from the project now, a real-use test on last week's records (R14).
 
 ## A pose kit job (Opus, high to build a new pose; medium for notes on it)
-- Read: `guides/pose-kits.md` (the default tool, the layers, the order of work); the film's Brief checklist.
+- Read: `guides/satire.md` "The look" (Statement Three); `guides/pose-kits.md` (the default tool, the layers, the order of work); the film's Brief checklist.
 - First reply says the default tool (the start check prints the line); another tool only with its reason (Sam, 26 Nov).
 - Bite: 87, 30, the proposal route.
 

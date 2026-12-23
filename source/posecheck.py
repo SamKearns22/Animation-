@@ -163,10 +163,32 @@ def lying_drawn(cam, k, sp, surfaces):
         _note(sp, side, kind, text, 41)
 
 
+def kit_person(who, face, body, solid):
+    """Rule 38: a person of the body kit was drawn (blocks_body.told). A flat one is read for facing like anyone else; a SOLID one is a fault in
+    itself unless Sam has said yes to that shot (notes/solid-allowed.tsv, flat2d) (Sam, 23 Dec: "we use 2D over 3D unless when a shot absolutely demands it")."""
+    FACING.append((who, face, body))
+    if solid:
+        SOLID.append(who)
+
+
+def _solid_faults(t):
+    import flat2d
+    shot = SHOT_OF[0](t) if SHOT_OF[0] else None
+    ok = {a.split(' (')[0].replace('shot ', '').strip() for a in flat2d.allowed([FILM_NAME[0]], flat2d.ALLOWED)}   # the one list of Sam's yeses
+    if str(shot) in ok:
+        return []
+    return [dict(who=w, side='both', kind='a solid body', rule=38,
+                 text=f'shot {shot}: {w} is seen as a solid body, not a flat drawing: draw them with blocks_flat (3D only for a shot Sam has said '
+                      'yes to, in notes/solid-allowed.tsv)') for w in sorted(set(SOLID))]
+
+
 def take(t=None):
     """This frame's findings (and forget them); with t, also the facing check of films with no rooms plan."""
     out = list(FRAME)
     del FRAME[:]
+    if t is not None and SOLID:
+        out += _solid_faults(t)
+    del SOLID[:]
     if t is not None and MARKS:
         out += _facing_faults(t)
     del FACING[:]
@@ -178,6 +200,8 @@ MARKS = {}           # film without a rooms plan: {shot: [names]} (set by prefli
 SHOT_OF = [None]     # t -> shot name
 OK_TURN = {}         # (shot, label) -> reason (the film's THREE_QUARTER_OK)
 FACING = []          # (who, face yaw, body yaw) drawn this frame
+SOLID = []           # the body kit's people drawn this frame as solid bodies (kit_person)
+FILM_NAME = ['']      # the film being checked (set_marks)
 ALIAS = {}           # drawn name (lower case) -> the film's CAST key
 HIT = set()          # (shot, label) matched to someone drawn (unmatched() lists the rest)
 TURN_MAX = 25        # rule 38: degrees off the lens before a face counts as turned
@@ -199,6 +223,7 @@ def set_marks(film):
     MARKS.update({str(k): [str(x).lower() for x in v] for k, v in (shot_marks(film) or {}).items()})
     shots = list(getattr(film, 'SHOTS', []))
     SHOT_OF[0] = lambda t: next((str(s[0]) for s in shots if s[1] <= t < s[2]), None)
+    FILM_NAME[0] = str(getattr(film, '__name__', ''))
     OK_TURN.clear()
     OK_TURN.update({(str(a), str(b).lower()): why for a, b, *why in getattr(film, 'THREE_QUARTER_OK', ())})
 
