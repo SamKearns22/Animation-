@@ -9,3 +9,8 @@ No? We draw parody videos using named characters all the time. All the time.
 ### 2026-12-23T14:53:56
 All the other characters are currently drawing except this one.
 
+### 2026-12-23T14:56:55
+Okay it looks like C2 is doing it, never mind. 
+
+Do you also need to work on location/acting/effects before animatic?
+
