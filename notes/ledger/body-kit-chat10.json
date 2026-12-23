@@ -10,80 +10,80 @@
    "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 2.78,
+   "cost": 3.04,
    "src": "estimate",
    "sid": "session_01J1JB7a3eSQv2vDSVNv8zKL",
-   "steps": 105,
-   "hist_k": 168,
+   "steps": 117,
+   "hist_k": 214,
    "kinds": {
-    "tool search": 25.6,
+    "tool search": 24.3,
     "whole-file .py read": 0.5,
     "page.py": 0.4,
-    "renders": 4.4,
-    "pictures": 15.4,
-    "reading chat records": 0.6,
+    "renders": 4.5,
+    "pictures": 14.8,
+    "reading chat records": 1.7,
     "start-up and handover tools": 0.1,
     "running checks and tools": 0.7,
     "reading notes": 0.1,
-    "small shell commands (listing, moving, copying)": 0.8,
+    "small shell commands (listing, moving, copying)": 0.7,
     "reading kit code": 0.5,
-    "app tools (chats, files sent)": 0.3,
+    "app tools (chats, files sent)": 0.5,
     "tool lookups": 0.3,
-    "Claude's words (thinking and writing)": 32.1,
-    "start-up reading": 10.6,
-    "messages and reminders": 7.6
+    "Claude's words (thinking and writing)": 31.9,
+    "start-up reading": 10.7,
+    "messages and reminders": 8.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 93,
+    "tool search": 97,
     "whole-file .py read": 3,
     "page.py": 1,
     "routine": 0,
-    "renders": 9,
-    "pictures": 51,
-    "other": 23
+    "renders": 13,
+    "pictures": 54,
+    "other": 28
    },
    "split": {
-    "usd": 10.1796,
-    "total": 10.1796,
+    "usd": 11.1158,
+    "total": 11.1158,
     "floor_k": 44,
     "blocks": {
-     "new writes": 34.3,
-     "Claude's words": 29.2,
-     "carried history": 22.2,
-     "start-up floor": 14.3
+     "new writes": 34.6,
+     "Claude's words": 28.3,
+     "carried history": 22.8,
+     "start-up floor": 14.2
     },
     "origins": {
-     "Claude's words": 43.4,
-     "result: tool search": 18.8,
-     "start-up floor": 14.3,
-     "result: pictures": 10.6,
-     "messages and reminders": 10.2,
-     "result: other": 1.6,
-     "result: page.py": 0.7,
-     "result: renders": 0.2,
+     "Claude's words": 42.4,
+     "result: tool search": 18.0,
+     "start-up floor": 14.2,
+     "messages and reminders": 11.1,
+     "result: pictures": 10.8,
+     "result: other": 2.3,
+     "result: page.py": 0.6,
+     "result: renders": 0.4,
      "result: whole-file .py read": 0.2
     },
     "named": {
-     "writing code": 21.3,
-     "start-up reading (rules, tools, first files)": 14.3,
-     "thinking": 14.3,
-     "looking at pictures": 10.6,
-     "reading kit code": 9.8,
-     "our hooks (start-up, checks after each step)": 8.2,
-     "reading notes": 5.6,
-     "commands": 4.9,
+     "writing code": 19.8,
+     "start-up reading (rules, tools, first files)": 14.2,
+     "thinking": 13.5,
+     "looking at pictures": 10.8,
+     "reading kit code": 9.1,
+     "our hooks (start-up, checks after each step)": 9.1,
+     "reading notes": 5.4,
+     "commands": 5.1,
      "running checks and tools": 2.8,
-     "writing notes": 2.1,
+     "writing notes": 2.7,
+     "reading chat records": 1.5,
      "start-up and handover tools": 1.5,
      "the app's notices and reminders": 1.1,
+     "messages to Sam": 1.0,
      "background-job notices": 0.9,
-     "reading chat records": 0.8,
-     "messages to Sam": 0.7,
      "reading guides": 0.4,
-     "renders": 0.3,
+     "renders": 0.4,
      "small shell commands (listing, moving, copying)": 0.3,
-     "helper and chat prompts": 0.1
+     "helper and chat prompts": 0.2
     },
     "leftover": 0.0
    },
@@ -173,7 +173,7 @@
       0.0004
      ]
     ],
-    "base_pct": 8.3
+    "base_pct": 8.4
    },
    "search": {
     "show": 1,
@@ -184,10 +184,10 @@
     },
     "other": {
      "shared:branches.py": 1,
-     "other": 12,
+     "other": 13,
      "shared:handover.py": 1,
      "guides": 5,
-     "film notes": 5,
+     "film notes": 6,
      "shared:blocks_shapes.py": 2,
      "shared:blocks_flat.py": 16,
      "shared:blocks_body.py": 3,
@@ -199,7 +199,8 @@
      "shared:blocks_acts.py": 16,
      "shared:limits.py": 1,
      "shared:blocks_skirts.py": 7,
-     "shared:kittests.py": 2
+     "shared:kittests.py": 3,
+     "shared:ledger.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -1040,6 +1041,42 @@
       "[m]oveclip",
       "",
       59
+     ],
+     [
+      180,
+      "other",
+      "other",
+      "",
+      "moveclip.py /tmp",
+      "",
+      173
+     ],
+     [
+      181,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "moveclip.py /tmp",
+      "",
+      573
+     ],
+     [
+      191,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/handover.py",
+      "cd /home/user/Animation-; python3 source/ledger.py appcost body-kit 12.87 --stag",
+      "",
+      865
+     ],
+     [
+      193,
+      "other",
+      "film notes",
+      "notes/body-kit.md notes/body-kit-chat11.md guides/kit-catalogue.md",
+      "house of commons\\|ending 2",
+      "",
+      4249
      ]
     ]
    },
