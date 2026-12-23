@@ -1239,6 +1239,12 @@ def main(argv):
                 print(ln)
         except Exception as e:
             print(f'BROKEN (costbook at start): {e}')
+        try:                                                     # Sam's Y, 23 Dec: medium effort on four notes rounds
+            import rounds
+            if rounds.due():
+                print(rounds.due())
+        except Exception as e:
+            print(f'BROKEN (rounds at start): {e}')
         try:                                                     # Sam's Y, 23 Dec: the weekly meter, every account
             import meter
             ln = meter.ask(pos[0])

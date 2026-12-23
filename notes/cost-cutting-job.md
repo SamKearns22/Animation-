@@ -2,9 +2,13 @@
 
 ## Where things stand (15 lines at most; overwrite at every handover)
 - **Rules that bite next:** 85 (cost), 90 (only the kit tests a change touches), 30 (a note given twice)
-- **Done:** the audit (notes/cost-audit-23-dec.md; Sam's copy out/audit/cost-audit-23-dec.pdf).
-- **Next (Opus, medium: building from a clear plan):** build A to E below, in order, one at a time, each proven before the next.
-- **Needs Sam:** his usage screen's number for one account, beside our reading at the same minute (asked when A works).
+- **Done (chat 1, 23 Dec): A to E built, tested, on the main line.** A `source/meter.py`; B and C `source/kitlist.py` (replay: notes/learn/kit-list/replay.tsv);
+  D `film_engine._seen` (record beside each animatic: VIDEO.mp4.look.json); E `source/rounds.py` + chainguard. Tests: weekly_meter, kit_list_by_reading,
+  closer_look_kept_while_drawing, medium_effort_on_notes_rounds. The full kit check has NOT run: it runs once in this job's last chat.
+- **Watch:** accounts B and C have no reading until their next chat starts (`toolhealth` says so). The closer look on Patriot Christmas is its own chats' to compare
+  (its notes say "never finishes": that was the second drawing of 934 frames, 6-9 s each; the next animatic keeps the record itself).
+- **Next (Opus, medium):** only when Sam answers F to I: build the ones he says Y to; then the full kit check with `--work-done "cost cutting job"`. If all N, just that check.
+- **Needs Sam:** his Y or N to F to I, asked in the audit chat (session_01GznaASCaoGrSpibBcxpkn3). Build none of them without it.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
 ## Sam's words

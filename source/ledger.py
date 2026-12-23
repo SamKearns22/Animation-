@@ -302,9 +302,11 @@ def auto(transcript):
     except Exception:
         meas = None
     real = next((c for c in d['chats'] if sid and c.get('sid') == sid and c.get('src') == 'app'), None)
+    effort = os.environ.get('CLAUDE_EFFORT', '')   # cost-cutting job E: which effort each chat ran on (rounds.py)
     if real:                                      # the real figure is in already; an estimate never replaces it,
         if meas and meas['steps'] - real.get('steps', 0) >= 20:   # but its measure still grows
             _put_measure(real, meas)
+            real.update({'effort': effort} if effort else {})
             store(d)
             push_row(film, real, _worked(transcript, film))
         return
@@ -313,6 +315,8 @@ def auto(transcript):
         return
     row = dict(old or {'date': str(date.today()), 'chat': chat, 'stage': 'auto', 'round': None, 'notes': 0,
                        'repeats': []}, model=model, cost=cost, src='estimate', sid=sid)
+    if effort:
+        row['effort'] = effort
     if meas:
         _put_measure(row, meas)
     try:                                          # cost audit (Sam, 21 Nov: "fix ... the notes problem"): counted, not typed
@@ -389,6 +393,9 @@ def better(a, b):
     else:
         win, lose = (a, b) if a.get('cost', 0) >= b.get('cost', 0) else (b, a)
     win = dict(win)
+    for k in ('effort', 'notes_auto', 'repeats_maybe'):   # an app row never loses what the estimate row counted
+        if k in lose and k not in win:
+            win[k] = lose[k]
     if lose.get('steps', 0) > win.get('steps', 0):
         win.update({k: lose[k] for k in ('steps', 'hist_k', 'kinds', 'calls', 'split', 'start') if k in lose})
     return win

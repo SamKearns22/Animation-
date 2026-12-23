@@ -18,6 +18,7 @@ MAP
                   PostToolUse on every tool: when this chat's newest reply came from another family than expected
                   (at start, or switched partway), one line: stop, open the right chat. Said again only if the model
                   changes again. "Override" in Sam's latest message skips both (logged).
+  round_effort()  an Opus chat opened on a round of Sam's notes is set to medium effort (Sam's Y, 23 Dec; rounds.py)
   test() ........ kittest chain_model_lock: the 27 Nov animatic chat's switch trips it; a right-model chat does not.
 
     python3 .claude/hooks/chainguard.py test
@@ -141,6 +142,28 @@ def handed_model(tin, film=None, notes=None):
         return '', film, ''                      # never block a handover over an unreadable note
 
 
+SAY_EFFORT = ("CHAIN GUARD: this opens a round of Sam's notes, so its effort was set to medium (Sam's Y, 23 Dec: the next four "
+              "rounds, then compared; source/rounds.py). Sam's word 'override' leaves it as asked.")
+
+
+def round_effort(tin, film, line, inp=None, log=LOG):
+    """Cost-cutting job E (Sam's Y, 23 Dec): an Opus chat opened on a round of Sam's notes runs on medium effort (nothing set
+    it before: Birthday's ran on high). The changed input, or None (not a round, already medium, or his override)."""
+    if family(tin.get('model')) != 'opus' or tin.get('effort') == 'medium':
+        return None
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'source'))
+        import rounds
+        if not rounds.is_round(tin.get('title'), tin.get('prompt'), line, film):
+            return None
+    except Exception:
+        return None                              # never block a handover
+    if inp is not None and _override('chain guard (medium effort on a notes round)', inp):
+        return None
+    _log('effort', f'{tin.get("effort") or "none"} -> medium ({film}): ' + str(tin.get('title', ''))[:50], log)
+    return dict(tin, effort='medium')
+
+
 def decide(inp, state=STATE, log=LOG, served=None, parent=None, film=None, notes=None):
     name = str(inp.get('tool_name', ''))
     tin = inp.get('tool_input') or {}
@@ -158,7 +181,13 @@ def decide(inp, state=STATE, log=LOG, served=None, parent=None, film=None, notes
                     return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
                                                    'permissionDecisionReason': SAY_MISMATCH.format(
                                                        film=fm, got=got, want=want, line=line[:120])}}
-            return start_line(tin, parent, fm or film)
+            eff = round_effort(tin, fm or film, line, inp, log)
+            out = start_line(eff or tin, parent, fm or film)
+            if eff and not out:
+                out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': eff}}
+            if eff:
+                out['hookSpecificOutput']['additionalContext'] = SAY_EFFORT
+            return out
         if _override('chain guard (create_session without a model)', inp):
             _log('override', 'create_session without model', log)
             return None
@@ -242,6 +271,18 @@ def test():
     if 'deny' in json.dumps(decide({'tool_name': C, 'tool_input': {'prompt': 'animatic', 'model': 'sonnet'}}, st, log,
                                    parent='session_01TEST', film='coplifting', notes=none)):
         bad.append('create_session with a model was refused')
+    # Cost-cutting E (23 Dec): the same chat, a round of Sam's notes on a film with code, asked for on high, opens on medium
+    import types
+    was = sys.modules.get('rounds')
+    sys.modules['rounds'] = types.SimpleNamespace(is_round=lambda t, p, ln, f, root=None: "notes on animatic" in (p or ''))
+    hi = lambda p: json.dumps(decide({'tool_name': C, 'tool_input': {'prompt': p, 'model': 'opus', 'effort': 'high', 'title': 'x'}},
+                                     st, log, parent='session_01TEST', film='dwpd', notes=dw))
+    a, b = hi("DWP'd: Sam's notes on animatic 3"), hi('Plan the next film')
+    if '"effort": "medium"' not in a or START not in a or '"effort": "medium"' in b:
+        bad.append(f'a notes round was not set to medium, or a planning chat was: {a[:160]} / {b[:160]}')
+    sys.modules.pop('rounds')
+    if was:
+        sys.modules['rounds'] = was
     # R16 part 2 (Sam's Y, 9 Dec): Coplifting chat 8's opening message (chainguard.log, 7 Dec) named no start card
     seed = "Coplifting chat 8: Sam's view on the grabs, then the employee's arms. Read notes/coplifting.md."
     got = decide({'tool_name': C, 'tool_input': {'prompt': seed, 'model': 'opus', 'title': 't'}}, st, log,
