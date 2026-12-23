@@ -4,6 +4,7 @@ phone-size pages, each readable in one look, plus a short list of what the numbe
 Apart from the kit: it imports the engine's own tap (views.TAP) and edits nothing. In use only if Sam says so.
 
     python3 source/blocks_look.py pack VIDEO.mp4 OUTDIR [--record REC.json | --film MODULE]
+      (a film's animatic keeps REC itself as it draws: VIDEO.mp4.look.json, film_engine._seen; --film draws it all again)
     python3 source/blocks_look.py record MODULE REC.json          the engine's record alone (who is where, every drawing)
     python3 source/blocks_look.py again OLD.mp4 NEW.mp4 T OUT.jpg [--who NAME --record REC.json]   after a fix: before
                                                                   over after, half a second either side of T

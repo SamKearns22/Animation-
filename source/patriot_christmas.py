@@ -132,7 +132,7 @@ def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=N
                 fn(B.Pen(im, lc), im, lc, j, yaw)
         dd = d if front is None else front
         return dd, draw, (x - .28, x + .28, z, z + sp.get('height', 1.75), dd - .03, dd + .03)
-    make.at, make.who = (x, d), name
+    make.at, make.who, make.pose = (x, d), name, (yaw, head_yaw, j)
     return make
 
 
@@ -566,14 +566,14 @@ import patriot_christmas_lines as LN    # noqa: E402
 NAME = FILM
 HAS = {'people', 'rooms', 'voices', 'props'}
 TITLE = ()
-FPS = 24                                # the file; only the first two shots, whose camera moves, are drawn at 24, the rest at 12
-SMOOTH_WHY = 'the camera follows The Patriot through shots 1 and 2: at 12 a second it judders; every other shot is drawn on twos'
-SMOOTH_SHOTS = ('1', '2')
+FPS = 24                                # the file; only shots 1, 2 and 10, whose camera moves, are drawn at 24, the rest at 12
+SMOOTH_WHY = 'the camera follows The Patriot through shots 1 and 2 and closes in through shot 10: at 12 a second it judders; every other shot is drawn on twos'
+SMOOTH_SHOTS = ('1', '2', '10')
 SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
-VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'close', '11': 'close', '12': 'wide'}
+VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'stare', '11': 'stare', '12': 'wide'}
 
 
 def shot_at(t):
@@ -599,10 +599,12 @@ def cam_for(t):
     """(the camera's name in the plan, where it stands across the place, metres)."""
     one_film()
     s, a, _ = shot_at(t)
-    if s in SMOOTH_SHOTS:
+    if s in ('1', '2'):
         import patriot_christmas_shove as S
         return push(t), S.cam_on(t)
     import patriot_christmas_talk as K
+    if VIEW[s] == 'stare':
+        K.closing(t - a + (dict(LN.LENGTH)['10'] if s == '11' else 0.0))
     v = 'cross' if s == '12' and K.close_in(t - a) else VIEW[s]
     return v, K.AT[v]
 
