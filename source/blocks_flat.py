@@ -36,7 +36,8 @@ GARB = {}                                                       # garments kept 
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
-              # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest
+              # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
+              # cover=True: the sleeve hides the chest's panels under it
 
 
 def _kit(s, what):
@@ -973,6 +974,8 @@ def _coat_side(S, G, m, P):
     at = lambda p: body(G, np.array(p, float) * [g, 1])
     up = [(.030, .53), (f(.455) - .062, .490), (f(.42) - .058, .43), (f(.36) - .046, .36), (f(.25) - .036, .25), (f(.16) - .034, .16)]
     q = m & S.poly(np.vstack([at(_curve(up, False)), at([(f(.10) - .034, .10), (f(.06) - .036, .04), (-.30, .04), (-.30, .56)])]))
+    if _lift(G) > 0:                                                     # sat down, it covers his seat too
+        q = q | m & S.poly(at([(-.02, .06), (-.02, -.20), (-.34, -.20), (-.34, .06)]))
     S.shape(_close(q | S.poly(P['near']), .12 * k * S.px), s['robe'], soft=.012 * k * S.px)
 
 
@@ -1169,7 +1172,10 @@ def _arm(S, G, sd):
             keep = S.im.copy()
             S.shape(m, base, hide=hide | band | inside)
             own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
-            S.im[own_] = keep[own_]
+            if _kit(s, 'paint') and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
+                own_ = own_ & (S.tube(path[t >= .5], rr[t >= .5]) == 0)
+            if not _kit(s, 'cover'):                                    # cover: the sleeve hides the panels under it
+                S.im[own_] = keep[own_]
         else:
             S.shape(m, base, hide=hide | band | inside)
         if not own:
