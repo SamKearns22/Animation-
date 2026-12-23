@@ -40,6 +40,7 @@ No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 9 t
 - Muybridge's photographs (1907 book, archive.org) were looked at for throwing, wrestling and boxing poses, never saved: the people in them are undressed.
 
 ## Notes
+- Chat 1 (22-23 Dec, session_01J1JB7VkUwuucLR8C4PaSWF): about 2.4% of a week by the cost watch. The handover check's four items (beat sheet, shots, camera plan, board) are for films; this trial has none.
 ### Recipe: learning the next move (five lines)
 1. Find it in the recordings' list (cgspeed.com "motions list"); fetch that one file; look at its stick-figure strip (`blocks_mocap.py strip`).
 2. Add it to LEARNED with its start and end; `learn`. Recorded on a raised mat: add 'settle'.
