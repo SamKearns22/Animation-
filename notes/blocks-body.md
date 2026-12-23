@@ -4,12 +4,13 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
-- **Done (chat 1):** part 1 the body (nine builds, five outfits, any turn), part 2 everyday moves, part 3 twelve hard moves and two joined sequences. Code: source/blocks_body.py, blocks_moves.py, blocks_reel.py, blocks_mocap.py, blocks_engine.c.
-- **Next:** Opus, high effort: grow the bending body to an invented man and woman who stand, turn, walk and sit; then the parts below in order.
-- **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
-- **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/audit-22-dec.md, bodies and movement evidence only; notes/learn/horse-gallop (its method).
+- **Done (chat 1):** the body (nine builds, five outfits, any turn); everyday moves; twelve hard moves, two joined sequences; six feelings; fight, shove, carry. Pictures: notes/blocks/pictures/.
+- **Next, in order:** (1) blind test FIRST, before the rest of these notes: name the 20 rows in notes/blocks/blind/sheet-1.jpg and sheet-2.jpg, write the guesses under Notes, then open key-open-last.json; redraw what you missed. (2) the small faults below. (3) part 6 stretched drawings on fight and trip, with and without. (4) part 7 the test scene, if job A has made version 0. (5) the reels, results-body.md, the finish.
+- **Faults seen, not mended:** shove: she backs off out of the picture (shorten her steps, hit_back's travel; hold the end); a dot on top of a bald head seen from above; fingers clog black when a person is small (scale the hands' lines as the face's are, blocks_body.shapes); hands' turns jump a little in lift and throw; the fight has no sound or dust, and he should look at the man he floored.
+- **Needs Sam:** nothing. Make each choice, write it under Choices, go on.
+- **Read:** notes/building-blocks.md; the brief below; the MAP at the top of each blocks file.
 - **Open rule requests:** none
-- **For Claude:** origin/claude/birthday2-chat1: source/dancer.py, dance_moves.py, dancer_raster.c (that chat OWNS them: copy at a named commit into source/blocks_body.py + blocks_moves.py, never edit or push theirs); actingset.py, methods.py, held3d.py
+- **For Claude:** `blocks_reel.py strip|clip|beside`, `blocks_duel.py strip|clip`; a clip takes about 5 s. Learned moves are in blocks_moves.npz (recordings are not in the project; LEARNED names each, `blocks_moves.py learn FOLDER` rebuilds from archive.org Huge_FBX_Mocap_Library).
 
 ## The brief
 Why: the old body has a stiff trunk, five fixed angles and about seven separate versions (sitting, lying, leaning). The Birthday remake's dancer
@@ -39,3 +40,9 @@ No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 9 t
 - Muybridge's photographs (1907 book, archive.org) were looked at for throwing, wrestling and boxing poses, never saved: the people in them are undressed.
 
 ## Notes
+### Recipe: learning the next move (five lines)
+1. Find it in the recordings' list (cgspeed.com "motions list"); fetch that one file; look at its stick-figure strip (`blocks_mocap.py strip`).
+2. Add it to LEARNED with its start and end; `learn`. Recorded on a raised mat: add 'settle'.
+3. Set it down facing the right way, `push` the poses, `retime` so the strong pose is held and the change is quick.
+4. `join` it to what comes before; add the face, the fingers and what is held; `fit` plants the feet.
+5. Lay the strip under the real one (`beside`), look, and only then film it. No recording: `pose` key poses, starting from a real move's last drawing.

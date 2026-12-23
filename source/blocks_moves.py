@@ -399,7 +399,8 @@ LEARNED = {
     'walk': ('07_01', .1, 9), 'run': ('09_01', .1, 9), 'runstop': ('143_02', .06, 1.7), 'stumble': ('104_13', .1, 4.6), 'skidstop': ('127_05', .06, 3.2), 'diveroll': ('127_23', .06, 2.9),
     'jumpover': ('127_25', .06, 1.9), 'getup_front': ('140_01', .3, 6.9, 'settle'), 'getup_side': ('139_16', .3, 5.4, 'settle'), 'getup_back': ('139_18', .2, 6, 'settle'), 'sitstand': ('113_15', .1, 20),
     'sitdown': ('143_18', .1, 20), 'lift': ('115_06', .1, 9), 'pitch': ('124_01', .1, 9), 'throw': ('113_24', .1, 12), 'spin': ('05_11', 1.0, 2.9), 'pirouette': ('05_10', .1, 20), 'over': ('143_17', .1, 6),
-    'kick': ('135_07', 5.2, 7.4), 'backstep': ('143_39', .4, 4.2), 'punches': ('144_20', .5, 18), 'punches2': ('144_13', .5, 16)}
+    'kick': ('135_07', 5.2, 7.4), 'backstep': ('143_39', .4, 4.2), 'punches': ('144_20', .5, 18), 'punches2': ('144_13', .5, 16),
+    'sad': ('142_05', 1.5, 8), 'joy': ('142_09', .8, 6), 'fear': ('142_16', 26, 37), 'laugh': ('14_18', 5, 14), 'sneak': ('142_22', 1, 9), 'shrug': ('141_21', .1, 2.3), 'shy': ('142_19', 1, 8)}
 
 
 def learn_all(folder, names=None):
@@ -646,7 +647,7 @@ def stage(cam, wall=(222, 214, 200), ground=(188, 178, 162), floor=0.0, marks=Tr
 
 def _one(a):
     cam, Js, props, bg, out, pap, line = a
-    im = BB.small(BB.draw(cam, Js, bg=bg if bg is not None else stage(cam), props=props, floor=None, line=line) if False else _pic(cam, Js, props, bg, line), cam.ss)
+    im = BB.small(_pic(cam, Js, props, bg, line), cam.ss)
     if pap:
         im = BB.paper(im)
     im.save(out)
@@ -670,9 +671,6 @@ def play(out, cast, cam, on=2, paper=True, props=None, line=1.0, post=None, work
     n = min(len(j) for j in Js)
     with tempfile.TemporaryDirectory() as tmp:
         jobs = [(cam(i) if callable(cam) else cam, [j[i] for j in Js], props(i) if props else [], None, f'{tmp}/{i // on:05d}.png', paper, line) for i in range(0, n, on)]
-        for a in jobs:
-            for j in a[1]:
-                j.pop('at', None)
         with get_context('fork').Pool(workers, initializer=_quiet) as po:
             po.map(_one, jobs, chunksize=4)
         if post:

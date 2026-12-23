@@ -247,12 +247,12 @@ def heavy():
     return d
 
 
-def hit_back(who='tom', stay=1.0, power=1.0):
+def hit_back(power=1.0, travel=1.6):
     """A blow to the face from our right: the head goes first, then the shoulders, then the feet must catch up."""
     b = move('backstep').cut(0, 2.4)
     b = b.turn(-going(b) + 180).place(0, 0)               # facing +z, travelling -z
     b = b.push(1.45, bones=('thighL', 'thighR', 'shinL', 'shinR'))
-    b.root[:, 2] *= 1.6
+    b.root[:, 2] *= travel
     b.root[:, 1] -= .05
     idle = posed([(0, key(b, 0)), (.45, key(b, 0))])
     s = b.retime([(0, 0), (.5, .20), (1.5, .72), (2.0, 1.15), (2.35, 1.8)]).add('pelvis', lambda t: (-11 * math.exp(-t / .6) * min(1, t / .1), 0, 0))
@@ -386,7 +386,53 @@ def point():
     return dict(who='grey', m=m.mood([(0, CALM), (.6, CROSS), (.95, dict(CROSS, mo=.7, teeth=1)), (1.7, dict(CROSS, mo=.5, teeth=1)), (2.0, CROSS)]), tall=2.2, stay=True)
 
 
-MOVES = dict(walk_side=lambda: walking(90), walk_34=lambda: walking(42, 'nell'), walk_front=lambda: walking(0, 'tall'), walk_back=lambda: walking(205, 'rose'), sit=sit, point=point,
+SAD = dict(open=.55, brow=.1, brow_in=1.0, brow_out=-.8, mc=-.14, mw=.18, looky=-.6)
+JOY = dict(open=1.05, brow=.7, mc=.16, mw=.33, mo=.55, teeth=1.3)
+LAUGH = dict(open=.06, squint=1, brow=.5, mc=.16, mw=.34, mo=.8, teeth=1.3)
+FURY = dict(open=.85, brow=-1.0, brow_in=-1.3, brow_out=.7, mo=.75, mw=.27, teeth=1.7, mc=-.06)
+SLY = dict(open=.62, squint=.4, brow=-.2, brow_in=-.5, brow_out=.5, mc=.12, mw=.26, skew=.8)
+
+
+def feel_sad():
+    m = move('sad').cut(1.2, 6.2)
+    return dict(who='grey', m=m.turn(38 - m.yaw(40)).place(0, 0).push(1.15, win=2).mood([(0, SAD)]), tall=2.2, yaw=0, travel=True)
+
+
+def feel_joy():
+    m = move('joy').cut(1.1, 4.6)
+    return dict(who='nell', m=m.turn(30 - m.yaw(0)).place(0, 0).push(1.15, win=1).mood([(0, SMILE), (.3, JOY), (3.4, JOY)]).hands('spread', 'spread'), tall=2.5, yaw=0, travel=True)
+
+
+def feel_fear():
+    m = move('fear').cut(5.6, 9.0)
+    m = m.turn(25 - m.yaw(40)).place(0, 0)
+    n = lambda t: math.sin(t * 52) * 1.1
+    return dict(who='tom', m=m.add('chest', lambda t: (0, n(t), 0)).add('head', lambda t: (0, n(t + .3), 0)).mood([(0, FRIGHT), (1, dict(FRIGHT, mo=.45, teeth=1.6, mw=.26, mc=-.08)), (3, dict(FRIGHT, mo=.4, teeth=1.6, mw=.26, mc=-.08))]).hands('spread', 'spread'), tall=2.3, yaw=0, travel=True)
+
+
+def feel_laugh():
+    m = move('laugh').cut(1.3, 5.3)
+    return dict(who='big', m=m.turn(10 - m.yaw(0)).place(0, 0).mood([(0, SMILE), (.4, LAUGH), (4, LAUGH)]), tall=2.4, yaw=0, travel=True)
+
+
+def feel_sly():
+    m = move('sneak').cut(1.2, 6.4)
+    return dict(who='elder', m=m.turn(62 - m.yaw(30)).place(0, 0).mood([(0, SLY), (2, dict(SLY, lookx=.9)), (3.5, SLY)]).hands('soft', 'soft'), tall=2.1, yaw=0, travel=True)
+
+
+def feel_fury():
+    """Fists dragged up, then both slammed down with a stamp, twice; then he leans in and shakes one (posed)."""
+    up = lambda s=1: pose(root=(.03, .93, -.04), spine=(-3, -8, -12), head=(-10, 0, 5 * s), twist=8 * s, legL=(12, -8), legR=(38, -30), armL=(128, 196, 10), armR=(122, 190, 10), out=(36, 36), g='fist')
+    dn = lambda s=1: pose(root=(0, .84, .06), spine=(14, 24, 32), head=(6, 0, -5 * s), twist=-8 * s, legL=(26, -18), legR=(16, -30), armL=(26, 60, 10), armR=(26, 60, 10), out=(32, 32), g='fist')
+    st = pose(root=(0, .94, 0), spine=(2, 4, 6), legL=(5, -3), legR=(4, -6), armL=(2, 40), armR=(2, 40), out=(20, 20), g='fist')
+    sh = lambda s: pose(root=(.0, .88, .12), spine=(10, 18, 24), head=(-6, 0, 4 * s), twist=16, legL=(4, -26), legR=(30, 0), armL=(-22, 24), armR=(66 + 7 * s, 118 + 16 * s), out=(26, 14), g='fist')
+    ks = [(0, st), (.35, st), (.62, up()), (.72, up()), (.84, dn(), 'in'), (1.02, dn()), (1.30, up(-1)), (1.38, up(-1)), (1.50, dn(-1), 'in'), (1.72, dn(-1)), (2.05, sh(1))] + [(2.05 + .15 * (i + 1), sh((-1) ** (i + 1))) for i in range(7)]
+    m = posed(ks).turn(24)
+    return dict(who='slim', m=m.mood([(0, CROSS), (.5, CROSS), (.7, FURY), (3.2, FURY)]), tall=2.3, yaw=0, travel=True)
+
+
+FEELINGS = dict(sad=feel_sad, joy=feel_joy, fear=feel_fear, laugh=feel_laugh, sly=feel_sly, fury=feel_fury)
+MOVES = dict(FEELINGS, walk_side=lambda: walking(90), walk_34=lambda: walking(42, 'nell'), walk_front=lambda: walking(0, 'tall'), walk_back=lambda: walking(205, 'rose'), sit=sit, point=point,
              stop=stop_dead, trip=trip, getup=get_up, climb=climb, throw=throw, spin=spin, heavy=heavy, stagger=stagger, dive=dive, leap=leap, kick=kick, ball=sequence_ball)
 
 

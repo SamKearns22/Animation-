@@ -153,6 +153,15 @@ YS = np.array([-.095, -.085, -.075, -.055, -.03, 0, .03, .06, .09, .12, .15, .18
 SHY, NECKY = .435, .535
 
 
+class _At:
+    """The spine's point at a height (metres up the straight body from the hip joints)."""
+    def __init__(self, P, c):
+        self.P, self.c = P, c
+
+    def __call__(self, y):
+        return self.P + np.array([np.interp(y, YS, self.c[:, j]) for j in range(3)])
+
+
 def joints(who, F):
     """Every joint (metres, the room) of `who` in frame F."""
     s = CAST[who] if isinstance(who, str) else who
@@ -173,7 +182,7 @@ def joints(who, F):
     for i in range(i0 - 1, -1, -1):
         c[i] = c[i + 1] - (Q[i + 1][:, 1] + Q[i][:, 1]) / 2 * (YS[i + 1] - YS[i])
     J['sp'], J['sq'] = J['P'] + c * k, Q
-    at = lambda y: J['P'] + np.array([np.interp(y, YS, c[:, j]) for j in range(3)]) * k
+    at = _At(J['P'], c * k)
     J['at'] = at
     J['N'] = at(NECKY)
     J['H'] = J['N'] + (R[B['neck']] @ np.array([0, .045, .004]) + R[B['head']] @ np.array([0, .135 * s['head'], .022])) * k
@@ -754,7 +763,9 @@ def shapes(J, view=None):
         m.grid([ring_pts(body_ring(J, y, g * max(0, 1 - (y - .484) / .03)), TH) for y in (.484, .492, .502, .512, .524, .54)], dk(skin, .97), 'neck')
     m.tube([J['at'](.46), J['at'](.525), H + Rh @ np.array([0, -.075, -.028]) * k, H + Rh @ np.array([0, -.03, -.03]) * k], np.array([nr * 1.05, nr, nr * .98, nr * .98]), dk(skin, .93), 'neck', 18)
     _clothes(m, J, s, W)
+    n0 = len(m.st)
     _head(m, J)
+    m.st[n0:] = [(a, -w, c) for a, w, c in m.st[n0:]]       # a face's lines shrink with the face (a small face never clogs)
     for sh in (J.get('loose') or {}).get('sheets', []):
         V = sh['x']
         m.grid(V, sh['col'], 'tail', closed=sh['closed'], inner=dk(sh['col'], .62))
@@ -1038,7 +1049,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
     if marks:
         P = np.concatenate([a for a, _, _ in marks]).astype(np.float32)
         brk = np.concatenate([np.r_[1, np.zeros(len(a) - 1)] for a, _, _ in marks]).astype(np.uint8)
-        rr = np.concatenate([np.full(len(a), max(.45 * cam.ss, w * r * .8)) for a, w, _ in marks]).astype(np.float32)
+        rr = np.concatenate([np.full(len(a), max(.45 * cam.ss, w * r * .8) if w > 0 else max(.28 * cam.ss, -w * min(r * .8, .0062 * ppm))) for a, w, _ in marks]).astype(np.float32)
         cc = np.concatenate([np.tile(np.array(c[:3], np.uint8), (len(a), 1)) for a, _, c in marks])
         _L.strokes(len(P), _c(P), _c(brk), _c(rr), _c(cc), _f(.012), W, H, _c(zb), _c(ib), _c(cb))
     ys, xs = np.nonzero(ib)
