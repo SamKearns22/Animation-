@@ -5,7 +5,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
 - **Done: the whole job (2 chats, 22-23 Dec).** Blind test passed: 12 of 12 and 4 of 4 with the new looks, 8 and 4 with today's sheet. Results: notes/blocks/results-seeing.md; score: notes/blocks/blind/score.md.
-- **Next:** nothing in this job. Job C (body) finishes last and sends the message (notes/building-blocks.md, Finish).
+- **Next: Sam's Y, 23 Dec: used on the next new film's first animatic** (guides/job-packs.md, Checks and animatic); then compare its finds with Sam's notes here. Before that: Job C (body) finishes last and sends the message (notes/building-blocks.md, Finish).
 - **Needs Sam:** nothing here; Sam decides on the results.
 - **Read:** notes/blocks/results-seeing.md
 - **Open rule requests:** none

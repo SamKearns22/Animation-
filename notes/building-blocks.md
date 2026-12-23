@@ -46,4 +46,4 @@ of a week in all (3 + 2.8 + 4.5), against 15 to 22 told. Added on looking: the n
 Next, only on Sam's Y: the joining job (new faces on the new body, head size as Sam picks, paper look, one short scene) before any film uses either.
 
 **Sam, 23 Dec, on the results:** all noticeable and impressive, but the faces had slipped from the house style; the blend made that morning is "very very good" (notes/blocks-faces.md, Sam's verdict).
-The rounder, softer, bolder look is therefore a no; the flat, deadpan finish is the one. Still open: new faces on new bodies in one short scene; head size; closer looks; stretched drawings.
+The rounder, softer, bolder look is therefore a no; the flat, deadpan finish is the one. **All answered, 23 Dec:** the human body kit joins the faces and bodies (notes/body-kit.md); heads the bigger size; the closer look on the next film's first animatic: Y; stretched drawings: no, falling becomes reserve job R24.

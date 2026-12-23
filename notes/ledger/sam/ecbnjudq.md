@@ -43,3 +43,8 @@ Please also open another chat once you're done with this suite of improvements t
 I forgot to add The Patriot to our list of characters you need to test on as he's a recurring character
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T08:26:13
+1. 1
+Y to all expect stretching when falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality .
+Don't worry about the birthday as well, that was just a test so I could see your capabilities.
+

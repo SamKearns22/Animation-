@@ -5,7 +5,7 @@
 - **Rules that bite next:** 41 (hands: plain circles), 30 (a note given twice), 105 (a fix is checked by its own detector)
 - **Done (23 Dec, session_01J1JB7ZrCMjY3VceCbnJudQ):** the faces, passed by Sam in the house finish ("very very good"); note 1 below fixed in the tool.
 - **Next: chat 1 (Opus, high): stages 1 to 4 below**, neck down to feet, each looked at enlarged on all seven people before the next. Then ONE sheet and ONE clip to Sam for his Y before stage 5.
-- **Needs Sam:** head size (asked 23 Dec; use 1, bigger as in our films now, until he says otherwise: one number).
+- **Needs Sam:** nothing until the stage 4 sheet and clip. **Answered 23 Dec:** heads 1, the bigger size as in our films now; NO stretched drawings; falling is its own reserve job (R24, notes/next-jobs.md), not part of this kit.
 - **Read:** guides/job-packs.md "A tool job"; this page; notes/blocks-faces.md "Sam's verdict on the look"; notes/blocks-body.md from "Choices made"; the MAPs of blocks_face.py and blocks_body.py.
 - **Open rule requests:** none
 - **For Claude:** heads `blocks_face.Face(load(n)).render(yaw, pitch, ex, scale, box, bg)`; the body's stand-in head is `blocks_body.Head` and `_head`, its fingers `_hand` and `F['grip']`; strips and clips `blocks_reel.py`, `blocks_duel.py`.
@@ -21,7 +21,8 @@
 - Also 23 Dec, all done and answered in that chat: "See if you can blend your improvements to facial recognition into the existing art style some more" (the house finish); "Tell me how you achieved the better
   movement/animation" (answered); "please use the new HBO Ron and Harry as that's the one we will likely parody in the future" (both are the HBO pair).
 - 23 Dec, answered at the start of the same chat: "Please give me a plain words update on the work accomplished overnight and what differences I should see in our future films as a result".
-- The look (23 Dec): the "Filmcow" style: "more deadpan, a little flatter, but still detailed enough to identify individuals"; never "AI generated" detailing.
+- Sam, 23 Dec: "1. 1 / Y to all expect stretching when falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality. Don't worry about the birthday as well, that was just a test so I could see your capabilities."
+- The look (23 Dec): "However, we have started to slip away from our house art style as a result" (settled by the house finish); the "Filmcow" style: "more deadpan, a little flatter, but still detailed enough to identify individuals"; never "AI generated" detailing.
 
 ## Fixed for the whole job
 - **The house finish everywhere:** thin even line, one flat colour a shape, few folds and only where they say something, paper look; no shine, blush or modelling. No realistic 3D body (Sam, 25 Nov).
@@ -31,6 +32,8 @@
   (catalogue, "The Patriot in the house look"), bare-faced and masked, then test him at every stage with the six. His head is the FIRST thing chat 1 draws: he has no new-style head yet.
 - New films only. Finished films draw from their bookmarks and must not change.
 
+- **Falling is NOT in this job** (Sam, 23 Dec): reserve job R24. No stretched or squashed bodies anywhere.
+
 ## The stages (rough cost, % of a week)
 | # | stage | done when | cost | status |
 |---|---|---|---|---|
@@ -39,7 +42,7 @@
 | 3 | Arms and circle hands: shoulder, elbow, sleeve, cuff; holding, pointing, resting, folded, touching the face | props held through held3d's grips; the trial's moves still read with circles (laugh, stagger and point above all) | 1 | |
 | 4 | Legs and feet: trousers, skirt, shoes, planted feet, knees that bend the right way | stand, walk and turn with no sliding foot. **Then the sheet and clip to Sam** | 1 | |
 | 5 | Body shapes: heavy, slight, tall, short, muscled, elderly, child, man and woman, by the words people files use now | each shape beside a real reference and recognisable by outline alone | 1 | |
-| 6 | Through our kits, one row each: standing and gestures, walk, run, sit (chair, bench, desk, car), lie, lean, kneel, crouch, fall, get up, climb, carry, fight, dance, crowds; gowns, capes, coats, hats, glasses | the new drawing beside the approved old one, no worse in any view; every old kit in guides/kit-catalogue.md "People" listed as replaced, kept or not yet | 3 to 4 | |
+| 6 | Through our kits, one row each: standing and gestures, walk, run, sit (chair, bench, desk, car), lie, lean, kneel, crouch, stumble and recover, get up, climb, carry, fight, dance, crowds; gowns, capes, coats, hats, glasses | the new drawing beside the approved old one, no worse in any view; every old kit in guides/kit-catalogue.md "People" listed as replaced, kept or not yet | 3 to 4 | |
 | 7 | One front door: people files and the film template draw the new people for new films with nothing extra to set; kit tests; catalogue and guides | a new film made from the template uses it; finished films' test frames unchanged | 1 | |
 | 8 | The two endings below | the prompt sent to Sam in the chat; the Commons chat open | .2 | |
 Total about 9 to 11%. The full kit check runs once, at the end of stage 7 (`--work-done "body-kit"`).
