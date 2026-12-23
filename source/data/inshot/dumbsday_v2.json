@@ -1,0 +1,234 @@
+{
+ "1": {
+  "cyclops": [
+   0.0269,
+   "whole"
+  ],
+  "gambit": [
+   0.0409,
+   "left edge"
+  ],
+  "mystique": [
+   0.0358,
+   "whole"
+  ],
+  "nightcrawler": [
+   0.0478,
+   "whole"
+  ],
+  "reed": [
+   0.0304,
+   "right edge"
+  ],
+  "samw": [
+   0.0418,
+   "right edge"
+  ],
+  "shangchi": [
+   0.0282,
+   "whole"
+  ],
+  "steve": [
+   0.0702,
+   "whole"
+  ],
+  "thor": [
+   0.053,
+   "whole"
+  ],
+  "yelena": [
+   0.017,
+   "whole"
+  ]
+ },
+ "10": {
+  "cyclops": [
+   0.0243,
+   "whole"
+  ],
+  "gambit": [
+   0.0266,
+   "whole"
+  ],
+  "mystique": [
+   0.0251,
+   "whole"
+  ],
+  "nightcrawler": [
+   0.0417,
+   "whole"
+  ],
+  "reed": [
+   0.0305,
+   "right edge"
+  ],
+  "samw": [
+   0.0434,
+   "whole"
+  ],
+  "shangchi": [
+   0.0202,
+   "whole"
+  ],
+  "steve": [
+   0.0415,
+   "whole"
+  ],
+  "thor": [
+   0.025,
+   "whole"
+  ],
+  "yelena": [
+   0.0156,
+   "whole"
+  ]
+ },
+ "11": {},
+ "12": {
+  "cyclops": [
+   0.0811,
+   "whole"
+  ],
+  "doom": [
+   0.239,
+   "whole"
+  ],
+  "gambit": [
+   0.0626,
+   "whole"
+  ],
+  "mystique": [
+   0.0166,
+   "whole"
+  ],
+  "nightcrawler": [
+   0.0641,
+   "whole"
+  ],
+  "reed": [
+   0.1673,
+   "whole"
+  ],
+  "samw": [
+   0.0833,
+   "whole"
+  ],
+  "shangchi": [
+   0.0329,
+   "whole"
+  ],
+  "steve": [
+   0.2638,
+   "whole"
+  ],
+  "thor": [
+   0.1722,
+   "whole"
+  ],
+  "yelena": [
+   0.0363,
+   "whole"
+  ]
+ },
+ "2": {},
+ "3": {
+  "cyclops": [
+   0.1151,
+   "left edge"
+  ],
+  "shangchi": [
+   0.1372,
+   "right edge"
+  ],
+  "thor": [
+   0.5624,
+   "whole"
+  ]
+ },
+ "4": {
+  "cyclops": [
+   0.3049,
+   "whole"
+  ]
+ },
+ "5": {
+  "reed": [
+   0.3144,
+   "whole"
+  ],
+  "shangchi": [
+   0.0687,
+   "left edge"
+  ],
+  "yelena": [
+   0.0956,
+   "whole"
+  ]
+ },
+ "6": {},
+ "7": {
+  "cyclops": [
+   0.0242,
+   "whole"
+  ],
+  "gambit": [
+   0.0266,
+   "whole"
+  ],
+  "mystique": [
+   0.0251,
+   "whole"
+  ],
+  "nightcrawler": [
+   0.0417,
+   "whole"
+  ],
+  "reed": [
+   0.0305,
+   "right edge"
+  ],
+  "samw": [
+   0.0403,
+   "whole"
+  ],
+  "shangchi": [
+   0.0195,
+   "whole"
+  ],
+  "steve": [
+   0.0415,
+   "whole"
+  ],
+  "thor": [
+   0.025,
+   "whole"
+  ],
+  "yelena": [
+   0.0154,
+   "whole"
+  ]
+ },
+ "8": {
+  "reed": [
+   0.0494,
+   "right edge"
+  ],
+  "samw": [
+   0.2392,
+   "whole"
+  ],
+  "shangchi": [
+   0.1251,
+   "top edge"
+  ],
+  "thor": [
+   0.2024,
+   "left edge and top edge"
+  ],
+  "yelena": [
+   0.0863,
+   "right edge"
+  ]
+ },
+ "9": {}
+}

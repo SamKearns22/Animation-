@@ -14,7 +14,7 @@
 # The face tool read his premiere hair as 'bob'; the film needs 'long'. Long hair is proven front on only (flat piece,
 # rule 97 guard); turns need the solid long cut practised first (guides/methods.md).
 # Character look (references/dumbsday/character-steve-poster.jpg): light brown hair, sun-streaked; full beard a shade darker.
-head: house evans, hair back, look detail
+head: house evans_gentle, hair back, look detail
 house: cut dd_steve_b, lip_k 0.4, crown -0.29, mouth_max 0.72
 hair colour: 128 92 62
 lips: 176 112 100
@@ -25,8 +25,8 @@ outfit: jumper 26 26 30, sleeves short, trousers 74 56 42, shoes 36 28 24 | extr
 
 # thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
 # Character look (character-thor-poster.jpg): brown hair swept back off the face, short full beard.
-head: house hemsworth, hair swept, look detail
-house: cut dd_thor_d, crown -0.31, face_k 1.15, jaw_k 1.12, lip_k 0.6, mouth_max 0.72, brow_c 84 58 40
+head: house hemsworth_gentle, hair swept, look detail
+house: cut dd_thor_d, crown -0.31, face_k 1.0, jaw_k 1.0, lip_k 0.6, mouth_max 0.72, brow_c 84 58 40
 hair colour: 98 70 48
 skin: 214 160 130
 lips: 180 108 92

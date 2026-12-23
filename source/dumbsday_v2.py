@@ -828,7 +828,8 @@ def _doom_item(t):
 
 # Sam's Y, 22 Dec (point 5): Nightcrawler, crouched low in front of him, has shifted out of the bottom of Cyclops's
 # close-up. That shot only: nobody else's framing sees the ground he left.
-STEPS_OUT = {'cyclops': ('nightcrawler',)}
+# Sam's Y, 23 Dec (3): he and Sam Wilson also leave the edges of Thor's close-up.
+STEPS_OUT = {'cyclops': ('nightcrawler',), 'thor': ('nightcrawler', 'samw')}
 
 
 def people_at(t):
