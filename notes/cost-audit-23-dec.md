@@ -31,3 +31,6 @@ Units: % of one account's week at WEEK_USD 366, about +-20%.
 4. Medium effort set by itself for the next four notes rounds, then compared; back to high if fixes fail.
 
 Not checked: the 199-item list itself (its page does not open from this account); compared with its index in notes/audit-22-dec.md.
+
+## Sam's words
+- 23 Dec: "Be comprehensive in your analysis, double check that your suggestions are not already implemented, and double check your answers for full confidence." **Done:** each suggestion searched for in the tools, rules, job queue and the 22 Dec index; what is sure, fairly sure and unproven is said in his copy.
