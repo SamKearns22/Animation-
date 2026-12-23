@@ -71,3 +71,7 @@ Please push notification whenever you require my input
 The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T09:51:45
+Y
+Y, please make sure all new kits follow the house style as its prime directive
+
