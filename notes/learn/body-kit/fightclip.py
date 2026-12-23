@@ -24,7 +24,7 @@ def scene(n):
     elif k=='dance':
         G=[DA.track(m,w,beats=8,bpm=120,x=(j-1)*1.22) for j,(m,w) in enumerate(a)]
         def f(s,i):
-            for g in G: FL.shadow(s,g[i%len(g)]); FL.person(s,g[i%len(g)])
+            for g in G: FL.shadow(s,g[i%len(g)]); FL.person(s,dict(g[i%len(g)]))
         C[n]=(len(G[0]),0,3.65,f)
     elif k=='pair': d=DA.pair(*a,seconds=4.3); C[n]=(d['n'],0,2.75,lambda s,i:DA.couple(s,d,i))
     elif k=='conga':

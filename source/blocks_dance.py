@@ -227,9 +227,9 @@ def couple(S, d, i):
     i %= d['n']
     for G in d['G']:
         FL.shadow(S, G[i])
-    FL.person(S, d['G'][1][i])
-    FL.person(S, d['G'][0][i])
-    was, G = S.im.copy(), d['G'][1][i]                                 # her near arm lies on his shoulder, in front of him
+    FL.person(S, dict(d['G'][1][i]))
+    FL.person(S, dict(d['G'][0][i]))
+    was, G = S.im.copy(), dict(d['G'][1][i])                                 # her near arm lies on his shoulder, in front of him
     FL._arm(S, G, G['near'])
     m = S.tube(np.linspace(G['sh' + G['near']], G['el' + G['near']], 14), np.full(14, .085 * G['k'])) | S.tube(np.linspace(G['el' + G['near']], G['hand' + G['near']], 14), np.full(14, .075 * G['k'])) | S.disc(G['hand' + G['near']], B.hand_r(G['s']) * G['k'] + .02)
     S.im[m <= 127] = was[m <= 127]
@@ -317,4 +317,4 @@ def line(S, d, i):
     for G in d['G']:
         FL.shadow(S, G[i])
     for G in d['G']:
-        FL.person(S, G[i])
+        FL.person(S, dict(G[i]))

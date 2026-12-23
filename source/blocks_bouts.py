@@ -442,5 +442,5 @@ def draw(S, d, i, shadow=True):
             FL.shadow(S, G[i])
     w = int(d['top'][i])
     for j in (1 - w, w):
-        FL.person(S, d['G'][j][i])
+        FL.person(S, dict(d['G'][j][i]))                              # a copy: the drawing's own page-sized masks are not kept
     return S
