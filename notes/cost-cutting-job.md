@@ -4,10 +4,11 @@
 - **Rules that bite next:** 85 (cost), 90 (only the kit tests a change touches), 30 (a note given twice)
 - **Done:** the audit (notes/cost-audit-23-dec.md; Sam's copy out/audit/cost-audit-23-dec.pdf).
 - **Next (Opus, medium: building from a clear plan):** build A to E below, in order, one at a time, each proven before the next.
-- **Needs Sam:** his Y or N to F to I, asked in the audit chat (session_01GznaASCaoGrSpibBcxpkn3). Build none of them without it.
+- **Needs Sam:** his usage screen's number for one account, beside our reading at the same minute (asked when A works).
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
 ## Sam's words
+- 23 Dec, to F, G, H and I (asked as questions 1 to 4) and to "what does your usage screen say? The meter read 67% at 9:35pm": "Y to all". So F to I are agreed; G replaces his N of 18 Dec. He gave no number, so the meter is NOT yet matched to his screen: ask once when A works.
 - 23 Dec: "Real cost measures in the past have proven consistently inaccurate in terms of actual spend and predicted costs, this is my concern"
 - 23 Dec, to the five questions: "Yes that would all be fine but please note I have a few different accounts working on the films and they all need to maintain an accurate record." Then:
   "Most of your points have been about cost tracking rather than cost reduction by making tools processes and information more intelligent and capable"
@@ -28,7 +29,7 @@
   Christmas (that film's chats do the comparison; do not touch that film's code while they work).
 - **E. Medium effort for the next four notes rounds,** set when the chat is opened (chainguard checks the model only). Record each round's effort and whether Sam gave a note again; then compare for Sam.
 
-## Waiting for Sam's Y or N
+## Agreed 23 Dec ("Y to all"): build after A to E, in this order: F, G, H, I
 - **F. A code helper on the cheapest current model.** Hand searching: tool search 18-25% plus film files 4-6% of every film since DWP'd (Birthday 13 + 5); the once-a-chat line did not lower it. The finder: 22 of 27
   known questions, 6 of 10 new ones (notes/r16-startup-trim.md). A read-only helper (as .claude/agents/critic.md) answers "where is it, how is it called" in a few lines. Bench first:
   the 37 saved questions (notes/learn/kit-finder). Adopt only if clearly better, then measure the next film's search share.

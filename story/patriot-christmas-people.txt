@@ -24,7 +24,7 @@ rest smile: -0.2
 outfit: jumper 34 122 66, shirt 28 26 30, no tie, trousers 244 240 232, shoes 34 122 66
 extras: elf tunic, elf sleeves, elf hat
 
-# mum1: a mum in the queue (forties, tired, shopping)
+# mum1: family two: a mum (thirties, tired, shopping; white) with dad1 and their girl, kid2
 body: 1.66 m, shoulders 142, head 62 x 94, neck 0.9, hem 520, build woman, arms 30, legs 1.0, woman
 skin: 240 204 182 | hair: long, 176 132 78, cut long_b
 face: jaw_wide -, eye_size 0.02, lip_low +
@@ -33,7 +33,7 @@ rest smile: -0.4
 outfit: jumper 62 92 138, shirt 62 92 138, no tie, trousers 52 56 74, shoes 90 62 44
 extras: puffer
 
-# mum2: a mum in the queue (thirties)
+# mum2: family three: a mum (thirties; Black British) with her two boys, kid1 and kid4
 body: 1.70 m, shoulders 140, head 62 x 94, neck 0.88, hem 545, build woman, arms 28, legs 1.0, woman
 skin: 132 88 62 | hair: bun, 34 26 24
 face: jaw_wide -, eye_size 0.03, lip_low ++, nose_wide +
@@ -42,16 +42,16 @@ rest smile: -0.4
 outfit: jumper 206 158 62, shirt 206 158 62, no tie, trousers 60 58 66, shoes 54 44 40
 extras: overcoat, winter scarf
 
-# mum3: a mum in the queue (fifties, short grey hair, broad)
+# mum3: family four: the mum (thirties, short auburn hair, broad; white)
 body: 1.62 m, shoulders 156, head 66 x 94, neck 0.98, hem 530, build stout, arms 34, legs 1.02, woman
-skin: 236 196 176 | hair: short, 168 164 160
+skin: 236 196 176 | hair: short, 146 82 46
 face: face_wide +, jaw_wide +, eye_size -0.01
-eyes: 84 104 120 | lips: 186 108 104 | brows: 130 124 118, width 3.6, thick 0.045
+eyes: 84 104 120 | lips: 186 108 104 | brows: 122 72 44, width 3.6, thick 0.045
 rest smile: -0.5
 outfit: jumper 128 74 116, shirt 128 74 116, no tie, trousers 70 72 82, shoes 60 52 56
 extras: parka
 
-# dad1: a dad in the queue (forties, big, stubble)
+# dad1: family two: the dad (thirties, big, stubble; white)
 body: 1.84 m, shoulders 172, head 70 x 98, neck 1.15, hem 520, build man, arms 36, legs 1.05, man
 skin: 238 198 174 | hair: short, 96 66 46
 beard: stubble 0.84, colour 124 92 70
@@ -61,7 +61,7 @@ rest smile: -0.5
 outfit: jumper 96 112 74, shirt 96 112 74, no tie, trousers 66 74 98, shoes 112 80 54
 extras: parka
 
-# dad2: a dad in the queue (thirties, slim, glasses)
+# dad2: family one: a dad (thirties, slim, glasses; British Indian) with his boy, kid5
 body: 1.77 m, shoulders 152, head 64 x 98, neck 1.0, hem 512, build man, arms 30, legs 1.0, man
 skin: 190 140 104 | hair: crop, 30 24 22
 beard: boxed 34 28 26
@@ -72,39 +72,39 @@ rest smile: -0.4
 outfit: jumper 40 124 134, shirt 40 124 134, no tie, trousers 82 78 74, shoes 236 236 232, trainers
 extras: puffer
 
-# dad3: a dad in the queue (fifties, bald, long wool coat)
+# dad3: family four: a dad (forties, bald, long wool coat; white) with mum3 and their girl, kid3
 body: 1.79 m, shoulders 164, head 68 x 98, neck 1.12, hem 560, build stout, arms 34, legs 1.0, man
-skin: 242 200 182 | hair: bald, 150 142 134
+skin: 242 200 182 | hair: bald, 130 92 62
 face: face_wide +, nose_long +
-eyes: 96 110 118 | lips: 188 122 114 | brows: 142 130 118, width 4.4, thick 0.06
+eyes: 96 110 118 | lips: 188 122 114 | brows: 118 84 58, width 4.4, thick 0.06
 rest smile: -0.6
 outfit: jumper 122 116 112, shirt 122 116 112, no tie, trousers 58 58 66, shoes 48 40 38
 extras: overcoat, winter scarf
 
-# kid1: a boy of about eight
-head: child 8, hair short
-body: 1.27 m, shoulders 124, head 84 x 118, neck 0.78, hem 548, build straight, arms 29, legs 0.96, man
-skin: 246 210 190 | hair: short, 190 140 84
-eyes: 86 118 146 | lips: 206 132 124 | brows: 160 116 70, width 3.2, thick 0.035
+# kid1: family three: her elder boy, about seven
+head: child 7, hair short
+body: 1.22 m, shoulders 122, head 87 x 121, neck 0.77, hem 556, build straight, arms 29, legs 0.96, man
+skin: 136 92 66 | hair: short, 34 26 24
+eyes: 58 40 30 | lips: 146 88 84 | brows: 34 27 24, width 3.2, thick 0.035
 soft
 rest smile: -0.2
 outfit: jumper 226 120 50, shirt 226 120 50, no tie, trousers 62 74 104, shoes 70 90 150
 extras: puffer, bobble hat
 
-# kid2: a girl of about six
+# kid2: family two: their girl, about six, her mum's fair hair
 head: child 6, hair bunches
 body: 1.15 m, shoulders 120, head 90 x 124, neck 0.74, hem 566, build straight, arms 28, legs 0.94, woman
-skin: 132 90 64 | hair: bun, 34 26 24
-eyes: 58 40 30 | lips: 150 88 84 | brows: 36 28 24, width 3.0, thick 0.035
+skin: 244 208 188 | hair: bun, 184 140 84
+eyes: 90 114 134 | lips: 206 130 122 | brows: 142 104 64, width 3.0, thick 0.035
 lashes
 soft
 rest smile: -0.2
 outfit: jumper 232 142 170, shirt 232 142 170, no tie, trousers 120 92 150, shoes 214 90 120
 extras: puffer
 
-# kid3: a girl of about ten
-head: child 10, hair long
-body: 1.38 m, shoulders 126, head 78 x 112, neck 0.8, hem 540, build straight, arms 28, legs 0.98, woman
+# kid3: family four: their girl, about seven, her mum's auburn hair
+head: child 7, hair long
+body: 1.22 m, shoulders 121, head 87 x 121, neck 0.76, hem 558, build straight, arms 28, legs 0.98, woman
 skin: 244 206 186 | hair: long, 150 84 44
 eyes: 88 116 84 | lips: 206 126 120 | brows: 124 72 42, width 3.2, thick 0.035
 lashes
@@ -114,21 +114,21 @@ rest smile: -0.2
 outfit: jumper 112 84 156, shirt 112 84 156, no tie, trousers 64 66 84, shoes 110 80 60
 extras: parka, bobble hat
 
-# kid4: a boy of about five
+# kid4: family three: her younger boy, about five
 head: child 5, hair crop
 body: 1.08 m, shoulders 118, head 94 x 126, neck 0.72, hem 574, build straight, arms 29, legs 0.94, man
-skin: 196 146 110 | hair: crop, 34 26 24
-eyes: 58 42 32 | lips: 164 100 92 | brows: 38 30 26, width 3.0, thick 0.035
+skin: 140 95 69 | hair: crop, 34 26 24
+eyes: 58 42 32 | lips: 150 90 84 | brows: 38 30 26, width 3.0, thick 0.035
 soft
 rest smile: -0.2
 outfit: jumper 242 202 70, shirt 242 202 70, no tie, trousers 70 96 80, shoes 200 60 60
 extras: puffer, bobble hat
 
-# kid5: a boy of about eleven
-head: child 11, hair side
-body: 1.45 m, shoulders 130, head 74 x 110, neck 0.84, hem 528, build straight, arms 28, legs 0.98, man
-skin: 240 200 178 | hair: side, 70 50 38
-eyes: 96 80 60 | lips: 196 126 116 | brows: 64 46 34, width 3.4, thick 0.04
+# kid5: family one: dad2's boy, about seven
+head: child 7, hair side
+body: 1.21 m, shoulders 122, head 88 x 121, neck 0.76, hem 558, build straight, arms 28, legs 0.98, man
+skin: 192 142 106 | hair: side, 32 25 22
+eyes: 58 42 32 | lips: 160 98 90 | brows: 34 27 24, width 3.4, thick 0.04
 soft
 rest smile: -0.3
 outfit: jumper 70 132 176, shirt 70 132 176, no tie, trousers 88 84 80, shoes 236 236 232, trainers

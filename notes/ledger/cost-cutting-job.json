@@ -1,0 +1,1021 @@
+{
+ "film": "cost-cutting-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-23",
+   "chat": "d0b11ed4",
+   "stage": "auto",
+   "round": null,
+   "notes": 4,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.79,
+   "src": "estimate",
+   "sid": "session_01GznaASCaoGrSpibBcxpkn3",
+   "steps": 68,
+   "hist_k": 313,
+   "kinds": {
+    "tool search": 19.6,
+    "whole-file .py read": 2.0,
+    "page.py": 0.4,
+    "renders": 0.3,
+    "pictures": 0.9,
+    "reading notes": 2.4,
+    "app tools (chats, files sent)": 1.2,
+    "reading chat records": 7.6,
+    "tool lookups": 0.1,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 23.9,
+    "Claude's words (thinking and writing)": 22.8,
+    "start-up reading": 12.1,
+    "messages and reminders": 6.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 78,
+    "whole-file .py read": 9,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 4,
+    "other": 71
+   },
+   "split": {
+    "usd": 13.8884,
+    "total": 13.8884,
+    "floor_k": 57,
+    "blocks": {
+     "new writes": 57.3,
+     "Claude's words": 17.9,
+     "start-up floor": 13.6,
+     "carried history": 11.2
+    },
+    "origins": {
+     "cache re-write": 26.9,
+     "Claude's words": 25.6,
+     "result: tool search": 14.7,
+     "start-up floor": 13.6,
+     "result: other": 9.6,
+     "messages and reminders": 7.5,
+     "result: whole-file .py read": 1.4,
+     "result: pictures": 0.5,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 26.9,
+     "start-up reading (rules, tools, first files)": 13.6,
+     "thinking": 10.8,
+     "reading notes": 9.7,
+     "writing code": 8.7,
+     "reading chat records": 7.5,
+     "commands": 4.1,
+     "start-up and handover tools": 3.9,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "the app's notices and reminders": 3.6,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "reading guides": 1.5,
+     "messages to Sam": 0.9,
+     "app tools (chats, files sent)": 0.8,
+     "writing notes": 0.7,
+     "running checks and tools": 0.6,
+     "looking at pictures": 0.5,
+     "helper and chat prompts": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/ledger.py",
+      6.6,
+      0.0566
+     ],
+     [
+      "notes/audit-22-dec.md",
+      4.1,
+      0.0383
+     ],
+     [
+      "notes/dumbsday.md",
+      4.3,
+      0.0346
+     ],
+     [
+      "notes/next-jobs.md",
+      3.8,
+      0.0311
+     ],
+     [
+      "source/handover.py",
+      3.5,
+      0.0276
+     ],
+     [
+      "guides/film-quality-rules.md",
+      3.0,
+      0.0239
+     ],
+     [
+      "notes/birthday.md",
+      2.2,
+      0.0234
+     ],
+     [
+      "notes/birthday2.md",
+      2.2,
+      0.0234
+     ],
+     [
+      "notes/dumbsday-v2.md",
+      2.2,
+      0.0234
+     ],
+     [
+      "notes/ledger/accounts.tsv",
+      2.4,
+      0.0213
+     ],
+     [
+      "notes/dumbsday-lessons.md",
+      2.5,
+      0.0197
+     ],
+     [
+      "notes/real-cost.md",
+      1.5,
+      0.0171
+     ],
+     [
+      ".claude/hooks/modelguard.py",
+      1.6,
+      0.0165
+     ],
+     [
+      "notes/cost-diagnosis.md",
+      1.4,
+      0.0159
+     ],
+     [
+      "notes/cost-fixes.md",
+      1.4,
+      0.0159
+     ],
+     [
+      "notes/cost-line-to-sam.txt",
+      1.4,
+      0.0159
+     ],
+     [
+      ".claude/hooks/costwatch.py",
+      1.5,
+      0.0145
+     ],
+     [
+      "/tmp/r/v.png",
+      1.7,
+      0.0138
+     ],
+     [
+      ".claude/hooks/chainguard.py",
+      1.6,
+      0.0128
+     ],
+     [
+      "/tmp/r/all.png",
+      1.6,
+      0.0128
+     ],
+     [
+      "/tmp/r/w.png",
+      1.6,
+      0.0128
+     ],
+     [
+      "notes/building-blocks.md",
+      1.6,
+      0.0127
+     ],
+     [
+      "guides/job-packs.md",
+      1.4,
+      0.0111
+     ],
+     [
+      "source/costbook.py",
+      1.0,
+      0.0111
+     ],
+     [
+      "source/costbreak.py",
+      1.0,
+      0.0111
+     ],
+     [
+      "source/costline.py",
+      1.0,
+      0.0111
+     ],
+     [
+      "source/stepcost.py",
+      1.0,
+      0.0111
+     ],
+     [
+      "notes/logs/broken.md",
+      1.2,
+      0.0111
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      1.0,
+      0.0108
+     ],
+     [
+      "notes/ledger/app-check.tsv",
+      0.9,
+      0.0103
+     ],
+     [
+      "story/metrics.md",
+      1.3,
+      0.0102
+     ],
+     [
+      ".claude/agents/critic.md",
+      1.2,
+      0.0094
+     ],
+     [
+      "notes/model-test/opus-stages.md",
+      1.1,
+      0.0085
+     ],
+     [
+      ".claude/settings.json",
+      0.7,
+      0.0081
+     ],
+     [
+      "notes/ledger/kinds.tsv",
+      0.6,
+      0.0072
+     ],
+     [
+      "notes/cost-cutting-job.md",
+      0.8,
+      0.0066
+     ],
+     [
+      "notes/process-breakdown.md",
+      0.5,
+      0.0062
+     ],
+     [
+      "notes/_template.md",
+      0.3,
+      0.0031
+     ],
+     [
+      "notes/cost-audit-23-dec.md",
+      0.1,
+      0.0005
+     ]
+    ],
+    "base_pct": 5.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 29,
+     "shared:branches.py": 1,
+     "shared:costbook.py": 1,
+     "shared:costwatch.py": 5,
+     "shared:modelguard.py": 1,
+     "shared:ledger.py": 8,
+     "film notes": 19,
+     "shared:handover.py": 6,
+     "guides": 4,
+     "shared:chainguard.py": 1,
+     "shared:blocks_look.py": 1,
+     "shared:satire_template.py": 1,
+     "shared:catalogue.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -",
+      "",
+      1999
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | tail -30",
+      "",
+      4
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "cost|ledger|usage|budget|limit|handover|page|spend|token|meter",
+      "",
+      5972
+     ],
+     [
+      3,
+      "other",
+      "other",
+      ".claude/settings.json .claude/* /.claude/projects",
+      "cat .claude/settings.json; ls -la .claude .claude/*; ls ~/.claude ~/.claude/proj",
+      "",
+      2745
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git log --since='2026-10-01' --format='%ad' --date=short | sort | uniq -c | tail",
+      "",
+      27
+     ],
+     [
+      6,
+      "other",
+      "shared:costbook.py",
+      "source/costbook.py source/costbreak.py source/costline.py source/ledger.py sourc",
+      "sed -n 1,80p source/costbook.py; echo ------; sed -n 1,60p source/costbreak.py; ",
+      "",
+      19158
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "% of (a|the) week|allowance|weekly",
+      "",
+      3583
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/d0b11ed4-da37-59d6-896e-c6322eae0d2",
+      "NUMBERS",
+      "",
+      4464
+     ],
+     [
+      12,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py notes/ledger/kinds.tsv notes/ledger/accounts.tsv note",
+      "cat .claude/hooks/costwatch.py | head -150; cat notes/ledger/kinds.tsv; cat note",
+      "",
+      12827
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "ls -la --time-sort animations 2>/dev/null | head -5; ls -la animations | awk '{p",
+      "",
+      7425
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "Migrating to Claude Opus 5.6",
+      "",
+      22582
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "^#",
+      "",
+      8832
+     ],
+     [
+      22,
+      "other",
+      "shared:modelguard.py",
+      ".claude/hooks/modelguard.py",
+      "cat .claude/hooks/modelguard.py | head -120; git log --format='%h %ad %s' --date",
+      "",
+      6269
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/bundled-skills/2.1.357/*/claude-api/shared && sed -n '93,220p' ",
+      "",
+      2137
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "for f in huangderful coplifting vetoed commons dumbsday patriots5 disgraced dwpd",
+      "",
+      26208
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/d0b11ed4-da37-59d6-896e-c6322eae0d2",
+      "F=/root/.claude/projects/-home-user-Animation-/d0b11ed4-da37-59d6-896e-c6322eae0",
+      "",
+      26367
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/d0b11ed4-da37-59d6-896e-c6322eae0d2",
+      "F=/root/.claude/projects/-home-user-Animation-/d0b11ed4-da37-59d6-896e-c6322eae0",
+      "",
+      28284
+     ],
+     [
+      28,
+      "other",
+      "shared:ledger.py",
+      "/home/user/Animation-/notes/ledger/ notes/ledger/app-check.tsv source/ledger.py ",
+      "CTX\\|cache_read\\|usage",
+      "",
+      2454
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv",
+      "cat > /tmp/a/fit.py <<'E' import numpy as np rows=[] for l in open('notes/ledger",
+      "",
+      1427
+     ],
+     [
+      30,
+      "other",
+      "film notes",
+      "notes/session-value.md notes/ledger/real-cost.md notes/*.md guides/film-quality-",
+      "week(ly)?|meter",
+      "",
+      685
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "/.claude/projects/-home-user-Animation-/ /.claude/projects/-home-user-Animation-",
+      "rate_limit",
+      "",
+      1001
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "unifiedWindows|seven_day|utilization",
+      "",
+      139
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "notes/ledger/*.json notes/ledger/*.tsv",
+      ":0",
+      "",
+      1914
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "notes/logs/handover-end.log notes/logs/broken.md /home/user/Animation-/notes/led",
+      "4buk",
+      "",
+      4981
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "notes/ledger/ notes/logs/handover-end.log notes/ledger notes/logs",
+      "$s",
+      "",
+      2680
+     ],
+     [
+      78,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n '/def auto/,/^def /p' source/ledger.py | head -150; sed -n '/def push_row",
+      "",
+      3887
+     ],
+     [
+      79,
+      "other",
+      "shared:ledger.py",
+      "/.claude/projects/-home-user-Animation-/*.jsonl notes/logs/hookran* .claude/sett",
+      "Stop",
+      "",
+      1965
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/building-blocks.md notes/next-jobs.md",
+      "cat notes/building-blocks.md | cut -c1-900; echo; echo ==== NEXT JOBS; head -60 ",
+      "",
+      12425
+     ],
+     [
+      81,
+      "other",
+      "shared:handover.py",
+      "guides/*.md .claude/hooks/*.py source/handover.py source/stepcost.py source/prop",
+      "effort",
+      "",
+      1666
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/archive/* notes/archive",
+      ".{0,90}animatic ?1[^0-9].{0,110}",
+      "",
+      3927
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "animatic|vertical|final",
+      "",
+      3939
+     ],
+     [
+      85,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/vetoed.md notes/coplifting.md notes/commons.md",
+      "Spent|spent",
+      "",
+      5130
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/ledger/dumbsday.json",
+      "git status --short | head; git log --oneline -1; git fetch origin claude/create-",
+      "",
+      910
+     ],
+     [
+      87,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py .claude/hooks/*.py source/ledger.py source/costbook.p",
+      "GAP_MIN|gap",
+      "",
+      2714
+     ],
+     [
+      88,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "round",
+      "",
+      3996
+     ],
+     [
+      89,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 1,60p source/ledger.py | cut -c1-260; echo ...; sed -n 683,800p source/le",
+      "",
+      12619
+     ],
+     [
+      90,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 135,275p guides/film-quality-rules.md | cut -c1-420 # all",
+      "",
+      11961
+     ],
+     [
+      91,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py .claude/settings.json notes/audit-22-dec.md",
+      "GAP\\|costwatch",
+      "",
+      3437
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "notes/ledger/ notes/ledger/accounts.tsv",
+      "ls /tmp/a; python3 - <<'E' import json,glob,os,collections R='notes/ledger/' d=j",
+      "",
+      2998
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "source/*.py .claude/hooks/*.py notes/ledger/",
+      "appcost_faults\\|three_faults\\|handover_end\\|def end",
+      "",
+      2517
+     ],
+     [
+      94,
+      "other",
+      "shared:ledger.py",
+      "./source/ledger.py source/handover.py",
+      "appcost\\|app_cost\\|chat_cost_three",
+      "",
+      5604
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "notes/ledger/",
+      "for f in open-wounds patriots-5 patriots5 disgraced dwpd huang-derful huangderfu",
+      "",
+      1655
+     ],
+     [
+      96,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/*.md notes/archive/*.md guides/*.md notes/next-jobs.md",
+      "real cost|app figure|app.s own (cost )?figure|cost figure",
+      "",
+      13812
+     ],
+     [
+      97,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "gh api \"repos/SamKearns22/Animation-/commits?path=source/handover.py&per_page=10",
+      "",
+      10023
+     ],
+     [
+      101,
+      "other",
+      "guides",
+      "notes/tool-health*.md guides/rule-history.md notes/archive/*.md",
+      "7 Dec",
+      "",
+      6408
+     ],
+     [
+      105,
+      "other",
+      "shared:chainguard.py",
+      ".claude/hooks/chainguard.py guides/film-quality-rules.md",
+      "^\\| 24 |^\\| 44 |^\\| 85 |^\\| 86 |^\\| 25 |^\\| 26 |^\\| 54 |^\\| 55 ",
+      "",
+      6424
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "notes/audit-22-dec.md",
+      "sed -n 1,75p notes/audit-22-dec.md | cut -c1-900 # all",
+      "",
+      7231
+     ],
+     [
+      107,
+      "other",
+      "film notes",
+      "notes/audit-22-dec.md notes/ledger/patriot-christmas.json /home/user/Animation-/",
+      "process|round|ledger|costwatch|start-up|hook|estimate",
+      "",
+      2283
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "notes/audit-22-dec.md /home/user/Animation-/notes/ledger/",
+      "15NXUFCq3NCfiRsRZjTJ9i|199 (numbered )?improvements",
+      "",
+      1633
+     ],
+     [
+      112,
+      "other",
+      "shared:ledger.py",
+      "story/metrics.md notes/next-jobs.md notes/building-blocks.md guides/job-packs.md",
+      "15%\\|15 %",
+      "",
+      5101
+     ],
+     [
+      114,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "sed -n 305,350p notes/next-jobs.md | cut -c1-900 # all",
+      "",
+      4935
+     ],
+     [
+      115,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 22,62p guides/job-packs.md | cut -c1-900 # all",
+      "",
+      5568
+     ],
+     [
+      116,
+      "other",
+      "shared:ledger.py",
+      "/root/.claude/projects/-home-user-Animation-/*.jsonl /home/user/Animation-/notes",
+      "'appcost'\\|--session\\|add_argument",
+      "",
+      4505
+     ],
+     [
+      118,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/next-jobs.md notes/building-blocks.md notes/bod",
+      "blocks_look|blocks_faces|blocks_moves|bodykit|body-kit|body kit",
+      "",
+      19736
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "M=origin/claude/create-claude-md-oe8z4g; git show $M:notes/patriot-christmas.md ",
+      "",
+      9206
+     ],
+     [
+      120,
+      "other",
+      "shared:blocks_look.py",
+      "source/blocks_look.py guides/job-packs.md",
+      "time ?limit|timeout|TIME|LIMIT|minutes",
+      "",
+      5887
+     ],
+     [
+      124,
+      "other",
+      "shared:handover.py",
+      "source/handover.py .claude/hooks/chainguard.py",
+      "effort",
+      "",
+      872
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "d have expected about 24.</p>\n<p>If that holds, a typical 36% film would show as",
+      "",
+      538
+     ],
+     [
+      126,
+      "other",
+      "film notes",
+      "notes/ledger/*.json notes/ledger/*.tsv /home/user/Animation-/notes/ledger/dumbsd",
+      "$s",
+      "",
+      3181
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/cost-audit-23-dec.md notes/audit-22-dec.md.",
+      "Pages|Page size",
+      "",
+      250
+     ],
+     [
+      133,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/cost-audit-23-dec.md",
+      "python3 source/handover.py end --notes notes/cost-audit-23-dec.md 2>&1 | tail -1",
+      "",
+      868
+     ],
+     [
+      135,
+      "other",
+      "shared:handover.py",
+      "notes/cost-audit-23-dec.md source/handover.py notes/logs/handover-end.log",
+      "python3 - <<'E' p='notes/cost-audit-23-dec.md'; s=open(p).read() s=s.rstrip('\\n'",
+      "",
+      185
+     ],
+     [
+      137,
+      "other",
+      "shared:costwatch.py",
+      "notes/*.md .claude/hooks/costwatch.py /home/user/Animation-/notes/ledger/app-che",
+      "WEEK_USD[^|]{0,160}",
+      "",
+      1421
+     ],
+     [
+      139,
+      "other",
+      "shared:costwatch.py",
+      "notes/ledger/app-check.tsv .claude/hooks/costwatch.py",
+      "^#",
+      "",
+      1903
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -5; git log --oneline origin/claude/gracious-knuth-2jc6v5.",
+      "",
+      741
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "/.claude/projects/*/*.jsonl /home/user/Animation-/notes/ledger/",
+      "unifiedWindows|seven_day|\"utilization\"",
+      "",
+      7271
+     ],
+     [
+      143,
+      "other",
+      "shared:ledger.py",
+      "/.claude/backups/* /root/.claude/projects/*/*.jsonl source/ledger.py notes/ledge",
+      ".{0,80}(unifiedWindows|seven_day|utilization).{0,160}",
+      "",
+      8087
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "notes/ledger/ source/*.py",
+      "^#|^\\*\\*|^- \\*\\*",
+      "",
+      3854
+     ],
+     [
+      145,
+      "other",
+      "film notes",
+      "notes/coplifting.md notes/archive/coplifting-notes.md notes/vetoed.md notes/arch",
+      "^\\| *[0-9]+ *\\|",
+      "",
+      2907
+     ],
+     [
+      146,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/dumbsday-v2.md",
+      "^\\| *[0-9]+ *\\|",
+      "",
+      12150
+     ],
+     [
+      147,
+      "other",
+      "shared:satire_template.py",
+      "notes/dumbsday-lessons.md notes/next-jobs.md guides/kit-catalogue.md notes/audit",
+      "front door|one engine|describe|people from a description|storyfile|people-file|s",
+      "",
+      9833
+     ],
+     [
+      148,
+      "other",
+      "film notes",
+      "notes/model-test/opus-stages.md notes/next-jobs.md notes/*.md guides/*.md .claud",
+      "haiku|explore helper|search helper|helper (chat|agent)|sub-?agent",
+      "",
+      8487
+     ],
+     [
+      149,
+      "other",
+      "shared:catalogue.py",
+      "notes/patriot-christmas.md guides/kit-catalogue.md source/catalogue.py source/ki",
+      "^|",
+      "",
+      15567
+     ],
+     [
+      150,
+      "other",
+      "other",
+      "",
+      "^\\| *[0-9]+ *\\| *([0-9sS]|all|shot|cast|line|whole|-|[a-z])",
+      "",
+      5391
+     ],
+     [
+      152,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/ledger/dumbsday.md notes/dumbsday-lessons.md n",
+      "11 done|\\*\\*11|fix 11",
+      "",
+      4704
+     ],
+     [
+      153,
+      "other",
+      "film notes",
+      "guides/job-packs.md guides/film-quality-rules.md notes/proposals/README.md",
+      "would have (caught|prevented)|replay|pays? back",
+      "",
+      475
+     ],
+     [
+      159,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md",
+      "most repeated note I found|I found nothing that checks",
+      "",
+      152
+     ],
+     [
+      161,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md",
+      "^- \\*\\*[F-I]\\.",
+      "",
+      2768
+     ]
+    ]
+   },
+   "notes_auto": 4
+  }
+ ],
+ "checks": {}
+}

@@ -38,6 +38,7 @@ def cast():
     if not _C:
         install_circle_hands(B)
         B.SS = 1
+        B.SMOOTH[0] = True                            # lines that keep still (note 32)
         import patriots5_cast as P5                   # hangs The Patriot's own head under the balaclava
         P5.install()
         _C.update(P.install(P.load(FILM)))
