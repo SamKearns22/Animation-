@@ -14,6 +14,7 @@ MAP
   allowance_as_narrow() ...... 8: an allowance waives only the parts Sam's own words name (moveplan.Allowance)
   no_send_without_gate() ..... 9: a clip of a recorded complex move is not sendable without its every-frame gate
   aim_not_mirrored_front_on() 10: held3d aims a fist where the drawing puts it, front on (views.drawn_snap)
+  look_goes_the_way_the_picture_needs()  eyes meant for somebody on our left go left, however he is turned (views.screen_look)
 """
 import math
 import os
@@ -323,6 +324,25 @@ def no_send_without_gate():
     finally:
         M._path = keep
     return bool(ungated) and not gated and not old, f'no gate: {ungated}; gated clean: {gated or "sendable"}'
+
+
+@test
+def look_goes_the_way_the_picture_needs():
+    """Patriot Christmas note 19 (Sam, 23 Dec: "the Patriot doesn't look at Santa much"): facing left is the right-facing drawing
+    mirrored, and the pupils went with it, so every look at Santa on his own side was drawn looking away. Through views.screen_look
+    the pupils go our left for -1 and our right for +1 at every turn; the raw number went the wrong way when mirrored."""
+    import patriot_christmas_cast as C
+    import views as V
+
+    def off(yaw, head, want, fix=True):
+        sp, j = C.who('patriot', look=V.screen_look(want, yaw, head) if fix else want, wide=1.0)
+        img = C.B.canvas((255, 255, 255))
+        d = V.person(img, C.B.Cam(1.0, 540, 960), 540, 700, 1.0, sp, 0.0, yaw, j, head_yaw=head)['_drawn']['eyes']
+        return sum(e['off'][0] for e in d) / len(d)
+    for yaw, head in ((0, None), (-45, None), (-45, 0), (0, -45), (45, None)):
+        assert off(yaw, head, -1.0) < off(yaw, head, 1.0) - .1, (yaw, head)
+    assert off(-45, None, -1.0, False) > off(-45, None, 1.0, False), 'the raw look is no longer mirrored: screen_look must go'
+    return True, 'eyes go our left and our right as asked, at five turns'
 
 
 @test

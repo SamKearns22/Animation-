@@ -120,6 +120,17 @@ def drawn_snap(yaw):
     return deg, (False if deg in (0, 180) else mirror)
 
 
+def screen_look(look, yaw, head_yaw=None):
+    """The `look` to write in a person's spec so that their pupils go the way the PICTURE needs: look here is -1 our left .. +1
+    our right, whoever they are and whichever way they face. A person facing left is the right-facing drawing mirrored (the head
+    by its own yaw, a front head by its body's), and the pupils were mirrored with it: every look at somebody on their own side
+    came out looking away (Patriot Christmas note 19, Sam, 23 Dec: "the Patriot doesn't look at Santa much")."""
+    mirror = drawn_snap(yaw)[1]
+    if head_yaw is not None and snap(head_yaw)[0] != 0:
+        mirror = snap(head_yaw)[1]
+    return -look if mirror else look
+
+
 RAISED_OVER = True     # a hand raised in front of the face is drawn over the head (chat 8; kittests switch it off)
 ARM_EDGE, ARM_EDGE_COLOUR = 5, (128, 134, 150)   # j['arm_front']: the pale edge (px filter size) round an arm drawn over the head
 RAISED_HAND_R = 26     # the house circle hand's radius: a raised hand overlapping the head's edge counts as over it

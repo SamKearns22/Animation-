@@ -18,6 +18,7 @@ The Patriot: "Out of the way. Move, traitors. This is important."
 - Santa, as we arrive: smiling for the next child, then he sees what is coming.
 
 **Shot 2: front on, wide: Santa, chair, tree, presents, employee**
+(Sam, 23 Dec: "I want shot one to two to be a continued shot": no cut from shot 1; the camera pushes in as he runs and leaps.)
 The leap (no words)
 - The Patriot: one long, graceful leap from the left; lands sitting sideways across Santa's lap, like a small child.
 - Santa: folds with a big "oof"; the chair rocks.
@@ -116,7 +117,7 @@ A worried glance between them (no words)
 - Laugh: "I love it", after all that dread.
 - Move: hugs it to his chest on "love".
 
-**Shot 12: front on, all three**
+**Shot 12: front on, all three; closer on Santa for the last line** (Sam's Y, 23 Dec)
 Santa: "Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap."
 - Wants: his legs back.
 - Feels: sheer relief and joy up to "little boy"; then cross and quite firm (Sam, 23 Dec: "He gets cross at the end, quite firm").
