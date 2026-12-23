@@ -47,3 +47,8 @@ No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 9 t
 3. Set it down facing the right way, `push` the poses, `retime` so the strong pose is held and the change is quick.
 4. `join` it to what comes before; add the face, the fingers and what is held; `fit` plants the feet.
 5. Lay the strip under the real one (`beside`), look, and only then film it. No recording: `pose` key poses, starting from a real move's last drawing.
+### Blind test (chat 2, 23 Dec): 18 of 20 named from the strips, before the key was opened
+- **Missed 1:** row 1, the laugh: I wrote "a heavy man dancing at a party, arms up, sways, bows over" (arms overhead read as dancing).
+- **Half, counted as missed:** row 5, the stagger back from a hit: I wrote "startled, recoils, then walks on; could be pushed or hit". Nothing shows the blow, and the end reads as a walk.
+- **Right but unsure:** row 2, joy ("dancing or jumping for joy, unsure which"). Row 3: named the slip and the fall, not that a ball did it.
+- Right and sure: sly, heavy, fury, climb, sad, stop, leap, spin ("a dance with a turn on one leg"), fear, dive, point, get up, trip, sit, throw, kick.
