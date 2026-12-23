@@ -1,7 +1,8 @@
 # Human body kit, chat 12 (Opus, high): what to do (written by chat 11, 23 Dec)
 **First:** fetch claude/create-claude-md-oe8z4g and claude/body-kit-11; make claude/body-kit-12 from the main line and merge claude/body-kit-11 if the main line does not hold it yet.
 **Read:** notes/body-kit.md ("Where things stand", Sam's words, stage 7, Ending 2, the Notes table); guides/satire.md "The look"; the MAPs of source/blocks_folk.py, blocks_bouts.py, blocks_dance.py, blocks_crowd.py; guides/job-packs.md "A tool job".
-**Waiting:** Sam's answer to the numbered clip 39 to 50 (animations/body-kit-stage6c.mp4, sent 23 Dec by chat 11, session_01J1JB7VvFpVjxUpBZocjmCW). His notes come first; a Y closes stage 6.
+**Sam's Y (23 Dec, "Y all")** to the numbered clip 39 to 50 (animations/body-kit-stage6c.mp4): stage 6 is closed.
+**In this order:** the benches' front row (below), then faster heads (below), then the job. The next numbered picture for Sam is 51.
 **The job:** stage 7: one front door (people files and source/satire_template.py draw these people for new films with nothing extra to set), kit tests, catalogue and guides; finished films' test frames unchanged; then the full kit check once, `--work-done "body-kit"`. Then open the House of Commons chat (Ending 2; `blocks_crowd.seats` is its backbench crowd).
 **Also (passed on by chat 10; I have not seen Sam's own words):** make heads draw faster with the look unchanged. The Dumbsday chat (session_01J1JB7XNA5KaU5by7sqH9kP) reports his Y, 23 Dec: check it in that chat's saved messages first. Measurements and ideas: notes/body-kit.md, "Drawing time, MEASURED"; the crowd's reuse of heads (`blocks_flat.HEADS`) is a start. Compare pictures before and after.
 **Known fault, told to Sam with the clip:** in 50 the front row on the benches looks half stood up (seen from the front the thighs are too short in the drawing for people sat: `blocks_crowd._sat`, `blocks_flat._legs`); mend it before the House of Commons.
