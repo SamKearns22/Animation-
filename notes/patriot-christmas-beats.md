@@ -104,7 +104,7 @@ The Patriot: "It says dickhead on it."
 - Laugh: the silence, then the word and the flat reading together.
 - Move: the eyes narrow in the silence; he turns the balaclava round to us on "it says", so the word is square to us on "dickhead".
 
-**Shot 10: close on The Patriot, Santa beside him** (Sam, 23 Dec: "he needs to slowly stare and get angry at Santa instead before becoming delighted"; it took the worried glance's place)
+**Shot 10: on from shot 9 with no cut, the camera closing in slowly** (Sam, 23 Dec: "a smoother transition"; Sam, 23 Dec: "he needs to slowly stare and get angry at Santa instead before becoming delighted"; it took the worried glance's place)
 He lowers the balaclava to his lap, the word still to us, and turns to Santa. He stares (no words)
 - Wants: to know if he has just been insulted.
 - Feels: suspicion, then anger that climbs in three steps until his face is red.
@@ -121,7 +121,7 @@ He lowers the balaclava to his lap, the word still to us, and turns to Santa. He
 - Move: hugs it to his chest on "love".
 
 **Shot 12: front on, all three; closer on Santa for the last line** (Sam's Y, 23 Dec)
-Santa: "Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap."
+Santa: "Ho ho ho! I am glad you like it, little boy. Now, get the fuck off of my lap."
 - Wants: his legs back.
 - Feels: sheer relief and joy up to "little boy"; then cross and quite firm (Sam, 23 Dec: "He gets cross at the end, quite firm").
 - Laugh: the last sentence.

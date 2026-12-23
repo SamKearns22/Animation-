@@ -56,6 +56,14 @@ def tap():
                         GOT[0][(OWN[0], _name, tuple(chain))] += 1
                 return _old(self, *a, **k)
             setattr(pen, name, new)
+    import places as PL
+
+    def alone(img, desc, view, cam, t, actors, **k):     # the people alone, far to near: the place stands still, and it is half the time
+        for q in sorted(actors, key=lambda q: -q[0]):
+            q[1](img)
+    PL.paint_with = alone
+    import solid_seat
+    solid_seat.draw = lambda *a, **k: None              # seated legs are one solid picture (three quarters of the time), not strokes: not checked here
     person = V.person
 
     def one(img, cam, x, y, s, sp, *a, **k):
@@ -82,18 +90,20 @@ def pops(a, b):
 
 
 def _shot(q):
-    name, s, every = q
+    name, s, every, i0, i1 = q
+    import cv2
+    cv2.setNumThreads(1)
     mod = importlib.import_module(name)
     tap()
     _, t0, t1 = next(x for x in mod.SHOTS if x[0] == s)
-    n = int(round((t1 - t0) * 12))
     was, out = None, []
-    for i in range(0, n, every):
+    for i in range(i0, i1, every):
         t = t0 + i / 12 + 1e-3
         now = strokes(lambda: mod.picture(t))
         if was is not None:
             out += [(s, round(t - t0, 2), *p) for p in pops(was, now)]
         was = now
+    assert was, f'popcheck: shot {s}: no stroke was seen, so nothing was checked'
     return out
 
 
@@ -101,8 +111,17 @@ def film(name, shots=None, every=1):
     from multiprocessing import Pool
     mod = importlib.import_module(name)
     ids = shots or [s for s, _, _ in mod.SHOTS]
+    todo = []
+    for s, a, b in mod.SHOTS:
+        n = int(round((b - a) * 12))
+        if s in ids:                                    # in short runs, each beginning on the last drawing of the one before
+            todo += [(name, s, every, i, min(n, i + 10 * every + 1)) for i in range(0, max(1, n - every), 10 * every)]
     with Pool(4) as p:
-        return [r for rs in p.imap(_shot, [(name, s, every) for s in ids], 1) for r in rs]
+        got = []
+        for i, rs in enumerate(p.imap(_shot, todo, 1)):
+            got += rs
+            print(f"PROGRESS {100 * (i + 1) // len(todo)}%", file=sys.stderr, flush=True)
+        return got
 
 
 def told(rows):
