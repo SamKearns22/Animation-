@@ -1,12 +1,11 @@
-# flatclip.py OUT.mp4 [WHO]  : the stage 4b clip. Top: the flat person. Bottom: the solid one, same move, same moment.
-# flatclip.py OUT.jpg shot:picture ... : single pictures of it, to look at first
-import sys, os, subprocess, tempfile
+# flatclip.py : the moves turn and aside, and ready() (a person's move laid flat), used by the other sheets here. one() draws the flat person above the solid one.
+# Its own clip (Burnham, 23 Dec) was replaced by sevenclip.py, which draws through film_engine.render.
+import sys, os
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', '..', '..', 'source'))
 import cv2; cv2.setNumThreads(1)
 import numpy as np, blocks_reel as RL, blocks_moves as M, blocks_body as B, blocks_flat as FL
 from scipy.ndimage import gaussian_filter1d
 from PIL import Image, ImageDraw, ImageFont
-from multiprocessing import get_context
 S = (1080, 675); TALL = 2.12
 WALL, GROUND = (222, 214, 200), (188, 178, 162)
 
@@ -69,32 +68,3 @@ def one(a):
     d = ImageDraw.Draw(im); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34)
     for y, t in ((22, 'NEW: flat drawings'), (S[1] + 22, 'BEFORE: solid body')): d.text((28, y), t, font=f, fill=(40, 36, 36))
     d.rectangle((0, S[1] - 2, S[0], S[1] + 2), fill=(40, 36, 36)); im.save(out, **({'quality': 93} if out.endswith('jpg') else {})); return out
-
-
-def job(R, i, out):
-    F, G, x, Js, pr, cam, wav, C = R
-    return G[i], x[i], Js[i], (pr(i) if callable(pr) else pr) or [], cam(i), C, out
-
-
-if __name__ == '__main__':
-    out = sys.argv[1]
-    with tempfile.TemporaryDirectory() as T:
-        if out.endswith('.jpg'):
-            V = dict((s[0], s[1]) for s in SHOTS); want = [q.split(':') for q in sys.argv[2:]]
-            R = {n: ready(n, V[n]) for n in dict.fromkeys(q[0] for q in want)}
-            with get_context('fork').Pool(4) as po: r = po.map(one, [job(R[n], int(i), f'{T}/{k}.png') for k, (n, i) in enumerate(want)])
-            I = [Image.open(q).convert('RGB') for q in r]; n = min(4, len(I)); o = Image.new('RGB', (720 * n, 900 * -(-len(I) // n)))
-            for k, i in enumerate(I): o.paste(i.resize((720, 900), Image.LANCZOS), (k % n * 720, k // n * 900))
-            o.save(out, quality=92); sys.exit()
-        jobs, wavs, k = [], [], 0
-        for mv, view, a, b in SHOTS:
-            R = ready(mv, view); b = min(b, len(R[0])); n = len(range(a, b, 2))
-            for i in range(a, b, 2): jobs.append(job(R, i, f'{T}/{k:05d}.png')); k += 1
-            q = f'{T}/{len(wavs)}.wav'; src = ['-i', R[6]] if R[6] else ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono']
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', *src, '-af', f'atrim={a / 24}:{b / 24},asetpts=PTS-STARTPTS,apad=whole_dur={n / 12}', '-t', str(n / 12), '-ar', '44100', '-ac', '1', q], check=True); wavs.append(q)
-        print('drawings', k, flush=True); said = 0
-        with get_context('fork').Pool(4) as po:
-            for n, _ in enumerate(po.imap(one, jobs, chunksize=2), 1):
-                if n * 4 // k > said: said = n * 4 // k; print(f'PROGRESS {said * 25}%', flush=True)
-        open(f'{T}/w.txt', 'w').write(''.join(f"file '{q}'\n" for q in wavs))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '12', '-i', f'{T}/%05d.png', '-f', 'concat', '-safe', '0', '-i', f'{T}/w.txt', '-c:a', 'aac', '-r', '24', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', out], check=True); print('done', out)
