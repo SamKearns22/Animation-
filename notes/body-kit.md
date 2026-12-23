@@ -8,7 +8,7 @@
 - **Sam's pick (23 Dec): the thinnest line**, "Thinnest is superior by far": `blocks_flat.PEN = .5`, bodies and faces. With it, as in the picture he picked: fine forehead lines show, and glasses frames are finer.
 - **Sam on the arms (23 Dec): "Y for now."** The twinkle on dark suits is fixed in source/house_look.py (no light edge between dark cloth and the same dark cloth).
 - **The clip of all seven is drawn and sent (animations/body-kit-seven.mp4, 14 s), waits for his Y.** Its clipping check could not run (no cover drawing in sevenclip.py); looked at by eye.
-- **Dumbsday's heroes are being built in parallel chats** (notes/dumbsday-flat-plan.md: A, B, C2, D, E; each reports to chat 5, session_01J1JB7WYVf27PCbzA7vbgws). Sam picked 2: no deadline, no final with the old people. **Next:** gather them, one sheet of all ten and Doom beside today's for his Y, then the animatic.
+- **Dumbsday's heroes are being built in parallel chats** (notes/dumbsday-flat-plan.md: A, B, C2, D, E; each reports to chat 6, session_01J1JB7WNBJK5gTzxY3Y1c1t). Sam picked 2: no deadline, no final with the old people. **Next:** gather them, one sheet of all ten and Doom beside today's for his Y, then the animatic.
 - **Order (Sam, 23 Dec: "1."):** only what Dumbsday V2 needs, then its prompt, then the rest of the kit. The list: "What Dumbsday V2 needs", below.
 - **Not yet flat (learn first):** a fast spin, a stagger, a stumble, rising from a chair facing us, arms folded or to the face, props in a hand; a cape or robe in a fall, a lie-down or a fight.
 - The handover for another account (notes/body-kit-handover-other-account.md) is not in use: Sam chose this account.
