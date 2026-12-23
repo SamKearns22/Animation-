@@ -9,11 +9,11 @@
   (its notes say "never finishes": that was the second drawing of 934 frames, 6-9 s each; the next animatic keeps the record itself).
 - **Next (Opus, medium; chat 2):** build F, then G, then H, one at a time, each proven before the next. Then I in its own chat with its own plan, only once the body kit is
   finished. The full kit check (`--work-done "cost cutting job"`) runs once, in the last chat.
-- **Needs Sam:** one number, asked 23 Dec by chat 1: the weekly percentage his usage screen shows for account A, with the time he looked, to set beside the meter's reading.
+- **Needs Sam:** nothing. **The meter matches his screen** (23 Dec, 23:08 UTC, account A: he said "This account is 69%"; our last reading, 22:35, was 69%).
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
 ## Sam's words
-- 23 Dec, to F, G, H and I (asked as questions 1 to 4) and to "what does your usage screen say? The meter read 67% at 9:35pm": "Y to all". So F to I are agreed; G replaces his N of 18 Dec. He gave no number, so the meter is NOT yet matched to his screen: ask once when A works.
+- 23 Dec, to F, G, H and I (asked as questions 1 to 4) and to "what does your usage screen say? The meter read 67% at 9:35pm": "Y to all". So F to I are agreed; G replaces his N of 18 Dec. He gave no number, so it was asked again; answered 23 Dec 23:08 UTC: "This account is 69%" (the meter read 69%: matched).
 - 23 Dec: "Real cost measures in the past have proven consistently inaccurate in terms of actual spend and predicted costs, this is my concern"
 - 23 Dec, to the five questions: "Yes that would all be fine but please note I have a few different accounts working on the films and they all need to maintain an accurate record." Then:
   "Most of your points have been about cost tracking rather than cost reduction by making tools processes and information more intelligent and capable"
