@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate ?% of a week; spent 32.6%; 17 chats, 0 rounds, 19 notes, 0 repeated.**
+**Estimate ?% of a week; spent 36.12%; 18 chats, 0 rounds, 19 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
@@ -25,6 +25,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-23 | 3fd50a7f | est | sonnet | auto |  | 0.1 |  | 0 | 0 |
 | 2026-12-23 | 28adb58c | est | opus | auto |  | 0.68 |  | 1 | 0 |
 | 2026-12-23 | 330089eb | est | opus | auto |  | 2.28 |  | 0 | 0 |
+| 2026-12-23 | SVNv8zKL | app | opus | process |  | 3.52 | 12.87 | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-23 783d7c50 (process): 57 steps, history 395k at the end; Claude's words (thinking and writing) 36.8%, tool search 21.4%, renders 15.7%, pictures 8%, start-up reading 6.9%, messages and reminders 4.6%, whole-file .py read 3.7%, small shell commands (listing, moving, copying) 1.1%, reading kit code 0.9%, reading chat records 0.5%, app tools (chats, files sent) 0.3%, page.py 0.2%
@@ -44,6 +45,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-23 3fd50a7f (auto): 10 steps, history 60k at the end; start-up reading 56.7%, Claude's words (thinking and writing) 18.5%, tool search 5.9%, routine 5.3%, start-up and handover tools 4.5%, app tools (chats, files sent) 3.6%, messages and reminders 3.2%, reading guides 1.3%, tool lookups 1.1%
 - 2026-12-23 28adb58c (auto): 50 steps, history 167k at the end; Claude's words (thinking and writing) 23.6%, tool search 19.9%, start-up reading 19.5%, messages and reminders 15.4%, reading chat records 8%, app tools (chats, files sent) 7%, pictures 4.6%, small shell commands (listing, moving, copying) 1.7%, tool lookups 0.2%
 - 2026-12-23 330089eb (auto): 52 steps, history 402k at the end; Claude's words (thinking and writing) 36.8%, tool search 25.1%, pictures 15.5%, renders 11%, messages and reminders 4.9%, start-up reading 4.6%, reading notes 1.5%, app tools (chats, files sent) 0.4%, running checks and tools 0.2%, tool lookups 0.1%
+- 2026-12-23 SVNv8zKL (process): 112 steps, history 189k at the end; Claude's words (thinking and writing) 32.1%, tool search 24.9%, pictures 15.3%, start-up reading 10.7%, messages and reminders 7.8%, renders 4.5%, reading chat records 0.9%, small shell commands (listing, moving, copying) 0.8%, running checks and tools 0.7%, whole-file .py read 0.5%, reading kit code 0.5%, page.py 0.4%, app tools (chats, files sent) 0.4%, tool lookups 0.3%, start-up and handover tools 0.1%, reading notes 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-23 783d7c50 (process): Claude's words 34.1%, new writes 32.4%, carried history 23.9%, start-up floor 9.6%. Biggest origins: Claude's words 51.2%, result: tool search 21.3%, start-up floor 9.6%. Leftover 0%
@@ -63,9 +65,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-23 3fd50a7f (auto): start-up floor 65.4%, Claude's words 16.6%, new writes 16.2%, carried history 1.7%. Biggest origins: start-up floor 65.4%, Claude's words 21.3%, result: other 8.6%. Leftover 0%
 - 2026-12-23 28adb58c (auto): new writes 38.5%, start-up floor 21.8%, carried history 21.6%, Claude's words 18.1%. Biggest origins: Claude's words 26.4%, start-up floor 21.8%, messages and reminders 17.2%. Leftover 0%
 - 2026-12-23 330089eb (auto): Claude's words 35.2%, new writes 34.1%, carried history 24%, start-up floor 6.7%. Biggest origins: Claude's words 53%, result: tool search 22.6%, result: pictures 8.1%. Leftover 0%
+- 2026-12-23 SVNv8zKL (process): new writes 34.3%, Claude's words 28.8%, carried history 22.6%, start-up floor 14.3%. Biggest origins: Claude's words 42.9%, result: tool search 18.4%, start-up floor 14.3%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 23% of the film (7.55% of a week over 17 chats: start 6.66, re-learning 0.89; 0.44% a chat; step-1 context re-read is 8% of a chat on average); checked against the app on 1 chats: measured 2.36% vs app 1.55% (+52%).
+A new chat's start and re-learning cost 22% of the film (7.98% of a week over 18 chats: start 7.03, re-learning 0.95; 0.44% a chat; step-1 context re-read is 8% of a chat on average); checked against the app on 2 chats: measured 5.27% vs app 5.07% (+4%).
 - 2026-12-23 783d7c50: step-1 context 46k; first real work at step 17 (0.75% of a week); read before it: source/blocks_body.py 16.3k, source/blocks_face.py 15.8k, /tmp/patbare.png 3.2k, source/patriots5_cast.py 2.7k, notes/body-kit.md 2.4k, notes/blocks-body.md 2.4k
 - 2026-12-23 92d5a1f2: step-1 context 45k; first real work at step 11 (0.38% of a week); read before it: source/blocks_face.py 8.1k, source/blocks_body.py 7.6k, source/blocks_wear.py 5.5k, notes/body-kit.md 3k, /tmp/bk/b.jpg 1.7k, notes/learn/body-kit/seven-so-far.jpg 1.6k
 - 2026-12-23 7032a6a7: step-1 context 46k; first real work at step 17 (0.62% of a week); read before it: source/blocks_body.py 10.2k, guides/figure-rig.md 5.1k, notes/body-kit.md 3.8k, source/blocks_wear.py 3.5k, guides/job-packs.md 3k, source/blocks_face.py 3.1k
@@ -83,3 +86,4 @@ A new chat's start and re-learning cost 23% of the film (7.55% of a week over 17
 - 2026-12-23 3fd50a7f: step-1 context 46k; first real work at step None (None% of a week); read before it: guides/film-quality-rules.md 0.7k
 - 2026-12-23 28adb58c: step-1 context 46k; first real work at step 25 (0.31% of a week); read before it: source/dumbsday_v2_flat.py 3.2k, story/dumbsday-v2-flat-moves.txt 2.3k, /tmp/cy.jpg 1.6k
 - 2026-12-23 330089eb: step-1 context 46k; first real work at step 13 (0.45% of a week); read before it: source/blocks_flat.py 23.5k, guides/job-packs.md 7.3k, notes/body-kit.md 7.2k, source/blocks_body.py 4.2k, source/blocks_moves.py 2.8k, guides/satire.md 1.7k
+- 2026-12-23 SVNv8zKL: step-1 context 44k; first real work at step 14 (0.37% of a week); read before it: notes/body-kit.md 2.6k, source/blocks_body.py 2.7k, source/handover.py 2.2k, source/blocks_shapes.py 2.2k, source/blocks_flat.py 1.7k, /home/user/Animation-/animations/body-kit-gestures.jpg 1.6k

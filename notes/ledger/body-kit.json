@@ -9658,6 +9658,182 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "SVNv8zKL",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7a3eSQv2vDSVNv8zKL",
+   "src": "app",
+   "usd": 12.87,
+   "cost": 3.52,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 112,
+   "hist_k": 189,
+   "kinds": {
+    "tool search": 24.9,
+    "whole-file .py read": 0.5,
+    "page.py": 0.4,
+    "renders": 4.5,
+    "pictures": 15.3,
+    "reading chat records": 0.9,
+    "start-up and handover tools": 0.1,
+    "running checks and tools": 0.7,
+    "reading notes": 0.1,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "reading kit code": 0.5,
+    "app tools (chats, files sent)": 0.4,
+    "tool lookups": 0.3,
+    "Claude's words (thinking and writing)": 32.1,
+    "start-up reading": 10.7,
+    "messages and reminders": 7.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 96,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 12,
+    "pictures": 54,
+    "other": 26
+   },
+   "split": {
+    "usd": 10.6595,
+    "total": 10.6595,
+    "floor_k": 44,
+    "blocks": {
+     "new writes": 34.3,
+     "Claude's words": 28.8,
+     "carried history": 22.6,
+     "start-up floor": 14.3
+    },
+    "origins": {
+     "Claude's words": 42.9,
+     "result: tool search": 18.4,
+     "start-up floor": 14.3,
+     "result: pictures": 11.0,
+     "messages and reminders": 10.4,
+     "result: other": 1.7,
+     "result: page.py": 0.7,
+     "result: renders": 0.4,
+     "result: whole-file .py read": 0.2
+    },
+    "named": {
+     "writing code": 20.6,
+     "start-up reading (rules, tools, first files)": 14.3,
+     "thinking": 13.9,
+     "looking at pictures": 11.0,
+     "reading kit code": 9.5,
+     "our hooks (start-up, checks after each step)": 8.3,
+     "reading notes": 5.4,
+     "commands": 5.2,
+     "running checks and tools": 2.8,
+     "writing notes": 2.3,
+     "start-up and handover tools": 1.5,
+     "the app's notices and reminders": 1.1,
+     "background-job notices": 0.9,
+     "reading chat records": 0.9,
+     "messages to Sam": 0.8,
+     "reading guides": 0.4,
+     "renders": 0.4,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "helper and chat prompts": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 14,
+    "work_pct": 0.37,
+    "reads": [
+     [
+      "notes/body-kit.md",
+      2.6,
+      0.0488
+     ],
+     [
+      "source/blocks_body.py",
+      2.7,
+      0.0475
+     ],
+     [
+      "source/handover.py",
+      2.2,
+      0.0416
+     ],
+     [
+      "source/blocks_shapes.py",
+      2.2,
+      0.0403
+     ],
+     [
+      "source/blocks_flat.py",
+      1.7,
+      0.0296
+     ],
+     [
+      "/home/user/Animation-/animations/body-kit-gestures.jpg",
+      1.6,
+      0.0292
+     ],
+     [
+      "notes/learn/body-kit/stage6.py",
+      1.2,
+      0.0218
+     ],
+     [
+      "notes/learn/body-kit/posesheet.py",
+      1.2,
+      0.0218
+     ],
+     [
+      "source/blocks_skirts.py",
+      1.1,
+      0.0194
+     ],
+     [
+      "source/kittests_health.py",
+      0.8,
+      0.0137
+     ],
+     [
+      "notes/body-kit-chat10.md",
+      0.7,
+      0.0136
+     ],
+     [
+      "notes/learn/body-kit/shapes.py",
+      0.6,
+      0.0102
+     ],
+     [
+      "guides/satire.md",
+      0.5,
+      0.009
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.009
+     ],
+     [
+      "guides/figure-rig.md",
+      0.5,
+      0.0089
+     ],
+     [
+      "notes/learn/body-kit/heads.py",
+      0.0,
+      0.0004
+     ]
+    ],
+    "base_pct": 8.4
+   }
   }
  ],
  "checks": {}
