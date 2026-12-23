@@ -14,12 +14,12 @@ def stand(a):
     S=FL.Sheet(SZ,(0,.92),SZ[1]/2.05); G=FL.flat(who,f,FL.plan(who,[f])[0]); FL.shadow(S,G); return FL.person(S,G).done()
 def one(a):
     mv,who,i,vw=(a+':').split(':')[:4]; i=int(i); vw=vw or None; d,w,m,F,pr=RL.ready(mv,who); sz=(520,800)
-    p=FL.plan(who,F,view=vw)[i]; G=FL.flat(who,F[i],p); S=FL.Sheet(sz,(G['J']['P'][0],.90),sz[1]/2.0); FL.shadow(S,G)
+    G=FL.track(who,F,view=vw)[i]; S=FL.Sheet(sz,(G['J']['P'][0],.90),sz[1]/2.0); FL.shadow(S,G)
     if mv=='sit': seat(S,who,F,vw)
     a=FL.person(S,G).done()
     b=np.array(B.small(M._pic(RL.cams(dict(d,tall=2.0,travel=1),F,sz)(i),[M.loosen(who,F[:i+1])[i]],pr(i) if callable(pr) else (pr or []),None))); return np.vstack([a,b])
 def seat(S,who,F,vw=None):
-    P=FL.plan(who,F,view=vw); k=int(np.argmin([f['root'][1] for f in F])); G=FL.flat(who,F[k],P[k]); FL.chair(S,G['hipR'][0]+.03*G['face'],G['hipR'][1]-.105*G['k'],G['face'],front=not G['side'])
+    k=int(np.argmin([f['root'][1] for f in F])); G=FL.track(who,F,view=vw)[k]; FL.chair(S,G['hipR'][0]+.03*G['face'] if G['side'] else (G['hipR'][0]+G['hipL'][0])/2,G['hipR'][1]-.086*G['k'],G['face'],front=not G['side'])
 if __name__=='__main__':
     c,out=sys.argv[1:3]
     with ProcessPoolExecutor(4) as ex:

@@ -162,7 +162,7 @@ def _check_frame(i):
 
 def _turn_frame(t):
     import posecheck
-    fs = [f for f in probe(t, _draw(_FILM))[1][5] if f['kind'] == 'turned from the lens']
+    fs = [f for f in probe(t, _draw(_FILM))[1][5] if f['kind'] in ('turned from the lens', 'a solid body')]
     return fs, sorted(posecheck.HIT)
 
 

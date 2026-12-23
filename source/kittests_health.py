@@ -732,6 +732,50 @@ def drawn_angle_every_film():
 
 
 @test
+def body_kit_read_by_rule_38():
+    """Rule 38 reads the body kit's people (Sam, 23 Dec: "we use 2D over 3D unless when a shot absolutely demands it"; until then its checks read
+    only views.py people, so a solid body passed unseen). A solid person is a fault, front on or not, until SOLID_OK gives its shot and reason; one
+    turned 45 degrees is also flagged as turned; a flat one, front on, is clean; a flat one drawn from the side needs THREE_QUARTER_OK like anyone;
+    and a flat person is only ever drawn square on, whichever way the move faces."""
+    import blocks_body as BB
+    import numpy as np
+    import blocks_flat as FL
+    import posecheck as P
+
+    class Film:
+        SHOTS = [('a', 0, 2)]
+        SHOT_MARKS = {'a': ['burnham']}
+        SOLID_OK = ()
+
+    def frame(yaw):
+        f = BB.frame()
+        f['R'] = np.einsum('ij,njk->nik', BB.Ry(yaw), f['R'])
+        return f
+
+    def solid(yaw):
+        BB.draw(BB.Cam.round((0, .92, 0), 0, 2.05, (60, 120)), [BB.joints('burnham', frame(yaw))])
+        return sorted(f['kind'] for f in P.take(1.0))
+
+    def flat(yaw):
+        f = frame(yaw)
+        p = FL.plan('burnham', [f])[0]
+        FL.person(FL.Sheet((60, 120), (0, .92), 58), FL.flat('burnham', f, p))
+        return p['view'], [q['kind'] for q in P.take(1.0)]
+    P.set_marks(Film)
+    P.take()
+    a, b, c, d = solid(0), solid(45), flat(20), flat(80)
+    Film.SOLID_OK = (('a', 'burnham', 'the camera circles him'),)
+    P.set_marks(Film)
+    e = solid(0)
+    Film.SOLID_OK = ()
+    P.set_marks(Film)
+    P.MARKS.clear()
+    ok = (a == ['a solid body'] and b == ['a solid body', 'turned from the lens'] and c == ('front', []) and d == ('right', ['turned from the lens'])
+          and not e)
+    return ok, f'solid front {a}; solid at 45 {b}; flat at 20 {c}; flat at 80 {d}; solid with a reason {e or "clean"}'
+
+
+@test
 def focus_front_heads():
     """C2 (front-on focus, Sam: Y to all, 19 Nov): the focus setting on both front heads (focus.py). At focus 0 every
     drawing is pixel for pixel what it is with the focus code taken out: Andy and Kemi on the house head, a Milburn
