@@ -1,0 +1,53 @@
+{
+ "film": "patriot-christmas",
+ "estimate": 26.0,
+ "chats": [],
+ "checks": {},
+ "stages": [
+  {
+   "name": "plan",
+   "pct": 1.4,
+   "done": null
+  },
+  {
+   "name": "learn",
+   "pct": 4.5,
+   "done": null
+  },
+  {
+   "name": "sets",
+   "pct": 2.3,
+   "done": null
+  },
+  {
+   "name": "cast",
+   "pct": 7.3,
+   "done": null
+  },
+  {
+   "name": "board",
+   "pct": 1.0,
+   "done": null
+  },
+  {
+   "name": "moves",
+   "pct": 4.0,
+   "done": null
+  },
+  {
+   "name": "animatic1",
+   "pct": 1.5,
+   "done": null
+  },
+  {
+   "name": "round",
+   "pct": 3.0,
+   "done": null
+  },
+  {
+   "name": "final",
+   "pct": 1.0,
+   "done": null
+  }
+ ]
+}
