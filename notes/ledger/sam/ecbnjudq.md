@@ -3,3 +3,12 @@
 ### 2026-12-23T07:27:03
 Please give me a plain words update on the work accomplished overnight and what differences I should see in our future films as a result
 
+### 2026-12-23T07:40:54
+The improvements are all noticeable and impressive. However, we have started to slip away from our house art style as a result. The faces you provided above of politicians, for example, are far more detailed and identifiable (good) but now a lot more 'AI generated' in terms of some of the detailing, which is a style that puts me off. I want to ensure we keep the 'Filmcow' art style despite the quality improvements, which is more deadpan, a little flatter, but still detailed enough to identify individuals.
+
+From now on practice on the following individuals: Andy Burnham, Kemi Badenoch, Nigel Farage, Thor, Harry Potter and Ron.
+
+See if you can blend your improvements to facial recognition into the existing art style some more.
+
+Tell me how you achieved the better movement/animation.
+
