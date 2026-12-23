@@ -1,0 +1,13 @@
+The solid room: patriot-christmas 28.38-37.38 s, 19 frames at 12 a second
+  THROUGH: RAN on 19 frames of 19; 76 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 19 frames of 19
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 10 frames of 19
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 19 frames of 19
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 86 cm (worst 86 cm, 19 frames)
+  29.88-29.88 s  LOOK     patriot reaches with handR while his face points 73 degrees away from it  [world-01.jpg]
+  29.88-34.38 s  LAYER    santa armR is drawn over patriot handR, who stands nearer the camera  [world-02.jpg]
+  30.38-30.38 s  LAYER    santa armR is drawn over patriot handL, who stands nearer the camera  [world-03.jpg]
+  32.38-32.38 s  LAYER    santa body is drawn over patriot handR, who stands nearer the camera  [world-04.jpg]
+  33.38-33.38 s  LAYER    santa armR is drawn over patriot handL, who stands nearer the camera  [world-05.jpg]
