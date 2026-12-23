@@ -90,12 +90,11 @@ def _discs(top, bot):
 
 def dd_armour(s, n):
     """The kit's armour with V2's three pairs of discs, the ridge and dark plates at the shoulders."""
-    m, top, gd = s['metal'], s['top'], s['guard']
+    m, top = s['metal'], s['top']
     D = [d for d in W.armour(s, n)]
     skin = [d for d in D[:3]]                               # the bare neck and its line
     back = [d for d in D if d.get('back')]
-    plate = [(n + .026, .479), (n + .026, .479), (n + .044, .464), (.122, .440), (.156, .405), (.36, .395), (.36, .395), (.36, .479), (.36, .479)]
-    F = [dict(p=q, c=gd, w=1) for q in (plate, mir(plate))]
+    F = []                                                  # the shoulder guard is the arm's own (s['guard']): it meets the breastplate in one line
     r0 = [(-.017, .438), (-.017, .438), (-.020, .30), (-.013, .10), (-.013, .10), (.013, .10), (.013, .10), (.020, .30), (.017, .438), (.017, .438)]
     F.append(dict(p=r0, c=dk(top, 1.28), w=.85))
     F += [dict(p=q, closed=0, w=.8) for q in ([(.020, .345), (.080, .325), (.150, .335)], mir([(.020, .345), (.080, .325), (.150, .335)]), [(.018, .235), (.075, .215), (.145, .225)], mir([(.018, .235), (.075, .215), (.145, .225)]))]
