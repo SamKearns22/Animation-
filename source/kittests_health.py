@@ -2506,6 +2506,19 @@ def flat_acts_touch_what_they_should():
     F = AC.act('kneel', 'm_average')['F'][:1]
     off = [dict(f, root=f['root'] + [0, d, 0]) for f in F for d in (.12, -.05)]                # (in the air the toes point down, so a small lift hardly shows)
     caught = low('m_average', off[:1]) > .015 and low('m_average', off[1:]) < -.030
+    import blocks_skirts as SK
+    bare = []
+    for w in ('d_full', 'd_slim', 'g_8', 'k_heavy'):                       # down on one knee in a skirt the raised thigh and its knee are under the cloth
+        G = AC.drawn(w, AC.act('kneel', w)['F'], 'right')[0]
+        S = FL.Sheet((420, 420), (G['J']['P'][0], .55), 300)
+        FL.person(S, G)
+        sd = max('LR', key=lambda q: G['kn' + q][0])
+        p, r = SK._path(G, sd)[:2]
+        m, q = G['skirt'], [p[i] + [0, r[i] * .7] for i in range(14, 44, 6)] + [G['kn' + sd] + [r[45] * .7, 0]]
+        z = m.shape[0] / S.H
+        if min(m[int(y * z), int(x * z)] for x, y in (S.pt(a) for a in q)) == 0:
+            bare.append(w)
+    bad += [f'bare thigh out of the skirt {w}' for w in bare]
     return not bad and not skid and abs(hand) < .012 and caught, f'off the floor or through it: {bad or "none"}; a planted foot sliding (cm a picture): {skid or "none"}; hands {hand * 100:.1f} cm over the table; lifted and sunk caught: {caught}'
 
 

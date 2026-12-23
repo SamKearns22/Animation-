@@ -250,6 +250,14 @@ def cloth(S, G):
     m = S.poly(out_)
     for i in range(n - 1):                                             # swept, so a fold over the knee never turns inside out
         S.poly(cv2.convexHull(np.array([A_[i], A_[i + 1], B_[i + 1], B_[i]], np.float32))[:, 0], m)
+    if side and G.get('act') and lift <= .5:                           # down on one knee the cloth goes over the raised thigh, however low the other knee is
+        for sd in 'LR':
+            th = B.unit(G['kn' + sd] - G['hip' + sd])
+            if th[0] * g > .45 and long_ > .33:
+                j = int((s['thigh'] / (s['thigh'] + s['shin']) + .15) * 89)   # and right over the knee, to where it hangs
+                m = m | S.tube(P[sd][0][:j], P[sd][1][:j] + ease)
+                q = P[sd][0][j - 1]
+                m = m | S.poly([P[sd][0][0], q, (q[0], max(B_[-1][1], q[1] - .30 * k)), (P[sd][0][0][0], B_[-1][1])])
     if lift > .5 and side:
         for sd in 'LR':                                                # each thigh is covered, the far one too
             j = int(long_ * 89)
