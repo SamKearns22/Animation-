@@ -1,8 +1,8 @@
 # The Patriot Christmas Special: shots and beats
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 23 Dec 2026 (with his answers 3, 5 and 6, written in below)
 
-About 70 seconds. Your script word for word. Reply Y, or fix any line.
+About 70 seconds. Sam's script word for word.
 
 **The place:** a shopping-centre grotto. A roped queue leads to a low red-carpeted stage. Santa's big red chair in the middle, the tree and presents on the left, the nervous employee at the back on the right.
 
@@ -13,7 +13,7 @@ The Patriot: "Out of the way. Move, traitors. This is important."
 - Notice: a grown man in a balaclava pushing in front of children.
 - Laugh: "traitors", said to a family holding shopping bags.
 - Move: a shoulder on "out of the way", an arm sweeping a dad aside on "move".
-- The queue: parents stagger by how hard they are hit and pull the children clear.
+- The queue (Sam, 23 Dec: "Everyone is angry, irritated or outraged, children are shocked, confused or upset"): parents stagger by how hard they are hit, pull the children clear, then glare after him: angry, irritated or outraged, each in their own way and time. The children: shocked, confused or upset, never amused.
 - Santa, as we arrive: smiling for the next child, then he sees what is coming.
 
 **Shot 2: front on, wide: Santa, chair, tree, presents, employee**
@@ -93,14 +93,14 @@ He tears the paper off in a hurry and holds up a folded black fabric.
 - Move: paper flying; the fabric lifted high on "brand new"; bouncing on Santa's lap on "balaclava".
 - Santa: winces at each bounce.
 
-**Shot 9: front on, the balaclava held up below his eyes**
-He lets it fall open: DICKHEAD, in bold Union Jack capitals. Silence.
+**Shot 9: front on, the balaclava held up below his eyes** (Sam, 23 Dec: he reads it, then turns it round to us)
+He lets it fall open facing himself; we see its plain black back. Silence as he reads. Then he turns it round to us: DICKHEAD, in bold Union Jack capitals.
 The Patriot: "It says dickhead on it."
 - Wants: to work out what it means.
 - Feels: suspicion.
-- Notice: the word, then his eyes narrowing above it.
-- Laugh: the silence, then the flat reading.
-- Move: none but the eyes.
+- Notice: his eyes narrowing above the plain black fabric, then the word.
+- Laugh: the silence, then the word and the flat reading together.
+- Move: the eyes narrow in the silence; he turns the balaclava round to us on "it says", so the word is square to us on "dickhead".
 
 **Shot 10: Santa, with the employee behind him on the right**
 A worried glance between them (no words)
@@ -118,8 +118,8 @@ A worried glance between them (no words)
 **Shot 12: front on, all three**
 Santa: "Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap."
 - Wants: his legs back.
-- Feels: sheer relief and joy.
+- Feels: sheer relief and joy up to "little boy"; then cross and quite firm (Sam, 23 Dec: "He gets cross at the end, quite firm").
 - Laugh: the last sentence.
-- Move: a big belly laugh that bounces The Patriot on "ho ho ho"; then none.
+- Move: a big belly laugh that bounces The Patriot on "ho ho ho"; the smile drops after "little boy", brows down, eyes straight at him; no other move.
 - The Patriot: still hugging his present, too happy to take it in.
 - The employee: breathes out for the first time.

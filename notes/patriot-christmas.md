@@ -5,10 +5,10 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
 - **Rules that bite next:** 94 (queue variety offered), 11 (one board of every shot before any move), 102 (moves by numbers: the leap, the shoving)
-- **Done:** chat 1 (Opus, 23 Dec): brief saved, kit searched, 12 shots and the beat sheet proposed (notes/patriot-christmas-beats.md), questions 1-6 sent.
+- **Done:** chat 1 (Opus, 23 Dec): brief saved, kit searched, 12 shots and the beat sheet proposed (notes/patriot-christmas-beats.md), questions sent and answered (brief row 28); beat sheet agreed.
 - **Spent against the estimate (rules 24 and 44):** see ledger (plan stage).
-- **Next:** Sam's answers; then (Opus, high) the grotto and props, which need no people; people drawn from the new body kit as its stages land on the main line.
-- **Needs Sam:** answers 1-6, Y or fixes to the beat sheet, his voice recordings. Sam, 23 Dec: "Please push notification whenever you require my input": every chat on this film sends one (PushNotification) each time it stops on a question.
+- **Next:** ASAP (Sam): practice clips (children, leap, shoving, fabric), then the grotto and props, then the board; people from the new body kit as its stages land on the main line, today's approved people for anything not finished by the morning of 24 Dec.
+- **Needs Sam:** his voice recordings. Sam, 23 Dec: "Please push notification whenever you require my input": every chat on this film sends one (PushNotification) each time it stops on a question.
 - **Read:** guides/job-packs.md "Plan"; notes/body-kit.md stage table (what has landed); notes/patriot-christmas-beats.md
 - **Lost / Added:** Added (told Sam 23 Dec): grown-ups are shoved, children are pulled clear.
 - **Open rule requests:** none
@@ -48,15 +48,15 @@ Gate (Statement One and Right first time):
 - 6 note given twice: The Patriot's collar and body faults (Patriots 5 notes 1, 3, 4) are held by the shared collar and body tools; look at them again on the new body.
 - 7 choices not mistakes: wording, tone and the fabric's staging are asked as numbered questions.
 
-Rehearsal clips sent: (not yet; the leap, the shoving, the fabric falling open, offered 23 Dec, question 2)
+Rehearsal clips sent: (not yet; Sam's Y, 23 Dec: children, the leap onto the lap, the shoving, the fabric falling open)
 
 Shot board sent: (not yet)
 
-Crowd variety offered to Sam: 23 Dec 2026 (question 6)
+Crowd variety offered to Sam: 23 Dec 2026 (question 6). His answer: "Everyone is angry, irritated or outraged, children are shocked, confused or upset"
 
 Acting notes sent to Sam: 23 Dec 2026 (inside the beat sheet, every person, every beat, the Move lines)
 
-Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sam's takes. Bleep: "fuck" (always); "dickhead" waits on question 4.
+Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sam's takes. Bleep: "fuck" only. "dickhead" is left unbleeped and written in full (Sam, 23 Dec, Y to question 4: it is on screen anyway): swearcheck.py must allow this one word for this film.
 
 ## The brief as a checklist (word for word from Sam, 23 Dec)
 | # | from the brief or a note | done? |
@@ -87,6 +87,7 @@ Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sa
 | 24 | "Santa and the employee shared a worried glance." | |
 | 25 | Patriot (genuinely emotional): "I love it. This is the best Christmas ever." | |
 | 26 | Santa (ecstatically): "Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap." | |
+| 28 | Sam, 23 Dec, answers: "1. Asap" / "2 y" / "3. N" (he reads it, then turns it round to us) / "4. Y" (dickhead unbleeped) / "5. He gets cross at the end, quite firm" / "6. Everyone is angry, irritated or outraged, children are shocked, confused or upset" / "7. Y to beat sheet" | |
 | 27 | "new kits are currently being built and may need to be merged in as they complete" | |
 
 ## Exceptions (rule 13)
