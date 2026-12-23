@@ -1,0 +1,8 @@
+The solid room: __main__ 28.42-29.42 s, 9 frames at 12 a second
+  THROUGH: DID NOT RUN (no person could be placed in the room)
+  SEEN: DID NOT RUN (no person could be placed in the room)
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: DID NOT RUN (nobody reaches or takes anything in this span)
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: DID NOT RUN (fewer than two people placed in the room)
+  nothing found

@@ -34,6 +34,7 @@ import shocking as S                            # noqa: E402
 import shocking_cast as SC                      # noqa: E402
 import body                                     # noqa: E402
 import film_engine as E                         # noqa: E402
+import cover as COVER                           # noqa: E402
 import mossad_audio as MA                       # noqa: E402
 from PIL import Image, ImageDraw                # noqa: E402
 
@@ -69,7 +70,7 @@ ROUTINE = [
     (9.5, '-pop_R', dict(d=.17)), (10, 'pop_R', dict(d=.17)),
     (11, 'sweep_R', dict(d=.34)), (12, '-brush_R', {}), (13, '-sweep_R', dict(d=.34)), (14, 'crown', dict(d=.3)),
     (15.2, 'roll_1', SM), (15.8, 'roll_2', SM), (16.3, 'roll_3', SM), (16.9, 'roll_4', SM), (17.4, 'roll_1', SM), (17.8, 'roll_2', SM), (18.2, 'roll_3', SM),
-    (19, 'slam', dict(d=.26, amp=1.5)), ('ripple', 'crown', dict(d=.3)), (22.5, 'vogue_R', dict(d=.2)),
+    (19, 'slam', dict(d=.19, amp=1.5)), ('ripple', 'crown', dict(d=.3)), (22.5, 'vogue_R', dict(d=.2)),
     (23, 'slam', dict(d=.22, amp=1.5)), (24, 'vogue_R', {}), (25, '-vogue_R', {}), (26, 'diva', {}),
     (27, 'drop_top', dict(d=.2)), (28, 'drop_low', dict(d=.28, amp=1.5)), (29, 'drop_rise', dict(smooth=1, d=.34)), (29.6, 'drop_flip', dict(d=.24)),
     (30.7, 'pop_hold', dict(spin=1, d=.46)),
@@ -843,7 +844,16 @@ def picture(t, only=None):
     else:
         col, cov = fc * cover, cover
     out = np.asarray(bg).astype(np.float32) * (1 - cov) + col
-    im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert('RGBA')
+    done_ = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert('RGBA')
+    if COVER.REC[0] is None:
+        im = done_
+    else:                                                 # the clipping check is watching: everybody laid down one by one, far to
+        im = bg.convert('RGBA')                           # near, each at their own depth (the picture comes out the same)
+        w = np.where(ib[::q, ::q] > 0, (ib[::q, ::q] - 1) // D.NP, -1)
+        for i in sorted(range(len(ppl)), key=lambda i: ppl[i]['J']['P'][2]):
+            with COVER.person(im, ppl[i]['J']['who'], float(ZREF - ppl[i]['J']['P'][2] * U)):
+                im.paste(done_, (0, 0), Image.fromarray(((w == i) * 255).astype(np.uint8)))
+        im.paste(done_, (0, 0))
     for s, off in front:
         string(im, k, s, t, off)
     u = (t - HOOK) * FPS
@@ -987,8 +997,8 @@ def numbers():
         r = M.measure(who, ln, bt(4), end, hits)
         N[who] = r
         print(who, 'length change %', round(max(r['bones'].values()) * 100, 3), '| planted foot slide cm', round(r['slide'], 2), '| fastest cm/drawing', round(r['fastest']))
-        late = [(round((h - B0) / BEAT, 1), round(x * 1000)) for h, x in zip(hits, r['land']) if abs(x) > .0625]
-        print('   hits', len(hits), 'off by more than a drawing and a half:', late)
+        late = [(round((h - B0) / BEAT, 1), round(x * 1000)) for h, x in zip(hits, r['land']) if abs(x) > 1.05 / FPS]
+        print('   hits', len(hits), 'off by more than a drawing (ms):', late)
         print('   bars (chest turn, hips turn, weight):', [(b_[0], round(b_[1]), round(b_[2]), round(b_[3], 1), round(b_[4], 1)) for b_ in r['bars'] if b_[1] < 25 or b_[2] < 12 or b_[4] - b_[3] < .25] or 'every bar turns and shifts')
     print('clipping:')
     import collections
