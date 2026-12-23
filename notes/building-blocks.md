@@ -40,3 +40,7 @@ what it would replace, your pick; then the list of pictures and clips to show, i
 The job that finishes LAST (fetch the main line first; all three lines say finished) sends one message with `send_message` to session_01J1JB7VvfPHvUqvGFaBh4NT:
 "building-blocks results are ready on the main line". That chat, where Sam asked, shows Sam everything at once with numbered Y/N questions. If the
 message fails, the last job shows Sam the results itself. The other two end quietly with one line.
+
+**Shown to Sam 23 Dec, in session_01J1JB7VvfPHvUqvGFaBh4NT** (names-free face test first: notes/blocks/faces/0-who-are-they.jpg). Waiting on Sam's answers. Real cost about 10%
+of a week in all (3 + 2.8 + 4.5), against 15 to 22 told. Added on looking: the new faces are rounder, softer and bolder-lined than the films now, a choice of look for Sam.
+Next, only on Sam's Y: the joining job (new faces on the new body, head size as Sam picks, paper look, one short scene) before any film uses either.
