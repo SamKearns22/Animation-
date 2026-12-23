@@ -160,7 +160,7 @@ def s2(t):
 
 
 # ------------------------------------------------------------------------------------------------ shot 3
-CHIN = {'L': (-10, 34, 140), 'R': (21, 34, 140)}
+CHIN = {'L': (-15, 66, 215), 'R': (15, 66, 215)}        # both hands seen, clear in front of him, elbows hanging: never an elbow in Santa's beard
 
 
 def s3(t):
@@ -176,7 +176,7 @@ def s3(t):
     sh = ((0, OPEN), (giv - .28, OPEN), (giv + .02, SPREAD, 'out'), (T.ends(b) - .1, SPREAD), (T.ends(b) + .4, OPEN))
     ef = face(t, (0, dict(look=-.75)), (boats + .2, dict(wide=.7, brow_up=.05, look=-.6)), (erm + .15, dict(wide=.6, brow_up=(.05, .03), look=-.7, corners=-.7)),
               (erm + .65, dict(wide=.55, brow_up=.055, frown=-.04, look=-.75, corners=-.8)))                                          # he wants help; she has none to give
-    return 'two', [santa(t, sf, sh, b, nod=.6 * smooth((t - giv + .3) / .4)), patriot(t, pf, hands, a, tilt=-3.5 * smooth((t - w) / .3) * (1 - smooth((t - giv) / .4))), elf(t, ef)]
+    return 'two', [santa(t, sf, sh, b, nod=.6 * smooth((t - giv + .3) / .4)), patriot(t, pf, hands, a, pole='down', tilt=-3.5 * smooth((t - w) / .3) * (1 - smooth((t - giv) / .4))), elf(t, ef)]
 
 
 # ------------------------------------------------------------------------------------------------ shot 4
@@ -245,7 +245,7 @@ def s6(t):
 
 
 # ------------------------------------------------------------------------------------------------ shot 7
-PAT = (150, 86, 184)                                       # his near shoulder, in Santa's own frame
+PAT = (260, 34, 150)                                       # his near shoulder, in Santa's own frame
 GIVE = (30, 196, 200)                                     # where the present changes hands, in Santa's frame
 TAKE = {'L': (-44, 262, 262), 'R': (-14, 262, 262)}       # the same place in The Patriot's
 HAVE = {'L': (-47, 268, 215), 'R': (47, 268, 215)}        # shot 8 starts with it here
