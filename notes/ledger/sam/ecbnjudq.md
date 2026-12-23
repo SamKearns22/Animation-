@@ -12,3 +12,34 @@ See if you can blend your improvements to facial recognition into the existing a
 
 Tell me how you achieved the better movement/animation.
 
+### 2026-12-23T07:49:54
+Note: please use the new HBO Ron and Harry as that's the one we will likely parody in the future
+
+### 2026-12-23T07:54:55
+Okay. That is very very good.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-23T08:02:17
+Farage's lines look strange when his head is turned, but otherwise this is a big improvement. 
+
+What I suggest you do is work your way down the body after this.
+
+Necks, shoulders, torso, arms legs feet etc.
+
+Keep the hands circles.
+
+Then through our kits, body shapes, sitting, running etc.
+
+The aim is to produce a comprehensive human body kit that reflects these 5.6 changes. Genuinely very good work on the faces.
+
+### 2026-12-23T08:04:22
+Before you continue, please note I would like this work to end with a prompt I can give to Dumbsday V2 that will redo the drawing designs in that film to reflect your new suite of face, body and animation improvements
+
+### 2026-12-23T08:07:33
+Please also open another chat once you're done with this suite of improvements to run your new capabilities over our House of Commons build. Apply it to all aspects of the build, setting, characters, animation.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-23T08:09:01
+I forgot to add The Patriot to our list of characters you need to test on as he's a recurring character
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

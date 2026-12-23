@@ -44,3 +44,6 @@ message fails, the last job shows Sam the results itself. The other two end quie
 **Shown to Sam 23 Dec, in session_01J1JB7VvfPHvUqvGFaBh4NT** (names-free face test first: notes/blocks/faces/0-who-are-they.jpg). Waiting on Sam's answers. Real cost about 10%
 of a week in all (3 + 2.8 + 4.5), against 15 to 22 told. Added on looking: the new faces are rounder, softer and bolder-lined than the films now, a choice of look for Sam.
 Next, only on Sam's Y: the joining job (new faces on the new body, head size as Sam picks, paper look, one short scene) before any film uses either.
+
+**Sam, 23 Dec, on the results:** all noticeable and impressive, but the faces had slipped from the house style; the blend made that morning is "very very good" (notes/blocks-faces.md, Sam's verdict).
+The rounder, softer, bolder look is therefore a no; the flat, deadpan finish is the one. Still open: new faces on new bodies in one short scene; head size; closer looks; stretched drawings.
