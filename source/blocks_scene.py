@@ -9,7 +9,7 @@ THE SCRIPT (12 drawings a second, 120 drawings)
   s2  2.6-3.9  Dot, near her eyes drop to the bag, then she points at it. DOT: "Mind the bag."
   s3  3.9-6.3  wide      He walks to the table looking at her, not the floor; his foot catches the bag (4.75), three
                          stumbling steps, the coffee leaves the cup, he steadies himself: the cup still in his hand.
-  s4  6.3-7.4  Dot, near she jumps, her hand comes to her chest, and it turns into a grin.
+  s4  6.3-7.4  Dot, near her shock from the trip (she jumped as he fell), and it turns into a grin.
   s5  7.4-10   wide      He sits down with dignity, coffee all down his shirt, and holds up the cup.
                          LEN: "Not one cup." She looks at the shirt, and laughs.
 
@@ -20,8 +20,9 @@ THE SCRIPT (12 drawings a second, 120 drawings)
   sound()             (samples, rate): two computer voices standing in, footsteps, the trip, the splash
   render(OUT)         the film as MP4; --fps 12
 
-    python3 source/blocks_scene.py render OUT.mp4 [--small]      python3 source/blocks_scene.py frame T OUT.jpg
+    python3 source/blocks_scene.py render OUT.mp4 [--small] [--record REC.json]      python3 source/blocks_scene.py frame T OUT.jpg
 """
+import json
 import math
 import os
 import subprocess
@@ -49,8 +50,8 @@ SHOTS = [('s1', 0.0, 2.6), ('s2', 2.6, 3.9), ('s3', 3.9, 6.3), ('s4', 6.3, 7.4),
 LINES = [dict(who='len', text='Forty years a waiter. Never dropped a cup.', start=0.25, end=2.45),
          dict(who='dot', text='Mind the bag.', start=2.95, end=3.75),
          dict(who='len', text='Not one cup.', start=8.65, end=9.45)]
-TRIP, SPLASH, STEADY = 4.75, 5.05, 5.75       # the foot meets the bag; the coffee lands on him; he has his balance
-STARTLE, SIT0, SIT1 = 6.42, 7.5, 8.45
+TRIP, SPLASH, STEADY = 4.75, 5.05, 5.6       # the foot meets the bag; the coffee lands on him; he has his balance
+SIT0, SIT1 = 7.5, 8.45
 
 # ---- the cafe, in metres: x across, d from the lens, z up. One room, two cameras.
 FLOOR_D = 4.4                                 # everyone acts on this line
@@ -228,12 +229,9 @@ def len_at(t):
         j['head_dy'] = -5 * chest + 3 * beat
         face = dict(brow_up=0.015 + 0.02 * chest, lid4=0.2 * chest, corners=0.7 + 0.6 * chest, squint=0.2, look=0.35)
     elif s == 's3':
-        sps = M.GAITS['walk']['sps']
-        v = 0.62 * 1.0
         if t < TRIP:
-            u = t - 3.9
-            x = LEN_X + v * u * 0.9
-            j = M.gait(sp, u + 0.12, 'walk', stride=v * 0.9 / sps / V.M_PER_UNIT)
+            x = LEN_X + 0.62 * 0.9 * (t - 3.9)
+            j = _walk(sp, t)
             V.arm_to(j, 'R', (120, 190, 200), 'down', 'fist')
             face = dict(corners=1.0, brow_up=0.02, look=0.2, squint=0.2)
         else:
@@ -248,10 +246,12 @@ def len_at(t):
             j = M.mix_poses(j, M.seated(sp), ease((u - 0.8) / 0.2))
             j['seated'] = True
         up = ease((t - 8.55) / 0.3)
-        V.arm_to(j, 'R', (150 + 14 * up, 260 - 190 * up, 200), 'down', 'fist')
+        V.arm_to(j, 'R', (150 + 14 * up, 200 - 130 * up, 200), 'down', 'fist')
         face = dict(brow_up=0.045 * up, lid4=0.4, corners=0.9 * up, look=0.3)
         j['chair_draw'] = lambda *a, **k: None
         x -= 0.0
+    if s != 's3':
+        _breath(j, t)
     m = mouth('len', t)
     if m:
         face['mouth'] = m
@@ -264,30 +264,54 @@ def len_at(t):
 
 
 def _stumble(sp, t):
-    """The trip: the caught foot stops, the body goes on over it, three catching steps, the arms fly, he steadies."""
-    A = V.ANKLE_Y
+    """The trip: the back foot is caught by the bag, the body goes on over it, three catching steps, he steadies. Every
+    foot is planted in the ROOM (metres from where the trip began) and swings through the air between, so none slides."""
+    A, U = V.ANKLE_Y, V.M_PER_UNIT
     x0 = LEN_X + 0.62 * 0.9 * (TRIP - 3.9)
-
-    def key(lean, dip, fL, fR, aL, aR, hd, dx):
-        j = V.standing(sp)
-        j['lean'], j['bob'], j['head_dy'] = lean, dip, hd
-        for sd, f in (('L', fL), ('R', fR)):
-            j['foot' + sd] = ((-1 if sd == 'L' else 1) * 60, A - dip - f[1], f[0])
-        V.arm_to(j, 'L', aL, 'out', 'palm')
-        V.arm_to(j, 'R', aR, 'down', 'fist')
-        j['_dx'] = dx
-        return j
-    keys = [(TRIP, key(2, 6, (-110, 0), (95, 12), (-150, 300, -90), (120, 190, 200), 0, 0.0)),
-            (TRIP + 0.10, key(14, 14, (-150, 18), (120, 26), (-150, 120, -260), (130, 60, 250), 6, 0.05)),
-            (TRIP + 0.27, key(27, 40, (150, 0), (-190, 30), (-150, -20, -270), (150, -40, 260), 10, 0.17)),
-            (TRIP + 0.45, key(24, 34, (-60, 0), (190, 10), (-150, 60, -280), (150, 40, 260), 4, 0.30)),
-            (TRIP + 0.63, key(12, 28, (150, 8), (-40, 0), (-150, 180, 240), (150, 60, 250), 0, 0.38)),
-            (TRIP + 0.85, key(-6, 14, (60, 0), (-30, 0), (-150, 300, 170), (150, 90, 230), -4, 0.40)),
-            (STEADY + 0.30, key(1, 0, (22, 0), (-14, 0), (-150, 430, 50), (130, 190, 200), 0, 0.40))]
-    j = M.keyed(t, keys)
+    g = _walk(sp, TRIP)
+    b, f = ('L', 'R') if g['footL'][2] < g['footR'][2] else ('R', 'L')            # the back foot (caught), the front one
+    bz, fz = g['foot' + b][2] * U, g['foot' + f][2] * U
+    # time, body dx, lean, dip, head, back foot x, front foot x, near hand, cup hand
+    keys = [(TRIP, 0.0, 2, 6, 0, bz, fz, (-120, 330, -60), (120, 190, 200)),
+            (TRIP + 0.12, 0.06, 14, 16, 6, bz, fz, (-130, 210, -200), (130, 80, 250)),
+            (TRIP + 0.30, 0.19, 26, 40, 9, 0.40, fz, (-130, 90, -270), (150, -20, 260)),
+            (TRIP + 0.52, 0.31, 21, 36, 4, 0.40, 0.55, (-130, 190, -200), (150, 40, 260)),
+            (TRIP + 0.74, 0.38, 9, 24, 0, 0.40, 0.55, (-150, 350, -60), (150, 70, 250)),
+            (TRIP + 1.00, 0.40, -5, 10, -3, 0.40, 0.42, (-150, 420, 40), (150, 100, 230)),
+            (TRIP + 1.34, 0.40, 1, 0, 0, 0.40, 0.42, (-150, 430, 50), (130, 190, 200))]
+    k = max(i for i, q in enumerate(keys) if q[0] <= t + 1e-9)
+    p, q = keys[k], keys[min(k + 1, len(keys) - 1)]
+    u = ease((t - p[0]) / max(1e-6, q[0] - p[0]))
+    mix = lambda m, n: tuple(i + (j - i) * u for i, j in zip(m, n)) if isinstance(m, tuple) else m + (n - m) * u   # noqa: E731
+    dx, lean, dip, hd = (mix(p[i], q[i]) for i in (1, 2, 3, 4))
+    j = V.standing(sp)
+    j['lean'], j['bob'], j['head_dy'] = lean, dip, hd
+    for sd, i in ((b, 5), (f, 6)):
+        up = 46 * math.sin(math.pi * u) if abs(p[i] - q[i]) > 0.01 else 0.0
+        j['foot' + sd] = ((-1 if sd == 'L' else 1) * 60, A - dip - up, (mix(p[i], q[i]) - dx) / U)
+    V.arm_to(j, 'L', mix(p[7], q[7]), 'out', 'fist')
+    V.arm_to(j, 'R', mix(p[8], q[8]), 'down', 'fist')
     scared = t < STEADY + 0.05
     face = dict(wide=0.5, brow_up=0.09, jaw=0.8) if scared else dict(brow_up=0.02, lid4=0.3, corners=0.2)
-    return x0 + j.pop('_dx'), j, face
+    return x0 + dx, j, face
+
+
+def _walk(sp, t):
+    v, sps = 0.62 * 0.9, M.GAITS['walk']['sps']
+    return M.gait(sp, t - 3.9 + 0.12, 'walk', stride=v / sps / V.M_PER_UNIT)
+
+
+def _shock(j, jump, grin):
+    """Dot's start: back in her chair, both hands up; the grin lets the far hand down."""
+    j['lean'] = -7 * jump * (1 - 0.7 * grin)
+    j['head_dy'] = -7 * jump * (1 - grin)
+    V.arm_to(j, 'L', (-60 + 50 * jump, 400 - 240 * jump, 215 - 110 * jump), 'out', 'palm')
+    V.arm_to(j, 'R', (80 + 20 * jump * (1 - grin), 395 - 250 * jump * (1 - grin), 215), 'out', 'palm' if jump > 0.5 else 'fist')
+
+
+def _breath(j, t, phase=0.0):
+    """Nobody is a statue: a slow breath lifts the chest a little, whatever else they do."""
+    j['bob'] = j.get('bob', 0.0) + 2.6 * math.sin(2 * math.pi * (t / 3.1 + phase))
 
 
 def dot_at(t):
@@ -313,17 +337,15 @@ def dot_at(t):
         j['lean'] = 6 * pt
     elif s == 's3':
         face = dict(brow_up=0.07, wide=0.4, look=0.3) if t > TRIP + 0.15 else dict(brow_up=0.03, look=0.4, gaze_dy=0.3)
-        if t > TRIP + 0.2:
-            j['lean'] = -4 * ease((t - TRIP - 0.2) / 0.2)
+        jump = ease((t - TRIP - 0.17) / 0.14)
+        if jump > 0:
+            _shock(j, jump, 0.0)
+            face = dict(wide=0.5 * jump, brow_up=0.09 * jump, look=0.3, jaw=0.8 * jump)
     elif s == 's4':
-        jump = ease((t - STARTLE) / 0.12)
-        grin = ease((t - 6.92) / 0.2)
-        j['lean'] = -7 * jump * (1 - 0.7 * grin)
-        j['head_dy'] = -7 * jump * (1 - grin)
-        V.arm_to(j, 'L', (-60 + 50 * jump, 400 - 240 * jump, 215 - 110 * jump), 'out', 'palm')
-        V.arm_to(j, 'R', (80 + 20 * jump * (1 - grin), 395 - 250 * jump * (1 - grin), 215), 'out', 'palm' if jump > 0.5 else 'fist')
-        face = dict(wide=0.5 * jump * (1 - grin), brow_up=0.09 * jump * (1 - 0.6 * grin), look=0.3,
-                    jaw=0.8 * jump if grin < 0.4 else 0.0, corners=0.3 + 1.2 * grin, squint=0.5 * grin)
+        grin = ease((t - 6.72) / 0.22)
+        _shock(j, 1.0, grin)
+        face = dict(wide=0.5 * (1 - grin), brow_up=0.09 * (1 - 0.6 * grin), look=0.3,
+                    jaw=0.8 if grin < 0.4 else 0.0, corners=0.3 + 1.2 * grin, squint=0.5 * grin)
     else:
         laugh = ease((t - 9.5) / 0.12)
         look = ease((t - 8.95) / 0.15)
@@ -333,6 +355,9 @@ def dot_at(t):
             j['bob'] = j['bob'] + 0
             j['head_dy'] = 5 * abs(math.sin((t - 9.5) * 2 * math.pi * 2.6))
             j['lean'] = -4 * laugh
+    _breath(j, t, 0.35)
+    if s == 's1':
+        j['head_dy'] = 5 * bump(t, 1.0, 1.1, 0.2, 0.25)
     m = mouth('dot', t)
     if m:
         face['mouth'] = m
@@ -457,6 +482,15 @@ def picture(t):
     return (out if isinstance(out, Image.Image) else img).convert('RGB')
 
 
+def look_things(t):
+    """[(name, box on the picture)] of the loose things that matter, for blocks_look's record."""
+    L, b = CAMS[VIEW[shot_of(t)]], people_at(t).get('bag')
+    if not b or VIEW[shot_of(t)] != 'wide':
+        return []
+    (x0, y0), (x1, y1) = L.p(b['x'] - 0.17 * b['k'], b['d'], 0.23 * b['k']), L.p(b['x'] + 0.19 * b['k'], b['d'], 0.0)
+    return [('bag', [x0, y0, x1, y1])]
+
+
 def overlay(img, t):
     import subtitles as SUB
     c = next((ln['text'] for ln in LINES if ln['start'] - 0.05 <= t < ln['end'] + 0.25), None)
@@ -491,7 +525,7 @@ def sound():
         put(thud(0.09, 120, 40), t, 0.25)
     put(thud(0.25, 80, 14), TRIP, 0.8)
     put(hiss(0.12, 30), TRIP, 0.3)
-    for t in (TRIP + 0.27, TRIP + 0.45, TRIP + 0.63):
+    for t in (TRIP + 0.30, TRIP + 0.52, TRIP + 1.0):
         put(thud(0.12, 95, 28), t, 0.45)
     put(hiss(0.4, 11), SPLASH, 0.55)
     put(thud(0.16, 150, 25), 8.3, 0.4)                       # he lands on the chair
@@ -509,17 +543,29 @@ def write_wav(path, x=None):
     return path
 
 
+_REC = [False]
+
+
 def _one(a):
     n, size, d, caps = a
-    im = picture(n / FPS + 1e-6)
+    if _REC[0]:                                             # the engine's own record of who is where, as it draws
+        import blocks_look as BL
+        with BL.Recorder() as r:
+            im = picture(n / FPS + 1e-6)
+        with open(f'{d}/{n:04d}.json', 'w') as f:
+            json.dump(BL.frame_record(sys.modules[__name__], n / FPS + 1e-6, r), f)
+    else:
+        im = picture(n / FPS + 1e-6)
     if caps:
         im = overlay(im, n / FPS)
     im.resize(size, Image.LANCZOS).save(f'{d}/{n:04d}.png')
 
 
-def render(out, size=(1080, 1920), caps=True, workers=4, sound_to=None, setup=None):
-    """The whole scene as an MP4 (24 a second, each drawing held for two). setup: called first (a tool on trial)."""
+def render(out, size=(1080, 1920), caps=True, workers=4, sound_to=None, setup=None, record=None):
+    """The whole scene as an MP4 (24 a second, each drawing held for two). setup: called first (a tool on trial).
+    record: also write blocks_look's record of the film (who is where in every drawing) to this file."""
     import tempfile
+    _REC[0] = bool(record)
     from multiprocessing import get_context
     if setup:
         setup()
@@ -532,6 +578,11 @@ def render(out, size=(1080, 1920), caps=True, workers=4, sound_to=None, setup=No
             for i, _ in enumerate(pool.imap_unordered(_one, [(n, size, d, caps) for n in range(N)]), 1):
                 if i % (N // 4) == 0:
                     print(f'PROGRESS {100 * i // N}%', flush=True)
+        if record:
+            import blocks_look as BL
+            shots, lines, fps, dur = BL.film_facts(sys.modules[__name__])
+            BL.save(dict(fps=fps, dur=dur, shots=shots, lines=lines,
+                         frames=[json.load(open(f'{d}/{n:04d}.json')) for n in range(N)]), record)
         w = write_wav(d + '/s.wav', sound_to() if sound_to else None)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{d}/%04d.png', '-i', w, '-r', '24',
                         '-c:v', 'libx264', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', out], check=True)
@@ -543,5 +594,6 @@ if __name__ == '__main__':
         t = float(sys.argv[2])
         overlay(picture(t), t).save(sys.argv[3], quality=88)
     elif sys.argv[1] == 'render':
-        render(sys.argv[2], (540, 960) if '--small' in sys.argv else (1080, 1920))
+        render(sys.argv[2], (540, 960) if '--small' in sys.argv else (1080, 1920),
+               record=sys.argv[sys.argv.index('--record') + 1] if '--record' in sys.argv else None)
     print(sys.argv[-1] if sys.argv[1] == 'frame' else sys.argv[2])
