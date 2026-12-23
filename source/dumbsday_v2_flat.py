@@ -651,6 +651,7 @@ def main():
     else:
         import film_engine as E
         small = '--small' in a
+        SHEET[0] = 2 if small else None
         D.SUBS_IN_PICTURE = '--span' in a and '--nosubs' not in a
         E.render(NAME, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=D.DUR, picture=picture, overlay=D.overlay,
                  shot_of=D.shot_of, sound=D.soundtrack, write_wav=D.MA.write_wav, set_ss=lambda v: setattr(D.B, 'SS', v), crf=26 if small else 20,
