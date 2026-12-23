@@ -2834,3 +2834,92 @@ def flat_hands_land_where_named():
                     if d > at[1]:
                         bad.append(f'{w} {v}: the hand is {d:.1f} hands from the {name}')
     return not bad, f'{n} drawings, 8 builds, 3 views; {bad[:3] or "every arm its own length, every hand on its place"}'
+
+
+@test
+def flat_bench_people_have_a_lap():
+    """Body kit chat 12 (told to Sam with move 50, 23 Dec: the front row on the benches "looks half stood up"). Sat on a bench facing us, everybody's thighs come down far enough to be seen as a lap, the
+    shins are not longer than life and the shoes stand out in front of the bench; seen as before (blocks_flat.TIP) the same people are caught."""
+    import blocks_crowd as CR
+    import blocks_flat as FL
+    C = CR.seats(6, 'sit', 21, size=(900, 500), rows=1)
+
+    def lap(p, tip=None):
+        real, FL.track = FL.track, (lambda who, F, **k: real(who, [dict(F[0], **({} if tip is None else dict(tip=tip)))], **k))
+        try:
+            g = CR._sat(p)[0]
+        finally:
+            FL.track = real
+        return min((g['hip' + sd] - g['kn' + sd])[1] / g['k'] for sd in 'LR'), max(g['ball' + sd][1] for sd in 'LR')
+    now, was = [lap(p) for p in C['people']], [lap(p, FL.TIP) for p in C['people']]
+    m, m0 = (sum(a for a, _ in q) / len(q) for q in (now, was))
+    ok = min(a for a, _ in now) > .17 and m > .19 and max(b for _, b in now) < -.05 and m0 < .17 and min(a for a, _ in was) < .17
+    return ok, f'{len(now)} people: the lap shows {min(a for a, _ in now) * 100:.0f} to {max(a for a, _ in now) * 100:.0f} cm (17 or more), {m * 100:.0f} on average; as before {min(a for a, _ in was) * 100:.0f} to {max(a for a, _ in was) * 100:.0f}, {m0 * 100:.0f} on average: caught'
+
+
+@test
+def flat_heads_fast_and_the_same():
+    """Body kit chat 12 (Sam's Y, 23 Dec: make heads draw faster with the look unchanged). The quick way of finding what hides what gives, dot for dot, what sorting every point gave (a bearded man, long hair
+    and an open mouth, turned); and a head that has not moved is not drawn twice, while one that moved a little is."""
+    import blocks_body as B
+    import blocks_face as BF
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import numpy as np
+    off, n = 0, 0
+    for w, a, ex in (('thor', 20, {}), ('badenoch', -35, dict(jaw=.8)), ('patriot', 80, {})):
+        F = B.face_of(B.CAST[w])
+        d = BF.Draw(F, 0, 0, 0, ex, .8, None, 0, None, R=BF.Draw._rot(a, 5, 4), hang=BF.Draw._rot(0, 0, 0), line=2.)
+        W, H = int((d.box[2] - d.box[0]) * BF.RES), int((d.box[3] - d.box[1]) * BF.RES)
+        D, N, mid = np.full(W * H, -9999, np.float32), np.zeros(W * H, np.uint8), np.zeros(W * H, np.uint8)
+        for _, c, i, m, jw, hr in F.batches():
+            d._nearest(d._turned(c, jw, hr), i, m, D, N, mid, W, H)
+        C, I = F.C[F.solo], F.I[F.solo]                                  # the old way
+        T = d.turn(C, None, np.isin(I, (BF.HAIR, BF.HAIRIN))).astype(np.float32)
+        x, y = (np.floor((T[:, j] - d.box[j]) * BF.RES).astype(int) for j in (0, 1))
+        ok = (x >= 0) & (y >= 0) & (x < W) & (y < H)
+        o = np.argsort(T[ok, 2], kind='stable')
+        at = (y[ok] * W + x[ok])[o]
+        D2, N2 = np.full(W * H, -9999, np.float32), np.zeros(W * H, np.uint8)
+        D2[at], N2[at] = T[ok, 2][o], I[ok][o]
+        off, n = off + int((D != D2).sum() + (N != N2).sum()), n + W * H
+    runs, real = [], BF.Draw.run
+    BF.Draw.run = lambda d: (runs.append(1), real(d))[1]
+    try:
+        FL.SAME.clear()
+        for turn in (0, 0, 1.5):
+            f = PO.stand('m_average')
+            f['R'][B.B['head']] = B.Rz(turn) @ f['R'][B.B['head']]
+            FL._head(FL.Sheet((40, 40), (0, 0), 150), FL.track('m_average', [f], view='front')[0])
+    finally:
+        BF.Draw.run = real
+    return off == 0 and len(runs) == 2, f'{off} dots of {n} differ on three heads (0); still, still, moved: {len(runs)} heads drawn (2)'
+
+
+@test
+def flat_people_from_a_people_file():
+    """Body kit stage 7, the front door (Sam, 23 Dec: house style first). A film's people file gives the kit's flat people, each the height, colours, clothes and sex their lines say; the film template draws
+    them (no old people engine in it) and what cannot be drawn yet is said, never faked: a real person with no traced head, a garment nobody has drawn."""
+    import blocks_body as B
+    import blocks_people as P
+    import numpy as np
+    text = ('# tm: a man\nbody: 1.86 m, build heavy, man\nskin: 120 78 56 | hair: bald\noutfit: suit 40 60 50, shirt white, tie 160 40 40\n\n# tw: a woman\nbody: 1.60 m, build pear, woman\nhair: long, 30 24 24\n'
+            'outfit: dress 90 40 80\n\n# tk: a boy\nhead: child 8\nbody: 1.28 m, man\noutfit: jumper 200 60 40\n\n# tr: Nobody Traced\nhead: house nobody_traced, hair swept\noutfit: suit 30 30 40\nextras: santa hat\n')
+    C = P.cast('kittest-people', text)
+    want = dict(tm=1.86, tw=1.60, tk=1.28)
+    tall = {w: P.tall(w) for w in want}
+    ok = all(abs(tall[w] - want[w]) < .012 for w in want)
+    ok = ok and C['tm']['tint']['skin'] == (120, 78, 56) and C['tm']['top'] == (40, 60, 50) and C['tw'].get('skirt') and C['tw']['sex'] == 'f' and C['tm']['build'] == 'heavy' and 'child' in C['tk']['build']
+    said = ' '.join(P.missing('kittest-people'))
+    ok = ok and 'Nobody Traced' in said and 'santa hat' in said and not any(q in said for q in ('tm:', 'tw:', 'tk:'))
+    src = open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read()
+    old = [q for q in ('B.person(', 'import views', 'import limbs') if q in src]
+    from PIL import Image
+    import body
+    pic = Image.new('RGBA', (1080, 1920), (200, 190, 170, 255))
+    G = P.draw(pic, body.Cam(1.0, 540, 960), 'tm', P.Actor('tm', seed=3).at(1.), 540, 1500, 1.86 / 1100)
+    a = np.array(pic.convert('RGB')).astype(int)
+    hit = np.abs(a - (200, 190, 170)).sum(2) > 30
+    rows = np.nonzero(hit.any(1))[0]
+    ok = ok and not old and abs((rows[-1] - rows[0]) - 1100) < 60 and G['view'] == 'front'
+    return bool(ok), f'heights {({w: round(v, 2) for w, v in tall.items()})}; said: {said[:90]}...; old engine in the template: {old or "none"}; drawn {rows[-1] - rows[0]} dots tall for 1100'

@@ -2,7 +2,7 @@
 
   crowd(n, what, seed, view, size, ...) ... a crowd stood in rows: dict of who stands where and does what. what: a name of DOES or a mix {'cheer': .6, 'phone': .2, ..}. view: 'front' (they face us) or 'back'
   street(n, seed, size, ...) .............. people walking past each other, each in a lane of their own, some to the left, some to the right, at their own speed
-  seats(n, what, seed, size, ...) ......... rows of people sat on benches, facing us, each row higher than the one in front (a chamber, a theatre, a stand)
+  seats(n, what, seed, size, ...) ......... rows of people sat on benches, facing us, each row higher than the one in front (a chamber, a theatre, a stand); laps and the seat's top show (SEAT, LAP), shoes out in front
   pictures(C, seconds, bg, workers) ....... the finished pictures, 12 a second. Each person is drawn once for each picture of their loop (a card) and laid down back row first, so 30 people cost little more
                                             than a few; still(C, t, bg) one picture
   DOES .................................... watch, cheer, clap, chant (a fist up on the beat), jeer (a fist shaken, shouting), phone (held up, filming), dance (any of blocks_dance), sway
@@ -266,7 +266,7 @@ def _walk(p, n):
 
 
 # ------------------------------------------------------------------------------------------------ rows of seats
-def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40, apart=.62, bpm=120, suits=.6, away=6., deep=.8, foot=1.02, bench=(64, 104, 74), wood=(134, 92, 60), kids=0.):
+def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40, apart=.62, bpm=120, suits=.6, away=6., deep=.8, foot=.93, bench=(64, 104, 74), wood=(134, 92, 60), kids=0.):
     """Rows of people sat facing us, each row on a step above the one in front. what: a mix of sit, clap, jeer, talk, cheer (arms up)."""
     r = np.random.default_rng(seed + 31)
     names = FO.folk(n, seed, kids, suits=suits)

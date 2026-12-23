@@ -4,6 +4,8 @@
 (views.person: every view, circle hands) and hangs the tested drawing parts (people_parts.py, lifted out of the film
 files) on it. A mouth, a neck, ears, brows and eye bags come by default; the cast sheet and the checks come free.
 No film imports this until Sam approves the kit (overnight run, answer 2).
+New films (body kit stage 7, 23 Dec): the same file gives the house's FLAT people through source/blocks_people.py (the film
+template does it); this file's own drawing stays for finished films, its reader (parse) serves both.
 
 THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours are 'R G B' or a word in COLOURS)
     # who: Their name                  starts a person (who: one word, used in the film's code)
