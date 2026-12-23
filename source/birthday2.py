@@ -164,7 +164,7 @@ def _k(who, t, n, x, z, **how):
     return (t, q, dict(how, at=at(who, x, z)))
 
 
-HOOK = bt(60.6)                                 # the drawing his foot is stopped by the string
+SNAGGED = bt(60.6)                                 # the drawing his foot is stopped by the string
 RUN = [(62.0, 'wheel', -.66, 2.86), (62.4, 'run_1', -.70, 2.88), (62.75, 'swipe', -.66, 2.93), (63.2, 'run_1', -.57, 2.93), (63.6, 'run_2', -.46, 2.94)]
 RAM = (-.30, 2.95)
 
@@ -172,7 +172,7 @@ RAM = (-.30, 2.95)
 def CAUSE():
     """Jenrick from the last drop to the hit: the foot caught, the jerk back, the wheeling run."""
     j = 'jenrick'
-    k = [_k(j, HOOK, 'caught', -.58, 2.78, d=.24, groove=0), _k(j, bt(61.25), 'yanked', -.55, 2.84, d=.26, groove=0)]
+    k = [_k(j, SNAGGED, 'caught', -.58, 2.78, d=.24, groove=0), _k(j, bt(61.25), 'yanked', -.55, 2.84, d=.26, groove=0)]
     k += [_k(j, bt(b), n, x, z, d=.2, groove=0) for b, n, x, z in RUN]
     k.append(_k(j, HIT, 'ram', *RAM, d=.16, groove=0))
     return k
@@ -583,19 +583,19 @@ def string_path(t):
     the loose end dragged after him."""
     tie = np.array([TREE[0] + .10 + math.sin(tree_lean(t)) * TIE_UP, TIE_UP, TREE[1] - .12])
     lie = [np.array(p) for p in LIE_STRING]
-    if t < HOOK - .09:
+    if t < SNAGGED - .09:
         return [(smooth3([tie] + lie), 0)]
     a = foot_at(t)
-    if t < HOOK + .001:
+    if t < SNAGGED + .001:
         a = a * 1.0
-        a[1] = min(a[1], .02 + max(0, t - HOOK + .09) / .09 * .2)
-    v = M.smooth((t - HOOK - .04) / .22)                   # the slack runs out
+        a[1] = min(a[1], .02 + max(0, t - SNAGGED + .09) / .09 * .2)
+    v = M.smooth((t - SNAGGED - .04) / .22)                   # the slack runs out
     old = [tie] + lie[:5] + [(lie[4] + a) / 2 * np.array([1, 0, 1]) + np.array([0, (a[1] + .02) * .42, 0]), a]
     n = len(old) - 1
     slack = 0.0 if t < HIT + .3 else .05
     new = [tie + (a - tie) * i / n - np.array([0, slack * math.sin(math.pi * i / n), 0]) for i in range(n + 1)]
     up = [x + (y - x) * v for x, y in zip(old, new)]
-    d = min(1.0, max(0.0, (t - HOOK) / .8))
+    d = min(1.0, max(0.0, (t - SNAGGED) / .8))
     end = [a, (a + lie[6]) / 2 * np.array([1, 0, 1]) + np.array([0, max(.02, a[1] * .38), .02])] + [np.array([p[0] + (a[0] + .55) * .35 * d, .02, p[2]]) for p in lie[6:]]
     return [(smooth3(up), 0), (smooth3(end), 11)]
 
@@ -614,9 +614,9 @@ def smooth3(p, n=6):
 
 def tree_lean(t):
     """Radians towards the dancers: a lurch as his foot is caught, a second as he bolts, then it hangs there, held."""
-    if t < HOOK:
+    if t < SNAGGED:
         return 0.0
-    u = t - HOOK
+    u = t - SNAGGED
     a = .20 * (1 - math.exp(-u / .07)) + .13 * math.exp(-u / .30) * math.sin(u * 13)
     u2 = t - bt(62.3)
     if u2 > 0:
@@ -629,7 +629,7 @@ def tree_lean(t):
 
 def flicker(t, n):
     """The lights on the string and the tree stutter while it is yanked."""
-    return HOOK <= t < HOOK + .7 and int((t - HOOK) * 24 + n * 1.7) % 3 != 0
+    return SNAGGED <= t < SNAGGED + .7 and int((t - SNAGGED) * 24 + n * 1.7) % 3 != 0
 
 
 def lit(t, n):
@@ -856,7 +856,7 @@ def picture(t, only=None):
         im.paste(done_, (0, 0))
     for s, off in front:
         string(im, k, s, t, off)
-    u = (t - HOOK) * FPS
+    u = (t - SNAGGED) * FPS
     if -.01 < u < 5:                                      # four drawings of comic snap where the string stops his foot
         x, y = CAM_ARR(foot_at(t)[None])[0] * k
         d = ImageDraw.Draw(im)
