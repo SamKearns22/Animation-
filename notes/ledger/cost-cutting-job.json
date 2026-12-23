@@ -1621,6 +1621,555 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "bf07ca8a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.02,
+   "src": "estimate",
+   "sid": "session_01GznaAUspmoX3Vvw259SURC",
+   "effort": "medium",
+   "steps": 42,
+   "hist_k": 287,
+   "kinds": {
+    "tool search": 29.8,
+    "whole-file .py read": 1.4,
+    "page.py": 2.5,
+    "pictures": 0.3,
+    "start-up and handover tools": 0.1,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading chat records": 1.7,
+    "reading notes": 0.4,
+    "helper results": 6.6,
+    "running checks and tools": 1.6,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 29.0,
+    "messages and reminders": 15.9,
+    "start-up reading": 9.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 45,
+    "whole-file .py read": 3,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 1,
+    "other": 51
+   },
+   "split": {
+    "usd": 4.9178,
+    "total": 4.9178,
+    "floor_k": 60,
+    "blocks": {
+     "new writes": 36.8,
+     "Claude's words": 28.6,
+     "carried history": 20.4,
+     "start-up floor": 14.1
+    },
+    "origins": {
+     "Claude's words": 41.8,
+     "messages and reminders": 23.0,
+     "start-up floor": 14.1,
+     "result: tool search": 13.0,
+     "result: other": 4.6,
+     "result: page.py": 2.6,
+     "result: whole-file .py read": 0.7,
+     "result: pictures": 0.2
+    },
+    "named": {
+     "writing code": 18.1,
+     "background-job notices": 15.9,
+     "start-up reading (rules, tools, first files)": 14.1,
+     "thinking": 8.1,
+     "commands": 6.6,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "reading notes": 6.2,
+     "helper and chat prompts": 5.5,
+     "reading kit code": 4.0,
+     "start-up and handover tools": 3.5,
+     "helper results": 3.0,
+     "writing notes": 2.7,
+     "running checks and tools": 1.5,
+     "reading chat records": 0.9,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "messages to Sam": 0.7,
+     "the app's notices and reminders": 0.7,
+     "reading guides": 0.7,
+     "renders": 0.3,
+     "looking at pictures": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 5,
+    "work_pct": 0.16,
+    "reads": [
+     [
+      "../../../.claude/agents/critic.md",
+      1.9,
+      0.0286
+     ],
+     [
+      "notes/ledger/meter.tsv",
+      1.9,
+      0.0279
+     ],
+     [
+      ".claude/settings.json",
+      1.5,
+      0.022
+     ],
+     [
+      "notes/learn/kit-finder/bench.py",
+      0.2,
+      0.0028
+     ]
+    ],
+    "base_pct": 9.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 4,
+     "film notes": 5,
+     "guides": 2,
+     "other": 5,
+     "shared:ledger.py": 2,
+     "shared:kitlist.py": 1,
+     "shared:rough.py": 8,
+     "shared:views.py": 1,
+     "shared:movesize.py": 1,
+     "shared:hookcheck.py": 1,
+     "shared:film_engine.py": 2,
+     "shared:blocks_look.py": 1,
+     "shared:birthday2.py": 1,
+     "shared:posecheck.py": 1,
+     "shared:facesize.py": 4,
+     "shared:dumbsday_plan.py": 1,
+     "shared:prevents.py": 1,
+     "shared:kittests.py": 4
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "notes/cost-cutting-job.md source/handover.py",
+      "cd /home/user/Animation-; git status -sb | head; git branch --show-current; git ",
+      "",
+      768
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/ledger/sam/bbcxpkn3.md notes/learn/kit-finder no",
+      "cd /home/user/Animation-; git show FETCH_HEAD:notes/cost-cutting-job.md; echo --",
+      "",
+      7443
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      ".claude/settings.json source/*.py guides/film-quality-rules.md",
+      "critic\\|namer\\|Agent",
+      "",
+      6007
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "source/*.py notes/learn/kit-finder/qs.py",
+      "gripping the handle of a mug\\|walking a boat with their legs through\\|stacked",
+      "",
+      219
+     ],
+     [
+      16,
+      "other",
+      "shared:ledger.py",
+      "notes/learn/kit-finder/finder-23dec.tsv /.claude/projects/*/bf07ca8a*/subagents ",
+      "haiku\\|opus",
+      "",
+      1571
+     ],
+     [
+      29,
+      "other",
+      "shared:kitlist.py",
+      "source/kitlist.py source/filmboard.py source/rough.py",
+      "rough\\|board",
+      "",
+      5120
+     ],
+     [
+      42,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "cd /home/user/Animation-; sed -n 497,616p source/rough.py # all",
+      "",
+      7021
+     ],
+     [
+      43,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/ledger/sam/*.md notes/*.md",
+      "lessons.*7\\b\\|^#* *7\\b\\|^- \\*\\*7\\|face size",
+      "",
+      11789
+     ],
+     [
+      56,
+      "other",
+      "shared:rough.py",
+      "notes/*.md notes/ledger/sam/*.md source/rough.py",
+      ".\\{60\\}\\(too far away\\|further away than\\|too distant\\|closer to the camera\\|bri",
+      "",
+      4764
+     ],
+     [
+      57,
+      "other",
+      "shared:views.py",
+      "notes/vetoed*.md notes/dumbsday*.md notes/birthday*.md notes/ledger/notes* sourc",
+      "far away\\|too far\\|closer\\|smaller than\\|small in",
+      "",
+      5906
+     ],
+     [
+      58,
+      "other",
+      "shared:movesize.py",
+      "source/movesize.py source/*.py source/vetoed.py source/midterminal*.py source/du",
+      "_drawn",
+      "",
+      7332
+     ],
+     [
+      59,
+      "other",
+      "film notes",
+      "notes/dumbsday*.md notes/dumbsday-*.md notes/vetoed-lessons.md guides/passed* .c",
+      "line-up\\|lineup",
+      "",
+      2082
+     ],
+     [
+      60,
+      "other",
+      "shared:ledger.py",
+      "/.claude/projects/*/bf07ca8a*/subagents source/ledger.py source/stepcost.py note",
+      "PRICE\\|per million\\|haiku",
+      "",
+      6372
+     ],
+     [
+      62,
+      "other",
+      "shared:hookcheck.py",
+      "notes/learn/kit-finder source/hookcheck.py source/kittests_ready.py source/criti",
+      "facewatch\\|face_box\\|def .*face.*(",
+      "",
+      5251
+     ],
+     [
+      63,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/*.py story/*-board.txt notes/*patriot-christmas* so",
+      "^def \\|^class ",
+      "",
+      5640
+     ],
+     [
+      65,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/cover.py",
+      "^def begin\\|^def end\\|^def picture_fn",
+      "",
+      4256
+     ],
+     [
+      66,
+      "other",
+      "shared:blocks_look.py",
+      "source/blocks_look.py",
+      "class Recorder",
+      "",
+      5054
+     ],
+     [
+      68,
+      "other",
+      "shared:birthday2.py",
+      "source/birthday2.py source/blocks_*.py source/*.py source/blocks_flat.py",
+      "import blocks\\|FL\\.\\w*(\\|blocks_\\w*\\.\\w*(",
+      "",
+      4077
+     ],
+     [
+      69,
+      "other",
+      "shared:posecheck.py",
+      "source/*.py source/posecheck.py source/blocks_body.py source/blocks_flat.py sour",
+      "told",
+      "",
+      7049
+     ],
+     [
+      70,
+      "other",
+      "film notes",
+      "notes/dumbsday-lessons.md notes/dumbsday-v2.md notes/dumbsday.md notes/ledger/sa",
+      "line-up\\|zoom\\|bigger\\|wider\\|camera",
+      "",
+      3889
+     ],
+     [
+      71,
+      "other",
+      "guides",
+      "notes/ledger/sam/*.md notes/dumbsday*.md guides/satire.md guides/job-packs.md",
+      "zoom(ed)? in|bigger|closer|far away|feels? (a bit )?far|move (the )?(camera|them",
+      "",
+      4916
+     ],
+     [
+      72,
+      "other",
+      "shared:facesize.py",
+      "source/facesize.py notes/face-sizes.tsv notes/face-sizes/",
+      "cd /home/user/Animation-; cat > source/facesize.py <<'E' #!/usr/bin/env python3 ",
+      "",
+      1887
+     ],
+     [
+      74,
+      "other",
+      "shared:dumbsday_plan.py",
+      "notes/ledger/sam/hd6suy73.md source/dumbsday_plan.py source/dumbsday_set.py note",
+      "hd6suy73",
+      "",
+      2395
+     ],
+     [
+      75,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/kittests_vetoed_lessons.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/rough.py'; s=open(p).read() ",
+      "",
+      5163
+     ],
+     [
+      76,
+      "other",
+      "shared:handover.py",
+      "guides/job-packs.md source/handover.py notes/*lessons* notes/ledger notes/*.md s",
+      "tool job\\|--notes\\|process job",
+      "",
+      4290
+     ],
+     [
+      77,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/staging.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/rough.py'; s=open(p).read() ",
+      "",
+      1617
+     ],
+     [
+      78,
+      "other",
+      "shared:handover.py",
+      "notes/*job*.md notes/next-jobs.md notes/vetoed.md notes/dumbsday-v2.md notes/bir",
+      "^| [0-9]*[a-z]\\? |",
+      "",
+      8339
+     ],
+     [
+      79,
+      "other",
+      "shared:facesize.py",
+      "source/facesize.py source/rough.py",
+      "sys.argv\\|one.sh",
+      "",
+      453
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/birthday.md notes/*.md source/*.py",
+      "should have caught",
+      "",
+      11923
+     ],
+     [
+      81,
+      "other",
+      "shared:prevents.py",
+      "source/prevents.py notes/tool-jobs.tsv source/handover.py",
+      "cd /home/user/Animation-; cat > source/prevents.py <<'E' #!/usr/bin/env python3 ",
+      "",
+      2215
+     ],
+     [
+      82,
+      "other",
+      "shared:handover.py",
+      "notes/dumbsday.md notes/dumbsday-v2.md notes/patriot-christmas.md notes/archive ",
+      "should have caught",
+      "",
+      1828
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "sleep 45; cd /tmp/b; ls done2; cat s_*.txt | cut -c1-330; tail -qn1 s_*.err | cu",
+      "",
+      2727
+     ],
+     [
+      85,
+      "other",
+      "shared:facesize.py",
+      "source/facesize.py source/kittests_cost_cutting.py notes/cost-cutting-job.md sou",
+      "TOOLS\\b",
+      "",
+      731
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "notes/face-sizes.tsv",
+      "cd /home/user/Animation-; for i in $(seq 1 18); do [ -f /tmp/b/done3 ] && break;",
+      "",
+      1264
+     ],
+     [
+      87,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/kittests.py source/kittests_health.py",
+      "def shot_board_every_shot",
+      "",
+      3596
+     ],
+     [
+      88,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/facesize.py source/kittests_cost_cutting.py source/kittes",
+      "facesize.closest",
+      "",
+      2171
+     ],
+     [
+      89,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/kittests.py source/kitmarks* notes/*marks*",
+      "^[+-]",
+      "",
+      6551
+     ],
+     [
+      92,
+      "other",
+      "shared:facesize.py",
+      "source/facesize.py source/prevents.py guides/job-packs.md notes/next-jobs.md sou",
+      "touching\\|changed",
+      "",
+      666
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "source/kittests_*.py source/kittests*.py",
+      "import rough\\|import handover",
+      "",
+      1630
+     ],
+     [
+      94,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation-; i=0; for g in rough_of_every_new_thing,board_gate_refu",
+      "",
+      1728
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation-; T=$(mktemp -d); git worktree add -q $T HEAD 2>&1|tail ",
+      "",
+      672
+     ],
+     [
+      96,
+      "other",
+      "shared:rough.py",
+      "source/rough.py notes/learn/kit-finder/README.md notes/. notes/cost-cutting-job.",
+      "handover.py end",
+      "",
+      955
+     ],
+     [
+      98,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/handover.py notes/cost-cutting-job.md guides/film-qual",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Weekly meter reading Co-Au",
+      "",
+      1673
+     ],
+     [
+      99,
+      "other",
+      "shared:kittests.py",
+      "notes/ledger/meter.tsv story/status.md source/kittests.py",
+      "GznaAUspmoX3",
+      "",
+      2173
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "\\->",
+      "",
+      392
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

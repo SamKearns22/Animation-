@@ -1183,6 +1183,590 @@
    },
    "notes_auto": 2,
    "effort": "high"
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "f6a4417d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.5,
+   "src": "estimate",
+   "sid": "session_01J1JB7VvFpVjxUpBZocjmCW",
+   "steps": 75,
+   "hist_k": 379,
+   "kinds": {
+    "tool search": 21.4,
+    "whole-file .py read": 1.8,
+    "page.py": 0.3,
+    "renders": 15.3,
+    "pictures": 7.9,
+    "reading notes": 1.6,
+    "running checks and tools": 0.8,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 38.6,
+    "start-up reading": 6.9,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 48,
+    "whole-file .py read": 5,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 16,
+    "pictures": 27,
+    "other": 12
+   },
+   "split": {
+    "usd": 9.1554,
+    "total": 9.1554,
+    "floor_k": 45,
+    "blocks": {
+     "carried history": 33.5,
+     "new writes": 29.1,
+     "Claude's words": 28.8,
+     "start-up floor": 8.5
+    },
+    "origins": {
+     "Claude's words": 47.2,
+     "result: tool search": 24.7,
+     "start-up floor": 8.5,
+     "result: pictures": 8.0,
+     "messages and reminders": 5.3,
+     "result: other": 4.2,
+     "result: whole-file .py read": 1.7,
+     "result: page.py": 0.3,
+     "result: renders": 0.1
+    },
+    "named": {
+     "writing code": 29.2,
+     "reading kit code": 19.8,
+     "thinking": 12.6,
+     "start-up reading (rules, tools, first files)": 8.5,
+     "looking at pictures": 8.0,
+     "reading notes": 7.2,
+     "our hooks (start-up, checks after each step)": 4.2,
+     "commands": 3.5,
+     "writing notes": 1.3,
+     "running checks and tools": 1.3,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "the app's notices and reminders": 0.7,
+     "reading guides": 0.6,
+     "messages to Sam": 0.6,
+     "start-up and handover tools": 0.3,
+     "background-job notices": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 5,
+    "work_pct": 0.13,
+    "reads": [
+     [
+      "notes/body-kit.md",
+      7.9,
+      0.1632
+     ],
+     [
+      "source/blocks_acts.py",
+      5.1,
+      0.1044
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.0146
+     ],
+     [
+      "guides/satire.md",
+      0.7,
+      0.0146
+     ],
+     [
+      "source/blocks_flat.py",
+      0.7,
+      0.0146
+     ],
+     [
+      "notes/body-kit-chat11.md",
+      0.4,
+      0.0085
+     ]
+    ],
+    "base_pct": 6.7
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 6,
+     "other": 14,
+     "guides": 2,
+     "shared:blocks_flat.py": 6,
+     "shared:blocks_acts.py": 2,
+     "shared:blocks_duel.py": 1,
+     "shared:blocks_shapes.py": 1,
+     "shared:blocks_poses.py": 1,
+     "shared:blocks_face.py": 3,
+     "shared:blocks_dd_a.py": 1,
+     "shared:blocks_folk.py": 2,
+     "shared:blocks_dance.py": 1,
+     "shared:blocks_crowd.py": 1,
+     "shared:kittests_health.py": 3,
+     "shared:kittests.py": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5; git fetch origin claude/body-kit-10 claude/create-claude-m",
+      "",
+      651
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/body-kit-chat11.md",
+      "cat notes/body-kit-chat11.md; git log --oneline | head -5; ls",
+      "",
+      1606
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "sleep 60; cat /tmp/claude-0/-home-user-Animation-/f6a4417d-76cb-59ad-b57a-8eeb3b",
+      "",
+      7787
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/body-kit.md guides/satire.md source/blocks_*.py",
+      "^#",
+      "",
+      1849
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/satire.md guides/job-packs.md",
+      "^#",
+      "",
+      2980
+     ],
+     [
+      6,
+      "other",
+      "shared:blocks_flat.py",
+      "notes/body-kit.md guides/job-packs.md guides/satire.md source/blocks_flat.py",
+      "sed -n 71,97p notes/body-kit.md; sed -n 135,175p guides/job-packs.md; sed -n 96,",
+      "",
+      11353
+     ],
+     [
+      9,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py",
+      "sed -n 1,330p source/blocks_acts.py | cut -c1-420 # all",
+      "",
+      18361
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def \\|^class \\|^[A-Z_]* *=",
+      "",
+      9362
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py",
+      "sed -n 330,647p source/blocks_acts.py | cut -c1-420 # all",
+      "",
+      16866
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 105,345p source/blocks_flat.py | cut -c1-500 # all",
+      "",
+      12848
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_duel.py",
+      "source/blocks_duel.py source/blocks_reel.py source/blocks_moves.py",
+      "MOVES\\b",
+      "",
+      24255
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 346,460p source/blocks_flat.py | cut -c1-330 # all sed -n 994,1200p sourc",
+      "",
+      17774
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1585,1832p source/blocks_flat.py | cut -c1-360 # all",
+      "",
+      14509
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_shapes.py",
+      "source/blocks_shapes.py source/blocks_poses.py",
+      "cat source/blocks_shapes.py | cut -c1-500 # all sed -n 1,130p source/blocks_pose",
+      "",
+      14889
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py notes/learn/body-kit/stage6.py source/kittests*.py source",
+      "STATES\\|^BOTH\\|^def \\|name in (\\|name == '",
+      "",
+      6487
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_body.py",
+      "^def \\|^class \\|    def ",
+      "",
+      9930
+     ],
+     [
+      22,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_look.py",
+      "glasses\\|beard\\|stubble\\|moustache",
+      "",
+      7026
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 100,136p source/blocks_face.py | cut -c1-260; sed -n 286,365p source/bloc",
+      "",
+      18730
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "glasses=\\|beard=\\|beard_strokes",
+      "",
+      5277
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "push=",
+      "",
+      5700
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_dd_a.py",
+      "source/blocks_dd_a.py source/blocks_wear.py source/blocks_skirts.py source/block",
+      "head=\\|hair=\\[",
+      "",
+      5970
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/blocks_reel.py source/blocks_moves.py source/blocks",
+      "CROSS\\b.*=\\|EFFORT *=\\|PAIN *=\\|FRIGHT *=\\|DAZED *=\\|CALM *=\\|STRAIN *=\\|JOY\\|GR",
+      "",
+      7485
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "source/blocks_*.py",
+      "'sq'",
+      "",
+      1199
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_dance.py",
+      "source/blocks_dance.py source/blocks_poses.py notes/learn/body-kit/dancestrip.py",
+      "python3 - <<'E' p='source/blocks_dance.py'; s=open(p).read() s=s.replace(\"eL=(.8",
+      "",
+      5533
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py notes/learn/body-kit/dancestrip.py",
+      "valid",
+      "",
+      31
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "sleep 25; cat /tmp/claude-0/-home-user-Animation-/f6a4417d-76cb-59ad-b57a-8eeb3b",
+      "",
+      2574
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "notes/learn/body-kit/crowdsheet.py",
+      "timeout 115 python3 notes/learn/body-kit/crowdsheet.py /tmp/bk/cr2.jpg dance str",
+      "",
+      425
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "pkill -f crowdsheet.py; pkill -f crowdsheet; cat > /tmp/bk/pr2.py <<'E' import s",
+      "",
+      1752
+     ],
+     [
+      63,
+      "other",
+      "shared:blocks_crowd.py",
+      "source/blocks_crowd.py notes/learn/body-kit/crowdsheet.py",
+      "python3 - <<'E' p='source/blocks_crowd.py'; s=open(p).read() s=s.replace(\"import",
+      "",
+      43
+     ],
+     [
+      67,
+      "other",
+      "shared:kittests_health.py",
+      "notes/learn/body-kit/fightclip.py source/kittests_health.py source/*.py guides/*",
+      "flat_acts_touch_what_they_should",
+      "",
+      4181
+     ],
+     [
+      68,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests.py",
+      "J",
+      "",
+      2130
+     ],
+     [
+      69,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sleep 20; cat /tmp/bk/k1.log; ps aux | grep fightclip | head -3; (time timeout 1",
+      "",
+      3173
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(timeout 115 python3 source/kittests.py --names flat_dancers_keep_their_feet) 2>",
+      "",
+      174
+     ],
+     [
+      72,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/learn",
+      "(timeout 60 python3 source/kittests.py --names flat_crowd_people_all_differ) 2>&",
+      "",
+      292
+     ],
+     [
+      73,
+      "other",
+      "film notes",
+      "story/*-page*.md",
+      "for i in $(seq 1 11); do grep -q 100% /tmp/bk/k1.log && break; sleep 10; done; t",
+      "",
+      136
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "100%",
+      "",
+      20
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "100%",
+      "",
+      94
+     ],
+     [
+      83,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md guides/*.md source/data/*",
+      "19\\b\\|People",
+      "",
+      7375
+     ],
+     [
+      84,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/body-kit-chat10.md notes/body-kit-chat*",
+      "fightclip",
+      "",
+      3203
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/body-kit source/blocks_*.py",
+      "\\.im = ",
+      "",
+      1919
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "notes/learn/body-kit/boutstrip.py",
+      "CW=400 CH=330 timeout 100 python3 notes/learn/body-kit/boutstrip.py /tmp/bk/m1.j",
+      "",
+      174
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "cat /tmp/bk/clip.log; ls -la /tmp/bk/clip /tmp/bk/m1.jpg; ps aux | grep fightcli",
+      "",
+      394
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Body kit chat 11: notes, catalogue, clearer duck C",
+      "",
+      41
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A && git commit -qm \"Body kit chat 11: The P",
+      "",
+      95
+     ],
+     [
+      102,
+      "other",
+      "shared:kittests_health.py",
+      "source/blocks_* source/kittests_health.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && M=origin/claude/create-cla",
+      "",
+      724
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/body-kit.md guides/kit-catalogue.md",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      1692
+     ],
+     [
+      105,
+      "other",
+      "shared:blocks_folk.py",
+      "notes/body-kit-chat12.md notes/body-kit.md guides/satire.md source/blocks_folk.p",
+      "cat > notes/body-kit-chat12.md <<'E' # Human body kit, chat 12 (Opus, high): wha",
+      "",
+      41
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "notes/body-kit-chat12.md notes/body-kit.md",
+      "python3 - <<'E' p='notes/body-kit-chat12.md'; s=open(p).read() s=s.replace(\"**Kn",
+      "",
+      49
+     ]
+    ]
+   },
+   "notes_auto": 0,
+   "effort": "high"
   }
  ],
  "checks": {}

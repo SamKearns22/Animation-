@@ -2,13 +2,14 @@
 
 ## Where things stand (15 lines at most; overwrite at every handover)
 - **Rules that bite next:** 85 (cost), 90 (only the kit tests a change touches), 30 (a note given twice)
-- **Done (chat 1, 23 Dec): A to E built, tested, on the main line.** A `source/meter.py`; B and C `source/kitlist.py` (replay: notes/learn/kit-list/replay.tsv);
-  D `film_engine._seen` (record beside each animatic: VIDEO.mp4.look.json); E `source/rounds.py` + chainguard. Tests: weekly_meter, kit_list_by_reading,
-  closer_look_kept_while_drawing, medium_effort_on_notes_rounds. The full kit check has NOT run: it runs once in this job's last chat.
-- **Watch:** accounts B and C have no reading until their next chat starts (`toolhealth` says so). The closer look on Patriot Christmas is its own chats' to compare
-  (its notes say "never finishes": that was the second drawing of 934 frames, 6-9 s each; the next animatic keeps the record itself).
-- **Next (Opus, medium; chat 2):** build F, then G, then H, one at a time, each proven before the next. Then I in its own chat with its own plan, only once the body kit is
-  finished. The full kit check (`--work-done "cost cutting job"`) runs once, in the last chat.
+- **Done (chat 1, 23 Dec): A to E.** `source/meter.py`, `source/kitlist.py`, `film_engine._seen`, `source/rounds.py` + chainguard.
+- **Done (chat 2, 23 Dec): F measured, NOT adopted** (helper 27 of 37, finder 26; notes/learn/kit-finder/README.md). **G built:** `source/facesize.py`, on the shot board
+  (`rough.py board`); liked films in notes/face-sizes.tsv; on Vetoed it says Trump 181 dots, MidTerminal 312, SMALLER 58%. **H built:** `source/prevents.py`, table
+  notes/tool-jobs.tsv, printed by `handover.py start` for a NAME-job page. Tests: face_size_on_the_board, tool_job_names_its_notes. Full kit check NOT run.
+- **Limits of G:** 6 of 32 liked shots also read SMALLER (meant wide shots), so it is a line to look at, not a stop. A film drawn by the new flat body kit (blocks_flat) names
+  no heads, so the board says NOT MEASURED: I's engine must report them (views.TAP stages 'head' / 'head_end', or its own). Birthday 2 is like that now.
+- **Next (its own chat, Opus high to plan):** I, only once the body kit is finished; its plan names the past notes it prevents (H). Then the full kit check
+  (`--work-done "cost cutting job"`), once, in that last chat. After the next film: compare its search share (F) and whether "too far away" came again (G).
 - **Needs Sam:** one number, asked 23 Dec by chat 1: the weekly percentage his usage screen shows for account A, with the time he looked, to set beside the meter's reading.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
