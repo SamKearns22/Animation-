@@ -230,7 +230,7 @@ class Face:
         ids = np.where(self.under_hair(X, Y, Zk) if not kn else True, HAIR, SKIN)
         if kn:
             g_ = 1 + kn['thick'] / np.maximum(w, 30); X = X * g_; Zk = ze + (Zk - ze) * (1 + kn['thick'] / 150); Y = Y - kn['thick'] * ss(-Y, -self.y0 - 40, -self.y0); nk = nk & False
-        self.jawcut = ((~kn_(kn)) & (ids == SKIN) & (Y > np.interp(Zk, [-400, -128, -112, -92], [24, 24, 66, 100] if P.get('hair') else [70, 60, 66, 100])) | ((~kn_(kn)) & (ids == HAIR) & (Y > 82)))        # behind the jaw the head ends and the neck begins (solo heads)
+        self.jawcut = ((~kn_(kn)) & (ids == SKIN) & (Y > np.interp(Zk, *(P.get('jaw') or ([-400, -128, -112, -92], [24, 24, 66, 100] if P.get('hair') else [70, 60, 66, 100])))) | ((~kn_(kn)) & (ids == HAIR) & (Y > 82)))        # behind the jaw the head ends and the neck begins (solo heads)
         if 'beard' in P and not kn:
             ids[(self._beard(X, Y, Zk) > 0) & (ids == SKIN)] = BEARD
         for k in (SKIN, BEARD, HAIR):
@@ -305,6 +305,7 @@ class Face:
         return f
 
     def _hair(self, h, add, push):
+        """One piece of hair as a shell round the head. h['behind']: a piece that hangs behind it (a ponytail), its own 'front' width and 'side' outline, never laid on the face or skull."""
         fr = Sdf([h['front']], k=3.0); fr.f = cv2.GaussianBlur(fr.f, (0, 0), 3.0)      # fine and smooth: on the steep side of a head one step here is many there
         of = Sdf([h['outer']]) if 'outer' in h else fr
         fy = np.flatnonzero(of.m.any(1)) / of.k + of.b[1]; q = smooth(h['side'], 200, True)[:, 1]
@@ -322,17 +323,17 @@ class Face:
         S_, C_ = np.sign(s) * np.abs(s) ** q, np.sign(c) * np.abs(c) ** q
         X = ((xl + xr) / 2)[:, None] + ((xr - xl) / 2)[:, None] * S_
         Z = zm[:, None] + np.where(c > 0, (zf - zm)[:, None], (zm - zb)[:, None]) * C_
-        inface = (Y > self.y0) & (Y < self.y1) & (np.abs(X) < self.hw(np.clip(Y, self.y0, self.y1))) & (c > 0)
+        inface = (not h.get('behind')) & (Y > self.y0) & (Y < self.y1) & (np.abs(X) < self.hw(np.clip(Y, self.y0, self.y1))) & (c > 0)
         li = h.get('lift', 6)
         Z = np.where(inface, np.maximum(Z, self.Z(X, Y) + li * .7), Z)
         X = np.where(inface, X + np.sign(X) * li * ss(np.abs(X) / self.hw(np.clip(Y, self.y0, self.y1)), .4, .95), X)
         yc = np.clip(Y, self.y0, self.y1); ze, zb_, w_ = self.ze(yc), self.zb(yc), self.hw(yc)
-        r = np.hypot(X / w_, np.minimum(Z - ze, 0) / np.maximum(ze - zb_, 1)); k = np.where((r < 1.05) & (r > .05) & (Z < ze + 2) & (Y < self.P.get('skull_to', 112) + 8), 1.05 / np.maximum(r, .05), 1)
+        r = np.hypot(X / w_, np.minimum(Z - ze, 0) / np.maximum(ze - zb_, 1)); k = np.where((not h.get('behind')) & (r < 1.05) & (r > .05) & (Z < ze + 2) & (Y < self.P.get('skull_to', 112) + 8), 1.05 / np.maximum(r, .05), 1)
         X = X * k; Z = np.where(Z < ze, ze + (Z - ze) * k, Z)                # the hair never sinks into the skull
-        if ys[-1] < self.y1:                                      # short hair narrows to the nape with the head under it (it stood out as a square corner)
+        if ys[-1] < self.y1 and not h.get('behind'):                                      # short hair narrows to the nape with the head under it (it stood out as a square corner)
             X = X * (1 - .30 * ss(Y, 5, 100) * np.clip((ze - Z) / np.maximum(ze - zb_, 1), 0, 1) ** .7)
         a, b = h.get('turn', (50, 78))
-        H = dict(ys=ys, xl=xl, xr=xr, zf=zf, zb=zb, zm=zm, q=q, push=push, lift=h.get('lift', 5), fr=fr, sd=sd, turn=(a, b))
+        H = dict(ys=ys, xl=xl, xr=xr, zf=zf, zb=zb, zm=zm, q=q, push=push, lift=h.get('lift', 5), fr=fr, sd=sd, turn=(a, b), behind=h.get('behind'))
         d = self._there(H, X, Y, Z)
         on = d > 0
         add(X[on], Y[on], Z[on], HAIR, push)
@@ -355,6 +356,8 @@ class Face:
     def under_hair(self, X, Y, Z):
         o = np.zeros(X.shape, bool)
         for H in self.shells:
+            if H.get('behind'):
+                continue
             o |= self._there(H, X, Y, Z) > 1.2
         return o
 
@@ -1202,7 +1205,7 @@ def uniform(top=212, w=58, v=372, jumper=(50, 36, 48), robe=(30, 28, 33), trim=(
 
 def load(name, house=None, masked=False):
     d = os.path.join(REFS, name); ns = {}
-    ns.update(suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
+    ns.update(os=os, REFS=REFS, suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
     P = ns['P']
     if house is not None:
         P['house'] = house

@@ -2,6 +2,7 @@
 K = lambda t: [tuple(float(v) for v in q.strip(' !').split()) for q in t.split(',') for _ in range(2 if '!' in q else 1)]      # '!' a sharp point
 P = dict(house=True, skull_to=90, lw=2.7, mouth_y=88, jaw_drop=20, rest=dict(lids=1.04, worry=.08), push=[], hair_push=[],
     col=dict(skin=(206, 154, 118), shade=(180, 128, 96), hair=(62, 44, 38), hair_in=(42, 30, 26), strand=(96, 72, 62), brow=(58, 42, 36), lip=(182, 100, 90), line=(134, 86, 64), iris=(78, 54, 38), cloth=(60, 70, 90)),
+    jaw=([-400, -128, -116, -92, -70, -50], [20, 20, 48, 82, 110, 136]),                                    # from the ear lobe to the chin in one line, seen from the side
     head=[(-196, 0), (-186, 58), (-162, 98), (-124, 126), (-80, 138), (-34, 142), (6, 141), (40, 136), (68, 126), (92, 108), (112, 84), (126, 58), (135, 30), (139, 0)],
     profile=profile(-196, 139, tip=44, tipz=62, base=54, mouth=88, brow=36, jut=34), back=[(-196, -104), (-158, -206), (-104, -262), (-56, -278), (2, -264), (40, -236), (76, -198), (104, -170), (230, -140)],
     edge=[(-196, -95), (-60, -98), (30, -92), (66, -90), (88, -78), (107, -56), (125, -26), (139, 5)],

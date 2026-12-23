@@ -235,7 +235,8 @@ _For the end of every chat (the handover and the next chat):_
 ### Models and chats
 - **Never Fable; tools are improved on Opus (Sam, 22 Dec).**
 - **Models by stage:** planning (brief, staging, questions) and building anything new: **Opus, high effort**. A round
-  of my notes (deciding, fixing, clips) and building from a clear plan or sound: **Opus, medium effort**. Routine work
+  of my notes (deciding, fixing, clips) and building from a clear plan or sound: **Opus, medium effort** (the chain guard sets it on a notes round as the chat
+  is opened; after four rounds they are compared for me: `source/rounds.py`, Sam's Y, 23 Dec). Routine work
   (checks, check sheet, animatic, filing, final render, sending, saving), status questions: **Sonnet 5.6, low effort**
   (`claude-sonnet-5-6`; Sam's Y, 22 Dec).
 - **Chats open the next chat themselves (create_session), with no count:** each gets the
