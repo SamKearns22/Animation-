@@ -669,13 +669,13 @@ def blown(S, G, who, t):
         m = S.tube(c, np.interp(np.linspace(0, 1, len(c)), [0, 1], [.026, .012]) * k, end=True)
         S.poly(np.array([c[-1] + (d * x + n * y) * k for x, y in ((0, .012), (-.03, .058), (.112, 0), (-.03, -.058), (0, -.012))]), m)
         S.shape(m, skin)
-    if who in WINGS:                               # (single locks were tried first: they stood out like thorns)
+    if who in WINGS:                               # only the ends lift, out and up (locks all round stood out like thorns; long ones off the top like antlers)
         ry = (130 - face.y0) * u / 2
         c, rx, m = a + [0, s.get('neck', 84) * u + ry], 118 * u, None      # the head's middle; a little inside its sides
         for sg in (-1, 1):
             w = [math.sin(t * 13 - i * .9 + ph + sg) for i in range(4)]
-            P = [(.30, .90), (.90, .84), (1.45, .98 + .05 * w[0]), (2.05 + .05 * w[1], 1.34 + .12 * w[1]), (1.86, .92 + .08 * w[1]), (1.62, .62 + .04 * w[1]), (2.05, .66 + .08 * w[2]), (2.42 + .05 * w[2], .86 + .14 * w[2]),
-                 (2.10, .40 + .08 * w[2]), (1.62, .10 + .04 * w[2]), (1.92 + .05 * w[3], .08 + .10 * w[3]), (1.60, -.28 + .05 * w[3]), (1.15, -.62), (.60, -.80)]
+            P = [(.60, .55), (1.05, .42), (1.40, .16 + .03 * w[0]), (1.78 + .04 * w[1], .10 + .07 * w[1]), (2.02 + .05 * w[1], .24 + .12 * w[1]), (1.90 + .04 * w[1], -.12 + .09 * w[1]), (1.66, -.34 + .05 * w[2]),
+                 (1.84 + .05 * w[2], -.40 + .10 * w[2]), (1.62 + .04 * w[2], -.66 + .08 * w[2]), (1.25, -.92 + .03 * w[2]), (.80, -1.02), (.50, -.80)]
             v = S.poly(FL._curve(np.array([c + [sg * x * rx, y * ry] for x, y in P])))
             m = v if m is None else m | v
         S.shape(m, face.P['col'].get('hair', (60, 44, 36)), .9)
