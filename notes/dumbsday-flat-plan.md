@@ -2,6 +2,7 @@
 **No deadline any more (Sam, 14:52: he picked "wait for the new look").** Get each person right before the next; push after each one. Group C is now chat C2 (session_01J1JB7XuzW7qd58atp1kPXT); the first C declined.
 
 ## The same for every chat
+- **Sam, 23 Dec, 14:59, to every Dumbsday chat: "there's no reason to draw characters in poses the film itself doesn't use? It's a waste of usage."** The film's poses: notes/body-kit.md, "What Dumbsday V2 needs", 5, and story/dumbsday-v2-moves.txt.
 - Read: CLAUDE.md, this page, notes/body-kit.md ("Where things stand", "What Dumbsday V2 needs", "Fixed for the whole job"), guides/satire.md "The look", the MAP of source/blocks_flat.py. Nothing else unless named here.
 - Flat 2D: one flat colour a shape, one thin even line (blocks_flat.PEN = .5, Sam's pick), front, side and back drawings, circle hands with props laid over them. Heroes, so no caricature push.
 - **Your own new file** (named below), so that nobody edits the same lines. In blocks_flat.py, blocks_wear.py and blocks_body.py add only the smallest hook your garment needs; merge the main line before each push, never force.
