@@ -650,7 +650,7 @@
 - 24: `blank` 
 - 49: `faults` 
 
-## blocks_scene.py (541 lines)
+## blocks_scene.py (547 lines)
 - 1: (the file) blocks_scene: the TEST SCENE (building-blocks trial, 22 Dec; Sam's pick 4 of seven): ten seconds, two invented people, one cafe. Every later change to a drawing tool is drawn on it, so old and new can be put side by side. It is a trial piece, apart from the kit: it imports the kit and edits none of it. THE SCRIPT (12 drawings a second, 120 drawings) s1 0.0-2.6 wide Len stands with a full cup; Dot sits at the table; her bag lies on the floor between them. LEN: "Forty years a waiter. Never dropped a cup." s2 2.6-3.9 Dot, near her eyes drop to the bag, then she points at it. DOT: "Mind the bag." s3 3.9-6.3 wide He walks to the table looking at her, not the floor; his foot catches the bag (4.75), three stumbling steps, the coffee leaves the cup, he steadies himself: the cup still in his hand. s4 6.3-7.4 Dot, near she jumps, her hand comes to her chest, and it turns into a grin. s5 7.4-10 wide He sits down with dignity, coffee all down his shirt, and holds up the cup. LEN: "Not one cup." She looks at the shirt, and laughs. ACTING len_at(t) / dot_at(t): dict(x, d, yaw, sp, j, head_yaw): change a person here picture(t) one drawing, no captions (1080 x 1920) overlay(img, t) the caption on it HOOKS [fn(t, shot, people)] called before the drawing (a tool on trial swaps a person here; people = {'len': dict, 'dot': dict, 'bag': dict}); AFTER: [fn(t, shot, img, people)] on the picture sound() (samples, rate): two computer voices standing in, footsteps, the trip, the splash render(OUT) the film as MP4; --fps 12 python3 source/blocks_scene.py render OUT.mp4 [--small] python3 source/blocks_scene.py frame T OUT.jpg
 - 31: HERE (data)
 - 45: NAME (data)
@@ -663,35 +663,35 @@
 - 61: CUP (data)
 - 62: COFFEE (data)
 - 65: `cast` 
-- 76: `shot_of` 
-- 80: `ease` 
-- 85: `bump` 
-- 90: `_espeak` 
-- 101: _VOICE (data)
-- 104: `voice` Line n's stand-in voice, squeezed to its slot (computer speech: Sam's real recordings are never used in tests) ¦ .
-- 117: _TRACK (data)
-- 120: `mouth` The mouth's shape for who at t from the voice ('' when silent).
-- 147: `cup_prop` A cafe mug in the hand: held upright, the hand's fingers drawn over it.
-- 161: `stain_prop` Coffee down the shirt front, in the torso's own frame, k 0-1 of its full size.
-- 175: `bag` Dot's shoulder bag on the floor, its strap in a loop towards him.
-- 190: `drops` The coffee in the air between the trip and the splash.
-- 203: `_face` 
-- 209: `blink` 
-- 213: `len_at` Len at t: where he stands (metres), the way he faces, his pose and face.
-- 263: `_stumble` The trip: the caught foot stops, the body goes on over it, three catching steps, the arms fly, he steadies.
-- 290: `dot_at` Dot at t: seated at the table the whole scene, facing him.
-- 341: `_room` 
-- 374: `_chair` A bent-wood cafe chair, side-on; face +1 looks right.
-- 390: `_table` 
-- 403: `scale_of` 
-- 407: `draw_person` 
-- 416: `people_at` 
-- 429: `picture` 
-- 454: `overlay` 
-- 463: `sound` 
-- 498: `write_wav` 
-- 506: `_one` 
-- 514: `render` The whole scene as an MP4 (24 a second, each drawing held for two). setup: called first (a tool on trial).
+- 78: `shot_of` 
+- 82: `ease` 
+- 87: `bump` 
+- 92: `_espeak` 
+- 103: _VOICE (data)
+- 106: `voice` Line n's stand-in voice, squeezed to its slot (computer speech: Sam's real recordings are never used in tests) ¦ .
+- 119: _TRACK (data)
+- 122: `mouth` The mouth's shape for who at t from the voice ('' when silent).
+- 149: `cup_prop` A cafe mug in the hand: held upright, the hand's fingers drawn over it.
+- 163: `stain_prop` Coffee down the shirt front, in the torso's own frame, k 0-1 of its full size.
+- 177: `bag` Dot's shoulder bag on the floor, its strap in a loop towards him.
+- 192: `drops` The coffee in the air between the trip and the splash.
+- 205: `_face` 
+- 211: `blink` 
+- 215: `len_at` Len at t: where he stands (metres), the way he faces, his pose and face.
+- 266: `_stumble` The trip: the caught foot stops, the body goes on over it, three catching steps, the arms fly, he steadies.
+- 293: `dot_at` Dot at t: seated at the table the whole scene, facing him.
+- 347: `_room` 
+- 380: `_chair` A bent-wood cafe chair, side-on; face +1 looks right.
+- 396: `_table` 
+- 409: `scale_of` 
+- 413: `draw_person` 
+- 422: `people_at` 
+- 435: `picture` 
+- 460: `overlay` 
+- 469: `sound` 
+- 504: `write_wav` 
+- 512: `_one` 
+- 520: `render` The whole scene as an MP4 (24 a second, each drawing held for two). setup: called first (a tool on trial).
 
 ## bob3d.py (534 lines)
 - 1: (the file) The solid bob (DWP'd's work coach, Sam's "1 Y", 2 Dec 2026): a straight chin-length bob with a full fringe, built ONCE as a 3D haircut round the kit head, and every view (front included) cut from it with one outline. Why: Sam on the turned bob, "This angle is incorrect" and then "No, it's terrible. Doesn't match at all. Looks weird." The turned haircut was put together per view from separate flat pieces (turnhead.hair's top, people_famous. _turned_long's hanging part, a far-side strip), each placed by eye, so the front and the turned views disagreed (fringe, both side curtains, length, inner lines where the pieces overlapped). Now there is one shape: * the head is turnhead's own rings (TurnFace.ring), the hair a solid shell round them, so it turns with the head; * its sizes are read off the people kit's FRONT bob (people_parts._hair_mass and _hair_front): the outer half width row by row, the fringe line, the temples, the ends at the jaw; so at 0 degrees it IS the front bob; * below the temples the hair hangs straight down (each ring is the widest of the head's rings above it), so it never follows the jaw in; its front edge is a straight drop in front of the ear (Sam's photos in notes/learn/bob-3d/refs: front and side); * drawn: every point of the solid is put on screen with its depth; the hair is seen wherever it is nearer than the head (or off the head), and that one shape is filled and inked round once. No inner lines can exist. draw(img, p, f, L, hc, head_poly) the bob in frame f (a TurnFace; the front uses front_frame), after the face front_frame(f, sp, L) a TurnFace at 0 degrees laid exactly on the front head's frame seen_mask(...) the hair's visible shape on screen (draw and the check use it) faults(sp) the check: each turned view against the front (bob_faults; kittest solid_bob) sheet(out) close-ups at 0, 45, 90, 135, 180 and the full figures (for Sam) Map: the front's numbers 40 | the solid 95 | on screen 170 | draw 230 | the check 290 | sheet 370

@@ -41,5 +41,6 @@ faults. Expected cost 3 to 4% of a week.
 - The scene: Len, a retired waiter in a red woolly hat, brags he never dropped a cup, trips on Dot's bag, sits down soaked: "Not one cup." It has a set-up, a warning, a stumble, a reaction and a payoff, so story faults can be planted in it too.
 - Voices are computer speech, never Sam's recordings.
 - Version 0 film: notes/blocks/scene/test-scene-v0.mp4. A job swaps a person with blocks_scene.HOOKS (or st['draw']) and renders with blocks_scene.render.
+- The verdict book is notes/blocks/verdicts (README.md first): 43 verdicts, 13 passed, 30 failed, quotes taken only from Sam's saved messages and checked by script. Few "passed" ones exist because Sam mostly writes about what is wrong.
 
 ## Notes
