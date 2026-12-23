@@ -23,7 +23,7 @@ from blocks_body import INK, SG, YS, dk, rad
 
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
 TIP = .17                                                       # we look very slightly down: what is nearer sits a touch lower
-FAR = .86                                                       # the far arm and leg, one flat colour a little darker
+FAR = 1.                                                        # the far arm and leg: the same flat colour (no darker side: Sam, 14 Nov)
 LINE = .0030                                                    # the pen, metres
 wrap = lambda a: (a + 180) % 360 - 180
 
@@ -69,13 +69,14 @@ def plan(who, F, cam=0., view=None, least=6):
         while j < n and V[j] == V[i]:
             j += 1
         a = VIEWS[V[i]] + 360 * round((ch[i:j].mean() - VIEWS[V[i]]) / 360)
-        turn = a - float(np.median(ch[i:j])) - cam
+        mid = float(np.median(ch[i:j]))
         P = np.mean([f['root'] for f in F[i:j]], 0)
         h = None
         for q in range(i, j):
             hy = wrap(_yaw(F[q]['R'][B.B['head']]) - np.degrees(rad(ch[q])) - cam)
             h = 0 if abs(hy) < (62 if h in (0, None) else 38) else 90 * int(np.sign(hy))
-            out[q] = dict(view=V[i], turn=turn, pivot=P, head=h, look=float(np.clip(hy / 40, -1, 1)) if h == 0 else 0.)
+            dv = ch[q] - mid                                       # turning on the spot, the drawing stays square until the next one takes over
+            out[q] = dict(view=V[i], turn=a - mid - cam - (dv - float(np.clip(dv, -14, 14))), pivot=P, head=h, look=float(np.clip(hy / 40, -1, 1)) if h == 0 else 0.)
         i = j
     return out
 
@@ -401,7 +402,9 @@ def _legs(S, G, sides):
         t = B.along(path)
         rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk
         m = S.tube(path, rr)
-        S.shape(m, dk(s['legs'], f), hide=None)
+        if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
+            S.disc(H + np.array([-.055 * G['face'], .002]) * k, .096 * k * lk, m)       # his seat, on the chair when he sits
+        S.shape(m, dk(s['legs'], f))
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
         be = _turn(H, K, A)
@@ -551,7 +554,7 @@ def _side_clothes(S, G, m):
     S.line(at(_curve(lap, False)), .85, clip=m)
     S.stroke(S.edge(m)[0], 1, closed=True)
     if _bend_hip(G) < 30:
-        S.line(at(_curve(B.np.array([(.035, .030), (.035, .030), (-.045, .036), (-.045, .036), (-.045, .006), (-.045, .006), (.035, .000), (.035, .000)]))), .75, clip=m)
+        S.line(at(_curve(B.np.array([(.035, .030), (.035, .030), (-.045, .036), (-.045, .036), (-.045, .006), (-.045, .006), (.035, .000), (.035, .000)]))), 1.05, clip=m)
 
 
 def _bend_hip(G):
