@@ -97,6 +97,7 @@ Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sa
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
+| 1 | 12 | the last line | "He gets cross at the end, quite firm" (Sam, 23 Dec, his answer 5: Santa) | - | choice | no critique | choice: written into the beat sheet, shot 12: smile drops after "little boy", brows down, cross and quite firm to the end |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - My choices, told to Sam 23 Dec (his to change): Santa has a real, full white beard, stout, sixties; the employee is a young woman in an elf costume; one Union Jack runs across all eight letters; grown-ups are shoved, children pulled clear.
