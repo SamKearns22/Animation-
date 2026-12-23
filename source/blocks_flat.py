@@ -1184,6 +1184,9 @@ def _arm(S, G, sd):
         if not own:
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
             S._ink(near & U & ~G['torso'] & ~cv2.erode(m, e), 0, 0, base)
+            if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
+                r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
+                S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:

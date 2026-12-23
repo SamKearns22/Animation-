@@ -117,13 +117,13 @@ def visor(D):
 
 
 def temples(D):
-    """Reed's grey: one flat patch in the hair over each ear."""
+    """Reed's grey: the sideburn and temple a shade towards grey, swept back over the ear like the hair itself."""
     hair = cv2.erode((D.N == BF.HAIR).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
     hair = np.clip(cv2.resize(hair, (D.W, D.H), interpolation=cv2.INTER_LINEAR) * 2 - 1, 0, 1)
     e, _ = D.edge(D.field(D.N == BF.HAIR), D.P.get('lw', 2.6))              # the hair's own pen line stays on top
-    p = BF.smooth([(-84, 40), (-84, 40), (-82, -2), (-76, -40), (-76, -40), (-96, -58), (-128, -62), (-164, -50), (-190, -22), (-190, -22), (-172, -8), (-156, 10), (-156, 10), (-142, -6), (-126, -6), (-114, 16), (-104, 40), (-104, 40)], 90, True)
+    p = BF.smooth([(-84, 40), (-84, 40), (-82, 0), (-75, -34), (-75, -34), (-98, -44), (-130, -46), (-166, -34), (-204, -4), (-204, -4), (-172, -16), (-146, -20), (-124, -16), (-110, 4), (-102, 40), (-102, 40)], 90, True)      # sideburn and temple, swept back over the ear to a point
     for sd in (-1, 1):
-        D.poly(D.F.on_hair(p, 0, sd), (150, 144, 140), hair * (1 - e), seen=True)
+        D.poly(D.F.on_hair(p, 0, sd), (88, 79, 75), hair * (1 - e), seen=True)
 
 
 def headband(D):
