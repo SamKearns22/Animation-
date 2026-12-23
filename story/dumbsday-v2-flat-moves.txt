@@ -43,12 +43,12 @@ idle: roll 1 shifts 81 1.0 1.8
 row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | the grand pose, chin up; on "Um" it all drops, his head sinks and tilts; hand on heart and a small shake of the head on "wasn't me"; palms up, shoulders up, head on one side on "I didn't do that"
 both: grand at start | grand at "Um" -0.1 | hang fwd at "Um" +0.3 | rest at "Um" +0.75
 R: rest at "that" -0.35 | heart at "wasn't" -0.05 | heart at "me" +0.35 | rest at "didn't" -0.1
-both: rest at "didn't" -0.1 | plead at "do" | plead at "that" +0.6 | rest at cut +0.3
+both: rest at "didn't" -0.1 | show at "do" -0.05 | show at cut | rest at cut +0.4
 body: slump 0.6 from "Um" -0.05 over 0.5
 keys nod: -11 at start | -11 at "Um" -0.1 | 11 at "Um" +0.4 | 11 at "that" -0.2 | 2 at "wasn't" | 2 at "me" +0.4 | -4 at "do" | 6 at cut
 keys roll: 0 at start | 0 at "Um" | 7 at "Um" +0.5 | 7 at "that" | -5 at "wasn't" | -5 at "me" +0.4 | 9 at "do" | 9 at cut
 keys head_yaw: 0 at "that" -0.1 | 14 at "that" +0.1 | -14 at "wasn't" +0.1 | 12 at "wasn't" +0.4 | 0 at "me" +0.1
-keys shoulders: -10 at start | -10 at "Um" -0.1 | 14 at "Um" +0.4 | 14 at "me" +0.4 | -22 at "do" | -22 at "that" +0.3 | 8 at cut
+keys shoulders: -10 at start | -10 at "Um" -0.1 | 14 at "Um" +0.4 | 14 at "me" +0.4 | -22 at "do" | -22 at "that" +0.3 | -14 at cut
 
 ## s4: cyclops, line 4, lands on "everything"
 row: 4 "Everything looks flat and cheap and muddy." | irritated clear, sourer at each word | touches his visor on "everything" and looks round; his free hand shows him "flat"; a sour shake of the head on "cheap and muddy", the shoulders giving up on it
@@ -98,7 +98,7 @@ face: curious clear | irritated slight from "rendered" | irritated big from "war
 keys head_yaw: 0 at start | -20 at "mandalorian" | -20 at "looked" +0.2 | 20 at "had" | 20 at "rendered" | 0 at "through"
 keys nod: 0 at start | -5 at "mandalorian" | 4 at "looked" | -4 at "had" | 0 at "rendered" | 0 at "warthog" | 8 at "corpse" | 8 at cut
 keys roll: 0 at start | 6 at "mandalorian" | 6 at "looked" | -7 at "had" | -7 at "rendered" | 0 at "through" | 8 at "corpse" | 8 at cut
-L: rest at start | rest at "looked" -0.3 | show at "looked" | rest at "had" +0.1 | rest at "rendered" -0.1 | palm open at "warthog" | palm open at cut | rest at cut +0.4
+L: rest at start | rest at "rendered" -0.1 | palm open at "warthog" | palm open at cut | rest at cut +0.4
 keys shoulders: 0 at "warthog" -0.2 | -20 at "corpse" | -20 at "corpse" +0.3 | 0 at cut
 idle: roll 1 shifts 81 1.0 1.8
 
@@ -149,3 +149,97 @@ keys head_yaw: 0 at start | -10 at "fuck" | 18 at "this" | 18 at "this" +0.4 | 0
 keys nod: 4 at start | 8 at "fuck" | -4 at "this" | 8 at "this" +0.5 | -5 at "let's" +0.05 | 3 at "on" | -12 at "rollercoaster" +0.15 | -12 at cut
 keys roll: 0 at start | -7 at "fuck" | 7 at "this" | 0 at "let's" -0.1 | -9 at "go" | 9 at "rollercoaster" +0.2 | 0 at cut
 keys shoulders: 14 at start | 14 at "fuck" | 4 at "this" | 14 at "this" +0.5 | -8 at "let's" | -22 at "rollercoaster" +0.1 | -14 at cut
+
+# ---- the team in the line-up: they listen, each in their own time, and react
+
+## s7: thor, line 7
+row: 7 (listening) | looks at Steve on "movie"; pulls his head back from "corpse", then has to agree
+face: proud clear | irritated clear from "warthog"
+keys head_yaw: 0 at start | 0 at "that" | -18 at "movie" +0.2 | -18 at "warthog" | -6 at "corpse" +0.3 | -6 at cut
+keys nod: 0 at start | -4 at "movie" | -4 at "warthog" | -9 at "corpse" +0.15 | 5 at "corpse" +0.6 | 5 at cut
+keys roll: 0 at "corpse" | 6 at "corpse" +0.3 | 6 at cut
+idle: roll 1 shifts 82 1.0 1.8
+
+## s7: cyclops, line 7
+row: 7 (listening) | looks at Steve, then away from the thought of it
+face: irritated slight | irritated big from "warthog"
+keys head_yaw: 0 at start | 0 at "mandalorian" | 16 at "looked" | 16 at "rendered" | -10 at "corpse" | -10 at cut
+keys nod: 0 at "warthog" | 9 at "corpse" +0.2 | 9 at cut
+keys roll: 0 at "warthog" | -6 at "corpse" +0.2 | -6 at cut
+
+## s7: reed, line 7
+row: 7 (listening) | a knowing nod on "rendered", a wince at "corpse"
+face: smug slight | exasperated clear from "warthog"
+keys head_yaw: 0 at start | 0 at "movie" | -16 at "looked" | -16 at "through" | 8 at "corpse" +0.2 | 8 at cut
+keys nod: 0 at "rendered" | 8 at "rendered" +0.3 | -3 at "through" | -8 at "corpse" +0.2 | -8 at cut
+keys roll: 0 at "through" | 7 at "corpse" +0.2 | 7 at cut
+idle: lean 1.5 shifts 84 1.2 2.0
+
+## s7: samw, line 7
+row: 7 (listening) | turns to Steve and stares; taken aback on "corpse"
+face: proud clear | startled slight from "warthog" | irritated clear from "corpse" +0.3
+keys head_yaw: 0 at start | 0 at "movie" | -18 at "looked" | -18 at cut
+keys nod: 0 at "warthog" | -9 at "corpse" +0.05 | -9 at "corpse" +0.4 | 4 at cut
+keys roll: 0 at "warthog" | -8 at "corpse" +0.05 | -8 at cut
+
+## s7: gambit, line 7
+row: 7 (listening) | right beside Steve, enjoying it: nods along, grins at "corpse"
+face: smug slight | smug big from "corpse"
+keys head_yaw: 0 at start | 0 at "that" | 16 at "mandalorian" +0.2 | 16 at "warthog" | 0 at "corpse" +0.3
+keys nod: 0 at "looked" | 6 at "looked" +0.25 | 0 at "had" | 0 at "corpse" | 9 at "corpse" +0.25 | 0 at cut
+keys roll: 0 at "warthog" | -8 at "corpse" +0.1 | -8 at cut
+idle: roll 2 shifts 85 0.9 1.6
+
+## s7: nightcrawler, line 7
+row: 7 (listening) | looks up at Steve; flinches at "corpse" and hangs his head
+face: sheepish clear | startled slight from "warthog" | sad clear from "corpse" +0.2
+keys head_yaw: 0 at start | 0 at "movie" | -16 at "looked" | -16 at "warthog" | 12 at "corpse" +0.1 | 12 at cut
+keys nod: 0 at "warthog" | -10 at "corpse" | 10 at "corpse" +0.6 | 10 at cut
+keys roll: 0 at "warthog" | 8 at "corpse" | 8 at cut
+idle: roll 1.5 shifts 86 0.8 1.5
+
+## s7: mystique, line 7
+row: 7 (listening) | unbothered: one look, then away
+face: bored slight | bored clear from "through"
+keys head_yaw: 0 at start | 0 at "looked" | 12 at "it" | 12 at "through" | -10 at "corpse" +0.4 | -10 at cut
+keys roll: 0 at "corpse" | -7 at "corpse" +0.4 | -7 at cut
+idle: roll 2.5 shifts 87 1.1 2.0
+
+## s7: yelena, line 7
+row: 7 (listening) | a scowl at "corpse"
+face: proud clear | irritated clear from "warthog"
+keys head_yaw: 0 at start | -18 at "movie" | -18 at "rendered" | 0 at "through" | -18 at "warthog" | 14 at "corpse" +0.4 | 14 at cut
+keys nod: 0 at "warthog" | -7 at "corpse" +0.1 | 6 at cut
+keys roll: 0 at "corpse" | 7 at "corpse" +0.4 | 7 at cut
+idle: roll 3 shifts 88 0.8 1.4
+
+## s7: shangchi, line 7
+row: 7 (listening) | looks to Steve, two slow nods
+face: proud clear | exasperated slight from "warthog"
+keys head_yaw: 0 at start | 0 at "mandalorian" +0.3 | -17 at "looked" +0.1 | -17 at "corpse" | 0 at cut
+keys nod: 0 at "corpse" -0.1 | 9 at "corpse" +0.2 | 0 at "corpse" +0.55 | 9 at cut
+keys roll: 0 at "rendered" | -6 at "warthog" | -6 at cut
+idle: roll 1 shifts 89 1.0 1.8
+
+## s1: thor, line 1
+row: 1 (listening) | poster-proud; on "for some reason" he turns to Steve: that was the plan?
+face: proud clear | curious clear from "for"
+keys head_yaw: 0 at start | 0 at "shit" | -17 at "some" | -17 at cut
+keys nod: -4 at start | -4 at "shit" | 3 at "some" | 3 at "reason" | -5 at cut
+keys roll: 0 at "some" | 7 at "reason" +0.2 | 7 at cut
+idle: roll 1 shifts 82 1.0 1.8
+
+## s1: gambit, line 1
+row: 1 (listening) | a sideways look at Steve from the swear on
+face: proud clear | curious clear from "for"
+keys head_yaw: 0 at start | 0 at "look" | 18 at "shit" | 18 at "reason" +0.3 | -8 at cut
+keys nod: 0 at "shit" | 5 at "some" | 5 at cut
+keys roll: 0 at "shit" | -8 at "some" | -8 at cut
+idle: roll 2 shifts 85 0.9 1.6
+
+## s1: samw, line 1
+row: 1 (listening) | proud; turns to Steve again when the plan runs out
+face: proud clear | curious clear from "for"
+keys head_yaw: 0 at start | 0 at "Hey" -0.05 | -18 at "Hey" +0.3 | -18 at "Doom" | 0 at "Doom" +0.45 | 0 at "for" | -18 at "some" +0.1 | -18 at cut
+keys nod: -4 at start | -4 at "for" | 4 at "reason" | 4 at cut
+keys roll: 0 at "for" | 6 at "reason" | 6 at cut

@@ -11,6 +11,7 @@ MAP
   posed() .............. V2's joints (arms, stance, lean, glance: the head turns up to HEAD_TURN) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
   draw_flat() .......... the kit's person on V2's picture (only the dots they cover change); returns where the hands and joints came out
   hero(), doom() ....... one person at their mark, with what they hold laid over the circle hand (hammer, shield, staff, pistol, rings, lightning, tail)
+  blown() .............. the ride's wind: hair, coats, the tail
   coaster_frame() ...... V2's ride with all eleven seated as flat people
   picture(), alone(), main() ... as V2's
 
@@ -81,6 +82,30 @@ def _moves():
 
 _moves()
 
+
+def _remember():
+    """How far a nod or a slump moves the eyes is measured by drawing V2's old heads, about a minute for each worker of a render: measured once, kept beside the film."""
+    import ast
+    import json
+    A, path = D._AC, os.path.join(HERE, 'data', NAME + '-px.json')
+    if os.path.exists(path):
+        A._PX_CURVE.update({ast.literal_eval(k): [tuple(q) for q in v] for k, v in json.load(open(path)).items()})
+    real = A.px_curve
+
+    def px_curve(*a, **k):
+        n = len(A._PX_CURVE)
+        r = real(*a, **k)
+        if len(A._PX_CURVE) != n:
+            tmp = f'{path}.{os.getpid()}'
+            old = json.load(open(path)) if os.path.exists(path) else {}
+            json.dump(dict(old, **{repr(q): [[float(x), float(y)] for x, y in v] for q, v in A._PX_CURVE.items()}), open(tmp, 'w'))
+            os.replace(tmp, path)
+        return r
+    A.px_curve = px_curve
+
+
+_remember()
+
 # ------------------------------------------------------------------------------------------------ the face
 _LIPS = {}
 
@@ -107,7 +132,7 @@ def face_ex(sp, look=0., say=None):
     ex, talk = say or ({}, 0.)
     ex, still = dict(ex), 1. - talk
     c = float(np.mean(two(sp.get('corners', 0)))) + .35 * abs(float(np.mean(two(sp.get('smirk', 0)))))
-    ex['smile'] = float(np.clip(c * (.95 if c > 0 else .6) * (1. - .45 * talk), -.9, 1.3))
+    ex['smile'] = float(np.clip(c * (.95 if c > 0 else .6) * (1. - .22 * talk), -.9, 1.3))
     add = {}
     if sp.get('sing_smile') and c > .5:                                  # V2's grin: the teeth show
         add = dict(jaw=.30, wide=.75, lip_up=.35)
@@ -279,7 +304,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
             _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * up)
-    up_ = float(np.clip((330. - max(j['wr' + q][1] - j['sh' + q][1] for q in 'LR')) / 150., 0, 1)) if who in GUARD else 0.   # his guard comes down with his arms
+    up_ = float(np.clip((330. - max(j['wr' + q][1] - j['sh' + q][1] for q in 'LR') + 60.) / 330., 0, 1)) if who in GUARD else 0.   # his guard comes down with his arms
     if who in GUARD and bob > 50 and view == 'front' and up_:
         for sd in 'LR':
             was = G['el' + sd], G['hand' + sd]
@@ -318,8 +343,8 @@ class Quick(FL.Sheet):
         r[a == 255] = np.round(np.array(col, np.float32)).astype(np.uint8)
 
 
-def draw_flat(img, G, pl, sway=0., inside=None):
-    """The kit's person on V2's picture. Only the dots they cover change."""
+def draw_flat(img, G, pl, sway=0., inside=None, first=None):
+    """The kit's person on V2's picture. Only the dots they cover change. first(S, G): something drawn behind them."""
     import cv2
     SS = D.B.SS
     ss = SHEET[0] or (3 if SS == 1 else 2)
@@ -347,6 +372,8 @@ def draw_flat(img, G, pl, sway=0., inside=None):
         S = Quick((w, h), at, k, bg=(0, 0, 0), ss=ss)
         S.im[:] = bg
         S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
+        if first:
+            first(S, G)
         FL.person(S, G)
         return S.im
     big = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
@@ -615,6 +642,45 @@ def _tub(who):
     return min(a[0], b[0]), max(a[0], b[0]), (a[1] + b[1]) / 2
 
 
+# hair, coats and the tail in the ride's wind (the beat sheet: "hair and capes blown back")
+WINGS = ('steve', 'yelena')                                       # long hair: one soft wing of it streaming off each side of the head
+FLAPS = dict(gambit=(.30, .30), nightcrawler=(.17, .16), reed=(.13, .13))      # an open coat's fronts and collar: out past the shoulder, up
+
+
+def blown(S, G, who, t):
+    """What the wind has hold of, flat, drawn behind them: long hair streaming off the head, a coat's fronts flying, Nightcrawler's tail up over the seat. Each flutters in its own time."""
+    k, F, u, s = G['k'], G['J']['F'], G['J']['u'], G['s']
+    face, a = K.face_of(s), FL._on(G, K.COLLAR)[0]
+    ph = (hash_(who) % 17) * .7
+    if who in FLAPS:
+        out, up = FLAPS[who]
+        col = K.dk(s.get('sleeve', s['top']), .82)
+        for sg in (-1, 1):
+            q = G['sh' + ('L' if sg > 0 else 'R')]
+            w = [math.sin(t * 15 + ph + sg * 1.3 + i * 1.1) for i in range(4)]
+            P = [(-.09, -.16), (-.09, .05), (.03, .09 + .01 * w[0]), (out * .55, up * .55 + .02 * w[1]), (out + .015 * w[2], up * .80 + .035 * w[3]), (out * .92, up * .45 + .03 * w[2]), (out * .55, .0 + .02 * w[1]), (.05, -.16)]
+            S.shape(S.poly(FL._curve(np.array([q + np.array([sg * x, y]) * k for x, y in P]))), col, .9)
+    if who == 'nightcrawler':
+        skin, hip = face.P['col']['skin'], a - [0, .30 * k]
+        w = [math.sin(t * 11 - i * .8 + ph) for i in range(6)]
+        c = FL._curve(np.array([hip + np.array([.10 * i + .02 * w[i] * i / 5, [0, .12, .30, .46, .60, .66][i] + .03 * w[i] * i / 5]) * [k * (.95 if i < 4 else .80), k] for i in range(6)]), False)
+        d = K.unit(c[-1] - c[-6])
+        n = np.array([-d[1], d[0]])
+        m = S.tube(c, np.interp(np.linspace(0, 1, len(c)), [0, 1], [.026, .012]) * k, end=True)
+        S.poly(np.array([c[-1] + (d * x + n * y) * k for x, y in ((0, .012), (-.03, .058), (.112, 0), (-.03, -.058), (0, -.012))]), m)
+        S.shape(m, skin)
+    if who in WINGS:                               # (single locks were tried first: they stood out like thorns)
+        ry = (130 - face.y0) * u / 2
+        c, rx, m = a + [0, s.get('neck', 84) * u + ry], 118 * u, None      # the head's middle; a little inside its sides
+        for sg in (-1, 1):
+            w = [math.sin(t * 13 - i * .9 + ph + sg) for i in range(4)]
+            P = [(.30, .90), (.90, .84), (1.45, .98 + .05 * w[0]), (2.05 + .05 * w[1], 1.34 + .12 * w[1]), (1.86, .92 + .08 * w[1]), (1.62, .62 + .04 * w[1]), (2.05, .66 + .08 * w[2]), (2.42 + .05 * w[2], .86 + .14 * w[2]),
+                 (2.10, .40 + .08 * w[2]), (1.62, .10 + .04 * w[2]), (1.92 + .05 * w[3], .08 + .10 * w[3]), (1.60, -.28 + .05 * w[3]), (1.15, -.62), (.60, -.80)]
+            v = S.poly(FL._curve(np.array([c + [sg * x * rx, y * ry] for x, y in P])))
+            m = v if m is None else m | v
+        S.shape(m, face.P['col'].get('hair', (60, 44, 36)), .9)
+
+
 def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     """Stands in for cloth.person inside V2's own coaster drawing: the same seat, size, springs and wind, the flat person sat in it."""
     import cloth as CL
@@ -641,7 +707,7 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
             red = [(c, U) for c, U in cloths if getattr(c, 'name', '') in ('cape', 'cloak', 'thor cape')]
             if red:
                 lay.alpha_composite(CL.layer(red, L, 0, lay.size, 'behind', pw=max(1., 4 * s)))
-    draw_flat(lay, G, pl, 0., inside=_tub(who))
+    draw_flat(lay, G, pl, 0., inside=_tub(who), first=lambda S, G: blown(S, G, who, DC._NOW[0]))
     if who == 'shangchi':
         _rings(lay, Pts(G, pl), s, t, own)
     return None
