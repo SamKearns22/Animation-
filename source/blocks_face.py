@@ -441,6 +441,10 @@ def house(P, **over):
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
 
+def hang_long(F):
+    return bool(F.shells) and F.shells[0]['ys'][-1] > F.y1 + 20
+
+
 class Draw:
     def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None):
         self.F, self.P, self.box, self.bg = F, F.P, box, bg
@@ -454,7 +458,7 @@ class Draw:
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
         self.k = 1 if R is not None else 1.5 if scale > 1 else 2; self.S = scale * self.k           # drawn bigger, then shrunk
         self.scale = scale; self.hs = F.P.get('house')
-        self.solo, self.hang = R is not None, hang
+        self.solo, self.hang, self.hairline = R is not None, hang, None
         if self.solo:
             yaw = float(np.degrees(np.arctan2(R[0, 2], R[2, 2])))
         self.R = R if self.solo else self._rot(yaw, pitch, roll); self.Rb = self._rot(body, 0, 0); self.Rn = self._rot((yaw + body) / 2, pitch * .3, roll * .4)
@@ -493,13 +497,15 @@ class Draw:
         X[:, 1] += j * w
         return X
 
-    def turn(self, X, R=None):
+    def turn(self, X, R=None, hair=None):
+        hair = self.hairline if hair is None else hair
         X = np.asarray(X, float)
         if R is None:
             X = self.jaw(X); R = self.R
             T = (X - PIVOT) @ R.T + PIVOT
             if self.hang is not None:                            # hair below the chin lies on the shoulders and turns with them, not with the head
-                w = ss(X[:, 1], self.F.y1 + 4, self.F.y1 + 100)[:, None]
+                w = ss(X[:, 1], self.F.y1 + 4, self.F.y1 + 100) if hair is None else np.where(hair, ss(X[:, 1], 40, self.F.y1 + 110), 0)
+                w = w[:, None]
                 if w.any():
                     T = T * (1 - w) + ((X - PIVOT) @ self.hang.T + PIVOT) * w
             return T
@@ -514,7 +520,7 @@ class Draw:
         w, h = int((self.box[2] - self.box[0]) * r), int((self.box[3] - self.box[1]) * r)
         C_, I_, mid_ = F.C, F.I, F.mid
         if self.solo:
-            C_, I_, mid_ = F.C[F.solo], F.I[F.solo], F.mid[F.solo]; T = self.turn(C_).astype(np.float32)
+            C_, I_, mid_ = F.C[F.solo], F.I[F.solo], F.mid[F.solo]; T = self.turn(C_, None, np.isin(I_, (HAIR, HAIRIN))).astype(np.float32)
             if self.nk is not None:
                 T = np.vstack([T, self.nk]); I_ = np.r_[I_, np.full(len(self.nk), HAIR if F.knit else NECK, np.uint8)]; mid_ = np.r_[mid_, np.zeros(len(self.nk), np.uint8)]
         else:
@@ -743,6 +749,7 @@ class Draw:
         for sh in P.get('shine', []):
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
         self.hairlines = np.zeros((int(self.box[3] - self.box[1]), int(self.box[2] - self.box[0])), np.uint8)
+        self.hairline = np.True_ if self.solo and hang_long(self.F) else None
         for n, st in enumerate(P.get('strands', [])):
             sides = (-1, 1) if st.get('side') else (2,) if st.get('back') else (0,)
             for sd in sides:
@@ -752,6 +759,7 @@ class Draw:
                 if self.hs and 'face' not in st and self.crosses(X, (self.F.normal, .42 if not sd else .74)):
                     continue
                 self.stroke(X, st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
+        self.hairline = None
         if P.get('beard_strokes'):
             bm = self.mask([BEARD])
             for q in P['beard_strokes']:

@@ -246,6 +246,16 @@ def joints(who, F):
     return J
 
 
+def put(F, who, sd, target, w=1.0, pole=None):
+    """The middle of a circle hand at target (a grip on a prop, a cheek, a table top): the arm bends to bring it there."""
+    for _ in range(3):
+        J = joints(who, F)
+        reach(F, who, 'arm' + sd, J['wr' + sd] + (np.asarray(target, float) - J['palm' + sd]), w, pole)
+        if w < 1:
+            break
+    return joints(who, F)
+
+
 def two(a, b, l1, l2, pole):
     """The middle joint between a and b, bent towards pole; b comes in if it is out of reach. Returns (middle, b)."""
     d = b - a
@@ -1146,7 +1156,7 @@ class Loose:
                     lk.append((p, q))
                     rest.append(np.linalg.norm(P[p - n0] - P[q - n0]))
                     soft.append(so)
-            fall += [0.0] * (nr * nc)
+            fall += [0.0] * (2 * nc) + [.012] * ((nr - 2) * nc)     # and never comes round in front of him (_hang)
             skip += [0b0111110000000] * (nr * nc)
             self.items.append(('sheet', n0, nr, nc, False, s['cape'], [5, 9, 14, 18], None, None))
             n0 += nr * nc
@@ -1180,6 +1190,9 @@ class Loose:
 
     def _hang(self, J):
         W = WEAR[self.s['wear']]
+        if self.s.get('cape'):                                # the plane a cape stays behind: through the spine, facing the way the hips and chest do
+            f = unit(J['R'][B['chest']][:, 2] + J['R'][B['pelvis']][:, 2])
+            return np.r_[J['at'](.25), unit(f * [1, .35, 1])].astype(np.float64)
         return np.r_[J['at'](W.get('from', W['hem']) - .02), J['sq'][5][:, 1]].astype(np.float64)
 
     def _full(self, J):
@@ -1266,6 +1279,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
             p['warp'](m)
         base = i * NP
         S = cam.pts(np.concatenate(m.P))
+        S[..., 2] -= getattr(m, 'near', 0.)                    # a held prop is laid over the hand that holds it
         C = np.concatenate(m.C)
         A = (S[:, 1, 0] - S[:, 0, 0]) * (S[:, 2, 1] - S[:, 0, 1]) - (S[:, 2, 0] - S[:, 0, 0]) * (S[:, 1, 1] - S[:, 0, 1])
         col = np.where((A > 0)[:, None], C[:, :3], C[:, 3:]).astype(np.uint8)
@@ -1288,7 +1302,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
             _L.raster(len(S32), _c(S32), _c(np.ascontiguousarray(col)), _c(part), W, H, _c(zb), _c(ib), _c(cb), _c(uv), _c(ub), _c(vb))
         for nm, j in PID.items():
             grp[base + j], chn[base + j], jmp[base + j], own[base + j] = base + GROUP[nm] if GROUP[nm] >= 0 else -1, base + CHAIN[nm], JUMP[nm], OWN[nm]
-        marks += [(cam.pts(a), w, c) for a, w, c in m.st]
+        marks += [(cam.pts(a) - [0, 0, getattr(m, 'near', 0.)], w, c) for a, w, c in m.st]
     if pics:                                                 # what is painted on the cloth
         _painted(pics, ub, vb, cb)
     ppm = cam.foc / cam.d                                    # pixels a metre: the line keeps to the figure's size, within limits

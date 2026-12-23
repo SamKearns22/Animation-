@@ -1,4 +1,4 @@
-Human body kit (Sam, 23 Dec): faces passed in the house style; the job is planned from the neck down (notes/body-kit.md).
+Human body kit (Sam, 23 Dec): all seven practice people drawn whole in the house style, with circle hands; five small mends, then the sheet and clip for Sam (notes/body-kit.md).
 Next: Opus chat 1 builds neck, shoulders, torso, arms, legs and feet, then one sheet and clip to Sam.
 Needs Sam: nothing until that sheet and clip. Falling is a reserve job of its own (R24).
 

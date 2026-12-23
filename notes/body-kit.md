@@ -3,12 +3,13 @@
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 41 (hands: plain circles), 30 (a note given twice), 105 (a fix is checked by its own detector)
-- **Done (23 Dec, session_01J1JB7ZrCMjY3VceCbnJudQ):** the faces, passed by Sam in the house finish ("very very good"); note 1 below fixed in the tool.
-- **Next: chat 1 (Opus, high): stages 1 to 4 below**, neck down to feet, each looked at enlarged on all seven people before the next. Then ONE sheet and ONE clip to Sam for his Y before stage 5.
-- **Needs Sam:** nothing until the stage 4 sheet and clip. **Answered 23 Dec:** heads 1, the bigger size as in our films now; NO stretched drawings; falling is its own reserve job (R24, notes/next-jobs.md), not part of this kit.
-- **Read:** guides/job-packs.md "A tool job"; this page; notes/blocks-faces.md "Sam's verdict on the look"; notes/blocks-body.md from "Choices made"; the MAPs of blocks_face.py and blocks_body.py.
+- **Done (chat 1, session_01J1JB7WbhPpjqAtSMinPNNP):** The Patriot's head, bare and masked; the traced heads joined to the body, neck and all; suits, Kemi's suit, Thor's armour and cape, school robes, The Patriot's jacket, badges, poppy; circle hands; trousers, shoes, boots. All seven looked at from every side, nodding, tilting, holding things, and in laugh, point, stagger, walk, spin.
+- **Next: chat 2 (Opus, high; a fresh chat because chat 1 went red): finish stages 1 to 4.** (1) Mend the five faults below. (2) Look again enlarged on all seven, and at sit and stop. (3) Check planted feet do not slide (`blocks_moves.check`). (4) ONE sheet and ONE short clip of the seven to Sam, then wait for his Y before stage 5.
+- **Faults left (seen in close-ups):** a thin line across the foot of Kemi's bare neck; the tie's knot sits behind the shirt's collar band (all suits and robes); a sliver of red at the side of Thor's neck; a small step at the nape of the balaclava seen side on; The Patriot's eye almost gone at a full side view.
+- **Needs Sam:** nothing until the stage 4 sheet and clip. Answered 23 Dec: heads the bigger size; no stretched drawings; falling is reserve job R24, not here.
+- **Read:** guides/job-packs.md "A tool job"; this page; the MAPs of blocks_wear.py, blocks_body.py, blocks_face.py.
 - **Open rule requests:** none
-- **For Claude:** heads `blocks_face.Face(load(n)).render(yaw, pitch, ex, scale, box, bg)`; the body's stand-in head is `blocks_body.Head` and `_head`, its fingers `_hand` and `F['grip']`; strips and clips `blocks_reel.py`, `blocks_duel.py`.
+- **For Claude:** people `blocks_body.SEVEN`; clothes `blocks_wear` (DESIGN, painted, dress); head laid in by `blocks_body._lay_head` (neck `_neck`), wool `Draw.wool` and `on_knit`; a hand to a grip `blocks_body.put`; feelings `acting`. Draw with notes/learn/body-kit: `look.py OUT WHO,WHO YAWS TALL Y WxH`, `mv.py OUT move:who ...`, `poses.py`, `z.py` (close-ups); they write to /tmp/bk (make it first).
 
 ## Sam's words (the brief)
 - 23 Dec: "Farage's lines look strange when his head is turned, but otherwise this is a big improvement. What I suggest you do is work your way down the body after this. Necks, shoulders,
@@ -38,10 +39,10 @@
 ## The stages (rough cost, % of a week)
 | # | stage | done when | cost | status |
 |---|---|---|---|---|
-| 1 | Neck and shoulders: the new heads on the new body as one drawing; collars; the neck following a turn, nod and tilt | The Patriot's head drawn the new way beside his approved one; then all seven turn right round and nod with no step at the nape or jaw corner (seen side on at 60 to 90 degrees), no gap at the collar | 1 | |
-| 2 | Torso: chest, waist and hips that turn against each other and bend; suit, shirt and tie, Thor's armour, school uniform | beside real photos; the approved suit, shirt and tie (kit catalogue, 17 Dec) no worse | 1 | |
-| 3 | Arms and circle hands: shoulder, elbow, sleeve, cuff; holding, pointing, resting, folded, touching the face | props held through held3d's grips; the trial's moves still read with circles (laugh, stagger and point above all) | 1 | |
-| 4 | Legs and feet: trousers, skirt, shoes, planted feet, knees that bend the right way | stand, walk and turn with no sliding foot. **Then the sheet and clip to Sam** | 1 | |
+| 1 | Neck and shoulders: the new heads on the new body as one drawing; collars; the neck following a turn, nod and tilt | The Patriot's head drawn the new way beside his approved one; then all seven turn right round and nod with no step at the nape or jaw corner (seen side on at 60 to 90 degrees), no gap at the collar | 1 | drawn; three small faults left |
+| 2 | Torso: chest, waist and hips that turn against each other and bend; suit, shirt and tie, Thor's armour, school uniform | beside real photos; the approved suit, shirt and tie (kit catalogue, 17 Dec) no worse | 1 | drawn; the knot to mend |
+| 3 | Arms and circle hands: shoulder, elbow, sleeve, cuff; holding, pointing, resting, folded, touching the face | props held through held3d's grips; the trial's moves still read with circles (laugh, stagger and point above all) | 1 | drawn |
+| 4 | Legs and feet: trousers, skirt, shoes, planted feet, knees that bend the right way | stand, walk and turn with no sliding foot. **Then the sheet and clip to Sam** | 1 | drawn; sliding not yet measured |
 | 5 | Body shapes, by the words people files use now (`source/bodyshape.py` ORDER; Sam, 23 Dec: at least six a sex). **Men 7:** slim, average, athletic, jacked, stocky, heavy, older. **Women 8:** slim, hourglass, straight, athletic, jacked, pear, full, heavy. **Children apart from adults:** about 5, 8, 11 and 15, boy and girl, each with a child's own proportions (bigger head, shorter legs, narrow shoulders, no waist), never a small adult. Every garment in blocks_wear must fit every shape | each shape, dressed in each garment, front, three-quarter, side and back, beside a real reference and recognisable by outline alone | 1.5 | |
 | 6 | Through our kits, one row each: standing and gestures, walk, run, sit (chair, bench, desk, car), lie, lean, kneel, crouch, stumble and recover, get up, climb, carry, fight, dance, crowds; gowns, capes, coats, hats, glasses | the new drawing beside the approved old one, no worse in any view; every old kit in guides/kit-catalogue.md "People" listed as replaced, kept or not yet | 3 to 4 | |
 | 7 | One front door: people files and the film template draw the new people for new films with nothing extra to set; kit tests; catalogue and guides | a new film made from the template uses it; finished films' test frames unchanged | 1 | |
