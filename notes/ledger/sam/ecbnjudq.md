@@ -19,3 +19,16 @@ Note: please use the new HBO Ron and Harry as that's the one we will likely paro
 Okay. That is very very good.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T08:02:17
+Farage's lines look strange when his head is turned, but otherwise this is a big improvement. 
+
+What I suggest you do is work your way down the body after this.
+
+Necks, shoulders, torso, arms legs feet etc.
+
+Keep the hands circles.
+
+Then through our kits, body shapes, sitting, running etc.
+
+The aim is to produce a comprehensive human body kit that reflects these 5.6 changes. Genuinely very good work on the faces.
+
