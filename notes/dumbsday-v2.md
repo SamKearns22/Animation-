@@ -22,6 +22,8 @@ original is protected." Same script, takes, shots and framings as the original (
 - **Next (chat 4): make those three, render animatic 2, send it.** story/dumbsday-v2-people.txt only: Thor `head: house
   hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve `head: house evans_gentle`. STEPS_OUT in dumbsday_v2.py for Thor's shot.
   Settle the NOT settled checks above at full size. Render with --redo on the changed shots if the frame cache is there.
+- **Done (chat 4, 23 Dec):** animatic 2 sent (animations/dumbsday-v2-animatic2.mp4). Waiting on Sam: Y/N for the final.
+  Fix check still reads FAIL on all 7 (beards look right by eye at full size; Thor's lightning still crosses Nightcrawler).
 - **Handover check, answered 23 Dec:** beat sheet copied (notes/dumbsday-v2-beats.md); "the solid room could not place" the heroes and
   Doom: they stand by dumbsday_v2_plan.py's own cameras, which that check cannot read; frames were looked at by eye instead. Kit
   tests: 0 new reds (the older reds are all in notes/kittest-marks.tsv from before this job).
