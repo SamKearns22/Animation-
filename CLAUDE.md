@@ -20,6 +20,14 @@ catching faults before Sam sees them, and reading less. Every rule below serves 
 or have, instead of trying to use the wrong tools to make something happen.** (A wrong-tool workaround that only looks
 like it worked is worse than saying "I can't yet".)
 
+# Statement Three: house style first (Sam, 23 Dec: "make sure all new kits follow the house style as its prime directive")
+
+**House style first. Every new kit, person, place, prop and movement is built in our house style before anything else:
+flat 2D drawings, one flat colour per shape, one thin even line, the paper look and circle hands. 3D is used only when a
+shot truly demands it, and Sam is told which shot and why before it is built.** The whole style is `guides/satire.md`
+"The look": every chat that draws or builds a drawing tool reads it first, whatever its job. An instruction to another
+chat that asks for solid or 3D shapes breaks this too.
+
 # Fix the drawing, never the shot (Sam, 21 Nov)
 
 **Sam's approved shots are locked: the script, the shot order and lengths, each camera and framing, and what happens in

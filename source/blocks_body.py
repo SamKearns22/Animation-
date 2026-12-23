@@ -459,6 +459,11 @@ def strip(m, pt, ys, xl, xr, col, part='patch', n=7, **k):
 # ------------------------------------------------------------------------------------------------ hands and shoes
 def _hand(m, J, sd, col):
     s = J['s']
+    if not s.get('fingers'):                               # Sam, 23 Dec: "we use circle hands at this time": everyone's
+        import blocks_wear
+        r = hand_r(s) * J['k']
+        a = J['R'][B['hand' + sd]] @ np.array([SG[sd], 0, 0])
+        return blocks_wear.ball(m, J['wr' + sd] + a * (r * .72), r, col, 'h0' + sd)
     k = J['k'] * s['hand'] * 1.12
     R, sg = J['R'][B['hand' + sd]], SG[sd]
     a, n, th = R @ np.array([sg, 0, 0]), R @ np.array([0, -1.0, 0]), R @ np.array([0, 0, 1.0])
@@ -1288,6 +1293,8 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
         c = math.degrees(math.atan2(d[0], d[2])) if np.hypot(d[0], d[2]) > 1e-6 else 0.
         a = [(math.degrees(math.atan2(-J['R'][B[b]][2, 0], J['R'][B[b]][0, 0])) - c + 180) % 360 - 180 for b in ('head', 'chest')]
         told(J['who'], a[0], a[1], True)
+    import flat2d                                          # Statement Three: solids never reach a film or Sam unseen
+    flat2d.drawn(len(people), any(p['s'].get('fingers') for p in people if isinstance(p, dict) and 's' in p))
     W, H = cam.W, cam.H
     zb = np.full((H, W), 1e9, np.float32)
     ib = np.zeros((H, W), np.int32)
