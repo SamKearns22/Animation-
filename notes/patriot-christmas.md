@@ -14,7 +14,7 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 - **Needs Sam:** his voice recordings. **Answered 23 Dec: question 1 "Y"** (the leap is drawn in 2D too, pose by pose from the clip, and sent to Sam as a clip before anything else is built on it); **question 2 "Y, please make sure all new kits follow the house style as its prime directive"** (the body kit has switched to flat 2D, one person first, and waits for his Y to that before anything further).
 - **Read:** notes/patriot-christmas-beats.md; the MAPs of patriot_christmas.py, people_christmas.py, places_grotto.py; guides/job-packs.md "Build".
 - **Lost / Added:** Added (tell Sam with the board): the sign "Santa's Grotto", a snowy hut behind the chair, a white fence, made-up shop names.
-- **Open rule requests:** none
+- **Open rule requests:** house style as the prime directive of every new kit (Sam, 23 Dec): wording sent to him by chat 1, waits for his Y; then chat 1 writes it at the top of CLAUDE.md with its check (saved example: the solid people in notes/learn/patriot-christmas/1-shoving.mp4)
 - **For Claude:** Santa's head is a hand-made pick (references/faces/invented-santa); beard style 'santa' leaves the mouth clear (mouth='v:AI' etc). `Unseen` is the undrawn seat. Every question to Sam also sends a PushNotification.
 
 ## Plan extras (rules 24-26, 54, 55)
