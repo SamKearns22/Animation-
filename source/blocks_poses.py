@@ -114,6 +114,9 @@ def _st(G, sd, name):
     def by(H, d, part=1., least=.84, like=None):
         """The hand at H, the forearm coming to it along d (part: how much of its length shows)."""
         H, d = np.asarray(H, float), B.unit(np.asarray(d, float))
+        far = np.linalg.norm(H - Sh)
+        if far > (lu + lf * part) * .998:                              # out of his reach: the hand stops short on the way there
+            H = Sh + (H - Sh) * (lu + lf * part) * .998 / far
         E = H - d * lf * part
         n = np.linalg.norm(E - Sh)
         if n > lu or n < (least - .04) * lu:                                      # the elbow is where the upper arm ends, never pulled up into the shoulder: turn the forearm until both reach

@@ -2406,3 +2406,102 @@ def house_style_first():
         out.append('Statement Three has gone from CLAUDE.md')
     shutil.rmtree(d)
     return not out, '; '.join(out) or 'the 3D shove is named at the drawing, the film check and the send; circles on all'
+
+
+@test
+def flat_people_sit_on_the_seat():
+    """Body kit stage 6 (Sam, 23 Dec). Sat side on, no build shows paper between shirt, seat and chair (the white slit on the pear and older builds); sat facing us each leg is ONE shape, never a round knee laid
+    on a shin (Sam, 25 Nov: "No bum/circular knees"); nobody's feet go through the floor, and a small child's hang off a bench."""
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import cv2
+    import numpy as np
+    slit, rings, bg = {}, {}, (222, 214, 200)
+    for w in ('m_average', 'm_older', 'm_heavy', 'w_pear', 'girl_8', 'd_pear', 'd_heavy'):
+        for v in ('right', 'front'):
+            f = PO.turn(PO.sit(w), v)
+            g = FL.track(w, [f], view=v)[0]
+            k, H = g['k'], g['hip' + g['near']]
+            S = FL.Sheet((260, 300), (H[0], H[1] + .10), 220, bg=bg, ss=1)
+            if v == 'front':
+                got, real = [], S.shape
+                S.shape = lambda m, col, *a, **q: (got.append(tuple(col)), real(m, col, *a, **q))[1]
+                FL._legs(S, g, 'LR')
+                rings[w] = got.count(tuple(FL.dk(g['s']['legs'], 1))) if not g['s'].get('bare') else 2
+                continue
+            FL.chair(S, **FL.seat_of(g))
+            FL.person(S, g)
+            paper = (np.abs(S.im.astype(int) - bg).sum(2) < 12).astype(np.uint8)
+            n, lab, st, c = cv2.connectedComponentsWithStats(paper)
+            y0 = S.pt((0, H[1] + .02 * k))[1]
+            under = [st[i, 4] / S.px ** 2 * 1e4 for i in range(1, n) if c[i][1] > y0 and c[i][1] < S.pt((0, H[1] - .14 * k))[1] and -(FL._w(g, 0.)[2] - .03) * k * S.px < c[i][0] - S.W / 2 < .26 * k * S.px and st[i, 4] < 900]
+            slit[w] = max(under, default=0.)
+    low = {w: min(g_['heelR'][1], g_['ballR'][1]) for w in ('boy_5', 'm_average') for g_ in [FL.track(w, [PO.sit(w, .43)], view='front')[0]['J']]}
+    ok = max(slit.values()) < 1.5 and set(rings.values()) == {2} and low['boy_5'] > .08 and abs(low['m_average']) < .02
+    return ok, f'the biggest gap between cloth and seat on {len(slit)} builds {max(slit.values()):.1f} cm2 (under 1.5); one shape a leg facing us {sorted(set(rings.values()))}; on a bench a 5-year-old\'s feet hang {low["boy_5"] * 100:.0f} cm up, a man\'s stand on the floor'
+
+
+@test
+def flat_skirt_covers_the_legs():
+    """Body kit stage 6: skirts, dresses and bare legs. Through a whole stride, side and front, no leg shows outside or through the skirt above its hem, on a slim, a pear, a heavy woman and a girl; the hem never
+    jumps; a skirt that hangs straight down and ignores the legs is caught."""
+    import blocks_flat as FL
+    import blocks_reel as RL
+    import blocks_skirts as SK
+    import numpy as np
+
+    def worst(w, v, stiff=False):
+        F = RL.ready('walk_side' if v == 'right' else 'walk_front', w)[3]
+        out, hems = 0., []
+        for g in FL.track(w, F, view=v)[8:44:4]:
+            S = FL.Sheet((240, 240), (g['J']['P'][0], g['J']['P'][1] - .30), 190, bg=(222, 214, 200), ss=1)
+            skin = np.array(FL.B.face_of(g['s']).P['col']['skin'])
+            SK.legs(S, g, 'LR')
+            keep = SK._at_y
+            if stiff:
+                SK._at_y = lambda leg, y, sg: -9. * sg
+            try:
+                m = SK.cloth(S, g)
+            finally:
+                SK._at_y = keep
+            ys = np.nonzero(m.any(1))[0]
+            hems.append((ys[-1] - S.pt(g['J']['P'][:2])[1]) / S.px)
+            a, b = int(S.pt((0, g['J']['P'][1] - .10 * g['k']))[1]), int(ys[-1] - .035 * S.px)
+            q = np.abs(S.im[a:b].astype(int) - skin).sum(2) < 40
+            out = max(out, float(q.sum()) / S.px ** 2 * 1e4)
+        return out, float(np.abs(np.diff(hems)).max())
+    r = {(w, v): worst(w, v) for w in ('d_slim', 'd_pear', 'd_heavy', 'g_8') for v in ('right', 'front')}
+    old = worst('d_slim', 'right', True)[0]
+    ok = max(q[0] for q in r.values()) < 2. and max(q[1] for q in r.values()) < .05 and old > 4.
+    return ok, f'most leg showing above a hem {max(q[0] for q in r.values()):.1f} cm2 (under 2; a stiff skirt {old:.0f}); the hem moves at most {max(q[1] for q in r.values()) * 100:.1f} cm between pictures'
+
+
+@test
+def flat_hands_land_where_named():
+    """Body kit stage 6: arms folded, a hand to the chin, ear, hip or an other named place, on every build and from every side: no arm is ever drawn longer than it is or squashed under a third, and the hand really is on the
+    chin, the ear, the hip."""
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import numpy as np
+    bad, n = [], 0
+    for w in ('m_average', 'm_heavy', 'm_older', 'w_slim', 'w_pear', 'w_heavy', 'boy_5', 'girl_11'):
+        for v in ('front', 'right', 'back'):
+            f0 = PO.turn(PO.stand(w), v)
+            for name in PO.STATES:
+                if name in ('hang', 'lap', 'desk', 'wheel', 'keys'):
+                    continue
+                g = FL.track(w, [dict(f0, arms={'R': name, 'L': name})], view=v)[0]
+                s, k = g['s'], g['k']
+                r = FL.B.hand_r(s) * k
+                n += 1
+                for sd in 'LR':
+                    a, b = np.linalg.norm(g['el' + sd] - g['sh' + sd]) / (s['uarm'] * k), np.linalg.norm(g['hand' + sd] - g['el' + sd]) / (s['farm'] * k + .72 * r)
+                    if a > 1.01 or b > 1.01 or a < .33:
+                        bad.append(f'{w} {v} {name}: upper arm {a:.2f}, forearm {b:.2f}')
+                q = PO.spots(g)
+                at = dict(chin=('chin', 1.2), ear=('ear', .8)).get(name)
+                if at and v != 'back':
+                    d = np.linalg.norm(g['hand' + g['near']] - (q[at[0]] if v == 'right' or at[0] == 'chin' or (g['handR'] - q['chin'])[0] > 0 else q['at'](-122, 130 - (130 - (PO.B.face_of(s).y1 - 135))))) / r
+                    if d > at[1]:
+                        bad.append(f'{w} {v}: the hand is {d:.1f} hands from the {name}')
+    return not bad, f'{n} drawings, 8 builds, 3 views; {bad[:3] or "every arm its own length, every hand on its place"}'

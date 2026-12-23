@@ -1372,9 +1372,10 @@ def _arm(S, G, sd):
         d_ = B.unit(path[-1] - path[-3])
         n_ = np.array([-d_[1], d_[0]])
         S.line([path[-1] + n_ * q * rr[-1] for q in (-1, 1)], 1)         # the sleeve's end, also where it lies on the chest; the forearm goes over it
-        S.im[fm] = bare_
     if hide is not None and hang > 0 and not own:
         _armhole(S, G, Sh, path, rr, hide, hang)
+    if s.get('short') and crook:
+        S.im[fm] = bare_
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm

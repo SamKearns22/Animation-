@@ -171,8 +171,8 @@ def wheel(S, G):
         S.stroke(S.pt(ring(r * k)), 1, closed=True)
 
 
-def car_front(S, x, face=1, front=False, col=(70, 112, 150), floor=0., plate=True):
-    """The body of the car over whoever is in it: painted metal with the windows left open."""
+def car_front(S, x, face=1, front=False, col=(70, 112, 150), floor=0., plate=True, roll=0.):
+    """The body of the car over whoever is in it: painted metal with the windows left open. roll: how far its wheels have turned (radians: metres driven / .31)."""
     P, box = _q(S, x, face, floor)
     if not front:
         m = P(_smooth(BODY))
@@ -194,7 +194,7 @@ def car_front(S, x, face=1, front=False, col=(70, 112, 150), floor=0., plate=Tru
             S.shape(P(_arch((c, .31), r, 0, 360)[:-1]), (48, 48, 52))
             S.shape(P(_arch((c, .31), .200, 0, 360)[:-1]), (178, 182, 186), .9)
             for i in range(5):
-                a = math.radians(90 + 72 * i)
+                a = math.radians(90 + 72 * i) - roll
                 S.shape(S.tube(np.array([(x + face * (c + .05 * math.cos(a)), floor + .31 + .05 * math.sin(a)), (x + face * (c + .165 * math.cos(a)), floor + .31 + .165 * math.sin(a))]), np.array([.020, .026])), (120, 124, 130), .7)
             S.shape(P(_arch((c, .31), .040, 0, 360)[:-1]), (150, 154, 160), .8)
         return
@@ -286,5 +286,5 @@ def draw(S, sc, G=None, col=None):
     if kind == 'bench' and not front:
         bench_arm(S, x + .035 * g, h, g) if sc['opt'].get('arm', False) else None
     if kind == 'car':
-        car_front(S, x, g, front, **c)
+        car_front(S, x, g, front, roll=sc.get('roll', 0.), **c)
     return G
