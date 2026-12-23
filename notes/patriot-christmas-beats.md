@@ -4,7 +4,7 @@ Beat sheet agreed by Sam: 23 Dec 2026 (with his answers 3, 5 and 6, written in b
 
 About 70 seconds. Sam's script word for word.
 
-**The place:** a shopping-centre grotto. A roped queue leads to a low red-carpeted stage. Santa's big red chair in the middle, the tree and presents on the left, the nervous employee at the back on the right.
+**The place:** a shopping-centre grotto. A roped queue leads to a low red-carpeted stage. The shops behind have stupid, saucy British names (Sam, 23 Dec). Santa's big red chair in the middle, the tree and presents on the left, the nervous employee at the back on the right.
 
 **Shot 1: side on, moving along the queue with The Patriot until we arrive at Santa**
 (Camera, Sam, 23 Dec: "Initial camera: centre on crowd, P comes in from left, then it starts to follow along with him and follows with him in centre when he leaps": still on the crowd, he enters from the left, then he is kept in the middle, through shot 2's leap too.)
@@ -44,7 +44,7 @@ Santa: "Erm, well, Christmas is about the spirit of giving and generosity."
 - Laugh: "Erm".
 - Move: a glance for help on "Erm"; an open hand on "giving".
 
-**Shot 4: close on The Patriot**
+**Shot 4: close on The Patriot** (shots 4, 6, 8, 9 and 11 framed a fifth wider: Sam, 23 Dec)
 "Christmas is about Christ being King and everything being white, look it up."
 - Wants: to correct a man dressed as Santa about Christmas.
 - Feels: smug, patient with an idiot.
@@ -104,13 +104,16 @@ The Patriot: "It says dickhead on it."
 - Laugh: the silence, then the word and the flat reading together.
 - Move: the eyes narrow in the silence; he turns the balaclava round to us on "it says", so the word is square to us on "dickhead".
 
-**Shot 10: Santa, with the employee behind him on the right**
-A worried glance between them (no words)
-- Both feel: we are about to be hit.
-- Laugh: how long they hold it.
-- Move: only their eyes, then a tiny gulp from her.
+**Shot 10: close on The Patriot, Santa beside him** (Sam, 23 Dec: "he needs to slowly stare and get angry at Santa instead before becoming delighted"; it took the worried glance's place)
+He lowers the balaclava to his lap, the word still to us, and turns to Santa. He stares (no words)
+- Wants: to know if he has just been insulted.
+- Feels: suspicion, then anger that climbs in three steps until his face is red.
+- Notice: DICKHEAD, right under his glare.
+- Laugh: how long the stare is held, then how fast it goes.
+- Move: his eyes go to Santa first, his head follows; he leans in, shaking; one blank blink, then his face lifts into delight.
+- Santa: white, stares back, leans away, gulps; he can't look away.
 
-**Shot 11: close on The Patriot**
+**Shot 11: the same framing, no cut from shot 10**
 "I love it. This is the best Christmas ever."
 - Wants: to thank them.
 - Feels: overcome; his eyes fill up.

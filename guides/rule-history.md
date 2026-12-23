@@ -365,3 +365,6 @@ Removed: `source/plainwords.py` (the after-reply stop check, the caption/notific
 
 ## Change of 19 Dec 2026 (Sam, Commons build chat 7: "I do not want you to offer three versions of a character's face for me to choose from. I want you to create a single correct one using intelligent tools.")
 - One face, never three: facepick still tunes three tries (A, B, C) but `choose()` picks one by its own checks (likeness passed, no dome fault, line-up place, likeness score); its sheet, the name test pack and the Commons cast sheet show that one head only. Rulebook: "Making the films", "One face, never three".
+
+## Change of 23 Dec 2026 (Sam, to the chat drawing Dumbsday's rough version 2: "1. Y, I think that should be standard practice", to "Send you the unchecked video here while the checks run?")
+- Each animatic is sent in the chat as soon as it is drawn, marked unchecked, while the checks run; the checked one follows. Rulebook: "Making the films", above "Every animatic carries the Hook Text". Saving online still waits for the checks (auto mode refused an early push). No check: by hand.

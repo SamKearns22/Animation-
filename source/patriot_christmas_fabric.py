@@ -255,8 +255,8 @@ def _px(t0):
     """Pixels a metre, and where the middle of the present is on the picture."""
     lens = P.lens('waist')
     k = lens.ppm(P.LAP_D)
-    x, _ = lens.p(P.across('waist', P.LAP_X), P.LAP_D, 0.0)
-    return k, x, 1260.0
+    x, y = lens.p(P.across('waist', P.LAP_X), P.LAP_D, 1.056)
+    return k, x, y
 
 
 def _scraps():
@@ -448,9 +448,9 @@ def santa(t):
     return P.santa_sits(lean=-4 - 2.5 * d, tilt=-1.5 * d - 3.0 * s, sink=0.0, **face)
 
 
-def actors(t):
+def actors(t):                               # (she stands a hand further off here: no elbow of hers at the picture's edge)
     worry = smooth((t - 1.9) / .4)
-    return [santa(t), patriot(t), P.elf(wide=.5 + .4 * worry, brow_up=.04 + .01 * worry, look=-.6)]
+    return [santa(t), patriot(t), P.elf(x=1.12, wide=.5 + .4 * worry, brow_up=.04 + .01 * worry, look=-.6)]
 
 
 def picture(t):

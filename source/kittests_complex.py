@@ -14,6 +14,8 @@ MAP
   allowance_as_narrow() ...... 8: an allowance waives only the parts Sam's own words name (moveplan.Allowance)
   no_send_without_gate() ..... 9: a clip of a recorded complex move is not sendable without its every-frame gate
   aim_not_mirrored_front_on() 10: held3d aims a fist where the drawing puts it, front on (views.drawn_snap)
+  nobody_vanishes_in_view()     somebody is left out of a picture only when no part of him is in it (patriot_christmas.in_sight)
+  turned_face_takes_its_colour_now()  a turned face goes red and back again; its first colour does not stick
   look_goes_the_way_the_picture_needs()  eyes meant for somebody on our left go left, however he is turned (views.screen_look)
 """
 import math
@@ -324,6 +326,69 @@ def no_send_without_gate():
     finally:
         M._path = keep
     return bool(ungated) and not gated and not old, f'no gate: {ungated}; gated clean: {gated or "sendable"}'
+
+
+@test
+def nobody_vanishes_in_view():
+    """Patriot Christmas note 24 (Sam, 23 Dec: "the green jacketed man disappears suddenly from frame"): the queue was left out by where
+    each had stood before the shove. Now the picture alone decides, by where he is: at the moment each of them is first or last left
+    out, he is drawn by himself and must leave the picture blank. The old rule dropped the dad with part of him still in it."""
+    import numpy as np
+    import patriot_christmas as P
+    import patriot_christmas_leap as L
+    import patriot_christmas_shove as S
+    end = S.DUR + L.HIT - L.UP
+
+    def at(t):
+        q = t - S.when(L.X0) + L.UP
+        return S.actors(t) if t < S.DUR else L.actors(q)
+
+    def camera(t):
+        v = P.push(t)
+        P.desc()['views'][v]['camera']['at'] = (S.cam_on(t), 0.0)
+        return v
+
+    def inked(a, t):
+        img, cam = P.B.canvas((255, 255, 255)), P.B.Cam(1.0, 540, 960)
+        a(camera(t))[1](img, cam)
+        return int((np.asarray(img.convert('L')) < 250).sum())
+    ts = [i / 12 for i in range(int(end * 12))]
+    seen, drawn, asked = {}, [], 0
+    for t in ts:
+        for a in at(t):
+            v = camera(t)
+            now = P.in_sight(v, *a.at)
+            was = seen.get(a.who)
+            if was and was[0] != now:                      # he comes in or goes out here: whichever of the two pictures left him out
+                b, tb = (a, t) if not now else was[1:]
+                asked += 1
+                n = inked(b, tb)
+                if n:
+                    drawn.append(f'{b.who} at {tb:.2f} s: {n} dots of him were in the picture')
+            seen[a.who] = (now, a, t)
+    assert len(seen) == 14, sorted(seen)                   # everybody is handed over in every picture
+    r = next(q for q in S.QUEUE if q['name'] == 'dad1')
+    t = next(t for t in ts if t > S.hit(r) and S.cam_on(t) - r['x'] > 2.4)
+    old = inked(S.grown(r, t), t)
+    return not drawn and asked > 12 and old > 500, '; '.join(drawn) or f'{asked} comings and goings, nobody cut off; the old rule cut {old} dots of the dad'
+
+
+@test
+def turned_face_takes_its_colour_now():
+    """Patriot Christmas note 26 (found while building the angry stare, 23 Dec): a turned head was registered with the skin it was first
+    drawn in, so a face gone red with anger stayed red, or never went red, depending on which drawing came first."""
+    import numpy as np
+    import patriot_christmas_cast as C
+
+    def of(skin):
+        sp, j = C.who('patriot', skin=skin)
+        img = C.B.canvas((255, 255, 255))
+        C.V.person(img, C.B.Cam(1.0, 540, 960), 540, 700, 1.0, sp, 0.0, -45, j)
+        a = np.asarray(img.convert('RGB')).astype(int)[:760]
+        return [int((abs(a - c).sum(2) < 8).sum()) for c in (calm, red)]
+    calm, red = C.who('patriot')[0]['skin'], (230, 60, 50)
+    first, angry, after = of(calm), of(red), of(calm)
+    return angry[1] > 1000 and after[1] == 0 and first == after, f'calm, red dots: {first}, {angry}, {after}'
 
 
 @test

@@ -325,9 +325,8 @@ def cam_on(t):
 
 
 def actors(t):
-    c = cam_at(t)
-    got = [grown(r, t) for r in QUEUE if abs(r['x'] - c) < 2.4] + [child(r, t) for r in KIDS if abs(r['x'] - c) < 2.2]
-    return got + ([patriot(t)] if px(t) > c - 2.1 else []) + (waiting(t) if c > -3.1 else [])
+    """Everybody, always: the picture itself leaves out whoever is out of it (patriot_christmas.in_sight; note 24)."""
+    return [grown(r, t) for r in QUEUE] + [child(r, t) for r in KIDS] + [patriot(t)] + waiting(t)
 
 
 def picture(t):
