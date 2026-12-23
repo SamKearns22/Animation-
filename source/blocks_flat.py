@@ -1583,9 +1583,15 @@ def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all'):
         S.shape(q(*r), col)
 
 
-for _m in 'abcd':                                                 # Dumbsday's people, each group in a file of its own
-    try:
-        __import__(f'blocks_dd_{_m}')
-    except ModuleNotFoundError as _e:
-        if _e.name != f'blocks_dd_{_m}':
-            raise
+def people():
+    """Dumbsday's people, each group in a file of its own, put into the cast."""
+    for m in 'abcd':
+        try:
+            __import__(f'blocks_dd_{m}')
+        except ModuleNotFoundError as e:
+            if e.name != f'blocks_dd_{m}':
+                raise
+
+
+if not {'blocks_dd_b', 'blocks_dd_c'} & set(__import__('sys').modules):      # one of these was opened first and is only half read: blocks_dd_b calls people() at its end (c builds on b)
+    people()

@@ -486,3 +486,5 @@ FL.KIT['shangchi'] = dict(paint=_shangchi, collar=_shangchi_collar, arm=_rings, 
 
 for _n, _s in PEOPLE.items():
     B.CAST[_n] = dict(style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
+
+FL.people()
