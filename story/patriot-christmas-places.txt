@@ -37,7 +37,7 @@ camera: up 1.3, horizon 920, lens 3050, at 0.24 0, facing 0
 people: santa 4.9
 
 ## view: close (close on The Patriot, Santa's face just behind: shots 4, 6 and 11)
-camera: up 1.42, horizon 935, lens 7200, at 0.055 0, facing 0
+camera: up 1.42, horizon 935, lens 7200, at 0.075 0, facing 0
 people: santa 4.9
 
 ## view: waist (The Patriot waist up: shots 8 and 9)
