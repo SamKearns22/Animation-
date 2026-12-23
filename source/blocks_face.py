@@ -771,6 +771,8 @@ class Draw:
         # inside each piece
         if not self.solo:
             self.neckwork(neck, cloth)
+        for x, y, a, b, t in P.get('spots', []):                   # scales or markings: each a little lumpy disc lying flat on the skin, so it keeps its shape from any side
+            self.poly(self.spot(x, y, a, b, t), c.get('spot', c['shade']), skin)
         for sh in P.get('shades', []):
             self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), face if sh.get('over') else skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
         if self.F.knit:
@@ -782,6 +784,8 @@ class Draw:
                 for ln in P['ear'].get('lines', []):
                     q = smooth(ln, 40); X = pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', []))
                     self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
+        for sh in P.get('patches', []):                            # a flat patch of another colour in the hair (dark roots)
+            self.poly(self.F.on_hair(smooth(sh['p'], 120, True), 0, 0, 4), sh['c'], hair)
         for sh in P.get('shine', []):
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
         self.hairlines = {}
@@ -825,6 +829,13 @@ class Draw:
             fn(self)
         im = cv2.resize(np.clip(self.im, 0, 255), (int(round(self.W / self.k)), int(round(self.H / self.k))), interpolation=cv2.INTER_AREA)
         return im.astype(np.uint8)
+
+    def spot(self, x, y, a, b, t):
+        F = self.F; e = 4.; z = lambda u, v: float(F.Z(np.array([u]), np.array([v]))[0])
+        dx, dy = np.array([2 * e, 0, z(x + e, y) - z(x - e, y)]), np.array([0, 2 * e, z(x, y + e) - z(x, y - e)])
+        u = dx / np.linalg.norm(dx); v = dy - u * (dy @ u); v = v / np.linalg.norm(v); q = np.linspace(0, 2 * np.pi, 40)[:-1]
+        r = 1 + .10 * np.sin(2 * q + x) + .07 * np.sin(3 * q + y); c, s = np.cos(np.radians(t)), np.sin(np.radians(t)); p, w = a * r * np.cos(q), b * r * np.sin(q)
+        return pushed(np.array([x, y, z(x, y) + 1.5]) + np.outer(p * c - w * s, u) + np.outer(p * s + w * c, v), self.P.get('push', []))
 
     def footless(self):
         m = np.ones((self.H, self.W), np.float32); q = cv2.convexHull(self.px(self.rings[-2:].reshape(-1, 3)).astype(np.float32))
@@ -970,7 +981,7 @@ class Draw:
             ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
             ring = lambda k, dx=0, dy=0: on(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
             if self.hs:                                          # one flat colour and a plain pupil
-                self.poly(ring(1), c['iris'], m, seen=sn); self.poly(ring(.52), (22, 17, 18), m, seen=sn)
+                self.poly(ring(1), c['iris'], m, seen=sn); self.poly(ring(e.get('pupil', .52)), (22, 17, 18), m, seen=sn)
             else:
                 self.poly(ring(1), c['iris_edge'], m, seen=sn); self.poly(ring(.82), c['iris'], m, seen=sn); self.poly(ring(.45), (16, 12, 14), m, seen=sn)
                 self.poly(ring(.17, -.32 * r, -.36 * r), (255, 255, 255), m, seen=sn)

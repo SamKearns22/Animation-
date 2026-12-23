@@ -220,9 +220,11 @@ def _tunic(S, G):
     if G['side']:
         f, b = FL._w(G, .03)[1], FL._w(G, .03)[2]
         q = [((G['kn' + sd] - G['hip' + sd])[0]) * g / k for sd in 'LR']
-        fr = [(f, .06), (f + .006, -.05), (max(f + .010, max(q) + .095), -.40)]
-        bk = [(-b, .06), (-b - .006, -.05), (min(-b + .005, min(q) - .085), -.40)]
-        P = np.vstack([_smooth(fr, False), _smooth(bk, False)[::-1]]) * [g, 1]
+        fr = [(f, .06), (f + .004, -.05), (f + .012, -.20), (max(f + .026, max(q) + .095), -.40)]
+        bk = [(-b, .06), (-b - .006, -.05), (min(-b + .005, min(q) - .085), -.388)]
+        a, z = np.array(fr[-1]), np.array(bk[-1])                             # its hem hangs in a soft wave, lower in front
+        hem = np.array([a + (z - a) * q + [0, -.009 * math.sin(math.pi * q) - .004 * math.sin(3 * math.pi * q)] for q in np.linspace(0, 1, 13)[1:-1]])
+        P = np.vstack([_smooth(fr, False), hem, _smooth(bk, False)[::-1]]) * [g, 1]
         Q = body(G, P) + np.array([1, 0]) * (np.clip(-P[:, 1] / .4, 0, 1) ** 1.4 * sw * k)[:, None]
     else:
         w = FL._w(G, .02)[0]
@@ -250,7 +252,7 @@ def _trunk(S, G):
     if G['side']:
         fr = FL._over([(FL._w(G, y)[1], y) for y in ys])
         bk = [(-FL._w(G, y)[2], y) for y in ys]
-        P = np.vstack([_smooth([(.03, .50)] + fr, False), _smooth([(-.05, .50)] + bk, False)[::-1]]) * [g, 1]
+        P = np.vstack([_smooth([(.0, .462)] + fr, False), _smooth([(-.05, .47)] + bk, False)[::-1]]) * [g, 1]
     else:
         r = _smooth([(0, .50), (.08, .50), (.17 * 1.2, .465), (.225, .43)] + [(FL._w(G, y)[0] - .004, y) for y in ys[2:]], False)
         P = np.vstack([r, (r * [-1, 1])[::-1]])
@@ -266,7 +268,8 @@ def _trunk(S, G):
         S.shape(S.poly(at([(f(q) + .02, q) for q in y] + [(f(q) - .062, q) for q in y[::-1]])), PLATE, .9, clip=m)
         for a in np.linspace(.355, .100, 5):                              # the panels, edge on
             S.shape(S.poly(at([(f(a) - .044, a + .021), (f(a) - .008, a + .021), (f(a) - .008, a - .021), (f(a) - .044, a - .021)])), PANEL, .6, clip=m)
-        S.stroke(S.edge(m)[0], 1, closed=True)
+        for e in S.edge(m):                                                # none when he is out of the picture
+            S.stroke(e, 1, closed=True)
     _belt(S, G)
 
 
@@ -367,7 +370,7 @@ def _mantle(S, G):
         u = B.unit(E - Sh)
         f, b = (lambda y: FL._w(G, y)[1]), (lambda y: FL._drape(G, y)[2])
         at = lambda p: body(G, np.array(p, float) * [g, 1])
-        m = S.poly(at(_smooth([(-.06, .54), (.05, .53), (f(.42) + .010, .455), (f(.40) + .012, .405), (f(.38) - .012, .372), (.055, .350), (-.03, .33), (-b(.36) - .020, .33), (-b(.40) - .024, .40), (-b(.45) - .018, .47)])))
+        m = S.poly(at(_smooth([(-.06, .50), (.03, .49), (f(.42) + .006, .455), (f(.40) + .012, .405), (f(.38) - .012, .372), (.055, .350), (-.03, .33), (-b(.36) - .020, .33), (-b(.40) - .024, .40), (-b(.45) - .018, .47)])))
         S.tube(np.linspace(Sh + [0, -.01 * k], Sh + u * .150 * k, 6), np.linspace(.080, .088, 6) * k, m, start=True)
         m = FL._close(m, .16 * k * S.px)
         S.shape(m, GREEN, soft=.010 * k * S.px)
@@ -491,7 +494,7 @@ def _hood(S, G, hv, hg, roll, nod):
         front = q([(.070, -.055), (.062, .000), (.066, .090), (.082, .180)])
         S.shape(S.poly(_smooth(np.vstack([back, foot, front]))), GREEN)
         S.line(_smooth(np.vstack([q([(-.040, .150), (-.062, .040)]), body(G, np.array([(-.070, .455)]) * [hg, 1])]), False), .7)
-        S.shape(S.poly(_smooth(q([(.082, .236), (.092, .235), (.090, .180), (.080, .090), (.080, .000), (.084, -.062), (.060, -.060), (.050, .000), (.052, .090), (.066, .180)]))), INSIDE, .9)
+        S.shape(S.poly(_smooth(q([(.082, .236), (.092, .235), (.090, .180), (.080, .090), (.079, .000), (.080, -.050), (.068, -.078), (.052, -.040), (.048, .010), (.052, .090), (.066, .180)]))), INSIDE, .9)
 
 
 # ------------------------------------------------------------------------------------------------ the mask
@@ -508,9 +511,8 @@ def _mask(S, G, hv, hg, roll, nod):
         look = G['p']['look']
         h = lambda p: _hp(G, np.asarray(p, float), roll, sh)
         near = lambda p: h(np.asarray(p, float) + [.012 * look, 0])            # what stands out from the face slides a touch further
-        both = lambda p: np.vstack([np.asarray(p, float), (np.asarray(p, float) * [-1, 1])[::-1]])
-        half = [(0, .232), (.050, .228), (.078, .205), (.078, .205), (.086, .150), (.085, .090), (.076, .038), (.058, -.006), (.040, -.034), (.040, -.034), (.022, -.044), (0, -.046)]
-        face = S.poly(_smooth(h(both(half)[1:-1])))
+        half = np.array([(0, .232), (.050, .229), (.075, .212), (.084, .185), (.086, .150), (.085, .090), (.076, .038), (.058, -.006), (.040, -.034), (.040, -.034), (.022, -.044), (0, -.046)])
+        face = S.poly(_smooth(h(np.vstack([half, (half * [-1, 1])[1:-1][::-1]]))))
         S.shape(face, STEEL)
         for sg in (1, -1):
             f = lambda p: near(np.array(p, float) * [sg, 1])
@@ -536,17 +538,18 @@ def _mask(S, G, hv, hg, roll, nod):
             S.shape(m, SLOT, .9)
             S.shape(S.poly(near([(-.05, .05), (.05, .05), (.040, .014), (0, .008), (-.040, .014)])), STEEL_L, .7, clip=m)
         else:
-            mo = [(0, .029), (.022, .028), (.037, .018), (.037, .018), (.033, .011), (.020, .018), (0, .019)]
+            mo = [(0, .0265), (.027, .0260), (.040, .0175), (.040, .0175), (.036, .0120), (.024, .0170), (0, .0175)]
             r = np.array(mo)
             S.shape(S.poly(_smooth(near(np.vstack([r, (r * [-1, 1])[1:-1][::-1]])))), SLOT, .8)
             S.line(_smooth(near([(-.022, -.006), (0, .000), (.022, -.006)]), False), .8)      # the top of the chin plate
             S.line(near([(-.022, -.006), (-.026, -.040)]), .7, clip=face)
             S.line(near([(.022, -.006), (.026, -.040)]), .7, clip=face)
-        rv = [(.066, .212), (.030, .206), (.074, .022 + .012), (.062, .006)]
+        rv = [(.062, .207), (.030, .208), (.066, .042), (.056, .016)]
         for x, y in rv:
             for sg in (1, -1):
                 S.shape(S.disc(near([(x * sg * .96, y)])[0], .0036 * k), STEEL_D, .55, clip=face)
-        S.stroke(S.edge(face)[0], 1, closed=True)
+        for e in S.edge(face):                                                # none when he is out of the picture
+            S.stroke(e, 1, closed=True)
         return
     h = lambda p: _hp(G, np.array(p, float) * [hg, 1], roll, (0, dip))
     prof = [(.070, .226), (.090, .222), (.104, .196), (.112, .156), (.112, .156), (.106, .140), (.106, .140), (.118, .110), (.133, .072), (.133, .072), (.114, .058), (.114, .058), (.118, .036), (.110, .026), (.116, .012), (.110, -.004), (.112, -.030), (.106, -.046), (.106, -.046), (.078, -.040), (.060, -.010), (.058, .060), (.062, .150)]

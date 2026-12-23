@@ -16,7 +16,7 @@ V=os.environ.get('VIEW','front'); TALL=float(os.environ.get('TALL',2.5)); CY=flo
 def frames(m):
     k,T=MOVES[m]; F=D.perform(k,int(T*24),yaw=FL.VIEWS[V]); return FL.track('dd_doom',F)
 def one(a):
-    g,sz=a; s=FL.Sheet(sz,(0,CY),sz[1]/TALL,bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))
+    g,sz=a; s=FL.Sheet((sz[0]+80,sz[1]+80),(0,CY),sz[1]/TALL,bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))[40:-40,40:-40]
 if __name__=='__main__':
     out,mv=sys.argv[1],sys.argv[2:] or list(MOVES)
     if out.endswith('mp4'):
