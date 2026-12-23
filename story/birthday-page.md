@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## birthday.py (959 lines)
+## birthday.py (962 lines)
 - 25: HERE (data)
 - 28: _KIT_LEG (data)
 - 38: NAME (data)
@@ -55,48 +55,49 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 463: DIVE_FROM (data)
 - 464: T_FALL (data)
 - 469: FALLS (data)
-- 476: T_OF (data)
-- 477: LANDS (data)
-- 480: `_u` 
-- 485: `stumble` Jenrick from the trip to the dive: (X, Z, key pose). Never steady: each catch of a foot checks him a little.
-- 522: `body3d` The dancer's views pose at t as the lying kit's 3D body, standing at (X, Z) facing us.
-- 529: `_rot` The body tipped `deg` degrees over towards direction d (on the floor), about the floor line through pivot.
-- 542: _START (data)
-- 543: TWIST (data)
-- 544: SLIDE (data)
-- 545: _FLAIL (data)
-- 548: `_twist` 
-- 558: `fallen` ('3d', Body, surfaces) for someone falling or down at t (None before their fall).
-- 600: `dancer_states` (who, X, Z, key pose or None, extra) for the four at t; a fallen one carries its 3D body in extra.
-- 621: `draw_dancer` 
-- 629: `sign_wires` The two thin wires the neon sign hangs from (it is a real sign over the dance floor, not a caption).
-- 639: `reform_sign` A Reform UK HQ board hung from the ceiling on the right (Sam, 21 Dec): Reform turquoise, white lettering.
-- 656: _XM (data)
-- 659: _MEASURING (data)
-- 662: `santa_hat` views.HEAD_WEAR: a red Santa hat, white fur band, a white bobble flopped to one side.
-- 688: `_tree` A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star. When
-- 736: SNAG (data)
-- 739: `_tugged` The lights stutter while the string is yanked.
-- 744: `_cable_path` (points behind Jenrick, points in front of him): (X, Z, Y) metres along the string at t.
-- 756: `_string` 
-- 775: `cable_front` The taut string's run from his shoe towards us, drawn over him (it is in front of his leg).
-- 782: `christmas` Fairy lights across the glass wall, a tree at the back left, tinsel and a wreath on the Reform board.
-- 807: `dance_frame` 
-- 832: `picture` 
-- 836: THANKS (data)
-- 839: `thanks_line` Sam, 21 Dec: a new line at the bottom, on the whole film.
-- 854: `overlay` 
-- 861: SHOTS (data)
-- 864: `shot_of` 
-- 868: `cam_for` 
-- 872: `frame_image` 
-- 876: `stills_sheet` 
-- 887: `load_song` Sam's screen recording's sound, as the film's mono track at the film's rate.
-- 895: `thud` A body hitting an office floor: a low thump, a short slap of cloth and limbs on carpet tiles.
-- 904: `soundtrack` The song from the first frame, cut dead on the impact (CUT: a 6 ms edge, no click), then silence but for the
-- 929: `set_ss` The drawing scale for both engines: burnham (the flat people, the office) and body (the lying kit's 3D
-- 936: `main` 
-- 957: `caption_at` No added captions (Sam, 21 Dec: Y): the film has no spoken words; its one line of writing is drawn in the pict
+- 478: FALL_EXP (data)
+- 479: T_OF (data)
+- 480: LANDS (data)
+- 483: `_u` 
+- 488: `stumble` Jenrick from the trip to the dive: (X, Z, key pose). Never steady: each catch of a foot checks him a little.
+- 525: `body3d` The dancer's views pose at t as the lying kit's 3D body, standing at (X, Z) facing us.
+- 532: `_rot` The body tipped `deg` degrees over towards direction d (on the floor), about the floor line through pivot.
+- 545: _START (data)
+- 546: TWIST (data)
+- 547: SLIDE (data)
+- 548: _FLAIL (data)
+- 551: `_twist` 
+- 561: `fallen` ('3d', Body, surfaces) for someone falling or down at t (None before their fall).
+- 603: `dancer_states` (who, X, Z, key pose or None, extra) for the four at t; a fallen one carries its 3D body in extra.
+- 624: `draw_dancer` 
+- 632: `sign_wires` The two thin wires the neon sign hangs from (it is a real sign over the dance floor, not a caption).
+- 642: `reform_sign` A Reform UK HQ board hung from the ceiling on the right (Sam, 21 Dec): Reform turquoise, white lettering.
+- 659: _XM (data)
+- 662: _MEASURING (data)
+- 665: `santa_hat` views.HEAD_WEAR: a red Santa hat, white fur band, a white bobble flopped to one side.
+- 691: `_tree` A decorated tree, foot at (x, y), h tall (pixels): green tiers, baubles, twinkling lights, a gold star. When
+- 739: SNAG (data)
+- 742: `_tugged` The lights stutter while the string is yanked.
+- 747: `_cable_path` (points behind Jenrick, points in front of him): (X, Z, Y) metres along the string at t.
+- 759: `_string` 
+- 778: `cable_front` The taut string's run from his shoe towards us, drawn over him (it is in front of his leg).
+- 785: `christmas` Fairy lights across the glass wall, a tree at the back left, tinsel and a wreath on the Reform board.
+- 810: `dance_frame` 
+- 835: `picture` 
+- 839: THANKS (data)
+- 842: `thanks_line` Sam, 21 Dec: a new line at the bottom, on the whole film.
+- 857: `overlay` 
+- 864: SHOTS (data)
+- 867: `shot_of` 
+- 871: `cam_for` 
+- 875: `frame_image` 
+- 879: `stills_sheet` 
+- 890: `load_song` Sam's screen recording's sound, as the film's mono track at the film's rate.
+- 898: `thud` A body hitting an office floor: a low thump, a short slap of cloth and limbs on carpet tiles.
+- 907: `soundtrack` The song from the first frame, cut dead on the impact (CUT: a 6 ms edge, no click), then silence but for the
+- 932: `set_ss` The drawing scale for both engines: burnham (the flat people, the office) and body (the lying kit's 3D
+- 939: `main` 
+- 960: `caption_at` No added captions (Sam, 21 Dec: Y): the film has no spoken words; its one line of writing is drawn in the pict
 
 ## birthday-people.txt (5 people; a note on a person changes their lines)
 - 5: farage (Nigel Farage (his Shocking look: bright royal-blue suit, pale pink shirt, pink tie; silver hair combed back)): head: house farage, hair back, look detail; hair colour: ; outfit: suit , shirt , tie , trousers , shoes ; body: , man, build slim, shoulders
@@ -105,4 +106,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 23: braverman (Suella Braverman (her Shocking pale grey suit, now with its trousers for the slut drops; long dark hair)): head: house braverman, hair long, look detail; hair colour: ; outfit: suit , shirt , no tie, open collar, trousers , shoes ; body: , woman, build slim
 - 31: staff (Office staff): crowd: staff; count: ; mix: london; hats: ; + i; body (i): , woman; , man; , man; , woman; , man; , man; outfit (i): suit , shirt white, no tie, trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, no tie, trousers , shoes ; suit , shirt white, tie , trousers , shoes ; suit , shirt white, tie , trousers , shoes ; hair (i): bob; crop; side; long; receding; short; hair colour (i): ; ; ; ; ; ; skin (i): pale; pink; olive; pink; pale; pale
 
-(The shared code this film uses, 462 files, is mapped in story/birthday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 484 files, is mapped in story/birthday-page-shared.md: show and find search it too; do not read it whole.)
