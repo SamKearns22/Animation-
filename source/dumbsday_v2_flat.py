@@ -300,7 +300,7 @@ def _prop(img, c, G, pl, who, j, aim, t, depth):
     fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
     if who == 'yelena':
         fw = np.array((fz, 0.0, -fx)) * 0.55 + np.array((0.0, -0.8, 0.0)) + np.array((fx, 0.0, fz)) * 0.2
-        DP.pistol(img, cc, tuple(g), tuple(fw))
+        DP.pistol(img, cc, tuple(g), tuple(fw), lw=.8)
     elif who == 'steve':
         fa = np.subtract(j['wrR'], j['elR'])
         sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
@@ -327,7 +327,7 @@ def holding(G, who, shot):
     if who == 'samw' and s.get('held'):
         F['held'] = {} if ride else dict(R=dict(kind='shield', sq=1., along=1.) if shot in ('L', 'samw') else dict(kind='shield'))
         return ('shield',)
-    if who == 'nightcrawler' and s.get('tail'):
+    if who == 'nightcrawler' and FL.KIT.get(s.get('kit'), {}).get('behind'):
         return ('tail',)
     if who == 'yelena' and (s.get('held') or FL.KIT.get(s.get('kit'), {}).get('held')):
         if s.get('held'):
@@ -358,7 +358,7 @@ def _glow_staff(img, P, pl):
     SS = D.B.SS
     a, b = np.array(P.pts['handL']), np.array(P.pts['handR'])
     u, c = K.unit(b - a), (a + b) / 2
-    h = .75 * pl.ppm * K.CAST[pl.kw]['size']
+    h = .62 * pl.ppm * K.CAST[pl.kw]['size']                          # (the light fades past the rod's end)
     kit.glow(img, [(tuple((c - u * h) * SS), tuple((c + u * h) * SS))], .24 * pl.ppm * SS, DP.STAFF_GLOW, .85)
 
 
@@ -401,9 +401,12 @@ def hero(who, t, cam):
             return
         look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
         G = posed(kw, pl, j, yaw, hy, face_ex(sp, look), who)
+        G['J']['F']['t'] = t
+        if K.CAST[kw].get('cloth'):                                    # a tail, a skirt: alive by the film's own clock
+            K.CAST[kw]['cloth']([G])
         own = holding(G, who, shot)
         _ink_shadow(img, pl, G)
-        before = img.copy() if who == 'nightcrawler' and 'tail' not in own else None
+        before = img.copy() if who == 'nightcrawler' and not own else None
         with cover.person(img, who, c.depth((x, 1.0, z))):
             draw_flat(img, G, pl, breeze(who, t))
         P = Pts(G, pl)
@@ -411,7 +414,7 @@ def hero(who, t, cam):
             D.lightning(img, P.pts['handL'], s, t)
         elif who == 'shangchi':
             _rings(img, P, s, t, own)
-        elif who == 'nightcrawler' and 'tail' not in own:
+        elif who == 'nightcrawler' and not own:
             D.nc_tail(img, before, TailPts(G, pl), s, t)
         elif who == 'gambit' and shot == 'L' and own:
             _glow_staff(img, P, pl)
@@ -498,7 +501,7 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     G['J']['F'].update(wind=.30, t=DC._NOW[0])
     if K.CAST[kw].get('cloth'):
         K.CAST[kw]['cloth']([G])
-        for q in 'LR':                                                  # sat in the car it hangs down inside the sides, whatever his arms do
+        for q in 'LR' if 'cloth' in G else ():                          # sat in the car it hangs down inside the sides, whatever his arms do
             G['cloth'][q] = [0. * v for v in G['cloth'][q]]
     own = holding(G, who, 'coaster')
     if cloths:                                                          # the blown cape or cloak: V2's own cloth, behind him
