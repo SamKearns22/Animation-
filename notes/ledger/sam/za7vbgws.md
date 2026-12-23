@@ -10,3 +10,10 @@ Thinnest is superior by far.
 ### 2026-12-23T14:35:18
 What needs to finish before you redo Dumbsday? Please could you write me a handover I can give to another account?
 
+### 2026-12-23T14:36:47
+The previous chat said:
+
+Done: Your 1 is saved, and I've passed it to the next chat. Dumbsday's needs come first: its heroes' builds, capes, moves and fights. Then you get the prompt to paste, after about 4 to 5 chats.
+
+Is this what you're doing now?
+
