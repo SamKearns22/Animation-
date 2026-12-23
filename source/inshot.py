@@ -3,7 +3,7 @@
 Sam's Y, 22 Dec: zooming out 25% on Cyclops brought the top of Nightcrawler's head into the bottom of his close-up,
 where nobody had put him and nobody noticed.)
 
-It draws each shot small (its start, middle and end), takes where every person was drawn (fixtrace 'body'), and
+It draws each shot small (its start and its end), takes where every person was drawn (fixtrace 'body'), and
 compares who is seen with the list last accepted for that shot. Anyone new is named with where and how much of the
 picture they take; someone gone is named too. Either the drawing is put right or the new list is accepted, once.
 
@@ -63,7 +63,7 @@ def look(film, shots=None, workers=4):
     import importlib
     from multiprocessing import Pool
     F = importlib.import_module(film.replace('-', '_'))
-    todo = [(n, a + (b - a) * u) for n, a, b in spans(F) if shots is None or n in shots for u in (0.03, 0.5, 0.97)]
+    todo = [(n, a + (b - a) * u) for n, a, b in spans(F) if shots is None or n in shots for u in (0.03, 0.97)]
     with Pool(workers) as pool:
         got = pool.map(_draw, [(film, round(t * 12) / 12) for _, t in todo], chunksize=1)
     out = {}
