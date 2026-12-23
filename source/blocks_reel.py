@@ -281,6 +281,8 @@ def hit_back(power=1.0, travel=1.6):
 
 def nose_of(who, f, d=(0, 0, 0)):
     J = BB.joints(who, f)
+    if J['s'].get('face'):
+        return BB.on_head(J, (0, 62, 74)) + J['R'][BB.B['head']] @ np.asarray(d) * J['k']
     return J['H'] + J['R'][BB.B['head']] @ (np.array([0, -.03, .16 * J['s']['head']]) + d) * J['k']
 
 
@@ -533,8 +535,9 @@ MOVES = dict(FEELINGS, walk_side=lambda: walking(90), walk_34=lambda: walking(42
              stop=stop_dead, trip=trip, getup=get_up, climb=climb, throw=throw, spin=spin, heavy=heavy, stagger=stagger, dive=dive, leap=leap, kick=kick, ball=sequence_ball)
 
 
-def ready(name):
+def ready(name, who=None):
     d = MOVES[name]()
+    d['who'] = who or d['who']
     who, m = d['who'], d['m']
     F = fit(who, m, speed=d.get('plant', .55))
     pr = d['make'](F, who) if 'make' in d else d.get('props')

@@ -7,8 +7,9 @@
 #define MIN(a,b) ((a)<(b)?(a):(b))
 #define MAX(a,b) ((a)>(b)?(a):(b))
 
-/* P: nt*9 screen x, y, depth a corner. col: nt*3 bytes. part: nt. */
-void raster(int nt, const float *P, const uint8_t *col, const int *part, int W, int H, float *zb, int *ib, uint8_t *cb) {
+/* P: nt*9 screen x, y, depth a corner. col: nt*3 bytes. part: nt. uv: nt*6, where each corner lies on a painted cloth (u < 0: plain), or NULL;
+   ub, vb: that place for every dot. */
+void raster(int nt, const float *P, const uint8_t *col, const int *part, int W, int H, float *zb, int *ib, uint8_t *cb, const float *uv, float *ub, float *vb) {
   for (int t = 0; t < nt; t++) {
     const float *p = P + 9 * t;
     float x0 = p[0], y0 = p[1], x1 = p[3], y1 = p[4], x2 = p[6], y2 = p[7];
@@ -29,6 +30,12 @@ void raster(int nt, const float *P, const uint8_t *col, const int *part, int W, 
         if (z >= zb[k]) continue;
         zb[k] = z; ib[k] = part[t];
         cb[3 * k] = col[3 * t]; cb[3 * k + 1] = col[3 * t + 1]; cb[3 * k + 2] = col[3 * t + 2];
+        if (uv) {
+          const float *q = uv + 6 * t;
+          if (q[0] < 0 || A * 1.f > 1e30f) { ub[k] = -1; continue; }
+          ub[k] = z * (a * q[0] * i0 + b * q[2] * i1 + c * q[4] * i2);
+          vb[k] = z * (a * q[1] * i0 + b * q[3] * i1 + c * q[5] * i2);
+        }
       }
   }
 }
@@ -62,7 +69,7 @@ void ink(int W, int H, int xa, int ya, int xb, int yb, float *zb, int *ib, uint8
   for (int y = 0; y < h; y++)
     for (int x = 0; x < w; x++) {
       float r = E[(long)y * w + x];
-      if (r <= 0) continue;
+      if (r <= .2f) continue;
       long k = (long)(y + ya) * W + x + xa;
       float z = zb[k];
       int R = (int)ceilf(r);
