@@ -732,6 +732,27 @@ def drawn_angle_every_film():
 
 
 @test
+def flat_sleeve_seam_stops_low():
+    """Sam, 23 Dec, twice: "maybe the inner arm seam doesn't go up as far, or as straight? So there's a natural curve from shoulder to arm?" In every view a hanging sleeve's
+    inner line stops a third to half way down the upper arm and its end bends out with the arm; front on there is one line an arm, on the inner side only."""
+    import blocks_body as BB
+    import blocks_flat as FL
+    import numpy as np
+    bad, n = [], 0
+    for who in ('burnham', 'badenoch', 'harry'):
+        for view in ('front', 'back', 'right'):
+            f = BB.frame()
+            f['R'] = np.einsum('ij,njk->nik', BB.Ry(FL.VIEWS[view]), f['R'])
+            g = FL.track(who, [f])[0]
+            FL.person(FL.Sheet((150, 300), (0, .92), 140), g)
+            q = g.get('seam', [])
+            n += len(q)
+            if len(q) != (1 if view == 'right' else 2) or not all(.30 < a < .52 and b > .008 for a, b in q):
+                bad.append((who, view, q))
+    return not bad, f'{n} inner sleeve lines, stopping low and bending out; wrong: {bad or "none"}'
+
+
+@test
 def flat_people_dressed_and_in_proportion():
     """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
     "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,

@@ -9,6 +9,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   Sheet ................ the page: shape() one flat colour with one even line, join() where a shape grows out of another with no line
   person(sheet, G) ..... legs, shoes, body with its drawn clothes, arms and circle hands, the traced head; back to front in the order for that view
   chair(sheet, **seat_of(G)) .... a flat chair, side or front, under whoever sits in drawing G
+  G['seam'] ............ after person(): where each hanging sleeve's inner line stopped (share of the upper arm) and how far it bends out
   proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
   Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
   jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
@@ -27,7 +28,9 @@ from blocks_body import INK, SG, YS, dk, rad
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
 TIP = .17                                                       # we look very slightly down: what is nearer sits a touch lower
 FAR = 1.                                                        # the far arm and leg: the same flat colour (no darker side: Sam, 14 Nov)
+SEAM = .190                                                     # how far below the shoulder's point a hanging sleeve's inner line stops, metres
 LINE = .0030                                                    # the pen, metres
+PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
 
 
@@ -314,7 +317,7 @@ class Sheet:
         self.W, self.H, self.ss = size[0] * ss, size[1] * ss, ss
         self.px, self.at = px * ss, np.asarray(at, float)
         self.im = np.full((self.H, self.W, 3), bg, np.uint8) if not isinstance(bg, np.ndarray) else cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
-        self.lw = max(line * self.px, 1.15 * ss)
+        self.lw = max(line * PEN * self.px, .8 * ss)                    # never so fine that it breaks up when people are small
 
     def pt(self, p):
         p = np.asarray(p, float)
@@ -1059,17 +1062,21 @@ def _arm(S, G, sd):
     hide = None
     painted = m
     if G.get('torso') is not None and not far:                       # the sleeve grows out of the shoulder: no line across the top of the arm
-        hide = S.disc(Sh + [0, -.004 * k], .094 * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
+        hide = S.disc(Sh + [0, -.004 * k], (.094 + (SEAM - .094) * hang) * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         U = _close(m | G['torso'], .10 * k * S.px)
+        inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
-            y, x = np.nonzero(U & S.disc(Sh + [0, -.030 * k], .105 * k))
-            hull = cv2.convexHull(np.stack([x, y], 1).astype(np.int32))
-            U = U.copy()
-            cv2.fillConvexPoly(U, hull, 255)
+            U0, U = U, _shoulder(S, G, Sh, path, rr, U)
         near = S.disc(Sh + [0, .030 * k], .095 * k)
         if hang > 0:                                                   # one long curve from the neck over the shoulder and down the sleeve
             c_ = _on(G, B.SHY)
-            near = S.disc(Sh + c_[1] * (0 if G['side'] else .045 * k * np.sign((Sh - c_[0]) @ c_[1])) + [0, -.010 * k], .150 * k)
+            near = S.disc(Sh + c_[1] * (0 if G['side'] else .080 * k * np.sign((Sh - c_[0]) @ c_[1])) + [0, -.010 * k], (.150 if G['side'] else .185) * k)
+        if hang > 0 and not G['side']:                                 # every line that new curve covers, the body's or the sleeve's, is not drawn
+            fresh = (U & ~U0) | (near & U & ~G['torso'] & ~m)
+            near = near | cv2.dilate(fresh, np.ones((2 * int(S.lw) + 9,) * 2, np.uint8))
+            inside = cv2.dilate(fresh, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(U, np.ones((3, 3), np.uint8))
+        if not G['side']:
+            near = near & ~_kept(S, G, base)
         if G.get('stand') is not None:                                  # a stand collar stays whole beside the shoulder
             near = near & ~G['stand']
         e = np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)
@@ -1077,24 +1084,25 @@ def _arm(S, G, sd):
         if own:
             out_ = ~cv2.erode(G['torso'], e)                           # beyond the chest the sleeve's colour, on the chest only its own rounded top
             keep = S.im.copy()
-            S.shape(m, base, hide=band)
+            S.shape(m, base, hide=band | inside)
             far_in = (band & ~cv2.dilate(m, e)) > 0
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)
             S.im[far_in] = keep[far_in]
-            fil = near & U & ~G['torso'] & ~m
+            fil = near & U & ~G['torso'] & ~cv2.erode(m, e)
             S._ink(fil, 0, 0, base)
             painted = m | band & cv2.dilate(m, e) | fil
             near = near & cv2.dilate(painted, e)
         elif B.unit(E - Sh)[1] < -.6:                                   # an arm that hangs leaves the lapel beside it showing
             keep = S.im.copy()
-            S.shape(m, base, hide=hide | band)
-            S.im[hide > 0] = keep[hide > 0]
+            S.shape(m, base, hide=hide | band | inside)
+            own_ = (hide & cv2.erode(G['torso'], e)) > 0
+            S.im[own_] = keep[own_]
         else:
-            S.shape(m, base, hide=hide | band)
+            S.shape(m, base, hide=hide | band | inside)
         if not own:
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
-            S._ink(near & U & ~G['torso'] & ~m, 0, 0, base)
-        for q in S.edge(U, (3.5 + 6 * hang * (not G['side'])) * S.ss):
+            S._ink(near & U & ~G['torso'] & ~cv2.erode(m, e), 0, 0, base)
+        for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
         S.shape(m, base)
@@ -1173,24 +1181,102 @@ def _close(m, z):
     return out
 
 
+def _kept(S, G, base):
+    """What the shoulder's line may never paint over: the collar, neck and hair drawn beside it (anything there that is not the garment itself or its ink)."""
+    k = G['k']
+    c, ax, up = _on(G, B.COLLAR)
+    x, y = ax * (_neck_w(G) + .070) * k, up * .20 * k
+    q = np.round(S.pt(np.array([c - x - y, c + x - y, c + x + y, c - x + y]))).astype(int)
+    x0, y0, x1, y1 = max(0, q[:, 0].min()), max(0, q[:, 1].min()), min(S.W, q[:, 0].max()), min(S.H, q[:, 1].max())
+    out = S.mask()
+    if x1 <= x0 or y1 <= y0 or getattr(S, 'bare', None) is None:
+        return out
+    im = S.im[y0:y1, x0:x1].astype(np.float32)
+    ink, d = np.array(INK, np.float32), np.array(base, np.float32) - np.array(INK, np.float32)
+    w = np.clip((im - ink) @ d / max(1., d @ d), 0, 1)[..., None]
+    drawn = (S.im[y0:y1, x0:x1] != S.bare[y0:y1, x0:x1]).any(2)
+    other = (np.abs(im - ink - w * d).max(2) > 14) & drawn
+    other = cv2.morphologyEx(other.astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    out[y0:y1, x0:x1] = cv2.dilate(other, np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) & cv2.erode(drawn.astype(np.uint8) * 255, np.ones((5, 5), np.uint8))      # bare page beside it may be filled
+    return out
+
+
+def _shoulder(S, G, Sh, path, rr, U):
+    """From the collar's slope over the shoulder and down the sleeve: ONE curve, with no corner at the shoulder's point (Sam, 23 Dec: "a natural curve
+    from shoulder to arm"). The roundest line that still covers the body and sleeve under it."""
+    k = G['k']
+    c, ax, up = _on(G, B.SHY)
+    out = ax * (1 if (Sh - c) @ ax > 0 else -1)
+    d = np.gradient(path, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+    n = np.stack([-d[:, 1], d[:, 0]], 1)
+    n = n * (1 if n[len(n) // 4] @ out > 0 else -1)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    o = Sh - out * .070 * k - up * .050 * k                            # seen from inside the shoulder: how far the ink reaches, ray by ray
+    ray = np.linspace(rad(-32), rad(118), 151)                         # 0: straight along the spine; 90: straight out
+    D = np.cos(ray)[:, None] * up + np.sin(ray)[:, None] * out
+    st = np.arange(.03, .32, .0012) * k
+    z = np.round(S.pt(o + D[:, None] * st[:, None])).astype(int)
+    v = (U[np.clip(z[..., 1], 0, S.H - 1), np.clip(z[..., 0], 0, S.W - 1)] > 0) & (z[..., 0] >= 0) & (z[..., 0] < S.W) & (z[..., 1] >= 0) & (z[..., 1] < S.H)
+    far = np.where(v.all(1), len(st) - 1, np.argmin(v, 1) - 1)
+    rim = st[np.maximum(far, 0)]
+    g = np.exp(-np.arange(-4, 5) ** 2 / 8.)
+    rim = np.convolve(np.pad(rim, 4, mode='edge'), g / g.sum(), 'valid')
+    P = o + D * rim[:, None]
+    w = np.linspace(0, 1, 60)[:, None]
+    best = None
+    for at in (.175, .205):
+        i = min(int(np.searchsorted(L, at * k)), len(path) - 3)
+        b, tb = path[i] + n[i] * rr[i], B.unit((path[i + 2] + n[i + 2] * rr[i + 2]) - (path[i - 2] + n[i - 2] * rr[i - 2]))
+        vb = b - o
+        rb = math.atan2(vb @ out, vb @ up)
+        for j in range(8, 60, 4):                                      # where the slope is left, how full the curve is: the slimmest that covers wins
+            if (P[j] - Sh) @ out > -.035 * k and best is not None:         # before the shoulder's own corner, which it rounds off
+                break
+            a_, ta = P[j], B.unit(P[j + 3] - P[j - 3])
+            R = np.linalg.norm(b - a_)
+            for h in np.arange(.26, .60, .03):
+                q = (1 - w) ** 3 * a_ + 3 * w * (1 - w) ** 2 * (a_ + ta * h * R) + 3 * w * w * (1 - w) * (b - tb * h * R) + w ** 3 * b
+                f = q - o
+                qa, qr = np.arctan2(f @ out, f @ up), np.linalg.norm(f, axis=1)
+                if (np.diff(qa) <= 0).any():
+                    continue
+                on = (ray > ray[j]) & (ray < rb)
+                x = np.interp(ray[on], qa, qr) - rim[on]
+                cost = np.maximum(x, 0).mean() + 12 * np.maximum(-x - .0012 * k, 0).mean() + .0004 * k * (j < 20)
+                if best is None or cost < best[0]:
+                    best = cost, q
+    return U if best is None else U | S.poly(np.vstack([best[1], o[None]]))
+
+
 def _armhole(S, G, Sh, path, rr, hide, hang):
-    """Where the sleeve's edge runs up over the body it bends round towards the top of the shoulder, one curve with the arm, never a straight stub."""
+    """The inner line of a hanging sleeve stops low, a third to half way down the upper arm (SEAM), its open end bending out with the arm towards the
+    shoulder; above it shoulder and sleeve are one shape. So do American Dad, Family Guy, our finished films and a real jacket (Sam, 23 Dec, twice)."""
     k = G['k']
     d = np.gradient(path, axis=0)
     d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
     n = np.stack([-d[:, 1], d[:, 0]], 1)
     for sg in (1, -1):
+        side = n[len(n) // 4] * sg
+        if G['side'] and side[0] * G['face'] > 0 or not G['side'] and side @ (Sh - _on(G, B.SHY)[0]) > 0:
+            continue                                                   # side on, the line at the front simply stops, clear of the lapel; front on only the inner side has one
         e = path + n * (rr * sg)[:, None]
+        w = np.linspace(0, len(e) - 1, 40 * len(e))
+        f = np.minimum(w.astype(int), len(e) - 2)
+        out = (n[f] * sg)
+        e = e[f] + (e[f + 1] - e[f]) * (w - f)[:, None]
         q = np.round(S.pt(e)).astype(int)
         inn = hide[np.clip(q[:, 1], 0, S.H - 1), np.clip(q[:, 0], 0, S.W - 1)] > 0
         i = int(np.nonzero(inn)[0][-1]) if inn.any() else -1
         if i < 1 or i > len(e) - 4:
             continue
-        p, up = e[i + 1], B.unit(e[i] - e[min(i + 4, len(e) - 1)])
-        top = Sh + n[i] * sg * .020 * k + np.array([0, .004]) * k          # towards the shoulder's point, stopping well short of it
-        c = p + up * .055 * k
-        u = np.linspace(0, .62 * hang, 24)[:, None]
-        S.line((1 - u) ** 2 * p + 2 * u * (1 - u) * c + u * u * top, 1., clip=G['torso'])
+        j = min(len(e) - 1, i + 2 + int(np.searchsorted(np.cumsum(np.linalg.norm(np.diff(e[i + 1:], axis=0), axis=1)), .030 * k)))
+        p, up = e[i + 1], B.unit(e[i + 1] - e[j])
+        c = p + up * .046 * k
+        end = c + B.unit(up - out[i] * .55) * .040 * k * hang
+        G.setdefault('seam', []).append((float(np.linalg.norm(end - Sh)) / (G['s']['uarm'] * k), float((end - p - up * ((end - p) @ up)) @ -out[i]) / k))      # how far down the upper arm it stops; how far it bends out
+        u = np.linspace(0, 1, 24)[:, None]
+        S.line((1 - u) ** 2 * p + 2 * u * (1 - u) * c + u * u * end, 1., clip=G['torso'])
 
 
 def _head(S, G):
@@ -1320,6 +1406,7 @@ def person(S, G):
     v = G['view']
     a = VIEWS[v]
     B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing
+    S.bare = S.im.copy()                                            # the page before anything of this person
     lay = _head(S, G)
     if G['side']:
         far = 'L' if G['near'] == 'R' else 'R'
