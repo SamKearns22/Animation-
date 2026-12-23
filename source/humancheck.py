@@ -528,6 +528,10 @@ def sendgate():
             why += __import__('popcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
             why.append(f'pop record unreadable ({type(e).__name__}): python3 source/popcheck.py stamp CLEAN.mp4 VIDEO.mp4 1.1')
+        try:                                     # Statement Three (Sam's Y, 23 Dec): flat 2D, circle hands
+            why += __import__('flat2d').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        except Exception as e:
+            why.append(f'house style record unreadable ({type(e).__name__}): python3 source/flat2d.py FILE')
         try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
             why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:

@@ -219,6 +219,8 @@ def picture_faults(film, name, recs, fps, new_template=False):
             problems.append(f'{t:6.2f} s: {err[0]}')
             if not err[1]:
                 print(err[2])
+    import flat2d                                     # Statement Three (Sam's Y, 23 Dec): flat 2D, circle hands
+    problems += flat2d.film_faults(name)
     for _, who, d in drawn:
         yaws.setdefault(who, set()).add(round(d.get('yaw', 0)) % 360)
     turning = {w for w, ys in yaws.items()            # proposal 4 (Sam, 13 Nov): the prop-turn test only for someone

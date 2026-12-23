@@ -1452,6 +1452,24 @@
     "moveplan_scan_and_plan_check"
    ],
    "example": "Sam, 8 Dec (Coplifting animatic 2 chat): \"The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly.\" and \"this method of animating movement needs to become a principle way of working, especially for complex shots.\" kittest moves_by_numbers_plans_like_the_robber plans the robber's grabs from the same tries (31 of 70 passed, 5 from one spot) and keeps the failure that came before: the head sank into the chest because no measure saw how a body looks. Partly: one body's own parts crossing, how a body looks, and falling or bending things are not yet seen (said to Sam plainly)."
+  },
+  "HS1": {
+   "anchor": "House style first. Every new kit, person, place, prop and movement is built in our house style before anything else: flat 2D drawings, one flat colour per shape, one thin even line, the paper look and circle hands. 3D is used only when a shot truly demands it, and Sam is told which shot and why before it is built.",
+   "rule": "House style first: every new kit, person, place, prop and movement is flat 2D with circle hands; 3D only for a shot Sam has been told about.",
+   "status": "proven",
+   "tests": [
+    "house_style_first"
+   ],
+   "example": "Sam, 23 Dec, on notes/learn/patriot-christmas/1-shoving.mp4: \"remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time\""
+  },
+  "HS1b": {
+   "anchor": "Statement Three: house style first (Sam, 23 Dec: \"make sure all new kits follow the house style as its prime directive\")",
+   "rule": "House style first: every new kit, person, place, prop and movement is flat 2D with circle hands; 3D only for a shot Sam has been told about.",
+   "status": "proven",
+   "tests": [
+    "house_style_first"
+   ],
+   "example": "Sam, 23 Dec, on notes/learn/patriot-christmas/1-shoving.mp4: \"remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time\""
   }
  },
  "_baseline": {
