@@ -129,6 +129,17 @@ CAST['len'] = dict(MAN, wear='jumper', size=.985, waist=1.08, belly=.015, skin=(
                    brow=(130, 126, 122), beard=(158, 154, 150), glasses=(40, 36, 34), old=1., iris=(88, 108, 126))       # the test scene's two (blocks_scene)
 CAST['dot'] = dict(WOMAN, wear='jumper', size=.92, skin=(176, 120, 86), hair=(40, 28, 26), style='bob', top=(46, 118, 98), legs=(48, 46, 62), shoe=(34, 30, 34), brow=(36, 26, 24), lips=(166, 76, 74), iris=(62, 42, 30))
 CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
+SEVEN = {                                                  # Sam's practice people (23 Dec): traced heads on this body
+    'burnham': dict(MAN, face='burnham', unit=.00098, size=1.0, wear='suit', top=(28, 34, 58), legs=(28, 34, 58), shirt=(240, 242, 246), tie=(120, 34, 48), shoe=(30, 24, 24)),
+    'badenoch': dict(WOMAN, face='badenoch', unit=.00098, size=.935, wear='suit', top=(34, 42, 84), legs=(34, 42, 84), shirt=(244, 244, 244), shoe=(26, 24, 30)),
+    'farage': dict(MAN, face='farage', unit=.00098, size=.985, waist=1.08, belly=.012, wear='suit', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(74, 48, 34)),
+    'thor': dict(MAN, face='hemsworth', unit=.00098, size=1.05, wide=1.16, limb=1.2, shx=.186, wear='tee', top=(46, 50, 58), legs=(40, 42, 50), shoe=(36, 32, 34)),
+    'harry': dict(MAN, face='harry-potter', unit=.00110, size=.80, wide=.84, limb=.74, waist=.92, hips=.9, thigh=.385, shin=.385, wear='jumper', top=(50, 36, 48), legs=(52, 52, 58), shoe=(28, 26, 28)),
+    'ron': dict(MAN, face='ron-weasley', unit=.00110, size=.83, wide=.88, limb=.80, waist=.98, hips=.95, thigh=.385, shin=.385, wear='jumper', top=(50, 36, 48), legs=(52, 52, 58), shoe=(28, 26, 28)),
+    'patriot': dict(MAN, face='patriot', masked=True, unit=.00098, size=.985, wide=1.08, waist=1.36, hips=1.12, belly=.085, limb=1.12, wear='jumper', top=(38, 38, 44), legs=(84, 88, 62), shoe=(22, 20, 22)),
+}
+for _n, _s in SEVEN.items():
+    CAST[_n] = dict(style='none', skin=SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
 FACE = dict(lookx=0., looky=0., open=1., brow=0., brow_in=0., brow_out=0., mw=.24, mc=.02, mo=0., teeth=0., skew=0., squint=0.)
 
 
@@ -153,7 +164,7 @@ def frame(**k):
 
 # ------------------------------------------------------------------------------------------------ the joints
 YS = np.array([-.095, -.085, -.075, -.055, -.03, 0, .03, .06, .09, .12, .15, .18, .21, .24, .27, .30, .33, .36, .39, .42, .445, .465, .485, .505, .52, .535, .56])
-SHY, NECKY = .435, .535
+SHY, NECKY, COLLAR = .435, .535, .505
 
 
 class _At:
@@ -189,6 +200,10 @@ def joints(who, F):
     J['at'] = at
     J['N'] = at(NECKY)
     J['H'] = J['N'] + (R[B['neck']] @ np.array([0, .045, .004]) + R[B['head']] @ np.array([0, .135 * s['head'], .022])) * k
+    if s.get('face'):                                         # a traced head (blocks_face): A is where it turns on the neck, u one of its units
+        J['u'] = u = s['unit'] * k
+        J['A'] = at(COLLAR) + R[B['neck']] @ np.array([0, 84 * u, 7 * u])
+        J['H'] = J['A'] + R[B['head']] @ np.array([0, 125 * u, 0])
     for sd, sg in SG.items():
         up = max(0.0, float((R[B['uarm' + sd]] @ np.array([sg, 0, 0])) @ Rc[:, 1]))        # the collar bone lifts with the arm
         sh = at(SHY) + (R[B['clav' + sd]] @ np.array([sg * s['shx'] * s['wide'], .012, -.008]) + Rc @ np.array([-sg * up * .022, up * .045 + F.get('shrug', {}).get(sd, 0.), 0])) * k
@@ -245,6 +260,7 @@ def reach(F, who, limb, target, w=1.0, pole=None):
 # ------------------------------------------------------------------------------------------------ solid shapes
 PARTS = ['none', 'top', 'seat', 'neck', 'head', 'nose', 'hair', 'earL', 'earR', 'lock', 'tail', 'collar', 'belt', 'patch', 'prop'] + [
     a + s for s in 'LR' for a in ('sleeve', 'pit', 'arm', 'cuff', 'leg', 'groin', 'shoe', 'sole', 'h0', 'h1', 'h2', 'h3', 'h4', 'h5', 'skinleg')]
+PARTS.append('face')
 PID = {n: i for i, n in enumerate(PARTS)}
 NP = len(PARTS)
 GROUP = {n: i for i, n in enumerate(PARTS)}
@@ -264,7 +280,7 @@ GROUP['nose'] = GROUP['head']
 GROUP['tail'] = GROUP['top']
 GROUP['patch'] = -1
 JUMP.update(prop=.4, nose=.007, head=.014, hair=.014, lock=.014, collar=.012)
-OWN.update(patch=0., nose=.8)
+OWN.update(patch=0., nose=.8, face=0.)
 CHAIN = {n: 1000 + i for i, n in enumerate(PARTS)}        # pairs that never draw a line where one simply runs into the other
 for _s in 'LR':
     CHAIN['pit' + _s] = CHAIN['sleeve' + _s]
@@ -767,6 +783,10 @@ def shapes(J, view=None):
                 m.line([E + q * .045 * k + sdv * w_ * .032 * k * u - unit(E - S) * .02 * k * u for u in np.linspace(.3, 1.4, 5)], .5, dk(c, .6))
         _hand(m, J, sd, cs)
     # neck
+    if s.get('face'):
+        _neck(m, J)
+        _clothes(m, J, s, W)
+        return _loose_sheets(m, J)
     N, H = J['N'], J['H']
     Rh = R[B['head']]
     nr = .057 if s['sex'] == 'm' else .043
@@ -778,6 +798,10 @@ def shapes(J, view=None):
     n0 = len(m.st)
     _head(m, J)
     m.st[n0:] = [(a, -w, c) for a, w, c in m.st[n0:]]       # a face's lines shrink with the face (a small face never clogs)
+    return _loose_sheets(m, J)
+
+
+def _loose_sheets(m, J):
     for sh in (J.get('loose') or {}).get('sheets', []):
         V = sh['x']
         m.grid(V, sh['col'], 'tail', closed=sh['closed'], inner=dk(sh['col'], .62))
@@ -787,6 +811,90 @@ def shapes(J, view=None):
             m.line(V[:, 0], .9)
             m.line(V[:, -1], .9)
     return m
+
+
+_FACES = {}
+
+
+def face_of(s):
+    """The person's traced head (built once)."""
+    key = (s['face'], bool(s.get('masked')))
+    if key not in _FACES:
+        import blocks_face
+        _FACES[key] = blocks_face.Face(blocks_face.load(*key[:1], masked=key[1]))
+    return _FACES[key]
+
+
+FLIP = np.array([1.0, -1.0, 1.0])
+
+
+def on_head(J, X):
+    """Points of the traced head (its own units) out in the room."""
+    return J['A'] + ((np.asarray(X, float) - (0, 130, -90)) * FLIP * J['u']) @ J['R'][B['head']].T
+
+
+def _neck(m, J):
+    """One skin from inside the jaw down into the collar: its top turns with the head, its foot with the chest, and it bends evenly between."""
+    s, u = J['s'], J['u']
+    F = face_of(s)
+    n, col = F.P['neck'], F.P['col']
+    t = np.linspace(-np.pi, np.pi, 48, endpoint=False)
+    sn, cs = np.sin(t), np.cos(t)
+    # the jaw's own line, from the chin round to the nape, a little inside the head so that the head always covers it
+    az = np.array([0, 20, 40, 62, 84, 104, 125, 150, 180.0])
+    y1 = F.y1
+    yj = np.array([y1 - 9, y1 - 14, y1 - 30, y1 - 62, 88, 62, 78, 92, 98.0])
+    y = np.interp(np.abs(np.degrees(t)), az, yj)
+    hw, ze, zb = F.hw(np.minimum(y, y1 - 4)), F.ze(np.minimum(y, y1 - 4)), F.zb(np.clip(y, F.y0, 112))
+    front = np.abs(np.degrees(t)) < 90
+    x = np.where(front, np.sign(sn) * np.minimum(hw * .95, np.abs(np.tan(np.clip(t, -1.5, 1.5))) * 110), sn * hw * .95)
+    z = np.where(front, F.ze(np.minimum(y, y1 - 4)) + 2, ze - (ze - zb) * np.abs(cs) * .95)
+    z = np.where(np.abs(np.degrees(t)) < 20, np.maximum(z, -20), z)
+    jaw = np.stack([x, y, z], 1)
+    rings = [on_head(J, jaw * (.7, 1, .8) - (0, 45, 20)), on_head(J, jaw)]
+    # the neck itself
+    foot = n['foot'] + 6
+    Rh, Rc = J['R'][B['head']], J['sq'][-3]
+    top = y1 - 22
+    ys = np.linspace(top, foot, 9)
+    c0, c1 = on_head(J, (0, top - 8, (n['front'] + n['back']) / 2)), J['at'](COLLAR - (foot - 214) * u / J['k'])
+    tan0, tan1 = -Rh[:, 1], -Rc[:, 1]
+    L = np.linalg.norm(c1 - c0)
+    for i, yy in enumerate(ys):
+        v = i / (len(ys) - 1)
+        w = v * v * (3 - 2 * v)
+        R = ortho(Rh * (1 - w) + Rc * w)
+        h = ((2 * v ** 3 - 3 * v ** 2 + 1) * c0 + (v ** 3 - 2 * v ** 2 + v) * L * tan0 + (3 * v ** 2 - 2 * v ** 3) * c1 + (v ** 3 - v ** 2) * L * tan1)
+        wd = n['w'] * (1 + n.get('flare', .12) * w + .04 * (1 - w)) * u
+        dp = (n['front'] - n['back']) / 2 * u
+        rings.append(h + np.outer(sn * wd, R[:, 0]) + np.outer(cs * dp, R[:, 2]))
+    m.grid(np.array(rings), F.P['knit']['c'] if F.knit else col.get('shade', col['skin']), 'neck')
+
+
+def _lay_head(cam, J, zb, ib, cb, pid, line):
+    """The traced head laid into the picture at its true depth, so hands, props and collars pass in front of it or behind it."""
+    F, u, A = face_of(J['s']), J['u'], J['A']
+    d = A - cam.at
+    M = cam.M @ between(cam.M[2], d).T
+    turn = lambda R: (M @ R) * np.outer((1, -1, -1), FLIP)
+    px, py, z = cam.pts(A)
+    dist = float(np.linalg.norm(d))
+    scale = u * cam.foc / z
+    im, near, box = F.layer(turn(J['R'][B['head']]), scale, J['F'].get('ex'), turn(J['sq'][-3]), line, (px, py))
+    x0, y0 = int(round(px + (box[0] - 0) * scale)), int(round(py + (box[1] - 130) * scale))
+    h, w = im.shape[:2]
+    a0, b0, a1, b1 = max(0, x0), max(0, y0), min(cam.W, x0 + w), min(cam.H, y0 + h)
+    if a1 <= a0 or b1 <= b0:
+        return
+    im, near = im[b0 - y0:b1 - y0, a0 - x0:a1 - x0], near[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
+    Z = np.where(near > -9000, z - (near + 90) * u, 1e9).astype(np.float32)
+    zr, ir, cr = zb[b0:b1, a0:a1], ib[b0:b1, a0:a1], cb[b0:b1, a0:a1]
+    al = im[..., 3].astype(np.float32) / 255
+    on = (Z < zr) & (al > 0)
+    k = (al * on)[..., None]
+    cr[:] = np.round(cr * (1 - k) + im[..., :3] * k).astype(np.uint8)
+    hard = on & (al > .5)
+    zr[hard], ir[hard] = Z[hard], pid
 
 
 def _clothes(m, J, s, W):
@@ -1069,7 +1177,11 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
             grp[base + j], chn[base + j], jmp[base + j], own[base + j] = base + GROUP[nm] if GROUP[nm] >= 0 else -1, base + CHAIN[nm], JUMP[nm], OWN[nm]
         marks += [(cam.pts(a), w, c) for a, w, c in m.st]
     ppm = cam.foc / cam.d                                    # pixels a metre: the line keeps to the figure's size, within limits
-    r = float(np.clip(.0052 * ppm, .9 * cam.ss, 2.1 * cam.ss)) * line
+    traced = any(not isinstance(p, Mesh) and p['s'].get('face') for p in people)
+    r = float(np.clip(.0052 * ppm, .9 * cam.ss, 2.1 * cam.ss)) * line if not traced else float(np.clip(.00115 * ppm, .62 * cam.ss, 2.0 * cam.ss)) * line      # the house's thin even line
+    for i, p in enumerate(people):
+        if not isinstance(p, Mesh) and p['s'].get('face'):
+            _lay_head(cam, p, zb, ib, cb, i * NP + PID['face'], 2 * r)
     inner = np.ones(n, np.float32)                           # a small hand keeps its outline but not a line round every finger
     thin = float(np.clip(.0040 * ppm / r, .0, 1))
     for nm, j in PID.items():
@@ -1085,7 +1197,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
     ys, xs = np.nonzero(ib)
     if len(ys):
         x0, x1, y0, y1 = max(0, xs.min() - 8), min(W, xs.max() + 9), max(0, ys.min() - 8), min(H, ys.max() + 9)
-        _L.ink(W, H, int(x0), int(y0), int(x1), int(y1), _c(zb), _c(ib), _c(cb), _c(grp), _c(chn), _c(jmp), _c(own), _c(inner), _f(r), _f(r * .72), _c(np.array(INK, np.uint8)))
+        _L.ink(W, H, int(x0), int(y0), int(x1), int(y1), _c(zb), _c(ib), _c(cb), _c(grp), _c(chn), _c(jmp), _c(own), _c(inner), _f(r), _f(r * (.72 if not traced else .9)), _c(np.array(INK, np.uint8)))
     draw.ids, draw.depth = ib, zb
     return cb
 
