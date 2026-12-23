@@ -235,7 +235,7 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
 | Jensen Huang (NVIDIA): silver swept-back hair, half-rim glasses, broad grin, open leather jacket | `story/huang-people.txt`, facehouse CAST 'huang' | Sam: "good enough" 3 Dec (cast v4) |
 
 **Added 23 Dec (cost-cutting job):** `source/meter.py` (the app's real weekly percentage, kept for every account);
-`source/kitlist.py` (a script's one list: have, adapt, new, filled by reading this page).
+`source/kitlist.py` (a script's one list: have, adapt, new, filled by reading this page); `source/rounds.py` (notes rounds on medium effort, and whether a note came back).
 
 **Added 7 Dec (tool-health-fix 1: built since 25 Nov, had no row):**
 - **A leap onto someone:** `source/pounce.py` (any leap, pounce or attack by an animal or a person: the path, the
