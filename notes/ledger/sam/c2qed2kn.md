@@ -5,3 +5,9 @@ I don't like the bit where he closes his eyes as he walks but the rest of the ap
 
 Have the employee continue to look concerned at the scene.
 
+### 2026-12-23T14:18:06
+Do you currently have two chats running this render?
+
+### 2026-12-23T14:21:39
+What is the running task?
+
