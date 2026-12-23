@@ -184,10 +184,15 @@ def _ribbon(q, r):
     return np.vstack([q + n, (q - n)[::-1]])
 
 
-def cuff(S, G, path, rr, m, a, b, col, w=.9, grow=.003):
-    """A band round a sleeve from a to b (metres down the arm from the shoulder; below nought, metres up from the wrist)."""
+def cuff(S, G, path, rr, m, a, b, col, w=.9, grow=.003, sd=None):
+    """A band round a sleeve from a to b (metres down the arm from the shoulder; below nought, metres up from the wrist). sd: the arm it is on: the band keeps its share of the
+    way to the elbow and its own width, so that an upper arm drawn short (raised, or coming at us) does not slide it round the elbow and change its shape."""
     k = G['k']
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))] / k
+    if sd and a > 0:
+        el = L[np.argmin(np.linalg.norm(path - G['el' + sd], axis=1))]
+        mid, h = (a + b) / 2 * min(1., el / G['s']['uarm']), (b - a) / 2
+        a, b = max(.004, mid - h), mid + h
     a, b = [q if q > 0 else L[-1] + q for q in (a, b)]
     s = np.linspace(a, b, 7)
     p = np.stack([np.interp(s, L, path[:, j]) for j in (0, 1)], 1)
@@ -243,7 +248,7 @@ def _cyclops(S, G, m):
         o.ball(0, .056, .0135, (168, 172, 180), .7)
 
 
-FL.KIT['cyclops'] = dict(paint=_cyclops, collar=lambda S, G: stand(S, G, dk(G['s']['top'], .82), .545), arm=lambda S, G, sd, path, rr, m: cuff(S, G, path, rr, m, .175, .212, YELLOW))
+FL.KIT['cyclops'] = dict(paint=_cyclops, collar=lambda S, G: stand(S, G, dk(G['s']['top'], .82), .545), arm=lambda S, G, sd, path, rr, m: cuff(S, G, path, rr, m, .175, .212, YELLOW, sd=sd))
 
 # ------------------------------------------------------------------------------------------------ Reed
 def _reed(S, G, m):

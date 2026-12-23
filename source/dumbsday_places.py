@@ -206,9 +206,9 @@ def fountain():
             _tube(img, c, x, z, r0, r1, y0, y1, col, kk, top)
         (fx, fy), ppm = c.project((x, 3.02, z))
         _poly(img, _soft(fx, fy, 0.2 * ppm, 0.2 * ppm, 61, lump=0.0), _mix(STONE, HAZE, kk), _line(kk), LINE)
-        lean = math.atan2(c.pos[2] - z, c.pos[0] - x)              # one crack, down the wall the lens sees
+        lean = math.atan2(c.pos[2] - z, c.pos[0] - x)              # one crack, down the wall the lens sees (to the left: on the right it met Shang-Chi's hair like a wire)
         w = [c.P((x + 2.2 * math.cos(lean + a), y, z + 2.2 * math.sin(lean + a)))
-             for a, y in ((0.52, 0.66), (0.56, 0.45), (0.51, 0.30), (0.55, 0.14))]
+             for a, y in ((-0.42, 0.66), (-0.46, 0.45), (-0.41, 0.30), (-0.45, 0.14))]
         ImageDraw.Draw(img).line(DS._ss(w), fill=_line(kk), width=max(1, int(round(LINE * B.SS))), joint='curve')
     return (x, 1.0, z), draw
 

@@ -1,0 +1,30 @@
+# Dumbsday with the flat people: only the blocks that differ from story/dumbsday-v2-moves.txt (read over it by dumbsday_v2_flat._moves; today's V2 never reads this).
+# Sam, 23 Dec, on the rough version: "add some acting beats to Thor's section". Same words, length, camera and framing.
+# R is the hand on the right of the picture; L, on the left, is the one that crackles.
+
+place jab: sw+216, 40, 368, down, point
+place us: 0.0sw+30, 150, 90, out, fist              # his fist to his own chest
+place offer: sw+130, 235, 190, down, palm           # an open hand out low at his side: "our expensive movie"
+place crackle: sw+150, -215, 30, out, fist          # the crackling fist held up beside his head
+place slam: sw+70, 330, 120, down, fist             # ... and thrown down
+
+## s3: thor, line 3, lands on "lie"
+row: 3 "Don't lie to us. We know..." | furious -> irritated -> appalled -> furious | jabs at Doom on "lie", fist to his chest on "us"; a slow nod on "know"; jabs again on "responsible"; both hands open on "expensive movie"; the crackling fist comes up on "microwave" and he throws it down on "turd"; then looks down, side to side, fuming
+face: furious slight | furious clear from "lie" -0.1 | irritated clear from "know" -0.1 | exasperated clear from "expensive" -0.1 | irritated big from "looking" | furious clear from "turd" -0.1 | irritated slight from "turd" +0.8
+R: rest at start | rest at "lie" -0.35 | jab at "lie" | jab at "lie" +0.15 | us at "us" | us at "us" +0.6 | rest at "know" +0.25 | rest at "are" -0.1 | jab at "responsible" +0.05 | jab at "responsible" +0.45 | offer at "expensive" | offer at "movie" +0.4 | rest at "looking" +0.3 | rest at cut
+L: rest at start | rest at "expensive" -0.4 | offer at "expensive" | offer at "movie" +0.4 | crackle at "microwave" | crackle at "turd" -0.15 | slam at "turd" +0.1 | slam at "turd" +0.45 | rest at "turd" +1.0
+body: lean 5 from "lie" -0.2 to "us" +0.4, rise 0.25, fall 0.35
+body: lean 5 from "turd" -0.1 to "turd" +0.6, rise 0.15, fall 0.4
+keys nod: 0 at "We" -0.1 | -5 at "We" | 9 at "know" | 9 at "you" | 0 at "are" +0.1 | 0 at "microwave" -0.2 | -7 at "microwave" +0.1 | -7 at "turd" -0.1 | 9 at "turd" +0.1 | 9 at "turd" +0.5 | 0 at "turd" +0.9
+keys head_yaw: 0 at "looking" | 24 at "like" | 24 at "microwave" +0.3 | 0 at "turd" -0.1 | 0 at "turd" +0.6 | -16 at "turd" +0.8 | 16 at "turd" +1.0 | 0 at "turd" +1.2
+keys shoulders: 0 at "our" -0.1 | -18 at "expensive" | -18 at "movie" +0.4 | 0 at "looking" +0.2 | 0 at "turd" +0.5 | -12 at "turd" +0.8 | 0 at cut
+keys roll: 0 at "expensive" -0.2 | 8 at "movie" | 8 at "looking" | -8 at "microwave" | -8 at "turd" -0.1 | 0 at "turd" +0.1
+idle: roll 1 shifts 91 1.0 1.8
+
+## s4: cyclops, line 4, lands on "everything"
+row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | NEW gesture: touches his visor; head shake (small)
+face: irritated slight
+R: rest at start | visor at "everything" +0.15 | visor at "cheap" | visor at cut | rest at cut +0.4   # held through the cut (rule 72: the return before it read as dropping back)
+gesture: head shake slight from "muddy" -0.7
+
+# (his hand arrives a little later than in V2: it went from his waist to his head in one drawing, the note of 23 Dec on the rough version)
