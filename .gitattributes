@@ -1,6 +1,7 @@
 notes/ledger/*.json merge=ledger
 notes/ledger/*.md merge=ledger
 notes/ledger/app-costs.tsv merge=ledger
+notes/ledger/meter.tsv merge=union
 notes/ledger/sam/*.md merge=union
 notes/kittest-stamps.tsv merge=union
 notes/kittest-films.tsv merge=union

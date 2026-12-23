@@ -27,7 +27,7 @@ The setup hook no longer starts any kit run (setup.sh); finish.py's gate before 
 
     python3 source/kitfilm.py begin FILM         Sam gave the screenplay and title: the film's start (run in that chat);
                                                  also the kit found for it (B3: lookups)
-    python3 source/kitfilm.py lookups FILM       the catalogue's rows per brief line, the face tool per filed person
+    python3 source/kitfilm.py lookups FILM       the list to fill (kitlist.py), the face tool per filed person
     python3 source/kitfilm.py lessons FILM       Sam asked for the film's lessons: the film's end (the stale tests)
     python3 source/kitfilm.py status [FILM]      the films' start / end rows
 """
@@ -180,7 +180,7 @@ def begin(film, notes_dir=None, sid=None, path=None, launch_fn=None):
 
 # B3 (replay test 2, Sam's Y, 27 Nov): the plan chat of Islamocommunism's replay spent 5-6 steps a real person
 # finding the face tool route, and found the missing hair piece only on the cast sheet. At the film's start the kit
-# is looked up for it: the catalogue's best rows for each brief line, and the face tool (background, ~2 min each)
+# is looked up for it: the list to fill by reading the catalogue (kitlist.py, 23 Dec), and the face tool (background, ~2 min each)
 # for each real person whose photos are filed (references/faces/NAME/NN-front-WHERE.jpg) and named in the brief;
 # its hair piece (or NEW), beard and sheet are written into the film's notes when it ends. Kittest start_lookups.
 KIT_FOUND = '## Kit found at the start'
@@ -238,27 +238,17 @@ def lookups(film, notes_dir=None, faces=None, launch_fn=None):
     """The kit looked up for a new film (B3): written under KIT_FOUND in its notes; the face tool started in the
     background for each new real person. Returns the lines written."""
     sys.path.insert(0, HERE)
-    import catalogue
     p = os.path.join(notes_dir or os.path.join(ROOT, 'notes'), f'{_norm(film)}.md')
     brief = brief_lines(film, notes_dir)
-    out = ['', KIT_FOUND, f'(kitfilm begin, {datetime.now(timezone.utc):%d %b}: the catalogue\'s best rows per brief line; '
-           'the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)']
+    out = ['', KIT_FOUND, f'(kitfilm begin, {datetime.now(timezone.utc):%d %b}: the empty list to fill by reading '
+           'the catalogue; the face tool per real person filed under references/faces)']
     if not brief:
         out.append(f'- no brief checklist in the notes yet: write it, then `python3 source/kitfilm.py lookups {film}`')
-    for w in brief:                       # tool job, 2 Dec: short phrases per line, acting lines skipped
-        got = catalogue.lookup(w, 1)
-        if got == 'acting':
-            out.append(f'- "{w[:70]}": acting only: the acting list (the moves kit), nothing to look up')
-            continue
-        if not got:
-            continue                                        # a line naming nothing to build or act (sound, rules)
-        found, seen = [], set()
-        for ph, rows in got:
-            if rows and rows[0][1] in seen:
-                continue
-            seen |= {rows[0][1]} if rows else set()
-            found.append(f'{ph}: {rows[0][1][:70]} [{rows[0][2][:50]}]' if rows else f'{ph}: {catalogue.NOTHING}')
-        out.append(f'- "{w[:70]}": ' + '; '.join(found[:4]))
+    import kitlist                        # cost-cutting job C (Sam's Y, 23 Dec): the list is filled by reading, not by
+    if brief and kitlist.HEAD not in (open(p, encoding='utf-8').read() if os.path.exists(p) else ''):   # word matching
+        out += kitlist.blank(brief)
+        out.append('')
+        out.append('### The face tool, per real person')
     for name, fronts, picked in people_filed(' '.join(brief), faces):
         if picked:
             out.append(f'- {name}: Sam\'s pick is on file (references/faces/{name}/pick): KNOWN')

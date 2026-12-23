@@ -94,7 +94,7 @@ lies flat); and an arm crossing to the other shoulder's side, so both arms read 
 (`posegallery.pose`, `moves.pose`, `sitting.pose`, `lying.lie`) is followed to the frames it is drawn on. A pose seen
 from a view its row lists under "avoid", or one with no row in these tables, stops pre-flight ("POSE: ..."), and every
 lying body drawn gets the lying checks above. A pose a film builds by hand (its own joints) is not seen there: list it
-in the plan as new, and price building and testing it in the film's estimate (rule 86) at planning.
+in the plan as new (rule 86) at planning; no price (Sam, 23 Dec).
 
 **Adding a pose:** write it in `source/posegallery.py` (a function of `sp` returning the joints; credit the film), add
 it to `GALLERY`, run the sheet, fix it until every view passes or list the views that fail in `AVOID` with the reason,

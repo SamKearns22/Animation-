@@ -15,7 +15,7 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
    `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.
    **Build only what the camera shows (rules 54, 24):** before splitting anything into parts, decide how its ending
-   looks and which parts the camera sees break; give each new build its own cost in the estimate.
+   looks and which parts the camera sees break; each new build is a NEW row in the film's list (no price: Sam, 23 Dec).
    **A remake** of an older film starts from the template too (bring over only the story, recordings and timing, never
    the old code), and keeps the original's camera angles, shot order and timing unless Sam says otherwise.
    **References (Sam, 16 Oct):** when Sam sends reference photos, say which are still missing for the best quality (the
