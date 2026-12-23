@@ -1,5 +1,5 @@
 # Dumbsday's people drawn flat: the parallel plan (chat 5 of the body kit runs it, 23 Dec, 14:45)
-Sam wants to post Dumbsday before 17:00 today. Quality is not cut to fit. **Push what you have by 15:45**, even if part is missing, and say plainly what is missing.
+**No deadline any more (Sam, 14:52: he picked "wait for the new look").** Get each person right before the next; push after each one. Group C is now chat C2 (session_01J1JB7XuzW7qd58atp1kPXT); the first C declined.
 
 ## The same for every chat
 - Read: CLAUDE.md, this page, notes/body-kit.md ("Where things stand", "What Dumbsday V2 needs", "Fixed for the whole job"), guides/satire.md "The look", the MAP of source/blocks_flat.py. Nothing else unless named here.
