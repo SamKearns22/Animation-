@@ -62,3 +62,18 @@
 - **Lost / Added:** all told to Sam with the board.
 - **For Claude:** `gaze_dy` is a share, -1 to 1; `tears` 0 to 1; `on_lap`, `santa_sits`, `hold`, `shelter` are the poses. Every question to Sam also sends a PushNotification.
 
+### Chat 5's handover (moved 23 Dec, chat 6)
+- **Rules that bite next:** 11 (one move at a time, shown to Sam before anything is built on it), 38 and Statement Three (flat 2D), 41 (plain circle hands), 98 (touching), 102 (moves by numbers)
+- **Sam's yes to the board: 23 Dec 2026, "Otherwise proceed".** Script, shots, order and framings are locked. The film stays in this account; kit faults it meets are fixed in the shared tools by the film chat.
+- **Done (chat 5):** the leap (shot 2) and the shoving (shot 1) in flat 2D, both clips sent to Sam 23 Dec: notes/learn/patriot-christmas/flat/2-leap.mp4 and 1-shoving.mp4. His notes on them come first when they arrive.
+- **Next (Opus, high), ASAP:** the black fabric falling open (shots 8 and 9: `_p8`, `_p9a`, `_p9b`, `fabric`, `hold`; guide 3-fabric.mp4), as its own module on the same pattern, its clip sent to Sam. Then the coats' photos (below). Then the animatic when his voice arrives; no final until his clear yes.
+- **Coat photos (Sam, 23 Dec: "Find your own photos"):** still one real photo only. Refused on 23 Dec: Openverse, Wikimedia (too many requests), Unsplash (authorization required). Next to try, one at a time: Pexels, Pixabay, freestock.com, shop pages; puffer, parka, overcoat with scarf, bobble hat, side on and front; then garmentcheck compare and looked ("winter coats", and "santa suit": its hat code changed).
+- **The moves' code:** patriot_christmas_leap.py (also `keys`, `bounce`, `clip`, `strip`, `main(mod, argv)` for any move of this film), patriot_christmas_shove.py (one row a person: QUEUE, KIDS). Each has `picture(t)`, SHOTS, DUR, so clipstamp.stamp(clip, module, times) checks it. Speech in shot 1 is a stand-in (WORDS): retime `V`/`X0`, WORDS and the hits to his voice.
+- **Kit fixed (chat 5):** hats tip with the head (people_christmas._HatFrame); the room check knows people facing left are drawn flipped (world._build_solids); measuring drawings are never recorded (people_hats.head_box); places_grotto no longer loads in a circle; the chair's rock carries whoever sits in it (patriot_christmas.Rocked); his poppy stays on his left breast (`poppy_true`).
+- **Known, small:** the shove clip has five one-frame flags (rope over kid5, dad3 and dad1 at the push; told to Sam); in the shove, coats overlap 5 to 20 cm for a few drawings where he is pushing somebody (soft contact, looked fine). NOT READY lines at the handover (no SHOTS, no cam_for, no frame in patriot_christmas.py) are true until the animatic: film_engine needs one film module with every shot; `SMOOTH_WHY` is set for shot 1 (24 drawings a second, the camera slides).
+- **Kit tests:** the nearest to every change pass. Four reds were out of date before this film: open_collar_from_the_side, back_neck_flares, back_head_ends_at_nape, side_collar_on_body. The full kit check runs once, when the film is complete.
+- **Needs Sam:** Y or notes on the two clips; his voice recordings (they set every timing in the animatic). No critique yet.
+- **Read:** notes/patriot-christmas-beats.md; the MAPs of patriot_christmas.py, patriot_christmas_leap.py; guides/job-packs.md "Build".
+- **Lost / Added:** Added: The Patriot's feet swing happily once he is on the lap; the elf's fixed smile after the shock.
+- **For Claude:** `gaze_dy` is a share, -1 to 1; `tears` 0 to 1; `wide` only on his comic moments; `on_lap(up, d, shin, shadow)`, `santa_sits(nod, tilt, kick, sink)`, `hold`, `shelter` are the poses. Every question to Sam also sends a PushNotification.
+

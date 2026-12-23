@@ -40,7 +40,7 @@ GARMENTS = {
     'elf costume': (('people_christmas.elf_tunic', 'people_christmas._elf_halves', 'people_christmas._points', 'people_christmas.elf_back',
                      'people_christmas.elf_sleeves', 'people_christmas.elf_hat', 'people_christmas.elf_shoe'), 'references/patriot-christmas/elf'),
     'winter coats': (('people_christmas.puffer', 'people_christmas.parka', 'people_christmas.overcoat', 'people_christmas.winter_scarf',
-                      'people_christmas.bobble_hat'), 'references/garments/winter-coats'),
+                      'people_christmas.bobble_hat', 'people_christmas.puffer_sleeve', 'people_christmas.coat_cuff'), 'references/garments/winter-coats'),
 }
 
 

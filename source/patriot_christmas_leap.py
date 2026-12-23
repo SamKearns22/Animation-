@@ -217,7 +217,9 @@ def _save(a):
 
 
 def frames(mod, ts, where):
+    import cv2
     from multiprocessing import Pool
+    cv2.setNumThreads(1)                                    # four drawings at once: each keeps to its own processor
     FILMING[0] = mod
     os.makedirs(where, exist_ok=True)
     with Pool(4) as p:

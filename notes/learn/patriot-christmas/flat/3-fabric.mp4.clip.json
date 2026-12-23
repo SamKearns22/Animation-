@@ -1,0 +1,39 @@
+{
+ "kind": "checked",
+ "film": "patriot_christmas_fabric",
+ "times": [
+  0.0,
+  0.333,
+  0.667,
+  1.0,
+  1.5,
+  2.5,
+  3.333,
+  3.833,
+  4.167,
+  4.583,
+  5.5,
+  6.417,
+  7.5,
+  9.0,
+  9.083,
+  9.167,
+  9.25,
+  9.5,
+  10.5
+ ],
+ "faults": [
+  "0.67-0.67 s: solid room LAYER: santa body is drawn over patriot handL, who stands nearer the camera"
+ ],
+ "untested": [],
+ "world": [
+  "THROUGH: RAN on 19 frames of 19; 76 touches hidden from the lens not listed (behind a body or a solid panel)",
+  "SEEN: RAN on 19 frames of 19",
+  "ITEMS: DID NOT RUN (nobody carries a product in this span)",
+  "LOOK: RAN on 9 frames of 19",
+  "SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)",
+  "LAYER: RAN on 19 frames of 19",
+  "DEPTH: elf placed by the feet (or the staging); the other agrees within 86 cm (worst 86 cm, 19 frames)"
+ ],
+ "sha1": "66b7ca112465ba3323f80d30ed4dfde5b2650d9d"
+}

@@ -206,10 +206,10 @@ def hold(y, half=132):
 
 # ================================================================================================ things in hands
 def _hand(j, side, yaw):
-    el, wr = j['el' + side], j['wr' + side]
-    n = math.dist(el, wr) or 1.0
-    q = tuple(w + (w - e) / n * 14 for e, w in zip(el, wr))
-    return V.project(V.leaned(q, j.get('lean', 0.0)), yaw)[0]
+    """The middle of a circle hand as the drawing kit draws it (satire_style.gesture_hand: 12 past the wrist, along the drawn forearm)."""
+    e, w = (V.project(V.leaned(j[k + side], j.get('lean', 0.0)), yaw)[0] for k in ('el', 'wr'))
+    n = math.dist(e, w) or 1.0
+    return tuple(b + (b - a) / n * 12 for a, b in zip(e, w))
 
 
 def gift(side='R', size=88, paper=(34, 104, 66), rib=(226, 60, 56), torn=0.0):
@@ -236,61 +236,50 @@ _ART = {}
 
 
 def _flag_word(w, h, word='DICKHEAD'):
-    """The word in bold capitals, one Union Jack running across all the letters: each letter ringed in white with clear
-    dark cloth between them, their counters open, so it reads at phone size (drawn four times up, then brought down)."""
+    """The word in bold capitals, one Union Jack running across all the letters: a heavy letter, a black edge (Sam, 23 Dec: "dickhead
+    doesn't read clearly enough, it might be the white outline against white interior") and the flag's blue brightened, so no part of
+    a letter melts into its edge or into the dark cloth at phone size."""
     if (w, h) not in _ART:
         import blocks_fabric as BF
-        from PIL import Image, ImageDraw, ImageFilter, ImageFont
-        q = 4
-        W, H = w * q, h * q
-        f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Anton-Regular.ttf'), 400)
+        import cv2
+        import numpy as np
+        from PIL import Image, ImageDraw, ImageFont
+        W, H = w * 2, h * 2
+        f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Montserrat-Black.ttf'), 400)
         bx = [f.getbbox(c) for c in word]
-        top, bot, gap = min(v[1] for v in bx), max(v[3] for v in bx), 52
+        top, bot, gap = min(v[1] for v in bx), max(v[3] for v in bx), 84
         wid = sum(v[2] - v[0] for v in bx) + gap * (len(word) - 1)
         m = Image.new('L', (wid + 44, bot - top + 44), 0)
         d, x = ImageDraw.Draw(m), 22
         for c, v in zip(word, bx):
             d.text((x - v[0], 22 - top), c, fill=255, font=f)
             x += v[2] - v[0] + gap
-        m = m.resize((W, H), Image.LANCZOS)
-        ring = m.filter(ImageFilter.MaxFilter(2 * max(1, round(H * .026)) + 1))
-        im = Image.new('RGB', (W, H), KNIT)
-        im.paste((252, 252, 250), (0, 0), ring)
-        im.paste(Image.fromarray(BF.union_jack(W, H)), (0, 0), m)
-        _ART[(w, h)] = im.resize((w, h), Image.LANCZOS)
+        m = np.asarray(m.resize((W, H), Image.LANCZOS)) > 127
+
+        def grown(a, share):
+            r = max(1, round(H * share))
+            return cv2.dilate(a.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0
+        flag = np.asarray(BF.union_jack(W, H))[..., :3].copy()
+        flag[flag[..., 2].astype(int) - flag[..., 0] > 40] = (36, 84, 198)
+        out = np.zeros((H, W, 4), np.uint8)
+        out[grown(m, .018)] = (12, 12, 14, 255)
+        out[m, :3] = flag[m]
+        _ART[(w, h)] = Image.fromarray(out, 'RGBA').resize((w, h), Image.BOX)
     return _ART[(w, h)]
 
 
-def fabric(state='open', word=False, wide=262, tall=276):   # a real one laid flat is 0.31 x 0.40 m; the knit pulled taut between two hands: 0.40 x 0.42
+def word_art():
+    """The word big, with nothing round its letters: patriot_christmas_fabric lays it on the cloth however the cloth is turned."""
+    return _flag_word(900, 486)
+
+
+def fabric(state='open', word=False, wide=262):   # a real one laid flat is 0.31 x 0.40 m; the knit pulled taut between two hands: 0.40 x 0.42
     """Held by its two top corners. state: 'folded' (a flat folded pack) or 'open' (hanging). word: its front, turned to us."""
     def draw(p, img, cam, j, yaw):
-        from PIL import Image
-        a, b = _hand(j, 'L', yaw), _hand(j, 'R', yaw)
-        if a[0] > b[0]:
-            a, b = b, a
-        h = tall if state == 'open' else 84
-        cx, top = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 8
-        w = wide / 2
-        side = [(cx - w, top), (cx - w * .4, top + 7), (cx + w * .4, top + 7), (cx + w, top)]
-        low = [(cx + w * .97, top + h), (cx + w * .5, top + h + 8), (cx, top + h + 3), (cx - w * .5, top + h + 9), (cx - w * .97, top + h)]
-        p.poly(open_curve(side, 4) + open_curve(low, 4), KNIT, INK, 2.6)
-        for i in range(1, 14):
-            x = cx - w + 2 * w * i / 14
-            p.line([(x, top + 14), (cx + (x - cx) * .97, top + h - 8)], RIB, 1.6)
-        p.line(open_curve([(cx - w + 8, top + h - 16), (cx, top + h - 11), (cx + w - 8, top + h - 16)], 4), SEAM, 2.0)
-        if state == 'folded':
-            for k in (1, 2):
-                p.line([(cx - w + 3, top + 28 * k), (cx + w - 3, top + 28 * k + 2)], SEAM, 2.2)
-        if word:
-            hole = [(cx + w * .6 * math.copysign(abs(math.cos(q)) ** .5, math.cos(q)), top + h * .20 + h * .07 * math.copysign(abs(math.sin(q)) ** .6, math.sin(q))) for q in [i * math.pi / 20 for i in range(40)]]
-            p.poly(hole, (14, 14, 17), SEAM, 4.0)
-            x0, y0 = cam.P(cx - w * .955, top + h * .37)
-            x1, y1 = cam.P(cx + w * .955, top + h * .86)
-            art = _flag_word(max(4, int(x1 - x0)), max(4, int(y1 - y0)))
-            img.paste(art.convert(img.mode), (int(x0), int(y0)))
-        for s in 'LR':                                    # the hands close over its top corners
-            q = _hand(j, s, yaw)
-            p.ell(q[0], q[1], 21, 21, (236, 198, 178), INK, 2.4)
+        import patriot_christmas_fabric as FA             # one drawing of the cloth, still or moving
+        a, b = sorted((_hand(j, 'L', yaw), _hand(j, 'R', yaw)))
+        folded = state == 'folded'
+        FA.cloth(p, img, cam, a, b, FA.PACK if folded else FA.OPEN, wide / 2, turn=(lambda v: math.pi) if word else None, folded=folded, hands=lambda: FA.hands_over(p, j, yaw))
     return draw
 
 
