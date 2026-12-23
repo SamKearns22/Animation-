@@ -7,76 +7,80 @@
    "chat": "d0b11ed4",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 2.71,
+   "cost": 3.73,
    "src": "estimate",
    "sid": "session_01GznaASCaoGrSpibBcxpkn3",
-   "steps": 51,
-   "hist_k": 235,
+   "steps": 65,
+   "hist_k": 308,
    "kinds": {
-    "tool search": 20.8,
-    "whole-file .py read": 2.4,
-    "pictures": 0.5,
-    "reading notes": 3.4,
+    "tool search": 19.6,
+    "whole-file .py read": 2.1,
+    "page.py": 0.4,
+    "renders": 0.3,
+    "pictures": 0.9,
+    "reading notes": 2.5,
     "app tools (chats, files sent)": 1.1,
-    "reading chat records": 9.5,
+    "reading chat records": 7.5,
     "tool lookups": 0.1,
     "small shell commands (listing, moving, copying)": 0.1,
-    "Claude's words (thinking and writing)": 22.9,
-    "memory lapses (re-paying for the whole chat after a gap)": 16.5,
-    "start-up reading": 14.6,
-    "messages and reminders": 8.2
+    "memory lapses (re-paying for the whole chat after a gap)": 24.4,
+    "Claude's words (thinking and writing)": 22.5,
+    "start-up reading": 12.0,
+    "messages and reminders": 6.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 64,
-    "whole-file .py read": 8,
-    "page.py": 0,
+    "tool search": 77,
+    "whole-file .py read": 9,
+    "page.py": 1,
     "routine": 0,
-    "renders": 0,
-    "pictures": 3,
-    "other": 65
+    "renders": 1,
+    "pictures": 4,
+    "other": 69
    },
    "split": {
-    "usd": 9.9257,
-    "total": 9.9257,
+    "usd": 13.6391,
+    "total": 13.6391,
     "floor_k": 57,
     "blocks": {
-     "new writes": 54.8,
-     "Claude's words": 18.6,
-     "start-up floor": 16.3,
-     "carried history": 10.3
+     "new writes": 58.1,
+     "Claude's words": 17.9,
+     "start-up floor": 13.5,
+     "carried history": 10.5
     },
     "origins": {
-     "Claude's words": 25.6,
-     "cache re-write": 18.4,
-     "start-up floor": 16.3,
-     "result: tool search": 15.5,
-     "result: other": 12.6,
-     "messages and reminders": 9.2,
-     "result: whole-file .py read": 1.9,
-     "result: pictures": 0.4
+     "cache re-write": 27.4,
+     "Claude's words": 25.3,
+     "result: tool search": 14.6,
+     "start-up floor": 13.5,
+     "result: other": 9.6,
+     "messages and reminders": 7.5,
+     "result: whole-file .py read": 1.5,
+     "result: pictures": 0.5,
+     "result: page.py": 0.2
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 18.4,
-     "start-up reading (rules, tools, first files)": 16.3,
-     "reading notes": 11.2,
+     "memory lapses (re-paying for the whole chat)": 27.4,
+     "start-up reading (rules, tools, first files)": 13.5,
      "thinking": 10.9,
-     "reading chat records": 9.7,
+     "reading notes": 9.7,
      "writing code": 8.8,
-     "the app's notices and reminders": 5.1,
-     "commands": 4.6,
-     "our hooks (start-up, checks after each step)": 4.1,
-     "start-up and handover tools": 4.0,
-     "small shell commands (listing, moving, copying)": 2.7,
-     "reading guides": 1.7,
-     "app tools (chats, files sent)": 0.8,
-     "messages to Sam": 0.7,
-     "writing notes": 0.6,
-     "looking at pictures": 0.4,
-     "running checks and tools": 0.1
+     "reading chat records": 7.5,
+     "commands": 4.2,
+     "start-up and handover tools": 3.8,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "the app's notices and reminders": 3.7,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "reading guides": 1.4,
+     "messages to Sam": 0.9,
+     "app tools (chats, files sent)": 0.7,
+     "running checks and tools": 0.6,
+     "looking at pictures": 0.5,
+     "writing notes": 0.4,
+     "helper and chat prompts": 0.2
     },
     "leftover": 0.0
    },
@@ -87,13 +91,23 @@
     "reads": [
      [
       "source/ledger.py",
-      5.6,
-      0.0485
+      6.6,
+      0.0566
      ],
      [
       "notes/audit-22-dec.md",
       4.1,
       0.0383
+     ],
+     [
+      "notes/dumbsday.md",
+      4.3,
+      0.0346
+     ],
+     [
+      "notes/next-jobs.md",
+      3.8,
+      0.0311
      ],
      [
       "source/handover.py",
@@ -121,9 +135,14 @@
       0.0234
      ],
      [
-      "notes/next-jobs.md",
-      2.8,
-      0.0226
+      "notes/ledger/accounts.tsv",
+      2.4,
+      0.0213
+     ],
+     [
+      "notes/dumbsday-lessons.md",
+      2.5,
+      0.0197
      ],
      [
       "notes/real-cost.md",
@@ -161,17 +180,17 @@
       0.0138
      ],
      [
-      "notes/ledger/accounts.tsv",
-      1.4,
-      0.0132
-     ],
-     [
       ".claude/hooks/chainguard.py",
       1.6,
       0.0128
      ],
      [
       "/tmp/r/all.png",
+      1.6,
+      0.0128
+     ],
+     [
+      "/tmp/r/w.png",
       1.6,
       0.0128
      ],
@@ -221,14 +240,19 @@
       0.0103
      ],
      [
-      "notes/dumbsday.md",
-      1.3,
-      0.0103
-     ],
-     [
       "story/metrics.md",
       1.3,
       0.0102
+     ],
+     [
+      ".claude/agents/critic.md",
+      1.2,
+      0.0094
+     ],
+     [
+      "notes/model-test/opus-stages.md",
+      1.1,
+      0.0085
      ],
      [
       ".claude/settings.json",
@@ -251,12 +275,17 @@
       0.0031
      ],
      [
+      "notes/cost-cutting-job.md",
+      0.1,
+      0.001
+     ],
+     [
       "notes/cost-audit-23-dec.md",
       0.1,
       0.0005
      ]
     ],
-    "base_pct": 5.2
+    "base_pct": 4.9
    },
    "search": {
     "show": 0,
@@ -264,17 +293,19 @@
      "no show": 0
     },
     "other": {
-     "other": 25,
+     "other": 29,
      "shared:branches.py": 1,
      "shared:costbook.py": 1,
      "shared:costwatch.py": 5,
      "shared:modelguard.py": 1,
-     "shared:ledger.py": 7,
-     "film notes": 12,
+     "shared:ledger.py": 8,
+     "film notes": 18,
      "shared:handover.py": 6,
      "guides": 4,
      "shared:chainguard.py": 1,
-     "shared:blocks_look.py": 1
+     "shared:blocks_look.py": 1,
+     "shared:satire_template.py": 1,
+     "shared:catalogue.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -854,10 +885,127 @@
       "^#",
       "",
       1903
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -5; git log --oneline origin/claude/gracious-knuth-2jc6v5.",
+      "",
+      741
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "/.claude/projects/*/*.jsonl /home/user/Animation-/notes/ledger/",
+      "unifiedWindows|seven_day|\"utilization\"",
+      "",
+      7271
+     ],
+     [
+      143,
+      "other",
+      "shared:ledger.py",
+      "/.claude/backups/* /root/.claude/projects/*/*.jsonl source/ledger.py notes/ledge",
+      ".{0,80}(unifiedWindows|seven_day|utilization).{0,160}",
+      "",
+      8087
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "notes/ledger/ source/*.py",
+      "^#|^\\*\\*|^- \\*\\*",
+      "",
+      3854
+     ],
+     [
+      145,
+      "other",
+      "film notes",
+      "notes/coplifting.md notes/archive/coplifting-notes.md notes/vetoed.md notes/arch",
+      "^\\| *[0-9]+ *\\|",
+      "",
+      2907
+     ],
+     [
+      146,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/dumbsday-v2.md",
+      "^\\| *[0-9]+ *\\|",
+      "",
+      12150
+     ],
+     [
+      147,
+      "other",
+      "shared:satire_template.py",
+      "notes/dumbsday-lessons.md notes/next-jobs.md guides/kit-catalogue.md notes/audit",
+      "front door|one engine|describe|people from a description|storyfile|people-file|s",
+      "",
+      9833
+     ],
+     [
+      148,
+      "other",
+      "film notes",
+      "notes/model-test/opus-stages.md notes/next-jobs.md notes/*.md guides/*.md .claud",
+      "haiku|explore helper|search helper|helper (chat|agent)|sub-?agent",
+      "",
+      8487
+     ],
+     [
+      149,
+      "other",
+      "shared:catalogue.py",
+      "notes/patriot-christmas.md guides/kit-catalogue.md source/catalogue.py source/ki",
+      "^|",
+      "",
+      15567
+     ],
+     [
+      150,
+      "other",
+      "other",
+      "",
+      "^\\| *[0-9]+ *\\| *([0-9sS]|all|shot|cast|line|whole|-|[a-z])",
+      "",
+      5391
+     ],
+     [
+      152,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/ledger/dumbsday.md notes/dumbsday-lessons.md n",
+      "11 done|\\*\\*11|fix 11",
+      "",
+      4704
+     ],
+     [
+      153,
+      "other",
+      "film notes",
+      "guides/job-packs.md guides/film-quality-rules.md notes/proposals/README.md",
+      "would have (caught|prevented)|replay|pays? back",
+      "",
+      475
+     ],
+     [
+      159,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md",
+      "most repeated note I found|I found nothing that checks",
+      "",
+      152
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
   }
  ],
  "checks": {}
