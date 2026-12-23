@@ -6,6 +6,10 @@ place jab: sw+216, 40, 368, down, point
 place us: 0.0sw+30, 150, 90, out, fist              # his fist to his own chest
 place offer: sw+130, 235, 190, down, palm           # an open hand out low at his side: "our expensive movie"
 place crackle: sw+150, -215, 30, out, fist          # the crackling fist held up beside his head
+place show: sw+175, 215, 170, down, palm          # an open hand out wide: "look at it"
+place out big: sw+215, 90, 130, down, palm         # ... wider and higher
+place plead: sw+95, 250, 190, down, palm           # both hands open, low, asking
+place doom chest: 0.0sw+30, 150, 90, out, palm
 place slam: sw+70, 330, 120, down, fist             # ... and thrown down
 
 ## s3: thor, line 3, lands on "lie"
@@ -21,10 +25,127 @@ keys shoulders: 0 at "our" -0.1 | -18 at "expensive" | -18 at "movie" +0.4 | 0 a
 keys roll: 0 at "expensive" -0.2 | 8 at "movie" | 8 at "looking" | -8 at "microwave" | -8 at "turd" -0.1 | 0 at "turd" +0.1
 idle: roll 1 shifts 91 1.0 1.8
 
-## s4: cyclops, line 4, lands on "everything"
-row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | NEW gesture: touches his visor; head shake (small)
-face: irritated slight
-R: rest at start | visor at "everything" +0.15 | visor at "cheap" | visor at cut | rest at cut +0.4   # held through the cut (rule 72: the return before it read as dropping back)
-gesture: head shake slight from "muddy" -0.7
+## s1: steve, line 1, lands on "stop"
+row: 1 "Hey, Doomsday. We're here to stop you..." | proud big, then sheepish | the big heroic speech: chin up, the hammer at Doom on "Doom" and "stop", fist to his chest on "we're here"; on "for some reason" the plan runs out: he shrinks, looks round at his team, a shrug, an open palm
+face: proud big | proud clear from "making" | curious clear from "for" | sheepish clear from "reason" +0.1
+R: rest at start | rest at "Hey" | hammer point at "Doom" +0.1 | hammer point at "Doom" +0.5 | rest at "here" | hammer point at "stop" | hammer point at "everything" | rest at "shit"
+L: rest at start | rest at "we're" -0.3 | g chest at "we're" | g chest at "here" +0.3 | rest at "stop" +0.2 | rest at "some" -0.2 | palm open at "reason" | palm open at cut | rest at cut +0.4
+body: lean 4 from "stop" -0.2 to "everything" +0.4, rise 0.3, fall 0.4
+keys nod: 0 at start | -7 at "Hey" -0.1 | -7 at "here" | 3 at "stop" | -5 at "making" | -5 at "shit" | 5 at "some" | 7 at "reason" +0.4 | 7 at cut
+keys roll: 0 at start | 0 at "look" | 6 at "shit" | 6 at "for" | -7 at "reason" | -7 at cut
+keys head_yaw: 0 at "for" | -18 at "some" | -18 at "reason" | 18 at "reason" +0.35 | 18 at "reason" +0.7 | 4 at cut
+keys lid: 0 at start | 0 at cut
+keys squint: 0.1 at start | 0.1 at cut
+keys shoulders: -12 at start | -14 at "Hey" | -14 at "shit" | -24 at "reason" | -24 at "reason" +0.3 | 14 at "reason" +0.7 | 14 at cut
+idle: roll 1 shifts 81 1.0 1.8
 
-# (his hand arrives a little later than in V2: it went from his waist to his head in one drawing, the note of 23 Dec on the rough version)
+## s2: doom, line 2, lands on "Um"
+row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | the grand pose, chin up; on "Um" it all drops, his head sinks and tilts; hand on heart and a small shake of the head on "wasn't me"; palms up, shoulders up, head on one side on "I didn't do that"
+both: grand at start | grand at "Um" -0.1 | hang fwd at "Um" +0.3 | rest at "Um" +0.75
+R: rest at "that" -0.35 | heart at "wasn't" -0.05 | heart at "me" +0.35 | rest at "didn't" -0.1
+both: rest at "didn't" -0.1 | plead at "do" | plead at "that" +0.6 | rest at cut +0.3
+body: slump 0.6 from "Um" -0.05 over 0.5
+keys nod: -11 at start | -11 at "Um" -0.1 | 11 at "Um" +0.4 | 11 at "that" -0.2 | 2 at "wasn't" | 2 at "me" +0.4 | -4 at "do" | 6 at cut
+keys roll: 0 at start | 0 at "Um" | 7 at "Um" +0.5 | 7 at "that" | -5 at "wasn't" | -5 at "me" +0.4 | 9 at "do" | 9 at cut
+keys head_yaw: 0 at "that" -0.1 | 14 at "that" +0.1 | -14 at "wasn't" +0.1 | 12 at "wasn't" +0.4 | 0 at "me" +0.1
+keys shoulders: -10 at start | -10 at "Um" -0.1 | 14 at "Um" +0.4 | 14 at "me" +0.4 | -22 at "do" | -22 at "that" +0.3 | 8 at cut
+
+## s4: cyclops, line 4, lands on "everything"
+row: 4 "Everything looks flat and cheap and muddy." | irritated clear, sourer at each word | touches his visor on "everything" and looks round; his free hand shows him "flat"; a sour shake of the head on "cheap and muddy", the shoulders giving up on it
+face: irritated slight | irritated clear from "looks" | irritated big from "cheap"
+R: rest at start | visor at "everything" +0.15 | visor at "cheap" | visor at cut | rest at cut +0.4
+L: rest at start | rest at "looks" -0.25 | show at "flat" -0.05 | show at "and" +0.3 | rest at "cheap" +0.35 | rest at cut
+keys head_yaw: 0 at start | 0 at "everything" | -16 at "looks" | -16 at "flat" | 14 at "and" | 14 at "cheap" -0.1 | -12 at "cheap" +0.2 | 12 at "muddy" -0.1 | -9 at "muddy" +0.2 | 0 at "muddy" +0.45
+keys nod: 0 at start | -5 at "everything" | 0 at "flat" | 4 at "cheap" | 10 at "muddy" +0.2 | 10 at cut
+keys roll: 0 at start | 0 at "flat" -0.2 | -6 at "flat" | -6 at "cheap" | 5 at "muddy" | 5 at cut
+keys shoulders: 0 at "cheap" | 12 at "muddy" +0.2 | 12 at cut
+# (his hand arrives a little later than in V2: it went from his waist to his head in one drawing)
+
+## s5: reed, line 5, lands on "millions"
+row: 5 "Only a villain would turn millions..." | smug, more so with each "millions" | chin up, a knowing look on "only a villain"; one hand opens on the first "millions", the other, wider and higher, on the second; leans in on "PlayStation"; points on "cutscene", then a small pleased nod
+face: smug slight | smug clear from "villain" | smug big from "millions and millions" +0.7
+R: rest at start | rest at "millions" +0.35 | out big at "millions and millions" +0.9 | out big at "dollars" +0.1 | rest at "into" +0.1 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
+L: rest at start | rest at "millions" -0.3 | show at "millions" | show at "dollars" +0.1 | rest at "into" +0.2
+body: lean 5 from "playstation" -0.2 to "cutscene" +0.5, rise 0.3, fall 0.3
+keys nod: 0 at start | -8 at "only" | -8 at "villain" | 2 at "would" | -4 at "millions" | -9 at "millions and millions" +0.8 | -9 at "dollars" | 5 at "playstation" | 5 at "cutscene" -0.1 | -6 at "cutscene" +0.2 | 7 at "cutscene" +0.6 | -5 at "cutscene" +0.85 | -5 at cut
+keys roll: 0 at start | 7 at "villain" | 7 at "would" | -6 at "millions" | 7 at "millions and millions" +0.8 | 7 at "dollars" | 0 at "into" | -6 at "cutscene" | -6 at cut
+keys head_yaw: 0 at start | -14 at "villain" | -14 at "would" | 0 at "turn" | -12 at "millions" | 14 at "millions and millions" +0.8 | 14 at "dollars" | 0 at "into"
+keys shoulders: 0 at "millions" -0.2 | -10 at "millions" | -20 at "millions and millions" +0.8 | -20 at "dollars" | 0 at "into"
+
+## s5: yelena, line 5
+row: 5 (listening): behind Reed, in shot | sceptical | turns to Reed as he starts, looks away at the second "millions", back, a scoff on "cutscene"
+face: proud slight | bored clear from "millions and millions" | smug slight from "playstation"
+keys head_yaw: 0 at start | -18 at "villain" | -18 at "millions" +0.3 | 16 at "millions and millions" +0.8 | 16 at "dollars" | -18 at "playstation" | -18 at cut
+gesture: nod from "cutscene" -0.1
+idle: roll 3 shifts 93 0.8 1.4
+
+## s6: doom, line 6, lands on "know"
+row: 6 "I literally don't know what to tell you..." | mask (none) | palms out, shoulders up, a slow shake of the head on "don't know what to tell you"; throws a hand aside at "Disney", everything sinks on "wank"; leans in to gossip on "did you see the trailer"; recoils from "vomit", hands pushing it away; gives up on "carpet"
+both: rest at start | rest at "don't" -0.3 | palms out near at "know" | palms out near at "you" +0.3 | rest at "disney" -0.25
+R: rest at "disney" -0.25 | out big at "disney" +0.1 | out big at "of" | rest at "like" | rest at "mean" -0.3 | jab fist at "trailer" -0.1 | jab at "trailer" | jab at "moana" +0.4 | rest at "it" +0.1
+L: rest at "all" -0.3 | show at "movies" | show at "look" | rest at "wank" +0.1
+both: rest at "looked" | palms out near at "vomit" -0.1 | palms out near at "brown" | rest at "carpet" +0.4
+body: lean 6 from "did" -0.2 to "moana" +0.4, rise 0.3, fall 0.4
+body: lean -5 from "ironed" to "brown" +0.2, rise 0.35, fall 0.4
+keys head_yaw: 0 at start | -13 at "don't" | 13 at "know" | -11 at "what" +0.1 | 9 at "tell" | 0 at "you" | 0 at "disney" -0.2 | 16 at "disney" +0.1 | 16 at "movies" | 0 at "like" | -10 at "wank" +0.2 | 10 at "now" | 0 at "now" +0.3 | 0 at "trailer" -0.2 | 14 at "trailer" | 14 at "moana" | 0 at "moana" +0.4 | 0 at "ironed" | -17 at "vomit" | -17 at "into" +0.2 | 0 at "brown" | 0 at cut
+keys roll: 0 at start | 7 at "know" | 7 at "you" | -6 at "disney" | -6 at "of" | 0 at "look" | 6 at "wank" +0.1 | 6 at "now" +0.2 | -9 at "did" | -9 at "trailer" | 8 at "moana" | 8 at "moana" +0.5 | 0 at "it" | -9 at "vomit" | -9 at "into" | 6 at "carpet" | 6 at cut
+keys nod: 0 at start | -5 at "know" | 4 at "you" | 4 at "disney" -0.2 | -8 at "disney" +0.1 | -8 at "movies" | 11 at "wank" +0.15 | 11 at "now" +0.2 | -2 at "mean" | 6 at "did" | 6 at "trailer" | -6 at "moana" | 0 at "it" | -10 at "vomit" | -10 at "into" | 12 at "carpet" +0.2 | 12 at cut
+keys shoulders: 0 at start | -22 at "know" | -22 at "you" | 0 at "you" +0.4 | -8 at "disney" | -8 at "look" | 18 at "wank" +0.1 | 18 at "now" +0.2 | 0 at "mean" | 0 at "ironed" | -22 at "vomit" | -22 at "into" | 18 at "carpet" +0.2 | 18 at cut
+
+## s7: steve, line 7, lands on "rendered"
+row: 7 "That Mandalorian movie looked like it had been rendered through a warthog corpse." | sceptical, then disgusted | he turns to the heroes on one side, then the other, then faces front with an open palm and a wince on "warthog corpse"
+face: curious clear | irritated slight from "rendered" | irritated big from "warthog"
+keys head_yaw: 0 at start | -20 at "mandalorian" | -20 at "looked" +0.2 | 20 at "had" | 20 at "rendered" | 0 at "through"
+keys nod: 0 at start | -5 at "mandalorian" | 4 at "looked" | -4 at "had" | 0 at "rendered" | 0 at "warthog" | 8 at "corpse" | 8 at cut
+keys roll: 0 at start | 6 at "mandalorian" | 6 at "looked" | -7 at "had" | -7 at "rendered" | 0 at "through" | 8 at "corpse" | 8 at cut
+L: rest at start | rest at "looked" -0.3 | show at "looked" | rest at "had" +0.1 | rest at "rendered" -0.1 | palm open at "warthog" | palm open at cut | rest at cut +0.4
+keys shoulders: 0 at "warthog" -0.2 | -20 at "corpse" | -20 at "corpse" +0.3 | 0 at cut
+idle: roll 1 shifts 81 1.0 1.8
+
+## s8: samw, line 8, lands on "why are you here"
+row: 8 "Then... then why are you here? Why are any of us here?" | hopeful -> lost | leans in to be clever on "then"; the shield sinks on "why are you here"; looks to one side, then the other on "why are any of us here"; his shoulders drop and he looks down
+face: hopeful clear | curious clear from "why are you" | sad clear from "why are any"
+L: shield up at start | shield up at "why are you" -0.2 | rest at "why are you" +0.5
+body: lean 4 from "then" to "why are you" +0.5, rise 0.4, fall 0.6
+keys head_yaw: 0 at start | 8 at "then" | -6 at "why are you" -0.3 | 0 at "why are you" | 0 at "why are any" -0.2 | -20 at "why are any" +0.1 | -20 at "any" +0.15 | 20 at "us" | 20 at "us" +0.4 | 0 at "us" +0.7 | 0 at cut
+keys nod: -6 at start | -6 at "then" +0.5 | 3 at "why are you" | 3 at "why are any" -0.2 | -4 at "why are any" | -4 at "us" +0.3 | 11 at "us" +0.8 | 11 at cut
+keys roll: 0 at start | 7 at "then" +0.2 | -6 at "why are you" | -6 at "why are any" -0.3 | 0 at "why are any" | 0 at "us" | 6 at "us" +0.7 | 6 at cut
+keys shoulders: -8 at start | -8 at "why are you" | 4 at "why are you" +0.8 | 4 at "us" | 20 at "us" +0.7 | 20 at cut
+
+## s9: doom, line 9, lands on "terrible"
+row: 9 "I could not tell you. The script is fucking terrible." | mask (none) | both arms thrown up, head back and shaking, on "could not tell you"; leans in on "the script"; the arms drop and slap his sides on "terrible", the head with them
+both: rest at start | arms up at "could" | arms up at "script" | slap at "terrible" | slap at cut | rest at cut +0.3
+body: dip 0.5 from "terrible" -0.05 to "terrible" +0.25, rise 0.08, fall 0.3
+keys nod: 0 at start | -11 at "could" | -11 at "you" | 3 at "script" | -4 at "fucking" | 13 at "terrible" +0.05 | 13 at "terrible" +0.5 | 6 at cut
+keys head_yaw: 0 at start | -14 at "could" | 14 at "not" | -12 at "tell" | 0 at "you" +0.1
+keys roll: 0 at start | 0 at "the" | 7 at "script" | -7 at "fucking" | 0 at "terrible" | 0 at "terrible" +0.4 | 7 at "terrible" +0.8 | 7 at cut
+keys shoulders: 0 at start | -18 at "could" | -18 at "script" | 16 at "terrible" | 16 at cut
+
+## s10: thor, line 10, lands on "really"
+row: 10 "The script is really terrible, you guys." | defeated | an open hand out to the team on "script", a shake of the head on "really terrible"; turns to the others on "you guys", then sinks; the lightning dies
+face: defeated slight | sad clear from "really" | defeated clear from "guys"
+R: rest at start | rest at "script" -0.35 | g shrug at "script" +0.1 | g shrug at "terrible" | rest at "guys" +0.5
+keys head_yaw: 0 at start | 0 at "is" | -16 at "really" | 16 at "really" +0.25 | -14 at "terrible" | -20 at "you" | -20 at "guys" +0.5 | 18 at "guys" +1.0 | 18 at "guys" +1.8 | 0 at cut
+keys nod: 0 at start | -4 at "script" | 4 at "really" | 6 at "terrible" | 0 at "you" | 12 at "guys" +0.7 | 12 at cut
+keys roll: 0 at start | 5 at "script" | -6 at "terrible" | 6 at "guys" | 6 at cut
+body: slump 0.8 from "terrible" over 0.8
+keys shoulders: -6 at start | -6 at "script" | 4 at "really" | 20 at "terrible" +0.4 | 20 at cut
+
+## s10: reed, line 11, lands on "so"
+row: 11 "Literally so bad." | sheepish | turns to Thor as he speaks, then back: his hand flung out on "literally", a big nod on "so bad", then sinks with the rest
+face: sheepish slight | sad slight from "literally" | sheepish clear from "bad"
+L: rest at start | rest at "literally" -0.4 | palm wide at "literally" | palm wide at "bad" | palm wide at "bad" +0.2 | rest at cut
+keys head_yaw: 0 at start | 0 at "literally" -1.9 | -20 at "literally" -1.4 | -20 at "literally" -0.2 | 0 at "literally" +0.1 | 0 at cut
+keys nod: 0 at "literally" -0.2 | -7 at "literally" | 11 at "so" | -2 at "bad" -0.05 | 11 at "bad" +0.2 | 9 at cut
+keys roll: 0 at "literally" -0.2 | 7 at "literally" | 0 at "so" | 0 at "bad" | 6 at cut
+keys shoulders: 0 at "bad" | 18 at "bad" +0.5 | 18 at cut
+
+## s11: doom, line 12, lands on "fuck"
+row: 12 "Fuck this. Let's go on a rollercoaster." | mask (none) | he waves it all away, turning his head from it; a beat; the head comes up: an idea; arms open, up on his toes with it
+R: rest at start | wave in at "fuck" -0.1 | wave out at "this" +0.1 | rest at "let's" +0.1 | arms open at "rollercoaster" | arms open at "rollercoaster" +1.2
+L: rest at start | rest at "let's" +0.1 | arms open at "rollercoaster" | arms open at "rollercoaster" +1.2
+body: lean 4 from "let's" -0.2 to "rollercoaster" -0.1, rise 0.3, fall 0.3
+keys head_yaw: 0 at start | -10 at "fuck" | 18 at "this" | 18 at "this" +0.4 | 0 at "let's" | -10 at "go" | 0 at "rollercoaster"
+keys nod: 4 at start | 8 at "fuck" | -4 at "this" | 8 at "this" +0.5 | -5 at "let's" +0.05 | 3 at "on" | -12 at "rollercoaster" +0.15 | -12 at cut
+keys roll: 0 at start | -7 at "fuck" | 7 at "this" | 0 at "let's" -0.1 | -9 at "go" | 9 at "rollercoaster" +0.2 | 0 at cut
+keys shoulders: 14 at start | 14 at "fuck" | 4 at "this" | 14 at "this" +0.5 | -8 at "let's" | -22 at "rollercoaster" +0.1 | -14 at cut

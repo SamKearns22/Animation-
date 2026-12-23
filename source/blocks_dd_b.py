@@ -196,7 +196,7 @@ def cuff(S, G, path, rr, m, a, b, col, w=.9, grow=.003, sd=None):
     a, b = [q if q > 0 else L[-1] + q for q in (a, b)]
     s = np.linspace(a, b, 7)
     p = np.stack([np.interp(s, L, path[:, j]) for j in (0, 1)], 1)
-    S.shape(S.tube(p, np.interp(s, L, rr) + grow * k, start=False), col, w)
+    S.shape(S.tube(p, np.interp(s, L, rr) + (grow if not sd else .012) * k, start=False), col, w, clip=m if sd else None)      # right across the arm, however wide it is drawn there
 
 
 def stand(S, G, col, top=.548, low=.468, spread=1.32, w=1., ribs=None):

@@ -6,7 +6,9 @@ MAP
   WHO, who_of() ........ which kit person draws each hero (dd_* once their group has landed, the kit's Thor until then); python3 ... who prints it
   face_ex() ............ V2's face for this moment (lips on Sam's takes, feeling, blink) in the traced head's own words
   Place ................ where a person stands in the picture: V2's units (neck at 0, y down) to dots; the crown and the soles are where V2 has them
-  posed() .............. V2's joints (arms, stance, lean, glance) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
+  _moves(), lips() ..... this look's own acting (story/dumbsday-v2-flat-moves.txt over V2's file); lips from the sounds of the words (blocks_speech)
+  melt(), given_way() .. the line-up's hero poses giving way on "terrible"
+  posed() .............. V2's joints (arms, stance, lean, glance: the head turns up to HEAD_TURN) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
   draw_flat() .......... the kit's person on V2's picture (only the dots they cover change); returns where the hands and joints came out
   hero(), doom() ....... one person at their mark, with what they hold laid over the circle hand (hammer, shield, staff, pistol, rings, lightning, tail)
   coaster_frame() ...... V2's ride with all eleven seated as flat people
@@ -165,6 +167,7 @@ def _turned(v, yaw):
     return np.array([x * math.cos(a) + z * math.sin(a), -y, -x * math.sin(a) + z * math.cos(a)])
 
 
+HEAD_TURN = 18.                                    # the most a flat head turns to look at someone (rule 38 allows 25; looked at on five people and Doom, 23 Dec)
 SIDE_ON = 55.
 TILT = .14                                         # V2 looks a little down on its people: a hand held out to us sits lower
 AT_FACE = {'cyclops': {'R': (168., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
@@ -189,6 +192,33 @@ def _bring(G, sd, to):
     G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - K.unit(H - E) * r
 
 
+# ---- the line-up's hero poses, and how they give way when Thor says it ("the whole team's poses melting": the beat sheet, shot 9)
+MELT = dict(steve=-.35, cyclops=.10, nightcrawler=.30, gambit=.45, yelena=.20, shangchi=.55, samw=.40, mystique=.75, reed=.05)      # seconds after "terrible", each in their own time
+MELT_LOW = dict(gambit=.45, nightcrawler=.35, samw=.8)            # how far, where the pose is held by something (the staff, a hand near the ground, the shield)
+
+
+def melt(who, t):
+    if D.act_of(t) != 's10' or who not in MELT:
+        return 0.
+    a = D.word_at(10, 'terrible') + MELT[who]
+    return MELT_LOW.get(who, 1.) * D._AC.ease(float(np.clip((t - a) / .7, 0, 1)))
+
+
+def given_way(j, j0, w):
+    """The action pose j with its arms w of the way to those of j0 (just standing), the back straightening out of its fighting lean and the shoulders dropped. The feet stay planted."""
+    j = dict(j)
+    for v2 in 'LR':
+        for a in ('el', 'wr'):
+            j[a + v2] = tuple(np.array(j[a + v2], float) * (1 - w) + (np.array(j0[a + v2], float)) * w)
+    d = 22. * w
+    for v2 in 'LR':
+        for a in ('sh', 'el', 'wr'):
+            q = np.array(j[a + v2], float)
+            j[a + v2] = (q[0], q[1] + d * (a == 'sh' or 1), q[2])
+    j['nod'] = j.get('nod', 0.) + 6. * w
+    return j
+
+
 def at_face(j, v2):
     """How far a hand on its way to the head has come, 0 to 1."""
     return float(np.clip((230. - j['wr' + v2][1]) / 330., 0, 1))
@@ -206,9 +236,11 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
     u, bob = pl.unit, float(j.get('bob', 0.)) + .5 * float(j.get('dip', 0.))
     f['root'] = np.array([0., crown(kw)[1] - bob * u, 0.])
     lean = float(np.clip(j.get('lean', 0.), -12, 36))
-    for b, q in (('pelvis', .25), ('abdomen', .7), ('chest', 1.), ('neck', .8)):
-        f['R'][K.B[b]] = K.Rx(lean * q)
-    f['R'][K.B['head']] = K.Rz(-float(j.get('head_roll', 0.))) @ K.Rx(float(np.clip(j.get('nod', 0.), -14, 14)))
+    roll = float(np.clip(j.get('head_roll', 0.), -16, 16))
+    low_ = float(np.clip((np.mean([j['sh' + q][1] for q in 'LR']) - 60.) / 26., 0, 1)) if not seated else 0.      # shoulders dropped: 0 to 1
+    for b, q, z in (('pelvis', .25, .0), ('abdomen', .7, .22), ('chest', 1., .40), ('neck', .8, .55)):            # the whole trunk goes with a tilt of the head, not the head alone
+        f['R'][K.B[b]] = K.Rz(-roll * z) @ K.Rx(lean * q)
+    f['R'][K.B['head']] = K.Rz(-roll) @ K.Rx(float(np.clip(j.get('nod', 0.) + 5. * low_, -14, 14)))
     f['ex'] = ex or {}
     for v2, sd in SIDE.items():
         sg = K.SG[sd]
@@ -216,7 +248,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         for bone, d in (('uarm', el - sh), ('farm', wr - el)):
             i = K.B[bone + sd]
             f['R'][i] = K.between(f['R'][i] @ np.array([sg, 0., 0.]), _turned(d, yaw)) @ f['R'][i]
-        f['shrug'] = dict(f.get('shrug', {}), **{sd: float(np.clip((60. - sh[1]) * u, 0, .05))})
+        f['shrug'] = dict(f.get('shrug', {}), **{sd: float(np.clip((60. - sh[1]) * u, -.045, .05))})
         J = K.joints(kw, f)
         if seated:
             f['R'][K.B['thigh' + sd]] = K.Rz(sg * 6) @ K.Rx(-84)
@@ -230,7 +262,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(5., bob * .04)))
     if view != 'front':
         f['R'] = np.einsum('ij,njk->nik', K.Ry(FL.VIEWS[view]), f['R'])
-    p = dict(view=view, turn=0., pivot=f['root'], head=0, look=0.)
+    p = dict(view=view, turn=0., pivot=f['root'], head=float(np.clip(.9 * (hy or 0.), -HEAD_TURN, HEAD_TURN)) if view == 'front' and not seated else 0, look=0.)
     G = FL.flat(kw, f, p)
     low = float(np.clip((bob - 30.) / 30., 0, 1)) if view == 'front' and not seated else 0.
     if low:                                        # a low stance has a clear knee: the thigh out to it, the shin nearly straight down to a flat foot
@@ -247,9 +279,12 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
             _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * up)
-    if who in GUARD and bob > 50 and view == 'front':
+    up_ = float(np.clip((330. - max(j['wr' + q][1] - j['sh' + q][1] for q in 'LR')) / 150., 0, 1)) if who in GUARD else 0.   # his guard comes down with his arms
+    if who in GUARD and bob > 50 and view == 'front' and up_:
         for sd in 'LR':
+            was = G['el' + sd], G['hand' + sd]
             e, h = (G['sh' + sd] + np.array([K.SG[sd] * x, y]) * u for x, y in GUARD[who])
+            e, h = was[0] + (e - was[0]) * up_, was[1] + (h - was[1]) * up_
             G['el' + sd], G['hand' + sd], G['wr' + sd] = e, h, h - K.unit(h - e) * K.hand_r(s) * G['k'] * .72
     for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
         w = at_face(j, v2)
@@ -483,8 +518,14 @@ def hero(who, t, cam):
             j, hy = D.action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in D.LINES), lens=lens, body=yaw)
             yaw += D.ACTION[who][0]
             first += D.ACTION[who][0]
-        if who == 'samw' and shot == 'samw':
-            j = D._shield_up(j)
+        w = melt(who, t)
+        if w and shot == 'L':
+            j = given_way(j, D.pose_of(who, t, sp)[0], w)
+        if who == 'samw' and shot == 'samw':                          # the shield sinks as his confidence does (the beat sheet: "shield lowers a little"): it did not move at all
+            j2, j3 = D._shield_up(j), dict(j)
+            D.V.arm_to(j3, 'L', (-40., 330., 130.), 'down', 'fist')
+            w = D._AC.ease(float(np.clip((t - D.word_at(8, 'why') - .1) / 1.1, 0, 1)))
+            j = dict(j2, **{a + 'L': tuple(np.array(j2[a + 'L'], float) * (1 - w) + np.array(j3[a + 'L'], float) * w) for a in ('el', 'wr')})
         kw = who_of(who)
         pl = Place(kw, Xf, Yf, s, who)
         if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:

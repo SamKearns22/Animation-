@@ -135,7 +135,7 @@ def flat(who, f, p):
             G['sh' + sd] = sh[0] + [np.clip((J['sh' + sd][0] - sh[0][0]) * .8, -.07, .07), np.clip(lift, -.02, .09)]
             G['hip' + sd] = pt(J['P']) + [np.clip((J['hip' + sd][0] - J['P'][0]) * .6, -.03, .03), 0]
         else:
-            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k + [0, np.clip(lift, -.02, .09)]
+            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k + [0, np.clip(lift, -.045, .09)]
             G['hip' + sd] = pt(J['P']) + [o * sg * s['hipx'] * k, 0]
         for a, b, c, L1, L2, e in (('sh', 'el', 'wr', s['uarm'], s['farm'], 0), ('hip', 'kn', 'an', s['thigh'], s['shin'], 1)):
             G[b + sd], G[c + sd] = _limb(G, sd, a, b, c, L1 * k, L2 * k, e)
@@ -1152,7 +1152,9 @@ def _arm(S, G, sd):
         hide = S.disc(Sh + [0, -.004 * k], (.094 + (s.get('seam', SEAM) - .094) * hang) * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         if lift > 0:
             hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
-        U = _close(m | G['torso'], .10 * k * S.px)
+        i_e = int(np.argmin(np.linalg.norm(path - E, axis=1)))
+        folded = lift > 0 and Wr[1] > E[1] - .06 * k and np.linalg.norm(G['hand' + sd] - Sh) < .30 * k      # a raised arm bent back to the head: only the upper arm grows out of the shoulder
+        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], .10 * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
         inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
             U0, U = U, _shoulder(S, G, Sh, path, rr, U)
