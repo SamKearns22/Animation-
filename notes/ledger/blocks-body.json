@@ -1,0 +1,937 @@
+{
+ "film": "blocks-body",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-23",
+   "chat": "1ed41dcb",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.58,
+   "src": "estimate",
+   "sid": "session_01J1JB7VkUwuucLR8C4PaSWF",
+   "steps": 61,
+   "hist_k": 393,
+   "kinds": {
+    "film-file search": 2.9,
+    "tool search": 10.1,
+    "whole-file .py read": 4.9,
+    "page.py": 0.5,
+    "renders": 20.0,
+    "pictures": 12.4,
+    "reading notes": 0.4,
+    "git and saving": 0.3,
+    "app tools (chats, files sent)": 0.6,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "running checks and tools": 2.1,
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 3.8,
+    "messages and reminders": 2.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 24,
+    "whole-file .py read": 7,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 12,
+    "pictures": 31,
+    "other": 15
+   },
+   "split": {
+    "usd": 9.4322,
+    "total": 9.4322,
+    "floor_k": 45,
+    "blocks": {
+     "Claude's words": 42.6,
+     "new writes": 29.5,
+     "carried history": 21.3,
+     "start-up floor": 6.5
+    },
+    "origins": {
+     "Claude's words": 64.9,
+     "result: tool search": 12.4,
+     "result: pictures": 8.7,
+     "start-up floor": 6.5,
+     "messages and reminders": 5.0,
+     "result: other": 1.7,
+     "result: renders": 0.3,
+     "result: whole-file .py read": 0.2,
+     "result: page.py": 0.2,
+     "result: film-file search": 0.1
+    },
+    "named": {
+     "writing code": 45.8,
+     "thinking": 15.4,
+     "looking at pictures": 8.7,
+     "start-up reading (rules, tools, first files)": 6.5,
+     "reading kit code": 5.5,
+     "our hooks (start-up, checks after each step)": 4.5,
+     "small shell commands (listing, moving, copying)": 4.0,
+     "reading notes": 2.7,
+     "commands": 2.0,
+     "writing notes": 1.0,
+     "running checks and tools": 0.9,
+     "start-up and handover tools": 0.9,
+     "messages to Sam": 0.5,
+     "the app's notices and reminders": 0.4,
+     "git and saving": 0.4,
+     "renders": 0.3,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.2,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 12,
+    "work_pct": 0.36,
+    "reads": [
+     [
+      "notes/learn/horse-gallop/README.md",
+      4.9,
+      0.0898
+     ],
+     [
+      "/tmp/w/six_s.jpg",
+      1.6,
+      0.0289
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0193
+     ],
+     [
+      "notes/building-blocks.md",
+      0.9,
+      0.0169
+     ],
+     [
+      "notes/blocks-body.md",
+      0.9,
+      0.0169
+     ],
+     [
+      "/home/user/Animation-/source/paperlook.py",
+      1.0,
+      0.0158
+     ]
+    ],
+    "base_pct": 5.2
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 2
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 1,
+     "shared:dancer.py": 2,
+     "shared:dance_moves.py": 1,
+     "other": 16,
+     "shared:house_look.py": 1,
+     "shared:blocks_moves.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git branch -a | head -20; git fetch origin claude/cre",
+      "",
+      9881
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/learn/horse-gallop notes/audit-22-dec.md",
+      "bod\\|movement\\|walk",
+      "",
+      4191
+     ],
+     [
+      4,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "git show origin/claude/birthday2-chat1:source/dancer.py | sed -n '60,560p' # all",
+      "",
+      24128
+     ],
+     [
+      5,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "git show origin/claude/birthday2-chat1:source/dancer.py | sed -n '560,1000p' # a",
+      "",
+      22364
+     ],
+     [
+      6,
+      "other",
+      "shared:dance_moves.py",
+      "source/dancer_raster.c notes/learn/horse-gallop/README.md source/dance_moves.py",
+      "git show origin/claude/birthday2-chat1:source/dancer_raster.c; cat notes/learn/h",
+      "",
+      19672
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "mediapipe|torch|onnx|numba|scipy|numpy|yt|mujoco|pybullet",
+      "",
+      688
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "muybridge",
+      "",
+      1658
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w; for u in https://mocap.cs.cmu.edu http://mocap.cs.cmu.edu/subjects/16",
+      "",
+      1661
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "\ncurl -sL -m 30 ",
+      "",
+      7083
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "fall|trip|stumbl|get up|getting up|climb|throw|pitch|spin|lift|pick up|box|shove",
+      "",
+      13472
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "^1(2[4-9]|3|4)[0-9]_[0-9]+.*(fall|trip|stumbl|get up|getting|climb|throw|pitch|s",
+      "",
+      5084
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))",
+      "",
+      870
+     ],
+     [
+      21,
+      "other",
+      "shared:house_look.py",
+      "/home/user/Animation-/source/house_look.py",
+      "head -c 600 /tmp/mocap/143_02.fbx | xxd | head -20; sed -n 25,75p /home/user/Ani",
+      "",
+      2662
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "^\tModel:\\|^    Model:\\|Model: \\",
+      "",
+      4674
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "cd /tmp/mocap; sed -n 217,250p 143_02.fbx | cat -A | cut -c1-120",
+      "",
+      1874
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "Pose::\\|PoseNode\\|Deformer\\|TransformLink",
+      "",
+      2983
+     ],
+     [
+      31,
+      "film",
+      "after show",
+      "/home/user/Animation-/source/blocks_engine.c source/blocks_body.py source/house_",
+      "^def ",
+      "",
+      1872
+     ],
+     [
+      43,
+      "film",
+      "after show",
+      "source/blocks_moves.py source/blocks_body.py source/blocks_*",
+      "Foot",
+      "",
+      1551
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      " ",
+      "",
+      7135
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "fall|stumbl|wrestl|throw|heav|turning|rising|ground|box|strik|kick|lift|climb|ca",
+      "",
+      6577
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "; ls -la b.pdf; which pdftoppm pdftotext; for p in $(seq 1 146); do t=$(pdftotex",
+      "",
+      144
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "source/blocks_*",
+      "^(142|131|132|135|134|05|141|143|128|127|126)_",
+      "",
+      7624
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "^(142|143|138|125|124|133|15|144)_",
+      "",
+      3717
+     ],
+     [
+      63,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/blocks_reel.py source/blocks_moves.npz",
+      ": (",
+      "",
+      1197
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/w/clips | head -30; cp /tmp/w/a.jpg /tmp/w/acting.jpg",
+      "",
+      310
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git|python3",
+      "",
+      768
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "cd3eec32",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.7,
+   "src": "estimate",
+   "sid": "session_01J1JB7Ymr8tXYg11cSZopSM",
+   "steps": 50,
+   "hist_k": 327,
+   "kinds": {
+    "film-file search": 6.5,
+    "tool search": 13.5,
+    "whole-file .py read": 2.7,
+    "page.py": 1.0,
+    "renders": 10.1,
+    "pictures": 14.9,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "running checks and tools": 3.3,
+    "reading chat records": 0.1,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 35.3,
+    "start-up reading": 6.4,
+    "messages and reminders": 4.7
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 32,
+    "whole-file .py read": 7,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 14,
+    "pictures": 27,
+    "other": 15
+   },
+   "split": {
+    "usd": 6.207,
+    "total": 6.207,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 36.4,
+     "Claude's words": 32.2,
+     "carried history": 22.9,
+     "start-up floor": 8.5
+    },
+    "origins": {
+     "Claude's words": 47.2,
+     "result: tool search": 16.3,
+     "result: pictures": 10.1,
+     "start-up floor": 8.5,
+     "result: film-file search": 7.0,
+     "messages and reminders": 6.3,
+     "result: whole-file .py read": 2.6,
+     "result: page.py": 0.8,
+     "result: renders": 0.6,
+     "result: other": 0.5
+    },
+    "named": {
+     "writing code": 28.4,
+     "reading kit code": 14.2,
+     "thinking": 12.2,
+     "looking at pictures": 10.1,
+     "start-up reading (rules, tools, first files)": 8.5,
+     "reading film code": 6.6,
+     "our hooks (start-up, checks after each step)": 5.6,
+     "commands": 3.5,
+     "reading notes": 2.5,
+     "start-up and handover tools": 2.0,
+     "writing notes": 1.9,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "messages to Sam": 0.9,
+     "running checks and tools": 0.7,
+     "renders": 0.7,
+     "the app's notices and reminders": 0.5,
+     "helper and chat prompts": 0.2,
+     "background-job notices": 0.2,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 15,
+    "work_pct": 0.45,
+    "reads": [
+     [
+      "source/blocks_body.py",
+      12.0,
+      0.185
+     ],
+     [
+      "source/blocks_moves.py",
+      8.6,
+      0.1357
+     ],
+     [
+      "source/blocks_reel.py",
+      7.4,
+      0.1169
+     ],
+     [
+      "source/blocks_duel.py",
+      4.4,
+      0.0692
+     ],
+     [
+      "source/blocks_mocap.py",
+      3.9,
+      0.0601
+     ],
+     [
+      "notes/blocks-seeing.md",
+      1.7,
+      0.0264
+     ],
+     [
+      "notes/blocks/blind/sheet-1.jpg",
+      1.6,
+      0.0263
+     ],
+     [
+      "notes/blocks/blind/sheet-2.jpg",
+      1.6,
+      0.0263
+     ],
+     [
+      "/tmp/w/ab.png",
+      1.7,
+      0.0247
+     ],
+     [
+      "/tmp/w/laughs.jpg",
+      1.6,
+      0.0235
+     ],
+     [
+      "notes/blocks-body.md",
+      1.4,
+      0.0228
+     ],
+     [
+      "source/blocks_scene.py",
+      0.8,
+      0.0125
+     ],
+     [
+      "notes/blocks/blind/key-open-last.json",
+      0.6,
+      0.0103
+     ],
+     [
+      "source/handover.py",
+      0.6,
+      0.0103
+     ],
+     [
+      "notes/building-blocks.md",
+      0.6,
+      0.0103
+     ]
+    ],
+    "base_pct": 6.5
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 6,
+     "miss": 0,
+     "after show": 2
+    },
+    "other": {
+     "other": 8,
+     "shared:handover.py": 3,
+     "shared:blocks_reel.py": 7,
+     "shared:blocks_duel.py": 2,
+     "shared:blocks_moves.py": 2,
+     "film notes": 5,
+     "shared:blocks_mocap.py": 2,
+     "shared:blocks_scene.py": 2,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "notes/blocks notes/blocks/blind",
+      "git status -sb | head -5; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      1523
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "notes/blocks/blind/key-open-last.json source/handover.py notes/building-blocks.m",
+      "cat > /tmp/guesses.txt <<'E' 1 heavy man dancing at a party (arms up, sways, bow",
+      "",
+      10122
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01J1JB7VkUwuucLR8C4PaSWF --film blocks-",
+      "",
+      651
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/blocks_* notes/blocks/*",
+      "wc -l source/blocks_* ; ls -la notes/blocks/*; for f in blocks_body blocks_moves",
+      "",
+      4596
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/cd3eec32-9a9c-5846-a1ba-3d3dc43fdec7/tas",
+      "",
+      1
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py",
+      "sed -n 120,330p source/blocks_reel.py # all",
+      "",
+      12815
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py",
+      "sed -n 330,529p source/blocks_reel.py # all",
+      "",
+      10938
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_duel.py",
+      "source/blocks_duel.py",
+      "sed -n 120,305p source/blocks_duel.py # all",
+      "",
+      11422
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "sed -n 120,330p source/blocks_moves.py # all",
+      "",
+      10772
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "sed -n 330,715p source/blocks_moves.py # all",
+      "",
+      18420
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "handover|push",
+      "",
+      4556
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "notes/blocks-body.md source/blocks_body.py source/blocks_scene.py",
+      "startled, recoils, then walks on; could be pushed or hit",
+      "",
+      6431
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/blocks-seeing.md",
+      "git log --all --oneline -12 --format='%h %an %ar %s'; head -40 notes/blocks-seei",
+      "",
+      6778
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "source/blocks_body.py",
+      "sed -n 121,270p source/blocks_body.py; echo -----; sed -n 383,406p source/blocks",
+      "",
+      12001
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/blocks_body.py",
+      "sed -n 622,860p source/blocks_body.py # all",
+      "",
+      13852
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "source/blocks_body.py",
+      "sed -n 271,342p source/blocks_body.py; echo; sed -n 542,621p source/blocks_body.",
+      "",
+      15056
+     ],
+     [
+      22,
+      "other",
+      "shared:blocks_mocap.py",
+      "source/blocks_mocap.py",
+      "cat source/blocks_mocap.py | head -60; curl -sS -m 40 -I https://archive.org/dow",
+      "",
+      11743
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/blocks_body.py source/blocks_moves.py source/blocks_reel.py source/blocks",
+      "cat > /tmp/push.sh <<'E' #!/bin/bash # /tmp/push.sh \"message\": commit blocks wor",
+      "",
+      976
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      " | python3 -c ",
+      "",
+      2442
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/blocks-body claude/create-claude-md-oe8z4g; git log -",
+      "",
+      249
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_mocap.py",
+      "source/blocks_mocap.py",
+      " -o {}.fbx'\nls -la $(for n in ",
+      "",
+      4028
+     ],
+     [
+      35,
+      "film",
+      "before show",
+      "source/blocks_engine.c source/blocks_body.py",
+      "ink",
+      "",
+      7550
+     ],
+     [
+      53,
+      "other",
+      "shared:blocks_duel.py",
+      "source/blocks_duel.py source/blocks_reel.py",
+      "tall=2.8",
+      "",
+      339
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "source/blocks_duel.py source/blocks_extras.py story/blocks-body-page.md story/bl",
+      "sed -i \"s/y = np.full(n, d\\['tall'\\] \\* .40)/y = np.full(n, d['tall'] * (.36 if ",
+      "",
+      488
+     ],
+     [
+      56,
+      "other",
+      "shared:blocks_scene.py",
+      "source/blocks_scene.py",
+      "sed -n 60,205p source/blocks_scene.py # all",
+      "",
+      5704
+     ],
+     [
+      57,
+      "other",
+      "shared:blocks_scene.py",
+      "source/blocks_scene.py source/places.py",
+      "class LevelCam",
+      "",
+      16446
+     ],
+     [
+      60,
+      "film",
+      "after show",
+      "source/mouths.py source/blocks_body.py story/blocks-scene-people.txt",
+      "^SHAPES\\|^[A-Z_]* = ",
+      "",
+      4703
+     ],
+     [
+      70,
+      "other",
+      "film notes",
+      "notes/building-blocks.md",
+      "git fetch -q origin claude/create-claude-md-oe8z4g; git log --oneline HEAD..orig",
+      "",
+      1100
+     ],
+     [
+      75,
+      "other",
+      "film notes",
+      "notes/blocks/results-B.md",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -3; git",
+      "",
+      4737
+     ],
+     [
+      78,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py",
+      "(timeout 115 python3 source/blocks_reel.py clip /tmp/clips sad joy fear laugh sl",
+      "",
+      136
+     ],
+     [
+      79,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py source/blocks_duel.py",
+      "(timeout 115 python3 source/blocks_reel.py clip /tmp/clips trip trip+1 & timeout",
+      "",
+      661
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/blocks/body",
+      "^ ",
+      "",
+      556
+     ],
+     [
+      86,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py notes/blocks/pictures/six-feelings.jpg notes/*ledger* stor",
+      "blocks",
+      "",
+      4639
+     ],
+     [
+      87,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_*.py source/blocks_reel.py",
+      "git diff --stat | tail -8; for f in source/blocks_*.py; do python3 -m py_compile",
+      "",
+      1182
+     ],
+     [
+      93,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py notes/blocks/body notes/blocks/body/3-hard-moves.mp4",
+      "timeout 60 python3 source/blocks_reel.py clip /tmp/clips ball && timeout 118 pyt",
+      "",
+      228
+     ],
+     [
+      94,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger/blocks-body.md .claude/hooks",
+      "sed -n '/BOXES\\|appcost/p' source/ledger.py | head -12; sed -n 1,20p notes/ledge",
+      "",
+      2742
+     ],
+     [
+      96,
+      "other",
+      "film notes",
+      "notes/building-blocks.md notes/blocks/results-seeing.md",
+      "git fetch -q origin claude/create-claude-md-oe8z4g; git show origin/claude/creat",
+      "",
+      1629
+     ],
+     [
+      98,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status -s | head -5; (timeout 600 python3 source/handover.py end --film bloc",
+      "",
+      476
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "notes/blocks/results-body.md notes/building-blocks.md",
+      "cost|% of a week",
+      "",
+      320
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "EXTRA=\"notes/logs/handover-end.log\" timeout 110 /tmp/push.sh \"Handover log: body",
+      "",
+      16
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}

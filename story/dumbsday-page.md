@@ -328,6 +328,297 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 10: SUBS_IN_PICTURE (data)
 - 13: `caption_at` 
 
+## dumbsday_v2.py (1099 lines)
+- 57: HERE (data)
+- 76: NAME (data)
+- 77: HAS (data)
+- 78: TITLE (data)
+- 79: TITLE_AT (data)
+- 81: CAST (data)
+- 82: HEROES_ALL (data)
+- 83: LOOKS_AT (data)
+- 84: FAMOUS (data)
+- 86: CUT_RESTS_OK (data)
+- 89: LINES (data)
+- 115: SHOT_CAMS (data)
+- 119: `_take_len` 
+- 131: `shot_layout` Each line's start and end and each shot's span, from the takes' lengths (frame-rounded cuts).
+- 147: SHOTS (data)
+- 152: BENCHMARK (data)
+- 166: SHOT_CAST (data)
+- 171: DUR (data)
+- 172: THUMP (data)
+- 173: HOOK (data)
+- 174: SUBS_IN_PICTURE (data)
+- 175: PIECE_FIX (data)
+- 176: KEEP_CLEAR (data)
+- 177: PROP_SIZES (data)
+- 178: OUTFIT (data)
+- 179: HEIGHTS (data)
+- 181: ALLOWED_CONTACTS (data)
+- 184: HANDS_OK (data)
+- 185: ALLOWED_POPS (data)
+- 186: SET_EXCLUDE (data)
+- 187: TOUCHES (data)
+- 188: FREE_MOVES (data)
+- 189: RESTS (data)
+- 190: SOUND_SOURCES (data)
+- 196: EFFECTS (data)
+- 197: JOKE_PROPS (data)
+- 198: ORDER_SWAPS (data)
+- 205: NECK_Y (data)
+- 206: PX_M (data)
+- 207: XS (data)
+- 208: BLACK_AT (data)
+- 214: `heard` The words of line ln as heard in its take, [(start, end, word)] in film seconds, or None (no take).
+- 224: `SPOKEN` The words as said, for the lips (Sam's 'PlayStation 2' is said 'two'; the subtitle keeps his figure).
+- 229: `_hidden` (first, last) letter index (last exclusive) of the middle of swear w that the bleep covers: the first letter a
+- 237: `_starred` Each swear with its middle starred, as the bleep covers it: w**k, s**t, f***ing, f**k (turd is never starred: 
+- 252: `_set_bleeps` 
+- 258: `_lips` 
+- 265: TRACK (data)
+- 266: BLINKS (data)
+- 269: `shot_of` 
+- 273: `cam_for` The shot's camera from the plan (dumbsday_v2_plan.CAMS, through dumbsday_v2_set.cam); the coaster shot's is th
+- 288: SWEEP (data)
+- 293: `sweep_cam` Shot 1's camera: plan cam L moved in along its own line of sight, eased over the shot (a slow push, never a
+- 316: ACT_ID (data)
+- 317: ACT_SPAN (data)
+- 318: T (data)
+- 323: `act_of` 
+- 327: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its
+- 355: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit).
+- 368: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
+- 382: `look_at` The moves kit's listening seam (Dumbsday lessons 4): the head yaw, in the units the moves file's
+- 403: `_acting_side` 
+- 416: _MOVES (data)
+- 419: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
+- 431: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
+- 438: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
+- 453: `_at` 
+- 461: ACTION (data)
+- 472: KNEEL (data)
+- 473: NO_AIM (data)
+- 474: WIDE_OF (data)
+- 475: WIDE (data)
+- 484: GUARD (data)
+- 494: ON_HEAD (data)
+- 496: HEADK (data)
+- 497: _ARMS_KEPT (data)
+- 500: `_aim` A body-frame offset turned rel degrees about the vertical, towards where a head turned rel from the body looks
+- 508: `_aim_world` A world direction turned deg degrees about the vertical.
+- 514: `action_pose` The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept). lens: the view yaw 
+- 563: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
+- 575: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
+- 665: `_shield_up` Sam Wilson's close-up (Sam's note on animatic 5, the critique: "shield up", it sat at his hip): his shield arm
+- 675: `ring_level` Shang-Chi's ten rings (0-1): glowing as his habit (moves s1: "wrist rings glow"), a slow breath of light,
+- 684: `ring_glow` Shang-Chi's rings glowing on both forearms (Sam, 19 Dec: "Shang-Chi's ring glow"): a soft gold-orange haze
+- 715: NC_BLUE (data)
+- 718: `nc_tail` Nightcrawler's tail (Sam, 19 Dec: "Nightcrawler's tail"): long and thin, dark blue, from his lower back down
+- 764: _CAPE (data)
+- 767: `lightning_level` How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
+- 778: `lightning` Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts,
+- 821: `_doom_item` 
+- 828: `people_at` 
+- 838: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
+- 846: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_v2_set.render) with the people in depth o
+- 866: _T (data)
+- 869: `draw_order` Rule 57: back to front, as dumbsday_v2_set.render sorts by distance from the camera.
+- 881: `caption_at` 
+- 885: `overlay` 
+- 895: `frame_image` 
+- 899: `bleep_spans_of` Where the bleep sits for each swear heard in line ln's take, [(start, end)] seconds into the take: the middle 
+- 914: `bleeped` The line's sound with a 1 kHz tone over every swear (rule 26; as milburn_voice.bleeped).
+- 928: `soundtrack` 
+- 948: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
+- 983: `alone` who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own).
+- 996: `title_check` The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows.
+- 1006: `audits` The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the
+- 1030: `cast_sheet` Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_v2_costume_sheet.py
+- 1038: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 1049: `main` 
+
+## dumbsday_v2_coaster.py (516 lines)
+- 33: HERE (data)
+- 38: SECS (data)
+- 54: CAR_OF (data)
+- 55: CARS (data)
+- 56: GAP (data)
+- 59: `riders` 
+- 74: TAKES (data)
+- 76: _LIPS (data)
+- 79: `mouth_for` The rider's mouth at shot time tc: his own take's lips where he has one, else the practice's scream.
+- 101: STYLE (data)
+- 110: `_pose` coaster_practice.pose with each rider's own arms (STYLE); the springs still drive every raised hand.
+- 138: _MAKE (data)
+- 141: `make_cloths` Doom's hood opens wider and higher than the practice's, so its rim clears the whole mask (Sam, 18 Dec: his fac
+- 158: `_park` 
+- 182: _THINGS (data)
+- 185: `_crowd` Visitors milling round the park (Sam, 19 Dec: "Add some people milling around the park"): on the paths beside
+- 210: _CROWD (data)
+- 211: _NOW (data)
+- 214: `_draw_crowd` The visitors far first, each a little flat person (legs, body, arms swinging as they walk, a round head).
+- 244: `_draw_thing` 
+- 297: `background` The park: sky and clouds, far hills, a flat green ground with paths, then everything standing on it, far first
+- 344: _SIM (data)
+- 347: `car_at` Car c's state at clip time tc: the same track GAP * c metres further back (it meets each bump and the drop
+- 358: `_frame_of` coaster_practice.frame_of, in the rider's own car.
+- 370: `walls` The car's two side walls as solids in a rider's own frame (kit units: x across, y down, z forward), so the
+- 389: `_simulate` coaster_practice.simulate, but one job after another inside a render worker (animatic chat 1: the engine's
+- 406: _SIM_POOL (data)
+- 410: `_ready` 
+- 418: `draw` The train at drawing i: the back car first, each car's tub, its row 2, row 1's seat back, row 1, then its
+- 490: `camera` The shot's camera at shot time tc: at the drawing's own time (frame() draws drawing round(tc * FPS)), so the
+- 498: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
+
+## dumbsday_v2_costume_sheet.py (64 lines)
+- 24: HEADLESS (data)
+
+## dumbsday_v2_doom.py (329 lines)
+- 34: HERE (data)
+- 46: SLOT (data)
+- 48: DOOM (data)
+- 53: `_ell` 
+- 58: `hood_back` The hood's outside: a soft point above the head, wide at the temples, falling onto the shoulders.
+- 74: `mask` The steel mask (02, 03): brow band, eye slots, nose ridge, cheek seams, mouth slot with grille, rivets.
+- 124: `doom_head` 
+- 132: `doom_torso` The panelled chest plate (a 4 x 5 grid of square panels, each with an engraved square), its raised border, and
+- 165: `cloak_back` The cloak hanging behind him from the shoulders to below his feet, plain (its swing: the practice chat). Seen
+- 178: `mantle` The cloak over his shoulders: a dark green mantle from the hood down over the shoulder caps.
+- 189: `brooches` Two big round engraved silver brooches at the chest plate's top corners (02: about a third of the plate's
+- 216: `gauntlets` Steel forearm guards from just below the elbow to the wrist, flaring into a cuff at the elbow end.
+- 237: `arms_out` The grand pose (02, 03): both arms out wide and a little down, palms open; k 0..1 from hanging.
+- 250: `bob` The float: a slow bob of 3 cm, once every 2.4 s.
+- 255: SHADOW_SIZE (data)
+- 258: `shadow` His shadow on the mud straight below him (the float reads by the gap between his hem and it): a flat dark
+- 272: `put` Doom floating at plan point (x, z), `lift` metres up (dumbsday_v2_plan.LIFT), through the camera: the cloak be
+- 299: `sheet` Doom alone at full size (no set: plain grey), hanging and in the grand pose, beside the trailer stills at the
+
+## dumbsday_v2_moves.py (126 lines)
+- 26: HERE (data)
+- 31: MOVES (data)
+- 43: `_film` 
+- 49: `pose_at` 
+- 56: `contact_fault` The contact by numbers, in the body's own frame (person units: x out, y down, z forward).
+- 72: `plan_one` 
+- 115: `main` 
+
+## dumbsday_v2_plan.py (84 lines)
+- 18: LIFT (data)
+- 19: DOOM_AT (data)
+- 20: HEROES (data)
+- 32: SPEAKERS (data)
+- 33: SENTINELS (data)
+- 39: SENTINEL_H (data)
+- 40: FOUNTAIN (data)
+- 43: TALL (data)
+- 44: SEEN (data)
+- 48: `_single` A close single of a hero seen from Doom's side and a little above (Sam's option 1): on the line from the hero
+- 59: CAMS (data)
+- 74: PLAN (data)
+
+## dumbsday_v2_props.py (383 lines)
+- 30: HERE (data)
+- 39: SHIELD_R (data)
+- 40: HEAD (data)
+- 41: HANDLE (data)
+- 44: `_ss` 
+- 48: `_poly` 
+- 59: `_unit` 
+- 64: `_basis` 
+- 71: `class Cutout` The camera a held prop is drawn through so it matches the flat person holding it (19 Dec, the line-up shield
+- 94: `cutout_k` A flat person's drawn size against a true 3D thing at `at`: (s / m_per_unit) / (camera pixels per metre).
+- 101: `shield` The shield at `centre` (m) facing `normal` (its front), star point towards `up`. Returns its outline points
+- 149: `staff` Gambit's charged staff on the picture: the rod runs through his two fists a and b (picture points) and on to
+- 176: `_box_faces` The six faces of a box (centre c, axes ax = (x, y, z) unit vectors, sizes sz), each (corners, normal).
+- 188: `_cyl` 
+- 202: `mjolnir` Mjolnir held at `grip` (the handle's middle, m), the handle running along `shaft` towards the head, the head's
+- 276: PISTOL_W (data)
+- 280: _GUN (data)
+- 287: _GUN_SLIDE (data)
+- 288: _GUN_HOLE (data)
+- 289: _GUN_TRIGGER (data)
+- 292: `pistol` The pistol held at `grip` (the grip's middle, m), the muzzle along `barrel`, its flat side facing `side` (by
+- 325: `sheet` Each prop alone, close, at three angles, beside its photo (rule 100).
+- 356: `pistol_sheet` The pistol alone, close, from three angles (side, turned, from above at the line-up's angle), beside its photo
+
+## dumbsday_v2_sentinel.py (380 lines)
+- 31: HERE (data)
+- 36: HEIGHT (data)
+- 37: BUILT (data)
+- 38: METAL (data)
+- 39: METAL_D (data)
+- 40: SLOT (data)
+- 48: `_n` 
+- 54: `rot` Rotation matrix about a unit axis (Rodrigues).
+- 61: `yaw_m` Local (x right, y up, z forward) to world for a body facing `deg` (0 = north, 90 = east).
+- 69: `ik` 
+- 82: STAND (data)
+- 87: `pose` 
+- 93: `sway` The slow sway: a giant's weight shifting, one cycle in about 6 s (small: 1.2 degrees side to side).
+- 99: `sag` Shot 8 (the acting list: "shoulders sag, heads tip down"), k 0..1: the shoulders drop, the head tips forward,
+- 107: `skeleton` Joints at the built size, about the origin (the giant's own frame turned to its facing).
+- 129: `_ell` Points and normals on a (super)ellipsoid: centre c, frame R (columns x, y, z), semi-axes ax.
+- 145: `_seg` A tapered limb from a to b with rounded ends (radius r0 at a, r1 at b).
+- 164: `class Part` 
+- 171: `parts` Every part at the built size (2.1 m) about the origin.
+- 212: `head_parts` A rounded helmet over a humanlike metal face: heavy brow, two deep-set green eyes, cheek plates, a grille.
+- 231: `hand_parts` A big open hand (trailer-59, `size` times a person's): a broad palm facing forward with a glowing core, four
+- 258: `project` Many world points at once: screen x, y (1080 x 1920) and depth.
+- 267: `_hull` 
+- 285: FLAT (data)
+- 288: `_mix` 
+- 292: `light` The light: the hazy sun, high and behind the giants' left shoulder as the camera sees them (soft: the murk).
+- 297: `draw_part` 
+- 318: `draw` One Sentinel standing at plan point `at` (x, z) facing `facing` degrees, swaying (phase: each its own), saggin
+- 346: `haze_k` How far into the haze a thing at `dist` metres sits: 0 near, about 0.55 at 40 m, 0.8 at 90 m (the murk).
+- 351: `solids` One upright column for the audits (name, centre, radius): a giant is never touched.
+- 356: `sheet` One Sentinel alone, front, three-quarter and side, then sagging (shot 8), no haze, against plain grey: for the
+
+## dumbsday_v2_set.py (533 lines)
+- 30: HERE (data)
+- 38: HAZE (data)
+- 41: GRAVEL (data)
+- 42: STONE (data)
+- 43: GRASS (data)
+- 44: SUN_DIR (data)
+- 47: `cam` 
+- 52: `_mix` 
+- 56: `_ss` 
+- 60: `_poly` A flat polygon in frame pixels (1080 x 1920; drawn at B.SS).
+- 77: `_hz` 
+- 81: `_rng` 
+- 85: `_lumpy` A lumpy outline (smoke, a bush, a rock's face): never a clean ellipse, never a star.
+- 97: `horizon_y` The horizon's screen height: a point 3 km straight ahead on the ground.
+- 106: `sky` Smoky sky: dark grey overhead, paler and warmer towards the horizon, in flat bands with ragged edges; drifting
+- 128: `_unit` 
+- 133: `sun` The hazy sun behind Doom: a pale disc in rings of warm glare (flat rings, no blur), smoke across it.
+- 145: `_flat_dirs` 
+- 153: `_ground_frame` Where the ground's scatter (mud bands, puddles, gravel, grass tufts) is laid from: a FIXED place in the world,
+- 164: `ground` The muddy plain in flat bands, each fading further into the haze (aerial perspective in flat colour), with
+- 194: `gravel` Gravel and small stones over the mud near the heroes (01, 55): flat chips, each in one of four stone tones,
+- 216: `tufts` Dead grass in tufts over the mud (01): a few blades each, straw-grey, standing up from the ground.
+- 244: `_blob` Points on a rough boulder (an ellipsoid pushed in and out), and the hull of what the lens sees.
+- 257: `_hull` 
+- 261: `rock` A boulder: lit face, a shadow side away from the hazy sun, one outline.
+- 279: `rocks` Rocks and boulders scattered across the plain, none where anyone stands or Doom floats (kept 2 m clear).
+- 293: `slab` A broken slab or a piece of wreckage lying at a tilt, half sunk in the mud (46, 47): a tilted box.
+- 321: `_rot` 
+- 329: `slabs` 
+- 343: `_cyl_draw` An upright cylinder, or a frustum (r at the bottom, r1 at the top: a bowl), lit side, shadow side, top.
+- 363: `fountain` The dead fountain behind the heroes (01, 55): a wide low basin, a pedestal, an upper bowl, a smaller top bowl
+- 395: `tree` A bare dead tree (03): a crooked trunk and a few forked branches, dark, drawn as an upright card facing the
+- 425: `trees` 
+- 431: `scrub` Low dark scrub and hedges at the edges of the field (01's dark hedges behind the group): lumpy, no detail.
+- 446: `smoke` Low smoke and dust drifting across the plain (46, 47): long lumpy banks lying on the ground, translucent,
+- 466: `sentinels` Every Sentinel (dumbsday_v2_sentinel), each its own sway; the two behind Doom (sentinel_dL, _dR) sag in shot 8
+- 477: `items` 
+- 481: `TUFTS_ITEMS` 
+- 485: `render` The battlefield through camera c on img (1080 x 1920 times B.SS); `people`: [(world point, draw(img, c))]
+- 498: `frame` 
+- 503: `standins` Grey upright stand-ins (1.8 m capsules) where the plan puts each person: for my own framing look only.
+- 517: `sheet` The empty battlefield from each camera, side by side (full frames at half size).
+
 ## dumbsday-people.txt (10 people; a note on a person changes their lines)
 - 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair back, look detail; house: cut dd_steve_b, lip_k , crown , mouth_max ; hair colour: ; lips: ; beard: short ; body: , man, build athletic, arms muscle; outfit: jumper , sleeves short, trousers , shoes extras: tee_belt
 - 26: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; house: cut dd_thor_d, crown , face_k , jaw_k , lip_k , mouth_max , brow_c ; hair colour: ; skin: ; lips: ; beard: short ; body: , man, neck , build jacked; outfit: jumper , sleeves , trousers , shoes extras: thor, guards, bracers
@@ -602,4 +893,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ### s doom
 - 282: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
 
-(The shared code this film uses, 459 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 484 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)

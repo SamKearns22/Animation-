@@ -1,0 +1,1279 @@
+{
+ "film": "dumbsday-v2",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-23",
+   "chat": "ab97d88b",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.51,
+   "src": "estimate",
+   "sid": "session_01GznaAVLpUj5xmJBhAsWwDU",
+   "steps": 101,
+   "hist_k": 334,
+   "kinds": {
+    "film-file search": 11.5,
+    "tool search": 22.1,
+    "whole-file .py read": 1.2,
+    "page.py": 0.1,
+    "renders": 7.7,
+    "pictures": 5.1,
+    "app tools (chats, files sent)": 0.2,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "running checks and tools": 0.6,
+    "Claude's words (thinking and writing)": 32.2,
+    "start-up reading": 13.1,
+    "messages and reminders": 6.0
+   },
+   "calls": {
+    "film-file search": 28,
+    "tool search": 88,
+    "whole-file .py read": 5,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 13,
+    "pictures": 24,
+    "other": 10
+   },
+   "split": {
+    "usd": 12.8436,
+    "total": 12.8436,
+    "floor_k": 60,
+    "blocks": {
+     "new writes": 35.2,
+     "Claude's words": 26.3,
+     "carried history": 22.3,
+     "start-up floor": 16.2
+    },
+    "origins": {
+     "Claude's words": 39.7,
+     "result: tool search": 19.5,
+     "start-up floor": 16.2,
+     "result: film-file search": 9.4,
+     "messages and reminders": 7.4,
+     "result: pictures": 5.1,
+     "result: renders": 1.3,
+     "result: whole-file .py read": 0.8,
+     "result: other": 0.6,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "writing code": 22.1,
+     "start-up reading (rules, tools, first files)": 16.2,
+     "reading kit code": 11.7,
+     "thinking": 11.3,
+     "running checks and tools": 5.9,
+     "our hooks (start-up, checks after each step)": 5.6,
+     "reading notes": 5.6,
+     "looking at pictures": 5.1,
+     "reading film code": 4.4,
+     "commands": 4.2,
+     "the app's notices and reminders": 1.6,
+     "writing notes": 1.5,
+     "renders": 1.4,
+     "start-up and handover tools": 1.3,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "messages to Sam": 0.5,
+     "reading guides": 0.4,
+     "tool lookups": 0.2,
+     "background-job notices": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 15,
+    "work_pct": 0.59,
+    "reads": [
+     [
+      "source/dumbsday_v2.py",
+      13.6,
+      0.1865
+     ],
+     [
+      "source/views_d.py",
+      11.9,
+      0.1542
+     ],
+     [
+      "source/faces.py",
+      5.9,
+      0.0772
+     ],
+     [
+      "source/facepick.py",
+      5.4,
+      0.0734
+     ],
+     [
+      "source/turnhead.py",
+      3.8,
+      0.0489
+     ],
+     [
+      "notes/dumbsday-v2.md",
+      3.1,
+      0.0443
+     ],
+     [
+      "source/facehouse_b.py",
+      2.3,
+      0.0284
+     ],
+     [
+      "story/dumbsday-v2-moves.txt",
+      1.8,
+      0.0247
+     ],
+     [
+      "story/dumbsday-v2-people.txt",
+      1.6,
+      0.0235
+     ],
+     [
+      "source/acting.py",
+      1.7,
+      0.0231
+     ],
+     [
+      "source/listening.py",
+      1.7,
+      0.0231
+     ],
+     [
+      "source/fixcheck.py",
+      1.8,
+      0.0227
+     ],
+     [
+      "/tmp/w/base/sheet.png",
+      1.6,
+      0.0206
+     ],
+     [
+      "source/kit.py",
+      1.3,
+      0.0174
+     ],
+     [
+      "source/facehouse_c.py",
+      1.3,
+      0.0159
+     ],
+     [
+      "source/dumbsday_heads.py",
+      1.0,
+      0.0143
+     ],
+     [
+      "source/people_parts.py",
+      0.7,
+      0.0093
+     ],
+     [
+      "source/people_turned.py",
+      0.7,
+      0.0093
+     ],
+     [
+      "source/people_famous.py",
+      0.7,
+      0.0093
+     ]
+    ],
+    "base_pct": 8.5
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 1,
+     "miss": 5,
+     "after show": 22
+    },
+    "other": {
+     "film notes": 1,
+     "shared:handover.py": 1,
+     "other": 14,
+     "shared:branches.py": 1,
+     "shared:facepick.py": 3,
+     "shared:dumbsday_heads.py": 1,
+     "shared:faces.py": 5,
+     "shared:acting.py": 1,
+     "shared:kit.py": 1,
+     "shared:facehouse.py": 2,
+     "shared:views_d.py": 4,
+     "shared:fixcheck.py": 5,
+     "shared:ink.py": 1,
+     "shared:turnhead.py": 5,
+     "shared:views_c.py": 1,
+     "shared:fixtrace.py": 4,
+     "shared:headtest.py": 2,
+     "shared:hair3d.py": 11,
+     "shared:facehouse_b.py": 8,
+     "shared:alive.py": 1,
+     "shared:kitfilm.py": 2,
+     "shared:kittests_walk.py": 1,
+     "shared:kittests.py": 7,
+     "shared:kittests_dumbsday_v2.py": 3,
+     "shared:people.py": 1,
+     "shared:limits.py": 1,
+     "shared:inshot.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/dumbsday* story/dumbsday* source/dumbsday* notes/learn/dumbsday-lessons/ru",
+      "cd /home/user/Animation-; git status -sb | head; git remote -v; git log --onelin",
+      "",
+      1725
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; timeout 110 python3 source/handover.py start session_0",
+      "",
+      14400
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git branch -a | head; git fetch -q origin claude/creat",
+      "",
+      962
+     ],
+     [
+      3,
+      "other",
+      "shared:branches.py",
+      "source/branches.py notes/dumbsday-v2.md notes/dumbsday-lessons.md",
+      "Chat 5",
+      "",
+      12388
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "guides/job-packs.md story/dumbsday-v2-people.txt source/facepick.py source/faces",
+      "A tool job",
+      "",
+      6582
+     ],
+     [
+      6,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "GAIN\\|^def \\|argv\\|argparse\\|add_argument",
+      "",
+      5591
+     ],
+     [
+      7,
+      "other",
+      "shared:dumbsday_heads.py",
+      "notes/dumbsday-lessons.md notes/dumbsday.md source/dumbsday_heads.py",
+      "pascal\\|0\\.7",
+      "",
+      4063
+     ],
+     [
+      8,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "cd /home/user/Animation-; sed -n 24,64p source/facepick.py; sed -n 1005,1022p so",
+      "",
+      4332
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n 71,240p /tmp/claude-limits/print-1155-7900.txt ",
+      "",
+      11667
+     ],
+     [
+      10,
+      "other",
+      "shared:facepick.py",
+      "notes/faces-work/dumbsday-v2 source/facepick.py source/people.py source/facehous",
+      "house",
+      "",
+      5761
+     ],
+     [
+      12,
+      "film",
+      "miss",
+      "source/dumbsday_v2.py",
+      "cd /home/user/Animation-; sed -n 1,420p source/dumbsday_v2.py # all",
+      "",
+      24493
+     ],
+     [
+      13,
+      "film",
+      "miss",
+      "source/dumbsday_v2.py",
+      "cd /home/user/Animation-; sed -n 420,1099p source/dumbsday_v2.py # all",
+      "",
+      2161
+     ],
+     [
+      14,
+      "film",
+      "miss",
+      "source/dumbsday_v2.py",
+      "cd /home/user/Animation-; sed -n 465,760p source/dumbsday_v2.py # all",
+      "",
+      19229
+     ],
+     [
+      15,
+      "film",
+      "miss",
+      "source/dumbsday_v2.py",
+      "cd /home/user/Animation-; sed -n 760,960p source/dumbsday_v2.py # all",
+      "",
+      8706
+     ],
+     [
+      16,
+      "film",
+      "miss",
+      "story/dumbsday-v2-moves.txt",
+      "cd /home/user/Animation-; cat story/dumbsday-v2-moves.txt | cut -c1-260; tail -3",
+      "",
+      7277
+     ],
+     [
+      17,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/turnhead.py source/people_parts.py source/people_famous.p",
+      "lid4\\|squint\\|eye_scale\\|def .*eye\\|blink",
+      "",
+      6256
+     ],
+     [
+      18,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/*.py",
+      "def eye\\b\\|def eye(",
+      "",
+      7752
+     ],
+     [
+      19,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/listening.py",
+      "cd /home/user/Animation-; sed -n 1130,1260p source/acting.py; cat source/listeni",
+      "",
+      13790
+     ],
+     [
+      20,
+      "other",
+      "shared:kit.py",
+      "source/kit.py",
+      "cd /home/user/Animation-; sed -n 1,75p source/kit.py; python3 - <<'E' import sys",
+      "",
+      5191
+     ],
+     [
+      21,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/turnhead.py",
+      "cd /home/user/Animation-; sed -n 62,200p source/faces.py; sed -n 1195,1345p sour",
+      "",
+      20158
+     ],
+     [
+      22,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/turnhead.py source/views_d.py source/turned*.py sourc",
+      "FA\\.eyes(\\|FA\\.eye(\\|faces\\.eye\\|profile_eye(\\|TH\\.eyes(\\|lid4",
+      "",
+      11024
+     ],
+     [
+      23,
+      "film",
+      "after show",
+      "source/dumbsday_v2_costume_sheet.py notes/faces-work/dumbsday-v2 notes/faces-wor",
+      "cd /home/user/Animation-; python3 source/dumbsday_v2_costume_sheet.py --help 2>&",
+      "",
+      11684
+     ],
+     [
+      24,
+      "film",
+      "after show",
+      "source/people_parts.py source/people_turned.py source/people_famous.py source/*.",
+      "eye_scale",
+      "",
+      8579
+     ],
+     [
+      25,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "cd /home/user/Animation-; sed -n 470,760p source/views_d.py # all",
+      "",
+      20369
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday-v2",
+      "cd /home/user/Animation-; mkdir -p /tmp/w/base; cat > /tmp/w/pic.py <<'E' import",
+      "",
+      1162
+     ],
+     [
+      29,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py source/cover.py source/actcheck.py guides/film-quality-rules.",
+      "^def ",
+      "",
+      7153
+     ],
+     [
+      30,
+      "other",
+      "shared:ink.py",
+      "source/ink.py source/body.py source/body_*.py source/*.py",
+      "class Pen",
+      "",
+      5854
+     ],
+     [
+      31,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "cd /home/user/Animation-; sed -n 760,1000p source/views_d.py # all",
+      "",
+      16213
+     ],
+     [
+      32,
+      "other",
+      "shared:turnhead.py",
+      "source/views*.py source/turnhead.py source/faces.py source/facehouse_b.py",
+      "class Eyes",
+      "",
+      8009
+     ],
+     [
+      33,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/turnhead.py",
+      "^class Eyes",
+      "",
+      5051
+     ],
+     [
+      34,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/facehouse_b.py source/facehouse_c.py",
+      "^def lashes",
+      "",
+      5273
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cat > /tmp/w/eyes_probe.py <<'E' import sys,os; sys.pa",
+      "",
+      2240
+     ],
+     [
+      36,
+      "film",
+      "after show",
+      "source/faces.py source/facehouse_b.py source/facehouse_c.py source/*.py story/du",
+      "\\blashes(",
+      "",
+      1593
+     ],
+     [
+      38,
+      "other",
+      "shared:facehouse.py",
+      "notes/faces-work/dumbsday-v2/ source/facehouse.py source/people.py source/*.py",
+      "src\\b\\|variant",
+      "",
+      4736
+     ],
+     [
+      40,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py source/data/fixcheck",
+      "^def \\|DETECTORS",
+      "",
+      4352
+     ],
+     [
+      41,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py",
+      "cd /home/user/Animation-; sed -n 95,330p source/fixcheck.py # all",
+      "",
+      11085
+     ],
+     [
+      42,
+      "other",
+      "shared:fixtrace.py",
+      "source/fixtrace.py source/fixcheck.py source/data/dumbsday-final4* source/data/f",
+      "cd /home/user/Animation-; cat source/fixtrace.py; sed -n 330,480p source/fixchec",
+      "",
+      15395
+     ],
+     [
+      44,
+      "other",
+      "shared:headtest.py",
+      "source/headtest.py",
+      "cd /home/user/Animation-; sed -i \"s/v:ah/v:AI/\" source/headtest.py; for w in yel",
+      "",
+      426
+     ],
+     [
+      46,
+      "other",
+      "shared:hair3d.py",
+      "source/facehouse*.py source/hair3d.py source/people*.py source/turnhead.py sourc",
+      "hemsworth\\|evans",
+      "",
+      399
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday-v2/evans_gentle-pick.json",
+      "cd /home/user/Animation-; python3 - <<'E' import json p='notes/faces-work/dumbsd",
+      "",
+      438
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday-v2/ notes/faces-work/dumbsday-v2/*.json notes/faces-wo",
+      "cd /home/user/Animation-; python3 -c \" from PIL import Image Image.open('/tmp/w/",
+      "",
+      397
+     ],
+     [
+      53,
+      "film",
+      "after show",
+      "notes/faces-work/dumbsday-v2 source/cover.py source/*.py source/kit.py source/du",
+      "pick.json\\|beard.json\\|sheet.jpg",
+      "",
+      4414
+     ],
+     [
+      54,
+      "film",
+      "after show",
+      "source/dumbsday_v2_doom.py source/views*.py source/views_d.py source/lying.py so",
+      "def shadow",
+      "",
+      8311
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "source/views_d.py source/fixtrace.py source/faces.py source/stage.py source/dumb",
+      ",",
+      "",
+      2143
+     ],
+     [
+      56,
+      "film",
+      "after show",
+      "source/faces.py source/stage.py source/dumbsday_v2_props.py notes/learn/dumbsday",
+      "\\bkit\\b\\|\\bF\\.",
+      "",
+      2980
+     ],
+     [
+      58,
+      "film",
+      "after show",
+      "story/dumbsday-v2-people.txt",
+      "cd /home/user/Animation-; ls references/dumbsday | grep -i character | head -80;",
+      "",
+      2888
+     ],
+     [
+      59,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "^def \\|v_top\\|sideburn",
+      "",
+      13274
+     ],
+     [
+      65,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/hair3d.py",
+      "^def short_beard",
+      "",
+      9466
+     ],
+     [
+      68,
+      "film",
+      "after show",
+      "story/dumbsday-v2-people.txt",
+      "cd /home/user/Animation-; cat references/dumbsday/character-looks.txt | cut -c1-",
+      "",
+      11424
+     ],
+     [
+      69,
+      "other",
+      "shared:hair3d.py",
+      "notes/dumbsday.md notes/dumbsday-lessons.md notes/dumbsday-likeness-handover.md ",
+      "yelena\\|mystique\\|gambit.*hair\\|headband\\|sam wilson.*hair\\|samw.*hair\\|sideburn",
+      "",
+      4717
+     ],
+     [
+      70,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/turnhead.py",
+      "^CUTS\\['crop'\\]\\|CUTS\\['side_part'\\]\\|'crop':\\|'side_part':\\|_E_FADE\\b",
+      "",
+      8739
+     ],
+     [
+      71,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/facehouse_c.py",
+      "sideburn\\|\\['edge'\\]\\|get('edge'\\|'wedge'",
+      "",
+      3295
+     ],
+     [
+      72,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def silhouette",
+      "",
+      5960
+     ],
+     [
+      73,
+      "other",
+      "shared:facehouse_b.py",
+      "source/*.py source/facehouse_b.py source/fixcheck.py source/hair3d.py",
+      "beard_edge\\|short_beard\\|beard_base\\|side_top\\|outline_run",
+      "",
+      7785
+     ],
+     [
+      74,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def wrap\\|def at\\b\\|def at(\\|def pts\\|def ring\\|def ang\\|def deg_of\\|def visible",
+      "",
+      12815
+     ],
+     [
+      75,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "cd /home/user/Animation-; sed -n 1095,1240p source/hair3d.py; sed -n 1420,1475p ",
+      "",
+      11050
+     ],
+     [
+      76,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse_c.py source/turnhead.py",
+      "^def headband",
+      "",
+      6603
+     ],
+     [
+      78,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/*.py source/hair3d.py",
+      "beard_base\\|[^_a-z]rim(\\|RIM_W\\|BEARD_GROW\\|grow_out",
+      "",
+      5343
+     ],
+     [
+      79,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def silhouette\\|def screen3\\|def ring\\|def jaw_dy\\|def psi\\|def k(\\|def wrap",
+      "",
+      5863
+     ],
+     [
+      81,
+      "film",
+      "after show",
+      "source/hair3d.py story/dumbsday-v2-people.txt",
+      "_E_FADE\\|dd_mystique\\|dd_nightcrawler\\|dd_yelena\\|dd_thor\\|dd_reed\\|dd_shang",
+      "",
+      13526
+     ],
+     [
+      82,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "def _roots",
+      "",
+      6323
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w; for w in thor steve reed shangchi mystique nightcrawler yelena; do (p",
+      "",
+      863
+     ],
+     [
+      86,
+      "film",
+      "after show",
+      "source/facehouse_b.py source/facehouse*.py source/people*.py story/dumbsday-v2-p",
+      "def headband",
+      "",
+      11909
+     ],
+     [
+      90,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/facehouse*.py /home/user/Animation-/source/facehouse_b",
+      "def facing",
+      "",
+      955
+     ],
+     [
+      93,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/hair3d.py",
+      "cd /home/user/Animation-; sed -i 's/v0 = v1 - (0.15 if over else 0.105)/v0 = v1 ",
+      "",
+      2295
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Dumbsday V2: beard on the ",
+      "",
+      61
+     ],
+     [
+      97,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/facehouse_b.py source/fixcheck.py source/data/fixcheck",
+      ",1)\nopen(p,",
+      "",
+      1220
+     ],
+     [
+      98,
+      "other",
+      "shared:fixtrace.py",
+      "source/fixtrace.py source/fixcheck.py notes/dumbsday-v2.md",
+      "^[+-]",
+      "",
+      19938
+     ],
+     [
+      99,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py source/data/fixcheck/dumbsday.json",
+      "cd /home/user/Animation-; sed -n 1,53p source/fixcheck.py; sed -n 72,150p source",
+      "",
+      17480
+     ],
+     [
+      100,
+      "other",
+      "shared:fixtrace.py",
+      "source/fixtrace.py source/kit.py source/views_d.py source/dumbsday.py",
+      "GLOW_TOP",
+      "",
+      17273
+     ],
+     [
+      102,
+      "film",
+      "after show",
+      "source/listening.py source/acting.py source/dumbsday_v2.py notes/learn/dumbsday-",
+      "^def \\|^    def ",
+      "",
+      2133
+     ],
+     [
+      103,
+      "film",
+      "after show",
+      "source/acting.py source/dumbsday_v2.py",
+      "cd /home/user/Animation-; sed -n 1075,1216p source/acting.py; sed -n 395,455p so",
+      "",
+      9228
+     ],
+     [
+      104,
+      "film",
+      "after show",
+      "source/dumbsday_v2.py source/*.py",
+      "def blink",
+      "",
+      14090
+     ],
+     [
+      105,
+      "film",
+      "after show",
+      "source/dumbsday_v2.py source/views_*.py source/acting.py source/limbs.py story/d",
+      "def face_sp",
+      "",
+      9702
+     ],
+     [
+      106,
+      "other",
+      "shared:views_d.py",
+      "source/views_*.py source/views_d.py source/cover.py source/people.py source/unis",
+      "def standing",
+      "",
+      5344
+     ],
+     [
+      108,
+      "other",
+      "shared:facehouse_b.py",
+      "source/data/dumbsday-final4-clean.mp4 source/facehouse_b.py source/facehouse_c.p",
+      "visor",
+      "",
+      3946
+     ],
+     [
+      112,
+      "film",
+      "after show",
+      "source/faces.py source/views_d.py source/dumbsday_v2.py source/*.py source/faceh",
+      "^EYE_READS",
+      "",
+      6648
+     ],
+     [
+      113,
+      "film",
+      "after show",
+      "source/alive.py /home/user/Animation-/source/views_d.py /home/user/Animation-/so",
+      "\nimport hashlib\nimport math\nimport random\n\nORDER = []\nBREATH = 7.0           # s",
+      "",
+      2146
+     ],
+     [
+      114,
+      "other",
+      "shared:alive.py",
+      "/home/user/Animation-/source/alive.py source/alive.py source/unison.py notes/lea",
+      ")\nopen(p,'w').write(s)\nE\ncat > /tmp/w/uni.py <<'E'\nimport sys;sys.path.insert(0,",
+      "",
+      5288
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "/tmp/w/fr_{nm}.npz",
+      "",
+      42
+     ],
+     [
+      118,
+      "film",
+      "after show",
+      "source/facepick.py guides/job-packs.md guides/film-quality-rules.md source/frami",
+      "GAIN\\|--gain\\|argv\\|def main\\|usage",
+      "",
+      4711
+     ],
+     [
+      119,
+      "film",
+      "after show",
+      "source/alive.py source/dumbsday_v2_plan.py source/dumbsday_v2_set.py source/dumb",
+      "'cyclops'\\|\\",
+      "",
+      6269
+     ],
+     [
+      120,
+      "other",
+      "shared:fixtrace.py",
+      "source/*.py source/fixtrace.py source/views_d.py source/inshot.py source/data/in",
+      "listen_faults",
+      "",
+      2761
+     ],
+     [
+      121,
+      "film",
+      "after show",
+      "source/dumbsday_v2.py source/facepick.py guides/job-packs.md source/preflight.py",
+      "def _opts",
+      "",
+      2103
+     ],
+     [
+      122,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "facepick\\|faces",
+      "",
+      6282
+     ],
+     [
+      124,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/kittests_late_nov.py source/kittests*.py",
+      "facepick",
+      "",
+      1049
+     ],
+     [
+      126,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/*.py",
+      "^def _curls",
+      "",
+      3092
+     ],
+     [
+      127,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/facehouse_b.py source/headtest.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/hair3d.py'; s=open(p).read()",
+      "",
+      5213
+     ],
+     [
+      129,
+      "other",
+      "shared:kittests_walk.py",
+      "source/kittests*.py source/kittests_walk.py source/*.py source/kittests_health.p",
+      "kittests_walk",
+      "",
+      8156
+     ],
+     [
+      133,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "def _lumps",
+      "",
+      2162
+     ],
+     [
+      134,
+      "other",
+      "shared:views_d.py",
+      "source/views*.py source/views_d.py source/views_*.py source/views.py source/face",
+      "def snap",
+      "",
+      5536
+     ],
+     [
+      136,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/headtest.py source/fixtrace.py source/facehouse*.py sour",
+      "s points and tore the patch\n    np.maximum.at(near, (iy[ok] // c, ix[ok] // c), ",
+      "",
+      1491
+     ],
+     [
+      137,
+      "other",
+      "shared:headtest.py",
+      "source/headtest.py source/kittests.py",
+      "cd /home/user/Animation-; python3 - <<'E' import re p='source/headtest.py'; s=op",
+      "",
+      401
+     ],
+     [
+      138,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation-; for n in eyes_read_on_a_phone shadow_under_everyone he",
+      "",
+      2071
+     ],
+     [
+      139,
+      "other",
+      "shared:kittests_dumbsday_v2.py",
+      "source/kittests_dumbsday_v2.py source/fixcheck.py source/kittests.py",
+      "^$",
+      "",
+      550
+     ],
+     [
+      140,
+      "other",
+      "shared:kittests_dumbsday_v2.py",
+      "source/kittests_dumbsday_v2.py /home/user/Animation-/source/kittests_health.py s",
+      "^$",
+      "",
+      1750
+     ],
+     [
+      141,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py source/kittests_dumbsday_v2.py source/kittests.py",
+      "rs = np\\|for r in rs",
+      "",
+      1611
+     ],
+     [
+      142,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/data/dumbsday-final4-clean.mp4",
+      ":",
+      "",
+      627
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "source/data/fixcheck/dumbsday-v2 source/data/fixcheck/dumbsday-v2/probe",
+      "cd /home/user/Animation-; git status -sb | head -3; du -sh source/data/fixcheck/",
+      "",
+      153
+     ],
+     [
+      144,
+      "other",
+      "shared:kittests_dumbsday_v2.py",
+      "source/kittests_dumbsday_v2.py source/kittests.py source/facehouse_b.py source/f",
+      "FAIL\\|passed",
+      "",
+      2228
+     ],
+     [
+      145,
+      "film",
+      "after show",
+      "source/headtest.py story/dumbsday-v2-people.txt /root/.claude/projects/-home-use",
+      "def with_face",
+      "",
+      1031
+     ],
+     [
+      146,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/people.py'; s=open(p).read()",
+      "",
+      227
+     ],
+     [
+      147,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/source/data/fixcheck/dumbsday-v2/probe/ .claude/hooks/limi",
+      "cd /home/user/Animation-; tail -1 /tmp/w/probe2.log; python3 - <<'E' import sys;",
+      "",
+      863
+     ],
+     [
+      150,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py /home/user/Animation-/source/data/fixcheck/dumbsday-v2/pro",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/facehouse_b.py'; s=open(p).r",
+      "",
+      97
+     ],
+     [
+      151,
+      "other",
+      "shared:inshot.py",
+      "source/inshot.py source/data/*.json source/kittests.py",
+      "dumbsday-v2\\|Status\\|status",
+      "",
+      35
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/dumbsday-final4-clean.mp4",
+      "NEW.*hit=True\\|err\\|NEW [a-z]* ",
+      "",
+      1374
+     ],
+     [
+      154,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/fixcheck.py",
+      "cd /home/user/Animation-; cat /tmp/w/inshot.log; sed -n 60,140p source/faces.py;",
+      "",
+      8299
+     ],
+     [
+      157,
+      "other",
+      "other",
+      "",
+      "tall",
+      "",
+      2778
+     ],
+     [
+      158,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "tall",
+      "",
+      1888
+     ],
+     [
+      159,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Dumbsday V2: eyes open fur",
+      "",
+      1499
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "sleep 90; tail -5 /tmp/w/kc.log | cut -c1-300",
+      "",
+      105
+     ],
+     [
+      162,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/inshot.py",
+      "0.03, 0.97",
+      "",
+      1952
+     ],
+     [
+      163,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "'--jobs'\\|--jobs",
+      "",
+      753
+     ],
+     [
+      164,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py guides/job-packs.md",
+      "animatic",
+      "",
+      1349
+     ],
+     [
+      166,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      267
+     ],
+     [
+      167,
+      "film",
+      "after show",
+      "guides/job-packs.md story/dumbsday-v2-* source/handover.py",
+      "^FAIL",
+      "",
+      2699
+     ]
+    ]
+   },
+   "notes_auto": 1
+  }
+ ],
+ "checks": {}
+}
