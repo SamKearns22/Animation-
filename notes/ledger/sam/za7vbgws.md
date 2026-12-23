@@ -25,3 +25,9 @@ Is this what you're doing now?
 Feel  free to open multiple Opus High chats to speed up remaining work as I want to post Dumbsday tonight before 5pm.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T14:51:39
+2
+
+### 2026-12-23T14:55:09
+Try to open a Mystique/Nightcrawler chat again, or check that one is active, as the first one you opened refused to draw the character. All other characters are being drawn without compunction. The agent won't be argued with and refuses.
+

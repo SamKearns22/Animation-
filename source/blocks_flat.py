@@ -238,6 +238,8 @@ def track(who, F, cam=0., view=None):
                 _lay_hand(out[a], sd, q[a - i])
             i = j
     _sway(out)
+    if out and out[0]['s'].get('cloth'):                                # someone whose cloth is his own (Doom's cloak)
+        out[0]['s']['cloth'](out)
     return out
 
 
@@ -1436,6 +1438,8 @@ def _hair_over(S, G, lay, *arms):
 
 def person(S, G):
     """The whole person, back to front."""
+    if G['s'].get('draw'):                                          # someone drawn by his own file (Doom: blocks_dd_d)
+        return G['s']['draw'](S, G)
     v = G['view']
     a = VIEWS[v]
     B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing

@@ -23,6 +23,7 @@
 6. Ending 1, the prompt, sent to Sam. The robots are V2's own drawings: ask Sam only if they look wrong beside the new people.
 
 ## Sam's words (the brief)
+- **23 Dec, 14:52, to chat 5: "2"** = Dumbsday waits for the new flat look and is posted when it is right, probably not tonight; no final of V2 with the old people.
 - **23 Dec, to chat 5, on the arms: "Y for now."** Who carries on: this account, not the other one.
 - **23 Dec, 14:35, to chat 5: "Feel free to open multiple Opus High chats to speed up remaining work as I want to post Dumbsday tonight before 5pm."** So the Dumbsday part is split over parallel chats: notes/dumbsday-flat-plan.md.
 - **23 Dec, to chat 5: "Could you try drawing these characters with thinner lines?"** Three thicknesses drawn; **"Thinnest is superior by far."**
