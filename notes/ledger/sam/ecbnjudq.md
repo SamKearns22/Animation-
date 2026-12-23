@@ -39,3 +39,7 @@ Before you continue, please note I would like this work to end with a prompt I c
 Please also open another chat once you're done with this suite of improvements to run your new capabilities over our House of Commons build. Apply it to all aspects of the build, setting, characters, animation.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-23T08:09:01
+I forgot to add The Patriot to our list of characters you need to test on as he's a recurring character
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
