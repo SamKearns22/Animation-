@@ -15,11 +15,11 @@
 | dancing, not posing | yes: chest turns 17-60 degrees and hips 22-75 in every bar; the weight changes foot in every bar |
 | no squashing (2% at most) | yes: 0.0% change in any arm, leg or back |
 | feet hold (under 1 cm) | yes: 0.0 cm |
-| on the beat (one drawing) | yes for the hands; the twerk's hips lead by about 1.3 drawings on purpose. Beats 9, 43, 50, 56, 63 print as late because the next quick move has already begun inside the window measured |
+| on the beat (one drawing) | nearly: the hands land within one drawing except the first boom (beat 19), 1.5 drawings early on three of the four; the twerk's hips lead by about 1.3 drawings on purpose. Beats 9, 43, 50, 56, 63 print as late because the next quick move has already begun inside the window measured |
 | everyone seen (85%) | yes: each face clear on Farage 96%, Jenrick 93%, Braverman 91%, Tice 87% of the dance's drawings |
 | see why he trips | yes by eye: string on open floor from the first drawing; foot, string and tree uncovered at 27.25-27.45 s |
 | the hit is the hit | yes: contact, Farage off his feet and the cut all on drawing 691 (28.79 s) |
-| nothing passes through anything | the house clipping check is clean on the crash; our own rods find brushes of 6-12 cm lasting 1-4 drawings (0.17 s at most) at 19.7-20.2 s (the swap), 25.1 s and in the crash at 29.2 s |
+| nothing passes through anything | nearly: the house clipping check is clean on the crash; our own rods find brushes of 6-12 cm lasting 1-4 drawings (0.17 s at most) at 19.7-20.2 s (the swap), 25.1 s and in the crash at 29.2 s |
 | faces hold | yes: same heads standing and lying, looked at side by side |
 | beats the old one | yes: references/birthday2/old-beside-new.jpg |
 
