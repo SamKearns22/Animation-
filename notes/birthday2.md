@@ -3,9 +3,9 @@
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 38 (front on: the body turns, the head stays near front), 102 (moves by numbers), 99 (clipping check)
 - **Done:** references, the dancer kit and its proof (sent to Sam 22 Dec), the routine, the ending, the look: the whole film draws from `source/birthday2.py`. Clipping check on 28.4-29.5 s: clean.
-- **Next (Sonnet, low):** render the whole-film animatic, only this: `nohup python3 source/birthday2.py final animations/birthday2-animatic1.mp4 --small > /tmp/render.log 2>&1 &`, then commit the video and its .json files to `claude/birthday2-chat1` and tell the building chat.
-- **Then (the building chat):** look, send Sam the animatic. STOP there: no final without Sam's clear Y (`final animations/birthday2-vertical.mp4`, then finish.py with --no-signoff).
-- **Needs Sam:** Y or N on the animatic, once sent.
+- **Done too:** animatic 1 rendered, looked at twice, sent to Sam 23 Dec: animations/birthday2-animatic1.mp4 (clipping and body checks clean over the whole film).
+- **Next (Opus, high):** Sam's notes on animatic 1, or on his clear Y the final (Sonnet, low: `python3 source/birthday2.py final animations/birthday2-vertical.mp4`, then finish.py with --no-signoff). No final without his Y.
+- **Needs Sam:** 1. Y or N for the final.
 - **Read:** notes/birthday2-prompt.md; this file; source/birthday2.py's MAP.
 - **Open rule requests:** none
 
@@ -32,4 +32,4 @@
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |------|------|------|------|------|------|------|------|
-| 1 | all | all | "Redo my birthday film. Take the same brief, look at the notes I gave, analyse the finish product. Then design a prompt an execute it that promises a more perfect build of that project's brief." (22 Dec) | notes/birthday2-prompt.md | no: new kind (a request) | - | built 22-23 Dec; animatic being rendered |
+| 1 | all | all | "Redo my birthday film. Take the same brief, look at the notes I gave, analyse the finish product. Then design a prompt an execute it that promises a more perfect build of that project's brief." (22 Dec) | notes/birthday2-prompt.md | no: new kind (a request) | - | built 22-23 Dec; animatic 1 sent 23 Dec |
