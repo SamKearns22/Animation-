@@ -386,21 +386,23 @@ def faint_lines_hold_still():
     import body as B
     from PIL import Image
 
-    def restless(on):
+    from scipy.ndimage import shift
+
+    def restless(on, size, lw):
+        """How much each drawing differs from the one before once the line's own true move is taken out, against the line's strength."""
         was, ss, B.SMOOTH[0], B.SS = B.SMOOTH[0], B.SS, on, 1
         try:
-            got = []
-            for i in range(8):                             # a nearly level line, moved an eighth of a dot at a time
+            got, k = [], size / 300
+            for i in range(12):                            # a nearly level wrinkle, sinking .3 of a dot a drawing
                 img = Image.new('RGBA', (300, 90), (238, 186, 164, 255))
-                B.Pen(img, B.Cam(1.0, 540, 960)).line([(20, 30 + i / 8), (150, 26 + i / 8), (280, 31 + i / 8)], (150, 110, 95), 1.5)
-                a = 200.0 - np.asarray(img.resize((200, 60), Image.LANCZOS).convert('L'), float)
-                got.append((a - a[-1].mean())[:, 20:180].max(0))      # how dark it looks, place by place
-            got = np.array(got)
-            return float(np.abs(np.diff(got, axis=0)).mean() / got.mean())
+                B.Pen(img, B.Cam(1.0, 540, 960)).line([(20, 30 + .3 * i), (150, 26 + .3 * i), (280, 31 + .3 * i)], (150, 110, 95), lw)
+                a = np.asarray(img.resize((size, size * 3 // 10), Image.LANCZOS).convert('L'), float)
+                got.append(a[0, 0] - a)
+            return sum(np.abs(shift(a, (.3 * k, 0), order=1) - b).sum() for a, b in zip(got, got[1:])) / sum(b.sum() for b in got[1:])
         finally:
             B.SMOOTH[0], B.SS = was, ss
-    new, old = restless(True), restless(False)
-    return new < .5 * old, f'how much its darkness changes from one drawing to the next: {new:.3f} now, {old:.3f} as before'
+    rows = {(size, lw): (restless(True, size, lw), restless(False, size, lw)) for size in (300, 200) for lw in (1.2, 1.5, 2.4)}
+    return all(n < .67 * o for n, o in rows.values()), 'change beyond the line\'s own move (picture size, line): now / before: ' + ', '.join(f'{k}: {n:.2f} / {o:.2f}' for k, (n, o) in rows.items())
 
 
 @test
