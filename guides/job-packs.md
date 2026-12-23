@@ -92,7 +92,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
   over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
-- **The next new film's FIRST animatic gets the closer look (Sam's Y, 23 Dec):** `python3 source/blocks_look.py pack VIDEO.mp4 review/look --film MODULE`, its pages read in order and the faults mended or named BEFORE the
+- **The next new film's FIRST animatic gets the closer look (Sam's Y, 23 Dec):** the animatic's render prints the one command (`blocks_look.py pack VIDEO.mp4 review/look --record VIDEO.mp4.look.json`, seconds; the record is kept as the film is drawn since 23 Dec, so nothing is drawn twice; never `--film`, which redraws the film: that was Patriot Christmas's "never finishes"), its pages read in order and the faults mended or named BEFORE the
   animatic goes to Sam (an Opus chat reads them). Then set what it found beside Sam's own notes, write the comparison in notes/blocks-seeing.md, and ask him whether to keep it. One film only until then; advice, it stops nothing.
 - **Every video
   is finished by** (no CranbriJoos sign-off, Sam 18 Dec; `--signoff` only if Sam asks for it back): `python3
