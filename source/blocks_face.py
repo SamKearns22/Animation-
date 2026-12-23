@@ -772,7 +772,7 @@ class Draw:
         if not self.solo:
             self.neckwork(neck, cloth)
         for sh in P.get('shades', []):
-            self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
+            self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), face if sh.get('over') else skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
         if self.F.knit:
             self.wool(hair)
         self.features(skin, face)
@@ -821,6 +821,8 @@ class Draw:
                 X = self.F.on_hair(smooth(st['p'], 40), 0, sd)
                 self.stroke(X, st.get('w', 2), st.get('c', INK), seen=True, tol=30)
         self.glasses()
+        for fn in P.get('worn', []):                               # a visor, a headband ...: drawn by the film's own file, fn(this Draw)
+            fn(self)
         im = cv2.resize(np.clip(self.im, 0, 255), (int(round(self.W / self.k)), int(round(self.H / self.k))), interpolation=cv2.INTER_AREA)
         return im.astype(np.uint8)
 

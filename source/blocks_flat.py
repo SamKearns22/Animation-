@@ -32,6 +32,15 @@ SEAM = .190                                                     # how far below 
 LINE = .0030                                                    # the pen, metres
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
+GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
+HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
+_garb = lambda s: GARB.get(s.get('design', s['wear']), {})
+KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
+              # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest
+
+
+def _kit(s, what):
+    return KIT.get(s.get('kit') or s['wear'], {}).get(what)
 
 
 # ------------------------------------------------------------------------------------------------ which drawing
@@ -605,9 +614,16 @@ def _torso(S, G):
         if s['wear'] == 'bomber':                                    # a padded front: one round line over chest and belly
             fr = _over(fr)
         fr = [(.050, .492)] + fr + [(fr[-1][0] + .006, -.06 if hem < -.08 else -.03), (fr[-1][0] + .010 - 1.6 * gath(hem), hem)]
-        bk = ([(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
+        bk = ([(-.060, .514), (-.082, .494)] if s.get('short') else [(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
+    if not G['side'] and (s.get('guard')):                              # a raised arm takes the corner of the chest up with it
+        P = np.array(P, float)
+        for sd in 'LR':
+            up_ = float(np.clip((B.unit(G['el' + sd] - G['sh' + sd])[1] + .1) / .5, 0, 1))
+            on = P[:, 0] * (SG[sd] if v == 'front' else -SG[sd]) > 0
+            b_ = np.clip((P[:, 1] - .20) / .17, 0, 1)
+            P[:, 0] *= 1 - .11 * up_ * on * b_ * b_ * (3 - 2 * b_) * np.clip((.485 - P[:, 1]) / .05, 0, 1)
     Q = body(G, P)
     if s['wear'] == 'armour' and not G['side']:                         # a bare neck leans the way the head does
         c0, _, up0 = _on(G, B.COLLAR)
@@ -627,11 +643,13 @@ def _torso(S, G):
         bare = S.poly(body(G, [(-n0, .47), (n0, .47), (n0, .512), (n0 + .02, .56), (-n0 - .02, .56), (-n0, .512)]))
     S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
     if not G['side']:
-        for d in W.DESIGN[s['wear']](s, n):
+        for d in W.DESIGN[s.get('design', s['wear'])](s, n) if not _kit(s, 'paint') else ():
             if bool(d.get('back')) != (v == 'back') or d.get('hem') or 'c' in d and tuple(d['c']) in (s.get('sleeve'), s.get('robe')):
                 continue                                               # sleeves and a robe's fronts are pieces of their own
             cl = d.get('closed', 1)
             p = np.asarray(d['p'], float) if d.get('raw') else _curve(d['p'], bool(cl))
+            if d.get('lap') and G.get('sat'):                          # sat facing us, a belt or hem goes up into the lap with the body's own edge
+                p[:, 1] = np.where(p[:, 1] < .03, .03 - (.03 - p[:, 1]) * (1 - .78 * G['sat']), p[:, 1])
             if s['wear'] == 'armour' and d.get('c') == s['cape']:
                 p[:, 1] += .09 * (p[:, 1] > .4785)                        # the cape's red goes right over the shoulder
             if not s.get('tie') and s['wear'] == 'two_piece' and d.get('c') == s['shirt']:
@@ -645,6 +663,8 @@ def _torso(S, G):
                 S._ink(f, 0, 0, B.face_of(s).P['col']['shade'] if d['c'] == 'skin' else d['c'])
             if d.get('w'):
                 S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), d.get('col', INK), clip=m, closed=bool(cl))
+        if _kit(s, 'paint'):
+            _kit(s, 'paint')(S, G, m)
         for e in S.edge(m):
             S.stroke(e, 1, hide=bare, closed=True)
         if s['wear'] == 'robe':
@@ -690,6 +710,13 @@ def _seated_skirt(G, P, Q):
 
 def _side_clothes(S, G, m):
     """What shows of the clothes from the side, each garment its own drawing."""
+    if 'side' in _garb(G['s']):
+        return _garb(G['s'])['side'](S, G, m)
+    if _kit(G['s'], 'paint'):
+        _kit(G['s'], 'paint')(S, G, m)
+        for e in S.edge(m):
+            S.stroke(e, 1, closed=True)
+        return _robe(S, G, m) if G['s']['wear'] == 'robe' else None
     {'two_piece': _side_suit, 'robe': _robe, 'armour': _side_armour, 'bomber': _side_bomber}[G['s']['wear']](S, G, m)
 
 
@@ -907,6 +934,8 @@ def _robe(S, G, m):
         f, b = (lambda y: _w(G, y)[1]), (lambda y: _w(G, y)[2])
         at = lambda p: body(G, np.array(p, float) * [g, 1])
         n = .0
+        if _kit(s, 'paint'):                                           # a coat: what is under it is the garment's own drawing
+            return _coat_side(S, G, m, P)
         tr = ((122, 34, 42), (206, 158, 62))
         ys = np.linspace(.345, .50, 9)                                  # shirt and tie above the jumper's striped neck
         fx = [f(min(y, .455)) for y in ys]
@@ -931,8 +960,20 @@ def _robe(S, G, m):
         top = m & S.poly(np.vstack([inn[inn[:, 1] > _on(G, .06)[0][1]], body(G, [(sg * .40, .06), (sg * .40, .56)])]))
         low = S.poly(np.vstack([inn[inn[:, 1] < _on(G, .09)[0][1]], [(inn[-1] + outr[-1]) / 2 - [0, .006 * k]], outr[::-1]]))
         S.shape(_close(top | low, .12 * k * S.px), r)
+    if _kit(s, 'paint'):
+        return
     x, y = .105 * s['wide'], .372
     S.shape(S.poly(body(G, _curve([(x - .013, y), (x - .013, y), (x + .013, y + .003), (x + .013, y + .003), (x + .012, y - .020), (x, y - .034), (x - .012, y - .021)]))), (150, 48, 52), .7, clip=m)
+
+
+def _coat_side(S, G, m, P):
+    """The near front of an open long coat, from the side."""
+    s, g, k = G['s'], G['face'], G['k']
+    f = lambda y: _w(G, y)[1]
+    at = lambda p: body(G, np.array(p, float) * [g, 1])
+    up = [(.030, .53), (f(.455) - .062, .490), (f(.42) - .058, .43), (f(.36) - .046, .36), (f(.25) - .036, .25), (f(.16) - .034, .16)]
+    q = m & S.poly(np.vstack([at(_curve(up, False)), at([(f(.10) - .034, .10), (f(.06) - .036, .04), (-.30, .04), (-.30, .56)])]))
+    S.shape(_close(q | S.poly(P['near']), .12 * k * S.px), s['robe'], soft=.012 * k * S.px)
 
 
 def _cape(S, G):
@@ -978,11 +1019,15 @@ def _neck_w(G):
 def _collar(S, G):
     """What stands round the neck: a shirt collar and tie knot, an open collar, a school shirt in a robe, or a jacket's stand collar."""
     s, v, g = G['s'], G['view'], G['face']
+    if _kit(s, 'collar'):
+        return _kit(s, 'collar')(S, G)
     if s['wear'] == 'armour':
         return
     n = _neck_w(G)
     nk = B.face_of(s).P['neck']
     q = (nk['front'] - nk['back']) / 2 * s['unit'] / .0685                # how deep this neck is, seen from the side, beside the first one drawn
+    if 'collar' in _garb(s):
+        return _garb(s)['collar'](S, G, n, q)
     if s['wear'] == 'bomber':
         return _stand(S, G, n, q)
     sh, top = s.get('shirt', (238, 238, 236)), s['robe'] if s['wear'] == 'robe' else s['top']
@@ -1045,9 +1090,9 @@ def _arm(S, G, sd):
     skin = dk(B.face_of(s).P['col']['skin'], .5 + .5 * f)
     wear = s['wear']
     base = skin if wear == 'armour' else dk(s['robe'] if wear == 'robe' else s.get('sleeve', s['top']), f)
-    own = wear in ('armour', 'bomber')                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
+    own = wear in ('armour', 'bomber') or bool(s.get('guard') or _kit(s, 'own'))                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
     S.shape(S.disc(G['hand' + sd], r), skin)
-    if wear in ('two_piece', 'robe'):
+    if wear in ('two_piece', 'robe') and not _kit(s, 'paint'):
         S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'] if wear == 'two_piece' else s['top'], f), .85)
     o = np.zeros(2)
     if not G['side']:
@@ -1060,11 +1105,33 @@ def _arm(S, G, sd):
         rr = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
     else:
         rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], SLEEVE.get(wear) or ([.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042])) * k * lk
+    if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
+        cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
+        ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
+        S.shape(S.tube(path[t > cut - .06], ra[t > cut - .06], start=False), skin)
+        u = np.linspace(0, cut, max(10, int((t <= cut).sum())))
+        path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .35, .7, 1], [.047, .066, .067, .068]) * k * lk
     m = S.tube(path, rr)
+    lift = float(np.clip((B.unit(E - Sh)[1] + .1) / .5, 0, 1)) if (_garb(s) or _kit(s, 'paint') or _kit(s, 'arm')) and not own and not G['side'] and G.get('torso') is not None else 0.
+    if lift > 0:                                                     # a raised arm draws the cloth at the armpit up with it: one line from the waist to under the sleeve, no corner
+        c_, ax_, _ = _on(G, B.SHY)
+        o_ = 1. if (Sh - c_) @ ax_ > 0 else -1.
+        L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+        i_ = min(int(np.searchsorted(L_, (.07 + .10 * lift) * k)), len(path) - 2)
+        d_ = B.unit(path[i_ + 1] - path[i_ - 1])
+        n_ = np.array([-d_[1], d_[0]]) * (1 if np.array([-d_[1], d_[0]]) @ ax_ * o_ > 0 else -1)
+        y_ = .36 - .11 * lift
+        q0, q1 = path[i_] + n_ * rr[i_], body(G, [(o_ * (_w(G, y_)[0] - .006), y_)])[0]
+        c1, c0_ = body(G, [(o_ * _w(G, y_)[0], y_ + .09)])[0], q0 - d_ * .07 * k
+        u_ = np.linspace(0, 1, 20)[:, None]
+        gus = S.poly(np.vstack([(1 - u_) ** 3 * q0 + 3 * u_ * (1 - u_) ** 2 * c0_ + 3 * u_ ** 2 * (1 - u_) * c1 + u_ ** 3 * q1, body(G, [(o_ * .06, y_), (o_ * .06, .42)]), path[:1]]))
+        m = m | gus & ~cv2.erode(G['torso'], np.ones((2 * int(S.lw) + 2 * S.ss + 1,) * 2, np.uint8))      # only beside the body: what is drawn on the chest stays
     hide = None
     painted = m
     if G.get('torso') is not None and not far:                       # the sleeve grows out of the shoulder: no line across the top of the arm
-        hide = S.disc(Sh + [0, -.004 * k], (.094 + (SEAM - .094) * hang) * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
+        hide = S.disc(Sh + [0, -.004 * k], (.094 + (s.get('seam', SEAM) - .094) * hang) * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
+        if lift > 0:
+            hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         U = _close(m | G['torso'], .10 * k * S.px)
         inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
@@ -1077,8 +1144,12 @@ def _arm(S, G, sd):
             fresh = (U & ~U0) | (near & U & ~G['torso'] & ~m)
             near = near | cv2.dilate(fresh, np.ones((2 * int(S.lw) + 9,) * 2, np.uint8))
             inside = cv2.dilate(fresh, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(U, np.ones((3, 3), np.uint8))
-        if not G['side']:
+        if not G['side'] or _garb(s):
             near = near & ~_kept(S, G, base)
+        if s.get('short'):                                              # its hem is the sleeve's own
+            d_ = B.unit(path[-1] - path[-3])
+            a_, n_, w_ = path[-1] - d_ * .020 * k, np.array([-d_[1], d_[0]]), .4 * k
+            near = near & S.poly([a_ + n_ * w_, a_ - n_ * w_, a_ - n_ * w_ - d_ * w_, a_ + n_ * w_ - d_ * w_])
         if G.get('stand') is not None:                                  # a stand collar stays whole beside the shoulder
             near = near & ~G['stand']
         e = np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)
@@ -1097,7 +1168,7 @@ def _arm(S, G, sd):
         elif B.unit(E - Sh)[1] < -.6:                                   # an arm that hangs leaves the lapel beside it showing
             keep = S.im.copy()
             S.shape(m, base, hide=hide | band | inside)
-            own_ = (hide & cv2.erode(G['torso'], e)) > 0
+            own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
             S.im[own_] = keep[own_]
         else:
             S.shape(m, base, hide=hide | band | inside)
@@ -1112,20 +1183,30 @@ def _arm(S, G, sd):
         _armhole(S, G, Sh, path, rr, hide, hang)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
-    if wear == 'armour':                                             # the cape's red cap over the top of the arm, and a bracer
+    if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
         i = int(np.searchsorted(t, .15))
         d = B.unit(path[i + 1] - path[i - 1])
         n = np.array([-d[1], d[0]])
         a, w = path[i], .30 * k
-        S.recolour(cv2.dilate(painted, np.ones((3, 3), np.uint8)) & S.poly([a + n * w, a - n * w, a - n * w - d * w, a + n * w - d * w]), skin, s['cape'])
+        S.recolour(cv2.dilate(painted, np.ones((3, 3), np.uint8)) & S.poly([a + n * w, a - n * w, a - n * w - d * w, a + n * w - d * w]), base, s.get('guard') or s['cape'])
         x = np.linspace(-1, 1, 9)
         S.line([a + n * q * (rr[i] + .004 * k) for q in x], 1.1, clip=cv2.dilate(m, np.ones((3, 3), np.uint8)))
+    if wear == 'armour':                                             # and a bracer
         a, b = E + (Wr - E) * .34, E + (Wr - E) * .93
         S.shape(S.tube([a, (a + b) / 2, b], np.array([.0555, .051, .043]) * k * lk, start=False), dk(s['top'], f), .95)
     if wear == 'bomber':
         S.shape(S.tube([Wr - fa * .036 * k, Wr + fa * .002 * k], np.array([.047, .044]) * k * lk, start=False), dk(s['top'], .8), .9)
         if G['view'] != 'back' and not far:
             _badge(S, G, sd, Sh, path, rr, m)
+    if 'arm' in _garb(s):
+        _garb(s)['arm'](S, G, sd, Sh, path, rr, t, m)
+    how = (G['J']['F'].get('held', s.get('held')) or {}).get(sd)
+    if how:
+        HELD[how['kind']](S, G, sd, how)
+    if _kit(s, 'arm'):
+        _kit(s, 'arm')(S, G, sd, path, rr, m)
+    if _kit(s, 'held'):
+        _kit(s, 'held')(S, G, sd)
 
 
 _BADGES = {}
@@ -1484,3 +1565,11 @@ def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all'):
         P = [(-.235, -.195, 0, h + .46), (.175, .215, 0, h), (-.235, .235, h - .055, h)]
     for r in P:
         S.shape(q(*r), col)
+
+
+for _m in 'abcd':                                                 # Dumbsday's people, each group in a file of its own
+    try:
+        __import__(f'blocks_dd_{_m}')
+    except ModuleNotFoundError as _e:
+        if _e.name != f'blocks_dd_{_m}':
+            raise
