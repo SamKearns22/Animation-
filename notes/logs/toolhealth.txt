@@ -1,17 +1,17 @@
-Tool health (18 Dec 13:08): 14 of 16 working
-The handover: working.
-The cost watch: working.
+Tool health (23 Dec 08:54): 9 of 16 working
+The handover: partly working – the end-of-chat checks read none of Sam's messages in 2 chats since 21 Dec whose saved log holds notes (e.g. chat 3749fbaa): the ledger counted 0 notes (handover.turns; Dumbsday lessons 1); 1 request of Sam's this week were never written in the notes and he had to make them again (e.g. "We don't put cranberry titles on our videos anymore, weird t", 2026-12-18, again 2026-12-20).
+The cost watch: partly working – 4 chats this week went past the red line without handing over (e.g. chat 0f94508b, 384 thousand).
 The model guard: working.
-The chain guard: working.
+The chain guard: partly working – 2 chats ran on another model than its handover named (e.g. chat Hd6SUy73, 2026-12-19: want sonnet, got claude-opus-5-5).
 The code finder: working.
-The finder reminder: working.
+The finder reminder: partly working – in 4 of 18 rounds of Sam's notes this week the chat searched film code by hand and never used the finder (the reminder warns, it does not stop).
 The kit list search: working.
-The film page: working.
+The film page: partly working – in 7 of 18 rounds of Sam's notes this week the chat read whole code files instead of the page.
 The job packs: working.
 Kit tests only when needed: working.
-The cost records: working.
-Saving to GitHub: broken – 1 branch (separate copies a chat saved to) hold work that is neither on the main copy nor named in the notes (e.g. freeze/vetoed); cannot judge: this copy of the project holds less than a week of history and could not fetch more.
-The body check on finished films: partly working – 1 finished film first saved this week have no body check record (e.g. animations/vetoed/moves-2-pistol.mp4).
+The cost records: partly working – 1 of 121 cost rows since 2026-12-07 do not say which chat they belong to.
+Saving to GitHub: broken – cannot judge: this copy of the project holds less than a week of history and could not fetch more.
+The body check on finished films: working.
 The cast check: working.
 Printout and picture limits: working.
 The plan gate: working.
