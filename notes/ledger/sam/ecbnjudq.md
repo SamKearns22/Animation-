@@ -12,3 +12,6 @@ See if you can blend your improvements to facial recognition into the existing a
 
 Tell me how you achieved the better movement/animation.
 
+### 2026-12-23T07:49:54
+Note: please use the new HBO Ron and Harry as that's the one we will likely parody in the future
+
