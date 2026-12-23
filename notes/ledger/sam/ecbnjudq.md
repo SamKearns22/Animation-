@@ -35,3 +35,7 @@ The aim is to produce a comprehensive human body kit that reflects these 5.6 cha
 ### 2026-12-23T08:04:22
 Before you continue, please note I would like this work to end with a prompt I can give to Dumbsday V2 that will redo the drawing designs in that film to reflect your new suite of face, body and animation improvements
 
+### 2026-12-23T08:07:33
+Please also open another chat once you're done with this suite of improvements to run your new capabilities over our House of Commons build. Apply it to all aspects of the build, setting, characters, animation.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
