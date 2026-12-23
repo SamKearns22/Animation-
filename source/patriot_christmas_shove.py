@@ -28,9 +28,9 @@ FILM, V, C = P.FILM, P.V, P.C
 FPS = 24
 SMOOTH_WHY = 'the camera slides along the queue: at 12 a second it judders'
 U = 0.00152
-X0, LANE = -8.95, 3.5
+X0, LANE = -8.95, 3.62
 SP = M.GAITS['brisk']['sps'] * M.GAITS['brisk']['step'] * 1.78 / 1.75
-DUR = 5.25
+DUR = 5.4
 SHOTS = [('1', 0.0, DUR)]
 GAP = .46                               # his chest to theirs when he meets them, metres
 
@@ -57,10 +57,13 @@ def _j(name):
 HANDS = {                               # (L target, R target), the body's own frame; None: hanging at the side
     'rest': (None, None),
     'fling': ((-318, 60, 20), (205, 40, 150)),
-    'pitch': ((-130, 190, 215), (150, 160, 200)),
+    'pitch': ((-75, 235, 165), (170, 140, 200)),          # thrown forward, the arm on his side caught in close
+    'pitch_near': ((-160, 140, 200), (75, 235, 165)),
+    'what_far': (None, (205, 205, 130)),
     'protest': ((-105, 95, 215), None),
     'what': ((-205, 215, 130), (205, 205, 130)),
     'fist': (None, (150, -10, 175)),
+    'fistL': ((-300, 30, 30), None),
     'chest': ((-60, 210, 135), None),
     'draw': ((-165, 330, 95), (110, 300, 175)),
     'clasp': ((-22, 250, 130), (22, 250, 130)),
@@ -105,33 +108,34 @@ def body_xz(yaw, dx, dd):
 
 
 # ------------------------------------------------------------------------------------------------ the queue
-CROSS = dict(frown=.05, brow_up=-.015, corners=-.7)
-ANGRY = dict(frown=.06, brow_up=-.02, mouth='v:E')
-OUTRAGE = dict(frown=.045, brow_up=.02, wide=.5, mouth='v:O')
-IRKED = dict(frown=.03, lid4=.3, corners=-.8)
+CROSS = dict(frown=.085, brow_up=-.03, corners=-.9, squint=.3)
+ANGRY = dict(frown=.09, brow_up=-.035, mouth='v:E')
+OUTRAGE = dict(frown=.08, brow_up=-.01, wide=.35, mouth='v:O')
+IRKED = dict(frown=.06, brow_up=-.02, lid4=.3, corners=-.9)
 OW = dict(brow_up=.045, wide=.7, mouth='v:O')
 WAIT = dict(corners=-.1)
 
 QUEUE = [
-    # name, x, d, how, (dx, dd) moved, yaw: waiting / as he comes / after, head as he comes, lean at the hit, hands: comes / hit / after, faces: comes / after
-    dict(name='dad2', x=-7.72, d=3.56, how='shoulder', go=(.34, .40), yaw=(45, 45, 45), head=(None, 0, 90), lean=17, hands=('rest', 'pitch', 'fist'), face=(WAIT, ANGRY), see=.10, back=.62),
-    dict(name='mum1', x=-6.62, d=3.90, how='brush', go=(.10, .10), yaw=(45, -45, 45), head=(None, None, 90), lean=-6, hands=('draw', 'draw', 'draw'), face=(OW, CROSS), see=.62, back=.50),
-    dict(name='dad1', x=-5.42, d=3.58, how='sweep', go=(.42, .42), yaw=(45, -45, -45), head=(None, None, 45), lean=-17, hands=('what', 'fling', 'what'), face=(IRKED, OUTRAGE), see=.70, back=.70),
-    dict(name='mum2', x=-4.22, d=3.62, how='shoulder', go=(.26, .36), yaw=(45, -45, 45), head=(None, None, 90), lean=-13, hands=('protest', 'fling', 'chest'), face=(CROSS, OUTRAGE), see=.80, back=.60),
-    dict(name='dad3', x=-3.32, d=3.60, how='sweep', go=(.30, .42), yaw=(45, 45, 45), head=(None, -45, 90), lean=16, hands=('rest', 'pitch', 'what'), face=(IRKED, OUTRAGE), see=.55, back=.62),
-    dict(name='mum3', x=-2.62, d=3.74, how='brush', go=(.16, .24), yaw=(45, 45, 45), head=(None, -45, 90), lean=9, hands=('rest', 'clasp', 'rest'), face=(IRKED, IRKED), see=.75, back=.45),
+    # name, x, d, how, go (dx, dd) moved: + dd away from us, yaw: waiting / as he comes / knocked / after, head: as he comes / after,
+    # lean at the hit (+ pitched forward), hands: comes / hit / after, faces: comes / after, see: s before the hit, back: s after it
+    dict(name='dad2', x=-7.72, d=3.60, how='shoulder', go=(.62, .52), yaw=(45, 45, 45, 45), head=(0, 90), lean=24, hands=('rest', 'pitch', 'fist'), face=(WAIT, ANGRY), see=.10, back=.92),
+    dict(name='mum1', x=-6.06, d=4.00, how='brush', go=(.12, .08), yaw=(45, -45, -45, 45), head=(None, 90), lean=-6, hands=('draw', 'draw', 'draw'), face=(OW, CROSS), see=.62, back=.55),
+    dict(name='dad1', x=-5.30, d=3.57, how='sweep', go=(.56, -.44), yaw=(45, -45, 45, 45), head=(None, 90), lean=25, hands=('what', 'pitch_near', 'fistL'), face=(IRKED, OUTRAGE), see=.70, back=.98),
+    dict(name='mum2', x=-4.22, d=3.64, how='shoulder', go=(.70, .46), yaw=(45, -45, -45, 45), head=(None, 90), lean=-21, hands=('protest', 'fling', 'chest'), face=(CROSS, OUTRAGE), see=.80, back=.90),
+    dict(name='dad3', x=-3.00, d=3.64, how='shoulder', go=(.62, .48), yaw=(45, 45, 45, 45), head=(-45, 90), lean=23, hands=('rest', 'pitch', 'what_far'), face=(IRKED, OUTRAGE), see=.55, back=.80),
+    dict(name='mum3', x=-1.86, d=3.96, how='brush', go=(.14, .16), yaw=(45, 45, 45, 45), head=(-45, 90), lean=11, hands=('rest', 'clasp', 'rest'), face=(IRKED, IRKED), see=.80, back=.50),
 ]
 KIDS = [
-    dict(name='kid5', x=-7.98, d=3.14, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.5), dict(brow_up=(.05, 0.0), wide=.3, corners=-.4)), hands=('rest', 'clasp'), go=(.06, -.02)),
-    dict(name='kid2', x=-6.98, d=3.52, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05, mouth='v:O'), dict(corners=-1.0, brow_up=.02, tears=.8)), hands=('rest', 'rest'), go=(.10, .24), early=.55),
-    dict(name='kid1', x=-5.00, d=3.13, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.10, -.02)),
-    dict(name='kid4', x=-4.02, d=3.13, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.3, corners=-.3), dict(brow_up=(.05, 0.0), wide=.5, corners=-.5)), hands=('rest', 'rest'), go=(.05, -.01)),
-    dict(name='kid3', x=-2.92, d=3.15, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05), dict(wide=.9, brow_up=.05, mouth='v:O')), hands=('rest', 'clasp'), go=(.08, -.02)),
+    dict(name='kid5', x=-8.02, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.5), dict(brow_up=(.05, 0.0), wide=.3, corners=-.4)), hands=('rest', 'clasp'), go=(.04, -.01)),
+    dict(name='kid2', x=-6.52, d=3.62, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05, mouth='v:O'), dict(corners=-1.0, brow_up=.02, tears=.8)), hands=('rest', 'rest'), go=(.03, .36), early=.60),
+    dict(name='kid1', x=-4.72, d=3.98, yaw=(45, -45, 45), face=(WAIT, dict(wide=.7, brow_up=.04), dict(wide=1.0, brow_up=.055, mouth='v:O')), hands=('rest', 'cheeks'), go=(.10, .04)),
+    dict(name='kid4', x=-3.62, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(brow_up=(.05, 0.0), wide=.3, corners=-.3), dict(brow_up=(.05, 0.0), wide=.5, corners=-.5)), hands=('rest', 'rest'), go=(.05, -.01)),
+    dict(name='kid3', x=-2.28, d=3.10, yaw=(45, -45, 45), face=(WAIT, dict(wide=.9, brow_up=.05), dict(wide=.9, brow_up=.05, mouth='v:O')), hands=('rest', 'clasp'), go=(.06, -.01)),
 ]
 
 
 def hit(r):
-    return when(r['x'] - GAP)
+    return when(r['x'] - (GAP + .12 if r['how'] == 'sweep' else GAP))       # a sweep is at arm's length
 
 
 def step(q, a, b):
@@ -144,39 +148,42 @@ def grown(r, t):
     q = t - hit(r)
     name = r['name']
     sp, j = C.who(name)
-    k = keys(q, (-.02, 0.0), (.34, 1.0, 'out'))                        # the shove itself: fast away, then steadying
-    x, d = r['x'] + r['go'][0] * k, r['d'] + r['go'][1] * k
-    came, after = q > -r['see'], q > r['back'] - .12
-    yaw = r['yaw'][2] if after else r['yaw'][1] if came else r['yaw'][0]
-    head = r['head'][2] if after else r['head'][1] if came else r['head'][0]
-    # feet: each stays where it is until its own step
-    big = 1.0 if r['how'] != 'brush' else .5
+    far = r['how'] != 'brush'
+    T = .62 if far else .36                                            # how long the shove carries them
+    kx, kd = keys(q, (-.02, 0.0), (T, 1.0, 'out')), keys(q, (.02, 0.0), (T * .85, 1.0))
+    x, d = r['x'] + r['go'][0] * kx, r['d'] + r['go'][1] * kd
+    came, knocked, after = q > -r['see'], q > .02, q > r['back'] - .12
+    n = 3 if after else 2 if knocked else 1 if came else 0
+    yaw = r['yaw'][n]
+    head = r['head'][1] if after else None if knocked else r['head'][0] if came else None
+    # feet: each stays where it is until its own step (three staggering steps, or two small ones)
     first, second = ('R', 'L') if r['lean'] < 0 else ('L', 'R')
-    for s, (a, b) in ((first, (.02, .20)), (second, (.16, .38))):
-        u, up = step(q, a, b)
-        # how far this foot is behind (or ahead of) where the body has got to
-        ex, ed = r['go'][0] * (u - k), r['go'][1] * (u - k)
-        bx, bz = body_xz(yaw, ex, ed)
+    plan = {first: ((.00, .17, .55), (.34, .54, 1.0)), second: ((.15, .36, 1.0),)} if far else {first: ((.02, .18, 1.0),), second: ((.14, .34, 1.0),)}
+    for s in 'LR':
+        u, up = 0.0, 0.0
+        for a, b, to in plan[s]:
+            w, h = step(q, a, b)
+            u, up = u + (to - u) * w, max(up, h)
+        bx, bz = body_xz(yaw, r['go'][0] * (u - kx), r['go'][1] * (u - kd))
         fx, fy, fz = j['foot' + s]
-        j['foot' + s] = (fx + bx, fy - 70 * up * big, fz + bz + (22 if s == 'L' else -22))
-        j['toe' + s] = 14.0 * up
-    j['bob'] = 16 * big * bounce(q, .16, 1.6) + 4
-    lean = r['lean'] * keys(q, (-.02, 0.0), (.10, 1.0, 'out'), (.30, .75), (.62, -.12), (.85, 0.0))
-    j['lean'] = lean + 2.5 * smooth((q - r['back']) / .25) * (1 if name != 'mum3' else 0)
-    j['nod'] = keys(q, (0, 0.0), (.08, -1.6 if r['lean'] > 0 else 2.0, 'out'), (.35, 0.0))
+        j['foot' + s] = (fx + bx, fy - (80 if far else 36) * up, fz + bz + (22 if s == 'L' else -22))
+        j['toe' + s] = 16.0 * up
+    j['bob'] = 4 + (26 if far else 9) * keys(q, (0, 0.0), (.16, 1.0, 'out'), (.45, .6), (.75, 0.0))
+    j['lean'] = r['lean'] * keys(q, (-.02, 0.0), (.13, 1.0, 'out'), (T * .8, .72), (T + .22, -.10), (T + .42, 0.0)) + 2.5 * smooth((q - r['back']) / .25) * (name != 'mum3')
+    j['nod'] = keys(q, (0, 0.0), (.08, -2.0 if r['lean'] > 0 else 2.4, 'out'), (.45, 0.0))      # the head is left behind for a moment
     # hands: waiting, as he comes, thrown by the shove, then their own answer
     comes, thrown, own = r['hands']
-    if q < 0:
+    if q < 0.02:
         hands(j, name, 'rest', comes, smooth((q + r['see'] - .12) / .3))
     elif q < r['back'] - .10:
-        hands(j, name, comes, thrown, keys(q, (0, 0.0), (.12, 1.0, 'out')))
+        hands(j, name, comes, thrown, keys(q, (0, 0.0), (.14, 1.0, 'out')))
     else:
-        hands(j, name, thrown, own, smooth((q - r['back'] + .10) / .30))
+        hands(j, name, thrown, own, smooth((q - r['back'] + .10) / .26))
     if q < -r['see']:
         face = WAIT
     elif q < 0:
         face = r['face'][0]
-    elif q < r['back'] - .15:
+    elif not after:
         face = OW
     else:
         face = r['face'][1]
@@ -239,14 +246,14 @@ def patriot(t):
     m = next((s for a, b, s in WORDS if a <= t < b), None)
     if m:
         face['mouth'] = 'v:' + m
-    if t > 4.45:                                                        # he sees him
-        face = dict(brow_up=.035, wide=.55 * smooth((t - 4.45) / .15))
+    if t > 4.5:                                                        # he sees him
+        face = dict(brow_up=.035, wide=.55 * smooth((t - 4.5) / .15))
     return P.stand('patriot', px(t), LANE, 90, 0.0, j, **face)
 
 
 def waiting(t):
     """Santa smiling for the next child, then he sees what is coming; so does she."""
-    s = smooth((t - 4.62) / .16)
+    s = smooth((t - 4.85) / .16)
     return [P.santa_sits(smile=.6 * (1 - s), corners=.5 - .9 * s, brow_up=.04 + .015 * s, wide=.3 + .6 * s, look=-1.0, mouth='v:O' if s > .8 else None, lean=-4 - 3 * s),
             P.elf(look=-1.0 if t > 4.4 else -.2, wide=.35 + .5 * smooth((t - 4.4) / .15))]
 
