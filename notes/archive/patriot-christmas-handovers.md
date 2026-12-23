@@ -29,3 +29,21 @@
 - **Open rule requests:** none (house style first: Sam's Y, 23 Dec; Statement Three in CLAUDE.md, check source/flat2d.py)
 - **For Claude:** Santa's head is a hand-made pick (references/faces/invented-santa); beard style 'santa' leaves the mouth clear (mouth='v:AI' etc). `Unseen` is the undrawn seat. Every question to Sam also sends a PushNotification.
 
+
+
+# Chat 3 to chat 4 (23 Dec 2026)
+### Where things stood (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
+- **Rules that bite next:** 11 (the board before any more movement), 38 and Statement Three (flat 2D, house style first), 41 (plain circle hands), 104 (clothes beside photos)
+- **Done (chat 3, session_01J1JB7ZCVU2SEEbFasJ9gnS):** faults a to g mended in the tools: child's head (`source/people_child.py`), the balaclava front follows the solid head, no ears through it, badge slivers, jacket hem gap, Santa's hat higher, tears, winter scarf, buttoned red throne, word readable, closer lenses, fuller queue. Ten grotto pieces, Santa's suit and the elf looked at beside photos. `patriot_christmas.py clip`: only three touches of 2 to 3 cm left.
+- **Next (Opus, high), ASAP:** notes 6, 7 and 8 below (Sam, 23 Dec, from the board pictures), fixed in the shared tools; then redraw the board (`panels /tmp/pcs-board`, `clip`, `board notes/learn/patriot-christmas/board.jpg`), look at it large, send it to Sam.
+- **Note 6, what I found (side view, every house head):** the forehead slopes back about 25 degrees (real 10 to 15); the skull is cut off in a slant from the eyes to the neck (real: fullest at brow height, turning in to the nape at the ear lobe to mouth); the neck is a third of the head's depth and too far forward (real: over half); the jaw's line starts behind the ear with no corner (real: the corner sits just under and in front of the lobe). It lives in `source/turnhead.py`: the profile near line 1112, NECK['side'], NAPE_V, JAW_ANGLE; the body's own neck in `source/views_c.py` 518 must match NECK; kittest in kittests_commons.py 205-215 holds the old measures (keep its sense). Compare with a real side-on photo, then look at mum3, dad3, dad1, mum2 at 90, 45, 135 degrees (`notes/learn/patriot-christmas/side_sheet.py OUT mum3,dad3,dad1,mum2 90,45,135,0`). Finished films are frozen copies.
+- **Note 8 (three-quarter, same file, PLAN3 and the rings):** almost no skull shows behind the near ear, which sits on the head's very edge (real: a good part of the skull rounds out behind it); the near jaw runs in one slant from the ear to a chin that hangs low and wide; the far side is one straight line (real: brow, eye hollow, cheekbone, then in to the chin). Fix with note 6 as one head, so front, three-quarter and side agree; `people_child.outline` 'three' and 'side' too.
+- **Note 7:** `people_child._eyes`, `_mouth`, `_brows`: use the adults' own eye (small almond, white each side of the iris, flat upper lid), filled tapering brows and the lips of `faces`/`mouths.draw`; no flushed cheeks. Keep what makes a child: round skull, low features, small nose, small chin.
+- **Not run yet:** the winter coats have one photo only (photo sites refused more: puffer, parka, scarf, bobble hat still wanted); no critique yet; the full kit check has not run (the tests nearest the changed tools: see below); the present, balaclava and chair plan sheets wait for the film's own frames.
+- **After Sam's Y to the board:** the leap in 2D (his Y, 23 Dec), pose by pose from the clip, sent as a clip before anything is built on it; the shoving; the fabric; then the animatic.
+- **Needs Sam:** his voice recordings; his Y to the board (question 1 sent with it, below).
+- **Read:** notes/patriot-christmas-beats.md; the MAPs of patriot_christmas.py, people_child.py, turnhead.py; guides/job-packs.md "Build".
+- **Lost / Added:** Added (tell Sam with the board): the sign "Santa's Grotto", a snowy hut behind the chair, a white fence, made-up shop names, The Patriot still reading, head bowed, in shot 10 (he sits between Santa and the elf). Lost: a candy cane no camera saw.
+- **Open rule requests:** none
+- **For Claude:** `gaze_dy` is a share, -1 to 1; `tears` 0 to 1 on any face; `on_lap`, `santa_sits`, `hold`, `shelter` are the poses. Every question to Sam also sends a PushNotification.
+

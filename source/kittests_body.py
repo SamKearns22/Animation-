@@ -1498,14 +1498,16 @@ def patriot_eyes_open():
     bit more. He should only squint to that level if he's expressing hatred or distaste ... you made them really wide
     and really weird. Find the middle ground"). Why nothing saw it: no check measured his eye opening; each shot set
     its own lids (a 0.3-0.45 'sly' squint on ordinary lines, the saucer 1.0 on 'Oh'). Now every head of his goes
-    through patriots5_cast.patriot_eyes: whatever a shot asks, no lid unless sp['hate'], at least EYE_REST open, never
-    past EYE_MID. Saved faults: the shot 6 squint (lid4 0.45) and the saucer (wide 1.0) must come out in range."""
+    through patriots5_cast.patriot_eyes: whatever a shot asks, no squint unless sp['hate'], never past EYE_MID; calm, his
+    eyes are neither wide nor squinting (Patriot Christmas, Sam, 23 Dec: "his default eyes seem a bit too wide and
+    shocked, keep those moments for his comical expressiveness"). Saved faults: the shot 6 squint (lid4 0.45) and the saucer (wide 1.0) must come out in range."""
     import patriots5_cast as PC
     sp, _ = PC.patriot('rest')
     bad = []
     for ask in ({}, dict(lid4=0.45), dict(lid4=0.3, look=-0.8), dict(lid4=0.0, wide=1.0), dict(wide=0.35)):
         e = PC.patriot_eyes(dict(sp, **ask))
-        if e['lid4'] > 0 or not PC.EYE_REST <= e['wide'] <= PC.EYE_MID:
+        calm = not ask.get('wide')                              # (Sam, 23 Dec 2026: calm, the lid just rests)
+        if not (0 < e['lid4'] <= 0.2 if calm else e['lid4'] == 0) or not PC.EYE_REST <= e['wide'] <= (0.15 if calm else PC.EYE_MID):
             bad.append(f'{ask} -> lid {e["lid4"]} wide {e["wide"]}')
     h = PC.patriot_eyes(dict(sp, hate=True))
     if h['lid4'] < PC.EYE_HATE_LID:

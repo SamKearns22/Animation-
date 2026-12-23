@@ -1,0 +1,9 @@
+# Sam's messages, chat cse_01J1JB7X9xNBXEHSvjrsxyUZ (handover.py log)
+
+### 2026-12-23T11:45:46
+3/4 heads -- eye alignment needs work but head shape is better
+
+Patriot -- his default eyes seem a bit too wide and shocked, keep those moments for his comical expressiveness.
+
+Otherwise proceed. Please write a handover for me to copy and paste into different account for the film and continue kit work here
+

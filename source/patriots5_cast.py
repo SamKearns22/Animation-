@@ -41,7 +41,7 @@ import people_parts as PP                     # noqa: E402
 # patriot_eyes: white almond, small black pupil), not pale blue irises. Checked by kittest crew_eyes_match_danny.
 EYE = 0.75
 LINES = dict(hair='bald', outfit=('jumper', P3.JACKET), height=1.78, dome=-0.33, dome_wide=0.42, head=False,
-             balaclava=True, eye_scale=EYE, liner=2.4, iris_c=INK, iris_r=0.36, pupil_r=0.36)
+             balaclava=True, eye_scale=EYE, liner=2.4, iris_c=INK, iris_r=0.4, pupil_r=0.4)
 # Note 51 (Sam, 30 Nov, animatic 9; note 49 given twice): "the wide-eye acting ... prevalent in Patriots 3, none of it
 # was implemented. The Patriot's eyes are dead and inexpressive". Why 49's fix failed: the house eye's dark iris was cut
 # to the opening at 0.95 of its height, so no white ever showed above or below it and the eye read lidded whatever
@@ -304,7 +304,9 @@ _READY = []
 # weird. Find the middle ground." One rule for every drawing of him (the head itself applies it, so no shot can
 # forget): the upper lid never comes down unless the film marks hatred (sp['hate']); his resting eyes a touch open
 # (EYE_REST); a stare no wider than EYE_MID (the saucer 1.0 is gone). Checked by kittest patriot_eyes_open.
-EYE_REST = 0.5          # the resting eye's lift (faces.eyes 'wide': the opening's height x1.28, no lid; note 51, was 0.15)
+EYE_REST, EYE_REST_LID = 0.0, 0.18   # his calm eye: no lift, the lid just resting (Patriot Christmas, Sam, 23 Dec: "his default
+#   eyes seem a bit too wide and shocked, keep those moments for his comical expressiveness"; the lift was 0.5, from note 51:
+#   all white round the dot is what reads as shock). Any stress (sp['wide'] from 0.25) lifts the lid clear again.
 EYE_MID = 1.0           # the widest he goes, on stressed words and surprise (x1.55; with the small dot it reads wide,
 #                         not the old saucer: note 51, was 0.55)
 EYE_LOOK = 1.6          # his sideways look reaches the eye's corners as in Patriots 3 (the house moves it 0.38 of the
@@ -323,8 +325,8 @@ def patriot_eyes(sp):
         return sp
     sp['look'] = float(sp.get('look', 0.0) or 0.0) * EYE_LOOK
     sly = max(0.0, min(1.0, float(sp.get('sly', 0.0))))
-    sp['lid4'] = EYE_SLY_LID * sly
     k = max(0.0, min(1.0, float(sp.get('wide', 0.0) or 0.0)))     # note 51: the film's 'wide' is HOW MUCH he stresses
+    sp['lid4'] = max(EYE_SLY_LID * sly, EYE_REST_LID * (1 - min(1.0, k / 0.25)))   # calm: the lid rests; stressed: clear
     sp['wide'] = (EYE_REST + (EYE_MID - EYE_REST) * k) * (1 - sly)  # (0 at rest .. 1 his widest), never below rest
     return sp
 

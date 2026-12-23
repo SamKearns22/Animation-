@@ -19,6 +19,7 @@ import math
 import numpy as np
 
 import people_parts as PP
+import turnhead as TH
 from ink import INK, curve, open_curve
 from people_work import _outline, _inside
 
@@ -319,8 +320,8 @@ def santa_cap(p, view, sp, hx, hy):
     """Santa's hat in this film's line: a soft red crown flopping over his left (behind the head side on), a pompom, a
     thick white fur band sitting at the hairline, so his white brows and eyes stay clear (references: santa/01, 04)."""
     m = -1.0 if view in ('side', 'three_back', 'back') else 1.0
-    w = {'side': 104.0, 'three': 98.0, 'three_back': 98.0}.get(view, 96.0)
-    o = {'three': 8.0, 'side': -8.0, 'three_back': -8.0}.get(view, 0.0)
+    w = {'side': 113.0, 'three': 104.0, 'three_back': 106.0}.get(view, 96.0)
+    o = {'three': 6.0, 'side': 1.0, 'three_back': -4.0}.get(view, 0.0)
     cx, band = hx + o, hy - 101.0
     b = sp.get('hat_bounce', 0.0)
     left = 1.22 if view == 'three' else 1.08
@@ -342,26 +343,87 @@ def santa_cap(p, view, sp, hx, hy):
     p.poly(up + [top[-1], (cx + e + 7, band - 2 + dip(1))] + dn + [low[-1], (cx - e - 7, band - 2 + dip(1) + (10 if view == 'side' else 0))], FUR, INK, 2.2)
 
 
-HANG = {'three': (18, -84, 66, 6), 'side': (48, -66, 34, 14)}      # the beard below the chin on a turned head: the chin's
-#                                            x from the head's middle, its left and right edges and its point from there
+def _solid_beard(f, L):
+    """The beard as one solid round a turned head (Patriot Christmas notes 6 and 8: on the real jaw the old flat piece
+    left his chin bare side on). at(s, v): the screen point s (-1 our left edge .. 1) across it at row v, down past the
+    chin to its point; opening(v): how far out from the middle it is parted for the mouth and the cheeks (0: whole)."""
+    ny, l0, l13, l17, mw, e = L['nose_y'], L['lip0'], L['lip13'], L['lip17'], L['mw'], L['fw'] * .5
+    H = TH.H
+    inn = [(.3, e - .045), (.4, e - .05), (.52, e * .8), (ny - .02, e * .62), (l0 - .01, mw * .98), (l13 + .02, mw * .74), (l17 + .03, mw * .42), (l17 + .036, 0.0)]
+    end = [(.3, 76.0), (.5, 88.0), (.62, 95.0), (.78, 97.0), (.94, 98.0), (1.6, 100.0)]
+    half = [(.94, e * .98), (1.08, e * .86), (1.26, .31), (1.42, .19), (1.55, .08), (1.62, .012)]
+    mid, deep = [(.94, .09), (1.08, .17), (1.26, .28), (1.62, .44)], [(.94, .58), (1.08, .47), (1.26, .33), (1.62, .012)]
+    ip = lambda t, v: float(np.interp(v, [q[0] for q in t], [q[1] for q in t]))     # noqa: E731
+
+    def body(q, v):
+        """(x, z) at q degrees round, row v."""
+        if v <= .94:
+            x, z = f.ring(q, v)
+            k = .035 * min(1.0, (v - .28) / .2)                # it stands off the cheek
+            return float(x) * (1 + k * 1.4), float(z) + k * math.cos(math.radians(q))
+        r = math.radians(q)
+        return ip(half, v) * math.sin(r), ip(mid, v) + ip(deep, v) * math.cos(r)
+
+    def at(s, v):
+        q = s * ip(end, v)
+        x, z = body(q, v)
+        if v > .62:                                             # the cheek's ring eased into the hanging part
+            k = min(1.0, (v - .62) / .34)
+            k = k * k * (3 - 2 * k)
+            x1, z1 = body(q, max(v, .9401))
+            x, z = x + (x1 - x) * k, z + (z1 - z) * k
+        X, Y, Z = f.screen3(x, v + f.jaw_dy(0.0, min(v, 1.0)), z)
+        return f.cx + X * H, f.top + Y * H
+
+    def opening(v):
+        u = ip(inn, v) if v < l17 + .036 else 0.0
+        return math.degrees(math.asin(min(1.0, u / max(f.a(min(v, .94)), 1e-6)))) / ip(end, v)
+    return at, opening
 
 
 def beard_hang(p, view, sp, hx, hy):
-    """A turned head's drawing ends at its jaw; the long beard goes on below it, over the chest."""
+    """A turned head's beard, whole, over the jaw and the chest: one solid, one outline; the moustache over it."""
     bd = (sp.get('kit_house') or {}).get('beard') or {}
-    if bd.get('style') != 'santa' or view not in HANG:
+    f = sp.get('_tf')
+    if bd.get('style') != 'santa' or view not in ('front', 'three', 'side') or f is None or (view == 'front' and f.th):
         return
-    import faces as FA
+    with PP._Big():                                                # the head's own size (people_parts.HEAD_K)
+        _hang(p, view, bd, f)
+
+
+def _hang(p, view, bd, f):
+    L = f.L
     col = tuple(int(c) for c in bd['colour'])
-    a, l, r, tip = HANG[view]
-    cx, cy = hx + a, hy - 72 + FA.H * 1.0
-    edge = [(l, -42), (l + 6, -8), (l * .72, 14), (l * .74, 24), (l * .46, 48), (l * .46, 60), (tip - 16, 84), (tip, 104), (tip + 14, 80), (r * .66, 50), (r * .7, 40), (r * .95, 14), (r, -20)]
-    q = [(cx + x, cy + y) for x, y in edge]
-    p.poly(q + [(cx + r * .6, cy - 26), (cx, cy - 20), (cx + l * .7, cy - 34)], col, None)
-    p.line(q, INK, 2.4)
-    for u0, u1 in ((.55, .3), (.2, .1)):
-        for e in (l, r):
-            p.line(open_curve([(cx + e * u0, cy - 18), (cx + e * (u0 + u1) / 2 + 2, cy + 22), (cx + tip + e * u1 * .5, cy + 62)], 4), tuple(int(c * .7) for c in col), 1.7)
+    line = tuple(int(c * .7) for c in col)
+    at, opening = _solid_beard(f, L)
+    l17 = L['lip17']
+    vs = np.concatenate([np.linspace(.3, L['lip17'] + .036, 16), np.linspace(L['lip17'] + .036, 1.62, 24)[1:]])
+    turn = lambda q: sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]))     # noqa: E731
+    with p.part():
+        for v0, v1 in zip(vs, vs[1:]):
+            for sg in (-1, 1):
+                if sg > 0 and view == 'three' and v0 < l17:        # the far cheek's own thin strip only from the moustache down
+                    continue
+                a0, a1, n = opening(v0), opening(v1), 14
+                for i in range(n):
+                    s = [sg * (a + (1 - a) * k / n) for a in (a0, a1) for k in (i, i + 1)]
+                    q = [at(s[0], v0), at(s[1], v0), at(s[3], v1), at(s[2], v1)]
+                    if turn(q) * sg > 0.0:                         # that bit of it faces us
+                        p.poly(q, col, INK, 2.4)
+    for s0, v0, s1, v1 in ((-.72, .62, -.5, 1.2), (-.42, .84, -.36, 1.36), (-.12, .92, -.1, 1.46), (.18, .93, .16, 1.4), (-.86, .5, -.74, .92), (.5, .9, .4, 1.25)):
+        pts = [at(s0 + (s1 - s0) * k / 8, v0 + (v1 - v0) * k / 8) for k in range(9)]
+        a, b = at(s0 - .02, (v0 + v1) / 2), at(s0 + .02, (v0 + v1) / 2)
+        if b[0] - a[0] > .8:                                       # only where that part of it faces us
+            p.line(open_curve(pts, 3), line, 1.7)
+    ny, l0, l13, mw = L['nose_y'], L['lip0'], L['lip13'], L['mw']
+    for sg in (1, -1):                                             # the moustache's two lobes, standing off the lip
+        if sg > 0 and view == 'side':
+            continue
+        lobe = [(0.0, ny + .028), (mw * .3, ny + .02), (mw * .8, ny + .05), (mw * 1.22, l0 + .03), (mw * 1.36, l13 + .045), (mw * 1.02, l13 + .03),
+                (mw * .6, l0 - .004), (mw * .2, l0 - .012), (0.0, l0 - .02)]
+        q = lambda u, v: f.at(sg * u, v, .035)                     # noqa: E731,B023
+        p.poly(curve([q(u, v) for u, v in lobe], 4), col, INK, 1.9)
+        p.line(open_curve([q(mw * .24, ny + .045), q(mw * .75, ny + .075), q(mw * 1.15, l0 + .045)], 4), line, 1.5)
 
 
 def wear(p, view, sp, hx, hy):
@@ -423,6 +485,8 @@ def santa_beard(p, f, L, skin, bd, ink=True):
     col = tuple(int(c) for c in bd['colour'])
     shade, line = tuple(int(c * .86) for c in col), tuple(int(c * .7) for c in col)
     turned = hasattr(f, 'th')
+    if turned and f.tipped and abs(math.degrees(f.th)) < 100:
+        return                                                    # turned: beard_hang draws it whole, over the jaw
     ny, l0, l13, l17, mw, e = L['nose_y'], L['lip0'], L['lip13'], L['lip17'], L['mw'], L['fw'] * .5
     c0, c1 = f(0.0, 0.2), f(0.0, 0.95)
     U = math.dist(c0, c1) / 0.75                                  # one face height in pixels

@@ -2259,6 +2259,923 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "8a2f3e2b",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.04,
+   "src": "estimate",
+   "sid": "session_01J1JB7X9xNBXEHSvjrsxyUZ",
+   "steps": 89,
+   "hist_k": 482,
+   "kinds": {
+    "film-file search": 4.5,
+    "tool search": 25.3,
+    "whole-file .py read": 2.6,
+    "page.py": 0.8,
+    "renders": 1.2,
+    "pictures": 12.5,
+    "reading chat records": 0.6,
+    "reading notes": 0.1,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "running checks and tools": 0.6,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 35.4,
+    "messages and reminders": 8.6,
+    "start-up reading": 6.9
+   },
+   "calls": {
+    "film-file search": 15,
+    "tool search": 72,
+    "whole-file .py read": 6,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 34,
+    "other": 15
+   },
+   "split": {
+    "usd": 11.1207,
+    "total": 11.1207,
+    "floor_k": 46,
+    "blocks": {
+     "carried history": 36.1,
+     "new writes": 31.4,
+     "Claude's words": 24.7,
+     "start-up floor": 7.8
+    },
+    "origins": {
+     "Claude's words": 40.0,
+     "result: tool search": 24.5,
+     "result: pictures": 11.3,
+     "messages and reminders": 9.7,
+     "start-up floor": 7.8,
+     "result: film-file search": 2.9,
+     "result: whole-file .py read": 1.6,
+     "result: page.py": 1.1,
+     "result: other": 0.9,
+     "result: renders": 0.1
+    },
+    "named": {
+     "writing code": 18.1,
+     "reading kit code": 16.7,
+     "thinking": 15.6,
+     "looking at pictures": 11.3,
+     "our hooks (start-up, checks after each step)": 8.6,
+     "start-up reading (rules, tools, first files)": 7.8,
+     "commands": 4.3,
+     "running checks and tools": 3.8,
+     "reading notes": 3.7,
+     "start-up and handover tools": 3.1,
+     "reading chat records": 1.5,
+     "writing notes": 1.1,
+     "reading film code": 1.1,
+     "the app's notices and reminders": 1.0,
+     "messages to Sam": 0.8,
+     "reading guides": 0.6,
+     "git and saving": 0.5,
+     "tool lookups": 0.1,
+     "background-job notices": 0.1,
+     "helper and chat prompts": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 3,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "notes/patriot-christmas.md",
+      5.1,
+      0.1199
+     ]
+    ],
+    "base_pct": 6.6
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 1,
+     "miss": 0,
+     "after show": 14
+    },
+    "other": {
+     "other": 16,
+     "shared:handover.py": 5,
+     "shared:turnhead.py": 15,
+     "shared:views_c.py": 10,
+     "shared:views_d.py": 2,
+     "shared:patriots5_cast.py": 3,
+     "shared:people_christmas.py": 3,
+     "shared:people.py": 1,
+     "shared:santa_hat.py": 1,
+     "shared:people_famous.py": 1,
+     "shared:people_turned.py": 1,
+     "shared:hair3d.py": 2,
+     "shared:facehouse_c.py": 1,
+     "shared:people_parts.py": 2,
+     "shared:faces.py": 2,
+     "shared:people_child.py": 1,
+     "shared:kittests.py": 2,
+     "shared:kittests_commons.py": 3,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git branch --show-current; ",
+      "",
+      762
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/patriot-christmas.md",
+      "cd /home/user/Animation-; git branch --show-current; git merge --ff-only origin/",
+      "",
+      20421
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/8a2f3e2b-f5f6-569a-9f28-cbe80604f99",
+      "^\\| *[0-9]+ \\||Sam",
+      "",
+      8082
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "notes/patriot-christmas-beats.md notes/learn/patriot-christmas/side_sheet.py sou",
+      "cd /home/user/Animation-; cat notes/patriot-christmas-beats.md | cut -c1-1200; c",
+      "",
+      4651
+     ],
+     [
+      6,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -n 1,130p source/turnhead.py | cut -c1-260",
+      "",
+      6753
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/8a2f3e2b-f5f6-569a-9f28-cbe80604f99",
+      "\\\\\"text\\\\\":\\\\\"[^\\\\]\\{3,300\\}",
+      "",
+      1843
+     ],
+     [
+      8,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -n 200,470p source/turnhead.py # all",
+      "",
+      12634
+     ],
+     [
+      10,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -n 470,760p source/turnhead.py # all",
+      "",
+      16663
+     ],
+     [
+      11,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -n 1060,1330p source/turnhead.py # all",
+      "",
+      18856
+     ],
+     [
+      12,
+      "other",
+      "shared:views_c.py",
+      "notes/learn/patriot-christmas/side_sheet.py source/views_c.py source/kittests_co",
+      "side-on\\|turnhead\\|profile",
+      "",
+      10032
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "notes/learn",
+      "cd /home/user/Animation-; ls references | head -60; ls notes/learn | head -80; f",
+      "",
+      2665
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/learn/back-head/refs notes/learn/head-tip notes/learn/head-tip/* notes/lea",
+      ",",
+      "",
+      1052
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "notes/learn/back-head/refs/sources.txt notes/learn/back-head/refs/07-mugshot-sid",
+      ",",
+      "",
+      4346
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "source/*.py",
+      "openverse",
+      "",
+      876
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "source/*.py source/.*_v",
+      "TEMPLATE\\b|TEMPLATE\\[|PLAN3|\\.YAW|YAW\\[|YAW\\.get|NAPE_V|JAW_ANGLE|TH\\.NECK|turnh",
+      "",
+      7493
+     ],
+     [
+      24,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/views*.py source/views_*.py source/body.py source/view",
+      "\\(-?4[24], *-?[0-9]+\\)|-42, -90|'side': \\(",
+      "",
+      8711
+     ],
+     [
+      25,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "cd /home/user/Animation-; sed -n 400,408p source/views_d.py; sed -n 452,640p sou",
+      "",
+      10947
+     ],
+     [
+      26,
+      "film",
+      "after show",
+      "source/*.py source/patriot_christmas_cast.py source/facehouse_c.py source/people",
+      "_bare_neck",
+      "",
+      5262
+     ],
+     [
+      27,
+      "film",
+      "after show",
+      "notes/learn/patriot-christmas/head_sheet.py source/patriot_christmas_cast.py",
+      "cd /home/user/Animation-; cat > notes/learn/patriot-christmas/head_sheet.py <<'E",
+      "",
+      1969
+     ],
+     [
+      30,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py notes/learn/back-head/refs source/facehouse_c.py notes/learn/",
+      "'side'",
+      "",
+      2458
+     ],
+     [
+      33,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/views_d.py source/views_c.py notes/learn/patriot-chris",
+      "s back edge under the ear; it joins the\n#                                       ",
+      "",
+      551
+     ],
+     [
+      36,
+      "film",
+      "after show",
+      "story/patriot-christmas-people.txt source/people_winter.py source/santa*.py",
+      "winter|scarf|coat|santa|garment|people_",
+      "",
+      5144
+     ],
+     [
+      37,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/*.py source/people*.py source/views*.py source/patriot_christmas*.py sour",
+      "'three_back'",
+      "",
+      4451
+     ],
+     [
+      38,
+      "other",
+      "shared:people_christmas.py",
+      "source/people_christmas.py",
+      "cd /home/user/Animation-; sed -n 1,275p source/people_christmas.py # all",
+      "",
+      14287
+     ],
+     [
+      39,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py",
+      "carried\\|wrap",
+      "",
+      8968
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "source/*.py",
+      "class WrapPen",
+      "",
+      257
+     ],
+     [
+      41,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "cd /home/user/Animation-; sed -n 755,985p source/views_c.py # all",
+      "",
+      9502
+     ],
+     [
+      42,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/people.py",
+      "\\-46.0\\|collar_x\\|flat=",
+      "",
+      7004
+     ],
+     [
+      43,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/turnhead.py source/people_christmas.py source/facehouse",
+      "], v))) for v in (JAW_ANGLE[0], JAW_ANGLE[0] + 0.05)]\n\"\"\",\"\"\"    vj = jaw_row(f)",
+      "",
+      6980
+     ],
+     [
+      46,
+      "other",
+      "shared:santa_hat.py",
+      "source/santa_hat.py",
+      "cd /home/user/Animation-; python3 -c \"import shapely;print(shapely.__version__)\"",
+      "",
+      8164
+     ],
+     [
+      47,
+      "other",
+      "shared:people_christmas.py",
+      "source/people_christmas.py source/people_hats.py source/people_turned.py source/",
+      "def head_box",
+      "",
+      8144
+     ],
+     [
+      50,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/people_turned.py",
+      "def _turned_long",
+      "",
+      6967
+     ],
+     [
+      51,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/turnhead.py",
+      "def hair\\b\\|def hair(",
+      "",
+      6415
+     ],
+     [
+      52,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/people*.py guides/kit-catalogue.md",
+      "^CUTS\\|^    '",
+      "",
+      8978
+     ],
+     [
+      53,
+      "other",
+      "shared:facehouse_c.py",
+      "story/*people*.txt source/facehouse_c.py",
+      "^hair:|cut [a-z]+",
+      "",
+      8304
+     ],
+     [
+      54,
+      "film",
+      "after show",
+      "story/patriot-christmas-people.txt source/turnhead.py source/views_d.py source/v",
+      "beard_hang\\|santa_beard",
+      "",
+      3439
+     ],
+     [
+      58,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse*.py source/people_hats.py source/people_",
+      "_Big\\|HEAD_K",
+      "",
+      1377
+     ],
+     [
+      59,
+      "other",
+      "shared:people_christmas.py",
+      "source/people_christmas.py source/*.py",
+      "_tf'\\]",
+      "",
+      1208
+     ],
+     [
+      61,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "v0",
+      "",
+      7201
+     ],
+     [
+      62,
+      "film",
+      "after show",
+      "story/patriot-christmas-people.txt source/views_d.py source/views_c.py source/tu",
+      "cd /home/user/Animation-; git worktree add -q --detach /tmp/w/oldtree HEAD 2>&1|",
+      "",
+      627
+     ],
+     [
+      65,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views_c.py source/body.py",
+      "_tipped_neck(\\|neck_tip",
+      "",
+      2636
+     ],
+     [
+      66,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py",
+      "cd /home/user/Animation-; python3 - <<'E' import sys;sys.path.insert(0,'source')",
+      "",
+      3348
+     ],
+     [
+      67,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/views_d.py source/commons_box.py source/commons*.py",
+      "def cast\\|^PEOPLE\\|def _pm",
+      "",
+      4792
+     ],
+     [
+      68,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "class Arch",
+      "",
+      4634
+     ],
+     [
+      69,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "cd /home/user/Animation-; sed -n '/^def lips(/,/^def /p' source/faces.py; sed -n",
+      "",
+      7757
+     ],
+     [
+      70,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "cd /home/user/Animation-; sed -n 300,470p source/people_parts.py # all",
+      "",
+      11364
+     ],
+     [
+      71,
+      "film",
+      "after show",
+      "source/faces.py source/people_turned.py source/people.py source/people_parts.py ",
+      "^def nose\\|^def eyes\\|^def brows\\|^AVG",
+      "",
+      7489
+     ],
+     [
+      72,
+      "film",
+      "after show",
+      "source/turnhead.py source/people_turned.py source/people_parts.py source/people.",
+      "def _press_cap\\|def crop_cap",
+      "",
+      6199
+     ],
+     [
+      73,
+      "other",
+      "shared:people_child.py",
+      "source/people_child.py source/faces.py",
+      "s face words: wide, brow_up, frown, corners, smile, mouth ",
+      "",
+      1036
+     ],
+     [
+      81,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py source/facehouse_c.py",
+      ",",
+      "",
+      211
+     ],
+     [
+      83,
+      "other",
+      "shared:kittests.py",
+      "notes/learn source/kittests.py source/kittests*.py",
+      "turnhead\\|people_child\\|WrapPen\\|people_christmas\\|santa_hat\\|TIP_NECK\\|bent_nec",
+      "",
+      5452
+     ],
+     [
+      84,
+      "film",
+      "after show",
+      "source/kittests.py source/patriot_christmas.py",
+      "def \\|argv",
+      "",
+      3752
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -c 3000 /tmp/w/kt_new.log",
+      "",
+      651
+     ],
+     [
+      86,
+      "film",
+      "after show",
+      "notes/learn/patriot-christmas/panels source/patriot_christmas.py",
+      "cd /home/user/Animation-; ls notes/learn/patriot-christmas/panels | head -30; se",
+      "",
+      4898
+     ],
+     [
+      87,
+      "film",
+      "after show",
+      "source/kittests.py source/patriot_christmas.py",
+      "cd /home/user/Animation-; N=turned_heads_for_anyone,side_jaw_has_a_corner,bent_n",
+      "",
+      325
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "^  ok\\|^ok",
+      "",
+      107
+     ],
+     [
+      96,
+      "other",
+      "shared:handover.py",
+      "notes/patriot-christmas.md source/handover.py",
+      "[k]ittests.py",
+      "",
+      2486
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests_commons.py",
+      "source/kittests_commons.py notes/learn/back-head/refs source/kittests.py notes/k",
+      "s top and the eyes, the neck over 0.45 of the head",
+      "",
+      2429
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cat > /tmp/w/suit.py <<'E' import sys;sys.path.insert(",
+      "",
+      109
+     ],
+     [
+      103,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "cd /home/user/Animation-; sed -n 345,422p source/views_c.py; tail -5 /tmp/w/kt_n",
+      "",
+      5526
+     ],
+     [
+      104,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "cd /home/user/Animation-; cat > /tmp/w/p13.py <<'E' def ed(f,L): s=open(f).read(",
+      "",
+      49
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "[k]ittests.py --names",
+      "",
+      853
+     ],
+     [
+      107,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py notes/patriot-christmas.md source/kittests.py",
+      "^YAW",
+      "",
+      2421
+     ],
+     [
+      108,
+      "film",
+      "after show",
+      "source/patriot_christmas.py notes/learn/patriot-christmas/board.jpg",
+      "cd /home/user/Animation-; (python3 source/patriot_christmas.py panels /tmp/pcs-b",
+      "",
+      2542
+     ],
+     [
+      109,
+      "other",
+      "shared:kittests_commons.py",
+      "source/kittests_commons.py",
+      "^FAIL",
+      "",
+      1761
+     ],
+     [
+      110,
+      "other",
+      "shared:kittests_commons.py",
+      "source/kittests_commons.py source/kittests.py",
+      "FAIL open_collar",
+      "",
+      1206
+     ],
+     [
+      111,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; git worktree remove --force /tmp/w/oldtree; git add -A",
+      "",
+      649
+     ],
+     [
+      113,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "to settle",
+      "",
+      314
+     ],
+     [
+      114,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/kittests*.py",
+      "^TURN_MW",
+      "",
+      4019
+     ],
+     [
+      115,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -i '1393s/TURN_MW = 0.20 /TURN_MW = 0.186/' source",
+      "",
+      141
+     ],
+     [
+      116,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL\\|^kittests",
+      "",
+      398
+     ],
+     [
+      117,
+      "film",
+      "after show",
+      "source/patriot_christmas.py notes/learn/patriot-christmas/board.jpg",
+      "cd /home/user/Animation-; (python3 source/patriot_christmas.py panels /tmp/pcs-b",
+      "",
+      12
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "^kittests: .*run in",
+      "",
+      296
+     ],
+     [
+      121,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/kittests.py",
+      "^TURN_MW\\|^PLAN3",
+      "",
+      256
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "^kittests: .*run in",
+      "",
+      236
+     ],
+     [
+      124,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "cd /home/user/Animation-; sed -i 's/^TURN_MW = 0.20 /TURN_MW = 0.185/; s/(0.64, ",
+      "",
+      306
+     ],
+     [
+      125,
+      "film",
+      "after show",
+      "source/patriot_christmas.py source/kittests.py notes/learn/patriot-christmas/boa",
+      "^FAIL\\|^kittests",
+      "",
+      503
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git add -A; git commit -qm ",
+      "",
+      188
+     ],
+     [
+      130,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/patriots5_cast.py source/facehouse*.py notes/kit-catalogue.md guides/kit-",
+      "eye\\|wide\\|iris\\|lid",
+      "",
+      10843
+     ],
+     [
+      132,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/views_c.py source/patriots5_cast.py source/kittests*.py",
+      "def .*patriot_eyes_open",
+      "",
+      7752
+     ],
+     [
+      133,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/body.py source/patriots5_cast.py",
+      "    def line",
+      "",
+      5572
+     ],
+     [
+      134,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/turnhead.py source/people_child.py source/patriots5_cas",
+      "cd /home/user/Animation-; cat > /tmp/w/e1.py <<'E' def ed(f,L): s=open(f).read()",
+      "",
+      2088
+     ],
+     [
+      136,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/*.py source/patriots5_cast.py source/kittests_body.py",
+      "\\.local(",
+      "",
+      2304
+     ],
+     [
+      138,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/patriots5_cast.py source/kittests_body.py source/kittests_commons.py sour",
+      "^HAT_R\\|^HAT_ZC",
+      "",
+      1150
+     ],
+     [
+      139,
+      "film",
+      "after show",
+      "source/santa_hat.py source/patriot_christmas.py notes/learn/patriot-christmas/bo",
+      "cd /home/user/Animation-; git checkout source/santa_hat.py; git worktree add -q ",
+      "",
+      469
+     ],
+     [
+      143,
+      "other",
+      "shared:handover.py",
+      "notes/patriot-christmas-paste-me.md source/handover.py notes/patriot-christmas.m",
+      "s eyes stay calm. Wide, shocked eyes are only for his comic moments.\n- Kit work ",
+      "",
+      824
+     ],
+     [
+      145,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/patriot-christmas-paste-me.md",
+      "cd /home/user/Animation-; python3 - <<'E' f='notes/patriot-christmas.md';s=open(",
+      "",
+      123
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {},
