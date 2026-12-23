@@ -130,12 +130,17 @@ def both(at, pole='out'):
     return {'L': ((x - 15, y, z), pole), 'R': ((x + 15, y, z), pole)}
 
 
+def hold(y, half=136):
+    """Both hands holding something up by its two top corners, elbows hanging down under them."""
+    return {'L': ((-half, y, 150), 'down'), 'R': ((half, y, 150), 'down')}
+
+
 # ================================================================================================ things in hands
 def _hand(j, side, yaw):
     el, wr = j['el' + side], j['wr' + side]
     n = math.dist(el, wr) or 1.0
     q = tuple(w + (w - e) / n * 14 for e, w in zip(el, wr))
-    return V.project(q, yaw)[0]
+    return V.project(V.leaned(q, j.get('lean', 0.0)), yaw)[0]
 
 
 def gift(side='R', size=88, paper=(34, 104, 66), rib=(226, 60, 56), torn=0.0):
@@ -162,18 +167,32 @@ _ART = {}
 
 
 def _flag_word(w, h, word='DICKHEAD'):
-    """The word in bold capitals, one Union Jack running across all the letters (the practice clip's art, flat)."""
+    """The word in bold capitals, one Union Jack running across all the letters: each letter ringed in white with clear
+    dark cloth between them, their counters open, so it reads at phone size (drawn four times up, then brought down)."""
     if (w, h) not in _ART:
         import blocks_fabric as BF
-        front, _ = BF.sides(word)
-        from PIL import Image
-        H = front.shape[0]
-        im = Image.fromarray(front[int(H * .485):int(H * .85)])
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        q = 4
+        W, H = w * q, h * q
+        f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Anton-Regular.ttf'), 400)
+        bx = [f.getbbox(c) for c in word]
+        top, bot, gap = min(v[1] for v in bx), max(v[3] for v in bx), 52
+        wid = sum(v[2] - v[0] for v in bx) + gap * (len(word) - 1)
+        m = Image.new('L', (wid + 44, bot - top + 44), 0)
+        d, x = ImageDraw.Draw(m), 22
+        for c, v in zip(word, bx):
+            d.text((x - v[0], 22 - top), c, fill=255, font=f)
+            x += v[2] - v[0] + gap
+        m = m.resize((W, H), Image.LANCZOS)
+        ring = m.filter(ImageFilter.MaxFilter(2 * max(1, round(H * .026)) + 1))
+        im = Image.new('RGB', (W, H), KNIT)
+        im.paste((252, 252, 250), (0, 0), ring)
+        im.paste(Image.fromarray(BF.union_jack(W, H)), (0, 0), m)
         _ART[(w, h)] = im.resize((w, h), Image.LANCZOS)
     return _ART[(w, h)]
 
 
-def fabric(state='open', word=False, wide=232, tall=290):
+def fabric(state='open', word=False, wide=270, tall=318):
     """Held by its two top corners. state: 'folded' (a flat folded pack) or 'open' (hanging). word: its front, turned to us."""
     def draw(p, img, cam, j, yaw):
         from PIL import Image
@@ -194,10 +213,10 @@ def fabric(state='open', word=False, wide=232, tall=290):
             for k in (1, 2):
                 p.line([(cx - w + 3, top + 28 * k), (cx + w - 3, top + 28 * k + 2)], SEAM, 2.2)
         if word:
-            hole = [(cx + w * .6 * math.copysign(abs(math.cos(q)) ** .5, math.cos(q)), top + h * .27 + h * .075 * math.copysign(abs(math.sin(q)) ** .6, math.sin(q))) for q in [i * math.pi / 20 for i in range(40)]]
+            hole = [(cx + w * .6 * math.copysign(abs(math.cos(q)) ** .5, math.cos(q)), top + h * .20 + h * .07 * math.copysign(abs(math.sin(q)) ** .6, math.sin(q))) for q in [i * math.pi / 20 for i in range(40)]]
             p.poly(hole, (14, 14, 17), SEAM, 4.0)
-            x0, y0 = cam.P(cx - w * .985, top + h * .46)
-            x1, y1 = cam.P(cx + w * .985, top + h * .84)
+            x0, y0 = cam.P(cx - w * .955, top + h * .37)
+            x1, y1 = cam.P(cx + w * .955, top + h * .86)
             art = _flag_word(max(4, int(x1 - x0)), max(4, int(y1 - y0)))
             img.paste(art.convert(img.mode), (int(x0), int(y0)))
         for s in 'LR':                                    # the hands close over its top corners
@@ -234,7 +253,8 @@ def elf(x=0.98, yaw=-20.0, hands='clasp', **face):
     if hands == 'clasp':
         arm(j, 'L', (-14, 330, 74), 'out'), arm(j, 'R', (14, 330, 74), 'out')
     elif hands == 'mouth':
-        arm(j, 'L', (-24, -66, 128), 'out'), arm(j, 'R', (24, -66, 128), 'out')
+        arm(j, 'L', (-26, -84, 112), 'down'), arm(j, 'R', (26, -84, 112), 'down')
+        j['on_face'] = ('L', 'R')                         # over her mouth, in front of her chin
     return stand('elf', x, 5.95, yaw, STAGE, j, **dict(dict(brow_up=.03, wide=.35, corners=-.3), **face))
 
 
@@ -258,23 +278,38 @@ def reel(name, x, d, yaw, back=-14.0, head_yaw=None, **face):
 
 
 CROSS = dict(frown=.05, brow_up=-.015, corners=-.6)
+OUTRAGED = dict(frown=.05, brow_up=.02, wide=.5, mouth='v:O')
+IRRITATED = dict(frown=.03, lid4=.3, corners=-.8)
 SHOCK = dict(wide=.9, brow_up=.05, mouth='v:O')
+CONFUSED = dict(brow_up=(.05, .0), wide=.3, corners=-.3)
+UPSET = dict(corners=-1.0, brow_up=.02, tears=.8)
+
+
+def shelter(name, x, d, yaw, child_dx, head_yaw=None, **face):
+    """A parent drawing their child in close: one arm down round the child's shoulders, the other hand up in protest."""
+    sp, j = C.who(name)
+    near, far = ('L', 'R') if child_dx < 0 else ('R', 'L')
+    arm(j, near, ((-1 if near == 'L' else 1) * 170, 330, 90), 'out')
+    arm(j, far, ((-1 if far == 'L' else 1) * 120, 200, 210), 'down')
+    return stand(name, x, d, yaw, 0.0, j, head_yaw=head_yaw, **face)
 
 
 def _p1a():
-    q = 3.6
+    """The queue mid-shove: those he has passed glare after him, the dad he is on reels, those ahead see him coming."""
     return frame('side', [
-        stand('mum1', -8.35, q, 60, head_yaw=90, **CROSS), stand('kid2', -8.75, 3.75, 45, wide=.5, brow_up=.05, corners=-.7),
+        stand('dad2', -8.46, 3.86, 45, head_yaw=90, **OUTRAGED),
+        stand('kid5', -8.12, 3.98, 45, head_yaw=45, **CONFUSED),
+        shelter('mum1', -7.96, 3.72, 45, -.3, head_yaw=90, **CROSS), stand('kid2', -8.28, 3.44, 45, **UPSET),
         stride('patriot', -7.22, 3.5, 90, 150, 12, {'L': ((-120, 150, 250), 'out'), 'R': ((90, 330, -90), 'back')}, frown=.05, brow_up=-.02, mouth='v:AI'),
-        reel('dad1', -6.62, 3.62, -45, -13, brow_up=.03, frown=.04, mouth='v:E'), stand('kid1', -6.15, 3.45, -45, **SHOCK),
-        stand('mum2', -5.72, 3.72, -45, **CROSS)], at=-7.05)
+        reel('dad1', -6.62, 3.62, -45, -13, brow_up=.03, frown=.04, mouth='v:E'), stand('kid1', -6.24, 3.42, -45, **SHOCK),
+        shelter('mum2', -5.78, 3.74, -45, -.3, **OUTRAGED), stand('kid4', -6.02, 3.36, -45, **CONFUSED)], at=-7.05)
 
 
 def _p1b():
     return frame('side', [
-        stand('dad3', -4.15, 3.7, 45, head_yaw=45, **CROSS), stand('kid4', -3.72, 3.5, 45, wide=.7, brow_up=.05, corners=-.7),
-        stride('patriot', -2.55, 3.5, 90, 150, 12, {'L': ((-40, 330, 120), 'back'), 'R': ((90, 330, -90), 'back')}, frown=.04, brow_up=-.02),
-        santa_sits(-0.0, smile=.6, corners=.5, brow_up=.04, wide=.3, look=-1.0), elf(look=-1.0)], at=-1.75)
+        stand('dad3', -3.02, 3.90, 45, head_yaw=90, **OUTRAGED), stand('mum3', -2.72, 3.74, 45, head_yaw=90, **IRRITATED), stand('kid3', -2.98, 3.36, 45, **SHOCK),
+        stride('patriot', -1.98, 3.5, 90, 150, 12, {'L': ((-40, 330, 120), 'back'), 'R': ((90, 330, -90), 'back')}, frown=.04, brow_up=-.02),
+        santa_sits(-0.0, smile=.6, corners=.5, brow_up=.04, wide=.3, look=-1.0), elf(look=-1.0)], at=-1.74)
 
 
 def _p2a():
@@ -283,7 +318,7 @@ def _p2a():
     j['lean'] = 10.0
     j['toeR'] = 40.0
     arm(j, 'L', (-120, 60, 230), 'out'), arm(j, 'R', (150, 70, -190), 'out')
-    return frame('wide', [santa_sits(wide=.9, brow_up=.05, mouth='v:O', look=-.8, arms={'L': ((-150, 210, 170), 'out'), 'R': ((150, 210, 170), 'out')}),
+    return frame('wide', [santa_sits(wide=.9, brow_up=.05, mouth='v:O', look=-.8, arms={'L': ((-215, 70, 90), 'down'), 'R': ((215, 70, 90), 'down')}),
                           stand('patriot', -1.02, 4.7, 90, STAGE, j, raise_=.62, wide=.5, brow_up=.03), elf(hands='mouth', wide=.9, brow_up=.05)])
 
 
@@ -301,7 +336,7 @@ def _p4():
 
 
 def _p5():
-    return frame('two', [santa_sits(smile=.3, brow_up=.04, corners=.1, look=.7, mouth='v:E', arms={'L': ((-190, 330, 110), 'out')}), on_lap(head_yaw=0, brow_up=.03, gaze_dy=-10, look=.8), elf()])
+    return frame('two', [santa_sits(smile=.3, brow_up=.04, corners=.1, look=.7, mouth='v:E', arms={'L': ((-190, 330, 110), 'out')}), on_lap(head_yaw=0, brow_up=.03, gaze_dy=-.8, look=.8), elf()])
 
 
 def _p6():
@@ -309,39 +344,44 @@ def _p6():
 
 
 def _p7():
-    return frame('two', [santa_sits(smile=.5, corners=.4, brow_up=.04, look=.6, mouth='v:E', arms={'R': ((60, 300, 235), 'out')}), on_lap(wide=.9, brow_up=.05, look=-.4, arms=both((0, 300, 215)), over=(gift('both'),)),
+    return frame('two', [santa_sits(smile=.5, corners=.4, brow_up=.04, look=.6, mouth='v:E', arms={'L': ((30, 196, 200), 'out')}), on_lap(wide=.9, brow_up=.05, look=-.4, arms=both((-40, 268, 215)), over=(gift('both'),)),
                          elf(hands='clasp', wide=.9, brow_up=.05)])
 
 
 def _p8():
-    return frame('waist', [santa_sits(squint=.9, frown=.05, corners=-.7, brow_up=.0), on_lap(yaw=0, wide=1.0, brow_up=.05, mouth='v:AI', arms={'L': ((-118, 40, 170), 'out'), 'R': ((118, 40, 170), 'out')}, over=(fabric('folded'),), up=.05), elf()], over=(_paper,))
+    return frame('waist', [santa_sits(squint=.9, frown=.05, corners=-.7, brow_up=.0), on_lap(yaw=0, wide=1.0, brow_up=.05, mouth='v:AI', arms=hold(20), over=(fabric('folded'),), up=.05), elf()], over=(_paper,))
 
 
 def _paper(p, img, cam):
     import random
     r = random.Random(4)
-    for i in range(11):
-        x, y, a, s = r.uniform(110, 980), r.uniform(250, 1180), r.uniform(0, 6.3), r.uniform(20, 46)
-        if 330 < x < 800 and 330 < y < 1080:
+    for i in range(60):
+        x, y, a, s = r.uniform(30, 1050), r.uniform(60, 1500), r.uniform(0, 6.3), r.uniform(20, 46)
+        if 300 < x < 860 or (x < 300 and 180 < y < 1000):    # clear of both faces and of what he holds up
             continue
         pts = [(x + s * math.cos(a + q) * k, y + s * math.sin(a + q) * k) for q, k in ((0, 1), (.9, .6), (1.8, 1.05), (3.0, .7), (4.1, 1.0), (5.2, .6))]
         p.poly(pts, (34, 104, 66) if i % 3 else (226, 60, 56), INK, 2.0)
 
 
 def _p9a():
-    return frame('waist', [santa_sits(brow_up=.05, wide=.4, corners=-.7, look=.7), on_lap(yaw=0, lid4=.5, squint=.6, frown=.05, gaze_dy=6, arms={'L': ((-118, 6, 170), 'out'), 'R': ((118, 6, 170), 'out')}, over=(fabric('open'),)), elf(wide=.8)])
+    return frame('waist', [santa_sits(brow_up=.05, wide=.4, corners=-.7, look=.7), on_lap(yaw=0, lid4=.3, squint=.5, frown=.05, gaze_dy=.35, arms=hold(10), over=(fabric('open'),)), elf(wide=.8)])
 
 
 def _p9b():
-    return frame('waist', [santa_sits(brow_up=.05, wide=.7, corners=-.8, look=.7), on_lap(yaw=0, lid4=.5, squint=.6, frown=.05, mouth='v:E', arms={'L': ((-118, 6, 170), 'out'), 'R': ((118, 6, 170), 'out')}, over=(fabric('open', True),)), elf(wide=.9)])
+    return frame('waist', [santa_sits(brow_up=.05, wide=.7, corners=-.8, look=.7), on_lap(yaw=0, lid4=.5, squint=.6, frown=.05, mouth='v:E', arms=hold(10), over=(fabric('open', True),)), elf(wide=.9)])
+
+
+def reading():
+    """The Patriot bent low over his present, still reading it, so the glance passes over his head."""
+    return on_lap(yaw=0, lean=30, sag=1.6, lid4=.3, gaze_dy=.6, frown=.03, arms=hold(130), over=(fabric('open', True),))
 
 
 def _p10():
-    return frame('glance', [santa_sits(brow_up=.05, wide=.6, corners=-.7, look=1.0), elf(x=.86, wide=.9, brow_up=.05, look=-1.0, yaw=0, corners=-.7)])
+    return frame('glance', [santa_sits(brow_up=.05, wide=.6, corners=-.7, look=1.0), reading(), elf(x=.86, wide=.9, brow_up=.05, look=-1.0, yaw=0, corners=-.7)])
 
 
 def _p11():
-    return frame('close', [santa_sits(brow_up=.04, wide=.3, corners=.1, look=.7), on_lap(head_yaw=0, brow_up=.06, frown=.02, wide=.3, arms=both((0, 190, 120)), over=(fabric('folded', wide=150),)), elf()])
+    return frame('close', [santa_sits(brow_up=.04, wide=.3, corners=.1, look=.7), on_lap(head_yaw=0, brow_up=.06, corners=.4, wide=.5, tears=1.0, arms=both((0, 130, 118)), over=(fabric('folded', wide=190),)), elf()])
 
 
 def _p12():

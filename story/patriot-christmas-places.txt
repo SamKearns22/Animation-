@@ -30,25 +30,25 @@ rope line: x -14 to -2.0, z 0 to 0.98, depth 3.05, every 1.5, first 0.75 (the fr
 
 # Every camera looks straight on; closer shots are the same view with a longer lens (Sam's agreed framings, 23 Dec).
 ## view: wide (front on, wide: shots 2 and 12)
-camera: up 1.35, horizon 850, lens 1720, at 0 0, facing 0
+camera: up 1.35, horizon 1010, lens 1760, at 0 0, facing 0
 people: santa 4.9
 
 ## view: two (the two of them: shots 3, 5 and 7)
-camera: up 1.3, horizon 830, lens 3050, at 0.24 0, facing 0
+camera: up 1.3, horizon 920, lens 3050, at 0.24 0, facing 0
 people: santa 4.9
 
 ## view: close (close on The Patriot, Santa's face just behind: shots 4, 6 and 11)
-camera: up 1.42, horizon 830, lens 4700, at 0.1 0, facing 0
+camera: up 1.42, horizon 935, lens 7600, at 0.09 0, facing 0
 people: santa 4.9
 
 ## view: waist (The Patriot waist up: shots 8 and 9)
-camera: up 1.3, horizon 860, lens 4100, at 0.18 0, facing 0
+camera: up 1.42, horizon 830, lens 6000, at 0.2 0, facing 0
 people: santa 4.9
 
 ## view: glance (Santa with the employee behind him on the right: shot 10)
-camera: up 1.4, horizon 830, lens 3300, at 0.38 0, facing 0
+camera: up 1.42, horizon 860, lens 4000, at 0.36 0, facing 0
 people: santa 4.9
 
 ## view: side (side on along the queue: shot 1, the camera slides along x)
-camera: up 1.25, horizon 930, lens 1500, at -7 0, facing 0
+camera: up 1.25, horizon 1070, lens 1500, at -7 0, facing 0
 people: patriot 3.6

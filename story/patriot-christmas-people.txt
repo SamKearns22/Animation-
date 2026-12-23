@@ -82,9 +82,9 @@ outfit: jumper 122 116 112, shirt 122 116 112, no tie, trousers 58 58 66, shoes 
 extras: overcoat, scarf
 
 # kid1: a boy of about eight
+head: child 8, hair short
 body: 1.27 m, shoulders 124, head 84 x 118, neck 0.78, hem 548, build straight, arms 29, legs 0.96, man
 skin: 246 210 190 | hair: short, 190 140 84
-face: size 1.26, jaw_wide --, chin_long --, eye_size 0.05, eye_open 0.05, nose_long ---, nose_wide --, mouth_wide --, brow_high -
 eyes: 86 118 146 | lips: 206 132 124 | brows: 160 116 70, width 3.2, thick 0.035
 soft
 rest smile: -0.2
@@ -92,9 +92,9 @@ outfit: jumper 226 120 50, shirt 226 120 50, no tie, trousers 62 74 104, shoes 7
 extras: puffer, bobble hat
 
 # kid2: a girl of about six
+head: child 6, hair bunches
 body: 1.15 m, shoulders 120, head 90 x 124, neck 0.74, hem 566, build straight, arms 28, legs 0.94, woman
 skin: 132 90 64 | hair: bun, 34 26 24
-face: size 1.34, jaw_wide --, chin_long --, eye_size 0.06, eye_open 0.06, nose_long ---, nose_wide --, mouth_wide --, brow_high -
 eyes: 58 40 30 | lips: 150 88 84 | brows: 36 28 24, width 3.0, thick 0.035
 lashes
 soft
@@ -103,9 +103,9 @@ outfit: jumper 232 142 170, shirt 232 142 170, no tie, trousers 120 92 150, shoe
 extras: puffer
 
 # kid3: a girl of about ten
+head: child 10, hair long
 body: 1.38 m, shoulders 126, head 78 x 112, neck 0.8, hem 540, build straight, arms 28, legs 0.98, woman
 skin: 244 206 186 | hair: long, 150 84 44
-face: size 1.18, jaw_wide --, chin_long -, eye_size 0.05, eye_open 0.05, nose_long -, nose_wide -, mouth_wide -
 eyes: 88 116 84 | lips: 206 126 120 | brows: 124 72 42, width 3.2, thick 0.035
 lashes
 freckles
@@ -115,9 +115,9 @@ outfit: jumper 112 84 156, shirt 112 84 156, no tie, trousers 64 66 84, shoes 11
 extras: parka, bobble hat
 
 # kid4: a boy of about five
+head: child 5, hair crop
 body: 1.08 m, shoulders 118, head 94 x 126, neck 0.72, hem 574, build straight, arms 29, legs 0.94, man
 skin: 196 146 110 | hair: crop, 34 26 24
-face: size 1.42, jaw_wide --, chin_long --, eye_size 0.06, eye_open 0.06, nose_long ---, nose_wide --, mouth_wide --, brow_high -
 eyes: 58 42 32 | lips: 164 100 92 | brows: 38 30 26, width 3.0, thick 0.035
 soft
 rest smile: -0.2
@@ -125,9 +125,9 @@ outfit: jumper 242 202 70, shirt 242 202 70, no tie, trousers 70 96 80, shoes 20
 extras: puffer, bobble hat
 
 # kid5: a boy of about eleven
+head: child 11, hair side
 body: 1.45 m, shoulders 130, head 74 x 110, neck 0.84, hem 528, build straight, arms 28, legs 0.98, man
 skin: 240 200 178 | hair: side, 70 50 38
-face: size 1.12, jaw_wide -, chin_long -, eye_size 0.04, eye_open 0.03, nose_long -, nose_wide -
 eyes: 96 80 60 | lips: 196 126 116 | brows: 64 46 34, width 3.4, thick 0.04
 soft
 rest smile: -0.3
