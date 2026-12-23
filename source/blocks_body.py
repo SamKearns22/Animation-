@@ -135,14 +135,15 @@ CAST['dot'] = dict(WOMAN, wear='jumper', size=.92, skin=(176, 120, 86), hair=(40
 CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
 SEVEN = {                                                  # Sam's practice people (23 Dec): traced heads on this body, dressed by blocks_wear
     'burnham': dict(MAN, torso='m2', face='burnham', unit=.00089, size=.995, long=1.26, wide=1.20, waist=1.15, hips=1.08, limb=1.06, deep=1.12, thigh=.372, shin=.372, uarm=.315, farm=.276, neck=72, wear='two_piece', top=(28, 32, 52), legs=(28, 32, 52), shirt=(240, 241, 244), tie=(110, 36, 54), shoe=(34, 26, 26)),
-    'badenoch': dict(WOMAN, torso='f2', face='badenoch', unit=.00098, size=.935, wear='two_piece', top=(36, 42, 74), legs=(36, 42, 74), shirt=(242, 242, 244), shoe=(26, 24, 30), heel=.02),
-    'farage': dict(MAN, torso='m2', face='farage', unit=.00098, size=.985, waist=1.08, belly=.012, wear='two_piece', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(92, 58, 38)),
-    'thor': dict(MAN, torso='m2', face='hemsworth', unit=.00098, size=1.05, wide=1.14, limb=1.18, shx=.180, wear='armour', top=(50, 54, 62), legs=(42, 44, 52), cape=(136, 34, 38), metal=(170, 174, 180), shoe=(36, 33, 36)),
-    'harry': dict(MAN, torso='m2', face='harry-potter', unit=.00110, size=.80, wide=.84, limb=.78, waist=.94, hips=.92, shx=.150, neck=64, thigh=.385, shin=.385, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
-    'ron': dict(MAN, torso='m2', face='ron-weasley', unit=.00110, size=.83, wide=.89, limb=.86, waist=1.02, hips=.98, shx=.156, neck=62, thigh=.385, shin=.385, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
-    'patriot': dict(MAN, torso='m2', face='patriot', masked=True, unit=.00098, size=.985, wide=1.08, waist=1.30, hips=1.10, belly=.085, limb=1.10, wear='bomber', top=(38, 38, 44), sleeve=(62, 62, 72), legs=(82, 86, 64), shoe=(24, 22, 24)),
+    'badenoch': dict(WOMAN, torso='f2', face='badenoch', unit=.00090, size=.935, long=1.23, wide=1.15, waist=1.05, hips=1.06, limb=.88, deep=1.08, thigh=.374, shin=.374, uarm=.306, farm=.268, neck=74, wear='two_piece', top=(36, 42, 74), legs=(36, 42, 74), shirt=(242, 242, 244), shoe=(26, 24, 30), heel=.02),
+    'farage': dict(MAN, torso='m2', face='farage', unit=.00089, size=.985, long=1.26, wide=1.18, waist=1.24, hips=1.12, belly=.014, limb=1.06, deep=1.12, thigh=.372, shin=.372, uarm=.315, farm=.276, neck=74, wear='two_piece', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(92, 58, 38)),
+    'thor': dict(MAN, torso='m2', face='hemsworth', unit=.00089, size=1.05, long=1.25, wide=1.31, waist=1.15, hips=1.10, limb=1.20, shx=.176, deep=1.14, thigh=.376, shin=.376, uarm=.315, farm=.276, neck=76, wear='armour', top=(50, 54, 62), legs=(42, 44, 52), cape=(136, 34, 38), metal=(170, 174, 180), shoe=(36, 33, 36)),
+    'harry': dict(MAN, torso='m2', face='harry-potter', unit=.00104, size=.80, long=1.16, wide=.99, limb=.82, waist=1.04, hips=.98, deep=1.06, shx=.150, neck=58, thigh=.360, shin=.360, uarm=.300, farm=.262, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
+    'ron': dict(MAN, torso='m2', face='ron-weasley', unit=.00104, size=.83, long=1.16, wide=1.05, limb=.90, waist=1.13, hips=1.04, deep=1.08, shx=.156, neck=56, thigh=.360, shin=.360, uarm=.300, farm=.262, wear='robe', top=(58, 38, 50), robe=(36, 34, 40), legs=(58, 58, 66), shoe=(30, 28, 30)),
+    'patriot': dict(MAN, torso='m2', face='patriot', masked=True, unit=.00089, size=.985, long=1.25, wide=1.24, waist=1.44, hips=1.18, belly=.055, limb=1.15, deep=1.12, thigh=.372, shin=.372, uarm=.315, farm=.276, neck=74, wear='bomber', top=(38, 38, 44), sleeve=(62, 62, 72), legs=(82, 86, 64), shoe=(24, 22, 24)),
 }
-for _n, _s in SEVEN.items():
+BARE = dict(patriot_bare=dict(SEVEN['patriot'], masked=False))     # The Patriot without his balaclava
+for _n, _s in {**SEVEN, **BARE}.items():
     CAST[_n] = dict(style='none', skin=SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
 FACE = dict(lookx=0., looky=0., open=1., brow=0., brow_in=0., brow_out=0., mw=.24, mc=.02, mo=0., teeth=0., skew=0., squint=0.)
 
@@ -922,10 +923,10 @@ def _neck(J):
     z = np.where(np.abs(np.degrees(t)) < 20, np.maximum(z, -20), z)
     jaw = np.stack([x, y, z], 1)
     rings = [on_head(J, jaw * (.7, 1, .8) - (0, 45, 20)), on_head(J, jaw)]
-    if F.knit:                                                # wool runs from the head on down the neck without a step
+    if F.knit or not F.P.get('hair'):                         # wool, or a bald head, runs from the head on down the neck without a step
         b = np.clip((np.abs(np.degrees(t)) - 80) / 40, 0, 1)[:, None]
-        ys_ = F.P.get('skull_to', 112) - 2                    # behind, exactly the head's own wool where the head stops
-        w_, e_, z_, g_ = float(F.hw(ys_)), float(F.ze(ys_)), float(F.zb(ys_)), F.knit['thick']
+        ys_ = F.P.get('skull_to', 112) - (2 if F.knit else 6)                    # behind, exactly the head's own wool where the head stops
+        w_, e_, z_, g_ = float(F.hw(ys_)), float(F.ze(ys_)), float(F.zb(ys_)), F.knit['thick'] if F.knit else 0.
         nape = np.stack([sn * w_ * (1 - .30 * np.abs(cs)) * (1 + g_ / max(w_, 30)), 0 * sn + ys_, e_ + (z_ - e_) * np.abs(cs) * (1 + g_ / 150)], 1)
         rings.append(on_head(J, jaw * (1 - b) + nape * b))
     # the neck itself

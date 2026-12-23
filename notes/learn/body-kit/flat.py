@@ -19,7 +19,7 @@ def one(a):
     a=FL.person(S,G).done()
     b=np.array(B.small(M._pic(RL.cams(dict(d,tall=2.0,travel=1),F,sz)(i),[M.loosen(who,F[:i+1])[i]],pr(i) if callable(pr) else (pr or []),None))); return np.vstack([a,b])
 def seat(S,who,F,vw=None):
-    k=int(np.argmin([f['root'][1] for f in F])); G=FL.track(who,F,view=vw)[k]; FL.chair(S,G['hipR'][0]+.03*G['face'] if G['side'] else (G['hipR'][0]+G['hipL'][0])/2,G['hipR'][1]-.086*G['k'],G['face'],front=not G['side'])
+    k=int(np.argmin([f['root'][1] for f in F])); FL.chair(S,**FL.seat_of(FL.track(who,F,view=vw)[k]))
 if __name__=='__main__':
     c,out=sys.argv[1:3]
     with ProcessPoolExecutor(4) as ex:

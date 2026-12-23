@@ -732,6 +732,42 @@ def drawn_angle_every_film():
 
 
 @test
+def flat_people_dressed_and_in_proportion():
+    """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
+    "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,
+    the robe opens in front only, the Patriot's sleeves differ from his jacket. A hem never jumps from one picture to the next."""
+    import blocks_body as BB
+    import blocks_flat as FL
+    import numpy as np
+    bad = {w: FL.proportions(w)['faults'] for w in [*BB.SEVEN, *BB.BARE]}
+    BB.CAST['_puppet'] = dict(BB.CAST['burnham'], long=1., wide=1., thigh=.405, shin=.405, unit=.00098)
+    old = FL.proportions('_puppet')['faults']
+    del BB.CAST['_puppet']
+
+    def share(who, view, col):
+        f = BB.frame()
+        f['R'] = np.einsum('ij,njk->nik', BB.Ry(FL.VIEWS[view]), f['R'])
+        im = FL.person(FL.Sheet((150, 300), (0, .92), 140), FL.track(who, [f])[0]).done().astype(int)
+        body = np.abs(im - (203, 208, 199)).sum(-1) > 40
+        return float((np.abs(im - np.array(col)).sum(-1) < 24)[body].mean())
+    red, robe, sleeve = BB.CAST['thor']['cape'], BB.CAST['harry']['robe'], BB.CAST['patriot']['sleeve']
+    cape = [share('thor', v, red) for v in ('front', 'right', 'back')]
+    cloak = [share('harry', v, robe) for v in ('front', 'back')]
+    arms = [share('patriot', v, sleeve) for v in ('front', 'right', 'back')]
+    F = []
+    for i in range(40):                                                # sets off, walks, stops dead
+        f = BB.frame()
+        f['R'] = np.einsum('ij,njk->nik', BB.Ry(90), f['R'])
+        f['root'] = f['root'] + [1.4 / 24 * np.clip(i - 8, 0, 20), 0, 0]
+        F.append(f)
+    sway = [g['sway'] for g in FL.track('thor', F)]
+    step = float(np.abs(np.diff(sway)).max())
+    ok = (not any(bad.values()) and len(old) >= 2 and cape[2] > .35 and cape[0] < .15 and .1 < cape[1] < .45 and cloak[1] > cloak[0] + .1 and min(arms) > .08
+          and min(sway) < -.08 and step < .05)
+    return ok, f'proportions: {bad}; the old size: {old}; cape {np.round(cape, 2)}, robe {np.round(cloak, 2)}, sleeves {np.round(arms, 2)}; the cape trails {min(sway):.2f} m, {step:.3f} m a picture at most'
+
+
+@test
 def body_kit_read_by_rule_38():
     """Rule 38 reads the body kit's people (Sam, 23 Dec: "we use 2D over 3D unless when a shot absolutely demands it"; until then its checks read
     only views.py people, so a solid body passed unseen). A solid person is a fault, front on or not, until Sam's yes to its shot is on the one list (notes/solid-allowed.tsv); one

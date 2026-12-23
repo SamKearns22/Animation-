@@ -8,7 +8,10 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   track(who, F, cam) ... every picture of a move laid flat (x to the right, y up, metres); flat() does one
   Sheet ................ the page: shape() one flat colour with one even line, join() where a shape grows out of another with no line
   person(sheet, G) ..... legs, shoes, body with its drawn clothes, arms and circle hands, the traced head; back to front in the order for that view
-  chair(sheet, ...) .... a flat chair, side or front
+  chair(sheet, **seat_of(G)) .... a flat chair, side or front, under whoever sits in drawing G
+  proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
+  Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
+  jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
   Rule 38's check reads every person drawn here and every solid one (blocks_body.told -> posecheck.kit_person).
 
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
@@ -225,7 +228,25 @@ def track(who, F, cam=0., view=None):
             for a in range(i, j):
                 _lay_hand(out[a], sd, q[a - i])
             i = j
+    _sway(out)
     return out
+
+
+def _sway(out, fps=24.):
+    """How far the hem of a robe or cape trails and swings (metres in the picture): a soft weight pulled along by the hips, never a jump."""
+    if not out or not (out[0]['s'].get('cape') or out[0]['s'].get('robe')):
+        return
+    x = np.array([g['J']['P'][0] for g in out])
+    v = np.clip(np.gradient(x) * fps, -2., 2.) if len(x) > 1 else np.zeros(1)
+    e = np.pad(v, 4, 'edge')
+    v = np.convolve(e, np.hanning(11)[1:-1] / np.hanning(11).sum(), 'valid')
+    a = .15 if out[0]['s'].get('cape') else .07
+    s, d, w, z = -a * v[0], 0., 2 * math.pi * 1.0, .55
+    for g, q in zip(out, v):
+        for _ in range(4):
+            d += (w * w * (-a * q - s) - 2 * z * w * d) / (4 * fps)
+            s += d / (4 * fps)
+        g['sway'] = float(s)
 
 
 def _limb(G, sd, a, b, c, l1, l2, leg):
@@ -365,11 +386,11 @@ class Sheet:
             out.append(np.stack([np.convolve(e[:, i], g, 'valid') for i in (0, 1)], 1))
         return out
 
-    def shape(self, m, col, w=1., hide=None, clip=None):
+    def shape(self, m, col, w=1., hide=None, clip=None, soft=None):
         """One flat colour with one even line round it."""
         if clip is not None:
             m = m & clip
-        E = self.edge(m)
+        E = self.edge(m, soft)
         f = np.zeros_like(m)
         for e in E:
             cv2.fillPoly(f, [np.round(e * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
@@ -380,6 +401,18 @@ class Sheet:
         if w:
             for e in E:
                 self.stroke(e, w, hide=hide, closed=True)
+
+    def fill(self, m, col):
+        self._ink(cv2.GaussianBlur(m, (0, 0), .5 * self.ss) if m.any() else m, 0, 0, col)
+
+    def recolour(self, m, a, b):
+        """What is painted in colour a becomes colour b inside the mask, its pen lines kept."""
+        y, x = np.nonzero(m)
+        if not len(y):
+            return
+        q, ink, a, b = self.im[y, x].astype(np.float32), np.array(INK, np.float32), np.array(a, np.float32), np.array(b, np.float32)
+        w = np.clip(((q - ink) @ (a - ink)) / ((a - ink) @ (a - ink)), 0, 1)[:, None]
+        self.im[y, x] = np.round(ink + w * (b - ink)).astype(np.uint8)
 
     def line(self, p, w=.8, col=INK, clip=None):
         self.stroke(self.pt(p), w, col, clip=clip)
@@ -396,6 +429,24 @@ def _w(G, y, grow=None):
     _, _, _, w, f, b = B.body_ring(J, y, g)
     q = G['s'].get('deep', 1.)                                      # how thick the body is, seen from the side
     return w / G['k'], f / G['k'] * q, b / G['k'] * q
+
+
+def _over(p):
+    """A line of points bridged over its hollows."""
+    h = []
+    for x, y in p:
+        while len(h) > 1 and (h[-1][0] - h[-2][0]) * (y - h[-2][1]) - (h[-1][1] - h[-2][1]) * (x - h[-2][0]) > 0:
+            h.pop()
+        h.append((x, y))
+    ys, hx = [q[1] for q in h][::-1], [q[0] for q in h][::-1]
+    return [(float(np.interp(y, ys, hx)), y) for _, y in p]
+
+
+def _drape(G, y):
+    """Half width, front and back of what hangs loose from the shoulders (a robe, a cape): straight down, never in at the waist."""
+    q = [_w(G, a) for a in np.linspace(max(y, -.03), .40, 9)] if y < .40 else [_w(G, y)]
+    s = .05 * max(0., .40 - y)
+    return max(a[0] for a in q) + s, _w(G, y)[1], max(a[2] for a in q) + s
 
 
 def _curve(p, closed=True):
@@ -426,16 +477,59 @@ def _legs(S, G, sides):
         rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
         m = S.tube(path, rr)
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
-            S.disc(H + np.array([-.055 * G['face'], .002]) * k, .096 * k * lk, m)       # his seat, on the chair when he sits
-            if abs((K - H)[1]) < .10 * k:                                # what rests on a seat is flat along it
-                g, yb = G['face'], H[1] - .098 * k * lk
-                S.poly([(H[0] - .11 * k * g, H[1]), (H[0] - .11 * k * g, yb), (K[0] - .07 * k * g, yb), (K[0] - .07 * k * g, K[1])], m)
+            g, un = G['face'], _under(s) * k                           # his seat, on the chair when he sits
+            yb = H[1] - un                                             # what rests on a seat is flat along it, and settles there over a few pictures
+            w = float(np.clip((.18 * k - abs((K - H)[1])) / (.09 * k), 0, 1))
+            kb = K[1] - .070 * k * lk
+            tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, .034 * k
+            ring = lambda c, r: np.asarray(c) + r * np.stack([np.cos(tt), np.sin(tt)], 1)
+            S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((H[0] - .112 * k * g, H[1] + (yb + r1 - H[1]) * w), r1)]).astype(np.float32))[:, 0], m)
+            if w > 0:
+                S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
         S.shape(m, dk(s['legs'], f))
+        if s['wear'] == 'armour':                                      # tall boots, a turned top
+            a = K + (A - K) * .26
+            p = np.linspace(a, A - B.unit(A - K) * .02 * k, 8)
+            S.shape(S.tube(p, np.interp(np.linspace(0, 1, 8), [0, .5, 1], [.082, .078, .064]) * k * lk, start=False), dk(s['shoe'], 1.))
+            u = B.unit(A - K)
+            n = np.array([-u[1], u[0]])
+            S.line([a + u * .030 * k + n * x * .080 * k * lk for x in (-1, 1)], .7)
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
         be = _turn(H, K, A)
         if be > 45 and G['side']:
             _folds(S, G, H, K, A, .050 * lk)
+        if s['wear'] == 'bomber':
+            _cargo(S, G, sd, path, rr, m)
+
+
+def _cargo(S, G, sd, path, rr, m):
+    """A cargo pocket on the thigh: on its outer half in front and behind, in the middle from the side (his passed drawing, Patriots 5)."""
+    k = G['k']
+    if G.get('sat', 0) > .3:
+        return
+    d = B.unit(G['kn' + sd] - G['hip' + sd])
+    n = np.array([-d[1], d[0]])
+    out = 0. if G['side'] else float(np.sign((G['hip' + sd] - (G['hipL'] + G['hipR']) / 2) @ n)) * .022
+    c = G['hip' + sd] + (G['kn' + sd] - G['hip' + sd]) * .66 + n * out * k
+    w, h, r = (.040 if G['side'] else .036) * k, .052 * k, .5
+    q = lambda x, y: c + n * x * w + d * y * h
+    P = [q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)]
+    S.shape(S.poly(P), dk(G['s']['legs'], .82), .85, clip=m)
+    S.line([q(-1, -.52), q(1, -.52)], .7, clip=m)
+
+
+def _under(s):
+    """From the hip joint down to what he sits on (metres of a size-1 body)."""
+    return .100 * (.35 + .65 * s['limb']) * (1 + (s.get('deep', 1.) - 1) * .96)
+
+
+def seat_of(G):
+    """The chair for someone sat in drawing G: what chair() is given (the middle of its seat, its height, which way it faces, front on or not)."""
+    k = G['k']
+    if G['side']:
+        return dict(x=G['hip' + G['near']][0] + .03 * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
+    return dict(x=(G['hipR'][0] + G['hipL'][0]) / 2, h=G['hipR'][1] - (_under(G['s']) - .012) * k, face=G['face'], front=True)
 
 
 def _turn(a, m, e):
@@ -460,7 +554,8 @@ def _shoe(S, G, sd, col):
         toe = B.unit(fw * w + np.array([G['face'], 0.]) * (1 - w))     # rolled up on the ball, the toes stay flat on the floor
         tup = np.array([-toe[1], toe[0]]) * G['face']
         p = []
-        for x, y, cor in [(-.082, .012, 0), (-.070, 0, 0), (.02, .004, 0), (.115, 0, 0), (.178, .002, 0), (.196, .018, 0), (.186, .040, 0), (.130, .062, 0), (.075, .080, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)]:
+        heel = G['s'].get('heel', 0)
+        for x, y, cor in [(-.080, .020, 0), (-.072, 0, 0), (-.072, 0, 0), (-.044, 0, 0), (-.044, 0, 0), (-.036, .024, 0), (.02, .018, 0), (.100, 0, 0), (.178, .001, 0), (.198, .012, 0), (.186, .032, 0), (.120, .050, 0), (.070, .078, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)] if heel else [(-.082, .012, 0), (-.070, 0, 0), (.02, .004, 0), (.115, 0, 0), (.178, .002, 0), (.196, .018, 0), (.186, .040, 0), (.130, .062, 0), (.075, .080, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)]:
             x0 = x - .115
             p.append(Bl + (toe * x0 + tup * y if x0 > 0 else fw * x0 + up * y) * k)
         S.shape(S.poly(_curve(p)), col)
@@ -483,24 +578,35 @@ def _torso(S, G):
     s, k, v = G['s'], G['k'], G['view']
     wr = B.WEAR[s['wear']]
     n = _neck_w(G)
-    hem = wr['hem'] - wr.get('skirt', 0)
+    hem = {'robe': -.060, 'bomber': -.100, 'armour': -.070}.get(s['wear']) or wr['hem'] - wr.get('skirt', 0)
+    gath = lambda y: .014 * np.clip((-.045 - y) / .05, 0, 1) if s['wear'] == 'bomber' else 0.     # gathered into its ribbed hem
     if not G['side']:
         ys = np.r_[np.linspace(.405, .10, 12), np.linspace(.07, hem, 7)]
         right = [(0, .499), (n * .6, .503), (n - .002, .516), (n - .002, .516), (n + .020, .500), (.115 * s['wide'], .487), (.165 * s['wide'], .470), (.186 * s['wide'], .440), (.180 * s['wide'], .415)]
+        if s['wear'] == 'armour':                                      # a bare neck slopes into the shoulder
+            n0 = n / (1 + B.face_of(s).P['neck'].get('flare', .12)) * 1.05
+            right[:6] = [(0, .534), (n0, .534), (n0, .534), (n0 + .003, .518), (n + .004, .503), (n + .036, .492)]
         for y in ys:
-            w = _w(G, max(y, -.03))[0]
-            right.append((w + (.006 * (hem - y) / hem if y < 0 else 0) - (.004 if .1 < y < .3 else 0), y))
+            w = (_drape if s['wear'] == 'robe' else _w)(G, max(y, -.03))[0]
+            if s['wear'] == 'robe' and v == 'front' and y < .08:          # the jumper's foot stays inside the robe
+                w = min(w, _w(G, max(y, -.03))[0]) - .012
+            right.append((w + (.006 * (hem - y) / hem if y < 0 else 0) - (.004 if .1 < y < .3 else 0) - gath(y), y))
         c = _curve(np.array(right), False)
         P = np.vstack([c, (c * [-1, 1])[::-1]])
     else:
         g = G['face']
         fr = [(_w(G, y)[1] * 1.0, y) for y in np.linspace(.455, .02, 13)]
-        bk = [(-_w(G, y)[2] * 1.0, y) for y in np.linspace(.455, .02, 13)]
-        fr = [(.050, .492)] + fr + [(fr[-1][0] + .006, -.06), (fr[-1][0] + .010, hem)]
-        bk = [(-.052, .535)] + [(-.075, .505)] + bk + [(bk[-1][0] - .004, -.06), (bk[-1][0] + .002, hem)]
+        bk = [(-(_drape if s['wear'] == 'robe' else _w)(G, y)[2] * 1.0, y) for y in np.linspace(.455, .02, 13)]
+        if s['wear'] == 'bomber':                                    # a padded front: one round line over chest and belly
+            fr = _over(fr)
+        fr = [(.050, .492)] + fr + [(fr[-1][0] + .006, -.06 if hem < -.08 else -.03), (fr[-1][0] + .010 - 1.6 * gath(hem), hem)]
+        bk = ([(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
     Q = body(G, P)
+    if s['wear'] == 'armour' and not G['side']:                         # a bare neck leans the way the head does
+        c0, _, up0 = _on(G, B.COLLAR)
+        Q = Q + (B.unit(G['A'] - c0) - up0) * (np.maximum(0., P[:, 1] - .503) * k)[:, None]
     if G['side']:
         Q = _seated_skirt(G, P, Q)
     elif G.get('sat'):                                                # sat facing us the jacket ends in the lap, and the thighs show under it
@@ -508,13 +614,23 @@ def _torso(S, G):
         P2[:, 1] = np.where(P[:, 1] < .03, .03 - (.03 - P[:, 1]) * (1 - .78 * G['sat']), P[:, 1])
         Q = body(G, P2)
     m = S.poly(Q)
-    S.shape(m, s['top'])
+    if s['wear'] == 'robe' and v == 'back':
+        m = m | S.poly(_skirt(G)['back'])
+    bare = None
+    if not G['side'] and (s['wear'] == 'armour' or not s.get('tie') and s['wear'] == 'two_piece' and v == 'front'):      # a bare neck runs down into the chest with no line across it
+        n0 = n * .985 if s['wear'] != 'armour' else n0 + .0015
+        bare = S.poly(body(G, [(-n0, .47), (n0, .47), (n0, .512), (n0 + .02, .56), (-n0 - .02, .56), (-n0, .512)]))
+    S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
     if not G['side']:
         for d in W.DESIGN[s['wear']](s, n):
-            if bool(d.get('back')) != (v == 'back') or d.get('hem'):
-                continue
+            if bool(d.get('back')) != (v == 'back') or d.get('hem') or 'c' in d and tuple(d['c']) in (s.get('sleeve'), s.get('robe')):
+                continue                                               # sleeves and a robe's fronts are pieces of their own
             cl = d.get('closed', 1)
             p = np.asarray(d['p'], float) if d.get('raw') else _curve(d['p'], bool(cl))
+            if s['wear'] == 'armour' and d.get('c') == s['cape']:
+                p[:, 1] += .09 * (p[:, 1] > .4785)                        # the cape's red goes right over the shoulder
+            if not s.get('tie') and s['wear'] == 'two_piece' and d.get('c') == s['shirt']:
+                p[:, 1] = np.minimum(p[:, 1], .500)                       # no shirt above an open collar
             p = p * np.stack([1 + (s['wide'] - 1) * np.clip(np.abs(p[:, 0]) / .09, 0, 1), np.ones(len(p))], 1)      # lapels and pockets widen with the chest
             q = S.pt(body(G, p if v == 'front' else p * [-1, 1]))
             if 'c' in d:
@@ -523,21 +639,32 @@ def _torso(S, G):
                 f = np.minimum(f, m)
                 S._ink(f, 0, 0, B.face_of(s).P['col']['shade'] if d['c'] == 'skin' else d['c'])
             if d.get('w'):
-                S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), clip=m, closed=bool(cl))
+                S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), d.get('col', INK), clip=m, closed=bool(cl))
         for e in S.edge(m):
-            S.stroke(e, 1, closed=True)
+            S.stroke(e, 1, hide=bare, closed=True)
+        if s['wear'] == 'robe':
+            _robe(S, G, m)
     else:
         _side_clothes(S, G, m)
-    G['torso'] = m
+    G['torso'] = m | G.pop('caped') if G.get('caped') is not None else m
     return m
+
+
+def _lift(G):
+    """0 standing, 1 the near thigh level."""
+    g = G['face']
+    if not G['side']:
+        return G.get('sat', 0.)
+    th = B.unit(G['kn' + G['near']] - G['hip' + G['near']])
+    lift = float(np.clip(th[0] * g, 0, 1)) ** 1.5
+    return float(lift if th[0] * g > .45 else lift * np.clip((th[0] * g - .25) / .2, 0, 1))
 
 
 def _seated_skirt(G, P, Q):
     """Sat down, the jacket's skirt lies along the lap in front and rests on the seat behind."""
     k, g = G['k'], G['face']
     th = B.unit(G['kn' + G['near']] - G['hip' + G['near']])
-    lift = float(np.clip(th[0] * g, 0, 1)) ** 1.5                      # 0 standing, 1 the thigh level
-    lift = lift if th[0] * g > .45 else lift * np.clip((th[0] * g - .25) / .2, 0, 1)
+    lift = _lift(G)
     if lift <= 0:
         return Q
     Q = Q.copy()
@@ -557,19 +684,25 @@ def _seated_skirt(G, P, Q):
 
 
 def _side_clothes(S, G, m):
-    """What shows of the suit from the side: the lapel's edge, a sliver of shirt and tie, the pocket, the collar behind."""
+    """What shows of the clothes from the side, each garment its own drawing."""
+    {'two_piece': _side_suit, 'robe': _robe, 'armour': _side_armour, 'bomber': _side_bomber}[G['s']['wear']](S, G, m)
+
+
+def _side_suit(S, G, m):
+    """The lapel's edge, a sliver of shirt and tie (or of an open neck), the pocket."""
     s, g = G['s'], G['face']
-    if s['wear'] != 'two_piece':
-        return
     f = lambda y: _w(G, y)[1]
     at = lambda p: body(G, np.array(p, float) * [g, 1])
     fold = math.degrees(math.acos(float(np.clip(_on(G, .05)[2] @ _on(G, .33)[2], -1, 1))))
-    bot = .165 + .10 * float(np.clip((fold - 20) / 25, 0, 1))        # bent double, the lapels close lower down
+    bot = (.165 if s.get('tie') else .235) + .10 * float(np.clip((fold - 20) / 25, 0, 1))        # bent double, the lapels close lower down
     ys = np.linspace(bot, .485, 12)
     fr = [(f(min(y, .455)) + .02, y) for y in ys]
-    inn = [(f(min(y, .455)) - .036 * np.clip((y - bot) / .30, 0, 1) ** .8 - .001, y) for y in ys]
+    inn = [(f(min(y, .455)) - (.036 if s.get('tie') else .024) * np.clip((y - bot) / .30, 0, 1) ** .8 - .001, y) for y in ys]
     v = np.minimum(S.poly(at(fr + inn[::-1])), m)
     S._ink(v, 0, 0, s['shirt'])
+    if not s.get('tie'):                                             # an open neck: skin above the top button
+        q = np.minimum(S.poly(at([(f(.40) + .02, .372), (f(.40) - .004, .380), (f(.455) - .05, .50), (.2, .50)])), m)
+        S._ink(q, 0, 0, B.face_of(s).P['col']['shade'])
     if s.get('tie'):
         t = [(f(min(y, .455)) + .02, y) for y in ys] + [(f(min(y, .455)) - .015 * np.clip((y - bot) / .10, 0, 1), y) for y in ys[::-1]]
         q = np.minimum(S.poly(at(t)), m)
@@ -584,6 +717,248 @@ def _side_clothes(S, G, m):
         S.line(at(_curve(B.np.array([(.035, .030), (.035, .030), (-.045, .036), (-.045, .036), (-.045, .006), (-.045, .006), (.035, .000), (.035, .000)]))), 1.05, clip=m)
 
 
+def _side_bomber(S, G, m):
+    """The Patriot's jacket from the side: ribbed hem, a pocket's slant, the poppy edge on when it is his left side we see."""
+    s, g, top = G['s'], G['face'], G['s']['top']
+    fr = _over([(_w(G, y)[1], y) for y in np.linspace(.455, .02, 13)])
+    f = lambda y: float(np.interp(y, [q[1] for q in fr][::-1], [q[0] for q in fr][::-1]))
+    at = lambda p: body(G, np.array(p, float) * [g, 1])
+    q = m & S.poly(_hem_band(G, at, -.052))
+    S.fill(q, dk(top, .74))
+    up = _on(G, 0.)[2]
+    for x in np.linspace(-.20, .24, 27):
+        a = _hem_band(G, at, -.057, x)
+        S.line([a, a - up * .032 * G['k']], .5, dk(top, 1.35), clip=q)
+    S.line(_hem_band(G, at, -.052, None), 1, clip=m)
+    if _bend_hip(G) < 40:
+        S.line(at([(f(.115) - .085, .115), (f(.04) - .055, .040)]), .8, dk(top, 1.9), clip=m)
+    if G['view'] == 'left':
+        _poppy(S, G, f(.338) - .020, .338, .0245, .55, m)
+    S.stroke(S.edge(m)[0], 1, closed=True)
+
+
+def _hem_band(G, at, y, x=0):
+    """The ribbed hem of a short jacket: its area, one place along its top (x) or the whole top line (None). Sat down it runs along the lap."""
+    xs = np.linspace(-.34, .40, 40)
+    P = np.array([(q, y) for q in xs]) if x is None or x == 0 else np.array([(x, y)])
+    Q = at(P)
+    if G['side'] and _lift(G) > 0:
+        ends = np.array([(-_w(G, .02)[2] * G['face'], y), (_w(G, .02)[1] * G['face'], y)])
+        a, b = _seated_skirt(G, ends, body(G, ends))
+        u = ((P[:, 0] + _w(G, .02)[2]) / (_w(G, .02)[1] + _w(G, .02)[2]))[:, None]
+        Q = Q + (a + (b - a) * u - Q) * min(1., _lift(G) * 1.5)
+    if x is None:
+        return Q
+    return np.vstack([Q, Q[::-1] - _on(G, 0.)[2] * .12 * G['k']]) if x == 0 else Q[0]
+
+
+def _poppy(S, G, x, y, r, sq, m):
+    """The poppy, sq: how far it is turned from us (1 full on)."""
+    at = lambda p: body(G, np.array(p, float) * [G['face'], 1])
+    pet = [(x + sq * r * (.78 + .22 * abs(math.cos(2 * a))) * math.cos(a), y + r * .92 * (.78 + .22 * abs(math.cos(2 * a))) * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 33)[:-1]]
+    S.shape(S.poly(at([(x - sq * r * .2, y - r * .3), (x - sq * r * 1.6, y - r * 1.25), (x - sq * r * .5, y - r * 1.05)])), (52, 110, 56), .7, clip=m)
+    S.shape(S.poly(at(pet)), (206, 32, 38), .85, clip=m)
+    S.fill(S.poly(at([(x + sq * r * .30 * math.cos(a), y + r * .30 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 13)[:-1]])) & m, (24, 22, 22))
+
+
+def _side_armour(S, G, m):
+    """Thor from the side: bare neck, breastplate with its disc edge on, belt, and the cape over the shoulder and down the back."""
+    s, g = G['s'], G['face']
+    f, b = (lambda y: _w(G, y)[1]), (lambda y: _w(G, y)[2])
+    at = lambda p: body(G, np.array(p, float) * [g, 1])
+    nk = _curve([(-.14, .487), (-.02, .484), (.040, .468), (f(.44) + .03, .430)], False)
+    S.fill(m & S.poly(at(np.vstack([nk, [(.3, .60), (-.3, .60)]]))), B.face_of(s).P['col']['shade'])
+    S.line(at(nk), 1, clip=m)
+    for r, c, w in ((.026, s['metal'], .9), (.013, dk(s['metal'], .78), .6)):
+        S.shape(S.poly(at([(f(.392) - .022 + r * .45 * math.cos(t), .388 + r * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 33)[:-1]])), c, w, clip=m)
+    S.line(at(_curve([(f(.24) + .01, .222), (f(.24) - .05, .230), (f(.27) - .085, .262), (f(.33) - .080, .330)], False)), .8, clip=m)
+    S.line(at(_curve([(f(.14) + .01, .138), (f(.14) - .07, .150)], False)), .8, clip=m)
+    S.shape(S.poly(at([(-.36, .085), (.36, .085), (.36, .038), (-.36, .038)])), (74, 56, 46), .9, clip=m)
+    S.shape(S.poly(at([(f(.06) - .022, .092), (f(.06) + .02, .092), (f(.06) + .02, .030), (f(.06) - .022, .030)])), s['metal'], .9, clip=m)
+    S.stroke(S.edge(m)[0], 1, closed=True)
+    _cape(S, G)
+
+
+# ------------------------------------------------------------------------------------------------ robes and capes
+def _hem_y(G, d):
+    """d metres below the hips, but never into the floor."""
+    return max(_on(G, 0.)[0][1] - d * G['k'], G['J']['F'].get('floor', 0.) + .045 * G['k'])
+
+
+def _skirt(G):
+    """The long loose part of a robe or cape as flat outlines (points in the picture). It hangs straight down from the body, trails and swings (track gives 'sway'), is pushed
+    by the legs, and sat down falls open beside the lap to the floor. Side: 'near' the piece on our side, 'far' the inside of the other. Front: 'L', 'R', 'far'. Back: 'back'."""
+    s, k, g = G['s'], G['k'], G['face']
+    cape = bool(s.get('cape'))
+    L = (s['thigh'] + s['shin']) * (.90 if cape else .86)
+    c0 = _on(G, 0.)[0]
+    sw, sat = G.get('sway', 0.) / k, _lift(G)
+    lk = .35 + .65 * s['limb']
+    u = np.linspace(0, 1, 9)
+    yh = _hem_y(G, L)
+    Y = lambda t: c0[1] + (yh - c0[1]) * t                             # down the skirt, 0 the hips, 1 the hem
+    legx = []                                                          # where each leg is at the hem's height, from the hips
+    for sd in 'LR':
+        K, A = G['kn' + sd], G['an' + sd]
+        t = np.clip((yh - K[1]) / min(A[1] - K[1], -1e-3), 0, 1) if A[1] < K[1] - 1e-3 else 1.
+        legx.append(((K + (A - K) * t)[0] - c0[0]) / k)
+    if G['side']:
+        f, b = (lambda y: _w(G, y)[1]), (lambda y: _drape(G, y)[2])
+        q = [x * g for x in legx]
+        lb, lf = min(q) - .068 * lk, max(q) + .068 * lk
+        swg = sw * g
+        hb = -b(.02) - .030 + swg
+        hb = hb - np.logaddexp(0, (hb - lb + .015) / .02) * .02 * (1 - sat)         # the leg behind pushes it back, softly
+        bend_ = lambda a, z, e: a + (z - a) * u ** e
+        z = .014 if cape else 0.
+        bs = [(-b(.10) - z, .10), (-b(.05) - z, .05)]
+        back = np.stack([c0[0] + g * k * bend_(-b(.02) - z, hb, 1.15), Y(u)], 1)
+        ease = ((1 - u) ** 2)[:, None]                                   # it leaves the body where the body is, however he leans
+        back = back + (body(G, [(g * (-b(.02) - z), .0)])[0] - back[0]) * ease
+        back = np.vstack([body(G, np.array(bs) * [g, 1]), back])
+        if cape:
+            x0, hf = -b(.10) + .085, -b(.02) + .135 + .85 * swg
+            front = np.stack([c0[0] + g * k * bend_(x0, hf, 1.), Y(u)], 1)
+            seat = np.stack([c0[0] + g * k * (-b(.02) + .075 + 0 * u), Y(u)], 1)
+            ft = body(G, np.array([(x0 - .004, .10), (x0 - .002, .05)]) * [g, 1])
+        else:
+            x0 = f(.05) - .040
+            hf = .075 + swg + .45 * max(0., lf - .075)
+            front = np.stack([c0[0] + g * k * bend_(x0, hf, 1.), Y(u)], 1)
+            H, K = G['hip' + G['near']], G['kn' + G['near']]
+            lap = H + (K - H) * .50 + [0, .070 * k * lk]
+            a = np.clip(u / .25, 0, 1)[:, None]
+            seat = (c0 + [g * x0 * k, .03 * k]) * (1 - a) + lap * a
+            seat[:, 1] = np.where(u > .25, lap[1] + (yh - lap[1]) * (u - .25) / .75, seat[:, 1])
+            seat[:, 0] += g * .02 * k * np.clip((u - .25) / .75, 0, 1)
+            ft = body(G, np.array([(f(.10) - .034, .10), (f(.06) - .036, .055)]) * [g, 1])
+        front = front * (1 - sat) + seat * sat
+        front = front + (body(G, [(g * x0, .0)])[0] - front[0]) * ease * [1, 0]
+        front = np.vstack([ft, front])
+        hem = lambda a, z, dip: np.array([a + (z - a) * t + [0, -dip * k * math.sin(math.pi * t)] for t in (.25, .5, .75)])
+        near = np.vstack([front, hem(front[-1], back[-1], .010), back[::-1]])
+        fr2 = front + np.array([g * .030 * k, .012 * k]) * np.r_[0, 0, u][:, None] * (1 - sat)
+        far = np.vstack([fr2, hem(fr2[-1], back[-1] + [0, .012 * k], .0), (back + [0, .012 * k])[::-1]])
+        return dict(near=near, far=far, front=front, back=back)
+    o = 1 if G['view'] == 'front' else -1
+    w = _drape(G, .06)[0] + (.012 if cape else 0.)
+    hx = max(w + .050, max(abs(x - sw * .3) for x in legx) + .062 * lk + .012)
+    hx += .02 * sat
+    side = lambda sg, a, z, e=1.: np.stack([c0[0] + k * (sg * (a + (z - a) * u ** e) + sw * u ** 1.4), Y(u)], 1)
+    top = lambda sg, x, y: body(G, [(sg * x, y)])
+    out = {}
+    e = {sg: np.vstack([top(sg, w - .002, .10), top(sg, w - .001, .05), side(sg, w + .001, hx)]) for sg in (1, -1)}
+    hem = lambda a, z, dip: np.array([a + (z - a) * t + [0, -dip * k * math.sin(math.pi * t)] for t in np.linspace(.1, .9, 9)])
+    out['back'] = np.vstack([e[1], hem(e[1][-1], e[-1][-1], .022), e[-1][::-1]])
+    lift = np.array([0, .016 * k])
+    out['far'] = np.vstack([e[1] + lift, hem(e[1][-1] + lift, e[-1][-1] + lift, .010), (e[-1] + lift)[::-1]])
+    if sat > 0:                                                    # sat on it: only what hangs beside him shows, never a sheet in front of the chair
+        y1 = min(c0[1] + (yh - c0[1]) * (1 - sat), c0[1] - (.095 * k if cape else 0.))
+        out['cut'] = y1
+        out['far'] = out['far'] if cape or c0[1] - y1 > .10 * k else None
+    if not cape:
+        n = _neck_w(G)
+        for sd, sg in (('a', 1), ('b', -1)):
+            xi = max(n + .066, .105) + .055 * sat
+            inn = np.vstack([side(sg, n + .070, xi)])
+            up_ = body(G, np.array([(sg * (n + .030), .520), (sg * (n + .040), .47), (sg * (n + .056), .38), (sg * (n + .066), .22), (sg * (n + .070), .08)]))
+            out[sd] = (np.vstack([_curve(up_, False), inn]), e[sg])
+    return out
+
+
+def _lining(S, G):
+    """The inside of a robe or cape, seen behind the legs."""
+    s = G['s']
+    col = s.get('cape') or (s.get('robe') if s['wear'] == 'robe' else None)
+    if not col or G['view'] == 'back' or G['side'] and s.get('cape'):
+        return
+    P = _skirt(G)
+    p = P['far']
+    if p is None:
+        return
+    if s.get('cape'):                                              # from the shoulders down, beside the body
+        w = _w(G, .40)[0]
+        p = np.vstack([body(G, [(-w * .80, .455), (w * .80, .455), (w + .012, .40), (_drape(G, .25)[0] + .010, .25)]), p, body(G, [(-_drape(G, .25)[0] - .010, .25), (-w - .012, .40)])])
+    m = S.poly(p)
+    if 'cut' in P:
+        m[max(0, int(S.pt([0, P['cut']])[1])):] = 0
+    S.shape(m, dk(col, .72))
+
+
+def _robe(S, G, m):
+    """The school robe over the jumper: open fronts, its hood lying on the back, worn loose to the shins."""
+    s, g, k, r = G['s'], G['face'], G['k'], G['s']['robe']
+    P = _skirt(G)
+    if G['view'] == 'back':
+        c0 = _on(G, 0.)[0]
+        for sg in (1, -1):                                             # two folds only
+            a = P['back']
+            hx = (a[:, 0].max() - a[:, 0].min()) / 2 / k
+            yh = a[:, 1].min()
+            q = [c0 + [k * (sg * (.050 + (hx * .52 - .050) * t) + G.get('sway', 0.) / k * t ** 1.4), (yh - c0[1] + .03 * k) * t] for t in np.linspace(.12, .97, 8)]
+            S.line(q, .6, clip=m)
+        return
+    if G['side']:
+        f, b = (lambda y: _w(G, y)[1]), (lambda y: _w(G, y)[2])
+        at = lambda p: body(G, np.array(p, float) * [g, 1])
+        n = .0
+        tr = ((122, 34, 42), (206, 158, 62))
+        ys = np.linspace(.345, .50, 9)                                  # shirt and tie above the jumper's striped neck
+        fx = [f(min(y, .455)) for y in ys]
+        cut = lambda d: [(x - .050 * ((y - .345) / .155) ** .8 - d, y - d * .5) for x, y in zip(fx, ys)]
+        for d, c in ((.018, tr[0]), (.012, tr[1]), (.006, tr[0]), (0., s.get('shirt', (238, 238, 236)))):
+            q = m & S.poly(at(cut(d) + [(x + .04, y) for x, y in zip(fx, ys)][::-1]))
+            S.fill(q, c)
+            if d in (.018, 0.):
+                S.line(at(cut(d)), .75, clip=m)
+        q = m & S.poly(at([(x - .013, y) for x, y in zip(fx, ys)] + [(x + .04, y) for x, y in zip(fx, ys)][::-1]))
+        S.fill(q, tr[0])
+        S.line(at([(x - .013, y) for x, y in zip(fx, ys)]), .7, clip=m)
+        S.stroke(S.edge(m)[0], 1, closed=True)
+        up = [(.030, .53), (f(.455) - .062, .490), (f(.42) - .058, .43), (f(.36) - .046, .36), (f(.25) - .036, .25), (f(.16) - .034, .16)]
+        body_part = m & S.poly(np.vstack([at(_curve(up, False)), at([(f(.10) - .034, .10), (f(.06) - .036, .04), (-.30, .04), (-.30, .56)])]))
+        S.shape(_close(body_part | S.poly(P['near']), .12 * k * S.px), r, soft=.012 * k * S.px)
+        hood = [(-.052, .528), (-.052, .528), (-b(.45) - .008, .480), (-b(.39) - .020, .390), (-b(.33) - .022, .315), (-b(.29) - .006, .290), (-b(.30) + .040, .325), (-.052, .40), (-.030, .49)]
+        S.shape(S.poly(at(_curve(hood))), r, .9)
+        return
+    for sg, sd in ((1, 'a'), (-1, 'b')):
+        inn, outr = P[sd]
+        top = m & S.poly(np.vstack([inn[inn[:, 1] > _on(G, .06)[0][1]], body(G, [(sg * .40, .06), (sg * .40, .56)])]))
+        low = S.poly(np.vstack([inn[inn[:, 1] < _on(G, .09)[0][1]], [(inn[-1] + outr[-1]) / 2 - [0, .006 * k]], outr[::-1]]))
+        S.shape(_close(top | low, .12 * k * S.px), r)
+    x, y = .105 * s['wide'], .372
+    S.shape(S.poly(body(G, _curve([(x - .013, y), (x - .013, y), (x + .013, y + .003), (x + .013, y + .003), (x + .012, y - .020), (x, y - .034), (x - .012, y - .021)]))), (150, 48, 52), .7, clip=m)
+
+
+def _cape(S, G):
+    """The cape on our side: over the shoulder and down the back from the side, the whole back from behind."""
+    s, g, k = G['s'], G['face'], G['k']
+    P = _skirt(G)
+    b = lambda y: _drape(G, y)[2]
+    at = lambda p: body(G, np.array(p, float) * [g, 1])
+    c = s['cape']
+    if G['side']:
+        up = [(.044, .464), (.044, .464), (.062, .430), (.050, .36), (-.005, .24), (-b(.14) + .088, .14)]
+        bk = [(-b(.14) - .010, .14), (-b(.28) - .014, .28), (-b(.40) - .016, .40), (-b(.45) - .010, .455), (-.082, .487), (-.082, .487), (-.02, .483), (.018, .475)]
+        q = np.vstack([at(_curve(up, False)), P['near'], at(_curve(bk, False))])
+        G['caped'] = S.poly(q)
+        S.shape(G['caped'], c, soft=.014 * k * S.px)
+        f, bb = P['front'], P['back']
+        for t in (.42,):
+            S.line((bb * (1 - t) + f * t)[2:-1], .6)
+        return
+    w, n = _w(G, .40)[0], _neck_w(G)
+    e = P['back']
+    r = _curve([(0, .479), (n * .6, .481), (n + .027, .488), (n + .027, .488), (.150 * s['wide'], .482), (.190 * s['wide'], .460), (w + .018, .39), (_drape(G, .28)[0] + .012, .28), (_drape(G, .14)[0] + .012, .14)], False)
+    q = np.vstack([body(G, r * [1, 1]), e, body(G, (r * [-1, 1])[::-1])])
+    m = S.poly(q)
+    S.shape(m, c)
+    c0, yh = _on(G, .30)[0], e[:, 1].min()
+    hx = (e[:, 0].max() - e[:, 0].min()) / 2 / k
+    for x0, x1 in ((-.085, -.44), (.085, .44)):
+        S.line([c0 + [k * (x0 + (x1 * hx - x0) * t) + G.get('sway', 0.) * t ** 1.4, (yh - c0[1] + .03 * k) * t] for t in np.linspace(.05, .97, 10)], .6, clip=m)
+
+
 def _bend_hip(G):
     th = B.unit(G['kn' + G['near']] - G['hip' + G['near']])
     return math.degrees(math.atan2(abs(th[0]), -th[1]))
@@ -596,26 +971,62 @@ def _neck_w(G):
 
 
 def _collar(S, G):
-    """The shirt collar and the tie's knot, over the neck."""
+    """What stands round the neck: a shirt collar and tie knot, an open collar, a school shirt in a robe, or a jacket's stand collar."""
     s, v, g = G['s'], G['view'], G['face']
-    if s['wear'] != 'two_piece':
+    if s['wear'] == 'armour':
         return
     n = _neck_w(G)
-    if v == 'front':
+    nk = B.face_of(s).P['neck']
+    q = (nk['front'] - nk['back']) / 2 * s['unit'] / .0685                # how deep this neck is, seen from the side, beside the first one drawn
+    if s['wear'] == 'bomber':
+        return _stand(S, G, n, q)
+    sh, top = s.get('shirt', (238, 238, 236)), s['robe'] if s['wear'] == 'robe' else s['top']
+    tie = s.get('tie') or ((122, 34, 42) if s['wear'] == 'robe' else None)
+    at = lambda p: body(G, _curve(np.array(p, float) * [g, 1]))
+    if v == 'front' and tie:
         for sg in (1, -1):
             p = _curve(np.array([(.004, .490), (.004, .490), (n * .6, .497), (n * 1.02, .520), (n * 1.02, .520), (n * 1.13, .499), (n * 1.13, .499), (n + .004, .474), (n - .020, .434), (n - .020, .434), (.018, .468)]) * [sg, 1])
-            S.shape(S.poly(body(G, p)), s['shirt'], .85)
-        if s.get('tie'):
-            S.shape(S.poly(body(G, _curve([(-.0175, .492), (-.0175, .492), (.0175, .492), (.0175, .492), (.0125, .455), (.0125, .455), (-.0125, .455), (-.0125, .455)]))), s['tie'], .85)
+            S.shape(S.poly(body(G, p)), sh, .85)
+        S.shape(S.poly(body(G, _curve([(-.0175, .492), (-.0175, .492), (.0175, .492), (.0175, .492), (.0125, .455), (.0125, .455), (-.0125, .455), (-.0125, .455)]))), tie, .85)
+    elif v == 'front':                                             # open at the neck: one leaf each side, down to the top button
+        for sg in (1, -1):
+            p = _curve(np.array([(.003, .366), (.003, .366), (n * .52, .430), (n - .003, .486), (n * 1.02, .522), (n * 1.02, .522), (n + .026, .500), (n + .030, .462), (n + .030, .462), (n + .010, .412), (.004, .360), (.004, .360)]) * [sg, 1])
+            S.shape(S.poly(body(G, p)), sh, .85)
     elif v == 'back':
         p = [(-n * 1.05, .508), (-n * 1.05, .508), (-n * 1.02, .530), (-n * 1.02, .530), (0, .522), (n * 1.02, .530), (n * 1.02, .530), (n * 1.05, .508), (n * 1.05, .508), (0, .500)]
-        S.shape(S.poly(body(G, _curve(p))), s['shirt'], .8)
+        S.shape(S.poly(body(G, _curve(p))), sh, .8)
         p = [(-n * 1.22, .490), (-n * 1.22, .490), (-n * 1.10, .518), (-n * 1.10, .518), (0, .508), (n * 1.10, .518), (n * 1.10, .518), (n * 1.22, .490), (n * 1.22, .490), (0, .470)]
-        S.shape(S.poly(body(G, _curve(p))), s['top'], .85)
+        S.shape(S.poly(body(G, _curve(p))), top, .85)
     else:
-        at = lambda p: body(G, _curve(np.array(p, float) * [g, 1]))
-        S.shape(S.poly(at([(.060, .488), (.060, .488), (.020, .505), (-.050, .540), (-.066, .545), (-.066, .545), (-.076, .522), (-.076, .522), (-.02, .502), (.030, .478), (.062, .440), (.062, .440), (.074, .455), (.066, .478)])), s['shirt'], .85)
-        S.shape(S.poly(at([(-.074, .538), (-.074, .538), (-.092, .505), (-.092, .505), (-.040, .492), (.006, .474), (.006, .474), (.018, .492), (.018, .492), (-.030, .512)])), s['top'], .85)
+        F_ = lambda y: _w(G, y)[1]
+        if tie:
+            S.shape(S.poly(at(np.array([(.060, .488), (.060, .488), (.020, .505), (-.050, .540), (-.066, .545), (-.066, .545), (-.076, .522), (-.076, .522), (-.02, .502), (.030, .478), (.062, .440), (.062, .440), (.074, .455), (.066, .478)]) * [q, 1])), sh, .85)
+        else:
+            S.shape(S.poly(at(np.array([(-.066, .545), (-.066, .545), (-.010, .520), (.030, .494), (F_(.45) - .014, .450), (F_(.38) - .003, .372), (F_(.38) - .003, .372), (F_(.40) - .034, .398), (F_(.43) - .050, .440), (F_(.43) - .050, .440), (-.02, .490), (-.076, .518), (-.076, .518)]))), sh, .85)
+        S.shape(S.poly(at(np.array([(-.074, .538), (-.074, .538), (-.092, .505), (-.092, .505), (-.040, .492), (.006, .474), (.006, .474), (.018, .492), (.018, .492), (-.030, .512)]) * [q, 1])), top, .85)
+
+
+def _stand(S, G, n, q):
+    """A jacket's stand collar, zipped up under the chin: one band round the foot of the neck, alike in every view."""
+    s, v = G['s'], G['view']
+    c = dk(s['top'], 1.12)
+    if G['side']:
+        p = np.array([(.078, .462), (.078, .462), (.086, .500), (.080, .538), (.080, .538), (0, .546), (-.082, .552), (-.082, .552), (-.094, .515), (-.102, .478), (-.102, .478), (-.01, .462)]) * [q * G['face'], 1]
+        G['stand'] = S.poly(body(G, _curve(p)))
+        S.shape(G['stand'], c)
+        G['stand'] = cv2.dilate(G['stand'], np.ones((int(S.lw) | 1,) * 2, np.uint8))
+        return
+    a, b, y0 = n * 1.34, n * 1.14, .468
+    dip = -.012 if v == 'front' else .004
+    p = [(-a, y0 + .012), (-a, y0 + .012), (-b, .546), (-b, .546), (0, .546 + dip), (b, .546), (b, .546), (a, y0 + .012), (a, y0 + .012), (0, y0 + dip)]
+    G['stand'] = S.poly(body(G, _curve(p)))
+    S.shape(G['stand'], c)
+    G['stand'] = cv2.dilate(G['stand'], np.ones((int(S.lw) | 1,) * 2, np.uint8))
+    if v == 'front':
+        S.line(body(G, [(0, .546 + dip - .004), (0, y0 + dip)]), .9, (112, 112, 122))
+
+
+SLEEVE = {'robe': [.046, .062, .060, .062, .066, .073, .080], 'bomber': [.046, .063, .062, .059, .057, .050, .045]}
 
 
 def _arm(S, G, sd):
@@ -627,9 +1038,12 @@ def _arm(S, G, sd):
     fa = B.unit(Wr - E)
     r = B.hand_r(s) * k
     skin = dk(B.face_of(s).P['col']['skin'], .5 + .5 * f)
+    wear = s['wear']
+    base = skin if wear == 'armour' else dk(s['robe'] if wear == 'robe' else s.get('sleeve', s['top']), f)
+    own = wear in ('armour', 'bomber')                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
     S.shape(S.disc(G['hand' + sd], r), skin)
-    if s['wear'] == 'two_piece':
-        S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'], f), .85)
+    if wear in ('two_piece', 'robe'):
+        S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'] if wear == 'two_piece' else s['top'], f), .85)
     o = np.zeros(2)
     if not G['side']:
         c, ax, up = _on(G, B.SHY)                                     # the top of the sleeve sits under the shoulder's own slope
@@ -637,12 +1051,16 @@ def _arm(S, G, sd):
     hang = float(np.clip((-B.unit(E - Sh)[1] - .45) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
     path = _bent(G, Sh + o, E, Wr, .05 + .10 * hang * (_turn(Sh, E, Wr) < 50))
     t = B.along(path)
-    rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], [.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042]) * k * lk
+    if wear == 'armour':                                             # a bare arm, muscled
+        rr = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
+    else:
+        rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], SLEEVE.get(wear) or ([.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042])) * k * lk
     m = S.tube(path, rr)
     hide = None
+    painted = m
     if G.get('torso') is not None and not far:                       # the sleeve grows out of the shoulder: no line across the top of the arm
         hide = S.disc(Sh + [0, -.004 * k], .094 * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
-        U = cv2.morphologyEx((m | G['torso']), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(.10 * k * S.px) | 1,) * 2))
+        U = _close(m | G['torso'], .10 * k * S.px)
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
             y, x = np.nonzero(U & S.disc(Sh + [0, -.030 * k], .105 * k))
             hull = cv2.convexHull(np.stack([x, y], 1).astype(np.int32))
@@ -652,25 +1070,107 @@ def _arm(S, G, sd):
         if hang > 0:                                                   # one long curve from the neck over the shoulder and down the sleeve
             c_ = _on(G, B.SHY)
             near = S.disc(Sh + c_[1] * (0 if G['side'] else .045 * k * np.sign((Sh - c_[0]) @ c_[1])) + [0, -.010 * k], .150 * k)
-        col = dk(s['top'], f)
+        if G.get('stand') is not None:                                  # a stand collar stays whole beside the shoulder
+            near = near & ~G['stand']
         e = np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)
         band = near & cv2.dilate(G['torso'], e) & ~cv2.erode(G['torso'], e)
-        if B.unit(E - Sh)[1] < -.6:                                     # an arm that hangs leaves the lapel beside it showing
+        if own:
+            out_ = ~cv2.erode(G['torso'], e)                           # beyond the chest the sleeve's colour, on the chest only its own rounded top
             keep = S.im.copy()
-            S.shape(m, col, hide=hide | band)
+            S.shape(m, base, hide=band)
+            far_in = (band & ~cv2.dilate(m, e)) > 0
+            S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)
+            S.im[far_in] = keep[far_in]
+            fil = near & U & ~G['torso'] & ~m
+            S._ink(fil, 0, 0, base)
+            painted = m | band & cv2.dilate(m, e) | fil
+            near = near & cv2.dilate(painted, e)
+        elif B.unit(E - Sh)[1] < -.6:                                   # an arm that hangs leaves the lapel beside it showing
+            keep = S.im.copy()
+            S.shape(m, base, hide=hide | band)
             S.im[hide > 0] = keep[hide > 0]
         else:
-            S.shape(m, col, hide=hide | band)
-        S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, col)            # the shoulder's outline is one curve, body and sleeve together
-        S._ink(near & U & ~G['torso'] & ~m, 0, 0, col)
+            S.shape(m, base, hide=hide | band)
+        if not own:
+            S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
+            S._ink(near & U & ~G['torso'] & ~m, 0, 0, base)
         for q in S.edge(U, (3.5 + 6 * hang * (not G['side'])) * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
-        S.shape(m, dk(s['top'], f))
-    if hide is not None and hang > 0:
+        S.shape(m, base)
+    if hide is not None and hang > 0 and not own:
         _armhole(S, G, Sh, path, rr, hide, hang)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
+    if wear == 'armour':                                             # the cape's red cap over the top of the arm, and a bracer
+        i = int(np.searchsorted(t, .15))
+        d = B.unit(path[i + 1] - path[i - 1])
+        n = np.array([-d[1], d[0]])
+        a, w = path[i], .30 * k
+        S.recolour(cv2.dilate(painted, np.ones((3, 3), np.uint8)) & S.poly([a + n * w, a - n * w, a - n * w - d * w, a + n * w - d * w]), skin, s['cape'])
+        x = np.linspace(-1, 1, 9)
+        S.line([a + n * q * (rr[i] + .004 * k) for q in x], 1.1, clip=cv2.dilate(m, np.ones((3, 3), np.uint8)))
+        a, b = E + (Wr - E) * .34, E + (Wr - E) * .93
+        S.shape(S.tube([a, (a + b) / 2, b], np.array([.0555, .051, .043]) * k * lk, start=False), dk(s['top'], f), .95)
+    if wear == 'bomber':
+        S.shape(S.tube([Wr - fa * .036 * k, Wr + fa * .002 * k], np.array([.047, .044]) * k * lk, start=False), dk(s['top'], .8), .9)
+        if G['view'] != 'back' and not far:
+            _badge(S, G, sd, Sh, path, rr, m)
+
+
+_BADGES = {}
+
+
+def _badge(S, G, sd, Sh, path, rr, m):
+    """The round badge sewn on the top of a sleeve (PP on his left, the other on his right), riding the arm; full face as in his passed drawing."""
+    import os
+    k = G['k']
+    kind = 'pp' if sd == 'L' else 'doodle'
+    if kind not in _BADGES:
+        _BADGES[kind] = cv2.imread(os.path.join(B.HERE, 'data', 'kit', f'patriot-badge-{kind}.png'), cv2.IMREAD_UNCHANGED)
+    b = _BADGES[kind]
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    at = .125 * k
+    c = np.array([np.interp(at, L, path[:, j]) for j in (0, 1)])
+    d = B.unit(np.array([np.interp(at + .03 * k, L, path[:, j]) for j in (0, 1)]) - c)
+    n = np.array([-d[1], d[0]])
+    if not G['side']:                                                  # front on it sits towards the outside of the arm
+        mid = _on(G, .30)[0]
+        c = c + n * (.014 * k * np.sign((c - mid) @ n))
+    D = .078 * k * S.px
+    ang = math.atan2(d[0], -d[1])                                      # how far the arm swings from hanging straight
+    h, w = b.shape[:2]
+    p = S.pt(c)
+    s_ = D / h
+    ca, sa = math.cos(-ang) * s_, math.sin(-ang) * s_
+    M = np.array([[ca, -sa, p[0] - ca * w / 2 + sa * h / 2], [sa, ca, p[1] - sa * w / 2 - ca * h / 2]])
+    q = cv2.GaussianBlur(b, (0, 0), max(.01, .35 / s_)) if s_ < 1 else b
+    pm = q.astype(np.float32)
+    pm[..., :3] *= pm[..., 3:] / 255
+    r = int(D * .75)
+    x0, y0 = int(p[0]) - r, int(p[1]) - r
+    M[:, 2] -= (x0, y0)
+    o = cv2.warpAffine(pm, M, (2 * r, 2 * r), flags=cv2.INTER_LINEAR)
+    a0, b0, a1, b1 = max(0, x0), max(0, y0), min(S.W, x0 + 2 * r), min(S.H, y0 + 2 * r)
+    if a1 <= a0 or b1 <= b0:
+        return
+    o = o[b0 - y0:b1 - y0, a0 - x0:a1 - x0] * (cv2.erode(m, np.ones((3, 3), np.uint8))[b0:b1, a0:a1, None] > 0)
+    R = S.im[b0:b1, a0:a1]
+    R[:] = np.clip(R * (1 - o[..., 3:] / 255) + o[..., 2::-1], 0, 255).astype(np.uint8)
+
+
+def _close(m, z):
+    """The mask with its narrow hollows filled; what is cut by the picture's edge grows no lump there."""
+    ys, xs = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]
+    if not len(ys):
+        return m
+    r, y0, y1, x0, x1 = z / 2, ys[0], ys[-1] + 1, xs[0], xs[-1] + 1      # by distance, so a wide reach costs no more than a small one
+    q = cv2.copyMakeBorder((m[y0:y1, x0:x1] > 0).astype(np.uint8), int(r) + 2, int(r) + 2, int(r) + 2, int(r) + 2, cv2.BORDER_CONSTANT, value=0)
+    big = (cv2.distanceTransform(1 - q, cv2.DIST_L2, 5) <= r).astype(np.uint8)
+    e = int(r) + 2
+    out = m.copy()
+    out[y0:y1, x0:x1] |= ((cv2.distanceTransform(big, cv2.DIST_L2, 5) > r)[e:-e, e:-e] * 255).astype(np.uint8)
+    return out
 
 
 def _armhole(S, G, Sh, path, rr, hide, hang):
@@ -713,6 +1213,7 @@ def _head(S, G):
     A2 = _on(G, B.COLLAR)
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
+    G['A'] = A
     turnR = B.Rz(-roll) @ B.Ry(yaw) @ B.Rx(nod)
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
@@ -734,7 +1235,23 @@ def _head(S, G):
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
-    head = cv2.dilate(((N > 0) & (N != BF.NECK)).astype(np.uint8), e) > 0
+    behind = np.zeros(N.shape, bool)
+    if facing and abs(wrap(yaw)) < 45 and BF.hang_long(F):              # the hair hanging behind the neck never comes over the collar
+        D = cv2.resize(d.D.astype(np.float32), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
+        behind = np.isin(N, (BF.HAIR, BF.HAIRIN)) & (D < -150)
+    fore = ((N > 0) & (N != BF.NECK) & ~behind).astype(np.uint8)
+    if behind.any():
+        fore = cv2.morphologyEx(fore, cv2.MORPH_OPEN, np.ones((4 * S.ss + 1,) * 2, np.uint8))
+    if F.knit:                                                       # a balaclava's neck goes down inside the collar: only the head itself comes over it
+        Y, X = np.mgrid[:im.shape[0], :im.shape[1]].astype(np.float32)
+        X, Y = X / scale + d.box[0], Y / scale + d.box[1] - 130
+        c_, s_ = math.cos(rad(roll)), math.sin(rad(roll))
+        X, Y = X * c_ + Y * s_, Y * c_ - X * s_ + 130
+        fx = X * np.sign(wrap(yaw)) if not facing else 60 + 0 * X
+        fore[Y > np.interp(fx, [-60, 40], [F.P.get('skull_to', 112) - 6, F.y1 + 1])] = 0
+    head = (cv2.dilate(fore, e) > 0) & ~behind
+    if G['side'] and not facing and not F.P.get('hair') and not F.knit:
+        im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
 
     def lay(over=False):
         h, w = im.shape[:2]
@@ -750,6 +1267,54 @@ def _head(S, G):
     return lay
 
 
+def _bald_nape(S, F, im, N, box, scale, roll, g):
+    """A bald head from the side: the back of the skull runs down into the neck in one line, all of it skin (a hairline hides that join on everybody else)."""
+    import blocks_face as BF
+    c = F.P['col']
+    Y, X = np.mgrid[:im.shape[0], :im.shape[1]].astype(np.float32)
+    X, Y = X / scale + box[0], Y / scale + box[1] - 130
+    c_, s_ = math.cos(rad(roll)), math.sin(rad(roll))
+    X, Y = (X * c_ + Y * s_) * g, Y * c_ - X * s_ + 130
+    ear = np.isin(N, (BF.EARL, BF.EARR))
+    if not ear.any():
+        return im
+    x0 = float(np.percentile(X[ear], 1)) - 2                          # everything behind the ear
+    im = im.copy()
+    nk = cv2.erode((N == BF.NECK).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    im[nk & (im[..., 3] > 250) & (np.abs(im[..., :3].astype(int) - np.array(c['shade'])).sum(-1) < 40), :3] = c['skin']
+    on = (N > 0).astype(np.uint8) * 255
+    f = min(1., .25 / scale)                                          # worked out small: only the broad shape matters
+    lo = cv2.resize(on, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+    p = 60
+    lo = cv2.copyMakeBorder((lo > 127).astype(np.uint8), p, p, p, p, cv2.BORDER_REPLICATE)
+    el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(r * scale * f) | 1,) * 2)
+    lo = cv2.morphologyEx(cv2.morphologyEx(lo, cv2.MORPH_OPEN, el(120)), cv2.MORPH_CLOSE, el(300))[p:-p, p:-p]
+    lo = cv2.GaussianBlur(lo.astype(np.float32), (0, 0), 6 * scale * f)
+    q = cv2.resize(lo, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC) > .5
+    far = lambda m: cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 3) - cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 3)
+    w = np.clip((Y + 30) / 90, 0, 1)
+    q = cv2.GaussianBlur(far(on > 127) * (1 - w) + far(q) * w, (0, 0), 3 * scale) > 0      # the skull's own line turns into the new one little by little
+    zone = (X < x0) & (Y > -30) | (X < x0 + 22) & (Y > 40) & (cv2.dilate(ear.astype(np.uint8), np.ones((5, 5), np.uint8)) == 0)
+    a = np.clip(cv2.GaussianBlur((q * 255.).astype(np.float32), (0, 0), .6 * S.ss), 0, 255)
+    im[zone] = np.dstack([np.broadcast_to(np.array(c['skin'], np.float32), im.shape[:2] + (3,)), a])[zone].astype(np.uint8)
+    cs, _ = cv2.findContours(q.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    ln = np.zeros(im.shape[:2], np.uint8)
+    cv2.drawContours(ln, cs, -1, 255, max(1, int(round(S.lw))), cv2.LINE_AA)
+    ln[:3], ln[-3:], ln[:, :3], ln[:, -3:] = 0, 0, 0, 0
+    w = (ln * zone / 255.)[..., None]
+    im[..., :3] = (im[..., :3] * (1 - w) + np.array(INK) * w).astype(np.uint8)
+    im[..., 3] = np.maximum(im[..., 3], ln * zone)
+    return im
+
+
+def _hair_over(S, G, lay, *arms):
+    """Long hair lies on the shoulders, so it is laid again over the arms; only a hand or elbow by the head stays in front of it."""
+    import blocks_face as BF
+    c = _on(G, B.COLLAR)[0] + [0, .10 * G['k']]
+    if BF.hang_long(B.face_of(G['s'])) and all(np.linalg.norm(G[j + sd] - c) > r * G['k'] for sd in arms for j, r in (('hand', .27), ('el', .20))):
+        lay(True)
+
+
 def person(S, G):
     """The whole person, back to front."""
     v = G['view']
@@ -760,28 +1325,54 @@ def person(S, G):
         far = 'L' if G['near'] == 'R' else 'R'
         G['torso'] = None
         _arm(S, G, far) if not G['s'].get('nofar') else None
+        _lining(S, G)
         _legs(S, G, (far, G['near']))
         lay()
         _torso(S, G)
         _collar(S, G)
         lay(True)
         _arm(S, G, G['near'])
+        _hair_over(S, G, lay, G['near'])
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
     across = lambda sd: abs((G['hand' + sd] - _on(G, .15)[0]) @ _on(G, .15)[1]) < (_w(G, .10)[0] - .03) * G['k']      # in front of his chest, so hidden from behind
     behind = [sd for sd in 'LR' if (G['z' + sd] < -.12 if v == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
     G['torso'] = None
+    _lining(S, G)
     for sd in behind:
         _arm(S, G, sd)
     _legs(S, G, order)
     lay()
     _torso(S, G)
     _collar(S, G)
-    lay(True)
+    caped = v == 'back' and G['s'].get('cape')
+    if not caped:
+        lay(True)
     for sd in 'LR':
         if sd not in behind:
             _arm(S, G, sd)
+    if not caped:
+        _hair_over(S, G, lay, *[sd for sd in 'LR' if sd not in behind])
+    if caped:                                                      # seen from behind a cape hides the back and the arms beside it
+        _cape(S, G)
+        lay(True)
     return S
+
+
+def proportions(who):
+    """Someone's measures standing, beside the size Sam picked (23 Dec, "Definitely 1"; before it: "a puppet-like feel to the proportions"). faults: what is off."""
+    f = B.frame()
+    J = B.joints(who, f)
+    s, u, F = J['s'], J['u'], B.face_of(J['s'])
+    g = min(J['heelL'][1], J['ballL'][1])
+    G = flat(who, f, plan(who, [f])[0])
+    head, hip = (F.y1 - F.y0) * u, J['P'][1] - g
+    crown, trunk = J['A'][1] + (130 - F.y0) * u - g, J['at'](.505)[1] - J['P'][1]
+    child = s['size'] < .88
+    m = dict(height=crown, heads=crown / head, trunk=trunk / crown, legs=hip / crown, shoulders=(abs(G['shL'][0] - G['shR'][0]) + .092 * J['k'] * (.3 + .7 * s['limb'])) / head)
+    lim = dict(heads=(4.0, 5.2) if child else (5.0, 6.4), trunk=(.32, .40), legs=(.42, .485), shoulders=(.95, 1.35) if child else (1.28, 1.9) if s['sex'] == 'f' else (1.42, 1.9))
+    m['faults'] = [f'{k} {m[k]:.2f}, wanted {a} to {b}' for k, (a, b) in lim.items() if not a <= m[k] <= b]
+    return m
 
 
 def shadow(S, G, floor=0.):
