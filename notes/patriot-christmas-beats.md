@@ -7,6 +7,7 @@ About 70 seconds. Sam's script word for word.
 **The place:** a shopping-centre grotto. A roped queue leads to a low red-carpeted stage. Santa's big red chair in the middle, the tree and presents on the left, the nervous employee at the back on the right.
 
 **Shot 1: side on, moving along the queue with The Patriot until we arrive at Santa**
+(Camera, Sam, 23 Dec: "Initial camera: centre on crowd, P comes in from left, then it starts to follow along with him and follows with him in centre when he leaps": still on the crowd, he enters from the left, then he is kept in the middle, through shot 2's leap too.)
 The Patriot: "Out of the way. Move, traitors. This is important."
 - Wants: to be first.
 - Feels: cross, urgent, completely in the right.
