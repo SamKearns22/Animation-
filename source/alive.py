@@ -23,7 +23,8 @@ import random
 ORDER = []
 BREATH = 7.0           # shoulders' rise, body units (a man is 928 from neck to sole): 1.3 cm
 STEP = 0.45            # one person's turn to glance after another's, seconds
-TURN = (9.0, 15.0)     # degrees the head goes on a glance
+TURN = (9.0, 15.0)     # degrees the head would go on a glance
+SHIFT, TIP = 0.4, 0.1  # drawn as: body units across and degrees of tip, for each of those degrees
 
 
 def _u(who, n=0):
@@ -58,7 +59,7 @@ def glance(who, t):
     head = eyes = 0.0
     for c in (int(t // long) - 1, int(t // long)):
         turns = list(range(n))
-        random.Random(977 * c + 5).shuffle(turns)      # this round's order
+        random.Random(977 * c + 21).shuffle(turns)      # this round's order
         u = _u(who, c)
         k = turns[i % n]                              # neighbours in the order: one quick, one slow, each staying its own
         t0 = c * long + k * STEP + 0.05 * u[0]        # while, so neither the going nor the coming back matches
@@ -99,4 +100,8 @@ def live(sp, j, head_yaw, yaw, t, who):
     j['head_roll'], j['nod'] = j.get('head_roll', 0.0) + roll, j.get('nod', 0.0) + nod
     turn, eyes = glance(who, t)
     sp['look'] = max(-1.0, min(1.0, sp.get('look', 0.0) + eyes))
-    return sp, j, (yaw if head_yaw is None else head_yaw) + turn
+    # The drawn head has a view every 45 degrees: a small turn would do nothing, or flip it to the next view for a second.
+    # The glance is carried by the eyes, the head shifting that way and tipping a little; its view stays as the film has it.
+    sp['head_dx'] = sp.get('head_dx', 0.0) + SHIFT * turn
+    j['head_roll'] += TIP * turn
+    return sp, j, head_yaw

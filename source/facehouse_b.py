@@ -766,12 +766,12 @@ def short_beard(p, f, L, skin, bd, seed=67, ink=True):
     light = blend(col, (236, 232, 226), 0.3 if sum(col) < 300 else 0.16)
     for v in np.arange(vs + 0.06, 1.02, 0.04):            # the grain: short strokes falling down and in
         for u in np.arange(-0.5, 0.5, 0.04):
-            uu, vv = u + rng.uniform(-0.013, 0.013), v + rng.uniform(-0.013, 0.013)
+            uu, vv, bare = u + rng.uniform(-0.013, 0.013), v + rng.uniform(-0.013, 0.013), rng.random()
             if grows is not None and (vv < float(grows(f.psi(uu, vv))) + 0.05 or f.k(uu, vv) < 0.15):
                 continue                                  # (only where it grows, on the side we see)
             if abs(uu) > _face_u(L, vv) - 0.03 or (abs(uu) < mw * 0.95 and vv < l17 + 0.03):
                 continue                                  # inside the edge; the mouth kept clear
-            if vv < ny + 0.04 + (abs(uu) - mw) * 0.6 or rng.random() < 0.4:
+            if vv < ny + 0.04 + (abs(uu) - mw) * 0.6 or bare < 0.4:
                 continue                                  # under the cheek line; a broken grain
             soft = vv < ny + 0.11 + (abs(uu) - mw) * 0.6   # the soft cheek zone: dark hairs on the light
             a, b = f.pts([(uu, vv), (uu - uu * 0.12, vv + 0.026)])

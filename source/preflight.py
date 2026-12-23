@@ -659,6 +659,8 @@ def main():
     shared += _AC.behind_points(name.replace('_', '-'))
     shared += _AC.face_faults(name)          # Milburn is the minimum (Sam, 30 Nov): faces set and moving
     shared += _AC.listen_faults(name.replace('_', '-'))   # Dumbsday lessons 4: named heads never turn together
+    import inshot
+    shared += inshot.faults(name.replace('_', '-'))       # Dumbsday V2 point 5: who has newly come into a shot
     if hasattr(film, 'DRAWN') and os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'story', name.replace('_', '-') + '-moves.txt')):
         import movesize                     # Open Wounds chat 32 (critique r27): every named nod and lean moves the
         shared += ['MOVE SIZE: ' + x for x in movesize.faults(name.replace('_', '-'))]   # head far enough to see

@@ -286,14 +286,14 @@ def face_result(film, name, dst, notes, fronts, run_fn=None):
     """The background face tool run (B3): facepick on the person's front photos, then one line in the notes: the
     hair piece that fits (or NEW: a priced row in the estimate), the beard, the sheet to send Sam."""
     if run_fn is None:
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'facepick.py'), name, dst] + list(fronts),
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'facepick.py'), name, dst, '--satire'] + list(fronts),   # (a real person;
                            cwd=ROOT, capture_output=True, text=True)
         log = (r.stdout or '') + (r.stderr or '')
     else:
         log = run_fn()
     keep = [ln.strip() for ln in log.splitlines()
             if ln.strip().startswith((f'{name}: hair piece', f'{name}: NEW', 'beard:')) or ln.strip().endswith('-sheet.jpg')]
-    line = f'- {name} (face tool done): ' + ('; '.join(keep) if keep else 'FAILED, no result: run facepick.py by hand')
+    line = f'- {name} (face tool done, as satire; a hero to look handsome: run facepick.py again with --hero): ' + ('; '.join(keep) if keep else 'FAILED, no result: run facepick.py by hand')
     with open(notes, 'a', encoding='utf-8') as f:
         f.write(line + '\n')
     return line

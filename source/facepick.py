@@ -27,7 +27,8 @@ push changed, again. The steps that worked are now done by the tool:
     LINE-UP     every film's '*front*' photo, one per person (faces packs, likeness folders, each film's own).
 
     python3 source/facepick.py NAME OUT_DIR FRONT.jpg[:N] ... [--tq PHOTO[:N] ...] [--lineup "A,B,..."]
-                               [--gain 1.6] [--says "beard=yes|no|full|stubble|grey, glasses=yes|no, age=N, hair=braids|plain"]
+                               --hero | --satire  [--gain N] [--says "beard=yes|no|full|stubble|grey, glasses=yes|no, age=N, hair=braids|plain"]
+        --hero or --satire must be given: a hero is drawn as they look (0.7), satire pushes every feature (1.6).
         FRONT photos: straight on, close, not smiling, current (rule 49: 3+); ':N' picks face N (0 = leftmost).
         --tq: three-quarter photos, shown on the sheet only. --lineup: look-alike names for the name test.
         Writes OUT_DIR/NAME-sheet.jpg (Sam's sheet), NAME-A.png .. NAME-C.png (the heads, glasses and beard on),
@@ -64,6 +65,7 @@ from ink import INK, Pen, curve                           # noqa: E402
 
 FONT = os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf')
 KEYS = [k for k, *_ in LK.MEASURES]
+HERO = 0.7            # a hero in a role, drawn as handsome as he is (--hero; Reed, Thor, Steve: likeness rose at 0.7)
 GAIN = 1.6            # the drawing differs from the average this many times as far as the photo (check wants 0.9+)
                      # (satire's caricature; a handsome hero in a role: --gain 0.7, Dumbsday's Reed, Sam 18 Dec)
 ROUNDS = 6            # search rounds per head at most (it stops once the check passes with nothing timid)
@@ -1151,5 +1153,11 @@ if __name__ == '__main__':
         Image.open(os.path.join(out_dir, f'{name}-{v}.png')).save(out)
     else:
         name, out_dir, fronts = args[0], args[1], args[2:]
+        if ('--hero' in args) == ('--satire' in args) and '--gain' not in o:
+            sys.exit('Hero or satire? Say which before the face is measured (Dumbsday V2 point 7, 22 Dec):\n'
+                     f'  --hero     a good-looking person drawn as they look (strength {HERO})\n'
+                     f'  --satire   their features pushed, a caricature (strength {GAIN})')
+        gain = float(o.get('--gain', HERO if '--hero' in args else GAIN))
+        fronts = [f for f in fronts if f not in ('--hero', '--satire')]
         lu = [s.strip() for s in o.get('--lineup', '').split(',') if s.strip()]
-        print(make(name, out_dir, fronts, o.get('--tq', ()), lu, float(o.get('--gain', GAIN)), _says(o.get('--says'))))
+        print(make(name, out_dir, fronts, o.get('--tq', ()), lu, gain, _says(o.get('--says'))))

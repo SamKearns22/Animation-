@@ -192,7 +192,7 @@ def beard_edge(img, tr, prm):
     if tr.get('covers'):                          # the slim sideburn beside the ear: its own width only, the cheek is bare
         jaw = Image.new('L', (x1 - x0, y1 - y0), 0)
         for (a, ca), (b, cb) in zip(zip(sil, covers), zip(sil[1:], covers[1:])):
-            if ca and cb and (a[2] >= 0.74 or a[3] == 'bottom'):
+            if ca and cb and (a[2] >= 0.80 or a[3] == 'bottom'):
                 ImageDraw.Draw(jaw).line([(a[0] - x0, a[1] - y0), (b[0] - x0, b[1] - y0)], fill=1, width=1)
         jaw = np.asarray(jaw, bool)
         dj = ND.distance_transform_edt(~jaw) if jaw.any() else np.full(d.shape, 1e9)
@@ -333,6 +333,10 @@ def soft_light(img, tr, prm):
         x, y = np.round(cx + r * np.cos(an) - box[0]).astype(int), np.round(cy + r * np.sin(an) - box[1]).astype(int)
         ok = (x >= 0) & (y >= 0) & (x < soft.shape[1]) & (y < soft.shape[0])
         return soft[np.clip(y, 0, soft.shape[0] - 1), np.clip(x, 0, soft.shape[1] - 1)], ok
+    def ks(r):
+        (a, _), (b, _) = ring(max(1.0, r - 2.5)), ring(r + 2.5)
+        way = c - b
+        return ((a - b) * way).sum(1) / np.maximum(1.0, (way ** 2).sum(1))
     best, at = 0.0, 0
     rs = np.arange(max(9.0, 0.06 * R), max(12.0, 0.75 * R), 1.0)   # (past the bright thing itself)
     for r in rs:
@@ -340,7 +344,8 @@ def soft_light(img, tr, prm):
         way = c - b
         k = ((a - b) * way).sum(1) / np.maximum(1.0, (way ** 2).sum(1))
         off = np.linalg.norm(a - b - k[:, None] * way, axis=1)
-        hit = (k > float(prm.get('least', 0.045))) & (k < 0.5) & (off < 9) & oa & ob
+        near = 0.5 * (ks(r - 6) + ks(r + 6)) if r > 9 else 0.0       # (a soft fall is as steep on either side)
+        hit = (k - near > float(prm.get('least', 0.04))) & (k < 0.5) & (off < 9) & oa & ob
         sh = float(hit.sum()) / max(24, int((oa & ob).sum()))
         if sh > best:
             best, at = sh, int(r)

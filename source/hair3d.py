@@ -1257,7 +1257,7 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
     if strands:
         _strands(img, base, f, S, hz, fill, x0, y0, tuple(hc))
     if cut.get('curls'):
-        _curls(img, base, fill, tuple(hc), cut['curls'])
+        _curls(img, base, f, S, hz, x0, y0, fill, tuple(hc), cut['curls'])
     dd = ImageDraw.Draw(img)
     if cut.get('grown'):                                  # (19 Dec, Sam: "looks sort of like they are wearing a wig")
         _grown_line(img, base, f, S, hz, x0, y0, loops, fill, tuple(hc), head_poly, lw)
@@ -1368,28 +1368,37 @@ def _inner_shade(img, base, f, S, hz, x0, y0, fill, hc):
     img.paste(Image.new("RGBA", img.size, tuple(int(c * 0.74) for c in hc) + (255,)), (0, 0), Image.fromarray(full))
 
 
-def _curls(img, base, fill, hc, curls):
-    """Likeness chat 4 (Nightcrawler's curly hair, Beast's fur): `curls` (n, size): n small open curls, darker than the
-    hair, scattered inside its fill (size in face heights of the drawn hair's height), each a three-quarter ring."""
+def _curls(img, base, f, S, hz, x0, y0, fill, hc, curls):
+    """Likeness chat 4 (Nightcrawler's curly hair, Beast's fur): `curls` (n, size): about n small open curls on the side
+    we see, darker than the hair (size in face heights), each a three-quarter ring. Each has its own place on the head,
+    so it turns with it (22 Dec: scattered over the picture afresh for every drawing, they flickered as soon as the
+    head moved at all)."""
     from PIL import ImageDraw
     import random
     a = np.asarray(fill) > 0
-    ys, xs = np.nonzero(a)
-    if len(xs) < 50:
+    if a.sum() < 50:
         return
     n, size = curls
-    hgt = ys.max() - ys.min()
-    r = max(3, int(size * hgt))
-    rng = random.Random(len(xs) % 9973)
+    ys = np.nonzero(a.any(1))[0]
+    r = max(3, int(size * (ys[-1] - ys[0])))
+    rng = random.Random(4127)
     dd = ImageDraw.Draw(img)
     col = tuple(int(c * 0.72) for c in hc)
     lit = tuple(min(255, int(c * 1.12 + 18)) for c in hc)
-    for _ in range(int(n)):
-        i = rng.randrange(len(xs))
-        x, y = int(xs[i]), int(ys[i])
-        if not (a[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1].all()):
+    for _ in range(int(n * 3.2)):
+        p0, h, s0 = rng.uniform(-180, 180), rng.random(), rng.uniform(0, 360)
+        j = int(np.argmin(np.abs(S.psi - p0)))
+        rows = np.nonzero(S.inside[:, j])[0]
+        if len(rows) < 3:
+            continue
+        P = S.outer[rows[int(h * (len(rows) - 1))], j]
+        gx, gy, z = (float(q[0]) for q in _screen(base.cam, f, P[None, :]))
+        ix, iy = int(round(gx - x0)), int(round(gy - y0))
+        if not (0 <= iy < hz.shape[0] and 0 <= ix < hz.shape[1]) or z < hz[iy, ix] - 0.03:
+            continue                                       # on the far side
+        x, y = int(round(gx)), int(round(gy))
+        if x < r or y < r or not a[y - r:y + r + 1, x - r:x + r + 1].all() or a[y - r:y + r + 1, x - r:x + r + 1].size < (2 * r + 1) ** 2:
             continue                                       # whole inside the hair only
-        s0 = rng.uniform(0, 360)
         dd.arc((x - r, y - r, x + r, y + r), s0, s0 + 260, fill=col, width=max(1, base.w(1.6)))
         dd.arc((x - r + 2, y - r + 2, x + r - 2, y + r - 2), s0 + 20, s0 + 160, fill=lit, width=1)
 
@@ -1483,6 +1492,10 @@ def _patch(img, base, f, S, fill, col, q):
     W, H = img.size
     ix, iy = np.round(gx).astype(int), np.round(gy).astype(int)
     ok = (ix >= 0) & (ix < W) & (iy >= 0) & (iy < H)
+    c = max(4, int(_box(img.size, base.cam, f)[1] * 0.06))   # only the side we see: the back of the head showed through
+    near = np.full((H // c + 1, W // c + 1), -1e9)            # between the front's points and tore the patch
+    np.maximum.at(near, (iy[ok] // c, ix[ok] // c), Z[ok])
+    ok[ok] = Z[ok] > near[iy[ok] // c, ix[ok] // c] - 0.2
     order = np.argsort(Z[ok])
     vmap = np.full((H, W), np.nan, np.float32)
     vmap[iy[ok][order], ix[ok][order]] = val[ok][order]

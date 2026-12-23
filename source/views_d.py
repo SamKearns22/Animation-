@@ -307,6 +307,21 @@ def ground_points(sp, j, view_deg):
     return out
 
 
+def _where(img, cam, x, y, s, j, yaw):
+    """Tell fixtrace where on the picture this person is (inshot.py names who a camera sees)."""
+    import fixtrace
+    view_deg, mirror = drawn_snap(yaw)
+    L = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, -1 if mirror and view_deg not in (0, 180) else 1)
+    pts = [L.P(a, b) for a, b in ((-85, -235), (85, -235), (-85, -20), (85, -20))]
+    for part in ('sh', 'el', 'wr', 'hip', 'foot'):
+        for sd in 'LR':
+            q = j.get(part + sd)
+            if q is not None and len(q) == 3:
+                (X, Y), _ = project(q, view_deg)
+                pts.append(L.P(X, Y))
+    fixtrace.body(img, pts)
+
+
 def ground_shadow(img, cam, x, y, s, sp, j, yaw):
     """The shadow under him, drawn on `img` before his body. Returns True if drawn."""
     if j.get('ground') is False or sp.get('ground') is False or img.mode != 'RGBA' or _sits(j) or j.get('seated') \
@@ -366,6 +381,7 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     import fixtrace
     if fixtrace.WHO[0] is not None and sp.get('mask') is None:   # a film's person: breathing, blinking, glancing (V2 point 2)
         sp, joints, head_yaw = alive.live(sp, joints or standing(sp), head_yaw, yaw, t, fixtrace.WHO[0])
+    _where(img, cam, x, y, s, joints or standing(sp), yaw)
     ground_shadow(img, cam, x, y, s, sp, joints or standing(sp), yaw)
     if BEFORE_BODY[0] is not None:                # a thing of his own to go behind him (a tail) is masked by what his body
         BEFORE_BODY[0] = img.copy()               # paints from here on: his shadow is ground, not body

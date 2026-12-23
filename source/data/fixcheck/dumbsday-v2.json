@@ -1,0 +1,470 @@
+{
+ "thor-beard-cheeks": {
+  "said": "I can see Thor's sideburns go up to his eyes which can't be right",
+  "who": "thor",
+  "detector": "beard_high",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   0.5,
+   3.0,
+   63.125
+  ],
+  "spans": [
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    62.8333,
+    68.3333
+   ],
+   [
+    12.25,
+    20.4167
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    0.5,
+    3.0,
+    63.125
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 209,
+     "share": 0.413,
+     "box": [
+      555,
+      749,
+      626,
+      781
+     ],
+     "hit": true
+    },
+    "3.0": {
+     "n": 249,
+     "share": 0.38,
+     "box": [
+      599,
+      728,
+      676,
+      762
+     ],
+     "hit": true
+    },
+    "63.125": {
+     "n": 211,
+     "share": 0.416,
+     "box": [
+      554,
+      750,
+      625,
+      781
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "steve-beard-cheeks": {
+  "said": "I can see Thor's sideburns go up to his eyes which can't be right",
+  "who": "steve",
+  "detector": "beard_high",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   0.5,
+   3.0,
+   63.125
+  ],
+  "spans": [
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    0.5,
+    3.0,
+    63.125
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 275,
+     "share": 0.37,
+     "box": [
+      186,
+      1038,
+      269,
+      1076
+     ],
+     "hit": true
+    },
+    "3.0": {
+     "n": 331,
+     "share": 0.349,
+     "box": [
+      201,
+      1049,
+      292,
+      1089
+     ],
+     "hit": true
+    },
+    "63.125": {
+     "n": 274,
+     "share": 0.355,
+     "box": [
+      185,
+      1029,
+      268,
+      1065
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "thor-eyes": {
+  "said": "point 1: eyes never too shut to read on a phone, blinks excepted",
+  "who": "thor",
+  "detector": "eye_open",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   65.0,
+   67.0
+  ],
+  "spans": [
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    65.0,
+    67.0
+   ],
+   "numbers": {
+    "65.0": {
+     "n": 1.16,
+     "tall": 0.44,
+     "box": [
+      583,
+      747,
+      603,
+      758
+     ],
+     "hit": true
+    },
+    "67.0": {
+     "n": 1.24,
+     "tall": 0.36,
+     "box": [
+      560,
+      747,
+      580,
+      758
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "steve-eyes": {
+  "said": "point 1: eyes never too shut to read on a phone, blinks excepted",
+  "who": "steve",
+  "detector": "eye_open",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   63.125,
+   65.0
+  ],
+  "spans": [
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    63.125,
+    65.0
+   ],
+   "numbers": {
+    "63.125": {
+     "n": 0.68,
+     "tall": 0.92,
+     "box": [
+      203,
+      1023,
+      223,
+      1034
+     ],
+     "hit": true
+    },
+    "65.0": {
+     "n": 0.52,
+     "tall": 1.08,
+     "box": [
+      231,
+      1035,
+      250,
+      1046
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "yelena-eyes": {
+  "said": "point 1: eyes never too shut to read on a phone, blinks excepted",
+  "who": "yelena",
+  "detector": "eye_open",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   0.5,
+   49.0
+  ],
+  "spans": [
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    0.5,
+    49.0
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 0.34,
+     "tall": 1.26,
+     "box": [
+      870,
+      721,
+      889,
+      732
+     ],
+     "hit": true
+    },
+    "49.0": {
+     "n": 0.29,
+     "tall": 1.31,
+     "box": [
+      868,
+      721,
+      887,
+      733
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "thor-shadow": {
+  "said": "point 3: a shadow under every standing, crouching or kneeling person",
+  "who": "thor",
+  "detector": "grounded",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   0.5,
+   3.0,
+   49.0,
+   63.125
+  ],
+  "spans": [
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    0.5,
+    3.0,
+    49.0,
+    63.125
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 10,
+     "dark": -0.017,
+     "box": [
+      524,
+      1109,
+      643,
+      1215
+     ],
+     "hit": true
+    },
+    "3.0": {
+     "n": 18,
+     "dark": -0.098,
+     "box": [
+      563,
+      1122,
+      693,
+      1238
+     ],
+     "hit": true
+    },
+    "49.0": {
+     "n": 16,
+     "dark": -0.077,
+     "box": [
+      523,
+      1109,
+      641,
+      1215
+     ],
+     "hit": true
+    },
+    "63.125": {
+     "n": 63,
+     "dark": -0.547,
+     "box": [
+      523,
+      1109,
+      641,
+      1215
+     ],
+     "hit": true
+    }
+   }
+  }
+ },
+ "one-light": {
+  "said": "point 4: one shared glow that lights what is near it",
+  "who": null,
+  "detector": "soft_light",
+  "video": "source/data/dumbsday-final4-clean.mp4",
+  "times": [
+   0.5,
+   3.0,
+   49.0,
+   63.125
+  ],
+  "spans": [
+   [
+    0,
+    6.5
+   ],
+   [
+    46.9167,
+    52.4167
+   ],
+   [
+    62.8333,
+    68.3333
+   ]
+  ],
+  "params": {},
+  "runs": [],
+  "state": "open",
+  "proved": {
+   "video": "source/data/dumbsday-final4-clean.mp4",
+   "found": [
+    0.5,
+    3.0,
+    49.0,
+    63.125
+   ],
+   "numbers": {
+    "0.5": {
+     "n": 58,
+     "rim": 0.583,
+     "at": 22,
+     "box": [
+      525,
+      877,
+      763,
+      1115
+     ],
+     "hit": true
+    },
+    "3.0": {
+     "n": 58,
+     "rim": 0.583,
+     "at": 24,
+     "box": [
+      564,
+      868,
+      824,
+      1128
+     ],
+     "hit": true
+    },
+    "49.0": {
+     "n": 64,
+     "rim": 0.639,
+     "at": 23,
+     "box": [
+      524,
+      878,
+      760,
+      1114
+     ],
+     "hit": true
+    },
+    "63.125": {
+     "n": 58,
+     "rim": 0.583,
+     "at": 22,
+     "box": [
+      524,
+      878,
+      760,
+      1114
+     ],
+     "hit": true
+    }
+   }
+  }
+ }
+}

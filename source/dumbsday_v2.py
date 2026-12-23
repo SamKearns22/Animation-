@@ -825,12 +825,19 @@ def _doom_item(t):
                                          DD.put(img, c, x, z, pose_of('doom', t)[0], t))[1])
 
 
+# Sam's Y, 22 Dec (point 5): Nightcrawler, crouched low in front of him, has shifted out of the bottom of Cyclops's
+# close-up. That shot only: nobody else's framing sees the ground he left.
+STEPS_OUT = {'cyclops': ('nightcrawler',)}
+
+
 def people_at(t):
     cam = cam_for(t)
     out = []
     if shot_of(t) == 'coaster':
         return out
     for w in HEROES_ALL + ["doom"]:               # everyone, every battlefield shot (object permanence): the set culls
+        if w in STEPS_OUT.get(shot_of(t), ()):
+            continue
         out.append(_doom_item(t) if w == 'doom' else _hero_item(w, t, cam))
     return out
 

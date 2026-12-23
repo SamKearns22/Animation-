@@ -2066,7 +2066,7 @@ def beard_reaches_the_edge():
     was judged by eye on a frame or two. Thor and Rogers (their people file) drawn on the solid head nodding up, level,
     and down to 29 degrees, front on and turned: the beard detector (skin in the band inside the head's own outline,
     from the ear's middle round the chin) finds nothing on any of them; and with the beard's edge laid the old way
-    (the guessed jaw points: beard_base and rim off) it does find the fault, so the detector is shown to bite."""
+    (the beard drawn short of the head's edge) it does find the fault, so the detector is shown to bite."""
     import numpy as np
     import fixtrace
     import fixcheck as FX
@@ -2102,12 +2102,19 @@ def beard_reaches_the_edge():
         return got
 
     now = sweep()
-    keep = FH.beard_base, FH.rim
-    FH.beard_base, FH.rim = (lambda *a, **k: []), (lambda *a, **k: None)
+    keep = FH.solid_beard                     # the old fault put back: the beard ends short of the head's own edge
+    def short_of_edge(p, f, L, skin, bd, seed):
+        class In:                             # every strip pulled 6% in toward the middle of the face
+            def __init__(s): s.img, s.cam = p.img, p.cam
+            def poly(s, pts, *a, **k):
+                cx, cy = f.at(0.0, 0.75)
+                p.poly([(cx + (x - cx) * 0.9, cy + (y - cy) * 0.9) for x, y in pts], *a, **k)
+        return keep(In(), f, L, skin, bd, seed)
+    FH.solid_beard = short_of_edge
     try:
         old = sweep()
     finally:
-        FH.beard_base, FH.rim = keep
+        FH.solid_beard = keep
     bad = [g for g in now if g[4] or g[5]]
     bites = [g for g in old if g[4]]
     ok = bool(now) and not bad and bool(bites)

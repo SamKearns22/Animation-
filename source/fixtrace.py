@@ -41,7 +41,7 @@ def beard(p, f, skin, colour, kind, grows=None, grid=None):
             flat, edge, covers = G.reshape(-1, 2), grows(ps), []
             for x, y, v, part in TH.silhouette(f):         # each outline point: the nearest point of the head's surface
                 i, j = divmod(int(np.argmin(((flat - (x, y)) ** 2).sum(1))), len(ps))
-                covers.append(bool(rows[i] >= edge[j] + 0.045))
+                covers.append(bool(rows[i] >= edge[j] + 0.085))
             bare = []
             for sg in (-1, 1):                              # each cheek: from beside the nose to in front of the ear
                 js = [j for j in range(len(ps) - 1) if 26 <= sg * ps[j] <= 64]
@@ -84,6 +84,16 @@ def ground(img, feet, pool, q):
     k = 1080.0 / img.size[0]
     REC.append(dict(kind='ground', who=WHO[0], feet=[(round(a * k, 1), round(b * k, 1)) for a, b in feet],
                     pool=[round(v * k, 1) for v in pool], unit=round(q * k, 3)))
+
+
+def body(img, pts):
+    """Where a person was drawn: the box of their head, shoulders, hips, knees and feet on the frame (inshot.py: who a
+    camera sees)."""
+    if WHO[0] is None and not ON[0]:
+        return
+    k = 1080.0 / img.size[0]
+    xs, ys = [q[0] * k for q in pts], [q[1] * k for q in pts]
+    REC.append(dict(kind='body', who=WHO[0], box=[round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]))
 
 
 def eye(p, who_closed, opening, iris, lid_c):
