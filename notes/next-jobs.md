@@ -114,6 +114,15 @@ Also left by the 7 Dec handover check (not Coplifting's): animations/dwpd-final.
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Closed 5 Dec: R2, R3, R4, R5, R11. Branches seen at the 5 Dec start, log or settings files only, left unmerged and named here: wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892.
 Each waits until Sam names it. No chat starts one, opens a chat for one, or asks Sam about one until then.
+- **R24. Falling, to the best quality we can (Sam, 23 Dec). NOT STARTED: waits until Sam names it.** Sam, asked whether to stretch the drawings only when someone falls: "Y to all expect stretching when
+  falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality." Opus, high; its own chat, best after the human body kit
+  (notes/body-kit.md), whose body it uses. **Research and analyse first, then a plan and price to Sam before building.**
+  - **What we have:** the trial's trip-and-fall, knocked-off-feet, dive and fight falls (notes/blocks/body/3-hard-moves.mp4, 4-two-people.mp4; blocks_moves.py), posed by hand because the free recordings we could reach hold no real fall;
+    the Birthday test's trip and heap (source/dancer.py); `source/lying.py` fall; `source/attack.py`. Stretching a falling body and flattening it on landing helped only a little, and stretched hands looked like mittens: **Sam's answer to stretching is no.**
+  - **To research:** (1) what makes a fall read and be funny: real ones frame by frame (trip, slip, faint, shoved, off a chair, down steps) and flat deadpan cartoons (FilmCow): the loss of balance, the hands' attempt to save it, what lands first, the
+    bounce, the settle, the stillness after; (2) whether any free recordings of real falls exist that we may use (check each licence); (3) a body that falls by weight and contact with the floor (a simple physics fall steered to key poses) against posing by hand;
+    (4) cloth, hair, glasses and held things in a fall; (5) sound and the hit (dust, shake, a held frame).
+  - **To answer:** which way gives the best fall in our style, shown as one fall made two ways for Sam to pick; what a new fall then costs; which kinds go in the kit.
 - **R16, NUMBER 1 of the reserve jobs (Sam, 29 Nov: "Reserve job, make it number 1"): trim the start-up reading and Claude's own writing.**
   Why: the 29 Nov cost report found no saving per chat yet (about 1.9% of a week per chat, as before the fixes). Every
   chat reads about 80-85k tokens before it does anything (17-30% of a chat); hand searching of notes and kit code is

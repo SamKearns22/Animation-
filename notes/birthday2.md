@@ -1,12 +1,13 @@
 # Notes for birthday2: "Dance Losers, It's My Birthday", made again from the same brief (Sam, 22 Dec 2026)
 
 ## Where things stand (the ONE handover, 15 lines at most)
+- **CLOSED (Sam, 23 Dec): "Don't worry about the birthday as well, that was just a test so I could see your capabilities."** No final, no more rounds, never asked about again; the lines below are the record.
 - **Rules that bite next:** 38 (front on: the body turns, the head stays near front), 102 (moves by numbers), 99 (clipping check)
 - **Done:** references, the dancer kit and its proof (sent to Sam 22 Dec), the routine, the ending, the look: the whole film draws from `source/birthday2.py`. Clipping check on 28.4-29.5 s: clean.
 - **Done too:** animatic 1 rendered, looked at twice, sent to Sam 23 Dec: animations/birthday2-animatic1.mp4 (clipping and body checks clean over the whole film).
 - **Next (Opus, high):** Sam's notes on animatic 1, or on his clear Y the final (Sonnet, low: `python3 source/birthday2.py final animations/birthday2-vertical.mp4`, then finish.py with --no-signoff). No final without his Y.
 - **Named, not settled:** screenplay (object permanence): no beat sheet, the film is one shot built from Sam's brief in birthday2-prompt.md; board: the solid room: it cannot place the new dancers yet (source/dancer.py people), so its through/seen/layering parts did not run; our own rods and the clipping check did.
-- **Needs Sam:** 1. Y or N for the final.
+- **Needs Sam:** nothing (closed).
 - **Read:** notes/birthday2-prompt.md; this file; source/birthday2.py's MAP.
 - **Open rule requests:** none
 

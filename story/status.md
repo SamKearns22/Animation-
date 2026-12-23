@@ -1,13 +1,11 @@
 Human body kit (Sam, 23 Dec): faces passed in the house style; the job is planned from the neck down (notes/body-kit.md).
 Next: Opus chat 1 builds neck, shoulders, torso, arms, legs and feet, then one sheet and clip to Sam.
-Needs Sam: head size (1 as now, 2 smaller); whether Dumbsday V2's next draft waits for the kit.
+Needs Sam: nothing until that sheet and clip. Falling is a reserve job of its own (R24).
 
-Dumbsday V2 (22 Dec): the original is locked; V2 has its own files and draws the same so far.
-Next: Opus chat 2 builds the seven improvements into the shared tools and sends a gentler Thor and Steve sheet; then the V2 animatic.
-Needs Sam: his pick on the Thor and Steve sheet when it comes.
+Dumbsday V2: ON HOLD until the human body kit is finished (Sam's Y, 23 Dec); then Sam pastes a prompt that redraws its people.
+Needs Sam: nothing.
 
-Birthday ("Dance Losers, It's My Birthday"): built 21 Dec (Opus chat 1): new cast from the face tool, routine, neon sign, the trip and falls.
-Next: Sonnet chat 2 renders the animatic and sends it to Sam; waiting for his Y for the final.
+Birthday ("Dance Losers, It's My Birthday"): closed (Sam, 23 Dec): it was a test. No final.
 
 Dumbsday: plan chat 1 done (18 Dec): trailer references found, shots proposed, 8 questions sent.
 Waiting: Sam's answers 1-8.
