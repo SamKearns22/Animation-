@@ -482,7 +482,9 @@ def _legs(S, G, sides):
     for sd in sides:
         f = FAR if G['side'] and sd != G['near'] else 1
         H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
-        _shoe(S, G, sd, dk(s['shoe'], f))
+        boot = BOOTS.get(s.get('kit') or s['wear'])
+        if not boot:
+            _shoe(S, G, sd, dk(s['shoe'], f))
         if G['side']:
             r, end = [.100, .100, .088, .073, .069, .067, .062, .060, .061], A + (K - A) * .02
         else:
@@ -492,6 +494,8 @@ def _legs(S, G, sides):
         t = B.along(path)
         rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
         m = S.tube(path, rr)
+        if not boot:
+            _hem(S, G, sd, m, path[-1], rr[-1])
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
             g, un = G['face'], _under(s) * k                           # his seat, on the chair when he sits
             yb = H[1] - un                                             # what rests on a seat is flat along it, and settles there over a few pictures
@@ -503,13 +507,8 @@ def _legs(S, G, sides):
             if w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
         S.shape(m, dk(s['legs'], f))
-        if s['wear'] == 'armour':                                      # tall boots, a turned top
-            a = K + (A - K) * .26
-            p = np.linspace(a, A - B.unit(A - K) * .02 * k, 8)
-            S.shape(S.tube(p, np.interp(np.linspace(0, 1, 8), [0, .5, 1], [.082, .078, .064]) * k * lk, start=False), dk(s['shoe'], 1.))
-            u = B.unit(A - K)
-            n = np.array([-u[1], u[0]])
-            S.line([a + u * .030 * k + n * x * .080 * k * lk for x in (-1, 1)], .7)
+        if boot:
+            _boot(S, G, sd, s['shoe'], *boot)
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
         be = _turn(H, K, A)
@@ -562,32 +561,126 @@ def _folds(S, G, a, m, e, r):
         S.line([m + q * (r * .95 - .030 * u) * G['k'] + n * w * (.012 + .020 * u) * G['k'] for u in np.linspace(0, 1, 5)], .7)
 
 
-def _shoe(S, G, sd, col):
-    k = G['k']
-    A, H, Bl = G['an' + sd], G['heel' + sd], G['ball' + sd]
+# A shoe seen from above: how far out (+, away from the other foot) and how far ahead of the ankle, metres; and the same foot at rising heights (Sam, 23 Dec: "The ankle area ... needs work")
+SOLE = np.array([(0, -.082), (.026, -.075), (.036, -.048), (.034, .0), (.040, .050), (.053, .105), (.053, .145), (.040, .178), (.014, .196), (-.012, .194), (-.034, .172), (-.045, .135), (-.045, .100), (-.034, .050), (-.030, .0), (-.034, -.048), (-.026, -.075)])
+WELT = .017                                                      # how thick the sole is
+HEM = (.034, .012)                                               # how far a trouser end hangs over the shoe past the ankle, and how much lower the middle of its curve is
+
+
+def _foot(G, sd):
+    """Any spot of a shoe laid into the picture: at(out, up from the sole, ahead of the ankle), metres of a size-1 body. The toes bend at the ball: rolled up on it they stay flat on the floor."""
+    J, k, s = G['J'], G['k'], G['s']
+    tip, z0 = 0. if G['side'] else TIP, J['P'][2]
+    R = J['F']['R'][B.B['foot' + sd]]
+    an, ball = J['an' + sd], J['ball' + sd]
+    drop = s['ankle'] + s.get('heel', 0)
+    X, Y, Z = R[:, 0] * SG[sd], R[:, 1], R[:, 2]
+    toe, tup = Z, Y
+    if Z[1] < 0:
+        w = float(np.clip((ball[1] - J['F'].get('floor', 0.)) / (.05 * k), 0, 1))
+        flatz = B.unit(Z * [1, 0, 1])
+        toe = B.unit(Z * w + flatz * (1 - w))
+        tup = B.unit(np.cross(toe, R[:, 0]))
+        tup = tup if tup @ Y > 0 else -tup
+    hid = .85 * float(np.clip(Z[1] / .2, 0, 1)) if G['view'] == 'back' else 0.      # from behind, raised toes go up behind the leg, never out beside it
+    lift = s.get('heel', 0)                                         # a heeled shoe: its sole climbs from the ball to the heel
+
+    def at(x, y, z):
+        y = y + lift * float(np.clip((.095 - z) / .13, 0, 1)) if lift else y
+        q = an + (X * x + Y * (y - drop) + Z * z) * k if z <= .115 else ball + (X * x + toe * (z - .115) + tup * y) * k
+        return np.array([q[0] - Z[0] * hid * max(z, 0.) * k, q[1] - tip * (q[2] - z0)])
+    at.up, at.fw = Y, Z
+    return at
+
+
+def _sole_col(c):
+    """The sole's own flat colour: lighter than a dark shoe, darker than a light one."""
+    c = np.array(c[:3], float)
+    return tuple(int(v) for v in (c * .62 if c.mean() > 120 else c + (np.array([150, 138, 124]) - c) * .34))
+
+
+BOOTS = {'armour': (.26, (.082, .078, .062)), 'yelena': (.36, (.074, .070, .058))}      # who wears tall boots: garment or kit -> how far down the shin they start, and how wide they are at the top, half way and at the ankle
+
+
+def _boot(S, G, sd, col, top, r):
+    """A tall boot: shaft and foot are one shape with one line round it, a turned top, and the shoe's own sole."""
+    k, lk = G['k'], .35 + .65 * G['s']['limb']
+    K, A = G['kn' + sd], G['an' + sd]
+    a, u = K + (A - K) * top, B.unit(A - K)
+    n = np.array([-u[1], u[0]])
+    p = np.linspace(a, A + u * .010 * k, 10)
+    leg = S.tube(p, np.interp(np.linspace(0, 1, 10), [0, .5, 1], r) * k * lk, start=False, end=True)
+    _shoe(S, G, sd, col, leg=leg)
+    S.line([a + u * .028 * k + n * x * .10 * k * lk for x in (-1, 1)], .7, clip=leg)
+
+
+def _shoe(S, G, sd, col, sole=None, leg=None):
+    """A shoe with a drawn sole and instep, its ankle well up inside the trouser end so that leg and foot are joined however it bends; front, side and back.
+    leg: a boot's shaft (mask), drawn as one with the foot."""
+    k, s = G['k'], G['s']
+    join = lambda m: m if leg is None else _close(m | leg, .05 * k * S.px)
+    sole = sole or _sole_col(col)
+    at = _foot(G, sd)
+    hl = s.get('heel', 0)
     if G['side']:
+        A, H, Bl = G['an' + sd], G['heel' + sd], G['ball' + sd]
         fw = B.unit(Bl - H)
         up = np.array([-fw[1], fw[0]]) * G['face']
         w = float(np.clip((Bl[1] - G['J']['F'].get('floor', 0.)) / (.05 * k), 0, 1)) if fw[1] < 0 else 1.
         toe = B.unit(fw * w + np.array([G['face'], 0.]) * (1 - w))     # rolled up on the ball, the toes stay flat on the floor
         tup = np.array([-toe[1], toe[0]]) * G['face']
-        p = []
-        heel = G['s'].get('heel', 0)
-        for x, y, cor in [(-.080, .020, 0), (-.072, 0, 0), (-.072, 0, 0), (-.044, 0, 0), (-.044, 0, 0), (-.036, .024, 0), (.02, .018, 0), (.100, 0, 0), (.178, .001, 0), (.198, .012, 0), (.186, .032, 0), (.120, .050, 0), (.070, .078, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)] if heel else [(-.082, .012, 0), (-.070, 0, 0), (.02, .004, 0), (.115, 0, 0), (.178, .002, 0), (.196, .018, 0), (.186, .040, 0), (.130, .062, 0), (.075, .080, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)]:
-            x0 = x - .115
-            p.append(Bl + (toe * x0 + tup * y if x0 > 0 else fw * x0 + up * y) * k)
-        S.shape(S.poly(_curve(p)), col)
-    else:
-        m = S.mask()
-        d = Bl - (H if G['view'] == 'front' else H)
-        if G['view'] == 'front':
-            hull = [(A + np.array([0, -.03 * k]), .047), (Bl + [0, .040 * k], .056), (Bl + d * .30 + [0, .034 * k], .048)]
+        q = lambda x, y: Bl + (toe * (x - .115) + tup * y if x > .115 else fw * (x - .115) + up * y) * k
+        if hl:
+            P = [(-.080, .020), (-.072, 0), (-.072, 0), (-.044, 0), (-.044, 0), (-.036, .024), (.02, .018), (.100, 0), (.178, .001), (.198, .012), (.186, .032), (.120, .050), (.074, .074), (.055, .098), (.042, .122), (-.044, .122), (-.063, .086), (-.080, .05)]
+            low = [(-.10, .026), (-.03, .034), (.02, .028), (.100, .010), (.150, .009), (.205, .012), (.21, -.03), (-.10, -.03)]
         else:
-            hull = [(A + np.array([0, -.025 * k]), .046), (H + [0, .038 * k], .046), (Bl + [0, .038 * k], .050)]
-        pts = np.vstack([c + np.stack([np.cos(t := np.linspace(0, 2 * np.pi, 40)), np.sin(t)], 1) * r * k for c, r in hull])
-        h = cv2.convexHull(pts.astype(np.float32))[:, 0]
-        S.poly(h, m)
-        S.shape(m, col)
+            P = [(-.082, .012), (-.076, 0), (-.030, 0), (-.026, .006), (.030, .007), (.115, 0), (.178, .002), (.198, .016), (.190, .040), (.140, .062), (.086, .080), (.060, .100), (.046, .122), (-.044, .122), (-.064, .086), (-.079, .046)]
+            low = [(-.10, .020), (.02, .019), (.110, .015), (.160, .016), (.21, .020), (.21, -.03), (-.10, -.03)]
+        m = S.poly(_curve([q(*p) for p in P]))
+        S.shape(join(m), col)
+        S.shape(S.poly([q(*p) for p in low]), sole, clip=m)
+        if not hl and leg is None:
+            S.line(B.bend(np.r_[q(.102, .074), 0], np.r_[q(.072, .052), 0], np.r_[q(.020, .044), 0], .02 * k)[:, :2], .7, clip=m)      # where the laced part sits on the toe part
+        return
+    ring = lambda y, f=(1, 1, 1), z=(-1, 1): np.array([at(x * f[0], y, float(np.clip(u, *z)) * f[2]) for x, u in _curve(SOLE)[::3]])
+    hull = lambda *r: cv2.convexHull(np.vstack(r).astype(np.float32))[:, 0]
+    foot = [ring(WELT), ring(.040, (.92, 1, .97)), ring(.060, (.80, 1, 1), (-.074, .135)), ring(.082, (.80, 1, 1), (-.070, .085)), ring(.112, (.90, 1, 1), (-.058, .045))]
+    under = -float(at.up @ np.array([0, TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
+    M = S.poly(hull(ring(0), *foot))
+    S.shape(M, sole)
+    F = join(S.poly(hull(*foot)))
+    S.shape(F, col, clip=None if leg is not None else M)
+    if under > 0:
+        b = S.poly(hull(ring(0)))
+        S.shape(b, sole, clip=M)
+        S.line([at(x, 0, -.012) for x in (-.06, .06)], .7, clip=b)      # the front of the heel, under the shoe
+    U = F & ~(S.poly(hull(ring(0))) if under > 0 else S.mask())
+    if G['view'] == 'front' and not hl and leg is None:
+        th = [at(x, y, z) for x, y, z in [(.034, .088, .040), (.030, .074, .080), (.020, .060, .112), (.002, .055, .124), (-.016, .060, .112), (-.024, .074, .080), (-.028, .088, .040)]]
+        S.line(_curve(np.array(th), closed=False), .7, clip=U)
+        for z, y, x in ((.072, .080, .017), (.094, .072, .014)):
+            S.line([at(x + .002, y, z), at(-x + .002, y, z)], .8, clip=U)
+    if G['view'] == 'back' and leg is None:
+        S.line([at(0, y, -.082 + .10 * max(0, y - .03)) for y in (WELT, .05, .085, .115)], .7, clip=U)      # the seam up the heel
+
+
+def _hem(S, G, sd, m, end, r):
+    """The trouser end: it hangs over the shoe in a shallow curve that keeps to the ankle as the foot bends."""
+    k = G['k']
+    A, K = G['an' + sd], G['kn' + sd]
+    d = B.unit(A - K)
+    at = _foot(G, sd)
+    n = np.array([-d[1], d[0]])
+    n = n if n[0] > 0 else -n                                       # to the right in the picture
+    x = np.linspace(-1, 1, 25)
+    if G['side']:
+        g = G['face']
+        lo = HEM[0] - .002 - .013 * x * g + .005 * (1 - x * x)          # longer at the heel, held up a little on the instep
+    else:
+        lo = HEM[0] - .012 + HEM[1] * (1 - x * x)
+    q = end + n * (x * r)[:, None] + d * (lo * k)[:, None]
+    S.poly(np.vstack([end - n * r - d * .01 * k, q, end + n * r - d * .01 * k]), m)
+    return m
 
 
 def _torso(S, G):
