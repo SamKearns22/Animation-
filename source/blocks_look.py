@@ -14,6 +14,7 @@ THE PAGES (OUTDIR), in the order to open them
                     said, and how much each person is moving, on one clock: a late reaction is a gap you can see
   story.md          the UNDERSTANDING form: filled in from 1-film alone, before the script is opened (STORY below)
   2-person-WHO-N    that person cut out by the engine and enlarged at every beat: body, face, both hands
+  2-eyes            everyone's eyes alone, large, and where the other person is: a wrong look shows
   3-same-WHO        the same head, body and held thing from every shot, drawn at ONE size, so a change shows
   4-move-N          the MOVEMENT: each part's path through the shot, a dot per drawing (bunched = slow, spread = fast),
                     and its speed underneath; a flat line is a part that never moves
@@ -53,6 +54,8 @@ SLIDE_N = 3
 FROZEN = 1.0                                  # a chest that never moves this far in a whole shot of FROZEN_S or more
 FROZEN_S = 0.9
 SIZE = 0.09                                   # a head, hat or held thing this share bigger or smaller between shots
+HOP = 40.0                                    # head, body and both feet all moved this far at once in one drawing
+HAND = 12.0                                   # a hand is there when its colour (within this, Lab) shows where the arm ends
 COLOUR = 13.0                                 # a colour this far off (Lab) between shots
 
 
@@ -484,6 +487,27 @@ def person_pages(v, rec, who, outdir):
     return outs
 
 
+def eyes_page(v, rec, outdir):
+    """Everyone's eyes alone, big enough to see where they point, with an arrow to the person they share the shot with."""
+    rows = []
+    tw, th = W // 4, 104
+    for who in people_in(rec)[:4]:
+        ts = [t for t in beats(rec, who) if (who_at(rec, who, t)[1] or {}).get('head')][:12]
+        R = Image.new('RGB', (W, 24 + (th + 4) * -(-len(ts) // 4)), 'white')
+        ImageDraw.Draw(R).text((8, 1), who, font=font(17), fill=(60, 60, 60))
+        for i, t in enumerate(ts):
+            f, p = who_at(rec, who, t)
+            h, y = p['head'], (p['head'][3] - p['head'][1])
+            r_ = 0.24 * y
+            c = [(h[0] + h[2]) / 2, h[1] + 0.55 * y]
+            tl = v.crop(f['t'], [c[0] - r_ * (tw - 4) / th, c[1] - r_, c[0] + r_ * (tw - 4) / th, c[1] + r_], (tw - 4, th))
+            o = [q for q in f['people'] if q['who'] != who and q['head'] and on_screen(q['head']) > 0.5]
+            side = '' if not o else f"   {o[0]['who']} is {'to the right' if o[0]['head'][0] > h[0] else 'to the left'}"
+            R.paste(tag(tl, f"{f['t']:.2f}{side}", n=13), (i % 4 * tw, 24 + i // 4 * (th + 4)))
+        rows.append(R)
+    return [page('Where do they look?', rows, f'{outdir}/2-eyes.jpg', 'the eyes alone at every beat; the label says where the other person is')] if rows else []
+
+
 def _safe(s):
     return ''.join(c if c.isalnum() else '-' for c in s)
 
@@ -640,6 +664,9 @@ def move_pages(v, rec, outdir):
             P = Image.new('RGB', (pw, ph + gh), 'white')
             P.paste(tag(im, f'{who}, {s[0]} {s[1]:.1f} to {s[2]:.1f} s'), (0, 0))
             P.paste(G, (0, ph))
+            still = [q for q in PARTS[:5] if q in tr and np.ptp(tr[q], axis=0).max() < FROZEN]
+            if still:                                                       # a breath is too small to see as a line: say it
+                ImageDraw.Draw(P).text((8, ph + 6), 'NEVER MOVES: ' + ', '.join(still), font=font(15), fill=(200, 30, 30))
             panels.append(P)
     outs = []
     for k in range(0, len(panels), 6):
@@ -661,6 +688,56 @@ def move_pages(v, rec, outdir):
 
 
 # ================================================================================================ the numbers
+def top_of_head(v, f, p):
+    """(height, width) of the hat, or the hair, in body units, from the picture: the engine's own head box leaves a hat out."""
+    import cv2
+    h = p['head']
+    hw, hh = h[2] - h[0], h[3] - h[1]
+    b = [h[0] - .45 * hw, h[1] - .55 * hh, h[2] + .45 * hw, h[3] + .1 * hh]
+    if on_screen(h) < 0.98:
+        return None
+    n = 200
+    m = cv2.cvtColor(np.asarray(v.crop(f['t'], b, (n, n)).convert('RGB'), np.float32) / 255, cv2.COLOR_RGB2Lab)
+    y0, y1, x0, x1 = [int(q * n) for q in ((.55 + .06) / 1.65, (.55 + .16) / 1.65, (.45 + .4) / 1.9, (.45 + .6) / 1.9)]
+    c = np.median(m[y0:y1, x0:x1].reshape(-1, 3), 0)
+    near = (np.linalg.norm((m - c) * (0.35, 1, 1), axis=2) < 20).astype(np.uint8)       # shade counts less: a darker band is still the hat
+    near = cv2.morphologyEx(near, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))           # and so does the ink line between them
+    ids = cv2.connectedComponents(near)[1]
+    seed = np.bincount(ids[y0:y1, x0:x1].ravel())
+    seed[0] = 0
+    ys, xs = np.nonzero(ids == seed.argmax())
+    if not seed.any() or ys.min() < 2 or xs.min() < 2 or xs.max() > n - 3:              # ran into the background
+        return None
+    return (ys.max() - ys.min()) / n * (b[3] - b[1]) / p['k'], (xs.max() - xs.min()) / n * (b[2] - b[0]) / p['k']
+
+
+def hands_seen(v, rec, who):
+    """A hand that is not where its arm ends to the end of a shot: hidden in the body, or drawn loose somewhere else. The
+    hand's colour is the one most of this person's hands share; a place a caption covers is not judged."""
+    import cv2
+    seen = {}
+    for n, a, b in rec['shots']:
+        fs = [(f, p) for f in rec['frames'] if a <= f['t'] < b - 1e-6 for p in f['people'] if p['who'] == who]
+        for f, p in fs[::max(1, len(fs) // 8)]:
+            for sd in 'LR':
+                h, r = p['at'].get('hand' + sd), 32 * p['k']
+                if h and on_screen([h[0] - r, h[1] - r, h[0] + r, h[1] + r]) > 0.95:
+                    im = np.asarray(v.crop(f['t'], [h[0] - r, h[1] - r, h[0] + r, h[1] + r], (32, 32)).convert('RGB'), np.float32) / 255
+                    if (im.min(2) > 0.97).mean() < 0.06:                    # pure white: caption letters
+                        seen.setdefault((n, sd), []).append((f['t'], cv2.cvtColor(im, cv2.COLOR_RGB2Lab)))
+    if not seen:
+        return []
+    mid = np.array([np.median(m[12:20, 12:20].reshape(-1, 3), 0) for q in seen.values() for _, m in q])
+    skin = mid[np.argmin([np.median(np.linalg.norm(mid - c, axis=1)) for c in mid])]
+    out = []
+    for (n, sd), q in seen.items():
+        off = [(np.linalg.norm(m - skin, axis=2) < HAND).mean() < 0.05 for _, m in q]
+        run = next((i for i in range(len(off)) if all(off[i:])), None)
+        if len(off) >= 4 and run is not None and len(off) - run >= 0.4 * len(off):
+            out.append(('HAND', q[run][0], f"no hand to be seen at the end of {who}'s {'left' if sd == 'L' else 'right'} arm ({n})"))
+    return out
+
+
 def numbers(v, rec):
     """[(kind, when, words)]: only what the record or the picture measures plainly."""
     out = []
@@ -675,6 +752,17 @@ def numbers(v, rec):
                     near = [x for x in (sp[i - 1] if i else None, sp[i + 1] if i + 1 < len(sp) else None) if x is not None]
                     if e > JUMP and near and e > JUMP_X * max(6.0, max(near)):
                         out.append(('JUMP', tr['t'][i + 1], f"{who}'s {q} leaps {e:.0f} units in one drawing ({s[0]})"))
+            if all(q in tr for q in ('head', 'chest', 'hips', 'footL', 'footR')):     # the whole person moved in one piece
+                st = np.array([np.diff(tr[q], axis=0) for q in ('head', 'chest', 'hips', 'footL', 'footR')])
+                for i in range(st.shape[1]):
+                    m = st[:, i].mean(0)
+                    if np.hypot(*m) > HOP and np.abs(st[:, i] - m).max() < 6:
+                        near = [np.hypot(*st[:, j].mean(0)) for j in (i - 1, i + 1) if 0 <= j < st.shape[1]]
+                        if max(near) < HOP / 3:
+                            out.append(('HOP', tr['t'][i + 1], f"all of {who} hops {np.hypot(*m):.0f} units in one drawing, feet and all ({s[0]})"))
+            back = [p for _, p in tr['rows'] if (p['face'].get('look') or 0) < -0.6]    # look: + the way the face is turned, - back over the shoulder
+            if len(back) > 0.5 * len(tr['rows']) and abs(tr['rows'][0][1]['yaw']) > 20:
+                out.append(('EYES', tr['t'][0], f"{who}'s eyes point back, away from where the face is turned, through {s[0]}"))
             for sd in 'LR':                                             # a planted foot must stay where it is
                 q = 'foot' + sd
                 if q not in tr:
@@ -697,22 +785,30 @@ def numbers(v, rec):
                     if q in tr and np.ptp(tr[q], axis=0).max() < FROZEN:
                         out.append(('FROZEN', tr['t'][0], f"{who}'s {q} does not move at all through {s[0]} ({s[1]:.1f} to {s[2]:.1f} s)"))
         S = samples(rec, who, 2)
-        for view in {round(p['yaw']) for _, _, p in S}:
-            G = [(n, f, p) for n, f, p in S if round(p['yaw']) == view]
-            if len(G) < 2:
-                continue
-            for what, get in (('head and hat height', lambda p: (p['head'][3] - p['head'][1]) / p['k']),
-                              ('head and hat width', lambda p: (p['head'][2] - p['head'][0]) / p['k']),
-                              ('held thing', lambda p: max(in_hand(p)[0][3] - in_hand(p)[0][1], in_hand(p)[0][2] - in_hand(p)[0][0]) / p['k']
-                               if in_hand(p) else None)):
-                vals = [(get(p), n, f) for n, f, p in G]
-                vals = [q for q in vals if q[0]]
-                if len(vals) < 2:
-                    continue
-                md = float(np.median([q[0] for q in vals]))
-                for x, n, f in vals:
-                    if abs(x / md - 1) > SIZE:
-                        out.append(('SIZE', f['t'], f"{who}'s {what} is {100 * (x / md - 1):+.0f}% in {n} against the other shots"))
+        # shot against shot, never against the middle of them all (two shots against two hid a grown hat); a held thing is
+        # the same in every turn of the body, a head only in the same turn and with the head held level
+        level = lambda p: abs(p['face'].get('roll') or 0) < 4 and abs(p['face'].get('tip') or 0) < 4 and abs(p['face'].get('nod') or 0) < 4   # noqa: E731
+        tops = {id(p): top_of_head(v, f, p) if level(p) else None for _, f, p in S}
+        for what, turn, get in (('hat or hair height', True, lambda p: tops[id(p)] and tops[id(p)][0]),
+                                ('hat or hair width', True, lambda p: tops[id(p)] and tops[id(p)][1]),
+                                ('head height', True, lambda p: (p['head'][3] - p['head'][1]) / p['k'] if level(p) else None),
+                                ('head width', True, lambda p: (p['head'][2] - p['head'][0]) / p['k'] if level(p) else None),
+                                ('held thing', False, lambda p: max(in_hand(p)[0][3] - in_hand(p)[0][1], in_hand(p)[0][2] - in_hand(p)[0][0]) / p['k']
+                                 if in_hand(p) else None)):
+            for view in ({round(p['yaw']) for _, _, p in S} if turn else {None}):
+                by = {}
+                for n, f, p in S:
+                    if (view is None or round(p['yaw']) == view) and get(p):
+                        by.setdefault(n, []).append((get(p), f['t']))
+                size = {n: (float(np.median([x for x, _ in q])), q[0][1]) for n, q in by.items()}
+                big = max(size, key=lambda n: size[n][0], default=None)
+                rest = [n for n in size if size[n][0] < size[big][0] / (1 + SIZE)] if big else []
+                same = [n for n in size if n not in rest]
+                if rest:
+                    odd, base = (same, rest) if len(same) <= len(rest) else (rest, same)
+                    ratio = np.mean([size[n][0] for n in odd]) / np.mean([size[n][0] for n in base]) - 1
+                    out.append(('SIZE', size[odd[0]][1], f"{who}'s {what} is {100 * ratio:+.0f}% in {', '.join(odd)} against {', '.join(base)}"))
+        out += hands_seen(v, rec, who)
         cols = [(n, f, p, patches(v, f, p)) for n, f, p in S]
         for spot in ('top of head', 'jaw', 'chest'):
             for view in {round(p['yaw']) for _, _, p in S}:
@@ -806,6 +902,7 @@ def pack(video, outdir, rec):
     for who in people_in(rec)[:4]:
         outs += person_pages(v, rec, who, outdir)
         outs += same_page(v, rec, who, outdir)
+    outs += eyes_page(v, rec, outdir)
     outs += things_page(v, rec, outdir)
     outs += move_pages(v, rec, outdir)
     num = numbers(v, rec) + late_from_sound(v, rec)
