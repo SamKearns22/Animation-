@@ -86,3 +86,10 @@ Decisions made:
 - Two Captain Americas: Steve Rogers (Evans, T-shirt, Mjolnir) says the first line; Sam Wilson (Mackie, shield) says "Then...why are you here?".
 - Doom's face is a mask: no likeness tool; built from the trailer stills.
 
+## Sam's ask, word for word (22 Dec), and the answer
+"Check each of your answers before sending so that you deliver them with 100% confidence." "Consider where we needed the
+most notes, such as facial design, effects, animation, acting and scene setting." Answered in chat 1: each point measured
+on the film (notes/dumbsday-lessons.md "Chat 5"). Then: "Y to all, consider this a different branch of the film, Dumbsday
+V2, so that the original is protected."
+
+| not kit | dumbsday-v2-people.txt | V2's own copy of the original's people file (already in the kit list as Dumbsday's heroes) |

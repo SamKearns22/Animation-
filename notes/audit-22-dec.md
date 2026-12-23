@@ -4,10 +4,15 @@
 (every tool, one line each): https://claude.ai/artifact/8Xhx7jMqKchGX7xdxDioYb . This file is the technical side for the
 chat that does the work. Costs are % of one account's week, +-20% (502 of 715 ledger rows are estimates).
 
-## Questions waiting on Sam (my pick is Y to each)
-1. Three looks at every draft, and the picture limit removed. 2. The bending body, proved on birthday2's dancer, then
-everyone. 3. Two Dumbsday faces Sam failed, redrawn by tracing, as a test. 4. One front door, one engine for new films.
-5. Rules cut to one page a stage, every Lost and Added line shown first. 6. One measured Fable 5.2 trial.
+**Scope (Sam, 22 Dec): "Rewrite the plan to improve all future films we make in this style, not ones that already exist. Then
+comprehensively list the improvements you'd make to every last process, tool and kit."** Finished films are never redrawn, re-edited or used
+as a test. The plan, with 199 numbered improvements (Sam may drop any by number):
+https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . The first link above is now only the evidence.
+
+## Sam's answers (22 Dec)
+Y: the six steps in order; fingers in new films; the old bodies out of the kit once the new one is passed; one-page rules, Lost and Added first.
+N: any Fable test ("we must use Opus to improve our tools"). Kept of seven new ideas: 200 verdict book, 201 test scene, 202 stretched drawings,
+203 building side by side. Steps 1 to 4 are being built as a trial first: notes/building-blocks.md. Steps 5 and 6 wait for Sam's decision on the results.
 
 ## Evidence, by change
 ### 1 Seeing (source/sheet.py, look.py, seeing.py, .claude/hooks/limits.py)
@@ -26,7 +31,10 @@ everyone. 3. Two Dumbsday faces Sam failed, redrawn by tracing, as a test. 4. On
 - 5 fixed turns; no chest or pelvis turn anywhere in the kit. Seven separate body routes.
 - Method that worked: notes/learn/horse-gallop (reference, two blocks on a bending back, planted feet, legs solved, one ink line).
 - Ruled out already: model-body-all (25 Nov, Sam: "The 3D looks much worse"). Keep the house drawing; change the skeleton only.
-- Pass mark: Sam prefers the new one, old and new side by side at six moments. If not, stop.
+- **It now exists:** source/dancer.py (+ dancer_raster.c) on claude/birthday2-chat1, saved 22 Dec 23:25: chest and hips blocks, planted
+  feet, one depth buffer, one ink line, fingers, strands. Seen: references/birthday2/six-moves-beside-real.jpg, all six moves read.
+  At 23:30 it had four people in suits, mostly front on; no walk, no sitting, no other clothes. That chat owns it: do not build a second.
+- Next for new films: builds, any turn, walk, sit, lie, lean, clothes, the paper look; proved on an invented man and woman.
 ### 3 Faces (likeness.py MEASURES, facepick.py, facehouse*.py, faces.py, nametest.py)
 - 16 measures; facepick.verdict() judges the drawing by the same 16 it was tuned on, so a pass proves nothing. Dumbsday: passed
   8 of 9, Sam failed 7. The raw picks beside the photos (11 looked at) lose hair colour, fringe and sex; the likeness on
@@ -52,9 +60,36 @@ everyone. 3. Two Dumbsday faces Sam failed, redrawn by tracing, as a test. 4. On
   "Another git process seems to be running". toolhealth.py clears such a lock after 10 minutes; nothing else does. Fix: fetch only the
   main line and the branch the handover names, and clear a lock left by our own stopped fetch.
 
-## Order of work (likely cost)
-1 three looks 1-2 | 2 bending body 5-7 | 3 two faces 2-3 | 4 front door 5-6 | 5 rules 2-3 | 6 checks 1-2. Each job names the
-note it should prevent and is judged on the next film.
+## Order of work (likely cost, % of a week)
+1 three looks 1-2 | 2 the bending body for everyone 4-6 | 3 traced faces, two new people 2-3 | 4 library of moves 4-6 | 5 front door and one
+engine 5-6 | 6 one-page rules, fewer checks 3-5. A topical film never waits: it uses what is ready.
+
+## Where each numbered improvement lives (plan number: code)
+- 1-12 seeing: sheet, seeing (watch), NEW same-thing sheet, NEW sound strip, look, phonelook, compare, seeing (retire 4 views), hooks/limits,
+  critique + critbench, castjudge, nametest
+- 13-29 faces: wikifetch, whophotos, likeness, facepick, facehouse*, people_parts, turnhead + people_turned, turnhead (tip), eyekit + eyesread,
+  glasses in facehouse, beardkit, agelines, mouths + faces, people_famous, disguise + patriots5_cast, lying_flat, casting rule in methods.md
+- 30-34 hair: hair3d, hairfit, bob3d + hair3d long and tied, hairpractice, people.crowd_person
+- 35-51 bodies: body + views* + limbs + figure -> dancer; bodyshape; people WOMAN_*; hands3d; solid_seat + sitting*; lying*; leanout,
+  stepup; patriots5_tower; truesize; posegallery; model_body, mhuman, rig; people_before
+- 52-59 clothes: people (real suit), people_work, gown + cloth, NEW coats and skirts, people_heroes, people_hats + santa_hat, collars, garmentcheck
+- 60-80 movement: methods, moveplan, moves (gaits, front_run), actingset, moves.word_beat, dance_moves, NEW falls, pounce + attack, touching,
+  coplifting_grab, grips + held3d, vetoed props, moveplan.rest_on, crowdpath, unison, listening, filmkit.shifts, figure.anticipate, DRAW_FPS
+- 81-89: mounts + learn/horse-gallop, wolf, whale + dwp_screen, gta_cars, walking_boat + coaster, fxsprites + flashes, props
+- 90-101 places: places*, commons_set, plan, sizes, benchmark, propsheet, lightcheck, sets
+- 102-107 framing: staging, focus, autolook, camfeel, appsafe, cover + world
+- 108-118 planning: beat-sheet-template, handover log, planning, ledger estimate, methods, rough, staging, NEW moving board, best-practice 1.4
+- 119-132 acting and sound: actingset, acting, NEW blind reading, movesize, headlife, audiokit, voices + takes, words, mouths, musiccheck,
+  mossad_audio, subtitles, swearcheck
+- 133-150 engine: satire_template, film_engine, house_look + paperlook, houseline + ink, framestore, splice, hook_text (the words are Sam's), finish,
+  freeze + frozen, people_before, catalogue, page + touch + fn
+- 151-167 checks: preflight, ready, humancheck, handcheck + posecheck, clipcheck, popcheck, blankcheck, permanence, movesize, readtime, unison,
+  levelcheck + lightcheck, fixcheck, waivers, kittests*, kitstamps, checkaudit
+- 168-180 process: round, fix-pack.md, handover, hooks/chainguard, branches + hooks/setup.sh, ledger auto, propose, override, next-jobs.md
+- 181-195: CLAUDE.md, film-quality-rules, job-packs, satire + preflight + figure-rig (contradictions above), hooks/costwatch, ledger, hooks,
+  toolhealth, modelguard (194 is now "Opus only"), git history and animations/
+- 200-203: source/blocks_look.py (trial), the test scene (trial), blocks_moves smears (trial), three jobs in notes/building-blocks.md
+- 196-199: story/metrics.md
 
 ## Leave alone
 Message saver, finish.py, captions, words.py timing, paper look, drawing speed, kit list search, hair3d, propsheet, places, room plan,
