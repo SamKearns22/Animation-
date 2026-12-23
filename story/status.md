@@ -1,3 +1,7 @@
+Human body kit (Sam, 23 Dec): faces passed in the house style; the job is planned from the neck down (notes/body-kit.md).
+Next: Opus chat 1 builds neck, shoulders, torso, arms, legs and feet, then one sheet and clip to Sam.
+Needs Sam: head size (1 as now, 2 smaller); whether Dumbsday V2's next draft waits for the kit.
+
 Dumbsday V2 (22 Dec): the original is locked; V2 has its own files and draws the same so far.
 Next: Opus chat 2 builds the seven improvements into the shared tools and sends a gentler Thor and Steve sheet; then the V2 animatic.
 Needs Sam: his pick on the Thor and Steve sheet when it comes.

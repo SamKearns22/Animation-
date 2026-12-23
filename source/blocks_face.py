@@ -560,6 +560,21 @@ class Draw:
         return o
 
     # -- drawn curves
+    def lay(self, q, up=1.0):
+        """A wrinkle or crease laid on the skin. Traced from the front, a line near the edge of the face runs down the steep side of the cheek, so
+        on a turned head it stretched back towards the ear and wobbled (Sam, 23 Dec: "Farage's lines look strange when his head is turned"). In
+        the house finish the side nearest us keeps the line's own drawn length, and every line rides a smooth curve, not each bump of the skin."""
+        F = self.F; q = np.asarray(q, float)
+        if not self.hs or not self.yaw:
+            return F.on_skin(q, up)
+        x, y = q[:, 0], q[:, 1]; z = F.Z(x, y)
+        lim = .56 * F.hw(np.clip(y, F.y0, F.y1)); over = np.maximum(np.abs(x) - lim, 0); near = x * self.yaw < 0
+        flat = F.Z(np.sign(x) * lim, y) - .45 * over
+        z = np.where(near & (over > 0), np.maximum(z, flat), z)
+        n = len(z); k = np.exp(-.5 * (np.arange(-n, n + 1) / max(2., n / 6)) ** 2)
+        a, b = np.polyfit(np.arange(n), z, 1); r = z - (a * np.arange(n) + b); r = np.convolve(r, k)[n:2 * n] / np.convolve(np.ones(n), k)[n:2 * n]
+        return pushed(np.c_[q, np.maximum(a * np.arange(n) + b + r, z - 1.5) + up + 1.5], self.P.get('push', []))
+
     def seen(self, T, tol=9, ids=None):
         """Which points of a turned curve are not hidden."""
         r = RES; h, w = self.D.shape
@@ -646,12 +661,16 @@ class Draw:
                     self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
         for sh in P.get('shine', []):
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
+        self.hairlines = np.zeros((int(self.box[3] - self.box[1]), int(self.box[2] - self.box[0])), np.uint8)
         for n, st in enumerate(P.get('strands', [])):
             sides = (-1, 1) if st.get('side') else (0,)
             for sd in sides:
                 if st.get('only') and sd != st['only']:
                     continue
-                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
+                X = self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd)
+                if self.hs and 'face' not in st and self.crosses(X, (self.F.normal, .42 if not sd else .74)):
+                    continue
+                self.stroke(X, st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
         if P.get('beard_strokes'):
             bm = self.mask([BEARD])
             for q in P['beard_strokes']:
@@ -677,6 +696,11 @@ class Draw:
 
     def nose_edge(self, skin, lw):
         """The nose (or lips, brow) standing out against what is behind it."""
+        if self.hs:
+            X = self.nose_line()
+            if X is not None:
+                self.stroke(X, 2.3, INK, (.4, .9), clip=skin, seen=False)
+            return
         s = np.isin(self.N, (SKIN,)); D = np.where(s, self.D, 9999).astype(np.float32)
         far = cv2.erode(D, np.ones((3, 3), np.uint8))
         inn = cv2.erode(s.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=3) > 0
@@ -687,6 +711,40 @@ class Draw:
                 j[l == i] = False
         f = self.field(j, 1.1)
         self.paint(np.clip((f - .22) * 5, 0, 1), INK)
+
+    def nose_line(self):
+        """House finish: the far edge of a turned nose as ONE pen line (found on the head itself, height by height; before, it was picked out of the
+        depth picture and broke into dashes). None when the nose hides nothing: facing us, or so far round that its edge is the face's own."""
+        if abs(self.yaw) < 8:
+            return None
+        F, sg = self.F, np.sign(self.yaw); mid = F.P['mouth_y']; ys = np.linspace(-14, mid - 18, 70); xs = np.linspace(-60, 104, 165) * sg
+        Y, X = np.meshgrid(ys, xs, indexing='ij'); S = F.on_skin(np.c_[X.ravel(), Y.ravel()], .5); T = self.turn(S); px = (T[:, 0] * sg).reshape(X.shape)
+        i = np.argmax(np.where(np.abs(X) <= 34, px, -999), 1); r = np.arange(len(ys)); top = px[r, i]
+        cheek = np.where((X * sg > 36) & (np.abs(X) < .97 * F.hw(Y)), px, -999).max(1)                     # how far the cheek beyond it reaches
+        behind = np.array([top[j] - px[j, i[j]:i[j] + 40].min() for j in r]); ok = (behind > 1.2) & (cheek > top + 2.0)
+        run, best, a = 0, (0, 0), 0
+        for j in range(len(ok) + 1):
+            if j < len(ok) and ok[j]:
+                run += 1
+            else:
+                best = max(best, (run, j - run)); run = 0
+        n, a = best
+        if n < 12:
+            return None
+        C = S.reshape(*X.shape, 3)[r, i][a:a + n]; k = np.exp(-.5 * (np.arange(-9, 10) / 3.5) ** 2); k /= k.sum()
+        return np.stack([np.convolve(np.pad(C[:, c], 9, mode='reflect', reflect_type='odd'), k, 'valid') for c in range(3)], 1)
+
+    def crosses(self, X, facing, tol=12):
+        """House finish: would this hair line run over one already drawn? (Front and side lines crossed in little Xs on a turned head.)"""
+        T = self.turn(X); k = self.seen(T, tol) & ((facing[0] @ self.R.T)[:, 2] > facing[1])
+        if k.sum() < 3:
+            return False
+        q = np.round((T[k][:, :2] - [self.box[0], self.box[1]])).astype(np.int32); m = np.zeros((int(self.box[3] - self.box[1]), int(self.box[2] - self.box[0])), np.uint8)
+        cv2.polylines(m, [q], False, 1, 5)
+        if (m & self.hairlines).any():
+            return True
+        self.hairlines |= m
+        return False
 
     # -- the face's own drawing
     def features(self, skin, face):
@@ -701,7 +759,7 @@ class Draw:
                 q = q + np.c_[np.sign(q[:, 0]) * ex.get('smile', 0) * 5, -ex.get('smile', 0) * 3 * np.ones(len(q))]
             if ln.get('brow'):
                 q[:, 1] -= ex.get('brow', 0) * 8
-            self.stroke(F.on_skin(q), ln.get('w', 1.8), ln.get('c', line), ln.get('ends', (.2, .2)), clip=face, a=ln.get('a', 1), belly=ln.get('belly', 0))
+            self.stroke(self.lay(q), ln.get('w', 1.8), ln.get('c', line), ln.get('ends', (.2, .2)), clip=face, a=ln.get('a', 1), belly=ln.get('belly', 0))
         for x, y, r in P.get('dots', []):                         # freckles, a mole: flat
             t = np.linspace(0, 2 * np.pi, 14); self.poly(F.on_skin(np.c_[x + r * np.cos(t), y + r * np.sin(t)]), c.get('dot', c['shade']), skin)
         for s, sg in (('R', -1), ('L', 1)):
@@ -709,7 +767,14 @@ class Draw:
         for n in P['nose'].get('fill', []):
             self.poly(F.on_skin(smooth(n, 40, True)), c.get('nostril', (70, 35, 35)), skin)
         for n in P['nose']['lines']:
-            self.stroke(F.on_skin(smooth(n['p'], 44)), n.get('w', 2.3), n.get('c', INK), n.get('ends', (.25, .25)), clip=skin, a=n.get('a', 1), belly=n.get('belly', 0))
+            if self.hs and abs(self.yaw) >= 8 and n['p'][0][1] < 20 and n['p'][0][0] * self.yaw > 0:
+                continue                                          # the bridge line of the far side: the nose's own edge is drawn instead
+            X = F.on_skin(smooth(n['p'], 44)); see = True
+            if self.hs and X[:, 0].mean() * self.yaw > 0 and abs(X[:, 0].mean()) > 14:      # the far nostril's wing: whole or not at all, never dashes
+                if self.seen(self.turn(X)).mean() < .7:
+                    continue
+                see = False
+            self.stroke(X, n.get('w', 2.3), n.get('c', INK), n.get('ends', (.25, .25)), clip=skin, a=n.get('a', 1), belly=n.get('belly', 0), seen=see)
         self.mouth(skin if P.get('beard', {}).get('foot') else face)
         for s, sg in (('R', -1), ('L', 1)):
             self.brow(P['brows'][s], sg, skin)
@@ -748,7 +813,7 @@ class Draw:
             self.stroke(F.on_skin(smooth(q + [0, float(d[0])], 12)), 2.0, INK, (1, .2), clip=clip)
         for ln in e.get('crease', []):
             k = smooth(ln['p'], 40)
-            self.stroke(F.on_skin(k + [0, (1 - min(op, 1.3)) * ln.get('go', 4)]), ln.get('w', 1.6), ln.get('c', c.get('line', INK)), clip=clip, a=ln.get('a', 1))
+            self.stroke(self.lay(k + [0, (1 - min(op, 1.3)) * ln.get('go', 4)]), ln.get('w', 1.6), ln.get('c', c.get('line', INK)), clip=clip, a=ln.get('a', 1))
 
     @staticmethod
     def _less(clip, m):

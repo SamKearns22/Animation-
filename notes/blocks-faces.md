@@ -6,7 +6,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
 - **Done:** the whole brief, in one chat (session_01J1JB7Xyyrh371uWEubS92j): six people, turned, expressions, speech, small size, clip, old tool beside. Results: notes/blocks/results-B.md.
 - **Done, 23 Dec:** the house finish and six new heads, passed by Sam (below).
-- **Next:** Sam's Y to the joining job. Then: join the heads to the bodies, tidy hair ends, a kittest, then one real cast.
+- **Next:** the human body kit, notes/body-kit.md (Sam, 23 Dec). Its stage 1: join the heads to the bodies, tidy hair ends, a kittest, then one real cast.
 - **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
 - **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/audit-22-dec.md, the faces evidence only.
 - **Open rule requests:** none
@@ -19,7 +19,7 @@ style despite the quality improvements, which is more deadpan, a little flatter,
 On the house-finish heads (notes/blocks/faces/7-house-style-six.jpg, 8-house-style-talking.mp4): **"Okay. That is very very good."** So: `P = dict(house=True, ...)` in every trace; the first trial's finish is retired.
 - **What made it look AI:** blushed cheeks, a ring, shine and sparkle in the eye, lashes, lid shadow, brow hairs, two-tone rimmed lips, shiny hair, thick lines that swell, wide eyes, a push on everything.
 - **The house finish** (`blocks_face.house`): thin even line, one flat colour a shape, plain iris and pupil, lids a little lower, push halved, resting face deadpan. The likeness is all in the traced shapes.
-- **Practise on these from now on (Sam, 23 Dec):** Andy Burnham, Kemi Badenoch, Nigel Farage, Thor, Harry Potter, Ron. Harry and Ron are the **HBO series'** ("as that's the one we will likely parody").
+- **Practise on these from now on (Sam, 23 Dec):** Andy Burnham, Kemi Badenoch, Nigel Farage, Thor, Harry Potter, Ron, and The Patriot (added later that day; no new-style head yet). Harry and Ron are the **HBO series'** ("as that's the one we will likely parody").
 - `profile`, `both`, `skull`, `suit`, `uniform` start a trace quickly; HBO photos came from the Harry Potter Wiki's image search (harrypotter.fandom.com/api.php), which answers when Wikimedia does not.
 - Not done: joined to the bodies; no blind name test on these six; expressions looked at only in the talking clip.
 
