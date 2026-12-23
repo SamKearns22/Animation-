@@ -256,6 +256,8 @@ def _mood(sp, f):
 def _rest(p, f, L, sp, fx, my, lip):
     """The resting lips, carrying the film's own smile and smirk (sp; before 29 Nov smile was forced to 0, so a
     turned kit face's closed mouth never changed: Sam's "static lips", Disgraced)."""
+    if abs(f.s) > 0.98 and TH.side_lips(p, f, L, sp, lip):
+        return
     FA.lips(p, f, L, dict(sp, smile=sp.get('smile', 0.0), mouth='rest'), lip, (fx, my - 6))
 
 

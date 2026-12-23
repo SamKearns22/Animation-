@@ -430,7 +430,7 @@ def _torso_cloth(img, p, sp, view, seated=False):
         if not sp.get('neck_off'):
             # its sides run on up under the head (were cut flat at -80: the top corners showed as hooks under a
             # rounded jaw; face tool chat 12, Sam: "very strange bumps ... Kemi's chin")
-            p.poly([(-26.2, -130), (36.7, -130), (46, 10), (-20, 10)], sp.get('neck_c', skin), INK, 2.6)
+            p.poly([(-56, -108), (36, -130), (42, 10), (-60, 10)], sp.get('neck_c', skin), INK, 2.6)
         # Fitted (face tool chat 12, Sam: the clothes "look like they are coming forward and out, like a ridge, rather
         # than fitting"): the shoulders one soft slope round into the arms (were a flat roof with square corners), the
         # near side's hard-edged shadow panel and seam line gone (they read as a box's side plane).
@@ -503,7 +503,7 @@ def _torso_cloth(img, p, sp, view, seated=False):
             p.poly([(o - 34, -4), (o + 30, -4), (o + 18, 46), (o, 62), (o - 22, 46)], skin, INK, 2.0)
         elif 'vest_c' not in sp:                  # bare tops (vest, tank): no neckline at all (Sam, GTA chat 9)
             p.line(oval(o - 4, -2, 40, 18, 20, 0.2, math.pi - 0.2), INK, 2.4)
-        _bare_neck(p, sp, [(-22.2, -40), (40.3, -40), (45.2, -4), (-20.5, -4)],   # after the neckline
+        _bare_neck(p, sp, [(-57.4, -40), (38.1, -40), (41.4, -4), (-59.6, -4)],   # after the neckline
                    opening=(o - 34, o + 30) if out == 'dress' else None)
         if sp.get('rosette'):
             p.ell(o - 70, 120, 20, 20, (40, 156, 72), INK, 2.4)
@@ -517,7 +517,7 @@ def _torso_cloth(img, p, sp, view, seated=False):
         d = 0.6 * sw
         if not sp.get('neck_off'):   # its back at -44 (was -26: so thin and far forward that the skull's base ran
             #                          down to the chin in one slant: the long hanging jaw, Commons note 20, 21 Dec)
-            p.poly([(-42, -90), (24, -80), (34, 8), (-36, 8)], sp.get('neck_c', skin), INK, 2.6)
+            p.poly([(-54, -90), (42, -80), (42, 8), (-52, 8)], sp.get('neck_c', skin), INK, 2.6)
         body = torso_outline(sp, view, bottom)
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
@@ -541,7 +541,7 @@ def _torso_cloth(img, p, sp, view, seated=False):
             vee = open_curve([(8, -7), (18, 14), (fx(44) - 14, 40), (fx(56) - 1, 56)], 4)
             p.poly(vee + [(fx(40), 40), (fx(20), 20), (fx(4), 4), (fx(-4) - 4, -6)], skin, None)
             p.line(vee, INK, 2.2)
-        _bare_neck(p, sp, [(-28.5, -40), (28.5, -40), (32.6, -5), (-29.5, -5)], front_flare=False,   # after it
+        _bare_neck(p, sp, [(-53, -40), (42, -40), (42, -5), (-52.2, -5)], front_flare=False,   # after it
                    opening=(8, 60) if out == 'dress' else None)
         if out == 'dress' and B.skin_foot(sp):    # the throat runs on into the chest's line in one curve (it met
             fx = lambda y: (_span(body, y) or (0, 40))[1]                 # noqa: E731  the dress's top a step out)
@@ -831,6 +831,9 @@ def _span(pts, y):
     return (min(xs), max(xs)) if len(xs) >= 2 else None
 
 
+NECK_WRAP = {'side': (-57.0, 47.0), 'three': (-66.0, 43.0)}   # views_d.TIP_NECK and the cloth's own thickness
+
+
 class WrapPen:
     """A pen that draws a piece designed on the FRONT torso (or, face='back', on the back as seen from behind) round
     the turned torso: each point of the front goes round a body whose edges are the turned torso's own outline
@@ -867,6 +870,10 @@ class WrapPen:
             if sp_ is None:
                 sp_ = (-40.0, 40.0)
             lo, hi = sp_
+            if self.view in NECK_WRAP:                # round the neck itself, as wide as it is drawn (Patriot Christmas
+                k = min(1.0, max(0.0, (12.0 - y) / 18.0))   # note 6: scarves and hoods stood inside the real neck)
+                a, b = NECK_WRAP[self.view]
+                lo, hi = lo + (min(lo, a) - lo) * k, hi + (max(hi, b) - hi) * k
             c, r = (lo + hi) / 2, max(1.0, (hi - lo) / 2)
             if self.view == 'side':
                 psi = None
@@ -885,14 +892,23 @@ class WrapPen:
             n, e, sg = (x, hi, 1.0) if self.face == 'front' else (-x, lo, -1.0)
             W = self.width(y)
             if n >= -40:                              # the middle: a strip inside the edge, as the house's side tie
-                return e + sg * (-10 + 0.5 * n), n < 22
-            return c + (e - sg * 30 - c) * max(0.0, n + W) / max(1.0, W - 40), True   # out to the side seam (mid body)
+                X = e + sg * (-10 + 0.5 * n)
+            else:
+                X = c + (e - sg * 30 - c) * max(0.0, n + W) / max(1.0, W - 40)   # out to the side seam (mid body)
+            k = min(1.0, max(0.0, (12.0 - y) / 18.0))
+            if k:                                     # round the neck it is a round thing: its near side at the neck's
+                X += (c + sg * r * math.sqrt(1.0 - u * u) - X) * k   # middle, both halves of the front meeting at the
+            return X, n < 22                          # throat (a collar's far corner stood up there as a spike)
         th = math.asin(u) if self.face == 'front' else math.pi + math.asin(u)
         a = th + psi
+        k = min(1.0, max(0.0, (12.0 - y) / 18.0)) if self.view == 'three' and self.face == 'front' else 0.0
+        if k and th < 0:                              # round the neck, cloth goes on round to its near edge (Patriot
+            a += ((-math.pi / 2 + (th + math.pi / 2) * (math.pi / 2 + psi) / (math.pi / 2)) - a) * k   # Christmas note 8)
         a = math.atan2(math.sin(a), math.cos(a))
         seen = math.cos(a) >= -1e-6
         a = max(-math.pi / 2, min(math.pi / 2, a))
-        return c + r * math.sin(a), seen
+        off = max(0.0, abs(x) - self.width(y)) * k * 0.6   # what is drawn wider than the neck stands off it (a hood lying
+        return c + r * math.sin(a) + math.copysign(off, x), seen   # on the shoulders, a scarf), never a spike up its edge
 
     def _at(self, x, y):
         X, seen = self.map(x, y)
@@ -905,6 +921,10 @@ class WrapPen:
         if len(pts) < 2:
             return [], False
         out, any_seen = [], False
+        if self.view == 'side' and min(y for _, y in pts) < 6.0:
+            pts = self._near_half(pts, closed)
+            if len(pts) < 2:
+                return [], False
         for (x0, y0), (x1, y1) in zip(pts, pts[1:] + (pts[:1] if closed else [])):
             n = max(1, int(math.hypot(x1 - x0, y1 - y0) / self.STEP))
             for i in range(n):
@@ -916,6 +936,27 @@ class WrapPen:
             out.append(q)
             any_seen |= seen
         return out, any_seen
+
+    def _near_half(self, pts, closed):
+        """Side on, a piece round the neck cut at the throat (or the back's middle): its far half is behind the near one,
+        never folded over it (Patriot Christmas note 6). Below the neck the cut eases to the middle strip's own edge."""
+        sg = 1.0 if self.face == 'front' else -1.0
+        past = lambda q: sg * q[0] - 20.0 * (1.0 - min(1.0, max(0.0, (12.0 - q[1]) / 18.0)))     # noqa: E731
+        fine = []
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + (pts[:1] if closed else [])):
+            n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 4.0))
+            fine += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+        if not closed:
+            return [q for q in fine + [pts[-1]] if past(q) <= 0.0]
+        out = []
+        for a, b in zip(fine, fine[1:] + fine[:1]):
+            ga, gb = past(a), past(b)
+            if ga <= 0.0:
+                out.append(a)
+            if (ga <= 0.0) != (gb <= 0.0):
+                k = ga / (ga - gb)
+                out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+        return out
 
     def poly(self, pts, fill, line=INK, lw=4):
         q, seen = self._pts(pts, True)

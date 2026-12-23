@@ -5,7 +5,7 @@
 
 # santa: Santa (Sam's agreed sheet: stout, sixties, a real full white beard, red suit and hat; kind, tired, professional)
 head: house invented-santa, hair back, look detail
-house: iris_r 0.78, pupil_r 0.4, eye_scale 1.1, brow_thick 0.075, brow_up -0.02, lid 0.1
+house: cut crop, iris_r 0.78, pupil_r 0.4, eye_scale 1.1, brow_thick 0.075, brow_up -0.02, lid 0.1
 beard: santa 250 249 245
 body: 1.76 m, shoulders 178, neck 1.2, hem 548, build heavy, arms 38, legs 1.1, man
 skin: 238 186 164
@@ -26,7 +26,7 @@ extras: elf tunic, elf sleeves, elf hat
 
 # mum1: a mum in the queue (forties, tired, shopping)
 body: 1.66 m, shoulders 142, head 62 x 94, neck 0.9, hem 520, build woman, arms 30, legs 1.0, woman
-skin: 240 204 182 | hair: long, 176 132 78
+skin: 240 204 182 | hair: long, 176 132 78, cut long_b
 face: jaw_wide -, eye_size 0.02, lip_low +
 eyes: 90 110 130 | lips: 190 112 106 | brows: 132 96 58, width 3.6, thick 0.045
 rest smile: -0.4

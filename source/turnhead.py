@@ -39,7 +39,7 @@ from ink import INK, curve, open_curve, oval
 LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
 PRIOR = [None]                              # R6: this head's hair drawn so far (full-frame mask): hair meeting it is one mass
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
-NECK = {'three': (-24, 40), 'side': (-44, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
+NECK = {'three': (-60, 40), 'side': (-56, 40), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
 
 
 # ------------------------------------------------------------------------------------------------ rings
@@ -112,7 +112,7 @@ class TurnFace:
         psi = np.asarray(psi, float)
         r = np.radians(psi)
         a, zf, zb = self.a(v), _interp(self.prof['front'], v), _interp(self.prof['back'], v)
-        pw = PLAN3 if self.three else _interp(self.prof['point'], v)
+        pw = _interp(PLAN3, v) if self.three else _interp(self.prof['point'], v)
         cs = np.cos(r)
         x = a * np.sin(r)
         if 'back_w' in self.prof:                  # behind the ears at jaw height it is the neck, not the jaw's width
@@ -428,7 +428,7 @@ def silhouette(f, step=0.01):
 CHIN_ROUND = 0.03       # R6: the side-on outline smoothed this much (face heights): the chin's corner rounds
 
 
-NAPE_V, JAW_ANGLE = 0.6, (0.82, -0.10)   # side on: no ink from the nape to the jaw's corner (v, z) over the neck
+NAPE_V, JAW_ANGLE = 0.68, (0.84, 0.10)   # side on: no ink from the nape to the jaw's corner (v, z) over the neck
 TIP_PIVOT = (0.85, -0.15)   # (v, z) the tipped head turns about: behind and below the ear, the top of the neck
 #                             (photos, notes/learn/head-tip: tipped about 33 degrees down the ear rose about 0.2 face
 #                             heights over the eyes; tipped well back, 40-50, it fell 0.3-0.45 under them; this pivot
@@ -597,11 +597,11 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
     if not ink:
         return poly
     n0, n1 = NECK.get(view, (0, 0))
-    hx = f.hx
+    hx, vj = f.hx, jaw_row(f)
 
     def inked(q):
         x, y, v, part = q
-        if view == 'side' and NAPE_V < v < JAW_ANGLE[0] and hx + n0 + 2 <= x <= hx + JAW_ANGLE[1] * H:
+        if view == 'side' and NAPE_V < v < vj and hx + n0 + 2 <= x <= hx + JAW_ANGLE[1] * H:
             return False                           # side on, the skull's base flows into the neck's back with no
         #                                            line; the jaw's line starts at its corner below the ear (note 20)
         if view in ('three', 'side') or v < 0.8:      # side on, the jaw overhangs the neck and the nape meets it
@@ -620,7 +620,53 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
             run = []
     if len(run) > 1:
         p.line(run, INK, lw)
+    if view == 'side':                             # the jaw's back edge, from under the lobe down to its corner
+        p.line(open_curve(jaw_back(f), 4), INK, lw)
     return poly
+
+
+JAW_BACK = ((0.66, -0.035), (0.72, -0.015), (0.78, 0.035))     # (v, z): the jaw's back edge under the ear; it joins the
+#                                              outline at the corner (the template's back rows from there on)
+
+
+def side_lips(p, f, L, sp, lip_c):
+    """The closed lips side on: the two lips on the profile's own edge, tapering back to the corner, one soft line between
+    (Patriot Christmas note 6: the front's lips squashed there came out as a torn wedge). False: not a plain closed mouth."""
+    import faces as FA
+    if sp.get('jaw', 0.0) > 0 or sp.get('smirk'):
+        return False
+    l0, l13, l17 = L['lip0'], L['lip13'], L['lip17']
+    k = sp.get('lip_scale') or 1.0
+    l0, l17 = l13 - (l13 - l0) * k, l13 + (l17 - l13) * k
+    cn = max(-FA.CORNERS_TOP, min(FA.CORNERS_TOP, sp.get('corners', 0.0))) * FA.CORNERS_UP
+    e = lambda v, dz=0.0: f.at(0.0, v, dz)                                              # noqa: E731
+    X, Y, _ = f.screen3(0.0, l13, f.front_z(0.0, l13) - 0.105 - 0.02 * max(0.0, sp.get('corners', 0.0)))
+    c = (f.cx + X * H, f.top + (Y - 0.004 * sp.get('smile', 0.0) - cn) * H)
+    m = e(l13, -0.012)
+    line = open_curve([c, ((c[0] + m[0]) / 2, (c[1] + m[1]) / 2 + (1.0 + cn * 30)), m], 5)
+    up = open_curve([m, e(l13 - (l13 - l0) * 0.35, 0.004), e(l0 + 0.004, -0.006)], 4)
+    lo = open_curve([m, e(l13 + (l17 - l13) * 0.45, 0.006), e(l17 - 0.008, -0.012)], 4)
+    p.poly(line + up + [((c[0] + up[-1][0]) / 2, (c[1] + up[-1][1]) / 2 + 1.0)], FA.dk(lip_c, 0.86), INK, 1.3)
+    p.poly(line + lo + [((c[0] + lo[-1][0]) / 2, (c[1] + lo[-1][1]) / 2 + 1.5)], lip_c, INK, 1.3)
+    p.line(line, INK, 2.4)
+    return True
+
+
+def jaw_row(f):
+    """The row of this face's jaw corner: where the back's line reaches JAW_ANGLE's depth."""
+    return next((v for v, z in sorted(f.prof['back']) if v > NAPE_V - 0.1 and z >= JAW_ANGLE[1] - 0.005), JAW_ANGLE[0])
+
+
+def jaw_back(f):
+    """The near jaw's back edge on screen: from the ear's lobe down to its corner, on into the underside's first bit
+    (Patriot Christmas notes 6 and 8: the jaw ran on into the neck with no corner under the ear)."""
+    vj = jaw_row(f)                                # the corner's own row on this face (fitted moves the rows)
+    rows = [(vj + v - JAW_ANGLE[0], z) for v, z in JAW_BACK] + [(v, max(0.0, _interp(f.prof['back'], v))) for v in (vj, vj + 0.05)]
+    out = []
+    for v, z in rows:
+        X, Y, _ = f.screen3(-f.a(v), v + f.jaw_dy(0, v, -90.0), z)
+        out.append((f.cx + X * H, f.top + Y * H))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ features
@@ -1066,6 +1112,10 @@ def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0, v_end=None, ends=None
     # chat 9: the body's own neck from behind (views.back_neck: thick, flaring into the shoulders), the same edge
     ys = [y0 + (y1 - y0) * k / 8 for k in range(9)]
     left = [(hx - V.back_neck(y, nw), y) for y in ys]
+    if view == 'three_back':                          # the skull's base flows into the neck in one hollow curve (Patriot
+        near = [(q[1], q[0]) for q in silhouette(f, 0.02) if q[3] == 'near']   # Christmas note 6: it ended in a nub beside it)
+        gap = max(0.0, left[0][0] - min(near, key=lambda q: abs(q[0] - y0))[1])
+        left = [(x - gap * max(0.0, 1 - (y - y0) / (0.7 * (y1 - y0))) ** 2, y) for x, y in left]
     right = [(hx + V.back_neck(y, nw), y) for y in ys]
     p.poly(left + right[::-1], skin, None)
     if ends:                                          # R6: each edge on down to the collar's line at its side
@@ -1096,21 +1146,27 @@ def dense(uv, step=0.01):
 # eye and brow hidden (k < 0.3), the far cheek a hollow line under the cheekbone. Now the cartoon three-quarter: 30
 # degrees, a flat face plan (PLAN3, not the muzzle's point: full cheeks), the far eye and brow shown while they face us at all (KFAR),
 # narrowed but never under half (KMIN). Side and behind keep their old plan and pixels (kittest turned_heads_for_anyone).
-KFAR, KMIN, PLAN3 = 0.05, 0.5, 0.5   # three-quarter only: far eye shown from, narrowed to, the face's plan
-YAW = {'three': 30, 'side': 90, 'three_back': 135, 'back': 180}
+KFAR, KMIN = 0.05, 0.5   # three-quarter only: far eye shown from, narrowed to, the face's plan
+# Patriot Christmas note 8 (23 Dec): the plan by rows, so the far side reads brow, eye hollow, cheekbone, then in to
+# the chin (it was one straight line), and the skull turned 36 degrees so it rounds out behind the near ear.
+PLAN3 = [(-0.42, 0.9), (0.0, 0.75), (0.24, 0.62), (0.36, 0.85), (0.50, 0.58), (0.64, 0.7), (0.80, 0.9), (1.06, 1.0)]
+YAW = {'three': 36, 'side': 90, 'three_back': 135, 'back': 180}
 
 # The standard head (Vance's, measured for Ad-Vanced Notice note 44: 1.15 face heights deep, brow to the back of the
 # skull, the ear at its middle), at the rows of his own front layout. fitted() moves it to anyone else's rows.
 TEMPLATE = dict(
-    front=[(-0.42, -0.08), (-0.38, 0.1), (-0.3, 0.22), (-0.2, 0.31), (-0.1, 0.37), (0.0, 0.42), (0.15, 0.46),
-           (0.265, 0.495), (0.34, 0.445), (0.45, 0.46), (0.552, 0.47), (0.62, 0.49), (0.65, 0.475), (0.70, 0.485),
-           (0.76, 0.44), (0.84, 0.455), (0.92, 0.47), (0.97, 0.44), (1.0, 0.40), (1.06, 0.30)],
-    back=[(-0.42, -0.08), (-0.38, -0.28), (-0.3, -0.39), (-0.2, -0.47), (-0.1, -0.52), (0.0, -0.55), (0.15, -0.57),
-          (0.3, -0.56), (0.45, -0.5), (0.55, -0.44), (0.6, -0.39), (0.64, -0.31), (0.68, -0.24), (0.74, -0.17),
-          (0.8, -0.12), (0.86, -0.07), (0.91, 0.02), (0.96, 0.13), (1.01, 0.24), (1.06, 0.31)],
-    # (Commons note 20, Sam's Y 21 Dec, every turned head: the skull's base curves in to the neck's back by the nape,
-    # the jaw's corner JAW_ANGLE below the ear, its underside forward to the chin; it ran down from behind the ear to
-    # the chin in one slant, a long hanging jaw with no underside)
+    front=[(-0.42, -0.02), (-0.415, 0.08), (-0.40, 0.165), (-0.36, 0.285), (-0.3, 0.385), (-0.2, 0.485), (-0.1, 0.545), (0.0, 0.58),
+           (0.12, 0.605), (0.2, 0.62), (0.265, 0.63), (0.34, 0.565), (0.45, 0.575), (0.552, 0.59), (0.62, 0.615),
+           (0.65, 0.60), (0.70, 0.61), (0.76, 0.56), (0.84, 0.575), (0.92, 0.585), (0.97, 0.56), (1.0, 0.525),
+           (1.06, 0.42)],
+    back=[(-0.42, -0.02), (-0.415, -0.11), (-0.40, -0.195), (-0.36, -0.31), (-0.3, -0.41), (-0.2, -0.505), (-0.1, -0.56), (0.0, -0.59),
+          (0.12, -0.60), (0.24, -0.59), (0.36, -0.555), (0.46, -0.50), (0.55, -0.43), (0.63, -0.365), (0.70, -0.32),
+          (0.74, -0.27), (0.78, -0.10), (0.81, 0.02), (0.84, 0.10), (0.90, 0.195), (0.96, 0.285), (1.01, 0.355),
+          (1.06, 0.42)],
+    # (Patriot Christmas notes 6 and 8, Sam 23 Dec, every turned head; measured on two men photographed side on AND
+    # front on, notes/learn/back-head/refs 06 and 07: brow to the back of the skull 1.25 face heights, the ear at its
+    # middle; the forehead leans back 10 to 15 degrees; the skull is fullest at brow height and rounds in to the nape
+    # at the ear lobe; the jaw's corner sits under and just in front of the lobe, its underside running up to the chin)
     crown=[(-0.43, 0.000), (-0.425, 0.088), (-0.415, 0.138), (-0.4, 0.182), (-0.38, 0.222), (-0.36, 0.252),
            (-0.32, 0.296), (-0.28, 0.326), (-0.24, 0.348), (-0.2, 0.365), (-0.15, 0.379), (-0.1, 0.387),
            (-0.05, 0.391), (0.0, 0.392)],   # a round dome to the temples' width
@@ -1220,7 +1276,7 @@ def draw_head(img, p, sp, t, view, hx, hy):
         fm, Lm = mouth_frame(f, L, sp.get('corners', 0.0))   # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
         rest = lambda: P.mouth(p, fm, Lm, sp, fx, my)        # noqa: E731    the mouths when they're closed";
         m = sp.get('mouth', 'rest')
-        if view == 'side' and isinstance(m, str) and m.startswith('v:') and m != 'v:rest':   # 22 Dec (commons v2):
+        if view == 'side':   # 22 Dec (commons v2):
             inside(img, p, head, lambda pen: mouth(pen, f, L, sp, P.lip_c, rest))   # side on, a talking shape stops at
         else:                                                 # the lips' own edge (half of it hung in the air)
             mouth(p, f, L, sp, P.lip_c, rest)
