@@ -7,6 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 CW,CH,TALL=int(os.environ.get('CW',300)),int(os.environ.get('CH',620)),float(os.environ.get('TALL',2.05))
 DRESS=dict(two_piece=dict(shirt=(240,241,244),tie=(110,36,54)),robe=dict(robe=(30,28,33),top=(58,38,50)),bomber={k:v for k,v in B.CAST['patriot'].items() if k in('sleeve','top','legs')},armour={k:v for k,v in B.CAST['thor'].items() if k in('cape','metal','top','legs','shoe')})
 def who_in(w,wear):
+    if wear in ('bomber','armour'): assert not w.startswith(('boy','girl')), "The Patriot's jacket and Thor's armour are theirs: never on a child, not even as a test (Sam, 23 Dec)"
     if wear and wear!='-':
         s=dict(B.CAST[w],wear=wear,**({} if wear=='plain_tee' else dict(short=None,seam=FL.SEAM))); s={k:v for k,v in s.items() if v is not None}
         s.update(DRESS.get(wear,{}));
