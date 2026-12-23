@@ -542,7 +542,7 @@ VIEW = {'1': 'side', '2': 'wide', '3': 'two', '4': 'close', '5': 'two', '6': 'cl
 
 
 def shot_at(t):
-    return next((s for s in SHOTS if s[1] - 1e-6 <= t < s[2] - 1e-6), SHOTS[-1])
+    return next((s for s in SHOTS if s[1] - 1e-3 <= t < s[2] - 1e-3), SHOTS[-1])      # the shots' times are rounded: a cut lands on its own frame
 
 
 def shot_of(t):
@@ -552,7 +552,7 @@ def shot_of(t):
 def drawn_at(t):
     """The time a frame is drawn for: every other shot than the two with a moving camera holds each drawing for two frames."""
     s, a, _ = shot_at(t)
-    return t if s in SMOOTH_SHOTS else a + math.floor((t - a) * 12 + 1e-4) / 12
+    return t if s in SMOOTH_SHOTS else a + max(0, math.floor((t - a) * 12 + 1e-2)) / 12
 
 
 def one_film():
@@ -590,6 +590,13 @@ def picture(t):
 
 def caption_at(t):
     import subtitles
+    for ln in LINES:                                        # no voice yet: his fastest lines keep to their words, or the
+        if ln['n'] in (6, 7) and '_pieces' not in ln:       # first words flash by (0.17 s) to make room for the rest
+            k, out = 0, []
+            for c, _ in subtitles.chunks(ln['text']):
+                out.append((c, max(0.0, ln['words'][k][0] - ln['start'] - .06)))
+                k += len(c.split())
+            ln['_pieces'] = out
     return subtitles.caption_at(LINES, t)
 
 
