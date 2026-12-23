@@ -2623,6 +2623,121 @@ def flat_acts_touch_what_they_should():
 
 
 @test
+def flat_blows_land_where_they_should():
+    """Body kit stage 6, part 3 (Sam, 23 Dec: "fight", flat 2D, any builds, capes and robes). Every fist, palm and foot arrives ON the other person's drawing at the moment of the blow, whatever their sizes; a foot that
+    is down stays where it was put; nobody goes through the floor. The same fight with one of them moved a hand's width further off is caught."""
+    import blocks_bouts as BO
+    import blocks_flat as FL
+    import numpy as np
+    bad, gaps = [], []
+
+    def gap(d, n, shift=0.):
+        """How far the nearest fist or sole of the one who strikes is from the other's outline at a blow, metres (0: touching)."""
+        i = d['blows'][n]
+        w = int(d['top'][i])
+        A, D = d['G'][w][i], d['G'][1 - w][max(0, i - 1)]
+        S = FL.Sheet((420, 420), (D['J']['P'][0], .95), 180)
+        im = FL.person(S, D).done().astype(int)
+        y, x = np.nonzero(np.abs(im - im[2, 2]).sum(-1) > 60)
+        P = np.stack([(x + .5 - 210) / 180 + D['J']['P'][0] + shift, .95 - (y + .5 - 210) / 180], 1)
+        r = FL.B.hand_r(A['s']) * A['k']
+        tips = [(A['hand' + sd], r) for sd in 'LR'] + [(A['ball' + sd], .03) for sd in 'LR' if A['ball' + sd][1] > .4]
+        return min(float(np.linalg.norm(P - c, axis=1).min()) - q for c, q in tips)
+    for name, a, b in (('brawl', 'm_stocky', 'm_slim'), ('brawl', 'girl_15', 'boy_11'), ('shoving', 'harry', 'ron'), ('shoving', 'w_pear', 'm_heavy'), ('kicks', 'thor', 'm_average'), ('kicks', 'w_athletic', 'm_jacked')):
+        d = BO.bout(name, a, b)
+        for n in range(len(d['blows'])):
+            g = gap(d, n)
+            gaps.append(g)
+            if g > .012:
+                bad.append(f'{name} {a} on {b}: blow {n + 1} stops {g * 100:.0f} cm short')
+        for f, F in zip(d['cast'], d['F']):
+            J = [FL.B.joints(f.who, q) for q in F]
+            for sd in 'LR':
+                b_, h = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+                on = (b_[:, 1] < .012) & (h[:, 1] < .012)
+                v = np.abs(np.diff(b_[:, 0]))[on[1:] & on[:-1]].max(initial=0)
+                if v > .03 or min(b_[:, 1].min(), h[:, 1].min()) < -.02:
+                    bad.append(f'{name} {f.who}: a planted foot slides {v * 100:.0f} cm in a picture, or goes {min(b_[:, 1].min(), h[:, 1].min()) * 100:.0f} cm into the floor')
+    d['G'][0][0], far = d['G'][0][0], gap(d, 0, .15 if d['top'][d['blows'][0]] == 0 else -.15)
+    return not bad and far > .03, f'blows that miss, sliding feet: {bad or "none"}; the worst gap {max(gaps) * 100:.1f} cm; moved 15 cm off: {far * 100:.0f} cm, caught: {far > .03}'
+
+
+@test
+def flat_dancers_keep_their_feet():
+    """Body kit stage 6, part 3 (Sam, 23 Dec: "dance"). Every dance on a heavy man, an older one, a woman in a dress and a child: a planted foot stays, no foot goes into the floor, hands that clap meet, the arms never grow
+    longer than they are, and a twirl shows front, side, back and side. A dancer dragged along the floor is caught."""
+    import blocks_dance as DA
+    import blocks_flat as FL
+    import numpy as np
+    bad = []
+
+    def feet(who, F):
+        J = [FL.B.joints(who, q) for q in F]
+        worst, low = 0., 9.
+        for sd in 'LR':
+            b, h = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+            on = (b[:, 1] < .012) & (h[:, 1] < .012)
+            worst = max(worst, float(np.linalg.norm(np.diff(b[:, [0, 2]], axis=0), axis=1)[on[1:] & on[:-1]].max(initial=0)))
+            low = min(low, float(b[:, 1].min()), float(h[:, 1].min()))
+        return worst, low
+    for n in ('step', 'disco', 'dad', 'wave', 'pogo', 'hips', 'twirl'):
+        for w in ('m_heavy', 'm_older', 'd_full', 'girl_8'):
+            F = DA.dance(n, w, beats=8)
+            v, low = feet(w, F)
+            if n != 'twirl' and v > .02 or low < -.02:
+                bad.append(f'{n} {w}: a planted foot slides {v * 100:.0f} cm a picture, lowest {low * 100:.0f} cm')
+            G = FL.track(w, F)
+            s, k = G[0]['s'], G[0]['k']
+            long = max(np.linalg.norm(g['hand' + sd] - g['el' + sd]) for g in G for sd in 'LR') / ((s['farm'] + .72 * FL.B.hand_r(s)) * k)
+            if long > 1.03:
+                bad.append(f'{n} {w}: a forearm {long:.2f} times its length')
+            if n == 'step' and min(np.linalg.norm(g['handL'] - g['handR']) for g in G) > 2.4 * FL.B.hand_r(s) * k:
+                bad.append(f'{w}: a clap that does not meet')
+            if n == 'twirl' and {g['view'] for g in G} != {'front', 'right', 'back', 'left'}:
+                bad.append(f'{w}: a twirl without all four drawings')
+    F = [dict(f, root=f['root'] + [.04 * i, 0, 0]) for i, f in enumerate(DA.dance('hips', 'm_older', beats=4))]
+    caught = feet('m_older', F)[0] > .02
+    return not bad and caught, f'dancers: {bad or "all sound"}; one dragged along is caught: {caught}'
+
+
+@test
+def flat_crowd_people_all_differ():
+    """Body kit stage 6, part 3 (Sam: a crowd of copies "screams drawn with AI"; six body types a sex, adults and children). In a crowd of 40 nobody has the same top, hair and skin as anybody near them, every build turns up,
+    nobody real is in it, the same number gives the same crowd, and a person laid down as a card is the same drawing. A crowd of one person copied is caught."""
+    import blocks_body as B
+    import blocks_crowd as CR
+    import blocks_flat as FL
+    import blocks_folk as FO
+    import numpy as np
+    look = lambda w: (B.CAST[w]['top'], FO.MADE[B.CAST[w]['face']][1], FO.MADE[B.CAST[w]['face']][6], B.CAST[w].get('build'))
+
+    def copies(N):
+        L = [look(w) for w in N]
+        return sum(L[i][:3] == L[j][:3] or L[i][0] == L[j][0] and j - i < 3 for i in range(len(L)) for j in range(i + 1, min(i + 12, len(L))))
+    N = FO.folk(40, 21)
+    n, real = copies(N), [w for w in N if not MADE_UP(FO.MADE[B.CAST[w]['face']][0])]
+    first = [look(w) for w in N]
+    same = first == [look(w) for w in FO.folk(40, 21)]
+    builds = {q[3] for q in first}
+    w = N[0]
+    p = dict(px=150., ox=150.3, oy=330.7, who=w)
+    import blocks_poses as PO
+    G = FL.track(w, [PO.turn(PO.stand(w), 'front')], view='front')[0]
+    im = np.full((360, 300, 3), (222, 214, 200), np.uint8)
+    CR.lay(im, CR.card(G, p))
+    S = FL.Sheet((300, 360), ((150 - 150.3) / 150, (330.7 - 180) / 150), 150, bg=(222, 214, 200))
+    FL.shadow(S, G)
+    FL.person(S, G)
+    off = float(np.abs(im.astype(int) - S.done().astype(int)).mean())
+    caught = copies([N[0]] * 10) > 0
+    ok = not n and not real and same and len(builds) >= 12 and off < 1.2 and caught
+    return ok, f'neighbours alike: {n}; real people: {real or "none"}; the same crowd twice: {same}; {len(builds)} builds; a card differs from the drawing by {off:.2f} of 255; copies caught: {caught}'
+
+
+MADE_UP = lambda n: n.startswith('invented-')
+
+
+@test
 def flat_people_sit_on_the_seat():
     """Body kit stage 6 (Sam, 23 Dec). Sat side on, no build shows paper between shirt, seat and chair (the white slit on the pear and older builds); sat facing us each leg is ONE shape, never a round knee laid
     on a shin (Sam, 25 Nov: "No bum/circular knees"); nobody's feet go through the floor, and a small child's hang off a bench."""

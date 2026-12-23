@@ -10,11 +10,12 @@
   no heads, so the board says NOT MEASURED: I's engine must report them (views.TAP stages 'head' / 'head_end', or its own). Birthday 2 is like that now.
 - **Next (its own chat, Opus high to plan):** I, only once the body kit is finished; its plan names the past notes it prevents (H). Then the full kit check
   (`--work-done "cost cutting job"`), once, in that last chat. After the next film: compare its search share (F) and whether "too far away" came again (G).
-- **Needs Sam:** one number, asked 23 Dec by chat 1: the weekly percentage his usage screen shows for account A, with the time he looked, to set beside the meter's reading.
+- **Needs Sam:** nothing. **Account A matches his screen:** 23 Dec, about 23:08 UTC, "This account is 69%"; our last reading (22:35) 69%. **B fits, not a same-minute match:**
+  about 23:09 UTC, "Account B is on 19%"; our last B reading (21:58) 17%, rising about 3 points an hour. Compare with B's next reading near 23:09 when a chat there files one.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
 
 ## Sam's words
-- 23 Dec, to F, G, H and I (asked as questions 1 to 4) and to "what does your usage screen say? The meter read 67% at 9:35pm": "Y to all". So F to I are agreed; G replaces his N of 18 Dec. He gave no number, so the meter is NOT yet matched to his screen: ask once when A works.
+- 23 Dec, to F, G, H and I (asked as questions 1 to 4) and to "what does your usage screen say? The meter read 67% at 9:35pm": "Y to all". So F to I are agreed; G replaces his N of 18 Dec. He gave no number, so it was asked again; his answers are in Where things stand.
 - 23 Dec: "Real cost measures in the past have proven consistently inaccurate in terms of actual spend and predicted costs, this is my concern"
 - 23 Dec, to the five questions: "Yes that would all be fine but please note I have a few different accounts working on the films and they all need to maintain an accurate record." Then:
   "Most of your points have been about cost tracking rather than cost reduction by making tools processes and information more intelligent and capable"

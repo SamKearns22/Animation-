@@ -1021,76 +1021,77 @@
    "chat": "3b4a709d",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 1.59,
+   "cost": 2.04,
    "src": "estimate",
    "sid": "session_01GznaASdFcqDoQnJNkDG2t8",
    "effort": "medium",
-   "steps": 41,
-   "hist_k": 332,
+   "steps": 54,
+   "hist_k": 64,
    "kinds": {
-    "tool search": 36.3,
-    "renders": 7.2,
-    "pictures": 0.4,
-    "reading chat records": 1.7,
-    "small shell commands (listing, moving, copying)": 0.9,
-    "reading guides": 5.5,
-    "reading notes": 0.8,
-    "app tools (chats, files sent)": 0.3,
-    "Claude's words (thinking and writing)": 31.5,
-    "start-up reading": 12.5,
-    "messages and reminders": 3.1
+    "tool search": 31.7,
+    "renders": 5.7,
+    "pictures": 0.3,
+    "reading chat records": 1.8,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "reading guides": 5.0,
+    "reading notes": 0.6,
+    "app tools (chats, files sent)": 1.1,
+    "Claude's words (thinking and writing)": 30.1,
+    "start-up reading": 17.9,
+    "messages and reminders": 5.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 47,
+    "tool search": 53,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 8,
     "pictures": 1,
-    "other": 15
+    "other": 24
    },
    "split": {
-    "usd": 5.8028,
-    "total": 5.8028,
+    "usd": 7.4603,
+    "total": 7.4603,
     "floor_k": 60,
     "blocks": {
-     "new writes": 37.5,
-     "Claude's words": 27.6,
-     "carried history": 19.0,
-     "start-up floor": 15.9
+     "new writes": 32.7,
+     "Claude's words": 23.2,
+     "carried history": 23.1,
+     "start-up floor": 21.0
     },
     "origins": {
-     "Claude's words": 40.2,
-     "result: tool search": 28.0,
-     "start-up floor": 15.9,
-     "result: other": 10.7,
-     "messages and reminders": 3.9,
-     "result: renders": 1.0,
+     "Claude's words": 35.4,
+     "result: tool search": 26.2,
+     "start-up floor": 21.0,
+     "result: other": 10.2,
+     "messages and reminders": 5.9,
+     "result: renders": 0.9,
      "result: pictures": 0.4
     },
     "named": {
-     "writing code": 18.5,
-     "start-up and handover tools": 16.1,
-     "start-up reading (rules, tools, first files)": 15.9,
-     "reading guides": 12.7,
-     "thinking": 10.4,
-     "writing notes": 6.1,
-     "commands": 4.4,
-     "reading notes": 3.5,
-     "our hooks (start-up, checks after each step)": 3.4,
+     "start-up reading (rules, tools, first files)": 21.0,
+     "writing code": 15.3,
+     "start-up and handover tools": 14.6,
+     "reading guides": 11.6,
+     "thinking": 8.7,
+     "writing notes": 5.8,
+     "commands": 4.1,
+     "reading notes": 3.8,
+     "our hooks (start-up, checks after each step)": 3.5,
+     "the app's notices and reminders": 2.2,
      "small shell commands (listing, moving, copying)": 1.8,
-     "renders": 1.8,
+     "renders": 1.7,
      "reading chat records": 1.6,
-     "reading kit code": 1.2,
-     "running checks and tools": 1.0,
-     "messages to Sam": 0.6,
-     "the app's notices and reminders": 0.4,
+     "reading kit code": 1.1,
+     "messages to Sam": 1.0,
+     "running checks and tools": 0.9,
+     "helper and chat prompts": 0.5,
      "looking at pictures": 0.4,
-     "helper and chat prompts": 0.2,
+     "app tools (chats, files sent)": 0.4,
      "background-job notices": 0.2
     },
     "leftover": 0.0
@@ -1103,70 +1104,70 @@
      [
       "source/ledger.py",
       6.7,
-      0.0957
+      0.1103
      ],
      [
       ".claude/settings.json",
       3.6,
-      0.0515
+      0.0592
      ],
      [
       "source/handover.py",
       2.9,
-      0.0406
+      0.0468
      ],
      [
       "guides/film-quality-rules.md",
       2.7,
-      0.0389
+      0.0448
      ],
      [
       ".claude/hooks/limits.py",
       2.4,
-      0.034
+      0.0391
      ],
      [
       "source/costbook.py",
       1.9,
-      0.0271
+      0.0313
      ],
      [
       "source/hookran.py",
       1.7,
-      0.024
+      0.0278
      ],
      [
       "notes/ledger/cost-audit-23-dec.json",
       1.1,
-      0.0157
+      0.0182
      ],
      [
       ".claude/hooks/costwatch.py",
       1.1,
-      0.0157
+      0.0182
      ],
      [
       "source/mainline.py",
       0.6,
-      0.0085
+      0.0098
      ],
      [
       "notes/ledger/accounts.tsv",
       0.5,
-      0.0071
+      0.0082
      ],
      [
       "notes/ledger/app-costs.tsv",
       0.5,
-      0.0071
+      0.0082
      ],
      [
       "notes/cost-cutting-job.md",
       0.2,
-      0.0024
+      0.0028
      ]
     ],
-    "base_pct": 7.5
+    "base_pct": 7.8
    },
    "search": {
     "show": 0,
@@ -1174,7 +1175,7 @@
      "no show": 0
     },
     "other": {
-     "shared:handover.py": 5,
+     "shared:handover.py": 6,
      "other": 5,
      "shared:ledger.py": 10,
      "shared:limits.py": 2,
@@ -1184,7 +1185,7 @@
      "shared:costbook.py": 2,
      "shared:kittests.py": 4,
      "shared:kitfilm.py": 2,
-     "film notes": 3,
+     "film notes": 8,
      "shared:kitlist.py": 2,
      "shared:birthday.py": 1,
      "shared:blocks_look.py": 1,
@@ -1617,10 +1618,64 @@
       "timeout 100 bash /tmp/save.sh \"Cost cutting job chat 1: handover log\" | tail -3;",
       "",
       720
+     ],
+     [
+      72,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ notes/cost-cutting-job.md",
+      "Y to all",
+      "",
+      7729
+     ],
+     [
+      74,
+      "other",
+      "shared:handover.py",
+      "notes/ledger/sam/bbcxpkn3.md notes/cost-cutting-job.md source/handover.py source",
+      "sed -n 10,16p notes/ledger/sam/bbcxpkn3.md && python3 - <<'EOF' import re p='not",
+      "",
+      802
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/ledger/meter.tsv notes/cost-cutting-job.md",
+      "^meter\\t.*\\tA\\t",
+      "",
+      3292
+     ],
+     [
+      81,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md",
+      "This account is 69%",
+      "",
+      332
+     ],
+     [
+      83,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/ledger/meter.tsv",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      3411
+     ],
+     [
+      84,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/ledger/meter.tsv",
+      "^meter\\t.*\\tB\\t",
+      "",
+      181
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 2
   },
   {
    "date": "2026-12-23",
