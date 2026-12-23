@@ -1230,6 +1230,12 @@ def main(argv):
                 print(f'BROKEN (ledger rebook at start): {e}')
             for ln in pose_job_lines(opt('--film'), opt('--notes')):
                 print(ln)
+            try:                                          # cost-cutting job H (Sam's Y, 23 Dec): a tool job earns its place first
+                import prevents
+                for ln in prevents.lines(opt('--notes')):
+                    print(ln)
+            except Exception as e:
+                print(f'BROKEN (prevents at start): {type(e).__name__}: {e}')
             for ln in learn_first_lines(opt('--film')):   # rule 91, the Learn-First rule
                 print(ln)
         try:                                                     # Sam's Y, 2 Dec: weekly for process work

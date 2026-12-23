@@ -35,6 +35,7 @@ wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
+HEADS = None                                                    # a dict here (blocks_crowd): small heads far off are drawn once for each pose to the nearest 2 degrees and used again
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
               # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
               # cover=True: the sleeve hides the chest's panels under it, leg(S, G, sd, path, rr, m) over the trouser leg, behind(S, G) before anything else of him (a tail),
@@ -271,7 +272,10 @@ def _sway(out, fps=24.):
     if not out or not (out[0]['s'].get('cape') or out[0]['s'].get('robe') or out[0]['s'].get('skirt')):
         return
     x = np.array([g['J']['P'][0] for g in out])
-    v = np.clip(np.gradient(x) * fps, -2., 2.) if len(x) > 1 else np.zeros(1)
+    act = all(g['act'] for g in out)                                 # someone ducking, hit or dancing (an act): the cloth hangs from the shoulders, so it feels them too
+    if act:
+        x = .45 * x + .8 * np.array([g['J']['at'](B.SHY)[0] for g in out])
+    v = np.clip(np.gradient(x) * fps, -2.6 if act else -2., 2.6 if act else 2.) if len(x) > 1 else np.zeros(1)
     e = np.pad(v, 4, 'edge')
     v = np.convolve(e, np.hanning(11)[1:-1] / np.hanning(11).sum(), 'valid')
     a = .15 if out[0]['s'].get('cape') else .07 if out[0]['s'].get('robe') else .030 * min(1., .3 + 14 * out[0]['s']['skirt'].get('flare', 0))
@@ -420,7 +424,7 @@ class Sheet:
             g /= g.sum()
             e = np.vstack([c[-n:], c, c[:n]])
             out.append(np.stack([np.convolve(e[:, i], g, 'valid') for i in (0, 1)], 1))
-        return out
+        return out or [np.full((2, 2), -99.)]                      # nothing of it in the picture (someone half out of the frame): a line nobody sees
 
     def shape(self, m, col, w=1., hide=None, clip=None, soft=None):
         """One flat colour with one even line round it."""
@@ -1603,15 +1607,21 @@ def _head(S, G):
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
     G['A'] = A
+    if HEADS is not None:
+        roll, nod = 2 * round(roll / 2), 3 * round(nod / 3)
     turnR = B.Rz(-roll) @ B.Ry(yaw) @ B.Rx(nod)
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
     lean = -math.degrees(math.atan2(A2[2][0], A2[2][1]))
+    if HEADS is not None:
+        lean = 3 * round(lean / 3)
     Rb = B.Rz(lean) @ B.Ry(VIEWS[v])
     Jn['sq'][-3] = Rb
     Jn['at'] = lambda y, c=A2: np.r_[c[0] + c[2] * (y - B.COLLAR) * G['k'], 0.]
     px = S.pt(A)
     scale = u * S.px
+    if HEADS is not None:
+        px = np.round(px)
     M = np.array([1., -1., -1.])
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
@@ -1619,8 +1629,17 @@ def _head(S, G):
     ex = {**B.acting(s, J['F']['face']), **J['F'].get('ex', {})}
     if p['head'] == 0 and abs(p['look']) > .25 and facing and 'look' not in ex:
         ex['look'] = (float(p['look']), 0.)                          # a small turn of the head is told by the eyes
-    d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
-    im = d.run()
+    key = None
+    if HEADS is not None:
+        ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
+        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+    if key in HEADS if HEADS is not None else False:
+        d, im = HEADS[key]
+    else:
+        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
+        im = d.run()
+        if HEADS is not None:
+            HEADS[key] = d, im
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
@@ -1641,6 +1660,11 @@ def _head(S, G):
     head = (cv2.dilate(fore, e) > 0) & ~behind
     if G['side'] and not facing and not F.P.get('hair') and not F.knit:
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
+    elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
+        c = F.P['col']
+        q = (im[..., 3] > 0) & (np.abs(im[..., :3].astype(int) - np.array(c['shade'])).sum(-1) < 30)
+        im = im.copy()
+        im[q, :3] = c['skin']
 
     def lay(over=False):
         h, w = im.shape[:2]

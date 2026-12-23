@@ -193,8 +193,8 @@ class Q:
 
 
 # ------------------------------------------------------------------------------------------------ keys into frames, frames into drawings
-def play(q, keys):
-    """[(seconds, key, ease)]: ease 'in' slams into the key, 'out' leaves it slowly, 'line', None eased."""
+def play(q, keys, tweak=None):
+    """[(seconds, key, ease)]: ease 'in' slams into the key, 'out' leaves it slowly, 'line', None eased. tweak(i, d): a last word on picture i's places (a bounce, a breath)."""
     from scipy.interpolate import PchipInterpolator
     T = [k[0] for k in keys]
     t = np.arange(T[0], T[-1] + 1e-6, 1 / FPS)
@@ -205,7 +205,10 @@ def play(q, keys):
         e = keys[i + 1][2] if len(keys[i + 1]) > 2 else None
         u[m] = i + (x ** 2.2 if e == 'in' else 1 - (1 - x) ** 2.2 if e == 'out' else x if e == 'line' else M.smooth(x))
     V = {n: PchipInterpolator(np.arange(len(keys)), np.array([k[1][n] for k in keys]), axis=0)(u) if len(keys) > 1 else np.repeat([keys[0][1][n]], len(t), 0) for n in keys[0][1]}
-    D = [{n: v[i] for n, v in V.items()} for i in range(len(t))]
+    D = [{n: np.array(v[i], float) for n, v in V.items()} for i in range(len(t))]
+    if tweak:
+        for i, d in enumerate(D):
+            tweak(i, d)
     F, side = [], []
     for d in D:
         F.append(q.frame(d))

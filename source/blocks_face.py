@@ -1204,6 +1204,9 @@ def uniform(top=212, w=58, v=372, jumper=(50, 36, 48), robe=(30, 28, 33), trim=(
 
 
 def load(name, house=None, masked=False):
+    if name.startswith('made-'):                              # an invented head put together by blocks_folk
+        import blocks_folk
+        return blocks_folk.made(name)
     d = os.path.join(REFS, name); ns = {}
     ns.update(os=os, REFS=REFS, suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
     P = ns['P']
