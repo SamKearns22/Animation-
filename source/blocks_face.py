@@ -123,7 +123,7 @@ def pushed(X, pushes):
 # ------------------------------------------------------------------------------------------------ the head
 class Face:
     def __init__(self, P):
-        self.P = P
+        P = self.P = house(P) if P.get('house') is True else P
         self.U = np.asarray(P['points'], float)[:468]
         self._surface()
         self._parts()
@@ -161,6 +161,9 @@ class Face:
         f = RBFInterpolator(N[:, :2], N[:, 2], kernel='thin_plate_spline', smoothing=25.0, neighbors=90)
         gx, gy = np.arange(-200, 201, 5.0), np.arange(self.y0 - 10, self.y1 + 12, 4.0)
         G = f(np.stack(np.meshgrid(gx, gy), -1).reshape(-1, 2)).reshape(len(gy), len(gx)).astype(np.float32)
+        if P.get('house'):                                        # cheeks and brow as one plain curve, so a turned face has a clean far edge
+            h_ = np.maximum(self.hw(np.clip(gy, self.y0, self.y1)), 1)[:, None]; w = (ss(np.abs(gx), 26, 50)[None] * (1 - ss(np.abs(gx)[None] / h_, .72, .92))).astype(np.float32)
+            G = G * (1 - w) + cv2.GaussianBlur(G, (0, 0), 1.2, sigmaY=6) * w
         self._g = (gx[0], gy[0], G)
 
     def Z(self, x, y):
@@ -207,6 +210,8 @@ class Face:
         t = np.linspace(0, np.pi, 260)
         Y, T = np.meshgrid(yb, t, indexing='ij')
         ze, zb, w = self.ze(yb)[:, None], self.zb(yb)[:, None], self.hw(yb)[:, None]
+        if P.get('house'):                                        # the nape runs into the neck: no step of skin behind it
+            zb = np.maximum(zb, np.where(Y[:, :1] > 84, -128, -999))   # (the neck turns half as far as the head)
         X, Zk = np.cos(T) * w, ze - (ze - zb) * np.sin(T)
         nk = (Y > 62) & (Zk < ze - 80 * np.clip(1 - (Y - 62) / 50, 0, 1) ** .6)
         ids = np.where(self.under_hair(X, Y, Zk), HAIR, SKIN)
@@ -244,7 +249,7 @@ class Face:
                 f = self._earmap(sg)
                 add(*f(A[ins], B[ins]).T, i, push)
         self.C = np.vstack(C).astype(np.float32); self.I = np.concatenate(I)
-        self.mid = ((np.abs(self.C[:, 0]) < 62) & (self.C[:, 2] > -10) & (self.C[:, 1] > -50) & (self.C[:, 1] < P['mouth_y'] + 30) & (self.I == SKIN)).astype(np.uint8)
+        self.mid = ((np.abs(self.C[:, 0]) < 62) & (self.C[:, 2] > -10) & (self.C[:, 1] > -50) & (self.C[:, 1] < P['mouth_y'] + (30 if not P.get('house') else -14)) & (self.I == SKIN)).astype(np.uint8)
 
     def _beard(self, X, Y, Z):
         """How far inside the beard: its top edge is drawn as (angle round the face, height), 0 at the nose, 90 the sideburn."""
@@ -357,6 +362,32 @@ EXPRESSIONS = dict(
     surprised=dict(brow=1.2, lids=1.45, jaw=.95, pucker=.35), sly=dict(close=.9, smile=.7, browL=1.1, browR=-.4, lids=.62, look=(.75, 0)), disgusted=dict(close=.6, frown=.6, lids=.6, lip_up=.8, smile=-.75, browL=.3, squint=.7))
 SPEECH = dict(rest={}, M=dict(pucker=.1, lip_down=-.2, close=1), A=dict(jaw=1.0, wide=.1), E=dict(jaw=.3, wide=.9, smile=.15), O=dict(jaw=.75, pucker=.8), U=dict(jaw=.25, pucker=1.0), F=dict(jaw=.12, lip_up=.5, wide=.1), L=dict(jaw=.5, wide=.2))
 
+# The house finish (Sam, 23 Dec: the first trial heads looked "a lot more 'AI generated' in terms of some of the detailing"; keep
+# the FilmCow-like look: "more deadpan, a little flatter, but still detailed enough to identify individuals"). Measured on the heads
+# Sam passed (Burnham C, Badenoch C, Farage C): one thin even line, small plain eyes, one flat colour a shape. The LIKENESS stays in
+# the traced shapes; only the finish changes. P['house'] = True turns it on: no blush, shine, lashes, lid shadow, brow hairs, lip
+# rims, sparkle or ring in the eye, no line that swells; exaggeration halved; the resting face is deadpan.
+HOUSE = dict(lw=1.9, pen=.6, ends=.65, push=.5, iris=.92, open=.86, smile=.3, strands=.8)
+
+
+def house(P, **over):
+    """The same traced person in the house finish."""
+    H = {**HOUSE, **P.get('house_set', {}), **over}; Q = dict(P); c = Q['col'] = dict(P['col'])
+    soft = lambda p: {**p, **({'s': tuple(1 + (v - 1) * H['push'] for v in p['s'])} if 's' in p else {}), **({'t': tuple(v * H['push'] for v in p['t'])} if 't' in p else {}), **({'z': p['z'] * H['push']} if 'z' in p else {})}
+    for k in ('push', 'hair_push'):
+        Q[k] = [soft(p) for p in P.get(k, [])]
+    Q.update(house=H, lw=H['lw'], blush=[], shine=[], wisps=[], shades=[s for s in P.get('shades', []) if not s.get('soft')])
+    r = dict(P.get('rest', {})); Q['rest'] = {**{k: v * H['smile'] for k, v in r.items() if k in ('smile', 'wide', 'brow')}, **{k: v for k, v in r.items() if k not in ('smile', 'wide', 'brow')}}
+    Q['rest']['lids'] = r.get('lids', 1) * H['open']
+    Q['eyes'] = {k: {**e, 'lashes': [], 'lidshade': 0, 'crease': e.get('crease', [])[:2]} for k, e in P['eyes'].items()}
+    for e in Q['eyes'].values():
+        e.pop('shadow', None); e['iris'] = (*e['iris'][:2], e['iris'][2] * H['iris'])
+    Q['brows'] = {k: {**b, 'hairs': [], 'ink': 0} for k, b in P['brows'].items()}
+    Q['mouth'] = {**P['mouth'], 'rim': 0}
+    c['shade'] = c.get('neck', tuple(int(v * .93) for v in c['skin'])); c['lip_low'] = c['lip']; c['ear'] = c['skin']
+    return Q
+
+
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
 
@@ -372,7 +403,7 @@ class Draw:
             elif n not in ex:
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
         self.k = 1.5 if scale > 1 else 2; self.S = scale * self.k           # drawn bigger, then shrunk
-        self.scale = scale
+        self.scale = scale; self.hs = F.P.get('house')
         self.R = self._rot(yaw, pitch, roll); self.Rb = self._rot(body, 0, 0); self.Rn = self._rot((yaw + body) / 2, pitch * .3, roll * .4)
         self.yaw = yaw; self.ink = float(np.clip(1.35 / (2.6 * scale), 1, 2.3))      # small heads keep a line that can be seen
         self.W, self.H = int((box[2] - box[0]) * self.S), int((box[3] - box[1]) * self.S)
@@ -436,9 +467,15 @@ class Draw:
         big = cv2.medianBlur(N, 13)                            # specks left where two pieces lie close go to their surroundings
         for i in range(0, CLOTH + 1):
             n_, lab, st, _ = cv2.connectedComponentsWithStats((N == i).astype(np.uint8), connectivity=4)
-            small = np.flatnonzero(st[:, 4] < (60 if i in (EARL, EARR) else 500 if i in (HAIR, HAIRIN) else 150)); small = small[small > 0]
+            small = np.flatnonzero(st[:, 4] < (60 if i in (EARL, EARR) else 500 if i in (HAIR, HAIRIN) else 900 if self.hs and i == SKIN else 150)); small = small[small > 0]
             if len(small):
                 m = np.isin(lab, small); N[m] = big[m]
+        if self.hs:                                              # a speck of skin shut in by hair is hair
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((N == SKIN).astype(np.uint8), connectivity=4)
+            for j in np.flatnonzero(st[:, 4] < 900):
+                m = lab == j; rim = (cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~m
+                if j and (N[rim] == HAIR).mean() > .6:
+                    N[m] = HAIR
         for i in (HAIR, HAIRIN):
             n_, lab, st, _ = cv2.connectedComponentsWithStats((N == i).astype(np.uint8), connectivity=8)
             small = np.flatnonzero(st[:, 4] < 500); small = small[small > 0]
@@ -465,7 +502,7 @@ class Draw:
         self.D, self.N = D, N
 
     def field(self, mask, sig=1.5):
-        f = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), sig)
+        f = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), sig * (1.8 if self.hs else 1))      # the house outline is one smooth pen line
         return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
 
     def mask(self, ids, sig=1.2):
@@ -477,7 +514,7 @@ class Draw:
         gx, gy = cv2.Sobel(f, 5, 1, 0) / 8, cv2.Sobel(f, 5, 0, 1) / 8
         g = np.hypot(gx, gy) + 1e-5
         d = np.abs(f - .5) / g
-        lw = lw * self.ink * self.S * (1 - .22 * (gx + gy) / g)
+        lw = lw * self.ink * self.S * (1 - (.22 if not self.hs else 0) * (gx + gy) / g)
         return np.clip(lw / 2 - d + .5, 0, 1) * (g > 2e-3), np.clip((f - .5) / g + .5, 0, 1) * (f > .02)
 
     def paint(self, a, col, at=None):
@@ -546,10 +583,12 @@ class Draw:
 
     def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0, facing=None):
         """A pen line: w wide, thinning to `ends` of that at each tip; hidden stretches are left out."""
+        if self.hs:                                              # the house line: thin and even
+            w, belly = w * self.hs['pen'], 0; ends = tuple(max(v, self.hs['ends']) for v in ends)
         T = self.turn(X, R); k = self.seen(T, tol) if seen else np.ones(len(T), bool)
         if facing is not None:
             k = k & ((facing[0] @ self.R.T)[:, 2] > facing[1])
-        if self.ink > 1.5 and w < 1.7:
+        if self.ink > 1.5 and w < (1.7 if not self.hs else .85):
             return
         n = len(T); u = np.linspace(0, 1, n)
         wd = w * (1 + (self.ink - 1) * .7) * np.minimum(1, np.minimum(ends[0] + (1 - ends[0]) * u / .22, ends[1] + (1 - ends[1]) * (1 - u) / .22)) * (1 + belly * np.sin(np.pi * u))
@@ -612,7 +651,7 @@ class Draw:
             for sd in sides:
                 if st.get('only') and sd != st['only']:
                     continue
-                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42)))
+                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
         if P.get('beard_strokes'):
             bm = self.mask([BEARD])
             for q in P['beard_strokes']:
@@ -663,6 +702,8 @@ class Draw:
             if ln.get('brow'):
                 q[:, 1] -= ex.get('brow', 0) * 8
             self.stroke(F.on_skin(q), ln.get('w', 1.8), ln.get('c', line), ln.get('ends', (.2, .2)), clip=face, a=ln.get('a', 1), belly=ln.get('belly', 0))
+        for x, y, r in P.get('dots', []):                         # freckles, a mole: flat
+            t = np.linspace(0, 2 * np.pi, 14); self.poly(F.on_skin(np.c_[x + r * np.cos(t), y + r * np.sin(t)]), c.get('dot', c['shade']), skin)
         for s, sg in (('R', -1), ('L', 1)):
             self.eye(P['eyes'][s], sg, skin)
         for n in P['nose'].get('fill', []):
@@ -688,10 +729,14 @@ class Draw:
             gx, gy = ex.get('look', (0, 0)); t = np.linspace(0, 2 * np.pi, 44)
             ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
             ring = lambda k, dx=0, dy=0: F.on_skin(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
-            self.poly(ring(1), c['iris_edge'], m); self.poly(ring(.82), c['iris'], m); self.poly(ring(.45), (16, 12, 14), m)
-            self.poly(ring(.17, -.32 * r, -.36 * r), (255, 255, 255), m)
+            if self.hs:                                          # one flat colour and a plain pupil
+                self.poly(ring(1), c['iris'], m); self.poly(ring(.52), (22, 17, 18), m)
+            else:
+                self.poly(ring(1), c['iris_edge'], m); self.poly(ring(.82), c['iris'], m); self.poly(ring(.45), (16, 12, 14), m)
+                self.poly(ring(.17, -.32 * r, -.36 * r), (255, 255, 255), m)
             sh = np.vstack([U, (U + [0, e.get('lidshade', 3.2)])[::-1]])
-            self.poly(F.on_skin(sh), (120, 100, 105), m, a=.45)
+            if e.get('lidshade', 3.2):
+                self.poly(F.on_skin(sh), (120, 100, 105), m, a=.45)
         if 'shadow' in e:                                         # make-up or a deep socket, over the lid
             s = smooth(e['shadow'], 60, True); k = np.clip((lo[:, 1].mean() - s[:, 1]) / 30, 0, 1)
             s = s + np.c_[0 * k, (1 - op) * 6 * k]
@@ -821,7 +866,7 @@ class Draw:
                 continue
             X = self.F.on_bust(smooth(g['p'], 80, g.get('closed', True)))
             if 'c' in g:
-                self.poly(X, g['c'], np.maximum(cloth, 0) if g.get('on', 1) else None, R=self.Rb, seen=True)
+                self.poly(X, g['c'], np.maximum(cloth, 0) if g.get('on', 1) else None, R=self.Rb, seen=not self.hs)
             if g.get('w', 2):
                 if g.get('closed', True):
                     X = np.vstack([X, X[:1]])
@@ -871,10 +916,45 @@ def suit(shirt=(236, 238, 242), tie=(130, 36, 44), jacket_dark=(30, 33, 46), top
     return C
 
 
-def load(name):
+def profile(crown, chin, tip=70, tipz=80, base=86, mouth=108, brow=48, jut=40):
+    """The side view down the middle, from the heights read off the grid and how far the nose, brow and chin stand out."""
+    p = [(crown, -90), (crown + 12, -30), (crown + 40, 8), (crown + 88, 30), (-62, 42), (-32, brow), (-8, brow - 10), (tip - 50, 52), (tip - 18, tipz - 10), (tip, tipz), (tip + 9, tipz - 9), (max(base, tip + 13), 53), (mouth - 7, 54), (mouth, 50), (mouth + 10, 51),
+         (mouth + 22, 44), (chin - 26, jut + 3), (chin - 14, jut), (chin - 6, jut - 13), (chin, 5)]
+    return [q for i, q in enumerate(p) if i == 0 or q[0] > p[i - 1][0]]
+
+
+def both(d):
+    """The other side of a face's brow or eye, mirrored: returns dict(L=, R=)."""
+    m = lambda p: [(-x, y) for x, y in p]
+    r = {k: (m(v) if k in ('p', 'up', 'lo') else [{**q, 'p': m(q['p'])} for q in v] if k == 'crease' else (-v[0], *v[1:]) if k == 'iris' else v) for k, v in d.items()}
+    return dict(L=d, R=r)
+
+
+def skull(crown):
+    """The back of the head for a crown at this height."""
+    return [(crown, -100), (crown + 35, -195), (crown + 85, -245), (-50, -262), (10, -250), (50, -228), (90, -192), (114, -174), (230, -146)]
+
+
+def uniform(top=212, w=58, v=372, jumper=(50, 36, 48), robe=(30, 28, 33), trim=((122, 34, 42), (206, 158, 62)), tie=(122, 34, 42), stripe=(206, 158, 62)):
+    """School uniform (Gryffindor by default): white collar, striped tie, V-neck jumper with its two trim bands, open robe."""
+    m = lambda p: [(-x, y) for x, y in p]; Q = lambda *p: [q for q in p for _ in (0, 1)]
+    vee = lambda d: [(w + 14 + d, top - 2), (w + 14 + d, top - 2), (w + 4 + d, top + 60), (0, v + d * 1.6), (0, v + d * 1.6), (-w - 4 - d, top + 60), (-w - 14 - d, top - 2), (-w - 14 - d, top - 2)]
+    C = [dict(p=vee(17), c=trim[0], w=1.8), dict(p=vee(11), c=trim[1], w=0), dict(p=vee(5), c=trim[0], w=0), dict(p=vee(0), c=(238, 238, 236), w=1.8),
+         dict(p=Q((-10, top + 62), (10, top + 62), (19, v + 30), (-19, v + 30)), c=tie, w=1.8)]
+    C += [dict(p=Q((-a, y + 10), (a, y - 2), (a, y + 4), (-a, y + 16)), c=stripe, w=0) for y, a in ((top + 78, 11), (top + 108, 13), (top + 138, 15))]
+    C += [dict(p=Q((-14, top + 42), (14, top + 42), (10, top + 63), (-10, top + 63)), c=tie, w=1.8)]
+    col = [(w, top - 4), (w + 12, top + 10), (w + 8, top + 40), (w - 22, top + 78), (w - 22, top + 78), (6, top + 42), (24, top + 26), (w - 14, top + 14)]
+    C += [dict(p=q, c=(238, 238, 236), w=2) for q in (col, m(col))]
+    rb = [(w + 40, top + 6), (w + 40, top + 6), (w + 66, top + 40), (w + 74, top + 120), (w + 70, v + 80), (w + 70, v + 80), (300, v + 80), (300, v + 80), (300, top), (300, top)]
+    return C + [dict(p=q, c=robe, w=2.2) for q in (rb, m(rb))]
+
+
+def load(name, house=None):
     d = os.path.join(REFS, name); ns = {}
-    ns['suit'] = suit; exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
+    ns.update(suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
     P = ns['P']
+    if house is not None:
+        P['house'] = house
     f = os.path.join(d, 'points.npy')
     P['points'] = np.load(f) if 'points' not in P else P['points']
     return P
