@@ -5790,6 +5790,611 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "8917db2f",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.57,
+   "src": "estimate",
+   "sid": "session_01J1JB7Wv5BZGhz3xbHLKgqc",
+   "steps": 49,
+   "hist_k": 312,
+   "kinds": {
+    "film-file search": 11.7,
+    "tool search": 17.4,
+    "whole-file .py read": 6.2,
+    "renders": 6.3,
+    "pictures": 8.5,
+    "reading guides": 0.5,
+    "reading kit code": 0.1,
+    "running checks and tools": 2.5,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 34.1,
+    "start-up reading": 7.9,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 10,
+    "tool search": 33,
+    "whole-file .py read": 8,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 13,
+    "pictures": 19,
+    "other": 6
+   },
+   "split": {
+    "usd": 5.7389,
+    "total": 5.7389,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 37.1,
+     "Claude's words": 27.4,
+     "carried history": 26.3,
+     "start-up floor": 9.3
+    },
+    "origins": {
+     "Claude's words": 40.4,
+     "result: tool search": 18.9,
+     "start-up floor": 9.3,
+     "result: whole-file .py read": 8.9,
+     "result: pictures": 8.2,
+     "result: film-file search": 7.1,
+     "messages and reminders": 5.1,
+     "result: renders": 1.1,
+     "result: other": 1.0
+    },
+    "named": {
+     "writing code": 20.8,
+     "thinking": 13.6,
+     "reading film code": 12.9,
+     "reading kit code": 10.9,
+     "start-up reading (rules, tools, first files)": 9.3,
+     "looking at pictures": 8.2,
+     "commands": 5.0,
+     "our hooks (start-up, checks after each step)": 4.5,
+     "reading notes": 4.4,
+     "reading chat records": 2.7,
+     "running checks and tools": 1.8,
+     "start-up and handover tools": 1.5,
+     "renders": 1.1,
+     "reading guides": 0.8,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "the app's notices and reminders": 0.6,
+     "helper and chat prompts": 0.5,
+     "messages to Sam": 0.5,
+     "background-job notices": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 11,
+    "work_pct": 0.41,
+    "reads": [
+     [
+      "source/patriot_christmas_talk.py",
+      7.6,
+      0.1227
+     ],
+     [
+      "source/patriot_christmas_fabric.py",
+      5.2,
+      0.083
+     ],
+     [
+      "source/patriot_christmas_shove.py",
+      4.4,
+      0.0712
+     ],
+     [
+      "source/patriot_christmas_leap.py",
+      4.1,
+      0.0667
+     ],
+     [
+      "source/focus.py",
+      3.8,
+      0.058
+     ],
+     [
+      "source/places.py",
+      3.2,
+      0.0484
+     ],
+     [
+      "notes/patriot-christmas.md",
+      2.5,
+      0.0397
+     ],
+     [
+      "source/patriot_christmas.py",
+      1.9,
+      0.0314
+     ],
+     [
+      "notes/patriot-christmas-beats.md",
+      1.8,
+      0.0301
+     ],
+     [
+      "/tmp/a1/s2.jpg",
+      1.7,
+      0.0269
+     ],
+     [
+      "source/patriot_christmas_lines.py",
+      1.6,
+      0.0264
+     ],
+     [
+      "/tmp/a1/s1.jpg",
+      1.6,
+      0.0252
+     ],
+     [
+      "guides/fix-pack.md",
+      1.5,
+      0.0245
+     ],
+     [
+      "/root/.claude/projects/-home-user-Animation-/8917db2f-a95a-5e75-81a6-64f55b5bc1a2/tool-results/b4z8zkenb.txt",
+      1.0,
+      0.0147
+     ],
+     [
+      "source/patriot_christmas_cast.py",
+      0.8,
+      0.013
+     ],
+     [
+      "story/patriot-christmas-places.txt",
+      0.8,
+      0.013
+     ],
+     [
+      "source/eyesread.py",
+      0.4,
+      0.0063
+     ],
+     [
+      "source/eyekit.py",
+      0.4,
+      0.0063
+     ],
+     [
+      "source/people_parts.py",
+      0.4,
+      0.0063
+     ]
+    ],
+    "base_pct": 7.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 10
+    },
+    "other": {
+     "other": 9,
+     "shared:handover.py": 1,
+     "film notes": 1,
+     "shared:fn.py": 2,
+     "shared:patriots5_cast.py": 1,
+     "shared:places.py": 2,
+     "shared:focus.py": 1,
+     "shared:views.py": 1,
+     "shared:filmkit.py": 1,
+     "shared:touch.py": 2,
+     "shared:facehouse_b.py": 2,
+     "shared:faces.py": 2,
+     "shared:people_christmas.py": 2,
+     "shared:facehouse_c.py": 1,
+     "shared:turnhead.py": 1,
+     "shared:subtitles.py": 2,
+     "shared:kittests_complex.py": 1,
+     "shared:chainguard.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git fetch origin claude/cre",
+      "",
+      762
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; sleep 8; (nohup python3 source/handover.py start sessi",
+      "",
+      15248
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/patriot-christmas-beats.md source/patriot_christmas*.py guides/job-packs.m",
+      "Notes round",
+      "",
+      7388
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n '71,146p' /tmp/claude-limits/print-965-8400.txt",
+      "",
+      4432
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/patriot_christmas*.py source/patriot_christmas_talk.py",
+      "cd /home/user/Animation-; wc -l source/patriot_christmas*.py; sed -n '1,400p' so",
+      "",
+      27154
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/patriot_christmas.py",
+      "cd /home/user/Animation-; sed -n '55,712p' source/patriot_christmas.py # all",
+      "",
+      2179
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/8917db2f-a95a-5e75-81a6-64f55b5bc1a",
+      "cd /home/user/Animation-; F=/root/.claude/projects/-home-user-Animation-/8917db2",
+      "",
+      10551
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/8917db2f-a95a-5e75-81a6-64f55b5bc1a",
+      "cd /home/user/Animation-; F=/root/.claude/projects/-home-user-Animation-/8917db2",
+      "",
+      9388
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/patriot_christmas_cast.py story/patriot-christmas-places.txt source/patri",
+      "cd /home/user/Animation-; cat source/patriot_christmas_cast.py story/patriot-chr",
+      "",
+      9805
+     ],
+     [
+      18,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/check_gaze* source/*gaze* source/*eye* source/satire_style.p",
+      "def eyes\\|gaze_dy\\|'look'",
+      "",
+      1370
+     ],
+     [
+      21,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/patriots5_cast.py notes/patriot-christmas.md",
+      "head_yaw\\|look\\|gaze",
+      "",
+      8826
+     ],
+     [
+      22,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "^def \\|^class \\|^    def \\|\\['items'\\]\\|_SORTED",
+      "",
+      2103
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/places_grotto.py source/patriot_christmas.py source/clipstamp.py source/w",
+      "'side'\\|'wide'\\|\\",
+      "",
+      2151
+     ],
+     [
+      24,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "cd /home/user/Animation-; sed -n 140,170p source/places.py; sed -n 225,346p sour",
+      "",
+      12734
+     ],
+     [
+      25,
+      "other",
+      "shared:focus.py",
+      "source/focus.py source/patriots5_cast.py",
+      "def patriot\\b",
+      "",
+      15272
+     ],
+     [
+      27,
+      "other",
+      "shared:fn.py",
+      "source/*.py /root/.claude/projects/-home-user-Animation-/8917db2f-a95a-5e75-81a6",
+      "cam_for",
+      "",
+      3964
+     ],
+     [
+      28,
+      "film",
+      "before show",
+      "source/*.py source/patriot_christmas story/patriot-christmas-places.txt source/p",
+      "patriot_christmas\\b",
+      "",
+      209
+     ],
+     [
+      30,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py",
+      "def drawn_snap",
+      "",
+      2956
+     ],
+     [
+      31,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/views_c.py source/views_d.py",
+      "mirror\\|head_yaw",
+      "",
+      11080
+     ],
+     [
+      32,
+      "other",
+      "shared:touch.py",
+      "source/touch.py source/*.py",
+      "eyeline\\|looks_at",
+      "",
+      780
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/views.py source/patriot_christmas.py source/patriot_christmas_leap.py sou",
+      "def snap",
+      "",
+      5289
+     ],
+     [
+      34,
+      "film",
+      "before show",
+      "story/patriot-christmas-people.txt source/people_parts.py source/people*.py sour",
+      "'flush'\\|'pale'\\|blush\\|sweat",
+      "",
+      11282
+     ],
+     [
+      38,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/people_christmas.py",
+      "cd /home/user/Animation-; sed -n 340,520p source/facehouse_b.py; sed -n 395,475p",
+      "",
+      20146
+     ],
+     [
+      39,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/facehouse*.py source/*.py",
+      "^def brows",
+      "",
+      15215
+     ],
+     [
+      40,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "^def brow_uv",
+      "",
+      13466
+     ],
+     [
+      41,
+      "other",
+      "shared:people_christmas.py",
+      "source/*.py source/people_christmas.py source/facehouse_b.py",
+      "santa_cap\\|HAT\\[\\|HAT\\b",
+      "",
+      2115
+     ],
+     [
+      42,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/people_christmas.py",
+      "^import\\|^from\\|FA\\b",
+      "",
+      632
+     ],
+     [
+      44,
+      "other",
+      "shared:people_christmas.py",
+      "source/people_christmas.py",
+      "cd /home/user/Animation-; sed -i 's/^import people_parts as PP$/import people_pa",
+      "",
+      344
+     ],
+     [
+      50,
+      "film",
+      "before show",
+      "source/patriot_christmas_talk.py source/patriot_christmas_lines.py story/patriot",
+      ")\n\n# --- shot 2\ns=sub(s,",
+      "",
+      561
+     ],
+     [
+      60,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/faces.py",
+      "look",
+      "",
+      4402
+     ],
+     [
+      61,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/faces.py source/views_c.py source/people_turned.py",
+      "'look'\\|look \\* \\|look\\*",
+      "",
+      754
+     ],
+     [
+      66,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "def caption_at",
+      "",
+      3723
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -i 's/if CROP: im=im.crop/if CROP: im=im.crop/' /t",
+      "",
+      31
+     ],
+     [
+      69,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "burnham\\|return None\\|ss is None",
+      "",
+      255
+     ],
+     [
+      71,
+      "film",
+      "before show",
+      "story/patriot-christmas-places.txt source/patriot_christmas_talk.py source/subti",
+      "cd /home/user/Animation-; sed -i 's/lens 7300, at -0.02 0/lens 8000, at -0.01 0/",
+      "",
+      2443
+     ],
+     [
+      72,
+      "film",
+      "before show",
+      "source/patriot_christmas.py source/patriot_christmas_shove.py source/patriot_chr",
+      "smile=\\|corners=",
+      "",
+      842
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; (timeout 118 python3 /tmp/w/sheet.py /tmp/w/g.jpg 9 24",
+      "",
+      31
+     ],
+     [
+      76,
+      "other",
+      "shared:touch.py",
+      ".claude/hooks source/*.py .claude/settings.json source/kittests*.py source/touch",
+      "Sonnet",
+      "",
+      3996
+     ],
+     [
+      77,
+      "other",
+      "shared:kittests_complex.py",
+      "source/kittests_complex.py source/kittests*.py source/kittests.py .claude/hooks/",
+      "def .*santa\\|def .*christmas\\|def beard",
+      "",
+      3553
+     ],
+     [
+      81,
+      "other",
+      "shared:chainguard.py",
+      ".claude/hooks/chainguard.py",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Patriot Christmas: notes 1",
+      "",
+      2218
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "christmas.py check",
+      "",
+      317
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/learn/patriot-christmas/animatic-1-check.txt",
+      "rope\\|dad1 reaches",
+      "",
+      264
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "christmas.py check",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
