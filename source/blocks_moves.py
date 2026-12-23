@@ -67,6 +67,17 @@ def smooth(u):
 
 
 # ------------------------------------------------------------------------------------------------ a move
+def limb(m, bone):
+    """The way an upper arm or a thigh points, down its length, one arrow a picture."""
+    R = m.R[:, B[bone]]
+    return -R[:, :, 1] if bone.startswith('thigh') else R[:, :, 0] * (1 if bone.endswith('L') else -1)
+
+
+def joints_side(m, sd):
+    """From the hips' middle out to this side's hip, one arrow a picture (the pelvis's own sideways axis)."""
+    return m.R[:, B['pelvis']][:, :, 0] * (1 if sd == 'L' else -1)
+
+
 class Move:
     def __init__(self, root, R, grip=None, face=None, src=None):
         self.root, self.R = np.asarray(root, float), np.asarray(R, float)
@@ -150,6 +161,50 @@ class Move:
             if p:
                 L[:, B[n]] = np.swapaxes(self.R[:, B[p]], -1, -2) @ self.R[:, B[n]]
         return L
+
+    def plain(self, body=.35, arms=.6, sway=.25, bounce=.6, apart=4.5, arm_out=9):
+        """A plain, deadpan walk (Sam, 23 Dec: "a bit too jolly and swaying"): the body straight up its own path. body, arms: how much of each
+        bone's swing away from its average is kept; sway, bounce: how much of the hips' side-to-side and up-and-down is kept. The legs stride as recorded,
+        but each foot lands under its own hip (apart: degrees outward; no catwalk crossing) and neither arm flicks out wider than arm_out degrees."""
+        L, out = self.local(), self.copy()
+        q = unroll(R2q(L))
+        for n, k in [(b, body) for b in ('pelvis', 'abdomen', 'chest', 'neck', 'head', 'clavL', 'clavR')] + [(b, arms) for b in ('uarmL', 'uarmR', 'farmL', 'farmR')]:
+            i = B[n]
+            m = q[:, i].mean(0)
+            M = q2R((m / np.linalg.norm(m))[None])[0]
+            L[:, i] = M @ expR(logR(M.T @ L[:, i]) * k)
+        legs = [B[b + s] for b in ('thigh', 'shin', 'foot') for s in 'LR']
+        keep = self.R[:, legs].copy()
+        out.R = self._from_local(L).R
+        out.R[:, legs] = keep
+        go = (self.root[-1] - self.root[0]) * [1, 0, 1]
+        if np.linalg.norm(go) > .3:
+            side = np.cross([0, 1, 0], go / np.linalg.norm(go))
+            s = (self.root - self.root[0]) @ side
+            out.root = self.root - np.outer(s * (1 - sway), side)
+            fwd = go / np.linalg.norm(go)
+            for sd in 'LR':
+                own = np.sign(((joints_side(out, sd)) @ side).mean()) or 1.0        # which way is outward for this limb
+                w = limb(out, 'uarm' + sd) + limb(out, 'farm' + sd)      # the way the whole arm points, shoulder to wrist
+                lat = np.degrees(np.arctan2(own * (w @ side), -w[:, 1]))
+                roll = lambda deg: np.array([expR(fwd * np.radians(d) * own) for d in deg])
+                over = -np.maximum(0, lat - arm_out) * .8
+                tryR = roll(over)
+                if (own * ((tryR @ w[..., None])[..., 0] @ side)).mean() > (own * (w @ side)).mean():
+                    tryR = np.swapaxes(tryR, -1, -2)
+                for b in ('uarm', 'farm', 'hand'):
+                    out.R[:, B[b + sd]] = tryR @ out.R[:, B[b + sd]]
+                v = limb(out, 'thigh' + sd)
+                T = roll(np.full(len(self), apart))
+                if (own * ((T @ v[..., None])[..., 0] @ side)).mean() < (own * (v @ side)).mean():
+                    T = np.swapaxes(T, -1, -2)
+                for b in ('thigh', 'shin'):
+                    out.R[:, B[b + sd]] = T @ out.R[:, B[b + sd]]
+        else:
+            out.root = self.root.copy()
+        y = out.root[:, 1]
+        out.root[:, 1] = y.mean() + (y - y.mean()) * bounce
+        return out
 
     def push(self, k=1.25, bones=('abdomen', 'chest', 'neck', 'head', 'clavL', 'clavR', 'uarmL', 'uarmR', 'farmL', 'farmR'), win=None):
         """Stronger poses: each bone's bend away from its own average (over win seconds, or the whole move) grows by k."""
