@@ -606,6 +606,12 @@ class Draw:
                     k = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 5) - cv2.GaussianBlur(b.astype(np.float32), (0, 0), 5)
                     near = (a | b) & (cv2.dilate(a.astype(np.uint8), e_) > 0) & (cv2.dilate(b.astype(np.uint8), e_) > 0) & (cv2.dilate((~(a | b)).astype(np.uint8), e_) == 0)
                     N[near] = np.where(k[near] > 0, f_, NECK)
+        if self.hs and self.solo and not F.knit:                 # seen from above, the crown is all hair: no scrap of scalp or hole shut in by it
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((N != HAIR).astype(np.uint8), connectivity=4)
+            for j in range(1, n_):
+                x_, y_, w_, h_, sz = st[j]
+                if sz < 2500 and x_ > 0 and y_ > 0 and x_ + w_ < w and y_ + h_ < h:
+                    m = lab == j; N[m] = HAIR; D[m] = np.maximum(D[m], np.median(D[(cv2.dilate(m.astype(np.uint8), el) > 0) & ~m]))
         if self.ex.get('jaw', 0) > .05:                          # the stretch the dropped jaw opens is mouth, not a hole
             ym, w_ = self.P['mouth_y'], .75 * abs(self.P['mouth']['ot'][-1][0]); x_ = np.linspace(-w_, w_, 24)
             q = np.vstack([F.on_skin(np.c_[x_, 0 * x_ + ym - 6]), F.on_skin(np.c_[x_[::-1], 0 * x_ + ym + 10])])

@@ -353,8 +353,9 @@ class Mesh:
             self.part += [PID[p]] * (2 * len(j))
             self.C.append(np.broadcast_to(np.array((tuple(c0[:3]) + tuple((inner or c0)[:3])), np.uint8), (2 * len(j), 6)))
 
-    def tube(self, pts, r, col, part, m=18, flat=None, cap=(True, True)):
-        """A tube through pts, radii r (one number, or (across, deep), each); flat: the way 'deep' points."""
+    def tube(self, pts, r, col, part, m=18, flat=None, cap=(True, True), limb=False):
+        """A tube through pts, radii r (one number, or (across, deep), each); flat: the way 'deep' points.
+        limb: past its middle joint the way round is carried on from the bone above, so a limb bent square never twists or pinches."""
         pts, r = np.asarray(pts, float), np.asarray(r, float)
         r = np.stack([r, r], 1) if r.ndim == 1 else r
         T = np.gradient(pts, axis=0)
@@ -363,7 +364,7 @@ class Mesh:
         th = np.linspace(0, 2 * np.pi, m, endpoint=False)
         rings, prev = [], None
         for p, t, (ra, rb) in zip(pts, T, r):
-            f = ref - t * ref.dot(t) if prev is None or flat is not None else prev - t * prev.dot(t)
+            f = ref - t * ref.dot(t) if prev is None or flat is not None and not (limb and len(rings) > len(pts) * .3) else prev - t * prev.dot(t)
             if np.linalg.norm(f) < 1e-2:
                 f = np.cross(t, (0, 1.0, 0)) if abs(t[1]) < .9 else np.cross(t, (1.0, 0, 0))
             prev = f = unit(f)

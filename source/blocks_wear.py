@@ -335,9 +335,9 @@ def _arms(m, J, s, W, far):
         if s['wear'] == 'armour':                                 # a bare arm, muscled, with a bracer
             sc = dk(skin, f)
             ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.046, .066, .061, .058, .047, .046, .052, .038, .032]) * k * (.3 + .7 * lk)
-            m.tube(path, ra, sc, ['pit' + sd if u < .10 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False))
+            m.tube(path, ra, sc, ['pit' + sd if u < .10 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False), limb=True)
             q = int(np.searchsorted(t, .17)) + 1                  # the cape's red cap over the top of the arm
-            m.tube(path[:q], ra[:q] + np.linspace(.003, .012, q) * k, dk(s['cape'], f), ['pit' + sd if u < .08 else 'cuff' + sd for u in t[:q - 1]], 24, flat=fwd, cap=(True, False))
+            m.tube(path[:q], ra[:q] + np.linspace(.003, .012, q) * k, dk(s['cape'], f), ['pit' + sd if u < .08 else 'cuff' + sd for u in t[:q - 1]], 24, flat=fwd, cap=(True, False), limb=True)
             a, b = E + (Wr - E) * .34, E + (Wr - E) * .93
             m.tube([a, a + (b - a) * .5, b], np.array([.0545, .050, .042]) * k * (.3 + .7 * lk), dk(s['top'], f), 'cuff' + sd, 20, flat=fwd, cap=(False, False))
         else:
@@ -348,7 +348,7 @@ def _arms(m, J, s, W, far):
                 _tube_uv(m, path, rs, c, ['pit' + sd if u < .12 else 'sleeve' + sd for u in t[:-1]], fwd, (im * f).astype(np.uint8), k, sg)
                 m.tube([Wr - fa * .034 * k, Wr + fa * .004 * k], np.array([.046, .043]) * k * (.4 + .6 * lk), dk(s['top'], f * .8), 'cuff' + sd, 18, flat=fwd)
             else:
-                m.tube(path, rs, c, ['pit' + sd if u < .14 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False))
+                m.tube(path, rs, c, ['pit' + sd if u < .14 else 'sleeve' + sd for u in t[:-1]], 24, flat=fwd, cap=(True, False), limb=True)
                 if s['wear'] == 'two_piece':
                     m.tube([Wr - fa * .02 * k, Wr + fa * .011 * k], np.array([.038, .038]) * k * (.4 + .6 * lk), s['shirt'], 'cuff' + sd, 18, flat=fwd)
                 else:                                             # the jumper's cuff inside the robe's wide one
@@ -371,7 +371,7 @@ def ball(m, c, r, col, part, n=18):
 def _tube_uv(m, path, r, col, part, flat, im, k, sg):
     """A sleeve with paint on it: the way round is measured from the outside of the arm towards the front, the same on both arms."""
     n0 = len(m.P)
-    m.tube(path, r, col, part, 36, flat=flat, cap=(True, False))
+    m.tube(path, r, col, part, 36, flat=flat, cap=(True, False), limb=True)
     nq = len(m.P[-1]) // 72                                       # rings of patches, the cap's first
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))] / k
     s = np.r_[[s[0]] * (nq + 1 - len(s)), s]
@@ -402,7 +402,7 @@ def _legs(m, J, s, W, far):
         r = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], [.090, .091, .081, .068, .065, .064, .060, .060, .063])
         r = r * k * (.35 + .65 * lk) * (.7 + .3 * s['hips']) * (np.interp(t, [0, .3, .5], [.88, .94, 1]) if W.get('skirt') else np.interp(t, [0, .5, .8, 1], [1, 1, .9, .8]) if s['wear'] == 'armour' else 1)
         fwd = R[B.B['thigh' + sd]][:, 2]
-        m.tube(path, r, c, ['groin' + sd if u < .13 else 'leg' + sd for u in t[:-1]], 26, flat=fwd, cap=(True, False))
+        m.tube(path, r, c, ['groin' + sd if u < .13 else 'leg' + sd for u in t[:-1]], 26, flat=fwd, cap=(True, False), limb=True)
         B._shoe(m, J, sd, dk(s['shoe'], far['leg' + sd]))
         if s['wear'] == 'armour':                                 # tall boots
             a = Kn + (A - Kn) * .30
