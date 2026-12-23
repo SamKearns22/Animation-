@@ -79,18 +79,31 @@ class Q:
             d['e' + sd] = e / (np.linalg.norm(e) + 1e-9)
         return d
 
-    def frame(self, d):
+    def frame(self, d, side=None):
+        """side: {'L': (z, y), 'R': ..} which way the elbow points, length 0 to 1; the shorter, the more it swings out past the body, so it crosses over in several pictures, never in one."""
         f = M.pose(root=(0, d['hip'][1], d['hip'][0]), spine=tuple(d['spine']), head=float(d['head'][0]), footL=float(d['L'][2]), footR=float(d['R'][2]), turnout=(4, 4))
-        J = B.joints(self.who, f)
+        J, sides = B.joints(self.who, f), {}
         for sd in 'LR':
             w = float(d['knee'][0])
             pole = np.array([0, .12, 1.]) * (1 - w) + f['R'][B.B['pelvis']][:, 2] * w + [0, 2.5 * float(d['kup'][0]), 0]
             B.reach(f, self.who, 'leg' + sd, np.array([J['an' + sd][0], d[sd][1], d[sd][0]]), pole=pole)
             on, sh = float(d['on' + sd][0]), J['sh' + sd]
             p = d['h' + sd] * on + (sh[[2, 1]] + d['o' + sd]) * (1 - on)
-            B.reach(f, self.who, 'arm' + sd, np.array([sh[0] * .9, p[1], p[0]]), pole=np.array([B.SG[sd] * .12, d['e' + sd][1], d['e' + sd][0]]))
+            v = B.unit(p - sh[[2, 1]])
+            n = np.array([-v[1], v[0]])
+            c = float(d['e' + sd] @ n)
+            sides[sd] = n * (1. if c > 0 else -1.)
+            q = sides[sd] if side is None else side[sd]
+            w0 = f['R'][[B.B['uarm' + sd], B.B['farm' + sd]]].copy()
+            for m in ((1., .6, .3, 0., -.4, -1.) if side is None else (1.,)):   # an elbow rests on the floor, it never goes into it: it turns out, then over
+                f['R'][[B.B['uarm' + sd], B.B['farm' + sd]]] = w0
+                B.reach(f, self.who, 'arm' + sd, np.array([sh[0] * .9, p[1], p[0]]), pole=np.array([B.SG[sd] * (.12 + math.sqrt(max(0., 1 - q @ q * m * m))), q[1] * m, q[0] * m]))
+                if (sh + f['R'][B.B['uarm' + sd]] @ [B.SG[sd] * self.s['uarm'] * self.k, 0, 0])[1] > self.r * .8:
+                    break
+            sides[sd] = q * m
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
         f['sq'] = 0.
+        self.sides = sides
         return f
 
     # -- the poses everything is made of (z: where the feet are)
@@ -192,7 +205,17 @@ def play(q, keys):
         e = keys[i + 1][2] if len(keys[i + 1]) > 2 else None
         u[m] = i + (x ** 2.2 if e == 'in' else 1 - (1 - x) ** 2.2 if e == 'out' else x if e == 'line' else M.smooth(x))
     V = {n: PchipInterpolator(np.arange(len(keys)), np.array([k[1][n] for k in keys]), axis=0)(u) if len(keys) > 1 else np.repeat([keys[0][1][n]], len(t), 0) for n in keys[0][1]}
-    return [q.frame({n: v[i] for n, v in V.items()}) for i in range(len(t))]
+    D = [{n: v[i] for n, v in V.items()} for i in range(len(t))]
+    F, side = [], []
+    for d in D:
+        F.append(q.frame(d))
+        side.append([q.sides[sd] for sd in 'LR'])
+    side = np.array(side)                                                # pictures x arms x (z, y)
+    if len(F) < 2:
+        return F
+    w = np.hanning(13)[1:-1]
+    side = np.stack([[np.convolve(np.pad(side[:, j, c], 5, 'edge'), w / w.sum(), 'valid') for c in (0, 1)] for j in (0, 1)])
+    return [q.frame(d, dict(L=side[0, :, i], R=side[1, :, i])) for i, d in enumerate(D)]
 
 
 def still(q, key, seconds=0.):
@@ -376,7 +399,7 @@ def get_up(who):
     on = q.key((z1 - .04 * k, q.up * .955), (10, 16, 20), 8, tuple(ft), _step(q, q.back(zk * .6), q.foot(z1 - .05 * k), .0, 20), hL=(16, 30), hR=(12, 28))
     end = q.stand(z1 - .02 * k, gap=.02)
     end['L'] = np.array(ft, float)
-    return dict(F=_timed(q, [(0, lie), (.4, lie), (.85, push), (1.0, push), (1.45, up, 'line'), (1.75, fo, 'out'), (1.95, fo), (2.25, sw, 'line'), (2.5, kn1, 'line'), (2.85, kn), (3.0, kn), (3.40, half, 'line'), (3.70, on, 'line'), (3.95, end, 'out'), (4.7, end)]))
+    return dict(F=_timed(q, [(0, lie), (.2, lie), (.88, push), (1.0, push), (1.45, up, 'line'), (1.75, fo, 'out'), (1.95, fo), (2.25, sw, 'line'), (2.5, kn1, 'line'), (2.85, kn), (3.0, kn), (3.40, half, 'line'), (3.70, on, 'line'), (3.95, end, 'out'), (4.7, end)]))
 
 
 def climb_wall(who):

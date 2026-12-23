@@ -11,15 +11,15 @@ ft=ImageFont.truetype(H+'/../../../source/fonts/DejaVuSans-Bold.ttf',30); BAR=60
 # (words, how the panels lie, [(who, act)], metres tall)
 S=[('Running','rows',[('m_heavy','run'),('girl_8','run')],2.15),
    ('Tripping and catching themselves','rows',[('m_average','stumble'),('w_pear','stumble')],2.15),
-   ('Leaning on a wall, on a table','cols',[('d_slim','lean_wall'),('m_older','lean_table')],2.3),
-   ('Kneeling down','cols',[('m_older','kneel_down'),('d_full','kneel_down')],2.2),
-   ('Crouching down','cols',[('girl_8','crouch_down'),('m_heavy','crouch_down')],2.2),
+   ('Leaning on a wall, on a table','rows',[('d_slim','lean_wall'),('m_older','lean_table')],2.05),
+   ('Kneeling down','rows',[('m_older','kneel_down'),('d_full','kneel_down')],2.05),
+   ('Crouching down','rows',[('girl_8','crouch_down'),('m_heavy','crouch_down')],2.05),
    ('Lying down','rows',[('m_average','lie_down'),('d_slim','lie_down')],2.05),
    ('Getting up off the front','rows',[('m_heavy','get_up'),('girl_8','get_up')],2.05),
    ('Getting up off the back','rows',[('w_pear','rise'),('m_older','rise')],2.05),
    ('Climbing over a wall','rows',[('girl_8','climb_wall'),('m_average','climb_wall')],2.5),
    ('Climbing a ladder','cols',[('m_average','ladder'),('w_pear','ladder')],3.6),
-   ('Picking up a box','cols',[('w_pear','pick_up'),('m_older','pick_up')],2.2),
+   ('Picking up a box','rows',[('w_pear','pick_up'),('m_older','pick_up')],2.05),
    ('Carrying: a small box, a heavy one','rows',[('girl_8','carry'),('m_heavy','carry_heavy')],2.45)]
 def panel(n,who,act,tall,W,HH):
     d=AC.act(act,who)

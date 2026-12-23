@@ -2489,7 +2489,7 @@ def flat_acts_touch_what_they_should():
             if not -.030 <= h <= .015:
                 bad.append(f'{n} {w} {h * 100:.1f} cm')
     slid = {}
-    for n in ('crouch_down', 'kneel_down', 'get_up', 'climb_wall', 'pick_up', 'stumble'):
+    for n in ('crouch_down', 'kneel_down', 'get_up', 'climb_wall', 'pick_up', 'stumble', 'lie_down', 'rise'):
         for w in ('m_average', 'm_heavy', 'girl_8'):
             F = AC.act(n, w)['F']
             J = [FL.B.joints(w, f) for f in F]
@@ -2499,7 +2499,13 @@ def flat_acts_touch_what_they_should():
                 on = (b[:, 1] < .012) & (a[:, 1] < .012)                  # flat on the floor in two pictures running: it may not travel
                 d = np.abs(np.diff(b[:, 0]))
                 worst = max(worst, float(d[on[1:] & on[:-1]].max(initial=0)))
-            slid[n, w] = worst
+            slid[n, w] = worst if n not in ('lie_down', 'rise') else 0.          # (there the heels do slide out along the floor as he sits)
+            for sd in 'LR':                                                    # an elbow swings over, it never snaps from one side of the arm to the other in one picture, and it never goes into the floor
+                e = np.array([(j['el' + sd] - j['P'])[[0, 1, 2]] for j in J])[:, 1:]
+                snap = float(np.linalg.norm(np.diff(e, axis=0), axis=1).max()) / J[0]['k']
+                deep = min(float(j['el' + sd][1]) for j in J)
+                if snap > .31 or deep < .002:
+                    bad.append(f'{n} {w} elbow snaps {snap * 100:.0f} cm or lies at {deep * 100:.0f} cm')
     skid = {k: round(v * 100, 1) for k, v in slid.items() if v > .02}
     G = AC.drawn('m_older', AC.act('lean_table', 'm_older')['F'], 'right')[0]
     hand = G['handR'][1] - FL.B.hand_r(G['s']) * G['k'] - .76

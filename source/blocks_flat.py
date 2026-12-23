@@ -290,7 +290,7 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
-    if G['side'] and leg or G['side'] and np.linalg.norm(e - A) > .55 * (l1 + l2):
+    if G['side'] and leg or G['side'] and not G['act'] and np.linalg.norm(e - A) > .55 * (l1 + l2):   # (an act's arm is drawn where its elbow is, so it can swing across)
         d = e - A
         if not leg:                                                # an arm reaching partly to us or away is drawn shorter, never bent more than it is
             c3 = np.clip(np.linalg.norm(d) / (np.linalg.norm(J[c + sd] - J[a + sd]) + 1e-9), .72, 1)
