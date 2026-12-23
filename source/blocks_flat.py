@@ -124,6 +124,8 @@ def flat(who, f, p):
             G[b + sd], G[c + sd] = _limb(G, sd, a, b, c, L1 * k, L2 * k, e)
         an, h, bl = pt(J['an' + sd]), pt(J['heel' + sd]), pt(J['ball' + sd])
         G['an' + sd], G['heel' + sd], G['ball' + sd] = an, h, bl
+        if not side:
+            _flow(G, sd)
         w, e = G['wr' + sd], G['el' + sd]
         G['hand' + sd] = w + B.unit(w - e) * B.hand_r(s) * k * .72
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
@@ -134,6 +136,26 @@ def flat(who, f, p):
         fw = np.mean([np.clip(((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
         G['sat'] = float(np.clip((fw - .55) / .30, 0, 1))              # 0 standing, 1 sat facing us
     return G
+
+
+def _flow(G, sd):
+    """A hanging arm leaves the shoulder outwards, its elbow a little out from the body and the forearm coming back in (Sam, 23 Dec: "the arm needs to
+    flow outwards from the shoulder a bit more"; guides/figure-rig.md 2). An arm that is raised, or reaches across the body, is left where it was put."""
+    k, s, A, E, Wr = G['k'], G['s'], G['sh' + sd], G['el' + sd], G['wr' + sd]
+    c, ax, _ = _on(G, .30)
+    out = 1. if (A - c) @ ax > 0 else -1.
+    L = (s['uarm'] + s['farm']) * k
+    low = np.clip(((A - Wr)[1] / L - .55) / .3, 0, 1)                   # hanging, not raised
+    aside = np.clip((((Wr - c) @ ax) * out / k - .10 * s['wide']) / .06, 0, 1)   # beside him, not across him
+    w = float(low * aside)
+    if w <= 0:
+        return
+    rot = lambda v, a: np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)])
+    now = math.degrees(math.atan2((E - A) @ ax * out, -(E - A)[1]))       # how far out the upper arm already leans
+    a = rad(max(0., 11.5 - max(now, 0.)) * w) * out
+    b = rad(max(0., 11.5 - max(now, 0.)) * .2 * w) * out                 # the forearm hardly follows: it comes back in
+    E2 = A + rot(E - A, a)
+    G['el' + sd], G['wr' + sd] = E2, E2 + rot(Wr - E, b)
 
 
 def _lap(G, sd):
@@ -405,6 +427,9 @@ def _legs(S, G, sides):
         m = S.tube(path, rr)
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
             S.disc(H + np.array([-.055 * G['face'], .002]) * k, .096 * k * lk, m)       # his seat, on the chair when he sits
+            if abs((K - H)[1]) < .10 * k:                                # what rests on a seat is flat along it
+                g, yb = G['face'], H[1] - .098 * k * lk
+                S.poly([(H[0] - .11 * k * g, H[1]), (H[0] - .11 * k * g, yb), (K[0] - .07 * k * g, yb), (K[0] - .07 * k * g, K[1])], m)
         S.shape(m, dk(s['legs'], f))
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
@@ -461,7 +486,7 @@ def _torso(S, G):
     hem = wr['hem'] - wr.get('skirt', 0)
     if not G['side']:
         ys = np.r_[np.linspace(.405, .10, 12), np.linspace(.07, hem, 7)]
-        right = [(0, .499), (n * .6, .503), (n - .002, .516), (n - .002, .516), (n + .020, .500), (.115 * s['wide'], .487), (.170 * s['wide'], .468), (.196 * s['wide'], .438), (.186 * s['wide'], .420)]
+        right = [(0, .499), (n * .6, .503), (n - .002, .516), (n - .002, .516), (n + .020, .500), (.115 * s['wide'], .487), (.165 * s['wide'], .470), (.186 * s['wide'], .440), (.180 * s['wide'], .415)]
         for y in ys:
             w = _w(G, max(y, -.03))[0]
             right.append((w + (.006 * (hem - y) / hem if y < 0 else 0) - (.004 if .1 < y < .3 else 0), y))
@@ -609,15 +634,24 @@ def _arm(S, G, sd):
     if not G['side']:
         c, ax, up = _on(G, B.SHY)                                     # the top of the sleeve sits under the shoulder's own slope
         o = (ax * (-1 if (Sh - c) @ ax > 0 else 1) * .002 - up * .030) * k
-    path = _bent(G, Sh + o, E, Wr, .05)
+    hang = float(np.clip((-B.unit(E - Sh)[1] - .45) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
+    path = _bent(G, Sh + o, E, Wr, .05 + .10 * hang * (_turn(Sh, E, Wr) < 50))
     t = B.along(path)
     rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], [.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042]) * k * lk
     m = S.tube(path, rr)
     hide = None
     if G.get('torso') is not None and not far:                       # the sleeve grows out of the shoulder: no line across the top of the arm
         hide = S.disc(Sh + [0, -.004 * k], .094 * k) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
-        U = cv2.morphologyEx((m | G['torso']), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(.075 * k * S.px) | 1,) * 2))
+        U = cv2.morphologyEx((m | G['torso']), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(.10 * k * S.px) | 1,) * 2))
+        if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
+            y, x = np.nonzero(U & S.disc(Sh + [0, -.030 * k], .105 * k))
+            hull = cv2.convexHull(np.stack([x, y], 1).astype(np.int32))
+            U = U.copy()
+            cv2.fillConvexPoly(U, hull, 255)
         near = S.disc(Sh + [0, .030 * k], .095 * k)
+        if hang > 0:                                                   # one long curve from the neck over the shoulder and down the sleeve
+            c_ = _on(G, B.SHY)
+            near = S.disc(Sh + c_[1] * (0 if G['side'] else .045 * k * np.sign((Sh - c_[0]) @ c_[1])) + [0, -.010 * k], .150 * k)
         col = dk(s['top'], f)
         e = np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)
         band = near & cv2.dilate(G['torso'], e) & ~cv2.erode(G['torso'], e)
@@ -629,12 +663,34 @@ def _arm(S, G, sd):
             S.shape(m, col, hide=hide | band)
         S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, col)            # the shoulder's outline is one curve, body and sleeve together
         S._ink(near & U & ~G['torso'] & ~m, 0, 0, col)
-        for q in S.edge(U, 3.5 * S.ss):
+        for q in S.edge(U, (3.5 + 6 * hang * (not G['side'])) * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
         S.shape(m, dk(s['top'], f))
+    if hide is not None and hang > 0:
+        _armhole(S, G, Sh, path, rr, hide, hang)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
+
+
+def _armhole(S, G, Sh, path, rr, hide, hang):
+    """Where the sleeve's edge runs up over the body it bends round towards the top of the shoulder, one curve with the arm, never a straight stub."""
+    k = G['k']
+    d = np.gradient(path, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+    n = np.stack([-d[:, 1], d[:, 0]], 1)
+    for sg in (1, -1):
+        e = path + n * (rr * sg)[:, None]
+        q = np.round(S.pt(e)).astype(int)
+        inn = hide[np.clip(q[:, 1], 0, S.H - 1), np.clip(q[:, 0], 0, S.W - 1)] > 0
+        i = int(np.nonzero(inn)[0][-1]) if inn.any() else -1
+        if i < 1 or i > len(e) - 4:
+            continue
+        p, up = e[i + 1], B.unit(e[i] - e[min(i + 4, len(e) - 1)])
+        top = Sh + n[i] * sg * .020 * k + np.array([0, .004]) * k          # towards the shoulder's point, stopping well short of it
+        c = p + up * .055 * k
+        u = np.linspace(0, .62 * hang, 24)[:, None]
+        S.line((1 - u) ** 2 * p + 2 * u * (1 - u) * c + u * u * top, 1., clip=G['torso'])
 
 
 def _head(S, G):
@@ -712,7 +768,8 @@ def person(S, G):
         _arm(S, G, G['near'])
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
-    behind = [sd for sd in 'LR' if (G['z' + sd] < -.12 if v == 'front' else G['z' + sd] < -.16)]
+    across = lambda sd: abs((G['hand' + sd] - _on(G, .15)[0]) @ _on(G, .15)[1]) < (_w(G, .10)[0] - .03) * G['k']      # in front of his chest, so hidden from behind
+    behind = [sd for sd in 'LR' if (G['z' + sd] < -.12 if v == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
     G['torso'] = None
     for sd in behind:
         _arm(S, G, sd)

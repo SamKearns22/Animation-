@@ -10,3 +10,12 @@ Otherwise proceed. Please write a handover for me to copy and paste into differe
 ### 2026-12-23T12:17:45
 Actually pleased proceed with the film here as your usage resets in 15 mins. Find your own photos.
 
+### 2026-12-23T13:17:31
+Could you post the clips here please
+
+### 2026-12-23T13:19:04
+Santa shouldn't look shocked until just before P lands, make P point accusingly at someone on 'Traitors', give him more facial expression, then continue don't wait for feedback
+
+### 2026-12-23T13:23:02
+You won't have the audio before animatic 1 unfortunately
+
