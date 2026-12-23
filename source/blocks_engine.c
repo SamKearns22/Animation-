@@ -109,10 +109,10 @@ void strokes(int n, const float *p, const uint8_t *brk, const float *rad, const 
 }
 
 /* Cloth and hair: n points joined by links. Pinned points go from pin0 to pin1 over the step; the body (ncap rounded
-   rods, each from cap0 to cap1: ax ay az bx by bz r) pushes points out; the floor holds them up. soft: links' own give. */
+   (fall, hang: see below); rods, each from cap0 to cap1: ax ay az bx by bz r) pushes points out; the floor holds them up. soft: links' own give. */
 void cloth(int n, double *x, double *o, const int *pin, const double *pin0, const double *pin1, int nl, const int *lk, const double *rest,
            const double *soft, int ncap, const double *cap0, const double *cap1, int steps, double dt, double drag, double g, double floor_y,
-           double marg, int iters, const int *skip) {
+           double marg, int iters, const int *skip, const double *fall, const double *hang0, const double *hang1) {
   double *c = malloc(sizeof(double) * 7 * MAX(1, ncap));
   for (int s = 1; s <= steps; s++) {
     double u = (double)s / steps;
@@ -154,6 +154,12 @@ void cloth(int n, double *x, double *o, const int *pin, const double *pin0, cons
           if (D >= r * r) continue;
           D = sqrt(D) + 1e-9;
           for (int k = 0; k < 3; k++) X[k] = q[k] + ab[k] * t + v[k] * r / D;
+        }
+        if (fall[i] > 0) {                                        /* a skirt has weight: each point stays at least this far below the waist */
+          double e = 0, h[6];
+          for (int k = 0; k < 6; k++) h[k] = hang0[k] + (hang1[k] - hang0[k]) * u;
+          for (int k = 0; k < 3; k++) e += (X[k] - h[k]) * h[3 + k];
+          if (e > -fall[i]) for (int k = 0; k < 3; k++) X[k] -= (e + fall[i]) * h[3 + k];
         }
         if (X[1] < floor_y + marg) { X[1] = floor_y + marg; for (int k = 0; k < 3; k += 2) x[3 * i + k] -= (x[3 * i + k] - o[3 * i + k]) * .4; }
       }

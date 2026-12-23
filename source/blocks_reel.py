@@ -76,3 +76,314 @@ def trip_fall(run_t=.75, getup=True):
         g = g.turn(-g.yaw(0))
         m = join(m, g.retime([(0, 0), (.5, .75), (4.4, 4.0)]), .5)
     return m
+
+
+# ------------------------------------------------------------------------------------------------ things
+def block(c, size, R=None, col=(176, 128, 84), edge=.8):
+    """A box: middle c, size (across, up, deep)."""
+    m = BB.Mesh()
+    R = np.eye(3) if R is None else R
+    h = np.asarray(size, float) / 2
+    p = lambda *v: np.asarray(c, float) + R @ (np.array(v) * h)
+    for a, tone in ((0, .86), (1, 1.10), (2, 1.0)):
+        for s in (-1, 1):
+            u, v = [i for i in range(3) if i != a]
+            q = []
+            for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                w = [0, 0, 0]
+                w[a], w[u], w[v] = s, x, y
+                q.append(p(*w))
+            m.grid([[q[0], q[1]], [q[3], q[2]]], BB.dk(col, tone), 'prop', closed=False)
+            m.line(q + [q[0]], edge)
+    return m
+
+
+def ball(c, r=.05, col=(240, 236, 226)):
+    m = BB.Mesh()
+    th = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+    m.grid([[np.asarray(c, float) + r * np.array([math.cos(t) * math.sin(p), math.cos(p), math.sin(t) * math.sin(p)]) for t in th] for p in np.linspace(.05, math.pi - .05, 9)], col, 'prop')
+    return m
+
+
+def sidebyside(F, who, i0, i1, half, col=(176, 128, 84), size=None, rest=None, after=None, fwd=.03):
+    """Hold a box between both hands from picture i0 to i1. Before: where it lies; after: where it is left. -> props(i)."""
+    s = size or (half * 2, .34, .34)
+    C = {}
+    for i in range(i0, i1 + 1):
+        J = BB.joints(who, F[i])
+        y = math.degrees(math.atan2(*J['R'][BB.B['chest']][[0, 2], 2]))
+        R = BB.Ry(y)
+        c = (J['palmL'] + J['palmR']) / 2 + R @ np.array([0, 0, fwd])
+        C[i] = [c, R]
+    # the box moves as one heavy thing: its path is smoothed, and it never dips into the floor
+    from scipy.ndimage import gaussian_filter1d
+    P = gaussian_filter1d(np.array([C[i][0] for i in range(i0, i1 + 1)]), 1.5, axis=0, mode='nearest')
+    for n, i in enumerate(range(i0, i1 + 1)):
+        P[n, 1] = max(P[n, 1], s[1] / 2 + .002)
+    if rest is not None:
+        P[0, 1] = s[1] / 2 + .002
+    for n, i in enumerate(range(i0, i1 + 1)):
+        R = C[i][1]
+        C[i][0] = P[n]
+        J = BB.joints(who, F[i])
+        for sd, sg in BB.SG.items():
+            pal = P[n] + R @ np.array([sg * (half + .012), -s[1] * .18, -fwd])
+            F[i]['R'][BB.B['hand' + sd]] = np.stack([R @ np.array([0, .25, .97]) * sg, R @ np.array([sg, 0, 0]), R @ np.array([0, .97, -.25]) * sg], 1) if False else F[i]['R'][BB.B['hand' + sd]]
+            BB.reach(F[i], who, 'arm' + sd, pal + (J['wr' + sd] - J['palm' + sd]))
+            x, y_, z = M._limb(R @ np.array([0, -.15, 1.0]), R @ np.array([0, 1.0, .15]))
+            F[i]['R'][BB.B['hand' + sd]] = np.stack([x * sg, -np.cross(x * sg, z), z], 1)
+            F[i]['grip'][sd] = BB.GRIP['flat']
+
+    def props(i):
+        if i < i0:
+            c, R = C[i0]
+        elif i > i1:
+            c, R = C[i1]
+        else:
+            c, R = C[i]
+        return [block(c, s, R, col)]
+    props.C = C
+    return props
+
+
+# ------------------------------------------------------------------------------------------------ the moves
+def across(m, x=0.):
+    """Set down travelling to our right, the first drawing at x."""
+    return m.turn(90 - going(m)).place(x, 0)
+
+
+CALM = {}
+STRAIN = dict(open=.45, squint=.8, brow=-.7, brow_in=-.6, mw=.26, mc=-.04, mo=.25, teeth=1.6)
+FRIGHT = dict(open=1.35, brow=1.0, brow_in=.6, mo=.9, mw=.17, teeth=.5)
+PAIN = dict(open=.05, squint=1, brow=-.5, brow_in=.7, brow_out=-.5, mo=.45, mw=.25, teeth=1.6, mc=-.05)
+DAZED = dict(open=.55, brow=.3, brow_in=.6, mo=.18, mw=.15, looky=.3)
+CROSS = dict(open=.75, brow=-.8, brow_in=-.9, brow_out=.4, mc=-.10, mw=.2)
+SMILE = dict(open=1., brow=.3, mc=.12, mw=.30)
+EFFORT = dict(open=.7, brow=-.6, brow_in=-.7, mo=.3, mw=.22, teeth=1.5)
+
+
+def stop_dead():
+    r = ahead(move('run'))
+    m = join(r.cut(0, 1.1), ahead(move('skidstop')).cut(0, 2.3), .2).push(1.15, win=1.2)
+    m = m.retime([(0, 0), (1.05, 1.05), (1.75, 1.75), (1.95, 2.25), (3.3, 3.6)])
+    return dict(who='tom', m=across(m).mood([(0, EFFORT), (1.1, EFFORT), (1.5, FRIGHT), (2.4, FRIGHT), (2.9, DAZED)]).hands('fist', 'fist'), tall=2.3)
+
+
+def trip():
+    m = across(trip_fall())
+    return dict(who='grey', m=m.mood([(0, CALM), (1.75, CALM), (1.95, FRIGHT), (2.5, FRIGHT), (2.62, PAIN), (3.6, PAIN), (4.6, DAZED), (6.2, DAZED), (6.8, CROSS)]), tall=2.3)
+
+
+def get_up():
+    g = move('getup_side').cut(.2, 4.2)
+    g = g.turn(90 - g.yaw(len(g) - 1)).place(0, 0)
+    return dict(who='nell', m=g.mood([(0, dict(open=.05, mo=.05)), (1.2, dict(open=.05)), (1.6, DAZED), (4, DAZED)]), tall=2.2, stay=True)
+
+
+def climb():
+    """Over a wall as high as the chest: hands on top, up on one knee, the other leg across, drop, land (posed)."""
+    h, wz = 1.02, .62                                     # its height, and how far ahead of the start it is
+    top = lambda x, dz=0.: np.array([x, h + .025, wz + dz])
+    P = [
+        (0.0, pose(root=(0, .93, .02), spine=(4, 6, 8), legL=(16, 4), legR=(-10, -22), armL=(40, 74), armR=(30, 66), footR=20)),
+        (.28, pose(root=(0, .86, .20), spine=(10, 18, 24), head=(-6,), legL=(38, -8), legR=(-6, -40), footR=30, handL=top(.24, -.07), handR=top(-.24, -.07), palmL=DOWN, palmR=DOWN, g='flat')),
+        (.46, pose(root=(0, .70, .22), spine=(18, 30, 34), head=(-16,), legL=(52, -26), legR=(20, -58), footL=10, footR=36, handL=top(.24, -.07), handR=top(-.24, -.07), palmL=DOWN, palmR=DOWN, g='flat'), 'out'),
+        (.66, pose(root=(0, 1.16, .30), spine=(20, 28, 34), head=(4,), legL=(2, -30), legR=(-10, -34), footL=56, footR=60, handL=top(.24, -.05), handR=top(-.24, -.05), palmL=DOWN, palmR=DOWN, g='flat'), 'in'),
+        (.92, pose(root=(-.04, 1.40, .42), spine=(44, 48, 46), head=(22,), roll=(10, 4), legL=(112, 4), legR=(-16, -46), splay=(26, 6), footL=20, footR=64, handL=top(.30, .02), handR=top(-.24, 0), palmL=DOWN, palmR=DOWN, g='flat')),
+        (1.12, pose(root=(-.02, 1.38, .60), spine=(52, 56, 52), head=(26,), yaw=-14, legL=(104, -20), legR=(20, -88), splay=(20, 10), footL=20, footR=70, handL=top(.30, .06), handR=top(-.20, .10), palmL=DOWN, palmR=DOWN, g='flat')),
+        (1.34, pose(root=(.0, 1.36, .84), spine=(38, 44, 44), head=(30,), yaw=-8, legL=(46, 8), legR=(98, -8), splay=(10, 14), footL=30, footR=26, handL=top(.28, .08), handR=top(-.22, .10), palmL=DOWN, palmR=DOWN, g='flat')),
+        (1.52, pose(root=(0, 1.18, 1.10), spine=(12, 18, 22), head=(30,), legL=(34, 4), legR=(44, 8), armL=(-38, -20), armR=(-34, -14), out=(34, 34), footL=26, footR=22, handL=top(.26, .08), handR=None, g='spread'), 'line'),
+        (1.66, pose(root=(0, .93, 1.30), spine=(10, 14, 18), head=(26,), legL=(26, -2), legR=(34, 4), armL=(20, 60), armR=(24, 66), out=(46, 46), footL=14, footR=10, g='spread'), 'in'),
+        (1.82, pose(root=(0, .52, 1.42), spine=(38, 44, 46), head=(22,), legL=(84, -44), legR=(80, -48), armL=(48, 70), armR=(44, 70), out=(40, 40), footL=6, footR=8, g='spread'), 'out'),
+        (2.02, pose(root=(0, .56, 1.44), spine=(34, 40, 40), head=(10,), legL=(80, -40), legR=(76, -44), armL=(40, 62), armR=(36, 60), out=(30, 30))),
+        (2.42, pose(root=(0, .93, 1.50), spine=(2, 4, 6), head=(0,), legL=(6, -4), legR=(4, -8), armL=(6, 24), armR=(6, 20))),
+        (2.9, pose(root=(0, .94, 1.50), spine=(0, 0, 2), head=(0,), legL=(4, -3), legR=(3, -5), armL=(3, 14), armR=(3, 12)))]
+    walk = ahead(move('walk')).cut(.1, 1.6)
+    b = posed(P)
+    m = join(walk, b, .3)
+    x0 = walk.root[-1, 2] - 0 + 0
+    m = m.turn(90, about=(0, 0, 0))
+    wx = x0 + wz - P[0][1]['root'][2]
+    wall = block((wx, h / 2, 0), (.16, h, 1.6), col=(170, 104, 82))
+    return dict(who='tall', m=m.mood([(0, CALM), (1.5, CROSS), (1.9, EFFORT), (3.0, EFFORT), (3.25, FRIGHT), (3.6, SMILE)]), tall=2.6, props=lambda i: [wall], plant=.45, wall=(wx, h))
+
+
+def throw():
+    m = move('pitch').cut(1.9, 4.6)
+    v = m.cut(1.0, 1.7)
+    m = m.turn(90 - going(v)).place(0, 0)
+    m = m.retime([(0, 0), (.95, 1.0), (1.15, 1.35), (1.75, 1.90), (2.7, 3.1)])
+    d = dict(who='tom', m=m.mood([(0, CROSS), (1.2, CROSS), (1.6, EFFORT), (2.0, EFFORT), (2.6, SMILE)]).hands('soft', [(0, 'grab'), (1.62, 'grab'), (1.75, 'spread')]), tall=2.5)
+
+    def props(F, who):
+        P = [BB.joints(who, f)['palmR'] for f in F]
+        sp = [float((P[min(i + 1, len(P) - 1)] - P[i])[0]) for i in range(len(P))]
+        k = int(np.argmax(sp))
+        v = np.array([17.0, 1.2, 0])
+        return lambda i: [ball(P[i] + [0, 0, 0] if i <= k else P[k] + v * (i - k) / FPS - [0, 4.9 * ((i - k) / FPS) ** 2, 0])]
+    d['make'] = props
+    return d
+
+
+def spin():
+    m = move('spin')
+    m = m.turn(20 - m.yaw(0)).place(0, 0).push(1.1, win=1.0)
+    m = m.retime([(0, 0), (.35, .5), (1.35, 1.35), (1.9, 2.1)]).hold(.5)
+    return dict(who='rose', m=m.mood([(0, SMILE)]), tall=2.3, yaw=0)
+
+
+def heavy():
+    """A crate too heavy for him: grip, a held strain, up in stages, then he leans back under it, shaking."""
+    a = move('lift').cut(.35, 1.75)
+    a = a.turn(66 - a.yaw(0)).place(0, 0)
+    m = a.retime([(0, 0), (.42, .5), (.60, .95), (.72, 1.7), (.90, 2.2), (1.02, 2.6), (1.16, 2.95), (1.28, 3.5), (1.34, 4.2)])
+    sh = lambda t: math.sin(t * 36) * float(np.interp(t, [1.0, 1.3, 4.2], [0, 1, 1.3]))
+    e = lambda t: float(np.interp(t, [.9, 1.6, 2.4, 3.2, 4.2], [0, .5, .7, 1.2, 1.5]))
+    m = m.add('pelvis', lambda t: (-5 * e(t) * (t > 2.0) * min(1, (t - 2.0) if t > 2 else 0), 0, 0))
+    m = m.add('abdomen', lambda t: (-8 * e(t) + sh(t) * .6, 0, sh(t + .7) * .5)).add('head', lambda t: (-8 * e(t) + sh(t), 0, 0))
+    d = dict(who='big', m=m.mood([(0, CALM), (.8, CROSS), (1.1, STRAIN), (4.2, STRAIN)]), tall=2.3, stay=True)
+    d['make'] = lambda F, who: sidebyside(F, who, int(.82 * FPS), len(F) - 1, .25, size=(.52, .40, .40), rest=1, fwd=.10, col=(186, 142, 92))
+    return d
+
+
+def hit_back(who='tom', stay=1.0, power=1.0):
+    """A blow to the face from our right: the head goes first, then the shoulders, then the feet must catch up."""
+    b = move('backstep').cut(0, 2.4)
+    b = b.turn(-going(b) + 180).place(0, 0)               # facing +z, travelling -z
+    b = b.push(1.45, bones=('thighL', 'thighR', 'shinL', 'shinR'))
+    b.root[:, 2] *= 1.6
+    b.root[:, 1] -= .05
+    idle = posed([(0, key(b, 0)), (.45, key(b, 0))])
+    s = b.retime([(0, 0), (.5, .20), (1.5, .72), (2.0, 1.15), (2.35, 1.8)]).add('pelvis', lambda t: (-11 * math.exp(-t / .6) * min(1, t / .1), 0, 0))
+    m = join(idle, s, .15)
+    h = .45
+    k = lambda t, up, down: 0.0 if t < h else power * (1 - math.exp(-(t - h) / up)) * math.exp(-max(0, t - h) / down)
+    m = m.add('abdomen', lambda t: (-20 * k(t, .05, .55), 0, 6 * k(t, .05, .5)))
+    m = m.add('chest', lambda t: (-16 * k(t, .06, .45), -26 * k(t, .06, .35), 0))
+    m = m.add('neck', lambda t: (-24 * k(t, .025, .30), -18 * k(t, .025, .25), 0))
+    m = m.add('head', lambda t: (-22 * k(t, .02, .28) + 9 * k(t - .35, .1, .3), -28 * k(t, .02, .25), 9 * math.sin(max(0, t - 1.4) * 14) * k(t - .9, .1, .3)))
+    wind = lambda t: float(np.interp(t, [h, h + .12, h + .5, h + 1.0, h + 1.5], [0, 1, .9, .45, 0])) * power
+    for sd, sg, ph in (('L', 1, 0), ('R', -1, 1.4)):
+        m = m.add('uarm' + sd, lambda t, sg=sg, ph=ph: (0, sg * -46 * wind(t) * math.cos((t - h) * 7.5 + ph), sg * (62 + 26 * math.sin((t - h) * 7.5 + ph)) * wind(t)))
+        m = m.add('farm' + sd, lambda t, sg=sg: (0, sg * -14 * wind(t - .06), sg * 10 * wind(t - .08)))
+    return m
+
+
+def stagger():
+    m = hit_back().turn(90)
+    return dict(who='big', m=m.mood([(0, CALM), (.4, CALM), (.5, PAIN), (1.0, PAIN), (1.3, FRIGHT), (1.9, DAZED)]).hands([(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (1.8, 'spread'), (2.2, 'loose')], [(0, 'loose'), (.45, 'loose'), (.6, 'spread'), (1.8, 'spread'), (2.2, 'loose')]), tall=2.4, stay=False)
+
+
+def dive():
+    r = ahead(move('run'))
+    m = across(join(r.cut(0, .9), ahead(move('diveroll')), .2))
+    return dict(who='tom', m=m.mood([(0, EFFORT)]), tall=2.3)
+
+
+def leap():
+    r = ahead(move('run'))
+    m = across(join(r.cut(0, .7), ahead(move('jumpover')), .2)).push(1.1, win=1.)
+    return dict(who='nell', m=m.mood([(0, EFFORT), (1.0, EFFORT), (1.3, dict(FRIGHT, mc=.1)), (1.9, SMILE)]), tall=2.6, make=hurdle)
+
+
+def hurdle(F, who):
+    J = [BB.joints(who, f) for f in F]
+    k = int(np.argmax([min(j['ballL'][1], j['ballR'][1]) for j in J]))
+    b = block((J[k]['P'][0], .24, 0), (.36, .48, 1.3), col=(150, 160, 120))
+    return lambda i: [b]
+
+
+def kick():
+    m = move('kick').cut(.45, 2.2)
+    m = m.turn(90 - m.yaw(0)).place(0, 0)
+    return dict(who='nell', m=m.mood([(0, CROSS), (.8, EFFORT), (1.4, CROSS)]).hands('fist', 'fist'), tall=2.4)
+
+
+def sit_down_hard(z0, x0=0.):
+    """Backwards off the feet: seat first, roll back, legs up, then flat (posed, facing +z, falling to -z)."""
+    q = lambda t, y, z, **k: (t, pose(root=(x0, y, z0 + z), **k))
+    return [
+        q(.15, .70, -.20, spine=(12, 22, 30), head=(24,), legL=(48, -14), legR=(66, 24), armL=(86, 104), armR=(80, 100), out=(26, 26), footL=-6, footR=-24, g='spread'),
+        q(.28, .14, -.46, spine=(-24, 0, 14), head=(34,), legL=(82, 22), legR=(94, 52), armL=(64, 96), armR=(58, 92), out=(38, 38), footL=-30, footR=-50, g='spread') + ('in',),
+        q(.42, .15, -.60, spine=(-66, -50, -34), head=(-4,), legL=(116, 74), legR=(128, 98), armL=(24, 40), armR=(20, 36), out=(62, 62), footL=-70, footR=-90, g='spread'),
+        q(.56, .16, -.68, spine=(-90, -88, -84), head=(-70,), legL=(142, 104), legR=(152, 128), armL=(12, 16), armR=(10, 14), out=(74, 74), footL=-96, footR=-112, g='spread'),
+        q(.74, .13, -.70, spine=(-88, -90, -90), head=(-92,), legL=(118, 58), legR=(126, 80), armL=(4, 6), armR=(4, 8), out=(70, 70), footL=-50, footR=-70, g='spread'),
+        q(.95, .13, -.70, spine=(-90, -90, -90), head=(-86,), legL=(116, 34), legR=(122, 40), armL=(2, 6), armR=(2, 6), out=(56, 58), footL=0, footR=0)]
+
+
+def back_down(a):
+    """a, then falling back onto the seat and flat out."""
+    f0 = key(a, len(a) - 1)
+    y = a.yaw(-1)
+    ks = [(0, f0)] + [(k[0], turned(k[1], y, f0['root'][0], f0['root'][2])) + tuple(k[2:]) for k in sit_down_hard(0)]
+    return join(a, posed(ks), .16, place=False)
+
+
+def sequence_ball():
+    """Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up."""
+    a = stop_dead()['m']
+    a = a.cut(0, 3.3)
+    p = move('pitch').cut(2.3, 4.3)
+    p = p.turn(90 - going(p.cut(.6, 1.3)))
+    m = join(a, p.retime([(0, 0), (.55, .6), (.75, .95), (1.35, 1.5), (2.0, 2.3)]), .4, turn=False)
+    t1 = len(m) / FPS
+    hb = hit_back().cut(.40, 1.75)
+    hb = hb.turn(90 - hb.yaw(0))
+    m = join(m, hb, .30, turn=False)
+    t2 = len(m) / FPS
+    m = back_down(m)
+    t3 = len(m) / FPS
+    g = move('getup_back')
+    g = g.turn(m.yaw(-1) - g.yaw(0))
+    m = join(m.hold(.5), g, .5, turn=False)
+    return dict(who='nell', m=m, t=(t1, t2, t3), tall=2.4)
+
+
+MOVES = dict(stop=stop_dead, trip=trip, getup=get_up, climb=climb, throw=throw, spin=spin, heavy=heavy, stagger=stagger, dive=dive, leap=leap, kick=kick, ball=sequence_ball)
+
+
+def ready(name):
+    d = MOVES[name]()
+    who, m = d['who'], d['m']
+    F = fit(who, m, speed=d.get('plant', .55))
+    pr = d['make'](F, who) if 'make' in d else d.get('props')
+    return d, who, m, F, pr
+
+
+def cams(d, F, size, ss=2):
+    from scipy.ndimage import gaussian_filter1d
+    X = np.array([f['root'] for f in F])
+    x = gaussian_filter1d(X[:, 0], FPS * .5, mode='nearest') if not d.get('stay') else np.full(len(X), (X[:, 0].min() + X[:, 0].max()) / 2)
+    z = float(np.median(X[:, 2]))
+    y = d.get('yaw', 12)
+    return lambda i: BB.Cam.round((x[i], d['tall'] * .43, z), y, d['tall'], size, away=7, up=.08, ss=ss)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    from PIL import Image
+    if a[:1] == ['strip']:
+        rows = []
+        for n in a[2:]:
+            d, who, m, F, pr = ready(n)
+            print(n, who, round(len(m) / FPS, 1), M.check(who, F, m))
+            Js = M.loosen(who, F)
+            N = 14
+            sz = (150, 215)
+            im = Image.new('RGB', (sz[0] * N, sz[1]))
+            for c, i in enumerate(np.linspace(0, len(F) - 1, N).astype(int)):
+                p = Js[i]['P']
+                cam = BB.Cam.round((p[0], d['tall'] * .43, p[2]), d.get('yaw', 12), d['tall'], sz, away=7, up=.08)
+                im.paste(BB.small(M._pic(cam, [Js[i]], pr(i) if pr else [], None)), (c * sz[0], 0))
+            rows.append(im)
+        o = Image.new('RGB', (rows[0].width, sum(r.height for r in rows)))
+        for k, r in enumerate(rows):
+            o.paste(r, (0, k * r.height))
+        o.save(a[1], quality=90)
+    elif a[:1] == ['clip']:
+        for n in a[2:]:
+            d, who, m, F, pr = ready(n)
+            M.play(os.path.join(a[1], f'{n}.mp4'), [(who, F)], cams(d, F, (720, 720)), props=pr)
+            print(n, 'done')
+    else:
+        print(__doc__)

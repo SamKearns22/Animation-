@@ -251,7 +251,7 @@ for _s in 'LR':
 GROUP['nose'] = GROUP['head']
 GROUP['tail'] = GROUP['top']
 GROUP['patch'] = -1
-JUMP.update(nose=.007, head=.014, hair=.014, lock=.014, collar=.012)
+JUMP.update(prop=.4, nose=.007, head=.014, hair=.014, lock=.014, collar=.012)
 OWN.update(patch=0., nose=.8)
 CHAIN = {n: 1000 + i for i, n in enumerate(PARTS)}        # pairs that never draw a line where one simply runs into the other
 for _s in 'LR':
@@ -866,7 +866,7 @@ class Loose:
     def start(self, J):
         s, k = self.s, J['k']
         W = WEAR[s['wear']]
-        self.items, X, pin, lk, rest, soft, skip = [], [], [], [], [], [], []
+        self.items, X, pin, lk, rest, soft, skip, fall = [], [], [], [], [], [], [], []
         n0 = 0
         self.th = np.zeros(0)
         if W.get('skirt'):
@@ -906,6 +906,7 @@ class Loose:
                 link(idx, np.roll(idx, -2, 1), .15)
                 link(idx[:-1], np.roll(idx, -1, 1)[1:], .25)
             link(idx[:-2], idx[2:], .10 if s['wear'] == 'dress' else .3)
+            fall += [0.0 if i < 2 else (.62 if s['wear'] == 'dress' else .5) * step * (i - 1) * k for i in range(nr) for _ in range(nc)]
             skip += [0b1111100000000] * (nr * nc)              # a skirt ignores the arms and head
             self.items.append(('sheet', n0, nr, nc, not op, s['top'], [0] if False else ([nc // 2] if op else [2, 9, 17, 24])))
             n0 += nr * nc
@@ -925,6 +926,7 @@ class Loose:
                 rest.append(np.linalg.norm(P[i + 1] - P[i]) + np.linalg.norm(P[i + 2] - P[i + 1]))
                 soft.append(.10)
             skip += [0b0000000000111] * n
+            fall += [0.0] * n
             self.items.append(('rope', n0, n, s['hair'], .052 * k * s['head']))
             n0 += n
         self.n = n0
@@ -934,6 +936,11 @@ class Loose:
         self.o = self.x.copy()
         self.pin, self.lk = np.array(pin, np.int32), np.array(lk, np.int32)
         self.rest, self.soft, self.skip = np.array(rest, np.float64), np.array(soft, np.float64), np.array(skip, np.int32)
+        self.fall = np.array(fall, np.float64)
+
+    def _hang(self, J):
+        W = WEAR[self.s['wear']]
+        return np.r_[J['at'](W['hem'] - .02), J['sq'][5][:, 1]].astype(np.float64)
 
     def _full(self, J):
         """The pinned points' places, in the full list."""
@@ -947,19 +954,19 @@ class Loose:
             self.start(J)
             self.t = t
             if self.n:
-                self.p0, self.c0 = self._full(J), caps
-                self._run(self.p0, caps, .8)
+                self.p0, self.c0, self.h0 = self._full(J), caps, self._hang(J)
+                self._run(self.p0, caps, .8, self.h0)
         elif t > self.t and self.n:
-            self._run(self._full(J), caps, t - self.t)
+            self._run(self._full(J), caps, t - self.t, self._hang(J))
         self.t = t
         J['loose'] = self.out()
         return J['loose']
 
-    def _run(self, p1, c1, T):
+    def _run(self, p1, c1, T, h1):
         n = max(1, int(round(T * 300)))
         _L.cloth(self.n, _c(self.x), _c(self.o), _c(self.pin), _c(self.p0), _c(p1), len(self.lk), _c(self.lk), _c(self.rest), _c(self.soft), len(c1), _c(self.c0), _c(c1), n, _d(T / n), _d(4.0), _d(9.81),
-                 _d(self.floor), _d(.010), 6, _c(self.skip))
-        self.p0, self.c0 = p1, c1
+                 _d(self.floor), _d(.010), 6, _c(self.skip), _c(self.fall), _c(self.h0), _c(h1))
+        self.p0, self.c0, self.h0 = p1, c1, h1
 
     def out(self):
         d = dict(sheets=[], ropes=[])

@@ -12,7 +12,7 @@ Both become the same thing, so they join, and the same steps make either ready f
   fit ............. a move onto one person: their own bones, planted feet and hands that do not slide, nothing in the floor
   play ............ cloth and hair stepped along, then drawings: 12 a second, each held for two pictures
 
-    python3 source/blocks_moves.py learn NAME FILE.fbx T0 T1
+    python3 source/blocks_moves.py learn FOLDER [NAME ...]     from the recordings LEARNED names, in FOLDER
     python3 source/blocks_moves.py strip OUT.jpg WHO MOVE [n] [yaw]
 """
 import math
@@ -377,12 +377,36 @@ def learn(name, path, t0, t1, low=None, settle=False):
         out[:, B['head']] = out[:, B['head']] @ fixr
         out[:, B['neck']] = out[:, B['neck']] @ BB.Rx(max(0, t_) * .5)
         print('  head tipped back', round(t_), 'and to the side', round(r_), 'on average: taken out')
-    store = dict(np.load(STORE)) if os.path.exists(STORE) else {}
-    store[name + '.root'] = root.astype(np.float32)
-    store[name + '.q'] = R2q(out).astype(np.float32)
-    store[name + '.src'] = np.array(f'{os.path.basename(path)[:-4]} {t0}-{t1}')
-    np.savez_compressed(STORE, **store)
     print(name, b - a, 'pictures')
+    return {name + '.root': root.astype(np.float32), name + '.q': R2q(out).astype(np.float32), name + '.src': np.array(f'{os.path.basename(path)[:-4]} {t0}-{t1}')}
+
+
+def keep(new):
+    """Put learned moves in the store: one writer at a time, and the file is swapped in whole."""
+    import fcntl
+    with open('/tmp/blocks_moves.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        store = dict(np.load(STORE)) if os.path.exists(STORE) else {}
+        for d in new:
+            store.update(d)
+        tmp = STORE[:-4] + f'.{os.getpid()}.npz'
+        np.savez_compressed(tmp, **store)
+        os.replace(tmp, STORE)
+
+
+# every move learned so far: name -> (recording, from, to, 'settle' for people recorded on a raised mat)
+LEARNED = {
+    'walk': ('07_01', .1, 9), 'run': ('09_01', .1, 9), 'runstop': ('143_02', .06, 1.7), 'stumble': ('104_13', .1, 4.6), 'skidstop': ('127_05', .06, 3.2), 'diveroll': ('127_23', .06, 2.9),
+    'jumpover': ('127_25', .06, 1.9), 'getup_front': ('140_01', .3, 6.9, 'settle'), 'getup_side': ('139_16', .3, 5.4, 'settle'), 'getup_back': ('139_18', .2, 6, 'settle'), 'sitstand': ('113_15', .1, 20),
+    'sitdown': ('143_18', .1, 20), 'lift': ('115_06', .1, 9), 'pitch': ('124_01', .1, 9), 'throw': ('113_24', .1, 12), 'spin': ('05_11', 1.0, 2.9), 'pirouette': ('05_10', .1, 20), 'over': ('143_17', .1, 6),
+    'kick': ('135_07', 5.2, 7.4), 'backstep': ('143_39', .4, 4.2), 'punches': ('144_20', .5, 18), 'punches2': ('144_13', .5, 16)}
+
+
+def learn_all(folder, names=None):
+    from multiprocessing import Pool
+    jobs = [(n, os.path.join(folder, v[0] + '.fbx'), v[1], v[2], None, len(v) > 3) for n, v in LEARNED.items() if not names or n in names]
+    with Pool(4) as po:
+        keep(po.starmap(learn, jobs))
 
 
 _S = {}
@@ -683,7 +707,7 @@ def strip(out, who, F, n=10, yaw=90, tall=2.2, size=(200, 330), up=.10, follow=T
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['learn']:
-        learn(a[1], a[2], float(a[3]), float(a[4]), None if len(a) < 6 or a[5] == 'settle' else float(a[5]), a[5:6] == ['settle'])
+        learn_all(a[1], a[2:])
     elif a[:1] == ['strip']:
         m = move(a[3])
         F = fit(a[2], m)
