@@ -7,6 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 E_=os.environ.get
 def who(n):
     if n[0]=='f' and n[1:].isdigit(): B.CAST[n]=FO.someone(int(n[1:]))        # f12: the 12th invented person
+    if n[0]=='x': import fightclip; fightclip.folk()        # x101 ..: the clip's own people
     return n
 def one(a):
     nm,p,i=a; d=BO.bout(nm,who(p[0]),who(p[1])) if a[:2] not in C else C[a[:2]]; C[a[:2]]=d; W,HH,tall=int(E_('CW',330)),int(E_('CH',300)),float(E_('TALL',2.05))

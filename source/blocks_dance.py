@@ -192,7 +192,7 @@ def pair(a, b, seconds=5., bpm=84):
     """A slow dance: his hands on her waist, hers on his shoulders, close, rocking from foot to foot."""
     qa, qb = AC.Q(a), AC.Q(b)
     n = int(seconds * FPS)
-    gap = qa.fr + qb.fr + .13 * (qa.k + qb.k) / 2
+    gap = qa.fr + qb.fr + .165 * (qa.k + qb.k) / 2
     out = []
     T = np.arange(n) / FPS * bpm / 60 * np.pi / 2
     for me, (q, g, X) in enumerate(((qa, 1, -gap / 2), (qb, -1, gap / 2))):

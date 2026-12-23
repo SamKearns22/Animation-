@@ -93,11 +93,13 @@ class Fighter:
         return FL.body(G, [(self.g * (FL._w(G, y)[1] - .012), y)])[0]
 
     # -- hitting
-    def strike(self, t, foe, kind='jab', spot='face', wind=.20, hold=.12, back=.34, guard=True):
-        """Arrives at t. The hips go as far forward as the arm needs, a foot steps with them if they go past it."""
+    def strike(self, t, foe, kind='jab', spot='face', wind=.20, hold=.12, back=.34, guard=True, miss=False):
+        """miss: he hits air, so the arm swings on over the top. Arrives at t. The hips go as far forward as the arm needs, a foot steps with them if they go past it."""
         t = on2(t)
         q, k = self.q, self.q.k
         p = (foe.spot(spot) - [self.X, 0]) * [self.g, 1]
+        if miss:
+            p = p + [0, .05 * k]
         sd = dict(jab='L', cross='R', swing='R', upper='R', body='R').get(kind, 'R')
         m = self.mid()
         if kind == 'kick':
@@ -121,7 +123,7 @@ class Fighter:
             if hz - f0[1] > .40 * k:
                 f0[1] = hz - .40 * k
             u = np.array([1., 0.]) if kind != 'upper' else np.array([.35, .94])
-            d = q.key((hz, q.up * low), sp, hd, q.foot(f0[0]), q.foot(f0[1], 40), **{'h' + sd: ('at', *(p - u * q.r * 1.55)), 'h' + other: (34, 146)})
+            d = q.key((hz, q.up * low), sp, hd, q.foot(f0[0]), q.foot(f0[1], 40), **{'h' + sd: ('at', *(p - u * q.r * 1.55)), 'h' + other: (6, 142) if miss else (34, 146)})
             sh = d['h' + sd] - d['o' + sd]
             u = B.unit(p - sh) if kind != 'upper' else u
             wr = p - u * q.r * 1.62
@@ -132,10 +134,14 @@ class Fighter:
                 step = m + .03 * k - hz
             hz += step
         e = el or tuple(B.unit(np.array([-.25, -1.])))
-        d = q.key((hz, q.up * low), sp, hd, q.foot(f0[0]), q.foot(f0[1], 40), **{'h' + sd: ('at', *wr, *e), 'h' + other: (34, 146)})
+        d = q.key((hz, q.up * low), sp, hd, q.foot(f0[0]), q.foot(f0[1], 40), **{'h' + sd: ('at', *wr, *e), 'h' + other: (6, 142) if miss else (34, 146)})
         self.f = f0
         self.add(t, d, 'in')
-        self.add(t + hold, d)
+        if miss:
+            self.add(t + .09, q.key((hz + .02 * k, q.up * low), tuple(np.array(sp) + [1, 2, 4]), hd, q.foot(f0[0]), q.foot(f0[1], 44), **{'h' + sd: ('at', wr[0] + .09 * k, wr[1] + .03 * k, *e), 'h' + other: (0, 138)}), 'out')
+            hold = .10
+        else:
+            self.add(t + hold, d)
         if guard:
             self.guard(t + hold + back)
         return self
@@ -214,7 +220,7 @@ class Fighter:
         elif how == 'duck':                                              # t: when it goes over
             self.keys.pop() if self.keys[-1][0] > t - .20 else None
             self.rest(t - .22)
-            d = self.key((m - .10 * k, q.up * .70), np.array([24, 34, 38]) * (1 - .3 * q.belly), 0, hL=(46, 138), hR=(28, 132))
+            d = self.key((m - .17 * k, q.up * .60), np.array([28, 38, 42]) * (1 - .3 * q.belly), 0, hL=(38, 140), hR=(20, 134))
             self.add(t - .03, d, 'line')
             self.add(t + .10, d)
         elif how == 'lean':
@@ -354,7 +360,7 @@ def brawl(a, b):
     A.strike(.70, D, 'jab', 'face')
     D.hurt(.70, 'head').mood(.70, CROSS).mood(.78, PAIN).mood(1.05, PAIN).mood(1.25, EFFORT)
     A.rest(1.30)
-    D.strike(1.62, A, 'swing', 'face', wind=.30, hold=.02, back=.44)
+    D.strike(1.62, A, 'swing', 'face', wind=.30, back=.26, miss=True)
     A.hurt(1.62, 'duck', then=False).mood(1.35, CROSS).mood(1.55, EFFORT)
     A.strike(2.02, D, 'body', 'belly', wind=.16, back=.30)
     D.keys = [x for x in D.keys if x[0] < 2.0]
