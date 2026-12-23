@@ -237,7 +237,11 @@ class Eyes(B.Pen):
 
     def line(self, pts, colr=INK, lw=4):
         self._mark(None, colr, pts)
-        return B.Pen.line(self, pts, colr, lw)           # the same drawing path as before the mark was kept
+        own, self.cam = self.cam, self.pen.cam           # through the pen's camera as it is NOW, as poly and ell go: a turned
+        try:                                             # head's far eye had its white narrowed and its lids left wide
+            return B.Pen.line(self, pts, colr, lw)       # (Sam, 23 Dec: "3/4 heads -- eye alignment needs work")
+        finally:
+            self.cam = own
 
     def _mark(self, fill, line, pts):
         """Every mark on the face, in the head's units (mouth_seen: does the face have a mouth, Sam's notes 5, 15, 45)."""

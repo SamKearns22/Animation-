@@ -211,10 +211,12 @@ class TurnFace:
     def local(self, u, v):
         """How a small flat design drawn at (u, v) is carried on screen by the tipped head: the screen steps (2x2,
         columns: a step across, a step down; 1 = as drawn flat) and whether that point faces us (facing)."""
+        # from the head's own turn and tip alone, never the skin's relief: the socket's hollow and the brow's slope leant
+        # every eye over on an upright head (Santa's and The Patriot's slanted eyes; Sam, 23 Dec, "eye alignment")
         e = 0.01
-        a = np.array(self.at(u, v, clamp=False))
-        bx = (np.array(self.at(u + e, v, clamp=False)) - a) / (e * H)
-        by = (np.array(self.at(u, v + e, clamp=False)) - a) / (e * H)
+        (x0, z0), (x1, z1) = self.ring(self.psi(u - e, v), v), self.ring(self.psi(u + e, v), v)
+        bx = np.array(self.dir3(float(x1 - x0) / (2 * e), 0.0, float(z1 - z0) / (2 * e))[:2])
+        by = np.array(self.dir3(0.0, 1.0, 0.0)[:2])
         return np.c_[bx, by], self.facing(self.psi(u, v), v)
 
     def visible(self, v):
@@ -1146,7 +1148,7 @@ def dense(uv, step=0.01):
 # eye and brow hidden (k < 0.3), the far cheek a hollow line under the cheekbone. Now the cartoon three-quarter: 30
 # degrees, a flat face plan (PLAN3, not the muzzle's point: full cheeks), the far eye and brow shown while they face us at all (KFAR),
 # narrowed but never under half (KMIN). Side and behind keep their old plan and pixels (kittest turned_heads_for_anyone).
-KFAR, KMIN = 0.05, 0.5   # three-quarter only: far eye shown from, narrowed to, the face's plan
+KFAR, KMIN = 0.05, 0.74   # three-quarter only: far eye shown from, narrowed to, the face's plan
 # Patriot Christmas note 8 (23 Dec): the plan by rows, so the far side reads brow, eye hollow, cheekbone, then in to
 # the chin (it was one straight line), and the skull turned 35 degrees so it rounds out behind the near ear.
 PLAN3 = [(-0.42, 0.9), (0.0, 0.75), (0.24, 0.62), (0.36, 0.85), (0.50, 0.58), (0.64, 0.52), (0.80, 0.68), (1.06, 1.0)]
@@ -1269,7 +1271,10 @@ def draw_head(img, p, sp, t, view, hx, hy):
     fx, my = f(0.0, L['lip13'])
     if view not in ('three_back', 'back'):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
-        brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick, getattr(P, 'acting', False))
+        if view == 'three':                              # the far brow ends at the face's own edge, never past it
+            inside(img, p, head, lambda pen: brows(pen, f, L, P.brow_c, raise_, frown, P.brow_thick, getattr(P, 'acting', False)))
+        else:
+            brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick, getattr(P, 'acting', False))
         if not f.tipped or not f.hidden_by_tip(0.0, L['nose_y'], TIP_HIDE[0]):   # tipped far down, the nose and mouth go under the
             nose(p, f, L, skin, prof)                        # head (seen edge on, they folded: note 32)
     if view not in ('three_back', 'back') and (not f.tipped or not f.hidden_by_tip(0.0, L['lip13'], TIP_HIDE[1])):
@@ -1338,12 +1343,14 @@ def eyes(p, f, L, st, iris, skin, hood=False):
             n0 = float(np.hypot(*J[:, 0])) or 1.0
             J = np.c_[J[:, 0] * max(1.0, k / n0) if n0 < k else J[:, 0], J[:, 1]]
             J = np.c_[J[:, 0], J[:, 1] * max(1.0, 0.35 / max(float(np.hypot(*J[:, 1])), 1e-6))]   # never a slit
-        side_on = not f.three and not f.tipped and abs(abs((math.degrees(f.th) + 180) % 360 - 180) - 90) < 1
+        side_on = not f.three and abs(abs((math.degrees(f.th) + 180) % 360 - 180) - 90) < 1
         if side_on:                                     # Sam, 17 Dec ("like a fish or a reptile"): side on, the eye is
             fx0 = f(0.0, L['eye_y'])[0]                 # a profile eye (faces.profile_eye), facing the way the nose
             fwd = 1 if fx0 > ex else -1                 # does, never the front almond squashed
-            FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=st.get('liner', 2.6),
-                           iris_r=st.get('iris_r', 0.95) / kw, pupil_r=st.get('pupil_r', 0.42) / kw)
+            up = np.array(f.dir3(0.0, 1.0, 0.0)[:2]) if f.tipped else np.array([0.0, 1.0])
+            with carried(p, (ex, ey), np.array([[up[1], up[0]], [-up[0], up[1]]])):    # it nods with the head
+                FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=st.get('liner', 2.6),
+                               iris_r=st.get('iris_r', 0.95) / kw, pupil_r=st.get('pupil_r', 0.42) / kw)
             continue
         ctx = carried(p, (ex, ey), J) if f.tipped else squashed(p, ex, k)
         with ctx:

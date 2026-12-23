@@ -220,7 +220,10 @@ def _face(img, p, f, L, sp, view, head):
     else:
         st, up, fr = PT._mood(dict(sp, _faithful=True), f)
         TH.eyes(p, f, L, st, iris, skin)
-        TH.brows(p, f, L, brow, up, fr, thick, True)
+        if view == 'three':
+            TH.inside(img, p, head, lambda q: TH.brows(q, f, L, brow, up, fr, thick, True))
+        else:
+            TH.brows(p, f, L, brow, up, fr, thick, True)
         _nose(p, f, L, skin, view)
         fm, Lm = TH.mouth_frame(f, L, sp.get('corners', 0.0))
         x, y = f(0.0, L['lip13'])

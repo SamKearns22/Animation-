@@ -418,3 +418,44 @@ def side_talking_mouth_stays_on_the_face():
     a = np.asarray(img)[..., 3] > 0
     ok = kept and a[:, :200].any() and not a[:, 202:].any()
     return ok, f'the side mouth is kept inside the head: {kept}; past the edge: {int(a[:, 202:].sum())} px'
+
+
+@test
+def turned_eye_one_piece():
+    """Patriot Christmas (Sam, 23 Dec: "3/4 heads -- eye alignment needs work"): on a turned head the far eye's white was
+    narrowed and its lid lines were not (views.Eyes drew lines through the camera it was made with), so the lids ran past
+    the white and over the cheek's edge; and an upright head's eyes leant over. Now: every mark of an eye goes through
+    the same narrowed pen, and an upright tipped head's eye stands straight (TurnFace.local has no lean)."""
+    import body as B
+    import turnhead as TH
+    import views as V
+    from PIL import Image
+    img = Image.new('RGBA', (200, 100), (0, 0, 0, 0))
+
+    class Cam:
+        s, flip = 1.0, 1
+
+        def P(self, x, y):
+            return x, y
+
+        def S(self, v):
+            return v
+
+    def width(cls):
+        im = Image.new('RGBA', (200, 100), (0, 0, 0, 0))
+        p = cls(B.Pen(im, Cam()))
+        with TH.squashed(p, 100, 0.5):
+            p.line([(40, 50), (160, 50)], (0, 0, 0), 2)
+        xs = np.nonzero((np.asarray(im)[..., 3] > 0).any(0))[0]
+        return int(xs.max() - xs.min())
+
+    class Before(V.Eyes):
+        def line(self, pts, colr=(0, 0, 0), lw=4):
+            return B.Pen.line(self, pts, colr, lw)
+    now, old = width(V.Eyes), width(Before)
+    T = TH.TEMPLATE
+    f = TH.TurnFace(0, 0, TH.YAW['three'], dict(ecx=.2, eye_y=.32), T, [(-.42, .1), (0.0, .43), (.32, .45), (1.06, .2)], pitch=0.0)
+    J, _ = f.local(.2, .32)
+    lean = abs(float(J[0, 1])) + abs(float(J[1, 0]))
+    _ = img
+    return now < 70 and old > 110 and lean < 0.02, f'a lid of 120 narrowed by half draws {now} wide (before: {old}); lean {lean:.3f}'
