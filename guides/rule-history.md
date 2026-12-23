@@ -368,3 +368,6 @@ Removed: `source/plainwords.py` (the after-reply stop check, the caption/notific
 
 ## Change of 23 Dec 2026 (Sam, to the chat drawing Dumbsday's rough version 2: "1. Y, I think that should be standard practice", to "Send you the unchecked video here while the checks run?")
 - Each animatic is sent in the chat as soon as it is drawn, marked unchecked, while the checks run; the checked one follows. Rulebook: "Making the films", above "Every animatic carries the Hook Text". Saving online still waits for the checks (auto mode refused an early push). No check: by hand.
+
+## Change of 23 Dec 2026 (Sam, on the cost audit: "Real cost measures in the past have proven consistently inaccurate in terms of actual spend and predicted costs, this is my concern"; "I have a few different accounts working on the films and they all need to maintain an accurate record")
+- "Real cost" of 2 Dec meant the app's dollar figure turned into a share of a week by our own price (WEEK_USD). Now it means the app's own weekly percentage, read at each chat's start and kept for every account in one record (`source/meter.py`, notes/ledger/meter.tsv; kittest `weekly_meter`). Estimates stay for comparing chats. Rulebook: "Three accounts, one record".

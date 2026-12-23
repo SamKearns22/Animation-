@@ -1178,6 +1178,11 @@ def main(argv):
                                              if x.startswith('NOT READY')]))
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
+        try:                                     # Sam's Y, 23 Dec: a last reading, for when the next chat runs on
+            import meter                         # another account and cannot read this one; a line, never a stop
+            print(meter.ask() or 'METER: no cloud chat here, no reading')
+        except Exception as e:
+            print(f'BROKEN (meter at end): {e}')
         return report(faults, f'(end of chat, {film})')
     if cmd == 'nextmodel':                      # Sam, 10 Dec: run this BEFORE create_session and use what it prints
         want = next_model(opt('--film'), opt('--notes'))
@@ -1233,6 +1238,13 @@ def main(argv):
                 print(ln)
         except Exception as e:
             print(f'BROKEN (costbook at start): {e}')
+        try:                                                     # Sam's Y, 23 Dec: the weekly meter, every account
+            import meter
+            ln = meter.ask(pos[0])
+            if ln:
+                print(ln)
+        except Exception as e:
+            print(f'BROKEN (meter at start): {e}')
         try:                                                     # Sam's Y, 2 Dec: the account letter, asked once
             import ledger
             if os.environ.get('CLAUDE_CODE_ACCOUNT_UUID') and not ledger.account_letter():

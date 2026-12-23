@@ -7,6 +7,7 @@ MAP
   record() ......... called by report.summarise: every check's full result (clean ones too) goes into the round file
   save / note ...... the check sheet's text, false alarms, "could not test", into the round file
   log .............. at every handover: this chat's cost (from the cost watch), model, stage, notes, repeated notes
+  _worked() ........ when this chat was at work, sent with its cost row to the weekly meter's record (meter.py)
   appcost .......... cost-spike fix 7 (Sam's Y, 27 Nov): at each chat's end the app's own figure (get_session) goes
                      into app-costs.tsv and notes/ledger/app-check.tsv beside the estimate (main chat, helpers and
                      other records apart); an estimate more than 25% under it is flagged (chat 36: $4.71 vs $12.50).
@@ -305,7 +306,7 @@ def auto(transcript):
         if meas and meas['steps'] - real.get('steps', 0) >= 20:   # but its measure still grows
             _put_measure(real, meas)
             store(d)
-            push_row(film, real)
+            push_row(film, real, _worked(transcript, film))
         return
     old = next((c for c in d['chats'] if c['chat'] == chat), None)
     if old and abs(old['cost'] - cost) < 0.25:
@@ -326,7 +327,17 @@ def auto(transcript):
     else:
         d['chats'].append(row)
     store(d)                                      # tracked quietly: no alarm (Sam, 26 Nov: the budget alarms deleted)
-    push_row(film, row)                           # startup-fixes 1 (Sam, 16 Nov): straight onto the main line
+    push_row(film, row, _worked(transcript, film))   # startup-fixes 1 (Sam, 16 Nov): straight onto the main line
+
+
+def _worked(transcript, film):
+    """When this chat was at work, for the weekly meter's record (meter.py: two jobs at once are never split)."""
+    try:
+        import meter
+        return meter.worked_rows(transcript, film)
+    except Exception as e:
+        print(f'ledger auto: this chat\'s working times could not be read for the meter ({e})', file=sys.stderr)
+        return []
 
 
 def drop_elsewhere(film, sid, chat):
@@ -433,13 +444,17 @@ def _ledger_updates(film, change):
     return {rj: fj, rmd: lambda old: render(box['d']) if 'd' in box else None}, box
 
 
-def push_row(film, row):
+def push_row(film, row, worked=()):
     """This chat's row onto the main line as its own commit (mainline.to_main); the chat's HEAD is never pushed.
     The main line's merged copy is then written here too and committed alone (only these two files), so the chat's
     branch stays clean and later merges go row by row (the ledger merge driver)."""
     import subprocess
     import mainline
     up, box = _ledger_updates(film, lambda d: merge_row(d, row))
+    if worked:                                    # in the same commit: one push, not two
+        import meter
+        up[meter.REL] = lambda old: meter.add(old, worked)
+        meter._write_here(worked)
     res = mainline.to_main(up, root=ROOT,
                            msg=f'Ledger: {film}, chat {row["chat"]} at {row["cost"]}% of a week (automatic)')
     if res is None:
@@ -452,8 +467,10 @@ def push_row(film, row):
         store(union(box['d'], load(film)))
     j, md, _ = _paths(film)
     git = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True, timeout=60)
-    git('add', j, md)
-    git('commit', '-q', '-m', f'Ledger: {film}, chat {row["chat"]} (automatic, also on the main line)', '--', j, md)
+    also = [meter.REL] if worked else []
+    git('add', j, md, *also)
+    git('commit', '-q', '-m', f'Ledger: {film}, chat {row["chat"]} (automatic, also on the main line)', '--', j, md,
+        *also)
     return res
 
 
