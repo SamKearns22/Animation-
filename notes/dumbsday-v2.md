@@ -17,10 +17,11 @@ original is protected." Same script, takes, shots and framings as the original (
   Steve, Yelena); its blur takes the whites below the check's 1.6 dots; the full-size probes passed. thor-shadow: 0 faults left, failed only
   on one-light's. NOT settled: the beard notes (Thor 13 of 309 frames, Steve 28 of 211) and one-light (23 of 211, from 4.33 s):
   before the final, probe those times at full size (fixcheck.probe) and look. Draft 70.5 s = pauses closed, as on the original.
-- **Next: Sam's notes on animatic 1.** No final before Sam's clear Y.
-- **Needs Sam (asked 23 Dec; his answers may come to chat 2 or 3; until then today's faces, Thor's shot as it is):** 1 Thor gentler or
-  today's; 2 Steve the same (story/dumbsday-v2-people.txt only: Thor `head: house hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve
-  `head: house evans_gentle`); 3 Nightcrawler and Sam Wilson out of the edges of Thor's close-up (STEPS_OUT in dumbsday_v2.py).
+- **Sam answered (23 Dec, "1-3 y"): gentler Thor, gentler Steve, Nightcrawler and Sam Wilson out of Thor's close-up.** Q4
+  (go to the final) not answered: no final before Sam's clear Y.
+- **Next (chat 4): make those three, render animatic 2, send it.** story/dumbsday-v2-people.txt only: Thor `head: house
+  hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve `head: house evans_gentle`. STEPS_OUT in dumbsday_v2.py for Thor's shot.
+  Settle the NOT settled checks above at full size. Render with --redo on the changed shots if the frame cache is there.
 - **Handover check, answered 23 Dec:** beat sheet copied (notes/dumbsday-v2-beats.md); "the solid room could not place" the heroes and
   Doom: they stand by dumbsday_v2_plan.py's own cameras, which that check cannot read; frames were looked at by eye instead. Kit
   tests: 0 new reds (the older reds are all in notes/kittest-marks.tsv from before this job).
