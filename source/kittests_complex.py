@@ -15,6 +15,7 @@ MAP
   no_send_without_gate() ..... 9: a clip of a recorded complex move is not sendable without its every-frame gate
   aim_not_mirrored_front_on() 10: held3d aims a fist where the drawing puts it, front on (views.drawn_snap)
   nobody_vanishes_in_view()     somebody is left out of a picture only when no part of him is in it (patriot_christmas.in_sight)
+  faint_lines_hold_still()     a thin line keeps its strength as it moves by parts of a dot, and at the size a phone gets
   santa_has_one_pair_of_brows()  the pair inked over his hat lies on the face's own pair, however he leans or nods
   queue_is_whole_families()    everybody in the queue belongs to a family: one skin, a young child, standing together
   one_take_carries_his_pose_on()  where a shot runs on without a cut, his body, head and hands do too
@@ -374,6 +375,34 @@ def nobody_vanishes_in_view():
     t = next(t for t in ts if t > S.hit(r) and S.cam_on(t) - r['x'] > 2.4)
     old = inked(S.grown(r, t), t)
     return not drawn and asked > 12 and old > 500, '; '.join(drawn) or f'{asked} comings and goings, nobody cut off; the old rule cut {old} dots of the dad'
+
+
+@test
+def faint_lines_hold_still():
+    """Patriot Christmas note 32 (Sam, 23 Dec: "shading or lines pop in and out ... this happens a lot in the films"): a line was a whole
+    number of dots wide with hard edges, so a wrinkle broke into dashes that changed with every small move once the picture was made
+    smaller. With body.SMOOTH its darkness along its length hardly changes; without, it does."""
+    import numpy as np
+    import body as B
+    from PIL import Image
+
+    from scipy.ndimage import shift
+
+    def restless(on, size, lw):
+        """How much each drawing differs from the one before once the line's own true move is taken out, against the line's strength."""
+        was, ss, B.SMOOTH[0], B.SS = B.SMOOTH[0], B.SS, on, 1
+        try:
+            got, k = [], size / 300
+            for i in range(12):                            # a nearly level wrinkle, sinking .3 of a dot a drawing
+                img = Image.new('RGBA', (300, 90), (238, 186, 164, 255))
+                B.Pen(img, B.Cam(1.0, 540, 960)).line([(20, 30 + .3 * i), (150, 26 + .3 * i), (280, 31 + .3 * i)], (150, 110, 95), lw)
+                a = np.asarray(img.resize((size, size * 3 // 10), Image.LANCZOS).convert('L'), float)
+                got.append(a[0, 0] - a)
+            return sum(np.abs(shift(a, (.3 * k, 0), order=1) - b).sum() for a, b in zip(got, got[1:])) / sum(b.sum() for b in got[1:])
+        finally:
+            B.SMOOTH[0], B.SS = was, ss
+    rows = {(size, lw): (restless(True, size, lw), restless(False, size, lw)) for size in (300, 200) for lw in (1.2, 1.5, 2.4)}
+    return all(n < .67 * o for n, o in rows.values()), 'change beyond the line\'s own move (picture size, line): now / before: ' + ', '.join(f'{k}: {n:.2f} / {o:.2f}' for k, (n, o) in rows.items())
 
 
 @test
