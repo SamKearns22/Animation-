@@ -4,13 +4,13 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
-- **Done (chat 1):** the body (nine builds, five outfits, any turn); everyday moves; twelve hard moves, two joined sequences; six feelings; fight, shove, carry. Pictures: notes/blocks/pictures/.
-- **Next, in order:** (1) blind test FIRST, before the rest of these notes: name the 20 rows in notes/blocks/blind/sheet-1.jpg and sheet-2.jpg, write the guesses under Notes, then open key-open-last.json; redraw what you missed. (2) the small faults below. (3) part 6 stretched drawings on fight and trip, with and without. (4) part 7 the test scene, if job A has made version 0. (5) the reels, results-body.md, the finish.
-- **Faults seen, not mended:** shove: she backs off out of the picture (shorten her steps, hit_back's travel; hold the end); a dot on top of a bald head seen from above; fingers clog black when a person is small (scale the hands' lines as the face's are, blocks_body.shapes); hands' turns jump a little in lift and throw; the fight has no sound or dust, and he should look at the man he floored.
+- **Done (chats 1 and 2):** all seven parts. Results: notes/blocks/results-body.md; reels and pictures: notes/blocks/body/.
+- **Next, in order:** nothing until Sam decides. If he says yes: job B's heads on this body (blocks_body._head and Head), the head's size (CAST 'head'), then one real scene.
+- **Faults seen, not mended:** spin: the left upper arm, forearm and hand flip half a turn at one picture (1.04 s, in the recording); shove: his arms stay out a moment too long; stretched hands look like mittens.
 - **Needs Sam:** nothing. Make each choice, write it under Choices, go on.
 - **Read:** notes/building-blocks.md; the brief below; the MAP at the top of each blocks file.
 - **Open rule requests:** none
-- **For Claude:** `blocks_reel.py strip|clip|beside`, `blocks_duel.py strip|clip`; a clip takes about 5 s. Learned moves are in blocks_moves.npz (recordings are not in the project; LEARNED names each, `blocks_moves.py learn FOLDER` rebuilds from archive.org Huge_FBX_Mocap_Library).
+- **For Claude:** `blocks_reel.py strip|clip|beside`, `blocks_duel.py strip|clip`, `blocks_scene_body.py frames|render`, blocks_extras.py (stretch, dust, sound); NAME+1 makes a clip with stretched drawings; a clip takes about 5 s. Learned moves are in blocks_moves.npz (recordings are not in the project; LEARNED names each, `blocks_moves.py learn FOLDER` rebuilds from archive.org Huge_FBX_Mocap_Library).
 
 ## The brief
 Why: the old body has a stiff trunk, five fixed angles and about seven separate versions (sitting, lying, leaning). The Birthday remake's dancer
@@ -39,8 +39,15 @@ No realistic 3D body (Sam, 25 Nov: "The 3D looks much worse"). Expected cost 9 t
 - Heads are simple stand-ins of the same kind as the body (any turn, a face that acts); job B's faces replace them.
 - Muybridge's photographs (1907 book, archive.org) were looked at for throwing, wrestling and boxing poses, never saved: the people in them are undressed.
 
+- Chat 2: the laugh was relearned from another recording (13_15) and given a held belly and a slapped knee; the stagger was given a ball in the face, a held nose and a wobble, so the cause shows.
+- The long sequence's get-up is posed: the recorded one rolled her over in a knot. A ball was added to that sequence, which had none.
+- The fight: the men stand further apart so blows land at full reach; the winner looks down at the man on the floor; dust and plain sounds added.
+- Test scene: the cup is in his other hand (the one towards her) and larger, so it is seen; everything else about the staging is version 0's.
+- The new tools were not blind-tested again after the redraw: this chat drew them, and starting a helper was not asked for.
+
 ## Notes
 - Chat 1 (22-23 Dec, session_01J1JB7VkUwuucLR8C4PaSWF): about 2.4% of a week by the cost watch. The handover check's four items (beat sheet, shots, camera plan, board) are for films; this trial has none.
+- Chat 2 (23 Dec, session_01J1JB7Ymr8tXYg11cSZopSM): blind test, mends, parts 6 and 7, reels, results.
 ### Recipe: learning the next move (five lines)
 1. Find it in the recordings' list (cgspeed.com "motions list"); fetch that one file; look at its stick-figure strip (`blocks_mocap.py strip`).
 2. Add it to LEARNED with its start and end; `learn`. Recorded on a raised mat: add 'settle'.

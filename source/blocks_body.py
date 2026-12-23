@@ -125,6 +125,9 @@ CAST = {
     'gran': dict(WOMAN, wear='dress', size=.88, waist=1.22, hips=1.12, belly=.02, limb=.88, skin=(242, 204, 182), hair=(214, 212, 216), style='bun', top=(126, 100, 158), legs=(214, 176, 152), shoe=(92, 72, 66),
                  brow=(190, 188, 190), old=1., glasses=(96, 60, 60), lips=(188, 110, 106)),
 }
+CAST['len'] = dict(MAN, wear='jumper', size=.985, waist=1.08, belly=.015, skin=(234, 190, 166), hair=(150, 146, 142), style='beanie', hat=(176, 40, 44), top=(232, 222, 200), legs=(62, 66, 84), shoe=(60, 42, 32),
+                   brow=(130, 126, 122), beard=(158, 154, 150), glasses=(40, 36, 34), old=1., iris=(88, 108, 126))       # the test scene's two (blocks_scene)
+CAST['dot'] = dict(WOMAN, wear='jumper', size=.92, skin=(176, 120, 86), hair=(40, 28, 26), style='bob', top=(46, 118, 98), legs=(48, 46, 62), shoe=(34, 30, 34), brow=(36, 26, 24), lips=(166, 76, 74), iris=(62, 42, 30))
 CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
 FACE = dict(lookx=0., looky=0., open=1., brow=0., brow_in=0., brow_out=0., mw=.24, mc=.02, mo=0., teeth=0., skew=0., squint=0.)
 
@@ -490,6 +493,7 @@ def _hairline(style, a):
          'bun': [(0, .66), (25, .64), (48, .46), (66, .20), (80, .0), (90, .10), (106, .08), (125, -.38), (180, -.58)],
          'bob': [(0, .52), (30, .50), (46, .36), (56, .0), (64, -.62), (90, -.82), (180, -.88)],
          'wisps': [(0, 1.0), (62, .96), (74, .42), (86, .02), (94, .10), (108, .08), (125, -.34), (180, -.50)],
+         'beanie': [(0, .50), (50, .46), (62, .22), (76, .02), (86, -.06), (94, .06), (108, .05), (125, -.34), (180, -.50)],
          'bald': [(0, 1.2), (180, 1.2)]}[style]
     return float(np.interp(a, [t[0] for t in T], [t[1] for t in T]))
 
@@ -638,7 +642,7 @@ def _hair(m, h, J, s):
                 th += .07 * max(0, math.cos(rad(a - 35))) * math.sin(math.pi * min(1, u * .7)) * (1 - u ** 3)
             elif st == 'bob':
                 th += .09 * (1 - u) * min(1, max(0, (abs(a) - 45) / 25)) + .03
-            elif st in ('crop', 'wisps'):
+            elif st in ('crop', 'wisps', 'beanie'):
                 th *= .62
             elif st in ('pony', 'bun'):
                 th *= .8
@@ -646,6 +650,13 @@ def _hair(m, h, J, s):
         V.append(row)
     V = np.transpose(np.array(V), (1, 0, 2))
     m.grid(V, col, 'hair')
+    if st == 'beanie':                                        # a knitted hat pulled down over the hair: crown, then a turned-up band
+        hc, az = s['hat'], np.linspace(-np.pi, np.pi, 44, endpoint=False)
+        m.grid([[h.pt(a, y, .15 + .05 * math.sin(math.pi * min(1, (y - .4) / .7))) for a in az] for y in np.linspace(.42, 1.05, 11)] + [[h.pt(0, 1.05, .19) * 0 + np.mean([h.pt(a, 1.05, .19) for a in az], 0)] * 44], hc, 'lock')
+        lo = lambda a: .36 - .16 * (1 - math.cos(a)) / 2
+        m.grid([[h.pt(a, lo(a) + .30 * v, .15 + .09 * math.sin(math.pi * (.15 + .7 * v))) for a in az] for v in np.linspace(0, 1, 6)], dk(hc, .84), 'tail')
+        for a in np.radians(np.arange(-170, 180, 20)):
+            m.line([h.pt(a, lo(a) + .30 * v, .25) for v in (.12, .5, .88)], .45, dk(hc, .58))
     if st in ('quiff', 'side'):
         for a0, a1 in ((14, 46), (-6, 24), (-28, -2)):
             m.line([h.pt(rad(a0 + (a1 - a0) * u), .80 + .20 * u - .12 * u * u, .24 - .06 * u if st == 'quiff' else .19) for u in np.linspace(0, 1, 7)], .5, dk(col, .62))
@@ -682,7 +693,7 @@ def smooth_line(x, n=3):
 TH = np.linspace(-np.pi, np.pi, 40, endpoint=False)
 WEAR = {                                                 # the top's hem, how thick, how long the sleeves
     'tee': dict(hem=-.035, grow=.014, sleeve=.52, vneck=0), 'suit': dict(hem=.09, grow=.022, sleeve=1.0, vneck=1, skirt=.27, open=1), 'dress': dict(hem=.10, grow=.008, sleeve=.34, vneck=0, skirt=.50, flare=.11),
-    'coat': dict(hem=.10, grow=.030, sleeve=1.0, vneck=1, skirt=.62, open=1, flare=.05), 'cardigan': dict(hem=-.05, grow=.02, sleeve=1.0, vneck=1)}
+    'coat': dict(hem=.10, grow=.030, sleeve=1.0, vneck=1, skirt=.62, open=1, flare=.05), 'cardigan': dict(hem=-.05, grow=.02, sleeve=1.0, vneck=1), 'jumper': dict(hem=-.07, grow=.020, sleeve=1.0, vneck=0)}
 
 
 def shapes(J, view=None):
@@ -727,7 +738,7 @@ def shapes(J, view=None):
                     m.line([Kn + bk * (.062 * lk) * k * .72 + sdv * w_ * .035 * k * u + (Kn - H) / np.linalg.norm(Kn - H) * (-.022 * k * u) for u in np.linspace(.4, 1.5, 5)], .55, dk(c, .55))
     # the top
     g, hem = W['grow'], W['hem']
-    ys = np.r_[hem, [y for y in YS if hem + .008 < y < .488], .512 if W['vneck'] else .492]
+    ys = np.r_[hem, [y for y in YS if hem + .008 < y < (.470 if s['wear'] == 'jumper' else .488)], .512 if W['vneck'] else .480 if s['wear'] == 'jumper' else .492]
     m.grid([ring_pts(body_ring(J, y, g + (.006 if y < hem + .03 and not W.get('skirt') else 0)), TH) for y in ys], top, 'top')
     for sd, sg in SG.items():
         S, E, Wr = J['sh' + sd], J['el' + sd], J['wr' + sd]
@@ -747,7 +758,7 @@ def shapes(J, view=None):
             rs = np.interp(t, [0, .15, .35, .5, .6, .85, 1], [.062, .066, .060, .056, .054, .047, .047]) * k * (.3 + .7 * lk) * (1.08 if s['wear'] == 'coat' else 1)
             m.tube(path, rs, c, ['pit' + sd if u < .16 else 'sleeve' + sd for u in t[:-1]], 20, cap=(True, False))
             cu = s.get('shirt', top)
-            m.tube([Wr - fa * .035 * k, Wr + fa * .004 * k], np.array([.037, .037]) * k * (.4 + .6 * lk), cu if s['wear'] == 'suit' else cs, 'cuff' + sd, 14)
+            m.tube([Wr - fa * .035 * k, Wr + fa * .004 * k], np.array([.037, .037]) * k * (.4 + .6 * lk), cu if s['wear'] == 'suit' else c if s['wear'] == 'jumper' else cs, 'cuff' + sd, 14)
         be = math.degrees(math.acos(float(np.clip(unit(E - S) @ fa, -1, 1))))
         if be > 45 and L == 1:
             q = unit(fa - unit(E - S))
@@ -760,7 +771,7 @@ def shapes(J, view=None):
     Rh = R[B['head']]
     nr = .057 if s['sex'] == 'm' else .043
     nr = nr * k * (.6 + .4 * s['wide']) * (1 + 1.2 * s['belly'])
-    if not W['vneck']:                                        # bare skin between the neckline and the neck
+    if not W['vneck'] and s['wear'] != 'jumper':              # bare skin between the neckline and the neck
         m.grid([ring_pts(body_ring(J, y, g * max(0, 1 - (y - .484) / .03)), TH) for y in (.484, .492, .502, .512, .524, .54)], dk(skin, .97), 'neck')
     m.tube([J['at'](.46), J['at'](.525), H + Rh @ np.array([0, -.075, -.028]) * k, H + Rh @ np.array([0, -.03, -.03]) * k], np.array([nr * 1.05, nr, nr * .98, nr * .98]), dk(skin, .93), 'neck', 18)
     _clothes(m, J, s, W)
@@ -793,6 +804,16 @@ def _clothes(m, J, s, W):
         xs = np.linspace(-n, n, 15)
         m.grid([[on_body(J, x, lo(x) + (.494 - lo(x)) * v, g + .003) for x in xs] for v in np.linspace(0, 1, 5)], dk(s['skin'], .97), 'neck', closed=False)
         m.line([on_body(J, x, lo(x), g + .006) for x in xs], .8)
+    if s['wear'] == 'jumper':                                 # a ribbed crew neck, a rib at the hem
+        nk = (.060 if s['sex'] == 'm' else .047) * k * (.6 + .4 * s['wide']) * (1 + 1.2 * s['belly'])
+        up = J['sq'][-3]
+        cr = lambda y, r: J['at'](y) + r * nk * (np.outer(np.sin(TH), up[:, 0]) + np.outer(np.cos(TH), up[:, 2]))
+        m.grid([ring_pts(body_ring(J, .474, g + .006), TH)] + [cr(y, r) for y, r in ((.494, 1.52), (.508, 1.34), (.522, 1.22), (.532, 1.14))], dk(top, .92), 'collar')
+        rg = body_ring(J, W['hem'] + .035, g + .004)
+        r0 = ring_pts(rg, np.linspace(-np.pi, np.pi, 33))
+        m.line(r0, .5, seam)
+        for sd in 'LR':
+            m.line([J['wr' + sd] - unit(J['wr' + sd] - J['el' + sd]) * .045 * k + J['R'][B['farm' + sd]] @ np.array([0, math.cos(t), math.sin(t)]) * .047 * k * (.4 + .6 * s['limb']) for t in np.linspace(0, 2 * np.pi, 14)], .5, seam)
     if W['vneck']:
         sh = s.get('shirt', (240, 238, 232))
         bot = {'suit': .20, 'coat': .30, 'cardigan': .22}[s['wear']]
