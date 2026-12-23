@@ -1,0 +1,17 @@
+# The test scene's two invented people (building-blocks trial, 22 Dec). Nobody real: no photographs were used.
+
+# len: Len, sixties, a retired waiter: grey hair and beard, glasses, a red cap, a cream shirt (the coffee shows on it)
+body: 1.78 m, shoulders 158, head 66 x 97, neck 1.1, hem 505, build man, arms 32, legs 1.0, man
+skin: 234 190 166 | hair: short, 150 146 142
+beard: short 158 154 150
+face: jaw_wide +, nose_long +, nose_wide +, brow_high -
+eyes: 88 108 126 | lips: 184 116 108 | brows: 130 126 122, width 4.4, thick 0.055
+glasses: 40 36 34
+outfit: blouse 232 222 200, shirt 232 222 200, no tie, trousers 62 66 84, shoes 60 42 32
+
+# dot: Dot, thirties, a regular: dark bob, green dress-length jumper, amused by everyone
+body: 1.66 m, shoulders 128, head 63 x 92, neck 0.95, hem 500, build woman, arms 26, legs 1.0, woman
+skin: 176 120 86 | hair: bob, 40 28 26
+face: jaw_wide -, eye_size +, lip_low +, lip_top +
+eyes: 62 42 30 | lips: 166 76 74 | brows: 36 26 24, width 3.6, thick 0.04 | lashes
+outfit: jumper 46 118 98, shirt 46 118 98, no tie, trousers 48 46 62, shoes 34 30 34
