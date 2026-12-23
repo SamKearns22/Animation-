@@ -5403,72 +5403,72 @@
    "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 2.04,
+   "cost": 2.37,
    "src": "estimate",
    "sid": "session_01J1JB7WNBJK5gTzxY3Y1c1t",
-   "steps": 89,
-   "hist_k": 338,
+   "steps": 104,
+   "hist_k": 357,
    "kinds": {
-    "tool search": 17.6,
+    "tool search": 16.5,
     "renders": 1.4,
-    "pictures": 13.8,
+    "pictures": 13.5,
     "reading chat records": 0.8,
-    "app tools (chats, files sent)": 4.6,
+    "app tools (chats, files sent)": 4.4,
     "small shell commands (listing, moving, copying)": 0.2,
     "reading kit code": 0.2,
-    "Claude's words (thinking and writing)": 40.7,
-    "messages and reminders": 15.0,
-    "start-up reading": 5.6
+    "Claude's words (thinking and writing)": 41.5,
+    "messages and reminders": 16.5,
+    "start-up reading": 5.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 63,
+    "tool search": 69,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 4,
-    "pictures": 38,
-    "other": 33
+    "renders": 6,
+    "pictures": 40,
+    "other": 35
    },
    "split": {
-    "usd": 7.4694,
-    "total": 7.4694,
+    "usd": 8.6706,
+    "total": 8.6706,
     "floor_k": 46,
     "blocks": {
-     "carried history": 41.7,
-     "new writes": 31.1,
-     "Claude's words": 22.3,
-     "start-up floor": 4.9
+     "carried history": 46.6,
+     "new writes": 28.5,
+     "Claude's words": 20.7,
+     "start-up floor": 4.2
     },
     "origins": {
-     "Claude's words": 38.7,
-     "result: pictures": 21.3,
-     "messages and reminders": 14.3,
-     "result: tool search": 12.7,
-     "result: other": 7.4,
-     "start-up floor": 5.3,
+     "Claude's words": 38.1,
+     "result: pictures": 22.2,
+     "messages and reminders": 15.1,
+     "result: tool search": 12.5,
+     "result: other": 7.2,
+     "start-up floor": 4.6,
      "result: renders": 0.3
     },
     "named": {
-     "looking at pictures": 21.3,
-     "writing code": 12.5,
-     "our hooks (start-up, checks after each step)": 10.2,
-     "commands": 8.5,
-     "thinking": 8.2,
-     "reading notes": 6.5,
-     "app tools (chats, files sent)": 5.9,
-     "start-up reading (rules, tools, first files)": 5.3,
-     "writing notes": 4.4,
-     "messages to Sam": 3.3,
-     "reading kit code": 2.6,
-     "running checks and tools": 2.6,
-     "background-job notices": 2.1,
-     "the app's notices and reminders": 2.0,
-     "helper and chat prompts": 1.9,
-     "reading chat records": 1.5,
-     "renders": 0.9,
+     "looking at pictures": 22.2,
+     "writing code": 12.0,
+     "our hooks (start-up, checks after each step)": 10.9,
+     "commands": 8.8,
+     "thinking": 8.0,
+     "reading notes": 5.8,
+     "app tools (chats, files sent)": 5.8,
+     "start-up reading (rules, tools, first files)": 4.6,
+     "writing notes": 4.2,
+     "messages to Sam": 3.4,
+     "running checks and tools": 2.8,
+     "reading kit code": 2.7,
+     "the app's notices and reminders": 2.2,
+     "background-job notices": 2.0,
+     "helper and chat prompts": 1.7,
+     "reading chat records": 1.4,
+     "renders": 1.1,
      "start-up and handover tools": 0.2,
-     "small shell commands (listing, moving, copying)": 0.1,
+     "small shell commands (listing, moving, copying)": 0.2,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -5484,7 +5484,7 @@
       0.0129
      ]
     ],
-    "base_pct": 9.8
+    "base_pct": 9.9
    },
    "search": {
     "show": 0,
@@ -5492,7 +5492,7 @@
      "no show": 0
     },
     "other": {
-     "other": 21,
+     "other": 25,
      "shared:handover.py": 1,
      "guides": 1,
      "film notes": 5,
@@ -5506,7 +5506,8 @@
      "shared:dumbsday_v2_doom.py": 1,
      "shared:blocks_flat.py": 9,
      "shared:dumbsday_v2_flat.py": 6,
-     "shared:film_engine.py": 2
+     "shared:film_engine.py": 2,
+     "shared:finish.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -6077,6 +6078,60 @@
       "^0010",
       "",
       105
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "dumbsday_v2_flat.py final",
+      "",
+      49
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "drawn again",
+      "",
+      373
+     ],
+     [
+      144,
+      "other",
+      "shared:finish.py",
+      "source/finish.py notes/dumbsday*.md",
+      "drawn again",
+      "",
+      3232
+     ],
+     [
+      145,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "drawn again",
+      "",
+      168
+     ],
+     [
+      146,
+      "other",
+      "other",
+      "",
+      "^exit",
+      "",
+      267
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "",
+      "^exit",
+      "",
+      76
      ]
     ]
    },
