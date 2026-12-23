@@ -113,22 +113,9 @@ def _yelena_arm(S, G, sd, path, rr, m):
 
 
 def _yelena_leg(S, G, sd, path, rr, m):
-    """Tall laced boots, a knee guard, and a strap with a pouch round her right thigh."""
+    """(Her tall boots: blocks_flat.BOOTS.) A knee guard, and a strap with a pouch round her right thigh."""
     k, lk = G['k'], .35 + .65 * G['s']['limb']
     H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
-    a, u = K + (A - K) * .36, B.unit(A - K)
-    n = np.array([-u[1], u[0]])
-    p = np.linspace(a, A - u * .02 * k, 8)
-    r = np.interp(np.linspace(0, 1, 8), [0, .5, 1], [.074, .070, .062]) * k * lk
-    foot = []
-    S.shape = lambda q, *c, **w: foot.append(q)                        # the foot's own outline, so boot and foot are one shape
-    try:
-        FL._shoe(S, G, sd, G['s']['shoe'])
-    finally:
-        del S.shape
-    b = FL._close(S.tube(np.vstack([p, A[None]]), np.r_[r, r[-1]], start=False) | foot[0], .05 * k * S.px)
-    S.shape(b, G['s']['shoe'])
-    S.line([a + u * .026 * k + n * x * .080 * k * lk for x in (-1, 1)], .7, clip=b)
     if G.get('sat', 0) > .3:
         return
     d = B.unit(K - H)

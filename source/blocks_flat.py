@@ -35,6 +35,7 @@ wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
+HEADS = None                                                    # a dict here (blocks_crowd): small heads far off are drawn once for each pose to the nearest 2 degrees and used again
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
               # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
               # cover=True: the sleeve hides the chest's panels under it, leg(S, G, sd, path, rr, m) over the trouser leg, behind(S, G) before anything else of him (a tail),
@@ -62,6 +63,9 @@ def plan(who, F, cam=0., view=None, least=6):
     n = len(F)
     ch = np.unwrap([rad(_yaw(f['R'][B.B['pelvis']]) * .5 + (_yaw(f['R'][B.B['pelvis']]) + wrap(_yaw(f['R'][B.B['chest']]) - _yaw(f['R'][B.B['pelvis']]))) * .5) for f in F])
     ch = np.degrees(ch) - cam
+    sq = [f.get('sq') for f in F]                                   # blocks_acts: a body that tips right over says itself which way it faces (its own turn cannot be read off a back that lies level)
+    if None not in sq:
+        ch = np.array(sq, float) - cam
     V, w = [], None
     X = np.array([f['root'] for f in F], float)
     for i, a in enumerate(ch):
@@ -90,7 +94,7 @@ def plan(who, F, cam=0., view=None, least=6):
         P = np.mean([f['root'] for f in F[i:j]], 0)
         h = None
         for q in range(i, j):
-            hy = wrap(_yaw(F[q]['R'][B.B['head']]) - np.degrees(rad(ch[q])) - cam)
+            hy = wrap(_yaw(F[q]['R'][B.B['head']]) - np.degrees(rad(ch[q])) - cam) if None in sq else 0.
             h = 0 if abs(hy) < (62 if h in (0, None) else 38) else 90 * int(np.sign(hy))
             dv = ch[q] - mid                                       # turning on the spot, the drawing stays square until the next one takes over
             out[q] = dict(view=V[i], turn=a - mid - cam - (dv - float(np.clip(dv, -14, 14))), pivot=P, head=h, look=float(np.clip(hy / 40, -1, 1)) if h == 0 else 0.)
@@ -110,12 +114,23 @@ def flat(who, f, p):
     T = B.Ry(p['turn'])
     F2 = dict(f, R=np.einsum('ij,njk->nik', T, f['R']), root=T @ (np.asarray(f['root'], float) - p['pivot']) * [1, 1, 1] + p['pivot'])
     J = B.joints(who, F2)
+    st = J['s'].get('stoop')
+    if st and f.get('sq') is None:                                   # an older back: the chest leans forward a little and the head is held up in front of it
+        R = F2['R'] = np.array(F2['R'])
+        c = B.B['chest']
+        c0 = R[c].copy()
+        R[c] = c0 @ B.Rx(st)
+        R[B.B['abdomen']] = R[B.B['abdomen']] @ B.Rx(-st * .15)
+        for n in ('clavL', 'clavR'):
+            R[B.B[n]] = R[c] @ c0.T @ R[B.B[n]]
+        R[B.B['neck']] = R[B.B['neck']] @ B.Rx(st * 1.3)
+        J = B.joints(who, F2)
     s, k = J['s'], J['k']
     side = v in ('right', 'left')
     tip = 0. if side else TIP
     z0 = J['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
-    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p)
+    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
@@ -148,7 +163,10 @@ def flat(who, f, p):
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
     G['near'] = 'L' if v == 'left' else 'R'
     for sd in 'LR':
-        G['lap' + sd] = _lap(G, sd)
+        G['lap' + sd] = _lap(G, sd) if not G['act'] else np.zeros(2)       # blocks_acts puts its hands itself
+    if f.get('arms'):                                              # a hand put somewhere by name: folded, at the chin, on a desk (blocks_poses)
+        import blocks_poses
+        blocks_poses.lay(G, f['arms'])
     if v == 'front':
         fw = np.mean([np.clip(((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
         G['sat'] = float(np.clip((fw - .55) / .30, 0, 1))              # 0 standing, 1 sat facing us
@@ -169,8 +187,9 @@ def _flow(G, sd):
         return
     rot = lambda v, a: np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)])
     now = math.degrees(math.atan2((E - A) @ ax * out, -(E - A)[1]))       # how far out the upper arm already leans
-    a = rad(max(0., 11.5 - max(now, 0.)) * w) * out
-    b = rad(max(0., 11.5 - max(now, 0.)) * .2 * w) * out                 # the forearm hardly follows: it comes back in
+    lean = 11.5 + s.get('round', 0.)                                    # 'round': a big middle pushes the arms further out (degrees)
+    a = rad(max(0., lean - max(now, 0.)) * w) * out
+    b = rad(max(0., lean - max(now, 0.)) * .2 * w) * out                 # the forearm hardly follows: it comes back in
     E2 = A + rot(E - A, a)
     G['el' + sd], G['wr' + sd] = E2, E2 + rot(Wr - E, b)
 
@@ -250,13 +269,16 @@ def track(who, F, cam=0., view=None):
 
 def _sway(out, fps=24.):
     """How far the hem of a robe or cape trails and swings (metres in the picture): a soft weight pulled along by the hips, never a jump."""
-    if not out or not (out[0]['s'].get('cape') or out[0]['s'].get('robe')):
+    if not out or not (out[0]['s'].get('cape') or out[0]['s'].get('robe') or out[0]['s'].get('skirt')):
         return
     x = np.array([g['J']['P'][0] for g in out])
-    v = np.clip(np.gradient(x) * fps, -2., 2.) if len(x) > 1 else np.zeros(1)
+    act = all(g['act'] for g in out)                                 # someone ducking, hit or dancing (an act): the cloth hangs from the shoulders, so it feels them too
+    if act:
+        x = .45 * x + .8 * np.array([g['J']['at'](B.SHY)[0] for g in out])
+    v = np.clip(np.gradient(x) * fps, -2.6 if act else -2., 2.6 if act else 2.) if len(x) > 1 else np.zeros(1)
     e = np.pad(v, 4, 'edge')
     v = np.convolve(e, np.hanning(11)[1:-1] / np.hanning(11).sum(), 'valid')
-    a = .15 if out[0]['s'].get('cape') else .07
+    a = .15 if out[0]['s'].get('cape') else .07 if out[0]['s'].get('robe') else .030 * min(1., .3 + 14 * out[0]['s']['skirt'].get('flare', 0))
     s, d, w, z = -a * v[0], 0., 2 * math.pi * 1.0, .55
     for g, q in zip(out, v):
         for _ in range(4):
@@ -272,7 +294,7 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
-    if G['side'] and leg or G['side'] and np.linalg.norm(e - A) > .55 * (l1 + l2):
+    if G['side'] and leg or G['side'] and not G['act'] and np.linalg.norm(e - A) > .55 * (l1 + l2):   # (an act's arm is drawn where its elbow is, so it can swing across)
         d = e - A
         if not leg:                                                # an arm reaching partly to us or away is drawn shorter, never bent more than it is
             c3 = np.clip(np.linalg.norm(d) / (np.linalg.norm(J[c + sd] - J[a + sd]) + 1e-9), .72, 1)
@@ -284,6 +306,8 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
         q *= (1 if q[0] * G['face'] > 0 else -1) * (1 if leg else -1)
         if not leg and abs(q[0]) < .5:                             # an arm held out level: the elbow hangs
             q = np.array([-u[1], u[0]]) * (-1 if u[0] > 0 else 1)
+        if G['act'] and abs((m - A) @ q) > .010 * G['k']:            # an act says itself which way a knee or elbow bends (sat on the floor with the knees up, a hand pushed in under the chest)
+            q = q * (1 if (m - A) @ q > 0 else -1)
         h = math.sqrt(max(0., l1 * l1 - x * x))
         return A + u * x + q * h, (A + u * n if not leg else e)
     lo = .30 if leg else .40
@@ -400,7 +424,7 @@ class Sheet:
             g /= g.sum()
             e = np.vstack([c[-n:], c, c[:n]])
             out.append(np.stack([np.convolve(e[:, i], g, 'valid') for i in (0, 1)], 1))
-        return out
+        return out or [np.full((2, 2), -99.)]                      # nothing of it in the picture (someone half out of the frame): a line nobody sees
 
     def shape(self, m, col, w=1., hide=None, clip=None, soft=None):
         """One flat colour with one even line round it."""
@@ -478,11 +502,18 @@ def _bent(G, a, m, e, r=.05):
 
 def _legs(S, G, sides):
     s, k = G['s'], G['k']
+    if s.get('bare'):                                              # bare legs, for a skirt or dress (blocks_skirts)
+        import blocks_skirts
+        blocks_skirts.legs(S, G, sides)
+        return _skirted(S, G, False)
     lk = .35 + .65 * s['limb']
+    th, sn = s.get('thighs', 1.), s.get('shins', 1.)                 # a build's own legs: thighs and shins thicker or thinner than its arms say
     for sd in sides:
         f = FAR if G['side'] and sd != G['near'] else 1
         H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
-        _shoe(S, G, sd, dk(s['shoe'], f))
+        boot = BOOTS.get(s.get('kit') or s['wear'])
+        if not boot:
+            _shoe(S, G, sd, dk(s['shoe'], f))
         if G['side']:
             r, end = [.100, .100, .088, .073, .069, .067, .062, .060, .061], A + (K - A) * .02
         else:
@@ -490,28 +521,33 @@ def _legs(S, G, sides):
         end = A - B.unit(A - K) * .012 * k
         path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
-        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
+        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1) * np.interp(t, [0, .30, .62, 1], [th, th, sn, sn])
+        if th != 1 or sn != 1:
+            from scipy.ndimage import gaussian_filter1d
+            u = np.linspace(0, 1, 5 * len(t))                         # many small steps: a limb that tapers fast has one clean edge
+            path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), gaussian_filter1d(np.interp(u, t, rr), len(u) * .06, mode='nearest')
         m = S.tube(path, rr)
+        if not boot:
+            _hem(S, G, sd, m, path[-1], rr[-1])
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
             g, un = G['face'], _under(s) * k                           # his seat, on the chair when he sits
             yb = H[1] - un                                             # what rests on a seat is flat along it, and settles there over a few pictures
-            w = float(np.clip((.18 * k - abs((K - H)[1])) / (.09 * k), 0, 1))
+            w = float(np.clip((.18 * k - abs((K - H)[1])) / (.09 * k), 0, 1)) * (not G['act'])
             kb = K[1] - .070 * k * lk
-            tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, .034 * k
+            tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, (.034 if not G['act'] else .078) * k      # in the air his seat is round, no chair's corner
             ring = lambda c, r: np.asarray(c) + r * np.stack([np.cos(tt), np.sin(tt)], 1)
-            S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((H[0] - .112 * k * g, H[1] + (yb + r1 - H[1]) * w), r1)]).astype(np.float32))[:, 0], m)
+            far_ = H[0] - (max(.112, _w(G, 0.)[2] - .034) * k - (r1 - .034 * k)) * g           # his seat is as deep as what he wears over it: no gap between the shirt and the chair, whatever his build
+            S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
             if w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
+        sat_ = G.get('sat', 0) > .3
+        if sat_:                                                       # sat facing us: the thigh comes at us and turns down into the shin, all one shape (no circular knees: Sam, 25 Nov)
+            m = _close(m | S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .086, 8) * k * lk * th, end=True), .07 * k * S.px)
         S.shape(m, dk(s['legs'], f))
-        if s['wear'] == 'armour':                                      # tall boots, a turned top
-            a = K + (A - K) * .26
-            p = np.linspace(a, A - B.unit(A - K) * .02 * k, 8)
-            S.shape(S.tube(p, np.interp(np.linspace(0, 1, 8), [0, .5, 1], [.082, .078, .064]) * k * lk, start=False), dk(s['shoe'], 1.))
-            u = B.unit(A - K)
-            n = np.array([-u[1], u[0]])
-            S.line([a + u * .030 * k + n * x * .080 * k * lk for x in (-1, 1)], .7)
-        if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
-            S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
+        if sat_:
+            _knee(S, G, K, A, lk * th, m)
+        if boot:
+            _boot(S, G, sd, s['shoe'], *boot)
         be = _turn(H, K, A)
         if be > 45 and G['side'] or be > 30 and 'knee' in G:
             _folds(S, G, H, K, A, .050 * lk)
@@ -519,6 +555,23 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
+
+
+def _skirted(S, G, tuck):
+    """The skirt, if there is one: under the shirt's hem (tuck False: drawn before the body) or over it (a dress, a tucked top: drawn after)."""
+    c = G['s'].get('skirt')
+    if c and bool(c.get('tuck', True)) == tuck:
+        import blocks_skirts
+        blocks_skirts.cloth(S, G)
+
+
+def _knee(S, G, K, A, lk, m):
+    """Sat facing us: two short creases where the cloth turns down over the knee, one from each side, never a ring."""
+    k, d = G['k'], B.unit(A - K)
+    n = np.array([-d[1], d[0]])
+    for q, L in ((1, .052), (-1, .040)):
+        a = K + d * (.074 if q > 0 else .062) * k * lk + n * q * .084 * k * lk
+        S.line([a - n * q * u * L * k + d * (.016 * u * (2 - u)) * k for u in np.linspace(0, 1, 7)], .8, clip=m)
 
 
 def _cargo(S, G, sd, path, rr, m):
@@ -539,14 +592,14 @@ def _cargo(S, G, sd, path, rr, m):
 
 def _under(s):
     """From the hip joint down to what he sits on (metres of a size-1 body)."""
-    return .100 * (.35 + .65 * s['limb']) * (1 + (s.get('deep', 1.) - 1) * .96)
+    return .100 * s.get('thighs', 1.) * (.35 + .65 * s['limb']) * (1 + (s.get('deep', 1.) - 1) * .96)
 
 
 def seat_of(G):
     """The chair for someone sat in drawing G: what chair() is given (the middle of its seat, its height, which way it faces, front on or not)."""
     k = G['k']
     if G['side']:
-        return dict(x=G['hip' + G['near']][0] + .03 * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
+        return dict(x=G['hip' + G['near']][0] + (.03 - max(0., _w(G, 0.)[2] - .165) * k) * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
     return dict(x=(G['hipR'][0] + G['hipL'][0]) / 2, h=G['hipR'][1] - (_under(G['s']) - .012) * k, face=G['face'], front=True)
 
 
@@ -562,32 +615,126 @@ def _folds(S, G, a, m, e, r):
         S.line([m + q * (r * .95 - .030 * u) * G['k'] + n * w * (.012 + .020 * u) * G['k'] for u in np.linspace(0, 1, 5)], .7)
 
 
-def _shoe(S, G, sd, col):
-    k = G['k']
-    A, H, Bl = G['an' + sd], G['heel' + sd], G['ball' + sd]
+# A shoe seen from above: how far out (+, away from the other foot) and how far ahead of the ankle, metres; and the same foot at rising heights (Sam, 23 Dec: "The ankle area ... needs work")
+SOLE = np.array([(0, -.082), (.026, -.075), (.036, -.048), (.034, .0), (.040, .050), (.053, .105), (.053, .145), (.040, .178), (.014, .196), (-.012, .194), (-.034, .172), (-.045, .135), (-.045, .100), (-.034, .050), (-.030, .0), (-.034, -.048), (-.026, -.075)])
+WELT = .017                                                      # how thick the sole is
+HEM = (.034, .012)                                               # how far a trouser end hangs over the shoe past the ankle, and how much lower the middle of its curve is
+
+
+def _foot(G, sd):
+    """Any spot of a shoe laid into the picture: at(out, up from the sole, ahead of the ankle), metres of a size-1 body. The toes bend at the ball: rolled up on it they stay flat on the floor."""
+    J, k, s = G['J'], G['k'], G['s']
+    tip, z0 = 0. if G['side'] else TIP, J['P'][2]
+    R = J['F']['R'][B.B['foot' + sd]]
+    an, ball = J['an' + sd], J['ball' + sd]
+    drop = s['ankle'] + s.get('heel', 0)
+    X, Y, Z = R[:, 0] * SG[sd], R[:, 1], R[:, 2]
+    toe, tup = Z, Y
+    if Z[1] < 0:
+        w = float(np.clip((ball[1] - J['F'].get('floor', 0.)) / (.05 * k), 0, 1))
+        flatz = B.unit(Z * [1, 0, 1])
+        toe = B.unit(Z * w + flatz * (1 - w))
+        tup = B.unit(np.cross(toe, R[:, 0]))
+        tup = tup if tup @ Y > 0 else -tup
+    hid = .85 * float(np.clip(Z[1] / .2, 0, 1)) if G['view'] == 'back' else 0.      # from behind, raised toes go up behind the leg, never out beside it
+    lift = s.get('heel', 0)                                         # a heeled shoe: its sole climbs from the ball to the heel
+
+    def at(x, y, z):
+        y = y + lift * float(np.clip((.095 - z) / .13, 0, 1)) if lift else y
+        q = an + (X * x + Y * (y - drop) + Z * z) * k if z <= .115 else ball + (X * x + toe * (z - .115) + tup * y) * k
+        return np.array([q[0] - Z[0] * hid * max(z, 0.) * k, q[1] - tip * (q[2] - z0)])
+    at.up, at.fw = Y, Z
+    return at
+
+
+def _sole_col(c):
+    """The sole's own flat colour: lighter than a dark shoe, darker than a light one."""
+    c = np.array(c[:3], float)
+    return tuple(int(v) for v in (c * .62 if c.mean() > 120 else c + (np.array([150, 138, 124]) - c) * .34))
+
+
+BOOTS = {'armour': (.26, (.082, .078, .062)), 'yelena': (.36, (.074, .070, .058))}      # who wears tall boots: garment or kit -> how far down the shin they start, and how wide they are at the top, half way and at the ankle
+
+
+def _boot(S, G, sd, col, top, r):
+    """A tall boot: shaft and foot are one shape with one line round it, a turned top, and the shoe's own sole."""
+    k, lk = G['k'], .35 + .65 * G['s']['limb']
+    K, A = G['kn' + sd], G['an' + sd]
+    a, u = K + (A - K) * top, B.unit(A - K)
+    n = np.array([-u[1], u[0]])
+    p = np.linspace(a, A + u * .010 * k, 10)
+    leg = S.tube(p, np.interp(np.linspace(0, 1, 10), [0, .5, 1], r) * k * lk, start=False, end=True)
+    _shoe(S, G, sd, col, leg=leg)
+    S.line([a + u * .028 * k + n * x * .10 * k * lk for x in (-1, 1)], .7, clip=leg)
+
+
+def _shoe(S, G, sd, col, sole=None, leg=None):
+    """A shoe with a drawn sole and instep, its ankle well up inside the trouser end so that leg and foot are joined however it bends; front, side and back.
+    leg: a boot's shaft (mask), drawn as one with the foot."""
+    k, s = G['k'], G['s']
+    join = lambda m: m if leg is None else _close(m | leg, .05 * k * S.px)
+    sole = sole or _sole_col(col)
+    at = _foot(G, sd)
+    hl = s.get('heel', 0)
     if G['side']:
+        A, H, Bl = G['an' + sd], G['heel' + sd], G['ball' + sd]
         fw = B.unit(Bl - H)
         up = np.array([-fw[1], fw[0]]) * G['face']
         w = float(np.clip((Bl[1] - G['J']['F'].get('floor', 0.)) / (.05 * k), 0, 1)) if fw[1] < 0 else 1.
         toe = B.unit(fw * w + np.array([G['face'], 0.]) * (1 - w))     # rolled up on the ball, the toes stay flat on the floor
         tup = np.array([-toe[1], toe[0]]) * G['face']
-        p = []
-        heel = G['s'].get('heel', 0)
-        for x, y, cor in [(-.080, .020, 0), (-.072, 0, 0), (-.072, 0, 0), (-.044, 0, 0), (-.044, 0, 0), (-.036, .024, 0), (.02, .018, 0), (.100, 0, 0), (.178, .001, 0), (.198, .012, 0), (.186, .032, 0), (.120, .050, 0), (.070, .078, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)] if heel else [(-.082, .012, 0), (-.070, 0, 0), (.02, .004, 0), (.115, 0, 0), (.178, .002, 0), (.196, .018, 0), (.186, .040, 0), (.130, .062, 0), (.075, .080, 0), (.045, .118, 0), (-.05, .118, 0), (-.080, .06, 0)]:
-            x0 = x - .115
-            p.append(Bl + (toe * x0 + tup * y if x0 > 0 else fw * x0 + up * y) * k)
-        S.shape(S.poly(_curve(p)), col)
-    else:
-        m = S.mask()
-        d = Bl - (H if G['view'] == 'front' else H)
-        if G['view'] == 'front':
-            hull = [(A + np.array([0, -.03 * k]), .047), (Bl + [0, .040 * k], .056), (Bl + d * .30 + [0, .034 * k], .048)]
+        q = lambda x, y: Bl + (toe * (x - .115) + tup * y if x > .115 else fw * (x - .115) + up * y) * k
+        if hl:
+            P = [(-.080, .020), (-.072, 0), (-.072, 0), (-.044, 0), (-.044, 0), (-.036, .024), (.02, .018), (.100, 0), (.178, .001), (.198, .012), (.186, .032), (.120, .050), (.074, .074), (.055, .098), (.042, .122), (-.044, .122), (-.063, .086), (-.080, .05)]
+            low = [(-.10, .026), (-.03, .034), (.02, .028), (.100, .010), (.150, .009), (.205, .012), (.21, -.03), (-.10, -.03)]
         else:
-            hull = [(A + np.array([0, -.025 * k]), .046), (H + [0, .038 * k], .046), (Bl + [0, .038 * k], .050)]
-        pts = np.vstack([c + np.stack([np.cos(t := np.linspace(0, 2 * np.pi, 40)), np.sin(t)], 1) * r * k for c, r in hull])
-        h = cv2.convexHull(pts.astype(np.float32))[:, 0]
-        S.poly(h, m)
-        S.shape(m, col)
+            P = [(-.082, .012), (-.076, 0), (-.030, 0), (-.026, .006), (.030, .007), (.115, 0), (.178, .002), (.198, .016), (.190, .040), (.140, .062), (.086, .080), (.060, .100), (.046, .122), (-.044, .122), (-.064, .086), (-.079, .046)]
+            low = [(-.10, .020), (.02, .019), (.110, .015), (.160, .016), (.21, .020), (.21, -.03), (-.10, -.03)]
+        m = S.poly(_curve([q(*p) for p in P]))
+        S.shape(join(m), col)
+        S.shape(S.poly([q(*p) for p in low]), sole, clip=m)
+        if not hl and leg is None:
+            S.line(B.bend(np.r_[q(.102, .074), 0], np.r_[q(.072, .052), 0], np.r_[q(.020, .044), 0], .02 * k)[:, :2], .7, clip=m)      # where the laced part sits on the toe part
+        return
+    ring = lambda y, f=(1, 1, 1), z=(-1, 1): np.array([at(x * f[0], y, float(np.clip(u, *z)) * f[2]) for x, u in _curve(SOLE)[::3]])
+    hull = lambda *r: cv2.convexHull(np.vstack(r).astype(np.float32))[:, 0]
+    foot = [ring(WELT), ring(.040, (.92, 1, .97)), ring(.060, (.80, 1, 1), (-.074, .135)), ring(.082, (.80, 1, 1), (-.070, .085)), ring(.112, (.90, 1, 1), (-.058, .045))]
+    under = -float(at.up @ np.array([0, TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
+    M = S.poly(hull(ring(0), *foot))
+    S.shape(M, sole)
+    F = join(S.poly(hull(*foot)))
+    S.shape(F, col, clip=None if leg is not None else M)
+    if under > 0:
+        b = S.poly(hull(ring(0)))
+        S.shape(b, sole, clip=M)
+        S.line([at(x, 0, -.012) for x in (-.06, .06)], .7, clip=b)      # the front of the heel, under the shoe
+    U = F & ~(S.poly(hull(ring(0))) if under > 0 else S.mask())
+    if G['view'] == 'front' and not hl and leg is None:
+        th = [at(x, y, z) for x, y, z in [(.034, .088, .040), (.030, .074, .080), (.020, .060, .112), (.002, .055, .124), (-.016, .060, .112), (-.024, .074, .080), (-.028, .088, .040)]]
+        S.line(_curve(np.array(th), closed=False), .7, clip=U)
+        for z, y, x in ((.072, .080, .017), (.094, .072, .014)):
+            S.line([at(x + .002, y, z), at(-x + .002, y, z)], .8, clip=U)
+    if G['view'] == 'back' and leg is None:
+        S.line([at(0, y, -.082 + .10 * max(0, y - .03)) for y in (WELT, .05, .085, .115)], .7, clip=U)      # the seam up the heel
+
+
+def _hem(S, G, sd, m, end, r):
+    """The trouser end: it hangs over the shoe in a shallow curve that keeps to the ankle as the foot bends."""
+    k = G['k']
+    A, K = G['an' + sd], G['kn' + sd]
+    d = B.unit(A - K)
+    at = _foot(G, sd)
+    n = np.array([-d[1], d[0]])
+    n = n if n[0] > 0 else -n                                       # to the right in the picture
+    x = np.linspace(-1, 1, 25)
+    if G['side']:
+        g = G['face']
+        lo = HEM[0] - .002 - .013 * x * g + .005 * (1 - x * x)          # longer at the heel, held up a little on the instep
+    else:
+        lo = HEM[0] - .012 + HEM[1] * (1 - x * x)
+    q = end + n * (x * r)[:, None] + d * (lo * k)[:, None]
+    S.poly(np.vstack([end - n * r - d * .01 * k, q, end + n * r - d * .01 * k]), m)
+    return m
 
 
 def _torso(S, G):
@@ -617,7 +764,13 @@ def _torso(S, G):
         bk = [(-(_drape if s['wear'] == 'robe' else _w)(G, y)[2] * 1.0, y) for y in np.linspace(.455, .02, 13)]
         if s['wear'] == 'bomber':                                    # a padded front: one round line over chest and belly
             fr = _over(fr)
-        fr = [(.050, .492)] + fr + [(fr[-1][0] + .006, -.06 if hem < -.08 else -.03), (fr[-1][0] + .010 - 1.6 * gath(hem), hem)]
+        elif s['belly'] > .03:                                         # cloth hangs from a big belly's furthest point, it does not tuck back in under it
+            fr = [(.45 * a + .55 * b, y) for (a, y), (b, _) in zip(fr, _over(fr))] if s['sex'] == 'm' else fr
+            x0, y0 = max(q for q in fr if q[1] < .22)
+            fr = [(max(x, x0 - .30 * (y0 - y)) if y < y0 else x, y) for x, y in fr]
+            q = np.pad([x for x, _ in fr], 1, 'edge')
+            fr = [(float(q[i:i + 3] @ (.25, .5, .25)), y) for i, (_, y) in enumerate(fr)]
+        fr = [(.050, .492)] + fr + [(fr[-1][0] + (-.008 if s['belly'] > .03 and s['wear'] != 'bomber' else .006), -.06 if hem < -.08 else -.03), (fr[-1][0] + (-.014 if s['belly'] > .03 and s['wear'] != 'bomber' else .010) - 1.6 * gath(hem), hem)]
         bk = ([(-.060, .514), (-.082, .494)] if s.get('short') else [(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
@@ -639,6 +792,24 @@ def _torso(S, G):
         P2[:, 1] = np.where(P[:, 1] < .03, .03 - (.03 - P[:, 1]) * (1 - .78 * G['sat']), P[:, 1])
         Q = body(G, P2)
     m = S.poly(Q)
+    if G['side'] and _lift(G) > .3 and s['wear'] != 'robe':           # sat down, a hem has round corners at the seat and on the lap, never a pointed tail
+        c_, ax_, up_ = _on(G, .06)
+        r_ = int(.030 * k * S.px)
+        o_ = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2))
+        low = S.poly([c_ - ax_ * .6 * k, c_ + ax_ * .6 * k, c_ + ax_ * .6 * k - up_ * .5 * k, c_ - ax_ * .6 * k - up_ * .5 * k])
+        m = np.where(low > 0, o_, m)
+    if G['act'] and G['side'] and s['wear'] != 'robe':                  # folded over his own thigh (crouched, kneeling): the thigh lies over the shirt, no tail hangs down past it
+        H_, K_ = G['hip' + G['near']], G['kn' + G['near']]
+        c_, ax_, up_ = _on(G, .10)
+        th_ = B.unit(K_ - H_)
+        w_ = float(np.clip((th_ @ up_ + .25) / .35, 0, 1))
+        if w_ > 0:
+            lk_ = (.35 + .65 * s['limb']) * s.get('thighs', 1.)
+            z_ = np.linspace(H_ + th_ * .10 * k, K_, 14)
+            cut = m & ~S.tube(z_, np.linspace(.070, .076, 14) * k * lk_ * w_)
+            n_, lab, st_, _ = cv2.connectedComponentsWithStats((cut > 127).astype(np.uint8))
+            if n_ > 1:
+                m = np.where(lab == 1 + int(np.argmax(st_[1:, 4])), cut, 0).astype(m.dtype)
     if s['wear'] == 'robe' and v == 'back':
         m = m | S.poly(_skirt(G)['back'])
     bare = None
@@ -697,6 +868,7 @@ def _seated_skirt(G, P, Q):
     if lift <= 0:
         return Q
     Q = Q.copy()
+    long_ = B.WEAR[G['s']['wear']].get('hem', -.1) - B.WEAR[G['s']['wear']].get('skirt', 0) < -.08 or G['s']['wear'] in ('robe', 'bomber', 'armour', 'two_piece')
     hip = G['hip' + G['near']]
     up = np.array([-th[1], th[0]]) * (1 if -th[1] * g * 0 + th[0] * g > 0 else -1)
     up = up if up[1] > 0 else -up
@@ -705,9 +877,11 @@ def _seated_skirt(G, P, Q):
             d = .05 - y
             fx = np.clip((x * g + .02) / .10, 0, 1)
             base = body(G, [(x, .05)])[0]
-            lap = base + (th * d * .75 + up * 0) * k
+            lap = base + (th * d * (.75 if long_ else .20) + up * 0) * k      # a jacket's skirt lies along the lap; a shirt just reaches it
             lap[1] = max(lap[1], (hip + th * ((lap - hip) @ th) + up * .080 * k)[1])
             seat = base + np.array([0, -1.]) * min(d, .05 + .075) * k
+            seat[1] = max(seat[1], hip[1] - (_under(G['s']) - .004) * k)       # never through the chair
+            seat[0] += g * .030 * k * np.clip((d - .03) / .07, 0, 1) ** 2      # and rounded in over his seat, no pointed tail
             Q[i] = Q[i] * (1 - lift) + (lap * fx + seat * (1 - fx)) * lift
     return Q
 
@@ -1044,7 +1218,7 @@ def _collar(S, G):
         return
     n = _neck_w(G)
     nk = B.face_of(s).P['neck']
-    q = (nk['front'] - nk['back']) / 2 * s['unit'] / .0685                # how deep this neck is, seen from the side, beside the first one drawn
+    q = (nk['front'] - nk['back']) / 2 * B.head_unit(s) / .0685                # how deep this neck is, seen from the side, beside the first one drawn
     if 'collar' in _garb(s):
         return _garb(s)['collar'](S, G, n, q)
     if s['wear'] == 'bomber':
@@ -1100,7 +1274,7 @@ SLEEVE = {'robe': [.046, .062, .060, .062, .066, .073, .080], 'bomber': [.046, .
 
 def _arm(S, G, sd):
     s, k = G['s'], G['k']
-    lk = .3 + .7 * s['limb']
+    lk = (.3 + .7 * s['limb']) * s.get('arms', 1.)
     far = G['side'] and sd != G['near']
     f = FAR if far else 1
     Sh, E, Wr = G['sh' + sd], G['el' + sd], G['wr' + sd]
@@ -1111,14 +1285,15 @@ def _arm(S, G, sd):
     base = skin if wear == 'armour' else dk(s['robe'] if wear == 'robe' else s.get('sleeve', s['top']), f)
     soft_ = bool(s.get('soft_guard')) and not G['side'] and B.unit(E - Sh)[1] > .0          # a coloured shoulder of cloth, not a plate: a raised arm lifts it like any sleeve
     own = (wear in ('armour', 'bomber') or bool(s.get('guard') or _kit(s, 'own'))) and not soft_                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
-    S.shape(S.disc(G['hand' + sd], r), skin)
+    if sd not in G.get('tucked', ()):
+        S.shape(S.disc(G['hand' + sd], r), skin)
     if wear in ('two_piece', 'robe') and not _kit(s, 'paint'):
         S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'] if wear == 'two_piece' else s['top'], f), .85)
     o = np.zeros(2)
     if not G['side']:
         c, ax, up = _on(G, B.SHY)                                     # the top of the sleeve sits under the shoulder's own slope
         o = (ax * (-1 if (Sh - c) @ ax > 0 else 1) * .002 - up * .030) * k
-    hang = float(np.clip((-B.unit(E - Sh)[1] - .45) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
+    hang = float(np.clip((-B.unit(E - Sh)[1] - (.60 if G.get('arm', {}).get(sd, 'hang') != 'hang' else .45)) / .3, 0, 1))        # 1: the arm hangs; 0: it is held out
     path = _bent(G, Sh + o, E, Wr, .05 + .10 * hang * (_turn(Sh, E, Wr) < 50))
     t = B.along(path)
     if wear == 'armour':                                             # a bare arm, muscled
@@ -1128,7 +1303,12 @@ def _arm(S, G, sd):
     if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
         cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
         ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
-        S.shape(S.tube(path[t > cut - .06], ra[t > cut - .06], start=False), skin)
+        ba = S.tube(path[t > cut - .06], ra[t > cut - .06], start=False)
+        S.shape(ba, skin)
+        crook = _turn(Sh, E, Wr) > 80 and fa[1] > .45                                # folded back on itself, the forearm lies over the sleeve
+        if crook:
+            fm = cv2.dilate(ba & S.tube(path[t > .60], ra[t > .60] * 1.05) | S.disc(G['hand' + sd], r) * (sd not in G.get('tucked', ())), np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) > 0
+            bare_ = S.im[fm].copy()
         u = np.linspace(0, cut, max(10, int((t <= cut).sum())))
         path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .35, .7, 1], [.047, .066, .067, .068]) * k * lk
     m = S.tube(path, rr)
@@ -1154,7 +1334,7 @@ def _arm(S, G, sd):
             hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         i_e = int(np.argmin(np.linalg.norm(path - E, axis=1)))
         folded = lift > 0 and Wr[1] > E[1] - .06 * k and np.linalg.norm(G['hand' + sd] - Sh) < .30 * k      # a raised arm bent back to the head: only the upper arm grows out of the shoulder
-        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], .10 * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
+        U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], (.02 if G.get('arm', {}).get(sd, 'hang') != 'hang' else .10) * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
         inside = 0
         if hang > 0 and not G['side']:                                 # the point of the shoulder is round: no corner where the sleeve starts
             U0, U = U, _shoulder(S, G, Sh, path, rr, U)
@@ -1191,7 +1371,9 @@ def _arm(S, G, sd):
             keep = S.im.copy()
             S.shape(m, base, hide=hide | band | inside)
             own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
-            if _kit(s, 'paint') and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
+            if s.get('short'):                                          # nothing of the bare arm under the sleeve comes back
+                own_ = own_ & (cv2.dilate(ba, np.ones((2 * int(S.lw) + 3,) * 2, np.uint8)) == 0)
+            if (_kit(s, 'paint') or G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap')) and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
                 own_ = own_ & (S.tube(path[t >= .5], rr[t >= .5]) == 0)
             if not _kit(s, 'cover'):                                    # cover: the sleeve hides the panels under it
                 S.im[own_] = keep[own_]
@@ -1207,8 +1389,14 @@ def _arm(S, G, sd):
             S.stroke(q, clip=near, closed=True)
     else:
         S.shape(m, base)
+    if s.get('short') and crook:
+        d_ = B.unit(path[-1] - path[-3])
+        n_ = np.array([-d_[1], d_[0]])
+        S.line([path[-1] + n_ * q * rr[-1] for q in (-1, 1)], 1)         # the sleeve's end, also where it lies on the chest; the forearm goes over it
     if hide is not None and hang > 0 and not own:
         _armhole(S, G, Sh, path, rr, hide, hang)
+    if s.get('short') and crook:
+        S.im[fm] = bare_
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
@@ -1341,14 +1529,17 @@ def _shoulder(S, G, Sh, path, rr, U):
     P = o + D * rim[:, None]
     w = np.linspace(0, 1, 60)[:, None]
     best = None
-    for at in (.175, .205):
+    own = bool(G['s'].get('build')) and not G['side']                  # a named build's neck may be wide beside its shoulders: the slope starts clear of the collar, or it humps up beside it
+    for at in (.175, .205, .235, .265) if own else (.175, .205):
         i = min(int(np.searchsorted(L, at * k)), len(path) - 3)
         b, tb = path[i] + n[i] * rr[i], B.unit((path[i + 2] + n[i + 2] * rr[i + 2]) - (path[i - 2] + n[i - 2] * rr[i - 2]))
         vb = b - o
         rb = math.atan2(vb @ out, vb @ up)
-        for j in range(8, 60, 4):                                      # where the slope is left, how full the curve is: the slimmest that covers wins
+        for j in range(8, 100 if own else 60, 3 if own else 4):                                      # where the slope is left, how full the curve is: the slimmest that covers wins
             if (P[j] - Sh) @ out > -.035 * k and best is not None:         # before the shoulder's own corner, which it rounds off
                 break
+            if own and (P[j] - c) @ out < (_neck_w(G) + .024) * k:
+                continue
             a_, ta = P[j], B.unit(P[j + 3] - P[j - 3])
             R = np.linalg.norm(b - a_)
             for h in np.arange(.26, .60, .03):
@@ -1416,15 +1607,21 @@ def _head(S, G):
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
     G['A'] = A
+    if HEADS is not None:
+        roll, nod = 2 * round(roll / 2), 3 * round(nod / 3)
     turnR = B.Rz(-roll) @ B.Ry(yaw) @ B.Rx(nod)
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
     lean = -math.degrees(math.atan2(A2[2][0], A2[2][1]))
+    if HEADS is not None:
+        lean = 3 * round(lean / 3)
     Rb = B.Rz(lean) @ B.Ry(VIEWS[v])
     Jn['sq'][-3] = Rb
     Jn['at'] = lambda y, c=A2: np.r_[c[0] + c[2] * (y - B.COLLAR) * G['k'], 0.]
     px = S.pt(A)
     scale = u * S.px
+    if HEADS is not None:
+        px = np.round(px)
     M = np.array([1., -1., -1.])
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
@@ -1432,8 +1629,17 @@ def _head(S, G):
     ex = {**B.acting(s, J['F']['face']), **J['F'].get('ex', {})}
     if p['head'] == 0 and abs(p['look']) > .25 and facing and 'look' not in ex:
         ex['look'] = (float(p['look']), 0.)                          # a small turn of the head is told by the eyes
-    d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
-    im = d.run()
+    key = None
+    if HEADS is not None:
+        ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
+        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+    if key in HEADS if HEADS is not None else False:
+        d, im = HEADS[key]
+    else:
+        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
+        im = d.run()
+        if HEADS is not None:
+            HEADS[key] = d, im
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
@@ -1454,6 +1660,11 @@ def _head(S, G):
     head = (cv2.dilate(fore, e) > 0) & ~behind
     if G['side'] and not facing and not F.P.get('hair') and not F.knit:
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
+    elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
+        c = F.P['col']
+        q = (im[..., 3] > 0) & (np.abs(im[..., :3].astype(int) - np.array(c['shade'])).sum(-1) < 30)
+        im = im.copy()
+        im[q, :3] = c['skin']
 
     def lay(over=False):
         h, w = im.shape[:2]
@@ -1536,9 +1747,17 @@ def person(S, G):
         _legs(S, G, (far, G['near']))
         lay()
         _torso(S, G)
+        _skirted(S, G, True)
         _collar(S, G)
         lay(True)
+        if G.get('before_arms'):
+            G['before_arms'](S, G)
+        if G.get('round') and G['arm'][G['round']] == 'support':        # the far hand, under the elbow it holds up
+            S.shape(S.disc(G['el' + G['near']] + np.array([.012 * G['face'], -.040]) * G['k'], B.hand_r(G['s']) * G['k']), B.face_of(G['s']).P['col']['skin'])
         _arm(S, G, G['near'])
+        if G.get('round') and G['arm'][G['round']] == 'fold_under':      # or on the upper arm, when they are folded
+            q = G['el' + G['near']] + (G['sh' + G['near']] - G['el' + G['near']]) * .30 + np.array([.030 * G['face'], 0]) * G['k']
+            S.shape(S.disc(q, B.hand_r(G['s']) * G['k'] * .96), B.face_of(G['s']).P['col']['skin'])
         _hair_over(S, G, lay, G['near'])
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
@@ -1551,11 +1770,25 @@ def person(S, G):
     _legs(S, G, order)
     lay()
     _torso(S, G)
+    _skirted(S, G, True)
     _collar(S, G)
     caped = v == 'back' and G['s'].get('cape')
     if not caped:
         lay(True)
-    for sd in 'LR':
+    if G.get('before_arms'):                                       # a desk top or steering wheel, under the hands
+        G['before_arms'](S, G)
+    for sd in behind:                                              # forearms out of sight behind the body: the shoulders and upper arms still belong to this side
+        if sd in G.get('arm', ()) and not caped:
+            was = S.im.copy()
+            _arm(S, G, sd)
+            up_ = S.disc(G['sh' + sd] + [0, -.004 * G['k']], .118 * G['k'])     # only the top of the sleeve, where it grows out of the shoulder; lower down the body's own side is in front
+            if G['arm'][sd] not in ('fold_over', 'fold_under', 'support', 'behind'):
+                up_ = up_ & ~S.tube(np.linspace(G['el' + sd], G['hand' + sd], 12), np.full(12, .070 * G['k'] * (.3 + .7 * G['s']['limb'])))
+                out_ = S.mask()
+            else:
+                out_ = ~cv2.dilate(G['torso'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # beside the body the arm is the same arm
+            S.im[(up_ | out_) == 0] = was[(up_ | out_) == 0]
+    for sd in 'RL' if G.get('first') == 'R' else 'LR':
         if sd not in behind:
             _arm(S, G, sd)
     if not caped:
@@ -1577,9 +1810,12 @@ def proportions(who):
     G = flat(who, f, plan(who, [f])[0])
     head, hip = (F.y1 - F.y0) * u, J['P'][1] - g
     crown, trunk = J['A'][1] + (130 - F.y0) * u - g, J['at'](.505)[1] - J['P'][1]
-    child = s['size'] < .88
+    b_ = s.get('build', '')
+    child = s['size'] < .88 or b_.startswith('child')
     m = dict(height=crown, heads=crown / head, trunk=trunk / crown, legs=hip / crown, shoulders=(abs(G['shL'][0] - G['shR'][0]) + .092 * J['k'] * (.3 + .7 * s['limb'])) / head)
     lim = dict(heads=(4.0, 5.2) if child else (5.0, 6.4), trunk=(.32, .40), legs=(.42, .485), shoulders=(.95, 1.35) if child else (1.28, 1.9) if s['sex'] == 'f' else (1.42, 1.9))
+    if b_:                                                         # a named build is meant to be broader or narrower than most; a small child's legs are shorter (blocks_shapes)
+        lim.update(shoulders=(.88, 1.42) if child else (1.0, 1.8), legs=(.39, .485), trunk=(.31, .40), heads=(4.0, 5.45) if child else (4.7, 5.65))       # broad shoulders on a small head: "these people have tiny heads" (Sam, 23 Dec)
     m['faults'] = [f'{k} {m[k]:.2f}, wanted {a} to {b}' for k, (a, b) in lim.items() if not a <= m[k] <= b]
     return m
 
@@ -1612,6 +1848,8 @@ def people():
         except ModuleNotFoundError as e:
             if e.name != f'blocks_dd_{m}':
                 raise
+    import blocks_shapes                                           # the builds and their plain clothes
+    import blocks_skirts                                           # skirts, dresses, bare legs
 
 
 if not {'blocks_dd_b', 'blocks_dd_c'} & set(__import__('sys').modules):      # one of these was opened first and is only half read: blocks_dd_b calls people() at its end (c builds on b)

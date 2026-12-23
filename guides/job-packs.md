@@ -134,6 +134,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Its cost is process work (Sam, 2 Dec): `ledger.py appcost JOB COST_USD --stage process`, never under a film.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - **If the tool draws: the house style is its prime directive (Sam, 23 Dec).** Read `guides/satire.md` "The look" before designing it; its first sheet to Sam shows one flat 2D person or thing beside a passed film's.
+- **Before building, name the past notes this tool would have prevented, and try it on those saved cases (Sam's Y, 23 Dec):** `python3 source/prevents.py find WORDS`, then `add JOB FILM ID yes|no "what was run, what it said"`; `rank` says which planned job goes first (most prevented). The job's page is `notes/NAME-job.md`, so its start card can say what is missing.
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
 - Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).
 - Mid-job, run only the kit tests your change touches (`--touching`, `--changed`, `--names`); the full kit check runs once, in the job's last chat, with `--work-done "JOB"` (Sam, 20 Dec).

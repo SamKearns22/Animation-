@@ -790,6 +790,7 @@ def hook_text_edges_smooth():
     return bool(min(out) > .7), f'part see-through edge dots: {out[0]:.0%} small, {out[1]:.0%} full size (over 70%)'
 
 
+@test
 def flat_walk_towards_us_is_plain():
     """Sam, 23 Dec: "The walking forward is a bit too jolly and swaying". The walk is never exaggerated: walking towards us the head keeps within 10 cm of a straight
     path, the shoulders tilt under 7 degrees, no hand crosses the chest and the feet do not cross.
@@ -811,6 +812,127 @@ def flat_walk_towards_us_is_plain():
     turn = max(np.ptp([np.degrees(np.arctan2(*f['R'][RL.BB.B['foot' + k]][[0, 2], 0])) for f in F]) for k in 'LR')
     ok = loose < .02 and turn < 3 and sway < .10 and tilt < 7 and hand > .12 and apart > .02
     return ok, f'head sways {sway * 100:.0f} cm (under 10), shoulders tilt {tilt:.0f} degrees (under 7), nearest hand {hand * 100:.0f} cm from the middle, feet never closer than {apart * 100:.0f} cm, each within {loose * 100:.1f} cm of its line (under 2) and twisting {turn:.0f} degrees (under 3)'
+
+
+@test
+def flat_ankle_joins_leg_and_foot():
+    """Sam, 23 Dec: "The ankle area connecting the leg and foot needs work". In every picture of the walk, front, side and back: the trouser end hangs over the shoe (over 2 cm past the
+    ankle), leg and shoe are one joined piece with no paper between, the shoe has a drawn sole, and a tall boot is one shape with no trouser end inside it. The old square end is caught."""
+    import blocks_flat as FL
+    import blocks_reel as RL
+    import cv2
+    import numpy as np
+
+    def measure(who, view):
+        G = FL.track(who, RL.ready('walk_front', who)[3], view=view)
+        s, low = G[0]['s'], []
+        for g in G[::12]:
+            for sd in 'LR':
+                S = FL.Sheet((200, 200), (g['an' + sd][0], g['an' + sd][1]), 380, bg=(222, 214, 200), ss=1)
+                got, real = [], S.shape
+                S.shape = lambda m, col, *a, **w: (got.append((m.copy(), tuple(col))), real(m, col, *a, **w))[1]
+                FL._legs(S, g, sd)
+                d = FL.B.unit(g['an' + sd] - g['kn' + sd])
+                part = lambda c: sum(((m > 0) for m, q in got if q == tuple(c)), np.zeros((S.H, S.W), bool))
+                leg, shoe, sole = part(FL.dk(s['legs'], 1)), part(FL.dk(s['shoe'], 1)), part(FL._sole_col(s['shoe']))
+                y, x = np.nonzero(leg)
+                v = np.stack([(x - S.W / 2) / S.px, -(y - S.H / 2) / S.px], 1)
+                hang = float((v[np.abs(v @ [-d[1], d[0]]) < .02] @ d).max()) / g['k']
+                pieces = cv2.connectedComponents((leg | shoe | sole).astype(np.uint8))[0] - 1
+                low.append((hang, pieces, int(sole.sum())))
+        return min(q[0] for q in low), max(q[0] for q in low), max(q[1] for q in low), min(q[2] for q in low)
+    new = {(w, v): measure(w, v) for w, v in (('farage', 'front'), ('farage', 'right'), ('farage', 'back'), ('badenoch', 'right'))}
+    boot = measure('thor', 'front')
+    keep, FL.HEM = FL.HEM, (.012, 0.)
+    try:
+        old = measure('farage', 'front')
+    finally:
+        FL.HEM = keep
+    ok = all(q[0] > .02 and q[2] == 1 and q[3] > 20 for q in new.values()) and boot[1] < 0 and boot[2] == 1 and old[0] < .02
+    return ok, f'trouser end hangs {min(q[0] for q in new.values()) * 100:.1f} cm or more over the shoe (over 2; the old one {old[0] * 100:.1f}), leg and shoe in one piece, sole always drawn; Thor\'s boot top to toe in one, trouser ending {-boot[1] * 100:.0f} cm above it'
+
+
+@test
+def flat_body_shapes_apart():
+    """Sam, 23 Dec: "there are at least six body types per sex that need adapting, plus the distinction between children and adults". Seven builds of men and eight of women, no two of a sex
+    with the same outline (chest, waist, hips, thighs, belly and seat), and children of 5, 8, 11 and 15 with a child's proportions: a bigger head, narrower shoulders, no small adult."""
+    import blocks_flat as FL
+    import blocks_shapes as SH
+    import numpy as np
+    B, m = FL.B, {}
+    for w in SH.STAND_INS:
+        G = FL.track(w, [B.frame()])[0]
+        s = G['s']
+        c = [FL._w(G, y, 0) for y in (.39, .13, 0.)]
+        m[w] = np.array([c[0][0], c[1][0], c[2][0], c[1][1], c[2][2], .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1), .06 * s['limb'] * s.get('arms', 1), s.get('stoop', 0) * .003])
+    near = min((float(np.abs(m[a] - m[b]).max()), a, b) for a in m for b in m if a < b and a[:2] == b[:2] and a[:2] in ('m_', 'w_'))
+    q = {w: FL.proportions(w) for w in SH.STAND_INS}
+    grown = min(q[w]['heads'] for w in ('m_average', 'm_slim', 'w_slim', 'w_straight'))           # an adult of ordinary breadth; a broad one's head is bigger (flat_heads_fit_the_body)
+    kids = [[q[f'{g}_{a}']['heads'] for a in (5, 8, 11, 15)] for g in ('boy', 'girl')]
+    B.CAST['_small'] = dict(B.CAST['m_average'], size=.65)                # an adult only made smaller: what a child must never be
+    small = FL.proportions('_small')['heads']
+    del B.CAST['_small']
+    rise = all(a < b for k in kids for a, b in zip(k, k[1:])) and max(k[2] for k in kids) < grown - .2
+    ok = len(SH.MEN) >= 6 and len(SH.WOMEN) >= 6 and near[0] > .008 and rise and small > max(k[2] for k in kids)
+    return ok, f'{len(SH.MEN)} men, {len(SH.WOMEN)} women, the two most alike ({near[1]}, {near[2]}) {near[0] * 100:.1f} cm apart (over .8); children {kids[0][0]:.1f}, {kids[0][1]:.1f}, {kids[0][2]:.1f}, {kids[0][3]:.1f} heads tall at 5, 8, 11, 15, adults {grown:.1f} or more, a shrunk adult ({small:.1f}) told apart'
+
+
+@test
+def flat_heads_fit_the_body():
+    """Sam, 23 Dec, on a muscular man and two full women: "these people have tiny heads". Every adult build's head is as big as the size he picked for the seven or bigger, and grows with a
+    broader body; one head size for every build (what he saw) is caught. A person file's own size stands."""
+    import blocks_flat as FL
+    import blocks_shapes as SH
+    B = FL.B
+    adults = [w for w in SH.STAND_INS if w[:2] in ('m_', 'w_')]
+    q = {w: FL.proportions(w) for w in SH.STAND_INS}
+    bad = {w: q[w]['faults'] for w in q if q[w]['faults']}
+    old = []
+    for w in adults:
+        B.CAST['_tiny'] = dict(B.CAST[w], unit=.00089)
+        if not FL.proportions('_tiny')['faults']:
+            old.append(w)
+    del B.CAST['_tiny']
+    size = lambda w: q[w]['height'] / q[w]['heads'] / B.CAST[w]['size']
+    grows = size('m_jacked') > size('m_average') * 1.06 and size('m_heavy') > size('m_average') * 1.06 and size('w_full') > size('w_straight') * 1.06
+    kept = B.head_unit(B.CAST['burnham']) == .00089 and B.head_unit(B.CAST['patriot']) == .00089
+    return not bad and not old and grows and kept, f'{len(q)} builds, faults {bad or "none"}; the old single head size passes on {old or "none"}; a muscular man\'s head {size("m_jacked") / size("m_average"):.2f} times an average one\'s; the picked sizes kept: {kept}'
+
+
+@test
+def flat_side_heads_whole():
+    """Sam, 23 Dec, of the invented woman side on: "Scary": a hole behind the ear and a jagged nape. From the side the hair runs down the back of the head to the neck: no background shows
+    between hair, ear and neck on any invented head, and the woman as he saw her is caught."""
+    import blocks_face as BF
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import cv2
+    import numpy as np
+    B = FL.B
+
+    def gap(w):
+        G = FL.track(w, [PO.turn(PO.stand(w), 'right')], view='right')[0]
+        A, k = G['J']['A'], G['J']['u']
+        S = FL.Sheet((420, 420), (A[0], A[1]), .8 / k)                    # the head's pivot in the middle, .8 of a pixel to a face unit
+        im = FL.person(S, G).done().astype(int)
+        on = (np.abs(im - im[2, 410]).sum(-1) > 24).astype(np.uint8)
+        full = cv2.morphologyEx(on, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        x, y = lambda z: int(210 + .8 * (z + 90)), lambda q: int(210 + .8 * (q - 130))
+        return int((full - on)[y(0):y(135), x(-205):x(-100)].sum())       # behind the ear, above the collar, in front of a ponytail
+    out = {w: gap(w) for w in ('m_average', 'w_straight', 'boy_5', 'boy_15', 'girl_8', 'girl_15')}
+    P = BF.load('invented-woman')
+    P['hair'] = [dict(P['hair'][0], side=[(-104, 18), (-104, 18), (-82, -16), (-34, -84), (30, -124), (30, -124), (26, -150), (-72, -200), (-200, -172), (-262, -78), (-262, 0), (-252, -20), (-238, 34), (-214, 66),
+                                          (-188, 66), (-164, 38), (-154, -4), (-142, -18), (-126, -16), (-114, 2)])]
+    P['back'], P['neck'] = BF.skull(-166), dict(P['neck'], back=-158)
+    P.pop('jaw', None)
+    s = B.joints('w_straight', B.frame())['s']
+    key = next(q for q in B._FACES if q[0] == s['face'])
+    good, B._FACES[key] = B._FACES[key], BF.Face(P)
+    try:
+        was = gap('w_straight')
+    finally:
+        B._FACES[key] = good
+    return max(out.values()) < 110 < was - 100, f'background showing behind the ear, pixels: {out}; as Sam saw her {was}'
 
 
 @test
@@ -2436,3 +2558,279 @@ def house_style_first():
         out.append('Statement Three has gone from CLAUDE.md')
     shutil.rmtree(d)
     return not out, '; '.join(out) or 'the 3D shove is named at the drawing, the film check and the send; circles on all'
+
+
+@test
+def flat_acts_touch_what_they_should():
+    """Body kit stage 6, part 2 (Sam, 23 Dec: "lie, lean, kneel, crouch, stumble and recover, get up, climb, carry", all flat 2D, several builds). Nothing goes through the floor and nobody
+    floats above it; a foot that is down stays where it was put while the body moves over it; hands lie on the table. A pose lifted off the floor and one sunk in it are both caught."""
+    import blocks_acts as AC
+    import blocks_flat as FL
+    import numpy as np
+    who = ('m_average', 'm_heavy', 'm_older', 'w_pear', 'd_slim', 'girl_8')
+
+    def low(w, F, dy=0.):
+        """The lowest drawn ink of a picture, metres above the floor."""
+        G = AC.drawn(w, F[:1], 'right')[0]
+        S = FL.Sheet((560, 560), (G['J']['P'][0], .60 + dy), 200)
+        im = FL.person(S, G).done().astype(int)
+        y = np.flatnonzero((np.abs(im - im[2, 2]).sum(-1) > 40).any(1)).max()
+        return (280 - y) / 200 + .60 + dy
+    bad = []
+    for n in ('crouch', 'kneel', 'kneel2', 'fours', 'sit_floor', 'lie_back', 'lie_front', 'prop'):
+        for w in who if n in ('kneel', 'sit_floor', 'lie_back') else who[1:4:2]:
+            h = low(w, AC.act(n, w)['F'])
+            if not -.030 <= h <= .015:
+                bad.append(f'{n} {w} {h * 100:.1f} cm')
+    slid = {}
+    for n in ('crouch_down', 'kneel_down', 'get_up', 'climb_wall', 'pick_up', 'stumble', 'lie_down', 'rise'):
+        for w in ('m_average', 'm_heavy', 'girl_8'):
+            F = AC.act(n, w)['F']
+            J = [FL.B.joints(w, f) for f in F]
+            worst = 0.
+            for sd in 'LR':
+                b, a = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+                on = (b[:, 1] < .012) & (a[:, 1] < .012)                  # flat on the floor in two pictures running: it may not travel
+                d = np.abs(np.diff(b[:, 0]))
+                worst = max(worst, float(d[on[1:] & on[:-1]].max(initial=0)))
+            slid[n, w] = worst if n not in ('lie_down', 'rise') else 0.          # (there the heels do slide out along the floor as he sits)
+            for sd in 'LR':                                                    # an elbow swings over, it never snaps from one side of the arm to the other in one picture, and it never goes into the floor
+                e = np.array([(j['el' + sd] - j['P'])[[0, 1, 2]] for j in J])[:, 1:]
+                snap = float(np.linalg.norm(np.diff(e, axis=0), axis=1).max()) / J[0]['k']
+                deep = min(float(j['el' + sd][1]) for j in J)
+                if snap > .31 or deep < .002:
+                    bad.append(f'{n} {w} elbow snaps {snap * 100:.0f} cm or lies at {deep * 100:.0f} cm')
+    skid = {k: round(v * 100, 1) for k, v in slid.items() if v > .02}
+    G = AC.drawn('m_older', AC.act('lean_table', 'm_older')['F'], 'right')[0]
+    hand = G['handR'][1] - FL.B.hand_r(G['s']) * G['k'] - .76
+    F = AC.act('kneel', 'm_average')['F'][:1]
+    off = [dict(f, root=f['root'] + [0, d, 0]) for f in F for d in (.12, -.05)]                # (in the air the toes point down, so a small lift hardly shows)
+    caught = low('m_average', off[:1]) > .015 and low('m_average', off[1:]) < -.030
+    import blocks_skirts as SK
+    bare = []
+    for w in ('d_full', 'd_slim', 'g_8', 'k_heavy'):                       # down on one knee in a skirt the raised thigh and its knee are under the cloth
+        G = AC.drawn(w, AC.act('kneel', w)['F'], 'right')[0]
+        S = FL.Sheet((420, 420), (G['J']['P'][0], .55), 300)
+        FL.person(S, G)
+        sd = max('LR', key=lambda q: G['kn' + q][0])
+        p, r = SK._path(G, sd)[:2]
+        m, q = G['skirt'], [p[i] + [0, r[i] * .7] for i in range(14, 44, 6)] + [G['kn' + sd] + [r[45] * .7, 0]]
+        z = m.shape[0] / S.H
+        if min(m[int(y * z), int(x * z)] for x, y in (S.pt(a) for a in q)) == 0:
+            bare.append(w)
+    bad += [f'bare thigh out of the skirt {w}' for w in bare]
+    return not bad and not skid and abs(hand) < .012 and caught, f'off the floor or through it: {bad or "none"}; a planted foot sliding (cm a picture): {skid or "none"}; hands {hand * 100:.1f} cm over the table; lifted and sunk caught: {caught}'
+
+
+@test
+def flat_blows_land_where_they_should():
+    """Body kit stage 6, part 3 (Sam, 23 Dec: "fight", flat 2D, any builds, capes and robes). Every fist, palm and foot arrives ON the other person's drawing at the moment of the blow, whatever their sizes; a foot that
+    is down stays where it was put; nobody goes through the floor. The same fight with one of them moved a hand's width further off is caught."""
+    import blocks_bouts as BO
+    import blocks_flat as FL
+    import numpy as np
+    bad, gaps = [], []
+
+    def gap(d, n, shift=0.):
+        """How far the nearest fist or sole of the one who strikes is from the other's outline at a blow, metres (0: touching)."""
+        i = d['blows'][n]
+        w = int(d['top'][i])
+        A, D = d['G'][w][i], d['G'][1 - w][max(0, i - 1)]
+        S = FL.Sheet((420, 420), (D['J']['P'][0], .95), 180)
+        im = FL.person(S, D).done().astype(int)
+        y, x = np.nonzero(np.abs(im - im[2, 2]).sum(-1) > 60)
+        P = np.stack([(x + .5 - 210) / 180 + D['J']['P'][0] + shift, .95 - (y + .5 - 210) / 180], 1)
+        r = FL.B.hand_r(A['s']) * A['k']
+        tips = [(A['hand' + sd], r) for sd in 'LR'] + [(A['ball' + sd], .03) for sd in 'LR' if A['ball' + sd][1] > .4]
+        return min(float(np.linalg.norm(P - c, axis=1).min()) - q for c, q in tips)
+    for name, a, b in (('brawl', 'm_stocky', 'm_slim'), ('brawl', 'girl_15', 'boy_11'), ('shoving', 'harry', 'ron'), ('shoving', 'w_pear', 'm_heavy'), ('kicks', 'thor', 'm_average'), ('kicks', 'w_athletic', 'm_jacked')):
+        d = BO.bout(name, a, b)
+        for n in range(len(d['blows'])):
+            g = gap(d, n)
+            gaps.append(g)
+            if g > .012:
+                bad.append(f'{name} {a} on {b}: blow {n + 1} stops {g * 100:.0f} cm short')
+        for f, F in zip(d['cast'], d['F']):
+            J = [FL.B.joints(f.who, q) for q in F]
+            for sd in 'LR':
+                b_, h = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+                on = (b_[:, 1] < .012) & (h[:, 1] < .012)
+                v = np.abs(np.diff(b_[:, 0]))[on[1:] & on[:-1]].max(initial=0)
+                if v > .03 or min(b_[:, 1].min(), h[:, 1].min()) < -.02:
+                    bad.append(f'{name} {f.who}: a planted foot slides {v * 100:.0f} cm in a picture, or goes {min(b_[:, 1].min(), h[:, 1].min()) * 100:.0f} cm into the floor')
+    d['G'][0][0], far = d['G'][0][0], gap(d, 0, .15 if d['top'][d['blows'][0]] == 0 else -.15)
+    return not bad and far > .03, f'blows that miss, sliding feet: {bad or "none"}; the worst gap {max(gaps) * 100:.1f} cm; moved 15 cm off: {far * 100:.0f} cm, caught: {far > .03}'
+
+
+@test
+def flat_dancers_keep_their_feet():
+    """Body kit stage 6, part 3 (Sam, 23 Dec: "dance"). Every dance on a heavy man, an older one, a woman in a dress and a child: a planted foot stays, no foot goes into the floor, hands that clap meet, the arms never grow
+    longer than they are, and a twirl shows front, side, back and side. A dancer dragged along the floor is caught."""
+    import blocks_dance as DA
+    import blocks_flat as FL
+    import numpy as np
+    bad = []
+
+    def feet(who, F):
+        J = [FL.B.joints(who, q) for q in F]
+        worst, low = 0., 9.
+        for sd in 'LR':
+            b, h = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+            on = (b[:, 1] < .012) & (h[:, 1] < .012)
+            worst = max(worst, float(np.linalg.norm(np.diff(b[:, [0, 2]], axis=0), axis=1)[on[1:] & on[:-1]].max(initial=0)))
+            low = min(low, float(b[:, 1].min()), float(h[:, 1].min()))
+        return worst, low
+    for n in ('step', 'disco', 'dad', 'wave', 'pogo', 'hips', 'twirl'):
+        for w in ('m_heavy', 'm_older', 'd_full', 'girl_8'):
+            F = DA.dance(n, w, beats=8)
+            v, low = feet(w, F)
+            if n != 'twirl' and v > .02 or low < -.02:
+                bad.append(f'{n} {w}: a planted foot slides {v * 100:.0f} cm a picture, lowest {low * 100:.0f} cm')
+            G = FL.track(w, F)
+            s, k = G[0]['s'], G[0]['k']
+            long = max(np.linalg.norm(g['hand' + sd] - g['el' + sd]) for g in G for sd in 'LR') / ((s['farm'] + .72 * FL.B.hand_r(s)) * k)
+            if long > 1.03:
+                bad.append(f'{n} {w}: a forearm {long:.2f} times its length')
+            if n == 'step' and min(np.linalg.norm(g['handL'] - g['handR']) for g in G) > 2.4 * FL.B.hand_r(s) * k:
+                bad.append(f'{w}: a clap that does not meet')
+            if n == 'twirl' and {g['view'] for g in G} != {'front', 'right', 'back', 'left'}:
+                bad.append(f'{w}: a twirl without all four drawings')
+    F = [dict(f, root=f['root'] + [.04 * i, 0, 0]) for i, f in enumerate(DA.dance('hips', 'm_older', beats=4))]
+    caught = feet('m_older', F)[0] > .02
+    return not bad and caught, f'dancers: {bad or "all sound"}; one dragged along is caught: {caught}'
+
+
+@test
+def flat_crowd_people_all_differ():
+    """Body kit stage 6, part 3 (Sam: a crowd of copies "screams drawn with AI"; six body types a sex, adults and children). In a crowd of 40 nobody has the same top, hair and skin as anybody near them, every build turns up,
+    nobody real is in it, the same number gives the same crowd, and a person laid down as a card is the same drawing. A crowd of one person copied is caught."""
+    import blocks_body as B
+    import blocks_crowd as CR
+    import blocks_flat as FL
+    import blocks_folk as FO
+    import numpy as np
+    look = lambda w: (B.CAST[w]['top'], FO.MADE[B.CAST[w]['face']][1], FO.MADE[B.CAST[w]['face']][6], B.CAST[w].get('build'))
+
+    def copies(N):
+        L = [look(w) for w in N]
+        return sum(L[i][:3] == L[j][:3] or L[i][0] == L[j][0] and j - i < 3 for i in range(len(L)) for j in range(i + 1, min(i + 12, len(L))))
+    N = FO.folk(40, 21)
+    n, real = copies(N), [w for w in N if not MADE_UP(FO.MADE[B.CAST[w]['face']][0])]
+    first = [look(w) for w in N]
+    same = first == [look(w) for w in FO.folk(40, 21)]
+    builds = {q[3] for q in first}
+    w = N[0]
+    p = dict(px=150., ox=150.3, oy=330.7, who=w)
+    import blocks_poses as PO
+    G = FL.track(w, [PO.turn(PO.stand(w), 'front')], view='front')[0]
+    im = np.full((360, 300, 3), (222, 214, 200), np.uint8)
+    CR.lay(im, CR.card(G, p))
+    S = FL.Sheet((300, 360), ((150 - 150.3) / 150, (330.7 - 180) / 150), 150, bg=(222, 214, 200))
+    FL.shadow(S, G)
+    FL.person(S, G)
+    off = float(np.abs(im.astype(int) - S.done().astype(int)).mean())
+    caught = copies([N[0]] * 10) > 0
+    ok = not n and not real and same and len(builds) >= 12 and off < 1.2 and caught
+    return ok, f'neighbours alike: {n}; real people: {real or "none"}; the same crowd twice: {same}; {len(builds)} builds; a card differs from the drawing by {off:.2f} of 255; copies caught: {caught}'
+
+
+MADE_UP = lambda n: n.startswith('invented-')
+
+
+@test
+def flat_people_sit_on_the_seat():
+    """Body kit stage 6 (Sam, 23 Dec). Sat side on, no build shows paper between shirt, seat and chair (the white slit on the pear and older builds); sat facing us each leg is ONE shape, never a round knee laid
+    on a shin (Sam, 25 Nov: "No bum/circular knees"); nobody's feet go through the floor, and a small child's hang off a bench."""
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import cv2
+    import numpy as np
+    slit, rings, bg = {}, {}, (222, 214, 200)
+    for w in ('m_average', 'm_older', 'm_heavy', 'w_pear', 'girl_8', 'd_pear', 'd_heavy'):
+        for v in ('right', 'front'):
+            f = PO.turn(PO.sit(w), v)
+            g = FL.track(w, [f], view=v)[0]
+            k, H = g['k'], g['hip' + g['near']]
+            S = FL.Sheet((260, 300), (H[0], H[1] + .10), 220, bg=bg, ss=1)
+            if v == 'front':
+                got, real = [], S.shape
+                S.shape = lambda m, col, *a, **q: (got.append(tuple(col)), real(m, col, *a, **q))[1]
+                FL._legs(S, g, 'LR')
+                rings[w] = got.count(tuple(FL.dk(g['s']['legs'], 1))) if not g['s'].get('bare') else 2
+                continue
+            FL.chair(S, **FL.seat_of(g))
+            FL.person(S, g)
+            paper = (np.abs(S.im.astype(int) - bg).sum(2) < 12).astype(np.uint8)
+            n, lab, st, c = cv2.connectedComponentsWithStats(paper)
+            y0 = S.pt((0, H[1] + .02 * k))[1]
+            under = [st[i, 4] / S.px ** 2 * 1e4 for i in range(1, n) if c[i][1] > y0 and c[i][1] < S.pt((0, H[1] - .14 * k))[1] and -(FL._w(g, 0.)[2] - .03) * k * S.px < c[i][0] - S.W / 2 < .26 * k * S.px and st[i, 4] < 900]
+            slit[w] = max(under, default=0.)
+    low = {w: min(g_['heelR'][1], g_['ballR'][1]) for w in ('boy_5', 'm_average') for g_ in [FL.track(w, [PO.sit(w, .43)], view='front')[0]['J']]}
+    ok = max(slit.values()) < 1.5 and set(rings.values()) == {2} and low['boy_5'] > .08 and abs(low['m_average']) < .02
+    return ok, f'the biggest gap between cloth and seat on {len(slit)} builds {max(slit.values()):.1f} cm2 (under 1.5); one shape a leg facing us {sorted(set(rings.values()))}; on a bench a 5-year-old\'s feet hang {low["boy_5"] * 100:.0f} cm up, a man\'s stand on the floor'
+
+
+@test
+def flat_skirt_covers_the_legs():
+    """Body kit stage 6: skirts, dresses and bare legs. Through a whole stride, side and front, no leg shows outside or through the skirt above its hem, on a slim, a pear, a heavy woman and a girl; the hem never
+    jumps; a skirt that hangs straight down and ignores the legs is caught."""
+    import blocks_flat as FL
+    import blocks_reel as RL
+    import blocks_skirts as SK
+    import numpy as np
+
+    def worst(w, v, stiff=False):
+        F = RL.ready('walk_side' if v == 'right' else 'walk_front', w)[3]
+        out, hems = 0., []
+        for g in FL.track(w, F, view=v)[8:44:4]:
+            S = FL.Sheet((240, 240), (g['J']['P'][0], g['J']['P'][1] - .30), 190, bg=(222, 214, 200), ss=1)
+            skin = np.array(FL.B.face_of(g['s']).P['col']['skin'])
+            SK.legs(S, g, 'LR')
+            keep = SK._at_y
+            if stiff:
+                SK._at_y = lambda leg, y, sg: -9. * sg
+            try:
+                m = SK.cloth(S, g)
+            finally:
+                SK._at_y = keep
+            ys = np.nonzero(m.any(1))[0]
+            hems.append((ys[-1] - S.pt(g['J']['P'][:2])[1]) / S.px)
+            a, b = int(S.pt((0, g['J']['P'][1] - .10 * g['k']))[1]), int(ys[-1] - .035 * S.px)
+            q = np.abs(S.im[a:b].astype(int) - skin).sum(2) < 40
+            out = max(out, float(q.sum()) / S.px ** 2 * 1e4)
+        return out, float(np.abs(np.diff(hems)).max())
+    r = {(w, v): worst(w, v) for w in ('d_slim', 'd_pear', 'd_heavy', 'g_8') for v in ('right', 'front')}
+    old = worst('d_slim', 'right', True)[0]
+    ok = max(q[0] for q in r.values()) < 2. and max(q[1] for q in r.values()) < .05 and old > 4.
+    return ok, f'most leg showing above a hem {max(q[0] for q in r.values()):.1f} cm2 (under 2; a stiff skirt {old:.0f}); the hem moves at most {max(q[1] for q in r.values()) * 100:.1f} cm between pictures'
+
+
+@test
+def flat_hands_land_where_named():
+    """Body kit stage 6: arms folded, a hand to the chin, ear, hip or an other named place, on every build and from every side: no arm is ever drawn longer than it is or squashed under a third, and the hand really is on the
+    chin, the ear, the hip."""
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import numpy as np
+    bad, n = [], 0
+    for w in ('m_average', 'm_heavy', 'm_older', 'w_slim', 'w_pear', 'w_heavy', 'boy_5', 'girl_11'):
+        for v in ('front', 'right', 'back'):
+            f0 = PO.turn(PO.stand(w), v)
+            for name in PO.STATES:
+                if name in ('hang', 'lap', 'desk', 'wheel', 'keys'):
+                    continue
+                g = FL.track(w, [dict(f0, arms={'R': name, 'L': name})], view=v)[0]
+                s, k = g['s'], g['k']
+                r = FL.B.hand_r(s) * k
+                n += 1
+                for sd in 'LR':
+                    a, b = np.linalg.norm(g['el' + sd] - g['sh' + sd]) / (s['uarm'] * k), np.linalg.norm(g['hand' + sd] - g['el' + sd]) / (s['farm'] * k + .72 * r)
+                    if a > 1.01 or b > 1.01 or a < .33:
+                        bad.append(f'{w} {v} {name}: upper arm {a:.2f}, forearm {b:.2f}')
+                q = PO.spots(g)
+                at = dict(chin=('chin', 1.2), ear=('ear', .8)).get(name)
+                if at and v != 'back':
+                    d = np.linalg.norm(g['hand' + g['near']] - (q[at[0]] if v == 'right' or at[0] == 'chin' or (g['handR'] - q['chin'])[0] > 0 else q['at'](-122, 130 - (130 - (PO.B.face_of(s).y1 - 135))))) / r
+                    if d > at[1]:
+                        bad.append(f'{w} {v}: the hand is {d:.1f} hands from the {name}')
+    return not bad, f'{n} drawings, 8 builds, 3 views; {bad[:3] or "every arm its own length, every hand on its place"}'

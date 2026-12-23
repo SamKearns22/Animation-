@@ -28,6 +28,9 @@ about anything built that never went on a rough.
                                  learn step draws from a film's first plan). Leaves OUT.jpg.json beside it.
                                  --shots A,B: only those shots (a re-staged shot drawn as built, before it moves:
                                  lesson staging-stills, source/staging.py)
+                                 Under each shot: its biggest face beside films Sam liked (facesize.py), and at the
+                                 top the closest look at each person he has seen before; under 75% is red, with the two
+                                 pictures side by side
     python3 source/rough.py sent FILM OUT.jpg --delivered --board   after sending the board: records each shot and
                                  its frames' digest (story/FILM-board-sent.txt) and ends the ledger's "board" stage;
                                  the pre-flight refuses without it (board_gate: a shot on no board, a shot with nobody
@@ -456,14 +459,24 @@ for i, (n, a, b) in enumerate(shots):
     want[n] = [('start', a + 0.04), (key[0], key[1]), ('end', b - 0.06)]
     if i + 1 < len(shots):
         want[n].append(('next: ' + shots[i + 1][0], shots[i + 1][1] + 0.04))
-done, cache = {}, {}
+done, cache, faces = {}, {}, {}
+try:
+    import facesize as _FS                       # how big each face is, read as the frame is drawn (job G, 23 Dec)
+except ImportError:                              # an older checkout has none
+    _FS = None
 for n, moments in want.items():
     done[n] = []
     for lab, t in moments:
         f = os.path.join(out, f'{t:.3f}.jpg')
         if f not in cache:
             try:
-                im = F.picture(t).convert('RGB'); im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
+                if _FS:
+                    with _FS.Heads() as h:
+                        im = F.picture(t).convert('RGB')
+                    faces[f] = h.sizes(im)
+                else:
+                    im = F.picture(t).convert('RGB')
+                im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
             except Exception as e:
                 cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
         done[n].append((lab, round(t, 2), f, cache[f]))
@@ -476,14 +489,20 @@ for n, lst in (getattr(F, 'BOARD_BEATS', None) or {}).items():   # and pistol mo
         f = os.path.join(out, f'{float(t):.3f}.jpg')
         if f not in cache:
             try:
-                im = F.picture(float(t)).convert('RGB'); im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
+                if _FS:
+                    with _FS.Heads() as h:
+                        im = F.picture(float(t)).convert('RGB')
+                    faces[f] = h.sizes(im)
+                else:
+                    im = F.picture(float(t)).convert('RGB')
+                im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
             except Exception as e:
                 cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
         extra[n].append((lab, round(float(t), 2), f, cache[f]))
 cast = getattr(F, 'SHOT_CAST', {})
 shots = [s for s in shots if not only or s[0] in only]
-print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra,
-                                 cast={n: cast.get(n) or cast.get(_num[n]) for n, _, _ in shots})))   # by name or number
+print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra, faces=faces,
+                                 cast={n: cast[n] if n in cast else cast.get(_num[n]) for n, _, _ in shots})))   # by name or number
 """
 
 
@@ -570,7 +589,14 @@ def board(film, out, root=ROOT, only=()):
                     d.text((x, yy), ln, font=font(17), fill=(20, 20, 20) if v else (170, 40, 40))
                     yy += 22
                 yy += 6
-        parts.append(im)
+        import facesize                                # job G (Sam's Y, 23 Dec): "too far away" as a number, before anything moves
+        mine = [x for x in got['frames'][n] if not x[0].startswith('next: ')] + got.get('extra', {}).get(n, [])
+        read = [got['faces'].get(f, {}) for _, _, f, err in mine if not err] if 'faces' in got else []
+        ln, small = facesize.verdict(film, read)
+        row = Image.new('RGB', (W, 32), BG)
+        ImageDraw.Draw(row).text((20, 4), ln, font=font(17), fill=(170, 40, 40) if small or 'NOT MEASURED' in ln else (20, 20, 20))
+        print(f'board: shot {n}: {ln}')
+        parts += [im, row]
         ex = got.get('extra', {}).get(n, [])
         if not ex and b - a > LONG_SHOT:           # Sam, 17 Dec: a long shot drawn as three frames hides its moments
             print(f'board: shot {n} runs {b - a:.0f} s with three frames: name its moments in the film\'s BOARD_BEATS')
@@ -592,6 +618,25 @@ def board(film, out, root=ROOT, only=()):
     ImageDraw.Draw(top).text((20, 44), f'drawn from {_commit(root)}, '
                              f'{datetime.date.today()}', font=font(18), fill=(80, 80, 80))
     parts.insert(0, top)
+    import facesize
+    heads = {n: [(x[2], got.get('faces', {}).get(x[2], {})) for x in got['frames'][n] + got.get('extra', {}).get(n, [])
+                 if not x[0].startswith('next: ')] for n, _, _ in got['shots']}
+    near = facesize.closest(film, {n: [z for _, z in v] for n, v in heads.items()}) if not only else []
+    at = 1
+    for ln, bad, n, ref in near:                       # the closest the film gets to each person, beside a film Sam liked
+        print(f'board: {ln}')
+        show = bad and ref and os.path.exists(facesize.pic_path(ref))
+        row = Image.new('RGB', (W, 34 + (th + 30 if show else 0)), BG)
+        d = ImageDraw.Draw(row)
+        d.text((20, 4), ln, font=font(20), fill=(170, 40, 40) if bad else (20, 20, 20))
+        if show:                                       # the two pictures side by side, the same size
+            who = ref['who']
+            f = max(heads[n], key=lambda x: max([h for w, h in x[1].items() if w.split('#')[0] == who], default=0))[0]
+            for i, (pic, lab) in enumerate(((f, f'this film, shot {n}'), (facesize.pic_path(ref), f'liked: {ref["film"]}, {ref["shot"]}'))):
+                row.paste(Image.open(pic).convert('RGB').resize((tw, th)), (20 + i * (tw + gap), 34))
+                d.text((20 + i * (tw + gap), 36 + th), lab[:28], font=font(13), fill=(60, 60, 60))
+        parts.insert(at, row)
+        at += 1
     sheet_im = Image.new('RGB', (W, sum(p.height for p in parts)), BG)
     y = 0
     for p in parts:
