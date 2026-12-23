@@ -19,6 +19,7 @@ MAP
   tally() .......... per account, in time order, each rise between two readings goes to the job at work then; more than
                      one job at work: SHARED between them, never split; nobody on record: NOT KNOWN; a reset starts a
                      new count, and what was used after the last reading before it cannot be seen (gaps, said so)
+  films_measured() . films followed from start to end; under NEED (3) of them, ledger.py estimate refuses a price
   lines() .......... the figures in words, for costbook.py and `python3 source/meter.py`
   selftest() ....... two accounts, a reset, two jobs at once, replayed (kittest weekly_meter)
 
@@ -289,6 +290,25 @@ def tally(rec, jobs=None, letters=None):
     return out
 
 
+NEED = 3                         # Sam's Y, 23 Dec: no predicted price until this many films are measured
+
+
+def films_measured(starts=None, m=None):
+    """Films started and ended (notes/kittest-films.tsv) since the meter began, with a figure of their own on it."""
+    m = m or measured()
+    p = starts or os.path.join(ROOT, 'notes', 'kittest-films.tsv')
+    seen = {}
+    for ln in open(p, encoding='utf-8') if os.path.exists(p) else []:
+        f = ln.rstrip('\n').split('\t')
+        if len(f) > 2 and f[1] in ('start', 'end'):
+            t = f[2][:10]
+            seen.setdefault(f[0], {}).setdefault(f[1], t)
+            if f[1] == 'end':
+                seen[f[0]]['end'] = t
+    return sorted(k for k, v in seen.items() if v.get('start', '') >= '2026-12-23' and v.get('end', '') >= v['start']
+                  and m['jobs'].get(k))
+
+
 def _letters():
     out = {}
     if os.path.exists(ledger.ACCOUNTS):
@@ -372,6 +392,12 @@ def selftest():
         bad.append(f'gaps {m["gaps"]}')
     if add(text, text.splitlines()[1:3]) is not None:
         bad.append('a reading filed twice')
+    import tempfile
+    p = os.path.join(tempfile.mkdtemp(), 'films.tsv')
+    open(p, 'w').write('a\tstart\t2026-12-01T1\na\tend\t2026-12-24T1\nb\tstart\t2026-12-24T1\nb\tend\t2026-12-28T1\n'
+                       'c\tstart\t2026-12-24T1\n')
+    if films_measured(p, {'jobs': {x: {'A': 5} for x in 'abc'}}) != ['b']:
+        bad.append('a film begun before the meter, or not ended, counted as measured')
     b = bursts([day(8, 9), day(8, 9, 20), day(8, 11), day(8, 11, 5)])
     if b != [(day(8, 9), day(8, 9, 20)), (day(8, 11), day(8, 11, 5))]:
         bad.append(f'bursts {b}')

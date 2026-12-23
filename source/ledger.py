@@ -1356,6 +1356,11 @@ def main():
     film, rnd = current()
     rnd = rnd if film == o.film else None
     if o.cmd == 'estimate':
+        import meter                              # Sam's Y, 23 Dec: our predictions were wrong again and again
+        done = meter.films_measured()
+        if len(done) < meter.NEED:
+            sys.exit(f'ledger: no predicted price: {len(done)} of {meter.NEED} films measured on the weekly meter so far. '
+                     'Sam gets the list instead: python3 source/kitlist.py sam FILM')
         d['estimate'] = o.pct
         if o.stages:
             old = {x['name']: x for x in d.get('stages', []) if x['done']}
@@ -1373,10 +1378,8 @@ def main():
                 row['cost'] = max(row['cost'], cost)
         except Exception:
             pass
-        if not d.get('stages'):
-            sys.exit(f'ledger: {o.film} has no stages; run: ledger.py estimate {o.film} PCT --stages "..."')
         s_ = mark_stage(d, o.name)
-        print(f"ledger: {o.film}: stage '{o.name}' done" + (' (not in the plan: no share)' if s_.get('unplanned') else ''))
+        print(f"ledger: {o.film}: stage '{o.name}' done" + (' (not in the plan: no share)' if s_.get('unplanned') and d.get('estimate') else ''))
     elif o.cmd == 'round':
         os.makedirs(DIR, exist_ok=True)
         open(CURRENT, 'w').write(f'{o.film} {o.n}\n')

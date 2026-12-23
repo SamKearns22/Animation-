@@ -1167,6 +1167,7 @@ def main(argv):
         nf = opt('--notes')
         checks = [('notes', lambda: _run(turns(rec), film, nf)),     # Sam, 7 Dec: only this one stays
                   ('notes table', lambda: _table_run(turns(rec), film)),   # Vetoed lessons fix 4 (Sam's Y, 18 Dec)
+                  ('kit list', lambda: __import__('kitlist').faults(film) if film else []),   # Sam's Y, 23 Dec
                   ('kit reuse', lambda: __import__('kitreuse').end_faults())]   # fix 10: practice calls the kit
         if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
             import catalogue                                            # a film's new build with no kit list row

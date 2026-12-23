@@ -1,33 +1,36 @@
 # Three past scripts filled from the catalogue by reading (23 Dec), BEFORE opening the films' code; rows a film itself added, or later ones, ignored
 # film	thing	list says	piece named	film really
-coplifting	the Greggs shop, two cameras	NEW	places.py (nearest: rooms in the places kit)	
-coplifting	the manager and the employee, as people	HAVE	people.py	
-coplifting	Greggs uniform	NEW	people_parts.py (nearest: workwear)	
-coplifting	police officers' uniform	ADAPT	people.py (officer extras)	
-coplifting	bearded officer	HAVE	people.py (boxed beard)	
-coplifting	robber's black hoodie	ADAPT	disguise.py (the hoodie's hood)	
-coplifting	robber's creased face	ADAPT	agelines.py	
-coplifting	bag for life	NEW	-	
-coplifting	bakes, sandwiches, drinks	NEW	-	
-coplifting	robber grabs things into the bag	NEW	touching.py, held3d.py (nearest)	
-coplifting	employee's chores at the back	NEW	touching.py (nearest)	
-coplifting	standing talk, acted	HAVE	acting.py	
-vetoed	Oval Office, desk camera	HAVE	midterminal_set.py	
-vetoed	aide walks in through the door	HAVE	midterminal_moves.py	
-vetoed	Trump	HAVE	midterminal_cast.py	
-vetoed	Trump seated at the desk, stands up	HAVE	sitting.py	
-vetoed	the aide	HAVE	people.py	
-vetoed	pistol	ADAPT	prepper_cast.py (the Glock)	
-vetoed	shots: flash, holes	HAVE	prepper_fx.py	
-vetoed	the bill on paper	NEW	-	
-vetoed	axe and three chops	NEW	held3d.py, moveplan.py (nearest)	
-vetoed	kerosene poured	NEW	held3d.py (nearest)	
-vetoed	match struck	NEW	held3d.py (nearest)	
-vetoed	desk on fire	ADAPT	fxsprites.py (fire)	
-birthday	Farage, Jenrick, Tice, Braverman heads	HAVE	shocking_cast.py	
-birthday	their bodies on the body kit	ADAPT	people.py	
-birthday	the office from Shocking Behaviour	HAVE	the film's own set (no catalogue row)	
-birthday	office staff	HAVE	people.py	
-birthday	synchronised dance	NEW	moves.py (nearest)	
-birthday	neon words	NEW	hook_text.py (nearest)	
-birthday	Jenrick trips, the group goes down	ADAPT	lying.py (fall)	
+coplifting	the Greggs shop, two cameras	NEW	places.py (nearest: rooms in the places kit)	NEW
+coplifting	the manager and the employee, as people	HAVE	people.py	HAVE
+coplifting	Greggs uniform	NEW	people_parts.py (nearest: workwear)	NEW
+coplifting	police officers' uniform	ADAPT	people.py (officer extras)	NEW
+coplifting	bearded officer	HAVE	people.py (boxed beard)	HAVE
+coplifting	robber's black hoodie	ADAPT	disguise.py (the hoodie's hood)	NEW
+coplifting	robber's creased face	ADAPT	agelines.py	NEW
+coplifting	bag for life	NEW	-	NEW
+coplifting	bakes, sandwiches, drinks	NEW	-	NEW
+coplifting	robber grabs things into the bag	NEW	touching.py, held3d.py (nearest)	NEW
+coplifting	employee's chores at the back	NEW	touching.py (nearest)	NEW
+coplifting	standing talk, acted	HAVE	acting.py	HAVE
+vetoed	Oval Office, desk camera	HAVE	midterminal_set.py	HAVE
+vetoed	aide walks in through the door	HAVE	midterminal_moves.py	HAVE
+vetoed	Trump	HAVE	midterminal_cast.py	HAVE
+vetoed	Trump seated at the desk, stands up	HAVE	sitting.py	HAVE
+vetoed	the aide	HAVE	people.py	HAVE
+vetoed	pistol	ADAPT	prepper_cast.py (the Glock)	HAVE
+vetoed	shots: flash, holes	HAVE	prepper_fx.py	HAVE
+vetoed	the bill on paper	NEW	-	NEW
+vetoed	axe and three chops	NEW	held3d.py, moveplan.py (nearest)	NEW
+vetoed	kerosene poured	NEW	held3d.py (nearest)	NEW
+vetoed	match struck	NEW	held3d.py (nearest)	NEW
+vetoed	desk on fire	ADAPT	fxsprites.py (fire)	ADAPT
+birthday	Farage, Jenrick, Tice, Braverman heads	HAVE	shocking_cast.py	HAVE
+birthday	their bodies on the body kit	ADAPT	people.py	ADAPT
+birthday	the office from Shocking Behaviour	HAVE	the film's own set (no catalogue row)	HAVE
+birthday	office staff	HAVE	people.py	HAVE
+birthday	synchronised dance	NEW	moves.py (nearest)	NEW
+birthday	neon words	NEW	hook_text.py (nearest)	NEW
+birthday	Jenrick trips, the group goes down	ADAPT	lying.py (fall)	ADAPT
+vetoed	Trump walking out, side on	nothing	(missed: his face was front-on only)	NEW
+vetoed	aide lays the paper down	nothing	(missed)	NEW
+vetoed	aide reels back	nothing	(missed)	NEW

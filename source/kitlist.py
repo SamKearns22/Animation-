@@ -28,7 +28,8 @@ HEAD = '## What we have, can adapt, must build'
 COLS = '| brief lines | thing (in Sam\'s kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |'
 HOW = ('(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once, in three Reads (limit 100 '
        'each time), then guides/pose-gallery.md\'s table. One row per person, garment, hair, place, prop, pose, move, '
-       'group and effect. HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: '
+       'group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from '
+       '(replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: '
        'lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 '
        'source/kitlist.py check FILM`, and `sam FILM` prints the list that goes to Sam with the script. No prices.)')
 STATUS = ('HAVE', 'ADAPT', 'NEW', 'NONE')
