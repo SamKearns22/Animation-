@@ -136,6 +136,21 @@ TILT = .14                                         # V2 looks a little down on i
 AT_FACE = {'cyclops': {'R': (168., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
 
 
+def _bring(G, sd, to):
+    """The hand to a place in the picture, the elbow half as far with it. The bones already point as V2's do, so this is a small shift; nothing is solved from two answers, so an
+    elbow never snaps from one side to the other (it did: notes/learn/body-kit/ddjumps.py)."""
+    A, s, k = G['sh' + sd], G['s'], G['k']
+    r = K.hand_r(s) * k * .72
+
+    def held(p, c, lo, hi):                                             # p no nearer to c than lo, no further than hi
+        d = p - c
+        n = np.linalg.norm(d)
+        return c + (d / n if n > 1e-6 else np.array([0., -1.])) * float(np.clip(n, lo, hi))
+    E = held(G['el' + sd] + .5 * (to - G['hand' + sd]), A, .35 * s['uarm'] * k, s['uarm'] * k)
+    H = held(np.asarray(to, float), E, .40 * s['farm'] * k, s['farm'] * k + r)
+    G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - K.unit(H - E) * r
+
+
 def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
     """The kit's drawing G for V2's joints j. The body stays square to us (rule 38): a small turn shows in the arms, the feet and the eyes. Someone turned well away (in the
     background of another's close shot) is the kit's side drawing."""
@@ -176,12 +191,12 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
     G = FL.flat(kw, f, p)
     for v2, sd in SIDE.items() if view == 'front' else ():      # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
         x, y, z = D.V.leaned(j['wr' + v2], j.get('lean', 0.))
-        up = float(np.clip((400. - (j['wr' + v2][1] - j['sh' + v2][1])) / 90., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
+        up = float(np.clip((385. - (j['wr' + v2][1] - j['sh' + v2][1])) / 190., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
         if up:
             q = _turned((x, y, z), yaw)
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
-            FL._lay_hand(G, sd, (to - G['hand' + sd]) * up)
+            _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * up)
     for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
         if j['wr' + v2][1] < 60:                   # only while it is up there; it travels with the arm's own rise
             sd, uu = SIDE[v2], G['J']['u']
@@ -189,7 +204,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             sx = K.SG[sd]
             A = FL._on(G, K.COLLAR)[0] + [0, s.get('neck', 84) * uu]
             to = A + np.array([sx * x, y - 0.]) * uu
-            FL._lay_hand(G, sd, (to - G['hand' + sd]) * w)
+            _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * w)
     G['sway'] = 0.
     return G
 
@@ -402,12 +417,14 @@ def hero(who, t, cam):
         s = max(1e-3, (Yf - Yn) / 928.0)
         aim = (D.DOOM_AT[0] - x, D.DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
+        first = D.cam_for(next(a for _, a, b in D.SHOTS if a <= t < b)).yaw_of((x, 0, z), aim)      # which drawing: settled where the shot starts, so nothing jumps as the camera creeps in
         j, hy = D.pose_of(who, t, sp)
         lens = c.yaw_of((x, 0, z), (c.pos[0] - x, c.pos[2] - z))
         shot = D.shot_of(t)
         if shot == 'L' or (who == 'samw' and shot == 'samw'):
             j, hy = D.action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in D.LINES), lens=lens, body=yaw)
             yaw += D.ACTION[who][0]
+            first += D.ACTION[who][0]
         if who == 'samw' and shot == 'samw':
             j = D._shield_up(j)
         kw = who_of(who)
@@ -415,7 +432,7 @@ def hero(who, t, cam):
         if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:
             return
         look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
-        G = posed(kw, pl, j, yaw, hy, face_ex(sp, look), who)
+        G = posed(kw, pl, j, first, hy, face_ex(sp, look), who)
         G['J']['F']['t'] = t
         if K.CAST[kw].get('cloth'):                                    # a tail, a skirt: alive by the film's own clock
             K.CAST[kw]['cloth']([G])
