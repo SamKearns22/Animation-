@@ -1966,6 +1966,289 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "6df8019e",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.17,
+   "src": "estimate",
+   "sid": "session_01GznaATJW2Vdam7RcUgaDjv",
+   "steps": 23,
+   "hist_k": 111,
+   "kinds": {
+    "film-file search": 4.8,
+    "tool search": 11.4,
+    "page.py": 3.8,
+    "routine": 3.9,
+    "renders": 1.5,
+    "pictures": 7.5,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 1.7,
+    "reading kit code": 0.8,
+    "start-up reading": 37.3,
+    "Claude's words (thinking and writing)": 20.1,
+    "messages and reminders": 6.9
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 12,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 2,
+    "renders": 1,
+    "pictures": 6,
+    "other": 4
+   },
+   "split": {
+    "usd": 0.6254,
+    "total": 0.6254,
+    "floor_k": 60,
+    "blocks": {
+     "start-up floor": 40.8,
+     "new writes": 32.6,
+     "Claude's words": 16.6,
+     "carried history": 10.1
+    },
+    "origins": {
+     "start-up floor": 40.8,
+     "Claude's words": 22.0,
+     "result: tool search": 9.1,
+     "messages and reminders": 7.6,
+     "result: pictures": 7.4,
+     "result: film-file search": 5.3,
+     "result: page.py": 4.2,
+     "result: routine": 1.7,
+     "result: renders": 1.6,
+     "result: other": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 40.8,
+     "reading notes": 11.2,
+     "commands": 11.2,
+     "looking at pictures": 7.4,
+     "our hooks (start-up, checks after each step)": 6.6,
+     "thinking": 4.7,
+     "start-up and handover tools": 4.3,
+     "renders": 3.3,
+     "writing code": 2.9,
+     "writing notes": 2.1,
+     "running checks and tools": 1.6,
+     "messages to Sam": 1.1,
+     "reading guides": 0.9,
+     "background-job notices": 0.7,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "the app's notices and reminders": 0.2,
+     "tool lookups": 0.1,
+     "app tools (chats, files sent)": 0.1,
+     "reading kit code": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 8,
+    "work_pct": 0.08,
+    "reads": [
+     [
+      "notes/dumbsday-v2.md",
+      4.0,
+      0.0235
+     ],
+     [
+      "story/dumbsday-v2-people.txt",
+      2.2,
+      0.0126
+     ],
+     [
+      "source/page.py",
+      0.7,
+      0.0038
+     ],
+     [
+      "source/inshot.py",
+      0.7,
+      0.0038
+     ],
+     [
+      "source/dumbsday_v2.py",
+      0.6,
+      0.0035
+     ],
+     [
+      "source/dumbsday_v2_plan.py",
+      0.6,
+      0.0035
+     ],
+     [
+      "guides/job-packs.md",
+      0.6,
+      0.0035
+     ]
+    ],
+    "base_pct": 21.3
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 2,
+     "miss": 1,
+     "after show": 0
+    },
+    "other": {
+     "other": 6,
+     "shared:handover.py": 1,
+     "film notes": 1,
+     "guides": 1,
+     "shared:fixcheck.py": 2,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      378
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/branches.py notes/dumbsday-v2.md guides/job-packs.md",
+      "^#",
+      "",
+      651
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md guides/job-packs.md",
+      "^#",
+      "",
+      15280
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; sed -n '89,112p' guides/job-packs.md",
+      "",
+      2433
+     ],
+     [
+      4,
+      "film",
+      "before show",
+      "story/dumbsday-v2-people.txt source/dumbsday_v2*.py source/data",
+      "STEPS_OUT",
+      "",
+      6086
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "source/dumbsday_v2.py story/dumbsday-v2-people.txt source/data source/data/frame",
+      "STEPS_OUT",
+      "",
+      3510
+     ],
+     [
+      7,
+      "film",
+      "miss",
+      "notes/dumbsday-v2.md source/facepick.py source/housecut*.py source/people*.py so",
+      "gentle",
+      "",
+      5136
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sleep 45; tail -n 3 /tmp/anim2.log",
+      "",
+      179
+     ],
+     [
+      18,
+      "other",
+      "shared:fixcheck.py",
+      "source/fixcheck.py source/data/fixcheck/dumbsday-v2.json",
+      "def probe",
+      "",
+      2991
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "dumbsday_v2.py final",
+      "",
+      185
+     ],
+     [
+      20,
+      "other",
+      "shared:fixcheck.py",
+      "source/data/fixcheck/dumbsday-v2.json source/fixcheck.py",
+      "'probe'",
+      "",
+      2395
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; nohup nice python3 -c \" import fixcheck as F F.",
+      "",
+      72
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/fixcheck/dumbsday-v2/probe /home/user/Animatio",
+      "PROGRESS.*",
+      "",
+      156
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -2 /tmp/probe.log; ls /root/.cache/filmcache/dumbsday-v2-540x960",
+      "",
+      175
+     ],
+     [
+      24,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/source/data/fixcheck/dumbsday-v2/probe /home/user/Animatio",
+      "0108\\|0132\\|0152\\|1548",
+      "",
+      175
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
