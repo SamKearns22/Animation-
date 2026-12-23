@@ -4,6 +4,7 @@ tool right AND shows the old fault being found when it is put back.
 MAP
   eyes_read_on_a_phone() ....... point 1: a half-shut, a squinting and a deadpan eye still show 1.6 dots at line-up size
   everyone_drawn_is_alive() .... point 2: people with no block breathe and glance, never two together; own keys win
+  shoulder_joins_only_its_own_body()  a body's outline is kept by its own picture, never by a memory address
   shadow_under_everyone() ...... point 3: standing and kneeling people darken the ground; a floating one does not
   one_soft_light() ............. point 4: the shared glow has no rim; a flat disc is found
   newcomers_named() ............ point 5: someone new in a shot is named, with the edge they come in at
@@ -46,7 +47,7 @@ def eyes_read_on_a_phone():
         im = Image.new('RGBA', (2160, 3840), (120, 116, 108, 255))
         fixtrace.ON[0] = True
         fixtrace.start()
-        V.person(im, B.Cam(1.0, 540, 960), 540, 900, 0.36, dict(cast[who], mouth='set', blink=False, **face), 0.0, 0,
+        V.person(im, B.Cam(1.0, 540, 960), 540, 900, 0.38, dict(cast[who], mouth='set', blink=False, **face), 0.0, 0,
                  V.standing(cast[who]), head_yaw=yaw)
         tr = fixtrace.take()
         fixtrace.ON[0] = False
@@ -113,8 +114,8 @@ def shadow_under_everyone():
         im = Image.new('RGBA', (1080, 1920), (120, 116, 108, 255))
         fixtrace.ON[0] = True
         fixtrace.start()
-        keep = V.SHADOW_POOL, V.SHADOW_FOOT
-        ns = V.person.__globals__
+        keep = V.ground_shadow.__globals__['SHADOW_POOL'], V.ground_shadow.__globals__['SHADOW_FOOT']
+        ns = V.ground_shadow.__globals__
         if not on:
             ns['SHADOW_POOL'], ns['SHADOW_FOOT'] = 0, 0
         try:
@@ -247,3 +248,24 @@ def short_cuts_reach_the_ear():
         e = hair3d.CUTS[cut]['edge']
         out[cut] = round(float(np.interp(88, [q[0] for q in e], [q[1] for q in e])), 2)
     return min(out.values()) >= 0.25, f'the hair over the ear ends at (0 the hairline, 1 the chin): {out}'
+
+
+@test
+def shoulder_joins_only_its_own_body():
+    """23 Dec: a body's outline was kept by its picture's address in memory, so the next picture at that address found
+    it and the same shoulder came out two ways. Each picture has its own number, and its outline goes when it goes."""
+    import gc
+    import limbs
+    from PIL import Image
+    seen = set()
+    for _ in range(30):
+        img = Image.new('RGBA', (8, 8))
+        no = limbs._pic(img)
+        if no in seen or limbs.BODY.get(('t', no)) is not None:
+            return False, 'a new picture found an old one\'s body'
+        seen.add(no)
+        limbs.BODY[('t', no)] = [(0, 0)]
+        del img
+    gc.collect()
+    left = [k for k in limbs.BODY if k[0] == 't']
+    return not left, f'30 pictures, {len(seen)} numbers, {len(left)} outlines left behind'

@@ -37,7 +37,9 @@ Nothing in any film changes: the shapes are swapped in memory while a picture or
   store/source/limbs_trials.py.
 """
 NO_CREASE = [False]    # a figure with no elbows to mark (the screen character: Sam, 3 Dec, stray line at its elbow)
+import itertools
 import math
+import weakref
 import os
 import sys
 
@@ -143,6 +145,28 @@ def _who(cam):
     return id(cam)
 
 
+_PICS = itertools.count(1)
+
+
+def _forget(no):
+    """The picture numbered `no` is gone: so is what was kept for it (a long render never piles them up)."""
+    for kept in (BODY, BEHIND):
+        for key in [k for k in list(kept) if k[1] == no]:
+            kept.pop(key, None)
+
+
+def _pic(img):
+    """This picture's own number, never used again. (Its memory address was the key: a new picture at a finished one's
+    address found that one's body, and the same shoulder came out two ways; Dumbsday V2, 23 Dec.)"""
+    try:
+        if not hasattr(img, '_limbs_no'):
+            img._limbs_no = next(_PICS)
+            weakref.finalize(img, _forget, img._limbs_no)
+        return img._limbs_no
+    except AttributeError:
+        return id(img)
+
+
 def hand_body(p, pts):
     """The torso hands its arms its own outline (pts in the pen's units), just BEFORE drawing it: an arm drawn on the
     same picture by the same person joins exactly this shape (Right first time, limit 1, chat 3: no guess from a
@@ -150,7 +174,7 @@ def hand_body(p, pts):
     An arm drawn earlier, behind the body, that pokes only a sliver past the body's edge (the far
     arm in three-quarter, a few dots past the shoulder) has that sliver taken away, so its outline never runs beside
     the body's as one doubled, twice-thick line (chat 3, found looking at Huw's far shoulder: 8.5 dots against 4.5)."""
-    key = (_who(p.cam), id(p.img))
+    key = (_who(p.cam), _pic(p.img))
     poly = [p.cam.P(*q) for q in pts]
     for x0, y0, painted, before, after in BEHIND.pop(key, ()):
         _trim_sliver(p, poly, x0, y0, painted, before, after)
@@ -188,8 +212,8 @@ def _trim_sliver(p, poly, x0, y0, painted, before, after):
 def fresh(p):
     """A new drawing of this person on this picture begins: no body handed yet (an arm drawn before the torso, behind
     it, joins none; a body left from an earlier drawing on a picture at the same address is never joined: rule 81)."""
-    BODY.pop((_who(p.cam), id(p.img)), None)
-    BEHIND.pop((_who(p.cam), id(p.img)), None)
+    BODY.pop((_who(p.cam), _pic(p.img)), None)
+    BEHIND.pop((_who(p.cam), _pic(p.img)), None)
 
 
 def _shade(lay, cam, pts, alpha, blur):
@@ -454,7 +478,7 @@ def install(B):
         shp = p.cam.P(*sh)                                  # the body as drawn on screen (it may lean; the arm not)
         # only the body drawn in this same drawing: a leftover one (the last view, the last frame) cut a gap into the
         # shoulder (Job G, 9 Nov: rule 81's seam, failed four times, was an arm joining a body no longer there)
-        me = (_who(p.cam), id(p.img), DRAW[0])
+        me = (_who(p.cam), _pic(p.img), DRAW[0])
         if NOJOIN[0]:
             body = None
         else:                                            # the body its torso handed over (hand_body)

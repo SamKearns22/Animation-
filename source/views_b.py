@@ -722,8 +722,8 @@ def short_sleeve(p, j2, side, sp):
     for k, v in p.__dict__.items():                    # the pen's own settings (not its picture)
         if k not in ('img', 'd'):
             setattr(q, k, v)
-    key = (LB._who(p.cam), id(img))
-    nkey = (LB._who(q.cam), id(base))
+    key = (LB._who(p.cam), LB._pic(img))
+    nkey = (LB._who(q.cam), LB._pic(base))
     had = key in LB.BODY
     if had:                                            # the copy joins the same body the arm joined
         LB.BODY[nkey] = LB.BODY[key]

@@ -282,7 +282,7 @@ TAP = [None]      # cover.py sets it while recording (each part of a person as i
 # his body, so no film has to ask for it. Not for anyone seated, lying or in a vehicle (the seat takes the weight), nor on
 # a clear layer (the checks draw people alone there); j['ground'] = False: his film draws his own, or he has none
 # (Doom floats; a ghost).
-BEFORE_BODY = [None]           # set to True to be given the picture with his shadow on it, before his body
+UNDER_BODY = [None]           # set to True to be given the picture with his shadow on it, before his body
 GROUND_E = 0.24                # how flat the shadow lies: a step nearer the lens is this far down the picture
 SHADOW_C = (18, 14, 10)
 SHADOW_POOL, SHADOW_FOOT = 88, 150     # how dark: the wide soft pool under him; close under each foot
@@ -383,8 +383,8 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
         sp, joints, head_yaw = alive.live(sp, joints or standing(sp), head_yaw, yaw, t, fixtrace.WHO[0])
     _where(img, cam, x, y, s, joints or standing(sp), yaw)
     ground_shadow(img, cam, x, y, s, sp, joints or standing(sp), yaw)
-    if BEFORE_BODY[0] is not None:                # a thing of his own to go behind him (a tail) is masked by what his body
-        BEFORE_BODY[0] = img.copy()               # paints from here on: his shadow is ground, not body
+    if UNDER_BODY[0] is not None:                # a thing of his own to go behind him (a tail) is masked by what his body
+        UNDER_BODY[0] = img.copy()               # paints from here on: his shadow is ground, not body
     with limbs.one_line(sp, yaw):                 # a new film's shoulder join as one part (limbs.ONE_LINE)
         if tilt is None:
             return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
@@ -1317,7 +1317,7 @@ def _cover_far_arm(img, p, j2, sd, sp, snap):
     body's outline is put back, except round the shoulder joint, where the arm joins the body in one outline."""
     import limbs
     from PIL import Image as _I, ImageDraw as _D
-    body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+    body = limbs.BODY.get((limbs._who(p.cam), limbs._pic(p.img)))
     if body is None:
         return
     W, H = img.size
@@ -1343,7 +1343,7 @@ def _own(before, sp, p, x0, y0):
     H, W = before.shape[:2]
     skin = np.array(sp.get('skin', (0, 0, 0)))[:3]
     mine = np.abs(before[..., :3].astype(int) - skin).sum(-1) < 40
-    body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+    body = limbs.BODY.get((limbs._who(p.cam), limbs._pic(p.img)))
     if body is not None:
         m = _I.new('L', (W, H), 0)
         _D.Draw(m).polygon([(x - x0, y - y0) for x, y in body], fill=255)

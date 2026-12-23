@@ -601,7 +601,7 @@ def _hero_item(who, t, cam):
             yaw += ACTION[who][0]
         if who == 'samw' and shot_of(t) == 'samw':
             j = _shield_up(j)                           # his close-up: the shield arm kept up at his chest
-        V.BEFORE_BODY[0] = True if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
+        V.UNDER_BODY[0] = True if who == 'nightcrawler' else None   # his tail goes behind him: what he covers is masked
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
@@ -616,7 +616,7 @@ def _hero_item(who, t, cam):
             ring_glow(img, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
             return
         if who == 'nightcrawler' and isinstance(pts, dict):
-            before, V.BEFORE_BODY[0] = V.BEFORE_BODY[0], None
+            before, V.UNDER_BODY[0] = V.UNDER_BODY[0], None
             nc_tail(img, before, TC.Placed(Xf, Yf, s, yaw, bob=j.get('bob', 0.0), pts=pts, name=who), s, t)
             return
         if who == 'gambit' and isinstance(pts, dict) and shot_of(t) == 'L':
