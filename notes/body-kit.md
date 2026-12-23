@@ -9,7 +9,7 @@
 - **Sam picked size 1 (23 Dec), "Definitely 1"**, with one note on the arms (row 6), mended in the tool. It is `CAST['burnham']`: `long` 1.26, `wide` 1.20, `waist` 1.15, `hips` 1.08, `limb` 1.06, `deep` 1.12, legs .372, arms .315/.276, `neck` 72, head `unit` 9% smaller. **His pick gives every flat person's proportions:** give the other six the same step from their own solid numbers (children: their own, bigger head and shorter legs, but the torso step too), and measure each with `flatprop.py` meas before Sam sees them.
 - **Next: chat 4 (Opus, high): the other six flat**, one sheet and one clip to Sam, his Y before stage 5 (body shapes).
 - **Needs Sam:** nothing now; the clip at size 1 is with him.
-- **Seen, not mended:** the paper look nibbles the thin line of some pocket flaps on dark cloth into a squiggle.
+- **Seen, not mended:** a tiny light gap between his seat and the chair at the back edge for a few drawings as he sits (`_legs`, `_seated_skirt`); the paper look nibbles the thin line of some pocket flaps on dark cloth into a squiggle.
 - **What the six need:** Badenoch (open collar, plaits), Farage, Thor (cape, armour), Harry and Ron (robes), The Patriot (stand collar, badges). `_side_clothes`, `_collar`, `_arm` draw only the suit so far; each garment needs its side drawing. Then stage 5.
 - **Not yet flat (learn first, stage 6):** a fast spin, a stagger and a stumble (arms jump between drawings: `track` measured in chat 3), rising from a chair facing us, arms folded or to the face, props in a hand.
 - **Read:** guides/job-packs.md "A tool job"; this page; the MAP of blocks_flat.py; blocks_wear.py's DESIGN.
