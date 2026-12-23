@@ -37,7 +37,8 @@ HELD = {}                                                       # things held or
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
               # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
-              # cover=True: the sleeve hides the chest's panels under it
+              # cover=True: the sleeve hides the chest's panels under it, leg(S, G, sd, path, rr, m) over the trouser leg, behind(S, G) before anything else of him (a tail),
+              # over(S, G) after everything
 
 
 def _kit(s, what):
@@ -516,6 +517,8 @@ def _legs(S, G, sides):
             _folds(S, G, H, K, A, .050 * lk)
         if s['wear'] == 'bomber':
             _cargo(S, G, sd, path, rr, m)
+        if _kit(s, 'leg'):
+            _kit(s, 'leg')(S, G, sd, path, rr, m)
 
 
 def _cargo(S, G, sd, path, rr, m):
@@ -1499,6 +1502,8 @@ def person(S, G):
     B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing
     S.bare = S.im.copy()                                            # the page before anything of this person
     lay = _head(S, G)
+    if _kit(G['s'], 'behind'):
+        _kit(G['s'], 'behind')(S, G)
     if G['side']:
         far = 'L' if G['near'] == 'R' else 'R'
         G['torso'] = None
@@ -1534,6 +1539,8 @@ def person(S, G):
     if caped:                                                      # seen from behind a cape hides the back and the arms beside it
         _cape(S, G)
         lay(True)
+    if _kit(G['s'], 'over'):
+        _kit(G['s'], 'over')(S, G)
     return S
 
 

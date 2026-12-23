@@ -11,7 +11,7 @@ def one(a):
     if kind=='sat': f=D.seated(0.)
     f['R'][B.B['head']]=B.Ry(hd)@f['R'][B.B['head']]
     f['R']=np.einsum('ij,njk->nik',B.Ry(FL.VIEWS[v]),f['R']); g=FL.track('dd_doom',[f])[0]
-    s=FL.Sheet((W,HH),(0,cy),HH/tall,bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))
+    s=FL.Sheet((W+80,HH+80),(0,cy),HH/tall,bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))[40:-40,40:-40]
 if __name__=='__main__':
     V=os.environ.get('VIEWS','front,right,back').split(',')
     with ProcessPoolExecutor(4) as ex: r=list(ex.map(one,[(k,v) for k in (sys.argv[2:] or ['stand']) for v in V]))

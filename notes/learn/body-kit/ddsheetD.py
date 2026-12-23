@@ -9,7 +9,7 @@ def one(c):
     n,k,v=c; one_arm=k in('wave_in','wave_out','chest','jab')
     f=D.floating(0.) if k=='close' else D.seated(0.,lift=1.25) if k=='sat' else D.pose(k,0.,other='rest' if one_arm else None)
     f['R']=np.einsum('ij,njk->nik',B.Ry(FL.VIEWS[v]),f['R']); g=FL.track('dd_doom',[f])[0]
-    s=FL.Sheet((480,600),(0,2.42 if k=='close' else 1.99),600/(.9 if k=='close' else 2.3),bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))
+    s=FL.Sheet((560,680),(0,2.42 if k=='close' else 1.99),600/(.9 if k=='close' else 2.3),bg=(222,214,200)); return np.array(B.paper(Image.fromarray(FL.person(s,g).done())))[40:-40,40:-40]
 if __name__=='__main__':
     with ProcessPoolExecutor(4) as ex: r=list(ex.map(one,C))
     o=Image.new('RGB',(480*5,640*3),(250,248,244)); d=ImageDraw.Draw(o); ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22)
