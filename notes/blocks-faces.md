@@ -4,8 +4,8 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
-- **Done:** nothing yet; brief written 22 Dec by session_01J1JB7VvfPHvUqvGFaBh4NT.
-- **Next:** Opus, high effort: trace and draw the first two people never drawn before; then four more, turned views and speech; then results.
+- **Done:** the whole brief, in one chat (session_01J1JB7Xyyrh371uWEubS92j): six people, turned, expressions, speech, small size, clip, old tool beside. Results: notes/blocks/results-B.md.
+- **Next:** nothing until Sam decides. If yes: join the heads to the bodies, tidy hair ends, a kittest, then one real cast.
 - **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
 - **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/audit-22-dec.md, the faces evidence only.
 - **Open rule requests:** none
@@ -30,5 +30,18 @@ Pass mark (for Sam): all four are named at first sight, on a phone. Do NOT print
 Expected cost 3 to 5% of a week.
 
 ## Choices made without asking (one line each: what, why)
+- People: Sanders, Meloni, Mamdani, Abbott (never drawn here, in the news, very different faces); invented: a ferryman, a seaside landlady.
+- Photos came mostly from official sites (Senate, governo.it, nyc.gov, UK Parliament): Wikimedia's search was refusing most requests that night. Each folder has who.txt.
+- One traced drawing laid on a head shape built from the person's own face points, instead of separate front, side and three-quarter drawings: it turns without the likeness slipping.
+- The line-up test used six names (nametest.py), not six photos. Blind helpers: eight looks, two for Meloni's and Mamdani's redraws each.
+- The old tool ran untouched and by itself; its first head (A, house look) is the one shown.
+- All in one chat, a little over the usual cost mark, because handing over the last steps would have cost more.
+
+## How to draw a new face (source/blocks_face.py)
+1. A sharp front photo and, if possible, a side one, into references/faces/NAME with who.txt; `blocks_face.py points PHOTO NAME`.
+2. `blocks_face.py grid PHOTO OUT.png`, then again zoomed on eyes, nose and mouth. Write the four things at the top of trace.py, and trace every shape in grid units.
+3. Look beside two photos (one of them turned), redraw, then `push` and `rest` (their own resting look); then the blind name test. trace.py of mamdani is the best one to copy.
+Lessons: big round eyes and even features make a doll; heavy lids, nose lines and the resting look brought Meloni closer. A hairline drawn as its own surface over the skin
+speckles: skin under hair is now made hair. The scratch scripts for the sheets and clip were not kept; render() is all they used.
 
 ## Notes
