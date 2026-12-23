@@ -13,3 +13,6 @@ Actually pleased proceed with the film here as your usage resets in 15 mins. Fin
 ### 2026-12-23T13:17:31
 Could you post the clips here please
 
+### 2026-12-23T13:19:04
+Santa shouldn't look shocked until just before P lands, make P point accusingly at someone on 'Traitors', give him more facial expression, then continue don't wait for feedback
+
