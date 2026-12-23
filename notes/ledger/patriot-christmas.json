@@ -712,6 +712,638 @@
     ]
    },
    "notes_auto": 5
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "204f84d0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.13,
+   "src": "estimate",
+   "sid": "session_01J1JB7Ydrutz3CYS1EyR6qX",
+   "steps": 54,
+   "hist_k": 393,
+   "kinds": {
+    "film-file search": 9.7,
+    "tool search": 30.1,
+    "whole-file .py read": 0.8,
+    "page.py": 0.6,
+    "renders": 7.6,
+    "pictures": 3.4,
+    "reading chat records": 0.8,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 1.8,
+    "reading kit code": 0.6,
+    "Claude's words (thinking and writing)": 35.4,
+    "start-up reading": 5.8,
+    "messages and reminders": 3.3
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 45,
+    "whole-file .py read": 2,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 14,
+    "other": 15
+   },
+   "split": {
+    "usd": 7.8045,
+    "total": 7.8045,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 35.6,
+     "Claude's words": 32.1,
+     "carried history": 24.5,
+     "start-up floor": 7.8
+    },
+    "origins": {
+     "Claude's words": 47.7,
+     "result: tool search": 30.0,
+     "start-up floor": 7.8,
+     "messages and reminders": 4.5,
+     "result: pictures": 4.1,
+     "result: other": 3.2,
+     "result: film-file search": 1.1,
+     "result: whole-file .py read": 0.7,
+     "result: page.py": 0.7,
+     "result: renders": 0.2
+    },
+    "named": {
+     "writing code": 29.9,
+     "reading kit code": 17.2,
+     "thinking": 10.1,
+     "reading notes": 8.0,
+     "start-up reading (rules, tools, first files)": 7.8,
+     "commands": 5.4,
+     "looking at pictures": 4.1,
+     "our hooks (start-up, checks after each step)": 3.9,
+     "reading guides": 3.2,
+     "start-up and handover tools": 1.8,
+     "running checks and tools": 1.8,
+     "app tools (chats, files sent)": 1.5,
+     "reading chat records": 1.3,
+     "messages to Sam": 0.9,
+     "writing notes": 0.8,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "helper and chat prompts": 0.6,
+     "the app's notices and reminders": 0.6,
+     "renders": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 5,
+    "work_pct": 0.15,
+    "reads": [
+     [
+      "notes/patriot-christmas.md",
+      4.8,
+      0.0821
+     ],
+     [
+      "notes/body-kit.md",
+      2.3,
+      0.0389
+     ],
+     [
+      "notes/learn/patriot-christmas/README.md",
+      1.3,
+      0.0223
+     ],
+     [
+      "notes/patriot-christmas-beats.md",
+      1.1,
+      0.0184
+     ]
+    ],
+    "base_pct": 5.6
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 8
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 5,
+     "film notes": 8,
+     "guides": 3,
+     "shared:propsheet.py": 1,
+     "shared:wikifetch.py": 1,
+     "shared:places_site.py": 1,
+     "shared:places.py": 2,
+     "shared:places_shop.py": 1,
+     "shared:places_rooms.py": 1,
+     "shared:body.py": 2,
+     "shared:coplifting.py": 1,
+     "shared:santa_hat.py": 1,
+     "shared:bodyshape.py": 1,
+     "shared:people_parts.py": 2,
+     "shared:people.py": 2,
+     "shared:facehouse_b.py": 1,
+     "shared:limbs.py": 1,
+     "shared:sitting.py": 1,
+     "shared:views_b.py": 1,
+     "shared:sitting_b.py": 1,
+     "shared:people_christmas.py": 1,
+     "shared:facehouse.py": 1,
+     "shared:blocks_lap.py": 1,
+     "shared:patriots5_cast.py": 1,
+     "shared:blocks_fabric.py": 1,
+     "shared:solid_seat.py": 1,
+     "shared:kittests.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status -sb | head -5; git log --oneline | head -3; python3 source/handover.p",
+      "",
+      13251
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "notes/patriot-christmas*",
+      "body-kit|create-claude|christmas",
+      "",
+      956
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "git fetch -q origin claude/create-claude-md-oe8z4g claude/body-kit-1 claude/body",
+      "",
+      19105
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/patriot-christmas-beats.md source/blocks_*.py",
+      "body|kit",
+      "",
+      4291
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git merge -q origin/claude/create-claude-md-oe8z4g; sed -n '62,120p' /tmp/claude",
+      "",
+      7683
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/body-kit.md notes/blocks-body.md notes/learn/patriot-christmas/README.md",
+      "wc notes/body-kit.md notes/blocks-body.md notes/learn/patriot-christmas/README.m",
+      "",
+      9157
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/learn/patriot-christmas/README.md notes/learn/patriot-christmas notes/lear",
+      "^## \\|^# ",
+      "",
+      5241
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "2D over 3D",
+      "",
+      6100
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md /root/.claude/projects/-home-user-Animation-/204f84d0",
+      "git fetch -q origin claude/create-claude-md-oe8z4g:refs/remotes/origin/claude/cr",
+      "",
+      5725
+     ],
+     [
+      12,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 1,75p guides/job-packs.md # all",
+      "",
+      10417
+     ],
+     [
+      17,
+      "other",
+      "shared:propsheet.py",
+      "notes/known-fixes.md source/propsheet.py source/garmentcheck.py",
+      "head -c 5000 notes/known-fixes.md; echo; head -30 source/propsheet.py | cut -c1-",
+      "",
+      7835
+     ],
+     [
+      19,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "(timeout 100 python3 source/wikifetch.py search \"Santa Claus shopping mall chair",
+      "",
+      6583
+     ],
+     [
+      26,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      " guides/kit-catalogue.md | grep -i -E ",
+      "",
+      7711
+     ],
+     [
+      28,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "sed -n '28,29p;52p;172p' guides/kit-catalogue.md # all",
+      "",
+      8389
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "story/*places* story/*people* story/coplifting-places.txt story/coplifting-peopl",
+      "ls story/*places* story/*people*; sed -n 1,80p story/coplifting-places.txt | cut",
+      "",
+      7292
+     ],
+     [
+      30,
+      "other",
+      "shared:places_site.py",
+      "source/places_site.py source/places_parts.py",
+      "^def \\|^KINDS\\|^class ",
+      "",
+      4987
+     ],
+     [
+      31,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_rooms.py source/places_shop*.py source/places_out",
+      "^def \\|^class \\|    def ",
+      "",
+      6361
+     ],
+     [
+      32,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "sed -n 1,215p source/places_shop.py # all",
+      "",
+      11121
+     ],
+     [
+      33,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "plan",
+      "",
+      7671
+     ],
+     [
+      34,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_*.py source/places_rooms.py",
+      "^@kind",
+      "",
+      28860
+     ],
+     [
+      35,
+      "other",
+      "shared:body.py",
+      "source/body.py source/ink.py source/*.py source/places.py",
+      "^class Pen",
+      "",
+      10941
+     ],
+     [
+      41,
+      "other",
+      "shared:body.py",
+      "source/body.py source/places.py source/places_parts.py source/coplifting*.py sou",
+      "def still\\|paint_with\\|install(",
+      "",
+      13377
+     ],
+     [
+      43,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "sed -n 60,200p source/coplifting.py # all",
+      "",
+      8471
+     ],
+     [
+      45,
+      "film",
+      "after show",
+      "source/places_grotto.py source/places_parts.py story/patriot-christmas-places.tx",
+      "throne",
+      "",
+      1277
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "head -8 references/props.txt | cut -c1-200; G=references/patriot-christmas; cat ",
+      "",
+      585
+     ],
+     [
+      49,
+      "film",
+      "after show",
+      "story/patriot-christmas-places.txt source/people_work.py source/people_parts.py ",
+      "^def \\|^EXTRAS\\|EXTRAS\\[",
+      "",
+      13457
+     ],
+     [
+      50,
+      "other",
+      "shared:santa_hat.py",
+      "source/santa_hat.py source/sitting.py",
+      "^def \\|^class \\|    def ",
+      "",
+      8967
+     ],
+     [
+      52,
+      "other",
+      "shared:bodyshape.py",
+      "source/*.py notes/*.md source/people_work source/bodyshape.py source/solid_seat.",
+      "invented-ferryman\\|invented-landlady",
+      "",
+      11104
+     ],
+     [
+      53,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_work.py source/people*.py source/views*.py",
+      "EXTRA",
+      "",
+      11719
+     ],
+     [
+      54,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facehouse_b.py",
+      "sed -n 1020,1185p source/people.py; sed -n 685,800p source/facehouse_b.py # all",
+      "",
+      19187
+     ],
+     [
+      55,
+      "other",
+      "shared:people.py",
+      "story/coplifting-people.txt story/dumbsday-people.txt story/facetool-people.txt ",
+      "^# [a-z_0-9]*:",
+      "",
+      13853
+     ],
+     [
+      56,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "stub\\|beard\\|boxed",
+      "",
+      10412
+     ],
+     [
+      57,
+      "other",
+      "shared:facehouse_b.py",
+      "story/patriots5-people.txt story/dumbsday-people.txt source/facehouse_b.py sourc",
+      "^head\\|house",
+      "",
+      10868
+     ],
+     [
+      58,
+      "other",
+      "shared:limbs.py",
+      "source/views*.py source/limbs.py source/body.py source/people_parts.py source/pe",
+      "sp.get('[a-z_0-9]*'",
+      "",
+      8351
+     ],
+     [
+      59,
+      "other",
+      "shared:sitting.py",
+      "source/commons*.py source/disgraced*.py source/newsdesk*.py source/vetoed*.py so",
+      "seat_solid\\|SIT\\.\\|sitting",
+      "",
+      9484
+     ],
+     [
+      60,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/views*.py source/people.py source/bodyshape.py",
+      "^def leg\\b\\|^def leg(",
+      "",
+      9558
+     ],
+     [
+      61,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/disgraced.py source/people.py",
+      "'house'",
+      "",
+      8880
+     ],
+     [
+      62,
+      "other",
+      "shared:people_christmas.py",
+      "source/people_christmas.py source/people.py source/facehouse_b.py source/views_b",
+      "s), elf hat (pointed, jagged brim, bell), bobble hat (rib cuff, pompom; sp[",
+      "",
+      7329
+     ],
+     [
+      63,
+      "film",
+      "after show",
+      "story/patriot-christmas-people.txt source/people_christmas.py source/patriots5_c",
+      "s elf costume, her own black top under it)\nbody: 1.66 m, shoulders 134, head 62 ",
+      "",
+      575
+     ],
+     [
+      64,
+      "film",
+      "after show",
+      "story/patriot-christmas-people.txt source/patriot_christmas_cast.py",
+      "sed -i 's/^# Clothes: source/# (clothes) source/; s/^# source\\/patriots5_cast.py",
+      "",
+      567
+     ],
+     [
+      67,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/facehouse_b.py source/facehouse_d.py source/patriots5",
+      "glasses\\|'iris_c'\\|iris_r\\|pupil_r",
+      "",
+      6905
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/w/heads.py <<'E' import sys; sys.path.insert(0,'/home/user/Animation-",
+      "",
+      31
+     ],
+     [
+      72,
+      "film",
+      "after show",
+      "source/people_christmas.py story/patriot-christmas-people.txt",
+      "python3 - <<'E' f='source/people_christmas.py'; s=open(f).read() s=s.replace(\"ra",
+      "",
+      565
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_lap.py",
+      "source/blocks_lap.py source/sitting_b.py source/touching.py source/moveplan.py",
+      "def arm_to\\|def reach\\|def arm_free\\|def _spec\\b\\|def spec_upright\\|def spec_arm",
+      "",
+      13999
+     ],
+     [
+      74,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/patriots5_cast.py source/patriots5.py source/facehouse_d.py source/faceho",
+      "HEADS\\[\\|TORSOS\\[\\|def hang\\|install(",
+      "",
+      2624
+     ],
+     [
+      75,
+      "other",
+      "shared:blocks_fabric.py",
+      "source/blocks_fabric.py source/views*.py source/blocks_queue.py",
+      "def sides",
+      "",
+      12370
+     ],
+     [
+      77,
+      "film",
+      "after show",
+      "/home/user/Animation-/source/patriot_christmas_cast.py source/patriot_christmas.",
+      "python3 - <<'E' f='/home/user/Animation-/source/patriot_christmas_cast.py'; s=op",
+      "",
+      41
+     ],
+     [
+      79,
+      "other",
+      "shared:solid_seat.py",
+      "source/sitting*.py source/views*.py source/solid_seat.py source/views_b.py sourc",
+      "\\['seat'\\]\\|\\.get('seat')",
+      "",
+      7487
+     ],
+     [
+      80,
+      "film",
+      "after show",
+      "/home/user/Animation-/source/patriot_christmas.py /home/user/Animation-/story/pa",
+      "'-'",
+      "",
+      141
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/learn/patriot-christmas/panels notes/learn/patriot-christmas/panels/p",
+      "^A \\|^M ",
+      "",
+      402
+     ],
+     [
+      86,
+      "other",
+      "shared:kittests.py",
+      "notes/kit*.md notes/kittest*.tsv notes/*mark* source/kittests.py source/handover",
+      "^$",
+      "",
+      2777
+     ],
+     [
+      87,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "python3 - <<'E' f='notes/patriot-christmas.md'; s=open(f).read() s=s.replace(\"; ",
+      "",
+      991
+     ],
+     [
+      89,
+      "film",
+      "after show",
+      "notes/logs/handover-end.log source/patriot_christmas.py",
+      "sed -i '/^<<<<<<< \\|^=======$\\|^>>>>>>> /d' notes/logs/handover-end.log && git a",
+      "",
+      117
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
