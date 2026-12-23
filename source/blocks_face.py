@@ -28,9 +28,21 @@ RES = 1.6                                         # raster pixels per unit when 
 
 
 # ------------------------------------------------------------------------------------------------ curves
+_SMOOTH = {}
+
+
 def smooth(pts, n=60, closed=False):
-    """A smooth curve through pts; a point given twice is a corner."""
+    """A smooth curve through pts; a point given twice is a corner. The same traced points give the same curve, so it is kept."""
     p = np.asarray(pts, float)
+    key = p.tobytes(), p.shape, n, closed
+    if key not in _SMOOTH:
+        if len(_SMOOTH) > 4000:
+            _SMOOTH.clear()
+        _SMOOTH[key] = _through(p, n, closed)
+    return _SMOOTH[key].copy()
+
+
+def _through(p, n, closed):
     if closed:
         p = np.vstack([p, p[:1]])
     cut = [i for i in range(1, len(p)) if np.allclose(p[i], p[i - 1])]
@@ -591,12 +603,16 @@ class Draw:
         g = who > 0
         N[hy[g], hx[g]] = who[g]; D[hy[g], hx[g]] = np.minimum(clo[hy, hx], best)[g]
         N = cv2.medianBlur(N, 3)
-        big = cv2.medianBlur(N, 13)                            # specks left where two pieces lie close go to their surroundings
+        N0, big = N.copy(), None                               # specks left where two pieces lie close go to their surroundings
         for i in range(0, CLOTH + 1):
-            n_, lab, st, _ = cv2.connectedComponentsWithStats((N == i).astype(np.uint8), connectivity=4)
+            on = (N == i).astype(np.uint8); bx, by, bw, bh = cv2.boundingRect(on)
+            if not bw:
+                continue
+            on = on[by:by + bh, bx:bx + bw]; n_, lab, st, _ = cv2.connectedComponentsWithStats(on, connectivity=4)
             small = np.flatnonzero(st[:, 4] < (60 if i in (EARL, EARR) else 500 if i in (HAIR, HAIRIN) else 900 if self.hs and i == SKIN else 150)); small = small[small > 0]
             if len(small):
-                m = np.isin(lab, small); N[m] = big[m]
+                big = cv2.medianBlur(N0, 13) if big is None else big
+                m = np.zeros(n_, bool); m[small] = True; m = m[lab]; c_ = slice(by, by + bh), slice(bx, bx + bw); N[c_][m] = big[c_][m]
         if self.hs:                                              # a speck of skin shut in by hair is hair
             n_, lab, st, _ = cv2.connectedComponentsWithStats((N == SKIN).astype(np.uint8), connectivity=4)
             for j in np.flatnonzero(st[:, 4] < 900):
@@ -676,7 +692,10 @@ class Draw:
             y0, y1, x0, x1 = at
             im = self.im[y0:y1, x0:x1]
         else:
-            im = self.im
+            ys, xs = np.flatnonzero(a.any(1)), np.flatnonzero(a.any(0))      # only where there is paint
+            if not len(ys):
+                return
+            c_ = slice(ys[0], ys[-1] + 1), slice(xs[0], xs[-1] + 1); im, a = self.im[c_], a[c_]
         a = a[..., None]
         im[..., :3] = im[..., :3] * (1 - a) + np.array(col, np.float32) * a
         im[..., 3:] = np.maximum(im[..., 3:], a * 255)

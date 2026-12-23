@@ -35,6 +35,7 @@ wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
+SAME = {}                                                        # the last heads drawn, each with all that decides it to the last dot: asked for again, they are not drawn again
 HEADS = None                                                    # a dict here (blocks_crowd): small heads far off are drawn once for each pose to the nearest 2 degrees and used again
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
               # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
@@ -1636,13 +1637,19 @@ def _head(S, G):
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
         key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
-    if key in HEADS if HEADS is not None else False:
-        d, im = HEADS[key]
+    keep, R_, hang = HEADS, turn(turnR), turn(Rb)
+    if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+    if key is not None and key in keep:
+        d, im = keep[key]
     else:
-        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
+        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
         im = d.run()
-        if HEADS is not None:
-            HEADS[key] = d, im
+        if key is not None:
+            if keep is SAME and len(SAME) >= 24:
+                del SAME[next(iter(SAME))]
+            d.im = None                                              # (only its outline is asked for again)
+            keep[key] = d, im
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
