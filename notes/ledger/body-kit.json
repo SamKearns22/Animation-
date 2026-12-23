@@ -5400,75 +5400,75 @@
    "chat": "7237662e",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 1.54,
+   "cost": 1.79,
    "src": "estimate",
    "sid": "session_01J1JB7WNBJK5gTzxY3Y1c1t",
-   "steps": 68,
-   "hist_k": 292,
+   "steps": 78,
+   "hist_k": 319,
    "kinds": {
-    "tool search": 19.4,
-    "renders": 1.8,
-    "pictures": 14.7,
+    "tool search": 18.6,
+    "renders": 1.6,
+    "pictures": 14.2,
     "tool lookups": 0.1,
-    "reading chat records": 0.8,
-    "app tools (chats, files sent)": 4.4,
+    "reading chat records": 0.9,
+    "app tools (chats, files sent)": 4.5,
     "small shell commands (listing, moving, copying)": 0.1,
     "reading kit code": 0.3,
-    "Claude's words (thinking and writing)": 38.6,
-    "messages and reminders": 13.0,
-    "start-up reading": 6.8
+    "Claude's words (thinking and writing)": 39.8,
+    "messages and reminders": 13.9,
+    "start-up reading": 6.1
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 51,
+    "tool search": 57,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 4,
-    "pictures": 33,
-    "other": 23
+    "pictures": 36,
+    "other": 29
    },
    "split": {
-    "usd": 5.6422,
-    "total": 5.6422,
+    "usd": 6.5535,
+    "total": 6.5535,
     "floor_k": 46,
     "blocks": {
-     "new writes": 34.8,
-     "carried history": 33.8,
-     "Claude's words": 24.9,
-     "start-up floor": 6.5
+     "carried history": 37.6,
+     "new writes": 33.2,
+     "Claude's words": 23.7,
+     "start-up floor": 5.6
     },
     "origins": {
-     "Claude's words": 39.6,
-     "result: pictures": 19.6,
-     "messages and reminders": 13.3,
-     "result: tool search": 12.6,
-     "result: other": 7.5,
-     "start-up floor": 7.0,
+     "Claude's words": 39.3,
+     "result: pictures": 20.4,
+     "messages and reminders": 13.7,
+     "result: tool search": 12.9,
+     "result: other": 7.3,
+     "start-up floor": 6.0,
      "result: renders": 0.3
     },
     "named": {
-     "looking at pictures": 19.6,
-     "writing code": 14.0,
-     "our hooks (start-up, checks after each step)": 9.2,
-     "commands": 8.4,
+     "looking at pictures": 20.4,
+     "writing code": 13.4,
+     "our hooks (start-up, checks after each step)": 9.7,
      "thinking": 8.2,
-     "reading notes": 8.0,
-     "start-up reading (rules, tools, first files)": 7.0,
-     "app tools (chats, files sent)": 5.9,
-     "writing notes": 4.3,
-     "messages to Sam": 2.9,
-     "reading kit code": 2.5,
-     "background-job notices": 2.4,
-     "helper and chat prompts": 1.9,
-     "the app's notices and reminders": 1.7,
+     "commands": 8.1,
+     "reading notes": 7.1,
+     "start-up reading (rules, tools, first files)": 6.0,
+     "app tools (chats, files sent)": 5.8,
+     "writing notes": 4.6,
+     "messages to Sam": 3.0,
+     "reading kit code": 2.6,
+     "running checks and tools": 2.3,
+     "background-job notices": 2.2,
+     "helper and chat prompts": 2.0,
+     "the app's notices and reminders": 1.9,
      "reading chat records": 1.5,
-     "running checks and tools": 1.4,
-     "renders": 0.6,
-     "start-up and handover tools": 0.3,
+     "renders": 0.8,
+     "start-up and handover tools": 0.2,
      "small shell commands (listing, moving, copying)": 0.1,
      "git and saving": 0.1
     },
@@ -5485,7 +5485,7 @@
       0.0129
      ]
     ],
-    "base_pct": 9.9
+    "base_pct": 9.8
    },
    "search": {
     "show": 0,
@@ -5493,7 +5493,7 @@
      "no show": 0
     },
     "other": {
-     "other": 17,
+     "other": 18,
      "shared:handover.py": 1,
      "guides": 1,
      "film notes": 5,
@@ -5505,7 +5505,9 @@
      "shared:dumbsday_v2_costume_sheet.py": 1,
      "shared:blocks_dd_c.py": 1,
      "shared:dumbsday_v2_doom.py": 1,
-     "shared:blocks_flat.py": 9
+     "shared:blocks_flat.py": 9,
+     "shared:dumbsday_v2_flat.py": 4,
+     "shared:film_engine.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -5968,10 +5970,899 @@
       "sways\\|FAIL",
       "",
       534
+     ],
+     [
+      111,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "notes/body-kit.md source/dumbsday_v2_flat.py",
+      "python3 - <<'E' p='notes/body-kit.md'; t=open(p).read() a='| 10 | \"Feet position",
+      "",
+      4685
+     ],
+     [
+      114,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "notes/learn/body-kit/dd-shots.jpg source/dumbsday_v2_flat.py source/dumbsday_v2.",
+      "SHOTS\\|def \\|places",
+      "",
+      3767
+     ],
+     [
+      116,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "git show origin/claude/dumbsday-flat-e:source/dumbsday_v2_flat.py | sed -n '586,",
+      "",
+      2601
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/bk/v2st.py <<'E' import sys,time; sys.path.insert(0,'/home/user/Anima",
+      "",
+      111
+     ],
+     [
+      122,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/film_engine.py",
+      "PROGRESS",
+      "",
+      651
+     ],
+     [
+      124,
+      "other",
+      "shared:film_engine.py",
+      "source/*.py source/film_engine.py guides/job-packs.md",
+      "PROGRESS",
+      "",
+      5719
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "7dcbd649",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.35,
+   "src": "estimate",
+   "sid": "session_01J1JB7XQJZg2n27FARhuEma",
+   "steps": 67,
+   "hist_k": 412,
+   "kinds": {
+    "tool search": 32.0,
+    "whole-file .py read": 0.4,
+    "renders": 6.2,
+    "pictures": 9.8,
+    "git and saving": 0.2,
+    "reading kit code": 0.4,
+    "reading notes": 0.2,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 36.5,
+    "start-up reading": 7.2,
+    "messages and reminders": 6.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 70,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 33,
+    "other": 9
+   },
+   "split": {
+    "usd": 8.6134,
+    "total": 8.6134,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 34.1,
+     "carried history": 33.3,
+     "Claude's words": 24.8,
+     "start-up floor": 7.8
+    },
+    "origins": {
+     "Claude's words": 39.3,
+     "result: tool search": 33.6,
+     "result: pictures": 10.6,
+     "start-up floor": 7.8,
+     "messages and reminders": 6.7,
+     "result: other": 0.9,
+     "result: renders": 0.6,
+     "result: whole-file .py read": 0.4
+    },
+    "named": {
+     "reading kit code": 25.5,
+     "writing code": 18.8,
+     "thinking": 14.0,
+     "looking at pictures": 10.6,
+     "start-up reading (rules, tools, first files)": 7.8,
+     "our hooks (start-up, checks after each step)": 5.2,
+     "reading notes": 4.9,
+     "commands": 4.9,
+     "running checks and tools": 2.4,
+     "renders": 1.4,
+     "the app's notices and reminders": 1.1,
+     "messages to Sam": 0.9,
+     "app tools (chats, files sent)": 0.6,
+     "background-job notices": 0.4,
+     "writing notes": 0.4,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "helper and chat prompts": 0.3,
+     "git and saving": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 10,
+    "work_pct": 0.56,
+    "reads": [
+     [
+      "source/dumbsday_v2.py",
+      15.3,
+      0.2942
+     ],
+     [
+      "source/blocks_flat.py",
+      11.8,
+      0.2254
+     ],
+     [
+      "source/dumbsday_v2_moves.py",
+      5.0,
+      0.095
+     ],
+     [
+      "source/dumbsday_v2_coaster.py",
+      4.5,
+      0.0855
+     ],
+     [
+      "source/blocks_body.py",
+      4.4,
+      0.0835
+     ],
+     [
+      "source/blocks_face.py",
+      4.0,
+      0.0739
+     ],
+     [
+      "source/dumbsday_v2_doom.py",
+      2.8,
+      0.0524
+     ],
+     [
+      "source/dumbsday_v2_props.py",
+      2.8,
+      0.0524
+     ],
+     [
+      "story/dumbsday-v2-moves.txt",
+      2.6,
+      0.0505
+     ],
+     [
+      "source/acting.py",
+      2.4,
+      0.0456
+     ],
+     [
+      "source/dumbsday_v2_plan.py",
+      2.1,
+      0.0393
+     ],
+     [
+      "notes/body-kit.md",
+      1.9,
+      0.0374
+     ],
+     [
+      "/tmp/bk/v2/1.50.jpg",
+      1.6,
+      0.0298
+     ],
+     [
+      "source/cloth.py",
+      1.0,
+      0.0179
+     ],
+     [
+      "notes/learn/body-kit/flatarms.py",
+      0.8,
+      0.0154
+     ],
+     [
+      "notes/learn/body-kit/zoom.py",
+      0.8,
+      0.0154
+     ],
+     [
+      "story/dumbsday-v2-people.txt",
+      0.7,
+      0.0131
+     ]
+    ],
+    "base_pct": 6.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 6,
+     "shared:blocks_flat.py": 6,
+     "shared:dumbsday_v2.py": 5,
+     "shared:blocks_body.py": 1,
+     "shared:dumbsday_v2_coaster.py": 2,
+     "shared:dumbsday_v2_doom.py": 1,
+     "shared:blocks_wear.py": 1,
+     "shared:blocks_face.py": 1,
+     "shared:acting.py": 2,
+     "shared:views.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:cloth.py": 1,
+     "shared:dumbsday_v2_flat.py": 17,
+     "other": 14,
+     "shared:blocks_dd_a.py": 1,
+     "shared:blocks_dd_b.py": 2,
+     "shared:blocks_dd_c.py": 2,
+     "shared:kittests.py": 4,
+     "shared:dumbsday_places.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "date -u && python3 source/handover.py start session_01J1JB7WYVf27PCbzA7vbgws --f",
+      "",
+      651
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "source/dumbsday* source/blocks_ story/dumbsday-v2*",
+      "dumbs|blocks",
+      "",
+      2019
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/body-kit.md story/dumbsday-v2-moves.txt",
+      "cat notes/body-kit.md | head -c 14000; echo; echo =====; cat story/dumbsday-v2-m",
+      "",
+      15322
+     ],
+     [
+      4,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "git checkout -q -b claude/dumbsday-flat-e origin/claude/create-claude-md-oe8z4g ",
+      "",
+      13291
+     ],
+     [
+      5,
+      "other",
+      "shared:dumbsday_v2.py",
+      "source/dumbsday_v2.py",
+      "sed -n 1,420p source/dumbsday_v2.py # all",
+      "",
+      24505
+     ],
+     [
+      6,
+      "other",
+      "shared:dumbsday_v2.py",
+      "source/dumbsday_v2.py",
+      "sed -n 420,1108p source/dumbsday_v2.py # all",
+      "",
+      2162
+     ],
+     [
+      7,
+      "other",
+      "shared:dumbsday_v2.py",
+      "source/dumbsday_v2.py",
+      "sed -n 420,680p source/dumbsday_v2.py # all",
+      "",
+      17172
+     ],
+     [
+      8,
+      "other",
+      "shared:dumbsday_v2.py",
+      "source/dumbsday_v2.py",
+      "sed -n 680,860p source/dumbsday_v2.py # all",
+      "",
+      9108
+     ],
+     [
+      9,
+      "other",
+      "shared:dumbsday_v2.py",
+      "source/dumbsday_v2.py source/dumbsday_v2_plan.py",
+      "sed -n 860,1090p source/dumbsday_v2.py; cat source/dumbsday_v2_plan.py # all",
+      "",
+      16428
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 140,400p source/blocks_flat.py # all",
+      "",
+      12745
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_body.py source/dumbsday_v2_coaster.py source",
+      "^def \\|^class \\|^    def ",
+      "",
+      19829
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "sed -n 88,326p source/blocks_body.py # all",
+      "",
+      17592
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1035,1131p source/blocks_flat.py; sed -n 1282,1482p source/blocks_flat.py",
+      "",
+      17316
+     ],
+     [
+      14,
+      "other",
+      "shared:dumbsday_v2_coaster.py",
+      "source/dumbsday_v2_coaster.py",
+      "sed -n 1,185p source/dumbsday_v2_coaster.py # all",
+      "",
+      10439
+     ],
+     [
+      15,
+      "other",
+      "shared:dumbsday_v2_coaster.py",
+      "source/dumbsday_v2_coaster.py",
+      "sed -n 345,516p source/dumbsday_v2_coaster.py # all",
+      "",
+      7578
+     ],
+     [
+      16,
+      "other",
+      "shared:dumbsday_v2_doom.py",
+      "source/dumbsday_v2_doom.py source/dumbsday_v2_props.py",
+      "sed -n 1,52p source/dumbsday_v2_doom.py; sed -n 237,330p source/dumbsday_v2_doom",
+      "",
+      22106
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_wear.py",
+      "notes/learn/body-kit notes/learn/body-kit/flatarms.py notes/learn/body-kit/zoom.",
+      "^def \\|^class \\|^MAP\\|^[A-Z_]* *= ",
+      "",
+      6506
+     ],
+     [
+      18,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "ex\\.get\\|ex\\[",
+      "",
+      4007
+     ],
+     [
+      19,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/*face* source/feel* source/views.py story/dumbsday-v2-pe",
+      "FEEL\\|^MOOD\\|mood",
+      "",
+      5582
+     ],
+     [
+      20,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/actingset.py source/figure.py source/views.py",
+      "^FEELINGS",
+      "",
+      9789
+     ],
+     [
+      23,
+      "other",
+      "shared:views.py",
+      "source/views.py source/acting.py source/mouths.py source/cloth.py source/cover.p",
+      "head_roll\\|\\['roll'\\]\\|'roll'\\|'nod'\\|head_dy",
+      "",
+      11941
+     ],
+     [
+      24,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "def render",
+      "",
+      5550
+     ],
+     [
+      25,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py source/people_heroes.py source/blocks_flat.py",
+      "_CAPE\\b\\|def thor_cape",
+      "",
+      7842
+     ],
+     [
+      33,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/coaster_practice.py",
+      "Sam's message\\|Ledger",
+      "",
+      1365
+     ],
+     [
+      34,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/blocks_dd* source/dumbsday_v2_flat.py source/blocks_dd_d.py source/blocks",
+      "git merge -q origin/claude/create-claude-md-oe8z4g origin/claude/dumbsday-flat-b",
+      "",
+      6107
+     ],
+     [
+      35,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "python3 /tmp/bk/tile.py /tmp/bk/c3.jpg /tmp/bk/v2/40.00.jpg /tmp/bk/v2/71.00.jpg",
+      "",
+      93
+     ],
+     [
+      39,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/blocks_face.py source/*.py notes/learn/body-ki",
+      "^AT_FACE\\|^TILT",
+      "",
+      2654
+     ],
+     [
+      41,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "python3 - <<'E' p='source/dumbsday_v2_flat.py'; s=open(p).read() def r(a,b,n=1):",
+      "",
+      212
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' from PIL import Image a=Image.open('/tmp/bk/h1.png'); a=a.resize",
+      "",
+      1756
+     ],
+     [
+      45,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "Sam's message\\|Ledger\\|Merge",
+      "",
+      2958
+     ],
+     [
+      46,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/blocks_dd_a.py source/blocks_dd_b.py source/bl",
+      "sat\\b\\|seat\\|'sat'\\|ride",
+      "",
+      9064
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_dd_a.py",
+      "source/blocks_dd_a.py",
+      "sed -n 196,300p source/blocks_dd_a.py # all",
+      "",
+      6365
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py source/blocks_dd_d.py",
+      "sed -n 386,470p source/blocks_dd_b.py; sed -n 640,740p source/blocks_dd_d.py; se",
+      "",
+      14000
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py source/blocks_dd_d.py source/dumbsday_v2_flat.py",
+      "sed -n 470,520p source/blocks_dd_b.py; sed -n 108,120p source/blocks_dd_d.py; py",
+      "",
+      651
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 55); do [ -f /tmp/bk/k1.jpg ] && break; sleep 2; done; cat /tmp/c",
+      "",
+      2741
+     ],
+     [
+      55,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/blocks_dd_c.py source/blocks_flat.py",
+      "F\\b.*get('\\|held\\|KIT\\[\\|GARB\\|tail'\\|CAST\\[",
+      "",
+      3261
+     ],
+     [
+      56,
+      "other",
+      "shared:blocks_dd_c.py",
+      "source/blocks_dd_c.py source/dumbsday_v2_flat.py",
+      "sed -n 26,44p source/blocks_dd_c.py; sed -n 312,352p source/blocks_dd_c.py; pyth",
+      "",
+      4120
+     ],
+     [
+      59,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/views.py",
+      "def drawn_snap",
+      "",
+      2712
+     ],
+     [
+      61,
+      "other",
+      "shared:blocks_dd_c.py",
+      "source/blocks_dd_c.py source/blocks_dd_b.py source/blocks_flat.py",
+      "def _yelena_arm",
+      "",
+      8546
+     ],
+     [
+      62,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      " if abs(a) > 180 - SIDE_ON else ",
+      "",
+      70
+     ],
+     [
+      63,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n '/^def _skirt/,/^def _lining/p' source/blocks_f",
+      "",
+      5191
+     ],
+     [
+      65,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/dumbsday_v2_flat.py",
+      "\nassert s.count(a)==1\ns=s.replace(a,",
+      "",
+      621
+     ],
+     [
+      66,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "v:",
+      "",
+      44
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "git status --short | head; date -u",
+      "",
+      83
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "notes/learn/body-kit/dd-shots.jpg notes/learn/body-kit/ddjumps.py",
+      "git add -A source notes/learn/body-kit/dd-shots.jpg && git commit -qm \"Join: V2'",
+      "",
+      41
+     ],
+     [
+      76,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      " 0$",
+      "",
+      1853
+     ],
+     [
+      77,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py notes/learn/body-kit/ddjumps.py",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -3; pyt",
+      "",
+      604
+     ],
+     [
+      79,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py notes/learn/body-kit/ddjumps.py",
+      "python3 - <<'E' p='source/dumbsday_v2_flat.py'; s=open(p).read() a=\" h = math.sq",
+      "",
+      526
+     ],
+     [
+      80,
+      "other",
+      "shared:kittests.py",
+      "notes/learn/body-kit/ddjumps.py source/kittests.py source/kittests_health.py",
+      "^def flat_\\|^def .*flat",
+      "",
+      2115
+     ],
+     [
+      81,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for i in $(seq 40); do [ $(grep -c . /tmp/bk/time.log) -ge 10 ] && break; sleep ",
+      "",
+      282
+     ],
+     [
+      83,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py notes/learn/body-kit/ddjumps.py",
+      "/tmp/bk/w.jpg",
+      "",
+      651
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "sleep 45; tail -4 /tmp/bk/j1; tail -5 /tmp/bk/j2; tail -1 /tmp/bk/time.log; date",
+      "",
+      138
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/bk/w.jpg; cd /home/user/Animation-; git status --short | head -5",
+      "",
+      149
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "sleep 60; tail -3 /tmp/bk/j1; tail -3 /tmp/bk/j2; ls -la /tmp/bk/w.jpg",
+      "",
+      211
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "shang\\|jumps",
+      "",
+      5245
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "notes/learn/body-kit/ddjumps.py",
+      "^(",
+      "",
+      85
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "^(",
+      "",
+      344
+     ],
+     [
+      102,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "\\/tmp\\/bk\\/x.jpg",
+      "",
+      71
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "[d]djumps",
+      "",
+      72
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "jumps$",
+      "",
+      559
+     ],
+     [
+      107,
+      "other",
+      "film notes",
+      "notes/learn/body-kit/dd-shots.jpg notes/body-kit.md",
+      "Dumbsday",
+      "",
+      6566
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "notes/dumbsday-flat-plan.md notes/learn/body-kit/dd-shots.jpg",
+      "^+",
+      "",
+      3471
+     ],
+     [
+      110,
+      "other",
+      "shared:dumbsday_places.py",
+      "source/dumbsday_places.py source/blocks_flat.py source/dumbsday_v2_set.py source",
+      "^def ",
+      "",
+      5168
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "git add source && git commit -qm \"Join: clear knees in the low stances; the tidi",
+      "",
+      92
+     ],
+     [
+      114,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for i in $(seq 57); do [ -f /tmp/bk/done1 ] && break; sleep 2; done; cat /tmp/bk",
+      "",
+      651
+     ],
+     [
+      115,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "python3 - <<'E' p='source/dumbsday_v2_flat.py'; s=open(p).read() a=\" small = '--",
+      "",
+      203
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/body-kit/dd-shots.jpg",
+      "cat /tmp/claude-0/-home-user-Animation-/*/tasks/bcd4s26ib.output | tail -3; pyth",
+      "",
+      116
+     ],
+     [
+      118,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "(time timeout 110 python3 source/dumbsday_v2_flat.py final /tmp/bk/span.mp4 --sm",
+      "",
+      1043
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "^<<<<<<<",
+      "",
+      2748
+     ],
+     [
+      121,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "<<<<\\|>>>>\\|=====$",
+      "",
+      263
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
