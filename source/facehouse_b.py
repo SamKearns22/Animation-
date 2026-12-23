@@ -555,6 +555,9 @@ SHORT_BEARD = 0.4    # B1 (Sam's Y, 27 Nov): beardkit's coverage from which a ne
 def beard(p, f, L, skin, bd, ink=True):
     """The pick's beard: a solid short full beard where its lines say style 'short' (new picks since B1), else the
     house stubble (every face picked before keeps exactly its drawing)."""
+    if bd.get('style') == 'santa':                       # The Patriot Christmas Special (23 Dec): full, white, long
+        import people_christmas
+        return people_christmas.santa_beard(p, f, L, skin, bd, ink=ink)
     if bd.get('style') in ('goatee', 'moustache'):       # Dumbsday: Sam Wilson's moustache and goatee, Reed's moustache
         return goatee(p, f, L, skin, bd, ink=ink)
     (short_beard if bd.get('style') == 'short' else stubble)(p, f, L, skin, bd, ink=ink)
