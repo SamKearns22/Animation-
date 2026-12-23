@@ -8704,75 +8704,75 @@
    "chat": "28adb58c",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 0.43,
+   "cost": 0.68,
    "src": "estimate",
    "sid": "session_01J1JB7XNA5KaU5by7sqH9kP",
-   "steps": 35,
-   "hist_k": 125,
+   "steps": 50,
+   "hist_k": 167,
    "kinds": {
-    "tool search": 20.6,
-    "pictures": 3.8,
-    "tool lookups": 0.3,
-    "reading chat records": 6.1,
-    "small shell commands (listing, moving, copying)": 2.3,
-    "app tools (chats, files sent)": 5.0,
-    "start-up reading": 24.9,
-    "Claude's words (thinking and writing)": 22.0,
-    "messages and reminders": 15.0
+    "tool search": 19.9,
+    "pictures": 4.6,
+    "tool lookups": 0.2,
+    "reading chat records": 8.0,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "app tools (chats, files sent)": 7.0,
+    "Claude's words (thinking and writing)": 23.6,
+    "start-up reading": 19.5,
+    "messages and reminders": 15.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 19,
+    "tool search": 29,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 0,
-    "pictures": 3,
-    "other": 16
+    "pictures": 5,
+    "other": 24
    },
    "split": {
-    "usd": 1.576,
-    "total": 1.576,
+    "usd": 2.4921,
+    "total": 2.4921,
     "floor_k": 46,
     "blocks": {
-     "new writes": 39.7,
-     "start-up floor": 26.5,
-     "carried history": 17.5,
-     "Claude's words": 16.4
+     "new writes": 38.5,
+     "start-up floor": 21.8,
+     "carried history": 21.6,
+     "Claude's words": 18.1
     },
     "origins": {
-     "start-up floor": 26.5,
-     "Claude's words": 23.4,
-     "result: tool search": 18.5,
-     "messages and reminders": 16.0,
-     "result: other": 12.5,
-     "result: pictures": 3.0
+     "Claude's words": 26.4,
+     "start-up floor": 21.8,
+     "messages and reminders": 17.2,
+     "result: tool search": 16.4,
+     "result: other": 13.8,
+     "result: pictures": 4.5
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 26.5,
-     "reading notes": 12.0,
-     "commands": 9.8,
-     "our hooks (start-up, checks after each step)": 9.1,
-     "reading chat records": 6.1,
-     "background-job notices": 4.7,
-     "thinking": 4.5,
+     "start-up reading (rules, tools, first files)": 21.8,
+     "our hooks (start-up, checks after each step)": 11.0,
+     "commands": 10.5,
+     "reading notes": 9.2,
+     "reading chat records": 7.8,
+     "thinking": 6.8,
+     "looking at pictures": 4.5,
+     "background-job notices": 4.3,
      "app tools (chats, files sent)": 4.0,
-     "small shell commands (listing, moving, copying)": 3.8,
-     "start-up and handover tools": 3.5,
-     "writing code": 3.4,
-     "writing notes": 3.1,
-     "looking at pictures": 3.0,
-     "the app's notices and reminders": 2.2,
+     "writing notes": 3.0,
+     "small shell commands (listing, moving, copying)": 3.0,
+     "start-up and handover tools": 2.6,
+     "writing code": 2.3,
      "messages to Sam": 2.1,
-     "running checks and tools": 0.7,
-     "reading guides": 0.7,
-     "helper and chat prompts": 0.5,
-     "tool lookups": 0.1,
+     "renders": 2.0,
+     "the app's notices and reminders": 1.9,
+     "helper and chat prompts": 1.6,
+     "reading guides": 0.6,
+     "running checks and tools": 0.6,
      "reading kit code": 0.1,
-     "git and saving": 0.1
+     "tool lookups": 0.1
     },
     "leftover": 0.0
    },
@@ -8784,20 +8784,20 @@
      [
       "source/dumbsday_v2_flat.py",
       3.2,
-      0.0441
+      0.0528
      ],
      [
       "story/dumbsday-v2-flat-moves.txt",
       2.3,
-      0.0317
+      0.038
      ],
      [
       "/tmp/cy.jpg",
       1.6,
-      0.0212
+      0.0255
      ]
     ],
-    "base_pct": 18.1
+    "base_pct": 16.5
    },
    "search": {
     "show": 0,
@@ -8805,11 +8805,12 @@
      "no show": 0
     },
     "other": {
-     "other": 7,
+     "other": 12,
      "shared:handover.py": 1,
-     "shared:dumbsday_v2_flat.py": 5,
-     "film notes": 3,
-     "guides": 3
+     "shared:dumbsday_v2_flat.py": 6,
+     "film notes": 5,
+     "guides": 3,
+     "shared:film_engine.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -8984,10 +8985,100 @@
       "cd /home/user/Animation-; printf '\\n## Change of 23 Dec 2026 (Sam, to the chat d",
       "",
       782
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/28adb58c-1df9-5154-a977-a021e936e338/tas",
+      "",
+      239
+     ],
+     [
+      40,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "cd /home/user/Animation-; git push -q origin HEAD 2>&1|tail -1; git fetch -q ori",
+      "",
+      165
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ls /tmp/st/t7* | tr '\\n' ' '; python3 /tmp/sheet.py /t",
+      "",
+      390
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "dumbsday-v2.*animatic[24]",
+      "",
+      129
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "[d]umbsday_v2_flat.py",
+      "",
+      91
+     ],
+     [
+      50,
+      "other",
+      "shared:film_engine.py",
+      "guides/kit* source/film_engine.py source/finish.py",
+      "environ|argv|--nocheck|OVERRIDE|override|skip",
+      "",
+      4202
+     ],
+     [
+      51,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py notes/dumbsday-v2*.md",
+      "Dumbsday.*final\\|finish.py",
+      "",
+      7606
+     ],
+     [
+      52,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "cd /home/user/Animation-; mkdir -p /tmp/fin; nohup python3 source/dumbsday_v2_fl",
+      "",
+      4832
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "^[0-9]+",
+      "",
+      248
+     ],
+     [
+      56,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/body-kit.md';s=open(p).read()",
+      "",
+      72
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1
   },
   {
    "date": "2026-12-23",
