@@ -49,7 +49,9 @@ FPS = D.FPS
 HEROES = list(D.HEROES_ALL)
 STANDIN = 'thor'
 WHO = {w: 'dd_' + w for w in HEROES + ['doom']}
-SEEN = 1185.                        # V2's people, soles to crown, in V2's units (928 to the neck)
+SEEN = dict(steve=1221, thor=1229, cyclops=1265, reed=1256, samw=1250, gambit=1263, shangchi=1266, mystique=1281, nightcrawler=1268, yelena=1248, doom=1185)
+#                                     how tall V2 draws each, soles to crown, in V2's units (928 to the neck): measured on V2's own drawings
+TALK = 1.45                         # the lips a little wider than the kit's, so that speech reads at phone size
 SIDE = {'L': 'R', 'R': 'L'}         # V2's L is the left of the picture; the kit's L is the person's own left
 
 
@@ -69,8 +71,12 @@ def face_ex(sp, look=0.):
     m = str(sp.get('mouth', 'set'))
     ex = dict(LIPS.get(m[2:] if m.startswith('v:') else m, {}))
     talk = bool(ex)
+    if 'jaw' in ex:
+        ex['jaw'] *= TALK
     c = float(np.mean(two(sp.get('corners', 0)))) + .35 * abs(float(np.mean(two(sp.get('smirk', 0)))))
-    ex['smile'] = ex.get('smile', 0) + float(np.clip(c * (.55 if not talk else .4), -.9, 1.))
+    ex['smile'] = ex.get('smile', 0) + float(np.clip(c * (.95 if c > 0 else .6) * (1. if not talk else .55), -.9, 1.3))
+    if sp.get('sing_smile') and not talk and c > .5:                     # V2's grin: the teeth show
+        ex.update(jaw=.30, wide=.75, lip_up=.35)
     if sp.get('jaw') and not talk:
         ex['jaw'] = .8 * float(sp['jaw'])
     ex['lids'] = float(np.clip(1 - .62 * sp.get('lid4', 0) + .8 * sp.get('wide', 0), .3, 1.4))
@@ -105,9 +111,10 @@ def crown(kw):
 class Place:
     """X, Yf: the dots of the picture (1080 wide) where the soles stand; s: V2's dots a unit. unit: metres of the kit a V2 unit."""
 
-    def __init__(self, kw, X, Yf, s):
+    def __init__(self, kw, X, Yf, s, who):
         self.kw, self.X, self.Yf, self.s = kw, float(X), float(Yf), float(s)
-        self.unit = crown(kw)[0] / SEEN
+        self.seen = float(SEEN[who])
+        self.unit = crown(kw)[0] / self.seen
         self.ppm = self.s / self.unit
 
     def dot(self, p):
@@ -124,12 +131,18 @@ def _turned(v, yaw):
     return np.array([x * math.cos(a) + z * math.sin(a), -y, -x * math.sin(a) + z * math.cos(a)])
 
 
+SIDE_ON = 55.
 TILT = .14                                         # V2 looks a little down on its people: a hand held out to us sits lower
-AT_FACE = {'cyclops': {'R': (160., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
+AT_FACE = {'cyclops': {'R': (168., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
 
 
 def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
-    """The kit's drawing G for V2's joints j. The body stays square to us (rule 38): a small turn shows in the arms, the feet and the eyes."""
+    """The kit's drawing G for V2's joints j. The body stays square to us (rule 38): a small turn shows in the arms, the feet and the eyes. Someone turned well away (in the
+    background of another's close shot) is the kit's side drawing."""
+    a = (yaw + 180) % 360 - 180
+    view = 'front' if abs(a) < SIDE_ON else 'back' if abs(a) > 180 - SIDE_ON else 'right' if a > 0 else 'left'
+    deg, _ = D.V.drawn_snap(a)
+    yaw = 0. if view != 'front' or deg == 0 else a      # V2 draws a small turn front on, the arms with it
     s = K.CAST[kw]
     f = K.frame()
     u, bob = pl.unit, float(j.get('bob', 0.)) + .5 * float(j.get('dip', 0.))
@@ -157,9 +170,11 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         kp = j.get('knee_pole' + v2)
         K.reach(f, kw, 'leg' + sd, an, pole=None if kp is None else _turned(kp, 0))
         f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(22., bob * .12)))
-    p = dict(view='front', turn=0., pivot=f['root'], head=0, look=0.)
+    if view != 'front':
+        f['R'] = np.einsum('ij,njk->nik', K.Ry(FL.VIEWS[view]), f['R'])
+    p = dict(view=view, turn=0., pivot=f['root'], head=0, look=0.)
     G = FL.flat(kw, f, p)
-    for v2, sd in SIDE.items():                    # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
+    for v2, sd in SIDE.items() if view == 'front' else ():      # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
         x, y, z = D.V.leaned(j['wr' + v2], j.get('lean', 0.))
         up = float(np.clip((400. - (j['wr' + v2][1] - j['sh' + v2][1])) / 90., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
         if up:
@@ -167,7 +182,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
             FL._lay_hand(G, sd, (to - G['hand' + sd]) * up)
-    for v2, (x, y) in AT_FACE.get(who, {}).items():
+    for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
         if j['wr' + v2][1] < 60:                   # only while it is up there; it travels with the arm's own rise
             sd, uu = SIDE[v2], G['J']['u']
             w = float(np.clip((60. - j['wr' + v2][1]) / 160., 0, 1))
@@ -207,7 +222,7 @@ def draw_flat(img, G, pl, sway=0., inside=None):
     G['sway'] = sway
     k = pl.ppm * SS
     P = np.array([v for a, v in G.items() if a[:2] in ('sh', 'el', 'wr', 'kn', 'an', 'he', 'ba', 'hi', 'ha') and isinstance(v, np.ndarray) and v.shape == (2,)])
-    top = pl.Yf - SEEN * 1.10 * pl.s
+    top = pl.Yf - pl.seen * 1.10 * pl.s
     q = np.stack([pl.X + P[:, 0] * pl.ppm, pl.Yf - P[:, 1] * pl.ppm], 1)
     m = .62 * pl.ppm * .7
     x0, x1 = q[:, 0].min() - m, q[:, 0].max() + m
@@ -396,7 +411,7 @@ def hero(who, t, cam):
         if who == 'samw' and shot == 'samw':
             j = D._shield_up(j)
         kw = who_of(who)
-        pl = Place(kw, Xf, Yf, s)
+        pl = Place(kw, Xf, Yf, s, who)
         if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:
             return
         look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
@@ -446,7 +461,7 @@ def doom(t):
         DD.shadow(img, c, x, z, lift)
         j, hy = D.pose_of('doom', t)
         kw = who_of('doom')
-        pl = Place(kw, Xf, Yf, s)
+        pl = Place(kw, Xf, Yf, s, 'doom')
         yaw = (c.yaw_of((x, 0, z), (0., -1.)) + 180) % 360 - 180
         look = float(np.clip(yaw if hy is None else (hy + 180) % 360 - 180, -60, 60)) / 34.
         make = lambda jj, tt: posed(kw, pl, jj, yaw, hy, face_ex({}, look), 'doom')
@@ -490,10 +505,10 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     who = sp['name']
     kw = who_of(who)
     s = float(np.mean(s))
-    pl = Place(kw, X, Y + 928 * s, s)
+    pl = Place(kw, X, Y + 928 * s, s, who)
     ex = face_ex(sp)
     if who != 'doom':
-        ex.update(smile=.9, jaw=.85 + .8 * ex.get('jaw', 0), wide=.7, pucker=.5 * ex.get('pucker', 0))     # screaming with joy, wider as the take is
+        ex.update(smile=.9, jaw=.85 + .6 * ex.get('jaw', 0), wide=.7, pucker=.5 * ex.get('pucker', 0))     # screaming with joy, wider as the take is
         ex.pop('close', None)
     ex.update(brow=1.6, lids=1.35, frown=0, worry=0, grin=1. if sp.get('mask_smile') else 0.)      # Doom's mask grins on the ride
     import dumbsday_v2_coaster as DC
@@ -586,7 +601,7 @@ def main():
             Image.fromarray(im).save(os.path.join(a[1], f't{t:.2f}.jpg'), quality=90)
             print(f'{t:.2f} {D.shot_of(t)} {sec:.1f} s', flush=True)
     elif a[0] == 'sheet':
-        r = [im for _, (im, _) in _many(SHEET_AT)]
+        r = [im for _, (im, _) in _many(SHEET_AT, n=3)]
         w, h = 432, 768
         o = Image.new('RGB', (6 * w, 2 * h))
         for i, im in enumerate(r):
