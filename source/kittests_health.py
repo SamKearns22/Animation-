@@ -785,6 +785,7 @@ def hook_text_edges_smooth():
     return bool(min(out) > .7), f'part see-through edge dots: {out[0]:.0%} small, {out[1]:.0%} full size (over 70%)'
 
 
+@test
 def flat_walk_towards_us_is_plain():
     """Sam, 23 Dec: "The walking forward is a bit too jolly and swaying". The walk is never exaggerated: walking towards us the head keeps within 10 cm of a straight
     path, the shoulders tilt under 7 degrees, no hand crosses the chest and the feet do not cross.
