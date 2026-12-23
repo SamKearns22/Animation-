@@ -32,6 +32,12 @@ SEAM = .190                                                     # how far below 
 LINE = .0030                                                    # the pen, metres
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
+KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
+              # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest
+
+
+def _kit(s, what):
+    return KIT.get(s.get('kit') or s['wear'], {}).get(what)
 
 
 # ------------------------------------------------------------------------------------------------ which drawing
@@ -232,6 +238,8 @@ def track(who, F, cam=0., view=None):
                 _lay_hand(out[a], sd, q[a - i])
             i = j
     _sway(out)
+    if out and out[0]['s'].get('cloth'):                                # someone whose cloth is his own (Doom's cloak)
+        out[0]['s']['cloth'](out)
     return out
 
 
@@ -625,7 +633,7 @@ def _torso(S, G):
         bare = S.poly(body(G, [(-n0, .47), (n0, .47), (n0, .512), (n0 + .02, .56), (-n0 - .02, .56), (-n0, .512)]))
     S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
     if not G['side']:
-        for d in W.DESIGN[s['wear']](s, n):
+        for d in W.DESIGN[s['wear']](s, n) if not _kit(s, 'paint') else ():
             if bool(d.get('back')) != (v == 'back') or d.get('hem') or 'c' in d and tuple(d['c']) in (s.get('sleeve'), s.get('robe')):
                 continue                                               # sleeves and a robe's fronts are pieces of their own
             cl = d.get('closed', 1)
@@ -643,6 +651,8 @@ def _torso(S, G):
                 S._ink(f, 0, 0, B.face_of(s).P['col']['shade'] if d['c'] == 'skin' else d['c'])
             if d.get('w'):
                 S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), d.get('col', INK), clip=m, closed=bool(cl))
+        if _kit(s, 'paint'):
+            _kit(s, 'paint')(S, G, m)
         for e in S.edge(m):
             S.stroke(e, 1, hide=bare, closed=True)
         if s['wear'] == 'robe':
@@ -688,6 +698,11 @@ def _seated_skirt(G, P, Q):
 
 def _side_clothes(S, G, m):
     """What shows of the clothes from the side, each garment its own drawing."""
+    if _kit(G['s'], 'paint'):
+        _kit(G['s'], 'paint')(S, G, m)
+        for e in S.edge(m):
+            S.stroke(e, 1, closed=True)
+        return _robe(S, G, m) if G['s']['wear'] == 'robe' else None
     {'two_piece': _side_suit, 'robe': _robe, 'armour': _side_armour, 'bomber': _side_bomber}[G['s']['wear']](S, G, m)
 
 
@@ -905,6 +920,8 @@ def _robe(S, G, m):
         f, b = (lambda y: _w(G, y)[1]), (lambda y: _w(G, y)[2])
         at = lambda p: body(G, np.array(p, float) * [g, 1])
         n = .0
+        if _kit(s, 'paint'):                                           # a coat: what is under it is the garment's own drawing
+            return _coat_side(S, G, m, P)
         tr = ((122, 34, 42), (206, 158, 62))
         ys = np.linspace(.345, .50, 9)                                  # shirt and tie above the jumper's striped neck
         fx = [f(min(y, .455)) for y in ys]
@@ -929,8 +946,20 @@ def _robe(S, G, m):
         top = m & S.poly(np.vstack([inn[inn[:, 1] > _on(G, .06)[0][1]], body(G, [(sg * .40, .06), (sg * .40, .56)])]))
         low = S.poly(np.vstack([inn[inn[:, 1] < _on(G, .09)[0][1]], [(inn[-1] + outr[-1]) / 2 - [0, .006 * k]], outr[::-1]]))
         S.shape(_close(top | low, .12 * k * S.px), r)
+    if _kit(s, 'paint'):
+        return
     x, y = .105 * s['wide'], .372
     S.shape(S.poly(body(G, _curve([(x - .013, y), (x - .013, y), (x + .013, y + .003), (x + .013, y + .003), (x + .012, y - .020), (x, y - .034), (x - .012, y - .021)]))), (150, 48, 52), .7, clip=m)
+
+
+def _coat_side(S, G, m, P):
+    """The near front of an open long coat, from the side."""
+    s, g, k = G['s'], G['face'], G['k']
+    f = lambda y: _w(G, y)[1]
+    at = lambda p: body(G, np.array(p, float) * [g, 1])
+    up = [(.030, .53), (f(.455) - .062, .490), (f(.42) - .058, .43), (f(.36) - .046, .36), (f(.25) - .036, .25), (f(.16) - .034, .16)]
+    q = m & S.poly(np.vstack([at(_curve(up, False)), at([(f(.10) - .034, .10), (f(.06) - .036, .04), (-.30, .04), (-.30, .56)])]))
+    S.shape(_close(q | S.poly(P['near']), .12 * k * S.px), s['robe'], soft=.012 * k * S.px)
 
 
 def _cape(S, G):
@@ -976,6 +1005,8 @@ def _neck_w(G):
 def _collar(S, G):
     """What stands round the neck: a shirt collar and tie knot, an open collar, a school shirt in a robe, or a jacket's stand collar."""
     s, v, g = G['s'], G['view'], G['face']
+    if _kit(s, 'collar'):
+        return _kit(s, 'collar')(S, G)
     if s['wear'] == 'armour':
         return
     n = _neck_w(G)
@@ -1043,9 +1074,9 @@ def _arm(S, G, sd):
     skin = dk(B.face_of(s).P['col']['skin'], .5 + .5 * f)
     wear = s['wear']
     base = skin if wear == 'armour' else dk(s['robe'] if wear == 'robe' else s.get('sleeve', s['top']), f)
-    own = wear in ('armour', 'bomber')                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
+    own = wear in ('armour', 'bomber') or bool(_kit(s, 'own'))                                 # a sleeve of another colour than the chest: its rounded top shows on the shoulder
     S.shape(S.disc(G['hand' + sd], r), skin)
-    if wear in ('two_piece', 'robe'):
+    if wear in ('two_piece', 'robe') and not _kit(s, 'paint'):
         S.shape(S.tube([Wr - fa * .03 * k, Wr + fa * .012 * k], np.array([.037, .038]) * k * (.4 + .6 * lk), start=False), dk(s['shirt'] if wear == 'two_piece' else s['top'], f), .85)
     o = np.zeros(2)
     if not G['side']:
@@ -1095,7 +1126,7 @@ def _arm(S, G, sd):
         elif B.unit(E - Sh)[1] < -.6:                                   # an arm that hangs leaves the lapel beside it showing
             keep = S.im.copy()
             S.shape(m, base, hide=hide | band | inside)
-            own_ = (hide & cv2.erode(G['torso'], e)) > 0
+            own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
             S.im[own_] = keep[own_]
         else:
             S.shape(m, base, hide=hide | band | inside)
@@ -1124,6 +1155,10 @@ def _arm(S, G, sd):
         S.shape(S.tube([Wr - fa * .036 * k, Wr + fa * .002 * k], np.array([.047, .044]) * k * lk, start=False), dk(s['top'], .8), .9)
         if G['view'] != 'back' and not far:
             _badge(S, G, sd, Sh, path, rr, m)
+    if _kit(s, 'arm'):
+        _kit(s, 'arm')(S, G, sd, path, rr, m)
+    if _kit(s, 'held'):
+        _kit(s, 'held')(S, G, sd)
 
 
 _BADGES = {}
@@ -1403,6 +1438,8 @@ def _hair_over(S, G, lay, *arms):
 
 def person(S, G):
     """The whole person, back to front."""
+    if G['s'].get('draw'):                                          # someone drawn by his own file (Doom: blocks_dd_d)
+        return G['s']['draw'](S, G)
     v = G['view']
     a = VIEWS[v]
     B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing
