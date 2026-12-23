@@ -127,10 +127,10 @@ def flat(who, f, p):
         J = B.joints(who, F2)
     s, k = J['s'], J['k']
     side = v in ('right', 'left')
-    tip = 0. if side else TIP
+    tip = 0. if side else f.get('tip', TIP)                          # f['tip']: someone sat facing us is seen from a little higher, so that his lap shows (blocks_crowd.seats)
     z0 = J['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
-    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
+    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
@@ -290,7 +290,7 @@ def _sway(out, fps=24.):
 def _limb(G, sd, a, b, c, l1, l2, leg):
     """The middle joint and the end of a limb in the picture. Bones keep their length seen from the side; front on, one that points at us is drawn shorter,
     never longer (guides/figure-rig.md 3)."""
-    J, tip, z0 = G['J'], 0. if G['side'] else TIP, G['J']['P'][2]
+    J, tip, z0 = G['J'], G['tip'], G['J']['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
@@ -518,6 +518,8 @@ def _legs(S, G, sides):
             r, end = [.100, .100, .088, .073, .069, .067, .062, .060, .061], A + (K - A) * .02
         else:
             r, end = [.084, .085, .079, .069, .066, .065, .061, .060, .062], A + (K - A) * .02
+            if G['tip'] > TIP and G.get('sat', 0) > .3:                 # his lap shows: the knee, nearest us, runs down into the shin with no bulge
+                r = [.084, .085, .085, .082, .076, .070, .063, .060, .062]
         end = A - B.unit(A - K) * .012 * k
         path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
@@ -569,7 +571,8 @@ def _knee(S, G, K, A, lk, m):
     """Sat facing us: two short creases where the cloth turns down over the knee, one from each side, never a ring."""
     k, d = G['k'], B.unit(A - K)
     n = np.array([-d[1], d[0]])
-    for q, L in ((1, .052), (-1, .040)):
+    more = 1.35 if G['tip'] > TIP else 1.                            # his lap shows: the turn of the knee is told more plainly
+    for q, L in ((1, .052 * more), (-1, .040 * more)):
         a = K + d * (.074 if q > 0 else .062) * k * lk + n * q * .084 * k * lk
         S.line([a - n * q * u * L * k + d * (.016 * u * (2 - u)) * k for u in np.linspace(0, 1, 7)], .8, clip=m)
 
@@ -624,7 +627,7 @@ HEM = (.034, .012)                                               # how far a tro
 def _foot(G, sd):
     """Any spot of a shoe laid into the picture: at(out, up from the sole, ahead of the ankle), metres of a size-1 body. The toes bend at the ball: rolled up on it they stay flat on the floor."""
     J, k, s = G['J'], G['k'], G['s']
-    tip, z0 = 0. if G['side'] else TIP, J['P'][2]
+    tip, z0 = G['tip'], J['P'][2]
     R = J['F']['R'][B.B['foot' + sd]]
     an, ball = J['an' + sd], J['ball' + sd]
     drop = s['ankle'] + s.get('heel', 0)
@@ -699,7 +702,7 @@ def _shoe(S, G, sd, col, sole=None, leg=None):
     ring = lambda y, f=(1, 1, 1), z=(-1, 1): np.array([at(x * f[0], y, float(np.clip(u, *z)) * f[2]) for x, u in _curve(SOLE)[::3]])
     hull = lambda *r: cv2.convexHull(np.vstack(r).astype(np.float32))[:, 0]
     foot = [ring(WELT), ring(.040, (.92, 1, .97)), ring(.060, (.80, 1, 1), (-.074, .135)), ring(.082, (.80, 1, 1), (-.070, .085)), ring(.112, (.90, 1, 1), (-.058, .045))]
-    under = -float(at.up @ np.array([0, TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
+    under = -float(at.up @ np.array([0, G['tip'] or TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
     M = S.poly(hull(ring(0), *foot))
     S.shape(M, sole)
     F = join(S.poly(hull(*foot)))
