@@ -14,3 +14,6 @@ Okay it looks like C2 is doing it, never mind.
 
 Do you also need to work on location/acting/effects before animatic?
 
+### 2026-12-23T14:58:04
+Y
+

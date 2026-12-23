@@ -4,13 +4,14 @@
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 38 (flat 2D, front on; built front, side, back), 41 (hands: plain circles), 30 (a note given twice), 105 (a fix is checked by its own detector)
 - **Done (chats 1 to 4):** all seven people and The Patriot bare-faced as flat drawings, front, side, back, in proportion (size 1, Sam's pick). Earlier handovers: notes/archive/body-kit-handovers.md.
-- **Done (chat 5, 23 Dec): the arm seam (Notes row 7)**, in the tool for everyone: the inner line stops 36% down the upper arm and bends out (`SEAM`, `_armhole`), the shoulder is one curve (`_shoulder`), nothing paints over collar, neck or hair (`_kept`). Looked at in ten poses, all eight people. Kittest `flat_sleeve_seam_stops_low`. **Sam has not yet been asked for his Y to it.**
+- **Done (chat 5, 23 Dec): the arm seam (Notes row 7)**, in the tool for everyone: the inner line stops 36% down the upper arm and bends out (`SEAM`, `_armhole`), the shoulder is one curve (`_shoulder`), nothing paints over collar, neck or hair (`_kept`). Looked at in ten poses, all eight people. Kittest `flat_sleeve_seam_stops_low`. 
 - **Sam's pick (23 Dec): the thinnest line**, "Thinnest is superior by far": `blocks_flat.PEN = .5`, bodies and faces. With it, as in the picture he picked: fine forehead lines show, and glasses frames are finer.
-- **Drawn with both:** the sheet of all seven (notes/learn/body-kit/seven-flat.jpg) and arms before and now (burnham-arms.jpg). **NOT drawn: the clip of all seven.** Single clip pictures looked clean; a check for twinkling at the suit pockets (light specks, four pictures in a row of shot 2) was drawn but NOT looked at: do that first.
-- **Next: the clip (`sevenclip.py OUT.mp4`, about 15 minutes, report 25, 50, 75%), then arms, sheet and clip to Sam for his Y.** No stage 5 before it.
+- **Sam on the arms (23 Dec): "Y for now."** The twinkle on dark suits is fixed in source/house_look.py (no light edge between dark cloth and the same dark cloth).
+- **The clip of all seven is drawn and sent (animations/body-kit-seven.mp4, 14 s), waits for his Y.** Its clipping check could not run (no cover drawing in sevenclip.py); looked at by eye.
+- **Dumbsday's heroes are being built in parallel chats** (notes/dumbsday-flat-plan.md: A, B, C2, D, E; each reports to chat 6, session_01J1JB7WNBJK5gTzxY3Y1c1t). Sam picked 2: no deadline, no final with the old people. **Next:** gather them, one sheet of all ten and Doom beside today's for his Y, then the animatic.
 - **Order (Sam, 23 Dec: "1."):** only what Dumbsday V2 needs, then its prompt, then the rest of the kit. The list: "What Dumbsday V2 needs", below.
 - **Not yet flat (learn first):** a fast spin, a stagger, a stumble, rising from a chair facing us, arms folded or to the face, props in a hand; a cape or robe in a fall, a lie-down or a fight.
-- **Another account may carry on (Sam, 23 Dec):** its handover is notes/body-kit-handover-other-account.md. One account at a time on this job.
+- The handover for another account (notes/body-kit-handover-other-account.md) is not in use: Sam chose this account.
 - **Read:** guides/job-packs.md "A tool job"; this page; the MAP of blocks_flat.py. **Open rule requests:** none
 - **For Claude:** `blocks_flat.track(who, F, cam, view)` then `person(Sheet, G)`; notes/learn/body-kit: `sevenclip.py OUT.jpg|OUT.mp4|OUT.jpg shot:picture`, `zoom.py OUT.jpg who:move:picture:view:cy:tall` (or `who:view:cy:tall`), `flatarms.py OUT.jpg [WHO]`, `pens.py OUT.jpg WHO,.. PEN,..`; they write to /tmp/bk (make it first). People `blocks_body.SEVEN`, `BARE`. A new garment: a WEAR row, its DESIGN in blocks_wear, a `_side_` drawing and, if long, `_skirt`.
 
@@ -23,6 +24,8 @@
 6. Ending 1, the prompt, sent to Sam. The robots are V2's own drawings: ask Sam only if they look wrong beside the new people.
 
 ## Sam's words (the brief)
+- **23 Dec, 14:55, to chat 5: "Try to open a Mystique/Nightcrawler chat again, or check that one is active, as the first one you opened refused to draw the character. All other characters are being drawn without compunction. The agent won't be argued with and refuses."** Checked: chat C2 was already active and drawing Yelena, the other two next.
+- 23 Dec, 14:36, to chat 5, quoting chat 4 and asking if it is still the plan: "The previous chat said: Done: Your 1 is saved, and I've passed it to the next chat. Dumbsday's needs come first: its heroes' builds, capes, moves and fights. Then you get the prompt to paste, after about 4 to 5 chats. Is this what you're doing now?" Answered: yes; no fights are in the agreed shots.
 - **23 Dec, 14:52, to chat 5: "2"** = Dumbsday waits for the new flat look and is posted when it is right, probably not tonight; no final of V2 with the old people.
 - **23 Dec, to chat 5, on the arms: "Y for now."** Who carries on: this account, not the other one.
 - **23 Dec, 14:35, to chat 5: "Feel free to open multiple Opus High chats to speed up remaining work as I want to post Dumbsday tonight before 5pm."** So the Dumbsday part is split over parallel chats: notes/dumbsday-flat-plan.md.
