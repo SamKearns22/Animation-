@@ -200,20 +200,42 @@ def neck_never_over_the_jacket():
 
 @test
 def side_jaw_has_a_corner():
-    """Sam's note 20 and Y (21 Dec, every turned head): side on, the skull's base curves into the neck and the jaw has
-    a corner below the ear, its underside running forward to the chin (it ran from behind the ear to the chin in one
-    slant: a long hanging jaw). The standard head's back line is steep from the nape to JAW_ANGLE and at least 1.4
-    times flatter from there to the chin; the tipped neck's back rises to the nape (views_d.TIP_NAPE, under 0.7)."""
+    """Sam's note 20 (21 Dec) and Patriot Christmas notes 6 and 8 (23 Dec: "the head shape is not 100% right"), every turned
+    head: side on, the jaw has a corner just under and in front of the ear's lobe (its back edge steep, its underside at
+    least 1.4 times flatter, running to the chin), and the whole skull keeps the measures of two men photographed side on
+    and front on (notes/learn/back-head/refs 06, 07): brow to the back 1.15 to 1.35 face heights, the forehead leaning back
+    8 to 16 degrees, fullest between the forehead's top and the eyes, the neck over 0.45 of the head's depth. The head
+    before (1.06 deep, 25 degrees, a neck of 0.37) fails."""
+    import math
     import turnhead as TH
     import views as V
-    b = TH.TEMPLATE['back']
-    z = lambda v: TH._interp(b, v)
-    va, vc = TH.JAW_ANGLE[0], b[-1][0]
-    ramus = (z(va) - z(TH.NAPE_V + 0.05)) / (va - TH.NAPE_V - 0.05)        # dz per dv: lower is steeper
-    under = (z(vc) - z(va)) / (vc - va)
+
+    def shape(front, back, neck, jaw):
+        z = lambda t, v: TH._interp(t, v)                                              # noqa: E731
+        depth = z(front, .265) - z(back, .12)
+        lean = math.degrees(math.atan2(z(front, .24) - z(front, -.02), .26))
+        full = min(back, key=lambda q: q[1])[0]
+        out = []
+        if not 1.15 <= depth <= 1.35:
+            out.append('depth %.2f' % depth)
+        if not 8 <= lean <= 16:
+            out.append('forehead leans %.0f' % lean)
+        if not 0.0 <= full <= .32:
+            out.append('fullest at %.2f' % full)
+        if (neck[1] - neck[0]) / TH.H < .45 * depth:
+            out.append('neck %.2f of the head' % ((neck[1] - neck[0]) / TH.H / depth))
+        if jaw:
+            va, za = TH.JAW_ANGLE
+            ramus = (za - jaw[0][1]) / (va - jaw[0][0])                                 # dz per dv: lower is steeper
+            under = (z(back, back[-1][0]) - z(back, va)) / (back[-1][0] - va)
+            if under < 1.4 * ramus or not 0.0 <= za <= .2:
+                out.append('no corner: back edge %.2f, underside %.2f' % (ramus, under))
+        return out
+    T = TH.TEMPLATE
+    now = shape(T['front'], T['back'], TH.NECK['side'], TH.JAW_BACK)
+    old = shape([(-.1, .37), (0.0, .42), (.15, .46), (.265, .495), (.34, .445)], [(0.0, -.55), (.15, -.57), (.3, -.56), (1.06, .31)], (-44, 24), None)
     nape = V.TIP_NAPE if hasattr(V, 'TIP_NAPE') else __import__('views_d').TIP_NAPE
-    ok = under >= 1.4 * ramus and nape < 0.7 and TH.NECK['side'][0] <= -40
-    return ok, f'back line dz/dv: nape to jaw corner {ramus:.2f}, corner to chin {under:.2f}; neck back to v {nape}'
+    return not now and len(old) >= 2 and nape < 0.7, f'now: {now or "as the photos"}; the head before: {old}'
 
 
 @test
