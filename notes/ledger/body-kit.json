@@ -5,75 +5,78 @@
   {
    "date": "2026-12-23",
    "chat": "783d7c50",
-   "stage": "auto",
+   "stage": "process",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.27,
-   "src": "estimate",
+   "cost": 1.55,
+   "src": "app",
    "sid": "session_01J1JB7WbhPpjqAtSMinPNNP",
-   "steps": 31,
-   "hist_k": 273,
+   "steps": 57,
+   "hist_k": 395,
    "kinds": {
-    "tool search": 23.2,
-    "whole-file .py read": 6.7,
-    "renders": 12.4,
-    "pictures": 6.0,
-    "reading chat records": 0.3,
-    "reading kit code": 1.4,
-    "small shell commands (listing, moving, copying)": 0.7,
-    "app tools (chats, files sent)": 0.4,
-    "Claude's words (thinking and writing)": 34.4,
-    "start-up reading": 10.3,
-    "messages and reminders": 4.2
+    "tool search": 21.4,
+    "whole-file .py read": 3.7,
+    "page.py": 0.2,
+    "renders": 15.7,
+    "pictures": 8.0,
+    "reading chat records": 0.5,
+    "reading kit code": 0.9,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 36.8,
+    "start-up reading": 6.9,
+    "messages and reminders": 4.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 28,
+    "tool search": 46,
     "whole-file .py read": 4,
-    "page.py": 0,
+    "page.py": 1,
     "routine": 0,
-    "renders": 7,
-    "pictures": 13,
-    "other": 8
+    "renders": 13,
+    "pictures": 24,
+    "other": 13
    },
    "split": {
-    "usd": 4.635,
-    "total": 4.635,
+    "usd": 8.6317,
+    "total": 8.6317,
     "floor_k": 46,
     "blocks": {
-     "new writes": 39.3,
-     "Claude's words": 31.4,
-     "carried history": 16.0,
-     "start-up floor": 13.3
+     "Claude's words": 34.1,
+     "new writes": 32.4,
+     "carried history": 23.9,
+     "start-up floor": 9.6
     },
     "origins": {
-     "Claude's words": 44.3,
-     "result: tool search": 25.8,
-     "start-up floor": 13.3,
-     "result: pictures": 7.9,
-     "messages and reminders": 5.4,
-     "result: other": 1.7,
-     "result: renders": 1.3,
+     "Claude's words": 51.2,
+     "result: tool search": 21.3,
+     "start-up floor": 9.6,
+     "result: pictures": 8.8,
+     "messages and reminders": 6.4,
+     "result: other": 1.4,
+     "result: renders": 1.1,
      "result: whole-file .py read": 0.3
     },
     "named": {
-     "thinking": 23.4,
-     "reading kit code": 20.9,
-     "writing code": 15.5,
-     "start-up reading (rules, tools, first files)": 13.3,
-     "looking at pictures": 7.9,
-     "commands": 4.7,
-     "our hooks (start-up, checks after each step)": 4.4,
-     "reading notes": 3.1,
-     "renders": 2.8,
-     "small shell commands (listing, moving, copying)": 1.2,
-     "messages to Sam": 0.6,
+     "writing code": 26.8,
+     "thinking": 19.5,
+     "reading kit code": 16.4,
+     "start-up reading (rules, tools, first files)": 9.6,
+     "looking at pictures": 8.8,
+     "our hooks (start-up, checks after each step)": 5.1,
+     "commands": 4.1,
+     "reading notes": 2.5,
+     "renders": 2.2,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "the app's notices and reminders": 0.8,
+     "messages to Sam": 0.7,
+     "running checks and tools": 0.6,
      "reading guides": 0.6,
-     "the app's notices and reminders": 0.5,
-     "background-job notices": 0.5,
-     "reading chat records": 0.2,
+     "background-job notices": 0.4,
+     "start-up and handover tools": 0.3,
+     "reading chat records": 0.3,
      "app tools (chats, files sent)": 0.2,
      "git and saving": 0.1
     },
@@ -87,77 +90,77 @@
      [
       "source/blocks_body.py",
       16.3,
-      0.2008
+      0.2768
      ],
      [
       "source/blocks_face.py",
       15.8,
-      0.1957
+      0.2699
      ],
      [
       "/tmp/patbare.png",
       3.2,
-      0.0351
+      0.0501
      ],
      [
       "source/patriots5_cast.py",
       2.7,
-      0.0325
+      0.0453
      ],
      [
       "notes/body-kit.md",
       2.4,
-      0.0314
+      0.0426
      ],
      [
       "notes/blocks-body.md",
       2.4,
-      0.0301
+      0.0412
      ],
      [
       "source/blocks_engine.c",
       2.2,
-      0.0271
+      0.0374
      ],
      [
       "/tmp/pat5.jpg",
       1.7,
-      0.0201
+      0.0282
      ],
      [
       "notes/blocks/faces/7-house-style-six.jpg",
       1.6,
-      0.0191
+      0.0266
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0186
+      0.026
      ],
      [
       "/tmp/pfs.jpg",
       1.6,
-      0.0171
+      0.0246
      ],
      [
       "guides/kit-catalogue.md",
       1.2,
-      0.0133
+      0.019
      ],
      [
       "source/blocks_look.py",
       0.7,
-      0.0081
+      0.0114
      ],
      [
       "notes/blocks/body/7-nine-people-turning.jpg",
       0.2,
-      0.0019
+      0.0027
      ],
      [
       "notes/blocks-faces.md",
       0.0,
-      0.0003
+      0.0004
      ]
     ],
     "base_pct": 5.4
@@ -435,7 +438,9 @@
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 5.66,
+   "account": "B"
   }
  ],
  "checks": {}
