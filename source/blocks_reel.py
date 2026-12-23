@@ -424,7 +424,7 @@ def sequence_ball():
 def walking(yaw, who='tom', name='walk'):
     w = ahead(move(name))
     c = w.cut(.3, 2.5)
-    m = join(c, c, .3).turn(yaw).place(0, 0).push(1.12, win=1.6)
+    m = join(c, c, .3).turn(yaw).place(0, 0).plain()
     return dict(who=who, m=m.mood([(0, dict(mc=.08))]), tall=2.2, yaw=0, travel=True)
 
 
