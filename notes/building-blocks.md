@@ -34,7 +34,7 @@ Sam was told about 15 to 22% in all. A job at the top of its range finishes the 
 Each job writes `notes/blocks/results-JOB.md` in plain words for someone who has never seen the project: what was tried, what worked, what did not, what it cost,
 what it would replace, your pick; then the list of pictures and clips to show, in order. Then it adds its line here:
 - A: not finished
-- B: not finished
+- B: finished, 23 Dec (notes/blocks/results-B.md): worked; three of four named cold, all four first in the line-up; Meloni is the weak one
 - C: not finished
 
 The job that finishes LAST (fetch the main line first; all three lines say finished) sends one message with `send_message` to session_01J1JB7VvfPHvUqvGFaBh4NT:
