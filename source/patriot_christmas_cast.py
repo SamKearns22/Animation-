@@ -55,6 +55,7 @@ def who(name, **face):
     if name == 'patriot':
         import patriots5_cast as P5
         sp, j = P5.patriot()
+        sp['poppy_true'] = True                       # it stays on his left breast whichever way he turns
         sp.update(P.BODY_SPEC)                        # seated legs from the kit's one solid seat (the only route for new films)
     else:
         sp, j = dict(_C[name]), None

@@ -1,0 +1,21 @@
+The solid room: patriot-christmas 0.00-5.25 s, 22 frames at 12 a second
+  THROUGH: RAN on 22 frames of 22; 96 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 22 frames of 22
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 19 frames of 22
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 22 frames of 22
+  DEPTH: dad1 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 14 frames)
+  DEPTH: dad2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 11 frames)
+  DEPTH: dad3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 12 frames)
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 100 cm (worst 100 cm, 5 frames)
+  DEPTH: kid1 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 13 frames)
+  DEPTH: kid2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 12 frames)
+  DEPTH: kid3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 9 frames)
+  DEPTH: kid4 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 13 frames)
+  DEPTH: kid5 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 9 frames)
+  DEPTH: mum1 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 14 frames)
+  DEPTH: mum2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 14 frames)
+  DEPTH: mum3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 8 frames)
+  DEPTH: patriot placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 22 frames)
+  2.25-2.25 s  LAYER    patriot armR is drawn over dad1 handR, who stands nearer the camera  [world-01.jpg]
