@@ -187,7 +187,7 @@ def _skirt(G):
     else:
         w0 = FL._w(G, .0)[0]
         hx = max(w0 + .050, max(abs(x - sw * .3) for x in legs) + .080 * lk, *[abs(G['kn' + sd][0] - c0[0]) / k * sat + .100 * lk for sd in 'LR'])
-        kn = sat * (max(abs(G['kn' + sd][0] - c0[0]) for sd in 'LR') / k + .114 * lk) * np.clip(u / .26, 0, 1) ** .6      # sat facing us the cloth goes round the knees
+        kn = sat * (max(abs(G['kn' + sd][0] - c0[0]) for sd in 'LR') / k + .112 * lk) * np.clip(u / .09, 0, 1)      # sat facing us the cloth goes round the knees
         side = lambda sg: np.stack([c0[0] + k * (sg * np.maximum(w0 + .004 + (hx - w0) * u ** 1.1, kn) + sw * u ** 1.4), Y(u)], 1)
         l, r = [np.vstack([body(G, [(sg * FL._w(G, y0)[0], y0)]), side(sg)]) for sg in (-1, 1)]
     e = np.linspace(.08, .92, 9)[:, None]
