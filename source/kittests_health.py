@@ -777,6 +777,44 @@ def flat_walk_towards_us_is_plain():
 
 
 @test
+def flat_ankle_joins_leg_and_foot():
+    """Sam, 23 Dec: "The ankle area connecting the leg and foot needs work". In every picture of the walk, front, side and back: the trouser end hangs over the shoe (over 2 cm past the
+    ankle), leg and shoe are one joined piece with no paper between, the shoe has a drawn sole, and a tall boot is one shape with no trouser end inside it. The old square end is caught."""
+    import blocks_flat as FL
+    import blocks_reel as RL
+    import cv2
+    import numpy as np
+
+    def measure(who, view):
+        G = FL.track(who, RL.ready('walk_front', who)[3], view=view)
+        s, low = G[0]['s'], []
+        for g in G[::12]:
+            for sd in 'LR':
+                S = FL.Sheet((200, 200), (g['an' + sd][0], g['an' + sd][1]), 380, bg=(222, 214, 200), ss=1)
+                got, real = [], S.shape
+                S.shape = lambda m, col, *a, **w: (got.append((m.copy(), tuple(col))), real(m, col, *a, **w))[1]
+                FL._legs(S, g, sd)
+                d = FL.B.unit(g['an' + sd] - g['kn' + sd])
+                part = lambda c: sum(((m > 0) for m, q in got if q == tuple(c)), np.zeros((S.H, S.W), bool))
+                leg, shoe, sole = part(FL.dk(s['legs'], 1)), part(FL.dk(s['shoe'], 1)), part(FL._sole_col(s['shoe']))
+                y, x = np.nonzero(leg)
+                v = np.stack([(x - S.W / 2) / S.px, -(y - S.H / 2) / S.px], 1)
+                hang = float((v[np.abs(v @ [-d[1], d[0]]) < .02] @ d).max()) / g['k']
+                pieces = cv2.connectedComponents((leg | shoe | sole).astype(np.uint8))[0] - 1
+                low.append((hang, pieces, int(sole.sum())))
+        return min(q[0] for q in low), max(q[0] for q in low), max(q[1] for q in low), min(q[2] for q in low)
+    new = {(w, v): measure(w, v) for w, v in (('farage', 'front'), ('farage', 'right'), ('farage', 'back'), ('badenoch', 'right'))}
+    boot = measure('thor', 'front')
+    keep, FL.HEM = FL.HEM, (.012, 0.)
+    try:
+        old = measure('farage', 'front')
+    finally:
+        FL.HEM = keep
+    ok = all(q[0] > .02 and q[2] == 1 and q[3] > 20 for q in new.values()) and boot[1] < 0 and boot[2] == 1 and old[0] < .02
+    return ok, f'trouser end hangs {min(q[0] for q in new.values()) * 100:.1f} cm or more over the shoe (over 2; the old one {old[0] * 100:.1f}), leg and shoe in one piece, sole always drawn; Thor\'s boot top to toe in one, trouser ending {-boot[1] * 100:.0f} cm above it'
+
+
+@test
 def flat_people_dressed_and_in_proportion():
     """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
     "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,
