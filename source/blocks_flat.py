@@ -62,6 +62,9 @@ def plan(who, F, cam=0., view=None, least=6):
     n = len(F)
     ch = np.unwrap([rad(_yaw(f['R'][B.B['pelvis']]) * .5 + (_yaw(f['R'][B.B['pelvis']]) + wrap(_yaw(f['R'][B.B['chest']]) - _yaw(f['R'][B.B['pelvis']]))) * .5) for f in F])
     ch = np.degrees(ch) - cam
+    sq = [f.get('sq') for f in F]                                   # blocks_acts: a body that tips right over says itself which way it faces (its own turn cannot be read off a back that lies level)
+    if None not in sq:
+        ch = np.array(sq, float) - cam
     V, w = [], None
     X = np.array([f['root'] for f in F], float)
     for i, a in enumerate(ch):
@@ -90,7 +93,7 @@ def plan(who, F, cam=0., view=None, least=6):
         P = np.mean([f['root'] for f in F[i:j]], 0)
         h = None
         for q in range(i, j):
-            hy = wrap(_yaw(F[q]['R'][B.B['head']]) - np.degrees(rad(ch[q])) - cam)
+            hy = wrap(_yaw(F[q]['R'][B.B['head']]) - np.degrees(rad(ch[q])) - cam) if None in sq else 0.
             h = 0 if abs(hy) < (62 if h in (0, None) else 38) else 90 * int(np.sign(hy))
             dv = ch[q] - mid                                       # turning on the spot, the drawing stays square until the next one takes over
             out[q] = dict(view=V[i], turn=a - mid - cam - (dv - float(np.clip(dv, -14, 14))), pivot=P, head=h, look=float(np.clip(hy / 40, -1, 1)) if h == 0 else 0.)
@@ -111,7 +114,7 @@ def flat(who, f, p):
     F2 = dict(f, R=np.einsum('ij,njk->nik', T, f['R']), root=T @ (np.asarray(f['root'], float) - p['pivot']) * [1, 1, 1] + p['pivot'])
     J = B.joints(who, F2)
     st = J['s'].get('stoop')
-    if st:                                                           # an older back: the chest leans forward a little and the head is held up in front of it
+    if st and f.get('sq') is None:                                   # an older back: the chest leans forward a little and the head is held up in front of it
         R = F2['R'] = np.array(F2['R'])
         c = B.B['chest']
         c0 = R[c].copy()
@@ -126,7 +129,7 @@ def flat(who, f, p):
     tip = 0. if side else TIP
     z0 = J['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
-    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p)
+    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
@@ -159,7 +162,7 @@ def flat(who, f, p):
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
     G['near'] = 'L' if v == 'left' else 'R'
     for sd in 'LR':
-        G['lap' + sd] = _lap(G, sd)
+        G['lap' + sd] = _lap(G, sd) if not G['act'] else np.zeros(2)       # blocks_acts puts its hands itself
     if f.get('arms'):                                              # a hand put somewhere by name: folded, at the chin, on a desk (blocks_poses)
         import blocks_poses
         blocks_poses.lay(G, f['arms'])
@@ -299,6 +302,8 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
         q *= (1 if q[0] * G['face'] > 0 else -1) * (1 if leg else -1)
         if not leg and abs(q[0]) < .5:                             # an arm held out level: the elbow hangs
             q = np.array([-u[1], u[0]]) * (-1 if u[0] > 0 else 1)
+        if G['act'] and abs((m - A) @ q) > .010 * G['k']:            # an act says itself which way a knee or elbow bends (sat on the floor with the knees up, a hand pushed in under the chest)
+            q = q * (1 if (m - A) @ q > 0 else -1)
         h = math.sqrt(max(0., l1 * l1 - x * x))
         return A + u * x + q * h, (A + u * n if not leg else e)
     lo = .30 if leg else .40
@@ -523,11 +528,11 @@ def _legs(S, G, sides):
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
             g, un = G['face'], _under(s) * k                           # his seat, on the chair when he sits
             yb = H[1] - un                                             # what rests on a seat is flat along it, and settles there over a few pictures
-            w = float(np.clip((.18 * k - abs((K - H)[1])) / (.09 * k), 0, 1))
+            w = float(np.clip((.18 * k - abs((K - H)[1])) / (.09 * k), 0, 1)) * (not G['act'])
             kb = K[1] - .070 * k * lk
-            tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, .034 * k
+            tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, (.034 if not G['act'] else .078) * k      # in the air his seat is round, no chair's corner
             ring = lambda c, r: np.asarray(c) + r * np.stack([np.cos(tt), np.sin(tt)], 1)
-            far_ = H[0] - max(.112, _w(G, 0.)[2] - .034) * k * g           # his seat is as deep as what he wears over it: no gap between the shirt and the chair, whatever his build
+            far_ = H[0] - (max(.112, _w(G, 0.)[2] - .034) * k - (r1 - .034 * k)) * g           # his seat is as deep as what he wears over it: no gap between the shirt and the chair, whatever his build
             S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
             if w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
@@ -789,6 +794,18 @@ def _torso(S, G):
         o_ = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2))
         low = S.poly([c_ - ax_ * .6 * k, c_ + ax_ * .6 * k, c_ + ax_ * .6 * k - up_ * .5 * k, c_ - ax_ * .6 * k - up_ * .5 * k])
         m = np.where(low > 0, o_, m)
+    if G['act'] and G['side'] and s['wear'] != 'robe':                  # folded over his own thigh (crouched, kneeling): the thigh lies over the shirt, no tail hangs down past it
+        H_, K_ = G['hip' + G['near']], G['kn' + G['near']]
+        c_, ax_, up_ = _on(G, .10)
+        th_ = B.unit(K_ - H_)
+        w_ = float(np.clip((th_ @ up_ + .25) / .35, 0, 1))
+        if w_ > 0:
+            lk_ = (.35 + .65 * s['limb']) * s.get('thighs', 1.)
+            z_ = np.linspace(H_ + th_ * .10 * k, K_, 14)
+            cut = m & ~S.tube(z_, np.linspace(.070, .076, 14) * k * lk_ * w_)
+            n_, lab, st_, _ = cv2.connectedComponentsWithStats((cut > 127).astype(np.uint8))
+            if n_ > 1:
+                m = np.where(lab == 1 + int(np.argmax(st_[1:, 4])), cut, 0).astype(m.dtype)
     if s['wear'] == 'robe' and v == 'back':
         m = m | S.poly(_skirt(G)['back'])
     bare = None

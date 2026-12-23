@@ -2467,6 +2467,49 @@ def house_style_first():
 
 
 @test
+def flat_acts_touch_what_they_should():
+    """Body kit stage 6, part 2 (Sam, 23 Dec: "lie, lean, kneel, crouch, stumble and recover, get up, climb, carry", all flat 2D, several builds). Nothing goes through the floor and nobody
+    floats above it; a foot that is down stays where it was put while the body moves over it; hands lie on the table. A pose lifted off the floor and one sunk in it are both caught."""
+    import blocks_acts as AC
+    import blocks_flat as FL
+    import numpy as np
+    who = ('m_average', 'm_heavy', 'm_older', 'w_pear', 'd_slim', 'girl_8')
+
+    def low(w, F, dy=0.):
+        """The lowest drawn ink of a picture, metres above the floor."""
+        G = AC.drawn(w, F[:1], 'right')[0]
+        S = FL.Sheet((560, 560), (G['J']['P'][0], .60 + dy), 200)
+        im = FL.person(S, G).done().astype(int)
+        y = np.flatnonzero((np.abs(im - im[2, 2]).sum(-1) > 40).any(1)).max()
+        return (280 - y) / 200 + .60 + dy
+    bad = []
+    for n in ('crouch', 'kneel', 'kneel2', 'fours', 'sit_floor', 'lie_back', 'lie_front', 'prop'):
+        for w in who if n in ('kneel', 'sit_floor', 'lie_back') else who[1:4:2]:
+            h = low(w, AC.act(n, w)['F'])
+            if not -.030 <= h <= .015:
+                bad.append(f'{n} {w} {h * 100:.1f} cm')
+    slid = {}
+    for n in ('crouch_down', 'kneel_down', 'get_up', 'climb_wall', 'pick_up', 'stumble'):
+        for w in ('m_average', 'm_heavy', 'girl_8'):
+            F = AC.act(n, w)['F']
+            J = [FL.B.joints(w, f) for f in F]
+            worst = 0.
+            for sd in 'LR':
+                b, a = np.array([j['ball' + sd] for j in J]), np.array([j['heel' + sd] for j in J])
+                on = (b[:, 1] < .012) & (a[:, 1] < .012)                  # flat on the floor in two pictures running: it may not travel
+                d = np.abs(np.diff(b[:, 0]))
+                worst = max(worst, float(d[on[1:] & on[:-1]].max(initial=0)))
+            slid[n, w] = worst
+    skid = {k: round(v * 100, 1) for k, v in slid.items() if v > .02}
+    G = AC.drawn('m_older', AC.act('lean_table', 'm_older')['F'], 'right')[0]
+    hand = G['handR'][1] - FL.B.hand_r(G['s']) * G['k'] - .76
+    F = AC.act('kneel', 'm_average')['F'][:1]
+    off = [dict(f, root=f['root'] + [0, d, 0]) for f in F for d in (.12, -.05)]                # (in the air the toes point down, so a small lift hardly shows)
+    caught = low('m_average', off[:1]) > .015 and low('m_average', off[1:]) < -.030
+    return not bad and not skid and abs(hand) < .012 and caught, f'off the floor or through it: {bad or "none"}; a planted foot sliding (cm a picture): {skid or "none"}; hands {hand * 100:.1f} cm over the table; lifted and sunk caught: {caught}'
+
+
+@test
 def flat_people_sit_on_the_seat():
     """Body kit stage 6 (Sam, 23 Dec). Sat side on, no build shows paper between shirt, seat and chair (the white slit on the pear and older builds); sat facing us each leg is ONE shape, never a round knee laid
     on a shin (Sam, 25 Nov: "No bum/circular knees"); nobody's feet go through the floor, and a small child's hang off a bench."""

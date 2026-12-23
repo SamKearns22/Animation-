@@ -270,6 +270,8 @@ def cloth(S, G):
             c_ = cv2.morphologyEx(c_, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2)) & S.poly([(H[0] - .6 * k, FL.body(G, [(0, .06)])[0][1]), (H[0] + .6 * k, FL.body(G, [(0, .06)])[0][1]), (H[0] + .6 * k, yb_ - .003 * k), (H[0] - .6 * k, yb_ - .003 * k)])
             m = np.where((behind > 0) & (c_ > 0), 255, m).astype(np.uint8)
     m = FL._close(m, .012 * k * S.px)
+    if G.get('act'):                                                   # down on the floor the cloth lies on it, never through it
+        m[max(0, int(S.pt((0., .002))[1] * m.shape[0] / S.H)):] = 0
     edge = None
     if not c.get('tuck', True):
         edge = None
@@ -296,7 +298,7 @@ def cloth(S, G):
 def _at_y(leg, y, sg):
     """The edge of a leg (sg: 1 its right, -1 its left) at one height in the picture."""
     p, r, u = leg
-    j = int(np.argmin(p[:, 1])) + 1
+    j = max(2, int(np.argmin(p[:, 1])) + 1)                            # sat on the floor with the knees up, the hip itself is the lowest
     d = np.gradient(p[:j], axis=0)
     w = r[:j] / np.clip(np.abs(d[:, 1]) / (np.linalg.norm(d, axis=1) + 1e-9), .55, 1)
     q = np.maximum.accumulate(-p[:j, 1])
