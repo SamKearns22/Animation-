@@ -280,7 +280,7 @@ PEOPLE = dict(
     dd_steve=dict(_M, face='evans', unit=.00089, size=1.015, long=1.25, wide=1.27, waist=1.07, hips=1.06, limb=1.13, shx=.172, deep=1.10, thigh=.376, shin=.376, uarm=.315, farm=.276, neck=74, wear='dd_tee', short=.66, seam=.135,
                   top=(48, 49, 56), crease=(24, 20, 22), legs=(84, 66, 50), belt=(58, 42, 34), metal=(180, 184, 190), shoe=(44, 34, 30), held=dict(R=dict(kind='hammer'))),
     dd_thor=dict(B.CAST['thor'], design='dd_armour', guard=(66, 70, 80), belt=(42, 38, 40)),
-    dd_samw=dict(_M, face='mackie', unit=.00093, size=.99, long=1.25, wide=1.25, waist=1.07, hips=1.05, limb=1.10, shx=.172, deep=1.10, thigh=.376, shin=.376, uarm=.315, farm=.276, neck=72, wear='dd_cap', guard=RED,
+    dd_samw=dict(_M, face='mackie', unit=.00093, size=.99, long=1.25, wide=1.25, waist=1.07, hips=1.05, limb=1.10, shx=.172, deep=1.10, thigh=.376, shin=.376, uarm=.315, farm=.276, neck=72, wear='dd_cap', guard=RED, soft_guard=1,
                  top=(46, 60, 104), legs=(40, 50, 84), belt=(92, 60, 42), metal=(200, 202, 206), shoe=(104, 40, 42), held=dict(L=dict(kind='shield'))),
 )
 B.CAST.update(PEOPLE)
