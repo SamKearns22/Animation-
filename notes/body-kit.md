@@ -4,7 +4,7 @@
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 41 (hands: plain circles), 30 (a note given twice), 105 (a fix is checked by its own detector)
 - **Done (chats 1 and 2):** stages 1 to 4 drawn and mended. Chat 2 (session_01J1JB7YF7gpqr1JgyeMZozp) mended the five faults in the tools (row 2 of Notes) and what the close-ups showed besides (row 3); looked at all seven enlarged, whole, nodding, tilting, sitting and stopping; feet measured: 0.00 to 0.02 m/s while planted, one stumble 0.09 for one picture.
-- **Waiting: Sam's Y on the stage 4 sheet and clip** (review/body-kit-sheet.jpg, review/body-kit-clip.mp4; made again by `sheet7.py OUT` and `clip.py OUT` in notes/learn/body-kit). Then **stage 5** (body shapes).
+- **PAUSED by Sam, 23 Dec: a flat 2D version in the house style first (his words are under "Sam's words"). The stage 4 sheet and clip no longer wait for a Y.** Was waiting: Sam's Y on the stage 4 sheet and clip (review/body-kit-sheet.jpg, review/body-kit-clip.mp4; made again by `sheet7.py OUT` and `clip.py OUT` in notes/learn/body-kit). Then **stage 5** (body shapes).
 - **Faults left, for the later stages:** a cape or robe passes through a chair's seat when he sits (6); a tiny nick under the chin seen from behind the shoulder, past side on (6); the two in "Known faults" below (3 and 6).
 - **Needs Sam:** Y or N on the sheet and clip. Answered 23 Dec: heads the bigger size; no stretched drawings; falling is reserve job R24, not here.
 - **Read:** guides/job-packs.md "A tool job"; this page; the MAPs of blocks_wear.py, blocks_body.py, blocks_face.py.
@@ -26,7 +26,8 @@
 - Sam, 23 Dec: "1. 1 / Y to all expect stretching when falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality. Don't worry about the birthday as well, that was just a test so I could see your capabilities."
 - The look (23 Dec): "However, we have started to slip away from our house art style as a result" (settled by the house finish); the "Filmcow" style: "more deadpan, a little flatter, but still detailed enough to identify individuals"; never "AI generated" detailing.
 
-- Sam, 23 Dec (to The Patriot Christmas Special's chat 1, on three practice clips that used this kit's people): **"The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time"**. He has been asked whether this kit should pause and go 2D; his answer decides it.
+- Sam, 23 Dec (to The Patriot Christmas Special's chat 1, on three practice clips that used this kit's people): **"The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time"**. Asked: "Pause the new people kit? It builds everyone in 3D and draws them to look flat ... Y = I tell it to show you a flat 2D version first." His answer, 23 Dec: **"Y, please make sure all new kits follow the house style as its prime directive"**.
+  **So (over every stage below): PAUSED. No stage 5. First, a flat 2D version in the house style, shown to Sam beside today's sheet; nothing more is built until his Y to it.**
 
 ## Fixed for the whole job
 - **The house finish everywhere:** thin even line, one flat colour a shape, few folds and only where they say something, paper look; no shine, blush or modelling. No realistic 3D body (Sam, 25 Nov).
