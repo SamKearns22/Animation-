@@ -314,6 +314,54 @@ def _prop(img, c, G, pl, who, j, aim, t, depth):
         DP.shield(img, cc, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))
 
 
+def holding(G, who, shot):
+    """Tells the group's own flat prop which hand it is in: V2's (the hammer on the right of the picture, the shield on the left). Returns what their drawing carries itself."""
+    s, F = G['s'], G['J']['F']
+    ride = shot == 'coaster'                                           # V2: nothing in anyone's hands on the ride
+    if who == 'gambit' and FL.KIT.get(s.get('kit'), {}).get('held'):
+        F['staff'] = 'across' if shot == 'L' else 'none'               # as V2: only the line-up shows it
+        return ('staff',)
+    if who == 'steve' and s.get('held'):
+        F['held'] = {} if ride else dict(L=dict(kind='hammer'))
+        return ('hammer',)
+    if who == 'samw' and s.get('held'):
+        F['held'] = {} if ride else dict(R=dict(kind='shield', sq=1., along=1.) if shot in ('L', 'samw') else dict(kind='shield'))
+        return ('shield',)
+    if who == 'nightcrawler' and s.get('tail'):
+        return ('tail',)
+    if who == 'yelena' and (s.get('held') or FL.KIT.get(s.get('kit'), {}).get('held')):
+        if s.get('held'):
+            F['held'] = {} if ride else dict(L=list(s['held'].values())[0])
+        return ('pistol',)
+    if who == 'shangchi' and FL.KIT.get(s.get('kit'), {}).get('arm'):
+        return ('rings',)
+    return ()
+
+
+def _rings(img, P, s, t, own):
+    """V2's light round Shang-Chi's rings; its bands too, unless they are drawn on him."""
+    if not own:
+        return D.ring_glow(img, P, s, t)
+    import kit
+    SS = D.B.SS
+    seg = []
+    for q in 'LR':
+        w, e = np.array(P.pts['wr' + q]) * SS, np.array(P.pts['el' + q]) * SS
+        seg.append((tuple(w), tuple(w + (e - w) * .42)))
+    kit.glow(img, seg, 230 * s * SS, (255, 150, 40), D.ring_level(t))
+
+
+def _glow_staff(img, P, pl):
+    """V2's light along Gambit's charged staff."""
+    import dumbsday_v2_props as DP
+    import kit
+    SS = D.B.SS
+    a, b = np.array(P.pts['handL']), np.array(P.pts['handR'])
+    u, c = K.unit(b - a), (a + b) / 2
+    h = .75 * pl.ppm * K.CAST[pl.kw]['size']
+    kit.glow(img, [(tuple((c - u * h) * SS), tuple((c + u * h) * SS))], .24 * pl.ppm * SS, DP.STAFF_GLOW, .85)
+
+
 def breeze(who, t):
     """A cape or coat's hem in the battlefield's slow air, metres."""
     return .016 * math.sin(2 * math.pi * t / 3.4 + (hash_(who) % 7))
@@ -353,7 +401,7 @@ def hero(who, t, cam):
             return
         look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
         G = posed(kw, pl, j, yaw, hy, face_ex(sp, look), who)
-        own = K.CAST[kw].get('holds', ())                              # what the group's own drawing already carries
+        own = holding(G, who, shot)
         _ink_shadow(img, pl, G)
         before = img.copy() if who == 'nightcrawler' and 'tail' not in own else None
         with cover.person(img, who, c.depth((x, 1.0, z))):
@@ -361,16 +409,18 @@ def hero(who, t, cam):
         P = Pts(G, pl)
         if who == 'thor':
             D.lightning(img, P.pts['handL'], s, t)
-        elif who == 'shangchi' and 'rings' not in own:
-            D.ring_glow(img, P, s, t)
+        elif who == 'shangchi':
+            _rings(img, P, s, t, own)
         elif who == 'nightcrawler' and 'tail' not in own:
             D.nc_tail(img, before, TailPts(G, pl), s, t)
-        elif who == 'gambit' and shot == 'L' and 'staff' not in own:
+        elif who == 'gambit' and shot == 'L' and own:
+            _glow_staff(img, P, pl)
+        elif who == 'gambit' and shot == 'L':
             import dumbsday_v2_props as DP
             hl, hr = np.array(P.pts['handL']), np.array(P.pts['handR'])
             true = np.linalg.norm(np.subtract(j['wrR'], j['wrL'])) * D.V.M_PER_UNIT * sp.get('height', 1.75) / 1.75
             DP.staff(img, hl, hr, np.linalg.norm(hr - hl) / max(true, 1e-3))
-        elif who in ('steve', 'samw', 'yelena') and not set(own) & {'hammer', 'shield', 'pistol'}:
+        elif who in ('steve', 'samw', 'yelena') and not own:
             _prop(img, c, G, pl, who, j, aim, t, d)
     return ((x, 1.0, z), draw)
 
@@ -448,6 +498,9 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     G['J']['F'].update(wind=.30, t=DC._NOW[0])
     if K.CAST[kw].get('cloth'):
         K.CAST[kw]['cloth']([G])
+        for q in 'LR':                                                  # sat in the car it hangs down inside the sides, whatever his arms do
+            G['cloth'][q] = [0. * v for v in G['cloth'][q]]
+    own = holding(G, who, 'coaster')
     if cloths:                                                          # the blown cape or cloak: V2's own cloth, behind him
         L = D.B.Local(D.SFLAT, X, Y + float(j.get('bob', 0.)) * s, s, 1) if hasattr(D.B, 'Local') else None
         if L is not None:
@@ -455,8 +508,8 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
             if red:
                 lay.alpha_composite(CL.layer(red, L, 0, lay.size, 'behind', pw=max(1., 4 * s)))
     draw_flat(lay, G, pl, 0., inside=_tub(who))
-    if who == 'shangchi' and 'rings' not in K.CAST[kw].get('holds', ()):
-        D.ring_glow(lay, Pts(G, pl), s, t)
+    if who == 'shangchi':
+        _rings(lay, Pts(G, pl), s, t, own)
     return None
 
 
