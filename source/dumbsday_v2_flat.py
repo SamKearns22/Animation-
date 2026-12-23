@@ -33,6 +33,7 @@ import blocks_flat as FL            # noqa: E402  the kit's flat drawings
 import blocks_face as BF            # noqa: E402
 import dumbsday_places as PL        # noqa: E402  the tidied square and funfair (Sam's Y, 23 Dec)
 import dumbsday_v2_set as DS        # noqa: E402
+import blocks_speech as BS          # noqa: E402  lips that flow with Sam's takes
 
 for _g in 'abcd':                   # the groups' people, each added as it lands
     try:
@@ -53,7 +54,8 @@ STANDIN = 'thor'
 WHO = {w: 'dd_' + w for w in HEROES + ['doom']}
 SEEN = dict(steve=1221, thor=1229, cyclops=1265, reed=1256, samw=1250, gambit=1263, shangchi=1266, mystique=1281, nightcrawler=1268, yelena=1248, doom=1185)
 #                                     how tall V2 draws each, soles to crown, in V2's units (928 to the neck): measured on V2's own drawings
-TALK = 1.45                         # the lips a little wider than the kit's, so that speech reads at phone size
+TALK = 1.35                         # the jaw a little wider than the kit's, so that speech reads at phone size
+LEAST_OPEN, MOST_SQUINT = .82, .25  # nobody's eyes close to slits (Sam, 19 and 23 Dec: "Rogers's eyes are a bit closed"); blinks are apart from this
 SIDE = {'L': 'R', 'R': 'L'}         # V2's L is the left of the picture; the kit's L is the person's own left
 
 
@@ -62,26 +64,56 @@ def who_of(w):
     return k if k in K.CAST else STANDIN
 
 
+# ------------------------------------------------------------------------------------------------ the acting
+def _moves():
+    """V2's moves file with this look's own blocks laid over it (story/dumbsday-v2-flat-moves.txt: Sam, 23 Dec, "add some acting beats to Thor's section"); V2's file is not touched."""
+    A = D._AC
+    d = A.load(D.NAME)
+    with open(os.path.join(os.path.dirname(HERE), 'story', NAME + '-moves.txt')) as f:
+        new = A.parse(f.read())
+    for k in ('places', 'body', 'gaits'):
+        d[k] = dict(d.get(k, {}), **new.get(k, {}))
+    d['shots'].update(new['shots'])
+    D._MOVES.update(desc=d, film=A.film_side(D.NAME))
+
+
+_moves()
+
 # ------------------------------------------------------------------------------------------------ the face
-LIPS = {'rest': {}, 'set': {}, 'MBP': BF.SPEECH['M'], 'etc': dict(jaw=.22, wide=.35), 'E': BF.SPEECH['E'], 'AI': BF.SPEECH['A'], 'O': BF.SPEECH['O'],
-        'U': BF.SPEECH['U'], 'WQ': dict(jaw=.15, pucker=1.0), 'FV': BF.SPEECH['F'], 'L': BF.SPEECH['L']}
+_LIPS = {}
+
+
+def lips(who, t):
+    """(the lips' values, how much they are talking 0 to 1) for who at t: the sounds of their own words, on Sam's takes."""
+    if not _LIPS:
+        for ln in D.LINES:
+            if ln['who'] in HEROES and D.heard(ln):
+                _LIPS.setdefault(ln['who'], []).append(BS.Lips(D.heard(ln), (ln['_voice'], D.SR, ln['start'])))
+    for L in _LIPS.get(who, ()):
+        if L.span[0] - .4 < t < L.span[1] + .5:
+            ex, talk = L.at(t)
+            ex['jaw'] = min(1.2, ex['jaw'] * TALK)
+            return ex, talk
+    return {}, 0.
+
+
 two = lambda v: v if isinstance(v, (tuple, list)) else (v, v)
 
 
-def face_ex(sp, look=0.):
-    """V2's face values in the traced head's words. look: where the eyes go for a turn of the head (-1 to 1)."""
-    m = str(sp.get('mouth', 'set'))
-    ex = dict(LIPS.get(m[2:] if m.startswith('v:') else m, {}))
-    talk = bool(ex)
-    if 'jaw' in ex:
-        ex['jaw'] *= TALK
+def face_ex(sp, look=0., say=None):
+    """V2's face values in the traced head's words. look: where the eyes go for a turn of the head (-1 to 1); say: lips() for this moment."""
+    ex, talk = say or ({}, 0.)
+    ex, still = dict(ex), 1. - talk
     c = float(np.mean(two(sp.get('corners', 0)))) + .35 * abs(float(np.mean(two(sp.get('smirk', 0)))))
-    ex['smile'] = ex.get('smile', 0) + float(np.clip(c * (.95 if c > 0 else .6) * (1. if not talk else .55), -.9, 1.3))
-    if sp.get('sing_smile') and not talk and c > .5:                     # V2's grin: the teeth show
-        ex.update(jaw=.30, wide=.75, lip_up=.35)
-    if sp.get('jaw') and not talk:
-        ex['jaw'] = .8 * float(sp['jaw'])
-    ex['lids'] = float(np.clip(1 - .62 * sp.get('lid4', 0) + .8 * sp.get('wide', 0), .3, 1.4))
+    ex['smile'] = float(np.clip(c * (.95 if c > 0 else .6) * (1. - .45 * talk), -.9, 1.3))
+    add = {}
+    if sp.get('sing_smile') and c > .5:                                  # V2's grin: the teeth show
+        add = dict(jaw=.30, wide=.75, lip_up=.35)
+    if sp.get('jaw'):
+        add['jaw'] = .8 * float(sp['jaw'])
+    for k, v in add.items():                                             # the feeling's own mouth gives way to the words and comes back after them, never in one jump
+        ex[k] = ex.get(k, 0.) + v * still
+    ex['lids'] = float(np.clip(1 - .62 * sp.get('lid4', 0) + .8 * sp.get('wide', 0), LEAST_OPEN, 1.4))
     f = float(np.mean(two(sp.get('frown', 0))))
     ex['frown' if f > 0 else 'worry'] = min(1.1, abs(f) * (8 if f > 0 else 11))
     b = two(sp.get('brow_up', 0))
@@ -89,7 +121,7 @@ def face_ex(sp, look=0.):
         ex['browR'], ex['browL'] = float(b[0]) * 11, float(b[1]) * 11     # V2's first is the left of the picture
     else:
         ex['brow'] = float(b[0]) * 11
-    ex['squint'] = float(sp.get('squint', 0))
+    ex['squint'] = min(MOST_SQUINT, float(sp.get('squint', 0)))
     ex['look'] = (float(np.clip(look + .7 * sp.get('look', 0), -1, 1)), float(np.clip(.55 * sp.get('gaze_dy', 0), -1, 1)))
     if sp.get('blink') and sp['blink'] is not False:
         ex['blink'] = 1. if sp['blink'] is True else float(sp['blink'])
@@ -157,6 +189,11 @@ def _bring(G, sd, to):
     G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - K.unit(H - E) * r
 
 
+def at_face(j, v2):
+    """How far a hand on its way to the head has come, 0 to 1."""
+    return float(np.clip((230. - j['wr' + v2][1]) / 330., 0, 1))
+
+
 def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
     """The kit's drawing G for V2's joints j. The body stays square to us (rule 38): a small turn shows in the arms, the feet and the eyes. Someone turned well away (in the
     background of another's close shot) is the kit's side drawing."""
@@ -204,7 +241,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             q[0] += (an[0] + K.SG[sd] * .045 - q[0]) * w
     for v2, sd in SIDE.items() if view == 'front' else ():      # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
         x, y, z = D.V.leaned(j['wr' + v2], j.get('lean', 0.))
-        up = float(np.clip((385. - (j['wr' + v2][1] - j['sh' + v2][1])) / 190., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
+        up = float(np.clip((385. - (j['wr' + v2][1] - j['sh' + v2][1])) / 190., 0, 1)) * (1. - at_face(j, v2) if v2 in AT_FACE.get(who, {}) else 1.)
         if up:
             q = _turned((x, y, z), yaw)
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
@@ -215,9 +252,9 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             e, h = (G['sh' + sd] + np.array([K.SG[sd] * x, y]) * u for x, y in GUARD[who])
             G['el' + sd], G['hand' + sd], G['wr' + sd] = e, h, h - K.unit(h - e) * K.hand_r(s) * G['k'] * .72
     for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
-        if j['wr' + v2][1] < 60:                   # only while it is up there; it travels with the arm's own rise
+        w = at_face(j, v2)
+        if w:                                      # it travels with the arm's own rise, taking over from V2's place little by little (it snapped: 20.6 s)
             sd, uu = SIDE[v2], G['J']['u']
-            w = float(np.clip((60. - j['wr' + v2][1]) / 160., 0, 1))
             sx = K.SG[sd]
             A = FL._on(G, K.COLLAR)[0] + [0, s.get('neck', 84) * uu]
             to = A + np.array([sx * x, y - 0.]) * uu
@@ -453,7 +490,7 @@ def hero(who, t, cam):
         if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:
             return
         look = float(np.clip(((yaw if hy is None else hy) + 180) % 360 - 180, -60, 60)) / 34.
-        G = posed(kw, pl, j, first, hy, face_ex(sp, look), who)
+        G = posed(kw, pl, j, first, hy, face_ex(sp, look, lips(who, t)), who)
         G['J']['F']['t'] = t
         if K.CAST[kw].get('cloth'):                                    # a tail, a skirt: alive by the film's own clock
             K.CAST[kw]['cloth']([G])
