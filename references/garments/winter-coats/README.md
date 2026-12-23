@@ -1,0 +1,1 @@
+1-overcoat-museum: https://commons.wikimedia.org/wiki/File:Overcoat_-_SU2191-3.jpg (fetched 23 Dec 2026). Still wanted: a puffer, a parka, a knitted scarf and a bobble hat (the photo sites refused more downloads that day).

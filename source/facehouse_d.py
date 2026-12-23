@@ -146,7 +146,8 @@ def balaclava_front(img, p, f, L, kh, sp):
     nv = 1.12 if sp.get('collar') == 'band' else 1.3                  # a band collar shows round the neck (note 4)
     right += ([(max(nk, 0.3), 1.0), (nk, 1.06), (nk, nv - 0.02), (nk, nv), (nk * 0.5, nv)] if nv < 1.3 else
               [(max(nk, 0.3), 1.0), (nk, 1.1), (nk + 0.01, 1.3)])   # band: a square foot, no flare at the corners
-    outer = curve(f.pts([(0.0, top)] + right + [(-u, v) for u, v in right[::-1]]), 4)
+    half = right[1:]                                                  # (the crown's own point once: twice made a little spike)
+    outer = curve(f.pts([(0.0, top)] + half + [(-u, v) for u, v in half[::-1]]), 4)
     slot = curve(f.pts(_slot_uv(L, kh, _brow_lift(sp))), 3)
     lv = _talk_level(sp)
     mouth = curve(f.pts(_mouth_uv(L, lv)), 3) if lv > 0.05 else None
@@ -180,7 +181,7 @@ def balaclava_turned(img, p, f, L, sp, view):
                       f.at(-0.1, L['lip17'], 0.0), f.at(-0.1, L['lip0'], 0.0)])   # the lips' bump under the knit
     slot = None
     mouth = None
-    if view in ('three', 'side'):
+    if view in ('front', 'three', 'side'):
         slot = curve(f.pts(_slot_uv(L, kh, _brow_lift(sp))), 3)
         lv = _talk_level(sp)
         if lv > 0.05:
@@ -207,7 +208,7 @@ def balaclava_turned(img, p, f, L, sp, view):
             pen.line([(x, yb - 0.2 * H), (x, yb + 0.06 * H)], BALA_RIB, 1.3)
     base = p.pen if hasattr(p, 'pen') else p
     _knit(img, p, outer, slot, ribs, mouth, dilate=max(2, int(round(base.cam.S(0.022 * H)))),
-          soften=max(2, int(round(base.cam.S(0.08 * H)))) if view in ('three_back', 'back') else 0)
+          soften=max(2, int(round(base.cam.S(0.08 * H)))) if view in ('front', 'three_back', 'back') else 0)
 
 
 # ---------------------------------------------------------------------------------------------- disguise (Patriots 5)

@@ -38,6 +38,7 @@ THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours ar
     beard: full, moustache C, cheeks C, chin C, grain C
     mood NAME: brow 0.03, frown -0.01, lid 0.14, squint 0.45, mouth grin  (adds to the house moods, people_famous)
     look of: OTHER                     the same person in another look (Brand's four); the film knows them by one name
+    head: child 7, hair bunches        a child's own head (people_child.py): age 4 to 12
     head: part walliams                a bespoke head too much its own for lines (HEAD_PARTS; test only)
   A crowd (chat 4d; Blessed's press pack, 31 people from 16 lines): its lines apply to every member, and
     crowd: press                       starts it (the film asks for member i; s is the shot's seed; job what they do)
@@ -546,12 +547,19 @@ def _fact(d, key, val, people):
                 if w not in ('hair', 'look'):
                     raise DescriptionError(f'head: house NAME, hair PIECE, look LOOK (not {w!r})')
                 d['house'][w] = v.strip()
+        elif kind == 'child':                      # a child's own head (people_child): AGE 4 to 12, hair STYLE
+            d['child'] = dict(child_age=float(rest))
+            for q in parts[1:]:
+                w, _, v = q.partition(' ')
+                if w != 'hair':
+                    raise DescriptionError('head: child AGE, hair STYLE')
+                d['child']['child_hair'] = v.strip()
         elif kind == 'part':
             if rest.strip() not in HEAD_PARTS:
                 raise DescriptionError(f'head part {rest.strip()!r}: one of {", ".join(HEAD_PARTS)}')
             d['head_part'] = rest.strip()
         else:
-            raise DescriptionError(f'head {kind!r}: measured CARD, house NAME or part NAME')
+            raise DescriptionError(f'head {kind!r}: measured CARD, house NAME, child AGE or part NAME')
     elif key == 'house':                           # the house head's own lines (facehouse: brow_thick 0.05, lid 0.24,
         h = d.setdefault('house_kw', {})          # iris_c 56 36 26, shape, ears)
         for q in parts:
@@ -841,6 +849,8 @@ def person(d):
     sp['who'] = d.get('person', d['who'])
     if d.get('head_part'):
         sp.update(kit_head=d['head_part'], neck_shade=True)
+    elif d.get('child'):
+        sp.update(d['child'], kit_head='child', neck_shade=True)
     elif d.get('measured'):
         _famous(d, sp)
     sp.update(d.get("tailoring") or {})
@@ -1126,7 +1136,9 @@ def _head_parts():
     import people_famous as PF
     import people_walliams as PW
     import facehouse as FH
-    return {'famous': PF.famous_head, 'walliams': PW.walliams_head, 'house': FH.house_head}
+    import people_child as PC
+    return {'famous': PF.famous_head, 'walliams': PW.walliams_head, 'house': FH.house_head,
+            'child': PC.child_head}
 
 
 
@@ -1136,7 +1148,7 @@ EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 't
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
           'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
           'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings') + (   # Dumbsday costumes (people_heroes.py, 18 Dec)
-          'santa suit', 'elf tunic', 'puffer', 'parka', 'overcoat', 'fur cuffs', 'elf sleeves', 'santa hat', 'elf hat',
+          'santa suit', 'elf tunic', 'puffer', 'parka', 'overcoat', 'winter scarf', 'fur cuffs', 'elf sleeves', 'santa hat', 'elf hat',
           'bobble hat')   # Christmas and winter (people_christmas.py, 23 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
@@ -1177,6 +1189,8 @@ def install(cast):
     import people_christmas as PX                # the Santa, elf and bobble hats
     if PX.wear not in V.HEAD_WEAR:
         V.HEAD_WEAR.append(PX.wear)
+    import people_child                         # a child's head, every view (`head: child AGE`)
+    people_child.install()
     import people_work as PW
     if PW.police_strap_over not in V.HEAD_WEAR:        # Coplifting: the vest's strap over the arm, side-on
         V.HEAD_WEAR.append(PW.police_strap_over)
