@@ -17,6 +17,9 @@ original is protected." Same script, takes, shots and framings as the original (
 - **Needs Sam (asked 23 Dec; his answers may come to chat 2 or 3; until then today's faces, Thor's shot as it is):** 1 Thor gentler or
   today's; 2 Steve the same (story/dumbsday-v2-people.txt only: Thor `head: house hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve
   `head: house evans_gentle`); 3 Nightcrawler and Sam Wilson out of the edges of Thor's close-up (STEPS_OUT in dumbsday_v2.py).
+- **Handover check, answered 23 Dec:** beat sheet copied (notes/dumbsday-v2-beats.md); "the solid room could not place" the heroes and
+  Doom: they stand by dumbsday_v2_plan.py's own cameras, which that check cannot read; frames were looked at by eye instead. Kit
+  tests: 0 new reds (the older reds are all in notes/kittest-marks.tsv from before this job).
 - **Read:** guides/job-packs.md "A tool job"; "The seven points" below; notes/dumbsday-lessons.md "Chat 5" (the measures).
 - **For Claude:** trial code that worked: notes/learn/dumbsday-lessons/run3/proto.py (eyes, shadows, glow), nods.py (head
   range), bg.py (who is frozen). Sam's picture: animations/dumbsday-ideas-before-after.jpg.
