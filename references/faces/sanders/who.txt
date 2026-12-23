@@ -1,0 +1,6 @@
+name: Bernie Sanders / Bernard Sanders / Senator Sanders
+s01-front-senate-site.jpg: Senator Bernie Sanders, home page portrait, sanders.senate.gov
+s02-front-bioguide.jpg: Bernard Sanders, official portrait, bioguide.congress.gov (S000033)
+s03-side-senate-site.jpg: Bernie Sanders with Vermonters, his Senate site's home page
+s04-side-senate-site.jpg: Bernie Sanders shaking hands, his Senate site's home page
+s05-talking-senate-site.jpg: Bernie Sanders smiling before American flags ("Bernie-Smile-American-Flag"), his Senate site

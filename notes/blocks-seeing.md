@@ -4,13 +4,12 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
-- **Done (chat 1, 22-23 Dec, session_01J1JB7Xj9tDnrNpCnBegTxM):** the test scene, the verdict book (43 verdicts), the look tool source/blocks_look.py (all of brief 1, 5, 6, 7), the planted faults and their key.
-- **Next, first thing: THE BLIND TEST below, before anything else is opened.** Opus, high effort. Then: score, mend what the scoring shows, results, finish.
-- **DO NOT OPEN before your lists are committed:** notes/blocks/key-do-not-open.md, source/blocks_faults.py, source/blocks_scene.py, story/blocks-*, notes/blocks/scene/, notes/phone/blocks-scene/, nor their git changes.
-- **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
-- **Read:** notes/building-blocks.md; the MAP at the top of source/blocks_look.py; the brief and the blind test below.
+- **Done: the whole job (2 chats, 22-23 Dec).** Blind test passed: 12 of 12 and 4 of 4 with the new looks, 8 and 4 with today's sheet. Results: notes/blocks/results-seeing.md; score: notes/blocks/blind/score.md.
+- **Next:** nothing in this job. Job C (body) finishes last and sends the message (notes/building-blocks.md, Finish).
+- **Needs Sam:** nothing here; Sam decides on the results.
+- **Read:** notes/blocks/results-seeing.md
 - **Open rule requests:** none
-- **For Claude:** source/blocks_look.py; notes/blocks/verdicts/README.md; push to claude/blocks-seeing and the main line
+- **For Claude:** source/blocks_look.py (MAP at its top); known gaps: slow foot slides, colour across turns of the head, body build, no numbers without an engine record
 
 ## The blind test (you are the judge; the chat before you planted the faults and cannot judge)
 Two ten-second films, notes/blocks/blind/film-1.mp4 and film-2.mp4. Film 1 holds faults of drawing, film 2 faults of story; anything else you see counts too. Never look up what they were made from.
@@ -58,5 +57,8 @@ faults. Expected cost 3 to 4% of a week.
 - The judge remakes the pages from the film and its record (15 seconds) instead of finding 20 big pictures in the project.
 - With no engine record (somebody else's film) the pages still work from the picture alone, rougher: a few empty tiles, people named person1, person2.
 - The scene's own faults that the first pages showed (a sliding foot, a hand leaping in one drawing, a reaction long after the trip) were mended before anything was planted.
+
+- Chat 2: pages were opened two to a sheet at nearly full size (the project's picture limit). Six new faults were tried on the mended numbers, which were not tuned on them.
+- Chat 2: with no engine record the numbers stay silent instead of guessing.
 
 ## Notes
