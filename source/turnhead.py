@@ -1149,7 +1149,7 @@ def dense(uv, step=0.01):
 KFAR, KMIN = 0.05, 0.5   # three-quarter only: far eye shown from, narrowed to, the face's plan
 # Patriot Christmas note 8 (23 Dec): the plan by rows, so the far side reads brow, eye hollow, cheekbone, then in to
 # the chin (it was one straight line), and the skull turned 35 degrees so it rounds out behind the near ear.
-PLAN3 = [(-0.42, 0.9), (0.0, 0.75), (0.24, 0.62), (0.36, 0.85), (0.50, 0.58), (0.64, 0.7), (0.80, 0.9), (1.06, 1.0)]
+PLAN3 = [(-0.42, 0.9), (0.0, 0.75), (0.24, 0.62), (0.36, 0.85), (0.50, 0.58), (0.64, 0.52), (0.80, 0.68), (1.06, 1.0)]
 YAW = {'three': 35, 'side': 90, 'three_back': 135, 'back': 180}
 
 # The standard head (Vance's, measured for Ad-Vanced Notice note 44: 1.15 face heights deep, brow to the back of the
@@ -1390,7 +1390,7 @@ SIDE_MID_UP = 0.8                # middle and outer end (front and turned: 1, 0,
 
 ARCH = 0.10                      # the mouth's corners sit this far behind its middle (face heights): the lips wrap
 #                                  the teeth's arch, so on a turned face the far corner tucks in behind the cheek
-TURN_MW = 0.20                   # a turned face's CLOSED lips no wider than this (face heights; Huw measured 0.38):
+TURN_MW = 0.185                  # a turned face's CLOSED lips no wider than this (face heights; Huw measured 0.38):
 #                                  Sam 29 Nov, on the closed mouths: "the lips just seem a bit long". 0.27, 0.23 and
 #                                  0.20 tried side by side on both men; the front keeps the measured width
 
