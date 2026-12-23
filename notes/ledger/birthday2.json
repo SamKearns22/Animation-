@@ -1,0 +1,793 @@
+{
+ "film": "birthday2",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-23",
+   "chat": "2ecb37ac",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.47,
+   "src": "estimate",
+   "sid": "session_01GznaATthq1dVToVY5AUxX2",
+   "steps": 69,
+   "hist_k": 281,
+   "kinds": {
+    "film-file search": 2.6,
+    "tool search": 18.3,
+    "whole-file .py read": 0.9,
+    "page.py": 1.3,
+    "routine": 0.2,
+    "renders": 14.4,
+    "pictures": 12.5,
+    "reading notes": 0.4,
+    "app tools (chats, files sent)": 1.5,
+    "reading chat records": 0.4,
+    "reading kit code": 0.1,
+    "small shell commands (listing, moving, copying)": 2.0,
+    "running checks and tools": 0.6,
+    "Claude's words (thinking and writing)": 34.1,
+    "start-up reading": 7.5,
+    "messages and reminders": 3.0
+   },
+   "calls": {
+    "film-file search": 6,
+    "tool search": 43,
+    "whole-file .py read": 6,
+    "page.py": 3,
+    "routine": 1,
+    "renders": 21,
+    "pictures": 35,
+    "other": 23
+   },
+   "split": {
+    "usd": 12.7007,
+    "total": 12.7007,
+    "floor_k": 60,
+    "blocks": {
+     "Claude's words": 40.7,
+     "new writes": 32.2,
+     "carried history": 14.3,
+     "start-up floor": 12.8
+    },
+    "origins": {
+     "Claude's words": 58.0,
+     "result: tool search": 13.6,
+     "start-up floor": 12.8,
+     "result: pictures": 6.1,
+     "messages and reminders": 5.1,
+     "result: other": 1.9,
+     "result: whole-file .py read": 1.0,
+     "result: page.py": 0.6,
+     "result: renders": 0.5,
+     "result: film-file search": 0.3
+    },
+    "named": {
+     "writing code": 31.1,
+     "thinking": 22.6,
+     "start-up reading (rules, tools, first files)": 12.8,
+     "reading kit code": 10.4,
+     "looking at pictures": 6.1,
+     "our hooks (start-up, checks after each step)": 4.7,
+     "reading notes": 3.0,
+     "commands": 2.9,
+     "start-up and handover tools": 1.1,
+     "app tools (chats, files sent)": 0.9,
+     "running checks and tools": 0.8,
+     "reading guides": 0.7,
+     "messages to Sam": 0.6,
+     "writing notes": 0.6,
+     "renders": 0.6,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "the app's notices and reminders": 0.3,
+     "helper and chat prompts": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 10,
+    "work_pct": 0.43,
+    "reads": [
+     [
+      "source/birthday.py",
+      12.8,
+      0.1857
+     ],
+     [
+      "notes/learn/horse-gallop/gallop.py",
+      9.1,
+      0.1298
+     ],
+     [
+      "guides/job-packs.md",
+      2.7,
+      0.0397
+     ],
+     [
+      "notes/birthday2-prompt.md",
+      2.3,
+      0.0344
+     ],
+     [
+      "source/moveplan.py",
+      1.8,
+      0.0258
+     ],
+     [
+      "/tmp/w/old.jpg",
+      1.6,
+      0.0226
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0223
+     ],
+     [
+      "notes/learn/horse-gallop/README.md",
+      1.3,
+      0.0187
+     ],
+     [
+      "notes/known-fixes.md",
+      1.1,
+      0.0147
+     ],
+     [
+      "notes/birthday.md",
+      0.9,
+      0.0133
+     ],
+     [
+      "notes/birthday2.md",
+      0.7,
+      0.0108
+     ],
+     [
+      "/tmp/w/oldend.jpg",
+      0.1,
+      0.0018
+     ],
+     [
+      "/tmp/w/old5.png",
+      0.1,
+      0.0018
+     ]
+    ],
+    "base_pct": 5.8
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 6
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "shared:branches.py": 1,
+     "guides": 2,
+     "shared:birthday.py": 5,
+     "other": 10,
+     "film notes": 2,
+     "shared:shocking_cast.py": 4,
+     "shared:burnham.py": 1,
+     "shared:dancer.py": 8,
+     "shared:shocking.py": 2,
+     "shared:views.py": 1,
+     "shared:words.py": 2,
+     "shared:film_engine.py": 1,
+     "shared:house_look.py": 1,
+     "shared:dance_moves.py": 1,
+     "shared:cover.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; git status | head; git branch -a; git log --oneline | ",
+      "",
+      8768
+     ],
+     [
+      2,
+      "other",
+      "shared:branches.py",
+      "source/branches.py notes/birthday2.md source/birthday.py notes/birthday.md guide",
+      "^#",
+      "",
+      2936
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; git fetch origin claude/create-claude-md-oe8z4g 2>&1|t",
+      "",
+      10962
+     ],
+     [
+      7,
+      "other",
+      "shared:birthday.py",
+      "source/birthday.py",
+      "cd /home/user/Animation-; sed -n 70,480p source/birthday.py # all",
+      "",
+      24040
+     ],
+     [
+      8,
+      "other",
+      "shared:birthday.py",
+      "source/birthday.py",
+      "cd /home/user/Animation-; sed -n 480,962p source/birthday.py # all",
+      "",
+      21615
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; mkdir -p /tmp/w; ffprobe -v error -show_entries stream",
+      "",
+      639
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/learn/horse-gallop/gallop.py",
+      "cd /home/user/Animation-; sed -n 1,330p notes/learn/horse-gallop/gallop.py # all",
+      "",
+      14580
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/learn/horse-gallop/gallop.py",
+      "cd /home/user/Animation-; sed -n 330,700p notes/learn/horse-gallop/gallop.py # a",
+      "",
+      18009
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/known-fixes.md",
+      "yt\\|mediapipe\\|opencv\\|torch\\|onnx\\|scipy\\|skia\\|cairo\\|shapely",
+      "",
+      4267
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "source/data",
+      "cd /home/user/Animation-; ls ~/.cache/mediapipe source/data | head -40; find / -",
+      "",
+      1530
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "media[0-9]*\\.giphy\\.com/media/[^\"\\\\ ]+",
+      "",
+      434
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "^[WIE]0\\|INFO\\|^WARN",
+      "",
+      2372
+     ],
+     [
+      30,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "cd /home/user/Animation-; sed -n 256,362p source/shocking_cast.py # all",
+      "",
+      7365
+     ],
+     [
+      31,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "cd /home/user/Animation-; sed -n 490,630p source/shocking_cast.py; sed -n 732,77",
+      "",
+      10390
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w; cp rank.jpg rank1.jpg; cp rank.json rank1.json; timeout 200 python3 r",
+      "",
+      63
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w; cat > meas.py <<'E' import sys,math,numpy as np,json from PIL import ",
+      "",
+      44
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "^W0\\|^I0\\|spars\\|^$",
+      "",
+      621
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "Error\\|line [0-9]*, in <module>",
+      "",
+      256
+     ],
+     [
+      43,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/tiktok-design.md",
+      "s own videos (YouTube refuses; Instagram needs a login). Her live stills: press ",
+      "",
+      4495
+     ],
+     [
+      45,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py",
+      "cd /home/user/Animation-; sed -n 60,256p source/shocking_cast.py # all",
+      "",
+      11420
+     ],
+     [
+      46,
+      "other",
+      "shared:burnham.py",
+      "source/burnham.py source/traitors_cast.py source/mouths.py source/shocking_cast.",
+      "^def eye\\b\\|^def eye(\\|^def brow\\|^def ears",
+      "",
+      15134
+     ],
+     [
+      47,
+      "other",
+      "shared:dancer.py",
+      "source/dancer_raster.c source/dancer.py source/shocking.py source/mouths.py",
+      "^SOLE\\|^M_UNIT",
+      "",
+      3004
+     ],
+     [
+      70,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py",
+      "^def room",
+      "",
+      9006
+     ],
+     [
+      71,
+      "other",
+      "shared:views.py",
+      "source/fonts source/*.py source/views.py source/people*.py source/body.py",
+      "HEADS\\[",
+      "",
+      4155
+     ],
+     [
+      72,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "def \\|python3",
+      "",
+      1855
+     ],
+     [
+      73,
+      "other",
+      "shared:words.py",
+      "source/words.py source/people.py story/birthday-people.txt",
+      "cd /home/user/Animation-; (timeout 170 python3 source/words.py hear music/beat-u",
+      "",
+      3752
+     ],
+     [
+      74,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/dancer.py'; s=open(p).read()",
+      "",
+      31
+     ],
+     [
+      76,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py source/dance_moves.py",
+      ": pose(hx=-34, hz=-24, hh=500, h_side=-16, h_fwd=-12, h_yaw=-10, c_side=-24, c_f",
+      "",
+      526
+     ],
+     [
+      79,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cd /home/user/Animation-; sed -n 340,470p source/film_engine.py # all",
+      "",
+      9876
+     ],
+     [
+      80,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/dance_moves.py",
+      "def for_sam\\|def look\\|def finish",
+      "",
+      625
+     ],
+     [
+      82,
+      "film",
+      "after show",
+      "source/dancer.py source/dance_moves.py story/birthday2-page*.md source/birthday.",
+      "cd /home/user/Animation-; git status --short | head; git add source/dancer.py so",
+      "",
+      1110
+     ],
+     [
+      86,
+      "other",
+      "shared:dance_moves.py",
+      "/home/user/Animation-/source/dance_moves.py",
+      "lines 20+",
+      "",
+      31612
+     ],
+     [
+      87,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py source/birthday.py",
+      "^def \\|^class \\|^[A-Z_, ]* = ",
+      "",
+      4733
+     ],
+     [
+      88,
+      "other",
+      "shared:birthday.py",
+      "source/birthday.py",
+      "cd /home/user/Animation-; git commit -qm \"Birthday 2: song word times\" ; sed -n ",
+      "",
+      9967
+     ],
+     [
+      89,
+      "other",
+      "shared:birthday.py",
+      "source/birthday.py",
+      "cd /home/user/Animation-; sed -n 665,960p source/birthday.py # all",
+      "",
+      13118
+     ],
+     [
+      90,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "^def \\|^class ",
+      "",
+      6098
+     ],
+     [
+      91,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "cd /home/user/Animation-; sed -n 690,1010p source/dancer.py # all",
+      "",
+      15760
+     ],
+     [
+      92,
+      "other",
+      "shared:birthday.py",
+      "source/birthday.py",
+      "def staff",
+      "",
+      5821
+     ],
+     [
+      93,
+      "other",
+      "shared:shocking.py",
+      "source/shocking.py source/shocking_cast.py source/dancer.py",
+      "def pop_lights",
+      "",
+      5981
+     ],
+     [
+      94,
+      "other",
+      "shared:dancer.py",
+      "notes/birthday2.md source/dancer.py source/preflight.py source/moveplan.py",
+      "def install_probes",
+      "",
+      5412
+     ],
+     [
+      97,
+      "other",
+      "shared:dancer.py",
+      "source/dancer.py",
+      "cd /home/user/Animation-; sed -n 62,87p source/dancer.py; sed -n 118,164p source",
+      "",
+      9042
+     ],
+     [
+      98,
+      "other",
+      "shared:shocking_cast.py",
+      "source/shocking_cast.py source/shocking.py source/birthday.py",
+      "def rest_mouth",
+      "",
+      7085
+     ],
+     [
+      107,
+      "film",
+      "after show",
+      "source/dance_moves.py source/birthday2.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/dance_moves.py'; s=open(p).r",
+      "",
+      4866
+     ],
+     [
+      111,
+      "film",
+      "after show",
+      "source/birthday2.py",
+      "to=(",
+      "",
+      1559
+     ],
+     [
+      112,
+      "film",
+      "after show",
+      "source/birthday2.py",
+      "+s[j:]\ni=s.index(\"def split_string(\"); j=s.index(\"THANKS = OLD.THANKS\")\ns=s[:i]+",
+      "",
+      970
+     ],
+     [
+      124,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/*.py",
+      "^def ",
+      "",
+      4806
+     ],
+     [
+      128,
+      "film",
+      "after show",
+      "source/birthday2.py",
+      "cd /home/user/Animation-; sed -i 's/^import cover .*/import cover as COVER # noq",
+      "",
+      885
+     ],
+     [
+      131,
+      "film",
+      "after show",
+      "source/birthday2.py source/preflight source/preflight.py guides/kit-catalogue.md",
+      "length change",
+      "",
+      2365
+     ],
+     [
+      135,
+      "other",
+      "film notes",
+      "notes/birthday2.md",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/birthday2.md'; s=open(p).read",
+      "",
+      73
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-23",
+   "chat": "3749fbaa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.11,
+   "src": "estimate",
+   "sid": "session_01GznaAR28xuRtatSzNENqzK",
+   "steps": 12,
+   "hist_k": 75,
+   "kinds": {
+    "tool search": 5.3,
+    "routine": 1.1,
+    "small shell commands (listing, moving, copying)": 3.6,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 3.3,
+    "start-up reading": 71.1,
+    "Claude's words (thinking and writing)": 11.9,
+    "messages and reminders": 3.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 5
+   },
+   "split": {
+    "usd": 0.4167,
+    "total": 0.4167,
+    "floor_k": 60,
+    "blocks": {
+     "start-up floor": 74.4,
+     "new writes": 13.7,
+     "Claude's words": 9.6,
+     "carried history": 2.2
+    },
+    "origins": {
+     "start-up floor": 74.4,
+     "Claude's words": 12.4,
+     "result: other": 8.7,
+     "messages and reminders": 3.5,
+     "result: tool search": 0.9,
+     "result: routine": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 74.4,
+     "commands": 8.0,
+     "small shell commands (listing, moving, copying)": 5.4,
+     "tool lookups": 3.3,
+     "helper and chat prompts": 2.5,
+     "our hooks (start-up, checks after each step)": 2.1,
+     "background-job notices": 1.4,
+     "thinking": 0.9,
+     "messages to Sam": 0.9,
+     "reading kit code": 0.6,
+     "renders": 0.2,
+     "app tools (chats, files sent)": 0.2,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 60,
+    "work_step": 3,
+    "work_pct": 0.08,
+    "reads": [],
+    "base_pct": 16.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 6
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git fetch origin claude/birthday2-chat1 && git checko",
+      "",
+      651
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "touch /tmp/m.old; sleep 40; tail -5 /tmp/render.log",
+      "",
+      269
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -5 /tmp/render.log",
+      "",
+      90
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "sleep 290; tail -3 /tmp/render.log",
+      "",
+      41
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "^frame ",
+      "",
+      906
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "[b]irthday2.py final",
+      "",
+      1103
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add animations/birthday2-animatic1.mp4* && git com",
+      "",
+      284
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
