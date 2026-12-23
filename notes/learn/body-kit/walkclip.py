@@ -9,7 +9,7 @@ W,HH,TALL=540,640,2.16; MV=os.environ.get('MOVE','walk_front')
 def old(): w=RL.ahead(RL.move('walk')); c=w.cut(.3,2.5); return RL.join(c,c,.3).turn(RL.VIEWYAW if hasattr(RL,'VIEWYAW') else 0).place(0,0).push(1.12,win=1.6)
 @lru_cache(None)
 def track(who,now):
-    d=RL.MOVES[MV](); m=d['m'] if now else old(); return FL.track(who,RL.fit(who,m,speed=.55))
+    return FL.track(who,RL.ready(MV,who)[3] if now else RL.fit(who,old(),speed=.55))
 def cell(a):
     who,now,i=a; G=track(who,now); g=G[min(i,len(G)-1)]; x=float(np.mean([q['J']['P'][0] for q in G]))
     s=FL.Sheet((W,HH),(x,.97),HH/TALL,bg=(222,214,200)); FL.shadow(s,g); im=B.paper(Image.fromarray(FL.person(s,g).done())); d=ImageDraw.Draw(im); d.text((16,12),'Now' if now else 'Before',font=ft(30),fill=(60,54,50)); return np.array(im)

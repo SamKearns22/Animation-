@@ -516,6 +516,41 @@ def _spread(off, runs, n):
     return out
 
 
+def tracks(who, F, toe=6, width=.078, droop=.72):
+    """Tidy feet for a walk (Sam, 23 Dec: "Feet positioning is a bit loose and sloppy"). The frames of fit(), each foot put on its own straight line along the path:
+    the same width apart at every step, the toes always turned out by toe degrees and never twisting in the air; a lifted foot hangs droop as steeply as recorded."""
+    k = BB.CAST[who]['size']
+    n = len(F)
+    r = np.array([f['root'] for f in F])[:, [0, 2]]
+    i = np.arange(n) - (n - 1) / 2
+    go = (r * i[:, None]).sum(0)
+    if n < 6 or np.linalg.norm(go) / (i @ i) * (n - 1) < .3:              # going nowhere: nothing to line up
+        return F
+    u = go / np.linalg.norm(go)
+    c = r.mean(0)
+    side = np.array([u[1], -u[0]])                                       # to the walker's own left
+    head = math.degrees(math.atan2(u[0], u[1]))
+    for f in F:
+        J = joints(who, f)
+        for sd, g in (('L', 1), ('R', -1)):
+            b = B['foot' + sd]
+            z = f['R'][b][:, 2]
+            pitch = math.degrees(math.atan2(-z[1], z[0] * u[0] + z[2] * u[1]))
+            old = J['ball' + sd]
+            low = min(old[1], J['heel' + sd][1])
+            f['R'][b] = BB.Ry(head + g * toe) @ BB.Rx(pitch * (droop if pitch > 25 else 1 - (1 - droop) * max(0, pitch) / 25))
+            along = (old[[0, 2]] - c) @ u
+            for nm in ('thigh', 'shin'):                                 # the knee bends straight ahead, never bowed out to the side
+                y = -f['R'][B[nm + sd]][:, 1]
+                f['R'][B[nm + sd]] = BB.Ry(head + g * toe * .5) @ BB.Rx(-math.degrees(math.atan2(y[0] * u[0] + y[2] * u[1], -y[1])))
+            x, zz = c + u * along + side * g * width * k
+            q = joints(who, f)
+            a = q['an' + sd] - q['ball' + sd] + np.array([x, old[1], zz])
+            a[1] += max(0, low - (a[1] + min(q['ball' + sd][1], q['heel' + sd][1]) - q['an' + sd][1]))        # no lower than it was
+            BB.reach(f, who, 'leg' + sd, a)
+    return F
+
+
 def fit(who, m, floor=0.0, plant=True, hands=True, scale=True, keepoff=True, ground=None, speed=.55):
     """The move on one person: [frame]. Feet (and hands) that are still near the ground are nailed there; the legs follow.
     ground: a function (x, z) -> height of what is stood on (steps, a box), else the flat floor."""
