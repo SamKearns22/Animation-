@@ -1,0 +1,88 @@
+{
+ "title": "invented-santa",
+ "fronts": [],
+ "tq": [],
+ "unsure": [],
+ "gain": 1.0,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {},
+  "strength": {
+   "crows_feet": 1.0,
+   "eye_bags": 0.8,
+   "forehead": 0.6
+  }
+ },
+ "colours": {
+  "skin": [
+   238,
+   186,
+   164
+  ],
+  "hair": [
+   238,
+   238,
+   236
+  ],
+  "lip": [
+   196,
+   104,
+   100
+  ],
+  "brow": [
+   232,
+   232,
+   230
+  ],
+  "cloth": [
+   200,
+   30,
+   40
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "C": {
+   "what": "no photos: invented (a grotto Santa in his sixties): the average face made broad and full-cheeked",
+   "measures": {
+    "face_wide": 1.02,
+    "jaw_wide": 1.0,
+    "forehead_wide": 0.93,
+    "eyes_apart": 1.325,
+    "eye_size": 0.19,
+    "eye_open": 0.36,
+    "eye_tilt": 0.0,
+    "brow_high": 0.42,
+    "brow_slope": 2.0,
+    "nose_long": 0.42,
+    "nose_wide": 0.74,
+    "mouth_wide": 0.8,
+    "lip_top": 0.121,
+    "lip_low": 0.183,
+    "philtrum": 0.133,
+    "chin_long": 0.27
+   }
+  }
+ },
+ "card": {},
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.7,
+  "sock": 0.5,
+  "iris_r": 1.2,
+  "pupil_r": 0.5,
+  "iris": [
+   74,
+   116,
+   158
+  ],
+  "shade": 0.4
+ },
+ "picked": "C",
+ "picked_by": "The Patriot Christmas Special chat 2 (23 Dec): made by hand, no photos: he is invented"
+}

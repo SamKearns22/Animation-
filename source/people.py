@@ -685,7 +685,7 @@ def _fact(d, key, val, people):
         elif kind == 'short':                      # B1 (27 Nov): a house head's solid short full beard, colour C
             d['beard'] = colour(rest or 'black')
             d['beard_style'] = 'short'
-        elif kind in ('goatee', 'moustache'):      # Dumbsday (18 Dec): a house head's solid moustache (and goatee)
+        elif kind in ('goatee', 'moustache', 'santa'):      # Dumbsday (18 Dec): a house head's solid moustache (and goatee)
             d['beard'] = colour(rest or 'black')
             d['beard_style'] = kind
         elif kind == 'pencil':                     # Milburn (17 Nov): a thin pencil moustache, nothing else
@@ -1050,7 +1050,10 @@ def _hero_extras():
     """Dumbsday's superhero costumes (people_heroes.py, 18 Dec): torso pieces, and arm pieces ('arm': drawn over the
     sleeve, under the hand, by views_b.sleeved_arm through arm_pieces below)."""
     import people_heroes as PH
-    return {**{k: ('torso', f) for k, (f, _) in PH.TORSO.items()}, **{k: ('arm', f) for k, f in PH.ARM.items()}}
+    import people_christmas as PX                 # Santa's suit, the elf, winter coats, hats (Patriot Christmas, 23 Dec)
+    return {**{k: ('torso', f) for k, (f, _) in PH.TORSO.items()}, **{k: ('arm', f) for k, f in PH.ARM.items()},
+            **{k: ('torso', f) for k, (f, _) in PX.TORSO.items()}, **{k: ('arm', f) for k, f in PX.ARM.items()},
+            **{k: ('hat', f) for k, f in PX.HAT.items()}}
 
 
 def arm_pieces(p, sh, el, wr, w, side, sp):
@@ -1078,7 +1081,8 @@ def turned():
             'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back),
             'polo': dict(back=PW.polo_back), 'badge': dict(back=None), 'police': dict(back=PW.police_back, own={'side': PW.police_side}),
             'hoodie': dict(back=PW.hoodie_back),
-            **{k: dict(back=b) for k, (_, b) in __import__('people_heroes').TORSO.items()}}
+            **{k: dict(back=b) for k, (_, b) in __import__('people_heroes').TORSO.items()},
+            **{k: dict(back=b) for k, (_, b) in __import__('people_christmas').TORSO.items()}}
 
 
 def pieces(sp):
@@ -1131,7 +1135,9 @@ def _head_parts():
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
           'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
-          'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
+          'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings') + (   # Dumbsday costumes (people_heroes.py, 18 Dec)
+          'santa suit', 'elf tunic', 'puffer', 'parka', 'overcoat', 'fur cuffs', 'elf sleeves', 'santa hat', 'elf hat',
+          'bobble hat')   # Christmas and winter (people_christmas.py, 23 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 
@@ -1168,6 +1174,9 @@ def install(cast):
     import people_hats as PH                     # craft change 1: a crowd member's beanie or cap, every view
     if PH.draw not in V.HEAD_WEAR:
         V.HEAD_WEAR.append(PH.draw)
+    import people_christmas as PX                # the Santa, elf and bobble hats
+    if PX.wear not in V.HEAD_WEAR:
+        V.HEAD_WEAR.append(PX.wear)
     import people_work as PW
     if PW.police_strap_over not in V.HEAD_WEAR:        # Coplifting: the vest's strap over the arm, side-on
         V.HEAD_WEAR.append(PW.police_strap_over)

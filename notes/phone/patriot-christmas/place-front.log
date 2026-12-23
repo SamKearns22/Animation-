@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/user/Animation-/source/phonelook_draw.py", line 143, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 131, in main
+    out = draw(argv[1], argv[2], argv[3], argv[4] if len(argv) > 4 else None)
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in draw
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+          'pose': lambda: draw_pose(name)}[kind]()
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in <lambda>
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+                                                                      ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 72, in draw_place
+    return _strip([_phone(places.picture(view, film))], [view], f'{film}, {view}: as a phone shows it')
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 721, in picture
+    paint_with(img, desc, view, B.Cam(1.0), 0.0, [], layers=('back', 'mid', 'front'))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 604, in paint_with
+    ps = [p for p in pieces(desc, view) if layer_of(v, p.it) in layers]
+                     ~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 438, in pieces
+    return [Piece(v, it, v['place']['colours']) for it in v['items']]
+            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 281, in __init__
+    __import__('propsheet').need_photo(it['kind'])   # Sam's Y (7 Dec): a new prop kind is drawn from its photo
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/propsheet.py", line 113, in need_photo
+    raise NoPhoto('no reference photo for ' + ', '.join(f'"{n}"' for n in lack) +
+                  ' (Sam\'s Y, 7 Dec: every new prop kind is drawn from its own photo): save one under '
+                  'references/FILM/ and add a line "NAME: path" to references/props.txt')
+propsheet.NoPhoto: no reference photo for "mall shops" (Sam's Y, 7 Dec: every new prop kind is drawn from its own photo): save one under references/FILM/ and add a line "NAME: path" to references/props.txt

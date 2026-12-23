@@ -701,34 +701,51 @@
 - 174: `both` Several props(i) as one.
 - 181: `class Sounds` 
 
-## blocks_face.py (1068 lines)
+## blocks_fabric.py (259 lines)
+- 1: (the file) blocks_fabric: a cloth thing held up in two hands: folded, let fall open, turned round (The Patriot Christmas Special, Dec 2026). Fabric .......... a real little cloth in two layers, held along its top edge; rows folded up into the hands until let go, then it drops under its own weight, swings and hangs; turned about its middle it lags and settles balaclava ....... its two painted sides: the front (eye hole, the word in Union Jack capitals) and the plain back, knitted Holding ......... a person holding it up: where the hands go for each stage (hold, let fall, one hand to the middle, turn, take the other corner), so the hands and the cloth always agree python3 source/blocks_fabric.py side OUT.png the front as painted python3 source/blocks_fabric.py strip OUT.jpg [T0 T1 n] python3 source/blocks_fabric.py clip OUT.mp4
+- 21: HERE (data)
+- 31: DOT (data)
+- 34: `union_jack` The flag as it really is (3:5 bands, the red diagonals offset), any width.
+- 56: `sides` (front, back), top edge first, as pictures DOT dots a metre.
+- 101: `class Fabric` Held along its top edge. folds: how many layers it is folded into before it is let go.
+- 156: _SIDES (data)
+- 159: `mesh` The cloth's points -> a solid with its two painted sides. The front is the side its rows (top down) and column ¦ s (cL to cR) wind towards.
+- 183: `class Holding` times: up (it is held up folded), drop (the folds are let go), turn (it starts to turn round), and the end. Th ¦ e word faces them until the turn.
+- 222: `scene` 
+- 235: `cam` 
+- 239: `main` 
+
+## blocks_face.py (1184 lines)
 - 1: (the file) blocks_face (the building-blocks trial, job B, faces: notes/blocks-faces.md). A TRIAL, apart from the kit: nothing imports it, it edits no shared tool. Each person is TRACED off their own photos onto a grid (100 units between the eyes, y down, 0,0 midway between the eyes): their own head outline, brows, eyes, nose, mouth, lines, ears, hair (front and side), glasses, beard. The four things a stranger knows them by are then pushed (`push`). The traced curves lie on a head built from the same person's own face points and side view, so one drawing turns: front, three-quarter and side are the same head, flat colour and house ink. trace file references/faces/NAME/trace.py (P = dict(...)), the face points beside it (points.npy) Face(P).render(yaw, pitch, roll, ex, scale) -> RGBA picture; ex: jaw, smile, wide, pucker, brow, frown, lids, look python3 source/blocks_face.py grid PHOTO OUT.png [x0,y0,x1,y1] [SCALE] the photo on the tracing grid python3 source/blocks_face.py points PHOTO NAME saves the person's face points
 - 21: HERE (data)
 - 22: REFS (data)
 - 23: INK (data)
-- 25: RES (data)
-- 29: `smooth` A smooth curve through pts; a point given twice is a corner.
-- 54: `ss` 
-- 59: `mir` 
-- 63: `ring` Angles all the way round, closer together where a squared-off ring runs flat.
-- 72: `class Sdf` Signed distance to a polygon (inside positive), sampled anywhere.
-- 104: `pushed` The exaggeration: each push scales/moves a soft patch round its middle. X is (n,3).
-- 124: `class Face` 
-- 360: EXPRESSIONS (data)
-- 363: SPEECH (data)
-- 370: HOUSE (data)
-- 373: `house` The same traced person in the house finish.
-- 391: PIVOT (data)
-- 394: `class Draw` 
-- 970: `suit` A shirt, tie and lapels for the shoulders: a list for P['clothes'].
-- 984: `profile` The side view down the middle, from the heights read off the grid and how far the nose, brow and chin stand ou ¦ t.
-- 991: `both` The other side of a face's brow or eye, mirrored: returns dict(L=, R=).
-- 998: `skull` The back of the head for a crown at this height.
-- 1003: `uniform` School uniform (Gryffindor by default): white collar, striped tie, V-neck jumper with its two trim bands, open ¦ robe.
-- 1017: `load` 
-- 1028: `points` The person's own face points, turned straight, 100 units between the eyes.
-- 1038: `align` 
-- 1048: `grid` 
+- 25: JAWCUT (data)
+- 26: RES (data)
+- 30: `smooth` A smooth curve through pts; a point given twice is a corner.
+- 55: `kn_` 
+- 59: `ss` 
+- 64: `mir` 
+- 68: `ring` Angles all the way round, closer together where a squared-off ring runs flat.
+- 77: `class Sdf` Signed distance to a polygon (inside positive), sampled anywhere.
+- 109: `pushed` The exaggeration: each push scales/moves a soft patch round its middle. X is (n,3).
+- 129: `class Face` 
+- 410: EXPRESSIONS (data)
+- 413: SPEECH (data)
+- 420: HOUSE (data)
+- 423: `house` The same traced person in the house finish.
+- 441: PIVOT (data)
+- 444: `hang_long` 
+- 448: `class Draw` 
+- 1084: `suit` A shirt, tie and lapels for the shoulders: a list for P['clothes'].
+- 1098: `profile` The side view down the middle, from the heights read off the grid and how far the nose, brow and chin stand ou ¦ t.
+- 1105: `both` The other side of a face's brow or eye, mirrored: returns dict(L=, R=).
+- 1112: `skull` The back of the head for a crown at this height.
+- 1117: `uniform` School uniform (Gryffindor by default): white collar, striped tie, V-neck jumper with its two trim bands, open ¦ robe.
+- 1131: `load` 
+- 1144: `points` The person's own face points, turned straight, 100 units between the eyes.
+- 1154: `align` 
+- 1164: `grid` 
 
 ## blocks_faults.py (147 lines)
 - 1: (the file) DO NOT OPEN THIS FILE IF YOU ARE JUDGING THE BLIND TEST (notes/blocks-seeing.md says when it may be opened). blocks_faults: the planted faults of the seeing trial, laid over blocks_scene by its HOOKS and AFTER; nothing else changes. The answer key is notes/blocks/key-do-not-open.md. python3 source/blocks_faults.py 1|2 OUT.mp4 REC.json | frame 1|2 T OUT.jpg
@@ -740,6 +757,27 @@
 - 103: `story` 
 - 116: `balloon` 
 - 128: `setup` 
+
+## blocks_lap.py (285 lines)
+- 1: (the file) blocks_lap: one person leaping onto a seated person's lap and sitting there (The Patriot Christmas Special, Dec 2026). Chair ........... a big padded armchair as solid pieces (seat height, back, arms); tilts as one piece when it rocks seated .......... a person sitting in it, feet flat on the floor, hands on its arms (their own bones; nothing stretches) lap ............. the place on a seated person's thighs where somebody else's hips rest leap_lap ........ the run (a recorded one), the gather, a long split leap that turns in the air, the landing across the lap: the hips' path is a thrown thing's path and ends exactly on the thighs; both bodies, the cushion and the chair give under the weight, then settle on_lap .......... the pose sat across a lap, for the talking after it python3 source/blocks_lap.py strip OUT.jpg [T0 T1 n] python3 source/blocks_lap.py clip OUT.mp4
+- 21: HERE (data)
+- 29: SEAT (data)
+- 33: `Rz` 
+- 38: `slab` A flat shape (x, y points, any outline) made z0 to z1 thick, its edge a little rounded.
+- 57: `arc` 
+- 62: `dense` Points added along straight edges, so a rounded edge stays a line and not a fan.
+- 72: `class Chair` A big red armchair for a grotto. sink: how far the cushion is pressed down; tilt: degrees it rocks to our righ ¦ t.
+- 103: `tilted` A person carried round with the rocking chair.
+- 112: `hip_rest` How far a person's hip joints are above what they sit on.
+- 118: `thigh_top` A point on top of a seated person's thighs, u of the way from hips to knees, x (-1 to 1) from their right thig ¦ h to their left.
+- 126: `seated` Sitting back in the chair facing us. lift: metres both feet come off the floor.
+- 145: `on_lap` Sat across a lap like a small child: hips and legs across, chest and face brought round to us. Its hips are pu ¦ t on the lap by the caller.
+- 152: `put_hips` 
+- 158: `spring` A blow's give: 0, a quick press to 1, then a few dying bounces to rest at 0.
+- 165: `press` 
+- 172: `leap_lap` a leaps onto b's lap from our left. Returns the two people's frames, the chair for every picture, and the mome ¦ nts.
+- 258: `cam` 
+- 262: `main` 
 
 ## blocks_look.py (962 lines)
 - 1: (the file) blocks_look: seeing a draft properly (building-blocks trial, job A, 22 Dec). ONE command turns a draft into a few phone-size pages, each readable in one look, plus a short list of what the numbers say. Advice only: it stops nothing. Apart from the kit: it imports the engine's own tap (views.TAP) and edits nothing. In use only if Sam says so. python3 source/blocks_look.py pack VIDEO.mp4 OUTDIR [--record REC.json | --film MODULE] python3 source/blocks_look.py record MODULE REC.json the engine's record alone (who is where, every drawing) python3 source/blocks_look.py again OLD.mp4 NEW.mp4 T OUT.jpg [--who NAME --record REC.json] after a fix: before over after, half a second either side of T python3 source/blocks_look.py rank FAULTS.md the fault list, worst first, the top five on top THE PAGES (OUTDIR), in the order to open them 1-film-N.jpg the whole film small, four pictures a second, and under each row the SOUND: its loudness, what is said, and how much each person is moving, on one clock: a late reaction is a gap you can see story.md the UNDERSTANDING form: filled in from 1-film alone, before the script is opened (STORY below) 2-person-WHO-N that person cut out by the engine and enlarged at every beat: body, face, both hands 2-eyes everyone's eyes alone, large, and where the other person is: a wrong look shows 3-same-WHO the same head, body and held thing from every shot, drawn at ONE size, so a change shows 4-move-N the MOVEMENT: each part's path through the shot, a dot per drawing (bunched = slow, spread = fast), and its speed underneath; a flat line is a part that never moves numbers.md what the record measures: jumps, sliding feet, frozen parts, sizes and colours that change faults.md the form for step 7: each fault, its cause, its best fix, what better looks like (FAULTS below) THE RECORD {'fps', 'dur', 'shots': [[name, t0, t1]], 'lines': [[t0, t1, who, text]], 'frames': [{'t', 'shot', 'people': [{'who', 'yaw', 'k' (picture dots per body unit), 'at' {part: [x, y]}, 'head': box, 'props': [box], 'face': {...}}], 'things': [[name, box]]}]}. Recorder() takes it from any film that draws people with the kit (views.person). With no record (somebody else's film) people come from a body finder on the picture (from_picture: seeing.py's), rougher. Recorder 70 | from_picture 209 | sound 393 | film page 399 | person page 455 | eyes page 490 | same page 564 | movement 629 | numbers 714 | forms 863 | pack, again, rank, main 881
@@ -852,7 +890,24 @@
 - 682: `_quiet` 
 - 687: `strip` n drawings of a move in a row.
 
-## blocks_reel.py (665 lines)
+## blocks_queue.py (209 lines)
+- 1: (the file) blocks_queue: one person shoving through a line of people (The Patriot Christmas Special, Dec 2026). barger .......... walks hard along the line (a recorded walk, hurried, leaning in); each arm lands on the person it moves knocked ......... an adult hit by his weight: 'back' (reels away from us, facing him) or 'on' (pitched forward past us), then steadies, turns and stares after him, each with their own size of hit, timing and answer (ANSWERS) pulled .......... a child drawn clear by a grown-up before he gets there, and how the child takes it (KIDS) barge ........... the whole line: LINE says who stands where and what happens to each cam ............. a side-on camera that travels with him, a little ahead python3 source/blocks_queue.py strip OUT.jpg [T0 T1 n] python3 source/blocks_queue.py clip OUT.mp4
+- 20: HERE (data)
+- 29: PACE (data)
+- 30: IRKED (data)
+- 31: ANGRY (data)
+- 32: CRY (data)
+- 33: LOST (data)
+- 41: `stand` Waiting in a line, weight on one leg.
+- 51: `answer` What a knocked grown-up does with the body once steady: [(seconds from steady, pose, ease)].
+- 67: `knocked` An adult in the line at x, struck at `hit` seconds.
+- 94: `pulled` A child drawn back out of the way at `at` seconds, then how they take it.
+- 112: LINE (data)
+- 116: `barge` Returns the cast's frames, and when each person is met.
+- 181: `cam` 
+- 187: `main` 
+
+## blocks_reel.py (668 lines)
 - 1: (the file) blocks_reel: the moves, put together and filmed (building-blocks trial, job C, Dec 2026). A trial: no film uses it. fall_flat ....... after a trip: hands out, chest down, legs kicked up, a skid, still (posed; no recording has it) MOVES ........... name -> how to make it: (who, move facing the way it goes, notes) strip / clip .... a picture strip, or a clip with a camera that follows python3 source/blocks_reel.py strip OUT.jpg NAME ... python3 source/blocks_reel.py clip OUTDIR NAME ... NAME+1: with stretched drawings python3 source/blocks_reel.py beside OUT.jpg RECORDINGS_FOLDER NAME ...
 - 19: HERE (data)
 - 25: DOWN (data)
@@ -881,40 +936,40 @@
 - 245: `heavy` A crate too heavy for him: grip, a held strain, up in stages, then he leans back under it, shaking.
 - 259: `hit_back` A blow to the face from our right: the head goes first, then the shoulders, then the feet must catch up.
 - 282: `nose_of` 
-- 287: `flight` A ball along path [(seconds, point or None: this person's nose then)], falling in an arc between them.
-- 301: `stagger` A football in the face: the head goes, he reels back, catches his balance on wide feet and holds his nose.
-- 323: `dive` 
-- 329: `leap` 
-- 335: `hurdle` 
-- 342: `kick` 
-- 348: `sit_down_hard` Backwards off the feet: seat first, roll back, legs up, then flat (posed, facing +z, falling to -z).
-- 360: `back_down` a, then falling back onto the seat and flat out.
-- 368: `sit_up_stand` From flat on the back: up on the elbows, sits, tucks a foot, pushes off the floor, rises, sways (posed, the wa ¦ y it lies).
-- 388: `sequence_ball` Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up.
-- 422: `walking` 
-- 429: `chair` 
-- 438: `sit` 
-- 454: `point` 
-- 468: SAD (data)
-- 469: JOY (data)
-- 470: LAUGH (data)
-- 471: FURY (data)
-- 472: SLY (data)
-- 475: `feel_sad` 
-- 480: `feel_joy` 
-- 485: `feel_fear` 
-- 492: `feel_laugh` Holding his belly, folded over, a slapped knee, up again pointing at what is so funny, helpless.
-- 515: `feel_sly` 
-- 520: `feel_fury` Fists dragged up, then both slammed down with a stamp, twice; then he leans in and shakes one (posed).
-- 531: FEELINGS (data)
-- 532: MOVES (data)
-- 536: `ready` 
-- 544: `falls_of` Pictures where the body hits the floor: the hips or the chest come down fast and stop.
-- 556: `dressed` Dust where a body lands, a sound for every step, landing and blow, stretched drawings if asked: (Js, props, WA ¦ V).
-- 575: `cams` Follows the middle of the whole person, heads, hands and feet, so that one lying down is not cut off.
-- 593: REAL (data)
-- 595: OURS (data)
-- 598: `beside` Each move under the real person it was learned from (their recorded joints as a stick figure).
+- 289: `flight` A ball along path [(seconds, point or None: this person's nose then)], falling in an arc between them.
+- 303: `stagger` A football in the face: the head goes, he reels back, catches his balance on wide feet and holds his nose.
+- 325: `dive` 
+- 331: `leap` 
+- 337: `hurdle` 
+- 344: `kick` 
+- 350: `sit_down_hard` Backwards off the feet: seat first, roll back, legs up, then flat (posed, facing +z, falling to -z).
+- 362: `back_down` a, then falling back onto the seat and flat out.
+- 370: `sit_up_stand` From flat on the back: up on the elbows, sits, tucks a foot, pushes off the floor, rises, sways (posed, the wa ¦ y it lies).
+- 390: `sequence_ball` Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up.
+- 424: `walking` 
+- 431: `chair` 
+- 440: `sit` 
+- 456: `point` 
+- 470: SAD (data)
+- 471: JOY (data)
+- 472: LAUGH (data)
+- 473: FURY (data)
+- 474: SLY (data)
+- 477: `feel_sad` 
+- 482: `feel_joy` 
+- 487: `feel_fear` 
+- 494: `feel_laugh` Holding his belly, folded over, a slapped knee, up again pointing at what is so funny, helpless.
+- 517: `feel_sly` 
+- 522: `feel_fury` Fists dragged up, then both slammed down with a stamp, twice; then he leans in and shakes one (posed).
+- 533: FEELINGS (data)
+- 534: MOVES (data)
+- 538: `ready` 
+- 547: `falls_of` Pictures where the body hits the floor: the hips or the chest come down fast and stop.
+- 559: `dressed` Dust where a body lands, a sound for every step, landing and blow, stretched drawings if asked: (Js, props, WA ¦ V).
+- 578: `cams` Follows the middle of the whole person, heads, hands and feet, so that one lying down is not cut off.
+- 596: REAL (data)
+- 598: OURS (data)
+- 601: `beside` Each move under the real person it was learned from (their recorded joints as a stick figure).
 
 ## blocks_scene.py (599 lines)
 - 1: (the file) blocks_scene: the TEST SCENE (building-blocks trial, 22 Dec; Sam's pick 4 of seven): ten seconds, two invented people, one cafe. Every later change to a drawing tool is drawn on it, so old and new can be put side by side. It is a trial piece, apart from the kit: it imports the kit and edits none of it. THE SCRIPT (12 drawings a second, 120 drawings) s1 0.0-2.6 wide Len stands with a full cup; Dot sits at the table; her bag lies on the floor between them. LEN: "Forty years a waiter. Never dropped a cup." s2 2.6-3.9 Dot, near her eyes drop to the bag, then she points at it. DOT: "Mind the bag." s3 3.9-6.3 wide He walks to the table looking at her, not the floor; his foot catches the bag (4.75), three stumbling steps, the coffee leaves the cup, he steadies himself: the cup still in his hand. s4 6.3-7.4 Dot, near her shock from the trip (she jumped as he fell), and it turns into a grin. s5 7.4-10 wide He sits down with dignity, coffee all down his shirt, and holds up the cup. LEN: "Not one cup." She looks at the shirt, and laughs. ACTING len_at(t) / dot_at(t): dict(x, d, yaw, sp, j, head_yaw): change a person here picture(t) one drawing, no captions (1080 x 1920) overlay(img, t) the caption on it HOOKS [fn(t, shot, people)] called before the drawing (a tool on trial swaps a person here; people = {'len': dict, 'dot': dict, 'bag': dict}); AFTER: [fn(t, shot, img, people)] on the picture sound() (samples, rate): two computer voices standing in, footsteps, the trip, the splash render(OUT) the film as MP4; --fps 12 python3 source/blocks_scene.py render OUT.mp4 [--small] [--record REC.json] python3 source/blocks_scene.py frame T OUT.jpg
@@ -995,6 +1050,30 @@
 - 276: `draw_new` blocks_scene's own slot for a tool on trial: this person, in its picture.
 - 297: `hook` 
 - 302: `on` 
+
+## blocks_wear.py (390 lines)
+- 1: (the file) blocks_wear: what the body kit's people wear (Sam, 23 Dec: "work your way down the body"). Used by blocks_body for every person with a traced head (CAST 'face'). The clothes are DRAWN, like the passed heads and shoulders (blocks_face.suit, uniform): flat shapes in metres, x to the person's own left, y up from the hip joints. A shape is painted on the cloth of the solid body, so it turns, bends and foreshortens with it, and its edge is one house line. dress(J, view) ....... the whole person but the head (that is laid in by blocks_body._lay_head, neck and all) Cloth ................ one garment's paint: poly, line, stamp on the front or back; uv() says where a point of the body lies on it design(s) ............ WEAR name -> the list of shapes: two_piece (suit; a woman's with an open collar), robe (school), armour (Thor), bomber (The Patriot) _arms, _legs, _collars . sleeves, plain circle hands (Sam, 23 Dec: "Keep the hands circles"), trousers, shoes, collars as real bands round the neck
+- 21: S (data)
+- 23: TH (data)
+- 28: `curve` 
+- 33: `class Cloth` 
+- 48: `patch_uv` Corners of every patch between rows and columns: X, Y (n, m) places on the cloth, F (m,) which columns' gaps a ¦ re in front; C the Cloth.
+- 58: `wings` A shirt collar's two points, as in the passed heads and shoulders.
+- 64: `two_piece` A suit: shirt, tie, lapels, one button, breast pocket, pocket flaps; without a tie the collar is open (a woman ¦ 's trouser suit).
+- 99: `robe` School uniform under an open robe (the HBO pair's): white collar, striped tie, V-neck jumper with its bands, t ¦ he robe's fronts and hood.
+- 121: `armour` Thor: a dark sleeveless breastplate with two silver discs at the collar bones, plates below, a belt; the cape' ¦ s red over each shoulder.
+- 138: `bomber` The Patriot's jacket: zip, ribbed hem, the poppy on his own left breast.
+- 155: DESIGN (data)
+- 156: _PAINT (data)
+- 159: `painted` (torso cloth, its lines): drawn once a person.
+- 185: _BADGE (data)
+- 188: `badge_sleeve` A sleeve's cloth with one round sew-on badge: across the picture is the way round (degrees), down it the way a ¦ long.
+- 205: `dress` 
+- 258: `_collars` 
+- 288: `_arms` 
+- 333: `ball` 
+- 338: `_tube_uv` A sleeve with paint on it: the way round is measured from the outside of the arm towards the front, the same o ¦ n both arms.
+- 358: `_legs` 
 
 ## bob3d.py (534 lines)
 - 1: (the file) The solid bob (DWP'd's work coach, Sam's "1 Y", 2 Dec 2026): a straight chin-length bob with a full fringe, built ONCE as a 3D haircut round the kit head, and every view (front included) cut from it with one outline. Why: Sam on the turned bob, "This angle is incorrect" and then "No, it's terrible. Doesn't match at all. Looks weird." The turned haircut was put together per view from separate flat pieces (turnhead.hair's top, people_famous. _turned_long's hanging part, a far-side strip), each placed by eye, so the front and the turned views disagreed (fringe, both side curtains, length, inner lines where the pieces overlapped). Now there is one shape: * the head is turnhead's own rings (TurnFace.ring), the hair a solid shell round them, so it turns with the head; * its sizes are read off the people kit's FRONT bob (people_parts._hair_mass and _hair_front): the outer half width row by row, the fringe line, the temples, the ends at the jaw; so at 0 degrees it IS the front bob; * below the temples the hair hangs straight down (each ring is the widest of the head's rings above it), so it never follows the jaw in; its front edge is a straight drop in front of the ear (Sam's photos in notes/learn/bob-3d/refs: front and side); * drawn: every point of the solid is put on screen with its depth; the hair is seen wherever it is nearer than the head (or off the head), and that one shape is filled and inked round once. No inner lines can exist. draw(img, p, f, L, hc, head_poly) the bob in frame f (a TurnFace; the front uses front_frame), after the face front_frame(f, sp, L) a TurnFace at 0 degrees laid exactly on the front head's frame seen_mask(...) the hair's visible shape on screen (draw and the check use it) faults(sp) the check: each turned view against the front (bob_faults; kittest solid_bob) sheet(out) close-ups at 0, 45, 90, 135, 180 and the full figures (for Sam) Map: the front's numbers 40 | the solid 95 | on screen 170 | draw 230 | the check 290 | sheet 370
@@ -7511,6 +7590,32 @@
 - 751: `main` 
 - 764: `class LevelCam` A level camera: height `up` m, horizon row, lens px; x across, d forward from the lens, z up (metres). ¦ (Lifted from milburn_sets into the places kit, 24 Nov, so new films need not load a finished film's file.)
 
+## places_grotto.py (502 lines)
+- 1: (the file) The places kit's Santa's grotto pieces (The Patriot Christmas Special, 23 Dec): a shopping-centre grotto in the flat house look, ONE plan in metres for every camera that looks along +depth (side on along the queue, front on at the chair). Drawn from references/patriot-christmas/ (features.md lists what makes it a grotto). Every kind is a plan kind. Pieces: `mall shops` (two floors of lit shop fronts, the upper one behind a glass balustrade), `hung stars` (big baubles and stars on wires), `grotto hut` (plank wall, striped posts, snowy gable, garland, the sign), `red stage` (low carpeted platform, gold edge), `floor carpet`, `throne` (gold carved frame, buttoned red plush; `rock` degrees, `sink` metres for a landing), `christmas tree` (baubles, lights, star, or `snowy 1`), `presents` (a heap), `picket fence` (white, snow at its foot, garland `garland 1`), `rope line` (brass posts, red ropes), `candy cane`. Map: helpers 25 | mall 60 | hung stars 135 | hut 165 | stage, carpet 245 | throne 280 | tree 395 | presents 455 | fence, rope, cane 520
+- 26: WHITE (data)
+- 27: LIGHT (data)
+- 28: BAUBLES (data)
+- 31: `_g` (piece, P(x, z, d) -> own units, size(d) -> own units per metre).
+- 38: `_rect` 
+- 42: `_flat` 
+- 48: `_on` Whether any of x0..x1 at depth d is in the picture (1080 wide): a long queue draws only what is seen.
+- 59: `mall_shops` Two floors of shops across the back of a shopping centre: lit glass fronts under named fascias, pale pilasters ¦ ; the upper walkway's edge and glass balustrade, its shops quieter behind. Kept pale so people stand out from it.
+- 128: `hung_stars` Big gold stars and red baubles hung on wires from the ceiling (z1), by turns, at `at xs`, `drops` metres down.
+- 146: `_star` 
+- 152: `_garland` A fir garland along own-unit points: a dark body with short needles breaking its edge, lights and red baubles.
+- 176: `grotto_hut` The hut wall behind the chair (x, z: the wall; depth: its plane): upright planks, red and white striped posts  ¦ at its ends, a gable roof thick with snow, a fir garland with lights along the eaves, the grotto's sign in the gable.
+- 234: `red_stage` The low platform (x, z, depth): red carpet on top and over its front edge, a gold trim, puffs of snow at the e ¦ nds.
+- 251: `floor_carpet` A red carpet flat on the floor, a thin gold band just inside its edges.
+- 262: THRONE (data)
+- 267: `throne` Santa's throne seen from the front (x: its width; z: the floor it stands on up to the crest; depth: the seat's ¦ front to its back). A gold carved frame with rolled shoulders and a crowned crest, buttoned red plush, a deep cushion, gold arms ending in scrolls, carved apron and curled feet. `rock`: the whole chair tips sideways about its feet, degrees (+ to our right); `sink`: the cushion goes down, metres (a landing).
+- 335: `christmas_tree` A full fir (x: the width of its lowest boughs; z: floor to tip; depth: its trunk): tiers of drooping boughs, ¦ each shading the one below, warm lights, red, gold and white baubles, a gold star. snowy 1: snow on each tier.
+- 393: WRAPS (data)
+- 397: `present` One wrapped box with its ribbon and bow, on a Face: front left corner u, v; base z; w wide, dp deep, h high.
+- 418: `presents` A heap of wrapped presents: `boxes` 'x depth base width high; ...' in plan metres, far to near.
+- 429: `picket_fence` A white picket fence with drifts of snow at its foot and a lit fir garland along its top rail.
+- 459: `rope_line` The queue's barrier: brass posts `every` metres (round foot, ball top) joined by sagging red velvet ropes.
+- 486: `candy_cane` A big standing candy cane, its hook to our right (x: its width; z: its height).
+
 ## places_outside.py (394 lines)
 - 1: (the file) The places kit's outdoor pieces (ranking item 5; overnight chat 5b, 14 Nov): skies, brick and stone fronts, ribbons of windows, an entrance, sign boards, paving and tarmac, planted walls, steps and their rails, trees, lamp posts, bollards, a gatehouse's pilasters, arched windows and arched gate. Lifted unchanged in look from Blessed's court_out and gates (blessed_sets.py) and made general: every position is in metres (the piece's own x, z and depth, through `pc.P(x, z, depth)`), every trim is in the piece's own units at its REF (or its look's). Registered into places_parts.KINDS (places_parts imports this file at its end). Map: helpers 30 | sky and clouds 50 | fronts 75 | windows 130 | entrance and signs 175 | ground 235 | walls, steps, rails 300 | trees and posts 360 | the gatehouse 400
 - 22: `_L` (piece, Lp(x, d, z) -> own units, ppm(d) in own units)
@@ -7539,7 +7644,7 @@
 - 319: `arched_window` A tall round-headed window: a stone surround and hood, a red-brown frame, small panes, a sill, a keystone.
 - 346: `arched_gate` A stone round arch over a timber double gate (x: the opening; z: ground to the arch's spring): a surround ¦ `jamb` m wide with voussoirs and a keystone, a square iron grille in the arch, the gate's boards and two leaves, a wicket door (x0 x1 height, m) standing open onto a dark yard. `wall`: how far behind the wall's face it is.
 
-## places_parts.py (519 lines)
+## places_parts.py (520 lines)
 - 1: (the file) The places kit's library (ranking item 5; overnight chat 5, 14 Nov): every piece a place is made of, lifted unchanged in look from Blessed's set file (blessed_sets.py) and made general: each piece draws in its own units (pixels at REF pixels per metre, from its front face's top-left corner, or from its point for a point piece), so the kit (places.py) can stand it anywhere in metres and any level camera draws it at its true size. A KIND is a dict: fn(p, img, cam, a, t) draws it (p a Pen in the piece's own units; a its params, with w and h the front face's size in those units; a['piece'].P(x, z) turns a point in metres into them); ref = REF (None: no trim, lines and edges at the house width at any distance); params {name: type} the lines it reads ('c' colour, 'm' metres, 'n' number, 'pt' a point 'X Z', 'nums' numbers, 's' text); looks {NAME: values} its house trims, each with the REF it was drawn at; overall = True for a light over the whole picture (no depth); band = True for a wall, rail or floor (not a thing for the collision check). The outdoor pieces are in places_outside.py and the indoor ones (rooms, the van, the cell, phones, the TV room, a TV) in places_rooms.py; both register into KINDS (imported at this file's end). Map: helpers 40 | walls, rails, floors 60 | courtroom pieces 110 | the table 380
 - 24: HERE (data)
 - 29: KINDS (data)
@@ -11283,6 +11388,25 @@
 - 53: `frame` 
 - 73: `clip` 
 
+## notes/learn/body-kit/look.py (25 lines)
+- 7: `one` 
+- 19: `sheet` 
+
+## notes/learn/body-kit/mv.py (19 lines)
+- 7: S (data)
+- 8: `one` 
+
+## notes/learn/body-kit/poses.py (65 lines)
+- 6: `tube` 
+- 8: `box` 
+- 16: `pose` 
+- 54: `F1` 
+- 55: `one` 
+- 58: `nod` 
+
+## notes/learn/body-kit/z.py (9 lines)
+- 3: `big` 
+
 ## notes/learn/coaster/rider_test.py (16 lines)
 - 4: B (data)
 
@@ -13061,7 +13185,7 @@
 - 324: `head_png` His head straight on, as likeness.py check wants it (the bare face; --average: the average face, the bias). ¦ --bare: the head only, cut at the chin (nametest.py: the tracksuit's zip collar made the blind helper say Zelensky).
 - 339: `faces_sheet` His face large in each mood, two photos beside (rule 76).
 
-## blocks_body.py (1156 lines)
+## blocks_body.py (1414 lines)
 - 1: (the file) blocks_body: one body for anyone (building-blocks trial, job C, Dec 2026). A trial: no film uses it. A solid body drawn flat, like the Birthday dancer it grew from (branch claude/birthday2-chat1, commit 1ae1f6d2b: the one depth picture, one ink line, hands and planted feet are its ideas), but for any build, any clothes, any turn, and moved by whole-bone turns, so a recorded real movement and a posed one are the same kind of thing. BONES / frame ... a FRAME is where the hips are and how each bone is turned: {root (3), R (17,3,3), grip, face} at rest: standing, arms straight out, facing +z, own LEFT hand at +x, palms down. Metres, y up. CAST ............ the invented people: build, clothes, hair joints .......... every joint of a person in a frame (bones never stretch; the spine is one smooth bend) shapes .......... the solid pieces: body, limbs, hands with fingers, shoes, clothes, head with a face Loose ........... skirts, coat tails, ponytails: real little cloth, late and heavy, kept off the body Cam / draw ...... any camera; everyone (and any props) in one picture with one ink line; paper() lays the house look python3 source/blocks_body.py turn OUT.jpg [WHO ...] each person from eight sides
 - 28: HERE (data)
 - 30: INK (data)
@@ -13080,55 +13204,70 @@
 - 97: SG (data)
 - 98: GRIP (data)
 - 102: TORSO (data)
-- 109: MAN (data)
-- 110: WOMAN (data)
-- 111: SK (data)
-- 112: CAST (data)
-- 132: FACE (data)
-- 135: `frame` A standing frame, arms hanging. Bones named in k are given as 3x3 turns.
-- 155: YS (data)
-- 159: `class _At` The spine's point at a height (metres up the straight body from the hip joints).
-- 168: `joints` Every joint (metres, the room) of `who` in frame F.
-- 208: `two` The middle joint between a and b, bent towards pole; b comes in if it is out of reach. Returns (middle, b).
-- 221: `reach` Bend a leg ('legL') or arm ('armR') so its ankle or wrist is at target (w: how much). Changes F's bones; the ¦ knee or elbow keeps pointing the way it did.
-- 246: PARTS (data)
-- 248: PID (data)
-- 249: NP (data)
-- 250: GROUP (data)
-- 251: JUMP (data)
-- 252: OWN (data)
-- 268: CHAIN (data)
-- 274: `class Mesh` 
-- 331: `bend` The line a-b-c with its corner rounded.
-- 341: `along` 
-- 346: `body_ring` The body's cross-section at height y: centre, across, front, half width, how far to the front, to the back.
-- 364: `on_body` The point on the front (or back) of the body x metres to the person's left of the middle, at height y.
-- 372: `ring_pts` 
-- 379: `strip` A patch lying on a surface: pt(x, y) between xl(y) and xr(y).
-- 386: `_hand` 
-- 409: `_shoe` 
-- 444: HEAD (data)
-- 446: HH (data)
-- 447: EX (data)
-- 450: `class Head` The head's surface: pt(az, y) round it, at(x, y) straight onto the face; lift pushes out from it.
-- 486: `_hairline` How far down the hair comes, going round from the front (a: degrees from straight ahead).
-- 501: `_head` 
-- 547: `_face` 
-- 627: `_hair` 
-- 682: `smooth_line` 
-- 693: TH (data)
-- 694: WEAR (data)
-- 699: `shapes` The person's solid pieces. view: the way to the camera (the far arm and leg are drawn a shade darker).
-- 792: `_clothes` What is drawn on the clothes: necklines, shirt front, lapels, tie, seams, belt, pockets.
-- 861: RODS (data)
-- 865: `rods` The body as rounded rods (from, to, radius).
-- 881: `class Loose` A person's skirt, coat tails and ponytail, stepped through time: step(J, t) -> what shapes() draws.
-- 1017: `class Cam` at: where it stands; to: what it looks at; lens: how tall the picture is, in metres, at `to`.
-- 1040: `draw` Everyone in one picture (RGB, at cam.ss times the size). people: joints from joints() (with J['loose']); props ¦ : Mesh objects. bg: a colour or a picture that size. floor: (colour, y) a flat floor with a horizon.
-- 1093: `_shadow` One soft flat shadow on the floor: under everything near it, smaller and fainter as the person leaves the grou ¦ nd.
-- 1125: `small` 
-- 1131: `paper` The house look: laid on paper (the shared tool, unchanged).
-- 1137: `turnsheet` 
+- 113: MAN (data)
+- 114: WOMAN (data)
+- 115: SK (data)
+- 116: CAST (data)
+- 136: SEVEN (data)
+- 147: FACE (data)
+- 150: `frame` A standing frame, arms hanging. Bones named in k are given as 3x3 turns.
+- 170: YS (data)
+- 174: `class _At` The spine's point at a height (metres up the straight body from the hip joints).
+- 183: HAND (data)
+- 186: `hand_r` 
+- 190: `acting` The body's own words for a feeling (FACE) in the traced head's words (blocks_face ex).
+- 205: `joints` Every joint (metres, the room) of `who` in frame F.
+- 249: `put` The middle of a circle hand at target (a grip on a prop, a cheek, a table top): the arm bends to bring it ther ¦ e.
+- 259: `two` The middle joint between a and b, bent towards pole; b comes in if it is out of reach. Returns (middle, b).
+- 272: `reach` Bend a leg ('legL') or arm ('armR') so its ankle or wrist is at target (w: how much). Changes F's bones; the ¦ knee or elbow keeps pointing the way it did.
+- 297: PARTS (data)
+- 300: PID (data)
+- 301: NP (data)
+- 302: GROUP (data)
+- 303: JUMP (data)
+- 304: OWN (data)
+- 320: CHAIN (data)
+- 326: `class Mesh` 
+- 394: `bend` The line a-b-c with its corner rounded.
+- 404: `along` 
+- 409: _SMOOTH (data)
+- 412: `body_ring` The body's cross-section at height y: centre, across, front, half width, how far to the front, to the back.
+- 437: `on_body` The point on the front (or back) of the body x metres to the person's left of the middle, at height y.
+- 445: `ring_pts` 
+- 452: `strip` A patch lying on a surface: pt(x, y) between xl(y) and xr(y).
+- 459: `_hand` 
+- 482: `_shoe` 
+- 517: HEAD (data)
+- 519: HH (data)
+- 520: EX (data)
+- 523: `class Head` The head's surface: pt(az, y) round it, at(x, y) straight onto the face; lift pushes out from it.
+- 559: `_hairline` How far down the hair comes, going round from the front (a: degrees from straight ahead).
+- 574: `_head` 
+- 620: `_face` 
+- 700: `_hair` 
+- 755: `smooth_line` 
+- 766: TH (data)
+- 767: WEAR (data)
+- 774: `shapes` The person's solid pieces. view: the way to the camera (the far arm and leg are drawn a shade darker).
+- 863: `_loose_sheets` 
+- 875: `blocks_wear_open` 
+- 879: _FACES (data)
+- 882: `face_of` The person's traced head (built once).
+- 891: FLIP (data)
+- 894: `on_head` Points of the traced head (its own units) out in the room.
+- 899: `_neck` One skin from inside the jaw down into the collar: its top turns with the head, its foot with the chest, and i ¦ t bends evenly between.
+- 940: `_lay_head` The traced head laid into the picture at its true depth, so hands, props and collars pass in front of it or be ¦ hind it.
+- 971: `_clothes` What is drawn on the clothes: necklines, shirt front, lapels, tie, seams, belt, pockets.
+- 1040: RODS (data)
+- 1044: `rods` The body as rounded rods (from, to, radius).
+- 1066: `class Loose` A person's skirt, coat tails and ponytail, stepped through time: step(J, t) -> what shapes() draws.
+- 1237: `class Cam` at: where it stands; to: what it looks at; lens: how tall the picture is, in metres, at `to`.
+- 1260: `draw` Everyone in one picture (RGB, at cam.ss times the size). people: joints from joints() (with J['loose']); props ¦ : Mesh objects. bg: a colour or a picture that size. floor: (colour, y) a flat floor with a horizon.
+- 1334: `_painted` 
+- 1351: `_shadow` One soft flat shadow on the floor: under everything near it, smaller and fainter as the person leaves the grou ¦ nd.
+- 1383: `small` 
+- 1389: `paper` The house look: laid on paper (the shared tool, unchanged).
+- 1395: `turnsheet` 
 
 ## brexit_is_done.py (550 lines)
 - 1: (the file) Open Wounds (brexit-is-done): the film (chat 10, 24 Nov). Three interviews, one line each: Theresa May in her BBC interview, Kemi Badenoch on a building site overrun by wolves, Tony Blair in an oak room as wolves chase the guests; the cut on the lunge to the sign-off. Built in film order (Sam, 24 Nov, Q8): shot 1 first, each shown before the next. MAP (rule 61) setup ............. NAME, FILM, FPS, LINES (stand-in timing, 3.3 words a second, until Sam records), SHOTS, DUR, T (beats), SHOT_CAST, HOOK, KEEP_CLEAR, scene_of(t), shot_of(t) framing ........... FACE_X, EYE_Y, HEAD_PX: the interview look (Sam, 24 Nov: all three in May's place and size, face centre about 62% across; note 9: May a little wider, about waist up) people ............ CAST from story/brexit-is-done-people.txt; scale_at(pxm, sp); seated(img, who, L, x, d, t, yaw) shot 1 ............ may_shot(t): the places kit's view `may` (story/brexit-is-done-places.txt), May seated, turned to screen-left (looking off-frame left at the unseen interviewer, item 14) shot 2 ............ kemi_shot(t): the site with its background action (brexit_is_done_action.site_actors: the attack, the runner, the bar fight, the milling wolves) painted among the pieces far to near shot 3 ............ blair_shot(t): the oak room with the chase painted among its pieces (ACT.room_actors: guests through the doors, the tray, the wolves; the corridor's people through the doorway), Blair, the lunger (ACT.lunger) picture ........... picture(t) -> the clean frame (no captions, no Hook Text: finish.py adds those) main .............. stills python3 source/brexit_is_done.py stills OUT_DIR T [T ...] python3 source/brexit_is_done.py final OUT.mp4 [--small] [--span T0 T1] a clip, the animatic, the final
