@@ -815,6 +815,31 @@ def flat_ankle_joins_leg_and_foot():
 
 
 @test
+def flat_body_shapes_apart():
+    """Sam, 23 Dec: "there are at least six body types per sex that need adapting, plus the distinction between children and adults". Seven builds of men and eight of women, no two of a sex
+    with the same outline (chest, waist, hips, thighs, belly and seat), and children of 5, 8, 11 and 15 with a child's proportions: a bigger head, narrower shoulders, no small adult."""
+    import blocks_flat as FL
+    import blocks_shapes as SH
+    import numpy as np
+    B, m = FL.B, {}
+    for w in SH.STAND_INS:
+        G = FL.track(w, [B.frame()])[0]
+        s = G['s']
+        c = [FL._w(G, y, 0) for y in (.39, .13, 0.)]
+        m[w] = np.array([c[0][0], c[1][0], c[2][0], c[1][1], c[2][2], .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1), .06 * s['limb'] * s.get('arms', 1), s.get('stoop', 0) * .003])
+    near = min((float(np.abs(m[a] - m[b]).max()), a, b) for a in m for b in m if a < b and a[:2] == b[:2] and a[:2] in ('m_', 'w_'))
+    q = {w: FL.proportions(w) for w in SH.STAND_INS}
+    grown = min(q[w]['heads'] for w in q if w[:2] in ('m_', 'w_'))
+    kids = [[q[f'{g}_{a}']['heads'] for a in (5, 8, 11, 15)] for g in ('boy', 'girl')]
+    B.CAST['_small'] = dict(B.CAST['m_average'], size=.65)                # an adult only made smaller: what a child must never be
+    small = FL.proportions('_small')['heads']
+    del B.CAST['_small']
+    rise = all(a < b for k in kids for a, b in zip(k, k[1:])) and max(k[2] for k in kids) < grown - .2
+    ok = len(SH.MEN) >= 6 and len(SH.WOMEN) >= 6 and near[0] > .008 and rise and small > max(k[2] for k in kids)
+    return ok, f'{len(SH.MEN)} men, {len(SH.WOMEN)} women, the two most alike ({near[1]}, {near[2]}) {near[0] * 100:.1f} cm apart (over .8); children {kids[0][0]:.1f}, {kids[0][1]:.1f}, {kids[0][2]:.1f}, {kids[0][3]:.1f} heads tall at 5, 8, 11, 15, adults {grown:.1f} or more, a shrunk adult ({small:.1f}) told apart'
+
+
+@test
 def flat_people_dressed_and_in_proportion():
     """The seven practice people as flat drawings (body kit stage 4b). Sam, 23 Dec: "Torso may be a tad too small now? There's a puppet-like feel to the proportions", then
     "Definitely 1": everyone keeps that size, and the old small-bodied Burnham is caught. Each garment has its own drawing in every view: the cape covers Thor's back and not his front,

@@ -1691,9 +1691,12 @@ def proportions(who):
     G = flat(who, f, plan(who, [f])[0])
     head, hip = (F.y1 - F.y0) * u, J['P'][1] - g
     crown, trunk = J['A'][1] + (130 - F.y0) * u - g, J['at'](.505)[1] - J['P'][1]
-    child = s['size'] < .88
+    b_ = s.get('build', '')
+    child = s['size'] < .88 or b_.startswith('child')
     m = dict(height=crown, heads=crown / head, trunk=trunk / crown, legs=hip / crown, shoulders=(abs(G['shL'][0] - G['shR'][0]) + .092 * J['k'] * (.3 + .7 * s['limb'])) / head)
     lim = dict(heads=(4.0, 5.2) if child else (5.0, 6.4), trunk=(.32, .40), legs=(.42, .485), shoulders=(.95, 1.35) if child else (1.28, 1.9) if s['sex'] == 'f' else (1.42, 1.9))
+    if b_:                                                         # a named build is meant to be broader or narrower than most; a small child's legs are shorter (blocks_shapes)
+        lim.update(shoulders=(.88, 1.42) if child else (1.12, 2.1), legs=(.39, .485), heads=(4.0, 6.0) if child else lim['heads'])
     m['faults'] = [f'{k} {m[k]:.2f}, wanted {a} to {b}' for k, (a, b) in lim.items() if not a <= m[k] <= b]
     return m
 
