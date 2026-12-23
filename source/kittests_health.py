@@ -753,6 +753,38 @@ def flat_sleeve_seam_stops_low():
 
 
 @test
+def lips_follow_the_sounds():
+    """Sam, 23 Dec: "try and make their mouth movements a bit more natural". Lips come from a word's sounds, not its spelling: m, b and p shut for a drawing, vowels open, never a
+    jump from wide open to shut and back more than the words ask, and closed when nobody speaks."""
+    import blocks_speech as BS
+    import numpy as np
+    L = BS.Lips([(0., .5, 'movie'), (.5, .9, 'bad'), (.9, 1.3, 'cheap')])
+    at = [L.at(i / 12 - .04) for i in range(20)]
+    shut = [max(e.get('close', 0) for e, _ in (L.at(t - L.LEAD + d) for d in (-.02, 0, .02))) for t in L.c[L.shut]]
+    jaw = np.array([e['jaw'] for e, _ in at])
+    ok = min(shut) > .9 and jaw.max() > .4 and np.abs(np.diff(jaw)).max() < .65 and L.at(3.)[1] < .05 and BS.sounds('turn')[1] == 'ER1'
+    return bool(ok), f'm, b, p shut {min(shut):.2f} (over .9); jaw up to {jaw.max():.2f}, at most {np.abs(np.diff(jaw)).max():.2f} in one drawing; {L.at(3.)[1]:.2f} when silent'
+
+
+def hook_text_edges_smooth():
+    """Sam, 23 Dec: "Clean up the pixelated hook text". The card's edge fades over a dot or two at both sizes: no hard steps."""
+    import hook_text
+    import numpy as np
+    import tempfile
+    from PIL import Image
+    out = []
+    for w in (540, 1080):
+        with tempfile.TemporaryDirectory() as d:
+            hook_text.card(w, w * 16 // 9, 'Test Card Here', 900, d + '/a.png')
+            a = np.array(Image.open(d + '/a.png'))
+        white = (a[..., :3].min(-1) > 250) & (a[..., 3] > 250)
+        top = np.argmax(white, 0)[white.any(0)][w // 40:-w // 40]
+        c = np.nonzero(white.any(0))[0][w // 40:-w // 40]
+        half = np.mean([20 < a[max(0, y - 1), x, 3] < 250 for y, x in zip(top, c)])           # the dot just above the box: part see-through
+        out.append(half)
+    return bool(min(out) > .7), f'part see-through edge dots: {out[0]:.0%} small, {out[1]:.0%} full size (over 70%)'
+
+
 def flat_walk_towards_us_is_plain():
     """Sam, 23 Dec: "The walking forward is a bit too jolly and swaying". The walk is never exaggerated: walking towards us the head keeps within 10 cm of a straight
     path, the shoulders tilt under 7 degrees, no hand crosses the chest and the feet do not cross.

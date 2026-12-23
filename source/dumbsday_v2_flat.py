@@ -6,9 +6,12 @@ MAP
   WHO, who_of() ........ which kit person draws each hero (dd_* once their group has landed, the kit's Thor until then); python3 ... who prints it
   face_ex() ............ V2's face for this moment (lips on Sam's takes, feeling, blink) in the traced head's own words
   Place ................ where a person stands in the picture: V2's units (neck at 0, y down) to dots; the crown and the soles are where V2 has them
-  posed() .............. V2's joints (arms, stance, lean, glance) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
+  _moves(), lips() ..... this look's own acting (story/dumbsday-v2-flat-moves.txt over V2's file); lips from the sounds of the words (blocks_speech)
+  melt(), given_way() .. the line-up's hero poses giving way on "terrible"
+  posed() .............. V2's joints (arms, stance, lean, glance: the head turns up to HEAD_TURN) as the kit's bones; AT_FACE: a hand that touches the head goes to the flat head's own place
   draw_flat() .......... the kit's person on V2's picture (only the dots they cover change); returns where the hands and joints came out
   hero(), doom() ....... one person at their mark, with what they hold laid over the circle hand (hammer, shield, staff, pistol, rings, lightning, tail)
+  blown() .............. the ride's wind: hair, coats, the tail
   coaster_frame() ...... V2's ride with all eleven seated as flat people
   picture(), alone(), main() ... as V2's
 
@@ -79,6 +82,30 @@ def _moves():
 
 _moves()
 
+
+def _remember():
+    """How far a nod or a slump moves the eyes is measured by drawing V2's old heads, about a minute for each worker of a render: measured once, kept beside the film."""
+    import ast
+    import json
+    A, path = D._AC, os.path.join(HERE, 'data', NAME + '-px.json')
+    if os.path.exists(path):
+        A._PX_CURVE.update({ast.literal_eval(k): [tuple(q) for q in v] for k, v in json.load(open(path)).items()})
+    real = A.px_curve
+
+    def px_curve(*a, **k):
+        n = len(A._PX_CURVE)
+        r = real(*a, **k)
+        if len(A._PX_CURVE) != n:
+            tmp = f'{path}.{os.getpid()}'
+            old = json.load(open(path)) if os.path.exists(path) else {}
+            json.dump(dict(old, **{repr(q): [[float(x), float(y)] for x, y in v] for q, v in A._PX_CURVE.items()}), open(tmp, 'w'))
+            os.replace(tmp, path)
+        return r
+    A.px_curve = px_curve
+
+
+_remember()
+
 # ------------------------------------------------------------------------------------------------ the face
 _LIPS = {}
 
@@ -105,7 +132,7 @@ def face_ex(sp, look=0., say=None):
     ex, talk = say or ({}, 0.)
     ex, still = dict(ex), 1. - talk
     c = float(np.mean(two(sp.get('corners', 0)))) + .35 * abs(float(np.mean(two(sp.get('smirk', 0)))))
-    ex['smile'] = float(np.clip(c * (.95 if c > 0 else .6) * (1. - .45 * talk), -.9, 1.3))
+    ex['smile'] = float(np.clip(c * (.95 if c > 0 else .6) * (1. - .22 * talk), -.9, 1.3))
     add = {}
     if sp.get('sing_smile') and c > .5:                                  # V2's grin: the teeth show
         add = dict(jaw=.30, wide=.75, lip_up=.35)
@@ -165,6 +192,7 @@ def _turned(v, yaw):
     return np.array([x * math.cos(a) + z * math.sin(a), -y, -x * math.sin(a) + z * math.cos(a)])
 
 
+HEAD_TURN = 18.                                    # the most a flat head turns to look at someone (rule 38 allows 25; looked at on five people and Doom, 23 Dec)
 SIDE_ON = 55.
 TILT = .14                                         # V2 looks a little down on its people: a hand held out to us sits lower
 AT_FACE = {'cyclops': {'R': (168., 112.)}}        # two fingers at the visor: beside the eye, head units (out from the middle, up from the neck's pivot)
@@ -189,6 +217,33 @@ def _bring(G, sd, to):
     G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - K.unit(H - E) * r
 
 
+# ---- the line-up's hero poses, and how they give way when Thor says it ("the whole team's poses melting": the beat sheet, shot 9)
+MELT = dict(steve=-.35, cyclops=.10, nightcrawler=.30, gambit=.45, yelena=.20, shangchi=.55, samw=.40, mystique=.75, reed=.05)      # seconds after "terrible", each in their own time
+MELT_LOW = dict(gambit=.45, nightcrawler=.35, samw=.8)            # how far, where the pose is held by something (the staff, a hand near the ground, the shield)
+
+
+def melt(who, t):
+    if D.act_of(t) != 's10' or who not in MELT:
+        return 0.
+    a = D.word_at(10, 'terrible') + MELT[who]
+    return MELT_LOW.get(who, 1.) * D._AC.ease(float(np.clip((t - a) / .7, 0, 1)))
+
+
+def given_way(j, j0, w):
+    """The action pose j with its arms w of the way to those of j0 (just standing), the back straightening out of its fighting lean and the shoulders dropped. The feet stay planted."""
+    j = dict(j)
+    for v2 in 'LR':
+        for a in ('el', 'wr'):
+            j[a + v2] = tuple(np.array(j[a + v2], float) * (1 - w) + (np.array(j0[a + v2], float)) * w)
+    d = 22. * w
+    for v2 in 'LR':
+        for a in ('sh', 'el', 'wr'):
+            q = np.array(j[a + v2], float)
+            j[a + v2] = (q[0], q[1] + d * (a == 'sh' or 1), q[2])
+    j['nod'] = j.get('nod', 0.) + 6. * w
+    return j
+
+
 def at_face(j, v2):
     """How far a hand on its way to the head has come, 0 to 1."""
     return float(np.clip((230. - j['wr' + v2][1]) / 330., 0, 1))
@@ -206,9 +261,11 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
     u, bob = pl.unit, float(j.get('bob', 0.)) + .5 * float(j.get('dip', 0.))
     f['root'] = np.array([0., crown(kw)[1] - bob * u, 0.])
     lean = float(np.clip(j.get('lean', 0.), -12, 36))
-    for b, q in (('pelvis', .25), ('abdomen', .7), ('chest', 1.), ('neck', .8)):
-        f['R'][K.B[b]] = K.Rx(lean * q)
-    f['R'][K.B['head']] = K.Rz(-float(j.get('head_roll', 0.))) @ K.Rx(float(np.clip(j.get('nod', 0.), -14, 14)))
+    roll = float(np.clip(j.get('head_roll', 0.), -16, 16))
+    low_ = float(np.clip((np.mean([j['sh' + q][1] for q in 'LR']) - 60.) / 26., 0, 1)) if not seated else 0.      # shoulders dropped: 0 to 1
+    for b, q, z in (('pelvis', .25, .0), ('abdomen', .7, .22), ('chest', 1., .40), ('neck', .8, .55)):            # the whole trunk goes with a tilt of the head, not the head alone
+        f['R'][K.B[b]] = K.Rz(-roll * z) @ K.Rx(lean * q)
+    f['R'][K.B['head']] = K.Rz(-roll) @ K.Rx(float(np.clip(j.get('nod', 0.) + 5. * low_, -14, 14)))
     f['ex'] = ex or {}
     for v2, sd in SIDE.items():
         sg = K.SG[sd]
@@ -216,7 +273,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         for bone, d in (('uarm', el - sh), ('farm', wr - el)):
             i = K.B[bone + sd]
             f['R'][i] = K.between(f['R'][i] @ np.array([sg, 0., 0.]), _turned(d, yaw)) @ f['R'][i]
-        f['shrug'] = dict(f.get('shrug', {}), **{sd: float(np.clip((60. - sh[1]) * u, 0, .05))})
+        f['shrug'] = dict(f.get('shrug', {}), **{sd: float(np.clip((60. - sh[1]) * u, -.045, .05))})
         J = K.joints(kw, f)
         if seated:
             f['R'][K.B['thigh' + sd]] = K.Rz(sg * 6) @ K.Rx(-84)
@@ -230,7 +287,7 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(5., bob * .04)))
     if view != 'front':
         f['R'] = np.einsum('ij,njk->nik', K.Ry(FL.VIEWS[view]), f['R'])
-    p = dict(view=view, turn=0., pivot=f['root'], head=0, look=0.)
+    p = dict(view=view, turn=0., pivot=f['root'], head=float(np.clip(.9 * (hy or 0.), -HEAD_TURN, HEAD_TURN)) if view == 'front' and not seated else 0, look=0.)
     G = FL.flat(kw, f, p)
     low = float(np.clip((bob - 30.) / 30., 0, 1)) if view == 'front' and not seated else 0.
     if low:                                        # a low stance has a clear knee: the thigh out to it, the shin nearly straight down to a flat foot
@@ -247,9 +304,12 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
             fa = K.unit(G['wr' + sd] - G['el' + sd]) * K.hand_r(s) * G['k'] * .72
             to = np.array([q[0], 928. - bob + q[1] - TILT * q[2]]) * u + fa
             _bring(G, sd, G['hand' + sd] + (to - G['hand' + sd]) * up)
-    if who in GUARD and bob > 50 and view == 'front':
+    up_ = float(np.clip((330. - max(j['wr' + q][1] - j['sh' + q][1] for q in 'LR') + 60.) / 330., 0, 1)) if who in GUARD else 0.   # his guard comes down with his arms
+    if who in GUARD and bob > 50 and view == 'front' and up_:
         for sd in 'LR':
+            was = G['el' + sd], G['hand' + sd]
             e, h = (G['sh' + sd] + np.array([K.SG[sd] * x, y]) * u for x, y in GUARD[who])
+            e, h = was[0] + (e - was[0]) * up_, was[1] + (h - was[1]) * up_
             G['el' + sd], G['hand' + sd], G['wr' + sd] = e, h, h - K.unit(h - e) * K.hand_r(s) * G['k'] * .72
     for v2, (x, y) in (AT_FACE.get(who, {}) if view == 'front' else {}).items():
         w = at_face(j, v2)
@@ -283,8 +343,8 @@ class Quick(FL.Sheet):
         r[a == 255] = np.round(np.array(col, np.float32)).astype(np.uint8)
 
 
-def draw_flat(img, G, pl, sway=0., inside=None):
-    """The kit's person on V2's picture. Only the dots they cover change."""
+def draw_flat(img, G, pl, sway=0., inside=None, first=None):
+    """The kit's person on V2's picture. Only the dots they cover change. first(S, G): something drawn behind them."""
     import cv2
     SS = D.B.SS
     ss = SHEET[0] or (3 if SS == 1 else 2)
@@ -312,6 +372,8 @@ def draw_flat(img, G, pl, sway=0., inside=None):
         S = Quick((w, h), at, k, bg=(0, 0, 0), ss=ss)
         S.im[:] = bg
         S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
+        if first:
+            first(S, G)
         FL.person(S, G)
         return S.im
     big = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
@@ -483,8 +545,14 @@ def hero(who, t, cam):
             j, hy = D.action_pose(who, j, hy, any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in D.LINES), lens=lens, body=yaw)
             yaw += D.ACTION[who][0]
             first += D.ACTION[who][0]
-        if who == 'samw' and shot == 'samw':
-            j = D._shield_up(j)
+        w = melt(who, t)
+        if w and shot == 'L':
+            j = given_way(j, D.pose_of(who, t, sp)[0], w)
+        if who == 'samw' and shot == 'samw':                          # the shield sinks as his confidence does (the beat sheet: "shield lowers a little"): it did not move at all
+            j2, j3 = D._shield_up(j), dict(j)
+            D.V.arm_to(j3, 'L', (-40., 330., 130.), 'down', 'fist')
+            w = D._AC.ease(float(np.clip((t - D.word_at(8, 'why') - .1) / 1.1, 0, 1)))
+            j = dict(j2, **{a + 'L': tuple(np.array(j2[a + 'L'], float) * (1 - w) + np.array(j3[a + 'L'], float) * w) for a in ('el', 'wr')})
         kw = who_of(who)
         pl = Place(kw, Xf, Yf, s, who)
         if Xf + 500 * s < 0 or Xf - 500 * s > 1080 or Yf - 1300 * s > 1920 or Yf + 60 * s < 0:
@@ -574,6 +642,45 @@ def _tub(who):
     return min(a[0], b[0]), max(a[0], b[0]), (a[1] + b[1]) / 2
 
 
+# hair, coats and the tail in the ride's wind (the beat sheet: "hair and capes blown back")
+WINGS = ('steve', 'yelena')                                       # long hair: one soft wing of it streaming off each side of the head
+FLAPS = dict(gambit=(.30, .30), nightcrawler=(.17, .16), reed=(.13, .13))      # an open coat's fronts and collar: out past the shoulder, up
+
+
+def blown(S, G, who, t):
+    """What the wind has hold of, flat, drawn behind them: long hair streaming off the head, a coat's fronts flying, Nightcrawler's tail up over the seat. Each flutters in its own time."""
+    k, F, u, s = G['k'], G['J']['F'], G['J']['u'], G['s']
+    face, a = K.face_of(s), FL._on(G, K.COLLAR)[0]
+    ph = (hash_(who) % 17) * .7
+    if who in FLAPS:
+        out, up = FLAPS[who]
+        col = K.dk(s.get('sleeve', s['top']), .82)
+        for sg in (-1, 1):
+            q = G['sh' + ('L' if sg > 0 else 'R')]
+            w = [math.sin(t * 15 + ph + sg * 1.3 + i * 1.1) for i in range(4)]
+            P = [(-.09, -.16), (-.09, .05), (.03, .09 + .01 * w[0]), (out * .55, up * .55 + .02 * w[1]), (out + .015 * w[2], up * .80 + .035 * w[3]), (out * .92, up * .45 + .03 * w[2]), (out * .55, .0 + .02 * w[1]), (.05, -.16)]
+            S.shape(S.poly(FL._curve(np.array([q + np.array([sg * x, y]) * k for x, y in P]))), col, .9)
+    if who == 'nightcrawler':
+        skin, hip = face.P['col']['skin'], a - [0, .30 * k]
+        w = [math.sin(t * 11 - i * .8 + ph) for i in range(6)]
+        c = FL._curve(np.array([hip + np.array([.10 * i + .02 * w[i] * i / 5, [0, .12, .30, .46, .60, .66][i] + .03 * w[i] * i / 5]) * [k * (.95 if i < 4 else .80), k] for i in range(6)]), False)
+        d = K.unit(c[-1] - c[-6])
+        n = np.array([-d[1], d[0]])
+        m = S.tube(c, np.interp(np.linspace(0, 1, len(c)), [0, 1], [.026, .012]) * k, end=True)
+        S.poly(np.array([c[-1] + (d * x + n * y) * k for x, y in ((0, .012), (-.03, .058), (.112, 0), (-.03, -.058), (0, -.012))]), m)
+        S.shape(m, skin)
+    if who in WINGS:                               # only the ends lift, out and up (locks all round stood out like thorns; long ones off the top like antlers)
+        ry = (130 - face.y0) * u / 2
+        c, rx, m = a + [0, s.get('neck', 84) * u + ry], 118 * u, None      # the head's middle; a little inside its sides
+        for sg in (-1, 1):
+            w = [math.sin(t * 13 - i * .9 + ph + sg) for i in range(4)]
+            P = [(.60, .55), (1.05, .42), (1.40, .16 + .03 * w[0]), (1.78 + .04 * w[1], .10 + .07 * w[1]), (2.02 + .05 * w[1], .24 + .12 * w[1]), (1.90 + .04 * w[1], -.12 + .09 * w[1]), (1.66, -.34 + .05 * w[2]),
+                 (1.84 + .05 * w[2], -.40 + .10 * w[2]), (1.62 + .04 * w[2], -.66 + .08 * w[2]), (1.25, -.92 + .03 * w[2]), (.80, -1.02), (.50, -.80)]
+            v = S.poly(FL._curve(np.array([c + [sg * x * rx, y * ry] for x, y in P])))
+            m = v if m is None else m | v
+        S.shape(m, face.P['col'].get('hair', (60, 44, 36)), .9)
+
+
 def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
     """Stands in for cloth.person inside V2's own coaster drawing: the same seat, size, springs and wind, the flat person sat in it."""
     import cloth as CL
@@ -600,7 +707,7 @@ def _rider(lay, cam1, X, Y, s, sp, t, yaw, j, cloths, **kw_):
             red = [(c, U) for c, U in cloths if getattr(c, 'name', '') in ('cape', 'cloak', 'thor cape')]
             if red:
                 lay.alpha_composite(CL.layer(red, L, 0, lay.size, 'behind', pw=max(1., 4 * s)))
-    draw_flat(lay, G, pl, 0., inside=_tub(who))
+    draw_flat(lay, G, pl, 0., inside=_tub(who), first=lambda S, G: blown(S, G, who, DC._NOW[0]))
     if who == 'shangchi':
         _rings(lay, Pts(G, pl), s, t, own)
     return None
