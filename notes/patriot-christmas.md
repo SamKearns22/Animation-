@@ -4,15 +4,16 @@ Title: The Patriot Christmas Special. Satire-style film (guides/satire.md). Scre
 The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He is our recurring Patriot.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
-- **Rules that bite next:** 94 (queue variety offered), 11 (one board of every shot before any move), 102 (moves by numbers: the leap, the shoving)
-- **Done:** chat 1 (Opus, 23 Dec): brief saved, kit searched, 12 shots and the beat sheet proposed (notes/patriot-christmas-beats.md), questions 1-6 sent.
-- **Spent against the estimate (rules 24 and 44):** see ledger (plan stage).
-- **Next:** Sam's answers; then (Opus, high) the grotto and props, which need no people; people drawn from the new body kit as its stages land on the main line.
-- **Needs Sam:** answers 1-6, Y or fixes to the beat sheet, his voice recordings. Sam, 23 Dec: "Please push notification whenever you require my input": every chat on this film sends one (PushNotification) each time it stops on a question.
-- **Read:** guides/job-packs.md "Plan"; notes/body-kit.md stage table (what has landed); notes/patriot-christmas-beats.md
+- **Rules that bite next:** 3 (the grotto from real photos, 8-10 features listed first, never from memory), 104 (Santa's suit beside real photos), 11 (one board of every shot before any more movement)
+- **Done:** chat 1 (Opus, 23 Dec, session_01J1JB7WrAnrBXeYrCpx1GvX): brief, plan, beat sheet agreed by Sam; three practice clips made and sent (shoving, leap, fabric), on the body kit's new people.
+- **Spent against the estimate (rules 24 and 44):** learn stage: three moves built in one chat; see ledger.
+- **2D, circle hands (Sam, 23 Dec, on the clips: "The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time"):** the movement passed; the people did not. The clips used the body kit's solid people (source/blocks_*). This film's people are the flat 2D house people: The Patriot from `source/patriots5_cast.py`, everyone else from the people kit; circle hands on every person, stand-ins too; the grotto a flat painted place. The clips are a guide for timing and poses only. No blocks_* person goes in a film frame unless Sam says that shot demands it.
+- **Next (Opus, high), Sam says ASAP:** (1) real photos of shopping-centre grottos, Santa's chair, suit and an elf costume; (2) the grotto as flat painted views of one plan in metres (places kit), side on along the queue and front on at the chair; (3) Santa and the elf in 2D, front, side and back, circle hands; the queue from the crowd pack in winter clothes; five 2D children (NEW: none exist, practised on a sheet first); (4) one board of all 12 shots to Sam; (5) the leap and the shoving redrawn with the 2D people, posed from the clips.
+- **Needs Sam:** question 1 (the leap in 2D too?) and question 2 (the body kit builds solid people: pause it?), asked 23 Dec by chat 1; his voice recordings.
+- **Read:** guides/job-packs.md "Plan"; notes/patriot-christmas-beats.md; notes/learn/patriot-christmas/README.md; notes/body-kit.md "Where things stand".
 - **Lost / Added:** Added (told Sam 23 Dec): grown-ups are shoved, children are pulled clear.
 - **Open rule requests:** none
-- **For Claude:** body kit chat 1 is session_01J1JB7WbhPpjqAtSMinPNNP (neck to feet, stages 1-4); children are its stage 5, sitting its stage 6. Never build a part given to that chat; merge the main line before each stage.
+- **For Claude:** moves are shared code: `source/blocks_queue.py` (barge, LINE, ANGRY), `source/blocks_lap.py` (leap_lap, on_lap, seated, Chair, cam), `source/blocks_fabric.py` (Fabric, Holding, sides). The body kit runs in its own chats (branches claude/body-kit-1, -2: merge the newest before each stage; never edit blocks_body, blocks_face or blocks_wear's existing people, and never build its stages: children are its stage 5). `santa0`, `kid1`, `kid2` are practice stand-ins only. Every question to Sam also sends a PushNotification (Sam, 23 Dec: "Please push notification whenever you require my input").
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -48,15 +49,15 @@ Gate (Statement One and Right first time):
 - 6 note given twice: The Patriot's collar and body faults (Patriots 5 notes 1, 3, 4) are held by the shared collar and body tools; look at them again on the new body.
 - 7 choices not mistakes: wording, tone and the fabric's staging are asked as numbered questions.
 
-Rehearsal clips sent: (not yet; the leap, the shoving, the fabric falling open, offered 23 Dec, question 2)
+Rehearsal clips sent: 23 Dec 2026: notes/learn/patriot-christmas/1-shoving.mp4, 2-leap.mp4, 3-fabric.mp4 (children in clip 1 are stand-ins; the real ones come from the body kit)
 
 Shot board sent: (not yet)
 
-Crowd variety offered to Sam: 23 Dec 2026 (question 6)
+Crowd variety offered to Sam: 23 Dec 2026 (question 6). His answer: "Everyone is angry, irritated or outraged, children are shocked, confused or upset"
 
 Acting notes sent to Sam: 23 Dec 2026 (inside the beat sheet, every person, every beat, the Move lines)
 
-Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sam's takes. Bleep: "fuck" (always); "dickhead" waits on question 4.
+Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sam's takes. Bleep: "fuck" only. "dickhead" is left unbleeped and written in full (Sam, 23 Dec, Y to question 4: it is on screen anyway): swearcheck.py must allow this one word for this film.
 
 ## The brief as a checklist (word for word from Sam, 23 Dec)
 | # | from the brief or a note | done? |
@@ -87,6 +88,7 @@ Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sa
 | 24 | "Santa and the employee shared a worried glance." | |
 | 25 | Patriot (genuinely emotional): "I love it. This is the best Christmas ever." | |
 | 26 | Santa (ecstatically): "Ho ho ho! I am glad you like it, little boy. Get the fuck off my lap." | |
+| 28 | Sam, 23 Dec, answers: "1. Asap" / "2 y" / "3. N" (he reads it, then turns it round to us) / "4. Y" (dickhead unbleeped) / "5. He gets cross at the end, quite firm" / "6. Everyone is angry, irritated or outraged, children are shocked, confused or upset" / "7. Y to beat sheet" | |
 | 27 | "new kits are currently being built and may need to be merged in as they complete" | |
 
 ## Exceptions (rule 13)
@@ -96,6 +98,9 @@ Sound (rule 26): voices only; the script's own "oof" and small gasp come from Sa
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
+| 1 | 12 | the last line | "He gets cross at the end, quite firm" (Sam, 23 Dec, his answer 5: Santa) | - | choice | no critique | choice: written into the beat sheet, shot 12: smile drops after "little boy", brows down, cross and quite firm to the end |
+| 2 | clips 1-3 | all | "remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D" | rule 38 | none: rule 38's checks read the old kit's drawings, and the body kit's solid people pass through none of them | no critique | seen before (Huang-derful, the NVIDIA opening): the rule is held only for the old kit's people; I used the body kit's solid people without telling Sam they are 3D. This film: 2D house people only (Where things stand); the body kit itself: question 2 to Sam. open |
+| 3 | clips 1-3 | hands | "we use circle hands at this time" | rule 41 | none: the practice stand-ins (blocks_body's trial cast) still draw fingers; only its dressed people have circles | no critique | seen before: circles on every person in this film, stand-ins too. open until the 2D clips |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - My choices, told to Sam 23 Dec (his to change): Santa has a real, full white beard, stout, sixties; the employee is a young woman in an elf costume; one Union Jack runs across all eight letters; grown-ups are shoved, children pulled clear.
@@ -142,3 +147,4 @@ Screenplay and title: given 23 Dec 2026 (the film's start: kit tests, rule 90)
 - A new or complex move: reaching, taking, carrying, stepping, opening, moving through a set, people and things passing in front of each other (brief: "passes"): moves by numbers: the room as solids in metres; every target tried from every sensible standing spot by the standard tests before drawing; only what passed is planned; arms and feet solved from where hands and feet must be, feet pinned to the floor; checked every 12th of a second, finer only round a fault; after any change every body part looked at. Tool: moveplan.py (sweep, judge_with, assign, timeline, arm_to, scan, record); world.py (THROUGH, SEEN, LAYER, LOOK); stepup.py (feet). Not: moves posed by eye then fixed note by note (Coplifting robber, chats 7-13: through the fridge and door, two drinks in one hand). Proof: rule 102; kittests moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front.
 - A leap, pounce, tackle or animal attack, and the person knocked down (brief: "leap"): attack.Attack: the leap's path ends on the victim's drawn chest and rides him down; the hit decides stagger, collapse or a throw back (feet swept, no squat); its own checks run on what it draws. Tool: attack.py; pounce.py (plan, knock, check, check_fall); moves.thrown; lying.thrown. Not: wolves that jumped over the man yet he fell (Open Wounds 13); the old squat-and-fall for every hit. Proof: kittests attack_drawn_from_the_tools, thrown_back_not_squatting, pounce_victim_falls_by_the_hit.
 - Eyes wide, a stare, shock (brief: "gasp"): the house eye that opens wide (the lids open, the coloured part keeps its size so white shows round it). Tool: faces.eyes (wide); turnhead.eyes (st['wide']); the acting set. Not: eyes that could not open (The Patriot 5, 51).
+- Sam, 23 Dec, on Santa's last line: "He gets cross at the end, quite firm". Smile drops after "little boy"; the last line is said straight at him, no other move.
