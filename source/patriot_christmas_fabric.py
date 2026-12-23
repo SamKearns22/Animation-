@@ -37,7 +37,7 @@ YANKS = [(.25, 'R'), (.58, 'L'), (.92, 'R')]
 SPREAD = 1.17                           # he takes its corners and pulls it to its width
 HOP = 1 / 3
 HOPS = [3.75, 4.08333, 4.41667, 4.75, 5.08333, 5.41667]
-HIGH = [.030, .040, .080, .095, .080, 0.0]                # how high he goes after each landing, metres
+HIGH = [.030, .040, .075, .085, .075, 0.0]                # how high he goes after each landing, metres
 FALL = CUT + .42
 READ = FALL + .55
 TURN = 8.83
@@ -252,7 +252,7 @@ def _px(t0):
     lens = P.lens('waist')
     k = lens.ppm(P.LAP_D)
     x, _ = lens.p(P.across('waist', P.LAP_X), P.LAP_D, 0.0)
-    return k, x, 1150.0
+    return k, x, 1260.0
 
 
 def _scraps():
