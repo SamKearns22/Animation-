@@ -447,76 +447,80 @@
    "chat": "92d5a1f2",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.65,
+   "cost": 2.12,
    "src": "estimate",
    "sid": "session_01J1JB7YF7gpqr1JgyeMZozp",
-   "steps": 56,
-   "hist_k": 325,
+   "steps": 76,
+   "hist_k": 357,
    "kinds": {
-    "tool search": 21.4,
-    "whole-file .py read": 1.0,
-    "renders": 8.2,
-    "pictures": 14.5,
-    "reading chat records": 0.2,
-    "reading notes": 1.2,
-    "running checks and tools": 0.8,
+    "tool search": 20.6,
+    "whole-file .py read": 0.8,
+    "renders": 7.6,
+    "pictures": 13.3,
+    "reading chat records": 0.3,
+    "reading notes": 1.1,
+    "running checks and tools": 0.6,
     "tool lookups": 0.3,
-    "app tools (chats, files sent)": 0.3,
-    "Claude's words (thinking and writing)": 35.6,
-    "start-up reading": 8.6,
-    "messages and reminders": 7.9
+    "app tools (chats, files sent)": 0.7,
+    "git and saving": 0.1,
+    "Claude's words (thinking and writing)": 35.9,
+    "messages and reminders": 9.6,
+    "start-up reading": 9.1
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 36,
+    "tool search": 44,
     "whole-file .py read": 3,
     "page.py": 0,
     "routine": 0,
-    "renders": 10,
-    "pictures": 30,
-    "other": 11
+    "renders": 13,
+    "pictures": 31,
+    "other": 18
    },
    "split": {
-    "usd": 6.0393,
-    "total": 6.0393,
+    "usd": 7.7457,
+    "total": 7.7457,
     "floor_k": 45,
     "blocks": {
-     "new writes": 37.0,
-     "carried history": 27.6,
-     "Claude's words": 25.8,
+     "carried history": 35.1,
+     "new writes": 32.2,
+     "Claude's words": 23.1,
      "start-up floor": 9.6
     },
     "origins": {
-     "Claude's words": 39.8,
-     "result: tool search": 23.5,
-     "result: pictures": 15.6,
+     "Claude's words": 38.0,
+     "result: tool search": 23.3,
+     "result: pictures": 16.1,
+     "messages and reminders": 10.2,
      "start-up floor": 9.6,
-     "messages and reminders": 8.8,
-     "result: other": 1.4,
-     "result: renders": 1.0,
+     "result: other": 1.5,
+     "result: renders": 1.2,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "thinking": 17.0,
-     "writing code": 16.9,
-     "looking at pictures": 15.6,
-     "reading kit code": 14.2,
+     "looking at pictures": 16.1,
+     "thinking": 15.2,
+     "writing code": 14.6,
+     "reading kit code": 13.5,
      "start-up reading (rules, tools, first files)": 9.6,
-     "our hooks (start-up, checks after each step)": 7.4,
+     "our hooks (start-up, checks after each step)": 8.4,
+     "reading notes": 5.0,
      "running checks and tools": 5.0,
-     "reading notes": 4.8,
-     "commands": 3.9,
+     "commands": 4.6,
+     "writing notes": 1.8,
      "renders": 1.6,
-     "writing notes": 1.2,
-     "the app's notices and reminders": 1.1,
-     "messages to Sam": 0.8,
-     "background-job notices": 0.3,
-     "reading chat records": 0.2,
+     "the app's notices and reminders": 1.4,
+     "messages to Sam": 1.2,
+     "helper and chat prompts": 0.6,
+     "start-up and handover tools": 0.4,
+     "background-job notices": 0.4,
+     "reading chat records": 0.3,
      "reading guides": 0.2,
-     "start-up and handover tools": 0.1
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -528,65 +532,65 @@
      [
       "source/blocks_face.py",
       8.1,
-      0.132
+      0.1612
      ],
      [
       "source/blocks_body.py",
       7.6,
-      0.1256
+      0.153
      ],
      [
       "source/blocks_wear.py",
       5.5,
-      0.0942
+      0.1142
      ],
      [
       "notes/body-kit.md",
       3.0,
-      0.0524
+      0.0632
      ],
      [
       "/tmp/bk/b.jpg",
       1.7,
-      0.0284
+      0.0346
      ],
      [
       "notes/learn/body-kit/seven-so-far.jpg",
       1.6,
-      0.0278
+      0.0335
      ],
      [
       "/tmp/bk/a.jpg",
       1.6,
-      0.0266
+      0.0324
      ],
      [
       "/tmp/bk/c.jpg",
       1.6,
-      0.0258
+      0.0315
      ],
      [
       "notes/learn/body-kit/look.py",
       0.7,
-      0.0122
+      0.0148
      ],
      [
       "notes/learn/body-kit/mv.py",
       0.7,
-      0.0122
+      0.0148
      ],
      [
       "notes/learn/body-kit/poses.py",
       0.7,
-      0.0122
+      0.0148
      ],
      [
       "../../../source/blocks_faults.py",
       0.4,
-      0.0072
+      0.0088
      ]
     ],
-    "base_pct": 7.5
+    "base_pct": 8.0
    },
    "search": {
     "show": 0,
@@ -594,10 +598,10 @@
      "no show": 0
     },
     "other": {
-     "film notes": 2,
-     "shared:handover.py": 1,
-     "other": 8,
-     "guides": 1,
+     "film notes": 4,
+     "shared:handover.py": 3,
+     "other": 11,
+     "guides": 2,
      "shared:blocks_body.py": 5,
      "shared:blocks_wear.py": 3,
      "shared:blocks_face.py": 7,
@@ -931,10 +935,82 @@
       "^remote",
       "",
       143
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "^remote",
+      "",
+      376
+     ],
+     [
+      95,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^FREEZE: animations",
+      "",
+      216
+     ],
+     [
+      97,
+      "other",
+      "shared:handover.py",
+      "notes/patriot-christmas*.md notes/ledger/sam/*.md guides/film-quality-rules.md g",
+      "2D|circle hands",
+      "",
+      5082
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/patriot*.md guides/job-packs.md notes/building-blocks.md notes/ledger/sam/",
+      "2D",
+      "",
+      3829
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "^| 5 \\|^| 6 \\|^| 7 \\|^Total",
+      "",
+      3265
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "^remote",
+      "",
+      354
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -4; git ls-remote origin claude/create-claude-md-oe8z4g cl",
+      "",
+      439
+     ],
+     [
+      107,
+      "other",
+      "guides",
+      "notes/ledger notes/logs",
+      "^[+-]",
+      "",
+      4362
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1
   }
  ],
  "checks": {}
