@@ -917,7 +917,10 @@ def _neck(J):
     rings = [on_head(J, jaw * (.7, 1, .8) - (0, 45, 20)), on_head(J, jaw)]
     if F.knit:                                                # wool runs from the head on down the neck without a step
         b = np.clip((np.abs(np.degrees(t)) - 80) / 40, 0, 1)[:, None]
-        rings.append(on_head(J, jaw * (1 + .07 * b * (1, 0, 0)) + b * (0, 8, 0)))
+        ys_ = F.P.get('skull_to', 112) - 2                    # behind, exactly the head's own wool where the head stops
+        w_, e_, z_, g_ = float(F.hw(ys_)), float(F.ze(ys_)), float(F.zb(ys_)), F.knit['thick']
+        nape = np.stack([sn * w_ * (1 - .30 * np.abs(cs)) * (1 + g_ / max(w_, 30)), 0 * sn + ys_, e_ + (z_ - e_) * np.abs(cs) * (1 + g_ / 150)], 1)
+        rings.append(on_head(J, jaw * (1 - b) + nape * b))
     # the neck itself
     foot = n['foot'] + 30                                         # its foot ends inside the chest, out of sight
     Rh, Rc = J['R'][B['head']], J['sq'][-3]
@@ -954,11 +957,12 @@ def _lay_head(cam, J, zb, ib, cb, pid, line):
     a0, b0, a1, b1 = max(0, x0), max(0, y0), min(cam.W, x0 + w), min(cam.H, y0 + h)
     if a1 <= a0 or b1 <= b0:
         return
+    hairy = F.hairy[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
     im, near = im[b0 - y0:b1 - y0, a0 - x0:a1 - x0], near[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
     Z = np.where(near > -9000, z - (near + 90) * u, 1e9).astype(np.float32)
     if F.P.get('hair') and F.shells[0]['ys'][-1] > F.y1 + 20:    # long hair lies on the shoulders, never in them
         low = np.clip((np.arange(len(Z)) / scale + (y0 - 0) * 0 + box[1] + (b0 - y0) / scale - F.y1) / 25, 0, 1)[:, None]
-        Z = Z - (low * .075 * J['k'] * (im[..., :3].max(-1) < 110)).astype(np.float32)
+        Z = Z - (low * .075 * J['k'] * hairy).astype(np.float32)
     zr, ir, cr = zb[b0:b1, a0:a1], ib[b0:b1, a0:a1], cb[b0:b1, a0:a1]
     al = im[..., 3].astype(np.float32) / 255
     on = (Z < zr) & (al > 0)
