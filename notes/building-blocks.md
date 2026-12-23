@@ -35,7 +35,7 @@ Each job writes `notes/blocks/results-JOB.md` in plain words for someone who has
 what it would replace, your pick; then the list of pictures and clips to show, in order. Then it adds its line here:
 - A: finished, 23 Dec (notes/blocks/results-seeing.md): worked for drawing faults (blind: 12 of 12 against 8 today); story faults 4 of 4 both ways, so no gain shown there
 - B: finished, 23 Dec (notes/blocks/results-B.md): worked; three of four named cold, all four first in the line-up; Meloni is the weak one
-- C: not finished
+- C: finished, 23 Dec (notes/blocks/results-body.md): worked; 18 of 20 moves named blind; the test scene redrawn with the new body; stretched drawings only partly
 
 The job that finishes LAST (fetch the main line first; all three lines say finished) sends one message with `send_message` to session_01J1JB7VvfPHvUqvGFaBh4NT:
 "building-blocks results are ready on the main line". That chat, where Sam asked, shows Sam everything at once with numbered Y/N questions. If the

@@ -235,7 +235,8 @@ def throw():
 
 
 def spin():
-    m = move('spin')
+    from blocks_extras import calm_hands
+    m = calm_hands(move('spin'), 3)
     m = m.turn(20 - m.yaw(0)).place(0, 0).push(1.1, win=1.0)
     m = m.retime([(0, 0), (.35, .5), (1.35, 1.35), (1.9, 2.1)]).hold(.5)
     return dict(who='rose', m=m.mood([(0, SMILE)]), tall=2.3, yaw=0)
@@ -364,6 +365,26 @@ def back_down(a):
     return join(a, posed(ks), .16, place=False)
 
 
+def sit_up_stand(a):
+    """From flat on the back: up on the elbows, sits, tucks a foot, pushes off the floor, rises, sways (posed, the way it lies)."""
+    f0 = key(a, len(a) - 1)
+    f = lambda z, y=0.: (.0, .085 + y, z)
+    L, R = (.12, .085, .42), (-.12, .085, .40)
+    P = lambda t, y, z, *e, **k: (t, pose(root=(0, y, z), **k)) + e
+    ks = [P(.45, .14, 0, spine=(-68, -46, -28), head=(-6,), anL=L, anR=R, handL=(.30, .05, -.38), handR=(-.30, .05, -.36), g='flat'),
+          P(.95, .145, .0, spine=(-22, 0, 18), head=(26,), anL=L, anR=R, handL=(.30, .04, -.24), handR=(-.32, .04, -.22), g='flat'),
+          P(1.30, .15, .01, spine=(-18, 4, 22), head=(30, 0, 6), anL=L, anR=R, handL=(.30, .04, -.22), handR=(-.32, .04, -.20), g='flat'),
+          P(1.65, .30, .10, spine=(16, 30, 36), head=(16,), roll=(-6, -8), anL=L, anR=(-.13, .13, .12), footR=34, handR=(-.36, .04, -.05), armL=(60, 84), gR='flat'),
+          P(1.95, .46, .24, spine=(34, 42, 44), head=(12,), anL=L, anR=(-.13, .14, .10), footR=38, handR=(-.30, .06, .16), armL=(58, 74), gR='flat'),
+          P(2.35, .74, .30, spine=(34, 40, 40), head=(16,), anL=L, anR=(-.13, .12, .14), footR=26, armL=(48, 50), armR=(44, 46), out=(12, 12)),
+          P(2.80, .915, .30, spine=(4, 8, 10), head=(10, 0, 6), anL=L, anR=(-.13, .09, .18), footR=4, armL=(8, 26), armR=(6, 24), out=(18, 18)),
+          P(3.15, .915, .29, spine=(-2, -1, 2), roll=(3, 4), head=(6, 0, -6), anL=L, anR=(-.13, .085, .18), armL=(2, 18), armR=(4, 20), out=(14, 16)),
+          P(3.7, .92, .30, spine=(2, 3, 5), head=(6,), anL=L, anR=(-.13, .085, .18), armL=(4, 18), armR=(4, 18), out=(10, 10))]
+    y = a.yaw(-1)
+    ks = [(0, f0)] + [(k[0], turned(k[1], y, f0['root'][0], f0['root'][2])) + tuple(k[2:]) for k in ks]
+    return join(a, posed(ks), .16, place=False)
+
+
 def sequence_ball():
     """Run, skid to a stop, throw a ball at something; it comes straight back: hit, stagger, down hard, get up."""
     a = stop_dead()['m']
@@ -379,9 +400,8 @@ def sequence_ball():
     t2 = len(m) / FPS
     m = back_down(m)
     t3 = len(m) / FPS
-    g = move('getup_back')
-    g = g.turn(m.yaw(-1) - g.yaw(0))
-    m = join(m.hold(.5), g, .5, turn=False)
+    m = m.hold(.5)
+    m = sit_up_stand(m)
 
     def make(F, who):
         """The ball: in her hand, thrown at a wall, straight back into her face, away along the floor."""
