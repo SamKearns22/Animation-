@@ -20,7 +20,7 @@ Before Sam sees a draft, I check it from one sheet of small pictures. Sam keeps 
 
 The four that only the new looks found: her body changing build in the last shot, his feet skating, his eyes turned away from the woman he is talking to, and her sitting like a photograph.
 (That last may not be a fault to Sam, who has said people stay still unless the line asks for a move.)
-The one "false alarm" was a true fault nobody had planted: he hops sideways on his seat. It also found three real faults in the untouched scene:
+The one "false alarm" was really there, though nobody meant to plant it: he hops sideways on his seat, a slip in how the test film was made. It also found three real faults in the untouched scene:
 his feet slide as he sits, her hands arrive too fast, and his words stay up a moment over her shot.
 
 ## How far to trust that
@@ -31,17 +31,35 @@ his feet slide as he sits, her hands arrive too fast, and his words stay up a mo
 - **It finds faults; it does not know taste.** It would not have said "that face is not him". The verdict book is there for that, and nothing here tests it.
 
 ## Mended after the test
-MEND
+The first two of these came from what the test showed; none of them count in the table above.
+- **A page of eyes alone**, large, saying where the other person is. **A part that never moves is now named** in red on the movement page.
+- **The computer's own list was weak.** In the test it caught 3 of the 12 (the late reaction, the skating feet, the sitting still). It now catches 8: also the hat, the cup,
+  the loose hand, the missing arm and the turned-away eyes. On the clean scene its only wrong line is about the coffee stain, which it takes for a change of colour.
+  The stuck-on shoulder, the brown beard, the square body and the chair are still for the eye alone.
+- **Tried again on six new faults** in other places and other sizes: it caught 5 of 6. It missed feet that skate only half as badly. (I planted these myself, so this was not blind.)
+- **The two worst faults put right**, to try the last step: her late reaction and his brown beard. The same look afterwards shows both mended.
+
 ## Cost
-COST
+About 3% of a week for the job over two chats, a little more to finish it: an estimate from the project's own record (3 to 4% was expected). One look at a ten-second film: under a
+minute for the computer, and about ten pages for me to read.
 
 ## What it would replace
 The one small sheet I check a draft from. About ten pages are opened instead, so each check costs more; a fault caught there saves a round with Sam.
-It works from any finished video, but best when our own drawing system also says who is where. It only advises: it never stops a film.
+It needs our own drawing system to say who is where. On a video alone the pages still come out, but rougher (people are mixed up and some tiles are empty),
+and the computer's list was nearly all wrong, so it now stays silent there. The tool only advises: it never stops a film.
 
 ## My pick
 **Yes, use it on the next film, once, on its first animatic**, and compare what it finds with what Sam then writes. That is the real test. Keep the test scene and the
 verdict book for trying out the new faces and bodies.
 
 ## To show, in this order
-SHOW
+In notes/blocks/seeing/ unless said. The faults on show were put in on purpose.
+1. `notes/blocks/blind/film-1.mp4`: the ten-second scene with twelve faults hidden in it. (Ask Sam to spot them first.)
+2. `1-todays-small-sheet.jpg`: what I check a draft from now.
+3. `3-same-man-every-shot.jpg`: the same man from every shot: the brown beard, the bigger hat and the bigger cup jump out.
+4. `4-woman-every-beat.jpg`: the woman enlarged: the stuck-on shoulder, the missing arm, the square body in the last two.
+5. `5-eyes.jpg`: the eyes alone: in his first three he looks left, and she is on the right.
+6. `2-whole-film-with-sound.jpg`: the whole film with its sound: the thud at 4.75, her line only moves near 7.
+7. `6-movement.jpg`: how each part moves; what never moves is named in red.
+8. `7-two-faults-mended.jpg`: two faults, before and after. `8-mended-film.mp4`: the film with those two put right (the other ten are still in it).
+9. `notes/blocks/verdicts/hands-and-arms-1.jpg`: one page of the verdict book.

@@ -26,7 +26,7 @@ THE RECORD  {'fps', 'dur', 'shots': [[name, t0, t1]], 'lines': [[t0, t1, who, te
   'things': [[name, box]]}]}. Recorder() takes it from any film that draws people with the kit (views.person). With no
   record (somebody else's film) people come from a body finder on the picture (from_picture: seeing.py's), rougher.
 
-  Recorder 68 | from_picture 207 | sound 391 | film page 397 | person page 453 | same page 541 | movement 606 | numbers 665 | forms 768 | pack, again, rank, main 803
+  Recorder 70 | from_picture 209 | sound 393 | film page 399 | person page 455 | eyes page 490 | same page 564 | movement 629 | numbers 714 | forms 863 | pack, again, rank, main 881
 """
 import json
 import math
@@ -905,10 +905,11 @@ def pack(video, outdir, rec):
     outs += eyes_page(v, rec, outdir)
     outs += things_page(v, rec, outdir)
     outs += move_pages(v, rec, outdir)
-    num = numbers(v, rec) + late_from_sound(v, rec)
+    # with no engine record the joints are guesses: on the test film 19 lines came out and nearly all were wrong, so none are given
+    num = [] if rec.get('found') else numbers(v, rec) + late_from_sound(v, rec)
     with open(f'{outdir}/numbers.md', 'w') as f:
         f.write('# What the numbers say (advice: look at each on the pages before believing it)\n')
-        f.write(f"People found from {'the finished picture (rough)' if rec.get('found') else 'the engine record'}.\n")
+        f.write(f"People found from {'the finished picture: too rough to measure, so nothing is listed. Use the pages' if rec.get('found') else 'the engine record'}.\n")
         f.writelines(f'- {k} {t:.2f} s: {w}\n' for k, t, w in num)
     for n, text in (('story.md', STORY), ('faults.md', FAULTS)):
         if not os.path.exists(f'{outdir}/{n}'):
