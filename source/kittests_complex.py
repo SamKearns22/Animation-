@@ -15,6 +15,7 @@ MAP
   no_send_without_gate() ..... 9: a clip of a recorded complex move is not sendable without its every-frame gate
   aim_not_mirrored_front_on() 10: held3d aims a fist where the drawing puts it, front on (views.drawn_snap)
   nobody_vanishes_in_view()     somebody is left out of a picture only when no part of him is in it (patriot_christmas.in_sight)
+  faint_lines_hold_still()     a thin line keeps its strength as it moves by parts of a dot, and at the size a phone gets
   santa_has_one_pair_of_brows()  the pair inked over his hat lies on the face's own pair, however he leans or nods
   queue_is_whole_families()    everybody in the queue belongs to a family: one skin, a young child, standing together
   one_take_carries_his_pose_on()  where a shot runs on without a cut, his body, head and hands do too
@@ -374,6 +375,32 @@ def nobody_vanishes_in_view():
     t = next(t for t in ts if t > S.hit(r) and S.cam_on(t) - r['x'] > 2.4)
     old = inked(S.grown(r, t), t)
     return not drawn and asked > 12 and old > 500, '; '.join(drawn) or f'{asked} comings and goings, nobody cut off; the old rule cut {old} dots of the dad'
+
+
+@test
+def faint_lines_hold_still():
+    """Patriot Christmas note 32 (Sam, 23 Dec: "shading or lines pop in and out ... this happens a lot in the films"): a line was a whole
+    number of dots wide with hard edges, so a wrinkle broke into dashes that changed with every small move once the picture was made
+    smaller. With body.SMOOTH its darkness along its length hardly changes; without, it does."""
+    import numpy as np
+    import body as B
+    from PIL import Image
+
+    def restless(on):
+        was, ss, B.SMOOTH[0], B.SS = B.SMOOTH[0], B.SS, on, 1
+        try:
+            got = []
+            for i in range(8):                             # a nearly level line, moved an eighth of a dot at a time
+                img = Image.new('RGBA', (300, 90), (238, 186, 164, 255))
+                B.Pen(img, B.Cam(1.0, 540, 960)).line([(20, 30 + i / 8), (150, 26 + i / 8), (280, 31 + i / 8)], (150, 110, 95), 1.5)
+                a = 200.0 - np.asarray(img.resize((200, 60), Image.LANCZOS).convert('L'), float)
+                got.append((a - a[-1].mean())[:, 20:180].max(0))      # how dark it looks, place by place
+            got = np.array(got)
+            return float(np.abs(np.diff(got, axis=0)).mean() / got.mean())
+        finally:
+            B.SMOOTH[0], B.SS = was, ss
+    new, old = restless(True), restless(False)
+    return new < .5 * old, f'how much its darkness changes from one drawing to the next: {new:.3f} now, {old:.3f} as before'
 
 
 @test

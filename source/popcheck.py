@@ -64,6 +64,17 @@ def tap():
     PL.paint_with = alone
     import solid_seat
     solid_seat.draw = lambda *a, **k: None              # seated legs are one solid picture (three quarters of the time), not strokes: not checked here
+    box = V.face_box
+
+    def unseen(*a, **k):                                # a face drawn only to be measured is not in the picture
+        was, OWN[0] = OWN[0], None
+        try:
+            return box(*a, **k)
+        finally:
+            OWN[0] = was
+    for m in list(sys.modules.values()):
+        if getattr(m, 'face_box', None) is box:
+            m.face_box = unseen
     person = V.person
 
     def one(img, cam, x, y, s, sp, *a, **k):
@@ -84,9 +95,14 @@ def strokes(draw):
         GOT[0] = None
 
 
+MEANT = ('mouths.', 'faces.rest', 'faces.talk', 'faces.eye:', 'turnhead.mouth', 'faces.readable')      # what is meant to change: mouths, blinks
+TILES = 100                             # a solid laid in more pieces than this is one shape: their number may change
+
+
 def pops(a, b):
+    turned = {k[0] for k in set(a) ^ set(b) if k[2][0].startswith('turnhead.outline')}      # his head went round: another drawing of it
     who = {k[0] for k in a} & {k[0] for k in b}         # somebody coming into the picture is not a pop
-    return [(k, a[k], b[k]) for k in set(a) | set(b) if k[0] in who and a[k] != b[k]]
+    return [(k, a[k], b[k]) for k in set(a) | set(b) if k[0] in who - turned and a[k] != b[k] and max(a[k], b[k]) < TILES and not any(c.startswith(MEANT) for c in k[2])]
 
 
 def _shot(q):
