@@ -6,8 +6,8 @@
   freeze .......... the drawing held a beat on the blow (both people), so the eye reads it
   SCENES .......... fight (six exchanges), shove, carry: name -> (who, frames) for each, the camera, the length
 
-    python3 source/blocks_duel.py strip OUT.jpg NAME T0 T1 [n]
-    python3 source/blocks_duel.py clip OUTDIR NAME ...
+    python3 source/blocks_duel.py strip OUT.jpg NAME T0 T1 [n] [stretch]
+    python3 source/blocks_duel.py clip OUTDIR NAME ...           NAME+1: with stretched drawings
 """
 import math
 import os
@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 import blocks_body as BB                          # noqa: E402
 import blocks_moves as M                          # noqa: E402
 import blocks_reel as RR                          # noqa: E402
+import blocks_extras as X                         # noqa: E402
 from blocks_moves import FPS, fit, join, key, move, pose, posed   # noqa: E402
 
 LOOSE = 'loose'
@@ -133,14 +134,14 @@ def fight(a='tom', b='grey'):
         FA, FB = fit(a, A), fit(b, B)
         d = FA[i['jab']]
         gap = face_of(b, FB[i['jab'] - 1])[0] - (BB.joints(a, d)['wrR'] + knuckle(a, d, 'R'))[0]
-        B = B.shift([-gap - .03, 0, 0])
+        B = B.shift([-gap + .085, 0, 0])                    # far enough that the arm is nearly straight when it lands
     FB = fit(b, B)
     def off(which, who_hits, F1, F2, sd, tgt):
         w = BB.joints(who_hits, F1)['wr' + sd] + knuckle(who_hits, F1, sd)
         return tgt[0] - w[0]
     g2 = off('belly', b, FB[i['belly']], None, 'L', chest_of(a, fit(a, A)[i['belly'] - 1], .16))
     g3 = off('hook', b, FB[i['hook']], None, 'L', face_of(a, fit(a, A)[i['hook'] - 1]))
-    A = sway(A, [(0, 0), (t['swing'] - .1, 0), (t['belly'], -g2 - .02), (t['hook'], -g3 - .02), (t['hook'] + .6, -g3), (4.0, -g3)])
+    A = sway(A, [(0, 0), (t['swing'] - .1, 0), (t['belly'], -g2 - .13), (t['hook'], -g3 - .15), (t['hook'] + .6, -g3 - .15), (4.0, -g3 - .15)])
     FA = fit(a, A)
     f = BB.joints(a, FA[i['kick']])
     g4 = chest_of(b, FB[i['kick'] - 1], .30)[0] - (f['ballL'] if f['ballL'][1] > f['ballR'][1] else f['ballR'])[0]
@@ -158,10 +159,24 @@ def fight(a='tom', b='grey'):
         Z = M.Move(np.zeros((len(F), 3)), np.repeat(np.eye(3)[None, None], M.NB, 1).repeat(len(F), 0)).mood(keys)
         for q, z in zip(F, Z.face):
             q['face'] = dict(BB.FACE, **z)
+    # the winner looks down at the man on the floor, and stays looking
+    X.look_at(FA, a, lambda j: BB.joints(b, FB[j])['H'], lambda j: M.smooth((j / FPS - t['kick'] - .35) / .4), 48)
+    X.look_at(FB, b, lambda j: BB.joints(a, FA[j])['H'], lambda j: M.smooth((j / FPS - 3.2) / .3) * M.smooth((t['kick'] + .02 - j / FPS) / .1), 40)
     blows = [t['jab'], t['belly'], t['hook'], t['kick']]
+    down = next(j for j in range(i['kick'], n) if FB[j]['root'][1] < .20)
+    back = next((j for j in range(down, n) if BB.joints(b, FB[j])['N'][1] < .22), down + 5)
     cast, idx = freeze([(a, FA), (b, FB)], blows, 2)
     fight.blows = [idx.index(i[k]) for k in ('jab', 'belly', 'hook', 'kick')]
-    return dict(cast=cast, tall=2.55, wide=True, blows=fight.blows, up=.07)
+    at = lambda j: idx.index(j)
+    seat = BB.joints(b, FB[down])['P'] * [1, 0, 1]
+    neck = BB.joints(b, FB[back])['N'] * [1, 0, 1]
+
+    def sound(S):
+        S.feet(A.contacts, idx).feet(B.contacts, idx, .8)
+        for k, q, g in zip(('jab', 'belly', 'hook', 'kick'), fight.blows, (.8, .9, 1.1, 1.2)):
+            S.whoosh(q / FPS - .17, .2, g).slap(q / FPS, g if k != 'belly' else .4).thud(q / FPS, g, 95 if k != 'belly' else 70, .22)
+        S.whoosh(at(i['swing']) / FPS - .14, .30, 1.3).thud(at(down) / FPS, 1.3, 60).thud(at(back) / FPS, .9, 75).scuff(at(back) / FPS + .05, .3)
+    return dict(cast=cast, tall=2.75, wide=True, blows=fight.blows, up=.07, props=X.both(X.dust(seat, at(down), 8, .10), X.dust(neck, at(back), 6, .08, seed=3)), sound=sound, falls={1: [at(down)]})
 
 
 # ------------------------------------------------------------------------------------------------ a shove
@@ -178,9 +193,14 @@ def shove(a='big', b='slim'):
           (3.2, pose(root=(0, .92, .34), spine=(3, 2, 2), head=(0,), legL=(20, -2), legR=(-14, -20), armL=(7, 28), armR=(5, 26), footR=16))]
     A = posed(ks).turn(90)
     hit = 1.00
-    q = RR.hit_back(power=.62, travel=.85)
+    q = RR.hit_back(power=.62, travel=.50)
     q = q.turn(-90 - q.yaw(0))
-    B = join(q.cut(0, .05).hold(hit - .10), q.cut(.40, 2.35), .15, turn=False)
+    B = join(q.cut(0, .05).hold(hit - .10), q.cut(.40, 1.55), .15, turn=False)
+    st = lambda y, sp, **k: pose(root=(0, y, 0), spine=(sp, sp + 2, sp + 4), legL=(20, -8), legR=(-18, -30), splay=(7, 7), footR=12, **k)
+    own = posed([(0, st(.86, 12, head=(4,), armL=(30, 60), armR=(26, 58), out=(42, 42), g='spread')), (.30, st(.84, 16, head=(0,), armL=(36, 66), armR=(32, 62), out=(38, 38), g='spread')),
+                 (.70, st(.90, 4, head=(0,), armL=(10, 50), armR=(8, 46), out=(26, 26), g='soft')), (1.05, st(.90, 5, head=(4,), armL=(-6, 34), armR=(-8, 32), out=(24, 24), g='fist')), (1.7, st(.90, 5, head=(4,), armL=(-6, 34), armR=(-8, 32), out=(24, 24), g='fist'))])
+    B = join(B, own, .32)
+    A = A.hold(max(0, (len(B) - len(A)) / FPS), .8)
     B = B.hold(max(0, (len(A) - len(B)) / FPS), .8)
     n = min(len(A), len(B))
     A, B = A.cut(0, (n - 1) / FPS), B.cut(0, (n - 1) / FPS)
@@ -195,15 +215,22 @@ def shove(a='big', b='slim'):
             jb, jj = BB.joints(b, FB[j]), BB.joints(a, FA[j])
             return BB.on_body(jb, z if sd == 'L' else z, .33, .03) - np.array([.075, .02, 0]) * jj['k']
         land(FA, a, 'arm' + sd, i, tgt, 4, 4, 4)
-        for j in range(i - 2, i + 6):
+        for j in range(i - 7, i + 14):                     # the palms come up flat before they land, and drop after
             x, y, z_ = M._limb((.25, .95, 0), (0, .2, -1.0 if sd == 'L' else 1.0))
             sg = BB.SG[sd]
-            FA[j]['R'][BB.B['hand' + sd]] = np.stack([x * sg, -np.cross(x * sg, z_), z_], 1)
-    for F, keys in ((FA, [(0, RR.CROSS), (.7, RR.CROSS), (1.0, RR.EFFORT), (1.4, RR.CROSS)]), (FB, [(0, RR.CALM), (.9, RR.CALM), (1.02, RR.FRIGHT), (2.0, RR.FRIGHT), (2.7, dict(RR.CROSS, mo=.2))])):
+            h = FA[j]['R'][BB.B['hand' + sd]]
+            w = M.smooth((j - i + 8) / 6) * M.smooth((i + 14 - j) / 9)
+            FA[j]['R'][BB.B['hand' + sd]] = M.expR(M.logR(np.stack([x * sg, -np.cross(x * sg, z_), z_], 1) @ h.T) * w) @ h
+    for F, keys in ((FA, [(0, RR.CROSS), (.7, RR.CROSS), (1.0, RR.EFFORT), (1.4, RR.CROSS)]), (FB, [(0, RR.CALM), (.9, RR.CALM), (1.02, RR.FRIGHT), (2.0, RR.FRIGHT), (2.7, dict(RR.CROSS, brow_in=-1.2, mo=.2, teeth=1.2)), (4, dict(RR.CROSS, brow_in=-1.2))])):
         Z = M.Move(np.zeros((len(F), 3)), np.repeat(np.eye(3)[None, None], M.NB, 1).repeat(len(F), 0)).mood(keys)
         for q, z in zip(F, Z.face):
             q['face'] = dict(BB.FACE, **z)
-    return dict(cast=[(a, FA), (b, FB)], tall=2.5, wide=True, blows=[i], up=.07)
+    X.look_at(FB, b, lambda j: BB.joints(a, FA[j])['H'], lambda j: M.smooth((j / FPS - 1.9) / .4), 40)
+    X.look_at(FA, a, lambda j: BB.joints(b, FB[j])['H'], lambda j: M.smooth((j / FPS - 1.2) / .4), 40)
+
+    def sound(S):
+        S.feet(A.contacts, g=1.1).feet(B.contacts, g=1.2).whoosh(i / FPS - .16, .2, .8).slap(i / FPS, .7).thud(i / FPS, .9, 85, .2)
+    return dict(cast=[(a, FA), (b, FB)], tall=2.5, wide=True, blows=[i], up=.07, sound=sound)
 
 
 # ------------------------------------------------------------------------------------------------ a carry
@@ -260,6 +287,19 @@ def carry(a='tall', b='nell'):
 SCENES = dict(fight=fight, shove=shove, carry=carry)
 
 
+def dressed(d, stretched=0.0):
+    """The scene's joints, with stretched drawings when asked, and its sound written out: (Js, WAV or None)."""
+    Js = [M.loosen(w, F) for w, F in d['cast']]
+    if stretched:
+        Js = [X.stretch(j, 2, stretched, d.get('falls', {}).get(n, ()), clean=[b + b % 2 for b in d['blows']]) for n, j in enumerate(Js)]
+    wav = None
+    if d.get('sound'):
+        S = X.Sounds(len(Js[0]) / FPS)
+        d['sound'](S)
+        wav = S.write(f'/tmp/blocks_sound_{os.getpid()}.wav')
+    return Js, wav
+
+
 def cam_of(d, size, ss=2, shake=True):
     from scipy.ndimage import gaussian_filter1d
     X = np.array([[f['root'] for f in F] for _, F in d['cast']])
@@ -268,8 +308,10 @@ def cam_of(d, size, ss=2, shake=True):
     if d.get('follow'):
         x, z = gaussian_filter1d(c[:, 0], 12, mode='nearest'), gaussian_filter1d(c[:, 2], 12, mode='nearest')
     else:
-        x, z = gaussian_filter1d(c[:, 0], 20, mode='nearest'), np.full(n, 0.)
-    y = np.full(n, d['tall'] * .42)
+        # everyone from heads to feet stays in the picture, also when one is lying down
+        E = np.array([[p[0] for w, F in d['cast'] for j in (BB.joints(w, F[i]),) for p in (j['H'], j['ballL'], j['ballR'])] for i in range(n)])
+        x, z = gaussian_filter1d((E.min(1) + E.max(1)) / 2, 16, mode='nearest'), np.full(n, 0.)
+    y = np.full(n, d['tall'] * (.36 if d.get('falls') else .40))
     if shake:
         for b in d['blows']:
             for q in range(6):
@@ -288,18 +330,20 @@ if __name__ == '__main__':
         L = len(d['cast'][0][1])
         for w, F in d['cast']:
             print(w, round(L / FPS, 1), M.check(w, F))
-        Js = [M.loosen(w, F) for w, F in d['cast']]
+        Js, _ = dressed(d, float(a[6]) if len(a) > 6 else 0)
         sz = (330, 300)
         C = cam_of(d, sz)
         im = Image.new('RGB', (sz[0] * 6, sz[1] * -(-n // 6)))
         for c, t in enumerate(np.linspace(float(a[3]), min(float(a[4]), (L - 1) / FPS), n)):
             i = int(t * FPS)
-            im.paste(BB.small(M._pic(C(i), [j[i] for j in Js], [], None)), (c % 6 * sz[0], c // 6 * sz[1]))
+            im.paste(BB.small(M._pic(C(i), [j[i] for j in Js], d['props'](i) if d.get('props') else [], None)), (c % 6 * sz[0], c // 6 * sz[1]))
         im.save(a[1], quality=88)
     elif a[:1] == ['clip']:
         for nm in a[2:]:
+            nm, _, k = nm.partition('+')                       # 'fight+1': with stretched drawings
             d = SCENES[nm]()
-            M.play(os.path.join(a[1], f'{nm}.mp4'), d['cast'], cam_of(d, (960, 720)))
+            Js, wav = dressed(d, float(k or 0))
+            M.play(os.path.join(a[1], f'{nm}{"-stretched" if k else ""}.mp4'), d['cast'], cam_of(d, (960, 720)), props=d.get('props'), Js=Js, sound=wav)
             print(nm, 'done')
     else:
         print(__doc__)

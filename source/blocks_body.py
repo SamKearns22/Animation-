@@ -501,7 +501,8 @@ def _head(m, J):
     ys = np.r_[HEAD[:, 0]]
     ys = np.sort(np.r_[ys, (ys[:-1] + ys[1:]) / 2])
     az = np.linspace(-np.pi, np.pi, 44, endpoint=False)
-    m.grid([[h.pt(a, y) for a in az] for y in ys], skin, 'head')
+    V = [[h.pt(a, y) for a in az] for y in ys]
+    m.grid(V + [[np.mean(V[-1], 0)] * len(az)], skin, 'head')      # closed at the crown
     for sg, nm in ((1, 'earL'), (-1, 'earR')):                       # ears
         w = h.prof(.0)[0]
         V = []
@@ -741,7 +742,7 @@ def shapes(J, view=None):
         if L < 1:
             m.tube(path, ra, cs, 'arm' + sd, 18)
             n = max(3, int(np.searchsorted(t, L * .5)) + 1)
-            m.tube(path[:n], ra[:n] + np.linspace(.010, .017, n) * k, c, ['pit' + sd if u < .13 else 'sleeve' + sd for u in t[:n - 1]], 20, cap=(True, False))
+            m.tube(path[:n], ra[:n] + np.linspace(.009, .012, n) * k, c, ['pit' + sd if u < .13 else 'sleeve' + sd for u in t[:n - 1]], 20, cap=(True, False))
         else:
             rs = np.interp(t, [0, .15, .35, .5, .6, .85, 1], [.062, .066, .060, .056, .054, .047, .047]) * k * (.3 + .7 * lk) * (1.08 if s['wear'] == 'coat' else 1)
             m.tube(path, rs, c, ['pit' + sd if u < .16 else 'sleeve' + sd for u in t[:-1]], 20, cap=(True, False))
@@ -1032,6 +1033,8 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
     view = unit(cam.at - cam.to)
     for i, p in enumerate(list(people) + list(props)):
         m = p if isinstance(p, Mesh) else shapes(p, view)
+        if not isinstance(p, Mesh) and p.get('warp'):          # a stretched drawing (blocks_extras)
+            p['warp'](m)
         base = i * NP
         S = cam.pts(np.concatenate(m.P))
         C = np.concatenate(m.C)
@@ -1046,6 +1049,12 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
         marks += [(cam.pts(a), w, c) for a, w, c in m.st]
     ppm = cam.foc / cam.d                                    # pixels a metre: the line keeps to the figure's size, within limits
     r = float(np.clip(.0052 * ppm, .9 * cam.ss, 2.1 * cam.ss)) * line
+    inner = np.ones(n, np.float32)                           # a small hand keeps its outline but not a line round every finger
+    thin = float(np.clip(.0040 * ppm / r, .0, 1))
+    for nm, j in PID.items():
+        if nm[0] == 'h' and nm[1:2].isdigit():
+            inner[j::NP] = thin if thin > .30 else 0
+            own[j::NP] = np.where(own[j::NP] > 0, float(np.clip(.0062 * ppm / r, .50, OWN[nm])), 0)
     if marks:
         P = np.concatenate([a for a, _, _ in marks]).astype(np.float32)
         brk = np.concatenate([np.r_[1, np.zeros(len(a) - 1)] for a, _, _ in marks]).astype(np.uint8)
@@ -1055,7 +1064,7 @@ def draw(cam, people, bg=(226, 220, 208), props=(), line=1.0, floor=None, shadow
     ys, xs = np.nonzero(ib)
     if len(ys):
         x0, x1, y0, y1 = max(0, xs.min() - 8), min(W, xs.max() + 9), max(0, ys.min() - 8), min(H, ys.max() + 9)
-        _L.ink(W, H, int(x0), int(y0), int(x1), int(y1), _c(zb), _c(ib), _c(cb), _c(grp), _c(chn), _c(jmp), _c(own), _f(r), _f(r * .72), _c(np.array(INK, np.uint8)))
+        _L.ink(W, H, int(x0), int(y0), int(x1), int(y1), _c(zb), _c(ib), _c(cb), _c(grp), _c(chn), _c(jmp), _c(own), _c(inner), _f(r), _f(r * .72), _c(np.array(INK, np.uint8)))
     draw.ids, draw.depth = ib, zb
     return cb
 
