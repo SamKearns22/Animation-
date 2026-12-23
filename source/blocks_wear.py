@@ -231,9 +231,14 @@ def dress(J, view):
     m.grid(V, s['top'], 'top', uv=patch_uv(X, Y, front, C), tex=tex)
     gy = lambda y: g * min(1, max(.35, (.53 - y) / .06)) + tuck(y)
     for p, w, c, bk in L:
-        q = [on_body(J, x, y, gy(y) + .003, bk) for x, y in p if y > hem - .001 and abs(x) * k < body_ring(J, y, gy(y))[3] * .985]
-        if len(q) > 3:
-            m.line(q, w, c)
+        q = []
+        for x, y in list(p) + [(9, 9)]:                       # each stretch that lies on the body; never a line straight across a gap
+            if hem - .001 < y < .507 and abs(x) * k < body_ring(J, y, gy(y))[3] * .985:
+                q.append(on_body(J, x, y, gy(y) + .003, bk))
+            else:
+                if len(q) > 2:
+                    m.line(q, w, c)
+                q = []
     m.line(ring_pts(body_ring(J, hem, g + .001), np.linspace(-np.pi, np.pi, 40)), 1) if not W.get('skirt') else None
     _arms(m, J, s, W, far)
     _collars(m, J, s, n, nw)

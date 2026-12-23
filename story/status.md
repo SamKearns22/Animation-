@@ -2,8 +2,8 @@ The Patriot Christmas Special: planned (chat 1, 23 Dec): beat sheet agreed.
 Waiting: Sam's voice recordings.
 Next: Opus, high: practice clips, then the grotto, props and board; people from the human body kit as its steps land.
 
-Human body kit (Sam, 23 Dec): faces passed in the house style; the job is planned from the neck down (notes/body-kit.md).
-Next: Opus chat 1 builds neck, shoulders, torso, arms, legs and feet, then one sheet and clip to Sam.
+Human body kit (Sam, 23 Dec): all seven practice people drawn whole in the house style, with circle hands; five small mends, then the sheet and clip for Sam (notes/body-kit.md).
+Next: chat 2 (Opus, high) makes the small mends, then one sheet and clip to Sam.
 Needs Sam: nothing until that sheet and clip. Falling is a reserve job of its own (R24).
 
 Dumbsday V2: ON HOLD until the human body kit is finished (Sam's Y, 23 Dec); then Sam pastes a prompt that redraws its people.
