@@ -134,7 +134,7 @@ CAST['len'] = dict(MAN, wear='jumper', size=.985, waist=1.08, belly=.015, skin=(
 CAST['dot'] = dict(WOMAN, wear='jumper', size=.92, skin=(176, 120, 86), hair=(40, 28, 26), style='bob', top=(46, 118, 98), legs=(48, 46, 62), shoe=(34, 30, 34), brow=(36, 26, 24), lips=(166, 76, 74), iris=(62, 42, 30))
 CAST['_rec'] = dict(CAST['tom'], thigh=.43, shin=.43, uarm=.295, farm=.247)    # the build key poses are set in (a recorded person's)
 SEVEN = {                                                  # Sam's practice people (23 Dec): traced heads on this body, dressed by blocks_wear
-    'burnham': dict(MAN, torso='m2', face='burnham', unit=.00098, size=.995, wear='two_piece', top=(28, 32, 52), legs=(28, 32, 52), shirt=(240, 241, 244), tie=(110, 36, 54), shoe=(34, 26, 26)),
+    'burnham': dict(MAN, torso='m2', face='burnham', unit=.00089, size=.995, long=1.26, wide=1.20, waist=1.15, hips=1.08, limb=1.06, deep=1.12, thigh=.372, shin=.372, uarm=.315, farm=.276, neck=72, wear='two_piece', top=(28, 32, 52), legs=(28, 32, 52), shirt=(240, 241, 244), tie=(110, 36, 54), shoe=(34, 26, 26)),
     'badenoch': dict(WOMAN, torso='f2', face='badenoch', unit=.00098, size=.935, wear='two_piece', top=(36, 42, 74), legs=(36, 42, 74), shirt=(242, 242, 244), shoe=(26, 24, 30), heel=.02),
     'farage': dict(MAN, torso='m2', face='farage', unit=.00098, size=.985, waist=1.08, belly=.012, wear='two_piece', top=(44, 68, 112), legs=(44, 68, 112), shirt=(222, 230, 244), tie=(56, 84, 140), shoe=(92, 58, 38)),
     'thor': dict(MAN, torso='m2', face='hemsworth', unit=.00098, size=1.05, wide=1.14, limb=1.18, shx=.180, wear='armour', top=(50, 54, 62), legs=(42, 44, 52), cape=(136, 34, 38), metal=(170, 174, 180), shoe=(36, 33, 36)),
@@ -221,6 +221,7 @@ def joints(who, F):
         c[i] = c[i - 1] + (Q[i - 1][:, 1] + Q[i][:, 1]) / 2 * (YS[i] - YS[i - 1])
     for i in range(i0 - 1, -1, -1):
         c[i] = c[i + 1] - (Q[i + 1][:, 1] + Q[i][:, 1]) / 2 * (YS[i + 1] - YS[i])
+    c = c * s.get('long', 1.)                                 # a longer trunk: everything drawn on it goes with it
     J['sp'], J['sq'] = J['P'] + c * k, Q
     at = _At(J['P'], c * k)
     J['at'] = at

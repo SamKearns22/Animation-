@@ -32,7 +32,11 @@ def head_box(sp, view):
         bare = dict(sp, force=None, kit_hat=None)
         j = V.standing(bare)
         j['_dressed'] = True
-        V.person(img, cam, 540, 700, 1.0, dict(bare, full=True, pose='custom'), 0.0, _VIEW_YAW[view], j)
+        tap, V.TAP[0] = V.TAP[0], None                      # a measuring drawing, off the picture: never recorded by the checks
+        try:
+            V.person(img, cam, 540, 700, 1.0, dict(bare, full=True, pose='custom'), 0.0, _VIEW_YAW[view], j)
+        finally:
+            V.TAP[0] = tap
         B.SS = ss
         m = (np.abs(np.asarray(img.convert('RGB')).astype(int) - 255).sum(2) > 20)
         hy = int(700 - 150 + sp.get('head_dy', 10))

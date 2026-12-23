@@ -51,18 +51,70 @@ def across(view, x):
 
 
 # ================================================================================================ people
-def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), **face):
-    """An actor: {view -> (depth, draw, plan box)}. front: the depth it is painted at (a sitter, before his chair)."""
+ROCK = [0.0]                            # the chair's tip in the picture being drawn, degrees (+ to our right)
+
+
+class Rocked:
+    """The picture's frame tipped with the chair about its feet (places_grotto.throne's own tip): whoever sits in it rides it."""
+    def __init__(self, cam, at, deg):
+        self.cam, self.at, self.c, self.sn = cam, at, math.cos(math.radians(deg)), math.sin(math.radians(deg))
+
+    def __getattr__(self, k):
+        return getattr(self.cam, k)
+
+    def P(self, x, y):
+        x, y = x - self.at[0], y - self.at[1]
+        return self.cam.P(self.at[0] + x * self.c - y * self.sn, self.at[1] + y * self.c + x * self.sn)
+
+    def S(self, v):
+        return self.cam.S(v)
+
+
+def rocked(view, d, cam):
+    """cam, or cam riding the rocking chair, for somebody seated at depth d."""
+    if not ROCK[0]:
+        return cam
+    cx = .62 * (1 if ROCK[0] > 0 else -1) * .5 / .62
+    return Rocked(cam, lens(view).p(across(view, cx), d, STAGE), ROCK[0])
+
+
+def floor_shadow(im, view, x, d, z, up, wide=.34):
+    """The soft shadow on the floor (z) under somebody in the air, `up` metres off it: the higher, the wider and paler."""
+    from PIL import Image, ImageDraw, ImageFilter
+    L = lens(view)
+    (cx, cy), q = L.p(across(view, x), d, z), L.ppm(d)
+    w = q * (wide + .10 * up)
+    h = w * .17
+    lay = Image.new('L', im.size, 0)
+    ImageDraw.Draw(lay).ellipse([cx - w, cy - h, cx + w, cy + h], fill=int(105 / (1 + 1.1 * up)))
+    lay = lay.filter(ImageFilter.GaussianBlur(q * (.02 + .02 * up)))
+    out = Image.new('RGBA', im.size, V.SHADOW_C + (0,))
+    out.putalpha(lay)
+    im.alpha_composite(out)
+
+
+def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=None, over=(), shadow=0.0, **face):
+    """An actor: {view -> (depth, draw, plan box)}. front: the depth it is painted at (a sitter, before his chair).
+    shadow: how high he is in the air, metres (> 0): his shadow is then on the floor under him (z), not at his feet."""
     sp, j0 = C.who(name, **face)
     j = j or j0
+    if shadow:
+        j['ground'] = False
 
     def make(view):
         STOOD.append((name, sp, j, x, d, yaw, z + raise_))
         L = lens(view)
         k = L.ppm(d) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole = L.p(across(view, x), d, z + raise_)
+        sp['_plan_at'] = (across(view, x), d)              # his true place, for the checks (they take everyone's feet for the shop's floor)
 
         def draw(im, cam):
+            import cover
+            cover.at(name, d if front is None else front)
+            if shadow:
+                floor_shadow(im, view, x, d, z, shadow)
+            if j.get('seated'):
+                cam = rocked(view, d, cam)
             V.person(im, cam, sx, sole - 928 * k, k, sp, 0.0, yaw, j, head_yaw=head_yaw)
             lc = B.Local(cam, sx, sole - (928 - j.get('bob', 0.0)) * k, k)
             for fn in over:
@@ -96,38 +148,49 @@ def _boots(p, img, cam, j, yaw):
         PX.santa_boot(p, j, s, yaw, sp)
 
 
-def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, **face):
-    """Santa back in his chair, boots flat on the platform, hands on his thighs unless `arms` says {side: (at, pole)}."""
+def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, nod=0.0, tilt=0.0, kick=0.0, head_yaw=None, **face):
+    """Santa back in his chair, boots flat on the platform, hands on his thighs unless `arms` says {side: (at, pole)}.
+    sink: the cushion pressed down, metres; nod, tilt: his head (nod units, degrees); kick: his boots off the floor, metres."""
     sp, _ = C.who('santa')
-    seat = Unseen('stool', h=seat_units(SEAT, 'santa'), front=130, rear=-125, width=150, cushion=sink)
+    seat = Unseen('stool', h=seat_units(SEAT - sink, 'santa'), front=130, rear=-125, width=150)
     spec = ST.spec_upright(sp, seat, apart=True)
-    spec['lean'] = lean
+    spec['lean'], spec['nod'] = lean, nod
+    if kick:
+        up = seat_units(kick, 'santa')
+        spec['ankle'] = {s: (a[0], a[1] + up * k, a[2] + up * .9 * k) for (s, a), k in zip(spec['ankle'].items(), (1.0, .8))}
     j = ST.realize(sp, seat, spec)
+    j['head_roll'] = tilt
     arms = dict({'R': ((96, 405, 150), (.05, .5, -1.0))}, **(arms or {}))     # his arm on the lap side tucked back, clear of the sitter
     for s, (at, pole) in arms.items():
         arm(j, s, at, pole)
-    return stand('santa', x, SANTA_D, yaw, STAGE, j, front=4.9, over=(_boots,), **face)
+    return stand('santa', x, SANTA_D, yaw, STAGE, j, head_yaw=head_yaw, front=4.9, over=(_boots,), **face)
 
 
-def on_lap(yaw=-45.0, head_yaw=None, x=LAP_X, up=0.0, lean=0.0, sag=0.0, arms=None, over=(), hand='rest', **face):
+def on_lap(yaw=-45.0, head_yaw=None, x=LAP_X, up=0.0, lean=0.0, sag=0.0, arms=None, over=(), hand='rest', d=LAP_D, shin=0.0,
+           part=0.0, nod=0.0, tilt=0.0, front=4.8, shadow=0.0, **face):
     """The Patriot sitting sideways across Santa's lap like a small child: hips on the left thigh, knees over the right one, shins
-    hanging clear of the floor. up: a bounce, metres."""
+    hanging clear of the floor. up: his hips off the lap, metres (a bounce; the last of the leap, with d, front, shadow); shin: how
+    far his shins are swung out from hanging, degrees; part: the knees apart (0 to 1)."""
     sp, _ = C.who('patriot')
     seat = Unseen('stool', h=seat_units(LAP + up, 'patriot'), front=130, rear=-125, width=150)
     spec = ST.spec_upright(sp, seat)
     spec['lean'] = lean + 10 * sag
     spec['head_dy'] = 10 * sag
+    spec['nod'] = nod
     j0 = C.who('patriot')[1]
     j = ST.realize(sp, seat, spec)
     j['body_props'] = j0.get('body_props', [])
     j['_dressed'] = True
     for s, sg, tip in (('L', -1, 0.0), ('R', 1, 6.0)):       # thighs across the lap, shins hanging, the feet a little apart
-        K, A, pole = ST._leg_by_knee(j['hip' + s], (sg * .10, .05, 1.0), (sg * .02, 1.0, .10 + tip / 60))
+        q = math.radians(shin * (1.0 if s == 'L' else .8))
+        K, A, pole = ST._leg_by_knee(j['hip' + s], (sg * (.10 + .3 * part), .05, 1.0),
+                                     (sg * .02, math.cos(q) - .10 * math.sin(q), .10 + tip / 60 + math.sin(q)))
         j['foot' + s], j['knee_pole' + s] = A, pole
         j['toe' + s] = -16.0
     for s, (at, pole) in (arms or {}).items():
         arm(j, s, at, pole)
-    return stand('patriot', x, LAP_D, yaw, STAGE, j, head_yaw=head_yaw, front=4.8, over=over, **face)
+    j['head_roll'] = tilt
+    return stand('patriot', x, d, yaw, STAGE, j, head_yaw=head_yaw, front=front, over=over, shadow=shadow, raise_=0.0, **face)
 
 
 def both(at, pole='out'):
@@ -238,6 +301,7 @@ def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     if at is not None:
         v['camera']['at'] = (at, 0.0)
         PL._SORTED.clear()
+    ROCK[0] = rock
     for it in v['items']:
         if it['kind'] == 'throne':
             it['raw'].update(rock=str(rock), sink=str(sink))
@@ -327,7 +391,7 @@ def _p2a():
     j['toeR'] = 40.0
     arm(j, 'L', (-120, 60, 230), 'out'), arm(j, 'R', (150, 70, -190), 'out')
     return frame('wide', [santa_sits(wide=.9, brow_up=.05, mouth='v:O', look=-.8, arms={'L': ((-215, 70, 90), 'down'), 'R': ((215, 70, 90), 'down')}),
-                          stand('patriot', -1.02, 4.7, 90, STAGE, j, raise_=.62, wide=.5, brow_up=.03), elf(hands='mouth', wide=.9, brow_up=.05)])
+                          stand('patriot', -1.02, 4.7, 90, STAGE, j, raise_=.62, shadow=.62, wide=.5, brow_up=.03), elf(hands='mouth', wide=.9, brow_up=.05)])
 
 
 def _p2b():

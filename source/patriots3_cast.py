@@ -416,7 +416,10 @@ def patriot_jacket(p, view, sp):
             zp = [(max(x for x, y_ in edge if abs(y_ - y) < 40) - 8, y) for y in (30, 120, 200, 300, 400, bottom - 26)]
         p.line(curve(zp, 3) if len(zp) > 4 else zp, (96, 96, 104), 2.2)
         if view in ('front', 'three'):                 # the poppy on his left breast (Sam, 27 Oct: yes)
-            poppy(p, o + sw * (0.48 if view == 'front' else 0.3), 108)   # 24 units: readable on a phone in shot 9
+            u = 0.48 if view == 'front' else 0.3
+            if view == 'three' and sp.get('poppy_true') and getattr(p.cam, 'flip', 1) < 0:
+                u = -0.22                                  # turned the other way the drawing is flipped: his left breast is then the near one
+            poppy(p, o + sw * u, 108)   # 24 units: readable on a phone in shot 9
     else:                                               # from behind: the collar and the back seam
         o = -0.22 * sw if view == 'three_back' else 0.0
         p.poly([(-44, -92), (44, -92), (48, 6), (-48, 6)], BALA, INK, 2.4)

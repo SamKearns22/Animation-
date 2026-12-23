@@ -372,7 +372,8 @@ def _w(G, y, grow=None):
     g = B.WEAR[G['s']['wear']]['grow'] if grow is None else grow
     J = G['J']
     _, _, _, w, f, b = B.body_ring(J, y, g)
-    return w / G['k'], f / G['k'], b / G['k']
+    q = G['s'].get('deep', 1.)                                      # how thick the body is, seen from the side
+    return w / G['k'], f / G['k'] * q, b / G['k'] * q
 
 
 def _curve(p, closed=True):
@@ -400,7 +401,7 @@ def _legs(S, G, sides):
         end = A - B.unit(A - K) * .012 * k
         path = _bent(G, H, K, end, .06)
         t = B.along(path)
-        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk
+        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
         m = S.tube(path, rr)
         if G['side'] and B.unit(K - H)[0] * G['face'] > .7:
             S.disc(H + np.array([-.055 * G['face'], .002]) * k, .096 * k * lk, m)       # his seat, on the chair when he sits
@@ -489,6 +490,7 @@ def _torso(S, G):
                 continue
             cl = d.get('closed', 1)
             p = np.asarray(d['p'], float) if d.get('raw') else _curve(d['p'], bool(cl))
+            p = p * np.stack([1 + (s['wide'] - 1) * np.clip(np.abs(p[:, 0]) / .09, 0, 1), np.ones(len(p))], 1)      # lapels and pockets widen with the chest
             q = S.pt(body(G, p if v == 'front' else p * [-1, 1]))
             if 'c' in d:
                 f = S.mask()
