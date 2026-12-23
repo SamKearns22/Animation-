@@ -25443,78 +25443,82 @@
    "chat": "ff105586",
    "stage": "auto",
    "round": null,
-   "notes": 1,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 1.04,
+   "cost": 1.57,
    "src": "estimate",
    "sid": "session_01GznaAVQC8oejYEqoxXGykv",
-   "steps": 26,
-   "hist_k": 288,
+   "steps": 45,
+   "hist_k": 346,
    "kinds": {
-    "film-file search": 8.1,
-    "tool search": 14.0,
-    "page.py": 0.8,
-    "renders": 3.8,
-    "pictures": 7.8,
-    "app tools (chats, files sent)": 2.4,
-    "reading notes": 11.8,
+    "film-file search": 8.5,
+    "tool search": 13.9,
+    "page.py": 0.6,
+    "renders": 3.9,
+    "pictures": 6.2,
+    "app tools (chats, files sent)": 2.6,
+    "reading notes": 10.0,
     "reading kit code": 0.2,
-    "small shell commands (listing, moving, copying)": 1.4,
-    "reading chat records": 0.3,
-    "Claude's words (thinking and writing)": 28.5,
-    "start-up reading": 12.9,
-    "messages and reminders": 8.0
+    "small shell commands (listing, moving, copying)": 1.3,
+    "reading chat records": 1.8,
+    "tool lookups": 0.2,
+    "Claude's words (thinking and writing)": 29.2,
+    "start-up reading": 11.9,
+    "messages and reminders": 9.7
    },
    "calls": {
-    "film-file search": 13,
-    "tool search": 26,
+    "film-file search": 18,
+    "tool search": 38,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 8,
+    "renders": 10,
     "pictures": 15,
-    "other": 18
+    "other": 30
    },
    "split": {
-    "usd": 3.8232,
-    "total": 3.8232,
+    "usd": 5.7413,
+    "total": 5.7413,
     "floor_k": 57,
     "blocks": {
-     "new writes": 48.4,
-     "Claude's words": 21.9,
-     "carried history": 15.9,
-     "start-up floor": 13.7
+     "new writes": 40.2,
+     "carried history": 26.2,
+     "Claude's words": 21.0,
+     "start-up floor": 12.6
     },
     "origins": {
-     "Claude's words": 30.2,
-     "result: other": 23.0,
-     "start-up floor": 13.7,
-     "result: tool search": 8.6,
-     "messages and reminders": 8.5,
-     "result: pictures": 8.3,
-     "result: film-file search": 6.2,
-     "result: renders": 0.8,
-     "result: page.py": 0.7
+     "Claude's words": 31.0,
+     "result: other": 21.3,
+     "start-up floor": 12.6,
+     "messages and reminders": 10.3,
+     "result: tool search": 9.0,
+     "result: pictures": 7.4,
+     "result: film-file search": 6.9,
+     "result: renders": 0.9,
+     "result: page.py": 0.6
     },
     "named": {
-     "reading notes": 25.9,
-     "start-up reading (rules, tools, first files)": 13.7,
-     "writing code": 11.6,
-     "thinking": 10.0,
-     "looking at pictures": 8.3,
-     "our hooks (start-up, checks after each step)": 7.8,
-     "commands": 7.7,
-     "reading guides": 3.0,
-     "small shell commands (listing, moving, copying)": 2.3,
-     "app tools (chats, files sent)": 2.2,
-     "reading film code": 1.8,
-     "reading kit code": 1.6,
+     "reading notes": 22.4,
+     "start-up reading (rules, tools, first files)": 12.6,
+     "writing code": 10.9,
+     "our hooks (start-up, checks after each step)": 9.3,
+     "thinking": 9.3,
+     "commands": 7.4,
+     "looking at pictures": 7.4,
+     "reading film code": 2.8,
+     "reading guides": 2.7,
+     "app tools (chats, files sent)": 2.1,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "start-up and handover tools": 1.5,
+     "reading kit code": 1.4,
+     "writing notes": 1.3,
+     "messages to Sam": 1.3,
+     "reading chat records": 1.3,
+     "running checks and tools": 1.3,
      "renders": 1.2,
-     "start-up and handover tools": 1.1,
-     "messages to Sam": 1.0,
-     "the app's notices and reminders": 0.5,
-     "running checks and tools": 0.2,
+     "the app's notices and reminders": 0.8,
+     "helper and chat prompts": 0.7,
      "background-job notices": 0.2
     },
     "leftover": 0.0
@@ -25527,110 +25531,110 @@
      [
       "notes/dumbsday-likeness-handover.md",
       7.3,
-      0.0866
+      0.1116
      ],
      [
       "notes/archive/dumbsday-handovers.md",
       6.9,
-      0.0831
+      0.1068
      ],
      [
       "notes/dumbsday.md",
       6.2,
-      0.0737
+      0.0949
      ],
      [
       "notes/dumbsday-lessons.md",
       6.0,
-      0.0712
+      0.0917
      ],
      [
       "notes/ledger/dumbsday.md",
       5.9,
-      0.0709
-     ],
-     [
-      "notes/next-jobs.md",
-      2.4,
-      0.027
+      0.0912
      ],
      [
       "guides/methods.md",
       2.5,
-      0.0266
+      0.0353
+     ],
+     [
+      "notes/next-jobs.md",
+      2.4,
+      0.035
      ],
      [
       "notes/learn/dumbsday-lessons/run2/suggestions-final.md",
       2.2,
-      0.0266
+      0.0342
      ],
      [
       "/tmp/claude-0/look/sheet.jpg",
       1.6,
-      0.018
+      0.0235
      ],
      [
       "/tmp/claude-0/look/a.jpg",
       1.6,
-      0.0174
+      0.0229
      ],
      [
       "/tmp/claude-0/look/f.jpg",
       1.6,
-      0.0174
+      0.0229
      ],
      [
       "/tmp/claude-0/look/s1.jpg",
       1.6,
-      0.0171
+      0.0226
      ],
      [
       "/tmp/claude-0/look/s2.jpg",
       1.6,
-      0.0168
+      0.0223
      ],
      [
       "source/data/dumbsday-picture-checks.txt",
       0.6,
-      0.0069
+      0.009
      ],
      [
       "source/data/fixcheck/dumbsday.json",
       0.6,
-      0.0069
+      0.009
      ],
      [
       "/tmp/claude-0/look/b.jpg",
       0.1,
-      0.0014
+      0.0019
      ],
      [
       "/tmp/claude-0/look/c.jpg",
       0.1,
-      0.0014
+      0.0019
      ],
      [
       "/tmp/claude-0/look/e.jpg",
       0.1,
-      0.0014
+      0.0019
      ],
      [
       "/tmp/claude-0/look/g.jpg",
       0.1,
-      0.0014
+      0.0019
      ]
     ],
-    "base_pct": 6.8
+    "base_pct": 7.9
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 2,
      "miss": 3,
-     "after show": 8
+     "after show": 13
     },
     "other": {
-     "other": 12,
+     "other": 16,
      "shared:branches.py": 1,
      "film notes": 4,
      "guides": 3,
@@ -25638,10 +25642,12 @@
      "shared:faces.py": 1,
      "shared:acting.py": 2,
      "shared:critique.py": 1,
-     "shared:facepick.py": 1
+     "shared:facepick.py": 1,
+     "shared:freeze.py": 3,
+     "shared:handover.py": 5
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -25993,10 +25999,163 @@
       "git checkout -- story/dumbsday-page-shared.md story/dumbsday-page.md && git add ",
       "",
       374
+     ],
+     [
+      81,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/data/freeze/films.json guides/film-quality-rules.md",
+      "End of every chat\\|For the end of every chat\\|open the next chat\\|create_session",
+      "",
+      5094
+     ],
+     [
+      82,
+      "film",
+      "after show",
+      "source/data/dumbsday-final4-clean.mp4 source/dumbsday.py source/*.py source/dumb",
+      "dumbsday",
+      "",
+      4461
+     ],
+     [
+      85,
+      "other",
+      "shared:freeze.py",
+      "guides/film-quality-rules.md source/data/freeze/films.json source/freeze.py",
+      "sed -n 225,259p guides/film-quality-rules.md; python3 - <<'E' import json d=json",
+      "",
+      5522
+     ],
+     [
+      86,
+      "film",
+      "after show",
+      "source/.*py source/dumbsday*.py source/dumbsday_ source/dumbsday.py source/data/",
+      "source/.*py\\|dumbsday\\|changed",
+      "",
+      3119
+     ],
+     [
+      87,
+      "film",
+      "after show",
+      "source/dumbsday.py source/dumbsday_ source/people_heroes.py source/garmentcheck.",
+      "dumbsday",
+      "",
+      7405
+     ],
+     [
+      88,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "python3 - <<'E' import json p='source/data/freeze/films.json'; raw=open(p).read(",
+      "",
+      255
+     ],
+     [
+      89,
+      "film",
+      "after show",
+      "source/dumbsday.py source/dumbsday_v2.py notes/dumbsday.md notes/dumbsday-v2.md ",
+      "NAME\\b",
+      "",
+      2705
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/look/same.py <<'E' import sys,os,hashlib; sys.path.insert(0,",
+      "",
+      1339
+     ],
+     [
+      91,
+      "other",
+      "shared:handover.py",
+      "notes/next-chat-prompt.md story/status.md source/handover.py",
+      "add_argument\\|'end'\\|'start'\\|'--film'",
+      "",
+      4512
+     ],
+     [
+      94,
+      "film",
+      "after show",
+      "source/dumbsday_v2*.py story/dumbsday-v2-* story/status.md notes/dumbsday-v2.md ",
+      "git add -A source/dumbsday_v2*.py story/dumbsday-v2-* story/status.md notes/dumb",
+      "",
+      366
+     ],
+     [
+      95,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "[p]ython3",
+      "",
+      481
+     ],
+     [
+      96,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      ",",
+      "",
+      2562
+     ],
+     [
+      97,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "(timeout 100 python3 -W ignore - <<'E' import sys; sys.path.insert(0,'source') i",
+      "",
+      914
+     ],
+     [
+      98,
+      "other",
+      "shared:handover.py",
+      "notes/dumbsday-v2.md notes/dumbsday-lessons.md source/handover.py",
+      "cat >> notes/dumbsday-v2.md <<'E' ## Sam's ask, word for word (22 Dec), and the ",
+      "",
+      205
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..FE",
+      "",
+      157
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "sleep 80; cd /home/user/Animation- && git ls-remote --heads origin 'claude/dumbs",
+      "",
+      73
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "dumbsday-v2\\|v2-chat",
+      "",
+      76
      ]
     ]
    },
-   "notes_auto": 1
+   "notes_auto": 2
   }
  ],
  "checks": {},

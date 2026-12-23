@@ -9,9 +9,10 @@ comprehensively list the improvements you'd make to every last process, tool and
 as a test. The plan, with 199 numbered improvements (Sam may drop any by number):
 https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . The first link above is now only the evidence.
 
-## Questions waiting on Sam (my pick is Y to each)
-1. The six steps in this order. 2. Hands with fingers (the new body) instead of round hands, in new films. 3. The old bodies out of
-the kit once the new one passes. 4. One-page rules, Lost and Added lines first. 5. One measured Fable 5.2 trial, on a hard face.
+## Sam's answers (22 Dec)
+Y: the six steps in order; fingers in new films; the old bodies out of the kit once the new one is passed; one-page rules, Lost and Added first.
+N: any Fable test ("we must use Opus to improve our tools"). Kept of seven new ideas: 200 verdict book, 201 test scene, 202 stretched drawings,
+203 building side by side. Steps 1 to 4 are being built as a trial first: notes/building-blocks.md. Steps 5 and 6 wait for Sam's decision on the results.
 
 ## Evidence, by change
 ### 1 Seeing (source/sheet.py, look.py, seeing.py, .claude/hooks/limits.py)
@@ -86,7 +87,8 @@ engine 5-6 | 6 one-page rules, fewer checks 3-5. A topical film never waits: it 
   levelcheck + lightcheck, fixcheck, waivers, kittests*, kitstamps, checkaudit
 - 168-180 process: round, fix-pack.md, handover, hooks/chainguard, branches + hooks/setup.sh, ledger auto, propose, override, next-jobs.md
 - 181-195: CLAUDE.md, film-quality-rules, job-packs, satire + preflight + figure-rig (contradictions above), hooks/costwatch, ledger, hooks,
-  toolhealth, modelguard, git history and animations/
+  toolhealth, modelguard (194 is now "Opus only"), git history and animations/
+- 200-203: source/blocks_look.py (trial), the test scene (trial), blocks_moves smears (trial), three jobs in notes/building-blocks.md
 - 196-199: story/metrics.md
 
 ## Leave alone

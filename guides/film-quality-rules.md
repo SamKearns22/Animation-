@@ -227,6 +227,7 @@ at session start (`.claude/hooks/setup.sh`).
 _For the end of every chat (the handover and the next chat):_
 
 ### Models and chats
+- **Never Fable; tools are improved on Opus (Sam, 22 Dec).**
 - **Models by stage:** planning (brief, staging, questions) and building anything new: **Opus, high effort**. A round
   of my notes (deciding, fixing, clips) and building from a clear plan or sound: **Opus, medium effort**. Routine work
   (checks, check sheet, animatic, filing, final render, sending, saving), status questions: **Sonnet 5.6, low effort**

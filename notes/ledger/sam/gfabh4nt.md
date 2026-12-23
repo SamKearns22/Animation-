@@ -22,3 +22,19 @@ Rewrite the plan to improve all future films we make in this style, not ones tha
 ### 2026-12-22T23:31:20
 Then comprehensively list the improvements you'd make to every last process, tool and kit
 
+### 2026-12-22T23:37:23
+Y to all except fable test as we won't be using fable, we must use Opus to improve our tools.  Are these all your suggestions?
+
+### 2026-12-22T23:39:45
+Explain the new ideas now
+
+### 2026-12-22T23:42:34
+3 4 6 7, discard the others. What about making the tools much better at their jobs? Complex movement, facial recognition, body building and animating etc, the building blocks of our films. Answer now before proceeding
+
+### 2026-12-22T23:44:27
+Y update the plan, complete all work without stopping, show me the results, and then we can decide what to implement.
+
+### 2026-12-22T23:48:39
+The most important tools to improve comprehensively are facial recognition construction, complex human animation and your ability to see and understand films so you can spot mistakes and make improvements. Please fold this into the plan and continue
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
