@@ -407,9 +407,14 @@ class Sheet:
         self._ink(a, x0, y0, col)
 
     def _ink(self, a, x0, y0, col):
-        r = self.im[y0:y0 + a.shape[0], x0:x0 + a.shape[1]]
-        k = a[..., None].astype(np.float32) / 255
-        r[:] = np.round(r * (1 - k) + np.array(col, np.float32) * k).astype(np.uint8)
+        x, y, w, h = cv2.boundingRect(a)                            # only where there is some (the same picture, about twice as fast on a big page)
+        if not w or not h:
+            return
+        a, r = a[y:y + h, x:x + w], self.im[y0 + y:y0 + y + h, x0 + x:x0 + x + w]
+        some = (a > 0) & (a < 255)
+        k = a[some][:, None].astype(np.float32) / 255
+        r[some] = np.round(r[some] * (1 - k) + np.array(col, np.float32) * k).astype(np.uint8)
+        r[a == 255] = np.round(np.array(col[:3], np.float32)).astype(np.uint8)
 
     def edge(self, m, soft=None):
         """The outline(s) of a mask, as smooth closed curves of dots."""
