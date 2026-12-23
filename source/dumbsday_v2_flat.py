@@ -31,6 +31,8 @@ import dumbsday_v2 as D             # noqa: E402  the film: read only
 import blocks_body as K             # noqa: E402  the kit's bones and people
 import blocks_flat as FL            # noqa: E402  the kit's flat drawings
 import blocks_face as BF            # noqa: E402
+import dumbsday_places as PL        # noqa: E402  the tidied square and funfair (Sam's Y, 23 Dec)
+import dumbsday_v2_set as DS        # noqa: E402
 
 for _g in 'abcd':                   # the groups' people, each added as it lands
     try:
@@ -188,11 +190,18 @@ def posed(kw, pl, j, yaw=0., hy=None, ex=None, who=None, seated=False):
         an = np.array([fw[0] * u, J['s']['ankle'] * J['k'] + max(0., 890. - bob - ft[1]) * u * (1 if bob < 1 else 0), fw[2] * u])
         kp = j.get('knee_pole' + v2)
         K.reach(f, kw, 'leg' + sd, an, pole=None if kp is None else _turned(kp, 0))
-        f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(22., bob * .12)))
+        f['R'][K.B['foot' + sd]] = K.Ry(sg * (9 + min(5., bob * .04)))
     if view != 'front':
         f['R'] = np.einsum('ij,njk->nik', K.Ry(FL.VIEWS[view]), f['R'])
     p = dict(view=view, turn=0., pivot=f['root'], head=0, look=0.)
     G = FL.flat(kw, f, p)
+    low = float(np.clip((bob - 30.) / 30., 0, 1)) if view == 'front' and not seated else 0.
+    if low:                                        # a low stance has a clear knee: the thigh out to it, the shin nearly straight down to a flat foot
+        G['knee'] = .06 - .045 * low
+        for sd in 'LR':
+            q, an = G['kn' + sd], G['an' + sd]
+            w = low * (.75 if bob < 220 else .35)
+            q[0] += (an[0] + K.SG[sd] * .045 - q[0]) * w
     for v2, sd in SIDE.items() if view == 'front' else ():      # a hand that is not hanging comes to V2's own place in the picture, whatever the new arm's length
         x, y, z = D.V.leaned(j['wr' + v2], j.get('lean', 0.))
         up = float(np.clip((385. - (j['wr' + v2][1] - j['sh' + v2][1])) / 190., 0, 1)) * (0 if v2 in AT_FACE.get(who, {}) and y < 60 else 1)
@@ -250,10 +259,14 @@ def draw_flat(img, G, pl, sway=0., inside=None):
     m = .62 * pl.ppm * .7
     x0, x1 = q[:, 0].min() - m, q[:, 0].max() + m
     y0, y1 = min(top, q[:, 1].min() - .15 * pl.ppm), q[:, 1].max() + .35 * pl.ppm
-    x0, y0 = max(0, int(x0 * SS)), max(0, int(y0 * SS))
-    x1, y1 = min(img.size[0], int(x1 * SS) + 1), min(img.size[1], int(y1 * SS) + 1)
-    if x1 - x0 < 4 or y1 - y0 < 4:
+    pad = 40 * SS                                  # past the picture's edge and trimmed: cut at the edge itself, a pen line ran along it
+    x0, y0 = max(-pad, int(x0 * SS)), max(-pad, int(y0 * SS))
+    x1, y1 = min(img.size[0] + pad, int(x1 * SS) + 1), min(img.size[1] + pad, int(y1 * SS) + 1)
+    bx = (max(0, x0), max(0, y0), min(img.size[0], x1), min(img.size[1], y1))
+    if bx[2] - bx[0] < 4 or bx[3] - bx[1] < 4:
         return False
+    clear = img.mode == 'RGBA' and img.crop(bx).getchannel('A').getextrema()[0] < 255
+    trim = (bx[0] - x0, bx[1] - y0, bx[2] - x0, bx[3] - y0)
     under = np.array(img.crop((x0, y0, x1, y1)))
     w, h = x1 - x0, y1 - y0
     at = ((x0 + w / 2) / SS - pl.X) / pl.ppm, (pl.Yf - (y0 + h / 2) / SS) / pl.ppm
@@ -266,7 +279,7 @@ def draw_flat(img, G, pl, sway=0., inside=None):
         return S.im
     big = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
     out = run(big)
-    if under.shape[2] == 4 and under[..., 3].min() < 255:            # on a clear page (a person alone): what is drawn is what differs from a colour nobody wears, all but the ink's own so that no edge carries a rim of it
+    if clear:                                      # on a clear page (a person alone): what is drawn is what differs from a colour nobody wears, all but the ink's own so that no edge carries a rim of it
         key = np.zeros_like(big) + np.array(np.array(K.INK) + 2, np.uint8)
         out = run(key)
         hit = (out != key).any(-1)
@@ -279,13 +292,13 @@ def draw_flat(img, G, pl, sway=0., inside=None):
         hit[y:, max(0, int(r)):] = False
     a = cv2.resize(hit.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
-    if under.shape[2] == 4 and under[..., 3].min() < 255:
-        lay = Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)]))
-        img.alpha_composite(lay, (x0, y0))
+    if clear:
+        lay = Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)])).crop(trim)
+        img.alpha_composite(lay, bx[:2])
         return True
     res = under.copy()
     res[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
-    img.paste(Image.fromarray(res), (x0, y0))
+    img.paste(Image.fromarray(res).crop(trim), bx[:2])
     return True
 
 
@@ -560,21 +573,24 @@ def coaster_frame(tc):
     import dumbsday_v2_coaster as DC
     CL = DC.CP.CL
     DC._ready()
-    was, CL.person = CL.person, _rider
+    was, CL.person = (CL.person, DC.CP.background), _rider
+    DC.CP.background = PL.park
     try:
         return DC.frame(tc)
     finally:
-        CL.person = was
+        CL.person, DC.CP.background = was
 
 
 # ------------------------------------------------------------------------------------------------ the film
 def picture(t):
     if t >= D.BLACK_AT or D.shot_of(t) != 'coaster':
-        was, D.people_at = D.people_at, people_at                       # V2's own picture (set, Sentinels, order), these people in it
+        was = D.people_at, DS.render                                    # V2's own picture (cameras, order, the robots sagging), these people and the tidied square in it
+        D.people_at = people_at
+        DS.render = lambda img, c, t, sag=0., people=None: PL.render(img, c, t, people, extra=DS.sentinels(t, sag))
         try:
             return D.picture(t)
         finally:
-            D.people_at = was
+            D.people_at, DS.render = was
     import burnham
     burnham.SS = D.B.SS
     return coaster_frame(t - D.SHOTS[-1][1])

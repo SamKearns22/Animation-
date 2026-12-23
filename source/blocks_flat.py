@@ -488,7 +488,7 @@ def _legs(S, G, sides):
         else:
             r, end = [.084, .085, .079, .069, .066, .065, .061, .060, .062], A + (K - A) * .02
         end = A - B.unit(A - K) * .012 * k
-        path = _bent(G, H, K, end, .06)
+        path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
         rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
         m = S.tube(path, rr)
@@ -513,7 +513,7 @@ def _legs(S, G, sides):
         if G.get('sat', 0) > .3:                                       # sat facing us: the thigh comes at us over the shin and ends in a round knee
             S.shape(S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .088, 8) * k * lk, end=True), dk(s['legs'], f))
         be = _turn(H, K, A)
-        if be > 45 and G['side']:
+        if be > 45 and G['side'] or be > 30 and 'knee' in G:
             _folds(S, G, H, K, A, .050 * lk)
         if s['wear'] == 'bomber':
             _cargo(S, G, sd, path, rr, m)
