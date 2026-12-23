@@ -75,3 +75,8 @@ The clips are good! But remember we use 2D over 3D unless when a shot absolutely
 Y
 Y, please make sure all new kits follow the house style as its prime directive
 
+### 2026-12-23T09:54:53
+Y but I would assume that this was already coded into the project, as surely you read the house style as part of basic film instructions?
+
+If not, please make this certain, thank you
+
