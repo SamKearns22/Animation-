@@ -1,0 +1,815 @@
+"""MAP  blocks_face (the building-blocks trial, job B, faces: notes/blocks-faces.md). A TRIAL, apart from the kit: nothing
+imports it, it edits no shared tool.
+
+Each person is TRACED off their own photos onto a grid (100 units between the eyes, y down, 0,0 midway between the eyes):
+their own head outline, brows, eyes, nose, mouth, lines, ears, hair (front and side), glasses, beard. The four things a
+stranger knows them by are then pushed (`push`). The traced curves lie on a head built from the same person's own face
+points and side view, so one drawing turns: front, three-quarter and side are the same head, flat colour and house ink.
+
+    trace file   references/faces/NAME/trace.py  (P = dict(...)), the face points beside it (points.npy)
+    Face(P).render(yaw, pitch, roll, ex, scale)  -> RGBA picture; ex: jaw, smile, wide, pucker, brow, frown, lids, look
+    python3 source/blocks_face.py grid PHOTO OUT.png [x0,y0,x1,y1] [SCALE]   the photo on the tracing grid
+    python3 source/blocks_face.py points PHOTO NAME                          saves the person's face points
+"""
+import os
+import sys
+
+import cv2
+import numpy as np
+from scipy.interpolate import CubicSpline, PchipInterpolator, RBFInterpolator
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REFS = os.path.join(HERE, '..', 'references', 'faces')
+INK = (24, 20, 22)
+SKIN, HAIRIN, HAIR, BEARD, EARL, EARR, NECK, CLOTH = range(1, 9)
+RES = 1.6                                         # raster pixels per unit when finding what hides what
+
+
+# ------------------------------------------------------------------------------------------------ curves
+def smooth(pts, n=60, closed=False):
+    """A smooth curve through pts; a point given twice is a corner."""
+    p = np.asarray(pts, float)
+    if closed:
+        p = np.vstack([p, p[:1]])
+    cut = [i for i in range(1, len(p)) if np.allclose(p[i], p[i - 1])]
+    runs, a = [], 0
+    for c in cut:
+        runs.append(p[a:c]); a = c
+    runs.append(p[a:])
+    out = []
+    one = closed and not cut
+    for r in runs:
+        if len(r) < 2:
+            continue
+        t = np.r_[0, np.cumsum(np.maximum(np.hypot(*np.diff(r[:, :2], axis=0).T), 1e-6) ** 0.5)]
+        m = max(8, int(round(n * len(r) / len(p))) + 6)
+        u = np.linspace(0, t[-1], m)
+        if len(r) == 2:
+            out.append(np.stack([np.interp(u, t, r[:, k]) for k in range(r.shape[1])], 1))
+        else:
+            out.append(CubicSpline(t, r, bc_type='periodic' if one else 'natural')(u))
+    return np.vstack(out)
+
+
+def ss(x, a, b):
+    t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def mir(pts):
+    return [(-x, y) for x, y in pts]
+
+
+class Sdf:
+    """Signed distance to a polygon (inside positive), sampled anywhere."""
+
+    def __init__(self, polys, box=(-420, -420, 420, 620), k=1.0):
+        self.b, self.k = box, k
+        m = np.zeros((int((box[3] - box[1]) * k), int((box[2] - box[0]) * k)), np.uint8)
+        for p in polys:
+            q = smooth(p, 200, True)
+            cv2.fillPoly(m, [np.round((q - [box[0], box[1]]) * k * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
+        self.f = (cv2.distanceTransform(m, 2, 5) - cv2.distanceTransform(1 - m, 2, 5)).astype(np.float32) / k
+        self.m = m
+
+    def __call__(self, x, y):
+        s = np.shape(x)
+        X = ((np.ravel(x) - self.b[0]) * self.k).astype(np.float32).reshape(-1, 1)
+        Y = ((np.ravel(y) - self.b[1]) * self.k).astype(np.float32).reshape(-1, 1)
+        n = 30000
+        o = [cv2.remap(self.f, X[i:i + n], Y[i:i + n], 1, borderValue=-999) for i in range(0, len(X), n)]
+        return np.concatenate(o).reshape(s)
+
+    def rows(self, ys):
+        """First and last x inside, per row."""
+        lo, hi = np.full(len(ys), np.nan), np.full(len(ys), np.nan)
+        for i, y in enumerate(ys):
+            r = int(round((y - self.b[1]) * self.k))
+            if 0 <= r < len(self.m):
+                w = np.flatnonzero(self.m[r])
+                if len(w):
+                    lo[i], hi[i] = w[0] / self.k + self.b[0], (w[-1] + 1) / self.k + self.b[0]
+        return lo, hi
+
+
+def pushed(X, pushes):
+    """The exaggeration: each push scales/moves a soft patch round its middle. X is (n,3)."""
+    X = np.asarray(X, float)
+    D = np.zeros_like(X)
+    for p in pushes:
+        cs = [p['at']] + ([(-p['at'][0], p['at'][1])] if p.get('both') else [])
+        for i, (cx, cy) in enumerate(cs):
+            sg = -1 if i else 1
+            w = np.exp(-0.5 * (((X[:, 0] - cx) / p['r'][0]) ** 2 + ((X[:, 1] - cy) / p['r'][1]) ** 2))
+            if 'zmin' in p:
+                w = w * ss(X[:, 2], p['zmin'] - 25, p['zmin'] + 25)
+            sx, sy = p.get('s', (1, 1))
+            tx, ty = p.get('t', (0, 0))
+            D[:, 0] += w * ((sx - 1) * (X[:, 0] - cx) + sg * tx)
+            D[:, 1] += w * ((sy - 1) * (X[:, 1] - cy) + ty)
+            D[:, 2] += w * p.get('z', 0)
+    return X + D
+
+
+# ------------------------------------------------------------------------------------------------ the head
+class Face:
+    def __init__(self, P):
+        self.P = P
+        self.U = np.asarray(P['points'], float)[:468]
+        self._surface()
+        self._parts()
+
+    # -- the skin's front sheet: z over (x, y)
+    def _surface(self):
+        P, U = self.P, self.U
+        h = np.asarray(P['head'], float)                      # (y, half width) crown to chin
+        self.y0, self.y1 = h[0, 0], h[-1, 0]
+        self.hw = lambda y: np.maximum(np.interp(y, self._hy, self._hx), 0.5)
+        t = np.linspace(0, 1, 400)
+        q = smooth(np.c_[h[:, 1], h[:, 0]], 400)
+        o = np.argsort(q[:, 1]); self._hy, self._hx = q[o, 1], np.maximum(q[o, 0], 0.5)
+        pf = np.asarray(P['profile'], float)                  # (y, z) down the middle, crown to chin
+        self.zf = PchipInterpolator(pf[:, 0], pf[:, 1])
+        ed = np.asarray(P.get('edge', [(self.y0, -95), (-60, -98), (35, -92), (125, -62), (165, -30), (self.y1, 5)]), float)
+        self.ze = PchipInterpolator(ed[:, 0], ed[:, 1])
+        bk = np.asarray(P['back'], float)
+        self.zb = PchipInterpolator(bk[:, 0], bk[:, 1])
+        # the face points' own relief, laid on the traced profile
+        A = []
+        for y in np.linspace(self.y0 + 2, self.y1 - 1, 36):
+            w, a, b = self.hw(y), self.ze(y), self.zf(y)
+            top = y < U[10, 1] - 8
+            for s in (np.linspace(-1, 1, 13) if top else (-1, -.97, .97, 1)):
+                A.append((s * w, y, a + (b - a) * max(0, 1 - abs(s) ** 2.3) ** (1 / 2.3)))
+        A = np.array(A)
+        M = U[(U[:, 1] > U[10, 1] - 6) & (np.abs(U[:, 0]) < 0.93 * self.hw(U[:, 1]))].copy()
+        mid = [10, 151, 9, 8, 168, 6, 197, 195, 5, 4, 1, 19, 94, 2, 164, 0, 11, 13, 14, 17, 18, 200, 199, 175, 152]
+        my = U[mid, 1]; mz = U[mid, 2]; o = np.argsort(my)
+        dz = self.zf(np.clip(M[:, 1], self.y0, self.y1)) - np.interp(M[:, 1], my[o], mz[o])
+        sig = 16 + 40 * ss(np.abs(M[:, 1] - 45), 20, 70)      # narrow at the nose, broad at brow and chin
+        M[:, 2] += dz * np.exp(-0.5 * (M[:, 0] / sig) ** 2)
+        N = np.vstack([A, M])
+        f = RBFInterpolator(N[:, :2], N[:, 2], kernel='thin_plate_spline', smoothing=25.0, neighbors=90)
+        gx, gy = np.arange(-200, 201, 5.0), np.arange(self.y0 - 10, self.y1 + 12, 4.0)
+        G = f(np.stack(np.meshgrid(gx, gy), -1).reshape(-1, 2)).reshape(len(gy), len(gx)).astype(np.float32)
+        self._g = (gx[0], gy[0], G)
+
+    def Z(self, x, y):
+        x0, y0, G = self._g
+        X = ((np.ravel(x) - x0) / 5).astype(np.float32).reshape(-1, 1); Y = ((np.ravel(y) - y0) / 4).astype(np.float32).reshape(-1, 1)
+        n = 30000
+        o = [cv2.remap(G, X[i:i + n], Y[i:i + n], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) for i in range(0, len(X), n)]
+        z = np.concatenate(o).reshape(np.shape(x)); yc = np.clip(y, self.y0, self.y1)
+        w = ss(np.abs(x) / self.hw(yc), .9, 1.0)
+        return z * (1 - w) + self.ze(yc) * w
+
+    # -- every solid piece as a cloud of points with its name
+    def _parts(self):
+        P = self.P
+        C, I = [], []
+
+        def add(x, y, z, i, pushes):
+            X = pushed(np.c_[np.ravel(x), np.ravel(y), np.ravel(z)], pushes)
+            C.append(X); I.append(np.full(len(X), i, np.uint8))
+        push = P.get('push', [])
+        hp = P.get('hair_push', [])
+        ys = np.arange(self.y0, self.y1, 0.5)
+        u = np.linspace(-1, 1, 520); u = np.unique(np.r_[u, np.sign(u) * (1 - (1 - np.abs(u)) ** 2)])
+        Y, S = np.meshgrid(ys, u, indexing='ij')
+        X = S * self.hw(ys)[:, None]
+        Zs = self.Z(X, Y)
+        self.beard = None
+        ids = np.full(X.shape, SKIN, np.uint8)
+        if 'beard' in P:
+            b = P['beard']; fr, sd = Sdf(b['front']), Sdf(b['side'], (-420, -420, 420, 620))
+            ph = np.degrees(np.arctan2(np.abs(X), np.maximum(Zs + 60, 1)))
+            w = ss(ph, 52, 72)
+            d = fr(X, Y) * (1 - w) + sd(Zs, Y) * w
+            on = d > 0
+            ids[on] = BEARD
+            grow = b.get('thick', 6) * ss(d, 0, 14)
+            cx = X / np.maximum(self.hw(ys)[:, None], 20)
+            X = X + grow * cx * 0.8; Zs = Zs + grow * (1 - np.abs(cx)) * 0.8
+            Y = Y + grow * b.get('down', 1.0) * ss(Y, self.y1 - 60, self.y1)
+        for k in (SKIN, BEARD):
+            m = ids == k
+            if m.any():
+                add(X[m], Y[m], Zs[m], k, push)
+        yb = np.arange(self.y0, min(P.get('skull_to', 112), self.y1), 0.7)
+        t = np.linspace(0, np.pi, 260)
+        Y, T = np.meshgrid(yb, t, indexing='ij')
+        ze, zb, w = self.ze(yb)[:, None], self.zb(yb)[:, None], self.hw(yb)[:, None]
+        add(np.cos(T) * w, Y, ze - (ze - zb) * np.sin(T), SKIN, push)
+        # neck
+        n = P['neck']                                         # half width, front z, back z, top y, foot y, lean
+        yn = np.arange(n['top'], n['foot'], 0.7); t = np.linspace(0, 2 * np.pi, 460)
+        Y, T = np.meshgrid(yn, t, indexing='ij')
+        k = (Y - n['top']) / (n['foot'] - n['top'])
+        hw = n['w'] * (1 + n.get('flare', .12) * ss(k, .55, 1.0) + .05 * (1 - k))
+        zm, zr = (n['front'] + n['back']) / 2, (n['front'] - n['back']) / 2
+        add(np.sin(T) * hw, Y, zm + zr * np.cos(T) - 0 * k, NECK, [])
+        # bust
+        b = np.asarray(P['bust'], float)                      # (y, half width, half depth)
+        yb = np.arange(b[0, 0], b[-1, 0], 0.8); t = np.linspace(0, 2 * np.pi, 900)
+        bw, bd = PchipInterpolator(b[:, 0], b[:, 1])(yb), PchipInterpolator(b[:, 0], b[:, 2])(yb)
+        Y, T = np.meshgrid(yb, t, indexing='ij'); s, c = np.sin(T), np.cos(T)
+        zc = P.get('bust_z', -95)
+        add(np.sign(s) * np.abs(s) ** .8 * bw[:, None], Y, zc + np.sign(c) * np.abs(c) ** .8 * bd[:, None], CLOTH, [])
+        self._bust = (b, zc)
+        # ears
+        self.ear = {}
+        if 'ear' in P:
+            e = P['ear']; pol = smooth(e['shape'], 120, True)
+            lo, hi = pol.min(0), pol.max(0)
+            A, B = np.meshgrid(np.arange(lo[0], hi[0], .5), np.arange(lo[1], hi[1], .5))
+            ins = Sdf([e['shape']], (-150, -150, 250, 250), 2)(A, B) > 0
+            for sg, i in ((-1, EARL), (1, EARR)):
+                f = self._earmap(sg)
+                add(*f(A[ins], B[ins]).T, i, push)
+        # hair shell(s)
+        self.shells = []
+        for h in P.get('hair', []):
+            self._hair(h, add, push + hp)
+        self.C = np.vstack(C).astype(np.float32); self.I = np.concatenate(I)
+
+    def _earmap(self, sg):
+        e = self.P['ear']; al = np.radians(e.get('flare', 32))
+        zc = e['z']; x0 = float(self.hw(e['y'])) - e.get('in', 3)
+
+        def f(a, b):
+            a, b = np.asarray(a, float), np.asarray(b, float)
+            return np.stack([sg * (x0 + a * np.sin(al)), e['y'] + b + 0 * a, zc - a * np.cos(al) + e.get('tilt', .12) * -b], -1)
+        return f
+
+    def _hair(self, h, add, push):
+        fr, sd = Sdf(h['front'] if isinstance(h['front'][0], list) else [h['front']]), Sdf([h['side']])
+        of = Sdf([h.get('outer', h['front'])]) if 'outer' in h else fr
+        ys = np.arange(-330, 560, 0.6)
+        xl, xr = of.rows(ys); zb, zf = Sdf([h.get('side_outer', h['side'])]).rows(ys)
+        ok = ~(np.isnan(xl) | np.isnan(zb)); ys, xl, xr, zb, zf = [a[ok] for a in (ys, xl, xr, zb, zf)]
+        g = lambda v: cv2.GaussianBlur(v.astype(np.float32).reshape(-1, 1), (1, 13), 3).ravel() if len(v) > 20 else v
+        zb, zf = g(zb), g(zf)
+        zm = np.minimum(np.interp(ys, *np.array(h.get('mid', [(-200, -110), (300, -110)])).T), zf - 6)
+        zm = np.maximum(zm, zb + 6)
+        t = np.linspace(-np.pi, np.pi, 1100); q = h.get('square', .85)
+        Y, T = np.meshgrid(ys, t, indexing='ij'); s, c = np.sin(T), np.cos(T)
+        S_, C_ = np.sign(s) * np.abs(s) ** q, np.sign(c) * np.abs(c) ** q
+        X = ((xl + xr) / 2)[:, None] + ((xr - xl) / 2)[:, None] * S_
+        Z = zm[:, None] + np.where(c > 0, (zf - zm)[:, None], (zm - zb)[:, None]) * C_
+        inface = (Y > self.y0) & (Y < self.y1) & (np.abs(X) < self.hw(np.clip(Y, self.y0, self.y1))) & (c > 0)
+        Z = np.where(inface, np.maximum(Z, self.Z(X, Y) + h.get('lift', 5)), Z)
+        yc = np.clip(Y, self.y0, self.y1); ze, zb_, w_ = self.ze(yc), self.zb(yc), self.hw(yc)
+        r = np.hypot(X / w_, np.minimum(Z - ze, 0) / np.maximum(ze - zb_, 1)); k = np.where((r < 1.035) & (r > .05) & (Z < ze + 12) & (Y < self.P.get('skull_to', 112) + 8), 1.035 / np.maximum(r, .05), 1)
+        X = X * k; Z = np.where(Z < ze, ze + (Z - ze) * k, Z)                # the hair never sinks into the skull
+        a, b = h.get('turn', (50, 78))
+        w = ss(np.degrees(np.abs(T)), a, b)
+        w = np.where(np.degrees(np.abs(T)) > 100, 1, w)
+        d = fr(X, Y) * (1 - w) + sd(Z, Y) * w
+        on = d > 0
+        add(X[on], Y[on], Z[on], HAIR, push)
+        inn = on & (Y > h.get('inner_from', 70))
+        k = h.get('inner', .93)                               # the shell's dark inside
+        xc = ((xl + xr) / 2)[:, None]
+        add((xc + (X - xc) * k)[inn], Y[inn], (zm[:, None] + (Z - zm[:, None]) * k)[inn], HAIRIN, push)
+        self.shells.append(dict(ys=ys, xl=xl, xr=xr, zf=zf, zb=zb, zm=zm, q=q, push=push, lift=h.get('lift', 5)))
+
+    # -- lifting drawn curves
+    def on_skin(self, p, up=1.0):
+        p = np.asarray(p, float)
+        return pushed(np.c_[p, self.Z(p[:, 0], p[:, 1]) + up], self.P.get('push', []))
+
+    def on_hair(self, p, n=0, side=0, up=2.0):
+        """side 0: a front-view curve (x, y); side -1/1: a side-view curve (z, y) on that side."""
+        H = self.shells[n]; p = np.asarray(p, float)
+        y = p[:, 1]; I = lambda v: np.interp(y, H['ys'], v)
+        xl, xr, zf, zb, zm = [I(H[k]) for k in ('xl', 'xr', 'zf', 'zb', 'zm')]
+        xc, hw, e = (xl + xr) / 2, (xr - xl) / 2, 2 / H['q']
+        if side == 0:
+            s = np.clip(np.abs(p[:, 0] - xc) / np.maximum(hw, 1), 0, 1)
+            z = zm + (zf - zm) * (1 - s ** e) ** (1 / e)
+            i = (y > self.y0) & (y < self.y1) & (np.abs(p[:, 0]) < self.hw(np.clip(y, self.y0, self.y1)))
+            z = np.where(i, np.maximum(z, self.Z(p[:, 0], y) + H['lift']), z)
+            X = np.c_[p[:, 0], y, z + up]
+        else:
+            s = np.where(p[:, 0] > zm, (p[:, 0] - zm) / np.maximum(zf - zm, 1), (zm - p[:, 0]) / np.maximum(zm - zb, 1))
+            X = np.c_[xc + side * (hw * (1 - np.clip(s, 0, 1) ** e) ** (1 / e) + up), y, p[:, 0]]
+        return pushed(X, H['push'])
+
+    def on_bust(self, p, up=2):
+        p = np.asarray(p, float); b, zc = self._bust
+        w = np.interp(p[:, 1], b[:, 0], b[:, 1]); d = np.interp(p[:, 1], b[:, 0], b[:, 2])
+        s = np.clip(np.abs(p[:, 0]) / np.maximum(w, 1), 0, 1); e = 2 / .8
+        return np.c_[p, zc + d * (1 - s ** e) ** (1 / e) + up]
+
+    # ------------------------------------------------------------------------------------------ drawing
+    def render(self, yaw=0, pitch=0, roll=0, ex=None, scale=1.5, box=(-260, -270, 260, 420), body=0, bg=None):
+        return Draw(self, yaw, pitch, roll, ex or {}, scale, box, body, bg).run()
+
+
+PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
+
+
+class Draw:
+    def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg):
+        self.F, self.P, self.ex, self.box, self.bg = F, F.P, ex, box, bg
+        self.k = 1.5 if scale > 1 else 2; self.S = scale * self.k           # drawn bigger, then shrunk
+        self.scale = scale
+        self.R = self._rot(yaw, pitch, roll); self.Rb = self._rot(body, 0, 0); self.Rn = self._rot((yaw + body) / 2, pitch * .3, roll * .4)
+        self.yaw = yaw
+        self.W, self.H = int((box[2] - box[0]) * self.S), int((box[3] - box[1]) * self.S)
+
+    @staticmethod
+    def _rot(yaw, pitch, roll):
+        a, b, c = np.radians([yaw, pitch, roll])
+        Ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+        Rx = np.array([[1, 0, 0], [0, np.cos(b), np.sin(b)], [0, -np.sin(b), np.cos(b)]])
+        Rz = np.array([[np.cos(c), -np.sin(c), 0], [np.sin(c), np.cos(c), 0], [0, 0, 1]])
+        return Rz @ Rx @ Ry
+
+    # the jaw drops: everything under the mouth line goes down
+    def jaw(self, X):
+        j = self.ex.get('jaw', 0) * self.P.get('jaw_drop', 30)
+        if not j:
+            return X
+        ym = self.P['mouth_y']; X = X.copy()
+        side = ss(np.abs(X[:, 0]), 15, 75)
+        w = ss(X[:, 1], ym - 1, ym + 5 + 85 * side) * ss(X[:, 2], -100, -40)
+        X[:, 1] += j * w
+        return X
+
+    def turn(self, X, R=None):
+        X = np.asarray(X, float)
+        if R is None:
+            X = self.jaw(X); R = self.R
+        return (X - PIVOT) @ R.T + PIVOT
+
+    def px(self, X):
+        return (X[:, :2] - [self.box[0], self.box[1]]) * self.S
+
+    # -- what hides what
+    def solids(self):
+        F = self.F; r = RES
+        w, h = int((self.box[2] - self.box[0]) * r), int((self.box[3] - self.box[1]) * r)
+        T = np.empty((len(F.C), 3), np.float32)
+        for grp, R in (((SKIN, BEARD, HAIR, HAIRIN, EARL, EARR), None), ((NECK,), self.Rn), ((CLOTH,), self.Rb)):
+            m = np.isin(F.I, grp)
+            T[m] = self.turn(F.C[m], R)
+        ix = np.floor((T[:, 0] - self.box[0]) * r).astype(int); iy = np.floor((T[:, 1] - self.box[1]) * r).astype(int)
+        ok = (ix >= 0) & (iy >= 0) & (ix < w) & (iy < h)
+        ix, iy, z, i = ix[ok], iy[ok], T[ok, 2], F.I[ok]
+        o = np.argsort(z, kind='stable'); flat = (iy * w + ix)[o]
+        D = np.full(w * h, -9999, np.float32); N = np.zeros(w * h, np.uint8)
+        D[flat] = z[o]; N[flat] = i[o]
+        D, N = D.reshape(h, w), N.reshape(h, w)
+        full = cv2.copyMakeBorder(D, 3, 3, 3, 3, cv2.BORDER_REPLICATE)
+        el = np.ones((5, 5), np.uint8)
+        clo = cv2.morphologyEx(full, cv2.MORPH_CLOSE, el)[3:-3, 3:-3]     # gaps between points: a pit under 5 pixels wide
+        hy, hx = np.nonzero(clo - D > 5)
+        best, who = np.full(len(hy), -9998, np.float32), np.zeros(len(hy), np.uint8)
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
+                q, x = np.clip(hy + dy, 0, h - 1), np.clip(hx + dx, 0, w - 1)
+                b = D[q, x]; m = (b > best) & (b < clo[hy, hx] + 12); best[m] = b[m]; who[m] = N[q, x][m]
+        g = who > 0
+        N[hy[g], hx[g]] = who[g]; D[hy[g], hx[g]] = np.minimum(clo[hy, hx], best)[g]
+        N = cv2.medianBlur(N, 3)
+        self.D, self.N = D, N
+
+    def field(self, mask, sig=1.5):
+        f = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), sig)
+        return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
+
+    def mask(self, ids, sig=1.2):
+        f = self.field(np.isin(self.N, ids), sig)
+        return np.clip((f - .5) * 6 + .5, 0, 1)
+
+    def edge(self, f, lw):
+        """The ink line round a field: a little heavier underneath and to the right, as a hand draws it."""
+        gx, gy = cv2.Sobel(f, 5, 1, 0) / 8, cv2.Sobel(f, 5, 0, 1) / 8
+        g = np.hypot(gx, gy) + 1e-5
+        d = np.abs(f - .5) / g
+        lw = lw * self.S * (1 - .22 * (gx + gy) / g)
+        return np.clip(lw / 2 - d + .5, 0, 1) * (g > 2e-3), np.clip((f - .5) / g + .5, 0, 1) * (f > .02)
+
+    def paint(self, a, col, at=None):
+        if at is not None:
+            y0, y1, x0, x1 = at
+            im = self.im[y0:y1, x0:x1]
+        else:
+            im = self.im
+        a = a[..., None]
+        im[..., :3] = im[..., :3] * (1 - a) + np.array(col, np.float32) * a
+        im[..., 3:] = np.maximum(im[..., 3:], a * 255)
+
+    def shape(self, polys, clip=None, soft=0, dots=()):
+        """Filled outlines as a soft-edged mask, worked only inside their own box: (mask, box)."""
+        q = np.vstack(polys); pad = 3 + int(3 * soft)
+        x0, y0 = np.floor(q.min(0)).astype(int) - pad; x1, y1 = np.ceil(q.max(0)).astype(int) + pad
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(self.W, x1), min(self.H, y1)
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            return None, None
+        m = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        for g in polys:
+            cv2.fillPoly(m, [np.round((g - [x0, y0]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        for e, r in dots:
+            cv2.circle(m, tuple(int(c) for c in np.round((e - [x0, y0]) * 16)), int(r * 16), 255, -1, cv2.LINE_AA, 4)
+        m = m.astype(np.float32) / 255
+        if soft:
+            m = cv2.GaussianBlur(m, (0, 0), soft)
+        at = (y0, y1, x0, x1)
+        if clip is not None:
+            m = m * self.cut(clip, at)
+        return m, at
+
+    @staticmethod
+    def cut(clip, at):
+        """A clip is a whole-picture mask, or (mask, box) from shape()."""
+        y0, y1, x0, x1 = at
+        if not isinstance(clip, tuple):
+            return clip[y0:y1, x0:x1]
+        c, (Y0, Y1, X0, X1) = clip; o = np.zeros((y1 - y0, x1 - x0), np.float32)
+        a, b, d, e = max(y0, Y0), min(y1, Y1), max(x0, X0), min(x1, X1)
+        if b > a and e > d:
+            o[a - y0:b - y0, d - x0:e - x0] = c[a - Y0:b - Y0, d - X0:e - X0]
+        return o
+
+    # -- drawn curves
+    def seen(self, T, tol=9, ids=None):
+        """Which points of a turned curve are not hidden."""
+        r = RES; h, w = self.D.shape
+        ix = np.clip(((T[:, 0] - self.box[0]) * r).astype(int), 0, w - 1); iy = np.clip(((T[:, 1] - self.box[1]) * r).astype(int), 0, h - 1)
+        k = T[:, 2] > self.D[iy, ix] - tol
+        return k
+
+    def poly(self, X, col, clip=None, R=None, a=1.0, seen=True, soft=0):
+        T = self.turn(X, R)
+        if seen:
+            k = self.seen(T)
+            if k.sum() < 4:
+                return None
+            T = T[k]
+        m, at = self.shape([self.px(T)], clip, soft * self.S)
+        if m is None:
+            return None
+        if col is not None:
+            self.paint(m * a, col, at)
+        return m, at
+
+    def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0):
+        """A pen line: w wide, thinning to `ends` of that at each tip; hidden stretches are left out."""
+        T = self.turn(X, R); k = self.seen(T, tol) if seen else np.ones(len(T), bool)
+        n = len(T); u = np.linspace(0, 1, n)
+        wd = w * np.minimum(1, np.minimum(ends[0] + (1 - ends[0]) * u / .22, ends[1] + (1 - ends[1]) * (1 - u) / .22)) * (1 + belly * np.sin(np.pi * u))
+        p = self.px(T); i = 0; pgs, dots = [], []
+        while i < n:
+            if not k[i]:
+                i += 1; continue
+            j = i
+            while j + 1 < n and k[j + 1]:
+                j += 1
+            if j - i >= 2:
+                q, v = p[i:j + 1], wd[i:j + 1] * self.S / 2
+                d = np.gradient(q, axis=0); L = np.hypot(*d.T) + 1e-6; nr = np.c_[-d[:, 1], d[:, 0]] / L[:, None]
+                pg = np.vstack([q + nr * v[:, None], (q - nr * v[:, None])[::-1]])
+                pgs.append(pg); dots += [(q[0], v[0]), (q[-1], v[-1])]
+            i = j + 1
+        if pgs:
+            m, at = self.shape(pgs, clip, 0, dots)
+            if m is not None:
+                self.paint(m * a, col, at)
+
+    # ---------------------------------------------------------------------------------------- the picture
+    def run(self):
+        P = self.P
+        self.im = np.zeros((self.H, self.W, 4), np.float32)
+        self.im[..., :3] = INK
+        if self.bg is not None:
+            self.im[...] = (*self.bg, 255)
+        self.solids()
+        c = P['col']
+        lw = P.get('lw', 2.6)
+        # flat fills with ink, back to front; each lies under those after it, so no gap shows
+        order = [HAIRIN, CLOTH, NECK, EARL, EARR, SKIN, BEARD, HAIR]
+        cols = {HAIRIN: c['hair_in'], CLOTH: c['cloth'], NECK: c['shade'], EARL: c.get('ear', c['skin']), EARR: c.get('ear', c['skin']),
+                SKIN: c['skin'], BEARD: c.get('beard', c['hair']), HAIR: c['hair']}
+        inks = []
+        for i, k in enumerate(order):
+            m = self.N == k
+            if not m.any():
+                continue
+            e, f = self.edge(self.field(np.isin(self.N, order[i:])), lw)
+            self.paint(f, cols[k])
+        skin = self.mask([SKIN]); self.face = face = self.mask([SKIN, BEARD])
+        neck = self.mask([NECK]); cloth = self.mask([CLOTH]); hair = self.mask([HAIR])
+        # inside each piece
+        self.neckwork(neck, cloth)
+        for sh in P.get('shades', []):
+            self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
+        self.features(skin, face)
+        for sg, i in ((-1, EARL), (1, EARR)):
+            if 'ear' in P and (self.N == i).any():
+                f = self.F._earmap(sg); cl = self.mask([i])
+                for ln in P['ear'].get('lines', []):
+                    q = smooth(ln, 40); X = pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', []))
+                    self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
+        for n, st in enumerate(P.get('strands', [])):
+            sides = (-1, 1) if st.get('side') else (0,)
+            for sd in sides:
+                if st.get('only') and sd != st['only']:
+                    continue
+                self.stroke(self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd), st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12)
+        # ink round every piece
+        for i, k in enumerate(order):
+            m = self.N == k
+            if not m.any() or k == HAIRIN and False:
+                continue
+            e, f = self.edge(self.field(m), lw * (.85 if k in (BEARD,) else 1))
+            self.paint(e * (.0 if k == BEARD and P['beard'].get('noink') else 1), INK if k != BEARD else c.get('beard_ink', INK))
+        self.nose_edge(skin, lw)
+        for st in P.get('wisps', []):
+            for sd in ((-1, 1) if st.get('side') else (0,)):
+                X = self.F.on_hair(smooth(st['p'], 40), 0, sd)
+                self.stroke(X, st.get('w', 2), st.get('c', INK), seen=True, tol=30)
+        self.glasses()
+        im = cv2.resize(np.clip(self.im, 0, 255), (int(round(self.W / self.k)), int(round(self.H / self.k))), interpolation=cv2.INTER_AREA)
+        return im.astype(np.uint8)
+
+    def nose_edge(self, skin, lw):
+        """The nose (or lips, brow) standing out against what is behind it."""
+        s = np.isin(self.N, (SKIN,)); D = np.where(s, self.D, 9999).astype(np.float32)
+        far = cv2.erode(D, np.ones((3, 3), np.uint8))
+        j = s & (D - far > 9) & (D < 9000)
+        lab, l, st, _ = cv2.connectedComponentsWithStats(j.astype(np.uint8), connectivity=8)
+        for i in range(1, lab):
+            if st[i, 4] < 14:
+                j[l == i] = False
+        f = self.field(j, 1.1)
+        self.paint(np.clip((f - .22) * 5, 0, 1), INK)
+
+    # -- the face's own drawing
+    def features(self, skin, face):
+        P, c, F, ex = self.P, self.P['col'], self.F, self.ex
+        line = c.get('line', INK)
+        for b in P.get('blush', []):
+            t = np.linspace(0, 2 * np.pi, 40)
+            self.poly(F.on_skin(np.c_[b[0] + b[2] * np.cos(t), b[1] + b[3] * np.sin(t)]), c['blush'], skin, a=b[4], soft=7)
+        for ln in P.get('lines', []):
+            q = smooth(ln['p'], 40)
+            if ln.get('smile'):
+                q = q + np.c_[np.sign(q[:, 0]) * ex.get('smile', 0) * 5, -ex.get('smile', 0) * 3 * np.ones(len(q))]
+            if ln.get('brow'):
+                q[:, 1] -= ex.get('brow', 0) * 8
+            self.stroke(F.on_skin(q), ln.get('w', 1.8), ln.get('c', line), ln.get('ends', (.2, .2)), clip=face, a=ln.get('a', 1), belly=ln.get('belly', 0))
+        for s, sg in (('R', -1), ('L', 1)):
+            self.eye(P['eyes'][s], sg, skin)
+        for n in P['nose'].get('fill', []):
+            self.poly(F.on_skin(smooth(n, 40, True)), c.get('nostril', (70, 35, 35)), skin)
+        for n in P['nose']['lines']:
+            self.stroke(F.on_skin(smooth(n['p'], 44)), n.get('w', 2.3), n.get('c', INK), n.get('ends', (.25, .25)), clip=skin, a=n.get('a', 1), belly=n.get('belly', 0))
+        self.mouth(face)
+        for s, sg in (('R', -1), ('L', 1)):
+            self.brow(P['brows'][s], sg, skin)
+
+    def eye(self, e, sg, clip):
+        P, c, F, ex = self.P, self.P['col'], self.F, self.ex
+        op = ex.get('lids', 1.0) * (1 - ex.get('blink', 0))
+        up, lo = smooth(e['up'], 40), smooth(e['lo'], 40)          # both inner corner to outer corner, or left to right
+        q = np.linspace(0, 1, 40)
+        base = lo.copy()
+        lift = (up - lo)
+        U = base + lift * op
+        L = lo + (up - lo) * max(0, .22 * ex.get('squint', 0))
+        X = np.vstack([U, L[::-1]])
+        m = self.poly(F.on_skin(X), c.get('white', (246, 244, 240)), clip) if op > .06 else None
+        if m is not None:
+            gx, gy = ex.get('look', (0, 0)); t = np.linspace(0, 2 * np.pi, 44)
+            ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
+            ring = lambda k, dx=0, dy=0: F.on_skin(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
+            self.poly(ring(1), c['iris_edge'], m); self.poly(ring(.82), c['iris'], m); self.poly(ring(.45), (16, 12, 14), m)
+            self.poly(ring(.17, -.32 * r, -.36 * r), (255, 255, 255), m)
+            sh = np.vstack([U, (U + [0, e.get('lidshade', 3.2)])[::-1]])
+            self.poly(F.on_skin(sh), (120, 100, 105), m, a=.45)
+        if 'shadow' in e:                                         # make-up or a deep socket, over the lid
+            s = smooth(e['shadow'], 60, True); k = np.clip((lo[:, 1].mean() - s[:, 1]) / 30, 0, 1)
+            s = s + np.c_[0 * k, (1 - op) * 6 * k]
+            mm = self.poly(F.on_skin(s), c.get('lid', c['shade']), self._less(clip, m), a=e.get('shadow_a', .7), soft=e.get('shadow_soft', 1.2))
+        self.stroke(F.on_skin(U), e.get('lash', 3.4), INK, e.get('ends', (.35, .8)), clip=clip, belly=.25)
+        self.stroke(F.on_skin(L), e.get('low', 1.4), c.get('line', INK), (.2, .5), clip=clip, a=.9)
+        for ln in e.get('lashes', []):
+            q = np.asarray(ln, float); d = (1 - op) * np.interp(q[:1, 0], np.sort(U[:, 0]), (U - up)[np.argsort(U[:, 0]), 1] / max(1e-3, 1 - op) if op < 1 else 0 * U[:, 1])
+            self.stroke(F.on_skin(smooth(q + [0, float(d[0])], 12)), 2.0, INK, (1, .2), clip=clip)
+        for ln in e.get('crease', []):
+            k = smooth(ln['p'], 40)
+            self.stroke(F.on_skin(k + [0, (1 - min(op, 1.3)) * ln.get('go', 4)]), ln.get('w', 1.6), ln.get('c', c.get('line', INK)), clip=clip, a=ln.get('a', 1))
+
+    @staticmethod
+    def _less(clip, m):
+        if m is None:
+            return clip
+        c = clip.copy(); a, (y0, y1, x0, x1) = m; c[y0:y1, x0:x1] *= 1 - a
+        return c
+
+    def brow(self, b, sg, clip):
+        ex = self.ex; q = smooth(b['p'], 80, True).copy()
+        inner = np.exp(-0.5 * ((np.abs(q[:, 0]) - 18) / 26) ** 2)
+        up = ex.get('brow', 0) + ex.get('browL' if sg > 0 else 'browR', 0)
+        q[:, 1] += -up * 11 + inner * (ex.get('frown', 0) * 9 - ex.get('worry', 0) * 11)
+        q[:, 0] -= sg * inner * ex.get('frown', 0) * 4
+        X = self.F.on_skin(q, 2)
+        self.poly(X, b.get('c', self.P['col']['brow']), clip)
+        if b.get('ink'):
+            self.stroke(np.vstack([X, X[:1]]), b['ink'], b.get('inkc', INK), (1, 1), clip=clip)
+        for h in b.get('hairs', []):
+            k = smooth(h, 14); j = np.argmin(np.hypot(*(smooth(b['p'], 80, True) - k[0]).T)); k = k + (q - smooth(b['p'], 80, True))[j]
+            self.stroke(self.F.on_skin(k, 2), b.get('hw', 1.5), b.get('hc', INK), (1, .2), clip=clip)
+
+    def mouth(self, clip):
+        P, c, F, ex = self.P, self.P['col'], self.F, self.ex
+        M = P['mouth']; n = 50
+        def res(p):
+            q = smooth(p, 90); t = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; u = np.linspace(0, t[-1], n)
+            return np.stack([np.interp(u, t, q[:, 0]), np.interp(u, t, q[:, 1])], 1)
+        OT, IT, IB, OB = [res(M[k]) for k in ('ot', 'it', 'ib', 'ob')]
+        cx = (IT[0, 0] + IT[-1, 0]) / 2; hw = (IT[-1, 0] - IT[0, 0]) / 2; ym = P['mouth_y']
+        sm, wd, pk = ex.get('smile', 0), ex.get('wide', 0), ex.get('pucker', 0)
+        up, dn = ex.get('lip_up', 0), ex.get('lip_down', 0)
+        jaw = ex.get('jaw', 0)
+
+        def bend(A, top):
+            A = A.copy(); s = (A[:, 0] - cx) / hw; e = np.clip(np.abs(s), 0, 1.1)
+            A[:, 0] = cx + (A[:, 0] - cx) * (1 + .16 * wd + .10 * max(sm, 0) - .34 * pk - .10 * jaw)
+            A[:, 1] += -sm * (13 * e ** 2 - 2) + (2.5 * jaw * (e ** 2) * P.get('jaw_drop', 30) / 9)
+            mid = 1 - e ** 2
+            if top:
+                A[:, 1] -= up * 7 * mid + 3 * jaw * mid
+            else:
+                A[:, 1] += dn * 8 * mid
+            if pk:
+                A[:, 1] = ym + (A[:, 1] - ym) * (1 + .35 * pk)
+            return A
+        OT, IT = bend(OT, True), bend(IT, True); IB, OB = bend(IB, False), bend(OB, False)
+        # the jaw carries the lower lip down but its ends stay with the corners
+        s = np.clip(np.abs(IB[:, 0] - cx) / (np.abs(IB[-1, 0] - IB[0, 0]) / 2), 0, 1)
+        gap = np.max(IB[:, 1] - IT[:, 1]) + jaw * 20
+        j = jaw * P.get('jaw_drop', 30)
+        lift = lambda A, low: self._lip(A, low, j, cx, IT)
+        T_ot, T_it, T_ib, T_ob = lift(OT, 0), lift(IT, 0), lift(IB, 1), lift(OB, 1)
+        if gap > 2.5:
+            inside = np.vstack([T_it, T_ib[::-1]])
+            m = self._pg(inside, c.get('gob', (74, 22, 28)), clip)
+            if m is not None:
+                th = M.get('teeth', 8)
+                k = 1 - np.linspace(-1, 1, n) ** 4
+                tt = np.vstack([T_it, (T_it + np.c_[0 * k, th * k, 0 * k])[::-1]])
+                self._pg(tt, c.get('teeth', (244, 240, 230)), m)
+                if j > 8 and ex.get('tongue', 1):
+                    k = 1 - np.linspace(-1, 1, n) ** 2
+                    tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, (5 + .35 * j) * k, 0 * k])[::-1]])
+                    self._pg(tg, c.get('tongue', (190, 88, 92)), m)
+                if ex.get('low_teeth'):
+                    k = 1 - np.linspace(-1, 1, n) ** 4
+                    self._pg(np.vstack([T_ib, (T_ib - np.c_[0 * k, 6 * k, 0 * k])[::-1]]), c.get('teeth', (244, 240, 230)), m)
+        self._pg(np.vstack([T_ot, T_it[::-1]]), c['lip'], clip); self._pg(np.vstack([T_ib, T_ob[::-1]]), c.get('lip_low', c['lip']), clip)
+        w = M.get('w', 2.6)
+        if gap > 2.5:
+            self._ln(T_it, w * .8, clip); self._ln(T_ib, w * .8, clip)
+        else:
+            self._ln(T_it, w, clip, M.get('ends', (.5, .5)))
+        if M.get('rim', 1.3):
+            self._ln(T_ot, M.get('rim', 1.3), clip, (.2, .2), c.get('lip_line', c.get('line', INK)))
+            self._ln(T_ob[int(n * .15):int(n * .85)], M.get('rim_low', M.get('rim', 1.3)), clip, (.2, .2), c.get('lip_line', c.get('line', INK)))
+        for ln in M.get('corner', []):
+            q = smooth(ln, 20); q[:, 1] -= sm * 11; q[:, 0] += np.sign(q[:, 0] - cx) * hw * (.16 * wd + .1 * max(sm, 0) - .34 * pk - .1 * jaw); q[:, 1] += 8 * jaw
+            self.stroke(F.on_skin(q), 1.9, c.get('line', INK), (.8, .2), clip=clip)
+
+    def _lip(self, A, low, j, cx, IT):
+        X = self.F.on_skin(A, 1.5)
+        if low and j:
+            s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 2.4)
+        return (X - PIVOT) @ self.R.T + PIVOT
+
+    def _pg(self, T, col, clip):
+        k = self.seen(T, 16)
+        if k.sum() < 5:
+            return None
+        m, at = self.shape([self.px(T[k])], clip)
+        if m is None:
+            return None
+        self.paint(m, col, at)
+        return m, at
+
+    def _ln(self, T, w, clip, ends=(.4, .4), col=INK):
+        inv = (T - PIVOT) @ self.R + PIVOT
+        jaw = self.ex.pop('jaw', 0)
+        self.stroke(inv, w, col, ends, clip=clip, tol=16)
+        self.ex['jaw'] = jaw
+
+    def neckwork(self, neck, cloth):
+        P, c = self.P, self.P['col']
+        for ln in P.get('neck_lines', []):
+            q = smooth(ln['p'], 40); n = P['neck']
+            s = np.clip(np.abs(q[:, 0]) / n['w'], 0, .99); zm, zr = (n['front'] + n['back']) / 2, (n['front'] - n['back']) / 2
+            self.stroke(np.c_[q, zm + zr * np.sqrt(1 - s ** 2) + 1], ln.get('w', 1.6), c.get('line', INK), R=self.Rn, clip=neck, a=ln.get('a', 1))
+        for g in P.get('clothes', []):
+            X = self.F.on_bust(smooth(g['p'], 80, g.get('closed', True)))
+            if 'c' in g:
+                self.poly(X, g['c'], np.maximum(cloth, 0) if g.get('on', 1) else None, R=self.Rb, seen=True)
+            if g.get('w', 2):
+                if g.get('closed', True):
+                    X = np.vstack([X, X[:1]])
+                self.stroke(X, g.get('w', 2), INK, g.get('ends', (1, 1)), R=self.Rb, clip=cloth)
+
+    def glasses(self):
+        P = self.P
+        if 'glasses' not in P:
+            return
+        g = P['glasses']; F = self.F
+        zr = g['z']; bow = g.get('bow', .0012)
+        up = lambda p: pushed(np.c_[p, zr - bow * p[:, 0] ** 2], P.get('push', []))
+        for sg in (-1, 1):
+            rim = smooth([(sg * x, y) for x, y in g['rim']], 120, True)
+            X = up(rim); R = np.vstack([X, X[:3]])
+            if g.get('glint', .1):
+                T = self.turn(X); vis = self.seen(T, 40)
+                if vis.sum() > 30:
+                    self.poly(X, (255, 255, 255), a=g.get('glint', .1), seen=False, clip=self.mask([SKIN, BEARD, HAIR, EARL, EARR]))
+            self.stroke(R, g['w'], g['c'], (1, 1), tol=14)
+            if g.get('edge'):
+                self.stroke(R, g['edge'], INK, (1, 1), tol=14)
+            a = up(np.array([[sg * g['arm'][0], g['arm'][1]]]))[0]
+            e = P['ear']; b = pushed(np.array([[sg * (float(F.hw(e['y'])) + 3), g['arm'][2], e['z'] - 6]]), P.get('push', []))[0]
+            t = np.linspace(0, 1, 50)[:, None]; mid = (a + b) / 2 + [sg * 7, 0, 0]
+            arm = (1 - t) ** 2 * a + 2 * t * (1 - t) * mid + t ** 2 * b
+            self.stroke(arm, g.get('arm_w', g['w']), g['c'], (1, 1), tol=7)
+            if g.get('edge'):
+                self.stroke(arm, g['edge'], INK, (1, 1), tol=7)
+        br = up(smooth(g['bridge'], 30)); self.stroke(br, g['w'], g['c'], (1, 1), tol=20)
+        if g.get('edge'):
+            self.stroke(br, g['edge'], INK, (1, 1), tol=20)
+
+
+# ------------------------------------------------------------------------------------------------ people
+def suit(shirt=(236, 238, 242), tie=(130, 36, 44), jacket_dark=(30, 33, 46), top=214, v=345, w=70):
+    """A shirt, tie and lapels for the shoulders: a list for P['clothes']."""
+    m = lambda p: [(-x, y) for x, y in p]
+    col = [(w, top - 4), (w + 14, top + 12), (w + 6, top + 44), (w - 28, top + 72), (6, top + 42), (24, top + 26), (w - 14, top + 14)]
+    lap = [(w + 12, top + 6), (w + 30, top + 30), (w + 40, top + 74), (w + 18, top + 78), (w + 24, top + 92), (10, v + 60), (0, v), (w - 14, top + 60), (w + 4, top + 34)]
+    C = [dict(p=[(-w - 6, top - 8), (-w - 6, top - 8), (0, top + 6), (w + 6, top - 8), (w + 6, top - 8), (w + 14, top + 50), (0, v + 10), (0, v + 10), (-w - 14, top + 50)], c=shirt, w=0)]
+    if tie:
+        C += [dict(p=[(-11, top + 60), (-11, top + 60), (11, top + 60), (11, top + 60), (21, v + 20), (0, v + 40), (-21, v + 20)], c=tie, w=1.8),
+              dict(p=[(-15, top + 40), (-15, top + 40), (15, top + 40), (15, top + 40), (10, top + 62), (10, top + 62), (-10, top + 62), (-10, top + 62)], c=tie, w=1.8)]
+    C += [dict(p=q, c=shirt, w=2) for q in (col, m(col))]
+    C += [dict(p=q, c=jacket_dark, w=2.2) for q in (m(lap), lap)]
+    return C
+
+
+def load(name):
+    d = os.path.join(REFS, name); ns = {}
+    ns['suit'] = suit; exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
+    P = ns['P']
+    f = os.path.join(d, 'points.npy')
+    P['points'] = np.load(f) if 'points' not in P else P['points']
+    return P
+
+
+def points(photo):
+    """The person's own face points, turned straight, 100 units between the eyes."""
+    import likeness as LK
+    _, fs = LK.find_faces(photo); f = max(fs, key=lambda f: f['size'])
+    A, yaw = LK.frontal(f['P'])
+    r, l = (A[33] + A[133]) / 2, (A[362] + A[263]) / 2
+    U = (A - (r + l) / 2) * 100 / np.linalg.norm(r - l); U[:, 1] *= -1
+    return U, yaw
+
+
+def align(path, S=3.0, box=(-220, -240, 220, 300)):
+    import likeness as LK
+    im = cv2.imread(path); _, fs = LK.find_faces(path); P = max(fs, key=lambda f: f['size'])['P']
+    r, l = (P[33, :2] + P[133, :2]) / 2, (P[362, :2] + P[263, :2]) / 2
+    m, d = (r + l) / 2, l - r; k = 100 / np.hypot(*d); a = np.arctan2(d[1], d[0])
+    A = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]]) * k; t = -A @ m
+    M = np.hstack([A * S, ((t - np.array(box[:2])) * S)[:, None]])
+    return cv2.warpAffine(im, M, (int((box[2] - box[0]) * S), int((box[3] - box[1]) * S)), flags=cv2.INTER_CUBIC)
+
+
+def grid(img, box, S, step=10):
+    o = img.copy()
+    for ax in (0, 1):
+        for v in range(int(np.ceil(box[ax] / step) * step), int(box[ax + 2]) + 1, step):
+            q = int((v - box[ax]) * S); big = v % (5 * step) == 0; ov = o.copy()
+            p = ((q, 0), (q, o.shape[0])) if ax == 0 else ((0, q), (o.shape[1], q))
+            cv2.line(ov, *p, (0, 255, 255) if big else (150, 200, 200), 1); o = cv2.addWeighted(ov, .7 if big else .3, o, .3 if big else .7, 0)
+            if big:
+                cv2.putText(o, str(v), (q + 2, 12) if ax == 0 else (2, q - 2), 0, .42, (0, 255, 0), 1)
+    return o
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a and a[0] == 'grid':
+        box = tuple(float(v) for v in a[3].split(',')) if len(a) > 3 else (-220, -240, 220, 300); S = float(a[4]) if len(a) > 4 else 3
+        cv2.imwrite(a[2], grid(align(a[1], S, box), box, S, 10 if S < 8 else 5))
+    elif a and a[0] == 'points':
+        U, yaw = points(a[1]); os.makedirs(os.path.join(REFS, a[2]), exist_ok=True); np.save(os.path.join(REFS, a[2], 'points.npy'), U.astype(np.float32)); print('points saved; the photo is turned', round(yaw, 1), 'degrees')
+    else:
+        print(__doc__)

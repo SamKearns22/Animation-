@@ -1,0 +1,6 @@
+name: Giorgia Meloni / President Meloni
+m01-front-governo.jpg: Giorgia Meloni, the President's page, governo.it ("Presidente_MeloniHP")
+m02-front-governo.jpg: Giorgia Meloni at her desk, governo.it
+m03-side-governo.jpg: Giorgia Meloni on the telephone, governo.it
+m04-threequarter-governo.jpg: Giorgia Meloni, governo.it
+m05-talking-governo.jpg: Giorgia Meloni speaking, governo.it
