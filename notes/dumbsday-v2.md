@@ -13,6 +13,10 @@ original is protected." Same script, takes, shots and framings as the original (
 - **Done (chat 3, 23 Dec):** animatic 1 sent (animations/dumbsday-v2-animatic1.mp4). All 7 fixcheck notes read FAIL at half
   size; by eye cheeks, shadows, glow look right, Thor/Steve eyes open but narrow. finish.py needs --film dumbsday_v2
   (underscore). Open: Thor's lightning crosses Nightcrawler's head in the wide shot (as in the original; needs a tool).
+- **Looked at by chat 2 (23 Dec):** the 7 FAILs were measured on a 540-wide draft. Eyes: open in the draft at 3, 49, 63.1 and 65 s (Thor,
+  Steve, Yelena); its blur takes the whites below the check's 1.6 dots; the full-size probes passed. thor-shadow: 0 faults left, failed only
+  on one-light's. NOT settled: the beard notes (Thor 13 of 309 frames, Steve 28 of 211) and one-light (23 of 211, from 4.33 s):
+  before the final, probe those times at full size (fixcheck.probe) and look. Draft 70.5 s = pauses closed, as on the original.
 - **Next: Sam's notes on animatic 1.** No final before Sam's clear Y.
 - **Needs Sam (asked 23 Dec; his answers may come to chat 2 or 3; until then today's faces, Thor's shot as it is):** 1 Thor gentler or
   today's; 2 Steve the same (story/dumbsday-v2-people.txt only: Thor `head: house hemsworth_gentle`, face_k 1.0, jaw_k 1.0; Steve
