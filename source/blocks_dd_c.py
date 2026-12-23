@@ -297,7 +297,11 @@ def _night_collar(S, G):
         q = S.poly(body(G, _curve(p) * [g, 1]))
         S.shape(q, c)
         return q
-    if v == 'front':
+    if v == 'front':                                                 # the black top's neckline runs up under the collar in one line, with no nick at its corners
+        q = _curve([(-n * 1.10, .530), (-n * .86, .516), (-n * .5, .501), (0, .499), (n * .5, .501), (n * .86, .516), (n * 1.10, .530)], False)
+        keep |= S.poly(body(G, np.vstack([q, [(n * 1.10, .48), (-n * 1.10, .48)]])))      # the shoulder's line never runs over it
+        S.fill(keep, (30, 29, 36))
+        S.line(body(G, q), 1)
         for sg in (1, -1):
             keep |= leaf([(sg * x, y) for x, y in ((.006, .378), (.006, .378), (n * .70, .438), (n - .002, .490), (n * 1.12, .548), (n * 1.12, .548), (n + .030, .520), (n + .044, .476), (n + .044, .476), (n + .022, .430), (.010, .366), (.010, .366))])
     elif v == 'back':
@@ -346,7 +350,16 @@ def _tail(S, G):
     S.shape(m, skin, soft=1.2 * S.ss)
 
 
-FL.KIT['night'] = dict(paint=_night, collar=_night_collar, arm=_night_arm, behind=lambda S, G: _tail(S, G) if G['view'] != 'back' else None, over=lambda S, G: _tail(S, G) if G['view'] == 'back' else None)
+def _night_behind(S, G):
+    """Behind his neck in front: the inside of the turned-up collar, so no page shows between neck and collar. Then the tail."""
+    if G['view'] == 'front':
+        n = _neck_w(G)
+        S.shape(S.poly(body(G, _curve([(-n * 1.12, .548), (-n * 1.12, .548), (0, .540), (n * 1.12, .548), (n * 1.12, .548), (n + .030, .47), (n + .030, .47), (-n - .030, .47), (-n - .030, .47)]))), dk(COAT, .72))
+    if G['view'] != 'back':
+        _tail(S, G)
+
+
+FL.KIT['night'] = dict(paint=_night, collar=_night_collar, arm=_night_arm, behind=_night_behind, over=lambda S, G: _tail(S, G) if G['view'] == 'back' else None)
 
 for _n, _s in PEOPLE.items():
     B.CAST[_n] = dict(style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), **_s)
