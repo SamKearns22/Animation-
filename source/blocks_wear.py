@@ -228,10 +228,10 @@ def dress(J, view):
         q = []
         for x, y in list(p) + [(9, 9)]:                       # each stretch that lies on the body; never a line straight across a gap
             if hem - .001 < y < .507 and abs(x) * k < body_ring(J, y, gy(y))[3] * .985:
-                q.append(on_body(J, x, y, gy(y) + .0008, bk))
+                q.append(on_body(J, x, y, gy(y) + .0018, bk))
             else:
                 if q and hem - .001 < y < .507:                   # the line runs on to the very side of the body, where the other side takes it up
-                    r = body_ring(J, y, gy(y) + .0008)
+                    r = body_ring(J, y, gy(y) + .0018)
                     q.append(r[0] + r[1] * math.copysign(r[3], x))
                 if len(q) > 2:
                     m.line(q, w, c)

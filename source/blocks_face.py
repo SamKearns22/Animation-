@@ -574,7 +574,8 @@ class Draw:
             for j in range(1, n_):
                 m = lab == j; yy, xx = np.nonzero(m); q = np.array([xx.mean() / r + self.box[0], yy.mean() / r + self.box[1], float(np.median(D[m]))])
                 if ((q - PIVOT) @ self.R + PIVOT)[2] < back:
-                    N[m] = NECK
+                    rim = (cv2.dilate(m.astype(np.uint8), el) > 0) & ~m
+                    N[m] = HAIR if not (N[rim] == NECK).any() and st[j, 4] < 1500 and (N[rim] == HAIR).any() and not (N[cv2.dilate(m.astype(np.uint8), np.ones((3, 31), np.uint8)) > 0] == 0).any() else NECK
             n_, lab, st, _ = cv2.connectedComponentsWithStats((N == 0).astype(np.uint8), connectivity=4)
             for j in range(1, n_):
                 if st[j, 4] < 1500 and st[j, 0] > 0 and st[j, 1] > 0 and st[j, 0] + st[j, 2] < w and st[j, 1] + st[j, 3] < h:
@@ -598,6 +599,13 @@ class Draw:
             if (N == a_).any() and (N == b_).any():
                 k = g(N == a_) - g(N == b_); near = both & (cv2.dilate((N == a_).astype(np.uint8), el) > 0) & (cv2.dilate((N == b_).astype(np.uint8), el) > 0)
                 N[near] = np.where(k[near] > 0, a_, b_)
+        if self.solo and self.hs and self.nk is not None and not F.knit:          # the jaw is one curve down to the chin, with no nick where front meets side
+            for f_ in (SKIN, BEARD):
+                a, b = N == f_, N == NECK; e_ = np.ones((13, 13), np.uint8)
+                if a.any() and b.any():
+                    k = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 5) - cv2.GaussianBlur(b.astype(np.float32), (0, 0), 5)
+                    near = (a | b) & (cv2.dilate(a.astype(np.uint8), e_) > 0) & (cv2.dilate(b.astype(np.uint8), e_) > 0) & (cv2.dilate((~(a | b)).astype(np.uint8), e_) == 0)
+                    N[near] = np.where(k[near] > 0, f_, NECK)
         if self.ex.get('jaw', 0) > .05:                          # the stretch the dropped jaw opens is mouth, not a hole
             ym, w_ = self.P['mouth_y'], .75 * abs(self.P['mouth']['ot'][-1][0]); x_ = np.linspace(-w_, w_, 24)
             q = np.vstack([F.on_skin(np.c_[x_, 0 * x_ + ym - 6]), F.on_skin(np.c_[x_[::-1], 0 * x_ + ym + 10])])
@@ -770,7 +778,7 @@ class Draw:
                     self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
         for sh in P.get('shine', []):
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
-        self.hairlines = np.zeros((int(self.box[3] - self.box[1]), int(self.box[2] - self.box[0])), np.uint8)
+        self.hairlines = {}
         self.hairline = np.True_ if self.solo and hang_long(self.F) else None
         for n, st in enumerate(P.get('strands', [])):
             sides = (-1, 1) if st.get('side') else (2,) if st.get('back') else (0,)
@@ -778,7 +786,7 @@ class Draw:
                 if st.get('only') and sd != st['only']:
                     continue
                 X = self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd)
-                if self.hs and 'face' not in st and self.crosses(X, (self.F.normal, .42 if not sd else .74)):
+                if self.hs and self.crosses(X, (self.F.normal, st.get('face', .42 if not sd else .74)), plait=('plait', sd != 0) if 'face' in st else None):
                     continue
                 self.stroke(X, st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
         self.hairline = None
@@ -879,16 +887,16 @@ class Draw:
         C = S.reshape(*X.shape, 3)[r, i][a:a + n]; k = np.exp(-.5 * (np.arange(-9, 10) / 3.5) ** 2); k /= k.sum()
         return np.stack([np.convolve(np.pad(C[:, c], 9, mode='reflect', reflect_type='odd'), k, 'valid') for c in range(3)], 1)
 
-    def crosses(self, X, facing, tol=12):
+    def crosses(self, X, facing, tol=12, plait=None):
         """House finish: would this hair line run over one already drawn? (Front and side lines crossed in little Xs on a turned head.)"""
         T = self.turn(X); k = self.seen(T, tol) & ((facing[0] @ self.R.T)[:, 2] > facing[1])
         if k.sum() < 3:
             return False
         q = np.round((T[k][:, :2] - [self.box[0], self.box[1]])).astype(np.int32); m = np.zeros((int(self.box[3] - self.box[1]), int(self.box[2] - self.box[0])), np.uint8)
-        cv2.polylines(m, [q], False, 1, 5)
-        if (m & self.hairlines).any():
+        cv2.polylines(m, [q], False, 1, 5 if not plait else 2)
+        if any((m & v).any() for g, v in self.hairlines.items() if g != plait or not plait):      # a plait's own stitches lie close; another plait's never run over them
             return True
-        self.hairlines |= m
+        self.hairlines[plait] = self.hairlines.get(plait, 0) | m
         return False
 
     # -- the face's own drawing
@@ -930,10 +938,10 @@ class Draw:
         F = self.F; w = float(ss(abs(self.yaw), 48, 82) * (1 - ss(abs(self.yaw), 96, 108))) if self.hs and sg * self.yaw < 0 else 0.
         if not w:
             return F.on_skin
-        x = np.sort(np.abs([e['up'][0][0], e['up'][-1][0]])); L = x[1] - x[0]; zin = float(F.Z(np.array([sg * x[0]]), np.array([(e['up'][0][1] + e['up'][-1][1]) / 2]))[0])
+        x = np.sort(np.abs([e["up"][0][0], e["up"][-1][0]])); zc = float(F.Z(sg * np.linspace(*x, 9), np.full(9, (e['up'][0][1] + e['up'][-1][1]) / 2)).mean())
 
         def f(q, up=1.0):
-            X = F.on_skin(q, up); X[:, 2] += w * (zin + .10 * L - .46 * (np.abs(np.asarray(q, float)[:, 0]) - x[0]) + up - X[:, 2])
+            X = F.on_skin(q, up); X[:, 2] += w * (zc - .46 * (np.abs(np.asarray(q, float)[:, 0]) - x.mean()) + up - X[:, 2])
             return X
         return f
 
