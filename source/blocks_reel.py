@@ -7,6 +7,7 @@
 
     python3 source/blocks_reel.py strip OUT.jpg NAME ...
     python3 source/blocks_reel.py clip OUTDIR NAME ...
+    python3 source/blocks_reel.py beside OUT.jpg RECORDINGS_FOLDER NAME ...
 """
 import math
 import os
@@ -339,7 +340,54 @@ def sequence_ball():
     return dict(who='nell', m=m, t=(t1, t2, t3), tall=2.4)
 
 
-MOVES = dict(stop=stop_dead, trip=trip, getup=get_up, climb=climb, throw=throw, spin=spin, heavy=heavy, stagger=stagger, dive=dive, leap=leap, kick=kick, ball=sequence_ball)
+def walking(yaw, who='tom', name='walk'):
+    w = ahead(move(name))
+    c = w.cut(.3, 2.5)
+    m = join(c, c, .3).turn(yaw).place(0, 0).push(1.12, win=1.6)
+    return dict(who=who, m=m.mood([(0, dict(mc=.08))]), tall=2.2, yaw=0, travel=True)
+
+
+def chair(x, z, yaw=0, h=.46, col=(150, 104, 66)):
+    R = BB.Ry(yaw)
+    p = lambda a, b, c: np.array([x, 0, z]) + R @ np.array([a, b, c])
+    out = [block(p(0, h - .03, 0), (.46, .05, .44), R, col), block(p(0, h + .30, -.21), (.46, .30, .04), R, col)]
+    for a in (-.2, .2):
+        out += [block(p(a, (h - .05) / 2, .18), (.04, h - .05, .04), R, col), block(p(a, (h + .40) / 2, -.20), (.04, h + .40, .04), R, col)]
+    return out
+
+
+def sit():
+    m = move('sitdown').cut(.1, 6.1)
+    k = int(np.argmin(m.root[:, 1]))
+    m = m.cut(max(0, k / FPS - 1.7), min(6.0, k / FPS + 2.2))
+    m = m.turn(58 - m.yaw(0)).place(0, 0)
+
+    def make(F, who):
+        J = [BB.joints(who, f) for f in F]
+        k = int(np.argmin([j['P'][1] for j in J]))
+        P = J[k]['P']
+        y = math.degrees(math.atan2(*J[k]['R'][BB.B['pelvis']][[0, 2], 2]))
+        c = chair(P[0], P[2], y, max(.3, P[1] - .115 * J[k]['k']))
+        return lambda i: c
+    return dict(who='elder', m=m.mood([(0, CALM), (1.2, dict(DAZED, mo=.1)), (2.2, dict(mc=.08, open=.8))]), tall=2.2, stay=True, make=make)
+
+
+def point():
+    a = move('sitstand').cut(0, .1)
+    b = key(a, 0)
+    f = lambda **k: pose(root=(0, .94, 0), legL=(4, -2), legR=(-2, -8), **k)
+    ks = [(0, f(armL=(4, 16), armR=(2, 14))), (.5, f(armL=(4, 16), armR=(2, 14))),
+          (.72, pose(root=(.03, .91, -.05), spine=(0, -4, -8), twist=-26, head=(4, 10), legL=(6, -6), legR=(-4, -14), armL=(8, 30), armR=(-24, 62), out=(12, 26), gR='fist')),
+          (.90, pose(root=(-.02, .93, .10), spine=(5, 8, 10), twist=30, head=(-4, -16), legL=(16, 2), legR=(-14, -26), armL=(-10, 12), armR=(94, 92), out=(14, 4), gR='point', footR=16), 'in'),
+          (1.02, pose(root=(-.02, .925, .12), spine=(6, 10, 13), twist=34, head=(-4, -18), legL=(17, 0), legR=(-15, -28), armL=(-14, 10), armR=(97, 95), out=(16, 2), gR='point', footR=18), 'out'),
+          (1.25, pose(root=(-.02, .93, .10), spine=(5, 8, 9), twist=29, head=(-3, -15), legL=(16, 2), legR=(-14, -26), armL=(-10, 14), armR=(92, 90), out=(14, 4), gR='point', footR=16)),
+          (2.1, pose(root=(-.02, .93, .10), spine=(5, 7, 8), twist=28, head=(-3, -14), legL=(16, 2), legR=(-14, -26), armL=(-9, 14), armR=(91, 89), out=(14, 4), gR='point', footR=16))]
+    m = posed(ks).turn(52)
+    return dict(who='grey', m=m.mood([(0, CALM), (.6, CROSS), (.95, dict(CROSS, mo=.7, teeth=1)), (1.7, dict(CROSS, mo=.5, teeth=1)), (2.0, CROSS)]), tall=2.2, stay=True)
+
+
+MOVES = dict(walk_side=lambda: walking(90), walk_34=lambda: walking(42, 'nell'), walk_front=lambda: walking(0, 'tall'), walk_back=lambda: walking(205, 'rose'), sit=sit, point=point,
+             stop=stop_dead, trip=trip, getup=get_up, climb=climb, throw=throw, spin=spin, heavy=heavy, stagger=stagger, dive=dive, leap=leap, kick=kick, ball=sequence_ball)
 
 
 def ready(name):
@@ -356,7 +404,51 @@ def cams(d, F, size, ss=2):
     x = gaussian_filter1d(X[:, 0], FPS * .5, mode='nearest') if not d.get('stay') else np.full(len(X), (X[:, 0].min() + X[:, 0].max()) / 2)
     z = float(np.median(X[:, 2]))
     y = d.get('yaw', 12)
+    if d.get('travel'):
+        zz = gaussian_filter1d(X[:, 2], FPS * .5, mode='nearest')
+        return lambda i: BB.Cam.round((x[i], d['tall'] * .43, zz[i]), y, d['tall'], size, away=7, up=.08, ss=ss)
     return lambda i: BB.Cam.round((x[i], d['tall'] * .43, z), y, d['tall'], size, away=7, up=.08, ss=ss)
+
+
+REAL = dict(stop=('127_05', .3, 2.6), trip=('104_13', .9, 2.2), getup=('139_16', .5, 4.4), throw=('124_01', 2.0, 4.6), spin=('05_11', 1.0, 2.9), heavy=('115_06', .35, 1.75), dive=('127_23', .1, 2.4), leap=('127_25', .1, 1.8),
+            kick=('135_07', 5.6, 7.3), walk_side=('07_01', .4, 2.4), stagger=('143_39', .4, 2.4))
+OURS = dict(stop=(1.1, 3.3), trip=(1.75, 2.35), dive=(.9, 3.6), leap=(.75, 2.5), stagger=(.4, 2.2))
+
+
+def beside(out, names, folder, n=10, sz=(150, 200)):
+    """Each move under the real person it was learned from (their recorded joints as a stick figure)."""
+    from PIL import Image, ImageDraw
+    import blocks_mocap as MC
+    im = Image.new('RGB', (sz[0] * n, 2 * sz[1] * len(names)), 'white')
+    dr = ImageDraw.Draw(im)
+    for r, nm in enumerate(names):
+        f, a, b = REAL[nm]
+        P, R, par, fps = MC.recording(os.path.join(folder, f + '.fbx'), FPS)
+        d, who, m, F, pr = ready(nm)
+        v = P['hip'][int(b * FPS) - 1] - P['hip'][int(a * FPS)]
+        v = v * [1, 0, 1]
+        if np.linalg.norm(v) < .6 or nm == 'stagger':
+            v = R['hip'][int(a * FPS), :, 2] * [1, 0, 1]
+        v /= np.linalg.norm(v)
+        k = sz[1] * .43
+        for c, t in enumerate(np.linspace(a, b, n)):
+            i = min(len(P['hip']) - 1, int(t * FPS))
+            o = P['hip'][i]
+            q = lambda p: (c * sz[0] + sz[0] / 2 + (p - o) @ v * k, (2 * r + 1) * sz[1] - 14 - p[1] * k)
+            for x, y in MC.BONES:
+                dr.line([q(P[x][i]), q(P[y][i])], fill=(214, 96, 60) if 'l' in (x[0], y[0]) else (40, 66, 150), width=4)
+            for s in 'lr':
+                dr.line([q(P[s + 'Foot'][i]), q(P[s + 'Foot'][i] + R[s + 'Foot'][i] @ np.array([0, -.06, .13]))], fill=(214, 96, 60) if s == 'l' else (40, 66, 150), width=4)
+            h = q(P['head'][i] + R['head'][i] @ np.array([0, .09, .02]))
+            dr.ellipse([h[0] - 9, h[1] - 10, h[0] + 9, h[1] + 10], outline='black', width=2)
+        Js = M.loosen(who, F)
+        a, b = OURS.get(nm, (0, (len(F) - 1) / FPS))
+        for c, t in enumerate(np.linspace(a, b, n)):
+            i = min(len(F) - 1, int(t * FPS))
+            p = Js[i]['P']
+            cam = BB.Cam.round((p[0], d['tall'] * .43, p[2]), d.get('yaw', 12), d['tall'], sz, away=7, up=.08)
+            im.paste(BB.small(M._pic(cam, [Js[i]], pr(i) if pr else [], None)), (c * sz[0], (2 * r + 1) * sz[1]))
+    im.save(out, quality=86)
 
 
 if __name__ == '__main__':
@@ -380,6 +472,8 @@ if __name__ == '__main__':
         for k, r in enumerate(rows):
             o.paste(r, (0, k * r.height))
         o.save(a[1], quality=90)
+    elif a[:1] == ['beside']:
+        beside(a[1], a[3:], a[2])
     elif a[:1] == ['clip']:
         for n in a[2:]:
             d, who, m, F, pr = ready(n)
