@@ -79,6 +79,8 @@ Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes
 ## Exceptions (rule 13)
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
+| CUT_RESTS_OK | Doom | shot 9: his arms drop from the big shrug and slap his thighs on "tell" (the gesture's own end, a hit), held through the cut; as in the approved original | the original's final, 57.8-62.8 s |
+| HANDS_OK | mystique | the coaster: her hands in her lap, in front of Shang-Chi seated behind her; as in the approved original | the original's final, 72.4-77.4 s |
 
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |

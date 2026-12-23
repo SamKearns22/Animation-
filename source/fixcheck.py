@@ -284,9 +284,13 @@ def eye_open(img, tr, prm):
     # how much white or iris each column of dots adds up to (part dots count as parts: eyes are 2 to 6 dots tall)
     white = np.clip((lum - 60) / 100, 0, 1) * np.clip((78 - sat) / 30, 0, 1)
     white *= np.clip(np.linalg.norm(crop - np.array(tr['lid'], np.float32), axis=-1) / 22 - 0.7, 0, 1)   # not a pale lid
+    inside = _poly_mask([tuple(q) for q in tr['poly']], box)
+    round_ = ~inside & (lum > 90)                                  # nor the skin round the eye, as this picture has it
+    if round_.sum() >= 6:
+        white *= np.clip(np.linalg.norm(crop - np.median(crop[round_], axis=0), axis=-1) / 22 - 0.7, 0, 1)
     ir = np.array(tr['iris'], np.float32)
     iris = np.clip(1.6 - np.linalg.norm(crop - ir, axis=-1) / 40, 0, 1) if ir.max() - ir.min() > 30 or ir.max() > 90 else 0 * lum
-    show = np.maximum(white, iris) * _poly_mask([tuple(q) for q in tr['poly']], box)
+    show = np.maximum(white, iris) * inside
     cols = np.sort(show.sum(0))[::-1]
     tall = float(cols[:3].mean())                                  # three dots wide at least
     return dict(n=round(max(0.0, float(prm.get('dots', 1.6)) - tall), 2), tall=round(tall, 2), box=box, mask=show > 0.5)
@@ -312,7 +316,7 @@ def grounded(img, tr, prm):
     if not got:
         return dict(off=True)
     dark = max(got)
-    return dict(n=max(0, round(100 * (float(prm.get('dark', 0.15)) - dark))), dark=round(dark, 3),
+    return dict(n=max(0, round(100 * (float(prm.get('dark', 0.15)) - dark))), dark=round(float(dark), 3),
                 box=_box_of([(x - 1.3 * w, y - 4 * h), (x + 1.3 * w, y + 2 * h)], img, 2) or (0, 0, W, H))
 
 
@@ -346,7 +350,7 @@ def soft_light(img, tr, prm):
         k = ((a - b) * way).sum(1) / np.maximum(1.0, (way ** 2).sum(1))
         off = np.linalg.norm(a - b - k[:, None] * way, axis=1)
         near = 0.5 * (ks(r - 6) + ks(r + 6)) if r > 9 else 0.0       # (a soft fall is as steep on either side)
-        hit = (k - near > float(prm.get('least', 0.04))) & (k < 0.5) & (off < 9) & oa & ob
+        hit = (k - near > float(prm.get('least', 0.04))) & (k < 0.5) & (off < 25) & oa & ob   # (a disc of any near blue)
         sh = float(hit.sum()) / max(24, int((oa & ob).sum()))
         if sh > best:
             best, at = sh, int(r)

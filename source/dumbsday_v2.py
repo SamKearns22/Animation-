@@ -168,6 +168,7 @@ SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcra
              7: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena', 'shangchi'],
              8: ['samw'], 9: ['doom'], 10: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler',
                                          'mystique', 'yelena', 'shangchi'], 11: ['doom'], 12: ['doom', 'steve']}
+SHOT_MARKS = {3: ['thor'], 4: ['cyclops'], 5: ['reed'], 8: ['samw']}   # rule 38: who the front-on check looks at, per shot
 DUR = SHOTS[-1][2]
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = ('Avengers Demand Better Looking Movie \U0001F3A5', {'until': 3.9, 'x': 430, 'y': 450})   # Sam's own words, 20 Dec; moved up to the fountain's left-centre, off the heroes (his note, 20 Dec)
