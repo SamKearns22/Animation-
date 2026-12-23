@@ -67,3 +67,7 @@ Please push notification whenever you require my input
 6. Everyone is angry, irritated or outraged, children are shocked, confused or upset
 7. Y to beat sheet
 
+### 2026-12-23T09:13:39
+The clips are good! But remember we use 2D over 3D unless when a shot absolutely demands it, and the characters you've shown are 3D. And also we use circle hands at this time
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
