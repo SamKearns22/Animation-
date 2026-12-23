@@ -1,0 +1,5 @@
+# kind	time (UTC)	account	session	job	percent of the week	until (meter: the reset; worked: its end)
+meter	2026-12-23T21:38:36Z	A	01GznaASdFcqDoQnJNkDG2t8	cost-cutting-job	67	2026-12-26T21:00:00Z
+meter	2026-12-23T21:43:47Z	A	01GznaASdFcqDoQnJNkDG2t8	cost-cutting-job	67	2026-12-26T21:00:00Z
+meter	2026-12-23T18:29:05Z	A	01GznaASCaoGrSpibBcxpkn3	cost-audit-23-dec	66	2026-12-26T21:00:00Z
+meter	2026-12-23T21:35:29Z	A	01GznaASCaoGrSpibBcxpkn3	cost-audit-23-dec	67	2026-12-26T21:00:00Z
