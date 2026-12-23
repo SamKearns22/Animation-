@@ -27,3 +27,14 @@ Done: `source/dumbsday_places.py`, V2's files untouched. Sheet: animations/dumbs
 - Square: in group E's picture(), `dumbsday_places.render(img, cam, t, people_at(t), extra=dumbsday_v2_set.sentinels(t, sag))` in place of dumbsday_v2_set.render. The robots are V2's own, not redrawn, and not yet looked at against the new smoke.
 - Funfair: `dumbsday_places.park(cam, cs)` in place of dumbsday_v2_coaster.background.
 - Not joined into the film yet, and not seen with the flat people: group E's to do. Effects (lightning, glows, shadows) are not touched.
+
+## Where the builders got to (body kit chat 5, 23 Dec, 15:10; from their own reports, NOT checked by chat 5)
+All ten heroes and Doom are drawn flat and on the main line: A (blocks_dd_a: Steve, Thor, Sam Wilson), B (blocks_dd_b: Cyclops, Reed, Gambit, Shang-Chi), C2 (blocks_dd_c: Yelena, Mystique, Nightcrawler), D (blocks_dd_d: Doom). Sheets: notes/learn/body-kit/dd-A.jpg, dd-B.jpg, dd-c.jpg, dd-D.jpg. E (the join) had not reported.
+**Sam has not seen any of them. Next: look at all eleven side by side close up, redraw the seven practice people once (the shared code changed under them), then ONE sheet beside today's for his Y.**
+Still to do for V2's shots:
+- A point almost at the lens hides its own hand: in `blocks_flat._arm` the hand is drawn before the sleeve (Steve's hammer, Thor's jab, Doom). D turned Doom's point out to his side instead: what happens in a shot is locked, so compare with V2 and ask Sam if it changes what is seen.
+- Cyclops's hand to the visor lands on his forehead; Gambit's low knees-wide crouch; the glow on the staff and rings; coats, hair and Nightcrawler's tail blown back on the rollercoaster.
+- Nobody has been seen in a moving clip, at V2's cameras, or (C2's three) talking.
+Costume choices the builders made that Sam has NOT agreed (default: V2's look): Gambit a black roll neck; Reed blue cuffs; Shang-Chi's jacket black with red panels; Yelena tall boots, thigh pouch, forearm guards, dark roots; Mystique blue cuffs; Nightcrawler open collar and red piping (his tail: C2 says V2 has none, but V2's code draws one, nc_tail); Doom's greens a step lighter.
+Open with Sam: Y or N to the tidied square and funfair (animations/dumbsday-places-before-after.jpg).
+After Dumbsday: his note on the walk towards us, "a bit too jolly and swaying" (notes/body-kit.md, row 9), and a small shoulder bump when an arm swings back in that walk.
