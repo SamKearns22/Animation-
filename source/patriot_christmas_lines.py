@@ -49,7 +49,7 @@ LINES = [
     dict(shot='9', who='patriot', text='It says dickhead on it.', words=[3.08, 3.25, 3.58, 4.17, 4.29], end=4.50),
     dict(shot='11', who='patriot', text='I love it. This is the best Christmas ever.', at=.55, pace=.26, stress=('love', 'best', 'ever.')),
     dict(shot='12', who='santa', text='Ho ho ho! I am glad you like it, little boy.', at=.45, pace=.20, stress=('glad', 'boy.'), slow={'Ho': .30, 'ho': .30, 'ho!': .32}),
-    dict(shot='12', who='santa', text='Get the fuck off my lap.', sub='Get the f**k off my lap.', at=4.43, pace=.20, stress=('fuck', 'lap.')),      # a cut in to him first (note 21)
+    dict(shot='12', who='santa', text='Now, get the fuck off of my lap.', sub='Now, get the f*** off of my lap.', at=4.40, pace=.20, stress=('Now,', 'fuck', 'lap.')),      # a cut in to him first (note 21); his new words (note 31)
 ]
 
 

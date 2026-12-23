@@ -438,6 +438,8 @@ def santa_cap(p, view, sp, hx, hy):
 def _brows_over(p, sp):
     """Santa's bushy white brows, inked, over the hat's fur (Patriot Christmas note 20: white with no edge on pale skin, and
     sliding under the fur when they rose, his brows said nothing at phone size, and they carry most of a bearded face)."""
+    if isinstance(p.cam, _HatFrame):                       # they are already where the tipped face has them: tipped again with the hat they
+        p = type(p)(p.img, p.cam.L)                        # sat higher than the face's own pair, and he had four (note 30)
     for pts in (sp.get('kit_house') or {}).get('_brows') or ():
         p.poly(pts, sp['brow_c'], INK, 2.2)
 

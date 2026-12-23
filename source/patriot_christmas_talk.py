@@ -320,16 +320,30 @@ def giver(t, f, hand, n, over, nod):
     return P.santa_sits(lean=-4 + .5 * br + .8 * nd + 3 * nod, nod=nod + nd, tilt=tl, arms={'L': (path(t, *hand), 'out')}, over=over, **alive('santa', t, f))
 
 
-# ------------------------------------------------------------------------------------------------ shots 10 and 11: one take
-# He lowers the balaclava, turns to Santa and stares, angrier and angrier; then it breaks into delight (note 26). One framing, no cut:
-# shot 11 runs on from shot 10's last drawing. Shot 10's clock:
-LOWERED, TO_HIM, ROUND = .55, .65, 1.0         # the balaclava is down; his eyes go to Santa; his head follows them round
-SETS, DARKENS, BOILS = 1.55, 2.35, 3.15         # the three steps of the anger
+# ------------------------------------------------------------------------------------------------ shots 10 and 11, on from shot 9: one take
+# He lowers the balaclava, turns to Santa and stares, angrier and angrier; then it breaks into delight (note 26). No cut from shot 9 (note
+# 28: "smoother transition, his poses aren't fluid between them"): it opens on shot 9's own last pose, his body square to us all through,
+# and the camera closes in on them while it builds (`closing`). Shot 10's clock:
+LOWERED, ROUND = .95, .60                       # the balaclava is down (his eyes are on Santa already); his head follows them round
+SETS, DARKENS, BOILS = 1.45, 2.30, 3.15         # the three steps of the anger
 BREAKS = 4.40                                   # it goes: a blank moment, then delight
-FURY = (230, 130, 110)                            # his face at its worst
-HELD = {'L': (-128, 222, 160), 'R': (128, 222, 160)}
-SHOWN = {'L': (-132, 60, 150), 'R': (132, 60, 150)}       # near where shot 9 leaves it, on its way down
+CLOSES = (.30, 3.60)                            # the camera's slow push, over before he boils
+FURY = (230, 130, 110)                          # his face at its worst
+HELD = {'L': (-138, 218, 160), 'R': (138, 218, 160)}
 HUG = {'L': (-15, 130, 118), 'R': (15, 130, 118)}
+
+
+def closing(t):
+    """The one camera of shots 9 to 11 at t on shot 10's clock: shot 9's framing gliding into the close one. Sets the view 'stare'."""
+    v = P.desc()['views']
+    a, b, c = v['waist']['camera'], dict(v['close']['camera'], lens=5600), v['stare']['camera']      # (a touch wider than "close": his body is square to us)
+    u = max(0.0, min(1.0, (t - CLOSES[0]) / (CLOSES[1] - CLOSES[0])))
+    u = u * u * u * (u * (6 * u - 15) + 10)
+    c['lens'] = a['lens'] * (b['lens'] / a['lens']) ** u
+    for k in ('up', 'horizon'):
+        c[k] = a[k] + (b[k] - a[k]) * u
+    AT['stare'] = AT['waist'] + (.112 - AT['waist']) * u
+    return 'stare'
 
 
 def gathered(u):
@@ -338,13 +352,14 @@ def gathered(u):
         import patriot_christmas_fabric as FA
         a, b = sorted((P._hand(j, 'L', yaw), P._hand(j, 'R', yaw)))
         pack = u > .72
-        FA.cloth(p, img, cam, a, b, FA.OPEN + (FA.PACK - FA.OPEN) * u, 126 - 31 * u, turn=None if pack else (lambda v: math.pi), sway=.8 * math.sin(math.pi * u),
+        FA.cloth(p, img, cam, a, b, FA.OPEN + (FA.PACK - FA.OPEN) * u, FA.WIDE - 51 * u, turn=None if pack else (lambda v: math.pi), sway=.8 * math.sin(math.pi * u),
                  phase=5 * u, folded=pack, hands=lambda: FA.hands_over(p, j, yaw))
     return draw
 
 
 def take(t):
     """The one take: t on shot 10's clock, running on through shot 11."""
+    import patriot_christmas_fabric as FA
     n, cut = T.line('11'), dict(T.LENGTH)['10']
     lo, this, best, ev, e = (cut + v for v in (T.word(n, 'love'), T.word(n, 'this'), T.word(n, 'best'), T.word(n, 'ever'), T.ends(n)))
     q = t - cut                                                                  # the line's own clock
@@ -353,14 +368,15 @@ def take(t):
     # the hands: down, held there, the knuckles tightening; then swept up into a hug on "love"
     hug = keys(t, (lo - .34, 0.0), (lo + .06, 1.0, 'out'))
     sq = keys(t, (best - .05, 0.0), (best + .2, 1.0), (best + .6, .3), (ev + .1, 1.0), (e + .5, .5))
-    down = smooth(t / LOWERED)
+    down = smooth((t - .08) / (LOWERED - .08))
+    last = FA.grip(FA.DUR)                                                       # where shot 9 leaves his hands
     hands = {}
     for s in 'LR':
-        at = tuple(a + (b - a) * down for a, b in zip(SHOWN[s], HELD[s]))
+        at = tuple(a + (b - a) * down for a, b in zip(last[s], HELD[s]))
         at = (at[0] * (1 - .10 * boil), at[1] - 10 * boil + 1.5 * shake, at[2])
         hands[s] = ((0, tuple(a + (b - a) * hug + d * sq for a, b, d in zip(at, HUG[s], (0, -12, -4)))),)
-    CALM_ = dict(ON_SANTA, sly=.35, squint=.35, brow_up=.0, frown=.03)            # as shot 9 left him: suspicious
-    pf = face(t, (0, dict(CALM_, look=.0, gaze_dy=.85)), (TO_HIM, CALM_), (SETS, dict(ON_SANTA, sly=.5, squint=.5, brow_up=-.015, frown=.07)),
+    LEFT = dict(sly=.65, squint=.45, frown=.05, gaze_dy=.15, look=-1.0, brow_up=0.0)              # shot 9's last face: suspicious, his eyes on Santa
+    pf = face(t, (0, LEFT), (ROUND, dict(ON_SANTA, sly=.6, squint=.45, brow_up=.0, frown=.05)), (SETS, dict(ON_SANTA, sly=.5, squint=.5, brow_up=-.015, frown=.07)),
               (DARKENS, dict(ON_SANTA, sly=.5, squint=.7, brow_up=-.015, frown=.095)), (BOILS, dict(ON_SANTA, wide=.7, brow_up=-.012, frown=.118)),
               (BREAKS, dict(ON_SANTA, brow_up=.0, frown=.0, wide=.2)), (BREAKS + .20, dict(ON_SANTA, brow_up=.065, frown=-.05, wide=1.0)),       # blank, then a child on Christmas morning
               (lo - .2, dict(ON_SANTA, brow_up=.06, frown=-.08, wide=.7)),
@@ -371,12 +387,12 @@ def take(t):
     if q > -.25:
         pf['tears'] = min(1.0, .2 + .8 * smooth((t - lo - .1) / 1.4))
     # Santa: white, staring back, leaning away as it comes; he cannot look away; then he dares to hope
-    sf = face(t, (0, st('horrified', look=.6, gaze_dy=.35)), (TO_HIM + .15, st('horrified', wide=.7)), (DARKENS + .1, st('horrified', brow_up=.045)), (BOILS + .1, st('horrified', wide=1.0, brow_up=.06, frown=-.12, mouth='v:E')),
+    sf = face(t, (0, st('horrified', wide=1.0, look=-.15, gaze_dy=-.3)), (ROUND + .25, st('horrified', wide=.8)), (DARKENS + .1, st('horrified', brow_up=.045)), (BOILS + .1, st('horrified', wide=1.0, brow_up=.06, frown=-.12, mouth='v:E')),
               (BREAKS + .25, st('horrified', wide=.9, brow_up=(.06, .02))), (lo + .25, st('horrified', wide=.5, brow_up=(.06, .02), corners=-.8, lip_scale=.7)), (best, st('kind', skin=SKIN)), (ev + .1, st('polite')))
     sf['blink'] = DARKENS - .45 < t < DARKENS - .36 or q > .9 and life('santa', t)[0]
     away = keys(t, (ROUND, 0.0), (DARKENS, .45), (BOILS + .4, 1.0), (BREAKS + .2, 1.0), (best + .3, 0.0))
     gulp = keys(t, (BOILS + .55, 0.0), (BOILS + .68, 1.0), (BOILS + .9, 0.0))
-    s = santa(t, sf, lean=-3.0 * away, tilt=-5.0 * away, nod=.8 * smooth((t - ev) / .4) + 1.2 * gulp - .6 * away)
+    s = santa(t, sf, ((0, KNEE),), lean=-2.5 * (1 - smooth(t / .8)) - 3.0 * away, tilt=-4.5 * (1 - smooth(t / .8)) - 5.0 * away, nod=.8 * smooth((t - ev) / .4) + 1.2 * gulp - .6 * away)
     joy = keys(t, (BREAKS + .1, 0.0), (BREAKS + .32, 1.0, 'out'), (lo, .3))                                         # he sits up with it
     m = T.mouth(n, q)
     if m:
@@ -384,11 +400,11 @@ def take(t):
     elif BREAKS + .28 <= t < cut + T.LINES[n]['start0'] - .08:
         pf['mouth'] = 'v:O'                                                      # the breath before "I love it"
     tl, nd = T.beat(n, q, .8)
-    p = patriot(t, pf, hands, pole='down', lean=6.0 * boil - 1.0 * joy, up=.012 * joy, tilt=tl + 3.0 * boil + .5 * shake - 3.0 * smooth((t - lo) / .4),       # his head pushed at Santa
-                nod=nd + 1.4 * (1 - smooth((t - TO_HIM) / .3)) + 1.0 * boil - .9 * joy - .5 * hug, swing=1 - .95 * smooth((t - .3) / .4) + .95 * smooth((t - BREAKS) / .5),
+    p = patriot(t, pf, hands, pole='down', yaw=0, x=P.LAP_X - .045 * boil, up=.012 * joy, tilt=tl - 5.0 * boil + .5 * shake - 3.0 * smooth((t - lo) / .4),       # he leans his head at Santa
+                nod=nd + 1.0 * boil - .9 * joy - .5 * hug, swing=1 - .95 * smooth((t - .3) / .4) + .95 * smooth((t - BREAKS) / .5),
                 head_yaw=0 if t < ROUND else -45, over=(gathered(hug),))
     ef = face(t, (0, dict(wide=.8)), (BOILS, dict(wide=1.0, brow_up=.06)), (best, {}))
-    return 'close', [s, p, elf(t, ef)]
+    return closing(t), [s, p, elf(t, ef, x=1.12)]
 
 
 def s10(t):
@@ -411,7 +427,7 @@ def s12(t):
     last = T.line('12', k=1)
     ho = [T.word(n, 'ho', k) for k in range(3)]
     am, like, boy = (T.word(n, w) for w in ('am', 'like', 'boy'))
-    get = T.word(last, 'get')
+    get = T.LINES[last]['start0']                                                  # "Now,"
     b = max(keys(t, (h - .04, 0.0), (h + .09, 1.0, 'out'), (h + .30, 0.0, 'in')) for h in ho)        # the belly laugh: each one bounces him
     cross = smooth((t - boy - .56) / .3)                                         # the smile drops after "little boy"
     if t < boy + .56:
@@ -454,7 +470,7 @@ def picture(shot, t):
     return P.frame(view, who, at=AT[view], **(more[0] if more else {}))
 
 
-AT = {'wide': 0.0, 'two': .24, 'close': .075, 'waist': .10, 'cross': -.01}      # each locked camera's own place (story/patriot-christmas-places.txt)
+AT = {'wide': 0.0, 'two': .24, 'close': .075, 'waist': .10, 'stare': .10, 'cross': -.01}      # each locked camera's own place (story/patriot-christmas-places.txt)
 
 if __name__ == '__main__':
     from PIL import Image, ImageDraw
