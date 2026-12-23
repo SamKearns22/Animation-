@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""MAP  patriot_christmas_leap: shot 2's leap (The Patriot Christmas Special, 23 Dec), flat 2D, pose by pose, 12 drawings a
+second. He comes in from our left in one long split leap, turns in the air, and lands sideways on Santa's lap.
+
+  UP, AIR, HIT .......... seconds: his foot leaves the stage (out of the picture), how long he is in the air, the landing
+  hips(u) ............... where his hips are, u 0 to 1 through the air: a thrown thing's path, ending exactly on the lap
+  flight(t) ............. him in the air: the split (side on), the gather, then sitting on nothing until the lap is there
+  landed(t) ............. him on the lap: pressed down, a small bounce, shins swinging, then still and pleased
+  santa(t), elf(t) ...... they see him coming before he arrives; the fold, the boots off the floor, the pained smile;
+                          her hands to her mouth, then pretending all is well
+  give(t) ............... how far the cushion is pressed (metres) and how far the chair rocks (degrees)
+  picture(t) ............ the frame at t (the clip's own clock)
+
+    python3 source/patriot_christmas_leap.py clip OUT.mp4 | strip OUT.jpg [T0 T1 N] | at T OUT.png
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import patriot_christmas as P           # noqa: E402
+
+FILM = P.FILM
+V = P.V
+UP, AIR = 0.75, 14 / 12
+HANG = .28                              # how much he hangs at the top: slower there, quicker into the lap
+HIT = UP + AIR
+DUR = 4.75
+FPS = 12
+SHOTS = [('2', 0.0, DUR)]
+X0, D0, PEAK = -2.42, 4.55, .70         # where he leaves the stage, his depth, how far the path rises over a straight line
+HIP = (928 - V.HIP_Y) * 0.00152 * 1.78 / 1.75       # his hips over his own soles, standing, metres
+SIT = .0615                             # his hips over what he sits on
+
+
+def _setup():
+    return {'D': P.desc()}
+
+
+def shot_of(t):
+    return '2'
+
+
+def smooth(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def keys(t, *ks):
+    """A number (or tuple) at t from (time, value) keys, eased between them; 'in': falls into the key, 'out': leaves fast."""
+    if t <= ks[0][0]:
+        return ks[0][1]
+    for a, b in zip(ks, ks[1:]):
+        if t < b[0]:
+            u = (t - a[0]) / (b[0] - a[0])
+            how = b[2] if len(b) > 2 else 'ease'
+            u = {'ease': smooth(u), 'in': u * u, 'out': 1 - (1 - u) ** 2, 'line': u}[how]
+            if isinstance(a[1], tuple):
+                return tuple(p + (q - p) * u for p, q in zip(a[1], b[1]))
+            return a[1] + (b[1] - a[1]) * u
+    return ks[-1][1]
+
+
+def bounce(t, down, rate):
+    """A blow's give: a quick press to 1, then dying swings back to 0."""
+    if t <= 0:
+        return 0.0
+    return (1 - math.exp(-t / .035)) * math.exp(-t / down) * math.cos(2 * math.pi * rate * max(0.0, t - .06))
+
+
+# ------------------------------------------------------------------------------------------------ the chair
+def give(t):
+    q = t - HIT + 1 / FPS * .5
+    if q <= 0:
+        return 0.0, 0.0
+    return .035 * (1 - math.exp(-q / .06)) + .05 * bounce(q, .20, 2.4), 5.2 * bounce(q - .03, .34, 1.25)
+
+
+# ------------------------------------------------------------------------------------------------ The Patriot
+def hips(u):
+    """(x, depth, height over the stage) of his hips."""
+    z0, z1 = HIP + .06, P.LAP + SIT
+    return X0 + (P.LAP_X - X0) * u, D0 + (P.LAP_D - D0) * smooth(u), z0 + (z1 - z0) * u + 4 * PEAK * u * (1 - u)
+
+
+def _reach(side, fwd, up, out, far=.97):
+    """A hand's place: from the shoulder, forward / up / out (any lengths), the arm nearly straight."""
+    import figure as F
+    sh = (-154.0 if side == 'L' else 154.0, 60.0, 0.0)
+    v = (out * (-1 if side == 'L' else 1), -up, fwd)
+    n = math.sqrt(sum(c * c for c in v))
+    r = (F.UPPER + F.FORE) * .98 * far / n
+    return tuple(a + c * r for a, c in zip(sh, v))
+
+
+TURN = .64
+GLEE = dict(wide=.55, brow_up=.035)
+
+
+def flight(t):
+    w = (t - UP) / AIR
+    u = w + HANG * math.sin(2 * math.pi * w) / (2 * math.pi)
+    x, d, h = hips(u)
+    if u < TURN:                                            # side on: the long split, chest up, arms like a dancer's
+        sp, j = P.C.who('patriot')
+        foot = dict(L=keys(u, (0, (-34, 742, 250)), (.30, (-30, 548, 408)), (.50, (-30, 558, 412)), (TURN, (-32, 620, 385))),
+                    R=keys(u, (0, (34, 858, -120)), (.30, (34, 588, -396)), (.50, (34, 580, -398)), (TURN, (34, 660, -340))))
+        for s in 'LR':
+            j['foot' + s] = foot[s]
+        j['toeL'], j['toeR'] = keys(u, (0, 0.0), (.3, -24.0)), keys(u, (0, 34.0), (.3, 46.0))
+        j['lean'] = keys(u, (0, 12.0), (.32, 1.0), (TURN, -3.0))
+        P.arm(j, 'R', _reach('R', *keys(u, (0, (.8, -.5, .3)), (.30, (1.0, .42, .25)), (TURN, (.9, .62, .5)))), (.3, 1.0, -.2))
+        P.arm(j, 'L', _reach('L', *keys(u, (0, (-.7, -.7, .3)), (.30, (-1.0, .34, .45)), (TURN, (-.7, .5, .9)))), (-.3, 1.0, -.2))
+        return P.stand('patriot', x, d, 90, P.STAGE, j, raise_=h - HIP, front=4.6, shadow=max(.05, h - HIP), **GLEE)
+    turn = 45 if u < TURN + .09 else -45                   # the turn: one drawing to the next, his head already round
+    # the arm on Santa's side drops into his own lap before he lands, clear of Santa's face; the other stays flung out
+    at = {'R': (keys(u, (TURN, _reach('R', .5, .8, 1.0)), (.82, _reach('R', .8, .1, .5)), (1.0, LAPPED['R'])), (.6, .8, -.2)),
+          'L': (_reach('L', *keys(u, (TURN, (.5, .8, 1.0)), (.80, (.35, .55, 1.0)), (1.0, (.4, .25, 1.0)))), (-.5, 1.0, -.2))}
+    if turn > 0:
+        at['R'] = (_reach('R', .5, .8, 1.0), (.5, 1.0, -.2))
+    return P.on_lap(turn, head_yaw=0 if turn > 0 else -45, x=x, d=d, up=h - P.LAP - SIT, lean=keys(u, (TURN, -2.0), (1.0, -7.0)), arms=at,
+                    shin=keys(u, (TURN, 62.0), (.8, 58.0), (1.0, 34.0)), front=4.6 if u < .8 else 4.8, shadow=max(.05, h - .5), **GLEE)
+
+
+LAPPED = {'L': (-15, 400, 150), 'R': (15, 400, 150)}
+
+
+def landed(t):
+    q = t - HIT
+    sink, _ = give(t)
+    b = bounce(q, .20, 2.4)
+    up = -sink + .035 * max(0.0, -b)
+    k = smooth((q - .10) / .34)                             # one hand already in his lap; the other flung up by the drop, then down to it
+    fl = _reach('L', .4, .25 + .6 * min(1.0, max(0.0, q) / .10), .9)
+    at = {'R': (LAPPED['R'], 'out'), 'L': (tuple(m + (n - m) * k for m, n in zip(fl, LAPPED['L'])), 'out' if k > .4 else (-.5, 1.0, -.2))}
+    return P.on_lap(up=up, lean=keys(q, (0, -7.0), (.10, 9.0, 'out'), (.42, -3.0), (.8, 0.0)), nod=keys(q, (0, 0.0), (.12, 3.0, 'out'), (.45, -.6), (.8, 0.0)),
+                    shin=34 * math.exp(-q / .34) * math.cos(2 * math.pi * 1.15 * q) + 3 + 11 * smooth((q - 1.0) / .6) * math.sin(2 * math.pi * .8 * (q - 1.0)), arms=at,   # his feet swing, a happy child
+                    look=0.0 if q < 1.25 else -.55, smile=smooth((q - .8) / .5) * .5,
+                    wide=keys(q, (0, .55), (.3, .3), (1.1, 0.0)), brow_up=keys(q, (0, .035), (1.1, .02)))
+
+
+def patriot(t):
+    if t < UP:
+        return None
+    return flight(t) if t < HIT - 1e-6 else landed(t)
+
+
+# ------------------------------------------------------------------------------------------------ the two who see it
+def santa(t):
+    q = t - HIT
+    sink, _ = give(t)
+    if q < -1e-6:                                          # he has seen him: eyes first, then the head, then the hands
+        a = smooth((t - .42) / .42)
+        rest = {'L': (-105, 418, 170), 'R': (105, 418, 170)}
+        up = {'L': (-215, 70, 90), 'R': (215, 70, 90)}
+        arms = {s: (tuple(m + (n - m) * a for m, n in zip(rest[s], up[s])), 'down' if a > .5 else 'out') for s in 'LR'}
+        brace = smooth((q + .30) / .28)
+        return P.santa_sits(lean=-4 - 5 * a - 3 * brace, arms=arms, look=-1.0 if t > .16 else -.2, wide=.95 * smooth((t - .16) / .2) + .1,
+                            smile=.55 * (1 - a), corners=.4 * (1 - a), brow_up=.02 + .035 * a, mouth='v:O' if a > .5 else None, head_yaw=-45 if .5 < t and q < -.22 else None)
+    f = bounce(q, .55, .55)                                # the fold: down hard, a long slow way back up
+    lean = keys(q, (0, -8.0), (.10, 25.0, 'out'), (.42, 21.0), (1.15, 4.0), (1.9, -1.0))
+    nod = keys(q, (0, -1.0), (.12, 4.4, 'out'), (.45, 3.4), (1.2, .6), (1.9, 0.0))
+    arms = {'L': (keys(q, (0, (-215, 70, 90)), (.10, (-240, 210, 130), 'out'), (.42, (-165, 330, 130)), (1.2, (-150, 372, 130))),
+                  (-.3, 1.0, 0.0) if q < .05 else 'out'),
+            'R': (keys(q, (0, (215, 70, 90)), (.12, (96, 405, 150))), (.05, .5, -1.0))}
+    oof = q < .62
+    face = dict(blink=True, frown=.06, brow_up=-.01, mouth='v:O' if q < .42 else 'v:U') if oof else \
+        dict(squint=keys(q, (.62, .9), (1.7, .35)), frown=keys(q, (.62, .055), (1.8, .02)), brow_up=keys(q, (.62, 0.0), (1.9, .035)),
+             smile=keys(q, (1.1, 0.0), (1.8, .5)), corners=keys(q, (.62, -.7), (1.2, -.4), (1.8, .35)), look=keys(q, (1.0, 0.0), (1.05, .8)))
+    lean += .9 * math.sin(2 * math.pi * q / 2.6) * smooth((q - 1.2) / .6)         # getting his breath back
+    return P.santa_sits(lean=lean, nod=nod, tilt=keys(q, (0, 0.0), (.12, -7.0, 'out'), (1.2, -4.0), (2.0, -2.0)), sink=sink,
+                        kick=.13 * max(0.0, f) * (q < .5) * smooth((.5 - q) / .3), arms=arms, **face)
+
+
+def elf(t):
+    q = t - HIT
+    clasp, mouth = {'L': (-14, 330, 74), 'R': (14, 330, 74)}, {'L': (-25, -80, 104), 'R': (25, -80, 104)}
+    a = smooth((q - .02) / .20) * (1 - smooth((q - 1.55) / .40))
+    sp, j = P.C.who('elf')
+    for s, sg in (('L', -1), ('R', 1)):
+        at = tuple(m + (n - m) * a for m, n in zip(clasp[s], mouth[s]))
+        at = (at[0] + sg * 70 * math.sin(math.pi * a), at[1], at[2] + 50 * math.sin(math.pi * a))
+        P.arm(j, s, at, (1.0 * sg if a < .5 else 1.0, .55, .1) if a > .5 else 'out')
+    if a > .6:
+        j['on_face'] = ('L', 'R')
+    j['bob'] = 5 * bounce(q - .04, .16, 2.0)               # she starts
+    see = t > .3
+    if q < 1.75:
+        face = dict(wide=.35 + .55 * smooth((t - .3) / .3), brow_up=.03 + .02 * see, corners=-.3, look=-1.0 if see else -.3)
+        if 1.12 < t:                                       # he goes over: her mouth falls open and her head follows him in
+            face.update(look=-.8 if q < 0 else -.4, wide=.95, brow_up=.055, mouth='v:O')
+    else:                                                  # all is well: a fixed smile, straight out at the shoppers
+        k = smooth((q - 1.75) / .3)
+        face = dict(wide=.95 - .55 * k, brow_up=.055, smile=.9 * k, corners=-.3 + 1.1 * k, look=0.0)
+    return P.stand('elf', .98, 5.95, -20.0, P.STAGE, j, head_yaw=-45 if 1.0 < t and q < -.05 else None, **face)
+
+
+def actors(t):
+    return [a for a in (santa(t), patriot(t), elf(t)) if a]
+
+
+def picture(t):
+    sink, rock = give(t)
+    return P.frame('wide', actors(t), rock=rock, sink=sink)
+
+
+# ------------------------------------------------------------------------------------------------ to look at
+def _save(a):
+    t, out = a
+    picture(t).save(out)
+    return out
+
+
+def frames(ts, where):
+    from multiprocessing import Pool
+    os.makedirs(where, exist_ok=True)
+    with Pool(4) as p:
+        return p.map(_save, [(t, f'{where}/{i:04d}.png') for i, t in enumerate(ts)], chunksize=1)
+
+
+def clip(out, t0=0.0, t1=DUR):
+    """The clip for Sam: the paper look, 12 drawings a second in a 24 a second file, its time in the corner."""
+    import subprocess
+    from multiprocessing import Pool
+    import imageio_ffmpeg
+    from PIL import Image, ImageDraw, ImageFont
+    import house_look
+    ts = [t0 + i / FPS for i in range(int(round((t1 - t0) * FPS)))]
+    where = '/tmp/pcs-leap-clip'
+    os.makedirs(where, exist_ok=True)
+    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+                          '-r', '24', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    f, said = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 30), 0
+    with Pool(4) as pool:
+        for i, g in enumerate(pool.imap(_save, [(t, f'{where}/{k:04d}.png') for k, t in enumerate(ts)])):
+            im = house_look.for_sam(Image.open(g).convert('RGB'))
+            ImageDraw.Draw(im).text((24, 24), f'Shot 2  {ts[i]:.1f} s', font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(20, 20, 20))
+            p.stdin.write(im.tobytes())
+            while said < 100 * (i + 1) // len(ts) - 24:
+                said += 25
+                print(f'PROGRESS {said}%', flush=True)
+    p.stdin.close()
+    p.wait()
+
+
+def strip(out, t0=0.0, t1=DUR, n=None, crop=(0, 400, 1080, 1560), w=300, cols=6):
+    from PIL import Image, ImageDraw
+    ts = [round(t0 * FPS) / FPS + i / FPS for i in range(int(round((t1 - t0) * FPS)))]
+    if n:
+        ts = ts[::max(1, len(ts) // n)]
+    fs = frames(ts, '/tmp/pcs-leap-strip')
+    h = w * (crop[3] - crop[1]) // (crop[2] - crop[0])
+    S = Image.new('RGB', (cols * w, (len(ts) + cols - 1) // cols * h))
+    for i, (t, f) in enumerate(zip(ts, fs)):
+        im = Image.open(f).crop(crop).resize((w, h), Image.LANCZOS)
+        ImageDraw.Draw(im).text((4, 4), f'{t:.2f}', fill=(0, 0, 0))
+        S.paste(im, (i % cols * w, i // cols * h))
+    S.save(out, quality=90)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['strip']:
+        strip(sys.argv[2], *[float(v) for v in sys.argv[3:5]])
+    elif sys.argv[1:2] == ['clip']:
+        clip(sys.argv[2], *[float(v) for v in sys.argv[3:5]])
+    elif sys.argv[1:2] == ['at']:
+        picture(float(sys.argv[2])).save(sys.argv[3])

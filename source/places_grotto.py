@@ -17,7 +17,18 @@ import random
 
 from ink import INK, curve, open_curve
 from places_parts import kind, mix, dk
-from places_shop import Face, _text
+
+
+def Face(*a, **k):          # asked for when drawn: places_shop loads this file's own family first (either may be imported first)
+    import places_shop
+    return places_shop.Face(*a, **k)
+
+
+def _text(*a, **k):
+    import places_shop
+    return places_shop._text(*a, **k)
+
+
 
 GOLD, GOLD_D, GOLD_L = (222, 172, 62), (170, 122, 38), (246, 212, 120)
 RED, RED_D, RED_L = (190, 28, 36), (142, 18, 28), (214, 62, 62)

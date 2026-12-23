@@ -87,6 +87,9 @@ class _World:
 
 
 # ---------------------------------------------------------------------------------------------- recording
+_SIDED = ('hip', 'foot', 'knee_pole', 'sh', 'el', 'wr')
+
+
 def _build_solids(r):
     """Each person's solids from what the tap kept (clipcheck.person_solids at the true sizes, truesize.py), once the
     frame is drawn."""
@@ -96,6 +99,10 @@ def _build_solids(r):
         if not isinstance(args, tuple):
             continue
         who, j, cx, cd, yaw, sp, unit = args
+        import views as V
+        if V.drawn_snap(yaw)[1]:                  # facing left the drawing is the right-facing one flipped (views.person): his
+            j = {k: ((-v[0],) + tuple(v[1:]) if isinstance(v, tuple) and len(v) == 3 and k[:-1] in _SIDED else v)      # 'L' arm is
+                 for k, v in j.items()}           # then the near one. Unflipped, a hand plainly in front was called behind (Patriot Christmas, 23 Dec)
         keep = C.U
         C.U = unit
         try:

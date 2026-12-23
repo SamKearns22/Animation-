@@ -1,0 +1,38 @@
+{
+ "kind": "checked",
+ "film": "patriot_christmas_leap",
+ "times": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5
+ ],
+ "faults": [],
+ "untested": [],
+ "world": [
+  "THROUGH: RAN on 19 frames of 19; 91 touches hidden from the lens not listed (behind a body or a solid panel)",
+  "SEEN: RAN on 19 frames of 19",
+  "ITEMS: DID NOT RUN (nobody carries a product in this span)",
+  "LOOK: RAN on 5 frames of 19",
+  "SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)",
+  "LAYER: RAN on 19 frames of 19",
+  "DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 92 cm, 19 frames)",
+  "DEPTH: patriot placed by the feet (or the staging); the other agrees within 646 cm (worst 842 cm, 4 frames)"
+ ],
+ "sha1": "3645fac46907fb5dacd2f27a7c28b5556c3c87ac"
+}

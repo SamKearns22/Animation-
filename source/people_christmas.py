@@ -313,7 +313,7 @@ def bobble_hat(p, view, sp, hx, hy):
         p.line([(cx + E * u, brow - .18 * H + d(u)), (cx + E * u, brow + .03 * H + d(u))], dk(cuff, .76), 1.5)
     c = tuple(sp.get('pom_c', (240, 236, 226)))
     x, y, R = cx + o, top - .10 * H, w * .15
-    p.poly(curve([(x + R * (1 + .10 * (k % 2)) * math.cos(k * math.pi / 9), y + R * (1 + .10 * (k % 2)) * math.sin(k * math.pi / 9)) for k in range(18)], 2), c, INK, 2.0)
+    _loose(p, x, y).poly(curve([(x + R * (1 + .10 * (k % 2)) * math.cos(k * math.pi / 9), y + R * (1 + .10 * (k % 2)) * math.sin(k * math.pi / 9)) for k in range(18)], 2), c, INK, 2.0)
 
 
 def santa_cap(p, view, sp, hx, hy):
@@ -330,7 +330,7 @@ def santa_cap(p, view, sp, hx, hy):
     for pts in (((.3, -124), (.62, -104), (.84, -62)), ((.72, -112), (.98, -82), (1.12, -40))):
         p.line(open_curve([(cx + u * w * m, band + y) for u, y in pts], 4), dk(RED, .66), 1.8)
     x, y, R = cx + 1.31 * w * m, band + 34 + b, 23.0
-    p.poly([(x + R * (1 + .09 * (k % 2)) * math.cos(k * math.pi / 9), y + R * (1 + .09 * (k % 2)) * math.sin(k * math.pi / 9)) for k in range(18)], FUR, INK, 2.0)
+    _loose(p, x, y).poly([(x + R * (1 + .09 * (k % 2)) * math.cos(k * math.pi / 9), y + R * (1 + .09 * (k % 2)) * math.sin(k * math.pi / 9)) for k in range(18)], FUR, INK, 2.0)
     n = 8                                                 # the band: curves down a little at the temples
     e = w * 1.06
     dip = lambda u: 12 * u * u + (10 * -u if view == 'side' else 0)            # noqa: E731
@@ -426,12 +426,69 @@ def _hang(p, view, bd, f):
         p.line(open_curve([q(mw * .24, ny + .045), q(mw * .75, ny + .075), q(mw * 1.15, l0 + .045)], 4), line, 1.5)
 
 
+class _HatFrame:
+    """A flat hat drawn on a head that tips (Patriot Christmas, 23 Dec: Santa's hat only slid down his face when he folded).
+    Every point of the flat drawing is taken as lying on a dome round the crown, tipped with the head about the head's own
+    neck point, and put back on the picture; with the head upright nothing moves. What hangs past the dome (a flopped tip,
+    its pompom) is at the dome's middle, so it swings round with the crown."""
+    TALL = .70                                                       # the crown over the band, face heights
+    def __init__(self, L, f, view, cx, band):
+        self.L, self.cam, self.s, self.k, self.flip = L, L.cam, L.s, getattr(L, 'k', 1.0), getattr(L, 'flip', 1)
+        self.f, self.cx, self.band, self.pt = f, cx, band, math.degrees(f.pt)
+        self.yaw = math.degrees(f.th)
+        ring = [f.ring(a, .12) for a in (0.0, 90.0, 180.0)]
+        fr, sd, bk = float(ring[0][1]), abs(float(ring[1][0])), float(ring[2][1])
+        th = f.th
+        self.mid = (fr + bk) / 2                                     # the crown's middle, front to back
+        deep, wide = (fr - bk) / 2, sd
+        self.deep = deep * 1.06
+        self.R = math.hypot(deep * math.cos(th), wide * math.sin(th)) * 1.06     # towards us
+        self.W = math.hypot(wide * math.cos(th), deep * math.sin(th)) * 1.30     # across
+        self.c = self.mid * math.sin(th)
+
+    def P(self, x, y):
+        H, th = TH.H, self.f.th
+        X, v = (x - self.f.cx) / H, (y - self.f.top) / H
+        a = (X - self.c) / self.W
+        b = max(0.0, (self.band - y) / H) / self.TALL
+        slack = math.sqrt(max(0.0, 1.0 - a * a - b * b))         # 1 facing us, 0 on the hat's outline
+        Z = self.R * slack + self.mid * math.cos(th)
+        hx, hz = X * math.cos(th) - Z * math.sin(th), X * math.sin(th) + Z * math.cos(th)
+        X0, Y0 = TH.tip_xy(self.yaw, 0.0, hx, v, hz)
+        X1, Y1 = TH.tip_xy(self.yaw, self.pt, hx, v, hz)
+        # tipped at us or away, the outline is no longer the crown's middle: the back (or front) of the dome rises over it
+        t, tall = math.radians(self.pt), self.TALL
+        Y1 -= min(b, 1.0) * (1.0 - slack) * (math.hypot(tall * math.cos(t), self.deep * math.cos(th) * math.sin(t)) - tall * math.cos(t))
+        return self.L.P(x + (X1 - X0) * H, y + (Y1 - Y0) * H)
+
+    def S(self, v):
+        return self.L.S(v)
+
+
+def _loose(p, x, y):
+    """The pen for something round hanging off a hat (a pompom, a bell) centred at (x, y): carried by the hat, never squashed."""
+    if not isinstance(p.cam, _HatFrame):
+        return p
+    (X, Y), (X0, Y0) = p.cam.P(x, y), p.cam.L.P(x, y)
+    return type(p)(p.img, V._Shifted(p.cam.L, (X - X0, Y - Y0)))
+
+
+def hat_pen(p, view, sp, hx, hy):
+    """The pen a flat hat is drawn with: the head's own frame, tipped with it."""
+    f = sp.get('_tf')
+    if f is None or abs(f.pt) < 1e-4:
+        return p
+    return type(p)(p.img, _HatFrame(p.cam, f, view, hx, hy - 101.0))
+
+
 def wear(p, view, sp, hx, hy):
     """views.HEAD_WEAR: the hats named in this look's extras."""
     beard_hang(p, view, sp, hx, hy)
     for e in sp.get('kit_extras', ()):
         if e in HAT:
-            HAT[e](p, view, sp, hx, hy)
+            with PP._Big():
+                q = hat_pen(p, view, sp, hx, hy)
+                HAT[e](q, view, sp, hx, hy)
 
 
 # ================================================================================================ shoes and boots
