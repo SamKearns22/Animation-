@@ -7,6 +7,9 @@
   "sheet_code": "48b24f9544db"
  },
  "elf costume": {
+  "date": "2026-12-23",
+  "looked": "Beside the Hull shopping centre elves: halved red and green tunic with colours swapped below the belt, big pointed collar edged in gold, jagged hem, name badge, black top at neck and wrists all match; black sleeve now covers the wrist end; hat taller than theirs.",
+  "looked_code": "c6ec84efbd93",
   "sheet": "notes/garments/elf-costume.jpg",
   "sheet_code": "c6ec84efbd93"
  },
@@ -18,6 +21,9 @@
   "sheet_code": "68cfb69d1961"
  },
  "santa suit": {
+  "date": "2026-12-23",
+  "looked": "Beside the North City and Kingsgate Santas: deep fur collar, fur down the front (widened to match), fur cuffs and hem, broad black belt with square gold buckle, black boots with fur tops, fur-banded hat with pompom all match; photos' small glasses left off.",
+  "looked_code": "00c5bcafc4ab",
   "sheet": "notes/garments/santa-suit.jpg",
   "sheet_code": "00c5bcafc4ab"
  }

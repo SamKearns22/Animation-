@@ -9,7 +9,7 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   gift, fabric ............... the wrapped present; the black fabric (folded, its plain back, its front with the word)
   PANELS, board .............. the shot board: fifteen pictures of the twelve shots
 
-    python3 source/patriot_christmas.py panels OUT_DIR [N,N]    |    board OUT.jpg
+    python3 source/patriot_christmas.py panels OUT_DIR [N,N]    |    clip (nobody through anybody)    |    board OUT.jpg
 """
 import math
 import os
@@ -27,8 +27,8 @@ B, V = C.B, C.V
 FILM = 'patriot-christmas'
 STAGE = 0.18                            # the platform's top, metres
 SEAT = 0.44                             # the chair's cushion above it
-SANTA_X, SANTA_D = -0.15, 5.25
-LAP_X, LAP_D, LAP = 0.25, 5.05, 0.585   # where The Patriot's hips rest: Santa's left thigh, its top above the platform
+SANTA_X, SANTA_D = -0.18, 5.28
+LAP_X, LAP_D, LAP = 0.27, 4.99, 0.585   # where The Patriot's hips rest: Santa's left thigh, its top above the platform
 _D = {}
 
 
@@ -36,6 +36,10 @@ def desc():
     if not _D:
         _D['d'] = PL.load(FILM)
     return _D['d']
+
+
+MEASURE = [False]
+STOOD = []                              # everyone the last picture placed: clip() measures them as solids
 
 
 def lens(view):
@@ -53,6 +57,7 @@ def stand(name, x, d, yaw=0.0, z=0.0, j=None, raise_=0.0, head_yaw=None, front=N
     j = j or j0
 
     def make(view):
+        STOOD.append((name, sp, j, x, d, yaw, z + raise_))
         L = lens(view)
         k = L.ppm(d) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole = L.p(across(view, x), d, z + raise_)
@@ -91,14 +96,15 @@ def _boots(p, img, cam, j, yaw):
         PX.santa_boot(p, j, s, yaw, sp)
 
 
-def santa_sits(yaw=0.0, x=SANTA_X, lean=0.0, sink=0.0, arms=None, **face):
+def santa_sits(yaw=0.0, x=SANTA_X, lean=-4.0, sink=0.0, arms=None, **face):
     """Santa back in his chair, boots flat on the platform, hands on his thighs unless `arms` says {side: (at, pole)}."""
     sp, _ = C.who('santa')
     seat = Unseen('stool', h=seat_units(SEAT, 'santa'), front=130, rear=-125, width=150, cushion=sink)
     spec = ST.spec_upright(sp, seat, apart=True)
     spec['lean'] = lean
     j = ST.realize(sp, seat, spec)
-    for s, (at, pole) in (arms or {}).items():
+    arms = dict({'R': ((96, 405, 150), (.05, .5, -1.0))}, **(arms or {}))     # his arm on the lap side tucked back, clear of the sitter
+    for s, (at, pole) in arms.items():
         arm(j, s, at, pole)
     return stand('santa', x, SANTA_D, yaw, STAGE, j, front=4.9, over=(_boots,), **face)
 
@@ -235,6 +241,8 @@ def frame(view, actors=(), at=None, rock=0.0, sink=0.0, over=()):
     for it in v['items']:
         if it['kind'] == 'throne':
             it['raw'].update(rock=str(rock), sink=str(sink))
+    if MEASURE[0]:                                  # clip(): where everyone is, nothing drawn
+        return [a(view) for a in actors]
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     got = []
@@ -253,7 +261,7 @@ def elf(x=0.98, yaw=-20.0, hands='clasp', **face):
     if hands == 'clasp':
         arm(j, 'L', (-14, 330, 74), 'out'), arm(j, 'R', (14, 330, 74), 'out')
     elif hands == 'mouth':
-        arm(j, 'L', (-26, -84, 112), 'down'), arm(j, 'R', (26, -84, 112), 'down')
+        arm(j, 'L', (-25, -80, 104), (1.0, .55, .1)), arm(j, 'R', (25, -80, 104), (1.0, .55, .1))
         j['on_face'] = ('L', 'R')                         # over her mouth, in front of her chin
     return stand('elf', x, 5.95, yaw, STAGE, j, **dict(dict(brow_up=.03, wide=.35, corners=-.3), **face))
 
@@ -297,17 +305,17 @@ def shelter(name, x, d, yaw, child_dx, head_yaw=None, **face):
 def _p1a():
     """The queue mid-shove: those he has passed glare after him, the dad he is on reels, those ahead see him coming."""
     return frame('side', [
-        stand('dad2', -8.46, 3.86, 45, head_yaw=90, **OUTRAGED),
-        stand('kid5', -8.12, 3.98, 45, head_yaw=45, **CONFUSED),
-        shelter('mum1', -7.96, 3.72, 45, -.3, head_yaw=90, **CROSS), stand('kid2', -8.28, 3.44, 45, **UPSET),
+        stand('dad2', -8.60, 3.68, 45, head_yaw=90, **OUTRAGED),
+        stand('kid5', -8.10, 4.02, 45, head_yaw=45, **CONFUSED),
+        shelter('mum1', -7.90, 3.76, 45, -.3, head_yaw=90, **CROSS), stand('kid2', -8.24, 3.24, 45, **UPSET),
         stride('patriot', -7.22, 3.5, 90, 150, 12, {'L': ((-120, 150, 250), 'out'), 'R': ((90, 330, -90), 'back')}, frown=.05, brow_up=-.02, mouth='v:AI'),
-        reel('dad1', -6.62, 3.62, -45, -13, brow_up=.03, frown=.04, mouth='v:E'), stand('kid1', -6.24, 3.42, -45, **SHOCK),
-        shelter('mum2', -5.78, 3.74, -45, -.3, **OUTRAGED), stand('kid4', -6.02, 3.36, -45, **CONFUSED)], at=-7.05)
+        reel('dad1', -6.62, 3.62, -45, -13, brow_up=.03, frown=.04, mouth='v:E'), stand('kid1', -6.10, 3.18, -45, **SHOCK),
+        shelter('mum2', -5.62, 3.82, -45, -.3, **OUTRAGED), stand('kid4', -5.70, 3.30, -45, **CONFUSED)], at=-7.05)
 
 
 def _p1b():
     return frame('side', [
-        stand('dad3', -3.02, 3.90, 45, head_yaw=90, **OUTRAGED), stand('mum3', -2.72, 3.74, 45, head_yaw=90, **IRRITATED), stand('kid3', -2.98, 3.36, 45, **SHOCK),
+        stand('dad3', -3.12, 3.94, 45, head_yaw=90, **OUTRAGED), stand('mum3', -2.70, 3.80, 45, head_yaw=90, **IRRITATED), stand('kid3', -2.98, 3.36, 45, **SHOCK),
         stride('patriot', -1.98, 3.5, 90, 150, 12, {'L': ((-40, 330, 120), 'back'), 'R': ((90, 330, -90), 'back')}, frown=.04, brow_up=-.02),
         santa_sits(-0.0, smile=.6, corners=.5, brow_up=.04, wide=.3, look=-1.0), elf(look=-1.0)], at=-1.74)
 
@@ -323,12 +331,12 @@ def _p2a():
 
 
 def _p2b():
-    return frame('wide', [santa_sits(squint=.8, frown=.05, mouth='v:O', brow_up=.02, arms={'L': ((-160, 330, 120), 'out')}), on_lap(brow_up=.02, arms=both((0, 400, 150))),
+    return frame('wide', [santa_sits(lean=9, blink=True, frown=.06, mouth='v:O', brow_up=.0, arms={'L': ((-160, 330, 120), 'out')}), on_lap(brow_up=.02, arms=both((0, 400, 150))),
                           elf(hands='mouth', wide=.8, brow_up=.05)], rock=2.2, sink=.03)
 
 
 def _p3():
-    return frame('two', [santa_sits(brow_up=.03, frown=.02, corners=-.3, look=.7, arms={'L': ((-190, 330, 110), 'out')}), on_lap(wide=.9, brow_up=.05, mouth='v:AI', look=-.6, arms=both((0, 92, 128))), elf()])
+    return frame('two', [santa_sits(brow_up=.03, frown=.02, corners=-.3, look=.7, arms={'L': ((-190, 330, 110), 'out')}), on_lap(wide=.9, brow_up=.05, mouth='v:AI', look=-.6, arms=both((6, 34, 140))), elf()])
 
 
 def _p4():
@@ -403,6 +411,36 @@ def panels(out, only=None):
         p.starmap(_one, [(out, i) for i in ids])
 
 
+def clip(only=None):
+    """Every pair of people in every picture as solids in metres: who passes into whom, and how deep (clipcheck.overlap). The Patriot
+    rests on Santa's lap, so that pair is reported by its parts."""
+    import clipcheck as K
+    bad = []
+    MEASURE[0] = True
+    for i in (only or range(len(PANELS))):
+        STOOD.clear()
+        PANELS[i][2]()
+        sol = {}
+        for name, sp, j, x, d, yaw, up in STOOD:
+            ss = K.person_solids(name, j, x, d, yaw, sp)
+            for q in ss:
+                for at in ('a', 'b', 'c', 'u', 'v'):
+                    v = getattr(q, at, None)
+                    if at in 'abc' and v is not None and hasattr(v, '__len__'):
+                        v = v.copy()
+                        v[1] += up
+                        setattr(q, at, v)
+            sol[name] = ss
+        names = list(sol)
+        for m, a in enumerate(names):
+            for b in names[m + 1:]:
+                worst = max(((K.overlap(p, q), p.part, q.part) for p in sol[a] for q in sol[b]), key=lambda r: r[0])
+                if worst[0] > K.TOUCH:
+                    bad.append(f'shot {PANELS[i][0]} (picture {i}): {a} {worst[1]} into {b} {worst[2]} by {worst[0] * 100:.0f} cm')
+    MEASURE[0] = False
+    return bad
+
+
 def _one(out, i):
     PANELS[i][2]().save(f'{out}/p{i:02d}.png')
 
@@ -428,5 +466,7 @@ def board(out, src='/tmp/pcs-board', cols=3, w=560):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['panels']:
         panels(sys.argv[2], [int(v) for v in sys.argv[3].split(',')] if len(sys.argv) > 3 else None)
+    elif sys.argv[1:2] == ['clip']:
+        print('\n'.join(clip()) or 'clip: nobody passes through anybody')
     elif sys.argv[1:2] == ['board']:
         board(sys.argv[2])
