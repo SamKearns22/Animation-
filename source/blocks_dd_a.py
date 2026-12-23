@@ -78,7 +78,9 @@ def _crew(S, G, n, q, col=None):
         p = [(-n - .002, .519), (-n - .002, .519), (0, .511), (n + .002, .519), (n + .002, .519), (n + .018, .503), (n + .018, .503), (0, .492), (-n - .018, .503), (-n - .018, .503)]
     else:
         p = np.array([(.066, .492), (.066, .492), (.020, .503), (-.040, .518), (-.064, .526), (-.064, .526), (-.080, .504), (-.080, .504), (-.036, .497), (.018, .484), (.060, .470), (.076, .466), (.076, .466), (.078, .482)]) * [q * g, 1]
-    S.shape(S.poly(FL.body(G, curve(p))), c, .9)
+    G['stand'] = S.poly(FL.body(G, curve(p)))
+    S.shape(G['stand'], c, .9)
+    G['stand'] = FL.cv2.dilate(G['stand'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # the shoulder's line never runs over it
 
 
 # ------------------------------------------------------------------------------------------------ Thor: V2's armour
@@ -88,12 +90,11 @@ def _discs(top, bot):
 
 def dd_armour(s, n):
     """The kit's armour with V2's three pairs of discs, the ridge and dark plates at the shoulders."""
-    m, top, gd = s['metal'], s['top'], s['guard']
+    m, top = s['metal'], s['top']
     D = [d for d in W.armour(s, n)]
     skin = [d for d in D[:3]]                               # the bare neck and its line
     back = [d for d in D if d.get('back')]
-    plate = [(n + .026, .479), (n + .026, .479), (n + .044, .464), (.122, .440), (.156, .405), (.36, .395), (.36, .395), (.36, .479), (.36, .479)]
-    F = [dict(p=q, c=gd, w=1) for q in (plate, mir(plate))]
+    F = []                                                  # the shoulder guard is the arm's own (s['guard']): it meets the breastplate in one line
     r0 = [(-.017, .438), (-.017, .438), (-.020, .30), (-.013, .10), (-.013, .10), (.013, .10), (.013, .10), (.020, .30), (.017, .438), (.017, .438)]
     F.append(dict(p=r0, c=dk(top, 1.28), w=.85))
     F += [dict(p=q, closed=0, w=.8) for q in ([(.020, .345), (.080, .325), (.150, .335)], mir([(.020, .345), (.080, .325), (.150, .335)]), [(.018, .235), (.075, .215), (.145, .225)], mir([(.018, .235), (.075, .215), (.145, .225)]))]
