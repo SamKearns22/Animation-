@@ -32,3 +32,6 @@ Then through our kits, body shapes, sitting, running etc.
 
 The aim is to produce a comprehensive human body kit that reflects these 5.6 changes. Genuinely very good work on the faces.
 
+### 2026-12-23T08:04:22
+Before you continue, please note I would like this work to end with a prompt I can give to Dumbsday V2 that will redo the drawing designs in that film to reflect your new suite of face, body and animation improvements
+
