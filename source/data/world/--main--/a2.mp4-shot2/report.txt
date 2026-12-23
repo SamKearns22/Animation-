@@ -1,0 +1,13 @@
+The solid room: patriot-christmas 5.71-10.21 s, 4 frames at 12 a second
+  THROUGH: RAN on 4 frames of 4; 19 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 4 frames of 4
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 1 frames of 4
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 4 frames of 4
+  DEPTH: dad3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 97 cm, 4 frames)
+  DEPTH: kid3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: mum3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 4 frames)
+  DEPTH: patriot placed by the feet (or the staging); the other agrees within 43 cm (worst 43 cm, 1 frames)
+  nothing found
