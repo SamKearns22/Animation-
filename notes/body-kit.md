@@ -24,6 +24,8 @@
 6. Ending 1, the prompt, sent to Sam. The robots are V2's own drawings: ask Sam only if they look wrong beside the new people.
 
 ## Sam's words (the brief)
+- **23 Dec, 14:55, to chat 5: "Try to open a Mystique/Nightcrawler chat again, or check that one is active, as the first one you opened refused to draw the character. All other characters are being drawn without compunction. The agent won't be argued with and refuses."** Checked: chat C2 was already active and drawing Yelena, the other two next.
+- 23 Dec, 14:36, to chat 5, quoting chat 4 and asking if it is still the plan: "The previous chat said: Done: Your 1 is saved, and I've passed it to the next chat. Dumbsday's needs come first: its heroes' builds, capes, moves and fights. Then you get the prompt to paste, after about 4 to 5 chats. Is this what you're doing now?" Answered: yes; no fights are in the agreed shots.
 - **23 Dec, 14:52, to chat 5: "2"** = Dumbsday waits for the new flat look and is posted when it is right, probably not tonight; no final of V2 with the old people.
 - **23 Dec, to chat 5, on the arms: "Y for now."** Who carries on: this account, not the other one.
 - **23 Dec, 14:35, to chat 5: "Feel free to open multiple Opus High chats to speed up remaining work as I want to post Dumbsday tonight before 5pm."** So the Dumbsday part is split over parallel chats: notes/dumbsday-flat-plan.md.
