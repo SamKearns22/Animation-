@@ -428,8 +428,14 @@ def body_ring(J, y, grow=0.0):
     wz, hz = max(0.0, 1 - abs(y - .13) / .17), max(0.0, 1 - abs(y + .01) / .13)
     cz = max(0.0, 1 - wz - hz)
     m = (wz * s['waist'] + hz * s['hips'] + cz * s['wide']) / (wz + hz + cz)
+    if s.get('build'):                                         # a named build (blocks_shapes): hips, waist and chest run into one another in one easy curve, no pinch
+        ease = lambda a, b0, b1: (lambda q: q * q * (3 - 2 * q))(float(np.clip((a - b0) / (b1 - b0), 0, 1)))
+        m = s['hips'] + (s['waist'] - s['hips']) * ease(y, -.05, .165) + (s['wide'] - s['waist']) * ease(y, .13, .36)
     f = f * (.55 + .45 * m) + s['belly'] * max(0.0, 1 - ((y - .11) / .17) ** 2) + s['belly'] * .3 * max(0.0, 1 - ((y - .33) / .14) ** 2)
     b = b * (.55 + .45 * m)
+    if 'bust' in s or 'seat' in s:                             # a build's own fullness, seen from the side (blocks_shapes): the chest in front, the seat behind
+        f += s.get('bust', 0.) * math.exp(-((y - .315) / .070) ** 2)
+        b += s.get('seat', 0.) * math.exp(-((y - .005) / .085) ** 2)
     c = np.array([np.interp(y, YS, J['sp'][:, j]) for j in range(3)])
     i = int(np.clip(np.searchsorted(YS, y), 1, len(YS) - 1))
     u = float(np.clip((y - YS[i - 1]) / (YS[i] - YS[i - 1]), 0, 1))
@@ -889,10 +895,12 @@ _FACES = {}
 
 def face_of(s):
     """The person's traced head (built once)."""
-    key = (s['face'], bool(s.get('masked')))
+    key = (s['face'], bool(s.get('masked')), tuple(sorted(s.get('tint', {}).items())))      # tint: the same head with other hair or skin colours (invented people only)
     if key not in _FACES:
         import blocks_face
-        _FACES[key] = blocks_face.Face(blocks_face.load(*key[:1], masked=key[1]))
+        P = blocks_face.load(*key[:1], masked=key[1])
+        P['col'] = {**P['col'], **s.get('tint', {})}
+        _FACES[key] = blocks_face.Face(P)
     return _FACES[key]
 
 

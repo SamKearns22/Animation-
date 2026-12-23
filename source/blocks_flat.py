@@ -110,6 +110,17 @@ def flat(who, f, p):
     T = B.Ry(p['turn'])
     F2 = dict(f, R=np.einsum('ij,njk->nik', T, f['R']), root=T @ (np.asarray(f['root'], float) - p['pivot']) * [1, 1, 1] + p['pivot'])
     J = B.joints(who, F2)
+    st = J['s'].get('stoop')
+    if st:                                                           # an older back: the chest leans forward a little and the head is held up in front of it
+        R = F2['R'] = np.array(F2['R'])
+        c = B.B['chest']
+        c0 = R[c].copy()
+        R[c] = c0 @ B.Rx(st)
+        R[B.B['abdomen']] = R[B.B['abdomen']] @ B.Rx(-st * .15)
+        for n in ('clavL', 'clavR'):
+            R[B.B[n]] = R[c] @ c0.T @ R[B.B[n]]
+        R[B.B['neck']] = R[B.B['neck']] @ B.Rx(st * 1.3)
+        J = B.joints(who, F2)
     s, k = J['s'], J['k']
     side = v in ('right', 'left')
     tip = 0. if side else TIP
@@ -169,8 +180,9 @@ def _flow(G, sd):
         return
     rot = lambda v, a: np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)])
     now = math.degrees(math.atan2((E - A) @ ax * out, -(E - A)[1]))       # how far out the upper arm already leans
-    a = rad(max(0., 11.5 - max(now, 0.)) * w) * out
-    b = rad(max(0., 11.5 - max(now, 0.)) * .2 * w) * out                 # the forearm hardly follows: it comes back in
+    lean = 11.5 + s.get('round', 0.)                                    # 'round': a big middle pushes the arms further out (degrees)
+    a = rad(max(0., lean - max(now, 0.)) * w) * out
+    b = rad(max(0., lean - max(now, 0.)) * .2 * w) * out                 # the forearm hardly follows: it comes back in
     E2 = A + rot(E - A, a)
     G['el' + sd], G['wr' + sd] = E2, E2 + rot(Wr - E, b)
 
@@ -479,6 +491,7 @@ def _bent(G, a, m, e, r=.05):
 def _legs(S, G, sides):
     s, k = G['s'], G['k']
     lk = .35 + .65 * s['limb']
+    th, sn = s.get('thighs', 1.), s.get('shins', 1.)                 # a build's own legs: thighs and shins thicker or thinner than its arms say
     for sd in sides:
         f = FAR if G['side'] and sd != G['near'] else 1
         H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
@@ -492,7 +505,11 @@ def _legs(S, G, sides):
         end = A - B.unit(A - K) * .012 * k
         path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
-        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1)
+        rr = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], r) * k * lk * (1 + (s.get('deep', 1.) - 1) * (1 - .5 * t) if G['side'] else 1) * np.interp(t, [0, .30, .62, 1], [th, th, sn, sn])
+        if th != 1 or sn != 1:
+            from scipy.ndimage import gaussian_filter1d
+            u = np.linspace(0, 1, 5 * len(t))                         # many small steps: a limb that tapers fast has one clean edge
+            path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), gaussian_filter1d(np.interp(u, t, rr), len(u) * .06, mode='nearest')
         m = S.tube(path, rr)
         if not boot:
             _hem(S, G, sd, m, path[-1], rr[-1])
@@ -710,7 +727,13 @@ def _torso(S, G):
         bk = [(-(_drape if s['wear'] == 'robe' else _w)(G, y)[2] * 1.0, y) for y in np.linspace(.455, .02, 13)]
         if s['wear'] == 'bomber':                                    # a padded front: one round line over chest and belly
             fr = _over(fr)
-        fr = [(.050, .492)] + fr + [(fr[-1][0] + .006, -.06 if hem < -.08 else -.03), (fr[-1][0] + .010 - 1.6 * gath(hem), hem)]
+        elif s['belly'] > .03:                                         # cloth hangs from a big belly's furthest point, it does not tuck back in under it
+            fr = [(.45 * a + .55 * b, y) for (a, y), (b, _) in zip(fr, _over(fr))] if s['sex'] == 'm' else fr
+            x0, y0 = max(q for q in fr if q[1] < .22)
+            fr = [(max(x, x0 - .30 * (y0 - y)) if y < y0 else x, y) for x, y in fr]
+            q = np.pad([x for x, _ in fr], 1, 'edge')
+            fr = [(float(q[i:i + 3] @ (.25, .5, .25)), y) for i, (_, y) in enumerate(fr)]
+        fr = [(.050, .492)] + fr + [(fr[-1][0] + (-.008 if s['belly'] > .03 and s['wear'] != 'bomber' else .006), -.06 if hem < -.08 else -.03), (fr[-1][0] + (-.014 if s['belly'] > .03 and s['wear'] != 'bomber' else .010) - 1.6 * gath(hem), hem)]
         bk = ([(-.060, .514), (-.082, .494)] if s.get('short') else [(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
@@ -1193,7 +1216,7 @@ SLEEVE = {'robe': [.046, .062, .060, .062, .066, .073, .080], 'bomber': [.046, .
 
 def _arm(S, G, sd):
     s, k = G['s'], G['k']
-    lk = .3 + .7 * s['limb']
+    lk = (.3 + .7 * s['limb']) * s.get('arms', 1.)
     far = G['side'] and sd != G['near']
     f = FAR if far else 1
     Sh, E, Wr = G['sh' + sd], G['el' + sd], G['wr' + sd]
@@ -1703,6 +1726,7 @@ def people():
         except ModuleNotFoundError as e:
             if e.name != f'blocks_dd_{m}':
                 raise
+    import blocks_shapes                                           # the builds and their plain clothes
 
 
 if not {'blocks_dd_b', 'blocks_dd_c'} & set(__import__('sys').modules):      # one of these was opened first and is only half read: blocks_dd_b calls people() at its end (c builds on b)

@@ -1202,7 +1202,7 @@ def uniform(top=212, w=58, v=372, jumper=(50, 36, 48), robe=(30, 28, 33), trim=(
 
 def load(name, house=None, masked=False):
     d = os.path.join(REFS, name); ns = {}
-    ns.update(suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
+    ns.update(os=os, REFS=REFS, suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
     P = ns['P']
     if house is not None:
         P['house'] = house
