@@ -11,3 +11,6 @@ Yes that would all be fine but please note I have a few different accounts worki
 
 Most of your points have been about cost tracking rather than cost reduction by making tools processes and information more intelligent and capable
 
+### 2026-12-23T21:50:11
+Y to all
+
