@@ -23,6 +23,8 @@
 6. Ending 1, the prompt, sent to Sam. The robots are V2's own drawings: ask Sam only if they look wrong beside the new people.
 
 ## Sam's words (the brief)
+- **23 Dec, to chat 5, on the arms: "Y for now."** Who carries on: this account, not the other one.
+- **23 Dec, 14:35, to chat 5: "Feel free to open multiple Opus High chats to speed up remaining work as I want to post Dumbsday tonight before 5pm."** So the Dumbsday part is split over parallel chats: notes/dumbsday-flat-plan.md.
 - **23 Dec, to chat 5: "Could you try drawing these characters with thinner lines?"** Three thicknesses drawn; **"Thinnest is superior by far."**
 - **23 Dec, to chat 5: "What needs to finish before you redo Dumbsday? Please could you write me a handover I can give to another account?"**
 - **23 Dec, to chat 4: "How many chats do you predict before you can redo Dumbsday?"** Answered: about 7 to 9 (arm seam and clip 1; body shapes 1 to 2; the moves 4 to 5; joining it up and the prompt 1), an estimate from chats 3 and 4, which each cost about 2.5 to 3% of a week, well over the table below. Offered as a question: 1. only what Dumbsday needs first (its heroes' builds, capes, their moves and fights), about 4 to 5 chats, the rest of the kit after; 2. the whole kit first. **Sam, 23 Dec: "1."** So after the arm seam, the clip and his Y: stages 5 and 6 cover only what Dumbsday V2 needs (its ten heroes' and Doom's builds, costumes and capes, and the moves and fights in V2's shots: list them from V2's notes, read only), then its prompt (Ending 1); the rest of stages 5 to 7 and the House of Commons chat come after.
