@@ -130,7 +130,7 @@ def both(at, pole='out'):
     return {'L': ((x - 15, y, z), pole), 'R': ((x + 15, y, z), pole)}
 
 
-def hold(y, half=136):
+def hold(y, half=132):
     """Both hands holding something up by its two top corners, elbows hanging down under them."""
     return {'L': ((-half, y, 150), 'down'), 'R': ((half, y, 150), 'down')}
 
@@ -192,7 +192,7 @@ def _flag_word(w, h, word='DICKHEAD'):
     return _ART[(w, h)]
 
 
-def fabric(state='open', word=False, wide=270, tall=318):
+def fabric(state='open', word=False, wide=262, tall=276):   # a real one laid flat is 0.31 x 0.40 m; the knit pulled taut between two hands: 0.40 x 0.42
     """Held by its two top corners. state: 'folded' (a flat folded pack) or 'open' (hanging). word: its front, turned to us."""
     def draw(p, img, cam, j, yaw):
         from PIL import Image

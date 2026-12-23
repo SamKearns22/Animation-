@@ -23,6 +23,8 @@ DRESS = {
     'santa': dict(glove=(250, 250, 248), shoe_style='santa boot'),
     'elf': dict(shoe_style='elf shoe', stripe=(200, 30, 40)),
     'mum3': dict(hood_fur=(214, 200, 184)),
+    'mum2': dict(scarf_c=((150, 34, 52), (232, 214, 186))),
+    'dad3': dict(scarf_c=((44, 62, 104), (206, 210, 220))),
     'dad1': dict(hood_fur=(150, 122, 92)),
     'kid1': dict(hat_c=((62, 92, 138), (44, 68, 106))),
     'kid3': dict(hat_c=((232, 142, 170), (190, 100, 130)), hood_fur=(230, 222, 212)),

@@ -29,9 +29,9 @@ Unmeasured share: about half (children, a man on a lap, a man shoving through a 
 | Queue: three mums, three dads in winter coats | KNOWN people (crowd pack); NEW winter coats, scarves, bobble hats | - | side on, shoved | cast | 1 | coplifting garments 1 each | |
 | Queue: five children | NEW: no child exists in the project; body kit stage 5 | - | own proportions, not small adults | cast | 1.7 | unmeasured | |
 | The grotto: platform, big red chair, tree, presents, hut, fake snow, roped queue, shopping centre behind | NEW place (places kit), one plan in metres | - | two directions: side on along the queue; front on at the chair | sets | 2 | coplifting sets 4 for two paintings | |
-| Big red chair | NEW prop | to look up; 1x | two people's weight on it | sets | 0.3 | unmeasured | |
-| Small wrapped present | NEW prop | to look up; 1x | passed hand to hand, torn open | cast | 0.3 | vetoed matchbox and match 0.15 each | |
-| Balaclava, folded then falling open, DICKHEAD in Union Jack capitals | NEW prop | to look up; 1x | cloth.py for the fall; the word flat to the lens and readable at phone size | cast | 1 | unmeasured | |
+| Big red chair | NEW prop, drawn in places_grotto.throne | santa throne; 1x | two people's weight on it | sets | 0.3 | unmeasured | |
+| Small wrapped present | NEW prop, drawn in patriot_christmas.gift | small present; 1x | passed hand to hand, torn open | cast | 0.3 | vetoed matchbox and match 0.15 each | |
+| Balaclava, folded then falling open, DICKHEAD in Union Jack capitals | NEW prop, drawn in patriot_christmas.fabric | balaclava held open; 1x | cloth.py for the fall; the word flat to the lens and readable at phone size | cast | 1 | unmeasured | |
 | Move: barging along the queue, each person knocked by his weight | NEW (moveplan; pounce.blow / moves.hit_react for the stagger) | - | contact and reaction; group out of step (unison.py) | moves | 2 | coplifting moves 7 for eight | |
 | Move: the leap onto Santa's lap, the landing, the oof | NEW (moveplan; sitting.Seat; touching) | - | two bodies in contact, chair and Santa give under him | learn | 3 | coplifting learn 6.9 for its set | |
 | Move: seated across a lap, talking, for the whole film | NEW pose | - | his weight on the thighs, Santa's hands somewhere believable | learn | 1.5 | unmeasured | |

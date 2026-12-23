@@ -1148,7 +1148,7 @@ EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 't
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
           'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
           'mystique', 'tactical', 'guards', 'bracers', 'stripes', 'rings') + (   # Dumbsday costumes (people_heroes.py, 18 Dec)
-          'santa suit', 'elf tunic', 'puffer', 'parka', 'overcoat', 'fur cuffs', 'elf sleeves', 'santa hat', 'elf hat',
+          'santa suit', 'elf tunic', 'puffer', 'parka', 'overcoat', 'winter scarf', 'fur cuffs', 'elf sleeves', 'santa hat', 'elf hat',
           'bobble hat')   # Christmas and winter (people_christmas.py, 23 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 

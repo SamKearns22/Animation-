@@ -4,7 +4,7 @@ from references/patriot-christmas/ (santa/, elf/). People-file extras, each in e
 
   TORSO  santa suit (white fur front, collar and hem, black belt, gold buckle), elf tunic (red and green halves swapped
          below the belt, pointed collar edged gold, jagged hem, name badge), puffer (quilted, zip), parka (fur-edged
-         hood lying back, zip flap, pockets), overcoat (wide lapels, buttons)
+         hood lying back, zip flap, pockets), overcoat (wide lapels, buttons), winter scarf (wound round, two ends; sp['scarf_c'])
   ARM    fur cuffs, elf sleeves (jagged end, black top showing below)
   HAT    santa hat (santa_hat.py's), elf hat (pointed, jagged brim, bell), bobble hat (rib cuff, pompom; sp['hat_c'])
   SHOES  shoe_style 'santa boot' (black shaft up the shin, white fur over its top), 'elf shoe' (curled toe, bell,
@@ -83,7 +83,7 @@ def santa_suit(img, p, sp, t):
     """The front: deep fur collar, fur down the opening, a fold each side of the belly, belt, buckle, fur hem."""
     sw, bottom, out, edge = _outline(sp)
     col = tuple(sp.get('jacket', RED))
-    fur(p, (0, 34), (0, bottom - 30), 27, 31, 5)
+    fur(p, (0, 34), (0, bottom - 30), 31, 36, 5)
     for sg in (-1, 1):
         p.line(open_curve([(sg * edge(300) * .8, bottom * .66), (sg * edge(300) * .62, bottom * .7), (sg * 60, bottom * .72)], 3), dk(col, .62), 2.0)
         p.line(open_curve([(sg * edge(120) * .74, 120), (sg * edge(180) * .7, 180), (sg * edge(200) * .74, 230)], 3), dk(col, .62), 1.8)
@@ -220,6 +220,26 @@ def overcoat(img, p, sp, t, back=False):
     for sg in (-1, 1):
         p.poly([(sg * 26, -8), (sg * 62, -10), (sg * 88, 40), (sg * 74, 66), (sg * 86, 78), (sg * 6, 196), (-sg * 2, 180)], lt(col, 10), INK, 2.0)
         p.line([(sg * 88, 40), (sg * 50, 62)], INK, 1.6)
+
+
+def winter_scarf(img, p, sp, t, back=False):
+    """A knitted scarf wound once round the neck, two ends hanging down one side of the front, stripes and a fringe."""
+    c, c2 = sp.get('scarf_c', ((150, 34, 52), (226, 206, 176)))
+    if not back:
+        for x0, x1, y1, tilt in ((18, 66, 306, 10), (-16, 30, 246, -4)):
+            q = lambda u, y: (x0 + (x1 - x0) * u + tilt * (y - 30) / 250, y)          # noqa: E731,B023
+            for k in range(6):                                                    # the fringe
+                a = q(.08 + .168 * k, y1 - 2)
+                p.line([a, (a[0] + 1.5 * (k % 2), y1 + 24)], dk(c, .8), 4.0)
+            p.poly([q(0, 26), q(1, 26), q(1, y1), q(0, y1)], c, INK, 2.0)
+            for y in (y1 - 26, y1 - 52):
+                p.poly([q(.02, y), q(.98, y), q(.98, y + 13), q(.02, y + 13)], c2, None)
+            for u in (.25, .5, .75):
+                p.line([q(u, 60), q(u, y1 - 58)], dk(c, .8), 1.4)
+    lo = 46 if not back else 34
+    p.poly(curve([(-54, -44), (-20, -34), (20, -34), (54, -44), (64, -10), (50, lo - 12), (0, lo), (-50, lo - 12), (-64, -10)], 4), c, INK, 2.2)
+    p.line(open_curve([(-60, -16), (-24, 4), (24, 6), (61, -8)], 4), dk(c, .66), 2.0)
+    p.line(open_curve([(-50, 14), (-10, 26), (30, 22), (52, 12)], 4), dk(c, .72), 1.6)
 
 
 # ================================================================================================ arms
@@ -443,6 +463,7 @@ def santa_beard(p, f, L, skin, bd, ink=True):
 
 TORSO = {'santa suit': (santa_suit, santa_back), 'elf tunic': (elf_tunic, elf_back),
          'puffer': (puffer, lambda i, p, s, t: puffer(i, p, s, t, True)), 'parka': (parka, lambda i, p, s, t: parka(i, p, s, t, True)),
+         'winter scarf': (winter_scarf, lambda i, p, s, t: winter_scarf(i, p, s, t, True)),
          'overcoat': (overcoat, lambda i, p, s, t: overcoat(i, p, s, t, True))}
 ARM = {'fur cuffs': fur_cuffs, 'elf sleeves': elf_sleeves}
 HAT = {'santa hat': santa_cap, 'elf hat': elf_hat, 'bobble hat': bobble_hat}

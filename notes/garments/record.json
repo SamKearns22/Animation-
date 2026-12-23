@@ -6,11 +6,19 @@
   "sheet": "notes/garments/doom-costume.jpg",
   "sheet_code": "48b24f9544db"
  },
+ "elf costume": {
+  "sheet": "notes/garments/elf-costume.jpg",
+  "sheet_code": "c6ec84efbd93"
+ },
  "real tie": {
   "date": "2026-12-17",
   "looked": "Beside the Savile Row four-in-hand and two open two-piece photos at full size: collar band round the neck above the jacket collar, points folding over the knot's top corners, tapering knot with dimple, blade widening fast then running behind the jacket button, no shirt under its tip; pocket welt added; Sam's Y 17 Dec",
   "looked_code": "68cfb69d1961",
   "sheet": "notes/garments/real-tie.jpg",
   "sheet_code": "68cfb69d1961"
+ },
+ "santa suit": {
+  "sheet": "notes/garments/santa-suit.jpg",
+  "sheet_code": "00c5bcafc4ab"
  }
 }

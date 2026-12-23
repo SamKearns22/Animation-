@@ -16,6 +16,7 @@ import sys
 
 TOL = 0.30                       # 30% either way: real things vary; anything further out looks wrong
 SIZES = {   # kind: (width m, height m), the face we usually see (UK where it matters). Length for long thin things.
+    'balaclava held open': (0.35, 0.40), 'santa throne': (1.2, 2.0), 'small present': (0.14, 0.12),   # The Patriot Christmas Special, 23 Dec
     'person': (0.45, 1.75), 'child': (0.3, 1.2),
     # weapons and kit (Prepper Minister, 25 Oct): a pistol crossbow with stock out ~72 cm long, limbs ~30 cm across
     # folded; an M134-style minigun ~80-90 cm; a Glock 17 18.6 x 13.8 cm; a 24-inch machete ~60 cm; a 2-litre bottle

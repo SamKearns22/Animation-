@@ -40,7 +40,7 @@ face: jaw_wide -, eye_size 0.03, lip_low ++, nose_wide +
 eyes: 60 40 30 | lips: 132 74 72 | brows: 30 22 20, width 3.6, thick 0.05
 rest smile: -0.4
 outfit: jumper 206 158 62, shirt 206 158 62, no tie, trousers 60 58 66, shoes 54 44 40
-extras: overcoat, scarf
+extras: overcoat, winter scarf
 
 # mum3: a mum in the queue (fifties, short grey hair, broad)
 body: 1.62 m, shoulders 156, head 66 x 94, neck 0.98, hem 530, build stout, arms 34, legs 1.02, woman
@@ -79,7 +79,7 @@ face: face_wide +, nose_long +
 eyes: 96 110 118 | lips: 188 122 114 | brows: 142 130 118, width 4.4, thick 0.06
 rest smile: -0.6
 outfit: jumper 122 116 112, shirt 122 116 112, no tie, trousers 58 58 66, shoes 48 40 38
-extras: overcoat, scarf
+extras: overcoat, winter scarf
 
 # kid1: a boy of about eight
 head: child 8, hair short
