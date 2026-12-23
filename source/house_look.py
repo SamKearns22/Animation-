@@ -148,12 +148,14 @@ def edges(a):
     lit *= ~ink
     # dark cloth on the same dark cloth (a pocket, a lapel, a hem): a pen line there cannot be told from the cloth, so whether it closed a shape changed
     # from picture to picture and the light edge twinkled (body kit, 23 Dec). The same colour just above the line: no light edge.
-    dark = (a @ np.array([0.299, 0.587, 0.114], np.float32)) < 0.2
+    lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    dark = lum < 0.2
     if (dark & (lit > 0)).any():
-        same = np.zeros((h, w), bool)
-        for dd in range(2, max(4, int(round(7 * k))) + 1):
-            same[dd:] |= np.abs(a[dd:] - a[:-dd]).max(2) < 0.035
-        lit[dark & same] = 0
+        same, low = np.zeros((h, w), bool), np.full((h, w), 9., np.float32)
+        for dd in range(1, max(4, int(round(7 * k))) + 1):             # up through a darker line to the same cloth again
+            low[dd:] = np.minimum(low[dd:], lum[:-dd])
+            same[dd:] |= (np.abs(a[dd:] - a[:-dd]).max(2) < 0.035) & (low[dd:] < lum[dd:] - 0.012)
+        lit[dark & nd.binary_dilation(same, iterations=int(round(2 * k)) + 1)] = 0      # and the soft pixels beside the line
     lit = nd.gaussian_filter(lit, 0.6 * k)
     return a + (1 - a) * (LOOK['light'] * lit[..., None])
 
