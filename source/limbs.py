@@ -268,6 +268,7 @@ def _fillet(img, x0, y0, arm, body_big, zone, fore, arm_fill, sleeve, ow, r, pb)
     rounded fillet (a closing of radius r, in pixels), and the outline is redrawn round the joined shape there. Only
     near the shoulder (`zone`), never round the forearm; a lifted arm gets the same small rounding in the armpit."""
     import cv2
+    from fastdisc import close_
     ow = max(2, int(round(ow)))
     r = max(3, int(round(r)))
     disk = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))   # noqa: E731
@@ -277,7 +278,7 @@ def _fillet(img, x0, y0, arm, body_big, zone, fore, arm_fill, sleeve, ow, r, pb)
     r = min(r, pb - 2)
     bob = cv2.dilate(body_big.astype(np.uint8), disk(max(1, ow // 2))) > 0
     Ub = (np.pad(arm, pb) | bob).astype(np.uint8)
-    C = cv2.morphologyEx(Ub, cv2.MORPH_CLOSE, disk(r))[pb:-pb, pb:-pb] > 0
+    C = close_(Ub, disk(r))[pb:-pb, pb:-pb] > 0
     body = body_big[pb:-pb, pb:-pb]
     body_out = bob[pb:-pb, pb:-pb]                                                # the body with its ink line
     U = (arm | body_out).astype(np.uint8)

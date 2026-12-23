@@ -1180,6 +1180,7 @@ def _knee_cloth(zb, pb, ob, ab, j, px):
     import cv2
     from scipy import ndimage
     import views as V
+    from fastdisc import close_
     o0 = ob == 0
     lab = np.where(ab[..., 6] > 0.5, 1, np.where(ab[..., 6] < -0.5, 2, 3))
     lab[~o0] = 0
@@ -1203,7 +1204,7 @@ def _knee_cloth(zb, pb, ob, ab, j, px):
         x0_, x1_ = max(0, xs.min() - pad), min(L.shape[1], xs.max() + pad + 1)
         Lb = L[y0_:y1_, x0_:x1_]
         disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
-        Cb = cv2.morphologyEx(np.pad(Lb, r + 1).astype(np.uint8), cv2.MORPH_CLOSE, disc)[r + 1:-r - 1, r + 1:-r - 1] > 0
+        Cb = close_(np.pad(Lb, r + 1).astype(np.uint8), disc)[r + 1:-r - 1, r + 1:-r - 1] > 0
         add = np.zeros_like(L)
         add[y0_:y1_, x0_:x1_] = Cb & ~Lb
         if not add.any():

@@ -442,6 +442,7 @@ def patriot_jacket(p, view, sp):
 
 
 POPPY, POPPY_D, LEAF = (206, 32, 36), (150, 20, 26), (52, 110, 52)
+limbs.KEEP_OVER.update({POPPY, LEAF})     # an arm across his chest is in front of the poppy (Patriot Christmas chat 6)
 
 
 def poppy(p, x, y, r=24.0):

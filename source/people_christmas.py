@@ -201,9 +201,22 @@ def parka(img, p, sp, t, back=False):
     ax = min(104.0, sw * .68)
     o = curve([(-36, -16), (-ax * .8, -20), (-ax, 8), (-ax * .72, 44), (-26, 66), (0, 58), (26, 66), (ax * .72, 44), (ax, 8), (ax * .8, -20), (36, -16), (0, 12)], 4) if not back else \
         curve([(-ax * .8, -20), (0, -30), (ax * .8, -20), (ax, 20), (ax * .7, 96), (0, 124), (-ax * .7, 96), (-ax, 20)], 4)
-    p.poly(o, furc, INK, 2.0)
-    cy = 10 if not back else 40
-    p.poly([(x * .74, cy + (y - cy) * .7) for x, y in o], dk(col, .8), INK, 1.4)
+    cy = 10 if not back else 40                             # real hood fur is wide and shaggy (references/garments/winter-coats, 23 Dec):
+    n = len(o)                                              # tufts of uneven length all round, a few hairs lying in it
+    out_ = []
+    for i, (x, y) in enumerate(o):
+        a, b = o[i - 1], o[(i + 1) % n]
+        L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+        nx, ny = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+        if nx * x + ny * (y - cy) < 0:
+            nx, ny = -nx, -ny
+        h = (6.0 + 3.0 * math.sin(i * 2.3)) if i % 2 else .5
+        out_.append((x * 1.07 + nx * h, y + (y - cy) * .10 + ny * h))
+    p.poly(curve(out_, 3), furc, INK, 2.0)
+    for i in range(1, n, 3):
+        (x, y), (u, v) = o[i], out_[i]
+        p.line([(x * .86, cy + (y - cy) * .84), (u * .5 + x * .5, v * .5 + y * .5)], dk(furc, .74), 1.6)
+    p.poly([(x * .70, cy + (y - cy) * .62) for x, y in o], dk(col, .8), INK, 1.4)
 
 
 def overcoat(img, p, sp, t, back=False):
@@ -252,6 +265,83 @@ def fur_cuffs(p, sh, el, wr, w, side, sp):
     if math.dist(el, wr) < 30:
         return
     fur(p, _along(el, wr, .76), _along(el, wr, 1.0), w * 1.16, w * 1.16, 3.5)
+
+
+def _sleeve_path(sh, el, wr, u0, step=5.0):
+    """The middle of the sleeve from u0 of the upper arm to the wrist, its elbow rounded; with the way across it at each point."""
+    import numpy as np
+    a = _along(sh, el, u0)
+    raw = []
+    for p0, p1 in ((a, el), (el, wr)):
+        k = max(1, int(math.dist(p0, p1) / step))
+        raw += [_along(p0, p1, i / k) for i in range(k)]
+    raw = np.array(raw + [wr], float)
+    m = min(6, max(0, len(raw) // 4))
+    if m:
+        pad = np.concatenate([raw[:1] * 2 - raw[1:m + 1][::-1], raw, raw[-1:] * 2 - raw[-m - 1:-1][::-1]])
+        raw = np.array([pad[i:i + 2 * m + 1].mean(0) for i in range(len(raw))])
+    d = np.gradient(raw, axis=0)
+    d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]
+    return raw, np.stack([-d[:, 1], d[:, 0]], 1)
+
+
+def _coat_colour(sp):
+    return V.sleeve_colour(sp, None) if hasattr(V, 'sleeve_colour') else tuple(sp.get('jacket', (60, 80, 120)))
+
+
+def puffer_sleeve(p, sh, el, wr, w, side, sp):
+    """A puffer's sleeve is quilted like its body: padded rings down the arm, fatter than a plain sleeve, an elastic cuff (the photo
+    references/garments/winter-coats/6-puffer-back.jpg; before, 23 Dec, the sleeves were smooth and read as a thin jacket)."""
+    if math.dist(sh, el) + math.dist(el, wr) < 70:
+        return
+    q, nv = _sleeve_path(sh, el, wr, .30)
+    n = len(q)
+    if n < 8:
+        return
+    rings = max(2, round(5.0 * n / 46))
+    col = _coat_colour(sp)
+    end = n - max(2, round(14 / 5))
+    half = []
+    for i in range(end):
+        v = i / (end - 1) * rings
+        puff = abs(math.sin(math.pi * v)) ** .6
+        half.append(w * (1.0 + .06 * min(1.0, i / 6) - .10 * i / end + .20 * puff * min(1.0, i / 6)))
+    import numpy as np
+    way = np.unwrap(np.arctan2(nv[:, 1], nv[:, 0]))
+    bend = np.convolve(np.gradient(way), np.ones(5) / 5, mode='same') / np.maximum(1e-6, np.hypot(*np.gradient(q, axis=0).T))
+    inner = lambda i, sg: min(half[i], .92 / (sg * bend[i])) if sg * bend[i] > 1e-6 else half[i]     # inside the elbow the rings press flat  # noqa: E731
+    A = [tuple(q[i] + nv[i] * inner(i, 1)) for i in range(end)]
+    Z = [tuple(q[i] - nv[i] * inner(i, -1)) for i in range(end)]
+    cuff = [tuple(q[end - 2] + nv[end - 2] * w * .86), tuple(q[-1] + nv[-1] * w * .82), tuple(q[-1] - nv[-1] * w * .82), tuple(q[end - 2] - nv[end - 2] * w * .86)]
+    p.ell(*q[-1], w * .84, w * .84, dk(col, .74), INK, 2.0)   # over the plain sleeve's round end, under the hand
+    p.poly(cuff, dk(col, .74), INK, 2.0)
+    cut = [min(end - 1, round(k / rings * (end - 1))) for k in range(rings + 1)]
+    for k, (i, m) in enumerate(zip(cut, cut[1:])):          # ring by ring, shoulder to wrist: a nearer ring covers the last one, so a
+        seam = []                                           # bent elbow never tangles its own outline
+        for at in (i, m):
+            d = q[min(end - 1, at + 1)] - q[max(0, at - 1)]
+            seam.append(open_curve([A[at], tuple(q[at] + d / (math.hypot(*d) or 1.0) * 5), Z[at]], 4))
+        p.poly(A[i:m + 1] + seam[1] + Z[i:m + 1][::-1] + seam[0][::-1], col, None)
+        for e in (A, Z):
+            p.line(e[i:m + 1], INK, 2.4)
+        if k:
+            p.line(seam[0], dk(col, .62), 2.0)
+    p.line(seam[1], INK, 2.0)
+
+
+def coat_cuff(p, sh, el, wr, w, side, sp):
+    """A winter coat's sleeve end: a turned edge and a strap with a button, on the sleeve as it is (never wider than it)."""
+    L = math.dist(el, wr)
+    if L < 95:                                              # pointing at us: the hand covers it
+        return
+    col = _coat_colour(sp)
+    nx, ny = -(wr[1] - el[1]) / L, (wr[0] - el[0]) / L
+    at = lambda u, h: (el[0] + (wr[0] - el[0]) * u + nx * h, el[1] + (wr[1] - el[1]) * u + ny * h)          # noqa: E731
+    p.line([at(.80, w * .66), at(.80, -w * .66)], dk(col, .6), 2.0)
+    p.ell(*at(.89, w * .30), 5, 5, dk(col, .5), INK, 1.0)
+
+
+SLEEVE = {'puffer': puffer_sleeve, 'parka': coat_cuff, 'overcoat': coat_cuff}      # a coat's own sleeves (people.arm_pieces)
 
 
 def elf_sleeves(p, sh, el, wr, w, side, sp):

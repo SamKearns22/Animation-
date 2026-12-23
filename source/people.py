@@ -1069,7 +1069,10 @@ def _hero_extras():
 def arm_pieces(p, sh, el, wr, w, side, sp):
     """The look's arm pieces (people_heroes.ARM: bracers, stripes, rings), in the order the people file names them."""
     ex = _extras()
+    from people_christmas import SLEEVE                   # a winter coat's sleeves come with the coat
     for e in sp.get('kit_extras', ()):
+        if e in SLEEVE:
+            SLEEVE[e](p, sh, el, wr, w, side, sp)
         if ex.get(e, ('',))[0] == 'arm':
             ex[e][1](p, sh, el, wr, w, side, sp)
 

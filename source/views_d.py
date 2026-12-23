@@ -1351,6 +1351,22 @@ def _own(before, sp, p, x0, y0):
     return mine
 
 
+def _worn_over(px):
+    """Where the picture shows something worn over the clothes (limbs.KEEP_OVER's colours), with its ink lines and small dark
+    marks (Patriot Christmas chat 6, 23 Dec: The Patriot's poppy came back over his own arm folded across it)."""
+    import limbs
+    from scipy import ndimage as ND_
+    m = np.zeros(px.shape[:2], bool)
+    for c in limbs.KEEP_OVER:
+        m |= np.abs(px[..., :3].astype(int) - np.array(c)).sum(-1) < 60
+    if not m.any():
+        return m
+    m = ND_.binary_dilation(m, iterations=4)
+    holes, n = ND_.label(~m)
+    size = np.bincount(holes.ravel(), minlength=n + 1)
+    return m | ((size < 1500) & (np.arange(n + 1) > 0))[holes]
+
+
 def _neck_restore(img, keep, sp, p=None):
     """Put back what the arms painted over inside the neck's disc, where it was not the sleeve's own cloth."""
     x0, y0, x1, y1, c, r, before = keep
@@ -1369,6 +1385,7 @@ def _neck_restore(img, keep, sp, p=None):
         if col is not None:
             hand |= np.abs(now[..., :3].astype(int) - np.array(col[:3])).sum(-1) < 30
     back &= ~(hand & (yy > c[1] + 0.25 * r))      # (below the collar only: a bare arm over the collar still goes back)
+    back &= ~(_worn_over(before) & (yy > c[1] + 0.25 * r))   # nor a badge or a flower on the chest: the arm is in front of it
     if p is not None and back.any():              # Coplifting chat 15 (Sam, 8 Dec: "a shoulder with a chunk missing"):
         back &= _own(before, sp, p, x0, y0)       # only HER neck and collar come back, never the room behind her (a
     #                                               raised arm's top inside the disc was cut back to the oven behind)
