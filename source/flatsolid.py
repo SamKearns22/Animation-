@@ -93,14 +93,16 @@ def bands(G, d):
 
 def _along(px, line, z):
     """The depth of each dot (metres in the picture) by the nearest place on a bent line."""
-    best = np.full(len(px), 1e9)
-    out = np.zeros(len(px))
+    px = np.asarray(px, np.float32)
+    best = np.full(len(px), 1e9, np.float32)
+    out = np.zeros(len(px), np.float32)
     for a, b, za, zb in zip(line, line[1:], z, z[1:]):
         v = b - a
         t = np.clip(((px - a) @ v) / max(1e-9, v @ v), 0, 1)
-        q = np.linalg.norm(px - a - t[:, None] * v, axis=1)
+        q = np.hypot(px[:, 0] - np.float32(a[0]) - t * np.float32(v[0]), px[:, 1] - np.float32(a[1]) - t * np.float32(v[1]))
         m = q < best
-        best[m], out[m] = q[m], (za + (zb - za) * t)[m]
+        best = np.where(m, q, best)
+        out = np.where(m, za + (zb - za) * t, out)
     return out
 
 

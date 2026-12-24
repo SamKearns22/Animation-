@@ -362,14 +362,16 @@ def _give_way(img, before, near, far):
     zb = depths_of(img)
     if zb is None:
         return
-    bb = ImageChops.difference(img.convert('RGB'), before.convert('RGB')).getbbox()
+    import cv2
+    df = ImageChops.difference(img.convert('RGB'), before.convert('RGB'))
+    bb = df.getbbox()
     if bb is None:
         return
-    a, b = np.asarray(img.crop(bb)).copy(), np.asarray(before.crop(bb))
-    ch = (a != b).any(-1)
+    ch = cv2.inRange(np.asarray(df.crop(bb)), (0, 0, 0), (0, 0, 0)) == 0
     z = zb[bb[1]:bb[3], bb[0]:bb[2]]
     lose = ch & (near > z + NEAR_TOL)
     if lose.any():
+        a, b = np.asarray(img.crop(bb)).copy(), np.asarray(before.crop(bb))
         a[lose] = b[lose]
         img.paste(Image.fromarray(a, img.mode), bb[:2])
     z[ch & ~lose] = far
@@ -988,7 +990,7 @@ def side_door(S, G):
 
 def side_done(S, G):
     ASIDE[0][:] = [q for q in ASIDE[0] if q['G']['who'] != G['who'] or q['S'] is S]          # the same person drawn again (on black, then on white): once
-    ASIDE[0].append(dict(S=S, G=G, lab=S.lab, names=S.names))
+    ASIDE[0].append(dict(S=S, G=G, lab=S.labels(), names=S.names))
     S.lab = None
 
 

@@ -190,6 +190,14 @@ def _legs_cells(PP, sp0, yaw, on):
 V7_COMMIT = '3844e0a9'                   # GTA shot 4 version 7 as Sam saw it (21 Nov, chat 22; stills in sam-v7/)
 
 
+def have(sha):
+    """An old version of the project (its full 40-letter name) fetched when this machine's short copy lacks it (24 Dec: two tests were red on every fresh machine for that alone)."""
+    import subprocess
+    if subprocess.run(['git', 'cat-file', '-e', sha + '^{commit}'], cwd=HERE, capture_output=True).returncode:
+        subprocess.run(['git', 'fetch', '-q', '--depth', '1', 'origin', sha], cwd=HERE, capture_output=True, timeout=300)
+    return sha
+
+
 def _as_seen(commit, code, now, timeout=900):
     """Run `code` on a film exactly as Sam saw it: every source file from `commit` (the film's own timing, poses and
     kit as they were), with only the check under test taken from today (`now`: {name in the old copy: today's file}).

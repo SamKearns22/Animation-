@@ -343,7 +343,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         if follow:
             S.follow()
         FL.person(S, G)
-        parts[:] = (S.lab[:h, :w], S.names) if follow else ()
+        parts[:] = (S.labels(), S.names, S.lab) if follow else ()
         return S.im
     if clear:                                                           # alone on a clear page: what differs from a colour nobody wears, close to the ink's own so that no edge carries a rim of it
         bg = np.zeros((h * ss, w * ss, 3), np.uint8) + np.array(np.array(B.INK) + 2, np.uint8)
@@ -355,12 +355,14 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     trim = (bx[0] - x0, bx[1] - y0, bx[2] - x0, bx[3] - y0)
     if follow:
         import flatsolid
-        lab, names = parts
+        lab, names, small = parts
         t = lambda q: q[trim[1]:trim[3], trim[0]:trim[2]]
         if rec:
             cover.flat_person(img, name, d, G, t(lab), names, np.dstack([t(c), np.full(t(c).shape[:2], 255, np.uint8)]), bx, X * k_, Y * k_, ppm * k_)
         if zb is not None and d is not None and not clear:              # nearer things already there stay in front of him, dot by dot
-            near, far = flatsolid.zmap(G, lab, names, lambda xs, ys: np.stack([at[0] + (xs + .5 - w / 2) / ppm, at[1] - (ys + .5 - h / 2) / ppm], 1), d)
+            near, far = (cv2.resize(q, (small.shape[1] * 2, small.shape[0] * 2), interpolation=cv2.INTER_NEAREST) for q in
+                         flatsolid.zmap(G, small, names, lambda xs, ys: np.stack([at[0] + (2 * xs + 1 - w / 2) / ppm, at[1] - (2 * ys + 1 - h / 2) / ppm], 1), d))
+            near, far = (np.pad(q, ((0, max(0, h - q.shape[0])), (0, max(0, w - q.shape[1]))), mode='edge')[:h, :w] for q in (near, far))
             z = zb[bx[1]:bx[3], bx[0]:bx[2]]
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
             z[win] = t(far)[win]

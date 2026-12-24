@@ -362,15 +362,21 @@ class Sheet:
     lab = None                                                          # follow(): which part of a person painted each finished dot (flatsolid.py)
 
     def follow(self):
-        self.lab, self.names = np.zeros(self.im[self.ss // 2::self.ss, self.ss // 2::self.ss].shape[:2], np.uint8), []
-        self._was = self.im[self.ss // 2::self.ss, self.ss // 2::self.ss].copy()
+        self._was = np.ascontiguousarray(self.im[self.ss::2 * self.ss, self.ss::2 * self.ss])       # every second finished dot is enough, four times as fast
+        self.lab, self.names = np.zeros(self._was.shape[:2], np.uint8), []
+
+    def labels(self):
+        """lab for every finished dot."""
+        h, w = self.H // self.ss, self.W // self.ss
+        a = np.repeat(np.repeat(self.lab, 2, 0), 2, 1)
+        return np.pad(a, ((0, max(0, h - a.shape[0])), (0, max(0, w - a.shape[1]))), mode='edge')[:h, :w]
 
     def did(self, name):
         """Everything painted since the last call belongs to `name` ('body', 'legs', 'armL', 'head' ...). Nothing at all unless follow() was called."""
         if self.lab is None:
             return
-        now = self.im[self.ss // 2::self.ss, self.ss // 2::self.ss]
-        ch = (now != self._was).any(-1)
+        now = np.ascontiguousarray(self.im[self.ss::2 * self.ss, self.ss::2 * self.ss])
+        ch = cv2.inRange(cv2.absdiff(now, self._was), (0, 0, 0), (0, 0, 0)) == 0
         if name not in self.names:
             self.names.append(name)
         self.lab[ch] = self.names.index(name) + 1
