@@ -31,3 +31,7 @@ Okay well go through our kits and make sure that 3D isn't infiltrating our style
 ### 2026-12-24T22:07:00
 Tiny ear weird beard
 
+### 2026-12-24T22:10:02
+The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
