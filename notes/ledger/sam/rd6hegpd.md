@@ -19,3 +19,6 @@ Strips ran out of time?
 ### 2026-12-24T11:21:48
 Please pass over to final now -- no animatic required
 
+### 2026-12-24T11:32:05
+Oof.
+
