@@ -24,9 +24,9 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
                                        in the plan's metres); each view draws them through its own camera
     people: judge 3.571, brand 2.5     where the view's people stand (metres from the lens): pieces nearer than all of
                                        them draw over them, between: the middle layer, the rest behind
-    ready: office                      (under ## plan) a whole furnished room from story/ready-places.txt, drawn true from every
-                                       camera; `without: the plant; the bin` leaves pieces out. The shared furniture, each at its
-                                       real size: the top of places_furniture.py
+    ready: office                      (under ## plan) a whole furnished room, or a street, from story/ready-places.txt, drawn true
+                                       from every camera; `without: the plant; the bin` leaves pieces out. The shared furniture, each
+                                       at its real size: the top of places_furniture.py; streets: places_street.py
     KIND: x -3.36 to 3.36, z 0 to 6.6, depth 6, step 0.48, seed 3 (the panelled wall)
           x, z: the front face's left to right and bottom to top (metres); depth: metres from the lens;
           at X Z: a point piece; look NAME: one of the kind's house looks (its trim); detail K: the trim at K of its
@@ -560,7 +560,7 @@ def turned_order(ps, actors=()):
         for j in range(i + 1, n):
             s = _behind(boxes[i], boxes[j], o)
             ri, rj = kinds[i] in _ROOMS, kinds[j] in _ROOMS
-            if ri != rj and _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j]):
+            if ri != rj and (kinds[i if ri else j] in _GROUND or _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j])):
                 s = 1 if ri else -1                    # Coplifting chat 4: a room before what stands in it (a sign
             oi, oj = kinds[i] in _OPENINGS, kinds[j] in _OPENINGS
             if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
@@ -620,7 +620,8 @@ def _nudged(a, b, o, most=.3):
     return _behind(a, b, o)
 
 
-_ROOMS = {'plan room', 'room', 'dressed room'}
+_ROOMS = {'plan room', 'room', 'dressed room', 'street'}
+_GROUND = {'street'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
 _LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
 

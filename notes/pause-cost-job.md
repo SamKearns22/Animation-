@@ -56,9 +56,12 @@ Need a change in another chat's file: send that chat one short message, do not m
 - **Measured and written up (24 Dec, chat session_01J1JB7YtgtiVi8q4Yopo2ML).** Nothing in how chats behave has changed yet: the hook edit was refused, see "Waiting".
 - **Done:** `source/stepcost.py` no longer counts the app's own copies of tool answers as "our hooks" (on this chat 12.8% before, 0.2% after; its test passes). Older ledger rows keep the
   high figure: their transcripts are gone.
+- **Taken out:** the "routine words" warning in stepcost.py (Sam's Y of 29 Nov, R16 C3). Nothing had called it for some time (found by the remaining-checks chat, looked up here); its last copy
+  is in commit b897e75. The remaining-checks chat asks Sam about the model guard and the note-step counter; not asked again here.
 - **Waiting, 1: the hook edit.** The permission check refused a change to `.claude/hooks` (Self-Modification). The whole change is `notes/patches/pause-cost-hooks.patch`, NOT applied; it
-  passes the guard's own test on a copy. It does three things: the right prices in costwatch.py; nothing about cost or length is shown to Sam any more (his 26 Nov rule); a chat opened by
-  another is told not to message its opener when done (chainguard.py `opening`), unless the opener asks for something back. Apply it only on Sam's yes.
+  passes the guard's own test on a copy. Today's cost watch also told the remaining-checks chat to stop at step 39, at 1.5% of a 4% job, against the rulebook's 100 to 150 steps. It does three things: the right prices in costwatch.py; nothing about cost or length is shown to Sam any more (his 26 Nov rule); a chat opened by
+  another is told not to message its opener when done (chainguard.py `opening`), unless the opener asks for something back. Sam allowed that one command on 24 Dec; the check refused it again (Auto-Mode Bypass), nothing was changed. His permission was for one run
+  of that exact command in this chat: do not try it another way or in another chat without asking him.
 - **Waiting, 2: Sam's Y or N** to letting a long chat finish a short job on its own problem (rule 85 makes it hand over). Y: `SAME_PROBLEM_HERE = True` in the patched costwatch.py, and the
   sentence "Back after more than an hour ..." in the rulebook's "Fresh chats and the handover" changed to match.
 - **Waiting, 3: Sam's Y or N** to chats waking themselves while they wait for him. His rule today is "No scheduled check-ins unless I ask", and the permission check refused it in the test chat.

@@ -52,3 +52,11 @@ radiator: references/props/rooms/radiator-panel.jpg; references/props/rooms/radi
 wall clock: references/props/rooms/wall-clock.jpg
 pot plant: references/props/rooms/pot-plant-aspidistra.jpg; references/props/rooms/pot-plant-monstera.jpg
 pendant lamp: references/props/rooms/pendant-lamp-enamel.jpg
+
+# Streets (places and props job, 24 Dec: source/places_street.py)
+street: references/props/street/terrace.jpg; references/props/street/shops.jpg
+terrace: references/props/street/terrace.jpg
+shop row: references/props/street/shops.jpg
+parked car: references/props/street/car.jpg; references/props/street/terrace.jpg
+street lamp: references/props/street/shops.jpg; references/props/street/terrace.jpg
+street tree: references/ad-vanced-notice/street-uptown-winter.jpg

@@ -155,10 +155,15 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
   runs in pre-flight for any film that uses a mount, before every animatic.
 
 ## One set, one plan, real contact (Sam, 19 Oct: Poker Mon)
-- **Each location is built once from the plan, and every shot is a camera on it** (in 3D only when film-quality rule 39 says so, otherwise one flat painting per camera; Sam, 27 Oct) (`poker_mon_room.render` with a `Cam3`):
-  close-ups, reverse angles and the wide shot all draw the same room, furniture, people and props. Never redraw a
-  place or its props by hand for one shot (Poker Mon's close shots had a few hand-placed props while the wide shot
-  had its own list, so the table emptied between cuts).
+- **One road to a place: the film's places file** (`story/NAME-places.txt`; places and props job, 24 Dec). Never a blank wall, floor or sky:
+  1. Start from a furnished place: `ready: office` | grand office | living room | meeting room | waiting room | street | high street, under `## plan`
+     (`story/ready-places.txt`: their pieces, and cameras to copy).
+  2. Make it the film's own: its colours, `without:` what it would not have, pieces of its own at their real size (the words: top of
+     `source/places_furniture.py` indoors, `source/places_street.py` outdoors; every other kind: `source/places.py`).
+  3. No such piece? Draw it there as a new kind, from a real photo listed in `references/props.txt`, so the next film has it too.
+  Every shot is a camera on that one plan: close-ups, reverse angles and the wide shot show the same room, furniture and props. Never redraw a place or its
+  props by hand for one shot (Poker Mon's table emptied between cuts). The camera may stand inside a wall or a row of houses: that one is taken away.
+  3D (`source/sets.py`, most older films) only when film-quality rule 39 says so, and Sam is told which shot and why first.
 - **People lying down, or seen from a high camera: `source/lying.py`** (Build list item 12, 25 Oct; Poker Mon note 80):
   never a flat drawing laid on its side. `lie(sp, pose, x, z, yaw)` gives a body resting on the floor or table (poses
   'face_down', 'back', 'side', 'slump'), `draw` draws it through the set's camera as one body (one outline, flat
@@ -178,9 +183,8 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
   below its surface (rule 78). Every held prop reads from every view it is seen in: never across the back.
 - **The plan and the set (rules 1, 2, 3, 5; 25 Oct):** the film's `PLAN` (rooms, openings, things,
   people, cameras in metres; `source/plan.py` checks it and `python3 source/plan.py FILM sketch OUT.jpg` draws it) is
-  the one source for every shot. The shared set code (`source/sets.py`: the camera, the house style's shapes) draws
-  each room with the real next room through every doorway and window (`sets.house`, the portal; an opening onto the
-  outside names what it shows, `to=`). Before
+  the one source for every shot. In a 3D set (`source/sets.py`) each room is drawn with the real next room through every
+  doorway and window (`sets.house`, the portal; an opening onto the outside names what it shows, `to=`). Before
   building any place, `BENCHMARK` lists the 8-10 things that make it recognisable and how ours has each
   (`python3 source/benchmark.py FILM OUT.jpg`: our picture beside Sam's references).
 
