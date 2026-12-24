@@ -16,3 +16,6 @@ Continue all work
 
 Any other outstanding work in the project, reserve jobs
 
+### 2026-12-24T21:42:14
+1. The beck and collar and face shape don't seem to match our usual kits.
+
