@@ -28,3 +28,6 @@ Was this not already the case? All our kits are based on flat 2D style except wh
 ### 2026-12-24T21:53:36
 Okay well go through our kits and make sure that 3D isn't infiltrating our style without express need for an approved shot or situation (such as the car chase scene in Grand Theft Autism)
 
+### 2026-12-24T22:07:00
+Tiny ear weird beard
+
