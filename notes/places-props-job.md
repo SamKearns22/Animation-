@@ -46,7 +46,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand (24 Dec, 12:35, chat session_01J1JB7YdGSumKrMVqoNGc6k; stopped by the cost guard's red limit, handed on)
-**Built and on the main line:** `source/places_furniture.py` (24 shared pieces), `story/ready-places.txt` (five furnished rooms), and in `source/places.py`: `ready: office` and
+**Built and on the main line:** `source/places_furniture.py` (22 shared pieces), `story/ready-places.txt` (five furnished rooms), and in `source/places.py`: `ready: office` and
 `without: the plant; the bin` under `## plan` (without only removes pieces listed above it), pieces placed by their middle and the way they face at their real size, the order of furniture that
 overlaps a little, rugs and sunlight under everything, and the still set kept as one picture (`_kept_back`: 0.27-0.47 s down to 0.06-0.08 s a drawing, same picture dot for dot in five views; not
 where a moving piece such as Coplifting's shop front comes first).
