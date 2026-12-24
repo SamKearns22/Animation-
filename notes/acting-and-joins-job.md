@@ -1,0 +1,57 @@
+# Acting and joins (tool job; Sam's Y, 24 Dec 2026): eyes, reactions and cuts put right before anything is drawn
+
+## Sam's words
+- 24 Dec: "Yyy" to "a way to catch weak acting and rough joins between shots before Sam sees them", then "Start the acting and joins job."
+- 24 Dec: "this current job should comprehensively cover a broad sweep of films not just the most recent in order to get a good picture of where we are with acting (it's already better since 5.6 came into effect)"
+
+## What his notes say (70 notes, 17 films, October to 24 Dec; each one: notes/learn/acting-joins/notes.tsv)
+| Kind | Notes | Films | What held it before | Now |
+|---|---|---|---|---|
+| Too little: nobody reacts, a flat face, stock still | 28 | 15 | the acting set (4 Dec) gives the feelings; nothing said when one was not used | a line with no feeling, a listener or a silent shot with nothing written is a fault in the plan |
+| Too much, or the wrong feeling | 16 | 10 | sizes capped in the acting set (4 and 17 Dec): uncanny notes stopped after Coplifting (10 Dec) | nothing new; taste stays Sam's |
+| Eyes on the wrong thing or on nobody | 13 | 11 | filmkit.eyeline: each film had to log its own looks, and most never did | the eyes find whoever speaks by themselves (playing.minds) |
+| Joins: a pose that jumps, somebody gone or there at once | 13 | 8 | a cut check that no film ever ran (gone in the 24 Dec clear-out) | changes carry over the cut (playing.over_the_cut); what is left is a fault in the plan |
+
+- Since 5.6 (22 Dec): Dumbsday V2 one acting note, Patriot Christmas six (three were joins, one the eyes), against 13 on The Patriots 5. Two films only: a good sign, not proof.
+- **Why they came back:** eyes and joins were each left to every film to do by hand. A film that forgot had no tool to notice.
+
+## Measured on the drawings themselves (24 Dec; a picture a second, who is where, faces and hands)
+| Film | Speaker's eyes on the other person | A talking face changes (seconds in 100) | Talking hands move | Listeners who did nothing through a line |
+|---|---|---|---|---|
+| Milburn (Sam, 30 Nov: "the minimum standard") | 7 of 21 (the rest at us, meant) | 12 | 17 | 3 of 10 |
+| The Patriots 3 (Sam, 29 Nov: the energy he wants) | 15 of 29 | 32 | 57 | 2 of 11 |
+| Patriot Christmas, animatic 1 | 24 of 45 | 63 | 35 | 3 of 18 |
+| Patriot Christmas now | 54 of 59 | 56 | 36 | 4 of 19 |
+Not measured this way (time): the other 13 films with notes. The numbers say how much moves, never whether it is right.
+
+## Tried on the versions Sam gave notes on
+- **Joins** (`playing.cuts` on Patriot Christmas's animatics 1, 2 and 3, 33 joins): his notes 26 and 28 (9 to 10, 10 to 11) read 59 to 74 cm; every other join at most 18 cm but one, 7 to 8, 62 cm in all three, which he never named.
+- **Patriot Christmas as it stands (24 Dec) still has two:** 7 to 8 (62 cm: side-on with the present, then square to us) and 11 to 12 (48 cm: square to us, then side-on). Looked at: real. Asked Sam.
+- **Eyes** (note 19): The Patriot's eyes on Santa 18 of 83 seconds in animatic 1, 88 of 97 now; Santa's on him 75 of 83.
+- **One short scene, one thing wrong at a time:** `python3 notes/learn/acting-joins/run.py`: 12 of 12 told right, nothing false on the clean one. An arm change that jumped 47 cm at the cut carries over with no jump.
+- **Tried and left out:** a fault for a long line said with a still body. Milburn, the film he calls the standard, does it in 2 of its 5 long lines.
+- The Patriots 3 (another way of drawing people, 11 lines on 5 of 8 joins) was not looked at: do not read `playing.cuts` on a finished film as a list of faults without looking.
+
+## What it cannot do
+- Say whether the feeling chosen is the right one for the line, or funny: that is the beat sheet and looking.
+- Films with their own drawing code: told only after their animatic (the JOIN lines film_engine prints, free), and only pose jumps. The House of Commons has its own maker, so not even that until it moves over.
+- Not yet used on a new film: the first one written as a plan is the real proof.
+
+## Notes
+| # | what | Sam's words | why it got through | kind |
+|---|---|---|---|---|
+| 1 | the sweep | "comprehensively cover a broad sweep of films not just the most recent" (24 Dec) | I had begun from Patriot Christmas alone | done: 70 notes, 17 films |
+
+## Found on the way
+- `source/branches.py`: out of time, its fetch was killed and left a lock, so every later look at the branches failed for the whole chat, and `scan` said "none". Now it stops cleanly and says COULD NOT FETCH.
+- Branches named, not merged (not this job's): claude/dumbsday-v2-final (blocks_flat.py, body-kit.md; the body kit's page has it), claude/commons-build-9 (an older Commons test).
+
+## Start-up reading (Sam, 24 Dec: "Is there any more unnecessary content ... that you can cut?")
+- This chat began at 45,000 tokens (earlier chats 57,000 to 61,000). A trial with the skills list, the unused helpers and the review and question tools blocked: 21,200 to 11,800 in a bare test chat. Six more app tools and the documents add-on
+  were not in the trial. Estimate for a real chat: about 45,000 down to about 30,000; only the next fresh chat proves it.
+- The change is to `.claude/settings.json` permissions.deny (this project only). Sam said yes ("I approve your access to safety settings"); the app's own guard blocked it twice.
+
+## Where things stand (24 Dec)
+- Done: the tool, joined to every new film; the guides say so. No kit test added (a new one only on Sam's Y).
+- Waits for Sam: the two joins in Patriot Christmas; the settings change above.
+- Next: the cost of pauses (notes/next-jobs.md). The first new film written as a plan is this tool's real proof.

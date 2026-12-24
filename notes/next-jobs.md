@@ -21,6 +21,6 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 ## Added 24 Dec (Sam)
 - **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
 - **Areas not yet reviewed (put to Sam as numbered questions, 24 Dec, no answer yet):** the guides (about 82,000 words, many naming checks now gone); old code (172 finished-film files, 116,000 of 234,500 lines); places and props.
-- **A way to catch weak acting and rough joins between shots before Sam sees them** (Sam's Y, 24 Dec). First: why acting and joins were about 8 of the last 19 notes on Patriot Christmas.
+- **Weak acting and rough joins:** BUILT 24 Dec (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **Cut what a pause costs** (Sam's Y, 24 Dec): a chat picked up after a pause pays for all its history again (12% of Patriot Christmas).
 - **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).

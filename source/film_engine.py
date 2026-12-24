@@ -244,8 +244,10 @@ def look_record(film, cache, out, first, n, fps):
     shots, lines = cut(shots, 1, 2), cut(lines, 0, 1)
     for f in fr:
         f['t'] = round(f['t'] - t0, 4)
-    blocks_look.save(dict(fps=fps, dur=end, shots=shots, lines=lines, frames=fr), out + LOOK)
-    return f'closer look: python3 source/blocks_look.py pack {out} review/look --record {out}{LOOK}   (nothing is drawn again)'
+    rec = dict(fps=fps, dur=end, shots=shots, lines=lines, frames=fr)
+    blocks_look.save(rec, out + LOOK)
+    import playing                                # a pose that jumps at a cut, in any film (a film_plan film was told before it was drawn)
+    return '\n'.join(playing.told(rec) + ['']) + f'closer look: python3 source/blocks_look.py pack {out} review/look --record {out}{LOOK}   (nothing is drawn again)'
 
 
 def _frame(args):
