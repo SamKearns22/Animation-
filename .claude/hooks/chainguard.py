@@ -105,6 +105,24 @@ def _parent_film():
         return sid, ''
 
 
+# pause-cost job (24 Dec): a finished chat woken by the chat it opened loads its whole history again. Night of 23 Dec:
+# four such messages, $13.50 (3.7% of a week). The app tells an opened chat to report back "unless it asks otherwise".
+WANTS = re.compile(r'report back|message (?:me|this chat)|tell this chat|send_message|@parent|do not message', re.I)
+NO_REPORT = ('\n\nWhen this job is done, tell Sam in this chat and write it in the notes. Do not message the chat that '
+             'opened this one: it is finished, and waking it loads its whole history again (about 1% of a week).')
+
+
+def opening(tin, parent=None, film=None):
+    """The opening message as it goes out: the start card's line (start_line), then NO_REPORT, each only when missing."""
+    out = start_line(tin, parent, film)
+    new = dict(out['hookSpecificOutput']['updatedInput'] if out else tin)
+    prompt = str(new.get('prompt') or '')
+    if not prompt or WANTS.search(prompt):
+        return out
+    new['prompt'] = prompt.rstrip() + NO_REPORT
+    return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': new}}
+
+
 def start_line(tin, parent=None, film=None):
     """R16 part 2 (Sam's Y, 9 Dec): the next chat's opening message always names the start card. Coplifting's chats
     took a median 33 steps (0.41% of a week each, ~22% of a chat) before their first real change, against 14-20 on
@@ -182,7 +200,7 @@ def decide(inp, state=STATE, log=LOG, served=None, parent=None, film=None, notes
                                                    'permissionDecisionReason': SAY_MISMATCH.format(
                                                        film=fm, got=got, want=want, line=line[:120])}}
             eff = round_effort(tin, fm or film, line, inp, log)
-            out = start_line(eff or tin, parent, fm or film)
+            out = opening(eff or tin, parent, fm or film)
             if eff and not out:
                 out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': eff}}
             if eff:
@@ -291,8 +309,9 @@ def test():
     if (not new.get('prompt', '').startswith(seed) or new.get('model') != 'opus' or new.get('title') != 't'
             or 'handover.py start session_01TEST --film coplifting' not in new['prompt']):
         bad.append(f'start line not added to an opening message without one: {new}')
-    if decide({'tool_name': C, 'tool_input': {'prompt': 'Run python3 source/handover.py start session_01X --film r7',
-                                                'model': 'opus'}}, st, log, parent='session_01TEST', film='r7', notes=none):
+    if json.dumps(decide({'tool_name': C, 'tool_input': {'prompt': 'Run python3 source/handover.py start session_01X --film r7',
+                                                         'model': 'opus'}}, st, log, parent='session_01TEST', film='r7',
+                         notes=none)).count('handover.py start') != 1:
         bad.append('start line added twice')
     if decide({'tool_name': 'Bash', 'tool_input': {'command': 'echo create_session'}}, st, log):
         bad.append('a Bash command was refused')

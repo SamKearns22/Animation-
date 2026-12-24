@@ -4,10 +4,10 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Under way
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/archive/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
-- **House of Commons** (Sam, 18 Dec): Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
+- **House of Commons** (Sam, 18 Dec): Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md. Being made a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): STARTED 24 Dec, its own chat; do not open it again. notes/commons-one-road-job.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
-- **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. Research, a plan and a price to Sam before anything is built. notes/falling-job.md.
+- **R24. Falling, to the best quality we can**: Sam answered 24 Dec: by weight only, build every kind, thud then still by default. The build is SCHEDULED for 01:51 UK time, 25 Dec, in its own chat (session_01J1JB7ZEVGiJKWXw2rWf5JY); do not open another. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
 - **A flat head shake for "no"** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. notes/head-shake-job.md.
 
@@ -16,7 +16,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Small and owed
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
-- **Code that leaves when its film is posted** (24 Dec): Patriot Christmas's own files with burnham_film, mossad, mossad_audio, peepee, patriots3_cast, patriots5_cast, patriots5_tower, prepper_cast, landmarks; Dumbsday V2's own files (dumbsday_v2*, dumbsday_places). First its saved copy goes into films.json and is shown to draw (Dumbsday V2's from the branch claude/dumbsday-v2-final: never delete that branch before), and blocks_dd_* no longer loads dumbsday_v2_props.
+- **Dumbsday V2's code leaves when it is posted** (Patriot Christmas's went 24 Dec): dumbsday_v2*, dumbsday_places. First its saved copy goes into films.json and is shown to draw (from the branch claude/dumbsday-v2-final: never delete that branch before), and blocks_dd_* no longer loads dumbsday_v2_props.
 - **Only when a film needs it** (Sam, 24 Dec: "Wait."): a pistol, an axe and a bottle for the flat hand; tracing the 19 people who have photos and no flat head (`python3 source/blocks_people.py missing NAME`). `notes/archive/rules-into-tools-job.md`.
 - The kit test knee_one_shape is red (Kemi's right knee, 0.52, since 20 Dec): the old solid body's fault; it goes with the old bodies.
 - Two of Vetoed's twelve repairs (Sam's Y, 18 Dec) were never written down as done: 6 (an exception marked "chosen" must quote Sam's words) and 10 (practice work calls the shared parts). Both are checks, and he has cut checks since: ask before building. `notes/archive/vetoed-lessons-job.md`.

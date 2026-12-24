@@ -3,6 +3,8 @@
 Title: The Patriot Christmas Special. Satire-style film (guides/satire.md). Screenplay and title given by Sam, 23 Dec 2026.
 The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He is our recurring Patriot.
 
+**POSTED (Sam, 24 Dec: "I've posted Patriot Christmas Special").** Saved copy: 4d5c2e1d8, branch freeze/patriot-christmas; four pictures drawn from it match the posted video. Its code left the project; last save with it: af5bd6b43.
+
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/patriot-christmas-handovers.md)
 - **Rules that bite next:** 26 (swears), 62 (captions), 93 and "Renders must report"
 - **Locked by Sam (23 Dec):** script, shots, order, framings. His own changes since: shots 1 and 2 are one shot (row 18); shot 12 cuts closer for the last line only (row 21).

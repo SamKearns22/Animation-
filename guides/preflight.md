@@ -17,7 +17,8 @@
 "Take out every single check that ... has not caught anything for the last 10 films ... only keep what creates quality, economical films."
 - **By themselves, inside the render:** clipping (who is in front, what passes through what, a person's own arms). **In `finish.py`:** swears, note fixes, Hook Text, one loudness. **At the send:** the paper look, flat 2D, the render's own lines.
 - **When wanted:** `python3 source/film_plan.py faults FILM` (before any drawing); `python3 source/FILM.py check`; `python3 source/preflight.py FILM` (captions, real sizes, Hook Text, head moves). `python3 source/kittests.py` (3 tests) after a change to the old seated body, the crowd on its bench or the cost listing.
-- **By eye:** one fresh critique (rule 89), and every shot in motion before sending: a frozen figure or an empty corner shows only there.
+- **The stranger, at every animatic of a film made from its plan** (Sam, 24 Dec): the animatic prints one line when it is done; start that helper in the background, look at the animatic yourself meanwhile, then `python3 source/stranger.py read FILM`: only where what is seen differs from what was meant. Nobody waits for it, and later rounds send only the shots that changed.
+- **By eye:** one fresh critique (rule 89) of new people, places and props, and every shot in motion before sending: a frozen figure or an empty corner shows only there.
 - Any other check, kit test, stamp or lock named anywhere is gone: do not look for it or rebuild it. **A new one goes in only on Sam's Y, and out again if ten films pass without a real catch.**
 
 ## Stage 4: recordings

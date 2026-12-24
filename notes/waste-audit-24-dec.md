@@ -32,4 +32,8 @@ The guides: no pointer to a missing file. The hooks: about 25 ms each, no delay.
 
 ## Done on Sam's "YY and 3. Just delete" (24 Dec, late; the trim chat)
 - **Pictures and clips:** 1,211 files gone and the acting sheets made small: about 650 MB. All of it is in git at `8eda06f87`. Kept: every finished film's video, live films' clips, references, faces, recordings, `reserve`, `refs`, `prompts`.
-- **Side copies online:** 740 of 839 proven to be in the main project (685 by history, 55 file by file); 15 hold something it lacks and stay, with the 84 protected.
+- **Side copies online:** 740 of 839 are proven to be in the main project (685 by history, 55 file by file). They could NOT be deleted: GitHub access from a chat refuses it (git and the API, tried twice, the second time after Sam's "I approve GitHub access"). Do not try another way.
+  They do no harm now. What was slow was not their number: the start fetched every branch whole into the project's own copy, over 1 GB of old videos. `source/branches.py` now keeps a names-only copy (`~/.cache/branches.git`, 13 MB): 3.5 s from nothing, the same two branches listed. The rest of a chat's
+  opening is the project itself, 106 s to copy at 2.1 GB (measured after the pictures went).
+- **The cost warning's words:** corrected and in, 24 Dec, on Sam's yes; tried on this chat's own record: it allows a short job to be finished, opens nothing with "Cost:", and tells an opened chat not to message its opener.
+- **For the clear-out chat:** `handover.py` `kept_report_faults` still asks every kept animatic for a body-check report; that check went on 24 Dec, so a new film would be told to make one: take it out. **Looked at 24 Dec, 22:43: already gone from the code; nothing left to do.**
