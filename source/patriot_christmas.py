@@ -16,7 +16,7 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   gift, fabric ............... the wrapped present; the black fabric (folded, its plain back, its front with the word)
   PANELS, board .............. the shot board: fifteen pictures of the twelve shots
 
-    python3 source/patriot_christmas.py animatic OUT.mp4 [--redo 3,7]    |    check OUT.mp4 [EVERY]    |    stills OUT_DIR T [T ...]
+    python3 source/patriot_christmas.py animatic OUT.mp4 [--redo 3,7]    |    final CLEAN.mp4 [--redo 3,7] (then finish.py)    |    check OUT.mp4 [EVERY]    |    stills OUT_DIR T [T ...]
     python3 source/patriot_christmas.py panels OUT_DIR [N,N]    |    clip (nobody through anybody)    |    board OUT.jpg
 """
 import math
@@ -664,8 +664,10 @@ def _drawn(i):
     return f
 
 
-def animatic(out, redo=()):
-    """The rough film for Sam: the paper look, the words on screen, no voice (a silent track), the time and shot in the corner."""
+def animatic(out, redo=(), clean=False):
+    """The rough film for Sam: the paper look, the words on screen, no voice (a silent track), the time and shot in the corner.
+    clean: the final's own picture from the same kept drawings: full size, no words, no clock (finish.py adds the words and the speed)."""
+    size = (1080, 1920) if clean else SMALL
     import json
     import subprocess
     import time
@@ -685,8 +687,8 @@ def animatic(out, redo=()):
         for i in set(first):
             if shot_of(i / FPS) in redo and os.path.exists(f'{KEEP}/{i:04d}.json'):
                 os.remove(f'{KEEP}/{i:04d}.json')
-    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % SMALL, '-r', str(FPS), '-i', '-',
-                          '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest', '-c:v', 'libx264', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
+                          '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     hc, ids, said, last = HC.Writer(os.path.basename(out)), sorted(set(first)), 0, None
     with Pool(4) as pool:
         got = pool.imap(_drawn, ids)
@@ -696,8 +698,11 @@ def animatic(out, redo=()):
                 pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
                 with open(f + '.json') as fh:
                     hc.frame(i / FPS, [tuple(b) for b in json.load(fh)])
-            im = overlay(pic.copy(), i / FPS).convert('RGB').resize(SMALL, Image.LANCZOS)
-            p.stdin.write(film_engine.stamp(im, i / FPS, shot_of(i / FPS)).tobytes())
+            if clean:
+                p.stdin.write(pic.convert('RGB').resize(size, Image.LANCZOS).tobytes())
+            else:
+                im = overlay(pic.copy(), i / FPS).convert('RGB').resize(size, Image.LANCZOS)
+                p.stdin.write(film_engine.stamp(im, i / FPS, shot_of(i / FPS)).tobytes())
             if i % 48 == 0:
                 print(f'frame {i}/{n}', flush=True)
             while said + 25 <= 100 * (i + 1) // n:
@@ -706,7 +711,7 @@ def animatic(out, redo=()):
     p.stdin.close()
     p.wait()
     hc.finish(out)
-    print('ANIMATIC DONE', out, flush=True)
+    print('FINAL PICTURE DONE' if clean else 'ANIMATIC DONE', out, flush=True)
 
 
 def checked(out, every=.5):
@@ -725,8 +730,8 @@ def checked(out, every=.5):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['animatic']:
-        animatic(sys.argv[2], sys.argv[4].split(',') if '--redo' in sys.argv else ())
+    if sys.argv[1:2] in (['animatic'], ['final']):
+        animatic(sys.argv[2], sys.argv[4].split(',') if '--redo' in sys.argv else (), clean=sys.argv[1] == 'final')
     elif sys.argv[1:2] == ['check']:
         checked(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else .5)
     elif sys.argv[1:2] == ['stills']:

@@ -181,8 +181,11 @@ def bench_rows(only=None, seats=False):
     return parts
 
 
-def _buttons_side(*a):
-    return None
+def _dot(cam, pen, pts, fill):
+    """A small round thing, drawn true (the pen's own wobble turned a button into a jagged diamond)."""
+    q = cam.clip(pts)
+    if len(q) >= 3:
+        pen.poly(q, fill, None, 0)
 
 
 def _pleats(s, x, y0, y1, z0, z1, buttons=True):
@@ -197,14 +200,11 @@ def _pleats(s, x, y0, y1, z0, z1, buttons=True):
         step = 0.11 if px >= 3 else 0.22
         for z in np.arange(z0 + step / 2, z1, step):
             cam.line(p, [(xx, y0, z), (xx, y1, z)], dk(GREEN, 0.42), 1.5)
-            if px >= 5:                                         # the swell's light between two creases
-                cam.line(p, [(xx, y0 + 0.02, z + step / 2), (xx, y1 - 0.02, z + step / 2)], lt(GREEN, 1.25), 1.0)
         if buttons and px >= 3:
-            r = 0.016
+            r, t = 0.013, np.linspace(0, 2 * np.pi, 17)[:-1]     # round flat buttons, one green a cushion (the house finish, Dec 24)
             for j, yb in enumerate((y0 + (y1 - y0) * 0.36, y0 + (y1 - y0) * 0.72)):
                 for z in np.arange(z0 + step / 2 + (step / 2) * j, z1 - 0.02, step):
-                    cam.poly(p, [(xx, yb - r, z), (xx, yb, z + r), (xx, yb + r, z), (xx, yb, z - r)],
-                             dk(GREEN, 0.45), None, 0)
+                    _dot(cam, p, [(xx, yb + r * math.sin(a), z + r * math.cos(a)) for a in t], dk(GREEN, 0.45))
     return ex
 
 
@@ -278,8 +278,9 @@ def table_parts():
                          {'all': OAK_D, 'top': OAK},     # dark carved oak (Sam's photos, note 20: OAK read as card)
                          extras={'left' if s > 0 else 'right': _bands(cx - s * S['box_w'] / 2, H, H + S['box_h'], z0, z1)}))
         for zz in (z0 + 0.04, z1 - 0.10):        # brass corner bands
-            parts.append(box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] - 0.035,
-                             zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2))   # up to the rim: they ran over
+            band = box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] - 0.035,
+                       zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2)
+            parts.append(band[:2] + band[4:])            # (its two sides lie inside the oak: seen edge on, one came through as a yellow spike)   # up to the rim: they ran over
             #                                                    the top and read as parcel tape (camera 3, build chat 15)
         # the leaning stand: a small sloped reading board on the box's top, towards the speaker's side
         xa, xb = cx + s * 0.14, cx - s * 0.06
@@ -294,6 +295,9 @@ def table_parts():
         for za, zb in ((zc - 0.185, zc - 0.006), (zc + 0.006, zc + 0.185)):
             parts.append(quad([on(0.04, za, 0.02), on(0.04, zb, 0.02), on(0.96, zb, 0.02), on(0.96, za, 0.02)],
                               WHITE, lw=0.8))
+        # the folder's own red cover, seen from across the Table, the pages showing over it (its thin sloping top alone came out as scratches)
+        xk = xb - s * 0.012
+        parts.append(quad([(xk, top, zc - 0.205), (xk, top, zc + 0.205), (xk, top + 0.082, zc + 0.205), (xk, top + 0.082, zc - 0.205)], BOOK_R, lw=1.2))
         # a brass rim round the box's top
         parts.append(box(cx - S['box_w'] / 2 - 0.012, cx + S['box_w'] / 2 + 0.012, H + S['box_h'] - 0.035,
                          H + S['box_h'] + 0.005, z0 - 0.012, z1 + 0.012, {'all': BRASS, 'top': OAK_L}, lw=1.2))
@@ -320,16 +324,18 @@ def _grilles(axis, c, u0, u1, y0, y1, n):
     recess filled with upright turned bars under a carved rail, a moulded band along the top (not church arches)."""
     def ex(img, cam, p):
         w = (u1 - u0) / n
-        top = y1 - 0.10
-        cam.poly(p, _rect(axis, c, u0, u1, top + 0.015, y1), lt(OAK, 1.1), INK, 0.9)      # the moulded band
+        q = min(1.0, (y1 - y0) / 0.52)                     # the carving keeps its share of the panel (the Table was lowered in build chat 15 and its bars were left 2 cm tall: scratches)
+        top = y1 - 0.10 * q
+        cam.poly(p, _rect(axis, c, u0, u1, top + 0.015 * q, y1), lt(OAK, 1.1), INK, 0.9)      # the moulded band
         for i in range(n):
             a, b = u0 + i * w + 0.07, u0 + (i + 1) * w - 0.07
-            cam.poly(p, _rect(axis, c, a, b, y0 + 0.06, top - 0.03), dk(OAK, 0.42), INK, 1.0)
-            cam.poly(p, _rect(axis, c, a, b, top - 0.11, top - 0.03), OAK, INK, 0.8)          # the carved rail
-            k = max(4, int((b - a) / 0.055))
-            for j in range(1, k):
+            cam.poly(p, _rect(axis, c, a, b, y0 + 0.05 * q, top - 0.03 * q), dk(OAK, 0.42), INK, 1.0)
+            k = max(4, int((b - a) / 0.085))
+            for j in range(1, k):                          # few bars, one flat colour each, true edges (the house finish)
                 u = a + (b - a) * j / k
-                cam.poly(p, _rect(axis, c, u - 0.011, u + 0.011, y0 + 0.06, top - 0.11), OAK_L, INK, 0.5)
+                r = cam.clip(_rect(axis, c, u - 0.013, u + 0.013, y0 + 0.06 * q, top - 0.04 * q))
+                if len(r) >= 3 and max(v[0] for v in r) - min(v[0] for v in r) > 1.6:
+                    p.poly(r, OAK_L, None, 0)
     return ex
 
 
@@ -955,11 +961,10 @@ def _pleats_z(z, x0, x1, y0, y1):
     def ex(img, cam, p):
         for x in np.arange(x0 + 0.06, x1, 0.12):
             cam.line(p, [(x, y0, z), (x, y1, z)], dk(GREEN, 0.42), 1.5)
-            cam.line(p, [(x + 0.06, y0 + 0.02, z), (x + 0.06, y1 - 0.02, z)], lt(GREEN, 1.25), 1.0)
-        r = 0.018
+        r, t = 0.014, np.linspace(0, 2 * np.pi, 17)[:-1]
         for j, yb in enumerate((y0 + (y1 - y0) * 0.35, y0 + (y1 - y0) * 0.7)):
             for x in np.arange(x0 + 0.06 + 0.06 * j, x1 - 0.02, 0.12):
-                cam.poly(p, [(x - r, yb, z), (x, yb + r, z), (x + r, yb, z), (x, yb - r, z)], dk(GREEN, 0.45), None, 0)
+                _dot(cam, p, [(x + r * math.cos(a), yb + r * math.sin(a), z) for a in t], dk(GREEN, 0.45))
     return ex
 
 

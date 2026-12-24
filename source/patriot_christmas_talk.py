@@ -65,28 +65,32 @@ def face(t, *ks, over=.16):
     return dict(now)
 
 
-def on_shoulder(actor, j, depth=4.7):
-    """Santa's free forearm, cuff and glove drawn over whoever his hand rests on (his own drawing is behind the sitter's)."""
-    def make(view):
-        d, draw, box = actor(view)
+OVER = (80, 0)                                 # the line of The Patriot's far shoulder, on his own drawing (turned to our left)
 
-        def again(im, cam):
-            lens = P.lens(view)
-            k = lens.ppm(P.SANTA_D) * 0.00152 * P.C.who('santa')[0].get('height', 1.75) / 1.75
-            sx, sole = lens.p(P.across(view, P.SANTA_X), P.SANTA_D, P.STAGE)
-            p = P.B.Pen(im, P.B.Local(cam, sx, sole - (928 - j.get('bob', 0.0)) * k, k))
-            e, w = (P.V.project(P.V.leaned(j[q + 'L'], j.get('lean', 0.0)), 0.0)[0] for q in ('el', 'wr'))
-            n = math.dist(e, w) or 1.0
-            u, v = ((w[0] - e[0]) / n, (w[1] - e[1]) / n), (-(w[1] - e[1]) / n, (w[0] - e[0]) / n)
-            at = lambda a, h: (w[0] + u[0] * a + v[0] * h, w[1] + u[1] * a + v[1] * h)
-            sleeve = [at(-n * .55, 27), at(-12, 24), at(-12, -24), at(-n * .55, -27)]
-            p.poly(sleeve, P.C.who('santa')[0]['jacket'], None)
-            p.line(sleeve[:2], P.INK, 2.4), p.line(sleeve[2:], P.INK, 2.4)
-            p.poly([at(-22, 30), at(0, 30), at(0, -30), at(-22, -30)], (250, 250, 248), P.INK, 2.2)
-            g = at(14, 0)
-            p.ell(g[0], g[1], 26, 26, (250, 250, 248), P.INK, 2.4)
-        return depth, again, (*box[:4], depth - .03, depth + .03)
-    return make
+
+def round_him(sitter, rise, press=0.0):
+    """Santa's arm come round behind the sitter, his hand over the far shoulder -> (drawn with Santa, drawn with the sitter) (note 34: an arm
+    laid across his own chest went under his beard and collar, and the piece of sleeve on top of the sitter began in mid air). The sleeve
+    is part of Santa's own drawing, so it is always behind the sitter and shows only over his shoulder; the cuff and glove are part of the
+    sitter's, so they never leave it. rise: 0 hidden behind him, 1 there; press: units the hand is lifted (the pat)."""
+    j = sitter.pose[2]
+    x, y = OVER[0], OVER[1] - press + 62 * (1 - rise)
+
+    def behind(p, img, cam, js, yaw):
+        lens = P.lens(VIEW_NOW[0])
+        k = lens.ppm(P.LAP_D) * 0.00152 * P.C.who('patriot')[0].get('height', 1.75) / 1.75
+        sx, sole = lens.p(P.across(VIEW_NOW[0], P.LAP_X), P.LAP_D, P.STAGE)
+        q = P.B.Pen(img, P.B.Local(cam.cam, sx, sole - (928 - j.get('bob', 0.0)) * k, k))
+        q.poly(P.curve([(x - 27, y + 80), (x - 27, y - 6), (x - 16, y - 23), (x + 4, y - 26), (x + 22, y - 15), (x + 27, y + 4), (x + 28, y + 80)], 4),
+               P.C.who('santa')[0]['jacket'], P.INK, 2.4)
+
+    def front(p, img, cam, js, yaw):
+        p.poly(P.curve([(x - 28, y - 9), (x, y - 14), (x + 29, y - 7), (x + 28, y + 10), (x, y + 6), (x - 27, y + 9)], 4), (250, 250, 248), P.INK, 2.2)
+        p.ell(x + 1, y + 26, 25, 25, (250, 250, 248), P.INK, 2.4)
+    return (behind,), ((front,) if rise >= .999 else ())
+
+
+VIEW_NOW = ['two']                             # the camera shot 7 is seen through
 
 
 def alive(who, t, f):
@@ -239,7 +243,25 @@ def s5(t):
 
 
 # ------------------------------------------------------------------------------------------------ shot 6
-COUNT = {'L': (-60, 170, 200), 'R': (40, 210, 190)}
+PALM = (34, 196, 236)                         # his open hand, held up in front of his chest
+GUARD = (-128, 214, 176)                      # his fist waiting near it
+WOUND = (-196, 262, 62)                       # drawn back to his side, still in the picture
+SWEEP = (-318, 120, 236)                      # the way round: out past his elbow, not through his chest
+LANDS = (-8, 192, 232)                        # knuckles in the palm
+
+
+def punch(t, at):
+    """His fist at t for a punch that lands at `at` (note 33, Sam, 23 Dec: "come round his body and land just before him, like he's punching
+    into his open palm"): drawn back, a fast round swing, held in the palm, back to waiting. -> (place, how hard it is landing 0 to 1)."""
+    q = t - at
+    if q < -.20:
+        return keys(q, (-.62, GUARD), (-.26, WOUND)), 0.0
+    if q < 0:
+        u = ((q + .20) / .20) ** 1.5
+        return tuple((1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * c for a, b, c in zip(WOUND, SWEEP, LANDS)), 0.0
+    return keys(q, (.17, LANDS), (.50, GUARD)), keys(q, (0.0, 1.0), (.22, 0.0))
+
+
 
 
 def s6(t):
@@ -248,12 +270,11 @@ def s6(t):
     e = T.ends(n)
     pol, port = T.word(n, 'police'), T.word(n, 'portsmouth')
 
-    def tick(at):                                                                # one count: the front hand knocks on the back one
-        return keys(t, (at - .22, 0.0), (at - .06, -.35), (at + .02, 1.0, 'in'), (at + .16, .9), (at + .40, 0.0))
-    k = tick(pol + .12) + tick(bai + .02)
-    up = keys(t, (pol - .65, 0.0), (pol - .20, 1.0), (mis + .5, 1.0), (mis + 1.0, 0.0))
-    L_ = tuple(m + (c - m) * up + d * k for m, c, d in zip(LAP['L'], COUNT['L'], (62, 26, -6)))
-    R_ = tuple(m + (c - m) * up + d * max(0.0, k) for m, c, d in zip(LAP['R'], COUNT['R'], (0, 8, 0)))
+    one, two = pol + .12, bai + .02                                              # the two punches: "police officers", "Baileys"
+    fist, hard = punch(t, one if t < (one + two) / 2 else two)
+    up = keys(t, (pol - .85, 0.0), (pol - .45, 1.0), (mis + .5, 1.0), (mis + 1.0, 0.0))
+    L_ = tuple(m + (c - m) * up for m, c in zip(LAP['L'], fist))
+    R_ = tuple(m + (c - m) * up + d * hard for m, c, d in zip(LAP['R'], PALM, (12, 6, 10)))       # the palm gives as it is hit
     proud = smooth((t - bl + .3) / .4)
     hand_ = dict(look=-.25, gaze_dy=.85)                                                                            # the hand he counts on
     pf = face(t, (0, dict(brow_up=(.055, .01), look=.3, gaze_dy=-.8)), (well + .42, dict(ON_SANTA, brow_up=.045)), (pol - .1, dict(hand_, brow_up=.03)),
@@ -264,12 +285,13 @@ def s6(t):
     sf = face(t, (0, st('uneasy')), (off + .15, st('worried', wide=.5)), (port + .3, st('worried')), (bai + .2, st('worried', wide=.7)),
               (mis + .15, st('horrified', mouth='v:O')), (mis + 1.0, st('horrified', look=.1, gaze_dy=0.0)), (allin + .5, st('horrified')))
     back = smooth((t - off) / .5) * 1.5 + smooth((t - mis) / .3) * 2.5
-    return 'close', [santa(t, sf, lean=-back, tilt=-1.0 * smooth((t - off) / .4) - 4.0 * smooth((t - mis) / .3)), patriot(t, pf, {'L': ((0, L_),), 'R': ((0, R_),)}, n, nod=-1.2 * (1 - smooth((t - pol + .4) / .4)) + 2.2 * yes - 1.0 * proud, size=.75, head_yaw=head),
+    return 'close', [santa(t, sf, lean=-back, tilt=-1.0 * smooth((t - off) / .4) - 4.0 * smooth((t - mis) / .3)), patriot(t, pf, {'L': ((0, L_),), 'R': ((0, R_),)}, n, nod=-1.2 * (1 - smooth((t - pol + .4) / .4)) + 1.3 * hard + 2.2 * yes - 1.0 * proud, size=.75, head_yaw=head),
                      elf(t, {})]
 
 
 # ------------------------------------------------------------------------------------------------ shot 7
-PAT = (260, 34, 150)                                       # his near shoulder, in Santa's own frame
+TUCKED = (96, 405, 150)                                    # Santa's other hand, down behind the sitter
+ROUND_ = (330, 150, 20)                                    # coming up behind his back
 GIVE = (30, 196, 200)                                     # where the present changes hands, in Santa's frame
 TAKE = {'L': (-44, 262, 262), 'R': (-14, 262, 262)}       # the same place in The Patriot's
 HAVE = {'L': (-47, 268, 215), 'R': (47, 268, 215)}        # shot 8 starts with it here
@@ -280,10 +302,10 @@ def s7(t):
     boy, sure, pw, sm, g = (T.word(a, v) for v in ('boy', 'sure', 'power', 'smash', 'gangs'))
     aw, per, this, smile, e = T.word(w, 'aww'), T.word(b, 'perhaps'), T.word(b, 'this'), T.word(b, 'smile'), T.ends(b)
     took = e + .35
-    pats = -14 * keys(t, (boy - .05, 0.0), (boy + .10, 1.0, 'out'), (boy + .24, 0.0, 'in'), (boy + .40, .8, 'out'), (boy + .55, 0.0, 'in'))
-    pat = (PAT[0], PAT[1] + pats * 2.2, PAT[2])
+    pats = 26 * keys(t, (boy - .05, 0.0), (boy + .10, 1.0, 'out'), (boy + .24, 0.0, 'in'), (boy + .40, .8, 'out'), (boy + .55, 0.0, 'in'))
     down = (-40, 400, 190)                                                         # behind his own knee, where the present was
-    hand = ((0, OPEN), (boy - .42, OPEN), (boy - .06, PAT, 'out'), (boy + .001, pat), (sure - .1, pat if t < sure - .1 else PAT), (sure + .4, OPEN), (per - .35, OPEN), (per + .05, down), (this - .25, down),
+    round_ = ((0, TUCKED), (boy - .62, TUCKED), (boy - .30, ROUND_), (sure + .16, ROUND_), (sure + .5, TUCKED))
+    hand = ((0, OPEN), (per - .35, OPEN), (per + .05, down), (this - .25, down),
             (this + .15, GIVE, 'out'), (took + .1, GIVE), (took + .6, OPEN))
     sag = keys(t, (g + .1, 0.0), (aw + .55, 1.0), (this, 1.0), (this + .3, .55), (took + .08, .4), (took + .25, -.25, 'out'), (took + .5, 0.0))
     gasp = took + .12
@@ -303,21 +325,25 @@ def s7(t):
     hands = {s: ((0, LAP[s]), (took - .38, LAP[s]), (took, TAKE[s], 'out'), (took + .25, TAKE[s]), (took + .6, HAVE[s])) for s in 'LR'}
     ef = face(t, (0, dict(look=-.75)), (per - .1, dict(wide=.6, brow_up=.05, look=-.5, gaze_dy=.4)), (this + .1, dict(wide=1.0, brow_up=.06, corners=-.8, look=-.5, gaze_dy=.3)), (took + .4, dict(wide=1.0, brow_up=.06, corners=-1.0, look=-.75)))
     give = (P.gift('L'),) if per + .02 <= t < took else ()
-    s = giver(t, sf, hand, a if t < aw else b, give, 1.6 * keys(t, (per - .35, 0.0), (per + .05, 1.0), (this - .25, 1.0), (this + .1, 0.0)))
-    pat_on = [on_shoulder(s, P.LAST['santa'])] if boy - .20 < t < sure + .12 else []
-    q = patriot(t, pf, hands, sag=max(0.0, sag), up=.02 * max(0.0, -sag), lean=-6 * max(0.0, -sag) * 4, nod=2.0 * max(0.0, sag) * (1 - smooth((t - this) / .3)) - 1.2 * smooth((t - gasp) / .1) * (1 - smooth((t - gasp - .6) / .4)),
-                swing=1 - .9 * max(0.0, min(1.0, sag)), over=(P.gift('both'),) if t >= took else ())
-    return 'two', [s, q, elf(t, ef)] + pat_on
+    him = lambda g_: patriot(t, pf, hands, sag=max(0.0, sag), up=.02 * max(0.0, -sag), lean=-6 * max(0.0, -sag) * 4, nod=2.0 * max(0.0, sag) * (1 - smooth((t - this) / .3)) - 1.2 * smooth((t - gasp) / .1) * (1 - smooth((t - gasp - .6) / .4)),
+                swing=1 - .9 * max(0.0, min(1.0, sag)), over=((P.gift('both'),) if t >= took else ()) + g_)
+    q, sleeve = him(()), ()
+    rise = keys(t, (boy - .36, 0.0), (boy - .14, 1.0, 'out'), (sure - .02, 1.0), (sure + .18, 0.0, 'in'))
+    if boy - .34 < t < sure + .17:
+        sleeve, glove = round_him(q, rise, pats)
+        q = him(glove)
+    s = giver(t, sf, hand, a if t < aw else b, give + sleeve, other=round_, nod=1.6 * keys(t, (per - .35, 0.0), (per + .05, 1.0), (this - .25, 1.0), (this + .1, 0.0)))
+    return 'two', [s, q, elf(t, ef)]
 
 
-def giver(t, f, hand, n, over, nod):
-    """Santa with something in his free hand (a thing drawn over the hand)."""
+def giver(t, f, hand, n, over, nod, other=((0, TUCKED),)):
+    """Santa with something in his free hand (a thing drawn over the hand); other: his arm on the sitter's side."""
     _, br = life('santa', t)
     tl, nd = T.beat(n, t)
     m = T.mouth(n, t)
     if m:
         f = dict(f, mouth=m)
-    return P.santa_sits(lean=-4 + .5 * br + .8 * nd + 3 * nod, nod=nod + nd, tilt=tl, arms={'L': (path(t, *hand), 'out')}, over=over, **alive('santa', t, f))
+    return P.santa_sits(lean=-4 + .5 * br + .8 * nd + 3 * nod, nod=nod + nd, tilt=tl, arms={'L': (path(t, *hand), 'out'), **({'R': (path(t, *other), 'out')} if other[0][1] != path(t, *other) else {})}, over=over, **alive('santa', t, f))
 
 
 # ------------------------------------------------------------------------------------------------ shots 10 and 11, on from shot 9: one take

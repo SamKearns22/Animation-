@@ -35,6 +35,7 @@ wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
+SAME = {}                                                        # the last heads drawn, each with all that decides it to the last dot: asked for again, they are not drawn again
 HEADS = None                                                    # a dict here (blocks_crowd): small heads far off are drawn once for each pose to the nearest 2 degrees and used again
 KIT = {}      # garments drawn in a film's own file (blocks_dd_b.py ...): CAST 'kit' (or 'wear') -> dict of what it draws itself, all may be left out: paint(S, G, m) on the body
               # in any view, collar(S, G), arm(S, G, sd, path, rr, m) over the sleeve, held(S, G, sd) laid over the hand, own=True: a sleeve of another colour than the chest,
@@ -127,10 +128,10 @@ def flat(who, f, p):
         J = B.joints(who, F2)
     s, k = J['s'], J['k']
     side = v in ('right', 'left')
-    tip = 0. if side else TIP
+    tip = 0. if side else f.get('tip', TIP)                          # f['tip']: someone sat facing us is seen from a little higher, so that his lap shows (blocks_crowd.seats)
     z0 = J['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
-    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
+    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
@@ -290,7 +291,7 @@ def _sway(out, fps=24.):
 def _limb(G, sd, a, b, c, l1, l2, leg):
     """The middle joint and the end of a limb in the picture. Bones keep their length seen from the side; front on, one that points at us is drawn shorter,
     never longer (guides/figure-rig.md 3)."""
-    J, tip, z0 = G['J'], 0. if G['side'] else TIP, G['J']['P'][2]
+    J, tip, z0 = G['J'], G['tip'], G['J']['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
@@ -406,9 +407,14 @@ class Sheet:
         self._ink(a, x0, y0, col)
 
     def _ink(self, a, x0, y0, col):
-        r = self.im[y0:y0 + a.shape[0], x0:x0 + a.shape[1]]
-        k = a[..., None].astype(np.float32) / 255
-        r[:] = np.round(r * (1 - k) + np.array(col, np.float32) * k).astype(np.uint8)
+        x, y, w, h = cv2.boundingRect(a)                            # only where there is some (the same picture, about twice as fast on a big page)
+        if not w or not h:
+            return
+        a, r = a[y:y + h, x:x + w], self.im[y0 + y:y0 + y + h, x0 + x:x0 + x + w]
+        some = (a > 0) & (a < 255)
+        k = a[some][:, None].astype(np.float32) / 255
+        r[some] = np.round(r[some] * (1 - k) + np.array(col, np.float32) * k).astype(np.uint8)
+        r[a == 255] = np.round(np.array(col[:3], np.float32)).astype(np.uint8)
 
     def edge(self, m, soft=None):
         """The outline(s) of a mask, as smooth closed curves of dots."""
@@ -518,6 +524,8 @@ def _legs(S, G, sides):
             r, end = [.100, .100, .088, .073, .069, .067, .062, .060, .061], A + (K - A) * .02
         else:
             r, end = [.084, .085, .079, .069, .066, .065, .061, .060, .062], A + (K - A) * .02
+            if G['tip'] > TIP and G.get('sat', 0) > .3:                 # his lap shows: the knee, nearest us, runs down into the shin with no bulge
+                r = [.084, .085, .085, .082, .076, .070, .063, .060, .062]
         end = A - B.unit(A - K) * .012 * k
         path = _bent(G, H, K, end, G.get('knee', .06))                # 'knee': how round the bend is (a film's low stance asks for a clear one)
         t = B.along(path)
@@ -543,8 +551,16 @@ def _legs(S, G, sides):
         sat_ = G.get('sat', 0) > .3
         if sat_:                                                       # sat facing us: the thigh comes at us and turns down into the shin, all one shape (no circular knees: Sam, 25 Nov)
             m = _close(m | S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .086, 8) * k * lk * th, end=True), .07 * k * S.px)
+        lap_ = sat_ and G['tip'] > TIP and G.get('sat', 0) > .5 and v_front(G)
+        if lap_:                                                       # sat on a bench facing us: the shin hangs behind the end of the thigh
+            t_ = B.along(path)
+            m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.86, .92, 1]))
+            if not boot:
+                _hem(S, G, sd, m, path[-1], rr[-1])
         S.shape(m, dk(s['legs'], f))
-        if sat_:
+        if lap_:
+            S.shape(_thigh(S, H, K, k, lk * th), dk(s['legs'], f))
+        elif sat_:
             _knee(S, G, K, A, lk * th, m)
         if boot:
             _boot(S, G, sd, s['shoe'], *boot)
@@ -555,6 +571,21 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
+
+
+def v_front(G):
+    return G['view'] == 'front'
+
+
+def _thigh(S, H, K, k, w):
+    """A thigh that comes at us, sat on a bench: short, as wide as it is, its end a nearly flat edge lying over the shin (never a round knee: Sam, 25 Nov). Without it people sat facing us
+    looked half stood up (pictures 50 and 51)."""
+    u = B.unit(K - H)
+    x = np.array([-u[1], u[0]])
+    L = float(np.linalg.norm(K - H)) / k
+    a, b = .086 * w, .094 * w
+    p = [(-a, -.03), (-a, -.03), (-b, L * .55), (-b * 1.02, L + .010), (-b * .90, L + .050), (-b * .45, L + .060), (b * .45, L + .060), (b * .90, L + .050), (b * 1.02, L + .010), (b, L * .55), (a, -.03), (a, -.03)]
+    return S.poly(H + _curve(np.array([(q[0], q[1]) for q in p])) @ np.stack([x, u]) * k)
 
 
 def _skirted(S, G, tuck):
@@ -569,7 +600,8 @@ def _knee(S, G, K, A, lk, m):
     """Sat facing us: two short creases where the cloth turns down over the knee, one from each side, never a ring."""
     k, d = G['k'], B.unit(A - K)
     n = np.array([-d[1], d[0]])
-    for q, L in ((1, .052), (-1, .040)):
+    more = 1.35 if G['tip'] > TIP else 1.                            # his lap shows: the turn of the knee is told more plainly
+    for q, L in ((1, .052 * more), (-1, .040 * more)):
         a = K + d * (.074 if q > 0 else .062) * k * lk + n * q * .084 * k * lk
         S.line([a - n * q * u * L * k + d * (.016 * u * (2 - u)) * k for u in np.linspace(0, 1, 7)], .8, clip=m)
 
@@ -624,7 +656,7 @@ HEM = (.034, .012)                                               # how far a tro
 def _foot(G, sd):
     """Any spot of a shoe laid into the picture: at(out, up from the sole, ahead of the ankle), metres of a size-1 body. The toes bend at the ball: rolled up on it they stay flat on the floor."""
     J, k, s = G['J'], G['k'], G['s']
-    tip, z0 = 0. if G['side'] else TIP, J['P'][2]
+    tip, z0 = G['tip'], J['P'][2]
     R = J['F']['R'][B.B['foot' + sd]]
     an, ball = J['an' + sd], J['ball' + sd]
     drop = s['ankle'] + s.get('heel', 0)
@@ -699,7 +731,7 @@ def _shoe(S, G, sd, col, sole=None, leg=None):
     ring = lambda y, f=(1, 1, 1), z=(-1, 1): np.array([at(x * f[0], y, float(np.clip(u, *z)) * f[2]) for x, u in _curve(SOLE)[::3]])
     hull = lambda *r: cv2.convexHull(np.vstack(r).astype(np.float32))[:, 0]
     foot = [ring(WELT), ring(.040, (.92, 1, .97)), ring(.060, (.80, 1, 1), (-.074, .135)), ring(.082, (.80, 1, 1), (-.070, .085)), ring(.112, (.90, 1, 1), (-.058, .045))]
-    under = -float(at.up @ np.array([0, TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
+    under = -float(at.up @ np.array([0, G['tip'] or TIP, 1.]))      # the sole turned to us: the toes are up (or, from behind, the heel)
     M = S.poly(hull(ring(0), *foot))
     S.shape(M, sole)
     F = join(S.poly(hull(*foot)))
@@ -1385,6 +1417,8 @@ def _arm(S, G, sd):
             if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
                 r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
                 S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
+        if G['side'] and sd not in G.get('tucked', ()):                  # a hand up at the chin lies over the shoulder's outline (the line ran across it: Commons, 24 Dec)
+            near = near & ~S.disc(G['hand' + sd], r)
         for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
@@ -1633,13 +1667,19 @@ def _head(S, G):
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
         key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
-    if key in HEADS if HEADS is not None else False:
-        d, im = HEADS[key]
+    keep, R_, hang = HEADS, turn(turnR), turn(Rb)
+    if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+    if key is not None and key in keep:
+        d, im = keep[key]
     else:
-        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=turn(turnR), hang=turn(Rb), line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
+        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
         im = d.run()
-        if HEADS is not None:
-            HEADS[key] = d, im
+        if key is not None:
+            if keep is SAME and len(SAME) >= 24:
+                del SAME[next(iter(SAME))]
+            d.im = None                                              # (only its outline is asked for again)
+            keep[key] = d, im
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
@@ -1723,9 +1763,16 @@ def _bald_nape(S, F, im, N, box, scale, roll, g):
 def _hair_over(S, G, lay, *arms):
     """Long hair lies on the shoulders, so it is laid again over the arms; only a hand or elbow by the head stays in front of it."""
     import blocks_face as BF
-    c = _on(G, B.COLLAR)[0] + [0, .10 * G['k']]
-    if BF.hang_long(B.face_of(G['s'])) and all(np.linalg.norm(G[j + sd] - c) > r * G['k'] for sd in arms for j, r in (('hand', .27), ('el', .20))):
-        lay(True)
+    c, k = _on(G, B.COLLAR)[0] + [0, .10 * G['k']], G['k']
+    if not BF.hang_long(B.face_of(G['s'])):
+        return
+    near = [sd for sd in arms if any(np.linalg.norm(G[j + sd] - c) <= r * k for j, r in (('hand', .27), ('el', .20)))]
+    was = S.im.copy() if near else None
+    lay(True)
+    for sd in near:                                                 # a forearm by the head is in front of the hair, the shoulder it comes from is under it
+        m = S.disc(G['hand' + sd], B.hand_r(G['s']) * k + .0025)
+        S.tube(np.linspace(G['el' + sd], G['wr' + sd], 12), np.linspace(.062, .047, 12) * k * (.3 + .7 * G['s']['limb']), m)
+        S.im[m > 0] = was[m > 0]
 
 
 def person(S, G):

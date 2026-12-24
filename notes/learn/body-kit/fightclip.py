@@ -13,7 +13,7 @@ S=[('A fist fight','bout',('brawl','x101','x103')),('A shove, and one back: scho
    ('Dancing: side to side, disco, dad dancing','dance',(('step','x105'),('disco','x106'),('dad','x107'))),('Dancing: hips, a twirl, jumping','dance',(('hips','x109'),('twirl','x108'),('pogo','x110'))),
    ('A slow dance','pair',('x112','x111')),('A conga','conga',('x115','x114','x113','x116','x110')),
    ('A crowd cheering','crowd',lambda:CR.crowd(28,dict(cheer=.68,clap=.2,phone=.12),4,size=Z,tall=2.75,foot=.95,rows=4)),('A crowd seen from behind','crowd',lambda:CR.crowd(24,dict(watch=.8,phone=.2),6,view='back',size=Z,foot=1.12,tall=2.5)),
-   ('An angry crowd','crowd',lambda:CR.crowd(26,dict(jeer=.6,chant=.4),8,size=Z,tall=2.7,foot=.95)),('A street','crowd',lambda:CR.street(11,3,size=Z,tall=2.8,foot=.94,seconds=5)),('Rows of benches','crowd',lambda:CR.seats(21,None,9,size=Z,tall=2.9,rows=4,step=.42,foot=.99))]
+   ('An angry crowd','crowd',lambda:CR.crowd(26,dict(jeer=.6,chant=.4),8,size=Z,tall=2.7,foot=.95)),('A street','crowd',lambda:CR.street(11,3,size=Z,tall=2.8,foot=.94,seconds=5)),('Rows of benches','crowd',lambda:CR.seats(21,None,9,size=Z,tall=2.9,rows=4,step=.42,foot=.90))]
 def floor(s,y=0.): s.im[int(round(s.pt((0,y))[1])):]=GR
 C={}
 def scene(n):

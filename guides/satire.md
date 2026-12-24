@@ -10,7 +10,13 @@ the shared checks) · Staging and acting (the audit, viewchecks, voices, clipche
 Sound · Overlays and Hook Text · Before every render (pre-flight) · Render · If a check fails.
 
 ## Start
-1. Copy `source/satire_template.py` to `source/NAME.py`; set `NAME`, and change only its STORY section (title, cast,
+1. **The people (body kit stage 7, 23 Dec):** copy `story/satire-template-people.txt` to `story/NAME-people.txt` and write who
+   they are, a few plain lines each (height, build, skin, hair, clothes; the words are at the top of `source/people.py`).
+   The template turns them into the house's flat 2D people, front, side and back, with nothing else to set
+   (`source/blocks_people.py`, the front door; its MAP says how any move goes on the picture). First run
+   `python3 source/blocks_people.py missing NAME`: it names what cannot be drawn yet (a real person whose head is not
+   traced, a garment nobody has drawn). Build those or tell Sam; the template's checks stop on them.
+   Then copy `source/satire_template.py` to `source/NAME.py`; set `NAME`, and change only its STORY section (title,
    where people stand, who looks at whom, lines, shots, actions as beats). Everything else is already wired in. Set
    `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.

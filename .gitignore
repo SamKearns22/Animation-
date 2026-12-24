@@ -74,3 +74,4 @@ source/data/monitor/
 source/data/world/**/*.jpg
 source/data/fixcheck/*/probe/
 source/data/commons_scene/
+source/data/commons_flat/
