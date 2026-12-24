@@ -48,7 +48,9 @@ The start and handover print finished videos with no film as one line, not one a
 
 ## Sam's answer, 24 Dec, and what went
 "take out every single check that either is invalid, is not functional, has not caught anything for the last 10 films. Strip everything away that
-doesn't serve a direct, consistent, and useful purpose."
+doesn't serve a direct, consistent, and useful purpose. I am shocked by the idea that only 7 out of 563 checks are useful to us. As in the past, I've
+asked over and over again for these checks to be analysed. But no matter, I'm glad you're catching them now, but we need to get all of this useless
+stuff out of the way and only keep what creates quality, economical films."
 - **Kit tests: 571 to 6.** Kept (a real catch on record): knee_one_shape (red since 20 Dec, a real fault still open), early_move_size,
   body_check_back_view, dearest_things_named, crowd_mix_sits_on_the_bench, finder_reaches_shared_nod. Four more had caught something once but were
   permanently red with nobody acting (crowd_pool, claude_md_sentences_never_lost, finished_films_keep_their_bookmark, head_moves_not_comic): gone.
@@ -58,7 +60,7 @@ doesn't serve a direct, consistent, and useful purpose."
 - **finish.py:** proposal, kit-test, acting, screen-acting, paper-look, covered-sign and could-not-test gates gone. Kept: swears, note fixes, Hook Text, pop finder.
 - **Send:** prop sheet, touch and clothes-photo nags gone. **Start and handover:** broken list, finished-film counts, ready card, kit marks gone.
 - **Cast sheet:** crotch, teeth, seated, one-part and blind-judge looks gone; the build and front/three-quarter match stay.
-- 27 whole tool files deleted; all of it is in git before 24 Dec.
+- 28 whole tool files deleted; all of it is in git before 24 Dec.
 - **Kept though under ten films old, because Sam asked for each this month:** swears beeped (19 Dec), a note's own detector (21 Dec), flat 2D (23 Dec), paper look on stills (3 Dec).
 
 ## Left (needs Sam's allow in the app)
