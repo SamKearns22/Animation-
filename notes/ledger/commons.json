@@ -15994,6 +15994,1107 @@
     ]
    },
    "notes_auto": 4
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "c1757fdc",
+   "stage": "auto",
+   "round": null,
+   "notes": 7,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.55,
+   "src": "estimate",
+   "sid": "session_01J1JB7VvmL1Nr9WK9mVSTHR",
+   "effort": "xhigh",
+   "steps": 102,
+   "hist_k": 338,
+   "kinds": {
+    "film-file search": 2.3,
+    "tool search": 26.4,
+    "page.py": 0.5,
+    "renders": 4.1,
+    "pictures": 5.6,
+    "reading chat records": 7.9,
+    "app tools (chats, files sent)": 1.2,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "edit results": 1.7,
+    "running checks and tools": 0.4,
+    "reading files outside the project (scratch, logs)": 0.1,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 34.3,
+    "start-up reading": 14.2,
+    "messages and reminders": 1.3
+   },
+   "calls": {
+    "film-file search": 11,
+    "tool search": 90,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 15,
+    "pictures": 24,
+    "other": 45
+   },
+   "split": {
+    "usd": 12.9904,
+    "total": 12.9904,
+    "floor_k": 44,
+    "blocks": {
+     "new writes": 34.6,
+     "Claude's words": 26.9,
+     "carried history": 22.3,
+     "start-up floor": 16.2
+    },
+    "origins": {
+     "Claude's words": 39.1,
+     "result: tool search": 22.7,
+     "start-up floor": 16.2,
+     "result: other": 12.1,
+     "result: pictures": 4.6,
+     "result: film-file search": 1.7,
+     "messages and reminders": 1.5,
+     "result: renders": 1.2,
+     "result: page.py": 0.6,
+     "Claude's edits": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 16.2,
+     "thinking": 15.4,
+     "writing code": 15.2,
+     "reading chat records": 13.3,
+     "reading notes": 8.2,
+     "commands": 5.7,
+     "reading kit code": 5.6,
+     "looking at pictures": 4.6,
+     "running checks and tools": 4.4,
+     "start-up and handover tools": 2.5,
+     "renders": 2.3,
+     "writing notes": 1.8,
+     "reading guides": 0.9,
+     "messages to Sam": 0.8,
+     "the app's notices and reminders": 0.7,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "helper and chat prompts": 0.6,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "reading film code": 0.3,
+     "background-job notices": 0.2,
+     "reading files outside the project (scratch, logs)": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 13,
+    "work_pct": 0.48,
+    "reads": [
+     [
+      "notes/commons.md",
+      2.8,
+      0.0461
+     ],
+     [
+      "notes/body-kit-commons.md",
+      2.8,
+      0.0461
+     ],
+     [
+      "notes/acting-and-joins-job.md",
+      1.8,
+      0.0302
+     ],
+     [
+      "notes/rules-nothing-keeps.md",
+      1.8,
+      0.0293
+     ],
+     [
+      "source/handover.py",
+      1.7,
+      0.0279
+     ],
+     [
+      "/home/user/Animation-/notes/pause-cost-job.md",
+      1.6,
+      0.0264
+     ],
+     [
+      ".claude/settings.json",
+      1.1,
+      0.0184
+     ],
+     [
+      "notes/rules-into-tools-job.md",
+      1.0,
+      0.017
+     ],
+     [
+      "notes/trim-guides-job.md",
+      0.7,
+      0.011
+     ],
+     [
+      "notes/next-jobs.md",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/tool-jobs.tsv",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/checks/verdicts.md",
+      0.4,
+      0.0062
+     ]
+    ],
+    "base_pct": 6.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 11
+    },
+    "other": {
+     "other": 20,
+     "shared:branches.py": 2,
+     "shared:handover.py": 10,
+     "film notes": 18,
+     "shared:physical.py": 1,
+     "shared:meter.py": 1,
+     "shared:humancheck.py": 2,
+     "shared:blocks_face.py": 7,
+     "guides": 6,
+     "shared:blocks_flat.py": 12,
+     "shared:blocks_body.py": 1,
+     "shared:blocks_folk.py": 1,
+     "shared:blocks_side.py": 3,
+     "shared:flatsolid.py": 1,
+     "shared:flat2d.py": 1,
+     "shared:methods.py": 2,
+     "shared:lying.py": 1,
+     "shared:kittests.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head; git log --oneline -8; git branch -a | head -50; ls; ls guides",
+      "",
+      2309
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "(timeout 110 python3 source/branches.py scan 2>&1 | tail -40)",
+      "",
+      97
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "(time timeout 60 git fetch origin claude/create-claude-md-oe8z4g) 2>&1 | tail -5",
+      "",
+      3312
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "source/*.py notes/*.md",
+      "ACTIVE\\|in progress\\|Next:",
+      "",
+      4466
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/next* notes/open* notes/patriot* notes/register* notes/",
+      "git merge-base --is-ancestor origin/claude/create-claude-md-oe8z4g HEAD && echo ",
+      "",
+      5124
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/tool-jobs.tsv notes/ledger/sam",
+      "cat notes/next-jobs.md | cut -c1-1200; echo ======; cat notes/tool-jobs.tsv | cu",
+      "",
+      3638
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/ledger/sam",
+      "for f in $(git log -60 --diff-filter=AM --name-only --format= -- notes/ledger/sa",
+      "",
+      6282
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/rules-into-tools-job.md",
+      "cat notes/rules-into-tools-job.md | cut -c1-900 | head -90",
+      "",
+      4005
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/acting-and-joins-job.md",
+      "chat 3\\|chat 4\\|step I\\|Next",
+      "",
+      5651
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && cat > /tmp/ev",
+      "",
+      6155
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && python3 /tmp/",
+      "",
+      493
+     ],
+     [
+      18,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/film_plan.py",
+      "rules\\|cost-cut\\|one-engine\\|acting-and\\|commons\\|pause\\|dcgn\\|serene\\|dumbsday-",
+      "",
+      1498
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/ /home/user/Animatio",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && sed -i 's/JSO",
+      "",
+      6342
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "\"created_at\"",
+      "",
+      335
+     ],
+     [
+      24,
+      "other",
+      "shared:meter.py",
+      "source/meter.py notes/ledger/meter* notes/rules-nothing-keeps.md",
+      "python3 source/meter.py 2>&1 | tail -15; tail -4 notes/ledger/meter* 2>/dev/null",
+      "",
+      7113
+     ],
+     [
+      29,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/trim-guides-job.md",
+      "kept_report_faults\\|SEND GATE\\|body_check",
+      "",
+      2707
+     ],
+     [
+      30,
+      "other",
+      "film notes",
+      "notes/commons.md notes/body-kit-commons.md notes/body-kit.md",
+      "waits\\|Waits\\|51\\|awaiting",
+      "",
+      22660
+     ],
+     [
+      33,
+      "other",
+      "shared:handover.py",
+      "source/handover.py ./notes/archive",
+      "kept_report_faults\\|SEND GATE",
+      "",
+      6933
+     ],
+     [
+      34,
+      "other",
+      "shared:humancheck.py",
+      "notes/check-audit-24-dec.md source/humancheck.py source/critique.py notes/next-j",
+      "Correction, 24 Dec 12:55",
+      "",
+      7306
+     ],
+     [
+      36,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py source/handover.py notes/acting-and-joins-job.md notes/chec",
+      "def send_faults",
+      "",
+      3163
+     ],
+     [
+      37,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "body-check\\|send gate",
+      "",
+      1279
+     ],
+     [
+      38,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "glob\\.\\|json\\.",
+      "",
+      815
+     ],
+     [
+      40,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/patriot-christmas.md notes/dumbsday-v2.md notes/",
+      "Next\\|posted\\|POSTED\\|Where",
+      "",
+      5510
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md notes/patriot-christmas.md source/data/films.json",
+      "dumbsday",
+      "",
+      7202
+     ],
+     [
+      42,
+      "other",
+      "film notes",
+      "notes/archive/next-jobs-to-24-dec.md",
+      "R24",
+      "",
+      8860
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "notes/ledger/sam/vezuglcz.md .claude/settings.json .claude/agents .claude/hooks ",
+      "deny\\|allow",
+      "",
+      1526
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && cat > /tmp/ev",
+      "",
+      4357
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "Subagent hand-back",
+      "",
+      103
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && python3 /tmp/",
+      "",
+      103
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && python3 /tmp/",
+      "",
+      103
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "\"created_at\":\"2026-12-24T[0-9:]+",
+      "",
+      112
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && python3 /tmp/",
+      "",
+      1751
+     ],
+     [
+      56,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "kept_report_faults",
+      "",
+      114
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/",
+      "cd /root/.claude/projects/-home-user-Animation-/*/tool-results/ && python3 /tmp/",
+      "",
+      9555
+     ],
+     [
+      62,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "sed -n 1,40p source/branches.py | cut -c1-200; (time timeout 115 python3 source/",
+      "",
+      2608
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "notes/acting-and-joins-job.md notes/next-jobs.md",
+      "git add notes/acting-and-joins-job.md notes/next-jobs.md && git commit -qm \"Cont",
+      "",
+      241
+     ],
+     [
+      69,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/rules-into-tools-job.md",
+      "Build the rules\\|Trim the rules",
+      "",
+      3754
+     ],
+     [
+      72,
+      "other",
+      "shared:handover.py",
+      ".claude/settings.json source/handover.py",
+      "sed -n 122,200p .claude/settings.json; python3 - <<'E' import re p='source/hando",
+      "",
+      884
+     ],
+     [
+      73,
+      "film",
+      "before show",
+      "source/blocks_face.py source/blocks_people.py source/blocks_body.py source/block",
+      "burnham",
+      "",
+      126
+     ],
+     [
+      74,
+      "film",
+      "before show",
+      "source/blocks_face.py source/blocks_people.py source/blocks_body.py source/block",
+      "burnham",
+      "",
+      4390
+     ],
+     [
+      75,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 1,75p source/blocks_face.py | cut -c1-260; sed -n 1215,1262p source/block",
+      "",
+      5648
+     ],
+     [
+      76,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "^#",
+      "",
+      2992
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/blocks-faces.md",
+      "profile\\|side on\\|side-on\\|collar\\|neck",
+      "",
+      16736
+     ],
+     [
+      78,
+      "film",
+      "before show",
+      "story/commons-people.txt",
+      "mkdir -p /tmp/look && ffmpeg -v error -y -i animations/drafts/commons-scene-anim",
+      "",
+      6333
+     ],
+     [
+      79,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "blocks_face\\|FA\\.\\|yaw",
+      "",
+      4966
+     ],
+     [
+      81,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1672,1960p source/blocks_flat.py | cut -c1-230 # all",
+      "",
+      15761
+     ],
+     [
+      85,
+      "other",
+      "guides",
+      "guides/figure-rig.md guides/best-practice.md guides/methods.md",
+      "satire_kit\\|side.view\\|profile",
+      "",
+      909
+     ],
+     [
+      90,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "^def _collar",
+      "",
+      7586
+     ],
+     [
+      91,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_face.py",
+      "def _neck",
+      "",
+      14193
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "A",
+      "",
+      442
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/'hoyle','burghart'/'speaker','burghart'/g\" /tmp/flat/draw.py; python3 ",
+      "",
+      197
+     ],
+     [
+      96,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/*.py",
+      "beard=dict\\|'beard'",
+      "",
+      7529
+     ],
+     [
+      97,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py",
+      "^def _torso",
+      "",
+      12605
+     ],
+     [
+      98,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      ",P[",
+      "",
+      22319
+     ],
+     [
+      100,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' p='source/blocks_flat.py'; s=open(p).read() a=\"\"\" d = BF.Draw(F,",
+      "",
+      364
+     ],
+     [
+      101,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "python3 - <<'E' p='source/blocks_side.py'; s=open(p).read() s=s.replace(\"lip(my)",
+      "",
+      692
+     ],
+     [
+      102,
+      "other",
+      "film notes",
+      "source/*.py story/*people.txt",
+      " ] && break; sleep 5; done; tail -5 /tmp/claude-0/-home-user-Animation-/c1757fdc",
+      "",
+      1192
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "/tmp/flat",
+      "",
+      3438
+     ],
+     [
+      104,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "pkill -f /tmp/flat/side.py; python3 - <<'E' p='source/blocks_side.py'; s=open(p)",
+      "",
+      146
+     ],
+     [
+      106,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "git status --short | head; sed -n 1275,1330p source/blocks_flat.py | cut -c1-330",
+      "",
+      4145
+     ],
+     [
+      107,
+      "other",
+      "shared:flatsolid.py",
+      "source/*.py source/*/*.py source/flatsolid.py source/world.py",
+      "flatsolid|import world|trimesh|_surface\\(|raster|zbuf|z_buf|depth buffer|perspec",
+      "",
+      8431
+     ],
+     [
+      108,
+      "other",
+      "guides",
+      "guides/*.md notes/*.md notes/ledger",
+      "\\b3d\\b|solid (shape|head|body|kit)|as solids|flat 2d",
+      "",
+      15828
+     ],
+     [
+      110,
+      "other",
+      "shared:flat2d.py",
+      "source/flat2d.py notes/solid-allowed.tsv guides/satire.md",
+      "cat source/flat2d.py | cut -c1-260; echo ======; cat notes/solid-allowed.tsv; ec",
+      "",
+      7230
+     ],
+     [
+      111,
+      "film",
+      "before show",
+      "source/blocks_body.py source/blocks_flat.py source/blocks_people.py source/block",
+      "def draw\\b\\|def draw(",
+      "",
+      5467
+     ],
+     [
+      112,
+      "other",
+      "guides",
+      "guides/methods.md guides/kit-catalogue.md source/*flat*.py store/source/*flat*",
+      "3d|solid",
+      "",
+      11584
+     ],
+     [
+      113,
+      "other",
+      "guides",
+      "guides/satire.md guides/film-quality-rules.md",
+      "^\\| *39 |\\*\\*39|rule 39",
+      "",
+      29512
+     ],
+     [
+      114,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md notes/commons.md notes/body-kit-commons.md notes/body-kit.m",
+      "3d|solid|flat",
+      "",
+      26536
+     ],
+     [
+      116,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1672,1845p source/blocks_flat.py | cut -c1-250 # all",
+      "",
+      11258
+     ],
+     [
+      117,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 470,700p source/blocks_face.py | cut -c1-230 # all",
+      "",
+      15867
+     ],
+     [
+      118,
+      "film",
+      "before show",
+      "source/blocks_flat.py source/blocks_people.py source/commons_flat.py source/film",
+      "nod|'yaw'|pitch|head_turn|'look'",
+      "",
+      4302
+     ],
+     [
+      119,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_wear.py source/blocks_body.py",
+      "])/2*u/.0685,3),",
+      "",
+      7622
+     ],
+     [
+      120,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "G\\['side'\\]",
+      "",
+      8783
+     ],
+     [
+      121,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 956,1008p source/blocks_flat.py | cut -c1-330; sed -n 1912,1966p source/b",
+      "",
+      5209
+     ],
+     [
+      122,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py source/blocks_side.py",
+      ")\n# front and back: the traced drawing kept square on; a nod slides it, nothing ",
+      "",
+      556
+     ],
+     [
+      123,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_side.py",
+      "neck=None)",
+      "",
+      266
+     ],
+     [
+      125,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_flat.py",
+      ",",
+      "",
+      146
+     ],
+     [
+      128,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "self\\.R\\b\\|self\\.R\\.T\\|PIVOT) @",
+      "",
+      2104
+     ],
+     [
+      130,
+      "other",
+      "guides",
+      "notes/solid-allowed.tsv source/*.py guides/*.md .claude/hooks/*.py source/kittes",
+      "flat2d\\|solid-allowed",
+      "",
+      1657
+     ],
+     [
+      132,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "def edge",
+      "",
+      7216
+     ],
+     [
+      133,
+      "film",
+      "before show",
+      "source/commons_flat.py source/data/commons_flat/",
+      "^def \\|argv",
+      "",
+      3818
+     ],
+     [
+      134,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /home/user/Animation-/source/blocks_flat.py",
+      "G\\.get('stand')\\|G\\['stand'\\]\\|hide = \\|inside = ",
+      "",
+      2043
+     ],
+     [
+      135,
+      "film",
+      "before show",
+      "source/commons_flat.py source/blocks_folk.py",
+      "def someone\\|def head(",
+      "",
+      1274
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "/tmp/look/folk.jpg",
+      "",
+      551
+     ],
+     [
+      138,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "knit",
+      "",
+      4627
+     ],
+     [
+      141,
+      "film",
+      "before show",
+      "source/blocks_side.py source/commons_flat.py source/data/commons_flat source/dat",
+      " not in P:\\n        return ",
+      "",
+      2356
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "notes/body-kit-commons.md guides/film-quality-rules.md guides/methods.md source/",
+      "^def (draw|paint|render|person|lie|front_frame|hat|car|_draw|seat|hand|through|h",
+      "",
+      2954
+     ],
+     [
+      144,
+      "other",
+      "shared:methods.py",
+      "source/methods.py guides/film-quality-rules.md source/kitfilm.py source/*kittest",
+      "hair3d|bob3d|turnhead|lying|solid_seat|3D|solid",
+      "",
+      4192
+     ],
+     [
+      147,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/methods.py",
+      "^    def |^def ",
+      "",
+      7472
+     ],
+     [
+      153,
+      "film",
+      "before show",
+      "source/blocks_side.py source/commons_flat.py source/data/commons_flat/cards sour",
+      "python3 - <<'E' p='source/blocks_side.py'; s=open(p).read() a=\" long_ = any(max(",
+      "",
+      3763
+     ],
+     [
+      155,
+      "film",
+      "before show",
+      "source/commons_flat.py source/methods.py notes/solid-allowed.tsv guides/methods.",
+      "^gta\\|autism",
+      "",
+      4877
+     ],
+     [
+      156,
+      "other",
+      "film notes",
+      ".claude/settings.json notes/next-jobs.md notes/archive/next-jobs-to-24-dec.md",
+      "R1\\b|R23|R24|body shapes|falls",
+      "",
+      7007
+     ],
+     [
+      157,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "kept_report_faults",
+      "",
+      2006
+     ],
+     [
+      160,
+      "other",
+      "shared:handover.py",
+      "/home/user/Animation-/source/handover.py",
+      "lines 612+52",
+      "",
+      3405
+     ],
+     [
+      163,
+      "other",
+      "other",
+      "",
+      "commons_flat.py still",
+      "",
+      78
+     ],
+     [
+      165,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/*.py",
+      "kept_report_faults",
+      "",
+      171
+     ],
+     [
+      167,
+      "film",
+      "before show",
+      "source/commons_flat.py source/kittests.py .claude/settings.json",
+      "(nohup python3 source/commons_flat.py all /tmp/look/commons-v6.mp4 > /tmp/look/r",
+      "",
+      578
+     ],
+     [
+      170,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cp /tmp/look/ba.jpg animations/commons-side-head-before-after.jpg; tail -2 /tmp/",
+      "",
+      651
+     ],
+     [
+      177,
+      "other",
+      "other",
+      "",
+      "/tmp/look/n2.png",
+      "",
+      189
+     ],
+     [
+      182,
+      "other",
+      "film notes",
+      "notes/acting-and-joins-job.md .claude/settings.json",
+      "commons_flat.py all",
+      "",
+      482
+     ],
+     [
+      183,
+      "other",
+      "shared:methods.py",
+      "source/methods.py guides/film-quality-rules.md notes/trim-guides-job.md",
+      "^source",
+      "",
+      11278
+     ],
+     [
+      185,
+      "other",
+      "film notes",
+      "source/data/commons_flat/cards source/data/commons_flat/frames guides/film-quali",
+      "commons_flat.py all",
+      "",
+      1067
+     ]
+    ]
+   },
+   "notes_auto": 7,
+   "repeats_maybe": [
+    "1. The beck and collar and face shape don't seem to match our usual kits."
+   ]
   }
  ],
  "checks": {},
