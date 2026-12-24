@@ -8,8 +8,9 @@
   notes/tool-jobs.tsv, printed by `handover.py start` for a NAME-job page. Tests: face_size_on_the_board, tool_job_names_its_notes. Full kit check NOT run.
 - **Limits of G:** 6 of 32 liked shots also read SMALLER (meant wide shots), so it is a line to look at, not a stop. A film drawn by the new flat body kit (blocks_flat) names
   no heads, so the board says NOT MEASURED: I's engine must report them (views.TAP stages 'head' / 'head_end', or its own). Birthday 2 is like that now.
-- **Next (its own chat, Opus high to plan):** I, only once the body kit is finished; its plan names the past notes it prevents (H). Then the full kit check
-  (`--work-done "cost cutting job"`), once, in that last chat. After the next film: compare its search share (F) and whether "too far away" came again (G).
+- **Next: I STARTS NOW, chat 3 (Opus high), opened 24 Dec.** Sam, 24 Dec, told it waited for the Commons people: "The House build is a single film so generally not applicable to all films so I'd
+  start now". Plan first; the plan names the past notes it prevents (H) and takes in notes/clipping-job.md (its proposal goes first inside I; it has its own Y or N from Sam). The Commons chat goes on
+  beside it: leave its files alone. Then the full kit check (`--work-done "cost cutting job"`), once, in the job's last chat. After the next film: search share (F), "too far away" (G).
 - **Needs Sam:** nothing. **Account A matches his screen:** 23 Dec, about 23:08 UTC, "This account is 69%"; our last reading (22:35) 69%. **B fits, not a same-minute match:**
   about 23:09 UTC, "Account B is on 19%"; our last B reading (21:58) 17%, rising about 3 points an hour. Compare with B's next reading near 23:09 when a chat there files one.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none
