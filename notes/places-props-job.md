@@ -45,13 +45,13 @@ Need a change in another chat's file: send that chat one short message, do not m
 - When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
-## Where things stand (24 Dec, 12:35, chat session_01J1JB7YdGSumKrMVqoNGc6k; stopped by the cost guard's red limit, handed on)
+## Where things stand (24 Dec, 12:28, chat session_01J1JB7YdGSumKrMVqoNGc6k; stopped by the cost guard's red limit; carried on by session_01J1JB7VTxHP9TE5HL91dVcn)
 **Built and on the main line:** `source/places_furniture.py` (22 shared pieces), `story/ready-places.txt` (five furnished rooms), and in `source/places.py`: `ready: office` and
 `without: the plant; the bin` under `## plan` (without only removes pieces listed above it), pieces placed by their middle and the way they face at their real size, the order of furniture that
 overlaps a little, rugs and sunlight under everything, and the still set kept as one picture (`_kept_back`: 0.27-0.47 s down to 0.06-0.08 s a drawing, same picture dot for dot in five views; not
 where a moving piece such as Coplifting's shop front comes first).
 **NOT usable by a film yet:** four pieces have no reference photo, so `propsheet.need_photo` refuses to draw them, and with them every ready room: filing cabinet, radiator, wall clock, pot plant
-(also pendant lamp). Every test here ran with PROPSHEET_OFF=1. Wikimedia answered 429 to every request from 12:10 to 12:35; Geograph forbids automated searching, so leave it. The other 17 kinds were matched
+(also pendant lamp). Every test here ran with PROPSHEET_OFF=1. Wikimedia answered 429 to every request from about 12:07 to 12:25; Geograph forbids automated searching, so leave it. The other 17 kinds were matched
 to photos already in the project (references/props.txt), looked at only as small pictures.
 
 ### Next, in order
