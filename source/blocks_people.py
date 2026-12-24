@@ -293,6 +293,8 @@ class Actor:
             J = B.joints(self.who, f)
             B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd], -.6, -.2]))
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
+            if f.get('arms') and sd in f['arms']:                       # sat, his hands lie in his lap by name: the one that reaches does not
+                f['arms'] = {q: v for q, v in f['arms'].items() if q != sd}
         return PO.turn(f, view) if view != 'front' else f
 
 
@@ -303,13 +305,14 @@ boxes = {}
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
     part of them by themselves, and inside cover.nearest(img) whatever is nearer shows, dot by dot (flatsolid.py)."""
     import body
     import cover
+    # only: just these parts ('armL'), for a hand that lies on a thing drawn after him
     G = f if 'hipL' in f else FL.track(who, [f], view=view)[0]
     SS = img.size[0] / body.W
     X, Y = cam.P(x, floor)
@@ -368,7 +371,13 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             near, far = (np.pad(q, ((0, max(0, h - q.shape[0])), (0, max(0, w - q.shape[1]))), mode='edge')[:h, :w] for q in (near, far))
             z = zb[bx[1]:bx[3], bx[0]:bx[2]]
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
+            if only:
+                win = (t(a) > 0) & np.isin(t(lab), [names.index(q) + 1 for q in only if q in names])
+            else:
+                win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
             z[win] = t(far)[win]
+            if not only:
+                cover.shown(name, d, bx, z, win)
             t(a)[~win] = 0
     if clear:
         img.alpha_composite(Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)])).crop(trim), bx[:2])

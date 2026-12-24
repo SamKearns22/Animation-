@@ -343,10 +343,32 @@ def nearest(img):
         REC[0].nearest = True
     was, sets.ZBUF[0] = sets.ZBUF[0], np.full((img.size[1], img.size[0]), np.inf, np.float32)
     was_page, PAGE[0] = PAGE[0], img
+    was_shown, SHOWN[0] = SHOWN[0], []
     try:
         yield img
     finally:
-        sets.ZBUF[0], PAGE[0] = was, was_page
+        sets.ZBUF[0], PAGE[0], SHOWN[0] = was, was_page, was_shown
+
+
+SHOWN = [None]                 # inside nearest(): [(name, metres, box, his own distances where he shows)], everybody drawn so far
+TOUCH = [()]                   # whom the person being drawn has a hand on (or who has one on him): those two are laid dot by dot
+
+
+def shown(name, d, bx, z, win):
+    if SHOWN[0] is not None:
+        SHOWN[0].append((name, d, bx, np.where(win, z, np.nan)))
+
+
+def apart(name, d, bx, z, there, win):
+    """Two people who do not touch go one in front of the other, whole, like cut-outs: by distance alone, somebody's swinging arm went into the chest of whoever he passed (rules into tools, 24 Dec)."""
+    for who, e, b, q in SHOWN[0] or ():
+        x0, y0, x1, y1 = max(b[0], bx[0]), max(b[1], bx[1]), min(b[2], bx[2]), min(b[3], bx[3])
+        if who == name or who in TOUCH[0] or x1 <= x0 or y1 <= y0:
+            continue
+        me = np.s_[y0 - bx[1]:y1 - bx[1], x0 - bx[0]:x1 - bx[0]]
+        his = z[me] == q[y0 - b[1]:y1 - b[1], x0 - b[0]:x1 - b[0]]
+        win[me] = np.where(his, there[me] & (d <= e + 1e-6), win[me])
+    return win
 
 
 def depths_of(img):
@@ -400,16 +422,17 @@ def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text
 
 
 @contextlib.contextmanager
-def person(img, who, depth, flat_person=True):
+def person(img, who, depth, flat_person=True, touch=()):
     """A film's own person at `depth` m from the lens. Drawn by the people kit (views.person), the arms are split off
     at their real depth; drawn any other way (body.person), the whole person is one layer at that depth."""
     import fixtrace
     was_who, fixtrace.WHO[0] = fixtrace.WHO[0], who   # fixcheck.py: whose head each traced beard is
     was_now, NOW[0] = NOW[0], (who, float(depth))     # blocks_people.draw: who this is and how far, recording or not
+    was_touch, TOUCH[0] = TOUCH[0], tuple(touch)
     try:
         yield from _person(img, who, depth, flat_person)
     finally:
-        fixtrace.WHO[0], NOW[0] = was_who, was_now
+        fixtrace.WHO[0], NOW[0], TOUCH[0] = was_who, was_now, was_touch
 
 
 def _person(img, who, depth, flat_person):
