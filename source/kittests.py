@@ -587,7 +587,7 @@ def main():
             known.append(fn.__name__)               # marked known, in its limit: one count line at the end
         else:
             print(f"{'PASS' if ok else 'FAIL'} {fn.__name__}: {detail}")
-            print(f"     ({(fn.__doc__ or '').strip().splitlines()[0]})", flush=True)
+            print(f"     ({((fn.__doc__ or '').strip().splitlines() or ['no note on what it guards'])[0]})", flush=True)     # (24 Dec: a test with none stopped every test after it)
             if not ok:
                 print(kitmarks.fail_note(fn.__name__, marks), flush=True)
         if ok and reads is not None:

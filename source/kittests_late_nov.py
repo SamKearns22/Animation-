@@ -1373,15 +1373,16 @@ def checks_follow_the_drawing():
     if miss:
         out.append(f'shot 4: crew not recorded under their names: {miss}')
     # the chat 16 frames: no false fault left (shot 1 window, shot 4 tower and wall, shot 6 behind Danny, shot 10)
-    for t in (2.75, 11.0, 20.0, 40.0):
+    boat = F.T0['10'] + 1.3                      # the boat's shot: found by its name (24 Dec: a re-timing had left the old 40.0 s on the prison gate, and this test red)
+    for t in (2.75, 11.0, 20.0, boat):
         items, frame, _ = C.record(F, t)
-        if t == 40.0:          # chat 18: the boat's men recorded once each (no key-colour copies), the boat itself too
+        if t == boat:          # chat 18: the boat's men recorded once each (no key-colour copies), the boat itself too
             from collections import Counter
             twice = [k for k, v in Counter(i['name'] for i in items if i.get('kind') == 'person').items() if v > 1]
             if twice:
-                out.append(f'40 s: recorded more than once: {twice[:4]}')
+                out.append(f'the boat shot: recorded more than once: {twice[:4]}')
             if "the boat's near side" not in {i['name'] for i in items}:
-                out.append("40 s: the boat's near side not recorded")
+                out.append("the boat shot: the boat's near side not recorded")
         bad = [f'{a["name"]} over {b["name"]}' for a, b, n in C.faults(items, frame)]
         if bad:
             out.append(f'{t} s: {bad[:3]}')

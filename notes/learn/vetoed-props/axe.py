@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'source'))
 sys.path.insert(0, HERE)
-import practice as PR               # noqa: E402  chat 1's room, desk-top drawing and axe picture (not its poses)
+import vetoed_practice as PR               # noqa: E402  chat 1's room, desk-top drawing and axe picture (not its poses)
 import sets as S                    # noqa: E402
 import views as V                   # noqa: E402
 import moves                        # noqa: E402

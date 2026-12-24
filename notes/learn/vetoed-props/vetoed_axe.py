@@ -25,7 +25,7 @@ import body as _B                   # noqa: E402
 
 _keep = (_B.SS,)
 import axe as A                     # noqa: E402  (practice.py sets body.SS = 1 on import: put back below)
-import practice as PR               # noqa: E402
+import vetoed_practice as PR               # noqa: E402
 _B.SS = _keep[0]
 import views as V                   # noqa: E402
 
