@@ -67,3 +67,12 @@ stuff out of the way and only keep what creates quality, economical films."
 Reply-time hooks for propose.py, plangate.py, watcher.py, touch.py and triggerguard.py switched off; plangate.py, watcher.py, triggerguard.py deleted.
 Not judged one by one: about 130 small check functions inside the drawing kits and finished films' code (nothing runs them as a step of their own),
 and the cost guards (limits, model, search reminder, cost watch). The fresh-eye critique has no catch record.
+
+## Why the checks piled up (Sam, 24 Dec), and what still fed it
+"for the longest time in this project ... particularly in the months of October and November, whenever we encountered a problem, Claude's first response would be to, okay, we'll add a
+check. ... It was an automated response." "if it's not going to accomplish anything or serve a purpose, we don't want it there. We don't want it to be a knee-jerk reaction to a problem
+because if it goes against the philosophy of right first time."
+Found in our own forms the same day, and changed: every note of his had to name "the check that should have caught it" before a chat could end; a rule counted only with "a working
+check"; "first improve the check that missed it"; a repeat note meant "a check is missing: add it"; the end-of-film pass asked for "the check that missed it". Each now asks which tool,
+step or guide let it happen, and what was changed there. Rule 105 (a detector for every note, his ask of 21 Dec): settled by his answer, "it's really contextual, because if the check is useful and it works,
+then I'm open to it": before and after compared for every fix; a detector only where a fix has failed once, the eye can't judge it, or it will serve other films.

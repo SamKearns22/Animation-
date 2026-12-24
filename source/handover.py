@@ -485,7 +485,7 @@ def caught_column(notes_path):
             cells = [c.strip().lower() for c in ln.strip().strip('|').split('|')]
             if cells and cells[0] == '#':
                 for i, c in enumerate(cells):
-                    if 'should have caught' in c:
+                    if 'let it through' in c or 'should have caught' in c:      # (films before 24 Dec: the old heading)
                         return i
     return 5
 
@@ -532,12 +532,12 @@ def table_faults(tr, film, old=None, path=None):
             tag = f'note {note}' if note else t[11:16]
             if not ln or ln == 'no words':
                 faults.append(f'STOP: NO NOTES ROW {tag}: "{a[:90]}" (add its row to the "## Notes" table of '
-                              f'notes/{film}.md: should have caught, given before; Vetoed lessons fix 4)')
+                              f'notes/{film}.md: the tool that let it through, given before; Vetoed lessons fix 4)')
                 continue
             cells = by_line.get(ln) or by_norm.get(_norm(ln), [])
             caught = cells[ci] if len(cells) > ci else ''
             if not caught or not GIVEN.search(ln):
-                faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "should have caught" and "new kind" / '
+                faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "tool that let it through" and "new kind" / '
                               '"seen before" / "choice" (given before?)')
     return faults
 

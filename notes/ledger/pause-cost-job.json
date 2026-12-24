@@ -1,0 +1,80 @@
+{
+ "film": "pause-cost-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-24",
+   "chat": "61dcff71",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.03,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZGT6NoHimy2LswGPG",
+   "effort": "low",
+   "steps": 2,
+   "hist_k": 51,
+   "kinds": {
+    "tool lookups": 1.4,
+    "app tools (chats, files sent)": 9.8,
+    "start-up reading": 75.3,
+    "Claude's words (thinking and writing)": 13.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 0,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 5
+   },
+   "split": {
+    "usd": 0.1234,
+    "total": 0.1234,
+    "floor_k": 46,
+    "blocks": {
+     "start-up floor": 72.1,
+     "new writes": 16.9,
+     "Claude's words": 11.1
+    },
+    "origins": {
+     "start-up floor": 72.1,
+     "result: other": 15.0,
+     "Claude's words": 12.9
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 72.1,
+     "app tools (chats, files sent)": 14.8,
+     "commands": 8.9,
+     "thinking": 3.4,
+     "messages to Sam": 0.7,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [],
+    "base_pct": 3.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {},
+    "ticked": 0,
+    "edited film code": false,
+    "list": []
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}

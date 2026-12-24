@@ -62,8 +62,8 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 213 files, 113,652 lines.
-- Run by name, or by a test: 75 files, 33,127 lines. Kit tests: 1 files, 354 lines.
+- A new film loads: 214 files, 113,920 lines.
+- Run by name, or by a test: 75 files, 33,143 lines. Kit tests: 1 files, 354 lines.
 - Finished films' own, no new film loads them: 92 files, 62,671 lines. Loaded by nothing in use: 71 files, 24,736 lines.
 - The code finder already puts finished films' code last; a plain search does not, so use the finder first.
 - Finished films' code a new film still drags in: brexit_is_done, brexit_is_done_action, mossad, mossad_audio, patriots5_cast, patriots5_tower.
