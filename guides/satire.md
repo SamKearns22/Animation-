@@ -4,7 +4,7 @@ For every TikTok film. The rules are the rulebook, `guides/film-quality-rules.md
 **Contents:** Start · The look · Getting a likeness and a prop right · Movement · One set, one plan · Staging and acting · Subtitles and sound · Render
 
 ## Start
-1. **A film is its words.** `python3 source/film_plan.py new NAME` makes the film's code (nothing in it to change) and three text files in `story/`: `NAME-people.txt` (who they are; words: top of `source/people.py`), `NAME-places.txt` (the sets in metres and the cameras; `source/places.py`) and `NAME-plan.txt` (lines, shots, where people stand and look, what they feel and do, each tied to a time or to a word as it is said; every word: top of `source/film_plan.py`). Worked example: `story/engine-proof-plan.txt`.
+1. **A film is its words.** `python3 source/film_plan.py new NAME` makes the film's code (nothing in it to change) and three text files in `story/`: `NAME-people.txt` (who they are; words: top of `source/people.py`), `NAME-places.txt` (the sets in metres and the cameras; `source/places.py`) and `NAME-plan.txt` (lines, shots, where people stand and look, what they feel and do, each tied to a time or to a word as it is said; every word: top of `source/film_plan.py`; a person's mark is metres on the place's own plan, the same numbers as the places file). Worked example: `story/engine-proof-plan.txt`.
 2. `python3 source/blocks_people.py missing NAME`: who and what cannot be drawn yet (a real person with no traced head, a garment nobody has drawn). Build it or tell Sam.
 3. `python3 source/film_plan.py faults NAME`, seconds, before drawing anything: what cannot be drawn as written, by line number; what jumps at a cut; who says a line with no feeling or does nothing; how big each face will be. Put it right in the text.
 4. **What looks after itself:** eyes (a speaker at whom he speaks to, the rest at the speaker; write `looks` only for a look that means something), changes carried over a cut (`join: later` when time has passed), people walking round furniture and each other, chairs, held things fetched and put back, hands letting go, nods the right size. Every stills, check and video step prints `DONE FOR YOU` (read it: the framing may want to follow) and `CANNOT` (mend it in the plan, never in the drawing).
@@ -19,6 +19,7 @@ Sam, 23 Dec: keep the "Filmcow" art style, "more deadpan, a little flatter, but 
 - **What makes a drawing look AI-made, so never:** blushed cheeks, a ring, shine or sparkle in the eye, lashes, lid shadow, brow hairs, two-tone lips, shiny hair, thick lines that swell, wide staring eyes, every feature pushed at once. Faces: plain iris and pupil, lids a little low, a deadpan resting face; the likeness is in the traced shapes.
 - **Hand-cut, slightly lumpy shapes,** never perfect ovals or ruler-straight boxes; invented people a touch uneven. Every copy differs in colour, size and facing. Hands are plain circles with props laid over them.
 - **Hair is one shape with one outline;** nothing peeks out behind it. An eye is one opening between two lids, the iris cut to it. A pattern on clothes bends round the body. Lettering is drawn once, large, and scaled.
+- **Detail goes where the eye should go:** faces, hands, the key prop; the rest is simpler. A detail too small to read looks like a glitch: give it a clear outline at phone size, or ask Sam whether to keep it.
 - **Deadpan faces, hard cuts,** a close-up for the reaction that matters, no title.
 - **No cartoon shorthand** (sweat drops, anger veins, stars, motion lines) unless Sam asks: show it with the face and body. Dust, smoke and explosions are many irregular pieces that thin out, never stars or a white flash.
 - **Nothing blank:** every wall and building in view has windows, doors, signs, drainpipes or posters. Signs are neutral and true to the place; **never add a joke Sam hasn't approved:** put it to him as a question with the cast sheet.
@@ -27,7 +28,7 @@ Sam, 23 Dec: keep the "Filmcow" art style, "more deadpan, a little flatter, but 
 ## Getting a likeness and a prop right
 - **Never draw blind.** No reference: stop and ask Sam; never from memory.
 - **A reference is a checklist.** Write down what it shows (how many, colours, positions, which way it faces, brands, proportions; read every word on it), then `python3 source/compare.py REF OURS OUT.jpg` and tick each one before sending.
-- **A likeness:** write the four things a stranger would know them by before tracing (`notes/blocks-faces.md`); look beside two photos, one turned; judge at phone size.
+- **A likeness:** write the four things a stranger would know them by before tracing (`notes/blocks-faces.md`); look beside two photos, one turned; judge at phone size. An invented person is compared with our real ones, so nobody looks like a politician by accident.
 - **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up). People at their real heights beside each other. Skirts start at the waist, suit jackets end below the hips, a knee-length hem sits at the knee. Never resize a person to fit a prop: change the pose.
 
 ## Movement
@@ -41,9 +42,9 @@ Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `holds`, `hand 
 
 ## One set, one plan
 - **Every place is lines in `story/NAME-places.txt`.** Start from a furnished one (`ready: office`, grand office, living room, meeting room, waiting room, street, high street; `story/ready-places.txt`), make it the film's own (its colours, `without:`, pieces of its own: words at the top of `source/places_furniture.py` indoors, `source/places_street.py` outdoors), and draw a missing piece there as a new kind from a real photo listed in `references/props.txt`, so the next film has it too.
-- **Every shot is a camera on that one plan:** close-ups and reverse angles show the same room, furniture and props. Never redraw a place by hand for one shot. The camera may stand inside a wall: that wall is taken away.
+- **Every shot is a camera on that one plan:** close-ups and reverse angles show the same room, furniture and props. Never redraw a place by hand for one shot. A thing seen in more than one place (a vehicle, a chair) is one drawing at one size beside its people. With the camera at eye height, every standing adult's eyes sit on the horizon. The camera may stand inside a wall: that wall is taken away.
 - **Everything on a table or shelf has one place in the plan.** A busy scene is busy in every shot. A new prop goes on the cast sheet beside a person.
-- **What moves is moved by something:** the hand is on it for the whole touch, and seen. Loose things behave as pieces: stacks topple, a glass tips before it spills, a long piece lands lying down, what is dropped lands and stays there. Damage and stains stay to the end of the film.
+- **What moves is moved by something:** the hand is on it for the whole touch, and seen. Loose things behave as pieces: stacks topple, a glass tips before it spills, a long piece lands lying down, what is dropped or thrown goes the way it was pushed, scatters unevenly, lands and stays there. If the script says somebody hits something, they really touch it. Damage and stains stay to the end of the film.
 - Things on the floor are drawn before the people; effects land on a surface, cut to its outline; writing the audience must read is never covered.
 
 ## Staging and acting
@@ -62,12 +63,13 @@ Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `holds`, `hand 
 - **Subtitles:** two to five words at a time, each on its first word, never ahead of the voice; a punchline gets its own. Spelled as spoken; words are never disguised. Sam's times refer to the last video he watched.
 - **Voices only** unless the script or Sam asks for effects. No room tone or background hum: silence stays silent. An effect starts when it really starts, one per hit, only with it in frame. A join in a song skips or doubles no beat.
 - **Cut a recording only in a moment of silence;** lines recorded in one go and played back to back stay one unbroken piece. The tail of a word is kept, the voice softened and the loudness set by the tools (`takes.clean`, `finish.py`): never squash a voice to make it loud.
-- **A bad sound:** first a clip of the original beside ours at the same volume, to learn where the fault is. A sound fix goes to Sam as sound over one still before any render. Wind rumble, dead silence or a jump in volume in his take may be meant: ask, change nothing.
+- **A bad sound:** first a clip of the original beside ours at the same volume, to learn where the fault is. A sound fix goes to Sam as sound over one still before any render. What the check prints as `QUESTION FOR SAM` (wind rumble, dead silence, a jump in volume) may be meant: ask, change nothing.
+- A line said faster than 220 words a minute: add a short breath where two takes join; if it still runs fast, say so, never paraphrase.
 - Speech-to-text starts a word too early at a take's first word and after a pause: set those from the sound itself.
 
 ## Render
 - **An animatic is always `--small`:** `python3 source/NAME.py final source/data/NAME-clean.mp4 --small`, then `python3 source/finish.py source/data/NAME-clean.mp4 animations/NAME-vertical.mp4 --film NAME` (subtitles, Hook Text). The final, after Sam's clear yes, is the same without `--small`.
 - **A clip** of a moment: `final OUT.mp4 --small --span T0 T1`. One shot again: `--redo SHOT`. A subtitle or Hook Text note: change the words and run `finish.py` again (seconds, no render). A sound note: rebuild only the sound.
-- A small fix to a finished film is spliced in (`--span ... --nostamp`, `source/splice.py`), never a full re-render without his Y. Join clips with `source/join.py`.
+- A small fix to a finished film is spliced in (`--span ... --nostamp`, `source/splice.py`), never a full re-render without his Y. Join clips with `source/join.py`. To shorten a moment, draw it shorter: never cut frames out of a finished render.
 - **Stop a background job with its own task stop,** never `pkill -f`. Never send a file older than the code. Say how long it will take.
 - **A fault in one piece is a fault of its kind:** fix every piece like it, not only the one named. A fault the check prints that is meant (a stunned stare, a body thrown) is said to Sam on the "Checks:" line.

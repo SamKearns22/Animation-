@@ -2,7 +2,7 @@
 
 Read only the part for the scene in hand. The method is `guides/satire.md`; the rules are the rulebook.
 
-**The comedy.** Sincere people, a still camera, hard cuts, absurdity played straight. Set-up, then payoff: no text on screen, in the post or in hashtags gives the joke away, and the give-away stays out of the opening shot. A sudden decision to do nothing is funnier straight after a rush. Opposite tones between two people sharpen both. Topical films go out within 24-48 hours of the news. The first seconds need a reason to stay (a person, a situation, a question), not a joke.
+**The comedy.** Sincere people, a still camera, hard cuts, absurdity played straight. Set-up, then payoff: no text on screen, in the post or in hashtags gives the joke away, and the give-away stays out of the opening shot. A sudden decision to do nothing is funnier straight after a rush. Opposite tones between two people sharpen both. Silence is a tool: a held moment can carry the biggest laugh, and a beat of quiet makes a hit land harder. Topical films go out within 24-48 hours of the news. The first seconds need a reason to stay (a person, a situation, a question), not a joke.
 
 **Satire and real people.** Aim at what people do in public, never private individuals; caricature, never a photo-real likeness; suggest organisations by colour and generic signs, not logos. Learn from a style, never copy its images, logos or music. Never satirise Grenfell. People in hard situations are drawn with dignity and their own faces.
 
@@ -18,9 +18,9 @@ Read only the part for the scene in hand. The method is `guides/satire.md`; the 
 
 **Remaking real footage.** Step through the source at 6-10 frames a second and write down positions, angles and timings; work out where its camera stands; build what the action touches through that same camera; check frames side by side before the first animatic.
 
-**A real artwork.** Work from the best scan. Keep the artist's own line and colours and move only what the joke needs; whatever moves is redrawn whole, with the picture mended behind it.
+**A real artwork.** Work from the best scan. Keep the artist's own line and colours and move only what the joke needs; whatever moves is redrawn whole, with the picture mended behind it. Trace into the artwork's own few colours, enlarging the photo first and cleaning gently (a strong clean-up wiped out whole soldiers); compare every figure with its photo and put lost faces back by hand. When the camera shakes, repeat the picture's edge, never wrap it round.
 
-**A hospital, an ambulance, a small boat, any real setting.** Look up who and what is really there before drawing.
+**A hospital, an ambulance, a small boat, any real setting.** Look up who and what is really there before drawing (small-boat arrivals: about 13% women, most with covered hair; an ambulance: oxygen cylinder, labelled drawers, kit bags, sharps bin, drip bag, blue light through a frosted window). Things are used the real way round, and badges and costume stay on everyone in every shot.
 
 **Long speeches.** No single shot over about 6-8 s: cut to the listener's reaction.
 

@@ -97,6 +97,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Every frame of a clip looked at, only what changed | `source/seeing.py` | on Sam's yes |
 | Clipping: the nearest thing shows; what goes through what | `source/cover.py`, `source/world.py`, `source/flatsolid.py`, `source/clipstamp.py` | by itself in every render |
 | A fix proved before and after; a fresh pair of eyes; does a stranger name this head? | `source/fixcheck.py`, `source/critique.py`, `source/nametest.py` | |
+| The paper look on any picture for Sam; anything drawn solid, named | `source/house_look.py`, `source/flat2d.py` | by themselves |
 | Quick animatics, drawings kept between chats, finished films kept | `source/quickrender.py`, `source/framestore.py`, `source/freeze.py` | by themselves |
 | Finding code; what a chat cost; the weekly meter; the handover | `source/page.py`, `source/ledger.py`, `source/meter.py`, `source/rounds.py`, `source/handover.py` | |
 | The proposal route; the dearest things a film paid for | `source/propose.py`, `source/dearest.py` | when Sam asks |
@@ -160,7 +161,10 @@ Their code left the project on 24 Dec; its history keeps it: `git fetch -q --dep
 | A door that slams, a ghost, floating | `midterminal_moves` |
 | A whale breaking the surface | `flying_whales_fx` |
 | Shell burst on a bunker, salute, thrown back | `patriots3_fx`, `patriots3_act` |
-| Fire across a desk and rug | `vetoed` |
+| Fire across a desk and rug; a pour's gurgle | `vetoed`, `vetoed_sound` |
+| Court, prison, studio and gatehouse paintings | `blessed_sets` |
+| A seated sigh and climbing onto a bunk | `patriots5_cell` |
+| Office dancing, falls and heaps | `birthday`, `birthday2` |
 
 ## Built in
 What the kit does by itself on every film (these were rules until 9 Dec) is tagged beside the code: `python3 source/builtin.py` prints the list. To change one, change its `# BUILT-IN` line.

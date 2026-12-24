@@ -325,6 +325,8 @@ def sized(F):
             if id(p.it) in seen or p.d0 is None or k in OUTDOORS or k in _NOT:
                 continue
             seen.add(id(p.it))
+            if k == 'table' and p.real[2] < .6:                     # a coffee table is a real table too (the ready living room's own was called a fault, and stopped the film's check)
+                real = (1.05, .6, .43)
             if real and not p.kind.get('wall'):
                 out.append((p.it['name'], (real[0], real[2]), p.real[0], p.real[2], None))
             elif k in sizes.SIZES and 'x' in p.it['raw'] and 'z' in p.it['raw']:

@@ -26,10 +26,10 @@
 - **The first frame moves, with sound.** A held title card lost most viewers in 3 seconds.
 - **Jokes early** (Sam, 16 Oct): the first laugh within about 5 s, the best before halfway, under about 40 s unless the laughs keep coming. Best jokes late: 9.3 s watched of 60. An outburst in the first seconds: 24.9 s of 51, and 30 followers.
 - Films under 30 s held best (41-56% watched); 50-60 s films 19-35%. Say so if a script breaks this.
-- Weekly: news-to-post time, followers per 1,000 views (aim 10; it was 1-3), share watched. The record: `story/metrics.md`.
+- Weekly: news-to-post time, followers per 1,000 views (aim 10; it was 1-3), share watched. The record: `story/metrics.md`. Goals (Sam, 15 Oct): mid-January 2,000-3,000 views typical and 1,000 followers; autumn 2027, about 10,000 followers.
 
 ## Posting
 - **News films go up as soon as they are ready.** Otherwise weekdays about 4pm, weekends about 10am (UK, from one week in October: re-check). Never 1am-6am.
 - **Sam writes the post text and the pinned question; never suggest wording for them.** You can suggest a cover frame: a face mid-line that doesn't spoil the joke (it can't be changed after posting).
-- **Hashtags (Sam, 9 Nov):** at every final suggest five, only if each is a real search term, said as checked or unchecked. Start from the names in the Hook Text and the screenplay (Sam, 2 Dec: "why did you miss #DannyTommo"), then each tag's newest posts. No #animation, #fyp or joke tags, none that gives away the twist.
-- Why, and the evidence: `research/tiktok-posting-research.md`. Pin the three best films on the profile. Reply to comments in the first hour.
+- **Hashtags (Sam, 9 Nov):** at every final suggest five, only if each is a real search term, said as checked or unchecked. Start from the names in the Hook Text and the screenplay (Sam, 2 Dec: "why did you miss #DannyTommo"), then each tag's newest posts (through the post-search provider; TikTok's own tag pages are closed to the tools). No #animation, #fyp or joke tags, none that gives away the twist.
+- Why, and the evidence: `research/tiktok-posting-research.md`. Pin the three best films on the profile. TikTok's AI label is for realistic AI content: our flat cartoons with Sam's own voices are not that. Words are never disguised in subtitles: plain ones did not hold a film back. Reply to comments in the first hour.
