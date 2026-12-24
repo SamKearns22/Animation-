@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 26.0% of a week; spent 27.05% (+1.05); 11 chats, 0 rounds, 18 notes, 0 repeated.**
+**Estimate 26.0% of a week; spent 27.3% (+1.30); 11 chats, 0 rounds, 18 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -32,7 +32,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-23 | 472ebb08 | est | opus | auto |  | 0.81 |  | 0 | 0 |
 | 2026-12-23 | 8917db2f | est | opus | auto |  | 2.19 |  | 0 | 0 |
 | 2026-12-23 | 297689d9 | est | sonnet | auto |  | 0.31 |  | 1 | 0 |
-| 2026-12-23 | 6cd1f487 | est | opus | auto |  | 3.99 |  | 4 | 0 |
+| 2026-12-23 | 6cd1f487 | est | opus | auto |  | 4.24 |  | 4 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-23 0f2296e6 (auto): 86 steps, history 153k at the end; Claude's words (thinking and writing) 34.3%, tool search 26.2%, renders 14.1%, start-up reading 10.5%, messages and reminders 4.6%, reading chat records 2.9%, pictures 2.7%, app tools (chats, files sent) 1.7%, film-file search 0.8%, running checks and tools 0.8%, reading guides 0.6%, page.py 0.4%, tool lookups 0.3%, small shell commands (listing, moving, copying) 0.1%
@@ -45,7 +45,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-23 472ebb08 (auto): 40 steps, history 198k at the end; Claude's words (thinking and writing) 28.9%, start-up reading 15%, messages and reminders 12%, pictures 10.4%, tool search 9.8%, film-file search 9.7%, reading chat records 4.8%, running checks and tools 3.3%, renders 2.2%, app tools (chats, files sent) 1.8%, reading kit code 0.9%, small shell commands (listing, moving, copying) 0.6%, whole-file .py read 0.5%, tool lookups 0.1%
 - 2026-12-23 8917db2f (auto): 79 steps, history 348k at the end; Claude's words (thinking and writing) 35%, tool search 17.1%, film-file search 9.4%, start-up reading 9.3%, pictures 8.4%, messages and reminders 6.3%, whole-file .py read 5.6%, renders 5%, running checks and tools 1.8%, app tools (chats, files sent) 1.2%, reading guides 0.4%, reading chat records 0.4%, tool lookups 0.1%
 - 2026-12-23 297689d9 (auto): 58 steps, history 86k at the end; start-up reading 28.8%, memory lapses (re-paying for the whole chat after a gap) 27.6%, Claude's words (thinking and writing) 18.8%, app tools (chats, files sent) 6.6%, messages and reminders 6.6%, tool search 6.1%, small shell commands (listing, moving, copying) 3.1%, film-file search 1.6%, start-up and handover tools 0.3%, reading files outside the project (scratch, logs) 0.2%, tool lookups 0.1%
-- 2026-12-23 6cd1f487 (auto): 133 steps, history 505k at the end; Claude's words (thinking and writing) 35.6%, tool search 16.1%, messages and reminders 10.5%, pictures 8.1%, film-file search 7.7%, start-up reading 7.5%, renders 6.5%, whole-file .py read 3%, app tools (chats, files sent) 2.2%, small shell commands (listing, moving, copying) 1.3%, reading chat records 1.1%, page.py 0.4%, reading notes 0.3%, tool lookups 0.1%
+- 2026-12-23 6cd1f487 (auto): 142 steps, history 513k at the end; Claude's words (thinking and writing) 35.7%, tool search 15.8%, messages and reminders 11%, pictures 8%, start-up reading 7.6%, film-file search 7.5%, renders 6.2%, whole-file .py read 3%, app tools (chats, files sent) 2.3%, small shell commands (listing, moving, copying) 1.2%, reading chat records 1.1%, page.py 0.4%, reading notes 0.3%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-23 0f2296e6 (auto): Claude's words 30.7%, new writes 29%, carried history 25.8%, start-up floor 14.5%. Biggest origins: Claude's words 47.5%, result: tool search 23.1%, start-up floor 14.5%. Leftover 0%
@@ -58,10 +58,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-23 472ebb08 (auto): new writes 41%, carried history 23.3%, Claude's words 20.5%, start-up floor 15.3%. Biggest origins: Claude's words 29.5%, start-up floor 15.3%, result: pictures 14.7%. Leftover 0%
 - 2026-12-23 8917db2f (auto): carried history 37.7%, new writes 30.2%, Claude's words 22.3%, start-up floor 9.8%. Biggest origins: Claude's words 37%, result: tool search 19.2%, start-up floor 9.8%. Leftover 0%
 - 2026-12-23 297689d9 (auto): new writes 43.5%, start-up floor 30.8%, Claude's words 14.1%, carried history 11.7%. Biggest origins: start-up floor 30.8%, cache re-write 29.5%, Claude's words 20.1%. Leftover 0%
-- 2026-12-23 6cd1f487 (auto): carried history 43.5%, new writes 25.1%, Claude's words 23%, start-up floor 8.5%. Biggest origins: Claude's words 40.5%, messages and reminders 11.9%, result: tool search 11.6%. Leftover 0%
+- 2026-12-23 6cd1f487 (auto): carried history 45.8%, new writes 24%, Claude's words 21.8%, start-up floor 8.5%. Biggest origins: Claude's words 39.8%, messages and reminders 12.3%, result: tool search 11.7%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 13% of the film (3.40% of a week over 11 chats: start 2.98, re-learning 0.42; 0.31% a chat; step-1 context re-read is 9% of a chat on average).
+A new chat's start and re-learning cost 12% of the film (3.40% of a week over 11 chats: start 2.98, re-learning 0.42; 0.31% a chat; step-1 context re-read is 9% of a chat on average).
 - 2026-12-23 0f2296e6: step-1 context 45k; first real work at step 10 (0.48% of a week); read before it: guides/film-quality-rules.md 7.8k, guides/job-packs.md 2.9k, notes/_template.md 2.3k, notes/coplifting.md 2k, notes/vetoed-beats.md 1.6k, notes/vetoed.md 1.6k
 - 2026-12-23 204f84d0: step-1 context 46k; first real work at step 5 (0.15% of a week); read before it: notes/patriot-christmas.md 4.8k, notes/body-kit.md 2.3k, notes/learn/patriot-christmas/README.md 1.3k, notes/patriot-christmas-beats.md 1.1k
 - 2026-12-23 6f31fd5c: step-1 context 46k; first real work at step 7 (0.19% of a week); read before it: source/patriot_christmas.py 4.6k, /tmp/pcs/old.jpg 1.6k, /tmp/pcs/b0/p02.png 1.6k, story/patriot-christmas-places.txt 1.3k, story/patriot-christmas-people.txt 1.3k, source/patriot_christmas_cast.py 1.3k
