@@ -133,3 +133,61 @@ waste bin: at -1.98 0, depth 4.75 (the bin)
 ## view: waiting-room (straight on)
 camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
 people: A 3.2, B 3.2
+
+# STREETS (the pieces: the top of source/places_street.py). People stand well on either pavement (x 3.2 to 5, or -5 to -3.2). A camera inside the houses (x beyond 5.2) looks across
+# the road: the row it stands in is taken away. The road runs away from us.
+
+# place: street
+colours: brick 180 98 76 | trim 232 224 206 | tarmac 112 115 122 | pavement 186 181 171
+
+## plan (an ordinary street of terraced houses)
+street: x -5.2 to 5.2, z 0 to 30, depth -45 to 62, road -3 3, tarmac tarmac, pavement pavement, seed 2 (the street)
+terrace: at 9.2 0, depth 8, faces left, wide 100, colour brick, second trim, seed 3 (the houses on the right)
+terrace: at -9.2 0, depth 8, faces right, wide 100, colour brick, second trim, seed 8 (the houses on the left)
+terrace: at 0 0, depth 68, wide 40, colour 168 112 88, second trim, seed 5 (the houses at the end)
+parked car: at -2.05 0, depth 11.5, colour 190 62 54 (the red car)
+parked car: at -2.05 0, depth 17.2, faces away, colour 224 222 214 (the white car)
+parked car: at -2.05 0, depth 29, colour 70 98 140 (the blue car)
+parked car: at 2.05 0, depth 15.5, faces away, colour 92 120 104 (the green car)
+parked car: at 2.05 0, depth -4.5, faces away, colour 212 168 74 (the yellow car)
+parked car: at -2.05 0, depth 2.2, colour 74 78 88 (the grey car)
+street lamp: at 3.35 0, depth 12.5, faces left (the lamp post)
+street lamp: at -3.35 0, depth 25, faces right (the far lamp post)
+street lamp: at -3.35 0, depth -4, faces right (the lamp post behind)
+street tree: at -3.75 0, depth 14.5, seed 1 (the tree)
+street tree: at 3.75 0, depth 21, seed 2 (the second tree)
+street tree: at -3.75 0, depth 36, seed 4 (the third tree)
+street tree: at -3.75 0, depth 6.6, high 4.8, wide 2.4, seed 6 (the near tree)
+
+## view: street (looking along it, on the right-hand pavement)
+camera: up 1.45, horizon 960, lens 1250, at 3.7 0, facing -9
+people: A 3.4, B 3.4
+
+## view: street-across (from the houses on one side to the houses on the other)
+camera: up 1.45, horizon 960, lens 1250, at 7.6 3, facing 270
+people: A 3.4, B 3.4
+
+# place: high-street
+colours: brick 176 108 86 | tarmac 112 115 122 | pavement 192 184 170
+
+## plan (a parade of shops, with houses opposite)
+street: x -5.6 to 5.6, z 0 to 30, depth -45 to 62, road -3 3, tarmac tarmac, pavement pavement, markings yellow, seed 6 (the street)
+shop row: at -10.1 0, depth 8, faces right, wide 96, colour brick, seed 1 (the shops on the left)
+shop row: at 10.1 0, depth 8, faces left, wide 96, colour 186 122 92, words BUTCHER / LAUNDERETTE / BOOKS / PHONES / BAKER / OPTICIAN, seed 4 (the shops on the right)
+terrace: at 0 0, depth 68, wide 40, colour 168 112 88, seed 5 (the houses at the end)
+parked car: at -2.05 0, depth 13, colour 224 222 214 (the white car)
+parked car: at -2.05 0, depth 24, colour 190 62 54 (the red car)
+parked car: at 2.05 0, depth 19, faces away, colour 70 98 140 (the blue car)
+street lamp: at -3.4 0, depth 9.5, faces right (the lamp post)
+street lamp: at 3.4 0, depth 15.5, faces left (the second lamp post)
+street lamp: at -3.4 0, depth 32, faces right (the far lamp post)
+street tree: at 3.9 0, depth 25, seed 2 (the tree)
+street tree: at -3.9 0, depth 18.5, seed 4 (the second tree)
+
+## view: high-street (looking along it, on the left-hand pavement)
+camera: up 1.45, horizon 960, lens 1250, at -3.9 0, facing 9
+people: A 3.4, B 3.4
+
+## view: high-street-across (from inside one row of shops to the other)
+camera: up 1.45, horizon 960, lens 1250, at 7.9 3, facing 270
+people: A 3.4, B 3.4

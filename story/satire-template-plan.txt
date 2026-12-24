@@ -7,14 +7,14 @@ line 1 A: This is a template line. | at 0.3, takes 2.1
 line 2 B: And this is the reply. | after 0.4, takes 1.8
 
 ## shot two (both of them): to line 2 -0.1
-view: room
+view: office
 people: A, B
 camera: knees A B
-A: at -0.45 3.4, faces us
-B: at 0.45 3.4, faces us
+A: at -0.1 3.75, faces us
+B: at 0.95 4.7, faces us
 A face: calm | irritated from "template" -0.2
 B face: bored | curious from "template"
-A hand L: to 0.34 1.35 by "template" -0.15 | on the table by "template" fast | rest by cut slow
+A hand L: to 0.68 1.35 by "template" -0.15 | on the desk by "template" fast | rest by cut slow
 
 ## shot B (close on her): to end +1.0
 people: B

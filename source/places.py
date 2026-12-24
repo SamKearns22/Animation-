@@ -560,7 +560,7 @@ def turned_order(ps, actors=()):
         for j in range(i + 1, n):
             s = _behind(boxes[i], boxes[j], o)
             ri, rj = kinds[i] in _ROOMS, kinds[j] in _ROOMS
-            if ri != rj and _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j]):
+            if ri != rj and (kinds[i if ri else j] in _GROUND or _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j])):
                 s = 1 if ri else -1                    # Coplifting chat 4: a room before what stands in it (a sign
             oi, oj = kinds[i] in _OPENINGS, kinds[j] in _OPENINGS
             if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
@@ -620,7 +620,8 @@ def _nudged(a, b, o, most=.3):
     return _behind(a, b, o)
 
 
-_ROOMS = {'plan room', 'room', 'dressed room'}
+_ROOMS = {'plan room', 'room', 'dressed room', 'street'}
+_GROUND = {'street'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
 _LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
 
