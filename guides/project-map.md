@@ -1,6 +1,6 @@
 # Where everything is (made by `python3 source/projectmap.py`; never edited by hand)
 
-Open the one file named; its first lines (MAP) list what is in it. For anything else: `python3 source/page.py FILM find "plain words"`.
+Open the one file named; its first lines (MAP) list what is in it. For anything else: `python3 source/page.py find "plain words"` (or a code name).
 
 **A new film**
 - start one: `film_plan.py new NAME`: `source/film_plan.py`
@@ -30,6 +30,7 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 - a room built in 3D: `source/sets.py`
 - the House of Commons: `source/commons_set.py`
 - a new prop, from its photo: `source/propsheet.py`
+- how big things are: `source/sizes.py`
 
 **Clipping**
 - who is in front (and nearest shows by itself): `source/cover.py`
@@ -46,24 +47,22 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 
 **Sound and finishing**
 - Sam's recordings: `source/voices.py`
-- sound: `source/audiokit.py`
+- sound: effects, mixing, loudness: `source/audiokit.py`
 - subtitles: `source/subtitles.py`
 - the finishing step: `source/finish.py`
 - finished films, kept: `source/freeze.py`
 
 **Running the project**
-- find code by plain words: `source/page.py`
+- find code by plain words or by name: `source/page.py`
 - start and end of a chat: `source/handover.py`
-- cost: `source/ledger.py`
+- what a chat or film cost: `source/ledger.py`
 - kit tests: `source/kittests.py`
-- are the tools still working: `source/toolhealth.py`
 - this page: `source/projectmap.py`
 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 214 files, 113,922 lines.
-- Run by name, or by a test: 75 files, 33,143 lines. Kit tests: 1 files, 354 lines.
-- Finished films' own, no new film loads them: 92 files, 62,671 lines. Loaded by nothing in use: 71 files, 24,736 lines.
-- The code finder already puts finished films' code last; a plain search does not, so use the finder first.
-- Finished films' code a new film still drags in: brexit_is_done, brexit_is_done_action, mossad, mossad_audio, patriots5_cast, patriots5_tower.
+- A new film loads: 195 files, 102,043 lines.
+- Run by name, or by a test: 48 files, 14,839 lines. Kit tests: 1 files, 282 lines.
+- Neither (nothing in use loads it; a tool run by hand, or a candidate for the store): 40 files, 15,206 lines.
+- Finished films' code is not in `source/`: it is in the closed store, `store/source/` (`store/REGISTER.md`), which the finder and `source/` searches never reach; a film is drawn again only from its saved copy (`python3 source/freeze.py recut NAME`).

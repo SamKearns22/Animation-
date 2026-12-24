@@ -7,82 +7,85 @@
    "chat": "454610b5",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 3.59,
+   "cost": 3.99,
    "src": "estimate",
    "sid": "session_01J1JB7VuWRg2XmGJ9meT3wh",
    "effort": "xhigh",
-   "steps": 92,
-   "hist_k": 552,
+   "steps": 101,
+   "hist_k": 580,
    "kinds": {
-    "tool search": 34.1,
-    "whole-file .py read": 5.8,
-    "renders": 6.2,
+    "tool search": 33.7,
+    "whole-file .py read": 5.5,
+    "page.py": 0.5,
+    "renders": 6.1,
     "pictures": 0.5,
     "reading chat records": 1.1,
-    "reading notes": 1.9,
+    "reading notes": 1.8,
     "reading kit code": 0.9,
     "small shell commands (listing, moving, copying)": 0.6,
-    "running checks and tools": 1.3,
-    "app tools (chats, files sent)": 1.2,
+    "running checks and tools": 1.2,
+    "app tools (chats, files sent)": 1.3,
     "start-up and handover tools": 0.2,
-    "Claude's words (thinking and writing)": 37.8,
-    "start-up reading": 6.8,
-    "messages and reminders": 1.5
+    "reading files outside the project (scratch, logs)": 0.1,
+    "edit results": 0.1,
+    "Claude's words (thinking and writing)": 38.2,
+    "start-up reading": 6.6,
+    "messages and reminders": 1.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 86,
+    "tool search": 91,
     "whole-file .py read": 11,
-    "page.py": 0,
+    "page.py": 1,
     "routine": 0,
-    "renders": 15,
+    "renders": 16,
     "pictures": 2,
-    "other": 28
+    "other": 32
    },
    "split": {
-    "usd": 13.1465,
-    "total": 13.1465,
+    "usd": 14.6215,
+    "total": 14.6215,
     "floor_k": 45,
     "blocks": {
-     "carried history": 40.0,
-     "new writes": 30.8,
-     "Claude's words": 22.5,
-     "start-up floor": 6.6
+     "carried history": 41.7,
+     "new writes": 29.2,
+     "Claude's words": 22.6,
+     "start-up floor": 6.5
     },
     "origins": {
-     "result: tool search": 38.2,
-     "Claude's words": 36.8,
-     "result: other": 7.8,
-     "start-up floor": 6.6,
-     "result: whole-file .py read": 6.3,
+     "result: tool search": 37.8,
+     "Claude's words": 37.5,
+     "result: other": 7.6,
+     "start-up floor": 6.5,
+     "result: whole-file .py read": 6.0,
      "result: renders": 2.2,
-     "messages and reminders": 1.5,
+     "messages and reminders": 1.7,
      "result: pictures": 0.7
     },
     "named": {
-     "reading kit code": 17.3,
-     "reading notes": 16.1,
-     "thinking": 14.3,
-     "writing code": 13.4,
-     "running checks and tools": 9.3,
-     "start-up reading (rules, tools, first files)": 6.6,
-     "commands": 5.9,
-     "renders": 3.7,
-     "small shell commands (listing, moving, copying)": 2.4,
-     "start-up and handover tools": 2.0,
-     "reading chat records": 1.8,
-     "writing notes": 1.7,
+     "reading kit code": 16.8,
+     "reading notes": 15.7,
+     "thinking": 14.5,
+     "writing code": 13.0,
+     "running checks and tools": 9.2,
+     "start-up reading (rules, tools, first files)": 6.5,
+     "commands": 5.8,
+     "renders": 3.6,
+     "writing notes": 2.6,
+     "small shell commands (listing, moving, copying)": 2.3,
+     "start-up and handover tools": 2.2,
+     "reading chat records": 1.7,
      "reading guides": 1.0,
+     "the app's notices and reminders": 1.0,
      "helper and chat prompts": 0.8,
-     "the app's notices and reminders": 0.8,
+     "messages to Sam": 0.8,
      "looking at pictures": 0.7,
-     "messages to Sam": 0.6,
      "our hooks (start-up, checks after each step)": 0.5,
      "git and saving": 0.5,
-     "app tools (chats, files sent)": 0.3,
+     "app tools (chats, files sent)": 0.4,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -95,20 +98,20 @@
      [
       "notes/check-audit-24-dec.md",
       0.7,
-      0.017
+      0.0182
      ],
      [
       "notes/checks/audit.tsv",
       0.7,
-      0.017
+      0.0182
      ],
      [
       ".claude/settings.json",
       0.7,
-      0.017
+      0.0182
      ]
     ],
-    "base_pct": 5.7
+    "base_pct": 5.6
    },
    "search": {
     "show": 0,
@@ -116,9 +119,9 @@
      "no show": 0
     },
     "other": {
-     "film notes": 17,
+     "film notes": 19,
      "shared:handover.py": 2,
-     "other": 19,
+     "other": 21,
      "shared:checkaudit.py": 2,
      "shared:limits.py": 3,
      "shared:preflight.py": 2,
@@ -145,7 +148,8 @@
      "shared:blocks_body.py": 1,
      "shared:voices.py": 1,
      "shared:kittests.py": 3,
-     "shared:builtin.py": 1
+     "shared:builtin.py": 1,
+     "shared:ledger.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -923,10 +927,55 @@
       "conflict|error|abort",
       "",
       80
+     ],
+     [
+      142,
+      "other",
+      "film notes",
+      "notes/pause-cost-job.md notes/ledger/*.json notes/*.md notes/logs source/data/*.",
+      "modelguard\\|model guard\\|Sonnet",
+      "",
+      5849
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md guides/job-packs.md guides/fix-pack.md guides/satir",
+      "Sonnet|modelguard|model guard",
+      "",
+      3964
+     ],
+     [
+      144,
+      "other",
+      "shared:ledger.py",
+      "guides/fix-pack.md guides/job-packs.md source/ledger.py source/finish.py source/",
+      "sed -n 20,30p guides/fix-pack.md; echo ...; sed -n 58,68p guides/fix-pack.md; ec",
+      "",
+      9729
+     ],
+     [
+      146,
+      "other",
+      "other",
+      ".claude/settings.json .claude/hooks/*.py source/*.py .claude/hooks/modelguard",
+      "modelguard",
+      "",
+      1248
+     ],
+     [
+      150,
+      "other",
+      "other",
+      ".claude/settings.json",
+      "conflict|error|abort",
+      "",
+      18
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 2
   }
  ],
  "checks": {}

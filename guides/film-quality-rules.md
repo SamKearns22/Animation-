@@ -244,8 +244,10 @@ _For the end of every chat (the handover and the next chat):_
 - **Models by stage:** planning (brief, staging, questions) and building anything new: **Opus, high effort**. A round
   of my notes (deciding, fixing, clips) and building from a clear plan or sound: **Opus, medium effort** (the chain guard sets it on a notes round as the chat
   is opened; after four rounds they are compared for me: `source/rounds.py`, Sam's Y, 23 Dec). Routine work
-  (checks, check sheet, animatic, filing, final render, sending, saving), status questions: **Sonnet 5.6, low effort**
-  (`claude-sonnet-5-6`; Sam's Y, 22 Dec).
+  that is a chat's whole job, status questions: **Sonnet 5.6, low effort** (`claude-sonnet-5-6`; Sam's Y, 22 Dec).
+- **Rendering, finishing and sending are done by the chat that has the film open, whatever it runs on (Sam, 24 Dec: "Choose whichever is cheaper").** Counted
+  that day: about 8 steps there, 0.15% to 0.3% of a week, against 0.48% for the middle Sonnet film chat (21 since 7 Dec), and the film's own chat is still
+  there for his notes. A separate Sonnet chat only when no chat has the film open. The guard that refused it on Opus is off.
 - **Chats open the next chat themselves (create_session), with no count:** each gets the
   handover's model, effort and its place ("chat 3"); first it checks it can save to GitHub, else it stops and tells me.
   **The Animation- project is always attached** (`source_url` of the repo, revision the main line), and the reply must
@@ -254,7 +256,7 @@ _For the end of every chat (the handover and the next chat):_
   on its job. I never start a chat or type a prompt unless it failed to save.** When a chat ends on a question
   for me, my answer comes back to that chat, which (or the chat it opens, if it is on amber or red) carries straight on;
   the chain then goes on. A chat on the wrong model for its next stage opens one on the right model, never
-  carries on, up or down: an Opus fix ends by opening the Sonnet chat for the animatic, finish.py and sending.
+  carries on, up or down (a render is not a stage of its own: the bullet above).
   **Chat size:** a chat aims at about 100 steps, up to 150 to finish a stage, and never hands over mid-fix. No chat
   ends under about 40 steps, except notes after more than an hour's gap or a whole routine stage on Sonnet.
   No scheduled check-ins unless I ask.

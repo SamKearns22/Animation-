@@ -11,7 +11,7 @@ Everything named "out" is in git at 49bdd4c. "No record": nothing written down e
 | Clipping check (`cover`: who is in front) | real on the old films; mended 24 Dec for flat people | keep |
 | Solid room (`world`: THROUGH, SEEN, OWN) | mended 10 Dec and 24 Dec; clean since | keep; does not run on films with their own renderer |
 | Moves record (`moveplan.send_faults`, `clipstamp.moves_gate`) | speaks only when a film uses the moves tool; no catch since built | keep, costs nothing |
-| Pop finder (`popcheck`) | 48 places listed on each of 18 videos (54 to 199 found); none written down as real while in use; 2 real ones in a replay of Vetoed. A trial today (leave out what only moved) still left half, nearly all arms | ASK SAM |
+| Pop finder (`popcheck`) | 48 places listed on each of 18 videos (54 to 199 found); none written down as real while in use; 2 real ones in a replay of Vetoed. A trial today (leave out what only moved) still left half, nearly all arms | OUT of finishing and sending (Sam, 24 Dec: "Y, unless it can be made to work properly"): not from a finished video; the plan already says it for people, before a picture exists, and the rules job takes it on to props and lines. Kept for a moment he names |
 | Swears (`swearcheck`) | nothing missed since; no catch on record; one word let through on Sam's Y | keep (his) |
 | A note's own detector (`fixcheck`) | 9 notes on 2 films; stopped two bad beard fixes on Dumbsday before he saw them; not used on the last film's 37 notes | keep (his) |
 | Flat 2D (`flat2d`) | nothing yet (one day old) | keep (his) |
@@ -25,8 +25,8 @@ Everything named "out" is in git at 49bdd4c. "No record": nothing written down e
 ## Cost guards (files with the "picking up a chat" chat)
 | Guard | Counted | Verdict |
 |---|---|---|
-| Model guard | 32 refusals since 17 Nov (14 whole renders, 12 finish steps, 6 joins); each opens another chat: 47 Sonnet chats since 3 Dec, middle one 0.48% of a week; the finish itself is one or two steps | ASK SAM (he chose it) |
-| Note-step counter | 121 notes passed 12 steps; 91 went on past 20 although told; average 25 on 29 Nov, 23 on 24 Dec | ASK SAM (his Y, 27 Nov) |
+| Model guard | 32 refusals since 17 Nov (14 whole renders, 12 finish steps, 6 joins); each opens another chat: 47 Sonnet chats since 3 Dec, middle one 0.48% of a week; the finish itself is one or two steps | OUT (Sam, 24 Dec: "Choose whichever is cheaper"): about 8 steps in the open chat, 0.15% to 0.3% of a week |
+| Note-step counter | 121 notes passed 12 steps; 91 went on past 20 although told; average 25 on 29 Nov, 23 on 24 Dec | OUT (Sam's Y, 24 Dec); the silent count for the cost record stays |
 | Chain guard | 14 chats stopped for naming no model, 4 on the wrong one, 15 told | keep |
 | Printout limits | 10 long printouts cut in one chat's first 60 steps | keep |
 | Search reminder | one line a chat; 4 of 18 notes rounds still searched by hand | keep, with the search chat |
