@@ -37,21 +37,6 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/ledger.py auto",
             "timeout": 90
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/propose.py hook",
-            "timeout": 20
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/watcher.py stop",
-            "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plangate.py stop",
-            "timeout": 20
           }
         ]
       }
@@ -88,16 +73,6 @@
         ]
       },
       {
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/touch.py hook",
-            "timeout": 20
-          }
-        ]
-      },
-      {
         "matcher": "mcp__.*",
         "hooks": [
           {
@@ -130,31 +105,11 @@
         ]
       },
       {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plangate.py hook",
-            "timeout": 10
-          }
-        ]
-      },
-      {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/modelguard.py",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__claude-code-remote__create_trigger",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/triggerguard.py",
             "timeout": 10
           }
         ]

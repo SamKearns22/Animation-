@@ -63,7 +63,7 @@ stuff out of the way and only keep what creates quality, economical films."
 - 28 whole tool files deleted; all of it is in git before 24 Dec.
 - **Kept though under ten films old, because Sam asked for each this month:** swears beeped (19 Dec), a note's own detector (21 Dec), flat 2D (23 Dec), paper look on stills (3 Dec).
 
-## Left (needs Sam's allow in the app)
-.claude/settings.json still switches on propose.py hook, plangate.py (stop and hook), watcher.py stop, touch.py hook, triggerguard.py. The app's
-safety check refused the edit. Their files stay until those lines go, or every reply would break. When allowed: take the lines out, then delete
-plangate.py, watcher.py and triggerguard.py; propose.py stays (dearest.py uses it), touch.py stays (the who-uses-this look-up).
+## Done last (Sam: "Go ahead", 24 Dec)
+Reply-time hooks for propose.py, plangate.py, watcher.py, touch.py and triggerguard.py switched off; plangate.py, watcher.py, triggerguard.py deleted.
+Not judged one by one: about 130 small check functions inside the drawing kits and finished films' code (nothing runs them as a step of their own),
+and the cost guards (limits, model, search reminder, cost watch). The fresh-eye critique has no catch record.
