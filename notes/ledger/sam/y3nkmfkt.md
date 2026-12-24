@@ -20,3 +20,7 @@ Do you understand the task?
 Good luck.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T23:06:45
+If you happen to run out of usage before completion, it resets at 4:01am.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
