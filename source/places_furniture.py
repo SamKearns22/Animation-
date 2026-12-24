@@ -1261,8 +1261,9 @@ def radiator(p, img, cam, a, t):
     at = F.on(b, 'front')
     n = max(4, int(F.w / .065))
     for i in range(n):
-        x = (i + .5) * F.w / n
-        F.line([at(x, .05), at(x, F.h - .05)], dk(c, .8), DT)
+        x, g = (i + .5) * F.w / n, .24 * F.w / n                                              # a pressed groove, round at both ends (the photo)
+        ring = [(x + g * math.cos(k), (F.h - .07 if math.sin(k) > 0 else .07) + g * math.sin(k)) for k in np.linspace(0, 6.283, 13)]
+        F.poly([at(*q) for q in ring], dk(c, .93), dk(c, .74), .8)
     if F.seen(b, 'top'):
         at = F.on(b, 'top')
         for i in range(n * 2):
