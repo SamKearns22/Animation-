@@ -1323,6 +1323,9 @@ def main(g, a=None):
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
                  write_wav=MA.write_wav, set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
                  span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None)
+        if small and '--span' not in a:                             # the animatic is done: what a stranger sees in it, beside what the plan meant (stranger.py); nothing waits for it
+            import stranger
+            stranger.pack(name, a[1])
         if not g['SUBS_IN_PICTURE']:
             print(f'no subtitles in this render: finish it with  python3 source/finish.py {a[1]} OUT.mp4 --film {mod}')
     else:
