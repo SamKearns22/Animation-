@@ -74,4 +74,5 @@ check. ... It was an automated response." "if it's not going to accomplish anyth
 because if it goes against the philosophy of right first time."
 Found in our own forms the same day, and changed: every note of his had to name "the check that should have caught it" before a chat could end; a rule counted only with "a working
 check"; "first improve the check that missed it"; a repeat note meant "a check is missing: add it"; the end-of-film pass asked for "the check that missed it". Each now asks which tool,
-step or guide let it happen, and what was changed there. Still open, asked of Sam: rule 105 (a detector built for every note, his ask of 21 Dec).
+step or guide let it happen, and what was changed there. Rule 105 (a detector for every note, his ask of 21 Dec): settled by his answer, "it's really contextual, because if the check is useful and it works,
+then I'm open to it": before and after compared for every fix; a detector only where a fix has failed once, the eye can't judge it, or it will serve other films.
