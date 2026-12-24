@@ -76,3 +76,7 @@ Found in our own forms the same day, and changed: every note of his had to name 
 check"; "first improve the check that missed it"; a repeat note meant "a check is missing: add it"; the end-of-film pass asked for "the check that missed it". Each now asks which tool,
 step or guide let it happen, and what was changed there. Rule 105 (a detector for every note, his ask of 21 Dec): settled by his answer, "it's really contextual, because if the check is useful and it works,
 then I'm open to it": before and after compared for every fix; a detector only where a fix has failed once, the eye can't judge it, or it will serve other films.
+
+## Correction, 24 Dec 12:55 (found by the remaining-checks chat, confirmed here)
+This audit kept the body check for its 15 real catches (Open Wounds, November). It had been off unless asked for since 26 Nov: all 66 saved records from 4 Dec on say "checked: False"
+with 0 faults, yet each render printed "clean". The audit read the old catches and did not look at whether it still ran. Taken out that day (`notes/checks/verdicts.md`).
