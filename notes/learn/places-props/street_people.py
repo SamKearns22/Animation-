@@ -3,7 +3,6 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film
 os.environ.pop('PROPSHEET_OFF', None)
-from multiprocessing import Pool
 from PIL import Image
 ready = open('story/ready-places.txt').read()
 cam = lambda v: ready.split(f'## view: {v} (')[1].split('camera: ')[1].split('\n')[0]
@@ -45,8 +44,7 @@ if __name__ == '__main__':
     import film_plan as FP
     print(*FP.Film('engine-proof', places=places, plan=PLAN).faults(), sep='\n')
     T = (1.2, 3.2, 5.0)
-    with Pool(3) as p:
-        ims = p.map(one, T)
+    ims = [one(t) for t in T]
     S = Image.new('RGB', (len(T) * 1088, 1920), 'white')
     for n, i in enumerate(ims):
         S.paste(i, (n * 1088, 0))
