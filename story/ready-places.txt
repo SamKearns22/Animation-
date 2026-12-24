@@ -1,0 +1,135 @@
+# READY ROOMS: ordinary places any film can ask for in one line (`ready: office` under ## plan of story/NAME-places.txt), then
+# change by its own colours, `without:` and pieces of its own. One plan in metres each: x across (0 the middle), depth from the
+# front wall (0) back, z up. The first view of each is a camera to copy; people stand well at depth 3.0 to 3.4. A camera may
+# stand anywhere in the room (`at X D, facing A`): the second view of each shows one.
+# The pieces: the top of source/places_furniture.py. Make the room the film's own: at least a colour, and what is on the walls.
+
+# place: office
+colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+
+## plan (an ordinary office)
+dressed room: x -2.15 to 2.15, z 0 to 2.5, depth 0 to 5.4, style office, wall wall, floor floor (the room)
+wall window: at -0.9 0.95, depth 5.4, wide 1.5, high 1.15, bars 3 2, outside street, dressing blind, down 0.2, seed 4 (the window)
+radiator: at -0.9 0.12, depth 5.4, wide 1.2 (the radiator)
+wall board: at 0.72 1.2, depth 5.4, wide 1.1, high 0.8, seed 3 (the noticeboard)
+wall clock: at 1.68 1.75, depth 5.4 (the clock)
+wall door: at 2.15 0, depth 3.6, faces left, style office (the door)
+wall picture: at -2.15 1.25, depth 3.3, faces right, wide 0.5, high 0.7, shows poster, words TEAMWORK, seed 2 (the poster)
+bookshelf: at -2.0 0, depth 4.5, faces right, wide 0.95, holds files, seed 4 (the shelves of files)
+filing cabinet: at 1.86 0, depth 5.08 (the filing cabinet)
+pot plant: at 0.12 0, depth 5.1, high 1.0, wide 0.5, deep 0.5, seed 3 (the plant)
+desk: at 0.95 0, depth 3.95, things monitor keyboard papers mug phone tray pens, colour wood, seed 1 (the desk)
+office chair: at 0.7 0, depth 4.6, colour chair (the desk chair)
+waste bin: at -0.05 0, depth 4.2 (the bin)
+wall board: at -0.6 1.05, depth 0, faces away, wide 1.7, high 1.0, shows white, seed 5 (the whiteboard on the front wall)
+filing cabinet: at 1.0 0, depth 0.31, faces away (the front wall's cabinet)
+wall picture: at 1.0 1.6, depth 0, faces away, wide 0.42, high 0.32, shows certificate (the certificate)
+
+## view: office (straight on)
+camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
+people: A 3.2, B 3.2
+
+## view: office-desk (from the desk's side, towards the door and the front)
+camera: up 1.35, horizon 860, lens 1150, at -1.5 5.1, facing 128
+people: A 2.6
+
+# place: grand-office
+colours: wall 118 138 122 | floor 138 98 66 | wood 126 78 48 | curtain 160 58 52 | rug 58 74 112
+
+## plan (a grand old office: a minister's, a headmaster's, a judge's)
+dressed room: x -2.3 to 2.3, z 0 to 2.95, depth 0 to 5.8, style grand, wall wall, floor floor (the room)
+wall window: at 0 1.0, depth 5.8, wide 1.35, high 1.5, bars 2 3, outside town, dressing curtains, second curtain, seed 2 (the window)
+bookshelf: at -1.62 0, depth 5.62, wide 1.1, high 2.4, shelves 6, colour wood, seed 3 (the left bookcase)
+bookshelf: at 1.62 0, depth 5.62, wide 1.1, high 2.4, shelves 6, colour wood, seed 9 (the right bookcase)
+wall picture: at -2.3 1.35, depth 4.0, faces right, wide 0.75, high 0.95, shows portrait, seed 1 (the portrait)
+wall door: at 2.3 0, depth 3.6, faces left (the door)
+rug: at 0 0, depth 3.7, wide 3.2, deep 2.4, colour rug, pattern diamonds (the rug)
+desk: at 0 0, depth 4.2, wide 1.7, deep 0.85, style wood, colour wood, things lamp papers phone folders pens (the desk)
+armchair: at 0 0, depth 5.0, wide 0.75, high 1.15, colour 92 40 38 (the desk's armchair)
+floor lamp: at -2.0 0, depth 4.75 (the lamp)
+table lamp: at 2.02 0.72, depth 4.75, faces left (the table lamp)
+table: at 2.02 0, depth 4.75, wide 0.42, deep 0.42, high 0.72, round 1, colour wood (the side table)
+pendant lamp: at 0 2.2, depth 3.45, drop 0.45, colour 196 160 88 (the ceiling lamp)
+bookshelf: at -1.2 0, depth 0.18, faces away, wide 1.6, high 2.4, shelves 6, colour wood, seed 5 (the front wall's bookcase)
+wall picture: at 0.8 1.4, depth 0, faces away, wide 1.0, high 0.7, shows landscape, seed 4 (the landscape)
+
+## view: grand-office (straight on)
+camera: up 1.35, horizon 880, lens 1250, at 0 0, facing 0
+people: A 3.2, B 3.2
+
+## view: grand-office-side (from beside the desk)
+camera: up 1.4, horizon 860, lens 1150, at 1.6 5.0, facing 232
+people: A 2.6
+
+# place: living-room
+colours: wall 200 204 178 | floor 160 116 78 | sofa 86 118 124 | chair 176 96 66 | rug 150 66 58 | curtain 186 112 74
+
+## plan (an ordinary living room)
+dressed room: x -2.2 to 2.2, z 0 to 2.4, depth 0 to 5.2, style home, wall wall, floor floor (the room)
+wall window: at -0.45 0.85, depth 5.2, wide 1.4, high 1.2, outside garden, dressing curtains, second curtain, seed 2 (the window)
+wall picture: at 1.42 1.35, depth 5.2, wide 0.72, high 0.5, shows landscape, seed 5 (the picture)
+wall picture: at -2.2 1.45, depth 4.4, faces right, wide 0.36, high 0.46, shows photo, seed 2 (the family photo)
+wall door: at 2.2 0, depth 3.3, faces left (the door)
+bookshelf: at -2.05 0, depth 3.0, faces right, wide 0.9, high 1.5, shelves 4, seed 8 (the bookcase)
+sunlight: at -0.45 0, depth 5.2, wide 1.4, sill 0.85, tall 1.2 (the sunlight)
+rug: at 0 0, depth 3.6, wide 2.5, deep 1.7, colour rug (the rug)
+sofa: at 0.35 0, depth 4.6, colour sofa (the sofa)
+armchair: at -1.45 0, depth 4.0, faces right, turn 50, colour chair (the armchair)
+floor lamp: at 1.72 0, depth 4.85 (the lamp)
+table: at 0.3 0, depth 3.65, wide 1.0, deep 0.55, high 0.42, things papers mug (the coffee table)
+pot plant: at 1.85 0, depth 4.25, high 0.95, wide 0.5, deep 0.5, seed 6 (the plant)
+pendant lamp: at 0 1.85, depth 3.1, drop 0.25 (the ceiling lamp)
+wall picture: at -0.9 1.3, depth 0, faces away, wide 0.9, high 0.65, shows landscape, seed 9 (the picture on the front wall)
+
+## view: living-room (straight on)
+camera: up 1.25, horizon 850, lens 1250, at 0 0, facing 0
+people: A 3.0, B 3.0
+
+## view: living-room-corner (from by the bookcase, towards the sofa and the door)
+camera: up 1.35, horizon 850, lens 1150, at -1.8 1.6, facing 42
+people: A 2.6
+
+# place: meeting-room
+colours: wall 214 212 204 | floor 104 118 124 | wood 188 146 100 | chair 74 104 112
+
+## plan (a meeting room)
+dressed room: x -2.2 to 2.2, z 0 to 2.6, depth 0 to 5.6, style office, wall wall, floor floor (the room)
+wall board: at -0.15 1.0, depth 5.6, wide 1.8, high 1.05, shows white, seed 2 (the whiteboard)
+wall clock: at 1.3 1.95, depth 5.6, time 4 40 (the clock)
+wall window: at -2.2 0.9, depth 4.1, faces right, wide 1.8, high 1.3, bars 3 1, outside town, dressing blind, down 0.25, seed 1 (the window)
+radiator: at -2.2 0.12, depth 4.1, faces right, wide 1.4 (the radiator)
+wall door: at 2.2 0, depth 3.4, faces left, style office, sign MEETING (the door)
+wall picture: at 2.2 1.2, depth 4.6, faces left, wide 0.7, high 0.95, shows poster, words SYNERGY, seed 4 (the poster)
+table: at 0 0, depth 4.1, wide 2.3, deep 1.05, colour wood, things papers glass folders (the table)
+office chair: at -0.65 0, depth 4.95, colour chair (the left far chair)
+office chair: at 0.65 0, depth 4.95, colour chair (the right far chair)
+office chair: at -1.55 0, depth 4.1, faces right, colour chair (the left end chair)
+office chair: at 1.55 0, depth 4.1, faces left, colour chair (the right end chair)
+pot plant: at 1.85 0, depth 5.25, high 1.45, seed 5 (the plant)
+
+## view: meeting-room (straight on)
+camera: up 1.4, horizon 860, lens 1250, at 0 0, facing 0
+people: A 3.2, B 3.2
+
+# place: waiting-room
+colours: wall 224 220 204 | floor 150 160 156 | trim 96 138 140 | chair 70 112 132
+
+## plan (a waiting room: a surgery, a jobcentre, a station)
+dressed room: x -2.2 to 2.2, z 0 to 2.6, depth 0 to 5.4, style institution, wall wall, floor floor, trim trim (the room)
+wall board: at -0.75 1.25, depth 5.4, wide 1.35, high 0.9, seed 6 (the noticeboard)
+wall picture: at 0.55 1.3, depth 5.4, wide 0.5, high 0.72, shows poster, words WAIT, seed 3 (the first poster)
+wall clock: at 0.14 2.2, depth 5.4, time 11 25 (the clock)
+wall door: at 1.55 0, depth 5.4, style office, sign ROOM 1 (the door)
+wall window: at -2.2 1.2, depth 3.9, faces right, wide 1.5, high 1.0, bars 2 1, outside street, seed 3 (the window)
+wall picture: at 2.2 1.3, depth 3.9, faces left, wide 0.5, high 0.72, shows poster, words THANK YOU, seed 1 (the second poster)
+side chair: at -1.55 0, depth 5.05, second chair (the first chair)
+side chair: at -0.95 0, depth 5.05, second chair (the second chair)
+side chair: at -0.35 0, depth 5.05, second chair (the third chair)
+side chair: at 0.25 0, depth 5.05, second chair (the fourth chair)
+table: at -0.2 0, depth 3.95, wide 0.95, deep 0.5, high 0.4, things papers folders (the magazine table)
+pot plant: at 0.78 0, depth 5.12, high 1.1, wide 0.5, deep 0.5, seed 9 (the plant)
+waste bin: at -1.98 0, depth 4.75 (the bin)
+
+## view: waiting-room (straight on)
+camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
+people: A 3.2, B 3.2
