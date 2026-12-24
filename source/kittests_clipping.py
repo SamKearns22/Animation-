@@ -107,7 +107,7 @@ def set_lines_keep_still():
         finally:
             body.SMOOTH[0], BU.SS = was, ss
     rows = {(z, lw): (restless(True, z, lw), restless(False, z, lw)) for z in (300, 200) for lw in (1.2, 2.4)}
-    on = 'B.SMOOTH[0] = True' in open(os.path.join(HERE, 'satire_template.py')).read()
+    on = 'B.SMOOTH[0] = True' in open(os.path.join(HERE, 'film_plan.py')).read()
     return on and all(n < .67 * o for n, o in rows.values()), 'change beyond its own move, now / before: ' + ', '.join(f'{k}: {n:.2f} / {o:.2f}' for k, (n, o) in rows.items())
 
 
