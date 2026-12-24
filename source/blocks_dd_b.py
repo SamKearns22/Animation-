@@ -204,7 +204,7 @@ def stand(S, G, col, top=.548, low=.468, spread=1.32, w=1., ribs=None):
     n, s, v = _neck_w(G), G['s'], G['view']
     top = min(top, .527) if v == 'back' else top                        # behind, it stops under the corners of the jaw
     nk = B.face_of(s).P['neck']
-    q = (nk['front'] - nk['back']) / 2 * s['unit'] / .0685
+    q = (nk['front'] - nk['back']) / 2 * (s.get('unit') or B.head_unit(s)) / .0685
     if G['side']:
         p = np.array([(.074, low), (.074, low), (.080, (low + top) / 2), (.072, top - .010), (.072, top - .010), (0, top - .002), (-.078, top + .006), (-.078, top + .006), (-.090, (low + top) / 2), (-.096, low + .012), (-.096, low + .012), (-.01, low - .002)]) * [q * G['face'], 1]
     else:

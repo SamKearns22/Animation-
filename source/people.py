@@ -763,6 +763,8 @@ def _fact(d, key, val, people):
                 d['sleeve'] = d['jacket']
         # NOT a suit's trousers in the jacket's colour (chat 38 tried it; Sam, 26 Nov: "The leg gap you previously
         # fixed is back, why": the seated legs' drawing reads the crotch and lap by the trousers' different tone)
+    elif key == 'flat':                            # a garment only the flat body kit draws (blocks_people, blocks_chamber): 'gown', 'swirl R G B'
+        d['flat'] = val.strip()
     elif key == 'extras':
         for p in parts:
             if p not in EXTRAS:

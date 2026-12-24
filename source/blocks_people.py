@@ -174,6 +174,9 @@ def _dressed(s, d, sex, age, no):
         s['wear'] = 'plain_tee' if d.get('short_sleeve') else 'plain_jumper'
         if not d.get('short_sleeve'):
             s.pop('short', None), s.pop('seam', None)
+    if d.get('flat'):
+        import blocks_chamber as CH
+        s = CH.dress_as(s, d['flat'])
     if 'skirt' in ex:
         import blocks_skirts as SK
         s = SK.skirted(s, legs, long=.52)
