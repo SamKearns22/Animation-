@@ -2300,6 +2300,1424 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "b494eea9",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.74,
+   "src": "estimate",
+   "sid": "session_01GznaASdC9XeYq3WcZPZLFW",
+   "effort": "high",
+   "steps": 128,
+   "hist_k": 309,
+   "kinds": {
+    "tool search": 31.4,
+    "whole-file .py read": 1.3,
+    "page.py": 0.7,
+    "routine": 0.1,
+    "renders": 4.8,
+    "pictures": 4.5,
+    "running checks and tools": 3.9,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "reading chat records": 0.2,
+    "edit results": 2.7,
+    "Claude's words (thinking and writing)": 31.3,
+    "start-up reading": 13.6,
+    "messages and reminders": 5.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 135,
+    "whole-file .py read": 6,
+    "page.py": 1,
+    "routine": 1,
+    "renders": 16,
+    "pictures": 26,
+    "other": 8
+   },
+   "split": {
+    "usd": 13.6824,
+    "total": 13.6824,
+    "floor_k": 61,
+    "blocks": {
+     "new writes": 31.6,
+     "Claude's words": 27.1,
+     "carried history": 23.8,
+     "start-up floor": 17.5
+    },
+    "origins": {
+     "Claude's words": 40.2,
+     "result: tool search": 26.5,
+     "start-up floor": 17.5,
+     "messages and reminders": 6.7,
+     "result: pictures": 3.5,
+     "result: other": 2.4,
+     "result: renders": 1.3,
+     "Claude's edits": 1.2,
+     "result: whole-file .py read": 0.6,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "writing code": 20.9,
+     "start-up reading (rules, tools, first files)": 17.5,
+     "reading kit code": 16.3,
+     "thinking": 12.8,
+     "running checks and tools": 6.6,
+     "our hooks (start-up, checks after each step)": 5.9,
+     "commands": 5.6,
+     "looking at pictures": 3.5,
+     "reading notes": 3.0,
+     "renders": 2.4,
+     "writing notes": 1.4,
+     "start-up and handover tools": 0.9,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "messages to Sam": 0.8,
+     "the app's notices and reminders": 0.6,
+     "reading guides": 0.3,
+     "reading chat records": 0.3,
+     "git and saving": 0.3,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 61,
+    "work_step": 9,
+    "work_pct": 0.35,
+    "reads": [
+     [
+      "source/film_engine.py",
+      7.1,
+      0.0987
+     ],
+     [
+      "source/satire_template.py",
+      6.9,
+      0.0949
+     ],
+     [
+      "source/blocks_people.py",
+      5.6,
+      0.0771
+     ],
+     [
+      "source/blocks_look.py",
+      5.5,
+      0.0735
+     ],
+     [
+      "notes/body-kit.md",
+      2.8,
+      0.0398
+     ],
+     [
+      "story/satire-template-people.txt",
+      1.9,
+      0.0258
+     ],
+     [
+      "source/facesize.py",
+      1.8,
+      0.0242
+     ],
+     [
+      "source/cover.py",
+      1.7,
+      0.0234
+     ],
+     [
+      "source/world.py",
+      1.7,
+      0.0234
+     ],
+     [
+      "notes/cost-cutting-job.md",
+      1.3,
+      0.0182
+     ],
+     [
+      "notes/clipping-job.md",
+      1.3,
+      0.0182
+     ],
+     [
+      "notes/ledger/sam/jnkdg2t8.md",
+      0.2,
+      0.0024
+     ]
+    ],
+    "base_pct": 10.2
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 21,
+     "shared:handover.py": 1,
+     "film notes": 8,
+     "shared:film_engine.py": 7,
+     "shared:satire_template.py": 4,
+     "shared:blocks_people.py": 3,
+     "shared:blocks_look.py": 3,
+     "shared:cover.py": 3,
+     "shared:prevents.py": 3,
+     "guides": 1,
+     "shared:places.py": 8,
+     "shared:dumbsday_v2_flat.py": 2,
+     "shared:blocks_poses.py": 2,
+     "shared:blocks_body.py": 1,
+     "shared:acting.py": 1,
+     "shared:kittests_drawing.py": 1,
+     "shared:blocks_acts.py": 1,
+     "shared:actingset.py": 1,
+     "shared:blocks_reel.py": 1,
+     "shared:blocks_flat.py": 11,
+     "shared:film_plan.py": 16,
+     "shared:notesteps.py": 4,
+     "shared:engine_proof.py": 7,
+     "shared:kittests.py": 7,
+     "shared:kittests_walk.py": 1,
+     "shared:kittests_engine.py": 4,
+     "shared:clipstamp.py": 2,
+     "shared:filmkit.py": 1,
+     "shared:watcher.py": 1,
+     "shared:blocks_moves.py": 1,
+     "shared:finish.py": 1,
+     "shared:world.py": 3,
+     "shared:ledger.py": 1,
+     "shared:toolhealth.py": 2,
+     "shared:kittests_clipping.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch -a | head -20; git remote -v; for i in 1 2",
+      "",
+      1438
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "notes/ledger/sam/ notes/ledger/sam/jnkdg2t8.md source/handover.py",
+      "git checkout -B claude/cost-cutting-engine origin/claude/create-claude-md-oe8z4g",
+      "",
+      651
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/ledger/sam/bbcxpkn3.md",
+      "Y to all",
+      "",
+      11
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/b494eea9-f325-5892-ac4a-cb58220003b2/tas",
+      "",
+      803
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md notes/clipping-job.md notes/body-kit.md guides/job-pac",
+      "git status -sb | head -5; wc -c notes/cost-cutting-job.md notes/clipping-job.md ",
+      "",
+      10313
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/body-kit.md guides/job-packs.md",
+      "A tool job",
+      "",
+      11267
+     ],
+     [
+      6,
+      "other",
+      "shared:film_engine.py",
+      "guides/satire.md source/film_engine.py source/satire_template.py source/blocks_p",
+      "^#",
+      "",
+      3025
+     ],
+     [
+      7,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cat /tmp/claude-0/-home-user-Animation-/b494eea9-f325-5892-ac4a-cb58220003b2/tas",
+      "",
+      7963
+     ],
+     [
+      10,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "cd /home/user/Animation-; sed -n 71,301p source/satire_template.py # all",
+      "",
+      15154
+     ],
+     [
+      11,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "cd /home/user/Animation-; sed -n 302,410p source/satire_template.py # all",
+      "",
+      5026
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "cd /home/user/Animation-; sed -n 71,380p source/blocks_people.py # all",
+      "",
+      16130
+     ],
+     [
+      13,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cd /home/user/Animation-; sed -n 155,430p source/film_engine.py # all",
+      "",
+      13131
+     ],
+     [
+      14,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py story/satire-template-people.txt",
+      "cd /home/user/Animation-; sed -n 430,622p source/film_engine.py # all cat story/",
+      "",
+      14991
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "source/*.py notes/learn notes/*.md",
+      "handover.py|git ",
+      "",
+      5583
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_look.py",
+      "source/blocks_look.py source/facesize.py source/cover.py source/views.py source/",
+      "cd /home/user/Animation-; sed -n 1,60p source/blocks_look.py; wc -l source/block",
+      "",
+      14285
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_look.py",
+      "source/blocks_look.py",
+      "cd /home/user/Animation-; sed -n 60,392p source/blocks_look.py # all",
+      "",
+      14715
+     ],
+     [
+      18,
+      "other",
+      "shared:cover.py",
+      "source/*.py source/kittests source/cover.py source/world.py",
+      "TAP",
+      "",
+      13996
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "handover.py|git ",
+      "",
+      244
+     ],
+     [
+      24,
+      "other",
+      "shared:prevents.py",
+      "story/dumbsday-v2-flat-moves.txt story/dumbsday-v2-board.txt story/dumbsday-v2-s",
+      "cd /home/user/Animation-; head -40 story/dumbsday-v2-flat-moves.txt; echo ------",
+      "",
+      17011
+     ],
+     [
+      26,
+      "other",
+      "guides",
+      "",
+      "satire_template\\|satire-template",
+      "",
+      5161
+     ],
+     [
+      27,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places*.py source/acting.py source/dumbsday_v2_flat.py s",
+      "^def \\|^class \\|^    def ",
+      "",
+      3480
+     ],
+     [
+      29,
+      "other",
+      "shared:places.py",
+      "notes/next-jobs.md guides/satire.md guides/job-packs.md source/places.py",
+      "cd /home/user/Animation-; sed -n 1,20p notes/next-jobs.md | cut -c1-900; sed -n ",
+      "",
+      2136
+     ],
+     [
+      30,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py",
+      "cd /home/user/Animation-; sed -n 60,420p source/dumbsday_v2_flat.py # all",
+      "",
+      18300
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/b494eea9-f325-5892-ac4a-cb58220003b",
+      "^## Start",
+      "",
+      4088
+     ],
+     [
+      32,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "cd /home/user/Animation-; sed -n 225,440p source/places.py # all",
+      "",
+      9931
+     ],
+     [
+      33,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "cd /home/user/Animation-; sed -n 571,780p source/places.py # all",
+      "",
+      10699
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "cd /home/user/Animation-; sed -n 12,200p source/blocks_poses.py | cut -c1-260 # ",
+      "",
+      11590
+     ],
+     [
+      35,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "cd /home/user/Animation-; sed -n 76,330p source/cover.py # all",
+      "",
+      11453
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_seats.py source/blocks_acts.py source/blocks",
+      "^FACE\\|FACE = ",
+      "",
+      18285
+     ],
+     [
+      37,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/people.py source/actingset.py source/perform.py source/b",
+      "^MOODS\\|^FACES\\|^PLACES\\|moods",
+      "",
+      5011
+     ],
+     [
+      38,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests_dumbsday_lessons.py source/kittests_r",
+      "flat_people_from_a_people_file",
+      "",
+      12807
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_acts.py",
+      "notes/learn/body-kit/walkclip.py notes/learn/body-kit/sevenclip.py source/blocks",
+      " source/blocks_flat.py | cut -c1-260; sed -n ",
+      "",
+      14161
+     ],
+     [
+      40,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/acting.py",
+      "^[A-Z_]* = \\|^def ",
+      "",
+      8160
+     ],
+     [
+      41,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_*.py",
+      "import satire_template\\|from satire_template",
+      "",
+      18652
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_reel.py",
+      "source/blocks_reel.py source/blocks_moves.py source/blocks_*.py source/blocks_cr",
+      "^def \\|^[A-Z_]* *=",
+      "",
+      7580
+     ],
+     [
+      43,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py source/prevents.py",
+      "flat",
+      "",
+      3616
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/actingset.py source/blocks_dance.py source/blocks_",
+      "^DANCES",
+      "",
+      5100
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1650,1725p source/blocks_flat.py | cut -c1-230",
+      "",
+      4637
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_look.py /home/user/Animation-/source/blocks_",
+      ": 180.0}\n\n\ndef flat(who, G, dot, ppm, size, tall):\n    \"\"\"A flat person (blocks_",
+      "",
+      1285
+     ],
+     [
+      56,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py /home/user/Animation-/source/film_plan.py story/engine-proof",
+      "cd /home/user/Animation-; wc -l source/film_plan.py; git status --short | head; ",
+      "",
+      2008
+     ],
+     [
+      57,
+      "other",
+      "film notes",
+      "story/patriot-christmas-page-shared.md story/patriot-christmas-page.md notes/log",
+      "cd /home/user/Animation-; git checkout -- story/patriot-christmas-page-shared.md",
+      "",
+      102
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "notes/learn/body-kit/posesheet.py notes/learn/body-kit/stage6.py",
+      "chin\\|mug",
+      "",
+      1196
+     ],
+     [
+      62,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1332,1470p source/blocks_flat.py | cut -c1-330;",
+      "",
+      12009
+     ],
+     [
+      66,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "    fa = \\|fa, \\| fa=",
+      "",
+      28
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g cla",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/film_plan.py",
+      "sleeve\\|mug\\|knees A\\|S.lw =",
+      "",
+      349
+     ],
+     [
+      73,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/*.py source/film_engine",
+      "_code_print\\|_JOB\\[.code\\|'code'\\]",
+      "",
+      2290
+     ],
+     [
+      75,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/parts.py /home/user/Animation-/source/film_engine.py ",
+      "cd /home/user/Animation-; python3 source/notesteps.py note \"I: the plan engine (",
+      "",
+      1082
+     ],
+     [
+      77,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; git status --short | head -30; git fetch origin claude",
+      "",
+      3632
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "cat /tmp/fp/pic.py /tmp/fp/chin.py; ls /tmp/old_32db2b105 | head -5",
+      "",
+      1419
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"The one film engine: a fil",
+      "",
+      239
+     ],
+     [
+      81,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "def _armhole\\|def _arm\\b\\|def _arm(\\|def _folds",
+      "",
+      7030
+     ],
+     [
+      82,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; f=$(ls /tmp/claude-limits/print-4931-25133.txt); sed -",
+      "",
+      5666
+     ],
+     [
+      83,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "def shape\\|def edge\\|def stroke\\|def _ink\\|def tube",
+      "",
+      4014
+     ],
+     [
+      86,
+      "other",
+      "shared:engine_proof.py",
+      "source/engine_proof.py source/film_plan.py source/film_engine.py",
+      "^def main",
+      "",
+      6474
+     ],
+     [
+      87,
+      "other",
+      "shared:engine_proof.py",
+      "source/engine_proof.py",
+      "cd /home/user/Animation-; mkdir -p /tmp/fp/r; nohup bash -c \"time python3 source",
+      "",
+      677
+     ],
+     [
+      88,
+      "other",
+      "shared:kittests.py",
+      "source/kittests*.py source/kittests.py source/kittests_health.py",
+      "def drawn_frames_are_kept\\|def flat_people_from_a_people_file",
+      "",
+      10516
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "tail -12 /tmp/fp/r/a.log | cut -c1-400; ls -la /tmp/fp/r",
+      "",
+      929
+     ],
+     [
+      90,
+      "other",
+      "shared:kittests_walk.py",
+      "./source/kittests_walk.py source/kittests_walk.py source/film_plan.py",
+      "kittests_walk",
+      "",
+      7529
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "ps aux",
+      "",
+      1190
+     ],
+     [
+      92,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 15,72p source/film_plan.py | cut -c1-260 # all",
+      "",
+      4225
+     ],
+     [
+      93,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "class Film",
+      "",
+      9759
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "story/engine-proof-plan.txt story/engine-proof-people.txt story/engine-proof-pla",
+      "^#",
+      "",
+      2091
+     ],
+     [
+      95,
+      "other",
+      "shared:blocks_look.py",
+      "source/blocks_look.py source/film_plan.py",
+      "^[+-]",
+      "",
+      7477
+     ],
+     [
+      96,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/film_plan.py",
+      "def laid",
+      "",
+      9031
+     ],
+     [
+      97,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/kittests_engine.py story/engine-proof-*.txt source/ki",
+      "front",
+      "",
+      2036
+     ],
+     [
+      98,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_wear*.py source/people.py source/kittests_",
+      "jumper",
+      "",
+      2275
+     ],
+     [
+      99,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/kittests_engine.py source/kittests.py",
+      "^ *File\\|^ *~\\|^    ",
+      "",
+      679
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "[e]ngine_proof.py final",
+      "",
+      3897
+     ],
+     [
+      101,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "^def _walk",
+      "",
+      4061
+     ],
+     [
+      102,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "\\['move'\\]\\|mk.get('move')\\|'move'",
+      "",
+      3609
+     ],
+     [
+      103,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/kittests_engine.py source/kittests.py",
+      "^ *File\\|^ *~\\|^    ",
+      "",
+      3233
+     ],
+     [
+      105,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_engine.py source/film_plan.py source/blocks_look.py",
+      "band",
+      "",
+      1205
+     ],
+     [
+      106,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "readable",
+      "",
+      2130
+     ],
+     [
+      107,
+      "other",
+      "shared:kittests_engine.py",
+      "/home/user/Animation-/source/kittests_engine.py source/kittests.py",
+      "cd /home/user/Animation-; cat > /tmp/fp/red.py <<'E' import sys; sys.path.insert",
+      "",
+      1051
+     ],
+     [
+      108,
+      "other",
+      "shared:kittests_engine.py",
+      "source/kittests_engine.py source/film_engine.py source/clipping*.py",
+      "[e]ngine_proof.py final",
+      "",
+      2177
+     ],
+     [
+      109,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py source/filmkit.py source/clip*.py",
+      "def stamp_render",
+      "",
+      4818
+     ],
+     [
+      110,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "cd /home/user/Animation-; sed -n 60,136p source/clipstamp.py | cut -c1-220; tail",
+      "",
+      4330
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "[e]ngine_proof.py final",
+      "",
+      4085
+     ],
+     [
+      112,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/filmkit.py source/preflight.py",
+      "def alone",
+      "",
+      4389
+     ],
+     [
+      113,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/body.py source/film_plan.py",
+      "def _mask\\|def _touches_edge\\|def _parts",
+      "",
+      3445
+     ],
+     [
+      119,
+      "other",
+      "shared:watcher.py",
+      "guides/satire.md guides/*.md source/watcher.py source/toolhealth.py",
+      "Start",
+      "",
+      7567
+     ],
+     [
+      120,
+      "other",
+      "shared:satire_template.py",
+      "guides/satire.md source/satire_template.py source/NAME.py source/film_plan.py st",
+      "^TOOLS",
+      "",
+      3550
+     ],
+     [
+      121,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/*.md",
+      "^ *File\\|^ *~\\|^    ",
+      "",
+      3092
+     ],
+     [
+      122,
+      "other",
+      "shared:engine_proof.py",
+      "story/engine-proof-*.txt source/engine_proof.py notes/ledger notes/ledger/vetoed",
+      "cd /home/user/Animation-; wc -l source/{coplifting,vetoed,dumbsday,patriot_chris",
+      "",
+      3758
+     ],
+     [
+      123,
+      "other",
+      "shared:prevents.py",
+      "source/prevents.py notes/tool-jobs.tsv /home/user/Animation-/notes/tool-jobs.tsv",
+      "cost-cutting\\|film_plan",
+      "",
+      2545
+     ],
+     [
+      124,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/cost-cutting-job.md",
+      "cd /home/user/Animation-; python3 - <<'E' import json for f in ('coplifting','ve",
+      "",
+      4687
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' import sys; sys.path.insert(0,'source'",
+      "",
+      2228
+     ],
+     [
+      126,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/prevents.py /home/user/Animation-/source/film_plan.py",
+      "huang\\|facing",
+      "",
+      3093
+     ],
+     [
+      127,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "^def fit",
+      "",
+      3514
+     ],
+     [
+      128,
+      "other",
+      "shared:film_plan.py",
+      "/home/user/Animation-/source/film_plan.py source/blocks_moves.py",
+      "class Move\\|class Motion\\|def plain",
+      "",
+      3945
+     ],
+     [
+      129,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/engine_proof.py source/*.py",
+      "is no {ch",
+      "",
+      4323
+     ],
+     [
+      131,
+      "other",
+      "shared:engine_proof.py",
+      "source/engine_proof.py",
+      "^ *$",
+      "",
+      677
+     ],
+     [
+      132,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/blocks_flat.py source/body.py source/blocks_people.",
+      "setNumThreads\\|OMP_NUM\\|OPENBLAS",
+      "",
+      3857
+     ],
+     [
+      133,
+      "other",
+      "shared:prevents.py",
+      "source/prevents.py",
+      "^real",
+      "",
+      724
+     ],
+     [
+      134,
+      "other",
+      "film notes",
+      "story/engine-proof-places.txt",
+      "^real",
+      "",
+      430
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "^real",
+      "",
+      1228
+     ],
+     [
+      136,
+      "other",
+      "shared:engine_proof.py",
+      "story/engine-proof-plan.txt source/engine_proof.py",
+      "^ *$",
+      "",
+      406
+     ],
+     [
+      137,
+      "other",
+      "shared:engine_proof.py",
+      "story/engine-proof-plan.txt source/engine_proof.py",
+      "^real",
+      "",
+      287
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "",
+      "^real",
+      "",
+      88
+     ],
+     [
+      140,
+      "other",
+      "shared:kittests_engine.py",
+      "/home/user/Animation-/source/kittests_engine.py source/kittests.py",
+      "^real",
+      "",
+      704
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "",
+      "python3 -c \" from PIL import Image o=Image.new('RGB',(4*300,533)) for i in range",
+      "",
+      33
+     ],
+     [
+      145,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "def \\|usage\\|--film\\|--hook",
+      "",
+      1077
+     ],
+     [
+      147,
+      "other",
+      "shared:engine_proof.py",
+      "source/engine_proof.py",
+      "^real\\|clean\\|fault",
+      "",
+      1089
+     ],
+     [
+      150,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; cat > /tmp/fp/elb.py <<'E' import sys; sys.path.insert",
+      "",
+      1480
+     ],
+     [
+      153,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py /home/user/Animation-/source/blocks_flat.py source/kittests.",
+      "cd /home/user/Animation-; python3 source/notesteps.py note \"I5: elbow line, last",
+      "",
+      124
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "^real\\|clean",
+      "",
+      1323
+     ],
+     [
+      157,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/blocks_people.py source/film_engine.py source/p",
+      "cd /home/user/Animation-; git diff --stat HEAD...origin/claude/create-claude-md-",
+      "",
+      8290
+     ],
+     [
+      158,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py source/body.py source/cover.py",
+      "^UU\\|^AA\\|^DU\\|^UD",
+      "",
+      4970
+     ],
+     [
+      159,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_plan.py source/flatsolid.py",
+      "def paint_with",
+      "",
+      7609
+     ],
+     [
+      160,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/tool-jobs.tsv /home/user/Animation-/notes/tool-jobs.tsv",
+      ", ",
+      "",
+      4459
+     ],
+     [
+      161,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "    def spot",
+      "",
+      7843
+     ],
+     [
+      162,
+      "other",
+      "shared:world.py",
+      "source/world.py source/flatsolid.py",
+      "flat",
+      "",
+      5490
+     ],
+     [
+      163,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "r.cam = \\|\\.cam = ",
+      "",
+      3386
+     ],
+     [
+      164,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py",
+      "\\.zoom\\|page_cam\\|cam\\.z\\|\\.cx",
+      "",
+      4306
+     ],
+     [
+      165,
+      "other",
+      "shared:cover.py",
+      "source/*.py source/kittests source/cover.py",
+      "cover\\.view(\\|^def view(",
+      "",
+      1204
+     ],
+     [
+      166,
+      "other",
+      "shared:places.py",
+      "source/places.py source/cover.py source/*.py source/world.py",
+      "= cover.view\\|cover.view =",
+      "",
+      2539
+     ],
+     [
+      169,
+      "other",
+      "shared:film_plan.py",
+      "story/satire-template-plan.txt /home/user/Animation-/source/film_plan.py source/",
+      "^world",
+      "",
+      1051
+     ],
+     [
+      171,
+      "other",
+      "film notes",
+      "story/satire-template-plan.txt",
+      "cd /home/user/Animation-; python3 - <<'E' 2>&1 | tail import sys; sys.path.inser",
+      "",
+      275
+     ],
+     [
+      173,
+      "other",
+      "shared:kittests_engine.py",
+      "story/satire-template-plan.txt /home/user/Animation-/source/kittests_engine.py s",
+      "PASS\\|FAIL\\|kittests:",
+      "",
+      1146
+     ],
+     [
+      174,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py /home/user/Animation-/source/kittests_engine.py source/kitte",
+      "PASS\\|FAIL\\|kittests:",
+      "",
+      574
+     ],
+     [
+      175,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/kittest-runs.tsv source/engine_proof.py",
+      "work-done",
+      "",
+      746
+     ],
+     [
+      176,
+      "other",
+      "other",
+      "",
+      "^real",
+      "",
+      101
+     ],
+     [
+      177,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py notes/cost-cutting-job.md guides/film-quality-rules.md guide",
+      "Where things stand",
+      "",
+      9987
+     ],
+     [
+      181,
+      "other",
+      "other",
+      "",
+      "FAIL\\|KNOWN\\|NEW RED\\|kittests:",
+      "",
+      749
+     ],
+     [
+      182,
+      "other",
+      "shared:film_plan.py",
+      "notes/cost-cutting-job.md source/film_plan.py source/kittests_engine.py story/en",
+      "FAIL\\|>>>",
+      "",
+      1224
+     ],
+     [
+      183,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests*.py source/*.py source/body.py",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      1424
+     ],
+     [
+      184,
+      "other",
+      "shared:kittests.py",
+      "notes/kittest-marks.tsv source/kittests.py",
+      "back_clip",
+      "",
+      1597
+     ],
+     [
+      185,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "def run_jobs\\|Pool\\|--jobs",
+      "",
+      3870
+     ],
+     [
+      186,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/kittests.py",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      194
+     ],
+     [
+      188,
+      "other",
+      "shared:ledger.py",
+      "guides/job-packs.md source/ledger.py source/handover.py",
+      "appcost\\|estimate",
+      "",
+      5023
+     ],
+     [
+      189,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "cd /home/user/Animation-; git diff 130e29e origin/claude/create-claude-md-oe8z4g",
+      "",
+      3184
+     ],
+     [
+      190,
+      "other",
+      "shared:toolhealth.py",
+      "source/kittests*.py source/toolhealth.py source/preflight.py source/kitreuse.py ",
+      "satire_template",
+      "",
+      2350
+     ],
+     [
+      191,
+      "other",
+      "shared:kittests_clipping.py",
+      "source/kittests_clipping.py source/projectmap.py guides/project-map.md",
+      "cd /home/user/Animation-; sed -n 100,116p source/kittests_clipping.py | cut -c1-",
+      "",
+      3125
+     ],
+     [
+      192,
+      "other",
+      "other",
+      "",
+      "^real",
+      "",
+      398
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
