@@ -285,6 +285,7 @@ def _outline_of(m, x0, y0, big_frac=0.03):
 
 def draw(img, p, f, L, hc, head_poly, face_uv, lw=2.4, strands=True):
     """The solid bob on the head (drawn after the face): one filled shape inked round once, strands inside it."""
+    __import__('flat2d').solid('a 3D bob')                # Statement Three: said out loud, never by accident
     from PIL import Image, ImageDraw
     base = p.pen if hasattr(p, 'pen') else p
     cam = base.cam

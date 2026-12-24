@@ -701,6 +701,7 @@ def _parts(R, rv):
 def draw(p, j, yaw, sp, scale=2):
     """The solid lower body into p.img through p.cam (the person's Local), waist down; colours, ink. Keeps the
     layer and its kit-frame depth in LAST for lay_over and the checks."""
+    __import__('flat2d').solid('a 3D sitting body')                # Statement Three: said out loud, never by accident
     import views as V
     if sp.get('bare_seat'):                     # the bare seated body kit: its own joints and seat (kit_joints)
         j = kit_joints(j, sp)

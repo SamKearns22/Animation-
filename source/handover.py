@@ -615,49 +615,6 @@ def model_faults(film, notes=None):
     return out
 
 
-def kept_report_faults(film, root=None, tracked=None):
-    """Chat 22 (Sam, 26 Nov): a clean render was pushed without its body-check report, so the next chat's send gate
-    refused the animatic and a whole chat was spent. Every kept video of the film in animations/drafts has its report
-    (VIDEO.bodycheck.json) next to it AND committed; a missing one is a fault at the start and at the end of a chat.
-    Also says, once the film is kept, whether the fresh critique (rule 89) is still to do."""
-    root = root or ROOT
-    d = os.path.join(root, 'animations', 'drafts')
-    slug = (film or '').replace('_', '-')
-    out = []
-    vids = [os.path.join(d, f'{slug}-{k}.mp4') for k in ('clean', 'animatic')]
-    vids = [v for v in vids if slug and os.path.exists(v)]
-    if not vids:
-        return out
-    if tracked is None:
-        try:
-            tracked = set(subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', 'animations/drafts'], cwd=root,
-                                         capture_output=True, text=True, check=True).stdout.split('\n'))
-            gone = set(subprocess.run(['git', 'ls-files', '-o', '--exclude-standard', 'animations/drafts'], cwd=root,
-                                      capture_output=True, text=True, check=True).stdout.split('\n'))
-            tracked -= gone                                   # untracked files are not on GitHub yet
-        except Exception:
-            tracked = None
-    for v in vids:
-        rep = v + '.bodycheck.json'
-        rel = os.path.relpath(rep, root)
-        if not os.path.exists(rep):
-            out.append(f'REPORT: {os.path.relpath(v, root)} has no body-check report ({os.path.basename(rep)}): the send '
-                       'gate will refuse it. Make it (humancheck.Writer / film_engine render writes it) and commit it with the video')
-        elif tracked is not None and rel not in tracked:
-            out.append(f'REPORT: {rel} is not committed: the next chat will not have it (git add it and push)')
-        else:
-            try:
-                crit = json.load(open(rep)).get('critique')
-            except (OSError, ValueError):
-                crit = None
-            if not crit and v.endswith('animatic.mp4'):
-                out.append(f'CRITIQUE: {os.path.basename(v)} has no fresh critique yet (rule 89): critique.py pack, a NEW helper, '
-                           'then humancheck.py critiqued, before it can be sent')
-    return out
-
-
-
-
 NUMS = 'three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|dozens|hundreds|thousands|several|many|[3-9]|[1-9][0-9]+'
 PEOPLE = r'(?:men|women|people|lads|boys|girls|kids|soldiers|officers|police|protesters|guards|workers|fans|students|children)'
 GROUP = re.compile(r"\b(crowds?|marche?s|marchers|mob|gangs?|protests?|protesters|rioters?|riots?|audience|army|choir|children|families|players"
@@ -1046,18 +1003,6 @@ def main(argv):
             print(f)
         for f in chain_model_lines(opt('--film'), opt('--notes'), opt('--model')):   # cost-spike fix 6
             print(f)
-        for f in kept_report_faults(opt('--film')):              # chat 22: a missing report is found first, not at the send
-            print(f)
-        if opt('--film'):                                        # brexit-is-done chats 22-23 (Sam, 26 Nov): the send
-            try:                                                 # gate was first asked at send time, two chats late
-                import humancheck
-                for v in sorted(glob.glob(os.path.join(ROOT, 'animations', 'drafts', f"{opt('--film')}-*.mp4"))):
-                    for f in humancheck.send_faults(v):
-                        print('SEND GATE (now, not at send time): ' + os.path.relpath(f, ROOT) +
-                              (' A missing record can only come from drawing the film again (a whole-film render: '
-                               'Sonnet), so plan that redraw first.' if 'no body check record' in f else ''))
-            except Exception as e:
-                print(f'BROKEN (send gate at start): could not check the drafts ({e})')
         if opt('--film'):                                        # pose-kit-format C1 (Sam's Y, 26 Nov): the film's
             try:                                                 # own chats billed elsewhere are moved to it, quietly
                 import ledger
