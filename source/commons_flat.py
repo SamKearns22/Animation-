@@ -349,7 +349,7 @@ def _crowd_job(a):
     bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
     FL.HEADS = {} if ppm * q < 300 else None
     cards, use = {}, []
-    pose = pose_of(p, n) if 0 < X < W or v == 'front' else 'lap'         # somebody past the picture's edge does not put a lone hand across whoever is in it
+    pose = pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
     for t in times:
         f, key = seated(who, n, pose, t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
         u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
