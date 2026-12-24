@@ -12879,6 +12879,527 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "692bd537",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.64,
+   "src": "estimate",
+   "sid": "session_01J1JB7Wf1Kt9TLnRXPcAr1B",
+   "effort": "xhigh",
+   "steps": 18,
+   "hist_k": 168,
+   "kinds": {
+    "film-file search": 5.6,
+    "tool search": 31.1,
+    "whole-file .py read": 0.6,
+    "page.py": 1.8,
+    "renders": 3.1,
+    "pictures": 1.4,
+    "tool lookups": 1.8,
+    "app tools (chats, files sent)": 0.9,
+    "helper results": 0.3,
+    "reading notes": 0.9,
+    "Claude's words (thinking and writing)": 26.7,
+    "start-up reading": 17.9,
+    "messages and reminders": 8.0
+   },
+   "calls": {
+    "film-file search": 5,
+    "tool search": 32,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 2,
+    "other": 6
+   },
+   "split": {
+    "usd": 2.2583,
+    "total": 2.2583,
+    "floor_k": 44,
+    "blocks": {
+     "new writes": 43.7,
+     "Claude's words": 24.2,
+     "start-up floor": 22.0,
+     "carried history": 10.1
+    },
+    "origins": {
+     "Claude's words": 32.8,
+     "result: tool search": 26.8,
+     "start-up floor": 22.0,
+     "messages and reminders": 9.8,
+     "result: film-file search": 4.2,
+     "result: page.py": 1.9,
+     "result: other": 1.4,
+     "result: pictures": 0.8,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "reading notes": 22.4,
+     "start-up reading (rules, tools, first files)": 22.0,
+     "commands": 10.6,
+     "thinking": 9.1,
+     "writing code": 8.0,
+     "our hooks (start-up, checks after each step)": 6.5,
+     "writing notes": 3.1,
+     "background-job notices": 3.0,
+     "start-up and handover tools": 2.9,
+     "reading film code": 2.7,
+     "reading kit code": 2.4,
+     "messages to Sam": 1.5,
+     "renders": 1.5,
+     "reading guides": 1.1,
+     "looking at pictures": 0.8,
+     "app tools (chats, files sent)": 0.8,
+     "helper and chat prompts": 0.7,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "the app's notices and reminders": 0.2,
+     "running checks and tools": 0.1,
+     "helper results": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 7,
+    "work_pct": 0.33,
+    "reads": [
+     [
+      "notes/body-kit.md",
+      4.6,
+      0.0474
+     ],
+     [
+      "notes/next-jobs.md",
+      3.5,
+      0.0374
+     ],
+     [
+      "notes/audit-22-dec.md",
+      3.6,
+      0.037
+     ],
+     [
+      "guides/job-packs.md",
+      2.5,
+      0.027
+     ],
+     [
+      "notes/ledger/app-check.tsv",
+      2.5,
+      0.026
+     ],
+     [
+      "notes/commons.md",
+      1.8,
+      0.0184
+     ],
+     [
+      "notes/body-kit-commons.md",
+      1.8,
+      0.0177
+     ],
+     [
+      "notes/cost-cutting-job.md",
+      1.5,
+      0.0159
+     ],
+     [
+      "notes/patriot-christmas.md",
+      1.4,
+      0.0137
+     ],
+     [
+      "notes/tool-jobs.tsv",
+      1.4,
+      0.0137
+     ],
+     [
+      "notes/cost-audit-23-dec.md",
+      1.0,
+      0.0109
+     ],
+     [
+      ".claude/settings.json",
+      0.8,
+      0.0083
+     ],
+     [
+      "notes/ledger/meter.tsv",
+      0.6,
+      0.0061
+     ],
+     [
+      "notes/ledger/patriot-christmas.md",
+      0.6,
+      0.0061
+     ]
+    ],
+    "base_pct": 6.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 5
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "guides": 3,
+     "film notes": 12,
+     "shared:ledger.py": 1,
+     "other": 8,
+     "shared:film_engine.py": 1,
+     "shared:blocks_flat.py": 1,
+     "shared:views.py": 1,
+     "shared:world.py": 2,
+     "shared:satire_template.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status -sb | head -5; git log --oneline | head -15; python3 source/branches.",
+      "",
+      2700
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/*.md notes/*.md .claude/* source/*.py",
+      "wc -c CLAUDE.md guides/*.md notes/*.md 2>/dev/null | sort -rn | head -50; ls .cl",
+      "",
+      2956
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "head -c 14000 notes/next-jobs.md",
+      "",
+      13999
+     ],
+     [
+      5,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger notes/*ledger* notes/*budget* notes/*cost* .claude",
+      "timeout 60 python3 source/ledger.py --help 2>&1 | head -40; ls notes/ledger | ta",
+      "",
+      3107
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "for d in animations notes references source out sounds concept-art store; do ech",
+      "",
+      2959
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/cost-cutting-job.md",
+      "cat notes/cost-cutting-job.md | head -c 12000 # all",
+      "",
+      6041
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/cost-audit-23-dec.md",
+      "head -c 11000 notes/cost-audit-23-dec.md # all",
+      "",
+      4145
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/body-kit.md",
+      "tail -c 11000 notes/body-kit.md # all",
+      "",
+      10999
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/audit-22-dec.md notes/cost-audit-23-dec.md notes/system-audit-12-nov.md no",
+      "folder\\|reorgani\\|tidy\\|move the\\|archive",
+      "",
+      14302
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "notes/*.md source/*.py",
+      "echo \"== biggest tracked by type\"; git ls-files -z | xargs -0 stat -c '%s %n' 2>",
+      "",
+      1363
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "notes/ledger/ notes/ledger/*.md notes/ledger/app-check.tsv notes/*meter*.tsv not",
+      "for f in patriot-christmas patriot_christmas birthday2 birthday body-kit commons",
+      "",
+      10039
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/commons.md notes/body-kit.md notes/patriot-christmas.md notes/building-blo",
+      "seconds a\\|s a picture\\|minutes\\|hours\\|slow\\|faster\\|per frame\\|memory",
+      "",
+      2437
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/body-kit.md notes/commons.md",
+      "head -c 9500 notes/body-kit.md # all echo; echo =======COMMONS; head -c 5000 not",
+      "",
+      14516
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/ledger/meter.tsv notes/ledger/ notes/ledger/patriot-christmas.md",
+      "cat notes/ledger/meter.tsv | tail -45 # all python3 - <<'E' import re,glob,os fo",
+      "",
+      4810
+     ],
+     [
+      19,
+      "other",
+      "guides",
+      "notes/ledger/*.md source/data .claude/hooks/setup.sh",
+      "depth\\|fetch\\|clone",
+      "",
+      2999
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/body-kit-commons.md .claude/settings.json",
+      "workflow\\|effort\\|\"env\"",
+      "",
+      7099
+     ],
+     [
+      21,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/tool-jobs.tsv",
+      "sed -n '/^| 32 /p;/^| 26 /p;/^| 28 /p;/^| 30 /p;/^| 31 /p;/^| 33 /p;/^| 34 /p;/^",
+      "",
+      10981
+     ],
+     [
+      23,
+      "other",
+      "shared:film_engine.py",
+      "notes/learn/body-kit source/film_engine.py source/satire_template.py source/bloc",
+      "multiprocess\\|Pool\\|cpu_count",
+      "",
+      884
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "notes/*.md notes/archive/*.md",
+      "^\\|.*\\b(clip(s|ping|ped)?|through (his|her|the|their|my|its)|goes through|going ",
+      "",
+      1457
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "clip|clash|overlap|touch|contact|collide|order|depth|hide",
+      "",
+      7432
+     ],
+     [
+      26,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/preflight.md guides/critique-checklist.md gu",
+      "clip|clash|through the|goes through|overlap",
+      "",
+      7384
+     ],
+     [
+      27,
+      "film",
+      "before show",
+      "source/*.py source/finish.py source/film_engine.py source/satire_template.py sou",
+      "blocks_flat\\|blocks_people",
+      "",
+      2362
+     ],
+     [
+      28,
+      "film",
+      "before show",
+      "source/satire_template.py source/cover.py source/blocks_*.py source/commons_flat",
+      "def \\|TAP",
+      "",
+      8141
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '/^MAP/,/^\"\"\"/p' source/blocks_flat.py | cut -c1-330 | head -90",
+      "",
+      31
+     ],
+     [
+      31,
+      "other",
+      "shared:views.py",
+      "story/audit-test-page.md story/audit-test-page-shared.md source/views.py source/",
+      "TAP",
+      "",
+      5152
+     ],
+     [
+      32,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 1,70p source/world.py | cut -c1-300",
+      "",
+      5929
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/blocks_people.py source/satire_template.py source/commons_flat.py source/",
+      "blocks_people\\|def people_at\\|def scene\\|def solids\\|def layers\\|def draw_order",
+      "",
+      4772
+     ],
+     [
+      34,
+      "other",
+      "film notes",
+      "notes/archive/brexit-is-done-notes.md notes/archive/huangderful-notes.md notes/v",
+      "^| $r ",
+      "",
+      6769
+     ],
+     [
+      35,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/cover.py",
+      "^def cover_faults",
+      "",
+      5178
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/blocks_people.py source/blocks_flat.py source/commons_flat.py",
+      "^def draw\\b",
+      "",
+      5815
+     ],
+     [
+      37,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/cover.py source/blocks_people.py story/*people.",
+      "^def cover_faults",
+      "",
+      4919
+     ],
+     [
+      38,
+      "other",
+      "shared:world.py",
+      "source/world.py source/clipcheck.py source/blocks_poses.py",
+      "^def stamp_lines",
+      "",
+      3571
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "cast",
+      "",
+      682
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "cd /tmp/probe && python3 -c \" from PIL import Image s=Image.new('RGB',(4*405,720",
+      "",
+      31
+     ],
+     [
+      42,
+      "film",
+      "before show",
+      "source/body.py source/burnham.py source/patriot_christmas.py source/satire_templ",
+      "SMOOTH",
+      "",
+      2207
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "notes/clipping-job.md notes/learn/clipping/*.py",
+      "git add animations/clipping-test.jpg notes/clipping-job.md notes/learn/clipping/",
+      "",
+      543
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "git log --oneline HEAD..FETCH_HEAD | cat; git merge -q --no-edit FETCH_HEAD 2>&1",
+      "",
+      280
+     ]
+    ]
+   },
+   "notes_auto": 2
   }
  ],
  "checks": {},
