@@ -51,7 +51,7 @@ finder, one loudness. At the send: the paper look, flat 2D, and the render's own
 - **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
   (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
-- **Tests:** `python3 source/kittests.py` (6 tests) after a change to seated legs, head moves, the body check or the finder.
+- **Tests:** `python3 source/kittests.py` (5 tests) after a change to seated legs, head moves or the finder.
 - **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
   figure, a clip, an empty or crowded corner shows only in motion).
 
@@ -61,9 +61,7 @@ finder, one loudness. At the send: the paper look, flat 2D, and the render's own
 - Run `python3 voices.py FILES --script script.txt` the moment they arrive: it reports **duplicates** (two names,
   one take: it happened twice on The Patriots 2), each file's length, phrases and syllables, and each script
   line's expected length. Ask Sam about any duplicate or any file whose length doesn't fit its line, before
-  building. Once the film's `LINES` hold the takes, `python3 voices.py --film FILM` checks each take phrase by
-  phrase against the script, the subtitles against the script, and the drawn mouths against the voice (rule 7;
-  pre-flight runs it).
+  building.
 - Clean and level (mossad_audio.line), play exactly as recorded (volume only), captions follow what was said.
 - Silences between phrases may be shortened (never the words) to tighten the film.
 

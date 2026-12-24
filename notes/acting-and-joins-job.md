@@ -61,3 +61,5 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 - Done: the Patriot's four eye numbers copied into `source/actingset.py` (Sam's Y): 75 settings identical before and after, and the template film no longer loads finished films' files.
 - Waits for Sam: the corrected start-up list; the light critique helper.
 - Next: the cost of pauses (notes/next-jobs.md). The first new film written as a plan is this tool's real proof.
+- **Leftovers in this job's files (from the remaining-checks chat, 24 Dec; looked: the lines are there), put to Sam to delete:** `handover.py` kept_report_faults and the SEND GATE lines (they look for the body check, now gone); `guides/job-packs.md` lines 67 and 86-87
+  (posegallery for new poses, the framing stop); `acting.py` check, check_gestures, check_list (no caller found; no catch on record).

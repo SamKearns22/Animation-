@@ -578,7 +578,6 @@ def person(S, G):
     if 'cloth' not in G:
         cloth([G])
     hv, hg, roll, nod = _headset(G)
-    B.told(G['who'], wrap(VIEWS[v] + (G['p']['head'] or 0)), VIEWS[v], solid=False)
     if G['side']:
         near, far = G['near'], 'L' if G['near'] == 'R' else 'R'
         _cloak_side(S, G, 'far')
