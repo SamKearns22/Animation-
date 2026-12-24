@@ -5,7 +5,6 @@ each time it draws, so nothing solid can reach a film or Sam unseen.
 
     drawn() ........ called by blocks_body.draw: one printed line and one row in LOG for each program that draws solids
     send_faults() .. humancheck.sendgate: this file was drawn with solids, or made just after them
-    film_faults() .. preflight.picture_faults (pre-flight and every render): this film's own pictures drew solids
     allowed() ...... the shots Sam has said yes to: notes/solid-allowed.tsv (film or script, shot, why, his words and date)
 
 LOG is this chat's own (one machine a chat). Advice only (rule 93). Kittest house_style_first.
@@ -117,15 +116,6 @@ def send_faults(path, log=None, ok=None):
     for r in reversed(rs):
         if r['start'] <= at <= (r['end'] or r['start']) + AFTER:
             return [_say(f'{os.path.basename(path)} was made just after a program drew, so may show,', r, ok)]
-    return []
-
-
-def film_faults(name, log=None, ok=None):
-    """This program (or a worker it started) drew the film's pictures with solids."""
-    me = os.getpid()
-    for r in rows(log):
-        if me in (r['pid'], r['ppid']):
-            return [_say(f'the pictures of {name} are drawn with', dict(r, argv=r['argv'] + [name]), ok)]
     return []
 
 

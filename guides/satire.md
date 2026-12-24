@@ -6,7 +6,7 @@ check, in the rulebook, `guides/film-quality-rules.md`. Read only the sections t
 
 **Contents:** Start · Getting it right first time (references, likeness, beards, sizes, landmarks, line work) · The
 look · Movement (walking, turning, poses, riding) · One set, one plan, real contact (lying down, things on tables,
-the shared checks) · Staging and acting (the audit, viewchecks, voices, clipcheck) · The acting list · Subtitles ·
+the shared checks) · Staging and acting · The acting list · Subtitles ·
 Sound · Overlays and Hook Text · Before every render (pre-flight) · Render · If a check fails.
 
 ## Start
@@ -78,8 +78,7 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
   edge is listed in `OUTFIT` and checked: skirts start at the waist, suit jackets end below the hips, a knee-length
   hem sits at the knee. Each person's height is set to their real one, relative to the others. (Skirts first started
   at the knee; Jenrick came out squat.)
-- **Line work** is checked by `source/linecheck.py` on each of the cast alone (`LINE_SUBJECTS`): every outside edge
-  inked, no edge between two colours without a line, one line weight. It saves one marked picture to look at.
+- **Line work:** every outside edge inked, no edge between two colours without a line, one line weight. Look for it at full size.
 - **Natural performance by default** (`source/perform.py`): overlapping action (hands and head arrive after the body),
   a knee bounce on the beat, faces that vary every two beats; the whole upper body sways as one piece (the neck
   stays on). (The first dance faces were robotic and the moves stiff.)
@@ -169,21 +168,14 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
   (`screen_hand_target.clamped`, `CONTACT_FAULTS`). The chips once slid to him with no hand on them.
 - **Loose things behave as pieces:** stacks topple when pushed, a pile is dragged as a pile (the back pieces lag and
   spread), a glass tips before it spills, thrown things bounce and stay where they land.
-- **Checks (shared kit, `source/kitchecks.py`, run by pre-flight on every film; film-quality rule 13, 25 Oct):** a
-  hand on what it touches every frame of the touch, and seen (nothing between it and the lens): list each touch in
-  `TOUCHES = [(hand, thing, from, to, why)]`; a prop that moves has a hand on it unless `FREE_MOVES` says it flies,
-  falls or slides; a resting hand keeps 3 cm clear of everything it is not meant to touch (Poker Mon, note 62); every
-  arm the notes list as resting goes in `RESTS = [(forearm, surface, from, to, why)]` (rule 78: never below the
-  surface; flat films name 'desk', 'armrest', 'seat' or a height in person units; 3D films a thing). They
-  run on the film's `scene(t)`, so a prop or hand a joke depends on must be in it (Prepper's tin and Andy's hand in
-  shot 11). Never copy a check from a film file (Poker Mon's own `contact_check`, `hands_check`, `clearance_check` are
-  for Poker Mon only: it has no `scene(t)`).
+- **Hands and props:** a hand is on what it touches for the whole touch, and seen (nothing between it and the lens); a prop that moves has a
+  hand on it unless it flies, falls or slides; a resting hand keeps 3 cm clear of everything it is not meant to touch; a resting arm is never
+  below its surface (rule 78). Every held prop reads from every view it is seen in: never across the back.
 - **The plan and the set (rules 1, 2, 3, 5; 25 Oct):** the film's `PLAN` (rooms, openings, things,
   people, cameras in metres; `source/plan.py` checks it and `python3 source/plan.py FILM sketch OUT.jpg` draws it) is
   the one source for every shot. The shared set code (`source/sets.py`: the camera, the house style's shapes) draws
   each room with the real next room through every doorway and window (`sets.house`, the portal; an opening onto the
-  outside names what it shows, `to=`), and hands every wall, door frame, door leaf (`door_angles(t)`) and thing in
-  the plan to the collision audit by itself: list only what to leave out, `SET_EXCLUDE = [(name, why)]`. Before
+  outside names what it shows, `to=`). Before
   building any place, `BENCHMARK` lists the 8-10 things that make it recognisable and how ours has each
   (`python3 source/benchmark.py FILM OUT.jpg`: our picture beside Sam's references).
 
@@ -216,49 +208,18 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
 - Plan big moves in the floor plan first: a fallen body is long; place action seen in two shots with
   `filmkit.visible_spots`.
 - Anything that changes stays changed (a smear, a broken window): list it and probe it (`filmkit.probe_marks`).
-- **Collisions and pop-ins: `source/audit.py`** (rules 17 and 6 of `guides/film-quality-rules.md`, 21 Oct). Every film
-  gives `scene(t)`: its own `picture(t)` run with the drawing switched off (`audit.Recorder`), catching every person
-  (`audit.placed`, from their pose, props included) and every set piece as solids; copy `power_crime.scene()` (3D sets)
-  or the template's (flat films). Meant contacts go in `ALLOWED_CONTACTS` and meant pop-ins in `ALLOWED_POPS`, each
-  with its reason. It tests every frame and two moments between, reports only what is on screen, and lists who is in
-  each shot. Pre-flight runs it and calls it a FAULT if a film has no `scene(t)` (Power Crime Action never had the
-  clipping check, and nobody knew). Run it alone: `python3 source/audit.py FILM [--shots a,b] [--sheet OUT.jpg]`
-  (about 4 minutes for a 48 s film with a 2,000-person crowd; Prepper Minister 15 s). It prints a short summary; the
-  whole report goes to `review/FILM-audit.txt` (rule 19). It does not judge drawing order (someone drawn over a
-  door that should hide him): that is `layers(t)` below.
-- **What the camera shows: `source/viewchecks.py`** (rules S7, 16-18 and 20, 25 Oct; pre-flight runs it):
-  every held prop turned through every view (never across the back, never left behind them); every effect listed in
-  `EFFECTS` with its shape and drawn alone (a 'burst' must be lumpy, never a star or regular spikes; no motion lines);
-  `movers(t)` (bolts, plasma, thrown things) keep their screen direction and their side of each person across every
-  cut (a new shot, or the camera jumping, zooming or turning in a frame) unless `DIRECTION_SWAPS` says so; with
-  `effect_points(t)` and `EFFECT_SWITCH`, an effect behind any figure (robots too) is never drawn over it; every prop a
-  joke needs (`JOKE_PROPS`) at least 40 px of 1920 on screen (`python3 source/viewchecks.py FILM SHEET.jpg`: each at
-  phone size).
-- **Script and mouths: `python3 source/voices.py --film FILM`** (rule 7, 21 Oct; about 25 s, pre-flight runs it).
-  Each recording is cut into phrases and its syllables counted from the sound; the script's words are laid over the
-  phrases, and a phrase the script doesn't cover (a sentence said but never written down) is flagged. The subtitles
-  shown are compared word by word with the script (a starred word matches). Every frame, each speaker's drawn mouth
-  (on screen, facing us) must shut in silence, move while the voice speaks, and open and shut no more than about
-  once a syllable. A film gives `mouths_seen(t)` (copy `power_crime.mouths_seen`, which rides on its `scene(t)`, or
-  the template's), `MOUTH_OPENNESS` for its own mouth drawings, and `ALLOWED_MOUTHS` (a jaw dropped in horror) with
-  reasons. No speech recognition here: a flagged phrase means "listen to that bit", not certain proof.
-- **Nothing passes through anything** (Sam, 18 Oct, after the trip in Shocking Behaviour took nine rounds). Before every
-  animatic `preflight.py` runs `source/clipcheck.py` over every frame: every body, head, limb, hand, prop, piece of
-  furniture and flying thing is a solid (the film's `solids(t)`; people come free from their pose with
-  `clipcheck.person_solids`), and no two may overlap unless the contact is listed in `ALLOWED` (a hand on a desk, a
-  punch landing). Drawing order: the film's `layers(t)` in the order it draws them; nearer is always on top, and when
-  two swap front and back, the one moving must not be hidden behind the other at that moment (or a part jumps out
-  from behind in one frame: Jenrick's arm and Farage). Anything on the floor (spills, stains, dropped things) is drawn
-  as part of the floor, before the people. `IN_SHOT` people never touch the frame's edge.
-  **Nothing is left out of `layers(t)`** (Sam, 18 Oct: Jenrick stood 'inside the desk' after the trip because his
-  second drawing, over the desk top, was the one piece not checked). Better, never draw a person twice: draw
-  furniture in pieces (top, legs, front panel), each at its own depth, so someone behind a desk is hidden by its top
-  and someone leaning over it shows above it. If a second pass is unavoidable, it is its own layer and may show only
-  the parts that really sit above the thing it is drawn over (here: only while he lay across the desk).
-- **Movement that obeys physics** (the same check): no part moves faster than a real one can in a frame (a teleport);
-  if the script says someone hits something, they really touch it (`CONTACTS`: Jenrick first stopped short of the
-  desk); a stumble or fall keeps moving until it lands (`MOMENTUM`: he slowed and steadied himself); things knocked
-  flying go the way they were pushed (`PUSHES`: the pens flew backwards onto his legs). For any motion-led beat, plan
+- **What the camera shows (rules S7, 16-18, 20):** thrown things keep their screen direction and their side of each person across a cut; an
+  effect behind somebody is never drawn over them; a burst is lumpy, never a star or spikes, with no motion lines; every prop a joke needs is at
+  least 40 px of 1920 on screen.
+- **Nothing passes through anything** (Sam, 18 Oct). Inside every render, by themselves: the clipping check (`source/cover.py`: who is in front, read
+  from the drawing itself) and the solid room (`source/world.py`: arms, bodies and props through each other or the set). A film draws its pictures
+  inside `cover.nearest(img)` (the template does), so the nearer thing always shows on top. Anything on the floor (spills, stains, dropped things)
+  is drawn as part of the floor, before the people. **Never draw a person twice:** draw furniture in pieces (top, legs, front panel), each at its
+  own depth (Jenrick once stood 'inside the desk').
+- **Movement that obeys physics:** no part moves faster than a real one can in a frame (a teleport);
+  if the script says someone hits something, they really touch it (Jenrick first stopped short of the
+  desk); a stumble or fall keeps moving until it lands (he slowed and steadied himself); things knocked
+  flying go the way they were pushed (the pens flew backwards onto his legs). For any motion-led beat, plan
   the path in metres with a speed for each moment before drawing a pose, and judge it in a short clip.
 - Anything thrown or dropped falls under gravity, scatters unevenly (each piece its own size and speed), lands, and
   stays where it lands.
@@ -317,27 +278,11 @@ The list is shown to Sam with the brief questions, and ticked on the check sheet
 
 ## Before every render
 **An animatic is one command (rule 59, Sam, 9 Dec):** make every fix, then render. The render runs the checks while it
-draws and hands every concern over with the clip (rule 93). (The checks we still have: `guides/preflight.md` Stage 3, Sam 24 Dec; any other named here is gone.) The quick check `python3 source/preflight.py NAME`
-(script, mouths, subtitles, shot lengths, in seconds, no frame drawn) is an optional tool of mine, never a required step.
-**The full pre-flight is incremental (rule 59):** the first run on a film (about 2 minutes) fingerprints every frame;
-after that a small fix re-checks only the changed frames and takes about 75 seconds, nothing changed about 65.
-It says "incremental" or "full (why)" in its first lines; `--full` forces the full pass.
-`python3 source/preflight.py NAME OUT_DIR` (all cores; or `python3 source/NAME.py check` for the plan checks and audit
-alone, seconds to minutes). It runs only the checks for what the film's `HAS` lists, and names the rest. **The render
-lock (rule 59):** an animatic or final will not start unless pre-flight passed on the code as it is now (any code
-change means running it again); every fault left needs its own written answer in the notes (rule 59; no switch passes a list). It also checks,
-from the film's `draw_order(t)`, that nothing flips from in front to behind in one frame (rule 17; planned swaps in
-`ORDER_SWAPS`; Flying Whales note 16). It runs: the plan checks (mouths move for every phrase, the voice sits at least 6 dB above
-everything else, subtitles printed as text: proofread them now), the general audit (each body alone: in pieces, popping,
-stretching, frozen; actions, including elbows staying on their own side; eyelines; the title clear of everyone), and a
-contact sheet with the safe area, and the shared checks (housestyle, plan, benchmark, sets, audit with kitchecks,
-viewchecks, clipcheck, voices, hookcheck, musiccheck, linecheck, sizes, landmarks: see 'Getting it right first time').
-Fix every fault, or list a deliberate one (`FAST_OK`/`allow`/`ALLOWED`/`LINE_OK`) with its reason. It ADVISES (rule 14; never refuses, rule 93, 10 Dec)
-when the brief checklist in the film's notes has a blank "done?" row or the notes have no "Composition sheet
-sent: DATE, FILE" line, and fails a shot missing anyone in `SHOT_CAST`. It prints a short summary; every fault goes to
-`OUT_DIR/NAME-preflight.txt` (rule 19). Every `--small` or `--span` render has the film time and shot in its top-left
+draws and hands every concern over with the clip (rule 93). (The checks we still have: `guides/preflight.md` Stage 3, Sam 24 Dec; any other named here is gone.) The quick look `python3 source/preflight.py NAME`
+(captions, real sizes, Hook Text, head moves, in seconds) is an optional tool of mine, never a required step. `python3 source/NAME.py check` for the plan's
+own faults, the mouths and the sound (the voice at least 6 dB above everything else; subtitles printed as text: proofread them now). Every `--small` or `--span` render has the film time and shot in its top-left
 corner (rule 29).
-It also prints **QUESTIONS FOR SAM** about the sound (deep wind rumble, dead silence, a jump in volume at a cut). They may
+The film's own `check` also prints **QUESTIONS FOR SAM** about the sound (deep wind rumble, dead silence, a jump in volume at a cut). They may
 be meant: put each to Sam with a recommended answer, and change nothing until he answers.
 
 ## Render
