@@ -28,13 +28,12 @@ DOORS = [
         ('clothes', 'blocks_wear'), ('invented people', 'blocks_folk'), ('crowds', 'blocks_crowd'), ('seats and benches', 'blocks_seats')]),
     ('Movement', [('recorded moves', 'blocks_moves'), ('falls, rolls, running', 'blocks_acts'), ('sitting, standing about, holding', 'blocks_poses'), ('dancing', 'blocks_dance'),
                   ('fights', 'blocks_bouts'), ('cloth in the hands', 'blocks_fabric')]),
-    ('Places and things', [('a place from a few plain lines', 'places'), ('a room built in 3D', 'sets'), ('the House of Commons', 'commons_set'), ('a new prop, from its photo', 'propsheet')]),
+    ('Places and things', [('a place from a few plain lines', 'places'), ('a room built in 3D', 'sets'), ('the House of Commons', 'commons_set'), ('a new prop, from its photo', 'propsheet'), ('how big things are', 'sizes')]),
     ('Clipping', [('who is in front (and nearest shows by itself)', 'cover'), ('what goes into what, in metres', 'world'), ('a flat person as distances and solids', 'flatsolid'),
                   ('nothing sent unchecked', 'clipstamp')]),
     ('Other checks', [('before an animatic', 'preflight'), ('things that pop', 'popcheck'), ('bodies', 'humancheck'), ('is this them?', 'nametest'), ('a fresh eye', 'critique')]),
-    ('Sound and finishing', [('Sam\'s recordings', 'voices'), ('sound', 'audiokit'), ('subtitles', 'subtitles'), ('the finishing step', 'finish'), ('finished films, kept', 'freeze')]),
-    ('Running the project', [('find code by plain words', 'page'), ('start and end of a chat', 'handover'), ('cost', 'ledger'), ('kit tests', 'kittests'), ('are the tools still working', 'toolhealth'),
-                             ('this page', 'projectmap')]),
+    ('Sound and finishing', [('Sam\'s recordings', 'voices'), ('sound: effects, mixing, loudness', 'audiokit'), ('subtitles', 'subtitles'), ('the finishing step', 'finish'), ('finished films, kept', 'freeze')]),
+    ('Running the project', [('find code by plain words or by name', 'page'), ('start and end of a chat', 'handover'), ('what a chat or film cost', 'ledger'), ('kit tests', 'kittests'), ('this page', 'projectmap')]),
 ]
 
 
@@ -105,7 +104,7 @@ def page(src=None):
     size = {m: s.count('\n') for m, s in src.items()}
     n = {g: [m for m in src if G[m] == g] for g in ('new', 'tool', 'tests', 'film', 'left')}
     out = ['# Where everything is (made by `python3 source/projectmap.py`; never edited by hand)', '',
-           'Open the one file named; its first lines (MAP) list what is in it. For anything else: `python3 source/page.py FILM find "plain words"`.', '']
+           'Open the one file named; its first lines (MAP) list what is in it. For anything else: `python3 source/page.py find "plain words"` (or a code name).', '']
     for head, D in DOORS:
         out += [f'**{head}**'] + [f'- {what}: `source/{m}.py`' for what, m in D] + ['']
     out += ['**Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; '
@@ -113,9 +112,9 @@ def page(src=None):
             '**What the files are**',
             f'- A new film loads: {len(n["new"])} files, {sum(size[m] for m in n["new"]):,} lines.',
             f'- Run by name, or by a test: {len(n["tool"])} files, {sum(size[m] for m in n["tool"]):,} lines. Kit tests: {len(n["tests"])} files, {sum(size[m] for m in n["tests"]):,} lines.',
-            f'- Finished films\' own, no new film loads them: {len(n["film"])} files, {sum(size[m] for m in n["film"]):,} lines. Loaded by nothing in use: {len(n["left"])} files, {sum(size[m] for m in n["left"]):,} lines.',
-            '- The code finder already puts finished films\' code last; a plain search does not, so use the finder first.',
-            f'- Finished films\' code a new film still drags in: {", ".join(sorted(m for m in n["new"] if any(m == s or m.startswith(s + "_") for s in films())))}.', '']
+            f'- Neither (nothing in use loads it; a tool run by hand, or a candidate to delete): {len(n["film"] + n["left"])} files, {sum(size[m] for m in n["film"] + n["left"]):,} lines.',
+            '- Finished films\' code is not in `source/`: it was deleted on 24 Dec and is in the project\'s history (how to look at one file: the top of `guides/kit-catalogue.md`); a film is drawn again only '
+            'from its saved copy (`python3 source/freeze.py recut NAME`).', '']
     return '\n'.join(out)
 
 

@@ -3,8 +3,7 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/).
 
 ## Under way
-- **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): STARTED 24 Dec, chat 3; do not open it again. notes/cost-cutting-job.md. For that chat: the finished films' code a new film still loads is listed at the
-  foot of guides/project-map.md; the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
+- **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): STARTED 24 Dec, chat 3; do not open it again. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
 - **House of Commons** (Sam, 18 Dec): its own chats. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
@@ -20,7 +19,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Added 24 Dec (Sam)
 - **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
-- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec; three Y/N wait for Sam), `notes/old-code-search-job.md`, `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
+- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec), `notes/old-code-search-job.md` (DONE 24 Dec; the closed store deleted, Sam's Y), `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
 - **Build the rules into the tools** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat, from the list in `notes/rules-nothing-keeps.md`. `notes/rules-into-tools-job.md`.
 - **Trim the rules and guides** (Sam's Y, 24 Dec): WAITING for the four jobs and the one above; the last of the five to finish opens it. `notes/trim-guides-job.md`.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.

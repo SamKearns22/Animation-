@@ -23,9 +23,7 @@ need to learn to draw it, before asking Sam.
    it is built) is simply made: status "choice: ...", should-have-caught "choice", no steps 4 on, never a problem
    or a lesson. A mistake (what was described did not come out right) goes through every step. Unsure: ask Sam in
    the one message, numbered, your pick first; never guess "mistake".
-1. **Mark it** (1 step, counted from here): `python3 source/notesteps.py note "8: the whale knocks the helideck"`.
-   At 12 steps you are asked to say in one line what is stuck; at 20, stop the note: finish only an edit already
-   made (its clip, the commit), write what is stuck in the film's notes and report it with the round.
+1. **Stuck?** When the fault is not found after a good look, say in the film's notes what is stuck and what would unstick it, and go on to the next note.
 2. **Find the code** (1 step): `python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO`
    (~40 numbered lines of the functions it touches). No grep or sed on film files first. A function you already
    know by name (kit or film): `python3 source/fn.py MODULE.NAME [MORE ...]` prints exactly that def, numbered, in one
@@ -59,6 +57,4 @@ need to learn to draw it, before asking Sam.
   first (Statement Two), never a workaround that only looks like it worked.
 
 ## At the end of the chat
-`python3 source/handover.py end --film FILM` (it now also checks the who-uses-this index and the MAPs), then
-`python3 source/notesteps.py report` (steps per note, for the before/after measure) goes in the handover's Done line,
-and `python3 source/ledger.py appcost FILM COST --stage notes` with the app's own cost figure (get_session, this chat).
+`python3 source/handover.py end --film FILM`, then `python3 source/ledger.py appcost FILM COST --stage notes` with the app's own cost figure (get_session, this chat).

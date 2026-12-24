@@ -53,7 +53,9 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 - **Corrected (24 Dec, on Sam's question): the first list was wrong to call everything on it unused.** `general-purpose` is the helper `critique.py` and `propose.py` start; `add_repo` is the rulebook's way to attach the project to a chat without it;
   Grep and Glob are named in `guides/proposal-route/helper.md`. All off the list. What is left is the app's own (skills, question box, review and chapter tools, Claude Docs, spare helper kinds): nothing in the project calls it, and none of it is ours to delete.
 - Sam, 24 Dec: "if you're picking up on them and we don't use them and they're not useful, then the answer isn't to block them, it's to suggest either deleting them or improving them."
-- **One of ours, built and never switched on:** the light critique helper (`.claude/agents/critic.md`, 11 Nov). `critique.py` still starts the heavy one, waiting for a timing nobody did. Put to Sam: time it and switch, or delete it.
+- **The light critique helper is switched on (Sam's "Okay", 24 Dec):** three runs each on the same pictures, 15 of 51 of Sam's known notes against the heavy one's 13, at $0.34 a run against $0.71. Scores: notes/critic-bench.tsv; the old bench tool is in git history (deleted 24 Dec).
+- Found by the test: `.claude/hooks/limits.py` refuses a second picture within 3 steps once, and a critique pack is several pictures, so the helper asks for most of them twice (12 to 15 refusals a run; six ran at once, so one alone may meet fewer). Mend: let pictures inside a critique pack through. A hook file: Sam's to allow.
+- The app's extras, corrected list (register_repo_root goes with add_repo, so it stays too): about 12,000 of 45,000 tokens, an estimate.
 
 ## Where things stand (24 Dec)
 - Done: the tool, joined to every new film; the guides say so. No kit test added (a new one only on Sam's Y).
@@ -62,4 +64,4 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 - Waits for Sam: the corrected start-up list; the light critique helper.
 - Next: the cost of pauses (notes/next-jobs.md). The first new film written as a plan is this tool's real proof.
 - **Leftovers in this job's files (from the remaining-checks chat, 24 Dec; looked: the lines are there), put to Sam to delete:** `handover.py` kept_report_faults and the SEND GATE lines (they look for the body check, now gone); `guides/job-packs.md` lines 67 and 86-87
-  (posegallery for new poses, the framing stop); `acting.py` check, check_gestures, check_list (no caller found; no catch on record).
+  (posegallery for new poses, the framing stop); `acting.py` check, check_gestures, check_list (no caller found; no catch on record). Sam's Y, 24 Dec: the acting checks and the guide lines are deleted; handover.py's part is not done yet.

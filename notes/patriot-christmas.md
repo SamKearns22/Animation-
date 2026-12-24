@@ -7,8 +7,10 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 - **Rules that bite next:** 26 (swears), 62 (captions), 93 and "Renders must report"
 - **Locked by Sam (23 Dec):** script, shots, order, framings. His own changes since: shots 1 and 2 are one shot (row 18); shot 12 cuts closer for the last line only (row 21).
 - **Done (24 Dec):** every voice is in: Santa's six takes, The Patriot's nine with the "aww" and the gasp (sounds/patriot-christmas). His moves, captions and shot lengths follow the takes; 89.75 s, about 81.6 s at 1.1x. No animatic with The Patriot's voice was made (Sam, 24 Dec: "no animatic required"); 44 stills looked at, fine.
-- **Next: the final (Sonnet 5.6, low effort).** Sam's words, 24 Dec, sent with the Patriot takes: "Patriot lines. Run through audio process, finish build and pass to sonnet chat for final render." And then: "Please pass over to final now -- no animatic required". That is his yes to the final.
-- **How:** `python3 source/patriot_christmas.py final CLEAN.mp4` (background; it draws about 1,230 pictures afresh, 20 to 60 min; PROGRESS lines), then `python3 source/finish.py CLEAN.mp4 animations/patriot-christmas-vertical.mp4 --film patriot_christmas --no-signoff`. It replaces the silent 70.8 s one there (made before the voices). Then `python3 source/patriot_christmas.py check animations/patriot-christmas-vertical.mp4 .75` (nobody through anybody: not run since the Patriot's shots were retimed), look at a sheet of frames from shots 1 and 7 to 11, and send it to Sam in the chat, saying what the checks found.
+- **Final made and sent (24 Dec):** animations/patriot-christmas-vertical.mp4, 81.7 s, the oof in, Sam's two Hook Texts on. Nothing to build; wait for Sam's notes, then (when posted) films.json and freeze tag.
+- **How it was finished** (from the clean render): finish.py ... --no-signoff "British Patriot Meets Father Christmas 🇬🇧" --y 280 --until 3.9; then hook_text.py OUT TMP "Ho Ho Follow!" --from 78.95 --until 82.5 --y 1190 --centre.
+- **Checked:** overlap check's flagged moments, 20 frames, three runs of drawings, the pop sheet: nothing wrong seen. Readable check could not run on the captions (no record); frames looked at.
+- **Sam's Hook Texts (24 Dec, his words):** "Opening text: British Patriot Meets Father Christmas 🇬🇧" and "Closing text: Ho Ho Follow!". The closing one has no sign-off to sit on: hook_text.py --from over the end of shot 12.
 - **Swears:** "fuck" is beeped and starred; "dickhead" stays (Sam's script: SWEARS_OK). The Hook Text is his: never suggest one.
 - **Needs Sam:** nothing. Santa's "oof" is in (24 Dec, recorded outdoors: a tap, a low hum and a rustle taken out), on the frame he is landed on; sound only, no drawing changed.
 - **Known at finish:** it cannot test whether a caption covers a sign (`final` leaves no readable record); its "pops" were looked at on 24 Dec: all meant moves.
@@ -17,6 +19,10 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 - **The code:** patriot_christmas.py (the film; `push`: the one camera of shots 1 and 2), patriot_christmas_lines.py (every timing; `LATE`), patriot_christmas_talk.py (`s2` to `s12`; `take`: shots 10 and 11; `STAGE`: Santa's four faces; `ON_SANTA`: his eyes on him), _shove.py, _leap.py, _fabric.py. One shot again: `animatic OUT.mp4 --redo X` on the machine that drew it. Drawings are kept by timing (`_kept`); the sound: patriot_christmas_sound.py.
 - **Known, small:** people overlapping where he shoves (looked: whole, in front); four kit tests out of date before this film; garment_photo_rule a known red. blocks_look never finishes on this film: do not run it. The handover check's NOT READY lines (a camera for each shot, people_at or scene) stand.
 - **For Claude:** every `look` is the picture's (- our left, + our right) whoever is turned which way; `gaze_dy` a share, -1 up to 1 down; a brow's slope: `frown` + pulls the inner end down, - lifts it (his pleading, Santa's worry); `wide` only on comic moments. Every question to Sam also sends a PushNotification.
+
+## Hashtags (24 Dec; checked live, numbers in research/tiktok-posting-research.md section 9)
+Suggested to Sam: #UKPolitics #Satire #UKComedy #BritishHumour #Christmas. Offered as a swap, my pick N: #StopTheBoats (names
+the news story, but gives away his first wish). News tie: Reform's Christmas advert; "Putting Christ Back into Christmas", 12 Dec.
 
 ## Plan extras (rules 24-26, 54, 55)
 

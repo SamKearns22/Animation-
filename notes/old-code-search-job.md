@@ -50,4 +50,30 @@ Need a change in another chat's file: send that chat one short message, do not m
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand
-- Opened 24 Dec from the check audit's chat (session_01J1JB7YvGtmrAfpvJqe5QM7). Nothing done yet.
+- **DONE 24 Dec** (session_01J1JB7ZwgVwtUUGnMKvDVUr). Sam's Y, 24 Dec, to: "On the other account you said: Shall I delete the closed store as well?
+  My pick is Y: the project's history keeps every file, and finished films don't use it. Y or N?" Done: `store/` deleted the same day (359 files, 105 MB). The last save that holds it all is aced89d84addd95bcaa37dcdb91668bd2175232a,
+  proved by fetching it into an empty copy; how to look at one file is at the top of guides/kit-catalogue.md. With the folder gone: Blessed, Prepper Minister and Strictly Crabs redraw from their saved
+  copies as before; kit tests the same (knee_one_shape still fails on Kemi's right knee, as before). Lines below that name `store/` say where things were.
+- **Measured first** (17-24 Dec, the cost records' own search lists): 148 chats, 10,187 hand searches (69 a chat, 24% of their cost), 156 finder asks (about one a chat). A quarter of the
+  searches were a command's own printout; of the rest, words in code 2,352, code looked for by name 1,361, notes 1,805, opening lines 1,007. Three broad searches in four were settled in one try.
+- **Saved copies:** all 28 finished films with files here were drawn from their saved copy and laid beside the posted video: all match. Both Birthday films added to the list. Coplifting's bookmark on
+  GitHub still marks a rehearsal (moving it was refused by the app, and is not needed): `freeze.py` now goes by the save written in `films.json`, whatever the bookmark says.
+- **Out of `source/`, into the closed store** (`store/REGISTER.md`, by film; nothing deleted, a mass delete was refused by the app): 168 code files, about 100,400 lines, and their small data. Last save
+  with all of them in place: 0ff4dd1d. `source/` went from 453 files, 235,000 lines to 284 files, 132,400 lines (the checks chat's cuts included). A new film loads no finished film's file (was six, by the project map).
+- **Still in `source/`, leave with their users:** patriots5_cast, patriots5_tower, patriots3_cast, prepper_cast, mossad, mossad_audio (Patriot Christmas loads them: they go when it is posted and bookmarked);
+  gta_cars, gta_cast, people_before (the old solid seat loads them: they go with the old bodies, one-route-kit.md).
+- **One finder** (`page.py`, rebuilt; `touch.py` is now only its short name): one index outside the project instead of a 2 MB page for each film; `find "plain words"` or `find a_code_name` (where it is
+  made, every place that uses it). The 87 old pages (94 MB) are in `store/story/`. Gone with them: touch's own index, its "rerun these kit tests" line, freeze.py's count of old files.
+- **Before and after, the same questions:** see the table. Test questions: notes/learn/kit-finder/ (words-24dec.json is new; `bench24.py` runs all three lists).
+
+| | before | after |
+|---|---|---|
+| 40 code names chats really looked for: right line first | 5 | 40 |
+| 40 plain questions: right file first / in the first five | 13 / 23 | 25 / 34 |
+| 37 older questions (four of their answers have since left the project; no better than before): first / in three | 20 / 26 | 17 / 25 |
+| 162 real past searches, against the file the chat opened next (rough: it is not always the answer): first / in five | 20 / 30 | 22 / 41 |
+| one answer takes | about 4.5 s | about 0.1 s (a few seconds the first time in a chat) |
+| 150 real past hand searches of the shared code, run again: characters printed | 5.76 million, 40% of the lines from finished films or unused files | 3.41 million, none |
+
+- **Not proved:** that chats will now search less. Count it in the next audit: searches a chat (69), finder asks a chat (1), share of cost (24%).
+- **Seen, not mine:** the kit test `knee_one_shape` fails on Kemi's right knee; it failed the same way before this job.

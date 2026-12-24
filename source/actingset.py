@@ -399,7 +399,7 @@ ORDER = ('nod', 'head shake', 'shrug', 'point', 'sigh', 'startle', 'surprise', '
          'hand to chest')
 
 # What each gesture is FOR and NEVER for (uncanny analysis, Sam's Y 17 Dec: a gesture used for a near neighbour of
-# its meaning, the startle for surprise at news, is what made Coplifting's gasp). acting.py check reads 'own line'.
+# its meaning, the startle for surprise at news, is what made Coplifting's gasp).
 USE = {
     'nod': ('yes, agreeing', 'a flat line nobody reacts to'),
     'head shake': ("no, 'no idea', sorry it's so", 'a flat or bored line (the beat sheet: "nothing much")'),

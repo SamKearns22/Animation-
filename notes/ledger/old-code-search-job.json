@@ -1,0 +1,1291 @@
+{
+ "film": "old-code-search-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-24",
+   "chat": "2ae2e0e0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.83,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZwgVwtUUGnMKvDVUr",
+   "effort": "xhigh",
+   "steps": 105,
+   "hist_k": 390,
+   "kinds": {
+    "tool search": 28.7,
+    "whole-file .py read": 4.1,
+    "page.py": 13.6,
+    "pictures": 1.2,
+    "reading chat records": 0.9,
+    "running checks and tools": 0.4,
+    "reading kit code": 0.8,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 38.8,
+    "start-up reading": 8.7,
+    "messages and reminders": 1.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 86,
+    "whole-file .py read": 8,
+    "page.py": 24,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 6,
+    "other": 15
+   },
+   "split": {
+    "usd": 10.3449,
+    "total": 10.3449,
+    "floor_k": 45,
+    "blocks": {
+     "carried history": 38.7,
+     "new writes": 26.7,
+     "Claude's words": 25.2,
+     "start-up floor": 9.5
+    },
+    "origins": {
+     "Claude's words": 42.4,
+     "result: tool search": 30.2,
+     "start-up floor": 9.5,
+     "result: page.py": 8.1,
+     "result: other": 4.1,
+     "result: whole-file .py read": 2.7,
+     "messages and reminders": 1.9,
+     "result: pictures": 1.1
+    },
+    "named": {
+     "writing code": 20.0,
+     "thinking": 14.6,
+     "reading kit code": 12.1,
+     "reading notes": 9.7,
+     "start-up reading (rules, tools, first files)": 9.5,
+     "start-up and handover tools": 9.2,
+     "running checks and tools": 8.7,
+     "commands": 5.5,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "writing notes": 1.5,
+     "reading chat records": 1.4,
+     "the app's notices and reminders": 1.4,
+     "reading guides": 1.3,
+     "looking at pictures": 1.1,
+     "git and saving": 0.6,
+     "messages to Sam": 0.4,
+     "helper and chat prompts": 0.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "background-job notices": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 11,
+    "work_pct": 0.23,
+    "reads": [
+     [
+      "source/page.py",
+      10.9,
+      0.2746
+     ],
+     [
+      "source/stepcost.py",
+      4.7,
+      0.1208
+     ],
+     [
+      "notes/archive/audit-22-dec.md",
+      2.3,
+      0.0597
+     ],
+     [
+      "guides/project-map.md",
+      1.5,
+      0.0391
+     ],
+     [
+      "notes/next-jobs.md",
+      1.0,
+      0.0274
+     ],
+     [
+      "notes/logs/disgraced-show.log",
+      0.8,
+      0.0215
+     ],
+     [
+      ".claude/hooks/finderwarn.py",
+      0.8,
+      0.0212
+     ],
+     [
+      ".claude/settings.json",
+      0.7,
+      0.0183
+     ]
+    ],
+    "base_pct": 8.2
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "film notes": 20,
+     "shared:handover.py": 4,
+     "shared:stepcost.py": 5,
+     "shared:finderwarn.py": 2,
+     "shared:touch.py": 2,
+     "shared:projectmap.py": 3,
+     "shared:freeze.py": 6,
+     "other": 18,
+     "shared:birthday2.py": 2,
+     "guides": 7,
+     "shared:toolhealth.py": 1,
+     "shared:kittests.py": 7,
+     "shared:audiokit.py": 1,
+     "shared:catalogue.py": 3,
+     "shared:huangderful.py": 1,
+     "shared:coplifting.py": 1,
+     "shared:commons_flat.py": 1,
+     "shared:benchmark.py": 1,
+     "shared:brexit_is_done.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/old-code-search-job.md",
+      "git status | head -5 && git branch -a | head && git log --oneline | head -5 && g",
+      "",
+      6047
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/old-code-search-job.md",
+      "git checkout -B claude/old-code-search origin/claude/create-claude-md-oe8z4g 2>&",
+      "",
+      1349
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "cat notes/next-jobs.md | head -80; ls; ls source | wc -l; ls guides notes | head",
+      "",
+      4161
+     ],
+     [
+      6,
+      "other",
+      "shared:stepcost.py",
+      ".claude/hooks .claude/settings.json source/stepcost.py notes/archive/audit-22-de",
+      "searched",
+      "",
+      2790
+     ],
+     [
+      7,
+      "other",
+      "shared:finderwarn.py",
+      ".claude/hooks/finderwarn.py source/stepcost.py notes/logs",
+      "cat .claude/hooks/finderwarn.py; sed -n 960,1114p source/stepcost.py; ls -la not",
+      "",
+      6511
+     ],
+     [
+      9,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "sed -n 1,80p source/stepcost.py; git log --since=2026-12-20 --format='%h %ad %s'",
+      "",
+      8728
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/archive/audit-22-dec.md",
+      "sed -n 1,110p notes/archive/audit-22-dec.md | cut -c1-700",
+      "",
+      9253
+     ],
+     [
+      11,
+      "other",
+      "shared:stepcost.py",
+      "notes/logs/disgraced-show.log notes/logs/*show* notes/*show* notes/*ledger* note",
+      "tail -5 notes/logs/disgraced-show.log | cut -c1-600; ls -la notes/logs/*show* no",
+      "",
+      6675
+     ],
+     [
+      12,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py notes/ledger/commons notes/ledger/patriot-christmas notes/led",
+      "sed -n 1000,1060p source/stepcost.py; ls -la notes/ledger/commons notes/ledger/p",
+      "",
+      3331
+     ],
+     [
+      13,
+      "other",
+      "shared:stepcost.py",
+      "notes/ledger/commons.json source/stepcost.py",
+      "def search_record",
+      "",
+      4415
+     ],
+     [
+      20,
+      "other",
+      "shared:touch.py",
+      "source/touch.py source/maps.py source/codemap.py",
+      "sed -n 1,110p source/touch.py; sed -n 1,40p source/maps.py; sed -n 1,25p source/",
+      "",
+      5889
+     ],
+     [
+      21,
+      "other",
+      "shared:projectmap.py",
+      "source/projectmap.py",
+      "sed -n 1,141p source/projectmap.py # all",
+      "",
+      8177
+     ],
+     [
+      23,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/data/freeze/films.json source/data/freeze",
+      "sed -n 1,75p source/freeze.py; python3 -c \" import json;d=json.load(open('source",
+      "",
+      9730
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "git rev-parse --is-shallow-repository; git count-objects -vH | tail -4; df -h . ",
+      "",
+      4397
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "sed -n '71,170p' /tmp/claude-limits/print-26620-19816.txt",
+      "",
+      3575
+     ],
+     [
+      26,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 71,330p source/freeze.py # all",
+      "",
+      12324
+     ],
+     [
+      27,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 330,536p source/freeze.py # all",
+      "",
+      8477
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "notes/archive",
+      "birthday|dumbsday|vetoed|coplift|huang|dwp|patriots|shock",
+      "",
+      4924
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "story/status.md",
+      "head -60 story/status.md | cut -c1-400; for f in dumbsday-v2 birthday2 birthday ",
+      "",
+      13687
+     ],
+     [
+      30,
+      "other",
+      "shared:birthday2.py",
+      "notes/dumbsday-v2.md source/birthday2.py source/dumbsday_v2.py source/dumbsday.p",
+      "status\\|posted\\|v1\\|abandon\\|shelved\\|stopped\\|waiting",
+      "",
+      3341
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "story/*-page*.md story/commons-page-shared.md",
+      "git ls-files | awk -F/ '{print $1\"/\"(NF>2?$2:\"\")}' | sort | uniq -c | sort -rn |",
+      "",
+      1876
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "source/*/ source/data",
+      "\\.py$",
+      "",
+      3175
+     ],
+     [
+      34,
+      "other",
+      "film notes",
+      "story/*-page*.md story/*.md",
+      "git log --since=2026-12-17 --numstat --format= -- 'story/*-page*.md' | awk '{a+=",
+      "",
+      542
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "sed -n '71,131p' /tmp/claude-limits/print-26567-6845.txt | cut -c1-190; cd /home",
+      "",
+      9508
+     ],
+     [
+      36,
+      "other",
+      "guides",
+      "notes/*.md notes/learn/**/*.py notes/archive/*.md source/*.py",
+      "mkdir -p /tmp/w/base && cd /home/user/Animation- && git archive HEAD source guid",
+      "",
+      696
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "nproc; free -g | head -2; mkdir -p /tmp/w; cat > /tmp/w/fetch.sh <<'E' cd /home/",
+      "",
+      2393
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/w/frz.sh <<'E' # saved copy of each film, sparse, in its own folder, ",
+      "",
+      214
+     ],
+     [
+      41,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/kittests.py .claude/hooks/setup.sh",
+      "import\\b",
+      "",
+      3102
+     ],
+     [
+      42,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 1,135p source/kittests.py; sed -n 200,330p source/kittests.py; cat /tmp/w",
+      "",
+      5743
+     ],
+     [
+      43,
+      "other",
+      "guides",
+      "source/*.py .claude/hooks/*.py source/*/*.py notes/learn/**/*.py guides/*.md not",
+      "\\.py$",
+      "",
+      4071
+     ],
+     [
+      44,
+      "other",
+      "guides",
+      "store/source/*.py guides/*.md",
+      "store/",
+      "",
+      6495
+     ],
+     [
+      48,
+      "other",
+      "shared:audiokit.py",
+      "source/huangderful*.py source/audiokit.py source/mossad_audio.py source/voices.p",
+      "out-voice\\|/tmp/w",
+      "",
+      4010
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/frz/hub && (time timeout 100 git fetch -q --filter=tree:0 --shallow-si",
+      "",
+      230
+     ],
+     [
+      50,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/catalogue",
+      "catalogue\\b",
+      "",
+      6825
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md notes/archive/tool-audit-job.md",
+      "store\\b\\|shelf\\|delete",
+      "",
+      3918
+     ],
+     [
+      52,
+      "other",
+      "shared:huangderful.py",
+      "/tmp/w/frz/huangderful/source/huangderful.py",
+      "check.py vetoed",
+      "",
+      3884
+     ],
+     [
+      53,
+      "other",
+      "film notes",
+      "notes/sam-notes notes/phone notes/archive/tool-audit-job.md",
+      "shelf\\|never delete\\|old ideas\\|old code",
+      "",
+      1732
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/w/trace.py <<'E' import sys; sys.path.insert(0,'/tmp/w'); import live",
+      "",
+      11752
+     ],
+     [
+      55,
+      "other",
+      "guides",
+      "notes/*.md",
+      "\\b$m\\.py\\b",
+      "",
+      12921
+     ],
+     [
+      56,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/actingset.py source/patriots5_cast.py",
+      "EYE_LOOK\\|EYE_MID\\|EYE_REST\\|EYE_SLY_LID",
+      "",
+      7317
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..or",
+      "",
+      2880
+     ],
+     [
+      59,
+      "other",
+      "film notes",
+      "notes/old-code-search-job.md notes/trim-guides-job.md story/brexit-is-done-page-",
+      "git merge -q --ff-only origin/claude/create-claude-md-oe8z4g && git diff 49bdd4c",
+      "",
+      600
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "guides/project-map.md notes/trim-guides-job.md",
+      "git status --short | head; git log --oneline -2; git add -A guides/project-map.m",
+      "",
+      2982
+     ],
+     [
+      63,
+      "other",
+      "shared:projectmap.py",
+      "guides/project-map.md source/projectmap.py",
+      "check.py\\|frz",
+      "",
+      1026
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "notes/*.md guides/*.md story/*.md notes/next-jobs.md notes/archive/next-jobs-to-",
+      "yuletide",
+      "",
+      2189
+     ],
+     [
+      67,
+      "other",
+      "guides",
+      ".claude/settings.json guides/kit-catalogue.md guides/best-practice.md .claude/ho",
+      "cat > /tmp/w/why.py <<'E' import sys; sys.path.insert(0,'/tmp/w'); import live a",
+      "",
+      7172
+     ],
+     [
+      68,
+      "other",
+      "guides",
+      "guides/satire.md guides/film-quality-rules.md",
+      "\\b$m(\\.py)?\\b",
+      "",
+      8252
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "for r in \"bench_draw 30 45\" \"bench_draw 455 530\" \"bench_pose 255 285\" \"leanout 3",
+      "",
+      4772
+     ],
+     [
+      71,
+      "other",
+      "shared:touch.py",
+      "source/touch.py notes/logs/touch-sheets.jsonl notes/*.md notes/archive/*.md sour",
+      "\\btouch\\b",
+      "",
+      4263
+     ],
+     [
+      72,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/learn/kit-finder notes/learn/kit-finder/qs.py",
+      "Q3\\|Q *=\\|Q1\\|Q2",
+      "",
+      8016
+     ],
+     [
+      73,
+      "other",
+      "film notes",
+      "notes/learn/kit-finder/finder-23dec.tsv notes/learn/kit-finder/*.tsv notes/learn",
+      "head -5 notes/learn/kit-finder/finder-23dec.tsv; wc -l notes/learn/kit-finder/*.",
+      "",
+      2423
+     ],
+     [
+      76,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "^def |^    def ",
+      "",
+      2436
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "python3 - <<'E' import re p='source/data/freeze/films.json'; s=open(p).read() i=",
+      "",
+      754
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "python3 - <<'E' p='source/data/freeze/films.json'; s=open(p).read() i=s.index('\"",
+      "",
+      664
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/frz/hub && git ls-remote origin 'refs/heads/freeze/coplifting*' && OLD",
+      "",
+      1276
+     ],
+     [
+      86,
+      "other",
+      "film notes",
+      "notes/checks-one-by-one-job.md",
+      "cat notes/checks-one-by-one-job.md | sed -n '/Where things stand/,$p' | head -30",
+      "",
+      1408
+     ],
+     [
+      88,
+      "other",
+      "shared:freeze.py",
+      "t/source/data/freeze /home/user/Animation-/source/freeze.py /home/user/Animation",
+      "fetch_tags",
+      "",
+      635
+     ],
+     [
+      89,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      ")\nimport re\ns=re.sub(r",
+      "",
+      265
+     ],
+     [
+      91,
+      "other",
+      "shared:birthday2.py",
+      "source/birthday2.py source/dancer.py",
+      "^SS\\|^W, H\\|^W =\\|^H =\\|SS = \\|global SS",
+      "",
+      3357
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "python3 - <<'E' import json f='source/data/freeze/films.json'; d=json.load(open(",
+      "",
+      30
+     ],
+     [
+      94,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/finish.py source/*.py guides/*.md .claude/hooks/*.py s",
+      "signoff\\|no-signoff\\|no_signoff",
+      "",
+      5848
+     ],
+     [
+      98,
+      "other",
+      "shared:catalogue.py",
+      "source/*.py source/**/*.py .claude/hooks/*.py notes/learn/**/*.py source/catalog",
+      "count_faults\\|freeze\\.\\(measure\\|static\\|film_frame\\|drift\\|SHELVED\\|copy_faults",
+      "",
+      8347
+     ],
+     [
+      99,
+      "other",
+      "shared:catalogue.py",
+      "guides/*.md source/catalogue.py",
+      "people_before",
+      "",
+      1715
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests.py",
+      "guides/kit-catalogue.md source/kittests.py guides/*.md",
+      "python3 - <<'E' import re,glob,os,subprocess gone='actcheck appsafe camfeel cast",
+      "",
+      5189
+     ],
+     [
+      101,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      ".{50}[Kk]it ?tests?.{90}",
+      "",
+      1930
+     ],
+     [
+      102,
+      "other",
+      "film notes",
+      "story/*-page.md story/*-page-shared.md",
+      "\\-page\\.md\\|page-shared",
+      "",
+      5745
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "story/*-page.md story/*-page-shared.md",
+      "^D ",
+      "",
+      1291
+     ],
+     [
+      107,
+      "other",
+      "shared:finderwarn.py",
+      ".claude/hooks/finderwarn.py source/data/freeze/count-baseline.json source/*.py",
+      "patriots5_cast\\|mossad",
+      "",
+      3041
+     ],
+     [
+      110,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/commons_flat.py source/kittests.py source/film_plan.py",
+      "def new\\|'new'",
+      "",
+      1931
+     ],
+     [
+      111,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/commons_flat.py source/film_plan.py",
+      "^R  \\|^D  \\|^M",
+      "",
+      3095
+     ],
+     [
+      112,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/commons_flat.py source/zz_try.py",
+      "cd /tmp/w/base && nohup timeout 600 python3 source/kittests.py --names knee_one_",
+      "",
+      3242
+     ],
+     [
+      113,
+      "other",
+      "shared:commons_flat.py",
+      "source/commons_flat.py source/zz_try.py story/zz-try-people.txt story/zz-try-pla",
+      "^??",
+      "",
+      400
+     ],
+     [
+      114,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^[X-]\\|first",
+      "",
+      5506
+     ],
+     [
+      118,
+      "other",
+      "shared:benchmark.py",
+      "source/benchmark.py store/source/data source/shots store/source/shots source/str",
+      "bench/",
+      "",
+      310
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "git diff --name-only --diff-filter=U; git log --oneline HEAD..origin/claude/crea",
+      "",
+      1213
+     ],
+     [
+      123,
+      "other",
+      "shared:projectmap.py",
+      "source/projectmap.py source/*.py store/source/*.py source/**/*.py .claude/hooks/",
+      "early_move_size\\|finder_reaches",
+      "",
+      483
+     ],
+     [
+      124,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/patriot_christmas* /source/*.py",
+      "^def \\|^@test",
+      "",
+      641
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "source/*.py .claude/hooks/*.py",
+      "brexit_is_done|people_before",
+      "",
+      1194
+     ],
+     [
+      126,
+      "other",
+      "shared:brexit_is_done.py",
+      "source/brexit_is_done.py source/brexit_is_done_action.py .claude/hooks/finderwar",
+      "brexit_is_done_action",
+      "",
+      635
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/checks-one-by-one-job.md",
+      "sleep 45; cat /tmp/w/old*.log; cd /home/user/Animation-; for p in 0 1 2; do pyth",
+      "",
+      2836
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "notes/learn/kit-finder source/*.py",
+      "pairs.py /tmp/w/base",
+      "",
+      564
+     ],
+     [
+      130,
+      "other",
+      "film notes",
+      "notes/old-code-search-job.md",
+      "^R \\|^M ",
+      "",
+      945
+     ],
+     [
+      131,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^UU\\|^AA\\|^DU\\|^UD",
+      "",
+      875
+     ],
+     [
+      132,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/old-code-search-job.md",
+      "<<<<\\|>>>>",
+      "",
+      52
+     ],
+     [
+      133,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/old-code-search-job.md",
+      "python3 source/handover.py end --notes notes/old-code-search-job.md 2>&1 | tail ",
+      "",
+      225
+     ],
+     [
+      136,
+      "other",
+      "film notes",
+      "notes/old-code-search-job.md",
+      "sed -i 's/| OLDPAIRS | 22 \\/ 41 |/| 20 \\/ 30 | 22 \\/ 41 |/' notes/old-code-searc",
+      "",
+      34
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "b6c12289",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.45,
+   "src": "estimate",
+   "sid": "session_01GznaAVhTi1eMWq89CadPXU",
+   "effort": "xhigh",
+   "steps": 19,
+   "hist_k": 116,
+   "kinds": {
+    "tool search": 30.1,
+    "whole-file .py read": 1.7,
+    "page.py": 1.7,
+    "renders": 2.7,
+    "app tools (chats, files sent)": 1.9,
+    "reading chat records": 0.6,
+    "start-up reading": 32.3,
+    "Claude's words (thinking and writing)": 28.1,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 23,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 2
+   },
+   "split": {
+    "usd": 1.655,
+    "total": 1.655,
+    "floor_k": 57,
+    "blocks": {
+     "start-up floor": 39.2,
+     "new writes": 28.3,
+     "Claude's words": 24.9,
+     "carried history": 7.6
+    },
+    "origins": {
+     "start-up floor": 39.2,
+     "Claude's words": 34.2,
+     "result: tool search": 21.2,
+     "result: other": 3.0,
+     "messages and reminders": 1.1,
+     "result: renders": 0.7,
+     "result: page.py": 0.5,
+     "result: whole-file .py read": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 39.2,
+     "writing code": 9.8,
+     "thinking": 9.1,
+     "commands": 9.0,
+     "reading notes": 7.4,
+     "reading kit code": 4.2,
+     "writing notes": 4.1,
+     "small shell commands (listing, moving, copying)": 3.1,
+     "reading guides": 2.5,
+     "app tools (chats, files sent)": 2.5,
+     "start-up and handover tools": 2.3,
+     "running checks and tools": 2.3,
+     "messages to Sam": 2.3,
+     "renders": 0.6,
+     "the app's notices and reminders": 0.6,
+     "reading chat records": 0.4,
+     "background-job notices": 0.2,
+     "our hooks (start-up, checks after each step)": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": 6,
+    "work_pct": 0.26,
+    "reads": [
+     [
+      "notes/old-code-search-job.md",
+      2.1,
+      0.0227
+     ],
+     [
+      "source/catalogue.py",
+      1.8,
+      0.0188
+     ],
+     [
+      "notes/next-jobs.md",
+      1.1,
+      0.0117
+     ],
+     [
+      "guides/kit-catalogue.md",
+      1.0,
+      0.0104
+     ],
+     [
+      "store/guides/kit-catalogue-stored.md",
+      0.8,
+      0.0084
+     ],
+     [
+      "source/projectmap.py",
+      0.7,
+      0.0073
+     ]
+    ],
+    "base_pct": 11.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 5,
+     "film notes": 3,
+     "shared:catalogue.py": 4,
+     "shared:freeze.py": 1,
+     "shared:prepper_set.py": 1,
+     "shared:branches.py": 1,
+     "shared:kittests.py": 3,
+     "shared:kittests_clipping.py": 1,
+     "shared:brexit_is_done_action.py": 1,
+     "shared:handover.py": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "closed[ _-]?store|store.{0,30}closed|closed.{0,30}store",
+      "",
+      2771
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/old-code-search-job.md",
+      "git diff --stat HEAD origin/claude/create-claude-md-oe8z4g | tail -5; ls store s",
+      "",
+      8361
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "store/|['\\",
+      "",
+      9798
+     ],
+     [
+      4,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/kit-catalogue.md guides/*.md",
+      "STORE\\|store",
+      "",
+      7748
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/*.py source/*/",
+      "\\bstore\\b",
+      "",
+      9236
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "old-code-search\\|empty the store\\|store",
+      "",
+      4357
+     ],
+     [
+      8,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py store/guides/kit-catalogue-stored.md source/freeze.py source",
+      "catalogue\\.(check|unlisted|new_builds|STORE|missing)|kit-catalogue-stored|gone\\(",
+      "",
+      6382
+     ],
+     [
+      10,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "strictly_crabs\\|Yuletide\\|bingo",
+      "",
+      6664
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "^freeze/",
+      "",
+      1082
+     ],
+     [
+      12,
+      "other",
+      "shared:prepper_set.py",
+      "store/source/prepper_set.py",
+      "rm -rf /tmp/histtest && git init -q /tmp/histtest && cd /tmp/histtest && git rem",
+      "",
+      331
+     ],
+     [
+      13,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "git merge --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2 && git ",
+      "",
+      2299
+     ],
+     [
+      14,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "(git fetch origin; python3 source/branches.py scan) > /tmp/branches.log 2>&1; ta",
+      "",
+      267
+     ],
+     [
+      16,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests*.py notes/old-code-search-job.md notes/tool-a",
+      "catalogue\\|projectmap\\|page\\b",
+      "",
+      4905
+     ],
+     [
+      17,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/freeze.py source/projectmap.py",
+      "sys.argv\\|^  .*freeze.py",
+      "",
+      1192
+     ],
+     [
+      18,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/catalogue.py source/freeze.py",
+      "^D ",
+      "",
+      2556
+     ],
+     [
+      19,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/brexit_is_done guides/kit-catalogue.md notes/*.md sou",
+      "People from a description \\(the kit|Horse to ride",
+      "",
+      1924
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests_clipping.py",
+      "guides/kit-catalogue.md source/brexit_is_done source/kittests_clipping.py",
+      ".\\{120\\}source/brexit_is_done[a-z_]*\\.py.\\{60\\}",
+      "",
+      1927
+     ],
+     [
+      21,
+      "other",
+      "shared:brexit_is_done_action.py",
+      "guides/kit-catalogue.md source/brexit_is_done_action.py store/source/brexit_is_d",
+      "^D ",
+      "",
+      497
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md source/handover* notes/trim-guides-job.md notes/nex",
+      "end of every chat",
+      "",
+      839
+     ],
+     [
+      23,
+      "other",
+      "shared:handover.py",
+      "guides/film-quality-rules.md source/handover.py",
+      "^    python3 source/handover.py\\|handover.py ",
+      "",
+      2071
+     ],
+     [
+      24,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 110 python3 source/handover.py end 2>&1 | tail -15 | cut -c1-500; echo \"",
+      "",
+      1169
+     ],
+     [
+      26,
+      "other",
+      "shared:handover.py",
+      "notes/old-code-search-job.md source/handover.py",
+      "python3 - <<'E' p='notes/old-code-search-job.md'; s=open(p,encoding='utf-8').rea",
+      "",
+      1739
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "git add -A && git status --short && git commit -q -F - <<'E' Closed store job: S",
+      "",
+      274
+     ]
+    ]
+   },
+   "notes_auto": 1
+  }
+ ],
+ "checks": {}
+}

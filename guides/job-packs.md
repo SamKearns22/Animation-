@@ -64,7 +64,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
 - Bite: 97, 104, 3, 28, 102, 96, 78 (rules that need reading); what the kit does by itself is the "Built in" table in `guides/kit-catalogue.md`. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
-- Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
+- Tools: `critique.py pack/record`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
@@ -73,8 +73,8 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Every picture for Sam carries the paper look (rule S7, Sam 3 Dec):** `house_look.for_sam` on the whole frame, then crop (a film's `still()`); checks read the clean frame.
 
 ## Notes round (Opus, medium): Sam's notes, fixes, clips
-- **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note marked
-  (`notesteps.py note`), found (`page.py show`), its functions' users and kit tests asked (`touch.py NAME`), the
+- **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note found
+  (`page.py show`), its functions' users and kit tests asked (`touch.py NAME`), the
   RERUN line run; it replaces reading the rest of this pack for a fixing chat.
 - Read also: the rulebook's Working with Sam, "For clips, animatics and finals" (clips, Hold, critique-fix rounds).
 - Read: the notes printout `handover.py start --film` gives (Where things stand and the unticked notes; startup-fixes 3), not the file; then, for each note, ONE look at the code:
@@ -83,16 +83,15 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Bite: 30, 87, 89 (with 56, 76, 79 in it), 102 (a move note: fixed in the numbers plan, then every body part looked at where it changed). Tools: `critique.py where/before`, `final OUT --small --span T0 T1`.
 - A note about framing or staging (where people are, the camera, what is in frame): `staging.py restage FILM SHOTS
   --note N "words"`, then 2-3 numbered framings (`staging.py options`, one the script's camera line), Sam's number
-  (`staging.py pick`), the shot as built on the board (`rough.py board FILM OUT.jpg --shots S`); a clip of that shot
-  is refused until then (lesson staging-stills; a wrongly flagged note: `staging.py notframing FILM N "why"`).
+  (`staging.py pick`), the shot as built on the board (`rough.py board FILM OUT.jpg --shots S`) before any clip of it
+  (lesson staging-stills).
 
-## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
+## Checks and animatic (in the chat that has the film open, Sam 24 Dec): render, finish, send
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
 - Bite: 93, 89 (critique, advice only). The animatic is one command and the checks run inside it ("Built in", `guides/kit-catalogue.md`). Tools: the render; `preflight.py NAME` if wanted; `finish.py`.
 - **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
-  lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
-  over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
+  lines in the handover's own words, never restated.
 - **The next new film's FIRST animatic gets the closer look (Sam's Y, 23 Dec):** the animatic's render prints the one command (`blocks_look.py pack VIDEO.mp4 review/look --record VIDEO.mp4.look.json`, seconds; the record is kept as the film is drawn since 23 Dec, so nothing is drawn twice; never `--film`, which redraws the film: that was Patriot Christmas's "never finishes"), its pages read in order and the faults mended or named BEFORE the
   animatic goes to Sam (an Opus chat reads them). Then set what it found beside Sam's own notes, write the comparison in notes/blocks-seeing.md, and ask him whether to keep it. One film only until then; advice, it stops nothing.
 - **Every video
@@ -112,7 +111,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   first (a third were real, most of the rest something hidden behind something in front: settle those with the
   who-is-where view) and tells Sam only the real ones. Evidence: notes/seeing-test/flags-checked.md.
 
-## Final and posting (Sonnet)
+## Final and posting (in the chat that has the film open)
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
 - Bite: 93. Captions, splicing and file keeping are "Built in" (`guides/kit-catalogue.md`); the Hook Text is Sam's. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
 - Routine writing as in Checks and animatic (R16): chained commands, no written-out thinking, notes in the handover's words.

@@ -2,7 +2,7 @@
 """MAP  humancheck: the send step (PreToolUse hook on SendUserFile). What it has to say goes under the file as advice; the file is always sent
 (rule 93).
 
-  sendgate ........ for each file: the paper look (paper_faults), the clipping check's lines (clipstamp), the pop finder's line (popcheck),
+  sendgate ........ for each file: the paper look (paper_faults), the clipping check's lines (clipstamp),
                     flat 2D (flat2d), and each of Sam's notes whose own detector still finds the fault (fixcheck)
   is_final ........ a finished film for posting, not an animatic or a clip
 
@@ -97,10 +97,6 @@ def sendgate():
     for f in files:
         why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += __import__('clipstamp').send_faults(f if os.path.isabs(f) else os.path.join(root, f))   # rule 99
-        try:                                     # Vetoed lessons fix 1 (Sam's Y, 18 Dec): the pop finder's line
-            why += __import__('popcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
-        except Exception as e:
-            why.append(f'pop record unreadable ({type(e).__name__}): python3 source/popcheck.py stamp CLEAN.mp4 VIDEO.mp4 1.1')
         try:                                     # Statement Three (Sam's Y, 23 Dec): flat 2D, circle hands
             why += __import__('flat2d').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:

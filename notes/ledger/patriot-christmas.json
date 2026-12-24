@@ -7935,82 +7935,82 @@
    "notes": 4,
    "repeats": [],
    "model": "opus",
-   "cost": 3.81,
+   "cost": 4.26,
    "src": "estimate",
    "sid": "session_01J1JB7XtB7PBbUmRd6hegPd",
    "effort": "xhigh",
-   "steps": 113,
-   "hist_k": 202,
+   "steps": 118,
+   "hist_k": 205,
    "kinds": {
-    "film-file search": 4.1,
-    "tool search": 24.9,
-    "whole-file .py read": 3.4,
+    "film-file search": 3.7,
+    "tool search": 22.4,
+    "whole-file .py read": 3.0,
     "page.py": 0.1,
-    "renders": 2.3,
-    "pictures": 2.0,
-    "tool lookups": 0.4,
-    "app tools (chats, files sent)": 1.5,
-    "reading chat records": 1.5,
+    "renders": 2.0,
+    "pictures": 1.8,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 1.4,
+    "reading chat records": 1.4,
     "small shell commands (listing, moving, copying)": 0.3,
-    "reading kit code": 0.2,
-    "Claude's words (thinking and writing)": 30.4,
-    "memory lapses (re-paying for the whole chat after a gap)": 12.9,
-    "start-up reading": 10.0,
-    "messages and reminders": 6.3
+    "reading kit code": 0.1,
+    "Claude's words (thinking and writing)": 28.6,
+    "memory lapses (re-paying for the whole chat after a gap)": 19.2,
+    "start-up reading": 9.7,
+    "messages and reminders": 6.0
    },
    "calls": {
     "film-file search": 9,
-    "tool search": 107,
+    "tool search": 108,
     "whole-file .py read": 14,
     "page.py": 1,
     "routine": 0,
     "renders": 7,
     "pictures": 12,
-    "other": 29
+    "other": 30
    },
    "split": {
-    "usd": 13.9607,
-    "total": 13.9607,
+    "usd": 15.5806,
+    "total": 15.5806,
     "floor_k": 44,
     "blocks": {
-     "new writes": 41.4,
-     "Claude's words": 26.9,
-     "carried history": 18.6,
-     "start-up floor": 13.2
+     "new writes": 46.4,
+     "Claude's words": 24.2,
+     "carried history": 17.2,
+     "start-up floor": 12.3
     },
     "origins": {
-     "Claude's words": 40.1,
-     "cache re-write": 17.0,
-     "start-up floor": 13.2,
-     "result: tool search": 12.6,
-     "messages and reminders": 8.3,
-     "result: film-file search": 3.4,
-     "result: pictures": 2.6,
-     "result: other": 1.6,
-     "result: whole-file .py read": 0.9,
+     "Claude's words": 36.3,
+     "cache re-write": 24.4,
+     "start-up floor": 12.3,
+     "result: tool search": 11.4,
+     "messages and reminders": 7.6,
+     "result: film-file search": 3.0,
+     "result: pictures": 2.4,
+     "result: other": 1.5,
+     "result: whole-file .py read": 0.8,
      "result: renders": 0.3,
      "result: page.py": 0.1
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 17.0,
-     "writing code": 16.9,
-     "thinking": 13.5,
-     "start-up reading (rules, tools, first files)": 13.2,
-     "our hooks (start-up, checks after each step)": 7.1,
-     "reading kit code": 6.4,
-     "commands": 5.4,
-     "reading notes": 3.0,
-     "looking at pictures": 2.6,
-     "reading film code": 2.3,
-     "renders": 2.2,
+     "memory lapses (re-paying for the whole chat)": 24.4,
+     "writing code": 15.2,
+     "start-up reading (rules, tools, first files)": 12.3,
+     "thinking": 12.2,
+     "our hooks (start-up, checks after each step)": 6.5,
+     "reading kit code": 5.7,
+     "commands": 4.9,
+     "reading notes": 2.8,
+     "looking at pictures": 2.4,
+     "reading film code": 2.0,
+     "renders": 2.0,
      "messages to Sam": 1.7,
-     "writing notes": 1.6,
-     "reading chat records": 1.6,
-     "reading guides": 1.4,
-     "helper and chat prompts": 1.0,
+     "writing notes": 1.5,
+     "reading chat records": 1.5,
+     "reading guides": 1.3,
+     "helper and chat prompts": 0.9,
      "the app's notices and reminders": 0.9,
-     "running checks and tools": 0.8,
-     "start-up and handover tools": 0.5,
+     "running checks and tools": 0.7,
+     "start-up and handover tools": 0.4,
      "app tools (chats, files sent)": 0.4,
      "small shell commands (listing, moving, copying)": 0.3,
      "background-job notices": 0.2
@@ -8058,7 +8058,7 @@
       0.0077
      ]
     ],
-    "base_pct": 6.5
+    "base_pct": 6.1
    },
    "search": {
     "show": 0,
@@ -8066,7 +8066,7 @@
      "no show": 9
     },
     "other": {
-     "other": 64,
+     "other": 65,
      "shared:branches.py": 1,
      "guides": 6,
      "shared:audiokit.py": 6,
@@ -9129,6 +9129,15 @@
       "git log --since=2026-12-23 --diff-filter=D --format='%h %an %ad %s%n%b' --date=f",
       "",
       539
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "",
+      "git log --oneline origin/claude/gifted-bell-lwlyw7..HEAD; git diff --stat origin",
+      "",
+      402
      ]
     ]
    },
@@ -9142,66 +9151,81 @@
    "chat": "441a42c3",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.09,
+   "cost": 0.38,
    "src": "estimate",
    "sid": "session_01J1JB7YCLFsgPwTQkF9qtms",
    "effort": "low",
-   "steps": 5,
-   "hist_k": 67,
+   "steps": 53,
+   "hist_k": 145,
    "kinds": {
-    "tool search": 1.3,
-    "routine": 1.8,
-    "small shell commands (listing, moving, copying)": 7.7,
-    "tool lookups": 0.8,
-    "reading chat records": 3.7,
-    "app tools (chats, files sent)": 3.4,
-    "start-up reading": 65.2,
-    "Claude's words (thinking and writing)": 11.0,
+    "film-file search": 3.0,
+    "tool search": 13.1,
+    "routine": 1.7,
+    "renders": 3.7,
+    "pictures": 6.1,
+    "small shell commands (listing, moving, copying)": 3.6,
+    "tool lookups": 0.2,
+    "reading chat records": 1.8,
+    "app tools (chats, files sent)": 4.0,
+    "start-up reading": 30.0,
+    "Claude's words (thinking and writing)": 27.6,
     "messages and reminders": 5.2
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 1,
+    "film-file search": 4,
+    "tool search": 18,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 5
+    "routine": 3,
+    "renders": 7,
+    "pictures": 11,
+    "other": 13
    },
    "split": {
-    "usd": 0.3196,
-    "total": 0.3196,
+    "usd": 1.3878,
+    "total": 1.3878,
     "floor_k": 47,
     "blocks": {
-     "start-up floor": 64.8,
-     "new writes": 25.6,
-     "Claude's words": 8.6,
-     "carried history": 1.0
+     "start-up floor": 31.2,
+     "new writes": 28.3,
+     "Claude's words": 20.3,
+     "carried history": 20.2
     },
     "origins": {
-     "start-up floor": 64.8,
-     "result: other": 16.6,
-     "Claude's words": 10.9,
-     "messages and reminders": 5.2,
-     "result: routine": 2.4,
-     "result: tool search": 0.2
+     "start-up floor": 31.2,
+     "Claude's words": 28.7,
+     "result: other": 11.1,
+     "result: tool search": 10.6,
+     "result: pictures": 6.9,
+     "messages and reminders": 5.4,
+     "result: film-file search": 3.7,
+     "result: routine": 1.7,
+     "result: renders": 0.7
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 64.8,
-     "small shell commands (listing, moving, copying)": 11.1,
-     "commands": 8.9,
-     "reading chat records": 5.3,
-     "our hooks (start-up, checks after each step)": 3.3,
-     "renders": 2.4,
-     "thinking": 1.8,
-     "background-job notices": 1.8,
-     "start-up and handover tools": 0.2,
-     "messages to Sam": 0.2,
-     "app tools (chats, files sent)": 0.1
+     "start-up reading (rules, tools, first files)": 31.2,
+     "commands": 11.9,
+     "renders": 11.3,
+     "thinking": 8.8,
+     "looking at pictures": 6.9,
+     "small shell commands (listing, moving, copying)": 5.8,
+     "writing code": 4.6,
+     "reading chat records": 3.8,
+     "reading kit code": 2.4,
+     "background-job notices": 2.3,
+     "writing notes": 1.9,
+     "reading film code": 1.9,
+     "the app's notices and reminders": 1.7,
+     "app tools (chats, files sent)": 1.6,
+     "our hooks (start-up, checks after each step)": 1.4,
+     "messages to Sam": 1.3,
+     "start-up and handover tools": 0.4,
+     "git and saving": 0.3,
+     "helper and chat prompts": 0.2,
+     "reading notes": 0.2
     },
     "leftover": 0.0
    },
@@ -9210,15 +9234,20 @@
     "work_step": 3,
     "work_pct": 0.07,
     "reads": [],
-    "base_pct": 5.9
+    "base_pct": 17.6
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 4
     },
     "other": {
-     "shared:handover.py": 1
+     "shared:handover.py": 3,
+     "other": 8,
+     "shared:finish.py": 3,
+     "shared:hook_text.py": 1,
+     "film notes": 2,
+     "shared:limits.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -9231,10 +9260,395 @@
       "python3 source/handover.py start session_01J1JB7XtB7PBbUmRd6hegPd --film patriot",
       "",
       651
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git log --stat origin/claude/create-claude-md-oe8z4g.",
+      "",
+      822
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "source/*.py",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -1; git diff --stat ",
+      "",
+      6991
+     ],
+     [
+      13,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/patriot_christmas*.py guides/tiktok-design.md guides/fil",
+      "hook|closing|add_argument|sys.argv|opening|--[a-z-]+'",
+      "",
+      6151
+     ],
+     [
+      14,
+      "other",
+      "shared:hook_text.py",
+      "guides/tiktok-design.md source/hook_text.py source/finish.py source/*.py",
+      "follow_line\\|FOLLOW",
+      "",
+      8426
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/hook_text.py source/follow_line.py source/finish.py source/coplifting.py ",
+      "follow",
+      "",
+      6837
+     ],
+     [
+      16,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/follow_line.py",
+      "sed -n 96,215p source/finish.py; sed -n 225,270p source/finish.py; sed -n 325,42",
+      "",
+      5846
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "source/patriot_christmas.py",
+      "HOOK\\|FOLLOW",
+      "",
+      41
+     ],
+     [
+      18,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/dumbsday_v2.py source/coplifting.py source/vetoed*.py so",
+      "FOLLOW\\|follow_line\\|line_for\\|closing\\|CLOSING\\|END_TEXT",
+      "",
+      5600
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "source/hook_text.py source/patriot_christmas_lines.py",
+      "LENGTH",
+      "",
+      7481
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "python3 - <<'E' p='notes/patriot-christmas.md' s=open(p,encoding='utf-8').read()",
+      "",
+      98
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "finish|popcheck|ffmpeg|hook|loudness|strokecheck",
+      "",
+      3999
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "^ +[0-9]+\\.[0-9]+-",
+      "",
+      2338
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/patriot_christmas_lines.py",
+      "^LENGTH",
+      "",
+      278
+     ],
+     [
+      34,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/final/s2.jpg /tmp/final/first.png /tm",
+      "",
+      17
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "patriot_christmas.py check",
+      "",
+      1136
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "patriot_christmas.py check",
+      "",
+      566
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "sleep 1; python3 -c \"from PIL import Image;im=Image.open('animations/patriot-chr",
+      "",
+      912
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "python3 - <<'E' import re p='notes/patriot-christmas.md' s=open(p,encoding='utf-",
+      "",
+      875
+     ],
+     [
+      47,
+      "other",
+      "shared:handover.py",
+      "source/data/world/--main--/patriot-christmas-vertical.mp4-shot* source/handover.",
+      "rm -r source/data/world/--main--/patriot-christmas-vertical.mp4-shot*; python3 s",
+      "",
+      1291
+     ],
+     [
+      50,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py end 2>&1 | tail -30 | cut -c1-300",
+      "",
+      581
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "^??",
+      "",
+      178
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1,
+   "repeats_maybe": [
+    "Ooh, I forgot to add hook texts:\n\nOpening text: British Patriot Meets Father Christmas \ud83c\uddec\ud83c\udde7 "
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "24297c73",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.54,
+   "src": "estimate",
+   "sid": "session_01GznaASwbv2erzHBpRYMczA",
+   "effort": "xhigh",
+   "steps": 14,
+   "hist_k": 162,
+   "kinds": {
+    "tool search": 13.0,
+    "app tools (chats, files sent)": 28.5,
+    "tool lookups": 0.5,
+    "start-up reading": 30.5,
+    "Claude's words (thinking and writing)": 27.3,
+    "messages and reminders": 0.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 10,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 26
+   },
+   "split": {
+    "usd": 1.9684,
+    "total": 1.9684,
+    "floor_k": 57,
+    "blocks": {
+     "new writes": 42.6,
+     "start-up floor": 30.3,
+     "Claude's words": 20.3,
+     "carried history": 6.8
+    },
+    "origins": {
+     "start-up floor": 30.3,
+     "result: other": 27.5,
+     "Claude's words": 27.1,
+     "result: tool search": 14.9,
+     "messages and reminders": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 30.3,
+     "app tools (chats, files sent)": 27.4,
+     "commands": 14.1,
+     "reading notes": 8.9,
+     "thinking": 8.6,
+     "small shell commands (listing, moving, copying)": 4.0,
+     "writing notes": 2.4,
+     "messages to Sam": 2.1,
+     "reading kit code": 2.0,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "story/metrics.md",
+      5.6,
+      0.0542
+     ],
+     [
+      "notes/patriot-christmas-beats.md",
+      2.5,
+      0.0247
+     ],
+     [
+      "notes/patriot-christmas.md",
+      1.3,
+      0.013
+     ]
+    ],
+    "base_pct": 6.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 3,
+     "film notes": 7
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "patriot",
+      "",
+      10961
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "source/data research/tiktok-posting-research.md",
+      "patriot|christmas",
+      "",
+      7757
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/proposals/plain-check/step0/reader3/R1/sam-knows.md",
+      "hashtag",
+      "",
+      1602
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/patriot-christmas-beats.md",
+      "cd /home/user/Animation-; head -c 7000 notes/patriot-christmas.md; echo; echo ==",
+      "",
+      10595
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "story/metrics.md story/archive.md guides/best-practice.md guides/tiktok-design.m",
+      "hashtag",
+      "",
+      9095
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "^## ",
+      "",
+      7934
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/patriot-christmas-beats.md",
+      "cd /home/user/Animation-; sed -n '71,126p' /tmp/claude-limits/print-5566-20791.t",
+      "",
+      4888
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; sed -n '342,408p' story/metrics.md | cut -c1-700 # all",
+      "",
+      5459
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "[a-zA-Z0-9 ]+ \\| [0-9.]+[KMB]? posts",
+      "",
+      564
+     ],
+     [
+      35,
+      "other",
+      "film notes",
+      "research/tiktok-posting-research.md notes/patriot-christmas.md",
+      ", 12 Dec.\n\n'''+k)\nopen(p,'w').write(s)\nE\ngit add research/tiktok-posting-researc",
+      "",
+      593
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {},
