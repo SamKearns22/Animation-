@@ -35,3 +35,7 @@ Tiny ear weird beard
 The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T22:15:46
+Better. Are you 100%  happy with our head/neck proportions?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
