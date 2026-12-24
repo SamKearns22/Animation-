@@ -10,3 +10,6 @@ What about organising our project internally, making it easier to search, unders
 ### 2026-12-24T07:32:04
 I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem.
 
+### 2026-12-24T07:38:22
+The clipping cure -- do we not already do this? You have said as much before
+
