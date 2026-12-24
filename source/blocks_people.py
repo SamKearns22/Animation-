@@ -19,6 +19,7 @@ from their lines (blocks_folk). Any move of the kit works on them: blocks_acts, 
 """
 import math
 import os
+import re
 import sys
 
 import cv2
@@ -205,15 +206,59 @@ def cast(film, text=None):
         if not os.path.exists(path(film)):
             raise FileNotFoundError(f'{os.path.relpath(path(film), ROOT)}: write the film\'s people there first (story/satire-template-people.txt is one to copy; the lines are in source/people.py)')
         text = open(path(film), encoding='utf-8').read()
-    out, NO[film] = {}, {}
+    out, NO[film], SAME[film] = {}, {}, []
     for w, d in PF.parse(text).items():
         if d.get('crowd') is not None:
             continue
+        as_before(film, w, d)
         s, no = entry(d)
         B.CAST[w] = out[w] = s
         if no:
             NO[film][w] = no
     return out
+
+
+SAME = {}                                # film: [what as_before() took from an earlier film, a line each]
+
+
+def as_before(film, w, d):
+    """Somebody we have already drawn starts from the last time (rule 28; Sam on Trump, Huang-derful note 39, on the birthday dancers and on The Patriot): a known name gets their own traced head, and height, build and
+    clothes come from their last film wherever this film's lines say nothing. A name that reads like a real person's and has no head is said."""
+    title = re.sub(r'[^a-z ]', ' ', str(d.get('name') or '').split('(')[0].lower())
+    heads = os.path.join(ROOT, 'references', 'faces')
+    if not d.get('house') and not d.get('child') and 'invented' not in str(d.get('name')):
+        for n in sorted(os.listdir(heads), key=len, reverse=True):          # one with photos and no tracing yet is said by missing(), as for `head: house NAME`
+            if not n.startswith('invented') and '_' not in n and all(q in title.split() or q == w.lower() for q in n.split('-') if q not in ('not', 'v2')):
+                d['house'] = dict(name=n)
+                if _traced(n):
+                    SAME[film].append(f'{w} has {n}\'s own traced head (no head was written)')
+                break
+        else:
+            if re.match(r'[A-Z][a-z]+ [A-Z][a-z]+', str(d.get('name') or '')):
+                SAME[film].append(f'{w} ({d["name"].split("(")[0].strip()}) is drawn as somebody invented: a real person needs photos and a traced head first')
+    if not d.get('house'):
+        return
+    n = d['house']['name'].split('_')[0]
+    want = [k for k in ('height', 'figure', 'outfit') if not d.get(k)]
+    if not want:
+        return
+    import subprocess
+    old = []
+    for f in sorted(os.listdir(os.path.join(ROOT, 'story'))):
+        if f.endswith('-people.txt') and f != film + '-people.txt' and not f.startswith('facetool'):
+            t = open(os.path.join(ROOT, 'story', f), encoding='utf-8').read()
+            if re.search(rf'house {re.escape(n)}\b', t):
+                old.append((int(subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%ct', '--', 'story/' + f], capture_output=True, text=True).stdout or 0), f, t))
+    for _, f, t in sorted(old, reverse=True):
+        e = next((e for e in PF.parse(t).values() if (e.get('house') or {}).get('name', '').split('_')[0] == n), None)
+        got = [k for k in want if e and e.get(k)]
+        if not got:
+            continue
+        if 'outfit' in got:
+            d.update({k: v for k, v in e.items() if k in ('outfit', 'jacket', 'shirt', 'tie', 'collar', 'trousers', 'shoe', 'dress', 'extras', 'short_sleeve', 'flat') and k not in d})
+        d.update({k: e[k] for k in got if not d.get(k)})
+        SAME[film].append(f'{w}\'s {" and ".join(dict(height="height", figure="build", outfit="clothes")[k] for k in got)}: as in {f[:-11]} (nothing was written)')
+        return
 
 
 def missing(film):
@@ -293,6 +338,8 @@ class Actor:
             J = B.joints(self.who, f)
             B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd], -.6, -.2]))
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
+            if f.get('arms') and sd in f['arms']:                       # sat, his hands lie in his lap by name: the one that reaches does not
+                f['arms'] = {q: v for q, v in f['arms'].items() if q != sd}
         return PO.turn(f, view) if view != 'front' else f
 
 
@@ -303,13 +350,14 @@ boxes = {}
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
     part of them by themselves, and inside cover.nearest(img) whatever is nearer shows, dot by dot (flatsolid.py)."""
     import body
     import cover
+    # only: just these parts ('armL'), for a hand that lies on a thing drawn after him
     G = f if 'hipL' in f else FL.track(who, [f], view=view)[0]
     SS = img.size[0] / body.W
     X, Y = cam.P(x, floor)
@@ -368,7 +416,13 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             near, far = (np.pad(q, ((0, max(0, h - q.shape[0])), (0, max(0, w - q.shape[1]))), mode='edge')[:h, :w] for q in (near, far))
             z = zb[bx[1]:bx[3], bx[0]:bx[2]]
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
+            if only:
+                win = (t(a) > 0) & np.isin(t(lab), [names.index(q) + 1 for q in only if q in names])
+            else:
+                win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
             z[win] = t(far)[win]
+            if not only:
+                cover.shown(name, d, bx, z, win)
             t(a)[~win] = 0
     if clear:
         img.alpha_composite(Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)])).crop(trim), bx[:2])

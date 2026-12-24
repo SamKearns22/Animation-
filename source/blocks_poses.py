@@ -355,6 +355,12 @@ def go(who, F, keys, over=.5):
 
 
 # ------------------------------------------------------------------------------------------------ things in a hand (laid over the circle)
+def _fist(S, G, sd, how, *a, **k):
+    """The hand round it; nothing when it stands where it was put down (how['free'], physical.py)."""
+    if not how.get('free'):
+        S.shape(*a, **k)
+
+
 def _prop(S, G, sd, how):
     """(at: dots of the prop's own plane into the picture, which way it is held). Upright in the picture unless told: tilt (degrees, top towards where he faces)."""
     k = max(G['k'], .80) * how.get('scale', 1.)                         # a child holds a real-sized mug, not a toy one
@@ -395,7 +401,7 @@ def pint(S, G, sd, how):
     c = how.get('col', (206, 142, 44))
     S.shape(S.poly(at([(-.032, -.075), (.032, -.075), (.044, .085), (-.044, .085)])), c, soft=.8 * S.ss)
     S.shape(S.poly(at([(-.0405, .055), (.0405, .055), (.044, .085), (-.044, .085)])), (244, 238, 220), .8)
-    S.shape(S.disc(G['hand' + sd] + np.array([0, -.004 * k]), B.hand_r(G['s']) * G['k'] * .98) & S.poly(at(_box(-.2 * (o > 0) - .0 * (o < 0), .2 * (o < 0), -.2, .2))), _skin(G), .9)
+    _fist(S, G, sd, how, S.disc(G['hand' + sd] + np.array([0, -.004 * k]), B.hand_r(G['s']) * G['k'] * .98) & S.poly(at(_box(-.2 * (o > 0) - .0 * (o < 0), .2 * (o < 0), -.2, .2))), _skin(G), .9)
 
 
 def _skin(G):
@@ -415,7 +421,7 @@ def phone(S, G, sd, how):
         S.shape(S.poly(at(_box(-w + .005, w - .005, y - h + .008, y + h - .008))), (170, 200, 214), .7)
     elif w > .02:
         S.shape(S.poly(at(_box(.010, .026, y + h - .028, y + h - .010))), (84, 88, 98), .6)
-    S.shape(S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']), _skin(G))      # the fist round its lower half
+    _fist(S, G, sd, how, S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']), _skin(G))      # the fist round its lower half
 
 
 def _sheet(S, G, sd, how, w, h, col, lines=True, board=None):
@@ -430,7 +436,7 @@ def _sheet(S, G, sd, how, w, h, col, lines=True, board=None):
             p, a = np.array([(-.030, -.045), (.052, -.070), (.052, h * 2 - .090), (-.030, h * 2 - .065)]), rad(34)
         p = np.stack([p[:, 0] * math.cos(a) + p[:, 1] * math.sin(a), p[:, 1] * math.cos(a) - p[:, 0] * math.sin(a)], 1) * [g, 1]
         S.shape(S.poly(at(p)), board or col, .9, soft=.6 * S.ss)
-        S.shape(S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']) & S.poly(at([(0, -.2), (-g * .2, -.2), (-g * .2, .2), (g * .06, .2)])), _skin(G), .9)
+        _fist(S, G, sd, how, S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']) & S.poly(at([(0, -.2), (-g * .2, -.2), (-g * .2, .2), (g * .06, .2)])), _skin(G), .9)
         return None
     if both:
         c = (G['handL'] + G['handR']) / 2
@@ -492,7 +498,7 @@ def mic(S, G, sd, how):
     S.shape(S.poly(at([(-.013, -.075), (.013, -.075), (.019, .062), (-.019, .062)])), (46, 48, 54), soft=.8 * S.ss)
     S.shape(S.disc(at([(0, .082)])[0], .029 * k), how.get('col', (120, 124, 130)))
     r = B.hand_r(G['s']) * G['k']
-    S.shape(S.disc(G['hand' + sd], r) & S.poly(at(_box(-.2, .2, -.2, .030))), _skin(G), .9)
+    _fist(S, G, sd, how, S.disc(G['hand' + sd], r) & S.poly(at(_box(-.2, .2, -.2, .030))), _skin(G), .9)
 
 
 def pen(S, G, sd, how):
@@ -518,7 +524,7 @@ def bag(S, G, sd, how):
         S.line(at([(-w, -.062 - h * .62), (w, -.062 - h * .62)]), .8)
         S.shape(S.poly(at(_box(-.014, .014, -.080 - h * .62, -.044 - h * .62))), (196, 164, 90), .8)
     r = B.hand_r(G['s']) * G['k']
-    S.shape(S.disc(G['hand' + sd], r), _skin(G))
+    _fist(S, G, sd, how, S.disc(G['hand' + sd], r), _skin(G))
 
 
 FL.HELD.update(mug=mug, pint=pint, phone=phone, paper=paper, book=book, clipboard=clipboard, mic=mic, pen=pen, bag=bag)

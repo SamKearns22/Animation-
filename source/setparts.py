@@ -114,6 +114,9 @@ SANS = os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf')
 _GLYPHS = {}
 
 
+LETTERS = [None]                 # physical.readable: a list to have every word drawn say (text, how tall in dots, where)
+
+
 def sign(img, cam, text, cx, cy, width, colr, font=SANS):
     """Lettering drawn once large, then scaled to an exact width (it never pulses or spills: satire.md)."""
     key = (text, colr, font)
@@ -130,6 +133,8 @@ def sign(img, cam, text, cx, cy, width, colr, font=SANS):
     k = w / src.width
     im = src.resize((max(1, int(round(w))), max(1, int(round(src.height * k)))), Image.LANCZOS)
     X, Y = cam.P(cx, cy)
+    if LETTERS[0] is not None:
+        LETTERS[0].append((text, (src.height - 16) * k, (X, Y)))
     img.alpha_composite(im, (int(round(X - im.width / 2)), int(round(Y - im.height / 2))))
 
 

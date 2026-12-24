@@ -36,4 +36,15 @@ It need not wait for the other jobs. The guides are trimmed after this one, not 
 - No finish.py or whole-film render here. Cost: aim under 6% of a week; report to Sam at the halfway point if the list is longer than that allows.
 
 ## Where things stand
-- Waiting for the list. Nothing done yet.
+- **DONE 24 Dec** (session_01J1JB7a1sXYfrwHd1bXDCgN). Row by row: the foot of `notes/rules-nothing-keeps.md`. Sheet: `notes/learn/rules-into-tools/before-and-after.jpg` (cases.py draws every past case, sheet.py joins them).
+- **New:** `source/physical.py`, called once when a plan is read. Switches made defaults (b): everybody handed to the set's painter with a box on the plan (a noticeboard was painted over a head), real sizes filled by the plan, the plan's
+  own words printed at every stills, check and video step.
+- **Silent faults of the new film tool found by drawing the past cases, all mended:** `looks: down` drew the eyes up and `up` down; an act began up to a metre from where he stood and snapped back after; the box, wall or
+  ladder of an act was never drawn or cut off; a chair popped in and out; a held thing nobody has drawn stopped the drawing with no word; a seated hand never left the lap.
+- **Lost:** the after-render clipping check's false alarm on every ready room ("everybody passes through the room": 11 lines, not sendable, `cover.ROOMS`), which would have stopped the first new film. No check was added.
+- **Proof:** the 14 cases looked at; the template and engine-proof stills the same but for one walk that now passes clear; same speed; a real short render and `check` clean.
+- **Not done:** films with their own renderer; light; words on held things; a pistol, axe or bottle for the flat hand (Vetoed's are the old kit's); 19 people with photos and no flat traced head (blair, may, huang, tice, jenrick,
+  braverman, mcfadden, walliams ...: `missing` says so). A long walk that turns a corner changes from side to front in one drawing (as the style does).
+- Rules named by letter (O4, M1, M2, P10) sit in `guides/critique-checklist.md` and `rule-history.md`: their "tool" words are for the trim job.
+- Price: about 3% of a week.
+- **Sam, 24 Dec: "Wait."** (to both: a pistol, axe and bottle for the flat hand; tracing the 19 heads): neither is built until a film needs it. Nothing is waiting for him.

@@ -1096,6 +1096,9 @@ def _words(F, img, text, ring, colour, face='DejaVuSans-Bold.ttf'):
     dst = np.float32([F.p.cam.P(*c) for c in q])
     bw, bh = np.linalg.norm(dst[1] - dst[0]), np.linalg.norm(dst[3] - dst[0])
     W, H = (tw, int(tw * bh / max(1, bw))) if tw / th > bw / max(1, bh) else (int(th * bw / max(1, bh)), th)
+    import setparts
+    if setparts.LETTERS[0] is not None:
+        setparts.LETTERS[0].append((text, float(bh * th / max(1, H)), tuple(float(v) for v in dst.mean(0))))
     m = Image.new('L', (max(2, W), max(2, H)), 0)
     ImageDraw.Draw(m).text(((W - tw) / 2 - x0, (H - th) / 2 - y0), text, font=font, fill=255)
     M = cv2.getPerspectiveTransform(np.float32([[0, H], [W, H], [W, 0], [0, 0]]), dst)
