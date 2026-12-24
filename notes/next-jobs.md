@@ -7,7 +7,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **House of Commons** (Sam, 18 Dec): its own chats. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
-- **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. Research, a plan and a price to Sam before anything is built. notes/falling-job.md.
+- **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): RESEARCH DONE 24 Dec: plan, price and three questions sent to Sam; the build chat opens on his answer, from that chat. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
 
 ## Waiting for Sam to say go
