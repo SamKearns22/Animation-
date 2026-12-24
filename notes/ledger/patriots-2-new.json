@@ -1,0 +1,694 @@
+{
+ "film": "patriots-2-new",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-24",
+   "chat": "64982a49",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.56,
+   "src": "estimate",
+   "sid": "session_01GznaAUAA1VNASRy3NKMfKT",
+   "effort": "xhigh",
+   "steps": 45,
+   "hist_k": 334,
+   "kinds": {
+    "film-file search": 6.4,
+    "tool search": 24.3,
+    "whole-file .py read": 0.1,
+    "page.py": 0.5,
+    "renders": 5.8,
+    "pictures": 2.8,
+    "app tools (chats, files sent)": 4.9,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "reading guides": 2.0,
+    "running checks and tools": 2.3,
+    "reading chat records": 0.7,
+    "Claude's words (thinking and writing)": 34.8,
+    "start-up reading": 13.3,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 42,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 8,
+    "pictures": 8,
+    "other": 25
+   },
+   "split": {
+    "usd": 5.7271,
+    "total": 5.7271,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 40.3,
+     "carried history": 23.7,
+     "Claude's words": 22.4,
+     "start-up floor": 13.5
+    },
+    "origins": {
+     "Claude's words": 35.4,
+     "result: tool search": 30.0,
+     "start-up floor": 13.5,
+     "result: other": 13.5,
+     "result: pictures": 4.1,
+     "result: renders": 1.7,
+     "messages and reminders": 0.9,
+     "result: page.py": 0.7,
+     "result: film-file search": 0.3
+    },
+    "named": {
+     "reading kit code": 14.1,
+     "start-up reading (rules, tools, first files)": 13.5,
+     "writing code": 12.2,
+     "thinking": 8.8,
+     "reading guides": 7.9,
+     "writing notes": 7.2,
+     "app tools (chats, files sent)": 6.3,
+     "commands": 6.2,
+     "reading notes": 6.0,
+     "running checks and tools": 5.4,
+     "looking at pictures": 4.1,
+     "start-up and handover tools": 2.0,
+     "renders": 1.9,
+     "small shell commands (listing, moving, copying)": 1.3,
+     "reading chat records": 0.6,
+     "git and saving": 0.6,
+     "the app's notices and reminders": 0.6,
+     "helper and chat prompts": 0.5,
+     "messages to Sam": 0.4,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 24,
+    "work_pct": 0.81,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      4.9,
+      0.0712
+     ],
+     [
+      "guides/film-quality-rules.md",
+      3.3,
+      0.0495
+     ],
+     [
+      "guides/satire.md",
+      3.2,
+      0.0475
+     ],
+     [
+      "guides/job-packs.md",
+      2.3,
+      0.0339
+     ],
+     [
+      "notes/ledger/patriots2.md",
+      1.8,
+      0.0294
+     ],
+     [
+      "notes/dumbsday-v2.md",
+      1.8,
+      0.0268
+     ],
+     [
+      "notes/cost-cutting-job.md",
+      1.8,
+      0.0268
+     ],
+     [
+      "story/archive.md",
+      1.6,
+      0.025
+     ],
+     [
+      "story/status.md",
+      1.6,
+      0.024
+     ],
+     [
+      "source/wikifetch.py",
+      1.6,
+      0.0208
+     ],
+     [
+      "source/handover.py",
+      1.3,
+      0.0197
+     ],
+     [
+      "/tmp/refs.jpg",
+      1.6,
+      0.0195
+     ],
+     [
+      "source/voices.py",
+      1.2,
+      0.0194
+     ],
+     [
+      "notes/_template.md",
+      1.0,
+      0.0147
+     ],
+     [
+      "story/patriots5-people.txt",
+      1.0,
+      0.0142
+     ],
+     [
+      "story/patriot-christmas-people.txt",
+      1.0,
+      0.0142
+     ],
+     [
+      "guides/figure-rig.md",
+      1.0,
+      0.0136
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      1.0,
+      0.0136
+     ],
+     [
+      "guides/acting-set.md",
+      1.0,
+      0.0136
+     ],
+     [
+      "guides/preflight.md",
+      0.9,
+      0.0129
+     ],
+     [
+      "guides/project-map.md",
+      0.9,
+      0.0129
+     ],
+     [
+      "source/film_plan.py",
+      0.9,
+      0.0123
+     ],
+     [
+      "source/head_shake.py",
+      0.9,
+      0.0123
+     ],
+     [
+      "story/satire-template-plan.txt",
+      0.9,
+      0.0121
+     ],
+     [
+      "notes/known-fixes.md",
+      0.5,
+      0.0071
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.3,
+      0.0053
+     ],
+     [
+      "story/engine-proof-plan.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "story/engine-proof-people.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "story/engine-proof-places.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "source/words.py",
+      0.2,
+      0.0024
+     ]
+    ],
+    "base_pct": 7.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "other": 18,
+     "shared:voices.py": 3,
+     "shared:words.py": 1,
+     "guides": 6,
+     "shared:branches.py": 1,
+     "film notes": 4,
+     "shared:film_plan.py": 3,
+     "shared:places_furniture.py": 1,
+     "shared:wikifetch.py": 2,
+     "shared:limits.py": 1,
+     "shared:chainguard.py": 1,
+     "shared:blocks_uniforms.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "patriots",
+      "",
+      4498
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "patriots?[-_]?2|patriots-2|patriots_2",
+      "",
+      3263
+     ],
+     [
+      4,
+      "other",
+      "shared:voices.py",
+      "notes/ledger/patriots2.md source/voices.py source/figure.py story/archive.md sto",
+      "patriots[- _]?2",
+      "",
+      7253
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/audio/patriots2-*.m4a source/audio/patriots3-patriot-2.m4a source/*.py so",
+      "paramedic|protest|patriots",
+      "",
+      2135
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n 71,170p prompts/patriots-2.md",
+      "",
+      5935
+     ],
+     [
+      8,
+      "other",
+      "shared:voices.py",
+      "source/data/freeze/films.json source/*.py guides/*.md notes/*.md source/data/fre",
+      "patriots2",
+      "",
+      2706
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "source/audio/patriots2-* source/audio/patriots2-doctor-1.m4a source/audio/patrio",
+      "mean_volume|max_volume|Audio:",
+      "",
+      3919
+     ],
+     [
+      10,
+      "other",
+      "shared:voices.py",
+      "source/voices.py source/*.py",
+      "^def |argv|usage|Usage",
+      "",
+      3613
+     ],
+     [
+      11,
+      "other",
+      "shared:words.py",
+      "source/audio/patriots2-*.m4a source/words.py",
+      "cd /home/user/Animation-; mkdir -p /tmp/p2 && cp source/audio/patriots2-*.m4a /t",
+      "",
+      611
+     ],
+     [
+      12,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md guides/satire.md guides/preflig",
+      "p2run|whisper",
+      "",
+      947
+     ],
+     [
+      13,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^#",
+      "",
+      5194
+     ],
+     [
+      14,
+      "other",
+      "shared:branches.py",
+      "source/branches.py source/handover.py",
+      "cd /home/user/Animation-; python3 source/branches.py scan 2>&1 | tail -20; ls no",
+      "",
+      5189
+     ],
+     [
+      16,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; sed -n 1,79p guides/film-quality-rules.md # all",
+      "",
+      13201
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "story/status.md notes/next-jobs.md",
+      "cd /home/user/Animation-; cat story/status.md | cut -c1-900 | head -60; echo; ec",
+      "",
+      6500
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "story/engine-proof-plan.txt story/engine-proof-people.txt story/engine-proof-pla",
+      "cd /home/user/Animation-; ls story/ | head -80; cat story/engine-proof-plan.txt ",
+      "",
+      4201
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md notes/cost-cutting-job.md",
+      "cd /home/user/Animation-; cat notes/dumbsday-v2.md | cut -c1-700 | head -60; cat",
+      "",
+      14712
+     ],
+     [
+      24,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "cd /home/user/Animation-; wc guides/kit-catalogue.md; sed -n 1,130p guides/kit-c",
+      "",
+      16312
+     ],
+     [
+      25,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "cd /home/user/Animation-; sed -n 131,420p guides/kit-catalogue.md # all",
+      "",
+      3463
+     ],
+     [
+      26,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/engine* source/head_shake* source/*template* notes/_t",
+      "def new\\|def cmd_new\\|'new'",
+      "",
+      4139
+     ],
+     [
+      27,
+      "other",
+      "guides",
+      "guides/figure-rig.md guides/beat-sheet-template.md guides/acting-set.md",
+      "cd /home/user/Animation-; cat guides/figure-rig.md | cut -c1-1200; cat guides/be",
+      "",
+      11468
+     ],
+     [
+      30,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/head_shake.py source/kitfilm.py",
+      "def begin",
+      "",
+      7007
+     ],
+     [
+      33,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "audio",
+      "",
+      9210
+     ],
+     [
+      34,
+      "other",
+      "shared:places_furniture.py",
+      "story/ready-places.txt source/places_furniture.py",
+      "^#\\|MAP",
+      "",
+      11161
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "camera",
+      "",
+      7944
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "source/blocks_*.py story/patriots5-people.txt story/patriot-christmas-people.txt",
+      "patriot",
+      "",
+      8373
+     ],
+     [
+      38,
+      "other",
+      "shared:wikifetch.py",
+      "notes/known-fixes.md source/wikifetch.py source/sizes.py",
+      "wikimedia\\|refus\\|geograph\\|photo",
+      "",
+      6212
+     ],
+     [
+      39,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py notes/known-fixes.md",
+      "cd /home/user/Animation-; cat > /tmp/ws.sh <<'E' cd /home/user/Animation- for q ",
+      "",
+      2145
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "'night'\\|def night\\|def flicker\\|def wash\\|def glow\\|def moonbeam",
+      "",
+      1084
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; sed -n 900,1330p film_plan.py | cut -c1-260 # a",
+      "",
+      25513
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; sed -n 100,175p places_rooms.py | cut -c1-200; ",
+      "",
+      5423
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; sed -n 1162,1175p film_plan.py >/dev/null; sed ",
+      "",
+      9964
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; sed -n 60,330p blocks_wear.py | cut -c1-230 # a",
+      "",
+      18250
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "WEAR\\s*=\\|WEAR\\[",
+      "",
+      6816
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g && ",
+      "",
+      6962
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source; sed -n 60,330p blocks_people.py | cut -c1-240 #",
+      "",
+      14844
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "^class On",
+      "",
+      6983
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "over\\b\\|_kit(",
+      "",
+      8903
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "_cargo(",
+      "",
+      7339
+     ],
+     [
+      71,
+      "film",
+      "before show",
+      "../story/patriots-2-new-people.txt",
+      "s tunic: open collar, white piping, zip, hip pockets, fob watch\n    crew .......",
+      "",
+      46
+     ],
+     [
+      74,
+      "film",
+      "before show",
+      "../story/patriots-2-new-people.txt",
+      "_kit(s, 'over')\\|_kit(G\\['s'\\], 'over')\\|'over')",
+      "",
+      2791
+     ],
+     [
+      75,
+      "other",
+      "shared:limits.py",
+      "../.claude/hooks/limits.py",
+      "cd /home/user/Animation-/source; sed -n 2005,2062p blocks_flat.py | cut -c1-190;",
+      "",
+      2424
+     ],
+     [
+      77,
+      "film",
+      "before show",
+      "../story/patriots-2-new-people.txt source/blocks_people.py",
+      "over=",
+      "",
+      1135
+     ],
+     [
+      80,
+      "film",
+      "before show",
+      "../story/patriots-2-new-people.txt .claude/hooks/limits.py",
+      "cd /home/user/Animation-/source; python3 - <<'E' import re p='blocks_uniforms.py",
+      "",
+      2
+     ],
+     [
+      83,
+      "other",
+      "shared:chainguard.py",
+      ".claude/hooks/chainguard.py .claude/hooks guides/film-quality-rules.md source/ha",
+      "opening message\\|create_session",
+      "",
+      4986
+     ],
+     [
+      85,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/handover.py",
+      "cd /home/user/Animation-; sed -i 's/(-104, y0 - 8), (-150, y1 - .64 \\* H), (-150",
+      "",
+      88
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "sleep 75; cd /home/user/Animation-; git status --short | head -3",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 1,
+   "repeats_maybe": [
+    "No need to send to me.\n\nTreat this content as brand new and rebuild the film from beginnin"
+   ]
+  }
+ ],
+ "checks": {}
+}
