@@ -1,4 +1,4 @@
-# DWP'd: finished notes (moved from notes/dwpd.md)
+# DWP'd: finished notes (moved from notes/archive/dwpd.md)
 
 ## Before (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
 Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
@@ -318,7 +318,7 @@ clipping through the bottom of the chair -- why not noticed?"
 - Paper look gate built (Sam's S7 extension): humancheck.paper_faults refuses a still for Sam with no paper look
   (names with diagram/chart/plain-ok pass); kittest paper_look_on_pictures_for_sam passes.
 - Shared-code kit tests (limbs.install): only huw_closed_mouth_level and disgraced_animatic3_beats red, both red before
-  chat 8 (notes/huang.md, notes/disgraced.md); 23 passed. `--touching views_d.person` picks no test (filter finds none:
+  chat 8 (notes/archive/huang.md, notes/archive/disgraced.md); 23 passed. `--touching views_d.person` picks no test (filter finds none:
   name the right code piece next chat). On the new framing: screencheck 13 of 13, `dwpd.py looks` clean.
 - Branch named, not merged: claude/gracious-noether-h0n34l (the Huang chat, live).
 

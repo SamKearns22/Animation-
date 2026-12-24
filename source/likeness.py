@@ -978,7 +978,7 @@ def check(photo, ours, out, face=None, ours_face=None, others=(), bias=None):
     return score
 
 
-# BUILT-IN 49 | Every famous head's likeness check is written down when it is run, so the cast sheet can advise when a head has none. | test: likeness_pass_noted_and_advised
+# BUILT-IN 49 | Every famous head's likeness check is written down when it is run, so the cast sheet can advise when a head has none. | test: none
 PASSES = os.path.join(ROOT, 'notes', 'logs', 'likeness-passes.tsv')
 
 

@@ -50,13 +50,26 @@ def _git(root, *a, timeout=60):
     return subprocess.CompletedProcess(p.args, p.returncode, out, err)
 
 
+SIDE = os.path.expanduser('~/.cache/branches.git')
+
+
+def side(remote='origin'):
+    """A copy of the history with no files in it, only their names and ids, which is all a scan reads. The branches used to be fetched whole into the project's own
+    copy: over 1 GB of old videos and pictures, which ran out a new chat's 90 seconds (24 Dec, measured; this takes a few seconds)."""
+    if not os.path.isdir(SIDE):
+        _git(ROOT, 'init', '-q', '--bare', SIDE)
+    _git(SIDE, 'config', f'remote.{remote}.url', _git(ROOT, 'remote', 'get-url', remote).stdout.strip())
+    return SIDE
+
+
 def fetch(root=None, remote='origin', days=DAYS):
     """Every branch tip, and the main line's history back DAYS + 2 days (a shallow copy otherwise knows only its
     last day or so, and older merged work would look missing)."""
-    root = root or ROOT
+    light = [] if root else ['--filter=blob:none']
+    root = root or side(remote)
     for i in range(3):
         try:
-            if _git(root, 'fetch', '-q', '--prune', f'--shallow-since={days + 2} days ago', remote,
+            if _git(root, 'fetch', '-q', '--prune', *light, f'--shallow-since={days + 2} days ago', remote,
                     f'+refs/heads/*:refs/remotes/{remote}/*', timeout=60).returncode == 0:
                 return True
         except subprocess.TimeoutExpired:
@@ -76,7 +89,8 @@ def scan(root=None, remote='origin', days=DAYS, now=None):
     The main line's history was rewritten at least once (old branches share no commits with it) and this copy is
     shallow, so 'merged' is judged by content: a branch is listed when the last version its own recent commits made
     of some file (outside notes/ledger/) never appeared on the main line or in this copy."""
-    root = root or ROOT
+    own = root is None                                    # the names-only copy: what this chat has saved but not sent is read from the project's own
+    root = root or SIDE
     now = now or time.time()
     since = now - days * 86400
     main = f'refs/remotes/{remote}/{MAIN}'
@@ -96,7 +110,7 @@ def scan(root=None, remote='origin', days=DAYS, now=None):
         if name in (MAIN, 'HEAD') or int(when) < since:   # a branch with recent own commits has a recent tip
             continue
         log = _git(root, 'log', '--no-merges', '--no-renames', f'--since={int(since)}', '--format=%x00%ct',
-                   '--raw', '--no-abbrev', ref, f'^{main}', '^HEAD').stdout
+                   '--raw', '--no-abbrev', ref, f'^{main}', *(() if own else ('^HEAD',))).stdout
         last, when_ = {}, {}                              # file -> its newest version from the branch's own work
         for block in log.split('\x00')[1:]:
             lines = [x for x in block.split('\n') if x.strip()]
@@ -109,7 +123,7 @@ def scan(root=None, remote='origin', days=DAYS, now=None):
         if not last:
             continue
         if have is None:
-            have = _blobs(root, main, 'HEAD')
+            have = _blobs(root, main) | _blobs(ROOT, 'HEAD') if own else _blobs(root, main, 'HEAD')
         new = [f for f, blob in last.items() if blob not in have and set(blob) != {'0'}]
         if new:
             newest = max(when_[f] for f in new)
@@ -141,7 +155,7 @@ def main(argv):
         if not ok:
             print('BRANCHES: could not fetch the branch list; run: python3 source/branches.py scan')
         elif bs:
-            print(f'BRANCHES with work not on the main line (last {days} days; merge or name each in the notes):')
+            print(f'BRANCHES with work not on the main line (last {days} days; merge or name each in the notes; to get one: git fetch --shallow-since="{days + 2} days ago" origin NAME {MAIN}):')
             print('\n'.join(line(b) for b in bs))
         else:
             print(f'BRANCHES: none hold work the main line lacks (last {days} days)')

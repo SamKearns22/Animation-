@@ -40,5 +40,5 @@ YouTube Shorts revisited (Sam's 18 Oct decision: revisit mid-November); weekly 2
   3-per-1,000 target was my guess and too harsh; views, not conversion, are the main lever.
 
 ## Files
-Chart: `story/charts/account-overview.png` (redraw with `source/metrics_chart.py` after updating `source/metrics_data.py`);
+Chart: `story/charts/account-overview.png` (its drawing tool left the project on 24 Dec; it is in the history at save 2a427941f, `source/metrics_chart.py` and `source/metrics_data.py`);
 TERFwarts comparison chart: `story/charts/terfwarts-3-nov.png`.

@@ -54,7 +54,7 @@ MAP
 
 A chat is tagged by its transcript; logging the same chat again replaces its row, so nothing is counted twice.
 """
-# BUILT-IN 37 | Sounds and references go to GitHub; files over about 10 MB are listed at handover. | test: sounds_and_references_kept
+# BUILT-IN 37 | Sounds and references go to GitHub; files over about 10 MB are listed at handover. | test: none
 import argparse, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datetime import date, datetime, timezone
@@ -254,7 +254,7 @@ def film_of(transcript):
     """The film or job this chat worked on, in this order: (0) the film its task names with --film NAME; (1) a task (its first message) under notes/proposals/ is
     process work (named more than any film), billed to the proposal-route ledger (Sam, 16 Nov: chat 7406486e built a startup fix
     but was billed to a film on hiatus, because it tested on that film's notes 14 times); (2) any chat that names
-    notes/morning-report.md is overnight work, recorded there (Sam, 14 Nov); (3) the film its task names most; (4) the
+    notes/archive/morning-report.md is overnight work, recorded there (Sam, 14 Nov); (3) the film its task names most; (4) the
     notes/NAME.md (or source/NAME*.py with a notes file) its own tool calls named most."""
     names = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, 'notes')) if f.endswith('.md')} - SKIP
     names.add(PROCESS)

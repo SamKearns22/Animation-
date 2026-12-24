@@ -1,6 +1,6 @@
 # Building blocks, job C: body, movement, acting, two people (steps 2, 4, 202)
 (Tool job, process cost: `ledger.py appcost blocks-body COST_USD --stage process`. One of three side-by-side jobs of the building-blocks trial.
-The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: read it first, it is one page.)
+The whole trial, Sam's words and the finish are in `notes/archive/building-blocks.md`: read it first, it is one page.)
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
@@ -8,7 +8,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 - **Next, in order:** nothing until Sam decides. If he says yes: job B's heads on this body (blocks_body._head and Head), the head's size (CAST 'head'), then one real scene.
 - **Faults seen, not mended:** spin: the left upper arm, forearm and hand flip half a turn at one picture (1.04 s, in the recording); shove: his arms stay out a moment too long; stretched hands look like mittens.
 - **Needs Sam:** nothing. Make each choice, write it under Choices, go on.
-- **Read:** notes/building-blocks.md; the brief below; the MAP at the top of each blocks file.
+- **Read:** notes/archive/building-blocks.md; the brief below; the MAP at the top of each blocks file.
 - **Open rule requests:** none
 - **For Claude:** `blocks_reel.py strip|clip|beside`, `blocks_duel.py strip|clip`, `blocks_scene_body.py frames|render`, blocks_extras.py (stretch, dust, sound); NAME+1 makes a clip with stretched drawings; a clip takes about 5 s. Learned moves are in blocks_moves.npz (recordings are not in the project; LEARNED names each, `blocks_moves.py learn FOLDER` rebuilds from archive.org Huge_FBX_Mocap_Library).
 

@@ -471,7 +471,7 @@
 - **Needs Sam:** morning report: Y to the CLAUDE.md line that makes chats run `handover.py end`/`start` (pick Y).
 - **OVERNIGHT RUN (Sam, 13 Nov 23:25 UTC): read `notes/overnight-run.md` first.** Order Q, critic bench, rounds-read-a-page,
   then people, places, moves, rough command; test only on Blessed (never Protest Tiers); each job may reach 150% of its
-  estimate, then hard stop, `notes/morning-report.md`, next job. Face tool chain runs on its own.
+  estimate, then hard stop, `notes/archive/morning-report.md`, next job. Face tool chain runs on its own.
 - **Read:** this section; `guides/job-packs.md` "A tool job"; `source/facepick.py` MAP; rule 49.
 - **Open rule requests:** none.
 - **For Claude:** run `python3 source/facepick.py burnham OUT references/faces/burnham/a01-front-parliament2026.jpg
@@ -603,7 +603,7 @@
   warning; kittest; catalogue row; rule 11's check column. Blessed: 60 things, ~1 min, `notes/morning/rough-blessed.jpg`.
 - **Next:** none in the chain: every overnight job is done (the face tool's chain hard-stopped at 7.5%). Waits for Sam.
 - **Needs Sam:** the morning report's picks (people kit 1-3; places 1-2; moves: list words + kit Y/N; rough: 1-2).
-- **Read:** `notes/morning-report.md`; for the next film, the pack in `guides/job-packs.md` its handover names.
+- **Read:** `notes/archive/morning-report.md`; for the next film, the pack in `guides/job-packs.md` its handover names.
 - **Open rule requests:** none.
 - **For Claude:** rough.py imports the kits inside functions (kittests' "films using the kit" lists exclude it);
   Blessed's record `story/blessed-roughs.txt` marks all 60 as seen (the finished film). Old fault: kittest

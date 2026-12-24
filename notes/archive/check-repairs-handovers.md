@@ -30,6 +30,6 @@
 - Read: this file's "Budget tracker audit" only; `propose.py show dearest-grand-theft-autism-N`.
 - Open rule requests: none.
 - For Claude: still open, dearest.py numbering (save the shown list; --open reads it). Watcher BROKEN saver line
-  (20 Nov 03:29) is named in notes/proposal-route.md. claude/check-repairs-2 left alone (another chat's live work). Handover
+  (20 Nov 03:29) is named in notes/archive/proposal-route.md. claude/check-repairs-2 left alone (another chat's live work). Handover
   flags named: SENTENCE (CLAUDE.md's "Choose views" line still there, now with Sam's 21 Nov aside), COST (no estimate set for this job).
 
