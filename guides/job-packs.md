@@ -64,7 +64,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
 - Bite: 97, 104, 3, 28, 102, 96, 78 (rules that need reading); what the kit does by itself is the "Built in" table in `guides/kit-catalogue.md`. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
-- Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
+- Tools: `critique.py pack/record`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
@@ -83,8 +83,8 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Bite: 30, 87, 89 (with 56, 76, 79 in it), 102 (a move note: fixed in the numbers plan, then every body part looked at where it changed). Tools: `critique.py where/before`, `final OUT --small --span T0 T1`.
 - A note about framing or staging (where people are, the camera, what is in frame): `staging.py restage FILM SHOTS
   --note N "words"`, then 2-3 numbered framings (`staging.py options`, one the script's camera line), Sam's number
-  (`staging.py pick`), the shot as built on the board (`rough.py board FILM OUT.jpg --shots S`); a clip of that shot
-  is refused until then (lesson staging-stills; a wrongly flagged note: `staging.py notframing FILM N "why"`).
+  (`staging.py pick`), the shot as built on the board (`rough.py board FILM OUT.jpg --shots S`) before any clip of it
+  (lesson staging-stills).
 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.

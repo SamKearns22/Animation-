@@ -14,7 +14,7 @@ How to fill it:
   - **Laugh:** where the joke lands (the word or the move), or "none" (a setup or a sad beat).
   - **Move:** the one gesture this person makes and its word ("a small head shake on "scourge"", "surprise on
     "day""), or "none". People stay still unless this line asks for a move (Sam's Y, 17 Dec: the uncanny analysis);
-    a flat line ("nothing much") gets "none". The acting check refuses a gesture no Move line names.
+    a flat line ("nothing much") gets "none". No gesture goes in that no Move line names.
 - Silent people get a line too when the viewer sees them react.
 - Where a line could be played two ways (sincere or a wink), put the question to Sam under it, my pick first.
 - No tables (they break on a phone), no code names, no file names; check the words with the plain-words check.
