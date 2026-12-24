@@ -22,3 +22,6 @@ Please pass over to final now -- no animatic required
 ### 2026-12-24T11:32:05
 Oof.
 
+### 2026-12-24T11:33:35
+@"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/d3afb0af-New_Recording_30.m4a" The missing oof. I recorded this outside so please check for any extraneous noise!
+
