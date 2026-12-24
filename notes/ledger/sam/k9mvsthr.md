@@ -19,3 +19,12 @@ Any other outstanding work in the project, reserve jobs
 ### 2026-12-24T21:42:14
 1. The beck and collar and face shape don't seem to match our usual kits.
 
+### 2026-12-24T21:50:49
+have what I need. I'm writing the flat side drawing as one shared tool for every head, using the shapes already traced for each person, with no 3D head involved.
+
+Was this not already the case? All our kits are based on flat 2D style except when 3D is demanded by a complex scene.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-24T21:53:36
+Okay well go through our kits and make sure that 3D isn't infiltrating our style without express need for an approved shot or situation (such as the car chase scene in Grand Theft Autism)
+
