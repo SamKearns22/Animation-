@@ -47,17 +47,5 @@ def grain(video, times=None):
     return out
 
 
-def faults(video, film=None):
-    why = getattr(film, 'PAPER_OK', None)
-    if why:
-        return []
-    g = grain(video)
-    if sorted(g)[len(g) // 2] < MIN_GRAIN:
-        return [f'S7: {os.path.basename(video)} has no paper look (grain {max(g):.2f}, laid paper is about 3): the film drew its own '
-                'frames and never went through film_engine.render, which lays house_look.apply on every drawing. Apply it to each '
-                'drawing before the video is made (not to captions), or set PAPER_OK = "why" in the film file']
-    return []
-
-
 if __name__ == '__main__':
     print([round(x, 2) for x in grain(sys.argv[1])])

@@ -136,7 +136,6 @@ CUTS['braid_bun_3'] = dict(CUTS['braid_bun'], bun=dict(CUTS['braid_bun']['bun'],
                                                        coils=5, bw=0.024))
 
 
-
 def _pushed(name, k, over, part_w, temple, low_k):
     """(chat 4, Sam: "worth learning how other satirical animators handle it") a cartoonist pushes the traits that
     make the hair his: the same cut with the wave taller (k), rolled further to his left (over), the parting wider,
@@ -1597,31 +1596,6 @@ def measure(sp, yaws=CHECK_YAWS):
                         bits=bits, width=(xs.max() - xs.min()) / unit, unit=unit)
         if DEBUG:
             print(yaw, out[yaw])
-    return out
-
-
-def faults(sp, yaws=CHECK_YAWS):
-    """Rule 97's check: one haircut seen from every side. Faults: ink lines inside the hair (pieces meeting); the hair
-    in more than one piece; the hair's top higher or lower than the front's (the same crown from every side, the
-    head's own top: read against the chin); the hair as wide as a shelf (wider than 1.25 face heights from any side).
-    [] = fine."""
-    got = measure(sp, yaws)
-    out = []
-    f0 = got.get(0)
-    for yaw, g in got.items():
-        if g is None:
-            out.append(f'{yaw} degrees: no hair found')
-            continue
-        if g['ink'] > 30:
-            out.append(f"{yaw} degrees: lines inside the hair ({g['ink']} px of ink): one shape has one outline")
-        bald = 'bare' in (_cut_of(sp) or {})              # a bald pate's band: its two sides from the front
-        if g['bits'] > (2 if bald else 1):
-            out.append(f"{yaw} degrees: the hair in {g['bits']} pieces")
-        if g['width'] > 1.25:
-            out.append(f"{yaw} degrees: the hair {g['width']:.2f} face heights wide (a shelf)")
-        if f0 and yaw != 0 and abs(g['top'] - f0['top']) > 0.04 * f0['unit']:
-            out.append(f"{yaw} degrees: the hair's top {(f0['top'] - g['top']) / f0['unit']:+.2f} face heights from "
-                       f"the front's")
     return out
 
 

@@ -34,7 +34,8 @@ def _open(url, retry=False):
     except urllib.error.HTTPError as e:
         if e.code != 429 or retry:
             raise
-        time.sleep(30)                          # one slow retry, then stop (one failed try per source)
+        said = e.headers.get('retry-after') or ''   # Wikimedia says how long to wait (24 Dec: 41 s, where 30 failed)
+        time.sleep(min(int(said), 120) + 5 if said.isdigit() else 30)   # one slow retry, then stop
         return _open(url, retry=True)
 
 

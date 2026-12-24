@@ -39,20 +39,19 @@ is in git history.)
 
 ## Stage 3: before the first animatic (automatic)
 **The checks we have (Sam, 24 Dec: "take out every single check that ... has not caught anything for the last 10 films
-... only keep what creates quality, economical films").** In the render: the body check, the clipping check, the solid
+... only keep what creates quality, economical films").** In the render: the clipping check and the solid
 room (passing through; showing through; a flat person's own arms). In `finish.py`: swears, note fixes, Hook Text, the pop
-finder. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
+finder, one loudness. At the send: the paper look, flat 2D, and the render's own lines. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
 (rule 89). Any other check, kit test, stamp or lock a guide or rule still names is gone: do not look for it or rebuild it.
 **A new check or kit test goes in only on Sam's Y, and out again if ten films pass without a real catch.**
 
-- **Hands (rule 41), by hand only:** `python3 source/handcheck.py FILM [OUT] [--span T0 T1]`.
 - **Looks (rule 43):** log each look with `filmkit.eyeline(..., aim=YAW_TO_TARGET, drawn=j2, at=NAME)`; meant looks
   away in `LOOKS_OK`, passed as `check_eyelines(allow=LOOKS_OK)`; `filmkit.look_sheet(picture, records, OUT)`.
 - **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.
 - **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
   (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
-- **Tests:** `python3 source/kittests.py` (6 tests) after a change to seated legs, head moves, the body check or the finder.
+- **Tests:** `python3 source/kittests.py` (5 tests) after a change to seated legs, head moves or the finder.
 - **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
   figure, a clip, an empty or crowded corner shows only in motion).
 
@@ -62,9 +61,7 @@ finder. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, hea
 - Run `python3 voices.py FILES --script script.txt` the moment they arrive: it reports **duplicates** (two names,
   one take: it happened twice on The Patriots 2), each file's length, phrases and syllables, and each script
   line's expected length. Ask Sam about any duplicate or any file whose length doesn't fit its line, before
-  building. Once the film's `LINES` hold the takes, `python3 voices.py --film FILM` checks each take phrase by
-  phrase against the script, the subtitles against the script, and the drawn mouths against the voice (rule 7;
-  pre-flight runs it).
+  building.
 - Clean and level (mossad_audio.line), play exactly as recorded (volume only), captions follow what was said.
 - Silences between phrases may be shortened (never the words) to tighten the film.
 

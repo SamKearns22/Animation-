@@ -35,7 +35,6 @@ shared check	clipstamp.moves_gate	clipstamp.py					Complex-move fault 9 (Sam, 17
 shared check	clipstamp.send_faults	clipstamp.py					The send step's reasons to refuse this file ([] when it may go).
 shared check	cover.part_faults	cover.py					Huang-derful note 55 (the visitor chairs: a seat painted over its own back, a leg over its seat, never seen, because the check judged a whole piece as one layer
 shared check	cover.cover_faults	cover.py					(faults, untested): the clipping check on the recorded drawing; untested names the shots where people were drawn with no depth (or nothing at all was recorded).
-shared check	cover.readable_faults	cover.py					Captions (as finish.py draws them) and the Hook Text against each listed thing's box on the frames the render drew (data: the render's record). One line per thi
 shared check	cover.set_faults	cover.py					The cover check on a set alone (Patriot 5, 28 Nov: set stills were never checked, only a film's frames): the view painted while recorded; [(further, nearer, px)
 critique	critique.check_sheet	critique.py					check.jpg (check-2.jpg...): each panel (left, numbered) beside its references at the same height.
 critique	critique.check_answer	critique.py					The reasons record refuses (empty: whole). look.md before result.md; every panel looked at; every line that applies answered; the notes answered in a notes roun
@@ -47,7 +46,6 @@ film only	dumbsday_v2.audits	dumbsday_v2.py					The general audit: each person a
 shared check	facehouse_c.dome_faults	facehouse_c.py					Rule 49's head-shape step (Milburn note 4, 17 Nov: Pat McFadden's bald dome passed the likeness test at 62% and Sam saw "an alien carrot man": the skull drawn 1
 shared check	facehouse_c.line_faults	facehouse_c.py					Open Wounds note 21 (Sam, 26 Nov): "Kemi, the lines around her mouth and eyes make her look less like the real life Kemi." Why nobody saw it: agelines measures 
 shared check	figure.audit_arm	figure.py					Measure one drawn arm against the rig (for arms typed by hand or made by other code).
-shared check	figure.check_apart	figure.py					Set pieces that must stay separate never overlap. items: {name: (x0, y0, x1, y1)}.
 render lock	film_engine.check_mouths	film_engine.py					track: [(t0, t1, shape)] in film time; windows: [(start, end)] when someone speaks. Returns faults.
 shared check	filmkit.silhouette_audit	filmkit.py					actors: {name: (times, draw)} where draw(t) returns that character ALONE on a transparent RGBA picture. Returns a list of faults, each saying who, when and what
 shared check	filmkit.check_joints	filmkit.py					Generic body rules for any pose given as {name: (x, y)}. Each rule is a tuple: ('angle', a, b, c, lo, hi) the angle at joint b stays between lo and hi degrees (
@@ -55,11 +53,9 @@ shared check	filmkit.check_eyelines	filmkit.py					Everyone looks at whoever the
 shared check	fixcheck.cmd_check	fixcheck.py					Step 3: the SAME detector on the SAME frames, before (the video Sam saw) and after (the new drawing).
 shared check	fixcheck.send_faults	fixcheck.py					humancheck.sendgate: for a video of a film with notes here, every note that has not PASSED on its own detector, as a line for the message (rule 93: the file is 
 shared check	flat2d.send_faults	flat2d.py					
-shared check	flat2d.film_faults	flat2d.py					This program (or a worker it started) drew the film's pictures with solids.
 shared check	freeze.copy_faults	freeze.py					finish.py, on a story post (rule 96): a story cut from a finished film must be drawn in that film's saved copy (freeze.py run), never from today's code, which m
 shared check	freeze.cmd_check	freeze.py					
 shared check	freeze.count_faults	freeze.py					For the handover check: a rise in any count is a fault; a fall is welcome (use --lower to keep it).
-shared check	garmentcheck.send_faults	garmentcheck.py					humancheck.sendgate: advice under a picture of a film (rule 93: the file is sent).
 shared check	grips.hands_faults	grips.py					[text] when fewer hands are on the prop than the action takes (HANDS_FOR).
 shared check	grips.contact_faults	grips.py					[(side, kind, text)] for every contact noted in j['contacts'] (see the module's note).
 shared check	handcheck.frame_faults	handcheck.py					Every fault in one frame, from the probes in drawing order.
@@ -72,7 +68,7 @@ handover	handover.table_faults	handover.py					STOP lines: each note of Sam's in
 handover	handover.model_faults	handover.py					Each job on its own model (Sam, 15 Nov: chat 30 ran a fix AND the animatic render on Opus; the 10 Nov rule guarded only the step up to a stronger model, and not
 handover	handover.kept_report_faults	handover.py					Chat 22 (Sam, 26 Nov): a clean render was pushed without its body-check report, so the next chat's send gate refused the animatic and a whole chat was spent. Ev
 film only	huangderful.clip_check	huangderful.py					
-body check	humancheck.send_faults	humancheck.py					Why this video may not go to Sam yet ([] = it may).
+body check	humancheck.send_faults	humancheck.py					
 body check	humancheck.paper_faults	humancheck.py					Rule S7 while building (Sam, 3 Dec, permanent: "make sure that the paper filter that we use on our movies is present when you're building"): a still, crop or bo
 body check	humancheck.sendgate	humancheck.py					PreToolUse hook (SendUserFile): exit 2 with the reasons when a video may not go to Sam yet.
 shared check	kitchecks.same_faults	kitchecks.py					One crowd's (or one frame's) people: the share caps and the place's skin mix. Strings.
@@ -103,7 +99,6 @@ film only	poker_mon.clearance_check	poker_mon.py					Nothing passes through anyt
 film only	poker_mon.hands_check	poker_mon.py					Hands that touch something must be seen touching it (Sam, 19 Oct: player two's hands were hidden under the table as he drew in the pot, then player one's as he 
 film only	poker_mon.contact_check	poker_mon.py					Every touch is real (Sam, 19 Oct: the pot slid to him with no hand on it). Through player one's lay and player two's put-down, reach and pull, every hand must r
 shared check	popcheck.send_faults	popcheck.py					For the send gate: the pop line of any video finish.py made (animatic or final), as a concern (advice only, rule 93); a finished film with no record says the fi
-shared check	posecheck.gate_faults	posecheck.py					Pre-flight's refusals (strings) for a film's code text, notes text, HAS and SHOT_MARKS.
 shared check	pounce.check_fall	pounce.py					Plain-words faults for a drawn reaction. `falls`: the film draws them going down; `t_react`: when they start to move; `t_down`: when they are lying; `v_react`: 
 proposal route	propose.pack_faults	propose.py					
 proposal route	propose.shape_faults	propose.py					Checker A on one option (or one message): [] when it has every field of the rule, in plain shape.
@@ -111,9 +106,6 @@ proposal route	propose.reply_faults	propose.py					Why this reply may not go to 
 shared check	propsheet.size_faults	propsheet.py					One line per prop row whose real size or drawn size is missing, or drawn at another size without Sam's words.
 shared check	propsheet.send_faults	propsheet.py					humancheck.sendgate: reasons a picture of a film may not go to Sam yet (its new prop kinds).
 shared check	quickrender.kept_check	quickrender.py					work(args), args (film's name, t), or its answer kept from the last time this very picture was checked and came out clean(answer).
-shared check	rough.gate_faults	rough.py					The pre-flight's rule 11 line: built things (in the description files) never sent on a rough.
-shared check	setcheck.moving_faults	setcheck.py					Every frame from t0 to t1: each mover (who, x, d, (bw, bh)) against each solid thing in feet. Returns faults ('LABEL 3.25s: link stands in the barrel').
-shared check	setcheck.film_faults	setcheck.py					Pre-flight: rule 13's moving-figure check on any film whose set lists SET_FEET (the film's own, or SET_FEET given through the film). A film with people and SET_
 shared check	sets.resting_faults	sets.py					Note 41: every thing in a film's list that rests on furniture: things [(name, corners, surface name or None, height put at or None)], surface(name) -> top_face(
 shared check	sets.rest_faults	sets.py					Note 41: a thing resting on furniture stands at the furniture's measured top and lies wholly on it. foot: the thing's corners (x, z); surface: top_face(...) of 
 film only	shocking.collision_faults	shocking.py					Nobody passes through anybody, or into the desk (Sam, 18 Oct: Jenrick clipped straight through Farage). On every frame of the office shots, the floor-plan dista
@@ -139,58 +131,40 @@ shared check	solid_seat.leg_tone_faults	solid_seat.py					Sam, 26 Nov, note 1 (e
 shared check	solid_seat.knee_faults	solid_seat.py					R7 chat 17 (Sam, 24 Nov: "No bum/circular knees"; 5 Dec, after the bum was accepted: the legs and knees are what is left). In trousers the thigh, knee and shin 
 shared check	solid_seat.crossed_line_faults	solid_seat.py					R7 chat 18 (Sam, 6 Dec, May crossed: "a loose dark mark on the top thigh": a crevice between the top calf and the under knee inked a second line beside the line
 shared check	solid_seat.bare_faults	solid_seat.py					The bare seated body kit's measured check, on the picture just drawn (LAST, from draw; the body alone, no seat drawn over it). It would have caught every fault 
-shared check	staging.gate	staging.py					Plain-words refusals for rendering `want` (shot names) of `film`, whose shots are `shots` (in order). now: the moment to judge at (a replay of an old film); not
-shared check	staging.render_gate	staging.py					film_engine.render's call for a clip: [] for films begun before the board, else gate().
 shared check	subtitles.readable_faults	subtitles.py					Rule 62 on the delivered file (rule 70: played at `speed`): each piece at most 5 words and two rows that fit the width, on screen at least 0.8 s and at most 220
 shared check	touch.stale_faults	touch.py					For handover.py end: the index is missing or older than the code, or a file cannot be parsed.
 shared check	touching.check_thing	touching.py					After the toucher is drawn: the hand's middle must be on the thing, within TOL hand widths of the point, or of the middle third of the edge when two ends are gi
 shared check	touching.check_apart	touching.py					Two hands drawn on top of each other (a mirrored pose) are refused: their middles must be at least `least` hand widths apart on the picture.
 shared check	touching.send_faults	touching.py					humancheck's send gate: any video is held while a touch record is not looked at (rule 98).
-shared check	unison.named_faults	unison.py					Dumbsday lessons 4 (Sam's Y, 20 Dec): named people in one shot (not only a crowd) must not turn their heads together. head_of(who, t) -> head yaw in degrees. Co
-shared check	viewchecks.turn_faults	viewchecks.py					Redraw each logged person-with-a-prop alone at every 30 degrees. poses: kitchecks.POSES entries (where, name, sp, joints, t). Returns faults; `tested` (a set) s
-shared check	viewchecks.shape_faults	viewchecks.py					Rule S7: each listed effect drawn alone and its shape tested (the off-style list in guides/satire.md).
-shared check	viewchecks.direction_faults	viewchecks.py					Rule 16: across every cut, each mover keeps its screen direction and its side of everyone on screen.
-shared check	viewchecks.hide_faults	viewchecks.py					Rule 17: an effect behind a figure is never drawn over it (robots and creatures too, Prepper note 13).
-shared check	viewchecks.layer_faults	viewchecks.py					Rule 17 for any picture painted in layers (practice clips, flat-painted shots): every standing thing is listed by the shot as (name, distance, draw) through sho
-shared check	viewchecks.solid_faults	viewchecks.py					Rule 17's other half: what layer_faults cannot see (Grand Theft Autism shot 4, chat 11: a body drawn through a car door, a chest floating over an erased waist, 
-shared check	viewchecks.readability_faults	viewchecks.py					Rule 18: every prop a joke needs is at least READABLE px on screen (of 1920) wherever it is listed.
 shared check	views_b.check_arm3	views_b.py					The arm checker for skeleton arms, in 3D (on screen an arm pointing at the camera is rightly short): both bones at the rig's lengths, and the elbow never folded
 shared check	views_d.tip_faults	views_d.py					Note 32's check (Sam's Y, 5 Dec: a check that refuses a broken head): on a head drawn tipped, every eye sits inside the head's outline (the face never slides of
-shared check	voices.script_check	voices.py					One line: its phrases, the syllables heard in each, the script's words laid over them, and the faults.
-shared check	voices.caption_check	voices.py					
-shared check	voices.caption_start_check	voices.py					Rule 62's timing (Job L; was by hand): each subtitle piece comes up within 0.3 s of when its first word is said in Sam's take. The word's time comes from the ta
-shared check	voices.bleep_check	voices.py					Rule 26 (Job L; was by hand): every swear in the script has a bleep on that line. Where the bleep sits stays by the sound (Sam sometimes leaves a gap instead of
-shared check	voices.mouth_check	voices.py					
-shared check	voices.audit	voices.py					Every fault (lines of text), plus notes and the tables behind them.
-shared check	voices.raw_faults	voices.py					named-lines change 3: a line checked against a raw recording the film does not play is said out loud (its checks hear a different sound from Sam: Milburn's 60 f
 shared check	walking_boat.unison_faults	walking_boat.py					Sam, 28 Nov (brief row 23): no two men in the boat moving "in the exact same way in the exact same time". Each man's movement over the clip (his feet's lift and
-kit test	body_check_back_view	kittests.py					GTA v3 F1, F5, F7 (chat 27; changed chat 28 after Sam, 21 Nov: "a great shot but a broken drawing"): a person seen big from behind must be DRAWN to read from be
 kit test	early_move_size	kittests.py					Open Wounds chat 35 (Sam's Y, 26 Nov; saved example: notes/ledger/brexit-is-done/checks.jsonl, pre-flight 26 Nov 18:57: "MOVE SIZE: shot 2 kemi: the chin up at 
 kit test	dearest_things_named	kittests.py					Cost audit (Sam, 21 Nov: "audit every last thing done in order to find the most expensive things and run it through the proposal route"): GTA's record filed 69%
 kit test	crowd_mix_sits_on_the_bench	kittests.py					Sam's Y, 20 Dec (build chat 15, the crowd mix): every pose of commons_crowd.MIX (upright, legs crossed, leaning back, arms folded, chin on hand, reading) passes
 kit test	knee_one_shape	kittests.py					R7 chat 17 (Sam, 24 Nov: "No bum/circular knees"; 5 Dec: the bum accepted, "Y, finish the seated legs"). The seated trousers read as one shape over the knee (so
 kit test	finder_reaches_shared_nod	kittests.py					R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the code finder searches the shared kit a film imports, not only the film's own fi
-rule (by hand)	rule 86	rulebook					by hand: the proposal, its cost and Sam's Y in the notes; `handover.py start` LEARN-FIRST line; kittest `learn_first`; `kitreuse.end_faults` in `handover.py end
-rule (by hand)	rule 1	rulebook					`plan.py` (pre-flight, true-gap check; `HAS`); the layout by hand
-rule	rule 74	rulebook					`handover.acting_sent_faults` (kittest `acting_notes_sent`); `handover.beat_sheet_faults` (kittest `beat_sheet_agreed`); `preflight.gate_warnings`; `preflight.h
-rule	rule 11	rulebook					`rough.py board` and `rough.py sent --delivered --board`; `preflight.gates` (`rough.board_gate`); `staging.py`; `rough.py sheet`; kittests `shot_board_every_sho
-rule	rule 10	rulebook					`LOOKS_AT` eyelines; holds: critique M2; `camfeel.faults`
-rule	rule 3	rulebook					`benchmark.py` (pre-flight); the film's route check (`traffic_faults`); critique S3, S2
-rule	rule 38	rulebook					`plan.py` (`SHOT_MARKS`, `THREE_QUARTER_OK`); `posecheck.py` (drawn angle, kittest `drawn_angle_every_film`); `focus.py`; the cast sheet
-rule	rule 24	rulebook					`kitlist.py` (handover end lists its gaps; kittest `kit_list_by_reading`), `ledger.py estimate` (refuses), `ledger.py stage`, `ledger.py auto` (quiet); kittests
+rule (by hand)	rule 86	rulebook					by hand: the proposal, its cost and Sam's Y in the notes; `handover.py start` LEARN-FIRST line; `kitreuse.end_faults` in `handover.py end`
+rule (by hand)	rule 1	rulebook					`film_plan.py faults NAME` (a film made from its plan); the layout by hand
+rule (by hand)	rule 74	rulebook					by hand: ticked on the check sheet; `movesize.py` (head moves, in `preflight.py`)
+rule (by hand)	rule 11	rulebook					by hand; tools: `rough.py board` and `rough.py sent --delivered --board`, `rough.py sheet`, `staging.py` (numbered framings)
+rule	rule 10	rulebook					`LOOKS_AT` eyelines; holds: critique M2
+rule (by hand)	rule 3	rulebook					by hand; tool: `benchmark.py`; critique S3, S2
+rule	rule 38	rulebook					`film_plan.py` (three-quarter only with its reason); the cast sheet, by eye
+rule	rule 24	rulebook					`kitlist.py` (handover end lists its gaps); `ledger.py estimate` (refuses), `ledger.py stage`, `ledger.py auto` (quiet)
 rule (by hand)	rule 28	rulebook					`catalogue.py` sheet; updating by hand
-rule	rule 26	rulebook					`voices.bleep_check` (kittest `bleeps_every_swear`); where the bleep sits: by the sound. **Sam, 19 Dec (permanent): this happens by itself on every film, never 
-rule	rule 94	rulebook					`handover.crowd_offer_faults` (kittest `crowd_variety_offered`)
-rule	rule 97	rulebook					the solid bob's method (`bob3d.py`), made general for every haircut; kittest to follow with the build
-rule	rule 104	rulebook					`garmentcheck.py` (GARMENTS: each garment's code and photos in `references/garments/`; compare, looked); `garmentcheck.send_faults` in `humancheck.sendgate` adv
-rule	rule 96	rulebook					`acting.face_faults` (in pre-flight; kittest `acting_at_milburn_standard`); `acting.py check FILM`; `movesize.py FILM`
+rule	rule 26	rulebook					`swearcheck.py`, in `finish.py`. **Sam, 19 Dec (permanent): this happens by itself on every film, never asked for.** The beep covers the MIDDLE of the word (w**
+rule (by hand)	rule 94	rulebook					by hand
+rule (by hand)	rule 97	rulebook					by hand; the solid bob's method (`bob3d.py`), made general for every haircut
+rule (by hand)	rule 104	rulebook					by hand; tool: `garmentcheck.py` (GARMENTS: each garment's code and photos in `references/garments/`; compare, looked)
+rule (by hand)	rule 96	rulebook					by hand; tools: `movesize.py FILM`, `actingset.py`
 rule	rule 102	rulebook					`moveplan` (judge_with runs `drawing_checks`; `samples`/`gate`; `as_judged`; `phase_faults`; `Allowance`; `record` refuses a new film's move missing any of them
-rule (by hand)	rule 78	rulebook					critique P1, P7 (beside `references/body-weight/`); and `kitchecks` rests (the film's `RESTS`)
-rule	rule 93	rulebook					`override.advise`; `film_engine.render` (`Concerns (advice only, rule 93)`); `humancheck.sendgate` (every send concern, including clipping, touch and prop-sheet
+rule (by hand)	rule 78	rulebook					critique P1, P7 (beside `references/body-weight/`)
+rule	rule 93	rulebook					`override.advise`; `humancheck.sendgate` (every send concern goes with the file)
 rule (by hand)	rule 87	rulebook					by hand; framing notes: `staging.py` (rule 11)
 rule (by hand)	rule 30	rulebook					by hand; end-of-film pass (Stage 5)
-rule	rule 89	rulebook					`critique.py` (pack, where, a fresh Sonnet helper with `guides/critique-checklist.md`); `preflight.py` prints the critique status as advice
-rule	rule 105	rulebook					`fixcheck.py note / probe / check / status`; `finish.py` and the send gate print `fix check: PASS/FAIL` per note; kittest `beard_reaches_the_edge`
+rule (by hand)	rule 89	rulebook					`critique.py` (pack, where, a fresh Sonnet helper with `guides/critique-checklist.md`), run by hand; nothing asks for it at the send
+rule	rule 105	rulebook					`fixcheck.py note / probe / check / status`; `finish.py` and the send gate print `fix check: PASS/FAIL` per note
 rule (by hand)	rule Messages to me	rulebook					`propose.py` (fields, `plain`, `reader` as advice, `blocks`); kittest `plain_check_fields`; the rest by hand
 rule (by hand)	rule Asking me before you go on	rulebook					by hand; `preflight.cast_faults`; `preflight.gates` (advice); `finish.py` on the animatic's clean render
 rule	rule Rules are permanent	rulebook					`propose.py hook`; `propose.py review` at film end; handover search

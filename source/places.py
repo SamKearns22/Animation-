@@ -9,7 +9,8 @@ a piece reaching past both edges of the picture is a band, not a thing; repeats 
 meant when one stands 0.2 m or more in front of the other, or one is `on` the other), and its list of things to
 rule 3's benchmark. The library: places_parts.py (walls, the courtroom), places_outside.py (streets, fronts, the
 gatehouse), places_rooms.py (rooms seen from inside, the van, the cell, phones, the TV room, a TV).
-No film imports this until Sam approves the kit (overnight run, answer 2).
+New films: one ## plan a place (or a ready room), its cameras as views; pieces placed in one camera's own metres are the
+older way, kept for the films made with them.
 
 THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a word from the place's colours,
 'WORD * 0.88' (darker), or 'WORD / OTHER 0.4' (mixed 0.4 of the way to OTHER))
@@ -23,6 +24,9 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
                                        in the plan's metres); each view draws them through its own camera
     people: judge 3.571, brand 2.5     where the view's people stand (metres from the lens): pieces nearer than all of
                                        them draw over them, between: the middle layer, the rest behind
+    ready: office                      (under ## plan) a whole furnished room, or a street, from story/ready-places.txt, drawn true
+                                       from every camera; `without: the plant; the bin` leaves pieces out. The shared furniture, each
+                                       at its real size: the top of places_furniture.py; streets: places_street.py
     KIND: x -3.36 to 3.36, z 0 to 6.6, depth 6, step 0.48, seed 3 (the panelled wall)
           x, z: the front face's left to right and bottom to top (metres); depth: metres from the lens;
           at X Z: a point piece; look NAME: one of the kind's house looks (its trim); detail K: the trim at K of its
@@ -128,6 +132,22 @@ def parse(text):
                     raise DescriptionError(f'line {n}: people are "who depth": {part.strip()}')
                 view['people'][w[0]] = float(w[1])
             continue
+        if key == 'ready':                               # places and props job, 24 Dec: a whole furnished room in one line
+            if view.get('name') != '(plan)':
+                raise DescriptionError(f'line {n}: "ready: {val}" goes under ## plan, so every camera sees the same room')
+            its, cols = ready(val, n)
+            view['items'] += its
+            for c, rgb in cols.items():
+                place['colours'].setdefault(c, rgb)
+            continue
+        if key == 'without':
+            gone = [q.strip() for q in val.split(';') if q.strip()]
+            lost = [q for q in gone if q not in {it['name'] for it in view['items']}]
+            if lost:
+                raise DescriptionError(f'line {n}: without {"; ".join(lost)}: the room has no piece of that name '
+                                       f'(it has: {"; ".join(it["name"] for it in view["items"])})')
+            view['items'] = view['items'][:0] + [it for it in view['items'] if it['name'] not in gone]
+            continue
         if key == 'refs':
             view['refs'] = [r.strip() for r in val.split(',')]
             continue
@@ -165,6 +185,22 @@ def parse(text):
     return {'places': places, 'views': views}
 
 
+READY = os.path.join(ROOT, 'story', 'ready-places.txt')      # the furnished rooms any film may ask for by name
+
+
+def ready(name, n=0):
+    """([pieces], colours) of a ready room: its plan in story/ready-places.txt (`ready: office` under a film's ## plan)."""
+    if 'ready' not in _READY:
+        with open(READY, encoding='utf-8') as f:
+            _READY['ready'] = parse(f.read())['places']
+    rooms = {k.replace('-', ' '): v for k, v in _READY['ready'].items()}
+    if name not in rooms:
+        raise DescriptionError(f'line {n}: no ready room called "{name}" (there are: {", ".join(rooms)})')
+    r = rooms[name]
+    return [dict(it, raw=dict(it['raw']), line=n) for it in r['plan']['items']], r['colours']
+
+
+_READY = {}
 GENERIC = {'x', 'z', 'depth', 'at', 'detail', 'seed', 'look', 'layer', 'on'}   # words every piece takes
 # on NAME: the piece is drawn on, or stands in front of, the piece called NAME in the same view (a window in a tower,
 # a Bible on the ledge): their overlap is meant (rule 83). Checked: NAME must be a piece in that view.
@@ -287,7 +323,7 @@ class Piece:
         self.ref = look.get('ref', self.kind['ref'])
         self.k = 1.0                                  # a piece with no trim (ref None) keeps the house's lines
         if self.d0 is not None and self.ref:
-            self.k = self.L.ppm(self.d0) * self.detail / self.ref
+            self.k = self.L.ppm(self.d0 or .01) * self.detail / self.ref
             if abs(self.k - 1.0) < 1e-3:
                 self.k = 1.0                          # within 0.1% of its drawn size: as drawn (no visible change)
         if 'at' in raw:
@@ -297,6 +333,8 @@ class Piece:
         else:
             self.x0, self.x1 = _range(raw['x']) if 'x' in raw else (0.0, 0.0)
             self.z0, self.z1 = _range(raw['z']) if 'z' in raw else (0.0, 0.0)
+        if self.kind.get('size'):
+            self._stand(raw)
         c = view['camera']
         # a turned camera (at X D, facing A): a kind marked plan=True is written in the PLAN's metres and turned into
         # the camera's here; every other piece stays in the camera's own frame. No turn: the plan is the camera's.
@@ -313,6 +351,27 @@ class Piece:
             self.ox, self.oy = 0.0, 0.0
         self.args = self._args()
         self._raw_seen = repr(sorted(self.it['raw'].items()))
+
+    def _stand(self, raw):
+        """A kind with a real size (places_furniture), placed by the middle of its foot and the way it faces: its box on the
+        plan comes from that size, so the painter's order, the people and the checks all know where it really is. A wall
+        piece's `depth` (or its x, on a side wall) is the wall itself; it stands out from it into the room."""
+        if 'at' not in raw:
+            raise DescriptionError(f'line {self.it["line"]}: {self.it["kind"]} is placed by its middle: at X Z, depth D')
+        self.real = tuple(float(raw.get(k, v)) for k, v in zip(('wide', 'deep', 'high'), self.kind['size']))
+        way = raw.get('faces', 'us')
+        if way not in FACES:
+            raise DescriptionError(f'line {self.it["line"]}: faces {way}: say us, away, left or right')
+        self.ang = math.radians(FACES[way] + float(raw.get('turn', 0)))
+        self.mid = (self.x0, self.d0, self.z0)
+        w, dp, h = self.real
+        s, c = math.sin(self.ang), math.cos(self.ang)
+        back = 0.0 if self.kind.get('wall') else dp / 2
+        q = [(u * c + v * s, -u * s + v * c) for u in (-w / 2, w / 2) for v in (back - dp, back)]
+        x, d = self.x0, self.d0
+        self.x0, self.x1 = x + min(a for a, _ in q), x + max(a for a, _ in q)
+        self.d0, self.d1 = d + min(b for _, b in q), d + max(b for _, b in q)
+        self.z1 = self.z0 + h
 
     def fresh(self):
         """Coplifting chat 7 (Sam: the robber's bottle "suddenly appears in his hand ... not one of the objects
@@ -373,7 +432,7 @@ class Piece:
 
     def M(self, m):
         """A length in metres at the piece's depth, in its own units."""
-        return round(m * self.L.ppm(self.d0) / self.k, 6)
+        return round(m * self.L.ppm(self.d0 or .01) / self.k, 6)
 
     def _args(self):
         kind, raw = self.kind, self.it['raw']
@@ -411,9 +470,9 @@ class Piece:
             if isinstance(v, str) and kind['params'].get(k) == 'c':
                 a[k] = colour(v, self.words)
         a['seed'] = int(raw['seed']) if 'seed' in raw else a.get('seed', 0)
-        a['w'] = round((self.x1 - self.x0) * self.L.ppm(self.d0) / self.k, 6) if self.d0 is not None else 0.0
-        a['h'] = round((self.z1 - self.z0) * self.L.ppm(self.d0) / self.k, 6) if self.d0 is not None else 0.0
-        a['ppm'] = round(self.L.ppm(self.d0) / self.k, 6) if self.d0 is not None else 1.0
+        a['w'] = round((self.x1 - self.x0) * self.L.ppm(self.d0 or .01) / self.k, 6) if self.d0 is not None else 0.0
+        a['h'] = round((self.z1 - self.z0) * self.L.ppm(self.d0 or .01) / self.k, 6) if self.d0 is not None else 0.0
+        a['ppm'] = round(self.L.ppm(self.d0 or .01) / self.k, 6) if self.d0 is not None else 1.0
         a['piece'] = self
         return a
 
@@ -431,6 +490,9 @@ class Piece:
             return (self.ox + bx0 * self.k, self.oy + by0 * self.k, self.ox + bx1 * self.k, self.oy + by1 * self.k)
         a, b = self.L.p(self.x0, self.d0, self.z1), self.L.p(self.x1, self.d0, self.z0)
         return (a[0], a[1], b[0], b[1])
+
+
+FACES = {'us': 0, 'left': 90, 'away': 180, 'right': 270}     # which way a piece's front looks -> the way whoever faces it looks
 
 
 def pieces(desc, view):
@@ -498,12 +560,17 @@ def turned_order(ps, actors=()):
         for j in range(i + 1, n):
             s = _behind(boxes[i], boxes[j], o)
             ri, rj = kinds[i] in _ROOMS, kinds[j] in _ROOMS
-            if ri != rj and _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j]):
+            if ri != rj and (kinds[i if ri else j] in _GROUND or _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j])):
                 s = 1 if ri else -1                    # Coplifting chat 4: a room before what stands in it (a sign
             oi, oj = kinds[i] in _OPENINGS, kinds[j] in _OPENINGS
             if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
                 s = 1 if oj else -1                                    # an opening over the wall it is cut in
-            if s == 0 and kinds[i] not in ('plan room', 'room') and kinds[j] not in ('plan room', 'room'):
+            fi, fj = kinds[i] in _LAID, kinds[j] in _LAID
+            if fi != fj and not ri and not rj and not _apart(boxes[i], boxes[j], 0.02):
+                s = 1 if fi else -1                                    # a rug before whatever stands on it
+            if s == 0 and not ri and not rj and 'size' in PK(ps, i) and 'size' in PK(ps, j):
+                s = _nudged(boxes[i], boxes[j], o)                     # a chair tucked a little under its desk: parted by
+            if s == 0 and not ri and not rj:                           # the plane they overlap least across
                 if _apart(boxes[i], boxes[j]):
                     continue                                           # parted, but neither can cover the other
             a, b = (i, j) if s >= 0 else (j, i)                        # no plane: the file's order
@@ -535,7 +602,27 @@ def turned_order(ps, actors=()):
     return [(keys[q], ps[i]) for q, i in enumerate(out)]
 
 
-_ROOMS = {'plan room', 'room'}
+def PK(ps, i):
+    """The kind of piece i (nothing for a person, who comes after the pieces)."""
+    return ps[i].kind if i < len(ps) else {}
+
+
+def _nudged(a, b, o, most=.3):
+    """_behind for two pieces of furniture that overlap a little on the plan (under `most` m on some axis across the floor)."""
+    k = min((0, 2), key=lambda k: min(a[2 * k + 1], b[2 * k + 1]) - max(a[2 * k], b[2 * k]))
+    over = min(a[2 * k + 1], b[2 * k + 1]) - max(a[2 * k], b[2 * k])
+    if not 0 <= over <= most:
+        return 0
+    a, b = list(a), list(b)
+    m = (min(a[2 * k + 1], b[2 * k + 1]) + max(a[2 * k], b[2 * k])) / 2
+    lo, hi = (a, b) if a[2 * k] + a[2 * k + 1] < b[2 * k] + b[2 * k + 1] else (b, a)
+    lo[2 * k + 1] = hi[2 * k] = m
+    return _behind(a, b, o)
+
+
+_ROOMS = {'plan room', 'room', 'dressed room', 'street'}
+_GROUND = {'street'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
+_LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
 
 
@@ -619,6 +706,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
         todo += [(a[0], 1, k, ('actor', a[1])) for k, a in enumerate(actors)]
         order = [q[3] for q in sorted(todo, key=lambda q: (-q[0], q[1], q[2]))]
     cover.view(v, cam)
+    order = _kept_back(img, key, cam, order) if feed is None and beyond is None and cover.REC[0] is None else order
     for what, it in order:
         if what == 'piece':
             it.fresh()
@@ -634,6 +722,44 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
         p.args['through'] = beyond                    # chat 8: a window on its own layer still shows who is beyond
         with cover.piece(img, p):
             p.draw(img, cam, t)
+
+
+_STILL = {'asked': None, 'pages': {}}      # the set behind everybody, as last drawn: (what it was drawn from) -> its picture
+
+
+def _still(kind):
+    """Whether a kind can never change with time: its drawing never reads `t` (nor a TV's `feed`, nor who is `through` it)."""
+    if 'still' not in kind:
+        c = kind['fn'].__code__
+        lazy = {'t', 'feed', 'through'}
+        import dis
+        reads = {i.argval for i in dis.get_instructions(c) if i.opname.startswith('LOAD') and isinstance(i.argval, str)} | {q for q in c.co_consts if isinstance(q, str)}
+        kind['still'] = not c.co_freevars and not (reads | set(c.co_cellvars)) & lazy
+    return kind['still']
+
+
+def _kept_back(img, key, cam, order):
+    """Places and props job, 24 Dec: the pieces behind the first person are drawn once for as long as the camera stands still, then laid down as a picture (a talking shot drew its
+    whole room again for every mouth). Returns what is left to draw. Only pieces that cannot move, on an empty page; the settings of each piece are part of what is compared."""
+    n = 0
+    while n < len(order) and order[n][0] == 'piece' and _still(order[n][1].kind):
+        n += 1
+    if n < 2 or any(a != b for a, b in (img.getextrema() if len(img.getbands()) > 1 else [img.getextrema()])):
+        return order
+    now = (key, cam.z, cam.cx, cam.cy, img.size, img.mode, img.getpixel((0, 0)), tuple(repr(sorted(p.it['raw'].items())) for _, p in order[:n]))
+    if now in _STILL['pages']:
+        img.paste(_STILL['pages'][now])
+        return order[n:]
+    if _STILL['asked'] != now:                       # a moving camera asks for a new one each time: kept only when asked for twice
+        _STILL['asked'] = now
+        return order
+    for _, p in order[:n]:
+        p.fresh()
+        p.draw(img, cam, 0.0)
+    if len(_STILL['pages']) > 3:
+        _STILL['pages'].clear()
+    _STILL['pages'][now] = img.copy()
+    return order[n:]
 
 
 def _slot_actors(deep, actors):

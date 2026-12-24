@@ -143,6 +143,16 @@ ALL = tuple(FEELINGS)
 
 # =============================================== the Patriot (eyes only) ============================================
 MASK_SMILE = 0.45        # the cheek's lift per unit of mouth corners, on an eyes-only face (chat 6)
+# His own eye's four numbers, the same as patriots5_cast.py's (copied 24 Dec, so a new film does not load finished films'
+# files to read them). If Sam changes his eyes, change both.
+EYE_REST = 0.0          # his calm eye: no lift, the lid just resting (Patriot Christmas, Sam, 23 Dec: "his default
+#   eyes seem a bit too wide and shocked, keep those moments for his comical expressiveness"; the lift was 0.5, from note 51:
+#   all white round the dot is what reads as shock). Any stress (sp['wide'] from 0.25) lifts the lid clear again.
+EYE_MID = 1.0           # the widest he goes, on stressed words and surprise (x1.55; with the small dot it reads wide,
+#                         not the old saucer: note 51, was 0.55)
+EYE_LOOK = 1.6          # his sideways look reaches the eye's corners as in Patriots 3 (the house moves it 0.38 of the
+#                         half width; the dot is cut to the opening)
+EYE_SLY_LID = 0.3       # Sam, 30 Nov: "a conspiratorial eye narrowing on 'plan' sounds good": sp['sly'] (0..1, eased)
 
 
 def patriot_eye(d):
@@ -151,7 +161,6 @@ def patriot_eye(d):
     chat 6: his top lids come down as the feeling asks (sad, bored, smug ...); his film let them down only for
     hatred or a sly look (Sam's question 1, 3 Dec). Where the lids come down the rest-opening goes, as his sly
     look does (else a heavy lid sits on a stare)."""
-    import patriots5_cast as P5
     d = {**REST, 'lid4': 0.0, **d}                 # his resting lid is up (note 49), not the house 0.08
     # Under the mask the mouth is gone, so a smile has to show in the eyes (chat 6's own look: smug read as bored,
     # proud, hopeful and sincere as his rest). A real smile lifts the cheeks, which push the lower lids up (S1: the
@@ -159,10 +168,10 @@ def patriot_eye(d):
     smile = max(0.0, float(d.get('corners', 0.0) or 0.0)) + 0.6 * max(0.0, float(d.get('smirk', 0.0) or 0.0))
     d['cheek'] = min(0.8, MASK_SMILE * smile)          # the smiling eye (faces.eye 'cheek'): the lower lid arched up
     lid = float(d.get('lid4', 0.0) or 0.0)
-    shut = min(1.0, lid / P5.EYE_SLY_LID)
+    shut = min(1.0, lid / EYE_SLY_LID)
     k = max(0.0, min(1.0, float(d.get('wide', 0.0) or 0.0) / 0.5))     # the feelings' stare tops at 0.5
-    d['wide'] = (P5.EYE_REST + (P5.EYE_MID - P5.EYE_REST) * k) * (1 - shut) + k * P5.EYE_MID * shut
-    d['look'] = float(d.get('look', 0.0) or 0.0) * P5.EYE_LOOK
+    d['wide'] = (EYE_REST + (EYE_MID - EYE_REST) * k) * (1 - shut) + k * EYE_MID * shut
+    d['look'] = float(d.get('look', 0.0) or 0.0) * EYE_LOOK
     return d
 
 

@@ -28,20 +28,3 @@ def draw(d, x, y_neck, s, width, colour=(220, 60, 60)):
         d.line([(x - width / 2, yy), (x + width / 2, yy)], fill=colour, width=1)
         d.text((x + width / 2 - 70, yy - 14), name, fill=colour)
 
-
-def faults(film):
-    out = []
-    for who, edges in getattr(film, 'OUTFIT', {}).items():
-        for edge, y in edges.items():
-            if edge not in RULES:
-                continue
-            mark, (lo, hi) = RULES[edge]
-            off = y - LANDMARKS[mark]
-            if not lo <= off <= hi:
-                out.append(f'{who}: the {edge} is at {y:.0f}, {off:+.0f} from the {mark} ({LANDMARKS[mark]:.0f}); it '
-                           f'should be {lo:+d} to {hi:+d} from it')
-    drawn = getattr(film, 'DRAWN_HEIGHTS', {})
-    for who, real in getattr(film, 'HEIGHTS', {}).items():
-        if who in drawn and abs(drawn[who] - real) > HEIGHTS_OK:
-            out.append(f'{who}: drawn {drawn[who]:.2f} m tall; really about {real:.2f} m')
-    return out

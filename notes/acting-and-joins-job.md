@@ -49,9 +49,17 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 ## Start-up reading (Sam, 24 Dec: "Is there any more unnecessary content ... that you can cut?")
 - This chat began at 45,000 tokens (earlier chats 57,000 to 61,000). A trial with the skills list, the unused helpers and the review and question tools blocked: 21,200 to 11,800 in a bare test chat. Six more app tools and the documents add-on
   were not in the trial. Estimate for a real chat: about 45,000 down to about 30,000; only the next fresh chat proves it.
-- The change is to `.claude/settings.json` permissions.deny (this project only). Sam said yes ("I approve your access to safety settings"); the app's own guard blocked it twice.
+- The change would be to `.claude/settings.json` permissions.deny (this project only). The app's guard blocked it three times; not done, and not to be tried again without Sam's Y to the corrected list below.
+- **Corrected (24 Dec, on Sam's question): the first list was wrong to call everything on it unused.** `general-purpose` is the helper `critique.py` and `propose.py` start; `add_repo` is the rulebook's way to attach the project to a chat without it;
+  Grep and Glob are named in `guides/proposal-route/helper.md`. All off the list. What is left is the app's own (skills, question box, review and chapter tools, Claude Docs, spare helper kinds): nothing in the project calls it, and none of it is ours to delete.
+- Sam, 24 Dec: "if you're picking up on them and we don't use them and they're not useful, then the answer isn't to block them, it's to suggest either deleting them or improving them."
+- **One of ours, built and never switched on:** the light critique helper (`.claude/agents/critic.md`, 11 Nov). `critique.py` still starts the heavy one, waiting for a timing nobody did. Put to Sam: time it and switch, or delete it.
 
 ## Where things stand (24 Dec)
 - Done: the tool, joined to every new film; the guides say so. No kit test added (a new one only on Sam's Y).
-- Waits for Sam: the two joins in Patriot Christmas; the settings change above.
+- Patriot Christmas's two joins: Sam, 24 Dec: "don't do anything with that" (its final is rendering). Left alone; its film files are the same as the ones pictured, so both turns are in it, and he has been told.
+- Done: the Patriot's four eye numbers copied into `source/actingset.py` (Sam's Y): 75 settings identical before and after, and the template film no longer loads finished films' files.
+- Waits for Sam: the corrected start-up list; the light critique helper.
 - Next: the cost of pauses (notes/next-jobs.md). The first new film written as a plan is this tool's real proof.
+- **Leftovers in this job's files (from the remaining-checks chat, 24 Dec; looked: the lines are there), put to Sam to delete:** `handover.py` kept_report_faults and the SEND GATE lines (they look for the body check, now gone); `guides/job-packs.md` lines 67 and 86-87
+  (posegallery for new poses, the framing stop); `acting.py` check, check_gestures, check_list (no caller found; no catch on record).
