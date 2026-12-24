@@ -561,13 +561,14 @@
  },
  "coplifting": {
   "module": "coplifting",
+  "fn": "picture",
   "videos": [
+   "coplifting.mp4",
+   "coplifting-story.jpg",
    "coplifting-rehearsal-grab.mp4",
    "coplifting-rehearsal-glance.mp4",
    "coplifting-rehearsal-work.mp4",
-   "coplifting-rehearsal-walkout.mp4",
-   "coplifting.mp4",
-   "coplifting-story.jpg"
+   "coplifting-rehearsal-walkout.mp4"
   ],
   "save": "e9ea63a72",
   "saves": {
