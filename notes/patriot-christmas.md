@@ -20,6 +20,10 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 - **Known, small:** people overlapping where he shoves (looked: whole, in front); four kit tests out of date before this film; garment_photo_rule a known red. blocks_look never finishes on this film: do not run it. The handover check's NOT READY lines (a camera for each shot, people_at or scene) stand.
 - **For Claude:** every `look` is the picture's (- our left, + our right) whoever is turned which way; `gaze_dy` a share, -1 up to 1 down; a brow's slope: `frown` + pulls the inner end down, - lifts it (his pleading, Santa's worry); `wide` only on comic moments. Every question to Sam also sends a PushNotification.
 
+## Hashtags (24 Dec; checked live, numbers in research/tiktok-posting-research.md section 9)
+Suggested to Sam: #UKPolitics #Satire #UKComedy #BritishHumour #Christmas. Offered as a swap, my pick N: #StopTheBoats (names
+the news story, but gives away his first wish). News tie: Reform's Christmas advert; "Putting Christ Back into Christmas", 12 Dec.
+
 ## Plan extras (rules 24-26, 54, 55)
 
 Unmeasured share: about half (children, a man on a lap, a man shoving through a queue, cloth let fall from two hands have no past cost).

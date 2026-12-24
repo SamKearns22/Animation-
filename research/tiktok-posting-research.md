@@ -111,6 +111,21 @@ more of the way through.
 - What it buys is strangers' first seconds: a video whose strangers swipe early pays for swipes. Check the video's
   average watch, completion and retention curve in TikTok Studio first.
 
+## 9. Live hashtag check (24 Dec 2026, The Patriot Christmas Special)
+- **How to get live numbers (works from the cloud, free):** fetch `https://www.tiktok.com/tag/NAME` with the TinyFish fetch
+  tool (`include_selectors ["h1"]`, `ttl 0`, five at a time); the description gives "264K posts". A blank description means
+  it loaded too fast: ask again. **Top posts and the tags they carry:** Firecrawl `scrapecreators tiktok/search-videos`,
+  1 credit a search (region GB, `date_posted` this-week); a keyword match, not a full ranking.
+- **Posts per tag, 24 Dec:** satire 2.3M, ukcomedy 1.4M, christmaseve 1.1M, christmas2026 762K, patriot 513K, britishhumour
+  411K, christisking 317K, ukpolitics 264K, britishcomedy 156K, politicalsatire 125K, fatherchristmas 57K, farright 31K,
+  grotto 29K, britishpolitics 28K, christmascomedy 27K, farage 22K, ukchristmas 16K, stoptheboats 13K, santasgrotto 6.4K,
+  christmasadvert 4.3K, smallboats 3.7K, britishpatriot 1.1K. TikTok says it can't find #tommyrobinson. Would not load:
+  christmas, nigelfarage, reform, reformuk, restorebritain, politicstiktok.
+- **Top posts (16 searches):** a scripted Tory MP sketch, 271K views, #ukcomedy #satire #ukpolitics; Christmas comedy at 264K
+  (#britishhumour #christmas) and 204K (#ukcomedy #christmas); a political joke at 158K (#britishhumour #ukpolitics #stoptheboats).
+- **Wrong crowd:** #santasgrotto is parents reviewing days out; #fatherchristmas is Santa calls for children; #patriot is
+  mostly real supporters. High views next to a tag do not prove the tag caused them.
+
 ## Sources
 - TikTok Newsroom: https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you
 - TikTok Community Guidelines, For You feed eligibility (UK): https://www.tiktok.com/safety/en-GB/policies-and-engagement/fyf-standards
