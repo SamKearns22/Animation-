@@ -51,7 +51,7 @@ finder, one loudness. At the send: the paper look, flat 2D, and the render's own
 - **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
   (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
-- **Tests:** `python3 source/kittests.py` (5 tests) after a change to seated legs, head moves or the finder.
+- **Tests:** `python3 source/kittests.py` (3 tests) after a change to the old seated body, the crowd on its bench or the cost listing.
 - **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
   figure, a clip, an empty or crowded corner shows only in motion).
 

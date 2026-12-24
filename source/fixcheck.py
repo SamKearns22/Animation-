@@ -6,7 +6,9 @@ Why (the case it was built from): Dumbsday's final went to Sam three times with 
 one or two frames, judged by eye, and sent; the third made Rogers' chin WORSE. Nothing measured the fault itself
 before and after, on every frame where it could show.
 
-The rule, for every visual note and every picture-check flag in every film:
+Used by the case (Sam, 24 Dec): every fix is compared before and after at the exact moments he saw the fault. A note is recorded HERE only when
+it earns a detector: a fix has already failed once, the fault is too small or too brief for the eye, or the same detector will serve other films.
+A note with none recorded prints nothing. For one that is recorded:
   1. When the note is taken, it becomes a NOTE here: Sam's words, who, the frames where he saw it, the whole range of
      frames where it could show (every shot that person is in with that pose), and a DETECTOR: a runnable test that
      finds that fault in a frame. Detectors are kinds (DETECTORS below); a note no measurement can yet find gets the
@@ -699,11 +701,10 @@ def send_faults(path):
         return []
     base = os.path.basename(path)
     out = []
-    for f in sorted(os.listdir(DATA)) if os.path.isdir(DATA) else []:
-        film = f[:-5]
-        if f.endswith('.json') and base.startswith(film):
-            lines, _ = status_lines(film)
-            out += [ln for ln in lines if 'FAIL' in ln]
+    films = [f[:-5] for f in os.listdir(DATA) if f.endswith('.json') and base.startswith(f[:-5])] if os.path.isdir(DATA) else []
+    for film in sorted(films, key=len)[-1:]:       # the longest name: a 'dumbsday-v2' video is not Dumbsday's
+        lines, _ = status_lines(film)
+        out += [ln for ln in lines if 'FAIL' in ln]
     return out
 
 

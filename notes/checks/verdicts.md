@@ -42,7 +42,8 @@ Everything named "out" is in git at 49bdd4c. "No record": nothing written down e
 | `voices` script, subtitle, bleep and mouth checks | Coplifting 31 lines, none real on record | OUT; measuring takes and finding doubles stays |
 | `staging.gate`, `render_gate`; `rough.gate_faults`; `garmentcheck.faults`, `send_faults` | nothing ran them | OUT; the framings sheet, rough sheet and clothes-beside-photo stay |
 | `bob3d.faults`, `hair3d.faults`, `huang_hair3d.faults`, `houseline.faults`, `landmarks.faults`, `costline.faults`, `paperlook.faults`, `placed.frame_camera_fault`, `flat2d.film_faults`, `unison.named_faults`, `figure.check_apart`, `views_d.bent_neck_fault`, `cover` text ones | nothing called them | OUT |
-| Kit test `body_check_back_view` | went with the body check | OUT (5 tests left) |
+| Kit test `body_check_back_view` | went with the body check | OUT |
+| Kit tests `early_move_size`, `finder_reaches_shared_nod` | one real catch each. The first runs on Open Wounds' live code, which leaves today, and measures old-kit heads only; the second tests a finder being rebuilt and measured on 100 real questions | OUT (3 tests left) |
 
 ## Judged OUT, still in the files (not cut: other steps in the same files still name them; nothing runs them on a new film)
 `audit.run` and `check` (collisions, pop-ins), `kitchecks`, `handcheck`, `castsheet` build and front/three-quarter match (526 lines, none recorded real, last run 7 Dec), `clipcheck` solids, movement,
