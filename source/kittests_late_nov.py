@@ -81,7 +81,7 @@ def takes_cleaned_and_registered():
     mossad_audio.line is told when its check reads a raw file."""
     import takes
     ok = takes._test()
-    ok = ok and takes.plays_shared_loader([os.path.join(HERE, 'satire_template.py')]) and \
+    ok = ok and takes.plays_shared_loader([os.path.join(HERE, 'film_plan.py')]) and \
         not takes.plays_shared_loader([os.path.join(HERE, 'milburn.py')])
     return ok, 'cleaned, registered; the template plays the shared loader, Milburn does not'
 

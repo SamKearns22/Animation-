@@ -1,0 +1,35 @@
+# The engine's proof scene: people file, places file and this plan alone. No recording: stand-in times.
+line 1 Clive: Priya, this is Dale. He starts today. | at 1.9, takes 2.2
+line 2 Priya: Lovely. Can he start by leaving? | after 0.5, takes 2.0
+line 3 Dale: I walked all the way in. | after 0.6, takes 1.7
+
+## shot room: to line 2 -0.15
+view: office
+people: Clive, Priya, Dale
+camera: view
+Clive: at -0.62 3.75, faces us
+Priya: at 0.56 3.75, faces us
+Priya sits: 0.44 on a chair
+Priya arms: lap
+Priya face: bored
+Clive looks: at Dale | at Priya from "Priya" -0.2 | at Dale from "Dale"
+Priya looks: down | at Dale from 1.2
+Dale: at -1.5 3.35, faces Priya
+Dale walks: from -1.5 3.35 to -0.14 3.35, by 2.2
+Dale holds: L mug
+Clive face: calm | proud from "Dale"
+Clive hand L: on Dale by "Dale" +0.1
+
+## shot Priya: to line 3 -0.2
+people: Priya
+camera: chest Priya | face Priya from "leaving" -0.3 over 0.7
+Priya arms: R chin by "Lovely"
+Priya face: smug clear from "Can"
+
+## shot Dale: to end +1.1
+people: Clive, Dale
+camera: chest Dale
+Clive hand L: rest
+Dale: at -0.14 3.35, faces us
+Dale looks: at Priya | us from "in" +0.3
+Dale face: hopeful | sad from "in"

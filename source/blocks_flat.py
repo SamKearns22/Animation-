@@ -1431,6 +1431,11 @@ def _arm(S, G, sd):
         _armhole(S, G, Sh, path, rr, hide, hang)
     if s.get('short') and crook:
         S.im[fm] = bare_
+    if hide is not None and hang > 0 and not s.get('short') and not own and not _kit(s, 'arm') and not G['side'] and _turn(Sh, E, Wr) > 80 and fa[1] > .45:
+        i_ = int(np.argmin(np.linalg.norm(path - E, axis=1)))            # from the crook of the elbow on; no line across it
+        d_, w_, h_ = B.unit(path[i_ + 1] - path[i_]), rr[i_] - 1.2 * S.lw / S.px, 3. * S.lw / S.px
+        n_ = np.array([-d_[1], d_[0]])
+        S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([path[i_] + n_ * w_ - d_ * h_, path[i_] - n_ * w_ - d_ * h_, path[i_] - n_ * w_ + d_ * h_, path[i_] + n_ * w_ + d_ * h_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
@@ -1700,6 +1705,10 @@ def _head(S, G):
         fx = X * np.sign(wrap(yaw)) if not facing else 60 + 0 * X
         fore[Y > np.interp(fx, [-60, 40], [F.P.get('skull_to', 112) - 6, F.y1 + 1])] = 0
     head = (cv2.dilate(fore, e) > 0) & ~behind
+    _w0, _h0 = np.nonzero(head.any(0))[0], np.nonzero((head & ~np.isin(N, (BF.HAIR, BF.HAIRIN))).any(1))[0]
+    if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
+        o_ = S.pt(np.zeros(2))
+        G['head_box'] = tuple(float(q) / S.px for q in (x0 + _w0[0] - o_[0], o_[1] - y0 - _h0[-1] - 1, x0 + _w0[-1] + 1 - o_[0], o_[1] - y0 - np.nonzero(head.any(1))[0][0]))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit:
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
