@@ -2309,79 +2309,80 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 3.74,
+   "cost": 4.12,
    "src": "estimate",
    "sid": "session_01GznaASdC9XeYq3WcZPZLFW",
    "effort": "high",
-   "steps": 128,
-   "hist_k": 309,
+   "steps": 143,
+   "hist_k": 345,
    "kinds": {
-    "tool search": 31.4,
-    "whole-file .py read": 1.3,
+    "tool search": 31.2,
+    "whole-file .py read": 1.2,
     "page.py": 0.7,
     "routine": 0.1,
-    "renders": 4.8,
-    "pictures": 4.5,
-    "running checks and tools": 3.9,
-    "small shell commands (listing, moving, copying)": 0.3,
+    "renders": 4.9,
+    "pictures": 4.4,
+    "running checks and tools": 3.5,
+    "small shell commands (listing, moving, copying)": 0.4,
     "reading chat records": 0.2,
-    "edit results": 2.7,
-    "Claude's words (thinking and writing)": 31.3,
-    "start-up reading": 13.6,
-    "messages and reminders": 5.2
+    "edit results": 2.5,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 31.5,
+    "start-up reading": 13.5,
+    "messages and reminders": 5.8
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 135,
+    "tool search": 147,
     "whole-file .py read": 6,
     "page.py": 1,
     "routine": 1,
-    "renders": 16,
+    "renders": 18,
     "pictures": 26,
-    "other": 8
+    "other": 11
    },
    "split": {
-    "usd": 13.6824,
-    "total": 13.6824,
+    "usd": 15.0907,
+    "total": 15.0907,
     "floor_k": 61,
     "blocks": {
-     "new writes": 31.6,
-     "Claude's words": 27.1,
-     "carried history": 23.8,
-     "start-up floor": 17.5
+     "new writes": 30.5,
+     "Claude's words": 26.2,
+     "carried history": 26.1,
+     "start-up floor": 17.1
     },
     "origins": {
-     "Claude's words": 40.2,
-     "result: tool search": 26.5,
-     "start-up floor": 17.5,
-     "messages and reminders": 6.7,
-     "result: pictures": 3.5,
-     "result: other": 2.4,
+     "Claude's words": 39.8,
+     "result: tool search": 26.7,
+     "start-up floor": 17.1,
+     "messages and reminders": 7.3,
+     "result: pictures": 3.6,
+     "result: other": 2.3,
      "result: renders": 1.3,
-     "Claude's edits": 1.2,
-     "result: whole-file .py read": 0.6,
-     "result: page.py": 0.2
+     "Claude's edits": 1.1,
+     "result: whole-file .py read": 0.5,
+     "result: page.py": 0.1
     },
     "named": {
-     "writing code": 20.9,
-     "start-up reading (rules, tools, first files)": 17.5,
-     "reading kit code": 16.3,
-     "thinking": 12.8,
-     "running checks and tools": 6.6,
-     "our hooks (start-up, checks after each step)": 5.9,
-     "commands": 5.6,
-     "looking at pictures": 3.5,
-     "reading notes": 3.0,
+     "writing code": 19.7,
+     "start-up reading (rules, tools, first files)": 17.1,
+     "reading kit code": 16.5,
+     "thinking": 12.4,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "running checks and tools": 6.4,
+     "commands": 5.9,
+     "looking at pictures": 3.6,
+     "reading notes": 2.8,
      "renders": 2.4,
-     "writing notes": 1.4,
+     "writing notes": 2.0,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "messages to Sam": 0.9,
      "start-up and handover tools": 0.9,
-     "small shell commands (listing, moving, copying)": 0.9,
-     "messages to Sam": 0.8,
-     "the app's notices and reminders": 0.6,
-     "reading guides": 0.3,
+     "the app's notices and reminders": 0.7,
      "reading chat records": 0.3,
+     "reading guides": 0.3,
      "git and saving": 0.3,
-     "background-job notices": 0.1
+     "background-job notices": 0.2
     },
     "leftover": 0.0
    },
@@ -2451,7 +2452,7 @@
       0.0024
      ]
     ],
-    "base_pct": 10.2
+    "base_pct": 10.4
    },
    "search": {
     "show": 1,
@@ -2461,16 +2462,16 @@
      "after show": 0
     },
     "other": {
-     "other": 21,
+     "other": 23,
      "shared:handover.py": 1,
-     "film notes": 8,
-     "shared:film_engine.py": 7,
+     "film notes": 9,
+     "shared:film_engine.py": 9,
      "shared:satire_template.py": 4,
      "shared:blocks_people.py": 3,
      "shared:blocks_look.py": 3,
      "shared:cover.py": 3,
-     "shared:prevents.py": 3,
-     "guides": 1,
+     "shared:prevents.py": 4,
+     "guides": 2,
      "shared:places.py": 8,
      "shared:dumbsday_v2_flat.py": 2,
      "shared:blocks_poses.py": 2,
@@ -2483,8 +2484,8 @@
      "shared:blocks_flat.py": 11,
      "shared:film_plan.py": 16,
      "shared:notesteps.py": 4,
-     "shared:engine_proof.py": 7,
-     "shared:kittests.py": 7,
+     "shared:engine_proof.py": 8,
+     "shared:kittests.py": 10,
      "shared:kittests_walk.py": 1,
      "shared:kittests_engine.py": 4,
      "shared:clipstamp.py": 2,
@@ -2495,7 +2496,8 @@
      "shared:world.py": 3,
      "shared:ledger.py": 1,
      "shared:toolhealth.py": 2,
-     "shared:kittests_clipping.py": 1
+     "shared:kittests_clipping.py": 1,
+     "shared:quickrender.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -3714,6 +3716,114 @@
       "^real",
       "",
       398
+     ],
+     [
+      193,
+      "other",
+      "other",
+      "",
+      "^ *$",
+      "",
+      6059
+     ],
+     [
+      194,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      782
+     ],
+     [
+      195,
+      "other",
+      "other",
+      "",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      1065
+     ],
+     [
+      196,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kitmarks.py source/prevents.py notes/cost-cutting-job.",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      611
+     ],
+     [
+      198,
+      "other",
+      "shared:prevents.py",
+      "source/prevents.py source/ledger.py notes/ledger/meter.tsv",
+      "FAIL\\|passed\\|kittests:",
+      "",
+      717
+     ],
+     [
+      199,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "conflict",
+      "",
+      956
+     ],
+     [
+      200,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/satire_template.py source/world.py source/cover.py ",
+      "Ledger\\|Meter\\|message saved",
+      "",
+      18169
+     ],
+     [
+      202,
+      "other",
+      "shared:quickrender.py",
+      "source/quickrender.py",
+      "cd /home/user/Animation-; sed -n 50,258p source/quickrender.py | cut -c1-230 # a",
+      "",
+      9203
+     ],
+     [
+      203,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/kittests_clipping.py source/kittests_late_nov.py so",
+      "def _prints",
+      "",
+      4472
+     ],
+     [
+      205,
+      "other",
+      "shared:engine_proof.py",
+      "story/engine-proof-plan.txt source/engine_proof.py guides/project-map.md",
+      "^real",
+      "",
+      782
+     ],
+     [
+      206,
+      "other",
+      "film notes",
+      "story/engine-proof-plan.txt",
+      "TIME\\|^real\\|clipping check",
+      "",
+      1405
+     ],
+     [
+      207,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_clipping.py",
+      "^def ",
+      "",
+      762
      ]
     ]
    },
