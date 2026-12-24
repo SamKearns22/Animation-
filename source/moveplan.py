@@ -533,23 +533,6 @@ def _words(s):
     return {w for w in re.findall(r'[a-z]{4,}', s.lower())}
 
 
-def plan_faults(film, notes_text, started=None):
-    """Rule 102: each NEW move row in the notes' plan table ("NEW move" in its row) needs a numbers plan recorded
-    (record()) whose name shares a word with the row's first cell. Films begun before STARTED are not asked."""
-    if started is not None and started < STARTED:
-        return []
-    have = [_words(k) for k in planned(film)]
-    out = []
-    for ln in notes_text.splitlines():
-        if not ln.startswith('|') or 'new move' not in ln.lower():
-            continue
-        first = ln.strip('|').split('|')[0].strip()
-        if not any(_words(first) & h for h in have):
-            out.append(f'NEW move with no numbers plan: "{first[:70]}" (rule 102: source/moveplan.py, the order '
-                       'of work in its MAP; record() when planned)')
-    return out
-
-
 # ---------------------------------------------------------------------------------------------- demo
 def demo():
     """A made-up shelf: 12 items along 2.4 m, a reach of 0.55 m, a low shelf seen only from close in."""

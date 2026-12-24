@@ -485,7 +485,7 @@ def caught_column(notes_path):
             cells = [c.strip().lower() for c in ln.strip().strip('|').split('|')]
             if cells and cells[0] == '#':
                 for i, c in enumerate(cells):
-                    if 'should have caught' in c:
+                    if 'let it through' in c or 'should have caught' in c:      # (films before 24 Dec: the old heading)
                         return i
     return 5
 
@@ -532,12 +532,12 @@ def table_faults(tr, film, old=None, path=None):
             tag = f'note {note}' if note else t[11:16]
             if not ln or ln == 'no words':
                 faults.append(f'STOP: NO NOTES ROW {tag}: "{a[:90]}" (add its row to the "## Notes" table of '
-                              f'notes/{film}.md: should have caught, given before; Vetoed lessons fix 4)')
+                              f'notes/{film}.md: the tool that let it through, given before; Vetoed lessons fix 4)')
                 continue
             cells = by_line.get(ln) or by_norm.get(_norm(ln), [])
             caught = cells[ci] if len(cells) > ci else ''
             if not caught or not GIVEN.search(ln):
-                faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "should have caught" and "new kind" / '
+                faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "tool that let it through" and "new kind" / '
                               '"seen before" / "choice" (given before?)')
     return faults
 
@@ -708,14 +708,6 @@ def end_stamp(rec, stops=()):
 
 
 # ------------------------------------------------------------------ named-lines changes 3 and 4 (Sam's Y, 23 Nov)
-CHECK_FIX = re.compile(   # a check's input or a check itself, written in one film's code (learn.md: 10 in 3 films)
-    r'^\s*def (scene|solids\w*|layers|draw_order|cam_for|audits|checks|mouths_seen|movers|effect_points|LINE_SUBJECTS|'
-    r'\w+_faults|\w+_check)\(|^\s*(SET_FEET|PROP_SIZES|OUTFIT|JOKE_PROPS|EFFECTS)\s*=|_voice\s*=|_stretches\s*=|'
-    r'\b(humancheck|HC|clipcheck|audit|voices|viewchecks|kitchecks)\.\w*(check|faults|solid\w*)\(')
-KITREDS = os.path.join(ROOT, 'notes', 'logs', 'kittest-reds.log')
-KITLOG = os.path.join(ROOT, 'notes', 'logs', 'kittests-last.log')
-
-
 def _film_prefixes():
     """Each film's code-file prefixes: its name (grand_theft_autism) and its initials (gta), from its notes file."""
     out = {}
@@ -730,95 +722,6 @@ def _film_prefixes():
         if len(parts) >= 2:
             out[''.join(w[0] for w in parts)] = n
     return out
-
-
-def film_check_fixes(diff):
-    """[(file, film, line)]: added lines of a unified diff that write a check's input or a check in one film's code."""
-    pre, out, cur = _film_prefixes(), [], None
-    for ln in diff.splitlines():
-        if ln.startswith('+++ '):
-            f = ln[4:].strip()
-            f = f[2:] if f.startswith('b/') else f
-            stem = os.path.basename(f)[:-3] if f.startswith('source/') and f.endswith('.py') else None
-            cur = None
-            if stem:
-                for k in sorted(pre, key=len, reverse=True):
-                    if stem == k or stem.startswith(k + '_'):
-                        cur = (f, pre[k])
-                        break
-        elif cur and ln.startswith('+') and not ln.startswith('+++') and CHECK_FIX.search(ln[1:]):
-            out.append((cur[0], cur[1], ln[1:].strip()[:100]))
-    return out
-
-
-def _keep_notes(film):
-    """The film's notes file, live or archived (a finished film's code can still be changed), or None."""
-    for p in (os.path.join(ROOT, 'notes', f'{film}.md'), os.path.join(ROOT, 'notes', 'archive', f'{film}.md'),
-              os.path.join(ROOT, 'notes', 'archive', f'{film}-notes.md')):
-        if os.path.exists(p):
-            return p
-    return None
-
-
-
-
-def _since_last_end():
-    """The time of the last handover end by another chat (shared_faults' window), else '1 day ago'."""
-    ends = os.path.join(ROOT, 'notes', 'logs', 'handover-end.log')
-    me = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').split('_')[-1]
-    prev = [ln.split('\t')[0] for ln in (open(ends, encoding='utf-8') if os.path.exists(ends) else [])
-            if ln.strip() and ln.split('\t')[-1].strip() != me]
-    return prev[-1] if prev else '1 day ago'
-
-
-def _edited_source(since):
-    """source/*.py files THIS chat changed since then: its own commits (the Claude-Session line names the chat; work
-    merged in from other chats is theirs) and what is not yet committed."""
-    me = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').split('_')[-1]
-    git = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True).stdout
-    names_ = git('diff', '--name-only', 'HEAD', '--', 'source/').split()
-    names_ += git('ls-files', '--others', '--exclude-standard', '--', 'source/').split()
-    if me:
-        for blk in git('log', f'--since={since}', '--no-merges', '--name-only',
-                       '--format=@@%(trailers:key=Claude-Session,valueonly,separator=)').split('@@')[1:]:
-            head, _, body = blk.partition('\n')
-            if head.strip().endswith(me):
-                names_ += body.split()
-    return sorted({os.path.basename(f) for f in names_ if re.fullmatch(r'source/[^/]+\.py', f)})
-
-
-REACH_FREE = {'kittests.py'} | {f for f in os.listdir(os.path.join(ROOT, 'source')) if f.startswith('kittests_')}  # a round adds its test here
-
-
-
-
-def _kit_stale():
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import kitstamps
-    st, secs = kitstamps.stale(kitstamps.test_names())
-    return st, kitstamps.estimate(st, secs)
-
-
-def _kit_run(names, kitlog):
-    """Run only these kit tests now, on this chat's final code; the result to kitlog. False when it could not finish."""
-    with open(kitlog, 'w') as f:
-        try:
-            subprocess.run([sys.executable, os.path.join(ROOT, 'source', 'kittests.py'), '--names', ','.join(names)],
-                           stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2400)
-        except subprocess.TimeoutExpired:
-            return False
-    return True
-
-
-def _kit_busy():
-    return subprocess.run(['pgrep', '-f', 'source/kittests.py'], capture_output=True).returncode == 0
-
-
-
-
-CASTSTAMPS = os.path.join(ROOT, 'notes', 'logs', 'castsheet-stamps.tsv')   # B5: a clean cast's files, stamped
-
-
 
 
 def _safe(name, fn):
@@ -874,53 +777,6 @@ class _NoFilm(Exception):
 
 
 
-
-
-
-FLOOR_K = 90          # R16 C1 (Sam's Y, 29 Nov): a chat's start-up reading, k tokens; 93-98k with every add-on on
-FLOOR_DENY = ('mcp__193aa71a-e1ba-4374-927d-ae293678fa1e', 'mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c')
-
-
-def floor_faults(rec=None, floor_k=None, settings=None):
-    """R16 C1: the two add-ons no film uses (a web fetcher and a documents tool) are blocked in this project only
-    (.claude/settings.json permissions.deny; Sam keeps them elsewhere in the app). A FLOOR line when the block is gone,
-    or when this chat's start-up reading is over FLOOR_K (an add-on came back, perhaps under a new name)."""
-    out = []
-    settings = settings or os.path.join(ROOT, '.claude', 'settings.json')
-    try:
-        deny = json.load(open(settings, encoding='utf-8')).get('permissions', {}).get('deny', [])
-    except Exception:
-        deny = []
-    miss = [d for d in FLOOR_DENY if d not in deny]
-    if miss:
-        out.append(f'FLOOR: the project block on unused add-ons is missing ({", ".join(miss)}) in .claude/settings.json (R16 C1)')
-    if floor_k is None and rec and os.path.exists(rec):
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import stepcost
-        floor_k = (stepcost.start(rec) or {}).get('floor_k')
-    if floor_k and floor_k > FLOOR_K:
-        out.append(f'FLOOR: this chat started on {floor_k}k tokens of reading (limit {FLOOR_K}k): an add-on is back '
-                   '(it may have a new name): list the mcp__ names in the start-up and add them to the project deny list')
-    return out
-
-
-
-
-
-
-
-
-
-
-def freeze_faults():
-    """One route to the kit (Sam's Y, 20 Nov): old-film files loaded, steps swapped and the like may never rise;
-    every finished film keeps its bookmark (source/freeze.py)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import freeze
-    try:
-        return freeze.count_faults() + freeze.bookmark_faults()
-    except Exception as e:
-        return [f'FREEZE: the count could not be made ({e}); run python3 source/freeze.py count']
 
 
 
@@ -1172,11 +1028,6 @@ def main(argv):
         if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
             import catalogue                                            # a film's new build with no kit list row
             checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
-        if film and os.path.exists(os.path.join(ROOT, 'source', film.replace('-', '_') + '.py')) and \
-                os.path.exists(os.path.join(ROOT, 'notes', film + '.md')):   # a film being built: is every check
-            import ready                                                    # filled in at this stage? (advice,
-            checks.append(('ready', lambda: [x for x in ready.card(film.replace('-', '_'))   # rule 93; Sam, 17 Dec)
-                                             if x.startswith('NOT READY')]))
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
         try:                                     # Sam's Y, 23 Dec: a last reading, for when the next chat runs on
@@ -1198,18 +1049,6 @@ def main(argv):
             print(f)
         for f in kept_report_faults(opt('--film')):              # chat 22: a missing report is found first, not at the send
             print(f)
-        try:                                                     # rule 90: the kit tests at a film's first chat only
-            import kitfilm
-            for ln in kitfilm.at_start(opt('--film')):
-                print(ln)
-        except Exception as e:
-            print(f'BROKEN (kitfilm): the start-of-film kit check could not be set up ({e})')
-        try:                                                     # early-warning (Sam's 1, 17 Nov): broken first
-            import watcher
-            for ln in watcher.start_lines():
-                print(ln)
-        except Exception as e:
-            print(f'BROKEN (watcher): the watcher could not run at start ({e})')
         if opt('--film'):                                        # brexit-is-done chats 22-23 (Sam, 26 Nov): the send
             try:                                                 # gate was first asked at send time, two chats late
                 import humancheck
@@ -1290,10 +1129,8 @@ def main(argv):
                   '`python3 source/handover.py end --film FILM` now and settle what it lists before new work')
         if not os.path.exists(p):
             print(f'handover: no saved log for {pos[0]}; list_events kinds ["user"], newest pages only, then `dump`')
-            for f in freeze_faults():
-                print(f)
             return 2
-        return report(_run(turns(p), opt('--film'), opt('--notes')) + freeze_faults(), f'(start, {pos[0][-8:]})')
+        return report(_run(turns(p), opt('--film'), opt('--notes')), f'(start, {pos[0][-8:]})')
     if cmd == 'dump':
         tr = sorted(x for f in pos for x in turns(f))
         return report(_run(tr, opt('--film'), opt('--notes')), '(from list_events)')

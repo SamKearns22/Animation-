@@ -32,9 +32,7 @@ about anything built that never went on a rough.
                                  top the closest look at each person he has seen before; under 75% is red, with the two
                                  pictures side by side
     python3 source/rough.py sent FILM OUT.jpg --delivered --board   after sending the board: records each shot and
-                                 its frames' digest (story/FILM-board-sent.txt) and ends the ledger's "board" stage;
-                                 the pre-flight refuses without it (board_gate: a shot on no board, a shot with nobody
-                                 in it, a board after the first move)
+                                 its frames' digest (story/FILM-board-sent.txt) and ends the ledger's "board" stage
 
 Map: items 40 | the record 85 | people 110 | places 135 | moves (draft clock 170, key times 210, tiles 240) |
      the sheet 310 | the board 420 | the board's record and gate 558 | main 712
@@ -144,17 +142,6 @@ def mark_sent(film, sheet=''):
         for (kind, name), (dg, d) in sorted(rec.items()):
             f.write(f'{kind} {name} {dg} {d}\n')
     return len(have)
-
-
-def gate_faults(film):
-    """The pre-flight's rule 11 line: built things (in the description files) never sent on a rough."""
-    if not any(os.path.exists(_path(film, k)) for k in ('people', 'places', 'moves')):
-        return []
-    left = [f'{k} {n}' for k, n, why in new_items(film)]
-    if not left:
-        return []
-    return [f'{len(left)} new or changed thing(s) never on a rough (rule 11): {", ".join(left[:8])}'
-            f'{" ..." if len(left) > 8 else ""}: python3 source/rough.py sheet {film} OUT.jpg, send it, then `sent`']
 
 
 # ---------------------------------------------------------------------------------------------- people
@@ -648,13 +635,9 @@ def board(film, out, root=ROOT, only=()):
 
 
 # ---------------------------------------------------------------------------------------------- the board's record
-# Rule 11's gate (craft chat 8, 18 Nov). `board` leaves a note beside the picture (OUT.jpg.json: each shot, its cast,
+# Rule 11's record (craft chat 8, 18 Nov). `board` leaves a note beside the picture (OUT.jpg.json: each shot, its cast,
 # a digest of its four frames, the commit drawn from, how many move blocks the film had then); `sent FILM OUT.jpg
-# --delivered --board` copies it into story/FILM-board-sent.txt with the time it reached Sam; the pre-flight's
-# board_gate refuses a film whose shot is on no delivered board, whose shot has nobody in it, or whose first board
-# reached Sam after its first move was written (the earliest commit adding a block to story/FILM-moves.txt, or a
-# board drawn while the film already had blocks). Films begun before the rule keep the old "Composition sheet sent:"
-# line. Not covered: moves written only in a film's code (not in its moves file).
+# --delivered --board` copies it into story/FILM-board-sent.txt with the time it reached Sam.
 RULE_COMMIT = 'fbfe83b9'                            # rule 11 rewritten (Sam's Y, 18 Nov): films older than it keep the old line
 MOVE_BLOCK = r'^## *[a-z0-9_]+: *[a-z0-9_]+'
 
@@ -757,49 +740,6 @@ def _before_rule(film_mod, name, root):
     return os.path.exists(os.path.join(root, 'notes', 'archive', f'{name}.md'))
 
 
-def board_gate(film_mod, name, notes_text='', root=ROOT):
-    """Rule 11's refusals for the pre-flight (empty: go)."""
-    send = (f'python3 source/rough.py board {name} OUT.jpg, send it with SendUserFile, then '
-            f'python3 source/rough.py sent {name} OUT.jpg --delivered --board')
-    boards = board_record(name, root)
-    if not boards:
-        if _before_rule(film_mod, name, root):              # begun before the board: the old line still counts
-            if re.search(r'^\s*[-*]?\s*\**Composition sheet sent\**:\**[ \t]*[^\s(*]', notes_text, re.M | re.I):
-                return []
-            return ['no record of the composition sheet being sent (rule 11, a film begun before the shot board): '
-                    'add "Composition sheet sent: DATE, FILE" to the notes, or ' + send]
-        return [f'no shot board has reached Sam (rule 11): {send}']
-    out = []
-    shots = [n for n, a, b in film_mod.SHOTS if float(b) > float(a)]
-    seen = set().union(*(b['shots'] for b in boards))
-    gone = [n for n in shots if n not in seen]
-    if gone:
-        out.append(f'{len(gone)} shot(s) on no delivered board (rule 11): {", ".join(gone[:8])}'
-                   f'{" ..." if len(gone) > 8 else ""}: draw the board again, send it, then `sent --board`')
-    cast = getattr(film_mod, 'SHOT_CAST', None)
-    if cast is None:
-        out.append('the film has no SHOT_CAST (rule 11): the board must show who is in every shot')
-    else:
-        empty = [n for i, n in enumerate(shots) if not (cast.get(n) or cast.get(i + 1))]   # by name or shot number
-        if empty:
-            out.append(f'{len(empty)} shot(s) with nobody in SHOT_CAST (rule 11): {", ".join(empty[:8])}')
-    first = boards[0]
-    when = datetime.datetime.fromtimestamp(first['delivered']).strftime('%d %b %H:%M')
-    if first['moves']:
-        out.append(f'the first board ({first["file"]}, {when}) was drawn after {first["moves"]} move block(s) were '
-                   'written (rule 11: every shot on the board before any movement is built)')
-    else:
-        fm = first_move(name, root)
-        if fm and fm[0] < first['delivered']:
-            out.append(f'the first move ({fm[1]}, {datetime.datetime.fromtimestamp(fm[0]):%d %b %H:%M}) came before '
-                       f'the first board reached Sam ({when}) (rule 11: the board before any movement)')
-    if not _before_rule(film_mod, name, root):          # lesson staging-stills: a held framing, or a framing note
-        import staging
-        out += [f for f in staging.gate(name, shots, shots, root, notes_text=notes_text or (None if root == ROOT else ''))
-                if ' has never been on ' not in f]          # (those are counted above)
-    return out
-
-
 def _films():
     import acting
     return acting.FILMS
@@ -822,10 +762,6 @@ def main(argv):
               + (f'\nafter SendUserFile has delivered it: python3 source/rough.py sent {film} {out} --delivered --board'
                  if root == ROOT else ''))
         return 0
-    if argv[0] == 'check':
-        f = gate_faults(film)
-        print('\n'.join(f) if f else f'{film}: everything built has been on a rough')
-        return 1 if f else 0
     if argv[0] == 'sent':
         if '--delivered' not in argv:
             print('NOT recorded: add --delivered once SendUserFile has delivered the sheet (a sheet is "sent" only when it arrived).')

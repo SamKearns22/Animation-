@@ -115,23 +115,20 @@ def _left(path):
 
 # ---------------------------------------------------------------------------------------------- what changed
 def _again(i):
-    """Picture i drawn again: is it the one that was kept, dot for dot, with the same body faults?"""
+    """Picture i drawn again: is it the one that was kept, dot for dot?"""
     import film_engine as E
     path = os.path.join(E._JOB['cache'], f'{i:04d}.png')
     try:
         with Image.open(path) as im:
             old = np.asarray(im)
-        with open(path[:-4] + '.body.json') as fh:
-            body = json.load(fh)
     except (OSError, ValueError):
-        old = body = None
+        old = None
     E._frame((i, False))
     if old is None:
         return i, False
     with Image.open(path) as im:
         new = np.asarray(im)
-    with open(path[:-4] + '.body.json') as fh:
-        return i, old.shape == new.shape and bool((old == new).all()) and json.load(fh) == body
+    return i, old.shape == new.shape and bool((old == new).all())
 
 
 def _same_words(i):
@@ -142,7 +139,7 @@ def _same_words(i):
 
 
 def _old(path):
-    return all(os.path.exists(path[:-4] + e) for e in ('.png', '.code', '.body.json', '.read.json'))
+    return all(os.path.exists(path[:-4] + e) for e in ('.png', '.code'))
 
 
 def sort_out(ids, shot_of, fps, cache, code, pool):

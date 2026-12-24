@@ -62,25 +62,24 @@ rule 14)
 ## Notes
 Send all notes in ONE message, each with the shot and the time, e.g. "shot 2, 10.3 s, left: the man never looks at the zombie".
 Every chat on this film (side chats too: practice, final, a garment) writes each of Sam's notes as a ROW here, with
-"should have caught" and "given before" (new kind / seen before / choice) filled; `handover.py end` stops until it has
+"tool that let it through" and "given before" (new kind / seen before / choice) filled; `handover.py end` stops until it has
 (Vetoed lessons fix 4, Sam's Y 18 Dec).
 
 Kind first (Sam, 3 Dec): every note is an ARTISTIC CHOICE (taste and direction: Sam's instructions change, or he
 only knew what he wanted once he saw it) or a MISTAKE (what was described did not come out right: drawing, body,
 movement, acting, anything not matching the screenplay). A choice is made as asked, its status starts "choice:" and
-its "should have caught" is "choice": it is never fed back as a problem (no check, no tool, no lesson). Only a
+its "tool that let it through" is "choice": it is never fed back as a problem (no check, no tool, no lesson). Only a
 mistake gets the steps below. Not sure which? Ask Sam, as a numbered question, before treating it as a mistake.
-Status: one line of what was done (no "Was:"; git keeps the history), "new kind" or "seen before" (a "seen
-before" note means a check is missing: add it), and the note's line in `guides/critique-checklist.md` (rule 30):
+Status: one line of what was done (no "Was:"; git keeps the history), "new kind" or "seen before" ("seen before"
+means the first fix went into a picture, not a tool: mend the tool), and the note's line in `guides/critique-checklist.md` (rule 30):
 a new line's id, or an old one and why it missed (line unclear, sheet didn't show it, no critique).
-"Should have caught": the check that should have caught the note before Sam saw it (its name as pre-flight prints
-it, e.g. AUDIT, SHOT CAST, caption), or "none" when no check could; the handover check refuses a blank one
-(check-catches change 2, Sam's Y 20 Nov), so misses are counted without guessing.
+"Tool that let it through": the tool, step or guide whose set-up let the mistake happen, and what was changed in it so it
+can't happen again (Sam, 24 Dec: go back to the tool, never add a check by reflex). "New" if no tool does this yet.
 "Critique saw it?": yes if the fresh-eye critique of that round had already flagged it, no if it looked and missed
 it, "no critique" if none ran (Sam's Y, 26 Nov): after a few films it shows whether the critique sees what Sam sees;
 the handover check refuses a blank one.
 
-| # | shot | time | note | line | should have caught | critique saw it? | status |
+| # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 |      |      |      |      |                    |                  | open   |
 

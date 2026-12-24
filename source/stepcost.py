@@ -347,6 +347,10 @@ def _msg_source(d, first=False):
         if ty in RECORDS:
             return None, 0
         t = len(json.dumps(a)) / 4
+        if ty == 'hook_success':                  # only 'content' reaches Claude; stdout is the app's own copy, often of
+            t = len(str(a.get('content') or '')) / 4   # a whole tool answer (pause-cost job, 24 Dec: 'our hooks' read high)
+            if not t:
+                return None, 0
         if ty.startswith('hook') or (isinstance(a, dict) and a.get('hookName')):
             return 'hooks', t
         if 'task' in ty or 'queued' in ty or _JOB.search(json.dumps(a)[:400]):
@@ -592,49 +596,6 @@ def split(path, film=None, helpers=True):
             + steps[0]['u'].get('cache_creation_input_tokens', 0) + steps[0]['u'].get('input_tokens', 0)) // 1000,
             'blocks': pc(blocks), 'origins': pc(origins), 'named': pc(named),
             'leftover': round(100 * origins.get('unexplained', 0) / total, 1) if total else 0.0}
-
-
-# R16 C3 (Sam's Y, 29 Nov): shorter routine writing. Claude's own words on a routine (Sonnet) chat: thinking,
-# commands, notes, code, messages, prompts. A routine chat whose words share is over a quarter above the median of
-# every Sonnet chat on record is named at the handover (saved example: Grand Theft Autism's animatic chat 46cfe473,
-# 31.5% against a median near 17%: one command a step, thinking written out on routine steps, notes restated).
-WORDS = ('thinking', 'commands', 'writing notes', 'writing code', 'messages to Sam', 'helper and chat prompts')
-ROUTINE_MARGIN = 1.25
-
-
-def words_share(named):
-    """% of a chat's bill that is Claude's own words (WORDS), from split()['named']."""
-    return round(sum(v for k, v in (named or {}).items() if k in WORDS or k.startswith("Claude's words")), 1)
-
-
-def routine_rows(ledger_dir=None):
-    """[(film, chat, words share)] for every Sonnet chat on record with a named split."""
-    out = []
-    for f in sorted(glob.glob(os.path.join(ledger_dir or os.path.join(ROOT, 'notes', 'ledger'), '*.json'))):
-        try:
-            d = json.load(open(f, encoding='utf-8'))
-        except Exception:
-            continue
-        for c in d.get('chats', []):
-            n = (c.get('split') or {}).get('named')
-            if n and 'sonnet' in str(c.get('model', '')).lower():
-                out.append((os.path.basename(f)[:-5], c.get('chat'), words_share(n)))
-    return out
-
-
-def routine_words_fault(named, rows=None):
-    """One line if a routine chat's words share is over ROUTINE_MARGIN x the Sonnet median, else ''."""
-    rows = routine_rows() if rows is None else rows
-    vals = sorted(r[2] for r in rows)
-    if len(vals) < 5:
-        return ''
-    med = vals[len(vals) // 2]
-    w = words_share(named)
-    if w > ROUTINE_MARGIN * med:
-        return (f"ROUTINE WORDS: Claude's own words were {w:g}% of this routine chat (Sonnet median {med:g}%, limit "
-                f"{ROUTINE_MARGIN * med:.1f}%): chain routine commands into one step, write no thinking on routine "
-                "steps, put notes in the handover's own words (guides/job-packs.md, Checks and animatic)")
-    return ''
 
 
 def split_line(sp):

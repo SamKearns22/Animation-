@@ -19,7 +19,9 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
 
 ## Added 24 Dec (Sam)
-- **Audit every check in the project:** `notes/check-audit-job.md` (its own chat, opened 24 Dec).
-- **A way to catch weak acting and rough joins between shots before Sam sees them** (Sam's Y, 24 Dec). First: why acting and joins were about 8 of the last 19 notes on Patriot Christmas.
-- **Cut what a pause costs** (Sam's Y, 24 Dec): a chat picked up after a pause pays for all its history again (12% of Patriot Christmas).
+- **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
+- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec; three Y/N wait for Sam), `notes/old-code-search-job.md`, `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
+- **Build the rules into the tools** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat, from the list in `notes/rules-nothing-keeps.md`. `notes/rules-into-tools-job.md`.
+- **Trim the rules and guides** (Sam's Y, 24 Dec): WAITING for the four jobs and the one above; the last of the five to finish opens it. `notes/trim-guides-job.md`.
+- **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).

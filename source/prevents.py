@@ -44,7 +44,7 @@ def notes(root=ROOT):
                 continue
             c = [x.strip() for x in re.split(r'(?<!\\)\|', ln.strip().strip('|'))]
             low = [x.lower() for x in c]
-            if low[0] == '#' and 'note' in low and 'should have caught' in low:
+            if low[0] == '#' and 'note' in low and ('should have caught' in low or 'tool that let it through' in low):
                 head = low
                 continue
             if not head or not re.match(r'\d+', c[0]) or len(c) < len(head) - 1:

@@ -1178,30 +1178,6 @@ def listener(film_name, shot, who, t):
 _LISTEN = {}
 
 
-def listen_faults(film_name):
-    """Pre-flight (Dumbsday lessons 4): the named people in each shot must not turn their heads together
-    (unison.named_faults, on what is drawn: the block's own keys or the kit's turns), and a film with a `listen:`
-    pick must hand the kit look_at (else the pick is never carried out)."""
-    path = os.path.join(ROOT, 'story', f'{film_name}-moves.txt')
-    if not os.path.exists(path) or film_name not in FILMS:
-        return []
-    desc, film = load(film_name), film_side(film_name)
-    out = []
-    if desc.get('listen') in ('glance', 'watch') and 'look_at' not in film:
-        out.append(f"LISTEN: {film_name}'s moves file picks listen: {desc['listen']}, but the film's acting side "
-                   "hands the kit no look_at(shot, who, other, t): nobody turns (listening.py)")
-    import unison
-    for shot in film.get('shot_names') or []:
-        names = sorted({b['who'] for b in desc['shots'].values() if b['shot'] == shot} |
-                       set((film.get('listeners') or (lambda s: ()))(shot)))
-        if len(names) < 2:
-            continue
-        a, c = film['span'](shot)
-        fn = film.get('head_yaw_of') or (lambda s, w, t: head_yaw_at(desc, film, s, w, t))
-        out += [f'UNISON {shot}: ' + f for f in unison.named_faults(lambda w, t: fn(shot, w, t), names, a, c)]
-    return out
-
-
 def head_yaw_at(desc, film, shot, who, t):
     """The head yaw the moves give `who` at t (the block's keys, else the kit's listening turn; 0 when neither)."""
     key = block_key(shot, who, desc['shots'])
@@ -1384,54 +1360,6 @@ def check(film_name):
 # chat 4, 3 Dec: a finished film is drawn again from its saved copy, so every film here is a new one.)
 FACE_CHANNELS = {'brow_up': 0.01, 'frown': 0.02, 'lid4': 0.12, 'corners': 0.2, 'smile': 0.2, 'smirk': 0.2,
                  'squint': 0.2}           # the least of each that a viewer sees change on a face
-
-
-def face_faults(module_name, desc=None):
-    """Milburn's standard, as checks: a film with talking lines acts in the moves kit (story/FILM-moves.txt), every
-    on-screen block has a face line, and every mood it uses moves the face beyond the mouth (a brow, a lid, the mouth's
-    corners, a squint: FACE_CHANNELS). (Milburn holds one strong mood through a line, so one mood a line passes.)"""
-    import importlib
-    film_name = module_name.replace('_', '-')
-    try:
-        mod = importlib.import_module(module_name.replace('-', '_'))
-    except Exception:                                      # noqa: BLE001  not a film module
-        return []
-    if not getattr(mod, 'LINES', None):
-        return []
-    if desc is None:
-        if not os.path.exists(os.path.join(ROOT, 'story', f'{film_name}-moves.txt')):
-            return [f'ACTING: {film_name} has talking lines but no moves file (story/{film_name}-moves.txt): its '
-                    f'faces and head moves are never sized or set (Milburn is the minimum, Sam 30 Nov)']
-        desc = load(film_name)
-    moods = getattr(mod, 'MOODS', None)
-    if moods is None:
-        return []                                          # a film whose faces the kit does not set (Blessed)
-    out = []
-    new_film = uses_set(film_name)                       # after DWP'd: a passed feeling is a mood the film has
-
-    def blank(m):
-        sm = set_mood(m) if new_film else None
-        if sm:
-            import actingset as AS
-            d = AS.feeling(*sm)
-        else:
-            d = moods.get(m, {})
-        def mag(v):                                    # a brow pair (near, far): the larger of the two
-            return max(abs(q) for q in v) if isinstance(v, (tuple, list)) else abs(v)
-        return not any(mag(d.get(c, 0.0)) >= x for c, x in FACE_CHANNELS.items())
-    for key, b in desc['shots'].items():
-        if b['code'] or b['like']:
-            continue
-        if not b['face']:
-            out.append(f'ACTING: {key} ({b["who"]}) has no face line: the face never acts')
-            continue
-        used = [b['face']['mood']] + [m for _, m in b['face']['later']]
-        for m in used:
-            if m not in moods and not (new_film and set_mood(m)):
-                out.append(f'ACTING: {key} ({b["who"]}) uses the mood {m!r}, which the film does not have')
-            elif blank(m):
-                out.append(f'ACTING: {key} ({b["who"]}): the mood {m!r} moves nothing but the mouth (a blank face)')
-    return out
 
 
 ROW_ID = re.compile(r'^\s*"?(\d+(?: cont\.)?|\([^)]*\)|\w+)')

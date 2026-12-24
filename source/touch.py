@@ -460,11 +460,7 @@ def tests_for(idx, targets, wide=False):
 
 
 def _secs():
-    try:
-        import kitstamps
-        return kitstamps.stale(kitstamps.test_names())[1]
-    except Exception:
-        return {}
+    return {}
 
 
 def rerun_line(idx, tests, secs=None, short=None):
@@ -474,9 +470,6 @@ def rerun_line(idx, tests, secs=None, short=None):
     names = [t.split('.', 1)[1] for t in tests]
     secs = _secs() if secs is None else secs
     est = ''
-    if secs:
-        import kitstamps
-        est = f', about {kitstamps.say_minutes(kitstamps.estimate(names, secs))}'
     cmd = f'--names {",".join(names)}' if len(names) <= 8 or not short else short
     return f'RERUN ({len(names)} kit test{"s" * (len(names) != 1)}{est}): python3 source/kittests.py {cmd}'
 

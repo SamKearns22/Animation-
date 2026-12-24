@@ -518,3 +518,5 @@ import places_site    # noqa: E402,F401  (registers the building-site and grand-
 import places_yard      # noqa: E402,F401  (registers the prison-yard pieces: night sky, razor wire, flood light; Patriot 5, 28 Nov)
 import places_shop      # noqa: E402,F401  (registers the shop pieces: counters, coffee, oven, chiller, café; Coplifting, 7 Dec)
 import places_grotto    # noqa: E402,F401  (registers the Santa's grotto pieces; The Patriot Christmas Special, 23 Dec)
+import places_furniture # noqa: E402,F401  (registers the ordinary rooms and furniture, each at its real size: places and props job, 24 Dec)
+import places_street    # noqa: E402,F401  (registers the ordinary street: houses, shops, car, lamp, tree, sky and horizon: places and props job, 24 Dec)

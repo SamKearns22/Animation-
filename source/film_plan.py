@@ -9,15 +9,16 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
-    line 1 A: What A says. | at 0.3, takes 2.1        a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
+    line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen
     sound: FILE | at TIME, gain .8                    an effect, its real start on the TIME
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
+    join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them
     A: at -0.45 3.2, faces B                          a mark: metres across and away from the camera (, up .18: on a stage). faces us, away, left, right, or a person
-    A looks: at B | us from TIME                      also down, up, left, right, or a thing's name
+    A looks: at B | us from TIME                      also down, up, left, right, or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet)
@@ -51,6 +52,7 @@ import body as B                 # noqa: E402  the page: canvas, camera
 import blocks_people as P        # noqa: E402  the flat people
 import blocks_poses as PO        # noqa: E402
 import places as PL              # noqa: E402  the sets, in metres
+import playing as PY              # noqa: E402  who looks at whom, the joins, the acting
 
 FPS = 12
 TITLE = ()                       # no title card: the house rule since 15 Oct (Dumbsday lessons 3, Sam's Y 20 Dec)
@@ -113,16 +115,16 @@ def parse(text):
         bad = lambda why: Bad(f'line {n}: {why}: {s}')               # noqa: E731
         m = re.match(r'##\s*shot\s+(.+?)(?:\s*\([^)]*\))?\s*:\s*to\s+(.+)$', s)
         if m:
-            shot = dict(name=m.group(1).strip(), to=m.group(2).strip(), n=n, view=None, people=None, camera=None, marks={}, acts=[])
+            shot = dict(name=m.group(1).strip(), to=m.group(2).strip(), n=n, view=None, people=None, camera=None, join=None, marks={}, acts=[])
             D['shots'].append(shot)
             continue
         if ':' not in s:
             raise bad('not a line of the plan (a name, a colon, what)')
         head, val = (x.strip() for x in s.split(':', 1))
-        m = re.match(r'line\s+(\d+)\s+(\S+)$', head)
+        m = re.match(r'line\s+(\d+)\s+(\S+)(?:\s+to\s+(\S+))?$', head)
         if m:
             words, *opt = split(val, r'\s\|\s')
-            ln = dict(no=int(m.group(1)), who=m.group(2), text=words, at=None, after=.35, takes=None, audio=None, off=False, n=n)
+            ln = dict(no=int(m.group(1)), who=m.group(2), to=m.group(3), text=words, at=None, after=.35, takes=None, audio=None, off=False, n=n)
             for o in split(opt[0], ',') if opt else ():
                 k, _, v = o.partition(' ')
                 if k == 'off':
@@ -147,6 +149,10 @@ def parse(text):
             raise bad('before the first shot only hook, line and sound')
         elif head == 'view':
             shot['view'] = val
+        elif head == 'join':
+            if val != 'later':
+                raise bad('`join: later` (time has passed), or no join line')
+            shot['join'] = val
         elif head == 'people':
             shot['people'] = [x.strip() for x in val.split(',') if x.strip()]
         elif head == 'camera':
@@ -266,6 +272,8 @@ def feel(words):
 
 # ------------------------------------------------------------------------------------------------ the film
 class Film:
+    FPS = FPS
+
     def __init__(self, name, plan=None, people=None, places=None):
         """plan, people, places: the texts themselves (tests); None: the film's files in story/."""
         import mouths
@@ -282,7 +290,7 @@ class Film:
         self.pieces = lru_cache(None)(lambda v: PL.pieces(self.sets, v))
         self._time_lines()
         self._time_shots()
-        self.lines = [dict(who=q['who'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
+        self.lines = [dict(who=q['who'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
                            _dur=q['end'] - q['start']) for q in self.D['lines']]
         self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in mouths.track(q['text'], q['_stretches'])] for w in self.cast}
         self._tracks()
@@ -380,6 +388,11 @@ class Film:
             for c in CHAN:
                 self.K[w][c].sort(key=lambda k: (k['t1'], k['t0']))
             self.moves[w].sort(key=lambda k: k['t0'])
+        for q in self.lines:
+            if q['to'] and q['to'] != 'us' and q['to'] not in self.cast:
+                raise Bad(f'line {q["no"]} is said to "{q["to"]}": nobody in the people file ({", ".join(self.cast)})')
+        PY.over_the_cut(self)
+        self.minds = {w: PY.minds(self, w) for w in self.cast}
         self.actor = {}
         for i, w in enumerate(self.cast):
             self.actor[w] = {}
@@ -459,6 +472,9 @@ class Film:
     def thing(self, view, name):
         name = re.sub(r'^the\s+', '', name)
         return next((p for p in self.pieces(view) if p.d0 is not None and re.sub(r'^the\s+', '', p.it['name']) == name), None)
+
+    def place(self, s):
+        return self.sets['views'][s['view']]['place']
 
     def level(self, view):
         c = self.sets['views'][view]['camera']
@@ -672,7 +688,13 @@ class Film:
 
     def eyes(self, s, w, mk, t, view):
         a, b, u = self.now(self.K[w]['looks'], t)
-        one = lambda k: self.looking(s, w, mk, k['to'], t, view) if k else self.looking(s, w, mk, mk['faces'] if mk['faces'] in self.cast else 'us', t, view)      # noqa: E731
+        rest = mk['faces'] if mk['faces'] in self.cast else 'us'
+
+        def own():                                                                          # nothing written: whom he speaks to, or whoever speaks (playing.minds)
+            p, q, r = self.now(self.minds[w], t)
+            v = np.array(self.looking(s, w, mk, p['to'] if p else rest, t, view), float)
+            return v if q is None else v + (np.array(self.looking(s, w, mk, q['to'], t, view), float) - v) * r
+        one = lambda k: self.looking(s, w, mk, k['to'], t, view) if k and k['to'] != 'speaker' else own()                                                         # noqa: E731
         v = np.array(one(a), float)
         if b:
             v = v + (np.array(one(b), float) - v) * u
@@ -858,7 +880,7 @@ class Film:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} and {v} stand in one place ({abs(m["x"] - o["x"]):.2f} m across, {abs(m["d"] - o["d"]):.2f} m deep between them)')
                 m, a_ = self.mark(w, s['t0']), self.now(self.K[w]['sits'], s['t0'])[0]
                 for p in self.pieces(s['view']) if m and not (a_ and a_['h']) else ():
-                    if p.d0 is not None and p.it['kind'] != 'room' and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
+                    if p.d0 is not None and p.it['kind'] not in ('room', 'dressed room') and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
                             and p.x1 - p.x0 < 6:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} stands inside {p.it["name"]}')
         if self.lines and self.dur < max(q['end'] for q in self.lines) - .02:
@@ -880,7 +902,7 @@ class Film:
                     far = math.hypot(before['x'] - k['a'][0], before['d'] - k['a'][1])
                     if far > .06:
                         out.append(f'line {k["n"]}: {w} would jump {far:.1f} m: he stands at {before["x"]:.2f} {before["d"]:.2f} when the move from {k["a"][0]:.2f} {k["a"][1]:.2f} begins')
-        out += self.vanishing() + ([] if any('has no mark' in q for q in out) else self.reaches())
+        out += self.vanishing() + ([] if any('has no mark' in q for q in out) else [*self.reaches(), *PY.joins(self), *PY.acting(self)])
         return list(dict.fromkeys(out))
 
     def vanishing(self):
@@ -922,6 +944,14 @@ class Film:
                     if off > .03:
                         out.append(f'line {k["n"]}: {w}\'s {dict(L="left", R="right")[sd]} hand cannot get {k["what"]}: {off * 100:.0f} cm short at {t:.2f} s (stand nearer, or use the other hand)')
         return out
+
+    def face_tall(self, w, t):
+        """How tall w's face is in the picture at t, dots (None: not in it)."""
+        st = self.state(t)
+        for p in st['people']:
+            if p['who'] == w:
+                q = PO.spots(P.laid(w, p['f'], p['view']))
+                return float((q['crown'][1] - q['chin'][1]) / p['m'] * st['cam'][0])
 
     def sizes(self):
         """How big each face will be on a phone, beside films Sam liked, before anything is drawn ("too far away": Vetoed 3 times). Lines to look at, not faults: a wide shot may be meant."""

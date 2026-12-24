@@ -12,7 +12,7 @@ A prop kind is a piece kind of the places kit (places_parts.KINDS: `chiller`, `t
      line of sight but close up, beside the photo (notes/props/FILM/NAME.jpg), drawn from the code as it is now (a
      change to the kind's file makes the sheet old), and
   3. a look: the sheet opened and compared with the photo, in words (`looked`).
-The send guard (humancheck.sendgate) advises (rule 93) on a picture of a film while any new kind in it lacks 1-3.
+Only 1 refuses, inside the drawing itself; 2 and 3 are there when wanted (`status`, `sheet`): no send asks for them (24 Dec).
 Wider reach (Sam's Y, 18 Dec): every "NEW prop" row of the film's plan (notes/FILM.md), wherever it is drawn; the
 row names its drawing functions ("NEW prop, drawn in MODULE.function, ..."), and its sheet is the prop cut from the
 film's own frames (each drawn with it and without it). Its photo line, sheet and look are as above.
@@ -734,48 +734,6 @@ def lacks(film, name, rec=None):
     elif not r.get('looked'):
         out.append(f'a look at its sheet beside the photo (python3 source/propsheet.py looked {film} "{name}" "...")')
     return out
-
-
-def faults(film):
-    """One line per new prop the film uses that is not ready: places-kit kinds, and the plan's "NEW prop" rows."""
-    out = []
-    try:
-        used = [n for n in sorted(uses(film)) if is_new(n)]
-    except (OSError, ValueError) as e:
-        used = []
-        if not isinstance(e, FileNotFoundError):
-            out.append(f'{film}: places unreadable ({e})')
-    rec = _record(film)
-    out += [f + ' (real sizes, Sam\'s Y 18 Dec)' for f in size_faults(film)]
-    names = used + [n for n in sorted(plan_props(film)) if is_new(n) and n not in used]
-    for name in names:
-        lack = lacks(film, name, rec)
-        if lack:
-            out.append(f'prop "{name}" ({film}) lacks: ' + '; '.join(lack))
-    return out
-
-
-def film_of(path):
-    """The film a picture belongs to: animations/FILM/... or a file named FILM-..., with a places file."""
-    import places as PL
-    rel = os.path.relpath(os.path.abspath(path), ROOT).split(os.sep)
-    cands = []
-    if len(rel) > 2 and rel[0] == 'animations':
-        cands.append(rel[1])
-    base = os.path.basename(path)
-    cands += [base.split('-')[0], os.path.splitext(base)[0].split('_')[0]]
-    for c in cands:
-        if c and (os.path.exists(PL.places_file(c)) or plan_props(c)):
-            return c
-    return None
-
-
-def send_faults(path):
-    """humancheck.sendgate: reasons a picture of a film may not go to Sam yet (its new prop kinds)."""
-    film = film_of(path)
-    if not film or os.path.abspath(path).startswith(os.path.join(ROOT, 'notes', 'props')):
-        return []
-    return [f + ' (prop sheet rule, Sam\'s Y 7 Dec)' for f in faults(film)]
 
 
 # ================================================================================================ main

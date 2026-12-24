@@ -159,11 +159,6 @@ def record(title, faults, notes=()):
         secs = round(now_m - (_LAST_T[0] if _LAST_T[0] is not None else _START_M), 1)
         _LAST_T[0] = now_m
         parts = {name: faults}
-        if name in WHOLE:                             # pre-flight's one list: each check under its own name
-            import checkreplay
-            parts = {name: []}
-            for x in faults:
-                parts.setdefault(checkreplay.head(str(x)), []).append(x)
         with open(os.path.join(_paths(film)[2], 'checks.jsonl'), 'a', encoding='utf-8') as f:
             for k, v in parts.items():
                 f.write(json.dumps({'t': t, 'run': run, 'check': k, 'of': name,
@@ -1158,7 +1153,7 @@ def render(d):
                 + ', '.join(f'{f} {k:g}k' for f, k, _ in c['start'].get('reads', [])[:6])
                 for c in d['chats'] if c.get('start')]
     if reps:
-        out += ['', '## Repeated notes (what would have caught them)']
+        out += ['', '## Repeated notes (which tool let them back in)']
         out += [f'- {r}' for r in reps]
     if d['checks']:
         out += ['', '## Checks (runs, faults, by kind)']
@@ -1279,7 +1274,7 @@ def main():
     p = s.add_parser('note'); p.add_argument('film'); p.add_argument('text')
     p = s.add_parser('log'); p.add_argument('film'); p.add_argument('--stage', default='')
     p.add_argument('--notes', type=int, default=0)
-    p.add_argument('--repeat', action='append', default=[], help='"the note | what would have caught it"')
+    p.add_argument('--repeat', action='append', default=[], help='"the note | which tool let it back in"')
     p = s.add_parser('audit'); p.add_argument('film', nargs='?')
     s.add_parser('gather', help='one-off: rows stranded on branches onto the main line, each chat once')
     p = s.add_parser('mergefile'); [p.add_argument(x) for x in ('o', 'a', 'b', 'path')]

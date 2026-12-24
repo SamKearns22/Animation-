@@ -77,11 +77,6 @@ def sheet(feelings, size, out, view='front', who_only=None):
     fh = FR.SIZES[size]
     heads = [] if who_only == 'patriot' else [(w, FR.person(f, c)) for w, f, c in FR.HEADS]
     pat = patriot() if who_only else None
-    import actcheck as AC                     # chat 4: the blank white stare slipped past the sheet twice
-    for name in feelings:
-        for k, d in enumerate(FEELINGS[name]):
-            for fault in AC.face_faults([dict(t=0.0, set=d)]):
-                print(f'FAULT {name} {STRENGTH[k]}: {fault[6:]}')
     rows = []
     for name in feelings:
         if who_only != 'patriot':

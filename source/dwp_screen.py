@@ -730,41 +730,6 @@ def waist_gap(yaw, lean=0.0, pose='lap', k=1.2, pose_r=None):
     return depth, n, faults
 
 
-def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62, pose_r=None):
-    """Sam, 2 Dec: "the arms should come forward and attach to the black screen side itself. Currently they are
-    behind the screen and liable to clip through it." Measured on the picture (drawn with and without arms, with and
-    without the lid): seen from the front half (the page towards us), none of an arm may be hidden behind the lid;
-    from every side, each arm seen must touch the lid (its shoulder on the lid's side, never floating free). Returns
-    the faults."""
-    from scipy import ndimage
-
-    def pic(arms=True, lid=True):
-        r = Rig(yaw, lean, pose, seated=seated, pose_r=pose_r)   # pose_r: the other arm's pose (the film's rows)
-        if not arms:
-            r._arm = lambda p, sx: None
-        if not lid:
-            r._lid = lambda p: None
-        img = Image.new('RGBA', (int(1300 * k), int(1300 * k)), (238, 234, 226, 255))
-        r.draw(img, Cam(650 * k, 620 * k, k))
-        return np.asarray(img.convert('RGB')).astype(int)
-    full, noarm, nolid, bare = pic(), pic(arms=False), pic(lid=False), pic(arms=False, lid=False)
-    arm = np.abs(nolid - bare).sum(-1) > 40
-    seen = np.abs(full - noarm).sum(-1) > 40
-    lid = ndimage.binary_fill_holes(np.abs(noarm - bare).sum(-1) > 40)
-    out = []
-    if math.cos(math.radians(yaw)) > 0.2:
-        inner = ndimage.binary_erosion(arm, iterations=4)     # the arm's own fill (its black outline on the black
-        hid = int((inner & ~seen & lid).sum())                # frame changes nothing: not a hidden arm)
-        if hid > 0.01 * max(1, arm.sum()):
-            out.append('arms behind the screen: %d%% of the arms hidden by it' % round(100 * hid / arm.sum()))
-    near = ndimage.binary_dilation(lid, iterations=3)
-    lab, n = ndimage.label(seen)
-    for i in range(1, n + 1):
-        part = lab == i
-        if part.sum() > 200 * k * k and not (part & near).any():
-            out.append('arm off the screen: an arm seen not touching it')
-    return out
-
 # ------------------------------------------------------------------------------------------------ the sheet
 def sheet(out):
     k = 0.62
