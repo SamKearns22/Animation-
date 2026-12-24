@@ -22,7 +22,7 @@ FLAT = dict(deep=.86,          # how far the back of the head stands out, beside
             chin=44,           # the chin's front
             under=-26,         # how far back the level underside of the jaw runs
             corner=(-80, 58),  # the jaw's corner: z, and its height above the chin
-            neck=(-52, -164),  # the neck's front and back
+            neck=.84,          # how thick the neck is from the side beside this person's own neck from the front (Sam, 24 Dec: "100% happy with our head/neck proportions?": one width for all was a third too thin on men)
             ear=.80)           # the ear's size beside the front view's
 SUPER = 3
 _said = set()
@@ -44,6 +44,8 @@ class Draw:
     def __init__(self, F, g, roll, ex, scale, line, snap=(0., 0.), lean=0., foot=(-90., 250.)):
         self.F, self.P, self.g, self.roll, self.lean, self.scale = F, F.P, g, roll, lean, scale
         self.o = {**FLAT, **F.P.get('side', {})}
+        if not isinstance(self.o['neck'], tuple):
+            n = F.P['neck']; hw = self.o['neck'] * n['w'] * (1 + n.get('flare', .12)); self.o['neck'] = (-108 + hw, -108 - hw)
         self.ex = dict(ex)
         k = 1 - min(1, sum(abs(v) for n, v in ex.items() if n in ('brow', 'frown', 'worry', 'browL', 'browR', 'smile') and not isinstance(v, tuple)))
         for n, v in F.P.get('rest', {}).items():                     # their own resting look, as from the front
