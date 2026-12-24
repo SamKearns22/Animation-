@@ -300,6 +300,9 @@ class Actor:
 boxes = {}
 
 
+FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
+
+
 def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
@@ -311,7 +314,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     SS = img.size[0] / body.W
     X, Y = cam.P(x, floor)
     ppm = cam.S(1.) / m                                                 # dots of this picture to a metre
-    ss = 3 if SS <= 1 else 2
+    ss = FINE[0] or (3 if SS <= 1 else 2)
     P = np.array([v for a, v in G.items() if a[:2] in ('sh', 'el', 'wr', 'kn', 'an', 'he', 'ba', 'hi', 'ha') and isinstance(v, np.ndarray) and v.shape == (2,)])
     top = float(PO.spots(G)['crown'][1]) + .18
     x0, x1 = X + (P[:, 0].min() - .46) * ppm, X + (P[:, 0].max() + .46) * ppm

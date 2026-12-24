@@ -60,9 +60,9 @@ def paper(w, h):
     return p
 
 
-def lay_on_paper(a, strength):
+def lay_on_paper(a, strength, sheet=None):
     """Soft light: where the paper is darker than mid-grey the drawing darkens a touch, lighter lightens it."""
-    b = paper(a.shape[1], a.shape[0])[..., None]
+    b = (paper(a.shape[1], a.shape[0]) if sheet is None else sheet)[..., None]
     soft = (1 - 2 * b) * a * a + 2 * b * a
     return a + strength * (soft - a)
 
@@ -161,10 +161,10 @@ def edges(a):
 
 
 # ------------------------------------------------------------------------------------------------------------ apply
-def apply(img):
-    """The house look on one drawing (PIL image, no captions yet) -> PIL RGB image."""
+def apply(img, sheet=None):
+    """The house look on one drawing (PIL image, no captions yet) -> PIL RGB image. sheet: the paper to lay it on (quickrender: the full sheet made smaller)."""
     a = np.asarray(img.convert('RGB'), np.float32) / 255
-    a = lay_on_paper(edges(a), LOOK['paper'])
+    a = lay_on_paper(edges(a), LOOK['paper'], sheet)
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 

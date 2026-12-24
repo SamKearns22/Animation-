@@ -296,6 +296,19 @@ def look_record(film, cache, out, first, n, fps):
 
 
 def _frame(args):
+    t0 = time.time()
+    out = _steady(args)
+    if 'cache' in _JOB and not (args[1] and _left_told(args[0])):
+        import quickrender
+        quickrender.leave(os.path.join(_JOB['cache'], f'{args[0]:04d}.png'), _JOB.get('film'), args[0] / _JOB['fps'], time.time() - t0)
+    return out
+
+
+def _left_told(i):
+    return os.path.exists(os.path.join(_JOB['cache'], f'{i:04d}.told'))
+
+
+def _steady(args):
     """One frame, steady (Vetoed lessons fix 3): a frame during which any drawing size changed (an import mid-frame
     resetting SS) is drawn again from the start, with the size put back, and the cause printed; twice is a stop."""
     i, reuse = args
@@ -394,10 +407,13 @@ def _frame_once(args):
             json.dump(fx, fh)
     with open(path[:-4] + '.code', 'w') as fh:    # last of all: this frame is whole and kept
         fh.write(j['code'])
+    small = None
     if j.get('look'):                             # rule S7: once, on the clean drawing (the cache stays clean)
         import house_look
-        pic = house_look.apply(pic).convert(pic.mode)   # same kind of image back (captions want RGBA)
-    im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.LANCZOS)
+        import quickrender
+        small = quickrender.look(pic, j['size']) if j.get('review') else None   # a review copy: laid at its own size (24 Dec)
+        pic = (small or house_look.apply(pic)).convert(pic.mode)   # same kind of image back (captions want RGBA)
+    im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.BOX if small else Image.LANCZOS)
     if j.get('stamp'):
         stamp(im, t, j['shot_of'](t))
     return np.asarray(im).tobytes(), rec, body, read
@@ -466,7 +482,11 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         why = lock_fault(film, named, final=not small)
         if why:
             __import__('override').advise('pre-flight (rule 59): ' + why)
-        check = not (read_pass(film) or {}).get('pictures')   # the animatic runs the picture checks as it draws
+        # 24 Dec (Sam: "whether those checks are pulling their weight and catching anything, otherwise they should just go"): the picture checks (hands,
+        # looks, props, each body's outline alone) no longer run by themselves. On record since 20 Nov: Coplifting 57 lines, none acted on; Birthday 33 lines,
+        # about 1 near any of its 10 real faults; Vetoed 16, all false or meant; the outline check no catch, and longer than the drawing. The body check
+        # (Brexit's arms through the body), the clipping check and the solid room stay. By hand: --picture-checks
+        check = '--picture-checks' in sys.argv
         if check:
             import preflight
             preflight.install_probes(main)
@@ -487,7 +507,9 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     # --redo SHOT[,SHOT], for every shot not named. Code changed and no shots named: every frame is drawn.
     if '--redo' in sys.argv:
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
-    code = _code_print()
+    import quickrender as Q
+    review = Q.review(size, ss)
+    code = _code_print() + (f' people {Q.FINE}' if review else '')   # drawn as finely as an animatic needs: never mixed with others
     # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
     # onwards"): the cache remembers the film's new-film drawing switches (people.KIT_SWITCHES: the grown hairline and
     # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
@@ -516,8 +538,9 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     reuse = True                                  # every frame decides for itself (its stamp), never the whole cache
     kept = sum(1 for i in range(first, n) if i not in lost and frame_kept(os.path.join(cache, f'{i:04d}.png'), code))
     if n - first - kept > 0.3 * (n - first) and not redo and not span:      # the check that was missing (Sam, 2 Dec)
-        print(f'WARNING: {n - first - kept} of {n - first} frames will be drawn again (about {(n - first - kept) * 4.7 / 60:.0f} min) '
-              f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
+        if not review:
+            print(f'WARNING: {n - first - kept} of {n - first} frames will be drawn again (about {(n - first - kept) * 4.7 / 60:.0f} min) '
+                  f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
     print(f'picture cache: {kept} of {n - first} frames kept (drawn by this code); {n - first - kept} to draw'
           + (f'; shots {list(redo)} drawn again' if redo else ''), flush=True)
     if ss > 1 and not os.environ.get('NO_SS_TEST'):       # a full-size render's first minute (Sam, 4 Dec, DWP'd: the room and
@@ -540,7 +563,16 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     if '--nostamp' in sys.argv:                   # the message above promises it (rule 47); a story post carries no corner clock
         stamp = False
     _JOB.update(code=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
-                shot_of=shot_of, stamp=stamp, look=look, check=check, film=main)
+                shot_of=shot_of, stamp=stamp, look=look, check=check, film=main, review=review)
+    fine, t_start = Q.people(True) if review else None, time.time()
+    fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code))]
+    if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):
+        with Pool(os.cpu_count()) as pool:        # 24 Dec: which shots did the change of code really change?
+            same, tried, todo = Q.sort_out([i for i in range(first, n) if i not in lost], shot_of, fps, cache, code, pool)
+        if tried:
+            print(f'what changed: {tried} pictures drawn again to compare; {same} more come out the same and are kept; to draw: '
+                  + (', '.join(f'shot {k} ({v})' for k, v in todo.items()) or 'nothing') + f' ({time.time() - t_start:.0f} s)', flush=True)
+    drawn = sum(1 for i in range(first, n) if i in redo_set or not frame_kept(os.path.join(cache, f'{i:04d}.png'), code))
     recs, reads = [], {}
     import humancheck as HC
     hc = HC.Writer(os.path.basename(out))         # the body check (Change 1): every person, every drawing
@@ -571,6 +603,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         if p.returncode:
             raise RuntimeError(f'ffmpeg failed ({p.returncode})')
     except BaseException:                         # stopped, killed by a signal's exception, or failed: delete the partial
+        if review:
+            Q.put_back(fine)
         try:
             p.kill()
         except Exception:
@@ -580,6 +614,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                 os.remove(f)
         raise
     os.remove(wav)
+    t_drawn = time.time()
     import cover                                  # could-not-test (3): the boxes of what the film lists, as drawn,
     with open(out + cover.SIDE, 'w') as fh:       # beside the video: finish.py measures captions against these
         json.dump({'fps': fps, 'film': film, 'frames': reads}, fh)
@@ -606,9 +641,16 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
             write_pass(film, stamp0.get('faults', 0), pictures=True)
     try:                                          # rule 99 (Sam, 5 Dec): every clip clipping-checked before it is sent
         import clipstamp
+        if review:
+            print('the pictures are done; now the clipping checks', flush=True)
+            Q.begin_checks(main, cache, fps, [k / fps for k in range(first, n, 3)], shot_of)
         clipstamp.stamp_render(main, out, span[0] if span else 0.0, min(span[1], dur) if span else dur, fps)
     except Exception as e:                        # a stamp that could not be made: the send step refuses the clip
         print(f'clipping check (rule 99) could not run: {type(e).__name__}: {e}', flush=True)
+    Q.end_checks()
+    if review:
+        Q.put_back(fine)
+    print(Q.report(name, size, cache, range(first, n), shot_of, fps, drawn, t_drawn - t_start, time.time() - t_drawn, log=not span), flush=True)
     import preflight as _pf                       # named-lines: each body line answered in the film's notes
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')

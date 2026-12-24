@@ -18,3 +18,9 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 ## Small and owed
 - 60 old draft videos of finished films (827 MB; list and rule P16: emptied when a film is posted) wait to come out of the main line: every final stays, the history keeps each draft. Sam said Y on 24 Dec; the app's safety check stopped the removal, so it needs his tap.
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
+
+## Added 24 Dec (Sam)
+- **Audit every check in the project:** `notes/check-audit-job.md` (its own chat, opened 24 Dec).
+- **A way to catch weak acting and rough joins between shots before Sam sees them** (Sam's Y, 24 Dec). First: why acting and joins were about 8 of the last 19 notes on Patriot Christmas.
+- **Cut what a pause costs** (Sam's Y, 24 Dec): a chat picked up after a pause pays for all its history again (12% of Patriot Christmas).
+- **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).

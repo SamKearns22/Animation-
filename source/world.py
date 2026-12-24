@@ -1443,6 +1443,11 @@ def _one_size():
     return old
 
 
+def _frame_kept(a):
+    import quickrender
+    return quickrender.kept_check('room', a, _frame, lambda q: not q['blind'] and not any(q['rows'].values()))
+
+
 def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     if times is None:
         n = int(round((t1 - t0) * fps)) + 1
@@ -1453,9 +1458,9 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     if pool and len(args) > 4:
         from multiprocessing import Pool
         with Pool(os.cpu_count()) as p:
-            res = p.map(_frame, args, chunksize=2)
+            res = p.map(_frame_kept, args, chunksize=2)
     else:
-        res = [_frame(a) for a in args]
+        res = [_frame_kept(a) for a in args]
     rows = {c: [] for c in CHECKS}
     ran = {c: 0 for c in CHECKS}
     blind, snaps = set(), {}

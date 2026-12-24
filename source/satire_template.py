@@ -197,6 +197,12 @@ def visible(who, cam):
     return abs(XS[who] - cam.cx) * cam.z <= 540 + 0.33 / PX_M * cam.z
 
 
+def told(t):
+    """What the story says at t, for quickrender: an animatic after a change draws only the pictures where this, or the drawing, came out different.
+    Anything that moves and is not a person's pose (a prop, a set piece, an effect) belongs in this list too."""
+    return [shot_of(t), cam_for(t), [(w, state(w, t)) for w in CAST], t >= BLACK_AT]
+
+
 def background(img, cam):
     """The set, in Satire style: flat colour, one outline, hand-cut corners (never ruler-straight clip-art)."""
     p = B.Pen(img, cam)
@@ -354,23 +360,10 @@ def title_check():
 
 
 def audits():
-    """The general audit: each person alone over every frame they are on screen, the actions on every frame,
-    the eyelines. Returns faults."""
-    def alone(who):
-        def draw(t):
-            lay = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
-            person(lay, cam_for(t), who, t)
-            return lay
-        return draw
-    actors = {}
-    for who in CAST:
-        for shot, a, b in SHOTS:
-            ts = [i / FPS for i in range(int(a * FPS), int(b * FPS)) if visible(who, cam_for(i / FPS))]
-            if ts:
-                actors[f'{who} [{shot}]'] = (ts, alone(who))
+    """The general audit: the actions on every frame, the eyelines. Returns faults. (Each body's outline alone over the whole film was taken out,
+    24 Dec: no catch on record, and it took longer than the animatic.)"""
     filmkit.EYES.clear()
-    faults = filmkit.silhouette_audit(actors, fps=FPS, still_ok=())
-    faults += filmkit.check_eyelines()
+    faults = filmkit.check_eyelines()
 
     def arm_rule(target):                                    # the arm as it is drawn, in metres
         G = P.laid('A', WHO['A'].at(0.0, reach={THUMP_HAND: (*target, 0.10)}))
