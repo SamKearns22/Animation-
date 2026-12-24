@@ -3,7 +3,7 @@
 tears the paper off, pulls the black fabric to its width, lifts it high and bounces; it falls open facing him; he reads it in
 silence; then he turns it round, and the word is square to us.
 
-  WORDS, YANKS, HOPS ..... the clock: a stand-in for Sam's voice (mouth shapes), the three tears, the landings of the bounces
+  YANKS, HOPS ............ the clock: the three tears, the landings of the bounces (from "militant"); his words: patriot_christmas_lines
   FALL, READ, TURN ....... seconds: he lets it go; he starts to read; he starts to turn it
   drop(t) ................ how much cloth hangs from his hands (its own weight, a bob at the bottom, still)
   angle(t, v) ............ how far round the row at v is (0 its top, 1 its hem): the hem follows the hands late
@@ -24,29 +24,27 @@ sys.path.insert(0, HERE)
 
 import patriot_christmas as P           # noqa: E402
 import patriot_christmas_leap as L      # noqa: E402
+import patriot_christmas_lines as T     # noqa: E402
 from ink import INK, open_curve         # noqa: E402
 from patriot_christmas_leap import keys, smooth    # noqa: E402
 
 FILM, V = P.FILM, P.V
 FPS = 12
-CUT, DUR = 5.75, 11.0
+CUT = dict(T.LENGTH)['8']
+DUR = CUT + dict(T.LENGTH)['9']
 SHOTS = [('8', 0.0, CUT), ('9', CUT, DUR)]
 _setup = L._setup
 
 YANKS = [(.25, 'R'), (.58, 'L'), (.92, 'R')]
 SPREAD = 1.17                           # he takes its corners and pulls it to its width
 HOP = 1 / 3
-HOPS = [3.75, 4.08333, 4.41667, 4.75, 5.08333, 5.41667]
-HIGH = [.030, .040, .075, .085, .075, 0.0]                # how high he goes after each landing, metres
+MIL, BRAND, NEW, TRAITOR = (T.word(T.line('8'), w) for w in ('militant', 'brand', 'new', 'traitor'))
+HOPS = [round(MIL * 12) / 12 + k * HOP for k in range(8)]    # a bounce every third of a second from "militant" to the end of "balaclava"
+HIGH = [.030, .040, .060, .075, .085, .080, .070, 0.0]    # how high he goes after each landing, metres
 FALL = CUT + .42
 READ = FALL + .55
-TURN = 8.83
+TURN = CUT + T.LINES[T.line('9')]['start0']           # "It": he turns it as he says it
 ROUND = .50                             # how long the turn takes
-WORDS = [(1.50, 1.67, 'O'), (1.67, 1.83, 'AI'), (1.83, 2.08, 'O'), (2.25, 2.42, 'etc'), (2.42, 2.58, 'E'), (2.58, 2.75, 'O'),     # oh my god, traitor
-         (2.92, 3.0, 'E'), (3.0, 3.08, 'etc'), (3.17, 3.42, 'AI'), (3.42, 3.67, 'U'),                                          # is this a brand new
-         (3.75, 3.92, 'E'), (3.92, 4.08, 'etc'), (4.08, 4.33, 'AI'), (4.33, 4.42, 'etc'),                                      # militant fascist
-         (4.50, 4.67, 'AI'), (4.67, 4.75, 'etc'), (4.75, 5.08, 'O'), (5.08, 5.25, 'AI'),                                       # balaclava
-         (8.83, 8.92, 'E'), (9.0, 9.17, 'E'), (9.33, 9.5, 'E'), (9.58, 9.83, 'E'), (9.92, 10.0, 'O'), (10.0, 10.17, 'E')]        # it says dickhead on it
 UNIT = 0.00152 * 1.78 / 1.75            # metres to one unit of his body
 WIDE, PACK, OPEN = 146.0, 84.0, 320.0   # the fabric's half width, its folded and its open height, his units
 
@@ -334,8 +332,8 @@ def grip(t):
                 o = 'L' if s == 'R' else 'R'
                 at[o] = (GRIP[o][0] - sg * 16 * jolt, GRIP[o][1] + 8 * jolt, GRIP[o][2])
         return at
-    half, y, z = keys(t, (SPREAD, (47.0, 268.0, 215.0)), (SPREAD + .32, (WIDE, 205.0, 190.0), 'out'), (3.08, (WIDE, 205.0, 190.0)),
-                      (3.42, (WIDE, -14.0, 150.0), 'out'), (3.75, (WIDE, 10.0, 150.0)))
+    half, y, z = keys(t, (SPREAD, (47.0, 268.0, 215.0)), (SPREAD + .32, (WIDE, 205.0, 190.0), 'out'), (BRAND - .09, (WIDE, 205.0, 190.0)),
+                      (NEW, (WIDE, -14.0, 150.0), 'out'), (HOPS[0], (WIDE, 10.0, 150.0)))
     a = angle(t, 0.0)
     y += 12 * hop(t)[2]                                     # going up his hands trail, coming down they float
     y += 3 * math.sin(math.pi * max(0.0, min(1.0, (t - TURN) / ROUND)))
@@ -362,7 +360,7 @@ def cloth_in_hands(t):
 
 
 def mouth(t):
-    return next((s for a, b, s in WORDS if a - 1e-6 <= t < b - 1e-6), None)
+    return T.mouth_of('8', 'patriot', t) if t < CUT else T.mouth_of('9', 'patriot', t - CUT)
 
 
 def reading(t):
@@ -383,7 +381,7 @@ def patriot(t):
     face = {}
     m = mouth(t)
     if m:
-        face['mouth'] = 'v:' + m
+        face['mouth'] = m
     lean = nod = tilt = 0.0
     head = None                                             # which way his head is (None: with his body, square to us)
     if t < SPREAD:                                          # head down over it, all hurry
@@ -396,17 +394,17 @@ def patriot(t):
     elif t < CUT + .30:                                     # his comic moment: the widest eyes of the film
         joy = smooth((t - SPREAD) / .2)
         face.update(wide=.35 + .65 * joy, brow_up=.02 + .035 * joy, gaze_dy=.9 * (1 - smooth((t - 1.33) / .1)))
-        nod = 2.2 * (1 - joy) - 1.0 * keys(t, (3.08, 0.0), (3.42, 1.0, 'out'), (3.9, 0.0))
-        if t < 1.95:                                        # "oh my god": all eyes on it
+        nod = 2.2 * (1 - joy) - 1.0 * keys(t, (BRAND - .09, 0.0), (NEW, 1.0, 'out'), (HOPS[0] + .15, 0.0))
+        if t < TRAITOR - .30:                                        # "oh my god": all eyes on it
             face['look'] = 0.0
-        elif t < 3.02 or t >= 3.62:                         # "traitor", to Santa, as if it were "mate"; and he is asking him: "militant fascist balaclava?!"
+        elif t < BRAND - .15 or t >= MIL - .13:                         # "traitor", to Santa, as if it were "mate"; and he is asking him: "militant fascist balaclava?!"
             face.update(look=-.75, gaze_dy=.2)
             head = -45
-            tilt = -3.0 * (t < 3.02)
+            tilt = -3.0 * (t < BRAND - .15)
         else:                                               # "brand new": up it goes, and his eyes with it
             face.update(gaze_dy=-.5)
-        nod += 1.2 * max(0.0, -going) * (t > 3.7)
-        lean = 2.0 * going * (t > 3.7)
+        nod += 1.2 * max(0.0, -going) * (t > HOPS[0] - .05)
+        lean = 2.0 * going * (t > HOPS[0] - .05)
     elif t < TURN:                                          # it falls open; he looks; he reads; he does not like it
         n = keys(t, (READ, 0.0), (READ + .5, .45), (READ + 1.0, .6), (READ + 1.5, 1.0))
         w = keys(t, (CUT + .30, 1.0), (READ, 0.0))
@@ -416,7 +414,7 @@ def patriot(t):
         k = smooth((t - TURN - .02) / .22)
         face.update(sly=1.0 - .35 * k, squint=.75 - .3 * k, frown=.05, gaze_dy=.15 * k, look=-1.0 * k, brow_up=0.0)
         nod = 1.3 * (1 - smooth((t - TURN) / .35))
-    P_shin = 6 + 26 * max(0.0, going) if 3.7 < t < HOPS[-1] else 6 * math.exp(-max(0.0, t - HOPS[-1]) / .2) * (t > 3.7)
+    P_shin = 6 + 26 * max(0.0, going) if HOPS[0] - .05 < t < HOPS[-1] else 6 * math.exp(-max(0.0, t - HOPS[-1]) / .2) * (t > HOPS[0] - .05)
     arms = {s: (at[s], 'down') for s in 'LR'}
     over = (parcel(t),) if t < SPREAD else (cloth_in_hands(t),)
     return P.on_lap(yaw=0, head_yaw=head, up=up - sink, lean=lean, nod=nod, tilt=tilt, shin=P_shin, arms=arms, over=over, **face)
@@ -434,7 +432,7 @@ def santa(t):
                 ow = max(ow, min(1.0, .45 + top / .11) * (1 - .45 * smooth(q / HOP)))
         if t >= HOPS[-1]:
             ow = keys(t, (HOPS[-1], 1.0), (CUT, .65), (CUT + .30, 0.0))
-        worry = smooth((t - 3.62) / .4)                     # he hoped it would do; "militant" ends that
+        worry = smooth((t - MIL + .13) / .4)                     # he hoped it would do; "militant" ends that
         face = K.mix(K.st('kind', smile=.8, corners=1.2), K.st('horrified'), worry)      # still white from what he was told; now it is worse
         face = K.mix(face, dict(K.PALED, corners=-1.4, squint=1.0, frown=.12, brow_up=.0, lip_scale=.75), ow)
         if ow > .8:
@@ -442,14 +440,14 @@ def santa(t):
         return P.santa_sits(lean=-4 + 5 * ow, nod=1.4 * ow, tilt=-3.5 * ow, sink=sink, **face)
     d = smooth((t - FALL - .5) / .25)                      # he can see the front of it from where he sits
     s = smooth((t - TURN - .1) / .3)
-    face = K.st('horrified', wide=.6 + .4 * d, gaze_dy=.55 * d * (1 - s) if 7.0 < t < TURN - .7 or TURN < t < TURN + .55 else -.2)
+    face = K.st('horrified', wide=.6 + .4 * d, gaze_dy=.55 * d * (1 - s) if CUT + 1.25 < t < TURN - .7 or TURN < t < TURN + .55 else -.2)
     if t > TURN + .55:                                      # the word is out: anywhere but at him
         face.update(look=-.15, gaze_dy=-.3)
     return P.santa_sits(lean=-4 - 2.5 * d, tilt=-1.5 * d - 3.0 * s, sink=0.0, **face)
 
 
 def actors(t):                               # (she stands a hand further off here: no elbow of hers at the picture's edge)
-    worry = smooth((t - 1.9) / .4)
+    worry = smooth((t - TRAITOR + .35) / .4)
     return [santa(t), patriot(t), P.elf(x=1.12, wide=.5 + .4 * worry, brow_up=.04 + .01 * worry, look=-.6)]
 
 

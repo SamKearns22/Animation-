@@ -627,15 +627,21 @@ def picture(t):
 
 def caption_at(t):
     import subtitles
-    for ln in LINES:                                        # his own takes: the words break where he pauses, each piece up on its first word
-        if ln.get('heard') and '_pieces' not in ln:
-            ws, h, k, out = (ln.get('sub') or ln['text']).split(), ln['heard'], 0, []
+    for ln in LINES:                                        # his own takes: the words break where he pauses and at a sentence's end (row 23),
+        if ln.get('heard') and '_pieces' not in ln:         # each piece up on its first word
+            ws, h, k, cut = (ln.get('sub') or ln['text']).split(), ln['heard'], 0, []
             for i in range(1, len(ws) + 1):
-                if i == len(ws) or h[i][0] - h[i - 1][1] >= .25:
+                if i == len(ws) or h[i][0] - h[i - 1][1] >= .25 or ws[i - 1][-1] in '.!?':
+                    said = []                               # one breath: [first word, past its last word] of each piece
                     for c, _ in subtitles.chunks(' '.join(ws[k:i])):
-                        out.append((c, max(0.0, ln['words'][k][0] - ln['words'][0][0] - .06)))
+                        said.append([k, k + len(c.split())])
                         k += len(c.split())
-            ln['_pieces'] = out
+                    for a, b in zip(said, said[1:]):        # up for under half a second: it takes the next piece's first word
+                        while h[b[0]][0] - h[a[0]][0] < .5 and b[1] - b[0] > 1:
+                            a[1] += 1
+                            b[0] += 1
+                    cut += said
+            ln['_pieces'] = [(' '.join(ws[a:b]), max(0.0, ln['words'][a][0] - ln['words'][0][0] - .06)) for a, b in cut]
     for ln in LINES:                                        # no voice yet: his fastest lines keep to their words, or the
         if ln['n'] in (6, 7) and '_pieces' not in ln:       # first words flash by (0.17 s) to make room for the rest
             k, out = 0, []
@@ -665,10 +671,18 @@ SMALL = (720, 1280)
 KEEP = os.path.expanduser('~/.cache/patriot-christmas')
 
 
+def _kept():
+    """Where this timing's drawings are kept. They are filed by frame number, so a line or a shot retimed starts a new folder: animatic 6
+    nearly went out with animatic 5's drawings under the new voices (24 Dec). A drawing changed at the same timing still needs --redo."""
+    import hashlib
+    told = repr((SHOTS, [(ln['who'], ln['text'], ln['words']) for ln in LINES]))
+    return f'{KEEP}/{hashlib.md5(told.encode()).hexdigest()[:10]}'
+
+
 def _drawn(i):
     """One drawing of the film, kept: (its path, the body check's faults)."""
     import humancheck as HC
-    f = f'{KEEP}/{i:04d}'
+    f = f'{_kept()}/{i:04d}'
     if os.path.exists(f + '.png') and os.path.exists(f + '.json'):
         return f
     import json
@@ -714,13 +728,14 @@ def animatic(out, redo=(), clean=False):
     wav = out + '.voices.wav'
     audiokit.write_wav(wav, SO.soundtrack(LN.film_lines(), DUR))
     cv2.setNumThreads(1)
-    os.makedirs(KEEP, exist_ok=True)
+    keep = _kept()
+    os.makedirs(keep, exist_ok=True)
     n = int(round(DUR * FPS))
     first = [int(round(drawn_at(i / FPS) * FPS + 1e-3)) for i in range(n)]
     if redo:
         for i in set(first):
-            if shot_of(i / FPS) in redo and os.path.exists(f'{KEEP}/{i:04d}.json'):
-                os.remove(f'{KEEP}/{i:04d}.json')
+            if shot_of(i / FPS) in redo and os.path.exists(f'{keep}/{i:04d}.json'):
+                os.remove(f'{keep}/{i:04d}.json')
     p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
                           '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     hc, said, i, runs = HC.Writer(os.path.basename(out)), 0, 0, []

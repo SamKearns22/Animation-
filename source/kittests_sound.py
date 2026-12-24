@@ -6,6 +6,7 @@ MAP
   one_loudness() ............. loudness.level brings a quiet and an over-the-limit file to the target, both sides the same, picture kept
   join_keeps_loudness() ...... joining one-channel pieces takes nothing off their loudness (Brexit Is Done lost 3 dB)
   beep_seen_in_any_take() .... swearcheck hears a swear in a take kept outside source/audio, beeped or not
+  kept_drawings_know_timing()  a line said later or a shot made longer never shows drawings kept from the old timing
 """
 import os
 import subprocess
@@ -115,3 +116,19 @@ def beep_seen_in_any_take():
         v[k] = .2 * np.sin(2 * np.pi * 1000 * k / 48000)
         beeped = swearcheck.faults(film, _video(os.path.join(d, 'b.mp4'), v))
     return len(raw) == 1 and not beeped, f'unbeeped: {len(raw)} fault, beeped: {len(beeped)}'
+
+
+@test
+def kept_drawings_know_timing():
+    """Patriot Christmas animatic 6 started on animatic 5's drawings: kept by frame number, they outlived the retiming (24 Dec)."""
+    import patriot_christmas as P
+    P.one_film()
+    was, lines, shots = P._kept(), P.LINES, P.SHOTS
+    try:
+        P.LINES = [dict(ln, words=[(a + .1, b + .1) for a, b in ln['words']]) if k == 3 else ln for k, ln in enumerate(lines)]
+        said_later = P._kept()
+        P.LINES, P.SHOTS = lines, [(s, a, b + .5 * (s == '12')) for s, a, b in shots]
+        longer = P._kept()
+    finally:
+        P.LINES, P.SHOTS = lines, shots
+    return len({was, said_later, longer}) == 3 and P._kept() == was, 'a line moved and a shot lengthened each start a new folder'

@@ -226,7 +226,7 @@ def s4(t):
         pf.setdefault('blink', False)                                              # his one shut-eyed moment is on "Christ"
     hit = keys(t, (up - .02, 0.0), (up + .08, 1.0, 'out'), (up + .5, 0.0))
     sf = face(t, (0, st('uneasy')), (ch + .3, st('worried', brow_up=(.03, -.01))), (wh + .1, st('worried', wide=.7)),
-              (wh + .9, st('worried', look=.2, gaze_dy=0.0)), (up - .04, st('worried', wide=.7, look=.5, gaze_dy=.5)), (up + .45, st('worried')))
+              (min(wh + .9, up - .30), st('worried', look=.2, gaze_dy=0.0)), (up - .04, st('worried', wide=.7, look=.5, gaze_dy=.5)), (up + .45, st('worried')))
     return 'close', [santa(t, sf, lean=-2.5 * hit, nod=.6 * hit), patriot(t, pf, {'R': R_}, n, pole={'R': 'down'}, nod=-.8, tilt=shake, size=.8, head_yaw=-45), elf(t, {})]
 
 
@@ -317,7 +317,7 @@ def s7(t):
               (this + .05, dict(this_, brow_up=(.06, .02), wide=.2)), (smile - .05, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.45)),      # for me?
               (took - .40, dict(this_, brow_up=.06, wide=.6)), (gasp - .06, dict(this_, brow_up=.065, wide=1.0)), (gasp + .45, dict(ON_SANTA, brow_up=.065, wide=.95, frown=-.03)),
               (gasp + 1.15, dict(this_, brow_up=.065, wide=.9, frown=-.03)))
-    if gasp <= t < gasp + .45:
+    if gasp <= t < gasp + .60:
         pf['mouth'] = 'v:O'                                                        # the small gasp
     m = T.mouth(w, t)
     if m:

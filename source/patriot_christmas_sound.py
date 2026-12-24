@@ -3,10 +3,12 @@
 
   voices() ......... {line n: (his take cleaned the shared way (takes.clean), cut to that line, the second on the film's clock it
                      starts)}; one take can hold two lines (Santa_6: "Ho ho ho..." and "Now, get the f***...")
+  cleaned(names) ... each speaker's takes cleaned together, the gasp and the "aww" on their own; GAIN_DB: quieter by so much
+  gasp_at() ........ when his gasp sounds
   LEAD, TAIL ....... how much is kept before a line's first word and after its last
   BEEP ............. {line n: [(start, end) in the take]}: the 1 kHz beep over the middle of a swear, set by the sound itself
   give(lines) ...... every line with a take gets `_voice`, `start` and `bleep`, so the voice check reads exactly what the film plays
-  soundtrack() ..... the whole film's sound, mastered (audiokit.master); silent where a line has no take yet
+  soundtrack() ..... the whole film's sound, mastered (audiokit.master); the gasp laid in
 """
 import os
 
@@ -19,20 +21,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOUNDS = os.path.join('..', '..', 'sounds', 'patriot-christmas', '')      # from source/audio, where takes.clean looks
 SR = A.SR
 LEAD, TAIL = .07, .22
+ALONE = ('Patriot_Aww', 'Patriot_Gasp')
+GAIN_DB = {'Patriot_Aww': -2.0, 'Patriot_Gasp': -6.0}      # a small gasp (the script), an "aww" under his talking
 BEEP = {'Now,': [(6.69, 6.94)]}                # "fuck" in Santa_6: its f and its k are heard, the middle is not
 
 
+def cleaned(names):
+    """{take: (its sound, seconds cut from its start)}: each speaker's takes matched to each other (two people are never pulled to one
+    tone), the sounds without words on their own."""
+    out = {}
+    for group in ([n for n in names if n.startswith('Santa')], [n for n in names if n.startswith('Patriot') and n not in ALONE],
+                  *[[n] for n in names if n in ALONE]):
+        if group:
+            clean, cut = TK.clean(SOUNDS, {i: [n] for i, n in enumerate(group)})
+            for i, n in enumerate(group):
+                out[n] = (clean[i] * 10 ** (GAIN_DB.get(n, 0.0) / 20), cut[(i, n)])
+    return out
+
+
 def voices(lines):
-    have = sorted({ln['take'] for ln in lines if ln.get('take')})
-    if not have:
-        return {}
-    clean, cut = TK.clean(SOUNDS, {i: [name] for i, name in enumerate(have)})
+    have = cleaned(sorted({ln['take'] for ln in lines if ln.get('take')}))
     out = {}
     for ln in lines:
         if not ln.get('take'):
             continue
-        i = have.index(ln['take'])
-        x, off = clean[i], cut[(i, ln['take'])]
+        x, off = have[ln['take']]
         a, b = ln['heard'][0][0] - LEAD - off, ln['heard'][-1][1] + TAIL - off
         i0, i1 = max(0, int(a * SR)), min(len(x), int(b * SR))
         v = x[i0:i1].copy()
@@ -57,10 +70,19 @@ def give(lines):
     return lines
 
 
+def gasp_at():
+    """When he gasps, on the film's clock: as patriot_christmas_talk.s7 draws it (the present is in his hands .35 s after Santa's line)."""
+    import patriot_christmas_lines as LN
+    return next(a for s, a, _ in LN.SHOTS if s == '7') + LN.ends(LN.line('7', 'santa', 1)) + .35 + .12
+
+
 def soundtrack(lines, dur):
     mix = np.zeros(int(round(dur * SR)))
     for v, t, _ in voices(lines).values():
         i = int(round(t * SR))
         v = v[:max(0, len(mix) - i)]
         mix[i:i + len(v)] += v
+    x = cleaned(['Patriot_Gasp'])['Patriot_Gasp'][0]        # his gasp, on the frame his eyes go wide (shot 7)
+    i = int(round((gasp_at() - .05) * SR))
+    mix[i:i + len(x)] += x[:len(mix) - i]
     return A.master(mix)[0]
