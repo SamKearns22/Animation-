@@ -24,16 +24,17 @@ say DONE, mark this job STARTED there, push, then open the chat (create_session:
 Cost: aim under 3% of a week.
 
 ## Where things stand
-- **DONE 24 Dec but for one thing that needs Sam's Y** (session_01J1JB7ZjivH65KPERrVMY1K). `guides/*.md` with CLAUDE.md: 81,802 words to 21,669; 18,263 once the two drafts below are in.
-- **Needs Sam: Y or N to the shorter CLAUDE.md and rulebook.** The app's safety check refused a chat rewriting its own standing instructions, so both stand as they were and nothing was done another way. Ready, whole:
-  `notes/proposals/trim-24-dec/claude-md-draft.md` and `rulebook-draft.md`. On his Y: copy each over `CLAUDE.md` and `guides/film-quality-rules.md`, then delete `guides/rule-history.md` (a three-line signpost, there because both old pages point to it).
-- **What a chat reads now, in words** (before, now, with the drafts): planning 27,600 / 8,400 / 6,800; building 10,300 / 5,400 / 3,800; notes round 5,500 / 4,700 / 2,900; animatic 6,100 / 4,700 / 2,900; final 5,700 / 4,700 / 2,900.
+- **DONE 24 Dec** (session_01J1JB7ZjivH65KPERrVMY1K). `guides/*.md` with CLAUDE.md: 81,802 words to about 18,600.
+- **CLAUDE.md and the rulebook** went in on Sam's Y, 24 Dec ("Y. 100% confident this will work and not compromise quality?"; answered no, not 100%). His question led to a rule-by-rule comparison first: about twenty small details the short
+  versions had dropped were put back (25 degrees for front on, the ways a chain of chats may stop, what is saved online waits for its checks ...). The old pages, whole: `notes/archive/claude-md-to-24-dec.txt`, `notes/archive/rulebook-to-24-dec.md`.
+- **If the first new film gets a note an old page would have prevented:** find the line in those two pages, or `git show 2790ec4:guides/NAME.md`, and put it back in the page that stage reads.
+- **What a chat reads now, in words** (before, now; about): planning 27,600 / 7,000; building 10,300 / 4,100; notes round 5,500 / 3,100; animatic 6,100 / 3,200; final 5,700 / 3,100.
 - **Which sections chats opened** (780 chats, `notes/ledger/*.json`): job-packs 304 chats, rulebook 190, catalogue 119, satire 79; reference-pack 4, best-practice 7, methods and pose-gallery 14 each, nearly all word searches.
 
 ## Where everything went
 | page | words before, now | what happened |
 |---|---|---|
-| rule-history | 19,733 to 46 | moved whole, word for word, to `notes/archive/rule-history.md` |
+| rule-history | 19,733 to 0 | moved whole, word for word, to `notes/archive/rule-history.md` |
 | kit-catalogue | 15,379 to about 2,800 | every shared piece kept, one line each; finished films' things are names only, with how to see them in history |
 | satire | 6,158 to 1,950 | rewritten for films made from their words; Sam's 23 Dec verdict on the look (what makes a drawing look AI-made) joined "The look" |
 | best-practice | 6,162 to 620 | general animation theory gone; the scene lessons kept |
@@ -46,10 +47,10 @@ Cost: aim under 3% of a week.
 - New films' people: the method list and the start of a pose job still told chats to use the old solid body; now flat (Statement Three, 23 Dec). `methods.py`, `handover.py` (POSE JOB), `kitlist.py`, `catalogue.py` changed to match.
 - Hair: three versions to pick from, against "one, never three": one (19 Dec). Sign-off on every film: none (18 Dec). Contact sheets: none (7 Dec). A note means "add a check": mend the tool (24 Dec). Hook Text in the middle and level: the tilted card (18 Nov).
 - Weight on one leg "the natural way to stand": no (Sam, 11 Nov). Percent-of-a-week prices in the learn-first list: gone (no predicted prices, 23 Dec).
-- Only in the drafts: the "Cost:" line on every long chat (against 26 Nov); the three lines at the foot of every message; two waiting-for-a-render rules (20 Dec's stays); 105 used twice (the one about messaging the opener becomes 106).
+- In CLAUDE.md and the rulebook: the "Cost:" line on every long chat (against 26 Nov); the three lines at the foot of every message; two waiting-for-a-render rules (20 Dec's stays); 105 used twice (the one about messaging the opener becomes 106).
 
 ## Rules, before and after
-Every number is in the rulebook draft: its row, or "Old numbers" at the foot (done by a tool / kept in a guide / joined / ended by Sam). None dropped. Rules 16, 18, 20, 22, S8, S9 had left the rulebook on 9 Dec because a check kept them; those checks went on 24 Dec, so their
+Every number is in the rulebook: its row, or "Old numbers" at the foot (done by a tool / kept in a guide / joined / ended by Sam). None dropped. Rules 16, 18, 20, 22, S8, S9 had left the rulebook on 9 Dec because a check kept them; those checks went on 24 Dec, so their
 words are now in `guides/satire.md` and `guides/figure-rig.md`, where a chat reads them. Sam's own words that left a page: `notes/archive/sams-words-from-the-guides.md`.
 
 **Lost:** the twelve principles and other textbook theory; the table of answers to messages from checks that are gone; the research source lists; the old solid people's pose tables and settings; the story behind each lesson where the lesson says it alone.

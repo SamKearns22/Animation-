@@ -3,7 +3,7 @@
 **The default (Sam, 23 Dec: house style first):** a new pose is a flat drawing, front, side and back, added to the flat people's own files (`guides/figure-rig.md` 1) for every build, never drawn for one film. Say in the first reply which file it goes in. Solid 3D only with Sam's yes to that shot.
 
 ## The Learn-First rule (rule 86)
-Before a new pose, a move against an object or a hard camera view, remind Sam in one line of what could be learned first, each as a grey practice clip with its time. He picks which, if any; nothing waits unless he picks it (Sam, 26 Nov: "we will manually choose them"). The start of a chat prints the ones a job's notes name.
+Before a new pose, a move against an object or a hard camera view, remind Sam in one line of what could be learned first, each as a grey practice clip with its time and cost. He picks which, if any; nothing waits unless he picks it (Sam, 26 Nov: "we will manually choose them"). The start of a chat prints the ones a job's notes name.
 Passed by him and built: standing, gestures, sitting (chair, bench, desk, car), walking, running, stumbling, kneeling, crouching, lying and getting up side on, climbing a wall or ladder, carrying, punches and kicks, dancing, crowds, skirts.
 What is not (`what | proven? | words that name it | what must be learned | time`):
 

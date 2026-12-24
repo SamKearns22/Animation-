@@ -22,6 +22,6 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
 - **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec), `notes/old-code-search-job.md` (DONE 24 Dec; the closed store deleted, Sam's Y), `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
 - **Build the rules into the tools** (Sam's Y, 24 Dec): DONE 24 Dec. `notes/rules-into-tools-job.md`; its real proof is the first new film.
-- **Trim the rules and guides** (Sam's Y, 24 Dec): DONE 24 Dec, but the shorter CLAUDE.md and rulebook wait for Sam's Y (drafts ready, how to put them in: `notes/trim-guides-job.md`).
+- **Trim the rules and guides** (Sam's Y, 24 Dec): DONE 24 Dec. `notes/trim-guides-job.md`; its real proof is the first new film.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).

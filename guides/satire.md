@@ -28,7 +28,7 @@ Sam, 23 Dec: keep the "Filmcow" art style, "more deadpan, a little flatter, but 
 - **Never draw blind.** No reference: stop and ask Sam; never from memory.
 - **A reference is a checklist.** Write down what it shows (how many, colours, positions, which way it faces, brands, proportions; read every word on it), then `python3 source/compare.py REF OURS OUT.jpg` and tick each one before sending.
 - **A likeness:** write the four things a stranger would know them by before tracing (`notes/blocks-faces.md`); look beside two photos, one turned; judge at phone size.
-- **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up). People at their real heights beside each other. Never resize a person to fit a prop: change the pose.
+- **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up). People at their real heights beside each other. Skirts start at the waist, suit jackets end below the hips, a knee-length hem sits at the knee. Never resize a person to fit a prop: change the pose.
 
 ## Movement
 Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `holds`, `hand R:`, `arms:`, `does:` (`source/blocks_acts.py`, `source/blocks_dance.py`). The body, the hands and the numbers: `guides/figure-rig.md`.
@@ -48,17 +48,19 @@ Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `holds`, `hand 
 
 ## Staging and acting
 - **Natural, moderate movement** (Sam, 16 Oct): never stock-still like a robot or scarecrow, never frantic unless the script says so: weight shifts, glances, small gestures, a sigh. Idle life is a held pose with a small shift now and then, never a looping sway. If unsure what suits a person or scene, describe it to him before the stills. A dead-still hold that is the joke is fine.
+- **A talking head tilts and nods with the voice,** never a still "talking photo" (Sam, 11 Nov).
 - **Eyes jump** to a new thing in one drawing; only following something that moves is smooth.
 - **People react before a hit lands** (Sam): anyone about to be struck sees it coming and backs away, raises hands, cowers.
 - Background people behave normally, with relaxed faces; nobody looks at the camera unless the script says so. Anyone in a close-up is also seen in a wide shot.
 - A small or distant person reacts with the whole body; a face-only reaction is for close shots.
 - **Would a stranger name the right feeling at phone size?** Ask it of every key face. Sad or weary: brows up in the middle, mouth corners down. Calm upward curves read as content, even mid-sigh.
 - **Compose the frame, not only the floor:** each action has its own area; never pile them in one corner. Every prop a joke needs is at least 40 dots of the 1920.
+- A dial or score on screen sits inside the safe area, big enough to read on a phone, with no decorative icons beside it (Sam: cluttering); a long number is shown short (1.3M), the full figure on a plate.
 - A selfie: the phone arm runs out of the frame towards us, and we never see a phone in that hand.
 
 ## Subtitles and sound
 - **Subtitles:** two to five words at a time, each on its first word, never ahead of the voice; a punchline gets its own. Spelled as spoken; words are never disguised. Sam's times refer to the last video he watched.
-- **Voices only** unless the script or Sam asks for effects. No room tone or background hum: silence stays silent. An effect starts when it really starts, one per hit, only with it in frame.
+- **Voices only** unless the script or Sam asks for effects. No room tone or background hum: silence stays silent. An effect starts when it really starts, one per hit, only with it in frame. A join in a song skips or doubles no beat.
 - **Cut a recording only in a moment of silence;** lines recorded in one go and played back to back stay one unbroken piece. The tail of a word is kept, the voice softened and the loudness set by the tools (`takes.clean`, `finish.py`): never squash a voice to make it loud.
 - **A bad sound:** first a clip of the original beside ours at the same volume, to learn where the fault is. A sound fix goes to Sam as sound over one still before any render. Wind rumble, dead silence or a jump in volume in his take may be meant: ask, change nothing.
 - Speech-to-text starts a word too early at a take's first word and after a pause: set those from the sound itself.
