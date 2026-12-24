@@ -117,7 +117,7 @@ Also left by the 7 Dec handover check (not Coplifting's): animations/dwpd-final.
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Closed 5 Dec: R2, R3, R4, R5, R11. Branches seen at the 5 Dec start, log or settings files only, left unmerged and named here: wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892.
 Each waits until Sam names it. No chat starts one, opens a chat for one, or asks Sam about one until then.
-- **R24. Falling, to the best quality we can (Sam, 23 Dec). RESEARCH DONE 24 Dec, waits for his answers: notes/falling-job.md.** Sam, asked whether to stretch the drawings only when someone falls: "Y to all expect stretching when
+- **R24. Falling, to the best quality we can (Sam, 23 Dec). RESEARCH DONE 24 Dec, Sam answered, build scheduled for 01:51 on 25 Dec: notes/falling-job.md.** Sam, asked whether to stretch the drawings only when someone falls: "Y to all expect stretching when
   falling, falling might have to be its own build chat, keep a note of this as a reserve job to research it and analyse how we can do it to best quality." Opus, high; its own chat, best after the human body kit
   (notes/body-kit.md), whose body it uses. **Research and analyse first, then a plan and price to Sam before building.**
   - **What we have:** the trial's trip-and-fall, knocked-off-feet, dive and fight falls (notes/blocks/body/3-hard-moves.mp4, 4-two-people.mp4; blocks_moves.py), posed by hand because the copy of the recordings we used leaves the falls out (24 Dec: another copy has them, notes/learn/falling/README.md);
