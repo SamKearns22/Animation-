@@ -1,0 +1,802 @@
+{
+ "film": "rules-into-tools-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-24",
+   "chat": "73b49d87",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.97,
+   "src": "estimate",
+   "sid": "session_01J1JB7a1sXYfrwHd1bXDCgN",
+   "effort": "xhigh",
+   "steps": 61,
+   "hist_k": 419,
+   "kinds": {
+    "tool search": 27.1,
+    "whole-file .py read": 1.0,
+    "renders": 4.8,
+    "pictures": 4.6,
+    "reading chat records": 0.6,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "reading notes": 0.9,
+    "app tools (chats, files sent)": 0.5,
+    "Claude's words (thinking and writing)": 29.1,
+    "messages and reminders": 28.4,
+    "start-up reading": 2.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 59,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 13,
+    "pictures": 13,
+    "other": 13
+   },
+   "split": {
+    "usd": 10.8731,
+    "total": 10.8731,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 46.8,
+     "Claude's words": 26.6,
+     "carried history": 23.5,
+     "start-up floor": 3.0
+    },
+    "origins": {
+     "Claude's words": 36.6,
+     "messages and reminders": 35.6,
+     "result: tool search": 16.4,
+     "result: pictures": 4.5,
+     "start-up floor": 3.0,
+     "result: other": 2.1,
+     "result: renders": 1.0,
+     "result: whole-file .py read": 0.7
+    },
+    "named": {
+     "our hooks (start-up, checks after each step)": 20.2,
+     "background-job notices": 15.1,
+     "thinking": 14.7,
+     "writing code": 13.6,
+     "reading kit code": 8.0,
+     "reading notes": 5.1,
+     "writing notes": 4.8,
+     "looking at pictures": 4.5,
+     "start-up reading (rules, tools, first files)": 3.0,
+     "commands": 2.8,
+     "running checks and tools": 2.2,
+     "renders": 1.5,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "start-up and handover tools": 0.7,
+     "reading chat records": 0.7,
+     "messages to Sam": 0.5,
+     "reading guides": 0.5,
+     "the app's notices and reminders": 0.3,
+     "app tools (chats, files sent)": 0.3,
+     "helper and chat prompts": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 20,
+    "work_pct": 0.71,
+    "reads": [
+     [
+      "source/film_plan.py",
+      17.0,
+      0.1861
+     ],
+     [
+      "source/places.py",
+      7.4,
+      0.0692
+     ],
+     [
+      "source/playing.py",
+      3.6,
+      0.0387
+     ],
+     [
+      "source/blocks_people.py",
+      3.8,
+      0.0357
+     ],
+     [
+      "source/sizes.py",
+      3.1,
+      0.0318
+     ],
+     [
+      "notes/checks-one-by-one-job.md",
+      1.9,
+      0.0223
+     ],
+     [
+      "source/blocks_poses.py",
+      2.2,
+      0.0213
+     ],
+     [
+      "notes/clipping-job.md",
+      1.9,
+      0.0201
+     ],
+     [
+      "source/blocks_flat.py",
+      2.1,
+      0.0187
+     ],
+     [
+      "notes/checks/verdicts.md",
+      1.7,
+      0.0186
+     ],
+     [
+      "source/flatsolid.py",
+      1.8,
+      0.017
+     ],
+     [
+      "source/facesize.py",
+      1.6,
+      0.016
+     ],
+     [
+      "story/satire-template-places.txt",
+      1.6,
+      0.016
+     ],
+     [
+      "/tmp/rit/b2.png",
+      1.7,
+      0.016
+     ],
+     [
+      "source/kitreuse.py",
+      1.4,
+      0.0157
+     ],
+     [
+      "source/world.py",
+      1.7,
+      0.0152
+     ],
+     [
+      "/tmp/rit/b1.png",
+      1.6,
+      0.0151
+     ],
+     [
+      "notes/rules-into-tools-job.md",
+      1.2,
+      0.0149
+     ],
+     [
+      "notes/rules-nothing-keeps.md",
+      1.1,
+      0.0135
+     ],
+     [
+      "notes/next-jobs.md",
+      1.1,
+      0.0135
+     ],
+     [
+      "notes/learn/places-props/rooms.py",
+      0.7,
+      0.0081
+     ],
+     [
+      "notes/learn/places-props/street_people.py",
+      0.7,
+      0.0081
+     ],
+     [
+      "source/handover.py",
+      0.7,
+      0.008
+     ],
+     [
+      "story/engine-proof-plan.txt",
+      0.7,
+      0.0066
+     ],
+     [
+      "guides/satire.md",
+      0.5,
+      0.0049
+     ],
+     [
+      "story/satire-template-plan.txt",
+      0.5,
+      0.0049
+     ],
+     [
+      "story/satire-template-people.txt",
+      0.5,
+      0.0049
+     ]
+    ],
+    "base_pct": 4.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 10,
+     "other": 6,
+     "shared:handover.py": 2,
+     "shared:kitreuse.py": 2,
+     "shared:film.py": 1,
+     "shared:film_plan.py": 4,
+     "shared:sizes.py": 1,
+     "shared:cover.py": 3,
+     "shared:blocks_people.py": 4,
+     "shared:blocks_flat.py": 2,
+     "shared:places.py": 4,
+     "shared:blocks_poses.py": 1,
+     "shared:facesize.py": 1,
+     "shared:world.py": 1,
+     "shared:places_furniture.py": 1,
+     "shared:flatsolid.py": 1,
+     "shared:physical.py": 2,
+     "shared:body.py": 1,
+     "guides": 1,
+     "shared:preflight.py": 1,
+     "shared:setparts.py": 2,
+     "shared:blocks_acts.py": 1,
+     "shared:movesize.py": 1,
+     "shared:blocks_face.py": 1,
+     "shared:satire_template.py": 2,
+     "shared:film_engine.py": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/rules-into-tools-job.md",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      4902
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git branch --show-current; git branch -a | head -20; ls",
+      "",
+      308
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/rules-into-tools-job.md",
+      "python3 source/handover.py start session_01J1JB7VuWRg2XmGJ9meT3wh --notes notes/",
+      "",
+      939
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/rules-nothing-keeps.md notes/checks-one-by-one-job.md notes/next-jobs.md",
+      "cat notes/rules-nothing-keeps.md; echo ------; cat notes/checks-one-by-one-job.m",
+      "",
+      13564
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "notes/learn/places-props/rooms.py notes/learn/places-props/street_people.py sour",
+      "sed -n '1,30p' notes/learn/places-props/rooms.py; echo ----; sed -n '30,75p' not",
+      "",
+      5508
+     ],
+     [
+      7,
+      "other",
+      "shared:kitreuse.py",
+      "source/kitreuse.py source/handover.py",
+      "closed faults\\|REFUSED",
+      "",
+      5404
+     ],
+     [
+      8,
+      "other",
+      "shared:film.py",
+      "source/film.py notes/learn/places-props",
+      "def stills\\|def render\\|def sheet\\|Pool\\|^def ",
+      "",
+      6277
+     ],
+     [
+      9,
+      "other",
+      "shared:kitreuse.py",
+      "notes/learn/places-props/rooms.py notes/learn/places-props/street_people.py note",
+      "Pool",
+      "",
+      2790
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/checks-one-by-one-job.md",
+      "sed -n '71,93p' /tmp/claude-limits/print-10828-32140.txt; sed -n '60,140p' notes",
+      "",
+      3062
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/learn/places-props/street_people.py notes/acting-and-joins-job.md notes/pl",
+      "Where things stand",
+      "",
+      5448
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "wc -l source/{film_plan,playing,cover,world,sizes,film_engine,satire_template,fl",
+      "",
+      2283
+     ],
+     [
+      13,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '1,420p' source/film_plan.py # all",
+      "",
+      24755
+     ],
+     [
+      16,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '420,820p' source/film_plan.py # all",
+      "",
+      22526
+     ],
+     [
+      17,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '820,1201p' source/film_plan.py # all",
+      "",
+      20718
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "notes/ledger notes/ledger/sam notes/ledger/sam/* notes/*.md notes/**/*.md notes/",
+      "seen before\\|given before",
+      "",
+      7517
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/checks/verdicts.md",
+      "cat notes/checks/verdicts.md | cut -c1-420 | head -200 # all",
+      "",
+      6942
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "notes/archive",
+      "^\\| *[0-9]",
+      "",
+      2941
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md",
+      "^| *[0-9NP]",
+      "",
+      16627
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/birthday.md",
+      "^| *[0-9NP]",
+      "",
+      7268
+     ],
+     [
+      25,
+      "other",
+      "shared:sizes.py",
+      "source/sizes.py source/blocks_flat.py source/blocks_people.py source/blocks_spee",
+      "^def \\|^class ",
+      "",
+      12529
+     ],
+     [
+      26,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def nearest",
+      "",
+      3476
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "guides/satire.md story/satire-template-plan.txt story/satire-template-people.txt",
+      "sed -n '1,40p' guides/satire.md | cut -c1-1200; cat story/satire-template-plan.t",
+      "",
+      5839
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/film_engine.py",
+      "def \\|held",
+      "",
+      7088
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_poses.py source/blocks_shapes.py source/flat",
+      "held\\|HELD\\|PROPS\\b",
+      "",
+      4557
+     ],
+     [
+      31,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      7459
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "sed -n '350,524p' source/blocks_poses.py | cut -c1-260 # all",
+      "",
+      8711
+     ],
+     [
+      33,
+      "other",
+      "shared:facesize.py",
+      "source/facesize.py source/propsheet.py story/satire-template-places.txt",
+      "size",
+      "",
+      13075
+     ],
+     [
+      39,
+      "other",
+      "shared:places.py",
+      "source/places.py source/flatsolid.py source/world.py",
+      "^def \\|^class ",
+      "",
+      14687
+     ],
+     [
+      40,
+      "other",
+      "shared:world.py",
+      "source/world.py source/places.py",
+      "sed -n '1305,1450p' source/world.py; sed -n '679,790p' source/places.py # all",
+      "",
+      13387
+     ],
+     [
+      41,
+      "other",
+      "shared:places.py",
+      "source/places.py source/blocks_flat.py source/*.py",
+      "NEAR_TOL",
+      "",
+      16502
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_poses.py source/places_furniture.py source",
+      "def reach\\|def named\\|def places\\|def rise\\|def sit\\b\\|def sit(\\|def stand\\|def ",
+      "",
+      8114
+     ],
+     [
+      43,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_street.py story/ready-places.txt story/",
+      "size",
+      "",
+      5866
+     ],
+     [
+      44,
+      "other",
+      "shared:cover.py",
+      "source/cover.py /home/user/Animation-/notes/learn/rules-into-tools",
+      "def piece",
+      "",
+      5659
+     ],
+     [
+      45,
+      "other",
+      "shared:flatsolid.py",
+      "source/flatsolid.py source/blocks_flat.py source/blocks_poses.py",
+      "def follow\\|def labels",
+      "",
+      6628
+     ],
+     [
+      46,
+      "other",
+      "shared:physical.py",
+      "source/physical.py notes/rules-nothing-keeps.md. source/body.py source/blocks_bo",
+      "s chest\nTOLD, when it cannot be kept (F.cannot, among film_plan",
+      "",
+      193
+     ],
+     [
+      47,
+      "other",
+      "shared:body.py",
+      "source/body.py source/film_plan.py source/physical.py",
+      " else 0)\n            h = self.named_at(w, mk, sd, ",
+      "",
+      4135
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20; git branch --show-current; git log --oneline | he",
+      "",
+      3094
+     ],
+     [
+      56,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "python3 - <<'E' p='source/physical.py'; s=open(p).read() a=\"\"\" at = ('at', *_pla",
+      "",
+      651
+     ],
+     [
+      59,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| *\\(1\\|5\\|6\\|10\\|17\\|18\\|40\\|41\\|43\\|78\\|83\\|92\\|96\\|98\\|102\\|104\\|105\\|28\\|89",
+      "",
+      3863
+     ],
+     [
+      60,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "cat /tmp/rit/r[1-4]; sed -n 36,75p source/preflight.py; python3 - <<'E' import s",
+      "",
+      3989
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/73b49d87-c3af-5781-b10c-ea95f0bf1fe9/tas",
+      "",
+      441
+     ],
+     [
+      63,
+      "other",
+      "shared:blocks_people.py",
+      "story/*-people.txt source/blocks_people.py source/places_parts.py source/places_",
+      "^# [A-Za-z]*:",
+      "",
+      19477
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py story/*-people.txt source/people.py source/satire_parts.",
+      "'house'",
+      "",
+      11576
+     ],
+     [
+      65,
+      "other",
+      "shared:setparts.py",
+      "source/setparts.py source/places_furniture.py source/blocks_acts.py source/peopl",
+      "def sign",
+      "",
+      5612
+     ],
+     [
+      66,
+      "other",
+      "shared:setparts.py",
+      "source/setparts.py source/places_furniture.py source/physical.py source/sizes.py",
+      "lie_down",
+      "",
+      1697
+     ],
+     [
+      71,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py",
+      "behind=\\|front=\\|'behind'\\|'front'",
+      "",
+      988
+     ],
+     [
+      74,
+      "other",
+      "shared:movesize.py",
+      "source/movesize.py /home/user/Animation-/notes/learn/rules-into-tools",
+      "git add -A source notes && git commit -qm \"Rules into tools: acts start and end ",
+      "",
+      3940
+     ],
+     [
+      75,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '1676,1778p' source/blocks_flat.py # all",
+      "",
+      6619
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "sed -i 's/B turns: 20 from 2.5\\\\nA arms: folded from 3\\\\nB arms: hips from 3.4/A",
+      "",
+      14
+     ],
+     [
+      80,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/actingset.py source/dumbsday*.py source/blocks_*.py",
+      "gaze_dy",
+      "",
+      3573
+     ],
+     [
+      82,
+      "other",
+      "shared:film_plan.py",
+      "guides/film-quality-rules.md source/film_plan.py notes/trim-guides-job.md",
+      "^\\| *(17|P10|96|74|6|M1|O4|O3|M2|102|92|98|41|S3|97|20|43|18) *\\|",
+      "",
+      5107
+     ],
+     [
+      85,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/preflight.py source/engine_proof.py story/engin",
+      "(timeout 115 python3 source/satire_template.py final /tmp/rit/st.mp4 --small --s",
+      "",
+      3928
+     ],
+     [
+      86,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/cover.py source/world.py source/film_engine.py ",
+      "drawn over",
+      "",
+      2655
+     ],
+     [
+      87,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/film_engine.py source/blocks_look.py",
+      "ROOMS",
+      "",
+      5002
+     ],
+     [
+      89,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/quickrender.py",
+      "fps",
+      "",
+      4344
+     ],
+     [
+      90,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/satire_template.py source/data/world/--main--/st3.m",
+      " source/film_engine.py && (timeout 100 python3 source/satire_template.py final /",
+      "",
+      31
+     ],
+     [
+      91,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/satire_template.py source/data/world/--main--/st*.m",
+      "ZeroDivisionError",
+      "",
+      937
+     ],
+     [
+      93,
+      "other",
+      "shared:places.py",
+      "source/places.py notes/ledger/*.md notes/ledger/*.tsv notes/building-blocks.md n",
+      "traced? head|head traced|heads? (built|traced)|one head|a head",
+      "",
+      1348
+     ],
+     [
+      95,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "python3 - <<'E' p='notes/next-jobs.md'; s=open(p).read() a=\"WAITING for the four",
+      "",
+      94
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
