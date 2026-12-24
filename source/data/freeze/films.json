@@ -621,5 +621,18 @@
   },
   "save": "0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00",
   "pre": "M.tracks(); M.set_ss(2)"
+ },
+ "patriot-christmas": {
+  "module": "patriot_christmas",
+  "videos": [
+   "patriot-christmas-vertical.mp4"
+  ],
+  "saves": {
+   "patriot-christmas-vertical.mp4": "4d5c2e1d897238202319c7f0b001c6d7919c8a06"
+  },
+  "save": "4d5c2e1d897238202319c7f0b001c6d7919c8a06",
+  "pre": "import house_look; M.whole = lambda t: house_look.apply(M.picture(M.drawn_at(t)).convert('RGBA'))",
+  "fn": "whole",
+  "posted": "2026-12-24"
  }
 }
