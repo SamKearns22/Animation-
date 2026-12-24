@@ -65,3 +65,10 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 - Next: the cost of pauses (notes/next-jobs.md). The first new film written as a plan is this tool's real proof.
 - **Leftovers in this job's files (from the remaining-checks chat, 24 Dec; looked: the lines are there), put to Sam to delete:** `handover.py` kept_report_faults and the SEND GATE lines (they look for the body check, now gone); `guides/job-packs.md` lines 67 and 86-87
   (posegallery for new poses, the framing stop); `acting.py` check, check_gestures, check_list (no caller found; no catch on record). Sam's Y, 24 Dec: the acting checks and the guide lines are deleted; handover.py's part is DONE 24 Dec, 22:12 (Sam: "3. Y I approve"). Before that: the app's permission check refused it at 12:59 UTC, after Sam's Y ("Logging/Audit Tampering"). The "Continue all work" chat (24 Dec, 21:00) made the same edit before it had found that refusal, then undid it unsaved. Harmless dead lines (they look for a record nothing makes): do not try again, here or in another chat, without a fresh Y from Sam to this one edit.
+
+## 24 Dec, night: is the speaker seen, does anything happen, who is who (Sam's Y)
+- Asked after 18 planted mistakes were put through the plan tool: 12 stopped or put right, 5 passed in silence, among them a woman speaking for 8 s hidden behind a man with her back to us.
+- Built in `source/playing.py`, told by `film_plan` on every film made from a plan, before anything is drawn (0.2 s a film): `heard` (a speaker with their back to us, out of the picture or with over 40% of the face behind
+  something, with the nearest mark that clears it), `dead` (over 2 s with nothing said and nothing written to happen), `alike` (two people in one shot dressed the same; `uniform` in their first line when it is meant).
+- Tried on 13 scenes, right on all 13, nothing false on the clean ones, the proof scene or the template; the hidden cases and the marks it gave were drawn and looked at.
+- Still silent: a feeling that does not suit its line. That is the stranger test's (notes/stranger-test-job.md).

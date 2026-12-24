@@ -46,7 +46,7 @@ start of the swing (s 0.08-0.21), from tops with the hands only 15 cm in front o
 forward, blend the elbow to 'front' early, then `python3 notes/learn/vetoed-props/axe.py plan` (~10 min: it saves
 axe-plan.json, scans, records); look at every drawing full size where axe meets head/arm; `clip OUT`; then clipstamp
 (`clipstamp.stamp(path, axe, times)`) and `seeing.py watch` on it before sending. Then the walking carry, pour, match.
-**Needs Sam:** nothing. Handover check: its one STOP is source/vetoed_props.py (the film chat's file) with no kit-catalogue row: the film chat's to add. Fixed here: handover.py crashed (a second `import glob` inside main). **Read:** CLAUDE.md, this file, axe.py's header. Don't touch notes/vetoed.md or source/vetoed.py.
+**Needs Sam:** nothing. Handover check: its one STOP is source/vetoed_props.py (the film chat's file) with no kit-catalogue row: the film chat's to add. Fixed here: handover.py crashed (a second `import glob` inside main). **Read:** CLAUDE.md, this file, axe.py's header. Don't touch notes/archive/vetoed.md or source/vetoed.py.
 **Sam, 17 Dec (after the moves chat built a pour, match, fire and axe stand-in itself), his words:** "2. I want these
 movements to be done in alignment with our Right First Time rule. That means we use our best tools for the job and run
 the full process." (Option 2: take them out now and wait for this job's versions, even if the animatic is late.) So
@@ -107,5 +107,5 @@ watch, humancheck, critique pack -> send Sam the clip. The walking carry: use wh
 so plainly (the moves chat offered an upright axe at his side, hands low).
 **Time:** Sam finds the pace far too slow. Keep runs to what's needed; don't re-sweep what has passed.
 **Needs Sam:** nothing open (he asked for this handover; ask before opening the next chat if he hasn't said).
-**Don't touch:** notes/vetoed.md, the pour/match branches of vetoed.py, the pour-and-match chat's files.
+**Don't touch:** notes/archive/vetoed.md, the pour/match branches of vetoed.py, the pour-and-match chat's files.
 

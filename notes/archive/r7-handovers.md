@@ -31,7 +31,7 @@
     join; front-view trouser legs too thin (cloth, not calves; show the lap); women seated read as men from the front
     and side (Kemi). Then fresh judges again (judge_r7.py). Also (Sam "1 Y", 25 Nov): kit-test results kept per run,
     each test written as it ends, a restart re-runs only the unfinished; proposal route first, then build. Needs Sam: 3 phone photos (asked, chat 2; Commons answers the web-fetch helper now, so chat 3 tries it too).
-    Read: this entry; results-r7.md; views.py "R7: the seated lower body". No rule requests. Branches named in notes/brexit-is-done.md and open-wounds-chat14 (Open Wounds' chain): not R7's.
+    Read: this entry; results-r7.md; views.py "R7: the seated lower body". No rule requests. Branches named in notes/archive/brexit-is-done.md and open-wounds-chat14 (Open Wounds' chain): not R7's.
 
 ## Chat 3 handover (archived by chat 4, 25 Nov)
   - **R7, where things stand (chat 3, 25 Nov, session_01U3pKR3Cspb5BP616FtwQHs; next: chat 4, Opus high):**

@@ -15,7 +15,7 @@ Then: "Any other waste information slowing down or confusing the project?" Same 
 4. **Small leftovers:** `# BUILT-IN` tags naming tests that are gone (`python3 source/builtin.py check`); the film's start running the old face tool (`kitfilm.py` lookups); the `QUESTION FOR SAM` line that offers room tone, which he ended on 10 Dec. Comments in `moves.py`, `views.py`, `posegallery.py`, `dumbsday_v2.py` naming guide
    pages that are gone: only if that file is being changed anyway (a changed drawing file makes kept pictures be drawn again).
 
-## Not yet his yes (asked 24 Dec by the trim chat; his answers come to that chat, which writes them here)
+## Asked by the trim chat, answered there 24 Dec ("YY and 3. Just delete"; that chat does them: notes/waste-audit-24-dec.md)
 - The cost warning's own words (`notes/patches/pause-cost-hooks.patch`). The app refused it twice; do not touch `.claude/hooks` without his Y in your own chat.
 - 839 branches online; the start's scan of them ran out of its 90 seconds on 24 Dec.
 - Old pictures and clips: `notes/learn` 503 MB, `notes/faces-work` 41 MB, `notes/blocks` 34 MB; folders from before the TikTok films (`concepts`, `concept-art`, `teaser`, `lookbook`, `refs`, `music`, `sounds`, `reserve`, `review`, `out`: about 85 MB). List them for him, what each is and what still uses it; delete nothing.
@@ -26,6 +26,15 @@ Then: "Any other waste information slowing down or confusing the project?" Same 
 - No new check or rule. No film work. Make slow steps short.
 
 ## Where things stand
-- **Next:** Opus, high: items 1 to 4.
-- **Read:** this page; `notes/trim-guides-job.md` ("Left for others").
-- **Needs Sam:** nothing to start.
+- **Items 1 to 4 DONE 24 Dec** (session_01J1JB7ZWAbUchKuVbPvik5p). The last save before the clear-out: **2a427941f** (one file back: `git show 2a427941f:source/NAME.py`).
+- **1. Notes:** 47 pages and one web page moved to `notes/archive/` (the app refused the bulk move; Sam, in this chat: "I approve your bulk moves."). Debts are in next-jobs.md, pointers mended. `check-audit.md` is now `archive/check-audit-26-nov.md`; halo-no-no's
+  older archive copy was replaced by the live one, which held all of it. Not touched: records (`notes/ledger`, `notes/proposals`, the word-for-word copies), which still name the old places. Stay: the 21 pages in `notes/`; Dumbsday's five until it is posted.
+- **2. `story/status.md`:** rewritten, then made to write itself (Sam, 24 Dec: "Surely the where we are page should update automatically"): `source/status.py`, from the films' notes and next-jobs.md, each time he writes and at each chat's end.
+- **3. Code, gone (572 lines):** `checkaudit.py` (counted every check; that audit is over), `codemap.py` (a file's list of parts; `page.py` and `maps.py` do it), `flashes.py` (a gun flash in the old drawing way, for two posted films), `metrics_chart.py` with
+  `metrics_data.py` (the 3 Nov chart of views; the chart and its figures stay in `story/`), `tiktok_overlay.py` (laid TikTok's buttons over a video; no use on record since October).
+  **The other 35 of the 41 are in use:** Patriot Christmas's 6 and the 7 older files it loads; Dumbsday V2's 11; House of Commons's `commons_compare`, `commons_pmq`, `hand_jumps`, `headlife`; `houseline` (the wolf and whale), `phonelook_draw` (run by phonelook), `still` (named by page.py),
+  `maps` (writes each file's opening list), `strokecheck` (Patriot Christmas note 32), and `materials` with `sdf3d` (the 3D horror trailer, which the catalogue names: asked).
+- **4. Leftovers:** 17 tags no longer name tests that are gone (left: one in `.claude/hooks/costwatch.py`, hooks wait for his Y); a film's start no longer runs the old face tool; silence is no longer asked about. The comments in moves, views, posegallery and dumbsday_v2 were left, as told.
+- **Looked at after:** engine-proof's faults and check run; two stills the same dot for dot before and after; `page.py find` answers; kit tests 2 pass, 1 red (knee_one_shape, the same number as before).
+- **Needs Sam:** are Patriot Christmas and Dumbsday V2 posted; may the horror trailer's 3D code go (`props.py`, `materials.py`, `sdf3d.py`; its saved copy stays).
+- **For whoever deletes branches:** claude/dumbsday-v2-final is the only place Dumbsday V2 can be redrawn from: keep it.

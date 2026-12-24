@@ -34,14 +34,14 @@ re-drawn in throwaway copies); rule 93: every view is advice, never a lock.
 - [x] Watch sheets made an advised check (job-packs Checks and animatic; kit-catalogue), with only-changed frames:
       `seeing.py watch CASE --film NAME`, record notes/seeing/FILM-seen.tsv; kittest seeing_watch_only_changed PASS;
       re-drawing the same moment gives the same fingerprint (12 of 12 frames, Brexit c07).
-- Not duplicated: check-knows-intent option 1 (R8, notes/check-audit.md) is about intent lists for the picture
+- Not duplicated: check-knows-intent option 1 (R8, notes/archive/check-audit-26-nov.md) is about intent lists for the picture
   checks; this job only adds ways of looking.
 
 ## Branches the start listed
 - claude/brexit-chat39 (0 h): Open Wounds' live chat 39, left for that chain (film work, pushed by its own chat).
 - claude/upbeat-dirac-w16tn9 (0 h): a live chat's plain-words log and waiting-list archive; not this job's, left for it.
 - claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31: GTA's, named
-  and left by earlier chats (notes/check-audit.md, notes/next-jobs.md); nothing this job needs.
+  and left by earlier chats (notes/archive/check-audit-26-nov.md, notes/next-jobs.md); nothing this job needs.
 
 ## c10 settled (chat 3, 27 Nov)
 Posted GTA vertical matched to the c10 re-draw frame by frame (posted = c10 time minus 1.85 s). At full size, at the

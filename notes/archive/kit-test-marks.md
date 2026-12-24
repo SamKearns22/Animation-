@@ -51,7 +51,7 @@ trials: named here, not merged.
      untested.
   2. guard_labelled_list: replays the same switched-off stop on its 51 past stops. Lost: the same.
   3. estimate_checked_after_next_film: the one-time reminder to bring back the 27 Nov savings estimate after the
-     next posted film. Done 2 Dec (notes/cost-spike-fix.md "Estimate checked"). Lost: nothing (the reminder is spent);
+     next posted film. Done 2 Dec (notes/archive/cost-spike-fix.md "Estimate checked"). Lost: nothing (the reminder is spent);
      its watcher promise line goes with it.
   Kept (checked, still guard something): proposal_route_hook (also tests the by-hand proposal route Sam can ask
   for), practice_mode (tests that those stops stay off), the rest.

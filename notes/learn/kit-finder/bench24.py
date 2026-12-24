@@ -1,4 +1,4 @@
-"""The code finder on the same questions as 24 Dec 2026 (notes/old-code-search-job.md): python3 notes/learn/kit-finder/bench24.py [-v]
+"""The code finder on the same questions as 24 Dec 2026 (notes/archive/old-code-search-job.md): python3 notes/learn/kit-finder/bench24.py [-v]
 words-24dec.json: plain questions with the files that answer them; names-24dec.json: code names chats really looked for; qs.py: the older 37."""
 import json, os, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, '..', '..', '..'))

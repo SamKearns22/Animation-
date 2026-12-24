@@ -12,7 +12,9 @@ The satire: a Patriot Platform goon asks a mall Santa for far-right presents. He
 - **Checked:** overlap check's flagged moments, 20 frames, three runs of drawings, the pop sheet: nothing wrong seen. Readable check could not run on the captions (no record); frames looked at.
 - **Sam's Hook Texts (24 Dec, his words):** "Opening text: British Patriot Meets Father Christmas 🇬🇧" and "Closing text: Ho Ho Follow!". The closing one has no sign-off to sit on: hook_text.py --from over the end of shot 12.
 - **Swears:** "fuck" is beeped and starred; "dickhead" stays (Sam's script: SWEARS_OK). The Hook Text is his: never suggest one.
-- **Needs Sam:** nothing. Santa's "oof" is in (24 Dec, recorded outdoors: a tap, a low hum and a rustle taken out), on the frame he is landed on; sound only, no drawing changed.
+- **Needs Sam:** his notes on the final (animations/patriot-christmas-vertical.mp4, sent 24 Dec), or "posted".
+- **Next:** once posted: films.json and its saved copy (guides/job-packs.md "Final and posting").
+- **Santa's "oof"** is in (24 Dec, recorded outdoors: a tap, a low hum and a rustle taken out), on the frame he is landed on; sound only, no drawing changed.
 - **Known at finish:** it cannot test whether a caption covers a sign (`final` leaves no readable record); its "pops" were looked at on 24 Dec: all meant moves.
 - **Read:** guides/job-packs.md "Final and posting (Sonnet)".
 - **One chat updates Sam** (his words, passed on by the render chat, 23 Dec: "one chat at a time with the same updates please"): the render chat reports to the film's chat only; the film's chat tells him.

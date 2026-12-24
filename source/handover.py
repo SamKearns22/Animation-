@@ -826,7 +826,8 @@ def _late(inp, wait=20):
     block = f'### {inp["at"]}\n{text}\n\n'
     import mainline                              # startup-fixes 1 (16 Nov): straight onto the main line, never via
     add = lambda old: None if old and block in old else (old + block if old else open(p, encoding='utf-8').read())
-    mainline.to_main({rel: add}, "Sam's message saved (handover log)", root=ROOT)   # a claude/chat-XXXX branch
+    import status                                # Sam, 24 Dec: the "where are we" page follows the notes by itself
+    mainline.to_main({rel: add, status.PAGE: status.from_main}, "Sam's message saved (handover log)", root=ROOT)   # a claude/chat-XXXX branch
     # (5t3vj4eb and phxjozvs never reached the main line that way)
     subprocess.run(['git', '-C', ROOT, 'add', rel], capture_output=True)
     subprocess.run(['git', '-C', ROOT, 'commit', '-q', '-m', "Sam's message saved (handover log)", '--', rel],
@@ -986,6 +987,9 @@ def main(argv):
             checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
+        import mainline
+        import status
+        mainline.to_main({status.PAGE: status.from_main}, 'Where we are, from the notes (automatic)', root=ROOT)
         try:                                     # Sam's Y, 23 Dec: a last reading, for when the next chat runs on
             import meter                         # another account and cannot read this one; a line, never a stop
             print(meter.ask() or 'METER: no cloud chat here, no reading')

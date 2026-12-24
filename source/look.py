@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """look: the fixing chat's routine in ONE step (tool cost job, chat 2, Sam's Y 29 Nov). Measured on the last film's
-two dearest fixing chats (notes/tool-cost-job.md): every look at a frame took 2-3 steps (draw the stills, a hand-
+two dearest fixing chats (notes/archive/tool-cost-job.md): every look at a frame took 2-3 steps (draw the stills, a hand-
 written cropping snippet, open the picture) plus a hand-written probe of the cover check, and every step re-reads the
 whole chat (~190k tokens). This draws each time ONCE, runs the checks that work on one frame on that same drawing,
 and writes one small labelled picture.

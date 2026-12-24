@@ -1,4 +1,4 @@
-# Coplifting: archived notes (moved out of notes/coplifting.md to keep it short)
+# Coplifting: archived notes (moved out of notes/archive/coplifting.md to keep it short)
 
 
 ## Kit found at the start

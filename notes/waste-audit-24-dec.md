@@ -29,3 +29,11 @@ The guides: no pointer to a missing file. The hooks: about 25 ms each, no delay.
 
 ## Branches online: 839
 746 `claude/...` (old chats' copies) · **73 `freeze/...` ARE the finished films' saved copies: never delete** · 10 `frames/...` drawings kept between chats · 10 others. "Work already on the main line" must be proved for each before it goes; the two the start lists (dumbsday-v2-final, commons-build-9) stay.
+
+## Done on Sam's "YY and 3. Just delete" (24 Dec, late; the trim chat)
+- **Pictures and clips:** 1,211 files gone and the acting sheets made small: about 650 MB. All of it is in git at `8eda06f87`. Kept: every finished film's video, live films' clips, references, faces, recordings, `reserve`, `refs`, `prompts`.
+- **Side copies online:** 740 of 839 are proven to be in the main project (685 by history, 55 file by file). They could NOT be deleted: GitHub access from a chat refuses it (git and the API, tried twice, the second time after Sam's "I approve GitHub access"). Do not try another way.
+  They do no harm now. What was slow was not their number: the start fetched every branch whole into the project's own copy, over 1 GB of old videos. `source/branches.py` now keeps a names-only copy (`~/.cache/branches.git`, 13 MB): 3.5 s from nothing, the same two branches listed. The rest of a chat's
+  opening is the project itself, 106 s to copy at 2.1 GB (measured after the pictures went).
+- **The cost warning's words:** the app refused the edit again (24 Dec), with Sam's yes.
+- **For the clear-out chat:** `handover.py` `kept_report_faults` still asks every kept animatic for a body-check report; that check went on 24 Dec, so a new film would be told to make one: take it out.
