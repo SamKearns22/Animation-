@@ -1433,9 +1433,11 @@ def _arm(S, G, sd):
         S.im[fm] = bare_
     if hide is not None and hang > 0 and not s.get('short') and not own and not _kit(s, 'arm') and not G['side'] and _turn(Sh, E, Wr) > 80 and fa[1] > .45:
         i_ = int(np.argmin(np.linalg.norm(path - E, axis=1)))            # from the crook of the elbow on; no line across it
-        d_, w_, h_ = B.unit(path[i_ + 1] - path[i_]), rr[i_] - 1.2 * S.lw / S.px, 3. * S.lw / S.px
+        d_ = B.unit(path[i_ + 1] - path[i_])
         n_ = np.array([-d_[1], d_[0]])
-        S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([path[i_] + n_ * w_ - d_ * h_, path[i_] - n_ * w_ - d_ * h_, path[i_] - n_ * w_ + d_ * h_, path[i_] + n_ * w_ + d_ * h_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
+        n_ = n_ if n_ @ (E - Sh) > 0 else -n_                            # towards the point of the elbow, whose curve goes on unbroken; on the crook's side the line just stops
+        w_, c_ = rr[i_], path[i_]
+        S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([c_ + n_ * .94 * w_ + d_ * .22 * w_, c_ + n_ * .94 * w_ - d_ * .3 * w_, c_ - d_ * .3 * w_, c_ + d_ * .22 * w_]) | S.disc(c_, 1.10 * w_) & S.poly([c_ + n_ * .72 * w_ + d_ * 3 * w_, c_ + n_ * .72 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ + d_ * 3 * w_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
     if hide is not None and hang > 0 and not own and not G['side'] and _turn(Sh, E, Wr) > 55:
         _gap(S, G['torso'] | m | near & U, base, near)
     if _turn(Sh, E, Wr) > 55:
