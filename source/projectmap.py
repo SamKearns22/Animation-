@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """MAP  projectmap: one page that says where everything is, made from the code itself (Sam, 24 Dec: "organising our project internally, making it easier to search, understand and execute for yourself").
 
-    python3 source/projectmap.py            writes guides/project-map.md and .ignore
+    python3 source/projectmap.py            writes guides/project-map.md
     python3 source/projectmap.py check      says what is out of date (the kit test project_map_is_true)
 
   DOORS ........ what a chat wants to do -> the one file it opens for that. A door that is gone, or a new drawing kit
                  (blocks_*.py) with no group, is a fault.
   groups() ..... every file in source/ put in ONE group: new (a new film loads it), tool (run by name), tests, film
                  (a finished film's own), left (nothing in use loads it).
-  page(), ignored() ... the page, and the list that keeps searches off dead code. Nothing is moved or deleted: a file in
-                 the list still runs, still loads, and is still found when a search names it.
+  page() ....... the page. Nothing is moved or deleted. (A .ignore list was tried, 24 Dec: the app's search tool does not read it.)
 """
 import ast
 import glob
@@ -20,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PAGE, SKIP = os.path.join(ROOT, 'guides', 'project-map.md'), os.path.join(ROOT, '.ignore')
+PAGE = os.path.join(ROOT, 'guides', 'project-map.md')
 
 DOORS = [
     ('A new film', [('start one: copy this', 'satire_template'), ('what every film shares', 'film_engine'), ('its steps, first to last', 'kitfilm')]),
@@ -37,7 +36,6 @@ DOORS = [
     ('Running the project', [('find code by plain words', 'page'), ('start and end of a chat', 'handover'), ('cost', 'ledger'), ('kit tests', 'kittests'), ('are the tools still working', 'toolhealth'),
                              ('this page', 'projectmap')]),
 ]
-NOISE = ['notes/archive/', 'notes/proposals/', 'notes/ledger/', 'notes/logs/', 'notes/kittest-stamps.tsv', 'story/*-page*.md', 'source/data/', '*.jsonl']
 
 
 def modules():
@@ -116,15 +114,9 @@ def page(src=None):
             f'- A new film loads: {len(n["new"])} files, {sum(size[m] for m in n["new"]):,} lines.',
             f'- Run by name, or by a test: {len(n["tool"])} files, {sum(size[m] for m in n["tool"]):,} lines. Kit tests: {len(n["tests"])} files, {sum(size[m] for m in n["tests"]):,} lines.',
             f'- Finished films\' own, no new film loads them: {len(n["film"])} files, {sum(size[m] for m in n["film"]):,} lines. Loaded by nothing in use: {len(n["left"])} files, {sum(size[m] for m in n["left"]):,} lines.',
-            '- Searches (the Grep tool, ripgrep) skip those last two and old records (`.ignore`). To search one, name it: a named file or folder is always searched, or add `--no-ignore`.',
+            '- The code finder already puts finished films\' code last; a plain search does not, so use the finder first.',
             f'- Finished films\' code a new film still drags in: {", ".join(sorted(m for m in n["new"] if any(m == s or m.startswith(s + "_") for s in films())))}.', '']
     return '\n'.join(out)
-
-
-def ignored(src=None):
-    G = groups(src)
-    return '\n'.join(['# Made by python3 source/projectmap.py: what a search skips (guides/project-map.md). Nothing here is unused by git.']
-                     + NOISE + [f'source/{m}.py' for m in sorted(G) if G[m] in ('film', 'left')]) + '\n'
 
 
 def faults():
@@ -132,7 +124,7 @@ def faults():
     out = [f'{m}.py: a door on the page, and the file is gone' for _, D in DOORS for _, m in D if m not in src]
     if out:
         return out
-    for path, want in ((PAGE, page(src)), (SKIP, ignored(src))):
+    for path, want in ((PAGE, page(src)),):
         have = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
         if re.sub(r'[\d,]+ lines', '', have) != re.sub(r'[\d,]+ lines', '', want):
             out.append(f'{os.path.relpath(path, ROOT)} is out of date: python3 source/projectmap.py')
@@ -146,5 +138,4 @@ if __name__ == '__main__':
         sys.exit(bool(F))
     S = modules()
     open(PAGE, 'w', encoding='utf-8').write(page(S))
-    open(SKIP, 'w', encoding='utf-8').write(ignored(S))
     print(page(S))

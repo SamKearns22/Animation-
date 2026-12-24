@@ -129,11 +129,13 @@ def own_route_people_are_seen():
 
 @test
 def project_map_is_true():
-    """Sam, 24 Dec ("making it easier to search, understand and execute for yourself"): the one-page map (guides/project-map.md) and the list searches skip (.ignore) match the code, and no file a new film
-    loads is in that list."""
+    """Sam, 24 Dec ("making it easier to search, understand and execute for yourself"): the one-page map (guides/project-map.md) matches the code, every file it names is there, and
+    a door that is gone is caught."""
     import projectmap as PM
     F = PM.faults()
-    G = PM.groups()
-    skip = [l[7:-3] for l in open(PM.SKIP).read().split('\n') if l.startswith('source/') and l.endswith('.py')]
-    bad = [m for m in skip if G.get(m) in ('new', 'tool', 'tests')]
-    return not F and not bad, '; '.join(F + bad) or f'{sum(1 for g in G.values() if g == "new")} files a new film loads, {len(skip)} kept out of searches'
+    was, PM.DOORS = PM.DOORS, PM.DOORS + [('x', [('a file that is gone', 'no_such_file')])]
+    try:
+        caught = PM.faults()
+    finally:
+        PM.DOORS = was
+    return not F and bool(caught), '; '.join(F) or f'{sum(len(D) for _, D in PM.DOORS)} doors, all there; a missing one is caught: {bool(caught)}'
