@@ -59,11 +59,11 @@
 
 ## Where things stand (24 Dec)
 - Done: everything above, on the main line. Next: the first new film on the flat people is the real proof; run `python3 notes/learn/clipping/run.py` after any change to how people are drawn.
-- Needs Sam: his tap to take 60 old draft videos out (notes/next-jobs.md, "Small and owed").
+- The 60 old draft videos came out 24 Dec (Sam's Y); how to get one back: notes/archive/old-draft-videos.md.
 
 ## 24 Dec, later in the same chat: the quick animatic
 - **Sam, 24 Dec:** "Yyy. I would really appreciate a firm encoded solution to cutting animatic rendering time as it is currently the aspect of our builds that slows us down the most." (Y to: weak acting and joins next; cut the cost of pauses; take the 60 old drafts out.) Then: "I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go." (acted on: two taken out of the render) and his ask for an audit of every check in its own chat (`notes/check-audit-job.md`).
 - **Built:** `source/quickrender.py`, inside `film_engine.render` (every film on the shared render step). Measured on the template film (5.6 s, 67 pictures): before about 240 s (another test ran beside it for part of that), now 53 s; a round that changes one of two shots 38 s.
 - **Not reached:** films with their own maker (House of Commons). **Limit:** a change under half a second that the story's own `told(t)` does not hold.
 - **Next:** 1. `notes/check-audit-job.md`, its own chat. 2. Weak acting and rough joins. 3. The cost of pauses (both in `notes/next-jobs.md`).
-- **Blocked twice:** taking the 60 old drafts out (`git rm`), by the app's safety check, though Sam said Y.
+- **Drafts out:** "Y, switched, remove the old draft videos" (Sam, 24 Dec): done, 60 files, 827 MB; list in `notes/archive/old-draft-videos.md`.

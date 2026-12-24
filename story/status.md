@@ -1,5 +1,5 @@
 The Patriot Christmas Special: every voice is in; Sam skipped the last animatic (24 Dec).
-Needs Sam: nothing (Santa's "oof" has no recording).
+Needs Sam: nothing.
 Next (Sonnet, low): the final, asked for by Sam 24 Dec with the Patriot's lines.
 
 Human body kit (Sam, 23 Dec): all seven practice people are now flat drawings, front, side and back; next the inner arm line (his second note), then the clip of all seven (notes/body-kit.md).
