@@ -17,7 +17,7 @@ proposal route first if raised.
 For Claude: count/ holds step 1; tally.py; T['cut3'..'cut5'] and SHOTS at islamocommunism.py L130-180.
 Locked by Sam: Islamocommunism's cameras, times and beats as posted; no posted film is changed; Open Wounds stays flat.
 
-Branches named (not this job's; left for their chains, as notes/r7.md names them): claude/gta-v5-sound-draft,
+Branches named (not this job's; left for their chains, as notes/archive/r7.md names them): claude/gta-v5-sound-draft,
 claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31. End-check SENTENCE x4: CLAUDE.md edits by
 other chats (34f49840, 0945cc85), named by earlier chats; the sentences are still in CLAUDE.md in bold.
 Unrouted settle (chat cf96c026): the step-1 question was the investigation's own stop rule, a false block.

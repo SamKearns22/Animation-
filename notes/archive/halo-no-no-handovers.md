@@ -27,7 +27,7 @@
 - **Rules that bite at this stage:** 1 (plan in metres, drawn once), 39 (2D everywhere except Cortana and the armada: only
   build in 3D when needed), 40 (Showstopper list approved before building shot 6), 41 (every arm ends in a visible hand),
   43 (eyelines per shot: Musk looks out at the lens; Cortana looks at Musk).
-- **Files to open:** `notes/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_cast.py`,
+- **Files to open:** `notes/archive/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_cast.py`,
   `source/satire_template.py`, `source/roadster.py` (the car, for the flip and jets).
 
 
@@ -75,6 +75,6 @@
 - **Rule requests and proposals not yet in a guide:** none.
 - **Music (Sam, 29 Oct):** the theme never stops; louder in space (shots 1, 6), quieter in the car (2-5), easing over
   0.3 s at each cut; voices at least 6 dB above it.
-- **Files to open:** `notes/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_no_no.py`
+- **Files to open:** `notes/archive/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_no_no.py`
   (`python3 source/codemap.py`), `source/halo_sets.py`, `source/halo_cast.py`.
 

@@ -64,7 +64,7 @@
 - **Rule requests and proposals not yet in a guide:** none (searched 30 Oct).
 - **Music (Sam, 29 Oct):** the theme never stops; louder in space (shots 1, 6), quieter in the car (2-5), easing over
   0.3 s at each cut; voices at least 6 dB above it.
-- **Files to open:** `notes/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_no_no.py`
+- **Files to open:** `notes/archive/halo-no-no.md`, `guides/satire.md`, `guides/film-quality-rules.md`, `source/halo_no_no.py`
   (`python3 source/codemap.py`), `source/halo_sets.py`, `source/halo_cast.py`.
 
 ## Plan extras (film-quality-rules 24-26)
@@ -149,6 +149,8 @@ Composition sheet sent: 29 Oct, review/halo-no-no-composition.jpg
 | 28 | Hook Text: "Elon Finishes The Fight" (Sam, 29 Oct). | yes: `HOOK` (finish.py adds it) |
 | 26 | Usage is incredibly tight: be efficient, keep the action simple. | yes: about 12-15% of a week planned |
 | 27 | The theme music should always be playing, quieter but still noticeable in the Roadster scenes and louder in the space scenes. | yes: `music_gain` (space loud, cabin -11 dB, 0.3 s eases, dips under the space lines) |
+| 29 | Planning: the acting list, one row per line (rule 74) |  |
+| 30 | Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" line (rule 8) |  |
 
 ## Benchmarks (rule 3): each place beside its reference, `review/halo-no-no-sets.jpg` (`python3 source/halo_sets.py sheet OUT`)
 | place | item | ours |
@@ -227,3 +229,9 @@ Decisions made:
   top right": flagged to Sam. The cars will skim under the hull, near at the bottom left, shrinking towards the turn.
 - Sets sheet (Sam, 29 Oct): one note (5, the galaxy), then "go": on to `source/halo_no_no.py`.
 - Stills and clips sent 29 Oct (`review/halo-no-no-stills.jpg`, three clips).
+
+## Exceptions
+| check | who | why | looked at full size |
+|---|---|---|---|
+| ALLOWED_POPS | cortana | Part of the film Sam approved and posted on 30 Oct; this 19 Nov edit only removes a caption line, so the picture is otherwise unchanged. | no: unchanged from the posted film |
+| THREE_QUARTER_OK | s4 | Same: in the approved, posted film; this edit does not touch shot 4. | no: unchanged from the posted film |

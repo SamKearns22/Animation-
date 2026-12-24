@@ -1,4 +1,4 @@
-# Disgraced: archived notes (finished sections, moved from notes/disgraced.md)
+# Disgraced: archived notes (finished sections, moved from notes/archive/disgraced.md)
 
 ## Plan (Sonnet, chat 2, 29 Nov)
 **Staging (one room, one set, three cameras; cameras are Sam's locked shots).** Huw's living room: warm panelled wall, bookshelves with framed awards, a lamp, a window, a rug. Journalist's armchair LEFT and Huw's equal armchair RIGHT, angled a little towards each other, seen from the side so each sits in three-quarter view (a view flat drawings carry well; rule "views the drawing can carry").

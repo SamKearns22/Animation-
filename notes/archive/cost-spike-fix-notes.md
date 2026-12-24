@@ -1,5 +1,5 @@
 
-# Moved from notes/cost-spike-fix.md (27 Nov, cost tests chat 3)
+# Moved from notes/archive/cost-spike-fix.md (27 Nov, cost tests chat 3)
 
 ## Measured on the code (27 Nov)
 | what a fix touches | before: one text search | before: searches to trace it to its tests (at least) | after |

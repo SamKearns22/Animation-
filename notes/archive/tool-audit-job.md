@@ -9,7 +9,7 @@ not redraw from live code; they keep their saved copies and videos; things are s
 
 Kind: a tool job (process work: costed on its own line, not against any film's 15%). Opus, high effort (design).
 Read: CLAUDE.md; guides/job-packs.md "A tool job"; this file. Earlier audits to build on, not redo:
-notes/system-audit-12-nov.md, notes/check-audit-29-nov.md, notes/check-audit.md.
+notes/system-audit-12-nov.md, notes/archive/check-audit-29-nov.md, notes/archive/check-audit-26-nov.md.
 
 ## Why (the case that started it: DWP'd, 2 Dec)
 The DWP'd screen was drawn with the OLD flat seated legs (views.seated_lower, R7) although the solid body

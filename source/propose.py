@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""propose: the proposal route (Sam, 15 Nov; notes/proposal-route.md). Any change to rules, tools, checks, kits or how
+"""propose: the proposal route (Sam, 15 Nov; notes/archive/proposal-route.md). Any change to rules, tools, checks, kits or how
 films are built (not animatics, renders, clips or film notes) is answered by fresh helpers and a judge BEFORE Sam sees
 it, because Claude's own first idea was a plausible half-effort that only got better when Sam pushed (five times in
 one chat, 15 Nov). Closest before it: rule 89's critic (critique.py) attacks pictures, not proposals; CLAUDE.md's

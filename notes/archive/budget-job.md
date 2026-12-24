@@ -43,7 +43,7 @@
 - Quality (the trial chat's view; Sam has the sheet): the real Link's costume is more polished; the trial has all
   five poses where the real cast file had one. The repeat faults were all poses, not the design.
 - **A Lead at this quality costs about 2%.** Forecast for Remakes stays about 20-21%: 15% is not reachable for 9 new
-  characters and 3 places. Untested lines: Glimpses (trial 2, `notes/trial_lineup.md`), sets, the notes rounds.
+  characters and 3 places. Untested lines: Glimpses (trial 2, `notes/archive/trial_lineup.md`), sets, the notes rounds.
 
 ## 1. Where Remakes' 60% went
 The early chats were recorded as one lump, so these are rebuilt from the handovers (good to a few points each).
