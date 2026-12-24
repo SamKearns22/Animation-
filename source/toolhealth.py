@@ -895,7 +895,24 @@ def plangate_use(R):
     return 'ok', f'{_plural(len(new), "new plan")} saved since it went in, each with its eight answers'
 
 
+def clipping_reach(R):
+    """Every way a flat person is drawn reaches the checks, and a new film's picture is laid by distance with steady lines (24 Dec)."""
+    src = lambda m: open(os.path.join(ROOT, 'source', m + '.py'), encoding='utf-8').read()
+    T, FL_, K = src('satire_template'), src('blocks_flat'), src('kittests_clipping')
+    miss = [w for w, ok in (('the template does not lay its picture by distance', 'with cover.nearest(img):' in T), ('the template\'s lines may pop', 'B.SMOOTH[0] = True' in T),
+                            ('a flat person drawn by a film\'s own route is not handed over', 'side_door(S, G)' in FL_), ('no test stages every way of drawing', 'def clipping_seen_every_way' in K)) if not ok]
+    return ('ok', 'the nearest thing shows by itself in new films, and flat people reach both checks by any route') if not miss else ('partly', '; '.join(miss))
+
+
+def clipping_use(R):
+    """What Sam still has to point at: his own clipping words since it was built."""
+    import prevents as P
+    said = [q for q in P.notes().items() if q[0][0] == 'said' and q[0][1].split('@')[-1][:10] > '2026-12-24' and re.search(r'\bclip(s|ping|ped)? (through|into)|through (his|her|their) (own )?(arm|body|clothes)', q[1][1], re.I)]
+    return ('partly', f'Sam has pointed at {_plural(len(said), "thing")} going through another since 24 Dec: find why it was not seen') if said else ('ok', 'no clipping note from Sam since it was built on 24 Dec (no new film yet either)')
+
+
 TOOLS = [
+    ('clipping', 'The clipping checks', 'nothing passes through anything, in any way we draw', clipping_reach, clipping_use),
     ('handover', 'The handover', 'nothing Sam says or decides is lost between one chat and the next', handover_reach, handover_use),
     ('costwatch', 'The cost watch', 'every step is priced and a chat hands over in time at amber and red', costwatch_reach, costwatch_use),
     ('modelguard', 'The model guard', 'routine work (finishing, whole-film renders) never runs on the expensive model', modelguard_reach, modelguard_use),

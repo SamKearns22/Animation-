@@ -1,6 +1,6 @@
 # Job: Vetoed's lessons, repair (process job, costed apart from any film; Sam's answers 18 Dec)
 
-Lessons: notes/vetoed-lessons.md. End-of-film kit reds: notes/vetoed-end-reds.md. Sam answered each point (18 Dec):
+Lessons: notes/archive/vetoed-lessons.md. End-of-film kit reds: notes/archive/vetoed-end-reds.md. Sam answered each point (18 Dec):
 
 | # | fix | Sam |
 |---|---|---|
@@ -15,7 +15,7 @@ Lessons: notes/vetoed-lessons.md. End-of-film kit reds: notes/vetoed-end-reds.md
 | 9 | catalogue line 239 (Vetoed's hand props "sized up for a phone (PROP_K)"): correct to life size (Sam: never bigger than life) | Y |
 | 10 | practice work calls the shared parts (held3d holds, moveplan, the engine); a part that does not exist yet is built into the shared kit, not a one-off file (pourmatch set its own grip and lost held3d's 'wrap') | Y |
 | 11 | measure what chats look for when they search by hand (stepcost 'tool search': 26% of Vetoed, 16-19% before; the once-a-chat finder line since 29 Nov has not lowered it); remove the commonest (handover carries it, or one step); measure the next film against 26% | Y |
-| 12 | fix the 27 real kit reds in notes/vetoed-end-reds.md before the next film starts (the 9 container ones: install soundfile / full history, then rerun) | Y |
+| 12 | fix the 27 real kit reds in notes/archive/vetoed-end-reds.md before the next film starts (the 9 container ones: install soundfile / full history, then rerun) | Y |
 
 Order: 12 first? No: Sam's order is the list's (1, 3, 4, 5, 8, 9, 10, 11, 12, then 2 and 6: both Y, 18 Dec), but 12 must be done before the next film's start.
 Not touched: any approved film's drawing (Vetoed is posted; its source fix for the bottle is already in).
@@ -43,7 +43,7 @@ Branch: claude/vetoed-lessons-repair-1 (merged into the main line at the end). E
 - **Next (chat 2, Opus high), in order:** 10 (practice calls shared parts: e.g. a check that a notes/learn/ file does
   not define its own grip/hold/plan where held3d/moveplan/film_engine has one; pourmatch's lost 'wrap' is the case),
   11 (measure hand searches: stepcost 'tool search', what was searched; remove the commonest), 12 (the 27 kit reds in
-  notes/vetoed-end-reds.md; 9 container ones: soundfile / full history), then 2 (films through the engine's route and
+  notes/archive/vetoed-end-reds.md; 9 container ones: soundfile / full history), then 2 (films through the engine's route and
   render lock; Vetoed's own clip/final bypassed it) and 6 (waivers.py: "chosen" needs Sam's quoted words). 7 is N.
 - Start noise seen (not this job's): watcher BROKEN lines for propose.py/plangate.py hooks; 3 FREEZE lines for
   acting-*.mp4 and coplifting.mp4 not in films.json (that is red 'finished_films_keep_their_bookmark', in fix 12).

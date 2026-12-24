@@ -83,8 +83,8 @@ notes/protest-tiers.md
 notes/remakes.md
 notes/archive/blessed-handovers.md
 notes/archive/protest-tiers-plan-r0.md
-notes/budget-job.md
-notes/cost-diagnosis.md
+notes/archive/budget-job.md
+notes/archive/cost-diagnosis.md
 notes/proposals/
 .claude/hooks/costwatch.py
 source/ledger.py

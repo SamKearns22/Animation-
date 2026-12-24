@@ -300,10 +300,13 @@ class Actor:
 boxes = {}
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
-    first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change."""
+    first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
+    depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
+    part of them by themselves, and inside cover.nearest(img) whatever is nearer shows, dot by dot (flatsolid.py)."""
     import body
+    import cover
     G = f if 'hipL' in f else FL.track(who, [f], view=view)[0]
     SS = img.size[0] / body.W
     X, Y = cam.P(x, floor)
@@ -324,6 +327,11 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True):
     clear = img.mode == 'RGBA' and under[bx[1] - y0:bx[3] - y0, bx[0] - x0:bx[2] - x0, 3].min() < 255
     at = ((x0 + w / 2) - X) / ppm, (Y - (y0 + h / 2)) / ppm
 
+    name = who if isinstance(who, str) else who.get('who')
+    k_, rec, zb = 1080. / img.size[0], cover.REC[0] is not None and cover.REC[0].mode == 'cover', cover.depths_of(img)
+    (name, d) = (name, float(depth)) if depth is not None else cover.flat_depth(name, X * k_, Y * k_) if rec or zb is not None else (name, None)
+    follow, parts = rec or zb is not None and d is not None, []
+
     def page(bg):
         S = FL.Sheet((w, h), at, ppm, ss=ss)
         S.im[:] = bg
@@ -332,7 +340,10 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True):
             FL.shadow(S, G)
         if first:
             first(S, G)
+        if follow:
+            S.follow()
         FL.person(S, G)
+        parts[:] = (S.labels(), S.names, S.lab) if follow else ()
         return S.im
     if clear:                                                           # alone on a clear page: what differs from a colour nobody wears, close to the ink's own so that no edge carries a rim of it
         bg = np.zeros((h * ss, w * ss, 3), np.uint8) + np.array(np.array(B.INK) + 2, np.uint8)
@@ -342,6 +353,20 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True):
     a = cv2.resize((out != bg).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
     trim = (bx[0] - x0, bx[1] - y0, bx[2] - x0, bx[3] - y0)
+    if follow:
+        import flatsolid
+        lab, names, small = parts
+        t = lambda q: q[trim[1]:trim[3], trim[0]:trim[2]]
+        if rec:
+            cover.flat_person(img, name, d, G, t(lab), names, np.dstack([t(c), np.full(t(c).shape[:2], 255, np.uint8)]), bx, X * k_, Y * k_, ppm * k_)
+        if zb is not None and d is not None and not clear:              # nearer things already there stay in front of him, dot by dot
+            near, far = (cv2.resize(q, (small.shape[1] * 2, small.shape[0] * 2), interpolation=cv2.INTER_NEAREST) for q in
+                         flatsolid.zmap(G, small, names, lambda xs, ys: np.stack([at[0] + (2 * xs + 1 - w / 2) / ppm, at[1] - (2 * ys + 1 - h / 2) / ppm], 1), d))
+            near, far = (np.pad(q, ((0, max(0, h - q.shape[0])), (0, max(0, w - q.shape[1]))), mode='edge')[:h, :w] for q in (near, far))
+            z = zb[bx[1]:bx[3], bx[0]:bx[2]]
+            win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
+            z[win] = t(far)[win]
+            t(a)[~win] = 0
     if clear:
         img.alpha_composite(Image.fromarray(np.dstack([c, np.round(a * 255).astype(np.uint8)])).crop(trim), bx[:2])
         return G

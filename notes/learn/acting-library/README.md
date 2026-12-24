@@ -2,7 +2,7 @@ Kind: practice
 
 # The shared acting set, part 1: how-tos learnt from sources and from Sam's notes (3 Dec)
 
-Why this exists: notes/acting-review-3-dec.md. The plans were good and the drawings fell short, then fixes swung too
+Why this exists: notes/archive/acting-review-3-dec.md. The plans were good and the drawings fell short, then fixes swung too
 far. This file learns each feeling once, from several sources, so every film's acting list picks from it instead of
 guessing. Nothing here is passed yet: Sam passes or fails each one on the emotion sheets (job step 8).
 

@@ -53,6 +53,7 @@ import blocks_poses as PO        # noqa: E402
 import places as PL              # noqa: E402  the sets, in metres
 
 FPS = 12
+B.SMOOTH[0] = True               # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films")
 TITLE = ()                       # no title card: the house rule since 15 Oct (Dumbsday lessons 3, Sam's Y 20 Dec)
 FRAMES = dict(whole=1.24, knees=.88, waist=.68, chest=.54, face=.42)     # how much of a standing person's height the picture's height shows
 CROWN = .17                      # the top of the head this far down the picture (under TikTok's own bar)
@@ -435,7 +436,7 @@ class Film:
                 fr, by = k['given']
                 secs = None if fr is None or by is None else by - fr
                 if way < (.55 if ch == 'walks' else 1.5) or secs is not None and secs < .3:
-                    raise Bad(f'{way:.2f} m' + (f' in {secs:.2f} s' if secs is not None else '') + ' is no {ch[:-1]}: {.55 if ch == "walks" else 1.5} m and .3 s at least (for less, give him a new mark after a cut)')
+                    raise Bad(f'{way:.2f} m' + (f' in {secs:.2f} s' if secs is not None else '') + f' is no {ch[:-1]}: {.55 if ch == "walks" else 1.5} m and .3 s at least (for less, give him a new mark after a cut)')
                 F, go, pace = _walk(w, ch, round(way, 3), None if secs is None else round(secs, 3))
                 k.update(kind=ch, a=a, b=b, way=way, F=F, go=go, pace=pace, t0=fr if fr is not None else by - (len(F) - 1) / 24., still=.3)
                 k['t1'] = k['t0'] + (len(F) - 1) / 24.
@@ -522,15 +523,16 @@ class Film:
         x, d = self.seen(s['view'], mk['x'], mk['d'])
         if to[0] == 'to':
             return np.array(to[1:], float)
-        r = B_.hand_r(self.cast[w]) * self.cast[w]['size']
+        import flatsolid
+        r, over = B_.hand_r(self.cast[w]) * self.cast[w]['size'], .08
         out = (1. if sd == 'L' else -1.) * (1 if view == 'front' else -1 if view == 'back' else 0)
         if to[1] in self.cast:
             o = self.mark(to[1], t)
             f = self.frame(s, to[1], o, t, plain_=True)
             G = P.laid(to[1], f[0], f[1])
             ox, od = self.seen(s['view'], o['x'], o['d'])
-            q = min((G['shL'], G['shR']), key=lambda j: abs(ox + j[0] - x))
-            tx, ty, td = ox + q[0], o['up'] + q[1] + .5 * r, od
+            q, qd = min(((G['sh' + j], od - flatsolid.zs(G, j)[0]) for j in 'LR'), key=lambda j: math.hypot(ox + j[0][0] - x, j[1] - d))      # the shoulder on his side, also in depth: aimed at the
+            tx, ty, td, over = ox + q[0], o['up'] + q[1] + .05 * P.tall(to[1]) / 1.75 + .7 * r, qd, 0.                                                                       # middle of them, his forearm went 11 cm into their back
         else:
             p = self.thing(s['view'], to[1])
             ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
@@ -541,7 +543,7 @@ class Film:
         X, Y = cam.p(tx, td, ty)
         X0, Y0 = cam.p(x, d, mk['up'])
         k = cam.ppm(d)
-        return np.array([(X - X0) / k, (Y0 - Y) / k, float(np.clip(d - td, -.05, .30)) + .08])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, float(np.clip(d - td, -.05, .30)) + over])
 
     def looking(self, s, w, mk, to, t, view):
         """(eyes across, eyes up, the head's own turn) for a look: everything as the picture has it."""
@@ -790,7 +792,8 @@ class Film:
                     self.draw_one(im, cam, p)
             return go
         actors = [(p['d'], one(p)) for p in st['people'] if self.on_screen(p, st['cam'])] + [(d, fn) for d, fn, *_ in extra]
-        PL.paint_with(img, self.sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'))
+        with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
+            PL.paint_with(img, self.sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'))
         return img
 
     @staticmethod
@@ -1085,13 +1088,13 @@ def film(g, name):
     def scene(t):
         """audit.py: everybody as solids where the plan has them."""
         import audit
+        import flatsolid
         st = one(t)
         cam = F.level(st['view'])[0]
         out = []
         for p in seen_at(t):
-            mk = F.mark(p['who'], t)
-            a = F.now(F.K[p['who']]['sits'], t)[0]
-            sol = audit.simple(p['who'], (p['X'] - cam.c) * p['m'], p['d'], height=P.tall(p['who']), base=mk['up'], sitting=bool(a and a['h']))
+            x, up = (p['X'] - cam.c) * p['m'], F.mark(p['who'], t)['up']
+            sol = flatsolid.solids(p['who'], P.laid(p['who'], p['f'], p['view']), lambda px, py, pz, x=x, up=up, d=p['d']: (x + px, up + py, d - pz))      # as drawn, every part
             out.append(audit.Thing(p['who'], sol))
         return out
 

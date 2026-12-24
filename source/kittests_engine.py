@@ -6,9 +6,10 @@ MAP
   plan_redraws_only_what_changed() ... a changed line of the plan changes the fingerprint of its own drawings and no others; a changed drawing tool changes them all
   flat_heads_are_reported() .......... the closer look's record holds a flat person's head where it is drawn (the face-size line said NOT MEASURED)
   outline_check_still_sees() ......... the quicker "does anybody jump or come apart" check still finds somebody who changes size for one drawing, and says nothing about a walk
+  close_up_keeps_life_size() ......... the solid-room check sees people at life size when the film's camera has moved in (it called a hanging arm "18 cm into" the man beside it)
   no_cloth_without_its_line() ........ a long sleeve bent to the chin or across the body has its line all round (red on the kit of 23 Dec)
 
-    python3 source/kittests.py --names plan_faults_name_their_line,plan_hands_land_and_feet_stay,plan_redraws_only_what_changed,flat_heads_are_reported,outline_check_still_sees,no_cloth_without_its_line
+    python3 source/kittests.py --names plan_faults_name_their_line,plan_hands_land_and_feet_stay,plan_redraws_only_what_changed,flat_heads_are_reported,outline_check_still_sees,close_up_keeps_life_size,no_cloth_without_its_line
 """
 import os
 
@@ -158,6 +159,27 @@ def outline_check_still_sees():
     finally:
         FP.B.SS = was
     return not said[False] and any('Dale' in q and ('pops' in q or 'stretches' in q) for q in said[True]), f'as planned: {said[False] or "nothing"}; one drawing half size: {said[True][:2]}'
+
+
+@test
+def close_up_keeps_life_size():
+    """The proof scene's last shot is a chest shot: the camera has moved in 2.5 times. The solid room places both men at life size, finds nobody in anybody, and has really looked."""
+    import tempfile
+    import engine_proof as g
+    import film_plan as FP
+    import world
+    seen, was = {}, world._flat_world
+
+    def tell(r, who, d, G, X, Y, ppm):
+        was(r, who, d, G, X, Y, ppm)
+        seen[who] = r.people[who]['unit']
+    old, FP.B.SS, world._flat_world = FP.B.SS, 1, tell
+    try:
+        faults, untested, ran = world.stamp_lines(g, [9.], tempfile.mkdtemp())
+    finally:
+        FP.B.SS, world._flat_world = old, was
+    ok = set(seen) == {'Clive', 'Dale'} and all(abs(u - 1) < .02 for u in seen.values()) and not faults and not untested and any(q.startswith('THROUGH: RAN') for q in ran)
+    return ok, f'drawn at {({w: round(float(u), 2) for w, u in seen.items()})} times life; {faults or "nobody in anybody"}; {ran[0]}'
 
 
 def _bare(im, cloth, page):

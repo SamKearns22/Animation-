@@ -59,7 +59,7 @@ research/crowds-and-big-action.md
 notes/protest-tiers.md
 notes/archive/protest-tiers-handovers.md
 notes/archive/protest-tiers-plan-r0.md
-notes/framing-research.md
+notes/archive/framing-research.md
 notes/proposals/epr-lessons.md
 notes/proposals/epr-lessons/judge
 notes/proposals/learn/protest-tiers-costs.md

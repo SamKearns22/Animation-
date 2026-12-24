@@ -23,7 +23,7 @@ Written 19 Nov 2026 (Option 1's learn step; changes nothing). Week size 366 USD.
 - Blessed: officer, newsreader, press pack and BBC-style studio reused as planned; seated poses on the sitting kit; turned heads on turnhead; grips used. The courts, cell, van, TV room and gates had no kit match. Walliams' face was Sam's 10% likeness job (quality, not a miss).
 
 ## What the overruns were made of instead (from the records)
-- Blessed: rework of faults that came back, about 15% (Walliams' face 10.9%, repeat notes ~4%); one long bundled chat, ~4% avoidable (chat 5, 9.6%); animatic 1 at 7.2% vs 2% (check noise); the critique helpers, about a quarter of each build chat (notes/cost-diagnosis.md).
+- Blessed: rework of faults that came back, about 15% (Walliams' face 10.9%, repeat notes ~4%); one long bundled chat, ~4% avoidable (chat 5, 9.6%); animatic 1 at 7.2% vs 2% (check noise); the critique helpers, about a quarter of each build chat (notes/archive/cost-diagnosis.md).
 - Milburn: the screenplay doubled (34 s to 68 s) with a new travelling scene and two likeness heads; three re-estimates, each up (17.5, ~19, 24); the reverse staged three times and scene 3 re-staged; the 3/4 fix 3.6% in one chat; searching and re-reading 15-35% of most Opus chats (notes/proposals/milburn-review.md).
 - So the money went on rework, re-stages and long chats (mid-stage), and on scope set at the plan; not on missed kit.
 

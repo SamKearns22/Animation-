@@ -103,8 +103,18 @@ class Pen:
         q = [self.cam.P(*p) for p in pts]
         if fill is not None:
             self.d.polygon(q, fill=fill)
-        if line:
+        if line and not self._soft(q + [q[0]], line, lw):
             self.d.line(q + [q[0]], fill=line, width=self.w(lw), joint='curve')
+        elif not line and fill is not None:
+            self._soft(q + [q[0]], fill, None)
+
+    def _soft(self, q, colr, lw):
+        """Lines that keep still (body.SMOOTH: every new film): true width, soft edge. False: draw it the old way."""
+        b = sys.modules.get('body')
+        if b is None or not b.SMOOTH[0] or self.img.mode not in ('RGB', 'RGBA') or len(q) < 2:
+            return False
+        b.soft_stroke(self.img, q, colr, 1.0 if lw is None else max(1.0, lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6))
+        return True
 
     def ell(self, cx, cy, rx, ry, fill, line=INK, lw=4, rot=0, n=40):
         pts = [(cx + rx * math.cos(a) * math.cos(rot) - ry * math.sin(a) * math.sin(rot),
@@ -113,6 +123,8 @@ class Pen:
         self.poly(pts, fill, line, lw)
 
     def line(self, pts, colr=INK, lw=4):
+        if self._soft([self.cam.P(*p) for p in pts], colr, lw):
+            return
         self.d.line([self.cam.P(*p) for p in pts], fill=colr, width=self.w(lw), joint='curve')
 
 

@@ -425,7 +425,7 @@ How each was labelled: 186 from a job, not a film, 170 from Next line, 40 from c
 | protest-tiers | AKoHBNTw | 2026-11-15 | 0.67 | routine | sonnet | Next line | : chat 19, Sonnet (routine: render, finish, send):** `python3 source/protest_tiers.py final OUT --small --faults-named` (or the job pack's animatic command), then `python |
 | protest-tiers | dexWX6xo | 2026-11-16 | 2.13 | routine | opus | Next line | : Opus medium, Germany G1-G10** (plan below), then clips of Germany to Sam; once Sam's Y on all, hand to Sonnet for the front-half animatic (Spain + Germany only, `final  |
 | protest-tiers | ptNupK7h | 2026-11-16 | 1.72 | routine | opus | Next line | : Opus medium, Germany G1-G10** (plan below), then clips of Germany to Sam; once Sam's Y on all, hand to Sonnet for the front-half animatic (Spain + Germany only, `final  |
-| remakes | dMz4dMHA | 2026-11-11 | 0.19 | routine | sonnet | Next line | :** the final render (Sonnet, medium: notes/remakes-final-handover.md), Sam's clear yes given, no check sheets. In parallel, the tool job (Opus, high: notes/tool-job-univ |
+| remakes | dMz4dMHA | 2026-11-11 | 0.19 | routine | sonnet | Next line | :** the final render (Sonnet, medium: notes/archive/remakes-final-handover.md), Sam's clear yes given, no check sheets. In parallel, the tool job (Opus, high: notes/tool-job-univ |
 | blessed |  | 2026-11-11 | 2.04 | unknown | - | no chat id | est.: chat not visible in the app (earlier account) |
 | blessed |  | 2026-11-11 | 2.05 | unknown | - | no chat id | est.: chat not visible in the app (earlier account) |
 | blessed |  | 2026-11-11 | 8.89 | unknown | - | no chat id | est.: chat not visible in the app (earlier account) |

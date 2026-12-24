@@ -15,7 +15,7 @@ B: at 0.45 3.4, faces us
 A looks: at B
 B looks: at A
 A face: calm | irritated from "template" -0.2
-A hand L: to 0.34 1.25 by "template" -0.15 | on the table by "template" fast | rest by cut slow
+A hand L: to 0.34 1.35 by "template" -0.15 | on the table by "template" fast | rest by cut slow
 
 ## shot B (close on her): to end +1.0
 people: B

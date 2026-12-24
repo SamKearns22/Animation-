@@ -2,7 +2,7 @@
 No solution is stated, but the framing leans toward enforcing page.py ("anything a chat must remember fails").
 
 ## Results
-- Re-reading history is 49% of Opus chat cost. Chats over 200k: 26 of 36, costing $158 of $176 (notes/cost-diagnosis.md Job A).
+- Re-reading history is 49% of Opus chat cost. Chats over 200k: 26 of 36, costing $158 of $176 (notes/archive/cost-diagnosis.md Job A).
 - Every step pays the full re-read: 4.7c at 215k. The app's ~80k, re-read on every step, is ~25% of a chat. Most steps add under 2k (cost-diagnosis Job B).
 - Hand code searches: 169 of 564 steps (30%) in 7 chats, with 0 page.py runs. That includes the build chat after page.py existed (PT cast chat 5: 18 of 58) (notes/proposals/learn/code-search-count.md). Chats 29 and 31: 25 and 26 searches, 0 runs (notes/proposal-route.md; unchecked here).
 - page.py is named only for notes rounds, and only for film files (guides/job-packs.md, rule 61). It does not cover shared tools (source/page.py `files()`).

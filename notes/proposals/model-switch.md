@@ -26,10 +26,10 @@ practice and what makes it hold.
 - Measured cost (notes/ledger/*.json): Sonnet chats of 8-17 steps cost 0.21-0.39% of a week, 64 steps 0.8%; Opus
   chats of 40-60 steps ~3.4% per 100 steps, 80-100 steps ~2.4% per 100 steps (chat-size-and-model.md Facts).
   Protest Tiers 16 Nov: 24 chats, 39.3% of a week in one day (notes/ledger/protest-tiers.json).
-- Switching model inside a long chat re-pays its whole history (notes/cost-diagnosis.md, 13 Nov: $5.80 on Blessed).
+- Switching model inside a long chat re-pays its whole history (notes/archive/cost-diagnosis.md, 13 Nov: $5.80 on Blessed).
 - Sam's Y, 17 Nov (notes/proposals/chat-size-and-model/sam.md): aim ~100 steps, up to 150 to finish a stage;
   routine stages on Sonnet; a 40-step floor except notes after an hour's gap or a whole routine stage on Sonnet.
-  Chat A builds that wording into CLAUDE.md and rule 85 now (notes/cost-fixes.md, Where things stand).
+  Chat A builds that wording into CLAUDE.md and rule 85 now (notes/archive/cost-fixes.md, Where things stand).
 - Unchecked: how much quality Sonnet loses on the splice/clip/look/sound stages (the critic test on Remakes was to
   decide Sonnet for critique, notes/morning-report.md line 104); how many 16 Nov Opus steps were routine.
 
@@ -38,7 +38,7 @@ notes/proposals/chat-size-and-model.md
 notes/proposals/chat-size-and-model/
 notes/ledger/protest-tiers.json
 notes/archive/protest-tiers-handovers.md
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 source/handover.py
 CLAUDE.md
 guides/job-packs.md

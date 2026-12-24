@@ -33,7 +33,7 @@ source/views.py
 source/views_d.py
 source/people.py
 source/kittests_drawing.py
-notes/arm-analysis.md
+notes/archive/arm-analysis.md
 notes/next-jobs.md
 notes/proposals/armpit-test.jpg
 notes/proposals/arm-analysis/before-after.jpg

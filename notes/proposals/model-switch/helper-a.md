@@ -4,7 +4,7 @@
 None in the problem file itself. It points to `why-model-switch-failed.md`, which only diagnoses. I did not read this proposal's chat.md.
 
 ## Results
-- The model rule has never held on its own. Before 15 Nov there was no check, and "the model-by-stage rule never fired; Sam switched chats 4 and 5 to Sonnet himself" (notes/cost-diagnosis.md:112). The 15 Nov check fired zero times on 16 Nov (problem file; why-model-switch-failed.md).
+- The model rule has never held on its own. Before 15 Nov there was no check, and "the model-by-stage rule never fired; Sam switched chats 4 and 5 to Sonnet himself" (notes/archive/cost-diagnosis.md:112). The 15 Nov check fired zero times on 16 Nov (problem file; why-model-switch-failed.md).
 - 16 Nov, Protest Tiers: 24 chats cost 39.3% of a week. 19 were Opus: 35.18%, 1,305 steps. In those Opus chats, renders cost 0.88% and looking at pictures 1.07% (my sum of the ledger's per-kind shares, notes/ledger/protest-tiers.json). That is the visible routine floor. The routine steps around them (splicing, finish.py, filing) are not split out: **gap**.
 - Sonnet costs about 0.6x Opus per token (.claude/hooks/costwatch.py PRICE). Moving only the visible 1.95% saves about 0.8% a day. Whole routine chats on Opus (France 7 look/check/clip, France 8 sound) add to that by an unchecked amount.
 - The plan said Sonnet, but the action stayed on Opus. On 16 Nov the Next line gave the Germany fixes to Opus and the front-half animatic (`--span 0 14.5`, finish.py) to Sonnet (archive handovers line 348). The splice still happened in the Opus chat (why-model-switch-failed.md 1).
