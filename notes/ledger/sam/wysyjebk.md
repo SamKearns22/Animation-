@@ -27,3 +27,6 @@ Fix and then final render
 ### 2026-12-24T08:04:13
 Please write the dialogue in the film for me to copy and paste to a friend
 
+### 2026-12-24T09:09:46
+Please provide animatic with just Santa for now
+
