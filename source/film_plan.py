@@ -17,7 +17,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them
-    A: at -0.45 3.2, faces B                          a mark: metres across and away from the camera (, up .18: on a stage). faces us, away, left, right, or a person
+    A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right, or a person
     A looks: at B | us from TIME                      also down, up, left, right, or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
@@ -1103,19 +1103,21 @@ class Film:
     def sizes(self):
         """How big each face will be on a phone, beside films Sam liked, before anything is drawn ("too far away": Vetoed 3 times). Lines to look at, not faults: a wide shot may be meant."""
         import facesize
-        by = {}
+        by, out = {}, {}                                              # out: who a shot names and never shows (a street film's man stood off the picture, and this line only said NOT MEASURED: 24 Dec)
         for s in self.D['shots']:
             for u in (.05, .5, .95):
                 t = s['t0'] + u * (s['t1'] - s['t0'])
                 st, f = self.state(t), {}
                 for p in st['people']:
+                    out.setdefault(s['name'], {}).setdefault(p['who'], []).append(self.on_screen(p, st['cam']))
                     q = PO.spots(P.laid(p['who'], p['f'], p['view']))
                     z, cx, cy = st['cam']
                     x, y0, y1 = (p['X'] + q['crown'][0] / p['m'] - cx) * z + 540, (p['Y'] - q['crown'][1] / p['m'] - cy) * z + 960, (p['Y'] - q['chin'][1] / p['m'] - cy) * z + 960
                     if 0 < x < 1080 and y0 > 0 and y1 < 1920:
                         f[p['who']] = round(y1 - y0)
                 by.setdefault(s['name'], []).append(f)
-        return [q[0] for q in facesize.closest(self.name, by)] + [f'shot {n}: {facesize.verdict(self.name, f)[0]}' for n, f in by.items()]
+        gone = [f'shot {n}: {w} is NOT IN THE PICTURE: the mark is outside what the camera shows (a mark is metres on the place\'s own plan)' for n, d in out.items() for w, on in d.items() if not any(on)]
+        return gone + [q[0] for q in facesize.closest(self.name, by)] + [f'shot {n}: {facesize.verdict(self.name, f)[0]}' for n, f in by.items()]
 
     def times(self):
         out = [f'line {q["no"]} {q["who"]}: {q["start"]:.2f}-{q["end"]:.2f} s{"" if q["_voice"] is not None else " (no take yet)"}  {q["text"]}' for q in self.lines]

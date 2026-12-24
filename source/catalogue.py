@@ -60,7 +60,7 @@ TILES = os.path.join(HERE, 'data', 'catalogue-tiles')
 
 # (section, name, file, how to draw it: ('frame', module, t) | ('cast', module) | ('saved', picture)). A finished film's
 # piece is a picture saved once from its own code (source/data/catalogue-tiles/; tool audit chat 4, 3 Dec: the films'
-# code is in the project's history only: guides/kit-catalogue.md, top, says how to look at it).
+# code is in the project's history only: guides/kit-catalogue.md, "Things in finished films", says how to look at it).
 ENTRIES = [
     ('Sets', 'London house: living room', 'prepper_set.py', ('saved', '00-london-house-living-room.jpg')),
     ('Sets', 'London house: kitchen', 'prepper_set.py', ('saved', '01-london-house-kitchen.jpg')),
@@ -335,10 +335,10 @@ def stage_faults(film, stage, **kw):
 
 
 # Everyday words -> the catalogue's words for the same thing (grows from every plan that finds nothing).
-SAME = {'famous': 'famous likeness face tool facepick facehouse', 'celebrity': 'famous likeness facepick',
-        'politician': 'famous likeness facepick', 'real': 'famous likeness', 'likeness': 'facepick facehouse famous',
-        'face': 'facepick facehouse', 'lookalike': 'likeness facepick', 'caricature': 'likeness facepick',
-        'hair': 'hair piece swept braids bob back', 'hairstyle': 'hair piece swept braids bob back',
+SAME = {'famous': 'real traced photos', 'celebrity': 'real traced photos',
+        'politician': 'real traced photos', 'real': 'real traced photos', 'likeness': 'real traced photos',
+        'face': 'traced', 'lookalike': 'real traced photos', 'caricature': 'real traced photos',
+        'hair': 'hair haircuts invented', 'hairstyle': 'hair haircuts invented',
         'crowd': 'crowd people kit', 'extras': 'crowd people kit', 'background': 'crowd',
         'children': 'child kid crowd', 'kids': 'child kid crowd', 'walk': 'walk walking', 'sit': 'seated sitting',
         'drink': 'glass held prop hold', 'glass': 'held prop hold', 'phone': 'held prop phone',
@@ -373,22 +373,22 @@ SAME = {'famous': 'famous likeness face tool facepick facehouse', 'celebrity': '
         'islamic': 'disguise niqab', 'disguise': 'disguise', 'climb': 'climb step stepping', 'climbs': 'climb step stepping'}
 # Everyday words -> the row they almost always mean (its name's first words): a direct pointer, worth more than any
 # shared word (tool job, 2 Dec: "a woman walking down a street" got the walking boat; a seated man the Oval Office)
-POINT = {'woman': 'People from a description', 'man': 'People from a description', 'men': 'People from a description',
-         'women': 'People from a description', 'girl': 'People from a description',
-         'boy': 'People from a description', 'officers': 'People from a description',
-         'officer': 'People from a description', 'guards': 'People from a description',
-         'guard': 'People from a description', 'walking': 'Moves from the acting list',
-         'walks': 'Moves from the acting list', 'walk': 'Moves from the acting list',
-         'gesture': 'Moves from the acting list', 'hands': 'Moves from the acting list',
-         'armchair': 'Sitting kit', 'seated': 'Sitting kit', 'sitting': 'Sitting kit', 'sat': 'Sitting kit',
-         'chair': 'Sitting kit', 'sofa': 'Sitting kit', 'stool': 'Sitting kit', 'sit': 'Sitting kit',
+POINT = {'woman': 'Any person, flat', 'man': 'Any person, flat', 'men': 'Any person, flat',
+         'women': 'Any person, flat', 'girl': 'Any person, flat',
+         'boy': 'Any person, flat', 'officers': 'Any person, flat',
+         'officer': 'Any person, flat', 'guards': 'Any person, flat',
+         'guard': 'Any person, flat', 'walking': 'Walks and other recorded moves',
+         'walks': 'Walks and other recorded moves', 'walk': 'Walks and other recorded moves',
+         'gesture': 'Walks and other recorded moves', 'hands': 'Walks and other recorded moves',
+         'armchair': 'Sitting (', 'seated': 'Sitting (', 'sitting': 'Sitting (', 'sat': 'Sitting (',
+         'chair': 'Sitting (', 'sofa': 'Sitting (', 'stool': 'Sitting (', 'sit': 'Sitting (',
          'room': 'Places from a description',
          'cell': 'Places from a description', 'prison': 'Places from a description',
-         'famous': "A famous person's head", 'politician': "A famous person's head",
-         'celebrity': "A famous person's head", 'likeness': "A famous person's head",
-         'climb': 'Stepping up onto something', 'climbs': 'Stepping up onto something',
-         'climbing': 'Stepping up onto something',
-         'holding': 'A held 3D prop', 'holds': 'A held 3D prop', 'glass': 'A held 3D prop'}
+         'famous': "A real person's head", 'politician': "A real person's head",
+         'celebrity': "A real person's head", 'likeness': "A real person's head",
+         'climb': 'Off their feet and on the move', 'climbs': 'Off their feet and on the move',
+         'climbing': 'Off their feet and on the move',
+         'holding': 'Held things', 'holds': 'Held things', 'glass': 'Held things'}
 STOP = {'the', 'and', 'with', 'for', 'from', 'that', 'this', 'into', 'any', 'one', 'two', 'its', 'his', 'her', 'their',
         'new', 'film', 'person', 'people', 'who', 'what', 'has', 'are', 'was', 'not', 'all', 'each', 'every',
         # Sam, 28 Nov ("make sure the cost saving fixes are working"): the start lookups for The Patriot 5 matched on

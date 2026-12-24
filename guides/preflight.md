@@ -1,70 +1,30 @@
-# Pre-flight: get it right before the first render
-
-Every lesson moved to the start, where a fix costs minutes. Use it for every film, with `guides/figure-rig.md` (bodies
-and movement) and the rulebook, `guides/film-quality-rules.md`. (The Patriots 2 table of where each lesson came from
-is in git history.)
-
-**Contents:** Stage 1 the brief · Stage 2 the model sheet and storyboard · Stage 3 before the first animatic
-(automatic) · Stage 4 recordings · Stage 5 the final render.
+# From the brief to the final: what each stage needs
 
 ## Stage 1: the brief (one message of questions, each with a recommended answer)
-- **Timing:** natural pace from Sam's own (3.0-3.6 words a second); estimate the length from the script and say
-  plainly if it will run long (The Patriots 2 was briefed at 38 s and came to 60 s).
-- **Locations and set dressing:** for every place, the everyday items it would have, generic, with where they sit
-  (business meeting: laptops, pens and paper, water glasses, a digital whiteboard, cabinets; ambulance: oxygen
-  cylinder, labelled drawers, kit bags, sharps bin, drip bag, blue lights through a frosted window).
-- **Recurring objects:** list anything seen in more than one shot (a vehicle, a chair) and its size against its
-  people, so it is drawn once and never resized.
-- **One plan per location:** the room's layout (walls, window, door, furniture) and a plan of every table or desk,
-  so all cameras show the same place. Say which shots are reverse angles.
-- **Cast list:** every person, with age, build, skin, hair, clothes, and what they are doing in each shot (every
-  background person has a clear action); anyone lying down, seated or walking flagged, so their views are
-  designed up front.
-- **Real groups and places:** check sources before drawing (official figures, reporting); say what was checked.
-- **Props at real size and working height** (desks, counters, trolleys at the user's waist).
-- **Audio:** who records which lines; the file naming rule below; whether non-speech sounds (a choke, a gurgle)
-  are recorded or made in code.
-- **Anything to avoid** (people, symbols, jokes).
+- **Length:** Sam speaks 3.0-3.6 words a second; estimate it from the script and say plainly if it will run long; judge it on the first animatic with his real voice.
+- **The feeling:** what the film must make people feel, and what would ruin it; the moments to linger on (they need more time than first planned).
+- **Places:** the everyday things each would have and where they sit; which shots are reverse angles; anything seen in more than one shot (a vehicle, a chair) and its size beside its people.
+- **Cast:** each person's age, build, skin, hair, clothes and what they are doing in every shot, background people too; anyone lying, seated or walking.
+- **Real groups and places:** check sources before drawing, and say what was checked.
+- **Sound:** which lines are recorded; every sound effect wanted.
+- **Anything to avoid.**
 
-## Stage 2: the model sheet and storyboard
-- A **model sheet** of each new character (front, side and back, rule 38; seated or lying if the script needs it)
-  at the series' proportions, alongside the storyboard; approved together.
-- The storyboard shows each set from its main camera and each reverse angle, drawn from the same plan.
-- Look at the sheet for: legs and feet on everyone; hands on things (keys, rails); faces readable at phone size;
-  lettering and badges clear of arms.
+## Stage 2: cast sheet and shot board
+- The cast sheet shows each new person front, side and back (seated or lying if the script needs it). Sam approves it before anything moves.
+- The board (rule 11) shows every shot from its own camera on the one plan of its place, the busiest actions spread across the frame. Each figure's action is one sentence; anything Sam can't picture is redrawn before it is animated.
 
-- **An action list for every figure:** one sentence each ("hiding under a chair, head under the seat, shaking"), with
-  where they are in the frame. Sam reads it with the storyboard; anything he can't picture is redrawn before animating.
-- **A composition check per shot:** the busiest actions spread across the frame, none piled in one corner.
-
-## Stage 3: before the first animatic (automatic)
-**The checks we have (Sam, 24 Dec: "take out every single check that ... has not caught anything for the last 10 films
-... only keep what creates quality, economical films").** In the render: the clipping check and the solid
-room (passing through; showing through; a flat person's own arms). In `finish.py`: swears, note fixes, Hook Text,
-one loudness. At the send: the paper look, flat 2D, and the render's own lines. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
-(rule 89). Any other check, kit test, stamp or lock a guide or rule still names is gone: do not look for it or rebuild it.
-**A new check or kit test goes in only on Sam's Y, and out again if ten films pass without a real catch.**
-
-- **Looks (rule 43):** log each look with `filmkit.eyeline(..., aim=YAW_TO_TARGET, drawn=j2, at=NAME)`; meant looks
-  away in `LOOKS_OK`, passed as `check_eyelines(allow=LOOKS_OK)`; `filmkit.look_sheet(picture, records, OUT)`.
-- **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.
-- **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
-- **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
-  (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
-- **Tests:** `python3 source/kittests.py` (3 tests) after a change to the old seated body, the crowd on its bench or the cost listing.
-- **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
-  figure, a clip, an empty or crowded corner shows only in motion).
+## Stage 3: the checks we have (Sam, 24 Dec)
+"Take out every single check that ... has not caught anything for the last 10 films ... only keep what creates quality, economical films."
+- **By themselves, inside the render:** clipping (who is in front, what passes through what, a person's own arms). **In `finish.py`:** swears, note fixes, Hook Text, one loudness. **At the send:** the paper look, flat 2D, the render's own lines.
+- **When wanted:** `python3 source/film_plan.py faults FILM` (before any drawing); `python3 source/FILM.py check`; `python3 source/preflight.py FILM` (captions, real sizes, Hook Text, head moves). `python3 source/kittests.py` (3 tests) after a change to the old seated body, the crowd on its bench or the cost listing.
+- **By eye:** one fresh critique (rule 89), and every shot in motion before sending: a frozen figure or an empty corner shows only there.
+- Any other check, kit test, stamp or lock named anywhere is gone: do not look for it or rebuild it. **A new one goes in only on Sam's Y, and out again if ten films pass without a real catch.**
 
 ## Stage 4: recordings
-- **Naming:** Sam names each file with its script line number first (`03 people.m4a`, `04 traitors.m4a`; extra
-  takes `03b ...`; sounds `S1 choke.m4a`). Without speech recognition here, the name is what identifies a take.
-- Run `python3 voices.py FILES --script script.txt` the moment they arrive: it reports **duplicates** (two names,
-  one take: it happened twice on The Patriots 2), each file's length, phrases and syllables, and each script
-  line's expected length. Ask Sam about any duplicate or any file whose length doesn't fit its line, before
-  building.
-- Clean and level (mossad_audio.line), play exactly as recorded (volume only), captions follow what was said.
-- Silences between phrases may be shortened (never the words) to tighten the film.
+- Sam names each file with its line number first (`03 people.m4a`, second takes `03b`, sounds `S1 choke.m4a`). Remind him: about a second of silence before stopping, and the iPhone's Voice Isolation off.
+- `python3 source/voices.py FILES --script script.txt` the moment they arrive: duplicates, lengths, each line's expected length. Ask about any that don't fit before building.
+- Played as recorded; captions follow what was said. Silences may be shortened, never the words.
 
-## Stage 5: the final render
-- One final render, checked against the safe-area guides (title, widest caption, busiest frame).
-- Deliver in the chat, save in `animations/`, update `story/status.md`, then the end-of-film notes pass (rule 30): every note of the film sorted FAULT / CHOICE / ASK, each fault with the tool, step or guide that let it happen and the change to it drafted (never a new check by reflex: Sam, 24 Dec), sent as one numbered Y/N message with any other lessons (a rule goes in the rulebook on his yes).
+## Stage 5: the final and the film's end
+- One final render; the busiest frame, the widest caption and the Hook Text looked at with the safe area drawn on. Sent in the chat, saved in `animations/`, `story/status.md` updated.
+- Then the notes pass (rule 30): every note of the film sorted FAULT / CHOICE / ASK, each fault with the tool, step or guide that let it happen and the change to it drafted, as one numbered Y/N message with any other lessons.

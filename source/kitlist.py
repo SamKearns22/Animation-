@@ -26,8 +26,8 @@ ROOT = os.path.dirname(HERE)
 CATALOGUE = os.path.join(ROOT, 'guides', 'kit-catalogue.md')
 HEAD = '## What we have, can adapt, must build'
 COLS = '| brief lines | thing (in Sam\'s kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |'
-HOW = ('(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once, in three Reads (limit 100 '
-       'each time), then guides/pose-gallery.md\'s table. One row per person, garment, hair, place, prop, pose, move, '
+HOW = ('(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once. '
+       'One row per person, garment, hair, place, prop, pose, move, '
        'group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from '
        '(replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: '
        'lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 '
@@ -84,7 +84,7 @@ def faults(film, notes_dir=None, catalogue=None):
     if not rs:
         return [f'KIT LIST: the table under "{HEAD[3:]}" is empty: read guides/kit-catalogue.md whole and fill it']
     known = catalogue if catalogue is not None else open(CATALOGUE, encoding='utf-8').read()
-    for extra in ('pose-gallery.md', 'acting-set.md'):
+    for extra in ('acting-set.md',):
         g = os.path.join(ROOT, 'guides', extra)
         known += open(g, encoding='utf-8').read() if catalogue is None and os.path.exists(g) else ''
     out, seen = [], set()

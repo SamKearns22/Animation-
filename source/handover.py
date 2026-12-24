@@ -835,9 +835,8 @@ def _late(inp, wait=20):
 
 
 POSE_JOB = re.compile(r'pose[- ]kit|new pose|pose job', re.I)
-POSE_SAY = ("POSE JOB: say to Sam in your first reply: \"Using the default pose tool (the full body posed by its joints, "
-            "your posted outfit laid on top unchanged) unless you say otherwise.\" Method: guides/pose-kits.md. Another "
-            "tool is fine when the pose needs it (Sam, 26 Nov): name it and why in that same line. Nothing stops a handover.")
+POSE_SAY = ("POSE JOB: a new pose is a flat drawing, front, side and back, in the flat people's own files, for every build (Statement Three; "
+            "guides/pose-kits.md). Say in your first reply which file it goes in; solid 3D only with Sam's yes. Nothing stops a handover.")
 
 
 def pose_job_lines(film, notes=None):
@@ -855,7 +854,7 @@ def pose_job_lines(film, notes=None):
     return [POSE_SAY] if POSE_JOB.search(t[i:j if j > 0 else None]) else []
 
 
-LEARN_FIRST = ("LEARN-FIRST (rule 91, Sam's pick, 26 Nov: \"you will remind me of your Rule 91 suggestions and we will "
+LEARN_FIRST = ("LEARN-FIRST (rule 86; Sam, 26 Nov: \"you will remind me of your Rule 91 suggestions and we will "
                "manually choose them\"; movements and camera views added, Sam's pick 1): remind Sam in one line of these, "
                "each offered as a grey practice clip with its time; build without waiting unless he picks one:")
 

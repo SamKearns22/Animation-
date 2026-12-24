@@ -33,7 +33,7 @@ Only items whose file exists in the project are listed.
    tool, which sets 24 fps. Where: `source/join.py` (rule S4; `guides/satire.md` line 346).
 8. **A small fix to a finished film should not re-render it all.** Fix: splice the fixed shots in with `--nostamp`
    (exact frames, original sound), or trim with ffmpeg if only silence is lost. Where: the film's own `final` command,
-   for example `python3 source/blessed.py final OUT.mp4 --reuse --redo SHOT --nostamp`; rule 47 in `guides/rule-history.md`.
+   for example `python3 source/blessed.py final OUT.mp4 --reuse --redo SHOT --nostamp`; rule 47 in `notes/archive/rule-history.md`.
 
 ## Finding things
 9. **Where is the code that draws X?** Never browse by hand: `python3 source/page.py FILM find "plain words"` searches

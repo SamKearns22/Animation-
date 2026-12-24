@@ -2,82 +2,47 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** (3, by number from guides/film-quality-rules.md)
+- **Rules that bite next:** (3, by number)
 - **Done:**
-- **Next:** (stage, model, and what Sam types in the new chat)
+- **Next:** (stage, model and effort)
 - **Needs Sam:** (numbered, my pick first; or "nothing")
 - **Read:** (which sections of which guide; nothing else)
 - **Lost / Added:** (what fixes took away, what I added)
-- **Open rule requests:** (CLAUDE.md, "Rules are permanent"; or "none")
-- **For Claude:** (code names, files, commands; the film's `MAP` is in its first lines: rule 61)
+- **Open rule requests:** (or "none")
+- **For Claude:** (code names, files, commands; the film's `MAP` is in its first lines)
 
-## Plan extras (rules 24-26, 54, 55): a table, one row per new build and risky move, with,
-for anything split into parts, how its ending looks and which parts the camera sees
-break; eyelines and holds per shot; every sound effect (what, when, needed by); bleeped words (said, or a gap left?)
-
-Every person, set, prop, pose and move in the brief gets a row: KNOWN (its kit-catalogue line, pose-gallery row or
-"Passed the critique" row) or NEW (drawn alone and critiqued before the cast sheet, rule 89).
-A prop's cell starts "NEW prop" or "KNOWN prop", one prop per row (Sam's Y, 18 Dec); once built, a NEW prop's cell
-names every function that draws it: "NEW prop, drawn in MODULE.function, ..." (rule 100: its sheet beside a photo).
-EVERY prop the film draws gets a row, reused ones too (Sam's Y, 18 Dec, Vetoed note 10: the reused pistol drawn 1.8x),
-and its "real size; drawn at" cell: the real-size kind (source/sizes.py SIZES; look it up and add it if missing) and the
-size it is drawn at, as the code setting that sizes it (MODULE.NAME['key']) or "1x"; "-" on rows that are not props.
-Another size than life needs Sam's own words in the cell (Sam: "..."); a KNOWN prop at another size gets the sheet and
-look of a new one (propsheet.py status FILM).
-
-No prices (Sam's Y, 23 Dec: none until three films are measured on the weekly meter). Each row names its stage (cast, sets,
-board, moves, animatic1, round, final; board: the shot board of rule 11, ended by `rough.py sent FILM OUT.jpg --delivered
---board`); each stage's end runs `ledger.py stage FILM NAME`. The whole list of what we have, can adapt or must build is
-the kit list `kitfilm.py begin` puts in these notes (`source/kitlist.py`).
+## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
+KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
+"NEW prop, drawn in MODULE.function, ...". "Real size; drawn at": its kind in source/sizes.py (add it after looking it up) and the size it is drawn at, or "1x"; "-" if not a prop. Another size than life needs Sam's own words in the cell.
+Eyelines, holds, every sound effect and every bleeped word are listed under the table. No prices (Sam, 23 Dec).
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
 |   |   |   |   |   |
 
-## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
-benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py FILM OUT.jpg`)
+Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
-Rehearsal clips sent: (rule 8: the 3-4 riskiest moves as 2-3 s clips, before building the rest; the date and file,
-or "none: why". Pre-flight warns until this line is filled)
-
-Shot board sent: (rule 11: every shot on one board before any move is written: `rough.py board FILM OUT.jpg`, send
-it, then `rough.py sent FILM OUT.jpg --delivered --board`, which records it. Pre-flight refuses to run until the record
-holds every shot, each with someone in SHOT_CAST, sent before the first move; and while any "done?" box below is blank:
-rule 14)
-
-## The brief as a checklist (CLAUDE.md, 18 Oct): every detail of Sam's brief and notes, ticked before the first animatic
+## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
 |---|------|------|
 | 1 |      |      |
 
-## References as checklists (guides/satire.md): what each photo shows, and whether ours matches (compare.py sheet)
+## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
 |---|------|------|
 |   |      |      |
 
-## Exceptions (rule 13): anyone or anything left out of a check, one row each (a pattern like Journalist* is fine); pre-flight refuses a film setting's exception (HANDS_OK, LINE_OK, any *_OK, ALLOWED_POPS) with no row here; a code comment is never a reason. check: the setting's name, or 'house look', 'lap', 'drawing checks', 'camera feel' (who: the shot)
+## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
 
 ## Notes
-Send all notes in ONE message, each with the shot and the time, e.g. "shot 2, 10.3 s, left: the man never looks at the zombie".
-Every chat on this film (side chats too: practice, final, a garment) writes each of Sam's notes as a ROW here, with
-"tool that let it through" and "given before" (new kind / seen before / choice) filled; `handover.py end` stops until it has
-(Vetoed lessons fix 4, Sam's Y 18 Dec).
-
-Kind first (Sam, 3 Dec): every note is an ARTISTIC CHOICE (taste and direction: Sam's instructions change, or he
-only knew what he wanted once he saw it) or a MISTAKE (what was described did not come out right: drawing, body,
-movement, acting, anything not matching the screenplay). A choice is made as asked, its status starts "choice:" and
-its "tool that let it through" is "choice": it is never fed back as a problem (no check, no tool, no lesson). Only a
-mistake gets the steps below. Not sure which? Ask Sam, as a numbered question, before treating it as a mistake.
-Status: one line of what was done (no "Was:"; git keeps the history), "new kind" or "seen before" ("seen before"
-means the first fix went into a picture, not a tool: mend the tool), and the note's line in `guides/critique-checklist.md` (rule 30):
-a new line's id, or an old one and why it missed (line unclear, sheet didn't show it, no critique).
-"Tool that let it through": the tool, step or guide whose set-up let the mistake happen, and what was changed in it so it
-can't happen again (Sam, 24 Dec: go back to the tool, never add a check by reflex). "New" if no tool does this yet.
-"Critique saw it?": yes if the fresh-eye critique of that round had already flagged it, no if it looked and missed
-it, "no critique" if none ran (Sam's Y, 26 Nov): after a few films it shows whether the critique sees what Sam sees;
-the handover check refuses a blank one.
+Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
+- **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
+- **Line:** its line in guides/critique-checklist.md, or a new one.
+- **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.
+- **Critique saw it?** yes, no, or "no critique".
 
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
