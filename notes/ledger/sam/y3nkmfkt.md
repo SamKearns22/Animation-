@@ -3,3 +3,16 @@
 ### 2026-12-24T23:01:29
 Do you still have the original script and audio for Patriots 2?
 
+### 2026-12-24T23:05:16
+No need to send to me.
+
+Treat this content as brand new and rebuild the film from beginning to Final using all the tools kits and processes we use now.
+
+The test is to see what you produce with our improved project.
+
+Do not contact me or halt for any reason until you have a final film. This means it must be produced within eight chats.
+
+You will be permitted three rounds of animatics, review and critique before the final.
+
+Do you understand the task?
+
