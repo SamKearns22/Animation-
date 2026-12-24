@@ -69,13 +69,11 @@ CHECKLIST = os.path.join(ROOT, 'guides', 'critique-checklist.md')
 PARTS = 'APCOSM'
 OPENING = ('Someone else made these pictures for a director who has sent back faults in almost every first look. '
            'Assume there are some: find what he would flag. Don\'t reassure.')
-# The helper's kind. Timed 11 Nov (budget chat 3; a one-line job on one picture, Opus, % of a week, almost all of it
-# start-up): general-purpose 0.19 and claude 0.19 (64k tokens loaded before the first word); Explore 0.15 and Plan
-# 0.15 (51k) but both are read-only: they cannot write look.md, so the cold-look-first check would be lost and the chat
-# would pay a step to write their answer out. So no built-in kind is usefully lighter. `critic`
-# (.claude/agents/critic.md: Read and Write only, so far less to load) is NOT yet timed: a chat learns its helper
-# kinds when it starts, so the chat that wrote it could not use it. Change HELPER only with a timing beside it.
-HELPER = 'general-purpose'
+# The helper's kind: `critic` (.claude/agents/critic.md: Read and Write only). Timed 24 Dec (Sam's Y) against general-purpose, both on Sonnet, three
+# runs each on the same 27 panels of Blessed with his known notes as the key (notes/critic-bench.tsv): critic starts on 7.8k tokens, not 31.6k, and costs
+# $0.34 a run, not $0.71; it caught 8 of 36 notes and 7 of 15 acting notes, general-purpose 9 and 4: no real difference. One of its three answers left
+# nine panels unanswered: check_answer says so, and the same helper is asked to finish. Explore and Plan cannot write look.md.
+HELPER = 'critic'
 READ_ONLY = ('Explore', 'Plan')
 LINE_RE = re.compile(r'^- ([APCOSM]\d+) \((\d+)\) (.*)$')
 
