@@ -47,3 +47,4 @@ It need not wait for the other jobs. The guides are trimmed after this one, not 
   braverman, mcfadden, walliams ...: `missing` says so). A long walk that turns a corner changes from side to front in one drawing (as the style does).
 - Rules named by letter (O4, M1, M2, P10) sit in `guides/critique-checklist.md` and `rule-history.md`: their "tool" words are for the trim job.
 - Price: about 3% of a week.
+- **Sam, 24 Dec: "Wait."** (to both: a pistol, axe and bottle for the flat hand; tracing the 19 heads): neither is built until a film needs it. Nothing is waiting for him.
