@@ -26,10 +26,9 @@ SAY = ("FINDER: this is a hand search of {film}'s code and this chat has not use
        "carry on.")
 # R16 (Sam, 29 Nov: hand searching should no longer be necessary): the finder now reaches every file in source/, so a
 # hand search of the shared kit or checks gets its own one line too (once a chat), pointing at the same one step
-SAY_KIT = ("FINDER: this is a hand search of the shared code and this chat has not used the code finder yet. It reaches "
-           "every file in source/ (kit, checks, other films, tests) and the practice code in notes/learn: python3 source/page.py FILM find \"what you "
-           "need, in plain words\" (FILM: the film you work on, or any new name before a film has code) gives FILE:LINE "
-           "best first; `show` instead of `find` prints the code itself. Then open only those lines.")
+SAY_KIT = ("FINDER: this is a hand search of the shared code and this chat has not used the code finder yet. One step, under a "
+           "second: python3 source/page.py find \"plain words\" (the best places as FILE:LINE) or find a_code_name (where it is made "
+           "and every place that uses it). Then open only those lines.")
 
 
 def film_re():
@@ -112,7 +111,7 @@ def main():
 def test():
     import tempfile
     d = tempfile.mkdtemp()
-    film = next(m.group(1) for m in [film_re().search('source/protest_tiers.py')] if m)
+    film = next(f for f in ('dumbsday_v2', 'patriot_christmas', 'brexit_is_done') if film_re().search(f'source/{f}.py'))
     bad = []
 
     def run(tag, calls, has_show=False):
@@ -123,7 +122,7 @@ def test():
                         'input': {'command': f'python3 source/page.py {film} show "the flag"'}}]}}) + '\n')
         return [decide({'tool_name': n, 'tool_input': i, 'transcript_path': p}, os.path.join(d, 'st'))
                 for n, i in calls]
-    grep = ('Bash', {'command': 'grep -n "def flag" source/protest_tiers.py'})
+    grep = ('Bash', {'command': f'grep -n "def flag" source/{film}.py'})
     shared = ('Bash', {'command': 'grep -n "def arm" source/moves.py'})
     guide = ('Bash', {'command': 'grep -n "Plan" guides/job-packs.md'})
     r = run('a', [guide, shared, shared, grep, grep])

@@ -561,19 +561,20 @@
  },
  "coplifting": {
   "module": "coplifting",
+  "fn": "picture",
   "videos": [
+   "coplifting.mp4",
+   "coplifting-story.jpg",
    "coplifting-rehearsal-grab.mp4",
    "coplifting-rehearsal-glance.mp4",
    "coplifting-rehearsal-work.mp4",
-   "coplifting-rehearsal-walkout.mp4",
-   "coplifting.mp4",
-   "coplifting-story.jpg"
+   "coplifting-rehearsal-walkout.mp4"
   ],
-  "save": "e9ea63a72",
+  "save": "e9ea63a7202867e597959d5995053dbeae6c00f8",
   "saves": {
    "coplifting-rehearsal-grab.mp4": "3afc08d1",
-   "coplifting.mp4": "e9ea63a72",
-   "coplifting-story.jpg": "e9ea63a72"
+   "coplifting.mp4": "e9ea63a7202867e597959d5995053dbeae6c00f8",
+   "coplifting-story.jpg": "e9ea63a7202867e597959d5995053dbeae6c00f8"
   },
   "posted": "2026-12-18"
  },
@@ -599,5 +600,26 @@
    "dumbsday-final5.mp4": "d5d5a4630"
   },
   "save": "d5d5a4630"
+ },
+ "birthday": {
+  "module": "birthday",
+  "videos": [
+   "birthday-vertical.mp4"
+  ],
+  "saves": {
+   "birthday-vertical.mp4": "0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00"
+  },
+  "save": "0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00"
+ },
+ "birthday2": {
+  "module": "birthday2",
+  "videos": [
+   "birthday2-animatic1.mp4"
+  ],
+  "saves": {
+   "birthday2-animatic1.mp4": "0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00"
+  },
+  "save": "0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00",
+  "pre": "M.tracks(); M.set_ss(2)"
  }
 }
