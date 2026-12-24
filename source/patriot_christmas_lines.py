@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""MAP  patriot_christmas_lines: every line's timing in ONE place (The Patriot Christmas Special). Stand-in times until Sam's
-recordings: to retime a line, change its row here (`at`, `pace`, or `words`: one start a word, heard in the take, on its shot's
-own clock); the mouths, the words on screen and the moves that land on a word all follow.
+"""MAP  patriot_christmas_lines: every line's timing in ONE place (The Patriot Christmas Special). Santa's lines are Sam's takes
+(24 Dec: sounds/patriot-christmas/Santa_1 to 6), played exactly as he said them; The Patriot's are stand-in times until his friend's
+recordings. To retime a line, change its row here (`at`, `pace`, `words`: one start a word on its shot's own clock, or a take: `take` and
+`heard`, each word's (start, end) in the take, laid from `at`); the mouths, the words on screen and the moves on a word all follow.
 
   LENGTH ................ each shot's length, seconds; SHOTS: (shot, start, end) on the film's clock, from it
   LINES ................. one row a line: shot, who, text, at (its first word, on the shot's clock), pace (seconds a syllable),
@@ -22,8 +23,8 @@ sys.path.insert(0, HERE)
 import mouths as MO                    # noqa: E402
 
 COMMA, STOP = .17, .34                  # the breath after a comma, after a full stop
-LENGTH = [('1', 5 + 2 / 3), ('2', 6.5 - 1 / 3), ('3', 7.75), ('4', 5.0), ('5', 3.75), ('6', 10.0), ('7', 12.0), ('8', 5.75), ('9', 5.25),
-          ('10', 4.75), ('11', 4.75), ('12', 7.0)]
+LENGTH = [('1', 5 + 2 / 3), ('2', 6.75), ('3', 10.25), ('4', 5.0), ('5', 5.25), ('6', 10.0), ('7', 14.75), ('8', 5.75), ('9', 5.25),
+          ('10', 4.75), ('11', 4.75), ('12', 8.5 + 1 / 12)]          # 2, 3, 5, 7 and 12 follow Santa's takes
 SHOTS = []
 for _n, _l in LENGTH:
     _t = SHOTS[-1][2] if SHOTS else 0.0
@@ -33,29 +34,47 @@ LATE = {'2': .3207}                     # shot 2 carries shot 1 straight on (no 
 
 LINES = [
     dict(shot='1', who='patriot', text='Out of the way. Move, traitors. This is important.', words=[.72, .84, .94, 1.08, 2.40, 2.80, 3.84, 3.98, 4.10], end=4.60),
-    dict(shot='2', who='santa', text='And what would you like for Christmas, young man?', at=3.55, pace=.215, stress=('Christmas,', 'man?')),
+    dict(shot='2', who='santa', text='And what would you like for Christmas, young man?', at=3.55, take='Santa_1',
+         heard=[(1.53, 1.69), (1.7, 1.93), (1.94, 2.16), (2.17, 2.54), (2.56, 2.92), (2.95, 3.18), (3.2, 3.74), (3.79, 3.98), (4.0, 4.43)],
+         stress=('Christmas,', 'man?')),
     dict(shot='3', who='patriot', text='I want you to stop the boats.', at=.45, pace=.25, stress=('want', 'boats.')),
-    dict(shot='3', who='santa', text='Erm, well, Christmas is about the spirit of giving and generosity.', at=2.95, pace=.19, stress=('Erm,', 'giving', 'generosity.')),
+    dict(shot='3', who='santa', text='Erm, well, Christmas is about the spirit of giving and generosity.', at=2.85, take='Santa_2',
+         heard=[(1.44, 1.98), (2.28, 2.84), (3.41, 4.29), (4.33, 4.48), (4.5, 4.85), (4.87, 5.0), (5.02, 5.55), (5.57, 5.82), (6.08, 6.48), (6.5, 6.76), (7.15, 8.4)],
+         stress=('Erm,', 'giving', 'generosity.')),
     dict(shot='4', who='patriot', text='Christmas is about Christ being King and everything being white, look it up.', at=.30, pace=.18, stress=('Christ', 'King', 'white,', 'up.')),
-    dict(shot='5', who='santa', text='And have you been naughty or nice this year?', at=.30, pace=.20, stress=('naughty', 'nice')),
+    dict(shot='5', who='santa', text='And have you been naughty or nice this year?', at=.30, take='Santa_5',
+         heard=[(0.96, 1.21), (1.22, 1.43), (1.44, 1.6), (1.61, 1.78), (1.8, 2.62), (2.99, 3.13), (3.15, 3.79), (3.81, 4.05), (4.07, 4.52)],
+         stress=('naughty', 'nice')),
     dict(shot='6', who='patriot', text="Well, I sparked out a few police officers in Portsmouth and I threw an empty bottle of Baileys at the missus before I came here so all in all I've been bloody excellent.",
          at=.35, pace=.185, stress=('Well,', 'officers', 'bottle', 'Baileys', 'missus', 'bloody', 'excellent.')),
-    dict(shot='7', who='santa', text='Well, my boy. I am not sure that it is within my power to smash the gangs.', at=.30, pace=.20, stress=('boy.', 'sure', 'smash', 'gangs.')),
-    dict(shot='7', who='patriot', text='Aww.', at=5.55, pace=.75, stress=()),
-    dict(shot='7', who='santa', text='But perhaps this would bring a smile to your face.', at=7.05, pace=.20, stress=('this', 'smile')),
+    dict(shot='7', who='santa', text='Well, my boy. I am not sure it is within my power to smash the gangs.', at=.30, take='Santa_4',
+         heard=[(1.05, 1.55), (1.62, 1.78), (1.8, 2.22), (2.74, 2.87), (2.88, 3.0), (3.02, 3.19), (3.21, 3.48), (3.5, 3.67), (3.69, 3.83), (3.85, 4.11), (4.12, 4.38), (4.42, 4.72), (4.74, 4.9), (4.95, 5.45), (5.47, 5.57), (5.59, 6.28)],
+         stress=('boy.', 'sure', 'smash', 'gangs.')),
+    dict(shot='7', who='patriot', text='Aww.', at=6.35, pace=.75, stress=()),
+    dict(shot='7', who='santa', text='But perhaps this could bring a smile to your face.', at=7.75, take='Santa_3',
+         heard=[(1.02, 1.28), (1.3, 2.05), (2.08, 2.66), (2.95, 3.1), (3.12, 3.28), (3.29, 3.36), (3.38, 3.98), (4.34, 4.48), (4.5, 4.7), (4.72, 5.42)],
+         stress=('this', 'smile')),
     # shot 8 and 9: the fabric's own clock (patriot_christmas_fabric) starts at 0 with shot 8, so shot 9's words are its less 5.75
     dict(shot='8', who='patriot', text='Oh my god, traitor. Is this a brand new militant fascist balaclava?!',
          words=[1.50, 1.67, 1.83, 2.25, 2.92, 3.0, 3.1, 3.17, 3.42, 3.75, 4.08, 4.50], end=5.25),
     dict(shot='9', who='patriot', text='It says dickhead on it.', words=[3.08, 3.25, 3.58, 4.17, 4.29], end=4.50),
     dict(shot='11', who='patriot', text='I love it. This is the best Christmas ever.', at=.55, pace=.26, stress=('love', 'best', 'ever.')),
-    dict(shot='12', who='santa', text='Ho ho ho! I am glad you like it, little boy.', at=.45, pace=.20, stress=('glad', 'boy.'), slow={'Ho': .30, 'ho': .30, 'ho!': .32}),
-    dict(shot='12', who='santa', text='Now, get the fuck off of my lap.', sub='Now, get the f*** off of my lap.', at=4.40, pace=.20, stress=('Now,', 'fuck', 'lap.')),      # a cut in to him first (note 21); his new words (note 31)
+    dict(shot='12', who='santa', text="Ho ho ho! I'm glad you like it, little boy.", at=.45, take='Santa_6',
+         heard=[(0.72, 1.12), (1.17, 1.52), (1.55, 2.05), (2.59, 2.9), (2.93, 3.26), (3.28, 3.53), (3.55, 3.87), (3.89, 4.13), (4.15, 4.46), (4.5, 4.98)],
+         stress=('glad', 'boy.')),
+    dict(shot='12', who='santa', text='Now, get the fuck off of my lap.', sub='Now, get the f*** off of my lap.', at=5.69, take='Santa_6',
+         heard=[(5.96, 6.24), (6.26, 6.42), (6.44, 6.53), (6.55, 7.02), (7.04, 7.26), (7.28, 7.39), (7.4, 7.57), (7.58, 8.03)],
+         stress=('Now,', 'fuck', 'lap.')),      # a cut in to him first (note 21); his new words (note 31)
 ]
 
 
 def _lay(ln):
     """Each word's (start, end) on the shot's clock."""
     ws = ln['text'].split()
+    if ln.get('take'):                                       # his own recording: every word where he said it, as long as he held it
+        assert len(ws) == len(ln['heard']), ln['text']
+        off = ln['at'] - ln['heard'][0][0]
+        return [(a + off, b + off) for a, b in ln['heard']]
     if ln.get('words'):
         st = ln['words']
         return [(a, min(b, a + .22 * MO._syllables(w) + .10)) for w, a, b in zip(ws, st, st[1:] + [ln['end']])]
@@ -135,6 +154,7 @@ def film_lines():
     for ln in LINES:
         o = at[ln['shot']] - LATE.get(ln['shot'], 0.0)
         out.append(dict(n=ln['n'], who=ln['who'], text=ln['text'], start=o + ln['start0'], end=o + ln['end0'], _dur=ln['end0'] - ln['start0'],
+                        take=ln.get('take'), heard=ln.get('heard'),
                         words=[(o + a, o + b) for a, b in ln['laid']], **({'sub': ln['sub']} if 'sub' in ln else {})))
     return out
 

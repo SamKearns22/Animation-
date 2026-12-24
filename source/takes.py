@@ -10,7 +10,8 @@ nothing. The voice check says so when it would read a raw file the film does not
 MAP
   clean(prefix, takes, gap, lufs) ... {line n: take}: each file hum and hiss out, cut to the speech (50 ms before, 80 ms
                                       after), the files of one line joined with silence, the session's tone matched
-                                      (at most 4 dB), levelled, faded; also each file's cut point (a swear's time in
+                                      (at most 4 dB), the last consonant kept, the softer voice (rule S11: audiokit.polish;
+                                      missing here until 24 Dec, so six films went without it), levelled, faded; also each file's cut point (a swear's time in
                                       the file minus it gives its time in the take). Each take is REGISTERED
   PLAYED ............................ {audio name: take} for everything clean() made in this process; the audio name is
                                       prefix + the line's file names joined by '+' ('milburn-you-fucker+squid-games')
@@ -99,7 +100,10 @@ def clean(prefix, takes, gap=None, lufs=-20.0, load=None, min_gap=MIN_GAP):
     toned = match_tone([raw[n] for n in order]) if len(order) > 1 else [raw[n] for n in order]
     voices = {}
     for n, y in zip(order, toned):
-        y = MA.smooth_tail(y * 10 ** ((lufs - MA.lufs(y)) / 20))
+        y = MA.smooth_tail(y)
+        if MA.POLISH:                                       # rule S11, on every film (Sam, 9 Nov: "It's better, definitely")
+            y = MA.polish(y)
+        y = y * 10 ** ((lufs - MA.lufs(y)) / 20)
         k_in, k_out = int(0.01 * SR), int(0.06 * SR)
         y[:k_in] *= np.linspace(0, 1, k_in)
         y[-k_out:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, k_out))

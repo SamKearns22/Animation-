@@ -445,30 +445,30 @@ def s11(t):
 def close_in(t):
     """The one cut inside shot 12 (note 21, Sam's Y): after "little boy" the camera is close on Santa for the last line."""
     n = T.line('12')
-    return t >= T.word(n, 'boy') + 10 / 24
+    return t >= T.ends(n) + .2                                                  # he holds "boy": the cut waits for the end of it
 
 
 def s12(t):
     n = T.line('12')
     last = T.line('12', k=1)
     ho = [T.word(n, 'ho', k) for k in range(3)]
-    am, like, boy = (T.word(n, w) for w in ('am', 'like', 'boy'))
+    am, like, e = T.word(n, 'im'), T.word(n, 'like'), T.ends(n)              # "I'm glad"
     get = T.LINES[last]['start0']                                                  # "Now,"
     b = max(keys(t, (h - .04, 0.0), (h + .09, 1.0, 'out'), (h + .30, 0.0, 'in')) for h in ho)        # the belly laugh: each one bounces him
-    cross = smooth((t - boy - .56) / .3)                                         # the smile drops after "little boy"
-    if t < boy + .56:
+    cross = smooth((t - e - .36) / .3)                                         # the smile drops after "little boy"
+    if t < e + .36:
         sf = face(t, (0, st('polite')), (ho[0] - .05, st('laugh')), (am, st('polite', squint=.5)))
     else:
-        sf = face(t, (0, st('polite', squint=.5)), (boy + .56, dict(HIM, corners=-1.0, frown=.03, brow_up=.02, lip_scale=.7, skin=SKIN)), (get - .20, st('cross')), over=.18)
+        sf = face(t, (0, st('polite', squint=.5)), (e + .36, dict(HIM, corners=-1.0, frown=.03, brow_up=.02, lip_scale=.7, skin=SKIN)), (get - .20, st('cross')), over=.18)
     hand = ((0, OPEN), (ho[0] - .2, OPEN), (ho[0] + .05, (-96, 300, 175)), (am, (-96, 300, 175)), (am + .5, OPEN))   # a hand on his belly for the laugh
-    tl, nd = T.beat(n if t < boy + .4 else last, t)
+    tl, nd = T.beat(n if t < e + .2 else last, t)
     m = T.mouth(n, t) or T.mouth(last, t)
     if m:
         sf['mouth'] = m
     s = P.santa_sits(lean=-4 - 5 * b + 3.0 * cross + .8 * nd * (1 - cross), nod=-1.2 * b + nd * (1 - .6 * cross) + .5 * cross, tilt=tl * (1 - cross), sink=.012 * b, arms={'L': (path(t, *hand), 'out')},
                      **(sf if cross > 0 else alive('santa', t, sf)))
     pf = face(t, (0, dict(brow_up=.055, frown=-.06, tears=.8, blink=True)), (am - .1, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.5)), (like, dict(ON_SANTA, brow_up=.05, frown=-.03, smile=.8, squint=.35)),
-              (boy + .9, dict(brow_up=.05, frown=-.03, smile=.8, blink=True)), (get + .55, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.4)))      # blissful, then gazing at him: none of it has gone in
+              (e + .7, dict(brow_up=.05, frown=-.03, smile=.8, blink=True)), (get + .55, dict(ON_SANTA, brow_up=.055, frown=-.05, wide=.4)))      # blissful, then gazing at him: none of it has gone in
     hug = {k: ((0, (x, 230, 120)),) for k, x in (('L', -15), ('R', 15))}
     up = .055 * b
     rock = 3.0 * smooth((t - am) / .5)

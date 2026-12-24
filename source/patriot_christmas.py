@@ -13,6 +13,7 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   stand(name, x, d, ...) ..... someone standing (z: the floor under them; `raise_`: metres off it)
   santa_sits, on_lap ......... Santa in his chair; The Patriot sideways across his lap (legs over, feet off the floor)
   arm, both .................. a hand to a place in the body's own frame
+  voiced ..................... the lines with the takes the film plays in them (patriot_christmas_sound), for the voice check
   gift, fabric ............... the wrapped present; the black fabric (folded, its plain back, its front with the word)
   PANELS, board .............. the shot board: fifteen pictures of the twelve shots
 
@@ -571,6 +572,7 @@ SMOOTH_WHY = 'the camera follows The Patriot through shots 1 and 2 and closes in
 SMOOTH_SHOTS = ('1', '2', '10')
 SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
+SWEARS_OK = [(11, 'dickhead', 'Sam, 23 Dec, question 4: Y, left unbleeped and written in full')]
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
 VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'stare', '11': 'stare', '12': 'wide'}
@@ -635,6 +637,12 @@ def caption_at(t):
     return subtitles.caption_at(LINES, t)
 
 
+def voiced():
+    """The lines, each with a recording carrying the sound the film plays (the voice check and the sound read the same)."""
+    import patriot_christmas_sound as SO
+    return SO.give(LINES) if not any('_voice' in ln for ln in LINES) else LINES
+
+
 def overlay(img, t):
     import subtitles
     img = img.convert('RGBA')
@@ -665,7 +673,7 @@ def _drawn(i):
 
 
 def animatic(out, redo=(), clean=False):
-    """The rough film for Sam: the paper look, the words on screen, no voice (a silent track), the time and shot in the corner.
+    """The rough film for Sam: the paper look, the words on screen, the voices recorded so far, the time and shot in the corner.
     clean: the final's own picture from the same kept drawings: full size, no words, no clock (finish.py adds the words and the speed)."""
     size = (1080, 1920) if clean else SMALL
     import json
@@ -675,10 +683,14 @@ def animatic(out, redo=(), clean=False):
     import cv2
     import imageio_ffmpeg
     from PIL import Image
+    import audiokit
     import film_engine
     import house_look
     import humancheck as HC
+    import patriot_christmas_sound as SO
     one_film()
+    wav = out + '.voices.wav'
+    audiokit.write_wav(wav, SO.soundtrack(LN.film_lines(), DUR))
     cv2.setNumThreads(1)
     os.makedirs(KEEP, exist_ok=True)
     n = int(round(DUR * FPS))
@@ -688,7 +700,7 @@ def animatic(out, redo=(), clean=False):
             if shot_of(i / FPS) in redo and os.path.exists(f'{KEEP}/{i:04d}.json'):
                 os.remove(f'{KEEP}/{i:04d}.json')
     p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
-                          '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+                          '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     hc, ids, said, last = HC.Writer(os.path.basename(out)), sorted(set(first)), 0, None
     with Pool(4) as pool:
         got = pool.imap(_drawn, ids)
@@ -710,6 +722,7 @@ def animatic(out, redo=(), clean=False):
                 print(f'PROGRESS {said}% (frame {i + 1}/{n}) {time.strftime("%H:%M")}', flush=True)
     p.stdin.close()
     p.wait()
+    os.remove(wav)
     hc.finish(out)
     print('FINAL PICTURE DONE' if clean else 'ANIMATIC DONE', out, flush=True)
 

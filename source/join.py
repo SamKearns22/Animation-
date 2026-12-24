@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import loudness                         # noqa: E402
+
 import imageio_ffmpeg
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -66,7 +69,9 @@ def join(parts, out, crf=20, size_=None, preset='slow'):
     for i, p in enumerate(parts):
         chains.append(f'[{i}:v]scale={w}:{h},setsar=1,fps={FPS},format=yuv420p[v{i}]')
         if has_sound(p):
-            chains.append(f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]')
+            # one-channel sound goes to both sides at full level: ffmpeg's own way takes 3 dB off (Brexit Is Done, found 24 Dec)
+            both = 'pan=stereo|c0=c0|c1=c0' if loudness._channels(p) == 1 else 'aformat=channel_layouts=stereo'
+            chains.append(f'[{i}:a]aresample=48000,{both}[a{i}]')
         else:
             args += ['-f', 'lavfi', '-t', f'{duration(p):.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
             chains.append(f'[{k}:a]aresample=48000[a{i}]')

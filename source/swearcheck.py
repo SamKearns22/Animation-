@@ -60,15 +60,20 @@ def hidden(w):
 def swears_heard(film):
     """[(line, word, film start, film end)] for each swear heard in the film's takes (saved word times)."""
     import words
-    out = []
+    out, fine = [], {(n, w.lower()) for n, w, *_ in getattr(film, 'SWEARS_OK', ())}      # a word Sam let through on that line
     for ln in getattr(film, 'LINES', ()):
+        if ln.get('heard') and ln.get('words'):         # a take kept outside source/audio, its words placed on the film's clock
+            for w, (a, b) in zip(ln['text'].split(), ln['words']):      # (Patriot Christmas, 24 Dec: this gate saw no take and said nothing)
+                if SWEAR.match(_bare(w) or '-') and (ln.get('n'), _bare(w)) not in fine:
+                    out.append((ln, _bare(w), a, b))
+            continue
         if not ln.get('audio') or ln.get('start') is None:
             continue
         path = os.path.join(HERE, 'audio', ln['audio'] + '.m4a')
         if not os.path.exists(path):
             continue
         for a, b, w in words.times(path):
-            if SWEAR.match(_bare(w) or '-'):
+            if SWEAR.match(_bare(w) or '-') and (ln.get('n'), _bare(w)) not in fine:
                 out.append((ln, _bare(w), ln['start'] + a, ln['start'] + b))
     return out
 
@@ -90,7 +95,7 @@ def faults(film, clean):
         if share < 0.5:
             out.append(f'SWEAR HEARD, NOT BLEEPED: line {ln.get("n", "?")} says "{w}" at {m0:.2f} s: no 1 kHz beep there '
                        f'(tone {share:.2f} of the sound); every swear gets a beep over its middle (rule 26)')
-        written = re.findall(r"[A-Za-z*]+", ln.get('text', ''))
+        written = re.findall(r"[A-Za-z*]+", ln.get('sub') or ln.get('text', ''))
         if any(SWEAR.match(_bare(t) or '-') and '*' not in t for t in written):
             out.append(f'SWEAR WRITTEN OUT: line {ln.get("n", "?")} shows "{w}" in full in the subtitles; star its middle '
                        f'(w**k, f***ing)')
