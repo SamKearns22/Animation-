@@ -202,7 +202,15 @@ def _walk(who, kind, way, secs):
         if secs is None or abs(took / secs - 1) < .02:
             break
         pace *= secs / took
-    go = (z[a:b + 1] - z[a]) * (way / max(z[b] - z[a], .01))                                # the last few centimetres spread over the steps
+    for _ in range(3):                                                                       # his stride made longer or shorter until the steps come to the way; the feet are nailed again each time (spread over
+        r = way / max(z[b] - z[a], .01)                                                      # the ground afterwards, a standing foot slid up to 16 cm: 24 Dec)
+        if abs(r - 1) < .004:
+            break
+        m.root = np.array(m.root, float)
+        m.root[:, 2] = m.root[0, 2] + (m.root[:, 2] - m.root[0, 2]) * r
+        F = M.fit(who, m)
+        z = np.array([f['root'][2] for f in F])
+    go = (z[a:b + 1] - z[a]) * (way / max(z[b] - z[a], .01))
     out = []
     for f in F[a:b + 1]:
         f = dict(f, R=np.array(f['R']), root=np.array(f['root'], float) * [1, 1, 0])
@@ -426,6 +434,8 @@ class Film:
                 way = float(np.hypot(*(b - a)))
                 fr, by = k['given']
                 secs = None if fr is None or by is None else by - fr
+                if way < (.55 if ch == 'walks' else 1.5) or secs is not None and secs < .3:
+                    raise Bad(f'{way:.2f} m' + (f' in {secs:.2f} s' if secs is not None else '') + ' is no {ch[:-1]}: {.55 if ch == "walks" else 1.5} m and .3 s at least (for less, give him a new mark after a cut)')
                 F, go, pace = _walk(w, ch, round(way, 3), None if secs is None else round(secs, 3))
                 k.update(kind=ch, a=a, b=b, way=way, F=F, go=go, pace=pace, t0=fr if fr is not None else by - (len(F) - 1) / 24., still=.3)
                 k['t1'] = k['t0'] + (len(F) - 1) / 24.
@@ -1099,7 +1109,7 @@ def film(g, name):
     shots = [(s['name'], s['t0'], s['t1']) for s in F.D['shots']]
     kinds = {k for k, on in (('people', F.cast), ('voices', F.lines), ('effects', F.D['sounds'])) if on}
     XS = {w: F.level(s['view'])[0].p(*F.seen(s['view'], m['x'], m['d']), 0.)[0] for s in reversed(F.D['shots']) for w in s['people'] for m in [F.mark(w, s['t0'])] if m}
-    g.update(FILM=F, NAME=name, FPS=FPS, SR=F.sr, HAS=kinds | {'rooms', 'props'}, TITLE=TITLE, CAST=F.cast, LINES=F.lines, SHOTS=shots, SHOT_CAST={s['name']: list(s['people']) for s in F.D['shots']},
+    g.update(FILM=name, FROM_PLAN=F, NAME=name, FPS=FPS, SR=F.sr, HAS=kinds | {'rooms', 'props'}, TITLE=TITLE, CAST=F.cast, LINES=F.lines, SHOTS=shots, SHOT_CAST={s['name']: list(s['people']) for s in F.D['shots']},
              DUR=F.dur, BLACK_AT=F.dur, FAMOUS=[], CUT_RESTS_OK=[], HOOK=F.D['hook'], SUBS_IN_PICTURE=True, PIECE_FIX={}, PROP_SIZES=[], OUTFIT={}, HEIGHTS={}, ALLOWED=[], CONTACTS=[], MOMENTUM=[],
              PUSHES=[], ALLOWED_CONTACTS=[], ALLOWED_POPS=[], SET_EXCLUDE=[], TOUCHES=[], FREE_MOVES=[], RESTS=[], SOUND_SOURCES={}, EFFECTS=[], JOKE_PROPS=[], ORDER_SWAPS=[], TRACK=F.track, XS=XS,
              picture=picture, frame_key=frame_key, code_from=('film_plan',), cam_for=cam_for, caption_at=caption_at, overlay=overlay, frame_image=frame_image, mouths_seen=mouths_seen, draw_order=draw_order,

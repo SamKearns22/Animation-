@@ -98,6 +98,7 @@ PROMISES = {
     'takes.py': ('the voice check hears the cleaned take the film plays, and says so when it reads a raw file the film does not play (lesson named-lines, change 3)', 'kittest takes_cleaned_and_registered'),
     'staging.py': ('no shot reaches Sam as a clip or animatic before he has seen its framing (rule 11, lesson staging-stills)', 'kittest staging_stills_milburn_replay'),
     'satire_template.py': ('a new satire film starts from the house template', 'named: used by hand'),
+    'film_plan.py': ('a new film is drawn from its people, places and plan by one engine; what cannot be drawn is said by line number first (cost cutting step I)', 'kittest plan_faults_name_their_line'),
     # cost-spike fix (Sam's Y, 27 Nov)
     'seeing.py': ('the four extra ways of watching a moving span are advice only and see a vanish', 'kittest seeing_views_see_a_vanish'),
     'facepick.py': ("a real person's head is picked from their photos and drawn on the house head, naming the hair piece that fits or NEW", 'kittest facepick_beard_from_any_front'),

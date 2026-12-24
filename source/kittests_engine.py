@@ -41,6 +41,8 @@ BROKEN = [                                                    # (what is wrong, 
     ('two people in one place', 'Clive: at -0.62 3.75, faces us', 'Clive: at 0.50 3.75, faces us', 'stand in one place'),
     ('standing in the desk', 'Clive: at -0.62 3.75, faces us', 'Clive: at 0.30 3.30, faces us', 'stands inside'),
     ('a walk too fast for legs', 'Dale walks: from -1.5 3.35 to -0.14 3.35, by 2.2', 'Dale walks: from -1.5 3.35 to -0.14 3.35, from 1.7 by 2.2', 'times life'),
+    ('a walk of a centimetre', 'by 2.2', 'by 2.2\nDale walks: from -0.14 3.35 to -0.14 3.36, from 2.6 by 2.7', 'is no walk'),
+    ('a jump in the picture', 'from -1.5 3.35 to -0.14 3.35, by 2.2', 'from -0.9 3.35 to -0.14 3.35, from 1.0', 'would jump'),
     ('a hand that cannot reach', 'Clive: at -0.62 3.75, faces us', 'Clive: at -1.05 3.75, faces us', 'cm short'),
 ]
 

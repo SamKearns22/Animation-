@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """MAP  blocks_people: the FRONT DOOR to the flat people (body kit stage 7; Sam, 23 Dec). A film's people file (story/FILM-people.txt, the lines people.py reads) becomes the kit's flat 2D
-people, and one call draws anyone into a film's picture. Nothing else to set: satire_template.py uses it.
+people, and one call draws anyone into a film's picture. Nothing else to set: film_plan.py uses it.
 
   cast(film, text=None) ........ reads the people file and puts everybody in the kit's cast. {who: CAST entry}; everybody is then known to every blocks_* tool by their name in the file
   entry(d) ..................... one person: (CAST entry, [what their lines ask for that these people cannot do yet])
-  missing(film) ................ those lists in plain words, a line each: say them to Sam before building; satire_template's checks stop on them. A new garment: a blocks_body.WEAR row and its
+  missing(film) ................ those lists in plain words, a line each: say them to Sam before building; film_plan's checks stop on them. A new garment: a blocks_body.WEAR row and its
                                  DESIGN in blocks_wear (blocks_flat's MAP says how); a new head: references/faces/NAME/trace.py
   tall(who) .................... crown to soles, metres (a person comes out the height their file says)
   Actor(who, ...) .............. one person through a film: stood or sat, breathing, blinking, looking, talking. at(t, arms=, reach=, look=, face=, turn=) -> the frame; ex= from lips(t)

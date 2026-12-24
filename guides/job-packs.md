@@ -147,7 +147,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Film types
 - **Satire-style film** (the TikTok series, beyond two people talking): `guides/satire.md`, always starting from
-  `source/satire_template.py`, and the rulebook. `guides/best-practice.md` Part 2 only for a scene satire.md doesn't cover.
+  `source/film_plan.py`'s first 40 lines (the plan's words), and the rulebook. `guides/best-practice.md` Part 2 only for a scene satire.md doesn't cover.
 - **Motion-led films** (stunts, action): a quick animatic early, after the cast sheet.
 - **Flat cartoon people:** `guides/figure-rig.md`; follow `guides/preflight.md` from the first brief. Hands are always
   a plain circle with props laid over it.
