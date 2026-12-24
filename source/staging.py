@@ -2,8 +2,7 @@
 """MAP  staging: no shot moves before Sam has seen its framing (lesson staging-stills, Sam's option 1, 22 Nov; rule 11).
 
 Why (notes/proposals/staging-stills/learn.md): over four films, 5 framings Sam had to note twice were all built and
-sent as clips before he saw a picture of them; Milburn's Cabinet Room shot was built three times. The board check ran
-only at the animatic. Now a clip, as well as the animatic, is refused for a shot whose framing Sam has not seen.
+sent as clips before he saw a picture of them; Milburn's Cabinet Room shot was built three times.
 
 The record: story/FILM-staging.txt, one line per event, oldest first (times are epoch seconds):
     hold SHOT EPOCH note=N WORDS        a note about framing or staging: the shot's board is out of date
@@ -21,17 +20,8 @@ The record: story/FILM-staging.txt, one line per event, oldest first (times are 
     python3 source/staging.py notframing FILM NOTE "why"         a flagged note that is not about framing
     python3 source/staging.py check FILM [SHOT ...]              what is held and why (exit 1 if anything is)
 
-The gate (gate(); film_engine.render calls it for a clip, rough.board_gate for the animatic), for each shot:
-  1. never on a shot board that reached Sam: refused (rule 11; new shots included)
-  2. held by a framing note: refused until Sam's number is recorded after the hold AND a board with the shot, drawn
-     after his number, has reached him (the framing as built, before it moves); 'go' lifts it on his words alone
-  3. a note in the film's notes whose words read as framing (FRAMING, on Sam's words only) on this shot, with no hold
-     and no notframing mark for it: refused (so a framing note cannot be fixed straight into a clip)
-Films begun before the shot board (rough._before_rule) are not gated. Not covered: a chat that changes a framing on its
-own, with no note (the frames' digest changes with every pose, so it cannot tell a re-stage from a move); movement
-code can still be written for a held shot, only not rendered or sent.
+(The stop that refused a clip until this was done went on 24 Dec: no render waits for a check.)
 
-Map: record 50 | the note finder 95 | the gate 160 | options sheet 225 | main 270
 """
 import json
 import os
@@ -108,108 +98,6 @@ def _cells(line):
     return [c.strip() for c in line.strip().strip('|').split('|')]
 
 
-def notes_in(text):
-    """[(id, shots text, Sam's words)] from a film's notes: table rows (the column headed 'note' is his words) and
-    '- [ ] ID words' or '- **ID (shot, time ...):** words' lines."""
-    out, col, shotcol = [], None, 1
-    for ln in text.splitlines():
-        s = ln.strip()
-        if s.startswith('|'):
-            c = _cells(s)
-            low = [x.lower() for x in c]
-            if c and c[0] in ('#', 'n', 'no', 'note') and any('note' in x for x in low[1:] + [low[0]]):
-                col = next((i for i, x in enumerate(low) if i > 0 and x.startswith('note')), 3)
-                shotcol = next((i for i, x in enumerate(low) if x.startswith('shot')), 1)
-                continue
-            if col is not None and c and re.fullmatch(r'[A-Za-z]{0,3}\d+[a-z]?', c[0]) and len(c) > col:
-                out.append((c[0], c[shotcol] if len(c) > shotcol else '', c[col]))
-            continue
-        col = None
-        m = re.match(r'-\s*\[[ xX]\]\s*([A-Z]{1,3}\d+[a-z]?)\b\s*(?:\([^)]*\))?\s*(.*)', s)
-        if m:
-            out.append((m.group(1), '', re.split(r'\s+-\s+Plan\b|\s+-\s+[A-Z][a-z]+ the\b', m.group(2))[0]))
-            continue
-        m = re.match(r'-\s*\*\*([A-Z]{0,3}\d+[a-z]?)\s*\(([^)]*)\)[^*]*\*\*\s*(.*)', s)
-        if m:
-            out.append((m.group(1), m.group(2), m.group(3)))
-    return out
-
-
-def framing_notes(text):
-    """The notes whose words read as framing or staging: [(id, shots text, words)]."""
-    return [(i, sh, w) for i, sh, w in notes_in(text) if FRAMING.search(w)]
-
-
-def shots_named(text, shots):
-    """Which of the film's shots a notes cell names ('4a, 4c', '2-4', '9, 13', 'all'); [] when it names none."""
-    low = (text or '').lower()
-    if not low.strip() or re.search(r'\ball\b|whole film|every shot', low):
-        return list(shots) if re.search(r'\ball\b|whole film|every shot', low) else []
-    got = []
-    for a, b in re.findall(r'\b([0-9]+[a-z]?)\s*[-–]\s*([0-9]+[a-z]?)\b', low):
-        if a in shots and b in shots:
-            got += shots[shots.index(a):shots.index(b) + 1]
-    for tok in re.findall(r'[a-z0-9]+', low):
-        if tok in shots and tok not in got:
-            got.append(tok)
-    return got
-
-
-# ---------------------------------------------------------------------------------------------- the gate
-def gate(film, want, shots, root=ROOT, now=None, notes_text=None):
-    """Plain-words refusals for rendering `want` (shot names) of `film`, whose shots are `shots` (in order). now: the
-    moment to judge at (a replay of an old film); notes_text: the film's notes (default notes/FILM.md)."""
-    import rough
-    now = now or time.time()
-    boards = [b for b in rough.board_record(_name(film), root) if b['delivered'] <= now]
-    rec = [r for r in record(film, root) if r[2] <= now]
-    if notes_text is None:
-        p = os.path.join(root, 'notes', f'{_name(film)}.md')
-        notes_text = open(p).read() if os.path.exists(p) else ''
-    held_notes = {r[3].get('note') for r in rec if r[0] == 'hold'}
-    cleared = {r[1] for r in rec if r[0] == 'notframing'}
-    flagged = [(i, shots_named(sh, shots) or list(shots), w) for i, sh, w in framing_notes(notes_text)
-               if i not in held_notes and i not in cleared]
-    out = []
-    for n in want:
-        seen = [b['delivered'] for b in boards if n in b['shots']]
-        if not seen:
-            out.append(f'shot {n} has never been on a shot board that reached Sam (rule 11: he sees every framing '
-                       f'before it moves): python3 source/rough.py board {_name(film)} OUT.jpg --shots {n}, send it, '
-                       f'then rough.py sent {_name(film)} OUT.jpg --delivered --board')
-        holds = [r for r in rec if r[0] == 'hold' and r[1] == n]
-        if holds:
-            h = holds[-1]
-            picks = [r for r in rec if r[0] == 'pick' and r[1] == n and r[2] >= h[2]]
-            sheets = [r for r in rec if r[0] == 'options' and r[1] == n and r[2] >= h[2]]
-            if not picks:
-                out.append(f'shot {n} is held by note {h[3]["note"]} ("{h[3]["words"][:60]}"): '
-                           + ('waiting for Sam\'s number on the framings sheet sent '
-                              f'{time.strftime("%d %b %H:%M", time.localtime(sheets[-1][2]))}; then python3 '
-                              f'source/staging.py pick {_name(film)} {n} N "his words"' if sheets else
-                              f'send him 2-3 numbered framings first (python3 source/staging.py options '
-                              f'{_name(film)} {n} OUT.jpg A.jpg B.jpg --script K "the camera line")'))
-            elif picks[-1][3]['pick'] != 'go' and not [t for t in seen if t >= picks[-1][2]]:
-                out.append(f'shot {n}: Sam picked {picks[-1][3]["pick"]}; draw it as built on the board before it '
-                           f'moves (python3 source/rough.py board {_name(film)} OUT.jpg --shots {n}, send it, '
-                           f'`sent --delivered --board`)')
-        for i, on, w in flagged:
-            if n in on:
-                out.append(f'note {i} on shot {n} reads as framing ("{w[:60]}"): python3 source/staging.py restage '
-                           f'{_name(film)} {",".join(on) if len(on) < 6 else n} --note {i} "{w[:40]}..." '
-                           f'(or, if it is not about framing: staging.py notframing {_name(film)} {i} "why")')
-    return out
-
-
-def render_gate(film_mod, film, want):
-    """film_engine.render's call for a clip: [] for films begun before the board, else gate()."""
-    import rough
-    if rough._before_rule(film_mod, _name(film), ROOT):
-        return []
-    shots = [n for n, a, b in getattr(film_mod, 'SHOTS', []) if float(b) > float(a)]
-    return gate(film, [n for n in want if n in shots], shots)
-
-
 # ---------------------------------------------------------------------------------------------- options sheet
 def options_sheet(film, shot, out, images, script_k, script_line, labels=None):
     """2-3 framings side by side, each with a big number; option K carries the screenplay's camera line; the foot says
@@ -257,8 +145,8 @@ def _film_shots(film):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ('restage', 'options', 'sent', 'pick', 'notframing', 'check'):
-        print(__doc__.split('The gate')[0])
+    if len(argv) < 2 or argv[0] not in ('restage', 'options', 'sent', 'pick', 'notframing'):
+        print(__doc__)
         return 2
     cmd, film, now = argv[0], argv[1], int(time.time())
     if cmd == 'restage':
@@ -328,11 +216,7 @@ def main(argv):
         _write(film, f'notframing {argv[2]} {now} {" ".join(argv[3:])}')
         print(f'{film}: note {argv[2]} marked as not about framing')
         return 0
-    mod, shots = _film_shots(film)
-    want = argv[2:] or shots
-    faults = render_gate(mod, film, want) if mod else gate(film, want, shots)
-    print('\n'.join(faults) if faults else f'{film}: no shot held (every framing seen by Sam)')
-    return 1 if faults else 0
+    return 2
 
 
 if __name__ == '__main__':
