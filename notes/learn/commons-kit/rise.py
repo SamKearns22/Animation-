@@ -4,9 +4,9 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../../.
 import cv2; cv2.setNumThreads(1)
 import numpy as np
 def one(a):
-    q, u = a; w, v = q.split(':')
+    q, u = a; w, v = q.split(':')[:2]
     import commons_flat as C, blocks_flat as FL, blocks_poses as PO
-    C.ensure(w); f = PO.rise(w, C.SEAT, u); S = FL.Sheet((340, 520), (.12 if v == 'right' else 0, .84), 270, bg=(230, 226, 220))
+    C.ensure(w); f = PO.rise(w, C.SEAT, u, room=C.ROOM if q.count(':') > 1 else None); S = FL.Sheet((340, 520), (.12 if v == 'right' else 0, .84), 270, bg=(230, 226, 220))
     f['tip'] = .3
     g = FL.track(w, [PO.turn(f, v)], view=v)[0]; FL.shadow(S, g); S.fill(S.poly([(-2, C.SEAT), (2, C.SEAT), (2, C.SEAT - .06), (-2, C.SEAT - .06)]), (64, 128, 88)) if v == 'front' else None; FL.person(S, g); return S.done()
 if __name__ == '__main__':

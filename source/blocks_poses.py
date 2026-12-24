@@ -2,7 +2,8 @@
 
   sit(who, h=None, ...) ......... a frame of someone sat facing +z (turn() it to the side); h: the seat's height in metres, None: a seat that fits them. A child on a high seat dangles its feet
   stand(who, ...) ............... a plain standing frame, soles on the floor
-  rise(who, h, u) ............... from sat (u 0) to stood (u 1), or back: out over the feet, hips up, then straight; the feet never move. Front, side and back (Commons, 24 Dec)
+  rise(who, h, u, room=) ........ from sat (u 0) to stood (u 1), or back: out over the feet, hips up, then straight; the feet never move. Front, side and back (Commons, 24 Dec)
+                                  room: metres free ahead of the hips when a bench or table is close in front: he tucks his feet, leans little and stays inside it
   turn(f, view) ................. the same frame seen 'front', 'right', 'left' or 'back'
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
                                   between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
@@ -77,7 +78,7 @@ def turn(f, view):
     return dict(f, root=B.Ry(FL.VIEWS[view]) @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[view]), f['R']))
 
 
-def rise(who, h, u):
+def rise(who, h, u, room=None):
     """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: he leans out over his feet first, then the hips come up over them, then he straightens. The feet stay where they are."""
     A, Z = sit(who, h=h), stand(who)
     if u <= 0:
@@ -87,18 +88,26 @@ def rise(who, h, u):
     feet = {sd: J['an' + sd].copy() for sd in 'LR'}
     f = dict(A, R=np.array(A['R']), root=np.array(A['root'], float))
     lift = ease(.30, 1.)
+    if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him first, and he goes up nearly straight
+        back = max(0., (feet['L'][2] + feet['R'][2]) / 2 - .02 - (room - .23))
+        for sd in 'LR':
+            feet[sd] = feet[sd] - [0, 0, back * ease(0., .35)]
+        z_ = room - .23
     fwd = ease(0., .75)
-    z = (feet['L'][2] + feet['R'][2]) / 2 - .02
+    z = (feet['L'][2] + feet['R'][2]) / 2 - .02 if room is None else min(z_, (feet['L'][2] + feet['R'][2]) / 2)
     if u >= 1:
         return dict(Z, root=np.asarray(Z['root'], float) + [0, 0, z], rise=1.)      # stood where his feet were, a step in front of the seat
     f['root'] = np.array([A['root'][0], A['root'][1] * (1 - lift) + Z['root'][1] * lift, A['root'][2] * (1 - fwd) + z * fwd])
-    lean = 34 * math.sin(math.pi * min(1., u / .95)) ** 1.0
+    lean = (34 if room is None else 11) * math.sin(math.pi * min(1., u / .95)) ** 1.0
     for m, s_ in (('abdomen', .4), ('chest', 1.), ('neck', .5), ('head', .1)):
         f['R'][B.B[m]] = B.Rx(lean * s_) @ (Z if lift > .5 else A)['R'][B.B[m]]
     for sd in 'LR':
         B.reach(f, who, 'leg' + sd, feet[sd], pole=np.array([B.SG[sd] * .12, .6 * (1 - lift) + .1, 1.]))
         f['R'][B.B['foot' + sd]] = A['R'][B.B['foot' + sd]]
-    f['arms'] = {sd: [('lap', max(0., 1 - 2 * u)), ('hang', min(1., 2 * u))] for sd in 'LR'}
+    for b in ('uarm', 'farm', 'hand'):                                  # the arms he lets hang are his standing ones, not the seated ones underneath
+        for sd in 'LR':
+            f['R'][B.B[b + sd]] = Z['R'][B.B[b + sd]]
+    f['arms'] = {sd: 'lap' if u < .88 else 'hang' for sd in 'LR'}      # hands push on the thighs until he is nearly up, where the hand hangs almost where it lay (on its way between the two it swung out in front of him, through the bench ahead)
     f['rise'] = u
     return f
 

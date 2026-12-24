@@ -31,10 +31,11 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 9                                                               # (raise it when the crowd's drawing changes)
+CARDS = 11                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
+ROOM = (CS.SPEC['row_d'] + CC.HIP_IN - CS.SPEC['seat_d'] - .20) / F_       # how far ahead of an MP's hips the bench in front is, in their own metres (.49)
 SEAT = CS.SPEC['seat_h'] / F_                                           # the bench's seat in their own metres
 wrap = lambda a: (a + 180) % 360 - 180
 sm = SC._sm
@@ -152,11 +153,35 @@ def card(who, f, view, X, Y, y0_, ppm, q=1., hook=None, arms=False):
     return out, x0 + sx, a0 + sy, None if m is None else m[sy:ey, sx:ex]
 
 
-def lay(rgb, z, c, d, seat=None, tz=None):
+def reach(cm, p, c, q):
+    """How far from the lens each dot of a seated or rising MP is, seen from the side: his front is nearer the bench ahead, his head nearer a high camera than his feet. (One distance for all of him let
+    hands, papers and whole bodies come through the bench in front: Sam, 24 Dec, the last shot.) None: he faces us, and his knees' distance does for all of him."""
+    X, Y, ppm, d, v, _ = place(cm, p)
+    if v not in ('right', 'left') or c is None:
+        return d
+    h, w = c[0].shape[:2]
+    fwd = ((np.arange(w) + c[1] + .5) / q - X) / ppm * (1 if v == 'right' else -1) * F_
+    up = CS.SPEC['seat_h'] + (Y - (np.arange(h) + c[2] + .5) / q) / ppm * F_
+    s, _, x, yp, z = p
+    f, o = cm.f, cm.pos
+    return ((x - s * fwd - o[0]) * f[0])[None] + ((yp + up - o[1]) * f[1])[:, None] + (z - o[2]) * f[2] - .10
+
+
+def ahead(cm, p, bench):
+    """The dots of the room that show a bench in front of an MP's own (Sam, 24 Dec: "individuals clip through the bench"): it lies over him, whatever he does behind it, as one flat drawing over another.
+    Not when the lens is on his side of it."""
+    s, k, x = p[:3]
+    if k == 0 or bench is None or cm.pos[0] * s > CS.SPEC['bench_x'] + (k - 1) * CS.SPEC['row_d']:
+        return None
+    b = bench * s
+    return (b > 0) & (b <= k)
+
+
+def lay(rgb, z, c, d, seat=None, tz=None, over=None):
     """A card laid into the picture where nothing of the room is nearer than d. seat: the depth of the bench they sit on (their lap lies on it); tz: the Table's depth, in front of the body but under the arms."""
     if c is None:
         return
-    im, x, y, arm = c
+    im, x, y, arm = c[:4]
     h, w = im.shape[:2]
     r, zz = rgb[y:y + h, x:x + w], z[y:y + h, x:x + w]
     if seat is not None:
@@ -166,6 +191,8 @@ def lay(rgb, z, c, d, seat=None, tz=None):
     if tz is not None:
         ok &= (tz[y:y + h, x:x + w] >= d) | arm
         ok |= arm & np.isfinite(tz[y:y + h, x:x + w])
+    if over is not None:
+        ok &= ~over[y:y + h, x:x + w]
     al = (im[..., 3:].astype(np.float32) / 255) * ok[..., None]
     r[:] = np.round(r * (1 - al) + im[..., :3] * al).astype(np.uint8)
 
@@ -191,6 +218,12 @@ def room(i, q=1.):
                 sz = SC.own_seat(cm, s, k)
                 if np.isfinite(sz).any():
                     d[f'seat{s}_{k}'] = sz.astype(np.float32)
+        ben = np.zeros((H, W), np.int8)                                  # which bench each dot of the room shows: side * (row + 1), 0 none
+        for s in (-1, 1):
+            for k in range(5):
+                bz = SC._zdraw(cm, CS.bench_rows({(s, k)}) + CS.bench_end_posts({(s, k)}))[1]
+                ben[np.isfinite(bz) & (bz <= d['z'] + 1e-3)] = s * (k + 1)
+        d['bench'] = ben
         np.savez(fn + '.part.npz', **d)
         os.replace(fn + '.part.npz', fn)
     d = np.load(fn)
@@ -354,7 +387,7 @@ def _crowd_job(a):
         f, key = seated(who, n, pose, t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
         u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
         if u > 0:
-            f, key = dict(PO.rise(who, SEAT, u), tip=tip, face=f['face']), ('up', round(u, 2), key[1])
+            f, key = dict(PO.rise(who, SEAT, u, room=ROOM if p[1] else None), tip=tip, face=f['face']), ('up', round(u, 2), key[1])
             headed(f, v, ah)
         if key not in cards:
             cards[key] = card(who, f, v, X, Y, SEAT, ppm, q)
@@ -595,24 +628,27 @@ def picture(a):
     R = _room(i, q)
     cm = SC.shot_cam(i)
     rgb, z = R['rgb'].copy(), R['z']
-    todo = [(d, c, z, R.get(f'seat{p[0]}_{p[1]}') if len(p) == 5 and p[0] in (-1, 1) else None, None) for p, c, d in crowd]
+    mps = lambda p: len(p) == 5 and p[0] in (-1, 1)
+    A_ = {}
+    ahead_ = lambda p: A_.setdefault((p[0], p[1]), ahead(cm, p, R['bench']))
+    todo = [(d, c, z, R.get(f'seat{p[0]}_{p[1]}') if mps(p) else None, None, reach(cm, p, c, q) if mps(p) else d, ahead_(p) if mps(p) else None) for p, c, d in crowd]
     for kind, w in acting(i, cm, g):
         if kind == 'box':
             c, d = leader(w, cm, g, q)
-            todo.append((d, c, R['znt'], None, R['tz']))
+            todo.append((d, c, R['znt'], None, R['tz'], d, None))
         elif kind == 'stand':
             c, d = standing(w, cm, g, q)
             p = w.seat()
-            todo.append((d, c, z, R.get(f'seat{p[0]}_{p[1]}'), None))
+            todo.append((d, c, z, R.get(f'seat{p[0]}_{p[1]}'), None, d, ahead_(p)))
         elif kind == 'heckle':
             c, d, p = heckler(w, cm, g, q)
-            todo.append((d, c, z, R.get(f'seat{p[0]}_{p[1]}'), None))
+            todo.append((d, c, z, R.get(f'seat{p[0]}_{p[1]}'), None, reach(cm, p, c, q), ahead_(p)))
         else:
             c, d = speaker(cm, g, q)
-            todo.append((d, c, z, None, None))
+            todo.append((d, c, z, None, None, d, None))
     FL.SAME.clear()                                                     # (big heads kept from picture to picture filled the memory: a render was killed half way)
-    for d, c, zz, seat, tz in sorted(todo, key=lambda t: -t[0]):
-        lay(rgb, zz, c, d, seat, tz)
+    for _, c, zz, seat, tz, d, over in sorted(todo, key=lambda t: -t[0]):
+        lay(rgb, zz, c, d, seat, tz, over)
     if out is None:
         return rgb
     import house_look

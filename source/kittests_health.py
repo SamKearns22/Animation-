@@ -2883,6 +2883,40 @@ def flat_rise_keeps_the_feet():
 
 
 @test
+def commons_nobody_through_the_bench():
+    """Sam, 24 Dec, on the test scene's last shot: "you'll see individuals clip through the bench when they stand." Getting up between two benches, head, chest, knees and hands stay behind the bench in front;
+    and every part of a body seen from the side has its own distance from the lens. The rise as it was, out over the feet, goes through the bench and is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import commons_flat as CF
+    CF.people()
+
+    def most(who, room):
+        far = 0
+        for u in np.linspace(.2, 1, 9):
+            g = FL.track(who, [PO.turn(PO.rise(who, CF.SEAT, u, room=room), 'right')], view='right')[0]
+            r = FL.B.hand_r(g['s']) * g['k']
+            far = max(far, *[g['hand' + sd][0] + r for sd in 'LR'], *[g['kn' + sd][0] + .05 for sd in 'LR'], g['sp'][-1][0] + .06)
+        return far
+    who = [CF.mp(i) for i in (1, 3, 8, 20, 33, 47)]
+    now, was = [most(w, CF.ROOM) for w in who], [most(w, None) for w in who]
+    p = next(q for q in CF.people() if q[0] == -1 and q[1] == 2 and abs(q[4] - 1) < .3)
+    cm = CF.SC.shot_cam(13)
+    X, Y, ppm, d, v, _ = CF.place(cm, p)
+    D = CF.reach(cm, p, (np.zeros((int(1.6 * ppm), 40, 4)), int(X), int(Y - 1.1 * ppm)), 1.)
+    own = float(D[-1].mean() - D[0].mean())
+    ben = np.zeros((8, 8), np.int8)                                      # a bench in front lies over whoever is behind it, his own and those behind do not
+    ben[4:6], ben[6:] = -(p[1]), -(p[1] + 1)
+    page, white = np.zeros((8, 8, 3), np.uint8), np.full((8, 8, 4), 255, np.uint8)
+    CF.lay(page, np.full((8, 8), 99., np.float32), (white, 0, 0, None), 5., over=CF.ahead(cm, p, ben))
+    layered = page[:4].min() == 255 and page[4:6].max() == 0 and page[6:].min() == 255
+    return (layered and max(now) < CF.ROOM + .10 and min(was) > CF.ROOM + .10 and v != 'front' and own > .3), (f'the bench ahead lies over him: {layered}; '
+           f'{len(who)} MPs: {(max(now) - CF.ROOM) * 100:.0f} cm past the bench ahead at most (10 allowed: a hand over its rail); the old rise {(min(was) - CF.ROOM) * 100:.0f} to {(max(was) - CF.ROOM) * 100:.0f}: caught; feet {own * 100:.0f} cm further from the lens than the head in the last shot')
+
+
+@test
 def flat_thigh_ends_flat_over_the_shin():
     """Commons on the body kit, 24 Dec: sat facing us, the thigh is a short shape of its own whose end lies over the shin (shot 5's front bench looked half stood up, as picture 50 had), and that end is
     nearly flat, never a round knee (Sam, 25 Nov); a disc in its place is caught."""
