@@ -18,7 +18,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them
     A: at -0.45 3.2, faces B                          a mark: metres across and away from the camera (, up .18: on a stage). faces us, away, left, right, or a person
     A looks: at B | us from TIME                      also down, up, left, right, or a thing's name
-    A face: angry | smug big from TIME                actingset's feelings, slight / clear / big; `calm`
+    A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet)
     A nods: at TIME                                   A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
@@ -57,6 +57,7 @@ TITLE = ()                       # no title card: the house rule since 15 Oct (D
 FRAMES = dict(whole=1.24, knees=.88, waist=.68, chest=.54, face=.42)     # how much of a standing person's height the picture's height shows
 CROWN = .17                      # the top of the head this far down the picture (under TikTok's own bar)
 WALK = dict(walks=('walk', .65, 1.45), runs=('run', .7, 1.35))           # the recording, and how much slower or faster than life it may go
+LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
 CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'turns', 'holds', 'walks', 'runs', 'sits', 'does')
@@ -467,6 +468,8 @@ class Film:
             return None
         out = dict(mk, move=None)
         for k in self.moves[w]:
+            if k['kind'] in WALK and k['t0'] - LEAD <= t < k['t0'] and out['move'] is None and math.hypot(out['x'] - k['a'][0], out['d'] - k['a'][1]) < .06:
+                out['move'] = k                                                              # the first foot leaves the floor before he goes anywhere
             if k['t0'] > t + 1e-6 or k['t0'] < mk['t'] - 1e-6:
                 continue
             if k['kind'] in WALK:
@@ -612,10 +615,10 @@ class Film:
         if k is not None and not plain_:
             if k['kind'] in WALK:
                 i = (t - k['t0']) * 24.
-                g = k['F'][min(int(round(i)), len(k['F']) - 1)]
+                g = k['F'][min(max(int(round(i)), 0), len(k['F']) - 1)]
                 rest = act.at(t, look=eyes[0], turn=0., nod=nod)
                 out = smooth((t - k['t1']) / k['still'])
-                g = between(between(rest, g, smooth(i / 5.)), rest, out)
+                g = between(rest, g, smooth(1 + (t - k['t0']) / LEAD)) if i < 0 else between(g, rest, out)
                 f = dict(f, R=np.array(g['R']), root=g['root'])
                 f['R'][B_.B['head']] = rest['R'][B_.B['head']] if view != 'front' else g['R'][B_.B['head']]
                 if not any(sd in f.get('held', {}) for sd in 'LR') and all(arms.get(sd, [('hang', 1.)]) == [('hang', 1.)] for sd in 'LR'):
@@ -841,7 +844,7 @@ class Film:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} and {v} stand in one place ({abs(m["x"] - o["x"]):.2f} m across, {abs(m["d"] - o["d"]):.2f} m deep between them)')
                 m, a_ = self.mark(w, s['t0']), self.now(self.K[w]['sits'], s['t0'])[0]
                 for p in self.pieces(s['view']) if m and not (a_ and a_['h']) else ():
-                    if p.d0 is not None and not p.kind.get('band') and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
+                    if p.d0 is not None and p.it['kind'] != 'room' and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
                             and p.x1 - p.x0 < 6:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} stands inside {p.it["name"]}')
         if self.lines and self.dur < max(q['end'] for q in self.lines) - .02:
@@ -851,17 +854,19 @@ class Film:
                 if k['kind'] not in WALK:
                     continue
                 lo, hi = WALK[k['kind']][1:]
-                if not lo <= 1 / k['pace'] <= hi:
+                if None not in k['given']:                                                   # (without both times he goes at his own pace)
+                    asked = k['given'][1] - k['given'][0]
                     fine = (len(_walk(w, k['kind'], round(k['way'], 3), None)[0]) - 1) / 24.
-                    out.append(f'line {k["n"]}: {w} {k["kind"]} {k["way"]:.1f} m in {k["t1"] - k["t0"]:.1f} s, {1 / k["pace"]:.1f} times life: give {fine / hi:.1f} to {fine / lo:.1f} s'
-                               + (', or let them run' if k['kind'] == 'walks' and 1 / k['pace'] > hi else ''))
+                    if asked <= 0 or not lo <= fine / asked <= hi:
+                        out.append(f'line {k["n"]}: {w} {k["kind"]} {k["way"]:.1f} m in {asked:.1f} s, {fine / max(asked, .05):.1f} times life: give {fine / hi:.1f} to {fine / lo:.1f} s'
+                                   + (', or let them run' if k['kind'] == 'walks' and fine > hi * asked else ''))
                 before = self.mark(w, k['t0'] - .5 / FPS)
                 s = self.shot(k['t0'])
                 if before is not None and k['t0'] > s['t0'] + 1.5 / FPS and w in s['people']:
                     far = math.hypot(before['x'] - k['a'][0], before['d'] - k['a'][1])
                     if far > .06:
                         out.append(f'line {k["n"]}: {w} would jump {far:.1f} m: he stands at {before["x"]:.2f} {before["d"]:.2f} when the move from {k["a"][0]:.2f} {k["a"][1]:.2f} begins')
-        out += self.vanishing() + self.reaches()
+        out += self.vanishing() + ([] if any('has no mark' in q for q in out) else self.reaches())
         return list(dict.fromkeys(out))
 
     def vanishing(self):
@@ -964,12 +969,19 @@ def film(g, name):
         return img
 
     def alone(who):
+        """draw(t): him alone on a clear page, for the check that nobody jumps or comes apart (filmkit reads every fourth dot: drawn at that size, 16 times fewer dots; and not at all where
+        the picture's own edge cuts him, which that check leaves out: it had taken longer than the film's drawings)."""
         def draw(t):
-            lay = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
-            for p in one(t)['people']:
-                if p['who'] == who:
-                    F.draw_one(lay, cam_for(t), p, shadow=False)
-            return lay
+            was, B.SS = B.SS, .25
+            try:
+                lay = Image.new('RGBA', (B.W // 4, B.H // 4), (0, 0, 0, 0))
+                cam = cam_for(t)
+                for p in one(t)['people']:
+                    if p['who'] == who and cam.P(0, p['Y'])[1] < B.H // 4:
+                        F.draw_one(lay, cam, dict(p, X=cam.cx), shadow=False)               # kept in the middle: a walk is not a jump (a real one: faults(), "would jump")
+            finally:
+                B.SS = was
+            return lay.resize((B.W, B.H), Image.NEAREST)
         return draw
 
     def seen_at(t):

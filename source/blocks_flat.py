@@ -1436,6 +1436,8 @@ def _arm(S, G, sd):
         d_, w_, h_ = B.unit(path[i_ + 1] - path[i_]), rr[i_] - 1.2 * S.lw / S.px, 3. * S.lw / S.px
         n_ = np.array([-d_[1], d_[0]])
         S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([path[i_] + n_ * w_ - d_ * h_, path[i_] - n_ * w_ - d_ * h_, path[i_] - n_ * w_ + d_ * h_, path[i_] + n_ * w_ + d_ * h_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
+    if hide is not None and hang > 0 and not own and not G['side'] and _turn(Sh, E, Wr) > 55:
+        _gap(S, G['torso'] | m | near & U, base, near)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
@@ -1595,6 +1597,24 @@ def _shoulder(S, G, Sh, path, rr, U):
                 if best is None or cost < best[0]:
                     best = cost, q
     return U if best is None else U | S.poly(np.vstack([best[1], o[None]]))
+
+
+def _gap(S, full, base, near):
+    """The gap you see through between a bent arm and the body has its line all the way round (the shoulder's one curve wiped part of it, and left a
+    pale corner without a line: engine proof scene, 24 Dec); one too small to see through is cloth."""
+    n, L, st, _ = cv2.connectedComponentsWithStats((full == 0).astype(np.uint8), connectivity=4)
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if x == 0 or y == 0 or x + w == S.W or y + h == S.H:
+            continue
+        q = (L == i).astype(np.uint8) * 255
+        if not (q & cv2.dilate(near, np.ones((5, 5), np.uint8))).any():
+            continue
+        if a < (3 * S.lw) ** 2:
+            S._ink(cv2.dilate(q, np.ones((2 * int(S.lw) + 3,) * 2, np.uint8)), 0, 0, base)
+        else:
+            for e in S.edge(q):
+                S.stroke(e, clip=cv2.dilate(near, np.ones((2 * int(S.lw) + 9,) * 2, np.uint8)), closed=True)
 
 
 def _armhole(S, G, Sh, path, rr, hide, hang):

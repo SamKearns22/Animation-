@@ -62,3 +62,5 @@ everything it needs; `source/NAME.py` is three lines. satire_template.py becomes
 - **Past notes it should prevent (tried in f, into notes/tool-jobs.tsv):** vetoed 3 (a walk that glides, the paper floating), vetoed 12 and 13 on a flat film (too far away: NOT MEASURED today), patriot-christmas 24 (a man gone
   from the frame), huangderful 29 and 31 (people facing the wrong way).
 - **Not in it:** fights, crowds and the car in plan words (a film adds them as `extra(t)` until then).
+
+**Step I, how it goes (24 Dec, chat 3).** The proof scene (three people, three shots, 10 s) is drawn by the one engine from its three text files. Found and mended in the tools on the way: long sleeves bent to the chin or across the body had lost part of their line (blocks_flat); a planned walk's first foot slid half a metre (now it lifts first); the "does anybody jump" check drew everybody again at full size on every drawing and took longer than the film (now a sixteenth of the dots, the walk taken out). Tests: source/kittests_engine.py. Nothing is stuck.
