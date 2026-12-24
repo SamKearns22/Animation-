@@ -17668,6 +17668,492 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "46d92fb0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.98,
+   "src": "estimate",
+   "sid": "session_01J1JB7XK8Gd5XcvRUTdEbpA",
+   "effort": "high",
+   "steps": 38,
+   "hist_k": 197,
+   "kinds": {
+    "film-file search": 0.7,
+    "tool search": 27.1,
+    "page.py": 2.1,
+    "renders": 4.8,
+    "pictures": 10.7,
+    "reading chat records": 1.1,
+    "small shell commands (listing, moving, copying)": 1.4,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 34.9,
+    "start-up reading": 13.1,
+    "messages and reminders": 3.4
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 34,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 17,
+    "other": 9
+   },
+   "split": {
+    "usd": 3.4534,
+    "total": 3.4534,
+    "floor_k": 34,
+    "blocks": {
+     "new writes": 37.7,
+     "Claude's words": 27.0,
+     "carried history": 19.8,
+     "start-up floor": 15.6
+    },
+    "origins": {
+     "Claude's words": 41.7,
+     "result: tool search": 24.1,
+     "start-up floor": 15.6,
+     "result: pictures": 8.9,
+     "messages and reminders": 4.1,
+     "result: page.py": 3.1,
+     "result: other": 1.5,
+     "result: film-file search": 0.9,
+     "result: renders": 0.1
+    },
+    "named": {
+     "writing code": 20.7,
+     "reading kit code": 16.5,
+     "start-up reading (rules, tools, first files)": 15.6,
+     "thinking": 13.6,
+     "looking at pictures": 8.9,
+     "commands": 5.2,
+     "reading notes": 4.5,
+     "start-up and handover tools": 3.9,
+     "renders": 2.8,
+     "background-job notices": 2.3,
+     "the app's notices and reminders": 1.5,
+     "reading chat records": 1.4,
+     "writing notes": 1.1,
+     "messages to Sam": 1.0,
+     "running checks and tools": 0.5,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "helper and chat prompts": 0.2,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 34,
+    "work_step": 20,
+    "work_pct": 0.49,
+    "reads": [
+     [
+      "source/blocks_side.py",
+      9.7,
+      0.1399
+     ],
+     [
+      "source/blocks_face.py",
+      9.0,
+      0.1278
+     ],
+     [
+      "source/blocks_folk.py",
+      3.8,
+      0.0552
+     ],
+     [
+      "source/blocks_people.py",
+      3.2,
+      0.0406
+     ],
+     [
+      "notes/flat-audit-24-dec.md",
+      2.7,
+      0.0403
+     ],
+     [
+      "source/blocks_flat.py",
+      2.6,
+      0.0343
+     ],
+     [
+      "/tmp/b/ref.jpg",
+      1.7,
+      0.0235
+     ],
+     [
+      "/tmp/b/today.png",
+      1.6,
+      0.0221
+     ],
+     [
+      "/tmp/b/body.png",
+      1.6,
+      0.0189
+     ],
+     [
+      "notes/beards-job.md",
+      1.0,
+      0.015
+     ],
+     [
+      "story/dumbsday-v2-people.txt",
+      0.7,
+      0.009
+     ],
+     [
+      "story/blocks-scene-people.txt",
+      0.3,
+      0.0032
+     ]
+    ],
+    "base_pct": 7.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "other": 9,
+     "shared:handover.py": 1,
+     "shared:blocks_side.py": 3,
+     "shared:blocks_face.py": 5,
+     "shared:blocks_folk.py": 1,
+     "shared:blocks_flat.py": 3,
+     "shared:blocks_people.py": 3,
+     "film notes": 1,
+     "shared:beard_trial.py": 8
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      337
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/beards-job.md",
+      "git checkout -q -B claude/beards-facial-hair origin/claude/create-claude-md-oe8z",
+      "",
+      4004
+     ],
+     [
+      5,
+      "other",
+      "shared:blocks_side.py",
+      "notes/flat-audit-24-dec.md source/blocks_side.py",
+      "cat notes/flat-audit-24-dec.md | head -c 5000; echo; echo ====; sed -n 1,45p sou",
+      "",
+      7239
+     ],
+     [
+      6,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_folk.py",
+      "sed -n 1,40p source/blocks_face.py | cut -c1-260; echo ----; sed -n 215,350p sou",
+      "",
+      4690
+     ],
+     [
+      7,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "BEARD\\|def \\|cheek",
+      "",
+      4776
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "sed -n 85,200p source/blocks_side.py # all",
+      "",
+      8026
+     ],
+     [
+      9,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "sed -n 200,385p source/blocks_side.py # all",
+      "",
+      12906
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 300,322p source/blocks_face.py; sed -n 640,735p source/blocks_face.py # a",
+      "",
+      8230
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 813,1010p source/blocks_face.py # all",
+      "",
+      13395
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "beard",
+      "",
+      4897
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/castsheet.py source/blocks_people.py",
+      "^def \\|argv",
+      "",
+      12955
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py source/blocks_side.py",
+      "blocks_side\\|BF.Draw\\|BF.Face\\|def _head",
+      "",
+      13660
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "__main__",
+      "",
+      3124
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/castsheet.py",
+      "def mouth",
+      "",
+      5120
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "^def \\|^class ",
+      "",
+      4351
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/blocks_people.py source/commons_flat.py story/*people.txt",
+      "steve",
+      "",
+      4919
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py story/dumbsday-v2-people.txt story/*people.txt source/bl",
+      "beard",
+      "",
+      8307
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "\ndef bust(who,view,px=900,ex=None,W=.80,H=.72):\n    f=PO.turn(PO.stand(who),view",
+      "",
+      1471
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^steve: Steve/# steve: Steve/; s/^ned: invented/# ned: Ned/' /tmp/b/bo",
+      "",
+      462
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_people.py",
+      "story/blocks-scene-people.txt story/disgraced-people.txt source/blocks_people.py",
+      "head:\\|beard:\\|^face:",
+      "",
+      3453
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "story/blocks-scene-people.txt",
+      "sed -n 1,12p story/blocks-scene-people.txt; python3 - <<'E' s=open('/tmp/b/body.",
+      "",
+      1038
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^hair: crop 172 92 48/hair: short, 172 92 48/' /tmp/b/body.py && timeo",
+      "",
+      218
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^outfit: shirt 92 126 86/outfit: jumper 92 126 86/' /tmp/b/body.py && ",
+      "",
+      57
+     ],
+     [
+      32,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py notes/beards-job.md",
+      "thin",
+      "",
+      42
+     ],
+     [
+      36,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      ")\nR(",
+      "",
+      31
+     ],
+     [
+      38,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      "\nopen(",
+      "",
+      67
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "/tmp/b/new.py",
+      "",
+      452
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/b/new.py <<'E' import sys; sys.path[:0]=['/tmp/b','/home/user/Animati",
+      "",
+      41
+     ],
+     [
+      43,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      "bare",
+      "",
+      41
+     ],
+     [
+      50,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      "\n    d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; out, s = [], gap ",
+      "",
+      410
+     ],
+     [
+      53,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      "w",
+      "",
+      42
+     ],
+     [
+      55,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py",
+      ",",
+      "",
+      42
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "sleep 1; cd /home/user/Animation- && git status --short | head",
+      "",
+      24
+     ],
+     [
+      58,
+      "other",
+      "shared:beard_trial.py",
+      "source/beard_trial.py notes/ledger/sam notes/README* guides/satire.md",
+      "beard",
+      "",
+      814
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3; do git fetch -q origin claude/create-claude-md-oe8z4g && git mer",
+      "",
+      157
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
