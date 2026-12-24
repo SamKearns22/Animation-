@@ -31,3 +31,6 @@ I think we need to ask whether those checks are pulling their weight and catchin
 The project went through a phase of adding too many checks, whether useful or not, which we fixed by implementing Right First Time rule, but I'm sure these redundant checks are still all over the project and I think an audit of all of them would be a useful thing to do in a separate chat.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T11:32:17
+Y, switched, remove the old draft videos
+

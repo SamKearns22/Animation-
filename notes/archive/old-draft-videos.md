@@ -1,0 +1,66 @@
+# Old draft videos taken out of the main line (Sam's Y, 24 Dec; rule P16: drafts are emptied once a film is posted)
+
+Every final stays in animations/. Each draft below is kept in the history: `git fetch --depth 1 origin COMMIT && git show COMMIT:PATH > /tmp/x.mp4`
+
+COMMIT 45db64138e3ffe458973707cfb8a30283bf3cbf6
+
+- animations/coplifting-animatic1.mp4
+- animations/coplifting-animatic10.mp4
+- animations/coplifting-animatic2.mp4
+- animations/coplifting-animatic3.mp4
+- animations/coplifting-animatic4.mp4
+- animations/coplifting-animatic5.mp4
+- animations/coplifting-animatic6.mp4
+- animations/coplifting-animatic7.mp4
+- animations/coplifting-animatic8.mp4
+- animations/coplifting-animatic9.mp4
+- animations/drafts/coplifting-animatic.mp4
+- animations/drafts/coplifting-clean.mp4
+- animations/drafts/disgraced-animatic.mp4
+- animations/drafts/disgraced-clean.mp4
+- animations/drafts/dumbsday-animatic.mp4
+- animations/drafts/dumbsday-clean.mp4
+- animations/drafts/dwpd-animatic.mp4
+- animations/drafts/dwpd-clean.mp4
+- animations/drafts/huang-derful-2d-test.mp4
+- animations/drafts/huang-derful-2d-vs-v13.mp4
+- animations/drafts/huang-derful-animatic1.mp4
+- animations/drafts/huang-derful-animatic2.mp4
+- animations/drafts/huang-derful-animatic3.mp4
+- animations/drafts/huang-derful-animatic4.mp4
+- animations/drafts/huang-derful-animatic5.mp4
+- animations/drafts/huang-derful-animatic6.mp4
+- animations/drafts/huang-derful-animatic7.mp4
+- animations/drafts/huang-derful-animatic8.mp4
+- animations/drafts/huang-derful-section1-v10.mp4
+- animations/drafts/huang-derful-section1-v11.mp4
+- animations/drafts/huang-derful-section1-v12.mp4
+- animations/drafts/huang-derful-section1-v13.mp4
+- animations/drafts/huang-derful-section1-v2.mp4
+- animations/drafts/huang-derful-section1-v3.mp4
+- animations/drafts/huang-derful-section1-v4.mp4
+- animations/drafts/huang-derful-section1-v5.mp4
+- animations/drafts/huang-derful-section1-v6.mp4
+- animations/drafts/huang-derful-section1-v7.mp4
+- animations/drafts/huang-derful-section1-v8.mp4
+- animations/drafts/huang-derful-section1-v9.mp4
+- animations/drafts/huang-derful-section1.mp4
+- animations/drafts/huang-derful-section2-test1.mp4
+- animations/drafts/huang-derful-section2-test2.mp4
+- animations/drafts/huang-derful-section2-test3.mp4
+- animations/drafts/huang-derful-sections1-2.mp4
+- animations/drafts/huang-derful-shot4-v2.mp4
+- animations/drafts/vetoed-clean.mp4
+- animations/dumbsday-animatic1.mp4
+- animations/dumbsday-animatic2.mp4
+- animations/dumbsday-animatic3.mp4
+- animations/dumbsday-animatic4.mp4
+- animations/dumbsday-animatic5.mp4
+- animations/dumbsday-animatic6.mp4
+- animations/dwpd-animatic.mp4
+- source/data/dumbsday-animatic6-clean.mp4
+- source/data/dumbsday-final-clean.mp4
+- source/data/dumbsday-final2-clean.mp4
+- source/data/dumbsday-final3-clean.mp4
+- source/data/protest-tiers-animatic1.mp4
+- source/data/protest-tiers-animatic3.mp4
