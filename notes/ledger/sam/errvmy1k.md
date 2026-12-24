@@ -9,3 +9,8 @@ Verify your 'what can go wrong' theories as these are important for project func
 ### 2026-12-24T22:05:43
 Is all that redundant information stripped now from the project?
 
+### 2026-12-24T22:08:17
+YY
+
+Any other waste information slowing down or confusing the project?
+
