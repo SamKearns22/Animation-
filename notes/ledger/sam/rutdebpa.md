@@ -19,3 +19,8 @@ Blank triangle of skin at back of Roger's chin
 ### 2026-12-24T22:42:31
 Yy
 
+### 2026-12-24T22:48:27
+Mamdami is not drawn in our house style, he was drawn from a style I did not approve, please redraw him in the current kits and house style
+
+Please schedule a chat at 1:51am to redraw Dumbsday animatic with the new beard tools once they are finished
+
