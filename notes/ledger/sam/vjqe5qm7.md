@@ -23,3 +23,9 @@ Places and props -- definitely run this as well
 
 Run all tasks simultaneously on Opus Extra
 
+### 2026-12-24T12:05:09
+Y
+
+### 2026-12-24T12:07:19
+An important thing to acknowledge about the check audit that we just did is that for the longest time in this project, I'd say, particularly in the months of October and November, whenever we encountered a problem, Claude's first response would be to, okay, we'll add a check. So for example, if a man did sing something in a certain way in the film, it will add a check about that specific man doing something. And that's why these useless checks have piled up. It was an automated response. And so what I've tried to do is make that really important right first time rule ironclad, so that instead of adding long, expensive and often entirely useless checks for problems, what we do is we go back to the original tools, processes, procedures of the project itself and interrogate it and investigate, well, how can we ensure that these tools are set up in a way that this problem doesn't happen or is far less likely to happen. And you've been doing a really good job of fixing that since 5.6 became available. So keep that in mind when you're thinking about stripping out checks and adding checks in the future, that if it's not going to accomplish anything or serve a purpose, we don't want it there. We don't want it to be a knee-jerk reaction to a problem because if it goes against the philosophy of right first time.
+

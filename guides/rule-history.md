@@ -379,3 +379,8 @@ Removed: `source/plainwords.py` (the after-reply stop check, the caption/notific
 - One loudness for every finished file, peaks under the limit: `loudness.py`, the last step of `finish.py`; `join.py` no longer takes 3 dB off one-channel sound. kittests `one_loudness`, `join_keeps_loudness`.
 - Word endings kept: `audiokit.last_sound`. Sam, 9 Nov, "the k in jerk is cut off": then mended for that recording by name (`RESTORE_TAIL`), now in the tool. kittest `word_ends_kept`.
 - Rule 26: `swearcheck.py` also hears takes kept outside source/audio, and honours a film's `SWEARS_OK`. kittest `beep_seen_in_any_take`.
+
+## 24 Dec: "No rule without a working check" replaced (Sam)
+Old wording (23 Nov): "a rule counts only when its check has caught a saved example of its own fault ... 'by hand' is not a check. A new rule comes with its example or the
+handover is refused". Sam, 24 Dec: checks piled up because adding one had become "an automated response". Now: a problem is answered in the tool, step or guide that let it happen
+(CLAUDE.md, Right first time 2; the rulebook, "Rules are permanent"). The film notes' "should have caught" column became "tool that let it through"; older films keep the old heading.

@@ -12,8 +12,8 @@ TOLD (film_plan faults, in seconds, by line number)
                          who swapped sides, a camera that hardly changed. `join: later` in the shot: time has passed, nothing is compared.
   acting(F) ............ a line said with no feeling written, a listener in the picture who does nothing through a line, a silent shot in which somebody does nothing, one face held over HELD s, `slight` on a face too small to show it.
                          Stillness is an answer when it is written: `B face: calm from line 2`.
-ANY OTHER FILM
-  cuts(rec) ............ the same jump, from the record every animatic keeps beside it (OUT.mp4.look.json): python3 source/playing.py OUT.mp4.look.json
+A FILM WITH ITS OWN DRAWING CODE (nothing runs this by itself)
+  cuts(rec) ............ the same jump, from the record its animatic keeps beside it: python3 source/playing.py OUT.mp4.look.json. Look before believing it: in older films a big jump may be meant.
 """
 import hashlib
 import json

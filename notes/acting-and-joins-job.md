@@ -34,7 +34,7 @@ Not measured this way (time): the other 13 films with notes. The numbers say how
 
 ## What it cannot do
 - Say whether the feeling chosen is the right one for the line, or funny: that is the beat sheet and looking.
-- Films with their own drawing code: told only after their animatic (the JOIN lines film_engine prints, free), and only pose jumps. The House of Commons has its own maker, so not even that until it moves over.
+- Films with their own drawing code (the House of Commons, every finished film) get none of it: `python3 source/playing.py OUT.mp4.look.json` reads a kept record for pose jumps when somebody asks. Nothing runs it by itself (Sam, 24 Dec: a check is never the first answer).
 - Not yet used on a new film: the first one written as a plan is the real proof.
 
 ## Notes

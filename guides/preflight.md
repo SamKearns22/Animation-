@@ -70,4 +70,4 @@ finder. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, hea
 
 ## Stage 5: the final render
 - One final render, checked against the safe-area guides (title, widest caption, busiest frame).
-- Deliver in the chat, save in `animations/`, update `story/status.md`, then the end-of-film notes pass (rule 30): every note of the film sorted FAULT / CHOICE / ASK, each fault with the check that missed it and its fix drafted, sent as one numbered Y/N message with any other lessons (a rule goes in the rulebook on his yes).
+- Deliver in the chat, save in `animations/`, update `story/status.md`, then the end-of-film notes pass (rule 30): every note of the film sorted FAULT / CHOICE / ASK, each fault with the tool, step or guide that let it happen and the change to it drafted (never a new check by reflex: Sam, 24 Dec), sent as one numbered Y/N message with any other lessons (a rule goes in the rulebook on his yes).
