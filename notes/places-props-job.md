@@ -55,7 +55,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 - `places.turned_order`: the outdoors (`_GROUND`) is painted before everything, houses beside it too.
 - Time to draw, the first and then the kept picture: street 0.4 s then 0.06; high street 1.0 then 0.05; office 0.3 then 0.05.
 **Looked at full size:** all five rooms, both streets from two cameras each, three people standing and walking in the streets (`notes/learn/places-props/street_people.py`), the template.
-**Waiting on another chat:** `film_plan.faults` says "stands inside the room" for anyone in a ready room, until the remaining-checks chat adds 'dressed room' beside 'room' at that test (asked 24 Dec). It is false; nothing is stopped.
+**Mended by the remaining-checks chat (24 Dec):** `film_plan.faults` no longer says "stands inside the room" of people in a ready room; the template's plan reads "nothing wrong".
 **Not done, and why:** no film has used these yet, so the real proof is the first new film. Untouched kinds of note: light from nowhere (6), lettering (4); a prop in a hand and then gone (6) is now named at a cut by the
 acting chat's `faults`. No yard, park, pub, kitchen or bedroom: Sam, 24 Dec, "None for now"; a film that needs one draws its pieces in the shared files. A pillar box and bins had no photo.
 **Old checks (asked by the remaining-checks chat, 24 Dec):** Lost: `propsheet.faults`, `send_faults` and its `film_of`, no caller anywhere (last in commit 9c2f26c66). Kept: `size_faults` (`propsheet.py status` prints it),
