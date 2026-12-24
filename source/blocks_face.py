@@ -1290,6 +1290,7 @@ def load(name, house=None, masked=False):
     d = os.path.join(REFS, name); ns = {}
     ns.update(os=os, REFS=REFS, suit=suit, uniform=uniform, profile=profile, both=both, skull=skull); exec(open(os.path.join(d, 'trace.py'), encoding='utf-8').read(), ns)
     P = ns['P']
+    P.setdefault('house', True)                               # every head is in the finish Sam passed (23 Dec): eight early traces never asked for it, and drew blush, lashes and rimmed lips (Sam, 24 Dec, Mamdani: "drawn from a style I did not approve")
     if house is not None:
         P['house'] = house
     if masked:
