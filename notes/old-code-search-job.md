@@ -68,7 +68,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 | 40 code names chats really looked for: right line first | 5 | 40 |
 | 40 plain questions: right file first / in the first five | 13 / 23 | 25 / 34 |
 | 37 older questions (four of their answers have since left the project; no better than before): first / in three | 20 / 26 | 17 / 25 |
-| 162 real past searches, against the file the chat opened next (rough: it is not always the answer): first / in five | OLDPAIRS | 22 / 41 |
+| 162 real past searches, against the file the chat opened next (rough: it is not always the answer): first / in five | 20 / 30 | 22 / 41 |
 | one answer takes | about 4.5 s | about 0.1 s (a few seconds the first time in a chat) |
 | 150 real past hand searches of the shared code, run again: characters printed | 5.76 million, 40% of the lines from finished films or unused files | 3.41 million, none |
 
