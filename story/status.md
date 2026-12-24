@@ -1,4 +1,4 @@
-The Patriot Christmas Special: every voice is in and animatic 6 made with them (24 Dec).
+The Patriot Christmas Special: every voice is in; Sam skipped the last animatic (24 Dec).
 Needs Sam: nothing (Santa's "oof" has no recording).
 Next (Sonnet, low): the final, asked for by Sam 24 Dec with the Patriot's lines.
 
