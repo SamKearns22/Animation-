@@ -51,4 +51,10 @@ Need a change in another chat's file: send that chat one short message, do not m
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand
-- Opened 24 Dec from the check audit's chat (session_01J1JB7YvGtmrAfpvJqe5QM7). Nothing done yet.
+- **DONE 24 Dec** (session_01J1JB7VuWRg2XmGJ9meT3wh). One verdict on every check: `notes/checks/verdicts.md`. Rules no tool keeps: `notes/rules-nothing-keeps.md`.
+- Out (in git at 49bdd4c): the body check (not run on any film since 26 Nov), the unread text-box record, 11 check tools and about 30 check functions; about 4,000 lines. A short render and
+  four stills before and after: the same dot for dot (the one still that differs is the acting chat's eye work, shown by drawing the merged code without this job's edits).
+- **Not cut, judged out:** the checks inside the old kit's own files (`verdicts.md`, "Judged OUT, still in the files"). Nothing runs them on a new film.
+- Waiting for Sam: three Y/N (pop finder, model guard, note-step counter). The four he asked for by name stay; their counts are in `verdicts.md`.
+- Guides still naming a removed check: `guides/pose-gallery.md`, `guides/figure-rig.md`, `guides/critique-checklist.md` ("Tool:" words), `guides/rule-history.md`: for the guides job.
+- `notes/checks/callers.py` misses files kept in parts (`source/parts.py`): do not judge a check dead by it alone.

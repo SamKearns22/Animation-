@@ -13,7 +13,6 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
   Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
   jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
-  Rule 38's check reads every person drawn here and every solid one (blocks_body.told -> posecheck.kit_person).
 
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
 """
@@ -1904,7 +1903,6 @@ def _person(S, G):
         return out
     v = G['view']
     a = VIEWS[v]
-    B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing
     S.bare = S.im.copy()                                            # the page before anything of this person
     lay = _head(S, G)
     if _kit(G['s'], 'behind'):

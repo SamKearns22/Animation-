@@ -13,6 +13,8 @@ say DONE, mark this job STARTED there, push, then open the chat (create_session:
 - Many rows name checks, kit tests and tools taken out on 24 Dec (`notes/check-audit-24-dec.md`; then the four jobs' own pages).
 - Contradictions found 22 Dec (`notes/archive/audit-22-dec.md`, "5 Rules"): hair (methods.md), the sign-off (best-practice.md), contact sheets (figure-rig.md).
 - The acting and joins chat (session_01J1JB7ZovBZRw2QvezUgLCz) was asked to cut what a chat reads at its start (CLAUDE.md, job-packs.md): read what it did first, and do not redo it.
+- Rule 85's row says every reply on amber or red opens with a 'Cost:' line; CLAUDE.md (Sam, 26 Nov, permanent) says never tell him his chats are long. The hook still asks for that line too
+  (`notes/pause-cost-job.md`).
 
 ## How
 1. Which guide sections do chats really open (the chat records)? One nobody opens in ten films goes, or its one useful line moves to where it is read.

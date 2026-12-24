@@ -66,11 +66,5 @@ def ring(img):
     return 2.0 * float(m.sum()) / max(1, edge)
 
 
-def faults(rows, low=LOW, high=HIGH):
-    """rows: [(kit, size label, its outline / a person's)] -> a line per kit off the house line."""
-    return [f'{n} ({lab}): outline {r:.2f} times a person\'s (house: {low}-{high})'
-            for n, lab, r in rows if not low <= r <= high]
-
-
 if __name__ == '__main__':
     print(__doc__)                    # the survey: python3 source/kittests.py one_line_weight_every_kit

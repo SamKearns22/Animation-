@@ -62,7 +62,7 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 202 files, 106,852 lines.
-- Run by name, or by a test: 46 files, 14,302 lines. Kit tests: 1 files, 354 lines.
-- Neither (nothing in use loads it; a tool run by hand, or a candidate for the store): 39 files, 15,120 lines.
+- A new film loads: 195 files, 102,043 lines.
+- Run by name, or by a test: 48 files, 14,839 lines. Kit tests: 1 files, 282 lines.
+- Neither (nothing in use loads it; a tool run by hand, or a candidate for the store): 42 files, 16,787 lines.
 - Finished films' code is not in `source/`: it is in the closed store, `store/source/` (`store/REGISTER.md`), which the finder and `source/` searches never reach; a film is drawn again only from its saved copy (`python3 source/freeze.py recut NAME`).

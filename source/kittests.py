@@ -1,5 +1,34 @@
 #!/usr/bin/env python3
 """kittests: the few kit tests that have caught a real fault (Sam, 24 Dec: "take out every single check that ... has not
+caught anything for the last 10 films ... only keep what creates quality, economical films"). 3 of 571 stayed; the rest
+are in git before 24 Dec. A new one only on Sam's Y, and it goes again if ten films pass without a catch.
+
+MAP
+  crowd_mix_sits_on_the_bench()
+  dearest_things_named()
+  knee_one_shape()
+  main() ........... python3 source/kittests.py [WORD] [--stale] [--names a,b]
+
+    python3 source/kittests.py            all of them
+    python3 source/kittests.py WORD       only the tests whose name contains WORD
+"""
+import re
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+TESTS = []
+
+
+def test(fn):
+    TESTS.append(fn)
+    return fn
+
+
+#!/usr/bin/env python3
+"""kittests: the few kit tests that have caught a real fault (Sam, 24 Dec: "take out every single check that ... has not
 caught anything for the last 10 films ... only keep what creates quality, economical films"). 6 of 571 stayed; the rest
 are in git before 24 Dec. A new one only on Sam's Y, and it goes again if ten films pass without a catch.
 
@@ -7,8 +36,6 @@ MAP
   body_check_back_view()
   crowd_mix_sits_on_the_bench()
   dearest_things_named()
-  early_move_size()
-  finder_reaches_shared_nod()
   knee_one_shape()
   main() ........... python3 source/kittests.py [WORD] [--stale] [--names a,b]
 
@@ -77,88 +104,6 @@ V3_COMMIT = '9067f25d'                  # GTA animatic v3 as Sam saw it (chat 26
 
 
 V3_BACK = (1.3, 4.2)                    # shot 4's own clock (film 15.4 F1, 18.3 F5)
-
-
-BREXIT_POSTED_SMALL = ('shot 2 kemi: the nod at 17.55 s', 'shot 2 kemi: the nod at 18.64 s', 'shot 2 kemi: the nod at 22.82 s',
-                       'shot 3 blair: the preen at 28.83 s', 'shot 3 blair: the nod at 32.48 s')
-
-
-def _as_posted(now):
-    """The move-size lines on the posted Brexit film that are NOT the four small moves it shipped with."""
-    return [x for x in now if not (x.startswith(BREXIT_POSTED_SMALL) and 'a viewer sees no' in x)]
-
-
-@test
-def body_check_back_view():
-    """GTA v3 F1, F5, F7 (chat 27; changed chat 28 after Sam, 21 Nov: "a great shot but a broken drawing"): a person
-    seen big from behind must be DRAWN to read from behind; the camera of an approved shot never moves. The body check
-    must flag Jason's back in animatic v3's shot 4 (15.4 and 18.3 s) with advice that points at the drawing (never
-    "choose another camera"), flag a big flat figure drawn from behind and pass the same figure from the front."""
-    from PIL import Image
-    import posegallery as PG
-    import body as B
-    import views as V
-    import humancheck as HC
-    old = [x for x in _seen_faults(V3_COMMIT, 'shot4', V3_BACK) if x[1] == 'Jason' and x[2] == 'back view']
-    said = ' '.join(str(v) for x in old for v in x[3:])
-    to_drawing = 'DRAWING' in said and 'another camera' not in said
-    flat = {}
-    for deg in (0.0, 180.0):
-        HC.frame_begin()
-        V.person(Image.new('RGBA', (1080, 1920)), B.Cam(1.0, 540, 960), 540, 500, 0.6, PG.MODEL, 0.0, deg,
-                 V.standing(PG.MODEL))
-        flat[deg] = [x for x in HC.frame_end(0.0) if x[2] == 'back view']
-    ok = len(old) == 2 and to_drawing and flat[180.0] and not flat[0.0]
-    return ok, (f'v3 Jason back views: {len(old)} of 2; advice points at the drawing: {to_drawing}; big figure from '
-                f'behind flagged: {bool(flat[180.0])}, from the front: {bool(flat[0.0])}')
-
-
-@test
-def early_move_size():
-    """Open Wounds chat 35 (Sam's Y, 26 Nov; saved example: notes/ledger/brexit-is-done/checks.jsonl, pre-flight 26 Nov
-    18:57: "MOVE SIZE: shot 2 kemi: the chin up at 9.89 s moves the head 3 px ... the nod at 17.55 s ... 8 px ... shot
-    3 blair: the preen at 28.83 s ... 12 px ... the nod at 32.48 s ... 15 px", caught only at pre-flight, ten rounds
-    after the moves were written 'small' and 'curt'). The early check measures a head move the moment it is new or
-    changed: with those four old amounts it must flag all four, with the film's own amounts none; a second early pass
-    over moves it has already measured measures nothing; and the 'curt'/'small' rows each get their own line."""
-    import acting as A
-    import movesize as MS
-    import brexit_is_done as F
-    real = A.load
-    OLD = {('2', 'chin up'): 0.4, ('2', 'nod', '"job"'): 1.2, ('3', 'preen'): 1.0, ('3', 'nod', '"Hague"'): 0.8}
-
-    def four(film, old):
-        d = real(film)
-        for key in ('2', '3'):
-            b = d['shots'][key]
-            keep = []
-            for m in b['body']:
-                for k, v in OLD.items():
-                    if k[0] == key and m['move'] == k[1] and (len(k) < 3 or k[2] in str(m['a'])):
-                        keep.append(dict(m, amount=v) if old else m)
-            b['body'] = keep
-        d['shots'] = {k: d['shots'][k] for k in ('2', '3')}
-        return d
-    try:
-        A.load = lambda f: four(f, True)
-        F._MOVES.clear()
-        before, n0 = MS.early('brexit-is-done', seen=set(), save=False)
-        A.load = lambda f: four(f, False)
-        F._MOVES.clear()
-        now, n1 = MS.early('brexit-is-done', seen=set(), save=False)
-        seen = set()
-        d = A.load('brexit-is-done')
-        for key in d['shots']:
-            b = A.block_for(d, key)
-            seen |= {MS._sig(b['shot'], b.get('who') or key, m) for m in b['body'] if m['move'] in MS.HEAD_MOVES}
-        again, n2 = MS.early('brexit-is-done', seen=seen, save=False)
-        words = MS.wording('brexit-is-done')
-    finally:
-        A.load = real
-        F._MOVES.clear()
-    curt = [w for w in words if 'curt nod' in w]
-    return (len(before) == 4 and not _as_posted(now) and n2 == 0 and curt,
-            f'old amounts: {len(before)} of 4 flagged; the film now: {now}; measured again: {n2}; curt line: {bool(curt)}')
 
 
 @test
@@ -301,23 +246,6 @@ def knee_one_shape():
                   f'{[w for w in ("may", "kemi", "blair") if cross[False, w][1]]}; fixed: ' + '; '.join(
                       f'{w} ' + ('clean' if not any(cross[True, w]) else str([x for x in cross[True, w] if x]))
                       for w in ('may', 'kemi', 'blair')))
-
-
-@test
-def finder_reaches_shared_nod():
-    """R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the code finder searches the shared
-    kit a film imports, not only the film's own files: chat 39's note 26, "It's not a nod, it's a head-bob", must show
-    views.py's nod drawing (Pitched / NOD_DEG) with its lines; other films' code stays out of the film's own reach (the
-    part a round of notes ranks first). R16 (Sam, 29 Nov): the whole project is searched too, after that reach."""
-    import page
-    page.files('brexit-is-done')
-    reach = set(page.files.reach)
-    out = page.show('brexit-is-done', "It's not a nod, it's a head-bob.", 40)
-    nod = [h for h, rows in out if rows and re.match(r'views(_[a-z])?\.py', h) and re.search(r'Pitched|Rolled|NOD_', h + ' '.join(t for _, t in rows))]
-    bad = (['views.py not in the reach'] if 'views.py' not in reach else []) + \
-          (['another film (blessed.py) in the reach'] if 'blessed.py' in reach else []) + \
-          ([] if nod else ['note 26 shows no views.py nod drawing: ' + ', '.join(h.split()[0] for h, _ in out)])
-    return not bad, '; '.join(bad) or f'{len(reach)} files searched; note 26 -> {nod[0].split("  ")[0]}'
 
 
 def main():

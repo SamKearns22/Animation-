@@ -7,7 +7,6 @@ each arm and head, the arms at their REAL depth from the pose (shoulder, elbow, 
 Who is in front is then read from the real frame, so whatever order a film composites in, what Sam sees is judged.
 
 MAP
-  write_side_no_text  the render's record for a film drawn by its own frame_at whose sets carry no words
   recording 60     REC: the frame being recorded; view(v) (the places view the painter is on), piece(img, p) (one
                    painted piece), person(img, who, depth) (a film's own person drawn at a known depth), the views tap
   analyse 200      faults(records, frame): a further thing drawn over a nearer one where they overlap on screen;
@@ -17,8 +16,6 @@ MAP
   nearest          with cover.nearest(img): (every new film's picture(t); satire_template) whatever is nearer the lens shows, dot by dot,
                    whatever order things are drawn in: cover.thing, cover.person, blocks_people.draw and sets.draw_parts all lay by distance
   flat people      flat_person(): blocks_people.draw hands over each part of a flat 2D person with its own distance (flatsolid.py)
-  readable 400     read_boxes(film, rec) for the render: each listed thing's box as drawn (text pieces, KEEP_CLEAR);
-                   readable_faults(film, record, hook): finish.py's check, captions and Hook Text against those boxes
 
 A film with no places views gives its people's depth with `with cover.person(img, who, depth): draw...` and its own
 set pieces with `with cover.thing(img, name, near, far, flat=False, bottom=None): draw...` (satire_template does).
@@ -1166,103 +1163,9 @@ def cover_faults(film, times, pool=True):
 
 
 # ---------------------------------------------------------------------------------------------- readable
-def read_boxes(film, r):
-    """For the render (film_engine records each drawing in 'read' mode): [(name, x0, y0, x1, y1)] at 1080 x 1920,
-    each text piece as it was actually drawn on this frame, then the film's KEEP_CLEAR boxes at this time."""
-    out = []
-    for it in _merge(r.items):
-        k = it['k']
-        x0, y0, x1, y1 = it['box']
-        out.append((it['name'], round(x0 * k), round(y0 * k), round(x1 * k), round(y1 * k), 'text'))
-    return out
 
 
-def keep_clear(film, t):
-    out = []
-    for name, box_at in getattr(film, 'KEEP_CLEAR', ()):
-        try:
-            b = box_at(t)
-        except Exception:
-            b = None
-        if b:
-            out.append((name, *(int(v) for v in b)))
-    return out
-
-
-SIDE = '.readable.json'     # the render's record beside the clean video: each drawing's boxes (finish.py reads it)
-
-
-def write_side_no_text(film, clean, fps):
-    """The render's record for a film drawn frame by frame by its own frame_at (Disgraced, chat 4) whose sets carry
-    NO words (no piece with a text setting): each frame's KEEP_CLEAR boxes only. A set with words is refused: its
-    words' boxes are known only while drawing, so it needs the engine's render (film_engine 'read' mode).
-    python3 source/cover.py --side FILM CLEAN.mp4 FPS"""
-    import json
-    import places as PL
-    import places_parts as PP
-    D = PL.load(film.FILM)
-    words = [f'{v}: {it.get("name") or it["kind"]}' for v in D['views'] for it in D['views'][v]['items']
-             if 's' in (PP.KINDS[it['kind']].get('params') or {}).values()]
-    if words:
-        raise SystemExit(f'cover --side: the set has words ({"; ".join(words[:3])}): render with the engine instead')
-    n = int(round(film.DUR * fps))
-    data = {'fps': fps, 'frames': {str(i): [list(b) for b in keep_clear(film, i / fps)] for i in range(n)}}
-    with open(clean + SIDE, 'w') as fh:
-        json.dump(data, fh)
-    return clean + SIDE
 COVERED = 0.05              # a listed thing with 5% or more of its box under a caption or the Hook Text is a fault
-
-
-def readable_faults(film, data, hook=None):
-    """Captions (as finish.py draws them) and the Hook Text against each listed thing's box on the frames the render
-    drew (data: the render's record). One line per thing per caption: when, how much, the posted time."""
-    import subtitles as SUB
-    draw = getattr(film, 'draw_subtitle', None) or SUB.draw
-    B = sys.modules.get('burnham')
-    fps = data['fps']
-    alpha = {}
-
-    def cap(c):
-        if c not in alpha:
-            old = B.SS if B else None
-            if B:
-                B.SS = 1
-            lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
-            draw(lay, c)
-            if B:
-                B.SS = old
-            alpha[c] = np.asarray(lay.split()[3]) > 100
-        return alpha[c]
-    hb, hook_until = None, -1.0
-    if hook:
-        import hookcheck
-        text, opts = hook
-        hb = hookcheck.hook_box(text, **opts)
-        hook_until = opts.get('until', 3.6) * SUB.SPEED             # its 'until' is on the delivered (1.1x) clock
-    worst = {}
-    for key in sorted(data['frames'], key=int):
-        t = int(key) / fps
-        c = film.caption_at(t) if hasattr(film, 'caption_at') else None
-        for name, x0, y0, x1, y1, *kind in data['frames'][key]:
-            if kind and kind[0] == 'text':           # a thing with words: its words sit in the middle; a caption
-                dx, dy = (x1 - x0) * 0.1, (y1 - y0) * 0.3   # touching its edge leaves them readable (Milburn's posted
-                x0, y0, x1, y1 = int(x0 + dx), int(y0 + dy), int(x1 - dx), int(y1 - dy)   # frames, 23 Nov)
-            name = name.split(';')[0].split(' (')[0]
-            x0, y0, x1, y1 = max(0, x0), max(0, y0), min(1080, x1), min(1920, y1)
-            area = max(1, (x1 - x0) * (y1 - y0))
-            if c:
-                share = cap(c)[y0:y1, x0:x1].sum() / area
-                if share >= COVERED:
-                    w = worst.setdefault((name, 'the caption "' + c + '"'), [t, t, 0.0, 0])
-                    w[1], w[2], w[3] = t, max(w[2], share), w[3] + 1
-            if hb and t < hook_until:
-                ix = max(0, min(x1, hb[2]) - max(x0, hb[0])) * max(0, min(y1, hb[3]) - max(y0, hb[1]))
-                if ix / area >= COVERED:
-                    w = worst.setdefault((name, 'the Hook Text'), [t, t, 0.0, 0])
-                    w[1], w[2], w[3] = t, max(w[2], ix / area), w[3] + 1
-    return [f'{t0:.2f}-{t1:.2f} s (posted {t0 / SUB.SPEED:.2f} s): {name} is {share:.0%} under {what} at worst '
-            f'({n} drawings): move the thing, or the caption (a draw_subtitle with its own base for that shot)'
-            for (name, what), (t0, t1, share, n) in sorted(worst.items(), key=lambda kv: kv[1][0])]
 
 
 def set_faults(film, view, t=0.0, desc=None):

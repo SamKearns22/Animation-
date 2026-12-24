@@ -109,26 +109,6 @@ def cam_key(cam):
             round(float(cam.focal), 1))
 
 
-def frame_camera_fault(film, t):
-    """After a frame drawn while watching: a line if the camera that drew most of it is not the film's camera for
-    that time (cam_for(t)), else None. (Vetoed's parallel final: 4 frames at 17.08-17.5 s came out as a wide view of
-    the room, in the workers only; the render's drawing pass reads every frame, so it is seen there.)"""
-    fn = getattr(film, 'cam_for', None)
-    if fn is None or not USED:
-        return None
-    try:
-        want = fn(t)
-    except Exception:
-        return None
-    if not hasattr(want, 'pos') or not hasattr(want, 'focal'):
-        return None
-    got = max(USED, key=USED.get)
-    if got == cam_key(want):
-        return None
-    return (f'{t:6.2f} s: CAMERA: the frame was drawn through another camera (at {got[0]}, lens {got[2]}) than the '
-            f'shot\'s (at {cam_key(want)[0]}, lens {cam_key(want)[2]})')
-
-
 def soles(kw):
     """(x, y) on the 1080 x 1920 frame where views.person puts the soles (its tap's start: x, y, s, cam)."""
     cam = kw.get('cam')
