@@ -45,7 +45,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 - When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
-## Where things stand (24 Dec, chat 2, session_01J1JB7VTxHP9TE5HL91dVcn): DONE, sheet sent to Sam
+## Where things stand (24 Dec, chat 2, session_01J1JB7VTxHP9TE5HL91dVcn): DONE and closed: Sam said Y to the look of all seven places (24 Dec), and no more places for now
 **Built, on the main line, usable by any film (every test in chat 2 ran with the photo rule on):**
 - Indoors: `source/places_furniture.py` (22 shared pieces), five ready rooms. Outdoors: `source/places_street.py` (the street itself with sky and horizon all round, terrace, shop row, parked car, street lamp,
   street tree), two ready places: `ready: street`, `ready: high street`. All in `story/ready-places.txt`, each with two cameras or one to copy.
@@ -57,7 +57,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 **Looked at full size:** all five rooms, both streets from two cameras each, three people standing and walking in the streets (`notes/learn/places-props/street_people.py`), the template.
 **Waiting on another chat:** `film_plan.faults` says "stands inside the room" for anyone in a ready room, until the remaining-checks chat adds 'dressed room' beside 'room' at that test (asked 24 Dec). It is false; nothing is stopped.
 **Not done, and why:** no film has used these yet, so the real proof is the first new film. Untouched kinds of note: light from nowhere (6), lettering (4); a prop in a hand and then gone (6) is now named at a cut by the
-acting chat's `faults`. No yard, park, pub, kitchen or bedroom yet: asked Sam which first. A pillar box and bins had no photo.
+acting chat's `faults`. No yard, park, pub, kitchen or bedroom: Sam, 24 Dec, "None for now"; a film that needs one draws its pieces in the shared files. A pillar box and bins had no photo.
 **Old checks (asked by the remaining-checks chat, 24 Dec):** Lost: `propsheet.faults`, `send_faults` and its `film_of`, no caller anywhere (last in commit 9c2f26c66). Kept: `size_faults` (`propsheet.py status` prints it),
 `sets.resting_faults` and `rest_faults` (Huang-derful's shot 4 still calls them, and a finished film is not changed; the old code chat may take them with that film's files).
 Sheet: `notes/learn/places-props/before-and-after.jpg` (rooms.py, street_people.py, then sheet.py make it).
