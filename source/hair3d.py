@@ -1229,6 +1229,7 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
 def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
     """The solid haircut on the head (drawn after the face and ears): one filled shape inked round once, strands
     inside it. cut: a CUTS name or a cut dict."""
+    __import__('flat2d').solid('a 3D haircut')                # Statement Three: said out loud, never by accident
     from PIL import Image, ImageDraw
     cut = CUTS[cut] if isinstance(cut, str) else cut
     base = p.pen if hasattr(p, 'pen') else p

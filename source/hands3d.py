@@ -241,6 +241,7 @@ def render(meshes, size, to_px, light=(-0.3, 0.5, 0.85), eye_d=0.45, outline=3.0
     to_px(X, Y) maps the prop frame (metres, at Z = 0) to layer pixels; points nearer the viewer (Z > 0) are
     drawn a little larger (a mild perspective, eye_d metres away). Meshes whose id is 0 only hide what is
     behind them (the prop): they are not drawn."""
+    __import__('flat2d').solid('3D hands')                # Statement Three: said out loud, never by accident
     w, h = size
     zbuf = np.full((h, w), -1e9)
     ibuf = np.zeros((h, w), np.int16)

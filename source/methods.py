@@ -34,17 +34,16 @@ HEADING = '## Methods for this film (read before planning)'
 METHODS = [
     Method('hair_cut', 'Hair, short (swept, back, side parting): any real or invented person',
            r'\bhair\b|haircut|parting|quiff',
-           'one solid 3D haircut round the head, every view (front too) cut from it; name the signature traits from the '
-           'photos first; show Sam three versions pushed by different amounts',
-           'hair3d.py (CUTS, draw); hairfit.cut_points, hairfit.bare_patches; the guard hair3d.flat_hair',
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): hair traced once off their photos, its front outline and its '
+           'side outline, and drawn flat from each side; name the signature traits first; show Sam three versions pushed by different amounts',
+           "references/faces/NAME/trace.py ('hair': front, outer, side; 'strands'); invented people blocks_folk.HAIR; blocks_side (side view)",
            'flat hair pieces per view nudged by eye (Jensen Huang v1: "clearly the wrong tool"; Open Wounds 2, 3, 4)',
-           'rule 97; kittest tipped_hair_kept'),
+           'rule 97'),
     Method('hair_bob', 'Hair, a chin-length bob', r'\bbob\b',
-           "the solid bob: built once round the head from the people kit's front bob (people file 'hair: bob' with "
-           "hair_solid), every turn cut from it",
-           'bob3d.py (draw, front_frame, faults)',
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): traced or blocks_folk bob, front and side outline',
+           "references/faces/NAME/trace.py; blocks_folk.HAIR 'bob'; blocks_side",
            'the turned bob put together from separate flat pieces (DWP\'d: "this angle is incorrect", "terrible")',
-           'kittest solid_bob'),
+           ''),
     Method('hair_bald', 'Bald or a fringe round the back', r'\bbald\b',
            'nothing to cut: the bare skull, a clipped band round the back where the photos show one',
            'facehouse_c._turn_hair0 (bald); people \'hair: bald\'', 'a shine that read as a balloon lying down (Sam, 10 Nov)',
@@ -94,9 +93,8 @@ METHODS = [
            'kittest straight_edges_read_level'),
     Method('behind', 'Anyone seen from behind (or three-quarter behind)',
            r'from behind|\bbehind\b|back view|over (his|her|their) shoulder|walks? away|\bback to\b',
-           "the turned head's back view (the neck flares into the shoulders, views.BACK_NECK); the hair's back cut from "
-           "the same solid haircut; only poses that read from behind (rule 64)",
-           'turnhead.py (back view); views.back_neck; hair3d / bob3d; moves.READS_FROM_BEHIND',
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): the back drawing (no three-quarter); only poses that read from behind (rule 64)',
+           "blocks_flat (view 'back'); moves.READS_FROM_BEHIND",
            'a long thin stalk of neck (The Patriot 5 shot 6, close behind Danny); a pose that reads only from the front',
            'kittest back_neck_flares'),
     Method('crowd', 'A crowd or a group on screen',
@@ -131,9 +129,9 @@ METHODS = [
            'rule 102; kittests moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front'),
     Method('lying', 'Someone lying down, or seen from a high camera',
            r'\blying\b|\blies\b|\blay\b|on the floor|on the ground|\bcollapses?\b|from above',
-           'the 3D body from the person\'s own design (face down, on the back, curled, slumped); a fall hands over to it '
-           'as the hips land',
-           'lying.py (lie, draw, fall, thrown, stand)', 'squashed flat drawings and balloon heads (Sam, 10 Nov)', ''),
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): lying on the back or front, falling and getting up are drawn flat from the side. Seen from above, or curled '
+           'up, is not in the flat kit yet: learn it first, or ask Sam about 3D for that shot',
+           'blocks_acts (lie_back, lie_front, lie_down, get_up, rise)', 'squashed flat drawings and balloon heads (Sam, 10 Nov)', ''),
     Method('attack', 'A leap, pounce, tackle or animal attack, and the person knocked down',
            r'\bleap|\bpounce|\battack|\btackle|\bwolf|\bwolves|\bdog\b|\bknock(s|ed)? (him|her|them)? ?(down|over)|\bthrown\b',
            "attack.Attack: the leap's path ends on the victim's drawn chest and rides him down; the hit decides stagger, "
@@ -147,8 +145,8 @@ METHODS = [
            'pounce.py (blow, knock); moves.hit_react', 'a reaction before contact; a light hit felling a man',
            'kittest blows_move_the_victim_by_weight'),
     Method('nod', 'A nod, a bow of the head, looking up or down', r'\bnod|\bbows?\b|looks? (up|down)|\bhead (down|up)',
-           'the solid head tipped about the top of the neck (pitch), never slid up or down',
-           'turnhead.TurnFace(pitch=); views (head_lean, nod)', 'a nod that slid the head (Open Wounds 26)', ''),
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): the face slides between hair and neck, most in the middle, least at the edge; the head itself stays on its neck',
+           'film_plan nods; blocks_flat._head (blocks_face slide)', 'a nod that slid the whole head (Open Wounds 26); a head tipped as a 3D thing (Commons, 24 Dec)', ''),
     Method('stare', 'Eyes wide, a stare, shock', r'\bstare|\bwide.eyed|\bshock|\bgasp|\bstartled',
            "the house eye that opens wide (the lids open, the coloured part keeps its size so white shows round it)",
            "faces.eyes (wide); turnhead.eyes (st['wide']); the acting set", 'eyes that could not open (The Patriot 5, 51)', ''),
@@ -158,24 +156,21 @@ METHODS = [
            'kittest arm_judged_against_the_head'),
     Method('hair_tied', 'Hair tied back: a low ponytail, braids up in a bun (any invented or real person)',
            r'\bponytail|\bbraid|\bbun\b|tied back',
-           "a pulled-back solid cut with hair3d's tail (hidden by the neck and back where they are nearer) or bun (braid "
-           "rows up to it); `hair: pony, C, cut NAME` in the people file; three versions on a practice sheet "
-           "(hairpractice.py) to Sam first. Sam picked pony_low_2 and braid_bun_2 (Coplifting, 7 Dec)",
-           'hair3d.py (CUTS pony_low*, braid_bun*, _tail, _bun, BODY_*); hairpractice.py',
+           'the flat kit (Statement Three; Sam, 24 Dec: 3D only for a shot he has said yes to): the tail or bun is a flat piece hung behind the head (behind=1), with a front and a side outline',
+           "blocks_folk.HAIR 'tied', 'bun'; a trace's hair piece with behind=1",
            'the flat ponytail piece per view (pony_edge), hair drawn over the neck from the front',
-           'kittest tied_hair_solid'),
+           ''),
     Method('staging', 'Staging Sam gave a reference for', r'\breference|\blike in\b|\bas in the\b',
            "stage from Sam's reference first, then fit the shot (Fix the drawing, never the shot)",
            "the plan's staging notes", "two-shot staging that ignored his reference (DWP'd)", ''),
 ]
 
 GAPS = [
-    ('hair, long (past the shoulders), loose braids, curls, an afro: no solid cut built yet (tied hair, a ponytail '
-     'or a braided bun, is proven: hair_tied)',
-     r'\blong hair|\bloose braids|\bcurl|\bafro|\bdreadlock',
-     "build the solid cut first (the bob's method extended down the back; hair3d's tail is the start for long hair "
-     "hanging down the back), practise on the film's own person, show Sam three versions (hairpractice.py); until "
-     "then rule 97's guard (hair3d.flat_hair) flags the flat pieces"),
+    ('loose braids, an afro or dreadlocks: not in the flat kit yet (long, tied, a bun, a bob, curls and Badenoch\'s braids are)',
+     r'\bloose braids|\bafro|\bdreadlock',
+     "trace that hair flat, front and side, off the film's own person first; show Sam three versions"),
+    ('somebody seen from above, or curled up on the floor: the flat people cannot do it yet', r'from above|\bcurled up|\bcurls up',
+     "learn to draw it flat first; only if that fails ask Sam about 3D for that one shot (his yes goes in notes/solid-allowed.tsv)"),
     ('a leap by any animal but a wolf (dog, big cat, bird): the path tool knows them, the drawing has only the wolf',
      r'\bdog\b|\blion|\btiger|\bleopard|\bbear\b|\bbird\b|\bhawk|\beagle',
      'draw that animal side on in leap, ride and land poses first (attack.py raises NeedsLearning)'),
@@ -298,7 +293,7 @@ def write(film, notes_dir=None):
 
 def guide():
     out = ['# The right way to draw each kind of thing (methods.py; read before a film starts)', '',
-           'Written from `source/methods.py` (`python3 source/methods.py guide`): edit the list there, never here. At a '
+           '**House style first: every row is flat 2D. 3D only for a shot Sam has said yes to, written in `notes/solid-allowed.tsv` (Sam, 24 Dec).**\n\nWritten from `source/methods.py` (`python3 source/methods.py guide`): edit the list there, never here. At a '
            "film's start `kitfilm.py begin` writes the rows it needs into its notes (\"" + HEADING[3:] + '").', '',
            '| kind | the proven way | tool | not this (the note it came from) | proof |', '|---|---|---|---|---|']
     for m in METHODS:
