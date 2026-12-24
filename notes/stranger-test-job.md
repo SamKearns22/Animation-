@@ -22,4 +22,5 @@ animations/drafts/commons-scene-animatic-v3.mp4 at a17709e9e. Marked by the chat
 `source/stranger.py` (its MAP). After an animatic, `film_plan` makes the cards from the finished video by itself (6 s, nothing drawn) and prints the helper's line. It never stops a render or a send, and it is not a check: it is what a viewer would say, to look at.
 
 ## Limits
+- **Meant, never reported again:** The Patriot's rude Union Jack arm badge (Sam, 24 Dec: "lol yes it's deliberate, good spot").
 - Films made from a plan only. Motion (a jump, a glide) is the plan's own tools'. Its real proof is the first new film: count its differences there against Sam's notes; under half of them real, or none of his notes among them in three films, and it goes.
