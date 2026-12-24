@@ -58,6 +58,8 @@ Need a change in another chat's file: send that chat one short message, do not m
 **Waiting on another chat:** `film_plan.faults` says "stands inside the room" for anyone in a ready room, until the remaining-checks chat adds 'dressed room' beside 'room' at that test (asked 24 Dec). It is false; nothing is stopped.
 **Not done, and why:** no film has used these yet, so the real proof is the first new film. Untouched kinds of note: light from nowhere (6), lettering (4); a prop in a hand and then gone (6) is now named at a cut by the
 acting chat's `faults`. No yard, park, pub, kitchen or bedroom yet: asked Sam which first. A pillar box and bins had no photo.
+**Old checks (asked by the remaining-checks chat, 24 Dec):** Lost: `propsheet.faults`, `send_faults` and its `film_of`, no caller anywhere (last in commit 9c2f26c66). Kept: `size_faults` (`propsheet.py status` prints it),
+`sets.resting_faults` and `rest_faults` (Huang-derful's shot 4 still calls them, and a finished film is not changed; the old code chat may take them with that film's files).
 Sheet: `notes/learn/places-props/before-and-after.jpg` (rooms.py, street_people.py, then sheet.py make it).
 
 ### 1. Sam's notes on places and props (my count, about 84 faults; the kinds are one reader's judgement)
