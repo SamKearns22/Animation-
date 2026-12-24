@@ -103,12 +103,8 @@ def face_box(img, frame, sp, t, view, hx, hy):
     down side-on). Measured once per head and view by drawing it unseen."""
     key = (sp.get('name'), view, repr(sp.get('kit_house')), sp.get('hw'), sp.get('hh'), round(hx, 1), round(hy, 1))
     if key not in _FACE_BOX:
-        hook, HC_HOOK[0] = HC_HOOK[0], None
-        try:
-            pen = Eyes(B.Pen(Image.new('RGBA', img.size, (0, 0, 0, 0)), frame))
-            head_view(pen.img, pen, dict(sp), t, view, hx, hy)
-        finally:
-            HC_HOOK[0] = hook
+        pen = Eyes(B.Pen(Image.new('RGBA', img.size, (0, 0, 0, 0)), frame))
+        head_view(pen.img, pen, dict(sp), t, view, hx, hy)
         skin = tuple(sp['skin'][:3])
         boxes = [(lo, hi) for lo, hi, fill, _ in pen.marks if fill == skin]
         if boxes:

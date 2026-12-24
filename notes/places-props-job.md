@@ -45,5 +45,43 @@ Need a change in another chat's file: send that chat one short message, do not m
 - When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
-## Where things stand
-- Opened 24 Dec from the check audit's chat (session_01J1JB7YvGtmrAfpvJqe5QM7). Nothing done yet.
+## Where things stand (24 Dec, 12:28, chat session_01J1JB7YdGSumKrMVqoNGc6k; stopped by the cost guard's red limit; carried on by session_01J1JB7VTxHP9TE5HL91dVcn)
+**Built and on the main line:** `source/places_furniture.py` (22 shared pieces), `story/ready-places.txt` (five furnished rooms), and in `source/places.py`: `ready: office` and
+`without: the plant; the bin` under `## plan` (without only removes pieces listed above it), pieces placed by their middle and the way they face at their real size, the order of furniture that
+overlaps a little, rugs and sunlight under everything, and the still set kept as one picture (`_kept_back`: 0.27-0.47 s down to 0.06-0.08 s a drawing, same picture dot for dot in five views; not
+where a moving piece such as Coplifting's shop front comes first).
+**NOT usable by a film yet:** four pieces have no reference photo, so `propsheet.need_photo` refuses to draw them, and with them every ready room: filing cabinet, radiator, wall clock, pot plant
+(also pendant lamp). Every test here ran with PROPSHEET_OFF=1. Wikimedia answered 429 to every request from about 12:07 to 12:25; Geograph forbids automated searching, so leave it. The other 17 kinds were matched
+to photos already in the project (references/props.txt), looked at only as small pictures.
+
+### Next, in order
+1. Photos for those five kinds: `python3 notes/learn/places-props/find.py` (slow on purpose: one search, then minutes of waiting), save under references/props/rooms/, add to references/props.txt.
+   Still refused: ask Sam for them (a numbered question), never draw round the rule.
+2. Look at `notes/learn/places-props/office-before-after.jpg` full size: made at the end, NOT looked at. Then draw a ready room with PROPSHEET_OFF unset.
+3. `story/satire-template-places.txt` still gives every new film the blank room: put a ready room there, with one of its cameras, and run `python3 source/film_plan.py faults satire-template`.
+4. `guides/satire.md` "One set, one plan" still sends a new film to the 3D set code first: say the one road is the places file (a ready room, or pieces under ## plan).
+5. Outdoors has had nothing yet (the blank street, yard and sky notes below): the street is the next worst.
+6. One numbered before-and-after sheet to Sam with picks, the line in notes/next-jobs.md closed, one message.
+
+### 1. Sam's notes on places and props (my count, about 84 faults; the kinds are one reader's judgement)
+Read from: notes/ledger/sam (14 Nov to 24 Dec, lines picked by about 110 words, so some may be missed), craft-census/notes.tsv (Blessed, European Protests, Remakes), the films' note tables.
+| Kind | Notes | Films | Came back in a later film? | Tool that already holds it |
+|---|---|---|---|---|
+| Drawn crude, or not from the real thing | 15 | Blessed, EPR, Swindon, Milburn, Coplifting, DWP'd, Huang, Vetoed | yes, to 17 Dec (the bill, "a flat yellow rectangle") | propsheet: a photo first (7 Dec) |
+| Things through things, or in the wrong order | 14 | EPR, Remakes, GTA, Huang, DWP'd, Coplifting, Commons, Vetoed | yes, the most often | places.turned_order; cover.nearest (24 Dec, other chat) |
+| Empty: blank wall, floor, sky, nothing outside | 13 | Blessed, EPR, GTA, Patriots 5, Disgraced, DWP'd, Huang, Commons | yes, eight films | nothing until now: the ready rooms (indoors only) |
+| Two views disagree, or something pops | 12 | Blessed, Remakes, Patriots 5, Disgraced, Huang | yes | one ## plan a place; until now few ordinary pieces could go in one |
+| Wrong size | 9 | EPR, Milburn, Huang, Vetoed, Dumbsday | yes | propsheet real sizes (18 Dec); now each furniture piece has its own |
+| In a hand, then gone (or floating) | 6 | Poker Mon, GTA, DWP'd, Coplifting, Vetoed | yes | not looked into |
+| Light from nowhere, too dark | 6 | EPR, Swindon, Remakes, Patriots 5, Dumbsday | yes | not looked into |
+| Looks like card, or 3D mixed with flat | 5 | Poker Mon, Huang, Disgraced | yes | house style first (23 Dec) |
+| Lettering | 4 | EPR, GTA | no record | not looked into; `_words` in places_furniture fits words to a board in perspective |
+
+### 2. What I saw (14 films as small frames; Greggs, jobcentre, Cabinet Room, Huwbris, Prepper larger, three beside photos)
+Good: places are recognisable, the places-kit rooms look like one hand drew them. Weak: ceilings and floors are big plain areas in most wide shots; furniture is plain boxes; the older 3D rooms (Prepper, DWP'd) look
+like computer drawings beside the flat ones. The worst was today's own starting point: a new film began in a blank grey room with one brown box. The nine things a flat person can hold (mug, phone, paper ...) look right in size and shape: left alone.
+
+### 3. The tools
+Places: the kit had 133 kinds in 8 files, but nearly every ordinary thing (window, door, bookcase, desk as `block`) could only face one camera. sets.py (3D) is loaded by 64 files, all but the engine's own from older films;
+18 films' own set files hold 19,331 lines (the old code chat's). Cost of the sets stage, where recorded: Patriots 5 2.3% of a week, Brexit Is Done 3.19%; the rest: no record.
+Props: held things are `HELD` in blocks_poses. `source/props.py` is NOT dead: source/shots/s1_chop.py and s2_daughter.py load it, with shot, kitchen, mother, daughter, graphite, materials: one old 3D film, for the old code chat to judge as a family.

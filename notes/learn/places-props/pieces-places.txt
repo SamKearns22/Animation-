@@ -1,0 +1,28 @@
+# place: a
+## plan
+dressed room: x -2.4 to 2.4, z 0 to 2.6, depth 0 to 5, style home (the room)
+sofa: at 0.4 0, depth 3.7 (sofa)
+armchair: at -1.3 0, depth 3.3, faces right, turn 30 (armchair)
+side chair: at 1.75 0, depth 2.8, faces left, turn 30 (chair)
+table lamp: at 1.75 0.62, depth 4.1 (lamp)
+table: at 1.75 0, depth 4.1, wide 0.5, deep 0.5, high 0.62 (side)
+radiator: at -1.3 0.12, depth 5 (rad)
+wall window: at -1.3 0.95, depth 5, outside street, dressing blind (window)
+sunlight: at -1.3 0, depth 5 (sun)
+wall picture: at 0.4 1.3, depth 5, wide 0.7, high 0.9, shows portrait (portrait)
+## view: a
+camera: up 1.5, horizon 700, lens 1500, at 0 0, facing 0
+people: A 2
+# place: b
+## plan
+dressed room: x -2.4 to 2.4, z 0 to 2.6, depth 0 to 5, style office (the room)
+desk: at 0.1 0, depth 2.9, faces away, turn 20, things monitor keyboard papers mug phone pens tray photo (desk)
+office chair: at -0.25 0, depth 2.15, faces away, turn 25 (chair)
+filing cabinet: at 1.5 0, depth 4 (cabinet)
+waste bin: at -1.1 0, depth 3 (bin)
+bookshelf: at -1.4 0, depth 4.8, holds files (files)
+wall board: at 0.4 1.1, depth 5 (board)
+pot plant: at 2.0 0, depth 3.4, high 1.1 (plant)
+## view: b
+camera: up 1.75, horizon 520, lens 1500, at 0 0, facing 0
+people: A 2

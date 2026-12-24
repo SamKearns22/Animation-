@@ -62,22 +62,3 @@ def faults(sig, lim=LIM, max_lag=0, names=None, fps=12):
                 out.append(f'{nm[i]} and {nm[m]} move in unison ({100 * c:.0f}% alike, {when})')
     return out
 
-
-def named_faults(head_of, names, t0, t1, fps=12, lim=LIM):
-    """Dumbsday lessons 4 (Sam's Y, 20 Dec): named people in one shot (not only a crowd) must not turn their heads
-    together. head_of(who, t) -> head yaw in degrees. Compared on the turning itself (degrees a frame, a clear turn
-    about 1), at the same moment: Dumbsday's line-up turned in perfect sync. A person who never turns is no fault
-    here (a held look, or Sam's "still" pick)."""
-    n = max(4, int((t1 - t0) * fps))
-    ts = [t0 + i / fps for i in range(n)]
-    sig, keep = [], []
-    for w in names:
-        y = np.array([float(head_of(w, t) or 0.0) for t in ts])
-        v = np.diff(y) / 4.0
-        if np.sqrt((v ** 2).mean()) >= STILL:
-            sig.append(v[:, None])
-            keep.append(w)
-    if len(sig) < 2:
-        return []
-    return [f.replace('his own', 'their own') for f in faults(np.array(sig), lim, 0, keep, fps)
-            if 'no move of' not in f]

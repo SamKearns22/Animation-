@@ -28,3 +28,27 @@ presents: references/patriot-christmas/santa/03-seated-presents-history.jpg; ref
 picket fence: references/patriot-christmas/grotto/02-the-base-hamilton-grotto-1news.jpg
 rope line: references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg
 candy cane: references/patriot-christmas/santa/04-north-city-full-length-poriruanews.jpg
+
+# Ordinary rooms and furniture (places and props job, 24 Dec: source/places_furniture.py), from photos already in the project
+dressed room: references/midterminal/oval-4-desk-cream.jpg; references/dwpd/02-jobcentre-desks-empty.jpg; references/brexit-is-done/oakroom-geograph-4684411.jpg
+desk: references/dwpd/02-jobcentre-desks-empty.jpg; references/ad-vanced-notice/study-abbotsford.jpg
+office chair: references/dwpd/01-jobcentre-desk-claimant.jpg
+table: references/sitting/oval-office-armchairs-sofas.jpg
+side chair: references/newsdesk/chairs-1.jpg; references/midterminal/oval-4-desk-cream.jpg
+armchair: references/ad-vanced-notice/study-canons-ashby.jpg
+sofa: references/sitting/oval-office-armchairs-sofas.jpg
+bookshelf: references/ad-vanced-notice/study-canons-ashby.jpg; references/ad-vanced-notice/study-abbotsford.jpg
+waste bin: references/blessed/12-cell-prefab-guardian.jpg
+floor lamp: references/brexit-is-done/oakroom-geograph-7898479.jpg
+table lamp: references/sitting/oval-office-armchairs-sofas.jpg
+rug: references/ad-vanced-notice/study-canons-ashby.jpg
+sunlight: references/brexit-is-done/oakroom-geograph-4684411.jpg
+wall window: references/blessed/12-cell-prefab-guardian.jpg; references/midterminal/oval-4-desk-cream.jpg
+wall door: references/midterminal/oval-4-desk-cream.jpg
+wall picture: references/sitting/oval-office-armchairs-sofas.jpg
+wall board: references/dwpd/02-jobcentre-desks-empty.jpg
+filing cabinet: references/props/rooms/filing-cabinet-four-drawer.jpg; references/props/rooms/filing-cabinet-in-corner.jpg
+radiator: references/props/rooms/radiator-panel.jpg; references/props/rooms/radiator-under-sill.jpg
+wall clock: references/props/rooms/wall-clock.jpg
+pot plant: references/props/rooms/pot-plant-aspidistra.jpg; references/props/rooms/pot-plant-monstera.jpg
+pendant lamp: references/props/rooms/pendant-lamp-enamel.jpg
