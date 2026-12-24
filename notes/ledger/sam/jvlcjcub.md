@@ -20,3 +20,7 @@ If the Christmas special didn't use the new flat people what did it use
 1. lol yes it's deliberate, good spot
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T22:46:55
+Okay that's fine, all new films would use the newer kits won't they
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
