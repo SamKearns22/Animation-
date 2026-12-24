@@ -347,6 +347,10 @@ def _msg_source(d, first=False):
         if ty in RECORDS:
             return None, 0
         t = len(json.dumps(a)) / 4
+        if ty == 'hook_success':                  # only 'content' reaches Claude; stdout is the app's own copy, often of
+            t = len(str(a.get('content') or '')) / 4   # a whole tool answer (pause-cost job, 24 Dec: 'our hooks' read high)
+            if not t:
+                return None, 0
         if ty.startswith('hook') or (isinstance(a, dict) and a.get('hookName')):
             return 'hooks', t
         if 'task' in ty or 'queued' in ty or _JOB.search(json.dumps(a)[:400]):

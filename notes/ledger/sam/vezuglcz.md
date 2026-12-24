@@ -10,3 +10,6 @@ Note: this current job should comprehensively cover a broad sweep of films not j
 
 I approve your access to safety settings.
 
+### 2026-12-24T12:17:45
+The joins in the Patriot film should already be fixed, actually, and the Patriot film is currently doing its final render, so don't do anything with that. Could you explain the blocking the unused skills and tools in this project settings a bit more? Because currently what we're doing is auditing everything so that we don't have any unused settings or skills. Any unused settings or tools. So if you're picking up on them and we don't use them and they're not useful, then the answer isn't to block them, it's to suggest either deleting them or improving them. And yes, go ahead with number 3.
+

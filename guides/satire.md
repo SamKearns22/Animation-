@@ -21,7 +21,12 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
    and the cameras) and `NAME-plan.txt` (the lines, the shots, where people stand and look, what they feel and do, each
    tied to a time or to a word as it is said). All the plan's words are at the top of `source/film_plan.py`; a worked
    example is `story/engine-proof-plan.txt`. Then `python3 source/film_plan.py faults NAME`, seconds: what cannot be drawn
-   as written, by line number, and how big each face will be. Put it right in the text before drawing anything. Only the
+   as written, by line number, and how big each face will be. Put it right in the text before drawing anything.
+   **Eyes, joins and acting (24 Dec, `source/playing.py`; Sam's 70 notes on 17 films):** the eyes look after themselves (a
+   speaker at whom he speaks to, the rest at the speaker): write `looks` only for a look that means something, `speaker` to
+   give them back. A change written with no time is carried over the cut; `join: later` when time has passed. `faults` then
+   names a pose, a person or a prop that jumps at a cut, a line said with no feeling, a listener or a silent shot with
+   nothing written. Answer it with acting from the beat sheet; `calm` only where stillness is the joke. Only the
    drawings a changed line touches are drawn again. What the plan has no words for goes in the film's own `extra(t)`:
    say so to Sam, and if a second film needs it, give the plan the word. Set `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.

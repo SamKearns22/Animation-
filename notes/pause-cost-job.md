@@ -49,8 +49,39 @@ Need a change in another chat's file: send that chat one short message, do not m
 - Cost: aim under 4% of a week each. The week's allowance starts again today at 17:00 UTC with most of it unspent, so work done before then costs Sam least;
   the five-hour allowance (starts again 16:30 UTC) is shared by every chat, so no idle loops and no helper chats.
 - No finish.py or whole-film render here (the model guard sends those to a Sonnet chat).
-- When your line in `notes/next-jobs.md` is DONE and the other three are too, you open the next job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
+- When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand
-- Opened 24 Dec from the check audit's chat (session_01J1JB7YvGtmrAfpvJqe5QM7). Nothing done yet.
+- **Measured and written up (24 Dec, chat session_01J1JB7YtgtiVi8q4Yopo2ML).** Nothing in how chats behave has changed yet: the hook edit was refused, see "Waiting".
+- **Done:** `source/stepcost.py` no longer counts the app's own copies of tool answers as "our hooks" (on this chat 12.8% before, 0.2% after; its test passes). Older ledger rows keep the
+  high figure: their transcripts are gone.
+- **Waiting, 1: the hook edit.** The permission check refused a change to `.claude/hooks` (Self-Modification). The whole change is `notes/patches/pause-cost-hooks.patch`, NOT applied; it
+  passes the guard's own test on a copy. It does three things: the right prices in costwatch.py; nothing about cost or length is shown to Sam any more (his 26 Nov rule); a chat opened by
+  another is told not to message its opener when done (chainguard.py `opening`), unless the opener asks for something back. Apply it only on Sam's yes.
+- **Waiting, 2: Sam's Y or N** to letting a long chat finish a short job on its own problem (rule 85 makes it hand over). Y: `SAME_PROBLEM_HERE = True` in the patched costwatch.py, and the
+  sentence "Back after more than an hour ..." in the rulebook's "Fresh chats and the handover" changed to match.
+- **Waiting, 3: Sam's Y or N** to chats waking themselves while they wait for him. His rule today is "No scheduled check-ins unless I ask", and the permission check refused it in the test chat.
+- **When Sam has answered:** mark this job DONE in `notes/next-jobs.md`, then look at the other four lines named in `notes/trim-guides-job.md`; if all are DONE, this chat opens that job.
+- **Not done:** no live test of a scheduled wake or of compacting, so whether a wake buzzes his phone is not known. The week's allowance in dollars (366) was not re-checked.
+
+## What was measured (24 Dec)
+**Known, from Claude's documentation** (code.claude.com/docs: prompt-caching, costs, settings-reference; the claude-api skill): on a subscription the main conversation is kept for one hour, and
+every use starts the hour again. Opus 5.5/5.6, dollars a million: loading 8.00, re-reading 0.20 (40 times less), output 20. Changing the model loads everything again; changing the effort on these
+models does not. The app's own slimming of idle chats works only in chats running on a person's own machine, not in cloud chats like ours. Compacting a chat that has gone cold has to load it first.
+**The prices are right:** the app's bill for an Opus chat ($22.0529) and a Sonnet one ($0.1189) comes out of them to the cent.
+
+| Asked | Answer | From |
+|---|---|---|
+| How much goes on loading chats again | $110 of $1,513 since 2 Dec, 7.3% (all 510 recorded chats: 5.0%) | ledger `split`, joined to Sam's saved messages |
+| How often Sam comes back after about an hour or more | 130 times in 469 chats; middle gap 2.9 h; 51 under 2 h, 70 under 3 h, 105 under 8 h. Measured from his last message, so a little long | notes/ledger/sam |
+| Who caused it | $68 in 36 chats where he had been away; $42 in 27 chats where he had not | the same |
+| What woke the others | Opened three finished chats: four messages from chats they had opened, $3.17, $3.23, $3.54, $3.55 (3.7% of a week in one night). The other 24 chats were not opened: no record of the cause | list_events, `result` |
+| Coming back to an old chat | 0.22% of a week for each 100k of history: 200k 0.4%, 300k 0.7%, 450k 1.0%. Within the hour: about 0.01% to 0.03% a step | prices above |
+| A new chat, up to its first real work | middle $1.35, 0.37% of a week; half between 0.2% and 0.5%; 21 steps. The old chat's handover comes on top, and it still knows less | 213 Opus chats since 2 Dec |
+| When a new chat wins | once the reload is paid, a new chat is cheaper only after about 60 more steps at 250k, 40 at 300k, 30 at 370k, 20 at 450k | $1.35 / (history less 130k) x 0.20 |
+| Does a wake keep the history | Yes: Patriot Christmas chat 10 loaded 496k at 08:05, was woken at 08:46 for $0.23, and at 09:10, 65 minutes after loading, still had all of it | list_events, `result` |
+| Would waking itself pay | Chats not handed over: 34% were come back to. Two wakes each would have cost $12 and saved $44: $31 net, 2% of the spend. Chats already handed over: $10 net. An estimate from old gaps, not a trial | /tmp simulation over the same records |
+| What fills a long chat (174 over 200k) | thinking 17%, writing code 15%, start-up reading 13%, reading kit code 8%, commands 7%, pictures 6%, loading again 5.5%, notes 4%. Our own hooks showed 6.5%, which was the counting fault above | ledger `split` |
+
+**In plain words:** the same problem goes back to its old chat, whenever that is; a different job gets a new chat. The pause itself is the smaller half of the story: finished chats being woken is the waste.
