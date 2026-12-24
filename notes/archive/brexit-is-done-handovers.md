@@ -57,7 +57,7 @@
   interview room, Kemi's building site under a grey sky, Blair's oak-panelled room), the wolves (a new animal: the
   kit catalogue first), the background action, the blood plan (Q2, still waiting for Sam's Y), the estimate and the
   shot board. It never edits people.py, body.py, views.py, castsheet.py or story/brexit-is-done-people.txt (chat 4's),
-  writes its notes in notes/brexit-is-done-sets.md, and pushes only to its own branch; chat 4 merges both onto the
+  writes its notes in notes/archive/brexit-is-done-sets.md, and pushes only to its own branch; chat 4 merges both onto the
   main line once its checks pass.
 - **Kemi's photos (chat 4, 23:52):** one try per source, none full length: Wikimedia (refused: too many requests),
   BTA's AP gallery (pictures load by script), news pictures (Irish News/PA at the lectern, waist up; GB News a face),
@@ -87,7 +87,7 @@
 - **Done (chat 6):** Kemi's own build `straight`, measured from Sam's 3 photos (notes/learn/kemi-build/measure.py; sheet notes/learn/kemi-build/measure-v1.jpg: bust 0.76, waist 0.74, hip 0.85 of the shoulders, drawn the same; May keeps 'female', approved by Sam). Cast-sheet build check (shape in 4 views, likeness to each woman's photos, the blind judge's record), wired into handover end; catches both n5 and note 7, passes Lucia and Blair (kittest `womens_builds`). Change 2 started: a woman's neckline (wide, shallow, blouse collar out, small lapels), front and three-quarter.
 - **Blind judge, 2 rounds (notes/judge/brexit-is-done-cast.json):** Blair man in all 4 views. Round 2 (after the turned edges took the side's bust and seat, views TURNED_SIDE): May woman in all 4 (front, back 5; turned, seated 3). Kemi still fails: woman only 2 front and back ("could also be a man in a plain jacket"), MAN turned (2) and seated (3): "straight body, no waist".
 - **Next (chat 7, Opus high: new build):** Kemi reads as a woman in every view WITHOUT changing her measured widths (handover end refuses until then: the judge's STOP lines). What is left to learn: her photos show a woman's straight build reads by clothes and posture (her blazer ends at the hip, the dress shows under it; her arms hang clear of the waist): try learn.md items 4-5 (arms, a jacket ending at the hip, the hi-vis shaped as in badenoch-hardhat-sam.jpg) and the seated torso; redraw (judge.py), a FRESH judge each round, save the record; then cast sheet v3; push the main line once end is clean.
-- **Sets (chat 5, notes/brexit-is-done-sets.md):** three places built, wolves catalogued; it opens the wolves build chat once Sam answers.
+- **Sets (chat 5, notes/archive/brexit-is-done-sets.md):** three places built, wolves catalogued; it opens the wolves build chat once Sam answers.
 - **Needs Sam:** Q2 blood, Q8 the four hardest moves, Q9 estimates (all asked by the sets chat).
 - **Read:** `guides/job-packs.md` Build; notes/learn/womans-build/learn.md "What matters"; this section.
 - **Open rule requests:** none.
@@ -126,9 +126,9 @@
 - **Rules that bite next:** S12 (women's bodies, `castsheet.py build`), 41 (hands on the steel bars), 74 (each wolf's beats).
 - **Done (chat 7):** the cast approved (notes/learn/kemi-build/cast-v3.jpg): Kemi on her measured build, a woman in every view (front and back to three blind judges, turned and seated by Sam's eye); notes 8 (camel toe), 10 (fleshy teeth), 11 (smile spike) fixed, each with a check catching Sam's picture (castsheet crotch_faults, teeth_faults, mouth_spike_faults); three fresh judges a round (JUDGES); all 139 kit tests passed (finished films unchanged).
 - **Known faults, before May's shot:** May turned: the bust bump reads pointed (views.TURNED_BUST female 28 at 140, SD 42: wider and softer; her shot is turned); Kemi turned: the hi-vis yoke's inner corner hangs as a tab under the near braid (people_parts.workwear_torso); 7 closed curves through one point twice in facehouse hair (lines 987, 1042, 1056, 1156, 1385, 1570, 1639, 1651): look for spikes at full size. Any drawing change makes the judge record stale: three fresh judges again (Sam's Y covers only this drawing).
-- **Next (chat 9, Opus high: the board and shots, new moves):** the known faults above, then the shots in film order (May, then Kemi with the site action, then Blair), per notes/brexit-is-done-sets.md (shot table, background action, the wolves kit).
+- **Next (chat 9, Opus high: the board and shots, new moves):** the known faults above, then the shots in film order (May, then Kemi with the site action, then Blair), per notes/archive/brexit-is-done-sets.md (shot table, background action, the wolves kit).
 - **Needs Sam:** nothing (his eye on the wolves sheet: any note goes to the sets chain).
-- **Read:** `guides/job-packs.md` Build; notes/brexit-is-done-sets.md "Where things stand" and the shot table; this section.
+- **Read:** `guides/job-packs.md` Build; notes/archive/brexit-is-done-sets.md "Where things stand" and the shot table; this section.
 - **Open rule requests:** none.
 - **For Claude:** views WOMAN_LEG*/TURNED_BUST(_Y)/_seat_into_thighs; body.trouser_seat; people `jacket 440`, `arms 24`; sitting.spec_upright women's branch; castsheet crotch_/teeth_/mouth_spike_faults, JUDGES, judge record `sam_ok`; faces.house_mouth grin; wolf.py (pose, shadow, draw).
 
@@ -140,9 +140,9 @@
 - **Rules that bite next:** 41 (hands on the steel bars), 74 (each wolf's beats), 5 (feet on boards, struck wolves react).
 - **Done (chat 9):** the three known cast faults fixed: May's turned bust rounder (views.TURNED_BUST female 27, SD 52 at 145); Kemi's hi-vis side strip runs into the waist band (no tab under the braid; front shows orange sides, Added line told to Sam); hair and hat outlines through each point once (Kemi's turned hat nub gone) with check castsheet.hair_spike_faults (catches the old drawing; wired into build and handover end). Two rounds of three fresh blind judges (record v6b): May woman in all 4; Kemi 3/4 and seated 3; Kemi front 2 (Sam's Y on the same drawing), back 2 (Sam: move on from the characters).
 - **Sam, 24 Nov (92% of the week used):** "We might have to move on from the characters now, please, as we are running out of space to complete the film!" No more character work: shots only.
-- **Next (chat 10, Opus high: the board and shots, new moves):** write source/brexit_is_done.py (copy milburn.py's frame route: people.load, scale_at, person(), places.picture lines from story/brexit-is-done-places.txt), shots in film order (May, then Kemi with the site action, then Blair) per notes/brexit-is-done-sets.md shot table; `rough.py board` once May's shot draws.
+- **Next (chat 10, Opus high: the board and shots, new moves):** write source/brexit_is_done.py (copy milburn.py's frame route: people.load, scale_at, person(), places.picture lines from story/brexit-is-done-places.txt), shots in film order (May, then Kemi with the site action, then Blair) per notes/archive/brexit-is-done-sets.md shot table; `rough.py board` once May's shot draws.
 - **Needs Sam:** nothing now; the chain is paused at the budget stop (92%).
-- **Read:** `guides/job-packs.md` Build; notes/brexit-is-done-sets.md shot table and background action; milburn.py MAP and lines 130-150.
+- **Read:** `guides/job-packs.md` Build; notes/archive/brexit-is-done-sets.md shot table and background action; milburn.py MAP and lines 130-150.
 - **Open rule requests:** none.
 - **For Claude:** views.TURNED_BUST(_Y,_SD per build); people_parts.workwear_torso `yl`; facehouse.curve (dedupes) over _curve; castsheet.hair_spike_faults(raw=True for the old); judge record sam_ok kemi front/back.
 
@@ -155,7 +155,7 @@
 - **Done (chat 10):** source/brexit_is_done.py (milburn's frame route; MAP at the top): shot 1 draws: May seated turned screen-left in the slatted room, lens 1450 (wider than the 1800 plan, note 9), her chair shown (the tall frame shows her lap), a dark floor (Added). Board for shot 1 (story/brexit-is-done-board.txt) sent to Sam and recorded. Fixed in the film's code: the drawing scale set before the room paints (frame 1 lost the floor).
 - **Next:** on Sam's Y to shot 1's board: Opus high: shot 2 (Kemi in May's place and size, the site, items 6-9 by the background-action table), its board row, then shot 3; May's gestures and lips (moves file) before the animatic. On a note: fix the drawing, never the camera he approved.
 - **Needs Sam:** Y or N to shot 1's board (framing, the chair and floor showing).
-- **Read:** `guides/job-packs.md` Build; notes/brexit-is-done-sets.md shot table and background action; brexit_is_done.py MAP.
+- **Read:** `guides/job-packs.md` Build; notes/archive/brexit-is-done-sets.md shot table and background action; brexit_is_done.py MAP.
 - **Open rule requests:** none.
 - **For Claude:** seated(img, who, L, X, d, t, yaw, pose, chair) draws anyone seated through a LevelCam; shot numbers live in dicts (MAY) because the board reads every upper-case number as a beat; board --shots 1 until shot 2 draws (picture raises NotImplementedError past 7.5 s).
 
@@ -168,7 +168,7 @@
 - **Done (chat 10):** source/brexit_is_done.py draws all three shots (people placed and matched, places from the places file; Kemi's concrete frame moved back to 26 m so the grey sky shows; Blair's doors open on shot time). Board of all three sent to Sam and recorded. Sam's note 12 (seated knees, no bottom): a kit stopgap (views.knee_cap, views.seat_bottom), check castsheet.seated_faults, reserve job R7.
 - **Next (Opus high: new moves):** shot 2's background action by the sets file's table (wolf.py kit; workers through standing(); dust and blood as approved), then shot 3's chase and the lunge, then the moves file (May's gestures, lips on stand-in timing, eyes off-frame left for all three: the `look` channel), then the Sonnet chat for the animatic (finish.py with the Hook Text and sign-off). Sam asked for the animatic next: no more boards unless he asks. The JUDGE stop is skipped by Sam's Override (24 Nov) until R7.
 - **Needs Sam:** his eye on the board (any note to the next chat); nothing blocks.
-- **Read:** `guides/job-packs.md` Build; notes/brexit-is-done-sets.md background action; wolf.py catalogue line; brexit_is_done.py MAP.
+- **Read:** `guides/job-packs.md` Build; notes/archive/brexit-is-done-sets.md background action; wolf.py catalogue line; brexit_is_done.py MAP.
 - **Open rule requests:** none.
 - **For Claude:** rerun `python3 source/kittests.py` first (chat 10's full run was stopped mid-way; people_from_a_description passes after the SEAT_DROP name clash was fixed: the new constants are BOTTOM_*); shots' numbers live in dicts (MAY, KEMI, BLAIR) because the board reads upper-case numbers as beats; places.LevelCam.of(desc, view).
 
@@ -181,7 +181,7 @@
 - **Done (chat 11):** shot 2's whole background action by the sets table (source/brexit_is_done_action.py): W1 digs, Wa/Wb leap from the left, knock him down (lying.fall), feed out of step, his hat flies and rolls, the shovel falls flat, scraps, drops that land and soak, a pool; W2 sprints the 9.6 m lift and leaps out of frame left, Wc/Wd chase, skid, snarl, turn, pace back; W3-W5 jab tubes, We/Wf lunge and flinch, Wg circles, W5's swing stops on a standard; Wh sits, Wi paws (grooves stay), Wj/Wk walk across in hats and vests. Shared: places.paint_with (actors among pieces far to near), crowd `hats: hardhat` (people_hats.hardhat), figure.SIDE_ON (a side-on arm is read as side-on). Kit tests: all pass (womens_builds and kit_people_never_generic rerun alone after the mid-run edit).
 - **Next (Opus high: new moves):** shot 3's chase and the lunge (room_actors in the action file: the four guests through the doors at 0.4, the tray, Wl-Wo after them, Wp's leap from frame right cut at 9.4 s; guests are crowd `guest` 0-3), then the moves file (May's gestures, lips on stand-in timing, all three looking off-frame left: the `look` channel), then the Sonnet chat for the animatic (finish.py, Hook Text, sign-off). No more boards unless Sam asks.
 - **Needs Sam:** nothing blocks.
-- **Read:** `guides/job-packs.md` Build; notes/brexit-is-done-sets.md background action (shot 3 table); brexit_is_done_action.py MAP; wolf.py catalogue line.
+- **Read:** `guides/job-packs.md` Build; notes/archive/brexit-is-done-sets.md background action (shot 3 table); brexit_is_done_action.py MAP; wolf.py catalogue line.
 - **Open rule requests:** none.
 - **For Claude:** views.person's returned points are person units from the neck base, unmirrored (action file's `_screen` turns them to pixels; move to shared: views); the site's outer scaffold seed went 3 -> 13 so no barrier hides the bar fight (dressing only); overrides.log recorded chat 10's prompt to this chat as "sam" because it quoted Sam's Override: source/override.py should count only Sam's own typed messages (move to shared fix, next chat checks it first).
 
@@ -415,7 +415,7 @@ into `ledger.py estimate Open Wounds (working name) PCT --stages "cast 2, sets 2
 ## Where things stand (R7 chat 15, 26 Nov, session_01U3pKR2jCSbFoPHuV4dYE3T; Sam: "These fixes were built specifically for Open Wounds ... Implement.")
 Rules that bite next: 91 (Learn-First: quote it and what must be learned before each unproven pose), 87, 59 (render lock).
 Done: R7's seated body tool (mode 'body': the 3D body under the posted outfit) proven on May, Kemi, Blair sitting upright on the
-office chair (notes/r7.md; sheets notes/learn/pose-kit/*-r7c15-before-after.jpg). Rule 91's list for this film is the section above.
+office chair (notes/archive/r7.md; sheets notes/learn/pose-kit/*-r7c15-before-after.jpg). Rule 91's list for this film is the section above.
 Next: chat 27, Opus medium (building from a clear plan): (1) switch Open Wounds' seated people to mode 'body' (people.BEFORE_SEATED /
 seat_r7, sheet_solid's spec: seat_solid='body', turned_curves 0, turned_bust 0.6); update kittest seated_r7_switch (Open Wounds now
 on, by Sam's word, 26 Nov) and re-run it plus the ten R7 kittests (seated_r7_switch, short_top_hem, shoe_shapes, legs_apart_spread,
@@ -424,7 +424,7 @@ jacket_triangle, turned_curves, jacket_under_hem, leg_tone, back_clip, stray_ink
 "leaning while seated"; (3) Blair's armchair: rule 91, "sitting other seats": reference photo, a sheet of Blair in mode 'body' on
 the armchair beside the posted look, checks, before his shot switches; (4) background people (runners, the torn worker, men with
 bars) stay on the house drawing (standing/running/arms not proven). Send clips and sheet; then the animatic (Sonnet).
-Needs Sam: nothing until the clips and sheet. Read: guides/pose-kits.md; this section, rule 91's above; notes/r7.md Where things stand.
+Needs Sam: nothing until the clips and sheet. Read: guides/pose-kits.md; this section, rule 91's above; notes/archive/r7.md Where things stand.
 Open rule requests: none. GTA branches (gta-v5-sound-draft, gta-chat46-build, dreamy-fermi-vkhutz, gta-chat31): GTA's, left.
 Locked by Sam: the script, who is where, every background action, the three places' briefs, the cut on the lunge; film order; all
 three in May's place and size; the cast; every camera and framing (seated legs OFF lifted by Sam, 26 Nov). For Claude: sheet_solid.tile shows the spec; solid_seat.LAST per drawing; body.SEAT_BACK_CORNER test flag.

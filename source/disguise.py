@@ -13,7 +13,7 @@
   The head pieces live with the balaclava (facehouse_d): `niqab` (black face veil), `kufi` (white knitted prayer cap).
   dress(sp, j, kit) . puts a kit dict on a person (keys: life, puffer, hood, blanket, beads, niqab, kufi)
   The test sheet (each piece on a grey person, five turns) lives with the film that first used it:
-  python3 source/patriots5_cast.py disguise OUT.jpg (freeze rule: a kit file never loads a film's file).
+  patriots5_cast.py, in the history since 24 Dec (guides/kit-catalogue.md, "Things in finished films").
 No writing anywhere (Sam). The joke targets the fascists, never Muslims or migrants (Sam).
 """
 import math

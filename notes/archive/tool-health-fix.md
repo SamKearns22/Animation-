@@ -77,7 +77,7 @@ Tool health on 7 Dec 10:31: 15 of 16 working; the 16th (saving) is only this cha
   Kittest limits_keep_faults_and_reach (limits_cut_chat39_printouts and tool_health_report updated).
 - 8 DWP'd's final is in the finished-films list; bookmarks pushed.
 Health check misses from before 7 Dec are named, not counted (toolhealth.FIX_DATE): their records cannot be mended.
-Sam, 7 Dec (mid-job): "Once the fixes are done, switch back to the film." Next: Coplifting (notes/coplifting.md).
+Sam, 7 Dec (mid-job): "Once the fixes are done, switch back to the film." Next: Coplifting (notes/archive/coplifting.md).
 
 ## Not kit (new files that are tools or this film's one-off pieces)
 

@@ -44,7 +44,7 @@
      people kit, the code finder in one week). Then ONE message to Sam with all three, top two each.
 - **Needs Sam:** nothing until B's message.
 - **Read:** this section; for A, rule 85 row and costwatch.py's MAP; for B, `guides/proposal-route/` and the files named.
-- **Open rule requests:** none unwritten (1 written by chat A). Branches named (not merged, waiting on Sam, as in notes/proposal-route.md): claude/blessed-c2-mics-wip, claude/audit-honest-checker.
+- **Open rule requests:** none unwritten (1 written by chat A). Branches named (not merged, waiting on Sam, as in notes/archive/proposal-route.md): claude/blessed-c2-mics-wip, claude/audit-honest-checker.
 - **Settled:** handover check's UNROUTED line (07:54): that ask was later put through the route (verdict recorded).
 - **For Claude:** stepcost kinds in ledger rows (`kinds`); show log `notes/logs/*-show.log`; get_session
   configured_model vs last_served_model for the model check.
@@ -63,7 +63,7 @@
 - **Needs Sam:** after that message, his numbers on the three. Also: a helper published its notes by mistake as a
   private page only Sam can see (claude.ai/artifact/BsPpuixgT8nQZy6h2LvMnn): ask Y/N to delete (Y recommended).
 - **Read:** this section; `guides/proposal-route/` only if a step fails.
-- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/proposal-route.md):
+- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/archive/proposal-route.md):
   claude/blessed-c2-mics-wip, claude/audit-honest-checker.
 - **Found here:** Sam's message log has saved nothing since 16 Nov (helper A: 19:02); its error output is thrown
   away. It is in the early-warning facts; not fixed (no building in job B).
@@ -80,7 +80,7 @@
 - **Needs Sam:** Q1 model-switch (1/2), Q2 finder-use (1/2), Q3 early-warning (1/2), Q4 order, Q5 delete page
   claude.ai/artifact/BsPpuixgT8nQZy6h2LvMnn (Y/N).
 - **Read:** this section; `guides/proposal-route/` only if a step fails.
-- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/proposal-route.md):
+- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/archive/proposal-route.md):
   claude/blessed-c2-mics-wip, claude/audit-honest-checker.
 - **Found earlier:** Sam's message log has saved nothing since 16 Nov; its error output is thrown away (in early-warning).
 - **For Claude:** proposals notes/proposals/{model-switch,finder-use,early-warning}.md; verdicts recorded.
@@ -93,7 +93,7 @@
   systems). Kittest each; "Added/Lost" per piece in the message. Fix the message-log save fault early.
 - **Needs Sam:** Y/N delete the stray page (re-ask once in the next message).
 - **Read:** "Sam's answers" and this section; the three proposal files; `guides/proposal-route/` only if a step fails.
-- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/proposal-route.md):
+- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/archive/proposal-route.md):
   claude/blessed-c2-mics-wip, claude/audit-honest-checker.
 - **For Claude:** proposals notes/proposals/{model-switch,finder-use,early-warning}.md; handover.py MODEL flag,
   .claude/hooks/costwatch.py fam(); settings.json has no PreToolUse hook yet.

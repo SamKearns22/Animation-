@@ -1,6 +1,6 @@
 # Building blocks, job B: faces (step 3)
 (Tool job, process cost: `ledger.py appcost blocks-faces COST_USD --stage process`. One of three side-by-side jobs of the building-blocks trial.
-The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: read it first, it is one page.)
+The whole trial, Sam's words and the finish are in `notes/archive/building-blocks.md`: read it first, it is one page.)
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
@@ -8,7 +8,7 @@ The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: r
 - **Done, 23 Dec:** the house finish and six new heads, passed by Sam (below).
 - **Next:** the human body kit, notes/body-kit.md (Sam, 23 Dec). Its stage 1: join the heads to the bodies, tidy hair ends, a kittest, then one real cast.
 - **Needs Sam:** nothing. Sam said "complete all work without stopping": make each choice, write it under Choices, go on.
-- **Read:** notes/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/archive/audit-22-dec.md, the faces evidence only.
+- **Read:** notes/archive/building-blocks.md; guides/job-packs.md "A tool job"; the brief below. notes/archive/audit-22-dec.md, the faces evidence only.
 - **Open rule requests:** none
 - **For Claude:** facehouse*.py, likeness.py, facepick.py, wikifetch.py, whophotos.py, turnhead.py, hair3d.py, beardkit.py; new code in source/blocks_face.py
 

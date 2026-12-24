@@ -1,4 +1,4 @@
-# R16 start-up trim: finished notes (moved from notes/r16-startup-trim.md)
+# R16 start-up trim: finished notes (moved from notes/archive/r16-startup-trim.md)
 
 
 ## 1. What a chat reads before its first step (this chat, 29 Nov: 98,070 tokens, exact, from its own record)

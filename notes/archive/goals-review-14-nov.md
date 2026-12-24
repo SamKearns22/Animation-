@@ -1,6 +1,6 @@
 # Goals review, 14 Nov (did the 13 Nov goals land?)
 
-Sources: CLAUDE.md Statement 1, `notes/overnight-run.md`, `notes/ranking-list.md`, `notes/morning-report.md`,
+Sources: CLAUDE.md Statement 1, `notes/overnight-run.md`, `notes/ranking-list.md`, `notes/archive/morning-report.md`,
 `notes/critic-bench.tsv`, the ledger, git log since 13 Nov, and the app's own cost for every job chat (get_session
 usage, read 14 Nov ~21:05 UTC; WEEK_USD 171, so 1% = $1.71). Nothing in a tool or rule was changed by this review.
 

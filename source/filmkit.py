@@ -46,7 +46,7 @@ wrong place). These look at the RESULT instead, so they catch faults nobody thou
   eyeline / check_eyelines   everyone looks at whoever they fight or talk to.
   voice_balance      the voice sits clearly above crowd, music and effects wherever someone speaks.
   title_clear        the title never covers a character (face, body or clothes).
-  sound_questions    things in the sound that are usually mistakes but may be meant (deep wind rumble, dead silence,
+  sound_questions    things in the sound that are usually mistakes but may be meant (deep wind rumble,
                      a jump in volume at a cut): asked, never fixed without Sam.
   onset / place      a sound effect is placed by the moment its sound really starts, not by the start of its file.
   shifts / glance    idle life as held poses with quick shifts (never a looping sway); eyes that jump, never glide.
@@ -493,12 +493,12 @@ def _rms_db(x):
     return 20 * math.log10(float(np.sqrt(np.mean(x ** 2))) + 1e-12)
 
 
-def sound_questions(stems, sr, cuts=(), start=0.0, end=None):
+def sound_questions(stems, sr, cuts=(), end=None):
     """Things in the sound that are usually mistakes but may be meant, as QUESTIONS for Sam (never fixed without him):
       deep rumble   a sound whose energy is mostly below 100 Hz (wind in an outdoor recording);
-      dead silence  0.3 s or more of total digital silence inside the film;
       jumps         the volume leaps or drops by 12 dB or more across a cut.
-    stems: {name: samples} (each sound, and 'mix' for the whole); cuts: the cut times in seconds."""
+    stems: {name: samples} (each sound, and 'mix' for the whole); cuts: the cut times in seconds; end is not used
+    any more (films pass it). Silence is never asked about: Sam ended room tone, silence stays silent (10 Dec)."""
     from scipy.signal import butter, sosfilt
     out = []
     lo = butter(4, 100, 'low', fs=sr, output='sos')
@@ -510,14 +510,6 @@ def sound_questions(stems, sr, cuts=(), start=0.0, end=None):
             out.append(f'{name}: {share:.0%} of it is deep rumble below 100 Hz (wind?). Cut it, or keep it if meant?')
     mix = stems.get('mix')
     if mix is not None:
-        e = int((end if end is not None else len(mix) / sr) * sr)
-        win = int(0.05 * sr)
-        run = 0
-        for i in range(int(start * sr), e - win, win):
-            run = run + 1 if np.max(np.abs(mix[i:i + win])) < 1e-4 else 0
-            if run * 0.05 >= 0.3:
-                out.append(f'dead silence at {i / sr - 0.25:.2f} s. A faint bed of room sound under it, or is it meant?')
-                break
         for c in cuts:
             a, b = int((c - 0.15) * sr), int((c + 0.15) * sr)
             if a < 0 or b > len(mix):

@@ -27,5 +27,5 @@
 - Played as recorded; captions follow what was said. Silences may be shortened, never the words.
 
 ## Stage 5: the final and the film's end
-- One final render; the busiest frame, the widest caption and the Hook Text looked at with the safe area drawn on. Sent in the chat, saved in `animations/`, `story/status.md` updated.
+- One final render; the busiest frame, the widest caption and the Hook Text looked at with the safe area drawn on. Sent in the chat, saved in `animations/`, the film's notes saying what is next (`story/status.md` follows them by itself).
 - Then the notes pass (rule 30): every note of the film sorted FAULT / CHOICE / ASK, each fault with the tool, step or guide that let it happen and the change to it drafted, as one numbered Y/N message with any other lessons.

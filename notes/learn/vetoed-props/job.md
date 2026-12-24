@@ -5,7 +5,7 @@
 Grey practice clips (rule 86, guides/pose-kits.md "arms beyond the lap"): no film checks, no critique, sent as made.
 Results stay in this folder; each passed move gets a kit-catalogue row so the Vetoed build chat can use it.
 
-The film (notes/vetoed.md, notes/vetoed-beats.md): Trump stands behind the Resolute desk, seen STRAIGHT ON (camera
+The film (notes/archive/vetoed.md, notes/archive/vetoed-beats.md): Trump stands behind the Resolute desk, seen STRAIGHT ON (camera
 facing him across the desk), eyes always up on the aide standing to the right. Each move is done without looking down.
 
 1. Axe: walks in from the left holding an axe in both hands; three heaving, feeble overhead chops down onto the desk

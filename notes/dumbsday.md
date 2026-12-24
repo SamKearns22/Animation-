@@ -5,6 +5,7 @@ given by Sam, 18 Dec 2026 (the release day of Avengers: Doomsday; the film is be
 The satire: the Avengers blame Doom for making everything look like shit; Doom insists that's not his plan.
 
 ## Where things stand (the ONE handover, 15 lines at most)
+- **CLOSED:** Dumbsday V2 (notes/dumbsday-v2.md) took this version's place; its saved copy is freeze/dumbsday.
 - **Fix-check chat (21 Dec, Opus, session_01J1JB7XNhZoeeZxz778SvwW; Sam: "design a tool for checking your fixes before you send them to me. If the problem is still picked up on, it's not fixed"; "This tool needs to apply to all visual checking in our films").** Built `source/fixcheck.py` (rule 105): each note a detector that must find the fault in the video Sam saw, then PASS before/after on every drawing of its range; `finish.py` and the send gate print `fix check: PASS/FAIL`. Notes: rogers-chin (proved on final3), thor-beard-edge (proved on animatic 6). Kit test `beard_reaches_the_edge`.
 - **Beard fix (all films, tipped solid head):** facehouse_b.beard_base + rim lay the beard's edge on the head's own outline (outline_run), sideburn up under the hair; the old ink line across Rogers' beard gone. Re-rendered: 0-6.5, 12.25-20.4167, 46.9167-57.8333 (Sam Wilson's close-up shows Thor), 62.8333-68.3333, coaster 72.4167-77.4167 (both ride); spliced on final3 -> final4 (see the last line).
 - **Not merged into this render:** main line's Commons build 15 (side-on jaw, hair tipping with a nod) came in during the render; merged after, so dumbsday's next render will include it.
