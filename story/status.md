@@ -1,6 +1,6 @@
-The Patriot Christmas Special: the leap and the shoving are drawn in flat 2D and sent to Sam (chat 5, 23 Dec).
-Needs Sam: Y or notes on the two clips; his voice recordings, which set the animatic's timing.
-Next (Opus, high): the black fabric falling open, then the real coat photos, then the animatic.
+The Patriot Christmas Special: every voice is in and animatic 6 made with them (24 Dec).
+Needs Sam: nothing (Santa's "oof" has no recording).
+Next (Sonnet, low): the final, asked for by Sam 24 Dec with the Patriot's lines.
 
 Human body kit (Sam, 23 Dec): all seven practice people are now flat drawings, front, side and back; next the inner arm line (his second note), then the clip of all seven (notes/body-kit.md).
 Next: chat 2 (Opus, high) makes the small mends, then one sheet and clip to Sam.
