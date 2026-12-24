@@ -1,0 +1,192 @@
+# Notes for patriots-2-new: The Patriots 2, built again from nothing (one file, numbered; mark each done as it is fixed)
+
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 104 and 3 (clothes, props and places beside real photos), 96 (everybody acts), 102 (moves worked out in metres)
+- **Chat count: chat 1 of 8. Animatic rounds used: 0 of 3.**
+- **Done:**
+- **Next:** build the clothes, then the places, then the plan (Build, Opus, high)
+- **Needs Sam:** nothing, and never ask before the final
+- **Read:** (which sections of which guide; nothing else)
+- **Lost / Added:** (what fixes took away, what I added)
+- **Open rule requests:** (or "none")
+- **For Claude:** (code names, files, commands; the film's `MAP` is in its first lines)
+
+## Sam's order (24 Dec, his words)
+"Treat this content as brand new and rebuild the film from beginning to Final using all the tools kits and processes we use now. The test is to see what you produce with our improved project. Do not contact me or halt for any reason until you have a final film. This means it must be produced within eight chats. You will be permitted three rounds of animatics, review and critique before the final."
+Then: "Good luck." and "If you happen to run out of usage before completion, it resets at 4:01am."
+**So every chat on this film:** never asks Sam, never stops for a yes, sends him nothing until the final is done. His message is the yes to the beat sheet, cast, board, animatics and the final render. At most 8 chats (this page counts them) and 3 rounds of animatic. The checks and the handover still run; nothing about them goes to him before the final message.
+**What we use from before:** the script (`prompts/patriots-2.md`) and his nine recordings (`source/audio/patriots2-*.m4a`). Never the old film's code or pictures (`animations/the-patriots-2-vertical.mp4` stays untouched). The new film: `animations/patriots-2-new-vertical.mp4`.
+**Branches on 24 Dec not merged, on purpose:** claude/serene-brahmagupta-cpma9x (the Commons chat, still working, pushes itself), claude/dumbsday-v2-final (kept apart until Dumbsday V2 is posted), claude/commons-build-9 (Commons test scene, its own job).
+
+## What he says on the recordings (heard 24 Dec; the subtitles follow these, not the script)
+| line | file | words as spoken | speech, seconds in the file |
+|---|---|---|---|
+| 1 | patriots2-protester-1 | Dear RNLI, as a British patriot, I have the deepest respect for your work saving lives at sea. However, I have some concerns. | 0.6-11.4 |
+| 2 | patriots2-protester-2 | I recognise the courage and resilience your people require to do what they do. | 0.4-5.7 |
+| 3 | patriots2-protester-3 | What you fail to consider is that some of the so-called 'people' you go to rescue are those who I personally don't like. | 0.3-8.6 |
+| 4 | patriots2-protester-4 | The lot of you are, on reflection, traitors. Consider this the start of a lengthy campaign of harassment in which I shall- | 0.5-9.0 |
+| 4b | patriots2-protester-choke | (strangled noise; no subtitle) | whole |
+| 5 | patriots2-paramedic-1 | He's treating us like a bloody taxi service. | 0.7-3.4 |
+| 6 | patriots2-paramedic-2 | We believe it's a heart attack, Doctor. | 0.9-2.9 |
+| 7 | patriots2-doctor-1 | This is an urgent situation. This man's life is clearly in serious danger. Unfortunately, I just don't like him personally. Shall we go get lunch? | 1.9-10.7 |
+| 7b | patriots2-protester-gurgle | (unhappy gurgle; no subtitle) | whole |
+Long pauses may be closed up, never the words. The first film ran 59.8 s with its first laugh at 23 s and lost people there: aim for about 48 s.
+
+## Decisions (made for him, 24 Dec; the final message names 1 and 2)
+1. No title card and no Hook Text: his newer rules (no title by default; the Hook Text is his to give) replace the script's title line.
+2. The insert of his fingers on the keys IS in: the script recommends it and it breaks the 11 s opening.
+3. The Patriot keeps the balaclava on throughout, oxygen mask over the mouth hole.
+4. Sound effects are in, only the ones the script names (list below).
+5. Three drawings, no three-quarter (rule 38): shot 1 sees him side on at the desk (screen on the right), pushing in from the room's upper left; shot 4 is straight on from the screen.
+
+## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
+KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
+"NEW prop, drawn in MODULE.function, ...". "Real size; drawn at": its kind in source/sizes.py (add it after looking it up) and the size it is drawn at, or "1x"; "-" if not a prop. Another size than life needs Sam's own words in the cell.
+Eyelines, holds, every sound effect and every bleeped word are listed under the table. No prices (Sam, 23 Dec).
+
+| thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
+|---|---|---|---|---|
+|   |   |   |   |   |
+
+Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+
+## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
+| # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
+|---|------|------|
+| 1 | His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow |  |
+| 2 | On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands |  |
+| 3 | Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second |  |
+| 4 | He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken) |  |
+| 5 | Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in |  |
+| 6 | The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge |  |
+| 7 | The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious |  |
+| 8 | The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere |  |
+| 9 | The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke |  |
+| 10 | A crew member reaches out a hand |  |
+| 11 | His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now |  |
+| 12 | In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk |  |
+| 13 | Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached |  |
+| 14 | A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement |  |
+| 15 | The ambulance: green and yellow checks and the word AMBULANCE |  |
+| 16 | He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign |  |
+| 17 | They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods |  |
+| 18 | Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting |  |
+| 19 | The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together |  |
+| 20 | The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally' |  |
+| 21 | Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away |  |
+| 22 | No gore, no death, nothing frightening |  |
+| 23 | Everyone has legs and feet; every background person has a clear action; props at real size |  |
+| 24 | Everything that matters inside the safe area (x 60-900, y 310-1500) |  |
+| 25 | No single shot longer than about 6-8 seconds, except the doctor's speech |  |
+| 26 | Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds |  |
+
+## References as checklists: what each photo shows, and whether ours matches (compare.py)
+| reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
+|---|------|------|
+| references/patriots-2-new/lifeboat-crew.jpg | navy hull with a thin red line under a white edge, sheer rising to a sharp bow; orange wheelhouse with a sloped front and 4 dark windows a side; orange upright at the back with a mast, two aerials; grey rails all round; crew stand at the back of the roof |  |
+| references/patriots-2-new/lifeboat-plan.jpg | 13.6 m long, 4.5 m wide; grey deck; orange house on the middle and rear |  |
+| references/patriots-2-new/crew-1.jpg | yellow jacket, black high trousers, red life jacket with black straps and reflective strip, white round helmet |  |
+| references/patriots-2-new/dinghy-1.jpg, dinghy-2.jpg | long dark grey tubes, blunt upturned bow; people sat astride and along the tubes facing out and in; orange life jackets over dark coats and hoods |  |
+| references/patriots-2-new/ambulance-in-1.jpg | white walls, grey-green seats, long low window, cupboards along the top, stretcher along the wall, white pillow, black straps, yellow-green hi-vis hung up, clock |  |
+| references/patriots-2-new/ambulance-in-2.jpg | yellow back with red and yellow slanted stripes, open doors |  |
+| references/patriots-2-new/paramedics-1.jpg | bottle green short-sleeved shirt with a collar, breast pockets, green epaulettes, black belt, green cargo trousers, black boots |  |
+| references/patriots-2-new/bay-1.jpg, bay-2.jpg, bay-3.jpg | white walls with a thin orange rail, grey floor, blue curtain on a ceiling track, socket panel, sink with two dispensers, yellow lidded bins, monitor on an arm, trolley in the middle |  |
+| references/patriots-2-new/trolley-1.jpg, trolley-2.jpg | blue mattress in two parts, backrest raised, white frame, folding rails with 4-5 posts, 4 grey-tyred castors |  |
+| references/patriots-2-new/doctor-1.jpg | light blue V-neck scrubs, a chest pocket, dark blue stethoscope round the neck |  |
+| references/patriots-2-new/takeaway-1.jpg | foil trays with crimped rims and white card lids, clear plastic tub, round sauce pots with orange smears |  |
+
+## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
+| check | who | why | looked at full size (sheet, panel) |
+|---|---|---|---|
+
+## Notes
+Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
+- **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
+- **Line:** its line in guides/critique-checklist.md, or a new one.
+- **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.
+- **Critique saw it?** yes, no, or "no critique".
+
+| # | shot | time | note | line | tool that let it through | critique saw it? | status |
+|---|------|------|------|------|--------------------|------------------|--------|
+| 1 |      |      |      |      |                    |                  | open   |
+
+Decisions made (kept so a long session or a new session never has to rediscover them):
+- 
+
+Screenplay and title: given 24 Dec 2026 (the film's start)
+
+## Kit found at the start
+(kitfilm begin, 24 Dec: the empty list to fill by reading the catalogue)
+
+## What we have, can adapt, must build
+(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once. One row per person, garment, hair, place, prop, pose, move, group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from (replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 source/kitlist.py check FILM`, and `sam FILM` prints the list that goes to Sam with the script. No prices.)
+1. His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow
+2. On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands
+3. Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second
+4. He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken)
+5. Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in
+6. The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge
+7. The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious
+8. The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere
+9. The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke
+10. A crew member reaches out a hand
+11. His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now
+12. In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk
+13. Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached
+14. A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement
+15. The ambulance: green and yellow checks and the word AMBULANCE
+16. He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign
+17. They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods
+18. Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting
+19. The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together
+20. The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally'
+21. Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away
+22. No gore, no death, nothing frightening
+23. Everyone has legs and feet; every background person has a clear action; props at real size
+24. Everything that matters inside the safe area (x 60-900, y 310-1500)
+25. No single shot longer than about 6-8 seconds, except the doctor's speech
+26. Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds
+
+| brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
+|---|---|---|---|---|
+| 6 | The Patriot, balaclava, jacket, badges | HAVE | source/blocks_body.py CAST patriot | his own traced head; nothing |
+| 1,2,3 | his box room side on and front on | NEW | source/places_boxroom.py | dressed room (home) with desk, monitor side and back on, tubs, cans, single bed, flag-free posters; built from places_furniture pieces |
+| 1 | screen light in a dark room, one hard-edged shape | NEW | source/places_boxroom.py kind `screen light` | nearest: places_rooms night / moonbeam (soft); ours is flat |
+| 2 | foil and plastic curry tubs, cans upright and crushed | NEW | source/places_boxroom.py | ref takeaway-1; nearest: can (places_shop) |
+| 4,5 | typing hands in step with his words | ADAPT | blocks_poses arms 'keys', the plan's `hand` | keyed from words.times |
+| 7,8 | all-weather lifeboat, side on, navy and orange, no lettering | NEW | source/places_sea.py | refs lifeboat-crew, lifeboat-plan |
+| 7 | rough grey sea and low sky, flat | NEW | source/places_sea.py | nearest: seascape.py (dusk, painted) |
+| 7,8 | crew: yellow jacket, black salopettes, red life jacket, white helmet | NEW garment | source/blocks_uniforms.py | ref crew-1 |
+| 9 | grey inflatable | NEW | source/places_sea.py | refs dinghy-1, dinghy-2 |
+| 9 | twelve people, orange life jackets on most | ADAPT | blocks_folk.py faces + life jacket (NEW garment, blocks_uniforms.py) | sat low on the tubes; each his own move |
+| 10 | a hand reached out and taken | HAVE | plan `hand R: on B` | physical.py |
+| 12 | eyes cross; hand to chest; topple sideways out of frame front on | NEW move | source/blocks_topple.py | nearest: blocks_acts stumble (side only); falls job R24 is by another chat, take it if it is on the main line first |
+| 12 | a can rolls off the desk | NEW | film extra(t) | weight by numbers |
+| 13,16,19 | him lying on a trolley side on, mask and leads | ADAPT | blocks_acts lie_back on the trolley's top; mask NEW in places_medical.py | backrest up a little |
+| 13,15 | ambulance saloon | NEW | source/places_medical.py | refs ambulance-in-1, -2; the word AMBULANCE on the open door, checks along the wall |
+| 14 | two paramedics: green shirt, epaulettes, green trousers | NEW garment | source/blocks_uniforms.py | refs paramedics-1, -2 |
+| 16 | A&E doors that swing, sign | NEW | source/places_medical.py | nearest: double doors (places_parts) |
+| 16,17,19 | hospital bay: trolley, monitor, curtain, sink, bins | NEW | source/places_medical.py | refs bay-1, -2, -3, trolley-1, -2 |
+| 17 | doctor: blue scrubs, stethoscope, lanyard; nurses in tunics | NEW garment | source/blocks_uniforms.py | ref doctor-1 (clothes only; ours is white British, forties) |
+| 18 | everyone nods and walks off | HAVE | plan `nods`, `walks` |  |
+| 26 | the named sounds | NEW | source/patriots_2_new_sound.py from audiokit |  |
+
+## Methods for this film (read before planning)
+(methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
+- Hair (people: A (side); people: B (bob)): a real person's is traced with their head from their own photos, one shape every view is taken from: name the signature traits first, no skin where the photos show hair; an invented person's is one of the kit's cuts. One version to Sam, never three. Tool: blocks_face.py (references/faces/NAME/trace.py); blocks_folk.HAIR. Not: pieces nudged per view by eye (Jensen Huang v1: "clearly the wrong tool"). Proof: rule 97.
+- A woman's or a child's build (people: B): the people file says woman, man or an age, and a build word; the figure is that build's own, never a man's with another head. Tool: blocks_shapes.py. Not: a man's body with a woman's head (Open Wounds 5, 7).
+- Sitting, standing up, sitting down (brief: "sit"): the plan's `sits:` with the seat's real height; lap and knees show front on, the feet never move as they rise. Tool: blocks_poses.py (sit, rise); blocks_seats.py. Not: hand-built legs per shot (DWP'd 3, twice).
+- Anyone seen from behind (brief: "back to"): the person's own back drawing; hands held in front are hidden, so choose a pose that reads from there. Tool: blocks_flat.py (back). Not: a pose that reads only from the front.
+- A crowd or a group on screen (brief: "protest"): invented people who all differ, each on their own rhythm; offer Sam ways to vary their behaviour before their moves are built (rule 94). Tool: blocks_crowd.py; blocks_folk.py; research/crowds-and-big-action.md for a mass crowd. Not: a crowd of near copies (The Patriot 5 notes 6, 13). Proof: rule 94.
+- Light in a place seen in more than one shot (brief: "night"): light from a real source in the place (window, lamp, moon), written once in the place's plan; compare every view of it on one sheet. Tool: places.py. Not: light set per shot (The Patriot 5 notes 39, 44, 47, 48). Proof: by eye.
+- One person touching another, or a hand on a thing (brief: "push"): the plan's `hand R: on NAME` or `holds:`; it lands on the other person's own drawing, and says so when it cannot reach. Tool: film_plan.py; physical.py. Not: a hand floating on Barlow's chest (Huang-derful 27).
+- A new or complex move among people and things (brief: "reach"): the plan's words first (walks, holds, does); what they cannot say is worked out in metres before drawing, and only what passed is drawn. Tool: film_plan.py; moveplan.py (its MAP). Not: moves posed by eye then fixed note by note (Coplifting robber, chats 7-13). Proof: rule 102.
+- Someone lying down (brief: "lies"): seen from the side: `does: lie_down`, `lie_back`, `lie_front`, `get_up`. From above or curled up there is only the old solid body: ask Sam. Tool: blocks_acts.py; lying.py. Not: a standing drawing laid on its side; balloon heads (Sam, 10 Nov).
+- A punch, kick or shove (brief: "slap"): a bout: each blow lands on the other person's own drawing, and they move on the picture after. Tool: blocks_bouts.py. Not: a reaction before contact; a light hit felling a man. Proof: Sam, 23 Dec.
+- A leap, pounce or animal attack (brief: "attack"): the leap's path ends on the victim's chest and rides him down; the victim's own fall is still an old solid drawing: learn it flat first. Tool: attack.py; pounce.py; wolf.py; blocks_lap.py (onto a lap). Not: wolves that jumped over the man yet he fell (Open Wounds 13).
+- A nod, a bow, looking up or down (brief: "bow"): the plan's `nods:` and `looks:`, sized to the shot by themselves. Tool: film_plan.py. Not: a nod that slid the head (Open Wounds 26).
+- Shock, a stare, any feeling (brief: "stare"): a feeling by name and strength, never a guessed setting. Tool: actingset.py; guides/acting-set.md. Not: eyes that could not open (The Patriot 5, 51).
+- Staging Sam gave a reference for (brief: "as in the"): stage from Sam's reference first, then fit the shot. Tool: the plan's staging. Not: two-shot staging that ignored his reference (DWP'd).
+- NO PROVEN WAY YET: a horse, a car crash, swimming (brief: "crash"). First: say so to Sam plainly; practise it (guides/pose-kits.md).
