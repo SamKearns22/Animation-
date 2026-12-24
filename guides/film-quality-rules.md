@@ -7,8 +7,8 @@ Sam, word for word from CLAUDE.md (by the stage each part serves).
 
 Every film follows this page (Yuletide is a separate experiment with its own guides). Each rule says what to do in one
 or two lines; its full wording, dates, the film and note that taught it and its check in full are in
-`guides/rule-history.md`, read **only when a rule is being changed**. A rule holds only if a check enforces it (the
-check column names the tool). When Sam approves a rule, it gets a row here in the same chat with the next free number
+`guides/rule-history.md`, read **only when a rule is being changed**. A rule holds best when a tool
+is built so it can't be broken (the last column names the tool; a check named there may be gone: `guides/preflight.md`, Stage 3). When Sam approves a rule, it gets a row here in the same chat with the next free number
 (the next is 105), and its full wording and history go in `guides/rule-history.md`. Numbers are never reused or
 changed; merged numbers are listed at the end of `guides/rule-history.md`.
 
@@ -45,9 +45,9 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 | # | Rule | Check |
 |---|---|---|
 | 87 | Before fixing, restate each note in one line with its fix, then fix without waiting unless it reads two ways; a fix that fails twice becomes 2-3 options on one sheet; new ideas get their cost first; a fix never changes a shot's length unless asked. Why: Sam sees what will change before it costs a round. | by hand; framing notes: `staging.py` (rule 11) |
-| 30 | One line per note, each "new kind" or "seen before" (seen before: find why the first fix failed, tell Sam, add the check); at each film's end every note is sorted FAULT, CHOICE or ASK in one numbered Y/N message. Why: a note given twice means a tool missed it. | by hand; end-of-film pass (Stage 5) |
+| 30 | One line per note, each "new kind" or "seen before" (seen before: find why the first fix failed, tell Sam, mend the tool that let it back in); at each film's end every note is sorted FAULT, CHOICE or ASK in one numbered Y/N message. Why: a note given twice means a tool missed it. | by hand; end-of-film pass (Stage 5) |
 | 89 | **Critique, advice only** (rule 93): before a send, everything new is drawn alone at full size beside its references (clothes and props: rules 104, 100 first) and critiqued cold by ONE fresh helper (a Glimpse only in its frame at phone size, one 2x crop); a fault found once is fixed in every piece of its kind; two hunts per stage, no third; every person in a full panel gets a close-up. Its faults go to Sam on a "Checks:" line and never block work. Measured 13-14 Nov: a fresh helper caught 24 of 57 known faults (Sonnet) and 15 of 57 (Opus), with about as many wrong remarks as right ones, at about 0.1-0.2% of a week a time: a cheap extra look, not a safety net; faults are fixed inside the tools. | `critique.py` (pack, where, a fresh Sonnet helper with `guides/critique-checklist.md`); `preflight.py` prints the critique status as advice |
-| 105 | **A fix is checked by its own detector before it is sent (Sam, 21 Dec: "If the problem is still picked up on, it's not fixed"; "This tool needs to apply to all visual checking in our films").** Every visual note (and every picture-check flag that gets fixed) becomes a note in `fixcheck.py` when it is taken: Sam's words, who, the frames where he saw it, the whole range where it can show (every shot that person is in), and a detector that must FIND the fault in the video he saw (else the detector is fixed first). After the fix the same detector runs on the same frames of the new drawing, before and after, on every drawing of the range: PASS only if nothing is still found, nothing is worse, no other note's fault newly appears and every frame could be measured. A note with no measurement yet gets the `look` detector (a fresh helper answers Sam's words per frame on the before/after sheet) and a line owing a measured one (rule 6). Never "looked at one or two frames". Why: Dumbsday's final went three times with beard faults; the third fix was judged on two frames and made Rogers' chin worse. | `fixcheck.py note / probe / check / status`; `finish.py` and the send gate print `fix check: PASS/FAIL` per note; kittest `beard_reaches_the_edge` |
+| 105 | **A fix is checked by its own detector before it is sent (Sam, 21 Dec: "If the problem is still picked up on, it's not fixed"; "This tool needs to apply to all visual checking in our films").** **How, by the case (Sam, 24 Dec): every fix is compared before and after at the exact moments he saw the fault, over the whole range it can show. A detector is built only when it earns it: a fix has already failed once, the fault is too small or too brief to judge by eye, or the same detector will serve other people and films. Otherwise the rest of this row does not apply.** Every visual note (and every picture-check flag that gets fixed) becomes a note in `fixcheck.py` when it is taken: Sam's words, who, the frames where he saw it, the whole range where it can show (every shot that person is in), and a detector that must FIND the fault in the video he saw (else the detector is fixed first). After the fix the same detector runs on the same frames of the new drawing, before and after, on every drawing of the range: PASS only if nothing is still found, nothing is worse, no other note's fault newly appears and every frame could be measured. A note with no measurement yet gets the `look` detector (a fresh helper answers Sam's words per frame on the before/after sheet) and a line owing a measured one (rule 6). Never "looked at one or two frames". Why: Dumbsday's final went three times with beard faults; the third fix was judged on two frames and made Rogers' chin worse. | `fixcheck.py note / probe / check / status`; `finish.py` and the send gate print `fix check: PASS/FAIL` per note; kittest `beard_reaches_the_edge` |
 
 ## Working with Sam: the checks (the rules are word for word in the next section)
 | CLAUDE.md section | Rules (old numbers) | Check |
@@ -115,17 +115,23 @@ Read this again before every message that asks me to decide something. (Sam, 19 
   (I cannot play video, so to look at a clip myself I still open its drawings: my own looking, never sent.)
 
 ### Rules are permanent
-- **No rule without a working check** (Sam's Y, 23 Nov): a rule counts only when its check has caught a saved example
-  of its own fault (a still, my words or a message); "by hand" is not a check. A new rule comes with its example or the
-  handover is refused; a rule whose check can't be built yet is listed for me with what must be learned first.
+- **A problem is answered in the tool, never by reflex with a check** (Sam, 24 Dec; replaces "No rule without a working check", 23 Nov):
+  "for the longest time ... whenever we encountered a problem, Claude's first response would be to, okay, we'll add a check ... And that's why
+  these useless checks have piled up. ... instead of adding long, expensive and often entirely useless checks for problems, what we do is we go back to the
+  original tools, processes, procedures of the project itself and interrogate it and investigate, well, how can we ensure that these tools
+  are set up in a way that this problem doesn't happen or is far less likely to happen." "If it's not going to accomplish anything or serve
+  a purpose, we don't want it there." So, for every mistake: which tool, step or guide let it happen, why, and what was changed there.
+  "It's really contextual, because if the check is useful and it works, then I'm open to it." Why he first asked for checks: "I would make a rule and then
+  the AI would ignore that rule and it would make the same mistakes over and over. So ... I'm still asking for the same thing. I'm just asking for it to be
+  at the front of the process rather than the rear". So a rule is met by the tool doing it unasked, and the tool says at once when it could not.
 - **Every rule and fix is for all films (Sam, 23 Nov):** a fix made because of one film's fault goes into the shared
   tools, template, rulebook or checks so every later film gets it; a fix that can only live in one film's code gets a
   'move to shared' line in that film's notes, and the handover check stops until it is moved or Sam says it stays.
 - **"I want a rule" (or "every film", "from now on", "always") means a permanent rule for all films:** reply with the
   exact wording and place; on my yes, write it in that same chat. Each rule is written once: in the rulebook with its
   check, or here if it's about working with me (listed in the rulebook's last table).
-- Something new? First improve the check that missed it; then merge overlapping checks; remove a step only if it
-  caught nothing in three films, with my Y on a "Lost:" line. It stays if the next film is cheaper or gets fewer notes.
+- Something new? First mend the tool that let it happen. A step or check that serves no purpose goes, with a "Lost:" line.
+  A change stays if the next film is cheaper or gets fewer notes.
 - **The channel is topical, absurdist news-of-the-week satire; every film is new.**
   Never suggest doing less, making it worse, trimming the joke, or repeating old characters, places or material. Reuse
   means the means (rig, hands, poses, house look, checks), never the content.
