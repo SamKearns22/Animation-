@@ -43,8 +43,9 @@ and drawing, not to catch it afterwards. In short (the full seven points are in 
 
 1. **Plan with proven methods.** Every person, place and move has a tool known to work for its kind before drawing;
    otherwise practise it first, or tell Sam plainly it can't be done yet.
-2. **The tools hold the limits.** A note a tool could have prevented is fixed inside the tool; an after-the-event
-   check only when no tool can do it.
+2. **The tools hold the limits, and a check is never the first answer** (Sam, 24 Dec: "We don't want it to be a knee-jerk
+   reaction to a problem"). When something goes wrong, go back to the tool, process or guide that let it happen, ask how it
+   can be set up so the fault can't happen or is far less likely, and mend that. Never a check for one person or one film.
 3. **Look as a viewer while building.** Each new piece at phone size, then full size where things meet, when it is made.
 4. **Choose views the drawing can carry** (new shots only): no view the flat style breaks.
 5. **Physical things behave physically**, built into the tools: weight, contact, cause and effect.
