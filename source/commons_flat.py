@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 7                                                               # (raise it when the crowd's drawing changes)
+CARDS = 9                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
@@ -349,7 +349,7 @@ def _crowd_job(a):
     bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
     FL.HEADS = {} if ppm * q < 300 else None
     cards, use = {}, []
-    pose = pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
+    pose = pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' or not who.startswith('mp') else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
     for t in times:
         f, key = seated(who, n, pose, t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
         u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
