@@ -7,13 +7,13 @@
   (`rough.py board`); liked films in notes/face-sizes.tsv; on Vetoed it says Trump 181 dots, MidTerminal 312, SMALLER 58%. **H built:** `source/prevents.py`, table
   notes/tool-jobs.tsv, printed by `handover.py start` for a NAME-job page. Tests: face_size_on_the_board, tool_job_names_its_notes. Full kit check NOT run.
 - **Done (chat 3, 24 Dec): I built.** `source/film_plan.py`: a film is its people, places and plan texts (`new`, `faults`, `times NAME`); film_engine keeps a drawing until what is ON it changes; flat heads
-  reported (facesize works on flat films); the clipping job's tools plugged in (paint inside cover.nearest, flatsolid.solids in scene). satire_template.py is three lines on it. Tests: source/kittests_engine.py (8).
+  reported (facesize works on flat films); the clipping job's tools plugged in (paint inside cover.nearest, flatsolid.solids in scene). satire_template.py is three lines on it. Tests: source/kittests_engine.py (6).
   Proof: story/engine-proof-*.txt, 65 lines of text and no code of its own (Coplifting: 2,385 lines of code; Vetoed: 1,335). One plan line changed: 16 of 120 drawings made again, every kept one the same dot for dot.
 - **Full kit check run (24 Dec, 569 tests, 33 min):** three unmarked reds: set_lines_keep_still read the old template (mended, green), claude_md_sentences_never_lost (red on the main line without this work too; marked),
   open_jaw_mouths (red only beside other tests, green alone here and on the main line; marked). The other reds were marked before.
 - **Limits of I:** the plan has no words for fights, crowds, cars, passing a thing from hand to hand or a turned camera's people behind an angled piece (a film adds `extra(t)`); no real take has been through it
-  yet (times were stand-ins); the first new film is the true measure of cost. Slow part of a preview: drawing people (3 s each drawing on one processor) and the clipping check (as long again, every time;
-  it looks at unchanged drawings too: keep its answer by `frame_key` next).
+  yet (times were stand-ins); the first new film is the true measure of cost.
+  Joined with the quick animatic (source/quickrender.py): the 10 s scene drawn and checked in 2 min 38 s (4 min 48 s before joining), one plan line changed 57 s (2 min 55 s).
 - **Limits of G:** 6 of 32 liked shots also read SMALLER (meant wide shots), so it is a line to look at, not a stop.
 - **Next:** the next new film starts with `film_plan.py new NAME`; measure it with the meter. After it: search share (F), "too far away" (G).
 - **Needs Sam:** nothing. **Account A matches his screen:** 23 Dec, about 23:08 UTC, "This account is 69%"; our last reading (22:35) 69%. **B fits, not a same-minute match:**

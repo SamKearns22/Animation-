@@ -1469,7 +1469,8 @@ def frames_kept_between_chats():
 def drawn_frames_are_kept():
     """Sam's Y, 29 Nov (the patriots5 animatic crashed at frame ~340 in a check and the re-run drew all 557 again, 27
     minutes twice): a made-up 12-frame film crashes while drawing; the re-run on the same code draws ONLY the frames
-    that were not finished; a named faulty frame (--redo-frames) is drawn alone; changed drawing code draws all."""
+    that were not finished; a named faulty frame (--redo-frames) is drawn alone; changed drawing code that changes no
+    picture draws a few to compare and keeps the rest (24 Dec; a real change: animatic_draws_only_what_changed)."""
     import tempfile
     import numpy as np
     from PIL import Image
@@ -1526,7 +1527,7 @@ def drawn_frames_are_kept():
             os.environ.pop('FILM_CACHE', None)
         else:
             os.environ['FILM_CACHE'] = real
-    ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and len(changed) == 12
+    ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and 0 < len(changed) < 12
     return ok, (f'crash left {len(done)} frames kept; re-run drew {again}; one named frame drew {one}; '
                 f'changed code drew {len(changed)}')
 

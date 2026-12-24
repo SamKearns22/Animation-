@@ -1105,6 +1105,11 @@ def _one_at(args):
         sorted(blind), len(items)
 
 
+def _one_kept(a):
+    import quickrender
+    return quickrender.kept_check('clip', a, _one, lambda r: r[3] and not r[1] and not r[2])
+
+
 def cover_faults(film, times, pool=True):
     """(faults, untested): the clipping check on the recorded drawing; untested names the shots where people were
     drawn with no depth (or nothing at all was recorded)."""
@@ -1113,9 +1118,9 @@ def cover_faults(film, times, pool=True):
     if pool and len(args) > 4:
         from multiprocessing import Pool
         with Pool(os.cpu_count()) as p:
-            res = p.map(_one, args, chunksize=2)
+            res = p.map(_one_kept, args, chunksize=2)
     else:
-        res = [_one(a) for a in args]
+        res = [_one_kept(a) for a in args]
     seen, out, blind, recorded = {}, [], {}, 0
     for t, fs, bl, n in res:
         recorded += n

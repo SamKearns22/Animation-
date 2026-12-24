@@ -251,6 +251,7 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
   and tabs on the phone screen; Disgraced note N2, Huw hidden by the buttons). Pre-flight runs it.
 - **Every picture clipping-checked before Sam sees it:** `source/clipstamp.py` (rule 99, 5 Dec; the send guard
   refuses a picture or clip with no clean clipping record).
+- **The quick animatic:** `source/quickrender.py` (Sam, 24 Dec: "a firm encoded solution to cutting animatic rendering time"): every review copy that `film_engine.render` makes draws people only as finely as its size shows, lays the paper look at its own size, finds by itself which shots a change of code really changed and draws only those, and keeps each clean clipping answer with its picture. No switch to set; a final is untouched. How long each took: `notes/logs/animatic-times.tsv`. A film's `told(t)` says what its story holds at a time (satire_template). Kittest animatic_draws_only_what_changed.
 - **Drawn frames kept between chats:** `source/framestore.py` (DWP'd chat 14, 4 Dec: animatic frames saved so a new
   chat does not redraw them).
 - **Old sides of the people kit for finished films:** `source/people_before.py` (tool audit chat 4, 3 Dec: a finished

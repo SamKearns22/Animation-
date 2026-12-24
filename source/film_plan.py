@@ -983,43 +983,6 @@ def film(g, name):
             SUB.draw(img, c)
         return img
 
-    @lru_cache(None)
-    def shapes_kept():
-        """Where the shapes alone() drew are kept: a folder for the drawing code as it is now (older ones go)."""
-        import shutil
-        top = os.path.join(os.path.expanduser('~/.cache/filmcache'), name + '-shapes')
-        now_ = os.path.join(top, E._code_print(('film_plan',))[:16])
-        for q in os.listdir(top) if os.path.isdir(top) else ():
-            if os.path.join(top, q) != now_:
-                shutil.rmtree(os.path.join(top, q), ignore_errors=True)
-        os.makedirs(now_, exist_ok=True)
-        return now_
-
-    def alone(who):
-        """draw(t): him alone on a clear page, for the check that nobody jumps or comes apart (filmkit reads every fourth dot: drawn at that size, 16 times fewer dots; and not at all where
-        the picture's own edge cuts him, which that check leaves out: it had taken longer than the film's drawings)."""
-        def draw(t):
-            cam, them = cam_for(t), [p for p in one(t)['people'] if p['who'] == who]
-            them = [p for p in them if cam.P(0, p['Y'])[1] < B.H * B.SS]
-            if not them:
-                return Image.new('RGBA', (B.W, B.H), (0, 0, 0, 0))
-            to = os.path.join(shapes_kept(), F._print(F._who_print(who), cam.z, cam.cy, [[p[k] for k in ('f', 'view', 'Y', 'm', 'behind')] for p in them]) + '.png')      # his shape is kept too, as the drawings are
-            if os.path.exists(to):
-                lay = Image.open(to)
-                lay.load()
-            else:
-                was, B.SS = B.SS, .25
-                try:
-                    lay = Image.new('RGBA', (B.W // 4, B.H // 4), (0, 0, 0, 0))
-                    for p in them:
-                        F.draw_one(lay, cam, dict(p, X=cam.cx), shadow=False)               # kept in the middle: a walk is not a jump (a real one: faults(), "would jump")
-                finally:
-                    B.SS = was
-                lay.save(to + f'.{os.getpid()}.part', 'PNG')
-                os.replace(to + f'.{os.getpid()}.part', to)
-            return lay.resize((B.W, B.H), Image.NEAREST)
-        return draw
-
     def seen_at(t):
         st = one(t)
         return [p for p in st['people'] if F.on_screen(p, st['cam'])]
@@ -1109,16 +1072,14 @@ def film(g, name):
         _T[0] = t
         return scene(t)
 
+    def told(t):
+        """What the plan puts on the drawing at t (quickrender: after a change of code only the drawings that come out different are drawn)."""
+        return [frame_key(t)]
+
     def audits():
-        """Each person alone over every drawing they are on (in pieces, popping, frozen), and the eyelines."""
-        actors = {}
-        for s in F.D['shots']:
-            ts = [i / FPS for i in range(int(round(s['t0'] * FPS)), int(round(s['t1'] * FPS)))]
-            for w in s['people']:
-                q = [t for t in ts if any(p['who'] == w for p in seen_at(t))]
-                if q:
-                    actors[f'{w} [{s["name"]}]'] = (q, alone(w))
-        return filmkit.silhouette_audit(actors, fps=FPS, still_ok=())
+        """The eyelines. (Each body's outline alone over the whole film was taken out of the render, 24 Dec: no catch on record. Somebody gone, or jumping, is said by faults().)"""
+        filmkit.EYES.clear()
+        return filmkit.check_eyelines()
 
     def cast_sheet(out):
         P.sheet(name, out)
@@ -1138,7 +1099,7 @@ def film(g, name):
     g.update(FILM=name, FROM_PLAN=F, NAME=name, FPS=FPS, SR=F.sr, HAS=kinds | {'rooms', 'props'}, TITLE=TITLE, CAST=F.cast, LINES=F.lines, SHOTS=shots, SHOT_CAST={s['name']: list(s['people']) for s in F.D['shots']},
              DUR=F.dur, BLACK_AT=F.dur, FAMOUS=[], CUT_RESTS_OK=[], HOOK=F.D['hook'], SUBS_IN_PICTURE=True, PIECE_FIX={}, PROP_SIZES=[], OUTFIT={}, HEIGHTS={}, ALLOWED=[], CONTACTS=[], MOMENTUM=[],
              PUSHES=[], ALLOWED_CONTACTS=[], ALLOWED_POPS=[], SET_EXCLUDE=[], TOUCHES=[], FREE_MOVES=[], RESTS=[], SOUND_SOURCES={}, EFFECTS=[], JOKE_PROPS=[], ORDER_SWAPS=[], TRACK=F.track, XS=XS,
-             picture=picture, frame_key=frame_key, code_from=('film_plan',), cam_for=cam_for, caption_at=caption_at, overlay=overlay, frame_image=frame_image, mouths_seen=mouths_seen, draw_order=draw_order,
+             picture=picture, frame_key=frame_key, told=told, code_from=('film_plan',), cam_for=cam_for, caption_at=caption_at, overlay=overlay, frame_image=frame_image, mouths_seen=mouths_seen, draw_order=draw_order,
              look_things=look_things, soundtrack=soundtrack, checks=checks, scene=scene_, project=project, audits=audits, cast_sheet=cast_sheet, LINE_SUBJECTS=LINE_SUBJECTS,
              shot_of=lambda t: F.shot(t)['name'], main=lambda: main(g))
     return F

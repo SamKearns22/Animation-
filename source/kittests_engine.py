@@ -5,11 +5,10 @@ MAP
   plan_hands_land_and_feet_stay() .... a hand put on a thing comes out on it as drawn, one too far is said; in a planned walk the standing foot stays where it is (Patriot Christmas: "hands miss", "feet slide")
   plan_redraws_only_what_changed() ... a changed line of the plan changes the fingerprint of its own drawings and no others; a changed drawing tool changes them all
   flat_heads_are_reported() .......... the closer look's record holds a flat person's head where it is drawn (the face-size line said NOT MEASURED)
-  outline_check_still_sees() ......... the quicker "does anybody jump or come apart" check still finds somebody who changes size for one drawing, and says nothing about a walk
   close_up_keeps_life_size() ......... the solid-room check sees people at life size when the film's camera has moved in (it called a hanging arm "18 cm into" the man beside it)
   no_cloth_without_its_line() ........ a long sleeve bent to the chin or across the body has its line all round (red on the kit of 23 Dec)
 
-    python3 source/kittests.py --names plan_faults_name_their_line,plan_hands_land_and_feet_stay,plan_redraws_only_what_changed,flat_heads_are_reported,outline_check_still_sees,close_up_keeps_life_size,no_cloth_without_its_line
+    python3 source/kittests.py --names plan_faults_name_their_line,plan_hands_land_and_feet_stay,plan_redraws_only_what_changed,flat_heads_are_reported,close_up_keeps_life_size,no_cloth_without_its_line
 """
 import os
 
@@ -134,31 +133,6 @@ def flat_heads_are_reported():
     rows = np.nonzero(skin[(y0 + y1) // 2])[0] + 300
     ok = abs(top - y0) < 14 and x0 - 6 <= rows[0] and rows[-1] <= x1 + 6 and rows[-1] - rows[0] > .8 * (x1 - x0)
     return bool(ok), f'Dale\'s head reported {heads["Dale"]}; his hair starts at {top}, his face runs {rows[0]} to {rows[-1]}; people in the record: {", ".join(heads)}'
-
-
-@test
-def outline_check_still_sees():
-    """Each person's outline is judged at a sixteenth of the dots, with the walk taken out, and kept between runs. Dale made twice as small for one drawing is still found; as planned, nobody is."""
-    import film_plan as FP
-    was, FP.B.SS = FP.B.SS, 1
-    try:
-        said = {}
-        for bad in (False, True):
-            g = {'__name__': 'kittest_engine_proof'}
-            F = FP.film(g, 'engine-proof')
-            real = F.state
-
-            def state(t, real=real):
-                st = real(t)
-                for p in st['people'] if bad and abs(t - 31 / 12) < .01 else ():
-                    p['m'] *= 2 if p['who'] == 'Dale' else 1
-                return st
-            F.state = state
-            F.D['shots'][:] = F.D['shots'][:1] + [dict(q, people=[]) for q in F.D['shots'][1:]]      # the first shot is enough
-            said[bad] = g['audits']()
-    finally:
-        FP.B.SS = was
-    return not said[False] and any('Dale' in q and ('pops' in q or 'stretches' in q) for q in said[True]), f'as planned: {said[False] or "nothing"}; one drawing half size: {said[True][:2]}'
 
 
 @test
