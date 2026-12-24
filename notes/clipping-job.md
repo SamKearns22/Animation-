@@ -18,6 +18,8 @@
 # The evidence and proposal, as written before the build
 
 ## Sam's words
+- 24 Dec, 07:28: "Your kit performance updates have been very successful so far. Are there areas in this project still to work on in terms of quality/speed/cost improvements? What is ultracode setting and is it useful to us? What about organising our project internally, making it easier to search, understand and execute for yourself?"
+- 24 Dec: "Follow and build your recommendations and then rerun the primary question": built below; the question answered again in the same chat. Ultracode (a setting that sends many helpers at every task): not for films, it uses the week faster.
 - 24 Dec: "I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem."
 
 - 24 Dec, on the proposal: "The clipping cure -- do we not already do this? You have said as much before". He is right in part: read this before building.
@@ -48,3 +50,13 @@
 - Start-up: 3.3 GB downloaded, about 4.5 minutes from container start to files ready; 246 videos are 1.9 GB of it, animations/drafts 698 MB.
 - Searching: tool search 22.7% of spend 3-20 Dec (211 chats), 18.3% since 21 Dec (55 chats). body.SMOOTH (the popping fix) is on for no film but Patriot Christmas.
 - next-jobs.md is out of date (the building-blocks trial still "RUNNING"; step I still "WAITS").
+
+## Notes
+| # | what | Sam's words | should have caught | kind |
+|---|---|---|---|---|
+| 1 | clipping | "I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem." (Sam, 24 Dec) | each check was joined to one way of drawing; now cover.side_door, flatsolid and kittest clipping_seen_every_way | seen before |
+| 2 | honesty | "The clipping cure -- do we not already do this? You have said as much before" (Sam, 24 Dec) | reading the kit list before proposing: most of it existed and needed joining | new kind |
+
+## Where things stand (24 Dec)
+- Done: everything above, on the main line. Next: the first new film on the flat people is the real proof; run `python3 notes/learn/clipping/run.py` after any change to how people are drawn.
+- Needs Sam: his tap to take 60 old draft videos out (notes/next-jobs.md, "Small and owed").
