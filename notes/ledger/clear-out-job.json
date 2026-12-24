@@ -7,121 +7,126 @@
    "chat": "a1aa3609",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.31,
+   "cost": 1.68,
    "src": "estimate",
    "sid": "session_01J1JB7ZWAbUchKuVbPvik5p",
    "effort": "high",
-   "steps": 37,
-   "hist_k": 308,
+   "steps": 50,
+   "hist_k": 351,
    "kinds": {
-    "tool search": 36.5,
-    "whole-file .py read": 1.8,
-    "page.py": 3.9,
-    "renders": 4.4,
-    "reading chat records": 0.5,
-    "reading notes": 0.9,
-    "small shell commands (listing, moving, copying)": 6.5,
+    "tool search": 34.4,
+    "whole-file .py read": 1.5,
+    "page.py": 2.8,
+    "renders": 3.9,
+    "pictures": 0.3,
+    "reading chat records": 0.4,
+    "reading notes": 0.8,
+    "small shell commands (listing, moving, copying)": 6.1,
     "reading kit code": 1.2,
-    "app tools (chats, files sent)": 0.1,
-    "Claude's words (thinking and writing)": 34.2,
-    "start-up reading": 7.9,
-    "messages and reminders": 1.8
+    "app tools (chats, files sent)": 0.4,
+    "Claude's words (thinking and writing)": 35.5,
+    "start-up reading": 10.1,
+    "messages and reminders": 2.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 48,
+    "tool search": 60,
     "whole-file .py read": 2,
     "page.py": 3,
     "routine": 0,
-    "renders": 3,
-    "pictures": 0,
-    "other": 10
+    "renders": 4,
+    "pictures": 1,
+    "other": 12
    },
    "split": {
-    "usd": 4.7797,
-    "total": 4.7797,
+    "usd": 6.0754,
+    "total": 6.0754,
     "floor_k": 45,
     "blocks": {
-     "new writes": 44.0,
-     "Claude's words": 26.6,
-     "carried history": 20.6,
-     "start-up floor": 8.8
+     "new writes": 40.3,
+     "carried history": 30.1,
+     "Claude's words": 20.2,
+     "start-up floor": 9.4
     },
     "origins": {
-     "Claude's words": 38.0,
-     "result: tool search": 33.3,
+     "result: tool search": 36.7,
+     "Claude's words": 33.1,
      "result: other": 13.3,
-     "start-up floor": 8.8,
-     "messages and reminders": 2.0,
+     "start-up floor": 9.4,
+     "messages and reminders": 2.4,
      "result: page.py": 1.8,
      "result: whole-file .py read": 1.8,
-     "result: renders": 1.0
+     "result: renders": 1.1,
+     "result: pictures": 0.3
     },
     "named": {
-     "reading notes": 20.6,
-     "thinking": 15.5,
-     "small shell commands (listing, moving, copying)": 12.6,
-     "start-up reading (rules, tools, first files)": 8.8,
-     "commands": 8.0,
-     "writing code": 7.5,
-     "writing notes": 6.1,
-     "start-up and handover tools": 6.0,
-     "running checks and tools": 4.5,
-     "reading kit code": 3.8,
-     "reading guides": 3.1,
-     "the app's notices and reminders": 0.9,
-     "messages to Sam": 0.8,
+     "reading notes": 20.9,
+     "thinking": 12.4,
+     "small shell commands (listing, moving, copying)": 12.4,
+     "start-up reading (rules, tools, first files)": 9.4,
+     "writing code": 7.6,
+     "running checks and tools": 6.6,
+     "commands": 6.5,
+     "start-up and handover tools": 6.1,
+     "writing notes": 5.6,
+     "reading kit code": 4.4,
+     "reading guides": 3.0,
+     "the app's notices and reminders": 1.2,
+     "messages to Sam": 1.1,
      "reading chat records": 0.7,
      "background-job notices": 0.6,
-     "our hooks (start-up, checks after each step)": 0.5
+     "our hooks (start-up, checks after each step)": 0.6,
+     "renders": 0.5,
+     "looking at pictures": 0.3,
+     "app tools (chats, files sent)": 0.2
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 45,
     "work_step": 10,
-    "work_pct": 0.28,
+    "work_pct": 0.27,
     "reads": [
      [
       "notes/old-code-search-job.md",
       2.5,
-      0.0329
+      0.0409
      ],
      [
       "source/projectmap.py",
       1.4,
-      0.0195
+      0.024
      ],
      [
       "source/builtin.py",
       1.5,
-      0.019
+      0.0237
      ],
      [
       "notes/clear-out-job.md",
       1.2,
-      0.0176
+      0.0217
      ],
      [
       "notes/next-jobs.md",
       1.0,
-      0.0137
+      0.0169
      ],
      [
       "notes/trim-guides-job.md",
       0.6,
-      0.0089
+      0.011
      ],
      [
       "story/status.md",
       0.6,
-      0.0089
+      0.011
      ]
     ],
-    "base_pct": 6.2
+    "base_pct": 7.3
    },
    "search": {
     "show": 0,
@@ -129,11 +134,11 @@
      "no show": 0
     },
     "other": {
-     "film notes": 15,
-     "shared:handover.py": 4,
-     "shared:projectmap.py": 2,
+     "film notes": 16,
+     "shared:handover.py": 5,
+     "shared:projectmap.py": 4,
      "other": 7,
-     "guides": 4,
+     "guides": 5,
      "shared:builtin.py": 2,
      "shared:filmkit.py": 3,
      "shared:framestore.py": 1,
@@ -143,8 +148,11 @@
      "shared:kitfilm.py": 1,
      "shared:watcher.py": 1,
      "shared:film_plan.py": 1,
-     "shared:satire_template.py": 2,
-     "shared:mainline.py": 1
+     "shared:satire_template.py": 3,
+     "shared:mainline.py": 1,
+     "shared:freeze.py": 3,
+     "shared:patriot_christmas.py": 2,
+     "shared:catalogue.py": 1
     },
     "ticked": 1,
     "edited film code": false,
@@ -580,10 +588,121 @@
       "->",
       "",
       100
+     ],
+     [
+      67,
+      "other",
+      "shared:freeze.py",
+      "guides/job-packs.md source/freeze.py source/data/freeze/films.json source/patrio",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      8889
+     ],
+     [
+      68,
+      "other",
+      "guides",
+      "guides/*.md .claude/hooks .claude/*.json source/*.py notes/*.md",
+      "\\b(patriot_christmas\\w*|patriots5_cast|patriots5_tower|patriots3_cast|prepper_ca",
+      "",
+      7810
+     ],
+     [
+      69,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/patriot_christmas.py notes/patriot-christmas.md notes/le",
+      "def cmd_tag",
+      "",
+      6841
+     ],
+     [
+      70,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/data/freeze/films.json' raw=",
+      "",
+      234
+     ],
+     [
+      71,
+      "other",
+      "shared:patriot_christmas.py",
+      "source/data/freeze/films.json source/patriot_christmas.py source/freeze.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      7884
+     ],
+     [
+      72,
+      "other",
+      "shared:patriot_christmas.py",
+      "source/data/freeze/films.json source/patriot_christmas.py source/freeze.py notes",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/data/freeze/films.json'; t=o",
+      "",
+      1201
+     ],
+     [
+      73,
+      "other",
+      "shared:catalogue.py",
+      "guides/kit-catalogue.md guides/job-packs.md guides/yuletide/yuletide-trailer.md ",
+      "patriot-christmas\\|patriot_christmas",
+      "",
+      12560
+     ],
+     [
+      75,
+      "other",
+      "film notes",
+      "source/*.py .claude/hooks story/*.txt notes/learn notes/commons notes/blocks",
+      "$R",
+      "",
+      8970
+     ],
+     [
+      76,
+      "other",
+      "shared:projectmap.py",
+      "guides/kit-catalogue.md notes/ledger/kinds.tsv source/patriot_christmas*.py note",
+      "Things in finished films",
+      "",
+      884
+     ],
+     [
+      77,
+      "other",
+      "shared:projectmap.py",
+      "guides/kit-catalogue.md notes/ledger/kinds.tsv source/patriot_christmas*.py note",
+      "Things in finished films",
+      "",
+      3378
+     ],
+     [
+      79,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/zz_e.py",
+      "^(FAIL|kittests|PASS|ok)",
+      "",
+      261
+     ],
+     [
+      80,
+      "other",
+      "shared:handover.py",
+      "guides/kit-catalogue.md notes/clear-out-job.md. source/handover.py notes/clear-o",
+      "^[RMDA] ",
+      "",
+      378
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1,
+   "repeats_maybe": [
+    "I've posted Patriot Christmas Special\n2. Y"
+   ]
   }
  ],
  "checks": {}

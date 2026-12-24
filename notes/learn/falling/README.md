@@ -23,7 +23,7 @@
 | By weight | any body, any floor; the trip worked first try and a heavy man fell his own way; the exact moment and force of each landing is known (for sound and shake) | needs a push and poses to aim it; the faint squatted and stayed, the steps were dived over and the head went into the floor |
 | Posed by hand (the kit's stumble, the trial's falls) | full control | every fall is drawn from nothing, weight has to be guessed |
 
-**Recommended:** recorded where a recording exists, by weight for everything else, both handed to the same flat drawing (`blocks_acts.Q.key`, `play`, `drawn`). No new drawing of people is needed.
+**Sam chose BY WEIGHT ONLY (24 Dec: the recorded ones "looked cartoonish and didn't land right"). What follows was my advice before his answer.** Recommended: recorded where a recording exists, by weight for everything else, both handed to the same flat drawing (`blocks_acts.Q.key`, `play`, `drawn`). No new drawing of people is needed.
 
 ## Traps for the build
 - An arm turned towards us reads as bent the wrong way: `start` clamps each joint. The head needs its hair's thickness (.135) or it sinks into the floor. The slip needs a real upward kick (`try2.V[1]`), else he sits down.
