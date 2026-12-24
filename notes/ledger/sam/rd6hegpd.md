@@ -16,3 +16,6 @@ Here are Santa lines to include in animatic and practice on. My friend is due to
 Strips ran out of time?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T11:21:48
+Please pass over to final now -- no animatic required
+
