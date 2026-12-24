@@ -5,3 +5,11 @@ We have implemented a vast suite of improvements and project edits, streamlining
 
 How confident are you that we have comprehensively achieved our improvement aims? Are there any issues or potentials that are being ignored? Are we in a considerably better position to catch problems before they happen?
 
+### 2026-12-24T22:24:24
+House of Commons should have been built with current kits, not be a seperate invention. 
+
+1. We made a film recently with the new kits, Patriot Christmas Special
+2. Y
+3. 15/51 is not a great result. I also don't want animatics slowed down. So we need to be intelligent with the design of that.
+4. Our newest film should have proved them
+
