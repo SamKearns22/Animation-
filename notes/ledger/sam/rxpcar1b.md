@@ -24,3 +24,6 @@ Yyy
 
 I would really appreciate a firm encoded solution to cutting animatic rendering time as it is currently the aspect of our builds that slows us down the most.
 
+### 2026-12-24T09:41:42
+I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go.
+
