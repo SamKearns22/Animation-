@@ -6,7 +6,7 @@ and CLAUDE.md's dated tags. Weighed below as one approach, not taken as given.
 
 ## Results
 - Its token figures are about 40% too low. The problem file counts 4 characters a token, but this project's text is
-  measured at **2.35 characters a token** (notes/job-e-measurements.md §1). Recounted: CLAUDE.md 12,857 chars = **~5.5k
+  measured at **2.35 characters a token** (notes/archive/job-e-measurements.md §1). Recounted: CLAUDE.md 12,857 chars = **~5.5k
   tokens**; branch listing 9,171 chars = **~3.9k**; job-packs 4,558 = **~1.9k**; notes/elder-swindon.md 31,452 =
   **~13.4k**; notes/protest-tiers.md 25,037 = **~10.7k** (counted here with wc).
 - At ~$0.023 per 1k start-up tokens per Opus chat (the problem file's own sum: write plus 78 re-reads), about 0.3% of
@@ -19,7 +19,7 @@ and CLAUDE.md's dated tags. Weighed below as one approach, not taken as given.
 - Protest Tiers: 33 chats, 53.6% of a week; per-chat cost did not fall after the 13 Nov fixes
   (notes/proposals/learn/protest-tiers-costs.md).
 - **Gap:** no record says what each chat actually reads at start-up, item by item. The "15%" is one fitted split
-  (notes/cost-diagnosis.md Job B); whether chats read packs only, or more, is unmeasured. Chats 9-32 are on an
+  (notes/archive/cost-diagnosis.md Job B); whether chats read packs only, or more, is unmeasured. Chats 9-32 are on an
   account this repo's chats cannot open.
 
 ## The real decision

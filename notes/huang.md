@@ -7,7 +7,7 @@
 - Next for this film: Sam gives the screenplay and the title (rule 90: then `kitfilm.py begin huang` and the Plan
   pack). Nothing to build before that.
 - Queued (not this film): one-route-kit chat 7 (small fixes to a finished film drawn in its saved copy), unless Sam
-  says no. The picture-tool paper sweep is in notes/tool-audit-findings.md for the tool audit.
+  says no. The picture-tool paper sweep is in notes/archive/tool-audit-findings.md for the tool audit.
 - Still red from before, not this film's (notes 4-6, 11); finished-films count 35 against 34 (clears with the tool
   audit's Blessed cut).
 - Branches named, not merged (other chats mid-run, or logs and settings tries): claude/right-first-time-step0,

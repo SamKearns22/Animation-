@@ -1,6 +1,25 @@
-# Clipping job (tool job; Sam, 24 Dec 2026): evidence and proposal, NOT built, waits for Sam's Y
+# Clipping job (tool job; Sam, 24 Dec 2026): BUILT 24 Dec ("Follow and build your recommendations")
+
+## What was built, and what it said when tried
+- **Prevent:** `cover.nearest(img)`: every dot keeps its distance, so a further thing cannot be painted over a nearer one, whatever order the film draws in. On for every new film (`satire_template.picture`); a film without it is named.
+- **Tell:** `source/flatsolid.py` turns a flat person into distances and solids; both checks get them by themselves, by the front door (`blocks_people.draw`) or any other route inside a `cover.person` (`cover.side_door`, `_found`).
+- **Own body:** new check OWN in world.py: an arm sunk 11 cm or more in its owner's chest, or one that jumps from in front of the body to behind it between two pictures.
+- **Mended on the way:** seen from behind, a hand on somebody's back vanished from one picture to the next in 45 of the 60 recorded moves drawn from behind (rechecked after on one person's 30: 5 still have a line); `blocks_flat._sides` makes the change only where the arm lies least over the body.
+- **Cost:** about 0.4 s more a picture on the template (2.3 to 2.7 s; 1.4 s more before it was trimmed).
+- **Steady lines** (`body.SMOOTH`): on for every new film, the 3D sets' pen (`burnham.Pen`) included; finished films keep theirs.
+- **Tried:** staged faults 9 of 9 judged right (3 staged before the build: 1 caught); moves Sam passed: 180 (act, bout, pose, dance), 5,505 pictures, no false line; Dumbsday's flat film: 0 people placed before, now all but one a frame, 12 pictures, no false line left.
+
+## What it still cannot see (a new way of drawing joins kittest clipping_seen_every_way first)
+- The Commons' people: laid by the film's own cards, made in other processes. It says COULD NOT TEST; the Commons has its own dot-by-dot order and its own bench test.
+- Crowds, dances and fights drawn on one sheet OUTSIDE a cover.person: named, not checked. Old-style (views.person) people get no OWN check: Patriot Christmas 34 (Santa's arm) itself would still be missed.
+- Loose cloth, hair and long held things against their own holder. Side-on, the own-arm depth is not judged (a flat side view has none).
+- Not yet tried on a new film's animatic: the first one is the real proof.
+
+# The evidence and proposal, as written before the build
 
 ## Sam's words
+- 24 Dec, 07:28: "Your kit performance updates have been very successful so far. Are there areas in this project still to work on in terms of quality/speed/cost improvements? What is ultracode setting and is it useful to us? What about organising our project internally, making it easier to search, understand and execute for yourself?"
+- 24 Dec: "Follow and build your recommendations and then rerun the primary question": built below; the question answered again in the same chat. Ultracode (a setting that sends many helpers at every task): not for films, it uses the week faster.
 - 24 Dec: "I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem."
 
 - 24 Dec, on the proposal: "The clipping cure -- do we not already do this? You have said as much before". He is right in part: read this before building.
@@ -31,3 +50,20 @@
 - Start-up: 3.3 GB downloaded, about 4.5 minutes from container start to files ready; 246 videos are 1.9 GB of it, animations/drafts 698 MB.
 - Searching: tool search 22.7% of spend 3-20 Dec (211 chats), 18.3% since 21 Dec (55 chats). body.SMOOTH (the popping fix) is on for no film but Patriot Christmas.
 - next-jobs.md is out of date (the building-blocks trial still "RUNNING"; step I still "WAITS").
+
+## Notes
+| # | what | Sam's words | should have caught | kind |
+|---|---|---|---|---|
+| 1 | clipping | "I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem." (Sam, 24 Dec) | each check was joined to one way of drawing; now cover.side_door, flatsolid and kittest clipping_seen_every_way | seen before |
+| 2 | honesty | "The clipping cure -- do we not already do this? You have said as much before" (Sam, 24 Dec) | reading the kit list before proposing: most of it existed and needed joining | new kind |
+
+## Where things stand (24 Dec)
+- Done: everything above, on the main line. Next: the first new film on the flat people is the real proof; run `python3 notes/learn/clipping/run.py` after any change to how people are drawn.
+- Needs Sam: his tap to take 60 old draft videos out (notes/next-jobs.md, "Small and owed").
+
+## 24 Dec, later in the same chat: the quick animatic
+- **Sam, 24 Dec:** "Yyy. I would really appreciate a firm encoded solution to cutting animatic rendering time as it is currently the aspect of our builds that slows us down the most." (Y to: weak acting and joins next; cut the cost of pauses; take the 60 old drafts out.) Then: "I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go." (acted on: two taken out of the render) and his ask for an audit of every check in its own chat (`notes/check-audit-job.md`).
+- **Built:** `source/quickrender.py`, inside `film_engine.render` (every film on the shared render step). Measured on the template film (5.6 s, 67 pictures): before about 240 s (another test ran beside it for part of that), now 53 s; a round that changes one of two shots 38 s.
+- **Not reached:** films with their own maker (House of Commons). **Limit:** a change under half a second that the story's own `told(t)` does not hold.
+- **Next:** 1. `notes/check-audit-job.md`, its own chat. 2. Weak acting and rough joins. 3. The cost of pauses (both in `notes/next-jobs.md`).
+- **Blocked twice:** taking the 60 old drafts out (`git rm`), by the app's safety check, though Sam said Y.

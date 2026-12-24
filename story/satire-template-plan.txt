@@ -1,0 +1,25 @@
+# The film template's shot plan. Copy the three template files (python3 source/film_plan.py new NAME) and write the film here: this, the people file and the places
+# file ARE the film. Every word it knows is at the top of source/film_plan.py; `python3 source/film_plan.py faults NAME` says, by line number, what cannot be drawn.
+
+hook: Hook Text here | y 880, tilt -7
+
+line 1 A: This is a template line. | at 0.3, takes 2.1
+line 2 B: And this is the reply. | after 0.4, takes 1.8
+
+## shot two (both of them): to line 2 -0.1
+view: room
+people: A, B
+camera: knees A B
+A: at -0.45 3.4, faces us
+B: at 0.45 3.4, faces us
+A looks: at B
+B looks: at A
+A face: calm | irritated from "template" -0.2
+A hand L: to 0.34 1.35 by "template" -0.15 | on the table by "template" fast | rest by cut slow
+
+## shot B (close on her): to end +1.0
+people: B
+camera: chest B
+B arms: folded
+B face: smug
+B nods: at "reply"

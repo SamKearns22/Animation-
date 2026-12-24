@@ -176,19 +176,74 @@ def _switches(name):
     return sorted(people.KIT_SWITCHES)
 
 
-def _code_print():
+def _loads(path):
+    """The names a file imports, anywhere in it (written out: import x, from x import, __import__('x'), import_module('x'))."""
+    import ast
+    out = set()
+    with open(path, encoding='utf-8') as fh:
+        tree = ast.parse(fh.read())
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            out |= {a.name.split('.')[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            out.add(n.module.split('.')[0])
+        elif isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str) \
+                and (getattr(n.func, 'id', '') == '__import__' or getattr(n.func, 'attr', '') == 'import_module'):
+            out.add(n.args[0].value.split('.')[0])
+        elif isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.JoinedStr) and getattr(n.func, 'id', '') == '__import__' and isinstance(n.args[0].values[0], ast.Constant):
+            out |= {f[:-3] for f in os.listdir(os.path.dirname(path)) if f.startswith(n.args[0].values[0].value) and f.endswith('.py')}      # __import__(f'blocks_dd_{m}'): every one of them
+    return out
+
+
+def _reached(names):
+    """Every file of source/ that drawing with these modules can load, sorted (the tools that never draw left out)."""
+    here, done, todo = os.path.dirname(os.path.abspath(__file__)), set(), list(names)
+    while todo:
+        n = todo.pop()
+        p = os.path.join(here, n + '.py')
+        if n in done or n in DRAWS_NOTHING or n.startswith(NOT_DRAWING) or not os.path.exists(p):
+            continue
+        done.add(n)
+        todo += _loads(p)
+    return sorted(done)
+
+
+# Called while a film is drawn and never put a dot on it (they read, check or keep records). A plan film's fingerprint stops at them.
+DRAWS_NOTHING = {'film_engine', 'cover', 'audit', 'clipcheck', 'blocks_look', 'humancheck', 'posecheck', 'fixtrace', 'phonelook', 'propsheet', 'placed', 'preflight', 'world', 'clipstamp', 'toolhealth',
+                 'waivers', 'report', 'facesize', 'rough', 'staging'}
+
+
+def _code_print(roots=None):
     """A fingerprint of the drawing code: every .py in source/ except the tools that never draw (kit tests, handover,
     ledger, finishing...). Taken from the files, not from what is loaded, so it is the same before and after a crash
-    (a lazy import changes what is loaded; it must never cost a drawn frame)."""
+    (a lazy import changes what is loaded; it must never cost a drawn frame). roots (a film made from its plan names them, code_from): only the
+    files those can load, so another film's code changing never costs this one a drawing."""
     import hashlib
     here = os.path.dirname(os.path.abspath(__file__))
     h = hashlib.sha1()
-    for f in sorted(os.listdir(here)):
-        if f.endswith('.py') and not f.startswith(NOT_DRAWING):
-            h.update(f.encode())
-            with open(os.path.join(here, f), 'rb') as fh:
-                h.update(fh.read())
+    if roots:
+        files = [n + '.py' for n in _reached(roots)]
+    else:
+        files = [f for f in sorted(os.listdir(here)) if f.endswith('.py') and not f.startswith(NOT_DRAWING)]
+    for f in files:
+        h.update(f.encode())
+        with open(os.path.join(here, f), 'rb') as fh:
+            h.update(fh.read())
     return h.hexdigest()
+
+
+def _prints(film, first, n, fps):
+    """{picture: the stamp a kept drawing must carry}: the code, and for a film made from its plan (frame_key) what is ON that drawing, so a changed plan line costs only the drawings it changes
+    (cost cutting step I, 24 Dec; until then the text files were in no stamp: a changed line kept the old drawing unless --redo named its shot)."""
+    key = getattr(film, 'frame_key', None)
+    code = _code_print(film.code_from) if getattr(film, 'code_from', None) else _code_print()
+    if key is None:
+        return {i: code for i in range(first, n)}
+    own = getattr(film, '__file__', None)
+    if own and os.path.exists(own):                # what the film's own file adds (extra)
+        with open(own, 'rb') as fh:
+            code += hashlib.sha1(fh.read()).hexdigest()[:12]
+    return {i: f'{code} {key(i / fps)}' for i in range(first, n)}
 
 
 # BUILT-IN 95 | Every drawn frame is saved as soon as it is whole, so a re-run redraws only what changed; frames are kept between chats. | test: drawn_frames_are_kept, frames_kept_between_chats
@@ -296,6 +351,19 @@ def look_record(film, cache, out, first, n, fps):
 
 
 def _frame(args):
+    t0 = time.time()
+    out = _steady(args)
+    if 'cache' in _JOB and not (args[1] and _left_told(args[0])):
+        import quickrender
+        quickrender.leave(os.path.join(_JOB['cache'], f'{args[0]:04d}.png'), _JOB.get('film'), args[0] / _JOB['fps'], time.time() - t0)
+    return out
+
+
+def _left_told(i):
+    return os.path.exists(os.path.join(_JOB['cache'], f'{i:04d}.told'))
+
+
+def _steady(args):
     """One frame, steady (Vetoed lessons fix 3): a frame during which any drawing size changed (an import mid-frame
     resetting SS) is drawn again from the start, with the size put back, and the cause printed; twice is a stop."""
     i, reuse = args
@@ -324,7 +392,7 @@ def _frame_once(args):
     import cover
     recp = path[:-4] + '.rec.pkl'
     bodyp = path[:-4] + '.body.json'              # the body check's faults for this drawing (humancheck, Change 1)
-    reuse = reuse and os.path.exists(bodyp) and frame_kept(path, j['code'])   # kept only if drawn by this code
+    reuse = reuse and os.path.exists(bodyp) and frame_kept(path, j['prints'][i])   # kept only if drawn by this code
     if not reuse and os.path.exists(path[:-4] + '.code'):
         os.remove(path[:-4] + '.code')            # a frame being drawn again is not kept until it is finished
     import humancheck as HC
@@ -393,11 +461,14 @@ def _frame_once(args):
         with open(path[:-4] + '.fix.json', 'w') as fh:
             json.dump(fx, fh)
     with open(path[:-4] + '.code', 'w') as fh:    # last of all: this frame is whole and kept
-        fh.write(j['code'])
+        fh.write(j['prints'][i])
+    small = None
     if j.get('look'):                             # rule S7: once, on the clean drawing (the cache stays clean)
         import house_look
-        pic = house_look.apply(pic).convert(pic.mode)   # same kind of image back (captions want RGBA)
-    im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.LANCZOS)
+        import quickrender
+        small = quickrender.look(pic, j['size']) if j.get('review') else None   # a review copy: laid at its own size (24 Dec)
+        pic = (small or house_look.apply(pic)).convert(pic.mode)   # same kind of image back (captions want RGBA)
+    im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.BOX if small else Image.LANCZOS)
     if j.get('stamp'):
         stamp(im, t, j['shot_of'](t))
     return np.asarray(im).tobytes(), rec, body, read
@@ -466,7 +537,11 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         why = lock_fault(film, named, final=not small)
         if why:
             __import__('override').advise('pre-flight (rule 59): ' + why)
-        check = not (read_pass(film) or {}).get('pictures')   # the animatic runs the picture checks as it draws
+        # 24 Dec (Sam: "whether those checks are pulling their weight and catching anything, otherwise they should just go"): the picture checks (hands,
+        # looks, props, each body's outline alone) no longer run by themselves. On record since 20 Nov: Coplifting 57 lines, none acted on; Birthday 33 lines,
+        # about 1 near any of its 10 real faults; Vetoed 16, all false or meant; the outline check no catch, and longer than the drawing. The body check
+        # (Brexit's arms through the body), the clipping check and the solid room stay. By hand: --picture-checks
+        check = '--picture-checks' in sys.argv
         if check:
             import preflight
             preflight.install_probes(main)
@@ -487,7 +562,9 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     # --redo SHOT[,SHOT], for every shot not named. Code changed and no shots named: every frame is drawn.
     if '--redo' in sys.argv:
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
-    code = _code_print()
+    import quickrender as Q
+    review = Q.review(size, ss)
+    code = {i: c + (f' people {Q.FINE}' if review else '') for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others
     # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
     # onwards"): the cache remembers the film's new-film drawing switches (people.KIT_SWITCHES: the grown hairline and
     # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
@@ -509,15 +586,16 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                 base = os.path.join(cache, f'{i:04d}')   # their drawing (stamped again with this code).
                 if os.path.exists(base + '.png') and os.path.exists(base + '.body.json') and os.path.exists(base + '.code'):
                     with open(base + '.code', 'w') as fh:
-                        fh.write(code)
+                        fh.write(code[i])
     lost = set()                                  # --redo-frames 340,341: just those frames drawn again (a faulty frame)
     if '--redo-frames' in sys.argv:
         lost = {int(v) for v in sys.argv[sys.argv.index('--redo-frames') + 1].split(',')}
     reuse = True                                  # every frame decides for itself (its stamp), never the whole cache
-    kept = sum(1 for i in range(first, n) if i not in lost and frame_kept(os.path.join(cache, f'{i:04d}.png'), code))
+    kept = sum(1 for i in range(first, n) if i not in lost and frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))
     if n - first - kept > 0.3 * (n - first) and not redo and not span:      # the check that was missing (Sam, 2 Dec)
-        print(f'WARNING: {n - first - kept} of {n - first} frames will be drawn again (about {(n - first - kept) * 4.7 / 60:.0f} min) '
-              f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
+        if not review:
+            print(f'WARNING: {n - first - kept} of {n - first} frames will be drawn again (about {(n - first - kept) * 4.7 / 60:.0f} min) '
+                  f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
     print(f'picture cache: {kept} of {n - first} frames kept (drawn by this code); {n - first - kept} to draw'
           + (f'; shots {list(redo)} drawn again' if redo else ''), flush=True)
     if ss > 1 and not os.environ.get('NO_SS_TEST'):       # a full-size render's first minute (Sam, 4 Dec, DWP'd: the room and
@@ -539,8 +617,17 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         stamp = bool(span) or size[0] < 1080 and size[1] < 1920
     if '--nostamp' in sys.argv:                   # the message above promises it (rule 47); a story post carries no corner clock
         stamp = False
-    _JOB.update(code=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
-                shot_of=shot_of, stamp=stamp, look=look, check=check, film=main)
+    _JOB.update(prints=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
+                shot_of=shot_of, stamp=stamp, look=look, check=check, film=main, review=review)
+    fine, t_start = Q.people(True) if review else None, time.time()
+    fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
+    if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):
+        with Pool(os.cpu_count()) as pool:        # 24 Dec: which shots did the change of code really change?
+            same, tried, todo = Q.sort_out([i for i in range(first, n) if i not in lost], shot_of, fps, cache, code, pool)
+        if tried:
+            print(f'what changed: {tried} pictures drawn again to compare; {same} more come out the same and are kept; to draw: '
+                  + (', '.join(f'shot {k} ({v})' for k, v in todo.items()) or 'nothing') + f' ({time.time() - t_start:.0f} s)', flush=True)
+    drawn = sum(1 for i in range(first, n) if i in redo_set or not frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))
     recs, reads = [], {}
     import humancheck as HC
     hc = HC.Writer(os.path.basename(out))         # the body check (Change 1): every person, every drawing
@@ -571,6 +658,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         if p.returncode:
             raise RuntimeError(f'ffmpeg failed ({p.returncode})')
     except BaseException:                         # stopped, killed by a signal's exception, or failed: delete the partial
+        if review:
+            Q.put_back(fine)
         try:
             p.kill()
         except Exception:
@@ -580,6 +669,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                 os.remove(f)
         raise
     os.remove(wav)
+    t_drawn = time.time()
     import cover                                  # could-not-test (3): the boxes of what the film lists, as drawn,
     with open(out + cover.SIDE, 'w') as fh:       # beside the video: finish.py measures captions against these
         json.dump({'fps': fps, 'film': film, 'frames': reads}, fh)
@@ -606,9 +696,16 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
             write_pass(film, stamp0.get('faults', 0), pictures=True)
     try:                                          # rule 99 (Sam, 5 Dec): every clip clipping-checked before it is sent
         import clipstamp
+        if review:
+            print('the pictures are done; now the clipping checks', flush=True)
+            Q.begin_checks(main, cache, fps, [k / fps for k in range(first, n, 3)], shot_of)
         clipstamp.stamp_render(main, out, span[0] if span else 0.0, min(span[1], dur) if span else dur, fps)
     except Exception as e:                        # a stamp that could not be made: the send step refuses the clip
         print(f'clipping check (rule 99) could not run: {type(e).__name__}: {e}', flush=True)
+    Q.end_checks()
+    if review:
+        Q.put_back(fine)
+    print(Q.report(name, size, cache, range(first, n), shot_of, fps, drawn, t_drawn - t_start, time.time() - t_drawn, log=not span), flush=True)
     import preflight as _pf                       # named-lines: each body line answered in the film's notes
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')

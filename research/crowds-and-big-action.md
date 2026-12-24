@@ -2,7 +2,7 @@
 
 **Best-practice guidelines, not rules (Sam, 13 Nov):** read only when a shot has a mass crowd, a big vista or wide
 action (the Plan pack points here). Nothing below goes into the rulebook or the checks.
-Built from the sources in `notes/framing-research.md` "Findings" and the 16-frame study sheet
+Built from the sources in `notes/archive/framing-research.md` "Findings" and the 16-frame study sheet
 `research/framing-study.jpg` (frame numbers below are the sheet's). The rulebook and `guides/kit-catalogue.md` were
 searched first: each lesson names the closest rule, check or kit piece and says what is new. The first pass's
 technique notes (C1-C7, pencil marks) are folded in where they still count; the pencil technique stays in git history.

@@ -490,10 +490,12 @@ def bookmark_faults():
         elif sh('git', 'rev-parse', '--short=8', t + '^{commit}') != d['save'][:8]:
             out.append(f'FREEZE: {t} is not on the save {d["save"]} the registry names')
     listed = {v for d in reg.values() for v in d['videos']} | set(SHELVED)
-    for f in sorted(os.listdir(os.path.join(ROOT, 'animations'))):
-        if f.endswith(('.mp4', '.png')) and f not in listed and '-animatic' not in f:   # an animatic is not finished
-            out.append(f'FREEZE: animations/{f} belongs to no film in source/data/freeze/films.json: add it, then '
-                       f'run python3 source/freeze.py tag --push')
+    loose = [f for f in sorted(os.listdir(os.path.join(ROOT, 'animations')))
+             if f.endswith(('.mp4', '.png')) and f not in listed and '-animatic' not in f]   # an animatic is not finished
+    if loose:      # check audit, 24 Dec: one line, not one a file (24 of the 40 lines every chat's start printed)
+        out.append(f'FREEZE: {len(loose)} finished video(s) in animations/ belong to no film in '
+                   f'source/data/freeze/films.json (add each posted film, then python3 source/freeze.py tag --push): '
+                   + ', '.join(loose))
     return out
 
 

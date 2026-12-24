@@ -1,0 +1,19 @@
+# The engine's proof scene (cost cutting step I): three invented people, nobody real.
+
+# Clive: the manager
+body: 1.78 m, build heavy, man
+skin: pale | hair: side, 120 116 112
+eyes: 90 110 130
+outfit: suit 60 70 90, shirt white, tie 150 40 44, trousers 60 70 90, shoes 40 34 34
+
+# Priya: the one at the desk
+body: 1.64 m, build slim, woman
+skin: 176 120 84 | hair: long, 34 26 24
+eyes: 60 44 34 | lips: 160 80 80
+outfit: jumper 70 120 110, trousers 50 46 50, shoes 60 44 40
+
+# Dale: the new starter
+body: 1.86 m, build slim, man
+skin: 120 78 56 | hair: crop, 30 24 24
+eyes: 60 40 30
+outfit: jumper 200 150 60, trousers 60 66 84, shoes 70 60 54

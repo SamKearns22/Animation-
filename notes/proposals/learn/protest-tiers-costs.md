@@ -56,5 +56,5 @@
 - Per-chat cost did not visibly fall: Opus film chats still ~1.3-3.2% (Blessed's median was 1.5-3%). What differed is the count: 33 chats, 24 of them in 2 days, versus Blessed's ~22. No stage came in under plan. Cost per chat history (200-300k) could not be checked for chats 9-32.
 
 ## Added on Sam's note (15 Nov): two causes for chat 3 to measure first
-- **Re-reading history:** about 49% of an Opus chat's cost (notes/cost-diagnosis.md, 13 Nov); each action re-reads the whole chat so far.
+- **Re-reading history:** about 49% of an Opus chat's cost (notes/archive/cost-diagnosis.md, 13 Nov); each action re-reads the whole chat so far.
 - **Hand code searches instead of page.py:** chats 29 and 31 ran page.py 0 times and searched code by hand 25 and 26 times (notes/proposal-route.md, problem section); looking at code was ~30% of a chat's steps. Chats 29 and 31 are on the unreadable account: unchecked here.

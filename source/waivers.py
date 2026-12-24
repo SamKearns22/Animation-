@@ -198,13 +198,19 @@ def lap_faults(drawn, table=()):
 
 def unseen_faults(film, drawn, table=()):
     """Everyone in the film's CAST is drawn through views.person at least once, so the drawing checks (hands, facing,
-    the house look, the lap) see them; someone drawn another way is left out of them all, silently."""
+    the house look, the lap) see them; someone drawn another way is left out of them all, silently. The flat kit's own
+    people (blocks_people.cast put them in blocks_body.CAST) are not: what those checks look for is how that kit draws
+    (circle hands, one look, knees when seated), and the facing is the plan's own word (film_plan.view_of)."""
+    import sys
+    flat = getattr(sys.modules.get('blocks_body'), 'CAST', {})
     names = {n for _, n, _ in drawn} | {d.get('_who') for _, _, d in drawn}
     out = []
     for key, sp in (getattr(film, 'CAST', {}) or {}).items():
         if not isinstance(sp, dict):
             continue
         n = sp.get('name', key)
+        if flat.get(key) is sp:
+            continue
         if n not in names and sp.get('who', key) not in names and not waived(table, 'drawing checks', n):
             out.append(f'UNSEEN: {n} is never drawn through views.person, so the hand, facing, look and lap checks '
                        'never see them (rule 13: a row in the exceptions saying why and how they were checked)')

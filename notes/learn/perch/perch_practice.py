@@ -4,8 +4,8 @@ hanging over its front edge and swinging in turn on the beat, hands flat on the 
 "year" to the lens (voice 23.6-27.5 s). The default pose tool: the sitting kit's body (seat_solid 'body') posed by its
 joints, his outfit on top; his head the solid tipping head (tip3d). Reference: refs/ (the Resolute desk photo).
 
-    python3 notes/learn/perch/practice.py sheet OUT.jpg       four views at two swing moments, faults printed
-    python3 notes/learn/perch/practice.py clip OUT.mp4 [T0 T1] the grey practice clip with the song
+    python3 notes/learn/perch/perch_practice.py sheet OUT.jpg       four views at two swing moments, faults printed
+    python3 notes/learn/perch/perch_practice.py clip OUT.mp4 [T0 T1] the grey practice clip with the song
 
 Measured: the desk 0.76 m (500 body units at 1.52 mm); hips on its top (the thigh's half-thickness, 40, above it);
 the front edge just behind the knee (the thigh 228 long, the edge at 175: the knee 50 past it), so the shin swings

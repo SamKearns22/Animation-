@@ -1,13 +1,13 @@
 # Helper B: the armpit line
 
 ## Leak
-The record (notes/arm-analysis.md, kittest armpit_line_starts_high) holds the chat's fix, a seam over the arm's top; judged as one approach only.
+The record (notes/archive/arm-analysis.md, kittest armpit_line_starts_high) holds the chat's fix, a seam over the arm's top; judged as one approach only.
 
 ## Results
 - Sam's note, 17 Dec (notes/ledger/sam/nqmiftwr.md): "too much open area", "all our models". Added the same day: "one flowing body, not an entirely isolated segmented arm" (the coordinator's quote).
 - The same join has come back at least 7 times in 6 weeks:
   - notch and cap, 7-8 Nov, "failed four times" (source/handcheck.py)
-  - shoulder line, 12 Nov (notes/system-audit-12-nov.md)
+  - shoulder line, 12 Nov (notes/archive/system-audit-12-nov.md)
   - chips, 20 Nov (notes/one-route-kit.md)
   - greyed sleeves, 28 Nov, "seen before" (the Patriots 5 notes)
   - the V, 4 Dec (notes/archive/right-first-time-step0-notes.md)

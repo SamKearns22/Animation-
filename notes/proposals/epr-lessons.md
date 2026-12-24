@@ -21,7 +21,7 @@ joke, worse films or reused content.
   20.78 cum; moves 3.07 planned, 32.08 cum; animatic 1 at 34.21; round 1 moves 4.45 planned, 53.21 cum; round 2 0.865
   planned, 100.78 cum (about 47.6% of a week); final 0.16 planned, 101.29. Chats by day: 12 Nov 6, 13 Nov 1, 14 Nov 6,
   15 Nov 24 (42.0%), 16 Nov 24 (39.3%).
-- Kind of film: new crowd technique and research (Learn/Protest-tiers notes: notes/framing-research.md, references/
+- Kind of film: new crowd technique and research (Learn/Protest-tiers notes: notes/archive/framing-research.md, references/
   protest-tiers/, ledger "plan extras"); the brief of 12 Nov is a 4-tier screenplay with second-by-second beats
   (notes/archive/protest-tiers-brief.md). The brief was re-staged after research (notes/archive/protest-tiers-plan-r0.md;
   "re-staging" at line 378 of notes/protest-tiers.md); how much of it was speculative and later changed: for the helpers
@@ -30,7 +30,7 @@ joke, worse films or reused content.
   reopened), per-city Albania rounds 3, 4, 5 and France rounds 3, 4, 5 on single clips, Germany G12-G23, Albania A4-A39,
   France F4-F24 items (notes/protest-tiers.md; counts for the helpers to take, unchecked). The ledger rows' own notes and
   repeats fields read 0 for every chat (unrecorded).
-- Earlier cost work: notes/cost-diagnosis.md (re-reading history ~49% of an Opus chat); notes/proposals/learn/
+- Earlier cost work: notes/archive/cost-diagnosis.md (re-reading history ~49% of an Opus chat); notes/proposals/learn/
   protest-tiers-costs.md (chats 0-8 measured, chats 9-32 from handover wording; critique + rework + re-render +
   code-finding chats about 30% of that span; moves 25.3% against 7.6% planned; fix rounds on hunt lists, a pre-flight
   crash, black frames); notes/proposals/*.md (history-and-search, startup-reading, late-faults, estimates,
@@ -53,11 +53,11 @@ notes/archive/protest-tiers-handovers.md
 notes/archive/protest-tiers-brief.md
 notes/archive/protest-tiers-plan-r0.md
 notes/archive/protest-tiers-reporting.md
-notes/framing-research.md
+notes/archive/framing-research.md
 notes/archive/framing-research-handovers.md
 notes/proposals/learn/protest-tiers-costs.md
 notes/proposals/learn/code-search-count.md
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposal-route.md
 notes/proposals/history-and-search.md
 notes/proposals/estimates.md

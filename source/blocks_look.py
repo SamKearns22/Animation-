@@ -77,10 +77,17 @@ class Recorder:
         import views
         self.V, self.was = views, views.TAP[0]
         views.TAP[0] = self.tap
+        FLAT.append(self)
         return self
 
     def __exit__(self, *a):
         self.V.TAP[0] = self.was
+        if self in FLAT:
+            FLAT.remove(self)
+
+    def add(self, who, **p):
+        n = sum(q['who'].split('#')[0] == who for q in self.people)
+        self.people.append(dict(dict(who=who + (f'#{n + 1}' if n else ''), yaw=0.0, head=None, props=[], face={}, seated=False, done=True), **p))
 
     @staticmethod
     def _box(a, b):
@@ -126,6 +133,35 @@ class Recorder:
             self.cur['head'], self.cur['done'] = b, True
             if b:
                 self.cur['at']['head'] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
+
+
+FLAT = []                                     # the records open now (the flat people do not go through views.TAP)
+YAW = {'front': 0.0, 'right': 90.0, 'left': -90.0, 'back': 180.0}
+
+
+def flat(who, G, dot, ppm, size, tall):
+    """A flat person (blocks_flat's drawing G) told to every record open now: where the head, hands and feet came out. dot(p): a joint (metres, y up) as a dot of the
+    picture; ppm: dots to a metre there; size: the picture's; tall: their height. (Cost cutting step I: the board's face-size line said NOT MEASURED for every flat film.)"""
+    if not FLAT:
+        return
+    q = 1080.0 / size[0]
+    P = lambda p: [round(float(v) * q, 1) for v in dot(p)]                                             # noqa: E731
+    # the record's L is the left of the picture (views' way); the kit's L is the person's own left
+    at, side = {}, (('L', 'R') if G['near'] == 'L' else ('R', 'L')) if G['side'] else ('L', 'R') if G['shL'][0] <= G['shR'][0] else ('R', 'L')
+    for sd, k in zip('LR', side):
+        at['hand' + sd], at['foot' + sd], at['elbow' + sd], at['shoulder' + sd], at['hip' + sd] = (P(G[n + k]) for n in ('hand', 'an', 'el', 'sh', 'hip'))
+    at['chest'], at['hips'] = P((G['shL'] + G['shR']) / 2), P((G['hipL'] + G['hipR']) / 2)
+    box, hb = None, G.get('head_box')
+    if hb:
+        a, b = P((hb[0], hb[3])), P((hb[2], hb[1]))
+        if b[0] > 0 and b[1] > 0 and a[0] < 1080 and a[1] < size[1] * q:
+            box = [int(round(v)) for v in (*a, *b)]
+            at['head'] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]
+    F = G['J']['F']
+    face = {k: round(float(v), 3) for k, v in F.get('ex', {}).items() if isinstance(v, (int, float))}
+    face.update(corners=face.get('smile', 0.0), brow_up=face.get('brow', 0.0) / 11)
+    for r in FLAT:
+        r.add(str(who), yaw=YAW.get(G['view'], 0.0), k=round(ppm * q * tall / 1000.0, 4), at=dict(at), head=box, face=face, seated=G.get('sat', 0) > .3)
 
 
 def film_facts(film):

@@ -1,5 +1,5 @@
 ## Leak
-yes: the title and ask ("condense what every chat reads", "where the text can be condensed") name the remedy as rewording, and the Facts single out the branch listing, CLAUDE.md's dated tags and the over-cap notes, pointing helpers at those three levers. It also prints token figures at 4 characters a token, which the project's own measurement (notes/job-e-measurements.md: 2.35 characters a token) shows are about 40% too low.
+yes: the title and ask ("condense what every chat reads", "where the text can be condensed") name the remedy as rewording, and the Facts single out the branch listing, CLAUDE.md's dated tags and the over-cap notes, pointing helpers at those three levers. It also prints token figures at 4 characters a token, which the project's own measurement (notes/archive/job-e-measurements.md: 2.35 characters a token) shows are about 40% too low.
 
 ## Scores
 | version | quality | notes | cost | risk | undo | total |

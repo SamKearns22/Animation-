@@ -12885,84 +12885,87 @@
    "chat": "692bd537",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 7,
    "repeats": [],
    "model": "opus",
-   "cost": 0.64,
+   "cost": 5.42,
    "src": "estimate",
    "sid": "session_01J1JB7Wf1Kt9TLnRXPcAr1B",
    "effort": "xhigh",
-   "steps": 18,
-   "hist_k": 168,
+   "steps": 170,
+   "hist_k": 220,
    "kinds": {
-    "film-file search": 5.6,
-    "tool search": 31.1,
+    "film-file search": 2.4,
+    "tool search": 32.2,
     "whole-file .py read": 0.6,
-    "page.py": 1.8,
-    "renders": 3.1,
-    "pictures": 1.4,
-    "tool lookups": 1.8,
+    "page.py": 1.0,
+    "renders": 7.7,
+    "pictures": 1.0,
+    "tool lookups": 0.3,
     "app tools (chats, files sent)": 0.9,
-    "helper results": 0.3,
-    "reading notes": 0.9,
-    "Claude's words (thinking and writing)": 26.7,
-    "start-up reading": 17.9,
-    "messages and reminders": 8.0
+    "reading notes": 0.3,
+    "running checks and tools": 0.3,
+    "edit results": 0.3,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 34.4,
+    "start-up reading": 12.5,
+    "messages and reminders": 6.0
    },
    "calls": {
-    "film-file search": 5,
-    "tool search": 32,
-    "whole-file .py read": 1,
-    "page.py": 2,
+    "film-file search": 13,
+    "tool search": 183,
+    "whole-file .py read": 5,
+    "page.py": 5,
     "routine": 0,
-    "renders": 1,
-    "pictures": 2,
-    "other": 6
+    "renders": 23,
+    "pictures": 10,
+    "other": 36
    },
    "split": {
-    "usd": 2.2583,
-    "total": 2.2583,
+    "usd": 19.7521,
+    "total": 19.7521,
     "floor_k": 44,
     "blocks": {
-     "new writes": 43.7,
-     "Claude's words": 24.2,
-     "start-up floor": 22.0,
-     "carried history": 10.1
+     "Claude's words": 31.1,
+     "new writes": 28.9,
+     "carried history": 22.7,
+     "start-up floor": 17.3
     },
     "origins": {
-     "Claude's words": 32.8,
-     "result: tool search": 26.8,
-     "start-up floor": 22.0,
-     "messages and reminders": 9.8,
-     "result: film-file search": 4.2,
-     "result: page.py": 1.9,
-     "result: other": 1.4,
-     "result: pictures": 0.8,
+     "Claude's words": 48.3,
+     "result: tool search": 20.7,
+     "start-up floor": 17.6,
+     "messages and reminders": 8.4,
+     "result: film-file search": 1.7,
+     "result: renders": 1.2,
+     "result: pictures": 0.9,
+     "result: page.py": 0.6,
+     "result: other": 0.4,
+     "Claude's edits": 0.2,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "reading notes": 22.4,
-     "start-up reading (rules, tools, first files)": 22.0,
-     "commands": 10.6,
-     "thinking": 9.1,
-     "writing code": 8.0,
-     "our hooks (start-up, checks after each step)": 6.5,
+     "writing code": 20.4,
+     "start-up reading (rules, tools, first files)": 17.6,
+     "thinking": 17.0,
+     "reading notes": 9.4,
+     "reading kit code": 7.1,
+     "commands": 6.7,
+     "our hooks (start-up, checks after each step)": 6.6,
      "writing notes": 3.1,
-     "background-job notices": 3.0,
-     "start-up and handover tools": 2.9,
-     "reading film code": 2.7,
-     "reading kit code": 2.4,
-     "messages to Sam": 1.5,
-     "renders": 1.5,
-     "reading guides": 1.1,
-     "looking at pictures": 0.8,
-     "app tools (chats, files sent)": 0.8,
-     "helper and chat prompts": 0.7,
-     "small shell commands (listing, moving, copying)": 0.5,
-     "the app's notices and reminders": 0.2,
-     "running checks and tools": 0.1,
-     "helper results": 0.1,
-     "tool lookups": 0.1
+     "renders": 2.1,
+     "running checks and tools": 1.8,
+     "reading film code": 1.2,
+     "background-job notices": 1.2,
+     "start-up and handover tools": 1.1,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "messages to Sam": 1.1,
+     "looking at pictures": 0.9,
+     "the app's notices and reminders": 0.6,
+     "reading guides": 0.6,
+     "helper and chat prompts": 0.3,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -12974,95 +12977,124 @@
      [
       "notes/body-kit.md",
       4.6,
-      0.0474
+      0.0539
      ],
      [
       "notes/next-jobs.md",
       3.5,
-      0.0374
+      0.0425
      ],
      [
       "notes/audit-22-dec.md",
       3.6,
-      0.037
+      0.0421
      ],
      [
       "guides/job-packs.md",
       2.5,
-      0.027
+      0.0307
      ],
      [
       "notes/ledger/app-check.tsv",
       2.5,
-      0.026
+      0.0296
      ],
      [
       "notes/commons.md",
       1.8,
-      0.0184
+      0.021
      ],
      [
       "notes/body-kit-commons.md",
       1.8,
-      0.0177
+      0.0203
      ],
      [
       "notes/cost-cutting-job.md",
       1.5,
-      0.0159
+      0.0181
      ],
      [
       "notes/patriot-christmas.md",
       1.4,
-      0.0137
+      0.0157
      ],
      [
       "notes/tool-jobs.tsv",
       1.4,
-      0.0137
+      0.0157
      ],
      [
       "notes/cost-audit-23-dec.md",
       1.0,
-      0.0109
+      0.0124
      ],
      [
       ".claude/settings.json",
       0.8,
-      0.0083
+      0.0094
      ],
      [
       "notes/ledger/meter.tsv",
       0.6,
-      0.0061
+      0.007
      ],
      [
       "notes/ledger/patriot-christmas.md",
       0.6,
-      0.0061
+      0.007
      ]
     ],
-    "base_pct": 6.1
+    "base_pct": 6.9
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 5
+     "no show": 13
     },
     "other": {
      "shared:branches.py": 1,
-     "guides": 3,
-     "film notes": 12,
+     "guides": 6,
+     "film notes": 29,
      "shared:ledger.py": 1,
-     "other": 8,
-     "shared:film_engine.py": 1,
-     "shared:blocks_flat.py": 1,
+     "other": 41,
+     "shared:film_engine.py": 7,
+     "shared:blocks_flat.py": 9,
      "shared:views.py": 1,
-     "shared:world.py": 2,
-     "shared:satire_template.py": 2
+     "shared:world.py": 19,
+     "shared:satire_template.py": 8,
+     "shared:plangate.py": 1,
+     "shared:cover.py": 11,
+     "shared:clipcheck.py": 1,
+     "shared:sets.py": 1,
+     "shared:placed.py": 1,
+     "shared:blocks_moves.py": 2,
+     "shared:flatsolid.py": 1,
+     "shared:kittests.py": 8,
+     "shared:body.py": 2,
+     "shared:kittests_clipping.py": 2,
+     "shared:kittests_body.py": 3,
+     "shared:kitchecks.py": 2,
+     "shared:toolhealth.py": 2,
+     "shared:kitmarks.py": 1,
+     "shared:practice.py": 1,
+     "shared:huangderful_s4.py": 2,
+     "shared:projectmap.py": 3,
+     "shared:freeze.py": 1,
+     "shared:prevents.py": 1,
+     "shared:limits.py": 1,
+     "shared:costbook.py": 1,
+     "shared:handover.py": 2,
+     "shared:patriot_christmas.py": 1,
+     "shared:blocks_people.py": 3,
+     "shared:house_look.py": 2,
+     "shared:kittests_late_nov.py": 1,
+     "shared:clipstamp.py": 1,
+     "shared:preflight.py": 1,
+     "shared:filmkit.py": 2
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -13396,10 +13428,1919 @@
       "git log --oneline HEAD..FETCH_HEAD | cat; git merge -q --no-edit FETCH_HEAD 2>&1",
       "",
       280
+     ],
+     [
+      49,
+      "other",
+      "film notes",
+      "guides/rule-history.md notes/next-jobs.md guides/film-quality-rules.md guides/ki",
+      "clip(ping|s)? ?(through|check|tool)|passes through|who is in front|depth (per|fo",
+      "",
+      6860
+     ],
+     [
+      50,
+      "other",
+      "shared:satire_template.py",
+      "source/*.py source/satire_template.py notes/ledger/sam/*.md notes/said*",
+      "per_pixel\\|PER_PIXEL",
+      "",
+      6279
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      "notes/ledger/sam/zxxpd3fs.md notes/ledger/sam/vaojrklc.md notes/checks-from-the-",
+      "^| 17 ",
+      "",
+      4690
+     ],
+     [
+      52,
+      "other",
+      "film notes",
+      "notes/clipping-job.md notes/checks-from-the-start-plan.md notes/learn/clipping",
+      "python3 - <<'E' p='notes/clipping-job.md'; s=open(p).read() s=s.replace(\"## Evid",
+      "",
+      116
+     ],
+     [
+      54,
+      "other",
+      "shared:plangate.py",
+      "guides/job-packs.md source/plangate.py",
+      "plan",
+      "",
+      4381
+     ],
+     [
+      55,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 75,330p source/cover.py # all",
+      "",
+      11485
+     ],
+     [
+      56,
+      "other",
+      "shared:world.py",
+      "source/world.py source/placed.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      6732
+     ],
+     [
+      63,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 76,115p source/world.py; sed -n 224,345p source/world.py # all",
+      "",
+      7314
+     ],
+     [
+      64,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 330,548p source/cover.py # all",
+      "",
+      11515
+     ],
+     [
+      65,
+      "other",
+      "shared:clipcheck.py",
+      "source/clipcheck.py",
+      "^def person_solids",
+      "",
+      7956
+     ],
+     [
+      66,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def track",
+      "",
+      12624
+     ],
+     [
+      67,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "sed -n 380,410p source/sets.py | cut -c1-220; sed -n 440,700p source/sets.py | c",
+      "",
+      14782
+     ],
+     [
+      68,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 545,665p source/world.py; sed -n 1164,1235p source/world.py # all",
+      "",
+      9640
+     ],
+     [
+      69,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py",
+      "sed -n 1271,1390p source/world.py; sed -n 720,892p source/cover.py # all",
+      "",
+      14130
+     ],
+     [
+      70,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 180,243p source/blocks_flat.py | cut -c1-300; sed -n 305,470p source/bloc",
+      "",
+      11401
+     ],
+     [
+      71,
+      "film",
+      "before show",
+      "source/commons_flat.py source/blocks_people.py source/satire_template.py",
+      "sed -n 180,330p source/commons_flat.py | cut -c1-230; sed -n 343,380p source/blo",
+      "",
+      21161
+     ],
+     [
+      72,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_body.py",
+      "^def flat\\b",
+      "",
+      8017
+     ],
+     [
+      73,
+      "other",
+      "shared:placed.py",
+      "source/blocks_*.py source/placed.py source/*.py",
+      "G\\['z'\\|'zL'\\|'zR'\\|\\['z' *+",
+      "",
+      3712
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -5; timeout 90 git fetch -q origin claude/create-claude-md",
+      "",
+      450
+     ],
+     [
+      76,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 117,152p source/world.py; sed -n 350,540p source/world.py # all",
+      "",
+      8936
+     ],
+     [
+      77,
+      "other",
+      "shared:world.py",
+      "source/world.py source/blocks_poses.py source/blocks_flat.py",
+      "held",
+      "",
+      12276
+     ],
+     [
+      78,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/*.py source/sets.py source/blocks_body.py",
+      "\nassert s.count(a)==1\ns=s.replace(a,",
+      "",
+      4581
+     ],
+     [
+      80,
+      "other",
+      "shared:world.py",
+      "source/world.py source/placed.py",
+      "sed -n 882,1012p source/world.py; sed -n 159,200p source/placed.py # all",
+      "",
+      8885
+     ],
+     [
+      81,
+      "other",
+      "shared:world.py",
+      "source/world.py notes/learn/clipping/run.py",
+      ": 180.0}[G[",
+      "",
+      2343
+     ],
+     [
+      82,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/flatsolid.py",
+      "\\",
+      "",
+      11765
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "notes/learn/clipping/passed.py",
+      "..",
+      "",
+      1589
+     ],
+     [
+      84,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py notes/learn/clipping/passed.py",
+      "sed -n 554,575p source/blocks_moves.py | cut -c1-200; timeout 110 python3 notes/",
+      "",
+      4335
+     ],
+     [
+      85,
+      "other",
+      "shared:flatsolid.py",
+      "source/flatsolid.py notes/learn/clipping/passed.py notes/learn/clipping/clip_pro",
+      "); j=s.index(",
+      "",
+      3303
+     ],
+     [
+      86,
+      "other",
+      "shared:cover.py",
+      "source/cover.py notes/learn/clipping/run.py notes/learn/clipping/passed.py notes",
+      "python3 - <<'E' p='source/cover.py'; s=open(p).read() def r(a,b,n=1): global s a",
+      "",
+      376
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "notes/learn/clipping/passed.py",
+      "(timeout 118 python3 notes/learn/clipping/passed.py move > /tmp/p3.txt 2>&1); ta",
+      "",
+      1220
+     ],
+     [
+      88,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/blocks_*.py notes/learn/body-kit/*.py",
+      "M\\.fit\\|MV\\.fit\\|\\.fit(",
+      "",
+      789
+     ],
+     [
+      90,
+      "other",
+      "shared:satire_template.py",
+      "notes/learn/clipping/passed.py source/satire_template.py source/audit.py",
+      "def simple",
+      "",
+      4079
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "'back')",
+      "",
+      8436
+     ],
+     [
+      94,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/flatsolid.py notes/learn/clipping/passed.py",
+      "\\",
+      "",
+      902
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_health.py source/*.py notes/*.tsv",
+      "def flat_bench_people_have_a_lap",
+      "",
+      1986
+     ],
+     [
+      96,
+      "other",
+      "shared:body.py",
+      "source/body.py source/burnham.py",
+      "SMOOTH\\|def w(\\|SS\\b",
+      "",
+      4927
+     ],
+     [
+      97,
+      "film",
+      "before show",
+      "source/kittests.py source/places.py source/places_*.py source/film_engine.py sou",
+      "kittests_",
+      "",
+      2234
+     ],
+     [
+      98,
+      "other",
+      "shared:body.py",
+      "source/body.py source/burnham.py source/kittests.py source/kittests*.py",
+      "^import\\|^from",
+      "",
+      6710
+     ],
+     [
+      101,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for f in /tmp/k1.txt /tmp/k2.txt /tmp/k3.txt; do echo \"== $f\"; tail -n 5 $f | cu",
+      "",
+      1169
+     ],
+     [
+      103,
+      "other",
+      "shared:kittests_clipping.py",
+      "source/kittests_clipping.py source/kittests.py",
+      "python3 - <<'E' p='source/kittests_clipping.py'; s=open(p).read() i=s.index(\"@te",
+      "",
+      483
+     ],
+     [
+      107,
+      "film",
+      "before show",
+      "notes/learn/clipping. source/kittests*.py source/kittests.py source/commons_flat",
+      "E",
+      "",
+      5368
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "for i in 0 1 2; do echo \"== $i\"; grep -c . /tmp/kt$i.txt; tail -n 4 /tmp/kt$i.tx",
+      "",
+      1803
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "source/data",
+      "animations/drafts\\|'drafts'",
+      "",
+      2164
+     ],
+     [
+      111,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py notes/kittest-stamps.tsv",
+      "FAIL\\|passed\\|failed\\|Error",
+      "",
+      1953
+     ],
+     [
+      112,
+      "other",
+      "guides",
+      "source/*.py source/*.sh .claude/hooks/*.py source/rule_proofs.json guides/*.md",
+      "animations/drafts\\|'drafts'",
+      "",
+      4809
+     ],
+     [
+      113,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/finish.py source/handover.py",
+      "\\bnp\\b",
+      "",
+      6383
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "git ls-files -s animations | awk '{print $4}' | xargs -d '\\n' du -k | sort -k2 |",
+      "",
+      6564
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "source/kittests*.py notes/*.json notes/*.md notes/*.tsv",
+      "kittests.py --jobs",
+      "",
+      5097
+     ],
+     [
+      117,
+      "other",
+      "shared:kitchecks.py",
+      "source/kittests*.py source/kitchecks.py source/huang_mouth.py source/huang_jacke",
+      "^## \\|^# ",
+      "",
+      3346
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "sed -n 1,200p notes/next-jobs.md | cut -c1-230 | awk 'NF' # all",
+      "",
+      24784
+     ],
+     [
+      120,
+      "other",
+      "shared:kitchecks.py",
+      "notes/next-jobs.md source/kitchecks.py source/*.py .claude/hooks/*.py guides/job",
+      "faces",
+      "",
+      21791
+     ],
+     [
+      121,
+      "other",
+      "shared:toolhealth.py",
+      "notes/next-jobs.md notes/body-kit.md notes/building-blocks.md source/toolhealth.",
+      "^- \\*\\*$r",
+      "",
+      8510
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "notes/*.md notes/archive source/data/freeze/films.json",
+      "ls notes/*.md | wc -l; for f in notes/*.md; do printf \"%s\\t%s\\t%s\\n\" \"$(git log ",
+      "",
+      4194
+     ],
+     [
+      123,
+      "other",
+      "guides",
+      "notes/logs source/data/.*index guides/*.md source/*.md notes/*.md source/kittest",
+      "\\\\.(py|sh|json|tsv|txt)$",
+      "",
+      4867
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "/home/user/Animation-/source",
+      "def nearest\\(",
+      "",
+      97
+     ],
+     [
+      127,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "^FAIL\\|^kittests:",
+      "",
+      1587
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "notes/kittest-marks.tsv source/kittests*.py",
+      "solid_room_lists_only_seen_touches\\|checks_follow_the_drawing",
+      "",
+      3472
+     ],
+     [
+      129,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def unseen",
+      "",
+      4207
+     ],
+     [
+      130,
+      "other",
+      "shared:world.py",
+      "source/world.py notes/kittest-marks.tsv source/practice.py",
+      "^def _collides",
+      "",
+      5297
+     ],
+     [
+      131,
+      "other",
+      "shared:practice.py",
+      "source/practice.py source/*.py source/kittests*.py source/practice* notes/learn/",
+      "practice\\.HEIGHT\\|practice import\\|import practice",
+      "",
+      3858
+     ],
+     [
+      132,
+      "other",
+      "shared:huangderful_s4.py",
+      "notes/learn/*/practice.py source/vetoed*.py source/huangderful*.py notes/learn s",
+      "HEIGHT",
+      "",
+      7097
+     ],
+     [
+      133,
+      "other",
+      "shared:cover.py",
+      "source/patriots5*.py source/cover.py source/places*.py",
+      "^\\s*(import|from) $b\\b",
+      "",
+      1481
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "source/patriots5*.py",
+      "boat",
+      "",
+      1527
+     ],
+     [
+      135,
+      "other",
+      "shared:huangderful_s4.py",
+      "notes/learn/perch/practice.py notes/learn/perch/perch_practice.py notes/learn/ve",
+      "^{",
+      "",
+      2551
+     ],
+     [
+      136,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests_late_nov.py guides/kit-catalogue.md sour",
+      "python3 - <<'E' def edit(p,L): s=open(p).read() for a,b in L: assert s.count(a)=",
+      "",
+      1346
+     ],
+     [
+      138,
+      "other",
+      "shared:projectmap.py",
+      "source/projectmap.py source/blocks_bouts.py source/kitfilm.py",
+      "cat /tmp/r_checks_f.txt | tail -n 3 | cut -c1-300; python3 source/projectmap.py ",
+      "",
+      3388
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "notes/learn source/data/freeze/films.json source/data/* source/data",
+      "^import $w$\\|import $w ",
+      "",
+      2726
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "source/data/freeze/films.json source/data notes/ledger notes/logs source/data/",
+      "notes/ledger\\\\|stamps\\\\|notes/logs",
+      "",
+      18141
+     ],
+     [
+      141,
+      "other",
+      "film notes",
+      "source/data/freeze/films.json notes/dumbsday-v2.md",
+      "dumbsday-v2\\|DUMBSDAY\\|posted",
+      "",
+      3897
+     ],
+     [
+      142,
+      "other",
+      "shared:freeze.py",
+      "notes/archive/old-draft-videos.md source/data source/freeze.py source/handover.p",
+      "^def \\|argv",
+      "",
+      1291
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/r19-true-sizes.md notes/r22-arms.md notes/r6-turned-hea",
+      "kit-test-marks\\|next-chat-prompt",
+      "",
+      7486
+     ],
+     [
+      145,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/archive/next-jobs-to-24-dec.md",
+      "head -c 700 notes/next-jobs.md; echo ...; grep -c . notes/next-jobs.md; tail -n ",
+      "",
+      997
+     ],
+     [
+      148,
+      "film",
+      "before show",
+      "source/blocks_flat.py source/blocks_*.py source/commons_flat.py source/dumbsday_",
+      "^def person",
+      "",
+      3719
+     ],
+     [
+      150,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^import\\|^from",
+      "",
+      1221
+     ],
+     [
+      151,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/dumbsday_v2_flat.py",
+      "^def flat_person",
+      "",
+      7131
+     ],
+     [
+      152,
+      "film",
+      "before show",
+      "source/blocks_people.py source/blocks_flat.py source/dumbsday_v2_flat.py source/",
+      "def follow",
+      "",
+      9868
+     ],
+     [
+      153,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/blocks_flat.py",
+      "^def _person",
+      "",
+      6455
+     ],
+     [
+      154,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/flatsolid.py source/world.py",
+      "^def _diff",
+      "",
+      7632
+     ],
+     [
+      156,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "\\bSIDE\\b",
+      "",
+      1387
+     ],
+     [
+      160,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/see.py <<'E' print(fr.shape) H=Image.fromarray(fr); s=fr.shape[1]/(1",
+      "",
+      15
+     ],
+     [
+      165,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "is drawn over",
+      "",
+      5427
+     ],
+     [
+      166,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def layer",
+      "",
+      4848
+     ],
+     [
+      168,
+      "other",
+      "shared:world.py",
+      "source/world.py notes/learn/clipping notes/learn/clipping/run.py notes/learn/cli",
+      "def run\\|WANT\\b",
+      "",
+      2371
+     ],
+     [
+      169,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "ITEMS\\|SIZE",
+      "",
+      557
+     ],
+     [
+      170,
+      "other",
+      "shared:kittests_clipping.py",
+      "source/kittests_clipping.py guides/project-map.md guides/job-packs.md source/pro",
+      "^| \\*\\*The flat people fighting",
+      "",
+      323
+     ],
+     [
+      171,
+      "other",
+      "shared:prevents.py",
+      "notes/clipping-job.md source/prevents.py",
+      "patriot-christmas\\|commons\\|dumbsday-v2\\|wysyjebk",
+      "",
+      4475
+     ],
+     [
+      173,
+      "other",
+      "shared:toolhealth.py",
+      "source/*.py notes/learn/*/*.py source/toolhealth.py",
+      "import satire_template\\|satire_template as",
+      "",
+      1816
+     ],
+     [
+      174,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-/source && cat > /tmp/time.py <<'E' import sys,time,cont",
+      "",
+      144
+     ],
+     [
+      175,
+      "other",
+      "other",
+      "",
+      "ZBUF",
+      "",
+      2053
+     ],
+     [
+      177,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/flatsolid.py",
+      "^def _along",
+      "",
+      3227
+     ],
+     [
+      178,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/flatsolid.py source/kittests*.py",
+      "044bdf057",
+      "",
+      362
+     ],
+     [
+      179,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/blocks_flat.py source/blocks_people.py source/kittests.py",
+      ",",
+      "",
+      393
+     ],
+     [
+      180,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_dumbsday_lessons.py source/kittests*.py sourc",
+      "def hook_text_reads_the_drawing",
+      "",
+      2487
+     ],
+     [
+      181,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_dumbsday_lessons.py source/kittests_store.py ",
+      "^import subprocess\\|^HERE",
+      "",
+      782
+     ],
+     [
+      182,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL",
+      "",
+      789
+     ],
+     [
+      183,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/projectmap.py source/kittests*.py",
+      "^def \\(tool_health[a-z_]*\\|start_card_steps\\|kit_tests_rerun_only_what_changed\\|",
+      "",
+      904
+     ],
+     [
+      185,
+      "other",
+      "shared:costbook.py",
+      "source/costbook.py source/ledger.py",
+      "week\\|table\\|report\\|show",
+      "",
+      584
+     ],
+     [
+      186,
+      "other",
+      "film notes",
+      "notes/process-breakdown.md notes/ledger/",
+      "git status --short | head; git checkout -- notes/process-breakdown.md 2>/dev/nul",
+      "",
+      1547
+     ],
+     [
+      187,
+      "other",
+      "film notes",
+      "notes/ledger/patriot-christmas.md notes/patriot-christmas.md",
+      "Sam.*note\\|^| [0-9]",
+      "",
+      5743
+     ],
+     [
+      188,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/ledger/",
+      "sed -n '/^| 1 | /,/^| 34 | /p' notes/patriot-christmas.md | awk -F'|' '{print $2",
+      "",
+      11561
+     ],
+     [
+      189,
+      "other",
+      "film notes",
+      "notes/ledger/patriot-christmas.json notes/patriot-christmas.md",
+      "Sam, 23 Dec",
+      "",
+      3051
+     ],
+     [
+      190,
+      "other",
+      "other",
+      "",
+      "^kittests: \\(all passed (\\|[0-9]* failed\\)",
+      "",
+      121
+     ],
+     [
+      191,
+      "other",
+      "film notes",
+      "notes/clipping-job.md notes/next-jobs.md",
+      "^kittests: \\(all passed (\\|[0-9]* failed\\)",
+      "",
+      205
+     ],
+     [
+      192,
+      "other",
+      "shared:projectmap.py",
+      "source/projectmap.py source/handover.py",
+      "KNOWN",
+      "",
+      975
+     ],
+     [
+      193,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/clipping-job.md",
+      "timeout 115 python3 source/handover.py end --notes notes/clipping-job.md 2>&1 | ",
+      "",
+      3611
+     ],
+     [
+      197,
+      "other",
+      "shared:handover.py",
+      "notes/clipping-job.md notes/learn/clipping/run.py notes/next-jobs.md source/hand",
+      "python3 - <<'E' p='notes/clipping-job.md'; s=open(p).read() s=s.replace(\"## Sam'",
+      "",
+      287
+     ],
+     [
+      199,
+      "other",
+      "other",
+      "source/.*py notes/*.md source/*.py",
+      "^source/.*py",
+      "",
+      22
+     ],
+     [
+      200,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "def picture",
+      "",
+      1916
+     ],
+     [
+      203,
+      "other",
+      "shared:projectmap.py",
+      "source/projectmap.py guides/project-map.md source/kittests_clipping.py guides/jo",
+      ",\\n\",\"            ",
+      "",
+      879
+     ],
+     [
+      207,
+      "other",
+      "film notes",
+      "notes/archive/old-draft-videos.md source/data",
+      "^D",
+      "",
+      956
+     ],
+     [
+      208,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/*.py guides/preflight.md",
+      "def render\\|framestore\\|FILM_CACHE",
+      "",
+      3840
+     ],
+     [
+      209,
+      "other",
+      "film notes",
+      "notes/patriot-christmas.md notes/commons.md notes/birthday2.md notes/dumbsday-v2",
+      "[^|.]\\{0,120\\}\\(animatic\\|render\\)[^|.]\\{0,60\\}\\(minutes\\|min \\|hours\\|s a pictu",
+      "",
+      798
+     ],
+     [
+      210,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "^def \\|^    def ",
+      "",
+      12692
+     ],
+     [
+      211,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/satire_template.py notes/archive/trim-speedup-hando",
+      "small\\|SS",
+      "",
+      3744
+     ],
+     [
+      213,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/*.py .claude/hooks/* .claude/settings.json",
+      "setNumThreads\\|OMP_NUM\\|OPENBLAS\\|NUMBA_NUM",
+      "",
+      5453
+     ],
+     [
+      215,
+      "other",
+      "shared:patriot_christmas.py",
+      "source/patriot_christmas.py source/patriot_christmas_talk.py",
+      "cat > /tmp/thr.py <<'E' import sys,time,os; sys.path.insert(0,'/home/user/Animat",
+      "",
+      1744
+     ],
+     [
+      216,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/dep.py <<'E' # which functions each picture runs (sys.monitoring: eac",
+      "",
+      648
+     ],
+     [
+      218,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_flat.py source/blocks_face.py",
+      "ss=\\|ss = \\|HEADS\\b",
+      "",
+      1918
+     ],
+     [
+      219,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n 303,322p source/blocks_people.py | cut -c1-200; python3 - <<'E' p='source",
+      "",
+      4763
+     ],
+     [
+      220,
+      "film",
+      "before show",
+      "source/film_engine.py source/satire_template.py source/patriot_christmas.py sour",
+      "^FPS\\|^DUR\\|DRAW_FPS\\s*=\\|FILE_FPS\\s*=\\|DRAW_FPS, \\|FPS = ",
+      "",
+      1988
+     ],
+     [
+      221,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/chk.py <<'E' # one picture four ways: plain; as an animatic draws it ",
+      "",
+      447
+     ],
+     [
+      222,
+      "other",
+      "other",
+      "notes/learn",
+      "cd /tmp && rm -rf /tmp/wt && mkdir -p /tmp/wt && cd /home/user/Animation- && for",
+      "",
+      110
+     ],
+     [
+      223,
+      "film",
+      "before show",
+      "source/patriot_christmas.py source/commons_flat.py source/patriot_christmas_talk",
+      "Pool\\|def animatic\\|def movie\\|E.render\\|film_engine",
+      "",
+      2632
+     ],
+     [
+      224,
+      "other",
+      "other",
+      "",
+      "cd /tmp && cat > /tmp/cmp.py <<'E' import sys,os; root,n,k0=sys.argv[1],int(sys.",
+      "",
+      880
+     ],
+     [
+      225,
+      "other",
+      "other",
+      "notes/learn",
+      "for c in f3250a70 8173f770; do git archive $c story guides notes/learn | tar -x ",
+      "",
+      979
+     ],
+     [
+      226,
+      "film",
+      "before show",
+      "source/patriot_christmas.py source/commons_flat.py source/*.py",
+      "^def \\|Pool",
+      "",
+      5190
+     ],
+     [
+      227,
+      "other",
+      "other",
+      "",
+      "for c in f3250a70 8173f770; do for d in *; do [ -e /tmp/wt/$c/$d ] || ln -s \"$PW",
+      "",
+      1007
+     ],
+     [
+      228,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      1579
+     ],
+     [
+      229,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/*.py source/house_look source/kittests*.py",
+      "house_look\\.\\(apply\\|edges\\|shapes\\)",
+      "",
+      7309
+     ],
+     [
+      230,
+      "other",
+      "other",
+      "",
+      "sed -n 71,162p /tmp/claude-limits/print-5491-12426.txt | cut -c1-200; nproc; fre",
+      "",
+      4789
+     ],
+     [
+      231,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/film_engine.py",
+      "'review'\\|review",
+      "",
+      7784
+     ],
+     [
+      232,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/framestore.py source/kittests*.py",
+      "partial",
+      "",
+      5726
+     ],
+     [
+      233,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/satire_template.py",
+      "cp source/blocks_people.py /tmp/bp_new.py && cat > /tmp/ts.py <<'E' import sys,t",
+      "",
+      2054
+     ],
+     [
+      234,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/*.py source/kittests_late_nov.py guides/kit-catalogue.md source/clipstamp",
+      "will be drawn again\\|frames kept\\|every frame drawn again",
+      "",
+      6008
+     ],
+     [
+      235,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "sed -n 1,136p source/clipstamp.py | cut -c1-175 # all",
+      "",
+      6931
+     ],
+     [
+      237,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py",
+      "^def stamp_lines",
+      "",
+      2909
+     ],
+     [
+      238,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "^def cover_faults",
+      "",
+      4351
+     ],
+     [
+      239,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py",
+      "p.map\\|p.imap",
+      "",
+      2259
+     ],
+     [
+      240,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py source/flatsolid.py source/quickrender.py notes/",
+      "getattr(film, '[A-Za-z_]*'\\|getattr(mod, '[A-Z_]*'\\|film\\.[A-Z_]\\{3,\\}",
+      "",
+      427
+     ],
+     [
+      242,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "/source/",
+      "",
+      242
+     ],
+     [
+      243,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/if v>=1.5: print(\\(.*\\))$/if v>=1.5: print(\\1,file=sys.__stderr__,flus",
+      "",
+      651
+     ],
+     [
+      244,
+      "other",
+      "other",
+      "",
+      "prof.py\\|satire_template",
+      "",
+      736
+     ],
+     [
+      245,
+      "other",
+      "other",
+      "",
+      "kill 7113 2>/dev/null; cd /home/user/Animation- && cat > /tmp/stuck.py <<'E' imp",
+      "",
+      142
+     ],
+     [
+      246,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "^Concerns",
+      "",
+      2231
+     ],
+     [
+      247,
+      "other",
+      "other",
+      "",
+      " s [a-z_]*\\.\\| s ",
+      "",
+      2449
+     ],
+     [
+      248,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/satire_template.py source/preflight.py source/*.py",
+      "silhouette_audit",
+      "",
+      6595
+     ],
+     [
+      249,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/satire_template.py source/dumbsday*.py source/shocking.",
+      "^def _silhouette_one",
+      "",
+      3603
+     ],
+     [
+      251,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/kittests.py source/kittests_clipping.py source/",
+      "TOPICS",
+      "",
+      60
+     ],
+     [
+      252,
+      "other",
+      "guides",
+      "notes/*.md notes/archive/*.md guides/*.md notes/learn/*/README.md",
+      "worth\\|earn\\|checkval\\|audit\\|toolhealth\\|sendgate",
+      "",
+      7650
+     ],
+     [
+      253,
+      "other",
+      "other",
+      "notes/checks* notes/ledger",
+      "picture-checks|\\.clip\\.json$|report\\.txt$|faults\\.json$|bodycheck|\\.body\\.json$",
+      "",
+      1958
+     ],
+     [
+      254,
+      "other",
+      "film notes",
+      "notes/check-audit-29-nov.md notes/checks/audit.tsv notes/archive/preflight-audit",
+      "silhouette|audits|solid room|world|clipcheck|clipstamp|cover|handcheck|seencheck",
+      "",
+      10238
+     ],
+     [
+      255,
+      "other",
+      "film notes",
+      "notes/logs/kittest-reds.log notes/logs/broken.md",
+      "\\\\.clip\\\\.json$",
+      "",
+      1588
+     ],
+     [
+      256,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py notes/patriot-christmas*.md notes/vetoed*.md notes/dum",
+      "[^|]{0,200}(solid room|solid-room|clipping check|silhouette audit|general audit|",
+      "",
+      9062
+     ],
+     [
+      257,
+      "other",
+      "film notes",
+      "notes/archive/audit-22-dec.md",
+      "in [0-9] pieces|silhouette|stretches or squash|pops \\(only|frozen|solid room|THR",
+      "",
+      4532
+     ],
+     [
+      262,
+      "other",
+      "other",
+      "",
+      " end ",
+      "",
+      918
+     ],
+     [
+      265,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests",
+      "",
+      1901
+     ],
+     [
+      266,
+      "other",
+      "other",
+      "",
+      "^kittests",
+      "",
+      1596
+     ],
+     [
+      267,
+      "other",
+      "shared:film_engine.py",
+      "source/data/world/--main--/new.mp4 source/data/world/--main--/new2.mp4 source/fi",
+      "FAIL|^kittests",
+      "",
+      1311
+     ],
+     [
+      268,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_drawing.py",
+      "FAIL|PASS|^kittests",
+      "",
+      750
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 7
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "8e982738",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.69,
+   "src": "estimate",
+   "sid": "session_01J1JB7YvGtmrAfpvJqe5QM7",
+   "effort": "medium",
+   "steps": 22,
+   "hist_k": 208,
+   "kinds": {
+    "tool search": 39.9,
+    "renders": 7.4,
+    "pictures": 1.3,
+    "reading notes": 0.9,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "running checks and tools": 0.8,
+    "tool lookups": 0.9,
+    "reading chat records": 0.4,
+    "app tools (chats, files sent)": 0.5,
+    "Claude's words (thinking and writing)": 31.6,
+    "start-up reading": 12.2,
+    "messages and reminders": 3.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 37,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 2,
+    "other": 9
+   },
+   "split": {
+    "usd": 2.5336,
+    "total": 2.5336,
+    "floor_k": 45,
+    "blocks": {
+     "new writes": 51.3,
+     "Claude's words": 22.4,
+     "carried history": 14.4,
+     "start-up floor": 11.9
+    },
+    "origins": {
+     "result: tool search": 46.7,
+     "Claude's words": 30.9,
+     "start-up floor": 11.9,
+     "messages and reminders": 3.0,
+     "result: pictures": 2.7,
+     "result: renders": 2.4,
+     "result: other": 2.2
+    },
+    "named": {
+     "reading notes": 24.7,
+     "writing code": 12.3,
+     "start-up reading (rules, tools, first files)": 11.9,
+     "running checks and tools": 7.8,
+     "commands": 7.7,
+     "start-up and handover tools": 6.3,
+     "thinking": 5.8,
+     "renders": 4.5,
+     "writing notes": 4.1,
+     "reading kit code": 4.1,
+     "looking at pictures": 2.7,
+     "our hooks (start-up, checks after each step)": 2.3,
+     "reading chat records": 1.9,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "messages to Sam": 0.8,
+     "the app's notices and reminders": 0.4,
+     "background-job notices": 0.3,
+     "reading guides": 0.3,
+     "helper and chat prompts": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": 3,
+    "work_pct": 0.08,
+    "reads": [
+     [
+      "notes/checks/audit.tsv",
+      1.6,
+      0.0186
+     ],
+     [
+      "notes/check-audit-job.md",
+      0.8,
+      0.0093
+     ],
+     [
+      "notes/checks/cards.tsv",
+      0.8,
+      0.0087
+     ],
+     [
+      "notes/checks/right-first-time-sort.tsv",
+      0.8,
+      0.0087
+     ],
+     [
+      "source/checkaudit.py",
+      0.6,
+      0.0065
+     ],
+     [
+      ".claude/settings.json",
+      0.6,
+      0.0065
+     ]
+    ],
+    "base_pct": 6.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "film notes": 4,
+     "shared:checkaudit.py": 2,
+     "shared:preflight.py": 3,
+     "other": 12,
+     "shared:kittests.py": 1,
+     "shared:kitstamps.py": 4,
+     "guides": 3,
+     "shared:kitmarks.py": 1,
+     "shared:override.py": 1,
+     "shared:finish.py": 1,
+     "shared:figure.py": 2,
+     "shared:freeze.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; git status --short | head; git log -1 --format='%h %cd",
+      "",
+      9887
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/checks/* notes/check-audit-29-nov.md notes/archive/preflight-audit.md note",
+      "cd /home/user/Animation-; nproc; wc -l notes/checks/* notes/check-audit-29-nov.m",
+      "",
+      6530
+     ],
+     [
+      3,
+      "other",
+      "shared:checkaudit.py",
+      "source/checkaudit.py .claude/settings.json source/*.py notes/logs/*",
+      "cd /home/user/Animation-; sed -n 1,60p source/checkaudit.py; cat .claude/setting",
+      "",
+      4547
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/archive/preflight-audit.md notes/archive/audit-22-dec.md",
+      "cd /home/user/Animation-; cut -c1-900 notes/archive/preflight-audit.md | head -9",
+      "",
+      10489
+     ],
+     [
+      5,
+      "other",
+      "shared:checkaudit.py",
+      "source/checkaudit.py notes/checks/cards.tsv notes/checks/right-first-time-sort.t",
+      "cd /home/user/Animation-; time python3 source/checkaudit.py /tmp/audit_now.tsv |",
+      "",
+      6201
+     ],
+     [
+      6,
+      "other",
+      "shared:preflight.py",
+      ".claude/settings.json source/kittests*.py source/preflight.py source/handover.py",
+      "cd /home/user/Animation-; python3 - <<'E' import json h=json.load(open('.claude/",
+      "",
+      4168
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/logs/handover-end.log notes/archive/audit-22-dec.md",
+      "cd /home/user/Animation-; sed -E 's/[0-9]+/N/g' notes/logs/handover-end.log | cu",
+      "",
+      4447
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "cd /home/user/Animation-; cut -c1-260 notes/logs/overrides.log | tail -60; grep ",
+      "",
+      8198
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "source/data notes/logs/kittests* source/data/*.json source/data/*.tsv notes/chec",
+      "slowest\\|seconds",
+      "",
+      5045
+     ],
+     [
+      11,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "def \\|jobs\\|--",
+      "",
+      4752
+     ],
+     [
+      12,
+      "other",
+      "shared:kitstamps.py",
+      "source/kitstamps.py source/finish.py",
+      "REFUSED\\|sys.exit",
+      "",
+      5601
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "\tskipped\t[a-zA-Z -]+(\\([^)]*\\))?",
+      "",
+      3822
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "notes/*.md notes/archive/*.md",
+      "kit test[^.|]{0,80}(caught|found|failed)|caught (it|by|real)|real catch|false al",
+      "",
+      19371
+     ],
+     [
+      18,
+      "other",
+      "guides",
+      "notes/logs/kittest-reds.log notes/logs/kittest-stale-start.txt guides/job-packs.",
+      "kittests.py\\|run_stale\\|finish_gate",
+      "",
+      6934
+     ],
+     [
+      19,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "notes/[a-z/-]*mark[a-z.-]*",
+      "",
+      3103
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "[^.|]{0,160}(kit test|kittest)[^.|]{0,40}(caught|catches|found|went red|turned r",
+      "",
+      5828
+     ],
+     [
+      21,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "cd /home/user/Animation-; sed -n 40,260p source/preflight.py | cut -c1-190 # all",
+      "",
+      11900
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "notes/*.md notes/archive/*.md",
+      "body check|solid room|clipping check|clipcheck|acting check|actcheck",
+      "",
+      25639
+     ],
+     [
+      24,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "def |problems \\+=|check\\(|step\\(|_run|import |gate",
+      "",
+      6035
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/ledger/*/checks.jsonl notes/checks/right-first-time-sort.tsv",
+      "cd /home/user/Animation-; for f in notes/ledger/*/checks.jsonl; do echo \"$f\"; do",
+      "",
+      2584
+     ],
+     [
+      26,
+      "other",
+      "shared:override.py",
+      "notes/patriots5.md notes/dwpd.md notes/coplifting.md notes/vetoed.md notes/dumbs",
+      "actcheck\\|acting check",
+      "",
+      1158
+     ],
+     [
+      27,
+      "other",
+      "guides",
+      "notes/learn notes/checks",
+      "$w",
+      "",
+      3123
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv source/kittests*.py notes/kittest-marks.tsv notes/logs/",
+      "\\tknown\\t",
+      "",
+      19301
+     ],
+     [
+      29,
+      "other",
+      "shared:kitstamps.py",
+      "source/kitstamps.py source/kitfilm.py source/watcher.py",
+      "cd /home/user/Animation-; sed -n 638,665p source/kitstamps.py; sed -n 285,330p s",
+      "",
+      8197
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "notes/logs/handover-end.log source/handover*.py",
+      "^def \\w+_faults|^def \\w+gate\\w*",
+      "",
+      1628
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/archive/*.md notes/*.md notes/archive/r19-true-sizes.md notes/coplifting.m",
+      "R18",
+      "",
+      14694
+     ],
+     [
+      32,
+      "other",
+      "shared:kitstamps.py",
+      "source/kitstamps.py source/figure.py source/moves.py source/solid_seat.py guides",
+      "RUGGED\\|Edge check\\|_closing",
+      "",
+      9060
+     ],
+     [
+      33,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/preflight.md guides/job-packs.md guides/sati",
+      "shape.?audit|silhouette|picture.checks|hand check|handcheck|picture check",
+      "",
+      1532
+     ],
+     [
+      34,
+      "other",
+      "shared:kitstamps.py",
+      "source/kitstamps.py source/handover.py source/freeze.py",
+      "belongs to no film",
+      "",
+      3457
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "cd /home/user/Animation-; grep REFUSED notes/logs/handover-end.log | awk '$1>=\"2",
+      "",
+      9327
+     ],
+     [
+      36,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; python3 source/handover.py end --help 2>&1 | head -5; ",
+      "",
+      9110
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "notes/dumbsday*.md notes/patriot-christmas*.md notes/birthday*.md notes/archive/",
+      "\\bLOOK\\b|LAYER|solid room|solid-room|clipping check",
+      "",
+      7874
+     ],
+     [
+      40,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/film_engine.py source/actcheck.py notes/*.md notes/archi",
+      "acting check\\|actcheck",
+      "",
+      3285
+     ],
+     [
+      44,
+      "other",
+      "shared:figure.py",
+      "source/figure.py source/moves.py source/solid_seat.py notes/learn source/kittest",
+      "RUGGED|rugged_faults",
+      "",
+      12273
+     ],
+     [
+      45,
+      "other",
+      "shared:freeze.py",
+      "guides/film-quality-rules.md guides/*.md source/freeze.py",
+      "^\\| (6|59|13|41|42) \\|",
+      "",
+      4220
+     ],
+     [
+      48,
+      "other",
+      "shared:figure.py",
+      "source/figure.py source/moves.py source/solid_seat.py source/freeze.py source/ki",
+      "cd /home/user/Animation-; cat > /tmp/w/order.py <<'E' import sys,os sys.path.ins",
+      "",
+      843
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "notes/logs/handover-end.log source/*.py notes/learn",
+      "^(<<<<<<<|>>>>>>>)",
+      "",
+      359
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

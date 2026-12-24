@@ -14,9 +14,9 @@ import os
 import subprocess
 import tempfile
 
-from kittests import HERE, test
+from kittests import have, HERE, test
 
-NEW_FILM_KIT = ('satire_template', 'voices', 'signoff', 'audiokit')
+NEW_FILM_KIT = ('satire_template', 'film_plan', 'voices', 'signoff', 'audiokit')
 
 
 def film_loads(src):
@@ -75,7 +75,7 @@ def new_film_kit_loads_no_old_film():
     mossad_audio.py, voices.py and signoff.py burnham_film.py: that old template must be caught. (Only their own
     loads for now; the kit files they load are cleared one by one in stage 2: notes/tool-audit-list.md, list B.)"""
     now = {m: sorted(film_loads(open(os.path.join(HERE, m + '.py')).read())) for m in NEW_FILM_KIT}
-    old = subprocess.run(['git', 'show', 'a33b8e9e:source/satire_template.py'], cwd=HERE, capture_output=True,
+    old = subprocess.run(['git', 'show', have('a33b8e9e86b55548d2a931ad026e23919d5819ac') + ':source/satire_template.py'], cwd=HERE, capture_output=True,
                          text=True).stdout
     caught = sorted(film_loads(old)) if old else None
     ok = not any(now.values()) and caught == ['mossad', 'mossad_audio']

@@ -190,6 +190,14 @@ def _legs_cells(PP, sp0, yaw, on):
 V7_COMMIT = '3844e0a9'                   # GTA shot 4 version 7 as Sam saw it (21 Nov, chat 22; stills in sam-v7/)
 
 
+def have(sha):
+    """An old version of the project (its full 40-letter name) fetched when this machine's short copy lacks it (24 Dec: two tests were red on every fresh machine for that alone)."""
+    import subprocess
+    if subprocess.run(['git', 'cat-file', '-e', sha + '^{commit}'], cwd=HERE, capture_output=True).returncode:
+        subprocess.run(['git', 'fetch', '-q', '--depth', '1', 'origin', sha], cwd=HERE, capture_output=True, timeout=300)
+    return sha
+
+
 def _as_seen(commit, code, now, timeout=900):
     """Run `code` on a film exactly as Sam saw it: every source file from `commit` (the film's own timing, poses and
     kit as they were), with only the check under test taken from today (`now`: {name in the old copy: today's file}).
@@ -425,7 +433,7 @@ def _mh_one(_):
 # here with @test, in the order they always ran (drawing first, the late-November checks last).
 if __name__ == '__main__':
     sys.modules.setdefault('kittests', sys.modules['__main__'])   # one TESTS list when run as a program
-TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons', 'kittests_commons', 'kittests_dumbsday_v2', 'kittests_cost_cutting', 'kittests_sound')
+TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_engine', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons', 'kittests_commons', 'kittests_dumbsday_v2', 'kittests_cost_cutting', 'kittests_clipping', 'kittests_sound')
 for _topic in TOPICS:
     __import__(_topic)
 
@@ -569,6 +577,8 @@ def main():
     t_all = time.time()
     for fn in pick:
         t0 = time.time()
+        if 'body' in sys.modules:
+            sys.modules['body'].SMOOTH[0] = False    # a new film a test loads switches it on for itself; the next test's old film is drawn without (stray_ink, jacket_triangle: 24 Dec)
         tr.start()
         try:
             ok, detail = fn()
@@ -587,7 +597,7 @@ def main():
             known.append(fn.__name__)               # marked known, in its limit: one count line at the end
         else:
             print(f"{'PASS' if ok else 'FAIL'} {fn.__name__}: {detail}")
-            print(f"     ({(fn.__doc__ or '').strip().splitlines()[0]})", flush=True)
+            print(f"     ({((fn.__doc__ or '').strip().splitlines() or ['no note on what it guards'])[0]})", flush=True)     # (24 Dec: a test with none stopped every test after it)
             if not ok:
                 print(kitmarks.fail_note(fn.__name__, marks), flush=True)
         if ok and reads is not None:

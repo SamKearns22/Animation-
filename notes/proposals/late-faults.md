@@ -56,7 +56,7 @@ reuse). The question is which change, to which rule, tool or check, would stop t
   source/clipcheck.py) and audit (source/audit.py) run in pre-flight (source/preflight.py ~417-419). Whether a span
   clip also runs clipcheck/audit: unchecked. Chat 29 found a span check by hand: set `F.CLIP_SPAN=(t0,t1)`, then
   `clipcheck.run(F)` and `audit.run(F,t0,t1)`, about 5 s a tier.
-- What a fix chat pays before fixing (notes/cost-diagnosis.md, 13 Nov): re-reading history is ~49% of an Opus chat;
+- What a fix chat pays before fixing (notes/archive/cost-diagnosis.md, 13 Nov): re-reading history is ~49% of an Opus chat;
   chats over 200k cost most. Protest Tiers chats 0-8 ended at 90-300k history. notes/proposal-route.md: chats 29 and
   31 ran page.py (the named code finder) 0 times and searched the code by hand 25 and 26 times.
 - Blessed (the film before; notes/ledger/blessed.json) ran ~22 chats at 1.5-3% each, also with late fix rounds
@@ -69,7 +69,7 @@ notes/proposals/learn/asks-split.md
 notes/ledger/protest-tiers.json
 notes/ledger/blessed.json
 notes/protest-tiers.md
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposal-route.md
 guides/film-quality-rules.md
 guides/job-packs.md

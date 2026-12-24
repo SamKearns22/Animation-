@@ -1548,8 +1548,6 @@ def short_top_faults(img, sp):
 # ---- R7 chat 14: Sam's five notes on Kemi's sheets (26 Nov), each read from the picture alone (any scale, a JPEG too)
 FAR_TONE = 0.15         # leg_tone_faults: the shadow tone's share of the trousers at most this (Sam's frame: 0.6)
 OVER_HEM = 0.02         # leg_tone_faults: trousers lying on the outfit higher than its hem by this share of its width
-LAST_RUGGED = [0.0]
-RUGGED = 0.004          # rugged_faults: notch area (closing radius 1.5% of the width) per width squared at most this
 
 
 def _masks(img, sp):
@@ -1614,26 +1612,6 @@ def stray_ink(img, sp, where=None):
             if all(_m.hypot(x - u, y - v) > 3 * R for u, v in ends):
                 ends.append((int(x), int(y)))
     return ends
-
-
-def rugged_faults(img, sp):
-    """Sam, 26 Nov, note 4 (examples/sam-26nov-kemi-apart-crotch-line-knees.jpg): "Front-facing pose knee to calf
-    area could have smoother, less rugged lines": the trousers' outline notched (the pressed thigh's lobe stepping
-    in to the shin, stair steps). Notch area: background a disc closing of the trousers fills, per width squared.
-    Kittest rugged."""
-    from scipy import ndimage
-    a, ink, base, far, J = _masks(img, sp)
-    T = ndimage.binary_dilation(base | far, iterations=2) | ink & ndimage.binary_dilation(base | far, iterations=4)
-    cols = np.where(J.any(0))[0] if J.any() else np.where(T.any(0))[0]
-    W = float(np.percentile(cols, 99) - np.percentile(cols, 1))
-    r = max(3, int(0.015 * W))
-    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
-    disc = yy ** 2 + xx ** 2 <= r * r
-    bg = a.min(-1) > 200                                # the sheet's light ground
-    notch = ndimage.binary_closing(T, structure=disc) & ~T & bg
-    k = notch.sum() / (W * W)
-    LAST_RUGGED[0] = k
-    return ['rugged outline: notches %.4f' % k] if k > RUGGED else []
 
 
 KNEE_BEND = 0.5          # knee_faults: an inward turn of the leg's outline sharper than this (radians, about 29 degrees,

@@ -1,0 +1,12 @@
+# The film template's place (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera). Copy to story/NAME-places.txt.
+
+# place: room
+colours: wall 214 200 168 | floor 140 104 76 | ceiling 232 226 212 | wood 120 84 60 | frame 236 232 222
+
+## view: room (straight on, the whole of two people)
+camera: up 1.25, horizon 880, lens 1500
+people: A 3.4, B 3.4
+room: x -2.4 to 2.4, z 0 to 2.7, depth 4.6, fill wall, floor floor, ceiling ceiling (the room)
+window: x -1.35 to -0.65, z 1.05 to 1.95, depth 4.55, frame frame, glass 170 200 216, bars 1 (the window)
+painting: x 0.75 to 1.25, z 1.35 to 1.95, depth 4.55 (the picture on the wall)
+block: x -0.22 to 0.22, z 0 to 0.78, depth 3.2 to 3.7, colour wood (the table)

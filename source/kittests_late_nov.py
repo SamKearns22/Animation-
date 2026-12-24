@@ -81,7 +81,7 @@ def takes_cleaned_and_registered():
     mossad_audio.line is told when its check reads a raw file."""
     import takes
     ok = takes._test()
-    ok = ok and takes.plays_shared_loader([os.path.join(HERE, 'satire_template.py')]) and \
+    ok = ok and takes.plays_shared_loader([os.path.join(HERE, 'film_plan.py')]) and \
         not takes.plays_shared_loader([os.path.join(HERE, 'milburn.py')])
     return ok, 'cleaned, registered; the template plays the shared loader, Milburn does not'
 
@@ -1373,15 +1373,16 @@ def checks_follow_the_drawing():
     if miss:
         out.append(f'shot 4: crew not recorded under their names: {miss}')
     # the chat 16 frames: no false fault left (shot 1 window, shot 4 tower and wall, shot 6 behind Danny, shot 10)
-    for t in (2.75, 11.0, 20.0, 40.0):
+    boat = F.T0['10'] + 1.3                      # the boat's shot: found by its name (24 Dec: a re-timing had left the old 40.0 s on the prison gate, and this test red)
+    for t in (2.75, 11.0, 20.0, boat):
         items, frame, _ = C.record(F, t)
-        if t == 40.0:          # chat 18: the boat's men recorded once each (no key-colour copies), the boat itself too
+        if t == boat:          # chat 18: the boat's men recorded once each (no key-colour copies), the boat itself too
             from collections import Counter
             twice = [k for k, v in Counter(i['name'] for i in items if i.get('kind') == 'person').items() if v > 1]
             if twice:
-                out.append(f'40 s: recorded more than once: {twice[:4]}')
+                out.append(f'the boat shot: recorded more than once: {twice[:4]}')
             if "the boat's near side" not in {i['name'] for i in items}:
-                out.append("40 s: the boat's near side not recorded")
+                out.append("the boat shot: the boat's near side not recorded")
         bad = [f'{a["name"]} over {b["name"]}' for a, b, n in C.faults(items, frame)]
         if bad:
             out.append(f'{t} s: {bad[:3]}')
@@ -1468,7 +1469,8 @@ def frames_kept_between_chats():
 def drawn_frames_are_kept():
     """Sam's Y, 29 Nov (the patriots5 animatic crashed at frame ~340 in a check and the re-run drew all 557 again, 27
     minutes twice): a made-up 12-frame film crashes while drawing; the re-run on the same code draws ONLY the frames
-    that were not finished; a named faulty frame (--redo-frames) is drawn alone; changed drawing code draws all."""
+    that were not finished; a named faulty frame (--redo-frames) is drawn alone; changed drawing code that changes no
+    picture draws a few to compare and keeps the rest (24 Dec; a real change: animatic_draws_only_what_changed)."""
     import tempfile
     import numpy as np
     from PIL import Image
@@ -1525,7 +1527,7 @@ def drawn_frames_are_kept():
             os.environ.pop('FILM_CACHE', None)
         else:
             os.environ['FILM_CACHE'] = real
-    ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and len(changed) == 12
+    ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and 0 < len(changed) < 12
     return ok, (f'crash left {len(done)} frames kept; re-run drew {again}; one named frame drew {one}; '
                 f'changed code drew {len(changed)}')
 

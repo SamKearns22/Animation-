@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from kittests import test  # noqa: F401  (the shared helpers stay in kittests.py)
+from kittests import have, test  # noqa: F401  (the shared helpers stay in kittests.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -75,7 +75,7 @@ def house_defaults_no_title_no_signoff():
     import burnham as B
     from kittests import _finish_fake
     import finish
-    tree = ast.parse(open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read())
+    tree = ast.parse(open(os.path.join(HERE, 'film_plan.py'), encoding='utf-8').read())
     title = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                  and getattr(n.targets[0], 'id', '') == 'TITLE')
     ink = lambda t: _title_ink(B, t)
@@ -428,14 +428,14 @@ def full_kit_run_only_when_work_done():
     return not bad, '; '.join(bad) or 'a full run waits for the finished work; small runs go through'
 
 
-BEFORE_6_7 = '044bdf057'   # the main line just before Dumbsday lessons 6 and 7 (21 Dec): the old way, for the red proofs
+BEFORE_6_7 = '044bdf057299e103a7bf5d2da8168e87868e7a65'   # the main line just before Dumbsday lessons 6 and 7 (21 Dec): the old way, for the red proofs
 
 
 def _old_module(name, commit=BEFORE_6_7):
     """source/NAME.py as it was at `commit`, loaded as its own module (never replacing today's); None when the commit
     is not in this copy."""
     import importlib.util
-    r = subprocess.run(['git', 'show', f'{commit}:source/{name}.py'], cwd=os.path.dirname(HERE), capture_output=True)
+    r = subprocess.run(['git', 'show', f'{have(commit)}:source/{name}.py'], cwd=os.path.dirname(HERE), capture_output=True)
     if r.returncode or not r.stdout:
         return None
     path = os.path.join(tempfile.mkdtemp(), f'{name}_old.py')
