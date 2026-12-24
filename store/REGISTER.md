@@ -82,10 +82,10 @@ was, with Sam's yes and the reason written here.
 | `acting_before.py` (cut from `acting.py`) | `source/acting.py` (`BEFORE_MOVES_KIT`) | 3 Dec 2026 | 30 films with talking lines before 30 Nov | - | the acting standard let them off by name; finished films are drawn from their saved copies (stage 2, chat 4) |
 | the switches' old sides (moved, not stored yet) | `source/people.py` (`BEFORE_DEFAULTS`, `_SEX`, `_SEATED`, `_BODY`, `_BOB`, `_POOL`, the load and crowds they steered) | 3 Dec 2026 | Blessed, Open Wounds, GTA, Milburn, Patriots 5, Protest Tiers, Huwbris, the face tool cast | `source/people_before.py`, loaded only by finished films' own files (kittest `old_sides_only_for_finished_films`); the kit has one way | moves to `store/source/` with the last finished films' own code (stage 2, chat 4) |
 
-## Moved 24 Dec 2026 (Sam, 24 Dec: "Old film code audit, refining and stripping sounds great"): 166 files, about 98,800 lines
+## Moved 24 Dec 2026 (Sam, 24 Dec: "Old film code audit, refining and stripping sounds great"): 168 files, about 100,400 lines
 Why: no new film, tool or guide step loads them, and they filled every search of `source/`. Before they moved, each finished film with a saved copy was drawn once
 from that copy and laid beside its posted video: all 28 match (24 Dec; a frame 40% in), and so do both Birthday films, whose saved copy is the save below. Shocking Behaviour, Polanski and the Listening and Learning looks have no bookmark: the save below is theirs. The last save with all of them in `source/`: `0ff4dd1d30ad5c5893d75cd2abc92257abf5ce00`.
-Bring one back with `git mv store/source/NAME.py source/`. Still in `source/` because something live loads them: Open Wounds' two files (a kit test), the Patriot's cast files
+Bring one back with `git mv store/source/NAME.py source/`. Still in `source/` because something live loads them: the Patriot's cast files
 (Patriot Christmas), and Grand Theft Autism's cars and cast (the old solid bodies).
 
 | film | files |
@@ -106,7 +106,7 @@ Bring one back with `git mv store/source/NAME.py source/`. Still in `source/` be
 | MidTerminal | `midterminal.py`, `midterminal_cast.py`, `midterminal_moves.py`, `midterminal_set.py` |
 | Milburn | `milburn.py`, `milburn_forest.py`, `milburn_props.py`, `milburn_sets.py`, `milburn_voice.py` |
 | Netan-yahoo news studio | `newsdesk_cast.py`, `newsdesk_props.py`, `newsdesk_set.py` |
-| Open Wounds | `ow_room_plan.py`, `pose_test.py` |
+| Open Wounds | `brexit_is_done.py`, `brexit_is_done_action.py`, `ow_room_plan.py`, `pose_test.py` |
 | Patriots 4 | `patriots4_cast.py` |
 | Poker-mon | `poker_mon.py`, `poker_mon_cast.py`, `poker_mon_room.py` |
 | Polanski, the old pose reel and its parts | `polanski.py`, `reel.py`, `satire_parts.py`, `series.py` |
