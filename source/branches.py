@@ -21,6 +21,7 @@ MAP
     python3 source/branches.py scan [--days 30]
 """
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -33,7 +34,20 @@ SKIP = ('notes/ledger/',)
 
 
 def _git(root, *a, timeout=60):
-    return subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, timeout=timeout)
+    """One git step. Out of time, it is asked to stop (SIGTERM, its helpers too) and not killed: a killed fetch left .git/shallow.lock
+    behind, and every later look at the branches failed for the whole chat (24 Dec)."""
+    p = subprocess.Popen(['git', '-C', root] + list(a), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGTERM)
+        try:
+            p.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+        raise
+    return subprocess.CompletedProcess(p.args, p.returncode, out, err)
 
 
 def fetch(root=None, remote='origin', days=DAYS):
@@ -133,9 +147,11 @@ def main(argv):
             print(f'BRANCHES: none hold work the main line lacks (last {days} days)')
         return 0
     if argv[0] == 'scan':
-        fetch(days=days)
+        ok = fetch(days=days)
         print('\n'.join(line(b) for b in scan(days=days)) or 'none')
-        return 0
+        if not ok:
+            print('BRANCHES: COULD NOT FETCH, so this list is from what was here already; try: git fetch origin')
+        return 0 if ok else 1
     print(__doc__)
     return 1
 

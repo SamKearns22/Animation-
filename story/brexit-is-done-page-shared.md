@@ -6962,20 +6962,20 @@
 - 222: `at_seat` The frame of `who` sat at one seat, and the measures the drawing needs.
 - 245: `draw` Seat, person and whatever is in front of them. G: their drawing if it is already worked out (a move).
 
-## branches.py (144 lines)
+## branches.py (160 lines)
 - 1: (the file) branches: the few branches holding work the main line lacks, printed at the start of every chat (startup-fixes, change 2, Sam's Y 16 Nov). Why: CLAUDE.md asks every chat to merge newer work on other branches. Chats ran `git branch -r` (254 branches, ~3.9k tokens, ~2.0k read a chat) and most were cost-row bookkeeping (change 1 ended that). This copy is shallow (history from 11 Nov), so comparing files with the main line marks every old branch as different (F2): the scan uses each branch's OWN commits instead. MAP scan() ......... fetch every branch tip; a branch is listed when the newest version its own commits (merges left out) from the last DAYS days made of some file outside notes/ledger/ (cost rows and Sam's saved messages reach the main line by themselves) never appeared on the main line or in this copy (judged by content: the main line was rewritten once, so old branches share no commits with it); its age and those files start .......... the SessionStart hook (.claude/hooks/setup.sh): one line per listed branch, nothing else unsettled() .... `handover.py end`: scans again (fresh fetch) and returns the listed branches that are neither merged nor named in the film's notes (the rule: merge or name every branch the start lists) python3 source/branches.py start (the start hook's printout) python3 source/branches.py scan [--days 30]
-- 28: HERE (data)
-- 29: ROOT (data)
-- 30: MAIN (data)
-- 31: DAYS (data)
-- 32: SKIP (data)
-- 35: `_git` 
-- 39: `fetch` Every branch tip, and the main line's history back DAYS + 2 days (a shallow copy otherwise knows only its ¦ last day or so, and older merged work would look missing).
-- 54: `_blobs` Every file version (blob id) the given history ever held: work whose last version is here has been merged.
-- 60: `scan` [(branch, age in days, commit count, [files])] for branches with recent work held nowhere here, newest first. ¦ The main line's history was rewritten at least once (old branches share no commits with it) and this copy is shallow, so 'merged' is judged by content: a branch is listed when the last version its own recent commits made of some file (outside notes/ledger/) never appeared on the main line or in this copy.
-- 106: `line` 
-- 113: `unsettled` Listed branches (fresh scan) neither merged here nor named in the notes: the handover's refusal.
-- 119: `main` 
+- 29: HERE (data)
+- 30: ROOT (data)
+- 31: MAIN (data)
+- 32: DAYS (data)
+- 33: SKIP (data)
+- 36: `_git` One git step. Out of time, it is asked to stop (SIGTERM, its helpers too) and not killed: a killed fetch left  ¦ .git/shallow.lock behind, and every later look at the branches failed for the whole chat (24 Dec).
+- 53: `fetch` Every branch tip, and the main line's history back DAYS + 2 days (a shallow copy otherwise knows only its ¦ last day or so, and older merged work would look missing).
+- 68: `_blobs` Every file version (blob id) the given history ever held: work whose last version is here has been merged.
+- 74: `scan` [(branch, age in days, commit count, [files])] for branches with recent work held nowhere here, newest first. ¦ The main line's history was rewritten at least once (old branches share no commits with it) and this copy is shallow, so 'merged' is judged by content: a branch is listed when the last version its own recent commits made of some file (outside notes/ledger/) never appeared on the main line or in this copy.
+- 120: `line` 
+- 127: `unsettled` Listed branches (fresh scan) neither merged here nor named in the notes: the handover's refusal.
+- 133: `main` 
 
 ## builtin.py (66 lines)
 - 1: (the file) builtin: prints the "Built in" table (what the kit does by itself on every film) from the tags beside the code. Sam, 9 Dec: a rule a tool simply does is not a rule to read. Each such tool carries one comment line next to the code that does it: # BUILT-IN <old rule number> | <what it does for the film, in plain words> | test: <kittest names> so the table is read from the code and cannot drift from it. Change a tool: change its tag beside it. python3 source/builtin.py the table (rule, what it does, where, test) python3 source/builtin.py check faults: a named test that does not exist, a rule tagged twice in one place python3 source/builtin.py untested the built-in rules with no test named (the gaps)
@@ -7816,33 +7816,33 @@
 - 41: `measure` 
 - 59: `faults` 
 
-## film_plan.py (1171 lines)
-- 1: (the file) film_plan: A FILM FROM ITS WORDS (cost cutting step I; Sam's Y 23 Dec, "I'd start now" 24 Dec). The one road for a new film: its people file, its places file and its shot plan are read here, joined, and given to film_engine; nothing is joined by hand. The film's own code is `import film_plan; film_plan.film(globals(), 'NAME')` and nothing else. python3 source/film_plan.py new NAME source/NAME.py and its three text files, copied from the template python3 source/film_plan.py faults NAME seconds: every word, place, reach, walk and size in the plan that cannot be drawn as written, by line number; and how big each face will be, beside films Sam liked python3 source/film_plan.py times NAME every shot, line and key with its time in film seconds, once the takes are in python3 source/NAME.py cast | stills | check | final as every film (main()) THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ') hook: WORDS | y 880, tilt -7 Sam's Hook Text line 1 A: What A says. | at 0.3, takes 2.1 a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen sound: FILE | at TIME, gain .8 an effect, its real start on the TIME ## shot NAME: to TIME a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line) view: V a camera of story/NAME-places.txt (the set, in metres) people: A, B who is in it. Where they stand carries on from the shot before camera: whole A B | chest B from TIME over .6 view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them A: at -0.45 3.2, faces B a mark: metres across and away from the camera (, up .18: on a stage). faces us, away, left, right, or a person A looks: at B | us from TIME also down, up, left, right, or a thing's name A face: furious | smug big from TIME actingset's feelings, slight / clear / big; `calm` A arms: folded | R chin L support by TIME blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ... A hand R: on the table by TIME fast | rest by T a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet) A nods: at TIME A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture) A holds: R mug from TIME | nothing from TIME blocks_flat's held things A walks: from -2 3.2 to -0.45 3.2, from TIME also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted A sits: 0.46 on a chair | stands from TIME the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none) A does: stumble from TIME any blocks_acts act, or `dance disco` TIME: seconds of the film; "word" (or "two words") as it is said; line 2 (its start), line 2 end; start, cut (this shot's); end; each may have +0.2 or -0.2. from: it begins then. by: it is done then. HOW Film(name) .. the text read (parse) and timed (when) | state(t) .. everything that is on the drawing at t: camera, people, each one's frame | paint(state) .. the picture, through places.paint_with, so sets, people and things go far to near by their metres; the ONE place people are drawn (blocks_people.draw), so what the clipping tools build there reaches every film | key(t) .. a fingerprint of what is on that drawing (film_engine keeps a drawing until ITS fingerprint changes: a changed line of the plan redraws only the drawings it changes) | faults() .. what cannot be drawn as written | film(g, name) .. a film module's names EXTRA .. a film may add extra(t) -> [(metres from the camera, draw(img), anything that tells one drawing from the next)] for what the plan has no words for yet (a fight, a crowd, a car)
-- 47: HERE (data)
-- 48: ROOT (data)
-- 55: FPS (data)
-- 56: TITLE (data)
-- 57: FRAMES (data)
-- 58: CROWN (data)
-- 59: WALK (data)
-- 60: LEAD (data)
-- 61: NUM (data)
-- 62: SIDES (data)
-- 63: CHAN (data)
-- 66: `class Bad` 
-- 70: `smooth` 
-- 76: `split` Split at `by` outside quotes.
-- 86: `keys` 'folded | hips from "reply" over .4' -> [dict(what, frm, by, over, pace)]
-- 105: `parse` The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts) ¦ ]). Every part keeps its line number.
-- 179: `plain` 
-- 185: `_walk` (frames 24 a second with the ground taken out of them, how far along each is 0 to `way`), started and ended wi ¦ th the feet together. secs None: his own pace.
-- 224: `between` Frame a on its way to frame b, bone by bone.
-- 236: `_act` 
-- 244: `feel` 'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's,  ¦ looked at there on eleven people).
-- 268: `class Film` 
-- 954: `film` Everything film_engine, the checks and the tools ask a film module for, put in g (its globals()). What the fil ¦ m sets for itself after this call is its own.
-- 1108: `main` cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp ¦ ]
-- 1141: `new` A new film's four files, copied from the template.
+## film_plan.py (1201 lines)
+- 1: (the file) film_plan: A FILM FROM ITS WORDS (cost cutting step I; Sam's Y 23 Dec, "I'd start now" 24 Dec). The one road for a new film: its people file, its places file and its shot plan are read here, joined, and given to film_engine; nothing is joined by hand. The film's own code is `import film_plan; film_plan.film(globals(), 'NAME')` and nothing else. python3 source/film_plan.py new NAME source/NAME.py and its three text files, copied from the template python3 source/film_plan.py faults NAME seconds: every word, place, reach, walk and size in the plan that cannot be drawn as written, by line number; and how big each face will be, beside films Sam liked python3 source/film_plan.py times NAME every shot, line and key with its time in film seconds, once the takes are in python3 source/NAME.py cast | stills | check | final as every film (main()) THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ') hook: WORDS | y 880, tilt -7 Sam's Hook Text line 1 A: What A says. | at 0.3, takes 2.1 (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen sound: FILE | at TIME, gain .8 an effect, its real start on the TIME ## shot NAME: to TIME a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line) join: later time has passed since the shot before (else everybody carries straight on over the cut: playing.py) view: V a camera of story/NAME-places.txt (the set, in metres) people: A, B who is in it. Where they stand carries on from the shot before camera: whole A B | chest B from TIME over .6 view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them A: at -0.45 3.2, faces B a mark: metres across and away from the camera (, up .18: on a stage). faces us, away, left, right, or a person A looks: at B | us from TIME also down, up, left, right, or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that A face: furious | smug big from TIME actingset's feelings, slight / clear / big; `calm` A arms: folded | R chin L support by TIME blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ... A hand R: on the table by TIME fast | rest by T a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet) A nods: at TIME A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture) A holds: R mug from TIME | nothing from TIME blocks_flat's held things A walks: from -2 3.2 to -0.45 3.2, from TIME also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted A sits: 0.46 on a chair | stands from TIME the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none) A does: stumble from TIME any blocks_acts act, or `dance disco` TIME: seconds of the film; "word" (or "two words") as it is said; line 2 (its start), line 2 end; start, cut (this shot's); end; each may have +0.2 or -0.2. from: it begins then. by: it is done then. HOW Film(name) .. the text read (parse) and timed (when) | state(t) .. everything that is on the drawing at t: camera, people, each one's frame | paint(state) .. the picture, through places.paint_with, so sets, people and things go far to near by their metres; the ONE place people are drawn (blocks_people.draw), so what the clipping tools build there reaches every film | key(t) .. a fingerprint of what is on that drawing (film_engine keeps a drawing until ITS fingerprint changes: a changed line of the plan redraws only the drawings it changes) | faults() .. what cannot be drawn as written | film(g, name) .. a film module's names EXTRA .. a film may add extra(t) -> [(metres from the camera, draw(img), anything that tells one drawing from the next)] for what the plan has no words for yet (a fight, a crowd, a car)
+- 48: HERE (data)
+- 49: ROOT (data)
+- 57: FPS (data)
+- 58: TITLE (data)
+- 59: FRAMES (data)
+- 60: CROWN (data)
+- 61: WALK (data)
+- 62: LEAD (data)
+- 63: NUM (data)
+- 64: SIDES (data)
+- 65: CHAN (data)
+- 68: `class Bad` 
+- 72: `smooth` 
+- 78: `split` Split at `by` outside quotes.
+- 88: `keys` 'folded | hips from "reply" over .4' -> [dict(what, frm, by, over, pace)]
+- 107: `parse` The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts) ¦ ]). Every part keeps its line number.
+- 185: `plain` 
+- 191: `_walk` (frames 24 a second with the ground taken out of them, how far along each is 0 to `way`), started and ended wi ¦ th the feet together. secs None: his own pace.
+- 230: `between` Frame a on its way to frame b, bone by bone.
+- 242: `_act` 
+- 250: `feel` 'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's,  ¦ looked at there on eleven people).
+- 274: `class Film` 
+- 984: `film` Everything film_engine, the checks and the tools ask a film module for, put in g (its globals()). What the fil ¦ m sets for itself after this call is its own.
+- 1138: `main` cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp ¦ ]
+- 1171: `new` A new film's four files, copied from the template.
 
 ## finish.py (335 lines)
 - 1: (the file) The finishing step for every TikTok film (Sam, 15 Oct), so nothing is forgotten: from the clean, untitled render, burn in the captions (rule 62), deliver at 1.1x with voices at their normal pitch (rule 70), add the Hook Text (rule 75), in that order. No CranbriJoos sign-off unless asked (Sam, 18 Dec; Dumbsday lessons 3, 20 Dec): --signoff adds it (rule 52) with the film's follow line (story/follow-lines.md); --no-signoff is still accepted and changes nothing. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) has_sound() ...... video_info() ..... (width, height, fps) of a video. load_film() ...... film_hook() ...... The film's HOOK as finish.py's own arguments: (text, [flags]). subtitle_list() .. [(first frame, last frame + 1, text)] from the film's caption_at, frame by frame. burn_subtitles() .. Every frame through Python: the film's subtitle drawn on top, exactly as its render speed_up() ....... Rule 70: the picture and the sound played `speed` times faster, the voices at their _duration() ...... take() ........... Remove `flag` (and its n values) from rest; return the values (or None if absent). _left() .......... named-lines change 2 (Sam's Y, 23 Nov; rule 59): the lines with no written answer of main() ........... tables: HERE, FF, HOOK_FLAGS python3 finish.py CLEAN.mp4 OUT.mp4 --film NAME python3 finish.py CLEAN.mp4 OUT.mp4 --film NAME ["Hook Text"] [--y 1180] [--x 540] [--w 400] [--until 3.6] [--centre] either way: [--signoff [--signoff-speed 1.0]] (no sign-off unless --signoff) --film NAME reads source/NAME.py (refused without it, or without the film's captions): * its caption_at(t): the captions, read on every frame and drawn in the kit's style (subtitles.draw: Montserrat Black, white, black outline and shadow; a film's own draw_subtitle only if it has one), so a caption wording or timing note costs seconds, not a render. The film's whole renders leave them out. A film with no caption_at is refused (rule 62: captions on every animatic and final; tool job, 11 Nov: no more SUBTITLES_AT_FINISH opt-in). Films finished before 11 Nov drew their captions in the picture: they are never finished again. * then the whole film is sped to SPEED (1.1x, subtitles.SPEED) with the voices kept at their pitch, so the Hook Text's 0.5 s pop and the sign-off's 1 s, added after, stay as they are on the delivered file; * its HOOK = (text, {'y':, 'x':, 'w':, 'until':, 'centre':}): the Hook Text and where it sits ('until' in seconds of the delivered file); the Hook Text check (hookcheck.py, rule 10) runs first and stops on a fault unless that line has its own written answer in the notes' "## Exceptions" (named-lines, Sam's Y 23 Nov: --faults-named no longer passes a list). Hook Text words or flags typed on the command line override HOOK (and say so). * the readable check (could-not-test 3, 23 Nov): every text piece the places painter drew (name cards, signs, notices) and every KEEP_CLEAR box, as the render drew them (CLEAN.mp4.readable.json, written by the render), against the captions and the Hook Text: 5% or more of one covered is a fault (each line answered in the notes, as above). * the kit tests (Sam's pick 1, 25 Nov): every kit test must have a pass on the current files (source/kitstamps.py); the stale ones run first, and any still without a pass refuses (Override still applies). * a check pre-flight could not run (clipcheck's COULD NOT TEST) refuses even with --faults-named: only that check's row in the notes' "## Exceptions" with Sam's Y lets it by (film_engine.untested_fault). Keep CLEAN.mp4 (in source/data/FILM/, not on GitHub) so the Hook Text and captions can change without a re-render. A --small clean render (540 x 960) works too: the captions are drawn at full size and scaled to fit.
@@ -9886,36 +9886,29 @@
 - 102: `baseline` Every piece that exists now, marked seen with no picture (finished films: never drawn).
 - 129: `main` 
 
-## plangate.py (255 lines)
-- 1: (the file) plangate: the plan gate (Sam's Y, 6 Dec: "How do we prevent you from forgetting again? It doesn't work if you don't use it."). A plan for a build or a fix is not saved unless it carries a short block answering Statement One and each of the seven Right First Time points in CLAUDE.md, one line apiece. A point about drawing correctly (1-5) cannot be answered with "add a check": its answer must say where the fix goes into the drawing, the kit or the tool (a checker may be named too, but only as a backstop). Taught by the first neck plan of 6 Dec, written from habit with a checker as the fix (notes/plangate/neck-plan-6dec.md, kept as the kit test's saved example). The gate runs as a PreToolUse hook on Edit/Write/MultiEdit, so a chat cannot forget to use it; a plan written some other way (a shell command) is caught at the end of the turn by the Stop hook (`stop`), which reads every plan the chat added since the main line. A plan: a line that starts "Plan" (as a bullet, in bold, or "Plan:"/"Fix plan"/"Staging plan"), in a plan place (PLACES). Its section (from its "## " heading to the next) must hold the block: Gate (Statement One and Right first time): - S1 quality and cost: ... - 1 proven methods: ... - 2 tools hold the limits: ... - 3 look as a viewer: ... - 4 views the drawing can carry: ... - 5 physical: ... - 6 note given twice: ... - 7 choices not mistakes: ... MAP PLACES ........... the files a plan is written in (next-jobs, notes, story staging and plan files) POINTS ........... the eight lines: S1 and 1-7, what each must answer is_plan_line ..... a line that starts a plan block_faults ..... one section's text -> [] or the reasons it is refused text_faults ...... a whole file's text -> faults for every section holding a plan line in `only` (or every one) hook ............. PreToolUse (Edit/Write/MultiEdit): deny a plan-place edit that adds a plan without the block stop ............. Stop hook: plans added since the main line without the block (the shell route) -> block once check FILE ....... python3 source/plangate.py check FILE (every plan in a file; exit 1 on a fault) template ......... python3 source/plangate.py template (prints the block to fill in)
-- 44: HERE (data)
-- 45: ROOT (data)
-- 46: MAIN (data)
-- 48: PLACES (data)
-- 49: SKIP (data)
-- 51: POINTS (data)
-- 63: DRAWING (data)
-- 64: HEAD (data)
-- 65: ROW (data)
-- 66: PLAN (data)
-- 67: CHECKY (data)
-- 69: INTO (data)
-- 72: EMPTY (data)
-- 73: COST (data)
-- 76: `in_place` 
-- 81: `is_plan_line` 
-- 85: `block_faults` One section's text -> [] or why its plan is refused.
-- 113: `sections` [(heading, section text)] split at '## ' headings (the text before the first is one section too).
-- 128: `text_faults` Faults for every section holding a plan line (in `only`, a set of stripped lines, when given).
-- 138: `_after` (text before, text after) of the file this Edit/Write/MultiEdit makes.
-- 154: `added_plans` 
-- 159: `decide` 
-- 174: `hook` 
-- 190: `_git` 
-- 195: `stop_faults` Plans added (committed or not) since the main line, in plan places, without the block.
-- 214: `stop` 
-- 231: `template` 
-- 237: `main` 
+## playing.py (238 lines)
+- 1: (the file) playing: who looks at whom, how one shot joins the next, and what each person's acting says, worked out from a film's plan before anything is drawn (acting and joins job, Sam's Y, 24 Dec). Why: notes/acting-and-joins-job.md (Sam's notes on 14 films). The most repeated ones were eyes on nobody, poses that jump at a cut, and somebody in the picture doing nothing. PREVENTED (film_plan calls these; a plan has to say nothing) minds(F, who) ........ the eyes' own keys: a speaker looks at whom he speaks to (a breath before he starts), everyone else at whoever speaks, each after his own short wait. A written `A looks:` wins until `A looks: speaker` gives the eyes back. over_the_cut(F) ...... what a shot says with no time (`B arms: folded`) is a change already under way when the cut comes and done just after it, for anybody the shot before also showed. It used to be there at once. TOLD (film_plan faults, in seconds, by line number) joins(F) ............. each cut inside one place: a hand or elbow over JUMP m from where it was, somebody standing somewhere else, turned, sat down or empty-handed, gone or there all at once, two people who swapped sides, a camera that hardly changed. `join: later` in the shot: time has passed, nothing is compared. acting(F) ............ a line said with no feeling written, a listener in the picture who does nothing through a line, a silent shot in which somebody does nothing, one face held over HELD s, `slight` on a face too small to show it. Stillness is an answer when it is written: `B face: calm from line 2`. A FILM WITH ITS OWN DRAWING CODE (nothing runs this by itself) cuts(rec) ............ the same jump, from the record its animatic keeps beside it: python3 source/playing.py OUT.mp4.look.json. Look before believing it: in older films a big jump may be meant.
+- 25: JUMP (data)
+- 26: MOVED (data)
+- 27: SAME (data)
+- 28: HELD (data)
+- 29: SMALL (data)
+- 31: LISTEN (data)
+- 32: DOES (data)
+- 33: CARRIED (data)
+- 37: `_wait` 
+- 41: `spoken_to` Whom a line is said to: `line 1 A to B:`; or whoever spoke last before it, or speaks next, in the same place;  ¦ or the only other person there.
+- 54: `minds` 
+- 64: `over_the_cut` 
+- 80: `joined` Two shots that follow on: one place, no time passed.
+- 86: `pose` A flat person's hands and elbows, metres from the middle of the hips, by the side of the PICTURE they are on.
+- 92: `_inside` Somebody at x, d well inside the picture of shot s at t.
+- 100: `joins` 
+- 155: `_done` What somebody is written to do between a and b (a look counts when it was given a time: the rest of the eyes l ¦ ook after themselves).
+- 160: `acting` 
+- 207: `cuts` [(time, who, part, metres)] of every join in a blocks_look record, the most first in each. Two shots of differ ¦ ent places have nobody's hips to compare by, so a big jump there may be meant.
+- 226: `_arms` 
+- 231: `told` 
 
 ## popcheck.py (274 lines)
 - 1: (the file) popcheck: finds things that POP in a clip, so Sam never has to circle them (Sam, 4 Dec: "a more advanced tool to spot pop-ins in a video"). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) load() ........ pop_blobs() ... Blobs in `cur` that the motion from `prev` does not explain. Returns (mask, [(x, y, where() ....... _region() ..... stays() ....... Vetoed lessons fix 1 (Sam's Y, 18 Dec): a true pop is a still part of the picture th sheet_of() .... Every pop on one sheet (before | after, the place boxed, its time on Sam's clock), t run() ......... still_only (fix 1): only true pops (stays()), cuts left out; the finishing step's wa video() ....... Fix 1 (Sam's Y, 18 Dec): the true pops in a video, still shots only, as ([(time on t video_fps() ... stamp() ....... Run over the clean render, record (and the sheet) beside the delivered video, return checks_line() .. The pop finder's part of the "Checks:" line (advice only, rule 93). send_faults() .. For the send gate: the pop line of any video finish.py made (animatic or final), as tables: CUT_SHARE, STILL_SPAN, SIDE, MAX_LISTED, FROM What a pop is: a piece of the picture that appears, vanishes, jumps or changes layer between one frame and the next without having moved there. Smooth motion is not a pop (the whole picture slides as the camera moves), so the tool first measures how every little patch of picture moved (optical flow), slides the previous frame along that motion to where the next frame should be, and looks at what is still wrong: a blob that is not explained by any movement. python3 source/popcheck.py FRAMES_DIR [--fps 30] [--sheet OUT.jpg] [--max 12] python3 source/popcheck.py video FILE.mp4 [T0 T1] true pops only (still and changed for good), cuts left out python3 source/popcheck.py stamp CLEAN.mp4 VIDEO.mp4 [SPEED] finish.py runs this on every finished video (fix 1) FRAMES_DIR holds f00000.png ...; prints each pop as: time, frame, where on the screen (top/middle/bottom, left/centre/right), its size; and with --sheet writes a picture of the worst ones (frame before | frame after | the blob marked). What it ignores on purpose: the falling snow (tiny blobs), the lyric box and title (screen-fixed text, passed with --skip-top/--skip-bottom as fractions), and the very edges of the picture where new scenery enters. It reports blobs, not frames: a person swaying is not a pop, a candy cane that swaps layer with the door is.
@@ -11609,35 +11602,6 @@
 - 650: `report` 
 - 670: `main` 
 
-## watcher.py (466 lines)
-- 1: (the file) watcher: the early-warning system (early-warning Option 1, Sam's 1 on 17 Nov, PLUS Sam: "it needs to adapt to new systems we build too"). Every automatic system has a PROMISE (the real result it must reach) and a PROOF read from the real record, never from the system's own report. Why: chat switching, the people kit and the code finder all failed silently last week, and Sam found each one days later; the message saver stopped on 16 Nov 19:02 and nobody saw. Checks read notes, background steps hid errors, and a seen fault had no owner. R21 (Sam's Y, 10 Dec, "go with the trimmed version"): the watcher keeps only its core live checks: every automatic helper is wired to a real file and seen running (the saver of Sam's messages, the chain guard, the code finder reminder and the rest are each a hook), and no built tool is left switched off. It no longer repeats the rule paperwork (ruleproofs.py and its handover-end gate do that) nor "has no promise" complaints (`watcher.py unlisted` stays, by hand), and it has no daily count line. It is silent unless a core check is broken. A fault is owned by its whole id (kind:hash of its text) for 7 days only, so a new fault is never silenced by an old entry of the same kind. MAP PROMISES ........ one entry per system: id, promise (plain words), proof: a live check below, 'kittest NAME', or 'named: why there is no live check' (read by toolhealth.py and checkcards.py; a missing entry is listed by hand with `watcher.py unlisted`, never at start or Stop, R21) systems() ....... what exists now, found by reading: every hook command in .claude/settings.json, every *_faults check in source/handover.py, every source tool the job packs name (guides/job-packs.md) live checks ..... the core only (R21): hooks (every hook command points at a real file, the watcher is wired, every promised hook file is wired), notrun (a switched-on hook never seen running here), unwired (a built tool nothing switches on) fault_id() ...... kind:hash of the whole fault text: the id a fault is owned by BROKEN .......... notes/logs/broken.md on the main line: a standing list; a fault is owned for 7 days from its line (added or named, `watcher.py name ID "why"`), then it is said again if still broken stop ............ Stop hook: runs the core checks (a few seconds); silent when they hold; a fault not owned blocks once with ONE plain line for Sam ("Broken: what, in plain words; fixing it first"). No daily line start ........... in handover.py start: the BROKEN list, any unwired tool, the kit-test marks replay .......... kittest watcher_catches_last_weeks_four: the trimmed checks, ownership per fault with its expiry, a silent Stop when all holds python3 source/watcher.py check (all live checks on this chat; prints faults) python3 source/watcher.py unlisted (by hand: systems with no promise) python3 source/watcher.py name ID "why" (a chat owns a fault: named, off the standing list) python3 source/watcher.py kittests-bg (a film's first chat, kitfilm.at_start: the stale kit tests in the background, result to notes/logs)
-- 43: ROOT (data)
-- 46: LOGS (data)
-- 47: BROKEN (data)
-- 48: OWN_DAYS (data)
-- 49: KITLOG (data)
-- 50: STATE (data)
-- 52: PROMISES (data)
-- 114: `systems` Every system that exists now, found by reading (so a new one is seen without anyone listing it).
-- 140: `unlisted` Systems with no promise, and promises whose proof names a kittest that does not exist.
-- 154: `wiring_faults` check audit C5 (Sam's Y, 26 Nov): one check that every switched-on step is wired, points at a real file, and ¦ has been seen running (was two: hook_faults and ran_faults).
-- 160: `hook_faults` Every hook command in settings.json points at a file that exists; the watcher itself is wired in.
-- 189: OFF (data)
-- 193: SWITCHES (data)
-- 197: `_read` 
-- 206: `built_tools` Every tool that exists, found from the files: each file in .claude/hooks, and each source or hook tool an ¦ adopted proposal names. -> {file name: where it was found}
-- 225: `unwired` Tools that exist but nothing switches on: not in a hook command, the start-up script, the handover check, the ¦ job packs or CLAUDE.md, and (for a source tool) not imported or run by any other source file. settings_text: test a different settings.json (the kittest replays 17 Nov's).
-- 252: `ran_faults` A step switched on in .claude/settings.json that has never been seen running on this machine, though its event ¦ has happened in this chat (Sam's prompt for UserPromptSubmit, the chat's start for SessionStart, a tool it watches for PreToolUse/PostToolUse; Stop steps from the second reply on).
-- 305: `check` 
-- 319: `fault_id` R21: a fault is owned by its whole text, not its kind: 'kind:hash' (8 hex of the text after the |).
-- 327: `_put_broken` Add faults to / name one on notes/logs/broken.md on the main line (in the background). Each line carries the ¦ fault's whole id (fault_id), so ownership is per fault (R21).
-- 347: `_main_text` A file as it stands on the main line (fetched by setup.sh at chat start; falls back to this copy).
-- 357: `standing` The open faults on the standing list (main line).
-- 362: `owned` R21: the fault ids (fault_id: kind:hash) whose line on the list, added or named, is under OWN_DAYS old. A ¦ whole id only: an old line of the same kind never silences a new fault, and after 7 days a fault still broken is said again. Old lines that name only a kind (before 10 Dec) own nothing.
-- 381: `stop` Stop hook (R21): silent unless a core check is broken. A fault neither said in this chat nor owned (its whole ¦ id on the list under 7 days) blocks once, asking for ONE plain line for Sam. No daily line.
-- 415: `start_lines` For handover.py start: the standing list, any unwired tool, the open kit-test marks (R21: no UNLISTED lines, ¦ no rules line; ruleproofs.py speaks for itself at handover end).
-- 430: `main` 
-
 ## whale.py (1017 lines)
 - 1: (the file) Humpback whale (Flying Whales, 1 Nov): one model in metres, drawn flat in the house style from ANY view. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _prof() ......... _lumps() ........ _body_pale() .... > 0 where the body is pale. phi: angle from the belly's midline (0 belly, pi the bac _fluke_pale() ... u 0 root -> 1 tip along the span (either side), v 0 leading -> 1 trailing edge. Unde _flipper_pale() .. u 0 root -> 1 tip, v 0 leading -> 1 trailing edge. _rot() .......... class Pose ...... Where the whale is in the world (m; x right, y away from a camera at yaw 0, z up) an class Cam ....... A pinhole camera: pos (m), yaw (degrees; 0 looks along +y, 90 along -x), pitch (degr _spine() ........ The backbone: points, tangents and up-vectors along s in whale-local metres, bent by _body() ......... _plate() ........ A thin plate (flipper, fluke): outline_fn(u) -> (v0, v1) chord from leading to trail _flipper() ...... side +1 = left. Root low on the flank a third back; swept back, waving up and down ( _flukes() ....... _fin() .......... The small dorsal fin on its hump, two thirds back: a little swept wedge (four faces) class Sprite .... _clip() ......... Sutherland-Hodgman: keep the part of a polygon where a linear field >= 0 (and the pa _faces() ........ Triangles of a grid split cleanly along the pale/dark field and the lit/shadow field _normals() ...... draw() .......... Draw one whale. pattern 0-4 (PATTERNS) sets the markings and size. t seconds (drives _brow_outline() .. [(u, v, proud)]: the lower edge back to front, a blunt front end, the upper edge fro _brow() ......... _blow() ......... The blow: a bushy column of spray shot up and a little forward from the blowhole, lu _font() ......... view_cam() ...... A camera at eye (whale-local offsets, m, for a whale at Pose()) looking at its middl _tile() ......... _render_view() .. sheet() ......... moves() ......... reel() .......... check() ......... tables: HERE, HOUSE_LINE, INK, LENGTH, BODY_L, SNOUT_X, FLIPPER_L, FLUKE_SPAN, LIGHT, LIGHT, DARK, PALE, GROOVE tables: KNOB, BLOW, PROFILE, PATTERNS, BROW_U, BROW_PROUD, BROW, SANS, VIEWS Why a model and not drawings: Sam needs the whales from every side (this film's rear three-quarter, side, from below, front three-quarter, and a prior scene not yet written), at any size from a speck to frame-filling, pitching up and down, flippers waving and the tail beating (rule 39: seen from three or more angles, so a model). It is drawn like the Roadster: flat colours (a lit and a shadow tone only), one ink outline round the outside, round every part and along every colour change (dark back / pale belly, the belly patterns), nothing shiny. Real size (refs whale-side-*, whale-patterns-below): 14 m long, flippers 4.5 m (a third of the body), flukes 5 m across; a broad flat head with knobbly bumps (tubercles), throat grooves from chin to navel, a small hump and fin two thirds back, a thin tail stock, notched flukes with a ragged back edge. Whale-local axes: x forward (snout at +6.4 m), y to the whale's left, z up; origin mid-body. python3 source/whale.py sheet OUT.jpg every view, the five patterns, a 14 m scale bar (for Sam) python3 source/whale.py moves OUT.jpg flipper wave, tail beat, climb and dive, blow, one row each python3 source/whale.py reel OUT.mp4 [--small] a few seconds of a whale flying past, waving and blowing python3 source/whale.py check the line-work check on each pattern (linecheck.analyse) Use in a film: import whale as W cam = W.Cam(pos=(0, -120, 8), yaw=0, pitch=4, focal=1400, size=(1080, 1920)) pose = W.Pose(pos=(10, -40, 20), yaw=90, pitch=10, roll=0) # yaw 0 = nose along +y (away from us) spr = W.draw(cam, pose, pattern=2, t=1.3, flap=1.0, beat=1.0) # a Sprite: .img (RGBA), .xy (where to paste) frame.alpha_composite(spr.img, spr.xy) # (use spr.paste(frame)) spr.blowhole, spr.bbox, spr.depth # for the spray, contact tests and draw order
 - 71: HERE (data)
@@ -11704,6 +11668,13 @@
 - 46: `search` 
 - 51: `info` 
 - 61: `get` 
+
+## notes/learn/acting-joins/run.py (67 lines)
+- 1: (the file) Acting and joins, tried on one short scene with one thing written wrong at a time (24 Dec). python3 notes/learn/acting-joins/run.py: each row must say what is in the third column, and the clean scene nothing.
+- 8: READ (data)
+- 9: CLEAN (data)
+- 37: TRY (data)
+- 63: F (data)
 
 ## notes/learn/acting-library/browsheet.py (39 lines)
 - 1: (the file) Acting chat 9: side-on brows before and after (worried, cross), both test heads at a medium shot (the picture sent to Sam). python3 notes/learn/acting-library/browsheet.py OUT.png SCALE
@@ -16605,19 +16576,21 @@
 - 329: `actors` Everybody, always: the picture itself leaves out whoever is out of it (patriot_christmas.in_sight; note 24).
 - 334: `picture` 
 
-## patriot_christmas_sound.py (88 lines)
-- 1: (the file) patriot_christmas_sound: the film's sound (The Patriot Christmas Special). Voices only (rule 26). voices() ......... {line n: (his take cleaned the shared way (takes.clean), cut to that line, the second on the film's clock it starts)}; one take can hold two lines (Santa_6: "Ho ho ho..." and "Now, get the f***...") cleaned(names) ... each speaker's takes cleaned together, the gasp and the "aww" on their own; GAIN_DB: quieter by so much gasp_at() ........ when his gasp sounds LEAD, TAIL ....... how much is kept before a line's first word and after its last BEEP ............. {line n: [(start, end) in the take]}: the 1 kHz beep over the middle of a swear, set by the sound itself give(lines) ...... every line with a take gets `_voice`, `start` and `bleep`, so the voice check reads exactly what the film plays soundtrack() ..... the whole film's sound, mastered (audiokit.master); the gasp laid in
-- 20: HERE (data)
-- 21: SOUNDS (data)
-- 22: SR (data)
-- 24: ALONE (data)
-- 25: GAIN_DB (data)
-- 26: BEEP (data)
-- 29: `cleaned` {take: (its sound, seconds cut from its start)}: each speaker's takes matched to each other (two people are ne ¦ ver pulled to one tone), the sounds without words on their own.
-- 42: `voices` 
-- 66: `give` 
-- 73: `gasp_at` When he gasps, on the film's clock: as patriot_christmas_talk.s7 draws it (the present is in his hands .35 s a ¦ fter Santa's line).
-- 79: `soundtrack` 
+## patriot_christmas_sound.py (105 lines)
+- 1: (the file) patriot_christmas_sound: the film's sound (The Patriot Christmas Special). Voices only (rule 26). voices() ......... {line n: (his take cleaned the shared way (takes.clean), cut to that line, the second on the film's clock it starts)}; one take can hold two lines (Santa_6: "Ho ho ho..." and "Now, get the f***...") cleaned(names) ... each speaker's takes cleaned together, the gasp and the "aww" on their own; GAIN_DB: quieter by so much gasp_at() ........ when his gasp sounds oof() ............ Santa's "oof" cut out of its outdoor recording, on the landing LEAD, TAIL ....... how much is kept before a line's first word and after its last BEEP ............. {line n: [(start, end) in the take]}: the 1 kHz beep over the middle of a swear, set by the sound itself give(lines) ...... every line with a take gets `_voice`, `start` and `bleep`, so the voice check reads exactly what the film plays soundtrack() ..... the whole film's sound, mastered (audiokit.master); the gasp and the "oof" laid in
+- 21: HERE (data)
+- 22: SOUNDS (data)
+- 23: SR (data)
+- 25: ALONE (data)
+- 26: GAIN_DB (data)
+- 27: OOF (data)
+- 28: BEEP (data)
+- 31: `cleaned` {take: (its sound, seconds cut from its start)}: each speaker's takes matched to each other (two people are ne ¦ ver pulled to one tone), the sounds without words on their own.
+- 44: `voices` 
+- 68: `give` 
+- 75: `gasp_at` When he gasps, on the film's clock: as patriot_christmas_talk.s7 draws it (the present is in his hands .35 s a ¦ fter Santa's line).
+- 81: `oof` (Santa's "oof", when it starts on the film's clock): the frame The Patriot lands on him (patriot_christmas_lea ¦ p.HIT).
+- 93: `soundtrack` 
 
 ## patriot_christmas_talk.py (515 lines)
 - 1: (the file) patriot_christmas_talk: the acted talking shots of The Patriot Christmas Special: 3 to 7 and 10 to 12, and Santa's line at the end of shot 2. Flat 2D, 12 drawings a second. Every move lands on a word of patriot_christmas_lines (retime there, never here). path(t, *keys) ........ a hand's way through places in its owner's own frame life(who, t) .......... blinks and a breath, each person their own, so nobody is ever a still picture s2 ... s12(t) ......... each shot's people at t on the shot's own clock -> (view, actors, more for P.frame) take(t) ............... shots 10 and 11, one take: the stare that turns to anger, then delight (LOWERED ... BREAKS: its clock) picture(shot, t) ...... the frame pats, taps, giving .... Santa's pat on the shoulder, his tap on Santa's chest, the present from hand to hand (PAT, TAP, GIFT: places)

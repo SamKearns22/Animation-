@@ -7,7 +7,9 @@ try, every fail, the photos) is `notes/learn/acting-library/README.md`; read it 
 
 ## How a film uses it (automatic for every film after DWP'd; Sam, 4 Dec)
 DWP'd and the films before it are NOT switched over (`acting.FILMS_BEFORE_SET`); any film not named there is new.
-In the film's moves file (`story/FILM-moves.txt`, the acting language in `source/acting.py`):
+**A film written as a plan** (`story/NAME-plan.txt`, every new film since 24 Dec): `A face: smug big from "word"`, `A arms:`, `A nods:`, `A hand R:` (all the words: the top of
+`source/film_plan.py`). Whose eyes go where, and what is missing or jumps, is held by `source/playing.py` before anything is drawn.
+An older film, in its moves file (`story/FILM-moves.txt`, the acting language in `source/acting.py`):
 - **Face:** write the mood as a feeling and a strength: `face: smug`, `face: sad big`, `face: sincere slight`,
   `face: bored 0.5` (0 slight, 1 clear, 2 big; no strength = clear; later moods `smug from "word"` work the same).
   The set draws it on the film's own person and lips. `acting.py check` accepts these names for a new film.
