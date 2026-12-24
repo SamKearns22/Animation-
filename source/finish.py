@@ -294,8 +294,6 @@ def main():
     for f in loudness.faults(dst):
         print('LOUDNESS: ' + f, flush=True)
     __import__('clipstamp').carry(src, dst)        # rule 99: the clipping check's stamp goes with it
-    import popcheck                                # Vetoed lessons fix 1 (Sam's Y, 18 Dec): the pop finder over every
-    print(popcheck.stamp(src, dst, SUB.SPEED) + '   <- put this line in Sam\'s message', flush=True)   # finished video
     if 'animatic' in os.path.basename(dst):        # rule P16 (Sam, 15 Nov): the latest animatic and its clean render are
         import shutil                              # kept on GitHub, so a fix to a few seconds is a splice, not a redraw
         keep = os.path.join(os.path.dirname(HERE), 'animations', 'drafts')
@@ -308,10 +306,6 @@ def main():
         for a, b in ((dst, f'{slug}-animatic.mp4'), (src, f'{slug}-clean.mp4')):
             if os.path.realpath(a) != os.path.realpath(os.path.join(keep, b)):
                 shutil.copy(a, os.path.join(keep, b))
-        for ext in (popcheck.SIDE, '.pops.jpg'):  # the pop record and its sheet travel with the kept animatic
-            kept = os.path.join(keep, f'{slug}-animatic.mp4')
-            if os.path.exists(dst + ext) and os.path.realpath(dst) != os.path.realpath(kept):
-                shutil.copy(dst + ext, kept + ext)
         print(f'kept on GitHub: animations/drafts/{slug}-animatic.mp4 and -clean.mp4 (commit and push them)')
 
 

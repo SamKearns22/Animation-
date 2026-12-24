@@ -1,0 +1,16 @@
+The solid room: patriot-christmas 5.71-11.71 s, 9 frames at 12 a second
+  THROUGH: RAN on 9 frames of 9; 39 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 9 frames of 9
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 2 frames of 9
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 9 frames of 9
+  OWN: DID NOT RUN (no flat 2D person placed in the room)
+  DEPTH: dad3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 2 frames)
+  DEPTH: elf placed by the feet (or the staging); the other agrees within 92 cm (worst 97 cm, 9 frames)
+  DEPTH: kid3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: mum2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: mum3 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 9 frames)
+  DEPTH: patriot placed by the feet (or the staging); the other agrees within 518 cm (worst 994 cm, 2 frames)
+  6.46-6.46 s  LOOK     patriot reaches with handR while his face points 94 degrees away from it  [world-01.jpg]
+  6.46-6.46 s  LAYER    santa body is drawn over patriot thighL, who stands nearer the camera  [world-02.jpg]

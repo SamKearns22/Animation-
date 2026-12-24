@@ -7,7 +7,7 @@ everything away that doesn't serve a direct, consistent, and useful purpose"); t
   Hook Text ...... on a face, a held thing or a sign, or not planned (hookcheck.py)        caught: Vetoed
   head moves ..... a nod or lean too small to see or comically large (movesize.py)         caught: Open Wounds
 
-The body check, the clipping check and the solid room run inside the render; the pop finder in finish.py. A new check
+The clipping check and the solid room run inside the render. A new check
 goes in only on Sam's Y, and out again if ten films pass without a real catch. Advice only (rule 93).
 
     python3 source/preflight.py FILM
