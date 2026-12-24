@@ -27,3 +27,7 @@ I would really appreciate a firm encoded solution to cutting animatic rendering 
 ### 2026-12-24T09:41:42
 I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go.
 
+### 2026-12-24T09:43:22
+The project went through a phase of adding too many checks, whether useful or not, which we fixed by implementing Right First Time rule, but I'm sure these redundant checks are still all over the project and I think an audit of all of them would be a useful thing to do in a separate chat.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
