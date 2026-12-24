@@ -168,7 +168,15 @@
       "ExitWorktree",
       "CronCreate",
       "CronDelete",
-      "CronList"
+      "CronList",
+      "Skill",
+      "AskUserQuestion",
+      "MarkChapter",
+      "ReportFindings",
+      "mcp__Claude_Docs",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(claude-code-guide)"
     ]
   }
 }

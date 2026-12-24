@@ -481,8 +481,9 @@ def hang_long(F):
 
 
 class Draw:
-    def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None):
+    def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0.):
         self.F, self.P, self.box, self.bg = F, F.P, box, bg
+        self.slide = slide                                     # a flat nod: the drawn face slides down (or up) between the hair and the neck, nothing is tipped (Sam, 24 Dec)
         rest = F.P.get('rest', {})                             # their own resting look, under whatever they feel now
         k = 1 - min(1, sum(abs(v) for n, v in ex.items() if n in ('brow', 'frown', 'worry', 'browL', 'browR', 'smile') and not isinstance(v, tuple)))
         self.ex = dict(ex)
@@ -500,6 +501,8 @@ class Draw:
         self.yaw = yaw; self.ink = float(np.clip(1.35 / (2.6 * scale), 1, 2.3))      # small heads keep a line that can be seen
         if line:
             self.ink = float(line / (F.P.get('lw', 2.6) * scale))
+        if self.solo and (abs(np.sin(np.radians(yaw))) > .03 or abs(self.R[1, 2]) > .03):      # square on (front or back) it is the flat tracing; anything else is a solid, turned
+            __import__('flat2d').solid('a head turned or tipped in 3D: ' + str(getattr(F, 'who', '') or 'blocks_face'))
         self.nk = None
         if neck is not None:                                     # filled in between its rings
             v = np.concatenate([neck, neck[:, :1]], 1).astype(np.float32); step = .55 if scale > .4 else .8
@@ -537,7 +540,7 @@ class Draw:
         X = np.asarray(X, float)
         if R is None:
             X = self.jaw(X); R = self.R
-            T = (X - PIVOT) @ R.T + PIVOT
+            T = (self._slid(X) - PIVOT) @ R.T + PIVOT
             if self.hang is not None:                            # hair below the chin lies on the shoulders and turns with them, not with the head
                 w = ss(X[:, 1], self.F.y1 + 4, self.F.y1 + 100) if hair is None else np.where(hair, ss(X[:, 1], 40, self.F.y1 + 110), 0)
                 w = w[:, None]
@@ -545,6 +548,14 @@ class Draw:
                     T = T * (1 - w) + ((X - PIVOT) @ self.hang.T + PIVOT) * w
             return T
         return (X - PIVOT) @ R.T + PIVOT
+
+    def _slid(self, X):
+        """A nod on a flat drawing: most in the middle of the face, less at its edge, the crown and the chin; the neck stays."""
+        if not self.slide:
+            return X
+        w = (1 - .55 * ss(np.abs(X[:, 0]), 35, 125)) * (.45 + .55 * ss(X[:, 1], self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(X[:, 1], self.P['mouth_y'], self.F.y1))
+        X = X.copy(); X[:, 1] += 2.0 * self.slide * w
+        return X
 
     def px(self, X):
         return (X[:, :2] - [self.box[0], self.box[1]]) * self.S
@@ -555,7 +566,7 @@ class Draw:
         X = C.astype(float)
         if self.ex.get('jaw', 0) * self.P.get('jaw_drop', 30) and len(jaw):
             X[jaw] = self.jaw(X[jaw])
-        T = (X - PIVOT) @ self.R.T + PIVOT
+        T = (self._slid(X) - PIVOT) @ self.R.T + PIVOT
         if self.hang is not None and len(hair):
             q = X[hair]; w = ss(q[:, 1], 40, self.F.y1 + 110); on = w > 0
             if on.any():
@@ -1141,7 +1152,7 @@ class Draw:
         X = self.F.on_skin(A, 1.5)
         if low and j:
             s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 2.4)
-        return (X - PIVOT) @ self.R.T + PIVOT
+        return (self._slid(X) - PIVOT) @ self.R.T + PIVOT
 
     def _pg(self, T, col, clip):
         k = self.seen(T, 16)
@@ -1155,6 +1166,11 @@ class Draw:
 
     def _ln(self, T, w, clip, ends=(.4, .4), col=INK):
         inv = (T - PIVOT) @ self.R + PIVOT
+        if self.slide:                                         # back to where it was before the nod slid it
+            y = inv.copy()
+            for _ in range(4):
+                y[:, 1] = inv[:, 1] - (self._slid(y)[:, 1] - y[:, 1])
+            inv = y
         jaw = self.ex.pop('jaw', 0)
         self.stroke(inv, w, col, ends, clip=clip, tol=16)
         self.ex['jaw'] = jaw

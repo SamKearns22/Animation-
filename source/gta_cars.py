@@ -880,6 +880,7 @@ def seat_people(img_layer, cam, car, who=None):
 
 def draw_car(img, cam, car, t=0.0, inside=seat_people, lit=True):
     """The whole car through `cam` at time t. inside(layer, cam, car) paints what is seen through the glass."""
+    __import__('flat2d').solid('a 3D car')                # Statement Three: said out loud, never by accident
     car.t = t
     car._bg = img.copy()                 # what lies behind the car: seen through its far windows (chat 13)
     p = S.pen(img)

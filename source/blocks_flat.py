@@ -964,6 +964,9 @@ def _side_suit(S, G, m):
     ys = np.linspace(bot, .485, 12)
     fr = [(f(min(y, .455)) + .02, y) for y in ys]
     inn = [(f(min(y, .455)) - (.036 if s.get('tie') else .024) * np.clip((y - bot) / .30, 0, 1) ** .8 - .001, y) for y in ys]
+    th = _throat(G)
+    if th and s.get('tie'):                                          # the shirt's collar needs its room between the neck and the lapel
+        inn = [(min(x, x + (th[0] - .012 - x) * float(np.clip((y - .36) / .10, 0, 1))), y) for x, y in inn]
     v = np.minimum(S.poly(at(fr + inn[::-1])), m)
     S._ink(v, 0, 0, s['shirt'])
     if not s.get('tie'):                                             # an open neck: skin above the top button
@@ -975,6 +978,8 @@ def _side_suit(S, G, m):
         S._ink(q, 0, 0, s['tie'])
         S.line(at(t[len(ys):]), .7, clip=m)
     lap = [(f(.455) - .058, .505), (f(.455) - .060, .47), (f(.42) - .078, .425), (f(.42) - .078, .425), (f(.41) - .050, .420), (f(.41) - .050, .420), (f(.39) - .066, .395), (f(.39) - .066, .395), (f(.30) - .040, .30), (f(bot + .035) - .012, bot + .035), (f(bot), bot)]
+    if th and s.get('tie'):
+        lap = [(min(x, x + (th[0] - .040 - (f(.455) - .058)) * float(np.clip((y - .36) / .10, 0, 1))), y) for x, y in lap]
     S._ink(np.minimum(S.poly(at(np.vstack([_curve(lap, False), inn]))), m), 0, 0, s['top'])
     S.line(at(inn), .9, clip=m)
     S.line(at(_curve(lap, False)), .85, clip=m)
@@ -1298,11 +1303,61 @@ def _collar(S, G):
         S.shape(S.poly(body(G, _curve(p))), top, .85)
     else:
         F_ = lambda y: _w(G, y)[1]
+        if G.get('throat'):
+            return _side_collar(S, G, sh, top, tie, F_)
         if tie:
             S.shape(S.poly(at(np.array([(.060, .488), (.060, .488), (.020, .505), (-.050, .540), (-.066, .545), (-.066, .545), (-.076, .522), (-.076, .522), (-.02, .502), (.030, .478), (.062, .440), (.062, .440), (.074, .455), (.066, .478)]) * [q, 1])), sh, .85)
         else:
             S.shape(S.poly(at(np.array([(-.066, .545), (-.066, .545), (-.010, .520), (.030, .494), (F_(.45) - .014, .450), (F_(.38) - .003, .372), (F_(.38) - .003, .372), (F_(.40) - .034, .398), (F_(.43) - .050, .440), (F_(.43) - .050, .440), (-.02, .490), (-.076, .518), (-.076, .518)]))), sh, .85)
         S.shape(S.poly(at(np.array([(-.074, .538), (-.074, .538), (-.092, .505), (-.092, .505), (-.040, .492), (.006, .474), (.006, .474), (.018, .492), (.018, .492), (-.030, .512)]) * [q, 1])), top, .85)
+
+
+def _throat(G):
+    """Side on: (the neck's front, its back) at the collar, metres of a size-1 body, as the neck is drawn; None when it is not drawn flat."""
+    if not G.get('throat'):
+        return None
+    g, k = G['face'], G['k']
+    c, ax, up = _on(G, B.COLLAR)
+    x = []
+    for q, y in zip(G['throat'], (.515, .545)):
+        a, b = (q - c) @ ax * g / k, B.COLLAR + (q - c) @ up / k
+        x.append(float(np.interp(y, b[::-1], a[::-1])))
+    return x
+
+
+def _side_collar(S, G, sh, top, tie, f):
+    """From the side a shirt collar is a band standing round the neck, higher at the nape, with its point at the front, and the jacket's collar lies outside it (the aide of Vetoed; Sam, 24 Dec: "the
+    neck and collar ... don't seem to match our usual kits"). Placed from the neck as it is drawn, so it always fits it, and from the chest as it is drawn, so nothing stands out in front of it."""
+    g, k = G['face'], G['k']
+    c, ax, up = _on(G, B.COLLAR)
+    xf, xb = _throat(G)
+    pt = lambda a, b: c + ax * g * a * k + up * (b - B.COLLAR) * k
+    at = lambda p: S.poly(np.array([pt(a, b) for a, b in _curve(p)]))
+    xs = np.linspace(-.02, .20, 160)
+
+    def edge(y):                                                     # the front of the chest, as drawn, at this height
+        q = np.round(S.pt(np.array([pt(x, y) for x in xs]))).astype(int)
+        ok = (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < S.W) & (q[:, 1] < S.H)
+        on = np.zeros(len(xs), bool)
+        on[ok] = G['torso'][q[ok, 1], q[ok, 0]] > 0
+        return float(xs[on].max()) if on.any() else f(min(y, .455))
+    mid = (xf + xb) / 2
+    all_ = S.mask()
+    lay_ = lambda m, c: (S.shape(m, c, .85), cv2.bitwise_or(all_, m, all_))
+    if tie:
+        e, e2 = edge(.470), edge(.455)
+        lay_(at([(xf - .004, .506), (xf - .004, .506), (min(xf + .014, e), .500), (min(xf + .014, e), .500), (e + .001, .472), (e2, .455), (e2, .455), (e2 - .017, .450), (e2 - .017, .450)]), tie)
+        lay_(at([(xf + .006, .515), (xf + .006, .515), (mid, .531), (xb - .007, .557), (xb - .007, .557), (xb - .015, .520), (xb - .015, .520), (mid, .492), (xf - .038, .476), (xf - .010, .440), (xf - .010, .440),
+                    (xf + .009, .488)]), sh)
+        a, b = xf - .036, xf - .048
+    else:
+        e, v = edge(.44), edge(.39)
+        lay_(at([(xb - .007, .555), (xb - .007, .555), (mid, .530), (xf + .002, .508), (e - .012, .440), (v - .002, .388), (v - .002, .388), (v - .034, .402), (e - .050, .440), (e - .050, .440),
+                    (mid - .01, .488), (xb - .015, .520), (xb - .015, .520)]), sh)
+        a = f(.455) - .060
+        b = a - .010
+    lay_(at([(xb - .009, .541), (xb - .009, .541), (xb - .027, .505), (xb - .027, .505), ((xb + b) / 2 - .004, .476), (b, .462), (b, .462), (a, .488), (a, .488), ((xb + a) / 2 + .002, .507)]), top)
+    G['stand'] = cv2.dilate(all_, np.ones((int(S.lw) | 1,) * 2, np.uint8))      # the shoulder's line and the sleeve stop at it
 
 
 def _stand(S, G, n, q):
@@ -1696,7 +1751,7 @@ def _head(S, G):
     G['A'] = A
     if HEADS is not None:
         roll, nod = 2 * round(roll / 2), 3 * round(nod / 3)
-    turnR = B.Rz(-roll) @ B.Ry(yaw) @ B.Rx(nod)
+    turnR = B.Rz(-roll) @ B.Ry(yaw)      # flat (Sam, 24 Dec): never tipped; the nod is Draw's `slide`
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
     lean = -math.degrees(math.atan2(A2[2][0], A2[2][1]))
@@ -1722,17 +1777,26 @@ def _head(S, G):
         key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
-        d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q)
+        import blocks_side as SD
+        why = 'facing' if facing else SD.can(F)
+        if why:
+            if not facing:
+                SD.say(s['face'], why)
+            d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1))
+        else:                                                        # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
+            d = SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
+            d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         im = d.run()
         if key is not None:
             if keep is SAME and len(SAME) >= 24:
                 del SAME[next(iter(SAME))]
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
+    G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in d.throat] if hasattr(d, 'throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
@@ -1751,11 +1815,13 @@ def _head(S, G):
         fx = X * np.sign(wrap(yaw)) if not facing else 60 + 0 * X
         fore[Y > np.interp(fx, [-60, 40], [F.P.get('skull_to', 112) - 6, F.y1 + 1])] = 0
     head = (cv2.dilate(fore, e) > 0) & ~behind
+    if hasattr(d, 'throat'):
+        head &= (N == 0) | (fore > 0)                                 # (a flat side head knows its own ink: no rim of neck comes along under the hair)
     _w0, _h0 = np.nonzero(head.any(0))[0], np.nonzero((head & ~np.isin(N, (BF.HAIR, BF.HAIRIN))).any(1))[0]
     if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
         o_ = S.pt(np.zeros(2))
         G['head_box'] = tuple(float(q) / S.px for q in (x0 + _w0[0] - o_[0], o_[1] - y0 - _h0[-1] - 1, x0 + _w0[-1] + 1 - o_[0], o_[1] - y0 - np.nonzero(head.any(1))[0][0]))
-    if G['side'] and not facing and not F.P.get('hair') and not F.knit:
+    if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
         c = F.P['col']

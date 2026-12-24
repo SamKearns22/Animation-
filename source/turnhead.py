@@ -1245,6 +1245,7 @@ def draw(img, p, sp, t, view, hx, hy):
 def draw_head(img, p, sp, t, view, hx, hy):
     """A registered person's head from three-quarter (45), the side (90), three-quarter behind (135) or behind,
     facing our right: their own front face carried round the head."""
+    __import__('flat2d').solid('a head turned in 3D')                # Statement Three: said out loud, never by accident
     P = PEOPLE[sp['who']]
     L, prof, widths = P.build(sp)
     SEEN.append((P.who, view))
