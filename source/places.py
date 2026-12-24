@@ -20,6 +20,9 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
                                            calls it, for the page)
     camera: up 1.6, horizon 850, lens 1500       a level camera (verticals stay vertical): height in metres, the
                                                  horizon's screen row, the lens in pixels (centre 540 unless given)
+                                                 `at X D, facing A`: stood anywhere on the plan; `tilt -12`: looking down 12 degrees
+                                                 (+ is up; `horizon` is then the row the lens's middle looks at, 960). Pieces and
+                                                 people keep their true places; people are drawn upright, never from above
     ## plan (the shop, every camera)   ONE plan shared by every view of the place: plan pieces only (plan kinds,
                                        in the plan's metres); each view draws them through its own camera
     people: judge 3.571, brand 2.5     where the view's people stand (metres from the lens): pieces nearer than all of
@@ -117,8 +120,8 @@ def parse(text):
                 if k == 'at' and _nums(v) is not None and len(_nums(v)) == 2:   # Patriots 5 chat 7: a camera stood
                     cam['at'] = _nums(v)                   # anywhere on the plan (x, depth), facing any way (degrees,
                     continue                               # 0 the plan's +depth, 90 its +x): plan pieces turn with it
-                if k not in ('up', 'horizon', 'lens', 'centre', 'facing') or _nums(v) is None:
-                    raise DescriptionError(f'line {n}: camera takes up, horizon, lens, centre, at X D, facing A: '
+                if k not in ('up', 'horizon', 'lens', 'centre', 'facing', 'tilt') or _nums(v) is None:
+                    raise DescriptionError(f'line {n}: camera takes up, horizon, lens, centre, at X D, facing A, tilt B: '
                                            f'{part.strip()}')
                 cam[k] = float(v)
             if not {'up', 'horizon', 'lens'} <= set(cam):
@@ -268,6 +271,8 @@ def level(view):
             X, Y = Level.p(self, x, d, z)
             return round(X, 6), round(Y, 6)
     c = view['camera']
+    if c.get('tilt'):
+        return LevelCam(c['up'], c['horizon'], c['lens'], c.get('centre', 540.0), c['tilt'])
     return Snapped(c['up'], c['horizon'], c['lens'], c.get('centre', 540.0))
 
 
@@ -406,14 +411,17 @@ class Piece:
         the piece's own units; [] when none of it is in front."""
         q = [(self.cam_xd(x, d), z) for x, z, d in pts]
         out = []
+        away = getattr(self.L, 'along', None)          # a tilted camera: how far along the lens, not across the floor
+        far = lambda c, z: c[1] if away is None else away(c[1], z)                    # noqa: E731
         for i in range(len(q)):
             (a, za), (b, zb) = q[i], q[(i + 1) % len(q)]
-            ina, inb = a[1] >= near, b[1] >= near
+            fa, fb = far(a, za), far(b, zb)
+            ina, inb = fa >= near, fb >= near
             if ina:
                 out.append((a[0], za, a[1]))
             if ina != inb:
-                u = (near - a[1]) / (b[1] - a[1])
-                out.append((a[0] + (b[0] - a[0]) * u, za + (zb - za) * u, near))
+                u = (near - fa) / (fb - fa)
+                out.append((a[0] + (b[0] - a[0]) * u, za + (zb - za) * u, near if away is None else a[1] + (b[1] - a[1]) * u))
         res = []
         for cx, z, cd in out:
             X, Y = self.L.p(cx, cd, z)
@@ -884,25 +892,49 @@ def main(argv):
         raise SystemExit(__doc__)
 
 
-if __name__ == '__main__':
-    main(sys.argv[1:])
-
-
 # ---------------------------------------------------------------------------------------------- the level camera
+CHEST = 1.0          # m over their own floor: where a person's size and place are taken from when the camera looks up or down
+
+
 class LevelCam:
     """A level camera: height `up` m, horizon row, lens px; x across, d forward from the lens, z up (metres).
-    (Lifted from milburn_sets into the places kit, 24 Nov, so new films need not load a finished film's file.)"""
-    def __init__(self, up, horizon, lens, centre=540.0):
-        self.up, self.hz, self.L, self.c = up, horizon, lens, centre
+    (Lifted from milburn_sets into the places kit, 24 Nov, so new films need not load a finished film's file.)
+    tilt (House of Commons, 24 Dec): degrees the lens looks up (+) or down (-); `horizon` is then the row its middle looks at. d stays the distance across the
+    floor: along one line of sight whatever is further across the floor is further along the lens too, so everything that compares distances is right as it is."""
+    def __init__(self, up, horizon, lens, centre=540.0, tilt=0.0):
+        import math as m                                    # (this class is read by files that load only it)
+        self.up, self.hz, self.L, self.c, self.tilt = up, horizon, lens, centre, tilt
+        self.cb, self.sb = m.cos(m.radians(tilt)), m.sin(m.radians(tilt))
+        if tilt:                                            # the names the painters know (setparts.Level)
+            self.h, self.f, self.cx = up, lens, centre
 
-    def p(self, x, d, z):
-        return self.c + x * self.L / d, self.hz - (z - self.up) * self.L / d
+    def along(self, d, z):
+        """How far along the lens a place d away across the floor and z up is."""
+        return d if not self.tilt else d * self.cb + (z - self.up) * self.sb
 
-    def ppm(self, d):
-        return self.L / d
+    def p(self, x, d, z=0.0):
+        if not self.tilt:
+            return self.c + x * self.L / d, self.hz - (z - self.up) * self.L / d
+        a = d * self.cb + (z - self.up) * self.sb
+        return self.c + x * self.L / a, self.hz - ((z - self.up) * self.cb - d * self.sb) * self.L / a
+
+    def ppm(self, d, up=0.0):
+        """Dots to a metre at d, for somebody whose feet are `up`."""
+        return self.L / d if not self.tilt else self.L / max(.05, self.along(d, up + CHEST))
+
+    def foot(self, x, d, up, hang=CHEST):
+        """Where an upright drawing of somebody has its feet: hung from a place `hang` m up their body (the chest; the seat, for a sitter), so that part is exactly where the camera sees it."""
+        if not self.tilt:
+            return self.p(x, d, up)
+        X, Y = self.p(x, d, up + hang)
+        return X, Y + hang * self.ppm(d, up)
 
     @classmethod
     def of(cls, desc, view):
         """The camera a places file gives a view (its `camera:` line)."""
         v = desc['views'][view]['camera']
-        return cls(v['up'], v['horizon'], v['lens'], v.get('centre', 540.0))   # chat 13b: a moved centre kept
+        return cls(v['up'], v['horizon'], v['lens'], v.get('centre', 540.0), v.get('tilt', 0.0))   # chat 13b: a moved centre kept
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

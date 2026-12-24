@@ -490,7 +490,13 @@ class Film:
 
     def level(self, view):
         c = self.sets['views'][view]['camera']
-        return PL.LevelCam(c['up'], c['horizon'], c['lens'], c.get('centre', 540.)), c
+        return PL.LevelCam(c['up'], c['horizon'], c['lens'], c.get('centre', 540.), c.get('tilt', 0.)), c
+
+    def hang(self, w, t):
+        """The place up his body (metres) a tilted camera puts exactly: the seat under somebody sat, the chest of anybody else."""
+        a, b, u = self.now(self.K[w]['sits'], t)
+        h0, h1 = ((k or {}).get('h') or PL.CHEST for k in (a, b or a))
+        return h0 + (h1 - h0) * (u if b else 0.)
 
     def seen(self, view, x, d):
         """A place on the plan as the camera's own (across, away)."""
@@ -583,8 +589,8 @@ class Film:
             ty, ds = p.z1 + .75 * r, sorted((p.d0, p.d1))
             td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0], ds[1]))
         X, Y = cam.p(tx, td, ty)
-        X0, Y0 = cam.p(x, d, mk['up'])
-        k = cam.ppm(d)
+        X0, Y0 = cam.foot(x, d, mk['up'], self.hang(w, t))
+        k = cam.ppm(d, mk['up'])
         return np.array([(X - X0) / k, (Y0 - Y) / k, float(np.clip(d - td, -.05, .30)) + over])
 
     def named_at(self, w, mk, sd, name, t, view):
@@ -752,7 +758,7 @@ class Film:
     def nod_size(self, s, mk, t):
         """Degrees of a nod that moves a face about 14 dots down the picture, whatever the framing: 4 in a chest shot, 11 with the knees in (measured). One size for all was too small to see in a wide shot and comic in a close one (Open Wounds
         notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
-        face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1])) * self.camera(s, t)[0]
+        face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1]), mk['up']) * self.camera(s, t)[0]
         return float(np.clip(3.9 * 480. / max(face, 1.), 2.2, 13.))
 
     def eyes(self, s, w, mk, t, view):
@@ -797,11 +803,11 @@ class Film:
             if mk is None:
                 raise Bad(f'line {s["camera"][0]}: {q} has no mark in shot {s["name"]}')
             x, d = self.seen(s['view'], mk['x'], mk['d'])
-            X, Y = cam.p(x, d, mk['up'])
+            X, Y = cam.foot(x, d, mk['up'], self.hang(q, t))
             a, b, _ = self.now(self.K[q]['sits'], t)
-            sat = a and a['h']
-            up = (P.tall(q) if not sat else self._crown(q, sat)) * cam.ppm(d)
-            box.append((X, Y - up, P.tall(q) * cam.ppm(d), cam.ppm(d)))
+            sat, k = a and a['h'], cam.ppm(d, mk['up'])
+            up = (P.tall(q) if not sat else self._crown(q, sat)) * k
+            box.append((X, Y - up, P.tall(q) * k, k))
         top = min(b[1] for b in box)
         high = max(b[2] for b in box) * FRAMES[w[0]]
         wide = max(b[0] for b in box) - min(b[0] for b in box) + (.84 if len(box) > 1 or w[0] in ('whole', 'knees', 'waist') else .66 if w[0] == 'chest' else .34) * max(b[3] for b in box)
@@ -847,8 +853,8 @@ class Film:
             x, d = self.seen(s['view'], mk['x'], mk['d'])
             if d < .25:
                 continue
-            X, Y = cam.p(x, d, mk['up'])
-            out.append(dict(who=w, f=f, view=view, X=X, Y=Y, m=1. / cam.ppm(d), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
+            X, Y = cam.foot(x, d, mk['up'], self.hang(w, t))
+            out.append(dict(who=w, f=f, view=view, X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
         return dict(shot=s['name'], view=s['view'], cam=self.camera(s, t), people=out, things=self.things(s, t, out))
 
     def touching(self, w, t):
@@ -884,8 +890,8 @@ class Film:
                 continue
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d > .4:
-                X, Y = cam.p(x, d, c['up'])
-                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
+                X, Y = cam.foot(x, d, c['up'], .45)
+                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d, c['up']), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
         for w in s['people']:                                                                # what an act is done with (the wall, the ladder, the plank tripped over, the box carried): there the whole shot, not
             for k in self.moves[w]:                                                          # only while the act lasts, and on a page of its own (on his, it was cut off at the edge of his own drawing)
                 if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6) is not s:
@@ -895,16 +901,16 @@ class Film:
                 x, d = self.seen(s['view'], mk['x'], mk['d']) if mk else (0., 0.)
                 if d < .4 or not (a.get('behind') or a.get('front')):
                     continue
-                X, Y = cam.p(x, d, mk['up'])
+                X, Y = cam.foot(x, d, mk['up'])
                 i = 0 if t < k['t0'] else min(int(round((min(t, k['t1']) - k['t0']) * 24)), len(a['F']) - 1)
                 for side, off in (('behind', .06), ('front', -.30)):
                     if a.get(side):
-                        out.append(dict(kind='act', who=w, what=k['what'], side=side, i=i, view=a['view'], X=X, Y=Y, m=1. / cam.ppm(d), d=d + off, mark=dict(x=mk['x'], d=mk['d'] + off, up=mk['up'])))
+                        out.append(dict(kind='act', who=w, what=k['what'], side=side, i=i, view=a['view'], X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d + off, mark=dict(x=mk['x'], d=mk['d'] + off, up=mk['up'])))
         for c in PH.on_table(self, s, t):
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d < .3:
                 continue
-            q = dict(kind=c['kind'], who=c['who'], sd=c['sd'], view=self.view_of(c['who'], c['mark'], s, t), d=d, m=1. / cam.ppm(d), z=c['z'], mark=dict(x=c['x'], d=c['d'], up=c['z']))
+            q = dict(kind=c['kind'], who=c['who'], sd=c['sd'], view=self.view_of(c['who'], c['mark'], s, t), d=d, m=1. / cam.ppm(d, c['z'] - PL.CHEST), z=c['z'], mark=dict(x=c['x'], d=c['d'], up=c['z']))
             q['X'], q['Y'] = cam.p(x, d, c['z'] + PH.FOOT.get(c['kind'], 0.))
             if c['kind'] in PH.FLAT:
                 a, b = (v / 2 for v in PH.FLAT[c['kind']])
@@ -1239,7 +1245,8 @@ def film(g, name):
         cam = F.level(st['view'])[0]
         out = []
         for p in seen_at(t):
-            x, up = (p['X'] - cam.c) * p['m'], F.mark(p['who'], t)['up']
+            mk = F.mark(p['who'], t)
+            x, up = F.seen(st['view'], mk['x'], mk['d'])[0] if cam.tilt else (p['X'] - cam.c) * p['m'], mk['up']
             sol = flatsolid.solids(p['who'], P.laid(p['who'], p['f'], p['view']), lambda px, py, pz, x=x, up=up, d=p['d']: (x + px, up + py, d - pz))      # as drawn, every part
             out.append(audit.Thing(p['who'], sol))
         return out
@@ -1247,7 +1254,7 @@ def film(g, name):
     def project(cam, Q):
         lev = F.level(one(_T[0])['view'])[0]
         z = np.maximum(Q[:, 2], .05)
-        X, Y = lev.c + Q[:, 0] * lev.L / z, lev.hz - (Q[:, 1] - lev.up) * lev.L / z
+        X, Y = lev.p(Q[:, 0], z, Q[:, 1])
         return (X - cam.cx) * cam.z + 540, (Y - cam.cy) * cam.z + 960, Q[:, 2]
     _T = [0.]
 
