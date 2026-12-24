@@ -15,13 +15,13 @@ CASES = {
     'bottle': ('Vetoed 15: "THE BOTTLE JUST DISAPPEARS"', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA holds: L mug from 1.5 | nothing from 3.5\n', (1.4, 1.7, 3.4, 3.7)),
     'chair': ('Vetoed 5: the desk chair jumped', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA sits: 0.46 on a chair from 1.5 | stands from 3.5\n', (1.4, 1.7, 4.4, 4.9)),
     # rule 1: nothing passes through anything
-    'past': ('The Patriot Christmas shoving; Open Wounds 23.4', HEAD + 'A: at -1.0 3.75, faces B\nB: at 0.2 3.8, faces us\nA walks: from -1.0 3.75 to 1.1 3.75, from 1\n', (1.0, 1.8, 2.2, 2.6)),
-    'desk': ('Vetoed 7: through the desk', HEAD + 'A: at -0.1 4.1, faces us\nB: at 0.3 5.0, faces us\nA walks: from -0.1 4.1 to 1.6 4.1, from 1\n', (1.0, 1.8, 2.2, 2.6)),
+    'past': ('The Patriot Christmas shoving; Open Wounds 23.4', HEAD.replace('knees A B', 'view') + 'A: at -1.0 3.75, faces B\nB: at 0.2 3.8, faces us\nA walks: from -1.0 3.75 to 1.1 3.75, from 1\n', (1.0, 1.8, 2.2, 2.6)),
+    'desk': ('Vetoed 7: through the desk', HEAD.replace('knees A B', 'view') + 'A: at -0.1 4.1, faces us\nB: at 0.3 4.95, faces us\nA walks: from -0.1 4.1 to 1.6 4.1, from 1\n', (1.0, 1.8, 2.2, 2.6, 3.1, 3.8)),
     'aside': ('GTA, Patriots 5 n40: an arm into somebody', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.38 3.80, faces us\nA arms: L aside from 1\nB arms: hips\n', (.9, 1.5, 3.0)),
     # rule 9: a hand on what it holds or rests on, for the whole touch
     'leave': ('Brexit 19, Huang 61: the hand comes off what it rests on', HEAD + 'A: at 0.3 3.75, faces us\nB: at 0.95 4.7, faces us\nA hand L: on the desk by 1.5\nA walks: from 0.3 3.75 to -0.6 3.75, from 2.5\n', (1.6, 2.4, 2.9, 3.6)),
     'seated': ('Disgraced: hands beside the armrest', HEAD + 'A: at 0.3 3.75, faces us\nB: at 0.95 4.7, faces us\nA hand L: on the desk by 1.5\nA sits: 0.46 on a chair from 2.5\n', (1.6, 2.4, 3.0, 4.5)),
-    'behind': ('a hand on a desk he stands behind', HEAD + 'A: at 0.6 4.75, faces us\nB: at 0.0 3.3, faces us\nA hand R: on the desk by 1.5\n', (.5, 1.5, 3.0)),
+    'behind': ('a hand on a desk he stands behind', HEAD + 'A: at 0.6 4.62, faces us\nB: at -0.6 3.6, faces us\nA hand R: on the desk by 1.5\n', (.5, 1.5, 3.0)),
     'give': ('Patriot Christmas: Santa passes him a present', HEAD + 'A: at -0.35 3.75, faces B\nB: at 0.55 3.75, faces A\nA holds: R mug | nothing from 2\nB holds: L mug from 2\n', (1.5, 2.2, 2.42, 2.7, 3.2)),
     'wall': ('Birthday, Commons: somebody drawn behind the wall or the board', HEAD + 'A: at -0.1 4.1, faces us\nB: at 0.6 5.35, faces us\n', (1.0,)),
     # a thing nobody has drawn
@@ -39,10 +39,14 @@ if __name__ == '__main__':
     body.SS = 1
     body.SMOOTH[0] = True
     for c in which:
+        c, _, span = c.partition('@')                                      # bottle@1.4-2.4: every drawing between
         note, plan, T = CASES[c]
+        if span:
+            a, b = map(float, span.split('-'))
+            T, c = [a + i / 12 for i in range(int(round((b - a) * 12)) + 1)], c + '-strip'
         print(f'== {c}: {note}')
         try:
-            F = film(c)
+            F = film(c.replace('-strip', ''))
             print('\n'.join('   ' + q for q in FP.PH.words(F)))
             print('\n'.join('   told: ' + q for q in F.faults() if 'nothing while' not in q and 'no feeling' not in q and 'keeps one' not in q) or '   (silent)')
             ims = [F.paint(F.state(t), t).convert('RGB').resize((540, 960)) for t in T]

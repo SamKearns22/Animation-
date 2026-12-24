@@ -98,6 +98,77 @@ def along(k, u):
     return np.array([np.interp(u * s[-1], s, P[:, i]) for i in (0, 1)])
 
 
+def heading(k, u):
+    """Which way he walks there, on the plan: the whole way's, or the leg's he is on."""
+    if not k.get('legs'):
+        return k['b'] - k['a']
+    m = u * k['way']
+    return next(v for q, v in reversed(k['legs']) if q <= m + 1e-6)
+
+
+def _even(P, n):
+    """A way with its corners rounded, as n places the same distance apart."""
+    for _ in range(3):
+        Q = [P[0]]
+        for a, b in zip(P, P[1:]):
+            Q += [a * .8 + b * .2, a * .2 + b * .8]
+        P = np.array([*Q, P[-1]])
+    c = np.concatenate([[0.], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    u = np.linspace(0, c[-1], n)
+    return np.stack([np.interp(u, c, P[:, i]) for i in (0, 1)], 1)
+
+
+def _way(a, b, S, people, R, g=.07):
+    """The shortest way on foot from a to b, corner by corner (world._route's search, with the people and the room), or None."""
+    import heapq
+    lo, hi = np.minimum(a, b) - 1.6, np.maximum(a, b) + 1.6
+    if R:
+        lo, hi = np.maximum(lo, (R[0] + .1, max(R[2], .8))), np.minimum(hi, (R[1] - .1, R[3] - .1))
+    lo, hi = np.minimum(lo, np.minimum(a, b)), np.maximum(hi, np.maximum(a, b))
+    n = ((hi - lo) / g).astype(int) + 1
+    X, D = np.meshgrid(lo[0] + np.arange(n[0]) * g, lo[1] + np.arange(n[1]) * g, indexing='ij')
+    room_ = np.full(X.shape, 9.)
+    for q in S:
+        room_ = np.minimum(room_, np.hypot(np.maximum(np.maximum(q[1] - X, X - q[2]), 0), np.maximum(np.maximum(q[3] - D, D - q[4]), 0)) - WAY - .05)
+    for x, d, r in people:
+        room_ = np.minimum(room_, np.hypot(X - x, D - d) - r - .05)
+    cell = lambda p: tuple(int(v) for v in np.clip(np.round((p - lo) / g), 0, n - 1))                                     # noqa: E731
+    at = lambda c: lo + np.array(c) * g                                                       # noqa: E731
+    s, e = cell(a), cell(b)
+    free = lambda c: room_[c] >= 0 or np.hypot(*(at(c) - a)) < .30 and room_[c] >= room_[s] - .02 or np.hypot(*(at(c) - b)) < .30 and room_[c] >= room_[e] - .02                  # noqa: E731
+    best, prev, todo = {s: 0.}, {}, [(0., s)]
+    while todo:
+        _, c = heapq.heappop(todo)
+        if c == e:
+            break
+        for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            q = c[0] + i, c[1] + j
+            if not (0 <= q[0] < n[0] and 0 <= q[1] < n[1]) or not free(q):
+                continue
+            v = best[c] + math.hypot(i, j)
+            if v < best.get(q, 1e9):
+                best[q], prev[q] = v, c
+                heapq.heappush(todo, (v + math.hypot(q[0] - e[0], q[1] - e[1]), q))
+    if e not in best:
+        return None
+    C = [e]
+    while C[-1] != s:
+        C.append(prev[C[-1]])
+    C = [tuple(q) for q in C[::-1]]
+
+    def clear(p, q):
+        m = max(abs(p[0] - q[0]), abs(p[1] - q[1])) * 2 + 1
+        return all(free((int(round(p[0] + (q[0] - p[0]) * u)), int(round(p[1] + (q[1] - p[1]) * u)))) for u in np.linspace(0, 1, m))
+    out, i = [a], 0
+    while i < len(C) - 1:
+        j = len(C) - 1
+        while j > i + 1 and not clear(C[i], C[j]):
+            j -= 1
+        out.append(at(C[j]) if j < len(C) - 1 else b)
+        i = j
+    return np.array(out)
+
+
 def go_round(F):
     import film_plan as FP
     for w, k in sorted(((w, k) for w in F.cast for k in F.moves[w] if k['kind'] in FP.WALK), key=lambda q: q[1]['t0']):
@@ -144,6 +215,12 @@ def go_round(F):
             if found:
                 break
         who = ' and '.join(names[:3])
+        k['legs'] = None
+        if not found:                                                                        # no bend does it (round a table's corner): the shortest way on the floor, leg by leg
+            P = _way(a, b, S, [L[len(L) // 2] for L in there.values() if L[len(L) // 2]], R)
+            if P is not None and ok(gaps(_even(P, N + 1))):
+                found = _even(P, N + 1), 0.
+                k['legs'] = [(float(q), v / max(np.hypot(*v), 1e-9)) for q, v in zip(np.concatenate([[0.], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])[:-1], np.diff(P, axis=0))]
         if not found:
             F.cannot.append(f'line {k["n"]}: {w} {k["kind"]} through {who} from {k["a"][0]:.2f} {k["a"][1]:.2f} to {k["b"][0]:.2f} {k["b"][1]:.2f}, and there is no clear way round: walk it in two legs, or move the mark')
             continue
@@ -156,7 +233,7 @@ def go_round(F):
         k['line'] = P, c
         k['t0'] = fr if fr is not None else by - (len(k['F']) - 1) / 24.
         k['t1'] = k['t0'] + (len(k['F']) - 1) / 24.
-        F.did.append(f'line {k["n"]}: {w}\'s way led through {who}: {"he" if False else w} now passes {abs(A):.1f} m {"further off" if A > 0 else "nearer us"}')
+        F.did.append(f'line {k["n"]}: {w}\'s way led through {who}: {w} now ' + (f'passes {abs(A):.1f} m {"further off" if A > 0 else "nearer us"}' if A else f'goes round, {k["way"]:.1f} m'))
         F.moves[w].sort(key=lambda q: q['t0'])
 
 
@@ -305,9 +382,9 @@ def hand_to_hand(F):
                 F.cannot.append(f'line {k["n"]}: {w} and {v} stand {np.hypot(*(a - b)):.1f} m apart, too far to hand the {kind} over at {tg:.1f} s: bring them closer first')
                 done |= {i, o}
                 continue
-            at = ('at', *_plan(F, s['view'], *mid), z, kind)
-            for who, side, key, tk, other in ((w, sd, k, take, v), (v, sv, q, not take, w)):
-                _reach(F, who, side, key, at, tg, tk, {'with': other})
+            for who, side, key, tk, other, own in ((w, sd, k, take, v, a), (v, sv, q, not take, w, b)):
+                hold = mid + (own - mid) * min(1., .052 / max(np.hypot(*(own - mid)), 1e-6))   # a hand either side of it, never one over the other
+                _reach(F, who, side, key, ('at', *_plan(F, s['view'], *hold), z, kind), tg, tk, {'with': other})
             done |= {i, o}
             F.did.append(f'line {k["n"]}: {w if not take else v} hands the {kind} to {v if not take else w}, both hands on it at {tg:.1f} s')
             continue

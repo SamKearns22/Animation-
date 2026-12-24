@@ -520,7 +520,8 @@ class Film:
         """Which drawing of him the camera sees: front, right, left or back."""
         k, f = mk['move'], mk['faces']
         if k is not None and k['kind'] in WALK and t < k['t1'] + .12:
-            v = np.subtract(self.seen(s['view'], *k['b']), self.seen(s['view'], *k['a']))
+            h = PH.heading(k, float(np.clip(np.interp((t - k['t0']) * 24., np.arange(len(k['go'])), k['go']) / max(k['way'], 1e-6), 0, 1)))
+            v = np.subtract(self.seen(s['view'], *(k['a'] + h)), self.seen(s['view'], *k['a']))
         elif f in SIDES:
             return SIDES[f]
         else:
