@@ -10,9 +10,9 @@ Same tool for front and side, for every person; no film's own code. Aim under 3%
 **Do not touch** (another chat): source/commons_flat.py.
 
 ## Where it stands
-- **24 Dec: sheet sent, waiting for Sam's Y.** `animations/drafts/beards-today-and-new.jpg` (made by `python3 source/beard_trial.py OUT.jpg`). The way of drawing is `source/beard_trial.py`, a trial: nothing imports it, the shared tool is unchanged.
+- **24 Dec: Sam's Y ("Yy"): full beards are in the shared tool for everyone** (`source/blocks_beard.py`, called by blocks_face and blocks_side), and the neck line runs up to short hair from the side. Looked at on Steve, Thor, Mamdani, Mackie, grey, dark, blond, bald and clean heads: front, side, back, talking.
 - How: every piece is worked out once as (angle round the face, height), placed by the front and the side view alike. One flat beard colour; no pen line on the cheek, it ends in short curved hairs; the moustache a darker piece of its own that follows the mouth's corners; a few long strands; a slightly uneven bottom edge with the usual outline; a sideburn runs into short hair of the same colour. Looked at: rest, talking, smiling, both ways round.
-- **After his Y:** move `Front`, `Side` and `lips` into blocks_face / blocks_side (no subclass), then the other kinds: stubble, moustache (today the ferryman's is a square block side on), goatee (Mackie), short, long, grey. These still draw the old way in the trial. Look at Mamdani, Hemsworth and a dark skin first.
+- **Next: the other kinds** (stubble, moustache, goatee, long), one sheet to Sam, nothing used by a film before his Y. Mackie's and the ferryman's still draw the old way.
 
 | Sam's words, 24 Dec (while it was being built) | cause | now |
 |---|---|---|
@@ -22,4 +22,3 @@ Same tool for front and side, for every person; no film's own code. Aim under 3%
 | "or the look of the lighter hair above the beard, looks rudimentary" | a lighter band with saw teeth for the thin part of the cheek | gone; fine hairs of the beard's own colour |
 | "Blank triangle of skin at back of Roger's chin" | the kit leaves the jaw out under long hair, so the beard stopped short of it (today's drawing has it too) | the beard runs back under the hair |
 
-- Seen in the shared tool, not touched: side on, the line down the back of the neck starts a little below short hair (`blocks_side.Draw._shapes`, the nape starts at 112). Asked Sam as question 2.
