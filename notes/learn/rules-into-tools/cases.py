@@ -24,13 +24,18 @@ CASES = {
     'behind': ('a hand on a desk he stands behind', HEAD + 'A: at 0.6 4.62, faces us\nB: at -0.6 3.6, faces us\nA hand R: on the desk by 1.5\n', (.5, 1.5, 3.0)),
     'give': ('Patriot Christmas: Santa passes him a present', HEAD + 'A: at -0.35 3.75, faces B\nB: at 0.55 3.75, faces A\nA holds: R mug | nothing from 2\nB holds: L mug from 2\n', (1.5, 2.2, 2.42, 2.7, 3.2)),
     'wall': ('Birthday, Commons: somebody drawn behind the wall or the board', HEAD + 'A: at -0.1 4.1, faces us\nB: at 0.6 5.35, faces us\n', (1.0,)),
+    'kneel': ('rule 4: down on his knees in one drawing', HEAD.replace('knees A B', 'view') + 'A: at -0.1 3.45, faces right\nB: at 0.7 3.3, faces us\nA does: kneel from 1.5 by 3\n', (1.4, 1.6, 2.2, 3.5, 5.0)),
+    'stumble': ('rule 4: back where he began after a stumble', HEAD.replace('knees A B', 'view') + 'A: at 0.95 3.2, faces left\nB: at 0.0 4.0, faces us\nA does: stumble from 1 by 2.6\n', (.9, 1.05, 1.15, 1.3, 1.8, 2.5, 2.7, 3.2)),
+    'words': ('Patriot Christmas 14, 22: "doesn\'t read clearly enough"', HEAD.replace('view: office', 'view: office').replace('knees A B', 'view') + 'A: at -0.1 3.45, faces us\nB: at 0.7 4.9, faces us\n', (1.0,)),
+    'carry': ('an act done with something: nothing was in his arms', HEAD.replace('knees A B', 'view') + 'A: at -0.9 3.2, faces right\nB: at 0.6 4.9, faces us\nA does: pick_up from 1\n', (.9, 1.6, 2.4, 3.6, 5.0)),
+    'sizes': ('Vetoed 9, 10: props half as big again; the word nobody could read', HEAD.replace('people:', 'people:') + 'A: at -0.1 3.45, faces us\nB: at 0.7 4.9, faces us\nA holds: R mug\n', (1.0,)),
     # a thing nobody has drawn
     'axe': ('Vetoed 7, 10: the axe, the pistol', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA holds: R axe\n', (1.5,)),
 }
 
 
 def film(case):
-    return FP.Film('satire-template', plan=CASES[case][1], places=PLACES)
+    return FP.Film('satire-template', plan=CASES[case][1], places=PLACES.replace('colour wood, seed 1 (the desk)', 'colour wood, wide 2.6, seed 1 (the desk)') if case == 'sizes' else PLACES + ' \n' if case != 'words' else PLACES.replace('## view', 'wall picture: at -0.1 1.75, depth 5.4, wide 0.7, high 0.5, shows poster, words THINK (the sign)\n\n## view'))
 
 
 if __name__ == '__main__':
@@ -49,6 +54,7 @@ if __name__ == '__main__':
             F = film(c.replace('-strip', ''))
             print('\n'.join('   ' + q for q in FP.PH.words(F)))
             print('\n'.join('   told: ' + q for q in F.faults() if 'nothing while' not in q and 'no feeling' not in q and 'keeps one' not in q) or '   (silent)')
+            print('\n'.join('   words: ' + q for q in FP.PH.readable(F)))
             ims = [F.paint(F.state(t), t).convert('RGB').resize((540, 960)) for t in T]
             S = Image.new('RGB', (len(T) * 548, 960), 'white')
             for i, im in enumerate(ims):

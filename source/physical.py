@@ -11,7 +11,10 @@ KEPT (what was changed is said in one line, F.did; silence: nothing had to be)
   hand_to_hand ..... a thing taken up in the middle of a shot stands on the nearest surface before it and is fetched from there; let go of, it is put down there and stays; a phone or pen comes from the
                      pocket; one person lets go of it as another takes it: it is handed over
   let_go ........... a hand on a thing comes off before he walks away or sits, and goes back if he can still reach
+  acts ............. somebody written to kneel, crouch or lie down in the middle of a shot goes down by the recorded way down; who is down stays down until the cut; where a stumble or a run ends is where he is
   whole ............ (in the drawing, cover.APART) two people who do not touch are drawn whole, the nearer over the further: no arm through anybody's chest
+  real sizes ....... every held thing and set piece is measured against sizes.SIZES by itself (sized): one with no real size known, or far off it, is said
+  the same person .. (blocks_people.cast) a known name gets their own traced head, and height, build and clothes from their last film where this one says nothing
 TOLD, when it cannot be kept (F.cannot, among film_plan's faults): who, where, when, and what to write instead
 """
 import math
@@ -38,6 +41,8 @@ _ROOM = {'dressed room', 'plan room', 'room'}
 
 def settle(F):
     F.did, F.cannot, F.seats_at, F.lying = list(F.moved.values()), list(F.blocked.values()), [], []
+    F.did += __import__('blocks_people').SAME.get(F.name, [])
+    acts(F)
     go_round(F)
     chairs(F)
     hand_to_hand(F)
@@ -235,6 +240,135 @@ def go_round(F):
         k['t1'] = k['t0'] + (len(k['F']) - 1) / 24.
         F.did.append(f'line {k["n"]}: {w}\'s way led through {who}: {w} now ' + (f'passes {abs(A):.1f} m {"further off" if A > 0 else "nearer us"}' if A else f'goes round, {k["way"]:.1f} m'))
         F.moves[w].sort(key=lambda q: q['t0'])
+
+
+# -------------------------------------------------------- acts
+WAY_DOWN = dict(kneel='kneel_down', crouch='crouch_down', lie_back='lie_down')
+OFF = .30                       # m: a hand, foot or elbow this far from where it is standing up is another pose
+
+
+def _off(F, w, f, view):
+    import blocks_people as P
+    import blocks_poses as PO
+    a, b = P.laid(w, f, view), F.kept.setdefault(('stood', w, view), P.laid(w, PO.turn(PO.stand(w), view) if view != 'front' else PO.stand(w), view))
+    return max(float(np.hypot(*((a[k][:2] - a['hipL'][:2]) - (b[k][:2] - b['hipL'][:2])))) for k in ('handL', 'handR', 'anL', 'anR', 'elL', 'elR')), a['J']['P'][1] / b['J']['P'][1]
+
+
+def acts(F):
+    import film_plan as FP
+    for w in F.cast:
+        for k in F.moves[w]:
+            if k['kind'] != 'does':
+                continue
+            s = F.shot(k['t0'] + 1e-6)
+            mk = F.mark(w, k['t0'] + 1e-6)
+            if mk is None:
+                continue
+            look = lambda: FP._act(w, k['what'], F.view_of(w, dict(mk, move=None), s, k['t0']))                              # noqa: E731
+            dance = k['what'].startswith('dance ')
+            if k['t0'] > s['t0'] + .1 and not dance and _off(F, w, look()['F'][0], look()['view'])[0] > OFF and _off(F, w, look()['F'][0], look()['view'])[1] < .85:
+                if k['what'] in WAY_DOWN:
+                    F.did.append(f'line {k["n"]}: {w} goes down by "{WAY_DOWN[k["what"]]}" at {k["t0"]:.1f} s and stays there ("{k["what"]}" alone would be there in one drawing)')
+                    k['what'] = WAY_DOWN[k['what']]
+                else:
+                    F.cannot.append(f'line {k["n"]}: {w} would be in "{k["what"]}" in one drawing at {k["t0"]:.1f} s, and nobody has drawn the way there: start it at a cut')
+            d = look()
+            cut = min([s['t1']] + [q['t0'] for q in F.moves[w] if q['t0'] > k['t0'] + .05])
+            i = len(d['F']) - 1 if dance else min(int(round((k['t1'] - k['t0']) * 24)), len(d['F']) - 1)
+            if k['t1'] < cut - .1 and not dance and _off(F, w, d['F'][i], d['view'])[1] < .85:   # down on the floor: he does not spring up when the words run out
+                F.did.append(f'line {k["n"]}: {w} stays down after "{k["what"]}" until {cut:.1f} s (write get_up or rise to have {w} up again)')
+                k['t1'] = cut
+                i = min(int(round((cut - k['t0']) * 24)), len(d['F']) - 1)
+            gone = 0. if dance else float(np.asarray(d['F'][i]['root'])[0] - np.asarray(d['F'][0]['root'])[0])
+            k['ease'] = not dance
+            first = 0. if dance else float(np.asarray(d['F'][0]['root'])[0])
+            if abs(first) > .02:                                                             # it begins where he stands (a recorded stumble began a metre to one side: he jumped there)
+                x, a = F.seen(s['view'], mk['x'], mk['d'])
+                k['lead'] = np.subtract(_plan(F, s['view'], x - first, a), (mk['x'], mk['d']))
+            if abs(gone) > .05:                                                              # across the picture: his place on the plan goes with him
+                x, a = F.seen(s['view'], mk['x'], mk['d'])
+                k['gone'] = np.subtract(_plan(F, s['view'], x + gone, a), (mk['x'], mk['d']))
+
+
+# -------------------------------------------------------- real sizes, and words on a phone
+REAL = dict(mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase', hammer='mjolnir', shield='round shield')
+OUTDOORS = {'terrace', 'shop row', 'street tree', 'rug', 'sunlight', 'pot plant'}             # made as wide as the place asks
+READ = 24                       # dots (of the picture's 1080 across) a letter must be tall to be read on a phone: 9 points, about 1.4 mm
+
+
+def held_size(F, kind):
+    """(wide, tall) in metres of a held thing as it is drawn, front on."""
+    if ('size', kind) not in F.kept:
+        import blocks_people as P
+        import blocks_poses as PO
+        w = next(iter(F.cast))
+        G = dict(P.laid(w, PO.stand(w)), k=1.)
+        G['handR'] = np.zeros(2)
+        S = P.FL.Sheet((500, 700), (0, 0), 700., ss=1, bg=(1, 2, 3))
+        P.FL.HELD[kind](S, G, 'R', dict(kind=kind, free=True))
+        ys, xs = np.nonzero((S.im != S.im[0, 0]).any(-1))
+        F.kept[('size', kind)] = (np.ptp(xs) + 1) / 700. - .004, (np.ptp(ys) + 1) / 700. - .004
+    return F.kept[('size', kind)]
+
+
+def sized(F):
+    """[(name, a real thing's kind in sizes.SIZES, wide, tall, None)]: PROP_SIZES, filled by the plan itself."""
+    out = []
+    for kind in dict.fromkeys(v['kind'] for w in F.cast for k in F.K[w]['holds'] for v in k['held'].values()):
+        a, b = held_size(F, kind)
+        out.append((f'the {kind} held', REAL.get(kind, kind), a, b, None))
+    import sizes
+    seen = set()
+    for view in dict.fromkeys(s['view'] for s in F.D['shots']):
+        for p in F.pieces(view):
+            k, real = p.it['kind'], p.kind.get('size')
+            if id(p.it) in seen or p.d0 is None or k in OUTDOORS or k in _NOT:
+                continue
+            seen.add(id(p.it))
+            if real and not p.kind.get('wall'):
+                out.append((p.it['name'], (real[0], real[2]), p.real[0], p.real[2], None))
+            elif k in sizes.SIZES and 'x' in p.it['raw'] and 'z' in p.it['raw']:
+                out.append((p.it['name'], k, p.x1 - p.x0, p.z1 - p.z0, None))
+    return out
+
+
+def size_faults(F):
+    import sizes
+    out = []
+    for name, kind, a, b, _ in sized(F):
+        if isinstance(kind, tuple):
+            for got, want, way in ((a, kind[0], 'wide'), (b, kind[1], 'tall')):
+                if not 1 - sizes.TOL <= got / want <= 1 + sizes.TOL:
+                    out.append(f'{name}: {got:.2f} m {way}; a real one is about {want} m (leave the size out and it is drawn real)')
+            continue
+        q = sizes.check(name, kind, a, b)
+        if q:
+            out.append(q)
+    return out
+
+
+def readable(F):
+    """Every word in the set, how tall its letters are in each shot that shows it. Lines to look at: a shop's name far off need not be read, the word the joke hangs on must be."""
+    import body as B
+    import setparts
+    out = []
+    for s in F.D['shots']:
+        cam, small = B.Cam(*F.camera(s, (s['t0'] + s['t1']) / 2)), {}
+        for p in F.pieces(s['view']):
+            if not any(isinstance(p.args.get(k), str) and p.args[k].strip() for k in ('text', 'text2', 'words', 'sign', 'title')):
+                continue
+            was, setparts.LETTERS[0] = setparts.LETTERS[0], []
+            try:
+                p.fresh().draw(B.canvas(), cam, 0.)
+                for text, tall, (x, y) in setparts.LETTERS[0]:
+                    if 0 < x < 1080 * B.SS and 0 < y < 1920 * B.SS and text.strip() and tall / B.SS < READ:
+                        small[text] = tall / B.SS
+            finally:
+                setparts.LETTERS[0] = was
+        if small:
+            out.append(f'shot {s["name"]}: too small to read on a phone: ' + ', '.join(f'"{q}" ({v:.0f} dots tall; {READ} or more reads)' for q, v in list(small.items())[:4])
+                       + (f' and {len(small) - 4} more' if len(small) > 4 else ''))
+    return out
 
 
 # -------------------------------------------------------- chairs
@@ -487,6 +621,17 @@ def meets(F):
     import film_plan as FP
     out, told = [], set()
     for w in F.cast:
+        for k in F.moves[w]:                                                                 # a stumble or a run by an act: its way is the recording's, so it can only be told
+            if k['kind'] != 'does' or k.get('gone') is None:
+                continue
+            s, a = F.shot(k['t0'] + 1e-6), F.mark(w, k['t0'] - 1e-4) or F.mark(w, k['t0'] + 1e-4)
+            hit = []
+            for u in np.linspace(0, 1, 13):
+                x, d, t = a['x'] + k['gone'][0] * u, a['d'] + k['gone'][1] * u, k['t0'] + (k['t1'] - k['t0']) * u
+                hit += [q[0] for q in solid(F, s['view'], a['up']) if _in(q, x, d, .05)]
+                hit += [v for v in s['people'] if v != w and (o := F.mark(v, t)) and math.hypot(x - o['x'], d - o['d']) < .35]
+            if hit:
+                out.append(f'line {k["n"]}: "{k["what"]}" takes {w} {np.hypot(*k["gone"]):.1f} m, through {" and ".join(dict.fromkeys(hit))}: start further off, or nearer us')
         for k in F.moves[w]:
             if k['kind'] not in FP.WALK:
                 continue
@@ -562,6 +707,12 @@ def draw_chair(img, cam, c):
     import blocks_people as P
     q = c['seat']
     page(img, cam, c['X'], c['Y'], c['m'], c['d'], (q['x'] - .4, q['x'] + .4, -.12, q['h'] + .6), lambda S: P.FL.chair(S, **q))
+
+
+def draw_act(img, cam, c, a):
+    import blocks_people as P
+    G = P.laid(c['who'], a['F'][c['i']], c['view'])
+    page(img, cam, c['X'], c['Y'], c['m'], c['d'], (-4.5, 4.5, -.4, 3.4), lambda S: a[c['side']](S, G, c['i']))
 
 
 def draw_lying(img, cam, c):
