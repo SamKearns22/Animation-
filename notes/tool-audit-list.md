@@ -11,7 +11,7 @@ Sam's plain version: notes/archive/tool-audit-list-plain.md.
 (`freeze.py`, never live code). Last 5: Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Milburn (not Halo No-No:
 posted 30 Oct). New films never touch old ideas or old code. Things are moved, never deleted.
 
-**The store:** `store/` at the top of the project, mirroring where things came from (`store/source/`, `store/guides/`,
+**The store was deleted on 24 Dec 2026 (Sam's Y)**; how to look at a file from it: the top of guides/kit-catalogue.md. What it was: `store/` at the top of the project, mirroring where things came from (`store/source/`, `store/guides/`,
 `store/notes/` ...); `store/REGISTER.md` lists every item: where it was, the date, what replaced it, why. Outside
 `source/`, so the code finder, the who-uses index, the kit tests and the start-up never reach it. The guards that make
 it closed (searches skip it, a file in it refuses to run, the start-up check) are a later chat.

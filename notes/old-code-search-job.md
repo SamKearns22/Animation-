@@ -50,7 +50,9 @@ Need a change in another chat's file: send that chat one short message, do not m
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand
-- **DONE 24 Dec** (session_01J1JB7ZwgVwtUUGnMKvDVUr). Waits for Sam: one Y/N (empty the store).
+- **DONE 24 Dec** (session_01J1JB7ZwgVwtUUGnMKvDVUr). Sam's Y to emptying the store, 24 Dec: `store/` deleted the same day (359 files, 105 MB). The last save that holds it all is aced89d84addd95bcaa37dcdb91668bd2175232a,
+  proved by fetching it into an empty copy; how to look at one file is at the top of guides/kit-catalogue.md. With the folder gone: Blessed, Prepper Minister and Strictly Crabs redraw from their saved
+  copies as before; kit tests the same (knee_one_shape still fails on Kemi's right knee, as before). Lines below that name `store/` say where things were.
 - **Measured first** (17-24 Dec, the cost records' own search lists): 148 chats, 10,187 hand searches (69 a chat, 24% of their cost), 156 finder asks (about one a chat). A quarter of the
   searches were a command's own printout; of the rest, words in code 2,352, code looked for by name 1,361, notes 1,805, opening lines 1,007. Three broad searches in four were settled in one try.
 - **Saved copies:** all 28 finished films with files here were drawn from their saved copy and laid beside the posted video: all match. Both Birthday films added to the list. Coplifting's bookmark on

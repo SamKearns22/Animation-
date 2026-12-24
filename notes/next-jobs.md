@@ -19,7 +19,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Added 24 Dec (Sam)
 - **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
-- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec), `notes/old-code-search-job.md` (DONE 24 Dec; one Y/N waits for Sam), `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
+- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec), `notes/old-code-search-job.md` (DONE 24 Dec; the closed store deleted, Sam's Y), `notes/pause-cost-job.md` (DONE 24 Dec; one hook edit refused by the app, on its page), `notes/places-props-job.md` (places and props: DONE 24 Dec; Sam's Y to the look, no more places for now).
 - **Build the rules into the tools** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat, from the list in `notes/rules-nothing-keeps.md`. `notes/rules-into-tools-job.md`.
 - **Trim the rules and guides** (Sam's Y, 24 Dec): WAITING for the four jobs and the one above; the last of the five to finish opens it. `notes/trim-guides-job.md`.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.

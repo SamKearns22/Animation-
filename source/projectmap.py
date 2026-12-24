@@ -112,8 +112,8 @@ def page(src=None):
             '**What the files are**',
             f'- A new film loads: {len(n["new"])} files, {sum(size[m] for m in n["new"]):,} lines.',
             f'- Run by name, or by a test: {len(n["tool"])} files, {sum(size[m] for m in n["tool"]):,} lines. Kit tests: {len(n["tests"])} files, {sum(size[m] for m in n["tests"]):,} lines.',
-            f'- Neither (nothing in use loads it; a tool run by hand, or a candidate for the store): {len(n["film"] + n["left"])} files, {sum(size[m] for m in n["film"] + n["left"]):,} lines.',
-            '- Finished films\' code is not in `source/`: it is in the closed store, `store/source/` (`store/REGISTER.md`), which the finder and `source/` searches never reach; a film is drawn again only '
+            f'- Neither (nothing in use loads it; a tool run by hand, or a candidate to delete): {len(n["film"] + n["left"])} files, {sum(size[m] for m in n["film"] + n["left"]):,} lines.',
+            '- Finished films\' code is not in `source/`: it was deleted on 24 Dec and is in the project\'s history (how to look at one file: the top of `guides/kit-catalogue.md`); a film is drawn again only '
             'from its saved copy (`python3 source/freeze.py recut NAME`).', '']
     return '\n'.join(out)
 

@@ -10,7 +10,7 @@
 
 MAP
   index() ....... one index of every def, table and file in source/, the hooks and the practice code, kept outside the project
-                  (~/.claude/page) and read again only for files that changed. Finished films' code is in store/, never searched.
+                  (~/.claude/page) and read again only for files that changed. Finished films' code is not in the project (its history has it).
   words_find() .. plain words, ranked: a thing's name counts most, then what it says it does, then its body; rare words count more;
                   same-meaning words count half (SAME: Sam's words; BUILD_SAME: building words); two answers a file at most
   name_find() ... a code name -> its def(s), else the names holding it. users() ... every line that says it, by the def it is in
