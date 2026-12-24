@@ -187,6 +187,7 @@ class Draw:
 
     # ------------------------------------------------------------------------------------------ the drawing, back to front
     def run(self):
+        self.P = __import__('blocks_beard').lips(self.P); self.bm = None      # bm: a beard drawn as hair, once there is one
         P, c, ex = self.P, self.P['col'], self.ex
         self.im = np.zeros((self.h * SUPER, self.w * SUPER, 4), np.float32); self.im[..., :3] = BF.INK
         N = np.zeros(self.im.shape[:2], np.uint8)
@@ -201,7 +202,7 @@ class Draw:
         nk, sk = self.mask(self.neck), self.mask(self.skull)
         nk = np.where(np.arange(nk.shape[0])[:, None] < nk.shape[0] - 3, nk, 0).astype(np.uint8)
         self.paint(nk, c['skin'] if bald else c['shade']); N[nk > 127] = BF.NECK
-        self.ink(self.neck[:24], 1.); self.ink(self.neck[24:48], 1.)
+        self.ink(self.neck[:24], 1.); self.ink(self.neck[24:49], 1.)      # (up under short hair: it stopped short of it, and left the nape open; Sam's Y, 24 Dec)
         if not bald:                                                  # under the hair the back of the head is not drawn: the neck there is one colour
             sk = np.minimum(sk, 255 - self.mask([(-400, 58), (self.o['corner'][0] - 13, 58), (self.o['corner'][0] - 13, 400), (-400, 400)]))
         self.paint(sk, c['skin'])
@@ -236,6 +237,8 @@ class Draw:
                 z = np.zeros_like(m); cv2.polylines(z, ps, False, 255, max(1, int(round(self.lw * SUPER * .62))), cv2.LINE_AA, 4)
                 self.paint(np.minimum(z, m), col)
         self._glasses(arm=True)
+        if self.bm is not None:
+            __import__('blocks_beard').side_join(self)
         self._ear(N)
         return self._out(N)
 
@@ -340,6 +343,8 @@ class Draw:
         c, done = self.P['col'], False
         for ln in self.P.get('lines', []):
             q = BF.smooth(ln['p'], 30)
+            if ln.get('smile') and self.bm is not None:                # it would run into the beard
+                continue
             if ln.get('smile') and (done or abs(q[0, 0]) > 62 or q[:, 1].mean() < 40):    # one line beside the mouth is plenty
                 continue
             if q[:, 0].mean() < -4 or not (ln.get('smile') or q[:, 1].mean() < -50):
@@ -355,6 +360,9 @@ class Draw:
         P, c = self.P, self.P['col']
         if 'beard' not in P:
             return
+        import blocks_beard as BD
+        if BD.hairy(P):                                                # a full beard is hair, front and side alike (Sam's Y, 24 Dec)
+            return BD.side(self, sk, N)
         b = P['beard']; e = np.array(b['edge'], float); t = b.get('thick', 6)
         full = [y for x, y in b['edge'] if x > 95 and y < 45]           # a full beard: under the nose, past the corner of the mouth, up the cheek to the hair before the ear, in one sweep
         if full:
