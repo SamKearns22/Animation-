@@ -16,4 +16,5 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **R1. Body shapes** (Sam, 23 Nov: "maybe 6 for male and female"). The human body kit has the builds (notes/body-kit.md): ask Sam whether that closes it.
 
 ## Small and owed
+- 60 old draft videos of finished films (827 MB; list and rule P16: emptied when a film is posted) wait to come out of the main line: every final stays, the history keeps each draft. Sam said Y on 24 Dec; the app's safety check stopped the removal, so it needs his tap.
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
