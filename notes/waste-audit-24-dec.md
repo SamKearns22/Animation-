@@ -29,3 +29,7 @@ The guides: no pointer to a missing file. The hooks: about 25 ms each, no delay.
 
 ## Branches online: 839
 746 `claude/...` (old chats' copies) · **73 `freeze/...` ARE the finished films' saved copies: never delete** · 10 `frames/...` drawings kept between chats · 10 others. "Work already on the main line" must be proved for each before it goes; the two the start lists (dumbsday-v2-final, commons-build-9) stay.
+
+## Done on Sam's "YY and 3. Just delete" (24 Dec, late; the trim chat)
+- **Pictures and clips:** 1,211 files gone and the acting sheets made small: about 650 MB. All of it is in git at `8eda06f87`. Kept: every finished film's video, live films' clips, references, faces, recordings, `reserve`, `refs`, `prompts`.
+- **Side copies online:** 740 of 839 proven to be in the main project (685 by history, 55 file by file); 15 hold something it lacks and stay, with the 84 protected.

@@ -53,6 +53,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A cloth thing held up in two hands, let fall open, turned (a balaclava) | `source/blocks_fabric.py` | |
 | **A move the plan has no words for,** worked out in metres before drawing | `source/moveplan.py` | rule 102; its MAP |
 | Are a group's movements their own? | `source/unison.py` | names two in step |
+| The Patriot Christmas Special's own files: its cast, words, talking, sound, shove, leap and cloth | `source/patriot_christmas.py`, `story/patriot-christmas-people.txt`, `source/patriot_christmas_lines.py`, `source/patriot_christmas_talk.py`, `source/patriot_christmas_sound.py`, `source/patriot_christmas_shove.py`, `source/patriot_christmas_leap.py`, `source/patriot_christmas_fabric.py` | the film's; not for reuse |
 
 ## Creatures and machines
 | what | file | notes |
