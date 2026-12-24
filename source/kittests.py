@@ -425,7 +425,7 @@ def _mh_one(_):
 # here with @test, in the order they always ran (drawing first, the late-November checks last).
 if __name__ == '__main__':
     sys.modules.setdefault('kittests', sys.modules['__main__'])   # one TESTS list when run as a program
-TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons', 'kittests_commons', 'kittests_dumbsday_v2', 'kittests_cost_cutting')
+TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen', 'kittests_turned', 'kittests_complex', 'kittests_ready', 'kittests_vetoed_lessons', 'kittests_walk', 'kittests_dumbsday_lessons', 'kittests_commons', 'kittests_dumbsday_v2', 'kittests_cost_cutting', 'kittests_clipping')
 for _topic in TOPICS:
     __import__(_topic)
 

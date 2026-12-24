@@ -538,14 +538,17 @@ def draw_parts(img, cam, parts, p=None, cover_name=None, cover_flat=False, per_p
     records the pieces as one thing of that name at their real depth (DWP'd, Sam 3 Dec: "This bin is clipping through
     the bottom of the chair -- why not noticed?": a film's own set pieces drawn here were never recorded, so a further
     chair painted over a nearer bin was never judged), and (note 55) each part on its own with a depth per pixel.
-    per_pixel=True: each pixel shows the nearest part (note 55), not the part whose middle is nearest."""
+    per_pixel=True: each pixel shows the nearest part (note 55), not the part whose middle is nearest. Inside cover.nearest(img)
+    (every new film's picture, 24 Dec) it is always so."""
+    import cover as _cv
+    per_pixel = per_pixel or _cv.depths_of(img) is not None
     if cover_name is not None:
         import cover
         if cover.REC[0] is not None:
             ds = [math.dist(q, cam.pos) for part in parts for f in part for q in f.pts]
             p = p or pen(img)
             layers = part_layers(img, cam, parts, p) if (cover.REC[0].mode == 'cover' or per_pixel) else None
-            with cover.thing(img, cover_name, min(ds), max(ds), flat=cover_flat):
+            with cover.thing(img, cover_name, min(ds), max(ds), flat=cover_flat, laid=True):
                 if per_pixel:
                     _put_nearest(img, layers)
                 else:

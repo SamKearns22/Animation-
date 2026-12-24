@@ -14,6 +14,9 @@ MAP
                    flat things (papers, folders, coasters, a table top) under anything resting on or above them allowed
   clipcheck 290    cover_faults(film, times): picture(t) recorded at each time; the faults, and what it could not see
                    (people drawn with no depth: COULD NOT TEST for that shot)
+  nearest          with cover.nearest(img): (every new film's picture(t); satire_template) whatever is nearer the lens shows, dot by dot,
+                   whatever order things are drawn in: cover.thing, cover.person, blocks_people.draw and sets.draw_parts all lay by distance
+  flat people      flat_person(): blocks_people.draw hands over each part of a flat 2D person with its own distance (flatsolid.py)
   readable 400     read_boxes(film, rec) for the render: each listed thing's box as drawn (text pieces, KEEP_CLEAR);
                    readable_faults(film, record, hook): finish.py's check, captions and Hook Text against those boxes
 
@@ -329,12 +332,60 @@ def piece(img, p):
          on=raw.get('on'), text=text, kind=p.it['kind'], box3=box3)
 
 
+PAGE = [None]                  # the picture nearest() is open on: scratch layers of its size are none of its business
+NEAR_TOL = 0.01                # m: nearest(): something no more than this behind what shows is laid over it (it touches)
+
+
 @contextlib.contextmanager
-def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text=''):
-    """A film's own set piece drawn by hand, at its depth (metres from the lens)."""
+def nearest(img):
+    """Clipping job, 24 Dec (Sam: "traditionally it's our most common problem"): inside this, the picture keeps a distance for every dot,
+    so nothing further away can be painted over something nearer. sets.ZBUF holds, for each dot, the FURTHEST the thing showing there can be:
+    a new thing gives way only where it is plainly behind; where the two overlap in depth the film's own order stands."""
+    import sets
+    if REC[0] is not None:
+        REC[0].nearest = True
+    was, sets.ZBUF[0] = sets.ZBUF[0], np.full((img.size[1], img.size[0]), np.inf, np.float32)
+    was_page, PAGE[0] = PAGE[0], img
+    try:
+        yield img
+    finally:
+        sets.ZBUF[0], PAGE[0] = was, was_page
+
+
+def depths_of(img):
+    """The open picture's distance for every dot, or None (nearest() is not open, or this is a scratch layer)."""
+    return sys.modules['sets'].ZBUF[0] if PAGE[0] is img else None
+
+
+def _give_way(img, before, near, far):
+    """What was just painted, put back where something plainly nearer was showing."""
+    zb = depths_of(img)
+    if zb is None:
+        return
+    bb = ImageChops.difference(img.convert('RGB'), before.convert('RGB')).getbbox()
+    if bb is None:
+        return
+    a, b = np.asarray(img.crop(bb)).copy(), np.asarray(before.crop(bb))
+    ch = (a != b).any(-1)
+    z = zb[bb[1]:bb[3], bb[0]:bb[2]]
+    lose = ch & (near > z + NEAR_TOL)
+    if lose.any():
+        a[lose] = b[lose]
+        img.paste(Image.fromarray(a, img.mode), bb[:2])
+    z[ch & ~lose] = far
+
+
+@contextlib.contextmanager
+def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text='', laid=False):
+    """A film's own set piece drawn by hand, at its depth (metres from the lens). laid: it lays its own dots by distance (sets.draw_parts)."""
     r = REC[0]
     if r is None or (r.mode in ('read', 'survey') and not text):
+        if laid or depths_of(img) is None:
+            yield
+            return
+        before = img.copy()
         yield
+        _give_way(img, before, near, near if far is None else far)
         return
     before = img.copy()
     OPEN[0] += 1
@@ -345,6 +396,8 @@ def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text
     far = near if far is None else far
     _add(img, _diff(before, img), name=name, owner=name, rng=(near, far), flat=flat, surface=surface, bottom=bottom,
          on=None, text=text, kind='thing')
+    if not laid:
+        _give_way(img, before, near, far)
 
 
 @contextlib.contextmanager
@@ -353,10 +406,11 @@ def person(img, who, depth, flat_person=True):
     at their real depth; drawn any other way (body.person), the whole person is one layer at that depth."""
     import fixtrace
     was_who, fixtrace.WHO[0] = fixtrace.WHO[0], who   # fixcheck.py: whose head each traced beard is
+    was_now, NOW[0] = NOW[0], (who, float(depth))     # blocks_people.draw: who this is and how far, recording or not
     try:
         yield from _person(img, who, depth, flat_person)
     finally:
-        fixtrace.WHO[0] = was_who
+        fixtrace.WHO[0], NOW[0] = was_who, was_now
 
 
 def _person(img, who, depth, flat_person):
@@ -380,6 +434,47 @@ def _person(img, who, depth, flat_person):
     if len(r.items) == n:                          # nothing tapped: drawn whole (not the people kit)
         _add(img, _diff(before, img), name=f'{who}', owner=who, rng=(depth - TORSO, depth + TORSO), flat=False,
              surface=None, bottom=None, on=None, text='', kind='person')
+
+
+NOW = [None]                   # (who, metres from the lens): the cover.person being drawn
+
+
+def flat_depth(who, X, Y):
+    """(name, metres from the lens or None) for a flat person whose feet are at (X, Y) in 1080 x 1920 dots: the cover.person round them, cover.at,
+    the places view's list, or the floor point a 3D set's camera put them on (placed.py). Never guessed from their size."""
+    if NOW[0] is not None:
+        return NOW[0]
+    r = REC[0]
+    if r is None:
+        return who, None
+    if who in r.depths:
+        return who, float(r.depths[who])
+    if r.view is not None and who in r.view.get('people', {}):
+        return who, float(r.view['people'][who])
+    import placed
+    m = placed.match(X, Y)
+    return who, (placed.chest_distance(*m) if m is not None else None)
+
+
+def flat_person(img, who, d, G, lab, names, px, box, X, Y, ppm):
+    """One flat 2D person (blocks_people.draw), a layer for each part at its own distance. lab: which part each dot of box shows; X, Y: where between
+    their feet is, ppm: dots to a metre (both at 1080 x 1920). No distance: named, COULD NOT TEST, never passed in silence."""
+    r = REC[0]
+    if r is None or r.mode != 'cover':
+        return
+    r.drawn.append(dict(who=who, d=d, est=False, s=None, yaw=None, x=X, y=Y, view=r.view['name'] if r.view is not None else None,
+                        box=None, k=1080.0 / img.size[0], seated=G.get('sat', 0) > .5))
+    r.flat = True
+    if d is None:
+        r.blind.add(who)
+        return
+    import flatsolid
+    R = flatsolid.bands(G, d)
+    for i, nm in enumerate(names, 1):
+        m = lab == i
+        if m.any():
+            _add(img, (box, m, px), name=f'{who} {nm}', owner=who, rng=R.get(nm, R['body']), flat=False, surface=None, bottom=None,
+                 on=None, text='', kind='person')
 
 
 def _tap(stage, img, **kw):
@@ -854,7 +949,12 @@ def record(film, t):
     finally:
         r = end()
     fr = np.asarray(im.convert('RGB'))
+    if getattr(r, 'flat', False) and not getattr(r, 'nearest', False) and r.view is None:
+        r.blind.add(NOT_NEAREST)
     return r.items, fr, r.blind
+
+
+NOT_NEAREST = 'not laid by distance'
 
 
 def survey_record(film, t):
@@ -923,6 +1023,10 @@ def cover_faults(film, times, pool=True):
     for shot, who in sorted(blind.items()):
         pieces = sorted(w.split(': ', 1)[1] for w in who if w.startswith(AUTO + ': '))
         who = {w for w in who if not w.startswith(AUTO + ': ')}
+        if NOT_NEAREST in who:                      # 24 Dec: no opt-in (Sam, 17 Dec): a new film whose picture is not open says so
+            who.discard(NOT_NEAREST)
+            untested.append(f'clipcheck: shot {shot} is not laid by distance, so a further thing can be painted over a nearer one: '
+                            f'open the picture with cover.nearest(img) (satire_template.picture)')
         if pieces:                                  # Right first time (Sam, 4 Dec): an object the check cannot see
             untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): there are set pieces the check cannot see, '
                             f'drawn with no name by {", ".join(pieces)}: give each sets.draw_parts call a cover_name '

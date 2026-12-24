@@ -62,6 +62,7 @@ import cover                     # noqa: E402  every piece and person at its dep
 from satire_style import rough   # noqa: E402
 
 FPS, SR = 12, MA.SR
+B.SMOOTH[0] = True               # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"; on for every new film, 24 Dec)
 
 # =============================================== STORY (change this) ===============================================
 # MAP (rule 61: keep it in step; a note is answered by reading only these lines): what is where, e.g.
@@ -225,11 +226,12 @@ def picture(t):
     cam = cam_for(t)
     img = B.canvas()
     _T[0] = t
-    background(img, cam)
-    for who in CAST:
-        if visible(who, cam):
-            with cover.person(img, who, PLAN['PEOPLE'][who]['at'][1] - PLAN['CAMS'][shot_of(t)]['pos'][2]):
-                person(img, cam, who, t)
+    with cover.nearest(img):                    # whatever is nearer the lens shows, dot by dot, in whatever order it is drawn (24 Dec):
+        background(img, cam)                    # every piece in a cover.thing, every person in a cover.person, each at its true distance
+        for who in CAST:
+            if visible(who, cam):
+                with cover.person(img, who, PLAN['PEOPLE'][who]['at'][1] - PLAN['CAMS'][shot_of(t)]['pos'][2]):
+                    person(img, cam, who, t)
     return img
 
 
@@ -326,17 +328,13 @@ def project(cam, P):
 
 def scene(t):
     import audit
-    import clipcheck as CC
+    import flatsolid
     cam = cam_for(t)
     out = []
     for who in CAST:
         if visible(who, cam):
-            x = (XS[who] - 540) * PX_M
-            sol = audit.simple(who, x, 0.0)
-            if who == 'A':                                # his thumping hand, where it is drawn
-                hx, hy = P.laid(who, state(who, t))['hand' + THUMP_HAND]
-                down = THUMP.b[1][0] < t < THUMP.b[-1][0]     # on the table, which stands a little behind him
-                sol.append(CC.sphere('A', 'hand' + THUMP_HAND, (x + hx, hy, 0.35 if down else 0.0), 0.05))
+            x, z = (XS[who] - 540) * PX_M, PLAN['PEOPLE'][who]['at'][1]
+            sol = flatsolid.solids(who, P.laid(who, state(who, t)), lambda px, py, pz: (x + px, py, z - pz))   # as drawn, every part (24 Dec)
             out.append(audit.Thing(who, sol))
     return out                                            # the walls, the table and every THING: from PLAN (rule 5)
 

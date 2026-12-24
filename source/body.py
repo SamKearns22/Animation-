@@ -71,8 +71,28 @@ class Local:
 # Lines that keep still (Patriot Christmas note 32, Sam, 23 Dec: "a strange effect where shading or lines pop in and out ... this happens a
 # lot in the films"): lines were whole dots wide with hard edges, so a faint wrinkle one dot wide broke into dashes that changed with
 # every small move, and came and went when the picture was made smaller. SMOOTH[0] = True: true width and soft edges. On for
-# The Patriot Christmas Special (patriot_christmas_cast.cast); on for every new film once the kit tests have run with it on.
+# The Patriot Christmas Special (patriot_christmas_cast.cast) and, since 24 Dec (Sam's Y), for every new film: satire_template turns it
+# on, for this pen and for burnham.Pen (3D sets) alike. Finished films stay as they were drawn.
 SMOOTH = [False]
+
+
+def soft_stroke(img, q, colr, w):
+    """A line w dots wide (not a whole number) with a soft edge, through dots q of img: shared by both pens (body.Pen, burnham.Pen)."""
+    import cv2
+    a, m = np.asarray(q, float), w / 2 + 2
+    x0, y0 = (max(0, int(v)) for v in np.floor(a.min(0) - m))
+    x1, y1 = (min(int(e), int(v)) for v, e in zip(np.ceil(a.max(0) + m), img.size))
+    if x1 <= x0 or y1 <= y0:
+        return
+    n = max(1.0, 2 * w - 1.0)                          # drawn at twice the size, then brought down (its soft edge is half a dot more each side)
+    t = math.ceil(n - 1e-6)
+    mask = np.zeros(((y1 - y0) * 2, (x1 - x0) * 2), np.uint8)
+    cv2.polylines(mask, [np.round(((a - (x0, y0)) * 2 + .5) * 16).astype(np.int32)], False, 255, t, cv2.LINE_AA, 4)
+    mask = cv2.resize(mask, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    if t > n:
+        mask = cv2.convertScaleAbs(mask, alpha=n / t)
+    c = tuple(int(v) for v in colr) + ((255,) if len(colr) == 3 and img.mode == 'RGBA' else ())
+    img.paste(c, (x0, y0, x1, y1), Image.fromarray(mask, 'L'))
 
 
 class Pen:
@@ -116,22 +136,7 @@ class Pen:
             if lw is not None:
                 self.d.line(q, fill=colr, width=self.w(lw), joint='curve')
             return
-        import cv2
-        w = 1.0 if lw is None else self.true_w(lw)
-        a, m = np.asarray(q, float), w / 2 + 2
-        x0, y0 = (max(0, int(v)) for v in np.floor(a.min(0) - m))
-        x1, y1 = (min(int(e), int(v)) for v, e in zip(np.ceil(a.max(0) + m), self.img.size))
-        if x1 <= x0 or y1 <= y0:
-            return
-        n = max(1.0, 2 * w - 1.0)                          # drawn at twice the size, then brought down (its soft edge is half a dot more each side)
-        t = math.ceil(n - 1e-6)
-        mask = np.zeros(((y1 - y0) * 2, (x1 - x0) * 2), np.uint8)
-        cv2.polylines(mask, [np.round(((a - (x0, y0)) * 2 + .5) * 16).astype(np.int32)], False, 255, t, cv2.LINE_AA, 4)
-        mask = cv2.resize(mask, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
-        if t > n:
-            mask = cv2.convertScaleAbs(mask, alpha=n / t)
-        c = tuple(int(v) for v in colr) + ((255,) if len(colr) == 3 and self.img.mode == 'RGBA' else ())
-        self.img.paste(c, (x0, y0, x1, y1), Image.fromarray(mask, 'L'))
+        soft_stroke(self.img, q, colr, 1.0 if lw is None else self.true_w(lw))
 
     def cover(self, started=False):
         """Right first time, limit 1 (Open Wounds cast v2, Sam's n6: "Kemi's orange detailing travels over her white
