@@ -20565,6 +20565,112 @@
    "repeats_maybe": [
     "Story post.\n\nCoplifting opening scene, no subtitles.\n\nCarberry text:\n\nFirst 100k Video\nTha"
    ]
+  },
+  {
+   "date": "2026-12-24",
+   "chat": "f656d8ff",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.04,
+   "src": "estimate",
+   "sid": "session_01J1JB7YRkek7HFVBrnDkZNF",
+   "effort": "low",
+   "steps": 8,
+   "hist_k": 50,
+   "kinds": {
+    "film-file search": 3.2,
+    "tool search": 3.5,
+    "routine": 9.0,
+    "small shell commands (listing, moving, copying)": 3.0,
+    "app tools (chats, files sent)": 3.2,
+    "start-up reading": 55.8,
+    "Claude's words (thinking and writing)": 19.6,
+    "messages and reminders": 2.7
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 1,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 2,
+    "renders": 0,
+    "pictures": 0,
+    "other": 3
+   },
+   "split": {
+    "usd": 0.1425,
+    "total": 0.1425,
+    "floor_k": 46,
+    "blocks": {
+     "start-up floor": 67.5,
+     "Claude's words": 18.7,
+     "new writes": 12.5,
+     "carried history": 1.2
+    },
+    "origins": {
+     "start-up floor": 67.5,
+     "Claude's words": 23.7,
+     "messages and reminders": 3.3,
+     "result: routine": 2.5,
+     "result: tool search": 1.9,
+     "result: film-file search": 0.9,
+     "result: other": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 67.5,
+     "commands": 15.0,
+     "thinking": 4.7,
+     "renders": 3.4,
+     "our hooks (start-up, checks after each step)": 3.3,
+     "messages to Sam": 2.2,
+     "start-up and handover tools": 1.9,
+     "helper and chat prompts": 1.8,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 2,
+    "work_pct": 0.02,
+    "reads": [],
+    "base_pct": 22.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "shared:handover.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      2012
+     ],
+     [
+      1,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "git status --short | head; time python3 source/coplifting.py final /tmp/clip.mp4",
+      "",
+      1026
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
