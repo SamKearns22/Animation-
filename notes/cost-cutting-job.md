@@ -44,3 +44,21 @@
 - **G. Face size at phone size on the shot board,** beside a film he liked. "Too far away": Vetoed 3, Dumbsday 3 (line-up), Birthday 1. His N of 18 Dec (vetoed-lessons-job 7) came before the last four.
 - **H. A tool job names the past notes it would have prevented,** proven on those saved cases, before it starts; most prevented goes first.
 - **I. Step 5 of the 22 Dec plan (one engine for new films) straight after the body kit.** Not on film_engine: vetoed, dwp_screen, huangderful, disgraced, commons.
+
+## Step I, the plan (chat 3, 24 Dec; built by it unless a line says otherwise)
+**In one line:** a new film is text: its people (`story/NAME-people.txt`), its places (`story/NAME-places.txt`) and its shot plan (`story/NAME-plan.txt`). `source/film_plan.py` reads them and gives film_engine
+everything it needs; `source/NAME.py` is three lines. satire_template.py becomes that, so there is one road, not two.
+- **Joined, as they are:** film_engine.render (kept drawings, progress lines, house look, checks), blocks_people (people file, Actor, draw), places.paint_with (sets, one camera in metres, who is behind what),
+  blocks_poses / blocks_acts / blocks_dance / the recorded walk, actingset's passed feelings, subtitles, audiokit, takes, the template's checks and audits.
+- **New:** (1) the plan's words: shots, lines, marks in metres, looks, faces, arms, hands put ON a named thing, walks, sitting, holding, camera framings; times are words said ("reply" +0.2), so Sam's takes
+  retime a film by themselves. (2) `blocks_look.flat`: a flat person tells the closer look, the face-size line and the eye pages where head, hands and feet are. (3) A kept drawing is stamped with what is ON it
+  (`frame_key`), so a changed plan line redraws only the drawings it changes, with no --redo to remember. (4) `faults()`: a word not said, a hand that cannot reach, a walk too fast for its distance, somebody gone in
+  the middle of a shot, a speaker nobody can see: said with the plan's line number, before anything is drawn.
+- **Left for the clipping chat, joined by its own work:** distance per dot, solid against solid. Every person, thing and set piece goes through ONE place here (`film_plan.paint` -> places.paint_with ->
+  blocks_people.draw), so what it builds in draw / cover / world reaches every plan film at once.
+- **Order and proof:** a. the head report (facesize and the closer look on a flat film: numbers against the drawing's own dots). b. the reader and `faults` (a test per fault, each red on a broken plan). c. painting (one
+  test scene, looked at). d. `frame_key` (change one line: only its drawings go; the same picture dot for dot as drawn afresh). e. the template moved over; its kit tests. f. a short scene from text alone, timed,
+  beside an earlier film's record.
+- **Past notes it should prevent (tried in f, into notes/tool-jobs.tsv):** vetoed 3 (a walk that glides, the paper floating), vetoed 12 and 13 on a flat film (too far away: NOT MEASURED today), patriot-christmas 24 (a man gone
+  from the frame), huangderful 29 and 31 (people facing the wrong way).
+- **Not in it:** fights, crowds and the car in plan words (a film adds them as `extra(t)` until then).
