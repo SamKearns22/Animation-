@@ -348,6 +348,11 @@ def main():
         else:
             subprocess.run([sys.executable, os.path.join(HERE, 'signoff.py'), 'add', step, dst, follow], check=True)
     sys.path.insert(0, HERE)
+    import loudness                                # Sam's Y, 24 Dec: every finished file at one loudness, its peaks under the limit,
+    line = loudness.level(dst)                     # set on the file that goes out, not on the film's own mix
+    print(line or 'Loudness: a silent film, nothing to set', flush=True)
+    for f in loudness.faults(dst):
+        print('LOUDNESS: ' + f, flush=True)
     import humancheck                              # the finished video carries its clean render's body check record
     humancheck.copy_record(src, dst)               # (faults, names, critique): the send gate reads it (Change 1)
     __import__('clipstamp').carry(src, dst)        # rule 99: the clipping check's stamp goes with it

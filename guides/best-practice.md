@@ -197,6 +197,15 @@ design as storytelling: Walter Murch and the film-sound literature.
     than about -1 dBTP (the loudest moment), the loudness evened out gently and never more than 3 dB of
     limiting: squashing the voice harder to reach -14 sounded like crackle (Cry Minister). Keep the
     loudness even across sections.
+  - **Every finished file goes out at one loudness (Sam's Y, 24 Dec):** `finish.py` ends with `loudness.level`, which sets
+    the file itself to -14 LUFS as a phone plays it (one-channel sound counts from both speakers, so it is the same level as
+    the -16 to -17 above), loudest moment at most -1 dBTP, two equal channels. 41 films had run from -11 to -27. A film one
+    loud moment holds down stays quieter and says so in the line for Sam's message. Joining (`join.py`) takes nothing off.
+- **The last consonant is kept (Sam's Y, 24 Dec):** `audiokit.smooth_tail` keeps a "k", "t" or "s" that comes late ("the k in
+  jerk") and still presses the phone's chopped hiss. **The softer voice (rule S11) is inside `takes.clean`** as well as
+  `audiokit.line`: nothing to switch on. Test any change to these on every recording, Cry Minister 1, 12, 13, 15 unchanged.
+- **Speech-to-text's times are wrong at a take's first word and after a pause** (it starts the word too early): set those from
+  the sound itself, then hear each side of the pause on its own to know which word is where (Patriot Christmas, 24 Dec).
 - **Reproducible:** any sound built from random noise uses a fixed seed (the starting number for the
   randomness), so a re-render sounds the same.
 - **Music:** original or properly licensed; never lift a show's or film's music.

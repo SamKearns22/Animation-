@@ -8,7 +8,7 @@ he comes in from our left barging through, the camera picks him up and keeps him
                           they face before / as he comes / after, their hands and faces
   KIDS .................. one row a child: before, as he comes, after; one is snatched clear by their mum
   CROWD, cam_at(t) ...... the camera: still on the front of the queue, then him in the middle (Sam, 23 Dec: note 15)
-  WORDS, POINT, FACES ... the clock: a stand-in for Sam's voice, the pointing finger ("traitors"), his face beat by beat
+  POINT, FACES .......... the clock: the pointing finger (on "traitor"), his face beat by beat; his mouth: patriot_christmas_lines
   hit(r) ................ when he reaches somebody (his chest at theirs)
   grown(r, t) ........... a grown-up at t: waiting, looking round, knocked (two staggered steps, feet planted between), glaring
   picture(t) ............ the frame at t (the clip's own clock)
@@ -225,9 +225,8 @@ def child(r, t):
 
 
 # ------------------------------------------------------------------------------------------------ The Patriot
-WORDS = [(.72, .84, 'AI'), (.84, .94, 'U'), (.94, 1.04, 'AI'), (1.08, 1.22, 'etc'), (1.22, 1.54, 'E'),       # stand-in: out of the way
-         (2.40, 2.68, 'U'), (2.80, 2.96, 'E'), (2.96, 3.24, 'O'),                                              # move, traitors
-         (3.84, 3.94, 'E'), (3.98, 4.06, 'E'), (4.10, 4.28, 'O'), (4.28, 4.58, 'etc')]                         # this is important
+# his line (patriot_christmas_lines, row 0) is laid so that "traitor" lands on the finger; it is one breath, so it starts later than the
+# stand-in did: on his look back at the dad he has just shoved
 POINT = (2.80, 3.20, 'dad1')            # the finger goes out, starts back; at whom
 SEES = 5.05                             # he sees the chair
 
@@ -238,7 +237,7 @@ EFFORT = dict(frown=.11, brow_up=-.04, hate=1, squint=1.0)
 SHOUT = dict(frown=.11, brow_up=-.03, wide=.45)
 FACES = [(0.0, 90, GLARE), (.70, 45, dict(frown=.10, brow_up=-.03, look=.2)), (1.56, 45, dict(GLARE, look=-.7)),    # on our side of them, and one look back at the dad
          (1.90, 90, GLARE), (2.36, 90, SHOUT), (2.74, 45, dict(SHOUT, look=.7, wide=.7)), (3.30, 90, EFFORT),
-         (3.80, 45, dict(frown=.05, brow_up=(.05, -.02), wide=.3, look=.35)),                                # "this is important": eyes open, fixed on where he is going (Sam, 23 Dec: "I don't like the bit where he closes his eyes as he walks")
+         (3.52, 45, dict(frown=.05, brow_up=(.05, -.02), wide=.3, look=.35)),                                # "this is important": eyes open, fixed on where he is going (Sam, 23 Dec: "I don't like the bit where he closes his eyes as he walks")
          (4.30, 45, dict(GLARE, look=.35)), (4.52, 90, EFFORT), (4.86, 90, GLARE),
          (SEES, 90, dict(brow_up=.05, wide=.8)), (SEES + .30, 45, dict(brow_up=.06, wide=.75, look=.45, frown=-.03))]   # the chair: a child's face
 
@@ -275,7 +274,7 @@ def patriot(t):
                 out = keys(q, (0.0, 0.0), (.22, 1.0, 'out'))
                 aim = (128 + 30 * out, 150 + 25 * out, 262 - 45 * out)
     j['lean'] = lean
-    j['nod'] = nod - 1.6 * keys(t, (3.76, 0.0), (3.92, 1.0), (4.5, 1.0), (4.62, 0.0))      # chin up: "this is important"
+    j['nod'] = nod - 1.6 * keys(t, (3.50, 0.0), (3.66, 1.0), (4.3, 1.0), (4.45, 0.0))      # chin up: "this is important"
     if reach > 0:
         w = j['wrR']
         solve(j, 'R', tuple(m + (n - m) * reach for m, n in zip(w, aim)))
@@ -289,9 +288,9 @@ def patriot(t):
         w = j['wrL']
         solve(j, 'L', tuple(m + (n - m) * k for m, n in zip(w, far)), 'point' if k > .35 else 'fist')
     yaw, face = face_at(t)
-    m = next((s for a, b, s in WORDS if a <= t < b), None)
+    m = P.LN.mouth(0, t)
     if m:
-        face['mouth'] = 'v:' + m
+        face['mouth'] = m
     elif t > SEES + .30:
         face['mouth'] = 'v:O'                                           # a small breath in
     return P.stand('patriot', px(t), LANE, 90, 0.0, j, head_yaw=yaw if yaw != 90 else None, **face)
