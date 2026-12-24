@@ -45,23 +45,20 @@ Need a change in another chat's file: send that chat one short message, do not m
 - When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
-## Where things stand (24 Dec, 12:28, chat session_01J1JB7YdGSumKrMVqoNGc6k; stopped by the cost guard's red limit; carried on by session_01J1JB7VTxHP9TE5HL91dVcn)
-**Built and on the main line:** `source/places_furniture.py` (22 shared pieces), `story/ready-places.txt` (five furnished rooms), and in `source/places.py`: `ready: office` and
-`without: the plant; the bin` under `## plan` (without only removes pieces listed above it), pieces placed by their middle and the way they face at their real size, the order of furniture that
-overlaps a little, rugs and sunlight under everything, and the still set kept as one picture (`_kept_back`: 0.27-0.47 s down to 0.06-0.08 s a drawing, same picture dot for dot in five views; not
-where a moving piece such as Coplifting's shop front comes first).
-**NOT usable by a film yet:** four pieces have no reference photo, so `propsheet.need_photo` refuses to draw them, and with them every ready room: filing cabinet, radiator, wall clock, pot plant
-(also pendant lamp). Every test here ran with PROPSHEET_OFF=1. Wikimedia answered 429 to every request from about 12:07 to 12:25; Geograph forbids automated searching, so leave it. The other 17 kinds were matched
-to photos already in the project (references/props.txt), looked at only as small pictures.
-
-### Next, in order
-1. Photos for those five kinds: `python3 notes/learn/places-props/find.py` (slow on purpose: one search, then minutes of waiting), save under references/props/rooms/, add to references/props.txt.
-   Still refused: ask Sam for them (a numbered question), never draw round the rule.
-2. Look at `notes/learn/places-props/office-before-after.jpg` full size: made at the end, NOT looked at. Then draw a ready room with PROPSHEET_OFF unset.
-3. `story/satire-template-places.txt` still gives every new film the blank room: put a ready room there, with one of its cameras, and run `python3 source/film_plan.py faults satire-template`.
-4. `guides/satire.md` "One set, one plan" still sends a new film to the 3D set code first: say the one road is the places file (a ready room, or pieces under ## plan).
-5. Outdoors has had nothing yet (the blank street, yard and sky notes below): the street is the next worst.
-6. One numbered before-and-after sheet to Sam with picks, the line in notes/next-jobs.md closed, one message.
+## Where things stand (24 Dec, chat 2, session_01J1JB7VTxHP9TE5HL91dVcn): DONE, sheet sent to Sam
+**Built, on the main line, usable by any film (every test in chat 2 ran with the photo rule on):**
+- Indoors: `source/places_furniture.py` (22 shared pieces), five ready rooms. Outdoors: `source/places_street.py` (the street itself with sky and horizon all round, terrace, shop row, parked car, street lamp,
+  street tree), two ready places: `ready: street`, `ready: high street`. All in `story/ready-places.txt`, each with two cameras or one to copy.
+- Every piece has a real photo (`references/props/rooms/`, `references/props/street/`, listed in `references/props.txt`). Word search at Wikimedia and Openverse was refused (shared limit); encyclopedia articles' own
+  pictures worked, one page at a time. `wikifetch.py` now waits as long as the site asks.
+- `story/satire-template-places.txt` starts every new film in the office, not the blank room. `guides/satire.md` "One set, one plan": one road, the places file; 3D only by rule 39.
+- `places.turned_order`: the outdoors (`_GROUND`) is painted before everything, houses beside it too.
+- Time to draw, the first and then the kept picture: street 0.4 s then 0.06; high street 1.0 then 0.05; office 0.3 then 0.05.
+**Looked at full size:** all five rooms, both streets from two cameras each, three people standing and walking in the streets (`notes/learn/places-props/street_people.py`), the template.
+**Waiting on another chat:** `film_plan.faults` says "stands inside the room" for anyone in a ready room, until the remaining-checks chat adds 'dressed room' beside 'room' at that test (asked 24 Dec). It is false; nothing is stopped.
+**Not done, and why:** no film has used these yet, so the real proof is the first new film. Untouched kinds of note: light from nowhere (6), lettering (4); a prop in a hand and then gone (6) is now named at a cut by the
+acting chat's `faults`. No yard, park, pub, kitchen or bedroom yet: asked Sam which first. A pillar box and bins had no photo.
+Sheet: `notes/learn/places-props/before-and-after.jpg` (rooms.py, street_people.py, then sheet.py make it).
 
 ### 1. Sam's notes on places and props (my count, about 84 faults; the kinds are one reader's judgement)
 Read from: notes/ledger/sam (14 Nov to 24 Dec, lines picked by about 110 words, so some may be missed), craft-census/notes.tsv (Blessed, European Protests, Remakes), the films' note tables.
