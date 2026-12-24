@@ -4,7 +4,7 @@
 - **Prevent:** `cover.nearest(img)`: every dot keeps its distance, so a further thing cannot be painted over a nearer one, whatever order the film draws in. On for every new film (`satire_template.picture`); a film without it is named.
 - **Tell:** `source/flatsolid.py` turns a flat person into distances and solids; both checks get them by themselves, by the front door (`blocks_people.draw`) or any other route inside a `cover.person` (`cover.side_door`, `_found`).
 - **Own body:** new check OWN in world.py: an arm sunk 11 cm or more in its owner's chest, or one that jumps from in front of the body to behind it between two pictures.
-- **Mended on the way:** seen from behind, a hand on somebody's back vanished from one picture to the next in 45 of 60 recorded moves (now 5 have a line); `blocks_flat._sides` makes the change only where the arm lies least over the body.
+- **Mended on the way:** seen from behind, a hand on somebody's back vanished from one picture to the next in 45 of the 60 recorded moves drawn from behind (rechecked after on one person's 30: 5 still have a line); `blocks_flat._sides` makes the change only where the arm lies least over the body.
 - **Cost:** about 0.4 s more a picture on the template (2.3 to 2.7 s; 1.4 s more before it was trimmed).
 - **Steady lines** (`body.SMOOTH`): on for every new film, the 3D sets' pen (`burnham.Pen`) included; finished films keep theirs.
 - **Tried:** staged faults 9 of 9 judged right (3 staged before the build: 1 caught); moves Sam passed: 180 (act, bout, pose, dance), 5,505 pictures, no false line; Dumbsday's flat film: 0 people placed before, now all but one a frame, 12 pictures, no false line left.
