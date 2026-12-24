@@ -2834,3 +2834,213 @@ def flat_hands_land_where_named():
                     if d > at[1]:
                         bad.append(f'{w} {v}: the hand is {d:.1f} hands from the {name}')
     return not bad, f'{n} drawings, 8 builds, 3 views; {bad[:3] or "every arm its own length, every hand on its place"}'
+
+
+@test
+def flat_bench_people_have_a_lap():
+    """Body kit chat 12 (told to Sam with move 50, 23 Dec: the front row on the benches "looks half stood up"). Sat on a bench facing us, everybody's thighs come down far enough to be seen as a lap, the
+    shins are not longer than life and the shoes stand out in front of the bench; seen as before (blocks_flat.TIP) the same people are caught."""
+    import blocks_crowd as CR
+    import blocks_flat as FL
+    C = CR.seats(6, 'sit', 21, size=(900, 500), rows=1)
+
+    def lap(p, tip=None):
+        real, FL.track = FL.track, (lambda who, F, **k: real(who, [dict(F[0], **({} if tip is None else dict(tip=tip)))], **k))
+        try:
+            g = CR._sat(p)[0]
+        finally:
+            FL.track = real
+        return min((g['hip' + sd] - g['kn' + sd])[1] / g['k'] for sd in 'LR'), max(g['ball' + sd][1] for sd in 'LR')
+    now, was = [lap(p) for p in C['people']], [lap(p, FL.TIP) for p in C['people']]
+    m, m0 = (sum(a for a, _ in q) / len(q) for q in (now, was))
+    ok = min(a for a, _ in now) > .17 and m > .19 and max(b for _, b in now) < -.05 and m0 < .17 and min(a for a, _ in was) < .17
+    return ok, f'{len(now)} people: the lap shows {min(a for a, _ in now) * 100:.0f} to {max(a for a, _ in now) * 100:.0f} cm (17 or more), {m * 100:.0f} on average; as before {min(a for a, _ in was) * 100:.0f} to {max(a for a, _ in was) * 100:.0f}, {m0 * 100:.0f} on average: caught'
+
+
+@test
+def flat_rise_keeps_the_feet():
+    """Commons on the body kit, 24 Dec (rising from a seat facing us was on the "not yet flat" list): getting up, the feet stay where they are, the head goes out over them before the hips leave the seat, and
+    the standing drawing is where the move ends; the same body simply lifted, legs and all, is caught."""
+    import numpy as np
+
+    import blocks_body as B
+    import blocks_people as PE
+    import blocks_poses as PO
+    PE.cast('commons')
+    out = []
+    for who in ('speaker', 'badenoch', 'burghart'):
+        F = [PO.rise(who, .44, u) for u in np.linspace(0, 1, 13)]
+        J = [B.joints(who, f) for f in F]
+        slide = max(np.linalg.norm((j['an' + sd] - J[0]['an' + sd])[[0, 2]]) for j in J for sd in 'LR')
+        lift = max(abs(j['an' + sd][1] - J[0]['an' + sd][1]) for j in J for sd in 'LR')
+        head = [j['sp'][-1] for j in J]
+        first = J[4]['P'][1] - J[0]['P'][1] < .10 and head[4][2] - head[0][2] > .10
+        up = all(b['P'][1] >= a_['P'][1] - 1e-6 for a_, b in zip(J, J[1:]))
+        bad = dict(F[0], root=F[0]['root'] + [0, .35, 0])
+        caught = abs(B.joints(who, bad)['anL'][1] - J[0]['anL'][1]) > .1
+        out.append((slide, lift, first and up and caught))
+    return max(q[0] for q in out) < .05 and max(q[1] for q in out) < .02 and all(q[2] for q in out), f'feet slide {max(q[0] for q in out) * 100:.1f} cm (5 or less), lift {max(q[1] for q in out) * 100:.1f} (2 or less); out over the feet first, hips only up; a body simply lifted is caught'
+
+
+@test
+def commons_nobody_through_the_bench():
+    """Sam, 24 Dec, on the test scene's last shot: "you'll see individuals clip through the bench when they stand." Getting up between two benches, head, chest, knees and hands stay behind the bench in front;
+    and every part of a body seen from the side has its own distance from the lens. The rise as it was, out over the feet, goes through the bench and is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import commons_flat as CF
+    CF.people()
+
+    def most(who, room):
+        far = 0
+        for u in np.linspace(.2, 1, 9):
+            g = FL.track(who, [PO.turn(PO.rise(who, CF.SEAT, u, room=room), 'right')], view='right')[0]
+            r = FL.B.hand_r(g['s']) * g['k']
+            far = max(far, *[g['hand' + sd][0] + r for sd in 'LR'], *[g['kn' + sd][0] + .05 for sd in 'LR'], g['sp'][-1][0] + .06)
+        return far
+    who = [CF.mp(i) for i in (1, 3, 8, 20, 33, 47)]
+    now, was = [most(w, CF.ROOM) for w in who], [most(w, None) for w in who]
+    p = next(q for q in CF.people() if q[0] == -1 and q[1] == 2 and abs(q[4] - 1) < .3)
+    cm = CF.SC.shot_cam(13)
+    X, Y, ppm, d, v, _ = CF.place(cm, p)
+    D = CF.reach(cm, p, (np.zeros((int(1.6 * ppm), 40, 4)), int(X), int(Y - 1.1 * ppm)), 1.)
+    own = float(D[-1].mean() - D[0].mean())
+    ben = np.zeros((8, 8), np.int8)                                      # a bench in front lies over whoever is behind it, his own and those behind do not
+    ben[4:6], ben[6:] = -(p[1]), -(p[1] + 1)
+    page, white = np.zeros((8, 8, 3), np.uint8), np.full((8, 8, 4), 255, np.uint8)
+    CF.lay(page, np.full((8, 8), 99., np.float32), (white, 0, 0, None), 5., over=CF.ahead(cm, p, ben))
+    layered = page[:4].min() == 255 and page[4:6].max() == 0 and page[6:].min() == 255
+    return (layered and max(now) < CF.ROOM + .10 and min(was) > CF.ROOM + .10 and v != 'front' and own > .3), (f'the bench ahead lies over him: {layered}; '
+           f'{len(who)} MPs: {(max(now) - CF.ROOM) * 100:.0f} cm past the bench ahead at most (10 allowed: a hand over its rail); the old rise {(min(was) - CF.ROOM) * 100:.0f} to {(max(was) - CF.ROOM) * 100:.0f}: caught; feet {own * 100:.0f} cm further from the lens than the head in the last shot')
+
+
+@test
+def commons_hands_never_jump():
+    """Sam, 24 Dec: "Speaker arm movement 3-4 seconds not animated, just sudden change in position". The Speaker's hands through shot 2, and an MP's who joins the jeering, go from place to place: no hand
+    or elbow moves more than 22 cm between two pictures. The same shot with each hand simply at its next place, as it was, is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import commons_flat as CF
+    import hand_jumps as HJ
+    now, was = HJ.scan((1, .22)), HJ.scan((1, .22), snap=True)
+    far = 0
+    for n in (1, 3, 8):
+        who, last = CF.mp(n), None
+        CF.ensure(who)
+        for k in range(16):
+            f = CF.seated(who, n, 'paper' if n == 3 else 'lap', k / 12, 'front', 0, .3, loud=float(CF.sm(k / 12, .1, 1.1)))[0]
+            G = FL.track(who, [PO.turn(f, 'front')], view='front')[0]
+            h = np.array([G[j + s] for j in ('hand', 'el') for s in 'LR'])
+            far = max(far, np.linalg.norm(h - last, axis=1).max() if last is not None else 0)
+            last = h
+    return not now and len(was) > 0 and far < .22, f'the Speaker: {len(now)} jumps in shot 2 (hands simply swapped: {len(was)}, caught); three MPs joining in: {far * 100:.0f} cm at most from one picture to the next (22 allowed)'
+
+
+@test
+def flat_thigh_ends_flat_over_the_shin():
+    """Commons on the body kit, 24 Dec: sat facing us, the thigh is a short shape of its own whose end lies over the shin (shot 5's front bench looked half stood up, as picture 50 had), and that end is
+    nearly flat, never a round knee (Sam, 25 Nov); a disc in its place is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+
+    def flat(m):
+        r = np.flatnonzero(m.any(1))
+        w = (m > 0).sum(1)
+        return w[r[-1] - 3 * 3] / w.max()                               # how wide it still is, one centimetre above its end
+    S = FL.Sheet((400, 400), (0, 0), 1000 / 3, ss=3)
+    S.px = 300.
+    H, K = np.array([0., .15]), np.array([.02, -.02])
+    t, d = flat(FL._thigh(S, H, K, 1., .8)), flat(S.disc(K, .09))
+    return t > .86 and d < .86, f'one centimetre above its end the thigh is {t * 100:.0f}% of its full width (86 or more); a round knee {d * 100:.0f}%: caught'
+
+
+@test
+def commons_people_all_their_own():
+    """Commons on the body kit, 24 Dec: everybody named has their own traced head (nobody a stand-in), the Speaker has his gown and Laura Trott her print, no MP on the benches wears a hat, and the Table's
+    carved bars fill their panels (lowered with the Table they were 2 cm tall and read as scratches)."""
+    import blocks_body as B
+    import blocks_folk as FO
+    import blocks_people as PE
+    import commons_flat as CF
+    miss = PE.missing('commons')
+    PE.cast('commons')
+    hats = [i for i in range(300) if 'beanie' in str(FO.MADE.get(B.CAST[CF.mp(i)]['face']))]
+    dressed = B.CAST['speaker'].get('kit') == 'gown' and B.CAST['trott'].get('kit') == 'swirl'
+    y0, y1 = .10, CF.CS.SPEC['table_h'] - .14
+    q = min(1., (y1 - y0) / .52)
+    tall = ((y1 - .10 * q - .04 * q) - (y0 + .06 * q)) / (y1 - y0)
+    was = ((y1 - .10 - .11) - (y0 + .06)) / (y1 - y0)
+    return not miss and not hats and dressed and tall > .5 and was < .5, f'{len(miss)} stand-ins, {len(hats)} hats in 300 MPs, gown and print on: {dressed}; bars {tall * 100:.0f}% of their panel (before: {was * 100:.0f}%)'
+
+
+@test
+def flat_heads_fast_and_the_same():
+    """Body kit chat 12 (Sam's Y, 23 Dec: make heads draw faster with the look unchanged). The quick way of finding what hides what gives, dot for dot, what sorting every point gave (a bearded man, long hair
+    and an open mouth, turned); and a head that has not moved is not drawn twice, while one that moved a little is."""
+    import blocks_body as B
+    import blocks_face as BF
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import numpy as np
+    off, n = 0, 0
+    for w, a, ex in (('thor', 20, {}), ('badenoch', -35, dict(jaw=.8)), ('patriot', 80, {})):
+        F = B.face_of(B.CAST[w])
+        d = BF.Draw(F, 0, 0, 0, ex, .8, None, 0, None, R=BF.Draw._rot(a, 5, 4), hang=BF.Draw._rot(0, 0, 0), line=2.)
+        W, H = int((d.box[2] - d.box[0]) * BF.RES), int((d.box[3] - d.box[1]) * BF.RES)
+        D, N, mid = np.full(W * H, -9999, np.float32), np.zeros(W * H, np.uint8), np.zeros(W * H, np.uint8)
+        for _, c, i, m, jw, hr in F.batches():
+            d._nearest(d._turned(c, jw, hr), i, m, D, N, mid, W, H)
+        C, I = F.C[F.solo], F.I[F.solo]                                  # the old way
+        T = d.turn(C, None, np.isin(I, (BF.HAIR, BF.HAIRIN))).astype(np.float32)
+        x, y = (np.floor((T[:, j] - d.box[j]) * BF.RES).astype(int) for j in (0, 1))
+        ok = (x >= 0) & (y >= 0) & (x < W) & (y < H)
+        o = np.argsort(T[ok, 2], kind='stable')
+        at = (y[ok] * W + x[ok])[o]
+        D2, N2 = np.full(W * H, -9999, np.float32), np.zeros(W * H, np.uint8)
+        D2[at], N2[at] = T[ok, 2][o], I[ok][o]
+        off, n = off + int((D != D2).sum() + (N != N2).sum()), n + W * H
+    runs, real = [], BF.Draw.run
+    BF.Draw.run = lambda d: (runs.append(1), real(d))[1]
+    try:
+        FL.SAME.clear()
+        for turn in (0, 0, 1.5):
+            f = PO.stand('m_average')
+            f['R'][B.B['head']] = B.Rz(turn) @ f['R'][B.B['head']]
+            FL._head(FL.Sheet((40, 40), (0, 0), 150), FL.track('m_average', [f], view='front')[0])
+    finally:
+        BF.Draw.run = real
+    return off == 0 and len(runs) == 2, f'{off} dots of {n} differ on three heads (0); still, still, moved: {len(runs)} heads drawn (2)'
+
+
+@test
+def flat_people_from_a_people_file():
+    """Body kit stage 7, the front door (Sam, 23 Dec: house style first). A film's people file gives the kit's flat people, each the height, colours, clothes and sex their lines say; the film template draws
+    them (no old people engine in it) and what cannot be drawn yet is said, never faked: a real person with no traced head, a garment nobody has drawn."""
+    import blocks_body as B
+    import blocks_people as P
+    import numpy as np
+    text = ('# tm: a man\nbody: 1.86 m, build heavy, man\nskin: 120 78 56 | hair: bald\noutfit: suit 40 60 50, shirt white, tie 160 40 40\n\n# tw: a woman\nbody: 1.60 m, build pear, woman\nhair: long, 30 24 24\n'
+            'outfit: dress 90 40 80\n\n# tk: a boy\nhead: child 8\nbody: 1.28 m, man\noutfit: jumper 200 60 40\n\n# tr: Nobody Traced\nhead: house nobody_traced, hair swept\noutfit: suit 30 30 40\nextras: santa hat\n')
+    C = P.cast('kittest-people', text)
+    want = dict(tm=1.86, tw=1.60, tk=1.28)
+    tall = {w: P.tall(w) for w in want}
+    ok = all(abs(tall[w] - want[w]) < .012 for w in want)
+    ok = ok and C['tm']['tint']['skin'] == (120, 78, 56) and C['tm']['top'] == (40, 60, 50) and C['tw'].get('skirt') and C['tw']['sex'] == 'f' and C['tm']['build'] == 'heavy' and 'child' in C['tk']['build']
+    said = ' '.join(P.missing('kittest-people'))
+    ok = ok and 'Nobody Traced' in said and 'santa hat' in said and not any(q in said for q in ('tm:', 'tw:', 'tk:'))
+    src = open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read()
+    old = [q for q in ('B.person(', 'import views', 'import limbs') if q in src]
+    from PIL import Image
+    import body
+    pic = Image.new('RGBA', (1080, 1920), (200, 190, 170, 255))
+    G = P.draw(pic, body.Cam(1.0, 540, 960), 'tm', P.Actor('tm', seed=3).at(1.), 540, 1500, 1.86 / 1100)
+    a = np.array(pic.convert('RGB')).astype(int)
+    hit = np.abs(a - (200, 190, 170)).sum(2) > 30
+    rows = np.nonzero(hit.any(1))[0]
+    ok = ok and not old and abs((rows[-1] - rows[0]) - 1100) < 60 and G['view'] == 'front'
+    return bool(ok), f'heights {({w: round(v, 2) for w, v in tall.items()})}; said: {said[:90]}...; old engine in the template: {old or "none"}; drawn {rows[-1] - rows[0]} dots tall for 1100'

@@ -904,7 +904,7 @@ def face_of(s):
     return _FACES[key]
 
 
-HEAD = .335                                                       # an adult's head, crown to chin, metres at size 1: the seven people's size Sam picked ("Definitely 1", 23 Dec)
+HEAD_TALL = .335                                                       # an adult's head, crown to chin, metres at size 1: the seven people's size Sam picked ("Definitely 1", 23 Dec)
 
 
 def broad(s):
@@ -919,7 +919,7 @@ def head_unit(s):
     if s.get('unit'):
         return s['unit']
     F = face_of(s)
-    return HEAD * max(.98, broad(s) ** .45) / float(np.clip(F.y1 - F.y0, 325, 385))       # clip: a tall hat or a big head of hair does not shrink the face
+    return HEAD_TALL * max(.98, broad(s) ** .45) / float(np.clip(F.y1 - F.y0, 325, 385))       # clip: a tall hat or a big head of hair does not shrink the face
 
 
 FLIP = np.array([1.0, -1.0, 1.0])

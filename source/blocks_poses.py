@@ -2,10 +2,14 @@
 
   sit(who, h=None, ...) ......... a frame of someone sat facing +z (turn() it to the side); h: the seat's height in metres, None: a seat that fits them. A child on a high seat dangles its feet
   stand(who, ...) ............... a plain standing frame, soles on the floor
+  rise(who, h, u, room=) ........ from sat (u 0) to stood (u 1), or back: out over the feet, hips up, then straight; the feet never move. Front, side and back (Commons, 24 Dec)
+                                  room: metres free ahead of the hips when a bench or table is close in front: he tucks his feet, leans little and stays inside it
   turn(f, view) ................. the same frame seen 'front', 'right', 'left' or 'back'
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
                                   between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
+  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'open': opened in front of the chest
+  f['glide'] = True ............. between two places shoulder and elbow turn evenly (without it a blend can flip from one side to the other in one picture); 'ahead': the forearms swing towards us, hands go straight up
   HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen: f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
 
 A hand is placed on the DRAWING (chin, ear, hip, the other arm), so it lands there on a child, a heavy man or a woman alike. The elbow comes from the forearm's own direction; an arm is only
@@ -73,6 +77,42 @@ def sit(who, h=None, lean=0., slump=0., knees=.02, feet=.05, tuck=(0., 0.), head
 
 def turn(f, view):
     return dict(f, root=B.Ry(FL.VIEWS[view]) @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[view]), f['R']))
+
+
+def rise(who, h, u, room=None):
+    """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: he leans out over his feet first, then the hips come up over them, then he straightens. The feet stay where they are."""
+    A, Z = sit(who, h=h), stand(who)
+    if u <= 0:
+        return A
+    ease = lambda a, b: (lambda q: q * q * (3 - 2 * q))(float(np.clip((u - a) / (b - a), 0, 1)))
+    J = B.joints(who, A)
+    feet = {sd: J['an' + sd].copy() for sd in 'LR'}
+    f = dict(A, R=np.array(A['R']), root=np.array(A['root'], float))
+    lift = ease(.30, 1.)
+    if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him first, and he goes up nearly straight
+        back = max(0., (feet['L'][2] + feet['R'][2]) / 2 - .02 - (room - .23))
+        for sd in 'LR':
+            feet[sd] = feet[sd] - [0, 0, back * ease(0., .35)]
+        z_ = room - .23
+    fwd = ease(0., .75)
+    z = (feet['L'][2] + feet['R'][2]) / 2 - .02 if room is None else min(z_, (feet['L'][2] + feet['R'][2]) / 2)
+    if u >= 1:
+        return dict(Z, root=np.asarray(Z['root'], float) + [0, 0, z], rise=1.)      # stood where his feet were, a step in front of the seat
+    f['root'] = np.array([A['root'][0], A['root'][1] * (1 - lift) + Z['root'][1] * lift, A['root'][2] * (1 - fwd) + z * fwd])
+    lean = (34 if room is None else 11) * math.sin(math.pi * min(1., u / .95)) ** 1.0
+    for m, s_ in (('abdomen', .4), ('chest', 1.), ('neck', .5), ('head', .1)):
+        f['R'][B.B[m]] = B.Rx(lean * s_) @ (Z if lift > .5 else A)['R'][B.B[m]]
+    for sd in 'LR':
+        B.reach(f, who, 'leg' + sd, feet[sd], pole=np.array([B.SG[sd] * .12, .6 * (1 - lift) + .1, 1.]))
+        f['R'][B.B['foot' + sd]] = A['R'][B.B['foot' + sd]]
+    for b in ('uarm', 'farm', 'hand'):                                  # the arms he lets hang are his standing ones, not the seated ones underneath
+        for sd in 'LR':
+            f['R'][B.B[b + sd]] = Z['R'][B.B[b + sd]]
+    f['glide'] = True
+    e = ease(.60, 1.)
+    f['arms'] = {sd: 'lap' if e <= 0 else [('lap', 1 - e), ('hang', e)] for sd in 'LR'}      # hands push on the thighs until he is nearly up, then let go
+    f['rise'] = u
+    return f
 
 
 # ------------------------------------------------------------------------------------------------ where the head is, before it is drawn
@@ -210,6 +250,23 @@ def _st(G, sd, name):
             return by(H, V(1, -.12), 1.)
         H = np.array([G['J']['P'][0] + o * x, y])
         return by(H, V(-.55, -.22) if name != 'wheel' else V(-.42, .55), .82)
+    if name == 'open':                                                  # both hands opened in front of him, level with the chest, inside his own width: "there it is"
+        if G['side']:
+            return by(P(w(.2) + .22, .27), V(1, .42), .95)
+        return by(P(s['shx'] * s['wide'] + .135, .315), V(.34, .94), .55)      # the elbows at his sides, the forearms coming at us
+    if name == 'aside':                                                 # the whole arm held out over the floor, the palm down (the Speaker's "Order", a sweep of the hand at the other side)
+        if G['side']:
+            return by(Sh + V(.52, -.16) * k, V(1, -.06), 1.)
+        return by(P(s['shx'] * s['wide'] + .36, .235), V(.96, -.05), .92)
+    if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
+        t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
+        H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
+        return by(H, V(.35, -1) if G['side'] else V(-.08, -1), 1.)
+    if name == 'wave':                                                  # an arm up over the head with something in the hand
+        w = float(G['J']['F'].get('wave', 0.))
+        H = P(s['shx'] * s['wide'] + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k
+        H = Sh + (H - Sh) * min(1., (lu + lf) * .98 / np.linalg.norm(H - Sh))
+        return Sh + _two(H - Sh, lu, lf, V(1, 0)), H                      # the elbow always bends outwards (side on: ahead), whichever way the hand sways
     raise KeyError(f'no such place for a hand: {name}')
 
 
@@ -222,7 +279,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys')
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
@@ -249,8 +306,17 @@ def lay(G, arms):
             Sh = G['sh' + sd]
             l1 = sum(a * np.linalg.norm((E0 if n == 'hang' else _st(G, sd, n)[0]) - Sh) for n, a in q) / w
             l2 = sum(a * np.linalg.norm(np.subtract(*((H0, E0) if n == 'hang' else _st(G, sd, n)[::-1]))) for n, a in q) / w
-            E = Sh + B.unit(E - Sh) * l1
-            H = E + B.unit(H - E) * l2
+            if G['J']['F'].get('glide') == 'ahead':                  # the forearms come up towards us, so they look shorter on the way: elbow and hand each go straight
+                pass
+            elif G['J']['F'].get('glide'):                             # shoulder and elbow each turn evenly from one place to the next, by way of straight down and a straight elbow: neither hand nor elbow can swap sides in one picture
+                P = [((E0, H0) if n == 'hang' else _st(G, sd, n)[:2], a / w) for n, a in q]
+                t1 = sum(a * math.atan2(e[0] - Sh[0], Sh[1] - e[1]) for (e, h), a in P)
+                t2 = t1 + sum(a * ((math.atan2(h[0] - e[0], e[1] - h[1]) - math.atan2(e[0] - Sh[0], Sh[1] - e[1]) + math.pi) % (2 * math.pi) - math.pi) for (e, h), a in P)      # the elbow's own bend, not the forearm's heading: overhead a heading passes straight up
+                E = Sh + l1 * np.array([math.sin(t1), -math.cos(t1)])
+                H = E + l2 * np.array([math.sin(t2), -math.cos(t2)])
+            else:
+                E = Sh + B.unit(E - Sh) * l1
+                H = E + B.unit(H - E) * l2
         G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - B.unit(H - E) * r * .72
         G['lap' + sd] = np.zeros(2)
         a, top = max(near)
@@ -354,10 +420,14 @@ def phone(S, G, sd, how):
 
 def _sheet(S, G, sd, how, w, h, col, lines=True, board=None):
     at, o, k = _prop(S, G, sd, how)
-    both = G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read'
+    both = G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read' or how.get('two')      # two: held in both hands also on its way (a page put down)
     if G['side']:                                                       # edge on, tipped back towards the eyes
         p = np.array([(-.004, -.05), (.004, -.05), (.004, h * 2 - .05), (-.004, h * 2 - .05)])
         g, a = G['face'], rad(28)
+        if how.get('open'):                                             # a page turned a little to us, so that it reads as a page (edge on, a crowd's papers read as sticks)
+            if sd != G['near']:
+                return None
+            p, a = np.array([(-.030, -.045), (.052, -.070), (.052, h * 2 - .090), (-.030, h * 2 - .065)]), rad(34)
         p = np.stack([p[:, 0] * math.cos(a) + p[:, 1] * math.sin(a), p[:, 1] * math.cos(a) - p[:, 0] * math.sin(a)], 1) * [g, 1]
         S.shape(S.poly(at(p)), board or col, .9, soft=.6 * S.ss)
         S.shape(S.disc(G['hand' + sd], B.hand_r(G['s']) * G['k']) & S.poly(at([(0, -.2), (-g * .2, -.2), (-g * .2, .2), (g * .06, .2)])), _skin(G), .9)
@@ -381,16 +451,16 @@ def _sheet(S, G, sd, how, w, h, col, lines=True, board=None):
 
 
 def paper(S, G, sd, how):
-    if G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read' and sd == 'L' and not G['side']:
+    if (G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read' or how.get('two')) and sd == 'L' and not G['side']:
         return                                                          # held in both hands: drawn once, with the second
     _sheet(S, G, sd, how, .082, .115, how.get('col', (244, 241, 232)))
-    _thumbs(S, G, sd)
+    _thumbs(S, G, sd, how.get('two'))
 
 
-def _thumbs(S, G, sd):
+def _thumbs(S, G, sd, both=False):
     if G['side']:
         return
-    two = G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read'
+    two = both or G.get('arm', {}).get('L') == G.get('arm', {}).get('R') == 'read'
     r = B.hand_r(G['s']) * G['k']
     for q in 'LR' if two else sd:
         S.shape(S.disc(G['hand' + q], r), _skin(G))

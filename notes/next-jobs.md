@@ -1,7 +1,7 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
-## Cost cutting, step I: one engine for new films (Sam's Y, 23 Dec): WAITS for the body kit to be finished
-notes/cost-cutting-job.md. Its own chat with its own plan (Opus high). The body kit's last chat opens it, or tells Sam it is ready.
+## Cost cutting, step I: one engine for new films (Sam's Y, 23 Dec; "I'd start now", 24 Dec): STARTED, chat 3
+notes/cost-cutting-job.md. Opened 24 Dec by the cost cutting job's chat 1: do not open it again.
 
 ## The building-blocks trial (Sam's Y, 22 Dec; tool job, process cost; three Opus chats side by side): RUNNING
 notes/building-blocks.md: seeing, faces, and body with movement, built apart from the kit; results shown to Sam together, then Sam decides.

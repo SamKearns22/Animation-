@@ -284,6 +284,10 @@ def cloth(S, G):
     if not c.get('tuck', True):
         edge = None
     S.shape(m, col, hide=edge)
+    if c.get('print'):                                                 # a printed cloth: its pattern, then the edge again
+        c['print'](S, G, m, A_, B_)
+        for e in S.edge(m):
+            S.stroke(e, 1, closed=True)
     if kind != 'plain':
         N = 7 if kind == 'pleat' else 5
         for j in range(1, N):

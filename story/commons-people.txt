@@ -29,6 +29,7 @@ when hair bald: hair colour: 128 120 114
 # tie, black-rimmed glasses (Sam's finished face-tool head, unchanged; the glasses are the pick's own)
 head: house burnham, hair swept, look detail
 outfit: suit 28 28 32, shirt 204 222 240, tie 112 28 40
+trousers: 28 28 32
 body: 1.78 m, man
 
 # healey: John Healey, Chancellor, beside the PM on his door-end side: navy suit, white shirt, bright red tie; bald on
@@ -37,6 +38,7 @@ head: house healey, hair bald, look detail
 house: cut cm_healey
 hair colour: 170 166 160
 outfit: suit 34 40 66, shirt white, tie 196 28 40
+trousers: 34 40 66
 body: 1.75 m, man
 
 # haigh: Louise Haigh, First Secretary of State, the PM's Speaker-end side: red jacket, black top; auburn hair to the
@@ -45,6 +47,7 @@ head: house haigh, hair long, look detail
 house: cut cm_haigh, lashes 0.5, brow_taper 0.4
 hair colour: 150 74 46
 outfit: suit 150 30 42, shirt 26 26 30, no tie
+trousers: 28 28 32
 body: 1.65 m, woman, shoulders 136
 
 # rayner: Angela Rayner, Housing Secretary, next along: white suit, cream blouse; long copper-red hair with a straight
@@ -56,6 +59,7 @@ hair colour: 190 96 54
 skin: 238 198 180
 lips: 204 122 112
 outfit: suit 240 236 228, shirt 236 230 218, no tie
+trousers: 240 236 228
 body: 1.63 m, woman, shoulders 134
 
 # mahmood: Shabana Mahmood, Home Secretary, next along: black jacket, purple top; long black hair parted near the
@@ -64,6 +68,7 @@ head: house mahmood, hair long, look detail
 house: cut cm_mahmood, lashes 0.5, brow_taper 0.4
 hair colour: 28 22 22
 outfit: suit 26 26 30, shirt 104 40 96, no tie
+trousers: 26 26 30
 body: 1.62 m, woman, shoulders 134
 
 # powell: Lucy Powell, Education Secretary, fourth along (likely: chat 2): brown jacket; dark brown bob to the jaw,
@@ -82,6 +87,7 @@ head: house badenoch, hair braids, look detail
 house: cut braid_bun
 hair colour: 30 26 26
 outfit: suit 164 46 42, shirt 236 226 206, no tie
+trousers: 164 46 42
 body: 1.7 m, woman, build straight, shoulders 140
 
 # burghart: Alex Burghart, deputy leader of the Opposition, on Badenoch's Speaker-end side: navy suit, white shirt,
@@ -90,6 +96,7 @@ head: house burghart, hair back, look detail
 house: cut side_part
 hair colour: 54 40 32
 outfit: suit 30 36 62, shirt white, tie 30 40 80
+trousers: 30 36 62
 body: 1.8 m, man
 
 # trott: Laura Trott, Shadow Education Secretary, on Badenoch's door-end side: a purple dress with a pale pink swirl;
@@ -97,7 +104,8 @@ body: 1.8 m, man
 head: house trott, hair long, look detail
 house: cut cm_trott, lashes 0.6, brow_thick 0.034, brow_taper 0.5
 hair colour: 156 120 86
-outfit: dress 108 46 118
+outfit: dress 88 42 86
+flat: swirl 212 154 172
 body: 1.7 m, woman, shoulders 134
 
 # speaker: Sir Lindsay Hoyle, the Speaker, in the big green chair: grey hair parted to the side, glasses low on the
@@ -106,5 +114,6 @@ body: 1.7 m, woman, shoulders 134
 head: house hoyle, hair back, look detail
 house: cut side_part
 hair colour: 196 194 190
-outfit: suit 24 24 28, shirt white, tie 40 80 160
+outfit: suit 24 24 28, shirt white, tie 56 88 178
+flat: gown
 body: 1.75 m, man

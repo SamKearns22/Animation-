@@ -2,7 +2,7 @@
 
   crowd(n, what, seed, view, size, ...) ... a crowd stood in rows: dict of who stands where and does what. what: a name of DOES or a mix {'cheer': .6, 'phone': .2, ..}. view: 'front' (they face us) or 'back'
   street(n, seed, size, ...) .............. people walking past each other, each in a lane of their own, some to the left, some to the right, at their own speed
-  seats(n, what, seed, size, ...) ......... rows of people sat on benches, facing us, each row higher than the one in front (a chamber, a theatre, a stand)
+  seats(n, what, seed, size, ...) ......... rows of people sat on benches, facing us, each row higher than the one in front (a chamber, a theatre, a stand); laps and the seat's top show (SEAT, LAP), shoes out in front
   pictures(C, seconds, bg, workers) ....... the finished pictures, 12 a second. Each person is drawn once for each picture of their loop (a card) and laid down back row first, so 30 people cost little more
                                             than a few; still(C, t, bg) one picture
   DOES .................................... watch, cheer, clap, chant (a fist up on the beat), jeer (a fist shaken, shouting), phone (held up, filming), dance (any of blocks_dance), sway
@@ -27,6 +27,7 @@ from blocks_dance import JOY, K, SMILE, flip
 from blocks_reel import CROSS
 
 FPS = M.FPS
+SEAT, LAP = .44, .40                                                  # a bench's seat (metres), and how much of a lap and of the seat's top we see (blocks_flat.TIP is .17: too little, people sat on benches looked half stood up)
 SHOUT = dict(CROSS, mo=.75, mw=.30, teeth=1.3)
 CHANT = dict(open=.9, brow=.3, mo=.7, mw=.22, teeth=1.)
 CHEER = dict(open=.85, brow=.6, mc=.16, mw=.33, mo=.7, teeth=1.3)
@@ -150,8 +151,9 @@ def card(G, p):
     ys = [G[j + sd][1] for j in ('hand', 'el') for sd in 'LR'] + [G['sp'][-1][1] + .52 * s['size'] ** .3]
     lo, hi = min(xs) - .34, max(xs) + .34
     y1 = max(ys) + .16
+    low = max(.10, .06 - min(G[j + sd][1] for j in ('heel', 'ball') for sd in 'LR'))      # room for the shoes (sat, they are out in front of the seat)
     x0, y0 = int(math.floor(p['ox'] + lo * px)), int(math.floor(p['oy'] - y1 * px))
-    w, h = int(math.ceil((hi - lo) * px)) + 2, int(math.ceil((y1 + .10) * px)) + 2
+    w, h = int(math.ceil((hi - lo) * px)) + 2, int(math.ceil((y1 + low) * px)) + 2
     at = ((x0 + w / 2 - p['ox']) / px, (p['oy'] - y0 - h / 2) / px)
     im = []
     for bg in ((0, 0, 0), (255, 255, 255)):
@@ -264,7 +266,7 @@ def _walk(p, n):
 
 
 # ------------------------------------------------------------------------------------------------ rows of seats
-def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40, apart=.62, bpm=120, suits=.6, away=6., deep=.8, foot=1.02, bench=(64, 104, 74), wood=(134, 92, 60), kids=0.):
+def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40, apart=.62, bpm=120, suits=.6, away=6., deep=.8, foot=.93, bench=(64, 104, 74), wood=(134, 92, 60), kids=0.):
     """Rows of people sat facing us, each row on a step above the one in front. what: a mix of sit, clap, jeer, talk, cheer (arms up)."""
     r = np.random.default_rng(seed + 31)
     names = FO.folk(n, seed, kids, suits=suits)
@@ -290,14 +292,16 @@ def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40,
         dk = lambda c, a: tuple(int(v * a) for v in c)
         big = cv2.resize(im, None, fx=S, fy=S, interpolation=cv2.INTER_LINEAR)
         pen = max(1, int(round(max(FL.LINE * FL.PEN * px, .8) * S)))
-        for a, b, c in ((.92, .40, bench), (.965, .915, wood), (.455, .02, dk(bench, .80))):
+        y_ = lambda h, z: h - LAP * z                                        # a height h, z ahead of the hips, as we see it from a little above
+        lip = y_(SEAT, .36)
+        for a, b, c in ((.92, .40, bench), (.965, .915, wood), (y_(SEAT, -.16), lip, tuple(min(255, int(v * 1.22)) for v in bench)), (lip, lip - .085, bench), (lip - .085, y_(.0, .30), dk(bench, .74))):      # back, rail, the seat's top, its front edge, the panel under it
             y0, y1 = int((oy - a * px) * S), int((oy - b * px) * S)
             cv2.rectangle(big, (-20, y0), (W * S + 20, y1), c, -1)
             for y in (y0, y1):
                 cv2.line(big, (-20, y), (W * S + 20, y), FL.INK, pen, cv2.LINE_AA)
         for x in np.arange(-6, 7) * 1.10 + (.35 if j % 2 else 0):         # the seams of the padding
             q = int((W / 2 + x * px) * S)
-            cv2.line(big, (q, int((oy - .915 * px) * S)), (q, int((oy - .455 * px) * S)), FL.INK, pen, cv2.LINE_AA)
+            cv2.line(big, (q, int((oy - .915 * px) * S)), (q, int((oy - y_(SEAT, -.16) * px) * S)), FL.INK, pen, cv2.LINE_AA)
         im[:] = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA)
     return dict(kind='seats', people=P, size=size, cast={w: B.CAST[w] for w in names}, made=FO.MADE, before=before)
 
@@ -305,7 +309,10 @@ def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40,
 def _sat(p, n=48):
     """One person sat, 4 seconds round: settled, looking about, or on at somebody."""
     who, r = p['who'], np.random.default_rng(p['seed'])
-    f0 = PO.sit(who, h=.44, lean=float(r.uniform(-4, 3)), slump=float(r.uniform(0, 6)))
+    s = B.CAST[who]
+    open_ = float(r.uniform(.03, .09)) if s['sex'] == 'm' else float(r.uniform(-.01, .02))      # knees apart, each their own way
+    f0 = PO.sit(who, h=SEAT, lean=float(r.uniform(-4, 3)), slump=float(r.uniform(0, 6)), knees=open_, tuck=tuple(r.uniform(0, .10, 2)))
+    f0['tip'] = LAP
     does = p['does']
     q = AC.Q(who)
     rest = [dict(L='lap', R='lap'), 'folded', dict(L='lap', R='chin'), 'clasped'][int(r.choice(4, p=(.45, .25, .10, .20)))]
