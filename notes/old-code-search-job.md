@@ -1,7 +1,5 @@
 # Job: old film code, and a faster search
 
-Kind: practice
-
 ## Sam's words
 Sam, 24 Dec, word for word: "Acting and joins has started. Please go through remaining checks one by one. Old film code audit, refining and stripping
 sounds great, and anything else that helps our search tool performance. Cost of picking up a chat -- what can be reasonably done about this? Sometimes
