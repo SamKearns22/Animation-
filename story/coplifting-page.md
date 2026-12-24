@@ -170,6 +170,9 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 536: SHARE (data)
 - 539: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
 
+## coplifting_story.py (35 lines)
+- 14: AT (data)
+
 ## coplifting_work.py (605 lines)
 - 28: HERE (data)
 - 31: PACE (data)
@@ -542,4 +545,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 280: both: rest start
 - 281: idle: roll shifts
 
-(The shared code this film uses, 451 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 600 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)

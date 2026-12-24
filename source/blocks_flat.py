@@ -1456,6 +1456,15 @@ def _arm(S, G, sd):
         _armhole(S, G, Sh, path, rr, hide, hang)
     if s.get('short') and crook:
         S.im[fm] = bare_
+    if hide is not None and hang > 0 and not s.get('short') and not own and not _kit(s, 'arm') and not G['side'] and _turn(Sh, E, Wr) > 80 and fa[1] > .45:
+        i_ = int(np.argmin(np.linalg.norm(path - E, axis=1)))            # from the crook of the elbow on; no line across it
+        d_ = B.unit(path[i_ + 1] - path[i_])
+        n_ = np.array([-d_[1], d_[0]])
+        n_ = n_ if n_ @ (E - Sh) > 0 else -n_                            # towards the point of the elbow, whose curve goes on unbroken; on the crook's side the line just stops
+        w_, c_ = rr[i_], path[i_]
+        S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([c_ + n_ * .94 * w_ + d_ * .22 * w_, c_ + n_ * .94 * w_ - d_ * .3 * w_, c_ - d_ * .3 * w_, c_ + d_ * .22 * w_]) | S.disc(c_, 1.10 * w_) & S.poly([c_ + n_ * .72 * w_ + d_ * 3 * w_, c_ + n_ * .72 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ + d_ * 3 * w_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
+    if hide is not None and hang > 0 and not own and not G['side'] and _turn(Sh, E, Wr) > 55:
+        _gap(S, G['torso'] | m | near & U, base, near)
     if _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
@@ -1617,6 +1626,24 @@ def _shoulder(S, G, Sh, path, rr, U):
     return U if best is None else U | S.poly(np.vstack([best[1], o[None]]))
 
 
+def _gap(S, full, base, near):
+    """The gap you see through between a bent arm and the body has its line all the way round (the shoulder's one curve wiped part of it, and left a
+    pale corner without a line: engine proof scene, 24 Dec); one too small to see through is cloth."""
+    n, L, st, _ = cv2.connectedComponentsWithStats((full == 0).astype(np.uint8), connectivity=4)
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if x == 0 or y == 0 or x + w == S.W or y + h == S.H:
+            continue
+        q = (L == i).astype(np.uint8) * 255
+        if not (q & cv2.dilate(near, np.ones((5, 5), np.uint8))).any():
+            continue
+        if a < (3 * S.lw) ** 2:
+            S._ink(cv2.dilate(q, np.ones((2 * int(S.lw) + 3,) * 2, np.uint8)), 0, 0, base)
+        else:
+            for e in S.edge(q):
+                S.stroke(e, clip=cv2.dilate(near, np.ones((2 * int(S.lw) + 9,) * 2, np.uint8)), closed=True)
+
+
 def _armhole(S, G, Sh, path, rr, hide, hang):
     """The inner line of a hanging sleeve stops low, a third to half way down the upper arm (SEAM), its open end bending out with the arm towards the
     shoulder; above it shoulder and sleeve are one shape. So do American Dad, Family Guy, our finished films and a real jacket (Sam, 23 Dec, twice)."""
@@ -1725,6 +1752,10 @@ def _head(S, G):
         fx = X * np.sign(wrap(yaw)) if not facing else 60 + 0 * X
         fore[Y > np.interp(fx, [-60, 40], [F.P.get('skull_to', 112) - 6, F.y1 + 1])] = 0
     head = (cv2.dilate(fore, e) > 0) & ~behind
+    _w0, _h0 = np.nonzero(head.any(0))[0], np.nonzero((head & ~np.isin(N, (BF.HAIR, BF.HAIRIN))).any(1))[0]
+    if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
+        o_ = S.pt(np.zeros(2))
+        G['head_box'] = tuple(float(q) / S.px for q in (x0 + _w0[0] - o_[0], o_[1] - y0 - _h0[-1] - 1, x0 + _w0[-1] + 1 - o_[0], o_[1] - y0 - np.nonzero(head.any(1))[0][0]))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit:
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape

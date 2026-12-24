@@ -75,7 +75,7 @@ def house_defaults_no_title_no_signoff():
     import burnham as B
     from kittests import _finish_fake
     import finish
-    tree = ast.parse(open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read())
+    tree = ast.parse(open(os.path.join(HERE, 'film_plan.py'), encoding='utf-8').read())
     title = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                  and getattr(n.targets[0], 'id', '') == 'TITLE')
     ink = lambda t: _title_ink(B, t)

@@ -578,7 +578,7 @@ def painter(desc, view, layer):
 
     def paint(img, cam, t=0.0, feed=None):
         import cover                                  # could-not-test (22 Nov): each piece handed to the checks as
-        cover.view(v)                                 # its own layer at its own depth (nothing when not recording)
+        cover.view(v, cam)                                 # its own layer at its own depth (nothing when not recording)
         for p in chosen:
             p.args['feed'] = feed                     # a TV's picture, passed in by the film (its `tv` view)
             with cover.piece(img, p):
@@ -618,7 +618,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     else:
         todo += [(a[0], 1, k, ('actor', a[1])) for k, a in enumerate(actors)]
         order = [q[3] for q in sorted(todo, key=lambda q: (-q[0], q[1], q[2]))]
-    cover.view(v)
+    cover.view(v, cam)
     for what, it in order:
         if what == 'piece':
             it.fresh()

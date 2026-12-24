@@ -16,7 +16,7 @@ import tempfile
 
 from kittests import have, HERE, test
 
-NEW_FILM_KIT = ('satire_template', 'voices', 'signoff', 'audiokit')
+NEW_FILM_KIT = ('satire_template', 'film_plan', 'voices', 'signoff', 'audiokit')
 
 
 def film_loads(src):
