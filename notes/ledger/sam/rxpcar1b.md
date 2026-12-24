@@ -19,3 +19,8 @@ Follow and build your recommendations and then rerun the primary question
 ### 2026-12-24T07:56:46
 Continue
 
+### 2026-12-24T09:09:48
+Yyy
+
+I would really appreciate a firm encoded solution to cutting animatic rendering time as it is currently the aspect of our builds that slows us down the most.
+
