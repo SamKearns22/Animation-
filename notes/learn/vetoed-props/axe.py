@@ -297,7 +297,7 @@ def solid_faults(j, sol, x, z, bite_ok=False, grips=None, parts=None):
     for s in body:
         if s.part == 'body' and z < 3.6:
             continue                    # KNOWN, not this job's: at the film's mark 3.45 his belly is ~12 cm inside the
-            #                             desk (hidden by it); the moves chat owns his mark (notes/archive/vetoed.md). Arms,
+            #                             desk (hidden by it); the moves chat owns his mark (notes/vetoed.md). Arms,
             #                             hands and head are still tested against the desk.
         if s.part.startswith(('body', 'arm', 'forearm', 'hand', 'head')):
             for d in desk:

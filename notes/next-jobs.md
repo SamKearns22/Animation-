@@ -1,10 +1,10 @@
 # Next jobs: live ones only (24 Dec; the whole list up to today, word for word: notes/archive/next-jobs-to-24-dec.md)
 
-One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/).
+One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/archive/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
-- **House of Commons** (Sam, 18 Dec): its own chats. notes/commons.md, notes/body-kit-commons.md.
+- **House of Commons** (Sam, 18 Dec): its own chats. Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
 - **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. Research, a plan and a price to Sam before anything is built. notes/falling-job.md.
@@ -23,7 +23,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).
 
 ## Added 24 Dec (Sam)
-- **Clear out what the project no longer uses** (Sam's YY, 24 Dec): items 1 to 4 DONE 24 Dec; three questions wait for his answers. `notes/clear-out-job.md`.
+- **Clear out what the project no longer uses** (Sam's YY, 24 Dec): items 1 to 4 DONE 24 Dec; what waits for him is on its page. `notes/clear-out-job.md`.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **The rules built into the tools, and the short guides:** both DONE 24 Dec; their proof is the first new film. If it gets a note an old page would have prevented: `notes/archive/trim-guides-job.md` says how to find the lost line and put it back.
 - **Closed 24 Dec (Sam's Y): R1 body shapes, R23 smooth the old run.**

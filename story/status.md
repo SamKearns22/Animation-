@@ -1,19 +1,26 @@
-# Where everything stands (live films and jobs only, 3 lines each; rewritten 24 Dec 2026)
+# Where everything stands
 
-**The Patriot Christmas Special:** the final went to Sam on 24 Dec: animations/patriot-christmas-vertical.mp4 (notes/patriot-christmas.md).
-Needs Sam: his notes, or "posted".
-Next: once posted, it is filed as a finished film.
+(Written by `source/status.py` from the notes, each time Sam writes and at each chat's end. Never edit it: change the notes.)
 
-**Dumbsday V2:** the final, with the new feet, went to Sam on 24 Dec: animations/dumbsday-v2-final2.mp4, the one to post (notes/body-kit.md, "Where things stand").
-Needs Sam: his notes, or "posted".
-Next: once posted, it is filed as a finished film. Any change is redrawn from the branch claude/dumbsday-v2-final, never from the main line.
+## Films
 
-**House of Commons** (the set, its people and a test scene; no script yet): test scene v5 went to Sam on 24 Dec: animations/drafts/commons-scene-animatic-v5.mp4 (notes/body-kit-commons.md).
-Needs Sam: his word on the arms in v5; then a script, when he has one.
-Next: nothing until then.
+**Dumbsday V2** (notes/dumbsday-v2.md)
+Needs Sam: his notes on the final with the new feet (animations/dumbsday-v2-final2.mp4, sent 24 Dec, the one to post), or "posted".
+Next: once posted: films.json and its saved copy. Any change is redrawn from the branch claude/dumbsday-v2-final, never the main line. The lines below are older: how it was finished is in notes/body-kit.md.
 
-**The next new film:** the tools for it are built and wait for a first real film (`source/film_plan.py`; notes/cost-cutting-job.md, notes/clipping-job.md, notes/acting-and-joins-job.md).
-Needs Sam: a screenplay and a title.
-Next: the first new film is the real test of all of them.
+**The Patriot Christmas Special** (notes/patriot-christmas.md)
+Needs Sam: his notes on the final (animations/patriot-christmas-vertical.mp4, sent 24 Dec), or "posted".
+Next: once posted: films.json and its saved copy (guides/job-packs.md "Final and posting").
 
-Jobs, and what waits for Sam's go: notes/next-jobs.md. Posted films: story/metrics.md; their notes: notes/archive/.
+## Jobs under way
+
+- **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
+- **House of Commons** (Sam, 18 Dec): its own chats. Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
+- **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
+- **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. Research, a plan and a price to Sam before anything is built. notes/falling-job.md.
+- **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
+
+## Waiting for Sam to say go
+
+- **The whole head turns in a head shake** (Sam's 2 = 1, 17 Dec): was waiting on the half-turn heads, done 17 Dec. First check what the flat heads (blocks_face) already do. Archive page, "Uncanny guards".
+- **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.

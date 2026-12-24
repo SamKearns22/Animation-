@@ -4,6 +4,8 @@ Title: Dumbsday V2. Sam, 22 Dec 2026: "Y to all, consider this a different branc
 original is protected." Same script, takes, shots and framings as the original (locked); only the seven points below.
 
 ## Where things stand (the ONE handover, 15 lines at most)
+- **Needs Sam:** his notes on the final with the new feet (animations/dumbsday-v2-final2.mp4, sent 24 Dec, the one to post), or "posted".
+- **Next:** once posted: films.json and its saved copy. Any change is redrawn from the branch claude/dumbsday-v2-final, never the main line. The lines below are older: how it was finished is in notes/body-kit.md.
 - **Rules that bite next:** 105 (each fix its own detector, proved on the original's video), 96 (everyone on screen acts), 41 (hands)
 - **Done (chat 1, 22 Dec):** the original is protected (bookmark freeze/dumbsday at d5d5a4630); V2 has its own files: never
   edit source/dumbsday*.py (other than dumbsday_v2*) or story/dumbsday-*.txt (other than dumbsday-v2-*).
