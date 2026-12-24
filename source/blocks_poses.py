@@ -7,7 +7,7 @@
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
                                   between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
-  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down
+  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'open': opened in front of the chest
   HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen: f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
 
 A hand is placed on the DRAWING (chin, ear, hip, the other arm), so it lands there on a child, a heavy man or a woman alike. The elbow comes from the forearm's own direction; an arm is only
@@ -238,12 +238,17 @@ def _st(G, sd, name):
             return by(H, V(1, -.12), 1.)
         H = np.array([G['J']['P'][0] + o * x, y])
         return by(H, V(-.55, -.22) if name != 'wheel' else V(-.42, .55), .82)
+    if name == 'open':                                                  # both hands opened in front of him, level with the chest, inside his own width: "there it is"
+        if G['side']:
+            return by(P(w(.2) + .22, .27), V(1, .42), .95)
+        return by(P(s['shx'] * s['wide'] + .135, .315), V(.34, .94), .55)      # the elbows at his sides, the forearms coming at us
     if name == 'aside':                                                 # the whole arm held out over the floor, the palm down (the Speaker's "Order", a sweep of the hand at the other side)
         if G['side']:
             return by(Sh + V(.52, -.16) * k, V(1, -.06), 1.)
         return by(P(s['shx'] * s['wide'] + .36, .235), V(.96, -.05), .92)
     if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
-        H = np.asarray(G['J']['F']['put'][sd], float) + [0, r * .85]
+        t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
+        H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
         return by(H, V(.35, -1) if G['side'] else V(-.08, -1), 1.)
     if name == 'wave':                                                  # an arm up over the head with something in the hand
         w = float(G['J']['F'].get('wave', 0.))
@@ -260,7 +265,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside')
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 

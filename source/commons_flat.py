@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 7
+CARDS = 7                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
@@ -349,8 +349,9 @@ def _crowd_job(a):
     bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
     FL.HEADS = {} if ppm * q < 300 else None
     cards, use = {}, []
+    pose = pose_of(p, n) if 0 < X < W or v == 'front' else 'lap'         # somebody past the picture's edge does not put a lone hand across whoever is in it
     for t in times:
-        f, key = seated(who, n, pose_of(p, n), t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
+        f, key = seated(who, n, pose, t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
         u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
         if u > 0:
             f, key = dict(PO.rise(who, SEAT, u), tip=tip, face=f['face']), ('up', round(u, 2), key[1])
@@ -359,6 +360,7 @@ def _crowd_job(a):
             cards[key] = card(who, f, v, X, Y, SEAT, ppm, q)
         use.append(key)
     B.face_of.__globals__.get('_FACES', {}).clear()
+    FL.SAME.clear()
     keys = list(cards)
     return p, [cards[k] for k in keys], [keys.index(k) for k in use], d
 
@@ -447,7 +449,7 @@ def leader(a, cm, g, q):
     put = {sd: ((hp[o][0] - X) / ppm, y_ + (Y - hp[o][1]) / ppm) for sd, o in (('R', 'L'), ('L', 'R'))}
     f['put'] = put
     on = lambda w, name: [('put', 1 - w), (name, w)] if w > .01 else 'put'
-    f['arms'] = {'R': on(max(palms, point, sweep), 'shrug' if palms >= max(point, sweep) else 'raise' if point > sweep else 'aside'), 'L': on(palms, 'shrug')}
+    f['arms'] = {'R': on(max(palms, point, sweep), 'open' if palms >= max(point, sweep) else 'raise' if point > sweep else 'aside'), 'L': on(palms, 'open')}
     to = SC.focus('kb' if side < 0 else 'pm')
     if v != 'back':
         headed(f, v, view_of(cm, P, (to[0] - P[0], to[1] - P[2] + (0 if v == 'front' else 0))) if up > .5 else ang)
@@ -469,7 +471,7 @@ def standing(a, cm, g, q):
     life(f, g, 4.1, talk)
     f['ex'] = ex
     w = sm(g, a.span[0] + .8, a.span[0] + 1.3) * (1 - sm(g, a.span[1] - .6, a.span[1]))
-    f['arms'] = {'L': 'read', 'R': [('hang', 1 - w), ('shrug', w)] if w > .01 else 'hang'}
+    f['arms'] = {'L': 'read', 'R': [('hang', 1 - w), ('open', w)] if w > .01 else 'hang'}
     f['held'] = {'L': dict(kind='paper')}
     to = SC.focus('speaker')
     headed(f, v, view_of(cm, P, (to[0] - x, to[1] - z)))
@@ -589,6 +591,7 @@ def picture(a):
     """One picture: the room, then everybody from the far end of the room to the lens."""
     cv2.setNumThreads(1)
     i, g, q, crowd, out = a
+    people()                                                            # (a helper new to the job knows nobody yet)
     R = _room(i, q)
     cm = SC.shot_cam(i)
     rgb, z = R['rgb'].copy(), R['z']
@@ -607,6 +610,7 @@ def picture(a):
         else:
             c, d = speaker(cm, g, q)
             todo.append((d, c, z, None, None))
+    FL.SAME.clear()                                                     # (big heads kept from picture to picture filled the memory: a render was killed half way)
     for d, c, zz, seat, tz in sorted(todo, key=lambda t: -t[0]):
         lay(rgb, zz, c, d, seat, tz)
     if out is None:
@@ -671,7 +675,8 @@ def film(out, shots=None, size='720:1280', q=2 / 3):
     with pool() as ex:
         list(ex.map(room, shots))
         print('rooms drawn, %.0f s' % (time.time() - t0), flush=True)
-        for i in shots:
+    for i in shots:
+        with pool() as ex:                                               # new helpers for every shot: what a shot leaves in memory goes with it
             times = [(k + .5) / FPS for k in ks[i]]
             C = shot_cards(ex, i, times, q)
             for _ in ex.map(picture, [(i, g, q, c, f'{tmp}/f{k:04d}.png') for k, g, c in zip(ks[i], times, C)], chunksize=4):
@@ -680,7 +685,7 @@ def film(out, shots=None, size='720:1280', q=2 / 3):
                 if p // 5 > told:
                     told = p // 5
                     print('PROGRESS %d%% (%d of %d drawings, %.0f s)' % (p, done, total, time.time() - t0), flush=True)
-    every = sorted(k for v in ks.values() for k in v)
+    every = [k for k in range(int(round(SC.secs() * FPS))) if os.path.exists(f'{tmp}/f{k:04d}.png')]      # some shots drawn again: the others' pictures are the ones already there
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file 'f{k:04d}.png'\nduration {1 / FPS:.6f}\n" for k in every))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-i', lst, '-r', str(FPS), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-vf', 'scale=' + size, '-movflags', '+faststart', out], check=True)
