@@ -38,30 +38,21 @@ is in git history.)
 - **A composition check per shot:** the busiest actions spread across the frame, none piled in one corner.
 
 ## Stage 3: before the first animatic (automatic)
-`python3 source/preflight.py FILM OUT_DIR` (all cores; the full list of what it runs: `guides/satire.md`, "Before every
-render"). It runs only the checks for what the film contains (`HAS` in the film: people, rooms, voices, effects,
-props; rule 59) and says which it skipped. It draws every 3rd frame (the checks inside the drawing code), checks the
-hands on every frame, checks captions (2 rows of 42 characters, 700 px, readable speed) and shot lengths (over 8 s is
-flagged), and makes a contact sheet with the safe area. A film needs `BLACK_AT` or `DUR`.
-- **The render lock (rule 59):** pre-flight leaves a pass stamp for the code as it is now. The animatic and the final
-  refuse to start without it, or after any code change since. Every fault left needs its own answer in the notes'
-  "## Exceptions" (| `the exact words` | - | why | looked at full size | chosen or real | owner |; `waivers.py todo
-  FILM` prints the rows); a blind one is cured, never answered; `--faults-named` no longer passes a list (Sam, 23 Nov).
-  So a failed pre-flight can never be followed by a render in the same command. If the animatic's own picture checks
-  stop it, its video is held as `OUT.held.mp4` (Sam's Y, 15 Nov): answer each line in the notes, then
-  `python3 source/waivers.py release FILM OUT.held.mp4` puts it back; no second render. The body check's held clips
-  the same way: `humancheck.py name VIDEO --film FILM`.
-  A re-render reuses the cached frames and their check records when no code changed since; after a fix, name the
-  changed shots (`final OUT --small --redo t2,t4`) and only those are drawn again (Sam's Y, 15 Nov).
-- **Hands (rule 41):** `source/handcheck.py` probes everyone `views.person` draws, every frame. Meant exceptions in the
-  film's `HANDS_OK` [(who, side, kind, t0, t1, why)]. Alone: `python3 source/handcheck.py FILM [OUT] [--span T0 T1]`.
+**The checks we have (Sam, 24 Dec: "take out every single check that ... has not caught anything for the last 10 films
+... only keep what creates quality, economical films").** In the render: the body check, the clipping check, the solid
+room (passing through; showing through; a flat person's own arms). In `finish.py`: swears, note fixes, Hook Text, the pop
+finder. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
+(rule 89). Any other check, kit test, stamp or lock a guide or rule still names is gone: do not look for it or rebuild it.
+**A new check or kit test goes in only on Sam's Y, and out again if ten films pass without a real catch.**
+
+- **Hands (rule 41), by hand only:** `python3 source/handcheck.py FILM [OUT] [--span T0 T1]`.
 - **Looks (rule 43):** log each look with `filmkit.eyeline(..., aim=YAW_TO_TARGET, drawn=j2, at=NAME)`; meant looks
   away in `LOOKS_OK`, passed as `check_eyelines(allow=LOOKS_OK)`; `filmkit.look_sheet(picture, records, OUT)`.
 - **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.
 - **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
   (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
-- **Tests:** `python3 source/kittests.py` after any change to a shared check (a few minutes).
+- **Tests:** `python3 source/kittests.py` (6 tests) after a change to seated legs, head moves, the body check or the finder.
 - **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
   figure, a clip, an empty or crowded corner shows only in motion).
 

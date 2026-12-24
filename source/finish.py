@@ -226,28 +226,6 @@ def main():
     name = take(rest, '--film')
     if not name:
         sys.exit('finish REFUSED (rule 62): give --film NAME: the captions come from the film\'s caption_at')
-    import propose                                # lesson 7 step 3 (fail closed): no animatic while a change slipped
-    slipped = propose.open_letthroughs()          # the proposal route unsettled; no --faults-named way past
-    if slipped:
-        __import__('override').advise('finish REFUSED (the proposal route, fail closed): ' + ' | '.join(x[:140] for x in slipped) +
-                 ' ; settle each: python3 source/propose.py settle CHAT8 "routed: NAME" | "false block: why"')
-    import kitfilm                                # rule 90: kit tests before an animatic only while ANIMATIC_GATE (off);
-    final = 'animatic' not in os.path.basename(dst)   # never before a final (the film's end is its lessons, Sam 26 Nov)
-    if not os.environ.get('KITTESTS_RUNNING') and kitfilm.ANIMATIC_GATE and not final:   # Sam, 26 Nov: the film's
-    #   end is when he asks for its lessons (kitfilm.py lessons), so a final no longer runs or waits for kit tests
-        import kitstamps                          # animatic or final on files a kit test has not passed on; the stale
-        why = kitstamps.finish_gate()             # ones run first
-        if why:
-            __import__('override').advise('finish REFUSED (kit tests): ' + why)
-    if not final:                                 # Sam, 29 Nov (weak acting): an animatic is stopped while the
-        import actcheck                           # acting check has not passed on this code (COULD NOT TEST stops too)
-        why = actcheck.gate(name[0])
-        if why:
-            __import__('override').advise('finish REFUSED (acting, rule 74): ' + why)
-        import screencheck                        # the DWP screen's acting (no head for actcheck; Sam, 30 Nov)
-        why = screencheck.gate(name[0])
-        if why:
-            __import__('override').advise('finish REFUSED (acting, rule 74): ' + why)
     film = load_film(name[0])
     if not hasattr(film, 'caption_at'):
         sys.exit(f'finish REFUSED (rule 62): {name[0]}.py has no caption_at(t), so the film would go out with no '
@@ -263,10 +241,6 @@ def main():
     fx, fbad = fixcheck.status_lines(name[0], src)    # each of his notes' detectors on this film, PASS or FAIL; a FAIL
     for ln in fx:                                 # is never told to Sam as fixed (the line goes in the message)
         print(ln)
-    import paperlook                              # rule S7 guard (Sam, 30 Nov): the render must carry the paper look
-    why = paperlook.faults(src, film)
-    if why:
-        __import__('override').advise('finish REFUSED (rule S7): ' + why[0])
     import subtitles as SUB
     hook = ' '.join(rest)
     ftext, fflags = film_hook(film)
@@ -287,37 +261,11 @@ def main():
                      '"## Exceptions" (rows to fill above; --faults-named no longer passes a list)')
         if not faults:
             print('Hook Text check: clear of everything listed')
-    import cover                                  # could-not-test (3, Sam's pick 1, 22 Nov): what the film lists (name
-    side = src + cover.SIDE                       # cards, signs, KEEP_CLEAR) measured against the captions and the Hook
-    if nocaps and not hook:                       # Sam, 6 Dec: no captions and no Hook Text = nothing to be under: NOT APPLICABLE
-        rfaults = []
-        print('readable check: NOT APPLICABLE (no captions and no Hook Text added, so nothing can cover a listed thing)')
-    elif os.path.exists(side):                      # Text on the frames the render actually drew (its boxes, kept beside
-        import json                               # the clean video), never re-drawn from the code
-        with open(side) as fh:
-            import hookcheck
-            rfaults = cover.readable_faults(film, json.load(fh), hookcheck.flags_hook(hook, extra) if hook else None)
-    elif name[0].endswith('_story'):               # rule 96 (Sam, 2 Dec): a story post is cut from a finished film, no new checks
-        rfaults = []
-    else:
-        rfaults = [f'readable check: COULD NOT TEST: {os.path.basename(src)} has no record of what it drew '
-                   f'({os.path.basename(side)}): render the clean video again with the render tool']
-    for f in rfaults:
-        print('READABLE FAULT: ' + f)
-    rfaults = _left(film, name[0], rfaults, named)            # named-lines: each line its own written answer
-    if rfaults:
-        __import__('override').advise('finish REFUSED (could-not-test 3): a listed thing is under a caption or the Hook Text: fix it, or '
-                 'answer each line in the notes\' "## Exceptions" (--faults-named no longer passes a list)')
-    if not rfaults and not (nocaps and not hook):
-        print('readable check: every listed thing clear of the captions and Hook Text, on the frames drawn')
-    import film_engine                            # could-not-test (1): a check that could not test stops here even with
-    why = None if name[0].endswith('_story') else film_engine.untested_fault(name[0])   # (rule 96: not for a story post)
-    if why:
-        __import__('override').advise('finish REFUSED (could-not-test): ' + why)
     if name[0].endswith('_story'):               # one-route-kit chat 6 (Sam, 3 Dec): a finished film is never changed by
         import freeze                             # later work, so its story post is drawn in its saved copy
         for f in freeze.copy_faults(name[0], src):
             __import__('override').refuse('finish REFUSED (finished film kept safe): ' + f)
+    import cover
     import follow_line                            # rule 52: the film's follow line on the sign-off (story/follow-lines.md)
     story = nosign or name[0].endswith('_story')   # Sam, 18 Dec: --no-signoff; rule 96 (Sam, 2 Dec): a story post carries no sign-off and takes no follow line
     follow = None if story else follow_line.line_for(name[0])

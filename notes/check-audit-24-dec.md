@@ -46,10 +46,24 @@ The start and handover print finished videos with no film as one line, not one a
 - Tests run on this change: shoulder_join_one_line, render_leaves_no_old_file, stray_ink, leg_tone passed; knee_one_shape red with the same number as
   its 20 Dec mark (0.52 at 400,1456); finished_films_keep_their_bookmark and maps_on_big_files red, both known before. The whole kit was not run.
 
-## Waiting for Sam (asked 24 Dec; nothing below is taken out without his Y)
-1. The 26 kit tests of a minute or more with no real catch on record (65 of 122.6 machine min). List: kittest-stamps.tsv seconds >= 60, less
-   head_moves_not_comic, early_move_size, knee_one_shape (real marks).
-2. Solid room LOOK and LAYER (world.py); THROUGH and SEEN stay.
-3. The acting check (actcheck.gate in finish.py).
-4. Handover's "move to shared" lines.
-5. Cast sheet lines and the fresh-eye review: no record of real or false; keep, and write real/false beside each from now on.
+## Sam's answer, 24 Dec, and what went
+"take out every single check that either is invalid, is not functional, has not caught anything for the last 10 films. Strip everything away that
+doesn't serve a direct, consistent, and useful purpose. I am shocked by the idea that only 7 out of 563 checks are useful to us. As in the past, I've
+asked over and over again for these checks to be analysed. But no matter, I'm glad you're catching them now, but we need to get all of this useless
+stuff out of the way and only keep what creates quality, economical films."
+- **Kit tests: 571 to 6.** Kept (a real catch on record): knee_one_shape (red since 20 Dec, a real fault still open), early_move_size,
+  body_check_back_view, dearest_things_named, crowd_mix_sits_on_the_bench, finder_reaches_shared_nod. Four more had caught something once but were
+  permanently red with nobody acting (crowd_pool, claude_md_sentences_never_lost, finished_films_keep_their_bookmark, head_moves_not_comic): gone.
+  Honest limit: catches were only written down from 3 Dec, so an earlier catch by one of the others is not on record.
+- **Solid room:** LOOK, LAYER, ITEMS, SIZE gone; THROUGH, SEEN, OWN (built 24 Dec) stay.
+- **preflight.py** rewritten: 4 checks (captions, real sizes, Hook Text, head moves). The other 40-odd parts, the pass stamp and the render lock are gone.
+- **finish.py:** proposal, kit-test, acting, screen-acting, paper-look, covered-sign and could-not-test gates gone. Kept: swears, note fixes, Hook Text, pop finder.
+- **Send:** prop sheet, touch and clothes-photo nags gone. **Start and handover:** broken list, finished-film counts, ready card, kit marks gone.
+- **Cast sheet:** crotch, teeth, seated, one-part and blind-judge looks gone; the build and front/three-quarter match stay.
+- 28 whole tool files deleted; all of it is in git before 24 Dec.
+- **Kept though under ten films old, because Sam asked for each this month:** swears beeped (19 Dec), a note's own detector (21 Dec), flat 2D (23 Dec), paper look on stills (3 Dec).
+
+## Done last (Sam: "Go ahead", 24 Dec)
+Reply-time hooks for propose.py, plangate.py, watcher.py, touch.py and triggerguard.py switched off; plangate.py, watcher.py, triggerguard.py deleted.
+Not judged one by one: about 130 small check functions inside the drawing kits and finished films' code (nothing runs them as a step of their own),
+and the cost guards (limits, model, search reminder, cost watch). The fresh-eye critique has no catch record.

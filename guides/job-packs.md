@@ -15,9 +15,9 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Plan (Opus, high): the brief, staging, questions, the have / adapt / new list
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
-- When Sam gives the screenplay and title: `python3 source/kitfilm.py begin FILM` (the film's start: the kit tests run in the background; rule 90). It also writes "Kit found at the start" into the notes (B3, 27 Nov): the numbered brief with the empty have / adapt / new list, and the face tool started for each real person whose front photos are filed as `references/faces/NAME/NN-front-WHERE.jpg` and named in the brief (no brief yet: `kitfilm.py lookups FILM` once it is written). File a new person's photos there before `begin`.
+- When Sam gives the screenplay and title: `python3 source/kitfilm.py begin FILM` (the film's start). It also writes "Kit found at the start" into the notes (B3, 27 Nov): the numbered brief with the empty have / adapt / new list, and the face tool started for each real person whose front photos are filed as `references/faces/NAME/NN-front-WHERE.jpg` and named in the brief (no brief yet: `kitfilm.py lookups FILM` once it is written). File a new person's photos there before `begin`.
 - **Read the film's "Methods for this film" before planning** (Right first time step 2, 5 Dec): `kitfilm.py begin` writes the proven way for each kind of thing the film has (hair by style, likeness, a woman's build, sitting, seen from behind, crowds, light, touching, lying, attacks, nods) and each kind with NO PROVEN WAY YET (practise it first or tell Sam plainly). Again after the brief or cast changes: `python3 source/methods.py film FILM`; all of them: `guides/methods.md`.
-- When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end: the kit tests; rule 90).
+- When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
   `guides/tiktok-design.md` Hook Text; the film's notes from `notes/_template.md`.
   Acting: pick each feeling and gesture from the passed set, `guides/acting-set.md` (code `source/actingset.py`), never a guessed setting.
@@ -88,7 +88,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
-- Bite: 93, 89 (critique, advice only). The animatic is one command and the checks run inside it ("Built in", `guides/kit-catalogue.md`). Tools: the render; `preflight.py NAME OUT --text` if wanted; `finish.py`.
+- Bite: 93, 89 (critique, advice only). The animatic is one command and the checks run inside it ("Built in", `guides/kit-catalogue.md`). Tools: the render; `preflight.py NAME` if wanted; `finish.py`.
 - **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
@@ -137,9 +137,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **If the tool draws: the house style is its prime directive (Sam, 23 Dec).** Read `guides/satire.md` "The look" before designing it; its first sheet to Sam shows one flat 2D person or thing beside a passed film's.
 - **Before building, name the past notes this tool would have prevented, and try it on those saved cases (Sam's Y, 23 Dec):** `python3 source/prevents.py find WORDS`, then `add JOB FILM ID yes|no "what was run, what it said"`; `rank` says which planned job goes first (most prevented). The job's page is `notes/NAME-job.md`, so its start card can say what is missing.
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
-- Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).
-- Mid-job, run only the kit tests your change touches (`--touching`, `--changed`, `--names`); the full kit check runs once, in the job's last chat, with `--work-done "JOB"` (Sam, 20 Dec).
-- An essential tool also gets its line in `source/toolhealth.py` TOOLS: a plain promise, a reach test worked out from the project now, a real-use test on last week's records (R14).
+- Bite: 86, 13, 85. No new check or kit test without Sam's Y (24 Dec; `guides/preflight.md` Stage 3 lists the few we have).
 
 ## A pose kit job (Opus, high to build a new pose; medium for notes on it)
 - Read: `guides/satire.md` "The look" (Statement Three); `guides/pose-kits.md` (the default tool, the layers, the order of work); the film's Brief checklist.

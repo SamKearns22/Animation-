@@ -354,18 +354,6 @@ def side_of(point, centre):
     return 'screen-left' if point[0] < centre[0] else 'screen-right'
 
 
-def check_side(point, centre, want, who=''):
-    """Right first time, limit 2 item 4 (Patriot 5 note 45, second; Open Wounds 27): a contact names the side it is met
-    from as the camera sees it ('screen-left' / 'screen-right'): the head on the seat's left, the point to the side we
-    face. Raises TouchFault when it is on the other side."""
-    if want not in ('screen-left', 'screen-right'):
-        raise needs_learning(f"a side called '{want}'", "sides here are 'screen-left' or 'screen-right', as the camera sees")
-    got = side_of(point, centre)
-    if got != want:
-        raise TouchFault(f'{who or "the contact"} is on the {got} of its mark, it should be {want}')
-    return got
-
-
 def on_top(toucher_depth, touched_depth):
     """True when the toucher is further from the lens than the touched person: their arm goes behind them and only
     the hand is drawn again on top (an arm round the shoulders seen from in front)."""

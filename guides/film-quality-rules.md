@@ -39,7 +39,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 ## Checks (what pre-flight and the tools must do)
 | # | Rule | Check |
 |---|---|---|
-| 93 | **Checks advise, never lock; this rule wins over every other (Sam, 9 Dec).** No check refuses, holds or delays an animatic, clip, picture or final Sam asked for; each prints its concerns and delivers them WITH the file, in plain words on a "Checks:" line; on his ask each comes as a circled still with why the drawing went wrong. Rules 98, 99 and 100 advise in the same way. | `override.advise`; `film_engine.render` (`Concerns (advice only, rule 93)`); `humancheck.sendgate` (every send concern, including clipping, touch and prop-sheet, goes with the file); kittest `checks_advise_never_lock`; still to build: the circled stills and the why-line |
+| 93 | **Few checks (Sam, 24 Dec): only those listed in `guides/preflight.md` Stage 3 exist; one named anywhere else in this book is gone and is never rebuilt; a new one needs Sam's Y and goes after ten films without a real catch.** **Checks advise, never lock; this rule wins over every other (Sam, 9 Dec).** No check refuses, holds or delays an animatic, clip, picture or final Sam asked for; each prints its concerns and delivers them WITH the file, in plain words on a "Checks:" line; on his ask each comes as a circled still with why the drawing went wrong. Rules 98, 99 and 100 advise in the same way. | `override.advise`; `film_engine.render` (`Concerns (advice only, rule 93)`); `humancheck.sendgate` (every send concern, including clipping, touch and prop-sheet, goes with the file); kittest `checks_advise_never_lock`; still to build: the circled stills and the why-line |
 
 ## Notes, review and sound
 | # | Rule | Check |
@@ -197,7 +197,7 @@ _For clips, animatics and finals:_
   (rule 59, Sam, 9 Dec); no separate step first. Finals keep their checks. **Practice clips** (`Kind: practice` in
   the job's notes, results in `notes/learn/`): no kit tests, body check or critique; sent as made. The body check runs
   only when asked (`BODYCHECK=1`); kit tests at a major film's start (when I give the screenplay and title) and end (when I ask for the film's lessons) only (kittest `practice_mode`, `kit_tests_per_film`).
-  **Always test anything we build** (its own kit test, run once).
+  **Look at anything we build** at phone size, then full size, when it is made (no kit test for it: Sam, 24 Dec).
   **The full kit check only once the work is complete (Sam, 20 Dec):** "It really slows everything down if we run a
   90-minute kit test in the middle of work." Mid-work, run only the tests a change touches; the full run (more than 40
   tests) is refused unless it names the finished work (`--work-done`): a film's end, a final, or a tool job's last

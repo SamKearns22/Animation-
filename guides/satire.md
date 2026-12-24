@@ -317,7 +317,7 @@ The list is shown to Sam with the brief questions, and ticked on the check sheet
 
 ## Before every render
 **An animatic is one command (rule 59, Sam, 9 Dec):** make every fix, then render. The render runs the checks while it
-draws and hands every concern over with the clip (rule 93). The quick check `python3 source/preflight.py NAME OUT_DIR --text`
+draws and hands every concern over with the clip (rule 93). (The checks we still have: `guides/preflight.md` Stage 3, Sam 24 Dec; any other named here is gone.) The quick check `python3 source/preflight.py NAME`
 (script, mouths, subtitles, shot lengths, in seconds, no frame drawn) is an optional tool of mine, never a required step.
 **The full pre-flight is incremental (rule 59):** the first run on a film (about 2 minutes) fingerprints every frame;
 after that a small fix re-checks only the changed frames and takes about 75 seconds, nothing changed about 65.

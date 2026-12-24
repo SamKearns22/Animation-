@@ -52,7 +52,6 @@ TOL = 0.005            # m: a part passing into a panel by less is a touch: skin
 FLOOR = 0.06           # m: level panels this low are floors and ground: feet stand on them
 EYES = 70.0            # degrees: a face turned further than this from a hand reaching out is not looking at it (chat 14:
 #                        50 flagged his door push, a hand out at his side; taking a thing is held to EYES_TAKE)
-LOOK_FOR = 0.3         # s: ... for at least this long (a glance away mid-move is fine)
 REACH_FWD = 0.45       # a hand out in front of the shoulder by this share of the arm's length is reaching
 EYES_TAKE = 40.0       # degrees: as a hand closes on a thing, the face points within this of it (Sam, 8 Dec: "does
 #                        not change where he is looking to adapt to that item's position": that take was 75). 40, not
@@ -1060,31 +1059,6 @@ def seen_through(r, frame, items):
     return out
 
 
-def item_faults(r):
-    """[(what, who, detail)]: two products in one hand; a product in a hand that is still on its shelf."""
-    out = []
-    shelf = {(it['kind'], it['var']) for it in r.items if it.get('where') == 'shelf'}
-    for who, P in r.people.items():
-        held = {}
-        lens = float(r.cam['lens'])
-        for it in r.items:
-            if it.get('where') != 'person' or it.get('who') != who:
-                continue
-            bx = ((it['box'][0] + it['box'][2]) / 2, (it['box'][1] + it['box'][3]) / 2)
-            near = HELD_M * lens / P['cd']
-            for sd, w in P.get('wrists', {}).items():
-                if math.hypot(bx[0] - w[0], bx[1] - w[1]) < near:
-                    held.setdefault(sd, []).append(it)
-                    break
-        for sd, its in held.items():
-            if len(its) > 1:
-                out.append(('two at once', who, f"hand{sd} holds {len(its)} {its[0]['kind']}s drawn over each other"))
-            for it in its:
-                if (it['kind'], it['var']) in shelf:
-                    out.append(('still on the shelf', who, f"the {it['kind']} in hand{sd} is still drawn on the shelf"))
-    return out
-
-
 def gaze(P):
     """(the head's centre, the unit way the face points) in the camera's metres, from the head as DRAWN: its own turn
     (the face's head_yaw, not the body's), the trunk's lean, the nod (views' NOD_DEG a unit), the tip and the eyes'
@@ -1119,150 +1093,6 @@ def hand_at(P, sd):
     return None
 
 
-def looking(r):
-    """{who: (angle between the face's way and the reaching hand, side)} for a person reaching this frame. Reaching
-    (chat 14: 'the arm 82% straight' ran on 6 frames of 80): the hand is out in front of the body by more than
-    REACH_FWD of the arm's length, and above the hips."""
-    out = {}
-    for who, P in r.people.items():
-        sol = {s.part: s for s in P.get('solids', [])}
-        if 'head' not in sol:
-            continue
-        a = math.radians(P['yaw'])
-        fwd = np.array((math.sin(a), 0.0, -math.cos(a)))
-        best = None
-        for sd in 'LR':
-            if 'arm' + sd not in sol or 'hand' + sd not in sol:
-                continue
-            sh, el, wr = sol['arm' + sd].a, sol['arm' + sd].b, sol['forearm' + sd].b
-            full = np.linalg.norm(el - sh) + np.linalg.norm(wr - el)
-            if full < 1e-6 or (wr - sh) @ fwd < REACH_FWD * full or wr[1] < sh[1] - 0.45:
-                continue                                    # not reaching (or a hand hanging low by the hips)
-            ang = angle_to(P, wr)
-            if ang is not None and (best is None or ang > best[0]):
-                best = (round(ang, 1), sd)
-        if best:
-            out[who] = best
-    return out
-
-
-def snapshot(r, frame, items):
-    """What the item checks need from one frame, kept small: who holds what in which hand (with its box and the hand's
-    point), every shelf and loose product's box, each person's head and gaze, the people's paint at phone size."""
-    held = {}
-    lens = float(r.cam['lens']) if r.cam else 1000.0
-    for it in r.items:
-        if it.get('where') != 'person':
-            continue
-        P = r.people.get(it.get('who'))
-        if P is None:
-            continue
-        bx = ((it['box'][0] + it['box'][2]) / 2, (it['box'][1] + it['box'][3]) / 2)
-        near = HELD_M * lens / P['cd']
-        sd = min(P.get('wrists', {}).items(), key=lambda kv: math.hypot(bx[0] - kv[1][0], bx[1] - kv[1][1]),
-                 default=(None, None))[0]
-        if sd is not None and math.hypot(bx[0] - P['wrists'][sd][0], bx[1] - P['wrists'][sd][1]) >= near:
-            sd = 'bag'                                     # in his keeping but not at a hand: a bag, a pocket
-        held[(it['who'], it['kind'], it['var'])] = dict(hand=sd, box=it['box'], kind=it['kind'])
-    placed = {}
-    for it in r.items:
-        if it.get('where') in ('shelf', 'loose'):
-            placed[(it.get('piece'), it.get('slot'), it['kind'], it['var'])] = it['box']
-    heads = {}
-    for who, P in r.people.items():               # only what gaze() and hand_at() read (a pose holds drawing code)
-        heads[who] = dict(P={k: P[k] for k in ('solids', 'yaw', 'face', 'lean') if k in P})
-    return dict(held=held, placed=placed, heads=heads, ppl=_people_phone(items, frame.shape), frame=_phone(frame),
-                k=PHONE_W / frame.shape[1], cam=repr(sorted((r.cam or {}).items())))
-
-
-def _people_phone(items, shape):
-    """Where any person's paint is, at phone size (a 1080 film seen PHONE_W wide): a mask."""
-    from PIL import Image
-    h, w = shape[:2]
-    m = np.zeros((h, w), bool)
-    for it in items:
-        if it.get('kind') != 'person' or 'mask' not in it:
-            continue
-        k, b = it['k'], it['box']
-        mk = it['mask']
-        big = np.asarray(Image.fromarray((mk * 255).astype('uint8')).resize(
-            (max(1, int(round(mk.shape[1] * k))), max(1, int(round(mk.shape[0] * k)))), Image.NEAREST)) > 0
-        x0, y0 = int(round(b[0] * k)), int(round(b[1] * k))
-        x1, y1 = min(w, x0 + big.shape[1]), min(h, y0 + big.shape[0])
-        if x1 > x0 and y1 > y0:
-            m[y0:y1, x0:x1] |= big[:y1 - y0, :x1 - x0]
-    return _phone(m.astype('uint8') * 255) > 0
-
-
-def _phone(a):
-    from PIL import Image
-    im = Image.fromarray(a)
-    ph = PHONE_W / im.size[0]
-    return np.asarray(im.resize((PHONE_W, int(round(im.size[1] * ph))), Image.BOX), np.int16)
-
-
-def events(snaps):
-    """Every take, put, appear and vanish in the span, from the item record (no film lists its grabs): [dict(t, does,
-    who, hand, kind, box (where it came from or went, screen px), at (the frame's time))]."""
-    out = []
-    ts = sorted(snaps)
-    for t_prev, t in zip(ts, ts[1:]):
-        a, b = snaps[t_prev], snaps[t]
-        if a.get('cam') != b.get('cam'):          # a cut to another camera: everything changes, nothing happened
-            continue                              # (Coplifting chat 15: a sandwich taken while the other camera was
-            #                                       on screen read as 'taken looking away' on the cut back)
-        gone = {k: v for k, v in a['placed'].items() if k not in b['placed']}
-        new = {k: v for k, v in b['placed'].items() if k not in a['placed']}
-        took = [k for k in b['held'] if k not in a['held'] and b['held'][k]['hand'] != 'bag']
-        put = [k for k in a['held'] if a['held'][k]['hand'] != 'bag' and
-               (k not in b['held'] or b['held'][k]['hand'] == 'bag')]
-        used = set()
-        for k in took:
-            who, kind, var = k
-            src = [g for g in gone if g[2] == kind and g not in used]
-            hb = b['held'][k]['box']
-            hc = ((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2)
-            box = None
-            if src:
-                g = min(src, key=lambda g: math.hypot((gone[g][0] + gone[g][2]) / 2 - hc[0],
-                                                      (gone[g][1] + gone[g][3]) / 2 - hc[1]))
-                used.add(g)
-                box = gone[g]
-            out.append(dict(t=t, does='takes', who=who, hand=b['held'][k]['hand'], kind=kind, box=box or hb,
-                            from_shelf=box is not None, prev=t_prev))
-        for k in put:
-            who, kind, var = k
-            out.append(dict(t=t, does='puts', who=who, hand=a['held'][k]['hand'], kind=kind, box=a['held'][k]['box'],
-                            prev=t_prev))
-        for g, bx in gone.items():
-            if g not in used:
-                out.append(dict(t=t, does='vanishes', who=None, hand=None, kind=g[2], box=bx, prev=t_prev))
-        for g, bx in new.items():
-            out.append(dict(t=t, does='appears', who=None, hand=None, kind=g[2], box=bx, prev=t_prev))
-    return out
-
-
-def phone_change(snaps, ev, fps):
-    """How many dots change at phone size where the event happens (clear of anyone), from a beat before it to
-    SETTLE s after: the thing must visibly go or come, and stay so."""
-    ts = sorted(snaps)
-    t_a = ev['prev']
-    t_b = min(ts, key=lambda q: abs(q - (ev['t'] + SETTLE)))
-    A, B = snaps[t_a]['frame'], snaps[t_b]['frame']
-    k = snaps[t_a]['k']
-    x0, y0, x1, y1 = ev['box']
-    pad = PHONE_PAD
-    bx = (max(0, int(x0 * k) - pad), max(0, int(y0 * k) - pad), int(math.ceil(x1 * k)) + pad,
-          int(math.ceil(y1 * k)) + pad)
-    win = np.zeros(A.shape[:2], bool)
-    win[bx[1]:bx[3], bx[0]:bx[2]] = True
-    ppl = snaps[t_a]['ppl'] | snaps[t_b]['ppl']
-    diff = np.abs(A - B).max(-1) > CHANGE
-    if ev['does'] == 'puts':                       # into a bag he carries: his own paint moves there anyway, so the
-        return int((bx[2] - bx[0] - 2 * pad) * (bx[3] - bx[1] - 2 * pad)), 0   # thing itself must be big enough to see
-    return int((diff & win & ~ppl).sum()), int((win & ppl).sum())
-
-
 # ---------------------------------------------------------------------------------------------- the run
 def _runs(rows, dt):
     """[(t0, t1, key, worst, t_at_worst, extra, frames)] from per-frame rows (t, key, value, extra): runs of one key."""
@@ -1286,80 +1116,10 @@ def _runs(rows, dt):
     return sorted(res, key=lambda q: (q[0], str(q[2])))
 
 
-LAYER_GAP = 0.15       # m: two parts this much apart in depth have a clear front and back (closer: no call)
-
-
-def _seg_dist(p, a, b):
-    ab = b - a
-    u = 0.0 if not ab.any() else float(np.clip((p - a) @ ab / (ab @ ab), 0.0, 1.0))
-    return float(np.linalg.norm(p - (a + ab * u)))
-
-
 FLAT_ORDER = 60        # dots of a nearer flat part that a further one covers
 
 
-def _flat_order(frame, items, a, b):
-    """[(far who, far part, near who, near part, xy)] for two flat people: dots drawn for a part plainly nearer the lens where the picture shows the further one's paint."""
-    A, B = ([it for it in items if it.get('owner') == w and it.get('kind') == 'person' and it.get('rng')] for w in (a, b))
-    out, z = [], frame.shape[1] / 1080.0
-    for p in A:
-        for q in B:
-            n, f = (p, q) if p['rng'][1] < q['rng'][0] else (q, p) if q['rng'][1] < p['rng'][0] else (None, None)
-            if n is None or n['k'] != f['k']:
-                continue
-            x0, y0, x1, y1 = max(n['box'][0], f['box'][0]), max(n['box'][1], f['box'][1]), min(n['box'][2], f['box'][2]), min(n['box'][3], f['box'][3])
-            if x1 <= x0 or y1 <= y0:
-                continue
-            cut = lambda it, w: it[w][y0 - it['box'][1]:y1 - it['box'][1], x0 - it['box'][0]:x1 - it['box'][0]]
-            ys, xs = np.nonzero(cut(n, 'mask') & cut(f, 'mask'))
-            if len(ys) < FLAT_ORDER:
-                continue
-            k = n['k'] * z
-            show = frame[np.minimum(((ys + y0 + .5) * k).astype(int), frame.shape[0] - 1), np.minimum(((xs + x0 + .5) * k).astype(int), frame.shape[1] - 1)].astype(int)
-            off = lambda it: np.abs(cut(it, 'px')[ys, xs][:, :3].astype(int) - show).max(1)
-            bad = (off(f) <= 12) & (off(n) > 40)
-            if bad.sum() >= FLAT_ORDER:
-                fw, nw = (b, a) if n is p else (a, b)
-                out.append((fw, f['name'][len(fw) + 1:], nw, n['name'][len(nw) + 1:], (float((xs[bad].mean() + x0) * n['k']), float((ys[bad].mean() + y0) * n['k']))))
-    return out
-
-
-def layered(r, frame, items):
-    """[(far who, far part, near who, near part, xy)]: rule 102 (who is in front of whom). Where a part of one
-    person lies on screen over a part of another, and the two stand clearly apart in depth (LAYER_GAP), the nearer
-    one's paint must be what shows at the nearer part's middle. A fault is the further one's paint showing there and
-    the nearer one's not (when both or neither match, the colours cannot tell: no call)."""
-    out, seen = [], set()
-    names = sorted(r.people)
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            if r.people[a].get('flat') and r.people[b].get('flat'):      # both have their own drawn dots and distances: judged on those, not on stand-in limbs
-                out += _flat_order(frame, items, a, b)
-                continue
-            for sa in r.people[a].get('solids', []):
-                for sb in r.people[b].get('solids', []):
-                    if sa.part.startswith(('foot', 'shin')) or sb.part.startswith(('foot', 'shin')):
-                        continue
-                    (nw, ns), (fw, fs) = ((a, sa), (b, sb)) if sa.centre[2] < sb.centre[2] else ((b, sb), (a, sa))
-                    if fs.centre[2] - ns.centre[2] < LAYER_GAP or (fw, fs.part, nw, ns.part) in seen:
-                        continue
-                    xy, fa, fb = _screen(r, ns.centre), _screen(r, fs.a), _screen(r, fs.b)
-                    if xy is None or fa is None or fb is None:
-                        continue
-                    rad = fs.r * float(r.cam['lens']) / max(fs.centre[2], 0.05)
-                    if _seg_dist(np.array(xy), np.array(fa), np.array(fb)) > rad * 0.8:
-                        continue                           # they do not cross on screen there
-                    dots = limb_dots(r, items, nw, ns, ns.centre)    # where the drawing really put the nearer part (the
-                    if dots:                                          # solid's middle can sit off its drawn limb: a false call)
-                        mid = np.mean(np.array(dots, float)[:, :2], 0)       # (a bent arm's middle is in its crook, off the arm: the drawn dot nearest it; Dumbsday's Steve and Gambit, 24 Dec)
-                        xy = tuple(float(v) for v in min(dots, key=lambda d: (d[0] - mid[0]) ** 2 + (d[1] - mid[1]) ** 2)[:2])
-                    if _shows(items, frame, fw, xy) and not _shows(items, frame, nw, xy):
-                        seen.add((fw, fs.part, nw, ns.part))
-                        out.append((fw, fs.part, nw, ns.part, xy))
-    return out
-
-
-CHECKS = ('THROUGH', 'SEEN', 'ITEMS', 'LOOK', 'SIZE', 'LAYER', 'OWN')
+CHECKS = ('THROUGH', 'SEEN', 'OWN')   # ITEMS, LOOK, SIZE, LAYER taken out 24 Dec (Sam): no real catch on record
 
 
 def _frame(args):
@@ -1368,11 +1128,10 @@ def _frame(args):
     film = sys.modules.get(film_name) or importlib.import_module(film_name)
     _one_size()                                     # a worker started afresh draws at the room's size too
     r, fr, items = measure(film, t)
-    res = dict(t=t, blind=list(r.blind), rows={c: [] for c in CHECKS}, ran={c: 0 for c in CHECKS}, snap=None)
+    res = dict(t=t, blind=list(r.blind), rows={c: [] for c in CHECKS}, ran={c: 0 for c in CHECKS})
     if r.cam is None:
         return res
     rows, ran = res['rows'], res['ran']
-    res['snap'] = snapshot(r, fr, items)
     if r.people:
         ran['THROUGH'] = ran['SEEN'] = 1
         res['slack'] = {w: P['slack'] for w, P in r.people.items() if P.get('slack') is not None}
@@ -1394,19 +1153,6 @@ def _frame(args):
             rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
         for who, part, thing, xy in seen_through(r, fr, items):
             rows['SEEN'].append((t, (who, part, thing), 1, xy))
-        if len(r.people) > 1:
-            ran['LAYER'] = 1
-            for fw, fp, nw, np_, xy in layered(r, fr, items):
-                rows['LAYER'].append((t, (fw, fp, nw, np_), 1, xy))
-        for who, (ang, sd) in looking(r).items():
-            ran['LOOK'] += 1
-            if ang > EYES:
-                hand = hand_at(r.people[who], sd)
-                rows['LOOK'].append((t, (who, sd, 'reach'), ang, _screen(r, hand) if hand is not None else None))
-    if any(it.get('where') == 'person' for it in r.items):
-        ran['ITEMS'] = 1
-        for what, who, detail in item_faults(r):
-            rows['ITEMS'].append((t, (what, who, detail), 1, None))
     return res
 
 
@@ -1466,7 +1212,7 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
         res = [_frame_kept(a) for a in args]
     rows = {c: [] for c in CHECKS}
     ran = {c: 0 for c in CHECKS}
-    blind, snaps = set(), {}
+    blind = set()
     hidden = 0
     slack = {}
     for q in res:
@@ -1477,10 +1223,6 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
         for c in CHECKS:
             rows[c] += q['rows'][c]
             ran[c] += q['ran'][c]
-        if q['snap'] is not None:
-            snaps[q['t']] = q['snap']
-    evs = events(snaps)
-    ts = sorted(snaps)
     import clipcheck as C
     for q0, q1 in zip(res, res[1:]):                # an arm across his own body that changes side of it between two pictures went through him
         if q1['t'] - q0['t'] > SWITCH_DT or C._shot(film, q0['t']) != C._shot(film, q1['t']):
@@ -1490,72 +1232,29 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
                 if sd in a and a[sd] != side:
                     rows['OWN'].append((q1['t'], (w, 'arm' + sd, f'{a[sd]} to {side}'), 1, None))
     unmeasured = sorted({x for q in res for x in q.get('unmeasured', ())})
-    for ev in evs:                                  # every take: the face turns to the thing as the hand closes on it
-        ran['SIZE'] += 1
-        dots, hid = phone_change(snaps, ev, fps)
-        if dots < PHONE_NEED:
-            word = {'takes': 'takes', 'puts': 'puts away', 'appears': 'appears:', 'vanishes': 'vanishes:'}[ev['does']]
-            who = f"{ev['who']} " if ev['who'] else ''
-            rows['SIZE'].append((ev['t'], (who + word, ev['kind'], dots, hid), 1,
-                                 ((ev['box'][0] + ev['box'][2]) / 2, (ev['box'][1] + ev['box'][3]) / 2)))
-        if ev['does'] != 'takes' or ev['hand'] in (None, 'bag'):
-            continue
-        ran['LOOK'] += 1
-        win = [q for q in ts if ev['t'] - 0.25 <= q <= ev['t']]
-        angs = []
-        for q in win:
-            P = snaps[q]['heads'].get(ev['who'], {}).get('P')
-            hp = hand_at(P, ev['hand']) if P else None
-            if hp is not None:
-                a = angle_to(P, hp)
-                if a is not None:
-                    angs.append(a)
-        if angs and min(angs) > EYES_TAKE:
-            rows['LOOK'].append((ev['t'], (ev['who'], ev['hand'], 'take', ev['kind'], ev['t']), round(min(angs), 1),
-                                 ((ev['box'][0] + ev['box'][2]) / 2, (ev['box'][1] + ev['box'][3]) / 2)))
     dt = float(np.median(np.diff(times))) if len(times) > 1 else 1.0 / fps
     lines = []
     for chk in CHECKS:
         for a, b, key, worst, tw, xy, cnt in _runs(rows[chk], dt):
-            if chk == 'LOOK' and key[2] == 'reach' and b - a + dt < LOOK_FOR:
-                continue
             if chk == 'THROUGH':
                 who, part, thing = key
                 txt = f'{who} {part} into {thing} by {worst * 100:.0f} cm (worst at {tw:.2f} s)'
             elif chk == 'SEEN':
                 who, part, thing = key
                 txt = f'{who} {part} shows though {thing} stands between it and the camera'
-            elif chk == 'ITEMS':
-                txt = f'{key[1]}: {key[2]}'
-            elif chk == 'OWN':
+            else:                                    # OWN
                 txt = (f'{key[0]} {key[1]} is {worst * 100:.0f} cm inside their own chest (worst at {tw:.2f} s)' if key[2] == 'sunk' else
                        f'{key[0]} {key[1]} lies across their own body and jumps from {key[2]} it: it went through them')
-            elif chk == 'LAYER':
-                txt = f'{key[0]} {key[1]} is drawn over {key[2]} {key[3]}, who stands nearer the camera'
-            elif chk == 'SIZE':
-                txt = (f'{key[0]} a {key[1]}, but at phone size the place hardly changes ({key[2]} dots, {PHONE_NEED} '
-                       f'needed; {key[3]} dots of it hidden by people)')
-            elif key[2] == 'take':
-                txt = (f'{key[0]} takes a {key[3]} with hand{key[1]} while his face points {worst:.0f} degrees away '
-                       f'from it ({EYES_TAKE:.0f} at most)')
-            else:
-                txt = f'{key[0]} reaches with hand{key[1]} while his face points {worst:.0f} degrees away from it'
             lines.append(dict(t0=a, t1=b, check=chk, text=txt, at=tw, xy=xy))
     ran_lines = []
     for chk in CHECKS:
         k = ran[chk]
-        unit = 'events' if chk == 'SIZE' else 'frames'
         if k:
-            ran_lines.append(f'{chk}: RAN on {k} {unit}' + ('' if chk == 'SIZE' else f' of {len(times)}')
+            ran_lines.append(f'{chk}: RAN on {k} frames of {len(times)}'
                              + (f'; {hidden} touches hidden from the lens not listed (behind a body or a solid panel)'
                                 if chk == 'THROUGH' and hidden else ''))
         else:
-            why = {'ITEMS': 'nobody carries a product in this span',
-                   'LOOK': 'nobody reaches or takes anything in this span',
-                   'SIZE': 'nothing is taken, put, appears or vanishes in this span',
-                   'LAYER': 'fewer than two people placed in the room',
-                   'OWN': 'no flat 2D person placed in the room'}.get(
-                chk, 'no person could be placed in the room')
+            why = 'no flat 2D person placed in the room' if chk == 'OWN' else 'no person could be placed in the room'
             ran_lines.append(f'{chk}: DID NOT RUN ({why})')
     if unmeasured:
         ran_lines.append(f'THROUGH, left out: {", ".join(unmeasured)} (not box-shaped as drawn, or deeper than {DEEPEST} m: only who is in front is judged there)')
@@ -1580,8 +1279,6 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
                 f.write(f"  {ln['t0']:.2f}-{ln['t1']:.2f} s  {ln['check']:8s} {ln['text']}  [world-{i:02d}.jpg]\n")
             if not lines:
                 f.write('  nothing found\n')
-        with open(os.path.join(out, 'events.json'), 'w') as f:
-            json.dump([{k: v for k, v in e.items()} for e in evs], f, indent=0, default=float)
     return lines, ran_lines
 
 
