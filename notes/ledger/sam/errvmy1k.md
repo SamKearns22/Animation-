@@ -17,3 +17,6 @@ Any other waste information slowing down or confusing the project?
 ### 2026-12-24T22:11:07
 Do a 100% project audit searching for similar waste and disruption before I Y these
 
+### 2026-12-24T22:17:07
+YY and 3. Just delete
+

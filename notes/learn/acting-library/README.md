@@ -242,7 +242,7 @@ phone, both go back.
 
 Two cast heads front-on (DWP'd's work coach, a woman with a fringe; Huwbris's journalist, a man), face 480 px tall
 (close), 240 (medium), 100 (wide) on the 1080 x 1920 frame. Each number: the most any line moved, in frame dots;
-**10 is the least a viewer sees on a phone** (the project's move-size floor). Picture: out/face-parts-phone.png (each
+**10 is the least a viewer sees on a phone** (the project's move-size floor). Picture: out/face-parts-phone.jpg (each
 part at its "clear" setting, at phone size). Numbers: out/facerange.json. Tool: facerange.py.
 
 | part (setting) | woman close / medium / wide | man close / medium / wide | reads? (my look at phone size) |
@@ -278,7 +278,7 @@ part at its "clear" setting, at phone size). Numbers: out/facerange.json. Tool: 
 ## Face-part fixes, chat 2 (3 Dec): what changed and what each part reaches now
 
 Numbers: frame dots, close / medium / wide, woman then man (out/facerange.json, out/facerange.txt). Picture:
-out/face-parts-phone.png. Chat 2 found the tool measured on the double-size drawing (the drawing is made at twice the
+out/face-parts-phone.jpg. Chat 2 found the tool measured on the double-size drawing (the drawing is made at twice the
 frame and shrunk); chat 1 had halved by hand, so its table above stands. facerange.py now does it itself.
 
 | part (setting) | before | now | reads? (phone-size look) |
@@ -320,8 +320,8 @@ brows under her fringe wait for Sam (fix 4).
 
 ## Emotion sheet 1 (3 Dec, chat 2): smug, proud, bored, sad, irritated
 
-Settings: feelings.py (each row starts from a setting Sam passed where there is one). Sheets: out/feelings-close.png,
-out/feelings-medium.png, phone size, woman and man front-on, at rest then slight, clear, big, a real photo first
+Settings: feelings.py (each row starts from a setting Sam passed where there is one). Sheets: out/feelings-close.jpg,
+out/feelings-medium.jpg, phone size, woman and man front-on, at rest then slight, clear, big, a real photo first
 where one could be fetched (photos/CREDITS.md). Faces only: the body half of proud and bored comes with the gesture
 clips. Waiting for Sam's pass or fail on each.
 
@@ -556,7 +556,7 @@ shot), passes now (12.3, 12.5; the front's 12.6 to 12.9); the near smirk and the
 **My look:** phone size, both test heads: the smirk now reads as the cheek pushed up on the far side. Full size,
 ten more heads (stubble, a full beard, braids, long hair, a fair bob, Huw): clean. **Not drawn (Statement Two):** where
 hair hangs over the far cheek's edge (Protest Tiers' wife's bob) the swell is skipped, as hair would hide it; a beard
-that covers the cheek at the swell's peak the same. Picture: out/far-cheek-smirk9.png.
+that covers the cheek at the swell's peak the same. Picture: out/far-cheek-smirk9.jpg.
 
 ### Chat 9, second piece: side-on brows (worried and cross)
 **Found (facerange at 'side', medium shot, both heads, every part):** side on moves as much as front-on for every part
@@ -574,7 +574,7 @@ every face with its brow in view. **Not counted (Statement Two):** the woman wit
 goes under the fringe (hidden); the measure counts the vanishing, so her worried does not truly read yet. It waits on
 Sam's answer about her brows (over the fringe, or the fringe lifted). **Found, not fixed (older):** side on, Lucia's
 (Grand Theft Autism) brow runs back to her hairline at rest (too long round the side of the head); next piece.
-Picture: out/side-brows9.png (browsheet.py).
+Picture: out/side-brows9.jpg (browsheet.py).
 
 ### Chat 9: Sam's answers (4 Dec)
 The Patriot's lids: "Looks good as it is" (no change). The woman's brows: "A fringe would cover the brows if they go
@@ -598,7 +598,7 @@ shrug, point, hand to chest and nod, at two times each; the rows compare equal. 
 **Lucia's side-on brow (found in chat 9):** the outer end sat at the very edge of the head (90 degrees round the
 ring), 1.5 eye widths behind her eye (the man's: 0.45). turnhead.SIDE_END caps a side-on brow's outer end at 58
 degrees (the man's 57, the woman's under her fringe: both drawn as before). Her brow now ends over the back of the eye
-like his; worried and cross slant on it as on the others (out/lucia-side-brows10.png: rest, worried, cross; Lucia,
+like his; worried and cross slant on it as on the others (out/lucia-side-brows10.jpg: rest, worried, cross; Lucia,
 the man, the woman). **Kit test side_brow_stops_at_the_temple:** fails on the old drawing (1.50), passes now.
 **Not done:** the coach's first real use waits on DWP'd (job step 9); the full kit check (Sam: "at the end of the job").
 

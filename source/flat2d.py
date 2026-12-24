@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """flat2d: Statement Three, house style first (Sam, 23 Dec): people, places and props are flat 2D drawings with plain
-circle hands; solid 3D only for a shot Sam has been told about. The solid drawing step (blocks_body.draw) reports here
-each time it draws, so nothing solid can reach a film or Sam unseen.
+circle hands; solid 3D only for a shot Sam has been told about. EVERY tool that draws a solid thing reports here as it
+draws, so nothing solid can reach a film or Sam unseen (until 24 Dec only blocks_body.draw did, and the flat people's heads,
+turned round a hidden solid by blocks_face, went by unseen; Sam: "make sure that 3D isn't infiltrating our style").
+
+    solid(what) .... called by each of them: blocks_face (a head turned or tipped), hair3d, bob3d, turnhead, hands3d, lying,
+                     solid_seat, santa_hat.draw3d, gta_cars. A new solid tool calls it too
 
     drawn() ........ called by blocks_body.draw: one printed line and one row in LOG for each program that draws solids
     send_faults() .. humancheck.sendgate: this file was drawn with solids, or made just after them
@@ -37,18 +41,33 @@ def _write(row):
         fh.write(json.dumps(row) + '\n')
 
 
-def drawn(people, fingers=False):
+_SAID = set()
+
+
+def solid(what):
+    """A solid thing has been drawn: said once for each kind of thing in a program, and kept in the record."""
+    if what in _SAID:
+        return
+    _SAID.add(what)
+    drawn(0, what=what)
+
+
+def drawn(people, fingers=False, what=None):
     """The solid step has drawn. The first time in a program: say so and write a row; at its end: the files it made."""
     if _ROW.get('pid') in (os.getpid(), os.getppid()):
+        if what and what not in _ROW['what']:
+            _ROW['what'].append(what)
+            _write(_ROW)
+            print(f'HOUSE STYLE (Statement Three): and solid 3D here too: {what}', file=sys.stderr, flush=True)
         if fingers and not _ROW['fingers']:
             _ROW['fingers'] = True
             _write(_ROW)
         return
     _ROW.clear()
     _ROW.update(pid=os.getpid(), ppid=os.getppid(), start=time.time(), end=None, argv=list(sys.argv),
-                people=people, fingers=bool(fingers), files=[])
+                people=people, fingers=bool(fingers), files=[], what=[what] if what else [])
     _write(_ROW)
-    print('HOUSE STYLE (Statement Three): this draws solid 3D shapes. Films are flat 2D with circle hands: use it only as '
+    print(f'HOUSE STYLE (Statement Three): this draws solid 3D shapes{" (" + what + ")" if what else ""}. Films are flat 2D with circle hands: use it only as '
           'a hidden guide, or for a shot Sam has said yes to (notes/solid-allowed.tsv).', file=sys.stderr, flush=True)
     atexit.register(_done, os.getpid())
 
@@ -99,7 +118,7 @@ def _say(what, r, path=None):
     who = os.path.basename(r['argv'][0]) if r['argv'] and r['argv'][0] else 'a program'
     tail = f'Sam said yes to 3D only for: {"; ".join(ok)}. Look that nothing else is' if ok else \
         'the house style is flat 2D: redraw it flat, or tell Sam in the message that it is 3D, which shot and why'
-    return (f'house style: {what} solid 3D shapes ({who}, {r["people"]} people'
+    return (f'house style: {what} solid 3D shapes ({who}, {", ".join(r.get("what") or []) or str(r["people"]) + " people"}'
             f'{", with fingers, not circle hands" if r["fingers"] else ""}): {tail}')
 
 

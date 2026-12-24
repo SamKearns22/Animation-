@@ -7,12 +7,12 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **House of Commons** (Sam, 18 Dec): its own chats. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
+- **R24. Falling, to the best quality we can** (Sam's Y to start, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. Research, a plan and a price to Sam before anything is built. notes/falling-job.md.
+- **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
+
 ## Waiting for Sam to say go
-- **R24. Falling, to the best quality we can** (Sam, 23 Dec: "falling might have to be its own build chat ... research it and analyse how we can do it to best quality"). Opus, high. Research, then a price to Sam before building. The full entry: the archive page, "R24".
 - **The whole head turns in a head shake** (Sam's 2 = 1, 17 Dec): was waiting on the half-turn heads, done 17 Dec. First check what the flat heads (blocks_face) already do. Archive page, "Uncanny guards".
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
-- **R23. Smooth the old run** (Sam, 18 Dec). The flat people run on recorded moves, so it may no longer be needed: ask before doing it.
-- **R1. Body shapes** (Sam, 23 Nov: "maybe 6 for male and female"). The human body kit has the builds (notes/body-kit.md): ask Sam whether that closes it.
 
 ## Small and owed
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
@@ -26,3 +26,5 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **Clear out what the project no longer uses** (Sam's YY, 24 Dec): items 1 to 4 DONE 24 Dec; three questions wait for his answers. `notes/clear-out-job.md`.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **The rules built into the tools, and the short guides:** both DONE 24 Dec; their proof is the first new film. If it gets a note an old page would have prevented: `notes/archive/trim-guides-job.md` says how to find the lost line and put it back.
+- **Closed 24 Dec (Sam's Y): R1 body shapes, R23 smooth the old run.**
+- **3D kept out of the kits** (Sam, 24 Dec): DONE 24 Dec, notes/flat-audit-24-dec.md. Left over, only if Sam asks: Cyclops's visor, Reed's grey streak and moustache and Gambit's headband from the side (Dumbsday is finished).

@@ -168,6 +168,7 @@ def solid_points(bounce=0.0):
 def draw3d(img, cam, f, bounce=0.0, cut=None):
     """The solid hat on a tipped head f (turnhead.TurnFace), drawn on img through cam (the head's frame); `cut` the
     person's solid haircut (hair3d), which with the skull hides what of the hat is behind the head."""
+    __import__('flat2d').solid('a 3D hat')                # Statement Three: said out loud, never by accident
     import cv2
     from PIL import Image
     RED, DARK = (205, 28, 40), (110, 10, 20)
