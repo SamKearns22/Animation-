@@ -30,17 +30,18 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 
 ## 5. Hands and props
 - Every hand is a plain circle; grips are implied. No finger gestures: use the whole arm or a prop.
-- **Holding:** the upper arm hangs, the forearm comes forward. A thing shown to us across the palm (a phone screen, a badge) goes over the hand; a thing gripped with the fingers on our side (a glass, a handle, a fan of cards) has the hand over it. Never behind the head or back. One prop a hand.
+- **Holding:** the upper arm hangs, the forearm comes forward. A thing shown to us across the palm (a phone screen, a badge) goes over the hand; a thing gripped with the fingers on our side (a glass, a handle, a fan of cards) has the hand over it. Never behind the head or back. One prop a hand, and the prop turns to suit the arm, never the wrist.
 - A hat or helmet is fitted to the head as drawn. Badges and bands are part of the garment, under the arms.
 
 ## 6. Movement in numbers (12 drawings a second)
 - **Walking:** contact, down, passing, up. A stroll 1.5 steps a second, a natural walk 2, brisk 3, a run 4, a sprint 6. Feet never slide. In a run both feet leave the ground, elbows at right angles, the opposite arm forward with each leg; running at us, knees low and fists in front of the chest.
 - **Before, main, hold, settle:** a small opposite move first (about a sixth of a second), the move 0.3 s, held long enough to read, a small overshoot back. One part leads, the rest a drawing or two later. No two people, or two arms, in step.
+- **A walk has a character:** an angry one puts the foot down fast; a sneak leans back as the foot reaches and forward as it takes the weight. **So does standing:** arms folded is closed, hands in pockets casual, hands behind the back formal, slumped weary, chest out with hands on hips sure of himself.
 - **Turning:** swap view by view, a half turn in 4 to 6 drawings: eyes, head, body, small steps round.
 - **A blow:** wind up, one or two drawings to land, a held impact, the follow-through. One clear blow beats flailing. The body goes the way it was pushed, on the drawing after the hit, sized to the blow.
 - **A fall** comes in stages (knees, hips, shoulder, head) and never slows until it lands. A body on the floor is 1.8 m long: plan the space first.
 - **Gestures** land on the stressed word. Politicians: the open palm, the chop, the point, the hand on the heart, the shrug.
-- **Mouths** take their shapes from how the word sounds, a drawing early, shut in the pauses.
+- **Mouths** take their shapes from how the word sounds, a drawing early, shut in the pauses. A letter being typed or thought is heard, not spoken: the mouth stays still.
 - **What hangs** (a tie, hair, a lanyard) follows a beat behind, swings past and settles.
 - **A car:** near leg first, the head ducks, a hand on the frame; driving, small steering moves and the body swaying with the turns. The wheel stands nearly upright, facing the driver.
 - **Riding** (`source/mounts.py`, side on only, an old plain drawing): sits at the walk and canter, rises at the trot, up off the saddle at the gallop.

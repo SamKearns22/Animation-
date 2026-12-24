@@ -1,7 +1,8 @@
 # From the brief to the final: what each stage needs
 
 ## Stage 1: the brief (one message of questions, each with a recommended answer)
-- **Length:** Sam speaks 3.0-3.6 words a second; estimate it from the script and say plainly if it will run long.
+- **Length:** Sam speaks 3.0-3.6 words a second; estimate it from the script and say plainly if it will run long; judge it on the first animatic with his real voice.
+- **The feeling:** what the film must make people feel, and what would ruin it; the moments to linger on (they need more time than first planned).
 - **Places:** the everyday things each would have and where they sit; which shots are reverse angles; anything seen in more than one shot (a vehicle, a chair) and its size beside its people.
 - **Cast:** each person's age, build, skin, hair, clothes and what they are doing in every shot, background people too; anyone lying, seated or walking.
 - **Real groups and places:** check sources before drawing, and say what was checked.

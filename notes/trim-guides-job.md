@@ -27,6 +27,13 @@ Cost: aim under 3% of a week.
 - **DONE 24 Dec** (session_01J1JB7ZjivH65KPERrVMY1K). `guides/*.md` with CLAUDE.md: 81,802 words to about 18,600.
 - **CLAUDE.md and the rulebook** went in on Sam's Y, 24 Dec ("Y. 100% confident this will work and not compromise quality?"; answered no, not 100%). His question led to a rule-by-rule comparison first: about twenty small details the short
   versions had dropped were put back (25 degrees for front on, the ways a chain of chats may stop, what is saved online waits for its checks ...). The old pages, whole: `notes/archive/claude-md-to-24-dec.txt`, `notes/archive/rulebook-to-24-dec.md`.
+- **Verified on Sam's ask, 24 Dec ("Verify your 'what can go wrong' theories").**
+  1. *A lesson lost from the other guides:* true, about twenty small ones. Every old sentence was set beside the new pages by its words, the 414 with no near match read by eye; put back: silence before a hit, a too-small detail reads as a glitch, an invented face
+     that looks like a politician, a walk's character, what an ambulance holds, never cut frames to shorten, and so on. The rest were sources, dead tools, the old solid people, or said elsewhere. None was a rule with a number.
+  2. *The new pages send a chat wrong:* tried by making a 7-second film from them alone in a throwaway copy (two people, a ready living room, a ready street, a mug, a walk, a nod, three feelings, a kneel): plan, kit list, cast sheet, stills, check, render, finish: all ran, in the house style.
+     All 52 commands and flags the pages name exist. Three faults met, all mended: the pages no longer said to start the notes from the form (mine); a person's mark was explained as metres from the camera when it is the place's own plan (older; he stood off the picture and `faults` said only
+     NOT MEASURED: it now says NOT IN THE PICTURE); the ready living room's own coffee table was called a fault and stopped the film's check (older; `physical.sized`).
+  Not tried: a crowd, a fight, Sam's real recordings, a full-size final, the critique, a notes round on a film he has seen.
 - **If the first new film gets a note an old page would have prevented:** find the line in those two pages, or `git show 2790ec4:guides/NAME.md`, and put it back in the page that stage reads.
 - **What a chat reads now, in words** (before, now; about): planning 27,600 / 7,000; building 10,300 / 4,100; notes round 5,500 / 3,100; animatic 6,100 / 3,200; final 5,700 / 3,100.
 - **Which sections chats opened** (780 chats, `notes/ledger/*.json`): job-packs 304 chats, rulebook 190, catalogue 119, satire 79; reference-pack 4, best-practice 7, methods and pose-gallery 14 each, nearly all word searches.
@@ -57,5 +64,6 @@ words are now in `guides/satire.md` and `guides/figure-rig.md`, where a chat rea
 **Added:** nothing new; no check, no rule.
 
 ## Left for others
+- A film's `check` still asks Sam about adding "a faint bed of room sound" under a silence; he ended room tone on 10 Dec. Its words want changing (`QUESTION FOR SAM`).
 - `kitfilm.py lookups` still starts the old face tool (`facepick.py --satire`) for a real person; new films use traced heads. Its line in a film's notes can be ignored.
 - Comments in drawing code still name pages that are gone (`moves.py`, `views.py`, `posegallery.py`, `dumbsday_v2.py`): left alone, because a changed drawing file makes kept pictures be drawn again. `# BUILT-IN` tags name kit tests that are gone.
