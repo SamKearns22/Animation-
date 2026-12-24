@@ -18,6 +18,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
 """
 import math
+import sys
 
 import cv2
 import numpy as np
@@ -262,6 +263,7 @@ def track(who, F, cam=0., view=None):
             for a in range(i, j):
                 _lay_hand(out[a], sd, q[a - i])
             i = j
+    _sides(out)
     _sway(out)
     if out and out[0]['s'].get('cloth'):                                # someone whose cloth is his own (Doom's cloak)
         out[0]['s']['cloth'](out)
@@ -356,6 +358,29 @@ class Sheet:
         self.px, self.at = px * ss, np.asarray(at, float)
         self.im = np.full((self.H, self.W, 3), bg, np.uint8) if not isinstance(bg, np.ndarray) else cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
         self.lw = max(line * PEN * self.px, .8 * ss)                    # never so fine that it breaks up when people are small
+
+    lab = None                                                          # follow(): which part of a person painted each finished dot (flatsolid.py)
+
+    def follow(self):
+        self._was = np.ascontiguousarray(self.im[self.ss::2 * self.ss, self.ss::2 * self.ss])       # every second finished dot is enough, four times as fast
+        self.lab, self.names = np.zeros(self._was.shape[:2], np.uint8), []
+
+    def labels(self):
+        """lab for every finished dot."""
+        h, w = self.H // self.ss, self.W // self.ss
+        a = np.repeat(np.repeat(self.lab, 2, 0), 2, 1)
+        return np.pad(a, ((0, max(0, h - a.shape[0])), (0, max(0, w - a.shape[1]))), mode='edge')[:h, :w]
+
+    def did(self, name):
+        """Everything painted since the last call belongs to `name` ('body', 'legs', 'armL', 'head' ...). Nothing at all unless follow() was called."""
+        if self.lab is None:
+            return
+        now = np.ascontiguousarray(self.im[self.ss::2 * self.ss, self.ss::2 * self.ss])
+        ch = cv2.inRange(cv2.absdiff(now, self._was), (0, 0, 0), (0, 0, 0)) == 0
+        if name not in self.names:
+            self.names.append(name)
+        self.lab[ch] = self.names.index(name) + 1
+        self._was[ch] = now[ch]
 
     def pt(self, p):
         p = np.asarray(p, float)
@@ -1777,10 +1802,75 @@ def _hair_over(S, G, lay, *arms):
         S.im[m > 0] = was[m > 0]
 
 
+def _sides(out):
+    """Over a move, an arm goes from in front of the body to behind it (or back) only where little of it lies over the body, never in the middle of the back: a hand on his back vanished from one picture to
+    the next in 45 of 60 recorded moves seen from behind (clipping job, 24 Dec). A change that lasts under a sixth of a second is not made at all."""
+    if len(out) < 3 or any(g['view'] != out[0]['view'] or g['side'] for g in out):
+        return
+    import flatsolid as FS
+    raw = [arms_behind(g) for g in out]
+    now = [dict() for _ in out]
+    for sd in 'LR':
+        b = np.array([sd in q for q in raw])
+        if any(g.get('arm', {}).get(sd) for g in out) or b.all() or not b.any():
+            for q, v in zip(now, b):
+                q[sd] = bool(v)
+            continue
+        ov = np.array([FS.lies_over(g, sd) for g in out])
+        cut = [0] + list(np.nonzero(np.diff(b.astype(int)))[0] + 1) + [len(b)]
+        runs = [[cut[i], cut[i + 1], bool(b[cut[i]])] for i in range(len(cut) - 1)]
+        i = 0
+        while len(runs) > 1 and i < len(runs):                       # the short ones go, unless the arm is clear of him all through
+            if runs[i][1] - runs[i][0] < 4 and ov[runs[i][0]:runs[i][1]].max() > .15:
+                a = runs.pop(i)
+                if i and i < len(runs):
+                    runs[i - 1][1] = runs[i][1]
+                    runs.pop(i)
+                elif i:
+                    runs[i - 1][1] = a[1]
+                else:
+                    runs[0][0] = a[0]
+                i = 0
+            else:
+                i += 1
+        for x, y in zip(runs, runs[1:]):                             # the change moves to the picture, up to a third of a second away, where the arm lies least over him
+            lo, hi = max(x[0] + 1, x[1] - 8), min(y[1] - 1, x[1] + 8)
+            if hi >= lo:
+                w = ov[lo - 1:hi] + ov[lo:hi + 1] + .004 * abs(np.arange(lo, hi + 1) - x[1])
+                x[1] = y[0] = lo + int(np.argmin(w))
+        for a, z, v in runs:
+            for q in now[a:z]:
+                q[sd] = v
+    for g, q in zip(out, now):
+        g['sides'] = q
+
+
+def arms_behind(G):
+    """Which arms are drawn behind the body, front on or from behind."""
+    if G['side']:
+        return []
+    if 'sides' in G:                                               # settled over the whole move (_sides)
+        return [sd for sd in 'LR' if G['sides'][sd]]
+    across = lambda sd: abs((G['hand' + sd] - _on(G, .15)[0]) @ _on(G, .15)[1]) < (_w(G, .10)[0] - .03) * G['k']      # in front of his chest, so hidden from behind
+    return [sd for sd in 'LR' if (G['z' + sd] < -.12 if G['view'] == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
+
+
 def person(S, G):
-    """The whole person, back to front."""
+    """The whole person, back to front. Drawn by a film's own route (not blocks_people.draw), the clipping checks are handed them all the same (cover.side_door, 24 Dec)."""
+    c = sys.modules.get('cover')
+    mine = c is not None and S.lab is None and c.side_door(S, G)
+    try:
+        return _person(S, G)
+    finally:
+        if mine:
+            c.side_done(S, G)
+
+
+def _person(S, G):
     if G['s'].get('draw'):                                          # someone drawn by his own file (Doom: blocks_dd_d)
-        return G['s']['draw'](S, G)
+        out = G['s']['draw'](S, G)
+        S.did('body')
+        return out
     v = G['view']
     a = VIEWS[v]
     B.told(G['who'], wrap(a + (G['p']['head'] or 0)), a, solid=False)    # rule 38's check reads every drawing
@@ -1788,65 +1878,89 @@ def person(S, G):
     lay = _head(S, G)
     if _kit(G['s'], 'behind'):
         _kit(G['s'], 'behind')(S, G)
+        S.did('body')
     if G['side']:
         far = 'L' if G['near'] == 'R' else 'R'
         G['torso'] = None
         _arm(S, G, far) if not G['s'].get('nofar') else None
+        S.did('arm' + far)
         _lining(S, G)
+        S.did('body')
         _legs(S, G, (far, G['near']))
+        S.did('legs')
         lay()
+        S.did('head')
         _torso(S, G)
         _skirted(S, G, True)
         _collar(S, G)
+        S.did('body')
         lay(True)
+        S.did('head')
         if G.get('before_arms'):
             G['before_arms'](S, G)
+            S.did('before')
         if G.get('round') and G['arm'][G['round']] == 'support':        # the far hand, under the elbow it holds up
             S.shape(S.disc(G['el' + G['near']] + np.array([.012 * G['face'], -.040]) * G['k'], B.hand_r(G['s']) * G['k']), B.face_of(G['s']).P['col']['skin'])
+            S.did('arm' + far)
         _arm(S, G, G['near'])
+        S.did('arm' + G['near'])
         if G.get('round') and G['arm'][G['round']] == 'fold_under':      # or on the upper arm, when they are folded
             q = G['el' + G['near']] + (G['sh' + G['near']] - G['el' + G['near']]) * .30 + np.array([.030 * G['face'], 0]) * G['k']
             S.shape(S.disc(q, B.hand_r(G['s']) * G['k'] * .96), B.face_of(G['s']).P['col']['skin'])
+            S.did('arm' + far)
         _hair_over(S, G, lay, G['near'])
+        S.did('head')
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
-    across = lambda sd: abs((G['hand' + sd] - _on(G, .15)[0]) @ _on(G, .15)[1]) < (_w(G, .10)[0] - .03) * G['k']      # in front of his chest, so hidden from behind
-    behind = [sd for sd in 'LR' if (G['z' + sd] < -.12 if v == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
+    behind = arms_behind(G)
     G['torso'] = None
     _lining(S, G)
+    S.did('body')
     for sd in behind:
         _arm(S, G, sd)
+        S.did('arm' + sd)
     _legs(S, G, order)
+    S.did('legs')
     lay()
+    S.did('head')
     _torso(S, G)
     _skirted(S, G, True)
     _collar(S, G)
+    S.did('body')
     caped = v == 'back' and G['s'].get('cape')
     if not caped:
         lay(True)
+        S.did('head')
     if G.get('before_arms'):                                       # a desk top or steering wheel, under the hands
         G['before_arms'](S, G)
+        S.did('before')
     for sd in behind:                                              # forearms out of sight behind the body: the shoulders and upper arms still belong to this side
         if sd in G.get('arm', ()) and not caped:
             was = S.im.copy()
             _arm(S, G, sd)
             up_ = S.disc(G['sh' + sd] + [0, -.004 * G['k']], .118 * G['k'])     # only the top of the sleeve, where it grows out of the shoulder; lower down the body's own side is in front
             if G['arm'][sd] not in ('fold_over', 'fold_under', 'support', 'behind'):
-                up_ = up_ & ~S.tube(np.linspace(G['el' + sd], G['hand' + sd], 12), np.full(12, .070 * G['k'] * (.3 + .7 * G['s']['limb'])))
+                up_ = up_ & ~S.tube(np.linspace(G['el' + sd], G['hand' + sd], 12), np.full(12, .070 * G['k'] * (.3 + .7 * G['s']['limb'])), end=True)
                 out_ = S.mask()
             else:
                 out_ = ~cv2.dilate(G['torso'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # beside the body the arm is the same arm
             S.im[(up_ | out_) == 0] = was[(up_ | out_) == 0]
+            S.did('arm' + sd)
     for sd in 'RL' if G.get('first') == 'R' else 'LR':
         if sd not in behind:
             _arm(S, G, sd)
+            S.did('arm' + sd)
     if not caped:
         _hair_over(S, G, lay, *[sd for sd in 'LR' if sd not in behind])
+        S.did('head')
     if caped:                                                      # seen from behind a cape hides the back and the arms beside it
         _cape(S, G)
+        S.did('body')
         lay(True)
+        S.did('head')
     if _kit(G['s'], 'over'):
         _kit(G['s'], 'over')(S, G)
+        S.did('body')
     return S
 
 

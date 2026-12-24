@@ -26,5 +26,5 @@ drawing) and the turned views disagree: fringe, both side curtains, length to th
    bobs (posted: their saved films stay as they are).
 Then carry on with DWP'd from notes/dwpd.md "Where things stand" items 2-4 (camera at the desk end on the shot
 board, the screen's acting check, the set). A separate chat builds the bare seated male lower body for the screen
-(notes/bare-seated-body-job.md) and another audits old tools (notes/tool-audit-job.md): don't touch their files.
+(notes/bare-seated-body-job.md) and another audits old tools (notes/archive/tool-audit-job.md): don't touch their files.
 Sam's open answers: coach look Y (mid-30s, 2 Dec).

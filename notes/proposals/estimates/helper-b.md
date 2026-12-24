@@ -5,7 +5,7 @@ None (the cache-read facts lean toward pricing steps x history; weighed, not ass
 
 ## Results
 - Films, first estimate vs ledger now (notes/ledger/*.json, summed `cost`): Remakes 14.5 -> 35.96 (2.5x, 19 chats); Blessed 19.0 -> 62.21 (3.3x, 24 chats); Protest Tiers 21.45 (notes/archive/protest-tiers-plan-r0.md) -> 66.63, still open (3.1x, 39 chats). Always low, by a steady 2.5-3.3x.
-- Cost per chat is steady, chat count is not: 1.89, 2.59, 1.71% a chat. Protest Tiers was planned as "chat 1 of 8" (ledger titles); notes/cost-diagnosis.md line 90: "a film at 10-15% is about 5-7 such chats". Films took 19-39.
+- Cost per chat is steady, chat count is not: 1.89, 2.59, 1.71% a chat. Protest Tiers was planned as "chat 1 of 8" (ledger titles); notes/archive/cost-diagnosis.md line 90: "a film at 10-15% is about 5-7 such chats". Films took 19-39.
 - An outside view would have done far better: before Blessed the finished film cost ~36 (1.7x low); before Protest Tiers the two averaged ~49 (1.36x low), against 3.3x and 3.1x bottom-up.
 - Rule 24 (guides/film-quality-rules.md line 25) says "always aim lower", "no padding, no multipliers", and anchors at "about 15% ... 26%"; all three estimates sit in that band.
 - Process: proposal-route priced ~1.3% a run; ledger 16 rows, 40.2% in all, all `estimate` rows. No task estimate has an actual beside it; source/ledger.py has no field for one.

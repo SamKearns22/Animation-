@@ -82,6 +82,8 @@ import re
 import os
 import sys
 
+import numpy as np
+
 from kittests import (HERE, V3_BACK, V3_COMMIT, V4_COMMIT, V4_CURLED, V4_TIMES, _body_faults, _seen_faults,
     test)  # noqa: F401  (the shared helpers stay in kittests.py)
 
@@ -2025,8 +2027,9 @@ def solid_room_lists_only_seen_touches():
     at 9.8 s the employee's hands, arms and body at the oven, her back to the lens, are measured going into it and
     every one is judged hidden (behind her own back, or on her body's far side), and so is the manager's forearm
     behind his own hand. Both ways: at 46 s the robber's forearm put straight through the product fridge's panels is
-    judged seen wherever the lens sees that panel (the robber's grabs, 8 Dec: "He clips through the fridge right
-    hand door"), so the mend cannot quiet a pass-through the viewer can see."""
+    never waved off as hidden where the lens sees that panel (the robber's grabs, 8 Dec: "He clips through the fridge right
+    hand door"); since R19 only the picture itself may clear it (his drawn arm is not moved here, so it says "drawn in front").
+    A pass-through that IS drawn is caught by clipping_seen_every_way (the table case, 24 Dec)."""
     import sys
     sys.path.insert(0, 'source')
     import coplifting as C
@@ -2043,14 +2046,16 @@ def solid_room_lists_only_seen_touches():
             continue
         arm.a, arm.b = c - n * 0.1, c + n * 0.1                 # straight through the panel's middle
         tried += 1
-        seen += not W.unseen(r2, fr2, items2, 'robber', 'forearmR', c, pl['owner'] + W._what(pl))
+        why = W.unseen(r2, fr2, items2, 'robber', 'forearmR', c, pl['owner'] + W._what(pl))
+        tried -= why == 'off the picture'
+        seen += not why or why.startswith('drawn in front of it')
     # R19 (true sizes): her left hand and forearm 2 cm into the oven's OUTER corner (gripping its side edge) are no
     # longer hidden by an oversized stand-in body; they are the only seen ones allowed, and every other stays hidden
     corner = [p for w, p, why in rows if not why]
     ok = (len(rows) >= 5 and sum(1 for *_, w in rows if w) >= 5 and set(corner) <= {'forearmL', 'handL'}
-          and tried and seen >= tried // 3)
+          and tried and seen >= tried * .9)
     return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden, seen {corner} "
-                f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge seen at {seen} of {tried} panels")
+                f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge not waved off as hidden at {seen} of {tried} panels")
 
 
 @test

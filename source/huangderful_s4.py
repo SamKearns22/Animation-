@@ -3,7 +3,7 @@
 Office. Trump seated at the Resolute desk, stacks of cash all about the room, looking round at it with mean-spirited
 greed (note 47); Jensen perched on the desk's corner, legs swinging, singing his held "year" (to 26.4 s) to the lens;
 it ends on Trump's loving look at Jensen (to about 27.5 s).
-The perch is the practice Sam passed (notes/learn/perch/practice.py, Y with note 38, 5 Dec).
+The perch is the practice Sam passed (notes/learn/perch/perch_practice.py, Y with note 38, 5 Dec).
 
 MAP
   CASH ............. the stacks (x, z, columns across, rows deep, layers, turn, on): on the floor, the desk, the tables
@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'notes', 'learn', 'perch'))
 import huangderful as HD          # noqa: E402  the cast, the voice (mouths), the house pen
-import practice as PR             # noqa: E402  the perch Sam passed
+import perch_practice as PR             # noqa: E402  the perch Sam passed
 import midterminal_set as MS      # noqa: E402  the Oval Office
 MS.CHRISTMAS = True               # note 52: snow outside, a wreath on each window, a garland (Mid-Terminal keeps its own)
 MS.PER_PIXEL = True               # note 55: every pixel of the furniture and cash shows the nearest part

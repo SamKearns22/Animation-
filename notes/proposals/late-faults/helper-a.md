@@ -23,7 +23,7 @@ No build chat ever runs a machine check. Its stills and span clips check nothing
 2. **Critique each step:** costs 3% a film; worth it only if most faults are eye-only.
 3. **Learn first:** replay the checks on each build branch and attribute every fault.
 4. **Tools tested first:** run kittests when a shared tool changes.
-5. **Fewer, longer chats:** rejected, because long histories drive cost (49% is re-reading, `notes/cost-diagnosis.md`).
+5. **Fewer, longer chats:** rejected, because long histories drive cost (49% is re-reading, `notes/archive/cost-diagnosis.md`).
 
 Chosen: 3, then 1, then 4, each gated on 3's numbers.
 

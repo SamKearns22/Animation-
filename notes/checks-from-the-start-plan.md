@@ -1,5 +1,5 @@
 # Plan: the checks fill themselves in from the screenplay and the plan (planning chat, 17 Dec)
-Answers notes/checks-from-the-start-job.md. Planning only: no film drawing changed, no new rule. Rule 93 stands.
+Answers notes/archive/checks-from-the-start-job.md. Planning only: no film drawing changed, no new rule. Rule 93 stands.
 
 ## 1. Inventory: what each check needs, who fills it today, why Vetoed's was empty
 Read from the code (getattr/hasattr on the film), not from memory.

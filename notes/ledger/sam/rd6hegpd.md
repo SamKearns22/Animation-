@@ -1,0 +1,10 @@
+# Sam's messages, chat cse_01J1JB7XtB7PBbUmRd6hegPd (handover.py log)
+
+### 2026-12-24T08:14:46
+You've been doing excellent work improving our project. Can you see opportunities for improvements in our audio/dialogue cleaning, sharpening, professionalisation process?
+
+### 2026-12-24T08:28:49
+@"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/8e777df6-Santa_1.m4a" @"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/2500a46c-Santa_2.m4a" @"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/c214d2cd-Santa_3.m4a" @"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/c4a510d8-Santa_4.m4a" @"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/282c09f5-Santa_5.m4a" @"/root/.claude/uploads/848b6d0a-6cea-5cfc-b019-19a9532c652a/f48f657d-Santa_6.m4a" Y
+
+Here are Santa lines to include in animatic and practice on. My friend is due to record Patriot
+

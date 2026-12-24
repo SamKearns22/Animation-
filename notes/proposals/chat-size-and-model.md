@@ -14,9 +14,9 @@ run on Sonnet, and the check meant to catch that did not.
   ~215k); 80-100 2.4 (3, ~226k); 100+ 3.0 (2, ~281k). Fit minimum near 106 steps.
 - Protest Tiers, 16 Nov (notes/ledger/protest-tiers.json): 24 chats, 1,479 steps, 39.3% of a week in one day; 10
   chats under 60 steps; Albania, Germany and France chains ran side by side (list_sessions, 16 Nov 14:50-16:18).
-- 13 Nov (notes/cost-diagnosis.md): Blessed chat 5 ran to 414k history, $27.73; splitting it into chats of 200k or
+- 13 Nov (notes/archive/cost-diagnosis.md): Blessed chat 5 ran to 414k history, $27.73; splitting it into chats of 200k or
   less estimated to save ~$11. Model switches inside a chat re-paid the whole history ($5.80).
-- 11 Nov (notes/budget-job.md): ~25 Remakes chats; "too many chats, too many small steps"; a chat start measured
+- 11 Nov (notes/archive/budget-job.md): ~25 Remakes chats; "too many chats, too many small steps"; a chat start measured
   0.15-0.3% of a week then (corrected figure).
 - Cost watch (rule 85): amber at 200k history or 3% a chat, red at 300k or 5%. CLAUDE.md: a fresh chat for every
   round and every cost warning. The prompt cache lasts one hour; a chat resumed after longer re-writes its history.
@@ -34,11 +34,11 @@ run on Sonnet, and the check meant to catch that did not.
 ## Record
 notes/ledger/protest-tiers.json
 notes/ledger/proposal-route.json
-notes/cost-diagnosis.md
-notes/budget-job.md
+notes/archive/cost-diagnosis.md
+notes/archive/budget-job.md
 notes/proposals/learn/protest-tiers-costs.md
 notes/proposals/learn/search-cost.md
-notes/job-e-measurements.md
+notes/archive/job-e-measurements.md
 source/handover.py
 .claude/hooks/costwatch.py
 guides/film-quality-rules.md

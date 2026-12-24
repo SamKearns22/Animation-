@@ -14,10 +14,10 @@ do it has already been shown to fail. The question is which change, to which rul
 chats, would cut this cost the most at the lowest risk.
 
 ## Facts
-- Where an Opus chat's money goes (notes/cost-diagnosis.md "Job A results", 13 Nov; 36 Opus chats, $176, prices fitted
+- Where an Opus chat's money goes (notes/archive/cost-diagnosis.md "Job A results", 13 Nov; 36 Opus chats, $176, prices fitted
   to the app's figures): re-reading history 49%, writing new history 27%, output 22%. 26 of 36 ended at 200k+
   history and cost $158 of the $176; the 10 under 200k cost $18.
-- Per action (notes/cost-diagnosis.md "Job B results"): each action re-reads the whole history; at 215k about 4.7
+- Per action (notes/archive/cost-diagnosis.md "Job B results"): each action re-reads the whole history; at 215k about 4.7
   cents before it does anything, at 400k about 9 cents. A median Opus film chat is ~78 actions ending ~220k, ~$5.6:
   the app's own ~80k re-read on every action ~25%; start-up reading ~15%; work history (code reads, printouts,
   pictures; 0.5-1.6k per action) ~25%; output ~20%; writes the rest. Most actions add under 2k but pay the full re-read.
@@ -52,7 +52,7 @@ chats, would cut this cost the most at the lowest risk.
 - LIMIT: chats 9-32 of Protest Tiers (session ids 01Gzna...) cannot be opened from this account.
 
 ## Record
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposals/learn/code-search-count.md
 notes/proposals/learn/protest-tiers-costs.md
 notes/proposal-route.md

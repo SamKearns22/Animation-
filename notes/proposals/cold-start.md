@@ -39,7 +39,7 @@ notes/ledger/protest-tiers.json
 source/stepcost.py
 source/ledger.py
 .claude/hooks/costwatch.py
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposals/startup-reading.md
 notes/proposals/chat-size-and-model.md
 tests/stepcost-transcript.jsonl

@@ -3,10 +3,10 @@
 Grey practice clips of the film's three new moves, Trump standing behind the Resolute desk seen straight on, eyes on
 the aide (to screen right) the whole time. No film checks, no critique: sent as made.
 
-    python3 notes/learn/vetoed-props/practice.py axe   OUT.mp4    walk in with the axe, three feeble chops, throw it
-    python3 notes/learn/vetoed-props/practice.py pour  OUT.mp4    tip the kerosene over the desk, stream, wet patch
-    python3 notes/learn/vetoed-props/practice.py match OUT.mp4    matchbox out, strike, drop, the desk catches
-    python3 notes/learn/vetoed-props/practice.py still WHICH T OUT.png   one frame at full size
+    python3 notes/learn/vetoed-props/vetoed_practice.py axe   OUT.mp4    walk in with the axe, three feeble chops, throw it
+    python3 notes/learn/vetoed-props/vetoed_practice.py pour  OUT.mp4    tip the kerosene over the desk, stream, wet patch
+    python3 notes/learn/vetoed-props/vetoed_practice.py match OUT.mp4    matchbox out, strike, drop, the desk catches
+    python3 notes/learn/vetoed-props/vetoed_practice.py still WHICH T OUT.png   one frame at full size
 
 Tools (the default ones): the Oval Office in metres (midterminal_set), Trump from midterminal_cast, the flat person
 through the real camera (lying.stand), the hands put on the prop's grips where the camera sees them (held3d.hold),

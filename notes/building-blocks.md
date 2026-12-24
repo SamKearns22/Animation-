@@ -4,7 +4,7 @@
 building blocks of our films." Then, to the plan and a new Opus chat: "Y update the plan, complete all work without stopping, show me the results, and
 then we can decide what to implement." Also: "we won't be using fable, we must use Opus to improve our tools"; new ideas "3 4 6 7, discard the others"
 (the verdict book, the test scene, stretched drawings, building side by side; NOT filming themself, one finished picture first, or stock extras).
-The plan Sam reads: https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . Evidence and code names: notes/audit-22-dec.md.
+The plan Sam reads: https://claude.ai/artifact/15NXUFCq3NCfiRsRZjTJ9i . Evidence and code names: notes/archive/audit-22-dec.md.
 
 **Sam, 22 Dec, 23:49 (this sets the priority):** "The most important tools to improve comprehensively are facial recognition construction, complex human
 animation and your ability to see and understand films so you can spot mistakes and make improvements. Please fold this into the plan and continue".
@@ -18,7 +18,7 @@ eye, enlarged, beside them, and redrawn until right.
 |---|---|---|
 | A seeing and understanding films, verdict book, test scene | notes/blocks-seeing.md | 3 to 4 |
 | B faces | notes/blocks-faces.md | 3 to 5 |
-| C body, complex human movement, acting, two people | notes/blocks-body.md | 9 to 13 |
+| C body, complex human movement, acting, two people | notes/archive/blocks-body.md | 9 to 13 |
 Sam was told about 15 to 22% in all. A job at the top of its range finishes the piece in hand, then shows what there is and says what is missing.
 
 ## What holds for all three

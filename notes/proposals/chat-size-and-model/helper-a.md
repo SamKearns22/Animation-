@@ -10,7 +10,7 @@ None in the problem file. (A separate chat.md in this folder holds the writing c
 - Model: Sonnet 64 steps cost 0.8 (1.25 per 100 steps); Opus 60-80 steps 2.7 per 100 (problem file; Sonnet row checked). Routine on Sonnet is about half price: a bigger lever than size.
 - Volume: 1,479 steps in one day, mostly rework rounds; the 15 Nov record already found moves "ran as fix rounds on the same faults" (notes/proposals/learn/protest-tiers-costs.md). The biggest lever of the three.
 - "Routine on Opus": CLAUDE.md itself says "A round of my notes (deciding, fixing, clips) and building from a clear plan or sound: Opus, medium". France "look, check, clip" and "France sound" on Opus medium followed the rule as written. The check (source/handover.py model_faults, line 317) reads only the Next line, and clips are excluded on purpose: checked.
-- Contradictory advice: "too many chats" (notes/budget-job.md line 77) and "split into chats of 200k or less" (notes/cost-diagnosis.md line 45): checked.
+- Contradictory advice: "too many chats" (notes/archive/budget-job.md line 77) and "split into chats of 200k or less" (notes/archive/cost-diagnosis.md line 45): checked.
 - Gap: how many of the 1,305 Opus steps were routine (look, check, render, sound) is not in the record (rows are "auto", no job type).
 
 ## The real decision
