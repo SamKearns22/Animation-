@@ -73,8 +73,8 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Every picture for Sam carries the paper look (rule S7, Sam 3 Dec):** `house_look.for_sam` on the whole frame, then crop (a film's `still()`); checks read the clean frame.
 
 ## Notes round (Opus, medium): Sam's notes, fixes, clips
-- **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note marked
-  (`notesteps.py note`), found (`page.py show`), its functions' users and kit tests asked (`touch.py NAME`), the
+- **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note found
+  (`page.py show`), its functions' users and kit tests asked (`touch.py NAME`), the
   RERUN line run; it replaces reading the rest of this pack for a fixing chat.
 - Read also: the rulebook's Working with Sam, "For clips, animatics and finals" (clips, Hold, critique-fix rounds).
 - Read: the notes printout `handover.py start --film` gives (Where things stand and the unticked notes; startup-fixes 3), not the file; then, for each note, ONE look at the code:
