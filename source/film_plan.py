@@ -793,9 +793,8 @@ class Film:
         PL.paint_with(img, self.sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'))
         return img
 
-    def key(self, t, extra=()):
-        """A fingerprint of everything that is on the drawing at t."""
-        st = self.state(t)
+    @staticmethod
+    def _print(*what):
         h = hashlib.sha1()
 
         def put(v):
@@ -810,11 +809,14 @@ class Film:
                     put(q)
             else:
                 h.update(repr(round(v, 6) if isinstance(v, (float, np.floating)) else v).encode())
-        put([st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind')] for p in st['people']], [list(e[2:]) for e in extra]])
-        h.update(self._set_print(st['view']).encode())
-        for p in st['people']:
-            h.update(self._who_print(p['who']).encode())
+        put(what)
         return h.hexdigest()
+
+    def key(self, t, extra=()):
+        """A fingerprint of everything that is on the drawing at t."""
+        st = self.state(t)
+        return self._print(st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind')] for p in st['people']], [list(e[2:]) for e in extra],
+                           self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']])
 
     @lru_cache(None)
     def _set_print(self, view):
@@ -978,19 +980,40 @@ def film(g, name):
             SUB.draw(img, c)
         return img
 
+    @lru_cache(None)
+    def shapes_kept():
+        """Where the shapes alone() drew are kept: a folder for the drawing code as it is now (older ones go)."""
+        import shutil
+        top = os.path.join(os.path.expanduser('~/.cache/filmcache'), name + '-shapes')
+        now_ = os.path.join(top, E._code_print(('film_plan',))[:16])
+        for q in os.listdir(top) if os.path.isdir(top) else ():
+            if os.path.join(top, q) != now_:
+                shutil.rmtree(os.path.join(top, q), ignore_errors=True)
+        os.makedirs(now_, exist_ok=True)
+        return now_
+
     def alone(who):
         """draw(t): him alone on a clear page, for the check that nobody jumps or comes apart (filmkit reads every fourth dot: drawn at that size, 16 times fewer dots; and not at all where
         the picture's own edge cuts him, which that check leaves out: it had taken longer than the film's drawings)."""
         def draw(t):
-            was, B.SS = B.SS, .25
-            try:
-                lay = Image.new('RGBA', (B.W // 4, B.H // 4), (0, 0, 0, 0))
-                cam = cam_for(t)
-                for p in one(t)['people']:
-                    if p['who'] == who and cam.P(0, p['Y'])[1] < B.H // 4:
+            cam, them = cam_for(t), [p for p in one(t)['people'] if p['who'] == who]
+            them = [p for p in them if cam.P(0, p['Y'])[1] < B.H * B.SS]
+            if not them:
+                return Image.new('RGBA', (B.W, B.H), (0, 0, 0, 0))
+            to = os.path.join(shapes_kept(), F._print(F._who_print(who), cam.z, cam.cy, [[p[k] for k in ('f', 'view', 'Y', 'm', 'behind')] for p in them]) + '.png')      # his shape is kept too, as the drawings are
+            if os.path.exists(to):
+                lay = Image.open(to)
+                lay.load()
+            else:
+                was, B.SS = B.SS, .25
+                try:
+                    lay = Image.new('RGBA', (B.W // 4, B.H // 4), (0, 0, 0, 0))
+                    for p in them:
                         F.draw_one(lay, cam, dict(p, X=cam.cx), shadow=False)               # kept in the middle: a walk is not a jump (a real one: faults(), "would jump")
-            finally:
-                B.SS = was
+                finally:
+                    B.SS = was
+                lay.save(to + f'.{os.getpid()}.part', 'PNG')
+                os.replace(to + f'.{os.getpid()}.part', to)
             return lay.resize((B.W, B.H), Image.NEAREST)
         return draw
 
