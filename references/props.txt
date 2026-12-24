@@ -60,3 +60,13 @@ shop row: references/props/street/shops.jpg
 parked car: references/props/street/car.jpg; references/props/street/terrace.jpg
 street lamp: references/props/street/shops.jpg; references/props/street/terrace.jpg
 street tree: references/ad-vanced-notice/street-uptown-winter.jpg
+
+# A box room at night (The Patriots 2 built again, 24 Dec: source/places_boxroom.py)
+computer monitor: references/patriots-2-new/bedroom-2.jpg
+keyboard: references/dwpd/02-jobcentre-desks-empty.jpg
+curry tub: references/patriots-2-new/takeaway-1.jpg
+sauce pot: references/patriots-2-new/takeaway-1.jpg
+lager can: references/patriots-2-new/crushed-can-1.jpg; references/patriots-2-new/crushed-can-2.jpg
+single bed: references/patriots-2-new/bedroom-1.jpg; references/patriots-2-new/bedroom-2.jpg
+cardboard box: references/patriots-2-new/cardboard-boxes-1.jpg
+screen light: references/patriots-2-new/bedroom-1.jpg

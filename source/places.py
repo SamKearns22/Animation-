@@ -691,7 +691,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     key = (id(desc), view, tuple(layers), LENS_ORDER[0])
     if key not in _SORTED:
         ps = [p for p in pieces(desc, view) if layer_of(v, p.it) in layers]
-        turned = [p for p in ps if p.turned and p.d0 is not None]       # chat 14: an angled camera's pieces go by
+        turned = [p for p in ps if p.turned and p.d0 is not None and not p.kind.get('overall')]       # (a light over the whole picture is laid last, over the people too, wherever its lamp stands: Patriots 2, 24 Dec) chat 14: an angled camera's pieces go by
         if 'facing' in v['camera'] and len(turned) > 1 and LENS_ORDER[0]:                  # the lens (turned_order), layer line or not
             ids = {id(p) for p in turned}
             _SORTED[key] = ([(depth_of(p.it), p) for p in ps if id(p) not in ids and depth_of(p.it) is not None

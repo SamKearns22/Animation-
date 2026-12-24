@@ -586,15 +586,23 @@ class Film:
             over = 0.
         else:
             p = self.thing(s['view'], to[1])
-            ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
+            box = [self.seen(s['view'], a, b) for a in (p.x0, p.x1) for b in (p.d0, p.d1)]            # its corners as THIS camera has them (a camera facing along the desk put the hands beside the keyboard: 24 Dec)
+            ends = [min(q[0] for q in box), max(q[0] for q in box)]
+            if abs(math.sin(math.radians(self.level(s['view'])[1].get('facing', 0.)))) < .05:           # a camera square to the plan: its front edge, as it always was
+                ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
             ahead = dict(right=.38, left=-.38).get(view, 0.)
             tx = float(np.clip(x + out * .24 + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
-            ty, ds = p.z1 + .75 * r, sorted((p.d0, p.d1))
+            ty, ds = p.z1 + .75 * r, (min(q[1] for q in box), max(q[1] for q in box))
             td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0], ds[1]))
         X, Y = cam.p(tx, td, ty)
         X0, Y0 = cam.p(x, d, mk['up'])
         k = cam.ppm(d)
-        return np.array([(X - X0) / k, (Y0 - Y) / k, float(np.clip(d - td, -.05, .30)) + over])
+        z = float(np.clip(d - td, -.05, .30)) + over
+        if view == 'front' and to[0] == 'on' and to[1] not in self.cast:                     # a desk between him and the lens shows lower down the picture than it is: the arm keeps its real length, elbow bent, never pulled straight (24 Dec)
+            tall, h = P.tall(w), (self.now(self.K[w]['sits'], t)[0] or {}).get('h')
+            sh = .82 * tall - (0. if h is None else .50 * tall - h - .03)
+            z = math.sqrt(max(.02 ** 2, z * z + (sh - ty + mk['up']) ** 2 - (sh - (Y0 - Y) / k) ** 2))
+        return np.array([(X - X0) / k, (Y0 - Y) / k, z])
 
     def named_at(self, w, mk, sd, name, t, view):
         """Where a hand is, as spot(), in one of blocks_poses' named places."""
