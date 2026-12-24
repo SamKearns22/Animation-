@@ -13,3 +13,14 @@ Either
 ### 2026-12-23T23:10:06
 Progress
 
+### 2026-12-23T23:16:47
+Progress
+
+### 2026-12-23T23:20:18
+Make his self-punches during the Portsmouth-Baileys speech come round his body and land just before him, like he's punching into his open palm.
+
+See reference. Santa's arm clips through his clothes -- why was that not 'seen'
+
+Fix and then final render
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
