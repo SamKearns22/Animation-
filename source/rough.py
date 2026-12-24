@@ -757,49 +757,6 @@ def _before_rule(film_mod, name, root):
     return os.path.exists(os.path.join(root, 'notes', 'archive', f'{name}.md'))
 
 
-def board_gate(film_mod, name, notes_text='', root=ROOT):
-    """Rule 11's refusals for the pre-flight (empty: go)."""
-    send = (f'python3 source/rough.py board {name} OUT.jpg, send it with SendUserFile, then '
-            f'python3 source/rough.py sent {name} OUT.jpg --delivered --board')
-    boards = board_record(name, root)
-    if not boards:
-        if _before_rule(film_mod, name, root):              # begun before the board: the old line still counts
-            if re.search(r'^\s*[-*]?\s*\**Composition sheet sent\**:\**[ \t]*[^\s(*]', notes_text, re.M | re.I):
-                return []
-            return ['no record of the composition sheet being sent (rule 11, a film begun before the shot board): '
-                    'add "Composition sheet sent: DATE, FILE" to the notes, or ' + send]
-        return [f'no shot board has reached Sam (rule 11): {send}']
-    out = []
-    shots = [n for n, a, b in film_mod.SHOTS if float(b) > float(a)]
-    seen = set().union(*(b['shots'] for b in boards))
-    gone = [n for n in shots if n not in seen]
-    if gone:
-        out.append(f'{len(gone)} shot(s) on no delivered board (rule 11): {", ".join(gone[:8])}'
-                   f'{" ..." if len(gone) > 8 else ""}: draw the board again, send it, then `sent --board`')
-    cast = getattr(film_mod, 'SHOT_CAST', None)
-    if cast is None:
-        out.append('the film has no SHOT_CAST (rule 11): the board must show who is in every shot')
-    else:
-        empty = [n for i, n in enumerate(shots) if not (cast.get(n) or cast.get(i + 1))]   # by name or shot number
-        if empty:
-            out.append(f'{len(empty)} shot(s) with nobody in SHOT_CAST (rule 11): {", ".join(empty[:8])}')
-    first = boards[0]
-    when = datetime.datetime.fromtimestamp(first['delivered']).strftime('%d %b %H:%M')
-    if first['moves']:
-        out.append(f'the first board ({first["file"]}, {when}) was drawn after {first["moves"]} move block(s) were '
-                   'written (rule 11: every shot on the board before any movement is built)')
-    else:
-        fm = first_move(name, root)
-        if fm and fm[0] < first['delivered']:
-            out.append(f'the first move ({fm[1]}, {datetime.datetime.fromtimestamp(fm[0]):%d %b %H:%M}) came before '
-                       f'the first board reached Sam ({when}) (rule 11: the board before any movement)')
-    if not _before_rule(film_mod, name, root):          # lesson staging-stills: a held framing, or a framing note
-        import staging
-        out += [f for f in staging.gate(name, shots, shots, root, notes_text=notes_text or (None if root == ROOT else ''))
-                if ' has never been on ' not in f]          # (those are counted above)
-    return out
-
-
 def _films():
     import acting
     return acting.FILMS

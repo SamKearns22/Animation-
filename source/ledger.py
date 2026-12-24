@@ -159,11 +159,6 @@ def record(title, faults, notes=()):
         secs = round(now_m - (_LAST_T[0] if _LAST_T[0] is not None else _START_M), 1)
         _LAST_T[0] = now_m
         parts = {name: faults}
-        if name in WHOLE:                             # pre-flight's one list: each check under its own name
-            import checkreplay
-            parts = {name: []}
-            for x in faults:
-                parts.setdefault(checkreplay.head(str(x)), []).append(x)
         with open(os.path.join(_paths(film)[2], 'checks.jsonl'), 'a', encoding='utf-8') as f:
             for k, v in parts.items():
                 f.write(json.dumps({'t': t, 'run': run, 'check': k, 'of': name,

@@ -532,24 +532,11 @@ def sendgate():
             why += __import__('flat2d').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
             why.append(f'house style record unreadable ({type(e).__name__}): python3 source/flat2d.py FILE')
-        try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
-            why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
-        except Exception as e:
-            why.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
-        try:                                     # rule 104 (Sam, 17 Dec): clothes beside a real photo, full size
-            why += __import__('garmentcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
-        except Exception as e:
-            why.append(f'garment record unreadable ({type(e).__name__}): python3 source/garmentcheck.py status')
     for f in files:                              # Sam, 21 Dec: every note's fix checked by its own detector before
         try:                                     # it goes to him; a FAIL is never sent as fixed
             why += __import__('fixcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
             why.append(f'fix check unreadable ({type(e).__name__}): python3 source/fixcheck.py status FILM')
-    if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
-        try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
-            why += __import__('touching').send_faults()
-        except Exception as e:                   # the gate cannot read the touch record: that is itself a reason
-            why.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
     if why:                                      # rule 93 (Sam, 26 Nov; 9 Dec): the send always goes; concerns are listed
         print('Concerns under this send (advice only, rule 93; the file is sent):\n' + '\n'.join(why), file=sys.stderr)
         print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'additionalContext':

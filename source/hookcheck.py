@@ -30,12 +30,6 @@ def hook_box(text, y=880, x=None, centre=False, w=None, **_):
         return Image.open(png).getbbox()
 
 
-def plan_faults(film):
-    """Sam, 8 Dec: the Hook Text is NOT required for an animatic (it often comes to him later). Never a gate: always
-    empty. Once a film has a HOOK, faults() still checks it covers nothing important."""
-    return []
-
-
 SAMPLES = 4.0     # a second: frames recorded across the Hook Text's time for what it must not cover
 
 

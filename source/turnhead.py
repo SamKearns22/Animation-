@@ -1474,38 +1474,6 @@ def mouth(p, f, L, sp, lip_c, rest):
     return False
 
 
-def mouth_seen_faults(with_mouth, without, facing_right=None):
-    """Rule 30 (Sam's repeat note, 29 Nov: "the static lips on our 3/4 animation figures ... long and weird", May in
-    Open Wounds, then Huw and the journalist): a turned face's mouth measured as a viewer sees it, from two pictures
-    of the same head (RGB arrays) drawn with and without its mouth (the mouth is what differs) and the face's skin
-    across the mouth's row. Faults: the mouth longer than LONG_MAX of the face across there, or its far corner within
-    FAR_GAP of the face's width of the far cheek's edge (the lips running round to the silhouette: a front mouth's
-    width carried onto a turned face). Measured on the old drawing: Huw's resting lips 42% of the face, the far
-    corner 7% from the edge; fixed (Arch, TURN_MW): 30% and 17%. -> (faults, numbers)."""
-    a, b = np.asarray(with_mouth, int)[..., :3], np.asarray(without, int)[..., :3]
-    m = np.abs(a - b).sum(2) > 40
-    ys, xs = np.where(m)
-    if len(xs) < 20:
-        return [], {}
-    x0, x1 = int(xs.min()), int(xs.max())
-    row, mid = int(np.median(ys)), (x0 + x1) // 2
-    skin = np.where(np.abs(b[row] - b[row, mid]).sum(1) < 30)[0]
-    skin = skin[np.abs(skin - mid) < 400]
-    if not len(skin):
-        return [], {}
-    face = float(skin.max() - skin.min())
-    gaps = (float(skin.max() - x1), float(x0 - skin.min()))     # the near corner is always well in from its edge,
-    gap = gaps[0] if facing_right is True else gaps[1] if facing_right is False else min(gaps)   # so the nearer one is the far
-    nums = dict(long=(x1 - x0) / face, far_gap=gap / face)
-    out = []
-    if nums['long'] > LONG_MAX:
-        out.append(f'turned mouth too long: {nums["long"]:.0%} of the face across (over {LONG_MAX:.0%})')
-    if nums['far_gap'] < FAR_GAP:
-        out.append(f'turned mouth runs round to the far cheek: its far corner {nums["far_gap"]:.0%} of the face '
-                   f'from the edge (under {FAR_GAP:.0%})')
-    return out, nums
-
-
 LONG_MAX = 0.36                  # a turned mouth no longer than this of the face across at its row
 FAR_GAP = 0.12                   # and its far corner at least this of the face in from the far cheek's edge
 

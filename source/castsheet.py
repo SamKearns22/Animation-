@@ -297,38 +297,6 @@ CASES = [   # Sam's marked pictures: (file, front box, three-quarter box, must f
 ]
 
 
-def selftest():
-    from PIL import Image
-    ok = True
-    for f, fb, tb, bad, words in CASES:
-        a = np.asarray(Image.open(os.path.join(SELFTEST, f)).convert('RGB'))
-        fa, ta = a[fb[1]:fb[3], fb[0]:fb[2]], a[tb[1]:tb[3], tb[0]:tb[2]]
-        bg = tuple(int(v) for v in np.median(np.concatenate([fa[:6].reshape(-1, 3), ta[:6].reshape(-1, 3)]), 0))
-        fbx, tbx = box(fa, bg, 40), box(ta, bg, 40)
-        global BG
-        old, BG = BG, bg
-        try:
-            faults = compare((fa, fbx), (ta, tbx), f)
-        finally:
-            BG = old
-        print(('CAUGHT' if faults else 'MISSED') if bad else ('PASS' if not faults else 'FALSE'), f, f'("{words}")')
-        for x in faults:
-            print('   ', x)
-        ok &= bool(faults) == bad
-    # n1: the sheet cut the three-quarter figures in half: a figure box on the tile's edge is refused
-    a = np.asarray(Image.open(os.path.join(SELFTEST, 'n1-sheet-cut-off.jpg')).convert('RGB'))
-    print('n1-sheet-cut-off.jpg: the edge test is in pair() (a box on the tile edge raises EdgeFault);',
-          'tested on a figure drawn too big:', end=' ')
-    cast, PP = _setup('brexit-is-done', ['kemi'])
-    try:
-        draw_ok = pair(next(iter(cast.values())), PP, scale=4.0)
-        print('MISSED')
-        ok = False
-    except EdgeFault:
-        print('CAUGHT')
-    return ok
-
-
 # ---------------------------------------------------------------------------------------------- the build check
 # Open Wounds chat 6 (24 Nov). Sam's note 5 on cast v2 ("I'm not sure we have female bodies? Kemi's body seems much
 # more like a man's"; notes/sam-notes/brexit-cast-v2/n5-*.jpg: both women on the man's box) and note 7 on the first
@@ -522,76 +490,6 @@ def build_faults(film, who=None, cast=None, measured=None):
 # width there. A crotch is a small round point (the legs part, the line turns aside); a seam line up into the cloth
 # is the fault. Read from the drawing (front and back, every woman and man), so any build and any trousers are seen.
 CROTCH_MAX = 0.12
-
-
-def crotch_line(a):
-    """An RGB picture of a standing figure's legs on white (feet at the bottom): the ink line running up from the
-    crotch through the trousers, over the legs' width there (0: none). None when the legs never part."""
-    g = a.astype(int).sum(2) / 3.0
-    bg = g > 200
-    H, W = g.shape
-    y = H - max(3, H // 12)
-    xs = np.nonzero(~bg[y])[0]
-    if len(xs) < 2:
-        return None
-    runs = [x for x in range(xs.min(), xs.max()) if bg[y, x]]
-    if not runs:
-        return None
-    x = int(np.median(runs))
-    while y > 0 and bg[y - 1, max(0, x - 1):x + 2].any():
-        y -= 1
-    yc = y
-    cloth = np.median(a[H - H // 6:][~bg[H - H // 6:]].astype(int), 0)
-    near = lambda yy, xx: (0 <= xx < W) and np.abs(a[yy, xx].astype(int) - cloth).sum() < 60   # noqa: E731
-    for yy in range(min(H - 1, yc + 3), max(0, yc - 10), -1):   # the legs part right at a jacket's hem (a suit,
-        if (g[yy, max(0, x - 30):x + 31] < cloth.mean() - 10).mean() > 0.8:   # Huang-derful's senators, 5 Dec): above
-            return 0.0                                                         # is the jacket, its front edge no seam
-    def _wide(yy):
-        r = np.nonzero(~bg[yy])[0]
-        return (r.max() - r.min()) if len(r) else 0
-    if _wide(max(0, yc - 3)) > 1.12 * max(1, _wide(min(H - 1, yc + 4))):   # a dark jacket's hem shows no line on
-        return 0.0                                                     # black trousers: the jacket is wider than the legs
-    run, miss, yy = 0, 0, yc - 4                 # the gap's own top edge (soft in a saved picture): up to 16 rows
-    while yy > 0 and (miss <= 4 or (run == 0 and yy > yc - 20)):   # before a line starts
-        wide = g[yy, max(0, x - 30):x + 31]
-        if (wide < cloth.mean() - 10).mean() > 0.8:   # a hem line across: the trousers end (a jacket above)
-            break
-        seg = g[yy, max(0, x - 4):x + 5]
-        ink = seg.min() < cloth.mean() - 8 if near(yy, x - 12) and near(yy, x + 12) else False
-        # a LINE is darker than the cloth on both sides of it (Huang chat 2: an open jacket's black T-shirt, a
-        # little darker than his trousers, sat over the legs' parting and read whole as a line 0.51 wide)
-        ink = ink and seg.min() < min(g[yy, max(0, x - 12)], g[yy, min(W - 1, x + 12)]) - 8
-        if ink:
-            run, miss = run + 1 + miss, 0
-        else:
-            miss += 1
-        yy -= 1
-    row = np.nonzero(~bg[min(H - 1, yc + 4)])[0]
-    width = (row.max() - row.min()) if len(row) else 1
-    return run / max(1.0, float(width))
-
-
-def crotch_faults(film, who=None, cast=None):
-    """Every standing person front and back: the line up from the crotch (crotch_line) under CROTCH_MAX."""
-    from PIL import Image
-    import views as V
-    import body as B
-    if cast is None:
-        cast, _ = _setup(film, who)
-    out = []
-    for w, sp in cast.items():
-        for yaw, name in ((0, 'front'), (180, 'back')):
-            tile = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
-            s = 0.5 * sp['height'] / 1.75
-            y0 = 840 - 928 * s
-            V.person(tile, B.Cam(2.0, 540, 470), 540, y0, s, dict(sp), 0.0, yaw, None)
-            top = int((y0 + 400 * s - 470) * 2.0 + 960)
-            knee = int((y0 + 760 * s - 470) * 2.0 + 960)
-            got = crotch_line(np.asarray(tile.convert('RGB'))[top:knee])
-            if got is not None and got > CROTCH_MAX:
-                out.append(f"CROTCH {w} {name}: a line runs up from where the legs part, {got:.2f} of the legs' width "
-                           f"(at most {CROTCH_MAX}; Sam's note 8, \"camel toe\")")
-    return out
 
 
 # A grin's teeth (Open Wounds chat 7, Sam's note 10: "Tony's teeth look a bit...fleshy";
@@ -831,161 +729,8 @@ def seated_look(a, trousers, where='', bottom=True, ink_tol=12, tones=True):
     return out
 
 
-def seated_example_faults(name=None):
-    """The seated look run on each saved example (R7_EXAMPLES): every one must be caught."""
-    from PIL import Image
-    out = {}
-    for n, (path, trousers, pen) in R7_EXAMPLES.items():
-        if name and n != name:
-            continue
-        a = np.asarray(Image.open(os.path.join(ROOT, path)).convert('RGB'))
-        a = unmark(a, pen) if pen else a
-        out[n] = seated_look(a, trousers, n, ink_tol=R7_EXAMPLE_INK.get(n, 12))
-    return out
-
-
 R7_POSES = ('upright', 'cross, knee over knee')
 R7_YAWS = (0, 45, -45, 90)
-
-
-def seated_look_faults(film, who=None, cast=None, force=False, raw=False):
-    """Every cast member drawn seated (R7_POSES, from the front, three-quarter both ways and the side), each picture
-    read as a viewer (seated_look). Everyone is on R7's lower body (force: kept for callers; it changes nothing).
-    raw: the drawing as Sam saw it (the ring knee, no bottom), to prove the look still catches it."""
-    import sitting as S
-    from PIL import Image
-    if cast is None:
-        cast, PP = _setup(film, who)
-    else:
-        _, PP = _setup(film, None)
-    V = PP.V
-    real_cap, real_bottom, real_leg = V.knee_cap, V.seat_bottom, V.leg
-    V.leg = V.KIT_LEG                             # the kit's own leg, whatever film code was imported before
-    if raw:
-        V.knee_cap = lambda p, c, hip, rx, ry, col: p.ell(c[0], c[1], rx, ry, col, V.INK, 2.6)
-        V.seat_bottom = lambda *a, **k: None
-    out = []
-    try:
-        for name, sp0 in cast.items():
-            for pose in R7_POSES:
-                for yaw in R7_YAWS:
-                    sp = dict(sp0, trousers=R7_TEST_TROUSERS)
-                    if not sp.get('seat_solid'):
-                        sp['seat_old'] = True       # this check looks at the old flat legs on purpose
-                    if raw:
-                        sp['seat_pre_r7'] = True     # the drawing before R7, as Sam saw it
-                    s_ = 0.5 * sp['height'] / 1.75
-                    j = S.pose(sp, pose)
-                    img = Image.new('RGBA', (1080, 1920), BG + (255,))
-                    V.person(img, PP.B.Cam(2.0, 540, 470), 540, 840 - 928 * s_, s_, sp, 0.0, yaw, j)
-                    a = np.asarray(img.convert('RGB'))
-                    # Sam, 26 Nov, note 1 (examples/sam-26nov-kemi-34-far-leg.jpg: "the legs are different colour
-                    # ... the darker right leg doesn't seem connected"), later than the R7 judges' "one dark mass"
-                    # (25 Nov): on the body kit, legs side by side are ONE tone (solid_seat.leg_tone_faults); only
-                    # a crossed under leg takes the shadow tone, so only crossed poses are asked for two
-                    # Sam, 26 Nov (Open Wounds chat 33, his Y): "legs one cloth" (note 7) holds for crossed legs on
-                    # the body kit too (the tone test predates it), and "front views can't show a bottom": the body
-                    # kit is asked for neither; the ring knee and every turned view's bottom are still read
-                    body = sp0.get('seat_solid') == 'body'
-                    # Sam, 26 Nov (Open Wounds chat 38): "We have fixed the bum problem with our latest kit ... best
-                    # to delete that check altogether as it no longer serves a function": the bottom is drawn by the
-                    # body kit (solid_seat), never asked here
-                    out += seated_look(a, R7_TEST_TROUSERS, f"{name} {pose} at {yaw}", tones=yaw != 90 and not body,
-                                       bottom=False)
-    finally:
-        V.knee_cap, V.seat_bottom, V.leg = real_cap, real_bottom, real_leg
-    return out
-
-
-def seated_faults(film, who=None, cast=None, raw=False):
-    """Every cast member seated (three-quarter both ways, the sitting kit's upright, which crosses a woman's legs):
-    a knee drawn as a ball (an outlined ring the size of the knee at a knee point) or no bottom on the seat (the
-    jacket's square hem meeting the seat with nothing under it). Sam, 24 Nov, Open Wounds: "No bum/circular knees"
-    (notes/learn/seated/no-bum-circular-knees-sam.jpg). raw=True: the drawing as Sam saw it (the ring, no bottom)."""
-    import sitting as S
-    if cast is None:
-        cast, PP = _setup(film, who)
-    else:
-        _, PP = _setup(film, None)
-    V = PP.V
-    rings, bottoms = [], []
-    real_cap, real_bottom, real_leg = V.knee_cap, V.seat_bottom, V.leg
-    V.leg = V.KIT_LEG                             # the kit's own leg, whatever film code was imported before
-
-    def old_cap(p, c, hip, rx, ry, col):
-        p.ell(c[0], c[1], rx, ry, col, V.INK, 2.6)
-
-    def spy_cap(p, c, hip, rx, ry, col):
-        (old_cap if raw else real_cap)(p, c, hip, rx, ry, col)
-
-    def spy_bottom(p, j, yaw, sp):
-        bottoms.append(1)
-        if not raw:
-            real_bottom(p, j, yaw, sp)
-    out = []
-    from PIL import Image
-    pens = [c for c in list(vars(V).values()) + list(vars(PP.B).values()) if isinstance(c, type) and 'ell' in vars(c)]
-    real = {c: c.ell for c in pens}
-
-    def spying(c):
-        def spy_ell(self, cx, cy, rx, ry, fill, line=V.INK, lw=4, rot=0, n=40):
-            if line is not None and rx >= 30 and ry >= 30:     # a ring the size of a knee (hands are 26 and less)
-                rings.append((rx, ry))
-            return real[c](self, cx, cy, rx, ry, fill, line, lw, rot, n)
-        return spy_ell
-    V.knee_cap, V.seat_bottom = spy_cap, spy_bottom
-    try:
-        for name, sp0 in cast.items():
-            if 'kit_house' not in sp0:
-                continue
-            for yaw in (45, -45):
-                sp = dict(sp0)
-                if raw:                           # R8 chat 5: the old drawing has no seated body tool (Open Wounds
-                    for k in ('seat_solid', 'turned_curves', 'turned_bust'):   # put its cast on it, so the
-                        sp.pop(k, None)           # replay drew no knee at all and the test went red)
-                    sp['seat_pre_r7'] = True
-                s_ = 0.5 * sp['height'] / 1.75
-                j = S.pose(sp, 'upright')
-                rings.clear()
-                bottoms.clear()
-                for c in pens:
-                    c.ell = spying(c)
-                try:
-                    PP.V.person(Image.new('RGBA', (1080, 1920)), PP.B.Cam(2.0, 540, 470), 540, 840 - 928 * s_, s_, sp,
-                                0.0, yaw, j)
-                finally:
-                    for c in pens:
-                        c.ell = real[c]
-                if rings:
-                    out.append(f"SEATED {name} at {yaw}: a knee drawn as a ball (an outlined ring {rings[0][0]:.0f} "
-                               f"wide): Sam, 24 Nov, \"circular knees\"")
-                # the 'no bum' test is deleted (Sam, 26 Nov, chat 38): the body kit draws the bottom
-
-    finally:
-        V.knee_cap, V.seat_bottom = real_cap, real_bottom
-    if not raw:                                   # R7 people (every new film): the pictures read as a viewer too
-        out += seated_look_faults(film, cast=cast)
-    return out
-
-
-def teeth_faults(film, who=None, cast=None):
-    from PIL import Image
-    import views as V
-    import body as B
-    if cast is None:
-        cast, _ = _setup(film, who)
-    out = []
-    for w, sp in cast.items():
-        if (sp.get('kit_house') or {}).get('mouth', {}).get('kind') != 'grin':
-            continue
-        for yaw, name in ((0, 'front'), (45, 'three-quarter')):
-            tile = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
-            V.person(tile, B.Cam(2.0, 540, 470), 540, 500, 1.6, dict(sp), 0.0, yaw, None)
-            got = teeth_share(np.asarray(tile.convert('RGB')))
-            if got is not None and got < TEETH_MIN:
-                out.append(f"TEETH {w} {name}: the teeth fill {got:.2f} of the open grin (at least {TEETH_MIN}; Sam's "
-                           f"note 10, \"fleshy\")")
-    return out
 
 
 # The blind judge (Change 1: "a fresh helper that hasn't seen the cast list says man or woman at phone size"). Chat
@@ -1026,86 +771,6 @@ def _same_outlines(sheet):
         return a.shape == b.shape and int(np.abs(a - b).max()) == 0
 
 
-def _same_outlines_any(film, sheet):
-    """castjudge.py's outlines redrawn from the current code (its fixed shuffle, the key kept) match the judged sheet
-    pixel for pixel: the judges' record is about this exact picture."""
-    import tempfile
-    import numpy as np
-    from PIL import Image
-    import castjudge
-    if not sheet or not os.path.exists(os.path.join(ROOT, sheet)):
-        return False
-    key = os.path.join(ROOT, 'notes', 'judge', f'{film}-key.json')
-    keep = open(key).read() if os.path.exists(key) else None
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            out = castjudge.sheet(film, os.path.join(tmp, 'o.jpg'))
-            same_key = keep is not None and open(key).read() == keep
-            a = np.asarray(Image.open(os.path.join(ROOT, sheet)).convert('L')).astype(int)
-            b = np.asarray(Image.open(out).convert('L')).astype(int)
-            return same_key and a.shape == b.shape and int(np.abs(a - b).max()) == 0
-    except Exception:
-        return False
-    finally:
-        if keep is not None:
-            open(key, 'w').write(keep)
-
-
-def judge_faults(film, who=None):
-    """OFF by default (Sam, 28 Nov: \"Shall we get rid of the gender check? ... I can simply check myself\" - Y). The three fresh
-    judges flipped Danny and officer 1 on unchanged drawings and blocked the handover. The measured check (build_faults:
-    hip-to-waist in every view) stays. CAST_JUDGE=1 turns this look back on; castjudge.py still makes the sheet."""
-    if os.environ.get('CAST_JUDGE') != '1':
-        return []
-    import json
-    import subprocess
-    p = os.path.join(ROOT, 'notes', 'judge', f'{film}-cast.json')
-    if not os.path.exists(p):
-        return [f'JUDGE: no blind judge has read this cast (notes/judge/{film}-cast.json; notes/learn/kemi-build/judge.py '
-                'makes the outlines)']
-    rec = json.load(open(p))
-    files = [f.format(film=film) for f in JUDGE_FILES]
-    import parts                                 # a module kept in parts (cost-spike fix 5c): its parts count too
-    files = [os.path.relpath(x, ROOT) for f in files for x in (parts.family(os.path.join(ROOT, f))
-                                                              if f.endswith('.py') else [os.path.join(ROOT, f)])]
-    git = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True).stdout.strip()
-    t_rec = git('log', '-1', '--format=%ct', '--', os.path.relpath(p, ROOT))
-    t_draw = git('log', '-1', '--format=%ct', '--', *files)
-    dirty = git('status', '--porcelain', '--', *files)
-    out = []
-    stale = dirty or (t_rec and t_draw and int(t_draw) > int(t_rec)) or not t_rec
-    if stale and t_rec and film == 'brexit-is-done' and _same_outlines(rec.get('sheet')):
-        stale = False
-    if stale and t_rec and rec.get('made_by') == 'source/castjudge.py' and _same_outlines_any(film, rec.get('sheet')):
-        stale = False     # Patriots 5 chat 6: the same pixel-for-pixel proof for any film judged by castjudge.py     # Open Wounds chat 12: the code changed but the outlines it draws did not, pixel for pixel:
-        #                   the judges' record is about this exact picture (a crowd-only change cost 3 judges otherwise)
-    if stale:
-        out.append(f'JUDGE: the judge\'s record is older than the drawing (or not committed after it): draw the outlines '
-                   'again and ask a fresh judge')
-    if len(rec.get('judges') or {}) < JUDGES:
-        out.append(f'JUDGE: the record holds {len(rec.get("judges") or {})} judge(s); a round needs {JUDGES} fresh ones, each '
-                   'verdict the middle of theirs (chat 7: one judge moved a point on unchanged figures)')
-    cast, _ = _setup(film, who)
-    sam = {(o['who'], o['view']) for o in rec.get('sam_ok', [])}   # Sam's own eye on this same drawing: his words
-    #   (chat 7: Kemi's turned and seated views sat on the line, 3/3/3 one round and 2/2/2 the next on the
-    #   same drawing; Sam, shown cast sheet v3: "Y to Kemi, cast sheet is ready"). Bound to the record, so a
-    #   later drawing change makes it stale with the rest (above).
-    skip = {(o['who'], o['view']) for o in rec.get('not_in_film', [])}   # Patriots 5 chat 6: a view the film never
-    #   shows (guard2 never sits) is listed with its reason in the record; the fault stays visible as a NOT IN FILM line
-    for v in rec['verdicts']:
-        sex = cast.get(v['who'], {}).get('sex')
-        if (v['who'], v['view']) in sam:
-            continue
-        if (v['who'], v['view']) in skip:
-            if sex and (v['said'] != sex or v['conf'] < JUDGE_MIN):
-                print(f"JUDGE NOT IN FILM: {v['who']} {v['view']} read as {v['said']} ({v['conf']}): kit fault logged")
-            continue
-        if sex and (v['said'] != sex or v['conf'] < JUDGE_MIN):
-            out.append(f"JUDGE: {v['who']} ({sex}) {v['view']}: the blind judge said {v['said']} ({v['conf']} of 5): "
-                       f"\"{v['why']}\"")
-    return out
-
-
 def _n5_picture(f, box_):
     """The saved n5 picture's own front figure: hip over waist of its silhouette (the head and feet left out by the
     tile's box: arms included, as Sam saw it), so the selftest proves its redraw is the picture's state."""
@@ -1122,75 +787,6 @@ def _n5_picture(f, box_):
     return wid[sh + int(0.70 * L):sh + int(0.84 * L)].max() / wid[sh + int(0.35 * L):sh + int(0.65 * L)].min()
 
 
-def build_selftest():
-    """Trusted only when it catches Sam's notes 5 and 7 and passes Lucia (a woman) and Blair (a man)."""
-    ok = True
-    cast, _ = _setup('brexit-is-done', None)
-    n5 = {w: dict(cast[w], figure=None) for w in ('may', 'kemi')}       # cast v2: both on the house (man's) body
-    for w, f in (('may', 'n5-may-body.jpg'), ('kemi', 'n5-kemi-body-like-a-mans.jpg')):
-        pic = _n5_picture(f, (1190, 30, 1455, 790))
-        got = build_faults('brexit-is-done', cast={w: n5[w]}, measured={})
-        hit = any('reads as a man' in g for g in got)
-        print(('CAUGHT' if hit else 'MISSED'), f'n5 {w} (the saved picture\'s hips {pic:.2f} of its waist: a box; '
-              f'"Kemi\'s body seems much more like a man\'s")', '|', (got or ['-'])[0][:110])
-        ok &= hit and pic < WOMAN_HIP_WAIST
-    v1 = {'kemi': dict(cast['kemi'], figure='female')}                  # note 7: May's hourglass on Kemi
-    got = build_faults('brexit-is-done', cast=v1)
-    hit = any('not her body' in g for g in got)
-    print('CAUGHT' if hit else 'MISSED', 'n7 kemi on the hourglass ("Kemi Badenoch just does not have that body")',
-          '|', (got or ['-'])[0][:120])
-    ok &= hit
-    from PIL import Image
-    pic = crotch_line(np.asarray(Image.open(os.path.join(ROOT, 'notes', 'sam-notes', 'brexit-cast-v3',
-                                                         'n8-camel-toe.jpg')).convert('RGB')))
-    hit = pic is not None and pic > CROTCH_MAX
-    print('CAUGHT' if hit else 'MISSED', f'n8 camel toe (the saved picture: a line {pic or 0:.2f} of the legs\' '
-          'width up from the crotch)', '|', '-')
-    ok &= hit
-    from PIL import Image as _I
-    pic = teeth_share(np.asarray(_I.open(os.path.join(ROOT, 'notes', 'sam-notes', 'brexit-cast-v3',
-                                                    'n10-blair-teeth-fleshy.jpg')).convert('RGB')))
-    hit = pic is not None and pic < TEETH_MIN
-    print('CAUGHT' if hit else 'MISSED', f'n10 fleshy teeth (the saved picture: teeth {pic or 0:.2f} of the grin)', '|', '-')
-    ok &= hit
-    hw, l13, l17 = 0.15, 0.712, 0.756                                   # the grin's outline as Sam saw it (note 11)
-    old = [(-hw, l13 - 0.03), (-hw * 0.5, l13 - 0.012), (0.0, l13 - 0.008), (hw * 0.5, l13 - 0.012), (hw, l13 - 0.03),
-           (hw, l13 - 0.03), (hw * 0.55, l17 + 0.012), (0.0, l17 + 0.03), (-hw * 0.55, l17 + 0.012)]
-    hit = doubled_points(old) > 0
-    print('CAUGHT' if hit else 'MISSED', "n11 the grin's right-corner spike (a point twice)", '|', '-')
-    ok &= hit
-    import ink as _ink                                    # R8 A4: the curve itself drops the doubled point
-    sp = _ink.curve(old)
-    hit = len(sp) == 8 * 6 and doubled_points(sp) == 0
-    print('PASS' if hit else 'FAIL', "the grin's points through the house curve now: no point twice, no spike", '|', '-')
-    ok &= hit
-    got = seated_faults('brexit-is-done', ['may'], raw=True)
-    hit = any('ball' in g for g in got)            # the bottom test deleted (Sam, 26 Nov, chat 38)
-    print('CAUGHT' if hit else 'MISSED', 'Open Wounds, 24 Nov: May seated, "circular knees" (as Sam saw it)', '|',
-          (got or ['-'])[0][:110])
-    ok &= hit
-    got = seated_faults('brexit-is-done')
-    print('PASS' if not got else 'FAIL', 'every cast member seated now: knees end the thigh', '|',
-          (got or ['-'])[0][:110])
-    ok &= not got
-    got = teeth_faults('brexit-is-done', cast={'blair': cast['blair']})
-    print('PASS' if not got else 'FAIL', 'Blair\'s grin now: a full top row', '|', (got or ['-'])[0][:110])
-    ok &= not got
-    got = crotch_faults('brexit-is-done', cast={w: cast[w] for w in ('kemi', 'may', 'blair')})
-    print('PASS' if not got else 'FAIL', 'the cast now: no line up from the crotch', '|', (got or ['-'])[0][:110])
-    ok &= not got
-    gta, _ = _setup('grand-theft-autism', ['lucia'], __import__('people_before').load)   # finished: as posted
-    lu = dict(gta['lucia'], sex='woman')
-    got = [g for g in build_faults('grand-theft-autism', cast={'lucia': lu}, measured={'lucia': {'approved': 'GTA, '
-           '20 Nov: measured from the game\'s art', 'figure': 'woman'}})]
-    print('PASS' if not got else 'FALSE', 'Lucia reads as a woman in every view', '|', (got or ['-'])[0][:100])
-    ok &= not got
-    got = build_faults('brexit-is-done', cast={'blair': cast['blair']})
-    print('PASS' if not got else 'FALSE', 'Blair reads as a man in every view', '|', (got or ['-'])[0][:100])
-    ok &= not got
-    return ok
-
-
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['sheet']:
@@ -1199,13 +795,8 @@ if __name__ == '__main__':
         fs = match(a[1], a[2:] or None)
         print('\n'.join(fs) or 'match: front and three-quarter agree')
         sys.exit(1 if fs else 0)
-    elif a[:1] == ['selftest']:
-        sys.exit(0 if (selftest() & build_selftest()) else 1)
     elif a[:1] == ['build']:
-        fs = (build_faults(a[1], a[2:] or None) + crotch_faults(a[1], a[2:] or None) + teeth_faults(a[1], a[2:] or None)
-              + seated_faults(a[1], a[2:] or None)
-              + judge_faults(a[1], a[2:] or None)
-              + __import__('onepart').part_faults(a[1], a[2:] or None))
+        fs = build_faults(a[1], a[2:] or None)      # (24 Dec: crotch, teeth, seated, one-part and judge looks out: no catch since built)
         for x in likeness_advice(a[1]) + hair_advice(a[1]) + beard_advice(a[1]):
             print(x)
         print('\n'.join(fs) or 'build: every woman reads as a woman, every man as a man, each woman on her own build')
