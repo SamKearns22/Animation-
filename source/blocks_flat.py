@@ -2006,6 +2006,9 @@ def _person(S, G):
             S.did('arm' + far)
         _hair_over(S, G, lay, G['near'])
         S.did('head')
+        if _kit(G['s'], 'over') and G['s'].get('uni'):                  # a helmet or a stethoscope, from the side too (The Patriots 2, 24 Dec); the heroes' own draw theirs elsewhere
+            _kit(G['s'], 'over')(S, G)
+            S.did('body')
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
     behind = arms_behind(G)

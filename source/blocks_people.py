@@ -176,8 +176,15 @@ def _dressed(s, d, sex, age, no):
         if not d.get('short_sleeve'):
             s.pop('short', None), s.pop('seam', None)
     if d.get('flat'):
-        import blocks_chamber as CH
-        s = CH.dress_as(s, d['flat'])
+        if d['flat'].split()[0] in ('gown', 'swirl'):
+            import blocks_chamber as CH
+            s = CH.dress_as(s, d['flat'])
+        else:                                                           # working clothes (blocks_uniforms: The Patriots 2, 24 Dec); one nobody has drawn yet is said, never a crash
+            try:
+                import blocks_uniforms as UN
+                s = UN.dress_as(s, d['flat'])
+            except (ImportError, ValueError):
+                no.append(f"{d['flat']!r}: a uniform nobody has drawn yet (plain clothes are drawn)")
     if 'skirt' in ex:
         import blocks_skirts as SK
         s = SK.skirted(s, legs, long=.52)
