@@ -53,7 +53,6 @@ import blocks_poses as PO        # noqa: E402
 import places as PL              # noqa: E402  the sets, in metres
 
 FPS = 12
-B.SMOOTH[0] = True               # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films")
 TITLE = ()                       # no title card: the house rule since 15 Oct (Dumbsday lessons 3, Sam's Y 20 Dec)
 FRAMES = dict(whole=1.24, knees=.88, waist=.68, chest=.54, face=.42)     # how much of a standing person's height the picture's height shows
 CROWN = .17                      # the top of the head this far down the picture (under TikTok's own bar)
@@ -960,6 +959,7 @@ def film(g, name):
     import audiokit as MA
     import mouths
     import subtitles as SUB
+    B.SMOOTH[0] = True           # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"); set by a film, not by reading this file
     F = Film(name)
     one = lru_cache(4)(lambda t: F.state(t))
     more = lambda t: list(g['extra'](t)) if g.get('extra') else []                                # noqa: E731

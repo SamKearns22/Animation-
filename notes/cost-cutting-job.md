@@ -6,11 +6,14 @@
 - **Done (chat 2, 23 Dec): F measured, NOT adopted** (helper 27 of 37, finder 26; notes/learn/kit-finder/README.md). **G built:** `source/facesize.py`, on the shot board
   (`rough.py board`); liked films in notes/face-sizes.tsv; on Vetoed it says Trump 181 dots, MidTerminal 312, SMALLER 58%. **H built:** `source/prevents.py`, table
   notes/tool-jobs.tsv, printed by `handover.py start` for a NAME-job page. Tests: face_size_on_the_board, tool_job_names_its_notes. Full kit check NOT run.
-- **Limits of G:** 6 of 32 liked shots also read SMALLER (meant wide shots), so it is a line to look at, not a stop. A film drawn by the new flat body kit (blocks_flat) names
-  no heads, so the board says NOT MEASURED: I's engine must report them (views.TAP stages 'head' / 'head_end', or its own). Birthday 2 is like that now.
-- **Next: I STARTS NOW, chat 3 (Opus high), opened 24 Dec.** Sam, 24 Dec, told it waited for the Commons people: "The House build is a single film so generally not applicable to all films so I'd
-  start now". Plan first; the plan names the past notes it prevents (H) and takes in notes/clipping-job.md (its proposal goes first inside I; it has its own Y or N from Sam). The Commons chat goes on
-  beside it: leave its files alone. Then the full kit check (`--work-done "cost cutting job"`), once, in the job's last chat. After the next film: search share (F), "too far away" (G).
+- **Done (chat 3, 24 Dec): I built.** `source/film_plan.py`: a film is its people, places and plan texts (`new`, `faults`, `times NAME`); film_engine keeps a drawing until what is ON it changes; flat heads
+  reported (facesize works on flat films); the clipping job's tools plugged in (paint inside cover.nearest, flatsolid.solids in scene). satire_template.py is three lines on it. Tests: source/kittests_engine.py (8).
+  Proof: story/engine-proof-*.txt, 65 lines of text and no code of its own (Coplifting: 2,385 lines of code; Vetoed: 1,335). One plan line changed: 16 of 120 drawings made again, every kept one the same dot for dot.
+- **Limits of I:** the plan has no words for fights, crowds, cars, passing a thing from hand to hand or a turned camera's people behind an angled piece (a film adds `extra(t)`); no real take has been through it
+  yet (times were stand-ins); the first new film is the true measure of cost. Slow part of a preview: drawing people (3 s each drawing on one processor) and the clipping check (as long again, every time;
+  it looks at unchanged drawings too: keep its answer by `frame_key` next).
+- **Limits of G:** 6 of 32 liked shots also read SMALLER (meant wide shots), so it is a line to look at, not a stop.
+- **Next:** the next new film starts with `film_plan.py new NAME`; measure it with the meter. After it: search share (F), "too far away" (G).
 - **Needs Sam:** nothing. **Account A matches his screen:** 23 Dec, about 23:08 UTC, "This account is 69%"; our last reading (22:35) 69%. **B fits, not a same-minute match:**
   about 23:09 UTC, "Account B is on 19%"; our last B reading (21:58) 17%, rising about 3 points an hour. Compare with B's next reading near 23:09 when a chat there files one.
 - **Read:** this page; guides/job-packs.md "A tool job". **Open rule requests:** none

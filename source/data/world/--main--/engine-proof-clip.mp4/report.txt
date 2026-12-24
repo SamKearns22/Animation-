@@ -1,8 +1,9 @@
 The solid room: engine-proof 0.00-9.75 s, 40 frames at 12 a second
-  THROUGH: DID NOT RUN (no person could be placed in the room)
-  SEEN: DID NOT RUN (no person could be placed in the room)
+  THROUGH: RAN on 40 frames of 40
+  SEEN: RAN on 40 frames of 40
   ITEMS: DID NOT RUN (nobody carries a product in this span)
   LOOK: DID NOT RUN (nobody reaches or takes anything in this span)
   SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
-  LAYER: DID NOT RUN (fewer than two people placed in the room)
+  LAYER: RAN on 30 frames of 40
+  OWN: RAN on 40 frames of 40
   nothing found

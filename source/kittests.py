@@ -577,6 +577,8 @@ def main():
     t_all = time.time()
     for fn in pick:
         t0 = time.time()
+        if 'body' in sys.modules:
+            sys.modules['body'].SMOOTH[0] = False    # a new film a test loads switches it on for itself; the next test's old film is drawn without (stray_ink, jacket_triangle: 24 Dec)
         tr.start()
         try:
             ok, detail = fn()
