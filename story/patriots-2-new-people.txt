@@ -4,6 +4,10 @@
 # patriot: The Patriot
 head: house patriot
 
+# patient: The Patriot again, on the trolley: the same man with an oxygen mask over his balaclava
+head: house patriot
+flat: oxygen
+
 # paraf: the woman paramedic (invented; thirties, tired, dry; she has both paramedic lines)
 body: 1.67 m, build hourglass, woman
 skin: 238 204 182 | hair: pony, 122 72 44

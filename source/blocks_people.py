@@ -142,6 +142,9 @@ def entry(d):
         s['skin'] = tint.get('skin', B.SK)
     if own is None or d.get('outfit'):
         s = _dressed(s, d, sex, age, no)
+    elif d.get('flat'):                                                 # somebody in his own clothes with something put on over them (The Patriot under an oxygen mask)
+        import blocks_uniforms as UN
+        s = UN.dress_as(s, d['flat'])
     s['who'] = d.get('who')
     if d.get('height') or own is None:
         want = d.get('height') or (None if age else 1.66 if sex == 'f' else 1.77)

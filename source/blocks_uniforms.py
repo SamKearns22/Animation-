@@ -9,7 +9,8 @@
     coat | hoodie ............ a zipped coat with pockets and a hood, a hoodie with its pouch and strings
     then, after commas: stethoscope, lanyard, hood, no helmet
   dress_as(s, line) .......... puts it on a CAST entry (blocks_people calls it)
-  Not yet: the oxygen mask and the monitor leads.
+    oxygen ................... an oxygen mask over nose and mouth with its strap round the head, its tube going down to the chest (oxygen-mask-1, -2.jpg); as a line of its own (`flat: oxygen`) it goes over
+                               whatever the person wears already, a balaclava too. The leads and the rest of the tube: the trolley's own `leads` and `tube` (places_medical)
 """
 import re
 
@@ -22,6 +23,7 @@ import blocks_wear as W
 from blocks_dd_b import On, cuff
 
 dk = B.dk
+INK_ = FL.INK
 BLACK, SILVER, WHITE = (34, 34, 40), (196, 202, 206), (244, 244, 240)
 for _n, _of in (('tucked_tee', 'plain_tee'), ('tucked_jumper', 'plain_jumper')):          # a shirt tucked in: it ends at the belt
     B.WEAR[_n] = dict(B.WEAR[_of], hem=-.034)
@@ -237,6 +239,58 @@ def _leg(S, G, sd, path, rr, m):
         FL._cargo(S, G, sd, path, rr, m)
 
 
+CLEAR, STRAP = (196, 218, 216), (64, 116, 176)
+
+
+def _oxygen(S, G):
+    """A clear oxygen mask: a soft cone from the bridge of the nose to the chin, a ridge, two rows of holes, its strap over the ears and the tube off its front."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    q = PO.spots(G)
+    at, y1 = q['at'], B.face_of(G['s']).y1
+    P = lambda pts, closed=True: [at(x, y) for x, y in _curve(pts, closed)]                       # noqa: E731
+    c0, u = np.array(FL.body(G, [(0, .30)])[0]), q['u']
+    if G['side']:
+        S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 4.4, INK_)
+        S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 2.8, STRAP)
+        tip = np.array(at(168, y1 - 62))
+        chest = np.array(FL.body(G, [(FL._w(G, .33)[1] + .02, .33)])[0])
+        mid = (tip + chest) / 2 + np.array(at(176, y1 + 30)) - np.array(at(120, y1 - 20))
+        t = np.linspace(0, 1, 24)[:, None]
+        tube = (1 - t) ** 2 * tip + 2 * t * (1 - t) * mid + t ** 2 * chest
+        S.line(tube, 5., INK_)
+        S.line(tube, 3.2, CLEAR)
+        S.shape(S.poly(P([(92, y1 - 150), (120, y1 - 138), (150, y1 - 92), (156, y1 - 58), (134, y1 - 18), (92, y1 + 8), (66, y1 - 4), (58, y1 - 60), (66, y1 - 112)])), CLEAR, 1)
+        S.shape(S.poly([at(150, y1 - 78), at(172, y1 - 76), at(174, y1 - 50), at(150, y1 - 44)]), (232, 240, 240), .9)
+        S.line(P([(84, y1 - 138), (76, y1 - 90), (74, y1 - 40), (84, y1 - 2)], False), .8)
+        for x, y in ((112, y1 - 84), (118, y1 - 68), (112, y1 - 52)):
+            S.shape(S.poly([at(x + 5 * np.cos(g), y + 5 * np.sin(g)) for g in np.linspace(0, 6.28, 14)]), dk(CLEAR, .72), .5)
+        S.shape(S.poly([at(60, y1 - 104), at(82, y1 - 104), at(82, y1 - 78), at(60, y1 - 78)]), (232, 240, 240), .8)
+    elif G['view'] == 'front':
+        for sg in (1, -1):
+            S.line(P([(sg * 58, y1 - 84), (sg * 100, y1 - 104), (sg * 126, y1 - 122)], False), 4.4, INK_)
+            S.line(P([(sg * 58, y1 - 84), (sg * 100, y1 - 104), (sg * 126, y1 - 122)], False), 2.8, STRAP)
+        S.shape(S.poly(P([(0, y1 - 150), (26, y1 - 136), (58, y1 - 84), (56, y1 - 30), (28, y1 + 2), (0, y1 + 8), (-28, y1 + 2), (-56, y1 - 30), (-58, y1 - 84), (-26, y1 - 136)])), CLEAR, 1)
+        S.line(P([(-40, y1 - 84), (-20, y1 - 116), (0, y1 - 124), (20, y1 - 116), (40, y1 - 84)], False), .8)
+        for sg in (1, -1):
+            for y in (y1 - 78, y1 - 62, y1 - 46):
+                S.shape(S.poly([at(sg * 36 + 5 * np.cos(g), y + 5 * np.sin(g)) for g in np.linspace(0, 6.28, 14)]), dk(CLEAR, .72), .5)
+        tip, chest = np.array(at(0, y1 - 40)), c0 + np.array([.10 * G['k'], -.02 * G['k']])
+        t = np.linspace(0, 1, 24)[:, None]
+        tube = (1 - t) ** 2 * tip + 2 * t * (1 - t) * (tip + np.array([.0, -.16 * G['k']])) + t ** 2 * chest
+        S.line(tube, 5., INK_)
+        S.line(tube, 3.2, CLEAR)
+        S.shape(S.poly([at(16 * np.cos(g), y1 - 44 + 16 * np.sin(g)) for g in np.linspace(0, 6.28, 24)]), (232, 240, 240), .9)
+
+
+def _with_oxygen(old):
+    def go(S, G):
+        if old:
+            old(S, G)
+        _oxygen(S, G)
+    return go
+
+
 def _over(S, G):
     """What lies over everything: epaulettes, stethoscope, lanyard, helmet, mask."""
     s = G['s']
@@ -351,6 +405,13 @@ KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket')
 
 def dress_as(s, line):
     """`flat: ...` of a people file on a person (CAST entry): see the MAP."""
+    if line.strip() == 'oxygen':
+        old = s.get('kit') or s['wear']
+        name = f'{old}+oxygen'
+        if name not in FL.KIT:
+            k = dict(FL.KIT.get(old, {}))
+            FL.KIT[name] = dict(k, over=_with_oxygen(k.get('over')))
+        return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
     more = [q for q in more if q]
