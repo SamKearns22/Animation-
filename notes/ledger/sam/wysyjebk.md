@@ -24,3 +24,6 @@ See reference. Santa's arm clips through his clothes -- why was that not 'seen'
 Fix and then final render
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-24T08:04:13
+Please write the dialogue in the film for me to copy and paste to a friend
+
