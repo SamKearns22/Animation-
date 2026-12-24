@@ -23,6 +23,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet)
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
+    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things. In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
@@ -61,10 +62,12 @@ TITLE = ()                       # no title card: the house rule since 15 Oct (D
 FRAMES = dict(whole=1.24, knees=.88, waist=.68, chest=.54, face=.42)     # how much of a standing person's height the picture's height shows
 CROWN = .17                      # the top of the head this far down the picture (under TikTok's own bar)
 WALK = dict(walks=('walk', .65, 1.45), runs=('run', .7, 1.35))           # the recording, and how much slower or faster than life it may go
+SWINGS = ((0., 0.), (3 / 12, 1.), (7 / 12, -.9), (11 / 12, .65), (15 / 12, -.4), (19 / 12, 0.))      # a head shake: seconds, how far; eased from one to the next, so it starts, turns and stops softly
+SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'turns', 'holds', 'walks', 'runs', 'sits', 'does')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does')
 
 
 class Bad(ValueError):
@@ -434,6 +437,12 @@ class Film:
             elif ch == 'nods':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t - .12, t1=t + .45)
+            elif ch == 'shakes':
+                m = re.match(r'(slight\s+)?at\s+(.+)$', what)
+                if not m:
+                    raise Bad('`shakes: at TIME` or `shakes: slight at TIME`')
+                t = round(self.when(m.group(2), n, s) * FPS) / FPS                                # on a drawing, so that each swing's far end is drawn
+                k.update(t0=t, t1=t + SWINGS[-1][0], by=.55 if m.group(1) else 1.)
             elif ch == 'holds':
                 m = re.match(r'([LR])\s+(\w+)$', what)
                 if not m and what != 'nothing':
@@ -660,6 +669,7 @@ class Film:
                 if far > .3:
                     miss = v[:2] - G['hand' + sd]
                     go[sd][:2] += np.clip(miss, -.15, .15) if far > .99 else 0.
+        f['shake'] = self.shake(s, w, mk, t)
         ex, talk = f['ex'], act.lips(t)[1]
         for q, v in self.feeling(w, t).items():                                              # the feeling's own mouth gives way to the words and comes back after them
             if q == 'gaze':
@@ -705,7 +715,7 @@ class Film:
                         g = dict(g, **{q: v for q, v in between(dict(still, root=np.asarray(still['root'], float) * [0, 1, 0] + a * [1, 0, 1]), g, smooth((t - k['t0'] + 1. / FPS) / .25)).items() if q in ('R', 'root')})
                     elif k['t1'] < cut['t1'] - .05 and t > k['t1'] - .25 and d['view'] == view:
                         g = dict(g, **{q: v for q, v in between(g, dict(still, root=np.asarray(still['root'], float) * [0, 1, 0] + z * [1, 0, 1]), smooth(1 - (k['t1'] - t) / .25)).items() if q in ('R', 'root')})
-                f = dict(g, ex=f['ex'])
+                f = dict(g, ex=f['ex'], shake=f['shake'])
                 return f, view, ('act', k['what'], view, i)
         c = PH.chair_at(self, s, w, mk, t)
         if c and not plain_:                                                                 # it stands where it stands: he sits down on it and gets up from it
@@ -754,6 +764,15 @@ class Film:
         notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
         face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1])) * self.camera(s, t)[0]
         return float(np.clip(3.9 * 480. / max(face, 1.), 2.2, 13.))
+
+    def shake(self, s, w, mk, t):
+        """How far the face has slid sideways in a head shake (blocks_face.Draw's `shake`), + to the right of the picture; sized to the framing as a nod is, SHAKE times as far."""
+        for k in self.K[w]['shakes']:
+            if k['t0'] < t < k['t1']:
+                for (a, x), (b, y) in zip(SWINGS, SWINGS[1:]):
+                    if t - k['t0'] <= b + 1e-6:
+                        return float(np.clip(SHAKE * self.nod_size(s, mk, t), 7., 12.)) * k['by'] * (x + (y - x) * smooth((t - k['t0'] - a) / (b - a)))
+        return 0.
 
     def eyes(self, s, w, mk, t, view):
         a, b, u = self.now(self.K[w]['looks'], t)
@@ -1021,6 +1040,12 @@ class Film:
                     low = self._framed(k['what'], s, s['t0'])[1]
                     if low:
                         out.append(f'line {s["camera"][0]}: {low}')
+            for w in s['people']:
+                for k in self.K[w]['shakes']:
+                    if s['t0'] <= k['t0'] < s['t1'] and self.mark(w, k['t0']):
+                        v = next((q['view'] for q in self.state(k['t0'] + .25)['people'] if q['who'] == w), 'front')
+                        if v != 'front':
+                            out.append(f'line {k["n"]}: shot {s["name"]}: {w} shakes their head ' + ('with their back to us: it hardly shows' if v == 'back' else 'side on: nothing would move') + ' (it reads from the front: `faces us`)')
             for a, w in enumerate(s['people']):
                 for v in s['people'][a + 1:]:
                     m, o = self.mark(w, s['t0']), self.mark(v, s['t0'])
@@ -1323,6 +1348,9 @@ def main(g, a=None):
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
                  write_wav=MA.write_wav, set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
                  span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None)
+        if small and '--span' not in a:                             # the animatic is done: what a stranger sees in it, beside what the plan meant (stranger.py); nothing waits for it
+            import stranger
+            stranger.pack(name, a[1])
         if not g['SUBS_IN_PICTURE']:
             print(f'no subtitles in this render: finish it with  python3 source/finish.py {a[1]} OUT.mp4 --film {mod}')
     else:

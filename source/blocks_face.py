@@ -475,14 +475,17 @@ def house(P, **over):
 
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
+SHAKE_EDGE = .7                                   # how much less than the middle of the face its outline, hair and ears move in a head shake
+
 
 def hang_long(F):
     return bool(F.shells) and F.shells[0]['ys'][-1] > F.y1 + 20
 
 
 class Draw:
-    def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0.):
+    def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0., shake=0.):
         self.F, self.P, self.box, self.bg = F, F.P, box, bg
+        self.shake = shake                                     # a flat head shake: the drawn face slides sideways, the outline, hair and ears a little the same way (Sam, 24 Dec)
         self.slide = slide                                     # a flat nod: the drawn face slides down (or up) between the hair and the neck, nothing is tipped (Sam, 24 Dec)
         rest = F.P.get('rest', {})                             # their own resting look, under whatever they feel now
         k = 1 - min(1, sum(abs(v) for n, v in ex.items() if n in ('brow', 'frown', 'worry', 'browL', 'browR', 'smile') and not isinstance(v, tuple)))
@@ -505,6 +508,9 @@ class Draw:
             __import__('flat2d').solid('a head turned or tipped in 3D: ' + str(getattr(F, 'who', '') or 'blocks_face'))
         self.nk = None
         if neck is not None:                                     # filled in between its rings
+            if shake:                                            # the top of the neck goes with the jaw, or its corner shows beside the cheek; at the collar it stands still
+                n_ = np.asarray(neck, float); q = n_.reshape(-1, 3); w = 1 - ss(q[:, 1], F.P['mouth_y'] + 10, max(F.y1 + 30, F.P['mouth_y'] + 60))
+                q = q + (self._slid(q) - q) * w[:, None] * (1 if self.R[0, 0] > 0 else -1); neck = q.reshape(n_.shape)
             v = np.concatenate([neck, neck[:, :1]], 1).astype(np.float32); step = .55 if scale > .4 else .8
             nr, nc = int(np.linalg.norm(np.diff(v, axis=0), axis=2).max(1).sum() / step) + 2, int(np.linalg.norm(np.diff(v, axis=1), axis=2).sum(1).max() / step) + 2
             a, b = np.meshgrid(np.linspace(0, v.shape[1] - 1, nc, dtype=np.float32), np.linspace(0, len(v) - 1, nr, dtype=np.float32))
@@ -550,11 +556,14 @@ class Draw:
         return (X - PIVOT) @ R.T + PIVOT
 
     def _slid(self, X):
-        """A nod on a flat drawing: most in the middle of the face, less at its edge, the crown and the chin; the neck stays."""
-        if not self.slide:
+        """A nod on a flat drawing: most in the middle of the face, less at its edge, the crown and the chin; the neck stays. A head shake is the same sideways, and its edge, hair and ears come along a little."""
+        if not self.slide and not self.shake:
             return X
-        w = (1 - .55 * ss(np.abs(X[:, 0]), 35, 125)) * (.45 + .55 * ss(X[:, 1], self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(X[:, 1], self.P['mouth_y'], self.F.y1))
-        X = X.copy(); X[:, 1] += 2.0 * self.slide * w
+        x, y = X[:, 0], X[:, 1]; X = X.copy()
+        if self.slide:
+            X[:, 1] = y + 2.0 * self.slide * (1 - .55 * ss(np.abs(x), 35, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(y, self.P['mouth_y'], self.F.y1))
+        if self.shake:
+            X[:, 0] = x + 2.0 * self.shake * (1 - SHAKE_EDGE * ss(np.abs(x), 30, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110))
         return X
 
     def px(self, X):
@@ -673,7 +682,7 @@ class Draw:
                 x_, y_, w_, h_, sz = st[j]
                 if sz < 2500 and x_ > 0 and y_ > 0 and x_ + w_ < w and y_ + h_ < h:
                     m = lab == j; N[m] = HAIR; D[m] = np.maximum(D[m], np.median(D[(cv2.dilate(m.astype(np.uint8), el) > 0) & ~m]))
-        if self.ex.get('jaw', 0) > .05:                          # the stretch the dropped jaw opens is mouth, not a hole
+        if self.ex.get('jaw', 0) > .05 and self.R[2, 2] > 0:     # (never from behind: the mouth came out on the back of the head) the stretch the dropped jaw opens is mouth, not a hole
             ym, w_ = self.P['mouth_y'], .75 * abs(self.P['mouth']['ot'][-1][0]); x_ = np.linspace(-w_, w_, 24)
             q = np.vstack([F.on_skin(np.c_[x_, 0 * x_ + ym - 6]), F.on_skin(np.c_[x_[::-1], 0 * x_ + ym + 10])])
             t_ = self.turn(q); m = np.zeros(N.shape, np.uint8)
@@ -1171,10 +1180,10 @@ class Draw:
 
     def _ln(self, T, w, clip, ends=(.4, .4), col=INK):
         inv = (T - PIVOT) @ self.R + PIVOT
-        if self.slide:                                         # back to where it was before the nod slid it
+        if self.slide or self.shake:                           # back to where it was before the nod or the shake slid it
             y = inv.copy()
-            for _ in range(4):
-                y[:, 1] = inv[:, 1] - (self._slid(y)[:, 1] - y[:, 1])
+            for _ in range(4 if not self.shake else 8):
+                y = inv - (self._slid(y) - y)
             inv = y
         jaw = self.ex.pop('jaw', 0)
         self.stroke(inv, w, col, ends, clip=clip, tol=16)

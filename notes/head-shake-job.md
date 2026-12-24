@@ -12,4 +12,10 @@ From the front first. From the side and behind: say plainly what reads, or that 
 **Other chats:** beards (notes/beards-job.md) works in blocks_face and blocks_side too: small edits, merge the main line before pushing. Leave source/commons_flat.py alone.
 
 ## Where it stands
-- Not started.
+- **BUILT 24 Dec (chat session_01J1JB7VSMY4mWzaZGMpHimh). Clip sent to Sam: animations/head-shake.mp4; his Y/N awaited.**
+- In a plan: `A shakes: at TIME`, or `A shakes: slight at TIME` (the old people's "no idea"). Five swings, each smaller, 1.6 s; sized by the framing as a nod is (film_plan.SWINGS, SHAKE; blocks_face.SHAKE_EDGE: how much less the outline moves).
+- The face slides sideways in `blocks_face._slid`; outline, hair and ears 30% as far; the top of the neck follows the jaw and stands still at the collar (without that the neck's corner showed beside the cheek).
+- Looked at, front: Burnham and Rayner (glasses), Rayner (long hair, talking), an invented man with and without a beard, Hemsworth (beard), the Patriot (balaclava, and talking): all slide together.
+- **From behind it hardly shows; from the side nothing moves.** `film_plan.py faults` says so by line. Learning needed for a side one: a second side drawing with the face a little towards us.
+- Found and fixed on the way: a person talking with their back to us had an open mouth drawn on the back of the head (blocks_face, the dropped-jaw patch).
+- The test clip: story/head-shake-*.txt, source/head_shake.py. It has no voice.
