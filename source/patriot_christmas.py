@@ -13,6 +13,7 @@ in one grotto (story/patriot-christmas-places.txt, places_grotto). Shots, order 
   stand(name, x, d, ...) ..... someone standing (z: the floor under them; `raise_`: metres off it)
   santa_sits, on_lap ......... Santa in his chair; The Patriot sideways across his lap (legs over, feet off the floor)
   arm, both .................. a hand to a place in the body's own frame
+  voiced ..................... the lines with the takes the film plays in them (patriot_christmas_sound), for the voice check
   gift, fabric ............... the wrapped present; the black fabric (folded, its plain back, its front with the word)
   PANELS, board .............. the shot board: fifteen pictures of the twelve shots
 
@@ -571,6 +572,7 @@ SMOOTH_WHY = 'the camera follows The Patriot through shots 1 and 2 and closes in
 SMOOTH_SHOTS = ('1', '2', '10')
 SHOTS, DUR = LN.SHOTS, LN.DUR
 LINES = LN.film_lines()
+SWEARS_OK = [(11, 'dickhead', 'Sam, 23 Dec, question 4: Y, left unbleeped and written in full')]
 SHOT_CAST = {'1': ['patriot', 'santa', 'elf'] + [w + str(i) for w, n in (('mum', 3), ('dad', 3), ('kid', 5)) for i in range(1, n + 1)],
              **{str(i): ['patriot', 'santa', 'elf'] for i in range(2, 13)}}
 VIEW = {'1': 'run', '2': 'run', '3': 'two', '4': 'close', '5': 'two', '6': 'close', '7': 'two', '8': 'waist', '9': 'waist', '10': 'stare', '11': 'stare', '12': 'wide'}
@@ -625,6 +627,21 @@ def picture(t):
 
 def caption_at(t):
     import subtitles
+    for ln in LINES:                                        # his own takes: the words break where he pauses and at a sentence's end (row 23),
+        if ln.get('heard') and '_pieces' not in ln:         # each piece up on its first word
+            ws, h, k, cut = (ln.get('sub') or ln['text']).split(), ln['heard'], 0, []
+            for i in range(1, len(ws) + 1):
+                if i == len(ws) or h[i][0] - h[i - 1][1] >= .25 or ws[i - 1][-1] in '.!?':
+                    said = []                               # one breath: [first word, past its last word] of each piece
+                    for c, _ in subtitles.chunks(' '.join(ws[k:i])):
+                        said.append([k, k + len(c.split())])
+                        k += len(c.split())
+                    for a, b in zip(said, said[1:]):        # up for under half a second: it takes the next piece's first word
+                        while h[b[0]][0] - h[a[0]][0] < .5 and b[1] - b[0] > 1:
+                            a[1] += 1
+                            b[0] += 1
+                    cut += said
+            ln['_pieces'] = [(' '.join(ws[a:b]), max(0.0, ln['words'][a][0] - ln['words'][0][0] - .06)) for a, b in cut]
     for ln in LINES:                                        # no voice yet: his fastest lines keep to their words, or the
         if ln['n'] in (6, 7) and '_pieces' not in ln:       # first words flash by (0.17 s) to make room for the rest
             k, out = 0, []
@@ -633,6 +650,12 @@ def caption_at(t):
                 k += len(c.split())
             ln['_pieces'] = out
     return subtitles.caption_at(LINES, t)
+
+
+def voiced():
+    """The lines, each with a recording carrying the sound the film plays (the voice check and the sound read the same)."""
+    import patriot_christmas_sound as SO
+    return SO.give(LINES) if not any('_voice' in ln for ln in LINES) else LINES
 
 
 def overlay(img, t):
@@ -648,10 +671,18 @@ SMALL = (720, 1280)
 KEEP = os.path.expanduser('~/.cache/patriot-christmas')
 
 
+def _kept():
+    """Where this timing's drawings are kept. They are filed by frame number, so a line or a shot retimed starts a new folder: animatic 6
+    nearly went out with animatic 5's drawings under the new voices (24 Dec). A drawing changed at the same timing still needs --redo."""
+    import hashlib
+    told = repr((SHOTS, [(ln['who'], ln['text'], ln['words']) for ln in LINES]))
+    return f'{KEEP}/{hashlib.md5(told.encode()).hexdigest()[:10]}'
+
+
 def _drawn(i):
     """One drawing of the film, kept: (its path, the body check's faults)."""
     import humancheck as HC
-    f = f'{KEEP}/{i:04d}'
+    f = f'{_kept()}/{i:04d}'
     if os.path.exists(f + '.png') and os.path.exists(f + '.json'):
         return f
     import json
@@ -664,52 +695,73 @@ def _drawn(i):
     return f
 
 
+def _shown(job):
+    """One drawing made ready for the video by one of the four workers (the paper look and the words used to wait in one queue, 24 Dec):
+    (the body check's faults, the bytes of every frame that shows it)."""
+    import json
+    from PIL import Image
+    import film_engine
+    import house_look
+    d, ks, clean, size = job
+    f = _drawn(d)
+    pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
+    with open(f + '.json') as fh:
+        body = [tuple(b) for b in json.load(fh)]
+    if clean:
+        return body, [pic.convert('RGB').resize(size, Image.LANCZOS).tobytes()] * len(ks)
+    return body, [film_engine.stamp(overlay(pic.copy(), k / FPS).convert('RGB').resize(size, Image.LANCZOS), k / FPS, shot_of(k / FPS)).tobytes() for k in ks]
+
+
 def animatic(out, redo=(), clean=False):
-    """The rough film for Sam: the paper look, the words on screen, no voice (a silent track), the time and shot in the corner.
+    """The rough film for Sam: the paper look, the words on screen, the voices recorded so far, the time and shot in the corner.
     clean: the final's own picture from the same kept drawings: full size, no words, no clock (finish.py adds the words and the speed)."""
     size = (1080, 1920) if clean else SMALL
-    import json
     import subprocess
     import time
     from multiprocessing import Pool
     import cv2
     import imageio_ffmpeg
-    from PIL import Image
-    import film_engine
-    import house_look
+    import audiokit
     import humancheck as HC
+    import patriot_christmas_sound as SO
     one_film()
+    wav = out + '.voices.wav'
+    audiokit.write_wav(wav, SO.soundtrack(LN.film_lines(), DUR))
     cv2.setNumThreads(1)
-    os.makedirs(KEEP, exist_ok=True)
+    keep = _kept()
+    os.makedirs(keep, exist_ok=True)
     n = int(round(DUR * FPS))
     first = [int(round(drawn_at(i / FPS) * FPS + 1e-3)) for i in range(n)]
     if redo:
         for i in set(first):
-            if shot_of(i / FPS) in redo and os.path.exists(f'{KEEP}/{i:04d}.json'):
-                os.remove(f'{KEEP}/{i:04d}.json')
+            if shot_of(i / FPS) in redo and os.path.exists(f'{keep}/{i:04d}.json'):
+                os.remove(f'{keep}/{i:04d}.json')
     p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
-                          '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    hc, ids, said, last = HC.Writer(os.path.basename(out)), sorted(set(first)), 0, None
+                          '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    hc, said, i, runs = HC.Writer(os.path.basename(out)), 0, 0, []
+    for k, d in enumerate(first):                                  # each drawing with the frames that show it
+        if runs and runs[-1][0] == d:
+            runs[-1][1].append(k)
+        else:
+            runs.append((d, [k]))
     with Pool(4) as pool:
-        got = pool.imap(_drawn, ids)
-        for i in range(n):
-            if first[i] != last:
-                last, f = first[i], next(got)
-                pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
-                with open(f + '.json') as fh:
-                    hc.frame(i / FPS, [tuple(b) for b in json.load(fh)])
-            if clean:
-                p.stdin.write(pic.convert('RGB').resize(size, Image.LANCZOS).tobytes())
-            else:
-                im = overlay(pic.copy(), i / FPS).convert('RGB').resize(size, Image.LANCZOS)
-                p.stdin.write(film_engine.stamp(im, i / FPS, shot_of(i / FPS)).tobytes())
-            if i % 48 == 0:
-                print(f'frame {i}/{n}', flush=True)
-            while said + 25 <= 100 * (i + 1) // n:
-                said += 25
-                print(f'PROGRESS {said}% (frame {i + 1}/{n}) {time.strftime("%H:%M")}', flush=True)
+        for b in range(0, len(runs), 120):                         # in blocks, so finished frames never pile up in memory
+            for body, shown in pool.imap(_shown, [(d, ks, clean, size) for d, ks in runs[b:b + 120]]):
+                hc.frame(i / FPS, body)
+                for raw in shown:
+                    p.stdin.write(raw)
+                    if i % 48 == 0:
+                        print(f'frame {i}/{n}', flush=True)
+                    i += 1
+                    while said + 25 <= 100 * i // n:
+                        said += 25
+                        print(f'PROGRESS {said}% (frame {i}/{n}) {time.strftime("%H:%M")}', flush=True)
     p.stdin.close()
     p.wait()
+    os.remove(wav)
+    if not clean:                                           # (the final's is set by finish.py)
+        import loudness
+        print(loudness.level(out), flush=True)
     hc.finish(out)
     print('FINAL PICTURE DONE' if clean else 'ANIMATIC DONE', out, flush=True)
 

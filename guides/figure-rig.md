@@ -84,9 +84,9 @@ Standing legs are straight in every view: a knee near full reach locks onto the 
   given keys). New poses are added to the library, not typed into a shot.
 
 ## 4. Contacts: proof that things touch
-- **Feet on the floor:** a standing person's soles are on the floor line (`check_feet_on`); seated, the hips are on
-  the seat (`check_seated`).
-- **Hands on things:** a contact point (fingertip, palm on a rail) must land on the thing (`check_on`), e.g. the
+- **Feet on the floor:** a standing person's soles are on the floor line; seated, the hips are on
+  the seat.
+- **Hands on things:** a contact point (fingertip, palm on a rail) must land on the thing, e.g. the
   typing fingertips inside the keyboard. Things a person uses sit at real working heights: a desk and keyboard
   at elbow height when seated; a hospital trolley's mattress at the staff's waist; a counter at hip height.
 - **Lying down:** a person lying on a bed is drawn side-on on their back, face up, resting on the mattress, the
@@ -198,7 +198,6 @@ once floated between them.
 | Unreachable target | `Rig.arm` | the hand can't reach without stretching |
 | Fingertips on the keyboard | patriots2 `check_on_keys` | a typing fingertip misses the keys |
 | Set pieces apart | `check_apart` (ward, ambulance, desk) | two listed outlines overlap |
-| Feet / seat contact | `check_feet_on`, `check_seated` | soles off the floor, hips off the seat |
 | Sitting kit | `sitting.py audit` (every pose and move) | hips off the seat, a foot off the floor or sliding while weighted, a leg that can't reach or a knee bent backwards, a resting forearm or elbow off its surface (rule 78), the chair not following a lean back, the head dipping on a rise (rule 80), hips up before the body is over the feet; a foot off what it rests on (floor, desk top, the other knee) or a dangling foot touching down; a leg or shoe through the seat, the desk or the other leg; a gap behind the back where it should rest on the chair, or a back through it; a perch off the seat's front third; the desk moving in a swivel |
 | Resting arms (rule 78) | `kitchecks.rests` (pre-flight, from the film's `RESTS`) | a listed forearm or elbow more than 1 cm below its surface, an elbow floating over it or off its edge, or an arm posed resting that `RESTS` leaves out |
 | Captions | `preflight.py` | over 2 rows, 700 px or 42 characters a row; faster than ~200 words a minute |

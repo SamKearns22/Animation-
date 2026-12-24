@@ -3,7 +3,7 @@
 Open the one file named; its first lines (MAP) list what is in it. For anything else: `python3 source/page.py FILM find "plain words"`.
 
 **A new film**
-- start one: copy this: `source/satire_template.py`
+- start one: `film_plan.py new NAME`: `source/film_plan.py`
 - what every film shares: `source/film_engine.py`
 - its steps, first to last: `source/kitfilm.py`
 
@@ -62,8 +62,8 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 281 files, 149,456 lines.
-- Run by name, or by a test: 70 files, 30,446 lines. Kit tests: 23 files, 19,882 lines.
+- A new film loads: 282 files, 150,384 lines.
+- Run by name, or by a test: 71 files, 30,477 lines. Kit tests: 24 files, 20,070 lines.
 - Finished films' own, no new film loads them: 75 files, 45,855 lines. Loaded by nothing in use: 51 files, 17,173 lines.
 - The code finder already puts finished films' code last; a plain search does not, so use the finder first.
 - Finished films' code a new film still drags in: ad_vanced_notice_cast, blessed, blessed_cast, blessed_checks, blessed_jury, blessed_sets, blessed_walliams, brexit_is_done, brexit_is_done_action, coplifting, coplifting_cast, coplifting_grab, coplifting_work, midterminal_cast, mossad, mossad_audio, patriots5_cast, patriots5_tower, press_secretary, remakes_cast, remakes_creatures, remakes_sets, traitors_cast.

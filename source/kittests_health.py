@@ -3033,7 +3033,7 @@ def flat_people_from_a_people_file():
     ok = ok and C['tm']['tint']['skin'] == (120, 78, 56) and C['tm']['top'] == (40, 60, 50) and C['tw'].get('skirt') and C['tw']['sex'] == 'f' and C['tm']['build'] == 'heavy' and 'child' in C['tk']['build']
     said = ' '.join(P.missing('kittest-people'))
     ok = ok and 'Nobody Traced' in said and 'santa hat' in said and not any(q in said for q in ('tm:', 'tw:', 'tk:'))
-    src = open(os.path.join(HERE, 'satire_template.py'), encoding='utf-8').read()
+    src = open(os.path.join(HERE, 'film_plan.py'), encoding='utf-8').read()
     old = [q for q in ('B.person(', 'import views', 'import limbs') if q in src]
     from PIL import Image
     import body

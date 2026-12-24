@@ -898,8 +898,8 @@ def plangate_use(R):
 def clipping_reach(R):
     """Every way a flat person is drawn reaches the checks, and a new film's picture is laid by distance with steady lines (24 Dec)."""
     src = lambda m: open(os.path.join(ROOT, 'source', m + '.py'), encoding='utf-8').read()
-    T, FL_, K = src('satire_template'), src('blocks_flat'), src('kittests_clipping')
-    miss = [w for w, ok in (('the template does not lay its picture by distance', 'with cover.nearest(img):' in T), ('the template\'s lines may pop', 'B.SMOOTH[0] = True' in T),
+    T, FL_, K = src('film_plan'), src('blocks_flat'), src('kittests_clipping')
+    miss = [w for w, ok in (('the film engine does not lay its picture by distance', 'with cover.nearest(img):' in T), ('the film engine\'s lines may pop', 'B.SMOOTH[0] = True' in T),
                             ('a flat person drawn by a film\'s own route is not handed over', 'side_door(S, G)' in FL_), ('no test stages every way of drawing', 'def clipping_seen_every_way' in K)) if not ok]
     return ('ok', 'the nearest thing shows by itself in new films, and flat people reach both checks by any route') if not miss else ('partly', '; '.join(miss))
 
@@ -911,7 +911,31 @@ def clipping_use(R):
     return ('partly', f'Sam has pointed at {_plural(len(said), "thing")} going through another since 24 Dec: find why it was not seen') if said else ('ok', 'no clipping note from Sam since it was built on 24 Dec (no new film yet either)')
 
 
+def filmplan_reach(R):
+    """The template and the proof scene read from their texts with nothing wrong, and every new film's file is only the call to the engine (24 Dec)."""
+    import film_plan as FP
+    bad = []
+    for name in ('satire-template', 'engine-proof'):
+        try:
+            F = FP.Film(name)
+            bad += [f'{name}: {q}' for q in F.vanishing() + F.reaches()]
+        except Exception as e:
+            bad.append(f'{name}: {e}')
+    if "film_plan.film(globals()" not in open(os.path.join(ROOT, 'source', 'satire_template.py'), encoding='utf-8').read():
+        bad.append('the template does not go through the engine')
+    return ('ok', 'the template and the proof scene are drawn from their texts, nothing wrong in either') if not bad else ('partly', '; '.join(bad)[:300])
+
+
+def filmplan_use(R):
+    """Films begun since it was built that go through it."""
+    import glob
+    plans = [os.path.basename(p)[:-len('-plan.txt')] for p in glob.glob(os.path.join(ROOT, 'story', '*-plan.txt'))]
+    on = [n for n in plans if n not in ('satire-template', 'engine-proof') and os.path.exists(os.path.join(ROOT, 'source', n.replace('-', '_') + '.py'))]
+    return 'ok', f'{_plural(len(on), "film")} drawn through it since it was built on 24 Dec' + ('' if on else ' (no new film yet)')
+
+
 TOOLS = [
+    ('filmplan', 'The film engine', 'a new film is drawn from its people, places and plan by one engine, and what cannot be drawn is said first', filmplan_reach, filmplan_use),
     ('clipping', 'The clipping checks', 'nothing passes through anything, in any way we draw', clipping_reach, clipping_use),
     ('handover', 'The handover', 'nothing Sam says or decides is lost between one chat and the next', handover_reach, handover_use),
     ('costwatch', 'The cost watch', 'every step is priced and a chat hands over in time at amber and red', costwatch_reach, costwatch_use),

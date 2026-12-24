@@ -351,12 +351,15 @@ def _flat_real(r, items, who, part, thing, pen, at):
 
 
 def _view(orig):
-    def view(v):
+    def view(v, cam=None):
         r = REC[0]
         if r is not None and v is not None:
             r.view = v.get('name')
-            r.cam = dict(v.get('camera') or {})
-        return orig(v)
+            r.cam = c = dict(v.get('camera') or {})
+            if cam is not None and c and (cam.z, cam.cx, cam.cy) != (1.0, 540.0, 960.0):     # the film's camera has moved in or across on that view: the same lens point, a longer lens
+                z = float(cam.z)                                                           # (else everybody in a close-up counted as z times life size: a hanging arm "18 cm into" the man beside it, 24 Dec)
+                c.update(lens=float(c['lens']) * z, horizon=(float(c['horizon']) - cam.cy) * z + 960.0, centre=(float(c.get('centre', 540.0)) - cam.cx) * z + 540.0)
+        return orig(v, cam)
     return view
 
 

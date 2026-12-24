@@ -10,15 +10,20 @@ the shared checks) · Staging and acting (the audit, viewchecks, voices, clipche
 Sound · Overlays and Hook Text · Before every render (pre-flight) · Render · If a check fails.
 
 ## Start
-1. **The people (body kit stage 7, 23 Dec):** copy `story/satire-template-people.txt` to `story/NAME-people.txt` and write who
+1. **The people (body kit stage 7, 23 Dec):** in `story/NAME-people.txt` (made by the command below) write who
    they are, a few plain lines each (height, build, skin, hair, clothes; the words are at the top of `source/people.py`).
    The template turns them into the house's flat 2D people, front, side and back, with nothing else to set
    (`source/blocks_people.py`, the front door; its MAP says how any move goes on the picture). First run
    `python3 source/blocks_people.py missing NAME`: it names what cannot be drawn yet (a real person whose head is not
    traced, a garment nobody has drawn). Build those or tell Sam; the template's checks stop on them.
-   Then copy `source/satire_template.py` to `source/NAME.py`; set `NAME`, and change only its STORY section (title,
-   where people stand, who looks at whom, lines, shots, actions as beats). Everything else is already wired in. Set
-   `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
+   **The film is its words (cost cutting step I, 24 Dec):** `python3 source/film_plan.py new NAME` makes the film's code
+   (nothing in it to change) and its three text files: `story/NAME-people.txt`, `NAME-places.txt` (the sets, in metres,
+   and the cameras) and `NAME-plan.txt` (the lines, the shots, where people stand and look, what they feel and do, each
+   tied to a time or to a word as it is said). All the plan's words are at the top of `source/film_plan.py`; a worked
+   example is `story/engine-proof-plan.txt`. Then `python3 source/film_plan.py faults NAME`, seconds: what cannot be drawn
+   as written, by line number, and how big each face will be. Put it right in the text before drawing anything. Only the
+   drawings a changed line touches are drawn again. What the plan has no words for goes in the film's own `extra(t)`:
+   say so to Sam, and if a second film needs it, give the plan the word. Set `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.
    **Build only what the camera shows (rules 54, 24):** before splitting anything into parts, decide how its ending
    looks and which parts the camera sees break; each new build is a NEW row in the film's list (no price: Sam, 23 Dec).

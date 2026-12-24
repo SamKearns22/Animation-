@@ -146,11 +146,11 @@ def _old(path):
 
 
 def sort_out(ids, shot_of, fps, cache, code, pool):
-    """ids: this render's pictures, in order. Those drawn by older code that would come out the same are kept (stamped with this code). Returns (kept, drawn to
+    """ids: this render's pictures, in order; code: {picture: the stamp it must carry} (film_engine._prints). Those drawn by older code that would come out the same are kept (stamped with this code). Returns (kept, drawn to
     compare, {shot: how many pictures must be drawn})."""
     import film_engine as E
     at = lambda i: os.path.join(cache, f'{i:04d}.png')
-    late = [i for i in ids if not E.frame_kept(at(i), code) and _old(at(i))]
+    late = [i for i in ids if not E.frame_kept(at(i), code[i]) and _old(at(i))]
     if not late:
         return 0, 0, {}
     words = dict(pool.imap_unordered(_same_words, late, chunksize=4))
@@ -176,7 +176,7 @@ def sort_out(ids, shot_of, fps, cache, code, pool):
             plain = _left(at(i)).get('told') is None              # a film that cannot say: the two pictures either side decide
             if a is not None and b is not None and same[a] and same[b] and (plain or words[i]):
                 with open(at(i)[:-4] + '.code', 'w') as fh:
-                    fh.write(code)
+                    fh.write(code[i])
                 kept += 1
             else:
                 draw[shot_of(i / fps)] = draw.get(shot_of(i / fps), 0) + 1

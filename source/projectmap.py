@@ -22,7 +22,7 @@ ROOT = os.path.dirname(HERE)
 PAGE = os.path.join(ROOT, 'guides', 'project-map.md')
 
 DOORS = [
-    ('A new film', [('start one: copy this', 'satire_template'), ('what every film shares', 'film_engine'), ('its steps, first to last', 'kitfilm')]),
+    ('A new film', [('start one: `film_plan.py new NAME`', 'film_plan'), ('what every film shares', 'film_engine'), ('its steps, first to last', 'kitfilm')]),
     ('People (flat, the house style)', [
         ('put somebody in a picture', 'blocks_people'), ('how a flat person is drawn', 'blocks_flat'), ('faces', 'blocks_face'), ('talking lips', 'blocks_speech'),
         ('clothes', 'blocks_wear'), ('invented people', 'blocks_folk'), ('crowds', 'blocks_crowd'), ('seats and benches', 'blocks_seats')]),
@@ -83,7 +83,7 @@ def groups(src=None):
         if os.path.isfile(f) and os.path.abspath(f) != PAGE:
             named |= set(re.findall(r'\b(\w+)\.py\b', open(f, encoding='utf-8', errors='ignore').read())) & set(src)
     own = {m for m in src if any(m == s or m.startswith(s + '_') for s in films())}
-    new = reach({'satire_template'} | {m for m in src if m.startswith('blocks_')} | {m for _, D in DOORS for _, m in D if m in src})
+    new = reach({'satire_template', 'film_plan'} | {m for m in src if m.startswith('blocks_')} | {m for _, D in DOORS for _, m in D if m in src})
     tests = {m for m in src if m.startswith('kittests')}
     by_tests = set().union(*(L[m] for m in tests)) if tests else set()
     out = {}

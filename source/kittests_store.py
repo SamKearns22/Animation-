@@ -16,7 +16,7 @@ import tempfile
 
 from kittests import have, HERE, test
 
-NEW_FILM_KIT = ('satire_template', 'voices', 'signoff', 'audiokit')
+NEW_FILM_KIT = ('satire_template', 'film_plan', 'voices', 'signoff', 'audiokit')
 
 
 def film_loads(src):
@@ -47,6 +47,7 @@ def audiokit_same_as_mossad_audio():
     import burnham_film
     import mossad_audio as M
     same = []
+    K.KEEP_ENDS = False                                  # the one step the kit has added since (24 Dec; kittest word_ends_kept)
     for name in ('disgraced-h1', 'disgraced-h2'):
         path = os.path.join(HERE, 'audio', name + '.m4a')
         a, b = M.line(name), K.line(name)
@@ -62,6 +63,8 @@ def audiokit_same_as_mossad_audio():
     M.write_wav(os.path.join(d, 'm.wav'), mix[:K.SR])
     K.write_wav(os.path.join(d, 'k.wav'), mix[:K.SR])
     same.append(open(os.path.join(d, 'm.wav'), 'rb').read() == open(os.path.join(d, 'k.wav'), 'rb').read())
+    K.KEEP_ENDS = True
+    K.CACHE.clear()
     return all(same), f'{sum(same)} of {len(same)} steps give the same samples'
 
 

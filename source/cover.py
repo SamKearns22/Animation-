@@ -143,7 +143,7 @@ def end():
     return r
 
 
-def view(v):
+def view(v, cam=None):
     if REC[0] is not None:
         REC[0].view = v
 
