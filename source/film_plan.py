@@ -880,7 +880,7 @@ class Film:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} and {v} stand in one place ({abs(m["x"] - o["x"]):.2f} m across, {abs(m["d"] - o["d"]):.2f} m deep between them)')
                 m, a_ = self.mark(w, s['t0']), self.now(self.K[w]['sits'], s['t0'])[0]
                 for p in self.pieces(s['view']) if m and not (a_ and a_['h']) else ():
-                    if p.d0 is not None and p.it['kind'] != 'room' and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
+                    if p.d0 is not None and p.it['kind'] not in ('room', 'dressed room') and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
                             and p.x1 - p.x0 < 6:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} stands inside {p.it["name"]}')
         if self.lines and self.dur < max(q['end'] for q in self.lines) - .02:
