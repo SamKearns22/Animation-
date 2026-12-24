@@ -2917,6 +2917,30 @@ def commons_nobody_through_the_bench():
 
 
 @test
+def commons_hands_never_jump():
+    """Sam, 24 Dec: "Speaker arm movement 3-4 seconds not animated, just sudden change in position". The Speaker's hands through shot 2, and an MP's who joins the jeering, go from place to place: no hand
+    or elbow moves more than 22 cm between two pictures. The same shot with each hand simply at its next place, as it was, is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+    import blocks_poses as PO
+    import commons_flat as CF
+    import hand_jumps as HJ
+    now, was = HJ.scan((1, .22)), HJ.scan((1, .22), snap=True)
+    far = 0
+    for n in (1, 3, 8):
+        who, last = CF.mp(n), None
+        CF.ensure(who)
+        for k in range(16):
+            f = CF.seated(who, n, 'paper' if n == 3 else 'lap', k / 12, 'front', 0, .3, loud=float(CF.sm(k / 12, .1, 1.1)))[0]
+            G = FL.track(who, [PO.turn(f, 'front')], view='front')[0]
+            h = np.array([G[j + s] for j in ('hand', 'el') for s in 'LR'])
+            far = max(far, np.linalg.norm(h - last, axis=1).max() if last is not None else 0)
+            last = h
+    return not now and len(was) > 0 and far < .22, f'the Speaker: {len(now)} jumps in shot 2 (hands simply swapped: {len(was)}, caught); three MPs joining in: {far * 100:.0f} cm at most from one picture to the next (22 allowed)'
+
+
+@test
 def flat_thigh_ends_flat_over_the_shin():
     """Commons on the body kit, 24 Dec: sat facing us, the thigh is a short shape of its own whose end lies over the shin (shot 5's front bench looked half stood up, as picture 50 had), and that end is
     nearly flat, never a round knee (Sam, 25 Nov); a disc in its place is caught."""

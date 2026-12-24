@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 11                                                               # (raise it when the crowd's drawing changes)
+CARDS = 15                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
@@ -252,7 +252,7 @@ def crossed(f, who, view):
     return f
 
 
-def seated(who, seed, pose, t, view, a_head, tip, loud=0., talk=None):
+def seated(who, seed, pose, t, view, a_head, tip, loud=None, talk=None):
     """The frame of somebody on their bench at a moment t, and what makes it differ from the last (its key)."""
     r = np.random.default_rng(seed + 5)
     s = B.CAST[who]
@@ -267,20 +267,25 @@ def seated(who, seed, pose, t, view, a_head, tip, loud=0., talk=None):
     rr = np.random.default_rng(seed * 31 + int(n))
     glance = float(rr.choice((-55, 0, 0, 0, 0, 40)))
     bob = int(rr.integers(3)) - 1
-    shut = loud and (rr.random() < .25)
+    shut = loud and (rr.random() < .25)                                 # out of breath: the mouth shuts, the arm stays up
     f['R'] = np.array(f['R'])
     f['R'][B.B['head']] = B.Rz(2.2 * bob) @ f['R'][B.B['head']]
     key = (int(n), blink)
-    if loud and not shut:
-        w = math.sin(2 * math.pi * (t * 1.7 + r.random()))
-        step = round(w * 3) / 3
-        f['face'].update(SHOUT, mo=.35 + .4 * abs(step))
+    if loud is not None:                                                # he joins in: from his lap up, never from one picture to the next (Sam, 24 Dec: the Speaker's arms)
+        step = round(math.sin(2 * math.pi * (t * 1.25 + r.random())) * loud, 1)
+        a = round(loud, 2)
+        if loud > .35 and not shut:
+            f['face'].update(SHOUT, mo=.35 + .4 * abs(step))
+        f['glide'] = True
         if r.random() < .5:
-            f['arms'], f['wave'], f['held'] = {'R': 'wave', 'L': 'lap'}, step, {'R': dict(kind='paper', tilt=22 * step, open=1)}
+            f['wave'], f['held'], up = step, {'R': dict(kind='paper', tilt=22 * step, open=1)}, [('wave', a)]
         else:
-            f['arms'] = {'R': [('out', .5 + .5 * abs(step)), ('lap', .5 - .5 * abs(step))], 'L': 'lap'}
+            up = [('out', a * (.80 + .20 * step))]
+        f['arms'] = {'R': up + [('lap', 1 - up[0][1])] if a > .01 else 'lap', 'L': 'lap'}
         headed(f, view, a_head)
-        return f, key + (step,)
+        if blink:
+            f['face']['open'] = .04
+        return f, key + (a, step, bool(shut))
     if pose == 'reading':
         f['arms'], f['held'] = 'read', {'R': dict(kind='paper', open=1), 'L': dict(kind='paper', open=1)}
         f['R'][B.B['head']] = B.Rx(13) @ f['R'][B.B['head']]
@@ -356,6 +361,28 @@ def kept(name, a, make):
     return r
 
 
+def moment(cm, i, p, t, key=False):
+    """What the MP of seat p does at a moment t of shot i: (the frame, which drawing[, what makes it differ from another])."""
+    who, n = people()[p]
+    ensure(who)
+    X, _, _, d, v, tip = place(cm, p)
+    t0 = SC.start(i)
+    look = SC.focus(SC.SHOTS[i][2])
+    ah = view_of(cm, (p[2], p[3], p[4]), (look[0] - p[2], look[1] - p[4]))
+    L = LOUD.get(i)
+    r = np.random.default_rng(n * 13 + i)
+    joins = bool(L and L[0][0] == p[0] and r.random() < L[0][1] and (v == 'front' or d > cm.depth((p[0] * abs(p[2]), .8, SC.seat_of('burnham')[4])) + .8) and not (who in ('burnham', 'badenoch', 'healey')))
+    late = float(r.uniform(0, .6))
+    bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
+    pose = 'lap' if bobs else pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' or not who.startswith('mp') else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
+    f, k = seated(who, n, pose, t, v, ah, tip, loud=float(sm(t - t0, L[1] + late, L[1] + late + 1.)) if joins else None)
+    u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
+    if u > 0:
+        f, k = dict(PO.rise(who, SEAT, u, room=ROOM if p[1] else None), tip=tip, face=f['face']), ('up', round(u, 2), k[1])
+        headed(f, v, ah)
+    return (f, v, k) if key else (f, v)
+
+
 def crowd_job(a):
     return kept('mp', a, _crowd_job)
 
@@ -372,23 +399,10 @@ def _crowd_job(a):
     ensure(who)
     cm = SC.shot_cam(i)
     X, Y, ppm, d, v, tip = place(cm, p)
-    t0 = SC.start(i)
-    look = SC.focus(SC.SHOTS[i][2])
-    ah = view_of(cm, (p[2], p[3], p[4]), (look[0] - p[2], look[1] - p[4]))
-    L = LOUD.get(i)
-    r = np.random.default_rng(n * 13 + i)
-    joins = bool(L and L[0][0] == p[0] and r.random() < L[0][1] and (v == 'front' or d > cm.depth((p[0] * abs(p[2]), .8, SC.seat_of('burnham')[4])) + .8) and not (who in ('burnham', 'badenoch', 'healey')))
-    late = float(r.uniform(0, .6))
-    bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
     FL.HEADS = {} if ppm * q < 300 else None
     cards, use = {}, []
-    pose = pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' or not who.startswith('mp') else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
     for t in times:
-        f, key = seated(who, n, pose, t, v, ah, tip, loud=1. if joins and t - t0 > L[1] + late else 0.)
-        u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
-        if u > 0:
-            f, key = dict(PO.rise(who, SEAT, u, room=ROOM if p[1] else None), tip=tip, face=f['face']), ('up', round(u, 2), key[1])
-            headed(f, v, ah)
+        f, _, key = moment(cm, i, p, t, True)
         if key not in cards:
             cards[key] = card(who, f, v, X, Y, SEAT, ppm, q)
         use.append(key)
@@ -458,7 +472,7 @@ def leader(a, cm, g, q):
     ang = view_of(cm, P, (-side, 0.))
     v = VIEW(ang)
     up, lean = a._share('up', g), a._share('lean', g)
-    palms = max([sm(g, t, t + .45) * (1 - sm(g, t + 1.7, t + 2.3)) for t in a.k.get('palms', [])] or [0.])
+    palms = max([sm(g, t, t + .65) * (1 - sm(g, t + 1.6, t + 2.3)) for t in a.k.get('palms', [])] or [0.])
     point, sweep = a._share('point', g), a._share('sweep', g)
     ex, talk = saying(who, a.k['words'], g)
     f = PO.stand(who)
@@ -480,7 +494,7 @@ def leader(a, cm, g, q):
     (X, Y), _ = cm.project((P[0], y_ * F_, P[2]))
     hp = a.hands_px(cm)
     put = {sd: ((hp[o][0] - X) / ppm, y_ + (Y - hp[o][1]) / ppm) for sd, o in (('R', 'L'), ('L', 'R'))}
-    f['put'] = put
+    f['put'], f['glide'] = put, 'ahead'
     on = lambda w, name: [('put', 1 - w), (name, w)] if w > .01 else 'put'
     f['arms'] = {'R': on(max(palms, point, sweep), 'open' if palms >= max(point, sweep) else 'raise' if point > sweep else 'aside'), 'L': on(palms, 'open')}
     to = SC.focus('kb' if side < 0 else 'pm')
@@ -505,7 +519,7 @@ def standing(a, cm, g, q):
     f['ex'] = ex
     w = sm(g, a.span[0] + .8, a.span[0] + 1.3) * (1 - sm(g, a.span[1] - .6, a.span[1]))
     f['arms'] = {'L': 'read', 'R': [('hang', 1 - w), ('open', w)] if w > .01 else 'hang'}
-    f['held'] = {'L': dict(kind='paper')}
+    f['held'], f['glide'] = {'L': dict(kind='paper')}, True
     to = SC.focus('speaker')
     headed(f, v, view_of(cm, P, (to[0] - x, to[1] - z)))
     (X, Y), _ = cm.project((x, yp + 1.0 * F_, z))
@@ -533,11 +547,16 @@ def speaker(cm, g, q):
     life(f, g, .4, talk)
     if u <= 0:
         f['tip'] = max(.28, tip_of(cm, P))
-        f['arms'], f['held'] = ('read', {'R': dict(kind='paper'), 'L': dict(kind='paper')}) if up < .5 else (dict(R='lap', L='lap'), {})
+    down = max(sm(g, T_UP, T_UP + .8) * (1 - sm(g, SC.start(3), SC.start(3) + .8)), sm(g, T_STAND - .28, T_STAND + .45))      # his papers go down into his lap, in both hands, as he looks up
+    if u < .5:
+        f['glide'] = True
+        f['arms'] = 'read' if down <= .01 else 'lap' if down >= .99 else {sd: [('read', 1 - down), ('lap', down)] for sd in 'LR'}
+        f['held'] = {sd: dict(kind='paper', two=1) for sd in 'LR'} if down < .99 else {}
     f['R'][B.B['head']] = B.Rx(13 * (1 - up)) @ f['R'][B.B['head']]
     f['face'].update(looky=-.7 * (1 - up), open=f['face'].get('open', 1.) * (.6 + .4 * up))
-    o = sm(g, T_STAND + .9, T_STAND + 1.4) * (1 - sm(g, T_STAND + 3.0, T_STAND + 3.6))
+    o = sm(g, T_STAND + 1.0, T_STAND + 1.6) * (1 - sm(g, T_STAND + 3.0, T_STAND + 3.6))
     if u >= 1:
+        f['glide'] = True
         f['arms'] = {'R': [('hang', 1 - o), ('aside', o)] if o > .01 else 'hang', 'L': 'hang'}
     f['ex'] = ex
     floor = .80 - .36                                                    # the step his chair stands on

@@ -1455,6 +1455,8 @@ def _arm(S, G, sd):
             _badge(S, G, sd, Sh, path, rr, m)
     if 'arm' in _garb(s):
         _garb(s)['arm'](S, G, sd, Sh, path, rr, t, m)
+    if G['J']['F'].get('glide') == 'ahead' and not G['side'] and np.linalg.norm(G['hand' + sd] - E) < .12 * k and sd not in G.get('tucked', ()):      # the forearm points at us: the hand is in front of its own sleeve
+        S.shape(S.disc(G['hand' + sd], r), skin)
     how = (G['J']['F'].get('held', s.get('held')) or {}).get(sd)
     if how:
         HELD[how['kind']](S, G, sd, how)
