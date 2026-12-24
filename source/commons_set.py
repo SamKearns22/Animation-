@@ -181,8 +181,11 @@ def bench_rows(only=None, seats=False):
     return parts
 
 
-def _buttons_side(*a):
-    return None
+def _dot(cam, pen, pts, fill):
+    """A small round thing, drawn true (the pen's own wobble turned a button into a jagged diamond)."""
+    q = cam.clip(pts)
+    if len(q) >= 3:
+        pen.poly(q, fill, None, 0)
 
 
 def _pleats(s, x, y0, y1, z0, z1, buttons=True):
@@ -197,14 +200,11 @@ def _pleats(s, x, y0, y1, z0, z1, buttons=True):
         step = 0.11 if px >= 3 else 0.22
         for z in np.arange(z0 + step / 2, z1, step):
             cam.line(p, [(xx, y0, z), (xx, y1, z)], dk(GREEN, 0.42), 1.5)
-            if px >= 5:                                         # the swell's light between two creases
-                cam.line(p, [(xx, y0 + 0.02, z + step / 2), (xx, y1 - 0.02, z + step / 2)], lt(GREEN, 1.25), 1.0)
         if buttons and px >= 3:
-            r = 0.016
+            r, t = 0.013, np.linspace(0, 2 * np.pi, 17)[:-1]     # round flat buttons, one green a cushion (the house finish, Dec 24)
             for j, yb in enumerate((y0 + (y1 - y0) * 0.36, y0 + (y1 - y0) * 0.72)):
                 for z in np.arange(z0 + step / 2 + (step / 2) * j, z1 - 0.02, step):
-                    cam.poly(p, [(xx, yb - r, z), (xx, yb, z + r), (xx, yb + r, z), (xx, yb, z - r)],
-                             dk(GREEN, 0.45), None, 0)
+                    _dot(cam, p, [(xx, yb + r * math.sin(a), z + r * math.cos(a)) for a in t], dk(GREEN, 0.45))
     return ex
 
 
@@ -955,11 +955,10 @@ def _pleats_z(z, x0, x1, y0, y1):
     def ex(img, cam, p):
         for x in np.arange(x0 + 0.06, x1, 0.12):
             cam.line(p, [(x, y0, z), (x, y1, z)], dk(GREEN, 0.42), 1.5)
-            cam.line(p, [(x + 0.06, y0 + 0.02, z), (x + 0.06, y1 - 0.02, z)], lt(GREEN, 1.25), 1.0)
-        r = 0.018
+        r, t = 0.014, np.linspace(0, 2 * np.pi, 17)[:-1]
         for j, yb in enumerate((y0 + (y1 - y0) * 0.35, y0 + (y1 - y0) * 0.7)):
             for x in np.arange(x0 + 0.06 + 0.06 * j, x1 - 0.02, 0.12):
-                cam.poly(p, [(x - r, yb, z), (x, yb + r, z), (x + r, yb, z), (x, yb - r, z)], dk(GREEN, 0.45), None, 0)
+                _dot(cam, p, [(x + r * math.cos(a), yb + r * math.sin(a), z) for a in t], dk(GREEN, 0.45))
     return ex
 
 

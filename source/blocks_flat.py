@@ -551,8 +551,15 @@ def _legs(S, G, sides):
         sat_ = G.get('sat', 0) > .3
         if sat_:                                                       # sat facing us: the thigh comes at us and turns down into the shin, all one shape (no circular knees: Sam, 25 Nov)
             m = _close(m | S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .086, 8) * k * lk * th, end=True), .07 * k * S.px)
+        lap_ = sat_ and G['tip'] > TIP and G.get('sat', 0) > .5 and v_front(G)
+        if lap_:                                                       # sat on a bench facing us: the shin hangs behind the end of the thigh
+            m = S.tube(path[t > .40], rr[t > .40] * np.interp(t[t > .40], [.4, .6, 1], [.86, .92, 1]))
+            if not boot:
+                _hem(S, G, sd, m, path[-1], rr[-1])
         S.shape(m, dk(s['legs'], f))
-        if sat_:
+        if lap_:
+            S.shape(_thigh(S, H, K, k, lk * th), dk(s['legs'], f))
+        elif sat_:
             _knee(S, G, K, A, lk * th, m)
         if boot:
             _boot(S, G, sd, s['shoe'], *boot)
@@ -563,6 +570,21 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
+
+
+def v_front(G):
+    return G['view'] == 'front'
+
+
+def _thigh(S, H, K, k, w):
+    """A thigh that comes at us, sat on a bench: short, as wide as it is, its end a nearly flat edge lying over the shin (never a round knee: Sam, 25 Nov). Without it people sat facing us
+    looked half stood up (pictures 50 and 51)."""
+    u = B.unit(K - H)
+    x = np.array([-u[1], u[0]])
+    L = float(np.linalg.norm(K - H)) / k
+    a, b = .086 * w, .094 * w
+    p = [(-a, -.03), (-a, -.03), (-b, L * .55), (-b * 1.02, L + .010), (-b * .90, L + .050), (-b * .45, L + .060), (b * .45, L + .060), (b * .90, L + .050), (b * 1.02, L + .010), (b, L * .55), (a, -.03), (a, -.03)]
+    return S.poly(H + _curve(np.array([(q[0], q[1]) for q in p])) @ np.stack([x, u]) * k)
 
 
 def _skirted(S, G, tuck):
@@ -1394,6 +1416,8 @@ def _arm(S, G, sd):
             if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
                 r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
                 S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
+        if G['side'] and sd not in G.get('tucked', ()):                  # a hand up at the chin lies over the shoulder's outline (the line ran across it: Commons, 24 Dec)
+            near = near & ~S.disc(G['hand' + sd], r)
         for q in S.edge(U, 3 * S.ss if hang > 0 and not G['side'] else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
@@ -1738,9 +1762,16 @@ def _bald_nape(S, F, im, N, box, scale, roll, g):
 def _hair_over(S, G, lay, *arms):
     """Long hair lies on the shoulders, so it is laid again over the arms; only a hand or elbow by the head stays in front of it."""
     import blocks_face as BF
-    c = _on(G, B.COLLAR)[0] + [0, .10 * G['k']]
-    if BF.hang_long(B.face_of(G['s'])) and all(np.linalg.norm(G[j + sd] - c) > r * G['k'] for sd in arms for j, r in (('hand', .27), ('el', .20))):
-        lay(True)
+    c, k = _on(G, B.COLLAR)[0] + [0, .10 * G['k']], G['k']
+    if not BF.hang_long(B.face_of(G['s'])):
+        return
+    near = [sd for sd in arms if any(np.linalg.norm(G[j + sd] - c) <= r * k for j, r in (('hand', .27), ('el', .20)))]
+    was = S.im.copy() if near else None
+    lay(True)
+    for sd in near:                                                 # a forearm by the head is in front of the hair, the shoulder it comes from is under it
+        m = S.disc(G['hand' + sd], B.hand_r(G['s']) * k + .0025)
+        S.tube(np.linspace(G['el' + sd], G['wr' + sd], 12), np.linspace(.062, .047, 12) * k * (.3 + .7 * G['s']['limb']), m)
+        S.im[m > 0] = was[m > 0]
 
 
 def person(S, G):

@@ -61,7 +61,7 @@ def _gown_arm(S, G, sd, path, rr, m):
         S.shape(c & ~m & ~S.disc(G['hand' + sd], B.hand_r(G['s']) * k), G['s']['shirt'], .8)
 
 
-FL.KIT['gown'] = dict(paint=_gown, arm=_gown_arm)
+FL.KIT['gown'] = dict(paint=_gown, arm=_gown_arm, cover=True)
 
 
 # ------------------------------------------------------------------------------------------------ the printed dress
