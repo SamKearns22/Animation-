@@ -32,4 +32,4 @@ Start: `python3 source/handover.py start <session id> --film vetoed`. Main line:
 ## Done in the last chat (17 Dec), for reference
 Walk-ins (moves.front_walk; shot 1 near front-on, shot 2 in from the right, stops, lays the bill down); side-on eyes
 look forward (faces.profile_eye); chair no longer jumps (vetoed._practice); pour gurgle on the real flow; desk shot
-10% closer (focal 2750); the rug drawn as shapes (sharp). Notes: notes/vetoed.md; lessons: notes/learn/front-walk.
+10% closer (focal 2750); the rug drawn as shapes (sharp). Notes: notes/archive/vetoed.md; lessons: notes/learn/front-walk.

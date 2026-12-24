@@ -1,11 +1,11 @@
 # Building blocks, job A: seeing (steps 1, 200, 201)
 (Tool job, process cost: `ledger.py appcost blocks-seeing COST_USD --stage process`. One of three side-by-side jobs of the building-blocks trial.
-The whole trial, Sam's words and the finish are in `notes/building-blocks.md`: read it first, it is one page.)
+The whole trial, Sam's words and the finish are in `notes/archive/building-blocks.md`: read it first, it is one page.)
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 86 (learn first), 93 (checks advise), 105 (a fix is checked by its own detector)
 - **Done: the whole job (2 chats, 22-23 Dec).** Blind test passed: 12 of 12 and 4 of 4 with the new looks, 8 and 4 with today's sheet. Results: notes/blocks/results-seeing.md; score: notes/blocks/blind/score.md.
-- **Next: Sam's Y, 23 Dec: used on the next new film's first animatic** (guides/job-packs.md, Checks and animatic); then compare its finds with Sam's notes here. Before that: Job C (body) finishes last and sends the message (notes/building-blocks.md, Finish).
+- **Next: Sam's Y, 23 Dec: used on the next new film's first animatic** (guides/job-packs.md, Checks and animatic); then compare its finds with Sam's notes here. Before that: Job C (body) finishes last and sends the message (notes/archive/building-blocks.md, Finish).
 - **Needs Sam:** nothing here; Sam decides on the results.
 - **Read:** notes/blocks/results-seeing.md
 - **Open rule requests:** none
@@ -20,7 +20,7 @@ Two ten-second films, notes/blocks/blind/film-1.mp4 and film-2.mp4. Film 1 holds
    Pass mark: nine of twelve, three of four, fewer than one false alarm for every two real faults. Give the true score even when it fails.
 4. Fill faults.md for film 1 and run `blocks_look.py rank`: is the top five the right five? Mend two of them for real by comparing with the clean film (`again`), as the example of step 7.
 5. Mend the tool where it missed (the key's last section has the known weak spots), and say in the results which numbers came after the mend.
-6. Write notes/blocks/results-seeing.md (as notes/building-blocks.md says: plain words, what worked, what did not, cost, what it would replace, your pick, pictures and clips in order), add the line there, follow its Finish.
+6. Write notes/blocks/results-seeing.md (as notes/archive/building-blocks.md says: plain words, what worked, what did not, cost, what it would replace, your pick, pictures and clips in order), add the line there, follow its Finish.
 
 ## The brief
 1. **Three looks from one command, for any draft** (video plus the engine's own record of who is where, when there is one): (a) the whole film

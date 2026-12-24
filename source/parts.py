@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""parts: one module kept in several files (cost-spike fix 5c, Sam's Y, 27 Nov; notes/cost-spike-fix.md). A big shared
+"""parts: one module kept in several files (cost-spike fix 5c, Sam's Y, 27 Nov; notes/archive/cost-spike-fix.md). A big shared
 file is cut into contiguous pieces in its own order; the first file (views.py) runs the others inside its OWN
 namespace, as if their text still stood where the include line is. So nothing behaves differently: a film or check
 that sets `V.person = ...` or `V.FAITHFUL = False` still reaches every function, wherever its text now lives; tracebacks

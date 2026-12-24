@@ -8,7 +8,7 @@
 - **Next (Opus, high):** Sam's notes on animatic 1, or on his clear Y the final (Sonnet, low: `python3 source/birthday2.py final animations/birthday2-vertical.mp4`, then finish.py with --no-signoff). No final without his Y.
 - **Named, not settled:** screenplay (object permanence): no beat sheet, the film is one shot built from Sam's brief in birthday2-prompt.md; board: the solid room: it cannot place the new dancers yet (source/dancer.py people), so its through/seen/layering parts did not run; our own rods and the clipping check did.
 - **Needs Sam:** nothing (closed).
-- **Read:** notes/birthday2-prompt.md; this file; source/birthday2.py's MAP.
+- **Read:** notes/archive/birthday2-prompt.md; this file; source/birthday2.py's MAP.
 - **Open rule requests:** none
 
 ## The promises, measured (`python3 source/birthday2.py numbers`)
@@ -34,4 +34,4 @@
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |------|------|------|------|------|------|------|------|
-| 1 | all | all | "Redo my birthday film. Take the same brief, look at the notes I gave, analyse the finish product. Then design a prompt an execute it that promises a more perfect build of that project's brief." (22 Dec) | notes/birthday2-prompt.md | no: new kind (a request) | - | built 22-23 Dec; animatic 1 sent 23 Dec |
+| 1 | all | all | "Redo my birthday film. Take the same brief, look at the notes I gave, analyse the finish product. Then design a prompt an execute it that promises a more perfect build of that project's brief." (22 Dec) | notes/archive/birthday2-prompt.md | no: new kind (a request) | - | built 22-23 Dec; animatic 1 sent 23 Dec |

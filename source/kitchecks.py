@@ -749,7 +749,7 @@ def _rest_gap(r, s):
     return float(np.linalg.norm(np.array(r['arms'][s][1]) - rest) / (Fg.UPPER + Fg.FORE))
 
 
-# BUILT-IN 41 | Poses come from the tested gallery; every arm ends in a visible hand; held things are held as people hold them; no standing bob; no rest before a cut; turns swap drawings. | test: elbow_folded_back_is_a_stop, phone_size_poses
+# BUILT-IN 41 | Poses come from the tested gallery; every arm ends in a visible hand; held things are held as people hold them; no standing bob; no rest before a cut; turns swap drawings. | test: none
 def cut_rests(film, records):
     """Rule 72 (Job L; was by hand on the check sheet): from the drawing pass, a standing person's arm that is clearly
     posed (wrist over FAR_REST arm lengths from hanging) and then hangs at rest (under NEAR_REST) within the last

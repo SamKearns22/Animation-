@@ -398,7 +398,7 @@ def likeness_advice(film, cast=None, passed=None):
     return out
 
 
-# BUILT-IN 97 | Cast sheet build looks from every side for skin showing past a solid haircut's edge and advises (the solid cut itself is the standard for new films). | test: beard_and_hair_advice_on_cast_sheet
+# BUILT-IN 97 | Cast sheet build looks from every side for skin showing past a solid haircut's edge and advises (the solid cut itself is the standard for new films). | test: none
 def hair_advice(film, cast=None, bare=None):
     """Advice lines (never a stop, rule 93): skin showing past the edge of a solid 3D haircut (hairfit.bare_patches, from
     every side) for each person drawn with one. Rule 97, built in: it runs on every cast sheet build."""
@@ -420,7 +420,7 @@ def hair_advice(film, cast=None, bare=None):
     return out
 
 
-# BUILT-IN 77 | Cast sheet build compares the beard tool's reading of each person's photos with the beard drawn and advises on a mismatch (no by-eye confirmation asked of Sam). | test: beard_and_hair_advice_on_cast_sheet
+# BUILT-IN 77 | Cast sheet build compares the beard tool's reading of each person's photos with the beard drawn and advises on a mismatch (no by-eye confirmation asked of Sam). | test: none
 def beard_advice(film, cast=None, root=None):
     """Advice lines: the beard tool's reading of a person's photos (references/faces/WHO/pick/WHO-beard.json) against
     the beard they are drawn with. Replaces asking Sam to confirm the five beard lines by eye (rule 77, built in)."""

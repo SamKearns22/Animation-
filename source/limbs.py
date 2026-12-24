@@ -307,7 +307,7 @@ def _fillet(img, x0, y0, arm, body_big, zone, fore, arm_fill, sleeve, ow, r, pb)
 
 ARMPIT = (0.35, 0.5)  # the arm's line over the body starts at the armpit (a third of the way down the upper arm) and
 #                       reaches full width by halfway: where the old fade (0.3 to 0.6) first read as a line
-# R22 arms (Sam's Y, 17 Dec: "build the trial's arm into the kit for new films only"; notes/r22-arms.md, the plan
+# R22 arms (Sam's Y, 17 Dec: "build the trial's arm into the kit for new films only"; notes/archive/r22-arms.md, the plan
 # notes/plans/r22-arms.md). Sam: "poor performance and proportions on every angle ... get this back to decent human
 # proportions"; "one flowing body". Every arm is sized from the
 # measured 3D body per view, not tuned by where a line starts: the whole arm shows from the shoulder's top (its fill

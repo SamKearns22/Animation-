@@ -17,7 +17,7 @@ Why fewer notes is the whole game on cost: across the 17 ledgers with 10+ chats,
    times in Vetoed; beard at the chin twice; brows "seen before"). Fix: turns() uses the saver's TYPED/ROBOT test and
    also drops parent-chat seeds (SEED/CHAIN_RE; a seed is saved as Sam's in nxtzghzw.md); kittest on a record shaped
    like this one. Round 2: the "every ask carried" check is not a STOP, so this does not stall handovers.
-2. **One kit route (Sam's own 20 Nov plan, notes/one-route-kit.md: freeze old films, then one clean kit).** 11 live
+2. **One kit route (Sam's own 20 Nov plan, notes/archive/one-route-kit.md: freeze old films, then one clean kit).** 11 live
    old-film lists (people.py 10, hair3d.py 1) plus acting.FILMS_BEFORE_SET, and new-film flags that default OFF
    (people.new_film_flags), so anyone not loaded through people.load falls back to old drawing. Dumbsday: bald crowns
    on nods for Reed, Steve and Thor (people.py, BEFORE_TIP3D comment); the new hair needed Sam to ask. Every posted

@@ -55,10 +55,10 @@ Replaced by: each film's saved copy (`freeze.py` draws it from there); new films
 | `elder_swindon_extras.py` | Elder Swindon | elder_swindon_extras (kept from a duplicate build, 8 Nov; port the people and vehicles ont... |
 | `elder_swindon_ground.py` | Elder Swindon | elder_swindon_ground: the near-real ground for Elder Scrolls: Swindon (rule 61 MAP below). |
 | `flying_whales.py` | Flying Whales | Flying Whales: the film file (copied from source/satire_template.py, 1 Nov; no cast: no pe... |
-| `halo_cast.py` | Halo No-No | Halo No-No's cast (notes/halo-no-no.md): Elon Musk in Master Chief's armour (front on, sea... |
-| `halo_no_no.py` | Halo No-No | Halo No-No (notes/halo-no-no.md): Elon Musk, in Master Chief's armour, flies a Roadster ar... |
+| `halo_cast.py` | Halo No-No | Halo No-No's cast (notes/archive/halo-no-no.md): Elon Musk in Master Chief's armour (front on, sea... |
+| `halo_no_no.py` | Halo No-No | Halo No-No (notes/archive/halo-no-no.md): Elon Musk, in Master Chief's armour, flies a Roadster ar... |
 | `halo_no_no_retry.py` | Halo No-No | Halo No-No, the retry cut (Sam, 30 Oct: the first post stalled at 214 views, 10% to the en... |
-| `halo_sets.py` | Halo No-No | Halo No-No's places (notes/halo-no-no.md), each a flat painting per camera (film-quality r... |
+| `halo_sets.py` | Halo No-No | Halo No-No's places (notes/archive/halo-no-no.md), each a flat painting per camera (film-quality r... |
 | `halo_story.py` | Halo No-No | Story post still for Halo No-No: Musk and Cortana in the car, Musk looking over at her, tw... |
 | `horror_preflight.py` | Yuletide horror trailer (not posted) | Pre-flight for the horror trailer: every frame of every shot checked BEFORE anything is re... |
 | `horror_trailer_music.py` | Yuletide horror trailer (not posted) | Horror trailer score (about 60.9 seconds), built from our Deck the Halls piano. |

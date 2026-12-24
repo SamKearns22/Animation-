@@ -139,7 +139,7 @@ def _prints(film, first, n, fps):
     return {i: f'{code} {key(i / fps)}' for i in range(first, n)}
 
 
-# BUILT-IN 95 | Every drawn frame is saved as soon as it is whole, so a re-run redraws only what changed; frames are kept between chats. | test: drawn_frames_are_kept, frames_kept_between_chats
+# BUILT-IN 95 | Every drawn frame is saved as soon as it is whole, so a re-run redraws only what changed; frames are kept between chats. | test: none
 def frame_kept(path, code):
     """Rule (Sam's Y, 29 Nov): a drawn frame is kept. It is kept when its stamp (written last, after the picture and
     its check records are saved) names the code that is running now; a crash leaves finished frames stamped, so a
@@ -322,7 +322,7 @@ def stamp(im, t, shot):
     return im
 
 
-# BUILT-IN 59 | An animatic is one command: it checks while it draws and hands the advice over with the clip. | test: named_lines_each_answered, render_lock
+# BUILT-IN 59 | An animatic is one command: it checks while it draws and hands the advice over with the clip. | test: none
 # BUILT-IN 47 | A small fix is spliced into a finished film; a full redraw needs your Y. | test: none named
 # BUILT-IN 29 | Every review copy shows the film time and shot in a corner. | test: none named
 # BUILT-IN 66 | A render that fails or is stopped leaves no old file standing in for it. | test: none named

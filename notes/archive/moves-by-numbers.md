@@ -5,7 +5,7 @@ has been extremely successful ... this method of animating movement needs to bec
 especially for complex shots. How can I trust you to implement this successfully?" Then (this chat): "I am trying to
 codify this way of working into our rulebook for animating complex motion however I am struggling to do so."
 
-Read: Sam's logs for the robber chats 14-16, the arms chat and the movement-testing chat; notes/coplifting.md
+Read: Sam's logs for the robber chats 14-16, the arms chat and the movement-testing chat; notes/archive/coplifting.md
 "Where things stand"; coplifting_grab.py (sweep, judge, plan_spots, level_pole), stepup.py, world.py.
 
 ## What made it work (seven things)

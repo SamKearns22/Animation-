@@ -11,7 +11,7 @@ Every check still in the project gets its own verdict, one by one: keep, mend, o
 not functional, has not caught anything for the last 10 films. Strip everything away that doesn't serve a direct, consistent, and useful purpose."
 
 ## Start from
-- `notes/check-audit-24-dec.md` (what each group caught, what went this morning, what is left) and `notes/checks/audit.tsv` (every check, made fresh today).
+- `notes/archive/check-audit-24-dec.md` (what each group caught, what went this morning, what is left) and `notes/checks/audit.tsv` (every check, made fresh today).
   `python3 notes/checks/callers.py` lists, for each, who calls it; a check only its own test or nobody calls is dead.
 - Not yet judged: about 130 check functions inside the drawing kits and finished films' code; the cast sheet's build and front/three-quarter match; the fresh-eye critique
   (no catch record: count from the ledger's round files and the notes' "critique saw it too" column, then say what it costs a film); the kit list, kit reuse, notes and
@@ -45,9 +45,9 @@ Need a change in another chat's file: send that chat one short message, do not m
 - Cost: aim under 4% of a week each. The week's allowance starts again today at 17:00 UTC with most of it unspent, so work done before then costs Sam least;
   the five-hour allowance (starts again 16:30 UTC) is shared by every chat, so no idle loops and no helper chats.
 - No finish.py or whole-film render here (the model guard sends those to a Sonnet chat).
-- When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
+- When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/archive/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - **Your list opens a job** (Sam's Y, 24 Dec): write every rule that no tool keeps unasked, or whose tool says nothing when it can't, to `notes/rules-nothing-keeps.md` (the rule in a line, Sam's words
-  and dates, which films he had to repeat it in, the tool nearest to it, what stands in the way). Send Sam the short version. Then open the job in `notes/rules-into-tools-job.md` as it says.
+  and dates, which films he had to repeat it in, the tool nearest to it, what stands in the way). Send Sam the short version. Then open the job in `notes/archive/rules-into-tools-job.md` as it says.
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand

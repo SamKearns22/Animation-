@@ -7,7 +7,7 @@
   ideas or code. Last 5 (rolling, Sam 2 Dec): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Milburn. NOT Halo No-No: posted
   30 Oct; its 19 Nov save was a re-finish (I took save dates as posting dates). Registry needs a 'posted' date.
 - Next (chat 2, Opus high): finish the survey (guides section by section, notes, 130 proposals, mounts/sizes/compare/
-  housestyle, the kit list's 69 shared rows) into ONE list, notes/tool-audit-list.md (use / store, what replaced it,
+  housestyle, the kit list's 69 shared rows) into ONE list, notes/archive/tool-audit-list.md (use / store, what replaced it,
   why); send Sam its plain version as a file (he may stop it); then stage 1 of the moves (older films' code and their
   kit-list rows) with the proof (kittests pass; DWP'd draws the same; last 5 freeze check ok). Later chats: stage 2 (old
   sides of the six switches; Patriots 5 posted, so BEFORE_BODY goes too), stage 3 (unused shared files, guides,

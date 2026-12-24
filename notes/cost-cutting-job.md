@@ -44,7 +44,7 @@
 
 ## Agreed 23 Dec ("Y to all"): build after A to E, in this order: F, G, H, I
 - **F. A code helper on the cheapest current model.** Hand searching: tool search 18-25% plus film files 4-6% of every film since DWP'd (Birthday 13 + 5); the once-a-chat line did not lower it. The finder: 22 of 27
-  known questions, 6 of 10 new ones (notes/r16-startup-trim.md). A read-only helper (as .claude/agents/critic.md) answers "where is it, how is it called" in a few lines. Bench first:
+  known questions, 6 of 10 new ones (notes/archive/r16-startup-trim.md). A read-only helper (as .claude/agents/critic.md) answers "where is it, how is it called" in a few lines. Bench first:
   the 37 saved questions (notes/learn/kit-finder). Adopt only if clearly better, then measure the next film's search share.
 - **G. Face size at phone size on the shot board,** beside a film he liked. "Too far away": Vetoed 3, Dumbsday 3 (line-up), Birthday 1. His N of 18 Dec (vetoed-lessons-job 7) came before the last four.
 - **H. A tool job names the past notes it would have prevented,** proven on those saved cases, before it starts; most prevented goes first.

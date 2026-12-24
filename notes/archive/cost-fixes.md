@@ -33,7 +33,7 @@
 - **Open, own route later:** whether clips and sound are routine (Sonnet) work (model-switch F5): through propose.py
   with the guard's log and the routine figures, not asked unjudged. Finder later changes wait for Learn's numbers.
 - **Read:** this section only.
-- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/proposal-route.md):
+- **Open rule requests:** none unwritten. Branches named (not merged, waiting on Sam, as in notes/archive/proposal-route.md):
   claude/blessed-c2-mics-wip, claude/audit-honest-checker.
 - **For Claude:** guard .claude/hooks/modelguard.py (routine(), _runs()); finderwarn.py; source/watcher.py PROMISES
   (a new system adds its entry + kittest); handover.py TYPED/ROBOT; kittests model_guard_stops_routine_on_opus,

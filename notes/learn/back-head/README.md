@@ -1,6 +1,6 @@
 # The back of the head, the nape, the neck and haircuts from behind (R6 build chat 1, 17 Dec)
 
-Learned first (Statement Two) before fixing the turned heads (notes/r6-turned-heads.md, faults 2-5). 12 photos in
+Learned first (Statement Two) before fixing the turned heads (notes/archive/r6-turned-heads.md, faults 2-5). 12 photos in
 `refs/` (Openverse and Wikimedia Commons, licences in `refs/sources.txt`), traced on a grid and measured.
 
 | photo | what | used for |

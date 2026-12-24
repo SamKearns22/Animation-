@@ -33,7 +33,7 @@ def rows():
     return out
 
 
-# BUILT-IN 52 | The sign-off lasts 1 second and each word of the follow line starts with a capital. | test: follow_line_on_signoff
+# BUILT-IN 52 | The sign-off lasts 1 second and each word of the follow line starts with a capital. | test: none
 def line_for(film):
     rs = rows()
     for _, ticked, text, who in rs:

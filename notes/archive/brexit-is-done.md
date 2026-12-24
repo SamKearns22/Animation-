@@ -72,7 +72,7 @@ Open rule requests: none.
 Locked by Sam: the script, who is where, every background action (the leap kept, now earlier on Sam's word), the three places' briefs, the cut on the lunge; film order; all three in May's place and size; the cast; every camera and framing (shot 2 framing 2). No change to timing, lines, mouths, soundtrack.
 For Claude: main line claude/create-claude-md-oe8z4g; chat 42 branch claude/open-wounds-chat42; acting.PLACES 'point side'/'point side swing', acting.behind_points; brexit_is_done_action LEAP_T/LIFT_END/LEAP_SEEN/leap_point; readtime.on_screen; brexit_is_done.ON_SCREEN; kittests point_never_behind, leap_inside_frame.
 ## Open from chat 36 (Sam's picks pending)
-- Proposal check-knows-intent: Sam picked option 1 (26 Nov, R8 chat), built under R8 (notes/check-audit.md).
+- Proposal check-knows-intent: Sam picked option 1 (26 Nov, R8 chat), built under R8 (notes/archive/check-audit-26-nov.md).
 - Proposal seeing-five-candidates: Sam picked 1 without the video model (26 Nov, chat 36); to build in its own chat.
 - The 3 resting-hand faults: discarded by Sam (26 Nov, R8 chat: "I don't see anything wrong their resting hands, discard.").
 - Rule 93 still to build: circled stills and why-line (on Sam's word), kittest checks_advise_never_lock.
@@ -96,7 +96,7 @@ For Claude: main line claude/create-claude-md-oe8z4g; chat 42 branch claude/open
 - Sam 22:06: "I'd be keen to answer your script questions soon": answered as Q1-Q7 (brief items 13-18); only Q2, the blood, is still open.
 
 - Sam 25 Nov 08:02: "So I'm thinking about this film, and obviously we need to hook people in the first 3 seconds, and it's just Theresa May giving dialogue in a seat ... really fluid acting throughout her and the other characters' lines ... make sure it's implemented": the Acting plan section (built chat 15).
-- Sam 24 Nov (sets chat): "We always want the character in centre right of the frame. With a decent amount of space around them." Then: "In the case of this film. For the interview joke. Always in the same position as May." Carried in notes/brexit-is-done-sets.md (shot table: all three centre right, face about 60% across, space round them); note 9 lets May be framed a little wider, Kemi and Blair matching her.
+- Sam 24 Nov (sets chat): "We always want the character in centre right of the frame. With a decent amount of space around them." Then: "In the case of this film. For the interview joke. Always in the same position as May." Carried in notes/archive/brexit-is-done-sets.md (shot table: all three centre right, face about 60% across, space round them); note 9 lets May be framed a little wider, Kemi and Blair matching her.
 
 ## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py Open Wounds (working name) sketch OUT.jpg`); places
 benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py Open Wounds (working name) OUT.jpg`)

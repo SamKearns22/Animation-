@@ -1,6 +1,6 @@
 # R8, the check audit (Sam, 26 Nov; job text: notes/next-jobs.md R8)
 
-Kind: tool job. Report for Sam: notes/check-audit.html (published https://claude.ai/artifact/Ltwkh5GG4vT1HxZThJaMH4).
+Kind: tool job. Report for Sam: notes/archive/check-audit-26-nov.html (published https://claude.ai/artifact/Ltwkh5GG4vT1HxZThJaMH4).
 Listing: `python3 source/checkaudit.py` -> notes/checks/audit.tsv (498 checks); `--repeats FILM`; kittest
 `check_audit_lists_and_flags_repeats` (passed once, 3 s).
 

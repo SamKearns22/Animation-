@@ -1,6 +1,6 @@
 # Open Wounds (brexit-is-done): the sets plan (chat 5, the sets chat; Sam's split, 23 Nov 23:50)
 
-Brief items 4-18 (notes/brexit-is-done.md, "Brief checklist"). Chat 4 owns the people (May, Kemi, Blair, the bodies,
+Brief items 4-18 (notes/archive/brexit-is-done.md, "Brief checklist"). Chat 4 owns the people (May, Kemi, Blair, the bodies,
 the cast sheet); this file owns the three places, the wolves, the background action, the blood, the estimate and the
 board. **Locked by Sam:** the script (three lines, in order: May, Kemi, Blair), who is where, every background action
 (items 6-9, 11, 13), all three looking off-frame left at unseen interviewers (14), Kemi's site in daylight under a grey
@@ -191,7 +191,7 @@ rounds are the dearest rows: catching faults before Sam sees them is where the m
 - **For Claude:** wolf.pose(kind, u) then shadow() and draw(X, x, y, s, face, pal, P, wear, blood, seed); walk/run x moves by face*u*s (paws planted); critique-src/brexit-is-done/wolves-*.jpg; freeze.FILM no longer lists wolf (shared since 24 Nov). Front views weakest (dog-like at phone size; this film uses side views only).
 
 ## Chat 8 (the wolves), named
-- Start check: castsheet UNWIRED and the NOT CARRIED framing lines are in chat 7's files (notes/brexit-is-done.md, castsheet); passed to chat 7.
+- Start check: castsheet UNWIRED and the NOT CARRIED framing lines are in chat 7's files (notes/archive/brexit-is-done.md, castsheet); passed to chat 7.
 - Wolf photo references: Wikimedia and Flickr refused this machine (rate limit), one try each; critique judged against Cry Minister's wolf sheet. Sam can send 1-2 photos of real wolves sitting and walking if a later note needs them.
 - Critique round 3 is the wolves' own round (chat 7 used rounds 1-2 for the people): one pack for all the wolves.
 - Handover check (end): BRANCH claude/brexit-chat6 and claude/brexit-chat7 are the people chain's; chat 7 merges them and this branch (claude/brexit-chat8-wolves) and pushes the main line (parent's split). SENTENCE: the same Sam's-own-CLAUDE.md-edit alerts chats 1-7 named. COST: no estimate by Sam's Q9 N. PUSH: sent at the handover. BRANCH claude/open-wounds-chat9: a chats-log branch of the people chain, not this chat's. Chain: the sets chain waits for Sam's cast approval (film order); chat 7 opens the next chat, so this chat opens none.

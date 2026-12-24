@@ -1,5 +1,5 @@
 # The human body kit (tool job; Sam, 23 Dec 2026)
-(Process cost: `ledger.py appcost body-kit COST_USD --stage process`. Follows the building-blocks trial: notes/building-blocks.md, blocks-faces.md, blocks-body.md.)
+(Process cost: `ledger.py appcost body-kit COST_USD --stage process`. Follows the building-blocks trial: notes/archive/building-blocks.md, blocks-faces.md, blocks-body.md.)
 
 ## Where things stand (overwrite at every handover; 15 lines at most)
 - **Rules that bite next:** 38 (flat 2D, front on; built front, side, back), 41 (hands: plain circles), 30 (a note given twice), 105 (a fix is checked by its own detector)

@@ -23,7 +23,7 @@ MAP
   shots() ....... the film's shots and times, kept in story/FILM-shots.json until its code changes
   _log() ........ every show call writes a line to notes/logs/FILM-show.log
 
-Measured 24 Dec 2026 (notes/old-code-search-job.md): the old finder against this one on the same questions.
+Measured 24 Dec 2026 (notes/archive/old-code-search-job.md): the old finder against this one on the same questions.
 """
 import glob
 import math, os, pickle, re, subprocess, sys

@@ -324,7 +324,7 @@ def blob3(img, cam, p, pts, fill, line=INK, lw=2.0):
         p.poly(hull, fill, line, lw)
 
 
-# BUILT-IN 99 | Every picture and clip is clipping-checked before it is sent; concerns go with the file, never block it. | test: clipstamp_send_refused
+# BUILT-IN 99 | Every picture and clip is clipping-checked before it is sent; concerns go with the file, never block it. | test: none
 def top_face(parts):
     """Huang-derful note 41 (Sam, 5 Dec: money "sitting on chairs" clipped into them; it had been put at a typed
     height under the seat's real top): the surface a thing can rest on, measured from the furniture's own drawing: the
