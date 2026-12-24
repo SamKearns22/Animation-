@@ -62,8 +62,8 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 282 files, 150,384 lines.
-- Run by name, or by a test: 71 files, 30,477 lines. Kit tests: 24 files, 20,070 lines.
-- Finished films' own, no new film loads them: 75 files, 45,855 lines. Loaded by nothing in use: 51 files, 17,173 lines.
+- A new film loads: 213 files, 113,652 lines.
+- Run by name, or by a test: 75 files, 33,127 lines. Kit tests: 1 files, 354 lines.
+- Finished films' own, no new film loads them: 92 files, 62,671 lines. Loaded by nothing in use: 71 files, 24,736 lines.
 - The code finder already puts finished films' code last; a plain search does not, so use the finder first.
-- Finished films' code a new film still drags in: ad_vanced_notice_cast, blessed, blessed_cast, blessed_checks, blessed_jury, blessed_sets, blessed_walliams, brexit_is_done, brexit_is_done_action, coplifting, coplifting_cast, coplifting_grab, coplifting_work, midterminal_cast, mossad, mossad_audio, patriots5_cast, patriots5_tower, press_secretary, remakes_cast, remakes_creatures, remakes_sets, traitors_cast.
+- Finished films' code a new film still drags in: brexit_is_done, brexit_is_done_action, mossad, mossad_audio, patriots5_cast, patriots5_tower.
