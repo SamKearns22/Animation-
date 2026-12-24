@@ -20,8 +20,8 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Added 24 Dec (Sam)
 - **Audit every check in the project:** DONE 24 Dec, `notes/check-audit-24-dec.md`.
-- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md`, `notes/old-code-search-job.md`, `notes/pause-cost-job.md` (measured 24 Dec; waits for Sam on three points), `notes/places-props-job.md`.
-- **Build the rules into the tools** (Sam's Y, 24 Dec): WAITING for the remaining-checks chat's list, which opens it. `notes/rules-into-tools-job.md`.
+- **Four jobs at once, Opus on Extra (Sam, 24 Dec), each with its own chat; who owns which files is on each page:** `notes/checks-one-by-one-job.md` (DONE 24 Dec; three Y/N wait for Sam), `notes/old-code-search-job.md`, `notes/pause-cost-job.md` (measured 24 Dec; waits for Sam on three points), `notes/places-props-job.md`.
+- **Build the rules into the tools** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat, from the list in `notes/rules-nothing-keeps.md`. `notes/rules-into-tools-job.md`.
 - **Trim the rules and guides** (Sam's Y, 24 Dec): WAITING for the four jobs and the one above; the last of the five to finish opens it. `notes/trim-guides-job.md`.
 - **Weak acting and rough joins:** BUILT 24 Dec, in the tool that turns a plan into a film (`source/playing.py`), notes/acting-and-joins-job.md. Its real proof is the first new film.
 - **The quick animatic reaches only films made with the shared render step.** The House of Commons film has its own maker: move it over when its chat next renders (`source/quickrender.py`).
