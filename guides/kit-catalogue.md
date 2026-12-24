@@ -53,7 +53,6 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A cloth thing held up in two hands, let fall open, turned (a balaclava) | `source/blocks_fabric.py` | |
 | **A move the plan has no words for,** worked out in metres before drawing | `source/moveplan.py` | rule 102; its MAP |
 | Are a group's movements their own? | `source/unison.py` | names two in step |
-| The Patriot Christmas Special's own files: its cast, words, talking, sound, shove, leap and cloth | `source/patriot_christmas.py`, `story/patriot-christmas-people.txt`, `source/patriot_christmas_lines.py`, `source/patriot_christmas_talk.py`, `source/patriot_christmas_sound.py`, `source/patriot_christmas_shove.py`, `source/patriot_christmas_leap.py`, `source/patriot_christmas_fabric.py` | the film's; not for reuse |
 
 ## Creatures and machines
 | what | file | notes |
@@ -65,7 +64,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Cars in 3D: a 1970s muscle car and a police saloon, whole or crashed, people seen through the glass, lights | `source/gta_cars.py` | a new car is a new `SPECS` entry |
 | Rollercoaster ride front on, riders and camera on springs | `source/coaster.py`, `source/coaster_practice.py` | `notes/learn/coaster/coaster-practice.mp4` |
 | A small boat carried on eight men's legs | `source/walking_boat.py` | `clip OUT.mp4` |
-| A tower of people on each other's shoulders | `source/shoulder_tower.py`, `source/patriots5_tower.py` | old solid people |
+| A tower of people on each other's shoulders | `source/shoulder_tower.py` | old solid people |
 
 ## Props and effects
 | what | file | notes |
@@ -75,8 +74,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Fire, smoke, steam, dust, splashes, flying pieces, a torn hole | `source/fxsprites.py` | flat, lumpy, never stars |
 | One soft light from anything that glows | `source/kit.py` (`glow`) | |
 | Axe swing, and a pour, match and fire on a desk (Sam's yes, 17 Dec) | `notes/learn/vetoed-props/vetoed_axe.py`, `notes/learn/vetoed-props/pourmatch.py` | the flames: `source/fxsprites.py`. FAILED, never reuse: `notes/learn/vetoed-props/vetoed_practice.py` |
-| Crossbow, pistol, machete, minigun (3D); machine gun, poppy, helmets | `source/prepper_cast.py`, `source/patriots3_cast.py`, `source/held3d.py` | old solid people |
-| Chopping board, ham, cleaver | `source/props.py` | the horror trailer |
+| Things held in 3D: the hands and holds | `source/held3d.py` | old solid people; the weapons themselves are in the history, below |
 
 ## Sound and words
 | what | file | notes |
@@ -116,11 +114,13 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | the OLD solid people: Moves written as lines | `source/acting.py`, `source/perform.py`, `source/filmkit.py` |
 | the OLD solid people: Cast sheets, tests of a head moving | `source/castsheet.py`, `source/headtest.py`, `source/sheet.py`, `source/handcheck.py` |
 | the OLD solid people: Everyone breathes and blinks; 3D sets' places read for clipping | `source/alive.py`, `source/placed.py` |
-| the OLD solid people: The House of Commons and Patriot Christmas films' own people | `source/commons_cast.py`, `source/patriot_christmas_cast.py`, `source/patriot_christmas.py`, `source/patriots5_cast.py`, `source/burnham.py` |
+| the OLD solid people: The House of Commons's own people | `source/commons_cast.py`, `source/burnham.py` |
 
 ## Things in finished films (for reference: draw them new, flat, in the kit)
 Their code left the project on 24 Dec; its history keeps it: `git fetch -q --depth 1 origin aced89d84addd95bcaa37dcdb91668bd2175232a && git show aced89d8:store/source/NAME.py`. A finished film is drawn again only from its saved copy
 (`python3 source/freeze.py recut NAME`).
+
+Gone later the same day, once The Patriot Christmas Special was posted, and seen with `git show af5bd6b43:source/NAME.py`: `patriot_christmas` and its seven parts, `patriots5_cast` (The Patriot), `patriots5_tower`, `patriots3_cast` (machine gun, poppy, helmets), `prepper_cast` (crossbow, pistol, machete, minigun), `mossad`, `mossad_audio`, `peepee`, `burnham_film`, `landmarks`; and the horror trailer's `props` (chopping board, ham, cleaver), `materials`, `sdf3d`.
 
 | what | NAME (history only) |
 |---|---|

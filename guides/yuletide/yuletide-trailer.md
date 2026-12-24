@@ -12,7 +12,7 @@ Yuletide was last worked on in early October, on an older engine (`source/shots/
   high): decide which current tools carry over (the plan, pre-flight and its checks, the render and its lock, the
   sheets, the clips) and what the graphite 3D look needs that they don't have yet. Say what that costs before
   building.
-- The old code stays as a reference for how the look was made (the graphite drawing, the hair, the MakeHuman bodies).
+- The old code left the project on 24 Dec (Sam's Y); it is in the saved copy (`source/data/freeze/films.json`, yuletide-test) and the history (`git show af5bd6b43:source/sdf3d.py`), as a reference for how the look was made (the graphite drawing, the hair, the MakeHuman bodies).
 - The rulebook (`guides/film-quality-rules.md`) applies, except rules about the flat Satire look (circle hands,
   flat colour, front-on faces, the Satire style kit): Yuletide keeps its own look.
 

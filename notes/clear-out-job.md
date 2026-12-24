@@ -36,5 +36,7 @@ Then: "Any other waste information slowing down or confusing the project?" Same 
   `maps` (writes each file's opening list), `strokecheck` (Patriot Christmas note 32), and `materials` with `sdf3d` (the 3D horror trailer, which the catalogue names: asked).
 - **4. Leftovers:** 17 tags no longer name tests that are gone (left: one in `.claude/hooks/costwatch.py`, hooks wait for his Y); a film's start no longer runs the old face tool; silence is no longer asked about. The comments in moves, views, posegallery and dumbsday_v2 were left, as told.
 - **Looked at after:** engine-proof's faults and check run; two stills the same dot for dot before and after; `page.py find` answers; kit tests 2 pass, 1 red (knee_one_shape, the same number as before).
-- **Needs Sam:** are Patriot Christmas and Dumbsday V2 posted; may the horror trailer's 3D code go (`props.py`, `materials.py`, `sdf3d.py`; its saved copy stays).
+- **Later, 24 Dec (Sam: "I've posted Patriot Christmas Special / 2. Y"):** Patriot Christmas filed as finished (films.json, freeze/patriot-christmas, its saved copy drawn and laid beside the video first). Gone, 20 files, 10,818 lines, last save af5bd6b43: its 8 files, the 9 older
+  film files only it loaded, and the horror trailer's 3. Its notes are in the archive. `strokecheck` stays (it can look at any film).
+- **Needs Sam:** Dumbsday V2, when he posts it.
 - **For whoever deletes branches:** claude/dumbsday-v2-final is the only place Dumbsday V2 can be redrawn from: keep it.
