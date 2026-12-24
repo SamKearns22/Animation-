@@ -1749,8 +1749,9 @@ def _head(S, G):
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
     G['A'] = A
+    shake = float(J['F'].get('shake', 0.)) * (1 if abs(wrap(yaw)) < 45 else -1) if facing else 0.      # a head shake: Draw's `shake`, + to the right of the picture
     if HEADS is not None:
-        roll, nod = 2 * round(roll / 2), 3 * round(nod / 3)
+        roll, nod, shake = 2 * round(roll / 2), 3 * round(nod / 3), 2 * round(shake / 2)
     turnR = B.Rz(-roll) @ B.Ry(yaw)      # flat (Sam, 24 Dec): never tipped; the nod is Draw's `slide`
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
@@ -1774,10 +1775,10 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
@@ -1786,7 +1787,7 @@ def _head(S, G):
         if why:
             if not facing:
                 SD.say(s['face'], why)
-            d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1))
+            d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake)
         else:                                                        # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
             d = SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
             d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]

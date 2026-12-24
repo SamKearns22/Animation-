@@ -32,7 +32,7 @@ Sam, 23 Dec: keep the "Filmcow" art style, "more deadpan, a little flatter, but 
 - **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up). People at their real heights beside each other. Skirts start at the waist, suit jackets end below the hips, a knee-length hem sits at the knee. Never resize a person to fit a prop: change the pose.
 
 ## Movement
-Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `holds`, `hand R:`, `arms:`, `does:` (`source/blocks_acts.py`, `source/blocks_dance.py`). The body, the hands and the numbers: `guides/figure-rig.md`.
+Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `shakes` (a "no"; from the front only), `holds`, `hand R:`, `arms:`, `does:` (`source/blocks_acts.py`, `source/blocks_dance.py`). The body, the hands and the numbers: `guides/figure-rig.md`.
 - **A turn is a straight swap** from one drawing to the next, never a squashed in-between.
 - **Eyes and jokes snap; bodies and feelings ease** (Sam, 16 Oct). A head lifting into a new held pose blends over about 0.7 s.
 - **A little slower than you think:** hold each pose about a second; walks and runs keep their real speed.

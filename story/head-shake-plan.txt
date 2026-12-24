@@ -1,0 +1,33 @@
+# The head shake test clip: `shakes`, from the front, in a wide shot and close (notes/head-shake-job.md)
+line 1 Rayner: No. No, no. | at 5.3, takes 1.3
+
+## shot all (all three): to 3.0
+view: office
+people: Burnham, Rayner, Sid
+camera: knees Burnham Rayner Sid
+Burnham: at -0.62 3.75, faces us
+Rayner: at 0 3.75, faces us
+Sid: at 0.62 3.75, faces us
+Burnham looks: at us
+Rayner looks: at us
+Sid looks: at us
+Rayner face: calm
+Burnham shakes: at 0.5
+Rayner shakes: at 0.8
+Sid shakes: slight at 1.0
+
+## shot Rayner (long hair, talking): to 7.4
+people: Rayner
+camera: chest Rayner
+Rayner face: calm
+Rayner shakes: at 3.5 | at 5.3
+
+## shot Burnham (glasses): to 10
+people: Burnham
+camera: chest Burnham
+Burnham shakes: at 7.9
+
+## shot Sid (invented): to 12.6
+people: Sid
+camera: chest Sid
+Sid shakes: at 10.5
