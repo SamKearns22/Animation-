@@ -1,5 +1,7 @@
 # Job: audit every check in the project (Sam, 24 Dec; its own chat)
 
+**Counted 24 Dec: the evidence, what went and what waits for Sam's Y are in notes/check-audit-24-dec.md.**
+
 ## Sam's words
 - 24 Dec: "I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go."
 - 24 Dec: "The project went through a phase of adding too many checks, whether useful or not, which we fixed by implementing Right First Time rule, but I'm sure these redundant checks are still all over the project and I think an audit of all of them would be a useful thing to do in a separate chat."
