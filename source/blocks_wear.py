@@ -180,7 +180,8 @@ _BADGE = {}
 
 
 def badge_sleeve(col, kind, size=.074, where=.128, ang=48):
-    """A sleeve's cloth with one round sew-on badge: across the picture is the way round (degrees), down it the way along."""
+    """A sleeve's cloth with one round sew-on badge: across the picture is the way round (degrees), down it the way along. The Patriot's
+    'doodle' badge is a rude joke on purpose (Sam, 24 Dec: "lol yes it's deliberate"): never tidied, never reported to him."""
     key = (col, kind)
     if key not in _BADGE:
         im = np.full((int(.62 * S), 720, 3), col, np.uint8)        # half a degree a dot
