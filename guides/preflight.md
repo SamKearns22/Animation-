@@ -39,13 +39,12 @@ is in git history.)
 
 ## Stage 3: before the first animatic (automatic)
 **The checks we have (Sam, 24 Dec: "take out every single check that ... has not caught anything for the last 10 films
-... only keep what creates quality, economical films").** In the render: the body check, the clipping check, the solid
+... only keep what creates quality, economical films").** In the render: the clipping check and the solid
 room (passing through; showing through; a flat person's own arms). In `finish.py`: swears, note fixes, Hook Text, the pop
-finder. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
+finder, one loudness. At the send: the paper look, flat 2D, and the render's own lines. `python3 source/preflight.py FILM`: captions, real sizes, Hook Text, head moves. By eye: one fresh-eye critique
 (rule 89). Any other check, kit test, stamp or lock a guide or rule still names is gone: do not look for it or rebuild it.
 **A new check or kit test goes in only on Sam's Y, and out again if ten films pass without a real catch.**
 
-- **Hands (rule 41), by hand only:** `python3 source/handcheck.py FILM [OUT] [--span T0 T1]`.
 - **Looks (rule 43):** log each look with `filmkit.eyeline(..., aim=YAW_TO_TARGET, drawn=j2, at=NAME)`; meant looks
   away in `LOOKS_OK`, passed as `check_eyelines(allow=LOOKS_OK)`; `filmkit.look_sheet(picture, records, OUT)`.
 - **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.

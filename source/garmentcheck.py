@@ -76,28 +76,6 @@ def _save(rec):
     json.dump(rec, open(RECORD, 'w'), indent=1, sort_keys=True)
 
 
-def faults():
-    """Each garment whose drawing is not (or no longer) looked at beside its photos, in plain words."""
-    rec, out = _record(), []
-    for name in GARMENTS:
-        if not photos(name):
-            out.append(f'{name}: no real photos in {GARMENTS[name][1]}/ (rule 104)')
-            continue
-        r = rec.get(name, {})
-        if r.get('looked_code') != code_key(name):
-            why = 'never put beside its real photos' if not r else 'its drawing changed since it was last put beside its real photos'
-            out.append(f'{name}: {why} (rule 104): python3 source/garmentcheck.py compare "{name}" OURS.jpg, '
-                       f'then looked "{name}" "..."')
-    return out
-
-
-def send_faults(path):
-    """humancheck.sendgate: advice under a picture of a film (rule 93: the file is sent)."""
-    if os.path.abspath(path).startswith(os.path.join(ROOT, 'notes', 'garments')):
-        return []
-    return [f + ' (clothes beside a real photo, rule 104)' for f in faults()]
-
-
 def main(a):
     if not a or a[0] == 'status':
         rec = _record()
