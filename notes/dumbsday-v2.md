@@ -4,6 +4,8 @@ Title: Dumbsday V2. Sam, 22 Dec 2026: "Y to all, consider this a different branc
 original is protected." Same script, takes, shots and framings as the original (locked); only the seven points below.
 
 ## Where things stand (the ONE handover, 15 lines at most)
+- **Needs Sam:** his notes on the final with the new feet (animations/dumbsday-v2-final2.mp4, sent 24 Dec, the one to post), or "posted".
+- **Next:** once posted: films.json and its saved copy. Any change is redrawn from the branch claude/dumbsday-v2-final, never the main line. The lines below are older: how it was finished is in notes/body-kit.md.
 - **Rules that bite next:** 105 (each fix its own detector, proved on the original's video), 96 (everyone on screen acts), 41 (hands)
 - **Done (chat 1, 22 Dec):** the original is protected (bookmark freeze/dumbsday at d5d5a4630); V2 has its own files: never
   edit source/dumbsday*.py (other than dumbsday_v2*) or story/dumbsday-*.txt (other than dumbsday-v2-*).
@@ -28,7 +30,7 @@ original is protected." Same script, takes, shots and framings as the original (
   Doom: they stand by dumbsday_v2_plan.py's own cameras, which that check cannot read; frames were looked at by eye instead. Kit
   tests: 0 new reds (the older reds are all in notes/kittest-marks.tsv from before this job).
 - **Coming (Sam, 23 Dec):** once the human body kit is finished (notes/body-kit.md) Sam will paste a prompt here that redraws this film's people (faces, bodies, animation). **HOLD (Sam's Y, 23 Dec): the next animatic waits for the kit.** No new render, no more face or body work and no final here until his prompt comes; anything already rendering may finish and be filed, not worked on further. Settling checks on the old drawings is wasted: they are being redrawn.
-- **Read:** guides/job-packs.md "A tool job"; "The seven points" below; notes/dumbsday-lessons.md "Chat 5" (the measures).
+- **Read:** guides/job-packs.md "A tool job"; "The seven points" below; notes/archive/dumbsday-lessons.md "Chat 5" (the measures).
 - **For Claude:** trial code that worked: notes/learn/dumbsday-lessons/run3/proto.py (eyes, shadows, glow), nods.py (head
   range), bg.py (who is frozen). Sam's picture: animations/dumbsday-ideas-before-after.jpg.
 
@@ -107,7 +109,7 @@ Decisions made:
 ## Sam's ask, word for word (22 Dec), and the answer
 "Check each of your answers before sending so that you deliver them with 100% confidence." "Consider where we needed the
 most notes, such as facial design, effects, animation, acting and scene setting." Answered in chat 1: each point measured
-on the film (notes/dumbsday-lessons.md "Chat 5"). Then: "Y to all, consider this a different branch of the film, Dumbsday
+on the film (notes/archive/dumbsday-lessons.md "Chat 5"). Then: "Y to all, consider this a different branch of the film, Dumbsday
 V2, so that the original is protected."
 
 | not kit | dumbsday-v2-people.txt | V2's own copy of the original's people file (already in the kit list as Dumbsday's heroes) |

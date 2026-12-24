@@ -249,7 +249,7 @@ def old_cast(film):
 # check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
 # a people file before 29 Nov kept what they had until tool audit chat 4 (3 Dec): now every film; crowds stay on the
 # house drawing.
-# One kit route (Dumbsday lessons point 2; Sam's Y, 20 Dec; his 20 Nov plan, notes/one-route-kit.md). The kit drew
+# One kit route (Dumbsday lessons point 2; Sam's Y, 20 Dec; his 20 Nov plan, notes/archive/one-route-kit.md). The kit drew
 # each improvement for new films only and kept a list of the films drawn before it (BEFORE_ONE_LINE, _ARM_DEPTH,
 # _KNEE_CLOTH, _TURNED_R6, _REAL_TIE, _ARM_R22, _BODY_R1, _GROWN_HAIR, _TIP3D, _BODY; hair3d.BEFORE_SOLID_HAIR;
 # acting.FILMS_BEFORE_SET), with a switch on each person that people.load stamped. Anyone not loaded through
@@ -981,7 +981,7 @@ def _phone_look(film, ds):
         print(f'phonelook: no picture ({e})', file=sys.stderr)
 
 
-# BUILT-IN S12 | Every person is marked woman or man (loading the people file refuses an unmarked one); the cast sheet build then checks each reads as that sex in every view. | test: womens_builds, people_must_say_woman_or_man
+# BUILT-IN S12 | Every person is marked woman or man (loading the people file refuses an unmarked one); the cast sheet build then checks each reads as that sex in every view. | test: none
 def load(film):
     """The film's people file -> {who: engine person} (crowds apart: crowds())."""
     ds = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' not in d}

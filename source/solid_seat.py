@@ -522,7 +522,7 @@ def _cushion(P, seat, sy):
 
 # ------------------------------------------------------------------ the bare seated body kit (Sam, 2 Dec 2026)
 # Sam: "just draw a model male lower body part sat down that you can use for any conceivable male character ... and
-# then we can put it onto that character and paint it the colours of its clothes" (notes/bare-seated-body-job.md).
+# then we can put it onto that character and paint it the colours of its clothes" (notes/archive/bare-seated-body-job.md).
 # Switched on by the spec's bare_seat=True (with seat_solid='legs'); no posted film has it, so none can move.
 # What the five-sides picture showed (review/dwpd/bare-seated-now.jpg) and why: the kit's seat top lay 5 cm ABOVE the
 # thighs' own resting underside, so the press pushed them up (the side view's arch, the thighs bent down at the knee)

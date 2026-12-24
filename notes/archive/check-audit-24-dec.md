@@ -1,6 +1,6 @@
 # Check audit, 24 Dec (Sam: "are those checks pulling their weight and catching anything, otherwise they should just go")
 
-Job sheet: notes/check-audit-job.md. Counted from saved records, not opinion. "No record" is said where there is none.
+Job sheet: notes/archive/check-audit-job.md. Counted from saved records, not opinion. "No record" is said where there is none.
 
 ## How many
 837 rows in the code (checkaudit.py): 563 kit tests, 164 shared drawing checks (a few rows are drawing pieces matched by name),

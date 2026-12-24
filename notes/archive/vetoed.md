@@ -99,7 +99,7 @@ Shot board sent: 17 Dec (animations/vetoed/shot-board.jpg, with beats-board.jpg:
 | 29 | Planning: the PLAN of the world in metres, a camera per shot (rule 1) |  |
 | 30 | Planning: the BENCHMARK, 8-10 things per place beside the references (rule 3) |  |
 
-## Acting rows (rule 74; from notes/vetoed-beats.md, agreed and sent to Sam 17 Dec)
+## Acting rows (rule 74; from notes/archive/vetoed-beats.md, agreed and sent to Sam 17 Dec)
 | line | who | shot and why | face | body | lands on |
 |---|---|---|---|---|---|
 | 1 "Mr. President, I have the Epstein Files..." | aide | door: wide, single, MidTerminal's opening; the bill arrives | a little nervous, proud | pushes the door open, walks in holding the paper in front; head nods and tilts on his voice | "Mr. President" (door) |

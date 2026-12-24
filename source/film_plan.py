@@ -283,6 +283,7 @@ class Film:
         read = lambda kind: open(os.path.join(ROOT, 'story', f'{name}-{kind}.txt'), encoding='utf-8').read()          # noqa: E731
         self.text = read('plan') if plan is None else plan
         self.D = parse(self.text)
+        self.folk = P.PF.parse(read('people') if people is None else people)
         try:
             self.cast = P.cast(name, people)
         except ValueError as e:                                                             # the people file's own words
@@ -1049,8 +1050,11 @@ class Film:
                     far = math.hypot(before['x'] - k['a'][0], before['d'] - k['a'][1])
                     if far > .06:
                         out.append(f'line {k["n"]}: {w} would jump {far:.1f} m: he stands at {before["x"]:.2f} {before["d"]:.2f} when the move from {k["a"][0]:.2f} {k["a"][1]:.2f} begins')
-        out += self.cannot + PH.size_faults(self) + PH.meets(self) + PH.own_arms(self) + self.vanishing() + ([] if any('has no mark' in q for q in out) else [*self.reaches(), *PY.joins(self), *PY.acting(self)])
+        out += self.cannot + PH.size_faults(self) + PH.meets(self) + PH.own_arms(self) + self.vanishing() + ([] if any('has no mark' in q for q in out) else [*self.reaches(), *PY.joins(self), *PY.acting(self), *PY.heard(self), *PY.dead(self)]) + PY.alike(self)
         return list(dict.fromkeys(out))
+
+    def uniform(self, w):
+        return re.search(r'\b(uniform|twins?)\b', str(self.folk.get(w, {}).get('name')), re.I) is not None
 
     def vanishing(self):
         """Nobody is gone in the middle of a shot, or there all at once, while they are still in the picture (Patriot Christmas note 24)."""

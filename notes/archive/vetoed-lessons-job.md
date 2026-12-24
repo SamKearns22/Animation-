@@ -36,7 +36,7 @@ Branch: claude/vetoed-lessons-repair-1 (merged into the main line at the end). E
 - **4 done:** `handover.py end` stops (STOP lines) while a note of Sam's (is_note: a time or a fault word) has no row
   in notes/FILM.md "## Notes", or a row lacks "should have caught" / new kind / seen before / choice. Seed prompts and
   Sam's own answer numbers are skipped. Template says so. Test `every_note_gets_a_table_row`.
-- **5 done:** 14 rows (3-16) in notes/vetoed.md; checklist counts P10 +3, P1 +1, M1 +3, S1 +3, O4 +2, O3 +1, M2 +1,
+- **5 done:** 14 rows (3-16) in notes/archive/vetoed.md; checklist counts P10 +3, P1 +1, M1 +3, S1 +3, O4 +2, O3 +1, M2 +1,
   P15 new (side-on eyes). Test `vetoed_notes_all_in_its_table`.
 - **8, 9 done:** catalogue rows + tiles 41-45 (approved axe, pour and match, front walk, desk and rug fire); FAILED
   rows point at them, FAILED tiles retired; props row says life size. Test `approved_vetoed_parts_catalogued`.

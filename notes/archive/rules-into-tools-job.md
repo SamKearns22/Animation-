@@ -11,7 +11,7 @@
 ## Who opens it, and when
 The "Remaining checks, one by one" chat (session_01J1JB7VuWRg2XmGJ9meT3wh). When its list of rules that nothing keeps is on the main line as `notes/rules-nothing-keeps.md`, it marks this
 job STARTED in `notes/next-jobs.md`, pushes, and opens this chat (create_session: model opus, effort xhigh as Sam chose for today's jobs, this repository, the main line, this page).
-It need not wait for the other jobs. The guides are trimmed after this one, not before (`notes/trim-guides-job.md`).
+It need not wait for the other jobs. The guides are trimmed after this one, not before (`notes/archive/trim-guides-job.md`).
 
 ## What "built in" means (all four, for each rule)
 1. **Unasked.** The tool keeps the rule by default for every new film: no switch, no setting, nothing to remember, nothing one film must list for itself.
@@ -30,7 +30,7 @@ It need not wait for the other jobs. The guides are trimmed after this one, not 
    the ones that can be seen.
 
 ## Bounds
-- The file owners in `notes/checks-one-by-one-job.md` still hold while those chats run. A rule about places or props goes to the places chat, one about acting or joins to the acting chat
+- The file owners in `notes/archive/checks-one-by-one-job.md` still hold while those chats run. A rule about places or props goes to the places chat, one about acting or joins to the acting chat
   (session_01J1JB7ZovBZRw2QvezUgLCz): send it to them by message with the past case, do not build it twice. If they have finished, it is yours.
 - Finished films are never redrawn; their saved copies stay as they are. Flat house style first. Matters of taste go to Sam as numbered Y/N, your pick first.
 - No finish.py or whole-film render here. Cost: aim under 6% of a week; report to Sam at the halfway point if the list is longer than that allows.

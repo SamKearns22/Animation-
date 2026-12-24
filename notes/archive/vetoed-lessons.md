@@ -64,4 +64,4 @@ new check for things that disappear, and rule 105).
    yet, the practice builds it into the shared kit, not into a one-off file.
 
 ## Sam's answers (18 Dec)
-Y: 1, 3, 4, 5, 8, 9, 10, 11, 12. N: 7 (the face-size number on the shot board, lesson 4). 2 and 6: Y after the explanation (18 Dec). The job: notes/vetoed-lessons-job.md.
+Y: 1, 3, 4, 5, 8, 9, 10, 11, 12. N: 7 (the face-size number on the shot board, lesson 4). 2 and 6: Y after the explanation (18 Dec). The job: notes/archive/vetoed-lessons-job.md.

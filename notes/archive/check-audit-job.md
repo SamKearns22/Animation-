@@ -1,6 +1,6 @@
 # Job: audit every check in the project (Sam, 24 Dec; its own chat)
 
-**Counted 24 Dec: the evidence, what went and what waits for Sam's Y are in notes/check-audit-24-dec.md.**
+**Counted 24 Dec: the evidence, what went and what waits for Sam's Y are in notes/archive/check-audit-24-dec.md.**
 
 ## Sam's words
 - 24 Dec: "I think we need to ask whether those checks are pulling their weight and catching anything, otherwise they should just go."
@@ -13,7 +13,7 @@ machine time, and lines a chat must read? Is the fault now prevented inside a to
 - No record either way is not proof: say so, and ask Sam in one numbered list (my pick first), never one at a time.
 
 ## Where the evidence is
-- `notes/checks/audit.tsv` (every check, made by `source/checkaudit.py`), `notes/check-audit-29-nov.md` (about 620 checks; its five proposals were never built), `notes/archive/preflight-audit.md` (13 Nov: real, noise, missed, film by film),
+- `notes/checks/audit.tsv` (every check, made by `source/checkaudit.py`), `notes/archive/check-audit-29-nov.md` (about 620 checks; its five proposals were never built), `notes/archive/preflight-audit.md` (13 Nov: real, noise, missed, film by film),
   `notes/archive/audit-22-dec.md`, the saved `*.clip.json` beside the videos, each film's notes ("Checks:", "Exceptions"), `notes/logs/kittest-reds.log`, `notes/logs/overrides.log`.
 - Counted 24 Dec from 67 saved clip results: solid room THROUGH 565 lines, LAYER 96, LOOK 53, SEEN 46, SIZE 1; clipping 37; could not test 185. How many were real is not recorded: the audit's first job.
 

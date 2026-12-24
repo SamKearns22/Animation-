@@ -145,7 +145,7 @@ discover how it can be made more compliant with statement one.")
   Y/N to switch the budget alarms back on (paused 18 Nov; my pick Y).
 - Read: this file's "Budget tracker audit" only; `propose.py show dearest-grand-theft-autism-N`.
 - Open rule requests: none.
-- For Claude: dearest.py numbering still open; saver BROKEN line named in notes/proposal-route.md; SENTENCE and COST
+- For Claude: dearest.py numbering still open; saver BROKEN line named in notes/archive/proposal-route.md; SENTENCE and COST
   flags named; new: source/hookran.py, watcher.py unwired/ran_faults/OFF, people_turned.LIFT, posegallery "seen on the sheet".
 
 ## Sam's answers, 22 Nov (status chat)

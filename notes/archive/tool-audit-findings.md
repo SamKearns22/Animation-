@@ -85,7 +85,7 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
   small, sorted in the build.
 
 ## Chat 2 (2-3 Dec): what was done, in full
-- Done: claude/bare-seated-body-kit merged. THE ONE LIST: notes/tool-audit-list.md (A-H, the stages); Sam's plain
+- Done: claude/bare-seated-body-kit merged. THE ONE LIST: notes/archive/tool-audit-list.md (A-H, the stages); Sam's plain
   version sent as a file (notes/tool-audit-list-plain.md). Main finding: the template still loads mossad, mossad_audio,
   burnham_film; voices/signoff, people, places, limbs, gta/milburn load old films' code (list B, 88 files).
 - Stage 1 done: 55 older-film files + regress.py -> store/source/; 13 kit list rows + 8 catalogue entries ->

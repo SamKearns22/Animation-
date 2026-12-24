@@ -21,7 +21,7 @@ Prior work to reuse, not redo: notes/archive/cost-diagnosis.md (Job A/B: re-read
 over 200k cost most; rework of returned faults), notes/archive/budget-job.md (Remakes).
 - **A (guard-holes Learn):** every decision put to Sam (Y/N, numbered choice, "Need", "Decide") in the Protest
   Tiers and Blessed chats: list_events kinds ["result"] (the turn's final reply), never a whole chat's every kind;
-  then notes/, notes/archive/, notes/morning-report.md where no reply exists. One line each with chat and source, in
+  then notes/, notes/archive/, notes/archive/morning-report.md where no reply exists. One line each with chat and source, in
   notes/proposals/learn/asks.md. Then ONE fresh blind helper labels each "change" (rules, tools, checks, kits, how
   films are built, anything that outlives this film) or "routine", one-line reason; split by a fixed seed into a
   tuning half and a test half. Say the count of change asks (under 30 in the test half: say so).

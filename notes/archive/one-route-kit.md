@@ -123,7 +123,7 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
 - Rules that bite next: the proposal route (one change per yes), 47, 96, 24 (cost watch).
 - Done: measured what is left; story posts of finished films are drawn in the film's saved copy (freeze.py run) and
   finish.py refuses one that is not; animatics no longer flagged as unbookmarked films.
-- Next: Jensen Huang, chat 6 (Opus high, notes/huang.md: cast v6 with hair version 2, Sam's pick). After the Huang
+- Next: Jensen Huang, chat 6 (Opus high, notes/archive/huang.md: cast v6 with hair version 2, Sam's pick). After the Huang
   cast: one-route-kit chat 7 (Opus high), small fixes to a finished film drawn in its saved copy (see Chat 6 results).
 - Needs Sam: nothing (told: the fix-route chat comes after the Huang cast unless he says no).
 - Read (chat 7): this file's "Chat 6 results"; source/freeze.py cmd_run, copy_faults; film_engine.render --nostamp.
