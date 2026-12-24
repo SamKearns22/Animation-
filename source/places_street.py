@@ -65,9 +65,12 @@ def street(p, img, cam, a, t):
     n = 15
     for i in range(n):                                                                        # clouds: flat, scalloped, each its own
         b, D = 2 * math.pi * (i + rnd.uniform(-.25, .25)) / n, 420.
-        z, w, h, k = rnd.uniform(95, 330), rnd.uniform(34, 62), rnd.uniform(9, 15), rnd.choice((4, 5, 6))
+        z, w, h, k = (95, 185, 285)[i % 3] + rnd.uniform(-18, 18), rnd.uniform(48, 84), rnd.uniform(17, 27), rnd.choice((3, 4, 5))
         top = [(-w + 2 * w * j / 40, z + h * (1 - (2 * j / 40 - 1) ** 2) ** .5 * (.72 + .28 * abs(math.sin(math.pi * k * j / 40)))) for j in range(41)]
-        facing(b, D, top + [(w * .9, z - h * .22), (-w * .9, z - h * .22)], puff, None)
+        x, d = round_(b, D)
+        s, g = (x - ox) * r_[0] + (d - od) * r_[1], (x - ox) * f[0] + (d - od) * f[1]
+        if g > 40:                                                                            # level and square to the lens: a cloud turned to the plan leans like a card
+            lay([ahead(s + u, g, q) for u, q in top + [(w * .92, z - h * .2), (-w * .92, z - h * .2)]], puff, None)
     haze = lambda c, u: mix(c, sky, u)                                                        # noqa: E731
     for ring, (D, fade) in enumerate(((190., .62), (125., .38))):                             # roofs, trees and a spire, paler the further off
         b = 0.
@@ -84,6 +87,7 @@ def street(p, img, cam, a, t):
             b += w * (1.02 if ring else 1.08) / D
     g = 230.
     lay([(mx - g, 0, md - g), (mx + g, 0, md - g), (mx + g, 0, md + g), (mx - g, 0, md + g)], haze((150, 158, 132), .1), None)       # open ground between the last house and the horizon
+    x0, x1 = min(x0, ox - 6 if ox < x0 else x0), max(x1, ox + 6 if ox > x1 else x1)           # the lens stands in a row that is taken away: the pavement runs on under it
     # the road, its pavements
     lay([(x0, 0, d0), (x1, 0, d0), (x1, 0, d1), (x0, 0, d1)], a['pavement'], INK, LW)
     ra, rb = a['road'][:2]
@@ -136,13 +140,13 @@ def street(p, img, cam, a, t):
 # ================================================================================================ house fronts
 def _pane(F, at, s0, s1, t0, t1, r, small, curtain=None, bars=1):
     """A sash window on a sheet: white frame, glass, a curtain or blind behind it, its bars."""
-    F.rect(at, s0, s1, t0, t1, (246, 243, 234), DT)
+    F.rect(at, s0, s1, t0, t1, (246, 243, 234), .8 if small else DT)
     g = .07
-    F.rect(at, s0 + g, s1 - g, t0 + g, t1 - g, GLASS, .8)
+    F.rect(at, s0 + g, s1 - g, t0 + g, t1 - g, GLASS, .8, None if small else INK)
     w = s1 - s0 - 2 * g
     if curtain and w > .5:
         for q0, q1 in ((s0 + g, s0 + g + w * .24), (s1 - g - w * .24, s1 - g)):
-            F.rect(at, q0, q1, t0 + g, t1 - g, curtain, None if small else .8)
+            F.rect(at, q0, q1, t0 + g, t1 - g, curtain, .8, None if small else INK)
     if small:
         return
     F.rect(at, s0 + g, s1 - g, (t0 + t1) / 2 - .03, (t0 + t1) / 2 + .03, (246, 243, 234), .7)
@@ -173,6 +177,12 @@ def _row(F, unit):
     return sorted(((i, -F.w / 2 + i * w, w) for i in range(n)), key=lambda q: -abs(q[1] + q[2] / 2 - F.lens[0]))
 
 
+def _seen_as(F, u, w, v):
+    """Dots to a metre ALONG the front as the lens sees it: a house down a long street is squeezed, and its small lines would run into one black bar."""
+    k = F.pc.L.ppm(max(.1, F.near(u + w / 2, v, 0)))
+    return k * abs(v - F.lens[1]) / max(.1, math.hypot(v - F.lens[1], u + w / 2 - F.lens[0]))
+
+
 def _stack(F, u, v, z, h, col):
     """A chimney with its pots."""
     F.box((u - .34, u + .34, v - .3, v + .5, z, z + h), dk(col, .9), DT, cut=.02)
@@ -194,11 +204,15 @@ def terrace(p, img, cam, a, t):
     eave, ridge = 5.5, F.h
     mid = (wall + back) / 2
     _ends(F, wall, back, eave, ridge, c)
+    if bay:                                                                                   # the yards are paved
+        F.poly([(-F.w / 2, -F.d / 2, 0), (F.w / 2, -F.d / 2, 0), (F.w / 2, wall, 0), (-F.w / 2, wall, 0)], (188, 170, 150), None)
     seed = int(a.get('seed', 0))
+    for i, u, w in _row(F, a['unit']):                                                        # every chimney before any roof: its foot is behind the ridge
+        if i % 2 == 0 and F.near(u, mid, 0) > .1:
+            _stack(F, u, mid, ridge - .5, 1.5, c)
     for i, u, w in _row(F, a['unit']):
         r = random.Random(seed * 101 + i * 7 + 1)
-        k = F.pc.L.ppm(max(.1, F.near(u + w / 2, wall, 0)))
-        small = k < FAR
+        small = _seen_as(F, u, w, wall) < FAR
         ln = DT if small else LW
         near = F.near(u + w / 2, wall, 0)
         if max(near, F.near(u, wall, 0), F.near(u + w, wall, 0)) < .1:
@@ -210,7 +224,6 @@ def terrace(p, img, cam, a, t):
         def rect(s0, s1, z0, z1, col, lw=DT, line=INK, v=wall):
             lo, hi = sorted((S(s0), S(s1)))
             F.rect(_front(F, v), lo, hi, z0, z1, col, lw, line)
-        _stack(F, u if i % 2 == 0 else u + w, mid, ridge - .5, 1.5, c)
         F.poly([(u, wall - .25, eave - .05), (u + w, wall - .25, eave - .05), (u + w, mid, ridge), (u, mid, ridge)], a.get('roof') or SLATE, INK, ln)
         F.poly([(u, wall, 0), (u + w, wall, 0), (u + w, wall, eave), (u, wall, eave)], c, INK, ln)
         F.rect(at, u, u + w, 2.86, 3.04, tr, DT)
@@ -230,6 +243,9 @@ def terrace(p, img, cam, a, t):
         rect(3.14, 4.46, 5.0, 5.16, tr)
         rect(3.14, 4.46, 3.42, 3.54, tr)
         _pane(F, at, lo, hi, 3.54, 5.0, r, small, cur)
+        if not small:
+            q = u + w if flip else u + .06                                                    # the drainpipe two houses share (before the bays, which may hide it)
+            F.leg((q, wall - .06, 0), (q, wall - .06, eave - .1), .03, dk(c, .62), .8)
         lo, hi = sorted((S(.5), S(2.7)))
         if bay:                                                                               # the bay: brick, stone, glass, and its gable
             v = wall - .7
@@ -258,9 +274,6 @@ def terrace(p, img, cam, a, t):
                 F.rect(at, lo + .2 - .14, hi - .2 + .14, z1, z1 + .16, tr, DT)
                 F.rect(at, lo + .2 - .14, hi - .2 + .14, z0 - .12, z0, tr, DT)
                 _pane(F, at, lo + .2, hi - .2, z0, z1, r, small, cur)
-        if not small:
-            q = u + w if flip else u + .06                                                    # the drainpipe two houses share
-            F.leg((q, wall - .06, 0), (q, wall - .06, eave), .045, (70, 72, 78), DT)
     if bay:                                                                                   # the front walls, all after the houses: they stand before them
         v0 = -F.d / 2
         F.poly([(-F.w / 2, v0, .004), (F.w / 2, v0, .004), (F.w / 2, v0 + .02, .004), (-F.w / 2, v0 + .02, .004)], dk(c, .6), None)
@@ -295,7 +308,7 @@ SIGNS = ((56, 112, 92), (170, 54, 50), (48, 78, 132), (210, 160, 62), (92, 62, 9
 GOODS = ((214, 96, 74), (236, 192, 92), (96, 148, 164), (240, 236, 222), (122, 158, 108), (190, 120, 150))
 
 
-@piece('shop row', (30., 9., 8.4), {'words': 's', 'unit': 'n'}, {'words': 'BAKER / CHEMIST / NEWSAGENT / CAFE / BARBER / FLOWERS', 'unit': 6.})
+@piece('shop row', (30., 9., 9.6), {'words': 's', 'unit': 'n'}, {'words': 'BAKER / CHEMIST / NEWSAGENT / CAFE / BARBER / FLOWERS', 'unit': 6.})
 def shop_row(p, img, cam, a, t):
     """A parade of shops: each its sign, its window of goods, its door, and a flat over it."""
     F = Fr(a, p)
@@ -309,14 +322,16 @@ def shop_row(p, img, cam, a, t):
     mid = (wall + back) / 2
     at = _front(F, wall)
     for i, u, w in _row(F, a['unit']):
+        if F.near(u, mid, 0) > .1:
+            _stack(F, u, mid, ridge - .5, 1.4, base)
+    for i, u, w in _row(F, a['unit']):
         if max(F.near(u, wall, 0), F.near(u + w, wall, 0)) < .1:
             continue
         r = random.Random(seed * 91 + i * 5 + 2)
-        small = F.pc.L.ppm(max(.1, F.near(u + w / 2, wall, 0))) < FAR
+        small = _seen_as(F, u, w, wall) < FAR
         ln = DT if small else LW
         c = (base, (226, 214, 190), dk(base, .92), (206, 190, 168))[i % 4]
         sign = SIGNS[(i + seed) % len(SIGNS)]
-        _stack(F, u, mid, ridge - .5, 1.4, base)
         F.poly([(u, wall - .2, eave - .05), (u + w, wall - .2, eave - .05), (u + w, mid, ridge), (u, mid, ridge)], SLATE if i % 4 != 1 else (150, 92, 76), INK, ln)
         F.poly([(u, wall, 0), (u + w, wall, 0), (u + w, wall, eave), (u, wall, eave)], c, INK, ln)
         cur = r.choice(CURTAINS)
@@ -330,7 +345,7 @@ def shop_row(p, img, cam, a, t):
             s = u + .5
             while s < u + w - 2.2:
                 g, h = r.uniform(.22, .5), r.uniform(.22, .55)
-                F.rect(at, s, s + g, z, z + h, r.choice(GOODS), None if small else .8)
+                F.rect(at, s, s + g, z, z + h, r.choice(GOODS), .8, None if small else INK)
                 s += g + r.uniform(.03, .16)
             F.rect(at, u + .35, u + w - 1.75, z - .05, z, (246, 243, 234), .7)
         for q in (1, 2):
@@ -367,8 +382,8 @@ def parked_car(p, img, cam, a, t):
     F.shadow(img, cam, .06, .2)
     c = a['colour'] or (196, 66, 58)
     w, L, H = F.w / 2, F.d / 2, F.h
-    side = [(-L, .32), (-L, .62), (-L + .12, .78), (-L + .95, .93), (L - .22, .98), (L, .86), (L, .32)]             # the body from the side: nose at -L (v), up
-    cab = [(-L + .95, .93), (-L + 1.72, H - .02), (L - 1.0, H), (L - .3, H - .16), (L - .12, .97)]                 # and the cabin on it
+    side = [(-L + .06, .26), (-L, .4), (-L + .02, .62), (-L + .16, .76), (-L + .95, .93), (L - .3, 1.0), (L - .06, .9), (L, .6), (L - .05, .26)]             # the body from the side: nose at -L (v), up
+    cab = [(-L + .95, .93), (-L + 1.62, H - .1), (-L + 1.95, H), (L - 1.0, H), (L - .52, H - .1), (L - .16, .98)]                 # and the cabin on it
     glass_, dark = (150, 176, 188), (48, 50, 56)
     lu, lv, lz = F.lens
 
@@ -389,15 +404,15 @@ def parked_car(p, img, cam, a, t):
     lean = lambda z: w - .04 - .2 * max(0., z - .93)                                          # noqa: E731
 
     def cabin():
-        skin(cab, lean, lambda j: (glass_, lt(c, .1), lt(c, .06), glass_)[min(j, 3)], closed=False)
+        skin(cab, lean, lambda j: (glass_, lt(c, .08), lt(c, .1), lt(c, .06), glass_)[min(j, 4)], closed=False)
         for s in seen:
             flank(cab, lean, dk(c, .92), s)
             m = -L + 2.35
-            for ring in ([(-L + 1.2, 1.0), (-L + 1.8, H - .1), (m - .05, H - .09), (m - .05, 1.0)], [(m + .05, 1.0), (m + .05, H - .09), (L - 1.0, H - .08), (L - .42, 1.02)]):
+            for ring in ([(-L + 1.2, 1.0), (-L + 1.68, H - .16), (-L + 1.98, H - .08), (m - .05, H - .08), (m - .05, 1.0)], [(m + .05, 1.0), (m + .05, H - .08), (L - 1.0, H - .08), (L - .66, H - .16), (L - .42, 1.02)]):
                 flank(ring, lambda z: lean(z) + .004, glass_, s, DT)
 
     def body():
-        skin(side, whole, lambda j: (c, lt(c, .05), lt(c, .12), lt(c, .12), c, dk(c, .9), dark)[j])
+        skin(side, whole, lambda j: (dk(c, .8), c, lt(c, .05), lt(c, .1), lt(c, .12), c, dk(c, .94), dk(c, .8), dark)[j])
         for s in seen:
             flank(side, whole, dk(c, .88), s)
             at = lambda v, z, s=s: (s * (w + .004), v, z)                                     # noqa: E731
@@ -429,15 +444,18 @@ def parked_car(p, img, cam, a, t):
                     F.poly(ring(.06, .026), (110, 114, 122), INK, .8)
                 else:
                     F.hull(ring(.31, 0) + ring(.31, -.2), dk(dark, .8))
+    def mirrors(which):
+        for s in which:
+            F.box((min(s * w, s * (w + .16)), max(s * w, s * (w + .16)), -L + 1.28, -L + 1.38, .95, 1.07), dk(c, .9), DT, cut=.004)
     wheels([s for s in (-1, 1) if s not in seen])
+    mirrors([s for s in (-1, 1) if s not in seen])
     for q in ((cabin, body) if lz < .95 else (body, cabin)):
         q()
     for s in seen:                                                                            # the arches, then the wheels in them
         for v in (-L + .78, L - .78):
             F.poly([(s * (w + .005), v + .38 * math.cos(math.pi * i / 14), .31 + .38 * math.sin(math.pi * i / 14)) for i in range(15)], dk(c, .42), INK, DT)
     wheels(seen)
-    for s in (-1, 1):                                                                         # door mirrors
-        F.box((min(s * w, s * (w + .16)), max(s * w, s * (w + .16)), -L + 1.28, -L + 1.38, .95, 1.07), dk(c, .9), DT, cut=.004)
+    mirrors(seen)
 
 
 # ================================================================================================ a lamp, a tree

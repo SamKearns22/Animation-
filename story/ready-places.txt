@@ -160,7 +160,7 @@ street tree: at -3.75 0, depth 36, seed 4 (the third tree)
 street tree: at -3.75 0, depth 6.6, high 4.8, wide 2.4, seed 6 (the near tree)
 
 ## view: street (looking along it, on the right-hand pavement)
-camera: up 1.45, horizon 960, lens 1250, at 3.7 0, facing -9
+camera: up 1.45, horizon 960, lens 1250, at 4.15 0, facing -9
 people: A 3.4, B 3.4
 
 ## view: street-across (from the houses on one side to the houses on the other)
@@ -185,7 +185,7 @@ street tree: at 3.9 0, depth 25, seed 2 (the tree)
 street tree: at -3.9 0, depth 18.5, seed 4 (the second tree)
 
 ## view: high-street (looking along it, on the left-hand pavement)
-camera: up 1.45, horizon 960, lens 1250, at -3.9 0, facing 9
+camera: up 1.45, horizon 960, lens 1250, at -4.3 0, facing 9
 people: A 3.4, B 3.4
 
 ## view: high-street-across (from inside one row of shops to the other)
