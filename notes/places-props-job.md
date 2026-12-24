@@ -42,7 +42,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 - Cost: aim under 4% of a week each. The week's allowance starts again today at 17:00 UTC with most of it unspent, so work done before then costs Sam least;
   the five-hour allowance (starts again 16:30 UTC) is shared by every chat, so no idle loops and no helper chats.
 - No finish.py or whole-film render here (the model guard sends those to a Sonnet chat).
-- When your line in `notes/next-jobs.md` is DONE and the other three are too, you open the next job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
+- When your line in `notes/next-jobs.md` is DONE and the other three AND "Build the rules into the tools" are too, you open the guides job: `notes/trim-guides-job.md` says how (Sam's Y, 24 Dec).
 - End: this page's "Where things stand" filled in, the main line pushed, the job's line in `notes/next-jobs.md` closed, one message to Sam.
 
 ## Where things stand

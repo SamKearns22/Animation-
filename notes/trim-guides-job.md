@@ -1,11 +1,11 @@
-# Job: trim the written rules and guides (Sam's Y, 24 Dec; starts once the four jobs of 24 Dec are done)
+# Job: trim the written rules and guides (Sam's Y, 24 Dec; starts once the four jobs of 24 Dec and "build the rules into the tools" are done)
 
 ## Sam's words
 24 Dec, asked "The written rules and guides run to about 82,000 words, and many still mention checks that are gone. Shall I trim them once these four chats finish?": "Y".
 Same day: "Strip everything away that doesn't serve a direct, consistent, and useful purpose."
 
 ## Who opens it
-Whichever of the four chats (remaining checks; old code and search; picking up a chat; places and props) finishes LAST: when the other three lines in `notes/next-jobs.md`
+Whichever of the five chats (remaining checks; old code and search; picking up a chat; places and props; rules into tools) finishes LAST: when the other four lines in `notes/next-jobs.md`
 say DONE, mark this job STARTED there, push, then open the chat (create_session: model opus, effort xhigh as Sam chose for these jobs, this repository, the main line, this page).
 
 ## Known on 24 Dec
@@ -22,4 +22,4 @@ say DONE, mark this job STARTED there, push, then open the chat (create_session:
 Cost: aim under 3% of a week.
 
 ## Where things stand
-- Waiting for the four chats. Nothing done yet.
+- Waiting for the five chats. Nothing done yet.
