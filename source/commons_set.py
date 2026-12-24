@@ -278,8 +278,9 @@ def table_parts():
                          {'all': OAK_D, 'top': OAK},     # dark carved oak (Sam's photos, note 20: OAK read as card)
                          extras={'left' if s > 0 else 'right': _bands(cx - s * S['box_w'] / 2, H, H + S['box_h'], z0, z1)}))
         for zz in (z0 + 0.04, z1 - 0.10):        # brass corner bands
-            parts.append(box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] - 0.035,
-                             zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2))   # up to the rim: they ran over
+            band = box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] - 0.035,
+                       zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2)
+            parts.append(band[:2] + band[4:])            # (its two sides lie inside the oak: seen edge on, one came through as a yellow spike)   # up to the rim: they ran over
             #                                                    the top and read as parcel tape (camera 3, build chat 15)
         # the leaning stand: a small sloped reading board on the box's top, towards the speaker's side
         xa, xb = cx + s * 0.14, cx - s * 0.06
