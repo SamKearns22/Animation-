@@ -23,7 +23,8 @@ machine time, and lines a chat must read? Is the fault now prevented inside a to
 ## Look at first (slow, or loud)
 1. Pre-flight before an animatic: still runs its own picture checks when run in full (13 to 25 minutes in past films' notes).
 2. The solid room's five parts, one by one: keep what earns it. 3. The kit tests (534, about 121 machine minutes on 22 Dec). 4. The hand-over checks and the background watchers (mostly upkeep, little time).
-5. Rulebook lines that name a check now gone (rules 6, 59 and what cites them).
+5. Kit test shoulder_join_one_line passes alone and fails after render_leaves_no_old_file and its neighbours (on the code before 24 Dec too): a test that leaves the drawing size changed behind it.
+6. Rulebook lines that name a check now gone (rules 6, 59 and what cites them).
 
 ## Bounds
 Finished films are never redrawn. Cost aim: under 3% of a week. Nothing that has caught a real fault goes without Sam's Y.
