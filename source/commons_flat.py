@@ -9,7 +9,7 @@ back, whichever their body turns to that camera), stood or sat at their true pla
   room(i) ...... shot i's empty room: picture and depth, drawn once and kept (source/data/commons_flat)
   put .......... the leaders' palms are laid on the box the camera sees; the Table is in front of their bodies and under their arms
 
-    python3 source/commons_flat.py still OUT.jpg SHOT[,SHOT..] [T]      one picture a shot (T seconds in; the middle when left out), side by side
+    python3 source/commons_flat.py still OUT.jpg SHOT[,SHOT..] [T|-] [Q]      one picture a shot (T seconds in; '-' the middle), side by side; Q: size, .5 for a quick look
     python3 source/commons_flat.py all OUT.mp4                          rooms, every picture (PROGRESS lines), captions
 """
 import math
@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 6
+CARDS = 7
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
@@ -469,7 +469,7 @@ def standing(a, cm, g, q):
     life(f, g, 4.1, talk)
     f['ex'] = ex
     w = sm(g, a.span[0] + .8, a.span[0] + 1.3) * (1 - sm(g, a.span[1] - .6, a.span[1]))
-    f['arms'] = {'L': 'read', 'R': [('hang', 1 - w), ('out', w)] if w > .01 else 'hang'}
+    f['arms'] = {'L': 'read', 'R': [('hang', 1 - w), ('shrug', w)] if w > .01 else 'hang'}
     f['held'] = {'L': dict(kind='paper')}
     to = SC.focus('speaker')
     headed(f, v, view_of(cm, P, (to[0] - x, to[1] - z)))
@@ -690,7 +690,7 @@ def film(out, shots=None, size='720:1280', q=2 / 3):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['still']:
-        print(still(a[1], [int(v) - 1 for v in a[2].split(',')], float(a[3]) if len(a) > 3 else None))
+        print(still(a[1], [int(v) - 1 for v in a[2].split(',')], float(a[3]) if len(a) > 3 and a[3] != '-' else None, float(a[4]) if len(a) > 4 else 1.))
     elif a[:1] in (['film'], ['all']):
         clean = os.path.join(DATA, 'clean.mp4')
         film(clean, [int(v) - 1 for v in a[2].split(',')] if len(a) > 2 else None)

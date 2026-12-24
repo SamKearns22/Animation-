@@ -949,10 +949,10 @@ def captions():
                 left = 0                                  # words left in this sentence: never one word alone
                 while nxt and i + left + 1 < len(ws) and w[2][-1] not in '.!?':
                     left += 1
-                    if ws[i + left][2][-1] in '.!?':
+                    if ws[i + left][2][-1] in '.!?,':              # (a clause of up to eight words stays whole: "...of change," broke before its last word)
                         break
-                if nxt is None or w[2][-1] in '.!?' or nxt[0] - w[1] > 0.5 or len(piece) >= 6 and left > 1 or \
-                        w[2][-1] == ',' and len(piece) >= 3:
+                if nxt is None or w[2][-1] in '.!?' or nxt[0] - w[1] > 0.5 or len(piece) >= 6 and left > 2 or \
+                        w[2][-1] == ',' and len(piece) >= 3 and left >= 2:
                     a0, b0 = piece[0][0], piece[-1][1]
                     end = max(b0 + 0.3, a0 + 0.9)
                     end = min(end, nxt[0]) if nxt else end

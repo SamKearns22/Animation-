@@ -2858,6 +2858,69 @@ def flat_bench_people_have_a_lap():
 
 
 @test
+def flat_rise_keeps_the_feet():
+    """Commons on the body kit, 24 Dec (rising from a seat facing us was on the "not yet flat" list): getting up, the feet stay where they are, the head goes out over them before the hips leave the seat, and
+    the standing drawing is where the move ends; the same body simply lifted, legs and all, is caught."""
+    import numpy as np
+
+    import blocks_body as B
+    import blocks_people as PE
+    import blocks_poses as PO
+    PE.cast('commons')
+    out = []
+    for who in ('speaker', 'badenoch', 'burghart'):
+        F = [PO.rise(who, .44, u) for u in np.linspace(0, 1, 13)]
+        J = [B.joints(who, f) for f in F]
+        slide = max(np.linalg.norm((j['an' + sd] - J[0]['an' + sd])[[0, 2]]) for j in J for sd in 'LR')
+        lift = max(abs(j['an' + sd][1] - J[0]['an' + sd][1]) for j in J for sd in 'LR')
+        head = [j['sp'][-1] for j in J]
+        first = J[4]['P'][1] - J[0]['P'][1] < .10 and head[4][2] - head[0][2] > .10
+        up = all(b['P'][1] >= a_['P'][1] - 1e-6 for a_, b in zip(J, J[1:]))
+        bad = dict(F[0], root=F[0]['root'] + [0, .35, 0])
+        caught = abs(B.joints(who, bad)['anL'][1] - J[0]['anL'][1]) > .1
+        out.append((slide, lift, first and up and caught))
+    return max(q[0] for q in out) < .05 and max(q[1] for q in out) < .02 and all(q[2] for q in out), f'feet slide {max(q[0] for q in out) * 100:.1f} cm (5 or less), lift {max(q[1] for q in out) * 100:.1f} (2 or less); out over the feet first, hips only up; a body simply lifted is caught'
+
+
+@test
+def flat_thigh_ends_flat_over_the_shin():
+    """Commons on the body kit, 24 Dec: sat facing us, the thigh is a short shape of its own whose end lies over the shin (shot 5's front bench looked half stood up, as picture 50 had), and that end is
+    nearly flat, never a round knee (Sam, 25 Nov); a disc in its place is caught."""
+    import numpy as np
+
+    import blocks_flat as FL
+
+    def flat(m):
+        r = np.flatnonzero(m.any(1))
+        w = (m > 0).sum(1)
+        return w[r[-1] - 3 * 3] / w.max()                               # how wide it still is, one centimetre above its end
+    S = FL.Sheet((400, 400), (0, 0), 1000 / 3, ss=3)
+    S.px = 300.
+    H, K = np.array([0., .15]), np.array([.02, -.02])
+    t, d = flat(FL._thigh(S, H, K, 1., .8)), flat(S.disc(K, .09))
+    return t > .86 and d < .86, f'one centimetre above its end the thigh is {t * 100:.0f}% of its full width (86 or more); a round knee {d * 100:.0f}%: caught'
+
+
+@test
+def commons_people_all_their_own():
+    """Commons on the body kit, 24 Dec: everybody named has their own traced head (nobody a stand-in), the Speaker has his gown and Laura Trott her print, no MP on the benches wears a hat, and the Table's
+    carved bars fill their panels (lowered with the Table they were 2 cm tall and read as scratches)."""
+    import blocks_body as B
+    import blocks_folk as FO
+    import blocks_people as PE
+    import commons_flat as CF
+    miss = PE.missing('commons')
+    PE.cast('commons')
+    hats = [i for i in range(300) if 'beanie' in str(FO.MADE.get(B.CAST[CF.mp(i)]['face']))]
+    dressed = B.CAST['speaker'].get('kit') == 'gown' and B.CAST['trott'].get('kit') == 'swirl'
+    y0, y1 = .10, CF.CS.SPEC['table_h'] - .14
+    q = min(1., (y1 - y0) / .52)
+    tall = ((y1 - .10 * q - .04 * q) - (y0 + .06 * q)) / (y1 - y0)
+    was = ((y1 - .10 - .11) - (y0 + .06)) / (y1 - y0)
+    return not miss and not hats and dressed and tall > .5 and was < .5, f'{len(miss)} stand-ins, {len(hats)} hats in 300 MPs, gown and print on: {dressed}; bars {tall * 100:.0f}% of their panel (before: {was * 100:.0f}%)'
+
+
+@test
 def flat_heads_fast_and_the_same():
     """Body kit chat 12 (Sam's Y, 23 Dec: make heads draw faster with the look unchanged). The quick way of finding what hides what gives, dot for dot, what sorting every point gave (a bearded man, long hair
     and an open mouth, turned); and a head that has not moved is not drawn twice, while one that moved a little is."""

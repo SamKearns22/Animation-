@@ -244,7 +244,7 @@ def _st(G, sd, name):
         return by(P(s['shx'] * s['wide'] + .36, .235), V(.96, -.05), .92)
     if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
         H = np.asarray(G['J']['F']['put'][sd], float) + [0, r * .85]
-        return by(H, V(.35, -1) if G['side'] else V(-.30, -1), 1.)
+        return by(H, V(.35, -1) if G['side'] else V(-.08, -1), 1.)
     if name == 'wave':                                                  # an arm up over the head with something in the hand
         w = float(G['J']['F'].get('wave', 0.))
         return by(P(s['shx'] * s['wide'] + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k, V(.25 + .5 * w, 1), 1.)

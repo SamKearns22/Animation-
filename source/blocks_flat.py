@@ -553,7 +553,8 @@ def _legs(S, G, sides):
             m = _close(m | S.tube(np.linspace(H + [0, .02 * k], K + [0, .012 * k], 8), np.linspace(.084, .086, 8) * k * lk * th, end=True), .07 * k * S.px)
         lap_ = sat_ and G['tip'] > TIP and G.get('sat', 0) > .5 and v_front(G)
         if lap_:                                                       # sat on a bench facing us: the shin hangs behind the end of the thigh
-            m = S.tube(path[t > .40], rr[t > .40] * np.interp(t[t > .40], [.4, .6, 1], [.86, .92, 1]))
+            t_ = B.along(path)
+            m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.86, .92, 1]))
             if not boot:
                 _hem(S, G, sd, m, path[-1], rr[-1])
         S.shape(m, dk(s['legs'], f))

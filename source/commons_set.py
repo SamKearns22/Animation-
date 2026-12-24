@@ -294,6 +294,9 @@ def table_parts():
         for za, zb in ((zc - 0.185, zc - 0.006), (zc + 0.006, zc + 0.185)):
             parts.append(quad([on(0.04, za, 0.02), on(0.04, zb, 0.02), on(0.96, zb, 0.02), on(0.96, za, 0.02)],
                               WHITE, lw=0.8))
+        # the folder's own red cover, seen from across the Table, the pages showing over it (its thin sloping top alone came out as scratches)
+        xk = xb - s * 0.012
+        parts.append(quad([(xk, top, zc - 0.205), (xk, top, zc + 0.205), (xk, top + 0.082, zc + 0.205), (xk, top + 0.082, zc - 0.205)], BOOK_R, lw=1.2))
         # a brass rim round the box's top
         parts.append(box(cx - S['box_w'] / 2 - 0.012, cx + S['box_w'] / 2 + 0.012, H + S['box_h'] - 0.035,
                          H + S['box_h'] + 0.005, z0 - 0.012, z1 + 0.012, {'all': BRASS, 'top': OAK_L}, lw=1.2))
@@ -320,16 +323,18 @@ def _grilles(axis, c, u0, u1, y0, y1, n):
     recess filled with upright turned bars under a carved rail, a moulded band along the top (not church arches)."""
     def ex(img, cam, p):
         w = (u1 - u0) / n
-        top = y1 - 0.10
-        cam.poly(p, _rect(axis, c, u0, u1, top + 0.015, y1), lt(OAK, 1.1), INK, 0.9)      # the moulded band
+        q = min(1.0, (y1 - y0) / 0.52)                     # the carving keeps its share of the panel (the Table was lowered in build chat 15 and its bars were left 2 cm tall: scratches)
+        top = y1 - 0.10 * q
+        cam.poly(p, _rect(axis, c, u0, u1, top + 0.015 * q, y1), lt(OAK, 1.1), INK, 0.9)      # the moulded band
         for i in range(n):
             a, b = u0 + i * w + 0.07, u0 + (i + 1) * w - 0.07
-            cam.poly(p, _rect(axis, c, a, b, y0 + 0.06, top - 0.03), dk(OAK, 0.42), INK, 1.0)
-            cam.poly(p, _rect(axis, c, a, b, top - 0.11, top - 0.03), OAK, INK, 0.8)          # the carved rail
-            k = max(4, int((b - a) / 0.055))
-            for j in range(1, k):
+            cam.poly(p, _rect(axis, c, a, b, y0 + 0.05 * q, top - 0.03 * q), dk(OAK, 0.42), INK, 1.0)
+            k = max(4, int((b - a) / 0.085))
+            for j in range(1, k):                          # few bars, one flat colour each, true edges (the house finish)
                 u = a + (b - a) * j / k
-                cam.poly(p, _rect(axis, c, u - 0.011, u + 0.011, y0 + 0.06, top - 0.11), OAK_L, INK, 0.5)
+                r = cam.clip(_rect(axis, c, u - 0.013, u + 0.013, y0 + 0.06 * q, top - 0.04 * q))
+                if len(r) >= 3 and max(v[0] for v in r) - min(v[0] for v in r) > 1.6:
+                    p.poly(r, OAK_L, None, 0)
     return ex
 
 
