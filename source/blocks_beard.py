@@ -233,7 +233,7 @@ def side_join(d):
             m = np.maximum(m, d.mask(q, True))
         join = np.minimum(cv2.dilate(m, e), cv2.dilate(d.bm, e)); join = cv2.erode(np.minimum(join, cv2.morphologyEx(np.maximum(m, d.bm), cv2.MORPH_CLOSE, e)), np.ones((3, 3), np.uint8))
         inner = cv2.erode(cv2.morphologyEx(np.maximum(m, d.bm), cv2.MORPH_CLOSE, e), np.ones((int(d.lw * SUPER * .9) | 1,) * 2, np.uint8))
-        d.paint(np.minimum(join, inner), d.bc)
+        d.paint(np.minimum(join, inner), d.P['col']['hair'])
 
 
 def sheet(out, text, who, names):
