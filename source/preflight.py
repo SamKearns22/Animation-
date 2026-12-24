@@ -46,7 +46,8 @@ def faults(film, name):
             ('real sizes', lambda: sizes.faults(film), '' if getattr(film, 'PROP_SIZES', None) else 'no PROP_SIZES'),
             ('Hook Text', lambda: hookcheck.faults(film), '' if hasattr(film, 'HOOK') else 'no Hook Text yet (Sam gives it)'),
             ('head moves', lambda: movesize.faults(name.replace('_', '-')),
-             '' if hasattr(film, 'DRAWN') and os.path.exists(moves) else 'no moves file, or no DRAWN')]
+             '' if hasattr(film, 'DRAWN') and os.path.exists(moves) else 'nothing to check: the plan sizes every nod to the shot by itself (film_plan.nod_size)' if hasattr(film, 'FROM_PLAN')
+             else 'no moves file, or no DRAWN')]
     out = []
     for check, run, why in todo:
         try:

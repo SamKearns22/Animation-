@@ -22,11 +22,12 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set, on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet)
-    A nods: at TIME                                   A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
-    A holds: R mug from TIME | nothing from TIME      blocks_flat's held things
+    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
+    A holds: R mug from TIME | nothing from TIME      blocks_flat's held things. In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
-    A does: stumble from TIME                         any blocks_acts act, or `dance disco`
+    A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
+  Nothing goes through anything, vanishes or pops up: physical.py puts the plan right by itself and says so (`DONE FOR YOU`), or says it cannot (`CANNOT`), whenever the film's stills, check or video are made
   TIME: seconds of the film; "word" (or "two words") as it is said; line 2 (its start), line 2 end; start, cut (this shot's); end; each may have +0.2 or -0.2.  from: it begins then. by: it is done then.
 
 HOW  Film(name) .. the text read (parse) and timed (when) | state(t) .. everything that is on the drawing at t: camera, people, each one's frame | paint(state) .. the picture, through places.paint_with, so sets,
@@ -667,8 +668,8 @@ class Film:
         f['ex'] = {q: v for q, v in ex.items() if q == 'lids' or abs(v) > .004}
         if blink < .5:
             f['ex']['blink'] = 1.
-        up = eyes[1] + self.feeling(w, t).get('gaze', 0.)
-        f['ex']['look'] = (float(eyes[0]), float(np.clip(up, -1, 1)))
+        down = self.feeling(w, t).get('gaze', 0.) - eyes[1]                                  # the drawing's own eyes go DOWN with a bigger number; ours went in the wrong way up until 24 Dec (`looks: down` looked up)
+        f['ex']['look'] = (float(eyes[0]), float(np.clip(down, -1, 1)))
         a, b, u = self.now(K['holds'], t)
         if a and a['held']:
             f['held'] = {sd: dict(v) for sd, v in a['held'].items()}
@@ -747,6 +748,12 @@ class Film:
         rest = lambda q: 1. if q == 'lids' else 0.                                            # noqa: E731
         return {q: A.get(q, rest(q)) * (1 - u) + Z.get(q, rest(q)) * u for q in {*A, *Z}} if b else dict(A)
 
+    def nod_size(self, s, mk, t):
+        """Degrees of a nod that moves a face about 14 dots down the picture, whatever the framing: 4 in a chest shot, 11 with the knees in (measured). One size for all was too small to see in a wide shot and comic in a close one (Open Wounds
+        notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
+        face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1])) * self.camera(s, t)[0]
+        return float(np.clip(3.9 * 480. / max(face, 1.), 2.2, 13.))
+
     def eyes(self, s, w, mk, t, view):
         a, b, u = self.now(self.K[w]['looks'], t)
         rest = mk['faces'] if mk['faces'] in self.cast else 'us'
@@ -767,7 +774,7 @@ class Film:
         nod = -6. * float(v[1])
         for k in self.K[w]['nods']:
             if k['t0'] < t < k['t1']:
-                nod += 7. * math.sin(math.pi * (t - k['t0']) / (k['t1'] - k['t0'])) ** 2
+                nod += self.nod_size(s, mk, t) * math.sin(math.pi * (t - k['t0']) / (k['t1'] - k['t0'])) ** 2
         return (float(v[0]), float(v[1])), nod, float(np.clip(turn, -25, 25))
 
     # -------------------------------------------------------- the camera
@@ -1042,7 +1049,7 @@ class Film:
                     far = math.hypot(before['x'] - k['a'][0], before['d'] - k['a'][1])
                     if far > .06:
                         out.append(f'line {k["n"]}: {w} would jump {far:.1f} m: he stands at {before["x"]:.2f} {before["d"]:.2f} when the move from {k["a"][0]:.2f} {k["a"][1]:.2f} begins')
-        out += self.cannot + PH.size_faults(self) + PH.meets(self) + self.vanishing() + ([] if any('has no mark' in q for q in out) else [*self.reaches(), *PY.joins(self), *PY.acting(self)])
+        out += self.cannot + PH.size_faults(self) + PH.meets(self) + PH.own_arms(self) + self.vanishing() + ([] if any('has no mark' in q for q in out) else [*self.reaches(), *PY.joins(self), *PY.acting(self)])
         return list(dict.fromkeys(out))
 
     def vanishing(self):

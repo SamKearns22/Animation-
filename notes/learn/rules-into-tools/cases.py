@@ -28,6 +28,8 @@ CASES = {
     'stumble': ('rule 4: back where he began after a stumble', HEAD.replace('knees A B', 'view') + 'A: at 0.95 3.2, faces left\nB: at 0.0 4.0, faces us\nA does: stumble from 1 by 2.6\n', (.9, 1.05, 1.15, 1.3, 1.8, 2.5, 2.7, 3.2)),
     'words': ('Patriot Christmas 14, 22: "doesn\'t read clearly enough"', HEAD.replace('view: office', 'view: office').replace('knees A B', 'view') + 'A: at -0.1 3.45, faces us\nB: at 0.7 4.9, faces us\n', (1.0,)),
     'carry': ('an act done with something: nothing was in his arms', HEAD.replace('knees A B', 'view') + 'A: at -0.9 3.2, faces right\nB: at 0.6 4.9, faces us\nA does: pick_up from 1\n', (.9, 1.6, 2.4, 3.6, 5.0)),
+    'look': ('Patriot Christmas 19, Disgraced 2: eyes the wrong way', HEAD.replace('knees A B', 'face A') + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA looks: down | up from 3\n', (1.0, 4.0)),
+    'nod': ('Open Wounds 23.1, 26: a nod nobody sees, or a head-bob', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA looks: us\nA nods: at 2\n', (1.8, 2.16)),
     'sizes': ('Vetoed 9, 10: props half as big again; the word nobody could read', HEAD.replace('people:', 'people:') + 'A: at -0.1 3.45, faces us\nB: at 0.7 4.9, faces us\nA holds: R mug\n', (1.0,)),
     # a thing nobody has drawn
     'axe': ('Vetoed 7, 10: the axe, the pistol', HEAD + 'A: at -0.1 3.75, faces us\nB: at 0.95 4.7, faces us\nA holds: R axe\n', (1.5,)),
@@ -52,9 +54,9 @@ if __name__ == '__main__':
         print(f'== {c}: {note}')
         try:
             F = film(c.replace('-strip', ''))
-            print('\n'.join('   ' + q for q in FP.PH.words(F)))
+            print('\n'.join('   ' + q for q in FP.PH.words(F)) if hasattr(FP, 'PH') else '')
             print('\n'.join('   told: ' + q for q in F.faults() if 'nothing while' not in q and 'no feeling' not in q and 'keeps one' not in q) or '   (silent)')
-            print('\n'.join('   words: ' + q for q in FP.PH.readable(F)))
+            print('\n'.join('   words: ' + q for q in FP.PH.readable(F)) if hasattr(FP, 'PH') else '')
             ims = [F.paint(F.state(t), t).convert('RGB').resize((540, 960)) for t in T]
             S = Image.new('RGB', (len(T) * 548, 960), 'white')
             for i, im in enumerate(ims):

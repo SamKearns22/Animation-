@@ -32,3 +32,10 @@ reaches them unless they call it (Patriot Christmas's final has no clipping reco
 
 **Kept already, unasked (leave alone):** who stands in front on a plan film; swears (`finish.py`); one loudness; captions; no old file standing in for a failed render; a small fix spliced, not
 redrawn; a stand-in or borrowed head refused; a broken tipped head refused; a prop kind with no photo refused.
+
+## After the rules-into-tools job (24 Dec): who keeps each row on a film made from its plan
+- **Kept unasked, and said when it cannot be:** 1 (through things: `physical.py`; the arm through his own chest is told), 2 (told: `playing.acting`), 4 (props, chairs, acts, people), 5 (`physical.sized`), 6 (walks; an act's way is told),
+  7 (`film_plan.nod_size`), 8 and 16 (`playing.py`; up and down were swapped until today), 9 (`physical.let_go`, `reaches`), 10 (plan films draw flat only), 11 (people: `blocks_people.as_before`), 13 (sizes: one plan).
+- **Said, never kept:** 3 (face sizes beside films he liked), 14 (`physical.readable`: letters under 24 dots; words on a held thing: no kit thing has words yet).
+- **Still rests on Claude:** 12 (likeness and hair by eye), 13's light, 15, 17, 18.
+- **Films with their own renderer (House of Commons, Patriot Christmas) are reached by none of this.**

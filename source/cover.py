@@ -751,7 +751,7 @@ def _excused(near, far):
     return False
 
 
-ROOMS = {'plan room', 'room'}
+ROOMS = {'plan room', 'room', 'dressed room', 'street'}      # as places._ROOMS: the ready rooms were missing, and everybody in one "passed through" it (24 Dec)
 OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
 # Coplifting chat 5: glass-fronted pieces a person stands behind and shows through (the bake cases' clear sliding doors
 # read as the person "drawn over" the case). Their painting order against people is set by places.turned_order's

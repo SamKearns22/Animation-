@@ -616,6 +616,25 @@ def _gets(F, s, w, mk, sd, name, t):
 
 
 # -------------------------------------------------------- what is left to tell
+def own_arms(F):
+    """His own arm further into his own chest than cloth gives (Patriot Christmas note 34), four times a second, before it is drawn."""
+    import blocks_people as P
+    import flatsolid
+    out, told = [], set()
+    for t in np.arange(.1, F.dur, .25):
+        s = F.shot(t)
+        for w in s['people']:
+            mk = F.mark(w, t)
+            if mk is None or (w, s['name']) in told:
+                continue
+            f, view, _ = F.frame(s, w, mk, t)
+            deep = flatsolid.sunk(P.laid(w, f, view))
+            if deep:
+                told.add((w, s['name']))
+                out.append(f'shot {s["name"]}, {t:.1f} s: {w}\'s {"left" if deep[0][0][-1] == "L" else "right"} arm goes {deep[0][1] * 100:.0f} cm into the chest: another place for that hand')
+    return out
+
+
 def meets(F):
     """Anybody inside anything, or two people in one place, at any moment somebody goes somewhere; and a hand further into its own chest than cloth gives."""
     import film_plan as FP

@@ -27,7 +27,10 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
    give them back. A change written with no time is carried over the cut; `join: later` when time has passed. `faults` then
    names a pose, a person or a prop that jumps at a cut, a line said with no feeling, a listener or a silent shot with
    nothing written. Answer it with acting from the beat sheet; `calm` only where stillness is the joke. Only the
-   drawings a changed line touches are drawn again. What the plan has no words for goes in the film's own `extra(t)`:
+   drawings a changed line touches are drawn again.
+   **Physical things (24 Dec, `source/physical.py`; nothing to switch on):** people walk round furniture and each other, chairs stay where they stand, a mug is fetched from a table and put back,
+   a hand lets go before he walks off, acts start and end where he is, a nod fits the shot, a known name gets their own head. Every stills, check and video step prints `DONE FOR YOU` (what it put
+   right: read it, the framing may want to follow) and `CANNOT` (what is left for the plan: mend it there, never in the drawing). What the plan has no words for goes in the film's own `extra(t)`:
    say so to Sam, and if a second film needs it, give the plan the word. Set `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.
    **Build only what the camera shows (rules 54, 24):** before splitting anything into parts, decide how its ending
