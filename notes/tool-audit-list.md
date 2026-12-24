@@ -1,11 +1,11 @@
 # Tool audit: the ONE list (chat 2, 2 Dec 2026)
 
 Every tool, kit piece, guide, note and picture folder, sorted into **use** (stays where it is) or **store** (moved to
-the closed store, `store/`, never deleted), with what replaced it and why. Evidence: notes/tool-audit-findings.md
+the closed store, `store/`, never deleted), with what replaced it and why. Evidence: notes/archive/tool-audit-findings.md
 (chat 1: the import map, recorded runs of the last 5 films and DWP'd, the finders on the DWP'd case); this chat: the
 import map again with loads inside functions, by name (`import_module`, `__import__`), by file name (`x.py`) and the
 films the kit tests use as test subjects; every guide section scanned for the files it names; the kit list row by row.
-Sam's plain version: notes/tool-audit-list-plain.md.
+Sam's plain version: notes/archive/tool-audit-list-plain.md.
 
 **The rule behind it (Sam, 2 Dec):** only the last 5 posted films must redraw, and only from their saved copies
 (`freeze.py`, never live code). Last 5: Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Milburn (not Halo No-No:
@@ -287,7 +287,7 @@ Leave (580; the start-up lists only the last 7 days; deleting is hard to undo).
    PART DONE 3 Dec (chat 3): places, limbs, subtitles, lying, mounts, the posted films' sound, ink, sea, fire and
    flashes lifted (setparts, testpeople, seascape, fxsprites, flashes, audiokit.syllable_beats); 11 of B's files +
    the limbs tryouts + Job I's sheet stored (store/REGISTER.md). Left: the Blessed bench with the switches' old sides,
-   patriots5_cast's jacket, the catalogue tiles, the kit tests' old-film subjects (notes/tool-audit-findings.md,
+   patriots5_cast's jacket, the catalogue tiles, the kit tests' old-film subjects (notes/archive/tool-audit-findings.md,
    "Chat 3", last bullet); 78 of B still in source/.
 3. C, the guide sections, the finished notes, the pictures.
 4. The guards: searches skip `store/`; a stored file refuses to run in a new film and names the new way; the start-up

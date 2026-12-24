@@ -2,9 +2,9 @@
 
 2026-11-13T23:37: Overnight run, chat 2. Opus, medium effort. First check you can push to GitHub (main line claude/create-claude-md-oe8z4g and this chat's own branch); if not, stop and tell Sam. List the attached project (Animation-) in your first reply.
 
-Read: CLAUDE.md (loads itself), then notes/overnight-run.md IN FULL (Sam's standing orders for this run), then notes/next-jobs.md "Where things stand", notes/ranking-list.md item 3 (the critic bench) only, and guides/job-packs.md "A tool job".
+Read: CLAUDE.md (loads itself), then notes/archive/overnight-run.md IN FULL (Sam's standing orders for this run), then notes/next-jobs.md "Where things stand", notes/archive/ranking-list.md item 3 (the critic bench) only, and guides/job-packs.md "A tool job".
 
-Job: the critic test bench, ranking item 3 (estimate 1.5% of a week; hard stop at 2.25%). Test on Blessed only (never Protest Tiers). Build and kittest it; add its MAP and catalogue row. New since last chat: source/handover.py (Job Q). Before your handover, run `python3 source/handover.py end --film next-jobs`. When done: handover, one 3-line entry in notes/morning-report.md, push both branches, push notification, then open the next job's chat yourself (rounds read a page, ranking item 6, Opus HIGH to design) per notes/overnight-run.md, Animation- attached, main-line revision.
+Job: the critic test bench, ranking item 3 (estimate 1.5% of a week; hard stop at 2.25%). Test on Blessed only (never Protest Tiers). Build and kittest it; add its MAP and catalogue row. New since last chat: source/handover.py (Job Q). Before your handover, run `python3 source/handover.py end --film next-jobs`. When done: handover, one 3-line entry in notes/morning-report.md, push both branches, push notification, then open the next job's chat yourself (rounds read a page, ranking item 6, Opus HIGH to design) per notes/archive/overnight-run.md, Animation- attached, main-line revision.
 
 2026-11-13T23:39: You may add another 100% to the budget. Continue
 
@@ -12,7 +12,7 @@ Job: the critic test bench, ranking item 3 (estimate 1.5% of a week; hard stop a
 
 Sam, 13 Nov: "You may add another 100% to the budget. Continue." The face tool's stop is now 7.5% of a week (about 5.6% spent in chats 1-2). The overnight chain runs the other jobs; don't start them.
 
-Read: CLAUDE.md (loads itself), then notes/next-jobs.md "Where things stand" only (the "Face tool" lines), guides/job-packs.md "A tool job", the MAP of source/facepick.py, rule 49, notes/overnight-run.md's standing orders.
+Read: CLAUDE.md (loads itself), then notes/next-jobs.md "Where things stand" only (the "Face tool" lines), guides/job-packs.md "A tool job", the MAP of source/facepick.py, rule 49, notes/archive/overnight-run.md's standing orders.
 
 Job, in order: 1) Burnham reads young and round: add age lines measured from the photo (cheek folds, crow's feet; no kit piece has them, so build new), re-run Burnham (a look change can drop a pass, so re-run after each), then the name test (namer helpers) on A/B/C. 2) Badenoch (references/faces/badenoch/, braids: the hair mask down past the jaw). 3) The Walliams replay as a test only (references/blessed/likeness/ w06, w07, w01, w02; never in a film), counting tries against his five chats. 4) Kittest the tool. 5) Send Sam the three face sheets (Burnham, Badenoch, the Walliams replay); he picks. Never send a sheet a check flagged without saying so. Hand over per CLAUDE.md, push to both branches, push notification when done.
 

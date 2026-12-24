@@ -1292,6 +1292,35 @@ def _seg_dist(p, a, b):
     return float(np.linalg.norm(p - (a + ab * u)))
 
 
+FLAT_ORDER = 60        # dots of a nearer flat part that a further one covers
+
+
+def _flat_order(frame, items, a, b):
+    """[(far who, far part, near who, near part, xy)] for two flat people: dots drawn for a part plainly nearer the lens where the picture shows the further one's paint."""
+    A, B = ([it for it in items if it.get('owner') == w and it.get('kind') == 'person' and it.get('rng')] for w in (a, b))
+    out, z = [], frame.shape[1] / 1080.0
+    for p in A:
+        for q in B:
+            n, f = (p, q) if p['rng'][1] < q['rng'][0] else (q, p) if q['rng'][1] < p['rng'][0] else (None, None)
+            if n is None or n['k'] != f['k']:
+                continue
+            x0, y0, x1, y1 = max(n['box'][0], f['box'][0]), max(n['box'][1], f['box'][1]), min(n['box'][2], f['box'][2]), min(n['box'][3], f['box'][3])
+            if x1 <= x0 or y1 <= y0:
+                continue
+            cut = lambda it, w: it[w][y0 - it['box'][1]:y1 - it['box'][1], x0 - it['box'][0]:x1 - it['box'][0]]
+            ys, xs = np.nonzero(cut(n, 'mask') & cut(f, 'mask'))
+            if len(ys) < FLAT_ORDER:
+                continue
+            k = n['k'] * z
+            show = frame[np.minimum(((ys + y0 + .5) * k).astype(int), frame.shape[0] - 1), np.minimum(((xs + x0 + .5) * k).astype(int), frame.shape[1] - 1)].astype(int)
+            off = lambda it: np.abs(cut(it, 'px')[ys, xs][:, :3].astype(int) - show).max(1)
+            bad = (off(f) <= 12) & (off(n) > 40)
+            if bad.sum() >= FLAT_ORDER:
+                fw, nw = (b, a) if n is p else (a, b)
+                out.append((fw, f['name'][len(fw) + 1:], nw, n['name'][len(nw) + 1:], (float((xs[bad].mean() + x0) * n['k']), float((ys[bad].mean() + y0) * n['k']))))
+    return out
+
+
 def layered(r, frame, items):
     """[(far who, far part, near who, near part, xy)]: rule 102 (who is in front of whom). Where a part of one
     person lies on screen over a part of another, and the two stand clearly apart in depth (LAYER_GAP), the nearer
@@ -1301,6 +1330,9 @@ def layered(r, frame, items):
     names = sorted(r.people)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
+            if r.people[a].get('flat') and r.people[b].get('flat'):      # both have their own drawn dots and distances: judged on those, not on stand-in limbs
+                out += _flat_order(frame, items, a, b)
+                continue
             for sa in r.people[a].get('solids', []):
                 for sb in r.people[b].get('solids', []):
                     if sa.part.startswith(('foot', 'shin')) or sb.part.startswith(('foot', 'shin')):
@@ -1316,7 +1348,8 @@ def layered(r, frame, items):
                         continue                           # they do not cross on screen there
                     dots = limb_dots(r, items, nw, ns, ns.centre)    # where the drawing really put the nearer part (the
                     if dots:                                          # solid's middle can sit off its drawn limb: a false call)
-                        xy = (float(np.mean([d[0] for d in dots])), float(np.mean([d[1] for d in dots])))
+                        mid = np.mean(np.array(dots, float)[:, :2], 0)       # (a bent arm's middle is in its crook, off the arm: the drawn dot nearest it; Dumbsday's Steve and Gambit, 24 Dec)
+                        xy = tuple(float(v) for v in min(dots, key=lambda d: (d[0] - mid[0]) ** 2 + (d[1] - mid[1]) ** 2)[:2])
                     if _shows(items, frame, fw, xy) and not _shows(items, frame, nw, xy):
                         seen.add((fw, fs.part, nw, ns.part))
                         out.append((fw, fs.part, nw, ns.part, xy))

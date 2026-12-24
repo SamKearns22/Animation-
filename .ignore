@@ -1,5 +1,6 @@
 # Made by python3 source/projectmap.py: what a search skips (guides/project-map.md). Nothing here is unused by git.
 notes/archive/
+notes/proposals/
 notes/ledger/
 notes/logs/
 notes/kittest-stamps.tsv

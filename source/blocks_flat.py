@@ -18,6 +18,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
 """
 import math
+import sys
 
 import cv2
 import numpy as np
@@ -1849,7 +1850,17 @@ def arms_behind(G):
 
 
 def person(S, G):
-    """The whole person, back to front."""
+    """The whole person, back to front. Drawn by a film's own route (not blocks_people.draw), the clipping checks are handed them all the same (cover.side_door, 24 Dec)."""
+    c = sys.modules.get('cover')
+    mine = c is not None and S.lab is None and c.side_door(S, G)
+    try:
+        return _person(S, G)
+    finally:
+        if mine:
+            c.side_done(S, G)
+
+
+def _person(S, G):
     if G['s'].get('draw'):                                          # someone drawn by his own file (Doom: blocks_dd_d)
         out = G['s']['draw'](S, G)
         S.did('body')

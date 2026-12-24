@@ -109,3 +109,31 @@ def set_lines_keep_still():
     rows = {(z, lw): (restless(True, z, lw), restless(False, z, lw)) for z in (300, 200) for lw in (1.2, 2.4)}
     on = 'B.SMOOTH[0] = True' in open(os.path.join(HERE, 'satire_template.py')).read()
     return on and all(n < .67 * o for n, o in rows.values()), 'change beyond its own move, now / before: ' + ', '.join(f'{k}: {n:.2f} / {o:.2f}' for k, (n, o) in rows.items())
+
+
+@test
+def own_route_people_are_seen():
+    """Found on trying the new checks on a real film (24 Dec): Dumbsday's flat version draws its people by its own route, and both clipping checks placed NOBODY. Now each part is followed and found again in the
+    picture (cover._found). At 6 s Steve stands in front of Gambit, rightly drawn: nobody is called; the staged wrong order (clip_probe, .5 s) is."""
+    sys.path.insert(0, STAGED)
+    import clip_probe
+    import dumbsday_v2_flat as F
+    import world
+    r, fr, items = world.measure(F, 6.0)
+    flat = [w for w, P in r.people.items() if P.get('flat')]
+    calm = world.layered(r, fr, items)
+    r, fr, items = world.measure(clip_probe, .5)
+    wrong = world.layered(r, fr, items)
+    return len(flat) >= 8 and not calm and len(wrong) >= 3, f'{len(flat)} flat people placed in a real film (0 before), {len(calm)} false calls; the staged wrong order: {len(wrong)} parts named'
+
+
+@test
+def project_map_is_true():
+    """Sam, 24 Dec ("making it easier to search, understand and execute for yourself"): the one-page map (guides/project-map.md) and the list searches skip (.ignore) match the code, and no file a new film
+    loads is in that list."""
+    import projectmap as PM
+    F = PM.faults()
+    G = PM.groups()
+    skip = [l[7:-3] for l in open(PM.SKIP).read().split('\n') if l.startswith('source/') and l.endswith('.py')]
+    bad = [m for m in skip if G.get(m) in ('new', 'tool', 'tests')]
+    return not F and not bad, '; '.join(F + bad) or f'{sum(1 for g in G.values() if g == "new")} files a new film loads, {len(skip)} kept out of searches'

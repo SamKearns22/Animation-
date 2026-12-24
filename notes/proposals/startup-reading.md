@@ -14,7 +14,7 @@ went wrong; wording that is cut too far may let an old fault return. Chat length
 separate job (Sam, 16 Nov) and are out of scope here.
 
 ## Facts
-- Prices (notes/cost-diagnosis.md, Job B, fitted to the app's real costs): Opus re-read $0.22/M tokens, write $6.0/M,
+- Prices (notes/archive/cost-diagnosis.md, Job B, fitted to the app's real costs): Opus re-read $0.22/M tokens, write $6.0/M,
   output $19.8/M; Sonnet $0.106 / $3.94 / $8.2. Median Opus film chat ~78 actions ending ~220k, ~$5.6: app's own ~80k
   re-read ~25%, start-up reading ~15%, work history ~25%, output ~20%, writes the rest. 1% of a week ~ $2.45
   (notes/proposals/learn/protest-tiers-costs.md: chat 1, 1.53% = $3.752).
@@ -55,7 +55,7 @@ guides/figure-rig.md
 guides/critique-checklist.md
 guides/kit-catalogue.md
 guides/pose-gallery.md
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposals/learn/protest-tiers-costs.md
 .claude/hooks/setup.sh
 source/handover.py
@@ -65,7 +65,7 @@ source/handover.py
 Who wrote which (hidden from the judge): V1 = helper B, V2 = helper A, V3 = chat. Picked: V2 (helper A). Critiqued: 7 found, 4 fixed, 3 named.
 
 ## Leak
-yes: the title and ask ("condense what every chat reads", "where the text can be condensed") name the remedy as rewording, and the Facts single out the branch listing, CLAUDE.md's dated tags and the over-cap notes, pointing helpers at those three levers. It also prints token figures at 4 characters a token, which the project's own measurement (notes/job-e-measurements.md: 2.35 characters a token) shows are about 40% too low.
+yes: the title and ask ("condense what every chat reads", "where the text can be condensed") name the remedy as rewording, and the Facts single out the branch listing, CLAUDE.md's dated tags and the over-cap notes, pointing helpers at those three levers. It also prints token figures at 4 characters a token, which the project's own measurement (notes/archive/job-e-measurements.md: 2.35 characters a token) shows are about 40% too low.
 
 ## Scores
 | version | quality | notes | cost | risk | undo | total |

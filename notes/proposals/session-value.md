@@ -15,7 +15,7 @@ save or protect in measured terms, and what each could lose.
 
 ## Facts
 - CLAUDE.md is 16,023 characters, 2,791 words, about 6,800 tokens at this project's measured 2.35 characters a token
-  (notes/job-e-measurements.md section 1; it was about 5k tokens on 16 Nov). The app loads it into every chat and
+  (notes/archive/job-e-measurements.md section 1; it was about 5k tokens on 16 Nov). The app loads it into every chat and
   every helper. Words by section: Statement One 57, Statement Two 50, Fix the drawing 145, Seeing like Sam 305,
   Working with me 136, Messages to me 279, Files 70, Asking me before you go on 425, Rules are permanent 347,
   Models and chats 325, Fresh chats and the handover 219, Reading little 130, Making the films 218 (counted 25 Nov).
@@ -24,15 +24,15 @@ save or protect in measured terms, and what each could lose.
   together about $0.15 a chat = about 0.04% of a week. At ~32 chats a film (notes/proposals/startup-reading.md
   Problem) about 1.3% of a week a film; helpers that load it add more (unchecked how many per film).
 - A fresh chat is about 80k tokens before any reading, of which the app's own part (system prompt, tool definitions,
-  connectors) is about 75k and is not controlled by this project (notes/job-e-measurements.md section 1). A film
+  connectors) is about 75k and is not controlled by this project (notes/archive/job-e-measurements.md section 1). A film
   round then reads 40-55k more of guides and notes (same file). Re-reading is most of the cost
-  (notes/cost-diagnosis.md, Job B: app's own 80k re-read ~25% of a median chat, start-up reading ~15%, work
+  (notes/archive/cost-diagnosis.md, Job B: app's own 80k re-read ~25% of a median chat, start-up reading ~15%, work
   history ~25%, output ~20%).
 - Real chat records (notes/ledger/app-costs.tsv, 85 chats): Opus 63 chats, median $4.89, median history at the end
   218k tokens; Sonnet 19 chats, median $0.80, median history 118k. Largest 414k (Blessed chat 5, $27.73: bundled
   stages, a model switch re-paid 364k). Only 1 chat passed 400k. Context limit 1M; no chat record or log in
   notes/logs mentions a shortened (compacted) chat (grep, 25 Nov).
-- Each step at 215k costs about 4.7 cents before doing anything; at 400k about 9 cents (notes/cost-diagnosis.md).
+- Each step at 215k costs about 4.7 cents before doing anything; at 400k about 9 cents (notes/archive/cost-diagnosis.md).
   A model switch mid-chat rewrites the whole history at the write price (same file).
 - Earlier routes on the same ground: startup-reading (adopted 16 Nov: condensed start-up reading, packs per stage in
   guides/job-packs.md, three reading layers); claude-md-duplicates (Half A: five doubled rules merged). Text may leave
@@ -58,8 +58,8 @@ save or protect in measured terms, and what each could lose.
   plain words on an iPhone.
 
 ## Record
-notes/job-e-measurements.md
-notes/cost-diagnosis.md
+notes/archive/job-e-measurements.md
+notes/archive/cost-diagnosis.md
 notes/ledger/app-costs.tsv
 notes/proposals/startup-reading.md
 notes/proposals/claude-md-duplicates.md

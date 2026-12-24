@@ -37,7 +37,7 @@ DOORS = [
     ('Running the project', [('find code by plain words', 'page'), ('start and end of a chat', 'handover'), ('cost', 'ledger'), ('kit tests', 'kittests'), ('are the tools still working', 'toolhealth'),
                              ('this page', 'projectmap')]),
 ]
-NOISE = ['notes/archive/', 'notes/ledger/', 'notes/logs/', 'notes/kittest-stamps.tsv', 'story/*-page*.md', 'source/data/', '*.jsonl']
+NOISE = ['notes/archive/', 'notes/proposals/', 'notes/ledger/', 'notes/logs/', 'notes/kittest-stamps.tsv', 'story/*-page*.md', 'source/data/', '*.jsonl']
 
 
 def modules():

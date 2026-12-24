@@ -43,7 +43,7 @@ then to helpers and a judge, before Sam had seen a picture of what was built. Do
 - Kittest armpit_line_starts_high tests that look (passes); retire or rewrite it with the new targets.
 - Photo measure done (Sam's four front photos only): the armpit fold sits about 0.18-0.23 of the upper arm below the
   shoulder joint. Only men, front on, low resolution: not enough to plan from.
-- The analysis of the whole arm (ten points): notes/arm-analysis.md. Point 4 (wide builds: the arm hangs over the
+- The analysis of the whole arm (ten points): notes/archive/arm-analysis.md. Point 4 (wide builds: the arm hangs over the
   widest point; the hang is set by name, not from the body's width) belongs in this job's proportions too.
 - Proposal route record: notes/proposals/armhole.md (judge verdict: helper B's version; leak noted: the problem file
   steered helpers to "the line starts too low").

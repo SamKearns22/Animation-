@@ -17,8 +17,8 @@ without harming quality"; read-only, changes nothing outside notes/proposals/lea
 Protest Tiers, from notes/ledger/protest-tiers.json (stage spend vs plan, % of a week): plan + unplanned extras 10.1
 (0.7 planned), cast 6.0 (2.1), sets 4.7 (3.7), moves 11.3 (3.1), animatic 1 2.1 (1.4), round 1: cast 3.7, sets 1.3,
 moves 14.0 (4.5). Total 53.2 of ~20 planned, 33 chats at 0.2-3.2% each. Moves (both passes) 25.3, nearly half.
-Prior work to reuse, not redo: notes/cost-diagnosis.md (Job A/B: re-reading history ~49% of an Opus chat; chats
-over 200k cost most; rework of returned faults), notes/budget-job.md (Remakes).
+Prior work to reuse, not redo: notes/archive/cost-diagnosis.md (Job A/B: re-reading history ~49% of an Opus chat; chats
+over 200k cost most; rework of returned faults), notes/archive/budget-job.md (Remakes).
 - **A (guard-holes Learn):** every decision put to Sam (Y/N, numbered choice, "Need", "Decide") in the Protest
   Tiers and Blessed chats: list_events kinds ["result"] (the turn's final reply), never a whole chat's every kind;
   then notes/, notes/archive/, notes/morning-report.md where no reply exists. One line each with chat and source, in

@@ -418,19 +418,32 @@ def _person(img, who, depth, flat_person):
     if r is None or r.mode != 'cover':
         if r is not None:
             r.depths[who] = depth
-        yield
+        if r is not None or depths_of(img) is None:
+            yield
+            return
+        before, was, ASIDE[0] = img.copy(), ASIDE[0], []
+        try:
+            yield
+            if ASIDE[0]:
+                _side_lay(img, before, depth, ASIDE[0])
+        finally:
+            ASIDE[0] = was
         return
     r.depths[who] = depth
     before = img.copy()
     n = len(r.items)
     old = getattr(r, 'alias', None)
+    side, was_side = [], ASIDE[0]
+    ASIDE[0] = side
     r.alias = who                                  # the people kit's tap records them under this name (Open Wounds
     OPEN[0] += 1
     try:                                           # chat 37: four guests shared the crowd name 'guest' and were
         yield                                      # merged into one, so guest against guest was never judged)
     finally:
         OPEN[0] -= 1
-        r.alias = old
+        r.alias, ASIDE[0] = old, was_side
+    if side:                                       # a flat person drawn by the film's own route: each part at its own distance all the same
+        _side_record(img, before, who, depth, side)
     if len(r.items) == n:                          # nothing tapped: drawn whole (not the people kit)
         _add(img, _diff(before, img), name=f'{who}', owner=who, rng=(depth - TORSO, depth + TORSO), flat=False,
              surface=None, bottom=None, on=None, text='', kind='person')
@@ -954,7 +967,107 @@ def record(film, t):
     return r.items, fr, r.blind
 
 
-NOT_NEAREST = 'not laid by distance'
+NOT_NEAREST, SIDE_DOOR = 'not laid by distance', 'side door: '
+
+
+ASIDE = [None]                 # the flat people drawn by blocks_flat.person itself inside the open cover.person: [dict(S, G, lab, names)]
+FITS = .70                     # a sheet's people are found in the picture when this much of what changed is them
+
+
+def side_door(S, G):
+    """A flat person drawn by blocks_flat.person itself (a crowd, a dance, a fight, a film's own sheet), not by blocks_people.draw (24 Dec: Dumbsday's flat
+    people all came this way and both checks placed nobody). Inside a cover.person their parts are followed and found again in the picture (_found); outside
+    one nobody knows how far they are, and the check says so. True: call side_done after."""
+    if ASIDE[0] is not None:
+        S.follow()
+        return True
+    if REC[0] is not None and hasattr(REC[0], 'blind'):
+        REC[0].blind.add(SIDE_DOOR + str(G['who']))
+    return False
+
+
+def side_done(S, G):
+    ASIDE[0][:] = [q for q in ASIDE[0] if q['G']['who'] != G['who'] or q['S'] is S]          # the same person drawn again (on black, then on white): once
+    ASIDE[0].append(dict(S=S, G=G, lab=S.lab, names=S.names))
+    S.lab = None
+
+
+def _found(img, before, side):
+    """Where a sheet's people ended up in the picture: (box, what changed, its colours, [(G, their parts there, names, dots a metre, their own metres of a dot)]), or None.
+    A sheet may be laid at its own size, trimmed at the picture's edge, or resized: the place where most of what changed is them."""
+    import cv2
+    got = _diff(before, img)
+    if got is None or len({id(q['S']) for q in side}) != 1:
+        return None
+    box, m, px = got
+    S, U = side[0]['S'], np.max([q['lab'] > 0 for q in side], 0)
+    ys, xs = np.nonzero(U)
+    if not len(ys):
+        return None
+    ux0, ux1, uy0, uy1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    W, H = img.size
+    best = (0, None)
+    for k in {1.0, (box[2] - box[0]) / (ux1 - ux0), (box[3] - box[1]) / (uy1 - uy0)}:
+        V = U if k == 1 else cv2.resize(U.astype(np.uint8), None, fx=k, fy=k, interpolation=cv2.INTER_NEAREST) > 0
+        for ox in {round(box[0] - ux0 * k), round(box[2] - ux1 * k)}:
+            for oy in {round(box[1] - uy0 * k), round(box[3] - uy1 * k)}:
+                M = np.float32([[1, 0, ox - box[0]], [0, 1, oy - box[1]]])
+                q = cv2.warpAffine(V.astype(np.uint8), M, (m.shape[1], m.shape[0]), flags=cv2.INTER_NEAREST) > 0
+                inside = V[max(0, -oy):max(0, H - oy), max(0, -ox):max(0, W - ox)].sum()
+                hit = (q & m).sum() / max(1, m.sum() + inside - (q & m).sum())
+                if hit > best[0]:
+                    best = (hit, (k, ox, oy))
+    if best[0] < FITS:
+        return None
+    k, ox, oy = best[1]
+    ppm, (h, w) = S.px / S.ss, U.shape
+    out = []
+    for q in side:
+        A = np.float32([[k, 0, ox - box[0]], [0, k, oy - box[1]]])
+        lab = cv2.warpAffine(q['lab'], A, (m.shape[1], m.shape[0]), flags=cv2.INTER_NEAREST)
+        lab[~m] = 0
+        at = lambda xs, ys: np.stack([S.at[0] + ((xs + .5 + box[0] - ox) / k - w / 2) / ppm, S.at[1] - ((ys + .5 + box[1] - oy) / k - h / 2) / ppm], 1)
+        feet = (ox + k * (w / 2 - S.at[0] * ppm), oy + k * (h / 2 + S.at[1] * ppm))
+        out.append((q['G'], lab, q['names'], ppm * k, at, feet))
+    return box, m, px, out
+
+
+def _side_record(img, before, who, depth, side):
+    got = _found(img, before, side)
+    if got is None:
+        for q in side:
+            REC[0].blind.add(SIDE_DOOR + str(q['G']['who']))
+        return
+    box, m, px, P = got
+    s = 1080.0 / img.size[0]
+    rest = m.copy()
+    for G, lab, names, ppm, at, feet in P:
+        flat_person(img, who if len(P) == 1 else str(G['who']), depth, G, lab, names, px, box, feet[0] * s, feet[1] * s, ppm * s)
+        rest &= lab == 0
+    if rest.sum() > 400:                           # what the film drew with them (a cape of its own, sparks): theirs, at their distance
+        _add(img, (box, rest, px), name=f'{who} and what they wear', owner=who, rng=(depth - TORSO, depth + TORSO), flat=False, surface=None, bottom=None, on=None, text='', kind='person')
+
+
+def _side_lay(img, before, depth, side):
+    """nearest(): the film's own route laid by distance too, part by part; not found again in the picture: as one shape at its depth."""
+    import flatsolid
+    got = _found(img, before, side)
+    if got is None:
+        _give_way(img, before, depth - TORSO, depth + TORSO)
+        return
+    box, m, px, P = got
+    near, far = np.full(m.shape, depth - flatsolid.BODY, np.float32), np.full(m.shape, depth + flatsolid.BODY, np.float32)
+    for G, lab, names, ppm, at, feet in P:
+        n, f = flatsolid.zmap(G, lab, names, at, depth)
+        near[lab > 0], far[lab > 0] = n[lab > 0], f[lab > 0]
+    z = depths_of(img)[box[1]:box[3], box[0]:box[2]]
+    a, b = np.asarray(img.crop(box)).copy(), np.asarray(before.crop(box))
+    ch = (a != b).any(-1)
+    lose = ch & (near > z + NEAR_TOL)
+    if lose.any():
+        a[lose] = b[lose]
+        img.paste(Image.fromarray(a, img.mode), box[:2])
+    z[ch & ~lose] = far[ch & ~lose]
 
 
 def survey_record(film, t):
@@ -1027,6 +1140,11 @@ def cover_faults(film, times, pool=True):
             who.discard(NOT_NEAREST)
             untested.append(f'clipcheck: shot {shot} is not laid by distance, so a further thing can be painted over a nearer one: '
                             f'open the picture with cover.nearest(img) (satire_template.picture)')
+        side = sorted(w[len(SIDE_DOOR):] for w in who if w.startswith(SIDE_DOOR))
+        who = {w for w in who if not w.startswith(SIDE_DOOR)}
+        if side:                                    # 24 Dec: every new way of drawing used to arrive unseen
+            untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): {len(side)} flat people ({", ".join(side[:4])}) drawn without blocks_people.draw, so nobody checked their own arms, '
+                            f'or which of their parts is in front: look at them by eye, or draw them with blocks_people.draw')
         if pieces:                                  # Right first time (Sam, 4 Dec): an object the check cannot see
             untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): there are set pieces the check cannot see, '
                             f'drawn with no name by {", ".join(pieces)}: give each sets.draw_parts call a cover_name '

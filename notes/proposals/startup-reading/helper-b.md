@@ -4,7 +4,7 @@
 Mild: the title and ask already name the remedy ("condense the text"). Set aside; the problem is the cost of what enters every chat before work, not the wording.
 
 ## Results
-- Start-up reading is ~15% of a median Opus chat (~$0.84 of ~$5.6); the app's own 80k is ~25% (notes/cost-diagnosis.md, Job B). Which text that 15% is made of was never measured per chat: the split by source does not exist. That gap is the main finding.
+- Start-up reading is ~15% of a median Opus chat (~$0.84 of ~$5.6); the app's own 80k is ~25% (notes/archive/cost-diagnosis.md, Job B). Which text that 15% is made of was never measured per chat: the split by source does not exist. That gap is the main finding.
 - The rework of returned faults costs ~15% of a week a film (Blessed, cost-diagnosis.md): a cut rule that lets one fault back costs more than all start-up savings.
 - Repo text that enters chats (checked): CLAUDE.md 2,192 words (wc); job-packs 707 words; remote branches 252 (`git branch -r`); notes/elder-swindon.md 5,965 words and protest-tiers.md 4,531, against a 4,000 cap. handover.py has no word-count check on notes (grep: none), so the cap is prose only.
 - Price per 1k tokens read at start, per 32-chat film: ~0.3% of a week (problem file, derived; unchecked). So the branch listing (~2.5k, zero rules) ~0.8%; notes over cap (~2-3k extra) ~0.7%; CLAUDE.md ~1%.

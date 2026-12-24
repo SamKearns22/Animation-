@@ -8,7 +8,7 @@ Mild: "Decide what permanent change to how Claude works" presumes the answer is 
 - Hand code looks were ~33% of chat 29's estimated cost and ~27% of chat 31's (bills-29-31.md; estimates, not metered).
 - Chat cost is driven by history re-reads: 92 and 117 calls, final history 252k and 229k tokens; 0 helper spawns in either (bills-29-31.md).
 - Chat 29 was handed pack "Checks and animatic", which names no code tool, yet its job was fixing 107 faults in code; its handover's "For Claude" line hands over function names, a direct invitation to grep (notes/archive/protest-tiers-handovers.md, lines 316-325). Chat 31 was handed "Notes round", which does name page.py (guides/job-packs.md line 32), and still used it 0 times.
-- page.py was never run on this film: no story/protest-tiers-page.md exists (only blessed-page.md); it was built and tested on Blessed only, and its kittest `round_page` fails on the main line (notes/goals-review-14-nov.md, notes/next-jobs.md).
+- page.py was never run on this film: no story/protest-tiers-page.md exists (only blessed-page.md); it was built and tested on Blessed only, and its kittest `round_page` fails on the main line (notes/archive/goals-review-14-nov.md, notes/next-jobs.md).
 - protest_tiers.py is 2,283 lines; rule 61 says a film file over ~1,000 lines is split (source/, guides/film-quality-rules.md row 61).
 - The film: 51.27% of a week spent over 32 chats, against an estimate of 63.51% and an aim of 15% (notes/ledger/protest-tiers.md). The plan itself was 4x the aim.
 - Proposals: Sam had to push four times (19:45-19:51) before the evidence scope widened (sam-to-case3.md).

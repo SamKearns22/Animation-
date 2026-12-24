@@ -29,7 +29,7 @@ the container; reading them back through the session record is slow and costly.
   tests/stepcost-transcript.jsonl (16 steps, $1.31): before-step-1 context 36.8%, tool search 20.9%, edits and
   writes 20.3%, left over 16.8%, python 3.9%. On this chat's own first 13 steps: before-step-1 context 73.6% (83k
   tokens at step 1). Both are short chats; no long film chat has been split this way.
-- Earlier split (notes/proposals/startup-reading.md Facts, from notes/cost-diagnosis.md, 13-16 Nov): median Opus
+- Earlier split (notes/proposals/startup-reading.md Facts, from notes/archive/cost-diagnosis.md, 13-16 Nov): median Opus
   film chat ~78 actions ending ~220k, ~$5.6: app's own ~80k re-read ~25%, start-up reading ~15%, work history ~25%,
   output ~20%, writes the rest. Startup-reading was adopted 16 Nov (CLAUDE.md condensed); Milburn ran after it.
 - Record: ~/.claude/projects holds only this chat's transcript (checked). The ledger stores per chat only steps,
@@ -47,7 +47,7 @@ notes/ledger/protest-tiers.json
 source/stepcost.py
 source/ledger.py
 .claude/hooks/costwatch.py
-notes/cost-diagnosis.md
+notes/archive/cost-diagnosis.md
 notes/proposals/startup-reading.md
 notes/proposals/chat-size-and-model.md
 tests/stepcost-transcript.jsonl
