@@ -62,6 +62,7 @@ Need a change in another chat's file: send that chat one short message, do not m
 - **Waiting, 2: Sam's Y or N** to letting a long chat finish a short job on its own problem (rule 85 makes it hand over). Y: `SAME_PROBLEM_HERE = True` in the patched costwatch.py, and the
   sentence "Back after more than an hour ..." in the rulebook's "Fresh chats and the handover" changed to match.
 - **Waiting, 3: Sam's Y or N** to chats waking themselves while they wait for him. His rule today is "No scheduled check-ins unless I ask", and the permission check refused it in the test chat.
+- **When Sam has answered:** mark this job DONE in `notes/next-jobs.md`, then look at the other four lines named in `notes/trim-guides-job.md`; if all are DONE, this chat opens that job.
 - **Not done:** no live test of a scheduled wake or of compacting, so whether a wake buzzes his phone is not known. The week's allowance in dollars (366) was not re-checked.
 
 ## What was measured (24 Dec)
