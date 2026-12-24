@@ -627,6 +627,15 @@ def picture(t):
 
 def caption_at(t):
     import subtitles
+    for ln in LINES:                                        # his own takes: the words break where he pauses, each piece up on its first word
+        if ln.get('heard') and '_pieces' not in ln:
+            ws, h, k, out = (ln.get('sub') or ln['text']).split(), ln['heard'], 0, []
+            for i in range(1, len(ws) + 1):
+                if i == len(ws) or h[i][0] - h[i - 1][1] >= .25:
+                    for c, _ in subtitles.chunks(' '.join(ws[k:i])):
+                        out.append((c, max(0.0, ln['words'][k][0] - ln['words'][0][0] - .06)))
+                        k += len(c.split())
+            ln['_pieces'] = out
     for ln in LINES:                                        # no voice yet: his fastest lines keep to their words, or the
         if ln['n'] in (6, 7) and '_pieces' not in ln:       # first words flash by (0.17 s) to make room for the rest
             k, out = 0, []
@@ -672,20 +681,33 @@ def _drawn(i):
     return f
 
 
+def _shown(job):
+    """One drawing made ready for the video by one of the four workers (the paper look and the words used to wait in one queue, 24 Dec):
+    (the body check's faults, the bytes of every frame that shows it)."""
+    import json
+    from PIL import Image
+    import film_engine
+    import house_look
+    d, ks, clean, size = job
+    f = _drawn(d)
+    pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
+    with open(f + '.json') as fh:
+        body = [tuple(b) for b in json.load(fh)]
+    if clean:
+        return body, [pic.convert('RGB').resize(size, Image.LANCZOS).tobytes()] * len(ks)
+    return body, [film_engine.stamp(overlay(pic.copy(), k / FPS).convert('RGB').resize(size, Image.LANCZOS), k / FPS, shot_of(k / FPS)).tobytes() for k in ks]
+
+
 def animatic(out, redo=(), clean=False):
     """The rough film for Sam: the paper look, the words on screen, the voices recorded so far, the time and shot in the corner.
     clean: the final's own picture from the same kept drawings: full size, no words, no clock (finish.py adds the words and the speed)."""
     size = (1080, 1920) if clean else SMALL
-    import json
     import subprocess
     import time
     from multiprocessing import Pool
     import cv2
     import imageio_ffmpeg
-    from PIL import Image
     import audiokit
-    import film_engine
-    import house_look
     import humancheck as HC
     import patriot_christmas_sound as SO
     one_film()
@@ -701,28 +723,30 @@ def animatic(out, redo=(), clean=False):
                 os.remove(f'{KEEP}/{i:04d}.json')
     p = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
                           '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '13' if clean else '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    hc, ids, said, last = HC.Writer(os.path.basename(out)), sorted(set(first)), 0, None
+    hc, said, i, runs = HC.Writer(os.path.basename(out)), 0, 0, []
+    for k, d in enumerate(first):                                  # each drawing with the frames that show it
+        if runs and runs[-1][0] == d:
+            runs[-1][1].append(k)
+        else:
+            runs.append((d, [k]))
     with Pool(4) as pool:
-        got = pool.imap(_drawn, ids)
-        for i in range(n):
-            if first[i] != last:
-                last, f = first[i], next(got)
-                pic = house_look.apply(Image.open(f + '.png')).convert('RGBA')
-                with open(f + '.json') as fh:
-                    hc.frame(i / FPS, [tuple(b) for b in json.load(fh)])
-            if clean:
-                p.stdin.write(pic.convert('RGB').resize(size, Image.LANCZOS).tobytes())
-            else:
-                im = overlay(pic.copy(), i / FPS).convert('RGB').resize(size, Image.LANCZOS)
-                p.stdin.write(film_engine.stamp(im, i / FPS, shot_of(i / FPS)).tobytes())
-            if i % 48 == 0:
-                print(f'frame {i}/{n}', flush=True)
-            while said + 25 <= 100 * (i + 1) // n:
-                said += 25
-                print(f'PROGRESS {said}% (frame {i + 1}/{n}) {time.strftime("%H:%M")}', flush=True)
+        for b in range(0, len(runs), 120):                         # in blocks, so finished frames never pile up in memory
+            for body, shown in pool.imap(_shown, [(d, ks, clean, size) for d, ks in runs[b:b + 120]]):
+                hc.frame(i / FPS, body)
+                for raw in shown:
+                    p.stdin.write(raw)
+                    if i % 48 == 0:
+                        print(f'frame {i}/{n}', flush=True)
+                    i += 1
+                    while said + 25 <= 100 * i // n:
+                        said += 25
+                        print(f'PROGRESS {said}% (frame {i}/{n}) {time.strftime("%H:%M")}', flush=True)
     p.stdin.close()
     p.wait()
     os.remove(wav)
+    if not clean:                                           # (the final's is set by finish.py)
+        import loudness
+        print(loudness.level(out), flush=True)
     hc.finish(out)
     print('FINAL PICTURE DONE' if clean else 'ANIMATIC DONE', out, flush=True)
 
