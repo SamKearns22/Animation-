@@ -1,48 +1,29 @@
 #!/usr/bin/env python3
-"""page: a notes round reads a page, not a film (ranking item 6, overnight chat 3, 14 Nov).
+"""page: the code finder. Where is it, what uses it, and which lines does one of Sam's notes touch.
+
+    python3 source/page.py find "plain words" [-n 6]     the best places in the whole project, as FILE:LINE
+    python3 source/page.py find a_code_name              where it is made, and every place that uses it (module.name, Class.method too)
+    python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO [-n 40]
+                                                         one look per note: about 40 lines of the code it touches (shot, time and who
+                                                         from the notes table; any may be left out)
+    python3 source/page.py FILM                          the film's own code and story lines, a line each
 
 MAP
-  build() .... story/FILM-page.md: each of the film's files (source/FILM*.py) with its size and its codemap (every
-               def with its line and first docstring line); about a tenth of the code's words (Blessed: 6.7k tokens
-               against ~60k). A round chat reads this page, then only the lines a note points to (rule 61).
-  files() .... R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the film's own files plus
-               every shared file they import, followed through (views, body, limbs, people, solid_seat, the checks;
-               ~110 files), other films' code left out. Their map is story/FILM-page-shared.md (never read whole);
-               find and show search both. A shared hit gives up show.shared points, so a tie goes to the film.
-               handover.py end (reach_faults) flags edits the finder cannot see or never pointed to.
-  find() ..... a note's words against the page: the defs whose name or docstring hold most of them, best first, as
-               FILE:LINE, so the chat opens 40 lines, not a file. Words of 3+ letters; plurals folded.
-  tokens() ... rough size (characters / 4), printed so the saving is seen.
-  show() ..... THE ONE STEP A ROUND TAKES PER NOTE (Sam's Y, 15 Nov; chats 29/31 spent a third of their steps on
-               greps and sed ranges): the note's words -> the code itself, ~40 numbered lines: the best def whole
-               (or its head plus every line holding the note's words), then the runners-up' heads, then FILE:LINE
-               for the rest. Rebuilds a stale page first. Words also count inside a def's comments and names.
-  shots() .... the film's shots and times (its SHOTS list), saved to story/FILM-shots.json beside the page (importing
-               a big film takes ~20 s, so once per code change); shot names are also read from `shot ==`/`in` lines.
-  --shot/--at  code-finder change 1 (Sam's 1, 16 Nov; notes/proposals/code-finder.md): the notes table's shot and time
-               go in apart from the note's words. Defs named for the shot and lines naming it in quotes score as a
-               second count, so a shot the code does not know ("cast sheet") cannot push out a word hit; an unknown
-               shot falls to the shot playing at --at, else the nearest name, said so.
-  change 2 ... (Sam's yes, 16 Nov) module-level tables and constants are found like defs; any def or table whose one
-               line holds 2+ of the note's words joins; tables whose keys name the note's thing are lifted (chin ->
-               chin_long); the best line is shown before the head. --who (the notes table's who column) lifts a def or
-               table named for them. Files are parsed once and kept until they change (the replay: 52 s -> 0.5 s).
-  SAME ....... savings 2 (Sam's go, 27 Nov): Sam's everyday words bring the code's words with them (wrinkles -> age
-               lines, crease; hover -> rest; overlap -> order, depth), a note's words only; page.py never searches
-               itself. With --at, show prints a LOOK line: still.py cuts Sam's frame from the last render (savings 1).
-  log ........ every show call writes one line to notes/logs/FILM-show.log; handover.py end flags a chat that changed
-               the film's code today with no show call.
-  film names . `protest-tiers` and `protest_tiers` both work (code files use _, story files use -).
+  index() ....... one index of every def, table and file in source/, the hooks and the practice code, kept outside the project
+                  (~/.claude/page) and read again only for files that changed. Finished films' code is in store/, never searched.
+  words_find() .. plain words, ranked: a thing's name counts most, then what it says it does, then its body; rare words count more;
+                  same-meaning words count half (SAME: Sam's words; BUILD_SAME: building words); two answers a file at most
+  name_find() ... a code name -> its def(s), else the names holding it. users() ... every line that says it, by the def it is in
+  ask() ......... what `find` prints
+  find() ........ the ranked list for other tools; scope 'film' is the narrow one show uses (the film, the kit it imports, its story lists)
+  files() ....... the film's own files, what they import, then the rest
+  show() ........ a note's words -> the code itself: the best def whole (or its head plus the lines holding the note's words), then the
+                  runners-up's heads, then FILE:LINE for the rest. --shot / --at lift the defs drawn in that shot, --who a def or table
+                  named for that person; a note that something is gone also lifts the defs that draw over it (_layer_callers)
+  shots() ....... the film's shots and times, kept in story/FILM-shots.json until its code changes
+  _log() ........ every show call writes a line to notes/logs/FILM-show.log
 
-    python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO [-n 40]   (one look per note;
-                                                  shot, time and who from the notes table; any may be left out)
-    python3 source/page.py FILM                  (writes story/FILM-page.md; prints its size against the code's)
-    python3 source/page.py FILM find "the officer's arms clip the van" [-n 5]
-
-People (item 4, 14 Nov): the page carries each person's description from story/FILM-people.txt (people.lines), so
-`find` points a note on a person at their block. Places (item 5, chat 5d): one line per piece from
-story/FILM-places.txt (its line number, view, kind and name), so a note on a place finds its line. Moves (item 7, chat 7): one line per move from story/FILM-moves.txt
-(shot, who, the line), so a note on a move finds its line.
+Measured 24 Dec 2026 (notes/old-code-search-job.md): the old finder against this one on the same questions.
 """
 import glob
 import math, os, pickle, re, subprocess, sys
@@ -78,6 +59,7 @@ def practice_files(film=None):
     """Practice code (notes/learn/**/*.py): the film's own (a folder named for it: notes/learn/vetoed-props for vetoed)
     when film is given, else every one."""
     got = sorted(glob.glob(os.path.join(ROOT, 'notes', 'learn', '**', '*.py'), recursive=True))
+    got = [f for f in got if os.sep + 'kit-finder' + os.sep not in f]      # the finder's own test questions
     if film is None:
         return got
     stem = names(film)[1]
@@ -95,7 +77,8 @@ def _film_mods():
             if f.endswith('.md') and os.path.exists(os.path.join(HERE, c + '.py')):
                 names_.append(c)
     mods = [os.path.basename(f)[:-3] for f in glob.glob(os.path.join(HERE, '*.py'))]
-    return {m for m in mods for c in names_ if re.match(rf'{c}(_\w+)?$', m)}
+    kit = set(_doors()) | {'house_look.py'}         # a job's notes can carry a kit file's name (notes/archive/blocks-body.md)
+    return {m for m in mods for c in names_ if re.match(rf'{c}(_\w+)?$', m) and not m.startswith('blocks_') and m + '.py' not in kit}
 
 
 def _imports(path):
@@ -139,18 +122,6 @@ def files(film):
     return reach + sorted(rest, key=lambda f: (kind(f), f))
 
 
-def _group(rows, split):
-    """Rows (line, text) as '### head' once, then '- line: rest' under it: the shared start of neighbouring lines is
-    said once (find counts the head's words too). split(text) -> (head, rest)."""
-    out, cur = [], None
-    for n, txt in rows:
-        h, r = split(txt)
-        if h != cur:
-            out.append(f'### {h}'); cur = h
-        out.append(f'- {n}: {r}')
-    return out
-
-
 def _bare(txt):
     """A person's line without its numbers (sizes, colours, seeds): the words a note would name stay."""
     return re.sub(r'\s+', ' ', re.sub(r'[-+]?\d+\.?\d*(\s*m\b)?|\bseed:?|[|]', ' ', txt)).strip()
@@ -173,9 +144,11 @@ BUILD_SAME = ['bed bunk cot mattress', 'hand palm finger', 'climb step stepup', 
               'lie lying flat asleep', 'walk stride gait', 'head face', 'shirt top jumper', 'trouser leg',
               'wall room set', 'outside yard street', 'photo picture', 'voice lip sync', 'grip hold holding grab',
               'cup mug glass', 'car van truck', 'gun pistol rifle shoot fire', 'beard moustache stubble',
-              'horse donkey pony ride']
+              'horse donkey pony ride', 'caption subtitle', 'download fetch', 'fall topple collapse tumble', 'store keep save cache', 'hit crash thud impact',
+              'punch blow kick shove', 'glow light rim', 'frame drawing picture', 'crowd group', 'cape cloak gown']
 IRREG = {'feet': 'foot', 'men': 'man', 'women': 'woman', 'teeth': 'tooth', 'children': 'child', 'knives': 'knife',
-         'mice': 'mouse', 'geese': 'goose', 'people': 'person'}
+         'mice': 'mouse', 'geese': 'goose', 'people': 'person', 'drawn': 'draw', 'fallen': 'fall', 'fell': 'fall', 'held': 'hold',
+         'sat': 'sit', 'stood': 'stand', 'worn': 'wear', 'lain': 'lie', 'lay': 'lie', 'lit': 'light', 'kept': 'keep', 'made': 'make', 'spoken': 'speak', 'sung': 'sing'}
 
 
 def _stem(w):
@@ -222,8 +195,8 @@ _BUILD_GROUPS = [{_stem(w) for w in _words(g)} for g in BUILD_SAME]
 
 # ---------------------------------------------------------------- the index: every def, table and file, kept until a file changes
 INDEX = os.path.join(os.environ.get('PAGE_CACHE') or os.path.expanduser('~/.claude/page'), 'index.pkl')
-VERSION = 7
-WEIGHT = {'name': 5.0, 'file': 1.6, 'said': 2.6, 'more': 1.0, 'body': 0.45}      # how much a word counts by where it stands
+VERSION = 8
+WEIGHT = {'name': 8.0, 'file': 1.6, 'said': 3.0, 'more': 1.0, 'body': 0.45}      # how much a word counts by where it stands
 MAPLINE = re.compile(r'^\s*([A-Za-z_][\w./()]*(?:\([^)]*\))?)\s*\.{2,}\s*(.*)$')
 
 
@@ -377,7 +350,8 @@ def words_find(film, note, n=5, per_file=2):
     for f, (_, docs) in idx.items():
         lab = label(f)
         base_ = os.path.basename(f)
-        fw = _counts(_split(base_[:-3]) + ' ' + doors.get(base_, ''))
+        fw = {w: .35 for w in (docs[0]['w']['said'] if docs else ())}        # what the whole file says it is for counts a little for each thing in it
+        fw.update({w: 1 for w in _counts(_split(base_[:-3]) + ' ' + doors.get(base_, ''))})
         prior = 1.15 if base_ in mine else 0.5 if base_.startswith('kittests') or base_ == 'page.py' or '/' in lab else \
             0.6 if base_ in others else 1.25 if base_ in doors or base_.startswith('blocks_') else 1.0
         for d in docs:
@@ -497,8 +471,10 @@ def find(film, note, n=5, scope='film'):
         sc = len(want & _words(txt.replace('_', ' ')))
         if sc:
             rows.append((sc, f'{f}:{ln}', txt[:100]))
-    mine = {os.path.basename(f) for f in own_files(film)}
-    return sorted(rows, key=lambda h: (-h[0], h[1].split(':')[0] not in mine))[:n]
+    mine, one = {os.path.basename(f) for f in own_files(film)}, {}
+    for r in rows:
+        one.setdefault(r[1], r)                  # A, B = 1, 2 is one place, not two
+    return sorted(one.values(), key=lambda h: (-h[0], h[1].split(':')[0] not in mine))[:n]
 
 
 def film_map(film):

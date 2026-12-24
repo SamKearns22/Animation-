@@ -148,8 +148,6 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
   the exact old pose to the new one over about 0.7 s, eased in and out.
 - **Pace a little slower** (Sam, 14 Oct): hold each pose about a second, let actions play at about 0.8 speed; walks
   and runs keep their real tempo (slowing a gait reads as slow motion). Reel labels sit on a dark band at the top.
-- `python3 source/reel.py reel OUT.mp4` shows all of it; `reel.py sheet OUT.jpg` every pose on one sheet.
-- `walker.py` (Cry Minister's walk) is retired for new films; Cry Minister keeps it.
 - **Riding (Sam, 25 Oct): use `source/mounts.py`** (horse, pony or donkey; stand, walk, trot, canter, gallop).
   Paces keep their real speed; the rider sits at the walk and canter, rises at the trot, and is up off the saddle
   at the gallop. `mounts.py check` (hooves never slide, no leg stretches, the rider reaches reins and stirrups)
