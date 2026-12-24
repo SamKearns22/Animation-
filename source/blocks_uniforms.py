@@ -254,8 +254,8 @@ def _oxygen(S, G):
         S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 4.4, INK_)
         S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 2.8, STRAP)
         tip = np.array(at(168, y1 - 62))
-        chest = np.array(FL.body(G, [(FL._w(G, .33)[1] + .02, .33)])[0])
-        mid = (tip + chest) / 2 + np.array(at(176, y1 + 30)) - np.array(at(120, y1 - 20))
+        chest = np.array(FL.body(G, [(-.045, .37)])[0])
+        mid = (tip + chest) / 2 + np.array(at(196, y1 + 10)) - np.array(at(120, y1 - 20))
         t = np.linspace(0, 1, 24)[:, None]
         tube = (1 - t) ** 2 * tip + 2 * t * (1 - t) * mid + t ** 2 * chest
         S.line(tube, 5., INK_)

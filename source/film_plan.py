@@ -407,7 +407,7 @@ class Film:
         for s in self.D['shots']:
             s['sitting'] = {a['who'] for a in s['acts'] if a['ch'] == 'sits'}
             for w, mk in s['marks'].items():
-                if w not in s['sitting']:
+                if w not in s['sitting'] and w not in s['rides']:
                     mk = dict(mk, **dict(zip(('x', 'd'), PH.stand(self, s['view'], mk['x'], mk['d'], mk['up'] or 0., mk['n'], w))))
                 here[w] = dict(here.get(w, {}), **{k: v for k, v in mk.items() if v is not None}, t=s['t0'])
                 self.marks[w].append(dict(dict(faces='us'), **here[w]))
@@ -569,9 +569,13 @@ class Film:
             self.beds[key] = PL.Piece(v, it if at is None else dict(it, raw=dict(it['raw'], at=f'{at[0]:.5f} {z}', depth=f'{at[1]:.5f}')), v['place']['colours'])
         return self.beds[key]
 
+    def aboard(self, s, w):
+        """Whether what w rides has a deck to stand on (a boat of places_sea): he keeps his own mark, and goes where the deck goes."""
+        return w in s['rides'] and 'deck' in self.bed(s, s['rides'][w][1], s['t0']).kind
+
     def riding(self, s, w, t):
         """(his mark on it, the way he is seen, the piece) for somebody the shot has on a trolley, or None."""
-        if w not in s['rides']:
+        if w not in s['rides'] or self.aboard(s, w):
             return None
         import places_medical as MED
         p = self.bed(s, s['rides'][w][1], t)
@@ -585,7 +589,7 @@ class Film:
     def mark(self, w, t):
         """Where w is at t: dict(x, d, up, faces, walk=(the walk, picture of it) or None)."""
         s = self.shot(t)
-        if w in s['rides']:
+        if self.riding(s, w, t):
             return self.riding(s, w, t)[0]
         mk = next((m for m in reversed(self.marks[w]) if m['t'] <= t + 1e-6), None)
         if mk is None:
@@ -606,6 +610,10 @@ class Film:
                     out.update(x=out['x'] + float(k['lead'][0]), d=out['d'] + float(k['lead'][1]))
             elif k.get('gone') is not None:                                                  # a stumble or a run ends somewhere else, and that is where he is
                 out.update(x=out['x'] + float(k['gone'][0]), d=out['d'] + float(k['gone'][1]))
+        if self.aboard(s, w):                                                                # his mark is where he is when the shot begins; then the boat carries him
+            p, q = self.bed(s, s['rides'][w][1], t), self.bed(s, s['rides'][w][1], s['t0'])
+            out['x'], out['d'] = out['x'] + p.mid[0] - q.mid[0], out['d'] + p.mid[1] - q.mid[1]
+            out['up'] = out['up'] + p.kind['deck'](p, out['x'], out['d'], t)
         return out
 
     def view_of(self, w, mk, s, t):
@@ -806,7 +814,7 @@ class Film:
         if ride:
             if view == 'front':                                                               # from the foot he is sat up against the raised back; the blanket has his legs
                 g = PO.sit(w, h=.46, lean=-10., head=6.)
-                f = dict(f, R=np.where(np.isin(np.arange(len(g['R'])), [B_.B[q] for q in ('neck', 'head')])[:, None, None], f['R'], g['R']), root=np.asarray(g['root'], float) - [0, .46, 0])
+                f = dict(f, R=np.where(np.isin(np.arange(len(g['R'])), [B_.B[q] for q in ('neck', 'head')])[:, None, None], f['R'], g['R']), root=np.asarray(g['root'], float) - [0, .56, 0])
                 f.pop('arms', None)
                 return f, view, None
             g = _act(w, 'lie_trolley', view)['F'][0]
@@ -962,7 +970,7 @@ class Film:
                 continue
             X, Y = cam.p(x, d, mk['up'])
             out.append(dict(who=w, f=f, view=view, X=X, Y=Y, m=1. / cam.ppm(d), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
-        beds = [(name, *self.bed(s, name, t).mid, next((w for w, q in s['rides'].items() if q[1] == name), None)) for name in sorted({r['thing'] for r in s['rolls']} | {q[1] for q in s['rides'].values()})]
+        beds = [(name, *self.bed(s, name, t).mid, tuple(w for w, q in s['rides'].items() if q[1] == name)) for name in sorted({r['thing'] for r in s['rolls']} | {q[1] for q in s['rides'].values()})]
         return dict(shot=s['name'], view=s['view'], cam=self.camera(s, t), people=out, things=self.things(s, t, out), beds=beds, changed=self.changed(s, t))
 
     def touching(self, w, t):
@@ -1069,21 +1077,21 @@ class Film:
                 v = self.sets['views'][st['view']]
                 self.less[key] = dict(self.sets, views=dict(self.sets['views'], **{st['view']: dict(v, items=[i for i in v['items'] if i['name'] not in names])}))
             sets = self.less[key]
-            for name, *_, w in st['beds']:
+            for name, *_, on in st['beds']:
                 b = self.bed(s, name, t)
-                q = next((p for p in st['people'] if p['who'] == w), None)
+                q = sorted((p for p in st['people'] if p['who'] in on), key=lambda p: -p['d'])
 
                 def go(im, b=b, q=q):
                     import places_medical as MED
                     b.fresh()
-                    b.args['carry'] = (lambda im: MED.lay_on(im, cam, b, q, lambda i: one(q)(i))) if q else None
+                    b.args['carry'] = (lambda im: [one(o)(im) if 'deck' in b.kind else MED.lay_on(im, cam, b, o, one(o)) for o in q]) if q else None
                     r = next((r for r in s['rolls'] if r['thing'] == b.it['name']), None)
                     b.args['_spin'] = -math.dist(r['a'], b.mid[:2]) / .1 if r else 0.
                     b.draw(im, cam, t)
                 actors.append((b.cam_d(*b.mid[:2]), go, *([(b.x0, b.x1, b.z0, b.z1, b.d0, b.d1)] if turned else [])))
         for name, word, v in st.get('changed', ()):
             next(i for i in self.sets['views'][st['view']]['items'] if i['name'] == name)['raw'][word] = v
-        carried = {b[-1] for b in st.get('beds', ())}
+        carried = {w for b in st.get('beds', ()) for w in b[-1]}
         for p in sorted((p for p in st['people'] if self.on_screen(p, st['cam']) and p['who'] not in carried), key=lambda p: -p['d']):
             q = dict(p, mark=self.mark(p['who'], t), G=P.laid(p['who'], p['f'], p['view']))
             actors.append((p['d'], one(p), *([PH.box(self, s, q)] if turned else [])))
@@ -1173,7 +1181,7 @@ class Film:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} and {v} stand in one place ({abs(m["x"] - o["x"]):.2f} m across, {abs(m["d"] - o["d"]):.2f} m deep between them)')
                 m, a_ = self.mark(w, s['t0']), self.now(self.K[w]['sits'], s['t0'])[0]
                 for p in self.pieces(s['view']) if m and not (a_ and a_['h']) else ():
-                    if p.d0 is not None and p.it['kind'] not in ('room', 'dressed room') and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
+                    if p.d0 is not None and p.it['kind'] not in ('room', 'dressed room', 'ambulance') and p.it['name'] != s['rides'].get(w, (0, ''))[1] and p.d1 > p.d0 and p.z1 - max(p.z0, m['up']) > .15 and p.z0 < m['up'] + 1. and p.x0 < m['x'] < p.x1 and p.d0 < m['d'] < p.d1 \
                             and p.x1 - p.x0 < 6:
                         out.append(f'line {s["n"]}: shot {s["name"]}: {w} stands inside {p.it["name"]}')
         if self.lines and self.dur < max(q['end'] for q in self.lines) - .02:

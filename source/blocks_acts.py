@@ -170,11 +170,11 @@ class Q:
     def lie_trolley(self, up=42., z=0.):
         """On a trolley with its back up `up` degrees: hips on the mattress (y 0), head on the pillow, legs out, a hand on the stomach and one by the side."""
         k = self.k
-        hy, sp = self.bk * .92 + .004, up - 90.
+        hy, sp = self.seat * .82, up - 90.                                      # he sinks a little into the mattress
         far = z + (self.T + self.S) * .985
         sh = np.array([z + self.sh * sin(sp), hy + self.sh * cos(sp)])
         n = np.array([cos(sp), -sin(sp)])                                       # out of his chest
-        belly = np.array([z, hy]) + .30 * (sh - (z, hy)) + n * (self.fr + self.r * .75)
+        belly = np.array([z, hy]) + .30 * (sh - (z, hy)) + n * (self.fr * .86 + self.r * .5)
         return self.key((z, hy), (sp * .82, sp, sp), sp + 14, (far, self.heel + .03 * k, -80.), (far - .02 * k, self.heel + .03 * k, -76.), knee=1.,
                         hL=('at', *belly, 1., -.4), hR=('at', z + .10 * k, hy + self.r * .9, -1., -.35))
 

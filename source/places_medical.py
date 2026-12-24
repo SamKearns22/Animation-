@@ -4,7 +4,7 @@
   trolley: at X Z, depth D, faces right, back 42, rails far | both | none, blanket 1, colour (the mattress), second (the blanket), leads X Z D, tube X Z D, strap 1
         a hospital trolley; its front is the FOOT end (faces right: feet to the right). `back`: how far the backrest is up (degrees). leads, tube: where the monitor's leads and the oxygen
         tube go, on the plan. Somebody on it: the plan's `NAME rides: the trolley` (he is laid on it by himself, side on or from the foot); it moves with `rolls: the trolley from X D to X D, from TIME by TIME`
-  patient monitor: ..., rate 70, stand 1      a bedside monitor with a moving trace, on a wheeled stand (stand 0: on a shelf or a wall arm); its front is the screen
+  patient monitor: ..., rate 70               a bedside monitor with a moving trace, on a wheeled stand; `monitor on its bracket`: the case alone, clamped to a rail; its front is the screen
   drip stand: ...                             a pole on five wheels with a bag
   ward curtain: at X Z, depth D, wide, high   a pleated curtain on its ceiling track, wide as drawn (gathered: a small `wide`); faces the way its broad side looks
   gas panel | ward sink | glove boxes | clinical bin (words) | wall rail     what is on a bay's walls
@@ -77,7 +77,7 @@ def trolley(p, img, cam, a, t):
     c, bl = a['colour'] or (48, 92, 176), a['second'] or (236, 238, 236)
     w, L, r = .31, .98, random.Random(int(a.get('seed', 0)) + 5)
     k = math.radians(a['back'])
-    piv = HIP + .12
+    piv = HIP + .07
     side_on = abs(F.lens[0]) > w
     near = 1 if F.lens[0] > 0 else -1
     items = []
@@ -178,13 +178,11 @@ def trolley(p, img, cam, a, t):
 
 
 def lay_on(img, cam, pc, who, draw):
-    """Whoever rides it, between the mattress and the blanket. From the foot only what is above the mattress shows (his legs are under the blanket)."""
-    if who['view'] != 'front':
-        return draw(img)
+    """Whoever rides it, between the mattress and the blanket. Only what is above the mattress shows (from the foot his legs are under the blanket)."""
     X, Y = cam.P(who['X'], who['Y'])
     keep = img.copy()
     draw(img)
-    y = int(Y - .05 * cam.S(1.) / who['m'])
+    y = int(Y - (.05 if who['view'] == 'front' else -.02) * cam.S(1.) / who['m'])            # he lies on it, never down through it
     if y < img.height:
         img.paste(keep.crop((0, max(0, y), img.width, img.height)), (0, max(0, y)))
 
@@ -197,9 +195,9 @@ def _to(F, X, Z, D):
 
 def _blanket(F, img, c, w, L, r):
     """A cellular blanket from the waist to past the feet: thighs, knees and feet lift it, its sides hang uneven, a sheet is turned back at the top."""
-    top = curve([(HIP + .05, .19), (-.25, .185), (-.55, .165), (-.74, .20), (-.86, .24), (-.95, .16), (-1.0, .03)], 5)
+    top = curve([(HIP + .05, .19), (-.25, .185), (-.55, .165), (-.72, .20), (-.86, .30), (-.97, .24), (-1.02, .03)], 5)
     n = len(top)
-    drop = {q: [.17 + .025 * math.sin(i * .9 + q) + r.uniform(-.008, .008) for i in range(n)] for q in (-1, 1)}
+    drop = {q: [.17 + .025 * math.sin(i * .9 + q) + r.uniform(-.008, .008) if i < n - 6 else .155 for i in range(n)] for q in (-1, 1)}
 
     def ring(i):
         v, h = top[i]
@@ -223,10 +221,21 @@ def _trace(s):
     return bump(.18, .03, .14) + bump(.285, .010, -.16) + bump(.31, .012, 1.) + bump(.34, .012, -.30) + bump(.52, .05, .24)
 
 
-@piece('patient monitor', (.34, .2, 1.45), {'rate': 'n', 'stand': 'n'}, {'rate': 72, 'stand': 1})
+@piece('patient monitor', (.34, .2, 1.45), {'rate': 'n'}, {'rate': 72})
 def patient_monitor(p, img, cam, a, t):
-    """A bedside monitor: a dark screen with three moving lines and their numbers, a grey case with a handle, on a stand with five wheels (stand 0: the case alone)."""
+    """A bedside monitor: a dark screen with three moving lines and their numbers, a grey case with a handle, on a stand with five wheels."""
+    _monitor(Fr(a, p), img, cam, dict(a, stand=1), t)
+
+
+@piece('monitor on its bracket', (.34, .2, .30), {'rate': 'n'}, {'rate': 72})
+def monitor_box(p, img, cam, a, t):
+    """The same monitor without its stand, on a short arm down to whatever it is clamped to."""
     F = Fr(a, p)
+    F.leg((0, .03, -.16), (0, .03, .06), .016, STEEL, DT)
+    _monitor(F, img, cam, dict(a, stand=0), t)
+
+
+def _monitor(F, img, cam, a, t):
     c = a['colour'] or (224, 226, 226)
     w, h, z0 = .17, .25, F.h - .28
     if a['stand']:
@@ -531,7 +540,7 @@ def ambulance_side(p, img, cam, a, t):
     F.lens = tuple(pc.cam_at)
     x0, x1, z0, z1, d = pc.x0, pc.x1, pc.z0, pc.z1, pc.d0
     at = lambda s, z: (s, d, z)                                                                # noqa: E731
-    top, low, end = .46, .62, 2.6
+    top, low, end = 1.5, .62, 2.6
     F.rect(at, x0 - end, x0, z0 - low, z1 + top, YELLOW)
     F.rect(at, x1, x1 + end, z0 - low, z1 + top, YELLOW)
     F.rect(at, x0 - .001, x1 + .001, z1, z1 + top, YELLOW, line=None)

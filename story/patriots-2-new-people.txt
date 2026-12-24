@@ -8,14 +8,14 @@ head: house patriot
 head: house patriot
 flat: oxygen
 
-# paraf: the woman paramedic (invented; thirties, tired, dry; she has both paramedic lines)
+# paraf: the woman paramedic, in uniform (invented; thirties, tired, dry; she has both paramedic lines)
 body: 1.67 m, build hourglass, woman
 skin: 238 204 182 | hair: pony, 122 72 44
 eyes: 88 112 92
 outfit: jumper 34 74 56, sleeves short, trousers 34 66 52, shoes 34 32 34
 flat: paramedic
 
-# param: the man paramedic (invented; forties, British Asian, heavy-lidded; the eye roll is his)
+# param: the man paramedic, in uniform (invented; forties, British Asian, heavy-lidded; the eye roll is his)
 body: 1.79 m, build stocky, man
 skin: 176 124 88 | hair: crop, 34 28 26 | beard: boxed 34 28 26
 eyes: 58 40 30

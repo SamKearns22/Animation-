@@ -242,7 +242,7 @@ def _cover(F, s, st, p, X, Y):
             hide(np.hypot(*(dots - a - u[:, None] * (b - a)).T) <= w / q['m'], q['who'])
     cam = F.level(s['view'])[0]
     for q in F.pieces(s['view']):
-        if q.d0 is None or q.it['kind'] in ('room', 'dressed room') or q.x1 - q.x0 > 6:
+        if q.d0 is None or q.it['kind'] in ('room', 'dressed room', 'ambulance', 'ambulance side') or q.x1 - q.x0 > 6:
             continue
         C = [F.seen(s['view'], x, d) for x in (q.x0, q.x1) for d in (q.d0, q.d1)]
         near = [c for c in C if c[1] > .25]

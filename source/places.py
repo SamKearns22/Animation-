@@ -622,7 +622,7 @@ def _nudged(a, b, o, most=.3):
     return _behind(a, b, o)
 
 
-_ROOMS = {'plan room', 'room', 'dressed room', 'street'}
+_ROOMS = {'ambulance', 'plan room', 'room', 'dressed room', 'street'}
 _GROUND = {'street'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
 _LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them

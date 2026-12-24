@@ -74,6 +74,7 @@ screen light: references/patriots-2-new/bedroom-1.jpg
 # Ambulance and hospital (The Patriots 2 built again, 24 Dec: source/places_medical.py)
 trolley: references/patriots-2-new/trolley-1.jpg; references/patriots-2-new/trolley-2.jpg
 patient monitor: references/patriots-2-new/patient-monitor-1.jpg; references/patriots-2-new/bay-2.jpg
+monitor on its bracket: references/patriots-2-new/patient-monitor-1.jpg
 drip stand: references/patriots-2-new/bay-2.jpg
 ward curtain: references/patriots-2-new/bay-1.jpg; references/patriots-2-new/bay-3.jpg
 gas panel: references/patriots-2-new/bay-1.jpg
@@ -85,3 +86,9 @@ swing doors: references/patriots-2-new/swing-doors-1.jpg; references/patriots-2-
 wall sign: references/patriots-2-new/swing-doors-2.jpg
 ambulance: references/patriots-2-new/ambulance-in-1.jpg; references/patriots-2-new/ambulance-in-2.jpg
 ambulance side: references/patriots-2-new/ambulance-side-1.jpg
+
+# Rough sea and boats (The Patriots 2 built again, 24 Dec: source/places_sea.py)
+low sky: references/patriots-2-new/dinghy-2.jpg
+sea band: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/lifeboat-crew.jpg
+lifeboat: references/patriots-2-new/lifeboat-crew.jpg; references/patriots-2-new/lifeboat-plan.jpg
+dinghy: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/dinghy-2.jpg

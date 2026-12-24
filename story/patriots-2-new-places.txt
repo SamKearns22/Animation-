@@ -19,7 +19,7 @@ curry tub: at 0.68 0.74, depth 0.42, faces left, turn -20, style plastic, high 0
 sauce pot: at 0.94 0.74, depth 0.74, seed 2 (the sauce pot)
 lager can: at 0.76 0.74, depth 0.63, faces left, state upright, seed 1 (the near can)
 lager can: at 0.7 0.74, depth 1.42, faces left, state upright, seed 2 (the far can)
-lager can: at 0.84 0.74, depth 1.14, faces left, turn 40, state crushed, seed 3 (the crushed can)
+lager can: at 0.86 0.74, depth 1.2, faces left, turn 40, state crushed, seed 3 (the crushed can)
 lager can: at 0.9 0.74, depth 1.3, faces left, turn 10, state lying, seed 4 (the can on its side)
 curry tub: at 0.94 0.74, depth 1.47, faces left, turn 60, style foil, seed 5 (the last tub)
 screen light: at 0.96 1.02, depth 0.95, faces left, spread 0.46, down 0.42, reach 2.7, layer front (the light of the screen)
@@ -37,8 +37,8 @@ colours: mattress 214 106 48
 
 ## plan (the saloon, seen through its cut-away side; the trolley along the middle, the two paramedics behind it)
 ambulance: x -1.6 to 1.6, z 0 to 1.95, depth 0 to 1.9 (the saloon)
-trolley: at -0.05 0, depth 0.72, faces right, colour mattress, second 176 204 196, leads 1.12 1.3 1.62, tube -0.96 1.1 1.88 (the trolley)
-patient monitor: at 1.12 1.04, depth 1.7, high 0.3, stand 0, rate 104 (the monitor)
+trolley: at -0.05 0, depth 0.72, faces right, colour mattress, second 176 204 196, leads 0.92 1.14 0.46, tube -0.96 1.1 1.88 (the trolley)
+monitor on its bracket: at 0.92 1.0, depth 0.42, turn -8, rate 104 (the monitor)
 ambulance side: x -1.6 to 1.6, z 0 to 1.95, depth 0 (the ambulance's side)
 
 ## view: ambulance (side on, through the cut-away side)
@@ -72,11 +72,45 @@ gas panel: at -1.5 1.3, depth 3.9 (the gas panel)
 glove boxes: at 1.02 1.32, depth 3.9 (the glove boxes)
 ward sink: at 1.62 0, depth 3.9 (the sink)
 clinical bin: at 1.0 0, depth 3.62 (the yellow bin)
-ward curtain: at -0.42 0.2, depth 3.55, wide 1.3, high 2.1, colour curtain, seed 2 (the curtain)
-patient monitor: at 0.42 0, depth 3.3, rate 88 (the monitor)
-drip stand: at -1.62 0, depth 3.0 (the drip stand)
-trolley: at -0.35 0, depth 2.45, faces right, leads 0.42 1.18 3.24, tube -1.45 1.68 3.86 (the trolley)
+ward curtain: at -0.3 0.2, depth 3.55, wide 1.3, high 2.1, colour curtain, seed 2 (the curtain)
+patient monitor: at -1.2 0, depth 1.95, rate 88 (the monitor)
+drip stand: at -1.1 0, depth 3.0 (the drip stand)
+trolley: at 0.1 0, depth 2.45, faces right, leads -1.2 1.2 1.95, tube -1.45 1.68 3.86 (the trolley)
 
 ## view: bay (side on, the trolley and everyone round it)
 camera: up 1.4, horizon 800, lens 1250, at 0 -1.4, facing 0
 people: patient 3.9
+
+# place: sea
+colours: far 142 156 160 | mid 118 136 142 | near 98 118 126 | front 82 104 114
+
+## plan (the Channel, rough and grey, running past a lifeboat under way)
+low sky: x -200 to 200, z 0 to 60, depth 300 (the sky)
+sea band: x -60 to 60, z -9 to 0, depth 60, rough 1.6, way 3.2, colour far, crests 0.5, seed 1 (the far water)
+sea band: x -26 to 26, z -7 to 0, depth 26, rough 1.1, way 3.2, colour far / mid 0.5, crests 0.8, seed 2 (the water behind)
+sea band: x -16 to 16, z -5 to 0, depth 15, rough 0.8, way 3.2, colour mid, seed 3 (the water beyond the boat)
+lifeboat: at 0 0, depth 11, way 3.2, lively 1.7 (the lifeboat)
+sea band: x -11 to 11, z -4 to 0, depth 8.6, rough 0.6, way 3.2, colour near, seed 4 (the near water)
+sea band: x -8 to 8, z -3 to 0, depth 6.2, rough 0.55, way 3.2, colour front, seed 5 (the nearest water)
+
+## view: boat (side on, the bow half and its crew)
+camera: up 2.3, horizon 760, lens 1750, at 3.3 0, facing 0
+people: crewa 11
+
+# place: rescue
+colours: far 142 156 160 | mid 118 136 142 | near 98 118 126 | front 82 104 114
+
+## plan (the same sea, both boats lying still: the inflatable in front, the lifeboat alongside behind it)
+low sky: x -200 to 200, z 0 to 60, depth 300 (the sky)
+sea band: x -60 to 60, z -9 to 0, depth 60, rough 1.6, colour far, crests 0.5, seed 1 (the far water)
+sea band: x -26 to 26, z -7 to 0, depth 26, rough 1.1, colour far / mid 0.5, crests 0.8, seed 2 (the water behind)
+sea band: x -16 to 16, z -5 to 0, depth 14, rough 0.8, colour mid, seed 3 (the water beyond the boats)
+lifeboat: at -3.2 0, depth 10.6 (the lifeboat)
+sea band: x -11 to 11, z -4 to 0, depth 9.4, rough 0.4, colour near, crests 0.6, seed 4 (the water between them)
+dinghy: at 0.2 0, depth 8, bow right (the dinghy)
+sea band: x -9 to 9, z -3 to 0, depth 6.9, rough 0.45, colour near / front 0.5, seed 6 (the near water)
+sea band: x -7 to 7, z -3 to 0, depth 5.2, rough 0.5, colour front, seed 5 (the nearest water)
+
+## view: dinghy (side on, the twelve in the inflatable, the lifeboat above and behind)
+camera: up 1.9, horizon 760, lens 1600, at 0 0, facing 0
+people: crewa 8
