@@ -3,6 +3,15 @@
 ## Sam's words
 - 24 Dec: "I certainly want to make sure our clipping comprehension, identification and fixing is as strong as it can possibly be as traditionally it's our most common problem."
 
+- 24 Dec, on the proposal: "The clipping cure -- do we not already do this? You have said as much before". He is right in part: read this before building.
+- 17 Dec (chat zxxpd3fs): "None of these tools should be opt-in, they should be being built from the screenplay and planning stage."
+
+## What exists already: JOIN it, do not build it again
+- cover.py (22 Nov), world.py (8 Dec), placed.py and the stage record (17 Dec, notes/checks-from-the-start-plan.md), sets.draw_parts per_pixel (6 Dec; on only in huangderful_s4 and the commons files).
+- Each was joined to one way of drawing; each new way (sets.Cam, props, now the flat people, 23 Dec) arrived unjoined. That is why clipping keeps coming back.
+- **New here is only:** (a) the flat people joined; (b) per_pixel the default for new films, people included; (c) an arm through its owner's own clothes; (d) a kit test that stages clipping
+  (notes/learn/clipping) on EVERY way of drawing people, props and sets, and is red for any the checks cannot see, so a new kit cannot arrive unjoined.
+
 ## Evidence (24 Dec)
 - **Why it gets through, from the notes' own "why" columns:** the check was never told the thing existed, or saw a whole thing at ONE distance. Brexit 23.4 (wolves never recorded, four guests under one
   name), Huang-derful 41 (cash not named), 55 (a chair as one layer), Vetoed 7 (axe never recorded), Patriot Christmas 34 (an arm against its owner's own clothes: no check), Commons 27 (one distance for a whole MP).
