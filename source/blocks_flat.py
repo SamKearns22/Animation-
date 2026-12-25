@@ -16,6 +16,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
 
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
 """
+import copy
 import math
 import sys
 
@@ -164,7 +165,8 @@ def flat(who, f, p):
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
     G['near'] = 'L' if v == 'left' else 'R'
     for sd in 'LR':
-        G['lap' + sd] = _lap(G, sd) if not G['act'] else np.zeros(2)       # blocks_acts puts its hands itself
+        G['lap' + sd] = _lap(G, sd) if not G['act'] and sd not in f.get('placed', ()) else np.zeros(2)       # blocks_acts puts its hands itself; f['placed']: a hand on a desk or a rail is not in his lap (it dragged
+                                                                                                             # a typing hand 8 cm down off the keys: Patriots 2, 25 Dec)
     if f.get('arms'):                                              # a hand put somewhere by name: folded, at the chin, on a desk (blocks_poses)
         import blocks_poses
         blocks_poses.lay(G, f['arms'])
@@ -1729,11 +1731,26 @@ def _armhole(S, G, Sh, path, rr, hide, hang):
         S.line((1 - u) ** 2 * p + 2 * u * (1 - u) * c + u * u * end, 1., clip=G['torso'])
 
 
+_BARE = {}
+
+
+def _without(F):
+    """The same traced head with its glasses off."""
+    if id(F) not in _BARE:
+        c = copy.copy(F)
+        c.P = {n: v for n, v in F.P.items() if n != 'glasses'}
+        _BARE[id(F)] = c
+    return _BARE[id(F)]
+
+
 def _head(S, G):
     """The traced head in one of its flat drawings. Returns lay(over): over=False the neck and the head, True only what hangs over the collar."""
     import blocks_face as BF
     s, J, v, p = G['s'], G['J'], G['view'], G['p']
     F, u = B.face_of(s), J['u']
+    bare = bool(J['F'].get('bare')) and 'glasses' in F.P             # blocks_falls: his glasses have come off
+    if bare:
+        F = _without(F)
     Rh, Rc = J['R'][B.B['head']], J['R'][B.B['chest']]
     yaw = VIEWS[v] + (p['head'] or 0)
     H = B.Ry(-(VIEWS[v] + 0)) @ Rh                                   # the head against a body facing the way it is drawn
@@ -1766,6 +1783,7 @@ def _head(S, G):
     scale = u * S.px
     if HEADS is not None:
         px = np.round(px)
+    small = 1.
     M = np.array([1., -1., -1.])
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
@@ -1776,7 +1794,7 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
         keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
@@ -1785,12 +1803,14 @@ def _head(S, G):
     else:
         import blocks_side as SD
         why = 'facing' if facing else SD.can(F)
-        if why:
-            if not facing:
-                SD.say(s['face'], why)
-            d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake)
-        else:                                                        # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
-            d = SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
+        if why and not facing:
+            SD.say(s['face'], why)
+        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
+        d = make(scale)
+        q_ = [float(px[i]) + (d.box[n] - 130 * (i == 1)) * scale for n, i in enumerate((0, 1, 0, 1))]
+        if HEADS is None and scale > 1 and (q_[0] > S.W or q_[1] > S.H or q_[2] < 0 or q_[3] < 0):
+            d = make(1.)                                             # a close-up of his hands: a head wholly out of the picture is worked out small and never laid (it took 5 GB and minutes, 25 Dec)
+        if not why:
             d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         im = d.run()
         if key is not None:
@@ -1798,6 +1818,7 @@ def _head(S, G):
                 del SAME[next(iter(SAME))]
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
+    small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
     G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in d.throat] if hasattr(d, 'throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
@@ -1823,6 +1844,9 @@ def _head(S, G):
     if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
         o_ = S.pt(np.zeros(2))
         G['head_box'] = tuple(float(q) / S.px for q in (x0 + _w0[0] - o_[0], o_[1] - y0 - _h0[-1] - 1, x0 + _w0[-1] + 1 - o_[0], o_[1] - y0 - np.nonzero(head.any(1))[0][0]))
+        if small > 1:
+            c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
+            G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
@@ -1832,6 +1856,8 @@ def _head(S, G):
         im[q, :3] = c['skin']
 
     def lay(over=False):
+        if small > 1:
+            return
         h, w = im.shape[:2]
         a0, b0, a1, b1 = max(0, x0), max(0, y0), min(S.W, x0 + w), min(S.H, y0 + h)
         if a1 <= a0 or b1 <= b0:
@@ -2086,6 +2112,8 @@ def proportions(who):
 def shadow(S, G, floor=0.):
     """The soft-edged flat shadow under planted feet, a plain ellipse."""
     x = [G[a + sd][0] for a in ('heel', 'ball') for sd in 'LR']
+    if G['J']['F'].get('fall'):                                      # blocks_falls: under all of him that is near the floor
+        x = [p[0] for p in (G['J']['P'], G['J']['at'](B.SHY), G['heelL'], G['heelR']) if p[1] < floor + .5] or [G['J']['P'][0]]
     c = S.pt([(min(x) + max(x)) / 2, floor])
     a = S.mask()
     cv2.ellipse(a, tuple(int(q) for q in c), (int(((max(x) - min(x)) / 2 + .10) * S.px), int(.030 * S.px)), 0, 0, 360, 46, -1, cv2.LINE_AA)

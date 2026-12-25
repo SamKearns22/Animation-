@@ -2,16 +2,57 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 104 and 3 (clothes, props and places beside real photos), 96 (everybody acts), 102 (moves worked out in metres)
-- **Chat count: chat 2 of 8. Animatic rounds used: 0 of 3.**
-- **Done (chat 1, 24 Dec):** the brief, the beat sheet (notes/patriots-2-new-beats.md), what he says on every take, 16 reference photos, the kit list, the build plan below, and ALL 22 PEOPLE with their uniforms (source/blocks_uniforms.py; looked at front, side and back; the sheet: `python3 source/blocks_people.py sheet patriots-2-new OUT.jpg`, about a minute). The doctor has brown curls and no glasses: with a side parting and glasses he looked like Starmer.
-- **Done (chat 2, 25 Dec):** ALL THE PLACES (story/patriots-2-new-places.txt: boxroom, ambulance, corridor, bay, sea, rescue), looked at small and close with the people in them; the oxygen mask and leads; new plan words `rides:`, `rolls:`, `changes:`. Marks that worked: "Working marks" under the Build plan. engine-proof still draws exactly as before.
-- **Next:** (Build, Opus, high) chat 3: the topple and the rolling can ("Build plan" 3), then the plan, the sounds and animatic 1 (4, 5) if there is room; chat 4: the rest of that and its critique; chats 5-6: animatics 2 and 3 with their critiques; chat 7: the final; chat 8 in hand.
+- **Rules that bite next:** 89 (critique), 96 (everybody acts), 99 (clipping check clean before a clip is sent), 102 (moves worked out in metres)
+- **Chat count: chat 4 of 8. Animatic rounds used: 2 of 3.**
+- **Done (chats 1-3):** brief, beat sheet, references, all 22 people, all places, the whole plan (12 shots, 64.5 s) and its 26 made sounds, animatic 1 and its critique.
+- **Done (chat 4, 25 Dec):** every open row of animatic 1 mended; animatic 2 drawn, given its stranger's look and critique (round 2); their real faults mended. Kept: animations/drafts/patriots-2-new-animatic.mp4 (animatic 2: from before the mends in "Animatic 2: what was found").
+- **Mended since animatic 2, looked at as stills and tried on the clipping check at 60 moments:** see "Animatic 2: what was found". No fault is open.
+- **Next:** (Fix, Opus, high) chat 5: animatic 3, the last round: `python3 source/patriots_2_new_sound.py`, then `nohup python3 source/patriots_2_new.py final source/data/patriots-2-new-animatic.mp4 --small`; `finish.py` into animations/drafts/; watch it whole, as frames over time (the moves above all); its critique (the stranger's look the render prints, `critique.py pack` as round 3); mend what is real. Then chat 6 (or 5, if light) the final render, chats 7-8 in hand.
 - **Needs Sam:** nothing, and never ask before the final
-- **Read:** guides/job-packs.md "Build"; guides/satire.md "The look"; here: Sam's order, What he says on the recordings, Decisions, Build plan, Notes; notes/patriots-2-new-beats.md.
+- **Read:** guides/fix-pack.md; here: Sam's order, Animatic 2: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
 - **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing yet.
 - **Open rule requests:** none
-- **For Claude:** places_boxroom.py, places_medical.py, places_sea.py (their MAPs); source/patriots_2_new.py (made by film_plan.py new); film_plan.py (paint, extra), blocks_people.py `_dressed`, places_furniture.py `Fr` and `piece`, blocks_dd_b.py `On`, blocks_chamber.py. If usage runs out it comes back at 4:01am UK time: carry on.
+- **For Claude:** at most 3 drawing helpers at once and one heavy job at a time (2 to 3.5 GB each; more were killed). Stop a job by its number, never by a word in its name (that stopped my own shell). A setting (hands, arms, looks) carries on into the next shot until it is reset there. Kittest knee_one_shape fails on the main line too (Kemi's knee in the 3D sitting body, not used here): not this film's. If usage runs out it comes back at 4:01am UK time: carry on.
+- **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted).
+
+## Animatic 2: what was found, and how each was mended (chat 4, 25 Dec: the clipping check, my own look, a stranger's look and critique round 2)
+| shot | found | state |
+|---|---|---|
+| dinghy | hand-taking: they never look at each other, her arm unreadable | mended: he leans down in profile, she reaches up in profile, eyes meet |
+| dinghy, crew | the rail crosses their faces; hands beside it, not on it | mended in the tool (places_sea: .80 over the hull's edge, 1.1 m to whoever stands on the deck); the hands lie on it |
+| crew | two of the four seem to salute | mended: one shades his eyes, once |
+| alone | the camera pushes in on the curtain, his head in the corner | mended in the tool (film_plan._framed): a man lying on a trolley is framed where his head is drawn, not where he would stand |
+| ambulance, bay, alone | his eyes look shut | mended: wide and alarmed |
+| doors | the ambulance's orange trolley turns blue on the way in | mended: orange until the bay, where he is on the hospital's own bed |
+| doors | arms brush the door leaves | mended: leaves swing wider, the two men walk 7 cm further in |
+| bay, doctor | nurses and doctor half smile at bad news | mended: worried until "lunch" (then the smile is the joke) |
+| doctor | shifty side glances | mended: the head turns with the eyes |
+| room, nearer, screen | he reads blank | mended: stronger feelings, line by line |
+| room | his knee in front of the desk's side | mended: he sits 8 cm further back |
+| all with a boat or trolley | 80 of 95 clipping lines: people "inside" what they ride, hands "through" the keyboard they rest on | false alarms, mended in the tools (world.aboard, film_plan.arm, cover._merge) |
+| not faults (my judgement) | circle hands, the hard edge of the screen's light, his own badges, no RNLI lettering (decided: no logos), electrodes on his jacket, no eye contact with us, the empty room after the topple, two of the four crew in the dinghy shot, the caption under the topple, the can gone off the desk (it rolls off), leads that run to a monitor out of the picture, the women smiling as they leave | left |
+
+## Animatic 1: what was found, and how each was mended (chat 4, 25 Dec; each looked at as frames over time)
+| shot | found | state |
+|---|---|---|
+| room, keys, screen | night room as bright as day | mended (chat 3), looked at moving: fine |
+| room, keys | a black wedge over things right in front of the lit screen | mended in the places file: the light now starts at the desk top and is as wide as the desk (chat 3 had called it "not a fault"; it was one) |
+| ambulance, bay, alone | a lone pink ball; legs over the blanket | mended (chat 3), looked at moving: gone |
+| boat, crew | one pose for four | mended: one wipes spray, one shades his eyes, two hold the rail, one points; the camera takes in all four |
+| crew | nobody grips the rail | mended |
+| boat | spray like pebbles; sits level | mended in the tool (places_sea): torn flecks without a pen line; bow up 3 degrees under way |
+| dinghy | eyes at us or at the sky | mended in the tool (film_plan.frame): a feeling's own glance no longer overrides a written `looks` |
+| dinghy | far water "over" the legs | false alarm, mended in the tool (film_plan, cover.py): a boat with people aboard was unknown to the check, and equal colours fooled it |
+| ambulance | param does not tend him | mended: both hands busy till her line, then folded |
+| doors | through the door leaves; nobody pushes | mended in the tool (film_plan): a hand on a rail stays there while he walks, and `by TIME` is now kept exactly, so all four go at the trolley's pace |
+| doors | the open doorway called a wall | mended in the tool (places_medical.swing_doors, world._in_hole) |
+| keys | hands hover, no jab | mended in the tool: `types: hard` |
+| keys | the screen's light "passes through" his hand | mended in the tool (cover.piece): a light over the whole picture tints what was recorded, so people in a dark room are really checked now |
+| bay, doctor | doctor's body in nursea's forearm | mended: she stands 12 cm further back |
+| doctor | nods barely seen, they leave one by one | mended: each nods twice, they go close behind each other |
+| screen | badge slides, poppy hidden | not a fault: looked at 33 to 35 s, the arm turns and the badge goes with it |
+| drawing time | a close-up of hands drew his giant head out of the picture: 50 s and 5 GB a drawing | mended in the tools (blocks_flat._head, blocks_side): 9 s |
+| not faults | "nobody left at the end of the topple", A&E doors open and out of sight, his badge (his own design), AMBULANCE going out of frame as we push in | left |
 
 ## Sam's order (24 Dec, his words)
 "Treat this content as brand new and rebuild the film from beginning to Final using all the tools kits and processes we use now. The test is to see what you produce with our improved project. Do not contact me or halt for any reason until you have a final film. This means it must be produced within eight chats. You will be permitted three rounds of animatics, review and critique before the final."
@@ -55,32 +96,32 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
 |---|------|------|
-| 1 | His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow |  |
-| 2 | On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands |  |
-| 3 | Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second |  |
-| 4 | He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken) |  |
-| 5 | Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in |  |
-| 6 | The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge |  |
-| 7 | The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious |  |
-| 8 | The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere |  |
-| 9 | The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke |  |
-| 10 | A crew member reaches out a hand |  |
-| 11 | His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now |  |
-| 12 | In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk |  |
-| 13 | Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached |  |
-| 14 | A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement |  |
-| 15 | The ambulance: green and yellow checks and the word AMBULANCE |  |
-| 16 | He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign |  |
-| 17 | They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods |  |
-| 18 | Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting |  |
-| 19 | The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together |  |
-| 20 | The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally' |  |
-| 21 | Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away |  |
-| 22 | No gore, no death, nothing frightening |  |
-| 23 | Everyone has legs and feet; every background person has a clear action; props at real size |  |
-| 24 | Everything that matters inside the safe area (x 60-900, y 310-1500) |  |
-| 25 | No single shot longer than about 6-8 seconds, except the doctor's speech |  |
-| 26 | Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds |  |
+| 1 | His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow | yes: room |
+| 2 | On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands | yes: room |
+| 3 | Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second | yes: room; line at 0.3 s |
+| 4 | He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken) | yes: room, nearer, screen |
+| 5 | Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in | yes: keys, 8.3 s |
+| 6 | The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge | yes: people file |
+| 7 | The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious | yes: boat, crew |
+| 8 | The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere | yes: boat |
+| 9 | The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke | yes: dinghy: twelve people |
+| 10 | A crew member reaches out a hand | yes: dinghy, 21 s |
+| 11 | His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now | yes: screen |
+| 12 | In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk | yes: screen, 33-37 s |
+| 13 | Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached | yes: ambulance |
+| 14 | A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement | yes: ambulance, 40 s |
+| 15 | The ambulance: green and yellow checks and the word AMBULANCE | yes: ambulance |
+| 16 | He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign | yes: doors |
+| 17 | They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods | yes: bay |
+| 18 | Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting | yes: doctor |
+| 19 | The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together | yes: alone |
+| 20 | The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally' | yes: subtitles |
+| 21 | Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away | yes: faces calm |
+| 22 | No gore, no death, nothing frightening | yes: yes |
+| 23 | Everyone has legs and feet; every background person has a clear action; props at real size | yes: seen on every sheet |
+| 24 | Everything that matters inside the safe area (x 60-900, y 310-1500) | yes: checker |
+| 25 | No single shot longer than about 6-8 seconds, except the doctor's speech | yes: room 8.3, dinghy 8.6, screen 12.7 s: the push and the topple are one shot in the script |
+| 26 | Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds | yes: 26 made sounds |
 
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
@@ -100,6 +141,9 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
+| clipping | patriot's right forearm and the near can, 8.75 s, 3 cm | he is hitting it: that is the shot | yes, 25 Dec, frames 8.4-8.9 s |
+| clipping | param's left arm and the wall beside the doors, 43.75 s, 5 cm | he walks through the opening; nothing shows on the picture | yes, 25 Dec, frames 42.7-45.2 s |
+| clipping | far water over dinh's legs, 17.00 s, 75 dots | a sliver between two boats at the first frame of the shot | yes, 25 Dec, 17-18 s |
 
 ## Notes
 Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.

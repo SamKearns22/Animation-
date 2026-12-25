@@ -26,7 +26,7 @@ DOORS = [
     ('People (flat, the house style)', [
         ('put somebody in a picture', 'blocks_people'), ('how a flat person is drawn', 'blocks_flat'), ('faces', 'blocks_face'), ('talking lips', 'blocks_speech'),
         ('clothes', 'blocks_wear'), ('invented people', 'blocks_folk'), ('crowds', 'blocks_crowd'), ('seats and benches', 'blocks_seats')]),
-    ('Movement', [('recorded moves', 'blocks_moves'), ('falls, rolls, running', 'blocks_acts'), ('sitting, standing about, holding', 'blocks_poses'), ('dancing', 'blocks_dance'),
+    ('Movement', [('recorded moves', 'blocks_moves'), ('falling over', 'blocks_falls'), ('getting down and up, climbing, running', 'blocks_acts'), ('sitting, standing about, holding', 'blocks_poses'), ('dancing', 'blocks_dance'),
                   ('fights', 'blocks_bouts'), ('cloth in the hands', 'blocks_fabric')]),
     ('Places and things', [('a place from a few plain lines', 'places'), ('a room built in 3D', 'sets'), ('the House of Commons', 'commons_set'), ('a new prop, from its photo', 'propsheet'), ('how big things are', 'sizes')]),
     ('Clipping', [('who is in front (and nearest shows by itself)', 'cover'), ('what goes into what, in metres', 'world'), ('a flat person as distances and solids', 'flatsolid'),

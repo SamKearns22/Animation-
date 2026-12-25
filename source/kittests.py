@@ -4,7 +4,6 @@ caught anything for the last 10 films ... only keep what creates quality, econom
 are in git before 24 Dec. A new one only on Sam's Y, and it goes again if ten films pass without a catch.
 
 MAP
-  crowd_mix_sits_on_the_bench()
   dearest_things_named()
   knee_one_shape()
   main() ........... python3 source/kittests.py [WORD] [--stale] [--names a,b]
@@ -34,7 +33,6 @@ are in git before 24 Dec. A new one only on Sam's Y, and it goes again if ten fi
 
 MAP
   body_check_back_view()
-  crowd_mix_sits_on_the_bench()
   dearest_things_named()
   knee_one_shape()
   main() ........... python3 source/kittests.py [WORD] [--stale] [--names a,b]
@@ -142,45 +140,6 @@ def dearest_things_named():
     if not any('gun' in m or 'fires' in m for m in maybe):
         out.append('the gun note Sam gave before (the gun not pointing at the target) is not flagged as a possible repeat')
     return not out, '; '.join(out) or 'every dollar named; five dearest ranked; Sam\'s notes counted, repeats flagged'
-
-
-@test
-def crowd_mix_sits_on_the_bench():
-    """Sam's Y, 20 Dec (build chat 15, the crowd mix): every pose of commons_crowd.MIX (upright, legs crossed, leaning
-    back, arms folded, chin on hand, reading) passes the sitting kit's checks on the bench at the room's size (hips
-    on the cushion, feet on the platform, nothing through the seat or the other leg, a back leaning on the bench's
-    back), for men and women of the crowd; about a third read; the heads turn no more than TURN_MAX; the PM at the
-    box is drawn at the room's size (CS.PEOPLE), as the MPs."""
-    import commons_crowd as C
-    import commons_box as K
-    import commons_set as CS
-    import people
-    import sitting as ST
-    mps = people.crowds('commons')['mps']
-    bad = []
-    for i in range(6):
-        sp = people.crowd_person(mps, i)
-        f = sp.get('height', 1.75) / 1.75 * CS.PEOPLE
-        for name, _ in C.MIX:
-            bad += [f'MP {i} {name}: {x}' for x in ST.check_frame(C.seated_pose(sp, f, name), 0.0, name)]
-    n = 600
-    reading = sum('reading' in C.pose_for(i) for i in range(n)) / n
-    if not 0.28 <= reading <= 0.38:
-        bad.append(f'{reading:.0%} reading (about a third)')
-    turn = max(abs(C.head_turn(x, z, 90.0, C.SPEAKER) - 90.0) for x in (-4.0, -2.0) for z in (-12.0, 0.0, 12.0))
-    if turn > C.TURN_MAX + 1e-6:
-        bad.append(f'a head turned {turn:.0f} degrees')
-    sp, cm = K._pm(), K.cam()
-    room = K.place(sp, cm)[2]
-    keep, CS.PEOPLE = CS.PEOPLE, 1.0
-    try:
-        kit = K.place(sp, cm)[2]
-    finally:
-        CS.PEOPLE = keep
-    if abs(room / kit - CS.PEOPLE) > 0.03:
-        bad.append(f'the PM drawn at {room / kit:.2f} of the kit size (the room: {CS.PEOPLE})')
-    return not bad, '; '.join(bad[:4]) or (f'{len(C.MIX)} poses x 6 MPs pass; {reading:.0%} reading; the PM at '
-                                           f'{room / kit:.2f} of the kit size')
 
 
 @test
