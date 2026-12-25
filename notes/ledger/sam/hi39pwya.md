@@ -6,3 +6,6 @@ Yes better but I only want to see the pointing finger.
 ### 2026-12-25T16:34:08
 Single finger as a circle pointing towards camera
 
+### 2026-12-25T17:30:42
+Y that will do for now
+
