@@ -7,77 +7,81 @@
    "chat": "e1970b9f",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.35,
+   "cost": 2.62,
    "src": "estimate",
    "sid": "session_01J1JB7XyXabXWXJQBHb6m4X",
    "effort": "high",
-   "steps": 42,
-   "hist_k": 302,
+   "steps": 61,
+   "hist_k": 382,
    "kinds": {
-    "tool search": 32.3,
-    "whole-file .py read": 0.6,
-    "page.py": 1.0,
-    "renders": 5.7,
-    "pictures": 12.1,
-    "reading chat records": 0.7,
-    "reading guides": 1.3,
+    "tool search": 21.9,
+    "whole-file .py read": 0.3,
+    "page.py": 0.6,
+    "renders": 4.8,
+    "pictures": 10.8,
+    "reading chat records": 0.4,
+    "reading guides": 0.8,
     "app tools (chats, files sent)": 0.3,
-    "Claude's words (thinking and writing)": 37.3,
-    "start-up reading": 7.6,
-    "messages and reminders": 1.1
+    "small shell commands (listing, moving, copying)": 0.3,
+    "Claude's words (thinking and writing)": 29.6,
+    "memory lapses (re-paying for the whole chat after a gap)": 23.4,
+    "start-up reading": 5.3,
+    "messages and reminders": 1.5
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 41,
+    "tool search": 47,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
-    "renders": 11,
-    "pictures": 25,
-    "other": 7
+    "renders": 17,
+    "pictures": 38,
+    "other": 11
    },
    "split": {
-    "usd": 4.9556,
-    "total": 4.9556,
+    "usd": 9.5869,
+    "total": 9.5869,
     "floor_k": 35,
     "blocks": {
-     "new writes": 43.1,
-     "carried history": 27.2,
-     "Claude's words": 22.4,
-     "start-up floor": 7.3
+     "new writes": 51.9,
+     "carried history": 25.6,
+     "Claude's words": 17.4,
+     "start-up floor": 5.2
     },
     "origins": {
-     "result: tool search": 41.0,
-     "Claude's words": 35.8,
-     "result: pictures": 9.5,
-     "start-up floor": 7.3,
-     "result: other": 2.6,
+     "Claude's words": 29.3,
+     "result: tool search": 27.5,
+     "cache re-write": 23.1,
+     "result: pictures": 9.7,
+     "start-up floor": 5.2,
+     "result: other": 1.7,
+     "messages and reminders": 1.5,
      "result: renders": 1.3,
-     "messages and reminders": 1.1,
-     "result: page.py": 1.0,
-     "result: whole-file .py read": 0.3
+     "result: page.py": 0.6,
+     "result: whole-file .py read": 0.2
     },
     "named": {
-     "reading kit code": 36.1,
-     "writing code": 15.2,
-     "thinking": 14.3,
-     "looking at pictures": 9.5,
-     "start-up reading (rules, tools, first files)": 7.3,
-     "commands": 4.2,
-     "reading notes": 2.4,
-     "running checks and tools": 2.2,
-     "start-up and handover tools": 2.1,
-     "reading guides": 1.7,
-     "writing notes": 1.1,
-     "reading chat records": 0.8,
-     "renders": 0.8,
+     "reading kit code": 23.5,
+     "memory lapses (re-paying for the whole chat)": 23.1,
+     "writing code": 12.7,
+     "thinking": 11.9,
+     "looking at pictures": 9.7,
+     "start-up reading (rules, tools, first files)": 5.2,
+     "commands": 2.8,
+     "running checks and tools": 2.0,
+     "reading notes": 1.8,
+     "start-up and handover tools": 1.4,
+     "reading guides": 1.1,
+     "writing notes": 1.0,
+     "renders": 0.9,
+     "the app's notices and reminders": 0.9,
      "messages to Sam": 0.7,
-     "the app's notices and reminders": 0.7,
-     "our hooks (start-up, checks after each step)": 0.4,
-     "helper and chat prompts": 0.3,
+     "reading chat records": 0.6,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "helper and chat prompts": 0.1,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -90,85 +94,85 @@
      [
       "source/blocks_flat.py",
       29.1,
-      0.4243
+      0.5348
      ],
      [
       "source/blocks_face.py",
       8.2,
-      0.123
+      0.1541
      ],
      [
       "source/blocks_uniforms.py",
       4.3,
-      0.0601
+      0.0764
      ],
      [
       "source/blocks_people.py",
       3.7,
-      0.0545
+      0.0684
      ],
      [
       "source/blocks_side.py",
       2.8,
-      0.0403
+      0.0508
      ],
      [
       "guides/satire.md",
       2.0,
-      0.0315
+      0.0392
      ],
      [
       "guides/pose-kits.md",
       2.0,
-      0.0315
+      0.0392
      ],
      [
       "/home/user/Animation-/references/christmas-preach/queue-patriot-christmas-1.jpg",
       1.6,
-      0.025
+      0.031
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0243
+      0.0304
      ],
      [
       "/tmp/ti/base.jpg",
       1.6,
-      0.0234
+      0.0294
      ],
      [
       "notes/head-shake-job.md",
       1.5,
-      0.0232
+      0.0289
      ],
      [
       "guides/figure-rig.md",
       1.2,
-      0.0186
+      0.0231
      ],
      [
       "notes/turned-in-job.md",
       1.1,
-      0.0173
+      0.0214
      ],
      [
       "story/christmas_preach-people.txt",
       0.8,
-      0.0115
+      0.0144
      ],
      [
       "/home/user/Animation-/references/christmas-preach/queue-patriot-christmas-2.jpg",
       0.2,
-      0.0027
+      0.0034
      ],
      [
       "/home/user/Animation-/references/faces/charles/06-turned-purewow.jpg",
       0.2,
-      0.0027
+      0.0033
      ]
     ],
-    "base_pct": 5.8
+    "base_pct": 4.4
    },
    "search": {
     "show": 0,
@@ -178,10 +182,10 @@
     "other": {
      "shared:handover.py": 2,
      "shared:film_plan.py": 4,
-     "film notes": 4,
-     "shared:blocks_face.py": 7,
-     "shared:blocks_flat.py": 12,
-     "other": 4,
+     "film notes": 6,
+     "shared:blocks_face.py": 8,
+     "shared:blocks_flat.py": 14,
+     "other": 5,
      "shared:blocks_body.py": 1,
      "shared:blocks_side.py": 2,
      "shared:blocks_poses.py": 1,
@@ -560,10 +564,64 @@
       "s cape, three politicians. Not tried: children, held things, skirts.\\n  - `kitte",
       "",
       487
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status -s | head; git diff --stat | tail -4; git a",
+      "",
+      229
+     ],
+     [
+      87,
+      "other",
+      "film notes",
+      "notes/turned-in-job.md",
+      "cd /home/user/Animation-; git status -s | head -3; git fetch -q origin claude/cr",
+      "",
+      1075
+     ],
+     [
+      95,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "turned",
+      "",
+      9710
+     ],
+     [
+      100,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py notes/shoulder*.md",
+      "turned in\\|turned-in",
+      "",
+      3962
+     ],
+     [
+      107,
+      "other",
+      "shared:blocks_face.py",
+      "/home/user/Animation-/notes/learn/turned-in/turned-in-2.jpg /home/user/Animation",
+      ",",
+      "",
+      585
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/learn/turned-in/turned-in-2.jpg notes/turned-in-job.md notes/learn/turned-",
+      "cd /home/user/Animation-; sed -i \"s/else .02 if v=='left' else 0),h/else -.055 i",
+      "",
+      182
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1
   }
  ],
  "checks": {}
