@@ -24,7 +24,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | In a plan: somebody laid on a trolley or aboard a boat, a thing of the set that rolls along, doors that swing | `source/film_plan.py` (`rides:`, `rolls:`, `changes:` in its MAP) | |
 | Shopping-centre Santa's grotto: two floors of lit shops, hut, stage, throne that rocks, trees, presents, fence, ropes | `source/places_grotto.py` | `story/patriot-christmas-places.txt`; draft |
 | Any room as a true box for turned cameras; a plain solid (a shelf, a step) | `source/places_rooms.py` (`plan_room`, `solid`) | |
-| House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; its people: `source/commons_flat.py`, `source/commons_scene.py`, `source/commons_crowd.py`; its checks and practice: `source/hand_jumps.py`, `source/commons_compare.py`, `source/commons_box.py`, `source/commons_pmq.py` |
+| House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; any film names it as a place, full House and twelve cameras with it: `source/places_chamber.py` (`ready: house of commons`); the test scene: `story/commons-plan.txt` |
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
 
@@ -125,7 +125,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | the OLD solid people: Moves written as lines | `source/acting.py`, `source/perform.py`, `source/filmkit.py` |
 | the OLD solid people: Cast sheets, tests of a head moving | `source/castsheet.py`, `source/headtest.py`, `source/sheet.py`, `source/handcheck.py` |
 | the OLD solid people: Everyone breathes and blinks; 3D sets' places read for clipping | `source/alive.py`, `source/placed.py` |
-| the OLD solid people: The House of Commons's own people | `source/commons_cast.py`, `source/burnham.py` |
+| the OLD solid people: Burnham | `source/burnham.py` |
 
 ## Things in finished films (for reference: draw them new, flat, in the kit)
 Their code left the project on 24 Dec; its history keeps it: `git fetch -q --depth 1 origin aced89d84addd95bcaa37dcdb91668bd2175232a && git show aced89d8:store/source/NAME.py`. A finished film is drawn again only from its saved copy
