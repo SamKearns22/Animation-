@@ -1146,9 +1146,9 @@ def cover_faults(film, times, pool=True):
     import clipcheck as C
     args = [(film.__name__, t) for t in times]
     if pool and len(args) > 4:
-        from multiprocessing import Pool
-        with Pool(_checkers()) as p:
-            res = p.map(_one_kept, args, chunksize=2)
+        import film_engine
+        with film_engine.Helpers(_checkers()) as p:
+            res = list(p.map(_one_kept, args, chunksize=2))
     else:
         res = [_one_kept(a) for a in args]
     seen, out, blind, recorded = {}, [], {}, 0

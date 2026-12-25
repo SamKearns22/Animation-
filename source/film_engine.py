@@ -322,6 +322,33 @@ def stamp(im, t, shot):
     return im
 
 
+class Helpers:
+    """The render's helpers (one process a core). map(work, todo): every answer, in order. When one is killed (the machine out of memory, 25 Dec: the Commons render waited for ever, a Pool never notices)
+    it stops at once and says so; whatever ends the block early, no helper is left running."""
+    def __init__(self, n=None):
+        self.n = n or os.cpu_count()
+
+    def __enter__(self):
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+        self.ex = ProcessPoolExecutor(self.n, mp_context=mp.get_context('fork'))
+        return self
+
+    def map(self, work, todo, chunksize=1):
+        from concurrent.futures.process import BrokenProcessPool
+        try:
+            yield from self.ex.map(work, todo, chunksize=chunksize)
+        except BrokenProcessPool:
+            raise RuntimeError('STOPPED: one of the helpers was killed (most often the machine ran out of memory). The pictures already drawn are kept: '
+                               'start the same render again and it carries on from them') from None
+
+    def __exit__(self, kind, *_):
+        if kind:
+            for p in list((self.ex._processes or {}).values()):
+                p.terminate()
+        self.ex.shutdown(cancel_futures=bool(kind))
+
+
 # BUILT-IN 59 | An animatic is one command: it checks while it draws and hands the advice over with the clip. | test: none
 # BUILT-IN 47 | A small fix is spliced into a finished film; a full redraw needs your Y. | test: none named
 # BUILT-IN 29 | Every review copy shows the film time and shot in a corner. | test: none named
@@ -352,7 +379,6 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         __import__('override').refuse(f'render REFUSED (rule 47): {film} already has a final ({done}). Redraw only the seconds that changed '
                  f'(final OUT --span T0 T1 --nostamp) and splice them in; a full redraw needs Sam\'s Y (--full-ok)')
     import imageio_ffmpeg
-    from multiprocessing import Pool
     cache = os.path.join(os.environ.get('FILM_CACHE', os.path.expanduser('~/.cache/filmcache')),
                          f'{name}-{size[0]}x{size[1]}-ss{ss}')
     os.makedirs(cache, exist_ok=True)
@@ -427,7 +453,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     fine, t_start = Q.people(True) if review else None, time.time()
     fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
     if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):
-        with Pool(os.cpu_count()) as pool:        # 24 Dec: which shots did the change of code really change?
+        with Helpers() as pool:        # 24 Dec: which shots did the change of code really change?
             same, tried, todo = Q.sort_out([i for i in range(first, n) if i not in lost], shot_of, fps, cache, code, pool)
         if tried:
             print(f'what changed: {tried} pictures drawn again to compare; {same} more come out the same and are kept; to draw: '
@@ -442,8 +468,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                           *(['-r', str(fps * hold)] if hold > 1 else []), '-c:v', 'libx264', '-crf', str(crf), '-preset', preset, '-pix_fmt', 'yuv420p', '-c:a', 'aac',
                           '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     try:
-        with Pool(os.cpu_count()) as pool:
-            for k, fr in enumerate(pool.imap(_frame, [(i, reuse and i not in redo_set) for i in range(first, n)], chunksize=2)):
+        with Helpers() as pool:
+            for k, fr in enumerate(pool.map(_frame, [(i, reuse and i not in redo_set) for i in range(first, n)], chunksize=2)):
                 p.stdin.write(fr)
                 if k % 48 == 0:
                     print(f'frame {k}/{n - first}', flush=True)
