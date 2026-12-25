@@ -1,5 +1,5 @@
 # Christmas Preach: the shot plan (every word: top of source/film_plan.py). Agreed beat sheet: notes/christmas-preach-beats.md.
-# K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F, G, H the servants (H is taken). People: story/christmas_preach-people.txt; places and views: story/christmas_preach-places.txt.
+# K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F the gentle servant, G the frightened one, H the strongest, pulling hardest: he is taken. People: story/christmas_preach-people.txt; places and views: story/christmas_preach-places.txt.
 # `takes` are guesses at a slow royal pace until Sam's six recordings are in. Marks (metres) wait for the places chat; the ropes, the creature, the hole and the magic wait for the Arceus practice (notes/arceus-practice-job.md, "For the film").
 
 line 1 K: Good afternoon and a very Merry Christmas. | at 0.6, takes 3.4
@@ -29,8 +29,9 @@ C shakes: at "not even"
 C face: apologetic
 W face: defeated
 M face: defeated
+# P, Q, R restless and shuffling, each at their own pace (Sam, 25 Dec)
 P face: exasperated from "boosters"
-Q face: defeated from "expansions"
+Q face: irritated
 R face: bored
 
 ## shot 4 (the hall, chest up): to line 5 -0.15

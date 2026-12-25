@@ -10,6 +10,7 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Jobs under way
 
+- **Christmas Preach's King, clothes and places** (Sam's Y, 25 Dec): two chats STARTED 25 Dec; do not open them again. notes/christmas-preach-king.md, notes/christmas-preach-places.md.
 - **Arceus practice clip** (Sam's Y, 25 Dec, for Christmas Preach): STARTED 25 Dec, its own chat; do not open it again. The creature, three people on ropes, one pulled into a black hole, in grey. notes/arceus-practice-job.md.
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
 - **House of Commons** (Sam, 18 Dec): test scene v7 passed, 25 Dec ("Y ... Otherwise good"). The middle of the room was too wide (4.70 m between the benches; the real one 3.96): put right, animatic v8 passed 25 Dec ("a lot better");
