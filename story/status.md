@@ -15,7 +15,7 @@ Next: on his Y, the final from the branch **claude/dumbsday-v2-beards** (made fr
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
-- **A flat head shake for "no"** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. notes/head-shake-job.md.
+- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec;
 
 ## Waiting for Sam to say go
 
