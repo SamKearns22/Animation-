@@ -2,17 +2,25 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 99 (clipping check clean before the film is sent), 59 (every line answered in the notes), 105 (look over the whole range), "Renders must report"
-- **Chat count: chat 5 of 8. Animatic rounds used: 3 of 3: no more rounds.**
-- **Done (chats 1-4):** brief, beat sheet, references, all 22 people, all places, the whole plan (12 shots, 64.5 s) and its 26 made sounds, animatics 1 and 2 with their critiques and mends.
-- **Done (chat 5, 25 Dec):** animatic 3 drawn, looked at whole, critique round 3 and a stranger's look; its real faults mended, seen moving, and the whole drawn again with them in: animations/drafts/patriots-2-new-animatic.mp4. No fault is open; what the clipping check still says is in Exceptions, row by row.
-- **Next:** (Final, Opus, high) chat 6: the final render: `python3 source/patriots_2_new_sound.py`, then `nohup python3 source/patriots_2_new.py final source/data/patriots-2-new-final.mp4` (full size), progress at 25, 50 and 75% in its own log; the clipping check may say nothing but rows of Exceptions; `finish.py` into animations/patriots-2-new-vertical.mp4; watch it whole at full size; then, and only then, the one message to Sam with the film. Chats 7-8 in hand.
-- **Needs Sam:** nothing, and never ask before the final
-- **Read:** guides/fix-pack.md; here: Sam's order, Animatic 3: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
-- **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing.
+- **THE FILM IS FINISHED (chat 6, 25 Dec) and sent to Sam:** animations/patriots-2-new-vertical.mp4, 58.7 s, 1080 x 1920, 12 shots. His old film, animations/the-patriots-2-vertical.mp4, is untouched.
+- **Chat count: chat 6 of 8. Animatic rounds used: 3 of 3.** Chats 7 and 8 not needed.
+- **Checks at the end:** the clipping check says 6 lines, all rows of Exceptions; the film's own checks are answered under "Final: what was found".
+- **Next:** nothing until Sam has seen it. If he sends notes: a fix chat (Opus, high), guides/fix-pack.md, `--redo SHOT` for what changes, then finish.py.
+- **Needs Sam:** his notes, or his word that it is done; the Hook Text is his to give (never suggest one).
+- **Read:** guides/fix-pack.md; here: Final: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
+- **Lost / Added:** Lost the script's title card (his newer rule); Added nothing.
 - **Open rule requests:** none
-- **For Claude:** at most 3 drawing helpers at once and one heavy job at a time (2 to 3.5 GB each; more were killed). Stop a job by its number, never by a word in its name (that stopped my own shell). A setting (hands, arms, looks) carries on into the next shot until it is reset there. Kittest knee_one_shape fails on the main line too (Kemi's knee in the 3D sitting body, not used here): not this film's. If usage runs out it comes back at 4:01am UK time: carry on.
-- **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted).
+- **For Claude:** the kept pictures of the final are only on chat 6's machine (574 MB, too big to keep online): a full redraw takes about an hour. Full size, a drawing helper grows from 2 to 4.7 GB in half an hour: use 3 (a folder on PYTHONPATH with a sitecustomize.py saying `import os; os.cpu_count = lambda: 3`) and start the same render again halfway: drawn pictures are kept.
+- **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted); claude/patriots-2-new-chat5 holds one log file only.
+
+## Final: what was found, and how each was mended (chat 6, 25 Dec; watched whole as frames over time, small and full size)
+| shot | found | state |
+|---|---|---|
+| dinghy | getting up, the woman jumps 35 cm sideways in one picture (20.25 s; the film's own check said so and nobody had answered it) | mended in the tool: side on, whoever gets up brings the feet back under them first and ends where they stand (film_plan, PO.rise room) |
+| bay, alone | the drip bag hangs clear of its hook and its tube ends in mid-air | mended in the tool: the bag has a loop on the hook, its line goes into the pump and on to him (`line X Z D`) |
+| ambulance, bay, alone | the mask's tube and the wall's oxygen tube end beside each other, not joined; in the ambulance the far end stops on the mattress | mended in the tool: one tube with a joint; in the ambulance it ends on the oxygen panel |
+| cuts at 8.25, 10.67, 16.58, 42.42, 48.83 s | "the sound leaps up 12 to 39 dB" | meant: each cut comes in a pause between words, and the brief puts a sound or a line there (keys, engine and wave slap, wave slap, doors, the doctor) |
+| dinghy, ambulance, bay, doctor | "passes through" and "resting hand" lines, 1 to 8 cm | looked at full size: a mother's hand on her boy is meant; the rest are people standing shoulder to shoulder, the meeting hidden behind the bed or behind an arm |
 
 ## Animatic 3: what was found, and how each was mended (chat 5, 25 Dec: the last round; my own look, the clipping check, critique round 3, a stranger's look)
 | shot | found | state |
