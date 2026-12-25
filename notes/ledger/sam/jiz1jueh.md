@@ -58,3 +58,6 @@ Y to plan
 ### 2026-12-25T13:40:26
 I'm sorry, I can't see what I'm being asked to choose from. Post here
 
+### 2026-12-25T13:41:16
+I can settle this. I want the shot from the side of the queue, counter at the end to the left, everyone turned slightly inwards rather than all pointing to the side, just like the queue in Patriot Christmas.
+
