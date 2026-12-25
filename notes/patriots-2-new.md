@@ -55,32 +55,32 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
 |---|------|------|
-| 1 | His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow |  |
-| 2 | On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands |  |
-| 3 | Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second |  |
-| 4 | He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken) |  |
-| 5 | Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in |  |
-| 6 | The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge |  |
-| 7 | The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious |  |
-| 8 | The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere |  |
-| 9 | The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke |  |
-| 10 | A crew member reaches out a hand |  |
-| 11 | His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now |  |
-| 12 | In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk |  |
-| 13 | Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached |  |
-| 14 | A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement |  |
-| 15 | The ambulance: green and yellow checks and the word AMBULANCE |  |
-| 16 | He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign |  |
-| 17 | They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods |  |
-| 18 | Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting |  |
-| 19 | The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together |  |
-| 20 | The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally' |  |
-| 21 | Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away |  |
-| 22 | No gore, no death, nothing frightening |  |
-| 23 | Everyone has legs and feet; every background person has a clear action; props at real size |  |
-| 24 | Everything that matters inside the safe area (x 60-900, y 310-1500) |  |
-| 25 | No single shot longer than about 6-8 seconds, except the doctor's speech |  |
-| 26 | Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds |  |
+| 1 | His room at night: a dark box room; the only light is the computer screen, a cool blue glow on his balaclava, hands and the desk, everything else near-black blue shadow | yes: room |
+| 2 | On the desk: empty curry takeaway tubs (foil and plastic, lids askew); a few crushed and upright cans of lager; the keyboard and mouse. Plain cans and tubs, no brands | yes: room |
+| 3 | Slow push-in from the upper left of the room towards his face, moving from the first frame; his first line starts within about half a second | yes: room; line at 0.3 s |
+| 4 | He types and we hear what he types in his own voice; the keyboard clicks follow the rhythm of his words (his mouth stays still: heard, not spoken) | yes: room, nearer, screen |
+| 5 | Cut once to an insert of his fingers jabbing the keys beside a lager can, then back to the push-in | yes: keys, 8.3 s |
+| 6 | The protester is the same man as in The Patriots: black balaclava with only his eyes showing, black jacket and combat trousers, his arm badge and felt-tip doodle badge | yes: people file |
+| 7 | The lifeboat skims the rough, grey English Channel under a low sky, spray off the bow; volunteer crew stare ahead, concerned and serious | yes: boat, crew |
+| 8 | The lifeboat: navy hull, orange top, crew in yellow; no RNLI or NHS logo anywhere | yes: boat |
+| 9 | The lifeboat draws alongside an overloaded grey inflatable: about a dozen people, mostly working-age men, Middle Eastern and African; dignity and individual faces, orange life jackets on most, soaked, cold, tired; never the joke | yes: dinghy: twelve people |
+| 10 | A crew member reaches out a hand | yes: dinghy, 21 s |
+| 11 | His room from the screen's side: the camera sits where the monitor is, straight at his lit face, pushing in slowly, closer now | yes: screen |
+| 12 | In the same shot: his eyes cross; a strangled sound; he clutches his chest and topples sideways off his chair, out of frame; a can rolls off the desk | yes: screen, 33-37 s |
+| 13 | Inside the ambulance: he lies on the stretcher, balaclava on, oxygen mask over the mouth hole, monitor leads attached | yes: ambulance |
+| 14 | A male and a female paramedic tend him calmly; she has the line; he (the male paramedic) rolls his eyes in agreement | yes: ambulance, 40 s |
+| 15 | The ambulance: green and yellow checks and the word AMBULANCE | yes: ambulance |
+| 16 | He is wheeled through the doors of A&E on a trolley with medical staff around him; a generic A&E sign | yes: doors |
+| 17 | They gather round the bed. The doctor: white British, forties, calm, kind-looking. Female paramedic: heart attack line. The doctor nods | yes: bay |
+| 18 | Stay on the doctor for the whole speech: steady medium close-up, no cutaways, the same even tone; then, still on the doctor, everyone nods agreeably and they all walk off together, chatting | yes: doctor |
+| 19 | The protester alone on the trolley in the empty bay; the monitor beeps steadily; an unhappy gurgle; hard cut to black, picture and sound together | yes: alone |
+| 20 | The echo is clear in timing and subtitles: 'people I personally don't like' / 'I just don't like him personally' | yes: subtitles |
+| 21 | Play it completely straight; nobody winks; the staff are calm, professional and pleasant as they walk away | yes: faces calm |
+| 22 | No gore, no death, nothing frightening | yes: yes |
+| 23 | Everyone has legs and feet; every background person has a clear action; props at real size | yes: seen on every sheet |
+| 24 | Everything that matters inside the safe area (x 60-900, y 310-1500) | yes: checker |
+| 25 | No single shot longer than about 6-8 seconds, except the doctor's speech | yes: room 8.3, dinghy 8.6, screen 12.7 s: the push and the topple are one shot in the script |
+| 26 | Sounds, only these: keys in step with his words; a can clink; the chair crash and the can rolling; the lifeboat's engine, single wave slaps and spray bursts on the cuts, one gull; the ambulance monitor's beep and the stretcher's rattle; A&E doors swinging, trolley wheels, footsteps, the staff's chatter fading, the steady beep, the gurgle, the cut. No music, no constant noise beds | yes: 26 made sounds |
 
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |

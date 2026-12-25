@@ -488,7 +488,7 @@ class Piece:
         if 'box' in self.kind:                       # a kind that knows its own drawn extent (local units)
             bx0, by0, bx1, by1 = self.kind['box'](self.args)
             return (self.ox + bx0 * self.k, self.oy + by0 * self.k, self.ox + bx1 * self.k, self.oy + by1 * self.k)
-        if self.turned and min(self.cam_d(x, self.d0) for x in (self.x0, self.x1)) < .05:      # level with the lens or behind it (the front wall of a ready room): not in the picture
+        if self.d0 < .05 or self.turned and min(self.cam_d(x, self.d0) for x in (self.x0, self.x1)) < .05:      # level with the lens or behind it (the front wall of a ready room): not in the picture
             return None
         a, b = self.L.p(self.x0, self.d0, self.z1), self.L.p(self.x1, self.d0, self.z0)
         return (a[0], a[1], b[0], b[1])
