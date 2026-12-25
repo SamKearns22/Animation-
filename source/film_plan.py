@@ -30,7 +30,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
-    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
+    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front, and side on with `turns: in`; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
@@ -1562,8 +1562,8 @@ class Film:
             for w in s['people']:
                 for k in self.K[w]['shakes']:
                     if s['t0'] <= k['t0'] < s['t1'] and self.mark(w, k['t0']):
-                        v = next((q['view'] for q in self.state(k['t0'] + .25)['people'] if q['who'] == w), 'front')
-                        if v != 'front':
+                        v, in_ = next(((q['view'], (q.get('f') or {}).get('head_in')) for q in self.state(k['t0'] + .25)['people'] if q['who'] == w), ('front', 0))
+                        if v != 'front' and not in_:                                        # (`turns: in`: his face is towards us, and it shows)
                             out.append(f'line {k["n"]}: shot {s["name"]}: {w} shakes their head ' + ('with their back to us: it hardly shows' if v == 'back' else 'side on: nothing would move') + ' (it reads from the front: `faces us`)')
             for a, w in enumerate(s['people']):
                 for v in s['people'][a + 1:]:
