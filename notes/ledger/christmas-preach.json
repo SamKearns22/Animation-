@@ -6603,6 +6603,456 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "3acaed22",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.97,
+   "src": "estimate",
+   "sid": "session_01J1JB7WuKYLkH12TBLYyN2X",
+   "effort": "high",
+   "steps": 26,
+   "hist_k": 230,
+   "kinds": {
+    "film-file search": 8.2,
+    "tool search": 33.3,
+    "whole-file .py read": 7.6,
+    "page.py": 0.6,
+    "renders": 4.8,
+    "pictures": 0.6,
+    "reading chat records": 0.9,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 37.2,
+    "start-up reading": 5.5,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 7,
+    "tool search": 24,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 1,
+    "other": 4
+   },
+   "split": {
+    "usd": 3.5637,
+    "total": 3.5637,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 43.9,
+     "Claude's words": 31.8,
+     "carried history": 17.3,
+     "start-up floor": 7.1
+    },
+    "origins": {
+     "Claude's words": 48.3,
+     "result: tool search": 28.2,
+     "result: film-file search": 8.7,
+     "start-up floor": 7.1,
+     "result: whole-file .py read": 2.2,
+     "result: renders": 1.9,
+     "messages and reminders": 1.4,
+     "result: other": 1.1,
+     "result: page.py": 0.9,
+     "result: pictures": 0.3
+    },
+    "named": {
+     "writing code": 21.9,
+     "thinking": 21.0,
+     "reading kit code": 15.0,
+     "reading notes": 10.0,
+     "running checks and tools": 7.2,
+     "start-up reading (rules, tools, first files)": 7.1,
+     "reading film code": 4.2,
+     "commands": 4.1,
+     "start-up and handover tools": 3.5,
+     "renders": 1.9,
+     "reading chat records": 1.1,
+     "the app's notices and reminders": 1.0,
+     "writing notes": 0.7,
+     "messages to Sam": 0.6,
+     "looking at pictures": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "background-job notices": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 5,
+    "work_pct": 0.13,
+    "reads": [
+     [
+      "source/film_plan.py",
+      5.2,
+      0.0623
+     ],
+     [
+      "source/christmas_preach_drive.py",
+      4.7,
+      0.0565
+     ],
+     [
+      "notes/prop-rows-job.md",
+      4.3,
+      0.0537
+     ],
+     [
+      "source/sizes.py",
+      4.0,
+      0.0485
+     ],
+     [
+      "source/physical.py",
+      3.4,
+      0.0404
+     ],
+     [
+      "notes/archive/next-jobs-to-24-dec.md",
+      2.5,
+      0.0305
+     ],
+     [
+      "source/propsheet.py",
+      1.8,
+      0.0217
+     ],
+     [
+      "story/christmas_preach-plan.txt",
+      1.2,
+      0.0141
+     ],
+     [
+      "story/christmas_preach-places.txt",
+      1.2,
+      0.0141
+     ],
+     [
+      "source/christmas_preach.py",
+      1.2,
+      0.0141
+     ],
+     [
+      "notes/archive/rule-history.md",
+      0.7,
+      0.0088
+     ]
+    ],
+    "base_pct": 5.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 7
+    },
+    "other": {
+     "other": 3,
+     "shared:handover.py": 1,
+     "shared:film_plan.py": 3,
+     "shared:sizes.py": 1,
+     "shared:physical.py": 4,
+     "film notes": 2,
+     "shared:propsheet.py": 1,
+     "shared:kitlist.py": 1,
+     "shared:blocks_haul.py": 1,
+     "shared:arceus.py": 2,
+     "shared:film_engine.py": 1,
+     "shared:blocks_flat.py": 1,
+     "shared:proprows.py": 3
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git log --oneline -1; git fetch origin claude/create-",
+      "",
+      474
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "notes/prop-rows-job.md source/handover.py",
+      "git merge-base --is-ancestor HEAD FETCH_HEAD && echo anc; git checkout -q -B cla",
+      "",
+      17038
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "^(def|class|[A-Z_]{4,} *=)",
+      "",
+      4535
+     ],
+     [
+      6,
+      "other",
+      "shared:film_plan.py",
+      "notes/archive/next-jobs-to-24-dec.md source/film_plan.py source/propsheet.py",
+      "sed -n 60,80p notes/archive/next-jobs-to-24-dec.md; sed -n 1,67p source/film_pla",
+      "",
+      21343
+     ],
+     [
+      7,
+      "other",
+      "shared:sizes.py",
+      "source/sizes.py source/*.py",
+      "sized\\|PROP_SIZES",
+      "",
+      15898
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "story/christmas_preach-plan.txt story/christmas_preach-places.txt source/christm",
+      "cat story/christmas_preach-plan.txt; cat story/christmas_preach-places.txt; cat ",
+      "",
+      13869
+     ],
+     [
+      9,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "^def \\|DONE FOR YOU\\|CANNOT",
+      "",
+      13483
+     ],
+     [
+      10,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1687,1942p source/film_plan.py # all",
+      "",
+      13520
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/film_plan.py source/film_engine.py source/physical.py source/clipping.py ",
+      "extra",
+      "",
+      18846
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/christmas_preach.py notes/*.md guides/*.md guides/templates",
+      "prop\\b",
+      "",
+      11557
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md notes/patriots-2-new.md notes/_template.md",
+      "sed -n 14,60p notes/christmas-preach.md | cut -c1-420; echo; sed -n 100,135p not",
+      "",
+      11468
+     ],
+     [
+      14,
+      "other",
+      "shared:propsheet.py",
+      "source/*.py .claude/*.json .claude/**/*.py source/propsheet.py",
+      "plan_props\\|plan_sizes\\|size_faults\\|plan_table\\|propsheet\\.\\|PLAN_AT",
+      "",
+      10958
+     ],
+     [
+      15,
+      "other",
+      "shared:kitlist.py",
+      "source/kitlist.py story/*-plan.txt source/places*.py source/places_furniture.py",
+      "size=",
+      "",
+      9135
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_haul.py",
+      "source/*.py source/blocks_haul.py source/blocks_falls.py source/blocks_acts.py s",
+      "HELD\\b\\|HELD\\[",
+      "",
+      20571
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "source/christmas_preach_drive.py",
+      "sed -n 330,420p source/christmas_preach_drive.py | cut -c1-220; cat > /tmp/probe",
+      "",
+      8204
+     ],
+     [
+      18,
+      "other",
+      "shared:arceus.py",
+      "source/arceus.py source/cosmic.py source/blocks_flat.py",
+      "dressed room",
+      "",
+      5087
+     ],
+     [
+      21,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/film_plan.py source/film_engine.py source/kittests.py",
+      "kept\\b\\|_kept\\|KEPT\\|cache",
+      "",
+      10166
+     ],
+     [
+      22,
+      "other",
+      "shared:arceus.py",
+      "source/arceus.py source/kittests*.py source/kitchecks.py source/kittest* guides/",
+      "LATE",
+      "",
+      12142
+     ],
+     [
+      23,
+      "other",
+      "shared:film_engine.py",
+      "guides/film-quality-rules.md source/film_engine.py source/film_plan.py guides/ki",
+      "PLAN_AT\\|prop_size_every",
+      "",
+      5075
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/proprows.py",
+      "s own holds it is drawing\n\"\"\",\"\"\"                if c.co_name in NO_INK or not _",
+      "",
+      11339
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/proprows.py source/kittests.py source/christmas_preach_drive.py",
+      "set piece",
+      "",
+      2619
+     ],
+     [
+      27,
+      "other",
+      "shared:proprows.py",
+      "source/proprows.py source/physical.py notes/FILM.md source/film_plan.py",
+      "bag=",
+      "",
+      501
+     ],
+     [
+      28,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/sizes.py source/*.py source/kittests.py /home/user/Ani",
+      "held_size",
+      "",
+      5106
+     ],
+     [
+      29,
+      "other",
+      "shared:physical.py",
+      "source/physical.py /home/user/Animation-/notes/_template.md",
+      "^>",
+      "",
+      4987
+     ],
+     [
+      30,
+      "other",
+      "shared:proprows.py",
+      "source/proprows.py",
+      "ls references/christmas-preach/ | head -20; python3 - <<'E' def ed(p,*prs): s=op",
+      "",
+      3976
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md guides/kit-catalogue.md guides/satire.md guides/*.m",
+      "BUILT-IN 100\\|propsheet\\|real size",
+      "",
+      2006
+     ],
+     [
+      35,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "trial/f.py",
+      "",
+      1896
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/proprows.py notes/_template.md source/*.py source/patriots_2_new.py sourc",
+      "python3 - <<'E' p='source/proprows.py'; s=open(p,encoding='utf-8').read() a=\"\"\" ",
+      "",
+      3752
+     ],
+     [
+      37,
+      "other",
+      "shared:proprows.py",
+      "notes/prop-rows-job.md notes/next-jobs.md source/proprows.py source/handover.py",
+      "git worktree remove --force /tmp/old && python3 - <<'E' p='notes/prop-rows-job.m",
+      "",
+      1300
+     ],
+     [
+      38,
+      "film",
+      "before show",
+      "source/proprows.py source/christmas_preach_drive.py",
+      "set piece",
+      "",
+      1385
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Handover log and meter Co-Authored-By: Claude Opus",
+      "",
+      59
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
