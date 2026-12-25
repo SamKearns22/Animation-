@@ -54,7 +54,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Topples sideways off a chair,** chair and all, seen from the front, by weight (1.4 s from first lean to floor; he stays down till the cut) | `source/blocks_topple.py` | the plan's `topples: left from TIME`; facing us and sat on a chair only |
 | **Types:** fingers jabbing in step with the words he is saying; the back leaning over the desk; hand to the chest; eyes crossed; one person's hand taken in another's | `source/film_plan.py`, `source/blocks_poses.py`, `source/blocks_face.py` | the plan's `types:`, `leans:`, `arms: R chest`, `looks: crossed`, `hand R: in NAME's L` |
 | **Falls** seen from the side, worked out by weight, a thud on the landing, then dead still: `slip`, `rug_pull`, `face_plant`, `fall_back`, `trip`, `shoved` (from in front), `shoved_on` (from behind), `faint`, `off_chair`, `down_steps`; words after it: `bounce`, `gets up`, `loses glasses`, `drops mug`, `quiet` | `source/blocks_falls.py` | the plan's `does: trip, gets up from TIME`; any build; see them: animations/falls-v3.mp4 |
-| **A rope pull**, worked out by weight: heels dug in, heaving, dragged, staggering back when it gives, rope running out through the hands; a rope that is straight when tight, hangs when slack, can be cut | `source/blocks_haul.py`; plan: `A does: haul` or `haul, gives way` | side on; `haul(who, knot, x)` when the other end is on something that moves; practice clip 25 Dec, Sam's notes to come |
+| **A rope pull**, worked out by weight: heels dug in, heaving, dragged, staggering back when it gives, rope running out through the hands; a rope that is straight when tight, hangs when slack, can be cut | `source/blocks_haul.py`; plan: `A does: haul` or `haul, gives way` | side on; `haul(who, knot, x)` when the other end is on something that moves; passed by Sam, 25 Dec ("Perfect") |
 | **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, wrestling (falling flat: Falls, above) |
 | **Dances** facing us: step and clap, disco, dad, arms up, jumping, hips, twirl; slow dance and conga side on | `source/blocks_dance.py` | on the beat |
 | **Feelings and gestures by name** | `source/actingset.py` | `guides/acting-set.md` |
@@ -72,7 +72,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A leap, pounce or attack, and the victim's fall | `source/pounce.py`, `source/attack.py` | wolves and people; other animals: learn first |
 | Humpback whale from any view, five patterns; climbs, dives, blows | `source/whale.py` | `reel OUT.mp4 --small` |
 | Horse, pony, donkey with a rider: walk, trot, canter, gallop | `source/mounts.py` | side on, an old plain drawing; the look Sam passed: `notes/learn/horse-gallop` |
-| Arceus, 3.2 m, white and gold: stands, stamps, strains, rears, floats, lands, looks back over its shoulder, opens its mouth; rope loops for neck and wheel | `source/arceus.py` | side on, flat, traced from Sam's picture; planted hooves cannot slide; practice clip 25 Dec, Sam's notes to come |
+| Arceus, 3.2 m, white and gold: stands, stamps, strains, rears, floats, lands, looks back over its shoulder, opens its mouth; rope loops for neck and wheel | `source/arceus.py` | side on, flat, traced from Sam's picture; planted hooves cannot slide; passed by Sam, 25 Dec ("Perfect") |
 | Cars in 3D: a 1970s muscle car and a police saloon, whole or crashed, people seen through the glass, lights | `source/gta_cars.py` | a new car is a new `SPECS` entry |
 | Rollercoaster ride front on, riders and camera on springs | `source/coaster.py`, `source/coaster_practice.py` | `notes/learn/coaster/coaster-practice.mp4` |
 | A small boat carried on eight men's legs | `source/walking_boat.py` | `clip OUT.mp4` |
@@ -85,7 +85,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Clothes beside a real photo** | `source/garmentcheck.py`, `references/garments/` | rule 104 |
 | Fire, smoke, steam, dust, splashes, flying pieces, a torn hole | `source/fxsprites.py` | flat, lumpy, never stars |
 | One soft light from anything that glows | `source/kit.py` (`glow`) | |
-| Flat magic: night opening out as a hard-edged circle, a gold star with curling arms, a ring of light on the ground, a black hole that opens and snaps shut; anyone or anything drawn into it whole, turning and shrinking; loose stones lifted in | `source/cosmic.py` | practice clip 25 Dec, Sam's notes to come |
+| Flat magic: night opening out as a hard-edged circle, a gold star with curling arms, a ring of light on the ground, a black hole that opens and snaps shut; anyone or anything drawn into it whole, turning and shrinking; loose stones lifted in | `source/cosmic.py` | passed by Sam, 25 Dec ("Perfect") |
 | Axe swing, and a pour, match and fire on a desk (Sam's yes, 17 Dec) | `notes/learn/vetoed-props/vetoed_axe.py`, `notes/learn/vetoed-props/pourmatch.py` | the flames: `source/fxsprites.py`. FAILED, never reuse: `notes/learn/vetoed-props/vetoed_practice.py` |
 | Things held in 3D: the hands and holds | `source/held3d.py` | old solid people; the weapons themselves are in the history, below |
 
