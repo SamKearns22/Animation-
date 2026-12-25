@@ -40,3 +40,7 @@ On his answer: make it the one way for every film, add it to `guides/satire.md` 
 `MOUTHS=` before any film's command: `fitted+act` = option 1; `cut+act` = option 2; `before` = option 3; `four` = the first film's four mouths; `slide` or nothing = today's. Code: `blocks_speech` (Cuts picks and holds, Beats acts, Before), `blocks_face.Draw.said` (the original cut-outs) and `.fitted` (made again),
 `blocks_people.Actor.acted / beat`, one line in `film_plan.frame`. Look: `notes/learn/mouths/` bench.py (the King saying one real take and his lines 1 and 2), chart.py (every mouth on any face), clip.py.
 - Not done: heads seen from the side and knitted or masked faces still use the jaw (held poses, not cut-outs); Arceus is not in the dictionary.
+
+## Where it stands (25 Dec, evening)
+- **Sent to Sam:** `animations/mouths-options.mp4` (29 s: Milburn, today, 1, 2, 3 saying the same line of his; then shots 1 and 2 in today, 1, 2, 3 at once, silent). **Waits for his number: 1 (our pick), 2 or 3.**
+- **On his answer:** make it the default (`blocks_speech.WAY`, `ACT`), the same for heads from the side; delete the versions not picked; `guides/satire.md` "The look" (the mouth line) and the catalogue; one line in `notes/christmas-preach.md` "Needs"; main line.
