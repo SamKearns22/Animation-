@@ -31,6 +31,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A leans: 10 from TIME                             sat, his back goes forward over the desk (degrees; 0: straight again); from the side
     A topples: left from TIME                         sat on a chair, facing us: he goes over sideways, chair and all, by weight (blocks_topple); left or right of the picture. He stays down till the cut
     A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
+    A does: trip, gets up from TIME                   a fall (blocks_falls: slip, rug_pull, face_plant, fall_back, trip, shoved, shoved_on, faint, off_chair, down_steps), then any of: bounce, gets up, loses glasses, drops mug, quiet. Its thud is laid by itself
     A rides: the trolley                              laid on it (a trolley of places_medical), side on or from its foot, and goes where it goes: no mark, no sits; face, looks and lines as anybody
     A rides: the lifeboat                             aboard a boat of places_sea: his ordinary mark (and sits), as if it lay where the set file has it; he goes up, down and along with it
     rolls: the trolley from 0 6 to 0 3, from TIME by TIME      (of the shot, not of a person) a thing of the set moves over the floor, at one pace; `slowing`: it rolls to a stop
@@ -564,7 +565,7 @@ class Film:
                 import blocks_acts as AC
                 import blocks_dance as DA
                 if what not in AC.ACTS and not (what.startswith('dance ') and what[6:] in DA.DANCES):
-                    raise Bad(f'nobody has drawn "{what}" ({", ".join(AC.ACTS)}; dance {", ".join(DA.DANCES)})')
+                    raise Bad(f'nobody has drawn "{what}" ({", ".join(AC.ACTS)}; a fall: {", ".join(__import__("blocks_falls").FALLS)}; dance {", ".join(DA.DANCES)})')
                 k.update(kind='does', t0=k['given'][0] if k['given'][0] is not None else s['t0'])
                 k['t1'] = k['given'][1] if k['given'][1] is not None else s['t1']
                 self.moves[w].append(k)
@@ -1485,6 +1486,7 @@ def film(g, name):
         return out
 
     def soundtrack(stems=False):
+        import blocks_falls as FA
         n = int((F.dur + .3) * F.sr)
         voice, rest = np.zeros(n), np.zeros(n)                                                    # no room tone: it comes up as a hiss (Sam, 19 Oct)
         for ln in F.lines:
@@ -1497,6 +1499,12 @@ def film(g, name):
             if f is None:
                 raise Bad(f'line {q["n"]}: no sound file {q["file"]} (source/audio)')
             filmkit.place(rest, MA.load(f), at=F.when(q['at'], q['n']), sr=F.sr, gain=q['gain'])
+        for w in F.cast:                                                                          # the thud of a fall, on the drawing he lands on (blocks_falls; `quiet` after the fall leaves it out)
+            for k in F.moves[w]:
+                if k['kind'] == 'does' and F.shot(k['t0'] + 1e-6) is not None:
+                    for at, g in _act(w, k['what'], 'right').get('hits', ()):
+                        if k['t0'] + at < min(k['t1'], F.dur):
+                            filmkit.place(rest, FA.thud(g, F.sr), at=k['t0'] + at, sr=F.sr, gain=.9)
         mix, end = voice + rest, int(F.dur * F.sr)
         if np.abs(voice).max() > 1e-6:                                                            # -16 LUFS, never squashed by more than 3 dB (it crackles on a phone)
             mix, k = MA.master(mix, end)

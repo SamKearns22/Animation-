@@ -3,6 +3,7 @@
   act(name, who, view='right') .. everything for one act: dict(F=the frames, 24 a second, behind(S, G, i), front(S, G, i)=what is drawn behind and in front of the person). ACTS: the names
   still poses ................... crouch, squat, kneel, kneel2 (both knees), sit_floor, fours, lie_back, lie_trolley (half sat up; the plan's `rides`), lie_front, prop (on the elbows), lean_wall, lean_table
   moves ......................... run, kneel_down, crouch_down, lie_down, get_up (off the front), rise (off the back), stumble, climb_wall, ladder, pick_up, carry, carry_heavy
+  falls ......................... blocks_falls: slip, trip, faint, shoved, off_chair, down_steps ... ACTS knows them by their words
   Q(who) ........................ the measures of one build, and its key poses: Q.key(hip, spine, head, feet, hands). A key says where hip, ankles and hands ARE (metres on the floor), so a
                                   knee, sole or palm stays where it is put, on a heavy man, an older one or a child alike
   play(q, keys) ................. [(seconds, key, ease)] into frames: the places are eased, then the limbs are bent to reach them in every picture (nothing slides)
@@ -649,7 +650,24 @@ def _pose(name, **k):
     return lambda who: (lambda q: dict(F=still(q, getattr(q, name)(**k))))(Q(who))
 
 
-ACTS = dict({n: _pose(n) for n in ('lie_trolley', 'crouch', 'squat', 'kneel', 'fours', 'sit_floor', 'lie_back', 'lie_front')}, kneel2=_pose('kneel2', low=1.), prop=_pose('lie_front', prop=1.), lean_wall=walls, lean_table=tables,
+class _Acts(dict):
+    """The acts by name; a fall (blocks_falls) by its words: 'trip', 'slip, bounce and gets up'."""
+
+    def _fall(self, name):
+        import blocks_falls as BF
+        return BF.words(name) and (lambda who: BF.fall(name, who))
+
+    def __contains__(self, name):
+        return dict.__contains__(self, name) or bool(self._fall(name))
+
+    def __missing__(self, name):
+        fn = self._fall(name)
+        if not fn:
+            raise KeyError(name)
+        return fn
+
+
+ACTS = _Acts({n: _pose(n) for n in ('lie_trolley', 'crouch', 'squat', 'kneel', 'fours', 'sit_floor', 'lie_back', 'lie_front')}, kneel2=_pose('kneel2', low=1.), prop=_pose('lie_front', prop=1.), lean_wall=walls, lean_table=tables,
             run=run, stumble=stumble, kneel_down=kneel_down, crouch_down=crouch_down, lie_down=lie_down, get_up=get_up, rise=rise, climb_wall=climb_wall, ladder=ladder, pick_up=pick_up, carry=carry, carry_heavy=carry_heavy)
 
 

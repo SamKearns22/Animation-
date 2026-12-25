@@ -19,7 +19,8 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 
 **Movement**
 - recorded moves: `source/blocks_moves.py`
-- falls, rolls, running: `source/blocks_acts.py`
+- falling over: `source/blocks_falls.py`
+- getting down and up, climbing, running: `source/blocks_acts.py`
 - sitting, standing about, holding: `source/blocks_poses.py`
 - dancing: `source/blocks_dance.py`
 - fights: `source/blocks_bouts.py`
@@ -62,7 +63,7 @@ Open the one file named; its first lines (MAP) list what is in it. For anything 
 **Not code:** the rules `guides/film-quality-rules.md`; the look `guides/satire.md`; what each stage reads `guides/job-packs.md`; every kit piece `guides/kit-catalogue.md`; live jobs `notes/next-jobs.md`; a film's notes `notes/FILM.md`; finished jobs `notes/archive/`.
 
 **What the files are**
-- A new film loads: 198 files, 103,192 lines.
-- Run by name, or by a test: 42 files, 12,633 lines. Kit tests: 1 files, 282 lines.
-- Neither (nothing in use loads it; a tool run by hand, or a candidate to delete): 20 files, 6,023 lines.
+- A new film loads: 205 files, 106,456 lines.
+- Run by name, or by a test: 42 files, 12,647 lines. Kit tests: 1 files, 282 lines.
+- Neither (nothing in use loads it; a tool run by hand, or a candidate to delete): 22 files, 6,085 lines.
 - Finished films' code is not in `source/`: it was deleted on 24 Dec and is in the project's history (how to look at one file: `guides/kit-catalogue.md`, "Things in finished films"); a film is drawn again only from its saved copy (`python3 source/freeze.py recut NAME`).

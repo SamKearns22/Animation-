@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 19                                                               # (raise it when the crowd's drawing changes)
+CARDS = 20                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
@@ -252,12 +252,16 @@ def crossed(f, who, view):
     return f
 
 
-def seated(who, seed, pose, t, view, a_head, tip, loud=None, talk=None):
+# (shot, person): both feet on the floor (no crossed leg) and this much further back (metres), so that no shoe stands at the tip of a speaker's nose or chin (Sam's v6, looked at 24 Dec)
+FEET_BACK = {(5, 'mp22'): .20, (5, 'mp21'): .16}
+
+
+def seated(who, seed, pose, t, view, a_head, tip, loud=None, talk=None, back=0.):
     """The frame of somebody on their bench at a moment t, and what makes it differ from the last (its key)."""
     r = np.random.default_rng(seed + 5)
     s = B.CAST[who]
     f = PO.sit(who, h=SEAT, lean=float(r.uniform(-3, 3)) - (9 if pose == 'back' else 0) + (4 if pose == 'thinking' else 0), slump=float(r.uniform(0, 5)) + (4 if pose == 'back' else 0),
-               knees=float(r.uniform(.03, .08)) if s['sex'] == 'm' else 0., tuck=tuple(r.uniform(0, .08, 2)))
+               knees=float(r.uniform(.03, .08)) if s['sex'] == 'm' else 0., tuck=tuple(back + r.uniform(0, .08, 2)))
     f['face'] = dict(B.FACE)
     f['tip'] = max(tip, .34)
     # they blink, glance away and back, and shift: held moments, never a sway
@@ -291,7 +295,7 @@ def seated(who, seed, pose, t, view, a_head, tip, loud=None, talk=None):
         f['R'][B.B['head']] = B.Rx(13) @ f['R'][B.B['head']]
         f['face'].update(open=.55, looky=-.6)
     else:
-        if pose == 'crossed':
+        if pose == 'crossed' and not back:
             crossed(f, who, view)
         f['arms'] = {'folded': 'folded', 'thinking': 'thinking', 'crossed': 'clasped'}.get(pose, 'lap')
         headed(f, view, a_head + glance)
@@ -352,7 +356,8 @@ def kept(name, a, make):
     import pickle
     d = os.path.join(DATA, 'cards')
     os.makedirs(d, exist_ok=True)
-    fn = os.path.join(d, f"{name}-{a[0]:02d}-{hashlib.md5(repr((CARDS, a)).encode()).hexdigest()[:16]}.pkl")
+    moved = [(k, v) for k, v in sorted(FEET_BACK.items()) if k[0] == a[0]]                # a shot's own feet are part of what its cards are kept under
+    fn = os.path.join(d, f"{name}-{a[0]:02d}-{hashlib.md5(repr((CARDS, a) + ((moved,) if moved else ())).encode()).hexdigest()[:16]}.pkl")
     if os.path.exists(fn):
         return pickle.load(open(fn, 'rb'))
     r = make(a)
@@ -375,7 +380,7 @@ def moment(cm, i, p, t, key=False):
     late = float(r.uniform(0, .6))
     bobs = i == len(SC.SHOTS) - 1 and r.random() < .09 and who.startswith('mp')      # the last shot: the next MPs get up to catch his eye
     pose = 'lap' if bobs else pose_of(p, n) if .15 * W < X < .85 * W or v == 'front' or not who.startswith('mp') else 'lap'         # somebody at or past the picture's edge does not put a lone hand across whoever is in it
-    f, k = seated(who, n, pose, t, v, ah, tip, loud=float(sm(t - t0, L[1] + late, L[1] + late + 1.)) if joins else None)
+    f, k = seated(who, n, pose, t, v, ah, tip, loud=float(sm(t - t0, L[1] + late, L[1] + late + 1.)) if joins else None, back=FEET_BACK.get((i, who), 0.))
     u = float(np.clip((t - t0 - .9 - 2 * late) / .8, 0, 1)) if bobs else 0.
     if u > 0:
         f, k = dict(PO.rise(who, SEAT, u, room=ROOM if p[1] else None), tip=tip, face=f['face']), ('up', round(u, 2), k[1])
