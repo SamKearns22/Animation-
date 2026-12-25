@@ -1,0 +1,32 @@
+# Sam's messages, chat cse_01J1JB7Vwisv6HRQjiZ1jUEh (handover.py log)
+
+### 2026-12-25T11:54:32
+Film Title: Christmas Preach
+
+Setting: The King’s Christmas Speech 2026.
+
+Satire: The King gives an extremely sincere speech to the nation about something completely irrelevant.
+
+Screenplay.
+
+See reference photos for speech framing and location. Find references and text descriptions/transcripts from 2025 Christmas speech for style and delivery. Keep cuts choppy between sentences but respectful of the King and his message.
+
+Highgrove House
+The King: Good afternoon and a very Merry Christmas.
+
+*zoomed in*
+This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokemon cards.
+
+*the King second in the queue at a toy store like Smyths. The cashier is pointing at a sign on the counter that says POKE’MON SOLD OUT and explaining the situation with a shame of the head. The parents before the king look stressed and dejected. The king looks genuinely shitty and annoyed*
+
+King: I am literally the King of England and not even I can obtain the boosters or expansions I need.
+
+*Back to Highgrove, angry, accusing the camera*
+I will get my shiny Arceus no matter how much crime you disgusting peasants commit!
+
+*outside Highgrove, see reference. Three servants are trying to control the god Pokemon Arceus on the driveway, who majestically makes one vanish into a black hole with intense cosmic magic. The king looks unimpressed nearby. This is a showstopper scene*
+My nerd servants tried to make me feel better by creating a real Arceus using genetic modification and artificial intelligence.
+
+*Highgrove interior, king enraged*
+F*** you, I want the card for my royal collection, not your filthy monstrosity.
+
