@@ -228,7 +228,7 @@ camera: up 1.882353, horizon 960, lens 3319.6090, at 3.529412 -0.588235, facing 
 camera: up 3.755294, horizon 960, lens 5357.4885, at -6.117647 4.444706, facing 113.595350, tilt -17.312112
 
 ## view: commons-8 (both boxes and front benches from the high corner)
-camera: up 3.409412, horizon 960, lens 2407.9223, at 4.335294 -5.482353, facing -33.535214, tilt -18.238121
+camera: up 3.409412, horizon 960, lens 2383.9854, at 3.900000 -5.482353, facing -32.166133, tilt -18.427643
 
 ## view: commons-9 (along the government's bench: whoever is at its box from the side)
 camera: up 4.423529, horizon 960, lens 12765.2285, at 1.067059 -10.588235, facing -11.460206, tilt -13.419598
