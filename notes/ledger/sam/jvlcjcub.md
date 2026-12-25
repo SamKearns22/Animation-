@@ -40,3 +40,6 @@ Don't worry 2 though I will send results of Patriot Christmas soon
 ### 2026-12-25T07:39:40
 1. Y sure
 
+### 2026-12-25T08:39:30
+1. We will do those when the next screenplay demands it
+
