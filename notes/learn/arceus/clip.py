@@ -105,12 +105,12 @@ def victim():
         far = kn[i] + d * (.66 + .26 * sm(.2, 1.1, t) + reach) + np.array([-d[1], d[0]]) * .07 * math.sin(t * 13) * w
         s = sm(0, .62, t)
         p = P0 * (1 - s) + far * s + np.array([.10, .22]) * math.sin(math.pi * s)
-        g = ang(kn[i] - p) * sm(.05, .55, t)
+        g = (ang(kn[i] - p) - C.held_at(q, way)) * sm(.05, .55, t)
         F.append(q.frame(C.between(a, C.hanging(q, t), w))); at.append((*p, g, 1.))
     g0 = at[-1][2]
     for j, z in enumerate(C.drawn_in(at[-1][:2], HOLE, n2 - n1 + 1, turns=1.2, deg=g0, spins=1.6, way=-1, keep=1.25)[1:]):
         F.append(q.frame(C.hanging(q, T[n1 + j] - LIFT, 1.3))); at.append(z)
-    G = FL.track(sue, AC.face(F, V['view']), view=V['view'])
+    G = FL.track(sue, AC.face([AC.mirrored(f) for f in F], V['view']), view=V['view'])
     hands, lines, tails = [], [], []
     for g, z in zip(G, at):
         far = 'L' if g['near'] == 'R' else 'R'
@@ -128,6 +128,10 @@ def victim():
         L = L if i < n1 else max(L, min(2.9, L + .10))
         lines.append(R.step(kn[i], f, L, wind=wind))
         tails.append(tl.step(b, None, max(.5 * at[j][3] ** 2, tl.L * (.93 if i >= n1 else .992)), wind=lambda P: 2.2 * wind(P)))
+    for j, P in enumerate(tails):                                      # it streams like a ribbon, never a stick
+        s = np.linspace(0, 1, len(P))[:, None]
+        d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+        P += np.stack([-d[:, 1], d[:, 0]], 1) * .085 * s * np.sin(s * 9 - j * .75) * min(1, j / 8) * at[j][3]
     cut = []
     R.cut(27)
     for i in range(i0 + len(G), N):
@@ -151,11 +155,13 @@ def dust(S, x, a, big=1., y=0.):
     if not 0 <= a < .6:
         return
     u = a / .6
+    m = S.mask()
     for j in range(15):
         rs = np.random.default_rng(j * 3 + int(x * 50) + 90)
         d, z = rs.uniform(-1, 1), rs.uniform(.35, 1.25)
         c = (x + d * (.10 + .75 * u ** .5) * big, y + .03 + rs.uniform(0, .42) * (1 - abs(d) * .6) * big * u ** .6)
-        S.shape(S.poly(C._lump((0, 0), .115 * big * z * (1 - u) ** .9 + .004, a=.12, seed=j) * (1.25, .85) + c), (206, 204, 200), .6, soft=.6 * S.ss)
+        S.poly(C._lump((0, 0), .115 * big * z * (1 - u) ** .9 + .004, a=.05, seed=j) * (1.2, .9) + c, m)
+    S.shape(m, (206, 204, 200), .7, soft=.7 * S.ss)
 
 
 def picture(i, h=960):
@@ -164,7 +170,8 @@ def picture(i, h=960):
     sh = SHAKE.get(i // 2, 0.)
     S = FL.Sheet((w, h), (MID[i], WIDE[i] * 16 / 18 - 2.75 + sh), w / WIDE[i], bg=(200, 200, 198), ss=ss)
     G0 = .55
-    S.shape(S.poly([(-9, -9), (-9, G0), (9, G0), (9, -9)]), (178, 178, 175))
+    S.fill(S.poly([(-9, -9), (-9, G0), (9, G0), (9, -9)]), (178, 178, 175))
+    S.line([(-9, G0), (9, G0)], .8)
     rs = np.random.default_rng(2)
     for _ in range(150):                                             # gravel
         x, y, r = rs.uniform(-3.4, 3.6), rs.uniform(-2.9, .45), rs.uniform(.012, .03)

@@ -214,9 +214,9 @@ def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), 
         out['T'].append(T)
         out['L'].append(L)
     F = _frames(q, D)
-    out['keys'] = LAST[:]
+    out['keys'], out['raw'] = LAST[:], F
     view = 'right' if way > 0 else 'left'
-    F = AC.face(F, view)
+    F = AC.face(F if way > 0 else [AC.mirrored(f) for f in F], view)            # the far hand leads on the rope, whichever way they face
     G = FL.track(who, F, view=view)
     gr = []
     for g, d in zip(G, D):
@@ -242,8 +242,16 @@ def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), 
         real = Li + (dd - Li) * (1 if out['T'][i] > 60 and not free else 0)              # with a pull on it, it is exactly as long as the way
         lines.append(R.step(None if free else knot[i], front[i], max(real, dd if not free else 0)))
         tails.append(np.vstack([back[i], tl.step(side[i], None, max(.75 * size, tl.L - (out['L'][i] - out['L'][i - 1]) * size if i else tl.L))]))
+    for P in tails:                                                          # no corner where it comes round his side
+        round_(P)
     out.update(ends=(R, tl), F=F, G=G, D=D, rope=lines, tail=tails, x=x, way=way, size=size, floor=floor, who=who, front=front, back=back, q=q, view=view)
     return out
+
+
+def round_(P):
+    for _ in range(4):
+        P[1:5] = (P[:4] + 2 * P[1:5] + P[2:6]) / 4
+    return P
 
 
 LAST = []
@@ -370,24 +378,13 @@ def act(who, words=''):
     n = int(6 * FPS)
     t = np.arange(n) / FPS
     q = AC.Q(who)
-    gives = 3.6 if 'give' in words else None
     kx = 4.2 * q.k + .10 * np.sin(t * 2.1) + np.interp(t, [1.4, 1.9, 2.6, 6], [0, .55, .60, .60])
-    h = haul(who, np.stack([kx, np.full(n, 1.35 * q.k)], 1), 0., gives=gives)
+    h = haul(who, np.stack([kx, np.full(n, 1.35 * q.k)], 1), 0., gives=3.6 if 'give' in words else None)
 
     def front(S, G, i):
-        pass
-    return dict(F=[dict(f) for f in AC_unface(h)], h=h, front=front, before=lambda S, G, i: _lay(S, G, h, i))
-
-
-def AC_unface(h):
-    return _frames(h['q'], h['D'])
-
-
-def _lay(S, G, h, i):
-    g = G['face']
-    i = min(i, len(h['rope']) - 1)
-    for P in (h['tail'][i], np.array([h['back'][i], h['front'][i]]), h['rope'][i]):
-        rope(S, np.asarray(P) * (g, 1))
+        i = min(i, n - 1)
+        AC.over(S, G, lambda: [rope(S, np.asarray(P) * (G['face'], 1)) for P in (h['tail'][i], np.array([h['back'][i], h['front'][i]]), h['rope'][i])])
+    return dict(F=h['raw'], front=front, mirror=True)
 
 
 TEAM = '''# hal: Hal

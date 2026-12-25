@@ -36,6 +36,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A topples: left from TIME                         sat on a chair, facing us: he goes over sideways, chair and all, by weight (blocks_topple); left or right of the picture. He stays down till the cut
     A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
     A does: trip, gets up from TIME                   a fall (blocks_falls: slip, rug_pull, face_plant, fall_back, trip, shoved, shoved_on, faint, off_chair, down_steps), then any of: bounce, gets up, loses glasses, drops mug, quiet. Its thud is laid by itself
+    A does: haul from TIME                            hauls on a rope that runs out of the picture ahead of him: heels dug in, heaves, dragged a step (blocks_haul); `haul, gives way`: it comes loose and he goes back over his heels.
+                                                      Tied to an animal, car or boat we see: the film's extra() calls blocks_haul.haul with where the knot is
     A rides: the trolley                              laid on it (a trolley of places_medical), side on or from its foot, and goes where it goes: no mark, no sits; face, looks and lines as anybody
     A rides: the lifeboat                             aboard a boat of places_sea: his ordinary mark (and sits), as if it lay where the set file has it; he goes up, down and along with it
     rolls: the trolley from 0 6 to 0 3, from TIME by TIME      (of the shot, not of a person) a thing of the set moves over the floor, at one pace; `slowing`: it rolls to a stop

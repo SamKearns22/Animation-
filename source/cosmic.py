@@ -10,7 +10,7 @@ in the page's metres; the only soft thing is the kit's one glow, put on afterwar
   drawn_in(a, c, n, ...) ........ [(x, y, degrees turned, size)] for n pictures: anything taken from a into the hole at c, whole: it circles in, turning faster and shrinking, never stretched
   spin(S, fn, about, to, deg, size) .. draws fn(sheet) (its own metres) turned about a point and at a size: how a person or a prop goes in
   loose(S, c, t, t0, n, ground) . stones, leaves: small things lifted off the ground and circling in
-  hanging(q, i, n) .............. a person pulled off their feet and streaming out from what they hold: a key for blocks_acts (hands above the head, legs kicking), hips at height 2
+  hanging(q, i, n) .............. a person pulled off their feet and streaming out from what they hold: a key for blocks_acts (hands ahead and above the head, clear of the face; legs kicking), hips at height 2; held_at(q, way): which way its hands point
 """
 import math
 import os
@@ -216,8 +216,13 @@ def hanging(q, t, kick=1.):
     k, y = q.k, 2.
     s = math.sin(t * 9.) * kick
     leg = lambda a, b: (a, y - (q.T + q.S) * .93 + b, 38.)
-    return q.key((0., y), (3 + 4 * s, -2, -5), -16 + 3 * s, leg((.02 + .20 * s) * k, .05 * k * (1 + s)), leg((-.10 - .20 * s) * k, .05 * k * (1 - s)), hL=('at', .12 * k, y + q.sh + q.arm * .90, -.2, -1.),
-                 hR=('at', .10 * k, y + q.sh + q.arm * .90 - .15 * k, -.2, -1.), knee=0.)
+    return q.key((0., y), (3 + 4 * s, -2, -5), -16 + 3 * s, leg((.02 + .20 * s) * k, .05 * k * (1 + s)), leg((-.10 - .20 * s) * k, .05 * k * (1 - s)), hL=('at', q.arm * .56, y + q.sh + q.arm * .74, -.2, -1.),
+                 hR=('at', q.arm * .56 - .08 * k, y + q.sh + q.arm * .74 - .13 * k, -.2, -1.), knee=0.)
+
+
+def held_at(q, way):
+    """How far round from straight up their hands are, degrees: turn hanging() by the way to the knot less this, and the hands point at it."""
+    return math.degrees(math.atan2(-way * q.arm * .56, q.sh + q.arm * .74))
 
 
 def level(q, d):

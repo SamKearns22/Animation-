@@ -260,7 +260,8 @@ def draw(S, p, over=None):
         """A lower leg grows out of the upper one: no line where they join but the crease under the point at its back."""
         shape(_along(OUT[part], j, e, k0, e0), WHITE, hide=up)
         shape(_along(OUT[gold], j, e, k0, e0), GOLD)
-        pen(_along(curve(crease, closed=False), j, e, k0, e0), 1., clip=S.poly(W(np.vstack([up]))))
+        if crease:
+            pen(_along(curve(crease, closed=False), j, e, k0, e0), 1., clip=S.poly(W(np.vstack([up]))))
 
     def front(n):
         r, j, e = R.leg[n]
@@ -275,7 +276,7 @@ def draw(S, p, over=None):
         r, j, e = R.leg[n]
         th = _along(OUT['thigh'], r, j, HIP, HK)
         S.shape(S.poly(W(th)), WHITE, hide=S.poly(W(R.body(OUT['haunch']))) & S.disc(W(r + (0, 4)), 62 * K) if n == 'nh' else None, soft=.9 * S.ss)
-        low('hind_low', 'hind_gold', th, j, e, HK, HTOE, [(362, 446), (348, 450), (338, 460)])
+        low('hind_low', 'hind_gold', th, j, e, HK, HTOE, None)
 
     TAIL.bend(R.body(TAIL.p[0]), p['pitch'], p['tail'] * TAIL.u ** 1.2)
     shape(R.body(OUT['far_top']), GOLD)
