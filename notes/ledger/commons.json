@@ -17411,81 +17411,81 @@
    "chat": "f149b1fa",
    "stage": "auto",
    "round": null,
-   "notes": 4,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 3.22,
+   "cost": 4.47,
    "src": "estimate",
    "sid": "session_01J1JB7ZEVGiJKWXw2rWf5JY",
    "effort": "high",
-   "steps": 91,
-   "hist_k": 409,
+   "steps": 100,
+   "hist_k": 460,
    "kinds": {
-    "tool search": 21.2,
-    "whole-file .py read": 0.2,
-    "page.py": 0.4,
-    "renders": 6.8,
-    "pictures": 9.2,
-    "reading chat records": 0.8,
-    "app tools (chats, files sent)": 2.7,
-    "small shell commands (listing, moving, copying)": 0.4,
-    "reading notes": 0.2,
-    "Claude's words (thinking and writing)": 36.9,
-    "memory lapses (re-paying for the whole chat after a gap)": 13.7,
-    "start-up reading": 5.5,
-    "messages and reminders": 2.0
+    "tool search": 16.6,
+    "whole-file .py read": 0.1,
+    "page.py": 0.3,
+    "renders": 5.9,
+    "pictures": 8.0,
+    "reading chat records": 0.6,
+    "app tools (chats, files sent)": 2.2,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading notes": 0.1,
+    "Claude's words (thinking and writing)": 31.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 27.8,
+    "start-up reading": 4.3,
+    "messages and reminders": 1.8
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 80,
+    "tool search": 85,
     "whole-file .py read": 1,
     "page.py": 2,
     "routine": 0,
-    "renders": 16,
-    "pictures": 35,
-    "other": 27
+    "renders": 20,
+    "pictures": 40,
+    "other": 32
    },
    "split": {
-    "usd": 11.6713,
-    "total": 11.6713,
+    "usd": 16.2312,
+    "total": 16.2312,
     "floor_k": 34,
     "blocks": {
-     "new writes": 40.4,
-     "carried history": 31.6,
-     "Claude's words": 22.1,
-     "start-up floor": 5.9
+     "new writes": 50.4,
+     "carried history": 26.7,
+     "Claude's words": 18.2,
+     "start-up floor": 4.6
     },
     "origins": {
-     "Claude's words": 39.9,
-     "result: tool search": 22.5,
-     "cache re-write": 14.8,
-     "result: pictures": 8.6,
-     "start-up floor": 5.9,
-     "result: other": 3.8,
-     "messages and reminders": 2.2,
+     "Claude's words": 33.4,
+     "cache re-write": 29.5,
+     "result: tool search": 17.7,
+     "result: pictures": 7.9,
+     "start-up floor": 4.6,
+     "result: other": 3.0,
+     "messages and reminders": 1.9,
      "result: renders": 1.5,
-     "result: page.py": 0.5,
+     "result: page.py": 0.4,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "writing code": 21.0,
-     "memory lapses (re-paying for the whole chat)": 14.8,
-     "thinking": 8.8,
-     "looking at pictures": 8.6,
-     "reading kit code": 8.5,
-     "reading notes": 7.5,
-     "commands": 6.5,
-     "start-up reading (rules, tools, first files)": 5.9,
-     "app tools (chats, files sent)": 3.0,
-     "writing notes": 2.2,
-     "small shell commands (listing, moving, copying)": 2.2,
-     "renders": 2.0,
-     "running checks and tools": 1.9,
-     "the app's notices and reminders": 1.6,
-     "reading guides": 1.6,
-     "messages to Sam": 1.3,
-     "start-up and handover tools": 1.2,
-     "reading chat records": 0.8,
+     "memory lapses (re-paying for the whole chat)": 29.5,
+     "writing code": 17.4,
+     "looking at pictures": 7.9,
+     "thinking": 7.8,
+     "reading kit code": 6.6,
+     "reading notes": 5.8,
+     "commands": 5.1,
+     "start-up reading (rules, tools, first files)": 4.6,
+     "app tools (chats, files sent)": 2.3,
+     "writing notes": 1.9,
+     "renders": 1.8,
+     "running checks and tools": 1.7,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "the app's notices and reminders": 1.4,
+     "reading guides": 1.2,
+     "messages to Sam": 1.1,
+     "start-up and handover tools": 0.9,
+     "reading chat records": 0.6,
      "our hooks (start-up, checks after each step)": 0.4,
      "background-job notices": 0.1,
      "helper and chat prompts": 0.1
@@ -17500,132 +17500,132 @@
      [
       "source/blocks_acts.py",
       8.6,
-      0.1999
+      0.2154
      ],
      [
       "notes/falling-job.md",
       7.5,
-      0.1858
+      0.1993
      ],
      [
       "source/blocks_moves.py",
       4.8,
-      0.1152
+      0.1238
      ],
      [
       "source/film_plan.py",
       5.1,
-      0.0829
-     ],
-     [
-      "source/blocks_mocap.py",
-      2.2,
-      0.0504
+      0.0921
      ],
      [
       "source/blocks_flat.py",
       3.0,
-      0.0488
+      0.0543
+     ],
+     [
+      "source/blocks_mocap.py",
+      2.2,
+      0.0542
      ],
      [
       "source/pounce.py",
       1.8,
-      0.0447
+      0.048
      ],
      [
       "/tmp/ref/a.jpg",
       1.7,
-      0.0387
+      0.0418
      ],
      [
       "/tmp/ref/w1.jpg",
       1.7,
-      0.0371
+      0.0402
      ],
      [
       "/tmp/ref/w2.jpg",
       1.7,
-      0.0363
+      0.0394
      ],
      [
       "/tmp/ref/clip.jpg",
       1.7,
-      0.0353
+      0.0384
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0349
+      0.0378
      ],
      [
       "/tmp/ref/chk3.jpg",
       1.7,
-      0.034
+      0.0371
      ],
      [
       "/tmp/ref/w34.jpg",
       1.6,
-      0.0333
+      0.0362
      ],
      [
       "/tmp/claude-limits/one.jpg",
       1.6,
-      0.032
+      0.0349
      ],
      [
       "source/blocks_reel.py",
       1.2,
-      0.0293
+      0.0314
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0287
+      0.0313
      ],
      [
       "/home/user/Animation-/notes/learn/falling/readfbx.py",
       1.2,
-      0.0271
+      0.0292
      ],
      [
       "guides/figure-rig.md",
       0.9,
-      0.0226
+      0.0243
      ],
      [
       "notes/learn/body-kit/moveclip.py",
       0.8,
-      0.0174
+      0.0188
      ],
      [
       "guides/job-packs.md",
       0.9,
-      0.0172
+      0.0187
      ],
      [
       "notes/tool-jobs.tsv",
       1.0,
-      0.0158
+      0.0175
      ],
      [
       ".claude/hooks/setup.sh",
       0.9,
-      0.0148
+      0.0165
      ],
      [
       "source/blocks_extras.py",
       0.8,
-      0.0138
+      0.0153
      ],
      [
       "notes/learn/falling/README.md",
       0.6,
-      0.0114
+      0.0125
      ],
      [
       "source/blocks_face.py",
       0.6,
-      0.0091
+      0.0101
      ],
      [
       "/tmp/ref/b.jpg",
@@ -17633,7 +17633,7 @@
       0.0006
      ]
     ],
-    "base_pct": 5.4
+    "base_pct": 4.3
    },
    "search": {
     "show": 0,
@@ -17641,7 +17641,7 @@
      "no show": 0
     },
     "other": {
-     "other": 16,
+     "other": 18,
      "shared:handover.py": 1,
      "film notes": 7,
      "guides": 2,
@@ -17652,11 +17652,11 @@
      "shared:limits.py": 2,
      "shared:ledger.py": 1,
      "shared:plainwords.py": 1,
-     "shared:blocks_flat.py": 5,
+     "shared:blocks_flat.py": 6,
      "shared:prevents.py": 1,
      "shared:film_plan.py": 5,
      "shared:blocks_face.py": 1,
-     "shared:blocks_falls.py": 12,
+     "shared:blocks_falls.py": 14,
      "shared:blocks_body.py": 1,
      "shared:blocks_skirts.py": 1,
      "shared:kittests.py": 3,
@@ -18384,10 +18384,55 @@
       "FAIL\\|passed",
       "",
       708
+     ],
+     [
+      161,
+      "other",
+      "shared:blocks_falls.py",
+      "notes/learn/falling/contact.py /home/user/Animation-/source/blocks_falls.py",
+      ")\n    return t, w, p, np.asarray(im)\n\n\nif __name__ == ",
+      "",
+      3776
+     ],
+     [
+      167,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /home/user/Animation-/source/blocks_falls.py /home/user/An",
+      "INK",
+      "",
+      2611
+     ],
+     [
+      173,
+      "other",
+      "shared:blocks_falls.py",
+      "source/blocks_falls.py source/blocks_falls.npz notes/learn/falling/contact.py",
+      "Warn\\|o_ =",
+      "",
+      473
+     ],
+     [
+      174,
+      "other",
+      "other",
+      "notes/learn/falling/clip2.py",
+      "Warn\\|o_ =",
+      "",
+      307
+     ],
+     [
+      175,
+      "other",
+      "other",
+      "",
+      "PROGRESS 100\\|Error",
+      "",
+      84
      ]
     ]
    },
-   "notes_auto": 4
+   "notes_auto": 5
   },
   {
    "date": "2026-12-24",
@@ -22479,6 +22524,364 @@
       "git commit -qam \"Handover check: commons, clean Co-Authored-By: Claude Opus 5.6 ",
       "",
       6
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "3376c9d2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.5,
+   "src": "estimate",
+   "sid": "session_01J1JB7VMQNnRF2srcRnRWSF",
+   "effort": "high",
+   "steps": 20,
+   "hist_k": 153,
+   "kinds": {
+    "film-file search": 14.5,
+    "tool search": 16.7,
+    "whole-file .py read": 1.2,
+    "routine": 0.5,
+    "renders": 6.7,
+    "pictures": 6.6,
+    "reading notes": 0.7,
+    "reading chat records": 1.0,
+    "reading kit code": 1.0,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 35.0,
+    "start-up reading": 12.3,
+    "messages and reminders": 3.1
+   },
+   "calls": {
+    "film-file search": 11,
+    "tool search": 13,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 2,
+    "pictures": 6,
+    "other": 6
+   },
+   "split": {
+    "usd": 1.8328,
+    "total": 1.8328,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 51.7,
+     "Claude's words": 21.6,
+     "carried history": 15.4,
+     "start-up floor": 11.3
+    },
+    "origins": {
+     "Claude's words": 32.1,
+     "result: tool search": 19.7,
+     "result: film-file search": 19.1,
+     "start-up floor": 11.3,
+     "result: pictures": 7.8,
+     "result: renders": 3.7,
+     "messages and reminders": 2.8,
+     "result: other": 2.2,
+     "result: routine": 0.9,
+     "result: whole-file .py read": 0.3
+    },
+    "named": {
+     "reading film code": 13.5,
+     "reading notes": 13.3,
+     "thinking": 12.5,
+     "start-up reading (rules, tools, first files)": 11.3,
+     "reading kit code": 8.6,
+     "writing notes": 8.1,
+     "looking at pictures": 7.8,
+     "commands": 7.3,
+     "renders": 6.1,
+     "writing code": 3.6,
+     "running checks and tools": 2.3,
+     "the app's notices and reminders": 2.3,
+     "reading chat records": 1.2,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "messages to Sam": 0.5,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "start-up and handover tools": 0.3,
+     "background-job notices": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 6,
+    "work_pct": 0.2,
+    "reads": [
+     [
+      "source/places_chamber.py",
+      10.2,
+      0.1122
+     ],
+     [
+      "source/commons_set.py",
+      9.0,
+      0.097
+     ],
+     [
+      "notes/commons.md",
+      5.9,
+      0.0668
+     ],
+     [
+      "story/commons-plan.txt",
+      3.0,
+      0.0338
+     ],
+     [
+      "notes/learn/commons-room-width-measure.py",
+      1.5,
+      0.0168
+     ],
+     [
+      "notes/commons-room-width-job.md",
+      0.8,
+      0.0097
+     ]
+    ],
+    "base_pct": 7.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 11
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 4,
+     "other": 5,
+     "shared:places_chamber.py": 2,
+     "shared:film_engine.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git fetch -q origin claude/create-claude-md-oe8z4g; g",
+      "",
+      1297
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "source/commons_set.py source/places_chamber.py story/ready-places.txt story/comm",
+      "SPEC",
+      "",
+      6700
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "story/ready-places.txt notes/commons.md notes/next-jobs.md",
+      "house-of-commons",
+      "",
+      23440
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "story/commons-plan.txt",
+      "sed -n 1,75p story/commons-plan.txt",
+      "",
+      3267
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "source/*.py source/commons_set.py source/places_chamber.py",
+      "bench_x|red_x|table_w|row_d|wall_x|box_w|STAND|table_l",
+      "",
+      9276
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/learn/commons-room-width-measure.py",
+      "^$",
+      "",
+      5990
+     ],
+     [
+      9,
+      "other",
+      "shared:places_chamber.py",
+      "source/places_chamber.py",
+      "sed -n 1,17p source/places_chamber.py; sed -n 75,330p source/places_chamber.py |",
+      "",
+      14088
+     ],
+     [
+      10,
+      "other",
+      "shared:places_chamber.py",
+      "source/places_chamber.py",
+      "sed -n 330,660p source/places_chamber.py | cut -c1-240 # all",
+      "",
+      17272
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "story/commons-plan.txt",
+      "places_chamber|commons_set",
+      "",
+      2029
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 120,190p source/commons_set.py; echo -----; sed -n 236,345p source/common",
+      "",
+      11899
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "CROSS",
+      "",
+      12131
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/commons_set.py source/places_parts.py",
+      "commons",
+      "",
+      11905
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/commons_set.py source/places_chamber.py story/ready-places.txt story/comm",
+      "^[+-]",
+      "",
+      5565
+     ],
+     [
+      17,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py notes/commons-one-road-job.md source/finish.py",
+      "commons",
+      "",
+      5542
+     ],
+     [
+      18,
+      "film",
+      "before show",
+      "story/ready-places.txt source/film_plan.py source/commons.py",
+      "cat > /tmp/w/cams.py <<'E' import sys,re sys.path.insert(0,'source') import plac",
+      "",
+      2980
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "sleep 75; tail -5 /tmp/w/stills.log; ls /tmp/w/new; ls references/commons/sam-ph",
+      "",
+      1047
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/commons.py",
+      "pkill -f \"commons.py stills /tmp/w/new\"; sleep 1 for g in \"1.65 7.65 46.55\" \"14.",
+      "",
+      397
+     ],
+     [
+      27,
+      "film",
+      "before show",
+      "source/places_chamber.py story/ready-places.txt source/commons.py",
+      "commons-10",
+      "",
+      233
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "/home/user/Animation-/notes/next-jobs.md /home/user/Animation-/notes/beards-job.",
+      "cd /tmp/w; for i in $(seq 1 20); do [ -n \"$(find new -name 't46.55.jpg')\" ] && [",
+      "",
+      432
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "story/ready-places.txt",
+      "cat > /tmp/w/cmp.py <<'E' import sys; sys.path.insert(0,'source') import places_",
+      "",
+      824
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "PROGRESS|frame",
+      "",
+      228
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "find / -xdev -mmin -3 \\( -name \"*.pkl\" -o -name \"*.png\" -o -name \"*.npz\" -o -nam",
+      "",
+      1113
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "notes/commons-room-width-job.md notes/commons.md notes/next-jobs.md notes/beards",
+      "Sam",
+      "",
+      3010
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "ls /root/.cache/filmcache/commons-540x960-ss1 | wc -l; a=$(find /root/.cache/fil",
+      "",
+      10
      ]
     ]
    },
