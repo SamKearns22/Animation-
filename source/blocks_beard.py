@@ -181,7 +181,9 @@ def out(d, q, sg):
     """(angle, height) -> a point on the face, on the side sg."""
     q = np.asarray(q, float); F = d.F; y = np.clip(q[:, 1], F.y0, F.y1); xs = np.linspace(0, 1, 90)[None] * np.maximum(F.hw(y), 1)[:, None]
     a = np.maximum.accumulate(ang(d, xs.ravel(), np.repeat(y, 90)).reshape(xs.shape), 1)
+    e = d.turn(np.c_[xs.ravel(), np.repeat(y, 90), F.Z(xs.ravel(), np.repeat(y, 90))] * [sg, 1, 1])[:, 0].reshape(xs.shape) * sg; edge = xs[np.arange(len(y)), np.argmax(np.where(xs > 40, e, -999), 1)]      # where a turned face goes out of sight: the far sideburn stops there (it folded back over the cheek to the eye)
     x = np.array([np.interp(v, a[i], xs[i]) if v < a[i, -1] else xs[i, -1] + (v - a[i, -1]) * 3 for i, v in enumerate(q[:, 0])])
+    x = np.where((q[:, 1] < 60) & (edge < xs[:, -1] - .5), np.minimum(x, edge), x)
     X = F.on_skin(np.stack([sg * np.minimum(x, xs[:, -1]), y], 1), 1.); X[:, 0] += sg * np.maximum(x - xs[:, -1], 0); X[:, 1] += q[:, 1] - y
     return X
 
