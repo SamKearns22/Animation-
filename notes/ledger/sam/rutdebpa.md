@@ -31,3 +31,6 @@ Please schedule a chat at 1:51am to redraw Dumbsday animatic with the new beard 
 ### 2026-12-24T22:54:58
 Y
 
+### 2026-12-25T06:52:55
+1. Add them to our kits for our citizens and crowds to use
+

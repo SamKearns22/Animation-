@@ -92,16 +92,13 @@ def _head(d, sex, age, no):
         if cut not in ('tied', 'bob', 'long') or not age or sex == 'm':
             no.append(f'the haircut "{st}" on a {"child" if age else "man"} (the kit\'s own is drawn)')
         cut = 'parted'
-    beard = None
+    beard = None                                                         # (Sam's Y to every kind, 25 Dec)
     if d.get('beard') is not None or d.get('full_beard'):
-        kind = d.get('beard_style', 'full')
-        beard = 'tache' if kind == 'moustache' else 'full'
-        if kind == 'goatee':
-            no.append('a goatee (a full beard is drawn)')
+        beard = dict(moustache='tache', droopy='droopy', goatee='goatee', santa='long', long='long').get(d.get('beard_style'), 'stubble' if d.get('beard_thin') else 'full')
     elif d.get('pencil') is not None:
-        beard = 'tache'
-    if d.get('stub'):
-        no.append('stubble (a clean face is drawn)')
+        beard = 'pencil'
+    elif d.get('stub'):
+        beard = 'stubble'
     for k, w in (('freckles', 'freckles'), ('piercings', 'piercings')):
         if d.get(k):
             no.append(w)
@@ -116,7 +113,7 @@ def _head(d, sex, age, no):
     if d.get('lips'):
         tint['lip'] = tuple(d['lips'])
     if beard:
-        b = d.get('beard') or d.get('pencil') or (d.get('full_beard') or {}).get('chin') or hair
+        b = d.get('beard') or d.get('pencil') or d.get('stub_c') or (d.get('full_beard') or {}).get('chin') or hair
         tint['beard'] = tuple(b)
     return name, tint
 

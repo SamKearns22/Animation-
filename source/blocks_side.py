@@ -223,7 +223,7 @@ class Draw:
         self._beard(sk, N)
         self._marks()
         self._mouth()
-        if self.P.get('beard', {}).get('kind') == 'tache':
+        if __import__('blocks_beard').kind(self.P) == 'tache':                                                # a moustache on its own lies over the lip
             __import__('blocks_beard').side_over(self, sk, N)
         self._nose()
         self._eye()
@@ -367,43 +367,7 @@ class Draw:
         P, c = self.P, self.P['col']
         if 'beard' not in P:
             return
-        import blocks_beard as BD
-        if BD.hairy(P):                                                # a full beard is hair, front and side alike (Sam's Y, 24 Dec)
-            return BD.side(self, sk, N)
-        b = P['beard']; e = np.array(b['edge'], float); t = b.get('thick', 6)
-        if 'foot' in b and e[-1, 0] < 70:                               # a moustache alone: the beard tool's own shape, round the corner of the mouth (24 Dec: side on, it grew a beard on the chin)
-            ex, my = self.ex, P['mouth_y']; wa = BD.pieces(P, self.F, 1, ex)['wa']; L = abs(P['mouth']['it'][-1][0]) * .66 + 2; hi = min(y for _, y in P['mouth']['ot']); f = lambda x: float(np.interp(x, e[:, 0], e[:, 1]))
-            q = BF.smooth([(0, f(0) + 1), (wa * .40, f(12) + 1), (wa * .82, f(20) + 6), (wa * 1.16, my - 4), (wa * 1.36, my + 6), (wa * 1.34, my + 10), (wa * 1.20, my + 9), (wa * .98, my + 1), (wa * .60, hi + 1), (0, hi + 1)], 120)      # a short round tip just past the mouth, as from the front
-            k = np.clip(q[:, 0] / wa, 0, 1.1) ** 2
-            q = np.stack([q[:, 0] * (1 + .16 * ex.get('wide', 0) + .10 * max(ex.get('smile', 0), 0) - .34 * ex.get('pucker', 0)), q[:, 1] - 11 * ex.get('smile', 0) * k], 1)      # it goes where the mouth's corner goes
-            z = self.fl(q[:, 1]) - np.interp(q[:, 0], [0, wa * .5, wa, wa * 1.35], [0, L * .42, L, L * 1.30])
-            q = np.stack([z, q[:, 1] + .30 * self.j * k * (q[:, 1] > my - 6)], 1)
-            m = np.minimum(self.mask(np.vstack([[(150, q[0, 1])], q, [(150, q[-1, 1])]])), cv2.dilate(sk, np.ones((int(2 * self.scale * self.sup) | 1,) * 2, np.uint8)))
-            self.paint(m, c.get('beard', c['hair'])); self.round(m, .9)
-            N[m > 127] = BF.BEARD
-            self.skin = np.maximum(self.skin, cv2.erode(m, np.ones((3, 3), np.uint8)))
-            return
-        full = [y for x, y in b['edge'] if x > 95 and y < 45]           # a full beard: under the nose, past the corner of the mouth, up the cheek to the hair before the ear, in one sweep
-        if full:
-            f = lambda x: float(np.interp(x, e[:, 0], e[:, 1]))
-            m_ = f(8)
-            e = np.array([(0, m_ - 1), (14, m_), (32, m_ + 5), (50, m_ - 3), (68, m_ - 26), (84, 34), (96, 8), (104, min(full[0], -8)), (118, min(full[0], -8) - 14)])
-        e = BF.smooth([tuple(v) for v in e], 80)
-        z = self.fl(e[:, 1]) - np.interp(e[:, 0], [0, 14, 50, 84, 103, 118, 128], [0, 3, 27, 82, 136, 146, 152]) if full else self.at(e[:, 0], e[:, 1])
-        q = self.low(np.stack([z, e[:, 1]], 1)); q[0, 0] += 60
-        lowest = self.y1 + 60 + self.j
-        if 'foot' in b:                                                 # a moustache or whiskers stop where their front drawing stops (24 Dec: side on, a moustache grew a beard on the chin)
-            ft = BF.smooth([tuple(v) for v in b['foot']], 60)
-            g = self.low(np.stack([self.at(ft[:, 0], ft[:, 1]), ft[:, 1]], 1)); g[0, 0] += 60
-            m = self.mask(np.vstack([q, g[::-1]]))
-        else:
-            m = self.mask(np.vstack([q, [(q[-1, 0], q[-1, 1]), (q[-1, 0], lowest), (120, lowest)]]))
-        r = int(round(t * self.scale * self.sup)) | 1
-        fat = cv2.dilate(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)) if r > 1 else sk
-        m = np.minimum(m, fat)
-        self.paint(m, c.get('beard', c['hair'])); self.round(m, .9)
-        N[m > 127] = BF.BEARD
-        self.skin = np.maximum(self.skin, cv2.erode(m, np.ones((3, 3), np.uint8)))
+        __import__('blocks_beard').side(self, sk, N)                   # every kind of beard is hair, front and side alike (Sam's Y, 25 Dec)
 
     def _ear(self, N):
         P, c = self.P, self.P['col']
