@@ -1,0 +1,361 @@
+{
+ "film": "christmas-preach",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-25",
+   "chat": "4d02f2ee",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.46,
+   "src": "estimate",
+   "sid": "session_01J1JB7Vwisv6HRQjiZ1jUEh",
+   "effort": "xhigh",
+   "steps": 14,
+   "hist_k": 123,
+   "kinds": {
+    "tool search": 29.3,
+    "page.py": 2.7,
+    "renders": 3.7,
+    "tool lookups": 0.9,
+    "reading guides": 0.4,
+    "app tools (chats, files sent)": 7.8,
+    "helper results": 1.3,
+    "Claude's words (thinking and writing)": 29.7,
+    "start-up reading": 19.9,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 19,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 0,
+    "other": 11
+   },
+   "split": {
+    "usd": 1.5611,
+    "total": 1.5611,
+    "floor_k": 33,
+    "blocks": {
+     "new writes": 45.8,
+     "Claude's words": 24.3,
+     "start-up floor": 23.1,
+     "carried history": 6.8
+    },
+    "origins": {
+     "Claude's words": 34.5,
+     "result: tool search": 26.1,
+     "start-up floor": 23.1,
+     "result: other": 6.9,
+     "messages and reminders": 5.0,
+     "result: page.py": 2.2,
+     "result: renders": 2.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.1,
+     "reading guides": 17.3,
+     "thinking": 11.4,
+     "writing notes": 9.5,
+     "commands": 8.7,
+     "app tools (chats, files sent)": 6.2,
+     "reading notes": 4.9,
+     "start-up and handover tools": 4.2,
+     "background-job notices": 3.7,
+     "renders": 2.2,
+     "messages to Sam": 1.9,
+     "helper and chat prompts": 1.6,
+     "running checks and tools": 1.4,
+     "writing code": 1.3,
+     "the app's notices and reminders": 1.1,
+     "reading kit code": 0.5,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "tool lookups": 0.2,
+     "helper results": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "messages from Sam": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 33,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      6.1,
+      0.0568
+     ],
+     [
+      "guides/job-packs.md",
+      4.0,
+      0.0416
+     ],
+     [
+      "notes/next-jobs.md",
+      2.6,
+      0.0231
+     ],
+     [
+      "notes/christmas-preach.md",
+      1.9,
+      0.0165
+     ],
+     [
+      "notes/_template.md",
+      1.6,
+      0.015
+     ],
+     [
+      "guides/satire.md",
+      1.0,
+      0.0101
+     ],
+     [
+      "guides/preflight.md",
+      1.0,
+      0.0101
+     ],
+     [
+      "guides/tiktok-design.md",
+      1.0,
+      0.0101
+     ],
+     [
+      "source/wikifetch.py",
+      1.1,
+      0.0097
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      0.7,
+      0.0066
+     ],
+     [
+      "source/kitlist.py",
+      0.7,
+      0.0066
+     ],
+     [
+      "notes/ledger/sam/jiz1jueh.md",
+      0.4,
+      0.0042
+     ],
+     [
+      "notes/archive/poker-mon.md",
+      0.4,
+      0.0042
+     ],
+     [
+      "story/status.md",
+      0.3,
+      0.0021
+     ]
+    ],
+    "base_pct": 5.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 7,
+     "other": 4,
+     "film notes": 2,
+     "shared:branches.py": 2,
+     "shared:places_grotto.py": 1,
+     "shared:wikifetch.py": 1,
+     "shared:blocks_face.py": 1,
+     "shared:status.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; git status | head; git branch -a; git log --oneline | ",
+      "",
+      6620
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "charles|highgrove|pok[e\u00e9]|arceus|christmas preach|king's",
+      "",
+      962
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "charles|highgrove|pokemon|pok\u00e9mon|arceus|christmas preach|king's speech",
+      "",
+      804
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; sed -n '1,70p' guides/job-packs.md",
+      "",
+      9571
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n '71,150p' /tmp/claude-limits/print-26349-672.tx",
+      "",
+      1077
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/ledger/sam/jiz1jueh.md notes/ledger notes/archive/poker-mon.md",
+      "upload|image|photo",
+      "",
+      3322
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/satire.md guides/preflight.md guides/tiktok-",
+      "^## \\|^### ",
+      "",
+      1402
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "find /mnt/user-data /mnt/attach -maxdepth 3 | head -30",
+      "",
+      95
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; sed -n '1,30p;44,92p' guides/film-quality-rules.md",
+      "",
+      14395
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      "guides/satire.md guides/preflight.md guides/tiktok-design.md",
+      "cd /home/user/Animation-; sed -n '1,61p' guides/satire.md; sed -n '1,15p' guides",
+      "",
+      12363
+     ],
+     [
+      10,
+      "other",
+      "shared:branches.py",
+      "source/branches.py notes/_template.md source/kitfilm.py",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      225
+     ],
+     [
+      13,
+      "other",
+      "shared:branches.py",
+      "/root/.claude/uploads/4d02f2ee-ef0a-598f-8f23-efef9edb87ae source/branches.py no",
+      "def \\|usage\\|begin",
+      "",
+      6171
+     ],
+     [
+      15,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "cd /home/user/Animation-; wc guides/kit-catalogue.md; sed -n '1,110p' guides/kit",
+      "",
+      16221
+     ],
+     [
+      16,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "cd /home/user/Animation-; git merge --no-edit -q origin/claude/create-claude-md-",
+      "",
+      7904
+     ],
+     [
+      25,
+      "other",
+      "shared:places_grotto.py",
+      "source/places_grotto.py source/places_furniture.py source/places_parts.py source",
+      "tree\\|fire\\|garland\\|wreath\\|till\\|counter\\|shelf\\|toy",
+      "",
+      10506
+     ],
+     [
+      26,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py notes/learn notes/ledger/*.md guides/pose-kits.md guides/bes",
+      "horse-gallop|coaster-practice|leap|whale",
+      "",
+      4515
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_face.py",
+      "notes/christmas-preach.md source/blocks_face.py source/blocks_speech.py source/s",
+      "cd /home/user/Animation-; cat > /tmp/kit.py <<'E' p='notes/christmas-preach.md';",
+      "",
+      6319
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md notes/christmas-preach-beats.md story/status.md",
+      "Plan",
+      "",
+      2096
+     ],
+     [
+      32,
+      "other",
+      "shared:status.py",
+      "source/status.py story/status.md",
+      "cd /home/user/Animation-; git diff --stat; python3 source/status.py 2>&1 | tail ",
+      "",
+      517
+     ]
+    ]
+   },
+   "notes_auto": 2,
+   "repeats_maybe": [
+    "References. 1 and 2, king at Highgrove, 3, king on drive at Highgrove, 4 and 5, Arceus, 6,"
+   ]
+  }
+ ],
+ "checks": {}
+}
