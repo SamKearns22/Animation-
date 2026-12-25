@@ -2905,80 +2905,80 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.83,
+   "cost": 2.12,
    "src": "estimate",
    "sid": "session_01GznaAV11ct4Pt8PhxPbX98",
    "effort": "high",
-   "steps": 76,
-   "hist_k": 320,
+   "steps": 89,
+   "hist_k": 335,
    "kinds": {
-    "film-file search": 6.5,
-    "tool search": 25.1,
-    "whole-file .py read": 0.7,
+    "film-file search": 5.9,
+    "tool search": 24.2,
+    "whole-file .py read": 0.6,
     "routine": 0.2,
     "renders": 2.0,
-    "pictures": 5.9,
+    "pictures": 6.4,
     "reading chat records": 0.5,
-    "reading notes": 2.7,
+    "reading notes": 2.6,
     "small shell commands (listing, moving, copying)": 0.4,
     "edit results": 0.1,
     "reading kit code": 0.8,
     "tool lookups": 0.1,
     "app tools (chats, files sent)": 0.1,
-    "Claude's words (thinking and writing)": 34.7,
-    "start-up reading": 15.9,
-    "messages and reminders": 4.2
+    "Claude's words (thinking and writing)": 35.2,
+    "start-up reading": 16.1,
+    "messages and reminders": 4.8
    },
    "calls": {
     "film-file search": 13,
-    "tool search": 71,
+    "tool search": 75,
     "whole-file .py read": 2,
     "page.py": 0,
     "routine": 1,
-    "renders": 4,
-    "pictures": 15,
-    "other": 15
+    "renders": 5,
+    "pictures": 18,
+    "other": 16
    },
    "split": {
-    "usd": 6.6951,
-    "total": 6.6951,
+    "usd": 7.7542,
+    "total": 7.7542,
     "floor_k": 50,
     "blocks": {
-     "carried history": 34.1,
-     "new writes": 32.2,
-     "Claude's words": 18.8,
-     "start-up floor": 14.9
+     "carried history": 38.7,
+     "new writes": 29.4,
+     "Claude's words": 17.4,
+     "start-up floor": 14.5
     },
     "origins": {
-     "Claude's words": 32.5,
-     "result: tool search": 26.7,
-     "start-up floor": 14.9,
-     "result: pictures": 8.0,
-     "result: other": 6.7,
+     "Claude's words": 31.8,
+     "result: tool search": 26.6,
+     "start-up floor": 14.5,
+     "result: pictures": 9.0,
+     "result: other": 6.5,
+     "messages and reminders": 4.3,
      "result: film-file search": 4.2,
-     "messages and reminders": 3.9,
      "result: renders": 3.0,
      "Claude's edits": 0.1,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "reading kit code": 18.4,
-     "start-up reading (rules, tools, first files)": 14.9,
-     "thinking": 11.7,
-     "writing code": 11.3,
-     "reading notes": 8.8,
-     "looking at pictures": 8.0,
-     "commands": 6.2,
-     "renders": 5.9,
-     "running checks and tools": 5.5,
-     "writing notes": 2.9,
-     "the app's notices and reminders": 2.4,
-     "background-job notices": 1.0,
+     "reading kit code": 18.3,
+     "start-up reading (rules, tools, first files)": 14.5,
+     "thinking": 11.5,
+     "writing code": 10.7,
+     "looking at pictures": 9.0,
+     "reading notes": 8.6,
+     "commands": 6.0,
+     "renders": 5.8,
+     "running checks and tools": 5.6,
+     "writing notes": 3.1,
+     "the app's notices and reminders": 2.5,
+     "background-job notices": 1.1,
      "start-up and handover tools": 0.8,
      "reading chat records": 0.7,
+     "our hooks (start-up, checks after each step)": 0.7,
      "messages to Sam": 0.6,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "small shell commands (listing, moving, copying)": 0.4
+     "small shell commands (listing, moving, copying)": 0.5
     },
     "leftover": 0.0
    },
@@ -2990,35 +2990,35 @@
      [
       "notes/patriots-2-new.md",
       7.5,
-      0.1663
+      0.1857
      ],
      [
       "story/patriots-2-new-plan.txt",
       3.7,
-      0.0823
+      0.0919
      ],
      [
       "source/film_plan.py",
       1.8,
-      0.0408
+      0.0455
      ],
      [
       "story/patriots-2-new-places.txt",
       1.7,
-      0.0374
+      0.0417
      ],
      [
       "notes/patriots-2-new-beats.md",
       1.1,
-      0.0236
+      0.0263
      ],
      [
       "guides/fix-pack.md",
       0.8,
-      0.0172
+      0.0192
      ]
     ],
-    "base_pct": 11.3
+    "base_pct": 11.5
    },
    "search": {
     "show": 0,
@@ -3026,9 +3026,9 @@
      "no show": 13
     },
     "other": {
-     "other": 16,
+     "other": 19,
      "shared:handover.py": 1,
-     "film notes": 1,
+     "film notes": 2,
      "shared:film_plan.py": 11,
      "shared:look.py": 1,
      "shared:sheet.py": 3,
@@ -3806,6 +3806,42 @@
       "cd /home/user/Animation-; tail -3 /tmp/claude-0/-home-user-Animation-/81f721f1-6",
       "",
       37
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "source/data/critique-src/patriots-2-new-anim2.json",
+      "cd /home/user/Animation-; git status --short; git add source/data/critique-src/p",
+      "",
+      181
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "date; ps aux --sort=-%cpu | grep patriots_2_new | grep -v grep | awk '{print $3,",
+      "",
+      161
+     ],
+     [
+      128,
+      "other",
+      "film notes",
+      "notes/patriots-2-new.md",
+      "cd /home/user/Animation-; python3 - <<'E' import re p='notes/patriots-2-new.md';",
+      "",
+      328
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add notes && git commit -qm \"The Patriots 2 again:",
+      "",
+      67
      ]
     ]
    },
