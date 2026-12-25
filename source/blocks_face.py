@@ -516,7 +516,7 @@ class Draw:
             a, b = np.meshgrid(np.linspace(0, v.shape[1] - 1, nc, dtype=np.float32), np.linspace(0, len(v) - 1, nr, dtype=np.float32))
             self.nk = cv2.remap(v, a, b, cv2.INTER_LINEAR).reshape(-1, 3); self.rings = neck
         if self.solo:                                            # just big enough for this head at this turn
-            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30)
+            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; hi[1] += 95 if F.P.get('beard', {}).get('kind') == 'long' else 0; j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30)
             a = [PIVOT[i] - (np.ceil((PIVOT[i] - lo[i]) * scale) + snap[i] % 1) / scale for i in (0, 1)]      # whole picture dots
             self.box = (a[0], a[1], a[0] + np.ceil((hi[0] - a[0]) * scale + 1e-6) / scale, a[1] + np.ceil((hi[1] - a[1]) * scale + 1e-6) / scale)
         box = self.box
@@ -854,6 +854,8 @@ class Draw:
         if self.on:
             BD.front(self, skin, face)
         self.features(skin, face)
+        if self.on:
+            BD.front_over(self, face)
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
