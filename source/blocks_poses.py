@@ -437,8 +437,8 @@ def _skin(G):
 
 
 def finger(S, G, sd):
-    """A pointing hand instead of the plain circle (Sam, 25 Dec: "learn to point (produce a pointing finger)"): a fist, the first finger out, the thumb beside it. 'accuse' front on: straight at us, the
-    fingertip end on and the whole hand bigger; anywhere else along the arm."""
+    """A pointing hand: our plain circle with one simple finger, no thumb, no other fingers, no nail (Sam, 25 Dec: "Our hands are circles but a point can produce one simple finger"). 'accuse' front on: at
+    us, the circle bigger as it is nearer and the finger short, its tip the nearest and widest part; anywhere else straight along the arm."""
     s, k, H, E = G['s'], G['k'], G['hand' + sd], G['el' + sd]
     sk, R = _skin(G), B.hand_r(s) * k
     d = B.unit(H - E)
@@ -456,23 +456,14 @@ def finger(S, G, sd):
             S.shape(S.tube(q, r_, start=True), coat, hide=S.tube(np.linspace(E, E + u_ * .45, 8), np.full(8, .0500 * k * lk), start=False))      # one piece round the elbow; no line across the upper arm it grows from
             if s['wear'] == 'two_piece' or s.get('uni', {}).get('under') in ('footman', 'shirt'):
                 S.shape(S.tube([W_ - d * .034 * k, W_ - d * .004 * k], np.array([.060, .058]) * k * lk, start=False), s.get('shirt', (244, 244, 240)), .9)
-        at = lambda p: H + (np.asarray(p, float)[:, :1] * o * np.array([1., 0.]) + np.asarray(p, float)[:, 1:] * np.array([0., 1.])) * R      # noqa: E731
-        cap = lambda a, b, r: S.tube(np.linspace(*at([a, b]), 14), np.full(14, r * R), start=True, end=True)                                 # noqa: E731
-        S.shape(S.poly(at(FL._curve(np.array([(-.52, -1.20), (-.92, -.62), (-1.00, .10), (-.74, .66), (-.20, .86), (.40, .74), (.80, .36), (.84, -.20), (.66, -.72), (.22, -1.16)])))), sk)
-        for a, b, r in (((-.16, -.86), (.42, -.84), .20), ((-.22, -.50), (.60, -.48), .235), ((-.20, -.08), (.70, -.06), .255)):
-            S.shape(cap(a, b, r), sk, .85)
-        S.shape(cap((.92, -.02), (.56, .56), .235), sk, .9)
-        S.shape(cap((-.42, .30), (-.16, .46), .40), sk, .9)                  # the finger coming at us: its root behind, its tip in front
-        S.shape(S.disc(at([(-.10, .50)])[0], .40 * R), sk, 1)
-        S.shape(S.poly(at(FL._curve(np.array([(-.27, .66), (-.22, .80), (-.10, .84), (.02, .80), (.07, .66), (-.10, .61)])))), tuple(min(255, int(v * 1.07 + 6)) for v in sk), .55)
+        S.shape(S.disc(H, R), sk)
+        way = B.unit(np.array([.80 * o, -.60]))                            # forward and a little down and in: end on it read as a ring, upwards as a finger raised
+        a_ = H + way * R * .10
+        S.shape(S.tube(np.linspace(a_, H + way * R * 1.55, 16), np.linspace(.27, .39, 16) * R, start=True, end=True), sk, hide=S.disc(a_, .33 * R))      # its root is open: it grows out of the circle
         return
-    up = np.array([-d[1], d[0]]) * (1 if d[0] >= 0 else -1)
-    at = lambda x, y: H + (d * x + up * y) * R                             # noqa: E731
-    S.shape(tube(at(.20, .42), at(2.45, .40), .30, .235), sk)
-    S.shape(S.poly(np.array([at(x, y) for x, y in FL._curve(np.array([(-1.0, -.52), (-1.02, .30), (-.55, .82), (.20, .84), (.86, .62), (1.06, .10), (1.00, -.45), (.55, -.92), (-.30, -.95)]))])), sk)
-    for y in (.12, -.30):
-        S.line([at(.42, y), at(1.02, y - .02)], .75)
-    S.shape(tube(at(-.30, .30), at(.80, .52), .27, .22), sk, .85)
+    S.shape(tube(H + d * .3 * R, H + d * 2.45 * R, .29, .25), sk)           # behind the circle, so the circle stays whole
+    S.shape(S.disc(H, R), sk)
+
 
 
 FL.FINGER = finger
