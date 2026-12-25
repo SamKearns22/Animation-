@@ -26,19 +26,21 @@ K face: grave
 K looks: us
 K shakes: slight at "near"
 
-## shot 3 (the toy shop queue): to line 4 -0.15
-view: shop counter
+## shot 3 (the toy shop queue, from its side): to line 4 -0.15
+# Sam, 25 Dec: "I want the shot from the side of the queue, counter at the end to the left, everyone turned slightly inwards rather than all pointing to the side, just like the queue in Patriot Christmas."
+# (his own ask for a turn towards us, rule 38). THE TURN IS NOT DRAWN YET: notes/turned-in-job.md makes it and its word; until then `faces` below is flat profile and is never sent to him.
+view: shop side
 people: C, M, W, K, P, Q, R
-C: at -0.2 1.5, faces M
-M: at -0.27 3.25, faces us
-W: at 0.24 3.3, faces us
-K: at 0.88 3.75, faces us
-P: at 1.3 4.6, faces us
-Q: at 1.64 5.4, faces us
-R: at 0.56 6.3, faces us
+C: at 0.15 1.72, faces M
+M: at 0.0 2.95, faces C
+W: at 0.45 3.24, faces C
+K: at 0.75 3.68, faces C
+P: at 0.15 4.0, faces C
+Q: at -0.35 4.27, faces C
+R: at 0.5 4.42, faces C
 K face: sour
 K looks: at C
-C hand R: to .31 1.22
+C arms: R aside
 C shakes: at "not even"
 C face: apologetic
 W face: defeated

@@ -17,9 +17,9 @@ match: his voice runs on over the cut
 choices: tree lights beside his head
 
 shot 3
-camera: behind the counter at eye height 1.7 m, close on the queue; the cashier's back at the left edge
-lead: the King, right of the middle, second in the queue
-focus: the sign, then his sour face just above it
+camera: square on to the queue from its side, counter at the left end (Sam's words, 25 Dec); a grown-up a third of the picture high
+lead: the King, right of the middle, second in the queue, clear of everyone
+focus: the sign at the left, then his sour face
 next focus: his face in the hall
 match: his voice runs on
 choices: the couple dejected; the three behind restless; full shelves behind them all
