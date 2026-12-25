@@ -34,6 +34,7 @@ LINE = .0030                                                    # the pen, metre
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
+FINGER = None                                                   # blocks_poses.finger: the pointing hand
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
 SAME = {}                                                        # the last heads drawn, each with all that decides it to the last dot: asked for again, they are not drawn again
@@ -1592,6 +1593,8 @@ def _arm(S, G, sd):
     if G['J']['F'].get('glide') == 'ahead' and not G['side'] and np.linalg.norm(G['hand' + sd] - E) < .12 * k and sd not in G.get('tucked', ()):      # the forearm points at us: the hand is in front of its own sleeve
         S.shape(S.disc(G['hand' + sd], r), skin)
     how = (G['J']['F'].get('held', s.get('held')) or {}).get(sd)
+    if not how and G.get('arm', {}).get(sd) in ('accuse', 'point') and sd not in G.get('tucked', ()):      # a pointing finger (blocks_poses.finger)
+        FINGER(S, G, sd)
     if how:
         HELD[how['kind']](S, G, sd, how)
     if _kit(s, 'arm'):

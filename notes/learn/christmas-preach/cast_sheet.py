@@ -46,7 +46,7 @@ def poses(a='accuse'):
     L = looks(); full = (0, .93, 2.02)
     K = lambda v, **k: ('K', v, k, full, 900, .56)
     return [K('front', ex=L['warm'], arms=dict(R='put'), put=dict(R=(-.335, .912)), prop=(chair,)), K('front', ex=L['unimpressed'], arms=dict(R='pocket')),
-            K('front', ex=L['sour']), K('right', ex=L['sour']), K('front', ex=L['betrayed'], arms=dict(R='accuse')), K('right', ex=L['shout'], arms=dict(R='accuse'))]
+            K('front', ex=L['sour']), K('right', ex=L['sour']), K('front', ex=L['betrayed'], arms=dict(R='accuse')), K('right', ex=L['betrayed'], arms=dict(R='accuse'))]
 
 if __name__ == '__main__':
     what, out = sys.argv[1:3]
@@ -56,7 +56,7 @@ if __name__ == '__main__':
         J = lambda w, v, **k: (w, v, k, (0, .95, 2.06), 760, .62)
         import film_plan as FP
         ex = lambda q: {k: v for k, v in FP.feel(q).items() if k != 'gaze'}
-        grid([J('C', 'front', ex=ex('apologetic'), arms=dict(R='aside')), J('C', 'front', ex=dict(ex('sad'), jaw=.4)), J('M', 'front', ex=ex('defeated')), J('W', 'front', ex=dict(ex('sad'), blink=1.)),
+        grid([J('C', 'front', ex=ex('apologetic'), arms=dict(R='point')), J('C', 'front', ex=dict(ex('sad'), jaw=.4)), J('M', 'front', ex=ex('defeated')), J('W', 'front', ex=dict(ex('sad'), blink=1.)),
               J('P', 'front', ex=ex('exasperated'), arms='hips'), J('Q', 'front', ex=ex('defeated'), arms='folded'), J('R', 'front', ex=ex('bored'), arms='folded'), J('R', 'right', ex=ex('irritated'), lean=10),
               J('H', 'right', ex=dict(ex('furious big'), jaw=0, lip_up=1.2, lip_down=1.2, clench=1), lean=-16, arms=dict(R='hold', L='hold')), J('G', 'right', ex=ex('startled big'), lean=14, arms=dict(R='hold', L='hold')), J('F', 'right', ex=ex('pleading'), arms=dict(R='aside')), J('H', 'front', ex=ex('startled big'), arms=dict(R='open', L='open'))], 4, out)
     if what == 'poses':
@@ -80,3 +80,7 @@ if __name__ == '__main__':
         out_ = [label(fit(r[0:3]), names[:3]), label(fit(r[3:6]), names[3:]), label(fit(r[n:m]), ['back', 'hand on the chair', 'hand in pocket', 'in the queue', 'queue, side', 'arm up at us', 'arm up, side'])]
         out_ += [label(fit(r[m + 9 * i:m + 9 * i + 9]), [q for _, q in cols[3 * i:3 * i + 3]]) for i in range(3)]
         Image.fromarray(np.vstack(out_)).save(out, quality=92)
+    if what == 'point':
+        L = looks()
+        grid([('K', 'front', dict(ex=L['betrayed'], arms=dict(R='accuse')), (0, 1.40, .86), 1000, .8), ('C', 'front', dict(arms=dict(R='point')), (-.30, 1.18, 1.28), 1000, .8),
+              ('K', 'right', dict(ex=L['betrayed'], arms=dict(R='accuse')), (.28, 1.30, 1.10), 1000, .8), ('H', 'front', dict(arms=dict(L='accuse')), (0, 1.40, .98), 1000, .8)], 2, out)

@@ -8,7 +8,7 @@
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
                                   between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
-  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'pocket': a hand in the trouser pocket; 'accuse': flung up at us; 'open': opened in front of the chest
+  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'pocket': a hand in the trouser pocket; 'accuse': pointing at us; 'point': the arm out, pointing at a thing (F['point']); both draw a pointing finger; 'open': opened in front of the chest
   f['glide'] = True ............. between two places shoulder and elbow turn evenly (without it a blend can flip from one side to the other in one picture); 'ahead': the forearms swing towards us, hands go straight up
   HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen, bailer (a cut bottle): f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
 
@@ -270,11 +270,16 @@ def _st(G, sd, name):
         if G['side']:
             return by(P(.030, -.030), V(.16, -1), 1., .90)
         return by(P(w(-.02) * .80, -.040), V(-.24, -1), .97)
-    if name == 'accuse':                                                # "you!": the arm flung up and across at us, the hand level with his chin, clear of the face; never straight down the lens
+    if name == 'accuse':                                                # "you!": pointing at us (references/hands): the elbow low, the hand up in front of the shoulder, nearer us and so bigger; finger() draws it
         a = float(G['J']['F'].get('accuse', 1.))                         # 0 to 1: a jab of it, by the film
         if G['side']:
-            return by(Sh + V(.44, .08 + .05 * a) * k, V(1, .10), 1.)
-        return by(P(s['shx'] * s['wide'] + .085 + .02 * a, .52 + .05 * a), V(-.30, 1), .90)
+            return by(Sh + V(.50, .02 + .04 * a) * k, V(1, .06), 1.)
+        return by(P(.140, .375 + .030 * a), V(-.34, 1), .80, .80)
+    if name == 'point':                                                 # the whole arm out, the finger at a thing beside him (side on: ahead); F['point'] = {'R': (x, y)} says where, metres from between his feet
+        t = (G['J']['F'].get('point') or {}).get(sd)
+        d = V(.94, -.34) if t is None else np.asarray(t, float) - Sh
+        d = B.unit(d)
+        return by(Sh + d * (lu + lf) * .95, d, 1.)
     if name == 'wave':                                                  # an arm up over the head with something in the hand
         w = float(G['J']['F'].get('wave', 0.))
         H = P(s['shx'] * s['wide'] + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k
@@ -292,7 +297,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse')
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse', 'point')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
@@ -429,6 +434,48 @@ def pint(S, G, sd, how):
 
 def _skin(G):
     return B.face_of(G['s']).P['col']['skin']
+
+
+def finger(S, G, sd):
+    """A pointing hand instead of the plain circle (Sam, 25 Dec: "learn to point (produce a pointing finger)"): a fist, the first finger out, the thumb beside it. 'accuse' front on: straight at us, the
+    fingertip end on and the whole hand bigger; anywhere else along the arm."""
+    s, k, H, E = G['s'], G['k'], G['hand' + sd], G['el' + sd]
+    sk, R = _skin(G), B.hand_r(s) * k
+    d = B.unit(H - E)
+    tube = lambda p, q, a, b=None: S.tube(np.linspace(p, q, 14), np.linspace(a, b or a, 14) * R, start=True, end=True)      # noqa: E731
+    if G['view'] == 'front' and G['arm'].get(sd) == 'accuse':
+        o = 1. if H[0] < G['sp'][:, 0].mean() else -1.                      # towards his middle
+        n = np.array([-d[1], d[0]])
+        lk, R = .35 + .65 * s['limb'], R * 1.34
+        W_ = H - d * R * .95
+        coat = s['robe'] if s['wear'] == 'robe' else s.get('sleeve', s['top'])
+        if not s.get('short') and s['wear'] != 'armour':                    # the sleeve comes at us: wider at the cuff than at the elbow
+            q = np.linspace(E, W_ - d * .030 * k, 14)
+            r_ = np.linspace(.0560 if s['wear'] != 'robe' else .0590, .068, 14) * k * lk
+            u_ = G['sh' + sd] - E
+            S.shape(S.tube(q, r_, start=True), coat, hide=S.tube(np.linspace(E, E + u_ * .45, 8), np.full(8, .0500 * k * lk), start=False))      # one piece round the elbow; no line across the upper arm it grows from
+            if s['wear'] == 'two_piece' or s.get('uni', {}).get('under') in ('footman', 'shirt'):
+                S.shape(S.tube([W_ - d * .034 * k, W_ - d * .004 * k], np.array([.060, .058]) * k * lk, start=False), s.get('shirt', (244, 244, 240)), .9)
+        at = lambda p: H + (np.asarray(p, float)[:, :1] * o * np.array([1., 0.]) + np.asarray(p, float)[:, 1:] * np.array([0., 1.])) * R      # noqa: E731
+        cap = lambda a, b, r: S.tube(np.linspace(*at([a, b]), 14), np.full(14, r * R), start=True, end=True)                                 # noqa: E731
+        S.shape(S.poly(at(FL._curve(np.array([(-.52, -1.20), (-.92, -.62), (-1.00, .10), (-.74, .66), (-.20, .86), (.40, .74), (.80, .36), (.84, -.20), (.66, -.72), (.22, -1.16)])))), sk)
+        for a, b, r in (((-.16, -.86), (.42, -.84), .20), ((-.22, -.50), (.60, -.48), .235), ((-.20, -.08), (.70, -.06), .255)):
+            S.shape(cap(a, b, r), sk, .85)
+        S.shape(cap((.92, -.02), (.56, .56), .235), sk, .9)
+        S.shape(cap((-.42, .30), (-.16, .46), .40), sk, .9)                  # the finger coming at us: its root behind, its tip in front
+        S.shape(S.disc(at([(-.10, .50)])[0], .40 * R), sk, 1)
+        S.shape(S.poly(at(FL._curve(np.array([(-.27, .66), (-.22, .80), (-.10, .84), (.02, .80), (.07, .66), (-.10, .61)])))), tuple(min(255, int(v * 1.07 + 6)) for v in sk), .55)
+        return
+    up = np.array([-d[1], d[0]]) * (1 if d[0] >= 0 else -1)
+    at = lambda x, y: H + (d * x + up * y) * R                             # noqa: E731
+    S.shape(tube(at(.20, .42), at(2.45, .40), .30, .235), sk)
+    S.shape(S.poly(np.array([at(x, y) for x, y in FL._curve(np.array([(-1.0, -.52), (-1.02, .30), (-.55, .82), (.20, .84), (.86, .62), (1.06, .10), (1.00, -.45), (.55, -.92), (-.30, -.95)]))])), sk)
+    for y in (.12, -.30):
+        S.line([at(.42, y), at(1.02, y - .02)], .75)
+    S.shape(tube(at(-.30, .30), at(.80, .52), .27, .22), sk, .85)
+
+
+FL.FINGER = finger
 
 
 def phone(S, G, sd, how):

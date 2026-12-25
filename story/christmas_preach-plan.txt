@@ -21,21 +21,23 @@ K nods: at "Merry"
 ## shot 2 (closer, as photo 2): to line 3 -0.15
 view: hall close
 people: K
-K arms: hang
+K hand R: rest
 K face: grave
 K looks: us
 K shakes: slight at "near"
 
-## shot 3 (the toy shop queue): to line 4 -0.15
-view: shop counter
+## shot 3 (the toy shop queue, from its side): to line 4 -0.15
+# Sam, 25 Dec: "I want the shot from the side of the queue, counter at the end to the left, everyone turned slightly inwards rather than all pointing to the side, just like the queue in Patriot Christmas."
+# (his own ask for a turn towards us, rule 38). THE TURN IS NOT DRAWN YET: notes/turned-in-job.md makes it and its word; until then `faces` below is flat profile and is never sent to him.
+view: shop side
 people: C, M, W, K, P, Q, R
-C: at -0.7 1.5, faces M
-M: at -0.62 3.25, faces us
-W: at -0.08 3.3, faces us
-K: at 0.92 3.75, faces us
-P: at 1.45 4.6, faces us
-Q: at 1.95 5.4, faces us
-R: at 2.35 6.2, faces us
+C: at 0.15 1.72, faces M
+M: at 0.0 2.95, faces C
+W: at 0.45 3.24, faces C
+K: at 0.75 3.68, faces C
+P: at 0.15 4.0, faces C
+Q: at -0.35 4.27, faces C
+R: at 0.5 4.42, faces C
 K face: sour
 K looks: at C
 C arms: R aside
@@ -49,10 +51,9 @@ Q face: irritated
 R face: bored
 
 ## shot 4 (the hall, chest up): to line 5 -0.15
-view: hall close
+view: hall accuse
 people: K
 K: at 0 1.5, faces us
-camera: waist K
 K face: betrayed
 K looks: us
 K arms: R accuse from "you"
