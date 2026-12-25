@@ -42,7 +42,7 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 - **A blow:** wind up, one or two drawings to land, a held impact, the follow-through. One clear blow beats flailing. The body goes the way it was pushed, on the drawing after the hit, sized to the blow.
 - **A fall** comes in stages (knees, hips, shoulder, head) and never slows until it lands. A body on the floor is 1.8 m long: plan the space first.
 - **Gestures** land on the stressed word. Politicians: the open palm, the chop, the point, the hand on the heart, the shrug.
-- **Mouths** take their shapes from how the word sounds, a drawing early, shut in the pauses. A letter being typed or thought is heard, not spoken: the mouth stays still.
+- **Mouths** are flat cut-outs picked by how the word sounds, a drawing early, held, shut in the pauses; the jaw never moves. A letter being typed or thought is heard, not spoken: the mouth stays still.
 - **What hangs** (a tie, hair, a lanyard) follows a beat behind, swings past and settles.
 - **A car:** near leg first, the head ducks, a hand on the frame; driving, small steering moves and the body swaying with the turns. The wheel stands nearly upright, facing the driver.
 - **Riding** (`source/mounts.py`, side on only, an old plain drawing): sits at the walk and canter, rises at the trot, up off the saddle at the gallop.

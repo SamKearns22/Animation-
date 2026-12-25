@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""MAP  blocks_speech: lips that flow (Sam, 23 Dec, on Dumbsday's rough version: "make their mouth movements a bit more natural"), for the traced heads (blocks_face).
-Before: one of ten fixed mouths at a time, picked from the SPELLING, every letter as long as the next, so the mouth jumped between unlike shapes about ten times a second.
-Now, as animators do it: how the word SOUNDS, vowels held longer than consonants, each sound leaning into its neighbours, m / b / p always shut for a drawing, and the
-jaw as wide as the voice is loud.
-  sounds(word) ......... its sounds (CMU's dictionary; the ones used are kept in source/data/sounds.json, so no install is needed; a word not there falls back to spelling)
+"""MAP  blocks_speech: how everybody talks (Sam, 25 Dec: his pick, "1"; before: "2D dialogue paper cut outs like we did for all of our previous films"). Flat cut-out mouths, one fixed drawing swapped for the next on a face that stays
+still, picked by how the words SOUND and held; and the face acts on the words that matter. By itself, in every film; nothing to switch on.
+From 23 to 25 Dec one traced mouth was stretched and slid from sound to sound, the chin with it: "plastic, loose and inexact ... somewhat 3D puppet mouth". Never again (notes/mouth-job.md).
+  sounds(word) ......... its sounds: the ones typed in by hand (source/data/sounds.json), else CMU's whole dictionary (source/data/cmudict.gz); a word in neither is guessed from its spelling, and that is said
   SHAPE, HOLD .......... what each sound does to the jaw and lips; how long it lasts beside the others
-  Lips(words, voice) ... one speaker's line: words [(start, end, word)], voice (samples, rate, start). lips.at(t) -> (the face's values, how much they are talking 0 to 1)
+  CUT, POSE, FITS ...... the eleven mouths (drawn by blocks_face.Draw.fitted from the front, blocks_side._cutout from the side); which fit which sound
+  Lips(words, voice) ... one speaker's line: words [(start, end, word)], voice (samples, rate, start). lips.at(t) -> ({'say': the mouth's number in CUT from 1, 'jaw': how big, ...}, talking 0 or 1)
+  opened(jaw, ...) ..... the cut-out for a feeling that opens the mouth by itself (a gasp, a laugh, a shout)
+  Beats(...) ........... which words matter, and what brows, lids and head do on each; face(mood, t) -> the feeling with that laid on it; dip(t); blinks
   loud(voice) .......... how loud the voice is through the line, 0 to 1
-  WAY .................. how mouths are drawn (Sam's choice pending, 25 Dec, notes/mouth-job.md): 'slide' = as above, today's; 'cut' = fixed flat drawings, each held, swapped one for another;
-                         'lips' = the person's own traced lips put in the same fixed poses and held. Env MOUTHS=cut (+act: ACT, the face acts on the stressed words)
-  CUT, Cuts(...) ....... the eleven fixed mouths, and one speaker's line in them: at(t) -> ({'say': number of the drawing, 'jaw': how big}, talking 0 or 1)
-  Beats(...) ........... which words are stressed, and what brows, lids and head do on each; face(mood, t) -> the feeling with that laid on it; dip(t), blinks
-    python3 source/blocks_speech.py learn WORD ...     keep new words' sounds (needs: pip install cmudict)
+    python3 source/blocks_speech.py say WORD ...                 its sounds and mouths
+    python3 source/blocks_speech.py learn arceus "AA1 R K IY0 AH0 S"      a new word's sounds by hand
 """
 import gzip
 import json
@@ -23,12 +22,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEPT = os.path.join(HERE, 'data', 'sounds.json')
-_K = {}
-WAY, _, ACT = os.environ.get('MOUTHS', 'slide').partition('+')
-FEW = WAY == 'four'                                                    # only the four mouths of the first films (ed.mouth_shape): shut, a little open, wide open, round
-OLD = WAY == 'before'
-FIT = WAY == 'fitted'                                                  # the cut-outs made again for the traced heads
-WAY = 'cut' if FEW or OLD or FIT else WAY
+_K, GUESSED = {}, set()
 CH = ('jaw', 'wide', 'pucker', 'lip_up', 'lip_down')
 #            jaw  wide pucker up  down
 SHAPE = dict(AA=(.95, .10, .00, 0, 0), AE=(.82, .45, .00, 0, 0), AH=(.55, .10, .00, 0, 0), AO=(.72, .00, .50, 0, 0), EH=(.55, .45, .00, 0, 0), IH=(.32, .45, .00, 0, 0),
@@ -68,13 +62,16 @@ def _known(w):
 
 
 def sounds(word):
-    if WAY != 'slide' and '-' in word.strip('-'):                         # smash-and-grab: three words
+    if '-' in word.strip('-'):                         # smash-and-grab: three words
         return [p for q in word.split('-') if q for p in sounds(q)]
     w = re.sub(r"[^a-z']", '', word.lower().replace('é', 'e')).strip("'")
     if w in kept():
         return kept()[w].split()
-    if WAY != 'slide' and _known(w):                                      # today's way ('slide') knew only the words somebody had typed in by hand, and guessed the rest from their spelling: every word of Christmas Preach but a few (25 Dec)
+    if _known(w):
         return _known(w)
+    if w and w not in GUESSED:
+        GUESSED.add(w)
+        print(f'mouths: "{w}" is not in the dictionary, so its mouth is guessed from its spelling. To set it: python3 source/blocks_speech.py learn {w} "SOUNDS"', file=sys.stderr)
     import mouths
     as_ = dict(MBP='M', etc='T', E='EH1', AI='AE1', O='AO1', U='UW1', WQ='W', FV='F', L='L')
     out = []
@@ -105,9 +102,8 @@ def loud(voice, rate, step=.01, win=.05):
     return np.clip(e / max(np.percentile(e, 92), 1e-6), 0, 1.15)
 
 
-class Lips:
-    LEAD = .06                                                           # the mouth is there just before the sound; also the middle of a drawing held for two frames
-
+class _Sounds:
+    """Where each sound of a line falls in time."""
     def __init__(self, words, voice=None):
         self.e = None if voice is None else (loud(voice[0], voice[1]), float(voice[2]))
         K = []
@@ -133,21 +129,6 @@ class Lips:
         e, t0 = self.e
         return np.interp(np.asarray(t, float) - t0, np.arange(len(e)) * .01, e, 0, 0)
 
-    def at(self, t):
-        t = t + self.LEAD
-        w = self.pull * np.exp(-((t - self.c) / (.035 + .42 * self.d)) ** 2)
-        tot = w.sum() + .06                                             # .06: the resting mouth, which has it when nobody speaks
-        v = (w[:, None] * self.S).sum(0) / tot
-        talk = float(np.clip(1.15 * w.sum() / tot, 0, 1))
-        if self.e:
-            v[0] *= .55 + .55 * float(np.mean(self.level([t - .02, t + .02])))
-        ex = dict(zip(CH, map(float, v)))
-        if self.shut.any():                                             # m, b, p: shut for one drawing at least, the jaw coming up with it
-            m = float(np.clip((.075 - np.abs(t - self.c[self.shut]).min()) / .033, 0, 1))
-            ex['close'] = m
-            ex['jaw'] *= 1 - m
-        return ex, talk
-
 
 # ------------------------------------------------------------------------------------------------ held mouths
 # the eleven drawings (blocks_face.Draw.said draws them): name, how far open they count as, and the pose the traced lips take for the same sound (jaw, wide, pucker, lip_up, lip_down)
@@ -156,29 +137,11 @@ OPEN = dict(rest=0, M=0, etc=.22, E=.34, a=.45, A=.8, O=.7, U=.3, W=.2, F=.15, L
 POSE = dict(rest=(0, 0, 0, 0, 0), M=(0, 0, .1, 0, 0), etc=(.16, .1, 0, 0, 0), E=(.30, .75, 0, 0, 0), a=(.45, .05, 0, 0, 0), A=(.80, .1, 0, 0, 0), O=(.62, 0, .75, 0, 0), U=(.26, 0, .95, 0, 0), W=(.12, 0, 1.1, 0, 0), F=(.08, .15, 0, .45, 0), L=(.42, .15, 0, 0, 0))
 FITS = dict(AA=dict(A=1, a=.6), AE=dict(A=1, E=.6, a=.6), AH=dict(a=1, A=.45, etc=.4), AO=dict(O=1, A=.4), EH=dict(E=1, a=.75), IH=dict(E=.7, etc=.8, a=.3), IY=dict(E=1, etc=.5), UH=dict(U=1, O=.5), UW=dict(U=1, W=.7), ER=dict(U=.8, etc=.5),
             M=dict(M=1), F=dict(F=1), L=dict(L=1, etc=.5, E=.4, a=.3), S=dict(etc=1, E=.6), T=dict(etc=1, E=.6, a=.5, L=.4), K=dict(etc=.9, a=.6, E=.5), SH=dict(U=.7, etc=.8), W=dict(W=1, U=.8), R=dict(U=.7, etc=.6, a=.3), HH=dict(a=.6, etc=.5, E=.5, A=.5, O=.4, U=.4), rest=dict(rest=1, M=.4))
-FEWER = {k: dict(rest=1) if k in 'MF' else dict(etc=1) if k in ('S', 'T', 'K', 'SH', 'IH', 'IY', 'HH', 'L') else dict(O=1, etc=.5) if k in ('AO', 'UH', 'UW', 'W', 'R', 'ER') else dict(rest=1) if k == 'rest' else dict(A=1, etc=.5) for k in FITS}
 SEE = dict(M=3.2, F=2.2, W=1.5, L=.7, S=.55, T=.45, K=.45, SH=.8, R=.5, HH=.2, rest=1.3)      # how much a watcher misses the sound if its mouth is left out
 TICK = 1 / 12.                                                         # one drawing
 
 
-class Before(Lips):
-    """The mouths and their timing exactly as they were until 23 December: mouths.track, from the spelling, every letter as long as the next (MOUTHS=before)."""
-
-    def __init__(self, words, voice=None):
-        import mouths
-        super().__init__(words, voice)
-        self.tr = []
-        for a, b, w in words:
-            q = mouths._letters_to_shapes(w)
-            self.tr += [(a + (b - a) * i / len(q) - .06, a + (b - a) * (i + 1) / len(q) - .06, x) for i, x in enumerate(q)]
-
-    def at(self, t):
-        import mouths
-        c = dict(MBP='M', AI='A', WQ='W', FV='F').get(mouths.at(self.tr, t + .02), None) or mouths.at(self.tr, t + .02)
-        return ({'say': 1.}, 0.) if c == 'rest' else (dict(zip(CH, POSE[c]), say=float(CUT.index(c) + 1)), 1.)
-
-
-class Cuts(Lips):
+class Lips(_Sounds):
     """The line in fixed mouths. For all its drawings at once, the row of mouths that fits the sounds best while changing least: a change costs, a jump between unlike mouths costs more, so small sounds that would only flutter are left out
     and a stressed vowel is held; m, b, p, f and v are never left out. Which mouth, and how big, stays exactly the same while it is held."""
     CHANGE, JUMP = .26, .24
@@ -197,7 +160,7 @@ class Cuts(Lips):
             if k == 'M' or k == 'F':                                   # too short to fill a drawing: it gets the one it falls in all the same
                 i = int(np.clip((c - T[0]) / TICK, 0, N - 1))
                 over[i] = max(over[i], .8)
-            for m, v in (FEWER[k] if FEW else FITS[k]).items():
+            for m, v in FITS[k].items():
                 E[:, CUT.index(m)] += over * v * (SEE[k] if k in SEE else 1.0 * pull)
         gap = np.clip(1 - on, 0, 1)
         if self.e:
@@ -211,8 +174,6 @@ class Cuts(Lips):
             E[:, CUT.index(m)] += gap * v * SEE['rest']
         P = np.array([POSE[c][:3] for c in CUT], float)
         far = np.abs(P[:, None] - P[None]).sum(2)
-        if FEW:
-            E[:, [i for i, m in enumerate(CUT) if m not in ('rest', 'etc', 'A', 'O')]] = -9.
         C = (self.CHANGE + self.JUMP * far) * (1 - np.eye(len(CUT)))
         V, back = E[0] - C[0], np.zeros((N, len(CUT)), int)
         for i in range(1, N):
@@ -233,12 +194,17 @@ class Cuts(Lips):
         i = int(np.floor(t / TICK + 1e-4)) - self.n0
         c = CUT[self.k[i]] if 0 <= i < len(self.k) else 'rest'
         if c == 'rest':
-            return {'say': 1.}, 0.
+            return {'say': 1., 'jaw': 0.}, 0.
         ex = dict(zip(CH, POSE[c]))
         ex['jaw'] *= float(self.big[i])
         if c == 'M':
             ex['close'] = 1.
         return dict(ex, say=float(CUT.index(c) + 1)), 1.
+
+
+def opened(jaw, pucker=0., wide=0.):
+    """The number of the cut-out for a feeling that opens the mouth by itself: 0 when it is as good as shut."""
+    return 0 if jaw < .12 else CUT.index('O' if pucker > .3 else 'A' if jaw > .5 else 'E' if wide > .4 else 'a' if jaw > .3 else 'etc') + 1
 
 
 # ------------------------------------------------------------------------------------------------ the face acts
@@ -263,7 +229,7 @@ class Beats:
 
     def __init__(self, words, voice=None, seed=1, text=''):
         self.span = (words[0][0], words[-1][1])
-        L = Lips(words, voice)
+        L = _Sounds(words, voice)
         ends = {i for i, w in enumerate(text.split()) if w[-1:] in ',.?!;:'} if len(text.split()) == len(words) else set()
         P, a = [], 0                                                   # phrases: to a comma, a stop, a silence, or a small word after five others
         for i in range(len(words)):
@@ -330,17 +296,16 @@ class Beats:
 
 def main():
     a = sys.argv[1:]
-    if a[:1] == ['learn']:
-        import cmudict
-        d, k = cmudict.dict(), dict(kept())
+    if a[:1] == ['learn'] and len(a) == 3:
+        k = dict(kept())
+        k[re.sub(r"[^a-z']", '', a[1].lower())] = a[2].upper()
+        json.dump(dict(sorted((w, v) for w, v in k.items() if w != '*')), open(KEPT, 'w'), indent=0)
+        print(a[1], 'kept:', a[2].upper())
+    elif a[:1] == ['say'] and len(a) > 1:
+        L = Lips([(i * .5, i * .5 + .45, w) for i, w in enumerate(a[1:])])
         for w in a[1:]:
-            w = re.sub(r"[^a-z']", '', w.lower()).strip("'")
-            if w in d and w not in k:
-                k[w] = ' '.join(d[w][0])
-            elif w not in k:
-                print('not in the dictionary, write it by hand:', w)
-        json.dump(dict(sorted(k.items())), open(KEPT, 'w'), indent=0)
-        print(len(k), 'words kept')
+            print(w, ' '.join(sounds(w)))
+        print(' '.join(CUT[i] for i in L.k))
     else:
         print(__doc__)
 

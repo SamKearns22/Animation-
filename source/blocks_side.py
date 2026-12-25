@@ -51,6 +51,7 @@ class Draw:
         for n, v in F.P.get('rest', {}).items():                     # their own resting look, as from the front
             if n not in ex and n != 'look':
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
+        self.say, self.big, self.damp = BF.said_as(self.ex)           # a flat cut-out mouth, as from the front; the jaw stays where it is
         self.y1, self.my = F.y1, F.P['mouth_y']
         self.j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30) * 1.1
         self.sup = SUPER if scale <= 2.75 else 2 if scale <= 4.5 else 1      # a big head is on a fine page already: three times finer again took 5 GB and a quarter of a minute (25 Dec)
@@ -278,7 +279,7 @@ class Draw:
             u = np.interp(yy, [self.F.y0, self.F.y0 + 50, -20, self.y1 - 20, self.y1 + 40], [.35, .8, 1, .72, .5])
             cv2.polylines(m, [np.round(self.dots(np.stack([-95 + (z + 95) * u, yy], 1)) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * self.sup * .55))), cv2.LINE_AA, 4)
         self.paint(np.minimum(m, inner), k['rib'])
-        j = self.ex.get('jaw', 0) + .5 * self.ex.get('pucker', 0)
+        j = self.damp
         if j > .05:
             t = np.linspace(0, 2 * np.pi, 30)
             self.paint(np.minimum(self.mask(np.stack([self.fz(self.my) - 2 + 13 * np.cos(t), self.my + 4 + (3 + 9 * min(1.2, j)) * np.sin(t)], 1)), inner), k.get('damp', (14, 13, 16)))
@@ -320,7 +321,32 @@ class Draw:
         t = np.linspace(0, 2 * np.pi, 24)
         self.paint(np.minimum(self.mask(np.stack([zt - 19 + 7 * np.cos(t), yb - 1 + 2.6 * np.sin(t) - 1.2 * np.cos(t)], 1)), self.skin), c.get('nostril', c.get('line', BF.INK)))
 
+    def _cutout(self, name):
+        """The front's cut-out seen from the side: its near half, flat, at the front of the lips (as views_d drew it for the older people)."""
+        P, c, ex, my, M = self.P, self.P['col'], self.ex, self.my, self.P['mouth']; k = .86 * float(self.F.hw(np.array([0.]))[0]) / 68.; zl = float(self.fz(my)); sm = ex.get('smile', 0)
+        sm = 1. if sm > .25 else -1. if sm < -.15 or ex.get('frown', 0) > .8 else 0.
+        if name == 'M':
+            L = .42 * abs(M['it'][-1][0]); self.ink(BF.smooth([(zl - L, my + 2 - 4 * k * sm), (zl - L * .4, my + 1), (zl + 5, my + 1)], 20), 1.4, BF.INK, self.skin)
+            return
+        w, up, dn, sq, teeth, tongue = BF.Draw.FITTED[name]; w *= k * (.92 if name not in 'OUW' else 1.15); up *= k; dn *= k * (self.big if dn > 9 else 1.); f = zl + 9
+        back = my + (1.5 - 3.6 * sm * (name not in 'OUW')) * k
+        X = np.array([(f, my - up), (zl - w * .55, my - up * .8), (zl - w, back), (zl - w * (.55 + .2 * sq), my + dn * .86), (f, my + dn)], float); X = np.vstack([BF.smooth(X, 40), X[-1:]])
+        if BF.Draw.full_lips(self):                                   # full lips stay round the opening, one flat shape
+            hu, hl = (abs(v) * .7 for v in (my - min(y for _, y in M['ot']), max(y for _, y in M['ob']) - my)); mid = my + (dn - up) / 2
+            self.paint(np.minimum(self.mask(X + np.stack([np.where(X[:, 0] < f - 2, -3., 0.), np.where(X[:, 1] < mid, -hu, hl) * np.clip((X[:, 0] - (zl - w)) / w, 0, 1)], 1)), self.skin), c['lip'])
+        m = np.minimum(self.mask(X), self.skin); self.paint(m, c.get('gob', (74, 22, 28)))
+        if tongue:
+            t = np.linspace(0, 2 * np.pi, 30); self.paint(np.minimum(self.mask(np.stack([zl - .35 * w + .5 * w * np.cos(t), my + dn * (.95 if tongue == 1 else .42) + .3 * dn * np.sin(t)], 1)), m), c.get('tongue', (158, 66, 72)))
+        if teeth or ex.get('clench'):
+            b = my - up + (up + dn) * (1.2 if ex.get('clench') else teeth); self.paint(np.minimum(self.mask(np.array([(f, my - up - 40), (zl - w - 4, my - up - 40), (zl - w - 4, b), (f, b)], float)), m), c.get('teeth', (244, 240, 230)))
+            if ex.get('clench'):
+                self.ink(np.array([(f, my + (dn - up) * .45), (zl - w * .8, my + (dn - up) * .45)], float), .9, BF.INK, m)
+        self.ink(X, 1.2, BF.INK, self.skin)
+
     def _mouth(self):
+        name = __import__('blocks_speech').CUT[self.say - 1] if self.say else 'rest'
+        if self.say > 1 and not (name == 'M' and BF.Draw.full_lips(self)):
+            return self._cutout(name)
         P, c, ex, my = self.P, self.P['col'], self.ex, self.my
         M = P['mouth']; sm, wd, pk = ex.get('smile', 0), ex.get('wide', 0), ex.get('pucker', 0)
         hu, hl = my - min(y for _, y in M['ot']), max(y for _, y in M['ob']) - my

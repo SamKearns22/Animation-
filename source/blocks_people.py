@@ -307,8 +307,8 @@ class Actor:
         import blocks_speech as BS
         self.who, self.seed, self.seat = who, seed, seat
         self.f0 = PO.stand(who) if seat is None else PO.sit(who, h=seat)
-        self.L = [(BS.Lips if BS.WAY == 'slide' else BS.Before if BS.OLD else BS.Cuts)(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None) for q in lines]
-        self.beats = [BS.Beats(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None, seed + i, q['text']) for i, q in enumerate(lines)] if BS.ACT else []
+        self.L = [BS.Lips(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None) for q in lines]
+        self.beats = [BS.Beats(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None, seed + i, q['text']) for i, q in enumerate(lines)]
         r, t, self.blinks = np.random.default_rng(seed + 40), float(np.random.default_rng(seed).uniform(.4, 2.2)), []
         while t < dur:
             self.blinks.append(t)
@@ -317,7 +317,7 @@ class Actor:
             self.blinks = sorted([t for t in self.blinks if not q.span[0] - .3 < t < q.span[1] + .3] + q.blinks)
 
     def acted(self, mood, t):
-        """The feeling at t with what the face does on the stressed words laid on it (blocks_speech.Beats); as it was when that is off or he is silent."""
+        """The feeling at t with what the face does on the stressed words laid on it (blocks_speech.Beats); as it was when he is silent."""
         q = self.beat(t)
         return q.face(mood, t) if q else mood
 
@@ -328,11 +328,7 @@ class Actor:
         """(the mouth's values, how much they are talking 0 to 1)"""
         for L in self.L:
             if L.span[0] - .4 < t < L.span[1] + .5:
-                ex, talk = L.at(t)
-                if 'say' in ex:                                         # held mouths (blocks_speech.Cuts) have their own sizes
-                    return ex, talk
-                ex['jaw'] = min(1.2, ex['jaw'] * 1.35)                  # a little wider than life, so that speech reads at phone size (Dumbsday)
-                return ex, talk
+                return L.at(t)
         return {}, 0.
 
     def at(self, t, arms=None, reach=None, look=0., face=None, turn=0., nod=0., view='front', lean=0.):
@@ -342,7 +338,7 @@ class Actor:
         f = dict(self.f0, R=np.array(self.f0['R']), root=np.array(self.f0['root'], float), face=dict(B.FACE), ex={})
         a, talk = filmkit.shifts(t, seed=self.seed, amount=1.), self.lips(t)          # held poses with small quick shifts, never a loop
         b = math.sin(2 * math.pi * t / 4. + self.seed)
-        for m, tilt, bow in (('chest', .7, .35 * b), ('neck', 1.3, .2 * b), ('head', 2.0, nod + (self.beat(t).dip(t) if self.beat(t) else 1.2 * talk[1] * math.sin(2 * math.pi * 1.7 * t + self.seed)))):
+        for m, tilt, bow in (('chest', .7, .35 * b), ('neck', 1.3, .2 * b), ('head', 2.0, nod + (self.beat(t).dip(t) if self.beat(t) else 0.))):
             f['R'][B.B[m]] = B.Rz(-a * tilt) @ (B.Ry(float(np.clip(turn, -25, 25))) if m == 'head' else np.eye(3)) @ B.Rx(bow) @ f['R'][B.B[m]]
         if lean:                                                            # the back goes forward from the hips, the shoulders with it; the head stays up
             for m, w in (('abdomen', .5), ('chest', 1.), ('neck', .7), ('head', .2), *((n + sd, 1.) for sd in 'LR' for n in ('clav', 'uarm', 'farm', 'hand'))):
