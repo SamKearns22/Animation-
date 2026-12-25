@@ -729,7 +729,30 @@ def _over(a, b, frame, others=()):
             op = o['px'][sy:sy + oy1 - oy0, sx:sx + ox1 - ox0, :3].astype(np.int16)
             same = om & (np.abs(frame[oy0:oy1, ox0:ox1, :3].astype(np.int16) - op).max(-1) <= 6)
             b_top[oy0 - y0:oy1 - y0, ox0 - x0:ox1 - x0] &= ~same
-    b_top = _solid(b_top)                              # outlines and soft edges (1-2 px, the same ink on everything)
+    b_top = _solid(b_top)
+    if b_top.sum() >= MIN_PX and others:               # and a patch whose surround is a nearer thing's own flat paint of that same colour is that thing: laid over the same colour it changed no dot
+        import cv2                                     # there, so its layer has a hole (a grey boat over a grey shadow in the sea: 25 Dec)
+        num, lab = cv2.connectedComponents(b_top.astype(np.uint8))
+        for c in range(1, min(num, 40)):
+            m = (lab == c).astype(np.uint8)
+            col = np.median(f[m > 0], 0)
+            ring = (cv2.dilate(m, np.ones((19, 19), np.uint8)) > 0) & (cv2.dilate(m, np.ones((7, 7), np.uint8)) == 0) & (np.abs(f - col).max(-1) <= 6)
+            if ring.sum() < 20:
+                continue
+            for o in others:
+                if o.get('seq', (0,))[0] < max(q.get('seq', (0,))[0] for q in (a, b)):
+                    continue
+                ox0, oy0 = max(x0, o['box'][0]), max(y0, o['box'][1])
+                ox1, oy1 = min(x1, o['box'][2]), min(y1, o['box'][3])
+                if ox1 <= ox0 or oy1 <= oy0:
+                    continue
+                R = ring[oy0 - y0:oy1 - y0, ox0 - x0:ox1 - x0]
+                om = o['mask'][oy0 - o['box'][1]:oy1 - o['box'][1], ox0 - o['box'][0]:ox1 - o['box'][0]]
+                op = o['px'][oy0 - o['box'][1]:oy1 - o['box'][1], ox0 - o['box'][0]:ox1 - o['box'][0], :3].astype(np.int16)
+                if (R & om & (np.abs(op - col).max(-1) <= 6)).sum() > .5 * ring.sum():
+                    b_top[m > 0] = False
+                    break
+    # outlines and soft edges (1-2 px, the same ink on everything)
     return int(b_top.sum()), int(a_top.sum())        # prove nothing: only a patch of b's own colour counts
 
 

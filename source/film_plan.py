@@ -1235,7 +1235,8 @@ class Film:
                     b.args['carry'] = (lambda im: [one(o)(im) if 'deck' in b.kind else MED.lay_on(im, cam, b, o, one(o)) for o in q]) if q else None
                     r = next((r for r in s['rolls'] if r['thing'] == b.it['name']), None)
                     b.args['_spin'] = -math.dist(r['a'], b.mid[:2]) / .1 if r else 0.
-                    with cover.piece(im, b):                                                       # (the checks know it as they know every other piece: without it, a boat's own paint was taken for the sea's, "drawn over" everybody's legs; 25 Dec)
+                    ds = [b.cam_d(x, d) for x in (b.x0, b.x1) for d in (b.d0, b.d1)]
+                    with cover.thing(im, b.it['name'], max(.05, min(ds)), max(ds), laid=True):                                                       # (the checks know it as they know every other piece: without it, a boat's own paint was taken for the sea's, "drawn over" everybody's legs; 25 Dec)
                         b.draw(im, cam, t)
                 actors.append((b.cam_d(*b.mid[:2]), go, *([(b.x0, b.x1, b.z0, b.z1, b.d0, b.d1)] if turned else [])))
         for name, word, v in st.get('changed', ()):
