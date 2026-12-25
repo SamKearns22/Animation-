@@ -1890,6 +1890,7 @@ def _head(S, G):
         roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
     roll += float(J['F'].get('tilt', 0.)) * G['face']
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
+    tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.)      # the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
     nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))), -14, 14)) if facing else 0.
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5
@@ -1926,10 +1927,10 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, G['turned'], lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, G['turned'], scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
@@ -1937,13 +1938,16 @@ def _head(S, G):
         why = 'facing' if facing else SD.can(F)
         if why and not facing:
             SD.say(s['face'], why)
-        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake, turned=G['turned']) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
+        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake, turned=tin) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
         d = make(scale)
         q_ = [float(px[i]) + (d.box[n] - 130 * (i == 1)) * scale for n, i in enumerate((0, 1, 0, 1))]
         if HEADS is None and scale > 1 and (q_[0] > S.W or q_[1] > S.H or q_[2] < 0 or q_[3] < 0):
             d = make(1.)                                             # a close-up of his hands: a head wholly out of the picture is worked out small and never laid (it took 5 GB and minutes, 25 Dec)
         if not why:
             d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]
+        if tin and G['side'] and not SD.can(F):                      # his face turned in over a body side on: the neck under it is the side drawing's, and the collar stands round that one
+            n_ = SD.Draw(F, tin, roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
+            d.under = [n_.to(n_.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         im = d.run()
         if key is not None:
             if keep is SAME and len(SAME) >= 24:
@@ -1951,7 +1955,7 @@ def _head(S, G):
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
     small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
-    G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in d.throat] if hasattr(d, 'throat') else None      # the neck's front and back lines as drawn: the collar stands round them
+    G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in getattr(d, 'throat', getattr(d, 'under', None))] if hasattr(d, 'throat') or hasattr(d, 'under') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
@@ -1979,7 +1983,7 @@ def _head(S, G):
         if small > 1:
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
-    if G['turned'] and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
+    if tin and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
         ink, nk_ = np.array(INK, float), np.array(F.P['col']['shade'], float) - np.array(INK, float)
         w_ = np.clip(1.15 - ((im[..., :3].astype(float) - ink) @ nk_) / (nk_ @ nk_), 0, 1)
         head = np.where(head & (fore == 0), np.where(w_ > .35, w_, 0.), head.astype(float))

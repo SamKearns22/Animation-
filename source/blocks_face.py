@@ -1154,7 +1154,8 @@ class Draw:
             if ln.get('smile'):
                 q = q + np.c_[np.sign(q[:, 0]) * ex.get('smile', 0) * 5, -ex.get('smile', 0) * 3 * np.ones(len(q))]
             if ln.get('brow'):
-                q[:, 1] -= ex.get('brow', 0) * 8
+                one = ss(q[:, 0], -75, 75)                               # one brow up lifts the forehead over it, not the other half
+                q[:, 1] -= (ex.get('brow', 0) + ex.get('browL', 0) * one + ex.get('browR', 0) * (1 - one)) * 8
             self.stroke(self.lay(q), ln.get('w', 1.8), ln.get('c', line), ln.get('ends', (.2, .2)), clip=face, a=ln.get('a', 1), belly=ln.get('belly', 0))
         for x, y, r in P.get('dots', []):                         # freckles, a mole: flat
             t = np.linspace(0, 2 * np.pi, 14); self.poly(F.on_skin(np.c_[x + r * np.cos(t), y + r * np.sin(t)]), c.get('dot', c['shade']), skin)

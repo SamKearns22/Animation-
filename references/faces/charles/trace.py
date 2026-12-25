@@ -26,5 +26,6 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=128, jaw_drop=30, rest=dict(l
         sour=dict(smile=-.95, frown=2.1, lids=.82, squint=.25, pucker=.30, brow=-.55, look=(.55, .05)),   # shot 3, his mouth shut, eyes to the sign
         betrayed=dict(smile=-.50, wide=.65, frown=2.2, brow=-.35, lids=1.08, squint=.2, lip_up=1.3, lip_down=1.5, clench=1),     # shot 4, through his teeth
         unimpressed=dict(smile=-.30, lids=.76, brow=-.15),                                               # shot 5; only his eyes move: look (x, y)
+        droll=dict(smile=-.42, lids=.84, brow=-.35, browR=4.3, browL=-.35),                              # shot 5, the hole opens: one brow right up, the other flat
         shout=dict(jaw=1.35, wide=.45, frown=2.4, brow=-.40, lids=1.15, squint=.25, lip_up=.9, smile=-.30)),         # shot 6
     clothes=suit(shirt=(240, 240, 240), tie=(196, 182, 186), jacket_dark=(58, 62, 70), top=236, w=74))

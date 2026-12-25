@@ -77,7 +77,7 @@ def over_the_cut(F):
                 if a is None or k['given'] != (None, None) or w not in a['people'] or F.mark(w, a['t1'] - .05) is None:
                     continue
                 name = k['at'][1] if ch.startswith('hand') and k.get('at') and k['at'][0] == 'on' else k['to'] if ch == 'looks' else None
-                if name and name not in F.cast and name not in ('us', 'down', 'up', 'left', 'right', 'speaker') and F.thing(a['view'], name) is None:
+                if name and name not in F.cast and name not in ('us', 'down', 'up', 'left', 'right', 'up left', 'up right', 'speaker') and F.thing(a['view'], name) is None:
                     continue                                                                # (the camera before has no such thing to go to)
                 was = max([q['t1'] for q in K[ch][:i] if q is not k], default=0.)
                 k['t0'], k['t1'] = max(k['t0'] - BEFORE, min(was, k['t0'])), k['t1'] + AFTER

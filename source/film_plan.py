@@ -18,14 +18,15 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right (`faces left, turned in`: side on but turned a little towards us, standing), or a person
-    A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
+    A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, up left, up right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
-    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on
+    A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
+    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
     A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
@@ -81,7 +82,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit')
 
 
 class Bad(ValueError):
@@ -550,13 +551,18 @@ class Film:
                     raise Bad('a hand goes `on THING`, `on PERSON`, `in PERSON\'s L`, `to X Y` or to `rest`')
                 if k['at'] and k['at'][0] == 'on' and k['at'][1] not in self.cast and not self.thing(s['view'], k['at'][1]):
                     raise Bad(f'no thing "{k["at"][1]}" in view {s["view"]} ({", ".join(p.it["name"] for p in self.pieces(s["view"]) if p.d0 is not None)})')
+            elif ch == 'lit':
+                k['by'] = float(what)
+                if not 0 <= k['by'] <= 1:
+                    raise Bad('`lit: .5 from TIME`: 0 (as dark as everybody) to 1 (as by day)')
             elif ch == 'leans':
                 k['deg'] = float(what)
                 if not -15 <= k['deg'] <= 30:
                     raise Bad('a body leans 30 degrees forward at most, 15 back')
             elif ch == 'turns':
                 k['round'] = dict(left=-80., right=80.).get(what)
-                k['deg'] = 0. if k['round'] else float(what)
+                k['in'] = what == 'in'
+                k['deg'] = 0. if k['round'] or k['in'] else float(what)
                 if abs(k['deg']) > 25:
                     raise Bad('a head turns 25 degrees at most in this drawing (further: `turns: left` or `right`, the head side on; or the whole body: faces left or right)')
             elif ch == 'nods':
@@ -871,7 +877,7 @@ class Film:
 
     def looking(self, s, w, mk, to, t, view):
         """(eyes across, eyes up, the head's own turn) for a look: everything as the picture has it."""
-        plain_ = dict(us=(0, 0, 0), crossed=(0, 0, 0), down=(0, -.6, 0), reading=(0, -.7, 0), up=(0, .6, 0), left=(-.8, 0, -10), right=(.8, 0, 10))
+        plain_ = dict(us=(0, 0, 0), crossed=(0, 0, 0), down=(0, -.6, 0), reading=(0, -.7, 0), up=(0, .6, 0), left=(-.8, 0, -10), right=(.8, 0, 10), **{'up left': (-.8, .6, -10), 'up right': (.8, .6, 10)})
         if to in plain_:
             return plain_[to]
         if to in self.cast:
@@ -942,11 +948,19 @@ class Film:
         f['shake'] = self.shake(s, w, mk, t)
         if gesture:
             f.update(arms={**f.get('arms', {}), **gesture}, glide='ahead')
+        a, b, u = self.now(K['lit'], t)
+        if a or b:                                                                           # a light of the scene's own on him (a fire, a magic star) while the place is dark
+            v = a['by'] if a else 0.
+            f['lit'] = round(v + ((b['by'] - v) * u if b else 0.), 3)
         a, b, u = self.now(K['turns'], t)
         side_on = ((b if b and u >= .5 else a) or {}).get('round')
         if side_on and view == 'front':                                                      # the head drawn side on over a body that faces us: a straight swap, as every turn
             f['R'] = np.array(f['R'])
             f['R'][B_.B['head']] = B_.Ry(side_on) @ f['R'][B_.B['head']]
+        if ((b if b and u >= .5 else a) or {}).get('in') and view in ('left', 'right'):       # side on, his face turned in towards us (three-quarter), still looking the way he faces: a straight swap too
+            f['R'] = np.array(f['R'])
+            f['R'][B_.B['head']] = B_.Ry(-90. if view == 'right' else 90.) @ f['R'][B_.B['head']]
+            f['head_in'] = 1
         ex, talk = f['ex'], act.lips(t)[1]
         mood = self.feeling(w, t)
         ex['jaw'] = ex.get('jaw', 0.) * mood.pop('voice', 1.)
@@ -1322,13 +1336,13 @@ class Film:
 
     PEOPLE_DARK = .62                                                                          # of the set's own dark: people keep some of their colour, or nobody could see them act
 
-    def shade(self, view):
+    def shade(self, view, lit=0.):
         """A place that goes dark (places_estate's `dark`) takes its people with it."""
         k = max((float(i['raw'].get('dark') or 0) for i in self.sets['views'][view]['items']), default=0.)
         if k <= 0:
             return None
         import places_estate as PE
-        return lambda a: np.asarray(PE.nightfall(Image.fromarray(a), k * self.PEOPLE_DARK).convert('RGB'))
+        return lambda a: np.asarray(PE.nightfall(Image.fromarray(a), k * self.PEOPLE_DARK * (1. - lit)).convert('RGB'))
 
     def draw_one(self, img, cam, p, shadow=True, only=None):
         """The one place a person is drawn. only: just these parts of him ('armL'), over what is there."""
@@ -1340,7 +1354,7 @@ class Film:
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set']))
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set'], p['f'].get('lit', 0.)))
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731

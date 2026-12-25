@@ -61,15 +61,19 @@ K arms: R accuse from "you"
 ## shot 5 (the drive, the showstopper): to line 6 -0.15
 view: drive
 people: K
-K: at -1.47 4.5, faces us
+# Sam, 25 Dec: "it makes no sense for Charles to be in front facing us, he needs to be observing the action with Arceus and reacting appropriately." His body side on to it, his face turned in so that it can be read; nearer than he was, so that the eyebrow shows on a phone
+K: at -0.86 2.42, faces right
+K turns: in
 # F, G, H, their ropes, Arceus, the magic and the hole: source/christmas_preach_drive.py (their marks: MEN there), timed on this line's words
 changes: the drive dark 0 to 1, from "genetic" by "intelligence"
 changes: the drive lean 0 to 1, from line 5 end +.4 by line 5 end +1.1
 changes: the drive lean 1 to 0, from line 5 end +3 by line 5 end +3.4
 changes: the drive dark 1 to 0, from line 5 end +3.5 by line 5 end +4.3
-K face: unimpressed
-# only his eyes move: up with the man, and back down when it has landed
-K looks: us | up from line 5 end +1 | us from line 5 end +4.9
+# "Add an droll eyebrow raise when the gravity magic occurs": up as the hole opens, held while the man goes and into the daylight, then down
+K face: unimpressed | droll from line 5 end +.55 by line 5 end +.8 | unimpressed from line 5 end +5.1 by line 5 end +5.4
+K looks: right | up right from "genetic" by "genetic" +.5 | right from line 5 end +4.3 by line 5 end +4.7
+# the star's own light on him
+K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line 5 end +4.3
 K arms: R pocket
 
 ## shot 6 (the hall, closest of all): to end +0.6
