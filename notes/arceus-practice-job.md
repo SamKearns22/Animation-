@@ -24,7 +24,7 @@ The clip: `animations/arceus-practice.mp4`; its code, the pattern to copy: `note
 
 **The rope pull, `source/blocks_haul.py`.** `haul(who, knot, x, floor=, size=, spare=, heave=, calm=, push=, until=)`: `knot` is where the rope is tied, 24 a second (`arceus.spots(p)['neck' | 'wheel_low' | 'wheel_back' | 'wheel_top']`); the man's lean, skids and stumbles come out of it. `draw(S, h, i)`, `marks`, `spray`. `arceus.noose` and `hitch` draw the loops, through `over`. 
 - `calm`: the second they stop pulling (when it floats), or they fight a floating animal. `push`: the hole's suction on those left.
-- Plan word: `A does: haul`, `A does: haul, gives way` (rope runs out of the picture). Tied to Arceus: call `haul()` from the film's `extra()`; the plan has no word for that yet.
+- Plan word (from a cut, tried in a real plan): `A does: haul`, `A does: haul, gives way` (rope runs out of the picture). Tied to Arceus: call `haul()` from the film's `extra()`; the plan has no word for that yet.
 - Someone tied to the left of him is drawn over his raised forelegs: right, as they stand nearer us.
 
 **The magic, `source/cosmic.py`.** `night`, `star`, `circle`, `hole`, `snap`, `loose`, `drawn_in` (the way in, whole), `hanging` + `spin` (a person streaming from the rope, then turned and shrunk). In the clip the hole is .62 m from middle to edge and stands 4.6 m up; the person is in the air about 2.2 s.
