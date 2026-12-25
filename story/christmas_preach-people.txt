@@ -1,5 +1,5 @@
 # Christmas Preach: everybody in the film (drawn 25 Dec; job page notes/christmas-preach-king.md; words: top of source/people.py, clothes: top of source/blocks_uniforms.py).
-# K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F, G, H the servants (H is taken).
+# K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F, G, H the servants (H, the strongest, is taken).
 
 # K: the King (his own traced head; charcoal suit of photos 1 and 3)
 head: house charles
@@ -7,15 +7,15 @@ body: 1.78 m, build older, man
 outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
 flat: smart 150 122 134, square
 
-# F: first servant, the strongest (invented): leans right back, face screwed up with effort
-body: 1.86 m, build stocky, man
-skin: pale | hair: crop, 124 64 38
-face: jaw_wide ++
-eyes: 90 110 90 | glasses: 44 40 40
+# F: first servant, the gentle one (invented), in uniform: a hand held out to calm it
+body: 1.78 m, build average, man
+skin: pale | hair: side, 196 176 130
+face: nose_long ++
+eyes: 90 120 150 | glasses: 40 40 48, thick
 outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 60 60 68, shoes 28 26 28
 flat: labcoat, footman
 
-# G: second servant, the frightened one (invented): dragged along, looks to the others
+# G: second servant, the frightened one (invented), in uniform: dragged along, looks to the others
 body: 1.72 m, build slim, man
 skin: brown | hair: curly, 36 28 26
 face: chin_long +
@@ -23,11 +23,11 @@ eyes: 70 48 34 | glasses: 120 84 44
 outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 60 60 68, shoes 28 26 28
 flat: labcoat, footman
 
-# H: third servant, the gentle one (invented): a hand held out; he is the one taken
-body: 1.78 m, build average, man
-skin: pale | hair: side, 196 176 130
-face: nose_long ++
-eyes: 90 120 150 | glasses: 40 40 48, thick
+# H: third servant, the strongest (invented), in uniform: leans right back, hauling hardest; he is the one taken (Sam, 25 Dec)
+body: 1.86 m, build stocky, man
+skin: pale | hair: crop, 124 64 38
+face: jaw_wide ++
+eyes: 90 110 90 | glasses: 44 40 40
 outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 60 60 68, shoes 28 26 28
 flat: labcoat, footman
 

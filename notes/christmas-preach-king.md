@@ -26,8 +26,9 @@ Everybody is in `story/christmas_preach-people.txt` under the plan's letters; cl
 - **Shot 5, only his eyes:** `unimpressed`, then `look` (x, y) up and down; nothing else changes.
 - **Arms** (blocks_poses): `arms: R pocket` (photo 3), `arms: R accuse` (shot 4: up beside his face; `f['accuse']` 0 to 1 jabs it), hand on the chair `R put` at (-.335, .912) metres from between his feet: the chair's back must be about .91 m high there. The green chair on the sheet is a stand-in.
 - **Cashier pointing:** `arms: R aside` (straight arm) reads; a hand put on the counter wings the elbow up. The badge is on her left, our right.
-- **Servants:** F the strong one, G the frightened one, H the gentle one (the one taken, unless Sam picks another). Lab coats tried in `haul()` and in `cosmic.hanging()`: they swing and hold. White against the black hole reads; the trousers are charcoal, not the uniform's black, so that the legs show.
-- Not tried: anybody walking in the long coats; the King's nod and shake; the King speaking.
+- **Servants:** F the gentle one, G the frightened one, H the strongest (the one taken: Sam, 25 Dec; put right 25 Dec, the first sheet had F and H the other way round). Lab coats tried in `haul()` and in `cosmic.hanging()`: they swing and hold. White against the black hole reads; the trousers are charcoal, not the uniform's black, so that the legs show.
+- P, Q and R walk side on and from the front in their coats: hems swing, nothing tears (stills looked at, 25 Dec). H lifted off the ground against near-black: coat, trousers and red waistcoat read; only his black shoes are faint.
+- Not tried: the shuffle from foot to foot itself; the King's nod and shake; the King speaking.
 
 ## Choices made without asking
 - The footman's uniform is the everyday one (black tailcoat, scarlet waistcoat edged in gold), from two press photos; the scarlet coat with gold braid is for state days. Hidden mostly by the lab coat, the waistcoat is what tells.
@@ -36,4 +37,4 @@ Everybody is in `story/christmas_preach-people.txt` under the plan's letters; cl
 
 ## Where it stands
 - 25 Dec: opened by the film's chat.
-- 25 Dec: all drawn; the cast sheet sent to Sam. Waits for his notes.
+- 25 Dec: all drawn; the cast sheet sent to Sam, then again with F and H put right. Waits for his notes.

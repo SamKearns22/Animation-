@@ -58,7 +58,7 @@ if __name__ == '__main__':
         ex = lambda q: {k: v for k, v in FP.feel(q).items() if k != 'gaze'}
         grid([J('C', 'front', ex=ex('apologetic'), arms=dict(R='aside')), J('C', 'front', ex=dict(ex('sad'), jaw=.4)), J('M', 'front', ex=ex('defeated')), J('W', 'front', ex=dict(ex('sad'), blink=1.)),
               J('P', 'front', ex=ex('exasperated'), arms='hips'), J('Q', 'front', ex=ex('defeated'), arms='folded'), J('R', 'front', ex=ex('bored'), arms='folded'), J('R', 'right', ex=ex('irritated'), lean=10),
-              J('F', 'right', ex=dict(ex('furious big'), jaw=0, lip_up=1.2, lip_down=1.2, clench=1), lean=-16, arms=dict(R='hold', L='hold')), J('G', 'right', ex=ex('startled big'), lean=14, arms=dict(R='hold', L='hold')), J('H', 'right', ex=ex('pleading'), arms=dict(R='aside')), J('H', 'front', ex=ex('startled big'), arms=dict(R='open', L='open'))], 4, out)
+              J('H', 'right', ex=dict(ex('furious big'), jaw=0, lip_up=1.2, lip_down=1.2, clench=1), lean=-16, arms=dict(R='hold', L='hold')), J('G', 'right', ex=ex('startled big'), lean=14, arms=dict(R='hold', L='hold')), J('F', 'right', ex=ex('pleading'), arms=dict(R='aside')), J('H', 'front', ex=ex('startled big'), arms=dict(R='open', L='open'))], 4, out)
     if what == 'poses':
         grid(poses(), 6, out)
     if what == 'all':                                              # the sheet Sam gets: the King large with his six looks, his poses, then everyone else front, side and back
@@ -68,7 +68,7 @@ if __name__ == '__main__':
         names = ['1 warm and sincere', '2 grave', '3 sour, annoyed', '4 betrayed, through his teeth', '5 unimpressed', '6 the full shout']
         a = [('K', 'front', dict(ex=e), (0, 1.52, .62), 760, 720 / 760) for e in L.values()]
         b = [('K', 'back', dict(), (0, .93, 2.02), 800, .45)] + [(w, v, k, (dx, *c[1:]), 800, .50) for (w, v, k, c, _, _), dx in zip(poses(), (-.17, 0, 0, 0, 0, .17))]
-        cols = [('F', 'servant, the strong one'), ('G', 'servant, the frightened one'), ('H', 'servant, the gentle one'), ('C', 'toy shop cashier'), ('M', 'worn-out couple: him'), ('W', 'worn-out couple: her'), ('P', 'fed-up parent 1'), ('Q', 'fed-up parent 2'), ('R', 'fed-up parent 3')]
+        cols = [('F', 'servant, the gentle one'), ('G', 'servant, the frightened one'), ('H', 'servant, the strongest (taken)'), ('C', 'toy shop cashier'), ('M', 'worn-out couple: him'), ('W', 'worn-out couple: her'), ('P', 'fed-up parent 1'), ('Q', 'fed-up parent 2'), ('R', 'fed-up parent 3')]
         c = [(w, v, {}, (0, .95, 2.06), 620, 280 / 620) for w, _ in cols for v in ('front', 'right', 'back')]
         with ProcessPoolExecutor(4) as ex: r = list(ex.map(cell, a + b + c))
         fit = lambda row: np.hstack(row + [np.full((row[0].shape[0], W - sum(q.shape[1] for q in row), 3), BG, np.uint8)])[:, :W] if sum(q.shape[1] for q in row) <= W else cv2.resize(np.hstack(row), (W, int(row[0].shape[0] * W / sum(q.shape[1] for q in row))), interpolation=cv2.INTER_AREA)
