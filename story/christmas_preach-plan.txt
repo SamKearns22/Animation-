@@ -21,7 +21,7 @@ K nods: at "Merry"
 ## shot 2 (closer, as photo 2): to line 3 -0.15
 view: hall close
 people: K
-K arms: hang
+K hand R: rest
 K face: grave
 K looks: us
 K shakes: slight at "near"
@@ -29,16 +29,16 @@ K shakes: slight at "near"
 ## shot 3 (the toy shop queue): to line 4 -0.15
 view: shop counter
 people: C, M, W, K, P, Q, R
-C: at -0.7 1.5, faces M
-M: at -0.62 3.25, faces us
-W: at -0.08 3.3, faces us
-K: at 0.92 3.75, faces us
-P: at 1.45 4.6, faces us
-Q: at 1.95 5.4, faces us
-R: at 2.35 6.2, faces us
+C: at -0.2 1.5, faces M
+M: at -0.27 3.25, faces us
+W: at 0.24 3.3, faces us
+K: at 0.88 3.75, faces us
+P: at 1.3 4.6, faces us
+Q: at 1.64 5.4, faces us
+R: at 0.56 6.3, faces us
 K face: sour
 K looks: at C
-C arms: R aside
+C hand R: to .31 1.22
 C shakes: at "not even"
 C face: apologetic
 W face: defeated
@@ -49,10 +49,9 @@ Q face: irritated
 R face: bored
 
 ## shot 4 (the hall, chest up): to line 5 -0.15
-view: hall close
+view: hall accuse
 people: K
 K: at 0 1.5, faces us
-camera: waist K
 K face: betrayed
 K looks: us
 K arms: R accuse from "you"
