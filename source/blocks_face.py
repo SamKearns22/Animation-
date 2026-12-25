@@ -1132,20 +1132,24 @@ class Draw:
         s = np.clip(np.abs(IB[:, 0] - cx) / (np.abs(IB[-1, 0] - IB[0, 0]) / 2), 0, 1)
         gap = np.max(IB[:, 1] - IT[:, 1]) + jaw * 20
         j = jaw * P.get('jaw_drop', 30)
+        o = float(np.clip(jaw, 0, 1))                            # an open mouth is a rounded opening between two lips: the upper one lifts, the lower one thins as it is drawn down (Sam, 24 Dec: Rayner's "looked really weird when she spoke")
+        if o and not cl:
+            e = np.clip(np.abs(np.linspace(-1, 1, n)), 0, 1); arch = o * (5 + 4 * pk) * (1 - e ** 3)
+            OT[:, 1] -= arch * .8; IT[:, 1] -= arch; OB[:, 1] = IB[:, 1] + (OB[:, 1] - IB[:, 1]) * (1 - .3 * o)
         lift = lambda A, low: self._lip(A, low, j, cx, IT)
         T_ot, T_it, T_ib, T_ob = lift(OT, 0), lift(IT, 0), lift(IB, 1), lift(OB, 1)
         if gap > 2.5:
             inside = np.vstack([T_it, T_ib[::-1]])
             m = self._pg(inside, c.get('gob', (74, 22, 28)), clip)
             if m is not None:
-                th = M.get('teeth', 8)
+                deep = float(np.max(T_ib[:, 1] - T_it[:, 1])); th = min(M.get('teeth', 8), (.34 if up < .3 or jaw > .3 else 1.) * deep)      # teeth, then the dark, then a low tongue: never lip-red from the teeth down
                 k = 1 - np.linspace(-1, 1, n) ** 4
                 tt = np.vstack([T_it, (T_it + np.c_[0 * k, th * k, 0 * k])[::-1]])
                 self._pg(tt, c.get('teeth', (244, 240, 230)), m)
-                if j > 8 and ex.get('tongue', 1):
+                if j > 8 and deep > 14 and ex.get('tongue', 1):
                     k = 1 - np.linspace(-1, 1, n) ** 2
-                    tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, (5 + .35 * j) * k, 0 * k])[::-1]])
-                    self._pg(tg, c.get('tongue', (190, 88, 92)), m)
+                    tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, .28 * deep * k, 0 * k])[::-1]])
+                    self._pg(tg, c.get('tongue', (158, 66, 72)), m)
                 if ex.get('low_teeth'):
                     k = 1 - np.linspace(-1, 1, n) ** 4
                     self._pg(np.vstack([T_ib, (T_ib - np.c_[0 * k, 6 * k, 0 * k])[::-1]]), c.get('teeth', (244, 240, 230)), m)
@@ -1165,7 +1169,7 @@ class Draw:
     def _lip(self, A, low, j, cx, IT):
         X = self.F.on_skin(A, 1.5)
         if low and j:
-            s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 2.4)
+            s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 3.4)
         return (self._slid(X) - PIVOT) @ self.R.T + PIVOT
 
     def _pg(self, T, col, clip):
