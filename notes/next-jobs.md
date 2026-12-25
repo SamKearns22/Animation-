@@ -13,12 +13,12 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec; check it on the next film's first talking close-up), and the new people looking 3D to him. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
-- **Fights, crowds and vehicles as plan words** (offered 25 Dec, to wait for The Patriots 2 rebuild; not answered yet).
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
 
 ## Small and owed
 - Jensen Huang's hair against his photos reads 0.188, limit 0.18 (since the nose line was cleaned, 5 Dec): look again in the next film he is in.
 - **Dumbsday V2's code leaves when it is posted** (Patriot Christmas's went 24 Dec): dumbsday_v2*, dumbsday_places. First its saved copy goes into films.json and is shown to draw (from the branch claude/dumbsday-v2-final: never delete that branch before), and blocks_dd_* no longer loads dumbsday_v2_props.
+- **When the next screenplay demands it** (Sam, 25 Dec: "We will do those when the next screenplay demands it"): fights, crowds and vehicles as words of a film's plan, built for every film, not as that film's own code. The planning chat sees it: `guides/job-packs.md` "Plan", step 2.
 - **Only when a film needs it** (Sam, 24 Dec: "Wait."): a pistol, an axe and a bottle for the flat hand; tracing the 19 people who have photos and no flat head (`python3 source/blocks_people.py missing NAME`). `notes/archive/rules-into-tools-job.md`.
 - The kit test knee_one_shape is red (Kemi's right knee, 0.52, since 20 Dec): the old solid body's fault; it goes with the old bodies.
 - Two of Vetoed's twelve repairs (Sam's Y, 18 Dec) were never written down as done: 6 (an exception marked "chosen" must quote Sam's words) and 10 (practice work calls the shared parts). Both are checks, and he has cut checks since: ask before building. `notes/archive/vetoed-lessons-job.md`.
