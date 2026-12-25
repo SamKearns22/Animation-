@@ -1,0 +1,144 @@
+# Notes for christmas-preach (one file, numbered; mark each done as it is fixed)
+
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 74 (no drawing before the beat sheet is agreed), 86 (practise Arceus first, on his Y), 97 (the King's hair from his own photos)
+- **Done:** brief and photos written down, kit list filled, 2025 speech read, questions 1-7 sent (25 Dec)
+- **Next:** on his answers: the beat sheet (notes/christmas-preach-beats.md), then the acting notes. Opus, high
+- **Needs Sam:** 1 King's line over the shop and drive pictures, mouth shut (pick), or said aloud; 2 showstopper runs about 6 s past the line (pick Y); 3 servants: footman uniform, lab coat, glasses (pick), footmen, or lab coats; 4 sign POKÉMON (pick) or POKE'MON as typed; 5 couple in front, three parents behind the King, no children (pick Y); 6 sounds for the magic (pick Y); 7 grey practice clip of Arceus, ropes and black hole first (pick Y)
+- **Read:** job-packs "Plan"; beat-sheet-template.md
+- **Lost / Added:** none yet
+- **Open rule requests:** none
+- **For Claude:** photos in references/christmas-preach/ (sam-1 to sam-6). Wikimedia gave 429 on 25 Dec: go slower, other sources first. The real 2026 speech airs 3pm 25 Dec: look for pictures of the real room after it. Still to find: the King front, three-quarter and side; Smyths inside and its counter; a royal footman's uniform
+
+## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
+KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
+"NEW prop, drawn in MODULE.function, ...". "Real size; drawn at": its kind in source/sizes.py (add it after looking it up) and the size it is drawn at, or "1x"; "-" if not a prop. Another size than life needs Sam's own words in the cell.
+Eyelines, holds, every sound effect and every bleeped word are listed under the table. No prices (Sam, 23 Dec).
+
+| thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
+|---|---|---|---|---|
+|   |   |   |   |   |
+
+Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+
+## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
+| # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
+|---|------|------|
+| 1 | Film Title: Christmas Preach |  |
+| 2 | Setting: The King's Christmas Speech 2026 |  |
+| 3 | Satire: The King gives an extremely sincere speech to the nation about something completely irrelevant |  |
+| 4 | See reference photos for speech framing and location (photos sam-1, sam-2: the King at Highgrove, inside) |  |
+| 5 | Find references and text descriptions/transcripts from 2025 Christmas speech for style and delivery |  |
+| 6 | Keep cuts choppy between sentences but respectful of the King and his message |  |
+| 7 | SHOT 1, Highgrove House. The King: "Good afternoon and a very Merry Christmas." |  |
+| 8 | SHOT 2, *zoomed in* "This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokemon cards." |  |
+| 9 | SHOT 3, *the King second in the queue at a toy store like Smyths* |  |
+| 10 | SHOT 3, the cashier is pointing at a sign on the counter that says POKE'MON SOLD OUT |  |
+| 11 | SHOT 3, the cashier is explaining the situation with a shake of the head (typed "shame") |  |
+| 12 | SHOT 3, the parents before the king look stressed and dejected |  |
+| 13 | SHOT 3, the king looks genuinely shitty and annoyed |  |
+| 14 | SHOT 3, King: "I am literally the King of England and not even I can obtain the boosters or expansions I need." |  |
+| 15 | SHOT 4, *Back to Highgrove, angry, accusing the camera* "I will get my shiny Arceus no matter how much crime you disgusting peasants commit!" |  |
+| 16 | SHOT 5, *outside Highgrove, see reference* (photo sam-3: the front door, wreaths, drive) |  |
+| 17 | SHOT 5, three servants are trying to control the god Pokemon Arceus on the driveway (photos sam-4, sam-5) |  |
+| 18 | SHOT 5, Arceus majestically makes one vanish into a black hole with intense cosmic magic (photo sam-6) |  |
+| 19 | SHOT 5, the king looks unimpressed nearby |  |
+| 20 | SHOT 5, this is a showstopper scene |  |
+| 21 | SHOT 5, "My nerd servants tried to make me feel better by creating a real Arceus using genetic modification and artificial intelligence." |  |
+| 22 | SHOT 6, *Highgrove interior, king enraged* "F*** you, I want the card for my royal collection, not your filthy monstrosity." |  |
+| 23 | Photos (25 Dec): 1 and 2, king at Highgrove; 3, king on drive at Highgrove; 4 and 5, Arceus; 6, Arceus using cosmic magic |  |
+
+## References as checklists: what each photo shows, and whether ours matches (compare.py)
+| reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
+|---|------|------|
+| sam-1 (the King, tree, fireplace) | upper body to the hips, camera at chest height, straight on; he stands centre, his right hand resting on a green chair back lower left; charcoal two-button suit, white shirt, pale pink-grey small-patterned tie, white pocket square; white hair combed over; tree behind him on the left: warm white lights, red and gold baubles; right: white carved marble mantel, lit fire, garland with lights, red flowers, a dark bust or urn, gilt-framed painting above; dark warm room, patterned rug |  |
+| sam-2 (the King, close) | chest up, straight on, tree right, warm out-of-focus lights; navy suit, blue patterned tie, patterned pocket square. Looks like the 2024 speech (Fitzrovia Chapel), not Highgrove, so used for the framing and the face only |  |
+| sam-3 (front door and drive) | pale gravel drive, honey stone house, white double door of six panels, brass knob, two round wreaths of green with oranges on long dark red ribbons, two stone steps, white sash windows, creeper on the wall, two clipped box balls in carved stone pots, shrubs left; the King full length, charcoal suit, his right hand in his pocket, dark brown shoes |  |
+| sam-4 (Arceus design) | white four-legged body, long neck, dark grey belly and throat stripes, long swept-back crest with a dark grey underside, two upright ears, dark face with green marks and a red eye with green round it, gold forehead stripe, spikes down the neck, a gold cross-shaped wheel round the middle with four points and green gems, gold pointed hooves, swept tail |  |
+| sam-5 (Arceus leaping) | side on, leaping, mouth open; beams of pink, blue and white light |  |
+| sam-6 (Arceus, cosmic magic) | teal and purple starry sky, gold starburst above with curling gold arms ending in four-point stars, a glowing white circle of rings and lines on the ground, Arceus floating above it |  |
+
+## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
+| check | who | why | looked at full size (sheet, panel) |
+|---|---|---|---|
+
+## Notes
+Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
+- **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Shot and time:** the shots by name or number, his seconds as he gave them (his phone's clock; write "corner" after a time read off the picture). `beside.py` finds each moment from these two cells.
+- **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
+- **Line:** its line in guides/critique-checklist.md, or a new one.
+- **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.
+- **Critique saw it?** yes, no, or "no critique".
+
+| # | shot | time | note | line | tool that let it through | critique saw it? | status |
+|---|------|------|------|------|--------------------|------------------|--------|
+| 1 |      |      |      |      |                    |                  | open   |
+
+Decisions made (kept so a long session or a new session never has to rediscover them):
+- Branches named at the start (25 Dec): dumbsday-v2-beards, patriots-2-new-chat5, dumbsday-v2-final and commons-build-9 have work not on the main line; all belong to other films or jobs, left for their own chats.
+- The real 2025 speech (Lady Chapel, Westminster Abbey; text printed in full by HELLO!): opens on "The Queen and I", 15-30 words a sentence, calm and warm, paired clauses, lists of three, "I find it enormously encouraging", ends "with these words and my whole heart, I wish you all a most peaceful and very happy Christmas". The delivery to copy: slow, even, sincere, small nods, long pauses.
+- The real 2026 speech was filmed in Highgrove's hall (HELLO!, LBC, IBTimes), the first from Highgrove; the front door photo is from the same day's press pictures.
+
+Screenplay and title: given 25 Dec 2026 (the film's start)
+
+## Kit found at the start
+(kitfilm begin, 25 Dec: the empty list to fill by reading the catalogue)
+
+## What we have, can adapt, must build
+(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once. One row per person, garment, hair, place, prop, pose, move, group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from (replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 source/kitlist.py check FILM`, and `sam FILM` prints the list that goes to Sam with the script. No prices.)
+1. Film Title: Christmas Preach
+2. Setting: The King's Christmas Speech 2026
+3. Satire: The King gives an extremely sincere speech to the nation about something completely irrelevant
+4. See reference photos for speech framing and location (photos sam-1, sam-2: the King at Highgrove, inside)
+5. Find references and text descriptions/transcripts from 2025 Christmas speech for style and delivery
+6. Keep cuts choppy between sentences but respectful of the King and his message
+7. SHOT 1, Highgrove House. The King: "Good afternoon and a very Merry Christmas."
+8. SHOT 2, *zoomed in* "This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokemon cards."
+9. SHOT 3, *the King second in the queue at a toy store like Smyths*
+10. SHOT 3, the cashier is pointing at a sign on the counter that says POKE'MON SOLD OUT
+11. SHOT 3, the cashier is explaining the situation with a shake of the head (typed "shame")
+12. SHOT 3, the parents before the king look stressed and dejected
+13. SHOT 3, the king looks genuinely shitty and annoyed
+14. SHOT 3, King: "I am literally the King of England and not even I can obtain the boosters or expansions I need."
+15. SHOT 4, *Back to Highgrove, angry, accusing the camera* "I will get my shiny Arceus no matter how much crime you disgusting peasants commit!"
+16. SHOT 5, *outside Highgrove, see reference* (photo sam-3: the front door, wreaths, drive)
+17. SHOT 5, three servants are trying to control the god Pokemon Arceus on the driveway (photos sam-4, sam-5)
+18. SHOT 5, Arceus majestically makes one vanish into a black hole with intense cosmic magic (photo sam-6)
+19. SHOT 5, the king looks unimpressed nearby
+20. SHOT 5, this is a showstopper scene
+21. SHOT 5, "My nerd servants tried to make me feel better by creating a real Arceus using genetic modification and artificial intelligence."
+22. SHOT 6, *Highgrove interior, king enraged* "F*** you, I want the card for my royal collection, not your filthy monstrosity."
+23. Photos (25 Dec): 1 and 2, king at Highgrove; 3, king on drive at Highgrove; 4 and 5, Arceus; 6, Arceus using cosmic magic
+
+| brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
+|---|---|---|---|---|
+| 1-6, 23 | none: title, idea, how it should feel | NONE |  |  |
+| 7, 8, 13, 15, 19, 22 | the King's head: front (calm, sour, angry, enraged, unimpressed) and side | NEW | source/blocks_face.py | nearest: the traced heads (Farage, Healey); his must be traced from his own photos, with white combed hair; side view for the queue |
+| 7, 8, 14, 15, 21, 22 | his mouth matching Sam's recorded voice; starred and bleeped swear | HAVE | source/blocks_speech.py, source/subtitles.py, source/swearcheck.py | by itself |
+| 7, 13, 19 | the King's charcoal suit: two buttons, small-patterned tie, white pocket square | ADAPT | source/blocks_wear.py | the kit's suit; add the tie's small pattern and the pocket square |
+| 7, 15, 22 | the King standing with one hand on a chair back; pointing at us in anger | ADAPT | source/blocks_poses.py | hand to a chair back at its real height; an accusing point straight at the lens is the one view that breaks, so the arm goes up and across |
+| 7, 8, 15, 22 | Highgrove hall: marble fireplace with lit fire, garland, lit tree, gilt painting, green chair, rug | ADAPT | source/places_tables.py, source/places_grotto.py, source/places_furniture.py | all the pieces exist; the mantel gets its carving and garland, the tree the photo's lights and baubles, the room dark and warm |
+| 8 | hard cut to a closer framing | HAVE | source/film_plan.py | the plan's camera words |
+| 9, 10 | toy shop: counter, till, shelves of toys behind, SOLD OUT sign on the counter | ADAPT | source/places_shop.py, source/places_furniture.py | counter, till and shelves exist; toy boxes on the shelves and the sign are new |
+| 10, 11 | the cashier in a shop polo and badge: points at the sign, shakes the head, talks | ADAPT | source/blocks_uniforms.py, source/blocks_folk.py | polo and badge drawn flat (the old one is solid); point, shake and talk exist |
+| 9, 12 | the parents in front, and people behind the King: stressed, dejected | HAVE | source/blocks_folk.py, source/actingset.py | invented people, winter coats, slumped |
+| 13 | the King in the queue, sour and annoyed, seen from the side or front | ADAPT | source/actingset.py | his own version of the feeling once his head is traced |
+| 16 | Highgrove front: honey stone, white double door, two wreaths on red ribbons, steps, creeper, clipped box balls in stone pots, gravel | NEW | source/places_outside.py | nearest: the house fronts and trees there; none is a stone country house |
+| 17 | Arceus: white body, gold wheel with green gems, long crest, gold hooves; stands, rears, strains, floats, turns its head | NEW | source/mounts.py | nearest: the horse's legs and gait, the way the wolf and whale are built; drawn flat from Sam's two pictures |
+| 17 | three servants with ropes, heels dug in, dragged about on the gravel | NEW | source/blocks_acts.py | nearest: lean, stumble, carry heavy; a pull on a rope with the weight going both ways has never been made |
+| 17 | the servants' clothes | NEW | source/blocks_uniforms.py | nearest: the scrubs and coats; what they wear waits for Sam's answer |
+| 18 | the cosmic magic: star burst with curling gold arms, circle of rings on the ground, coloured beams, sky going dark | NEW | source/kit.py, source/places_yard.py | nearest: the one soft glow and the night sky; hard-edged flat shapes moving in time |
+| 18 | the black hole, and a servant pulled off his feet into it, stretching, then gone | NEW | source/blocks_falls.py | nearest: falls by weight; being drawn into a point has never been made |
+| 19, 20 | the King watching beside it, unmoved | ADAPT | source/actingset.py | his deadpan face, one slow blink or look away |
+| 21 | the line about the servants over the picture | HAVE | source/voices.py | the plan carries a line over another shot |
+
+## Methods for this film (read before planning)
+(methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
+- Sitting, standing up, sitting down (brief: "sit"): the plan's `sits:` with the seat's real height; lap and knees show front on, the feet never move as they rise. Tool: blocks_poses.py (sit, rise); blocks_seats.py. Not: hand-built legs per shot (DWP'd 3, twice).
+- Anyone seen from behind (brief: "back to"): the person's own back drawing; hands held in front are hidden, so choose a pose that reads from there. Tool: blocks_flat.py (back). Not: a pose that reads only from the front.
+- A crowd or a group on screen (brief: "queue"): invented people who all differ, each on their own rhythm; offer Sam ways to vary their behaviour before their moves are built (rule 94). Tool: blocks_crowd.py; blocks_folk.py; research/crowds-and-big-action.md for a mass crowd. Not: a crowd of near copies (The Patriot 5 notes 6, 13). Proof: rule 94.
+- One person touching another, or a hand on a thing (brief: "grab"): the plan's `hand R: on NAME` or `holds:`; it lands on the other person's own drawing, and says so when it cannot reach. Tool: film_plan.py; physical.py. Not: a hand floating on Barlow's chest (Huang-derful 27).
+- A new or complex move among people and things (brief: "grab"): the plan's words first (walks, holds, does); what they cannot say is worked out in metres before drawing, and only what passed is drawn. Tool: film_plan.py; moveplan.py (its MAP). Not: moves posed by eye then fixed note by note (Coplifting robber, chats 7-13). Proof: rule 102.
+- Staging Sam gave a reference for (brief: "reference"): stage from Sam's reference first, then fit the shot. Tool: the plan's staging. Not: two-shot staging that ignored his reference (DWP'd).
