@@ -1979,7 +1979,7 @@ def arms_behind(G):
     return [sd for sd in 'LR' if (G['z' + sd] < -.12 if G['view'] == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
 
 
-def person(S, G):
+def _person_on(S, G):
     """The whole person, back to front. Drawn by a film's own route (not blocks_people.draw), the clipping checks are handed them all the same (cover.side_door, 24 Dec)."""
     c = sys.modules.get('cover')
     mine = c is not None and S.lab is None and c.side_door(S, G)
@@ -1988,6 +1988,21 @@ def person(S, G):
     finally:
         if mine:
             c.side_done(S, G)
+
+
+def person(S, G):
+    """One person drawn on the sheet. Someone lying after a fall (blocks_falls) ends at the floor: a belly or hair that would dip into it is pressed flat there, with its line."""
+    if not G['J']['F'].get('fall') or min(G['J']['P'][1], G['J']['at'](B.SHY)[1]) > .6 * G['k']:
+        return _person_on(S, G)
+    y = max(0, int(round(S.pt((0., -.010))[1] * S.im.shape[0] / S.H)))
+    was = S.im[y:].copy()
+    out = _person_on(S, G)
+    if y < S.im.shape[0]:
+        hit = np.abs(S.im[y:min(y + 3, S.im.shape[0])].astype(int) - was[:3].astype(int)).sum(-1).max(0) > 60
+        S.im[y:] = was
+        w = max(1, int(round(S.lw * S.im.shape[0] / S.H * .9))) if hasattr(S, 'lw') else 2
+        S.im[max(0, y - w):y][:, hit] = (38, 32, 30)
+    return out
 
 
 def _person(S, G):
