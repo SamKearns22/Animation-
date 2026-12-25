@@ -4305,6 +4305,189 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "8e1ed9af",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.19,
+   "src": "estimate",
+   "sid": "session_01GznaATPcLzRsQuc7P4THNZ",
+   "effort": "high",
+   "steps": 9,
+   "hist_k": 82,
+   "kinds": {
+    "film-file search": 6.0,
+    "tool search": 10.3,
+    "routine": 2.5,
+    "renders": 6.0,
+    "reading chat records": 2.1,
+    "tool lookups": 0.5,
+    "app tools (chats, files sent)": 0.7,
+    "start-up reading": 50.7,
+    "Claude's words (thinking and writing)": 17.5,
+    "messages and reminders": 3.8
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 5,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 2,
+    "renders": 3,
+    "pictures": 0,
+    "other": 4
+   },
+   "split": {
+    "usd": 0.6798,
+    "total": 0.6798,
+    "floor_k": 50,
+    "blocks": {
+     "start-up floor": 46.9,
+     "new writes": 37.2,
+     "Claude's words": 11.5,
+     "carried history": 4.4
+    },
+    "origins": {
+     "start-up floor": 46.9,
+     "Claude's words": 16.2,
+     "result: tool search": 13.1,
+     "result: film-file search": 11.9,
+     "messages and reminders": 3.5,
+     "result: renders": 3.1,
+     "result: routine": 3.1,
+     "result: other": 2.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 46.9,
+     "reading notes": 18.8,
+     "commands": 9.4,
+     "renders": 6.2,
+     "writing code": 4.7,
+     "start-up and handover tools": 3.7,
+     "the app's notices and reminders": 2.0,
+     "reading chat records": 1.9,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "thinking": 1.6,
+     "background-job notices": 0.9,
+     "reading kit code": 0.8,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "messages to Sam": 0.5,
+     "app tools (chats, files sent)": 0.2,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 2,
+    "work_pct": 0.08,
+    "reads": [
+     [
+      "notes/patriots-2-new.md",
+      2.0,
+      0.0187
+     ],
+     [
+      "guides/fix-pack.md",
+      1.0,
+      0.0098
+     ]
+    ],
+    "base_pct": 11.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 3
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 2,
+     "other": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; date; git branch --show-current; git status --short | ",
+      "",
+      6889
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "guides/fix-pack.md notes/patriots-2-new.md",
+      "^#",
+      "",
+      4181
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/patriots-2-new.md",
+      "cd /home/user/Animation-; git status | head -5; git log --oneline -3; git fetch ",
+      "",
+      8128
+     ],
+     [
+      3,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt source/data source/data/critique-src/",
+      "cd /home/user/Animation-; cat story/patriots-2-new-plan.txt; nproc; free -g | he",
+      "",
+      5573
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt",
+      "cd /home/user/Animation-; sed -n 71,190p story/patriots-2-new-plan.txt",
+      "",
+      4126
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt",
+      "cd /home/user/Animation-; sed -n 190,301p story/patriots-2-new-plan.txt",
+      "",
+      4196
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/8e1ed9af-c9b6-50e8-b21e-55fdbebe93c2/tas",
+      "",
+      2702
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data",
+      "sleep 55; tail -n +7 /tmp/p2n/render.log; date; ps aux --sort=-rss | head -5 | c",
+      "",
+      1508
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
