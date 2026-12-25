@@ -164,7 +164,8 @@ def flat(who, f, p):
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
     G['near'] = 'L' if v == 'left' else 'R'
     for sd in 'LR':
-        G['lap' + sd] = _lap(G, sd) if not G['act'] else np.zeros(2)       # blocks_acts puts its hands itself
+        G['lap' + sd] = _lap(G, sd) if not G['act'] and sd not in f.get('placed', ()) else np.zeros(2)       # blocks_acts puts its hands itself; f['placed']: a hand on a desk or a rail is not in his lap (it dragged
+                                                                                                             # a typing hand 8 cm down off the keys: Patriots 2, 25 Dec)
     if f.get('arms'):                                              # a hand put somewhere by name: folded, at the chin, on a desk (blocks_poses)
         import blocks_poses
         blocks_poses.lay(G, f['arms'])
