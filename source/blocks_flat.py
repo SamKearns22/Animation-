@@ -989,6 +989,10 @@ def _side_suit(S, G, m):
     S.line(at(inn), .9, clip=m)
     S.line(at(_curve(lap, False)), .85, clip=m)
     S.stroke(S.edge(m)[0], 1, closed=True)
+    if s.get('square') and G['view'] == 'left':                          # the pocket square, on his left
+        x = f(.36) - .082
+        S.shape(S.poly(at(_curve(np.array([(x - .015, .350), (x - .015, .350), (x - .017, .362), (x - .008, .370), (x, .367), (x, .367), (x + .008, .376), (x + .015, .366), (x + .015, .352), (x + .015, .352)])))), s['square'], .7, clip=m)
+        S.line(at([(x - .019, .347), (x + .019, .352)]), .8, clip=m)
     if _bend_hip(G) < 30:
         S.line(at(_curve(B.np.array([(.035, .030), (.035, .030), (-.045, .036), (-.045, .036), (-.045, .006), (-.045, .006), (.035, .000), (.035, .000)]))), 1.05, clip=m)
 
@@ -1066,7 +1070,7 @@ def _skirt(G):
     by the legs, and sat down falls open beside the lap to the floor. Side: 'near' the piece on our side, 'far' the inside of the other. Front: 'L', 'R', 'far'. Back: 'back'."""
     s, k, g = G['s'], G['k'], G['face']
     cape = bool(s.get('cape'))
-    L = (s['thigh'] + s['shin']) * (.90 if cape else .86)
+    L = (s['thigh'] + s['shin']) * (.90 if cape else s.get('robe_long', .86))      # robe_long: a shorter coat (a lab coat .50, an overcoat .56)
     c0 = _on(G, 0.)[0]
     sw, sat = G.get('sway', 0.) / k, _lift(G)
     lk = .35 + .65 * s['limb']
@@ -1086,7 +1090,7 @@ def _skirt(G):
         hb = -b(.02) - .030 + swg
         hb = hb - np.logaddexp(0, (hb - lb + .015) / .02) * .02 * (1 - sat)         # the leg behind pushes it back, softly
         bend_ = lambda a, z, e: a + (z - a) * u ** e
-        z = .014 if cape else 0.
+        z = .014 if cape or s.get('robe_long') else 0.                  # a coat clears the seat of the trousers under it
         bs = [(-b(.10) - z, .10), (-b(.05) - z, .05)]
         back = np.stack([c0[0] + g * k * bend_(-b(.02) - z, hb, 1.15), Y(u)], 1)
         ease = ((1 - u) ** 2)[:, None]                                   # it leaves the body where the body is, however he leans
@@ -1148,9 +1152,10 @@ def _skirt(G):
     if not cape:
         n = _neck_w(G)
         for sd, sg in (('a', 1), ('b', -1)):
-            xi = max(n + .066, .105) + .055 * sat
-            inn = pushed(sg, np.vstack([side(sg, n + .070, xi)]), -.02)
-            up_ = body(G, np.array([(sg * (n + .030), .520), (sg * (n + .040), .47), (sg * (n + .056), .38), (sg * (n + .066), .22), (sg * (n + .070), .08)]))
+            gp = s.get('gape', 0.)                                 # a coat worn less open: its fronts this much nearer the middle
+            xi = max(n + .066, .105) + .055 * sat - gp
+            inn = pushed(sg, np.vstack([side(sg, n + .070 - gp, xi)]), -.02)
+            up_ = body(G, np.array([(sg * (n + .030), .520), (sg * (n + .040), .47), (sg * (n + .056 - gp * .8), .38), (sg * (n + .066 - gp), .22), (sg * (n + .070 - gp), .08)]))
             out[sd] = (np.vstack([_curve(up_, False), inn]), e[sg])
     return out
 
@@ -1297,6 +1302,8 @@ def _collar(S, G):
             p = _curve(np.array([(.004, .490), (.004, .490), (n * .6, .497), (n * 1.02, .520), (n * 1.02, .520), (n * 1.13, .499), (n * 1.13, .499), (n + .004, .474), (n - .020, .434), (n - .020, .434), (.018, .468)]) * [sg, 1])
             S.shape(S.poly(body(G, p)), sh, .85)
         S.shape(S.poly(body(G, _curve([(-.0175, .492), (-.0175, .492), (.0175, .492), (.0175, .492), (.0125, .455), (.0125, .455), (-.0125, .455), (-.0125, .455)]))), tie, .85)
+        for x, y in ((-.007, .484), (.007, .484), (0, .474), (-.006, .464), (.006, .464)) if s.get('tie_dots') else ():      # the knot has the tie's own pattern
+            S.fill(S.disc(body(G, [(x, y)])[0], .0021 * G['k']), s['tie_dots'])
     elif v == 'front':                                             # open at the neck: one leaf each side, down to the top button
         for sg in (1, -1):
             p = _curve(np.array([(.003, .366), (.003, .366), (n * .52, .430), (n - .003, .486), (n * 1.02, .522), (n * 1.02, .522), (n + .026, .500), (n + .030, .462), (n + .030, .462), (n + .010, .412), (.004, .360), (.004, .360)]) * [sg, 1])
@@ -1385,7 +1392,7 @@ def _stand(S, G, n, q):
         S.line(body(G, [(0, .546 + dip - .004), (0, y0 + dip)]), .9, (112, 112, 122))
 
 
-SLEEVE = {'robe': [.046, .062, .060, .062, .066, .073, .080], 'bomber': [.046, .063, .062, .059, .057, .050, .045]}
+SLEEVE = {'coat': [.046, .062, .060, .057, .055, .052, .051], 'robe': [.046, .062, .060, .062, .066, .073, .080], 'bomber': [.046, .063, .062, .059, .057, .050, .045]}
 
 
 def _arm(S, G, sd):
@@ -1415,7 +1422,7 @@ def _arm(S, G, sd):
     if wear == 'armour':                                             # a bare arm, muscled
         rr = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
     else:
-        rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], SLEEVE.get(wear) or ([.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042])) * k * lk
+        rr = np.interp(t, [0, .15, .35, .5, .62, .85, 1], SLEEVE.get('coat' if s.get('robe_long') else wear) or ([.046, .061, .058, .053, .051, .046, .044] if s['sex'] == 'm' else [.042, .055, .055, .052, .050, .044, .042])) * k * lk
     if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
         cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
         ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk

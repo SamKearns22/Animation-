@@ -7,7 +7,7 @@ stranger knows them by are then pushed (`push`). The traced curves lie on a head
 points and side view, so one drawing turns: front, three-quarter and side are the same head, flat colour and house ink.
 
     trace file   references/faces/NAME/trace.py  (P = dict(...)), the face points beside it (points.npy)
-    Face(P).render(yaw, pitch, roll, ex, scale)  -> RGBA picture; ex: jaw, smile, wide, pucker, brow, frown, lids, look
+    Face(P).render(yaw, pitch, roll, ex, scale)  -> RGBA picture; ex: jaw, smile, wide, pucker, brow, frown, worry, lids, squint, look, lip_up, lip_down, clench (teeth shut on each other)
     python3 source/blocks_face.py grid PHOTO OUT.png [x0,y0,x1,y1] [SCALE]   the photo on the tracing grid
     python3 source/blocks_face.py points PHOTO NAME                          saves the person's face points
 """
@@ -1169,7 +1169,12 @@ class Draw:
                     k = 1 - np.linspace(-1, 1, n) ** 2
                     tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, .28 * deep * k, 0 * k])[::-1]])
                     self._pg(tg, c.get('tongue', (158, 66, 72)), m)
-                if ex.get('low_teeth'):
+                if ex.get('clench'):                                   # teeth shut on each other: both rows, the line where they meet, a few gaps
+                    self._pg(inside, c.get('teeth', (244, 240, 230)), m)
+                    self._ln((T_it + T_ib) / 2, 1.5, m)
+                    for q in (.16, .30, .43, .57, .70, .84):
+                        i_ = int(q * (n - 1)); self._ln(np.linspace(T_it[i_], T_ib[i_], 6), 1.0, m, (.8, .8), (150, 140, 134))
+                elif ex.get('low_teeth'):
                     k = 1 - np.linspace(-1, 1, n) ** 4
                     self._pg(np.vstack([T_ib, (T_ib - np.c_[0 * k, 6 * k, 0 * k])[::-1]]), c.get('teeth', (244, 240, 230)), m)
         self._pg(np.vstack([T_ot, T_it[::-1]]), c['lip'], clip); self._pg(np.vstack([T_ib, T_ob[::-1]]), c.get('lip_low', c['lip']), clip)

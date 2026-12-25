@@ -70,6 +70,10 @@ def two_piece(s, n):
         t = s['tie']
         b = [(min(w, max(0, half(y) - .001)), y) for w, y in ((.0115, .464), (.017, .41), (.024, .34), (.030, .28), (.034, .235), (.034, .20), (.030, .18), (0, bot))]
         D += [dict(p=b + mir(b)[::-1], c=t, w=.85, raw=1)]          # the knot and the collar's points are real pieces: _collars
+        if s.get('tie_dots'):                                    # a small woven pattern, in rows a hand's width of dots apart
+            w_ = lambda y: min(float(np.interp(y, [bot, .18, .20, .235, .28, .34, .41, .464], [0, .030, .034, .034, .030, .024, .017, .0115])), max(0., half(y) - .001)) - .0040
+            for i, y in enumerate(np.arange(bot + .012, .452, .0088)):
+                D += [dict(p=[(x + .0023 * math.cos(q), y + .0023 * math.sin(q)) for q in np.linspace(0, 2 * np.pi, 9)[:-1]], c=s['tie_dots'], w=0, raw=1) for x in (np.arange(-3, 4) + .5 * (i % 2)) * .0105 if abs(x) < w_(y)]
     else:
         sk = 'skin'
         D += [dict(p=dbl((-n - .004, .520), (n + .004, .520), (0, .365)), c=sk, w=0), dict(p=[(0, .365), (0, bot + .01)], closed=0, w=.7)]
@@ -81,8 +85,12 @@ def two_piece(s, n):
     D.append(dict(p=[(.003, bot), (.005, .06), (.006, -.06)], closed=0, w=1))
     for y in (bot - .022, bot - .105) if not f else (bot - .022,):
         D.append(dict(p=[(-.010 + .0055 * math.cos(t), y + .0055 * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 13)[:-1]], c=dk(top, .55), w=.6))
+    if s.get('square'):                                          # a pocket square, its folds standing out of the breast pocket
+        D.append(dict(p=dbl((.116, .352), (.113, .369), (.125, .375), (.135, .367), (.148, .382), (.155, .369), (.152, .357)), c=s['square'], w=.8))
+        D += [dict(p=q, closed=0, w=.6) for q in ([(.135, .367), (.133, .352)], [(.125, .375), (.122, .356)], [(.148, .382), (.143, .357)])]
     if not f:
-        D.append(dict(p=dbl((.082, .352), (.122, .360), (.123, .350), (.083, .342)), c=top, w=.7))
+        x = .031 if s.get('square') else 0.                       # a pocket with a square in it stands clear of the lapel
+        D.append(dict(p=dbl((.082 + x, .352), (.122 + x, .360), (.123 + x, .350), (.083 + x, .342)), c=top, w=.7))
     D += [dict(p=q, c=top, w=.8, sheet=1) for q in (dbl((.070, .030), (.140, .036), (.142, .004), (.071, -.003)), mir(dbl((.070, .030), (.140, .036), (.142, .004), (.071, -.003))))]
     D += [dict(p=[(0, .488), (0, .20), (0, -.16)], closed=0, w=.7, back=1), dict(p=[(-n - .02, .497), (-n - .012, .478), (0, .470), (n + .012, .478), (n + .02, .497)], closed=0, w=.85, back=1)]
     return D

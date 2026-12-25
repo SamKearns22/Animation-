@@ -1,16 +1,75 @@
-# The film template's people (source/satire_template.py). Copy this file to story/NAME-people.txt with the template, then change
-# what each person's lines say. Every person here becomes one of the house's flat 2D people (source/blocks_people.py), front, side and back. The words a
-# line may use are at the top of source/people.py. A real person: `head: house NAME`, once references/faces/NAME has their traced head.
+# Christmas Preach: everybody in the film (drawn 25 Dec; job page notes/christmas-preach-king.md; words: top of source/people.py, clothes: top of source/blocks_uniforms.py).
+# K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F, G, H the servants (H is taken).
 
-# A: the one on the left (invented)
-body: 1.80 m, build average, man
-skin: pale | hair: side, 70 56 44
-face: jaw_wide +
-eyes: 90 110 130
-outfit: suit 60 70 90, shirt white, tie 150 40 44, trousers 60 70 90, shoes 40 34 34
+# K: the King (his own traced head; charcoal suit of photos 1 and 3)
+head: house charles
+body: 1.78 m, build older, man
+outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
+flat: smart 150 122 134, square
 
-# B: the one on the right (invented)
-body: 1.68 m, build hourglass, woman
-skin: olive | hair: bob, 150 56 40
-eyes: 84 96 70 | lips: 186 96 92
-outfit: jumper 150 60 70, trousers 50 46 50, shoes 60 44 40
+# F: first servant, the strongest (invented): leans right back, face screwed up with effort
+body: 1.86 m, build stocky, man
+skin: pale | hair: crop, 124 64 38
+face: jaw_wide ++
+eyes: 90 110 90 | glasses: 44 40 40
+outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 38 38 44, shoes 28 26 28
+flat: labcoat, footman
+
+# G: second servant, the frightened one (invented): dragged along, looks to the others
+body: 1.72 m, build slim, man
+skin: brown | hair: curly, 36 28 26
+face: chin_long +
+eyes: 70 48 34 | glasses: 120 84 44
+outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 38 38 44, shoes 28 26 28
+flat: labcoat, footman
+
+# H: third servant, the gentle one (invented): a hand held out; he is the one taken
+body: 1.78 m, build average, man
+skin: pale | hair: side, 196 176 130
+face: nose_long ++
+eyes: 90 120 150 | glasses: 40 40 48, thick
+outfit: suit 38 38 44, shirt white, tie 34 34 40, trousers 38 38 44, shoes 28 26 28
+flat: labcoat, footman
+
+# C: the toy shop cashier (invented)
+body: 1.68 m, build slim, woman
+skin: olive | hair: pony, 60 40 34
+eyes: 84 62 44
+outfit: jumper 40 120 176, sleeves short, trousers 48 48 58, shoes 230 230 230
+flat: polo 40 120 176, badge 250 206 60
+
+# M: the worn-out couple, him (invented)
+body: 1.80 m, build stocky, man
+skin: 214 168 134 | hair: side, 52 44 42
+face: face_wide + | beard: stubble 0.82
+eyes: 84 66 50
+outfit: jumper 146 132 108, trousers 58 62 78, shoes 92 66 48
+flat: puffer 62 84 70
+
+# W: the worn-out couple, her (invented)
+body: 1.66 m, build straight, woman
+skin: pale | hair: bob, 168 112 66
+eyes: 96 112 84 | lips: 186 116 108
+outfit: jumper 226 214 196, trousers 54 52 62, shoes 66 50 44
+flat: overcoat 176 92 74, scarf 232 214 176
+
+# P: first fed-up parent behind (invented)
+body: 1.72 m, build hourglass, woman
+skin: deep | hair: bun, 34 28 28
+eyes: 62 42 32
+outfit: jumper 214 170 74, trousers 44 50 74, shoes 236 232 226
+flat: coat, hood
+
+# Q: second fed-up parent behind (invented)
+body: 1.84 m, build slim, man
+skin: pale | hair: bald, 150 120 90
+beard: boxed 150 96 58 | eyes: 100 120 130
+outfit: jumper 92 100 112, trousers 74 66 58, shoes 54 44 40
+flat: overcoat 70 74 92, scarf 150 60 58
+
+# R: third fed-up parent behind (invented)
+body: 1.63 m, build full, woman
+skin: olive | hair: long, 48 38 40
+eyes: 70 54 40
+outfit: jumper 150 70 110, trousers 50 50 56, shoes 96 78 66
+flat: puffer 156 78 118
