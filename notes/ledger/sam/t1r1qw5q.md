@@ -10,3 +10,7 @@ I worry you no longer no what Filmcow is as it was the essential style given at 
 Which is a flat 2D deadpan style
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-25T19:25:51
+Well it should be in the house style document that you always consult.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
