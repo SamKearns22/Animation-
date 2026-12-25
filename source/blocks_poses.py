@@ -39,6 +39,10 @@ def stand(who, wide=0.):
         for sd in 'LR':
             for b in ('thigh', 'shin'):
                 f['R'][B.B[b + sd]] = B.Rz(B.SG[sd] * math.degrees(wide / 1.5)) @ f['R'][B.B[b + sd]]
+    sd = 'LR'[sum(map(ord, who if isinstance(who, str) else str(who.get('who', '')))) % 2]      # nobody stands as a mirror image: the foot on his easier side (blocks_flat._easy) turns out more and is half a shoe ahead; the weight stays on both
+    f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 24)
+    f['R'][B.B['thigh' + sd]] = f['R'][B.B['thigh' + sd]] @ B.Rx(-3.5)
+    f['R'][B.B['shin' + sd]] = f['R'][B.B['shin' + sd]] @ B.Rx(-1.5)
     f['root'] = f['root'] - [0, ground(B.joints(who, f)), 0]
     return f
 
@@ -335,6 +339,11 @@ def lay(G, arms):
             else:
                 E = Sh + B.unit(E - Sh) * l1
                 H = E + B.unit(H - E) * l2
+        if not G['side']:                                               # an arm lifted away from the body takes the shoulder up a little with it: the sleeve then runs on from the collar's slope instead of poking out under it
+            c_, ax_, up_ = FL._on(G, B.SHY)
+            out_ = ax_ * (1 if (G['sh' + sd] - c_) @ ax_ > 0 else -1)
+            u_ = B.unit(E - G['sh' + sd])
+            G['sh' + sd] = G['sh' + sd] + up_ * .026 * k * float(np.clip((u_ @ up_ + .70) / .55, 0, 1) * np.clip(u_ @ out_ / .4, 0, 1))
         G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - B.unit(H - E) * r * .72
         G['lap' + sd] = np.zeros(2)
         a, top = max(near)

@@ -11,14 +11,14 @@ FILM = E('FILM', 'christmas_preach')
 def cell(a):
     q = a.split(':'); C = BP.cast(FILM); who, v = q[0], q[1]
     who = C.get(who, who) if isinstance(C, dict) else who
-    f = PO.stand(who); f['R'] = np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[v]), f['R'])
+    f = PO.stand(who); f["root"] = f["root"] + [E("DX", 0.), 0, 0]; f['R'] = np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[v]), f['R'])
     for x in q[2:]:
         if x in ('t1', 't-1'): f['turned'] = int(x[1:])
         elif '=' in x: f['arms'] = dict(p.split('=') for p in x.split('+'))
         elif x: f['arms'] = x
     G = FL.track(who, [f], view=v)[0]
     W, HH, T = E('CW', 420), E('CH', 720), E('TALL', 1.95)
-    S = FL.Sheet((W, HH), (G['J']['P'][0], E('CY', .93)), HH / T, bg=(222, 214, 200)); FL.shadow(S, G); FL.person(S, G)
+    S = FL.Sheet((W, HH), (G["J"]["P"][0] - E("DX", 0.), E('CY', .93)), HH / T, bg=(222, 214, 200)); FL.shadow(S, G); FL.person(S, G)
     if E('MEAS', 0) and v == 'front':
         k = G['k']; c = G['sp'][:, 0].mean()
         print(a, 'k %.3f' % k, 'half: joint %.3f' % (abs(G['shR'][0] - c) / k), 'elbow %.3f wrist %.3f' % (abs(G['elR'][0] - c) / k, abs(G['wrR'][0] - c) / k), 'torso', [(y, round(FL._w(G, y)[0], 3)) for y in (.42, .36, .3, .2, .13, .05, -.03)], 'y sh %.2f wr %.2f' % (G['shR'][1], G['wrR'][1]), 'arm', round((G['s']['uarm'] + G['s']['farm']), 3), {n: G['s'].get(n) for n in ('shx', 'wide', 'waist', 'hips', 'limb', 'arms', 'build')})
