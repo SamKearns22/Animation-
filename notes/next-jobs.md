@@ -4,7 +4,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Under way
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/archive/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
-- **House of Commons** (Sam, 18 Dec): Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md. Being made a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): STARTED 24 Dec, its own chat; do not open it again. notes/commons-one-road-job.md.
+- **House of Commons** (Sam, 18 Dec): Test scene v6 sent 24 Dec (animations/drafts/commons-scene-animatic-v6.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md. Being made a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): STARTED 24 Dec, its own chat; do not open it again. notes/commons-one-road-job.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.

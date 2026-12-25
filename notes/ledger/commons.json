@@ -16003,82 +16003,83 @@
    "notes": 8,
    "repeats": [],
    "model": "opus",
-   "cost": 3.82,
+   "cost": 5.18,
    "src": "estimate",
    "sid": "session_01J1JB7VvmL1Nr9WK9mVSTHR",
    "effort": "xhigh",
-   "steps": 114,
-   "hist_k": 353,
+   "steps": 154,
+   "hist_k": 194,
    "kinds": {
-    "film-file search": 2.2,
-    "tool search": 25.8,
-    "page.py": 0.5,
-    "renders": 4.3,
+    "film-file search": 2.7,
+    "tool search": 19.5,
+    "page.py": 0.4,
+    "renders": 3.2,
     "pictures": 5.6,
-    "reading chat records": 7.3,
-    "app tools (chats, files sent)": 1.2,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "edit results": 1.6,
-    "running checks and tools": 0.4,
+    "reading chat records": 5.6,
+    "app tools (chats, files sent)": 1.0,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "edit results": 1.0,
+    "running checks and tools": 0.2,
     "reading files outside the project (scratch, logs)": 0.1,
-    "Claude's words (thinking and writing)": 34.6,
-    "start-up reading": 14.7,
-    "messages and reminders": 1.5
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 30.1,
+    "start-up reading": 19.8,
+    "messages and reminders": 10.5
    },
    "calls": {
-    "film-file search": 11,
-    "tool search": 94,
+    "film-file search": 22,
+    "tool search": 109,
     "whole-file .py read": 0,
     "page.py": 3,
     "routine": 0,
-    "renders": 17,
-    "pictures": 24,
-    "other": 47
+    "renders": 26,
+    "pictures": 40,
+    "other": 56
    },
    "split": {
-    "usd": 13.9677,
-    "total": 13.9677,
+    "usd": 18.8023,
+    "total": 18.8023,
     "floor_k": 44,
     "blocks": {
-     "new writes": 33.0,
-     "Claude's words": 25.9,
-     "carried history": 24.7,
-     "start-up floor": 16.5
+     "new writes": 36.6,
+     "carried history": 24.8,
+     "start-up floor": 20.1,
+     "Claude's words": 18.6
     },
     "origins": {
-     "Claude's words": 38.8,
-     "result: tool search": 22.7,
-     "start-up floor": 16.5,
-     "result: other": 11.4,
-     "result: pictures": 4.8,
-     "result: film-file search": 1.7,
-     "messages and reminders": 1.7,
-     "result: renders": 1.3,
-     "result: page.py": 0.6,
-     "Claude's edits": 0.4
+     "Claude's words": 30.6,
+     "start-up floor": 20.1,
+     "result: tool search": 19.6,
+     "messages and reminders": 10.7,
+     "result: other": 9.4,
+     "result: pictures": 5.9,
+     "result: film-file search": 1.9,
+     "result: renders": 1.1,
+     "result: page.py": 0.5,
+     "Claude's edits": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 16.5,
-     "thinking": 15.0,
-     "writing code": 14.9,
-     "reading chat records": 12.4,
-     "reading notes": 8.1,
-     "reading kit code": 5.7,
-     "commands": 5.6,
-     "looking at pictures": 4.8,
-     "running checks and tools": 4.5,
-     "renders": 2.6,
-     "start-up and handover tools": 2.5,
-     "writing notes": 2.1,
-     "messages to Sam": 0.9,
-     "reading guides": 0.9,
-     "our hooks (start-up, checks after each step)": 0.7,
-     "the app's notices and reminders": 0.7,
-     "helper and chat prompts": 0.7,
+     "start-up reading (rules, tools, first files)": 20.1,
+     "writing code": 12.0,
+     "thinking": 11.4,
+     "reading chat records": 9.9,
+     "reading notes": 6.8,
+     "looking at pictures": 5.9,
+     "our hooks (start-up, checks after each step)": 5.4,
+     "reading kit code": 5.3,
+     "commands": 4.4,
+     "running checks and tools": 4.0,
+     "the app's notices and reminders": 3.0,
+     "background-job notices": 2.4,
+     "start-up and handover tools": 2.2,
+     "renders": 2.2,
+     "writing notes": 1.8,
+     "messages to Sam": 0.8,
+     "reading guides": 0.8,
      "small shell commands (listing, moving, copying)": 0.5,
-     "reading film code": 0.3,
-     "background-job notices": 0.2,
-     "app tools (chats, files sent)": 0.2,
+     "helper and chat prompts": 0.5,
+     "reading film code": 0.4,
+     "app tools (chats, files sent)": 0.3,
      "reading files outside the project (scratch, logs)": 0.1
     },
     "leftover": 0.0
@@ -16086,81 +16087,81 @@
    "start": {
     "floor_k": 44,
     "work_step": 13,
-    "work_pct": 0.48,
+    "work_pct": 0.47,
     "reads": [
      [
       "notes/commons.md",
       2.8,
-      0.0461
+      0.0487
      ],
      [
       "notes/body-kit-commons.md",
       2.8,
-      0.0461
+      0.0487
      ],
      [
       "notes/acting-and-joins-job.md",
       1.8,
-      0.0302
+      0.032
      ],
      [
       "notes/rules-nothing-keeps.md",
       1.8,
-      0.0293
+      0.0309
      ],
      [
       "source/handover.py",
       1.7,
-      0.0279
+      0.0295
      ],
      [
       "/home/user/Animation-/notes/pause-cost-job.md",
       1.6,
-      0.0264
+      0.0279
      ],
      [
       ".claude/settings.json",
       1.1,
-      0.0184
+      0.0195
      ],
      [
       "notes/rules-into-tools-job.md",
       1.0,
-      0.017
+      0.018
      ],
      [
       "notes/trim-guides-job.md",
       0.7,
-      0.011
+      0.0116
      ],
      [
       "notes/next-jobs.md",
       0.5,
-      0.0078
+      0.0083
      ],
      [
       "notes/tool-jobs.tsv",
       0.5,
-      0.0078
+      0.0083
      ],
      [
       "notes/checks/verdicts.md",
       0.4,
-      0.0062
+      0.0066
      ]
     ],
-    "base_pct": 6.6
+    "base_pct": 7.3
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 11
+     "no show": 22
     },
     "other": {
-     "other": 22,
+     "other": 27,
      "shared:branches.py": 2,
-     "shared:handover.py": 10,
-     "film notes": 18,
+     "shared:handover.py": 13,
+     "film notes": 19,
      "shared:physical.py": 1,
      "shared:meter.py": 1,
      "shared:humancheck.py": 2,
@@ -16169,13 +16170,14 @@
      "shared:blocks_flat.py": 12,
      "shared:blocks_body.py": 1,
      "shared:blocks_folk.py": 1,
-     "shared:blocks_side.py": 3,
+     "shared:blocks_side.py": 8,
      "shared:flatsolid.py": 1,
      "shared:flat2d.py": 1,
      "shared:methods.py": 2,
      "shared:lying.py": 1,
      "shared:kittests.py": 1,
-     "shared:film_plan.py": 1
+     "shared:film_plan.py": 1,
+     "shared:blocks_beard.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -17124,6 +17126,240 @@
       "commons\\|blocks_face\\|blocks_flat",
       "",
       2426
+     ],
+     [
+      197,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/look/render.log; cat /tmp/claude-0/-home-user-Animation-/c1757fdc-d",
+      "",
+      173
+     ],
+     [
+      198,
+      "other",
+      "other",
+      "",
+      "^done\\|Traceback",
+      "",
+      163
+     ],
+     [
+      205,
+      "film",
+      "before show",
+      "source/commons_flat.py source/blocks_poses.py",
+      "def sit",
+      "",
+      5886
+     ],
+     [
+      206,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "tuck\\|^def \\|frames",
+      "",
+      4326
+     ],
+     [
+      207,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "^LOUD\\|^CARDS\\|^ROOM\\|^SEAT",
+      "",
+      3362
+     ],
+     [
+      210,
+      "other",
+      "film notes",
+      "notes/commons.md notes/beards-job.md notes/body-kit-commons.md notes/next-jobs.m",
+      ")\nopen(p,'w').write(s)\np='notes/next-jobs.md'; s=open(p).read()\ns,n=re.subn(r",
+      "",
+      80
+     ],
+     [
+      213,
+      "film",
+      "before show",
+      "source/commons_flat.py source/data/commons_flat source/data/commons_flat/cards",
+      "sed -n '/^def kept/,/^def moment/p;/^def crowd_job/,/^def _crowd_job/p' source/c",
+      "",
+      1044
+     ],
+     [
+      214,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "^done\\|Traceback",
+      "",
+      87
+     ],
+     [
+      217,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "^FEET_BACK",
+      "",
+      83
+     ],
+     [
+      223,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      ",",
+      "",
+      320
+     ],
+     [
+      226,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_folk.py",
+      "beard\\|BEARD\\|moust\\|tache",
+      "",
+      3915
+     ],
+     [
+      228,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_face.py source/blocks_folk.py",
+      "BEARD\\|'foot'",
+      "",
+      5702
+     ],
+     [
+      230,
+      "other",
+      "shared:blocks_side.py",
+      "notes/beards-job.md notes/head-shake-job.md source/blocks_side.py source/blocks_",
+      "FINISH\\|finish",
+      "",
+      9454
+     ],
+     [
+      231,
+      "film",
+      "before show",
+      "source/blocks_side.py source/commons_flat.py",
+      "\nassert s.count(a)==1\ns=s.replace(a,",
+      "",
+      2082
+     ],
+     [
+      232,
+      "other",
+      "other",
+      "",
+      "/tmp/look/tache.jpg",
+      "",
+      54
+     ],
+     [
+      234,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/blocks_face.py source/blocks_side.py",
+      "BD\\.\\|blocks_beard",
+      "",
+      20458
+     ],
+     [
+      235,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "sed -n '/ def _mouth/,/ def _marks/p' source/blocks_side.py | cut -c1-230; sed -",
+      "",
+      4458
+     ],
+     [
+      236,
+      "other",
+      "shared:blocks_side.py",
+      "source/*.py source/blocks_side.py",
+      "'foot'",
+      "",
+      2131
+     ],
+     [
+      241,
+      "other",
+      "other",
+      "",
+      "date -u; git status -sb | head -8; ls -la /tmp/look/tz.jpg /tmp/look/commons-v6e",
+      "",
+      2196
+     ],
+     [
+      242,
+      "film",
+      "before show",
+      "source/blocks_side.py source/commons_flat.py source/blocks_beard.py source/block",
+      "python3 -m py_compile source/blocks_side.py source/commons_flat.py && git add so",
+      "",
+      560
+     ],
+     [
+      244,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "sed -i \"s/jaw=16/jaw=.6/; s/jaw=9,pucker=.6/jaw=.4,pucker=.6/\" /tmp/flat/tache.p",
+      "",
+      713
+     ],
+     [
+      247,
+      "film",
+      "before show",
+      "source/commons_flat.py /home/user/Animation-/source/data/commons_flat/cards",
+      "[c]ommons_flat.py all\\|[m]ultiprocessing",
+      "",
+      736
+     ],
+     [
+      251,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons.md",
+      "ROW HALF",
+      "",
+      3884
+     ],
+     [
+      253,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 395,447p source/handover.py | cut -c1-210; sed -n 520,545p source/handove",
+      "",
+      4516
+     ],
+     [
+      254,
+      "other",
+      "shared:handover.py",
+      "notes/commons.md notes/body-kit-commons.md notes/next-jobs.md. notes/flat-audit-",
+      "python3 - <<'E' p='notes/commons.md'; s=open(p).read() for a,b in ((\"| yes: 13, ",
+      "",
+      1025
+     ],
+     [
+      255,
+      "other",
+      "other",
+      "source/data/commons_flat/cards",
+      "PROGRESS\\|Traceback",
+      "",
+      300
      ]
     ]
    },
@@ -17713,77 +17949,80 @@
    "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 1.6,
+   "cost": 2.71,
    "src": "estimate",
    "sid": "session_01J1JB7XK8Gd5XcvRUTdEbpA",
    "effort": "high",
-   "steps": 61,
-   "hist_k": 277,
+   "steps": 77,
+   "hist_k": 349,
    "kinds": {
-    "film-file search": 0.5,
-    "tool search": 27.1,
-    "page.py": 1.6,
-    "renders": 4.7,
-    "pictures": 11.4,
+    "film-file search": 0.3,
+    "tool search": 19.8,
+    "page.py": 1.1,
+    "renders": 5.0,
+    "pictures": 9.1,
     "reading chat records": 0.9,
-    "small shell commands (listing, moving, copying)": 0.8,
-    "app tools (chats, files sent)": 1.3,
-    "Claude's words (thinking and writing)": 37.4,
-    "start-up reading": 10.6,
-    "messages and reminders": 3.5
+    "small shell commands (listing, moving, copying)": 0.7,
+    "app tools (chats, files sent)": 1.6,
+    "Claude's words (thinking and writing)": 32.3,
+    "memory lapses (re-paying for the whole chat after a gap)": 18.7,
+    "start-up reading": 7.5,
+    "messages and reminders": 2.9
    },
    "calls": {
     "film-file search": 1,
-    "tool search": 51,
+    "tool search": 62,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
-    "renders": 6,
-    "pictures": 25,
-    "other": 14
+    "renders": 9,
+    "pictures": 30,
+    "other": 24
    },
    "split": {
-    "usd": 5.7051,
-    "total": 5.7051,
+    "usd": 9.7811,
+    "total": 9.7811,
     "floor_k": 34,
     "blocks": {
-     "new writes": 33.7,
-     "carried history": 28.2,
-     "Claude's words": 25.9,
-     "start-up floor": 12.2
+     "new writes": 46.2,
+     "carried history": 25.0,
+     "Claude's words": 20.6,
+     "start-up floor": 8.3
     },
     "origins": {
-     "Claude's words": 43.3,
-     "result: tool search": 24.5,
-     "start-up floor": 12.2,
-     "result: pictures": 10.3,
-     "messages and reminders": 4.1,
-     "result: page.py": 2.5,
-     "result: other": 1.5,
-     "result: renders": 0.9,
-     "result: film-file search": 0.7
+     "Claude's words": 35.6,
+     "cache re-write": 20.6,
+     "result: tool search": 18.6,
+     "result: pictures": 9.0,
+     "start-up floor": 8.3,
+     "messages and reminders": 3.2,
+     "result: other": 1.7,
+     "result: page.py": 1.7,
+     "result: renders": 0.7,
+     "result: film-file search": 0.5
     },
     "named": {
-     "writing code": 20.0,
-     "reading kit code": 15.5,
-     "thinking": 14.4,
-     "start-up reading (rules, tools, first files)": 12.2,
-     "looking at pictures": 10.3,
-     "commands": 5.3,
-     "reading notes": 4.8,
-     "start-up and handover tools": 3.1,
-     "renders": 3.0,
-     "background-job notices": 2.2,
+     "memory lapses (re-paying for the whole chat)": 20.6,
+     "writing code": 16.1,
+     "thinking": 11.3,
+     "reading kit code": 11.3,
+     "looking at pictures": 9.0,
+     "start-up reading (rules, tools, first files)": 8.3,
+     "reading notes": 4.3,
+     "commands": 4.2,
+     "renders": 2.1,
+     "start-up and handover tools": 2.1,
      "writing notes": 2.0,
-     "the app's notices and reminders": 1.5,
-     "messages to Sam": 1.5,
+     "background-job notices": 1.6,
+     "messages to Sam": 1.2,
      "reading chat records": 1.2,
-     "small shell commands (listing, moving, copying)": 1.1,
-     "running checks and tools": 0.6,
+     "the app's notices and reminders": 1.2,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "helper and chat prompts": 0.8,
+     "app tools (chats, files sent)": 0.5,
      "our hooks (start-up, checks after each step)": 0.4,
-     "reading guides": 0.3,
-     "app tools (chats, files sent)": 0.3,
-     "helper and chat prompts": 0.1,
+     "running checks and tools": 0.4,
+     "reading guides": 0.2,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -17796,65 +18035,65 @@
      [
       "source/blocks_side.py",
       9.7,
-      0.1844
+      0.2153
      ],
      [
       "source/blocks_face.py",
       9.0,
-      0.1691
+      0.1979
      ],
      [
       "source/blocks_folk.py",
       3.8,
-      0.0728
+      0.085
      ],
      [
       "source/blocks_people.py",
       3.2,
-      0.0551
+      0.0652
      ],
      [
       "notes/flat-audit-24-dec.md",
       2.7,
-      0.0528
+      0.0616
      ],
      [
       "source/blocks_flat.py",
       2.6,
-      0.0461
+      0.0543
      ],
      [
       "/tmp/b/ref.jpg",
       1.7,
-      0.0314
+      0.037
      ],
      [
       "/tmp/b/today.png",
       1.6,
-      0.0294
+      0.0346
      ],
      [
       "/tmp/b/body.png",
       1.6,
-      0.0264
+      0.0316
      ],
      [
       "notes/beards-job.md",
       1.0,
-      0.0196
+      0.0228
      ],
      [
       "story/dumbsday-v2-people.txt",
       0.7,
-      0.0122
+      0.0144
      ],
      [
       "story/blocks-scene-people.txt",
       0.3,
-      0.0044
+      0.0052
      ]
     ],
-    "base_pct": 7.3
+    "base_pct": 5.4
    },
    "search": {
     "show": 0,
@@ -17862,20 +18101,20 @@
      "no show": 1
     },
     "other": {
-     "other": 13,
-     "shared:handover.py": 1,
+     "other": 15,
+     "shared:handover.py": 2,
      "shared:blocks_side.py": 4,
-     "shared:blocks_face.py": 7,
+     "shared:blocks_face.py": 9,
      "shared:blocks_folk.py": 1,
      "shared:blocks_flat.py": 3,
      "shared:blocks_people.py": 3,
-     "film notes": 3,
+     "film notes": 7,
      "shared:beard_trial.py": 9,
      "shared:people.py": 1,
-     "shared:blocks_beard.py": 2,
+     "shared:blocks_beard.py": 3,
      "shared:film_tests.py": 1,
      "shared:kittests.py": 2,
-     "shared:dumbsday_v2_flat.py": 1
+     "shared:dumbsday_v2_flat.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -18347,6 +18586,105 @@
       "python3 - <<'E' p='notes/beards-job.md'; s=open(p).read() s=s.rstrip()+\"\"\" | \"Ma",
       "",
       187
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "notes/beards-job.md",
+      "Sam's Y, 24 Dec.\\*\\*",
+      "",
+      113
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "date -u; git status -sb | head -5; git fetch -q origin claude/create-claude-md-o",
+      "",
+      1657
+     ],
+     [
+      103,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_folk.py source/blocks_side.py source/*.py so",
+      "foot\\b\\|'foot'",
+      "",
+      12570
+     ],
+     [
+      106,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      ",",
+      "",
+      42
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/dumbsday-flat-plan.md story/films.json",
+      "dumbsday",
+      "",
+      7318
+     ],
+     [
+      114,
+      "other",
+      "shared:blocks_face.py",
+      "notes/beards-job.md source/blocks_face.py source/blocks_side.py source/blocks_be",
+      "^[-+]",
+      "",
+      7039
+     ],
+     [
+      115,
+      "other",
+      "film notes",
+      "notes/beards-job.md",
+      "python3 - <<'E' import re p='notes/beards-job.md'; s=open(p).read() s=re.sub(r\"<",
+      "",
+      31
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/b/kinds.png; cd /home/user/Animation-; git diff --check | head -3",
+      "",
+      59
+     ],
+     [
+      118,
+      "other",
+      "shared:dumbsday_v2_flat.py",
+      "source/dumbsday_v2_flat.py notes/body-kit.md",
+      "dumbsday",
+      "",
+      5985
+     ],
+     [
+      122,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 60 python3 source/handover.py end --film beards-job 2>&1 | grep -v Warni",
+      "",
+      643
+     ],
+     [
+      124,
+      "other",
+      "film notes",
+      "notes/beards-job.md",
+      "python3 - <<'E' p='notes/beards-job.md'; s=open(p).read().rstrip() s+=\"\"\" - **Sa",
+      "",
+      75
      ]
     ]
    },
@@ -18357,84 +18695,86 @@
    "chat": "9f0fe404",
    "stage": "auto",
    "round": null,
-   "notes": 6,
+   "notes": 8,
    "repeats": [],
    "model": "opus",
-   "cost": 2.46,
+   "cost": 3.28,
    "src": "estimate",
    "sid": "session_01J1JB7VhKTK1XYejvLcjCUB",
    "effort": "xhigh",
-   "steps": 62,
-   "hist_k": 99,
+   "steps": 75,
+   "hist_k": 164,
    "kinds": {
-    "film-file search": 1.8,
-    "tool search": 34.1,
-    "whole-file .py read": 0.7,
-    "renders": 5.2,
-    "pictures": 2.5,
-    "reading guides": 0.4,
-    "reading notes": 1.6,
-    "app tools (chats, files sent)": 0.7,
-    "reading chat records": 0.6,
-    "helper results": 0.8,
+    "film-file search": 1.3,
+    "tool search": 28.2,
+    "whole-file .py read": 0.5,
+    "renders": 3.7,
+    "pictures": 1.8,
+    "reading guides": 0.3,
+    "reading notes": 1.2,
+    "app tools (chats, files sent)": 0.6,
+    "reading chat records": 1.1,
+    "helper results": 0.6,
     "running checks and tools": 0.1,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "Claude's words (thinking and writing)": 34.4,
-    "start-up reading": 15.2,
-    "messages and reminders": 2.0
+    "Claude's words (thinking and writing)": 28.4,
+    "messages and reminders": 13.1,
+    "start-up reading": 12.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 6.9
    },
    "calls": {
     "film-file search": 4,
-    "tool search": 73,
+    "tool search": 92,
     "whole-file .py read": 2,
     "page.py": 0,
     "routine": 0,
     "renders": 6,
     "pictures": 7,
-    "other": 15
+    "other": 18
    },
    "split": {
-    "usd": 7.7593,
-    "total": 7.7593,
+    "usd": 10.7346,
+    "total": 10.7346,
     "floor_k": 44,
     "blocks": {
-     "new writes": 34.4,
-     "carried history": 27.2,
-     "Claude's words": 22.3,
-     "start-up floor": 16.1
+     "new writes": 47.6,
+     "carried history": 20.9,
+     "Claude's words": 18.7,
+     "start-up floor": 12.8
     },
     "origins": {
-     "result: tool search": 38.2,
-     "Claude's words": 36.5,
-     "start-up floor": 16.1,
-     "result: other": 2.7,
-     "messages and reminders": 2.1,
-     "result: film-file search": 1.8,
-     "result: pictures": 1.8,
-     "result: renders": 0.6,
-     "result: whole-file .py read": 0.3
+     "result: tool search": 30.2,
+     "Claude's words": 29.7,
+     "messages and reminders": 13.7,
+     "start-up floor": 12.8,
+     "cache re-write": 7.2,
+     "result: other": 3.1,
+     "result: film-file search": 1.3,
+     "result: pictures": 1.3,
+     "result: renders": 0.4,
+     "result: whole-file .py read": 0.2
     },
     "named": {
-     "reading notes": 23.0,
-     "start-up reading (rules, tools, first files)": 16.1,
-     "writing code": 13.8,
-     "thinking": 13.5,
-     "reading kit code": 7.8,
-     "running checks and tools": 6.0,
-     "commands": 5.8,
-     "writing notes": 1.9,
-     "looking at pictures": 1.8,
-     "reading guides": 1.3,
-     "start-up and handover tools": 1.2,
-     "reading chat records": 1.2,
-     "reading film code": 1.1,
-     "messages to Sam": 1.1,
-     "the app's notices and reminders": 1.0,
-     "renders": 0.8,
-     "small shell commands (listing, moving, copying)": 0.8,
-     "background-job notices": 0.5,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "helper and chat prompts": 0.4,
+     "reading notes": 18.3,
+     "start-up reading (rules, tools, first files)": 12.8,
+     "thinking": 11.0,
+     "writing code": 10.4,
+     "our hooks (start-up, checks after each step)": 8.1,
+     "memory lapses (re-paying for the whole chat)": 7.2,
+     "reading kit code": 5.8,
+     "commands": 5.6,
+     "running checks and tools": 4.5,
+     "background-job notices": 4.2,
+     "reading chat records": 1.9,
+     "the app's notices and reminders": 1.4,
+     "writing notes": 1.4,
+     "looking at pictures": 1.3,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "messages to Sam": 1.0,
+     "reading guides": 1.0,
+     "start-up and handover tools": 0.9,
+     "reading film code": 0.8,
+     "renders": 0.6,
+     "helper and chat prompts": 0.3,
      "helper results": 0.2,
      "app tools (chats, files sent)": 0.1
     },
@@ -18591,7 +18931,7 @@
       0.0046
      ]
     ],
-    "base_pct": 7.0
+    "base_pct": 6.2
    },
    "search": {
     "show": 0,
@@ -18599,12 +18939,12 @@
      "no show": 4
     },
     "other": {
-     "other": 16,
+     "other": 22,
      "shared:branches.py": 1,
-     "film notes": 18,
+     "film notes": 25,
      "shared:ledger.py": 1,
      "shared:meter.py": 1,
-     "shared:film_plan.py": 9,
+     "shared:film_plan.py": 12,
      "shared:kittests.py": 1,
      "shared:physical.py": 1,
      "shared:costbook.py": 1,
@@ -18618,12 +18958,13 @@
      "shared:kitfilm.py": 1,
      "shared:critbench.py": 1,
      "shared:patriot_christmas_lines.py": 1,
-     "shared:places.py": 1,
+     "shared:places.py": 2,
      "shared:limits.py": 1,
      "shared:patriots5_cast.py": 3,
      "shared:stranger.py": 3,
      "shared:people_christmas.py": 1,
-     "shared:newfilm.py": 1
+     "shared:newfilm.py": 1,
+     "guides": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -19320,89 +19661,262 @@
       "lol yes it\\'s deliberate, good spot",
       "",
       1402
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "date -u; git status --short | head -5; git fetch -q origin claude/create-claude-",
+      "",
+      1881
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/commons-one-road-job.md",
+      "where things stand",
+      "",
+      4905
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "notes/ledger",
+      "conflict\\|error",
+      "",
+      517
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "Animation-\\|zz-",
+      "",
+      4532
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "FACES\\|LOOK (phone",
+      "",
+      611
+     ],
+     [
+      114,
+      "other",
+      "guides",
+      "notes/*job*.md notes/archive/*job*.md guides/*.md guides/film-quality-rules.md g",
+      "seed/run",
+      "",
+      5946
+     ],
+     [
+      115,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md source/films.json notes/ledger notes/*.md",
+      "\"\"\"",
+      "",
+      2899
+     ],
+     [
+      116,
+      "other",
+      "film notes",
+      "notes/rules-nothing-keeps.md guides/film-quality-rules.md guides/job-packs.md gu",
+      "sound effect\\|foley\\|music\\|ambien\\|retention\\|views\\b\\|analytics\\|watch time\\|p",
+      "",
+      8999
+     ],
+     [
+      117,
+      "other",
+      "film notes",
+      "notes/archive/patriot-christmas.md notes/archive/vetoed.md notes/archive/coplift",
+      "^| [0-9]",
+      "",
+      2399
+     ],
+     [
+      118,
+      "other",
+      "film notes",
+      "story/metrics.md guides/tiktok-design.md",
+      "\\-people\\|-places\\|-plan",
+      "",
+      8004
+     ],
+     [
+      119,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py notes/archive/*.md notes/*.md",
+      "sound\\|sfx\\|noise",
+      "",
+      6681
+     ],
+     [
+      120,
+      "other",
+      "shared:places.py",
+      "guides/kit-catalogue.md source/places.py source/film_plan.py guides/satire.md no",
+      "night\\|lamp\\|shadow\\|weather\\|rain\\|light",
+      "",
+      8567
+     ],
+     [
+      121,
+      "other",
+      "film notes",
+      "story/metrics.md notes/next-jobs.md story/status.md story/archive.md",
+      "^## ",
+      "",
+      7488
+     ],
+     [
+      122,
+      "other",
+      "shared:film_plan.py",
+      "notes/*.md notes/archive/*.md source/film_plan.py notes/cost-cutting-job.md note",
+      "notes (were|are) about|kinds? of note|by kind|of his notes|share of (his )?notes",
+      "",
+      7553
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "notes/archive/",
+      "^\\| *[0-9]+",
+      "",
+      3018
+     ],
+     [
+      125,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/patriots-2-new.md notes/commons-one-road-job.md",
+      "Where things stand",
+      "",
+      7804
+     ],
+     [
+      126,
+      "other",
+      "shared:film_plan.py",
+      "story/metrics.md source/film_plan.py source/playing.py source/preflight.py sourc",
+      "conflict\\|error\\|up to date",
+      "",
+      2762
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/patriots-2-new.md",
+      "B=origin/claude/patriots-2-new-chat3; echo \"=== the test film's build plan and w",
+      "",
+      6537
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "notes/archive/ source/data/freeze/films.json",
+      ".{60}\\bposted\\b.{50}",
+      "",
+      1153
      ]
     ]
    },
-   "notes_auto": 6
+   "notes_auto": 8
   },
   {
    "date": "2026-12-24",
    "chat": "d48287b1",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 1.04,
+   "cost": 1.7,
    "src": "estimate",
    "sid": "session_01J1JB7VSMY4mWzaZGMpHimh",
    "effort": "high",
-   "steps": 50,
-   "hist_k": 224,
+   "steps": 58,
+   "hist_k": 254,
    "kinds": {
-    "film-file search": 2.3,
-    "tool search": 24.9,
-    "renders": 7.6,
-    "pictures": 9.7,
-    "reading notes": 0.3,
-    "reading chat records": 1.6,
-    "small shell commands (listing, moving, copying)": 0.9,
-    "app tools (chats, files sent)": 1.0,
-    "Claude's words (thinking and writing)": 37.3,
-    "start-up reading": 12.1,
-    "messages and reminders": 2.2
+    "film-file search": 1.5,
+    "tool search": 16.2,
+    "renders": 5.3,
+    "pictures": 7.7,
+    "reading notes": 0.2,
+    "reading chat records": 1.0,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "app tools (chats, files sent)": 1.1,
+    "reading kit code": 0.4,
+    "messages and reminders": 33.2,
+    "Claude's words (thinking and writing)": 25.5,
+    "start-up reading": 7.4
    },
    "calls": {
     "film-file search": 3,
-    "tool search": 36,
+    "tool search": 40,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 12,
-    "pictures": 18,
-    "other": 14
+    "renders": 14,
+    "pictures": 23,
+    "other": 20
    },
    "split": {
-    "usd": 3.7559,
-    "total": 3.7559,
+    "usd": 6.1598,
+    "total": 6.1598,
     "floor_k": 34,
     "blocks": {
-     "new writes": 40.5,
-     "carried history": 27.8,
-     "Claude's words": 20.7,
-     "start-up floor": 11.0
+     "new writes": 56.4,
+     "carried history": 21.4,
+     "Claude's words": 15.2,
+     "start-up floor": 7.0
     },
     "origins": {
-     "Claude's words": 34.0,
-     "result: tool search": 28.5,
-     "result: pictures": 13.9,
-     "start-up floor": 11.0,
-     "result: renders": 4.5,
-     "result: other": 3.1,
-     "result: film-file search": 2.8,
-     "messages and reminders": 2.0
+     "messages and reminders": 32.0,
+     "Claude's words": 24.6,
+     "result: tool search": 18.6,
+     "result: pictures": 10.6,
+     "start-up floor": 7.1,
+     "result: renders": 2.9,
+     "result: other": 2.3,
+     "result: film-file search": 1.8
     },
     "named": {
-     "looking at pictures": 13.9,
-     "reading notes": 11.4,
-     "reading kit code": 11.4,
-     "start-up reading (rules, tools, first files)": 11.0,
-     "thinking": 10.2,
-     "writing code": 10.1,
-     "commands": 6.9,
-     "renders": 6.6,
-     "writing notes": 4.8,
-     "running checks and tools": 3.0,
-     "reading guides": 2.4,
-     "reading chat records": 2.3,
-     "messages to Sam": 1.6,
-     "start-up and handover tools": 1.4,
-     "the app's notices and reminders": 1.3,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "app tools (chats, files sent)": 0.4,
+     "our hooks (start-up, checks after each step)": 19.9,
+     "looking at pictures": 10.6,
+     "background-job notices": 9.7,
+     "writing code": 7.5,
+     "reading kit code": 7.4,
+     "reading notes": 7.2,
+     "start-up reading (rules, tools, first files)": 7.1,
+     "thinking": 7.1,
+     "commands": 4.8,
+     "renders": 4.5,
+     "writing notes": 3.6,
+     "the app's notices and reminders": 2.4,
+     "running checks and tools": 1.9,
+     "reading guides": 1.5,
+     "reading chat records": 1.5,
+     "messages to Sam": 1.3,
+     "start-up and handover tools": 0.9,
+     "app tools (chats, files sent)": 0.6,
      "helper and chat prompts": 0.4,
-     "background-job notices": 0.2,
-     "git and saving": 0.1
+     "git and saving": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -19414,55 +19928,55 @@
      [
       "source/blocks_face.py",
       5.1,
-      0.086
+      0.0891
      ],
      [
       "source/film_plan.py",
       5.2,
-      0.0855
+      0.0886
      ],
      [
       "source/blocks_flat.py",
       3.4,
-      0.0571
+      0.0592
      ],
      [
       "notes/flat-audit-24-dec.md",
       3.0,
-      0.0517
+      0.0535
      ],
      [
       "guides/satire.md",
       1.5,
-      0.0254
+      0.0263
      ],
      [
       "source/blocks_people.py",
       1.5,
-      0.0246
+      0.0255
      ],
      [
       "guides/methods.md",
       1.0,
-      0.0159
+      0.0165
      ],
      [
       "source/playing.py",
       0.5,
-      0.009
+      0.0093
      ],
      [
       "story/satire-template-plan.txt",
       0.5,
-      0.009
+      0.0093
      ],
      [
       "notes/head-shake-job.md",
       0.5,
-      0.0081
+      0.0084
      ]
     ],
-    "base_pct": 9.1
+    "base_pct": 6.5
    },
    "search": {
     "show": 0,
@@ -19470,9 +19984,9 @@
      "no show": 3
     },
     "other": {
-     "other": 5,
+     "other": 6,
      "shared:handover.py": 2,
-     "shared:blocks_face.py": 10,
+     "shared:blocks_face.py": 12,
      "shared:blocks_flat.py": 3,
      "shared:film_plan.py": 4,
      "shared:blocks_people.py": 1,
@@ -19481,7 +19995,8 @@
      "shared:body.py": 2,
      "shared:kittests.py": 1,
      "shared:flat2d.py": 1,
-     "shared:people.py": 2
+     "shared:people.py": 2,
+     "shared:head_shake.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -19836,10 +20351,775 @@
       "\n- Found: the clip IS drawn by those kits (blocks_people, blocks_flat, blocks_fa",
       "",
       60
+     ],
+     [
+      83,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "'mouth'\\|mouth_y\\|jaw_drop\\|teeth",
+      "",
+      4338
+     ],
+     [
+      84,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/*.py source/blocks_people.py source/blocks_scene.py",
+      "^SPEECH",
+      "",
+      2396
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "git status -sb | head; ls -la /tmp/hs/angela.mp4 /tmp/hs/ang3.png; git diff --st",
+      "",
+      364
+     ],
+     [
+      95,
+      "other",
+      "shared:head_shake.py",
+      "source/data/world/--main--/angela.mp4 notes/head-shake-job.md source/head_shake.",
+      "error\\|Trace",
+      "",
+      264
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "940eb8a0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.13,
+   "src": "estimate",
+   "sid": "session_01J1JB7YTFwUehosnM1fzT2o",
+   "effort": "xhigh",
+   "steps": 62,
+   "hist_k": 435,
+   "kinds": {
+    "film-file search": 5.4,
+    "tool search": 17.5,
+    "whole-file .py read": 0.4,
+    "routine": 0.2,
+    "renders": 7.0,
+    "pictures": 3.2,
+    "reading notes": 0.1,
+    "reading chat records": 0.2,
+    "running checks and tools": 1.2,
+    "app tools (chats, files sent)": 0.3,
+    "tool lookups": 0.1,
+    "messages and reminders": 34.1,
+    "Claude's words (thinking and writing)": 28.6,
+    "start-up reading": 1.6
+   },
+   "calls": {
+    "film-file search": 14,
+    "tool search": 42,
+    "whole-file .py read": 3,
+    "page.py": 0,
+    "routine": 2,
+    "renders": 11,
+    "pictures": 17,
+    "other": 11
+   },
+   "split": {
+    "usd": 11.4487,
+    "total": 11.4487,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 46.8,
+     "carried history": 29.8,
+     "Claude's words": 21.5,
+     "start-up floor": 1.9
+    },
+    "origins": {
+     "messages and reminders": 39.3,
+     "Claude's words": 33.0,
+     "result: tool search": 14.3,
+     "result: film-file search": 5.8,
+     "result: pictures": 3.2,
+     "start-up floor": 1.9,
+     "result: other": 1.2,
+     "result: renders": 0.6,
+     "result: whole-file .py read": 0.4,
+     "result: routine": 0.2
+    },
+    "named": {
+     "our hooks (start-up, checks after each step)": 24.6,
+     "thinking": 14.5,
+     "writing code": 13.8,
+     "background-job notices": 12.1,
+     "reading kit code": 10.0,
+     "reading notes": 3.9,
+     "reading film code": 3.3,
+     "looking at pictures": 3.2,
+     "running checks and tools": 3.2,
+     "commands": 3.0,
+     "the app's notices and reminders": 2.6,
+     "start-up reading (rules, tools, first files)": 1.9,
+     "renders": 1.6,
+     "writing notes": 1.5,
+     "app tools (chats, files sent)": 0.3,
+     "reading chat records": 0.2,
+     "messages to Sam": 0.1,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 10,
+    "work_pct": 0.62,
+    "reads": [
+     [
+      "source/film_plan.py",
+      20.5,
+      0.2268
+     ],
+     [
+      "source/places.py",
+      11.5,
+      0.1251
+     ],
+     [
+      "source/commons_flat.py",
+      9.2,
+      0.1035
+     ],
+     [
+      "source/commons_scene.py",
+      8.7,
+      0.0932
+     ],
+     [
+      "notes/commons.md",
+      5.9,
+      0.0675
+     ],
+     [
+      "source/flatsolid.py",
+      5.5,
+      0.0573
+     ],
+     [
+      "source/places_furniture.py",
+      4.7,
+      0.0475
+     ],
+     [
+      "source/sets.py",
+      4.0,
+      0.0431
+     ],
+     [
+      "source/commons_set.py",
+      3.6,
+      0.0381
+     ],
+     [
+      "source/cover.py",
+      3.2,
+      0.0341
+     ],
+     [
+      "source/commons_crowd.py",
+      2.6,
+      0.0271
+     ],
+     [
+      "notes/body-kit-commons.md",
+      2.6,
+      0.0271
+     ],
+     [
+      "source/blocks_people.py",
+      1.9,
+      0.0195
+     ],
+     [
+      "source/physical.py",
+      1.9,
+      0.0195
+     ],
+     [
+      "source/film_engine.py",
+      1.9,
+      0.0195
+     ],
+     [
+      "notes/commons-one-road-job.md",
+      1.0,
+      0.0123
+     ],
+     [
+      "story/commons-people.txt",
+      1.1,
+      0.0114
+     ],
+     [
+      "source/satire_template.py",
+      1.1,
+      0.0114
+     ],
+     [
+      "story/engine-proof-plan.txt",
+      1.1,
+      0.0114
+     ],
+     [
+      "story/ready-places.txt",
+      1.1,
+      0.0114
+     ],
+     [
+      "source/blocks_chamber.py",
+      0.7,
+      0.008
+     ]
+    ],
+    "base_pct": 3.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 14
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "shared:blocks_chamber.py": 2,
+     "film notes": 2,
+     "shared:film_plan.py": 8,
+     "shared:places.py": 5,
+     "shared:cover.py": 1,
+     "shared:blocks_people.py": 2,
+     "shared:places_parts.py": 2,
+     "shared:places_chamber.py": 3,
+     "other": 11,
+     "shared:playing.py": 1,
+     "shared:blocks_body.py": 1,
+     "shared:limits.py": 2,
+     "shared:blocks_poses.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head && git checkout --detach origin/claude/create-claude-m",
+      "",
+      2559
+     ],
+     [
+      4,
+      "other",
+      "shared:blocks_chamber.py",
+      "notes/commons.md source/commons_*.py source/blocks_chamber.py source/places.py s",
+      "The look",
+      "",
+      13259
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/commons.md",
+      "head -c 9000 notes/commons.md; git log --oneline | head -15; ls; ls animations |",
+      "",
+      11758
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/commons.md notes/next-jobs.md",
+      "commons",
+      "",
+      11727
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_chamber.py",
+      "source/blocks_chamber.py source/places.py",
+      "cat source/blocks_chamber.py; sed -n 1,140p source/places.py",
+      "",
+      5621
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "sed -n 70,420p source/commons_flat.py # all",
+      "",
+      16198
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "sed -n 420,735p source/commons_flat.py # all",
+      "",
+      14092
+     ],
+     [
+      11,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cat source/film_plan.py | sed -n 1,470p # all",
+      "",
+      28932
+     ],
+     [
+      12,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 470,960p source/film_plan.py # all",
+      "",
+      29930
+     ],
+     [
+      13,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 960,1366p source/film_plan.py # all",
+      "",
+      23089
+     ],
+     [
+      14,
+      "other",
+      "shared:places.py",
+      "source/places.py source/sets.py source/cover.py source/physical.py source/film_e",
+      "^def \\|^class \\|^    def ",
+      "",
+      13006
+     ],
+     [
+      15,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 1,64p source/places.py; echo =======; sed -n 140,540p source/places.py # ",
+      "",
+      24028
+     ],
+     [
+      16,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 540,908p source/places.py # all",
+      "",
+      19335
+     ],
+     [
+      17,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/sets.py",
+      "sed -n 1,50p source/cover.py; echo ====; sed -n 280,515p source/cover.py; echo =",
+      "",
+      25291
+     ],
+     [
+      18,
+      "film",
+      "before show",
+      "source/commons_scene.py",
+      "sed -n 1,470p source/commons_scene.py # all",
+      "",
+      21423
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "source/commons_scene.py",
+      "^def \\|^class \\|    def ",
+      "",
+      9940
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/commons_set.py source/commons_pmq.py source/commons_box.py source/commons",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      10978
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "story/commons-people.txt source/satire_template.py story/satire-template-p*.txt ",
+      "cat story/commons-people.txt; ls story | grep -i commons; cat source/satire_temp",
+      "",
+      17201
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/commons_scene.py source/commons_set.py source/sets.py notes/body-kit-comm",
+      "^T_\\|T_SPK",
+      "",
+      10391
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/commons_crowd.py notes/body-kit-commons.md",
+      "cat source/commons_crowd.py | sed -n 1,245p; tail -60 notes/body-kit-commons.md ",
+      "",
+      20828
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_poses.py source/flatsolid.py source/blocks",
+      "^def \\|^class ",
+      "",
+      22030
+     ],
+     [
+      25,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py source/setparts.py source/places_*.py source/pla",
+      "LevelCam\\|\\.hz\\b\\|\\.ppm(\\|self\\.level(\\|F\\.level(\\|\\.seen(",
+      "",
+      18643
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/physical.py source/film_engine.py",
+      "sed -n 294,352p source/blocks_people.py; sed -n 672,752p source/physical.py; sed",
+      "",
+      22919
+     ],
+     [
+      27,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_plan.py",
+      "ppm(\\|cam\\.p(\\|lev\\.\\|\\.level(",
+      "",
+      2344
+     ],
+     [
+      30,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py",
+      "def kind",
+      "",
+      5525
+     ],
+     [
+      31,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_plan.py source/propsheet.py source/phonelook.py sou",
+      "def need_photo",
+      "",
+      9188
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/places.py story/ready-places.txt source/commons_set.py",
+      "table_h\\|box_h\\|clerk",
+      "",
+      7246
+     ],
+     [
+      35,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places_chamber.py",
+      ")\nr(",
+      "",
+      1700
+     ],
+     [
+      37,
+      "other",
+      "shared:places_chamber.py",
+      "source/places_chamber.py",
+      "sed -i 's/_zoom(cam)/_zoom(cam.cam)/g' source/places_chamber.py && cd /tmp/t && ",
+      "",
+      6209
+     ],
+     [
+      39,
+      "film",
+      "before show",
+      "source/places_chamber.py source/commons_flat.py",
+      "_zoom(",
+      "",
+      1505
+     ],
+     [
+      41,
+      "film",
+      "before show",
+      "source/commons_flat.py",
+      "cd /tmp/oldcode && (time python3 source/commons_flat.py still /tmp/t/old-5.2.jpg",
+      "",
+      87
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "source/data/commons_place",
+      "git status --short | head -20; git branch --show-current; git log --oneline -3; ",
+      "",
+      627
+     ],
+     [
+      45,
+      "other",
+      "shared:film_plan.py",
+      "source/data/commons_flat/ nsource/data/commons_place/ source/data/commons_place ",
+      "commons_flat",
+      "",
+      2313
+     ],
+     [
+      47,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/film_plan.py",
+      "^[+-]",
+      "",
+      9953
+     ],
+     [
+      53,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/places_chamber.py source/bloc",
+      "^STATES\\|^BOTH",
+      "",
+      5946
+     ],
+     [
+      54,
+      "film",
+      "before show",
+      "source/commons_flat.py source/blocks_poses.py source/physical.py",
+      "def hand_to_hand",
+      "",
+      6136
+     ],
+     [
+      56,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "python3 - <<'E' p='source/film_plan.py'; s=open(p).read() a=\"\"\"{sd: [('hang', 1.",
+      "",
+      4044
+     ],
+     [
+      57,
+      "film",
+      "before show",
+      "source/film_plan.py story/commons-plan.txt",
+      "python3 - <<'E' import re p='source/film_plan.py'; s=open(p).read() a=\"ahead = d",
+      "",
+      443
+     ],
+     [
+      58,
+      "other",
+      "shared:playing.py",
+      "source/playing.py source/quickrender.py",
+      "def joins",
+      "",
+      3735
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =",
+      "",
+      153
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "source/data/commons_place",
+      "uptime; ps aux --sort=-%cpu | head -9 | cut -c1-140; find source/data/commons_pl",
+      "",
+      1591
+     ],
+     [
+      61,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "Warn\\|o_ =",
+      "",
+      2669
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =",
+      "",
+      94
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =",
+      "",
+      313
+     ],
+     [
+      67,
+      "other",
+      "shared:places_chamber.py",
+      "source/places_chamber.py",
+      "Warn\\|o_ =",
+      "",
+      75
+     ],
+     [
+      68,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "look.py 4.65",
+      "",
+      251
+     ],
+     [
+      70,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "o_ =",
+      "",
+      179
+     ],
+     [
+      72,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py source/blocks_people.py",
+      "'put'\\|glide",
+      "",
+      6055
+     ],
+     [
+      73,
+      "film",
+      "before show",
+      "source/film_plan.py story/commons-plan.txt source/places_chamber.py source/commo",
+      "hang",
+      "",
+      2994
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "source/*.py source/data/commons_place/cards-* source/data/commons_place/rooms",
+      "python3 look.py",
+      "",
+      52
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "python3 look.py",
+      "",
+      267
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "python3 look.py",
+      "",
+      158
+     ],
+     [
+      84,
+      "other",
+      "shared:places_chamber.py",
+      "source/places_chamber.py source/film_plan.py source/*.py",
+      "draw_one(",
+      "",
+      1866
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/cmp-err-Animation--patriots-2-new | cut -c1-300; paste /tmp/cmp-old",
+      "",
+      622
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "PROGRESS\\|^frame",
+      "",
+      154
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/commons_place /home/user/Animation-/source/dat",
+      "png$",
+      "",
+      320
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
