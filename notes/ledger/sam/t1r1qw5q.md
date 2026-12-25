@@ -18,3 +18,6 @@ Well it should be in the house style document that you always consult.
 And basically, what you appear to be doing is trying to animate mouths in a 3D fashion rather than using 2D dialogue paper cut outs like we did for all of our previous films
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-25T19:29:10
+Do you see the code for how dialogue was done prior to our recent upgrades?
+
