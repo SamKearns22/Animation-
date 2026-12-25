@@ -14,6 +14,7 @@
   send something a check flagged without saying so.
 - **Never tell me my chats are long (Sam, 26 Nov, permanent),** nor open with a "Cost:" line: only to admit that the
   handover tool is broken.
+- **Never ask at the end of a chat whether to archive or close it (Sam, 25 Dec):** say it is finished and stop.
 - **Never suggest a Hook Text:** it is mine, and I give it.
 - **A note I've given before is a warning:** find why the first fix failed before changing anything, and tell me (rule 30).
 
