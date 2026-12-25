@@ -42,4 +42,4 @@ Send Sam the clip in the chat with one line on what worked and what did not; add
 
 ## Where it stands
 - 25 Dec: opened by the film's planning chat; its chat: session_01J1JB7WrmzjX1gA5r1DPKxs.
-- 25 Dec: built and rendered; waiting for Sam's notes in this practice chat. The three pieces are on the main line.
+- 25 Dec: clip sent; Sam: "Perfect". PASSED, no notes. This job is finished; the three pieces are on the main line for the film to use.

@@ -46,7 +46,7 @@ def _put(S, G, p, col, w=.9, line=None):
 def _paint(S, G, m):
     o, s = On(S, G, m), G['s']
     u = s['uni']
-    {'paramedic': _paramedic, 'scrubs': _scrubs, 'tunic': _tunic, 'crew': _crew_front, 'coat': _coat, 'hoodie': _hoodie}[u['kind']](o, s, u, FL._neck_w(G))
+    {'paramedic': _paramedic, 'scrubs': _scrubs, 'tunic': _tunic, 'crew': _crew_front, 'coat': _coat, 'hoodie': _hoodie, 'polo': _polo, 'puffer': _puffer}[u['kind']](o, s, u, FL._neck_w(G))
     if u.get('jacket'):
         _life(o, s, u['jacket'], FL._neck_w(G), u['kind'] != 'crew')
 
@@ -396,11 +396,263 @@ def _paint_all(S, G, m):
 
 
 FL.KIT['uniform'] = dict(paint=_paint_all, collar=_collar, arm=_arm, leg=_leg, over=_over)
+FL.KIT['puffer'] = dict(paint=_paint_all, collar=lambda S, G: (_collar(S, G), G['s']['uni'].get('scarf') and _scarf(S, G, G['s']['uni']['scarf'])), arm=lambda *a: _puffer_arm(*a), over=_over)
 FL.KIT['uniform_jacket'] = dict(FL.KIT['uniform'], own=True)              # under a life jacket the sleeve is another colour than the chest
+
+
+# ------------------------------------------------------------------------------------------------ coats, a shop's polo (Christmas Preach, 25 Dec)
+GOLD, SCARLET, TAILS = (214, 172, 78), (190, 34, 44), (38, 38, 44)
+
+
+def _livery(o, s, u, n):
+    """A royal footman's everyday uniform as it shows inside an open coat: white shirt, black tie, scarlet waistcoat edged in gold, the black tailcoat's fronts (references/garments/christmas-preach/)."""
+    if o.v == 'back':
+        return
+    if o.side:
+        f = o.f
+        ys = np.linspace(.300, .50, 8)
+        fx = [f(min(y, .455)) for y in ys]
+        q = [(x - .034 * ((y - .300) / .20) ** .8, y) for x, y in zip(fx, ys)]
+        o.piece(q + [(x + .04, y) for x, y in zip(fx, ys)][::-1], WHITE, .75)
+        o.piece([(x - .010, y) for x, y in zip(fx, ys)] + [(x + .04, y) for x, y in zip(fx, ys)][::-1], BLACK, .7)
+        o.line(q, 1.1, GOLD)
+        o.line([(f(y) - .006, y) for y in np.linspace(.29, -.05, 8)], 1.1, GOLD)
+        return
+    o.piece([(-n * .98, .53), (n * .98, .53), (.052, .40), (0, .285), (-.052, .40)], WHITE, .7)
+    o.piece([(-.0115, .47), (.0115, .47), (.019, .36), (.010, .306), (0, .287), (-.010, .306), (-.019, .36)], BLACK, .7)
+    for sg in (1, -1):
+        o.strap([(sg * n * 1.0, .53), (sg * .055, .40), (sg * .001, .283)], .0032, GOLD, .5)
+    o.strap([(0, .285), (0, -.08)], .0032, GOLD, .5)
+    for y in np.linspace(.250, .010, 6):
+        o.ball(-.013, y, .0062, GOLD, .6)
+    _both(o, [(n + .004, .53), (n + .010, .45), (.082, .36), (.078, .27), (.092, .16), (.112, -.08), (.40, -.08), (.40, .53)], TAILS, .8)
+
+
+def _shirt_tie(o, s, u, n):
+    """A shirt and tie inside an open coat."""
+    if o.v == 'front':
+        o.line([(-n * .98, .50), (0, .455), (n * .98, .50)], .6)
+        t = s.get('tie')
+        if t:
+            o.piece([(-.0115, .47), (.0115, .47), (.026, .20), (.022, .16), (0, .125), (-.022, .16), (-.026, .20)], t, .75)
+
+
+def _knit(o, s, u, n):
+    """A jumper inside an open coat."""
+    if o.v == 'front':
+        o.strap([(-n * 1.0, .53), (-.045, .478), (0, .464), (.045, .478), (n * 1.0, .53)], .0070, dk(s['top'], .82), .7)
+        o.piece([(-.5, -.030), (.5, -.030), (.5, -.12), (-.5, -.12)], dk(s['top'], .84), .7)
+
+
+def _long_paint(S, G, m):
+    o, s = On(S, G, m), G['s']
+    u = s['uni']
+    if o.v == 'back':                                                          # its yoke, half belt and vent
+        w = dk(s['robe'], .9)
+        o.line([(0, .48), (0, .06)], .7)
+        if u['kind'] == 'labcoat':
+            o.line([(0, .06), (0, -.30)], .8)
+            return
+        o.piece([(-.085, .100), (.085, .100), (.085, .066), (-.085, .066)], w, .8)
+        for x in (-.070, .070):
+            o.ball(x, .083, .0065, dk(s['robe'], .55), .5)
+        o.line([(0, .066), (0, -.30)], .8)
+        return
+    dict(footman=_livery, shirt=_shirt_tie, jumper=_knit)[u['under']](o, s, u, FL._neck_w(G))
+
+
+def _lapel(S, G, sg):
+    """One front's collar and lapel, lying open."""
+    from blocks_dd_b import _leaf, _curve
+    n, g = FL._neck_w(G), G['s'].get('gape', 0.)
+    x = n + .058 - g
+    p = [(n * .99, .500), (n * 1.06, .538), (n * 1.06, .538), (n + .032, .522), (n + .062, .478), (n + .062, .478), (n + .040, .450), (n + .040, .450), (n + .072, .432), (n + .072, .432), (n + .054, .34), (x + .008, .215), (x + .004, .215), (n + .026 - g * .5, .34), (n + .006, .440)]
+    _leaf(S, G, _curve(p) * [sg, 1], G['s']['robe'], .9)
+    S.line(FL.body(G, np.array([(n + .040, .450), (n + .012, .468)]) * [sg, 1]), .8)
+
+
+def _long_collar(S, G):
+    from blocks_dd_b import _leaf, _curve, _w
+    s, n, v = G['s'], FL._neck_w(G), G['view']
+    u, c = s['uni'], s['robe']
+    G['stand'] = S.mask() if G.get('stand') is None else G['stand']
+    if u['under'] in ('footman', 'shirt'):                                     # the shirt's own collar, standing round the neck
+        if v == 'front':
+            for sg in (1, -1):
+                _leaf(S, G, np.array([(sg * .004, .478), (sg * n * .96, .530), (sg * (n + .008), .506), (sg * (n * .72), .438)]), WHITE, .8)
+            _leaf(S, G, np.array([(-.0165, .488), (.0165, .488), (.0115, .455), (-.0115, .455)]), BLACK if u['under'] == 'footman' else s.get('tie') or WHITE, .8)
+        elif G['side']:
+            _leaf(S, G, _curve([(-.076, .546), (-.076, .546), (-.020, .528), (.040, .500), (.074, .478), (.074, .478), (.066, .446), (.066, .446), (.020, .478), (-.080, .510), (-.080, .510)]) * [G['face'], 1], WHITE, .8)
+        else:
+            _leaf(S, G, _curve([(-n * 1.02, .506), (-n * 1.0, .532), (-n * 1.0, .532), (0, .524), (n * 1.0, .532), (n * 1.0, .532), (n * 1.02, .506), (0, .500)]), WHITE, .8)
+    _pocket(S, G, G['torso'])
+    if v == 'front':
+        for sg in (1, -1):
+            _lapel(S, G, sg)
+    elif v == 'back':
+        _leaf(S, G, _curve([(-n * 1.10, .524), (-n * 1.10, .524), (0, .514), (n * 1.10, .524), (n * 1.10, .524), (n + .036, .490), (n + .036, .490), (0, .468), (-n - .036, .490), (-n - .036, .490)]), c, .9)
+    else:
+        _long_leaf(S, G)
+    if u.get('scarf'):
+        _scarf(S, G, u['scarf'])
+
+
+def _long_leaf(S, G):
+    """The coat's collar from the side."""
+    from blocks_dd_b import _leaf, _curve, _w
+    f = lambda y: _w(G, y)[1]                                                  # noqa: E731
+    p = [(-.088, .530), (-.088, .530), (-.030, .518), (.022, .494), (f(.42) - .040, .430), (f(.33) - .036, .330), (f(.24) - .034, .220), (f(.24) - .034, .220), (f(.33) - .066, .330), (f(.40) - .086, .405), (f(.40) - .086, .405), (f(.42) - .062, .428), (f(.42) - .062, .428), (-.010, .462), (-.096, .494), (-.096, .494)]
+    _leaf(S, G, _curve(p) * [G['face'], 1], G['s']['robe'], .9)
+
+
+def _pocket(S, G, m):
+    """Patch pockets on a lab coat's skirts; an overcoat has slanting welts."""
+    s, o = G['s'], On(S, G, m)
+    lab = s['uni']['kind'] == 'labcoat'
+    if o.v == 'back' or G.get('sat', 0) > .3:
+        return
+    c = dk(s['robe'], .97) if lab else dk(s['robe'], .88)
+    all_ = ~S.mask()                                                           # they hang below the body's own edge
+    if o.side:
+        x = -.012
+        if lab:
+            o.piece([(x - .055, .012), (x + .050, .012), (x + .050, -.110), (x - .055, -.110)], c, .75, clip=all_)
+        else:
+            o.piece([(x - .020, .055), (x + .000, .062), (x + .034, -.035), (x + .014, -.042)], c, .75, clip=all_)
+        return
+    n = FL._neck_w(G)
+    a, b = n + .088 - s.get('gape', 0.), o.w(.0) * 1.03
+    for sg in (1, -1):
+        if lab:
+            o.piece([(sg * a, .012), (sg * b, .012), (sg * (b + .006), -.110), (sg * (a + .006), -.110)], c, .75, clip=all_)
+        else:
+            o.piece([(sg * (a + .012), .060), (sg * (a + .032), .054), (sg * (a + .050), -.040), (sg * (a + .030), -.046)], c, .75, clip=all_)
+
+
+def _long_arm(S, G, sd, path, rr, m):
+    from blocks_dd_b import _lifted
+    if G['side'] and sd == G['near'] and G['el' + sd][1] < G['sh' + sd][1]:
+        _long_leaf(S, G)
+        if G['s']['uni'].get('scarf'):
+            _scarf(S, G, G['s']['uni']['scarf'])
+    if G['view'] == 'front' and _lifted(G, sd):
+        _lapel(S, G, B.SG[sd])
+
+
+FL.KIT['long_coat'] = dict(paint=_long_paint, collar=_long_collar, arm=_long_arm, over=_over)
+
+
+def _scarf(S, G, c):
+    """A thick knitted scarf once round the neck, one end down the front."""
+    from blocks_dd_b import stand, _leaf, _curve
+    d = dk(c, .84)
+    n, g = FL._neck_w(G), G['face']
+    if G['view'] == 'front':
+        _leaf(S, G, _curve([(.010, .470), (.050, .470), (.062, .33), (.066, .225), (.066, .225), (.020, .220), (.020, .220), (.016, .34)]), c, .9)
+        for y in (.250, .268):
+            S.line(FL.body(G, [(.022, y), (.063, y + .003)]), .7)
+    elif G['side'] and G['view'] == 'left':
+        f = lambda y: FL._w(G, y)[1]                                            # noqa: E731
+        _leaf(S, G, _curve([(.040, .470), (f(.44) + .010, .455), (f(.34) + .014, .33), (f(.26) + .010, .235), (f(.26) + .010, .235), (f(.26) - .026, .235), (f(.26) - .026, .235), (f(.34) - .024, .34)]) * [g, 1], c, .9)
+    G['stand'] = None if G.get('stand') is None else G['stand']
+    keep = G['stand']
+    stand(S, G, c, .548, .448, 1.36)
+    G['stand'] = G['stand'] if keep is None else G['stand'] | keep
+    q = [(-n * 1.20, .515), (0, .486), (n * 1.20, .515)] if not G['side'] else [(-.088 * g, .515), (0, .496), (.080 * g, .480)]
+    S.line(FL.body(G, _curve(q, False)), .75, clip=G['stand'])
+
+
+def _polo(o, s, u, n):
+    """A toy shop's polo: a buttoned placket, the name badge on the left breast."""
+    top = s['top']
+    if o.v == 'front':
+        o.piece([(-n * .80, .53), (n * .80, .53), (0, .405)], _skin(s), .7)
+        o.piece([(-.016, .425), (.016, .425), (.016, .312), (-.016, .312)], dk(top, .93), .8)
+        for y in (.385, .345):
+            o.ball(0, y, .0052, WHITE, .5)
+        o.piece([(.044, .345), (.108, .345), (.108, .306), (.044, .306)], WHITE, .8)
+        o.piece([(.044, .345), (.108, .345), (.108, .334), (.044, .334)], u['badge'], .5)
+        o.line([(.054, .320), (.098, .320)], 1.5, BLACK)
+    elif o.v == 'left':
+        x = o.f(.335) - .070
+        o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .314), (x - .020, .314)], WHITE, .8)
+        o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .341), (x - .020, .341)], u['badge'], .5)
+
+
+def _polo_collar(S, G):
+    s, n, v = G['s'], FL._neck_w(G), G['view']
+    c = s['uni']['badge']
+    if G['side'] and G.get('torso') is not None:
+        _paint(S, G, G['torso'])
+        for e in S.edge(G['torso']):
+            S.stroke(e, 1, closed=True)
+    if v == 'front':
+        for sg in (1, -1):
+            _put(S, G, [(sg * .012, .420), (sg * n * .96, .530), (sg * (n + .026), .506), (sg * (n + .022), .452), (sg * .056, .402)], c, .85)
+    elif G['side']:
+        _put(S, G, [(-.094, .478), (-.082, .524), (.020, .512), (.072, .478), (.090, .430), (.050, .424), (-.010, .468)], c, .85)
+    else:
+        _put(S, G, [(-n - .026, .484), (-n - .004, .524), (n + .004, .524), (n + .026, .484), (0, .470)], c, .85)
+
+
+def _polo_arm(S, G, sd, path, rr, m):
+    s = G['s']
+    L = np.linalg.norm(np.diff(path, axis=0), axis=1).sum() / G['k']
+    e = s['uarm'] * s.get('short', .62)
+    if e < L:
+        cuff(S, G, path, rr, m, e - .020, e, s['uni']['badge'], .7)
+
+
+FL.KIT['polo'] = dict(paint=_paint, collar=_polo_collar, arm=_polo_arm, over=_over)
+
+
+def _puffer(o, s, u, n):
+    """A padded coat: rolls of filling between the seams, a zip."""
+    for y in np.arange(.400, -.06, -.072):
+        o.line([(-.5, y + .010), (-.15, y + .002), (0, y - .004), (.15, y + .002), (.5, y + .010)], .85)
+    if o.v == 'front':
+        o.piece([(-.008, .47), (.008, .47), (.008, -.10), (-.008, -.10)], dk(s['top'], .8), .7)
+
+
+def _puffer_arm(S, G, sd, path, rr, m):
+    k = G['k']
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))] / k
+    for a in np.arange(.13, L[-1] - .03, .075):
+        i = int(np.clip(np.searchsorted(L, a), 1, len(path) - 1))
+        d = B.unit(path[i] - path[i - 1])
+        e = np.array([-d[1], d[0]]) * rr[i] * 1.0
+        S.line([path[i] + e, path[i] - e], .8, clip=m)
 
 
 # ------------------------------------------------------------------------------------------------ putting it on
 KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket')
+
+
+def _dress_new(s, kind, nums, more, line):
+    """smart, labcoat, overcoat, polo, puffer (Christmas Preach): see the MAP."""
+    col = lambda q: tuple(int(v) for v in q)                                                    # noqa: E731
+    opt = {}
+    for q in more:
+        w, *v = q.split()
+        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
+            raise ValueError(f'flat {line!r}: after {kind} come footman, square, lanyard, badge R G B, scarf R G B')
+        opt[w] = col(v) or True
+    if nums and (len(nums) != 3 or not all(re.fullmatch(r'\d+', q) for q in nums)):
+        raise ValueError(f'flat {line!r}: a colour is three numbers')
+    c = col(nums) or None
+    if kind == 'smart':
+        if s['wear'] != 'two_piece':
+            raise ValueError('smart goes over a suit (outfit: suit ..., tie ...)')
+        return dict(s, tie_dots=c, square=WHITE if opt.get('square') is True else opt.get('square'))
+    if kind in ('labcoat', 'overcoat'):
+        under = 'footman' if opt.get('footman') else 'shirt' if s['wear'] == 'two_piece' else 'jumper'
+        top = SCARLET if under == 'footman' else s['shirt'] if under == 'shirt' else s['top']
+        s = dict(s, wear='robe', kit='long_coat', robe=c or (246, 246, 242), top=top, robe_long=.50 if kind == 'labcoat' else .60, gape=.034 if kind == 'labcoat' else .022, uni=dict(kind=kind, under=under, scarf=opt.get('scarf')))
+        s.pop('design', None)
+        return s
+    if kind == 'polo':
+        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard')))
+    return dict(s, kit='puffer', top=c or s['top'], uni=dict(kind='puffer', hood=False, scarf=opt.get('scarf')))
 
 
 def dress_as(s, line):
@@ -414,6 +666,8 @@ def dress_as(s, line):
         return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
+    if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
+        return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]
     if kind not in KINDS or not all(re.fullmatch(r'\d+', q) for q in nums) or len(nums) not in (0, 3) or any(q not in ('stethoscope', 'lanyard', 'hood', 'hoodie', 'no helmet') for q in more):
         raise ValueError(f'flat {line!r}: {", ".join(KINDS)} (scrubs, tunic and lifejacket with R G B), then stethoscope, lanyard, hood, no helmet')

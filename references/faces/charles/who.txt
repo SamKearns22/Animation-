@@ -1,0 +1,11 @@
+name: King Charles / The King / king charles
+01-front-highgrove-close.jpg: "King Charles at Highgrove" (Sam's photo 2 for Christmas Preach, 25 Dec 2026)
+02-front-reuters-windsor.jpg: "King Charles greets Trump with historic royal pageantry in Windsor" (Reuters, on Al Jazeera, Sep 2025)
+03-front-royaluk.jpg: "The King" (royal.uk)
+04-front-afp-burnham.jpg: "Prime Minister Andy Burnham and King Charles III" (AFP, on Gulf News, Jul 2026)
+05-front-highgrove-smile.jpg: "King Charles at Highgrove" (Sam's photo 1 for Christmas Preach, 25 Dec 2026)
+06-turned-purewow.jpg: "a close up of king charles smiling" (PureWow, Aug 2025)
+07-side-royaluk-chogm.jpg: "The King at CHOGM 2022" (royal.uk)
+08-side-ctv.jpg: "King Charles grasped opportunity on US trip, palace says" (CTV News, 2026)
+09-side-royaluk-samoa.jpg: "King Charles III receives Francella Strickland, the High Commissioner of Samoa" (royal.uk)
+10-front-fox-windsor.jpg: "US President Donald Trump and King Charles III during the ceremonial welcome at Windsor Castle" (Fox News, Sep 2025)
