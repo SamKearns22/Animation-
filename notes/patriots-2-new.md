@@ -3,14 +3,15 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 104 and 3 (clothes, props and places beside real photos), 96 (everybody acts), 102 (moves worked out in metres)
-- **Chat count: chat 1 of 8. Animatic rounds used: 0 of 3.**
+- **Chat count: chat 2 of 8. Animatic rounds used: 0 of 3.**
 - **Done (chat 1, 24 Dec):** the brief, the beat sheet (notes/patriots-2-new-beats.md), what he says on every take, 16 reference photos, the kit list, the build plan below, and ALL 22 PEOPLE with their uniforms (source/blocks_uniforms.py; looked at front, side and back; the sheet: `python3 source/blocks_people.py sheet patriots-2-new OUT.jpg`, about a minute). The doctor has brown curls and no glasses: with a side parting and glasses he looked like Starmer.
-- **Next:** (Build, Opus, high) chat 2: "Build plan" 2, the box room with its screen light, then the ambulance, the A&E doors and the bay with its trolley, mask and leads; chat 3: the sea, the lifeboat, the dinghy with the twelve in it; the topple; chat 4: the plan, the sounds, animatic 1; chats 5-6: animatics 2 and 3 with their critiques; chat 7: the final; chat 8 in hand.
+- **Done (chat 2, 25 Dec):** ALL THE PLACES (story/patriots-2-new-places.txt: boxroom, ambulance, corridor, bay, sea, rescue), looked at small and close with the people in them; the oxygen mask and leads; new plan words `rides:`, `rolls:`, `changes:`. Marks that worked: "Working marks" under the Build plan. engine-proof still draws exactly as before.
+- **Next:** (Build, Opus, high) chat 3: the topple and the rolling can ("Build plan" 3), then the plan, the sounds and animatic 1 (4, 5) if there is room; chat 4: the rest of that and its critique; chats 5-6: animatics 2 and 3 with their critiques; chat 7: the final; chat 8 in hand.
 - **Needs Sam:** nothing, and never ask before the final
 - **Read:** guides/job-packs.md "Build"; guides/satire.md "The look"; here: Sam's order, What he says on the recordings, Decisions, Build plan, Notes; notes/patriots-2-new-beats.md.
 - **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing yet.
 - **Open rule requests:** none
-- **For Claude:** source/patriots_2_new.py (made by film_plan.py new); film_plan.py (paint, extra), blocks_people.py `_dressed`, places_furniture.py `Fr` and `piece`, blocks_dd_b.py `On`, blocks_chamber.py. If usage runs out it comes back at 4:01am UK time: carry on.
+- **For Claude:** places_boxroom.py, places_medical.py, places_sea.py (their MAPs); source/patriots_2_new.py (made by film_plan.py new); film_plan.py (paint, extra), blocks_people.py `_dressed`, places_furniture.py `Fr` and `piece`, blocks_dd_b.py `On`, blocks_chamber.py. If usage runs out it comes back at 4:01am UK time: carry on.
 
 ## Sam's order (24 Dec, his words)
 "Treat this content as brand new and rebuild the film from beginning to Final using all the tools kits and processes we use now. The test is to see what you produce with our improved project. Do not contact me or halt for any reason until you have a final film. This means it must be produced within eight chats. You will be permitted three rounds of animatics, review and critique before the final."
@@ -84,17 +85,17 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
 |---|------|------|
-| references/patriots-2-new/lifeboat-crew.jpg | navy hull with a thin red line under a white edge, sheer rising to a sharp bow; orange wheelhouse with a sloped front and 4 dark windows a side; orange upright at the back with a mast, two aerials; grey rails all round; crew stand at the back of the roof |  |
-| references/patriots-2-new/lifeboat-plan.jpg | 13.6 m long, 4.5 m wide; grey deck; orange house on the middle and rear |  |
+| references/patriots-2-new/lifeboat-crew.jpg | navy hull with a thin red line under a white edge, sheer rising to a sharp bow; orange wheelhouse with a sloped front and 4 dark windows a side; orange upright at the back with a mast, two aerials; grey rails all round; crew stand at the back of the roof | yes, looked beside it 25 Dec; our crew stand on the foredeck, not the roof, so their faces show |
+| references/patriots-2-new/lifeboat-plan.jpg | 13.6 m long, 4.5 m wide; grey deck; orange house on the middle and rear | yes: 13.6 x 4.4 m |
 | references/patriots-2-new/crew-1.jpg | yellow jacket, black high trousers, red life jacket with black straps and reflective strip, white round helmet |  |
-| references/patriots-2-new/dinghy-1.jpg, dinghy-2.jpg | long dark grey tubes, blunt upturned bow; people sat astride and along the tubes facing out and in; orange life jackets over dark coats and hoods |  |
-| references/patriots-2-new/ambulance-in-1.jpg | white walls, grey-green seats, long low window, cupboards along the top, stretcher along the wall, white pillow, black straps, yellow-green hi-vis hung up, clock |  |
+| references/patriots-2-new/dinghy-1.jpg, dinghy-2.jpg | long dark grey tubes, blunt upturned bow; people sat astride and along the tubes facing out and in; orange life jackets over dark coats and hoods | yes: tubes, turned-up bow, rope, engine; eight on the far tube facing us, four side on along the near one |
+| references/patriots-2-new/ambulance-in-1.jpg | white walls, grey-green seats, long low window, cupboards along the top, stretcher along the wall, white pillow, black straps, yellow-green hi-vis hung up, clock | yes, looked 24 Dec |
 | references/patriots-2-new/ambulance-in-2.jpg | yellow back with red and yellow slanted stripes, open doors |  |
 | references/patriots-2-new/paramedics-1.jpg | bottle green short-sleeved shirt with a collar, breast pockets, green epaulettes, black belt, green cargo trousers, black boots |  |
-| references/patriots-2-new/bay-1.jpg, bay-2.jpg, bay-3.jpg | white walls with a thin orange rail, grey floor, blue curtain on a ceiling track, socket panel, sink with two dispensers, yellow lidded bins, monitor on an arm, trolley in the middle |  |
-| references/patriots-2-new/trolley-1.jpg, trolley-2.jpg | blue mattress in two parts, backrest raised, white frame, folding rails with 4-5 posts, 4 grey-tyred castors |  |
+| references/patriots-2-new/bay-1.jpg, bay-2.jpg, bay-3.jpg | white walls with a thin orange rail, grey floor, blue curtain on a ceiling track, socket panel, sink with two dispensers, yellow lidded bins, monitor on an arm, trolley in the middle | yes, looked 24 Dec |
+| references/patriots-2-new/trolley-1.jpg, trolley-2.jpg | blue mattress in two parts, backrest raised, white frame, folding rails with 4-5 posts, 4 grey-tyred castors | yes, looked 24 Dec |
 | references/patriots-2-new/doctor-1.jpg | light blue V-neck scrubs, a chest pocket, dark blue stethoscope round the neck |  |
-| references/patriots-2-new/takeaway-1.jpg | foil trays with crimped rims and white card lids, clear plastic tub, round sauce pots with orange smears |  |
+| references/patriots-2-new/takeaway-1.jpg | foil trays with crimped rims and white card lids, clear plastic tub, round sauce pots with orange smears | yes, looked 24 Dec |
 
 ## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |
@@ -207,8 +208,8 @@ Sam, 24 Dec, 23:05: "Do you understand the task?" Answered yes in chat 1, with w
 | 1 room, side on, slow push from upper left | 0-8.2 | boxroom, view side | patriot sat at the desk, screen on the right |
 | 2 insert, hands and can | 8.2-9.6 | boxroom, view side, tight on the keys | patriot |
 | 3 side on, nearer | 9.6-11.2 | boxroom, view side | patriot |
-| 4 lifeboat | 11.2-16.8 | sea, view boat | crewa-d |
-| 5 dinghy alongside | 16.8-25.4 | sea, view dinghy | crew + twelve |
+| 4 lifeboat | 11.2-16.8 | sea, view boat (all of her), then nearer, view crew | crewa-d |
+| 5 dinghy alongside | 16.8-25.4 | rescue, view dinghy | crew + twelve |
 | 6 straight on from the screen, choke, topple | 25.4-37.4 | boxroom, view screen | patriot |
 | 7 ambulance | 37.4-41.6 | ambulance, side on | patriot lying, paraf, param |
 | 8 A&E doors | 41.6-43.4 | corridor, straight on or side on | five of them and the trolley |
@@ -218,9 +219,18 @@ Sam, 24 Dec, 23:05: "Do you understand the task?" Answered yes in chat 1, with w
 
 1. DONE, except the oxygen mask and the leads. **`source/blocks_uniforms.py`** (new, shared): paramedic, scrubs C, tunic C, crew (jacket, high trousers, life jacket, helmet), life jacket C over any coat, hospital mask and leads. How: a garment is `FL.KIT['name'] = dict(paint=, collar=, arm=, leg=, over=)` drawn with `blocks_dd_b.On` (copy the shape of `blocks_chamber.py`), over `plain_tee` / `plain_jumper`. `flat: WORDS` of a people file goes to `blocks_chamber.dress_as` from `blocks_people._dressed` (line 178 or so): make that send words it does not know to `blocks_uniforms.dress_as`. Each beside its photo (`garmentcheck.py`; photos in `references/patriots-2-new/`, copy the worn ones to `references/garments/`).
    Known and small: from the side the life jacket's front panel is mostly behind the arm (as in life).
-2. **`source/places_boxroom.py`, `source/places_medical.py`, `source/places_sea.py`** (new, shared). A piece is `@piece(...)` from `places_furniture.py` drawn with its `Fr` (box, cushion, drum, parts: true from any camera). Register new modules where `places_furniture` is loaded. New props need their photo line in `references/props.txt` and a real size in `source/sizes.py`.
+2. DONE (chat 2). **`source/places_boxroom.py`, `source/places_medical.py`, `source/places_sea.py`** (new, shared). A piece is `@piece(...)` from `places_furniture.py` drawn with its `Fr` (box, cushion, drum, parts: true from any camera). Register new modules where `places_furniture` is loaded. New props need their photo line in `references/props.txt` and a real size in `source/sizes.py`.
    - `screen light`: an `overall=True` kind (as `places_rooms.night`) that turns the whole picture near-black blue, then shows the drawing in cool blue inside ONE hard-edged flat shape thrown from the monitor. No gradient, no glow (`guides/satire.md` The look). First check that overall kinds are laid over the people too.
    - The sea is flat: three or four bands of lumpy wave shapes, hard-edged white crests, each band sliding and heaving on its own; the boats pitch on the same swell; spray from `fxsprites.py`.
+   Working marks (all in story/patriots-2-new-places.txt metres; a person's plan lines):
+   - boxroom: patriot `at 0.2 0.95`, `sits: 0.46 on a chair`, `hand R: on the keyboard`, `hand L: on the keyboard`; `faces right` in room-side, `faces us` in room-screen. From the front a check may say his hands are 8 cm short of the keyboard; the picture shows them on it: look before changing it.
+   - ambulance: `patient rides: the trolley` (no mark), paraf `at 0.02 1.42`, param `at 0.66 1.42`, both `faces us`.
+   - corridor: `rolls: the trolley from 0 7.6 to 0 3.4`, `changes: the doors swing 0 0 to 86 84`; staff beside the trolley further out than 0.62 to each side, or they stand in it.
+   - bay: doctor `at 0.75 3.0`, paraf `at 0.25 3.0`, param `at 1.45 2.6, faces left`.
+   - sea, views boat and crew: each `rides: the lifeboat`; crewc `at 2.5 10.6`, crewa `at 3.2 10.2`, crewb `at 3.9 10.2`, crewd `at 4.8 10.4`, all `faces right`. A hand on the rail and concerned faces are still to be given.
+   - rescue, view dinghy: crewb `at 0.4 10.2`, crewd `at 1.6 10.2`, `rides: the lifeboat`. In the dinghy, each `rides: the dinghy` and `sits: 0.46`: far tube at 8.72, faces us: dine -2.75, dinf -1.9, dind -1.05, dinc -0.25, dina 0.55, boy 1.15, dinh 1.85, dinb 2.65; near tube at 7.28: ding -1.94 right, dini -0.54 left, dinj 0.71 right, dink 1.88 left. All twelve faces show. The lifeboat comes alongside: `rolls: the lifeboat from -9 11.6 to -3.2 11.6, from start by start +4, slowing` (marks stay as given: they are places on the boat).
+   - The rolling can: `places_boxroom.can(F, state, c, s, r, at, roll)`.
+   Known and small: a short stray tick at the blanket's lower corners from the foot. A drawing with fourteen people takes about 20 s: draw those shots in several processes.
 3. **The topple** (front on, sideways out of the picture): if the falls job (R24) is on the main line by then, use its fall from a chair; else `source/blocks_topple.py`, by weight: hand to chest, a held beat, the lean past the balance point, speeding up all the way, the chair going with him.
 4. **The plan** `story/patriots-2-new-plan.txt`: takes by `audio patriots2-protester-1` and so on; line 4b and 7b (choke, gurgle) as `sound:` lines. The long silences at the head of the files are cut by the loader; check with `film_plan.py times`. His typing: `arms: keys` and jabs on the word times (`words.times`). Then `faults`, stills, the critique, animatic 1.
 5. **Sounds** made in code (`audiokit.py`), only those in brief line 26, each placed by a `sound:` line.

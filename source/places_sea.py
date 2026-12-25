@@ -3,10 +3,10 @@
 
   low sky: x X0 to X1, z 0 to 60, depth 300                     a low grey sky in flat torn layers, drifting
   sea band: x X0 to X1, z -3 to 0, depth D, rough .5, way 3, seed 2, colour   one band of water with a lumpy top and hard white crests. Lay several, far to near (paler far off): the boat goes between two of them,
-        the nearer one covering its waterline. way: metres a second the water runs past (the camera going along with a boat); 0.3: lying still
+        the nearer one covering its waterline. way: metres a second the water runs past (the camera going along with a boat); 0.3: lying still. up .2: this much higher, to cover a hull's waterline
   lifeboat: at X 0, depth D, way 3, lively 1.6                  an all-weather lifeboat, side on, its bow to the right: navy hull, orange house, grey rails, no lettering; spray off the bow while it has way on
   dinghy: at X 0, depth D, bow right                            a long grey inflatable, side on, with its engine
-  Whoever is aboard: `NAME rides: the lifeboat` in the plan, and his ordinary mark (at ACROSS AWAY, on the plan). He stands or sits on its deck and goes up and down with it; its near side covers his feet.
+  Whoever is aboard: `NAME rides: the lifeboat` in the plan, and his ordinary mark (at ACROSS AWAY, where the boat lies in the set file; the faults say when it is off the deck). He stands or sits on its deck and goes up and down with it; its near side covers his feet.
   Both boats move with `rolls: the lifeboat from X D to X D, from TIME by TIME`.
 Photos: references/patriots-2-new/ (lifeboat-crew, lifeboat-plan, dinghy-1, dinghy-2).
 """
@@ -27,8 +27,8 @@ WATER, FOAM = (104, 124, 130), (236, 240, 238)
 
 
 def swell(x, d, t):
-    """How high the water is (m) at a place and time: two long waves crossing."""
-    return .24 * math.sin(2 * math.pi * (x / 11.5 - t / 3.3) + d * .35) + .11 * math.sin(2 * math.pi * (x / 6.1 + t / 2.4) + d * .6 + 1.)
+    """How high the water is (m) at a place and time: two long waves coming from the right (so a boat going right meets them)."""
+    return .27 * math.sin(2 * math.pi * (x / 19. + t / 3.6) + d * .35) + .09 * math.sin(2 * math.pi * (x / 8.3 + t / 2.5) + d * .6 + 1.)
 
 
 def ride(x, d, t, long, lively=1., way=0.):
@@ -39,13 +39,15 @@ def ride(x, d, t, long, lively=1., way=0.):
 
 
 # ================================================================================================ water and sky
-@kind('low sky', params={'colour': 'c'}, defaults={'colour': (168, 178, 182)}, plan=True, band=True)
+@kind('low sky', params={'colour': 'c', 'water': 'c'}, defaults={'colour': (168, 178, 182), 'water': (150, 164, 168)}, plan=True, band=True)
 def low_sky(p, img, cam, a, t):
     """A low grey sky: flat torn layers of cloud, darker towards the top, a pale strip along the horizon."""
     pc, c = a['piece'], a['colour']
     x0, x1, z0, z1, d = pc.x0, pc.x1, pc.z0, pc.z1, pc.d0
     lay = lambda q, col, line=None, lw=LW: p.poly([pc.P(x, z, d) for x, z in q], col, line, lw)                      # noqa: E731
-    lay([(x0, z0 - 4), (x1, z0 - 4), (x1, z1 * 4), (x0, z1 * 4)], lt(c, .42))
+    lay([(x0, z0 - 4), (x1, z0 - 4), (x1, z1 * 20), (x0, z1 * 20)], lt(c, .42))
+    eye = pc.cam_at[2]
+    lay([(x0, eye), (x1, eye), (x1, z0 - 400), (x0, z0 - 400)], a['water'], INK, DT)                 # the farthest water, up to the horizon
     r = random.Random(int(a.get('seed', 0)) + 2)
     H = z1 - z0
     for i, (lo, f) in enumerate(((.13, .26), (.27, .10), (.46, 0.), (.70, -.07), (1.02, -.13))):
@@ -56,34 +58,34 @@ def low_sky(p, img, cam, a, t):
         z = [z0 + H * (lo + .045 * sum(m * math.sin(2 * math.pi * k * (x + go) / W * 1.7 + e) / k ** .5 for k, e, m in ph)) for x in xs]
         z = [q - H * .018 * abs(math.sin(2 * math.pi * 23 * (x + go) / W + i)) for q, x in zip(z, xs)]            # a scalloped, torn edge
         col = lt(c, f) if f >= 0 else dk(c, 1 + f)
-        lay(list(zip(xs, z)) + [(x1, z1 * 4), (x0, z1 * 4)], col)
+        lay(list(zip(xs, z)) + [(x1, z1 * 20), (x0, z1 * 20)], col)
         p.line([pc.P(x, q, d) for x, q in zip(xs, z)], dk(col, .86), DT)
 
 
-@kind('sea band', params={'colour': 'c', 'rough': 'n', 'way': 'n', 'crests': 'n'}, defaults={'colour': WATER, 'rough': .5, 'way': .3, 'crests': 1.}, plan=True, band=True)
+@kind('sea band', params={'colour': 'c', 'rough': 'n', 'way': 'n', 'crests': 'n', 'up': 'n'}, defaults={'colour': WATER, 'rough': .5, 'way': .3, 'crests': 1., 'up': 0.}, plan=True, band=True)
 def sea_band(p, img, cam, a, t):
     """One band of rough water: a lumpy top edge riding the swell, a darker trough behind each lump, hard white crests that come and go."""
     pc, c = a['piece'], a['colour']
     x0, x1, z0, d = pc.x0, pc.x1, pc.z0, pc.d0
     go, k, s = a['way'] * t, a['rough'], int(a.get('seed', 0)) * 1.7
-    lump = lambda x: k * (.30 * abs(math.sin(math.pi * x / 2.9 + s)) ** 1.6 + .16 * abs(math.sin(math.pi * x / 1.27 + s * 2.1)) ** 1.4 - .2)      # noqa: E731  sharp-topped where two lumps meet, as rough water is
-    top = lambda x: swell(x + go, d, t) * (.45 + .55 * k) - lump(x + go + .5 * math.sin(t * .8 + s))                         # noqa: E731
+    lump = lambda x: k * (.30 * abs(math.sin(math.pi * x / 2.9 + s)) ** 1.05 + .16 * abs(math.sin(math.pi * x / 1.27 + s * 2.1)) ** 1. - .24)      # noqa: E731  sharp-topped where two lumps meet, as rough water is
+    top = lambda x: a['up'] + swell(x + go, d, t) * (.45 + .55 * k) - lump(x + go + .5 * math.sin(t * .8 + s))                         # noqa: E731
     n = int(min(500, max(80, (x1 - x0) * 7)))
     xs = np.linspace(x0, x1, n)
     zs = [top(x) for x in xs]
-    p.poly([pc.P(x, z, d) for x, z in zip(xs, zs)] + [pc.P(x1, z0, d), pc.P(x0, z0, d)], c, INK, LW)
+    p.poly([pc.P(x, z, d) for x, z in zip(xs, zs)] + [pc.P(x1, z0 - 30, d), pc.P(x0, z0 - 30, d)], c, INK, LW)
     for j, (dz, f) in enumerate(((.34, .90), (.80, .82))):                                       # two darker folds in its face, broken up
         e = .9 + .5 * j
         on = []
         for x in np.append(xs, None):
             u = None if x is None else x + go * (1 + .06 * j)
-            if u is not None and math.sin(2 * math.pi * u / (3.7 + 1.3 * j) + s * 3 + j) > -.15:
+            if u is not None and math.sin(2 * math.pi * u / (2.3 + .9 * j) + s * 3 + j) > .12:
                 on.append(x)
                 continue
             if len(on) > 5:
                 w = [min(1., 4 * min(i, len(on) - 1 - i) / len(on)) for i in range(len(on))]
                 up = [pc.P(x_, top(x_) * .7 - dz * k * 1.6 * e + .03, d) for x_ in on]
-                dn = [pc.P(x_, top(x_) * .7 - dz * k * 1.6 * e - .17 * k * q, d) for x_, q in zip(on, w)]
+                dn = [pc.P(x_, top(x_) * .7 - dz * k * 1.6 * e - .11 * k * q, d) for x_, q in zip(on, w)]
                 p.poly(up + dn[::-1], dk(c, f), None)
             on = []
     if a['crests']:
@@ -101,7 +103,7 @@ def sea_band(p, img, cam, a, t):
             u = np.linspace(-1, 1, 13)
             hi = [top(m + q * w) + .05 * k for q in u]
             lo = [top(m + q * w) - (.20 * k) * (1 - q * q) ** .7 * (1 + .55 * math.sin(i + j * 2.3)) for j, q in enumerate(u)]
-            p.poly([pc.P(m + q * w, z, d) for q, z in zip(u, hi)] + [pc.P(m + q * w, z, d) for q, z in list(zip(u, lo))[::-1]], FOAM, INK, DT)
+            p.poly([pc.P(m + q * w, z, d) for q, z in zip(u, hi)] + [q[:2] for q in curve([pc.P(m + q * w, z, d) for q, z in list(zip(u, lo))[::-1]], 4)], FOAM, INK, DT)
 
 
 # ================================================================================================ the boats
@@ -191,37 +193,60 @@ def lifeboat(p, img, cam, a, t):
 
 
 def _bow(F, a, t, R):
-    """The bow wave along the hull and, each time she drops into a trough, a burst of spray: many torn pieces thrown up and back, thinning out."""
-    w = swell
-    pc = a['piece']
+    """The white water along her side, a curl of it thrown off the bow, and each time she drops into a trough a burst of spray: a fan with torn fingers, and drops flying back from it."""
+    pc, way = a['piece'], a['way']
+    level = lambda u: swell(pc.mid[0] + u + way * t, pc.mid[1], t)                                # noqa: E731
+    us = np.linspace(6.15, -7.2, 90)
     top = []
-    for i, u in enumerate(np.linspace(6.1, -5.4, 40)):
-        f = max(0., 1 - i / 39) ** 1.5
-        z = .16 + .62 * f + .10 * math.sin(i * 1.9 + t * 9) * (.4 + f) + .06 * math.sin(i * 3.7 - t * 13)
-        top.append((u - .25 * f, z))
-    F.poly([(u, 0, z + .5 * w(pc.mid[0] + u + a['way'] * t, pc.mid[1], t)) for u, z in top] + [(-5.5, 0, -1.4), (6.0, 0, -1.4)], FOAM, INK, LW)
-    for i in range(9):
-        u = 5.2 - i * 1.15 - (t * 2.2) % 1.15
-        F.line([(u, 0, .22 - i * .03), (u - .35, 0, .10 - i * .03), (u - .7, 0, .14 - i * .03)], (166, 186, 190), DT)
-    beat = 1.65
+    for u in us:
+        f = max(0., min(1., (u + 7.2) / 13.3))
+        k = u + way * 1.25 * t
+        torn = abs(math.sin(k * 2.3)) * .6 + abs(math.sin(k * 4.1 + 1)) * .4                      # round scallops, sharp between them, running aft
+        top.append((u, 0, level(u) - .02 + .12 * f + .40 * f ** 5 + torn * (.13 + .22 * f)))
+    beat = 1.9
     for b in range(int(t // beat) - 1, int(t // beat) + 1):
         r = random.Random(b * 97 + 5)
-        t0 = b * beat + r.uniform(0, .3)
-        age = t - t0
-        if not 0 < age < 1.45:
+        age = t - b * beat - r.uniform(0, .25)
+        if not 0 < age < 1.5:
             continue
-        for j in range(54):
-            v, up, back = r.uniform(.55, 1.), r.uniform(1.6, 4.9), r.uniform(-.8, 4.2)
+        base = level(5.8)
+        grow, fall = 1 - (1 - min(1., age / .42)) ** 2, max(0., (age - .42) / .75)
+        if fall < 1:
+            out, n = [], 8                                                                       # the fan: long fingers and deep notches, leaning aft
+            for m in range(n):
+                g = math.radians(34 + 122 * m / (n - 1))
+                far = (r.uniform(.8, 1.6) * (1.15 - .5 * abs(m / (n - 1) - .35))) * grow * (1 - .75 * fall)
+                deep = far * r.uniform(.60, .74)
+                for rr, dg in ((deep, -.15), (far * .93, -.075), (far, .0), (far * .93, .075)):
+                    out.append((5.75 + rr * math.cos(g + dg) - .55 * fall * rr, 0, base + .1 + rr * math.sin(g + dg) * 1.05 - .5 * fall ** 2))
+            out = [(5.75 + .5 * grow, 0, base - .5)] + curve(out, 5) + [(5.75 - .9 * grow, 0, base - .5)]
+            F.poly(out, FOAM, INK, LW)
+    F.poly(top + [(-7.2, 0, -2.6), (8.2, 0, -2.6)] + curve([(7.9, 0, level(7.9) - .5), (7.3, 0, level(7.3) - .22), (6.8, 0, level(6.8) + .02), (6.4, 0, level(6.4) + .26)], 6), FOAM, INK, LW)
+    for i in range(12):                                                                            # its own shade, running aft with it
+        u = 5.4 - (i * 1.1 + way * 1.25 * t) % 12.6
+        q = curve([(u, level(u) + .14), (u - .3, level(u) + .03), (u - .7, level(u) + .10)], 5)
+        F.line([(x, 0, z) for x, z in q], (150, 172, 178), 2.2)
+    for b in range(int(t // beat) - 1, int(t // beat) + 1):
+        r = random.Random(b * 97 + 5)
+        age = t - b * beat - r.uniform(0, .25)
+        if not 0 < age < 1.5:
+            continue
+        base = level(5.8)
+        for j in range(26):
+            v, up, back = r.uniform(.6, 1.), r.uniform(2.4, 5.6), r.uniform(-1.3, 4.6)
             s = age * v
-            u, z = 5.9 - back * s - .4 * r.random(), .5 + up * s - 4.4 * s * s + r.uniform(0, .3)
-            size = r.uniform(.05, .22) * (1 - age / 1.5) ** .6 * (1.25 if j < 16 else .8)
-            if z < -.1 or size < .012:
+            u, z = 5.7 - back * s, base + .5 + up * s - 4.6 * s * s
+            size = r.choice((.022, .03, .04, .06)) * (1 - age / 1.6) ** .5
+            if z < base:
                 continue
-            q = [(u + size * (1 + r.uniform(-.35, .35)) * math.cos(k) * 1.25, -.4, z + size * (1 + r.uniform(-.35, .35)) * math.sin(k)) for k in np.linspace(0, 6.283, 9)[:-1]]
-            F.poly(q, FOAM, INK, .9 if size > .05 else .6)
+            vz, vu = up - 9.2 * s, -back                                                           # a drop, longer the way it flies
+            L = math.hypot(vz, vu) + 1e-6
+            cu, cz = vu / L, vz / L
+            st = 1 + min(1.1, L * .2)
+            F.poly([(u + size * (st * math.cos(q) * cu - math.sin(q) * cz), 0, z + size * (st * math.cos(q) * cz + math.sin(q) * cu)) for q in np.linspace(0, 6.283, 13)[:-1]], FOAM, INK, .9)
 
 
-KINDS['lifeboat']['deck'] = _deck(13.6, LIFE_DECK)
+KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across
 TUBE = (106, 112, 122)
 
 
@@ -260,4 +285,4 @@ def dinghy(p, img, cam, a, t):
     poly([(2.9, .60), (3.2, .66), (3.3, .50), (3.0, .42)], (58, 62, 72), DT, INK, -.73)
 
 
-KINDS['dinghy']['deck'] = _deck(7.6, lambda u: .06)
+KINDS['dinghy'].update(deck=_deck(7.6, lambda u: .06), room=(3.5, .95))

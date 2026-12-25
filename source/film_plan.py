@@ -29,6 +29,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
     A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
     A rides: the trolley                              laid on it (a trolley of places_medical), side on or from its foot, and goes where it goes: no mark, no sits; face, looks and lines as anybody
+    A rides: the lifeboat                             aboard a boat of places_sea: his ordinary mark (and sits), as if it lay where the set file has it; he goes up, down and along with it
     rolls: the trolley from 0 6 to 0 3, from TIME by TIME      (of the shot, not of a person) a thing of the set moves over the floor, at one pace; `slowing`: it rolls to a stop
     changes: the doors swing 0 0 to 88 84, from TIME by TIME   (of the shot) a number of a thing of the set goes from one to another (doors that swing). Whoever is further off than `swing doors` is seen through them
   Nothing goes through anything, vanishes or pops up: physical.py puts the plan right by itself and says so (`DONE FOR YOU`), or says it cannot (`CANNOT`), whenever the film's stills, check or video are made
@@ -559,7 +560,7 @@ class Film:
         it = next((i for i in self.sets['views'][s['view']]['items'] if i['name'] == name), None)
         if it is None:
             return None
-        at = self.rolled(s, name, t)
+        at = None if t is None else self.rolled(s, name, t)                                    # t None: where the set file has it, before anything moves it
         key = (s['view'], name, at and tuple(round(q, 5) for q in at))
         if key not in self.beds:
             if len(self.beds) > 60:
@@ -610,8 +611,8 @@ class Film:
                     out.update(x=out['x'] + float(k['lead'][0]), d=out['d'] + float(k['lead'][1]))
             elif k.get('gone') is not None:                                                  # a stumble or a run ends somewhere else, and that is where he is
                 out.update(x=out['x'] + float(k['gone'][0]), d=out['d'] + float(k['gone'][1]))
-        if self.aboard(s, w):                                                                # his mark is where he is when the shot begins; then the boat carries him
-            p, q = self.bed(s, s['rides'][w][1], t), self.bed(s, s['rides'][w][1], s['t0'])
+        if self.aboard(s, w):                                                                # his mark is his place on the boat as the set file has it lying; wherever it is now, he is there with it
+            p, q = self.bed(s, s['rides'][w][1], t), self.bed(s, s['rides'][w][1], None)
             out['x'], out['d'] = out['x'] + p.mid[0] - q.mid[0], out['d'] + p.mid[1] - q.mid[1]
             out['up'] = out['up'] + p.kind['deck'](p, out['x'], out['d'], t)
         return out
@@ -1159,6 +1160,11 @@ class Film:
             for w in s['people']:
                 if self.mark(w, s['t0']) is None:
                     out.append(f'line {s["n"]}: shot {s["name"]}: {w} is in it and has no mark ({w}: at ACROSS AWAY)')
+                if self.aboard(s, w) and self.mark(w, s['t0']):                                # a mark off the deck would have him stand on the water
+                    b, m = self.bed(s, s['rides'][w][1], s['t0']), self.mark(w, s['t0'])
+                    u, v, L, W = m['x'] - b.mid[0], m['d'] - b.mid[1], *b.kind['room']
+                    if abs(u) > L or abs(v) > W:
+                        out.append(f'line {s["n"]}: shot {s["name"]}: {w} is off the deck of {s["rides"][w][1]}: keep the mark within {b.mid[0] - L:.1f} to {b.mid[0] + L:.1f} across, {b.mid[1] - W:.1f} to {b.mid[1] + W:.1f} away')
             for ln in self.lines:
                 on = [q for q in self.D['shots'] if q['t0'] < ln['end'] - .3 and q['t1'] > ln['start'] + .3]
                 if s in on and not ln['off'] and all(ln['who'] not in q['people'] for q in on) and s is on[0]:

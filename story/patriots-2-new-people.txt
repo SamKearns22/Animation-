@@ -44,28 +44,28 @@ eyes: 104 128 98
 outfit: jumper 124 178 172, sleeves short, trousers 38 46 74, shoes 240 240 238
 flat: tunic 124 178 172, lanyard
 
-# crewa: lifeboat crew, the helm (invented; woman, forties, weathered)
+# crewa: lifeboat crew in uniform, the helm (invented; woman, forties, weathered)
 body: 1.70 m, build athletic, woman
 skin: 232 190 166 | hair: short, 150 122 92
 eyes: 92 112 122
 outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
 flat: crew
 
-# crewb: lifeboat crew, the one who reaches out (invented; big man, thirties)
+# crewb: lifeboat crew in uniform, the one who reaches out (invented; big man, thirties)
 body: 1.86 m, build stocky, man
 skin: 238 200 176 | hair: crop, 92 66 46 | beard: boxed 104 74 50
 eyes: 84 104 118
 outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
 flat: crew
 
-# crewc: lifeboat crew, the oldest (invented; sixties, grey, lean)
+# crewc: lifeboat crew in uniform, the oldest (invented; sixties, grey, lean)
 body: 1.76 m, build slim, man
 skin: 236 192 170 | hair: crop, 176 174 170
 eyes: 96 112 116
 outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
 flat: crew
 
-# crewd: lifeboat crew, the youngest (invented; Black British man, twenties)
+# crewd: lifeboat crew in uniform, the youngest (invented; Black British man, twenties)
 body: 1.80 m, build athletic, man
 skin: 112 74 54 | hair: crop, 30 24 24
 eyes: 50 34 26
@@ -114,7 +114,7 @@ flat: lifejacket 238 104 38, hood
 body: 1.76 m, build athletic, man
 skin: 196 146 106 | hair: curly, 36 28 26
 eyes: 52 38 30
-outfit: jumper 46 58 82, trousers 58 54 52, shoes 60 54 50
+outfit: jumper 142 116 66, trousers 58 54 52, shoes 60 54 50
 flat: lifejacket 238 104 38, hood
 
 # dinf: a man, thirties, Sudanese; rubs his hands (invented)
@@ -128,7 +128,7 @@ flat: hoodie
 body: 1.74 m, build average, man
 skin: 212 170 134 | hair: side, 52 40 34 | beard: short 60 48 40
 eyes: 52 38 30
-outfit: jumper 70 70 76, trousers 58 54 52, shoes 60 54 50
+outfit: jumper 138 88 58, trousers 58 54 52, shoes 60 54 50
 flat: lifejacket 238 104 38
 
 # dinh: a woman, twenties, Iranian; looks up at the boat (invented)
