@@ -129,6 +129,15 @@ sheer = lambda u: float(np.interp(u, *zip(*SHEER)))                             
 LIFE_DECK = lambda u: max(.95, sheer(u) - .42)                                                    # noqa: E731
 
 
+def _rail(pc, x, t):
+    """(how high the near top rail is at a place across the plan at t, how far away it is): for a hand that holds it (film_plan `hand R: on the rail`)."""
+    a = pc.args
+    h, g = ride(pc.mid[0], pc.mid[1], t, 13.6, a.get('lively') or 1., a.get('way') or 0.)
+    us = np.linspace(-6.4, 6.4, 257)
+    z = np.interp(us, *zip(*SHEER)) + .80
+    return h + float(np.interp(x - pc.mid[0], us * math.cos(g) - z * math.sin(g), us * math.sin(g) + z * math.cos(g))), pc.mid[1]
+
+
 @piece('lifeboat', (13.6, 4.4, 6.2), {'way': 'n', 'lively': 'n'}, {'way': 0., 'lively': 1.})
 def lifeboat(p, img, cam, a, t):
     """An all-weather lifeboat from its side: a navy hull rising to a sharp bow, a red line under a white edge, an orange house with dark windows, a mast with aerials, rails all round."""
@@ -248,7 +257,7 @@ def _bow(F, a, t, R):
             F.poly([(u + size * (x * cu - y * cz), 0, z + size * (x * cz + y * cu)) for x, y in out], FOAM, None)
 
 
-KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across
+KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), rail=_rail, room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across
 TUBE = (106, 112, 122)
 
 
