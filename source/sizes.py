@@ -17,6 +17,7 @@ import sys
 TOL = 0.30                       # 30% either way: real things vary; anything further out looks wrong
 SIZES = {   # kind: (width m, height m), the face we usually see (UK where it matters). Length for long thin things.
     'balaclava held open': (0.35, 0.40), 'santa throne': (1.2, 2.0), 'small present': (0.14, 0.12),   # The Patriot Christmas Special, 23 Dec
+    'arceus': (2.4, 3.2), 'hauling rope': (1.0, 0.034),   # Christmas Preach, 25 Dec: 3.2 m tall in the games; a hauling (tug of war) rope 3 to 4 cm thick, any length
     'person': (0.45, 1.75), 'child': (0.3, 1.2),
     # weapons and kit (Prepper Minister, 25 Oct): a pistol crossbow with stock out ~72 cm long, limbs ~30 cm across
     # folded; an M134-style minigun ~80-90 cm; a Glock 17 18.6 x 13.8 cm; a 24-inch machete ~60 cm; a 2-litre bottle
@@ -27,7 +28,7 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'pint glass': (0.088, 0.15), 'open paperback': (0.22, 0.178), 'clipboard': (0.23, 0.32), 'mjolnir': (0.24, 0.50), 'round shield': (0.76, 0.76),        # what the flat people hold (physical.REAL, 24 Dec)
     'takeaway cup': (0.09, 0.15), 'can': (0.066, 0.115), 'pen pot': (0.08, 0.1), 'desk plant': (0.15, 0.25),
     'phone': (0.072, 0.15), 'laptop open': (0.33, 0.23), 'monitor': (0.55, 0.36), 'keyboard': (0.44, 0.03),
-    'lanyard card': (0.054, 0.086), 'playing card': (0.063, 0.088), 'poker chip': (0.039, 0.0033), 'small handbag': (0.25, 0.18), 'briefcase': (0.42, 0.32),
+    'lanyard card': (0.054, 0.086), 'playing card': (0.063, 0.088), 'poker chip': (0.039, 0.0033), 'small handbag': (0.25, 0.18), 'briefcase': (0.42, 0.32), 'briefcase, end on': (0.11, 0.32),
     # The Patriots 2 again (24 Dec): a UK 440 ml can 6.6 x 15 cm; a no. 6 foil tray 20 x 14.5 x 5 cm; a UK single bed 0.92 x 1.9 m; an emergency trolley 2.05 x 0.7 m, mattress at 80 cm
     'curry tub': (0.2, 0.05), 'sauce pot': (0.07, 0.035), 'lager can': (0.066, 0.15), 'single bed': (0.96, 0.86), 'cardboard box': (0.45, 0.32), 'hospital trolley': (0.7, 1.12), 'patient monitor': (0.34, 0.28),
     'drip stand': (0.5, 1.95), 'lifeboat': (13.6, 6.2), 'dinghy': (7.6, 0.9), 'hospital double doors': (1.8, 2.12),

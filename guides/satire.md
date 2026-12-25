@@ -33,7 +33,7 @@ still and act with little; something absurd said completely straight. The first 
 - **Never draw blind.** No reference: stop and ask Sam; never from memory.
 - **A reference is a checklist.** Write down what it shows (how many, colours, positions, which way it faces, brands, proportions; read every word on it), then `python3 source/compare.py REF OURS OUT.jpg` and tick each one before sending.
 - **A likeness:** write the four things a stranger would know them by before tracing (`notes/blocks-faces.md`); look beside two photos, one turned; judge at phone size. An invented person is compared with our real ones, so nobody looks like a politician by accident.
-- **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up). People at their real heights beside each other. Skirts start at the waist, suit jackets end below the hips, a knee-length hem sits at the knee. Never resize a person to fit a prop: change the pose.
+- **Real sizes.** Everything is its real size in metres (`source/sizes.py`; add a missing one after looking it up); everything drawn is put in the film's list with its size by itself (`source/proprows.py`). People at their real heights beside each other. Skirts start at the waist, suit jackets end below the hips, a knee-length hem sits at the knee. Never resize a person to fit a prop: change the pose.
 
 ## Movement
 Any move is a word in the plan: `walks`, `runs`, `sits`, `nods`, `shakes` (a "no"; from the front only), `holds`, `hand R:`, `arms:`, `does:` (`source/blocks_acts.py`, `source/blocks_dance.py`). The body, the hands and the numbers: `guides/figure-rig.md`.
