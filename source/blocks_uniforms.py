@@ -6,6 +6,12 @@
     tunic R G B .............. a nurse's tunic: open collar, white piping, zip, hip pockets, fob watch
     crew ..................... lifeboat crew: yellow jacket, red life jacket with black straps, white helmet with its chin strap (crew-1.jpg)
     lifejacket R G B ......... a foam life jacket over whatever coat the person's `outfit:` line gives (dinghy-1.jpg)
+    smart R G B, square ...... over a suit (`outfit: suit`): the tie woven with small dots of that colour; square: a white pocket square (the King, Christmas Preach)
+    labcoat [R G B] .......... a white lab coat, open; `footman`: a royal footman's everyday uniform under it (scarlet waistcoat edged in gold, black tailcoat, black tie: references/garments/christmas-preach/);
+                               else the person's own shirt and tie, or jumper, shows. Swings with the legs, holds in a rope pull and off the ground
+    overcoat R G B ........... a long open winter coat over their jumper or shirt; scarf R G B
+    puffer R G B ............. a padded coat; scarf R G B
+    polo R G B, badge R G B .. a shop's polo, collar and name badge in the second colour
     coat | hoodie ............ a zipped coat with pockets and a hood, a hoodie with its pouch and strings
     then, after commas: stethoscope, lanyard, hood, no helmet
   dress_as(s, line) .......... puts it on a CAST entry (blocks_people calls it)
@@ -570,9 +576,9 @@ def _polo(o, s, u, n):
         o.piece([(-.016, .425), (.016, .425), (.016, .312), (-.016, .312)], dk(top, .93), .8)
         for y in (.385, .345):
             o.ball(0, y, .0052, WHITE, .5)
-        o.piece([(.044, .345), (.108, .345), (.108, .306), (.044, .306)], WHITE, .8)
-        o.piece([(.044, .345), (.108, .345), (.108, .334), (.044, .334)], u['badge'], .5)
-        o.line([(.054, .320), (.098, .320)], 1.5, BLACK)
+        o.piece([(.034, .345), (.096, .345), (.096, .306), (.034, .306)], WHITE, .8)
+        o.piece([(.034, .345), (.096, .345), (.096, .334), (.034, .334)], u['badge'], .5)
+        o.line([(.043, .320), (.087, .320)], 1.5, BLACK)
     elif o.v == 'left':
         x = o.f(.335) - .070
         o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .314), (x - .020, .314)], WHITE, .8)

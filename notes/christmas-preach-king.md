@@ -20,6 +20,21 @@ Yours: `references/faces/charles/`, `references/garments/christmas-preach/`, `st
 `claude/dumbsday-v2-beards` changes `source/blocks_face.py` and is not on the main line: look at what it does before changing that file.
 
 ## For the film
+Everybody is in `story/christmas_preach-people.txt` under the plan's letters; clothes and all come by themselves. The sheet: `animations/christmas-preach-cast.jpg` (`python3 notes/learn/christmas-preach/cast_sheet.py all OUT`; `looks`, `poses`, `work` for parts).
+- **The King's six looks** are his own, stronger than the plan's feeling words: `looks` in `references/faces/charles/trace.py` (warm, grave, sour, betrayed, unimpressed, shout), in the head's own words. The plan cannot name them yet: `film_plan.feel(words)` knows only the shared feelings. Give it the person (in `_read`: look first in `B.face_of(...).P['looks']`, then the shared list). Until then the nearest: sincere, sad, irritated big, furious, bored, furious big.
+- **Shot 4 through his teeth:** `clench=1` with `lip_up` and `lip_down` draws the teeth shut. The voice opens the jaw on top of it: scale the jaw to about a third in that shot or the teeth part. Not tried with sound (no recording yet).
+- **Shot 5, only his eyes:** `unimpressed`, then `look` (x, y) up and down; nothing else changes.
+- **Arms** (blocks_poses): `arms: R pocket` (photo 3), `arms: R accuse` (shot 4: up beside his face; `f['accuse']` 0 to 1 jabs it), hand on the chair `R put` at (-.335, .912) metres from between his feet: the chair's back must be about .91 m high there. The green chair on the sheet is a stand-in.
+- **Cashier pointing:** `arms: R aside` (straight arm) reads; a hand put on the counter wings the elbow up. The badge is on her left, our right.
+- **Servants:** F the gentle one, G the frightened one, H the strongest (the one taken: Sam, 25 Dec; put right 25 Dec, the first sheet had F and H the other way round). Lab coats tried in `haul()` and in `cosmic.hanging()`: they swing and hold. White against the black hole reads; the trousers are charcoal, not the uniform's black, so that the legs show.
+- P, Q and R walk side on and from the front in their coats: hems swing, nothing tears (stills looked at, 25 Dec). H lifted off the ground against near-black: coat, trousers and red waistcoat read; only his black shoes are faint.
+- Not tried: the shuffle from foot to foot itself; the King's nod and shake; the King speaking.
+
+## Choices made without asking
+- The footman's uniform is the everyday one (black tailcoat, scarlet waistcoat edged in gold), from two press photos; the scarlet coat with gold braid is for state days. Hidden mostly by the lab coat, the waistcoat is what tells.
+- Charcoal trousers instead of black (above).
+- Blind name test, 25 Dec: a helper told nothing named him first ("King Charles III", 45 of 100; next Biden, 14). The line-up step was not run.
 
 ## Where it stands
 - 25 Dec: opened by the film's chat.
+- 25 Dec: all drawn; the cast sheet sent to Sam, then again with F and H put right. Waits for his notes.

@@ -8,7 +8,7 @@
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
                                   between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
-  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'open': opened in front of the chest
+  put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'pocket': a hand in the trouser pocket; 'accuse': flung up at us; 'open': opened in front of the chest
   f['glide'] = True ............. between two places shoulder and elbow turn evenly (without it a blend can flip from one side to the other in one picture); 'ahead': the forearms swing towards us, hands go straight up
   HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen, bailer (a cut bottle): f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
 
@@ -266,6 +266,15 @@ def _st(G, sd, name):
         t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
         H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
         return by(H, V(.35, -1) if G['side'] else V(-.08, -1), 1.)
+    if name == 'pocket':                                                # in his trouser pocket: the elbow a little out, the hand gone inside (it is not drawn)
+        if G['side']:
+            return by(P(.030, -.030), V(.16, -1), 1., .90)
+        return by(P(w(-.02) * .80, -.040), V(-.24, -1), .97)
+    if name == 'accuse':                                                # "you!": the arm flung up and across at us, the hand level with his chin, clear of the face; never straight down the lens
+        a = float(G['J']['F'].get('accuse', 1.))                         # 0 to 1: a jab of it, by the film
+        if G['side']:
+            return by(Sh + V(.44, .08 + .05 * a) * k, V(1, .10), 1.)
+        return by(P(s['shx'] * s['wide'] + .085 + .02 * a, .52 + .05 * a), V(-.30, 1), .90)
     if name == 'wave':                                                  # an arm up over the head with something in the hand
         w = float(G['J']['F'].get('wave', 0.))
         H = P(s['shx'] * s['wide'] + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k
@@ -283,7 +292,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest')
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
@@ -331,7 +340,7 @@ def lay(G, arms):
             G['z' + sd] = -.4 if G['view'] == 'front' else .3
         elif top != 'hang':
             G['z' + sd] = .3 if G['view'] == 'front' or G['side'] or top in ('hip', 'carry', 'raise') else -.4
-        if top == 'fold_under' and a > .8 and G['view'] == 'front':
+        if top == 'fold_under' and a > .8 and G['view'] == 'front' or top == 'pocket' and a > .8:
             G.setdefault('tucked', set()).add(sd)
         if G['side'] and top in ('fold_under', 'support') and sd != G['near']:
             G.setdefault('tucked', set()).add(sd)
