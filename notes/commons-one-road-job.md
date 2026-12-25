@@ -31,5 +31,13 @@ Anything the plan has no words for (order papers waved, a shout from a bench, a 
 ## Bounds
 No new check or kit test. No final. No question to Sam unless a shot cannot come out as he approved it. Tell him at steps 3 and 5 with a picture. Cost: aim under 5% of a week; if step 3 is not right by 2%, stop and say what is in the way.
 
-## Where things stand
-- The tilt's arithmetic (step 1) tried on the test scene's cameras, five points a shot, 13 of the 14 shots: the same as commons_scene.shot_cam's own to a millionth of a dot (24 Dec). Nothing built.
+## Where things stand (25 Dec, chat 940eb8a0; overwrite at every handover)
+- **Steps 1 to 5 done.** The test scene is an ordinary film: `source/commons.py`, `story/commons-plan.txt`, `story/commons-places.txt` (two lines: `ready: house of commons`, `cameras: ready`). Pictures sent to Sam 25 Dec: animations/commons-as-ordinary-place-pm.jpg (step 3), commons-as-ordinary-place-every-shot.jpg (step 5: all fourteen, before beside now).
+- **The place:** `source/places_chamber.py` (its MAP: the room, the full benches, "stands here"), in `story/ready-places.txt`. The plan's metres are people's metres (the room 1/.85 bigger), so nobody is scaled. Distances are across the floor, not along the lens: an upright person has one distance, so benches hide people with no rule of their own.
+- **New words any film has:** a camera's `tilt`; `cameras: ready`; `crowd:` (looks at, jeers, some rise, calm); `leans:`; `looks: reading`; `turns: left | right` (head side on); `holds: both paper`; `on the table .16` (how far out the hand lies); `arms:` while a hand lies on a thing goes to the gesture and back with no hop; a page laid in the lap.
+- **Level cameras unchanged:** engine-proof and satire-template drawn by old and new code: the same dot for dot, but for ten dots in one picture (blocks_people.draw: the gaps in a hand laid over a thing are closed; the thing's ink used to show through).
+- **Differences from v6, all small:** elbows a little wider at the box; the leader of shot 12 stands 6 cm nearer the floor's edge (the step hid the shoes); no shadows.
+- **As before, not possible:** people from above (cameras 2 and 8 look down: heads' tops are not drawn).
+- ANIMATIC_LINE
+- **Next, step 6 only (a fresh chat):** take out what nothing loads: `commons_flat.py`, `commons_scene.py`, `commons_box.py`, `commons_pmq.py`, `commons_crowd.py`, `commons_cast.py`. Still loading them today: `source/hand_jumps.py` (move it to `film_plan`'s own `state(t)`), `source/gown.py` lines 230 and 298, `source/kittests.py` lines 154 to 156 and the kit tests commons_people_all_their_own, commons_nobody_through_the_bench, commons_hands_never_jump, `source/commons_compare.py`. No new test: those three point at `places_chamber` and the plan, or go if the place makes the fault impossible. `commons_set.py` stays: it is the room.
+- For whoever owns the heads: half of a head's 1.3 s (`blocks_face.Face._surface`) is worked out again in every process; kept on disk it would halve the start of every film.
