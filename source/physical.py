@@ -270,7 +270,7 @@ def acts(F):
             mk = F.mark(w, k['t0'] + 1e-6)
             if mk is None:
                 continue
-            look = lambda: FP._act(w, k['what'], F.view_of(w, dict(mk, move=None), s, k['t0']))                              # noqa: E731
+            look = lambda: FP._act(w, k['what'], F.way_of(w, dict(mk, move=None), s, k['t0']))                              # noqa: E731
             dance = k['what'].startswith('dance ')
             if k['t0'] > s['t0'] + .1 and not dance and _off(F, w, look()['F'][0], look()['view'])[0] > OFF and _off(F, w, look()['F'][0], look()['view'])[1] < .85:
                 if k['what'] in WAY_DOWN:
