@@ -402,7 +402,7 @@ body: 1.84 m, man, build heavy
 
 # sue: Sue
 hair: bun
-outfit: jumper 142 142 146, trousers 64 66 72, shoes 40 40 42
+outfit: jumper 142 142 146, trousers 176 176 180, shoes 40 40 42
 body: 1.68 m, woman, build hourglass
 '''
 

@@ -17,7 +17,7 @@ T = np.arange(N) / FPS
 sm = lambda a, b, t: float(np.clip((t - a) / (b - a), 0, 1)) ** 2 * (3 - 2 * float(np.clip((t - a) / (b - a), 0, 1)))
 key = lambda *k: PchipInterpolator([q[0] for q in k], [q[1] for q in k])(np.clip(T, k[0][0], k[-1][0]))
 X0 = .30
-HOLE, STAR = np.array([2.05, 4.75]), np.array([.05, 7.0])
+HOLE, STAR = np.array([2.0, 4.62]), np.array([-.55, 6.75])
 OPEN, LIFT, FREE, SHUT = 8.55, 9.05, 10.15, 11.30
 
 # ------------------------------------------------------------------ Arceus
@@ -81,9 +81,9 @@ knot = lambda n: np.array([s[n] for s in SPOT])
 suck = lambda who: lambda t: who * sm(OPEN, OPEN + .5, t) * (1 - sm(SHUT - .1, SHUT + .05, t))
 up_look = lambda a: lambda t: -a * sm(6.4, 7.4, t) * (1 - .55 * sm(12.2, 13.4, t))
 hal, ben, sue = H.team()
-MEN = dict(A=H.haul(hal, knot('neck'), -2.25, heave=(1.35, .2), calm=6.1, spare=2.6, look=up_look(9), push=suck(1.3)),
-           C=H.haul(ben, knot('wheel_low'), 1.42, floor=-1.25, size=1.16, heave=(1.6, .7), calm=6.1, spare=2.6, look=up_look(12), push=suck(.9)))
-V = H.haul(sue, knot('wheel_back'), 2.42, heave=(1.45, .55), calm=6.1, spare=2.6, look=up_look(12), until=LIFT, push=suck(-1.0))
+MEN = dict(A=H.haul(hal, knot('neck'), -1.92, heave=(1.35, .2), calm=6.1, spare=2.6, look=up_look(9), push=suck(1.3)),
+           C=H.haul(ben, knot('wheel_low'), 1.36, floor=-1.30, size=1.16, heave=(1.6, .7), calm=6.1, spare=2.6, look=up_look(12), push=suck(.9)))
+V = H.haul(sue, knot('wheel_back'), 2.30, heave=(1.45, .55), calm=6.1, spare=2.6, look=up_look(12), until=LIFT, push=suck(-1.0))
 
 
 def victim():
@@ -102,13 +102,13 @@ def victim():
         w = sm(0, .42, t)
         d = HOLE - kn[i]; d = d / np.linalg.norm(d)
         d = np.array([d[0] * 1.0, d[1] - .28 * (1 - sm(.3, 1.0, t))]); d /= np.linalg.norm(d)      # at the end of the rope, blown towards the hole
-        far = kn[i] + d * (1.02 + .30 * sm(.2, 1.1, t) + reach) + np.array([-d[1], d[0]]) * .07 * math.sin(t * 13) * w
+        far = kn[i] + d * (.66 + .26 * sm(.2, 1.1, t) + reach) + np.array([-d[1], d[0]]) * .07 * math.sin(t * 13) * w
         s = sm(0, .62, t)
         p = P0 * (1 - s) + far * s + np.array([.10, .22]) * math.sin(math.pi * s)
         g = ang(kn[i] - p) * sm(.05, .55, t)
         F.append(q.frame(C.between(a, C.hanging(q, t), w))); at.append((*p, g, 1.))
     g0 = at[-1][2]
-    for j, z in enumerate(C.drawn_in(at[-1][:2], HOLE, n2 - n1 + 1, turns=1.15, deg=g0, spins=1.5, way=1, keep=1.15)[1:]):
+    for j, z in enumerate(C.drawn_in(at[-1][:2], HOLE, n2 - n1 + 1, turns=1.2, deg=g0, spins=1.6, way=-1, keep=1.25)[1:]):
         F.append(q.frame(C.hanging(q, T[n1 + j] - LIFT, 1.3))); at.append(z)
     G = FL.track(sue, AC.face(F, V['view']), view=V['view'])
     hands, lines, tails = [], [], []
@@ -127,7 +127,7 @@ def victim():
         L = max(L, d) if i >= n1 else d + (R.L - d) * .6 if d < R.L else d
         L = L if i < n1 else max(L, min(2.9, L + .10))
         lines.append(R.step(kn[i], f, L, wind=wind))
-        tails.append(tl.step(b, None, max(.5, tl.L * (.955 if i >= n1 else .992)), wind=lambda P: 2.2 * wind(P)))
+        tails.append(tl.step(b, None, max(.5 * at[j][3] ** 2, tl.L * (.93 if i >= n1 else .992)), wind=lambda P: 2.2 * wind(P)))
     cut = []
     R.cut(27)
     for i in range(i0 + len(G), N):
@@ -138,7 +138,8 @@ def victim():
 W = victim()
 
 # ------------------------------------------------------------------ the picture
-WIDE = 6.3
+WIDE = key((0, 5.7), (5.6, 5.7), (7.4, 6.1), (14.8, 6.1))
+MID = key((0, .12), (14.8, .12))
 SHAKE = {}
 for t0, a in ((.72, .02), (1.43, .02), (2.18, .025), (4.98, .06), (SHUT, .05)):
     for k in range(5):
@@ -150,18 +151,18 @@ def dust(S, x, a, big=1., y=0.):
     if not 0 <= a < .6:
         return
     u = a / .6
-    for j in range(9):
-        rs = np.random.default_rng(j + int(x * 50) + 60)
-        d = (j - 4) / 4
-        c = (x + d * (.16 + .55 * u ** .6) * big, y + .05 + rs.uniform(.02, .20) * big * u ** .7)
-        S.shape(S.poly(C._lump(c, (.10 * big * (1 - u) ** .8 + .004) * rs.uniform(.6, 1.1), a=.10, seed=j)), (206, 204, 200), .6, soft=.6 * S.ss)
+    for j in range(15):
+        rs = np.random.default_rng(j * 3 + int(x * 50) + 90)
+        d, z = rs.uniform(-1, 1), rs.uniform(.35, 1.25)
+        c = (x + d * (.10 + .75 * u ** .5) * big, y + .03 + rs.uniform(0, .42) * (1 - abs(d) * .6) * big * u ** .6)
+        S.shape(S.poly(C._lump((0, 0), .115 * big * z * (1 - u) ** .9 + .004, a=.12, seed=j) * (1.25, .85) + c), (206, 204, 200), .6, soft=.6 * S.ss)
 
 
 def picture(i, h=960):
     t, w = T[i], h * 9 // 16
     ss = 3 if h < 1500 else 2
     sh = SHAKE.get(i // 2, 0.)
-    S = FL.Sheet((w, h), (.10, WIDE * 16 / 18 - 2.95 + sh), w / WIDE, bg=(200, 200, 198), ss=ss)
+    S = FL.Sheet((w, h), (MID[i], WIDE[i] * 16 / 18 - 2.75 + sh), w / WIDE[i], bg=(200, 200, 198), ss=ss)
     G0 = .55
     S.shape(S.poly([(-9, -9), (-9, G0), (9, G0), (9, -9)]), (178, 178, 175))
     rs = np.random.default_rng(2)
@@ -170,7 +171,7 @@ def picture(i, h=960):
         S.fill(S.poly(C._lump((x, y), r, n=4, a=.12, seed=x) * (1, 1)), (160, 160, 157) if rs.uniform() < .6 else (192, 192, 189))
     nt = sm(6.35, 7.5, t) * (1 - sm(11.75, 12.55, t))
     C.night(S, STAR, 12.5 * nt, G0)
-    C.star(S, STAR, sm(6.6, 7.6, t) * (1 - sm(11.6, 12.2, t)), t, .95)
+    C.star(S, STAR, sm(6.6, 7.6, t) * (1 - sm(11.6, 12.2, t)), t, .82)
     C.circle(S, (.05, -.35), 2.55, sm(6.2, 7.2, t) * (1 - sm(11.8, 12.5, t)), t)
     for m in (*MEN.values(), V):
         H.marks(S, m, i, (150, 150, 147) if nt < .3 else (36, 46, 72))
@@ -233,6 +234,12 @@ if __name__ == '__main__':
         k = min(6, len(ims))
         ims += [np.zeros_like(ims[0])] * (-len(ims) % k)
         Image.fromarray(np.vstack([np.hstack(ims[a:a + k]) for a in range(0, len(ims), k)])).save(sys.argv[2], quality=92)
+    elif sys.argv[1] == 'crops':                                       # OUT t,x,y t,x,y ...: 640-dot squares of the full-size picture
+        q = [[float(v) for v in a.split(',')] for a in sys.argv[3:]]
+        with Pool(4) as P:
+            ims = P.map(job, [(int(a[0] * FPS), 1920) for a in q])
+        ims = [im[int(a[2]):int(a[2]) + 760, int(a[1]):int(a[1]) + 760] for im, a in zip(ims, q)]
+        Image.fromarray(np.vstack([np.hstack(ims[a:a + 2]) for a in range(0, len(ims), 2)])).save(sys.argv[2], quality=92)
     elif sys.argv[1] == 'still':
         Image.fromarray(picture(int(float(sys.argv[3]) * FPS), 1920)).save(sys.argv[2])
     else:
