@@ -7,6 +7,7 @@ red and yellow edges and white price tickets, hanging signs. No shop's name or l
   shop counter: at X 0, depth D, faces away       the till counter (wide 3.4): its front is the customers' side, with carrier bags in open boxes; the staff side has shelves and drawers
   shop till: at X Z, depth D                      a flat screen on an arm, a keyboard, a card reader; faces: who works it
   tent sign: at X Z, depth D                      a card folded like a tent, the same words on both sides: `words POKÉMON / SOLD OUT` (/ starts a new line)
+  counter notice: at X Z, depth D                 the real thing, and what the film uses: a plain white A4 sheet, plain dark print, in a clear stand: `words`
   queue rail: at X 0, depth D, to X D             chrome posts with a blue belt between, from one point to another
   hanging sign: at X Z, depth D, words GAMES      a red strip and a yellow hexagon on two wires, read from both sides
   blue fascia: at X Z, depth WALL, wide 6, words PAY HERE      the blue band along a wall above the shelves
@@ -323,6 +324,25 @@ def tent_sign(p, img, cam, a, t):
     near = -1 if F.lens[1] < 0 else 1
     side(-near)
     side(near)
+
+
+@piece('counter notice', (.297, .09, .225), {'words': 's', 'ink': 'c'}, {'words': 'POKÉMON / SOLD OUT', 'ink': (46, 46, 50)})
+def counter_notice(p, img, cam, a, t):
+    """What a shop really puts on its counter (references/christmas-preach/shop-notice-target-2021.jpg): one plain white A4 sheet, plain dark printed words, in a clear plastic stand. Sam, 25 Dec: the first sign was "too big and not authentic looking"."""
+    F = Fr(a, p)
+    w, d, h = F.w / 2, F.d / 2, F.h
+    F.poly([(-w, -d, 0), (w, -d, 0), (w, d, 0), (-w, d, 0)], (214, 226, 232), (120, 130, 138), .8)      # the stand's clear foot
+    q = 1 if F.lens[1] > 0 else -1
+    at = lambda s, z: (-q * s, q * (d * .3 - .05 * z), z)                                    # noqa: E731
+    F.poly([at(-w, .004), at(w, .004), at(w, h), at(-w, h)], (226, 236, 240), (120, 130, 138), .8)     # its clear front, a hair wider than the sheet
+    e = .009
+    F.poly([at(-w + e, e), at(w - e, e), at(w - e, h - e), at(-w + e, h - e)], (253, 253, 250), INK, .9)
+    rows = [r.strip() for r in a['words'].split('/')]
+    n, m = len(rows), .030
+    for i, word in enumerate(rows):
+        z1 = h - m - i * (h - 2 * m) / n
+        z0 = z1 - (h - 2 * m) / n + .016
+        _words(F, img, word, [at(-w + m, z0), at(w - m, z0), at(w - m, z1), at(-w + m, z1)], a['ink'], 'LiberationSans-Bold.ttf')
 
 
 # ================================================================================================ rail, signs, cage

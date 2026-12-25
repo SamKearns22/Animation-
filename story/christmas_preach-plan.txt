@@ -31,24 +31,24 @@ K shakes: slight at "near"
 # (his own ask for a turn towards us, rule 38). THE TURN IS NOT DRAWN YET: notes/turned-in-job.md makes it and its word; until then `faces` below is flat profile and is never sent to him.
 view: shop side
 people: C, M, W, K, P, Q, R
-C: at 0.15 1.72, faces M
-M: at 0.0 2.95, faces C
-W: at 0.45 3.24, faces C
-K: at 0.75 3.68, faces C
-P: at 0.15 4.0, faces C
-Q: at -0.35 4.27, faces C
-R: at 0.5 4.42, faces C
+C: at 0.85 2.04, faces M, turned in
+M: at 0.1 2.92, faces C, turned in
+W: at 0.5 3.06, faces C, turned in
+K: at 0.8 3.27, faces C, turned in
+P: at 0.35 3.46, faces C, turned in
+Q: at -0.1 3.65, faces C, turned in
+R: at 0.6 3.82, faces C, turned in
 K face: sour
 K looks: at C
-C arms: R aside
+C hand L: to .27 1.27
 C shakes: at "not even"
-C face: apologetic
-W face: defeated
-M face: defeated
+C face: apologetic big
+W face: defeated big
+M face: defeated big
 # P, Q, R restless and shuffling, each at their own pace (Sam, 25 Dec)
-P face: exasperated from "boosters"
-Q face: irritated
-R face: bored
+P face: irritated big | exasperated big from "boosters"
+Q face: exasperated big
+R face: furious
 
 ## shot 4 (the hall, chest up): to line 5 -0.15
 view: hall accuse
