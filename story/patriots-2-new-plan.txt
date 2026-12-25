@@ -39,14 +39,14 @@ sound: p2n-gurgle.wav | at line 7 end +4.5
 view: room-side
 people: patriot
 camera: view | on patriot, the computer high 2.1 from start over 8
-patriot: at 0.2 0.95, faces right
+patriot: at 0.08 0.95, faces right
 patriot sits: 0.46 on a chair
 patriot hand R: on the keyboard
 patriot hand L: on the keyboard
 patriot types: from start
 patriot leans: 7
 patriot looks: the computer
-patriot face: calm | proud clear from "British" | sincere clear from "I have" | calm from "at sea" +.3
+patriot face: calm | proud big from "British" | sincere big from "I have" | calm from "at sea" +.3
 patriot nods: at "respect"
 
 ## shot keys (close on his hands and the lager can; he knocks it): to "I have some" -0.1
@@ -54,7 +54,7 @@ people: patriot
 camera: on the keyboard, the near can high 0.85
 patriot types: hard from start
 patriot hand R: on the keyboard | on the near can from "However" +.3 fast | on the keyboard from "However" +.62 fast
-patriot leans: 13
+patriot leans: 27
 changes: the near can go 0 to 0.34, from "However" +.46 by "However" +.8, evenly
 
 ## shot nearer (side on, nearer; he leans in): to line 1 end +0.12
@@ -62,7 +62,7 @@ people: patriot
 camera: waist patriot
 patriot types: from start
 patriot leans: 7 | 17 from "some" over .6
-patriot face: irritated slight | irritated big from "some"
+patriot face: irritated clear | furious big from "some"
 
 ## shot boat (the lifeboat under way, all of her): to "courage" -0.05
 view: boat
@@ -96,7 +96,8 @@ crewa arms: R eyes from "and" +.1 fast | hang from "and" +.9
 crewa hand R: to 0.42 1.0 | rest from "and" fast | to 0.42 1.0 from "your" +.3
 crewd hand R: to 0.42 1.03 | to 0.52 1.42 from "require" -.2 fast
 crewb hand R: to 0.36 1.0
-crewc arms: hang | R eyes from "your" | hang from "they"
+crewc arms: hang
+crewc nods: at "require"
 crewb looks: right | crewd from "require" +.2
 crewc looks: right
 crewb nods: at "what they"
@@ -105,17 +106,17 @@ crewb nods: at "what they"
 view: dinghy
 people: crewb, crewd, dine, dinf, dind, dinc, dina, boy, dinh, dinb, ding, dini, dinj, dink
 rolls: the lifeboat from -9.4 11.9 to -4.5 11.36, from start by start +3.7, slowing
-crewb: at 0.4 10.2, up -0.12, faces us
+crewb: at 0.80 10.2, up -0.12, faces left
 camera: view | on dind, dina high 4.5 from start +1.4 over 5.4
-crewd: at 1.6 10.2, faces us
+crewd: at 2.0 10.2, faces us
 crewd hand R: rest
 crewd arms: hang
-crewd hand L: to 0.36 1.0
+crewd hand L: rest
 crewb rides: the lifeboat
 crewd rides: the lifeboat
 dine: at -2.75 8.72, faces us
 dinf: at -1.9 8.72, faces us
-dind: at -0.94 8.72, up 0.13, faces us
+dind: at -0.94 8.72, up 0.13, faces right
 dinc: at -0.25 8.72, faces us
 dina: at 0.55 8.72, faces us
 boy: at 1.15 8.72, faces us
@@ -153,9 +154,9 @@ crewb looks: dind
 crewd face: pleading big | sincere big from "rescue"
 crewd looks: dina | dine from "people" | dina from "rescue"
 crewb hand R: rest
-crewb hand L: to 0.26 0.82 from "so-called" over .8
+crewb hand L: to -0.38 0.86 from "so-called" over .8
 dind sits: 0.46 | stands from "so-called"
-dind hand L: in crewb's L from "you go" +.2 over .6
+dind hand R: in crewb's L from "you go" +.2 over .6
 dind looks: down | crewb from "consider"
 dind face: sad big | hopeful big from "rescue"
 dine arms: R raise from "consider" slow | hang from "you go" slow
@@ -194,7 +195,7 @@ dink arms: folded
 ## shot screen (straight on from the screen; the choke, the topple): to line 4 end +4.9
 view: room-screen
 people: patriot
-patriot: at 0.2 0.95, faces us
+patriot: at 0.08 0.95, faces us
 patriot sits: 0.46 on a chair
 patriot hand R: on the keyboard | rest from line 4 end +0.15 over .3
 patriot hand L: on the keyboard | rest from line 4 end +1.2
@@ -213,7 +214,7 @@ view: ambulance
 people: patient, paraf, param
 camera: view | on paraf, param high 2.1 from "treating" over 1.8
 patient rides: the trolley
-patient face: sad big
+patient face: pleading big
 patient looks: up | right from "taxi"
 paraf: at 0.02 1.42, faces us
 param: at 0.66 1.42, faces us
@@ -234,14 +235,14 @@ camera: view | on patient high 6.2 from start +0.5 over 2.5
 patient rides: the trolley
 patient looks: up
 patient face: startled big
-rolls: the trolley from 0 8.1 to 0 3.9, from start by start +3
-changes: the doors swing 0 0 to 90 90, from start by start +0.6
-paraf: at -0.64 7.7, faces us
-param: at 0.64 7.7, faces us
+rolls: the trolley from -0.05 8.1 to -0.05 3.9, from start by start +3
+changes: the doors swing 0 0 to 112 112, from start by start +0.6
+paraf: at -0.67 7.7, faces us
+param: at 0.51 7.7, faces us
 nursea: at -0.66 8.9, faces us
 nurseb: at 0.66 9.5, faces us
-paraf walks: from -0.64 7.7 to -0.64 3.7, from start by start +3
-param walks: from 0.64 7.7 to 0.64 3.7, from start by start +3
+paraf walks: from -0.67 7.7 to -0.67 3.7, from start by start +3
+param walks: from 0.51 7.7 to 0.51 3.7, from start by start +3
 nursea walks: from -0.66 8.9 to -0.66 4.9, from start by start +3
 nurseb walks: from 0.66 9.5 to 0.66 5.5, from start by start +3
 paraf arms: hang
@@ -249,6 +250,7 @@ paraf hand R: rest
 paraf hand L: to 0.26 0.92
 param arms: hang
 param hand R: to -0.26 0.92
+param hand L: to 0.26 0.90
 nursea hand L: to 0.24 0.86
 nurseb hand R: to -0.26 0.95
 paraf face: irritated big
@@ -266,21 +268,22 @@ paraf arms: hang
 paraf hand L: rest
 param arms: hang
 param hand R: rest
+param hand L: rest
 nursea arms: hang
 nursea hand L: rest
 nurseb arms: hang
 nurseb hand R: rest
 patient rides: the trolley
 patient looks: up | right from "Doctor"
-patient face: sad clear
+patient face: pleading big
 doctor: at 0.75 3.1, faces us
 paraf: at 0.12 3.05, faces us
 param: at 1.45 2.6, faces left
-nursea: at 0.44 3.42, faces us
+nursea: at 0.46 3.36, faces us
 nurseb: at 1.14 3.3, faces us
-paraf face: sincere clear
+paraf face: pleading clear
 paraf looks: doctor
-doctor face: sincere clear
+doctor face: calm
 doctor looks: patient | paraf from "heart"
 doctor nods: at line 6 end +.25
 param looks: doctor
@@ -288,19 +291,19 @@ param face: calm
 nursea looks: patient | doctor from "Doctor"
 nursea face: pleading clear
 nurseb looks: patient | doctor from "Doctor"
-nurseb face: sincere clear
+nurseb face: pleading clear
 
 ## shot doctor (the doctor, unbroken; then they all go to lunch): to line 7 end +3.6
 people: patient, paraf, param, doctor, nursea, nurseb
 camera: waist doctor
 patient rides: the trolley
-doctor face: sincere clear | apologetic clear from "Unfortunately" | sincere clear from "Shall"
+doctor face: calm | apologetic big from "Unfortunately" | sincere clear from "Shall"
 doctor looks: paraf | patient from "This man's" | paraf from "clearly" | down from "Unfortunately" | paraf from "just" | nurseb from "Shall" | nursea from "lunch" | paraf from line 7 end +.9
 doctor turns: 0 | 8 from "Unfortunately" | -8 from "Shall" | 8 from "get"
 nursea looks: doctor | patient from "This man's" | doctor from "serious" | nurseb from line 7 end +1.3
 nurseb looks: doctor | patient from "life is" | doctor from "danger" | nursea from line 7 end +.9
-nursea face: sincere slight | proud slight from "lunch"
-nurseb face: sincere slight | proud slight from "lunch"
+nursea face: pleading slight | proud slight from "lunch"
+nurseb face: pleading slight | proud slight from "lunch"
 paraf face: calm | proud slight from "lunch"
 param face: calm | proud slight from "lunch"
 nursea nods: at line 7 end +.1 | at line 7 end +.75
@@ -310,13 +313,13 @@ param nods: at line 7 end +.3
 param walks: from 1.45 2.6 to 1.7 0.1, from line 7 end +.55
 nurseb walks: from 1.14 3.3 to 1.8 0.8, from line 7 end +.7
 doctor walks: from 0.75 3.1 to 1.8 1.5, from line 7 end +1.2
-nursea walks: from 0.44 3.42 to 1.85 2.2, from line 7 end +1.5
+nursea walks: from 0.46 3.36 to 1.85 2.2, from line 7 end +1.5
 paraf walks: from 0.12 3.05 to 1.7 2.95, from line 7 end +1.75
 
 ## shot alone (him alone; only his eyes move): to line 7 end +6.6
 join: later
 people: patient
-camera: view | on patient high 2.4 from start over 3.4
+camera: view | on patient high 1.5 from start over 3.4
 patient rides: the trolley
-patient face: sad clear
+patient face: pleading big
 patient looks: right | up from start +2.2 slow

@@ -695,7 +695,7 @@ def through(r):
             lo, hi = np.minimum(s.a, s.b), np.maximum(s.a, s.b)
             best = {}
             for pl in r.plates:
-                if not _near(pl, lo, hi, s.r) or _is_floor(pl):
+                if not _near(pl, lo, hi, s.r) or _is_floor(pl) or pl['owner'] == getattr(r, 'aboard', {}).get(who):
                     continue
                 c, n = pl['_cn']
                 pen = s.r - seg_poly(s.a, s.b, pl['pts'], c, n)

@@ -680,7 +680,7 @@ def _merge(items):
             px[sl][b['mask']] = b['px'][b['mask']]
             m[sl] |= b['mask']
         sq = [b['seq'] for b in (a, it) if b.get('seq')]
-        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px,
+        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px, on=a.get('on') or it.get('on'),            # (the arm drawn again on top is the one that says what it rests on)
                       seq=(min(q[0] for q in sq), max(q[1] for q in sq)) if sq else None)
     return list(out.values())
 
@@ -778,7 +778,8 @@ def _excused(near, far):
                                                      # outside, read as nearer than the shop front he is seen through)
     if near['flat'] and far.get('bottom') is not None and near.get('surface') is not None:
         return far['bottom'] >= near['surface'] - REST   # a resting hand's lowest drawn edge dips below the top
-    if near.get('on') and near['on'] == far['name'] or far.get('on') and far['on'] == near['name']:
+    on = lambda q: q['on'] if isinstance(q.get('on'), tuple) else (q.get('on'),) if q.get('on') else ()      # noqa: E731
+    if far['name'] in on(near) or near['name'] in on(far):
         return True
     return False
 

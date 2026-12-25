@@ -1041,6 +1041,11 @@ class Film:
                     x, d = self.seen(s['view'], mk['x'], mk['d'])
                     seat = self.now(self.K[n]['sits'], s['t0'])[0]
                     c = self.level(s['view'])[0]
+                    if n in s['rides'] and not self.aboard(s, n):                            # lying or propped up on a trolley: his head is where he is drawn, not where he would stand
+                        f, view, _ = self.frame(s, n, mk, s['t0'])
+                        hx, hy = PO.spots(P.laid(n, f, view))['crown'][:2]
+                        box.append((*c.p(x + float(hx), d, mk['up'] + float(hy) - .1), c.ppm(d)))
+                        continue
                     box.append((*c.p(x, d, mk['up'] + (self._crown(n, seat['h']) if seat and seat['h'] else P.tall(n)) - .3), c.ppm(d)))
                     continue
                 p = self.thing(s['view'], n)
@@ -1210,10 +1215,15 @@ class Film:
                     self.draw_one(im, cam, p)
             return go
 
-        def arm(p, sd):
+        def arm(p, sd, b):
+            under = (b.it['name'], *(q.it['name'] for q in self.pieces(st['view']) if q is not b and q.d0 is not None and abs(q.z1 - b.z0) < .03 and q.x0 <= b.mid[0] <= q.x1 and q.d0 <= b.mid[1] <= q.d1))
+
             def go(im):
+                n = cover.mark()
                 with cover.person(im, p['who'], p['d'], touch=p['touch']):
                     self.draw_one(im, cam, p, only=('arm' + sd,))
+                for q in (cover.REC[0].items[n:] if cover.REC[0] is not None else ()):          # lying on it, and on what it stands on: a hand on a keyboard on a desk is no fault
+                    q['on'] = under
             return go
         s = self.shot(t)
         turned = 'facing' in self.sets['views'][st['view']]['camera'] and not extra              # everybody has a box on the plan, as the set's own pieces have (places.turned_order)
@@ -1238,6 +1248,9 @@ class Film:
                     ds = [b.cam_d(x, d) for x in (b.x0, b.x1) for d in (b.d0, b.d1)]
                     with cover.thing(im, b.it['name'], max(.05, min(ds)), max(ds), laid=True):                                                       # (the checks know it as they know every other piece: without it, a boat's own paint was taken for the sea's, "drawn over" everybody's legs; 25 Dec)
                         b.draw(im, cam, t)
+                    w = sys.modules.get('world')
+                    if w is not None and w.REC[0] is not None:                                      # who sits or lies in a thing is not going through it
+                        w.REC[0].aboard = dict(getattr(w.REC[0], 'aboard', {}), **{o['who']: b.it['name'] for o in q})
                 actors.append((b.cam_d(*b.mid[:2]), go, *([(b.x0, b.x1, b.z0, b.z1, b.d0, b.d1)] if turned else [])))
         for name, word, v in st.get('changed', ()):
             next(i for i in self.sets['views'][st['view']]['items'] if i['name'] == name)['raw'][word] = v
@@ -1253,7 +1266,7 @@ class Film:
                 b = self.thing(st['view'], name)
                 hx, hd = PH._plan(self, st['view'], self.seen(st['view'], q['mark']['x'], q['mark']['d'])[0] + float(q['G']['hand' + sd][0]), p['d'])
                 hx, hd = float(np.clip(hx, b.x0, b.x1)), float(np.clip(hd, b.d0, b.d1))
-                actors.append((self.seen(st['view'], hx, b.d0)[1] - .02, arm(p, sd), *([(hx - .06, hx + .06, b.z1 + .01, b.z1 + .3, hd - .06, hd + .06)] if turned else [])))
+                actors.append((self.seen(st['view'], hx, b.d0)[1] - .02, arm(p, sd, b), *([(hx - .06, hx + .06, b.z1 + .01, b.z1 + .3, hd - .06, hd + .06)] if turned else [])))
         for c in st['things']:
             fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view']))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
