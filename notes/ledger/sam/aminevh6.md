@@ -14,3 +14,6 @@ Other notes. In the Arcues scene have you noticed that Charles has no hands? I b
 
 The shadow twitching from Patriot Christmas (Santa's eyebrows notes) has returned on Charles in the queue scene. I'd like you to investigate and explain what is happening there, you would have to analyse his face frame by frame.
 
+### 2026-12-25T19:07:56
+Reference
+
