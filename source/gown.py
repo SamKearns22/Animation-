@@ -227,11 +227,10 @@ def splits(cloths, j, view_deg):
 
 # ------------------------------------------------------------------------------------------------ the sheet
 def _speaker():
-    import commons_cast as CC
     import people
-    casts = CC.cast('A', who=('speaker',))
+    casts = people.load('commons')                # (story/commons-people.txt; on the seated body tool)
     people.install(casts)
-    return people.seat_body(casts['speaker'])     # the seated body tool (build chat 14: the kit refuses the old legs)
+    return casts['speaker']
 
 
 def arm_out(sp, j, side='R'):

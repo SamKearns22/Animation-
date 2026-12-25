@@ -117,7 +117,7 @@ def _segments():
 def bench_rows(only=None, seats=False):
     """Five stepped rows each side (only: a set of (side, row) to build just those). Each row: a platform (its riser faces the floor), a green leather seat, a green
     buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts. seats: only the leather
-    seats (what a sitter's lap lies on: commons_scene's own_seat)."""
+    seats (what a sitter's lap lies on)."""
     S = SPEC
     parts = []
     for s in (-1, 1):
@@ -1025,7 +1025,7 @@ def door_end_parts():
     """The Bar end as it is (Sam, 21 Dec: "blank and not quite correct background on other side of chamber"; his photos
     full-1, full-3, full-5, the broadcast's 115100, 130430): double doors in a deep carved surround, and either side two
     rows of green cross benches behind an oak front, facing the Table, a crowned post at each inner end. The benches are
-    the room's own sizes, so its MPs sit on them (commons_scene.door_end_people)."""
+    the room's own sizes, so its MPs sit on them."""
     S = SPEC
     zs, X, gy = S['south'], S['wall_x'], S['gal_y']
     parts = []

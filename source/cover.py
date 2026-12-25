@@ -290,7 +290,7 @@ def _add(img, rec, **kw):
 
 @contextlib.contextmanager
 def piece(img, p):
-    """One places piece painted onto img (places.painter calls this)."""
+    """One places piece painted onto img (places.painter calls this). A kind marked `laid` lays every dot by its own distance (the House of Commons): as one box round everybody it was nearer than all of them."""
     r = REC[0]
     if r is not None and r.mode == 'cover' and getattr(p, 'kind', {}).get('overall'):      # a light, a night or a wash over the whole picture is no thing anybody can stand behind: what is
         before = img.copy()                                                              # recorded so far takes its colours (25 Dec: a screen's light "passed through" a hand, and nobody in that dark room was really checked)
@@ -303,7 +303,7 @@ def piece(img, p):
         return
     raw = p.it['raw']
     text = str(p.args.get('text') or '').strip()
-    if r is None or p.d0 is None or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
+    if r is None or p.d0 is None or p.kind.get('laid') or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
         yield
         return
     before = img.copy()
@@ -1179,9 +1179,9 @@ def cover_faults(film, times, pool=True):
     import clipcheck as C
     args = [(film.__name__, t) for t in times]
     if pool and len(args) > 4:
-        from multiprocessing import Pool
-        with Pool(_checkers()) as p:
-            res = p.map(_one_kept, args, chunksize=2)
+        import film_engine
+        with film_engine.Helpers(_checkers()) as p:
+            res = list(p.map(_one_kept, args, chunksize=2))
     else:
         res = [_one_kept(a) for a in args]
     seen, out, blind, recorded = {}, [], {}, 0

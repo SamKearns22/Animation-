@@ -548,6 +548,8 @@ def hand_to_hand(F):
             _reach(F, w, sd, k, ('at', x, d, z, kind), tg, take, dict(thing=on))
             F.lying.append(dict(kind=kind, who=w, sd=sd, mark=dict(mk, move=None), x=x, d=d, z=z, on=on, place=run[2], run=(run[0], tg) if take else (tg, run[1])))
             F.did.append(f'line {k["n"]}: {w} {"takes the " + kind + " off" if take else "puts the " + kind + " down on"} {on} at {tg:.1f} s, and it {"stands there before that" if take else "stays there"}')
+        elif not take and (F.now(F.K[w]['sits'], tg)[0] or {}).get('h') and all(n == 'lap' for n, x in F.arms(w, k['t1'], 'lap').get(sd, [('lap', 1.)]) if x > .02):
+            F.did.append(f'line {k["n"]}: {w} lays the {kind} down in their lap at {k["t1"]:.1f} s')           # flat on the thighs: from there on it is not seen (House of Commons: the Speaker's page)
         elif kind in SMALL:
             _reach(F, w, sd, k, ('pocket',), tg, take)
             F.did.append(f'line {k["n"]}: {w} {"takes the " + kind + " out of" if take else "puts the " + kind + " back in"} a pocket at {tg:.1f} s')

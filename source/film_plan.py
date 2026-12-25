@@ -18,17 +18,20 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right, or a person
-    A looks: at B | us from TIME                      also down, up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
+    A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
-    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set, on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
-    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
+    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
+    A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
+                                                      (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
+    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on
     A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
-    A holds: R mug from TIME | nothing from TIME      blocks_flat's held things. In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
+    A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
-    A leans: 10 from TIME                             sat, his back goes forward over the desk (degrees; 0: straight again); from the side
+    crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
+                                                      arms and papers up; `some rise`: a few get to their feet; `calm from TIME`. Whoever is in `people:` has left their seat in the crowd
     A topples: left from TIME                         sat on a chair, facing us: he goes over sideways, chair and all, by weight (blocks_topple); left or right of the picture. He stays down till the cut
     A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
     A does: trip, gets up from TIME                   a fall (blocks_falls: slip, rug_pull, face_plant, fall_back, trip, shoved, shoved_on, faint, off_chair, down_steps), then any of: bounce, gets up, loses glasses, drops mug, quiet. Its thud is laid by itself
@@ -128,7 +131,7 @@ def parse(text):
         bad = lambda why: Bad(f'line {n}: {why}: {s}')               # noqa: E731
         m = re.match(r'##\s*shot\s+(.+?)(?:\s*\([^)]*\))?\s*:\s*to\s+(.+)$', s)
         if m:
-            shot = dict(name=m.group(1).strip(), to=m.group(2).strip(), n=n, view=None, people=None, camera=None, join=None, marks={}, acts=[], rides={}, rolls=[], changes=[])
+            shot = dict(name=m.group(1).strip(), to=m.group(2).strip(), n=n, view=None, people=None, camera=None, join=None, crowd=None, marks={}, acts=[], rides={}, rolls=[], changes=[])
             D['shots'].append(shot)
             continue
         if ':' not in s:
@@ -168,8 +171,8 @@ def parse(text):
             shot['join'] = val
         elif head == 'people':
             shot['people'] = [x.strip() for x in val.split(',') if x.strip()]
-        elif head == 'camera':
-            shot['camera'] = (n, val)
+        elif head in ('camera', 'crowd'):
+            shot[head] = (n, val)
         elif head == 'changes':
             m = re.match(rf'(.+?)\s+([a-z]+)\s+({NUM}(?:\s+{NUM})*)\s+to\s+({NUM}(?:\s+{NUM})*)\s*(?:,\s*(.*))?$', val)
             if not m or len(m.group(3).split()) != len(m.group(4).split()):
@@ -343,6 +346,7 @@ def feel(words):
 # ------------------------------------------------------------------------------------------------ the film
 class Film:
     FPS = FPS
+    rendering = False                # a whole video is being made (main): a crowd is drawn a shot at a time
 
     def __init__(self, name, plan=None, people=None, places=None):
         """plan, people, places: the texts themselves (tests); None: the film's files in story/."""
@@ -360,6 +364,10 @@ class Film:
             raise Bad(f'the people file, {e}{hint}') from None
         self.sets = PL.parse(places) if places is not None else PL.load(name)
         self.pieces = lru_cache(None)(lambda v: PL.pieces(self.sets, v))
+        for w in {w for s in self.D['shots'] for w in [*(s['people'] or ()), *s['marks']]} | {q['who'] for q in self.D['lines']}:
+            who = next((p.kind['member'] for v in self.sets['views'] for p in self.pieces(v) if 'member' in p.kind), None) if w not in self.cast else None
+            if who and who(w):                                                               # one of the place's own crowd, by their name in it (mp214)
+                self.cast[w] = P.B.CAST[w]
         self.moved, self.blocked, self.kept = {}, {}, {}                                     # physical: marks put on clear floor, marks that could not be, and what it works out once
         self._time_lines()
         self._time_shots()
@@ -498,7 +506,7 @@ class Film:
                 k['to'] = re.sub(r'^at\s+', '', what)
             elif ch == 'arms':
                 m = re.findall(r'\b([LR])\s+(\w+)', what)
-                k['arms'] = {sd: [(v, 1.)] for sd, v in m} if m else {sd: [('hang', 1.)] for sd in 'LR'} if what == 'hang' else PO.named(what)
+                k['arms'] = {sd: [(v, 1.)] for sd, v in m} if m else PO.named(what) if what in PO.BOTH else {sd: [(what, 1.)] for sd in 'LR'}
                 for v in k['arms'].values():
                     if v[0][0] not in PO.STATES:
                         raise Bad(f'no place for a hand called "{v[0][0]}" ({", ".join(PO.STATES)}; both: {", ".join(PO.BOTH)})')
@@ -506,8 +514,6 @@ class Film:
                 if what not in ('left', 'right') or k['given'][0] is None:
                     raise Bad('`topples: left from TIME` or `topples: right from TIME` (the picture\'s own left and right)')
                 k.update(way=-1 if what == 'left' else 1, t1=s['t1'])
-            elif ch == 'leans':
-                k['deg'] = float(what)
             elif ch == 'types':
                 k.update(t1=k['given'][1] if k['given'][1] is not None else s['t1'])
                 if what not in ('', 'hard'):
@@ -516,18 +522,25 @@ class Film:
                 k['jabs'] = self.hammer(k['t0'], k['t1']) if what == 'hard' else self.jabs(w, k['t0'], k['t1'])
             elif ch in ('hand R', 'hand L'):
                 m = re.match(rf'(?:to\s+)?({NUM})\s+({NUM})(?:\s+({NUM}))?$', what)
+                on = re.match(rf'on\s+(?:the\s+)?(.+?)(?:\s+({NUM}))?$', what)
+                on = on and (('on', on.group(1)) if on.group(2) is None else ('on', on.group(1), float(on.group(2))))
                 m2 = re.match(r"in\s+(\S+)'s\s+([LR])$", what)
                 if m2 and m2.group(1) not in self.cast:
                     raise Bad(f'nobody called "{m2.group(1)}"')
-                k['at'] = ('hand', m2.group(1), m2.group(2)) if m2 else None if what == 'rest' else ('to', float(m.group(1)), float(m.group(2)), float(m.group(3) or .12)) if m else ('on', re.sub(r'^on\s+(the\s+)?', '', what)) if what.startswith('on ') else 0
+                k['at'] = ('hand', m2.group(1), m2.group(2)) if m2 else None if what == 'rest' else ('to', float(m.group(1)), float(m.group(2)), float(m.group(3) or .12)) if m else on if what.startswith('on ') else 0
                 if k['at'] == 0:
                     raise Bad('a hand goes `on THING`, `on PERSON`, `in PERSON\'s L`, `to X Y` or to `rest`')
                 if k['at'] and k['at'][0] == 'on' and k['at'][1] not in self.cast and not self.thing(s['view'], k['at'][1]):
                     raise Bad(f'no thing "{k["at"][1]}" in view {s["view"]} ({", ".join(p.it["name"] for p in self.pieces(s["view"]) if p.d0 is not None)})')
-            elif ch == 'turns':
+            elif ch == 'leans':
                 k['deg'] = float(what)
+                if not -15 <= k['deg'] <= 30:
+                    raise Bad('a body leans 30 degrees forward at most, 15 back')
+            elif ch == 'turns':
+                k['round'] = dict(left=-80., right=80.).get(what)
+                k['deg'] = 0. if k['round'] else float(what)
                 if abs(k['deg']) > 25:
-                    raise Bad('a head turns 25 degrees at most in this drawing (further is another drawing: faces left or right)')
+                    raise Bad('a head turns 25 degrees at most in this drawing (further: `turns: left` or `right`, the head side on; or the whole body: faces left or right)')
             elif ch == 'nods':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t - .12, t1=t + .45)
@@ -538,12 +551,12 @@ class Film:
                 t = round(self.when(m.group(2), n, s) * FPS) / FPS                                # on a drawing, so that each swing's far end is drawn
                 k.update(t0=t, t1=t + SWINGS[-1][0], by=.55 if m.group(1) else 1.)
             elif ch == 'holds':
-                m = re.match(r'([LR])\s+(\w+)$', what)
+                m = re.match(r'([LR]|both)\s+(\w+)$', what)
                 if not m and what != 'nothing':
-                    raise Bad('`holds: R mug` or `holds: nothing`')
+                    raise Bad('`holds: R mug`, `holds: both paper` or `holds: nothing`')
                 if m and m.group(2) not in P.FL.HELD:
                     raise Bad(f'nobody has drawn a {m.group(2)} to hold ({", ".join(sorted(P.FL.HELD))}): it needs a photo, its real size (sizes.SIZES) and a drawing first')
-                k['held'] = {m.group(1): dict(kind=m.group(2))} if m else {}
+                k['held'] = {} if not m else {sd: dict(kind=m.group(2), two=1) for sd in 'LR'} if m.group(1) == 'both' else {m.group(1): dict(kind=m.group(2))}
             elif ch == 'sits':
                 m = re.match(rf'({NUM})(\s+on a chair)?$', what)
                 if not m and what != 'stands':
@@ -620,7 +633,13 @@ class Film:
 
     def level(self, view):
         c = self.sets['views'][view]['camera']
-        return PL.LevelCam(c['up'], c['horizon'], c['lens'], c.get('centre', 540.)), c
+        return PL.LevelCam(c['up'], c['horizon'], c['lens'], c.get('centre', 540.), c.get('tilt', 0.)), c
+
+    def hang(self, w, t):
+        """The place up his body (metres) a tilted camera puts exactly: the seat under somebody sat, the chest of anybody else."""
+        a, b, u = self.now(self.K[w]['sits'], t)
+        h0, h1 = ((k or {}).get('h') or PL.CHEST for k in (a, b or a))
+        return h0 + (h1 - h0) * (u if b else 0.)
 
     def seen(self, view, x, d):
         """A place on the plan as the camera's own (across, away)."""
@@ -780,14 +799,14 @@ class Film:
             ends = [min(q[0] for q in box), max(q[0] for q in box)]
             if abs(math.sin(math.radians(self.level(s['view'])[1].get('facing', 0.)))) < .05:           # a camera square to the plan: its front edge, as it always was
                 ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
-            ahead = dict(right=.38, left=-.38).get(view, 0.)
-            tx = float(np.clip(x + out * (min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
+            ahead = dict(right=.38, left=-.38).get(view, 0.) * (1. if len(to) < 3 else .8)
+            tx = float(np.clip(x + out * (to[2] if len(to) > 2 else min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
             ty, ds = p.z1 + .75 * r + (self.lifted(w, sd, t) if p.it['kind'] == 'keyboard' else 0.), (min(q[1] for q in box), max(q[1] for q in box))
-            into = min(.075, (ds[1] - ds[0]) / 2) if c_.get('facing', 0.) and view == 'front' else 0.       # from the front, on the thing and not at its edge (his hands stopped behind the keyboard)
+            into = min(.075, (ds[1] - ds[0]) / 2) if c_.get('facing', 0.) and view == 'front' else min(r, (ds[1] - ds[0]) / 2) if cam.tilt else 0.       # from the front, on the thing and not at its edge (his hands stopped behind the keyboard)
             td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0] + into, ds[1] - into))
         X, Y = cam.p(tx, td, ty)
-        X0, Y0 = cam.p(x, d, mk['up'])
-        k = cam.ppm(d)
+        X0, Y0 = cam.foot(x, d, mk['up'], self.hang(w, t))
+        k = cam.ppm(d, mk['up'])
         z = float(np.clip(d - td, -.05, .30)) + over
         if view == 'front' and to[0] == 'on' and to[1] not in self.cast:                     # a desk between him and the lens shows lower down the picture than it is: the arm keeps its real length, elbow bent, never pulled straight (24 Dec)
             tall, h = P.tall(w), (self.now(self.K[w]['sits'], t)[0] or {}).get('h')
@@ -810,7 +829,7 @@ class Film:
 
     def looking(self, s, w, mk, to, t, view):
         """(eyes across, eyes up, the head's own turn) for a look: everything as the picture has it."""
-        plain_ = dict(us=(0, 0, 0), crossed=(0, 0, 0), down=(0, -.6, 0), up=(0, .6, 0), left=(-.8, 0, -10), right=(.8, 0, 10))
+        plain_ = dict(us=(0, 0, 0), crossed=(0, 0, 0), down=(0, -.6, 0), reading=(0, -.7, 0), up=(0, .6, 0), left=(-.8, 0, -10), right=(.8, 0, 10))
         if to in plain_:
             return plain_[to]
         if to in self.cast:
@@ -840,8 +859,9 @@ class Film:
         if b is not None and h != b['h']:                                                    # sitting down or getting up, his feet where they are
             rise = (h if b['h'] is None else b['h'], u if b['h'] is None else 1 - u)
             h = rise[0]
-        act = self.actor[w][h]
-        arms, reach = self.arms(w, t, 'hang' if h is None or rise else 'lap'), {}
+        act = self.leant(w, h, t) if h is None else self.actor[w][h]                         # (sat, the kit's own seated lean, below)
+        rest_ = 'hang' if h is None or rise else 'lap'
+        arms, reach, gesture = self.arms(w, t, rest_), {}, {}
         for sd in 'LR':
             c = K['hand ' + sd]
             a, b, u = self.now(c, t)
@@ -855,12 +875,14 @@ class Film:
             v, far = (A, 1.) if b is None else (Z, u) if A is None else (A, 1 - u) if Z is None else (A + (Z - A) * u, 1.)
             if v is None:
                 continue
+            other = arms.pop(sd, None)
+            if other and any(n not in ('hang', rest_) and x > .002 for n, x in other):         # a gesture while the hand is on a thing: from the thing to the gesture and back to it, elbow and hand each going straight (House of Commons:
+                gesture[sd], far = [('hang' if n == rest_ else n, x) for n, x in other], 1.    # it left the desk at once and hopped into the gesture). 'hang' is then where the reach has him
             reach[sd] = (np.array(v, float), far)
-            arms.pop(sd, None)
         eyes, nod, turn = self.eyes(s, w, mk, t, view)
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
-        lean = (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
+        lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         for tries in range(4 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view]) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean)
             if reach:
@@ -873,6 +895,13 @@ class Film:
                     miss = v[:2] - G['hand' + sd]
                     go[sd][:2] += np.clip(miss, -.15, .15) if far > .99 else 0.
         f['shake'] = self.shake(s, w, mk, t)
+        if gesture:
+            f.update(arms={**f.get('arms', {}), **gesture}, glide='ahead')
+        a, b, u = self.now(K['turns'], t)
+        side_on = ((b if b and u >= .5 else a) or {}).get('round')
+        if side_on and view == 'front':                                                      # the head drawn side on over a body that faces us: a straight swap, as every turn
+            f['R'] = np.array(f['R'])
+            f['R'][B_.B['head']] = B_.Ry(side_on) @ f['R'][B_.B['head']]
         ex, talk = f['ex'], act.lips(t)[1]
         for q, v in self.feeling(w, t).items():                                              # the feeling's own mouth gives way to the words and comes back after them
             if q == 'gaze':
@@ -950,6 +979,22 @@ class Film:
             behind = ('chair', q)
         return (PO.turn(f, view) if view != 'front' else f), view, behind
 
+    def leant(self, w, h, t):
+        """The actor, leaning as far as the plan has him at t: his hands reach from there."""
+        a, b, u = self.now(self.K[w]['leans'], t)
+        deg = round(4 * ((a or {}).get('deg', 0.) * (1 - u) + (b or {}).get('deg', 0.) * u)) / 4
+        if not deg:
+            return self.actor[w][h]
+        import copy
+        key = ('leant', w, h, deg)
+        if key not in self.kept:
+            act = self.kept[key] = copy.copy(self.actor[w][h])
+            act.f0 = dict(act.f0, R=np.array(act.f0['R']))
+            for m, part in (('abdomen', .45), ('chest', 1.), ('neck', .6), ('head', .2)):    # bent at the hips, the head carried back up to look ahead
+                if m in B_.B:
+                    act.f0['R'][B_.B[m]] = B_.Rx(deg * part) @ act.f0['R'][B_.B[m]]
+        return self.kept[key]
+
     def arms(self, w, t, rest='hang'):
         """The named places of both hands at t, on their way or there. A hand asked to reach for a thing has let go of its place by the time it sets off; one that holds something holds it up. rest: a hand with
         nothing to do (in the lap, for somebody sat)."""
@@ -989,7 +1034,7 @@ class Film:
     def nod_size(self, s, mk, t):
         """Degrees of a nod that moves a face about 14 dots down the picture, whatever the framing: 4 in a chest shot, 11 with the knees in (measured). One size for all was too small to see in a wide shot and comic in a close one (Open Wounds
         notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
-        face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1])) * self.camera(s, t)[0]
+        face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1]), mk['up']) * self.camera(s, t)[0]
         return float(np.clip(3.9 * 480. / max(face, 1.), 2.2, 13.))
 
     def shake(self, s, w, mk, t):
@@ -1014,11 +1059,11 @@ class Film:
         if b:
             v = v + (np.array(one(b), float) - v) * u
         turn = float(v[2])
+        nod = -6. * float(v[1]) + 13. * (((a or {}).get('to') == 'reading') * (1 - u) + ((b or {}).get('to') == 'reading') * u)
         c, d, u = self.now(self.K[w]['turns'], t)
         if c or d:
             x = c['deg'] if c else turn
             turn = x if d is None else x + (d['deg'] - x) * u
-        nod = -6. * float(v[1])
         for k in self.K[w]['nods']:
             if k['t0'] < t < k['t1']:
                 nod += self.nod_size(s, mk, t) * math.sin(math.pi * (t - k['t0']) / (k['t1'] - k['t0'])) ** 2
@@ -1068,11 +1113,11 @@ class Film:
             if mk is None:
                 raise Bad(f'line {s["camera"][0]}: {q} has no mark in shot {s["name"]}')
             x, d = self.seen(s['view'], mk['x'], mk['d'])
-            X, Y = cam.p(x, d, mk['up'])
+            X, Y = cam.foot(x, d, mk['up'], self.hang(q, t))
             a, b, _ = self.now(self.K[q]['sits'], t)
-            sat = a and a['h']
-            up = (P.tall(q) if not sat else self._crown(q, sat)) * cam.ppm(d)
-            box.append((X, Y - up, P.tall(q) * cam.ppm(d), cam.ppm(d)))
+            sat, k = a and a['h'], cam.ppm(d, mk['up'])
+            up = (P.tall(q) if not sat else self._crown(q, sat)) * k
+            box.append((X, Y - up, P.tall(q) * k, k))
         top = min(b[1] for b in box)
         high = max(b[2] for b in box) * FRAMES[w[0]]
         wide = max(b[0] for b in box) - min(b[0] for b in box) + (.84 if len(box) > 1 or w[0] in ('whole', 'knees', 'waist') else .66 if w[0] == 'chest' else .34) * max(b[3] for b in box)
@@ -1105,6 +1150,37 @@ class Film:
             A = np.array([z, *(A[1:] + (Z[1:] - A[1:]) * q)])
         return tuple(float(v) for v in A)
 
+    # -------------------------------------------------------- the place's own crowd
+    def crowd(self, s, t):
+        """What the crowd of a place is told at t (None: the place has none): whom they look at, who of them is in the shot himself, who joins in."""
+        if not any('told' in p.kind for p in self.pieces(s['view'])):
+            return None
+        if 'crowd_' not in s:
+            n, val = s['crowd'] or (s['n'], '')
+            at = lambda w, t: (lambda m: m and (round(m['x'], 3), round(m['d'], 3)))(self.mark(w, t))               # noqa: E731
+            say = sorted((q for q in self.lines if q['to'] != 'nobody'), key=lambda q: q['start'])
+            first = [q for q in say if q['start'] <= s['t0'] + .3][-1:] or [q for q in say if q['start'] < s['t1']][:1] or say[:1]
+            look = [(s['t0'], q['who']) for q in first] + [(q['start'], q['who']) for q in say if s['t0'] + .3 < q['start'] < s['t1']]
+            acts, mine = [], []
+            for k in keys(val) if val else ():
+                t0 = self.when(k['frm'], n, s) if k['frm'] else s['t0']
+                m = re.match(r'looks at (\S+)$', k['what'])
+                a = re.match(rf'(?:(\w+)\s+)?(jeers|rise)(?:\s+({NUM}))?$', k['what'])
+                if m and m.group(1) in self.cast:
+                    mine.append((t0, m.group(1)))
+                elif a:
+                    side = a.group(1) if a.group(1) not in ('everybody', 'some') else None
+                    acts.append(dict(what=a.group(2), side=side, share=float(a.group(3) or dict(jeers=.5, rise=.09)[a.group(2)]), t0=t0))
+                elif k['what'] == 'calm':
+                    for q in acts:
+                        q.setdefault('t1', t0)
+                else:
+                    raise Bad(f'line {n}: crowd: `looks at SOMEBODY`, `government jeers`, `opposition jeers .45`, `some rise` or `calm`: "{k["what"]}"')
+            look = sorted([q for q in look if not mine or q[0] < mine[0][0]] + mine, key=lambda q: q[0])
+            s['crowd_'] = dict(look=[(a, at(w, max(a, s['t0'])) or (0., 1.)) for a, w in look] or [(s['t0'], (0., 1.))], acts=acts, no=self.D['shots'].index(s))
+        whole = [i / FPS for i in range(*(round(s[q] * FPS) for q in ('t0', 't1')))] if self.rendering else None        # a render asks for the whole shot at once
+        return dict(s['crowd_'], span=whole, gone=[*s['people'], *((round(m['x'], 3), round(m['d'], 3)) for w in s['people'] for m in [self.mark(w, t)] if m)])
+
     # -------------------------------------------------------- one drawing
     def state(self, t):
         s = self.shot(t)
@@ -1118,8 +1194,8 @@ class Film:
             x, d = self.seen(s['view'], mk['x'], mk['d'])
             if d < .25:
                 continue
-            X, Y = cam.p(x, d, mk['up'])
-            out.append(dict(who=w, f=f, view=view, X=X, Y=Y, m=1. / cam.ppm(d), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
+            X, Y = cam.foot(x, d, mk['up'], self.hang(w, t))
+            out.append(dict(who=w, f=f, view=view, set=s['view'], X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
         beds = [(name, *self.bed(s, name, t).mid, tuple(w for w, q in s['rides'].items() if q[1] == name)) for name in sorted({r['thing'] for r in s['rolls']} | {q[1] for q in s['rides'].values()})]
         return dict(shot=s['name'], view=s['view'], cam=self.camera(s, t), people=out, things=self.things(s, t, out), beds=beds, changed=self.changed(s, t))
 
@@ -1156,8 +1232,8 @@ class Film:
                 continue
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d > .4:
-                X, Y = cam.p(x, d, c['up'])
-                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
+                X, Y = cam.foot(x, d, c['up'], .45)
+                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d, c['up']), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
         for w in s['people']:                                                                # what an act is done with (the wall, the ladder, the plank tripped over, the box carried): there the whole shot, not
             for k in self.moves[w]:                                                          # only while the act lasts, and on a page of its own (on his, it was cut off at the edge of his own drawing)
                 if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6) is not s:
@@ -1167,16 +1243,16 @@ class Film:
                 x, d = self.seen(s['view'], mk['x'], mk['d']) if mk else (0., 0.)
                 if d < .4 or not (a.get('behind') or a.get('front')):
                     continue
-                X, Y = cam.p(x, d, mk['up'])
+                X, Y = cam.foot(x, d, mk['up'])
                 i = 0 if t < k['t0'] else min(int(round((min(t, k['t1']) - k['t0']) * 24)), len(a['F']) - 1)
                 for side, off in (('behind', .06), ('front', -.30)):
                     if a.get(side):
-                        out.append(dict(kind='act', who=w, what=k['what'], side=side, i=i, view=a['view'], X=X, Y=Y, m=1. / cam.ppm(d), d=d + off, mark=dict(x=mk['x'], d=mk['d'] + off, up=mk['up'])))
+                        out.append(dict(kind='act', who=w, what=k['what'], side=side, i=i, view=a['view'], X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d + off, mark=dict(x=mk['x'], d=mk['d'] + off, up=mk['up'])))
         for c in PH.on_table(self, s, t):
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d < .3:
                 continue
-            q = dict(kind=c['kind'], who=c['who'], sd=c['sd'], view=self.view_of(c['who'], c['mark'], s, t), d=d, m=1. / cam.ppm(d), z=c['z'], mark=dict(x=c['x'], d=c['d'], up=c['z']))
+            q = dict(kind=c['kind'], who=c['who'], sd=c['sd'], view=self.view_of(c['who'], c['mark'], s, t), d=d, m=1. / cam.ppm(d, c['z'] - PL.CHEST), z=c['z'], mark=dict(x=c['x'], d=c['d'], up=c['z']))
             q['X'], q['Y'] = cam.p(x, d, c['z'] + PH.FOOT.get(c['kind'], 0.))
             if c['kind'] in PH.FLAT:
                 a, b = (v / 2 for v in PH.FLAT[c['kind']])
@@ -1193,7 +1269,8 @@ class Film:
             return TP.draw(img, cam, p)
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only, only=only)
+        among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only)
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731
@@ -1215,13 +1292,13 @@ class Film:
                     self.draw_one(im, cam, p)
             return go
 
-        def arm(p, sd, b):
+        def arm(p, sds, b):
             under = (b.it['name'], *(q.it['name'] for q in self.pieces(st['view']) if q is not b and q.d0 is not None and abs(q.z1 - b.z0) < .03 and q.x0 <= b.mid[0] <= q.x1 and q.d0 <= b.mid[1] <= q.d1))
 
             def go(im):
                 n = cover.mark()
                 with cover.person(im, p['who'], p['d'], touch=p['touch']):
-                    self.draw_one(im, cam, p, only=('arm' + sd,))
+                    self.draw_one(im, cam, p, only=tuple('arm' + sd for sd in sds))
                 for q in (cover.REC[0].items[n:] if cover.REC[0] is not None else ()):          # lying on it, and on what it stands on: a hand on a keyboard on a desk is no fault
                     q['on'] = under
             return go
@@ -1262,21 +1339,22 @@ class Film:
                 actors.append((p['d'], one(p), *([(m['x'] - .15, m['x'] + .15, m['up'] + .1, m['up'] + 1.2, m['d'] - .2, m['d'] + .2)] if turned else [])))
                 continue
             actors.append((p['d'], one(p), *([PH.box(self, s, q)] if turned else [])))
-            for sd, name in p['on']:
-                b = self.thing(st['view'], name)
-                hx, hd = PH._plan(self, st['view'], self.seen(st['view'], q['mark']['x'], q['mark']['d'])[0] + float(q['G']['hand' + sd][0]), p['d'])
-                hx, hd = float(np.clip(hx, b.x0, b.x1)), float(np.clip(hd, b.d0, b.d1))
-                actors.append((self.seen(st['view'], hx, b.d0)[1] - .02, arm(p, sd, b), *([(hx - .06, hx + .06, b.z1 + .01, b.z1 + .3, hd - .06, hd + .06)] if turned else [])))
+            for name in dict.fromkeys(name for _, name in p['on']):                         # both hands on one thing are laid over it together
+                b, sds = self.thing(st['view'], name), ''.join(sd for sd, n in p['on'] if n == name)
+                H = [PH._plan(self, st['view'], self.seen(st['view'], q['mark']['x'], q['mark']['d'])[0] + float(q['G']['hand' + sd][0]), p['d']) for sd in sds]
+                hx, hd = ([float(np.clip(v, *e)) for v in w] for w, e in zip(zip(*H), ((b.x0, b.x1), (b.d0, b.d1))))
+                actors.append((min(self.seen(st['view'], x, b.d0)[1] for x in hx) - .02, arm(p, sds, b), *([(min(hx) - .06, max(hx) + .06, b.z1 + .01, b.z1 + .3, min(hd) - .06, max(hd) + .06)] if turned else [])))
         for c in st['things']:
             fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view']))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
             actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
         actors += [(d, fn) for d, fn, *_ in extra]
+        crowd = self.crowd(s, t)
         door = next((q for q in self.pieces(st['view']) if q.it['kind'] == 'swing doors' and abs(q.cam_at[0] - q.mid[0]) < 3), None)
         past = [a for a in actors if door is not None and a[0] > door.cam_d(*door.mid[:2]) + .02]                 # whoever is beyond the doors is seen through them, and only there
         actors = [a for a in actors if not any(a is q for q in past)]
         with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
-            PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None)
+            PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None, feed=crowd and dict(crowd=crowd))
         return img
 
     @staticmethod
@@ -1302,7 +1380,8 @@ class Film:
         """A fingerprint of everything that is on the drawing at t."""
         st = self.state(t)
         return self._print(st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
-                           self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']])
+                           self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
+                           *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
 
     @lru_cache(None)
     def _set_print(self, view):
@@ -1571,7 +1650,8 @@ def film(g, name):
         cam = F.level(st['view'])[0]
         out = []
         for p in seen_at(t):
-            x, up = (p['X'] - cam.c) * p['m'], F.mark(p['who'], t)['up']
+            mk = F.mark(p['who'], t)
+            x, up = F.seen(st['view'], mk['x'], mk['d'])[0] if cam.tilt else (p['X'] - cam.c) * p['m'], mk['up']
             sol = flatsolid.solids(p['who'], P.laid(p['who'], p['f'], p['view']), lambda px, py, pz, x=x, up=up, d=p['d']: (x + px, up + py, d - pz))      # as drawn, every part
             out.append(audit.Thing(p['who'], sol))
         return out
@@ -1579,7 +1659,7 @@ def film(g, name):
     def project(cam, Q):
         lev = F.level(one(_T[0])['view'])[0]
         z = np.maximum(Q[:, 2], .05)
-        X, Y = lev.c + Q[:, 0] * lev.L / z, lev.hz - (Q[:, 1] - lev.up) * lev.L / z
+        X, Y = lev.p(Q[:, 0], z, Q[:, 1])
         return (X - cam.cx) * cam.z + 540, (Y - cam.cy) * cam.z + 960, Q[:, 2]
     _T = [0.]
 
@@ -1652,6 +1732,7 @@ def main(g, a=None):
         small = '--small' in a
         print('\n'.join(tell(g['FROM_PLAN'])))
         g['SUBS_IN_PICTURE'] = '--span' in a                       # rule 70: a whole render goes on to finish.py
+        g['FROM_PLAN'].rendering = '--span' not in a
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
                  write_wav=MA.write_wav, set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
                  span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None)

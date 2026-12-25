@@ -61,6 +61,10 @@ parked car: references/props/street/car.jpg; references/props/street/terrace.jpg
 street lamp: references/props/street/shops.jpg; references/props/street/terrace.jpg
 street tree: references/ad-vanced-notice/street-uptown-winter.jpg
 
+# The House of Commons (source/places_chamber.py: the room measured and drawn 18 to 24 Dec, passed by Sam)
+commons chamber: references/commons/sam-photos/full-1.jpg
+full benches: references/commons/sam-photos/full-1.jpg
+stands here: references/commons/sam-photos/full-1.jpg
 # A box room at night (The Patriots 2 built again, 24 Dec: source/places_boxroom.py)
 computer monitor: references/patriots-2-new/bedroom-2.jpg
 keyboard: references/dwpd/02-jobcentre-desks-empty.jpg

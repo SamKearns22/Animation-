@@ -31,5 +31,13 @@ Anything the plan has no words for (order papers waved, a shout from a bench, a 
 ## Bounds
 No new check or kit test. No final. No question to Sam unless a shot cannot come out as he approved it. Tell him at steps 3 and 5 with a picture. Cost: aim under 5% of a week; if step 3 is not right by 2%, stop and say what is in the way.
 
-## Where things stand
-- The tilt's arithmetic (step 1) tried on the test scene's cameras, five points a shot, 13 of the 14 shots: the same as commons_scene.shot_cam's own to a millionth of a dot (24 Dec). Nothing built.
+## Where things stand (25 Dec, chat 6365806a; overwrite at every handover)
+- **DONE, all six steps.** The test scene is an ordinary film: `source/commons.py`, `story/commons-plan.txt`, `story/commons-places.txt`. The place: `source/places_chamber.py` (its MAP), room drawn by `source/commons_set.py`. Waits only for Sam's word on animatic v7 (animations/drafts/commons-scene-animatic-v7.mp4), then a script.
+- **Step 6, out (2,900 lines; last save fc6bc87a5: `git show fc6bc87a5:source/NAME.py`):** commons_flat, commons_scene, commons_box, commons_pmq, commons_crowd, commons_cast; commons_compare (the room beside the TV stills, with the old crowd); the kit test of the old solid crowd (crowd_mix_sits_on_the_bench); three practice scripts in notes/learn/commons-kit. The other three kit tests the page named were already gone.
+- **Moved:** `source/hand_jumps.py FILM [LIMIT] [SHOTS]` reads any film's plan. `source/gown.py` takes the Speaker from the people file; nothing loads gown.py now but itself (the old solid gown; blocks_chamber draws the flat one): for whoever clears the old solid people.
+- **Proof:** `film_plan.py faults commons` the same lines as before; stills at 4.65, 14.2, 27.15 and 40.55 s the same dot for dot (room and cameras drawn afresh); hand_jumps on shots order, vibes, speaker: none; a short satire_template render through the new helpers, checks and all: clean. Kit tests: 1 passes, knee_one_shape red as it already was on 24 Dec.
+- **A killed helper stops the render** (`film_engine.Helpers`, also under the two clipping checks and the what-changed look): tried by killing one: stopped and said so within half a second in a real render, nothing left running. It was a Pool, which never notices.
+- **The solid-room check reads a tilted camera** (`world._view`, `world._flat_world`: a places view says its tilt in degrees and its middle's row as `horizon`; placed.py wanted radians and `middle`). Tried at 39.5 and 14.2 s: it runs, finds nothing, and has the hands within 2 to 7 cm of where they are drawn. Not yet run over the whole scene.
+- **As before, not possible:** people from above (cameras 2 and 8 look down: heads' tops are not drawn).
+- **Captions** by `finish.burn_subtitles(commons, clean, out)`, not `finish.py`: that speeds a film up by a tenth, and these lengths are locked.
+- For whoever owns the heads: half of a head's 1.3 s (`blocks_face.Face._surface`) is worked out again in every process; kept on disk it would halve the start of every film.

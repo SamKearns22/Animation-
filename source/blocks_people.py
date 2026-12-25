@@ -436,7 +436,8 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             z = zb[bx[1]:bx[3], bx[0]:bx[2]]
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
             if only:
-                win = (t(a) > 0) & np.isin(t(lab), [names.index(q) + 1 for q in only if q in names])
+                win = np.isin(t(lab), [names.index(q) + 1 for q in only if q in names]).astype(np.uint8)      # (a dot already his own colour is not named: the gaps are closed, or the thing's ink shows through his hand)
+                win = (t(a) > 0) & (cv2.morphologyEx(win, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
             else:
                 win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
             z[win] = t(far)[win]

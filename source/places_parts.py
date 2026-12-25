@@ -520,6 +520,7 @@ import places_shop      # noqa: E402,F401  (registers the shop pieces: counters,
 import places_grotto    # noqa: E402,F401  (registers the Santa's grotto pieces; The Patriot Christmas Special, 23 Dec)
 import places_furniture # noqa: E402,F401  (registers the ordinary rooms and furniture, each at its real size: places and props job, 24 Dec)
 import places_street    # noqa: E402,F401  (registers the ordinary street: houses, shops, car, lamp, tree, sky and horizon: places and props job, 24 Dec)
+import places_chamber    # noqa: E402,F401  (registers the House of Commons: the room, its full benches, the Table and boxes: 24 Dec)
 import places_boxroom   # noqa: E402,F401  (registers a box room at night: computer, curry tubs, cans, unmade bed, screen light; The Patriots 2 again, 24 Dec)
 import places_medical   # noqa: E402,F401  (registers the trolley, the hospital bay, swinging doors and the inside of an ambulance; The Patriots 2 again, 24 Dec)
 import places_sea       # noqa: E402,F401  (registers a rough grey sea, a low sky, a lifeboat and an inflatable; The Patriots 2 again, 24 Dec)

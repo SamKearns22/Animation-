@@ -150,7 +150,7 @@ def sort_out(ids, shot_of, fps, cache, code, pool):
     late = [i for i in ids if not E.frame_kept(at(i), code[i]) and _old(at(i))]
     if not late:
         return 0, 0, {}
-    words = dict(pool.imap_unordered(_same_words, late, chunksize=4))
+    words = dict(pool.map(_same_words, late, chunksize=4))
     apart = max(2, int(round(fps * (APART if any(_left(at(i)).get('told') for i in late) else APART / 2))))
     runs, had = [], set(late)                    # stretches of one shot whose pictures are all there
     for i in ids:
@@ -160,9 +160,9 @@ def sort_out(ids, shot_of, fps, cache, code, pool):
             else:
                 runs.append([i])
     first = sorted({r[len(r) // 2] for r in runs})                 # the middle of each shot: if it changed there, most of the shot did: look no closer
-    same = dict(pool.imap_unordered(_again, first))
+    same = dict(pool.map(_again, first))
     more = sorted({i for r in runs if same[r[len(r) // 2]] for i in [*r[::apart], r[-1]]} - set(first))
-    same.update(pool.imap_unordered(_again, more))
+    same.update(pool.map(_again, more))
     kept, draw = 0, {}
     for r in runs:
         marks = [i for i in r if i in same]
