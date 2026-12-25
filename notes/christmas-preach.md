@@ -4,7 +4,7 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 74 (no drawing before the beat sheet is agreed), 86 (practise Arceus first, on his Y), 97 (the King's hair from his own photos)
 - **Done:** brief, photos, kit list, 2025 speech read; beat sheet agreed (25 Dec); acting notes sent; the plan file started (story/christmas_preach-plan.txt); three chats open: Arceus practice, the King and clothes (session_01J1JB7WuiMDaxL6HNz5zGry), the places (session_01J1JB7YsAsC7aQcDi1SJ5Bx)
-- **Next:** when the King's sheet and the places are in: marks and cameras into the plan, `film_plan.py faults christmas_preach`, then the shot board with 2-3 framings for the shop (rule 11). Opus, high
+- **Next:** the King chat and the places chat each send this chat ONE message when done (rule 106's exception: the film waits for them); then marks and cameras into the plan, `film_plan.py faults christmas_preach`, the shot board with 2-3 framings for the shop (rule 11). The Arceus practice is built (its page, "For the film"). Opus, high
 - **Needs Sam:** his six recorded lines; his notes on the helper chats' pictures, given there
 - **Read:** job-packs "Plan"; beat-sheet-template.md
 - **Lost / Added:** none yet
