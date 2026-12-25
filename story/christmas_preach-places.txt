@@ -26,7 +26,7 @@ people: K 1.5
 colours: stone 208 190 152 | gravel 212 199 170
 
 ## plan (the front door of Highgrove and its drive, as Sam's photo 3)
-highgrove drive: x -34 to 34, z -0.05 to 0, depth -8 to 40, gravel gravel, dark 0, lean 0, lean to 0.7 5.6 8.5, grooves -1.5 7.6 -0.7 8.6 2.4 7.4 1.6 8.3 2.7 9.4 1.7 9, dug 0 0 0 (the drive)
+highgrove drive: x -34 to 34, z -0.05 to 0, depth -8 to 40, gravel gravel, dark 0, lean 0, lean to 0.65 4.6 8.5, grooves -1.9 7.6 -1 8.5 2.9 7.5 2.1 8.3 2.5 9.6 1.9 9, dug 0 0 0 (the drive)
 highgrove front: at 1.2 0, depth 21.5, door -2.4, stone stone (the front of the house)
 shrub bed: at -4.7 0, depth 15.6, wide 3.4, high 2.1, seed 1 (the shrubs on the left)
 shrub bed: at 5.6 0, depth 15.7, wide 5, high 1.5, seed 4 (the shrubs on the right)
@@ -35,8 +35,8 @@ box ball pot: at 0.65 0, depth 14.6, seed 2 (the right box ball)
 shrub bed: at 0.35 0, depth 13.7, wide 1.3, high 0.42, sort low, seed 2 (the low plant)
 
 ## view: drive (from the drive, the King near us on the left)
-camera: up 1.5, horizon 1170, lens 1500, at 0 0, facing 0
-people: K 4.5, F 8.2, G 8.4, H 9.4
+camera: up 1.5, horizon 1170, lens 1320, at 0 0, facing 0
+people: K 4.5, F 8.2, G 8, H 9.8
 
 # place: shop
 colours: wall 226 230 236 | floor 96 142 200 | ceiling 238 240 240 | trim 52 118 206
