@@ -28,3 +28,6 @@ Can you see a way of upgrading our cut-outs to be more in line with our current 
 ### 2026-12-25T21:41:04
 1
 
+### 2026-12-25T21:55:12
+Okay go ahead and open that chat
+
