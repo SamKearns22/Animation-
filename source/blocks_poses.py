@@ -281,7 +281,7 @@ def _two(d, l1, l2, like):
 
 STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
-            wheel=dict(L='wheel', R='wheel'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
+            wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
 
 def named(a):

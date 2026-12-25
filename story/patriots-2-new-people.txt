@@ -1,0 +1,160 @@
+# The Patriots 2, built again (24 Dec 2026). Everyone but The Patriot is invented: nobody real, nobody like anyone real.
+# `flat: ...` uniforms come from source/blocks_uniforms.py (this film's build; for every film after it).
+
+# patriot: The Patriot
+head: house patriot
+
+# patient: The Patriot again, on the trolley: the same man with an oxygen mask over his balaclava
+head: house patriot
+flat: oxygen
+
+# paraf: the woman paramedic, in uniform (invented; thirties, tired, dry; she has both paramedic lines)
+body: 1.67 m, build hourglass, woman
+skin: 238 204 182 | hair: pony, 122 72 44
+eyes: 88 112 92
+outfit: jumper 34 74 56, sleeves short, trousers 34 66 52, shoes 34 32 34
+flat: paramedic
+
+# param: the man paramedic, in uniform (invented; forties, British Asian, heavy-lidded; the eye roll is his)
+body: 1.79 m, build stocky, man
+skin: 176 124 88 | hair: crop, 34 28 26 | beard: boxed 34 28 26
+eyes: 58 40 30
+outfit: jumper 34 74 56, sleeves short, trousers 34 66 52, shoes 34 32 34
+flat: paramedic
+
+# doctor: the doctor (invented; white British, forties, calm, kind-looking; must not look like any politician)
+body: 1.82 m, build average, man
+skin: 240 204 180 | hair: curly, 122 92 66
+face: face_wide +, chin_long -
+eyes: 86 116 134
+outfit: jumper 116 152 196, sleeves short, trousers 116 152 196, shoes 240 240 238
+flat: scrubs 116 152 196, stethoscope, lanyard
+
+# nursea: a nurse (invented; Black British woman, thirties, warm)
+body: 1.65 m, build full, woman
+skin: 118 78 56 | hair: bun, 32 26 24
+eyes: 52 36 28
+outfit: jumper 70 116 178, sleeves short, trousers 38 46 74, shoes 34 34 38
+flat: tunic 70 116 178, lanyard
+
+# nurseb: a nurse (invented; white man, twenties, slight, red-haired)
+body: 1.73 m, build slim, man
+skin: 246 214 196 | hair: crop, 184 96 52
+eyes: 104 128 98
+outfit: jumper 124 178 172, sleeves short, trousers 38 46 74, shoes 240 240 238
+flat: tunic 124 178 172, lanyard
+
+# crewa: lifeboat crew in uniform, the helm (invented; woman, forties, weathered)
+body: 1.70 m, build athletic, woman
+skin: 232 190 166 | hair: short, 150 122 92
+eyes: 92 112 122
+outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
+flat: crew
+
+# crewb: lifeboat crew in uniform, the one who reaches out (invented; big man, thirties)
+body: 1.86 m, build stocky, man
+skin: 238 200 176 | hair: crop, 92 66 46 | beard: boxed 104 74 50
+eyes: 84 104 118
+outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
+flat: crew
+
+# crewc: lifeboat crew in uniform, the oldest (invented; sixties, grey, lean)
+body: 1.76 m, build slim, man
+skin: 236 192 170 | hair: crop, 176 174 170
+eyes: 96 112 116
+outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
+flat: crew
+
+# crewd: lifeboat crew in uniform, the youngest (invented; Black British man, twenties)
+body: 1.80 m, build athletic, man
+skin: 112 74 54 | hair: crop, 30 24 24
+eyes: 50 34 26
+outfit: jumper 246 200 40, trousers 36 36 42, shoes 246 200 40
+flat: crew
+
+# The twelve in the dinghy (all invented; never the joke: cold, wet, worn out, each somebody). Nine wear life jackets.
+
+# dina: a man, thirties, Iraqi; holds the boy close (invented)
+body: 1.77 m, build average, man
+skin: 206 160 122 | hair: short, 34 28 26 | beard: boxed 34 28 26
+eyes: 52 38 30
+outfit: jumper 62 74 96, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hood
+
+# boy: his son, eleven (invented)
+body: 1.44 m
+head: child 11
+skin: 206 160 122 | hair: side, 34 28 26
+eyes: 52 38 30
+outfit: jumper 150 60 58, trousers 52 58 78, shoes 60 54 50
+flat: lifejacket 238 104 38, hoodie
+
+# dinb: a man, twenties, Somali; bails with a cut bottle (invented)
+body: 1.83 m, build slim, man
+skin: 92 60 44 | hair: crop, 26 22 22
+eyes: 52 38 30
+outfit: jumper 78 92 74, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hoodie
+
+# dinc: a man, fifties, Syrian, grey; eyes shut (invented)
+body: 1.72 m, build heavy, man
+skin: 214 172 138 | hair: short, 120 116 112 | beard: boxed 110 106 102
+eyes: 52 38 30
+outfit: jumper 96 82 70, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38
+
+# dind: a woman, thirties, Eritrean; helps the man beside her up (invented)
+body: 1.66 m, build hourglass, woman
+skin: 124 82 58 | hair: bun, 28 22 22
+eyes: 52 38 30
+outfit: jumper 112 70 96, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hood
+
+# dine: a man, twenties, Moroccan; lifts his arm to the crew (invented)
+body: 1.76 m, build athletic, man
+skin: 196 146 106 | hair: curly, 36 28 26
+eyes: 52 38 30
+outfit: jumper 142 116 66, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hood
+
+# dinf: a man, thirties, Sudanese; rubs his hands (invented)
+body: 1.86 m, build average, man
+skin: 78 52 40 | hair: crop, 24 20 20 | beard: boxed 24 20 20
+eyes: 52 38 30
+outfit: jumper 128 116 92, trousers 58 54 52, shoes 60 54 50
+flat: hoodie
+
+# ding: a man, forties, Afghan; huddled (invented)
+body: 1.74 m, build average, man
+skin: 212 170 134 | hair: side, 52 40 34 | beard: short 60 48 40
+eyes: 52 38 30
+outfit: jumper 138 88 58, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38
+
+# dinh: a woman, twenties, Iranian; looks up at the boat (invented)
+body: 1.64 m, build slim, woman
+skin: 226 186 156 | hair: long, 42 32 30
+eyes: 52 38 30
+outfit: jumper 74 104 104, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hood
+
+# dini: a man, twenties, Kurdish; helped up, the first to take the hand (invented)
+body: 1.79 m, build slim, man
+skin: 220 178 144 | hair: short, 58 42 34
+eyes: 52 38 30
+outfit: jumper 92 44 48, trousers 58 54 52, shoes 60 54 50
+flat: lifejacket 238 104 38, hoodie
+
+# dinj: a man, thirties, Ethiopian; watches the water (invented)
+body: 1.75 m, build athletic, man
+skin: 108 72 52 | hair: curly, 26 22 22
+eyes: 52 38 30
+outfit: jumper 54 66 58, trousers 58 54 52, shoes 60 54 50
+flat: coat, hood
+
+# dink: a man, twenties, Libyan; hood up to his ears, asleep on his feet (invented)
+body: 1.70 m, build stocky, man
+skin: 186 136 98 | hair: crop, 32 26 24
+eyes: 52 38 30
+outfit: jumper 104 108 118, trousers 58 54 52, shoes 60 54 50
+flat: hoodie

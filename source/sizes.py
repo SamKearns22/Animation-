@@ -28,6 +28,9 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'takeaway cup': (0.09, 0.15), 'can': (0.066, 0.115), 'pen pot': (0.08, 0.1), 'desk plant': (0.15, 0.25),
     'phone': (0.072, 0.15), 'laptop open': (0.33, 0.23), 'monitor': (0.55, 0.36), 'keyboard': (0.44, 0.03),
     'lanyard card': (0.054, 0.086), 'playing card': (0.063, 0.088), 'poker chip': (0.039, 0.0033), 'small handbag': (0.25, 0.18), 'briefcase': (0.42, 0.32),
+    # The Patriots 2 again (24 Dec): a UK 440 ml can 6.6 x 15 cm; a no. 6 foil tray 20 x 14.5 x 5 cm; a UK single bed 0.92 x 1.9 m; an emergency trolley 2.05 x 0.7 m, mattress at 80 cm
+    'curry tub': (0.2, 0.05), 'sauce pot': (0.07, 0.035), 'lager can': (0.066, 0.15), 'single bed': (0.96, 0.86), 'cardboard box': (0.45, 0.32), 'hospital trolley': (0.7, 1.12), 'patient monitor': (0.34, 0.28),
+    'drip stand': (0.5, 1.95), 'lifeboat': (13.6, 6.2), 'dinghy': (7.6, 0.9), 'hospital double doors': (1.8, 2.12),
     'desk': (1.4, 0.74), 'desk depth': (0.75, 0.74), 'office chair': (0.6, 1.0), 'wooden armchair': (0.63, 0.76), 'news desk': (5.4, 0.8), 'meeting table': (2.4, 0.74),
     'door': (0.84, 2.04), 'double doorway': (1.6, 2.1), 'lift door opening': (1.0, 2.1), 'lift surround': (1.4, 2.4),
     'window pane': (1.2, 1.5), 'ceiling height office': (3.0, 2.7), 'light switch': (0.086, 0.086), 'exit sign': (0.36, 0.13),
