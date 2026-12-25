@@ -445,7 +445,7 @@ def _skin(G):
     return B.face_of(G['s']).P['col']['skin']
 
 
-ACCUSE = 3                                                       # how 'accuse' is drawn: 3 the finger aimed off to one side of us. Not for use: 1 straight out at us (with one finger only, a ring on a ball), 2 the finger straight up (rude beside an angry face)
+ACCUSE = 1                                                       # how 'accuse' is drawn: 1 straight out at us (Sam's own choice, 25 Dec), 3 the finger aimed off to one side of us. Not for use: 2, the finger straight up (rude beside an angry face)
 
 
 def point_hand(S, H, d, R, sk, up=None):
@@ -462,13 +462,14 @@ def point_hand(S, H, d, R, sk, up=None):
     S.line(at((1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2]), .8)                    # (Sam, 25 Dec: "I only want to see the pointing finger")
 
 
+TIP_AT, TIP_R = (.16, .62), .46                                   # the fingertip coming at us: where on the hand (towards his middle, up) and how big, in hands
+
+
 def point_at_us(S, H, R, sk, o):
-    """The same hand pointing straight out of the picture: the fingertip end on, the thumb along the top beside it, the three others curled below (Kitchener, Uncle Sam). o: which way his middle is."""
-    at = lambda p: H + np.asarray(p, float) * [o, 1] * R                    # noqa: E731
+    """The hand pointing straight out of the picture: our circle, and one finger seen end on, a second circle in front of it (Sam, 25 Dec: "Single finger as a circle pointing towards camera").
+    Nothing else on it. It breaks the hand's top edge, so it stands in front of it: wholly inside, it was a ring on a ball. o: which way his middle is."""
     S.shape(S.disc(H, R), sk)
-    a, b = at([(-.34, .52)])[0], at([(.10, .06)])[0]                            # from the knuckle to the tip: it comes a long way out at us, so it widens
-    S.shape(S.tube(np.linspace(a, b, 14), np.linspace(.26, .40, 14) * R, start=True) & S.disc(H, R * .995), sk, .8, hide=S.disc(a, .37 * R))
-    S.shape(S.disc(b, .42 * R), sk)                                            # the fingertip, nearest of all, so biggest
+    S.shape(S.disc(H + np.array([TIP_AT[0] * o, TIP_AT[1]]) * R, TIP_R * R), sk)
 
 
 def finger(S, G, sd):
