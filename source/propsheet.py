@@ -395,6 +395,7 @@ _PROPCELL = re.compile(r'^\W*(NEW|KNOWN) prop\b')
 _KNOWNPROP = re.compile(r'^\W*KNOWN prop\b')
 _DOTTED = re.compile(r'\b([A-Za-z_]\w*\.[A-Za-z_]\w*)\b')
 _SAMSAID = re.compile(r'Sam\b[^:";]*:\s*["\u201c]([^"\u201d]+)["\u201d]')
+_METRES = re.compile(r'^\s*(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*m\b', re.I)        # as film_plan puts it in (proprows): the size it came out at, 1x within what real things vary by (sizes.TOL)
 _TIMES = re.compile(r'^\s*(\d+(?:\.\d+)?)\s*x\b', re.I)
 _SETTING = re.compile(r'^\s*(\w+)\.(\w+)\s*(?:\[\s*[\'"]?(\w+)[\'"]?\s*\])?\s*$')
 
@@ -446,8 +447,13 @@ def parse_size(film, cell):
     if len(parts) < 2:
         out['err'] = 'its real size and the size it is drawn at ("KIND; MODULE.SETTING" or "KIND; 1x")'
         return out
-    out['kind'], out['real'] = parts[0], sizes.SIZES.get(parts[0])
+    out['kind'], out['real'] = parts[0], __import__('proprows').real(parts[0])
     drawn = re.sub(r'^drawn at\s*:?\s*', '', parts[1], flags=re.I)
+    m = _METRES.match(drawn)
+    if m and out['real']:
+        k = max(map(float, m.groups())) / max(out['real'])
+        out['times'] = 1. if abs(k - 1) <= sizes.TOL else round(k, 2)
+        return out
     t, s = _TIMES.match(drawn), _SETTING.match(drawn)
     try:
         out['times'] = float(t.group(1)) if t else _setting(film, *s.groups()) if s else None

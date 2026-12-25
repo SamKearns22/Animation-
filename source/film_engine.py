@@ -103,7 +103,7 @@ def _reached(names):
 
 # Called while a film is drawn and never put a dot on it (they read, check or keep records). A plan film's fingerprint stops at them.
 DRAWS_NOTHING = {'film_engine', 'cover', 'audit', 'clipcheck', 'blocks_look', 'humancheck', 'fixtrace', 'phonelook', 'propsheet', 'placed', 'preflight', 'world', 'clipstamp', 'toolhealth',
-                 'waivers', 'report', 'facesize', 'rough', 'staging'}
+                 'waivers', 'report', 'facesize', 'rough', 'staging', 'proprows'}
 
 
 def _code_print(roots=None):

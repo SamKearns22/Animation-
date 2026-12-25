@@ -118,3 +118,6 @@ blue fascia: references/places/christmas-preach/shop-01-till-counter-schelle-ret
 ball cage: references/places/christmas-preach/shop-04-bikes-aisle-swindon-adver.jpg
 counter notice: references/christmas-preach/shop-notice-target-2021.jpg
 picture band: references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg
+
+# Christmas Preach, the drive (source/arceus.py): Sam's own pictures
+arceus: references/christmas-preach/sam-4-arceus-design.jpg; references/christmas-preach/sam-5-arceus-leaping.jpg

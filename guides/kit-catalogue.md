@@ -86,6 +86,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | what | file | notes |
 |---|---|---|
 | **A new prop, from its own photo,** drawn alone from every camera beside it | `source/propsheet.py`, `references/props.txt` | refuses a new kind with no photo; real sizes: `source/sizes.py` |
+| **Everything a film draws, put in its list by itself,** its own drawings too | `source/proprows.py` | runs with any film made from its words; `CANNOT TELL`: say what the thing is in its row; `python3 source/proprows.py FILM` only looks |
 | **Clothes beside a real photo** | `source/garmentcheck.py`, `references/garments/` | rule 104 |
 | Fire, smoke, steam, dust, splashes, flying pieces, a torn hole | `source/fxsprites.py` | flat, lumpy, never stars |
 | One soft light from anything that glows | `source/kit.py` (`glow`) | |

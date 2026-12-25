@@ -297,31 +297,34 @@ def acts(F):
 
 
 # -------------------------------------------------------- real sizes, and words on a phone
-REAL = dict(bailer='cut 2L bottle', mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase', hammer='mjolnir', shield='round shield')
+# (proprows puts each of these things in the film's own list, notes/FILM.md)
+REAL = dict(bailer='cut 2L bottle', mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase, end on', hammer='mjolnir', shield='round shield')
 OUTDOORS = {'terrace', 'shop row', 'street tree', 'rug', 'sunlight', 'pot plant'}             # made as wide as the place asks
 READ = 24                       # dots (of the picture's 1080 across) a letter must be tall to be read on a phone: 9 points, about 1.4 mm
 
 
-def held_size(F, kind):
-    """(wide, tall) in metres of a held thing as it is drawn, front on."""
-    if ('size', kind) not in F.kept:
+def held_true(F, kind):
+    """(wide, tall) of a held thing by its own length and breadth, however it is tilted in the hand, the longer side where its real size has it."""
+    if ('true', kind) not in F.kept:
         import blocks_people as P
         import blocks_poses as PO
+        import sizes
         w = next(iter(F.cast))
         G = dict(P.laid(w, PO.stand(w)), k=1.)
         G['handR'] = np.zeros(2)
         S = P.FL.Sheet((500, 700), (0, 0), 700., ss=1, bg=(1, 2, 3))
         P.FL.HELD[kind](S, G, 'R', dict(kind=kind, free=True))
-        ys, xs = np.nonzero((S.im != S.im[0, 0]).any(-1))
-        F.kept[('size', kind)] = (np.ptp(xs) + 1) / 700. - .004, (np.ptp(ys) + 1) / 700. - .004
-    return F.kept[('size', kind)]
+        a, b = sorted(v / 700. - .004 for v in cv2.minAreaRect(np.argwhere((S.im != S.im[0, 0]).any(-1)).astype(np.float32))[1])
+        r = sizes.SIZES.get(REAL.get(kind, kind), (0, 1))
+        F.kept[('true', kind)] = (b, a) if r[0] > r[1] else (a, b)
+    return F.kept[('true', kind)]
 
 
 def sized(F):
     """[(name, a real thing's kind in sizes.SIZES, wide, tall, None)]: PROP_SIZES, filled by the plan itself."""
     out = []
     for kind in dict.fromkeys(v['kind'] for w in F.cast for k in F.K[w]['holds'] for v in k['held'].values()):
-        a, b = held_size(F, kind)
+        a, b = held_true(F, kind)
         out.append((f'the {kind} held', REAL.get(kind, kind), a, b, None))
     import sizes
     seen = set()
@@ -341,9 +344,12 @@ def sized(F):
 
 
 def size_faults(F):
+    import proprows
     import sizes
-    out = []
+    out, his = [], proprows.agreed(F.name)
     for name, kind, a, b, _ in sized(F):
+        if name in his:                                          # Sam chose that size: his words are in its row of the film's list
+            continue
         if isinstance(kind, tuple):
             for got, want, way in ((a, kind[0], 'wide'), (b, kind[1], 'tall')):
                 if not 1 - sizes.TOL <= got / want <= 1 + sizes.TOL:

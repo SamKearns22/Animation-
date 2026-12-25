@@ -52,6 +52,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
 HOW  Film(name) .. the text read (parse) and timed (when) | state(t) .. everything that is on the drawing at t: camera, people, each one's frame | paint(state) .. the picture, through places.paint_with, so sets,
   people and things go far to near by their metres; the ONE place people are drawn (blocks_people.draw), so what the clipping tools build there reaches every film | key(t) .. a fingerprint of what is on that drawing
   (film_engine keeps a drawing until ITS fingerprint changes: a changed line of the plan redraws only the drawings it changes) | faults() .. what cannot be drawn as written | film(g, name) .. a film module's names
+  THE FILM'S LIST .. every thing drawn (held, sat on, of the set, laid in by extra) gets its row in notes/FILM.md "Plan extras", with its real size, by itself (proprows): `DONE FOR YOU`, or `CANNOT TELL` what it is
   EXTRA .. a film may add extra(t) -> [(metres from the camera, draw(img), anything that tells one drawing from the next)] for what the plan has no words for yet (a fight, a crowd, a car)
 """
 import hashlib
@@ -1865,6 +1866,12 @@ def tell(F):
     return PH.words(F) + ['CANNOT: ' + q for q in F.faults()]
 
 
+def listed(g):
+    """Everything the film draws has its row in the film's list, with its real size: put in by itself (proprows), and said."""
+    import proprows
+    return proprows.settle(g['FROM_PLAN'], g)
+
+
 def main(g, a=None):
     """cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp]"""
     import audiokit as MA
@@ -1876,13 +1883,13 @@ def main(g, a=None):
         g['cast_sheet'](a[1])
     elif a[0] == 'stills':
         B.SS = 1
-        print('\n'.join(tell(g['FROM_PLAN'])))
+        print('\n'.join(tell(g['FROM_PLAN']) + listed(g)))
         os.makedirs(a[1], exist_ok=True)
         for x in a[2:]:
             g['frame_image'](float(x)).convert('RGB').save(os.path.join(a[1], f't{x}.jpg'), quality=88)
     elif a[0] == 'check':
         B.SS = 1
-        print('\n'.join(PH.words(g['FROM_PLAN'])))
+        print('\n'.join(PH.words(g['FROM_PLAN']) + listed(g)))
         g['checks']()
         f = g['audits']()
         import audit
@@ -1890,7 +1897,7 @@ def main(g, a=None):
         print('\n'.join(['AUDIT: ' + x for x in f]) or 'audit: clean')
     elif a[0] == 'final':
         small = '--small' in a
-        print('\n'.join(tell(g['FROM_PLAN'])))
+        print('\n'.join(tell(g['FROM_PLAN']) + listed(g)))
         g['SUBS_IN_PICTURE'] = '--span' in a                       # rule 70: a whole render goes on to finish.py
         g['FROM_PLAN'].rendering = '--span' not in a
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
@@ -1936,6 +1943,10 @@ if __name__ == '__main__':
         else:
             F = Film(a[1])
             print('\n'.join(tell(F)) or 'nothing wrong in the plan')
+            own = os.path.join(HERE, F.name.replace('-', '_') + '.py')
+            if os.path.exists(own):                                                                  # its things in the film's list; the film's own file is only read when it draws something itself
+                more = re.search(r'^def extra\(', open(own, encoding='utf-8').read(), re.M)
+                print('\n'.join(listed(vars(__import__(own.rsplit(os.sep, 1)[1][:-3])) if more else dict(FROM_PLAN=F))))
             print('\n'.join('WORDS (look, not a fault): ' + q for q in PH.readable(F)))
             print('\n'.join('FACES (look, not a fault): ' + q for q in F.sizes()))
     except Bad as e:
