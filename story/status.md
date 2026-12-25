@@ -10,6 +10,8 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Jobs under way
 
+- **The new people look 3D to him** (Sam, 24 Dec: "Those people are clearly 3D models and not our house 2D flat style"; 25 Dec: "Do the two"): STARTED 25 Dec, its own chat; session_01J1JB7VssCrMP9DQFq4Ji1J; do not open it again. notes/look-3d-job.md.
+- **A prop drawn with no row in the film's list** (Sam, 25 Dec: "Do the two"): STARTED 25 Dec, its own chat; session_01J1JB7WuKYLkH12TBLYyN2X; do not open it again. notes/prop-rows-job.md.
 - **A flat person turned a little towards us** (Sam, 25 Dec: "everyone turned slightly inwards rather than all pointing to the side"): STARTED 25 Dec, its own chat; do not open it again. notes/turned-in-job.md.
 - **Christmas Preach's King, clothes and places** (Sam's Y, 25 Dec): two chats STARTED 25 Dec; do not open them again. notes/christmas-preach-king.md, notes/christmas-preach-places.md.
 - **Arceus practice clip** (Sam's Y, 25 Dec, for Christmas Preach): STARTED 25 Dec, its own chat; do not open it again. The creature, three people on ropes, one pulled into a black hole, in grey. notes/arceus-practice-job.md.
@@ -19,8 +21,8 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
-- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). Still open, waiting until Sam names it: the new people looking 3D to him.
+- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). The new people looking 3D to him: started 25 Dec, notes/look-3d-job.md.
 
 ## Waiting for Sam to say go
 
-- **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
+- Nothing: both went on 25 Dec ("Do the two").
