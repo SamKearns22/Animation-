@@ -747,12 +747,14 @@ class Draw:
 
     # ---------------------------------------------------------------------------------------- the picture
     def run(self):
+        import blocks_beard as BD
+        self.P = BD.lips(self.P)
         P = self.P
         self.im = np.zeros((self.H, self.W, 4), np.float32)
         self.im[..., :3] = INK
         if self.bg is not None:
             self.im[...] = (*self.bg, 255)
-        self.solids()
+        self.solids(); BD.front_shape(self)                        # a beard is hair (blocks_beard; Sam's Y, 24 Dec)
         c = P['col']
         lw = P.get('lw', 2.6)
         # flat fills with ink, back to front; each lies under those after it, so no gap shows
@@ -777,7 +779,11 @@ class Draw:
             self.poly(self.F.on_skin(smooth(sh['p'], 60, True)), sh.get('c', c['shade']), face if sh.get('over') else skin, a=sh.get('a', 1), soft=sh.get('soft', 0))
         if self.F.knit:
             self.wool(hair)
+        if self.on:
+            BD.front(self, skin, face)
         self.features(skin, face)
+        if self.on:
+            BD.front_over(self, face)
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
@@ -820,6 +826,8 @@ class Draw:
             self.stroke(self.hole, 9.5, self.F.knit['c'], (1, 1), tol=20); self.stroke(self.hole, 3.2, INK, (1, 1), tol=20)
         else:
             self.nose_edge(skin, lw)
+        if self.on:
+            BD.front_join(self, lw)
         for st in P.get('wisps', []):
             for sd in ((-1, 1) if st.get('side') else (0,)):
                 X = self.F.on_hair(smooth(st['p'], 40), 0, sd)
