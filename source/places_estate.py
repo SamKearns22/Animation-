@@ -3,7 +3,7 @@
 Every piece is flat, at its real size, on one plan in metres, true from any camera (the Fr of places_furniture.py does the shapes).
 
 INDOORS (use with `dressed room`, style grand)
-  carved mantel: at X 0, depth WALL   a white carved marble chimneypiece, fluted jambs, medallions; the fire is lit and moves; `garland 1`: greenery, lights that twinkle, red flowers, a dark bust
+  carved mantel: at X 0, depth WALL   a white carved marble chimneypiece, fluted jambs, medallions; the fire is lit and moves; `garland 1`: greenery, lights that twinkle, red flowers, a dark urn
   lit tree: at X 0, depth D           a full natural fir with warm white lights (each on its own slow, uneven twinkle), red and gold baubles, a star; `star 0`: none
   hall painting: at X Z, depth WALL   an old dark landscape in a deep gilt frame
   hall doorway: at X 0, depth WALL    a tall cream door case, open on a dim room
@@ -46,7 +46,7 @@ def night(c, k):
         return c
     r, g, b = c[:3]
     y = .3 * r + .59 * g + .11 * b
-    return mix((r, g, b), (4 + .13 * r + .12 * y, 10 + .15 * g + .17 * y, 40 + .2 * b + .28 * y), min(1., k))
+    return mix((r, g, b), (4 + .12 * r + .1 * y, 9 + .14 * g + .14 * y, 36 + .19 * b + .25 * y), min(1., k))
 
 
 def nightfall(img, dark):
@@ -56,7 +56,7 @@ def nightfall(img, dark):
         return img
     a = np.asarray(img.convert('RGBA')).astype(np.float32)
     y = a[..., :3] @ np.float32([.3, .59, .11])
-    to = np.stack([4 + .13 * a[..., 0] + .12 * y, 10 + .15 * a[..., 1] + .17 * y, 40 + .2 * a[..., 2] + .28 * y], -1)
+    to = np.stack([4 + .12 * a[..., 0] + .1 * y, 9 + .14 * a[..., 1] + .14 * y, 36 + .19 * a[..., 2] + .25 * y], -1)
     a[..., :3] += (to - a[..., :3]) * min(1., dark)
     return Image.fromarray(a.round().clip(0, 255).astype(np.uint8), 'RGBA').convert(img.mode)
 
@@ -97,13 +97,15 @@ class Yard:
     def at(self, x, z, d, side, up):
         return (x + side * self.r[0], z + up, d + side * self.r[1])
 
-    def pull(self, q, root, k=.3):
+    def pull(self, q, root, k=.5):
         """Where point q of a plant rooted at `root` is when it leans: the further from its root, the further it goes."""
         L = self.s['lean']
         if L <= 0:
             return q
         t = self.s['to']
-        v = (t[0] - root[0], t[1] - root[1], t[2] - root[2])
+        v = [t[0] - root[0], t[1] - root[1], t[2] - root[2]]
+        away = (v[0] * self.pc._f[0] + v[2] * self.pc._f[1]) * .7                             # a lean straight at the lens cannot be seen: most of it is shown across the picture
+        v = [v[0] - away * self.pc._f[0], v[1], v[2] - away * self.pc._f[1]]
         n = math.sqrt(sum(c * c for c in v)) or 1.
         h = math.dist(q, root)
         m = L * k * h * min(1.6, .55 + .5 * h)
@@ -119,7 +121,7 @@ class Yard:
             self.p.line([self.pc.P(*q) for q in pts], col, lw)
 
     # ---------------------------------------------------------------------------------------- leaves
-    def bush(self, x, z, d, rs, ru, cols, seed, root=None, k=.3, leaves=1., bumps=9, dome=False, line=INK):
+    def bush(self, x, z, d, rs, ru, cols, seed, root=None, k=.5, leaves=1., bumps=9, dome=False, line=INK):
         """A leafy mass: one lumpy outline, then small hard-edged leaves in two more greens. rs, ru: half its width and its height either side of z."""
         rnd = random.Random(seed * 97 + 5)
         root = root or (x, z - ru, d)
@@ -256,19 +258,19 @@ def _fire(F, at, w, h, t):
     """A log fire in an iron basket: flat tongues in three colours, each growing and sinking on its own slow, uneven clock."""
     for k, (s0, s1, y, col) in enumerate(((-.42, .30, .10, (96, 62, 44)), (-.26, .44, .15, (76, 48, 36)), (-.36, .36, .21, (112, 72, 48)))):
         F.poly([at(s0 * w, y - .035), at(s1 * w, y - .02), at(s1 * w + .02, y + .02), at(s1 * w, y + .05), at(s0 * w, y + .035), at(s0 * w - .02, y)], col, INK, DT)
-    for tone, (col, k, n) in enumerate((((214, 78, 28), 1., 7), ((246, 148, 38), .72, 6), ((255, 222, 120), .42, 5))):
+    for tone, (col, k, n) in enumerate((((214, 78, 28), 1., 5), ((246, 148, 38), .7, 4), ((255, 222, 120), .42, 3))):
         r = random.Random(40 + tone)
         top = []
         for i in range(n):
             s = (-.40 + .80 * (i + .5) / n) * w * (1 - .16 * tone)
-            a, b, f = r.uniform(1.3, 2.3), r.uniform(2.7, 4.6), r.uniform(0, 6)
-            v = .62 + .24 * math.sin(2 * math.pi * t / a + f) + .16 * math.sin(2 * math.pi * t / b + 2 * f)
+            a, b, f = r.uniform(1.9, 3.1), r.uniform(3.7, 6.1), r.uniform(0, 6)
+            v = .66 + .2 * math.sin(2 * math.pi * t / a + f) + .16 * math.sin(2 * math.pi * t / b + 2 * f)
             tall = h * k * v * (1 - 1.5 * (s / w) ** 2) * r.uniform(.8, 1.1)
             wide = .5 * .80 * w / n * (1 - .16 * tone)
             sway = .025 * math.sin(2 * math.pi * t / b + f)
             bend = (1 if i % 2 else -1) * wide * .5
-            top += [(s - wide, .13 + .3 * tall), (s - wide * .74 + sway * .3, .13 + .5 * tall), (s - wide * .3 + bend + sway * .7, .13 + .8 * tall), (s + bend * 1.7 + sway, .13 + tall),
-                    (s + wide * .3 + bend * .8 + sway * .7, .13 + .78 * tall), (s + wide * .66 + sway * .3, .13 + .5 * tall)]
+            top += [(s - wide, .13 + .3 * tall), (s - wide * .74 + sway * .3, .13 + .5 * tall), (s - wide * .42 + bend * .8 + sway * .7, .13 + .78 * tall), (s + bend * 1.2 + sway, .13 + tall),
+                    (s + wide * .42 + bend * .6 + sway * .7, .13 + .74 * tall), (s + wide * .66 + sway * .3, .13 + .5 * tall)]
         from ink import open_curve
         F.poly([at(-.42 * w * (1 - .16 * tone), .13)] + [at(*q) for q in open_curve([(-.42 * w * (1 - .16 * tone), .2)] + top + [(.42 * w * (1 - .16 * tone), .2)], 4)] + [at(.42 * w * (1 - .16 * tone), .13)], col, INK if tone == 0 else None, DT)
     iron = (44, 42, 46)
@@ -299,7 +301,7 @@ def _garland(F, W, z, v, t, seed=5):
     """Greenery along a mantel shelf, W either side of its middle: it hangs over the edge, thicker at its ends; red flowers, orange berries, warm lights."""
     r = random.Random(seed)
     G = _Wall(F, v)
-    n = int(W / .045)
+    n = int(W / .03)
     for layer in range(2):
         for i in range(n):
             s = -W + 2 * W * (i + .5) / n + r.uniform(-.03, .03)
@@ -323,22 +325,21 @@ def _garland(F, W, z, v, t, seed=5):
             bulb(F.p, F.pc.P(x, zz, d), F.pc.L.ppm(F.pc.cam_d(x, d)) / F.pc.k, _twinkle(t, i, 8))
 
 
-def _bust(F, u, v, z, h):
-    """A dark bronze head and shoulders on a turned foot (nobody in particular)."""
-    c = (62, 52, 46)
+def _urn(F, u, v, z, h):
+    """A dark bronze urn with a lid and two handles, on a square foot (the dark shape on sam-1's mantel)."""
+    c = (66, 56, 50)
     at = lambda s, y: (u + s * h, v, z + y * h)                                               # noqa: E731
-    F.poly([at(-.13, 0), at(.13, 0), at(.1, .05), at(.05, .09), at(.05, .16), at(-.05, .16), at(-.05, .09), at(-.1, .05)], dk(c, .8), INK, DT)
-    F.poly([at(-.06, .15), at(.06, .15), at(.2, .28), at(.28, .42), at(.2, .5), at(.07, .54), at(-.07, .54), at(-.2, .5), at(-.28, .42), at(-.2, .28)], c, INK, DT)
-    F.poly([at(-.06, .5), at(.06, .5), at(.06, .62), at(-.06, .62)], c, None)
-    F.poly([at(.125 * math.cos(k) * (1 - .12 * (math.sin(k) < 0)), .77 + (.17 if math.sin(k) > 0 else .19) * math.sin(k)) for k in np.linspace(0, 6.283, 30)], c, INK, DT)
-    F.poly([at(.14 * math.cos(k), .8 + (.17 + .015 * math.sin(9 * k)) * math.sin(k)) for k in np.linspace(.12, 3.02, 20)] + [at(-.09, .86), at(0, .89), at(.09, .86)], dk(c, .72), INK, .9)
-    F.line([at(-.2, .4), at(0, .24), at(.2, .4)], dk(c, .6), .9)
-    F.poly([at(-.01, .82), at(.02, .73), at(-.03, .73)], lt(c, .16), dk(c, .5), .9)
     for q in (-1, 1):
-        F.line([at(q * .03, .83), at(q * .09, .82)], dk(c, .45), 1.6)
-        F.line([at(q * .035, .795), at(q * .08, .795)], lt(c, .2), 1.4)
-    F.line([at(-.045, .665), at(.04, .665)], dk(c, .45), 1.4)
-    F.poly([at(-.07, .56), at(.07, .56), at(.14, .45), at(0, .33), at(-.14, .45)], lt(c, .08), dk(c, .5), .9)
+        ring = [at(q * (.2 + .13 * math.sin(k)), .62 + .13 * math.cos(k)) for k in np.linspace(.1, math.pi - .1, 12)]
+        F.line(ring, INK, 5.4)
+        F.line(ring, c, 3.4)
+    F.poly([at(-.15, 0), at(.15, 0), at(.15, .07), at(-.15, .07)], dk(c, .8), INK, DT)
+    half = ((.1, .07), (.05, .13), (.045, .2), (.09, .26), (.17, .36), (.22, .5), (.22, .62), (.17, .72), (.19, .77))
+    F.poly([at(s, y) for s, y in half] + [at(-s, y) for s, y in reversed(half)], c, INK, DT)
+    F.poly([at(.2, .77), at(.2, .8), at(.13, .86), at(.05, .9), at(.05, .93), at(0, 1.), at(-.05, .93), at(-.05, .9), at(-.13, .86), at(-.2, .8), at(-.2, .77)], lt(c, .08), INK, DT)
+    F.poly([at(-.222, .52), at(.222, .52), at(.222, .59), at(-.222, .59)], (150, 116, 62), INK, .9)
+    for i in range(5):
+        F.line([at(-.1 + .05 * i, .29), at(-.16 + .08 * i, .5)], dk(c, .62), .9)
 
 
 @piece('carved mantel', (1.95, .32, 1.36), {'garland': 'n', 'marble': 'c', 'lit': 'n'}, {'garland': 1, 'marble': MARBLE, 'lit': 1}, wall=True)
@@ -388,7 +389,7 @@ def carved_mantel(p, img, cam, a, t):
     F.box((-w - .015, w + .015, -F.d - .02, 0, h - .028, h), M)
     if a['garland']:
         F.drum(-w * .86, -F.d * .55, h, h + .13, .05, .07, (240, 236, 226))                       # the white pot the red flowers stand in
-        _bust(F, -w * .4, -F.d * .4, h, .62)
+        _urn(F, -w * .4, -F.d * .4, h, .56)
         _garland(F, w * .98, h, -F.d - .02, t)
 
 
@@ -420,8 +421,8 @@ def hall_painting(p, img, cam, a, t):
     F.poly([at(.34, 0), at(.62, 0), at(.56, .2), at(.7, .34), at(.63, .35), at(.44, .2)], (146, 150, 136), INK, .9)
     for cx, cy, q in ((.2, .68, .17), (.4, .55, .1), (.88, .62, .15)):
         F.poly([at(cx - .016, .16), at(cx + .02, .16), at(cx + .012, cy), at(cx - .006, cy)], (56, 42, 32), INK, .9)
-        for e in (-1, 1):
-            F.poly([at(cx, cy - q * 1.2), at(cx + e * q * .5, cy - q * .5), at(cx + e * q * .52, cy - q * .42), at(cx, cy - q * 1.05)], (56, 42, 32), None)
+        for k in (-1, 1):
+            F.poly([at(cx, cy - q * 1.2), at(cx + k * q * .5, cy - q * .5), at(cx + k * q * .52, cy - q * .42), at(cx, cy - q * 1.05)], (56, 42, 32), None)
         ph = r.uniform(0, 6)
         F.poly([at(cx + q * (1 + .1 * abs(math.sin(3.5 * k + ph))) * math.cos(k), cy + q * 1.1 * (1 + .12 * abs(math.sin(4 * k + ph))) * math.sin(k)) for k in np.linspace(0, 6.283, 48)], (54, 62, 40), INK, .9)
         F.poly([at(cx - .03 + q * .55 * math.cos(k), cy + .06 + q * .5 * math.sin(k)) for k in np.linspace(0, 6.283, 20)], (76, 82, 50), None)
@@ -598,7 +599,7 @@ def _wreath(F, Y, pivot, drop, R, seed):
         to = Y.s['to']
         v = np.array([to[0] - x, to[2] - d, to[1] - z])
         s, c = F.fw
-        u = np.array([v[0] * F.rt[0] + v[1] * F.rt[1], v[0] * s + v[1] * c, v[2]])
+        u = np.array([v[0] * F.rt[0] + v[1] * F.rt[1], .3 * (v[0] * s + v[1] * c), v[2]])       # (shown across the door, not straight at the lens, where the ring would be edge on)
         u /= np.linalg.norm(u)
     dirn = down * (1 - .92 * L) + u * L * 1.25
     dirn /= np.linalg.norm(dirn)
@@ -717,6 +718,8 @@ def highgrove_front(p, img, cam, a, t):
         pts, q = [(s, z)], ang
         for _ in range(max(3, int(L / .24))):
             q += r.uniform(-.38, .38) + .06 * (math.pi / 2 - q)
+            if s + .24 * math.cos(q) > D - 1.5 and z < 4.3:                                      # trained clear of the doorway
+                q = math.pi - q if math.cos(q) > 0 else q
             s, z = s + .24 * math.cos(q), z + .24 * math.sin(q)
             pts.append((s, z))
         root = wd(*pts[0])
@@ -772,7 +775,7 @@ def box_ball_pot(p, img, cam, a, t):
         Y.poly([Y.at(*P, .03 * math.cos(k), .03 * math.sin(k)) for k in np.linspace(0, 6.283, 12)], lt(c, .2), INK, .9)
     H = F.h - .72 * q
     g = ((50, 82, 44), (68, 104, 52), (92, 126, 62))
-    Y.bush(x, z + .72 * q + H * .24, d, F.w * .485, H * .74, g, 3 + int(a.get('seed', 0)), root=(x, z + .6 * q, d), k=.34, leaves=1.5, bumps=14, dome=True)
+    Y.bush(x, z + .72 * q + H * .24, d, F.w * .485, H * .74, g, 3 + int(a.get('seed', 0)), root=(x, z + .6 * q, d), k=.5, leaves=1.5, bumps=14, dome=True)
 
 
 @piece('shrub bed', (3., 1.2, 1.4), {'sort': 's'}, {'sort': 'mixed'})
@@ -794,4 +797,4 @@ def shrub_bed(p, img, cam, a, t):
             s = (-.5 + (i + .5) / n) * w + r.uniform(-.08, .08)
             hh = tall * r.uniform(.78, 1.08)
             X, _, D = F.W(s, back * F.d, 0)
-            Y.bush(X, z + hh * .46, D, w / n * r.uniform(.6, .78), hh * .54, cols[(i + int(a.get('seed', 0))) % len(cols)], r.randrange(9999), root=(X, z, D), k=.3, leaves=.8, bumps=r.choice((7, 9, 11)))
+            Y.bush(X, z + hh * .46, D, w / n * r.uniform(.6, .78), hh * .54, cols[(i + int(a.get('seed', 0))) % len(cols)], r.randrange(9999), root=(X, z, D), k=.55, leaves=.8, bumps=r.choice((7, 9, 11)))
