@@ -524,3 +524,5 @@ import places_chamber    # noqa: E402,F401  (registers the House of Commons: the
 import places_boxroom   # noqa: E402,F401  (registers a box room at night: computer, curry tubs, cans, unmade bed, screen light; The Patriots 2 again, 24 Dec)
 import places_medical   # noqa: E402,F401  (registers the trolley, the hospital bay, swinging doors and the inside of an ambulance; The Patriots 2 again, 24 Dec)
 import places_sea       # noqa: E402,F401  (registers a rough grey sea, a low sky, a lifeboat and an inflatable; The Patriots 2 again, 24 Dec)
+import places_estate   # noqa: E402,F401  (registers Highgrove: its hall at Christmas, its front and the drive that can go dark; Christmas Preach, 25 Dec)
+import places_toyshop  # noqa: E402,F401  (registers a toy superstore: counter, till, tent sign, shelves of invented toys, queue rail; Christmas Preach, 25 Dec)

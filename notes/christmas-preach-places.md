@@ -17,6 +17,26 @@ One picture of each view to Sam in this chat, with grey stand-in people, the pap
 Yours: `story/christmas_preach-places.txt`, `source/places_*.py`, `references/places/christmas-preach/`, this page, your own catalogue rows. Not yours: people and clothes, the plan, the film's notes, `source/film_plan.py`, `source/blocks_haul.py`, `source/cosmic.py`. Merge the main line before each push; push small and often; message no other chat (rule 106).
 
 ## For the film
+All in `story/christmas_preach-places.txt`; pieces in `source/places_estate.py` (Highgrove) and `source/places_toyshop.py`. View names have spaces ("hall wide"): the kit now reads them. Marks are metres (across, away) on each place's plan; real heights.
+- **`hall wide`, `hall close`:** K at 0 1.5. His right hand (left of the picture) rests on the green chair's back: about -0.38 across, 1.45 away, 1.02 up. In `hall close` the tree shows left of his head, so it still twinkles in shot 6. Fire and lights move by themselves.
+- **`drive`** (measured for the Arceus practice's needs): the picture is 7 m wide where Arceus stands; from the King's edge to the right edge is 5.7 m, clear of bushes and pots. K at -1.47 4.5 (left, full length). Arceus 0.65 8.5. Servants F -1.9 8.2 | G 2.9 8.0 | H 2.45 9.8: nobody overlaps. The hole at 0.65 across, 4.6 up, 8.5 away is in the picture whole, with sky above. The white doors are at -1.2 across, 17 away: in the picture just left of Arceus, so the wreaths show.
+  - Going dark: `changes: the drive dark 0 to 1, from TIME by TIME`. Leaning: `changes: the drive lean 0 to 1, ...`; they lean to `lean to 0.65 4.6 8.5` (across, up, away), where the hole is. Heel marks: `grooves` is four numbers each (from across, away, to across, away), grown by `changes: the drive dug 0 0 0 to 1 1 1, ...`.
+  - People and Arceus do not go dark by themselves: put each one's own drawing through `places_estate.nightfall(tile, dark)`, or leave Arceus bright, which would make it glow against the blue.
+  - A drawing where dark or lean is changing takes about 4 s; otherwise the set is kept.
+- **`shop counter` (the pick):** C -0.7 1.5 | couple M -0.62 3.25, W -0.08 3.3 | K 0.92 3.75 | P 1.45 4.6 | Q 1.95 5.4 | R 2.35 6.2. The cashier has their back to us here, turned side on at best, and a head shake is drawn from the front only. `shop queue` shows the cashier's face: use C 0.18 1.5 there (between W and K, the sign in front of them). There the King is seen from behind. **The board has to choose which face matters more, or cut between the two.**
+- **The three parents behind (restless, Sam 25 Dec):** P, Q and R have at least .4 m of clear floor between them and to the rail, so they can shuffle .3 m.
+- **`shop side`:** same marks as the counter view; everyone small, the sign end on (its words cannot be read).
+- The sign stands at 0.36 across, 2.3 away, its top 1.36 up; the counter's top is 0.96 up.
+
+## What makes each place known, ticked beside the photos
+- Hall (sam-1): dark warm room; lit tree left with red, gold and white baubles; white carved mantel with fluted jambs and medallions; lit fire; garland with lights, orange berries, red flowers; dark urn; gilt-framed old landscape; cream door case behind him; patterned rug; green chair. Not made: the small dark red table at the photo's right edge (outside our tall frame).
+- Drive (sam-3, and the whole front from a 1986 photo): honey stone; white double door of six panels, brass knob; two wreaths with oranges on dark red ribbons; two steps; round columns and thin side windows; white sash windows in arched recesses; creeper; two clipped box balls in carved pots; grey-leaved shrubs; pale gravel; parapet and chimneys.
+- Shop (Smyths at Schelle and Swindon): royal blue counter with carrier bags in its open front; blue floor; red and yellow shelf edges with white tickets; dark board of packs behind the till; hanging signs; PAY HERE band; black till screen; chrome queue rail. No name, no logo, no real toy.
 
 ## Where it stands
 - 25 Dec: opened by the film's chat.
+- 25 Dec: all three places drawn, seven pictures sent to Sam (`references/places/christmas-preach/for-sam/`), waiting for his notes. Added by me and named to him: three lit windows when it goes dark; baubles and stars hung in the shop; GAMES, SOFT TOYS and PAY HERE signs.
+- 25 Dec: the drive's camera widened to the film chat's measurements (5.7 m clear for Arceus and the ropes); pictures 3 and 4 sent to Sam again. The film's chat said it is waiting for this job, so it gets one message (rule 106's exception).
+- Open with Sam: which shop view (1 behind the counter, my pick; 2 a cut between that and behind the queue; 3 behind the queue).
+- To do: after 3pm UK time on 25 Dec, look for pictures of the real 2026 speech's room and match ours; if they differ from sam-1, sam-1 wins.
+- Branches the start listed, none merged (not this film's files): claude/arceus-practice (its own chat merges it), claude/dumbsday-v2-beards, claude/dumbsday-v2-final, claude/patriots-2-new-chat5, claude/commons-build-9.

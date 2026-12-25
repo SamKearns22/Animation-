@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""MAP  The places kit's toy superstore (Christmas Preach, 25 Dec), drawn from photos of real ones (references/places/christmas-preach/shop-*): royal blue counters and floor, tall shelves with
+red and yellow edges and white price tickets, hanging signs. No shop's name or logo, no real toy: every toy and box is invented. Each piece at its real size, true from any camera
+(the Fr of places_furniture.py). The room itself is `dressed room` (blue lino, tiled ceiling with its lights).
+
+  toy shelves: at X 0, depth D, faces us, holds mixed | boxes | soft | cars | packs      a tall unit (wide 2.4, high 2.3), `shelves 6`; colour: its back; `seed` its own stock
+  shop counter: at X 0, depth D, faces away       the till counter (wide 3.4): its front is the customers' side, with carrier bags in open boxes; the staff side has shelves and drawers
+  shop till: at X Z, depth D                      a flat screen on an arm, a keyboard, a card reader; faces: who works it
+  tent sign: at X Z, depth D                      a card folded like a tent, the same words on both sides: `words POKÉMON / SOLD OUT` (/ starts a new line)
+  queue rail: at X 0, depth D, to X D             chrome posts with a blue belt between, from one point to another
+  hanging sign: at X Z, depth D, words GAMES      a red strip and a yellow hexagon on two wires, read from both sides
+  blue fascia: at X Z, depth WALL, wide 6, words PAY HERE      the blue band along a wall above the shelves
+  ball cage: at X 0, depth D                      a wire cage of bright balls
+
+Map: pictures on the boxes 35 | toys 95 | shelves 170 | counter 235 | till, sign 285 | rail, signs, cage 335
+"""
+import math
+import random
+
+import numpy as np
+
+from body import INK
+from places_furniture import DT, LW, WHITE, Fr, _words, lt, piece
+from setparts import dk, mix
+
+BLUE = (38, 62, 158)
+RED, YEL = (206, 44, 46), (250, 204, 48)
+BRIGHT = ((214, 60, 58), (248, 196, 56), (64, 134, 200), (96, 168, 92), (232, 120, 52), (150, 92, 176), (240, 140, 172), (60, 170, 170), (44, 60, 120))
+
+
+# ================================================================================================ pictures for the boxes
+def icon(F, at, what, x, y, q, r):
+    """A small flat picture on a box, about 2q across at (x, y) of the sheet `at` (metres)."""
+    P = lambda pts, c, lw=.8: F.poly([at(x + s * q, y + u * q) for s, u in pts], c, INK, lw)      # noqa: E731
+    O = lambda s, u, a, b, c, lw=.8, n=16: F.poly([at(x + (s + a * math.cos(k)) * q, y + (u + b * math.sin(k)) * q) for k in np.linspace(0, 6.283, n)], c, INK, lw)       # noqa: E731,E741
+    c1, c2 = r.sample(BRIGHT, 2)
+    if what == 'rocket':
+        P([(-.55, -.7), (-.25, -.2), (-.25, -.6)], RED)
+        P([(.55, -.7), (.25, -.2), (.25, -.6)], RED)
+        P([(-.28, -.6), (.28, -.6), (.3, .2), (0, .95), (-.3, .2)], (244, 242, 236))
+        O(0, .15, .15, .15, (90, 160, 210))
+        P([(-.16, -.6), (.16, -.6), (0, -1.)], YEL)
+    elif what == 'robot':
+        P([(-.5, -.8), (.5, -.8), (.5, .1), (-.5, .1)], c1)
+        P([(-.38, .16), (.38, .16), (.38, .74), (-.38, .74)], lt(c1, .3))
+        O(-.17, .48, .1, .1, YEL)
+        O(.17, .48, .1, .1, YEL)
+        P([(-.2, -.55), (.2, -.55), (.2, -.2), (-.2, -.2)], c2)
+    elif what == 'dino':
+        P([(-.95, -.3), (-.4, -.25), (-.2, .1), (.1, .3), (.25, .8), (.75, .8), (.85, .5), (.5, .4), (.5, .0), (.3, -.35), (.35, -.8), (.1, -.8), (0, -.45), (-.2, -.45), (-.25, -.8), (-.5, -.8), (-.45, -.5)], (96, 168, 92))
+        O(.52, .66, .06, .06, WHITE)
+    elif what == 'car':
+        P([(-.95, -.35), (.95, -.35), (.95, .05), (.5, .1), (.25, .5), (-.4, .5), (-.6, .1), (-.95, .05)], c1)
+        P([(-.42, .12), (.36, .12), (.16, .4), (-.32, .4)], (186, 214, 226))
+        O(-.5, -.35, .22, .22, (50, 50, 56))
+        O(.5, -.35, .22, .22, (50, 50, 56))
+    elif what == 'bear':
+        O(-.45, .5, .24, .24, (166, 112, 70))
+        O(.45, .5, .24, .24, (166, 112, 70))
+        O(0, 0, .72, .66, (186, 130, 84), n=22)
+        O(0, -.2, .3, .24, (232, 204, 166))
+        O(-.26, .14, .07, .08, INK)
+        O(.26, .14, .07, .08, INK)
+        O(0, -.1, .09, .06, INK)
+    elif what == 'flower':
+        for k in range(6):
+            O(.48 * math.cos(1.047 * k), .48 * math.sin(1.047 * k), .3, .3, c1)
+        O(0, 0, .28, .28, YEL)
+    elif what == 'castle':
+        P([(-.8, -.7), (.8, -.7), (.8, .3), (.5, .3), (.5, .1), (.2, .1), (.2, .3), (-.2, .3), (-.2, .1), (-.5, .1), (-.5, .3), (-.8, .3)], (240, 160, 186))
+        P([(-.9, .3), (-.4, .3), (-.65, .95)], (150, 92, 176))
+        P([(.9, .3), (.4, .3), (.65, .95)], (150, 92, 176))
+        O(0, -.45, .18, .28, (110, 60, 120))
+    elif what == 'bricks':
+        for s, u, c in ((-.45, -.45, RED), (.45, -.45, (64, 134, 200)), (0, .2, YEL)):
+            P([(s - .42, u - .3), (s + .42, u - .3), (s + .42, u + .25), (s - .42, u + .25)], c)
+            P([(s - .28, u + .25), (s - .06, u + .25), (s - .06, u + .4), (s - .28, u + .4)], c)
+            P([(s + .06, u + .25), (s + .28, u + .25), (s + .28, u + .4), (s + .06, u + .4)], c)
+    elif what == 'duck':
+        P([(-.9, .15), (-.7, -.45), (-.2, -.7), (.4, -.65), (.7, -.2), (.45, .1), (-.2, .05)], YEL)
+        O(.4, .35, .36, .36, YEL)
+        P([(.7, .4), (1.05, .28), (.72, .18)], (236, 130, 40))
+        O(.48, .45, .06, .06, INK)
+    else:                                                                                        # a ball with a band
+        O(0, 0, .75, .75, c1, n=22)
+        P([(-.73, -.16), (.73, -.16), (.73, .16), (-.73, .16)], c2)
+
+
+PICS = ('rocket', 'robot', 'dino', 'car', 'bear', 'flower', 'castle', 'bricks', 'duck', 'ball')
+
+
+def toy_box(F, u0, w, v0, d, z, h, r, dark=False):
+    """One boxed toy: its colour, a paler panel with a picture, a stripe across it, two lines where words would be."""
+    c, c2 = r.sample(BRIGHT, 2)
+    if dark:
+        c = r.choice(((36, 34, 44), (44, 40, 60), (30, 40, 52)))
+    b = (u0, u0 + w, v0, v0 + d, z, z + h)
+    F.box(b, c, DT, ('front', 'top', 'left', 'right'))
+    if not F.seen(b, 'front') or F.near((u0 + w / 2), v0, z) > 13.5:
+        return
+    at = F.on(b, 'front')
+    m = min(w, h) * .09
+    if w > 1.5 * h:                                                                              # a long box: the picture at one end, the stripe at the other
+        F.rect(at, m, w * .56, m, h - m, lt(c2, .62), .9)
+        icon(F, at, r.choice(PICS), w * .3, h * .5, min(w * .2, h * .36), r)
+        F.rect(at, w * .64, w - m, h * .52, h * .74, WHITE if dark else lt(c, .55), .8)
+        F.rect(at, w * .64, w * .86, h * .26, h * .38, c2, .8)
+    else:
+        F.rect(at, m, w - m, h * .12, h * .72, lt(c2, .62), .9)
+        icon(F, at, r.choice(PICS), w * .5, h * .42, min(w * .34, h * .25), r)
+        F.rect(at, w * .16, w * .84, h * .8, h * .91, WHITE if dark else lt(c, .55), .8)
+
+
+# ================================================================================================ soft toys, cars, packs
+def soft_toy(F, u, v, z, h, r):
+    """A soft toy sat on a shelf: bear, rabbit, cat, penguin or owl (nobody's own character)."""
+    what = r.choice(('bear', 'rabbit', 'cat', 'penguin', 'owl'))
+    c = r.choice(((178, 124, 80), (222, 196, 158), (238, 160, 186), (150, 130, 196), (120, 178, 196), (232, 230, 224), (112, 108, 116))) if what != 'penguin' else (52, 60, 82)
+    pale = lt(c, .5)
+    at = lambda s, y: (u + s * h, v, z + y * h)                                               # noqa: E731
+    O = lambda s, y, a, b, col, lw=DT, n=20: F.poly([at(s + a * math.cos(k), y + b * math.sin(k)) for k in np.linspace(0, 6.283, n)], col, INK, lw)       # noqa: E731,E741
+    for q in (-1, 1):
+        O(q * .24, .08, .13, .085, c)
+    O(0, .27, .25, .25, c)
+    O(0, .25, .15, .16, pale if what != 'penguin' else (244, 242, 236), .8)
+    for q in (-1, 1):
+        if what == 'rabbit':
+            O(q * .1, 1.0, .055, .19, c)
+        elif what in ('cat', 'owl'):
+            F.poly([at(q * .24, .72), at(q * .22, .97), at(q * .06, .86)], c, INK, DT)
+        elif what == 'bear':
+            O(q * .2, .86, .09, .09, c)
+        O(q * .26, .33, .07, .13, c)
+    O(0, .65, .27, .235, c)
+    if what in ('bear', 'rabbit', 'cat'):
+        O(0, .57, .12, .09, pale, .8)
+        O(0, .6, .035, .025, INK, .8, 10)
+    else:
+        F.poly([at(-.06, .62), at(.06, .62), at(0, .53)], (238, 150, 50), INK, .8)
+    for q in (-1, 1):
+        if what == 'owl':
+            O(q * .11, .7, .09, .09, WHITE, .8)
+        O(q * .11, .7, .03, .035, INK, .8, 10)
+
+
+@piece('toy shelves', (2.4, .5, 2.3), {'shelves': 'n', 'holds': 's', 'gone': 'nums'}, {'shelves': 6, 'holds': 'mixed', 'gone': ()})
+def toy_shelves(p, img, cam, a, t):
+    """A tall shop unit, every shelf stocked its own way, red and yellow shelf edges with white tickets. gone: shelves (from 1, the bottom) that stand empty."""
+    F = Fr(a, p)
+    w, d, h = F.w / 2, F.d / 2, F.h
+    c = a['colour'] or (48, 70, 150)
+    whole = (-w, w, -d, d, 0, h)
+    if not F.seen(whole, 'front'):
+        F.box(whole, c)
+        return
+    F.shadow(img, cam)
+    F.box((-w, w, d - .03, d, 0, h), dk(c, .8))
+    F.box((-w, w, -d, d, 0, .14), dk(c, .55))
+    n = int(a['shelves'])
+    gap = (h - .16) / n
+    r = random.Random(int(a.get('seed', 0)) * 17 + 3)
+    empty = {int(q) for q in a['gone']}
+    for q in (-1, 1):                                                                            # the two sides
+        if F.lens[0] * q < w:
+            F.poly([(q * w, -d, .14), (q * w, d - .03, .14), (q * w, d - .03, h), (q * w, -d, h)], dk(c, .72), INK, DT)
+    order = range(n) if F.lens[2] > h / 2 else range(n)
+    for j in order:
+        z = .16 + j * gap
+        F.box((-w, w, -d, d - .03, z - .025, z), (226, 228, 230), DT)
+        room, u = gap - .06, -w + .03
+        how = a['holds'] if a['holds'] != 'mixed' else r.choice(('boxes', 'boxes', 'soft', 'cars', 'boxes'))
+        if j + 1 not in empty:
+            while u < w - .1:
+                if how == 'soft':
+                    q = room * r.uniform(.78, .95)
+                    s = q * .62
+                    if u + s > w:
+                        break
+                    soft_toy(F, u + s / 2, -d + .1, z, q, r)
+                    u += s * r.uniform(.98, 1.1)
+                elif how == 'cars':
+                    s, q = r.uniform(.24, .34), min(room * .6, .17)
+                    if u + s > w:
+                        break
+                    toy_box(F, u, s, -d + .05, .2, z, q, r)
+                    if room > 2.05 * q:
+                        toy_box(F, u + .01, s - .02, -d + .06, .19, z + q, q, r)
+                    u += s + .02
+                elif how == 'packs':                                                             # carded packs hung in rows on the dark board behind a till
+                    s, q = .15, room * .84
+                    if u + s > w:
+                        break
+                    b = (u, u + s, -d + .16, -d + .19, z + .03, z + .03 + q)
+                    k = r.choice(BRIGHT)
+                    F.box(b, r.choice(((30, 32, 44), (44, 48, 70), k)), DT, ('front', 'top', 'left', 'right'))
+                    at = F.on(b, 'front')
+                    F.rect(at, .02, s - .02, q * .12, q * .6, lt(k, .6), .8)
+                    icon(F, at, r.choice(PICS), s / 2, q * .36, min(s * .34, q * .2), r)
+                    F.rect(at, .02, s - .02, q * .7, q * .9, k, .8)
+                    u += s + .02
+                else:
+                    s, q = r.uniform(.2, .44), room * r.uniform(.72, .97)
+                    if u + s > w:
+                        s = w - .01 - u
+                        if s < .14:
+                            break
+                    toy_box(F, u, s, -d + .05, .36, z, q, r)
+                    u += s + r.uniform(.008, .03)
+        edge = RED if (j + int(a.get('seed', 0))) % 2 else YEL
+        F.poly([(-w, -d - .005, z - .05), (w, -d - .005, z - .05), (w, -d - .005, z + .012), (-w, -d - .005, z + .012)], edge, INK, DT)
+        for i in range(int(2 * w / .3)):
+            s = -w + .1 + i * .3 + r.uniform(-.03, .03)
+            F.poly([(s, -d - .008, z - .043), (s + .085, -d - .008, z - .043), (s + .085, -d - .008, z + .005), (s, -d - .008, z + .005)], WHITE, INK, .8)
+    F.poly([(-w, -d - .005, h - .03), (w, -d - .005, h - .03), (w, -d - .005, h + .07), (-w, -d - .005, h + .07)], c, INK, DT)
+
+
+# ================================================================================================ the counter
+def _bag(F, u, v, z, w, h):
+    """A blue carrier bag with red handles and a yellow star (nobody's mark)."""
+    for q in (-.22, .22):
+        F.line([(u + q * w * .4 - .05, v, z + h), (u + q * w * .4 - .04, v, z + h + .08), (u + q * w * .4 + .04, v, z + h + .08), (u + q * w * .4 + .05, v, z + h)], RED, 3)
+    F.poly([(u - w / 2, v, z), (u + w / 2, v, z), (u + w / 2 + .01, v, z + h), (u - w / 2 - .01, v, z + h)], (58, 108, 200), INK, DT)
+    F.poly([(u - w / 2 - .01, v, z + h - .03), (u + w / 2 + .01, v, z + h - .03), (u + w / 2 + .01, v, z + h), (u - w / 2 - .01, v, z + h)], RED, INK, .9)
+    F.poly([(u + (.3 if i % 2 == 0 else .13) * w * math.sin(i * math.pi / 5), v - .002, z + h * .46 + (.3 if i % 2 == 0 else .13) * w * math.cos(i * math.pi / 5)) for i in range(10)], YEL, INK, .9)
+
+
+@piece('shop counter', (3.4, .78, .96))
+def shop_counter(p, img, cam, a, t):
+    """The till counter: a thick blue top, open boxes with carrier bags on the customers' side, a dark kick board; behind it drawers, a shelf of rolls and boxes."""
+    F = Fr(a, p)
+    F.shadow(img, cam)
+    w, d, h = F.w / 2, F.d / 2, F.h
+    c = a['colour'] or BLUE
+    F.box((-w + .04, w - .04, -d + .04, d - .04, 0, .11), (34, 34, 44))
+    body = (-w, w, -d, d, .11, h - .05)
+    F.box(body, c)
+    n = max(2, int(round(F.w / .85)))
+    if F.seen(body, 'front'):
+        for i in range(n):
+            u0, u1 = -w + 2 * w * i / n + .05, -w + 2 * w * (i + 1) / n - .05
+            F.poly([(u0, -d - .002, .2), (u1, -d - .002, .2), (u1, -d - .002, h - .13), (u0, -d - .002, h - .13)], dk(c, .5), INK, DT)
+            for k in range(1, 6):
+                F.line([(u0, -d - .003, .2 + k * (h - .33) / 6), (u1, -d - .003, .2 + k * (h - .33) / 6)], dk(c, .38), .9)
+            for k in range(2):
+                _bag(F, u0 + (u1 - u0) * (.27 + .46 * k), -d - .006, .21, .3, .4 + .05 * ((i + k) % 2))
+    if F.seen(body, 'back'):
+        r = random.Random(9)
+        for i in range(n):
+            u0, u1 = -w + 2 * w * i / n + .05, -w + 2 * w * (i + 1) / n - .05
+            v = d + .002
+            if i % 2:                                                                            # three drawers
+                for k in range(3):
+                    z0, z1 = .2 + k * (h - .33) / 3, .2 + (k + 1) * (h - .33) / 3 - .025
+                    F.poly([(u0, v, z0), (u1, v, z0), (u1, v, z1), (u0, v, z1)], lt(c, .1), INK, DT)
+                    F.poly([((u0 + u1) / 2 - .09, v + .003, (z0 + z1) / 2 - .012), ((u0 + u1) / 2 + .09, v + .003, (z0 + z1) / 2 - .012), ((u0 + u1) / 2 + .09, v + .003, (z0 + z1) / 2 + .012), ((u0 + u1) / 2 - .09, v + .003, (z0 + z1) / 2 + .012)], (206, 210, 214), INK, .9)
+            else:                                                                                # an open shelf: folded bags, till rolls, a box
+                F.poly([(u0, v, .2), (u1, v, .2), (u1, v, h - .13), (u0, v, h - .13)], dk(c, .45), INK, DT)
+                m = .2 + (h - .33) * .5
+                F.poly([(u0, v + .003, m - .015), (u1, v + .003, m - .015), (u1, v + .003, m + .015), (u0, v + .003, m + .015)], c, INK, DT)
+                for k in range(5):
+                    F.poly([(u0 + .05, v + .003, .205 + k * .035), (u1 - .12, v + .003, .205 + k * .035), (u1 - .12, v + .003, .236 + k * .035), (u0 + .05, v + .003, .236 + k * .035)], (58, 108, 200) if k % 2 else (74, 124, 212), INK, .9)
+                for k in range(4):
+                    F.oval(lambda s, y: (s, v + .004, y), u0 + .1 + k * .105, m + .065, .047, None, (246, 244, 238), .9, n=16)
+                    F.oval(lambda s, y: (s, v + .005, y), u0 + .1 + k * .105, m + .065, .015, None, (120, 116, 112), .8, n=10)
+                F.poly([(u1 - .24, v + .004, m + .017), (u1 - .05, v + .004, m + .017), (u1 - .05, v + .004, m + .017 + r.uniform(.13, .2)), (u1 - .24, v + .004, m + .017 + .16)], (206, 172, 122), INK, DT)
+    F.box((-w - .03, w + .03, -d - .03, d + .03, h - .05, h), lt(c, .1))
+    if F.lens[2] > h:
+        F.poly([(-w + .06, -d + .06, h + .001), (w - .06, -d + .06, h + .001), (w - .06, d - .06, h + .001), (-w + .06, d - .06, h + .001)], lt(c, .17), None)
+
+
+# ================================================================================================ till, tent sign
+@piece('shop till', (.52, .46, .42))
+def shop_till(p, img, cam, a, t):
+    """A flat black screen on an arm, tilted to whoever works it (its front), a keyboard, a card reader on the customers' side."""
+    F = Fr(a, p)
+    blk = (46, 46, 54)
+    b = (-.17, .17, -.02, .02, .13, .4)
+
+    def screen():
+        F.box(b, blk)
+        if F.seen(b, 'front'):
+            at = F.on(b, 'front')
+            F.rect(at, .015, .325, .015, .255, (196, 216, 230), .9)
+            for i in range(4):
+                for j in range(3):
+                    F.rect(at, .03 + i * .072, .092 + i * .072, .03 + j * .058, .078 + j * .058, ((250, 204, 48), (110, 170, 220), (120, 184, 120), (236, 236, 232))[(i + j) % 4], .8)
+            F.rect(at, .03, .31, .21, .243, WHITE, .8)
+        else:
+            at = F.on(b, 'back')
+            F.rect(at, .1, .24, .08, .18, lt(blk, .14), .9)
+    F.parts([((-.1, .1, -.06, .1, 0, .02), lambda: F.box((-.1, .1, -.06, .1, 0, .02), blk)),
+             ((-.02, .02, .025, .055, .02, .3), lambda: F.box((-.02, .02, .025, .055, .02, .3), lt(blk, .15))),
+             (b, screen),
+             ((-.2, .14, -.23, -.09, 0, .025), lambda: F.box((-.2, .14, -.23, -.09, 0, .025), lt(blk, .2))),
+             ((.19, .27, .12, .23, 0, .09), lambda: (F.box((.19, .27, .12, .23, 0, .09), blk), F.poly([(.2, .13, .091), (.26, .13, .091), (.26, .18, .091), (.2, .18, .091)], (190, 214, 196), INK, .8)))])
+
+
+@piece('tent sign', (.56, .24, .4), {'words': 's', 'ink': 'c'}, {'words': 'POKÉMON / SOLD OUT', 'ink': RED})
+def tent_sign(p, img, cam, a, t):
+    """A white card folded like a tent, a yellow edge, the same words printed on both sides."""
+    F = Fr(a, p)
+    w, d, h = F.w / 2, F.d / 2, F.h
+    rows = [q.strip() for q in a['words'].split('/')]
+    tilt = d / h
+
+    def side(q):
+        """The board leaning to the ridge from v = q d; s runs left to right for whoever reads it."""
+        at = lambda s, z: (-q * s, q * (d - tilt * z), z)                                     # noqa: E731
+        up = (F.lens[1] * q - d) * h + d * (F.lens[2])                                           # which side of the board's plane the lens is on
+        out = up > 0
+        F.poly([at(-w, 0), at(w, 0), at(w, h), at(-w, h)], (255, 255, 252) if out else (222, 220, 214), INK, LW)
+        if not out:
+            return
+        e = .022
+        F.poly([at(-w + e, e), at(w - e, e), at(w - e, h - e), at(-w + e, h - e)], a['second'] or YEL, INK, .9)
+        e = .042
+        F.poly([at(-w + e, e), at(w - e, e), at(w - e, h - e), at(-w + e, h - e)], (255, 255, 252), INK, .9)
+        n = len(rows)
+        for i, word in enumerate(rows):
+            z1 = h - .058 - i * (h - .116) / n
+            z0 = z1 - (h - .116) / n + .012
+            _words(F, img, word, [at(-w + .06, z0), at(w - .06, z0), at(w - .06, z1), at(-w + .06, z1)], a['ink'] if i else (34, 56, 140), 'Montserrat-Black.ttf')
+    near = -1 if F.lens[1] < 0 else 1
+    side(-near)
+    side(near)
+
+
+# ================================================================================================ rail, signs, cage
+@piece('queue rail', (.3, .3, .98), {'to': 'nums'}, {'to': ()})
+def queue_rail(p, img, cam, a, t):
+    """Chrome posts on round feet with a blue belt pulled between them, from the piece's own point to `to`."""
+    F = Fr(a, p)
+    x0, d0, z = F.pc.mid
+    x1, d1 = a['to'] if a['to'] else (x0, d0)
+    L = math.hypot(x1 - x0, d1 - d0)
+    n = max(1, int(round(L / 1.6)))
+    posts = [(x0 + (x1 - x0) * i / n, d0 + (d1 - d0) * i / n) for i in range(n + 1)] if L > .1 else [(x0, d0)]
+    loc = lambda x, d: ((x - x0) * F.rt[0] + (d - d0) * F.rt[1], (x - x0) * F.fw[0] + (d - d0) * F.fw[1])        # noqa: E731
+    far = sorted(range(len(posts)), key=lambda i: -F.pc.cam_d(*posts[i]))
+    for i in far:
+        if F.pc.cam_d(*posts[i]) < .15:
+            continue
+        u, v = loc(*posts[i])
+        F.drum(u, v, 0, .035, .16, .15, (150, 154, 162))
+        F.drum(u, v, .035, .9, .026, .026, (206, 210, 216))
+        F.drum(u, v, .88, .97, .036, .036, (44, 44, 54))
+    for i in range(len(posts) - 1):
+        (u0, v0), (u1, v1) = loc(*posts[i]), loc(*posts[i + 1])
+        F.poly([(u0, v0, .885), (u1, v1, .885), (u1, v1, .935), (u0, v0, .935)], a['colour'] or (52, 92, 196), INK, DT)
+
+
+@piece('hanging sign', (1.3, .03, .34), {'words': 's', 'drop': 'n'}, {'words': 'GAMES', 'drop': .7})
+def hanging_sign(p, img, cam, a, t):
+    """A section sign on two wires: a red strip, a yellow hexagon at its left, the word in white on both sides."""
+    F = Fr(a, p)
+    w, h = F.w / 2, F.h
+    for s in (-.7 * w, .7 * w):
+        F.line([(s, 0, h * .85), (s, 0, h + a['drop'])], (96, 96, 104), 1.2)
+    b = (-w, w, -.015, .015, .04, h - .04)
+    F.box(b, a['colour'] or RED)
+    f = 'front' if F.seen(b, 'front') else 'back'
+    at = F.on(b, f)
+    o = -.004
+    R = h * .5
+    F.poly([at(R * 1.0 + R * math.cos(k), (h - .08) / 2 + R * math.sin(k)) for k in np.linspace(0, 2 * math.pi, 7)[:-1]], a['second'] or YEL, INK, DT)
+    F.poly([at(R + o + (.5 if i % 2 == 0 else .22) * R * math.sin(i * math.pi / 5), (h - .08) / 2 + (.5 if i % 2 == 0 else .22) * R * math.cos(i * math.pi / 5)) for i in range(10)], WHITE, INK, .9)
+    _words(F, img, a['words'], [at(R * 2.15, .045), at(2 * w - .06, .045), at(2 * w - .06, h - .125), at(R * 2.15, h - .125)], WHITE, 'Montserrat-Black.ttf')
+
+
+@piece('blue fascia', (6., .06, .42), {'words': 's', 'every': 'n'}, {'words': '', 'every': 3.}, wall=True)
+def blue_fascia(p, img, cam, a, t):
+    """The band along a wall above the shelves: blue with a red line under it; its words, if any, again and again along it."""
+    F = Fr(a, p)
+    w, h = F.w / 2, F.h
+    b = (-w, w, -F.d, 0, 0, h)
+    c = a['colour'] or (52, 118, 206)
+    F.box(b, c)
+    if not F.seen(b, 'front'):
+        return
+    at = F.on(b, 'front')
+    F.rect(at, 0, 2 * w, 0, .05, a['second'] or RED)
+    if a['words']:
+        n = max(1, int(2 * w / a['every']))
+        L = .2 * len(a['words'])
+        for i in range(n):
+            m = 2 * w * (i + .5) / n
+            _words(F, img, a['words'], [at(m - L / 2, .1), at(m + L / 2, .1), at(m + L / 2, h - .06), at(m - L / 2, h - .06)], WHITE, 'Montserrat-Black.ttf')
+
+
+@piece('ball cage', (.8, .8, 1.15))
+def ball_cage(p, img, cam, a, t):
+    """A wire cage on the floor, full of bright balls, a few heaped over its rim."""
+    F = Fr(a, p)
+    F.shadow(img, cam)
+    w, d, h = F.w / 2, F.d / 2, F.h * .82
+    r = random.Random(int(a.get('seed', 0)) + 4)
+    wire = (170, 174, 182)
+    F.box((-w, w, -d, d, 0, .08), (60, 62, 72))
+    R = .115
+    balls = []
+    for j in range(int((F.h - .12) / (R * 1.6))):
+        z = .1 + R + j * R * 1.6
+        for i in range(4):
+            for v in (0, 1, 2):
+                q = 1. if z < h else .62
+                balls.append(((-w + R + (2 * w - 2 * R) * (i + .5 * (j % 2) * .6) / 3.4) * q, (-d + R + (2 * d - 2 * R) * v / 2) * q, z))
+    for u, v, z in sorted(balls, key=lambda b: (-F.near(*b), b[2])):
+        x, zz, dd = F.W(u, v, z)
+        if F.pc.cam_d(x, dd) < .2:
+            continue
+        P = F.pc.P(x, zz, dd)
+        s = F.pc.L.ppm(F.pc.cam_d(x, dd)) / F.pc.k * R
+        c = r.choice(BRIGHT)
+        p.ell(P[0], P[1], s, s, c, INK, DT, n=20)
+        k = r.uniform(0, 3.1)
+        for q in (-.35, .35):
+            p.poly([(P[0] + s * (e * math.cos(k) - (q + .12 * (1 - e * e) * (1 if q > 0 else -1)) * math.sin(k)), P[1] + s * (e * math.sin(k) + (q + .12 * (1 - e * e) * (1 if q > 0 else -1)) * math.cos(k))) for e in np.linspace(-.9, .9, 7)] +
+                   [(P[0] + s * (e * math.cos(k) - q * .5 * math.sin(k)), P[1] + s * (e * math.sin(k) + q * .5 * math.cos(k))) for e in np.linspace(.9, -.9, 5)], lt(c, .6), INK, .8)
+    b = (-w, w, -d, d, .08, h)
+    for f in ('front', 'left', 'right', 'back'):
+        if F.seen(b, f) and f != 'back' or (f == 'back' and F.seen(b, 'back')):
+            at = F.on(b, f)
+            L = 2 * (w if f in ('front', 'back') else d)
+            for i in range(7):
+                F.line([at(L * i / 6, 0), at(L * i / 6, h - .08)], wire, 1.8)
+            for j in range(5):
+                F.line([at(0, (h - .08) * j / 4), at(L, (h - .08) * j / 4)], wire, 1.8 if j < 4 else 3.4)

@@ -86,7 +86,7 @@ def parse(text):
             view = place.setdefault('plan', {'place': place, 'camera': {}, 'people': {}, 'items': [],   # the two sides
                                              'name': '(plan)', 'refs': []})    # of a counter cannot drift apart
             continue
-        m = re.match(r'##\s*view:\s*(\S+)', line)
+        m = re.match(r'##\s*view:\s*([^\s(]+(?: [^\s(]+)*)', line)
         if m:
             if place is None:
                 raise DescriptionError(f'line {n}: a view before any place')
@@ -903,7 +903,7 @@ def lines(film):
         if re.match(r'##\s*plan\b', ln):
             view = 'plan'
             continue
-        m = re.match(r'##\s*view:\s*(\S+)\s*(?:\(([^)]*)\))?', ln)
+        m = re.match(r'##\s*view:\s*([^\s(]+(?: [^\s(]+)*)\s*(?:\(([^)]*)\))?', ln)
         if m:
             view = m.group(1) + (f' ({m.group(2)})' if m.group(2) else '')
             continue

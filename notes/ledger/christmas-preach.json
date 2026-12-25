@@ -7,81 +7,87 @@
    "chat": "4d02f2ee",
    "stage": "auto",
    "round": null,
-   "notes": 4,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 0.91,
+   "cost": 1.26,
    "src": "estimate",
    "sid": "session_01J1JB7Vwisv6HRQjiZ1jUEh",
    "effort": "xhigh",
-   "steps": 32,
-   "hist_k": 188,
+   "steps": 48,
+   "hist_k": 235,
    "kinds": {
-    "tool search": 26.3,
-    "page.py": 1.6,
-    "renders": 9.9,
-    "tool lookups": 0.5,
-    "reading guides": 0.2,
-    "app tools (chats, files sent)": 5.7,
-    "helper results": 0.7,
-    "reading chat records": 4.8,
-    "git and saving": 0.3,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "Claude's words (thinking and writing)": 35.4,
-    "start-up reading": 11.7,
-    "messages and reminders": 2.8
+    "film-file search": 2.2,
+    "tool search": 22.1,
+    "page.py": 2.1,
+    "renders": 8.7,
+    "pictures": 1.1,
+    "tool lookups": 0.3,
+    "reading guides": 0.1,
+    "app tools (chats, files sent)": 5.6,
+    "helper results": 0.5,
+    "reading chat records": 5.7,
+    "git and saving": 0.2,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "Claude's words (thinking and writing)": 37.1,
+    "start-up reading": 11.0,
+    "messages and reminders": 2.9
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 28,
+    "film-file search": 5,
+    "tool search": 30,
     "whole-file .py read": 0,
-    "page.py": 1,
+    "page.py": 2,
     "routine": 0,
-    "renders": 6,
-    "pictures": 0,
-    "other": 26
+    "renders": 8,
+    "pictures": 4,
+    "other": 34
    },
    "split": {
-    "usd": 3.2045,
-    "total": 3.2045,
+    "usd": 4.5119,
+    "total": 4.5119,
     "floor_k": 33,
     "blocks": {
-     "new writes": 38.0,
-     "Claude's words": 29.9,
-     "carried history": 17.1,
-     "start-up floor": 15.1
+     "new writes": 35.2,
+     "Claude's words": 27.1,
+     "carried history": 24.6,
+     "start-up floor": 13.1
     },
     "origins": {
-     "Claude's words": 45.5,
-     "result: tool search": 24.4,
-     "start-up floor": 15.1,
-     "result: other": 8.3,
-     "messages and reminders": 3.6,
+     "Claude's words": 44.2,
+     "result: tool search": 22.0,
+     "start-up floor": 13.1,
+     "result: other": 9.9,
+     "messages and reminders": 3.5,
+     "result: page.py": 2.3,
+     "result: film-file search": 1.9,
      "result: renders": 1.6,
-     "result: page.py": 1.5
+     "result: pictures": 1.5
     },
     "named": {
-     "writing notes": 16.2,
-     "start-up reading (rules, tools, first files)": 15.1,
-     "thinking": 14.8,
-     "reading guides": 13.6,
-     "commands": 8.0,
-     "reading notes": 5.6,
-     "app tools (chats, files sent)": 4.6,
-     "start-up and handover tools": 4.2,
-     "reading chat records": 3.2,
-     "helper and chat prompts": 3.0,
+     "writing notes": 15.3,
+     "thinking": 14.0,
+     "start-up reading (rules, tools, first files)": 13.1,
+     "reading guides": 12.1,
+     "commands": 7.6,
+     "reading notes": 6.5,
+     "reading chat records": 5.0,
+     "start-up and handover tools": 4.7,
+     "app tools (chats, files sent)": 4.5,
+     "helper and chat prompts": 3.3,
      "messages to Sam": 2.8,
-     "background-job notices": 2.6,
-     "running checks and tools": 2.1,
+     "running checks and tools": 2.4,
+     "background-job notices": 2.3,
      "renders": 1.6,
+     "looking at pictures": 1.5,
+     "writing code": 1.3,
      "the app's notices and reminders": 0.9,
-     "writing code": 0.7,
      "reading kit code": 0.3,
+     "reading film code": 0.2,
      "small shell commands (listing, moving, copying)": 0.2,
-     "tool lookups": 0.2,
-     "helper results": 0.1,
      "our hooks (start-up, checks after each step)": 0.1,
+     "tool lookups": 0.1,
+     "helper results": 0.1,
      "messages from Sam": 0.1
     },
     "leftover": 0.0
@@ -94,135 +100,135 @@
      [
       "guides/kit-catalogue.md",
       6.1,
-      0.0788
+      0.0982
      ],
      [
       "guides/job-packs.md",
       4.0,
-      0.0562
+      0.0691
      ],
      [
       "notes/next-jobs.md",
       3.4,
-      0.0416
+      0.0526
      ],
      [
       "notes/christmas-preach.md",
       1.9,
-      0.0234
+      0.0294
      ],
      [
       "notes/_template.md",
       1.6,
-      0.0208
-     ],
-     [
-      "guides/satire.md",
-      1.0,
-      0.0138
-     ],
-     [
-      "guides/preflight.md",
-      1.0,
-      0.0138
-     ],
-     [
-      "guides/tiktok-design.md",
-      1.0,
-      0.0138
+      0.0259
      ],
      [
       "source/wikifetch.py",
       1.1,
-      0.0138
+      0.0174
+     ],
+     [
+      "guides/satire.md",
+      1.0,
+      0.0171
+     ],
+     [
+      "guides/preflight.md",
+      1.0,
+      0.0171
+     ],
+     [
+      "guides/tiktok-design.md",
+      1.0,
+      0.0171
      ],
      [
       "notes/tool-jobs.tsv",
       0.9,
-      0.0094
+      0.0121
      ],
      [
       "notes/falling-job.md",
       0.9,
-      0.0094
+      0.0121
      ],
      [
       "source/moveplan.py",
       0.9,
-      0.0094
-     ],
-     [
-      "guides/beat-sheet-template.md",
-      0.7,
-      0.0093
-     ],
-     [
-      "source/kitlist.py",
-      0.7,
-      0.0093
+      0.0121
      ],
      [
       "notes/patriots-2-new-beats.md",
       0.8,
-      0.0091
+      0.0117
      ],
      [
       "notes/learn/horse-gallop/README.md",
       0.8,
-      0.0091
+      0.0117
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      0.7,
+      0.0116
+     ],
+     [
+      "source/kitlist.py",
+      0.7,
+      0.0116
      ],
      [
       "guides/pose-kits.md",
       0.6,
-      0.0071
+      0.0091
      ],
      [
       "guides/film-quality-rules.md",
       0.6,
-      0.0071
+      0.0091
      ],
      [
       "guides/best-practice.md",
       0.6,
-      0.0071
+      0.0091
      ],
      [
       "notes/ledger/sam/jiz1jueh.md",
       0.4,
-      0.0056
+      0.007
      ],
      [
       "notes/archive/poker-mon.md",
       0.4,
-      0.0056
+      0.007
      ],
      [
       "story/status.md",
       0.3,
-      0.0031
+      0.0039
      ],
      [
       "notes/christmas-preach-beats.md",
       0.0,
-      0.0005
+      0.0007
      ],
      [
       "notes/arceus-practice-job.md",
       0.0,
-      0.0005
+      0.0007
      ]
     ],
-    "base_pct": 6.6
+    "base_pct": 7.1
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 5
     },
     "other": {
      "guides": 8,
      "other": 4,
-     "film notes": 5,
+     "film notes": 6,
      "shared:branches.py": 2,
      "shared:places_grotto.py": 1,
      "shared:wikifetch.py": 1,
@@ -232,7 +238,8 @@
      "shared:moveplan.py": 1,
      "shared:rough.py": 1,
      "shared:film_plan.py": 1,
-     "shared:voices.py": 1
+     "shared:voices.py": 1,
+     "shared:limits.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -488,10 +495,73 @@
       "variety",
       "",
       4208
+     ],
+     [
+      61,
+      "film",
+      "before show",
+      "notes/christmas-preach-beats.md story/christmas_preach-plan.txt notes/christmas-",
+      ",",
+      "",
+      4892
+     ],
+     [
+      68,
+      "film",
+      "before show",
+      "notes/christmas-preach-places.md story/christmas_preach-places.txt notes/christm",
+      "^# place\\|^## view\\|^camera\\|^people",
+      "",
+      6370
+     ],
+     [
+      76,
+      "film",
+      "before show",
+      "source/film_plan.py story/christmas_preach-people.txt notes/christmas-preach-kin",
+      "^# [A-Z]:",
+      "",
+      4011
+     ],
+     [
+      77,
+      "film",
+      "before show",
+      "story/christmas_preach-people.txt",
+      "preach",
+      "",
+      1877
+     ],
+     [
+      79,
+      "film",
+      "before show",
+      "source/christmas_preach.py",
+      "cd /home/user/Animation-; for t in 1 5 12 20 28 33 47; do :; done; sed -n '1,30p",
+      "",
+      3178
+     ],
+     [
+      80,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; python3 .claude/hooks/limits.py sheet /tmp/claude-limi",
+      "",
+      29
+     ],
+     [
+      82,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/christmas-preach.md'; s=open(",
+      "",
+      18
      ]
     ]
    },
-   "notes_auto": 4,
+   "notes_auto": 5,
    "repeats_maybe": [
     "References. 1 and 2, king at Highgrove, 3, king on drive at Highgrove, 4 and 5, Arceus, 6,"
    ]
@@ -1035,6 +1105,504 @@
       "sed -i 's/^- If Sam.s answer is \"stretched\", only .*/- Whole, spinning and shrin",
       "",
       63
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "667a0844",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.38,
+   "src": "estimate",
+   "sid": "session_01J1JB7YsAsC7aQcDi1SJ5Bx",
+   "effort": "high",
+   "steps": 31,
+   "hist_k": 278,
+   "kinds": {
+    "film-file search": 2.9,
+    "tool search": 19.1,
+    "page.py": 0.4,
+    "renders": 23.8,
+    "pictures": 8.1,
+    "reading notes": 1.0,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 2.3,
+    "reading kit code": 0.4,
+    "reading chat records": 0.3,
+    "Claude's words (thinking and writing)": 38.0,
+    "start-up reading": 3.5,
+    "messages and reminders": 0.2
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 27,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 16,
+    "other": 13
+   },
+   "split": {
+    "usd": 5.063,
+    "total": 5.063,
+    "floor_k": 35,
+    "blocks": {
+     "Claude's words": 40.1,
+     "new writes": 38.4,
+     "carried history": 15.8,
+     "start-up floor": 5.7
+    },
+    "origins": {
+     "Claude's words": 61.1,
+     "result: tool search": 19.4,
+     "result: pictures": 8.0,
+     "start-up floor": 5.7,
+     "result: other": 3.1,
+     "result: renders": 1.3,
+     "result: page.py": 0.8,
+     "messages and reminders": 0.4,
+     "result: film-file search": 0.2
+    },
+    "named": {
+     "writing code": 35.6,
+     "thinking": 19.6,
+     "reading kit code": 12.3,
+     "looking at pictures": 8.0,
+     "start-up reading (rules, tools, first files)": 5.7,
+     "commands": 5.1,
+     "reading notes": 4.3,
+     "start-up and handover tools": 2.2,
+     "reading guides": 1.8,
+     "app tools (chats, files sent)": 1.5,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "renders": 1.0,
+     "messages to Sam": 0.7,
+     "running checks and tools": 0.3,
+     "reading chat records": 0.3,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 16,
+    "work_pct": 0.69,
+    "reads": [
+     [
+      "source/places_furniture.py",
+      8.4,
+      0.1094
+     ],
+     [
+      "source/places.py",
+      7.1,
+      0.09
+     ],
+     [
+      "notes/christmas-preach.md",
+      3.4,
+      0.0468
+     ],
+     [
+      "source/places_street.py",
+      2.2,
+      0.0276
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-1-king-tree-fireplace.jpg",
+      1.6,
+      0.0214
+     ],
+     [
+      "/tmp/claude-limits/s3.jpg",
+      1.6,
+      0.0205
+     ],
+     [
+      "notes/christmas-preach-beats.md",
+      1.5,
+      0.0198
+     ],
+     [
+      "source/film_plan.py",
+      1.7,
+      0.0189
+     ],
+     [
+      "/tmp/claude-limits/r1.jpg",
+      1.6,
+      0.0189
+     ],
+     [
+      "source/places_parts.py",
+      1.5,
+      0.0186
+     ],
+     [
+      "guides/satire.md",
+      1.4,
+      0.0186
+     ],
+     [
+      "guides/job-packs.md",
+      1.4,
+      0.0186
+     ],
+     [
+      "/tmp/claude-limits/r2.jpg",
+      1.6,
+      0.0186
+     ],
+     [
+      "/tmp/claude-limits/zz.jpg",
+      1.6,
+      0.0176
+     ],
+     [
+      "story/ready-places.txt",
+      1.5,
+      0.0165
+     ],
+     [
+      "source/places_grotto.py",
+      1.2,
+      0.0161
+     ],
+     [
+      "source/body.py",
+      1.3,
+      0.0138
+     ],
+     [
+      "notes/christmas-preach-places.md",
+      0.9,
+      0.0125
+     ],
+     [
+      "story/christmas_preach-places.txt",
+      0.8,
+      0.0102
+     ],
+     [
+      "story/christmas_preach-plan.txt",
+      0.8,
+      0.0102
+     ],
+     [
+      "source/places_shop.py",
+      0.7,
+      0.0097
+     ],
+     [
+      "source/phonelook_draw.py",
+      0.7,
+      0.009
+     ],
+     [
+      "story/blessed-places.txt",
+      0.6,
+      0.0075
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-3-king-drive-front-door.jpg",
+      0.3,
+      0.0046
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-2-king-close-tree.jpg",
+      0.2,
+      0.0023
+     ]
+    ],
+    "base_pct": 4.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 2
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 2,
+     "shared:places_furniture.py": 4,
+     "guides": 1,
+     "shared:places.py": 9,
+     "other": 4,
+     "shared:limits.py": 3,
+     "shared:film_plan.py": 2,
+     "shared:body.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git fetch --shallow-since=\"9 days ago\" origin claude/",
+      "",
+      9659
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/christmas-preach-beats.md source/places_*.py guides/satire.md",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -1; git checkout --d",
+      "",
+      2814
+     ],
+     [
+      3,
+      "other",
+      "shared:places_furniture.py",
+      "guides/satire.md guides/job-packs.md source/places_furniture.py",
+      "^#",
+      "",
+      5791
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md",
+      "cat notes/christmas-preach.md | cut -c1-900 | head -150",
+      "",
+      13760
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/satire.md guides/job-packs.md",
+      "sed -n 1,61p guides/satire.md; sed -n 26,33p guides/job-packs.md",
+      "",
+      11090
+     ],
+     [
+      11,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n '/^\"\"\"/,/\"\"\"$/p' source/places.py | head -110",
+      "",
+      4184
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "source/places_",
+      "for f in tables grotto shop outside parts street; do echo \"=== $f\"; sed -n 1,30p",
+      "",
+      6619
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/places_*.py",
+      "@kind",
+      "",
+      12584
+     ],
+     [
+      14,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "sed -n 90,300p source/places_furniture.py # all",
+      "",
+      12563
+     ],
+     [
+      16,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "^def \\|^class \\|^@kind\\|^@piece",
+      "",
+      6535
+     ],
+     [
+      17,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_shop.py",
+      "def \\|class \\|argv",
+      "",
+      5959
+     ],
+     [
+      18,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 285,480p source/places.py # all",
+      "",
+      9547
+     ],
+     [
+      19,
+      "other",
+      "shared:places.py",
+      "source/places.py source/*.py source/places_parts.py source/house_look.py story/b",
+      "stand-in\\|standin\\|grey people",
+      "",
+      7073
+     ],
+     [
+      21,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_street.py",
+      "^@piece('armchair",
+      "",
+      17279
+     ],
+     [
+      23,
+      "other",
+      "shared:places.py",
+      "source/places.py source/sets.py source/places_parts.py",
+      "_ROOMS\\s*=\\|_GROUND\\s*=\\|_LAID\\s*=\\|_OPENINGS\\s*=",
+      "",
+      7050
+     ],
+     [
+      28,
+      "other",
+      "shared:places.py",
+      "source/places.py source/propsheet.py source/phonelook_draw.py",
+      "def is_new\\|def names_of",
+      "",
+      5788
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "https?://[^\"",
+      "",
+      8714
+     ],
+     [
+      31,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "https://images.hellomagazine.com/horizon/original_aspect_ratio/[^\"?]+\\.jpg",
+      "",
+      1915
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "https?://[^\"",
+      "",
+      761
+     ],
+     [
+      36,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_parts.py source/film_plan.py",
+      "_kept_back",
+      "",
+      3318
+     ],
+     [
+      37,
+      "other",
+      "shared:places.py",
+      "source/places.py source/body.py source/ink.py story/ready-places.txt",
+      "^def picture",
+      "",
+      5807
+     ],
+     [
+      38,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py source/sets.py source/ink.py source/setpart",
+      "^  .*piece\\|sets \\|the .* is \\|setting",
+      "",
+      5942
+     ],
+     [
+      39,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py source/places_grotto.py source/fonts",
+      "^class P\\b\\|^class P(\\|^class Painter\\|^class Pen",
+      "",
+      3788
+     ],
+     [
+      40,
+      "other",
+      "shared:body.py",
+      "source/body.py source/film_plan.py source/setparts.py guides/kit-catalogue.md",
+      "^SS\\|^W,\\|^W \\|^INK",
+      "",
+      5010
+     ],
+     [
+      45,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /tmp/w && sed -i 's/import body as B, places as PL, places_estate as ES/impor",
+      "",
+      1369
+     ],
+     [
+      46,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_plan.py story/engine-proof-places.txt",
+      "view:",
+      "",
+      1107
+     ],
+     [
+      51,
+      "film",
+      "before show",
+      "source/places_estate.py source/places_toyshop.py story/christmas_preach-places.t",
+      "hung stars:",
+      "",
+      1574
+     ],
+     [
+      52,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /tmp/w && (python3 look.py hw.png \"hall wide\" 2>&1 | tail -3 & python3 look.p",
+      "",
+      212
+     ],
+     [
+      58,
+      "film",
+      "before show",
+      "story/christmas_preach-places.txt source/film_plan.py /home/user/Animation-/sour",
+      "date -u; python3 - <<'E' f='story/christmas_preach-places.txt'; s=open(f).read()",
+      "",
+      931
      ]
     ]
    },
