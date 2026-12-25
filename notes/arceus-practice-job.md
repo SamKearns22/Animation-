@@ -10,6 +10,12 @@ Sam's Y, 25 Dec, to: "Practise the hardest part first? This is a rough grey clip
 3. **The black hole takes one of them:** lifted off his feet still holding his rope, in, gone, snapped shut. **Default: whole, turning and shrinking, not stretched** (Sam, 24 Dec, on falls: no stretching of a falling body). He has been asked; his answer will be in the film's notes.
 4. **The magic, flat:** hard-edged shapes only (ring of light on the ground, gold star with curling arms, sky to deep blue); at most the kit's one soft `glow`.
 
+## Alongside other chats (Sam, 25 Dec: "Permission for multiple chats as long as they work well in conjunction")
+This chat's own: a new creature file, a new effects file for the magic and the hole, the rope pull in `source/blocks_acts.py` and its word in `source/film_plan.py`, this page, its own catalogue rows. Not this chat's: `notes/christmas-preach.md`, the beat sheet, `story/christmas-preach-*`, faces, clothes, places. Merge the main line before each push; push small and often. What the film needs to know goes under "For the film" here.
+
+## For the film
+(how to call each thing, its real sizes, what it cannot do)
+
 ## Not in it
 The King, Highgrove, the servants' clothes, sound. No checks or critique on a practice clip (rulebook, "Practice clips are sent as made"), but every new drawing is looked at, phone size then full size, before it moves.
 

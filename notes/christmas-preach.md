@@ -77,6 +77,12 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 1 |      |      |      |      |                    |                  | open   |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- **Several chats at once** (Sam, 25 Dec: "Permission for multiple chats as long as they work well in conjunction"). Who owns what, so none edits another's files:
+  - The film's chat (session_01J1JB7Vwisv6HRQjiZ1jUEh): this page, the beat sheet, `story/christmas-preach-*`, the board, the animatic. It alone puts the pieces together.
+  - The Arceus practice (open now): the creature's own new file, the rope pull in `source/blocks_acts.py` and its word in `source/film_plan.py`, the black hole and magic in a new effects file, `notes/arceus-practice-job.md`.
+  - The King (opens on Sam's Y to the beat sheet, rule 74): `references/faces/charles/`, his row in the people files, the suit's tie and pocket square in `source/blocks_wear.py`, the footman's and cashier's clothes in `source/blocks_uniforms.py`, `notes/christmas-preach-king.md`.
+  - The places (opens on the same Y): the Highgrove front, hall and toy shop in `source/places_*.py`, `notes/christmas-preach-places.md`.
+  - Each chat: merges the main line first, writes only its own page, adds only its own catalogue rows, pushes small and often to the main line, and never messages another unless it is blocked. Anything one needs from another goes in its own page under "For the film".
 - Sam's answers, 25 Dec: 1 the King's lines in the shop and on the drive carry on over the picture, his mouth shut, the cashier silent; 2 Y, the showstopper runs about 6 s past the line; 3 servants in a royal footman's uniform with a lab coat over it and glasses; 4 the sign reads POKÉMON SOLD OUT; 5 Y, one worn-out couple in front and three fed-up parents behind, no children; 6 N, no sounds: voices only; 7 Y, the practice clip first.
 - Branches named at the start (25 Dec): dumbsday-v2-beards, patriots-2-new-chat5, dumbsday-v2-final and commons-build-9 have work not on the main line; all belong to other films or jobs, left for their own chats.
 - The real 2025 speech (Lady Chapel, Westminster Abbey; text printed in full by HELLO!): opens on "The Queen and I", 15-30 words a sentence, calm and warm, paired clauses, lists of three, "I find it enormously encouraging", ends "with these words and my whole heart, I wish you all a most peaceful and very happy Christmas". The delivery to copy: slow, even, sincere, small nods, long pauses.
