@@ -31,7 +31,7 @@ import commons_scene as SC              # noqa: E402
 import commons_set as CS                # noqa: E402
 
 FPS = SC.FPS
-CARDS = 19                                                               # (raise it when the crowd's drawing changes)
+CARDS = 20                                                               # (raise it when the crowd's drawing changes)
 W, H = 1080, 1920
 DATA = os.path.join(HERE, 'data', 'commons_flat')
 F_ = CS.PEOPLE                                                          # everyone in this room at the share of life Sam passed (build chat 14)
