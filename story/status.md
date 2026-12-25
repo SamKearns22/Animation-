@@ -11,7 +11,7 @@ Next: the final from the branch **claude/dumbsday-v2-beards** (made from claude/
 ## Jobs under way
 
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
-- **House of Commons** (Sam, 18 Dec): test scene v7 passed, 25 Dec ("Y ... Otherwise good"). The middle of the room is too wide against the references (4.70 m between the benches; the real one 3.96): STARTED 25 Dec, its own chat; do not open it again.
+- **House of Commons** (Sam, 18 Dec): test scene v7 passed, 25 Dec ("Y ... Otherwise good"). The middle of the room was too wide (4.70 m between the benches;
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
