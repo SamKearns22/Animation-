@@ -412,10 +412,16 @@ def swing_doors(p, img, cam, a, t):
     F = Fr(a, p)
     w, h = F.w / 2, F.h
     c, fr = a['colour'] or (206, 164, 112), a['second'] or (164, 122, 78)
-    F.poly([(-w, 0, 0), (w, 0, 0), (w, 0, h), (-w, 0, h)], a['beyond'], INK, LW)
-    F.poly([(-w, 0, 0), (w, 0, 0), (w, 0, .5), (-w, 0, .42)], dk(a['beyond'], .8), None)
-    for u0, u1, z0, z1, col in ((-.62, -.2, .42, 1.55, (244, 212, 60)), (.12, .9, .46, 1.2, (176, 196, 206)), (-w, -.62, .44, 1.9, (190, 206, 196))):       # what stands outside: a yellow ambulance's side, a wall
-        F.poly([(max(-w, u0), 0, z0), (min(w, u1), 0, z0), (min(w, u1), 0, z1), (max(-w, u0), 0, z1)], col, dk(col, .7), DT)
+    import places_shop
+    wide = max([0] + [abs(q) for q in a['swing']]) > 45                                          # open: what is seen in the doorway is a gap, not a wall, to the clipping check (world.py)
+    places_shop.HOLE[0] += wide
+    try:
+        F.poly([(-w, 0, 0), (w, 0, 0), (w, 0, h), (-w, 0, h)], a['beyond'], INK, LW)
+        F.poly([(-w, 0, 0), (w, 0, 0), (w, 0, .5), (-w, 0, .42)], dk(a['beyond'], .8), None)
+        for u0, u1, z0, z1, col in ((-.62, -.2, .42, 1.55, (244, 212, 60)), (.12, .9, .46, 1.2, (176, 196, 206)), (-w, -.62, .44, 1.9, (190, 206, 196))):       # what stands outside: a yellow ambulance's side, a wall
+            F.poly([(max(-w, u0), 0, z0), (min(w, u1), 0, z0), (min(w, u1), 0, z1), (max(-w, u0), 0, z1)], col, dk(col, .7), DT)
+    finally:
+        places_shop.HOLE[0] -= wide
     if a.get('through'):                                                                      # whoever is on the far side, and only where the doorway is
         from PIL import Image, ImageDraw
         old, m = img.copy(), Image.new('L', img.size, 255)

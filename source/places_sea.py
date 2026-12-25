@@ -35,7 +35,7 @@ def ride(x, d, t, long, lively=1., way=0.):
     """(heave m, pitch radians, bow up +) of a boat `long` metres on that swell."""
     q = np.linspace(-long / 2, long / 2, 7)
     z = np.array([swell(x + u + way * t, d, t) for u in q])
-    return float(z.mean()) * lively, float(np.polyfit(q, z, 1)[0]) * lively
+    return float(z.mean()) * lively, float(np.polyfit(q, z, 1)[0]) * lively + (.052 * min(1., (way - 1) / 2) if way > 1 else 0.)      # under way she rides bow up, 3 degrees (level, she looked moored: 25 Dec)
 
 
 # ================================================================================================ water and sky
@@ -232,18 +232,20 @@ def _bow(F, a, t, R):
         if not 0 < age < 1.5:
             continue
         base = level(5.8)
-        for j in range(26):
-            v, up, back = r.uniform(.6, 1.), r.uniform(2.4, 5.6), r.uniform(-1.3, 4.6)
+        for j in range(15):                                                                      # torn flecks of water, no pen line round them (small ringed ovals read as pebbles: 25 Dec)
+            v, up, back = r.uniform(.7, 1.), r.uniform(2.2, 4.6), r.uniform(-.9, 3.8)
             s = age * v
             u, z = 5.7 - back * s, base + .5 + up * s - 4.6 * s * s
-            size = r.choice((.022, .03, .04, .06)) * (1 - age / 1.6) ** .5
-            if z < base:
+            size = r.uniform(.035, .085) * max(0., 1 - age / 1.5) ** .5
+            bend = r.uniform(-.5, .5)
+            if z < base or size < .012:
                 continue
-            vz, vu = up - 9.2 * s, -back                                                           # a drop, longer the way it flies
+            vz, vu = up - 9.2 * s, -back                                                           # a fleck: a blunt head the way it flies, a curling tail behind
             L = math.hypot(vz, vu) + 1e-6
             cu, cz = vu / L, vz / L
-            st = 1 + min(1.1, L * .2)
-            F.poly([(u + size * (st * math.cos(q) * cu - math.sin(q) * cz), 0, z + size * (st * math.cos(q) * cz + math.sin(q) * cu)) for q in np.linspace(0, 6.283, 13)[:-1]], FOAM, INK, .9)
+            tail = 3.2 + min(2.4, L * .5)
+            out = [(1., 0.), (.7, .62), (-.3, .66), (-tail * .5, .30 + bend * .5), (-tail, bend), (-tail * .5, -.22 + bend * .5), (-.3, -.66), (.7, -.62)]
+            F.poly([(u + size * (x * cu - y * cz), 0, z + size * (x * cz + y * cu)) for x, y in out], FOAM, None)
 
 
 KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across

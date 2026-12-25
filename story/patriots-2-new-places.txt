@@ -23,7 +23,7 @@ lager can: at 0.86 0.74, depth 1.2, faces left, turn 40, state crushed, seed 3 (
 lager can: at 0.9 0.74, depth 1.3, faces left, turn 10, state lying, seed 4 (the can on its side)
 curry tub: at 0.94 0.74, depth 1.47, faces left, turn 60, style foil, seed 5 (the last tub)
 night behind: at 0.1 0, depth 1.55, left 0.16 (the dark behind him)
-screen light: at 0.96 1.02, depth 0.95, faces left, spread 0.46, down 0.42, reach 2.7, layer front (the light of the screen)
+screen light: at 0.96 0.945, depth 0.95, faces left, wide 1.2, high 0.45, spread 0.46, down 0.42, reach 2.7, layer front (the light of the screen)
 
 ## view: room-side (side on, him facing right to the screen)
 camera: up 1.32, horizon 760, lens 1650, at 0.12 -2.35, facing 0

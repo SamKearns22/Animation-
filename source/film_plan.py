@@ -27,7 +27,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things. In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
-    A types: from TIME by TIME                        two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
+    A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     A leans: 10 from TIME                             sat, his back goes forward over the desk (degrees; 0: straight again); from the side
     A topples: left from TIME                         sat on a chair, facing us: he goes over sideways, chair and all, by weight (blocks_topple); left or right of the picture. He stays down till the cut
     A does: stumble from TIME                         any blocks_acts act, or `dance disco`; it starts where he stands, and where it ends is where he is
@@ -285,6 +285,10 @@ def _walk(who, kind, way, secs):
     for f in F[a:b + 1]:
         f = dict(f, R=np.array(f['R']), root=np.array(f['root'], float) * [1, 1, 0])
         out.append(f)
+    n = int(round(secs * 24.)) + 1 if secs else len(out)
+    if n != len(out) and .7 < n / len(out) < 1.45:                                           # whole strides only come near the time asked for: the last bit is his pace (two people beside one trolley fell half a second apart, 25 Dec)
+        q = np.linspace(0, len(out) - 1, n)
+        out, go = [out[int(round(v))] for v in q], np.interp(q, np.arange(len(go)), go)
     return out, go, pace
 
 
@@ -506,7 +510,10 @@ class Film:
                 k['deg'] = float(what)
             elif ch == 'types':
                 k.update(t1=k['given'][1] if k['given'][1] is not None else s['t1'])
-                k['jabs'] = self.jabs(w, k['t0'], k['t1'])
+                if what not in ('', 'hard'):
+                    raise Bad('`types: from TIME` or `types: hard from TIME`')
+                k['lift'] = .115 if what == 'hard' else .062
+                k['jabs'] = self.hammer(k['t0'], k['t1']) if what == 'hard' else self.jabs(w, k['t0'], k['t1'])
             elif ch in ('hand R', 'hand L'):
                 m = re.match(rf'(?:to\s+)?({NUM})\s+({NUM})(?:\s+({NUM}))?$', what)
                 m2 = re.match(r"in\s+(\S+)'s\s+([LR])$", what)
@@ -586,14 +593,18 @@ class Film:
         out = [t for i, t in enumerate(out) if not i or t - out[i - 1] > .1]
         return [(t, 'RL'[i % 2]) for i, t in enumerate(out)]
 
+    def hammer(self, a, b):
+        """`types: hard`: the same, for a close look at his hands: one stab after another, two drawings each, whether he speaks or not (word by word it read as hands lying there; 25 Dec)."""
+        return [(a + (4 * i + 2 + n) / FPS, sd) for i in range(int((b - a) * FPS / 4.) + 1) for n, sd in enumerate('LR')]      # (one a drawing behind the other: turn and turn about, seen from the side, one hand's place was always filled by the other)
+
     def lifted(self, w, sd, t):
         """How far that hand is off the keys at t, metres: up just before its jab, down on it."""
         up = 0.
         for k in self.K[w]['types']:
             if k['t0'] - .2 <= t < k['t1'] + .2:
                 for q, side in k['jabs']:
-                    if side == sd and -.17 < t - q < 0:
-                        up = max(up, .062)
+                    if side == sd and -.17 < t - q < -1e-6:
+                        up = max(up, k['lift'])
         return up
 
     # -------------------------------------------------------- what is where at t
@@ -771,7 +782,7 @@ class Film:
                 ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
             ahead = dict(right=.38, left=-.38).get(view, 0.)
             tx = float(np.clip(x + out * (min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
-            ty, ds = p.z1 + .75 * r + self.lifted(w, sd, t), (min(q[1] for q in box), max(q[1] for q in box))
+            ty, ds = p.z1 + .75 * r + (self.lifted(w, sd, t) if p.it['kind'] == 'keyboard' else 0.), (min(q[1] for q in box), max(q[1] for q in box))
             into = min(.075, (ds[1] - ds[0]) / 2) if c_.get('facing', 0.) and view == 'front' else 0.       # from the front, on the thing and not at its edge (his hands stopped behind the keyboard)
             td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0] + into, ds[1] - into))
         X, Y = cam.p(tx, td, ty)
@@ -871,7 +882,9 @@ class Film:
         f['ex'] = {q: v for q, v in ex.items() if q == 'lids' or abs(v) > .004}
         if blink < .5:
             f['ex']['blink'] = 1.
-        down = self.feeling(w, t).get('gaze', 0.) - eyes[1]                                  # the drawing's own eyes go DOWN with a bigger number; ours went in the wrong way up until 24 Dec (`looks: down` looked up)
+        p, q, u = self.now(K['looks'], t)                                                    # a feeling's own glance up or down is only for eyes nobody has sent anywhere: 'pleading' looked at the sky while the plan said at them (25 Dec)
+        sent = (p is not None and p['to'] != 'speaker') * (1. if q is None else 1 - u) + (q is not None and q['to'] != 'speaker') * u
+        down = self.feeling(w, t).get('gaze', 0.) * (1 - sent) - eyes[1]                                  # the drawing's own eyes go DOWN with a bigger number; ours went in the wrong way up until 24 Dec (`looks: down` looked up)
         f['ex']['look'] = (float(eyes[0]), float(np.clip(down, -1, 1)))
         p, q, u = self.now(K['looks'], t)
         cross = (p is not None and p['to'] == 'crossed') * (1 - u) + (q is not None and q['to'] == 'crossed') * u
@@ -892,8 +905,11 @@ class Film:
                 rest = act.at(t, look=eyes[0], turn=0., nod=nod)
                 out = smooth((t - k['t1']) / k['still'])
                 g = between(rest, g, smooth(1 + (t - k['t0']) / LEAD)) if i < 0 else between(g, rest, out)
+                was = B_.joints(w, f) if reach else None
                 f = dict(f, R=np.array(g['R']), root=g['root'])
                 f['R'][B_.B['head']] = rest['R'][B_.B['head']] if view != 'front' else g['R'][B_.B['head']]
+                for sd, (_, far) in reach.items():                                            # a hand on a rail that goes along with him stays on it as he walks (it swung free: nobody pushed the trolley, 25 Dec)
+                    B_.reach(f, w, 'arm' + sd, was['wr' + sd], w=far)
                 if not any(sd in f.get('held', {}) for sd in 'LR') and all(arms.get(sd, [('hang', 1.)]) == [('hang', 1.)] for sd in 'LR'):
                     f.pop('arms', None)
             else:
@@ -1219,7 +1235,8 @@ class Film:
                     b.args['carry'] = (lambda im: [one(o)(im) if 'deck' in b.kind else MED.lay_on(im, cam, b, o, one(o)) for o in q]) if q else None
                     r = next((r for r in s['rolls'] if r['thing'] == b.it['name']), None)
                     b.args['_spin'] = -math.dist(r['a'], b.mid[:2]) / .1 if r else 0.
-                    b.draw(im, cam, t)
+                    with cover.piece(im, b):                                                       # (the checks know it as they know every other piece: without it, a boat's own paint was taken for the sea's, "drawn over" everybody's legs; 25 Dec)
+                        b.draw(im, cam, t)
                 actors.append((b.cam_d(*b.mid[:2]), go, *([(b.x0, b.x1, b.z0, b.z1, b.d0, b.d1)] if turned else [])))
         for name, word, v in st.get('changed', ()):
             next(i for i in self.sets['views'][st['view']]['items'] if i['name'] == name)['raw'][word] = v

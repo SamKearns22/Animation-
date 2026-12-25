@@ -668,13 +668,20 @@ def _prep(r):
             pl['_cn'] = _plane(pl['pts'])
 
 
+DOORWAYS = {'swing doors'}
+WALLED = {'corridor', 'ambulance', 'plan room', 'room', 'dressed room', 'bay'}      # places that have walls of their own
+
+
 def _in_hole(r, pl, q, near=0.02):
     """Is point q (on or by panel pl) inside an opening of pl's own piece (R19: an oven's doorway)?"""
     for h in getattr(r, 'holes', ()):
-        if h['owner'] != pl['owner']:
+        door = h['kind'] in DOORWAYS and h['owner'] != pl['owner']      # an open door cuts the wall it stands in as well (25 Dec: 50 false alarms for walking in at A&E)
+        if door and pl['kind'] not in WALLED:
+            continue
+        if h['owner'] != pl['owner'] and not door:
             continue
         c, n = h['_cn']
-        if n is not None and abs((q - c) @ n) < near and _inside(h['pts'], n, q - n * ((q - c) @ n)):
+        if n is not None and abs((q - c) @ n) < (.25 if door else near) and _inside(h['pts'], n, q - n * ((q - c) @ n)):
             return True
     return False
 

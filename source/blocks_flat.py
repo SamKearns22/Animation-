@@ -1783,6 +1783,7 @@ def _head(S, G):
     scale = u * S.px
     if HEADS is not None:
         px = np.round(px)
+    small = 1.
     M = np.array([1., -1., -1.])
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
@@ -1802,12 +1803,14 @@ def _head(S, G):
     else:
         import blocks_side as SD
         why = 'facing' if facing else SD.can(F)
-        if why:
-            if not facing:
-                SD.say(s['face'], why)
-            d = BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake)
-        else:                                                        # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
-            d = SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
+        if why and not facing:
+            SD.say(s['face'], why)
+        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
+        d = make(scale)
+        q_ = [float(px[i]) + (d.box[n] - 130 * (i == 1)) * scale for n, i in enumerate((0, 1, 0, 1))]
+        if HEADS is None and scale > 1 and (q_[0] > S.W or q_[1] > S.H or q_[2] < 0 or q_[3] < 0):
+            d = make(1.)                                             # a close-up of his hands: a head wholly out of the picture is worked out small and never laid (it took 5 GB and minutes, 25 Dec)
+        if not why:
             d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         im = d.run()
         if key is not None:
@@ -1815,6 +1818,7 @@ def _head(S, G):
                 del SAME[next(iter(SAME))]
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
+    small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
     G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in d.throat] if hasattr(d, 'throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
@@ -1840,6 +1844,9 @@ def _head(S, G):
     if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
         o_ = S.pt(np.zeros(2))
         G['head_box'] = tuple(float(q) / S.px for q in (x0 + _w0[0] - o_[0], o_[1] - y0 - _h0[-1] - 1, x0 + _w0[-1] + 1 - o_[0], o_[1] - y0 - np.nonzero(head.any(1))[0][0]))
+        if small > 1:
+            c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
+            G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
@@ -1849,6 +1856,8 @@ def _head(S, G):
         im[q, :3] = c['skin']
 
     def lay(over=False):
+        if small > 1:
+            return
         h, w = im.shape[:2]
         a0, b0, a1, b1 = max(0, x0), max(0, y0), min(S.W, x0 + w), min(S.H, y0 + h)
         if a1 <= a0 or b1 <= b0:

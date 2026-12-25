@@ -292,6 +292,15 @@ def _add(img, rec, **kw):
 def piece(img, p):
     """One places piece painted onto img (places.painter calls this)."""
     r = REC[0]
+    if r is not None and r.mode == 'cover' and getattr(p, 'kind', {}).get('overall'):      # a light, a night or a wash over the whole picture is no thing anybody can stand behind: what is
+        before = img.copy()                                                              # recorded so far takes its colours (25 Dec: a screen's light "passed through" a hand, and nobody in that dark room was really checked)
+        OPEN[0] += 1
+        try:
+            yield
+        finally:
+            OPEN[0] -= 1
+        repaint_since(0, img, before)
+        return
     raw = p.it['raw']
     text = str(p.args.get('text') or '').strip()
     if r is None or p.d0 is None or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
