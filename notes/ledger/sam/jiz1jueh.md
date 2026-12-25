@@ -30,3 +30,6 @@ My nerd servants tried to make me feel better by creating a real Arceus using ge
 *Highgrove interior, king enraged*
 F*** you, I want the card for my royal collection, not your filthy monstrosity.
 
+### 2026-12-25T11:58:14
+References. 1 and 2, king at Highgrove, 3, king on drive at Highgrove, 4 and 5, Arceus, 6, Arceus using cosmic magic
+
