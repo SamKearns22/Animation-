@@ -528,6 +528,8 @@ def _pocket(S, G, m):
         return
     n = FL._neck_w(G)
     a, b = n + .088 - s.get('gape', 0.), o.w(.0) * 1.03
+    if not lab and FL._joint(s) - .045 < a + .040:                      # the hanging arm covers all but a splinter of it: a detail too small to read is a glitch
+        return
     for sg in (1, -1):
         if lab:
             o.piece([(sg * a, .012), (sg * b, .012), (sg * (b + .006), -.110), (sg * (a + .006), -.110)], c, .75, clip=all_)

@@ -39,6 +39,10 @@ def stand(who, wide=0.):
         for sd in 'LR':
             for b in ('thigh', 'shin'):
                 f['R'][B.B[b + sd]] = B.Rz(B.SG[sd] * math.degrees(wide / 1.5)) @ f['R'][B.B[b + sd]]
+    sd = 'LR'[sum(map(ord, who if isinstance(who, str) else str(who.get('who', '')))) % 2]      # nobody stands as a mirror image: the foot on his easier side (blocks_flat._easy) turns out more and is half a shoe ahead; the weight stays on both
+    f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 24)
+    f['R'][B.B['thigh' + sd]] = f['R'][B.B['thigh' + sd]] @ B.Rx(-3.5)
+    f['R'][B.B['shin' + sd]] = f['R'][B.B['shin' + sd]] @ B.Rx(-1.5)
     f['root'] = f['root'] - [0, ground(B.joints(who, f)), 0]
     return f
 
@@ -233,18 +237,18 @@ def _st(G, sd, name):
     if name == 'out':                                                   # held out to somebody
         if G['side']:
             return Sh + _two(V(.88, -.22) * (lu + lf), lu, lf, V(.2, -1)), Sh + V(.88, -.22) * (lu + lf)
-        return by(P(s['shx'] * s['wide'] + .15, .30), V(.70, .42), .96)
+        return by(P(FL._joint(s) + .185, .265), V(.88, .30), .66)      # the elbow at his side, the forearm coming out and a little at us
     if name == 'shrug':
         if G['side']:
             return by(P(w(.2) + .16, .26), V(1, .35), .95)
-        return by(P(s['shx'] * s['wide'] + .22, .285), V(.80, .55), .98)
+        return by(P(FL._joint(s) + .22, .285), V(.80, .50), .76)
     if name == 'carry':                                                 # an arm hanging with a weight in the hand
         H = Sh + (V(.13 if not G['side'] else .05, -1)) * (lu + lf) * .985
         return Sh + (H - Sh) * lu / (lu + lf) + ax * o * .006 * k * (1 if not G['side'] else -1), H
     if name == 'raise':
         if G['side']:
             return by(Sh + V(.34, .30) * k * 1.0, V(.20, 1), 1.)
-        return by(P(s['shx'] * s['wide'] + .15, .60), V(.12, 1), 1.)
+        return by(P(FL._joint(s) + .15, .60), V(.12, 1), 1.)
     if name in ('desk', 'wheel', 'keys'):
         t = G['J']['F'].get('at', {}).get(name)                         # set in the room by blocks_seats: (height, how far ahead of the hips, how far apart), metres
         h, z, x = t if t else (.72, .40, .13)
@@ -257,11 +261,11 @@ def _st(G, sd, name):
     if name == 'open':                                                  # both hands opened in front of him, level with the chest, inside his own width: "there it is"
         if G['side']:
             return by(P(w(.2) + .22, .27), V(1, .42), .95)
-        return by(P(s['shx'] * s['wide'] + .135, .315), V(.34, .94), .55)      # the elbows at his sides, the forearms coming at us
+        return by(P(FL._joint(s) + .135, .315), V(.34, .94), .55)      # the elbows at his sides, the forearms coming at us
     if name == 'aside':                                                 # the whole arm held out over the floor, the palm down (the Speaker's "Order", a sweep of the hand at the other side)
         if G['side']:
             return by(Sh + V(.52, -.16) * k, V(1, -.06), 1.)
-        return by(P(s['shx'] * s['wide'] + .36, .235), V(.96, -.05), .92)
+        return by(P(FL._joint(s) + .36, .235), V(.96, -.05), .92)
     if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
         t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
         H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
@@ -274,7 +278,7 @@ def _st(G, sd, name):
         a = float(G['J']['F'].get('accuse', 1.))                         # 0 to 1: a jab of it, by the film
         if G['side']:
             return by(Sh + V(.50, .02 + .04 * a) * k, V(1, .06), 1.)
-        return by(P(.140, .375 + .030 * a), V(-.34, 1), .80, .80)
+        return by(P(.158, .355 + .025 * a), V(-.46, .88), .52, .74)
     if name == 'point':                                                 # the whole arm out, the finger at a thing beside him (side on: ahead); F['point'] = {'R': (x, y)} says where, metres from between his feet
         t = (G['J']['F'].get('point') or {}).get(sd)
         d = V(.94, -.34) if t is None else np.asarray(t, float) - Sh
@@ -282,7 +286,7 @@ def _st(G, sd, name):
         return by(Sh + d * (lu + lf) * .95, d, 1.)
     if name == 'wave':                                                  # an arm up over the head with something in the hand
         w = float(G['J']['F'].get('wave', 0.))
-        H = P(s['shx'] * s['wide'] + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k
+        H = P(FL._joint(s) + .12 + .10 * w, .70 - .03 * abs(w)) if not G['side'] else Sh + V(.10 + .10 * w, .52) * k
         H = Sh + (H - Sh) * min(1., (lu + lf) * .98 / np.linalg.norm(H - Sh))
         return Sh + _two(H - Sh, lu, lf, V(1, 0)), H                      # the elbow always bends outwards (side on: ahead), whichever way the hand sways
     raise KeyError(f'no such place for a hand: {name}')
@@ -335,6 +339,11 @@ def lay(G, arms):
             else:
                 E = Sh + B.unit(E - Sh) * l1
                 H = E + B.unit(H - E) * l2
+        if not G['side']:                                               # an arm lifted away from the body takes the shoulder up a little with it: the sleeve then runs on from the collar's slope instead of poking out under it
+            c_, ax_, up_ = FL._on(G, B.SHY)
+            out_ = ax_ * (1 if (G['sh' + sd] - c_) @ ax_ > 0 else -1)
+            u_ = B.unit(E - G['sh' + sd])
+            G['sh' + sd] = G['sh' + sd] + up_ * .026 * k * float(np.clip((u_ @ up_ + .70) / .55, 0, 1) * np.clip(u_ @ out_ / .4, 0, 1))
         G['el' + sd], G['hand' + sd], G['wr' + sd] = E, H, H - B.unit(H - E) * r * .72
         G['lap' + sd] = np.zeros(2)
         a, top = max(near)
@@ -436,34 +445,65 @@ def _skin(G):
     return B.face_of(G['s']).P['col']['skin']
 
 
+ACCUSE = 1                                                       # how 'accuse' is drawn until a film says otherwise (F['accuse_as']): 1 straight out at us, 3 aimed off to one side of us (2, the finger straight up, looks like a rude gesture beside an angry face: not for use)
+
+
+def point_hand(S, H, d, R, sk, up=None):
+    """A hand that points, seen from its side: our circle, one slim finger running straight on along d from the TOP edge of the hand, and the other fingers curled under it (three short lines). So do
+    Gravity Falls, Bob's Burgers, Family Guy and Rick and Morty (references/hands); it was one fat round-ended finger on the middle of a bare ball. up: which side the finger is on."""
+    d = B.unit(np.asarray(d, float))
+    n = np.array([-d[1], d[0]])
+    n = n if n @ (np.array([0, 1.]) if up is None else up) >= 0 else -n
+    at = lambda p: H + (np.asarray(p, float) @ np.stack([d, n])) * R      # noqa: E731  x ahead, y towards the finger's side, in hands
+    fin = FL._curve([(-.10, .985), (.60, .955), (1.40, .915), (2.00, .880), (2.00, .880), (2.25, .835), (2.34, .690), (2.25, .535), (2.00, .480), (2.00, .480), (1.45, .455), (.92, .420), (.92, .430), (.40, .30), (-.10, .40), (-.10, .40)])
+    m = S.disc(H, R) | S.poly(at(fin))
+    S.shape(m, sk, soft=1.0 * S.ss)
+    for p in ([(.93, .43), (.62, .39), (.34, .27)], [(.985, .06), (.72, .10), (.50, .03)], [(.91, -.36), (.68, -.29), (.48, -.33)]):      # under the finger, and between the curled ones
+        q = np.array(p)
+        u = np.linspace(0, 1, 12)[:, None]
+        S.line(at((1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2]), .8)
+
+
+def point_at_us(S, H, R, sk, o):
+    """The same hand pointing straight out of the picture: the fingertip end on, the thumb along the top beside it, the three others curled below (Kitchener, Uncle Sam). o: which way his middle is."""
+    at = lambda p: H + np.asarray(p, float) * [o, 1] * R                    # noqa: E731
+    S.shape(S.disc(H, R), sk)
+    for x, y, r in ((.34, -.74, .29), (.47, -.46, .31), (.52, -.12, .32)):     # curled, one over the other, the nearest the pointing one last
+        S.shape(S.poly(at(FL._curve([(x - 1.35 * r, y + .60 * r), (x, y + .95 * r), (x + 1.05 * r, y + .55 * r), (x + 1.15 * r, y - .10 * r), (x + .75 * r, y - .80 * r), (x - .4 * r, y - .85 * r), (x - 1.35 * r, y - .60 * r)]))) & S.disc(H, R * .995), sk, .8)
+    th = S.poly(at(FL._curve([(-.80, -.42), (-.58, -.16), (-.36, -.06), (-.10, -.10), (.02, -.24), (-.04, -.42), (-.24, -.50), (-.48, -.60), (-.66, -.74)])))
+    S.shape(th & S.disc(H, R * .995), sk, .8, hide=S.disc(at([(-.78, -.62)])[0], .34 * R))      # the thumb folded across under it, its root part of the hand (standing up beside a round fingertip it made an "OK" sign at phone size)
+    a, b = at([(-.30, .66)])[0], at([(.04, .30)])[0]                            # from the knuckle to the tip: it comes a long way out at us, so it widens
+    S.shape(S.tube(np.linspace(a, b, 14), np.linspace(.26, .40, 14) * R, start=True) & S.disc(H, R * .995), sk, .8, hide=S.disc(a, .37 * R))
+    S.shape(S.disc(b, .42 * R), sk)                                            # the fingertip, nearest of all, so biggest
+
+
 def finger(S, G, sd):
-    """A pointing hand: our plain circle with one simple finger, no thumb, no other fingers, no nail (Sam, 25 Dec: "Our hands are circles but a point can produce one simple finger"). 'accuse' front on: at
-    us, the circle bigger as it is nearer and the finger short, its tip the nearest and widest part; anywhere else straight along the arm."""
+    """The pointing hand. 'accuse' front on: at us, bigger as it is nearer; anywhere else straight along the arm."""
     s, k, H, E = G['s'], G['k'], G['hand' + sd], G['el' + sd]
     sk, R = _skin(G), B.hand_r(s) * k
     d = B.unit(H - E)
-    tube = lambda p, q, a, b=None: S.tube(np.linspace(p, q, 14), np.linspace(a, b or a, 14) * R, start=True, end=True)      # noqa: E731
+    how = G['J']['F'].get('accuse_as', ACCUSE)
     if G['view'] == 'front' and G['arm'].get(sd) == 'accuse':
         o = 1. if H[0] < G['sp'][:, 0].mean() else -1.                      # towards his middle
-        n = np.array([-d[1], d[0]])
-        lk, R = .35 + .65 * s['limb'], R * 1.34
-        W_ = H - d * R * .95
+        lk, R = .3 + .7 * s['limb'], R * 1.30
+        W_ = H - d * R * .92
         coat = s['robe'] if s['wear'] == 'robe' else s.get('sleeve', s['top'])
         if not s.get('short') and s['wear'] != 'armour':                    # the sleeve comes at us: wider at the cuff than at the elbow
-            q = np.linspace(E, W_ - d * .030 * k, 14)
-            r_ = np.linspace(.0560 if s['wear'] != 'robe' else .0590, .068, 14) * k * lk
+            q = np.linspace(E, W_ - d * .020 * k, 14)
+            r_ = np.linspace(.0500 if s['wear'] != 'robe' else .0555, .066, 14) * k * lk
             u_ = G['sh' + sd] - E
-            S.shape(S.tube(q, r_, start=True), coat, hide=S.tube(np.linspace(E, E + u_ * .45, 8), np.full(8, .0500 * k * lk), start=False))      # one piece round the elbow; no line across the upper arm it grows from
+            S.shape(S.tube(q, r_, start=True), coat, hide=S.tube(np.linspace(E, E + u_ * .45, 8), np.linspace(.0500, .0535, 8) * k * lk * 1.03, start=False) | S.disc(E - u_ * .02, .044 * k * lk))      # one piece round the elbow; no line across the upper arm it grows from
             if s['wear'] == 'two_piece' or s.get('uni', {}).get('under') in ('footman', 'shirt'):
-                S.shape(S.tube([W_ - d * .034 * k, W_ - d * .004 * k], np.array([.060, .058]) * k * lk, start=False), s.get('shirt', (244, 244, 240)), .9)
-        S.shape(S.disc(H, R), sk)
-        way = B.unit(np.array([.80 * o, -.60]))                            # forward and a little down and in: end on it read as a ring, upwards as a finger raised
-        a_ = H + way * R * .10
-        S.shape(S.tube(np.linspace(a_, H + way * R * 1.55, 16), np.linspace(.27, .39, 16) * R, start=True, end=True), sk, hide=S.disc(a_, .33 * R))      # its root is open: it grows out of the circle
+                S.shape(S.tube([W_ - d * .024 * k, W_ + d * .006 * k], np.array([.056, .054]) * k * lk, start=False), s.get('shirt', (244, 244, 240)), .9)
+        if how == 1:
+            point_at_us(S, H, R, sk, o)
+        else:
+            point_hand(S, H, B.unit(np.array([-.93 * o, .20])) if how == 3 else B.unit(np.array([.55 * o, .83])), R, sk, up=np.array([0, 1.]))
         return
-    S.shape(tube(H + d * .3 * R, H + d * 2.45 * R, .29, .25), sk)           # behind the circle, so the circle stays whole
-    S.shape(S.disc(H, R), sk)
-
+    point_hand(S, H, d, R, sk, up=np.array([0, 1.]) if abs(d[0]) > .3 else np.array([1. if d[1] < 0 else -1., 0]) * (G['face'] if G['side'] else np.sign(d[0]) or 1.))
+    if (s['wear'] == 'two_piece' or s['wear'] == 'robe') and not s.get('short') and not (s.get('uni') and s['uni'].get('under') not in ('footman', 'shirt')):      # the cuff shows between hand and sleeve
+        lk = .3 + .7 * s['limb']
+        S.shape(S.tube([G['wr' + sd] - d * .010 * k, G['wr' + sd] + d * .014 * k], np.array([.038, .037]) * k * (.4 + .6 * lk), start=False), s.get('shirt', (244, 244, 240)) if s['wear'] == 'two_piece' or s.get('uni') else s['top'], .85)
 
 
 FL.FINGER = finger

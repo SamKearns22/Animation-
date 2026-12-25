@@ -13,7 +13,8 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 
 ## 2. The body
 - **Three drawings, front, side and back,** worked out from one build. Landmarks: a hanging elbow at the waist, wrist at the crotch, fingertips mid-thigh. Every person keeps their own lengths in every shot; clothes never change the skeleton.
-- **Arms and body are one piece:** one outline from the collar over the shoulder and down the arm. At rest the arm is never a straight rod: the upper arm leans out a little, the elbow points a touch outward, the hand sits just clear of the upper thigh. Standing legs are straight. No weight on one leg (Sam: awkward).
+- **Arms and body are one piece,** and the outline has three parts: a gentle slope from the collar (about 25 degrees), a clear round corner over the joint, then the arm falls. **The chest fits between the arms:** about 73% of the shoulders' width, so the arms hang outside it (measured on nine cartoon suits and a real one, 25 Dec: `references/shoulders/README.md`). A hanging arm leans out 3 to 6 degrees and comes back in; the cuffs are never wider than the shoulders; the sleeve's inner line starts a third of the way down, clear of the chest pocket. A jacket ends at the hand.
+- **Standing is never a mirror image:** one arm a little looser, one foot turned out more and half a shoe ahead; the legs straight and the weight on both (Sam: weight on one leg is awkward). The kit does all of this by itself.
 - **From behind** there is no jaw or chin crease, no far-side nose or beard, and hands held in front are hidden.
 - Everyone shares the house look, keeps their clothes and design through a turn, and is a believable size beside the others.
 
@@ -29,7 +30,7 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 - **Seated:** the head never dips below its seated height on the way up or down. Standing up 1.1 s (feet back first, hips lift into the lean); sitting down 1.3 s (slows before the seat, settles); a plonk 0.55 s.
 
 ## 5. Hands and props
-- Every hand is a plain circle; grips are implied. The one finger gesture is pointing, the same circle with one simple finger, never a drawn fist, thumb or nail (Sam, 25 Dec: "Our hands are circles but a point can produce one simple finger"): `arms: R accuse` points at us, `arms: R point` at a thing beside or ahead; the kit draws the hand. Anything else: the whole arm or a prop.
+- Every hand is a plain circle; grips are implied. The one finger gesture is pointing, the same circle with one slim finger that runs straight on from the top edge of the hand in the arm's own line, the others curled under it in two or three short lines, no nail (Sam, 25 Dec: "Our hands are circles but a point can produce one simple finger"; then of a fat finger on the middle of a bare ball: "too penis-like, not pointing straight, unnerving"; how cartoons do it: `references/hands/README.md`). `arms: R accuse` points at us, `arms: R point` at a thing beside or ahead; the kit draws the hand. (The new hand waits for Sam's Y, 25 Dec.) Anything else: the whole arm or a prop.
 - **Holding:** the upper arm hangs, the forearm comes forward. A thing shown to us across the palm (a phone screen, a badge) goes over the hand; a thing gripped with the fingers on our side (a glass, a handle, a fan of cards) has the hand over it. Never behind the head or back. One prop a hand, and the prop turns to suit the arm, never the wrist.
 - A hat or helmet is fitted to the head as drawn. Badges and bands are part of the garment, under the arms.
 

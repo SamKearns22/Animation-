@@ -41,3 +41,4 @@ Everybody is in `story/christmas_preach-people.txt` under the plan's letters; cl
 - 25 Dec: Sam: "Cast is fine, learn to point (produce a pointing finger), 3. No" (no practice clip of the uniforms). The pointing hand is in the kit (`blocks_poses.finger`); picture sent to him.
 - 25 Dec: job finished: cast approved by Sam, pointing hand drawn and sent (animations/christmas-preach-pointing.jpg). Not seen moving: the arm coming up (the plain circle turns into the pointing hand half way).
 - 25 Dec: Sam on the first pointing hand (a fist with thumb and fingers): "No. Our hands are circles but a point can produce one simple finger." Redrawn so in the kit and the rule put in `guides/figure-rig.md` 5. Why it went wrong: I copied the posters' hand and not our style (Statement Three).
+- 25 Dec: the pointing hand is answered (Sam, in the film's chat: no) and has moved to notes/shoulders-job.md; this chat asks nothing more about it.
