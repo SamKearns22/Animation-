@@ -97,3 +97,22 @@ sea band: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/life
 lifeboat: references/patriots-2-new/lifeboat-crew.jpg; references/patriots-2-new/lifeboat-plan.jpg
 dinghy: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/dinghy-2.jpg
 night behind: references/patriots-2-new/bedroom-1.jpg
+
+# Christmas Preach (25 Dec): Highgrove's hall, front and drive; the toy shop
+carved mantel: references/christmas-preach/sam-1-king-tree-fireplace.jpg
+lit tree: references/christmas-preach/sam-1-king-tree-fireplace.jpg; references/christmas-preach/sam-2-king-close-tree.jpg
+hall painting: references/christmas-preach/sam-1-king-tree-fireplace.jpg
+hall doorway: references/christmas-preach/sam-1-king-tree-fireplace.jpg
+hall chair: references/christmas-preach/sam-1-king-tree-fireplace.jpg
+highgrove drive: references/christmas-preach/sam-3-king-drive-front-door.jpg; references/places/christmas-preach/drive-01-front-door-pots-hello.jpg
+highgrove front: references/christmas-preach/sam-3-king-drive-front-door.jpg; references/places/christmas-preach/drive-02-whole-front-1986-hello.jpg; references/places/christmas-preach/drive-03-creeper-front-hello.jpg
+box ball pot: references/christmas-preach/sam-3-king-drive-front-door.jpg; references/places/christmas-preach/drive-01-front-door-pots-hello.jpg
+shrub bed: references/christmas-preach/sam-3-king-drive-front-door.jpg
+toy shelves: references/places/christmas-preach/shop-02-aisles-roof-signs-swindon-adver.jpg; references/places/christmas-preach/shop-06-wall-of-boxes-swindon-adver.jpg; references/places/christmas-preach/shop-03-soft-toys-swindon-adver.jpg
+shop counter: references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg
+shop till: references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg
+tent sign: references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg
+queue rail: references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg
+hanging sign: references/places/christmas-preach/shop-02-aisles-roof-signs-swindon-adver.jpg
+blue fascia: references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg
+ball cage: references/places/christmas-preach/shop-04-bikes-aisle-swindon-adver.jpg

@@ -1,15 +1,78 @@
-# The film template's place (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera). Copy to story/NAME-places.txt.
-# Start from a furnished room, never a blank one: `ready:` office | grand office | living room | meeting room | waiting room | street | high street
-# (story/ready-places.txt: their pieces and cameras). Then make it the film's own: its colours, `without:` what it would not have, pieces of its own (the words: top of source/places_furniture.py and places_street.py).
+# Christmas Preach: its three places (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera).
+# Highgrove's pieces: top of source/places_estate.py. The toy shop's: top of source/places_toyshop.py. Marks for people: notes/christmas-preach-places.md "For the film".
 
-# place: office
-colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+# place: hall
+colours: wall 84 52 46 | floor 104 66 46 | ceiling 150 134 112 | trim 122 92 74 | green 112 122 74
 
-## plan (the office)
-ready: office
-without: the desk; the desk chair; the bin
-desk: at 0.95 0, depth 3.95, things papers mug phone tray pens, colour wood, seed 1 (the desk)
+## plan (the hall at Highgrove, as Sam's photo 1)
+dressed room: x -3 to 3, z 0 to 3.9, depth -1.6 to 4.1, style grand, wall wall, floor floor, ceiling ceiling, trim trim (the room)
+rug: at 0 0, depth 2.2, wide 4.2, deep 3, colour 132 44 40, second 206 170 112, pattern diamonds (the rug)
+hall doorway: at -0.34 0, depth 4.1, high 3 (the doorway)
+hall painting: at 1.42 1.86, depth 4.1, wide 1.7, high 1.3 (the gilt painting)
+carved mantel: at 1.24 0, depth 4.1, wide 1.7, seed 2 (the fireplace)
+wall picture: at -2.3 1.5, depth 4.1, shows portrait, wide 0.8, high 1.05 (the portrait)
+lit tree: at -0.78 0, depth 3.1, wide 1.75, high 2.75, seed 3 (the Christmas tree)
+hall chair: at -0.62 0, depth 1.5, faces away, turn 12, colour green (the green chair)
 
-## view: office (straight on, the whole of two people)
-camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
-people: A 3.6, B 4.7
+## view: hall wide (straight on, as photo 1: hips up)
+camera: up 1.35, horizon 1249, lens 1650, at 0 0, facing 0
+people: K 1.5
+
+## view: hall close (chest up)
+camera: up 1.35, horizon 1420, lens 2550, at 0 0, facing 0
+people: K 1.5
+
+# place: drive
+colours: stone 208 190 152 | gravel 212 199 170
+
+## plan (the front door of Highgrove and its drive, as Sam's photo 3)
+highgrove drive: x -34 to 34, z -0.05 to 0, depth -8 to 40, gravel gravel, dark 0, lean 0, lean to 0.7 5.6 8.5, grooves -1.5 7.6 -0.7 8.6 2.4 7.4 1.6 8.3 2.7 9.4 1.7 9, dug 0 0 0 (the drive)
+highgrove front: at 1.2 0, depth 21.5, door -2.4, stone stone (the front of the house)
+shrub bed: at -4.7 0, depth 15.6, wide 3.4, high 2.1, seed 1 (the shrubs on the left)
+shrub bed: at 5.6 0, depth 15.7, wide 5, high 1.5, seed 4 (the shrubs on the right)
+box ball pot: at -2.95 0, depth 14.9, seed 1 (the left box ball)
+box ball pot: at 0.65 0, depth 14.6, seed 2 (the right box ball)
+shrub bed: at 0.35 0, depth 13.7, wide 1.3, high 0.42, sort low, seed 2 (the low plant)
+
+## view: drive (from the drive, the King near us on the left)
+camera: up 1.5, horizon 1170, lens 1500, at 0 0, facing 0
+people: K 4.5, F 8.2, G 8.4, H 9.4
+
+# place: shop
+colours: wall 226 230 236 | floor 96 142 200 | ceiling 238 240 240 | trim 52 118 206
+
+## plan (a toy superstore: the till counter and its queue)
+dressed room: x -4.6 to 4.8, z 0 to 3.5, depth -2.2 to 10.4, style institution, wall wall, floor floor, ceiling ceiling, trim trim, dado 0.02 (the room)
+toy shelves: at -2.3 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds packs, shelves 6, colour 34 36 52, seed 1 (the packs behind the till, left)
+toy shelves: at 0.15 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds packs, shelves 6, colour 34 36 52, seed 2 (the packs behind the till, middle)
+toy shelves: at 2.6 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds boxes, shelves 6, seed 3 (the shelves behind the till, right)
+blue fascia: at 0.1 2.62, depth -2.2, faces away, wide 9.4, words PAY HERE, every 4.7 (the band behind the till)
+shop counter: at 0.1 0, depth 2.35, faces away (the counter)
+shop till: at -0.5 0.96, depth 2.3 (the till)
+tent sign: at 0.36 0.96, depth 2.3 (the sold out sign)
+queue rail: at 1.75 0, depth 3.3, to 3.5 6.3 (the right rail)
+toy shelves: at -4.35 0, depth 1.6, faces right, holds soft, shelves 5, seed 5 (the soft toys)
+toy shelves: at -4.35 0, depth 4.1, faces right, holds boxes, seed 6 (the left wall's shelves)
+toy shelves: at -4.35 0, depth 6.6, faces right, holds cars, seed 7 (the left wall's far shelves)
+toy shelves: at 4.55 0, depth 7.2, faces left, holds boxes, seed 10 (the right wall's far shelves)
+toy shelves: at -3.2 0, depth 10.15, holds boxes, seed 11 (the back shelves, 1)
+toy shelves: at -0.75 0, depth 10.15, holds soft, shelves 5, seed 12 (the back shelves, 2)
+toy shelves: at 1.7 0, depth 10.15, holds boxes, seed 13 (the back shelves, 3)
+toy shelves: at 4.1 0, depth 10.15, wide 1.3, holds cars, seed 14 (the back shelves, 4)
+blue fascia: at 0.1 2.62, depth 10.4, wide 9.4 (the band on the back wall)
+ball cage: at -2.6 0, depth 5.6, seed 1 (the cage of balls)
+hanging sign: at -1.7 2.75, depth 7.2, words GAMES (the games sign)
+hanging sign: at 1.9 2.75, depth 8.6, words SOFT TOYS, wide 1.7, colour 52 118 206 (the soft toys sign)
+hung stars: at xs -3.4 -2.2 -0.9 0.4 1.5 2.9 3.9, drops 0.35 0.55 0.3 0.6 0.35 0.5 0.3, z 0 to 3.5, x -4 to 4, depth 5.9, size 0.16 (the baubles and stars)
+
+## view: shop counter (from behind the counter, the queue facing us)
+camera: up 1.72, horizon 800, lens 1580, at 0.15 -1.45, facing 0
+people: C 1.5, M 3.3, K 3.75, P 4.6, Q 5.3, R 6.1
+
+## view: shop side (side on: the cashier left, the queue right)
+camera: up 1.6, horizon 900, lens 1050, at 6.8 4.1, facing -90
+people: C 1.5, M 3.3, K 3.75, P 4.6, Q 5.3, R 6.1
+
+## view: shop queue (from behind the queue, the cashier facing us)
+camera: up 1.75, horizon 800, lens 1500, at 1.5 9.9, facing 187
+people: C 1.5, M 3.3, K 3.75, P 4.6, Q 5.3, R 6.1
