@@ -152,9 +152,9 @@ def frame(**k):
     """A standing frame, arms hanging. Bones named in k are given as 3x3 turns."""
     R = np.repeat(np.eye(3)[None], len(BONES), 0)
     for s in 'LR':
-        R[B['uarm' + s]] = Rz(-SG[s] * 82) @ Ry(-SG[s] * 10)
-        R[B['farm' + s]] = Rz(-SG[s] * 84) @ Ry(-SG[s] * 24)
-        R[B['hand' + s]] = Rz(-SG[s] * 84) @ Ry(-SG[s] * 24)
+        R[B['uarm' + s]] = Rz(-SG[s] * 82) @ Ry(-SG[s] * 4)
+        R[B['farm' + s]] = Rz(-SG[s] * 84) @ Ry(-SG[s] * 13)
+        R[B['hand' + s]] = Rz(-SG[s] * 84) @ Ry(-SG[s] * 13)
         R[B['foot' + s]] = Ry(SG[s] * 9)
         R[B['thigh' + s]] = Rz(SG[s] * 1.5)
         R[B['shin' + s]] = Rz(SG[s] * 1.0)
@@ -790,7 +790,7 @@ TH = np.linspace(-np.pi, np.pi, 40, endpoint=False)
 WEAR = {                                                 # the top's hem, how thick, how long the sleeves
     'tee': dict(hem=-.035, grow=.014, sleeve=.52, vneck=0), 'suit': dict(hem=.09, grow=.022, sleeve=1.0, vneck=1, skirt=.27, open=1), 'dress': dict(hem=.10, grow=.008, sleeve=.34, vneck=0, skirt=.50, flare=.11),
     'coat': dict(hem=.10, grow=.030, sleeve=1.0, vneck=1, skirt=.62, open=1, flare=.05), 'cardigan': dict(hem=-.05, grow=.02, sleeve=1.0, vneck=1), 'jumper': dict(hem=-.07, grow=.020, sleeve=1.0, vneck=0),
-    'two_piece': dict(hem=.09, grow=.020, sleeve=1.0, vneck=1, skirt=.245, open=1, flare=.012), 'robe': dict(hem=-.05, grow=.020, sleeve=1.0, vneck=1, skirt=.80, open=1, gap=40, flare=.10, **{'from': .10}),
+    'two_piece': dict(hem=.09, grow=.020, sleeve=1.0, vneck=1, skirt=.220, open=1, flare=.012), 'robe': dict(hem=-.05, grow=.020, sleeve=1.0, vneck=1, skirt=.80, open=1, gap=40, flare=.10, **{'from': .10}),
     'armour': dict(hem=-.062, grow=.022, sleeve=0, vneck=0), 'bomber': dict(hem=-.075, grow=.026, sleeve=1.0, vneck=0)}
 
 
