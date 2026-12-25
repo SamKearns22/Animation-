@@ -3,9 +3,9 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 94 (P, Q, R restless, never in step), 102 (weight and contact), 11 (nothing moves before his answer to the board)
-- **Done:** shot 5 joined up (Arceus, three ropes, magic, hole, his eyes up and back); his hand on the green chair; the shot board with the shop choices sent to Sam, 25 Dec (`animations/christmas-preach-board.jpg`)
-- **Next:** (Opus, high) 1 his answer on the other five shots; 2 his answer on the shop picture, then its movement: the cashier's shake turned in, P, Q, R shuffling, the couple's sigh and drop; 3 on his Y, the animatic (first new film: the closer look, job-packs "Checks and animatic")
-- **Needs Sam:** Y or notes on the six shot pictures (sent 25 Dec, `animations/christmas-preach-shot1.jpg` to `shot6.jpg`); the King's pointing hand is asked in the King's chat. Also his notes on the cast sheet and places (in those chats) and his six recorded lines
+- **Done:** all six shots drawn and sent as pictures (`animations/christmas-preach-shot1.jpg` to `shot6.jpg`); the toy shop to his seven notes; shot 5 joined up (`source/christmas_preach_drive.py`)
+- **Next:** (Opus, high) PAUSED for the shoulders and pointing hand (notes/shoulders-job.md; Sam, 25 Dec: "in separate before continuing"). When he passes them: 1 the six shots redrawn, sent once more for his Y; 2 movement in shot 3 (the cashier's shake turned in, P, Q, R shuffling, the couple's sigh and drop); 3 on his Y, the animatic (first new film: the closer look, job-packs "Checks and animatic")
+- **Needs Sam:** nothing until the shoulders are done; then Y or notes on the six shots (his only notes on them so far are the shoulders and the finger). His six recorded lines, whenever he has them
 - **Read:** job-packs "Build", then "Checks and animatic"; the top of `source/christmas_preach_drive.py` (shot 5)
 - **Lost / Added:** added: a slack rope lying at the end; the gentle servant's hand held out as it calms. Changed: shot 4 a little wider than shot 2, so that the raised arm is in the picture
 - **Open rule requests:** none
@@ -81,6 +81,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 5 | 3 | whole | very products more please (read as: vary the products more) | nothing repeated | `toy shelves` knew four kinds of stock; now `holds variety`: 28 kinds of toy, one or two of each, never the same on the next shelf | no critique | done; new kind |
 | 6 | 3 | whole | Sign should be 3/4 too to face crowd | facing | choice: the notice turned 48 degrees towards the queue | no critique | done |
 | 7 | all | - | Show me the shots you need approving | - | - | - | six pictures sent, animations/christmas-preach-shot1.jpg to shot6.jpg |
+| 8 | 1, 2, 4 | whole | the connecting area between arms, shoulders and torso is still incorrect. Look at the way he stands, the way arms hang, the way the shoulder curve goes into the pocket torso | arms and body one piece | seen before (body-kit rows 6, 7): only the line was mended, never the shapes under it | no critique | open: notes/shoulders-job.md |
+| 9 | 4 | the arm up | Pointing finger too penis-like, not pointing straight, unnerving | hands | `R accuse` (blocks_poses), drawn by the King's chat; I sent it on without saying what it looked like | no critique | open: notes/shoulders-job.md |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **Sam, 25 Dec, the toy shop (typed in the first chat, seen in its record):** "I can settle this. I want the shot from the side of the queue, counter at the end to the left, everyone turned slightly inwards rather than all pointing to the side, just like the queue in Patriot Christmas." Reference: references/christmas-preach/queue-patriot-christmas-1.jpg, -2.jpg. The turned flat drawing is being made: notes/turned-in-job.md. The question about a side-on head shake is dropped unless the turned one does not read.
