@@ -10,3 +10,14 @@
 - **Open rule requests:** none
 - **For Claude:** shot 5: clip time to film time by a rising map: 0 = the cut, 2.95 = "real Arceus", 6.25 = "genetic", 8.55 (hole opens) = line 5's end +.3, 14.8 = the cut; MEN A = F, C = G, the one taken V = H (clip.py's Sheet draws into the picture: turn its metres into the drive's: Arceus 0.65 across, 8.5 away; people go dark through `places_estate.nightfall`). Hand on the chair: `K hand R: to -.335 .912` hovers beside it: move the chair (`hall chair`, about .91 m high there) or use `on the hall chair`; from shot 2 on he stands with `arms: hang` (his arm is carried over the cut and wings out). After 3pm on 25 Dec: pictures of the real 2026 speech's room beside our hall (sam-1 wins). Subtitles show the swear whole until finish.py stars and bleeps it
 
+
+
+## Until 25 Dec, the shoulders job's end (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 94 (P, Q, R restless, never in step), 102 (weight and contact), 11 (nothing moves before his answer to the board)
+- **Done:** all six shots drawn and sent as pictures (`animations/christmas-preach-shot1.jpg` to `shot6.jpg`); the toy shop to his seven notes; shot 5 joined up (`source/christmas_preach_drive.py`)
+- **Next:** (Opus, high) PAUSED for the shoulders and pointing hand (notes/shoulders-job.md; Sam, 25 Dec: "in separate before continuing"). When he passes them: 1 the six shots redrawn, sent once more for his Y; 2 movement in shot 3 (the cashier's shake turned in, P, Q, R shuffling, the couple's sigh and drop); 3 on his Y, the animatic (first new film: the closer look, job-packs "Checks and animatic")
+- **Needs Sam:** nothing until the shoulders are done; then Y or notes on the six shots (his only notes on them so far are the shoulders and the finger). His six recorded lines, whenever he has them
+- **Read:** job-packs "Build", then "Checks and animatic"; the top of `source/christmas_preach_drive.py` (shot 5)
+- **Lost / Added:** added: a slack rope lying at the end; the gentle servant's hand held out as it calms. Changed: shot 4 a little wider than shot 2, so that the raised arm is in the picture
+- **Open rule requests:** none
+- **For Claude:** shot 5 hangs on the words of line 5 (`when()`), so his recording moves it. Shop: HIS view (decision below) is staged in `shop side`, all seven seen, the sign facing us; all turned in, the picture sent to Sam 25 Dec (`animations/christmas-preach-shot3.jpg`). The board's shop choices are dead. After 3pm on 25 Dec: pictures of the real 2026 speech's room beside our hall (sam-1 wins). Subtitles show the swear whole until finish.py stars and bleeps it. `off` lines now leave the mouth shut; a place's `dark` now darkens its people too; people not on the plan are laid far to near (a rope was over the King)

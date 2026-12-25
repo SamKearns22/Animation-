@@ -51,7 +51,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | what | file | notes |
 |---|---|---|
 | **Sitting** (chair, bench, desk, car), standing, rising; arms folded, on hips, clasped, behind, thinking, facepalm, shrug, shock, wave; hands at chin, cheek, mouth, ear, eyes, lap, desk, wheel, keys, trouser pocket; a pointing finger, straight at us (`accuse`) or at a thing (`point`) | `source/blocks_poses.py`, `source/blocks_seats.py` | side on and facing us, any build |
-| Standing as people do: shoulders with a real corner, a chest between the arms, arms that hang, no mirror image; a slim pointing hand (at us, or at a thing) | `source/blocks_flat.py`, `source/blocks_poses.py` | every person, by itself; 25 Dec, waits for Sam's Y; measured references: `references/shoulders/README.md` |
+| Standing as people do: shoulders with a real corner, a chest between the arms, arms that hang, no mirror image; a slim pointing hand (at us, or at a thing) | `source/blocks_flat.py`, `source/blocks_poses.py` | every person, by itself; Sam's Y 25 Dec; measured references: `references/shoulders/README.md` |
 | **Held things:** mug, pint, phone, paper, book, clipboard, microphone, pen, briefcase | `source/blocks_flat.py` | the plan's `holds:` |
 | **Walks and other recorded moves,** feet planted | `source/blocks_moves.py`, `source/blocks_mocap.py` | the plan's `walks:`, `runs:` |
 | **Off their feet and on the move,** seen from the side: run, stumble, lean, kneel, crouch, squat, all fours, sit on the floor, lie on back or front, on the elbows, get up, climb a wall or ladder, pick up, carry light or heavy | `source/blocks_acts.py` | the plan's `does:` |
