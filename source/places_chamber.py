@@ -82,14 +82,16 @@ def _print(*files):
 
 def room(c, zoom, size):
     """(the empty chamber, how far across the floor every dot of it is) for one camera and framing."""
-    key = hashlib.sha1(repr((sorted(c.items()), zoom, size, _print('commons_set.py', 'sets.py'))).encode()).hexdigest()[:20]
+    key = hashlib.sha1(repr((sorted(c.items()), zoom, size, _print('commons_set.py', 'sets.py', 'places_chamber.py'))).encode()).hexdigest()[:20]
     if key in _ROOM:
         return _ROOM[key]
     fn = os.path.join(DATA, 'rooms', key + '.npz')
     if not os.path.exists(fn):
+        import body
         import sets as S
         CS = _cs()
         was, CS.B.SS = CS.B.SS, size[0] / 1080
+        soft, body.SMOOTH[0] = body.SMOOTH[0], False                    # each shape is drawn alone and the nearest kept: a line's soft edge would show the bare page through it
         try:
             img = Image.new('RGBA', size, (0, 0, 0, 0))
             zb, S.ZBUF[0] = S.ZBUF[0], np.full((size[1], size[0]), np.inf, np.float32)
@@ -99,7 +101,7 @@ def room(c, zoom, size):
             finally:
                 S.ZBUF[0] = zb
         finally:
-            CS.B.SS = was
+            CS.B.SS, body.SMOOTH[0] = was, soft
         rgb = Image.new('RGBA', size, (255, 255, 255, 255))
         rgb.alpha_composite(img)
         os.makedirs(os.path.dirname(fn), exist_ok=True)

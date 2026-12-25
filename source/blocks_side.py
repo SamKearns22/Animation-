@@ -187,6 +187,7 @@ class Draw:
 
     # ------------------------------------------------------------------------------------------ the drawing, back to front
     def run(self):
+        self.P = __import__('blocks_beard').lips(self.P); self.bm = None      # bm: a beard drawn as hair, once there is one
         P, c, ex = self.P, self.P['col'], self.ex
         self.im = np.zeros((self.h * SUPER, self.w * SUPER, 4), np.float32); self.im[..., :3] = BF.INK
         N = np.zeros(self.im.shape[:2], np.uint8)
@@ -201,7 +202,7 @@ class Draw:
         nk, sk = self.mask(self.neck), self.mask(self.skull)
         nk = np.where(np.arange(nk.shape[0])[:, None] < nk.shape[0] - 3, nk, 0).astype(np.uint8)
         self.paint(nk, c['skin'] if bald else c['shade']); N[nk > 127] = BF.NECK
-        self.ink(self.neck[:24], 1.); self.ink(self.neck[24:48], 1.)
+        self.ink(self.neck[:24], 1.); self.ink(self.neck[24:49], 1.)      # (up under short hair: it stopped short of it, and left the nape open; Sam's Y, 24 Dec)
         if not bald:                                                  # under the hair the back of the head is not drawn: the neck there is one colour
             sk = np.minimum(sk, 255 - self.mask([(-400, 58), (self.o['corner'][0] - 13, 58), (self.o['corner'][0] - 13, 400), (-400, 400)]))
         self.paint(sk, c['skin'])
@@ -236,6 +237,8 @@ class Draw:
                 z = np.zeros_like(m); cv2.polylines(z, ps, False, 255, max(1, int(round(self.lw * SUPER * .62))), cv2.LINE_AA, 4)
                 self.paint(np.minimum(z, m), col)
         self._glasses(arm=True)
+        if self.bm is not None:
+            __import__('blocks_beard').side_join(self)
         self._ear(N)
         return self._out(N)
 
@@ -253,8 +256,12 @@ class Draw:
         el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(r * self.scale * SUPER))) + 1,) * 2)
         sk, nk = self.mask(self.skull), self.mask(self.neck)
         nk[-2 * SUPER:] = 0
-        w = cv2.dilate(np.maximum(sk, nk), el(k['thick'] + 1))
-        w = cv2.morphologyEx(cv2.morphologyEx(w, cv2.MORPH_CLOSE, el(34)), cv2.MORPH_OPEN, el(13))      # it bridges the hollows of the face, and the nose is a soft bump
+        px = lambda r: max(1, int(round(r * self.scale * SUPER)))                     # noqa: E731
+        grow = lambda q, r: np.clip((r + .5 - cv2.distanceTransform(np.where(q > 127, 0, 255).astype(np.uint8), cv2.DIST_L2, 5)) * 255, 0, 255).astype(np.uint8)       # noqa: E731  by distance: the same round brush, but its size costs nothing (a close shot took over a minute a drawing; Patriots 2, 24 Dec)
+        thin = lambda q, r: 255 - grow(255 - q, r)                                          # noqa: E731
+        e = px(34) + 2
+        w = cv2.copyMakeBorder(grow(np.maximum(sk, nk), px(k['thick'] + 1)), e, e, e, e, cv2.BORDER_REPLICATE)
+        w = grow(thin(thin(grow(w, px(34)), px(34)), px(13)), px(13))[e:-e, e:-e]      # it bridges the hollows of the face, and the nose is a soft bump
         a = np.array(k['slot'], float); top, bot = a[:, 1].min() + 3, a[:, 1].max() - 3; b = float(self.at(a[:, 0].max(), 0.)) + 8
         slot = self.mask(np.vstack([[(140, top)], BF.smooth([(20, top), (b + 8, top), (b, top + 12), (b, bot - 12), (b + 8, bot), (20, bot)], 60), [(140, bot)]]))
         self.skin = np.minimum(sk, slot)
@@ -340,6 +347,8 @@ class Draw:
         c, done = self.P['col'], False
         for ln in self.P.get('lines', []):
             q = BF.smooth(ln['p'], 30)
+            if ln.get('smile') and self.bm is not None:                # it would run into the beard
+                continue
             if ln.get('smile') and (done or abs(q[0, 0]) > 62 or q[:, 1].mean() < 40):    # one line beside the mouth is plenty
                 continue
             if q[:, 0].mean() < -4 or not (ln.get('smile') or q[:, 1].mean() < -50):
@@ -355,6 +364,9 @@ class Draw:
         P, c = self.P, self.P['col']
         if 'beard' not in P:
             return
+        import blocks_beard as BD
+        if BD.hairy(P):                                                # a full beard is hair, front and side alike (Sam's Y, 24 Dec)
+            return BD.side(self, sk, N)
         b = P['beard']; e = np.array(b['edge'], float); t = b.get('thick', 6)
         full = [y for x, y in b['edge'] if x > 95 and y < 45]           # a full beard: under the nose, past the corner of the mouth, up the cheek to the hair before the ear, in one sweep
         if full:

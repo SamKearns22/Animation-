@@ -533,6 +533,8 @@ def _box3(p):
     d1 = p.d1 if p.d1 is not None else p.d0
     if p.it['kind'] == 'grated window':
         d1 = p.d0 + float(p.args.get('deep', 0.45))
+    if p.kind.get('band'):                       # a band of water rises and falls: whatever floats beside it is parted from it by distance, never by height (Patriots 2, 25 Dec)
+        return (min(p.x0, p.x1), max(p.x0, p.x1), min(p.z0, p.z1), max(p.z0, p.z1) + 1.5, min(p.d0, d1), max(p.d0, d1))
     if p.it['kind'] == 'ceiling dome':          # Coplifting, Sam 18 Dec: a dome hangs BELOW the ceiling; its box sat at
         r = float(p.args.get('r', 0.08))        # the ceiling's own height, so the tile joints (at 2.998) were painted
         return (p.x0 - r, p.x0 + r, p.z0 - r, p.z0 - 0.003, p.d0 - r, p.d0 + r)   # over it from below
@@ -646,7 +648,7 @@ def _nudged(a, b, o, most=.3):
     return _behind(a, b, o)
 
 
-_ROOMS = {'plan room', 'room', 'dressed room', 'street', 'commons chamber', 'full benches'}
+_ROOMS = {'ambulance', 'plan room', 'room', 'dressed room', 'street', 'commons chamber', 'full benches'}
 _GROUND = {'street', 'commons chamber', 'full benches'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
 _LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
@@ -715,7 +717,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     key = (id(desc), view, tuple(layers), LENS_ORDER[0])
     if key not in _SORTED:
         ps = [p for p in pieces(desc, view) if layer_of(v, p.it) in layers]
-        turned = [p for p in ps if p.turned and p.d0 is not None]       # chat 14: an angled camera's pieces go by
+        turned = [p for p in ps if p.turned and p.d0 is not None and not p.kind.get('overall')]       # (a light over the whole picture is laid last, over the people too, wherever its lamp stands: Patriots 2, 24 Dec) chat 14: an angled camera's pieces go by
         if 'facing' in v['camera'] and len(turned) > 1 and LENS_ORDER[0]:                  # the lens (turned_order), layer line or not
             ids = {id(p) for p in turned}
             _SORTED[key] = ([(depth_of(p.it), p) for p in ps if id(p) not in ids and depth_of(p.it) is not None

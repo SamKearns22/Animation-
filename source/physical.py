@@ -35,8 +35,8 @@ HANGS = ('bag',)                # held with the arm down
 FLAT = dict(phone=(.072, .148), paper=(.164, .230), book=(.170, .236), clipboard=(.188, .264), pen=(.147, .011), mic=(.21, .05))      # laid down: wide, deep (m). The rest stand
 FOOT = dict(mug=.036, pint=.075, bag=.312)                                                                                          # from the hand down to what it stands on
 NO_TOP = re.compile(r'chair|sofa|bench|throne|plant|tree|bin\b|lamp|radiator|car\b|fence|rope|rug|cane|stage|door|window|bed|cot|hut|shelf|shelves|till|chiller|presents')
-_NOT = {'room', 'dressed room', 'plan room', 'street', 'rug', 'sunlight', 'floor tiles', 'slats', 'floor', 'carpet', 'ceiling', 'floor carpet', 'wall door', 'red stage', 'grotto hut'}
-_ROOM = {'dressed room', 'plan room', 'room'}
+_NOT = {'sea band', 'low sky', 'ambulance', 'ambulance side', 'room', 'dressed room', 'plan room', 'street', 'rug', 'sunlight', 'floor tiles', 'slats', 'floor', 'carpet', 'ceiling', 'floor carpet', 'wall door', 'red stage', 'grotto hut'}
+_ROOM = {'ambulance', 'dressed room', 'plan room', 'room'}
 
 
 def settle(F):

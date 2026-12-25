@@ -1,7 +1,7 @@
 """MAP  blocks_acts: the flat people off their feet and on the move (body kit stage 6, part 2; Sam, 23 Dec). All of it flat drawings, any build, seen from the side.
 
   act(name, who, view='right') .. everything for one act: dict(F=the frames, 24 a second, behind(S, G, i), front(S, G, i)=what is drawn behind and in front of the person). ACTS: the names
-  still poses ................... crouch, squat, kneel, kneel2 (both knees), sit_floor, fours, lie_back, lie_front, prop (on the elbows), lean_wall, lean_table
+  still poses ................... crouch, squat, kneel, kneel2 (both knees), sit_floor, fours, lie_back, lie_trolley (half sat up; the plan's `rides`), lie_front, prop (on the elbows), lean_wall, lean_table
   moves ......................... run, kneel_down, crouch_down, lie_down, get_up (off the front), rise (off the back), stumble, climb_wall, ladder, pick_up, carry, carry_heavy
   Q(who) ........................ the measures of one build, and its key poses: Q.key(hip, spine, head, feet, hands). A key says where hip, ankles and hands ARE (metres on the floor), so a
                                   knee, sole or palm stays where it is put, on a heavy man, an older one or a child alike
@@ -166,6 +166,17 @@ class Q:
         L = self.foot(z + (self.T + self.S) * .60) if bent else out
         return self.key((z, hy), (-90, -90, -86), q.pop('head', -70), L, (far + .02 * k, self.heel + .030 * k, -76.), knee=1.,
                         **dict(dict(hL=('at', z - self.sh * .28, hy + self.fr + self.r * .7, .4, 1.), hR=('at', z - self.sh + self.arm * .97, self.r * 1.02, 0, 1)), **q))
+
+    def lie_trolley(self, up=42., z=0.):
+        """On a trolley with its back up `up` degrees: hips on the mattress (y 0), head on the pillow, legs out, a hand on the stomach and one by the side."""
+        k = self.k
+        hy, sp = self.seat * .82, up - 90.                                      # he sinks a little into the mattress
+        far = z + (self.T + self.S) * .985
+        sh = np.array([z + self.sh * sin(sp), hy + self.sh * cos(sp)])
+        n = np.array([cos(sp), -sin(sp)])                                       # out of his chest
+        belly = np.array([z, hy]) + .30 * (sh - (z, hy)) + n * (self.fr * .86 + self.r * .5)
+        return self.key((z, hy), (sp * .82, sp, sp), sp + 14, (far, self.heel + .03 * k, -80.), (far - .02 * k, self.heel + .03 * k, -76.), knee=1.,
+                        hL=('at', *belly, 1., -.4), hR=('at', z + .10 * k, hy + self.r * .9, -1., -.35))
 
     def lie_front(self, z=0., prop=0., **q):
         """Flat on the front, forearms on the floor ahead; prop: 1 up on the elbows. z: the hips; the head lies ahead (+z)."""
@@ -641,7 +652,7 @@ def _pose(name, **k):
     return lambda who: (lambda q: dict(F=still(q, getattr(q, name)(**k))))(Q(who))
 
 
-ACTS = dict({n: _pose(n) for n in ('crouch', 'squat', 'kneel', 'fours', 'sit_floor', 'lie_back', 'lie_front')}, kneel2=_pose('kneel2', low=1.), prop=_pose('lie_front', prop=1.), lean_wall=walls, lean_table=tables,
+ACTS = dict({n: _pose(n) for n in ('lie_trolley', 'crouch', 'squat', 'kneel', 'fours', 'sit_floor', 'lie_back', 'lie_front')}, kneel2=_pose('kneel2', low=1.), prop=_pose('lie_front', prop=1.), lean_wall=walls, lean_table=tables,
             run=run, stumble=stumble, kneel_down=kneel_down, crouch_down=crouch_down, lie_down=lie_down, get_up=get_up, rise=rise, climb_wall=climb_wall, ladder=ladder, pick_up=pick_up, carry=carry, carry_heavy=carry_heavy)
 
 
