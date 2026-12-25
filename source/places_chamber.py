@@ -13,6 +13,7 @@ IN A PLAN           crowd: looks at badenoch | opposition jeers .45 from "vibes"
                      (card) and laid down by distance, part by part (flatsolid), as every other flat person is
   stands here ...... something the room's own drawing already shows (the Table, a despatch box): nothing drawn, but feet keep out of it, a hand lies on it and eyes find it by name
 """
+import gc
 import hashlib
 import math
 import os
@@ -133,7 +134,7 @@ def room(c, zoom, size):
     return _ROOM[key]
 
 
-@kind('commons chamber', plan=True, band=True, still=False)
+@kind('commons chamber', plan=True, band=True, still=False, laid=True)
 def chamber(p, img, cam, a, t):
     import cover
     c = a['piece'].view['camera']
@@ -145,7 +146,7 @@ def chamber(p, img, cam, a, t):
         np.minimum(zb, z, out=zb)
 
 
-@kind('stands here', plan=True, band=True)
+@kind('stands here', plan=True, band=True, laid=True)
 def stands_here(p, img, cam, a, t):
     """(the room has drawn it)"""
 
@@ -529,11 +530,14 @@ def _draw_cards(S, q, moments, zoom, size):
     ppm = q['ppm'] * z * u
     heads, FL.HEADS = FL.HEADS, {} if ppm < 300 else None
     try:
-        return [card(q, frame(S, q, k), ((q['X'] - cx) * z + 540) * u, ((q['Y'] - cy) * z + 960) * u, ppm, size) for k in moments]
+        for k in moments:                                               # (handed over one at a time: a whole shot of a big face is hundreds of megabytes)
+            yield card(q, frame(S, q, k), ((q['X'] - cx) * z + 540) * u, ((q['Y'] - cy) * z + 960) * u, ppm, size)
+            FL.SAME.clear()
     finally:
         FL.HEADS = heads
         B.face_of.__globals__.get('_FACES', {}).clear()                 # (big heads kept from picture to picture filled the memory)
         FL.SAME.clear()
+        gc.collect()                                                    # (a made head is 68 MB and points at itself: without this they stayed, and a helper grew to 8 GB and was killed)
 
 
 def cards(S, todo, zoom, size, told=None):
@@ -629,13 +633,14 @@ def member(name):
     return mp(int(name[2:]))
 
 
-@kind('full benches', plan=True, band=True, still=False, told=told_apart, member=member)
+@kind('full benches', plan=True, band=True, still=False, laid=True, told=told_apart, member=member)
 def benches(p, img, cam, a, t):
     told = (a.get('feed') or {}).get('crowd') or NOBODY
     import cover
     c = a['piece'].view['camera']
     S, (_, z, seat) = shot(c), room(c, _zoom(cam.cam), img.size)
     row = lambda p: p[0] * (p[1] + 1)                                    # noqa: E731
+    _flat().SAME.clear()                                                # the last 24 big heads kept filled the memory, and a render waited for ever for a helper that had been killed (25 Dec)
     todo = sorted(doing(S, told, t), key=lambda q: -q[0]['d'])
     for (q, _), k in zip(todo, cards(S, todo, _zoom(cam.cam), img.size, told)):
         if k is not None:

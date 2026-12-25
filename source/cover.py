@@ -290,11 +290,11 @@ def _add(img, rec, **kw):
 
 @contextlib.contextmanager
 def piece(img, p):
-    """One places piece painted onto img (places.painter calls this)."""
+    """One places piece painted onto img (places.painter calls this). A kind marked `laid` lays every dot by its own distance (the House of Commons): as one box round everybody it was nearer than all of them."""
     r = REC[0]
     raw = p.it['raw']
     text = str(p.args.get('text') or '').strip()
-    if r is None or p.d0 is None or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
+    if r is None or p.d0 is None or p.kind.get('laid') or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
         yield
         return
     before = img.copy()
