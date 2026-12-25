@@ -279,6 +279,13 @@ def _st(G, sd, name):
         if G['side']:
             return by(Sh + V(.50, .02 + .04 * a) * k, V(1, .06), 1.)
         return by(P(.158, .355 + .025 * a), V(-.46, .88), .52, .74)
+    if name == 'rest_on':                                               # his hand lying on a thing beside him (a chair back): the upper arm hangs by his side, the forearm goes out to it. F['rest_on'] = {'R': (x, y)}
+        H = np.asarray((G['J']['F'].get('rest_on') or {}).get(sd, P(.38, .10)), float) - [0, r * .30]      # it sinks a little onto it, never balanced on top
+        E = down(7)
+        n = np.linalg.norm(H - E)
+        if not .62 * lf <= n <= lf:                                       # too near or too far for that: the upper arm swings just as much as it must
+            E = min((down(q) for q in range(0, 60, 2)), key=lambda e: abs(np.linalg.norm(H - e) - float(np.clip(n, .62 * lf, lf))) + .002 * abs(np.linalg.norm(e - down(7))))
+        return E, H
     if name == 'point':                                                 # the whole arm out, the finger at a thing beside him (side on: ahead); F['point'] = {'R': (x, y)} says where, metres from between his feet
         to = (G['J']['F'].get('point_to') or {}).get(sd)                  # (a plan's `points:`) the fingertip ON a place of the picture, the elbow bent by how near it is
         if to is not None:
@@ -307,7 +314,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse', 'point')
+STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse', 'point')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 

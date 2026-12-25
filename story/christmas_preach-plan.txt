@@ -72,7 +72,9 @@ K arms: R accuse from "you"
 view: drive
 people: K
 # Sam, 25 Dec: "it makes no sense for Charles to be in front facing us, he needs to be observing the action with Arceus and reacting appropriately." His body side on to it, his face turned in so that it can be read; nearer than he was, so that the eyebrow shows on a phone
-K: at -0.86 2.42, faces right
+K: at -0.84 2.42, faces right
+# Sam, 25 Dec: "I believe we want to zoom in on this scene by 10%."
+camera: view 1.1 times at 512 1010
 K turns: in
 # F, G, H, their ropes, Arceus, the magic and the hole: source/christmas_preach_drive.py (their marks: MEN there), timed on this line's words
 changes: the drive dark 0 to 1, from "genetic" by "intelligence"
@@ -84,7 +86,8 @@ K face: unimpressed | droll from line 5 end +.55 by line 5 end +.8 | unimpressed
 K looks: right | up right from "genetic" by "genetic" +.5 | right from line 5 end +4.3 by line 5 end +4.7
 # the star's own light on him
 K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line 5 end +4.3
-K arms: R pocket
+# his hand hangs at his side: in his pocket he had none to be seen (Sam, 25 Dec: "have you noticed that Charles has no hands?")
+K arms: hang
 
 ## shot 6 (the hall, closest of all): to end +0.6
 view: hall close
