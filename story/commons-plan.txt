@@ -1,6 +1,6 @@
 # The House of Commons test scene (Sam, 21 Dec: "a test animatic of all our camera angles characters and scenes"): fourteen shots through all twelve
 # cameras. No voices: the words are Hansard's of 17 December, each with its talking time. The shots, cameras, lengths and words are Sam's: locked.
-# At a box (both hands on it: an `arms:` line lifts one into a gesture, `hang` puts it back): -1.6235 0.8294 (government), 1.6235 0.8294 (opposition). Somebody's own seat: python3 source/places_chamber.py seats NAME
+# At a box (both hands on it: an `arms:` line lifts one into a gesture, `hang` puts it back): -1.3794 0.8294 (government), 1.3794 0.8294 (opposition). Somebody's own seat: python3 source/places_chamber.py seats NAME
 
 line 1 speaker: The Prime Minister. | at 3.9, takes 1.16
 line 2 burnham: Thank you, Mr Speaker. | at 6.6, takes 1.33
@@ -20,7 +20,7 @@ line 14 mp71: Merry Christmas, Mr Speaker. | at 42.3, takes 1.67
 ## shot chamber (the whole House full, every head on the PM at the box): to 3
 view: commons-2
 people: burnham, speaker
-burnham: at -1.6235 0.8294, faces right
+burnham: at -1.3794 0.8294, faces right
 burnham face: calm
 burnham leans: 7
 burnham looks: us | reading from 2.0 over .5
@@ -45,13 +45,13 @@ speaker holds: nothing from 3.9 over .2
 view: commons-1
 people: burnham
 burnham face: calm
-burnham: at -1.6235 0.8294, faces left
+burnham: at -1.3794 0.8294, faces left
 
 ## shot pm (the PM reads, then looks up: "power up"): to 15.4
 view: commons-3
 people: burnham
 burnham face: calm
-burnham: at -1.6235 0.8294, faces us
+burnham: at -1.3794 0.8294, faces us
 burnham looks: us from 12.3 over .5
 burnham arms: open from 12.65 over .65 | hang from 14.25 over .7
 
@@ -65,7 +65,7 @@ burnham looks: reading from 16.5 over .5
 view: commons-9
 people: burnham
 burnham face: calm
-burnham: at -1.6235 0.8294, faces right
+burnham: at -1.3794 0.8294, faces right
 burnham looks: us from 18.6 over .5
 burnham leans: 19 from 18.4 over .5 | 7 from 20.9 over .5
 burnham arms: R aside from 19.0 over .5 | hang from 20.5 over .5
@@ -74,7 +74,7 @@ burnham arms: R aside from 19.0 over .5 | hang from 20.5 over .5
 join: later
 view: commons-8
 people: badenoch
-badenoch: at 1.6235 0.8294, faces left
+badenoch: at 1.3794 0.8294, faces left
 badenoch face: calm
 badenoch leans: 7
 badenoch looks: reading | us from 22.2 over .5 | reading from 23.9 over .5
@@ -84,7 +84,7 @@ badenoch hand L: on the opposition box .17
 ## shot vibes (the Opposition leader: "Hope is just a vibe"): to 29.4
 view: commons-4
 people: badenoch
-badenoch: at 1.6235 0.8294, faces us
+badenoch: at 1.3794 0.8294, faces us
 badenoch looks: us from 26.0 over .5
 badenoch leans: 19 from 24.4 over .5 | 7 from 25.9 over .5
 badenoch face: calm | smug slight from 26.0 over .4 | calm from 26.6 over .4
@@ -101,7 +101,7 @@ badenoch face: smug slight from 31.2 over .4
 view: commons-10
 people: burnham
 crowd: looks at badenoch | government jeers from 32.8
-burnham: at -3.0706 0.9529, up 0.1176, faces right
+burnham: at -2.6353 0.9529, up 0.1176, faces right
 burnham sits: 0.4235
 burnham leans: 0
 burnham looks: us
@@ -123,7 +123,7 @@ speaker sits: stands from 35.2 over 1
 view: commons-11
 people: mp145
 crowd: looks at mp145
-mp145: at 2.79 -5.4588, up 0.1176, faces us
+mp145: at 2.3547 -5.4588, up 0.1176, faces us
 mp145 face: calm
 mp145 looks: us
 mp145 turns: left
@@ -134,7 +134,7 @@ mp145 arms: L read | R open L read from 39.2 over .5 | R hang L read from 41.3 o
 view: commons-12
 people: mp71
 crowd: looks at mp71
-mp71: at -5.0235 2.1765, up 0.8235, faces us
+mp71: at -4.7623 2.1765, up 0.8235, faces us
 mp71 face: calm
 mp71 looks: us
 mp71 holds: L paper
