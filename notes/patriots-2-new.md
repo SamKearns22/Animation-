@@ -14,29 +14,27 @@
 - **Open rule requests:** none
 - **For Claude:** start the render with nothing else heavy running (each worker takes 3 to 4 GB; a second big job got one killed); /tmp helpers are gone: `source/sheet.py FILM TIMES` for frames. Kept frames are online, so only changed shots are drawn. If usage runs out it comes back at 4:01am UK time: carry on.
 
-## Animatic 1: what was found (25 Dec: the clipping check, the stranger's look, the critique, my own look)
+## Animatic 1: what was found, and how each was mended (chat 4, 25 Dec; each looked at as frames over time)
 | shot | found | state |
 |---|---|---|
-| room, keys, screen | night room as bright as day | mended: `night behind` in source/places_boxroom.py |
-| ambulance, bay, alone | a lone pink ball by the patient or on the paramedic's chest: his own far hand | mended in the tool: blocks_acts.lie_trolley |
-| ambulance, bay, doctor, alone | his legs and a boot over the blanket | mended in the tool: places_medical._blanket |
-| boat, crew | four crew in one pose, all pointing | mended in the plan (b hangs his arms, c folds them): look at it moving; crewa's hand sits oddly on his chest |
-| boat, crew, dinghy, doors | faces too mild at that size | mended in the plan: `big`; look again |
-| dinghy, doors | camera too far off | mended before drawing |
-| doors | they walk through the door leaves and frame; checker: 17 cm | mended in the plan (doors to 90, marks nearer the trolley): check again |
-| doors | nobody pushes the trolley | OPEN: param's or paraf's hand on its rail |
-| doors | the clipping check calls the open doorway a wall (about 50 of its 65 lines) | OPEN: tool: teach source/world.py or clipstamp the same as `opened()` in source/physical.py |
-| keys | the check says the screen's light passes through his hand: a light is laid over everything | OPEN: tool: false alarm, leave `overall` pieces out |
-| dinghy | the check says the far water is drawn over legs (up to 1800 dots) | OPEN: look full size at 21-22 s, then plan or tool |
-| bay, doctor | doctor's body 9 cm into nursea's forearm | OPEN: move nursea's mark back |
-| keys | hands hover, no jab seen | OPEN: bigger jabs in the insert |
-| crew | nobody grips the rail | OPEN: one or two hands on it |
-| dinghy | eyes read as at us, not at each other or the crew; people posed, not cold | OPEN: arms round themselves, `looks` at the hand; the bailer reads as nothing |
-| ambulance | param folds his arms, does not tend him | OPEN: a hand on the blanket or the rail till her line, then folded |
-| doctor | nods and chat barely seen, they leave one by one | OPEN: nods a little bigger, leave in twos |
-| screen | badge slides on his arm and the poppy is hidden while he clutches | OPEN: look at 33 to 35 s full size |
-| boat | spray like pebbles; boat sits level | OPEN: bigger flat splashes, bow up |
-| not faults | "wedges swallow the room" (the only light is the screen, his script), "nobody left at the end of the topple", A&E doors open and out of sight, his badge (his own design), AMBULANCE going out of frame as we push in | left |
+| room, keys, screen | night room as bright as day | mended (chat 3), looked at moving: fine |
+| room, keys | a black wedge over things right in front of the lit screen | mended in the places file: the light now starts at the desk top and is as wide as the desk (chat 3 had called it "not a fault"; it was one) |
+| ambulance, bay, alone | a lone pink ball; legs over the blanket | mended (chat 3), looked at moving: gone |
+| boat, crew | one pose for four | mended: one wipes spray, one shades his eyes, two hold the rail, one points; the camera takes in all four |
+| crew | nobody grips the rail | mended |
+| boat | spray like pebbles; sits level | mended in the tool (places_sea): torn flecks without a pen line; bow up 3 degrees under way |
+| dinghy | eyes at us or at the sky | mended in the tool (film_plan.frame): a feeling's own glance no longer overrides a written `looks` |
+| dinghy | far water "over" the legs | false alarm, mended in the tool (film_plan, cover.py): a boat with people aboard was unknown to the check, and equal colours fooled it |
+| ambulance | param does not tend him | mended: both hands busy till her line, then folded |
+| doors | through the door leaves; nobody pushes | mended in the tool (film_plan): a hand on a rail stays there while he walks, and `by TIME` is now kept exactly, so all four go at the trolley's pace |
+| doors | the open doorway called a wall | mended in the tool (places_medical.swing_doors, world._in_hole) |
+| keys | hands hover, no jab | mended in the tool: `types: hard` |
+| keys | the screen's light "passes through" his hand | mended in the tool (cover.piece): a light over the whole picture tints what was recorded, so people in a dark room are really checked now |
+| bay, doctor | doctor's body in nursea's forearm | mended: she stands 12 cm further back |
+| doctor | nods barely seen, they leave one by one | mended: each nods twice, they go close behind each other |
+| screen | badge slides, poppy hidden | not a fault: looked at 33 to 35 s, the arm turns and the badge goes with it |
+| drawing time | a close-up of hands drew his giant head out of the picture: 50 s and 5 GB a drawing | mended in the tools (blocks_flat._head, blocks_side): 9 s |
+| not faults | "nobody left at the end of the topple", A&E doors open and out of sight, his badge (his own design), AMBULANCE going out of frame as we push in | left |
 
 ## Sam's order (24 Dec, his words)
 "Treat this content as brand new and rebuild the film from beginning to Final using all the tools kits and processes we use now. The test is to see what you produce with our improved project. Do not contact me or halt for any reason until you have a final film. This means it must be produced within eight chats. You will be permitted three rounds of animatics, review and critique before the final."
