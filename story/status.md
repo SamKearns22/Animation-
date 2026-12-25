@@ -20,5 +20,4 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Waiting for Sam to say go
 
-- **Fights, crowds and vehicles as plan words** (offered 25 Dec, to wait for The Patriots 2 rebuild; not answered yet).
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
