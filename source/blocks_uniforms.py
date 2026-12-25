@@ -1,0 +1,434 @@
+"""MAP  blocks_uniforms: working clothes for the flat people (The Patriots 2 built again, 24 Dec 2026). Flat drawings, one colour a shape, front, side and back, on any build.
+
+  In a people file, one line:   flat: WORDS
+    paramedic ................ bottle-green shirt tucked in, epaulettes, chest pockets, black belt, cargo pockets (references/patriots-2-new/paramedics-1.jpg)
+    scrubs R G B ............. V-neck scrubs with a chest pocket (doctor-1.jpg)
+    tunic R G B .............. a nurse's tunic: open collar, white piping, zip, hip pockets, fob watch
+    crew ..................... lifeboat crew: yellow jacket, red life jacket with black straps, white helmet with its chin strap (crew-1.jpg)
+    lifejacket R G B ......... a foam life jacket over whatever coat the person's `outfit:` line gives (dinghy-1.jpg)
+    coat | hoodie ............ a zipped coat with pockets and a hood, a hoodie with its pouch and strings
+    then, after commas: stethoscope, lanyard, hood, no helmet
+  dress_as(s, line) .......... puts it on a CAST entry (blocks_people calls it)
+    oxygen ................... an oxygen mask over nose and mouth with its strap round the head, its tube going down to the chest (oxygen-mask-1, -2.jpg); as a line of its own (`flat: oxygen`) it goes over
+                               whatever the person wears already, a balaclava too. The leads and the rest of the tube: the trolley's own `leads` and `tube` (places_medical)
+"""
+import re
+
+import numpy as np
+
+import blocks_body as B
+import blocks_flat as FL
+import blocks_shapes  # noqa: F401  (the plain garments these go over)
+import blocks_wear as W
+from blocks_dd_b import On, cuff
+
+dk = B.dk
+INK_ = FL.INK
+BLACK, SILVER, WHITE = (34, 34, 40), (196, 202, 206), (244, 244, 240)
+for _n, _of in (('tucked_tee', 'plain_tee'), ('tucked_jumper', 'plain_jumper')):          # a shirt tucked in: it ends at the belt
+    B.WEAR[_n] = dict(B.WEAR[_of], hem=-.034)
+    W.DESIGN[_n] = W.DESIGN[_of]
+    FL.GARB[_n] = FL.GARB[_of]
+_mir = lambda p: [(-x, y) for x, y in p]                                                   # noqa: E731
+_skin = lambda s: tuple((s.get('tint') or {}).get('skin', s.get('skin', B.SK)))            # noqa: E731
+
+
+def _both(o, p, col, w=.9, **k):
+    o.piece(p, col, w, **k)
+    o.piece(_mir(p), col, w, **k)
+
+
+def _put(S, G, p, col, w=.9, line=None):
+    S.shape(S.poly(FL.body(G, np.asarray(p, float) * [{'front': 1, 'right': 1, 'left': -1, 'back': -1}[G['view']], 1])), col, w)
+
+
+# ------------------------------------------------------------------------------------------------ on the chest
+def _paint(S, G, m):
+    o, s = On(S, G, m), G['s']
+    u = s['uni']
+    {'paramedic': _paramedic, 'scrubs': _scrubs, 'tunic': _tunic, 'crew': _crew_front, 'coat': _coat, 'hoodie': _hoodie}[u['kind']](o, s, u, FL._neck_w(G))
+    if u.get('jacket'):
+        _life(o, s, u['jacket'], FL._neck_w(G), u['kind'] != 'crew')
+
+
+def _belt(o, y0=.010, y1=-.050):
+    o.piece([(-.5, y0), (.5, y0), (.5, y1), (-.5, y1)], BLACK, .8)
+    if o.v == 'front':
+        o.piece([(-.024, y0 - .006), (.024, y0 - .006), (.024, y1 + .006), (-.024, y1 + .006)], SILVER, .7)
+
+
+def _paramedic(o, s, u, n):
+    top = s['top']
+    if o.v == 'front':
+        o.piece([(-n * .72, .53), (n * .72, .53), (0, .425)], _skin(s), .8)
+        o.line([(0, .425), (.002, .2), (0, .0)], .75)
+        for y in (.36, .28, .20, .12):
+            o.ball(.0, y, .0055, dk(top, .7), .5)
+        for sg in (1, -1):
+            x = sg * o.w(.33) * .43
+            o.piece([(x - .036, .345), (x + .036, .345), (x + .036, .262), (x, .254), (x - .036, .262)], dk(top, 1.12), .8)
+            o.piece([(x - .039, .352), (x + .039, .352), (x + .037, .326), (x, .317), (x - .037, .326)], dk(top, 1.12), .8)
+    elif o.side:
+        x = o.f(.33) - .045
+        o.piece([(x - .02, .350), (x + .035, .350), (x + .035, .255), (x - .02, .262)], dk(top, 1.12), .75)
+    else:
+        o.line([(-o.w(.40) * .8, .395), (0, .385), (o.w(.40) * .8, .395)], .7)
+    _belt(o)
+
+
+def _vee(o, s, n, deep, band):
+    if o.v == 'front':
+        o.piece([(-n * .98, .53), (n * .98, .53), (0, deep)], _skin(s), 0)
+        for sg in (1, -1):
+            o.strap([(sg * (n * .98 + .004), .53), (sg * -.004, deep - .004)], .0085, band, .8)
+
+
+def _scrubs(o, s, u, n):
+    top = s['top']
+    _vee(o, s, n, .392, dk(top, .9))
+    if o.v == 'front':
+        x = o.w(.3) * .50
+        o.piece([(x - .040, .318), (x + .040, .318), (x + .040, .230), (x - .040, .230)], dk(top, 1.05), .75)
+        o.line([(x - .040, .304), (x + .040, .304)], .5)
+        for sg in (1, -1):
+            o.line([(sg * o.w(-.03) * .93, .0), (sg * o.w(-.03) * .90, -.066)], .6)
+    elif o.v == 'back':
+        o.line([(-.17, .405), (0, .392), (.17, .405)], .7)
+
+
+def _tunic(o, s, u, n):
+    top = s['top']
+    if o.v == 'front':
+        o.piece([(-n * .80, .53), (n * .80, .53), (0, .420)], _skin(s), .8)
+        o.line([(0, .42), (.002, .2), (0, -.07)], .75)
+        for sg in (1, -1):
+            x = sg * o.w(.02) * .52
+            o.piece([(x - .046, .052), (x + .046, .052), (x + .046, -.045), (x - .046, -.045)], top, .7)
+            o.piece([(x - .046, .052), (x + .046, .052), (x + .046, .038), (x - .046, .038)], WHITE, .6)
+        x = -o.w(.33) * .48                                                   # the fob watch, pinned upside down on her chest
+        o.piece([(x - .009, .345), (x + .009, .345), (x + .007, .312), (x - .007, .312)], SILVER, .6)
+        o.ball(x, .298, .0165, SILVER, .7)
+        o.ball(x, .298, .0105, WHITE, .4)
+    elif o.side:
+        x = o.f(.02) - .055
+        o.piece([(x - .03, .052), (x + .03, .052), (x + .03, .038), (x - .03, .038)], WHITE, .6)
+    else:
+        o.line([(-.17, .405), (0, .392), (.17, .405)], .7)
+        o.strap([(-.06, .12), (.06, .12)], .012, top, .7)
+
+
+def _crew_front(o, s, u, n):
+    if o.v == 'front':
+        o.line([(0, .47), (.002, .2), (0, -.07)], .8)
+    for y in (.005,):
+        o.piece([(-.5, y + .012), (.5, y + .012), (.5, y - .012), (-.5, y - .012)], SILVER, .6)
+
+
+def _coat(o, s, u, n):
+    top = s['top']
+    if o.v == 'front':
+        o.line([(0, .47), (.003, .2), (0, -.07)], .9)
+        for sg in (1, -1):
+            o.line([(sg * o.w(.1) * .72, .105), (sg * o.w(.1) * .46, .035)], .8)
+    elif o.side:
+        o.line([(o.f(.08) - .025, .105), (o.f(.03) - .075, .035)], .8)
+    o.piece([(-.5, -.040), (.5, -.040), (.5, -.12), (-.5, -.12)], dk(top, .86), .7)
+
+
+def _hoodie(o, s, u, n):
+    top = s['top']
+    if o.v == 'front':
+        a = o.w(.05) * .62
+        o.piece([(-a * .66, .125), (a * .66, .125), (a, .035), (a, -.030), (-a, -.030), (-a, .035)], dk(top, .94), .8)
+        for sg in (1, -1):
+            o.line([(sg * .026, .455), (sg * .030, .40), (sg * .027, .345)], 1.1, WHITE)
+    o.piece([(-.5, -.040), (.5, -.040), (.5, -.12), (-.5, -.12)], dk(top, .86), .7)
+
+
+def _life(o, s, c, n, foam):
+    """A life jacket: two front panels, a yoke behind, black straps. foam: the thick square kind, longer; else the crew's, shaped at the waist."""
+    lo = .085 if foam else .130
+    hi, d = .474, dk(c, .86)
+    w = o.w
+    if o.v == 'front':
+        q = [(n * .95, .53), (n + .042, .505), (w(.45) * .80, hi - .010), (w(.38) * .70, .36), (w(.3) * .76, .25), (w(.2) * .82, lo + .012), (w(.2) * .80, lo), (.010, lo), (.010, .355), (n * .62, .43)]
+        _both(o, q, c, 1, round_=False)
+        if foam:
+            for sg in (1, -1):
+                o.line([(sg * .018, .265), (sg * w(.27) * .78, .265)], .7)
+        else:
+            for sg in (1, -1):
+                o.piece([(sg * w(.36) * .22, .372), (sg * w(.36) * .66, .372), (sg * w(.36) * .66, .350), (sg * w(.36) * .22, .350)], SILVER, .6)
+        for y in ((.335, .165) if foam else (.205,)):
+            e = w(y) * (.80 if y > .3 else 1.02)
+            o.strap([(-e, y), (e, y)], .0115, BLACK, .7)
+            o.piece([(-.026, y + .017), (.026, y + .017), (.026, y - .017), (-.026, y - .017)], SILVER if not foam else (58, 58, 64), .7)
+    elif o.side:
+        f, b = o.f, o.b
+        o.piece([(f(.45) * .1, .52), (f(.455) + .05, .485), (.5, .40), (.5, lo), (f(.15) - .10, lo), (f(.3) - .115, .30), (f(.4) - .11, .42)], c, 1)
+        o.piece([(-.5, .52), (-b(.45) * .2, .52), (-b(.4) * .25, .40), (-b(.3) * .42, .26), (-b(.2) * .42, lo + .03), (-.5, lo + .03)], c, 1)
+        for y in ((.335, .165) if foam else (.205,)):
+            o.strap([(-.5, y), (.5, y)], .0115, BLACK, .7)
+    else:
+        o.piece([(-n - .03, .53), (n + .03, .53), (w(.45) * .80, hi), (w(.36) * .74, .34), (w(.24) * .78, .22), (w(.2) * .78, lo + .02), (-w(.2) * .78, lo + .02), (-w(.24) * .78, .22), (-w(.36) * .74, .34), (-w(.45) * .80, hi)], c, 1)
+        if not foam:
+            o.piece([(-.075, .372), (.075, .372), (.075, .350), (-.075, .350)], SILVER, .6)
+        o.piece([(-.030, .505), (.030, .505), (.024, .470), (-.024, .470)], d, .7)
+        for y in ((.335, .165) if foam else (.205,)):
+            e = w(y) * (.80 if y > .3 else 1.02)
+            o.strap([(-e, y), (e, y)], .0115, BLACK, .7)
+
+
+# ------------------------------------------------------------------------------------------------ at the neck, on the sleeves and legs
+def _collar(S, G):
+    s = G['s']
+    if G['side'] and G.get('torso') is not None:                               # from the side the plain garment draws the body itself: what is on it goes on after
+        _paint_all(S, G, G['torso'])
+        for e in S.edge(G['torso']):
+            S.stroke(e, 1, closed=True)
+    u, n, top, v = s['uni'], FL._neck_w(G), s['top'], G['view']
+    k = u['kind']
+    if k in ('paramedic', 'tunic'):
+        c = dk(top, 1.12) if k == 'paramedic' else WHITE
+        if v == 'front':
+            for sg in (1, -1):
+                _put(S, G, [(sg * (n * .30), .452), (sg * (n * .98), .528), (sg * (n + .024), .500), (sg * (n + .010), .448), (sg * (n * .62), .418)], c, .85)
+        elif G['side']:
+            _put(S, G, [(-.094, .478), (-.082, .522), (.020, .512), (.072, .478), (.088, .440), (.052, .436), (-.010, .470)], c, .85)
+        else:
+            _put(S, G, [(-n - .026, .486), (-n - .004, .524), (n + .004, .524), (n + .026, .486), (0, .474)], c, .85)
+    elif k == 'scrubs':
+        c = dk(top, .9)
+        if G['side']:
+            _put(S, G, [(-.092, .482), (-.084, .508), (.010, .496), (.074, .455), (.084, .436), (.062, .432), (.0, .476)], c, .8)
+        elif v == 'back':
+            _put(S, G, [(-n - .018, .496), (-n - .002, .514), (0, .500), (n + .002, .514), (n + .018, .496), (0, .482)], c, .8)
+    else:                                                                       # a coat's own collar, stood up; a hood lies round it
+        c = dk(top, .9)
+        if u.get('hood') or k == 'hoodie':
+            if v == 'front':
+                for sg in (1, -1):
+                    _put(S, G, [(sg * n * .30, .438), (sg * n * .96, .535), (sg * (n + .040), .520), (sg * (n + .052), .478), (sg * (n * .8), .440)], c, .9)
+            elif G['side']:
+                _put(S, G, [(.070, .444), (.056, .492), (-.020, .528), (-.090, .530), (-.150, .492), (-.158, .430), (-.118, .404), (-.040, .448)], c, .9)
+            else:
+                _put(S, G, FL._curve([(-n - .046, .500), (-n * .8, .534), (n * .8, .534), (n + .046, .500), (n + .020, .420), (0, .368), (-n - .020, .420)]) if hasattr(FL, '_curve') else
+                     [(-n - .046, .500), (-n * .8, .534), (n * .8, .534), (n + .046, .500), (n + .020, .420), (0, .368), (-n - .020, .420)], c, .9)
+        else:
+            from blocks_dd_b import stand
+            stand(S, G, c, .532, .470, 1.24)
+    if u.get('jacket') and v != 'back' and not G['side']:                        # the life jacket's own collar, over the coat's
+        for sg in (1, -1):
+            _put(S, G, [(sg * n * .60, .432), (sg * (n * .96), .518), (sg * (n + .044), .507), (sg * (n + .040), .462), (sg * (n * .72), .404)], u['jacket'], .9)
+
+
+def _arm(S, G, sd, path, rr, m):
+    s = G['s']
+    u = s['uni']
+    if u['kind'] == 'crew':
+        cuff(S, G, path, rr, m, -.075, -.045, SILVER, .6)
+    elif u['kind'] == 'tunic' and s.get('short'):
+        L = np.linalg.norm(np.diff(path, axis=0), axis=1).sum() / G['k']
+        e = s['uarm'] * s['short']
+        if e < L:
+            cuff(S, G, path, rr, m, e - .014, e, WHITE, .6)
+
+
+def _leg(S, G, sd, path, rr, m):
+    if G['s']['uni']['kind'] in ('paramedic',):
+        FL._cargo(S, G, sd, path, rr, m)
+
+
+CLEAR, STRAP = (196, 218, 216), (64, 116, 176)
+
+
+def _oxygen(S, G):
+    """A clear oxygen mask: a soft cone from the bridge of the nose to the chin, a ridge, two rows of holes, its strap over the ears and the tube off its front."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    q = PO.spots(G)
+    at, y1 = q['at'], B.face_of(G['s']).y1
+    P = lambda pts, closed=True: [at(x, y) for x, y in _curve(pts, closed)]                       # noqa: E731
+    c0, u = np.array(FL.body(G, [(0, .30)])[0]), q['u']
+    if G['side']:
+        S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 4.4, INK_)
+        S.line(P([(66, y1 - 92), (20, y1 - 112), (-60, y1 - 128), (-128, y1 - 140)], False), 2.8, STRAP)
+        tip = np.array(at(168, y1 - 62))
+        chest = np.array(FL.body(G, [(-.045, .37)])[0])
+        mid = (tip + chest) / 2 + np.array(at(196, y1 + 10)) - np.array(at(120, y1 - 20))
+        t = np.linspace(0, 1, 24)[:, None]
+        tube = (1 - t) ** 2 * tip + 2 * t * (1 - t) * mid + t ** 2 * chest
+        S.line(tube, 5., INK_)
+        S.line(tube, 3.2, CLEAR)
+        S.shape(S.poly(P([(92, y1 - 150), (120, y1 - 138), (150, y1 - 92), (156, y1 - 58), (134, y1 - 18), (92, y1 + 8), (66, y1 - 4), (58, y1 - 60), (66, y1 - 112)])), CLEAR, 1)
+        S.shape(S.poly([at(150, y1 - 78), at(172, y1 - 76), at(174, y1 - 50), at(150, y1 - 44)]), (232, 240, 240), .9)
+        S.line(P([(84, y1 - 138), (76, y1 - 90), (74, y1 - 40), (84, y1 - 2)], False), .8)
+        for x, y in ((112, y1 - 84), (118, y1 - 68), (112, y1 - 52)):
+            S.shape(S.poly([at(x + 5 * np.cos(g), y + 5 * np.sin(g)) for g in np.linspace(0, 6.28, 14)]), dk(CLEAR, .72), .5)
+        S.shape(S.poly([at(60, y1 - 104), at(82, y1 - 104), at(82, y1 - 78), at(60, y1 - 78)]), (232, 240, 240), .8)
+    elif G['view'] == 'front':
+        for sg in (1, -1):
+            S.line(P([(sg * 58, y1 - 84), (sg * 100, y1 - 104), (sg * 126, y1 - 122)], False), 4.4, INK_)
+            S.line(P([(sg * 58, y1 - 84), (sg * 100, y1 - 104), (sg * 126, y1 - 122)], False), 2.8, STRAP)
+        S.shape(S.poly(P([(0, y1 - 150), (26, y1 - 136), (58, y1 - 84), (56, y1 - 30), (28, y1 + 2), (0, y1 + 8), (-28, y1 + 2), (-56, y1 - 30), (-58, y1 - 84), (-26, y1 - 136)])), CLEAR, 1)
+        S.line(P([(-40, y1 - 84), (-20, y1 - 116), (0, y1 - 124), (20, y1 - 116), (40, y1 - 84)], False), .8)
+        for sg in (1, -1):
+            for y in (y1 - 78, y1 - 62, y1 - 46):
+                S.shape(S.poly([at(sg * 36 + 5 * np.cos(g), y + 5 * np.sin(g)) for g in np.linspace(0, 6.28, 14)]), dk(CLEAR, .72), .5)
+        tip, chest = np.array(at(0, y1 - 40)), c0 + np.array([.10 * G['k'], -.02 * G['k']])
+        t = np.linspace(0, 1, 24)[:, None]
+        tube = (1 - t) ** 2 * tip + 2 * t * (1 - t) * (tip + np.array([.0, -.16 * G['k']])) + t ** 2 * chest
+        S.line(tube, 5., INK_)
+        S.line(tube, 3.2, CLEAR)
+        S.shape(S.poly([at(16 * np.cos(g), y1 - 44 + 16 * np.sin(g)) for g in np.linspace(0, 6.28, 24)]), (232, 240, 240), .9)
+
+
+def _with_oxygen(old):
+    def go(S, G):
+        if old:
+            old(S, G)
+        _oxygen(S, G)
+    return go
+
+
+def _over(S, G):
+    """What lies over everything: epaulettes, stethoscope, lanyard, helmet, mask."""
+    s = G['s']
+    u, n, v = s['uni'], FL._neck_w(G), G['view']
+    if u['kind'] == 'paramedic' and not G['side']:
+        for sd in 'LR':
+            a = FL.body(G, [(0, .476)])[0]
+            sh = G['sh' + sd]
+            sg = 1 if sh[0] > a[0] else -1
+            k = G['k']
+            p, q = a + np.array([sg * (n + .040) * k, -.002 * k]), sh + np.array([-sg * .020 * k, .046 * k])
+            d = B.unit(q - p)
+            e = np.array([-d[1], d[0]]) * .0165 * k
+            S.shape(S.poly([p + e, q + e, q - e, p - e]), dk(s['top'], .72), .8)
+            for f in (.55, .75):
+                c = p + (q - p) * f
+                S.line([c + e * .7, c - e * .7], .9, WHITE)
+    if G.get('sat', 0) > 1:
+        return
+    if u.get('stethoscope'):
+        _steth(S, G, n)
+    if u.get('helmet'):
+        _helmet(S, G)
+
+
+def _tube(S, G, p, r, col, w=.7):
+    from blocks_dd_b import _curve, _ribbon
+    sg = {'front': 1, 'right': 1, 'left': -1, 'back': -1}[G['view']]
+    S.shape(S.poly(FL.body(G, _ribbon(_curve(p, False), r) * [sg, 1])), col, w)
+
+
+def _dot(S, G, x, y, r, col, w=.7):
+    t = np.linspace(0, 2 * np.pi, 30)[:-1]
+    _put(S, G, np.c_[x + r * np.cos(t), y + r * np.sin(t)], col, w)
+
+
+STETH = (44, 54, 100)
+
+
+def _steth(S, G, n):
+    f = lambda y: FL._w(G, y)[1]                                                # noqa: E731
+    if G['view'] == 'front':
+        _tube(S, G, [(n + .002, .512), (n + .026, .46), (n + .030, .38), (n + .014, .285)], .0075, STETH)
+        _dot(S, G, n + .012, .268, .021, SILVER)
+        _dot(S, G, n + .012, .268, .012, (226, 230, 232), .5)
+        _tube(S, G, [(-n - .002, .512), (-n - .026, .46), (-n - .030, .40), (-n - .024, .345)], .0075, STETH)
+        for dx in (-.016, .016):
+            _tube(S, G, [(-n - .024, .350), (-n - .024 + dx, .32), (-n - .024 + dx * 1.1, .275)], .0042, SILVER, .6)
+            _dot(S, G, -n - .024 + dx * 1.1, .270, .0075, STETH, .6)
+    elif G['side']:
+        _tube(S, G, [(-.070, .512), (.0, .500), (f(.44) - .020, .452), (f(.38) - .018, .37), (f(.3) - .028, .290)], .0075, STETH)
+        _dot(S, G, f(.27) - .030, .272, .018, SILVER)
+    else:
+        _tube(S, G, [(-n - .012, .500), (-n * .6, .482), (0, .476), (n * .6, .482), (n + .012, .500)], .0085, STETH)
+
+
+def _lanyard(o, s, n):
+    c = (40, 92, 160)
+    if o.v == 'front':
+        for sg in (1, -1):
+            o.strap([(sg * n * .94, .50), (sg * n * .60, .36), (sg * .006, .190)], .0048, c, .6)
+        o.piece([(-.030, .190), (.030, .190), (.030, .108), (-.030, .108)], WHITE, .8)
+        o.piece([(-.030, .190), (.030, .190), (.030, .172), (-.030, .172)], c, .5)
+        o.piece([(-.020, .160), (.004, .160), (.004, .126), (-.020, .126)], (188, 178, 168), .5)
+        for y in (.152, .140):
+            o.line([(.010, y), (.024, y)], .5)
+    elif o.side:
+        x = o.f(.2)
+        o.strap([(o.f(.44) - .03, .47), (x - .010, .19)], .0048, c, .6)
+        o.piece([(x - .020, .190), (x + .004, .190), (x + .004, .108), (x - .020, .108)], WHITE, .8)
+
+
+def _helmet(S, G):
+    """A white lifeboat helmet over the ears, open at the face, with its chin strap."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    q = PO.spots(G)
+    F = B.face_of(G['s'])
+    at, y0, y1 = q['at'], F.y0, F.y1
+    h = lambda P: S.poly([at(x, y) for x, y in _curve(P)])                       # noqa: E731
+    H = y1 - y0
+    if G['side']:
+        S.line([at(-30, y1 - 92), at(40, y1 + 2)], 2.2, BLACK)
+        P = [(96, y1 - .60 * H), (132, y1 - .66 * H), (132, y1 - .86 * H), (76, y0 - 16), (-24, y0 - 34), (-112, y0 - 10), (-162, y1 - .64 * H), (-160, y1 - .38 * H), (-126, y1 - .19 * H), (-56, y1 - .16 * H), (-4, y1 - .22 * H), (18, y1 - .42 * H), (50, y1 - .56 * H)]
+        S.shape(h(P), WHITE, 1)
+        S.line([at(x, y) for x, y in _curve([(-159, y1 - .52 * H), (-50, y1 - .62 * H), (52, y1 - .72 * H), (131, y1 - .77 * H)], False)], .7)
+    elif G['view'] == 'front':
+        for sg in (1, -1):
+            S.line([at(sg * 118, y1 - .24 * H), at(sg * 96, y1 - 34), at(sg * 40, y1 + 4)], 2.2, BLACK)
+        P = [(-112, y1 - .20 * H), (-146, y1 - .20 * H), (-156, y1 - .45 * H), (-143, y1 - .80 * H), (-84, y0 - 14), (0, y0 - 32), (84, y0 - 14), (143, y1 - .80 * H), (156, y1 - .45 * H), (146, y1 - .20 * H), (112, y1 - .20 * H), (114, y1 - .45 * H), (92, y1 - .62 * H), (0, y1 - .665 * H), (-92, y1 - .62 * H), (-114, y1 - .45 * H)]
+        S.shape(h(P), WHITE, 1)
+        S.line([at(x, y) for x, y in _curve([(-148, y1 - .76 * H), (0, y1 - .80 * H), (148, y1 - .76 * H)], False)], .7)
+    else:
+        P = [(-122, y1 - .17 * H), (-150, y1 - .45 * H), (-143, y1 - .80 * H), (-84, y0 - 14), (0, y0 - 32), (84, y0 - 14), (143, y1 - .80 * H), (150, y1 - .45 * H), (122, y1 - .17 * H), (0, y1 - .13 * H)]
+        S.shape(h(P), WHITE, 1)
+        S.line([at(x, y) for x, y in _curve([(-156, y1 - .50 * H), (0, y1 - .56 * H), (156, y1 - .50 * H)], False)], .7)
+
+
+def _paint_all(S, G, m):
+    _paint(S, G, m)
+    if G['s']['uni'].get('lanyard'):
+        _lanyard(On(S, G, m), G['s'], FL._neck_w(G))
+
+
+FL.KIT['uniform'] = dict(paint=_paint_all, collar=_collar, arm=_arm, leg=_leg, over=_over)
+FL.KIT['uniform_jacket'] = dict(FL.KIT['uniform'], own=True)              # under a life jacket the sleeve is another colour than the chest
+
+
+# ------------------------------------------------------------------------------------------------ putting it on
+KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket')
+
+
+def dress_as(s, line):
+    """`flat: ...` of a people file on a person (CAST entry): see the MAP."""
+    if line.strip() == 'oxygen':
+        old = s.get('kit') or s['wear']
+        name = f'{old}+oxygen'
+        if name not in FL.KIT:
+            k = dict(FL.KIT.get(old, {}))
+            FL.KIT[name] = dict(k, over=_with_oxygen(k.get('over')))
+        return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
+    head, *more = [q.strip() for q in line.split(',')]
+    kind, *nums = head.split()
+    more = [q for q in more if q]
+    if kind not in KINDS or not all(re.fullmatch(r'\d+', q) for q in nums) or len(nums) not in (0, 3) or any(q not in ('stethoscope', 'lanyard', 'hood', 'hoodie', 'no helmet') for q in more):
+        raise ValueError(f'flat {line!r}: {", ".join(KINDS)} (scrubs, tunic and lifejacket with R G B), then stethoscope, lanyard, hood, no helmet')
+    c = tuple(int(v) for v in nums) or None
+    short = s['wear'] == 'plain_tee'
+    s, u = dict(s, kit='uniform'), dict(kind=kind, **{q: True for q in more if q in ('stethoscope', 'lanyard', 'hood')})
+    if kind == 'paramedic':
+        s['wear'] = 'tucked_tee' if short else 'tucked_jumper'
+    elif kind in ('scrubs', 'tunic') and c:
+        s['top'] = c
+    elif kind == 'crew':
+        u.update(jacket=(206, 44, 52), helmet='no helmet' not in more)
+    elif kind == 'lifejacket':
+        u.update(kind='hoodie' if 'hoodie' in more else 'coat', jacket=c or (238, 104, 38))
+    s['uni'] = u
+    if u.get('jacket'):
+        s['kit'] = 'uniform_jacket'
+    return s
