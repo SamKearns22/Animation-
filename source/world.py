@@ -258,6 +258,12 @@ def _flat_world(r, who, d, G, X, Y, ppm):
     if m is not None and c.get('sets_cam'):
         X3, Y3, Z3 = placed.to_level(m[0], m[1])
         unit = ppm * d / lens
+    elif c.get('tilt'):                                   # a tilted places view (places.LevelCam.foot): d is across the floor, the size is by the distance along the lens, and the chest is where the camera sees it
+        import places
+        along, b = lens / ppm, float(c['tilt'])
+        rise = (float(c['middle']) - (Y - places.CHEST * ppm)) * along / lens
+        unit, X3, Z3 = 1.0, (X - cen) * along / lens, d
+        Y3 = float(c['up']) + (rise + d * math.sin(b)) / math.cos(b) - places.CHEST
     else:
         unit = ppm * d / lens
         X3, Y3, Z3 = (X - cen) * d / lens, float(c['up']) - (Y - float(c['horizon'])) * d / lens, d
@@ -358,6 +364,10 @@ def _view(orig):
             if cam is not None and c and (cam.z, cam.cx, cam.cy) != (1.0, 540.0, 960.0):     # the film's camera has moved in or across on that view: the same lens point, a longer lens
                 z = float(cam.z)                                                           # (else everybody in a close-up counted as z times life size: a hanging arm "18 cm into" the man beside it, 24 Dec)
                 c.update(lens=float(c['lens']) * z, horizon=(float(c['horizon']) - cam.cy) * z + 960.0, centre=(float(c.get('centre', 540.0)) - cam.cx) * z + 540.0)
+            if c.get('tilt'):                        # a places view says its tilt in degrees and its middle's row as `horizon`; the solid room reads placed.level's way (radians, `middle`)
+                c.update(tilt=math.radians(float(c['tilt'])), middle=float(c['horizon']))
+            else:
+                c.pop('tilt', None)
         return orig(v, cam)
     return view
 
@@ -668,13 +678,20 @@ def _prep(r):
             pl['_cn'] = _plane(pl['pts'])
 
 
+DOORWAYS = {'swing doors'}
+WALLED = {'corridor', 'ambulance', 'plan room', 'room', 'dressed room', 'bay'}      # places that have walls of their own
+
+
 def _in_hole(r, pl, q, near=0.02):
     """Is point q (on or by panel pl) inside an opening of pl's own piece (R19: an oven's doorway)?"""
     for h in getattr(r, 'holes', ()):
-        if h['owner'] != pl['owner']:
+        door = h['kind'] in DOORWAYS and h['owner'] != pl['owner']      # an open door cuts the wall it stands in as well (25 Dec: 50 false alarms for walking in at A&E)
+        if door and pl['kind'] not in WALLED:
+            continue
+        if h['owner'] != pl['owner'] and not door:
             continue
         c, n = h['_cn']
-        if n is not None and abs((q - c) @ n) < near and _inside(h['pts'], n, q - n * ((q - c) @ n)):
+        if n is not None and abs((q - c) @ n) < (.25 if door else near) and _inside(h['pts'], n, q - n * ((q - c) @ n)):
             return True
     return False
 
@@ -688,7 +705,7 @@ def through(r):
             lo, hi = np.minimum(s.a, s.b), np.maximum(s.a, s.b)
             best = {}
             for pl in r.plates:
-                if not _near(pl, lo, hi, s.r) or _is_floor(pl):
+                if not _near(pl, lo, hi, s.r) or _is_floor(pl) or pl['owner'] == getattr(r, 'aboard', {}).get(who):
                     continue
                 c, n = pl['_cn']
                 pen = s.r - seg_poly(s.a, s.b, pl['pts'], c, n)
@@ -1205,9 +1222,9 @@ def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     name = film.__name__
     args = [(name, t) for t in times]
     if pool and len(args) > 4:
-        from multiprocessing import Pool
-        with Pool(os.cpu_count()) as p:
-            res = p.map(_frame_kept, args, chunksize=2)
+        import film_engine
+        with film_engine.Helpers() as p:
+            res = list(p.map(_frame_kept, args, chunksize=2))
     else:
         res = [_frame_kept(a) for a in args]
     rows = {c: [] for c in CHECKS}

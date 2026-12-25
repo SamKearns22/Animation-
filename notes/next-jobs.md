@@ -4,12 +4,12 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Under way
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/archive/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
-- **House of Commons** (Sam, 18 Dec): Test scene v7 sent 25 Dec (animations/drafts/commons-scene-animatic-v7.mp4): waits for his word, then a script. notes/commons.md, notes/body-kit-commons.md. Now a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): `ready: house of commons`, the test scene a plan like any film, all fourteen shots sent beside the old ones 25 Dec. Left: only taking the old code out (step 6 of notes/commons-one-road-job.md).
+- **House of Commons** (Sam, 18 Dec): Test scene v7 sent 25 Dec (animations/drafts/commons-scene-animatic-v7.mp4): waits for his word, then a script. notes/commons.md, notes/body-kit-commons.md. Now a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): `ready: house of commons`, the test scene a plan like any film, all fourteen shots sent beside the old ones 25 Dec. The old code came out 25 Dec; nothing left to build (notes/commons-one-road-job.md).
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
-- **A flat head shake for "no"** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. notes/head-shake-job.md.
+- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec; check it on the next film's first talking close-up), and the new people looking 3D to him. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.

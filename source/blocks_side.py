@@ -53,6 +53,7 @@ class Draw:
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
         self.y1, self.my = F.y1, F.P['mouth_y']
         self.j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30) * 1.1
+        self.sup = SUPER if scale <= 2.75 else 2 if scale <= 4.5 else 1      # a big head is on a fine page already: three times finer again took 5 GB and a quarter of a minute (25 Dec)
         self.lw = line
         self._profile()
         self.foot = foot
@@ -79,10 +80,10 @@ class Draw:
         return T
 
     def dots(self, p, hang=False):
-        return (self.to(p, hang) - [self.box[0], self.box[1]]) * self.scale * SUPER
+        return (self.to(p, hang) - [self.box[0], self.box[1]]) * self.scale * self.sup
 
     def mask(self, p, hang=False):
-        m = np.zeros((self.h * SUPER, self.w * SUPER), np.uint8)
+        m = np.zeros((self.h * self.sup, self.w * self.sup), np.uint8)
         cv2.fillPoly(m, [np.round(self.dots(p, hang) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
         return m
 
@@ -97,15 +98,15 @@ class Draw:
 
     def ink(self, p, w=1., c=BF.INK, clip=None, hang=False, closed=False):
         """One even pen line; w beside the outline's own weight."""
-        m = np.zeros((self.h * SUPER, self.w * SUPER), np.uint8)
-        cv2.polylines(m, [np.round(self.dots(p, hang) * 16).astype(np.int32)], closed, 255, max(1, int(round(self.lw * SUPER * w))), cv2.LINE_AA, 4)
+        m = np.zeros((self.h * self.sup, self.w * self.sup), np.uint8)
+        cv2.polylines(m, [np.round(self.dots(p, hang) * 16).astype(np.int32)], closed, 255, max(1, int(round(self.lw * self.sup * w))), cv2.LINE_AA, 4)
         self.paint(m if clip is None else np.minimum(m, clip), c)
 
     def round(self, m, w=1.):
         """The ink round a piece."""
         cs, _ = cv2.findContours((m > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         q = np.zeros_like(m)
-        cv2.drawContours(q, [c for c in cs if len(c) > 12], -1, 255, max(1, int(round(self.lw * SUPER * w))), cv2.LINE_AA)
+        cv2.drawContours(q, [c for c in cs if len(c) > 12], -1, 255, max(1, int(round(self.lw * self.sup * w))), cv2.LINE_AA)
         self.paint(q, BF.INK)
 
     # ------------------------------------------------------------------------------------------ the shapes
@@ -189,14 +190,14 @@ class Draw:
     def run(self):
         self.P = __import__('blocks_beard').lips(self.P); self.bm = None      # bm: a beard drawn as hair, once there is one
         P, c, ex = self.P, self.P['col'], self.ex
-        self.im = np.zeros((self.h * SUPER, self.w * SUPER, 4), np.float32); self.im[..., :3] = BF.INK
+        self.im = np.zeros((self.h * self.sup, self.w * self.sup, 4), np.float32); self.im[..., :3] = BF.INK
         N = np.zeros(self.im.shape[:2], np.uint8)
         if self.F.knit:
             return self._knit(N)
         bald = not self.hair
 
         def piece(m, col, k, w=1.):
-            self.paint(m, col); self.round(m, w); N[cv2.dilate(m, np.ones((int(self.lw * SUPER * w) | 1,) * 2, np.uint8)) > 90] = k
+            self.paint(m, col); self.round(m, w); N[cv2.dilate(m, np.ones((int(self.lw * self.sup * w) | 1,) * 2, np.uint8)) > 90] = k
         for h, q, _ in self.tail:
             piece(self.mask(q, True), h.get('c', c['hair']), BF.HAIR)
         nk, sk = self.mask(self.neck), self.mask(self.skull)
@@ -212,11 +213,11 @@ class Draw:
             back = self.mask([(-400, -400), (self.o['neck'][0] - 26, -400), (self.o['neck'][0] - 26, 60), (self.o['corner'][0] - 12, 60), (self.o['corner'][0] - 12, 130), (-140, 190), (-400, 190)])
             self.paint(cv2.erode(np.minimum(both, back), np.ones((3, 3), np.uint8)), c['skin'])
             cs, _ = cv2.findContours((both > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-            q = np.zeros_like(both); cv2.drawContours(q, cs, -1, 255, max(1, int(round(self.lw * SUPER))), cv2.LINE_AA)
+            q = np.zeros_like(both); cv2.drawContours(q, cs, -1, 255, max(1, int(round(self.lw * self.sup))), cv2.LINE_AA)
             self.paint(np.minimum(q, back), BF.INK)
         jaw = self.low(self.face)
         self.ink(jaw, 1.)
-        z = np.zeros_like(sk); cv2.polylines(z, [np.round(self.dots(jaw) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * SUPER))), cv2.LINE_AA, 4)
+        z = np.zeros_like(sk); cv2.polylines(z, [np.round(self.dots(jaw) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * self.sup))), cv2.LINE_AA, 4)
         N[z > 60] = BF.SKIN                                           # the jaw's own line goes with the face, over a collar
         self.skin = cv2.erode(sk, np.ones((3, 3), np.uint8))
         self._beard(sk, N)
@@ -236,7 +237,7 @@ class Draw:
                 if st.get('side'):
                     by.setdefault(tuple(st.get('c', c['strand'])), []).append(np.round(self.dots(fit(BF.smooth(st['p'], 40)), True) * 16).astype(np.int32))
             for col, ps in by.items():
-                z = np.zeros_like(m); cv2.polylines(z, ps, False, 255, max(1, int(round(self.lw * SUPER * .62))), cv2.LINE_AA, 4)
+                z = np.zeros_like(m); cv2.polylines(z, ps, False, 255, max(1, int(round(self.lw * self.sup * .62))), cv2.LINE_AA, 4)
                 self.paint(np.minimum(z, m), col)
         self._glasses(arm=True)
         if self.bm is not None:
@@ -255,10 +256,10 @@ class Draw:
     def _knit(self, N):
         """A balaclava: wool over the whole head and neck, one soft line round it, the eyes looking out of the slot."""
         P, c, k = self.P, self.P['col'], self.F.knit
-        el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(r * self.scale * SUPER))) + 1,) * 2)
+        el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(r * self.scale * self.sup))) + 1,) * 2)
         sk, nk = self.mask(self.skull), self.mask(self.neck)
-        nk[-2 * SUPER:] = 0
-        px = lambda r: max(1, int(round(r * self.scale * SUPER)))                     # noqa: E731
+        nk[-2 * self.sup:] = 0
+        px = lambda r: max(1, int(round(r * self.scale * self.sup)))                     # noqa: E731
         grow = lambda q, r: np.clip((r + .5 - cv2.distanceTransform(np.where(q > 127, 0, 255).astype(np.uint8), cv2.DIST_L2, 5)) * 255, 0, 255).astype(np.uint8)       # noqa: E731  by distance: the same round brush, but its size costs nothing (a close shot took over a minute a drawing; Patriots 2, 24 Dec)
         thin = lambda q, r: 255 - grow(255 - q, r)                                          # noqa: E731
         e = px(34) + 2
@@ -275,7 +276,7 @@ class Draw:
         inner, m = cv2.erode(w, el(2)), np.zeros_like(w)
         for z in np.linspace(-205, 40, 15):                            # its ribs run from the crown down
             u = np.interp(yy, [self.F.y0, self.F.y0 + 50, -20, self.y1 - 20, self.y1 + 40], [.35, .8, 1, .72, .5])
-            cv2.polylines(m, [np.round(self.dots(np.stack([-95 + (z + 95) * u, yy], 1)) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * SUPER * .55))), cv2.LINE_AA, 4)
+            cv2.polylines(m, [np.round(self.dots(np.stack([-95 + (z + 95) * u, yy], 1)) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * self.sup * .55))), cv2.LINE_AA, 4)
         self.paint(np.minimum(m, inner), k['rib'])
         j = self.ex.get('jaw', 0) + .5 * self.ex.get('pucker', 0)
         if j > .05:
@@ -377,7 +378,7 @@ class Draw:
             q = np.stack([q[:, 0] * (1 + .16 * ex.get('wide', 0) + .10 * max(ex.get('smile', 0), 0) - .34 * ex.get('pucker', 0)), q[:, 1] - 11 * ex.get('smile', 0) * k], 1)      # it goes where the mouth's corner goes
             z = self.fl(q[:, 1]) - np.interp(q[:, 0], [0, wa * .5, wa, wa * 1.35], [0, L * .42, L, L * 1.30])
             q = np.stack([z, q[:, 1] + .30 * self.j * k * (q[:, 1] > my - 6)], 1)
-            m = np.minimum(self.mask(np.vstack([[(150, q[0, 1])], q, [(150, q[-1, 1])]])), cv2.dilate(sk, np.ones((int(2 * self.scale * SUPER) | 1,) * 2, np.uint8)))
+            m = np.minimum(self.mask(np.vstack([[(150, q[0, 1])], q, [(150, q[-1, 1])]])), cv2.dilate(sk, np.ones((int(2 * self.scale * self.sup) | 1,) * 2, np.uint8)))
             self.paint(m, c.get('beard', c['hair'])); self.round(m, .9)
             N[m > 127] = BF.BEARD
             self.skin = np.maximum(self.skin, cv2.erode(m, np.ones((3, 3), np.uint8)))
@@ -397,7 +398,7 @@ class Draw:
             m = self.mask(np.vstack([q, g[::-1]]))
         else:
             m = self.mask(np.vstack([q, [(q[-1, 0], q[-1, 1]), (q[-1, 0], lowest), (120, lowest)]]))
-        r = int(round(t * self.scale * SUPER)) | 1
+        r = int(round(t * self.scale * self.sup)) | 1
         fat = cv2.dilate(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)) if r > 1 else sk
         m = np.minimum(m, fat)
         self.paint(m, c.get('beard', c['hair'])); self.round(m, .9)

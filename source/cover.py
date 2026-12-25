@@ -292,6 +292,15 @@ def _add(img, rec, **kw):
 def piece(img, p):
     """One places piece painted onto img (places.painter calls this). A kind marked `laid` lays every dot by its own distance (the House of Commons): as one box round everybody it was nearer than all of them."""
     r = REC[0]
+    if r is not None and r.mode == 'cover' and getattr(p, 'kind', {}).get('overall'):      # a light, a night or a wash over the whole picture is no thing anybody can stand behind: what is
+        before = img.copy()                                                              # recorded so far takes its colours (25 Dec: a screen's light "passed through" a hand, and nobody in that dark room was really checked)
+        OPEN[0] += 1
+        try:
+            yield
+        finally:
+            OPEN[0] -= 1
+        repaint_since(0, img, before)
+        return
     raw = p.it['raw']
     text = str(p.args.get('text') or '').strip()
     if r is None or p.d0 is None or p.kind.get('laid') or (r.mode in ('read', 'survey') and not (text and p.it['kind'] in TEXT_KINDS)):
@@ -671,7 +680,7 @@ def _merge(items):
             px[sl][b['mask']] = b['px'][b['mask']]
             m[sl] |= b['mask']
         sq = [b['seq'] for b in (a, it) if b.get('seq')]
-        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px,
+        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px, on=a.get('on') or it.get('on'),            # (the arm drawn again on top is the one that says what it rests on)
                       seq=(min(q[0] for q in sq), max(q[1] for q in sq)) if sq else None)
     return list(out.values())
 
@@ -720,7 +729,30 @@ def _over(a, b, frame, others=()):
             op = o['px'][sy:sy + oy1 - oy0, sx:sx + ox1 - ox0, :3].astype(np.int16)
             same = om & (np.abs(frame[oy0:oy1, ox0:ox1, :3].astype(np.int16) - op).max(-1) <= 6)
             b_top[oy0 - y0:oy1 - y0, ox0 - x0:ox1 - x0] &= ~same
-    b_top = _solid(b_top)                              # outlines and soft edges (1-2 px, the same ink on everything)
+    b_top = _solid(b_top)
+    if b_top.sum() >= MIN_PX and others:               # and a patch whose surround is a nearer thing's own flat paint of that same colour is that thing: laid over the same colour it changed no dot
+        import cv2                                     # there, so its layer has a hole (a grey boat over a grey shadow in the sea: 25 Dec)
+        num, lab = cv2.connectedComponents(b_top.astype(np.uint8))
+        for c in range(1, min(num, 40)):
+            m = (lab == c).astype(np.uint8)
+            col = np.median(f[m > 0], 0)
+            ring = (cv2.dilate(m, np.ones((19, 19), np.uint8)) > 0) & (cv2.dilate(m, np.ones((7, 7), np.uint8)) == 0) & (np.abs(f - col).max(-1) <= 6)
+            if ring.sum() < 20:
+                continue
+            for o in others:
+                if o.get('seq', (0,))[0] < max(q.get('seq', (0,))[0] for q in (a, b)):
+                    continue
+                ox0, oy0 = max(x0, o['box'][0]), max(y0, o['box'][1])
+                ox1, oy1 = min(x1, o['box'][2]), min(y1, o['box'][3])
+                if ox1 <= ox0 or oy1 <= oy0:
+                    continue
+                R = ring[oy0 - y0:oy1 - y0, ox0 - x0:ox1 - x0]
+                om = o['mask'][oy0 - o['box'][1]:oy1 - o['box'][1], ox0 - o['box'][0]:ox1 - o['box'][0]]
+                op = o['px'][oy0 - o['box'][1]:oy1 - o['box'][1], ox0 - o['box'][0]:ox1 - o['box'][0], :3].astype(np.int16)
+                if (R & om & (np.abs(op - col).max(-1) <= 6)).sum() > .5 * ring.sum():
+                    b_top[m > 0] = False
+                    break
+    # outlines and soft edges (1-2 px, the same ink on everything)
     return int(b_top.sum()), int(a_top.sum())        # prove nothing: only a patch of b's own colour counts
 
 
@@ -746,7 +778,8 @@ def _excused(near, far):
                                                      # outside, read as nearer than the shop front he is seen through)
     if near['flat'] and far.get('bottom') is not None and near.get('surface') is not None:
         return far['bottom'] >= near['surface'] - REST   # a resting hand's lowest drawn edge dips below the top
-    if near.get('on') and near['on'] == far['name'] or far.get('on') and far['on'] == near['name']:
+    on = lambda q: q['on'] if isinstance(q.get('on'), tuple) else (q.get('on'),) if q.get('on') else ()      # noqa: E731
+    if far['name'] in on(near) or near['name'] in on(far):
         return True
     return False
 
@@ -1146,9 +1179,9 @@ def cover_faults(film, times, pool=True):
     import clipcheck as C
     args = [(film.__name__, t) for t in times]
     if pool and len(args) > 4:
-        from multiprocessing import Pool
-        with Pool(_checkers()) as p:
-            res = p.map(_one_kept, args, chunksize=2)
+        import film_engine
+        with film_engine.Helpers(_checkers()) as p:
+            res = list(p.map(_one_kept, args, chunksize=2))
     else:
         res = [_one_kept(a) for a in args]
     seen, out, blind, recorded = {}, [], {}, 0

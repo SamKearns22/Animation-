@@ -35,7 +35,7 @@ def ride(x, d, t, long, lively=1., way=0.):
     """(heave m, pitch radians, bow up +) of a boat `long` metres on that swell."""
     q = np.linspace(-long / 2, long / 2, 7)
     z = np.array([swell(x + u + way * t, d, t) for u in q])
-    return float(z.mean()) * lively, float(np.polyfit(q, z, 1)[0]) * lively
+    return float(z.mean()) * lively, float(np.polyfit(q, z, 1)[0]) * lively + (.052 * min(1., (way - 1) / 2) if way > 1 else 0.)      # under way she rides bow up, 3 degrees (level, she looked moored: 25 Dec)
 
 
 # ================================================================================================ water and sky
@@ -129,6 +129,15 @@ sheer = lambda u: float(np.interp(u, *zip(*SHEER)))                             
 LIFE_DECK = lambda u: max(.95, sheer(u) - .42)                                                    # noqa: E731
 
 
+def _rail(pc, x, t):
+    """(how high the near top rail is at a place across the plan at t, how far away it is): for a hand that holds it (film_plan `hand R: on the rail`)."""
+    a = pc.args
+    h, g = ride(pc.mid[0], pc.mid[1], t, 13.6, a.get('lively') or 1., a.get('way') or 0.)
+    us = np.linspace(-6.4, 6.4, 257)
+    z = np.interp(us, *zip(*SHEER)) + .80
+    return h + float(np.interp(x - pc.mid[0], us * math.cos(g) - z * math.sin(g), us * math.sin(g) + z * math.cos(g))), pc.mid[1]
+
+
 @piece('lifeboat', (13.6, 4.4, 6.2), {'way': 'n', 'lively': 'n'}, {'way': 0., 'lively': 1.})
 def lifeboat(p, img, cam, a, t):
     """An all-weather lifeboat from its side: a navy hull rising to a sharp bow, a red line under a white edge, an orange house with dark windows, a mast with aerials, rails all round."""
@@ -137,14 +146,14 @@ def lifeboat(p, img, cam, a, t):
     poly = lambda q, col, lw=LW, line=INK, v=0.: F.poly([R(u, z, v) for u, z in q], col, line, lw)       # noqa: E731
     line = lambda q, col=INK, lw=DT, v=0.: F.line([R(u, z, v) for u, z in q], col, lw)                   # noqa: E731
 
-    def rail(v, dark):
+    def rail(v, dark):                                                                     # .80 over the hull's edge: the deck lies some .3 lower, so 1.1 m to whoever stands on it (at .98 it crossed their faces: 25 Dec)
         c = dk(RAIL, dark)
         us = [u for u in np.arange(-6.5, 6.6, .82)]
-        for zz, w in ((.98, 4.6), (.52, 3.4)):
+        for zz, w in ((.80, 4.6), (.42, 3.4)):
             q = [(u, sheer(u) + zz * (1 if u < 6 else .96)) for u in us]
             line(q, INK, w + 1.8, v), line(q, c, w, v)
         for u in us:
-            line([(u, sheer(u) - .02), (u, sheer(u) + .98)], INK, 5.4, v), line([(u, sheer(u) - .02), (u, sheer(u) + .98)], c, 3.4, v)
+            line([(u, sheer(u) - .02), (u, sheer(u) + .80)], INK, 5.4, v), line([(u, sheer(u) - .02), (u, sheer(u) + .80)], c, 3.4, v)
     rail(1.7, .86)
     # deck, seen as a grey strip inside the far edge
     poly([(u, sheer(u) + .03) for u, _ in SHEER] + [(6.4, 1.6), (-6.7, .9)], (128, 134, 138))
@@ -232,21 +241,23 @@ def _bow(F, a, t, R):
         if not 0 < age < 1.5:
             continue
         base = level(5.8)
-        for j in range(26):
-            v, up, back = r.uniform(.6, 1.), r.uniform(2.4, 5.6), r.uniform(-1.3, 4.6)
+        for j in range(15):                                                                      # torn flecks of water, no pen line round them (small ringed ovals read as pebbles: 25 Dec)
+            v, up, back = r.uniform(.7, 1.), r.uniform(2.2, 4.6), r.uniform(-.9, 3.8)
             s = age * v
             u, z = 5.7 - back * s, base + .5 + up * s - 4.6 * s * s
-            size = r.choice((.022, .03, .04, .06)) * (1 - age / 1.6) ** .5
-            if z < base:
+            size = r.uniform(.035, .085) * max(0., 1 - age / 1.5) ** .5
+            bend = r.uniform(-.5, .5)
+            if z < base or size < .012:
                 continue
-            vz, vu = up - 9.2 * s, -back                                                           # a drop, longer the way it flies
+            vz, vu = up - 9.2 * s, -back                                                           # a fleck: a blunt head the way it flies, a curling tail behind
             L = math.hypot(vz, vu) + 1e-6
             cu, cz = vu / L, vz / L
-            st = 1 + min(1.1, L * .2)
-            F.poly([(u + size * (st * math.cos(q) * cu - math.sin(q) * cz), 0, z + size * (st * math.cos(q) * cz + math.sin(q) * cu)) for q in np.linspace(0, 6.283, 13)[:-1]], FOAM, INK, .9)
+            tail = 3.2 + min(2.4, L * .5)
+            out = [(1., 0.), (.7, .62), (-.3, .66), (-tail * .5, .30 + bend * .5), (-tail, bend), (-tail * .5, -.22 + bend * .5), (-.3, -.66), (.7, -.62)]
+            F.poly([(u + size * (x * cu - y * cz), 0, z + size * (x * cz + y * cu)) for x, y in out], FOAM, None)
 
 
-KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across
+KINDS['lifeboat'].update(deck=_deck(13.6, LIFE_DECK), rail=_rail, room=(6.4, 1.9))                        # room: how far from its middle anybody can be, along and across
 TUBE = (106, 112, 122)
 
 

@@ -1,0 +1,76 @@
+== critique, round 3 pass 1 (2026-12-25): 24 fault(s), 0 can't tell
+-- look.md --
+1: Dark blue room, hooded masked figure types at desk, screen glows, cans, trays.
+2: Closer: masked figure at keyboard, shoulder badge, bent arm, light wedge, cans.
+3: Desk close-up: cans, food trays, keyboard, round blue ball-like hand, bright screen.
+4: Masked figure in profile on chair, shoulder badge, blind, staring at unseen screen.
+5: Orange and navy lifeboat on grey sea, four tiny crew in white helmets.
+6: Four crew in helmets stand at lifeboat rail, hands reaching forward, spray below.
+7: Crowded grey dinghy with orange lifejackets beside lifeboat; two crew watch from above.
+8: Masked figure faces us, hands on keyboard, poppy, badges, cans, door, picture; menacing.
+9: "AMBULANCE" cut to "MBULANCE"; masked patient on stretcher, two paramedics, calm.
+10: "A&E" doors; paramedics wheel masked patient with oxygen mask down corridor toward us.
+11: Masked patient on trolley, blue curtain, staff gathered staring, bearded paramedic sideways.
+12: Curly-haired doctor with stethoscope talking, two nurses, eyes glancing aside, worried; sheet.
+13: Masked patient alone on trolley with oxygen mask, drip, blue curtain.
+14: Frames: masked figure moves arms, rises and leaves left; can tips, rolls.
+15: Frames: camera closes on dinghy passengers and lifeboat crew; people barely move.
+16: Frames: push in on ambulance, "AMBULANCE" becomes "MBULANCE", "BULANCE"; paramedics look.
+17: Frames: "A&E" doors open, paramedics wheel patient through, approaching camera.
+18: Frames: doctor and nurses turn heads, walk out sideways, leaving sheet and boxes.
+19: Masked figure seated typing in blue room, light beam, badge.
+20: Helmeted woman at rail reaching, second crew member's head cut off by frame.
+21: Bearded helmeted crewman at rail, hand reaching out, white shapes like splashes below.
+22: Helmeted woman at rail, standing calmly, orange cabin, another crew cut at edge.
+23: Helmeted dark-skinned crew member at rail, arm stretched forward, pointing or reaching.
+24: Lifeboat crew above, dinghy passengers below; lower bodies cut off by black.
+25: Dinghy passengers in orange lifejackets sit, kneel, some float above floor; glum.
+26: Dinghy passengers including a child, facing each other, lifeboat left, choppy sea.
+27: Masked patient on orange stretcher, wires, oxygen mask, two paramedics glance sideways.
+28: Masked patient head-on on trolley, oxygen mask, poppy, "PP" badge, staring.
+29: Female paramedic stands by door, nurse behind, stern sideways glance, trolley right.
+30: Bearded paramedic by door, fists by sides, ginger nurse, yellow bin, "PP".
+31: Patient on blue trolley, staff behind look surprised, paramedic in profile at right.
+32: Bearded paramedic in profile, standing side-on, sheet and nurse sliced by hard edge.
+33: Close: masked patient, oxygen mask, wires, drip, curtain, glove boxes, wide eye.
+-- result.md --
+## Faults
+FAULT P7 [1,2,4,19]: thighs hover above chair seat
+FAULT S1 [1,2,4,8,14,19]: navy figure, face, bed vanish into navy
+FAULT P5 [1,2,4,19-23]: arms stuck onto chest, not from shoulder
+FAULT O3 [1-4,8,19]: cans, trays, badges unreadable; no lager
+FAULT P1 [1-3,19]: hands hover or clash with can; no key jab
+FAULT S6 [1,8]: trays, door, picture, bed don't match between views
+FAULT P2 [14]: crossed eyes, chest clutch unreadable
+FAULT M3 [14]: arm stretches upward; fall becomes loose pieces
+FAULT M1 [14]: can appears, then vanishes without rolling off
+FAULT P1 [15,7,24]: crew never reaches; no hands clasp
+FAULT M1 [7,15,24]: four crew become two
+FAULT P1 [6,20-23]: crew hands miss rail
+FAULT O6 [6,21,23]: spray is white darts stuck on hull
+FAULT P7 [7,24-26]: passengers hover or stand unsupported
+FAULT A2 [7,24-26]: dinghy sparse, orderly, not overloaded
+FAULT P7 [9,11,13,27,28,31,33]: patient lacks legs, arms; body sinks through trolley
+FAULT O5 [9,11,13,27,31,33]: leads run to nowhere; sheet stands like card
+FAULT S3 [9,16]: livery and lettering indoors; reads kitchen
+FAULT O1 [9,16]: "MBULANCE"
+FAULT P2 [9,11,12,27,31]: staff look away from patient; no calm care or kindness
+FAULT P1 [10,17,29,30]: nobody pushes trolley
+FAULT A2 [10,17,28]: head-on trolley lacks wheels, reads as chair
+FAULT O3 [11,31,32]: grey wall unit unidentifiable
+FAULT M1 [18]: staff glide out; no walking or nodding
+
+CAN'T TELL P16 [M2]: man's face crops showing eye roll
+CAN'T TELL P18 [P12]: speaker-labelled mouth frames
+
+## Checked
+1-33
+
+## Cold look
+Missed: lager, bed, anger, chest clutch, hand-taking, eye roll, nodding, chatting, concern. Read staff as glancing, not tending.
+
+## Not on the list
+1. Black wedges read as projector beam. suggested line: light visibly comes from its source.
+2. Big blank sheet fills doctor's lower frame. suggested line: no blank foreground slab.
+3. Lifeboat lacks lettering, flags. suggested line: identifying livery matches reference.
+
