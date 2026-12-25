@@ -363,9 +363,9 @@ boxes = {}
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
-    first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
+    shade(rgb) -> rgb: the light where they stand (a drive gone dark). first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
     part of them by themselves, and inside cover.nearest(img) whatever is nearer shows, dot by dot (flatsolid.py)."""
     import body
@@ -419,6 +419,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     out = page(bg)
     a = cv2.resize((out != bg).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
+    c = c if shade is None else shade(c)
     trim = (bx[0] - x0, bx[1] - y0, bx[2] - x0, bx[3] - y0)
     if follow:
         import flatsolid

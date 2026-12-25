@@ -15,12 +15,13 @@ people: K
 K: at 0 1.5, faces us
 K face: warm
 K looks: us
-K hand R: to -.335 .912
+K hand R: on the green chair .36
 K nods: at "Merry"
 
 ## shot 2 (closer, as photo 2): to line 3 -0.15
 view: hall close
 people: K
+K arms: hang
 K face: grave
 K looks: us
 K shakes: slight at "near"
@@ -51,21 +52,23 @@ R face: bored
 view: hall close
 people: K
 K: at 0 1.5, faces us
+camera: waist K
 K face: betrayed
 K looks: us
 K arms: R accuse from "you"
 
 ## shot 5 (the drive, the showstopper): to line 6 -0.15
 view: drive
-people: K, F, G, H
+people: K
 K: at -1.47 4.5, faces us
-F: at -1.9 8.2, faces right
-G: at 2.9 8.0, faces left
-H: at 2.45 9.8, faces left
-# Arceus at 0.65 8.5; the hole at 0.65 across, 4.6 up, 8.5 away; haul() from extra()
+# F, G, H, their ropes, Arceus, the magic and the hole: source/christmas_preach_drive.py (their marks: MEN there), timed on this line's words
 changes: the drive dark 0 to 1, from "genetic" by "intelligence"
-changes: the drive lean 0 to 1, from line 5 end +1.2 by line 5 end +2
+changes: the drive lean 0 to 1, from line 5 end +.4 by line 5 end +1.1
+changes: the drive lean 1 to 0, from line 5 end +3 by line 5 end +3.4
+changes: the drive dark 1 to 0, from line 5 end +3.5 by line 5 end +4.3
 K face: unimpressed
+# only his eyes move: up with the man, and back down when it has landed
+K looks: us | up from line 5 end +1 | us from line 5 end +4.9
 K arms: R pocket
 
 ## shot 6 (the hall, closest of all): to end +0.6

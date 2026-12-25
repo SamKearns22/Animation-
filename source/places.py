@@ -818,7 +818,7 @@ def _slot_actors(deep, actors):
         b = _box3(p)
         ds = [p.cam_d(x, d) for x in (b[0], b[1]) for d in (b[4], b[5])]
         return min(ds), max(ds)
-    for a in actors:
+    for a in sorted(actors, key=lambda a: -a[0]):            # far to near among themselves (a rope 8 m off was laid over the King at 4.5: Christmas Preach, 25 Dec)
         if len(a) > 2:
             continue
         d, fn = a[0], a[1]

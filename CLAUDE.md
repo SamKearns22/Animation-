@@ -6,8 +6,9 @@
   ("Need: Y or N for the animatic"); if not, there is no first line. Done / Needs you / Next appear only with something in them.
 - **One line per note:** "8: fixed – the whale now knocks the helideck away. Clip sent." Anything taken away or added
   gets its own "Lost: …" / "Added: …" line, so I can say no before it costs a round.
-- **Questions are numbered,** each answered by a number or Y/N, your pick first; every open decision, across all jobs,
-  in one message.
+- **Questions are numbered,** each answered by a number or Y/N, your pick first, in one message.
+  **One question, one chat (Sam, 25 Dec):** only a film's main chat asks about that film; a side chat asks only about what it
+  drew itself, and writes any other question in its notes page. Never ask what another chat has asked: name that chat instead.
 - **Say where a finished file is and how to open it, and send it in the chat** so I can save it to Photos: I have only an iPhone and this
   app, so never give me steps that need a computer.
 - **A "Checks:" line only when a check slipped or was at risk** ("Checks: X slipped (looked: fine because …)"). Never
