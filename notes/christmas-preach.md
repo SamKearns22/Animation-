@@ -3,9 +3,9 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 74 (no drawing before the beat sheet is agreed), 86 (practise Arceus first, on his Y), 97 (the King's hair from his own photos)
-- **Done:** brief and photos written down, kit list filled, 2025 speech read, questions 1-7 answered, beat sheet sent (25 Dec); the Arceus practice opened in its own chat (notes/arceus-practice-job.md)
-- **Next:** on his Y to the beat sheet: write the date at its top, then acting notes with the queue's variety offered (rule 94), then the film's words and the shot board. Opus, high
-- **Needs Sam:** Y or changes to the beat sheet (notes/christmas-preach-beats.md); 1 the servant goes into the hole whole (pick) or stretched; 2 shot 4 through his teeth and shot 6 shouted (pick) or both shouted; his six recorded lines
+- **Done:** brief, photos, kit list, 2025 speech read; beat sheet agreed (25 Dec); acting notes sent; the plan file started (story/christmas_preach-plan.txt); three chats open: Arceus practice, the King and clothes (session_01J1JB7WuiMDaxL6HNz5zGry), the places (session_01J1JB7YsAsC7aQcDi1SJ5Bx)
+- **Next:** when the King's sheet and the places are in: marks and cameras into the plan, `film_plan.py faults christmas_preach`, then the shot board with 2-3 framings for the shop (rule 11). Opus, high
+- **Needs Sam:** 1 the three parents behind: own small habits (pick), still, or restless; 2 which servant is taken: the gentle one (pick), the strongest, the frightened one; his six recorded lines
 - **Read:** job-packs "Plan"; beat-sheet-template.md
 - **Lost / Added:** none yet
 - **Open rule requests:** none

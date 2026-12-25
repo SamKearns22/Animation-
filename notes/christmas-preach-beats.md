@@ -38,3 +38,13 @@ Voices only (his N to sounds, 25 Dec). The speech carries on over shots 3 and 5;
 Questions sent with it, both answered 1: 1 the servant goes in whole, spinning and shrinking (pick; he said no to stretching a falling body, 24 Dec), or stretched long and thin; 2 shot 4 through his teeth and shot 6 a full shout (pick), or both shouted.
 Added by me, named to him: the sky going dark, the ring and star of light (photo 6), the slack ropes and his eyes at the end.
 For the board: a head shake is drawn from the front only, so the cashier faces us; the sign must be readable; the King's face full on. Offer 2-3 framings (rule 11). Crowd variety for the queue: offer with the acting notes (rule 94).
+
+## Acting notes, everyone in every shot
+Acting notes sent to Sam: 25 Dec. Crowd variety offered to Sam: 25 Dec (question 1).
+- **Shot 1, the King:** soft brows, eyes steady on us, a small closed smile before he speaks; stands square and still, one nod on "Merry Christmas".
+- **Shot 2, the King:** the same softness turned to sorrow; brows drawn together, a small slow shake on "near impossible"; "Pokémon cards" said as gently as a bereavement, then a held look.
+- **Shot 3, the King:** shoulders square, arms down, lips pressed thin, lids narrow; only his eyes go from the sign to the cashier and stay there. **The cashier:** sorry; points at the sign, shakes the head, says it without sound, one shoulder up. **The couple:** she shuts her eyes and lets a breath out, then his head and shoulders go down. **The three behind:** see question 1.
+- **Shot 4, the King:** jaw set, teeth together, very still from the neck down; the arm comes up on "you" and does not go back.
+- **Shot 5, the King:** bored and let down; heavy lids, mouth flat; only his eyes move at the end. **First servant:** leans right back, face screwed up with effort. **Second:** dragged along, frightened, looks to the others. **Third:** see question 2. **The two left:** mouths a little open, dead still, ropes hanging. **Arceus:** wild, then suddenly calm and grand; it never looks angry when it takes him.
+- **Shot 6, the King:** brows hard down, full shout, his whole head in it; then breathing through his nose, eyes still on us.
+Questions: 1 the three parents behind: each their own small habit, reacting to the sign one after another (pick) | all still, staring ahead | restless. 2 which servant is taken: the one gently trying to calm it, a hand held out (pick) | the one pulling hardest | the frightened one.
