@@ -108,6 +108,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Every frame of a clip looked at, only what changed | `source/seeing.py` | on Sam's yes |
 | Clipping: the nearest thing shows; what goes through what | `source/cover.py`, `source/world.py`, `source/flatsolid.py`, `source/clipstamp.py` | by itself in every render |
 | Does each shot say what the plan says (eyes, feelings, what is held, lettering, a face that fits its words)? | `source/stranger.py` | runs its cards by itself after an animatic |
+| **Each of Sam's notes, the version he watched beside the new one,** as a video for him and a picture for the chat; says where nothing changed and what else did | `source/beside.py` | by itself after a clip or a finished animatic |
 | A fix proved before and after; a fresh pair of eyes; does a stranger name this head? | `source/fixcheck.py`, `source/critique.py`, `source/nametest.py` | |
 | The paper look on any picture for Sam; anything drawn solid, named | `source/house_look.py`, `source/flat2d.py` | by themselves |
 | Quick animatics, drawings kept between chats, finished films kept | `source/quickrender.py`, `source/framestore.py`, `source/freeze.py` | by themselves |
