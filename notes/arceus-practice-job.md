@@ -23,4 +23,4 @@ The King, Highgrove, the servants' clothes, sound. No checks or critique on a pr
 Send Sam the clip in the chat with one line on what worked and what did not; add the catalogue rows; write here what passed; push to the main line. His notes come to that chat. The film's own chat reads this page; never message it.
 
 ## Where it stands
-- 25 Dec: opened by the film's planning chat.
+- 25 Dec: opened by the film's planning chat; its chat: session_01J1JB7WrmzjX1gA5r1DPKxs.

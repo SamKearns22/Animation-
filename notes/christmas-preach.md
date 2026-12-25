@@ -79,7 +79,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **Several chats at once** (Sam, 25 Dec: "Permission for multiple chats as long as they work well in conjunction"). Who owns what, so none edits another's files:
   - The film's chat (session_01J1JB7Vwisv6HRQjiZ1jUEh): this page, the beat sheet, `story/christmas-preach-*`, the board, the animatic. It alone puts the pieces together.
-  - The Arceus practice (open now): the creature's own new file, the rope pull in `source/blocks_acts.py` and its word in `source/film_plan.py`, the black hole and magic in a new effects file, `notes/arceus-practice-job.md`.
+  - The Arceus practice (open now, session_01J1JB7WrmzjX1gA5r1DPKxs): the creature's own new file, the rope pull in `source/blocks_acts.py` and its word in `source/film_plan.py`, the black hole and magic in a new effects file, `notes/arceus-practice-job.md`.
   - The King (opens on Sam's Y to the beat sheet, rule 74): `references/faces/charles/`, his row in the people files, the suit's tie and pocket square in `source/blocks_wear.py`, the footman's and cashier's clothes in `source/blocks_uniforms.py`, `notes/christmas-preach-king.md`.
   - The places (opens on the same Y): the Highgrove front, hall and toy shop in `source/places_*.py`, `notes/christmas-preach-places.md`.
   - Each chat: merges the main line first, writes only its own page, adds only its own catalogue rows, pushes small and often to the main line, and never messages another unless it is blocked. Anything one needs from another goes in its own page under "For the film".
