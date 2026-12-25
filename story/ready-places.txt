@@ -199,7 +199,7 @@ people: A 3.4, B 3.4
 ## plan (the House of Commons, a full House)
 commons chamber: x -8.1765 to 8.1765, z 0 to 14, depth -10.8235 to 13.5294 (the chamber)
 full benches: x -8.17 to 8.17, z 0 to 13, depth -10.82 to 13.52 (the benches)
-stands here: x -1.3176 to 1.3176, z 0 to 0.6275, depth 0 to 5.3647 (the Table)
+stands here: x -1.3176 to 1.3176, z 0 to 0.6275, depth 0 to 4.5176 (the Table)
 stands here: x -1.1647 to -0.6706, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the government box)
 stands here: x 0.6706 to 1.1647, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the opposition box)
 

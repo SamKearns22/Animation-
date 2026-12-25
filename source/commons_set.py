@@ -55,9 +55,10 @@ SPEC = dict(
     #                    steeply to reach the floor and front on they read as standing (build chat 14)
     bench_s=-7.6, bench_n=8.6,     # the rows run from the Bar end to the Speaker's end
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
-    table_w=2.24, table_l=4.56, table_h=0.80 * 2 / 3,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8,
+    table_w=2.24, table_l=3.84, table_h=0.80 * 2 / 3,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8,
     #                    9 (measured 0.80); every height of the Table in our people's proportions (FURNITURE below)
-    clerk_l=1.94, clerk_h=0.56 * 2 / 3,   # the clerks' raised end of the table (its north part) and how far it rises
+    # (its length was solved at the old guessed scale too: on the picture its top is .90 to 1.02 as long as wide up to the clerks' desk; Sam's Y, 25 Dec)
+    clerk_l=1.64, clerk_h=0.56 * 2 / 3,   # the clerks' raised end of the table (its north part) and how far it rises
     box_z=0.705, box_l=0.55, box_w=0.42, box_h=0.25 * 2 / 3,   # measured on Badenoch at her box (camera 8, 12:10, her
     #                    shoulders 0.4 m): 0.55 along the Table, 0.42 across, 0.25 tall, top at her belt (it was 0.96 long:
     #                    from across the Table it read as a desk by the PM; Sam, 20 Dec: reanalyse the room)
@@ -1084,7 +1085,7 @@ def shell_parts():
     for s in (-1, 1):
         x = s * S['red_x']
         parts.append(quad([(x - 0.035, 0.002, S['bench_s']), (x + 0.035, 0.002, S['bench_s']),
-                           (x + 0.035, 0.002, S['table_l'] + 0.6), (x - 0.035, 0.002, S['table_l'] + 0.6)],
+                           (x + 0.035, 0.002, 5.16), (x - 0.035, 0.002, 5.16)],
                           RED_LINE, (0, 1, 0), lw=0.0, line=RED_LINE))
     parts.append(quad([(-S['bench_x'], 0.002, S['bar_z'] - 0.04), (S['bench_x'], 0.002, S['bar_z'] - 0.04),
                        (S['bench_x'], 0.002, S['bar_z'] + 0.04), (-S['bench_x'], 0.002, S['bar_z'] + 0.04)],
