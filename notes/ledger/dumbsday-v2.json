@@ -2258,80 +2258,83 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.03,
+   "cost": 1.53,
    "src": "estimate",
    "sid": "session_01J1JB7VJXVLqSQyfCwmNFBM",
    "effort": "high",
-   "steps": 48,
-   "hist_k": 226,
+   "steps": 52,
+   "hist_k": 232,
    "kinds": {
-    "film-file search": 12.4,
-    "tool search": 15.0,
-    "whole-file .py read": 1.7,
-    "routine": 1.4,
-    "renders": 2.7,
-    "pictures": 10.0,
-    "reading chat records": 0.8,
-    "small shell commands (listing, moving, copying)": 1.3,
+    "film-file search": 8.6,
+    "tool search": 10.7,
+    "whole-file .py read": 1.2,
+    "routine": 1.2,
+    "renders": 1.8,
+    "pictures": 7.0,
+    "reading chat records": 0.6,
+    "small shell commands (listing, moving, copying)": 0.9,
     "reading kit code": 0.2,
-    "tool lookups": 0.3,
+    "tool lookups": 0.2,
     "app tools (chats, files sent)": 1.3,
-    "Claude's words (thinking and writing)": 36.0,
-    "start-up reading": 13.1,
-    "messages and reminders": 3.7
+    "memory lapses (re-paying for the whole chat after a gap)": 31.0,
+    "Claude's words (thinking and writing)": 23.9,
+    "start-up reading": 8.6,
+    "messages and reminders": 2.8
    },
    "calls": {
     "film-file search": 16,
-    "tool search": 25,
+    "tool search": 27,
     "whole-file .py read": 1,
     "page.py": 0,
-    "routine": 3,
+    "routine": 4,
     "renders": 6,
     "pictures": 17,
-    "other": 13
+    "other": 15
    },
    "split": {
-    "usd": 3.7716,
-    "total": 3.7716,
+    "usd": 5.6153,
+    "total": 5.6153,
     "floor_k": 35,
     "blocks": {
-     "new writes": 40.4,
-     "carried history": 30.2,
-     "Claude's words": 18.4,
-     "start-up floor": 11.0
+     "new writes": 56.5,
+     "carried history": 22.4,
+     "Claude's words": 13.3,
+     "start-up floor": 7.9
     },
     "origins": {
-     "Claude's words": 30.2,
-     "result: tool search": 18.5,
-     "result: film-file search": 15.2,
-     "result: pictures": 12.3,
-     "start-up floor": 11.0,
-     "result: whole-file .py read": 3.6,
-     "result: other": 3.2,
-     "messages and reminders": 3.1,
-     "result: routine": 2.0,
-     "result: renders": 1.0
+     "cache re-write": 28.5,
+     "Claude's words": 22.0,
+     "result: tool search": 13.0,
+     "result: film-file search": 10.6,
+     "result: pictures": 8.7,
+     "start-up floor": 7.9,
+     "messages and reminders": 2.6,
+     "result: whole-file .py read": 2.5,
+     "result: other": 2.3,
+     "result: routine": 1.5,
+     "result: renders": 0.7
     },
     "named": {
-     "reading kit code": 14.8,
-     "looking at pictures": 12.3,
-     "start-up reading (rules, tools, first files)": 11.0,
-     "writing code": 10.8,
-     "commands": 8.4,
-     "reading notes": 7.6,
-     "thinking": 7.2,
-     "renders": 7.0,
-     "running checks and tools": 5.9,
-     "start-up and handover tools": 2.6,
-     "reading film code": 2.6,
-     "writing notes": 2.1,
-     "the app's notices and reminders": 1.7,
-     "small shell commands (listing, moving, copying)": 1.7,
-     "messages to Sam": 1.7,
-     "reading chat records": 1.0,
-     "background-job notices": 1.0,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "app tools (chats, files sent)": 0.2
+     "memory lapses (re-paying for the whole chat)": 28.5,
+     "reading kit code": 10.4,
+     "looking at pictures": 8.7,
+     "writing code": 8.0,
+     "start-up reading (rules, tools, first files)": 7.9,
+     "commands": 6.0,
+     "reading notes": 5.3,
+     "thinking": 5.0,
+     "renders": 5.0,
+     "running checks and tools": 4.1,
+     "start-up and handover tools": 1.8,
+     "reading film code": 1.8,
+     "writing notes": 1.7,
+     "the app's notices and reminders": 1.5,
+     "messages to Sam": 1.3,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "reading chat records": 0.7,
+     "background-job notices": 0.7,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -2343,20 +2346,20 @@
      [
       "notes/dumbsday-flat-plan.md",
       1.0,
-      0.0167
+      0.0174
      ],
      [
       "source/dumbsday_v2_flat.py",
       1.0,
-      0.0167
+      0.0174
      ],
      [
       "source/blocks_beard.py",
       1.0,
-      0.0167
+      0.0174
      ]
     ],
-    "base_pct": 8.9
+    "base_pct": 6.5
    },
    "search": {
     "show": 0,
@@ -2365,9 +2368,9 @@
     },
     "other": {
      "shared:handover.py": 2,
-     "film notes": 2,
+     "film notes": 3,
      "shared:blocks_beard.py": 4,
-     "other": 7,
+     "other": 8,
      "shared:acting.py": 1,
      "shared:blocks_face.py": 5,
      "shared:blocks_flat.py": 1,
@@ -2746,6 +2749,24 @@
       "timeout 100 python3 source/handover.py end --film dumbsday-v2 2>&1 | grep -v Dep",
       "",
       2860
+     ],
+     [
+      83,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md",
+      "python3 - <<'E' p='notes/dumbsday-v2.md'; s=open(p).read() a=s.index('- **Needs ",
+      "",
+      85
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "drawn again",
+      "",
+      193
      ]
     ]
    },

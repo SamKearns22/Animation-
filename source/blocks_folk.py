@@ -1,6 +1,6 @@
 """MAP  blocks_folk: invented people who all look different (body kit stage 6, part 3; Sam, 23 Dec: fight, dance, crowds). Nobody real. All flat drawings, front, side and back.
 
-  head(base, hair, ...) ......... an invented head made from the kit's own (invented-man, -woman, -boy, -girl), with another cut of hair, face shape, glasses, beard, skin and hair colour. Returns
+  head(base, hair, ...) ......... an invented head made from the kit's own (invented-man, -woman, -boy, -girl), with another cut of hair, face shape, glasses, beard (BEARD: full, stubble, tache, droopy, pencil, goatee, long), skin and hair colour. Returns
                                   its name, to put in a person's 'face'. HAIR: crop, parted, quiff, curls, bald, beanie / tied, bun, bob, long, curls, crop, beanie; SHAPES: how the face is built
   someone(n, sex, age, build) ... the n-th invented person: a build of blocks_shapes, a head of their own and plain clothes of their own. The same n is always the same person
   folk(n, seed, kids) ........... n people for a crowd: no two next to each other alike (build, skin, hair, top all differ), each put in the cast as 'folk_SEED_I'
@@ -72,11 +72,22 @@ NOSES = dict(plain=[], big=[dict(at=(0, 50), r=(34, 36), s=(1.7, 1.4), z=22)], b
 GLASSES = dict(round=dict(rim=[(53 + 34 * np.cos(t), 6 + 32 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)], z=60, bow=.0042, bridge=[(-19, 2), (0, -3), (19, 2)], arm=(87, 4, -4), w=4.2, c=(52, 46, 46), glint=0, arm_w=3.6),
                square=dict(rim=[(17, -6), (24, -13), (60, -15), (97, -14), (106, -7), (104, 14), (97, 34), (82, 44), (56, 46), (36, 42), (22, 28), (17, 10)], z=60, bow=.0042, bridge=[(-18, 0), (0, -4), (18, 0)], arm=(105, -8, 0), w=7, c=(40, 34, 36), glint=0, arm_w=6))
 BEARD = dict(full=dict(edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=5, down=1.1),
-             tache=dict(edge=[(0, 82), (8, 78), (20, 80), (32, 92), (40, 106), (46, 126)], foot=[(0, 98), (10, 100), (24, 104), (34, 111), (40, 112), (46, 104)], thick=8, down=.2),
              stubble=dict(kind='stubble', edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=0, down=0),
              long=dict(kind='long', edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=6, down=1.),
-             moustache=dict(kind='tache', edge=[(0, 84), (8, 79), (18, 83), (27, 96), (33, 113), (35, 122)], foot=[(0, 101), (8, 103), (18, 107), (26, 114), (31, 122), (35, 123)], thick=5, down=.2),
-             goatee=dict(kind='goatee', edge=[(0, 92), (6, 88), (14, 84), (22, 92), (28, 108), (32, 126), (35, 148), (38, 170), (42, 230), (128, 230)], thick=4, down=.6))
+             tache=dict(kind='tache', edge=[(0, 84), (8, 79), (18, 83), (27, 96), (33, 113), (35, 122)], foot=[(0, 101), (8, 103), (18, 107), (26, 114), (31, 122), (35, 123)], thick=5, down=.2),
+             goatee=dict(kind='goatee', edge=[(0, 92), (6, 88), (14, 84), (22, 92), (28, 108), (32, 126), (35, 148), (38, 170), (42, 230), (128, 230)], thick=4, down=.6),
+             pencil=dict(kind='tache', edge=[(0, 90), (8, 87), (18, 92), (27, 102), (33, 111)], foot=[(0, 97), (8, 96), (18, 100), (27, 108), (33, 113)], thick=2, down=0),
+             droopy=dict(kind='tache', edge=[(0, 82), (8, 77), (20, 80), (32, 96), (42, 118), (49, 138), (53, 158)], foot=[(0, 112), (10, 115), (22, 120), (34, 134), (43, 152), (49, 162), (53, 160)], thick=10, down=.2))      # (Sam, 25 Dec: "Add them to our kits for our citizens and crowds to use")
+
+
+def _kinds(b, n, old, hair):
+    """Which beard the n-th man of a crowd has. b: the plain pick (full, tache or none). Its own dice, so that everything else about him stays as it was."""
+    r = np.random.default_rng(104729 * n + 5); u = r.random()
+    if b == 'full':
+        return 'long' if u < (.30 if old else .07) else 'goatee' if u < (.42 if old else .36) else 'full'
+    if b == 'tache':
+        return 'droopy' if u < (.55 if old else .25) else 'pencil' if u > .92 else 'tache'
+    return 'stubble' if u < (.10 if old else .24) else None
 SKINS = [dict(skin=(240, 202, 176), shade=(218, 172, 146)), dict(skin=(236, 190, 160), shade=(212, 160, 130)), dict(skin=(216, 164, 126), shade=(190, 136, 100)), dict(skin=(186, 130, 92), shade=(160, 106, 72)),
          dict(skin=(142, 94, 66), shade=(118, 74, 50)), dict(skin=(104, 68, 50), shade=(84, 52, 38))]
 _LIP = [(206, 134, 118), (202, 126, 110), (186, 108, 92), (158, 88, 76), (124, 66, 58), (102, 54, 50)]
@@ -157,7 +168,7 @@ def someone(n, sex=None, age=None, build=None, wear=None, **over):
         hair = pick(HAIR[sex])
         col = pick(_GREY if old else ('black', 'dark', 'brown', 'brown', 'copper', 'blond', 'grey') if skin < 2 else ('black', 'black', 'dark') + (('grey',) if r.random() < .3 else ()))
         s['face'] = head('man' if m else 'woman', hair, pick(list(SHAPES)), pick(list(NOSES)), pick((None, None, None, 'round', 'square')) if not old else pick((None, 'square', 'round')),
-                         (pick(('full', 'tache')) if hair == 'bald' and r.random() < .6 else pick((None, None, None, None, 'full', 'full', 'tache'))) if m else None, skin, col, int(r.integers(4)))
+                         _kinds(pick(('full', 'tache')) if hair == 'bald' and r.random() < .6 else pick((None, None, None, None, 'full', 'full', 'tache')), n, old, hair) if m else None, skin, col, int(r.integers(4)))
         wear = wear or (pick(('tee', 'jumper', 'jumper', 'tee', 'suit')) if m else pick(('tee', 'jumper', 'jumper', 'dress', 'skirt', 'suit')))
     s.update(top=pick(TOPS), legs=pick(LEGS), shoe=pick(SHOES), short=.62, seam=.13)
     if wear == 'suit':

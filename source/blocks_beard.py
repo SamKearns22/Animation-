@@ -108,11 +108,11 @@ def colours(P):
 
 
 def kind(P):
-    """full, stubble, tache, goatee or long: a trace's or blocks_folk's beard=dict(kind=...); one with no word and an edge up to the ears is a full one. None: no beard, or one of the old kind."""
+    """full, stubble, tache, goatee or long: a trace's or blocks_folk's beard=dict(kind=...); with no word its shape tells: a foot is a moustache, an edge that runs down off the face a goatee, else full. None: no beard."""
     b = P.get('beard')
     if not b or P.get('knit'):
         return None
-    return b.get('kind') or ('full' if 'foot' not in b and b['edge'][-1][1] < 200 else None)
+    return b.get('kind') or ('tache' if 'foot' in b else 'full' if b['edge'][-1][1] < 200 else 'goatee')
 
 
 def hairy(P):
@@ -233,7 +233,7 @@ def front(d, skin, face):
     if kind(d.P) == 'tache':
         return
     q = np.vstack([out(d, TT[1]['full'], 1), out(d, TT[-1]['full'], -1)[::-1]]); d.poly(q, c['full'], face, seen=False)      # both halves in one piece: no seam down the chin
-    for sg in (1, -1):
+    for sg in (1, -1) if d.scale * K['hair'] > 2 else ():          # (far off, a hair is smaller than a dot)
         for h in TT[sg]['edge']:
             d.poly(out(d, h, sg), c['full'], face, seen=False)
     t = cv2.resize(d.tuft.astype(np.float32), (d.W, d.H), interpolation=cv2.INTER_LINEAR); d.paint(np.minimum(np.clip(cv2.GaussianBlur(t, (0, 0), 1.5) * 4, 0, 1), face), c['full'])
@@ -339,7 +339,7 @@ def side_join(d):
 
 
 # ------------------------------------------------------------------------------------------------ the sheet
-SHOWN = (('Stubble', 'stubble', 'crop', 1, 'dark'), ('Moustache', 'moustache', 'parted', 1, 'brown'), ('Goatee', 'goatee', 'bald', 3, 'black'), ('Long', 'long', 'parted', 1, 'grey'), ('Sam Wilson', None, 'mackie', 0, ''), ('Big moustache', None, 'invented-ferryman', 0, ''))
+SHOWN = (('Stubble', 'stubble', 'crop', 1, 'dark'), ('Moustache', 'tache', 'parted', 1, 'brown'), ('Goatee', 'goatee', 'bald', 3, 'black'), ('Long', 'long', 'parted', 1, 'grey'), ('Sam Wilson', None, 'mackie', 0, ''), ('Big moustache', None, 'invented-ferryman', 0, ''))
 
 
 def cell(i, view, f):

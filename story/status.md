@@ -5,8 +5,8 @@
 ## Films
 
 **Dumbsday V2** (notes/dumbsday-v2.md)
-Needs Sam: Y or N to the animatic with the new beards (animations/dumbsday-v2-beards-animatic1.mp4, 25 Dec). No final without his typed Y. Until then the one to post is still animations/dumbsday-v2-final2.mp4.
-Next: on his Y, the final from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final): `python3 source/dumbsday_v2_flat.py final OUT.mp4`, then finish.py.
+Needs Sam: not written in its notes
+Next: the final from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final): `python3 source/dumbsday_v2_flat.py final OUT.mp4`, then finish.py.
 
 ## Jobs under way
 
