@@ -30,3 +30,16 @@ Go back to the original question and answer again now that this work is done
 ### 2026-12-24T22:58:10
 I think I'm asking whether we've missed any key areas of the project to run this improvement process through
 
+### 2026-12-25T06:52:11
+Explain 1
+
+Don't worry 2 though I will send results of Patriot Christmas soon
+
+3. A list and store of all our sound effects that we've used would be good
+
+### 2026-12-25T07:39:40
+1. Y sure
+
+### 2026-12-25T08:39:30
+1. We will do those when the next screenplay demands it
+
