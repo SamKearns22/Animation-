@@ -3466,85 +3466,86 @@
    "chat": "f6d311a7",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 4,
    "repeats": [],
    "model": "opus",
-   "cost": 2.69,
+   "cost": 3.17,
    "src": "estimate",
    "sid": "session_01J1JB7ZtHNa1TniHi39PWya",
    "effort": "high",
-   "steps": 78,
-   "hist_k": 434,
+   "steps": 91,
+   "hist_k": 477,
    "kinds": {
-    "film-file search": 2.9,
-    "tool search": 19.4,
-    "whole-file .py read": 1.9,
+    "film-file search": 2.7,
+    "tool search": 18.8,
+    "whole-file .py read": 1.7,
     "page.py": 0.1,
-    "renders": 2.7,
-    "pictures": 15.3,
-    "reading chat records": 0.3,
+    "renders": 2.8,
+    "pictures": 15.2,
+    "reading chat records": 0.5,
     "tool lookups": 0.1,
-    "small shell commands (listing, moving, copying)": 2.2,
-    "running checks and tools": 1.2,
+    "small shell commands (listing, moving, copying)": 2.1,
+    "running checks and tools": 1.1,
     "reading notes": 0.1,
-    "app tools (chats, files sent)": 0.5,
-    "Claude's words (thinking and writing)": 43.0,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 43.6,
     "start-up reading": 7.3,
-    "messages and reminders": 2.7
+    "messages and reminders": 3.1
    },
    "calls": {
-    "film-file search": 8,
-    "tool search": 44,
-    "whole-file .py read": 7,
+    "film-file search": 9,
+    "tool search": 52,
+    "whole-file .py read": 8,
     "page.py": 1,
     "routine": 0,
-    "renders": 8,
-    "pictures": 47,
-    "other": 36
+    "renders": 9,
+    "pictures": 53,
+    "other": 45
    },
    "split": {
-    "usd": 9.8543,
-    "total": 9.8543,
+    "usd": 11.6189,
+    "total": 11.6189,
     "floor_k": 35,
     "blocks": {
-     "carried history": 39.1,
-     "new writes": 32.3,
-     "Claude's words": 21.9,
-     "start-up floor": 6.7
+     "carried history": 42.6,
+     "new writes": 30.4,
+     "Claude's words": 20.5,
+     "start-up floor": 6.5
     },
     "origins": {
-     "Claude's words": 39.5,
-     "result: tool search": 25.3,
-     "result: pictures": 21.7,
-     "start-up floor": 6.7,
-     "messages and reminders": 2.5,
-     "result: film-file search": 2.0,
-     "result: other": 0.9,
+     "Claude's words": 38.8,
+     "result: tool search": 24.9,
+     "result: pictures": 22.4,
+     "start-up floor": 6.5,
+     "messages and reminders": 2.8,
+     "result: film-file search": 2.1,
+     "result: other": 1.1,
      "result: whole-file .py read": 0.8,
      "result: renders": 0.6,
      "result: page.py": 0.1
     },
     "named": {
-     "looking at pictures": 21.7,
-     "writing code": 17.3,
-     "thinking": 14.8,
-     "reading kit code": 11.0,
-     "reading notes": 9.4,
-     "start-up reading (rules, tools, first files)": 6.7,
-     "commands": 3.8,
-     "writing notes": 2.8,
-     "reading guides": 2.1,
-     "start-up and handover tools": 1.8,
+     "looking at pictures": 22.4,
+     "writing code": 16.7,
+     "thinking": 13.8,
+     "reading kit code": 10.6,
+     "reading notes": 9.5,
+     "start-up reading (rules, tools, first files)": 6.5,
+     "commands": 3.9,
+     "writing notes": 3.3,
+     "start-up and handover tools": 2.0,
+     "reading guides": 2.0,
      "the app's notices and reminders": 1.8,
      "running checks and tools": 1.7,
-     "renders": 1.5,
      "small shell commands (listing, moving, copying)": 1.5,
-     "messages to Sam": 0.8,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "reading chat records": 0.4,
-     "background-job notices": 0.2,
-     "tool lookups": 0.1,
-     "app tools (chats, files sent)": 0.1
+     "renders": 1.5,
+     "messages to Sam": 0.9,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "reading chat records": 0.5,
+     "background-job notices": 0.3,
+     "helper and chat prompts": 0.3,
+     "app tools (chats, files sent)": 0.1,
+     "tool lookups": 0.1
     },
     "leftover": 0.0
    },
@@ -3556,122 +3557,122 @@
      [
       "source/blocks_flat.py",
       24.6,
-      0.5405
+      0.6045
      ],
      [
       "source/blocks_poses.py",
       5.4,
-      0.1049
+      0.1188
      ],
      [
       "notes/body-kit.md",
       4.2,
-      0.0977
+      0.1087
      ],
      [
       "source/blocks_people.py",
       3.1,
-      0.0616
+      0.0697
      ],
      [
       "guides/figure-rig.md",
       2.4,
-      0.0542
+      0.0604
      ],
      [
       "source/blocks_wear.py",
       2.2,
-      0.0428
+      0.0486
      ],
      [
       "notes/learn/body-kit/shapes.py",
       2.2,
-      0.0426
+      0.0483
      ],
      [
       "/home/user/Animation-/references/shoulders/ours-before-25dec.jpg",
       1.6,
-      0.0368
+      0.041
      ],
      [
       "/home/user/Animation-/references/christmas-preach/sam-1-king-tree-fireplace.jpg",
       1.6,
-      0.0362
+      0.0403
      ],
      [
       "/tmp/ref/both.jpg",
       1.7,
-      0.0349
+      0.0394
      ],
      [
       "/tmp/ref/a.jpg",
       1.6,
-      0.0349
-     ],
-     [
-      "/tmp/ref/f0.jpg",
-      1.6,
-      0.0342
+      0.039
      ],
      [
       "/tmp/ref/grid.jpg",
       1.7,
-      0.0342
+      0.0387
      ],
      [
-      "notes/shoulders-job.md",
-      1.5,
-      0.0337
+      "/tmp/ref/f0.jpg",
+      1.6,
+      0.0384
      ],
      [
       "/tmp/ref/g.jpg",
       1.6,
-      0.0336
+      0.0378
+     ],
+     [
+      "notes/shoulders-job.md",
+      1.5,
+      0.0375
      ],
      [
       "/tmp/ref/look2.jpg",
       1.6,
-      0.0333
+      0.0374
      ],
      [
       "/tmp/sh/before.jpg",
       1.6,
-      0.0307
+      0.0349
      ],
      [
       "notes/learn/body-kit/zoom.py",
       0.6,
-      0.0128
+      0.0145
      ],
      [
       "notes/learn/shoulders/stand.py",
       0.5,
-      0.0105
+      0.0119
      ],
      [
       "story/christmas_preach-people.txt",
       0.4,
-      0.0085
+      0.0096
      ],
      [
       "story/christmas_preach-plan.txt",
       0.4,
-      0.0085
+      0.0096
      ],
      [
       "/tmp/ref/look1.jpg",
       0.3,
-      0.0053
+      0.0059
      ],
      [
       "/home/user/Animation-/references/christmas-preach/sam-3-king-drive-front-door.jpg",
       0.2,
-      0.0039
+      0.0044
      ],
      [
       "/tmp/ref/yt.jpg",
       0.1,
-      0.0026
+      0.0029
      ]
     ],
     "base_pct": 5.5
@@ -3679,13 +3680,13 @@
    "search": {
     "show": 0,
     "film": {
-     "no show": 8
+     "no show": 9
     },
     "other": {
-     "shared:handover.py": 2,
-     "film notes": 4,
+     "shared:handover.py": 4,
+     "film notes": 7,
      "shared:blocks_flat.py": 9,
-     "other": 12,
+     "other": 15,
      "shared:blocks_people.py": 2,
      "shared:blocks_poses.py": 4,
      "shared:blocks_body.py": 1,
@@ -4166,10 +4167,94 @@
       "git add -A; git commit -qm \"Shoulders job: the pointing finger is a circle comin",
       "",
       196
+     ],
+     [
+      151,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -4; timeout 60 git fetch -q origin claude/create-claude-md",
+      "",
+      611
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import christmas_preach as C",
+      "",
+      651
+     ],
+     [
+      155,
+      "other",
+      "shared:handover.py",
+      "source/fonts/DejaVuSans-Bold.ttf notes/christmas-preach.md source/handover.py gu",
+      "),(",
+      "",
+      5329
+     ],
+     [
+      157,
+      "other",
+      "film notes",
+      "source/fonts/DejaVuSans-Bold.ttf guides/film-quality-rules.md notes/ledger/sam/h",
+      "),(",
+      "",
+      4991
+     ],
+     [
+      163,
+      "film",
+      "before show",
+      "notes/christmas-preach.md story/christmas_preach-plan.txt source/film_plan.py st",
+      "brow",
+      "",
+      2876
+     ],
+     [
+      166,
+      "other",
+      "shared:handover.py",
+      "notes/christmas-preach.md source/handover.py",
+      "python3 - <<'E' p='notes/christmas-preach.md'; L=open(p).read().split('\\n') k=[i",
+      "",
+      346
+     ],
+     [
+      170,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A; git commit -qm \"Ledger: shoulders job ",
+      "",
+      92
+     ],
+     [
+      172,
+      "other",
+      "film notes",
+      "notes/*.md story/status.md notes/next-jobs.md",
+      "3/4\\|three.quarter\\|turned\\|faces\\|face",
+      "",
+      4846
+     ],
+     [
+      173,
+      "other",
+      "film notes",
+      "notes/turned-in-job.md notes/learn/shoulders/stand.py",
+      "git merge-base --is-ancestor 0e2c864f2 HEAD && echo \"in my copy\"; sed -n 1,12p n",
+      "",
+      2088
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 4,
+   "repeats_maybe": [
+    "Yes better but I only want to see the pointing finger."
+   ]
   }
  ],
  "checks": {}
