@@ -17411,79 +17411,79 @@
    "chat": "f149b1fa",
    "stage": "auto",
    "round": null,
-   "notes": 5,
+   "notes": 6,
    "repeats": [],
    "model": "opus",
-   "cost": 4.47,
+   "cost": 5.06,
    "src": "estimate",
    "sid": "session_01J1JB7ZEVGiJKWXw2rWf5JY",
-   "effort": "high",
-   "steps": 100,
-   "hist_k": 460,
+   "effort": "xhigh",
+   "steps": 111,
+   "hist_k": 527,
    "kinds": {
     "tool search": 16.6,
     "whole-file .py read": 0.1,
     "page.py": 0.3,
-    "renders": 5.9,
-    "pictures": 8.0,
-    "reading chat records": 0.6,
-    "app tools (chats, files sent)": 2.2,
-    "small shell commands (listing, moving, copying)": 0.6,
+    "renders": 6.0,
+    "pictures": 8.8,
+    "reading chat records": 0.5,
+    "app tools (chats, files sent)": 2.1,
+    "small shell commands (listing, moving, copying)": 1.1,
     "reading notes": 0.1,
-    "Claude's words (thinking and writing)": 31.5,
-    "memory lapses (re-paying for the whole chat after a gap)": 27.8,
-    "start-up reading": 4.3,
-    "messages and reminders": 1.8
+    "Claude's words (thinking and writing)": 33.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 24.5,
+    "start-up reading": 4.2,
+    "messages and reminders": 2.1
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 85,
+    "tool search": 96,
     "whole-file .py read": 1,
     "page.py": 2,
     "routine": 0,
-    "renders": 20,
-    "pictures": 40,
-    "other": 32
+    "renders": 24,
+    "pictures": 48,
+    "other": 37
    },
    "split": {
-    "usd": 16.2312,
-    "total": 16.2312,
+    "usd": 18.3895,
+    "total": 18.3895,
     "floor_k": 34,
     "blocks": {
-     "new writes": 50.4,
-     "carried history": 26.7,
-     "Claude's words": 18.2,
-     "start-up floor": 4.6
+     "new writes": 47.4,
+     "carried history": 29.1,
+     "Claude's words": 19.0,
+     "start-up floor": 4.5
     },
     "origins": {
-     "Claude's words": 33.4,
-     "cache re-write": 29.5,
-     "result: tool search": 17.7,
-     "result: pictures": 7.9,
-     "start-up floor": 4.6,
-     "result: other": 3.0,
-     "messages and reminders": 1.9,
-     "result: renders": 1.5,
+     "Claude's words": 35.5,
+     "cache re-write": 26.0,
+     "result: tool search": 17.6,
+     "result: pictures": 9.1,
+     "start-up floor": 4.5,
+     "result: other": 2.9,
+     "messages and reminders": 2.2,
+     "result: renders": 1.7,
      "result: page.py": 0.4,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 29.5,
-     "writing code": 17.4,
-     "looking at pictures": 7.9,
-     "thinking": 7.8,
-     "reading kit code": 6.6,
-     "reading notes": 5.8,
-     "commands": 5.1,
-     "start-up reading (rules, tools, first files)": 4.6,
-     "app tools (chats, files sent)": 2.3,
-     "writing notes": 1.9,
-     "renders": 1.8,
+     "memory lapses (re-paying for the whole chat)": 26.0,
+     "writing code": 18.4,
+     "looking at pictures": 9.1,
+     "thinking": 9.0,
+     "reading kit code": 6.8,
+     "reading notes": 5.6,
+     "commands": 5.0,
+     "start-up reading (rules, tools, first files)": 4.5,
+     "app tools (chats, files sent)": 2.2,
+     "renders": 2.1,
+     "writing notes": 1.8,
      "running checks and tools": 1.7,
-     "small shell commands (listing, moving, copying)": 1.7,
-     "the app's notices and reminders": 1.4,
+     "the app's notices and reminders": 1.7,
+     "small shell commands (listing, moving, copying)": 1.6,
+     "messages to Sam": 1.2,
      "reading guides": 1.2,
-     "messages to Sam": 1.1,
      "start-up and handover tools": 0.9,
      "reading chat records": 0.6,
      "our hooks (start-up, checks after each step)": 0.4,
@@ -17500,140 +17500,140 @@
      [
       "source/blocks_acts.py",
       8.6,
-      0.2154
+      0.2344
      ],
      [
       "notes/falling-job.md",
       7.5,
-      0.1993
+      0.2158
      ],
      [
       "source/blocks_moves.py",
       4.8,
-      0.1238
+      0.1343
      ],
      [
       "source/film_plan.py",
       5.1,
-      0.0921
+      0.1035
      ],
      [
       "source/blocks_flat.py",
       3.0,
-      0.0543
+      0.0609
      ],
      [
       "source/blocks_mocap.py",
       2.2,
-      0.0542
+      0.059
      ],
      [
       "source/pounce.py",
       1.8,
-      0.048
+      0.052
      ],
      [
       "/tmp/ref/a.jpg",
       1.7,
-      0.0418
+      0.0456
      ],
      [
       "/tmp/ref/w1.jpg",
       1.7,
-      0.0402
+      0.044
      ],
      [
       "/tmp/ref/w2.jpg",
       1.7,
-      0.0394
+      0.0432
      ],
      [
       "/tmp/ref/clip.jpg",
       1.7,
-      0.0384
+      0.0422
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0378
+      0.0413
      ],
      [
       "/tmp/ref/chk3.jpg",
       1.7,
-      0.0371
+      0.0409
      ],
      [
       "/tmp/ref/w34.jpg",
       1.6,
-      0.0362
+      0.0397
      ],
      [
       "/tmp/claude-limits/one.jpg",
       1.6,
-      0.0349
-     ],
-     [
-      "source/blocks_reel.py",
-      1.2,
-      0.0314
+      0.0384
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0313
+      0.0344
+     ],
+     [
+      "source/blocks_reel.py",
+      1.2,
+      0.034
      ],
      [
       "/home/user/Animation-/notes/learn/falling/readfbx.py",
       1.2,
-      0.0292
+      0.0318
      ],
      [
       "guides/figure-rig.md",
       0.9,
-      0.0243
-     ],
-     [
-      "notes/learn/body-kit/moveclip.py",
-      0.8,
-      0.0188
+      0.0262
      ],
      [
       "guides/job-packs.md",
       0.9,
-      0.0187
+      0.0206
+     ],
+     [
+      "notes/learn/body-kit/moveclip.py",
+      0.8,
+      0.0206
      ],
      [
       "notes/tool-jobs.tsv",
       1.0,
-      0.0175
+      0.0196
      ],
      [
       ".claude/hooks/setup.sh",
       0.9,
-      0.0165
+      0.0185
      ],
      [
       "source/blocks_extras.py",
       0.8,
-      0.0153
+      0.0171
      ],
      [
       "notes/learn/falling/README.md",
       0.6,
-      0.0125
+      0.0138
      ],
      [
       "source/blocks_face.py",
       0.6,
-      0.0101
+      0.0113
      ],
      [
       "/tmp/ref/b.jpg",
       0.0,
-      0.0006
+      0.0007
      ]
     ],
-    "base_pct": 4.3
+    "base_pct": 4.2
    },
    "search": {
     "show": 0,
@@ -17641,22 +17641,22 @@
      "no show": 0
     },
     "other": {
-     "other": 18,
+     "other": 21,
      "shared:handover.py": 1,
-     "film notes": 7,
+     "film notes": 8,
      "guides": 2,
      "shared:blocks_moves.py": 2,
-     "shared:blocks_acts.py": 9,
+     "shared:blocks_acts.py": 10,
      "shared:blocks_reel.py": 1,
      "shared:blocks_mocap.py": 7,
      "shared:limits.py": 2,
      "shared:ledger.py": 1,
      "shared:plainwords.py": 1,
-     "shared:blocks_flat.py": 6,
+     "shared:blocks_flat.py": 9,
      "shared:prevents.py": 1,
      "shared:film_plan.py": 5,
      "shared:blocks_face.py": 1,
-     "shared:blocks_falls.py": 14,
+     "shared:blocks_falls.py": 17,
      "shared:blocks_body.py": 1,
      "shared:blocks_skirts.py": 1,
      "shared:kittests.py": 3,
@@ -18429,10 +18429,109 @@
       "PROGRESS 100\\|Error",
       "",
       84
+     ],
+     [
+      180,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def plan(who, F",
+      "",
+      4831
+     ],
+     [
+      181,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_body.py",
+      "^def flat(who",
+      "",
+      6963
+     ],
+     [
+      190,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/falling/contact.py",
+      "ls -la /tmp/ref/km.jpg; tail -2 /home/user/Animation-/notes/learn/falling/contac",
+      "",
+      310
+     ],
+     [
+      191,
+      "other",
+      "shared:blocks_falls.py",
+      "source/blocks_falls.py notes/falling-job.md",
+      "slack = \\|slack)",
+      "",
+      143
+     ],
+     [
+      193,
+      "other",
+      "other",
+      "notes/learn/falling/clip2.py notes/learn/falling/plantest.py",
+      "Warn\\|o_ =",
+      "",
+      593
+     ],
+     [
+      196,
+      "other",
+      "shared:blocks_falls.py",
+      "/home/user/Animation-/notes/falling-job.md guides/kit-catalogue.md source/blocks",
+      "Warn\\|o_ =",
+      "",
+      59
+     ],
+     [
+      197,
+      "other",
+      "other",
+      "",
+      "git status --short | head -12",
+      "",
+      244
+     ],
+     [
+      198,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/falling-job.md",
+      "falls-v3",
+      "",
+      48
+     ],
+     [
+      201,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_acts.py source/blocks_falls.py",
+      "Warn\\|o_ =",
+      "",
+      637
+     ],
+     [
+      203,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py source/blocks_falls.py",
+      "mirror",
+      "",
+      403
+     ],
+     [
+      205,
+      "other",
+      "shared:blocks_falls.py",
+      "guides/kit-catalogue.md notes/falling-job.md notes/learn/falling source/blocks_f",
+      "s note, 25 Dec)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-",
+      "",
+      108
      ]
     ]
    },
-   "notes_auto": 5
+   "notes_auto": 6
   },
   {
    "date": "2026-12-24",
