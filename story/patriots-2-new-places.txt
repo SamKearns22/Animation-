@@ -47,7 +47,7 @@ camera: up 1.3, horizon 900, lens 1250, at 0 -2.2, facing 0
 people: patient 3
 
 # place: corridor
-colours: wall 226 224 212 | floor 150 160 162 | trim 96 142 150
+colours: wall 226 224 212 | floor 150 160 162 | trim 96 142 150 | mattress 214 106 48
 
 ## plan (the way in from the ambulances: double doors under the A&E sign)
 dressed room: x -1.55 to 1.55, z 0 to 2.75, depth 0 to 6, style institution, wall wall, floor floor, trim trim (the corridor)
@@ -57,7 +57,7 @@ wall board: at -1.55 1.1, depth 4.6, faces right, wide 1.0, high 0.75, shows not
 wall sign: at 1.55 1.75, depth 4.4, faces left, wide 0.95, high 0.26, words RECEPTION, colour 44 92 150 (the reception sign)
 clinical bin: at 1.32 0, depth 5.6, faces left (the bin)
 wall rail: at 1.55 0.86, depth 3, faces left, wide 5.6, high 0.12 (the right rail)
-trolley: at 0 0, depth 7.6, faces us, back 58, rails both, second 176 204 196 (the trolley)
+trolley: at 0 0, depth 7.6, faces us, back 58, rails both, colour mattress, second 176 204 196 (the trolley)
 
 ## view: corridor (straight at the doors)
 camera: up 1.5, horizon 800, lens 1350, at 0 0, facing 0

@@ -3,16 +3,34 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 89 (critique), 96 (everybody acts), 99 (clipping check clean before a clip is sent), 102 (moves worked out in metres)
-- **Chat count: chat 3 of 8. Animatic rounds used: 1 of 3.**
-- **Done (chats 1-2):** brief, beat sheet, references, all 22 people, all places.
-- **Done (chat 3, 25 Dec):** the topple, the rolling can, typing, hand in hand; the whole plan (12 shots, 64.5 s) and its 26 made sounds; animatic 1 drawn, looked at and critiqued twice over (a stranger's look, and the critique). Kept: animations/drafts/patriots-2-new-animatic.mp4 (it is from before the last fixes below).
-- **Mended since animatic 1, looked at as stills only:** see "Animatic 1: what was found", rows marked mended. The night room was mended before it was drawn.
-- **Next:** (Fix, Opus, high) chat 4: the open rows of "Animatic 1: what was found", as one list; then `python3 source/patriots_2_new_sound.py`, animatic 2 (about 12 min to draw, 19 min of checks) and its critique. Chats 5-6: animatic 3 and its critique; chat 7: the final; chat 8 in hand.
+- **Chat count: chat 4 of 8. Animatic rounds used: 2 of 3.**
+- **Done (chats 1-3):** brief, beat sheet, references, all 22 people, all places, the whole plan (12 shots, 64.5 s) and its 26 made sounds, animatic 1 and its critique.
+- **Done (chat 4, 25 Dec):** every open row of animatic 1 mended; animatic 2 drawn, given its stranger's look and critique (round 2); their real faults mended. Kept: animations/drafts/patriots-2-new-animatic.mp4 (animatic 2: from before the mends in "Animatic 2: what was found").
+- **Mended since animatic 2, looked at as stills and tried on the clipping check at 60 moments:** see "Animatic 2: what was found". No fault is open.
+- **Next:** (Fix, Opus, high) chat 5: animatic 3, the last round: `python3 source/patriots_2_new_sound.py`, then `nohup python3 source/patriots_2_new.py final source/data/patriots-2-new-animatic.mp4 --small`; `finish.py` into animations/drafts/; watch it whole, as frames over time (the moves above all); its critique (the stranger's look the render prints, `critique.py pack` as round 3); mend what is real. Then chat 6 (or 5, if light) the final render, chats 7-8 in hand.
 - **Needs Sam:** nothing, and never ask before the final
-- **Read:** guides/fix-pack.md; here: Sam's order, Animatic 1: what was found, Decisions, Notes; story/patriots-2-new-plan.txt.
+- **Read:** guides/fix-pack.md; here: Sam's order, Animatic 2: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
 - **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing yet.
 - **Open rule requests:** none
-- **For Claude:** start the render with nothing else heavy running (each worker takes 3 to 4 GB; a second big job got one killed); /tmp helpers are gone: `source/sheet.py FILM TIMES` for frames. Kept frames are online, so only changed shots are drawn. If usage runs out it comes back at 4:01am UK time: carry on.
+- **For Claude:** at most 3 drawing helpers at once and one heavy job at a time (2 to 3.5 GB each; more were killed). Stop a job by its number, never by a word in its name (that stopped my own shell). A setting (hands, arms, looks) carries on into the next shot until it is reset there. Kittest knee_one_shape fails on the main line too (Kemi's knee in the 3D sitting body, not used here): not this film's. If usage runs out it comes back at 4:01am UK time: carry on.
+- **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted).
+
+## Animatic 2: what was found, and how each was mended (chat 4, 25 Dec: the clipping check, my own look, a stranger's look and critique round 2)
+| shot | found | state |
+|---|---|---|
+| dinghy | hand-taking: they never look at each other, her arm unreadable | mended: he leans down in profile, she reaches up in profile, eyes meet |
+| dinghy, crew | the rail crosses their faces; hands beside it, not on it | mended in the tool (places_sea: .80 over the hull's edge, 1.1 m to whoever stands on the deck); the hands lie on it |
+| crew | two of the four seem to salute | mended: one shades his eyes, once |
+| alone | the camera pushes in on the curtain, his head in the corner | mended in the tool (film_plan._framed): a man lying on a trolley is framed where his head is drawn, not where he would stand |
+| ambulance, bay, alone | his eyes look shut | mended: wide and alarmed |
+| doors | the ambulance's orange trolley turns blue on the way in | mended: orange until the bay, where he is on the hospital's own bed |
+| doors | arms brush the door leaves | mended: leaves swing wider, the two men walk 7 cm further in |
+| bay, doctor | nurses and doctor half smile at bad news | mended: worried until "lunch" (then the smile is the joke) |
+| doctor | shifty side glances | mended: the head turns with the eyes |
+| room, nearer, screen | he reads blank | mended: stronger feelings, line by line |
+| room | his knee in front of the desk's side | mended: he sits 8 cm further back |
+| all with a boat or trolley | 80 of 95 clipping lines: people "inside" what they ride, hands "through" the keyboard they rest on | false alarms, mended in the tools (world.aboard, film_plan.arm, cover._merge) |
+| not faults (my judgement) | circle hands, the hard edge of the screen's light, his own badges, no RNLI lettering (decided: no logos), electrodes on his jacket, no eye contact with us, the empty room after the topple, two of the four crew in the dinghy shot, the caption under the topple, the can gone off the desk (it rolls off), leads that run to a monitor out of the picture, the women smiling as they leave | left |
 
 ## Animatic 1: what was found, and how each was mended (chat 4, 25 Dec; each looked at as frames over time)
 | shot | found | state |
@@ -123,6 +141,9 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
+| clipping | patriot's right forearm and the near can, 8.75 s, 3 cm | he is hitting it: that is the shot | yes, 25 Dec, frames 8.4-8.9 s |
+| clipping | param's left arm and the wall beside the doors, 43.75 s, 5 cm | he walks through the opening; nothing shows on the picture | yes, 25 Dec, frames 42.7-45.2 s |
+| clipping | far water over dinh's legs, 17.00 s, 75 dots | a sliver between two boats at the first frame of the shot | yes, 25 Dec, 17-18 s |
 
 ## Notes
 Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.

@@ -12,3 +12,15 @@
 - **Open rule requests:** none
 - **For Claude:** places_boxroom.py, places_medical.py, places_sea.py (their MAPs); source/patriots_2_new.py (made by film_plan.py new); film_plan.py (paint, extra), blocks_people.py `_dressed`, places_furniture.py `Fr` and `piece`, blocks_dd_b.py `On`, blocks_chamber.py. If usage runs out it comes back at 4:01am UK time: carry on.
 
+### Up to chat 3's end (moved 25 Dec, chat 4)
+- **Rules that bite next:** 89 (critique), 96 (everybody acts), 99 (clipping check clean before a clip is sent), 102 (moves worked out in metres)
+- **Chat count: chat 3 of 8. Animatic rounds used: 1 of 3.**
+- **Done (chats 1-2):** brief, beat sheet, references, all 22 people, all places.
+- **Done (chat 3, 25 Dec):** the topple, the rolling can, typing, hand in hand; the whole plan (12 shots, 64.5 s) and its 26 made sounds; animatic 1 drawn, looked at and critiqued twice over (a stranger's look, and the critique). Kept: animations/drafts/patriots-2-new-animatic.mp4 (it is from before the last fixes below).
+- **Mended since animatic 1, looked at as stills only:** see "Animatic 1: what was found", rows marked mended. The night room was mended before it was drawn.
+- **Next:** (Fix, Opus, high) chat 4: the open rows of "Animatic 1: what was found", as one list; then `python3 source/patriots_2_new_sound.py`, animatic 2 (about 12 min to draw, 19 min of checks) and its critique. Chats 5-6: animatic 3 and its critique; chat 7: the final; chat 8 in hand.
+- **Needs Sam:** nothing, and never ask before the final
+- **Read:** guides/fix-pack.md; here: Sam's order, Animatic 1: what was found, Decisions, Notes; story/patriots-2-new-plan.txt.
+- **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing yet.
+- **Open rule requests:** none
+- **For Claude:** start the render with nothing else heavy running (each worker takes 3 to 4 GB; a second big job got one killed); /tmp helpers are gone: `source/sheet.py FILM TIMES` for frames. Kept frames are online, so only changed shots are drawn. If usage runs out it comes back at 4:01am UK time: carry on.

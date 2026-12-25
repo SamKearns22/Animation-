@@ -137,14 +137,14 @@ def lifeboat(p, img, cam, a, t):
     poly = lambda q, col, lw=LW, line=INK, v=0.: F.poly([R(u, z, v) for u, z in q], col, line, lw)       # noqa: E731
     line = lambda q, col=INK, lw=DT, v=0.: F.line([R(u, z, v) for u, z in q], col, lw)                   # noqa: E731
 
-    def rail(v, dark):
+    def rail(v, dark):                                                                     # .80 over the hull's edge: the deck lies some .3 lower, so 1.1 m to whoever stands on it (at .98 it crossed their faces: 25 Dec)
         c = dk(RAIL, dark)
         us = [u for u in np.arange(-6.5, 6.6, .82)]
-        for zz, w in ((.98, 4.6), (.52, 3.4)):
+        for zz, w in ((.80, 4.6), (.42, 3.4)):
             q = [(u, sheer(u) + zz * (1 if u < 6 else .96)) for u in us]
             line(q, INK, w + 1.8, v), line(q, c, w, v)
         for u in us:
-            line([(u, sheer(u) - .02), (u, sheer(u) + .98)], INK, 5.4, v), line([(u, sheer(u) - .02), (u, sheer(u) + .98)], c, 3.4, v)
+            line([(u, sheer(u) - .02), (u, sheer(u) + .80)], INK, 5.4, v), line([(u, sheer(u) - .02), (u, sheer(u) + .80)], c, 3.4, v)
     rail(1.7, .86)
     # deck, seen as a grey strip inside the far edge
     poly([(u, sheer(u) + .03) for u, _ in SHEER] + [(6.4, 1.6), (-6.7, .9)], (128, 134, 138))

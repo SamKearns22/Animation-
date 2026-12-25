@@ -3889,43 +3889,82 @@
      "5,7 S8: flat grey sky and sea dominate; people tiny",
      "16,18 P12: mouth frames labelled by speaker"
     ]
+   },
+   {
+    "round": 2,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-12-25",
+    "hunt": 1,
+    "faults": 26,
+    "cant_tell": 2,
+    "open": [
+     "15 M2: rescue - woman reaches, not man; no clasp",
+     "9-10,17,27-30 P1: paramedics never hold trolley/patient",
+     "14 M3: collapse - pole arm; no crossed eyes/sideways topple; can vanishes",
+     "3 A1: floating disc, no jabbing fingers/lager",
+     "1-2,4,19 S1: blue-on-blue figure, anger lost, black wedges",
+     "1-2,4,8,14,19,27,31,33 O1: shoulder badge reads as clock/squiggle",
+     "1-4,8 S6: reverse view loses window, food trays",
+     "8,14 P5: sausage arms pasted over chest",
+     "9-11,13,27-28,31,33 P6: patient lacks hands, shaped legs",
+     "9-11,13,27,31,33 A2: trolley lacks rails, loose struts, turns orange-to-blue",
+     "9,11,13,27,31,33 O5: electrodes on jacket; leads run nowhere",
+     "9,16 S3: exterior lettering/chequers inside; word cropped; equipment missing",
+     "6-7,20-26 P2: blank faces, no concern/cold; crew ignore dinghy",
+     "7,25-26 P7: passengers hover in air, none on tubes",
+     "6,20-23 P1: crew hands off rail",
+     "6,20-23 O4: rail at face height",
+     "5-7,21,23,25-26 O6: flat white cut-out foam; sea barely rough",
+     "5-6,20-24 A2: no RNLI lettering, number, flags",
+     "6-7,15,24 M1: four crew become two",
+     "16,18 M2: no eye-roll, nods, chatting",
+     "18 M1: staff vanish/appear piecemeal; detached hair sliver",
+     "11-12,31 P2: shifty side-glances; doctor not steady",
+     "11,31-32 P4: paramedic's profile hair differs",
+     "11,31-32 O3: unidentifiable grey slab, white lozenges",
+     "14 A4: caption covers hands",
+     "17 M1: doors pop open",
+     "12 P12: frames across speech",
+     "5 S4: camera-move end frames"
+    ]
    }
   ],
   "lines": {
    "M2": {
-    "faults": 1,
+    "faults": 3,
     "false": 0
    },
    "P7": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P2": {
-    "faults": 2,
+    "faults": 4,
     "false": 0
    },
    "P5": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "O6": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "A2": {
-    "faults": 2,
+    "faults": 4,
     "false": 0
    },
    "S1": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P1": {
-    "faults": 2,
+    "faults": 4,
     "false": 0
    },
    "S6": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P3": {
@@ -3933,11 +3972,11 @@
     "false": 0
    },
    "M3": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P6": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "O2": {
@@ -3945,15 +3984,15 @@
     "false": 0
    },
    "O5": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "O1": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "S3": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P10": {
@@ -3961,10 +4000,30 @@
     "false": 0
    },
    "M1": {
-    "faults": 1,
+    "faults": 4,
     "false": 0
    },
    "S8": {
+    "faults": 1,
+    "false": 0
+   },
+   "A1": {
+    "faults": 1,
+    "false": 0
+   },
+   "O4": {
+    "faults": 1,
+    "false": 0
+   },
+   "P4": {
+    "faults": 1,
+    "false": 0
+   },
+   "O3": {
+    "faults": 1,
+    "false": 0
+   },
+   "A4": {
     "faults": 1,
     "false": 0
    }

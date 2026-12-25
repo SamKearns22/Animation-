@@ -1,0 +1,78 @@
+== critique, round 2 pass 2 (2026-12-25): 26 fault(s), 2 can't tell
+-- look.md --
+1: Dim blue room; balaclava figure sits typing at glowing screen; secretive, lonely.
+2: Closer: hooded typist, cans, food trays, hands on keyboard, lit wedge, menacing.
+3: Desk close-up: cans, foil trays, keyboard, round blob hand, screen with lines.
+4: Balaclava man in profile on chair, shoulder badge, staring, intent.
+5: Orange-and-blue lifeboat, four tiny crew at rail, grey rough sea.
+6: Four helmeted crew in yellow and red stand at rail, spray; alert.
+7: Lifeboat beside grey dinghy crowded with people in orange lifejackets; grim.
+8: Masked man faces camera at keyboard, poppy, badges, cans; sinister.
+9: Masked patient on stretcher, two green paramedics, ambulance; wary. "AMBULANCE" cut: "MBULANCE".
+10: Paramedics wheel masked patient through doors, staff behind; serious. "A&E".
+11: Ward: patient on trolley, staff gathered, blue curtain, bearded paramedic in profile.
+12: Curly-haired doctor talks, two nurses glance sideways, sheet in front; awkward.
+13: Masked patient with oxygen mask lies alone on trolley, drip, curtain.
+14: Masked man clutches chest, slumps off frame; empty room. "in which I shall-"
+15: Dinghy, lifeboat: "of the so-called 'people'" "you go to" "rescue are those who" "I personally don't like."
+16: Paramedics, patient, arms folded. "AMBULANCE" "BULANCE" "He's treating us like" "a bloody taxi service."
+17: Corridor doors open; paramedics wheel masked patient toward us. "A&E".
+18: Doctor, nurses, then walk off leaving sheet. "Shall we go get lunch?"
+19: Hooded typist in profile at desk, lit wedge, dim blue room.
+20: Crew woman in helmet walks along lifeboat rail, another partly visible; calm.
+21: Bearded helmeted crewman in profile at rail, another's hand at left edge.
+22: Helmeted crew woman in profile behind rail, second crew cut at right.
+23: Dark-skinned bearded crewman reaches out past the rail.
+24: Two crew on deck above six lifejacketed people; rail; tired, worried faces.
+25: Six people in lifejackets sit and kneel in dinghy beside lifeboat; anxious.
+26: Dinghy with many people, including children, in lifejackets; lifeboat's bow left.
+27: Masked patient with wires on stretcher; paramedics look sideways, suspicious.
+28: Masked patient head-on on trolley, oxygen mask, poppy, badge "PP".
+29: Woman paramedic walks beside trolley through doorway, unimpressed; nurse behind.
+30: Bearded paramedic, fists clenched, side-eyes beside trolley; badge "PP"; yellow bin.
+31: Staff stare at masked patient on trolley; shocked, wary; bearded paramedic right.
+32: Bearded paramedic in profile standing by sheet, nurse hidden behind him.
+33: Masked patient, oxygen mask, coloured wires, eye open, curtain, glove boxes.
+-- result.md --
+## Faults
+FAULT M2 [15]: rescue - woman reaches, not man; no clasp
+FAULT P1 [9,10,17,27-30]: paramedics never hold trolley/patient
+FAULT M3 [14]: collapse - pole arm; no crossed eyes/sideways topple; can vanishes
+FAULT A1 [3]: floating disc, no jabbing fingers/lager
+FAULT S1 [1,2,4,19]: blue-on-blue figure, anger lost, black wedges
+FAULT O1 [1,2,4,8,14,19,27,31,33]: shoulder badge reads as clock/squiggle
+FAULT S6 [1-4,8]: reverse view loses window, food trays
+FAULT P5 [8,14]: sausage arms pasted over chest
+FAULT P6 [9-11,13,27,28,31,33]: patient lacks hands, shaped legs
+FAULT A2 [9-11,13,27,31,33]: trolley lacks rails, loose struts, turns orange-to-blue
+FAULT O5 [9,11,13,27,31,33]: electrodes on jacket; leads run nowhere
+FAULT S3 [9,16]: exterior lettering/chequers inside; word cropped; equipment missing
+FAULT P2 [6,7,20-26]: blank faces, no concern/cold; crew ignore dinghy
+FAULT P7 [7,25,26]: passengers hover in air, none on tubes
+FAULT P1 [6,20-23]: crew hands off rail
+FAULT O4 [6,20-23]: rail at face height
+FAULT O6 [5-7,21,23,25,26]: flat white cut-out foam; sea barely rough
+FAULT A2 [5,6,20-24]: no RNLI lettering, number, flags
+FAULT M1 [6,7,15,24]: four crew become two
+FAULT M2 [16,18]: no eye-roll, nods, chatting
+FAULT M1 [18]: staff vanish/appear piecemeal; detached hair sliver
+FAULT P2 [11,12,31]: shifty side-glances; doctor not steady
+FAULT P4 [11,31,32]: paramedic's profile hair differs
+FAULT O3 [11,31,32]: unidentifiable grey slab, white lozenges
+FAULT A4 [14]: caption covers hands
+FAULT M1 [17]: doors pop open
+
+## Can't tell
+CAN'T TELL P12 [12]: frames across speech
+CAN'T TELL A4 [1]: Hook Text frame
+CAN'T TELL S4 [5]: camera-move end frames
+
+## Checked
+1-33
+
+## Cold look
+Missed anger, lager, jabbing, spray, concern, crossed eyes, rolling can, hand-taking, eye-roll, nodding: not visible. Calm care read wary; kind speech awkward.
+
+## Not on the list
+1. White sheet swamps doctor. suggested line: foreground never swamps speaker.
+
