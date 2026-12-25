@@ -33,6 +33,7 @@ LIFE = .85                             # our people's share of their real size i
 DATA = os.path.join(HERE, 'data', 'commons_place')
 PITCH = .52                            # m of bench an MP (camera 4's still)
 HIP_IN = .22                           # m from the seat's front edge to the hip
+CUSHION = .5                           # m: a bench's seat may be this much nearer than somebody and still not hide them: their lap lies on it, their hips sink into it
 CAMERA_ROOM = 1.3                      # m: nobody sits where a TV camera stands
 wrap = lambda a: (a + 180) % 360 - 180                                                       # noqa: E731
 
@@ -98,6 +99,9 @@ def room(c, zoom, size):
             try:
                 S.draw_parts(img, lens(c, zoom), CS.parts(), per_pixel=True)
                 z = S.ZBUF[0]
+                S.ZBUF[0] = np.full((size[1], size[0]), np.inf, np.float32)
+                S.draw_parts(Image.new('RGBA', size, (0, 0, 0, 0)), lens(c, zoom), CS.bench_rows(seats=True), per_pixel=True)
+                z = np.where(np.isfinite(S.ZBUF[0]) & (np.abs(z - S.ZBUF[0]) < .02), z + CUSHION * LIFE, z)      # the leather gives: whoever sits on it is not cut by its flat top
             finally:
                 S.ZBUF[0] = zb
         finally:
@@ -478,6 +482,8 @@ def card(q, f, X, Y, ppm, size):
     near, far = (cv2.resize(m, (S.lab.shape[1] * 2, S.lab.shape[0] * 2), interpolation=cv2.INTER_NEAREST) for m in
                  flatsolid.zmap(G, S.lab, S.names, lambda xs, ys: np.stack([at[0] + (2 * xs + 1 - w / 2) / ppm, at[1] - (2 * ys + 1 - h / 2) / ppm], 1), 0.))
     near, far = (np.pad(m, ((0, max(0, h - m.shape[0])), (0, max(0, w - m.shape[1]))), mode='edge')[:h, :w].astype(np.float16) for m in (near, far))
+    if y0_ and q['v'] == 'front':                                       # facing us, their lap lies on their own seat, which comes out as far as their knees: nothing of it shows through them (the bench ahead is further out still)
+        near = np.minimum(near, np.float16(-.36 / LIFE))
     sx, sy, ex, ey = max(0, -x0), max(0, -a0), min(w, size[0] - x0), min(h, size[1] - a0)
     cut = np.s_[sy:ey, sx:ex]
     return np.dstack([c, np.round(a * 255).astype(np.uint8)])[cut], x0 + sx, a0 + sy, near[cut], far[cut]
@@ -500,38 +506,78 @@ def _hand():
     return h.hexdigest()[:10]
 
 
-def cards(S, todo, zoom, size):
-    """The card of each (somebody, moment): from memory, from disk, or drawn now. Several helpers on one shot share the work: each starts at another place in the row and finds the others' on the disk."""
+def _draw_cards(S, q, moments, zoom, size):
+    """One person's cards for these moments of theirs: their head is made once for all of them."""
+    import blocks_body as B
+    FL = _flat()
+    z, cx, cy = zoom
+    u = size[0] / 1080
+    ppm = q['ppm'] * z * u
+    heads, FL.HEADS = FL.HEADS, {} if ppm < 300 else None
+    try:
+        return [card(q, frame(S, q, k), ((q['X'] - cx) * z + 540) * u, ((q['Y'] - cy) * z + 960) * u, ppm, size) for k in moments]
+    finally:
+        FL.HEADS = heads
+        B.face_of.__globals__.get('_FACES', {}).clear()                 # (big heads kept from picture to picture filled the memory)
+        FL.SAME.clear()
+
+
+def cards(S, todo, zoom, size, told=None):
+    """The card of each (somebody, moment): from memory, from disk, or drawn now. In a render (told['span']: the shot's pictures) whoever is missing is drawn for the whole shot at once, and the helpers
+    share the row: each starts at another place in it, takes whom nobody has taken, and finds the others' on the disk."""
     import blocks_people as PE
     home = os.path.join(DATA, 'cards-' + _hand(), hashlib.sha1(repr((sorted(S.c.items()), zoom, size, PE.FINE[0])).encode()).hexdigest()[:12])
     if _CARDS.get('home') != home:
         _CARDS.clear()
         _CARDS['home'] = home
         os.makedirs(home, exist_ok=True)
-    keys = [(q['who'], hashlib.sha1(repr((q['p'], k)).encode()).hexdigest()[:16]) for q, k in todo]
-    lack = [i for i, k in enumerate(keys) if k not in _CARDS]
-    if lack:
-        import blocks_body as B
-        FL = _flat()
-        at = os.getpid() * 7 % len(lack)
-        heads = FL.HEADS
-        for i in lack[at:] + lack[:at]:
-            fn = os.path.join(home, '-'.join(keys[i]) + '.pkl')
-            if os.path.exists(fn):
-                _CARDS[keys[i]] = pickle.load(open(fn, 'rb'))
+    name = lambda q, k: '-'.join((q['who'], hashlib.sha1(repr((q['p'], k)).encode()).hexdigest()[:16]))      # noqa: E731
+    file = lambda n: os.path.join(home, n + '.pkl')                                                           # noqa: E731
+    keys = [name(q, k) for q, k in todo]
+    for n in set(_CARDS) - {*keys, 'home'}:                              # only what this picture shows is kept in memory
+        del _CARDS[n]
+
+    def got(n):
+        if n not in _CARDS and os.path.exists(file(n)):
+            _CARDS[n] = pickle.load(open(file(n), 'rb'))
+        return n in _CARDS
+
+    def make(i):
+        q, k = todo[i]
+        ks = {name(q, k): k}
+        for m in (all_.get(q['who'], ()) if all_ is not None else ()):
+            ks.setdefault(name(q, m), m)
+        ks = {n: m for n, m in ks.items() if not os.path.exists(file(n))}
+        for n, c in zip(ks, _draw_cards(S, q, list(ks.values()), zoom, size)):
+            pickle.dump(c, open(f'{file(n)}.{os.getpid()}', 'wb'))
+            os.replace(f'{file(n)}.{os.getpid()}', file(n))
+    lack = [i for i, n in enumerate(keys) if not got(n)]
+    all_ = None
+    if lack and told and told.get('span'):
+        all_ = {}
+        for t in told['span']:
+            for q, k in doing(S, dict(told, gone=told['gone']), t):
+                all_.setdefault(q['who'], {})[k] = 1
+    at = os.getpid() * 7 % max(1, len(lack))
+    wait = []
+    for i in lack[at:] + lack[:at]:
+        if got(keys[i]):
+            continue
+        if all_ is not None:
+            try:
+                os.close(os.open(os.path.join(home, f"{keys[i]}.taken"), os.O_CREAT | os.O_EXCL))
+            except FileExistsError:
+                wait.append(i)                                          # another helper is on them
                 continue
-            q, k = todo[i]
-            z, cx, cy = zoom
-            u = size[0] / 1080
-            ppm = q['ppm'] * z * u
-            FL.HEADS = {} if ppm < 300 else None
-            _CARDS[keys[i]] = card(q, frame(S, q, k), ((q['X'] - cx) * z + 540) * u, ((q['Y'] - cy) * z + 960) * u, ppm, size)
-            B.face_of.__globals__.get('_FACES', {}).clear()
-            FL.SAME.clear()                                             # (big heads kept from picture to picture filled the memory)
-            pickle.dump(_CARDS[keys[i]], open(f'{fn}.{os.getpid()}', 'wb'))
-            os.replace(f'{fn}.{os.getpid()}', fn)
-        FL.HEADS = heads
-    return [_CARDS[k] for k in keys]
+        make(i)
+        got(keys[i])
+    t0 = time.time()
+    for i in wait:
+        while not got(keys[i]):
+            time.sleep(.1)
+            if time.time() - t0 > 90:                                   # that helper was stopped: drawn here after all
+                make(i)
+    return [_CARDS[n] for n in keys]
 
 
 def lay(img, who, d, c):
@@ -572,7 +618,7 @@ def benches(p, img, cam, a, t):
     told = (a.get('feed') or {}).get('crowd') or NOBODY
     S = shot(a['piece'].view['camera'])
     todo = sorted(doing(S, told, t), key=lambda q: -q[0]['d'])
-    for (q, _), c in zip(todo, cards(S, todo, _zoom(cam.cam), img.size)):
+    for (q, _), c in zip(todo, cards(S, todo, _zoom(cam.cam), img.size, told)):
         if c is not None:
             lay(img, q['who'], q['d'], c)
 
