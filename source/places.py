@@ -488,7 +488,7 @@ class Piece:
         if 'box' in self.kind:                       # a kind that knows its own drawn extent (local units)
             bx0, by0, bx1, by1 = self.kind['box'](self.args)
             return (self.ox + bx0 * self.k, self.oy + by0 * self.k, self.ox + bx1 * self.k, self.oy + by1 * self.k)
-        if self.turned and min(self.cam_d(x, self.d0) for x in (self.x0, self.x1)) < .05:      # level with the lens or behind it (the front wall of a ready room): not in the picture
+        if self.d0 < .05 or self.turned and min(self.cam_d(x, self.d0) for x in (self.x0, self.x1)) < .05:      # level with the lens or behind it (the front wall of a ready room): not in the picture
             return None
         a, b = self.L.p(self.x0, self.d0, self.z1), self.L.p(self.x1, self.d0, self.z0)
         return (a[0], a[1], b[0], b[1])
@@ -539,6 +539,17 @@ def _behind(a, b, o):
             else:
                 return 0
     return votes.pop() if len(votes) == 1 else 0
+
+
+def _dark_between(order):
+    """A `night behind` (a kind with dims=True) sinks what is further from the lens than itself, and nothing nearer: it is laid between the two, whatever the order of pieces that never
+    touch each other came out as (the desk he sat at went dark with the wall: Patriots 2, 25 Dec). order: [('piece', p) or ('actor', draw)] far to near; people always come after it."""
+    for q in [q for q in order if q[0] == 'piece' and q[1].kind.get('dims')]:
+        far = lambda p: p.cam_d(.5 * (p.x0 + p.x1), .5 * (p.d0 + p.d1))                      # noqa: E731
+        back = [o for o in order if o[0] == 'piece' and o is not q and o[1].d0 is not None and (o[1].it['kind'] in _ROOMS or far(o[1]) > far(q[1]))]
+        ids = {id(o[1]) for o in back} | {id(q[1])}
+        order = back + [q] + [o for o in order if id(o[1]) not in ids]
+    return order
 
 
 def turned_order(ps, actors=()):
@@ -709,6 +720,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     else:
         todo += [(a[0], 1, k, ('actor', a[1])) for k, a in enumerate(actors)]
         order = [q[3] for q in sorted(todo, key=lambda q: (-q[0], q[1], q[2]))]
+    order = _dark_between(order)
     cover.view(v, cam)
     order = _kept_back(img, key, cam, order) if feed is None and beyond is None and cover.REC[0] is None else order
     for what, it in order:

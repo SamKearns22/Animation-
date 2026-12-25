@@ -286,6 +286,8 @@ def tall(who):
 # ------------------------------------------------------------------------------------------------ somebody through a film
 def words(ln):
     """[(start, end, word)] in film seconds. ln: a line of the film (text, start, end, audio; _stretches once timed)."""
+    if ln.get('_heard') is None and ln.get('_said'):                    # a take whose pauses were closed (film_plan.closed): its words' times came with it
+        ln['_heard'] = [(a + ln['start'], b + ln['start'], w) for a, b, w in ln['_said']]
     if ln.get('_heard') is None:
         f = os.path.join(HERE, 'audio', str(ln.get('audio')) + '.m4a')
         if ln.get('audio') and ln.get('_voice') is not None and os.path.exists(f):
@@ -323,7 +325,7 @@ class Actor:
                 return ex, talk
         return {}, 0.
 
-    def at(self, t, arms=None, reach=None, look=0., face=None, turn=0., nod=0., view='front'):
+    def at(self, t, arms=None, reach=None, look=0., face=None, turn=0., nod=0., view='front', lean=0.):
         """The frame at t. arms: hands by name, as blocks_poses ('folded', {'R': 'chin'}); reach: {'R': (x, y, z, how far it has come 0 to 1)} a hand put at a place, metres from between the feet (x to
         the right of the picture, y up, z towards us); look: -1 to 1, where the eyes go; face: the feeling (blocks_body.FACE words); turn: the head round to the side, degrees (25 at most: further is another drawing)."""
         import filmkit
@@ -332,6 +334,10 @@ class Actor:
         b = math.sin(2 * math.pi * t / 4. + self.seed)
         for m, tilt, bow in (('chest', .7, .35 * b), ('neck', 1.3, .2 * b), ('head', 2.0, nod + 1.2 * talk[1] * math.sin(2 * math.pi * 1.7 * t + self.seed))):
             f['R'][B.B[m]] = B.Rz(-a * tilt) @ (B.Ry(float(np.clip(turn, -25, 25))) if m == 'head' else np.eye(3)) @ B.Rx(bow) @ f['R'][B.B[m]]
+        if lean:                                                            # the back goes forward from the hips, the shoulders with it; the head stays up
+            for m, w in (('abdomen', .5), ('chest', 1.), ('neck', .7), ('head', .2), *((n + sd, 1.) for sd in 'LR' for n in ('clav', 'uarm', 'farm', 'hand'))):
+                if m in B.B:
+                    f['R'][B.B[m]] = B.Rx(lean * w) @ f['R'][B.B[m]]
         near = min((t - q for q in self.blinks if t >= q), default=9.)
         f['face'].update(face or {}, lookx=float(np.clip(look, -1, 1)))
         if near < .13:
@@ -377,6 +383,9 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     top = float(PO.spots(G)['crown'][1]) + .18
     x0, x1 = X + (P[:, 0].min() - .46) * ppm, X + (P[:, 0].max() + .46) * ppm
     y0, y1 = Y - max(top, P[:, 1].max() + .15) * ppm, Y - (P[:, 1].min() - .24) * ppm
+    if only and all(q[:3] == 'arm' for q in only):                       # an arm alone (a hand laid on a desk): only its own piece of the page is drawn, not all of him again
+        Q = np.array([G[j + q[3]] for q in only for j in ('sh', 'el', 'wr', 'hand')])
+        x0, x1, y0, y1 = max(x0, X + (Q[:, 0].min() - .16) * ppm), min(x1, X + (Q[:, 0].max() + .16) * ppm), max(y0, Y - (Q[:, 1].max() + .16) * ppm), min(y1, Y - (Q[:, 1].min() - .16) * ppm)
     pad = int(40 * SS)                                                  # past the picture's edge and trimmed: cut at the edge itself, a pen line ran along it
     x0, y0, x1, y1 = max(-pad, int(x0)), max(-pad, int(y0)), min(img.size[0] + pad, int(x1) + 1), min(img.size[1] + pad, int(y1) + 1)
     bx = (max(0, x0), max(0, y0), min(img.size[0], x1), min(img.size[1], y1))

@@ -60,7 +60,7 @@ METHODS = [
            "the plan's words first (walks, holds, does); what they cannot say is worked out in metres before drawing, and only what passed is drawn", 'film_plan.py; moveplan.py (its MAP)',
            'moves posed by eye then fixed note by note (Coplifting robber, chats 7-13)', 'rule 102'),
     Method('lying', 'Someone lying down', r'\blying\b|\blies\b|\blay\b|on the floor|on the ground|\bcollapses?\b|from above',
-           "seen from the side: `does: lie_down`, `lie_back`, `lie_front`, `get_up`. From above or curled up there is only the old solid body: ask Sam", 'blocks_acts.py; lying.py', 'a standing drawing laid on its side; balloon heads (Sam, 10 Nov)', ''),
+           "seen from the side: `does: lie_down`, `lie_back`, `lie_front`, `get_up`; falling over: `does: slip, trip, faint, shoved, off_chair, down_steps ...` (blocks_falls). From above or curled up there is only the old solid body: ask Sam", 'blocks_acts.py; lying.py', 'a standing drawing laid on its side; balloon heads (Sam, 10 Nov)', ''),
     Method('blow', 'A punch, kick or shove', r'\bpunch|\bkick|\bslap|\bhits? (him|her)\b|\bjab\b|\bhaymaker|\bfight',
            "a bout: each blow lands on the other person's own drawing, and they move on the picture after", 'blocks_bouts.py', 'a reaction before contact; a light hit felling a man', "Sam, 23 Dec"),
     Method('attack', 'A leap, pounce or animal attack', r'\bleap|\bpounce|\battack|\btackle|\bwolf|\bwolves|\bknock(s|ed)? (him|her|them)? ?(down|over)|\bthrown\b',

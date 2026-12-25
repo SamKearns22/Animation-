@@ -160,6 +160,12 @@ def cloth(S, G):
     lk = .35 + .65 * s['limb']
     side, g = G['side'], G['face']
     lift = FL._lift(G)
+    along = 0.                                                         # blocks_falls: tipped right over, the cloth keeps to his legs (hung straight down it was a sheet to the floor, and snapped from one to the other)
+    if side and G['J']['F'].get('fall'):
+        ax = FL._on(G, 0.)[2]
+        along = float(np.clip((math.degrees(math.atan2(abs(ax[0]), ax[1])) - 22) / 26, 0, 1))
+        along = along * along * (3 - 2 * along)
+        lift *= 1 - along
     n = 26
     P = {sd: _path(G, sd) for sd in 'LR'}
     tuck = c.get('tuck', True)
@@ -195,7 +201,15 @@ def cloth(S, G):
             un = FL._under(s) * k
             Ks = np.array([K_[0], G['hip' + G['near']][1] - un]) if t * L < .92 * s['thigh'] * k else K_
             Ks = Ks if t > .05 else np.array([(c0[0] * g - b0 * k) * g, G['hip' + G['near']][1] - un * (.2 + .8 * t / .05)])
-            out.append((Kh * (1 - lift) + Ks * lift, Fh * (1 - lift) + Fs * lift))
+            a_, b_ = Kh * (1 - lift) + Ks * lift, Fh * (1 - lift) + Fs * lift
+            if along:
+                j = max(i, 14)
+                nm = B.unit(sum(B.unit(P[sd][0][j + 1] - P[sd][0][j - 9]) for sd in 'LR'))
+                nm = np.array([-nm[1], nm[0]]) * g                     # square to the two legs, towards his front
+                w_ = nm * flare * .5 * hang * k
+                b_ = b_ * (1 - along) + (max(fr, key=lambda q: q @ nm) + w_) * along
+                a_ = a_ * (1 - along) + (min(bk, key=lambda q: q @ nm) - w_) * along
+            out.append((a_, b_))
     else:
         o = 1 if G['view'] == 'front' else -1
         w0 = FL._w(G, 0.)[0] + (.006 if tuck else -.010)
@@ -250,7 +264,7 @@ def cloth(S, G):
     m = S.poly(out_)
     for i in range(n - 1):                                             # swept, so a fold over the knee never turns inside out
         S.poly(cv2.convexHull(np.array([A_[i], A_[i + 1], B_[i + 1], B_[i]], np.float32))[:, 0], m)
-    if side and G.get('act') and lift <= .5:                           # down on one knee the cloth goes over the raised thigh, however low the other knee is
+    if side and G.get('act') and lift <= .5 and along < .5:                           # down on one knee the cloth goes over the raised thigh, however low the other knee is
         for sd in 'LR':
             th = B.unit(G['kn' + sd] - G['hip' + sd])
             if th[0] * g > .45 and long_ > .33:

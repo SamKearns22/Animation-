@@ -1,24 +1,312 @@
-# The film template's shot plan. Copy the three template files (python3 source/film_plan.py new NAME) and write the film here: this, the people file and the places
-# file ARE the film. Every word it knows is at the top of source/film_plan.py; `python3 source/film_plan.py faults NAME` says, by line number, what cannot be drawn.
+# The Patriots 2, built again: what is said, the shots, and what everybody does. Words: the top of source/film_plan.py. The beats: notes/patriots-2-new-beats.md.
 
-hook: Hook Text here | y 880, tilt -7
+line 1 patriot: Dear RNLI, as a British patriot, I have the deepest respect for your work saving lives at sea. However, I have some concerns. | at 0.3, pauses .4, audio patriots2-protester-1
+line 2 patriot: I recognise the courage and resilience your people require to do what they do. | after .3, pauses .4, audio patriots2-protester-2, off
+line 3 patriot: What you fail to consider is that some of the so-called 'people' you go to rescue are those who I personally don't like. | after .35, pauses .4, audio patriots2-protester-3, off
+line 4 patriot: The lot of you are, on reflection, traitors. Consider this the start of a lengthy campaign of harassment in which I shall- | after .35, pauses .4, audio patriots2-protester-4
+line 5 paraf to param: He's treating us like a bloody taxi service. | after 5.2, pauses .4, audio patriots2-paramedic-1
+line 6 paraf to doctor: We believe it's a heart attack, Doctor. | after 5.0, pauses .4, audio patriots2-paramedic-2
+line 7 doctor to paraf: This is an urgent situation. This man's life is clearly in serious danger. Unfortunately, I just don't like him personally. Shall we go get lunch? | after 1.0, pauses .4, audio patriots2-doctor-1
 
-line 1 A: This is a template line. | at 0.3, takes 2.1
-line 2 B: And this is the reply. | after 0.4, takes 1.8
+sound: p2n-keys-room.wav | at line 1 -0.3
+sound: p2n-keys-keys.wav | at "However" -0.1
+sound: p2n-clink.wav | at "However" +0.46
+sound: p2n-keys-nearer.wav | at "I have some" -0.1
+sound: p2n-engine.wav | at line 1 end +0.12
+sound: p2n-slap-1.wav | at line 1 end +0.14
+sound: p2n-slap-2.wav | at "courage" -0.03
+sound: p2n-spray.wav | at "courage"
+sound: p2n-idle.wav | at line 3 -0.1
+sound: p2n-slap-3.wav | at line 3 -0.05
+sound: p2n-gull.wav | at "so-called" -0.2
+sound: p2n-keys-screen.wav | at line 4
+sound: p2n-choke.wav | at line 4 end
+sound: p2n-crash.wav | at line 4 end +2.66
+sound: p2n-canroll.wav | at line 4 end +3.05
+sound: p2n-candrop.wav | at line 4 end +4.49
+sound: p2n-beep-ambulance.wav | at line 4 end +4.9
+sound: p2n-rattle.wav | at line 4 end +4.9
+sound: p2n-doors.wav | at line 5 end +1.55
+sound: p2n-wheels.wav | at line 5 end +1.5
+sound: p2n-steps-in.wav | at line 5 end +1.5
+sound: p2n-beep-bay.wav | at line 5 end +4.5
+sound: p2n-steps-out.wav | at line 7 end +0.45
+sound: p2n-chatter.wav | at line 7 end +0.5
+sound: p2n-beep-alone.wav | at line 7 end +3.6
+sound: p2n-gurgle.wav | at line 7 end +4.5
 
-## shot two (both of them): to line 2 -0.1
-view: office
-people: A, B
-camera: knees A B
-A: at -0.1 3.75, faces us
-B: at 0.95 4.7, faces us
-A face: calm | irritated from "template" -0.2
-B face: bored | curious from "template"
-A hand L: to 0.68 1.35 by "template" -0.15 | on the desk by "template" fast | rest by cut slow
+## shot room (his room at night, side on; a slow push from the room's upper left to him): to "However" -0.1
+view: room-side
+people: patriot
+camera: view | on patriot, the computer high 2.1 from start over 8
+patriot: at 0.2 0.95, faces right
+patriot sits: 0.46 on a chair
+patriot hand R: on the keyboard
+patriot hand L: on the keyboard
+patriot types: from start
+patriot leans: 7
+patriot looks: the computer
+patriot face: calm | proud clear from "British" | sincere clear from "I have" | calm from "at sea" +.3
+patriot nods: at "respect"
 
-## shot B (close on her): to end +1.0
-people: B
-camera: chest B
-B arms: folded
-B face: smug
-B nods: at "reply"
+## shot keys (close on his hands and the lager can; he knocks it): to "I have some" -0.1
+people: patriot
+camera: on the keyboard, the near can high 0.85
+patriot types: from start
+patriot hand R: on the keyboard | on the near can from "However" +.3 fast | on the keyboard from "However" +.62 fast
+patriot leans: 13
+changes: the near can go 0 to 0.34, from "However" +.46 by "However" +.8, evenly
+
+## shot nearer (side on, nearer; he leans in): to line 1 end +0.12
+people: patriot
+camera: waist patriot
+patriot types: from start
+patriot leans: 7 | 17 from "some" over .6
+patriot face: irritated slight | irritated big from "some"
+
+## shot boat (the lifeboat under way, all of her): to "courage" -0.05
+view: boat
+people: crewa, crewb, crewc, crewd
+crewc: at 2.5 10.6, faces right
+crewa: at 3.2 10.2, faces right
+crewb: at 3.9 10.2, faces right
+crewd: at 4.8 10.4, faces right
+crewa rides: the lifeboat
+crewb rides: the lifeboat
+crewc rides: the lifeboat
+crewd rides: the lifeboat
+crewa hand R: to 0.47 1.28
+crewb arms: hang
+crewc arms: folded
+crewd hand R: to 0.47 1.26
+crewa face: pleading big
+crewb face: irritated big
+crewc face: sad big
+crewd face: pleading big
+
+## shot crew (the four at the rail): to line 3 -0.1
+view: crew
+people: crewa, crewb, crewc, crewd
+camera: on crewa, crewb high 6.2 | on crewa, crewb high 5.4 from start over 3.6
+crewa rides: the lifeboat
+crewb rides: the lifeboat
+crewc rides: the lifeboat
+crewd rides: the lifeboat
+crewa arms: R eyes from "and" +.1 fast | hang from "and" +.9
+crewa hand R: to 0.47 1.28 | rest from "and" fast | to 0.47 1.28 from "your" +.3
+crewd hand R: to 0.47 1.26 | to 0.62 1.42 from "require" -.2 fast
+crewb arms: hang
+crewc arms: folded
+crewb looks: right | crewd from "require" +.2
+crewc looks: down | right from "your"
+crewb nods: at "what they"
+
+## shot dinghy (the lifeboat comes alongside the twelve; a hand is reached out and taken): to line 3 end +0.2
+view: dinghy
+people: crewb, crewd, dine, dinf, dind, dinc, dina, boy, dinh, dinb, ding, dini, dinj, dink
+rolls: the lifeboat from -9.4 11.9 to -4.5 11.36, from start by start +3.7, slowing
+crewb: at 0.4 10.2, up -0.12, faces us
+camera: view | on dind, dina high 4.5 from start +1.4 over 5.4
+crewd: at 1.6 10.2, faces us
+crewd hand R: rest
+crewd arms: hang | L out from "rescue" slow
+crewb rides: the lifeboat
+crewd rides: the lifeboat
+dine: at -2.75 8.72, faces us
+dinf: at -1.9 8.72, faces us
+dind: at -0.94 8.72, up 0.13, faces us
+dinc: at -0.25 8.72, faces us
+dina: at 0.55 8.72, faces us
+boy: at 1.15 8.72, faces us
+dinh: at 1.85 8.72, faces us
+dinb: at 2.65 8.72, faces us
+ding: at -1.94 7.28, faces right
+dini: at -0.54 7.28, faces left
+dinj: at 0.71 7.28, faces right
+dink: at 1.88 7.28, faces left
+dine rides: the dinghy
+dinf rides: the dinghy
+dind rides: the dinghy
+dinc rides: the dinghy
+dina rides: the dinghy
+boy rides: the dinghy
+dinh rides: the dinghy
+dinb rides: the dinghy
+ding rides: the dinghy
+dini rides: the dinghy
+dinj rides: the dinghy
+dink rides: the dinghy
+dine sits: 0.46
+dinf sits: 0.46
+dinc sits: 0.46
+dina sits: 0.46
+boy sits: 0.46
+dinh sits: 0.46
+dinb sits: 0.46
+ding sits: 0.46
+dini sits: 0.46
+dinj sits: 0.46
+dink sits: 0.46
+crewb face: sincere big
+crewb looks: dind
+crewd face: pleading big | sincere big from "rescue"
+crewd looks: dina | dine from "people" | dina from "rescue"
+crewb hand R: rest
+crewb hand L: to 0.26 0.82 from "so-called" over .8
+dind sits: 0.46 | stands from "so-called"
+dind hand L: in crewb's L from "you go" +.2 over .6
+dind looks: down | crewb from "consider"
+dind face: sad big | hopeful big from "rescue"
+dine arms: R raise from "consider" slow | hang from "you go" slow
+dine looks: crewb
+dine face: pleading big | hopeful big from "you go"
+dinf arms: clasped | lap from line 3 +1.2 | clasped from line 3 +1.8 | lap from line 3 +3 | clasped from line 3 +3.5 | lap from line 3 +4.8 | clasped from line 3 +5.3
+dinf looks: down
+dinf face: sad big
+dinc face: shut | sad big from "rescue"
+dinc arms: folded
+dinc looks: down | crewb from "rescue"
+dina hand L: on boy
+dina looks: boy | crewd from "people" | boy from "personally"
+dina face: sad big
+boy looks: down | crewd from "some"
+boy face: pleading big
+boy arms: clasped
+dinh looks: up | crewd from "so-called"
+dinh face: pleading big
+dinh arms: folded
+dinb holds: R bailer
+dinb looks: down
+dinb face: irritated big
+dinb hand R: to -0.30 0.60 by line 3 +0.4 | to -0.36 0.80 by line 3 +1.1 | to -0.30 0.60 by line 3 +1.9 | to -0.36 0.80 by line 3 +2.7 | to -0.30 0.60 by line 3 +3.5 | to -0.36 0.80 by line 3 +4.3 | to -0.30 0.60 by line 3 +5.2 | to -0.36 0.80 by line 3 +6.0 | to -0.30 0.60 by line 3 +7
+ding arms: folded
+ding face: sad big
+ding looks: down | up from "you go"
+dini looks: down | up from "people"
+dini face: sad big | hopeful big from "rescue"
+dinj looks: down | right from "some" | down from "rescue"
+dinj face: bored big
+dinj arms: clasped
+dink face: shut | bored big from "people" | shut from "rescue"
+dink arms: folded
+
+## shot screen (straight on from the screen; the choke, the topple): to line 4 end +4.9
+view: room-screen
+people: patriot
+patriot: at 0.2 0.95, faces us
+patriot sits: 0.46 on a chair
+patriot hand R: on the keyboard | rest from line 4 end +0.15 over .3
+patriot hand L: on the keyboard | rest from line 4 end +1.2
+patriot types: from line 4 by line 4 end
+patriot leans: 0
+patriot face: irritated clear | furious clear from "traitors" slow | furious big from "campaign" | startled big from line 4 end +0.05 fast
+patriot arms: R chest from line 4 end +0.15 over .3
+patriot looks: us | crossed from line 4 end +0.1 over .4
+patriot nods: at "traitors"
+patriot topples: left from line 4 end +1.25
+changes: the near can go 0 to 3, from line 4 end +2.3 by line 4 end +5.3, evenly
+camera: view | waist patriot from line 4 over 7.5
+
+## shot ambulance (in the ambulance; she has had a long day): to line 5 end +1.5
+view: ambulance
+people: patient, paraf, param
+camera: view | on paraf, param high 2.1 from "treating" over 1.8
+patient rides: the trolley
+patient face: sad big
+patient looks: up | right from "taxi"
+paraf: at 0.02 1.42, faces us
+param: at 0.66 1.42, faces us
+paraf looks: patient | param from "like"
+paraf face: bored clear | exasperated clear from "bloody"
+paraf arms: hang
+param arms: folded
+param looks: patient | paraf from "treating" | up from line 5 end +.1 over .25 | paraf from line 5 end +.8
+param face: calm | bored clear from line 5 end +.1
+param nods: at line 5 end +.95
+
+## shot doors (through the doors of A&E): to line 5 end +4.5
+view: corridor
+people: patient, paraf, param, nursea, nurseb
+camera: view | on patient high 6.2 from start +0.5 over 2.5
+patient rides: the trolley
+patient looks: up
+patient face: startled big
+rolls: the trolley from 0 8.1 to 0 3.9, from start by start +3
+changes: the doors swing 0 0 to 90 90, from start by start +0.6
+paraf: at -0.64 7.7, faces us
+param: at 0.64 7.7, faces us
+nursea: at -0.66 8.9, faces us
+nurseb: at 0.66 9.5, faces us
+paraf walks: from -0.64 7.7 to -0.64 3.7, from start by start +3
+param walks: from 0.64 7.7 to 0.64 3.7, from start by start +3
+nursea walks: from -0.66 8.9 to -0.66 4.9, from start by start +3
+nurseb walks: from 0.66 9.5 to 0.66 5.5, from start by start +3
+paraf arms: L desk R hang
+param arms: R desk L hang
+nursea arms: L desk
+nurseb arms: R desk
+paraf face: irritated big
+param face: irritated big
+nursea face: pleading big
+nurseb face: pleading big
+nursea looks: patient
+nurseb looks: patient
+
+## shot bay (everyone round the bed): to line 7 -0.35
+view: bay
+people: patient, paraf, param, doctor, nursea, nurseb
+camera: view | on paraf, param high 3.3 from start over 3
+paraf arms: hang
+param arms: hang
+nursea arms: hang
+nurseb arms: hang
+patient rides: the trolley
+patient looks: up | right from "Doctor"
+patient face: sad clear
+doctor: at 0.75 3.1, faces us
+paraf: at 0.12 3.05, faces us
+param: at 1.45 2.6, faces left
+nursea: at 0.44 3.3, faces us
+nurseb: at 1.14 3.3, faces us
+paraf face: sincere clear
+paraf looks: doctor
+doctor face: sincere clear
+doctor looks: patient | paraf from "heart"
+doctor nods: at line 6 end +.25
+param looks: doctor
+param face: calm
+nursea looks: patient | doctor from "Doctor"
+nursea face: pleading clear
+nurseb looks: patient | doctor from "Doctor"
+nurseb face: sincere clear
+
+## shot doctor (the doctor, unbroken; then they all go to lunch): to line 7 end +3.6
+people: patient, paraf, param, doctor, nursea, nurseb
+camera: waist doctor
+patient rides: the trolley
+doctor face: sincere clear | apologetic clear from "Unfortunately" | sincere clear from "Shall"
+doctor looks: paraf | patient from "This man's" | paraf from "clearly" | down from "Unfortunately" | paraf from "just" | nurseb from "Shall" | paraf from "lunch"
+doctor turns: 0 | 8 from "Unfortunately" | -8 from "Shall" | 8 from "get"
+nursea looks: doctor | patient from "This man's" | doctor from "serious"
+nurseb looks: doctor | patient from "life is" | doctor from "danger"
+nursea face: sincere slight | proud slight from "lunch"
+nurseb face: sincere slight | proud slight from "lunch"
+paraf face: calm | proud slight from "lunch"
+param face: calm | proud slight from "lunch"
+nursea nods: at line 7 end +.15
+nurseb nods: at line 7 end +.3
+paraf nods: at line 7 end +.2
+param nods: at line 7 end +.4
+param walks: from 1.45 2.6 to 1.7 0.1, from line 7 end +.45
+nurseb walks: from 1.14 3.3 to 1.8 0.8, from line 7 end +.6
+doctor walks: from 0.75 3.1 to 1.8 1.5, from line 7 end +1.0
+nursea walks: from 0.44 3.3 to 1.85 2.2, from line 7 end +1.6
+paraf walks: from 0.12 3.05 to 1.7 2.95, from line 7 end +2.1
+
+## shot alone (him alone; only his eyes move): to line 7 end +6.6
+join: later
+people: patient
+camera: view | on patient high 2.4 from start over 3.4
+patient rides: the trolley
+patient face: sad clear
+patient looks: right | up from start +2.2 slow

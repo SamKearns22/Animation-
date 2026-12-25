@@ -75,3 +75,8 @@ source/data/world/**/*.jpg
 source/data/fixcheck/*/probe/
 source/data/commons_scene/
 source/data/commons_flat/
+
+source/data/*-animatic.mp4
+source/data/*-animatic.mp4.look.json
+source/data/critique-src/p2n-*.png
+source/data/*-animatic.mp4.wav

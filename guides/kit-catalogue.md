@@ -18,7 +18,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Shop or cafe: glass bake cases, counter, till, coffee machines, oven, menu screens, fridge that empties, tables, signs | `source/places_shop.py` | `story/coplifting-places.txt`: copy the plan lines |
 | Cabinet or committee table: table top, curtains, tumbler, name cards, folder | `source/places_tables.py` | any boardroom |
 | Living room set for a TV interview (window, bookcase, certificates, rug, armchairs) | `source/places_parts.py` | `story/disgraced-places.txt` |
-| Box room at night: desk monitor lit or seen from its own side, keyboard and mouse, curry tubs, sauce pots, lager cans (upright, crushed, lying), single bed, cardboard box; a dark room lit by one hard-edged shape of screen light | `source/places_boxroom.py` | `story/patriots-2-new-places.txt` place boxroom |
+| Box room at night: desk monitor lit or seen from its own side, keyboard and mouse, curry tubs, sauce pots, lager cans (upright, crushed, lying), single bed, cardboard box; a dark room lit by one hard-edged shape of screen light ; a can that rocks, tips, rolls and drops off the desk (`changes: ... go`) | `source/places_boxroom.py` | `story/patriots-2-new-places.txt` place boxroom |
 | Hospital and ambulance: trolley somebody lies on, heart monitor with moving traces and leads, drip, ward curtain, gas panel, sink, glove boxes, bin, wall rail, swing doors people are seen through, wall sign; inside of an ambulance and its side | `source/places_medical.py` | same file: places ambulance, corridor, bay |
 | Rough grey sea and its boats, side on: low sky, bands of water with white crests, all-weather lifeboat with bow wave and spray, long inflatable; the boats and all aboard ride one swell | `source/places_sea.py` | same file: places sea, rescue |
 | In a plan: somebody laid on a trolley or aboard a boat, a thing of the set that rolls along, doors that swing | `source/film_plan.py` (`rides:`, `rolls:`, `changes:` in its MAP) | |
@@ -50,7 +50,10 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Held things:** mug, pint, phone, paper, book, clipboard, microphone, pen, briefcase | `source/blocks_flat.py` | the plan's `holds:` |
 | **Walks and other recorded moves,** feet planted | `source/blocks_moves.py`, `source/blocks_mocap.py` | the plan's `walks:`, `runs:` |
 | **Off their feet and on the move,** seen from the side: run, stumble, lean, kneel, crouch, squat, all fours, sit on the floor, lie on back or front, on the elbows, get up, climb a wall or ladder, pick up, carry light or heavy | `source/blocks_acts.py` | the plan's `does:` |
-| **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, falling flat, wrestling |
+| **Topples sideways off a chair,** chair and all, seen from the front, by weight (1.4 s from first lean to floor; he stays down till the cut) | `source/blocks_topple.py` | the plan's `topples: left from TIME`; facing us and sat on a chair only |
+| **Types:** fingers jabbing in step with the words he is saying; the back leaning over the desk; hand to the chest; eyes crossed; one person's hand taken in another's | `source/film_plan.py`, `source/blocks_poses.py`, `source/blocks_face.py` | the plan's `types:`, `leans:`, `arms: R chest`, `looks: crossed`, `hand R: in NAME's L` |
+| **Falls** seen from the side, worked out by weight, a thud on the landing, then dead still: `slip`, `rug_pull`, `face_plant`, `fall_back`, `trip`, `shoved` (from in front), `shoved_on` (from behind), `faint`, `off_chair`, `down_steps`; words after it: `bounce`, `gets up`, `loses glasses`, `drops mug`, `quiet` | `source/blocks_falls.py` | the plan's `does: trip, gets up from TIME`; any build; see them: animations/falls.mp4 |
+| **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, wrestling (falling flat: Falls, above) |
 | **Dances** facing us: step and clap, disco, dad, arms up, jumping, hips, twirl; slow dance and conga side on | `source/blocks_dance.py` | on the beat |
 | **Feelings and gestures by name** | `source/actingset.py` | `guides/acting-set.md` |
 | Lips from the sounds of the words | `source/blocks_speech.py` | by itself |
@@ -85,6 +88,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 ## Sound and words
 | what | file | notes |
 |---|---|---|
+| **Made sounds, timed from a plan:** key clicks in step with words, can clink, chair crash, can rolling and dropping, boat engine and idle, wave slap, spray, gull, heart monitor beep, trolley rattle and wheels, swing doors, steps in and away, far chatter, a choke, a gurgle | `source/patriots_2_new_sound.py` | each is a function to copy; run it again whenever the plan's times move |
 | Sam's recordings: checked, cleaned, softened; the moment each word is said | `source/voices.py`, `source/takes.py`, `source/audiokit.py`, `source/words.py` | `python3 source/words.py hear TAKE.m4a` |
 | Subtitles, swears, Hook Text, one loudness, the finishing step | `source/subtitles.py`, `source/swearcheck.py`, `source/hook_text.py`, `source/loudness.py`, `source/finish.py` | |
 | The sign-off and its follow lines, only when asked | `source/signoff.py`, `source/follow_line.py` | |
