@@ -46,35 +46,37 @@ people: K 4.5, F 8.2, G 8, H 9.8
 colours: wall 226 230 236 | floor 96 142 200 | ceiling 238 240 240 | trim 52 118 206
 
 ## plan (a toy superstore: the till counter and its queue)
-dressed room: x -4.6 to 4.8, z 0 to 4.2, depth -2.2 to 10.4, style institution, wall wall, floor floor, ceiling ceiling, trim trim, dado 0.02 (the room)
+dressed room: x -4.6 to 4.8, z 0 to 3.5, depth -2.2 to 10.4, style institution, wall wall, floor floor, ceiling ceiling, trim trim, dado 0.02 (the room)
 toy shelves: at -2.3 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds packs, shelves 6, colour 34 36 52, seed 1 (the packs behind the till, left)
 toy shelves: at 0.15 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds packs, shelves 6, colour 34 36 52, seed 2 (the packs behind the till, middle)
 toy shelves: at 2.6 0, depth -1.98, faces away, wide 2.4, deep 0.4, high 2.3, holds boxes, shelves 6, seed 3 (the shelves behind the till, right)
 blue fascia: at 0.1 2.62, depth -2.2, faces away, wide 9.4, words PAY HERE, every 4.7 (the band behind the till)
 shop counter: at 0.1 0, depth 2.5, faces away, deep 0.5 (the counter)
 shop till: at -0.5 0.96, depth 2.5 (the till)
-counter notice: at 1.3 0.96, depth 2.45, faces right (the sold out sign)
+counter notice: at 1.3 0.96, depth 2.47, faces right, turn -48 (the sold out sign)
 queue rail: at 1.25 0, depth 2.93, to 1.25 6.1 (the right rail)
-toy shelves: at -2.4 0, depth 1.3, faces right, wide 2.4, high 4, shelves 10, holds soft, seed 5 (the soft toys)
-toy shelves: at -2.4 0, depth 3.72, faces right, wide 2.4, high 4, shelves 10, holds boxes, seed 6 (the boxed toys)
-toy shelves: at -2.4 0, depth 6.14, faces right, wide 2.4, high 4, shelves 10, holds cars, seed 7 (the cars)
+toy shelves: at -1.9 0, depth 0.72, faces right, wide 2.4, high 2.05, shelves 6, holds variety, colour 132 168 214, seed 5 (the toys on the left)
+toy shelves: at -1.9 0, depth 3.14, faces right, wide 2.4, high 2.05, shelves 6, holds variety, colour 132 168 214, seed 6 (the toys in the middle)
+toy shelves: at -1.9 0, depth 5.56, faces right, wide 2.4, high 2.05, shelves 6, holds variety, colour 132 168 214, seed 7 (the toys on the right)
+toy shelves: at -4.35 0, depth 0.9, faces right, wide 2.4, high 2.3, holds boxes, seed 8 (the far wall, left)
+toy shelves: at -4.35 0, depth 3.32, faces right, wide 2.4, high 2.3, holds soft, shelves 5, seed 9 (the far wall, middle)
+toy shelves: at -4.35 0, depth 5.74, faces right, wide 2.4, high 2.3, holds boxes, seed 10 (the far wall, right)
+picture band: at -4.55 2.36, depth 3, faces right, wide 9, high 1, seed 2 (the picture panels on the far wall)
 toy shelves: at 4.55 0, depth 7.2, faces left, holds boxes, seed 10 (the right wall's far shelves)
 toy shelves: at -3.2 0, depth 10.15, holds boxes, seed 11 (the back shelves, 1)
 toy shelves: at -0.75 0, depth 10.15, holds soft, shelves 5, seed 12 (the back shelves, 2)
 toy shelves: at 1.7 0, depth 10.15, holds boxes, seed 13 (the back shelves, 3)
 toy shelves: at 4.1 0, depth 10.15, wide 1.3, holds cars, seed 14 (the back shelves, 4)
 blue fascia: at 0.1 2.62, depth 10.4, wide 9.4 (the band on the back wall)
-hanging sign: at -1.7 2.75, depth 7.2, words GAMES (the games sign)
-hanging sign: at 1.9 2.75, depth 8.6, words SOFT TOYS, wide 1.7, colour 52 118 206 (the soft toys sign)
-hung stars: at xs -0.6, drops 0.95, z 0 to 4.2, x -4 to 4, depth 2.3, size 0.13 (a hung decoration, left)
-hung stars: at xs -1.0, drops 0.8, z 0 to 4.2, x -4 to 4, depth 3.5, size 0.13 (a hung decoration, right)
+hung stars: at xs -1.4, drops 0.7, z 0 to 3.5, x -4 to 4, depth 2.05, size 0.13 (a hung decoration, left)
+hung stars: at xs -1.0, drops 0.7, z 0 to 3.5, x -4 to 4, depth 3.5, size 0.13 (a hung decoration, right)
 
 ## view: shop counter (from behind the counter, the queue facing us)
 camera: up 1.72, horizon 720, lens 2440, at 0.36 -1.45, facing 0
 people: C 1.5, M 3.3, K 3.75, P 4.6, Q 5.3, R 6.1
 
 ## view: shop side (side on: the cashier left, the queue right)
-camera: up 1.4, horizon 960, lens 2700, at 5.6 2.9, facing -90
+camera: up 1.4, horizon 790, lens 3000, at 5.6 2.87, facing -90
 people: C 2.05, M 2.84, W 3.03, K 3.27, P 3.47, Q 3.6, R 3.74
 
 ## view: shop queue (from behind the queue, the cashier facing us)

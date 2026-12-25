@@ -7,6 +7,7 @@ red and yellow edges and white price tickets, hanging signs. No shop's name or l
   shop counter: at X 0, depth D, faces away       the till counter (wide 3.4): its front is the customers' side, with carrier bags in open boxes; the staff side has shelves and drawers
   shop till: at X Z, depth D                      a flat screen on an arm, a keyboard, a card reader; faces: who works it
   tent sign: at X Z, depth D                      a card folded like a tent, the same words on both sides: `words POKÉMON / SOLD OUT` (/ starts a new line)
+  picture band: at X Z, depth D                   coloured panels with one big picture each, along the wall above the shelves
   counter notice: at X Z, depth D                 the real thing, and what the film uses: a plain white A4 sheet, plain dark print, in a clear stand: `words`
   queue rail: at X 0, depth D, to X D             chrome posts with a blue belt between, from one point to another
   hanging sign: at X Z, depth D, words GAMES      a red strip and a yellow hexagon on two wires, read from both sides
@@ -113,9 +114,9 @@ def toy_box(F, u0, w, v0, d, z, h, r, dark=False):
 
 
 # ================================================================================================ soft toys, cars, packs
-def soft_toy(F, u, v, z, h, r):
+def soft_toy(F, u, v, z, h, r, what=None):
     """A soft toy sat on a shelf: bear, rabbit, cat, penguin or owl (nobody's own character)."""
-    what = r.choice(('bear', 'rabbit', 'cat', 'penguin', 'owl'))
+    what = what or r.choice(('bear', 'rabbit', 'cat', 'penguin', 'owl'))
     c = r.choice(((178, 124, 80), (222, 196, 158), (238, 160, 186), (150, 130, 196), (120, 178, 196), (232, 230, 224), (112, 108, 116))) if what != 'penguin' else (52, 60, 82)
     pale = lt(c, .5)
     at = lambda s, y: (u + s * h, v, z + y * h)                                               # noqa: E731
@@ -144,6 +145,168 @@ def soft_toy(F, u, v, z, h, r):
         O(q * .11, .7, .03, .035, INK, .8, 10)
 
 
+GOODS = dict(ball=.95, globe=.8, helmet=1.25, doll=.6, train=1.7, blaster=1.6, tub=.72, games=1.35, drum=1.05, guitar=.46, bucket=.85, cube=.95, robot=.8, dino=1.25, car=1.7, rocket=.75, castle=1.1,
+             duck=1.15, bricks=1.1, bear=.72, rabbit=.66, penguin=.66, owl=.66, truck=1.75, puzzle=.78, teaset=1.3, skittles=1.0, unicorn=1.1)      # what a toy shop sells loose or in a clear pack: how wide each is, of its height
+
+
+def goods(F, what, u, v, z, h, r, c, c2):
+    """One thing on a shelf, h tall, its middle at u: a toy itself, not a box with a picture on it."""
+    P = lambda pts, col, lw=DT: F.poly([(u + s * h, v, z + y * h) for s, y in pts], col, INK, lw)                                                   # noqa: E731
+    O = lambda s, y, a, b, col, lw=DT, n=20, k0=0., k1=6.283: P([(s + a * math.cos(k), y + b * math.sin(k)) for k in np.linspace(k0, k1, n)], col, lw)       # noqa: E731,E741
+    B = lambda x0, x1, y0, y1, col, lw=DT: P([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], col, lw)                                                       # noqa: E731
+    dark, tin = (52, 52, 60), (206, 210, 216)
+    if what in ('bear', 'rabbit', 'penguin', 'owl'):
+        return soft_toy(F, u, v, z, h * .92, r, what)
+    if what == 'ball':
+        O(0, .46, .46, .46, c, n=28)
+        P([(-.45, .36), (.45, .36), (.45, .56), (-.45, .56)], c2, .9)
+        O(0, .46, .13, .13, WHITE, .9)
+    elif what == 'globe':
+        B(-.2, .2, 0, .07, dark)
+        O(0, .53, .39, .41, (92, 160, 214), n=26)
+        P([(-.25, .7), (-.02, .8), (.06, .6), (-.1, .5), (-.28, .52)], (96, 168, 92), .9)
+        P([(.08, .45), (.28, .5), (.24, .28), (.1, .26)], (96, 168, 92), .9)
+    elif what == 'helmet':
+        P([(-.55, .12)] + [(.05 - .6 * math.cos(k), .16 + .72 * math.sin(k)) for k in np.linspace(0, 3.1416, 18)] + [(.65, .12)], c)
+        for q in (-.24, .06, .36):
+            P([(q - .06, .42), (q + .05, .42), (q + .02, .72), (q - .05, .7)], c2, .9)
+        P([(-.62, .06), (.1, .06), (.1, .18), (-.62, .18)], c2)
+    elif what == 'doll':
+        B(-.29, .29, 0, .97, c)
+        B(-.23, .23, .08, .8, lt(c, .72), .9)
+        P([(-.15, .12), (.15, .12), (.06, .44), (-.06, .44)], c2, .9)
+        O(0, .56, .1, .11, r.choice(((236, 190, 160), (150, 100, 70), (206, 150, 112))), .9)
+        P([(-.12, .5), (-.13, .64), (0, .72), (.13, .64), (.12, .5), (.08, .62), (-.08, .62)], r.choice(((84, 54, 40), (232, 190, 90), (40, 34, 36), (180, 84, 48))), .9)
+        B(-.2, .2, .84, .92, WHITE, .8)
+    elif what == 'train':
+        B(-.62, .3, .2, .52, c)
+        B(.26, .72, .2, .86, c2)
+        B(.36, .62, .52, .74, (190, 220, 232), .9)
+        B(-.5, -.32, .52, .8, dark)
+        for q in (-.44, -.06, .46):
+            O(q, .18, .17, .17, dark)
+            O(q, .18, .07, .07, YEL, .8, 12)
+    elif what == 'blaster':
+        P([(-.78, .5), (.35, .46), (.4, .1), (.62, .1), (.62, .5), (.76, .58), (.7, .78), (-.3, .78), (-.36, .66), (-.78, .64)], c)
+        B(-.2, .36, .76, .97, c2)
+        B(-.3, -.1, .3, .5, c2)
+    elif what == 'tub':
+        B(-.33, .33, 0, .78, c)
+        B(-.37, .37, .78, .94, c2)
+        O(0, .4, .2, .2, WHITE, .9)
+        P([(.17 * math.sin(k * math.pi / 5) * (1 if k % 2 == 0 else .45), .4 + .17 * math.cos(k * math.pi / 5) * (1 if k % 2 == 0 else .45)) for k in range(10)], c2, .8)
+    elif what == 'games':
+        y = 0.
+        for k, q in enumerate((.26, .2, .25, .2)):
+            e = r.uniform(-.05, .05)
+            B(-.62 + e, .62 + e, y, y + q, BRIGHT[(BRIGHT.index(c) + 2 * k) % len(BRIGHT)])
+            B(-.4 + e, .3 + e, y + q * .25, y + q * .75, WHITE, .8)
+            y += q
+    elif what == 'drum':
+        B(-.46, .46, .08, .74, c)
+        for k in range(5):
+            P([(-.44 + k * .18, .1), (-.36 + k * .18, .72), (-.32 + k * .18, .72), (-.4 + k * .18, .1)], WHITE, .8)
+        B(-.5, .5, .7, .84, c2)
+        B(-.5, .5, 0, .12, c2)
+    elif what == 'guitar':
+        O(0, .22, .22, .22, c)
+        O(0, .42, .16, .15, c)
+        O(0, .33, .07, .07, dark, .9)
+        B(-.035, .035, .4, .9, (120, 80, 52), .9)
+        B(-.07, .07, .88, 1., c2, .9)
+    elif what == 'bucket':
+        P([(-.28, 0), (.28, 0), (.38, .62), (-.38, .62)], c)
+        B(-.42, .42, .58, .68, c2)
+        P([(.1, .66), (.16, .66), (.16, .88), (.26, .9), (.24, 1.05), (.02, 1.05), (0, .9), (.1, .88)], c2)
+    elif what == 'cube':
+        for i in range(3):
+            for k in range(3):
+                B(-.45 + .3 * i, -.15 + .3 * i, .02 + .3 * k, .32 + .3 * k, BRIGHT[(i * 2 + k * 3 + BRIGHT.index(c)) % 7], .9)
+    elif what == 'truck':
+        B(-.8, .2, .24, .8, c)
+        P([(.24, .24), (.82, .24), (.82, .5), (.66, .74), (.24, .74)], c2)
+        P([(.4, .48), (.72, .48), (.62, .66), (.4, .66)], (190, 220, 232), .9)
+        for q in (-.5, -.1, .55):
+            O(q, .18, .18, .18, dark)
+            O(q, .18, .07, .07, tin, .8, 12)
+    elif what == 'puzzle':
+        B(-.37, .37, 0, .96, c)
+        B(-.3, .3, .1, .7, c2, .9)
+        for q in (-.1, .1):
+            P([(q, .1), (q + .012, .1), (q + .012, .7), (q, .7)], WHITE, .6)
+        P([(-.3, .39), (.3, .39), (.3, .405), (-.3, .405)], WHITE, .6)
+        B(-.26, .26, .77, .89, WHITE, .8)
+    elif what == 'teaset':
+        O(-.22, .32, .3, .29, c)
+        P([(.04, .28), (.24, .5), (.18, .54), (0, .42)], c)
+        O(-.22, .64, .07, .06, c2, .9)
+        B(-.36, -.08, .56, .62, c2, .9)
+        P([(.3, .04), (.52, .04), (.58, .32), (.24, .32)], c2)
+        B(-.6, .64, 0, .05, tin, .9)
+    elif what == 'skittles':
+        for q in (-.34, 0, .34):
+            P([(q - .1, 0), (q + .1, 0), (q + .13, .3), (q + .05, .58), (q - .05, .58), (q - .13, .3)], WHITE)
+            O(q, .7, .1, .12, WHITE)
+            B(q - .08, q + .08, .5, .57, c, .8)
+    elif what == 'unicorn':
+        P([(-.42, 0), (-.28, 0), (-.26, .26), (.12, .26), (.14, 0), (.28, 0), (.3, .5), (.5, .62), (.46, .78), (.26, .86), (.12, .56), (-.36, .54), (-.44, .4)], (246, 240, 244))
+        P([(.3, .84), (.38, .82), (.42, 1.06)], YEL, .9)
+        P([(.24, .86), (.06, .8), (.02, .5), (.12, .54), (.2, .7)], c)
+        P([(-.42, .5), (-.58, .4), (-.56, .14), (-.46, .3)], c)
+        O(.36, .73, .025, .03, INK, .8, 8)
+    else:                                                                                    # the pictures' own things, stood on the shelf
+        icon(F, lambda x, y: (u + x, v, z + y), what, 0., h * .5, h * .54, r)
+
+
+def stock(F, w, d, z, room, r, last):
+    """A shelf as a shop fills it: one or two of a thing, then something quite different. last: what lies on the shelf below, not used again on this one."""
+    u, used, turn = -w + .02, [], r.randrange(3)
+    big = [k for k in GOODS if k not in last]
+    r.shuffle(big)
+    while u < w - .1 and big:
+        turn += 1
+        if turn % 4 == 0:                                                                    # now and then a run of boxed toys, one or two
+            s, q = r.uniform(.2, .34), room * r.uniform(.8, .98)
+            for _ in range(r.choice((1, 2))):
+                if u + s > w - .01:
+                    break
+                toy_box(F, u, s, -d + .05, .36, z, q, r)
+                u += s + .008
+            continue
+        what = big.pop()
+        used.append(what)
+        q = room * r.uniform(.88, 1.) * (.74 if GOODS[what] > 1.5 else 1.)
+        wide = GOODS[what] * q
+        cols = r.sample(BRIGHT, 4)
+        same = r.random() < .4
+        for k in range(r.choice((1, 2, 2)) if wide < .3 else 1):
+            if u + wide > w - .01:
+                break
+            c, c2 = (cols[0], cols[1]) if same else (cols[k % 4], cols[(k + 1) % 4])
+            goods(F, what, u + wide / 2, -d + .1, z, q, r, c, c2)
+            u += wide * 1.01
+        u += .008
+    return used
+
+
+@piece('picture band', (9., .06, .75), {'every': 'n'}, {'every': .95})
+def picture_band(p, img, cam, a, t):
+    """Coloured panels along the wall above the shelves, a big simple picture on each (references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg): what a shop has where the shelves stop."""
+    F = Fr(a, p)
+    w, d, h = F.w / 2, F.d / 2, F.h
+    if F.lens[1] > -d:
+        return
+    n = max(1, int(round(2 * w / a['every'])))
+    s = 2 * w / n
+    r = random.Random(int(a.get('seed', 0)) * 7 + 2)
+    cols = ((250, 204, 48), (206, 60, 58), (60, 150, 190), (236, 130, 60), (104, 172, 96), (52, 84, 176))
+    for i in range(n):
+        u = -w + i * s
+        F.poly([(u, -d, 0), (u + s, -d, 0), (u + s, -d, h), (u, -d, h)], cols[i % len(cols)], INK, DT)
+        icon(F, lambda x, z, u=u: (u + x, -d - .004, z), PICS[(i * 3 + 1 + int(a.get('seed', 0))) % len(PICS)], s / 2, h * .5, h * .33, r)
+    F.poly([(-w, -d - .006, -.05), (w, -d - .006, -.05), (w, -d - .006, .03), (-w, -d - .006, .03)], RED, INK, DT)
+
+
 @piece('toy shelves', (2.4, .5, 2.3), {'shelves': 'n', 'holds': 's', 'gone': 'nums'}, {'shelves': 6, 'holds': 'mixed', 'gone': ()})
 def toy_shelves(p, img, cam, a, t):
     """A tall shop unit, every shelf stocked its own way, red and yellow shelf edges with white tickets. gone: shelves (from 1, the bottom) that stand empty."""
@@ -160,7 +323,7 @@ def toy_shelves(p, img, cam, a, t):
     n = int(a['shelves'])
     gap = (h - .16) / n
     r = random.Random(int(a.get('seed', 0)) * 17 + 3)
-    empty = {int(q) for q in a['gone']}
+    empty, last = {int(q) for q in a['gone']}, []
     for q in (-1, 1):                                                                            # the two sides
         if F.lens[0] * q < w:
             F.poly([(q * w, -d, .14), (q * w, d - .03, .14), (q * w, d - .03, h), (q * w, -d, h)], dk(c, .72), INK, DT)
@@ -170,7 +333,9 @@ def toy_shelves(p, img, cam, a, t):
         F.box((-w, w, -d, d - .03, z - .025, z), (226, 228, 230), DT)
         room, u = gap - .06, -w + .03
         how = a['holds'] if a['holds'] != 'mixed' else r.choice(('boxes', 'boxes', 'soft', 'cars', 'boxes'))
-        if j + 1 not in empty:
+        if how == 'variety' and j + 1 not in empty:
+            last = stock(F, w, d, z, room, r, last)
+        elif j + 1 not in empty:
             while u < w - .1:
                 if how == 'soft':
                     q = room * r.uniform(.78, .95)
