@@ -21,3 +21,7 @@ And basically, what you appear to be doing is trying to animate mouths in a 3D f
 ### 2026-12-25T19:29:10
 Do you see the code for how dialogue was done prior to our recent upgrades?
 
+### 2026-12-25T19:31:26
+Can you see a way of upgrading our cut-outs to be more in line with our current builds?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

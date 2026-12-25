@@ -24,3 +24,19 @@ On his answer: make it the one way for every film, add it to `guides/satire.md` 
 ## Limits
 - Do not change the film's plan, shots or notes beyond that line; the film's chat (Christmas Preach, chat 3) is working on shots 1, 3 and 5, on `house_look.py` and on arms and hands. The mouth files are yours: `blocks_speech.py`, the mouth in `blocks_face.py`, `mouths.py`, `Actor.lips`.
 - Ask Sam only about the mouths and the acting they carry (one question, one chat).
+
+## Findings (mouths, chat 1, 25 Dec)
+- **Sam, 25 Dec, while it was being built:** "I worry you no longer know what Filmcow is as it was the essential style given at the beginning of the project" / "a flat 2D deadpan style" / "it should be in the house style document that you always consult" (done: guides/satire.md, The look) /
+  "what you appear to be doing is trying to animate mouths in a 3D fashion rather than using 2D dialogue paper cut outs like we did for all of our previous films" / "Do you see the code for how dialogue was done prior to our recent upgrades?" (yes: source/mouths.py, unchanged) /
+  "Can you see a way of upgrading our cut-outs to be more in line with our current builds?" (yes: option 1 below).
+- **What changed:** 23 Dec, the traced heads (blocks_face) got their own mouth (`blocks_speech.Lips`): one mouth stretched all the time and the chin dragged down with it (`blocks_face.jaw`). The old cut-outs were never joined to the new heads.
+- **Measured on the same Milburn takes:** old: 5 to 9 swaps a second between 6 to 10 fixed shapes, each held. New: another shape on 67 to 96% of drawings (about 9 in 10), shut on 0 to 18% of them, round on 3 to 15%.
+- **A second fault under it:** `Lips` was to follow how words SOUND, but knew only words typed in by hand (source/data/sounds.json); any other word ran on its spelling, and most of Christmas Preach's were not in it. Now the whole dictionary is in the project (source/data/cmudict.gz, 124,926 words), used by the new ways only.
+- **Why nobody saw it:** notes/body-kit.md row 13: "NOT yet watched in motion", judged from stills; and the house style said nothing about mouths.
+- **No acting:** each shot had one look, held; nothing but the mouth moved.
+- **FilmCow's own way:** its maker's how-to article is gone and the archive is blocked from here. Wikipedia (Llamas with Hats, citing that article): characters drawn in Flash, lip sync done in Magpie Pro 2, moved in After Effects; Magpie Pro is a tool that gives each frame one of a set of drawn mouths.
+  Their videos were NOT watched here (no video player).
+## Built, all OFF by default (nothing any film uses has changed)
+`MOUTHS=` before any film's command: `fitted+act` = option 1; `cut+act` = option 2; `before` = option 3; `four` = the first film's four mouths; `slide` or nothing = today's. Code: `blocks_speech` (Cuts picks and holds, Beats acts, Before), `blocks_face.Draw.said` (the original cut-outs) and `.fitted` (made again),
+`blocks_people.Actor.acted / beat`, one line in `film_plan.frame`. Look: `notes/learn/mouths/` bench.py (the King saying one real take and his lines 1 and 2), chart.py (every mouth on any face), clip.py.
+- Not done: heads seen from the side and knitted or masked faces still use the jaw (held poses, not cut-outs); Arceus is not in the dictionary.
