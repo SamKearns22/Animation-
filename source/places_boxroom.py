@@ -8,6 +8,7 @@
         go 0.6, edge .25            it was knocked .6 s ago: it rocks, tips over to its left, rolls to the edge of the desk .25 m in front of it and drops (`changes: the can go 0 to 3, from T by T +3, evenly`)
   single bed: ..., colour (the duvet), second (the frame)     unmade; its front is the foot, the pillow at the far end
   cardboard box: ..., open 1                                  a brown box with its tape
+  night behind: at X Z, depth D, left .16                      everything further from the lens than here sinks into the dark, .16 of it left
   screen light: at X Z, depth D, faces left, wide, high, spread .42, down .5, reach 1.4, layer front
         the whole picture goes near-black blue but for ONE hard-edged flat shape, the light thrown from the screen: at X Z, D is the middle of the screen, spread how fast it opens (metres a metre), reach how far it goes
 Photos: references/patriots-2-new/ (bedroom-1, -2, takeaway-1, crushed-can-1, -2, cardboard-boxes-1).
@@ -349,6 +350,14 @@ def cardboard_box(p, img, cam, a, t):
 
 
 # ================================================================================================ the light
+@kind('night behind', params={'left': 'n'}, defaults={'left': .16}, plan=True, band=True, dims=True)
+def night_behind(p, img, cam, a, t):
+    """Whatever is already painted (everything further from the lens than this) sinks into the dark, `left` of it to be seen: the light of a screen falls on who sits at it and his desk, not on the far wall."""
+    A = np.asarray(img).astype(np.float32)
+    A[..., :3] *= a['left']
+    img.paste(Image.fromarray(A.clip(0, 255).astype(np.uint8), img.mode))
+
+
 @kind('screen light', params={'faces': 's', 'wide': 'n', 'high': 'n', 'spread': 'n', 'down': 'n', 'reach': 'n'}, defaults={'faces': 'left', 'wide': .5, 'high': .29, 'spread': .42, 'down': .5, 'reach': 1.4}, plan=True, overall=True)
 def screen_light(p, img, cam, a, t):
     """Night over the whole picture, people too, but for one flat hard-edged shape: the light from a screen. Seen from the side it is a wedge; from the screen itself, a rectangle round whoever sits there."""

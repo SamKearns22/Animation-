@@ -541,6 +541,17 @@ def _behind(a, b, o):
     return votes.pop() if len(votes) == 1 else 0
 
 
+def _dark_between(order):
+    """A `night behind` (a kind with dims=True) sinks what is further from the lens than itself, and nothing nearer: it is laid between the two, whatever the order of pieces that never
+    touch each other came out as (the desk he sat at went dark with the wall: Patriots 2, 25 Dec). order: [('piece', p) or ('actor', draw)] far to near; people always come after it."""
+    for q in [q for q in order if q[0] == 'piece' and q[1].kind.get('dims')]:
+        far = lambda p: p.cam_d(.5 * (p.x0 + p.x1), .5 * (p.d0 + p.d1))                      # noqa: E731
+        back = [o for o in order if o[0] == 'piece' and o is not q and o[1].d0 is not None and (o[1].it['kind'] in _ROOMS or far(o[1]) > far(q[1]))]
+        ids = {id(o[1]) for o in back} | {id(q[1])}
+        order = back + [q] + [o for o in order if id(o[1]) not in ids]
+    return order
+
+
 def turned_order(ps, actors=()):
     """Patriot 5, 28 Nov (Sam: "Why is the prison on stilts", note 17): on an angled camera a piece's plan depth says
     nothing about its distance from the lens, so a hand order in the set file was the only fix. Shared since chat 14:
@@ -709,6 +720,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     else:
         todo += [(a[0], 1, k, ('actor', a[1])) for k, a in enumerate(actors)]
         order = [q[3] for q in sorted(todo, key=lambda q: (-q[0], q[1], q[2]))]
+    order = _dark_between(order)
     cover.view(v, cam)
     order = _kept_back(img, key, cam, order) if feed is None and beyond is None and cover.REC[0] is None else order
     for what, it in order:

@@ -92,3 +92,4 @@ low sky: references/patriots-2-new/dinghy-2.jpg
 sea band: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/lifeboat-crew.jpg
 lifeboat: references/patriots-2-new/lifeboat-crew.jpg; references/patriots-2-new/lifeboat-plan.jpg
 dinghy: references/patriots-2-new/dinghy-1.jpg; references/patriots-2-new/dinghy-2.jpg
+night behind: references/patriots-2-new/bedroom-1.jpg

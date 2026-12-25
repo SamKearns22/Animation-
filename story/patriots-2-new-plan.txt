@@ -104,7 +104,7 @@ view: dinghy
 people: crewb, crewd, dine, dinf, dind, dinc, dina, boy, dinh, dinb, ding, dini, dinj, dink
 rolls: the lifeboat from -9.4 11.9 to -4.5 11.36, from start by start +3.7, slowing
 crewb: at 0.4 10.2, up -0.12, faces us
-camera: view | on dind, boy high 4.5 from "people" over 5.2
+camera: view | on dind, dina high 4.5 from start +1.4 over 5.4
 crewd: at 1.6 10.2, faces us
 crewd hand R: rest
 crewd arms: hang | L out from "rescue" slow
@@ -225,6 +225,7 @@ param nods: at line 5 end +.95
 ## shot doors (through the doors of A&E): to line 5 end +4.5
 view: corridor
 people: patient, paraf, param, nursea, nurseb
+camera: view | on patient high 6.2 from start +0.5 over 2.5
 patient rides: the trolley
 patient looks: up
 patient face: startled clear
