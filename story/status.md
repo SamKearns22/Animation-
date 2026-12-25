@@ -5,17 +5,17 @@
 ## Films
 
 **Dumbsday V2** (notes/dumbsday-v2.md)
-Needs Sam: his notes on the final with the new feet (animations/dumbsday-v2-final2.mp4, sent 24 Dec, the one to post), or "posted".
-Next: once posted: films.json and its saved copy. Any change is redrawn from the branch claude/dumbsday-v2-final, never the main line. The lines below are older: how it was finished is in notes/body-kit.md.
+Needs Sam: Y or N to the animatic with the new beards (animations/dumbsday-v2-beards-animatic1.mp4, 25 Dec). No final without his typed Y. Until then the one to post is still animations/dumbsday-v2-final2.mp4.
+Next: on his Y, the final from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final): `python3 source/dumbsday_v2_flat.py final OUT.mp4`, then finish.py.
 
 ## Jobs under way
 
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
-- **House of Commons** (Sam, 18 Dec): Test scene v6 sent 24 Dec (animations/drafts/commons-scene-animatic-v6.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
+- **House of Commons** (Sam, 18 Dec): Test scene v7 sent 25 Dec (animations/drafts/commons-scene-animatic-v7.mp4): waits for his word, then a script. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
-- **R24. Falling, to the best quality we can**: Sam answered 24 Dec: by weight only, build every kind, thud then still by default. The build is SCHEDULED for 01:51 UK time, 25 Dec, in its own chat (session_01J1JB7ZEVGiJKWXw2rWf5JY); do not open another.
+- **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
-- **A flat head shake for "no"** (Sam's Y, 24 Dec): STARTED 24 Dec, its own chat; do not open it again. notes/head-shake-job.md.
+- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec;
 
 ## Waiting for Sam to say go
 

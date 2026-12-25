@@ -22,7 +22,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blocks_face as BF
 
 mix = lambda a, b, t: tuple(int(round(p + (q - p) * t)) for p, q in zip(a, b))
-SUPER = 3                                # blocks_side's
 K = dict(stubble=.25, long=78, hair=8, gap=3.1, tuft=3.5)      # stubble: how much of the hair's colour a shaved chin has; long: how far a long beard hangs below the chin; hair: how long the short hairs of the cheek's edge are; gap: from one to the next; tuft: the points along the bottom
 
 
@@ -270,7 +269,7 @@ def side(d, sk, N):
     d.tache_ = T, c, z0 if K_ == 'tache' else z
     if K_ == 'tache':                                                 # drawn over the mouth, by side_over
         return
-    per = d.scale * SUPER; t = P['beard'].get('thick', 6)
+    per = d.scale * d.sup; t = P['beard'].get('thick', 6)
     fat = cv2.dilate(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(t * per)) + 1,) * 2))
     open_ = lambda q: np.vstack([[(150, q[0, 1])], q, [(150, 400)]])                       # a piece reaches past the profile and is cut to it
     fq = z(T['full'])
@@ -310,14 +309,14 @@ def side(d, sk, N):
 def outline(d, sk, m, N):
     """The one pen line round the face with its beard, where the beard is."""
     whole = np.maximum(sk, m); line = np.zeros_like(whole); cs, _ = cv2.findContours((whole > 127).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    cv2.drawContours(line, cs, -1, 255, max(1, int(round(d.lw * SUPER))), cv2.LINE_AA)
-    line = np.minimum(line, cv2.dilate(m, np.ones((int(d.lw * SUPER) + 3 | 1,) * 2, np.uint8))); d.paint(line, BF.INK)
+    cv2.drawContours(line, cs, -1, 255, max(1, int(round(d.lw * d.sup))), cv2.LINE_AA)
+    line = np.minimum(line, cv2.dilate(m, np.ones((int(d.lw * d.sup) + 3 | 1,) * 2, np.uint8))); d.paint(line, BF.INK)
     N[(m > 127) | (line > 127)] = BF.BEARD; d.skin = np.maximum(d.skin, cv2.erode(m, np.ones((3, 3), np.uint8)))
 
 
 def side_over(d, sk, N):
     """The moustache from the side: under the mouth in a beard, over it when it stands alone."""
-    T, c, z = d.tache_; alone = kind(d.P) == 'tache'; per = d.scale * SUPER; g = 1.2 if not alone else 1.2 + d.P['beard'].get('thick', 6) * .9
+    T, c, z = d.tache_; alone = kind(d.P) == 'tache'; per = d.scale * d.sup; g = 1.2 if not alone else 1.2 + d.P['beard'].get('thick', 6) * .9
     q = z(T['tache']); n = len(T['tache_line'])
     m = np.minimum(d.mask(np.vstack([[(150, q[0, 1])], q, [(150, q[-1, 1])]])), cv2.dilate(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(g * per) | 1,) * 2)))
     d.paint(m, c['tache'])
@@ -331,11 +330,11 @@ def side_join(d):
     """As front_join, from the side, before the ear is drawn."""
     h = [q for _, q, _ in d.hair if q[:, 1].max() < 125]
     if h and d.bm is not None and alike(d.P):                                        # a sideburn runs on up into short hair: no line across it
-        e = np.ones((int(d.lw * SUPER * 1.6) | 1,) * 2, np.uint8); m = np.zeros_like(d.bm)
+        e = np.ones((int(d.lw * d.sup * 1.6) | 1,) * 2, np.uint8); m = np.zeros_like(d.bm)
         for q in h:
             m = np.maximum(m, d.mask(q, True))
         join = np.minimum(cv2.dilate(m, e), cv2.dilate(d.bm, e)); join = cv2.erode(np.minimum(join, cv2.morphologyEx(np.maximum(m, d.bm), cv2.MORPH_CLOSE, e)), np.ones((3, 3), np.uint8))
-        inner = cv2.erode(cv2.morphologyEx(np.maximum(m, d.bm), cv2.MORPH_CLOSE, e), np.ones((int(d.lw * SUPER * .9) | 1,) * 2, np.uint8))
+        inner = cv2.erode(cv2.morphologyEx(np.maximum(m, d.bm), cv2.MORPH_CLOSE, e), np.ones((int(d.lw * d.sup * .9) | 1,) * 2, np.uint8))
         d.paint(np.minimum(join, inner), d.P['col']['hair'])
 
 

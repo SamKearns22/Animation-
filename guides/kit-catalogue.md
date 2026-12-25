@@ -18,13 +18,13 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Shop or cafe: glass bake cases, counter, till, coffee machines, oven, menu screens, fridge that empties, tables, signs | `source/places_shop.py` | `story/coplifting-places.txt`: copy the plan lines |
 | Cabinet or committee table: table top, curtains, tumbler, name cards, folder | `source/places_tables.py` | any boardroom |
 | Living room set for a TV interview (window, bookcase, certificates, rug, armchairs) | `source/places_parts.py` | `story/disgraced-places.txt` |
-| Box room at night: desk monitor lit or seen from its own side, keyboard and mouse, curry tubs, sauce pots, lager cans (upright, crushed, lying), single bed, cardboard box; a dark room lit by one hard-edged shape of screen light | `source/places_boxroom.py` | `story/patriots-2-new-places.txt` place boxroom |
+| Box room at night: desk monitor lit or seen from its own side, keyboard and mouse, curry tubs, sauce pots, lager cans (upright, crushed, lying), single bed, cardboard box; a dark room lit by one hard-edged shape of screen light ; a can that rocks, tips, rolls and drops off the desk (`changes: ... go`) | `source/places_boxroom.py` | `story/patriots-2-new-places.txt` place boxroom |
 | Hospital and ambulance: trolley somebody lies on, heart monitor with moving traces and leads, drip, ward curtain, gas panel, sink, glove boxes, bin, wall rail, swing doors people are seen through, wall sign; inside of an ambulance and its side | `source/places_medical.py` | same file: places ambulance, corridor, bay |
 | Rough grey sea and its boats, side on: low sky, bands of water with white crests, all-weather lifeboat with bow wave and spray, long inflatable; the boats and all aboard ride one swell | `source/places_sea.py` | same file: places sea, rescue |
 | In a plan: somebody laid on a trolley or aboard a boat, a thing of the set that rolls along, doors that swing | `source/film_plan.py` (`rides:`, `rolls:`, `changes:` in its MAP) | |
 | Shopping-centre Santa's grotto: two floors of lit shops, hut, stage, throne that rocks, trees, presents, fence, ropes | `source/places_grotto.py` | `story/patriot-christmas-places.txt`; draft |
 | Any room as a true box for turned cameras; a plain solid (a shelf, a step) | `source/places_rooms.py` (`plan_room`, `solid`) | |
-| House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; its people: `source/commons_flat.py`, `source/commons_scene.py`, `source/commons_crowd.py`; its checks and practice: `source/hand_jumps.py`, `source/commons_compare.py`, `source/commons_box.py`, `source/commons_pmq.py` |
+| House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; any film names it as a place, full House and twelve cameras with it: `source/places_chamber.py` (`ready: house of commons`); the test scene: `story/commons-plan.txt` |
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
 
@@ -50,6 +50,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Held things:** mug, pint, phone, paper, book, clipboard, microphone, pen, briefcase | `source/blocks_flat.py` | the plan's `holds:` |
 | **Walks and other recorded moves,** feet planted | `source/blocks_moves.py`, `source/blocks_mocap.py` | the plan's `walks:`, `runs:` |
 | **Off their feet and on the move,** seen from the side: run, stumble, lean, kneel, crouch, squat, all fours, sit on the floor, lie on back or front, on the elbows, get up, climb a wall or ladder, pick up, carry light or heavy | `source/blocks_acts.py` | the plan's `does:` |
+| **Topples sideways off a chair,** chair and all, seen from the front, by weight (1.4 s from first lean to floor; he stays down till the cut) | `source/blocks_topple.py` | the plan's `topples: left from TIME`; facing us and sat on a chair only |
+| **Types:** fingers jabbing in step with the words he is saying; the back leaning over the desk; hand to the chest; eyes crossed; one person's hand taken in another's | `source/film_plan.py`, `source/blocks_poses.py`, `source/blocks_face.py` | the plan's `types:`, `leans:`, `arms: R chest`, `looks: crossed`, `hand R: in NAME's L` |
 | **Falls** seen from the side, worked out by weight, a thud on the landing, then dead still: `slip`, `rug_pull`, `face_plant`, `fall_back`, `trip`, `shoved` (from in front), `shoved_on` (from behind), `faint`, `off_chair`, `down_steps`; words after it: `bounce`, `gets up`, `loses glasses`, `drops mug`, `quiet` | `source/blocks_falls.py` | the plan's `does: trip, gets up from TIME`; any build; see them: animations/falls.mp4 |
 | **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, wrestling (falling flat: Falls, above) |
 | **Dances** facing us: step and clap, disco, dad, arms up, jumping, hips, twirl; slow dance and conga side on | `source/blocks_dance.py` | on the beat |
@@ -86,6 +88,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 ## Sound and words
 | what | file | notes |
 |---|---|---|
+| **Made sounds, timed from a plan:** key clicks in step with words, can clink, chair crash, can rolling and dropping, boat engine and idle, wave slap, spray, gull, heart monitor beep, trolley rattle and wheels, swing doors, steps in and away, far chatter, a choke, a gurgle | `source/patriots_2_new_sound.py` | each is a function to copy; run it again whenever the plan's times move |
 | Sam's recordings: checked, cleaned, softened; the moment each word is said | `source/voices.py`, `source/takes.py`, `source/audiokit.py`, `source/words.py` | `python3 source/words.py hear TAKE.m4a` |
 | Subtitles, swears, Hook Text, one loudness, the finishing step | `source/subtitles.py`, `source/swearcheck.py`, `source/hook_text.py`, `source/loudness.py`, `source/finish.py` | |
 | The sign-off and its follow lines, only when asked | `source/signoff.py`, `source/follow_line.py` | |
@@ -122,7 +125,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | the OLD solid people: Moves written as lines | `source/acting.py`, `source/perform.py`, `source/filmkit.py` |
 | the OLD solid people: Cast sheets, tests of a head moving | `source/castsheet.py`, `source/headtest.py`, `source/sheet.py`, `source/handcheck.py` |
 | the OLD solid people: Everyone breathes and blinks; 3D sets' places read for clipping | `source/alive.py`, `source/placed.py` |
-| the OLD solid people: The House of Commons's own people | `source/commons_cast.py`, `source/burnham.py` |
+| the OLD solid people: Burnham | `source/burnham.py` |
 
 ## Things in finished films (for reference: draw them new, flat, in the kit)
 Their code left the project on 24 Dec; its history keeps it: `git fetch -q --depth 1 origin aced89d84addd95bcaa37dcdb91668bd2175232a && git show aced89d8:store/source/NAME.py`. A finished film is drawn again only from its saved copy

@@ -1,0 +1,10 @@
+The solid room: patriots-2-new 0.00-64.25 s, 258 frames at 12 a second
+  THROUGH: RAN on 246 frames of 258
+  SEEN: RAN on 246 frames of 258
+  OWN: RAN on 246 frames of 258
+  THROUGH, left out: the dinghy, the lifeboat, the trolley (not box-shaped as drawn, or deeper than 1.6 m: only who is in front is judged there)
+  8.75-8.75 s  THROUGH  patriot forearmR into the near can's level panel at 0.89 m by 3 cm (worst at 8.75 s)  [world-01.jpg]
+  8.75-8.75 s  THROUGH  patriot handR into the near can's level panel at 0.89 m by 3 cm (worst at 8.75 s)  [world-02.jpg]
+  43.75-44.00 s  THROUGH  param armL into the doors's panel 0.97 m wide, 0.01-2.11 m up by 5 cm (worst at 43.75 s)  [world-03.jpg]
+  43.75-43.75 s  THROUGH  param forearmL into the doors's panel 0.97 m wide, 0.01-2.11 m up by 4 cm (worst at 43.75 s)  [world-04.jpg]
+  59.00-59.00 s  THROUGH  doctor thighL into nursea's handL by 6 cm (worst at 59.00 s)  [world-05.jpg]

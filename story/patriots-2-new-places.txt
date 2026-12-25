@@ -13,16 +13,17 @@ single bed: at -0.6 0, depth 1.69, faces right, colour duvet, seed 1 (the bed)
 cardboard box: at -1.3 0, depth 0.24, turn 8, open 1, seed 1 (the open box)
 desk: at 0.82 0, depth 0.95, faces right, wide 1.3, deep 0.62, colour wood (the desk)
 computer monitor: at 0.98 0.74, depth 0.95, faces left, lens 1 (the computer)
-keyboard: at 0.66 0.74, depth 0.95, faces left (the keyboard)
+keyboard: at 0.60 0.74, depth 0.95, faces left (the keyboard)
 curry tub: at 0.92 0.74, depth 0.5, faces left, turn 14, style foil, lid askew, stack 2, seed 1 (the foil tubs)
-curry tub: at 0.68 0.74, depth 0.42, faces left, turn -20, style plastic, high 0.06, seed 3 (the plastic tub)
+curry tub: at 0.68 0.74, depth 0.37, faces left, turn -20, style plastic, high 0.06, seed 3 (the plastic tub)
 sauce pot: at 0.94 0.74, depth 0.74, seed 2 (the sauce pot)
 lager can: at 0.76 0.74, depth 0.63, faces left, state upright, seed 1 (the near can)
 lager can: at 0.7 0.74, depth 1.42, faces left, state upright, seed 2 (the far can)
 lager can: at 0.86 0.74, depth 1.2, faces left, turn 40, state crushed, seed 3 (the crushed can)
 lager can: at 0.9 0.74, depth 1.3, faces left, turn 10, state lying, seed 4 (the can on its side)
 curry tub: at 0.94 0.74, depth 1.47, faces left, turn 60, style foil, seed 5 (the last tub)
-screen light: at 0.96 1.02, depth 0.95, faces left, spread 0.46, down 0.42, reach 2.7, layer front (the light of the screen)
+night behind: at 0.1 0, depth 1.55, left 0.16 (the dark behind him)
+screen light: at 0.96 0.945, depth 0.95, faces left, wide 1.2, high 0.45, spread 0.46, down 0.42, reach 2.7, layer front (the light of the screen)
 
 ## view: room-side (side on, him facing right to the screen)
 camera: up 1.32, horizon 760, lens 1650, at 0.12 -2.35, facing 0
@@ -46,17 +47,17 @@ camera: up 1.3, horizon 900, lens 1250, at 0 -2.2, facing 0
 people: patient 3
 
 # place: corridor
-colours: wall 226 224 212 | floor 150 160 162 | trim 96 142 150
+colours: wall 226 224 212 | floor 150 160 162 | trim 96 142 150 | mattress 214 106 48
 
 ## plan (the way in from the ambulances: double doors under the A&E sign)
 dressed room: x -1.55 to 1.55, z 0 to 2.75, depth 0 to 6, style institution, wall wall, floor floor, trim trim (the corridor)
-swing doors: at 0 0, depth 6, wide 1.84 (the doors)
+swing doors: at 0 0, depth 6, wide 1.98 (the doors)
 wall sign: at 0 2.26, depth 6, wide 1.05, high 0.4, words A&E (the A&E sign)
 wall board: at -1.55 1.1, depth 4.6, faces right, wide 1.0, high 0.75, shows notices, seed 6 (the noticeboard)
 wall sign: at 1.55 1.75, depth 4.4, faces left, wide 0.95, high 0.26, words RECEPTION, colour 44 92 150 (the reception sign)
 clinical bin: at 1.32 0, depth 5.6, faces left (the bin)
 wall rail: at 1.55 0.86, depth 3, faces left, wide 5.6, high 0.12 (the right rail)
-trolley: at 0 0, depth 7.6, faces us, back 58, rails both, second 176 204 196 (the trolley)
+trolley: at 0 0, depth 7.6, faces us, back 58, rails both, colour mattress, second 176 204 196 (the trolley)
 
 ## view: corridor (straight at the doors)
 camera: up 1.5, horizon 800, lens 1350, at 0 0, facing 0
@@ -71,7 +72,7 @@ wall rail: at 0 1.16, depth 3.9, wide 4.2, high 0.05, deep 0.01, colour trim (th
 gas panel: at -1.5 1.3, depth 3.9 (the gas panel)
 glove boxes: at 1.02 1.32, depth 3.9 (the glove boxes)
 ward sink: at 1.62 0, depth 3.9 (the sink)
-clinical bin: at 1.0 0, depth 3.62 (the yellow bin)
+clinical bin: at -1.75 0, depth 3.62 (the yellow bin)
 ward curtain: at -0.3 0.2, depth 3.55, wide 1.3, high 2.1, colour curtain, seed 2 (the curtain)
 patient monitor: at -1.2 0, depth 1.95, rate 88 (the monitor)
 drip stand: at -1.1 0, depth 3.0 (the drip stand)
@@ -110,9 +111,9 @@ low sky: x -200 to 200, z 0 to 60, depth 300 (the sky)
 sea band: x -60 to 60, z -9 to 0, depth 60, rough 1.5, colour far, crests 0.6, seed 1 (the far water)
 sea band: x -30 to 30, z -7 to 0, depth 28, rough 1.1, colour far / mid 0.5, seed 2 (the water behind)
 sea band: x -18 to 18, z -5 to 0, depth 16, rough 0.8, colour mid, seed 3 (the water beyond the boats)
-lifeboat: at -3.2 0, depth 11.6 (the lifeboat)
+lifeboat: at -3.2 0, depth 11.6, lively 0.22 (the lifeboat)
 sea band: x -13 to 13, z -4 to -0.05, depth 9.1, up 0.1, rough 0.4, colour near, crests 0.6, seed 4 (the water between them)
-dinghy: at 0.2 0, depth 8, bow right (the dinghy)
+dinghy: at 0.2 0, depth 8, bow right, lively 0.28 (the dinghy)
 sea band: x -10 to 10, z -3 to -0.05, depth 6.95, up 0.2, rough 0.45, colour front, crests 0.8, seed 6 (the near water)
 sea band: x -8 to 8, z -3 to 0, depth 5.4, rough 0.6, colour last, crests 1.2, seed 5 (the nearest water)
 
