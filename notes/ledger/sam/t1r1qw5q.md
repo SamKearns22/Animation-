@@ -14,3 +14,7 @@ Which is a flat 2D deadpan style
 Well it should be in the house style document that you always consult.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-25T19:26:57
+And basically, what you appear to be doing is trying to animate mouths in a 3D fashion rather than using 2D dialogue paper cut outs like we did for all of our previous films
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
