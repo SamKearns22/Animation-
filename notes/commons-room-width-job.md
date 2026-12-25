@@ -23,10 +23,11 @@
 No new check or kit test. Bench rise (.30 m a row) looks steep beside the picture (nearer .2): look, and say so to Sam, but change it only if the narrowed room clearly shows it wrong. Aim under 3% of a week.
 
 ## Where things stand
-- **Built (25 Dec), v8 sent to Sam: animations/drafts/commons-scene-animatic-v8.mp4, sheet animations/commons-room-width-v7-v8.jpg. Waits for his word.**
+- **Built (25 Dec), v8 sent to Sam: animations/drafts/commons-scene-animatic-v8.mp4, sheet animations/commons-room-width-v7-v8.jpg. Sam, 25 Dec: "Yes it's a lot better."**
 - Room (`commons_set.SPEC`): bench to bench 3.96 m, red lines 3.12 apart, Table 2.24 wide, rows .994 deep, the boxes their own size and as far in from the Table's edge as before. People, box marks, own seats, the group at the Bar (their old marks ran into the narrower benches): moved in with it.
 - Cameras: 1, 2, 5 as they were. 3, 4, 6, 7, 9, 11, 12 turned and their lens set so the person is the same size in the same place.
 - **Cameras 8 and 10 moved, against step 4 of this page:** left where they stood, the nearer bench came between them and the speaker (10: Healey over half the PM's face; 8: two MPs in front of Badenoch). Each went in .37 m with its bench; the pictures are framed as v7's.
 - One new rule in the place (`places_chamber.Shot`): on the bench under a camera's own lens, somebody of whom only the top of a huge head would show at the picture's foot is not drawn (it happened on cameras 3 and 4 as the benches came nearer).
 - The bench rise (.30 m a row): looked at beside the real picture; a little steep, not clearly wrong, left.
 - The beards and moustaches differ from v7: that is the beards job's new drawing, not this one.
+- **Sam, 25 Dec: "And is the central table the right size for the room?"** Measured, nothing changed yet; asked him Y/N to shorten it. Width right (benches' gap to the Table's foot 1.91 on the picture, 1.98 ours). Length too long: its top, door end to the clerks' desk, is .90 to 1.02 of its width on the real picture (still end-164700, lens 480 to 600), ours 1.17 (2.62 / 2.24); it was solved at the old guessed scale and not narrowed with the floor. True: `table_l` 4.56 x .843 = 3.84, `clerk_l` 1.94 x .843 = 1.64; the door end, boxes and marks stay. `chair_z` 7.4 was solved at the same scale: measure it in the same job. No published size of the Table found. Its height (two thirds of life) is on purpose (chat 15).
