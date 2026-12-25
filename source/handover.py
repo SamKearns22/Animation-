@@ -360,6 +360,10 @@ def start_card(notes_path, packs=None, idx=None):
     text = open(notes_path, encoding='utf-8').read()
     read, forc = _stand_line(text, 'Read'), _stand_line(text, 'For Claude')
     out = []
+    asked = _stand_line(text, 'Needs Sam')
+    if asked:                                        # Sam, 25 Dec: three chats had asked him the same question
+        out.append("ONE QUESTION, ONE CHAT: the film's main chat already has these with Sam. Unless you ARE that chat, never ask or repeat them, nor any other "
+                   'question about the film: put it in your own page under "For the film". -> ' + asked)
     packs = packs or os.path.join(ROOT, 'guides', 'job-packs.md')
     if read and os.path.exists(packs):
         for head, body in _sections(open(packs, encoding='utf-8').read()).items():
