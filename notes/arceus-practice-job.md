@@ -14,7 +14,25 @@ Sam's Y, 25 Dec, to: "Practise the hardest part first? This is a rough grey clip
 This chat's own: a new creature file, a new effects file for the magic and the hole, the rope pull in `source/blocks_acts.py` and its word in `source/film_plan.py`, this page, its own catalogue rows. Not this chat's: `notes/christmas-preach.md`, the beat sheet, `story/christmas-preach-*`, faces, clothes, places. Merge the main line before each push; push small and often. What the film needs to know goes under "For the film" here.
 
 ## For the film
-(how to call each thing, its real sizes, what it cannot do)
+The clip: `animations/arceus-practice.mp4`; its code, the pattern to copy: `notes/learn/arceus/clip.py` (`strip`, `crops`, `still`, or OUT.mp4). All of it draws on one `blocks_flat.Sheet` in metres.
+
+**Arceus, `source/arceus.py`** (the drawing's MAP lists every word). `draw(S, pose(x=, y=, pitch=, neck=, head=, jaw=, turn=, nf=, ff=, nh=, fh=), over)`.
+- 3.2 m to the crest's tip, standing; about 2.3 m long. Rearing (pitch 47) it is hardly taller, because the crest sweeps back: for more height raise `neck`.
+- A planted hoof keeps one `('on', x, 0)`; measured in the clip, none moved by a millimetre. `arceus.LATE` says when a hoof is asked for a place its leg cannot reach.
+- `turn` 1 to -1 is the look back over its shoulder: side, narrowed, one drawing straight at us, narrowed, side. Fine at normal speed; never hold it at 0 and never close up.
+- Side on only: no three-quarter, no front, no back of the body.
+
+**The rope pull, `source/blocks_haul.py`.** `haul(who, knot, x, floor=, size=, spare=, heave=, calm=, push=, until=)`: `knot` is where the rope is tied, 24 a second (`arceus.spots(p)['neck' | 'wheel_low' | 'wheel_back' | 'wheel_top']`); the man's lean, skids and stumbles come out of it. `draw(S, h, i)`, `marks`, `spray`. `arceus.noose` and `hitch` draw the loops, through `over`. 
+- `calm`: the second they stop pulling (when it floats), or they fight a floating animal. `push`: the hole's suction on those left.
+- Plan word (from a cut, tried in a real plan): `A does: haul`, `A does: haul, gives way` (rope runs out of the picture). Tied to Arceus: call `haul()` from the film's `extra()`; the plan has no word for that yet.
+- Someone tied to the left of him is drawn over his raised forelegs: right, as they stand nearer us.
+
+**The magic, `source/cosmic.py`.** `night`, `star`, `circle`, `hole`, `snap`, `loose`, `drawn_in` (the way in, whole), `hanging` + `spin` (a person streaming from the rope, then turned and shrunk). In the clip the hole is .62 m from middle to edge and stands 4.6 m up; the person is in the air about 2.2 s.
+- Whole, spinning and shrinking, as Sam answered (25 Dec).
+- Light trousers or an outline of light on whoever goes in: dark clothes vanish against the black (a footman's dark uniform needs thinking about).
+
+**Learned:** three ropes and a 3.2 m animal need a picture about 5.7 m wide in 9:16, so people come out about 330 dots tall of 1920; the King near us at one side must not cover a rope.
+**Not done:** no fall on to the belly when yanked (they skid or stagger, never fall); nobody's face acts; the ropes do not lie over or behind the legs when they fall on the ground, they lie in front.
 
 ## Not in it
 The King, Highgrove, the servants' clothes, sound. No checks or critique on a practice clip (rulebook, "Practice clips are sent as made"), but every new drawing is looked at, phone size then full size, before it moves.
@@ -24,3 +42,4 @@ Send Sam the clip in the chat with one line on what worked and what did not; add
 
 ## Where it stands
 - 25 Dec: opened by the film's planning chat; its chat: session_01J1JB7WrmzjX1gA5r1DPKxs.
+- 25 Dec: built and rendered; waiting for Sam's notes in this practice chat. The three pieces are on the main line.

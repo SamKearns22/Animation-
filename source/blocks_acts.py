@@ -4,6 +4,7 @@
   still poses ................... crouch, squat, kneel, kneel2 (both knees), sit_floor, fours, lie_back, lie_trolley (half sat up; the plan's `rides`), lie_front, prop (on the elbows), lean_wall, lean_table
   moves ......................... run, kneel_down, crouch_down, lie_down, get_up (off the front), rise (off the back), stumble, climb_wall, ladder, pick_up, carry, carry_heavy
   falls ......................... blocks_falls: slip, trip, faint, shoved, off_chair, down_steps ... ACTS knows them by their words
+  a rope pull ................... blocks_haul: `haul`, or `haul, gives way` (it comes loose and he goes back over his heels); against a moving animal or car: blocks_haul.haul()
   Q(who) ........................ the measures of one build, and its key poses: Q.key(hip, spine, head, feet, hands). A key says where hip, ankles and hands ARE (metres on the floor), so a
                                   knee, sole or palm stays where it is put, on a heavy man, an older one or a child alike
   play(q, keys) ................. [(seconds, key, ease)] into frames: the places are eased, then the limbs are bent to reach them in every picture (nothing slides)
@@ -654,6 +655,9 @@ class _Acts(dict):
     """The acts by name; a fall (blocks_falls) by its words: 'trip', 'slip, bounce and gets up'."""
 
     def _fall(self, name):
+        if name.split(',')[0].split()[:1] == ['haul']:                   # a rope pull: blocks_haul ('haul', 'haul, gives way')
+            import blocks_haul as BH
+            return lambda who: BH.act(who, name)
         import blocks_falls as BF
         return BF.words(name) and (lambda who: BF.fall(name, who))
 

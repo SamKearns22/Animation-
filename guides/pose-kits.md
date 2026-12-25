@@ -12,6 +12,7 @@ falling flat | no | falls, fell, fallen, collapse, knocked out, thrown | a whole
 lying from above, curled up | no | from above, curled, foetal, coffin, stretcher | the body flat on the floor seen from a high camera | one or two chats
 moves seen from the front or behind | no | runs at us, crawls towards, climbs away | kneeling, crouching, climbing and carrying from the front and behind | one chat
 swords, sticks and guns | no | sword, stick, bat, axe, gun, pistol, rifle | a held thing swung or aimed, both hands on it | one or two chats
+pulling a rope | clip sent 25 Dec | rope, haul, tug, tow | done: source/blocks_haul.py, waiting for Sam's notes | -
 wrestling, holding on | no | wrestle, grapple, drag, headlock, restrain | two bodies gripping each other through a move | two chats
 leaning or climbing out of a vehicle | no | lean out, leans out, leaning out, climbs out, out of the window, hangs out, gets out of the car | the body through the frame, hands on the sill, the car moving under him | two or three chats
 in a moving car | no | passenger seat, back seat, swerve | everyone leaning with the turn, seen through glass | one chat
