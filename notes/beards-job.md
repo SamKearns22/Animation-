@@ -14,6 +14,7 @@ Same tool for front and side, for every person; no film's own code. Aim under 3%
 - How: every piece is worked out once as (angle round the face, height), placed by the front and the side view alike. One flat beard colour; no pen line on the cheek, it ends in short curved hairs; the moustache a darker piece of its own that follows the mouth's corners; a few long strands; a slightly uneven bottom edge with the usual outline; a sideburn runs into short hair of the same colour. Looked at: rest, talking, smiling, both ways round.
 - **25 Dec, 2am: the other kinds are drawn** (`beard=dict(kind=...)`: stubble, tache, goatee, long; sheet `animations/drafts/beards-other-kinds.jpg`, made by `python3 source/blocks_beard.py OUT.jpg`), waiting for Sam's Y. Looked at talking, tilting and nodding. Mackie and the ferryman have their kind in their traces (Mackie is wanted in the Dumbsday animatic Sam asked for).
 - **After his Y:** in `blocks_people._head` give the people file's words their kinds: `beard: stubble` -> stubble (a clean face is drawn today), `goatee` -> goatee (a full one today), `moustache` -> moustache, `santa` -> long; and take their "cannot" lines out. blocks_folk.BEARD has the rows. Then this job is done.
+- **From the Commons chat, 25 Dec:** a moustache side on was drawn as a chin beard; mended in `blocks_side._beard` (its own short round-ended shape, goes with the mouth's corner). A repair in today's plain look, not the new hair look: that comes with the Y above.
 
 | Sam's words, 24 Dec (while it was being built) | cause | now |
 |---|---|---|
