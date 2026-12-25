@@ -30,7 +30,7 @@ from blocks_body import INK, SG, YS, dk, rad
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
 TIP = .17                                                       # we look very slightly down: what is nearer sits a touch lower
 FAR = 1.                                                        # the far arm and leg: the same flat colour (no darker side: Sam, 14 Nov)
-SEAM_SIDE = .190
+SEAM_SIDE = .190                                                # the same from the side
 SEAM = .255                                                     # how far below the shoulder's point a hanging sleeve's inner line stops, metres
 JOINT = (.165, .235), (1.15, 1.04)                                                  # front and back, the shoulder joint's distance from the spine beside the solid body's: narrow people gain most, broad ones hardly (or their heads look tiny: Sam, 23 Dec)
 CHEST = .73                                                     # how wide the chest is beside the shoulders, sleeves and all: the arms hang OUTSIDE it (nine cartoon suits and a real one: .67 to .80; ours was .92 to 1.0, so the joint sat inside the chest)

@@ -31,4 +31,12 @@ In this job's own chat: one picture of the King before and after beside the refe
 Yours: `source/blocks_flat.py`, `source/blocks_poses.py`, `source/blocks_wear.py`, `source/blocks_uniforms.py`, `references/shoulders/`, `references/hands/`, this page. Not yours: the film's plan, places and notes, but for redrawing at the end. `claude/dumbsday-v2-final` changes `blocks_flat.py` and is not on the main line: look at it first. Merge the main line before each push; push small and often.
 
 ## Where it stands
-- 25 Dec: opened by the film's chat 2.
+- **25 Dec, chat 1 (session_01J1JB7ZtHNa1TniHi39PWya): steps 1 to 6 done; WAITS FOR SAM.** Sent: `animations/shoulders-1-before-now.jpg`, `shoulders-2-people.jpg`, `shoulders-3-pointing.jpg`. Asked: 1 the bodies, Y or notes; 2 which pointing hand, 1 (straight at us) or 2 (off to one side).
+- **Why the earlier fixes failed, measured:** the shoulder joint sat INSIDE the chest (King: 17 cm out, chest 21 cm), so the sleeve had to start on the chest and the arm had to splay to clear the body. Moving the line could not cure it. The film chat's reading was right.
+- **Mended in the tool for everybody** (`source/blocks_flat.py`): `JOINT`, `CHEST` (`_trim`), `LEAN` and `_easy` (`_flow`), `_slope_line` and `_shoulder`, `SEAM` and `_armhole`, `_sliver` (a thread of background between arm and coat is cloth), `SET_BACK` (side on). Resting arms in `blocks_body.frame`, the feet in `blocks_poses.stand`, a lifted arm takes the shoulder up (`lay`), hands held out keep the elbow at the side (`out`, `shrug`). Jackets 2.5 cm shorter. An overcoat's pocket the arm would nearly hide is left off.
+- **The pointing hand:** `blocks_poses.point_hand`, `point_at_us`, `ACCUSE`. Tried and dropped: a thumb up beside the fingertip (an "OK" sign), one finger straight up (rude).
+- **Looked at:** eight people in four views; the seven, Thor, Harry, Ron, The Patriot; folded, hips, clasped, behind, thinking, chin, mug, bag, shrug, raise, wave, pocket, sitting (side and front), the walk (front and side); the film's six shots. fights, dances and all seven kinds of crowd. **Not looked at:** falls, lying down, and Dumbsday's heroes (redrawn only from their own branch).
+- **Look with:** `notes/learn/shoulders/stand.py OUT.jpg K:front M:right:hips ...` (who:view:arms), `pictures.py`.
+- `python3 source/kittests.py`: knee_one_shape fails, and fails the same on the code from before this job (the retired solid body); nothing done.
+- **On his Y:** set `ACCUSE` to his pick, then the page's "On his Y" above.
+- **For the film:** the slack rope in shot 5 now ends beside the King's hand, so he seems to hold it: look when it is redrawn. Shot 4: the hand sits higher, clear of the subtitle.

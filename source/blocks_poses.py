@@ -445,7 +445,7 @@ def _skin(G):
     return B.face_of(G['s']).P['col']['skin']
 
 
-ACCUSE = 1                                                       # how 'accuse' is drawn until a film says otherwise (F['accuse_as']): 1 straight out at us, 2 the finger up along the forearm
+ACCUSE = 1                                                       # how 'accuse' is drawn until a film says otherwise (F['accuse_as']): 1 straight out at us, 3 aimed off to one side of us (2, the finger straight up, looks like a rude gesture beside an angry face: not for use)
 
 
 def point_hand(S, H, d, R, sk, up=None):
