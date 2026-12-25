@@ -30,3 +30,10 @@ Yours: `source/blocks_flat.py`, `source/blocks_face.py`, `source/blocks_side.py`
   - `kittests.py knee_one_shape` fails, and fails the same on the main line without this work: the old solid figures' knee.
   - If Sam passes it: change "Three-quarter: never" in guides/kit-catalogue.md and rule 38.
   - Beards branch `claude/dumbsday-v2-beards`: looked at first; its beard work reached the main line another way, the rest is older code and that film's own video. Not merged.
+- 25 Dec, Sam on the picture: "Face shapes are a bit weird and narrowed, possibly a problem with the 3/4 kit." NOT PASSED; being mended in the tool (blocks_face._inward).
+  - His words while it was mended: "the faces immediately look less accurate when turned at 3/4 but really good from front and side. It must be a measurement issue." Then, of a half-mended state: "Still not quite accurate but better."
+  - **Why:** the slide was set by eye. Measured, the eyes had gone about 20 degrees round, the nose and chin about 15, the far cheek hardly at all, and heads came out 5 to 17% narrower than from the front (they should be wider: a head is deeper than wide).
+  - **Mended in the tool:** `blocks_face._measured`: every part goes where that person's own front width and depth (face points, side drawing) put it, all at ONE angle (`TURNED`, 27 degrees). Crown as round as their own front drawing (`_crown`), ear and back of the head from their measures. No numbers for one person.
+  - Checked: 24 front, side and back drawings the same dot for dot; the poses, both ways, and The Patriot, Harry, Thor, Burnham, Badenoch, Farage looked at. New picture: `notes/learn/turned-in/turned-in-3.jpg`; waiting for his yes.
+  - For the shoulders job (it changed turned-in bodies after this page was written; not touched here): turned to the right, the cashier's far sleeve now lies over half of her name badge; the yellow coat has a broken bit of line at the far armpit.
+- 25 Dec, Sam on turned-in-3.jpg: "They are much better." Taken as a pass, and told him so; catalogue and rule 38 changed. **JOB CLOSED.** Left for the shoulders job: the two clothes faults above.

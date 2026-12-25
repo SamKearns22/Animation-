@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MAP  blocks_flat: the body kit's people as FLAT DRAWINGS (Sam, 23 Dec: "the kits need to be built according to the 2D nature of the house style").
 
-A person is three drawings, front, side and back (rule 38; no three-quarter). Limbs are flat shapes jointed in the picture. The solid body of
+A person is four drawings, front, side, back and turned a little towards us (rule 38). Limbs are flat shapes jointed in the picture. The solid body of
 blocks_body is never drawn: it only says how long the bones are, when things move, where the weight is and where a planted foot stands.
 
   plan(who, F, cam) .... which drawing each picture uses, and the one square-on turn held for as long as that drawing is (so a planted foot stays)
