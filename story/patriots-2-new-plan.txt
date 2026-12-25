@@ -18,7 +18,7 @@ sound: p2n-slap-2.wav | at "courage" -0.03
 sound: p2n-spray.wav | at "courage"
 sound: p2n-idle.wav | at line 3 -0.1
 sound: p2n-slap-3.wav | at line 3 -0.05
-sound: p2n-gull.wav | at "called" -0.2
+sound: p2n-gull.wav | at "so-called" -0.2
 sound: p2n-keys-screen.wav | at line 4
 sound: p2n-choke.wav | at line 4 end
 sound: p2n-crash.wav | at line 4 end +2.66
@@ -103,7 +103,7 @@ crewb nods: at "what they"
 view: dinghy
 people: crewb, crewd, dine, dinf, dind, dinc, dina, boy, dinh, dinb, ding, dini, dinj, dink
 rolls: the lifeboat from -9.4 11.9 to -4.5 11.36, from start by start +3.7, slowing
-crewb: at 0.4 10.2, faces us
+crewb: at 0.4 10.2, up -0.12, faces us
 camera: view | on dind, boy high 4.5 from "people" over 5.2
 crewd: at 1.6 10.2, faces us
 crewd hand R: rest
@@ -112,7 +112,7 @@ crewb rides: the lifeboat
 crewd rides: the lifeboat
 dine: at -2.75 8.72, faces us
 dinf: at -1.9 8.72, faces us
-dind: at -1.05 8.72, faces us
+dind: at -0.94 8.72, up 0.13, faces us
 dinc: at -0.25 8.72, faces us
 dina: at 0.55 8.72, faces us
 boy: at 1.15 8.72, faces us
@@ -150,9 +150,9 @@ crewb looks: dind
 crewd face: pleading clear | sincere clear from "rescue"
 crewd looks: dina | dine from "people" | dina from "rescue"
 crewb hand R: rest
-crewb hand L: to 0.26 0.76 from "called" over .8
-dind sits: 0.46 | stands from "called"
-dind hand L: in crewb's L from "you go" over .6
+crewb hand L: to 0.26 0.82 from "so-called" over .8
+dind sits: 0.46 | stands from "so-called"
+dind hand L: in crewb's L from "you go" +.2 over .6
 dind looks: down | crewb from "consider"
 dind face: sad clear | hopeful big from "rescue"
 dine arms: R raise from "consider" slow | hang from "you go" slow
@@ -170,7 +170,7 @@ dina face: sad clear
 boy looks: down | crewd from "some"
 boy face: pleading clear
 boy arms: clasped
-dinh looks: up | crewd from "so"
+dinh looks: up | crewd from "so-called"
 dinh face: pleading clear
 dinh arms: folded
 dinb holds: R bailer
@@ -228,16 +228,16 @@ people: patient, paraf, param, nursea, nurseb
 patient rides: the trolley
 patient looks: up
 patient face: startled clear
-rolls: the trolley from 0 8.1 to 0 3.3, from start by start +3
+rolls: the trolley from 0 8.1 to 0 3.9, from start by start +3
 changes: the doors swing 0 0 to 86 84, from start by start +0.6
 paraf: at -0.70 7.7, faces us
 param: at 0.70 7.7, faces us
 nursea: at -0.72 8.9, faces us
-nurseb: at 0.72 8.9, faces us
-paraf walks: from -0.70 7.7 to -0.70 2.9, from start by start +3
-param walks: from 0.70 7.7 to 0.70 2.9, from start by start +3
-nursea walks: from -0.72 8.9 to -0.72 4.1, from start by start +3
-nurseb walks: from 0.72 8.9 to 0.72 4.1, from start by start +3
+nurseb: at 0.72 9.5, faces us
+paraf walks: from -0.70 7.7 to -0.70 3.7, from start by start +3
+param walks: from 0.70 7.7 to 0.70 3.7, from start by start +3
+nursea walks: from -0.72 8.9 to -0.72 4.9, from start by start +3
+nurseb walks: from 0.72 9.5 to 0.72 5.5, from start by start +3
 paraf arms: L desk R hang
 param arms: R desk L hang
 nursea arms: L desk

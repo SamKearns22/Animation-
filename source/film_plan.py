@@ -229,7 +229,13 @@ def closed(v, most, path):
         now += [now[-1] + len(q) / n - 1e-4, now[-1] + len(q) / n]
     at = lambda t: float(np.interp(t, was, now[:len(was)]))                                    # noqa: E731
     words, off = [[] for _ in S], lambda q, s: max(0., s[0] - q, q - s[1])                      # noqa: E731
-    for w in W.times(path):                                                                    # a heard word's time is up to .4 s out beside a silence: each stretch of talk has its own words, spread from its start to its end
+    heard = []
+    for x, y, w in W.times(path):                                                              # ('so', '-called') is one word
+        if w.startswith('-') and heard:
+            heard[-1] = (heard[-1][0], y, heard[-1][2] + w)
+        else:
+            heard.append((x, y, w))
+    for w in heard:                                                                    # a heard word's time is up to .4 s out beside a silence: each stretch of talk has its own words, spread from its start to its end
         words[min(range(len(S)), key=lambda i: off((w[0] + w[1]) / 2, S[i]))].append(w)
     said = []
     for (a, b), ws in zip(S, words):
@@ -336,6 +342,7 @@ class Film:
     def __init__(self, name, plan=None, people=None, places=None):
         """plan, people, places: the texts themselves (tests); None: the film's files in story/."""
         import mouths
+        import words as HW
         self.name = name
         read = lambda kind: open(os.path.join(ROOT, 'story', f'{name}-{kind}.txt'), encoding='utf-8').read()          # noqa: E731
         self.text = read('plan') if plan is None else plan
@@ -353,7 +360,7 @@ class Film:
         self._time_shots()
         self.lines = [dict(who=q['who'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
                            _dur=q['end'] - q['start'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {})) for q in self.D['lines']]
-        self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in mouths.track(q['text'], q['_stretches'])] for w in self.cast}
+        self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in (HW.track(q['_said']) if q.get('_said') else mouths.track(q['text'], q['_stretches']))] for w in self.cast}
         self._tracks()
 
     # -------------------------------------------------------- times

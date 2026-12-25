@@ -99,7 +99,7 @@ def engine(s, f=27., bright=1., seed=1):
     for k, g in ((1., 1.), (1.031, .8)):
         w = f * k * (1 + .012 * np.interp(t, np.arange(0, s + 1, .5), r.normal(0, 1, len(np.arange(0, s + 1, .5)))))
         ph = 2 * np.pi * np.cumsum(w) / SR
-        o += g * sum(a * np.sin(h * ph + p) for h, a, p in ((1, .55, 0), (2, 1., .7), (3, .7, 2.), (4, .55, .3), (6, .34, 1.), (8, .2, 2.4), (11, .10 * bright, .9), (14, .07 * bright, 4.)))
+        o += g * sum(a * np.sin(h * ph + p) for h, a, p in ((1, .2, 0), (2, .5, .7), (3, .6, 2.), (4, .7, .3), (6, .5, 1.), (8, .2, 2.4), (11, .10 * bright, .9), (14, .07 * bright, 4.)))
     return low(o, 700) * .3 * np.minimum(1, t / .05) * np.minimum(1, (s - t) / .25)
 
 
@@ -221,10 +221,11 @@ def main():
     for n in ('choke', 'gurgle'):
         v = FP.closed(MA.line(f'patriots2-protester-{n}'), .4, os.path.join(HERE, 'audio', f'patriots2-protester-{n}.m4a'))[0]
         out[n] = (v, float(np.abs(v).max()))
-    out.update({'engine': (engine(long('boat', 'crew'), 29.), .22), 'idle': (engine(long('dinghy'), 17., .5, 2), .13), 'slap-1': (slap(3, 1.), .42), 'slap-2': (slap(21, .8), .34), 'slap-3': (slap(33, .7), .30), 'spray': (spray(), .22),
+    out.update({'engine': (engine(long('boat', 'crew'), 29.), .10), 'idle': (engine(long('dinghy'), 17., .5, 2), .08), 'slap-1': (slap(3, 1.), .28), 'slap-2': (slap(21, .8), .22), 'slap-3': (slap(33, .7), .22), 'spray': (spray(), .13),
                 'gull': (gull(), .12), 'beep-ambulance': (beeps(long('ambulance'), 104), .07), 'beep-bay': (beeps(long('bay', 'doctor'), 88), .055), 'beep-alone': (beeps(long('alone'), 88), .13), 'rattle': (rattle(long('ambulance')), .09),
                 'doors': (doors(), .55), 'wheels': (wheels(long('doors')), .20), 'steps-in': (steps(long('doors'), 4, .36), .26), 'steps-out': (steps(3.2, 4, .52, .8, 19), .17), 'chatter': (chatter(3.4), .16)})
     for n, (x, peak) in out.items():
+        x = sosfiltfilt(butter(2, 75, 'high', fs=SR, output='sos'), x) if n not in ('choke', 'gurgle') else x             # nothing under what a phone can play
         x = x / max(1e-9, np.abs(x).max()) * peak
         MA.write_wav(os.path.join(HERE, 'audio', f'p2n-{n}.wav'), x)
         print(f'p2n-{n}.wav {len(x) / SR:.2f} s, peak {peak:.2f}')
