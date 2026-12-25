@@ -11,7 +11,7 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 ## Jobs under way
 
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
-- **House of Commons** (Sam, 18 Dec): Test scene v5 sent 24 Dec (animations/drafts/commons-scene-animatic-v5.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
+- **House of Commons** (Sam, 18 Dec): Test scene v6 sent 24 Dec (animations/drafts/commons-scene-animatic-v6.mp4): waits for his word on the arms, then a script. notes/commons.md, notes/body-kit-commons.md.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 - **R24. Falling, to the best quality we can**: Sam answered 24 Dec: by weight only, build every kind, thud then still by default. The build is SCHEDULED for 01:51 UK time, 25 Dec, in its own chat (session_01J1JB7ZEVGiJKWXw2rWf5JY); do not open another.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
