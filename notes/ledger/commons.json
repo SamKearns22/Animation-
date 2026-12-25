@@ -18356,83 +18356,83 @@
    "chat": "46d92fb0",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 2.71,
+   "cost": 3.74,
    "src": "estimate",
    "sid": "session_01J1JB7XK8Gd5XcvRUTdEbpA",
    "effort": "high",
-   "steps": 77,
-   "hist_k": 349,
+   "steps": 87,
+   "hist_k": 383,
    "kinds": {
     "film-file search": 0.3,
-    "tool search": 19.8,
-    "page.py": 1.1,
-    "renders": 5.0,
-    "pictures": 9.1,
-    "reading chat records": 0.9,
-    "small shell commands (listing, moving, copying)": 0.7,
-    "app tools (chats, files sent)": 1.6,
-    "Claude's words (thinking and writing)": 32.3,
-    "memory lapses (re-paying for the whole chat after a gap)": 18.7,
-    "start-up reading": 7.5,
-    "messages and reminders": 2.9
+    "tool search": 16.8,
+    "page.py": 0.9,
+    "renders": 3.7,
+    "pictures": 7.6,
+    "reading chat records": 0.7,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "app tools (chats, files sent)": 1.3,
+    "memory lapses (re-paying for the whole chat after a gap)": 31.9,
+    "Claude's words (thinking and writing)": 27.7,
+    "start-up reading": 6.1,
+    "messages and reminders": 2.5
    },
    "calls": {
     "film-file search": 1,
-    "tool search": 62,
+    "tool search": 71,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
     "renders": 9,
-    "pictures": 30,
-    "other": 24
+    "pictures": 33,
+    "other": 27
    },
    "split": {
-    "usd": 9.7811,
-    "total": 9.7811,
+    "usd": 13.5368,
+    "total": 13.5368,
     "floor_k": 34,
     "blocks": {
-     "new writes": 46.2,
-     "carried history": 25.0,
-     "Claude's words": 20.6,
-     "start-up floor": 8.3
+     "new writes": 54.5,
+     "carried history": 22.4,
+     "Claude's words": 16.6,
+     "start-up floor": 6.5
     },
     "origins": {
-     "Claude's words": 35.6,
-     "cache re-write": 20.6,
-     "result: tool search": 18.6,
-     "result: pictures": 9.0,
-     "start-up floor": 8.3,
-     "messages and reminders": 3.2,
-     "result: other": 1.7,
-     "result: page.py": 1.7,
-     "result: renders": 0.7,
-     "result: film-file search": 0.5
+     "cache re-write": 34.0,
+     "Claude's words": 29.5,
+     "result: tool search": 15.7,
+     "result: pictures": 7.8,
+     "start-up floor": 6.5,
+     "messages and reminders": 2.7,
+     "result: other": 1.4,
+     "result: page.py": 1.3,
+     "result: renders": 0.6,
+     "result: film-file search": 0.4
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 20.6,
-     "writing code": 16.1,
-     "thinking": 11.3,
-     "reading kit code": 11.3,
-     "looking at pictures": 9.0,
-     "start-up reading (rules, tools, first files)": 8.3,
-     "reading notes": 4.3,
-     "commands": 4.2,
-     "renders": 2.1,
-     "start-up and handover tools": 2.1,
-     "writing notes": 2.0,
-     "background-job notices": 1.6,
-     "messages to Sam": 1.2,
-     "reading chat records": 1.2,
-     "the app's notices and reminders": 1.2,
-     "small shell commands (listing, moving, copying)": 0.9,
-     "helper and chat prompts": 0.8,
-     "app tools (chats, files sent)": 0.5,
-     "our hooks (start-up, checks after each step)": 0.4,
-     "running checks and tools": 0.4,
-     "reading guides": 0.2,
+     "memory lapses (re-paying for the whole chat)": 34.0,
+     "writing code": 13.4,
+     "reading kit code": 9.2,
+     "thinking": 9.1,
+     "looking at pictures": 7.8,
+     "start-up reading (rules, tools, first files)": 6.5,
+     "reading notes": 3.5,
+     "commands": 3.4,
+     "writing notes": 1.9,
+     "renders": 1.7,
+     "start-up and handover tools": 1.7,
+     "background-job notices": 1.3,
+     "messages to Sam": 1.1,
+     "reading chat records": 1.0,
+     "the app's notices and reminders": 1.0,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "running checks and tools": 0.7,
+     "helper and chat prompts": 0.6,
+     "reading guides": 0.5,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "app tools (chats, files sent)": 0.4,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -18445,65 +18445,65 @@
      [
       "source/blocks_side.py",
       9.7,
-      0.2153
+      0.2347
      ],
      [
       "source/blocks_face.py",
       9.0,
-      0.1979
+      0.2158
      ],
      [
       "source/blocks_folk.py",
       3.8,
-      0.085
+      0.0927
      ],
      [
       "source/blocks_people.py",
       3.2,
-      0.0652
+      0.0715
      ],
      [
       "notes/flat-audit-24-dec.md",
       2.7,
-      0.0616
+      0.0671
      ],
      [
       "source/blocks_flat.py",
       2.6,
-      0.0543
+      0.0594
      ],
      [
       "/tmp/b/ref.jpg",
       1.7,
-      0.037
+      0.0404
      ],
      [
       "/tmp/b/today.png",
       1.6,
-      0.0346
+      0.0378
      ],
      [
       "/tmp/b/body.png",
       1.6,
-      0.0316
+      0.0349
      ],
      [
       "notes/beards-job.md",
       1.0,
-      0.0228
+      0.0248
      ],
      [
       "story/dumbsday-v2-people.txt",
       0.7,
-      0.0144
+      0.0158
      ],
      [
       "story/blocks-scene-people.txt",
       0.3,
-      0.0052
+      0.0057
      ]
     ],
-    "base_pct": 5.4
+    "base_pct": 4.4
    },
    "search": {
     "show": 0,
@@ -18511,20 +18511,21 @@
      "no show": 1
     },
     "other": {
-     "other": 15,
-     "shared:handover.py": 2,
-     "shared:blocks_side.py": 4,
+     "other": 17,
+     "shared:handover.py": 3,
+     "shared:blocks_side.py": 6,
      "shared:blocks_face.py": 9,
      "shared:blocks_folk.py": 1,
      "shared:blocks_flat.py": 3,
-     "shared:blocks_people.py": 3,
+     "shared:blocks_people.py": 4,
      "film notes": 7,
      "shared:beard_trial.py": 9,
-     "shared:people.py": 1,
-     "shared:blocks_beard.py": 3,
+     "shared:people.py": 2,
+     "shared:blocks_beard.py": 4,
      "shared:film_tests.py": 1,
      "shared:kittests.py": 2,
-     "shared:dumbsday_v2_flat.py": 2
+     "shared:dumbsday_v2_flat.py": 2,
+     "shared:blocks_crowd.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -19095,10 +19096,91 @@
       "python3 - <<'E' p='notes/beards-job.md'; s=open(p).read().rstrip() s+=\"\"\" - **Sa",
       "",
       75
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -4; git log --oneline @{u}..HEAD; for i in 1 2 3; do git f",
+      "",
+      271
+     ],
+     [
+      129,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_crowd.py source/blocks_folk.py",
+      "beard\\|stub\\|pencil",
+      "",
+      7269
+     ],
+     [
+      130,
+      "other",
+      "shared:blocks_crowd.py",
+      "source/blocks_crowd.py source/*.py source/blocks_folk source/blocks_beard source",
+      "beard=\\|'tache'\\|FO.head\\|FK.head\\|folk.head\\|blocks_folk",
+      "",
+      10900
+     ],
+     [
+      131,
+      "other",
+      "shared:blocks_side.py",
+      "guides/kit-catalogue.md source/blocks_side.py source/blocks_beard.py source/bloc",
+      "foot=\\[",
+      "",
+      6452
+     ],
+     [
+      132,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/blocks_side.py",
+      "SUPER\\|\\.sup\\b",
+      "",
+      3080
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "cd /tmp/b && python3 - <<'E' s=open('/tmp/b/crowd.py').read().replace(\"if len(sy",
+      "",
+      55
+     ],
+     [
+      135,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py guides/kit-catalogue.md source/blocks_beard.py notes/beard",
+      "RGB",
+      "",
+      723
+     ],
+     [
+      137,
+      "other",
+      "shared:people.py",
+      "source/people.py source/blocks_people.py",
+      "unknown\\|KNOWN\\|allowed",
+      "",
+      184
+     ],
+     [
+      139,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "NOT CARRIED\\|Checks",
+      "",
+      322
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
   },
   {
    "date": "2026-12-24",
