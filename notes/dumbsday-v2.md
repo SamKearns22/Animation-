@@ -115,3 +115,16 @@ on the film (notes/archive/dumbsday-lessons.md "Chat 5"). Then: "Y to all, consi
 V2, so that the original is protected."
 
 | not kit | dumbsday-v2-people.txt | V2's own copy of the original's people file (already in the kit list as Dumbsday's heroes) |
+
+## This film's own files, not shared kit
+| | file | why |
+|---|---|---|
+| not kit | dumbsday_places.py | the square and funfair tidied for this film only |
+| not kit | dumbsday_v2_coaster.py | this film's rollercoaster shot |
+| not kit | dumbsday_v2_costume_sheet.py | this film's costume sheet |
+| not kit | dumbsday_v2_doom.py | this film's Doom |
+| not kit | dumbsday_v2_moves.py | this film's moves |
+| not kit | dumbsday_v2_plan.py | this film's cameras and marks |
+| not kit | dumbsday_v2_props.py | this film's props |
+| not kit | dumbsday_v2_sentinel.py | this film's robots |
+| not kit | dumbsday_v2_set.py | this film's battlefield |
