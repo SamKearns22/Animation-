@@ -1130,6 +1130,16 @@ def _one_kept(a):
     return quickrender.kept_check('clip', a, _one, lambda r: r[3] and not r[1] and not r[2])
 
 
+def _checkers():
+    """How many frames can be checked at once: one a processor, but no more than the memory holds (each worker of a big film grows to about 3.7 GB; a worker the machine kills for memory
+    leaves the check waiting for ever: Patriots 2, 25 Dec)."""
+    try:
+        free = next(int(ln.split()[1]) for ln in open('/proc/meminfo') if ln.startswith('MemAvailable')) / 1e6
+    except (OSError, StopIteration):
+        return os.cpu_count()
+    return max(1, min(os.cpu_count(), int((free - 1.) / 3.9)))
+
+
 def cover_faults(film, times, pool=True):
     """(faults, untested): the clipping check on the recorded drawing; untested names the shots where people were
     drawn with no depth (or nothing at all was recorded)."""
@@ -1137,7 +1147,7 @@ def cover_faults(film, times, pool=True):
     args = [(film.__name__, t) for t in times]
     if pool and len(args) > 4:
         from multiprocessing import Pool
-        with Pool(os.cpu_count()) as p:
+        with Pool(_checkers()) as p:
             res = p.map(_one_kept, args, chunksize=2)
     else:
         res = [_one_kept(a) for a in args]

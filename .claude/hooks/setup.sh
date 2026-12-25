@@ -9,7 +9,7 @@ mkdir -p ~/.claude/watcher/ran 2>/dev/null && date +%s > ~/.claude/watcher/ran/s
 # Only what is missing is installed, each step with a time limit (10 Nov: reinstalling everything every chat took
 # about 1 min 45 s before Claude saw Sam's first message, and a slow download could hold a new chat up for good)
 py_has() { python3 -c "import $1" >/dev/null 2>&1; }
-need=""; for m in PIL:pillow numpy:numpy imageio:imageio imageio_ffmpeg:imageio-ffmpeg numba:numba scipy:scipy \
+need=""; for m in PIL:pillow numpy:numpy imageio:imageio imageio_ffmpeg:imageio-ffmpeg numba:numba scipy:scipy pymunk:pymunk \
   mediapipe:mediapipe cv2:opencv-python-headless soundfile:soundfile; do py_has "${m%%:*}" || need="$need ${m#*:}"; done
 [ -n "$need" ] && timeout 150 python3 -m pip install -q $need >/dev/null 2>&1
 # speech-to-text (source/words.py; Sam's Y, 26 Nov): the moment each word is said on his takes, for the lips and timing.

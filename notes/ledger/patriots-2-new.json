@@ -1518,80 +1518,85 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.33,
+   "cost": 3.59,
    "src": "estimate",
    "sid": "session_01GznaAVdMeBt6NRcunEyRwm",
    "effort": "high",
-   "steps": 78,
-   "hist_k": 100,
+   "steps": 150,
+   "hist_k": 231,
    "kinds": {
-    "film-file search": 12.4,
-    "tool search": 20.8,
-    "page.py": 0.9,
-    "routine": 0.7,
-    "renders": 7.6,
-    "pictures": 3.8,
-    "reading chat records": 0.2,
-    "reading notes": 0.5,
-    "running checks and tools": 1.3,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "app tools (chats, files sent)": 0.2,
-    "Claude's words (thinking and writing)": 36.8,
-    "start-up reading": 12.8,
-    "messages and reminders": 1.8
+    "film-file search": 10.9,
+    "tool search": 19.0,
+    "page.py": 0.6,
+    "routine": 0.6,
+    "renders": 6.2,
+    "pictures": 6.3,
+    "reading chat records": 0.3,
+    "reading notes": 0.3,
+    "running checks and tools": 0.9,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "app tools (chats, files sent)": 0.6,
+    "reading kit code": 0.1,
+    "helper results": 0.1,
+    "Claude's words (thinking and writing)": 36.3,
+    "start-up reading": 15.0,
+    "messages and reminders": 2.5
    },
    "calls": {
-    "film-file search": 26,
-    "tool search": 51,
+    "film-file search": 40,
+    "tool search": 89,
     "whole-file .py read": 0,
     "page.py": 2,
-    "routine": 3,
-    "renders": 12,
-    "pictures": 13,
-    "other": 11
+    "routine": 4,
+    "renders": 15,
+    "pictures": 33,
+    "other": 32
    },
    "split": {
-    "usd": 8.5235,
-    "total": 8.5235,
+    "usd": 12.5772,
+    "total": 12.5772,
     "floor_k": 50,
     "blocks": {
-     "new writes": 34.0,
-     "carried history": 27.4,
-     "Claude's words": 24.5,
-     "start-up floor": 14.1
+     "new writes": 31.4,
+     "carried history": 30.3,
+     "Claude's words": 22.4,
+     "start-up floor": 15.9
     },
     "origins": {
-     "Claude's words": 40.4,
-     "result: tool search": 25.9,
-     "start-up floor": 14.1,
-     "result: film-file search": 8.9,
-     "result: pictures": 4.5,
-     "messages and reminders": 2.0,
-     "result: page.py": 1.5,
-     "result: other": 1.3,
-     "result: renders": 1.2,
-     "result: routine": 0.1
+     "Claude's words": 38.5,
+     "result: tool search": 23.1,
+     "start-up floor": 15.9,
+     "result: film-file search": 8.0,
+     "result: pictures": 7.6,
+     "messages and reminders": 2.6,
+     "result: renders": 1.6,
+     "result: other": 1.5,
+     "result: page.py": 1.0,
+     "result: routine": 0.2
     },
     "named": {
-     "reading kit code": 18.7,
-     "thinking": 16.5,
-     "start-up reading (rules, tools, first files)": 14.1,
-     "writing code": 12.7,
-     "writing notes": 7.1,
-     "reading notes": 6.9,
-     "running checks and tools": 6.3,
-     "looking at pictures": 4.5,
-     "commands": 3.7,
-     "start-up and handover tools": 2.7,
-     "renders": 1.6,
-     "the app's notices and reminders": 1.5,
-     "reading film code": 1.0,
-     "reading guides": 0.9,
-     "small shell commands (listing, moving, copying)": 0.7,
-     "messages to Sam": 0.4,
-     "background-job notices": 0.3,
-     "our hooks (start-up, checks after each step)": 0.2,
-     "reading chat records": 0.2
+     "start-up reading (rules, tools, first files)": 15.9,
+     "thinking": 14.7,
+     "reading kit code": 14.4,
+     "writing code": 11.7,
+     "looking at pictures": 7.6,
+     "reading notes": 7.5,
+     "commands": 5.6,
+     "writing notes": 5.3,
+     "running checks and tools": 5.1,
+     "renders": 2.6,
+     "start-up and handover tools": 1.8,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "the app's notices and reminders": 1.3,
+     "background-job notices": 1.0,
+     "messages to Sam": 0.8,
+     "reading guides": 0.8,
+     "reading film code": 0.7,
+     "helper and chat prompts": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "reading chat records": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "helper results": 0.1
     },
     "leftover": 0.0
    },
@@ -1691,34 +1696,38 @@
       0.0137
      ]
     ],
-    "base_pct": 9.1
+    "base_pct": 11.9
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 26
+     "no show": 40
     },
     "other": {
      "shared:handover.py": 1,
      "guides": 2,
-     "shared:film_plan.py": 10,
-     "film notes": 2,
-     "shared:blocks_acts.py": 2,
+     "shared:film_plan.py": 12,
+     "film notes": 3,
+     "shared:blocks_acts.py": 3,
      "shared:blocks_poses.py": 3,
-     "shared:physical.py": 3,
+     "shared:physical.py": 4,
      "shared:blocks_face.py": 4,
-     "shared:places_boxroom.py": 1,
+     "shared:places_boxroom.py": 4,
      "shared:blocks_people.py": 2,
-     "shared:places.py": 3,
-     "other": 6,
+     "shared:places.py": 6,
+     "other": 22,
      "shared:blocks_body.py": 1,
      "shared:blocks_flat.py": 1,
-     "shared:places_medical.py": 1,
+     "shared:places_medical.py": 3,
      "shared:subtitles.py": 1,
-     "shared:film_engine.py": 3,
-     "shared:critique.py": 3,
+     "shared:film_engine.py": 4,
+     "shared:critique.py": 6,
      "shared:blocks_topple.py": 1,
-     "shared:kittest.py": 1
+     "shared:kittest.py": 1,
+     "shared:propsheet.py": 1,
+     "shared:clipstamp.py": 1,
+     "shared:finish.py": 1,
+     "shared:stranger.py": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -2415,11 +2424,597 @@
       "topples\\|types:\\|leans\\|on THING",
       "",
       1418
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "git status --short | head; grep PROGRESS /tmp/anim1.log | tail -1; ls /root/.cac",
+      "",
+      46
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "source/data/patriots-2-new-animatic.mp4 nsource/data/*-animatic.mp4 nsource/data",
+      "git rm -q --cached source/data/patriots-2-new-animatic.mp4; printf '\\nsource/dat",
+      "",
+      107
+     ],
+     [
+      121,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique-src/patriots-2-new-anim1.json",
+      "LOOK\\|Warn\\|o_ =",
+      "",
+      1694
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "source/data/patriots-2-new-animatic.mp4",
+      "patriots_2_new.py final",
+      "",
+      269
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "patriots_2_new.py final",
+      "",
+      88
+     ],
+     [
+      128,
+      "film",
+      "before show",
+      "source/*.py source/places_boxroom.py story/patriots-2-new-places.txt",
+      "patriots_2_new.py final",
+      "",
+      1281
+     ],
+     [
+      129,
+      "film",
+      "before show",
+      "source/places_boxroom.py story/patriots-2-new-places.txt source/patriots_2_new.p",
+      "def \\|light",
+      "",
+      1336
+     ],
+     [
+      130,
+      "other",
+      "shared:places_boxroom.py",
+      "source/places_boxroom.py source/film_plan.py",
+      "overall\\|'front'\\|over_people\\|layer",
+      "",
+      4999
+     ],
+     [
+      131,
+      "film",
+      "before show",
+      "source/places.py story/patriots-2-new-places.txt",
+      "overall\\|layer",
+      "",
+      2959
+     ],
+     [
+      132,
+      "film",
+      "before show",
+      "story/patriots-2-new-places.txt source/places.py",
+      "sed -n 1,50p story/patriots-2-new-places.txt | cut -c1-210; sed -n 706,760p sour",
+      "",
+      6053
+     ],
+     [
+      134,
+      "other",
+      "shared:places_boxroom.py",
+      "source/places_boxroom.py",
+      "Warn\\|o_ =",
+      "",
+      422
+     ],
+     [
+      136,
+      "other",
+      "shared:places_boxroom.py",
+      "source/places_boxroom.py",
+      "Warn\\|o_ =",
+      "",
+      620
+     ],
+     [
+      138,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "screen light",
+      "",
+      587
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "source/*.py",
+      "the pictures are done",
+      "",
+      962
+     ],
+     [
+      141,
+      "other",
+      "shared:film_engine.py",
+      "source/data/patriots-2-new-animatic.mp4 source/film_engine.py source/cover.py",
+      "workers\\|Pool(\\|cpu_count",
+      "",
+      3114
+     ],
+     [
+      142,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =",
+      "",
+      10
+     ],
+     [
+      144,
+      "film",
+      "before show",
+      "story/patriots-2-new-places.txt source/cover.py source/clipstamp.py source/pcach",
+      "Pool",
+      "",
+      726
+     ],
+     [
+      147,
+      "film",
+      "before show",
+      "source/cover.py /home/user/Animation-/story/patriots-2-new-places.txt",
+      "cd /home/user/Animation-; (nohup python3 /tmp/six.py /tmp/n1.png 1,8.7 500 >/tmp",
+      "",
+      62
+     ],
+     [
+      150,
+      "other",
+      "other",
+      "",
+      "tail -3 /tmp/n1.log /tmp/n2.log | cut -c1-300; pgrep -fa six.py",
+      "",
+      53
+     ],
+     [
+      154,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "def turned_order",
+      "",
+      5246
+     ],
+     [
+      155,
+      "film",
+      "before show",
+      "source/places.py source/places_boxroom.py story/patriots-2-new-places.txt",
+      "kind",
+      "",
+      858
+     ],
+     [
+      158,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "def _slot_actors",
+      "",
+      3795
+     ],
+     [
+      159,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "piece",
+      "",
+      31
+     ],
+     [
+      161,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt source/film_plan.py",
+      "^camera\\|^## shot\\|^view",
+      "",
+      2001
+     ],
+     [
+      162,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt",
+      "cd /home/user/Animation-; python3 - <<'E' p='story/patriots-2-new-plan.txt'; s=o",
+      "",
+      128
+     ],
+     [
+      164,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt source/patriots_2_new_sound.py",
+      "cd /home/user/Animation-; sed -i 's/on dind, boy high 4.5 from start +1.4/on din",
+      "",
+      202
+     ],
+     [
+      169,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git log origin/claude/patri",
+      "",
+      215
+     ],
+     [
+      170,
+      "other",
+      "other",
+      "source/data/*-animatic.mp4.wav",
+      "cd /home/user/Animation-; echo 'source/data/*-animatic.mp4.wav' >> .gitignore; g",
+      "",
+      67
+     ],
+     [
+      176,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "patriots_2_new.py final",
+      "",
+      834
+     ],
+     [
+      177,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique-src/patriots-2-new-anim1.json",
+      "LOOK\\|Warn\\|o_ =",
+      "",
+      1809
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "",
+      "65 line\\|^clipping check",
+      "",
+      9364
+     ],
+     [
+      181,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/data/patriots-2-new-animatic.mp4",
+      "no reference: P4",
+      "",
+      823
+     ],
+     [
+      182,
+      "other",
+      "shared:stranger.py",
+      "source/stranger.py",
+      "Warn\\|o_ =",
+      "",
+      6052
+     ],
+     [
+      183,
+      "other",
+      "other",
+      "",
+      "finish.py|critique.py pack",
+      "",
+      1109
+     ],
+     [
+      184,
+      "other",
+      "shared:stranger.py",
+      "source/stranger.py source/data/critique/patriots_2_new/ source/data/critique/pat",
+      "Warn\\|o_ =",
+      "",
+      782
+     ],
+     [
+      185,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/critique/*/",
+      "critique.py pack",
+      "",
+      336
+     ],
+     [
+      186,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt source/film_plan.py",
+      "rail\\b.*hand\\|'rail'",
+      "",
+      1307
+     ],
+     [
+      187,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt guides/acting-set.md",
+      "^crew[bc]\\|^crew.*hand\\|^crew.*arms",
+      "",
+      2379
+     ],
+     [
+      188,
+      "film",
+      "before show",
+      "story/patriots-2-new-plan.txt",
+      "at \\|walks\\|swing",
+      "",
+      1480
+     ],
+     [
+      190,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/*.py source/solidroom.py",
+      "def opened",
+      "",
+      1549
+     ],
+     [
+      193,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/patriots_2_new/r1-p2",
+      "Warn\\|o_ =",
+      "",
+      2116
+     ],
+     [
+      194,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_acts.py",
+      "'back'.*hand\\|def lie_back",
+      "",
+      4356
+     ],
+     [
+      195,
+      "film",
+      "before show",
+      "source/film_plan.py story/patriots-2-new-plan.txt",
+      "rides\\b\\|'rides'",
+      "",
+      2559
+     ],
+     [
+      196,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py source/blocks_flat.py source/places_medical.py source/film",
+      "far hand\\|'far'\\|hands\\b.*hide\\|nohand\\|no_hand",
+      "",
+      3223
+     ],
+     [
+      198,
+      "other",
+      "shared:places_medical.py",
+      "source/places_medical.py source/film_plan.py",
+      "'bed_top\\|bl\\b *=",
+      "",
+      5535
+     ],
+     [
+      199,
+      "other",
+      "shared:places_medical.py",
+      "source/places_medical.py source/blocks_acts.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/places_medical.py'; s=open(p",
+      "",
+      768
+     ],
+     [
+      203,
+      "other",
+      "film notes",
+      "notes/patriots-2-new.md",
+      "cd /home/user/Animation-; git rm -q --cached animations/drafts/patriots-2-new-an",
+      "",
+      1503
+     ],
+     [
+      206,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git diff --name-only --diff-filter=U; git diff | cut -",
+      "",
+      3892
+     ],
+     [
+      207,
+      "other",
+      "shared:film_plan.py",
+      "guides/kit-catalogue.md notes/logs/handover-end.log source/film_plan.py source/b",
+      "<<<<\\|>>>>",
+      "",
+      419
+     ],
+     [
+      209,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Merge the main line (falls",
+      "",
+      226
+     ],
+     [
+      211,
+      "other",
+      "other",
+      "",
+      "\\->",
+      "",
+      341
+     ],
+     [
+      213,
+      "other",
+      "other",
+      "source/data/critique-src",
+      "patriots_2_new|six.py",
+      "",
+      50
      ]
     ]
    },
    "notes_auto": 0
   }
  ],
- "checks": {}
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-12-25",
+    "hunt": 1,
+    "faults": 24,
+    "cant_tell": 1,
+    "open": [
+     "15 M2: crew never reach down; no hands meet",
+     "7,15,24-25 P7: dinghy people stand posed in a row, not seated, cold or tired",
+     "6,20-23 P7: crew have no feet or deck, look perched on the hull",
+     "6,20-23 P2: identical pointing arms, blank faces, no concern",
+     "6,20-23 P5: arms start at collar, pasted over lifejackets",
+     "6,20-23,25 O6: spray reads as pebbles; black wave line reads as cable",
+     "5 A2: boat sits level, not skimming; no flags or lettering; detached mast",
+     "1-2,4,19 S1: hard black wedges swallow room and legs; bed is a blob",
+     "3 P1: ball hands hover over keys; no jabbing",
+     "1-4,8,14 S6: trays, window, chair not consistent between views",
+     "8,14 P3: akimbo arms look detached, rubbery",
+     "14 M3: badge slides down arm, poppy vanishes; crossed eyes, clutch, rolling can unreadable",
+     "9,11,13,26,30,32 P6: stray pink ball beside patient, even when alone",
+     "9,11,13,26,30,32 O2: legs lie on top of blanket; black lump at foot",
+     "9,11,13,26,30,32 O5: heart electrodes stuck on jacket",
+     "9,16 O1: \"AMBULANCE\" chopped",
+     "9,16,26 S3: ambulance reads as kitchen",
+     "9,16,26 P2: paramedic folds arms, not tending; eye roll unreadable",
+     "10,17,27-29 P1: nobody pushes the trolley",
+     "10,17,27-29 A2: swing doors vanish; trolley is a wheelless block",
+     "17,28 P10: woman paramedic walks through door jamb/wall",
+     "18 M1: no nodding or chatting; staff slide off one by one behind a grey post",
+     "11,13 S6: drip stand and sockets appear only when alone",
+     "5,7 S8: flat grey sky and sea dominate; people tiny",
+     "16,18 P12: mouth frames labelled by speaker"
+    ]
+   }
+  ],
+  "lines": {
+   "M2": {
+    "faults": 1,
+    "false": 0
+   },
+   "P7": {
+    "faults": 2,
+    "false": 0
+   },
+   "P2": {
+    "faults": 2,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "O6": {
+    "faults": 1,
+    "false": 0
+   },
+   "A2": {
+    "faults": 2,
+    "false": 0
+   },
+   "S1": {
+    "faults": 1,
+    "false": 0
+   },
+   "P1": {
+    "faults": 2,
+    "false": 0
+   },
+   "S6": {
+    "faults": 2,
+    "false": 0
+   },
+   "P3": {
+    "faults": 1,
+    "false": 0
+   },
+   "M3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "O2": {
+    "faults": 1,
+    "false": 0
+   },
+   "O5": {
+    "faults": 1,
+    "false": 0
+   },
+   "O1": {
+    "faults": 1,
+    "false": 0
+   },
+   "S3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P10": {
+    "faults": 1,
+    "false": 0
+   },
+   "M1": {
+    "faults": 1,
+    "false": 0
+   },
+   "S8": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }

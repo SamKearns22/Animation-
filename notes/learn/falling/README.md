@@ -1,3 +1,5 @@
+**Built since: `source/blocks_falls.py` (25 Dec). This page is the research before it.**
+
 # Falling: what was learned (research for job R24, 24 Dec; nothing here is in the shared tools)
 
 **Code (rough, run from this folder; needs `pip install pymunk`, MIT, and the recordings in /tmp/ref, addresses in readfbx.py):** `readfbx.py` reads the recordings and draws stick strips; `falltest.py` puts one on a flat person (`rec`, `off_mat`, `look`);

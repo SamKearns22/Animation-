@@ -2249,6 +2249,507 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "2b4207ab",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.03,
+   "src": "estimate",
+   "sid": "session_01J1JB7VJXVLqSQyfCwmNFBM",
+   "effort": "high",
+   "steps": 48,
+   "hist_k": 226,
+   "kinds": {
+    "film-file search": 12.4,
+    "tool search": 15.0,
+    "whole-file .py read": 1.7,
+    "routine": 1.4,
+    "renders": 2.7,
+    "pictures": 10.0,
+    "reading chat records": 0.8,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "reading kit code": 0.2,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 1.3,
+    "Claude's words (thinking and writing)": 36.0,
+    "start-up reading": 13.1,
+    "messages and reminders": 3.7
+   },
+   "calls": {
+    "film-file search": 16,
+    "tool search": 25,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 3,
+    "renders": 6,
+    "pictures": 17,
+    "other": 13
+   },
+   "split": {
+    "usd": 3.7716,
+    "total": 3.7716,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 40.4,
+     "carried history": 30.2,
+     "Claude's words": 18.4,
+     "start-up floor": 11.0
+    },
+    "origins": {
+     "Claude's words": 30.2,
+     "result: tool search": 18.5,
+     "result: film-file search": 15.2,
+     "result: pictures": 12.3,
+     "start-up floor": 11.0,
+     "result: whole-file .py read": 3.6,
+     "result: other": 3.2,
+     "messages and reminders": 3.1,
+     "result: routine": 2.0,
+     "result: renders": 1.0
+    },
+    "named": {
+     "reading kit code": 14.8,
+     "looking at pictures": 12.3,
+     "start-up reading (rules, tools, first files)": 11.0,
+     "writing code": 10.8,
+     "commands": 8.4,
+     "reading notes": 7.6,
+     "thinking": 7.2,
+     "renders": 7.0,
+     "running checks and tools": 5.9,
+     "start-up and handover tools": 2.6,
+     "reading film code": 2.6,
+     "writing notes": 2.1,
+     "the app's notices and reminders": 1.7,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "messages to Sam": 1.7,
+     "reading chat records": 1.0,
+     "background-job notices": 1.0,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "app tools (chats, files sent)": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 3,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "notes/dumbsday-flat-plan.md",
+      1.0,
+      0.0167
+     ],
+     [
+      "source/dumbsday_v2_flat.py",
+      1.0,
+      0.0167
+     ],
+     [
+      "source/blocks_beard.py",
+      1.0,
+      0.0167
+     ]
+    ],
+    "base_pct": 8.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 16
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "film notes": 2,
+     "shared:blocks_beard.py": 4,
+     "other": 7,
+     "shared:acting.py": 1,
+     "shared:blocks_face.py": 5,
+     "shared:blocks_flat.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:finish.py": 1,
+     "shared:kitstamps.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git branch --show-current; git checkout --detach orig",
+      "",
+      11387
+     ],
+     [
+      1,
+      "film",
+      "before show",
+      "notes/dumbsday-v2.md notes/dumbsday-flat-plan.md notes/beards-job.md source/dumb",
+      "Where things stand",
+      "",
+      10373
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "notes/dumbsday-flat-plan.md source/dumbsday_v2_flat.py source/blocks_beard.py",
+      "cat notes/dumbsday-flat-plan.md | cut -c1-1500; sed -n 1,75p source/dumbsday_v2_",
+      "",
+      11763
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "story/dumbsday* notes/body-kit.md",
+      "\\.jpg\\|\\.png\\|jpeg",
+      "",
+      12037
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/blocks_*.py source/dumbsday* source/kit.py source/faces.py source/hook_te",
+      "\\.jpg",
+      "",
+      5912
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/blocks_dd_a.py source/blocks_face.py source/bl",
+      "mackie\\|evans\\|hemsworth",
+      "",
+      7467
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/dumbsday_v2*.py story/dumbsday-v2* source/dumb",
+      "^def \\|^class ",
+      "",
+      5060
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py",
+      "for d in /home/user/Animation- /home/user/dd-film; do (cd $d; mkdir -p /tmp/cmp/",
+      "",
+      758
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "/home/user/dd-film/source/dumbsday_v2_flat.py source/dumbsday_v2.py source/dumbs",
+      "^SHOTS",
+      "",
+      4012
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "notes/body-kit.md notes/dumbsday-v2.md notes/ledger/body-kit.md source/finish.py",
+      "final2\\|clean2\\|--closed\\|close_pauses\\|70.46\\|spans",
+      "",
+      5819
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "cd /home/user/Animation-; sed -n 60,400p source/blocks_beard.py | cut -c1-260 # ",
+      "",
+      21639
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/dumbsday_v2_plan.py",
+      "HEAD_TURN",
+      "",
+      6440
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/dumbsday_v2.py",
+      "def shot_layout",
+      "",
+      2980
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sleep 60; cat > /tmp/cmp/pair.py <<'E' import sys from PIL import Image # pair.p",
+      "",
+      31
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 100); do [ \"$(ls /tmp/cmp/film 2>/dev/null | wc -l)\" -ge 12 ] && ",
+      "",
+      166
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/data story/dumbsday-v2-flat-moves.txt story/du",
+      "\\.py$",
+      "",
+      4095
+     ],
+     [
+      26,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/actingset.py source/blocks_face.py source/blocks_flat.py",
+      "R\\[2, *2\\]\\|front_shape\\|BD\\.\\|p\\['head'\\]\\|p.get('head'",
+      "",
+      7861
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 805,1000p source/blocks_face.py | cut -c1-300 # all",
+      "",
+      12663
+     ],
+     [
+      28,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/blocks_wear.py source/blocks_dd_b.py source/bl",
+      "SIDE_ON",
+      "",
+      5841
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def _head",
+      "",
+      4617
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/dd-film && sed -n 470,560p source/blocks_face.py | cut -c1-260 # a",
+      "",
+      2090
+     ],
+     [
+      31,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py",
+      "def _rider",
+      "",
+      3452
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/blocks_face.py",
+      "def hang_long\\|def smooth\\|def turn\\|def poly\\|def stroke\\|def shape\\|def field\\",
+      "",
+      5597
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_beard.py",
+      "def mouth",
+      "",
+      3907
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_beard.py",
+      ",\n  ",
+      "",
+      896
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py source/blocks_face.py",
+      "\nfrom PIL import Image, ImageChops\nfor t in('1.50','55.00','65.00','75.00'):\n   ",
+      "",
+      782
+     ],
+     [
+      41,
+      "film",
+      "before show",
+      "source/dumbsday_v2_flat.py",
+      "cd /home/user/dd-film && (timeout 110 python3 source/dumbsday_v2_flat.py stills ",
+      "",
+      801
+     ],
+     [
+      45,
+      "film",
+      "before show",
+      "source/film_engine.py source/dumbsday_v2.py",
+      "^frame [0-9]+/|PROGRESS",
+      "",
+      1470
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_body.py source/blocks_folk.py",
+      "^def load\\|^def face_of\\|Face(",
+      "",
+      1520
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/cmp/t25.py <<'E' import sys; sys.path.insert(0,'/home/user/Animation-",
+      "",
+      42
+     ],
+     [
+      52,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "python3 - <<'E' p='source/blocks_beard.py'; s=open(p).read() a=\"x = np.where(edg",
+      "",
+      31
+     ],
+     [
+      57,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      " && git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit",
+      "",
+      205
+     ],
+     [
+      60,
+      "other",
+      "film notes",
+      "notes/dumbsday-v2.md",
+      "git add notes/dumbsday-v2.md && git commit -qm \"Dumbsday V2: where things stand,",
+      "",
+      70
+     ],
+     [
+      62,
+      "other",
+      "shared:film_engine.py",
+      "/home/user/dd-film/source/data /home/user/dd-film/source/film_engine.py",
+      "drawn again",
+      "",
+      930
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "tail -4 /tmp/cmp/finish.log | cut -c1-300; tail -2 /tmp/cmp/render.log | cut -c1",
+      "",
+      339
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "drawn again\\|^frame",
+      "",
+      2219
+     ],
+     [
+      68,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "finish.py|kittest|ffmpeg|kitstamps|dumbsday",
+      "",
+      3460
+     ],
+     [
+      69,
+      "other",
+      "shared:kitstamps.py",
+      "source/kitstamps.py source/finish.py",
+      "def finish_gate",
+      "",
+      5409
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "finish.py animations",
+      "",
+      267
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "^ *[0-9.]*-[0-9. ]* s ",
+      "",
+      2060
+     ],
+     [
+      78,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 100 python3 source/handover.py end --film dumbsday-v2 2>&1 | grep -v Dep",
+      "",
+      2860
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

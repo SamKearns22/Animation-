@@ -195,7 +195,7 @@ def _to(F, X, Z, D):
 
 def _blanket(F, img, c, w, L, r):
     """A cellular blanket from the waist to past the feet: thighs, knees and feet lift it, its sides hang uneven, a sheet is turned back at the top."""
-    top = curve([(HIP + .05, .19), (-.25, .185), (-.55, .165), (-.72, .20), (-.86, .30), (-.97, .24), (-1.02, .03)], 5)
+    top = curve([(HIP + .05, .25), (-.25, .275), (-.55, .26), (-.72, .27), (-.86, .37), (-.97, .34), (-1.04, .03)], 5)
     n = len(top)
     drop = {q: [.17 + .025 * math.sin(i * .9 + q) + r.uniform(-.008, .008) if i < n - 6 else .155 for i in range(n)] for q in (-1, 1)}
 

@@ -11,7 +11,9 @@ points and side view, so one drawing turns: front, three-quarter and side are th
     python3 source/blocks_face.py grid PHOTO OUT.png [x0,y0,x1,y1] [SCALE]   the photo on the tracing grid
     python3 source/blocks_face.py points PHOTO NAME                          saves the person's face points
 """
+import hashlib
 import os
+import tempfile
 import sys
 
 import cv2
@@ -138,6 +140,21 @@ def pushed(X, pushes):
     return X + D
 
 
+def _sheet(N, gx, gy):
+    """The skin through the points N, on the grid. More than a second a face, so it is worked out once a session and kept in the machine's own scratch folder under a name made of every number that goes into it."""
+    d = os.path.join(tempfile.gettempdir(), 'house-faces')
+    f = os.path.join(d, hashlib.sha1(b'1' + np.ascontiguousarray(N).tobytes() + gx.tobytes() + gy.tobytes()).hexdigest() + '.npy')
+    if os.path.exists(f):
+        return np.load(f)
+    r = RBFInterpolator(N[:, :2], N[:, 2], kernel='thin_plate_spline', smoothing=25.0, neighbors=90)
+    G = r(np.stack(np.meshgrid(gx, gy), -1).reshape(-1, 2)).reshape(len(gy), len(gx)).astype(np.float32)
+    os.makedirs(d, exist_ok=True)
+    t = f'{f}.{os.getpid()}.npy'
+    np.save(t, G)
+    os.replace(t, f)
+    return G
+
+
 # ------------------------------------------------------------------------------------------------ the head
 class Face:
     def __init__(self, P):
@@ -176,9 +193,8 @@ class Face:
         sig = 16 + 40 * ss(np.abs(M[:, 1] - 45), 20, 70)      # narrow at the nose, broad at brow and chin
         M[:, 2] += dz * np.exp(-0.5 * (M[:, 0] / sig) ** 2)
         N = np.vstack([A, M])
-        f = RBFInterpolator(N[:, :2], N[:, 2], kernel='thin_plate_spline', smoothing=25.0, neighbors=90)
         gx, gy = np.arange(-200, 201, 5.0), np.arange(self.y0 - 10, self.y1 + 12, 4.0)
-        G = f(np.stack(np.meshgrid(gx, gy), -1).reshape(-1, 2)).reshape(len(gy), len(gx)).astype(np.float32)
+        G = _sheet(N, gx, gy)
         if P.get('house'):                                        # cheeks and brow as one plain curve, so a turned face has a clean far edge
             h_ = np.maximum(self.hw(np.clip(gy, self.y0, self.y1)), 1)[:, None]; w = (ss(np.abs(gx), 26, 50)[None] * (1 - ss(np.abs(gx)[None] / h_, 1.0, 1.15))).astype(np.float32)
             G = G * (1 - w) + cv2.GaussianBlur(G, (0, 0), 1.2, sigmaY=6) * w
@@ -516,7 +532,7 @@ class Draw:
             a, b = np.meshgrid(np.linspace(0, v.shape[1] - 1, nc, dtype=np.float32), np.linspace(0, len(v) - 1, nr, dtype=np.float32))
             self.nk = cv2.remap(v, a, b, cv2.INTER_LINEAR).reshape(-1, 3); self.rings = neck
         if self.solo:                                            # just big enough for this head at this turn
-            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30)
+            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; hi[1] += 95 if F.P.get('beard', {}).get('kind') == 'long' else 0; j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30)
             a = [PIVOT[i] - (np.ceil((PIVOT[i] - lo[i]) * scale) + snap[i] % 1) / scale for i in (0, 1)]      # whole picture dots
             self.box = (a[0], a[1], a[0] + np.ceil((hi[0] - a[0]) * scale + 1e-6) / scale, a[1] + np.ceil((hi[1] - a[1]) * scale + 1e-6) / scale)
         box = self.box
@@ -854,6 +870,8 @@ class Draw:
         if self.on:
             BD.front(self, skin, face)
         self.features(skin, face)
+        if self.on:
+            BD.front_over(self, face)
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
@@ -1057,6 +1075,7 @@ class Draw:
         if m is not None:
             gx, gy = ex.get('look', (0, 0)); t = np.linspace(0, 2 * np.pi, 44)
             ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
+            ix -= sg * ex.get('cross', 0.) * 10.5                      # crossed eyes: each iris in towards the nose
             ring = lambda k, dx=0, dy=0: on(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
             if self.hs:                                          # one flat colour and a plain pupil
                 self.poly(ring(1), c['iris'], m, seen=sn); self.poly(ring(e.get('pupil', .52)), (22, 17, 18), m, seen=sn)
@@ -1132,20 +1151,24 @@ class Draw:
         s = np.clip(np.abs(IB[:, 0] - cx) / (np.abs(IB[-1, 0] - IB[0, 0]) / 2), 0, 1)
         gap = np.max(IB[:, 1] - IT[:, 1]) + jaw * 20
         j = jaw * P.get('jaw_drop', 30)
+        o = float(np.clip(jaw, 0, 1))                            # an open mouth is a rounded opening between two lips: the upper one lifts, the lower one thins as it is drawn down (Sam, 24 Dec: Rayner's "looked really weird when she spoke")
+        if o and not cl:
+            e = np.clip(np.abs(np.linspace(-1, 1, n)), 0, 1); arch = o * (5 + 4 * pk) * (1 - e ** 3)
+            OT[:, 1] -= arch * .8; IT[:, 1] -= arch; OB[:, 1] = IB[:, 1] + (OB[:, 1] - IB[:, 1]) * (1 - .3 * o)
         lift = lambda A, low: self._lip(A, low, j, cx, IT)
         T_ot, T_it, T_ib, T_ob = lift(OT, 0), lift(IT, 0), lift(IB, 1), lift(OB, 1)
         if gap > 2.5:
             inside = np.vstack([T_it, T_ib[::-1]])
             m = self._pg(inside, c.get('gob', (74, 22, 28)), clip)
             if m is not None:
-                th = M.get('teeth', 8)
+                deep = float(np.max(T_ib[:, 1] - T_it[:, 1])); th = min(M.get('teeth', 8), (.34 if up < .3 or jaw > .3 else 1.) * deep)      # teeth, then the dark, then a low tongue: never lip-red from the teeth down
                 k = 1 - np.linspace(-1, 1, n) ** 4
                 tt = np.vstack([T_it, (T_it + np.c_[0 * k, th * k, 0 * k])[::-1]])
                 self._pg(tt, c.get('teeth', (244, 240, 230)), m)
-                if j > 8 and ex.get('tongue', 1):
+                if j > 8 and deep > 14 and ex.get('tongue', 1):
                     k = 1 - np.linspace(-1, 1, n) ** 2
-                    tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, (5 + .35 * j) * k, 0 * k])[::-1]])
-                    self._pg(tg, c.get('tongue', (190, 88, 92)), m)
+                    tg = np.vstack([T_ib, (T_ib - np.c_[0 * k, .28 * deep * k, 0 * k])[::-1]])
+                    self._pg(tg, c.get('tongue', (158, 66, 72)), m)
                 if ex.get('low_teeth'):
                     k = 1 - np.linspace(-1, 1, n) ** 4
                     self._pg(np.vstack([T_ib, (T_ib - np.c_[0 * k, 6 * k, 0 * k])[::-1]]), c.get('teeth', (244, 240, 230)), m)
@@ -1165,7 +1188,7 @@ class Draw:
     def _lip(self, A, low, j, cx, IT):
         X = self.F.on_skin(A, 1.5)
         if low and j:
-            s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 2.4)
+            s = np.linspace(-1, 1, len(A)); X[:, 1] += j * (1 - np.abs(s) ** 3.4)
         return (self._slid(X) - PIVOT) @ self.R.T + PIVOT
 
     def _pg(self, T, col, clip):

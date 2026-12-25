@@ -10,7 +10,7 @@
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
   put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'open': opened in front of the chest
   f['glide'] = True ............. between two places shoulder and elbow turn evenly (without it a blend can flip from one side to the other in one picture); 'ahead': the forearms swing towards us, hands go straight up
-  HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen: f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
+  HELD (blocks_flat) ............ mug, phone, paper, book, clipboard, pint, mic, bag, pen, bailer (a cut bottle): f['held'] = {'R': dict(kind='mug')}. The circle hand first, the prop laid over it
 
 A hand is placed on the DRAWING (chin, ear, hip, the other arm), so it lands there on a child, a heavy man or a woman alike. The elbow comes from the forearm's own direction; an arm is only
 ever drawn shorter than it is (it points at us), never longer (guides/figure-rig.md 3). blocks_flat calls lay() at the end of flat(). Seats, desk, car: blocks_seats. Skirts: blocks_skirts.
@@ -222,6 +222,10 @@ def _st(G, sd, name):
         if G['side']:
             return by(P(w(.22) + .165, .245), V(1, .30), .98)
         return by(P(.095 * s['wide'] ** .5, .250), V(-.62, .62), .90)
+    if name == 'chest':                                                 # flat on his own chest, over the heart
+        if G['side']:
+            return by(P(w(.22) + .02, .215), V(.55, .60), .85)
+        return by(P(-.045, .300), V(-.84, .46), .90)
     if name == 'read':                                                  # a little lower, to look down at
         if G['side']:
             return by(P(w(.20) + .185, .215), V(1, .16), 1.)
@@ -279,7 +283,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open')
+STATES = ('hang', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
@@ -394,6 +398,16 @@ def mug(S, G, sd, how):
     S.shape(S.poly(at(ring(.030) + ring(.018)[::-1])), c, .9)
     S.shape(S.poly(at(_box(x - .038, x + .038, -.036, .060))), c, soft=.9 * S.ss)
     S.shape(S.poly(at([(x + .038 * math.cos(a), .060 + .008 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)[:-1]])), dk(c, .55), .8)
+
+
+def bailer(S, G, sd, how):
+    """A big plastic bottle cut in half to bail with: its open top, the ribs round it, a little water left in the bottom."""
+    at, o, k = _prop(S, G, sd, how)
+    c = how.get('col', (196, 212, 214))
+    S.shape(S.poly(at([(-.046, -.075), (.046, -.075), (.0525, -.055), (.0525, .085), (-.0525, .085), (-.0525, -.055)])), c, soft=.8 * S.ss)
+    S.shape(S.poly(at([(-.0525, -.055), (-.046, -.075), (.046, -.075), (.0525, -.055), (.0525, -.02), (-.0525, -.02)])), dk(c, .74), .8)
+    S.shape(S.poly(at([(.0525 * math.cos(a), .085 + .009 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 25)[:-1]])), dk(c, .55), .8)
+    _fist(S, G, sd, how, S.disc(G['hand' + sd] + np.array([0, -.004 * k]), B.hand_r(G['s']) * G['k'] * .98) & S.poly(at(_box(-.2 * (o > 0) - .0 * (o < 0), .2 * (o < 0), -.2, .2))), _skin(G), .9)
 
 
 def pint(S, G, sd, how):
@@ -527,4 +541,4 @@ def bag(S, G, sd, how):
     _fist(S, G, sd, how, S.disc(G['hand' + sd], r), _skin(G))
 
 
-FL.HELD.update(mug=mug, pint=pint, phone=phone, paper=paper, book=book, clipboard=clipboard, mic=mic, pen=pen, bag=bag)
+FL.HELD.update(bailer=bailer, mug=mug, pint=pint, phone=phone, paper=paper, book=book, clipboard=clipboard, mic=mic, pen=pen, bag=bag)
