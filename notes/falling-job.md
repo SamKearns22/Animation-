@@ -6,12 +6,11 @@ Asked 24 Dec: "Start researching falls: a plan and a price before anything is bu
 Statement Three binds: flat 2D (`blocks_acts`, `blocks_moves`, `blocks_flat`), never the 3D lying body.
 
 ## Where it stands
-- **Research DONE 24 Dec (session_01J1JB7ZEVGiJKWXw2rWf5JY). Waits for Sam's answers to the three questions sent with animations/falling-test.mp4.** Nothing built in the shared tools.
-- Findings, code and traps: notes/learn/falling/README.md. In short: free recordings of real falls do exist (our old note was wrong), they work on the flat people first time, and a fall worked out from weight covers the kinds nobody recorded.
-- **SAM'S ANSWERS (24 Dec, on animations/falling-test.mp4):** Q1 "Weight looked better to me, the others looked cartoonish and didn't land right." = **by weight only; the recorded falls are dropped.** Q2 "All but schedule that work for 1:51am" = **build everything, starting 01:51 on 25 Dec UK time, not before.** Q3 "Choose 1 as the default. If a script needs something else it will say" = **a thud, then dead still; a script's own words override it.**
-- **The build (this same chat, woken at 01:51; about 6% of a week, an estimate):**
-  1. By weight, every kind: slip, rug pulled away, on to the face, flat on the back, trip, shove, faint, off a chair, down steps; then loose clothes, hair, glasses and held things, and getting up again.
-  2. A new file beside blocks_acts, flat 2D only (Statement Three), no stretching (Sam's no); its falls become names in the ACTS list, `does:` in a plan. Finished falls stored as bones, so a film needs nothing installed. The landing moment comes from the fall itself: thud on it, then still. A plan word changes the landing for one script.
-  3. Look at the landing hardest (his fault with the recorded ones): nothing floats, nothing sinks, the head on the floor, no arms over the face once down (seen in the test's slip), faint and steps fixed. Every kind on an average, a heavy, an older person, a woman in a skirt and a child.
-  4. Method and traps: notes/learn/falling/README.md. Pack: guides/job-packs.md "A tool job" (prevents.py on birthday 2, 6, 7 and brexit 13 first). Kit test, catalogue row, methods.md rows.
-  5. Then one clip of every fall to Sam for his look.
+- **BUILT 25 Dec (session_01J1JB7ZEVGiJKWXw2rWf5JY): `source/blocks_falls.py`. Clip of every fall sent to Sam: animations/falls.mp4. Waits for his Y or notes.**
+- **Sam's answers (24 Dec):** by weight only ("Weight looked better to me, the others looked cartoonish and didn't land right"); all of them; a thud then dead still is the default, "If a script needs something else it will say".
+- **In a plan:** `A does: slip, drops mug from TIME`. Falls and the words after them: the MAP of blocks_falls.py. Tried in a real plan (notes/learn/falling/plantest.py): drawn, the thud on the landing, and the plan itself refused a slip through a desk.
+- **How a landing is kept right, in the tool:** tried at several strengths and the best kept; slack the moment he is down; back, head, feet and hands each measured off the drawing and set on the floor; `faults()` says in words what it could not do. No kit test was added (they need Sam's Y).
+- **Checked (final version):** ten falls on five builds, 48 of 50 clean by the tool's own `faults()`; the clip's twelve clean and looked at. Known: a five-year-old off a chair ends with his back 5 cm off the floor, feet against the chair; the dress off a chair takes 1.4 s to lie still (the line is 1.4). Kit test knee_one_shape fails with or without this work (tried on a clean copy of the main line).
+- **Not in it:** seen from the front or from above; two people falling into each other (blocks_bouts has the fight, not the heap); a chair or rug takes the kit's own look, not the set's.
+- **Look:** `python3 notes/learn/falling/zoom.py OUT.jpg "m_heavy|slip|.5,.8,1.2"`; `clip2.py` the clip. pymunk (MIT) is installed by .claude/hooks/setup.sh; falls worked out once are kept in blocks_falls.npz.
+- **Next:** Sam's notes on the clip, in a fresh chat (Opus, medium for notes): the pages above are enough to start.

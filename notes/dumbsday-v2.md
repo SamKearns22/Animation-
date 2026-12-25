@@ -4,8 +4,10 @@ Title: Dumbsday V2. Sam, 22 Dec 2026: "Y to all, consider this a different branc
 original is protected." Same script, takes, shots and framings as the original (locked); only the seven points below.
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Needs Sam:** his notes on the final with the new feet (animations/dumbsday-v2-final2.mp4, sent 24 Dec, the one to post), or "posted".
-- **Next:** once posted: films.json and its saved copy. Any change is redrawn from the branch claude/dumbsday-v2-final, never the main line. The lines below are older: how it was finished is in notes/body-kit.md.
+- **Needs Sam:** Y or N to the animatic with the new beards (animations/dumbsday-v2-beards-animatic1.mp4, 25 Dec). No final without his typed Y. Until then the one to post is still animations/dumbsday-v2-final2.mp4.
+- **Next:** on his Y, the final from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final): `python3 source/dumbsday_v2_flat.py final OUT.mp4`, then finish.py. Never from the main line: there the talking mouths and tipped heads of everyone are drawn differently (looked at, 25 Dec). Once posted: films.json and its saved copy.
+- **Sent 25 Dec, 3am:** that animatic, by session_01J1JB7VJXVLqSQyfCwmNFBM. Watched against final2: same length, sound, captions, Hook Text; only the beards differ. The render's picture checks cannot read the flat people (10 lines say UNSEEN), so they judged nothing; looked at by eye instead. finish.py stops at popcheck.stamp on that branch AFTER the video is saved: harmless.
+- **Done (25 Dec):** only the beards were carried over: blocks_beard.py, its four calls in blocks_face.Draw.run, mackie's trace, and the main line's faster heads (same dots). Like for like at full size at 1.5, 55, 65 and 75 s nothing but the three men's beards (and lips inside them) differs from the last film. All three are only ever seen from the front. Mended in the tool, on both lines: past 14 degrees of turn the new beard flicked back to the old one (about 27 times in this film); the far sideburn folded over the cheek.
 - **Rules that bite next:** 105 (each fix its own detector, proved on the original's video), 96 (everyone on screen acts), 41 (hands)
 - **Done (chat 1, 22 Dec):** the original is protected (bookmark freeze/dumbsday at d5d5a4630); V2 has its own files: never
   edit source/dumbsday*.py (other than dumbsday_v2*) or story/dumbsday-*.txt (other than dumbsday-v2-*).
@@ -113,3 +115,16 @@ on the film (notes/archive/dumbsday-lessons.md "Chat 5"). Then: "Y to all, consi
 V2, so that the original is protected."
 
 | not kit | dumbsday-v2-people.txt | V2's own copy of the original's people file (already in the kit list as Dumbsday's heroes) |
+
+## This film's own files, not shared kit
+| | file | why |
+|---|---|---|
+| not kit | dumbsday_places.py | the square and funfair tidied for this film only |
+| not kit | dumbsday_v2_coaster.py | this film's rollercoaster shot |
+| not kit | dumbsday_v2_costume_sheet.py | this film's costume sheet |
+| not kit | dumbsday_v2_doom.py | this film's Doom |
+| not kit | dumbsday_v2_moves.py | this film's moves |
+| not kit | dumbsday_v2_plan.py | this film's cameras and marks |
+| not kit | dumbsday_v2_props.py | this film's props |
+| not kit | dumbsday_v2_sentinel.py | this film's robots |
+| not kit | dumbsday_v2_set.py | this film's battlefield |

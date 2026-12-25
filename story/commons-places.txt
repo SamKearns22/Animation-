@@ -1,0 +1,7 @@
+# The House of Commons test scene: the ready place, seen by its own twelve TV cameras.
+
+# place: house-of-commons
+
+## plan (the House of Commons, a full House)
+ready: house of commons
+cameras: ready

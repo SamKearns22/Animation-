@@ -60,15 +60,21 @@ def words(F):
 
 
 # -------------------------------------------------------- the floor
+def opened(F, view):
+    """Double doors that open in a shot of this view: whoever goes through them goes through the wall there, and that is right."""
+    names = {r['thing'] for s in F.D['shots'] if s['view'] == view for r in s['changes'] if r['word'] == 'swing' and max(r['a'] + r['b']) > 45}
+    return [p for p in F.pieces(view) if p.it['kind'] == 'swing doors' and p.it['name'] in names]
+
+
 def solid(F, view, up=0.):
     """[(name, x0, x1, d0, d1)]: what stands on the floor of a view's place, for somebody whose feet are `up`."""
     return [(p.it['name'], p.x0, p.x1, p.d0, p.d1) for p in F.pieces(view) if p.d0 is not None and p.it['kind'] not in _NOT and p.d1 > p.d0 + .04 and p.z1 - max(p.z0, up) > .15 and p.z0 < up + 1.
-            and p.x1 - p.x0 < 6]
+            and p.x1 - p.x0 < 6 and p not in opened(F, view)]
 
 
 def room(F, view):
     """(x0, x1, d0, d1) of the room round a view, or None (outdoors, or an old place with no room on a plan)."""
-    return next(((p.x0, p.x1, p.d0, p.d1) for p in F.pieces(view) if p.d0 is not None and p.it['kind'] in _ROOM and p.d1 > p.d0 + 1.), None)
+    return next(((p.x0, p.x1, p.d0, p.d1 + 6. * bool(opened(F, view))) for p in F.pieces(view) if p.d0 is not None and p.it['kind'] in _ROOM and p.d1 > p.d0 + 1.), None)
 
 
 def _in(b, x, d, r):
@@ -291,7 +297,7 @@ def acts(F):
 
 
 # -------------------------------------------------------- real sizes, and words on a phone
-REAL = dict(mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase', hammer='mjolnir', shield='round shield')
+REAL = dict(bailer='cut 2L bottle', mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase', hammer='mjolnir', shield='round shield')
 OUTDOORS = {'terrace', 'shop row', 'street tree', 'rug', 'sunlight', 'pot plant'}             # made as wide as the place asks
 READ = 24                       # dots (of the picture's 1080 across) a letter must be tall to be read on a phone: 9 points, about 1.4 mm
 
@@ -542,6 +548,8 @@ def hand_to_hand(F):
             _reach(F, w, sd, k, ('at', x, d, z, kind), tg, take, dict(thing=on))
             F.lying.append(dict(kind=kind, who=w, sd=sd, mark=dict(mk, move=None), x=x, d=d, z=z, on=on, place=run[2], run=(run[0], tg) if take else (tg, run[1])))
             F.did.append(f'line {k["n"]}: {w} {"takes the " + kind + " off" if take else "puts the " + kind + " down on"} {on} at {tg:.1f} s, and it {"stands there before that" if take else "stays there"}')
+        elif not take and (F.now(F.K[w]['sits'], tg)[0] or {}).get('h') and all(n == 'lap' for n, x in F.arms(w, k['t1'], 'lap').get(sd, [('lap', 1.)]) if x > .02):
+            F.did.append(f'line {k["n"]}: {w} lays the {kind} down in their lap at {k["t1"]:.1f} s')           # flat on the thighs: from there on it is not seen (House of Commons: the Speaker's page)
         elif kind in SMALL:
             _reach(F, w, sd, k, ('pocket',), tg, take)
             F.did.append(f'line {k["n"]}: {w} {"takes the " + kind + " out of" if take else "puts the " + kind + " back in"} a pocket at {tg:.1f} s')

@@ -95,7 +95,7 @@ def main():
     if len(args) < 2:
         sys.exit(__doc__)
     name, specs = args[0], args[1:]
-    film = importlib.import_module(name)
+    film = importlib.import_module(name.replace('-', '_'))      # the film's name as said anywhere else (patriots-2-new) works too
     ts = times(specs, getattr(film, 'FPS', 12))
     if len(ts) > 60:
         sys.exit(f'sheet: {len(ts)} frames is too many for one look (60 at most): use a step, e.g. 0-40/1')

@@ -5,8 +5,10 @@
   keyboard: ...                                               with its mouse on the right (mouse 0: none); its front is the typist's side
   curry tub: ..., style foil | plastic, lid askew | off, stack 2, food 1       takeaway tubs with a smear left in them; sauce pot: ... a small round one
   lager can: ..., state upright | crushed | lying, colour R G B                      440 ml, no brand: a band and a stripe
+        go 0.6, edge .25            it was knocked .6 s ago: it rocks, tips over to its left, rolls to the edge of the desk .25 m in front of it and drops (`changes: the can go 0 to 3, from T by T +3, evenly`)
   single bed: ..., colour (the duvet), second (the frame)     unmade; its front is the foot, the pillow at the far end
   cardboard box: ..., open 1                                  a brown box with its tape
+  night behind: at X Z, depth D, left .16                      everything further from the lens than here sinks into the dark, .16 of it left
   screen light: at X Z, depth D, faces left, wide, high, spread .42, down .5, reach 1.4, layer front
         the whole picture goes near-black blue but for ONE hard-edged flat shape, the light thrown from the screen: at X Z, D is the middle of the screen, spread how fast it opens (metres a metre), reach how far it goes
 Photos: references/patriots-2-new/ (bedroom-1, -2, takeaway-1, crushed-can-1, -2, cardboard-boxes-1).
@@ -168,12 +170,69 @@ def sauce_pot(p, img, cam, a, t):
         F.poly(blob(q * .1, 0, F.h * .96, q * .62, q * .6, r), a['second'] or r.choice(((206, 112, 44), (150, 176, 96), (214, 150, 58))), INK, .8)
 
 
-@piece('lager can', (.066, .066, .15), {'state': 's'}, {'state': 'upright'})
+@piece('lager can', (.066, .066, .15), {'state': 's', 'go': 'n', 'edge': 'n'}, {'state': 'upright', 'go': 0, 'edge': .25})
 def lager_can(p, img, cam, a, t):
     """A lager can, plain: silver ends, a colour, a pale band and a stripe. upright; crushed (squeezed in the middle, leaning); lying on its side along its front."""
     F = Fr(a, p)
     c, s = a['colour'] or (196, 158, 66), a['second'] or (238, 234, 220)
-    can(F, a['state'], c, s, random.Random(int(a.get('seed', 0)) + 3))
+    go = float(a['go'] or 0)
+    if go <= 0:
+        return can(F, a['state'], c, s, random.Random(int(a.get('seed', 0)) + 3))
+    tip, on, down = rolls_off(go, float(a['edge']))
+    if down < -.75:
+        return
+    was = img.copy() if down else None
+    leaning(F, c, s, tip, (0, -on, down))
+    if down:                                                                                 # over the edge: the desk's top hides what has dropped below it, seen from beyond the desk; from this side nothing does
+        if F.lens[1] > -float(a['edge']):
+            y = _line_y(F, img, cam, float(a['edge']))
+            img.paste(was.crop((0, y, *img.size)), (0, y))
+
+
+ROCK, TIP, OFF = .35, .40, 1.05         # the can's own times: it rocks, tips over, rolls to the edge (seconds each)
+
+
+def rolls_off(t, edge):
+    """A knocked can t seconds on: (how far it has tipped, degrees; how far it has rolled, metres; how far below the desk). It rocks, goes over, rolls, slowing, to the edge, and drops by weight."""
+    if t < ROCK:
+        return 8 * math.sin(math.pi * 2 * t / ROCK) * (.6 + .4 * t / ROCK), 0., 0.
+    t -= ROCK
+    if t < TIP:
+        return 90 * (t / TIP) ** 2.3, 0., 0.
+    t -= TIP
+    v = 1.6 * edge / OFF                                                                     # its speed at first; a third of it is left at the edge
+    k = 2 * (v * OFF - edge) / OFF ** 2
+    if t <= OFF:
+        return 90., v * t - k * t * t / 2, 0.
+    q = t - OFF
+    return 90., edge + (v - k * OFF) * q, -9.81 * q * q / 2
+
+
+def _line_y(F, img, cam, edge):
+    """The desk's far edge under the can, in the picture's own rows."""
+    q = F.two([(0, -edge, 0), (.05, -edge, 0), (0, -edge + .01, 0)])
+    return int(cam.P(*q[0])[1])
+
+
+def leaning(F, c, s, tip, at):
+    """A can tipped `tip` degrees to its own left about the rim it stands on, then rolling away from its place (its stripe goes round with it)."""
+    R, H, tin = .033, .15, (204, 208, 214)
+    o, a = np.array(at, float), math.radians(abs(tip))
+    g = 1. if tip >= 0 else -1.
+    foot = o + (-g * R, 0, 0)
+    ax = lambda q: tuple(foot + (g * (R * math.cos(a) - q * math.sin(a)), 0, q * math.cos(a) + R * math.sin(a)))          # noqa: E731
+    rod(F, ax(0), ax(H), R * .8, R * .8, tin, dk(tin, .86))
+    rod(F, ax(.009), ax(H - .012), R, R, c, tin)
+    rod(F, ax(.05), ax(.104), R * 1.005, R * 1.005, s, None, INK, DT)
+    k = -o[1] / R + math.radians(20)
+    up = np.array([g * math.cos(a), 0, math.sin(a)])                                         # across the can, away from the floor
+    e = []
+    for x, q in ((.058, .45), (.096, .45), (.096, -.45), (.058, -.45)):
+        e.append(tuple(np.array(ax(x)) + R * 1.01 * (math.sin(k + q) * up + np.array([0, math.cos(k + q), 0]))))
+    m = np.array(ax(.077))
+    n = math.sin(k) * up + np.array([0, math.cos(k), 0])
+    if (np.array(F.lens) - m) @ n > 0:
+        F.poly(e, dk(c, .8), INK, .8)
 
 
 def can(F, state, c, s, r, at=(0, 0, 0), roll=0.):
@@ -291,6 +350,14 @@ def cardboard_box(p, img, cam, a, t):
 
 
 # ================================================================================================ the light
+@kind('night behind', params={'left': 'n'}, defaults={'left': .16}, plan=True, band=True, dims=True)
+def night_behind(p, img, cam, a, t):
+    """Whatever is already painted (everything further from the lens than this) sinks into the dark, `left` of it to be seen: the light of a screen falls on who sits at it and his desk, not on the far wall."""
+    A = np.asarray(img).astype(np.float32)
+    A[..., :3] *= a['left']
+    img.paste(Image.fromarray(A.clip(0, 255).astype(np.uint8), img.mode))
+
+
 @kind('screen light', params={'faces': 's', 'wide': 'n', 'high': 'n', 'spread': 'n', 'down': 'n', 'reach': 'n'}, defaults={'faces': 'left', 'wide': .5, 'high': .29, 'spread': .42, 'down': .5, 'reach': 1.4}, plan=True, overall=True)
 def screen_light(p, img, cam, a, t):
     """Night over the whole picture, people too, but for one flat hard-edged shape: the light from a screen. Seen from the side it is a wedge; from the screen itself, a rectangle round whoever sits there."""

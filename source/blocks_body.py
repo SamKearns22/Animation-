@@ -203,6 +203,14 @@ def acting(s, f):
     return {k: v for k, v in ex.items() if isinstance(v, tuple) and any(v) or not isinstance(v, tuple) and abs(v) > .02}
 
 
+def _ease01(y, a, b):
+    q = min(1., max(0., (y - a) / (b - a)))
+    return float(q) ** 2 * (3 - 2 * float(q))
+
+
+_BEND = [(_ease01(y, .02, .17), _ease01(y, .13, .31)) for y in YS]      # how far each slice of the trunk goes with waist and chest (once: worked out per call it was a third of a film's start-up, 25 Dec)
+
+
 def joints(who, F):
     """Every joint (metres, the room) of `who` in frame F."""
     s = CAST[who] if isinstance(who, str) else who
@@ -210,12 +218,13 @@ def joints(who, F):
     J = dict(who=who, s=s, F=F, k=k, P=np.asarray(F['root'], float), R=R)
     Rp, Ra, Rc = R[B['pelvis']], R[B['abdomen']], R[B['chest']]
     # the spine: hips, waist and chest blocks joined by one smooth bend of constant length
-    st = lambda y, a, b: float(np.clip((y - a) / (b - a), 0, 1)) ** 2 * (3 - 2 * float(np.clip((y - a) / (b - a), 0, 1)))
     Q, C = [], []
-    for y in YS:
-        u, v = st(y, .02, .17), st(y, .13, .31)
-        Q.append(Rp if u == 0 else Rc if v == 1 else ortho((Rp * (1 - u) + Ra * u) * (1 - v) + Rc * v))
+    for u, v in _BEND:
+        Q.append(Rp if u == 0 else Rc if v == 1 else (Rp * (1 - u) + Ra * u) * (1 - v) + Rc * v)
     Q = np.array(Q)
+    mid = [i for i, (u, v) in enumerate(_BEND) if u != 0 and v != 1]
+    a_, _, b_ = np.linalg.svd(Q[mid])                         # (ortho, all the slices at once)
+    Q[mid] = a_ @ b_
     i0 = int(np.argmin(abs(YS)))
     c = np.zeros((len(YS), 3))
     for i in range(i0 + 1, len(YS)):

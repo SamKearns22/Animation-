@@ -1,0 +1,156 @@
+{
+ "round": 3,
+ "stage": "animatic",
+ "panels": [
+  {
+   "t": 1.0,
+   "is": "The protester in a balaclava typing an angry message at night, only light the computer screen",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/bedroom-1.jpg",
+    "references/patriots-2-new/takeaway-1.jpg"
+   ],
+   "set": "boxroom"
+  },
+  {
+   "t": 7.0,
+   "is": "The same, the camera pushed in",
+   "parts": "APO",
+   "refs": [],
+   "set": "boxroom"
+  },
+  {
+   "t": 8.55,
+   "is": "An insert: his fingers jabbing the keys beside a lager can",
+   "parts": "AO",
+   "refs": [],
+   "set": "boxroom"
+  },
+  {
+   "t": 10.0,
+   "is": "Back to him, nearer",
+   "parts": "AP",
+   "refs": [],
+   "set": "boxroom"
+  },
+  {
+   "t": 11.4,
+   "is": "A lifeboat skims the rough grey English Channel, spray off the bow",
+   "parts": "AOS",
+   "refs": [
+    "references/patriots-2-new/lifeboat-crew.jpg"
+   ],
+   "set": "sea"
+  },
+  {
+   "t": 14.2,
+   "is": "Volunteer crew at the rail stare ahead, concerned and serious",
+   "parts": "AP",
+   "refs": [
+    "references/patriots-2-new/crew-1.jpg"
+   ],
+   "set": "sea"
+  },
+  {
+   "t": 18.0,
+   "is": "The lifeboat draws up behind an overloaded grey inflatable of twelve cold, tired people: dignified, individual, never the joke",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/dinghy-1.jpg",
+    "references/patriots-2-new/dinghy-2.jpg"
+   ],
+   "set": "sea"
+  },
+  {
+   "t": 28.0,
+   "is": "The protester seen from where his screen is, lit by it, typing",
+   "parts": "AP",
+   "refs": [],
+   "set": "boxroom"
+  },
+  {
+   "t": 39.5,
+   "is": "Inside an ambulance: he lies under an oxygen mask, a woman and a man paramedic tend him calmly",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/ambulance-in-1.jpg",
+    "references/patriots-2-new/paramedics-1.jpg"
+   ],
+   "set": "ambulance"
+  },
+  {
+   "t": 44.5,
+   "is": "He is wheeled through the swing doors of A&E",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/swing-doors-1.jpg",
+    "references/patriots-2-new/trolley-1.jpg"
+   ],
+   "set": "hospital"
+  },
+  {
+   "t": 47.0,
+   "is": "The staff gather round the bed; the paramedic says it is a heart attack",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/bay-1.jpg",
+    "references/patriots-2-new/trolley-1.jpg"
+   ],
+   "set": "hospital"
+  },
+  {
+   "t": 53.0,
+   "is": "The calm, kind doctor gives a straight-faced speech, steady medium close-up",
+   "parts": "AP",
+   "refs": [
+    "references/patriots-2-new/doctor-1.jpg"
+   ],
+   "set": "hospital"
+  },
+  {
+   "t": 63.0,
+   "is": "The protester alone on the trolley in the empty bay",
+   "parts": "APOS",
+   "refs": [
+    "references/patriots-2-new/bay-1.jpg"
+   ],
+   "set": "hospital"
+  },
+  {
+   "img": "source/data/critique-src/p2n-topple.png",
+   "is": "Strip: his eyes cross, he clutches his chest and topples sideways off his chair, a can rolls off the desk",
+   "parts": "PM",
+   "refs": [],
+   "strip": true
+  },
+  {
+   "img": "source/data/critique-src/p2n-hand.png",
+   "is": "Strip: a crew member reaches out a hand and a man in the inflatable takes it",
+   "parts": "PM",
+   "refs": [],
+   "strip": true
+  },
+  {
+   "img": "source/data/critique-src/p2n-amb.png",
+   "is": "Strip: her line about a bloody taxi service; the man paramedic rolls his eyes in agreement",
+   "parts": "PM",
+   "refs": [],
+   "strip": true
+  },
+  {
+   "img": "source/data/critique-src/p2n-doors.png",
+   "is": "Strip: he is wheeled through the doors of A&E",
+   "parts": "PM",
+   "refs": [],
+   "strip": true
+  },
+  {
+   "img": "source/data/critique-src/p2n-off.png",
+   "is": "Strip: the doctor has suggested lunch; everyone nods agreeably and walks off together, chatting",
+   "parts": "PM",
+   "refs": [],
+   "strip": true
+  }
+ ],
+ "notes": []
+}

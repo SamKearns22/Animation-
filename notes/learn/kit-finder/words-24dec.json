@@ -34,7 +34,7 @@
 ["sound effect of a hit or a crash",["audiokit.py","sfx.py"]],
 ["hands: fingers, holding a cup",["blocks_poses.py","grips.py","blocks_flat.py","hands3d.py"]],
 ["edge light on a person at night",["house_look.py","blocks_look.py","satire_style.py","lightcheck.py"]],
-["the despatch box and benches of the Commons",["commons_set.py","commons_crowd.py","blocks_chamber.py"]],
+["the despatch box and benches of the Commons",["commons_set.py","places_chamber.py","blocks_chamber.py"]],
 ["download a photo of a politician",["wikifetch.py","whophotos.py"]],
 ["dance routine on the beat of the music",["blocks_dance.py","unison.py"]],
 ["wrinkles and age lines on the face",["blocks_face.py","agelines.py"]]]
