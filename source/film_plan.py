@@ -11,7 +11,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen. `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
-    sound: FILE | at TIME, gain .8                    an effect, its real start on the TIME
+    sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
@@ -1558,6 +1558,15 @@ class Film:
         return out
 
 
+def _sound(q):
+    """A plan's `sound:` as a file: one from the store by its name or number (sounds.py), or a file of the film's own."""
+    import sounds
+    f = sounds.path(q['file']) or next((p for p in (os.path.join(HERE, 'audio', q['file']), os.path.join(ROOT, q['file'])) if os.path.exists(p)), None)
+    if f is None:
+        raise Bad(f'line {q["n"]}: no sound "{q["file"]}" in the store or source/audio. In the store: {sounds.near(q["file"])}')
+    return f
+
+
 # ------------------------------------------------------------------------------------------------ a film module's names
 def film(g, name):
     """Everything film_engine, the checks and the tools ask a film module for, put in g (its globals()). What the film sets for itself after this call is its own."""
@@ -1626,9 +1635,7 @@ def film(g, name):
                 seg = ln['_voice'][:max(0, n - i)]
                 voice[i:i + len(seg)] += seg
         for q in F.D['sounds']:
-            f = next((p for p in (os.path.join(HERE, 'audio', q['file']), os.path.join(ROOT, q['file'])) if os.path.exists(p)), None)
-            if f is None:
-                raise Bad(f'line {q["n"]}: no sound file {q["file"]} (source/audio)')
+            f = _sound(q)
             filmkit.place(rest, MA.load(f), at=F.when(q['at'], q['n']), sr=F.sr, gain=q['gain'])
         for w in F.cast:                                                                          # the thud of a fall, on the drawing he lands on (blocks_falls; `quiet` after the fall leaves it out)
             for k in F.moves[w]:

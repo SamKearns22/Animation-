@@ -90,6 +90,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 |---|---|---|
 | **Made sounds, timed from a plan:** key clicks in step with words, can clink, chair crash, can rolling and dropping, boat engine and idle, wave slap, spray, gull, heart monitor beep, trolley rattle and wheels, swing doors, steps in and away, far chatter, a choke, a gurgle | `source/patriots_2_new_sound.py` | each is a function to copy; run it again whenever the plan's times move |
 | Sam's recordings: checked, cleaned, softened; the moment each word is said | `source/voices.py`, `source/takes.py`, `source/audiokit.py`, `source/words.py` | `python3 source/words.py hear TAKE.m4a` |
+| **Every sound effect we have used** (111, by plain name and number): find, add, play them all on Sam's phone | `source/sounds.py`, `sounds/list.tsv`, `sounds/store/` | in a plan: `sound: glass smash \| at TIME` |
 | Subtitles, swears, Hook Text, one loudness, the finishing step | `source/subtitles.py`, `source/swearcheck.py`, `source/hook_text.py`, `source/loudness.py`, `source/finish.py` | |
 | The sign-off and its follow lines, only when asked | `source/signoff.py`, `source/follow_line.py` | |
 | A mouth with no face opens with the voice | `source/mouths.py` (`loudness_open`) | the Sorting Hat |
