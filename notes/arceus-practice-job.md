@@ -28,7 +28,7 @@ The clip: `animations/arceus-practice.mp4`; its code, the pattern to copy: `note
 - Someone tied to the left of him is drawn over his raised forelegs: right, as they stand nearer us.
 
 **The magic, `source/cosmic.py`.** `night`, `star`, `circle`, `hole`, `snap`, `loose`, `drawn_in` (the way in, whole), `hanging` + `spin` (a person streaming from the rope, then turned and shrunk). In the clip the hole is .62 m from middle to edge and stands 4.6 m up; the person is in the air about 2.2 s.
-- If Sam's answer is "stretched", only `drawn_in` / `spin` change.
+- Whole, spinning and shrinking, as Sam answered (25 Dec).
 - Light trousers or an outline of light on whoever goes in: dark clothes vanish against the black (a footman's dark uniform needs thinking about).
 
 **Learned:** three ropes and a 3.2 m animal need a picture about 5.7 m wide in 9:16, so people come out about 330 dots tall of 1920; the King near us at one side must not cover a rope.
