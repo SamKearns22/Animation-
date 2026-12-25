@@ -559,6 +559,7 @@ class Draw:
     def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0., shake=0., turned=0.):
         self.F, self.P, self.box, self.bg = F, F.P if WAY < 2 else paper(F), box, bg
         self.turned = float(np.sign(turned)) if R is not None else 0.      # turned a little towards us: +1 the face goes to the right of the picture, -1 to the left (_inward; Sam, 25 Dec, the shop queue)
+        self.tin = self.turned                                 # the same, kept while _ln works back from the picture
         self.shake = shake                                     # a flat head shake: the drawn face slides sideways, the outline, hair and ears a little the same way (Sam, 24 Dec)
         self.slide = slide                                     # a flat nod: the drawn face slides down (or up) between the hair and the neck, nothing is tipped (Sam, 24 Dec)
         rest = F.P.get('rest', {})                             # their own resting look, under whatever they feel now
@@ -648,12 +649,22 @@ class Draw:
         if self.slide:
             X[:, 1] = y + 2.0 * self.slide * (1 - .55 * ss(np.abs(x), 35, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(y, self.P['mouth_y'], self.F.y1))
         if self.shake:
-            X[:, 0] = x + 2.0 * self.shake * (1 - SHAKE_EDGE * ss(np.abs(x), 30, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110))
+            X[:, 0] = x + 2.0 * self.shake * (1 - SHAKE_EDGE * ss(self._from_middle(x, y), 30, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110))
         return X
 
     def _card(self):
         """Hair lying on the shoulders is cut from the same card as the head (WAY): it slides with it."""
         return np.array([STIFF[0] * self.shake, STIFF[1] * self.slide, 0.]) if WAY else 0.
+
+    def _from_middle(self, x, y):
+        """How far from the middle of the FACE, 125 at its edge. Turned in, the middle is not the middle of the head: counted from there, the eyes and nose were taken for the edge and a head shake
+        moved them 5 dots (Christmas Preach shot 5, 25 Dec)."""
+        if not self.tin:
+            return np.abs(x)
+        was, self.turned = self.turned, self.tin
+        c, a, b = (self._inward(np.full(len(y), q), y) for q in (0., -125., 125.))
+        self.turned = was
+        return np.abs(x - c) / np.maximum(np.where(x > c, b - c, c - a), 25.) * 125
 
     def _nose_tip(self):
         """How low the tip of the nose is: where the face's own profile stands furthest out."""

@@ -82,7 +82,9 @@ changes: the drive lean 0 to 1, from line 5 end +.4 by line 5 end +1.1
 changes: the drive lean 1 to 0, from line 5 end +3 by line 5 end +3.4
 changes: the drive dark 1 to 0, from line 5 end +3.5 by line 5 end +4.3
 # "Add an droll eyebrow raise when the gravity magic occurs": up as the hole opens, held while the man goes and into the daylight, then down
-K face: unimpressed | droll from line 5 end +.55 by line 5 end +.8 | unimpressed from line 5 end +5.1 by line 5 end +5.4
+# Sam, 25 Dec: "Have Charles close his eyes and shake his head as the servant gets sucked into the portal": the man leaves the ground at +.8, comes loose at +1.9, is gone at +3.05
+K face: unimpressed | droll from line 5 end +.55 by line 5 end +.8 | shut from line 5 end +1.5 by line 5 end +1.7 | unimpressed from line 5 end +3.4 by line 5 end +3.6
+K shakes: at line 5 end +1.7
 K looks: right | up right from "genetic" by "genetic" +.5 | right from line 5 end +4.3 by line 5 end +4.7
 # the star's own light on him
 K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line 5 end +4.3

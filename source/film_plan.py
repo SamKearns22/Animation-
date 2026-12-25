@@ -30,7 +30,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
-    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
+    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front, and side on with `turns: in`; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
@@ -52,6 +52,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
 HOW  Film(name) .. the text read (parse) and timed (when) | state(t) .. everything that is on the drawing at t: camera, people, each one's frame | paint(state) .. the picture, through places.paint_with, so sets,
   people and things go far to near by their metres; the ONE place people are drawn (blocks_people.draw), so what the clipping tools build there reaches every film | key(t) .. a fingerprint of what is on that drawing
   (film_engine keeps a drawing until ITS fingerprint changes: a changed line of the plan redraws only the drawings it changes) | faults() .. what cannot be drawn as written | film(g, name) .. a film module's names
+  THE FILM'S LIST .. every thing drawn (held, sat on, of the set, laid in by extra) gets its row in notes/FILM.md "Plan extras", with its real size, by itself (proprows): `DONE FOR YOU`, or `CANNOT TELL` what it is
   EXTRA .. a film may add extra(t) -> [(metres from the camera, draw(img), anything that tells one drawing from the next)] for what the plan has no words for yet (a fight, a crowd, a car)
 """
 import hashlib
@@ -1562,8 +1563,8 @@ class Film:
             for w in s['people']:
                 for k in self.K[w]['shakes']:
                     if s['t0'] <= k['t0'] < s['t1'] and self.mark(w, k['t0']):
-                        v = next((q['view'] for q in self.state(k['t0'] + .25)['people'] if q['who'] == w), 'front')
-                        if v != 'front':
+                        v, in_ = next(((q['view'], (q.get('f') or {}).get('head_in')) for q in self.state(k['t0'] + .25)['people'] if q['who'] == w), ('front', 0))
+                        if v != 'front' and not in_:                                        # (`turns: in`: his face is towards us, and it shows)
                             out.append(f'line {k["n"]}: shot {s["name"]}: {w} shakes their head ' + ('with their back to us: it hardly shows' if v == 'back' else 'side on: nothing would move') + ' (it reads from the front: `faces us`)')
             for a, w in enumerate(s['people']):
                 for v in s['people'][a + 1:]:
@@ -1865,6 +1866,12 @@ def tell(F):
     return PH.words(F) + ['CANNOT: ' + q for q in F.faults()]
 
 
+def listed(g):
+    """Everything the film draws has its row in the film's list, with its real size: put in by itself (proprows), and said."""
+    import proprows
+    return proprows.settle(g['FROM_PLAN'], g)
+
+
 def main(g, a=None):
     """cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp]"""
     import audiokit as MA
@@ -1876,13 +1883,13 @@ def main(g, a=None):
         g['cast_sheet'](a[1])
     elif a[0] == 'stills':
         B.SS = 1
-        print('\n'.join(tell(g['FROM_PLAN'])))
+        print('\n'.join(tell(g['FROM_PLAN']) + listed(g)))
         os.makedirs(a[1], exist_ok=True)
         for x in a[2:]:
             g['frame_image'](float(x)).convert('RGB').save(os.path.join(a[1], f't{x}.jpg'), quality=88)
     elif a[0] == 'check':
         B.SS = 1
-        print('\n'.join(PH.words(g['FROM_PLAN'])))
+        print('\n'.join(PH.words(g['FROM_PLAN']) + listed(g)))
         g['checks']()
         f = g['audits']()
         import audit
@@ -1890,7 +1897,7 @@ def main(g, a=None):
         print('\n'.join(['AUDIT: ' + x for x in f]) or 'audit: clean')
     elif a[0] == 'final':
         small = '--small' in a
-        print('\n'.join(tell(g['FROM_PLAN'])))
+        print('\n'.join(tell(g['FROM_PLAN']) + listed(g)))
         g['SUBS_IN_PICTURE'] = '--span' in a                       # rule 70: a whole render goes on to finish.py
         g['FROM_PLAN'].rendering = '--span' not in a
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
@@ -1936,6 +1943,10 @@ if __name__ == '__main__':
         else:
             F = Film(a[1])
             print('\n'.join(tell(F)) or 'nothing wrong in the plan')
+            own = os.path.join(HERE, F.name.replace('-', '_') + '.py')
+            if os.path.exists(own):                                                                  # its things in the film's list; the film's own file is only read when it draws something itself
+                more = re.search(r'^def extra\(', open(own, encoding='utf-8').read(), re.M)
+                print('\n'.join(listed(vars(__import__(own.rsplit(os.sep, 1)[1][:-3])) if more else dict(FROM_PLAN=F))))
             print('\n'.join('WORDS (look, not a fault): ' + q for q in PH.readable(F)))
             print('\n'.join('FACES (look, not a fault): ' + q for q in F.sizes()))
     except Bad as e:
