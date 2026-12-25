@@ -638,12 +638,13 @@ class Draw:
         if 'ear' in self.P and self.rear:                        # a beard ends at the ear on our side; behind it is the back of the head
             e = self.P['ear']; x = float(self._inward(np.array([-self.turned * .97 * float(self.F.hw(e['y']))]), np.array([float(e['y'])]))[0]) * self.turned
             X = (np.arange(self.N.shape[1]) / r + self.box[0])[None] - PIVOT[0]; Y = (np.arange(self.N.shape[0]) / r + self.box[1])[:, None] - PIVOT[1]
-            m = (self.N == BEARD) & ((X * self.R[0, 0] + Y * self.R[1, 0]) * self.turned < x + 8) & (Y < e['y'] + 34 - PIVOT[1]); self.N[m] = 0
+            m = ((X * self.R[0, 0] + Y * self.R[1, 0]) * self.turned < x + 8) & (Y < e['y'] + 34 - PIVOT[1]); self.N[m & (self.N == BEARD)] = 0
+            self.past = 1 - cv2.resize(m.astype(np.float32), (self.W, self.H), interpolation=cv2.INTER_LINEAR)
         for n, (T, i) in enumerate(self.rear):
             m = np.zeros(self.N.shape, np.uint8); cv2.fillPoly(m, [np.round((T[:, :2] - [self.box[0], self.box[1]]) * r * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
             if not n:                                            # crown, back and nape run into one another in one easy curve
                 on = np.isin(self.N, (HAIR, HAIRIN, SKIN)) | (m > 0); q = cv2.copyMakeBorder(on.astype(np.uint8), 80, 80, 80, 80, cv2.BORDER_CONSTANT, value=0)
-                q = cv2.morphologyEx(q, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (141, 141)))[80:-80, 80:-80] > 0
+                top = cv2.convexHull(cv2.findNonZero(q[:80 + max(1, int((-30 - self.box[1]) * r))])); q[:] = 0; cv2.fillConvexPoly(q, top, 1); q = q[80:-80, 80:-80] > 0
                 yy = np.arange(self.N.shape[0])[:, None] / r + self.box[1] < -40; m = (m > 0) | (q & yy & (self.N == 0))
             on = (m > 0) & np.isin(self.N, (0, SKIN, NECK) if i == HAIR else (0,))
             on &= ~((self.N == SKIN) & (self.D > -100)); self.N[on] = i; m = (m > 0) & (self.N == i); self.D[m] = np.maximum(self.D[m], -140)
@@ -941,7 +942,7 @@ class Draw:
         if self.F.knit:
             self.wool(hair)
         if self.on:
-            BD.front(self, skin, face)
+            past = getattr(self, 'past', 1.); BD.front(self, skin * past, face * past)
         self.features(skin, face)
         if self.on:
             BD.front_over(self, face)

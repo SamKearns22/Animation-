@@ -20,3 +20,13 @@ Yours: `source/blocks_flat.py`, `source/blocks_face.py`, `source/blocks_side.py`
 
 ## Where it stands
 - 25 Dec: opened by the film's first chat, on Sam's words above.
+- 25 Dec (chat session_01J1JB7XyXabXWXJQBHb6m4X): **BUILT, on the main line, picture sent to Sam, waiting for his yes.** `notes/learn/turned-in/turned-in.jpg`.
+  - In a plan: add `, turned in` after `faces left`, `faces right` or `faces C`. A fresh `faces` line without it turns them square again. Not for somebody sat (the plan refuses it); a walk is side on until it ends.
+  - How: the front drawing slid the way he faces, most in the middle (body: `blocks_flat._inward`, so every garment has it; head: `blocks_face._inward`). The near ear comes in, the far one goes, the nose has its far edge, and the back of the head, bun and ponytail come from the person's own SIDE drawing, narrowed (`_backhead`). The photo of the King turned was used to check, not traced.
+  - Looked at: the seven, both ways; pointing, arm aside, folded, hips, clasped, chin; talking, blinking, frowning, head shake; the real shop shot through the plan (people fit, the King is the King).
+  - Checked: 24 people and views drawn front, side and back are the same dot for dot as before; over 10 s standing no arm changes side and nothing jumps.
+  - Left as found, seen on the way: (1) an overcoat's sleeve loses its edge line when the hand is at the chin or clasped, from the front too; (2) a faint pale rim between a beard and a scarf from the front (gone when turned in).
+  - Tried at phone size only, one way round: glasses, lab coat, The Patriot's balaclava (its back of head is not added), school robe, Thor's cape, three politicians. Not tried: children, held things, skirts.
+  - `kittests.py knee_one_shape` fails, and fails the same on the main line without this work: the old solid figures' knee.
+  - If Sam passes it: change "Three-quarter: never" in guides/kit-catalogue.md and rule 38.
+  - Beards branch `claude/dumbsday-v2-beards`: looked at first; its beard work reached the main line another way, the rest is older code and that film's own video. Not merged.

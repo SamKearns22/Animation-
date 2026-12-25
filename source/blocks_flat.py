@@ -11,6 +11,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   chair(sheet, **seat_of(G)) .... a flat chair, side or front, under whoever sits in drawing G
   G['seam'] ............ after person(): where each hanging sleeve's inner line stopped (share of the upper arm) and how far it bends out
   proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
+  frame['turned'] = 1 | -1 . turned a little towards us, facing the right or the left of the picture (_inward; in a plan: `faces left, turned in`): the front drawing slid the way he faces, flat; standing only
   Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
   jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
 
@@ -1897,6 +1898,10 @@ def _head(S, G):
         if small > 1:
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
+    if G['turned'] and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
+        ink, nk_ = np.array(INK, float), np.array(F.P['col']['shade'], float) - np.array(INK, float)
+        w_ = np.clip(1.15 - ((im[..., :3].astype(float) - ink) @ nk_) / (nk_ @ nk_), 0, 1)
+        head = np.where(head & (fore == 0), np.where(w_ > .35, w_, 0.), head.astype(float))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
