@@ -33,3 +33,12 @@ F*** you, I want the card for my royal collection, not your filthy monstrosity.
 ### 2026-12-25T11:58:14
 References. 1 and 2, king at Highgrove, 3, king on drive at Highgrove, 4 and 5, Arceus, 6, Arceus using cosmic magic
 
+### 2026-12-25T12:08:49
+1
+Y
+1
+1
+Y
+N
+Y
+
