@@ -298,6 +298,8 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
+    if G['side'] and J['F'].get('limp'):                            # blocks_falls: a slack limb lies out over the floor towards us or away, and is drawn as short as it looks
+        return m, e
     if G['side'] and leg or G['side'] and not G['act'] and np.linalg.norm(e - A) > .55 * (l1 + l2):   # (an act's arm is drawn where its elbow is, so it can swing across)
         d = e - A
         if not leg:                                                # an arm reaching partly to us or away is drawn shorter, never bent more than it is
@@ -1752,17 +1754,21 @@ def _head(S, G):
     if bare:
         F = _without(F)
     Rh, Rc = J['R'][B.B['head']], J['R'][B.B['chest']]
-    yaw = VIEWS[v] + (p['head'] or 0)
+    loll = 90. if G['side'] and J['F'].get('loll') else 0.           # blocks_falls: a slack head rolled over on its side: the flat face drawing, straight on, laid over. One or the other, nothing turned in between (Statement Three)
+    yaw = VIEWS[v] + (p['head'] or 0) - loll * G['face']
     H = B.Ry(-(VIEWS[v] + 0)) @ Rh                                   # the head against a body facing the way it is drawn
     if G['side']:
         roll = math.degrees(math.atan2(Rh[0, 1], Rh[1, 1])) * .9
     else:                                                            # from ear to ear, so that a deep nod is not read as a tilt
         o = 1 if v == 'front' else -1
         roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
+    roll += float(J['F'].get('tilt', 0.)) * G['face']
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
     nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))), -14, 14)) if facing else 0.
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5
+    if loll:
+        nod = 0.
     A2 = _on(G, B.COLLAR)
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
@@ -1979,7 +1985,7 @@ def arms_behind(G):
     return [sd for sd in 'LR' if (G['z' + sd] < -.12 if G['view'] == 'front' else G['z' + sd] < -.30 or G['z' + sd] < -.05 and across(sd))]
 
 
-def person(S, G):
+def _person_on(S, G):
     """The whole person, back to front. Drawn by a film's own route (not blocks_people.draw), the clipping checks are handed them all the same (cover.side_door, 24 Dec)."""
     c = sys.modules.get('cover')
     mine = c is not None and S.lab is None and c.side_door(S, G)
@@ -1988,6 +1994,21 @@ def person(S, G):
     finally:
         if mine:
             c.side_done(S, G)
+
+
+def person(S, G):
+    """One person drawn on the sheet. Someone lying after a fall (blocks_falls) ends at the floor: a belly or hair that would dip into it is pressed flat there, with its line."""
+    if not G['J']['F'].get('fall') or min(G['J']['P'][1], G['J']['at'](B.SHY)[1]) > .6 * G['k']:
+        return _person_on(S, G)
+    y = max(0, int(round(S.pt((0., -.010))[1] * S.im.shape[0] / S.H)))
+    was = S.im[y:].copy()
+    out = _person_on(S, G)
+    if y < S.im.shape[0]:
+        hit = np.abs(S.im[y:min(y + 3, S.im.shape[0])].astype(int) - was[:3].astype(int)).sum(-1).max(0) > 60
+        S.im[y:] = was
+        w = max(1, int(round(S.lw * S.im.shape[0] / S.H * .9))) if hasattr(S, 'lw') else 2
+        S.im[max(0, y - w):y][:, hit] = (38, 32, 30)
+    return out
 
 
 def _person(S, G):

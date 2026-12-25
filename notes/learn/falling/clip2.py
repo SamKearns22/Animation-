@@ -81,7 +81,7 @@ if __name__ == '__main__':
         print(len(J), 'drawings', round(t, 1), 's', flush=True)
         q = None if still else subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '12', '-i', '-', '-i', '/tmp/falls.wav', '-r', '24', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         P, last = [], 0
-        for i, im in enumerate(ex.map(draw, J, chunksize=6)):
+        for i, im in enumerate(ex.map(draw, J, chunksize=18)):
             if q:
                 q.stdin.write(im.tobytes())
             else:

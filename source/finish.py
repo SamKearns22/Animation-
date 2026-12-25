@@ -307,6 +307,9 @@ def main():
             if os.path.realpath(a) != os.path.realpath(os.path.join(keep, b)):
                 shutil.copy(a, os.path.join(keep, b))
         print(f'kept on GitHub: animations/drafts/{slug}-animatic.mp4 and -clean.mp4 (commit and push them)')
+        import beside                              # Sam's Y, 25 Dec: each of his notes, the version he watched beside this one
+        beside.tell(slug, os.path.join(keep, f'{slug}-animatic.mp4'), clean=os.path.join(keep, f'{slug}-clean.mp4'), out=os.path.join(keep, f'{slug}-beside.mp4'))
+        beside.keep_shots(slug)
 
 
 if __name__ == '__main__':

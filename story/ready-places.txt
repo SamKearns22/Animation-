@@ -194,14 +194,14 @@ people: A 3.4, B 3.4
 
 # place: house-of-commons
 # The real room, measured and painted flat, full of MPs; at our people's size (x minus: the government's side; depth 0: the Table's door end, plus towards the Speaker). The words: top of source/places_chamber.py.
-# At a box: -1.6235 0.8294 (the government's), 1.6235 0.8294 (the opposition's). The Speaker: at 0 9.0706, up 0.5176, sits 0.4235. A seat: python3 source/places_chamber.py seats
+# At a box: -1.3794 0.8294 (the government's), 1.3794 0.8294 (the opposition's). The Speaker: at 0 9.0706, up 0.5176, sits 0.4235. A seat: python3 source/places_chamber.py seats
 
 ## plan (the House of Commons, a full House)
 commons chamber: x -8.1765 to 8.1765, z 0 to 14, depth -10.8235 to 13.5294 (the chamber)
 full benches: x -8.17 to 8.17, z 0 to 13, depth -10.82 to 13.52 (the benches)
-stands here: x -1.5618 to 1.5618, z 0 to 0.6275, depth 0 to 5.3647 (the Table)
-stands here: x -1.4088 to -0.9147, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the government box)
-stands here: x 0.9147 to 1.4088, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the opposition box)
+stands here: x -1.3176 to 1.3176, z 0 to 0.6275, depth 0 to 4.5176 (the Table)
+stands here: x -1.1647 to -0.6706, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the government box)
+stands here: x 0.6706 to 1.1647, z 0.6275 to 0.8235, depth 0.5059 to 1.1529 (the opposition box)
 
 ## view: commons-1 (from the Speaker's end: the government's box and the packed benches behind it)
 camera: up 3.112941, horizon 960, lens 4091.4383, at -2.272941 13.176471, facing 176.989218, tilt -9.472483
@@ -210,10 +210,10 @@ camera: up 3.112941, horizon 960, lens 4091.4383, at -2.272941 13.176471, facing
 camera: up 4.492941, horizon 960, lens 946.8587, at -0.034118 -8.705882, facing 0.992000, tilt -40.951000
 
 ## view: commons-3 (whoever is at the government's box, front on)
-camera: up 2.600000, horizon 960, lens 10837.4205, at 6.117647 1.176471, facing -92.436648, tilt -9.524448
+camera: up 2.600000, horizon 960, lens 10507.2785, at 6.117647 1.176471, facing -92.515876, tilt -9.827298
 
 ## view: commons-4 (whoever is at the opposition's box, front on)
-camera: up 2.600000, horizon 960, lens 10837.4205, at -6.117647 1.176471, facing 92.567013, tilt -9.523519
+camera: up 2.600000, horizon 960, lens 10507.2800, at -6.117647 1.176471, facing 92.650476, tilt -9.826338
 
 ## view: commons-5 (the Speaker in the chair, waist up)
 camera: up 2.254118, horizon 960, lens 19145.2941, at 0.000000 -8.588235, facing 0.000000, tilt -1.785364
@@ -222,22 +222,22 @@ camera: up 2.254118, horizon 960, lens 19145.2941, at 0.000000 -8.588235, facing
 camera: up 2.254118, horizon 960, lens 14170.4213, at 0.000000 -8.588235, facing 0.000000, tilt -2.197526
 
 ## view: commons-6 (the government's front bench, low across the Table)
-camera: up 1.882353, horizon 960, lens 3470.3444, at 3.529412 -0.588235, facing -78.241050, tilt -8.522306
+camera: up 1.882353, horizon 960, lens 3319.6090, at 3.529412 -0.588235, facing -77.681794, tilt -8.911024
 
 ## view: commons-7 (the opposition's box and front bench, three-quarter)
-camera: up 3.755294, horizon 960, lens 5487.5228, at -6.117647 4.444706, facing 112.939796, tilt -16.889920
+camera: up 3.755294, horizon 960, lens 5357.4885, at -6.117647 4.444706, facing 113.595350, tilt -17.312112
 
 ## view: commons-8 (both boxes and front benches from the high corner)
-camera: up 3.409412, horizon 960, lens 2407.9223, at 4.335294 -5.482353, facing -33.535214, tilt -18.238121
+camera: up 3.409412, horizon 960, lens 2383.9854, at 3.900000 -5.482353, facing -32.166133, tilt -18.427643
 
 ## view: commons-9 (along the government's bench: whoever is at its box from the side)
-camera: up 4.423529, horizon 960, lens 12819.7280, at 1.067059 -10.588235, facing -12.629000, tilt -13.361000
+camera: up 4.423529, horizon 960, lens 12765.2285, at 1.067059 -10.588235, facing -11.460206, tilt -13.419598
 
 ## view: commons-10 (the government's leader on the bench, from low on the floor)
-camera: up 1.000000, horizon 960, lens 3490.4417, at -1.882353 -2.235294, facing -17.071813, tilt 2.101598
+camera: up 1.000000, horizon 960, lens 3490.4417, at -1.447059 -2.235294, facing -17.071813, tilt 2.101598
 
 ## view: commons-11 (an opposition MP stood at their seat beyond the gangway)
-camera: up 5.176471, horizon 960, lens 6957.5863, at -6.117647 -4.705882, facing 94.838899, tilt -24.452370
+camera: up 5.176471, horizon 960, lens 6674.0942, at -6.117647 -4.705882, facing 95.086247, tilt -25.553647
 
 ## view: commons-12 (a government backbencher stood at their seat)
-camera: up 5.176471, horizon 960, lens 8200.6504, at 6.117647 2.352941, facing -90.914217, tilt -16.864832
+camera: up 5.176471, horizon 960, lens 8022.7835, at 6.117647 2.352941, facing -90.936161, tilt -17.248074

@@ -284,6 +284,8 @@ class Shot:
             v = v if abs(wrap(a - _flat().VIEWS[v])) < 64 else _nearest(a)
             h = CS.SPEC['seat_h']
             (X, Y), _ = cm.project((x, y + h, z))
+            if g * LIFE > 1500 and Y - 1.06 * g * LIFE > 1920 - .30 * g * LIFE:      # on the bench under the lens itself, only the top of a huge head would poke up at the picture's foot: a TV camera shoots over it
+                continue
             self.sat.append(dict(p=p, who=who, n=i, v=v, X=X, Y=Y, y0=h / LIFE, ppm=cm.project((x, y + h + .3, z))[1] * LIFE, d=far(x, z), tip=tip_of(cm, (x, y + .4, z)), at=(x / LIFE, z / LIFE)))
         self.bar = []
         for i, w in enumerate(bar()):
@@ -302,8 +304,8 @@ def _flat():
     return FL
 
 
-STAND = ((-1.72, -8.02, 0), (-1.18, -8.10, 0), (-.62, -8.04, 0), (-.10, -8.12, 0), (.46, -8.02, 0), (1.02, -8.10, 0), (-2., -7.60, 1), (-1.5, -7.66, 0), (-.86, -7.58, 0), (-.34, -7.68, 1), (.18, -7.60, 0), (.80, -7.66, 1),
-         (1.34, -7.58, 0))             # who crowds in at the Bar (x, z, papers in hand): two loose ranks
+STAND = ((-1.38, -8.02, 0), (-.85, -8.10, 0), (-.30, -8.04, 0), (.24, -8.12, 0), (.76, -8.02, 0), (1.30, -8.10, 0), (-1.66, -7.60, 1), (-1.12, -7.66, 0), (-.58, -7.58, 0), (-.04, -7.68, 1), (.50, -7.60, 0), (1.05, -7.66, 1),
+         (1.58, -7.58, 0))             # who crowds in at the Bar (x, z, papers in hand): two loose ranks
 
 
 @lru_cache(None)
@@ -618,7 +620,7 @@ def lay(img, who, d, c, own=None):
     img.paste(Image.fromarray(np.round(a).astype(np.uint8)).convert(img.mode), (x, y))
 
 
-NOBODY = dict(look=[(0., (-1.62, .83))], gone=[], acts=[], no=0)        # the room on its own: everybody in, looking at the government's box
+NOBODY = dict(look=[(0., (-1.38, .83))], gone=[], acts=[], no=0)        # the room on its own: everybody in, looking at the government's box
 
 
 def told_apart(view, told, t):

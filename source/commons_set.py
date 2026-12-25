@@ -43,9 +43,11 @@ from sets import Cam, Face, obox, cylinder, draw_parts, dk, lt, _add, _sub, _hul
 SPEC = dict(
     wall_x=6.95,          # side walls (68 ft x 45 ft 6 in floor: 13.9 m wide)
     south=-9.2, north=11.5,   # the Bar-end wall and the wall behind the Speaker (20.7 m long)
-    red_x=1.85,           # the red lines, either side of the floor
-    bench_x=2.35,         # the front bench's seat front, from the centre line
-    row_d=0.92,           # depth of each row
+    # the middle at its true size (Sam, 25 Dec: "the central space may be too wide"): 3.96 m from bench to bench, as published. It was
+    # 4.70: every camera had been solved with the red lines guessed 3.7 m apart. The floor's proportions, measured on the picture, are kept.
+    red_x=1.56,           # the red lines, either side of the floor
+    bench_x=1.98,         # the front bench's seat front, from the centre line
+    row_d=0.994,          # depth of each row (the fifth meets the side wall)
     rise=0.30,            # each row steps up this much
     step0=0.10,           # the front row's low step off the floor
     seat_h=0.36, seat_d=0.52, back_h=0.92,   # the seat in our people's proportions (sitting.Seat, gown.speaker_chair:
@@ -53,9 +55,10 @@ SPEC = dict(
     #                    steeply to reach the floor and front on they read as standing (build chat 14)
     bench_s=-7.6, bench_n=8.6,     # the rows run from the Bar end to the Speaker's end
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
-    table_w=2.655, table_l=4.56, table_h=0.80 * 2 / 3,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8,
+    table_w=2.24, table_l=3.84, table_h=0.80 * 2 / 3,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8,
     #                    9 (measured 0.80); every height of the Table in our people's proportions (FURNITURE below)
-    clerk_l=1.94, clerk_h=0.56 * 2 / 3,   # the clerks' raised end of the table (its north part) and how far it rises
+    # (its length was solved at the old guessed scale too: on the picture its top is .90 to 1.02 as long as wide up to the clerks' desk; Sam's Y, 25 Dec)
+    clerk_l=1.64, clerk_h=0.56 * 2 / 3,   # the clerks' raised end of the table (its north part) and how far it rises
     box_z=0.705, box_l=0.55, box_w=0.42, box_h=0.25 * 2 / 3,   # measured on Badenoch at her box (camera 8, 12:10, her
     #                    shoulders 0.4 m): 0.55 along the Table, 0.42 across, 0.25 tall, top at her belt (it was 0.96 long:
     #                    from across the Table it read as a desk by the PM; Sam, 20 Dec: reanalyse the room)
@@ -1082,7 +1085,7 @@ def shell_parts():
     for s in (-1, 1):
         x = s * S['red_x']
         parts.append(quad([(x - 0.035, 0.002, S['bench_s']), (x + 0.035, 0.002, S['bench_s']),
-                           (x + 0.035, 0.002, S['table_l'] + 0.6), (x - 0.035, 0.002, S['table_l'] + 0.6)],
+                           (x + 0.035, 0.002, 5.16), (x - 0.035, 0.002, 5.16)],
                           RED_LINE, (0, 1, 0), lw=0.0, line=RED_LINE))
     parts.append(quad([(-S['bench_x'], 0.002, S['bar_z'] - 0.04), (S['bench_x'], 0.002, S['bar_z'] - 0.04),
                        (S['bench_x'], 0.002, S['bar_z'] + 0.04), (-S['bench_x'], 0.002, S['bar_z'] + 0.04)],
@@ -1230,7 +1233,7 @@ def _P():
         'box W top': (-(W / 2 - 0.34), H + S['box_h'], S['box_z']),
         'bar crowd feet': (-0.3, 0.0, S['bar_z'] + 0.3), 'bar crowd head': (-0.3, 1.75, S['bar_z'] + 0.3),
         # the close cameras (build chat 13): the speaker standing at each box, the Speaker in his chair, the chair arms
-        'pm head': (-1.65, 1.62, 0.705), 'lo head': (1.65, 1.60, 0.705),
+        'pm head': (-W / 2 - 0.32, 1.62, 0.705), 'lo head': (W / 2 + 0.32, 1.60, 0.705),
         'speaker head': (0.0, 1.55, S['chair_z'] + 0.35),
         'chair arm W outer': (-0.61, 0.90, S['chair_z'] + 0.30), 'chair arm E outer': (0.61, 0.90, S['chair_z'] + 0.30),
     }

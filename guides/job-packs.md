@@ -38,7 +38,7 @@ Rules most often broken here: 30, 87, 105, 102.
 ## Checks and animatic (in the chat that has the film open): render, finish, send
 Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Render.
 - The animatic is one command and its checks run inside it. Then, for every video: `python3 source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME`, from the clean render in `source/data/` (no sign-off unless `--signoff`).
-- **A round of fixes:** each note's before and after at the moments he saw it (rule 105); a note with its own detector says `fix check: PASS/FAIL` at the finish, and a FAIL is never called fixed.
+- **A round of fixes:** the finish makes each note's before and now by itself (`animations/drafts/FILM-beside.mp4` and `.jpg`): look at the picture, send the video with the animatic (rule 105); a note with its own detector says `fix check: PASS/FAIL` at the finish, and a FAIL is never called fixed.
 - **Clipping:** the report and a ringed picture per fault are in `source/data/world/FILM/T0-T1/`: open the pictures before fixing.
 - **The next new film's FIRST animatic gets the closer look** (Sam's Y, 23 Dec): the render prints the one command (`blocks_look.py pack ... --record`; never `--film`). Read its pages in order, mend or name the faults BEFORE it goes to Sam, set what it found beside his own notes in `notes/blocks-seeing.md`, and ask whether to keep it. One film only until then.
 - **The every-frame watch** (about a minute a second of film): offered in one line before a clip or animatic, run on his Y: `seeing.py render CASE --film MOD --span T0 T1`, `seeing.py watch CASE --film NAME`. Look at every flag at full size first and tell him only the real ones.
@@ -47,7 +47,7 @@ Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guide
 ## Final and posting (in the chat that has the film open)
 Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Posting; `guides/preflight.md` Stage 5.
 - `finish.py CLEAN OUT --film NAME`; `ledger.py log` lists what git does not hold.
-- **The day a film is posted:** add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push`. The first film posted after Open Wounds is also set against the 27 Nov estimate (`notes/archive/cost-spike-fix.md`, "Estimate to check"): its real cost beside what was said, told to Sam plainly, then "## Estimate checked" in the notes.
+- **The day a film is posted:** `source/data/beside/FILM` goes; its sound effects go in the store (`source/sounds.py add`, or `used` for one we had); add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push`. The first film posted after Open Wounds is also set against the 27 Nov estimate (`notes/archive/cost-spike-fix.md`, "Estimate to check"): its real cost beside what was said, told to Sam plainly, then "## Estimate checked" in the notes.
 - **The film's end** (Sam asks for its lessons): `python3 source/kitfilm.py lessons FILM`. New films and jobs go into `notes/ledger/kinds.tsv`; recheck each RECHECK rating in `notes/process-breakdown.md` by judgement and send Sam the file.
 
 ### My accounts (Sam, 26 Oct)

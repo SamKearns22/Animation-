@@ -4,7 +4,8 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 ## Under way
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md. For that chat: no finished film's code is loaded by a new film since 24 Dec (`notes/archive/old-code-search-job.md`); the old solid bodies leave the kit once nothing new loads them (Sam agreed, 22 Dec); `satire_template.picture` now draws inside `cover.nearest(img)` and turns `body.SMOOTH` on: keep both.
-- **House of Commons** (Sam, 18 Dec): Test scene v7 sent 25 Dec (animations/drafts/commons-scene-animatic-v7.mp4): waits for his word, then a script. notes/commons.md, notes/body-kit-commons.md. Now a place in the ordinary kits (Sam, 24 Dec: "should have been built with current kits, not be a seperate invention"): `ready: house of commons`, the test scene a plan like any film, all fourteen shots sent beside the old ones 25 Dec. The old code came out 25 Dec; nothing left to build (notes/commons-one-road-job.md).
+- **House of Commons** (Sam, 18 Dec): test scene v7 passed, 25 Dec ("Y ... Otherwise good"). The middle of the room was too wide (4.70 m between the benches; the real one 3.96): put right, animatic v8 passed 25 Dec ("a lot better"); the Table is too long, waits for his Y or N (notes/commons-room-width-job.md). Then a script.
+- **Every fix shown beside the moment Sam complained about** (Sam's Y, 25 Dec): BUILT 25 Dec (`source/beside.py`; it runs by itself in `finish.py` and in a clip's render). Tried on The Patriots 2 rebuild's own drafts 2 and 3: real mends shown, nothing called changed when nothing was (whole film, clip, moved timing, second try). Its real proof is the first round of his notes on a film made from its plan: if it pairs a wrong moment or calls an unchanged one changed, mend `when()` or `make()` there.
 - **Clipping** (Sam, 24 Dec: "as strong as it can possibly be"): built; what it cannot see yet is listed in notes/clipping-job.md.
 
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
@@ -12,6 +13,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec; check it on the next film's first talking close-up), and the new people looking 3D to him. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
+- **Fights, crowds and vehicles as plan words** (offered 25 Dec, to wait for The Patriots 2 rebuild; not answered yet).
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
 
 ## Small and owed
