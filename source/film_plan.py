@@ -19,7 +19,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right, or a person
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
-    A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed
+    A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
@@ -321,16 +321,23 @@ def _act(who, name, view):
     return AC.act(name, who, 'left' if view == 'left' else 'right')
 
 
-def feel(words):
-    """'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's, looked at there on eleven people)."""
+def feel(words, own=None):
+    """'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's, looked at there on eleven people).
+    own: this person's own looks by name (P['looks'] in their trace), read before the shared feelings. `voice`: how far the words open his jaw in it: a third through shut teeth, a third more in a shout."""
     import actingset as AS
     w = words.split()
+    if own and w and w[0] in own and len(w) < 3:
+        big = dict(slight=.55, clear=1., big=1.2).get(w[1] if len(w) == 2 else 'clear')
+        if big is None:
+            raise Bad(f'"{w[1]}" is not slight, clear or big')
+        ex = {q: 1 + (v - 1) * big if q == 'lids' else v * big for q, v in own[w[0]].items() if q != 'look'}      # his eyes go where the plan sends them
+        return dict(ex, voice=.33 if ex.get('clench') else 1.3 if ex.get('jaw', 0) >= 1 else 1.)
     if not w or w[0] in ('calm', 'neutral'):
         return {}
     if w[0] == 'shut':                                                                       # eyes closed, the face at rest
         return dict(blink=1.)
     if w[0] not in AS.FEELINGS or len(w) > 2:
-        raise Bad(f'no feeling "{words}" (calm, shut, {", ".join(AS.FEELINGS)}; slight, clear or big)')
+        raise Bad(f'no feeling "{words}" (calm, shut, {", ".join([*(own or {}), *AS.FEELINGS])}; slight, clear or big)')
     try:
         sp = AS.feeling(w[0], (w[1] if w[1] in AS.STRENGTH else float(w[1])) if len(w) == 2 else 'clear')
     except ValueError:
@@ -504,7 +511,7 @@ class Film:
         n, what = k['n'], k['what']
         try:
             if ch == 'face':
-                k['ex'] = feel(what)
+                k['ex'] = feel(what, self.own_looks(w))
             elif ch == 'looks':
                 k['to'] = re.sub(r'^at\s+', '', what)
             elif ch == 'arms':
@@ -917,10 +924,13 @@ class Film:
             f['R'] = np.array(f['R'])
             f['R'][B_.B['head']] = B_.Ry(side_on) @ f['R'][B_.B['head']]
         ex, talk = f['ex'], act.lips(t)[1]
-        for q, v in self.feeling(w, t).items():                                              # the feeling's own mouth gives way to the words and comes back after them
+        mood = self.feeling(w, t)
+        ex['jaw'] = ex.get('jaw', 0.) * mood.pop('voice', 1.)
+        teeth = mood.get('clench', 0.) > .5                                                  # said through shut teeth: the lips stay drawn back from them
+        for q, v in mood.items():                                              # the feeling's own mouth gives way to the words and comes back after them
             if q == 'gaze':
                 continue
-            ex[q] = ex.get(q, 0.) + v * (1 - talk) if q in ('jaw', 'wide', 'lip_up') else v * (1 - .22 * talk) if q == 'smile' else v
+            ex[q] = ex.get(q, 0.) + v * (1 - (.3 if teeth else 1.) * talk) if q in ('jaw', 'wide', 'lip_up') else v * (1 - .22 * talk) if q == 'smile' else v
         blink = f['face'].get('open', 1.)
         f['ex'] = {q: v for q, v in ex.items() if q == 'lids' or abs(v) > .004}
         if blink < .5:
@@ -1043,10 +1053,15 @@ class Film:
             out = {sd: [(rest if n == 'hang' else n, v) for n, v in q] for sd, q in out.items()}
         return {} if all(v == [(rest, 1.)] for v in out.values()) else out
 
+    def own_looks(self, w):
+        """The looks drawn for this one person (looks=dict(...) in their trace), by name; {} for anybody without."""
+        s = self.cast.get(w)
+        return (B_.face_of(s).P.get('looks') or {}) if s and s.get('face') else {}
+
     def feeling(self, w, t):
         a, b, u = self.now(self.K[w]['face'], t)
         A, Z = (a or {}).get('ex', {}), (b or {}).get('ex', {})
-        rest = lambda q: 1. if q == 'lids' else 0.                                            # noqa: E731
+        rest = lambda q: 1. if q in ('lids', 'voice') else 0.                                            # noqa: E731
         return {q: A.get(q, rest(q)) * (1 - u) + Z.get(q, rest(q)) * u for q in {*A, *Z}} if b else dict(A)
 
     def nod_size(self, s, mk, t):

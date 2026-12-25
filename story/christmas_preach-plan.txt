@@ -13,13 +13,16 @@ line 6 K: Fuck you, I want the card for my royal collection, not your filthy mon
 view: hall wide
 people: K
 K: at 0 1.5, faces us
-K face: sincere
+K face: warm
+K looks: us
+K hand R: to -.335 .912
 K nods: at "Merry"
 
 ## shot 2 (closer, as photo 2): to line 3 -0.15
 view: hall close
 people: K
-K face: sincere
+K face: grave
+K looks: us
 K shakes: slight at "near"
 
 ## shot 3 (the toy shop queue): to line 4 -0.15
@@ -32,7 +35,9 @@ K: at 0.92 3.75, faces us
 P: at 1.45 4.6, faces us
 Q: at 1.95 5.4, faces us
 R: at 2.35 6.2, faces us
-K face: irritated
+K face: sour
+K looks: at C
+C arms: R aside
 C shakes: at "not even"
 C face: apologetic
 W face: defeated
@@ -46,7 +51,9 @@ R face: bored
 view: hall close
 people: K
 K: at 0 1.5, faces us
-K face: irritated | irritated big from "disgusting"
+K face: betrayed
+K looks: us
+K arms: R accuse from "you"
 
 ## shot 5 (the drive, the showstopper): to line 6 -0.15
 view: drive
@@ -58,12 +65,14 @@ H: at 2.45 9.8, faces left
 # Arceus at 0.65 8.5; the hole at 0.65 across, 4.6 up, 8.5 away; haul() from extra()
 changes: the drive dark 0 to 1, from "genetic" by "intelligence"
 changes: the drive lean 0 to 1, from line 5 end +1.2 by line 5 end +2
-K face: bored slight
+K face: unimpressed
+K arms: R pocket
 
 ## shot 6 (the hall, closest of all): to end +0.6
 view: hall close
 people: K
 K: at 0 1.5, faces us
 camera: face K
-K face: furious big
+K face: shout
+K looks: us
 K shakes: at "monstrosity"
