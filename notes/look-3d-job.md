@@ -26,3 +26,17 @@
 ## Limits
 - Christmas Preach, chat 4 (session_01J1JB7ZqqXbwooGdJnxASnY) is drawing its film with the same files: nothing it uses may change before Sam's answer; small edits, merge the main line often; prove with the options off that frames come out dot for dot the same (this is how the mouth chat did it). After his answer, write one line in notes/christmas-preach.md, and tell him that a film half drawn would mix the two.
 - Ask Sam only about the look of the people. Never about the film.
+
+## Findings and options (people that look 3D, chat 1, 25 Dec)
+**Looked at:** our kit beside Listening and Learning, Milburn and Vetoed, still and drawing by drawing. How much is which is a judgement from looking, not a measurement: the movement is the bigger part, the standing drawing a real second part.
+- **Movement (the bigger part).** In a head shake the middle of the face slid 24 units and its edge 7 (`blocks_face._slid`, `SHAKE_EDGE`): one lens gets about 15% wider while the other gets about 15% narrower, and the hair and jaw stay behind. That is how a turning ball looks. In Milburn the whole head (hair, glasses, chin) tips and slides as one card and nothing in it changes size.
+- **Standing.** (1) A darker neck under the chin: a shadow, though the house style allows no shadow side. (2) Nostrils filled in black under a rounded tip: a nose seen from below. (3) Lips tinted with no outline, so the paper look laid a soft shadow under them and they looked moulded. (4) Pen lines that thin out at their ends round bags and folds. (5) Pale shine lines in dark hair. (6) Outlines perfectly smooth and the same on both sides, where the first films' are a little uneven, as scissors leave them.
+- **Options, OFF by default** (`blocks_face.WAY`, or `HEAD_WAY=1` in front of a command; 0 is today):
+  1. The whole head moves as one stiff card, slides a little and tips on its neck (`STIFF`, `TIPS`); a nod drops it whole. The drawing is today's.
+  2. 1, and the face in plain cut paper (`paper`): one even line, no black nostrils, brows outlined, thin lips one line, neck the colour of the face, no shine in the hair. Every traced shape stays where it is.
+  3. 2, and the head and clothes cut slightly unevenly by hand (`cut_by_hand`, `Draw._snip`, `Sheet.pt`, `Sheet.tube`).
+- **Sent to Sam 25 Dec:** `animations/flat-people-options.mp4` (Now, 1, 2, 3 at once; three people standing, then glasses, long hair, beard, the King). Question 1: which one, for every film? My pick: 2.
+- **Looked at:** full size and phone size on five faces. Arms folding tried in 3 before its sleeves were cut again. NOT tried: walking, sitting, side views, balaclavas or children in 1, 2 or 3; long talking.
+- **Off means off:** see the proof line below. Tools: `notes/learn/look3d/bench.py` (stills, strips, a run), `join.py` (the labelled clip).
+- **On his answer:** make the picked way the only one, take the others out; try walking, side heads (`blocks_side` draws its own: same finish needed there for 2 or 3), `turns: in`, balaclavas; `guides/satire.md` "The look"; the catalogue; one line in notes/christmas-preach.md, and tell him a half-drawn film would mix the two.
+- **Seen, there today too, not mended:** two or three tiny black marks where the King's jaw meets his collar at the far end of a head shake, and on Rayner's collar beside her hair; the inner edge of her hair has no line and is ragged. Mend them with the picked way.
