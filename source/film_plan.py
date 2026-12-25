@@ -25,6 +25,9 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
+    A points: R at the notice from TIME               the finger on a thing beside him, the arm at its real length, laid over the thing; `nothing from TIME`: down again
+    A shuffles: some from TIME by TIME                restless: his weight goes from foot to foot at his own uneven pace (no two people in step), feet planted; `big`, `slight`
+    A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
     A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
@@ -82,7 +85,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sighs')
 
 
 class Bad(ValueError):
@@ -551,6 +554,20 @@ class Film:
                     raise Bad('a hand goes `on THING`, `on PERSON`, `in PERSON\'s L`, `to X Y` or to `rest`')
                 if k['at'] and k['at'][0] == 'on' and k['at'][1] not in self.cast and not self.thing(s['view'], k['at'][1]):
                     raise Bad(f'no thing "{k["at"][1]}" in view {s["view"]} ({", ".join(p.it["name"] for p in self.pieces(s["view"]) if p.d0 is not None)})')
+            elif ch == 'points':
+                m = re.match(r'([LR])\s+at\s+(?:the\s+)?(.+)$', what)
+                if not m and what != 'nothing':
+                    raise Bad('`points: R at the notice` or `points: nothing`')
+                k['at'] = m and (m.group(1), m.group(2))
+                if m and not self.thing(s['view'], m.group(2)):
+                    raise Bad(f'no thing "{m.group(2)}" in view {s["view"]}')
+            elif ch == 'shuffles':
+                if what not in ('', 'some', 'big', 'slight'):
+                    raise Bad('`shuffles: some`, `big` or `slight`, all through the shot or from TIME by TIME')
+                k.update(by={'': .042, 'some': .042, 'big': .064, 'slight': .026}[what], t0=k['given'][0] if k['given'][0] is not None else s['t0'], t1=k['given'][1] if k['given'][1] is not None else s['t1'])
+            elif ch == 'sighs':
+                t = self.when(re.sub(r'^at\s+', '', what), n, s)
+                k.update(t0=t, t1=max(s['t1'], t + 2.))
             elif ch == 'lit':
                 k['by'] = float(what)
                 if not 0 <= k['by'] <= 1:
@@ -945,7 +962,20 @@ class Film:
                 if far > .3:
                     miss = v[:2] - G['hand' + sd]
                     go[sd][:2] += np.clip(miss, -.15, .15) if far > .99 else 0.
+        if h is None and not plain_:
+            for q in K['shuffles']:
+                if q['t0'] <= t < q['t1']:
+                    P.shift_weight(f, w, P.restless(t - s['t0'], self.cast_no(w)) * q['by'])
+            for q in K['sighs']:
+                if q['t0'] <= t < q['t1']:
+                    P.sigh(f, t - q['t0'])
         f['shake'] = self.shake(s, w, mk, t)
+        a, b, u = self.now(K['points'], t)
+        if (a and a['at'] or b and b['at']) and not plain_:
+            sd, name = (b or a)['at'] or a['at']
+            u = (1. if a and a['at'] else 0.) * (1 - u) + ((1. if b['at'] else 0.) * u if b else 0.)
+            f['point_to'] = {sd: self.tip(s, mk, name, t)}
+            gesture[sd] = [('hang', 1. - u), ('point', u)] if u < 1 else [('point', 1.)]
         if gesture:
             f.update(arms={**f.get('arms', {}), **gesture}, glide='ahead')
         a, b, u = self.now(K['lit'], t)
@@ -1107,6 +1137,21 @@ class Film:
         notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
         face = .26 * self.level(s['view'])[0].ppm(max(.4, self.seen(s['view'], mk['x'], mk['d'])[1]), mk['up']) * self.camera(s, t)[0]
         return float(np.clip(3.9 * 480. / max(face, 1.), 2.2, 13.))
+
+    def cast_no(self, w):
+        return list(self.cast).index(w)
+
+    def tip(self, s, mk, name, t):
+        """Where on the picture a finger points at a thing: its near edge, a little over the middle; metres from between his feet."""
+        cam = self.level(s['view'])[0]
+        p = self.thing(s['view'], name)
+        q = [cam.p(*self.seen(s['view'], a, b), c) for a in (p.x0, p.x1) for b in (p.d0, p.d1) for c in (p.z0, p.z1)]
+        x, d = self.seen(s['view'], mk['x'], mk['d'])
+        X0, Y0 = cam.foot(x, d, mk['up'])
+        xs, ys, k = [v[0] for v in q], [v[1] for v in q], cam.ppm(d, mk['up'])
+        side = 1 if (min(xs) + max(xs)) / 2 > X0 else -1
+        X = (min(xs) if side > 0 else max(xs)) + side * .16 * (max(xs) - min(xs))
+        return (X - X0) / k, (Y0 - (min(ys) + .42 * (max(ys) - min(ys)))) / k
 
     def shake(self, s, w, mk, t):
         """How far the face has slid sideways in a head shake (blocks_face.Draw's `shake`), + to the right of the picture; sized to the framing as a nod is, SHAKE times as far."""
@@ -1295,6 +1340,8 @@ class Film:
                 p = self.thing(s['view'], k['at'][1]) if k['at'][0] == 'on' else next((q for q in self.pieces(s['view']) if q.it['name'] == k.get('thing')), None)
                 if p is not None and self.seen(s['view'], mk['x'], mk['d'])[1] > min(self.seen(s['view'], x, d)[1] for x in (p.x0, p.x1) for d in (p.d0, p.d1)) + .05:
                     out.append((sd, p.it['name']))
+        a, b, _ = self.now(self.K[w]['points'], t)
+        out += [k['at'] for k in (b if b and b['at'] else a,) if k and k['at']]                                    # the pointing arm lies over what it points at
         return out
 
     def things(self, s, t, people):

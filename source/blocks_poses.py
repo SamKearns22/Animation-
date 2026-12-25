@@ -280,6 +280,12 @@ def _st(G, sd, name):
             return by(Sh + V(.50, .02 + .04 * a) * k, V(1, .06), 1.)
         return by(P(.158, .355 + .025 * a), V(-.46, .88), .52, .74)
     if name == 'point':                                                 # the whole arm out, the finger at a thing beside him (side on: ahead); F['point'] = {'R': (x, y)} says where, metres from between his feet
+        to = (G['J']['F'].get('point_to') or {}).get(sd)                  # (a plan's `points:`) the fingertip ON a place of the picture, the elbow bent by how near it is
+        if to is not None:
+            d = B.unit(np.asarray(to, float) - Sh) * .4 + np.array([.6 * np.sign(to[0] - Sh[0]), 0])
+            H = np.asarray(to, float) - B.unit(d) * r * 2.3 - [0, r * .6]
+            H = Sh + (H - Sh) * min(1., (lu + lf) * .98 / np.linalg.norm(H - Sh))
+            return Sh + _two(H - Sh, lu, lf, V(.15, -1)), H
         t = (G['J']['F'].get('point') or {}).get(sd)
         d = V(.94, -.34) if t is None else np.asarray(t, float) - Sh
         d = B.unit(d)

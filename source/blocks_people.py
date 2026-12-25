@@ -356,6 +356,40 @@ class Actor:
         return PO.turn(f, view) if view != 'front' else f
 
 
+def restless(t, no):
+    """-1 to 1: which foot somebody restless has his weight on at t: held a while, then over in a moment, each person (no) at a pace and an amount of their own; never a loop."""
+    r = np.random.default_rng(100 + 17 * no)
+    at, was, sg = -float(r.uniform(0, 1.6)), 0., 1. if no % 2 else -1.
+    slow = 1. + .22 * (no % 4)
+    now = sg * float(r.uniform(.6, 1.))
+    while True:
+        nxt = at + float(r.uniform(.8, 2.1)) * slow
+        if t < nxt:
+            u = float(np.clip((t - at) / .42, 0, 1))
+            return was + (now - was) * u * u * (3 - 2 * u)
+        sg = -sg if r.random() < .8 else sg
+        at, was, now = nxt, now, sg * float(r.uniform(.5, 1.))
+
+
+def shift_weight(f, who, x):
+    """His hips x metres over to one side, the shoulders a little less, both feet where they stand."""
+    J = B.joints(who, f)
+    f['R'], f['root'] = np.array(f['R']), np.asarray(f['root'], float) + [x, -abs(x) * .10, 0]
+    for m, k in (('abdomen', 1.), ('chest', 1.), ('neck', .5), ('head', .2)):
+        if m in B.B:
+            f['R'][B.B[m]] = B.Rz(x * 38. * k) @ f['R'][B.B[m]]
+    for sd in 'LR':
+        B.reach(f, who, 'leg' + sd, J['an' + sd])
+
+
+def sigh(f, t):
+    """A sigh t seconds in: the shoulders up with the breath (.6 s), down as it goes out, lower than they were, and there they stay; the head sinks with them."""
+    v = float(np.interp(t, [0, .25, .6, .8, 1.5, 2.2], [0, .5, 1, .95, -.75, -.6]))
+    f['shrug'] = {sd: .030 * v if v > 0 else .036 * v for sd in 'LR'}
+    f['R'] = np.array(f['R'])
+    f['R'][B.B['head']] = B.Rx(-3. * v if v > 0 else -9. * v) @ f['R'][B.B['head']]
+
+
 # ------------------------------------------------------------------------------------------------ into a film's picture
 boxes = {}
 

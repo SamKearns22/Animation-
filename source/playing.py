@@ -35,7 +35,7 @@ LISTEN = .8                      # s: a line shorter than this asks nothing of a
 HIDDEN = .4                      # the share of a speaker's face that may be behind something, or outside the picture, before it is said
 PAUSE = 2.                       # s: a silence in which nothing at all is written to happen
 ALIKE = 12.                      # how near two colours are when a viewer calls them the same (CIE Lab distance)
-DOES = ('face', 'looks', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans')
+DOES = ('face', 'looks', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'points', 'shuffles', 'sighs')
 CARRIED = ('face', 'looks', 'arms', 'hand R', 'hand L', 'turns')
 
 
