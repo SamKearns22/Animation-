@@ -298,6 +298,8 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
+    if G['side'] and J['F'].get('limp'):                            # blocks_falls: a slack limb lies out over the floor towards us or away, and is drawn as short as it looks
+        return m, e
     if G['side'] and leg or G['side'] and not G['act'] and np.linalg.norm(e - A) > .55 * (l1 + l2):   # (an act's arm is drawn where its elbow is, so it can swing across)
         d = e - A
         if not leg:                                                # an arm reaching partly to us or away is drawn shorter, never bent more than it is
@@ -1752,17 +1754,21 @@ def _head(S, G):
     if bare:
         F = _without(F)
     Rh, Rc = J['R'][B.B['head']], J['R'][B.B['chest']]
-    yaw = VIEWS[v] + (p['head'] or 0)
+    loll = 90. if G['side'] and J['F'].get('loll') else 0.           # blocks_falls: a slack head rolled over on its side: the flat face drawing, straight on, laid over. One or the other, nothing turned in between (Statement Three)
+    yaw = VIEWS[v] + (p['head'] or 0) - loll * G['face']
     H = B.Ry(-(VIEWS[v] + 0)) @ Rh                                   # the head against a body facing the way it is drawn
     if G['side']:
         roll = math.degrees(math.atan2(Rh[0, 1], Rh[1, 1])) * .9
     else:                                                            # from ear to ear, so that a deep nod is not read as a tilt
         o = 1 if v == 'front' else -1
         roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
+    roll += float(J['F'].get('tilt', 0.)) * G['face']
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
     nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))), -14, 14)) if facing else 0.
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5
+    if loll:
+        nod = 0.
     A2 = _on(G, B.COLLAR)
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])

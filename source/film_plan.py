@@ -969,6 +969,8 @@ class Film:
                     elif k['t1'] < cut['t1'] - .05 and t > k['t1'] - .25 and d['view'] == view:
                         g = dict(g, **{q: v for q, v in between(g, dict(still, root=np.asarray(still['root'], float) * [0, 1, 0] + z * [1, 0, 1]), smooth(1 - (k['t1'] - t) / .25)).items() if q in ('R', 'root')})
                 f = dict(g, ex=f['ex'], shake=f['shake'])
+                if g.get('shut'):                                                            # fainted (blocks_falls)
+                    f['ex'] = dict(f['ex'], blink=1.)
                 return f, view, ('act', k['what'], view, i)
         ride = self.riding(s, w, t)
         if ride:
