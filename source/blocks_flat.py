@@ -851,7 +851,8 @@ def _torso(S, G):
     if G['side'] and _lift(G) > .3 and s['wear'] != 'robe':           # sat down, a hem has round corners at the seat and on the lap, never a pointed tail
         c_, ax_, up_ = _on(G, .06)
         r_ = int(.030 * k * S.px)
-        o_ = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1,) * 2))
+        far_ = lambda q: cv2.distanceTransform(q.astype(np.uint8), cv2.DIST_L2, 5)               # noqa: E731  (opened by distance: the size of the round brush costs nothing; one close drawing took 50 s)
+        o_ = np.clip((r_ + .5 - far_(~(far_(np.asarray(m) > 127) > r_))) * 255, 0, 255).astype(np.uint8)
         low = S.poly([c_ - ax_ * .6 * k, c_ + ax_ * .6 * k, c_ + ax_ * .6 * k - up_ * .5 * k, c_ - ax_ * .6 * k - up_ * .5 * k])
         m = np.where(low > 0, o_, m)
     if G['act'] and G['side'] and s['wear'] != 'robe':                  # folded over his own thigh (crouched, kneeling): the thigh lies over the shirt, no tail hangs down past it
@@ -2006,6 +2007,9 @@ def _person(S, G):
             S.did('arm' + far)
         _hair_over(S, G, lay, G['near'])
         S.did('head')
+        if _kit(G['s'], 'over') and G['s'].get('uni'):                  # a helmet or a stethoscope, from the side too (The Patriots 2, 24 Dec); the heroes' own draw theirs elsewhere
+            _kit(G['s'], 'over')(S, G)
+            S.did('body')
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
     behind = arms_behind(G)

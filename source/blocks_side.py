@@ -256,8 +256,12 @@ class Draw:
         el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(r * self.scale * SUPER))) + 1,) * 2)
         sk, nk = self.mask(self.skull), self.mask(self.neck)
         nk[-2 * SUPER:] = 0
-        w = cv2.dilate(np.maximum(sk, nk), el(k['thick'] + 1))
-        w = cv2.morphologyEx(cv2.morphologyEx(w, cv2.MORPH_CLOSE, el(34)), cv2.MORPH_OPEN, el(13))      # it bridges the hollows of the face, and the nose is a soft bump
+        px = lambda r: max(1, int(round(r * self.scale * SUPER)))                     # noqa: E731
+        grow = lambda q, r: np.clip((r + .5 - cv2.distanceTransform(np.where(q > 127, 0, 255).astype(np.uint8), cv2.DIST_L2, 5)) * 255, 0, 255).astype(np.uint8)       # noqa: E731  by distance: the same round brush, but its size costs nothing (a close shot took over a minute a drawing; Patriots 2, 24 Dec)
+        thin = lambda q, r: 255 - grow(255 - q, r)                                          # noqa: E731
+        e = px(34) + 2
+        w = cv2.copyMakeBorder(grow(np.maximum(sk, nk), px(k['thick'] + 1)), e, e, e, e, cv2.BORDER_REPLICATE)
+        w = grow(thin(thin(grow(w, px(34)), px(34)), px(13)), px(13))[e:-e, e:-e]      # it bridges the hollows of the face, and the nose is a soft bump
         a = np.array(k['slot'], float); top, bot = a[:, 1].min() + 3, a[:, 1].max() - 3; b = float(self.at(a[:, 0].max(), 0.)) + 8
         slot = self.mask(np.vstack([[(140, top)], BF.smooth([(20, top), (b + 8, top), (b, top + 12), (b, bot - 12), (b + 8, bot), (20, bot)], 60), [(140, bot)]]))
         self.skin = np.minimum(sk, slot)
