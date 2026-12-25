@@ -4314,70 +4314,77 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.19,
+   "cost": 0.46,
    "src": "estimate",
    "sid": "session_01GznaATPcLzRsQuc7P4THNZ",
    "effort": "high",
-   "steps": 9,
-   "hist_k": 82,
+   "steps": 30,
+   "hist_k": 135,
    "kinds": {
-    "film-file search": 6.0,
-    "tool search": 10.3,
-    "routine": 2.5,
-    "renders": 6.0,
-    "reading chat records": 2.1,
-    "tool lookups": 0.5,
-    "app tools (chats, files sent)": 0.7,
-    "start-up reading": 50.7,
-    "Claude's words (thinking and writing)": 17.5,
-    "messages and reminders": 3.8
+    "film-file search": 3.3,
+    "tool search": 15.3,
+    "page.py": 0.4,
+    "routine": 1.3,
+    "renders": 4.9,
+    "pictures": 8.4,
+    "reading chat records": 1.1,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "reading kit code": 0.3,
+    "start-up reading": 35.7,
+    "Claude's words (thinking and writing)": 24.5,
+    "messages and reminders": 4.4
    },
    "calls": {
     "film-file search": 3,
-    "tool search": 5,
+    "tool search": 21,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 1,
     "routine": 2,
-    "renders": 3,
-    "pictures": 0,
-    "other": 4
+    "renders": 5,
+    "pictures": 14,
+    "other": 5
    },
    "split": {
-    "usd": 0.6798,
-    "total": 0.6798,
+    "usd": 1.6837,
+    "total": 1.6837,
     "floor_k": 50,
     "blocks": {
-     "start-up floor": 46.9,
-     "new writes": 37.2,
-     "Claude's words": 11.5,
-     "carried history": 4.4
+     "new writes": 40.3,
+     "start-up floor": 31.6,
+     "Claude's words": 14.4,
+     "carried history": 13.8
     },
     "origins": {
-     "start-up floor": 46.9,
-     "Claude's words": 16.2,
-     "result: tool search": 13.1,
-     "result: film-file search": 11.9,
-     "messages and reminders": 3.5,
+     "start-up floor": 31.6,
+     "Claude's words": 21.7,
+     "result: tool search": 15.8,
+     "result: pictures": 13.6,
+     "result: film-file search": 7.0,
+     "messages and reminders": 3.9,
      "result: renders": 3.1,
-     "result: routine": 3.1,
-     "result: other": 2.2
+     "result: routine": 1.8,
+     "result: other": 1.3,
+     "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 46.9,
-     "reading notes": 18.8,
-     "commands": 9.4,
-     "renders": 6.2,
-     "writing code": 4.7,
-     "start-up and handover tools": 3.7,
+     "start-up reading (rules, tools, first files)": 31.6,
+     "looking at pictures": 13.6,
+     "reading notes": 11.1,
+     "commands": 10.5,
+     "reading kit code": 7.2,
+     "thinking": 6.7,
+     "renders": 5.4,
+     "writing code": 3.5,
+     "start-up and handover tools": 2.3,
      "the app's notices and reminders": 2.0,
-     "reading chat records": 1.9,
-     "small shell commands (listing, moving, copying)": 1.7,
-     "thinking": 1.6,
-     "background-job notices": 0.9,
-     "reading kit code": 0.8,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "messages to Sam": 0.5,
-     "app tools (chats, files sent)": 0.2,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "background-job notices": 1.4,
+     "reading chat records": 1.1,
+     "messages to Sam": 1.0,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "git and saving": 0.3,
+     "app tools (chats, files sent)": 0.1,
      "tool lookups": 0.1
     },
     "leftover": 0.0
@@ -4390,15 +4397,15 @@
      [
       "notes/patriots-2-new.md",
       2.0,
-      0.0187
+      0.0272
      ],
      [
       "guides/fix-pack.md",
       1.0,
-      0.0098
+      0.0142
      ]
     ],
-    "base_pct": 11.9
+    "base_pct": 17.4
    },
    "search": {
     "show": 0,
@@ -4408,7 +4415,10 @@
     "other": {
      "shared:handover.py": 1,
      "film notes": 2,
-     "other": 2
+     "other": 11,
+     "shared:film_plan.py": 2,
+     "shared:blocks_topple.py": 2,
+     "shared:critique.py": 3
     },
     "ticked": 0,
     "edited film code": false,
@@ -4484,6 +4494,150 @@
       "sleep 55; tail -n +7 /tmp/p2n/render.log; date; ps aux --sort=-rss | head -5 | c",
       "",
       1508
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "cd /root/.cache/filmcache/patriots-2-new-540x960-ss1; ls | sed 's/^[0-9]*//' | s",
+      "",
+      248
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git log --oneline -3; git show --stat HEAD | head -20;",
+      "",
+      799
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "source/data/patriots-2-new-animatic* source/data/patriots-2-new-animatic.mp4",
+      "cd /home/user/Animation-; tail -5 /tmp/p2n/render.log; ls -la source/data/patrio",
+      "",
+      364
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cd /tmp/p2n; python3 - <<'E' from PIL import Image ims=[Image.open(f'/tmp/p2n/{k",
+      "",
+      316
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "sleep 20; tail -3 /tmp/p2n/render.log; ls -la /tmp/p2n/cf.png",
+      "",
+      355
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "date; free -g | sed -n 2p; ps aux --sort=-rss | grep patriots_2 | head -5 | cut ",
+      "",
+      664
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "source/data/patriots-2-new-animatic.mp4",
+      "cd /home/user/Animation-; V=source/data/patriots-2-new-animatic.mp4 python3 /tmp",
+      "",
+      126
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "Warning|o_ = np",
+      "",
+      131
+     ],
+     [
+      40,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_*.py source/world.py source/flat_*.py",
+      "topple",
+      "",
+      1396
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_topple.py",
+      "source/blocks_topple.py source/film_plan.py",
+      "cd /home/user/Animation-; cat source/blocks_topple.py; sed -n 960,1010p source/f",
+      "",
+      5802
+     ],
+     [
+      44,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/playing.py source/blocks_act*.py",
+      "hand|arms|raise|reach|fling",
+      "",
+      4285
+     ],
+     [
+      45,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "Warning|o_ = np",
+      "",
+      2501
+     ],
+     [
+      46,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique-src/patriots-2-new-anim3.json",
+      "def pack",
+      "",
+      3098
+     ],
+     [
+      47,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/patriots-2-new/ source/data/critique/patriots-2-new/r3-p1 s",
+      "cd /home/user/Animation-; ls -la source/data/critique/patriots-2-new/ source/dat",
+      "",
+      4762
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_topple.py",
+      "source/blocks_topple.py source/film_plan.py source/*.py",
+      "'to'",
+      "",
+      11049
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "critique.py pack patriots-2-ne[w]",
+      "",
+      267
      ]
     ]
    },
