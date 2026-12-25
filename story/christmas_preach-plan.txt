@@ -32,15 +32,15 @@ K shakes: slight at "near"
 view: shop side
 people: C, M, W, K, P, Q, R
 C: at 0.85 2.04, faces M, turned in
-M: at 0.1 2.92, faces C, turned in
-W: at 0.5 3.06, faces C, turned in
-K: at 0.8 3.27, faces C, turned in
-P: at 0.35 3.46, faces C, turned in
-Q: at -0.1 3.65, faces C, turned in
-R: at 0.6 3.82, faces C, turned in
+M: at 0.0 3.03, faces C, turned in
+W: at 0.5 3.135, faces C, turned in
+K: at 0.8 3.32, faces C, turned in
+P: at 0.35 3.5, faces C, turned in
+Q: at -0.1 3.68, faces C, turned in
+R: at 0.6 3.84, faces C, turned in
 K face: sour
 K looks: at C
-C hand L: to .27 1.27
+C hand L: to .43 1.24
 C shakes: at "not even"
 C face: apologetic big
 W face: defeated big

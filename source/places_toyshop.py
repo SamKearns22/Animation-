@@ -338,7 +338,7 @@ def counter_notice(p, img, cam, a, t):
     e = .009
     F.poly([at(-w + e, e), at(w - e, e), at(w - e, h - e), at(-w + e, h - e)], (253, 253, 250), INK, .9)
     rows = [r.strip() for r in a['words'].split('/')]
-    n, m = len(rows), .030
+    n, m = len(rows), .017
     for i, word in enumerate(rows):
         z1 = h - m - i * (h - 2 * m) / n
         z0 = z1 - (h - 2 * m) / n + .016
