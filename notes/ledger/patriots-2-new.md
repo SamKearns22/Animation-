@@ -1,0 +1,21 @@
+# Ledger: patriots-2-new
+
+Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
+
+**Estimate ?% of a week; spent 1.56%; 1 chats, 0 rounds, 1 notes, 0 repeated.**
+
+Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
+
+| date | chat | source | model | stage | round | cost % | $ | notes | repeated |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | 64982a49 | est | opus | auto |  | 1.56 |  | 1 | 0 |
+
+## Cost by kind of step (share of each chat; measured from its transcript)
+- 2026-12-24 64982a49 (auto): 45 steps, history 334k at the end; Claude's words (thinking and writing) 34.8%, tool search 24.3%, start-up reading 13.3%, film-file search 6.4%, renders 5.8%, app tools (chats, files sent) 4.9%, pictures 2.8%, running checks and tools 2.3%, reading guides 2%, small shell commands (listing, moving, copying) 1.3%, messages and reminders 0.9%, reading chat records 0.7%, page.py 0.5%, whole-file .py read 0.1%
+
+## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
+- 2026-12-24 64982a49 (auto): new writes 40.3%, carried history 23.7%, Claude's words 22.4%, start-up floor 13.5%. Biggest origins: Claude's words 35.4%, result: tool search 30%, start-up floor 13.5%. Leftover 0%
+
+## Starting each chat
+A new chat's start and re-learning cost 52% of the film (0.81% of a week over 1 chats: start 0.81, re-learning 0.00; 0.81% a chat; step-1 context re-read is 7% of a chat on average). Over 0.5% a chat: a warm handover goes to Sam through the proposal route.
+- 2026-12-24 64982a49: step-1 context 46k; first real work at step 24 (0.81% of a week); read before it: guides/kit-catalogue.md 4.9k, guides/film-quality-rules.md 3.3k, guides/satire.md 3.2k, guides/job-packs.md 2.3k, notes/ledger/patriots2.md 1.8k, notes/dumbsday-v2.md 1.8k
