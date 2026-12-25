@@ -682,7 +682,7 @@ def _fact(d, key, val, people):
     elif key == 'beard':
         kind, _, rest = parts[0].partition(' ')
         if kind == 'stubble' and len(rest.split()) == 3:   # Patriots 5: a house head's stubble in its own colour
-            d['beard'] = colour(rest)                          # (Danny's ginger-brown, not the photo's grey read)
+            d['beard'], d['beard_thin'] = colour(rest), True   # (Danny's ginger-brown, not the photo's grey read)
         elif kind == 'stubble':
             d['stub'] = float(rest or 0.84)
             for q in parts[1:]:                    # Coplifting (7 Dec): 'colour C', stubble in its own colour (grey)
@@ -695,7 +695,7 @@ def _fact(d, key, val, people):
         elif kind == 'short':                      # B1 (27 Nov): a house head's solid short full beard, colour C
             d['beard'] = colour(rest or 'black')
             d['beard_style'] = 'short'
-        elif kind in ('goatee', 'moustache', 'santa'):      # Dumbsday (18 Dec): a house head's solid moustache (and goatee)
+        elif kind in ('goatee', 'moustache', 'santa', 'long', 'droopy'):      # Dumbsday (18 Dec): a house head's solid moustache (and goatee)
             d['beard'] = colour(rest or 'black')
             d['beard_style'] = kind
         elif kind == 'pencil':                     # Milburn (17 Nov): a thin pencil moustache, nothing else
@@ -705,7 +705,7 @@ def _fact(d, key, val, people):
             if set(d['full_beard']) != {'moustache', 'cheeks', 'chin', 'grain'}:
                 raise DescriptionError('beard full: moustache C, cheeks C, chin C, grain C')
         else:
-            raise DescriptionError(f'beard {kind!r}: stubble, boxed, short, goatee, moustache, pencil or full')
+            raise DescriptionError(f'beard {kind!r}: stubble, boxed, short, goatee, moustache, droopy, pencil, long or full')
     elif key == 'glasses':
         d['glasses'] = colour(parts[0] if parts and parts[0] else 'black')
         if 'thick' in parts[1:]:                   # Milburn (17 Nov): thick rectangular frames, the first thing seen

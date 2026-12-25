@@ -12,3 +12,6 @@ Okay leave this for now. The head shake is fine. Though Angela's mouth looked re
 ### 2026-12-25T06:50:40
 1. Not really, no. But let's just leave it, it's a practice clip.
 
+### 2026-12-25T06:58:26
+You've started asking me about archiving which is new -- what for?
+

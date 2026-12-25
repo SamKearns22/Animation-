@@ -47,7 +47,7 @@ Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guide
 ## Final and posting (in the chat that has the film open)
 Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Posting; `guides/preflight.md` Stage 5.
 - `finish.py CLEAN OUT --film NAME`; `ledger.py log` lists what git does not hold.
-- **The day a film is posted:** add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push`. The first film posted after Open Wounds is also set against the 27 Nov estimate (`notes/archive/cost-spike-fix.md`, "Estimate to check"): its real cost beside what was said, told to Sam plainly, then "## Estimate checked" in the notes.
+- **The day a film is posted:** its sound effects go in the store (`source/sounds.py add`, or `used` for one we had); add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push`. The first film posted after Open Wounds is also set against the 27 Nov estimate (`notes/archive/cost-spike-fix.md`, "Estimate to check"): its real cost beside what was said, told to Sam plainly, then "## Estimate checked" in the notes.
 - **The film's end** (Sam asks for its lessons): `python3 source/kitfilm.py lessons FILM`. New films and jobs go into `notes/ledger/kinds.tsv`; recheck each RECHECK rating in `notes/process-breakdown.md` by judgement and send Sam the file.
 
 ### My accounts (Sam, 26 Oct)
