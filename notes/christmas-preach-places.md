@@ -37,6 +37,6 @@ All in `story/christmas_preach-places.txt`; pieces in `source/places_estate.py` 
 - 25 Dec: opened by the film's chat.
 - 25 Dec: all three places drawn, seven pictures sent to Sam (`references/places/christmas-preach/for-sam/`), waiting for his notes. Added by me and named to him: three lit windows when it goes dark; baubles and stars hung in the shop; GAMES, SOFT TOYS and PAY HERE signs.
 - 25 Dec: the drive's camera widened to the film chat's measurements (5.7 m clear for Arceus and the ropes); pictures 3 and 4 sent to Sam again. The film's chat said it is waiting for this job, so it gets one message (rule 106's exception).
-- Open with Sam: which shop view (1 behind the counter, my pick; 2 a cut between that and behind the queue; 3 behind the queue).
-- To do: after 3pm UK time on 25 Dec, look for pictures of the real 2026 speech's room and match ours; if they differ from sam-1, sam-1 wins.
+- The shop view is asked by the film's chat 2 alone (Sam, 25 Dec: one question, one chat). This chat asks nothing.
+- The real speech's room, after 3pm on 25 Dec: the film's chat 2 has it in its notes; not done here.
 - Branches the start listed, none merged (not this film's files): claude/arceus-practice (its own chat merges it), claude/dumbsday-v2-beards, claude/dumbsday-v2-final, claude/patriots-2-new-chat5, claude/commons-build-9.
