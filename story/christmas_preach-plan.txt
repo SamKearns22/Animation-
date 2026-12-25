@@ -1,6 +1,6 @@
 # Christmas Preach: the shot plan (every word: top of source/film_plan.py). Agreed beat sheet: notes/christmas-preach-beats.md.
 # K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F the gentle servant, G the frightened one, H the strongest, pulling hardest: he is taken. People: story/christmas_preach-people.txt; places and views: story/christmas_preach-places.txt.
-# `takes` are guesses at a slow royal pace until Sam's six recordings are in. Marks (metres) wait for the places chat; the ropes, the creature, the hole and the magic wait for the Arceus practice (notes/arceus-practice-job.md, "For the film").
+# `takes` are guesses at a slow royal pace until Sam's six recordings are in. Marks are the places chat's own (notes/christmas-preach-places.md, "For the film"). The ropes, the creature, the hole and the magic come from the film's extra() (notes/arceus-practice-job.md, "For the film").
 
 line 1 K: Good afternoon and a very Merry Christmas. | at 0.6, takes 3.4
 line 2 K: This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokémon cards. | after 0.5, takes 10
@@ -12,6 +12,7 @@ line 6 K: Fuck you, I want the card for my royal collection, not your filthy mon
 ## shot 1 (the hall, as photo 1): to line 2 -0.15
 view: hall wide
 people: K
+K: at 0 1.5, faces us
 K face: sincere
 K nods: at "Merry"
 
@@ -24,6 +25,13 @@ K shakes: slight at "near"
 ## shot 3 (the toy shop queue): to line 4 -0.15
 view: shop counter
 people: C, M, W, K, P, Q, R
+C: at -0.7 1.5, faces M
+M: at -0.62 3.25, faces us
+W: at -0.08 3.3, faces us
+K: at 0.92 3.75, faces us
+P: at 1.45 4.6, faces us
+Q: at 1.95 5.4, faces us
+R: at 2.35 6.2, faces us
 K face: irritated
 C shakes: at "not even"
 C face: apologetic
@@ -37,16 +45,25 @@ R face: bored
 ## shot 4 (the hall, chest up): to line 5 -0.15
 view: hall close
 people: K
+K: at 0 1.5, faces us
 K face: irritated | irritated big from "disgusting"
 
 ## shot 5 (the drive, the showstopper): to line 6 -0.15
 view: drive
 people: K, F, G, H
+K: at -1.47 4.5, faces us
+F: at -1.9 8.2, faces right
+G: at 2.9 8.0, faces left
+H: at 2.45 9.8, faces left
+# Arceus at 0.65 8.5; the hole at 0.65 across, 4.6 up, 8.5 away; haul() from extra()
+changes: the drive dark 0 to 1, from "genetic" by "intelligence"
+changes: the drive lean 0 to 1, from line 5 end +1.2 by line 5 end +2
 K face: bored slight
 
 ## shot 6 (the hall, closest of all): to end +0.6
 view: hall close
 people: K
+K: at 0 1.5, faces us
 camera: face K
 K face: furious big
 K shakes: at "monstrosity"
