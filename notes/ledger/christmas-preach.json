@@ -5162,82 +5162,84 @@
    "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 1.73,
+   "cost": 2.89,
    "src": "estimate",
    "sid": "session_01J1JB7ZwowXVkBqt1R1QW5q",
    "effort": "xhigh",
-   "steps": 65,
-   "hist_k": 302,
+   "steps": 79,
+   "hist_k": 363,
    "kinds": {
-    "film-file search": 2.7,
-    "tool search": 19.7,
-    "page.py": 0.5,
-    "renders": 13.0,
-    "pictures": 7.0,
-    "reading notes": 0.5,
-    "app tools (chats, files sent)": 2.3,
+    "film-file search": 2.2,
+    "tool search": 14.6,
+    "page.py": 0.4,
+    "renders": 10.8,
+    "pictures": 5.3,
+    "reading notes": 0.3,
+    "app tools (chats, files sent)": 1.6,
     "reading chat records": 0.4,
     "helper results": 0.2,
-    "small shell commands (listing, moving, copying)": 0.8,
+    "small shell commands (listing, moving, copying)": 0.6,
     "reading kit code": 0.1,
-    "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 39.8,
-    "start-up reading": 8.4,
-    "messages and reminders": 4.3
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 31.6,
+    "memory lapses (re-paying for the whole chat after a gap)": 22.7,
+    "start-up reading": 5.8,
+    "messages and reminders": 3.3
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 43,
+    "film-file search": 5,
+    "tool search": 52,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 19,
-    "pictures": 20,
-    "other": 21
+    "renders": 23,
+    "pictures": 23,
+    "other": 26
    },
    "split": {
-    "usd": 6.3242,
-    "total": 6.3242,
+    "usd": 10.5485,
+    "total": 10.5485,
     "floor_k": 35,
     "blocks": {
-     "carried history": 35.2,
-     "new writes": 33.7,
-     "Claude's words": 22.7,
-     "start-up floor": 8.4
+     "new writes": 47.7,
+     "carried history": 28.6,
+     "Claude's words": 17.8,
+     "start-up floor": 5.9
     },
     "origins": {
-     "Claude's words": 40.0,
-     "result: tool search": 23.6,
-     "result: pictures": 11.0,
-     "start-up floor": 8.4,
-     "result: film-file search": 4.6,
-     "messages and reminders": 4.3,
-     "result: other": 3.7,
-     "result: renders": 3.6,
-     "result: page.py": 0.8
+     "Claude's words": 31.9,
+     "cache re-write": 22.9,
+     "result: tool search": 17.9,
+     "result: pictures": 8.8,
+     "start-up floor": 5.9,
+     "messages and reminders": 3.3,
+     "result: film-file search": 3.2,
+     "result: renders": 2.8,
+     "result: other": 2.7,
+     "result: page.py": 0.6
     },
     "named": {
-     "writing code": 17.5,
-     "thinking": 11.8,
-     "reading kit code": 11.4,
-     "looking at pictures": 11.0,
-     "reading notes": 8.7,
-     "start-up reading (rules, tools, first files)": 8.4,
-     "commands": 5.8,
-     "renders": 3.8,
-     "writing notes": 3.6,
-     "reading guides": 3.1,
-     "start-up and handover tools": 2.8,
-     "running checks and tools": 2.2,
-     "app tools (chats, files sent)": 2.1,
-     "the app's notices and reminders": 2.0,
-     "background-job notices": 1.7,
-     "small shell commands (listing, moving, copying)": 1.6,
-     "messages to Sam": 1.1,
-     "our hooks (start-up, checks after each step)": 0.6,
+     "memory lapses (re-paying for the whole chat)": 22.9,
+     "writing code": 14.5,
+     "thinking": 9.2,
+     "reading kit code": 9.0,
+     "looking at pictures": 8.8,
+     "reading notes": 6.5,
+     "start-up reading (rules, tools, first files)": 5.9,
+     "commands": 4.3,
+     "renders": 3.0,
+     "writing notes": 2.9,
+     "reading guides": 2.1,
+     "start-up and handover tools": 1.9,
+     "the app's notices and reminders": 1.6,
+     "running checks and tools": 1.5,
+     "app tools (chats, files sent)": 1.5,
+     "background-job notices": 1.2,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "messages to Sam": 0.8,
+     "our hooks (start-up, checks after each step)": 0.5,
      "reading chat records": 0.4,
-     "helper and chat prompts": 0.3,
-     "helper results": 0.1
+     "helper and chat prompts": 0.2
     },
     "leftover": 0.0
    },
@@ -5249,108 +5251,111 @@
      [
       "source/film_plan.py",
       8.4,
-      0.1523
+      0.1759
      ],
      [
       "source/blocks_face.py",
       6.2,
-      0.1168
+      0.134
      ],
      [
       "source/mouths.py",
       5.0,
-      0.0986
+      0.1127
      ],
      [
       "story/christmas_preach-plan.txt",
       4.9,
-      0.0974
+      0.1111
      ],
      [
       "notes/ledger/sam/xy3y1c1t.md",
       3.7,
-      0.0661
+      0.0765
      ],
      [
       "source/christmas_preach.py",
       3.4,
-      0.0652
+      0.0748
      ],
      [
       "/tmp/m/s2.png",
       3.2,
-      0.0592
+      0.0682
      ],
      [
       "source/blocks_people.py",
       2.5,
-      0.0487
+      0.0556
      ],
      [
       "source/blocks_speech.py",
       2.1,
-      0.0412
+      0.0469
      ],
      [
       "/tmp/m/s1.png",
       1.7,
-      0.0328
+      0.0376
      ],
      [
       "/tmp/m/mil.jpg",
       1.6,
-      0.031
+      0.0355
      ],
      [
       "guides/satire.md",
       1.5,
-      0.0299
+      0.0341
      ],
      [
       "notes/body-kit.md",
       1.4,
-      0.0255
+      0.0295
      ],
      [
       "notes/mouth-job.md",
       1.0,
-      0.021
+      0.0239
      ],
      [
       "source/blocks_flat.py",
       0.6,
-      0.0097
+      0.0113
      ],
      [
       "source/audio/milburn-long-in-the-making.words.json",
       0.6,
-      0.0097
+      0.0113
      ],
      [
       "/tmp/m/cp.jpg",
       0.1,
-      0.0024
+      0.0028
      ]
     ],
-    "base_pct": 7.2
+    "base_pct": 5.2
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 3
+     "no show": 5
     },
     "other": {
-     "shared:handover.py": 1,
+     "shared:handover.py": 2,
      "shared:blocks_speech.py": 4,
-     "shared:mouths.py": 2,
+     "shared:mouths.py": 3,
      "shared:blocks_people.py": 1,
      "shared:blocks_face.py": 5,
-     "other": 22,
+     "other": 24,
      "shared:film_plan.py": 4,
      "shared:ed.py": 1,
      "shared:film_engine.py": 1,
      "shared:body.py": 1,
-     "film notes": 1
+     "film notes": 1,
+     "shared:blocks_flat.py": 1,
+     "shared:kittests.py": 2,
+     "shared:blocks_side.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -5768,6 +5773,105 @@
       "^remote",
       "",
       81
+     ],
+     [
+      107,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py source/blocks_speech source/blocks_side* source/blocks_side*.py sour",
+      "BS\\.\\|blocks_speech\\|\\.lips(\\|Lips(",
+      "",
+      10064
+     ],
+     [
+      108,
+      "other",
+      "shared:kittests.py",
+      "guides/kit-catalogue.md source/kittests.py notes/christmas-preach.md guides/film",
+      "speech\\|mouth",
+      "",
+      4797
+     ],
+     [
+      109,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/views_d.py source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 44,62p source/blocks_side.py; sed -n 148,166p s",
+      "",
+      13858
+     ],
+     [
+      110,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py notes/learn/body-kit source/kittests.py guides/kit-catalog",
+      "fault\\|say(",
+      "",
+      2482
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "notes/learn/mouths/chart.py",
+      "cd /home/user/Animation-; (timeout 115 python3 /tmp/m/strip.py christmas_preach ",
+      "",
+      541
+     ],
+     [
+      119,
+      "film",
+      "before show",
+      "source/christmas_preach.py",
+      "cd /home/user/Animation-; cat > /tmp/m/smoke.py <<'E' import sys; sys.path.inser",
+      "",
+      1311
+     ],
+     [
+      120,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/christmas-preach.md notes/learn/mouths notes/mouth-job.",
+      "13 \\|note 13\\|mouth",
+      "",
+      4112
+     ],
+     [
+      121,
+      "film",
+      "before show",
+      "source/christmas_preach.py",
+      "^  File",
+      "",
+      810
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "^remote",
+      "",
+      531
+     ],
+     [
+      125,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; timeout 100 python3 source/handover.py end --film chri",
+      "",
+      1068
+     ],
+     [
+      128,
+      "other",
+      "shared:mouths.py",
+      "notes/mouth-job.md guides/satire.md source/mouths.py source/handover.py",
+      "NOT CARRIED|Checks",
+      "",
+      600
      ]
     ]
    },
