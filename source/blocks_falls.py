@@ -4,6 +4,7 @@ In a plan: `A does: trip from TIME`. Words after the fall, in any order (commas 
   FALLS ........................ slip, rug_pull, face_plant (stiff as a plank, on to the face), fall_back (the same, on to the back), trip, shoved (from in front), shoved_on (from behind), faint, off_chair, down_steps
   fall(words, who) ............. dict(F=the frames, 24 a second; behind, front; hits=[(second, how hard 0 to 1)]: the thuds; down=the second he is down). blocks_acts.ACTS knows every one
   run(...) ..................... the weight: twelve stiff sticks with a body's real shares and thicknesses, joints that bend one way, muscles as springs pulling to a pose; the floor, steps or a chair do the rest
+  parts(G) ..................... how far each part of someone lying is off the floor; _rest lays every one of them on it
   faults(d, who) ............... what is wrong with a landing, in words ([]: nothing): not down, floating, sunk, an arm over the face, still moving
 
 Every fall is tried a few ways for that build and the one that lands best is kept (blocks_falls.npz, so a film works nothing out twice). After the landing he is dead still, unless told.
@@ -24,7 +25,7 @@ import blocks_flat as FL
 FPS, SUB = 24, 32
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, 'blocks_falls.npz')
-VERSION = 12                                              # another number: every kept fall is worked out again
+VERSION = 16                                              # another number: every kept fall is worked out again
 SHARE = dict(pelvis=.26, chest=.26, head=.08, uarm=.028, farm=.022, thigh=.10, shin=.045, foot=.015)
 UP = {'pelvis', 'chest', 'head'}
 KIDS = [('pelvis', 'chest'), ('chest', 'head')] + [(a, b) for sd in 'LR' for a, b in (('chest', 'uarm' + sd), ('uarm' + sd, 'farm' + sd), ('pelvis', 'thigh' + sd), ('thigh' + sd, 'shin' + sd), ('shin' + sd, 'foot' + sd))]
@@ -440,45 +441,104 @@ def kept(who, name, bounce=False, loose=()):
     if not _KEPT and os.path.exists(STORE):
         with np.load(STORE) as z:
             _KEPT.update({n: z[n] for n in z.files})
-    if k + '.K' not in _KEPT:
+    if k + '.M' not in _KEPT:
         cost, x, K, H, X, bad, t = _solve(who, name, bounce, loose)
         if bad:
             print(f'blocks_falls: {who} {name}: ' + '; '.join(b[1] for b in bad), file=sys.stderr)
         n = min(len(K), next((i for i in range(int((t + .3) * FPS), len(K)) if np.abs(np.array(K[i:i + 6])[:, :12] - K[i][:12]).max() < .012 or i / FPS > t + 1.3), len(K)) + 6)
-        new = {k + '.K': np.array(K[:n], np.float32), k + '.H': np.array([(h[0], h[1], h[2] in ('pelvis', 'chest', 'head')) for h in H if h[0] < n / FPS], np.float32).reshape(-1, 3),
-               k + '.X': np.array(X[:n], np.float32).reshape(n, -1, 3), k + '.t': np.array([t, x, cost], np.float32), k + '.lift': _lift(who, K[:n], H, FALLS[name](who, 1.).get('things', ()))}
+        new = {k + '.H': np.array([(h[0], h[1], h[2] in ('pelvis', 'chest', 'head')) for h in H if h[0] < n / FPS], np.float32).reshape(-1, 3),
+               k + '.X': np.array(X[:n], np.float32).reshape(n, -1, 3), k + '.t': np.array([t, x, cost], np.float32), k + '.M': _settle(who, K[:n], H, FALLS[name](who, 1.))}
         _KEPT.update(new)
         _keep(new)
-    return tuple(_KEPT[k + e] for e in ('.K', '.H', '.X', '.t', '.lift'))
+    return tuple(_KEPT[k + e] for e in ('.M', '.H', '.X', '.t'))
 
 
-def _lift(who, K, H, steps):
-    """(pictures, 3): how far his body, and his feet, are moved, and how far his neck bends (degrees), so that both lie ON the floor: measured off the drawing itself from the first blow on (a belly is thicker than any stick), never guessed."""
+def _look(q, d, back=True):
+    """One picture's own undersides, read off the drawing with his arms held up out of the way: how high over the floor are (his seat or belly, his shoulders, his head, left foot, right foot)."""
+    d = np.array(d, float)
+    u = math.radians(d[3])
+    sh = d[:2] + q.sh * np.array([math.sin(u), math.cos(u)])
+    for i in (12, 16):
+        d[i:i + 4] = sh[0], sh[1] + q.arm * .9, 0., 0.
+    G = AC.drawn(q.who, AC.face(AC.play(q, [(0, key(q, d))]), 'right'), 'right')[0]
+    k, a, b = G['k'], np.asarray(G['J']['at'](B.SHY))[:2], np.asarray(G['J']['P'])[:2]
+    ax = (a - b) / (np.linalg.norm(a - b) + 1e-9)
+    o = 1 if ax[0] > 0 else -1
+    zone = lambda x, y: sorted((b[0] + ax[0] * x * k, b[0] + ax[0] * y * k))                              # noqa: E731
+    feet = []
+    for sd in 'LR':
+        f = [G[n + sd][0] for n in ('heel', 'ball')]
+        feet.append(lowest(G, (min(f) - .05 * k, max(f) + .05 * k), px=150, only=sd))
+    x = a[0] + o * .07 * k
+    return [lowest(G, zone(-.10 if back else -.30, .20), px=150, raw=True), lowest(G, zone(.27, .43), px=150, raw=True), lowest(G, sorted((x, x + o * .4 * k)), px=150, raw=True), *feet]
+
+
+def _rest(who, q, d, back, bent):
+    """The last picture, every part let down on to the floor: seat (or belly) and shoulders by the lean of his back, then his head, feet and hands. Bones keep their length: only the joints turn."""
+    d = np.array(d, float)
+    if not back:                                          # on his front the feet lie back along the floor, not up on their toes
+        far = d[0] - (q.T + q.S) * .996
+        for i, p in ((6, 130.), (9, 125.)):
+            d[i], d[i + 2] = far + (.02 * q.k if i == 6 else 0.), p + 360 * round((d[i + 2] - p) / 360)
+            d[i + 1] = q.an + .05 * q.k
+    turn = 1 if back else -1                              # which way the back leans to put his shoulders down
+    lean0 = d[2:5].copy()
+    soft = 0. if back else .085 * q.k * min(1., q.belly)      # a big belly presses flat against the floor (blocks_flat.person cuts it there): he does not see-saw on it
+    best = None
+    for _ in range(9 if back else 12):
+        hip, sh, head, fL, fR = _look(q, d, back)
+        hip += soft
+        cost = abs(hip) + abs(sh) + .5 * abs(head) + .5 * (abs(fL) + abs(fR)) * (not bent) + .002 * float(np.abs(d[2:5] - lean0).max())
+        if best is None or cost < best[0]:
+            best = cost, d.copy()
+        if max(abs(hip), abs(sh)) < .006 and abs(head) < .010 and (bent or max(abs(fL), abs(fR)) < .010):
+            break
+        d[1] -= hip
+        by = math.degrees(math.asin(float(np.clip((sh - hip) / (q.sh * .82), -.3, .3))))
+        d[2:5] = np.clip(d[2:5] - turn * by * (1. if back else .6), lean0 - (22 if back else 10), lean0 + (22 if back else 10))
+        sunk = head - sh                                  # (the shoulders take the head down with them)
+        d[5] -= turn * math.degrees(math.asin(float(np.clip(sunk / (.27 * q.k), -.5, .5)))) * .9
+        if back:                                          # hair under his head is pressed flat, it does not lift his chin
+            d[5] = np.clip(d[5], d[4] - 10, d[4] + 14)
+        for i, f in ((7, fL), (10, fR)):
+            if abs(f) < .25:
+                d[i] -= f
+    d = best[1]
+    d[[13, 17]] = q.r * .2                                # both hands down: fall() raises them until the hand itself is on the floor
+    return d
+
+
+def _settle(who, K, H, c):
+    """The keys as they are drawn: from the first blow he comes to rest as _rest lays him, and on the way nothing of him is in the floor."""
     q = AC.Q(who)
+    K = np.array(K, float)
     n = len(K)
-    out = np.zeros((n, 3))
     a = int(min([h[0] for h in H if h[2] in ('pelvis', 'chest', 'head')] or [n / FPS]) * FPS)
+    a = min(a, next((i for i in range(n) if K[i:, 1].max() < K[-1][1] + .10), n - 1), max(0, n - 10)) if a > n - 10 else a      # so soft a landing that nothing was struck: from when his hips are down
+    steps = c.get('things')
     if steps:
         a = next((i for i in range(n) if K[i][0] - q.sh > steps[-1][1] - .1), n - 1)
-    I = sorted(set(list(range(max(0, a - 2), n - 1, 3)) + [n - 1]))
-    M_ = np.array(K, float)
-    for turn in range(2):                                 # twice: moving the feet tips the thighs a little
-        F = AC.play(q, [(i / FPS, key(q, d), 'line') for i, d in enumerate(M_)])
-        G = AC.drawn(who, AC.face(F, 'right'), 'right')
-        v = np.array([[-x for x in under(G[i])] + [_head_in(G[i])] for i in I])
-        v[:, 2] = np.maximum(0, v[:, 2] - np.maximum(0, v[:, 0]))                     # (what the body's own rise does for the head is not done twice)
-        for c in (0, 1, 2):
-            rest = min(0., v[-1, c]) if not c or v[-1, c] > -.20 else 0.          # still off the floor at rest: let down as he lands, not at the end (a knee up, a foot on something: left alone)
-            w = np.where(v[:, c] > 0, v[:, c], np.maximum(v[:, c], rest * np.clip((np.array(I) - a) / (.35 * FPS), 0, 1)))
-            e = np.zeros(n)
-            e[I[0]:] = np.interp(np.arange(I[0], n), I, w)
-            e = np.convolve(np.pad(e, 3, 'edge'), np.hanning(7) / np.hanning(7).sum(), 'same')[3:-3]
-            if c == 2:
-                e = np.degrees(np.arcsin(np.clip(e / (.27 * q.k), 0, .6))) * np.where(M_[:, 4] < 0, 1, -1)
-            out[:, c] += e
-            M_[:, [1, 13, 17] if c == 0 else [7, 10] if c == 1 else [5]] += e[:, None]
-        M_[:, [13, 17]] = np.maximum(M_[:, [13, 17]], q.r * .95)
-    return out.astype(np.float32)
+    back = c['rest'] != 'front'
+    R = _rest(who, q, K[-1], back, c['rest'] == 'chair')
+    long_ = min(max(1, n - 8 - a), int(.45 * FPS))
+    u = np.clip((np.arange(n) - a) / long_, 0, 1)
+    M_ = K + (R - K[-1]) * (u * u * (3 - 2 * u))[:, None]
+    end = min(n - 1, a + max(long_, int(np.argmax(np.abs(K - K[-1])[:, :12].max(1) < .012)) - a))
+    I = sorted(set(list(range(max(0, a - 2), end, 3)) + [end]))
+    up = np.zeros((n, 4))
+    v = np.array([_look(q, M_[i], back) for i in I])
+    v = np.stack([np.maximum(0, -np.minimum(v[:, 0], v[:, 1]) - max(0, -v[-1, 0])), np.maximum(0, -v[:, 2] - max(0, -v[-1, 2])), np.maximum(0, -v[:, 3]), np.maximum(0, -v[:, 4])], 1)
+    v[:, 1] = np.maximum(0, v[:, 1] - v[:, 0])
+    v[-1] = 0.
+    for j in range(4):
+        e = np.zeros(n)
+        e[I[0]:] = np.interp(np.arange(I[0], n), I, v[:, j])
+        up[:, j] = np.convolve(np.pad(e, 2, 'edge'), np.hanning(7)[1:-1] / np.hanning(7).sum(), 'same')[2:-2]
+    M_[:, 1] += up[:, 0]
+    M_[:, 5] += np.degrees(np.arcsin(np.clip(up[:, 1] / (.27 * q.k), 0, .6))) * (1 if back else -1)
+    M_[:, 7] += up[:, 2]
+    M_[:, 10] += up[:, 3]
+    return M_.astype(np.float32)
 
 
 def _head_in(G):
@@ -612,12 +672,8 @@ def fall(text, who):
         loose.append((.12, 'handR', (.09, .10), (.7 if back else 1.0, 1.6)))
     if o['glasses']:
         loose.append((.40 if not c.get('stiff') else .95, 'eyes', (.13, .035), (-.5 if back else .9, 1.2)))
-    K, H, X, T, up = kept(who, name, False, loose)
+    K, H, X, T = kept(who, name, False, loose)
     K = np.array(K)
-    K[:, [1, 13, 17]] += up[:, :1]
-    K[:, [7, 10]] += up[:, 1:2]
-    K[:, 5] += up[:, 2]
-    K[:, [13, 17]] = np.maximum(K[:, [13, 17]], q.r * .95)
     if o['bounce']:                                       # up off the floor and down again, twice, each a real drop's shape and time
         th = float(T[0]) if c.get('things') else float(H[np.argmax(H[:, 1] * H[:, 2]), 0])
         more = []
@@ -630,12 +686,14 @@ def fall(text, who):
         H = np.vstack([H[H[:, 0] <= th - .3], more])
     i0, t0 = c['i'], c['i'] / FPS
     P = AC.play(q, [(i / FPS, key(q, d), 'line') for i, d in enumerate(K)])
-    dip = np.zeros((len(K), 2))                           # a hand hangs past its wrist: raised until the hand itself is on the floor
-    for i, f in enumerate(P):
-        J = B.joints(who, f)
-        for j, sd in enumerate('LR'):
-            dip[i, j] = max(0., q.r * .95 - (J['wr' + sd] + B.unit(J['wr' + sd] - J['el' + sd]) * q.r * .72)[1])
-    if dip.max() > .004:
+    for _ in range(2):                                    # a hand hangs past its wrist: raised until the hand itself is on the floor
+        dip = np.zeros((len(K), 2))
+        for i, f in enumerate(P):
+            J = B.joints(who, f)
+            for j, sd in enumerate('LR'):
+                dip[i, j] = max(0., q.r - (J['wr' + sd] + B.unit(J['wr' + sd] - J['el' + sd]) * q.r * .72)[1])
+        if dip.max() < .003:
+            break
         K[:, 13] += dip[:, 0]
         K[:, 17] += dip[:, 1]
         P = AC.play(q, [(i / FPS, key(q, d), 'line') for i, d in enumerate(K)])
@@ -735,11 +793,31 @@ def faults(d, who):
     return out
 
 
-def lowest(G, xs=None, px=110):
+def parts(G):
+    """How far each part that should lie on the floor is off it, metres (less than 0: in it), read off the drawing: his head, shoulders, bottom (or belly), both hands, both feet."""
+    k, g = G['k'], G['face']
+    side = 1 if G['J']['at'](B.SHY)[0] * g > G['J']['P'][0] * g else 2          # the side he lies on: 1 his front, 2 his back
+    lo = lambda a, b: float(min(FL.body(G, [((FL._w(G, y)[side] * (1 if side == 1 else -1)) * g, y)])[0][1] for y in np.linspace(a, b, 6)))      # noqa: E731
+    a, b = G['J']['at'](B.SHY), G['J']['P']
+    o = 1 if a[0] > b[0] else -1
+    x = a[0] + o * .07 * k
+    r = B.hand_r(G['s']) * k
+    out = dict(head=lowest(G, sorted((x, x + o * .4 * k))), shoulders=lo(.30, .44), hips=lo(-.02, .12))
+    for sd in 'LR':
+        out['hand' + sd] = float(G['hand' + sd][1] - r)
+        f = [G[n + sd][0] for n in ('heel', 'ball')]
+        out['foot' + sd] = lowest(G, (min(f) - .05 * k, max(f) + .05 * k), only=sd)
+    return out
+
+
+def lowest(G, xs=None, px=110, only=None, raw=False):
     """The lowest ink of a drawn person, metres over the floor (xs: only between these two places)."""
     c = G['J']['P'][0]
     S = FL.Sheet((int(4 * px), int(2.8 * px)), (c, 1.0), px, bg=(255, 0, 255))
-    FL.person(S, G)
+    if only:
+        FL._legs(S, G, only)
+    else:
+        (FL._person_on if raw else FL.person)(S, G)                      # raw: before the floor cuts him
     im = np.asarray(S.done()).astype(int)
     m = np.abs(im[..., :3] - [255, 0, 255]).sum(-1) > 90
     if xs is not None:

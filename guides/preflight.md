@@ -6,7 +6,7 @@
 - **Places:** the everyday things each would have and where they sit; which shots are reverse angles; anything seen in more than one shot (a vehicle, a chair) and its size beside its people.
 - **Cast:** each person's age, build, skin, hair, clothes and what they are doing in every shot, background people too; anyone lying, seated or walking.
 - **Real groups and places:** check sources before drawing, and say what was checked.
-- **Sound:** which lines are recorded; every sound effect wanted.
+- **Sound:** which lines are recorded; every sound effect wanted, the ones we have already first (`source/sounds.py find`).
 - **Anything to avoid.**
 
 ## Stage 2: cast sheet and shot board

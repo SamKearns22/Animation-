@@ -12,6 +12,8 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec; check it on the next film's first talking close-up), and the new people looking 3D to him. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
+- **Every fix shown beside the moment Sam complained about, by itself** (offered 25 Dec; he asked "Explain 1"; explained the same day, his Y or N awaited). A note's seconds are kept from the video he watched, drawn again after the fix, and sent side by side; films made from a plan only. Today: by hand (`source/fixcheck.py`, 9 notes on 2 films).
+- **Fights, crowds and vehicles as plan words** (offered 25 Dec, to wait for The Patriots 2 rebuild; not answered yet).
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
 
 ## Small and owed
