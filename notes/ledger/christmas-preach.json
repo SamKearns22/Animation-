@@ -4264,82 +4264,82 @@
    "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.15,
+   "cost": 1.65,
    "src": "estimate",
    "sid": "session_01J1JB7XQuH7efL4aMiNEvh6",
    "effort": "high",
-   "steps": 51,
-   "hist_k": 248,
+   "steps": 74,
+   "hist_k": 295,
    "kinds": {
-    "film-file search": 9.6,
-    "tool search": 21.7,
-    "whole-file .py read": 0.4,
-    "page.py": 0.7,
+    "film-file search": 8.6,
+    "tool search": 20.4,
+    "whole-file .py read": 0.3,
+    "page.py": 0.6,
     "routine": 0.2,
     "renders": 2.6,
-    "pictures": 11.7,
-    "start-up and handover tools": 1.9,
-    "reading chat records": 0.5,
-    "small shell commands (listing, moving, copying)": 0.6,
-    "app tools (chats, files sent)": 1.7,
-    "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 35.6,
-    "start-up reading": 10.2,
-    "messages and reminders": 2.5
+    "pictures": 12.9,
+    "start-up and handover tools": 1.6,
+    "reading chat records": 0.4,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "app tools (chats, files sent)": 1.5,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 36.4,
+    "start-up reading": 10.5,
+    "messages and reminders": 3.4
    },
    "calls": {
-    "film-file search": 15,
-    "tool search": 31,
+    "film-file search": 17,
+    "tool search": 43,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 1,
-    "renders": 2,
-    "pictures": 19,
-    "other": 13
+    "renders": 6,
+    "pictures": 30,
+    "other": 15
    },
    "split": {
-    "usd": 4.196,
-    "total": 4.196,
+    "usd": 6.0547,
+    "total": 6.0547,
     "floor_k": 35,
     "blocks": {
-     "new writes": 40.5,
-     "carried history": 27.5,
-     "Claude's words": 21.9,
-     "start-up floor": 10.2
+     "carried history": 36.7,
+     "new writes": 34.3,
+     "Claude's words": 19.2,
+     "start-up floor": 9.8
     },
     "origins": {
-     "Claude's words": 35.6,
-     "result: tool search": 23.4,
-     "result: pictures": 12.9,
-     "start-up floor": 10.2,
-     "result: film-file search": 9.5,
-     "result: other": 4.2,
-     "messages and reminders": 2.5,
-     "result: page.py": 0.7,
-     "result: renders": 0.6,
-     "result: routine": 0.4
+     "Claude's words": 34.0,
+     "result: tool search": 23.5,
+     "result: pictures": 14.9,
+     "start-up floor": 9.8,
+     "result: film-file search": 8.8,
+     "result: other": 3.7,
+     "messages and reminders": 3.2,
+     "result: renders": 1.0,
+     "result: page.py": 0.6,
+     "result: routine": 0.5
     },
     "named": {
-     "reading kit code": 17.3,
-     "thinking": 13.3,
-     "looking at pictures": 12.9,
-     "start-up reading (rules, tools, first files)": 10.2,
-     "commands": 7.1,
-     "writing code": 6.9,
-     "reading notes": 6.8,
-     "writing notes": 6.6,
-     "running checks and tools": 4.6,
-     "start-up and handover tools": 4.1,
-     "the app's notices and reminders": 1.9,
-     "reading guides": 1.9,
-     "messages to Sam": 1.6,
-     "renders": 1.5,
-     "reading film code": 1.0,
-     "reading chat records": 0.7,
+     "reading kit code": 17.0,
+     "looking at pictures": 14.9,
+     "thinking": 11.9,
+     "start-up reading (rules, tools, first files)": 9.8,
+     "writing code": 7.8,
+     "commands": 6.9,
+     "reading notes": 6.9,
+     "writing notes": 5.9,
+     "running checks and tools": 4.3,
+     "start-up and handover tools": 3.7,
+     "the app's notices and reminders": 2.1,
+     "renders": 2.1,
+     "reading guides": 1.8,
+     "messages to Sam": 1.5,
+     "reading film code": 0.9,
+     "reading chat records": 0.6,
+     "our hooks (start-up, checks after each step)": 0.6,
      "app tools (chats, files sent)": 0.5,
-     "our hooks (start-up, checks after each step)": 0.4,
-     "git and saving": 0.3,
-     "background-job notices": 0.2
+     "background-job notices": 0.5,
+     "git and saving": 0.3
     },
     "leftover": 0.0
    },
@@ -4351,60 +4351,60 @@
      [
       "source/film_plan.py",
       2.3,
-      0.0402
+      0.051
      ],
      [
       "source/christmas_preach_drive.py",
       1.9,
-      0.0328
+      0.0415
      ],
      [
       "/home/user/Animation-/animations/christmas-preach-shot5.jpg",
       1.6,
-      0.0282
+      0.0355
      ],
      [
       "story/christmas_preach-plan.txt",
       1.5,
-      0.0258
+      0.0326
      ],
      [
       "story/christmas_preach-places.txt",
       1.5,
-      0.0255
+      0.0323
      ],
      [
       "source/page.py",
       1.1,
-      0.0185
+      0.0233
      ],
      [
       "source/blocks_face.py",
       0.9,
-      0.0147
+      0.0187
      ],
      [
       "source/christmas_preach.py",
       0.5,
-      0.0078
+      0.0099
      ],
      [
       "source/still.py",
       0.5,
-      0.0078
+      0.0099
      ]
     ],
-    "base_pct": 8.4
+    "base_pct": 8.5
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 1,
      "miss": 4,
-     "after show": 10
+     "after show": 12
     },
     "other": {
-     "other": 3,
+     "other": 9,
      "shared:blocks_face.py": 2,
      "shared:film_plan.py": 9,
      "shared:blocks_flat.py": 9,
@@ -4413,7 +4413,11 @@
      "guides": 1,
      "shared:blocks_poses.py": 2,
      "shared:blocks_people.py": 2,
-     "shared:finish.py": 1
+     "shared:finish.py": 2,
+     "shared:limits.py": 1,
+     "shared:subtitles.py": 1,
+     "shared:swearcheck.py": 2,
+     "shared:blocks_uniforms.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -4831,6 +4835,132 @@
       "def pack\\|def main\\|argv\\|--record",
       "",
       5327
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "git status -s | head -5; git fetch -q origin claude/christmas-preach-3 claude/cr",
+      "",
+      264
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "source/data/christmas-preach*",
+      "HOUSE\\|^frame",
+      "",
+      2856
+     ],
+     [
+      85,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/data/christmas-preach-clean.mp4 source/blocks_look.py so",
+      "mkdir -p review/look && (timeout 110 python3 source/finish.py source/data/christ",
+      "",
+      2243
+     ],
+     [
+      86,
+      "other",
+      "shared:limits.py",
+      "source/data/world .claude/hooks/limits.py",
+      "star\\|bleep\\|swear",
+      "",
+      2544
+     ],
+     [
+      92,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py source/film_plan.py source/voices.py guides/film-quality-rul",
+      "star\\b\\|starred\\|\\*\\*",
+      "",
+      4125
+     ],
+     [
+      96,
+      "other",
+      "shared:swearcheck.py",
+      "source/swearcheck.py source/film_plan.py",
+      "def soundtrack",
+      "",
+      3263
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/blocks_uniforms.py source/blocks_flat.py story/christmas_preach-people.tx",
+      "badge",
+      "",
+      3963
+     ],
+     [
+      98,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/voices.py source/swearcheck.py source/film_plan",
+      "sed -n 572,592p source/blocks_uniforms.py; sed -n 107,125p source/voices.py | cu",
+      "",
+      1902
+     ],
+     [
+      99,
+      "other",
+      "shared:swearcheck.py",
+      "source/swearcheck.py source/blocks_uniforms.py",
+      "self.G\\b\\|self.v",
+      "",
+      9
+     ],
+     [
+      105,
+      "film",
+      "after show",
+      "notes/christmas-preach.md source/audio story/christmas_preach-plan.txt notes/blo",
+      "tail -2 /tmp/anim2.log | cut -c1-200; python3 - <<'E' import re p='notes/christm",
+      "",
+      90
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "^frame|PROGRESS|done|Error",
+      "",
+      74
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/christmas-preach-clean.mp4",
+      "sleep 60; cat /tmp/claude-0/-home-user-Animation-/17d121a3-eab4-5a68-8121-66ffeb",
+      "",
+      690
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "ls animations/drafts | grep -i preach; git status -s | head; git add -A; git com",
+      "",
+      125
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "source/data/christmas-preach-clean.mp4",
+      "christmas_preach.py final",
+      "",
+      110
      ]
     ]
    },
