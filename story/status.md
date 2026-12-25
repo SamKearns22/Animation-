@@ -10,6 +10,7 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Jobs under way
 
+- **Arceus practice clip** (Sam's Y, 25 Dec, for Christmas Preach): STARTED 25 Dec, its own chat; do not open it again. The creature, three people on ropes, one pulled into a black hole, in grey. notes/arceus-practice-job.md.
 - **One engine for new films** (cost cutting, step I; Sam's Y, 23 Dec; "I'd start now", 24 Dec): BUILT 24 Dec, chat 3 (`source/film_plan.py`); do not open it again. Its real proof is the first new film. notes/cost-cutting-job.md.
 - **House of Commons** (Sam, 18 Dec): test scene v7 passed, 25 Dec ("Y ... Otherwise good"). The middle of the room was too wide (4.70 m between the benches; the real one 3.96): put right, animatic v8 passed 25 Dec ("a lot better");
 - **Every fix shown beside the moment Sam complained about** (Sam's Y, 25 Dec): BUILT 25 Dec (`source/beside.py`; it runs by itself in `finish.py` and in a clip's render).
