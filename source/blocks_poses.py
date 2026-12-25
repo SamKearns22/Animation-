@@ -445,7 +445,7 @@ def _skin(G):
     return B.face_of(G['s']).P['col']['skin']
 
 
-ACCUSE = 1                                                       # how 'accuse' is drawn until a film says otherwise (F['accuse_as']): 1 straight out at us, 3 aimed off to one side of us (2, the finger straight up, looks like a rude gesture beside an angry face: not for use)
+ACCUSE = 1                                                       # how 'accuse' is drawn: 1 straight out at us (Sam's own choice, 25 Dec), 3 the finger aimed off to one side of us. Not for use: 2, the finger straight up (rude beside an angry face)
 
 
 def point_hand(S, H, d, R, sk, up=None):
@@ -458,23 +458,18 @@ def point_hand(S, H, d, R, sk, up=None):
     fin = FL._curve([(-.10, .985), (.60, .955), (1.40, .915), (2.00, .880), (2.00, .880), (2.25, .835), (2.34, .690), (2.25, .535), (2.00, .480), (2.00, .480), (1.45, .455), (.92, .420), (.92, .430), (.40, .30), (-.10, .40), (-.10, .40)])
     m = S.disc(H, R) | S.poly(at(fin))
     S.shape(m, sk, soft=1.0 * S.ss)
-    for p in ([(.93, .43), (.62, .39), (.34, .27)], [(.985, .06), (.72, .10), (.50, .03)], [(.91, -.36), (.68, -.29), (.48, -.33)]):      # under the finger, and between the curled ones
-        q = np.array(p)
-        u = np.linspace(0, 1, 12)[:, None]
-        S.line(at((1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2]), .8)
+    q, u = np.array([(.93, .425), (.70, .40), (.50, .33)]), np.linspace(0, 1, 12)[:, None]      # its underside runs a little way into the hand, so it grows out of it. Nothing else: no curled fingers, no thumb
+    S.line(at((1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2]), .8)                    # (Sam, 25 Dec: "I only want to see the pointing finger")
+
+
+TIP_AT, TIP_R = (.16, .62), .46                                   # the fingertip coming at us: where on the hand (towards his middle, up) and how big, in hands
 
 
 def point_at_us(S, H, R, sk, o):
-    """The same hand pointing straight out of the picture: the fingertip end on, the thumb along the top beside it, the three others curled below (Kitchener, Uncle Sam). o: which way his middle is."""
-    at = lambda p: H + np.asarray(p, float) * [o, 1] * R                    # noqa: E731
+    """The hand pointing straight out of the picture: our circle, and one finger seen end on, a second circle in front of it (Sam, 25 Dec: "Single finger as a circle pointing towards camera").
+    Nothing else on it. It breaks the hand's top edge, so it stands in front of it: wholly inside, it was a ring on a ball. o: which way his middle is."""
     S.shape(S.disc(H, R), sk)
-    for x, y, r in ((.34, -.74, .29), (.47, -.46, .31), (.52, -.12, .32)):     # curled, one over the other, the nearest the pointing one last
-        S.shape(S.poly(at(FL._curve([(x - 1.35 * r, y + .60 * r), (x, y + .95 * r), (x + 1.05 * r, y + .55 * r), (x + 1.15 * r, y - .10 * r), (x + .75 * r, y - .80 * r), (x - .4 * r, y - .85 * r), (x - 1.35 * r, y - .60 * r)]))) & S.disc(H, R * .995), sk, .8)
-    th = S.poly(at(FL._curve([(-.80, -.42), (-.58, -.16), (-.36, -.06), (-.10, -.10), (.02, -.24), (-.04, -.42), (-.24, -.50), (-.48, -.60), (-.66, -.74)])))
-    S.shape(th & S.disc(H, R * .995), sk, .8, hide=S.disc(at([(-.78, -.62)])[0], .34 * R))      # the thumb folded across under it, its root part of the hand (standing up beside a round fingertip it made an "OK" sign at phone size)
-    a, b = at([(-.30, .66)])[0], at([(.04, .30)])[0]                            # from the knuckle to the tip: it comes a long way out at us, so it widens
-    S.shape(S.tube(np.linspace(a, b, 14), np.linspace(.26, .40, 14) * R, start=True) & S.disc(H, R * .995), sk, .8, hide=S.disc(a, .37 * R))
-    S.shape(S.disc(b, .42 * R), sk)                                            # the fingertip, nearest of all, so biggest
+    S.shape(S.disc(H + np.array([TIP_AT[0] * o, TIP_AT[1]]) * R, TIP_R * R), sk)
 
 
 def finger(S, G, sd):
