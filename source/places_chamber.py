@@ -117,8 +117,9 @@ def room(c, zoom, size):
         finally:
             CS.B.SS, body.SMOOTH[0] = was, soft
         up = c['up'] * LIFE + z * _climb(c, zoom, *size)                # how high each dot is: the floor and the benches' steps give a little too, or they cut the soles off whoever stands on them (seen from above a shoe reaches below its own foot)
+        flat = np.abs(np.gradient(np.where(np.isfinite(up), up, 0.), axis=0)) < .2 * z / (c['lens'] * zoom[0] * size[0] / 1080)      # (an upright rail passes that height too: thin slices of whoever sat behind it showed through)
         for y in [0.] + [CS.SPEC['step0'] + k * CS.SPEC['rise'] for k in range(5)]:
-            z = np.where(np.abs(up - y) < .004, z + SOLES * LIFE, z)
+            z = np.where((np.abs(up - y) < .004) & flat, z + SOLES * LIFE, z)
         rgb = Image.new('RGBA', size, (255, 255, 255, 255))
         rgb.alpha_composite(img)
         os.makedirs(os.path.dirname(fn), exist_ok=True)

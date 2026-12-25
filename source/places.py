@@ -185,7 +185,7 @@ def parse(text):
         if pl.pop('cameras', None):
             for v, d in ready(pl['ready'], views=True).items():
                 if v not in views:                       # (a view the film writes itself wins)
-                    views[v] = dict(d, place=pl, items=[], people=dict(d['people']))
+                    views[v] = dict(d, place=pl, items=[], people=dict(d['people']), ready=True)
                     pl['views'].append(v)
         pl.pop('ready', None)
     for pl in places.values():                         # the shared plan's pieces go first in each of its views
@@ -247,6 +247,8 @@ def load(film):
     try:                                          # Right first time 3: a phone-size picture of a new or changed view
         import phonelook
         for v, text in phonelook.place_texts(film, desc).items():
+            if desc['views'][v].get('ready'):          # a ready room's own camera, passed as it is: nothing new to look at
+                continue
             phonelook.made(film, 'place', v, text)
     except Exception as e:                        # the picture is a help, never in the film's way
         print(f'phonelook: no picture ({e})', file=sys.stderr)
