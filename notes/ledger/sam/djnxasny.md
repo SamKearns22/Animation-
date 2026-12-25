@@ -5,3 +5,7 @@ Have Charles close his eyes and shake his head as the servant gets sucked into t
 
 The twitching shadows are fixed but can we fix them permanently so it doesn't come back in our kits?
 
+### 2026-12-25T22:04:25
+Implement all changes and then produce new animatic
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
