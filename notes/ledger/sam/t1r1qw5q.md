@@ -34,3 +34,6 @@ Okay go ahead and open that chat
 ### 2026-12-25T22:02:39
 Do we have any reserve jobs left on the project?
 
+### 2026-12-25T22:03:55
+Do the two
+
