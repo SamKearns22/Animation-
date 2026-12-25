@@ -12,6 +12,7 @@ Same tool for front and side, for every person; no film's own code. Aim under 3%
 ## Where it stands
 - **24 Dec: Sam's Y ("Yy"): full beards are in the shared tool for everyone** (`source/blocks_beard.py`, called by blocks_face and blocks_side), and the neck line runs up to short hair from the side. Looked at on Steve, Thor, Mamdani, Mackie, grey, dark, blond, bald and clean heads: front, side, back, talking.
 - How: every piece is worked out once as (angle round the face, height), placed by the front and the side view alike. One flat beard colour; no pen line on the cheek, it ends in short curved hairs; the moustache a darker piece of its own that follows the mouth's corners; a few long strands; a slightly uneven bottom edge with the usual outline; a sideburn runs into short hair of the same colour. Looked at: rest, talking, smiling, both ways round.
+- **From the Commons chat, 25 Dec:** a moustache side on was drawn as a chin beard; mended in `blocks_side._beard` (its own short round-ended shape, goes with the mouth's corner). A repair in today's plain look, not the new hair look: that is still this job's.
 - **Next: the other kinds** (stubble, moustache, goatee, long), one sheet to Sam, nothing used by a film before his Y. Mackie's and the ferryman's still draw the old way.
 
 | Sam's words, 24 Dec (while it was being built) | cause | now |
