@@ -5,3 +5,6 @@ Yes it's a lot better.
 
 And is the central table the right size for the room?
 
+### 2026-12-25T07:56:01
+Y, shorten the Table
+
