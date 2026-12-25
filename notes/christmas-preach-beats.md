@@ -1,6 +1,6 @@
 # Beat sheet: christmas-preach
 
-Beat sheet agreed by Sam: (not yet; sent 25 Dec)
+Beat sheet agreed by Sam: 25 Dec ("Y to plan"). His answers: 1, the servant goes in whole, spinning and shrinking; 1, shot 4 through his teeth, the full shout kept for shot 6.
 Voices only (his N to sounds, 25 Dec). The speech carries on over shots 3 and 5; nobody in those pictures speaks aloud (his 1).
 
 **Shot 1: the hall at Highgrove, framed as photo 1** (line 1)
@@ -35,6 +35,6 @@ Voices only (his N to sounds, 25 Dec). The speech carries on over shots 3 and 5;
 "F*** you, I want the card for my royal collection, not your filthy monstrosity."
 - Wants: his card. Feels: pure rage, at the top of his voice. Notice: the Christmas tree still twinkling behind it. Laugh: "filthy monstrosity". Move: the head shakes with the words; half a second of heavy breathing, then the end.
 
-Questions sent with it: 1 the servant goes in whole, spinning and shrinking (pick; he said no to stretching a falling body, 24 Dec), or stretched long and thin; 2 shot 4 through his teeth and shot 6 a full shout (pick), or both shouted.
+Questions sent with it, both answered 1: 1 the servant goes in whole, spinning and shrinking (pick; he said no to stretching a falling body, 24 Dec), or stretched long and thin; 2 shot 4 through his teeth and shot 6 a full shout (pick), or both shouted.
 Added by me, named to him: the sky going dark, the ring and star of light (photo 6), the slack ropes and his eyes at the end.
 For the board: a head shake is drawn from the front only, so the cashier faces us; the sign must be readable; the King's face full on. Offer 2-3 framings (rule 11). Crowd variety for the queue: offer with the acting notes (rule 94).
