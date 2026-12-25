@@ -9,3 +9,6 @@ Single finger as a circle pointing towards camera
 ### 2026-12-25T17:30:42
 Y that will do for now
 
+### 2026-12-25T17:36:31
+Thank you for these shots. The Arceus shot -- it makes no sense for Charles to be in front facing us, he needs to be observing the action with Arceus and reacting appropriately. Add an droll eyebrow raise when the gravity magic occurs
+
