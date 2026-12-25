@@ -183,7 +183,7 @@ class Draw:
         if 'glasses' in P:
             self.outline.append((np.array([(66., 0.)]), False))
         if 'beard' in P:
-            self.outline.append((self.low(np.array([(self.o['chin'] + 2 * P['beard'].get('thick', 6), self.y1 + 40.)])), False))
+            self.outline.append((self.low(np.array([(self.o['chin'] + 2 * P['beard'].get('thick', 6), self.y1 + (40. if P['beard'].get('kind') != 'long' else 100.))])), False))
 
     # ------------------------------------------------------------------------------------------ the drawing, back to front
     def run(self):
@@ -222,6 +222,8 @@ class Draw:
         self._beard(sk, N)
         self._marks()
         self._mouth()
+        if self.P.get('beard', {}).get('kind') == 'tache':
+            __import__('blocks_beard').side_over(self, sk, N)
         self._nose()
         self._eye()
         self._glasses(arm=False)
