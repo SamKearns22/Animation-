@@ -13,7 +13,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 
 - **R24. Falling**: BUILT 25 Dec, every kind, by weight (source/blocks_falls.py); the clip is with Sam for his Y or notes. notes/falling-job.md.
 - **Beards and facial hair** (Sam, 24 Dec: "The beard still look strange as it's one thick coloured block -- maybe a whole separate job you should work on, beard and facial hair fidelity"): STARTED 24 Dec, its own chat; do not open it again. notes/beards-job.md.
-- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). Left open there, both waiting until Sam names them: how the new kit's mouths look when somebody talks close up ("Not really, no", 25 Dec; check it on the next film's first talking close-up), and the new people looking 3D to him. `notes/head-shake-job.md`.
+- **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). Still open, waiting until Sam names it: the new people looking 3D to him. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
 - **A prop drawn with no row in the film's list** (Sam's Y to the price only, 18 Dec; 1.5-2% of a week). Archive page, same title.
