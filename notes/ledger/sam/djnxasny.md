@@ -9,3 +9,7 @@ The twitching shadows are fixed but can we fix them permanently so it doesn't co
 Implement all changes and then produce new animatic
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-25T22:10:51
+Can I check we are still using the usual paper colour filter over our videos originally started in the JD Vance film?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

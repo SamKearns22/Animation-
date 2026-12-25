@@ -26,7 +26,11 @@ LOOK = dict(
     shadow_dx=4.0,       # down and right
     shadow_dy=6.0,
     shadow_soft=3.0,     # blur of the shadow's edge
-    patch=(.30, .22),     # a patch closed in by pen lines is part of what lies round it: this much of its edge meets the same colour, and it is smaller than this share of it
+    patch=(.06, .16),    # a patch closed in by pen lines is part of what lies round it: with this much of its edge on the same colour its shadow starts to fade, with this much it has none
+    patch_big=(.30, .45), # unless it is big beside it: from this share of its size its shadow comes back, at this share it is whole (an arm across a coat)
+    step=.07,            # a step this big between two dots beside each other is another colour (less between dark ones)
+    same=.05,            # how far two colours may be apart and still be the same paper, as a share of how bright they are (the same in the dark as by day)
+    sliver_px=2.6,       # half the thickness of what is looked through: pen lines and the slivers between two of them
     thin_px=4.0,         # a shape no thicker than twice this casts no shadow: wires, poles, ropes
     min_area=60,         # smaller patches (texture, sparks, specks) join the shape round them
     ramp=(0.5, 2.0),     # a shape lies fully on another only when that one is e^2 = 7 times bigger, not at all under
@@ -35,7 +39,7 @@ LOOK = dict(
 )
 
 _PAPER = {}
-CAST = [None]             # how strong a shadow each place's shape casts, 0 to 1, from the last shapes()
+CAST = [None, 1.]         # how strong a shadow each place's shape casts, 0 to 1, from the last shapes()
 
 
 # ------------------------------------------------------------------------------------------------------------ paper
@@ -76,35 +80,62 @@ def _disk(r):
     return x * x + y * y <= r * r
 
 
-def _one_paper(a, lab, area, line, k):
-    """A pen line drawn ON a piece of paper does not cut it: a small patch closed in by lines (an eye bag, a nose, the fold round a mouth) with the same colour all round it is the same piece as what lies round it.
-    Taken for a piece of its own it cast a shadow, but only on the drawings where its lines happened to meet, so shadows blinked on and off on a face that hardly moved (Christmas Preach, the King in the queue;
-    Sam, 25 Dec: "the shadow twitching"). An arm across a coat is bigger than that, or has something else beside it, and keeps its shadow."""
+def _one_paper(a, lab, area, inner, k, thick):
+    """A pen line drawn ON a piece of paper does not cut it: a patch closed in by lines (an eye bag, a nose, the skin inside a glasses lens) with the same colour beyond the line is the same piece as what lies
+    round it. Taken for a piece of its own it cast a shadow, but only on the drawings where its lines happened to meet, so shadows blinked on and off on a face that hardly moved (Christmas Preach, the King in
+    the queue; Sam, 25 Dec: "the shadow twitching", "can we fix them permanently so it doesn't come back in our kits?"). Nothing here turns on a line being closed: (1) what a patch touches is looked for across
+    the lines and slivers between, not at them; (2) between "the same piece" and "its own" the shadow fades, it never switches; (3) no skin colour is asked for, so every skin and every light is treated alike.
+    An arm across a coat of its own colour is bigger than that and keeps its shadow. Returns (labels, areas, how much of its shadow each piece keeps). Proof: source/shadowtest.py."""
     n = len(area)
-    col = np.stack([np.bincount(lab.ravel(), (a[..., c] * ~line).ravel(), n) for c in range(3)], 1) / np.maximum(np.bincount(lab.ravel(), (~line).ravel(), n), 1)[:, None]
+    keep = np.ones(n, np.float32)
+    # its colour is the one flat colour most of its middle has: beside a line the dots are half ink, and the average of hair and a beard of nearly its colour, joined on some drawings, was neither
+    f = np.flatnonzero((inner >= .5 * thick[lab]).ravel())
+    v = a.reshape(-1, 3)[f]
+    g = (v * 31.999).astype(np.int64)
+    ks, at, c = np.unique(((lab.ravel()[f].astype(np.int64) << 15) | (g[:, 0] << 10) | (g[:, 1] << 5) | g[:, 2]), return_inverse=True, return_counts=True)
+    o = np.argsort(c, kind='stable')
+    top = np.zeros(n, np.int64)
+    top[ks[o] >> 15] = o                                              # (the last written is the commonest)
+    flat = np.stack([np.bincount(at.ravel(), v[:, q], len(ks)) for q in range(3)], 1) / c[:, None]
+    col, ls = flat[top], ks >> 15
+    much = np.flatnonzero((c > .1 * np.bincount(ls, c, n)[ls]) & (np.arange(len(ks)) != top[ls]))      # and any other flat colour that a tenth of it has: hair and a beard joined through one soft dot are still hair and a beard
+    slim = thick < LOOK['sliver_px'] * k                              # the lines' own dots and the slivers between two lines: looked through
+    if slim.all():
+        return lab, area, keep
+    near = lab
+    if slim[lab].any():
+        ix = nd.distance_transform_edt(slim[lab], return_distances=False, return_indices=True)
+        near = lab[ix[0], ix[1]]
     A, Bb = [], []
-    for p, q in ((lab[:, :-1], lab[:, 1:]), (lab[:-1], lab[1:])):
+    for p, q in ((near[:, :-1], near[:, 1:]), (near[:-1], near[1:])):
         m = p != q
         A += [p[m], q[m]]; Bb += [q[m], p[m]]
-    if not A:
-        return lab, area
     key, cnt = np.unique(np.concatenate(A).astype(np.int64) * n + np.concatenate(Bb), return_counts=True)
+    if not len(key):
+        return lab, area, keep
     i, j = key // n, key % n
     big = area[j] > area[i]
-    same = big & (np.abs(col[i] - col[j]).max(1) < .02)
+    same = big & (np.abs(col[i] - col[j]).max(1) < LOOK['same'] * np.maximum(col[i].max(1), .35))
+    if len(much):
+        more = {}
+        for m in much:
+            more.setdefault(int(ls[m]), []).append(flat[m])
+        for x in np.flatnonzero(big & ~same & np.isin(j, list(more))):
+            same[x] = min(np.abs(col[i[x]] - q).max() for q in more[int(j[x])]) < LOOK['same'] * max(col[i[x]].max(), .35)
     whole, alike = np.bincount(i[big], cnt[big], n), np.bincount(i[same], cnt[same], n)
     to = np.arange(n)
-    r, g, b = col.T
-    skin = (r > g) & (g > b * .9) & (r - b > .10) & (r - b < .42) & (r > .22)      # a face is one piece however many lines are drawn on it (a nose, eye bags, the folds): on skin the edge's share and the size do not matter
-    for q in np.flatnonzero((alike > np.where(skin, .12, LOOK['patch'][0]) * np.maximum(whole, 1)) & (alike > 0)):
-        js = j[same & (i == q)]
+    ramp = lambda v, lo, hi: float(np.clip((v - lo) / (hi - lo), 0, 1))          # noqa: E731
+    for q in np.flatnonzero(alike > 0):
+        js, cs = j[same & (i == q)], cnt[same & (i == q)]
         t = js[np.argmax(area[js])]
-        if skin[q] or area[q] < LOOK['patch'][1] * area[t]:
+        own = max(1 - ramp(alike[q] / max(whole[q], 1), *LOOK['patch']), ramp(area[q] / area[t], *LOOK['patch_big']))      # 0: the same piece; 1: its own
+        keep[q] = own
+        if own == 0:
             to[q] = t
     for _ in range(6):
         to = to[to]
     lab = to[lab]
-    return lab, np.bincount(lab.ravel(), minlength=n)
+    return lab, np.bincount(lab.ravel(), minlength=n), keep
 
 
 def shapes(a):
@@ -117,10 +148,11 @@ def shapes(a):
     dark = lum < 0.2
     ink = dark & ~nd.binary_opening(dark, _disk(3 * k))           # dark and thin: an outline, not a black coat
     e = np.zeros((h, w), bool)
-    d = np.abs(np.diff(a, axis=1)).max(2) > 0.07                   # a colour change between neighbours
+    b = LOOK['step'] * np.clip(a.max(2) / .45, .3, 1)              # what counts as another colour: less of a step between dark colours, or in the dark hair and skin were one piece on some drawings and two on others
+    d = np.abs(np.diff(a, axis=1)).max(2) > np.maximum(b[:, 1:], b[:, :-1])                   # a colour change between neighbours
     e[:, :-1] |= d
     e[:, 1:] |= d
-    d = np.abs(np.diff(a, axis=0)).max(2) > 0.07
+    d = np.abs(np.diff(a, axis=0)).max(2) > np.maximum(b[1:], b[:-1])
     e[:-1] |= d
     e[1:] |= d
     lab, n = nd.label(~(e | ink))
@@ -130,14 +162,15 @@ def shapes(a):
     # every unlabelled pixel (a colour change, a speck) joins its nearest shape
     idx = nd.distance_transform_edt(small[lab], return_distances=False, return_indices=True)
     lab = lab[idx[0], idx[1]]
-    lab, area = _one_paper(a, lab, area, e | ink, k)
     # thickness: how far a shape's middle is from its edge; thin shapes cast no shadow
     inner = nd.distance_transform_edt(~(e | ink))
+    lab, area, keep = _one_paper(a, lab, area, inner, k, np.asarray(nd.maximum(inner, lab, index=np.arange(n + 1))))
     thick = np.asarray(nd.maximum(inner, lab, index=np.arange(n + 1)))
     height = -np.log(np.maximum(area, 1)).astype(np.float32)
     H = height[lab]
     thin = (thick < LOOK['thin_px'] * k)[lab]
-    CAST[0] = np.clip((thick / k - LOOK['thin_px']) / 2.5, 0, 1).astype(np.float32)[lab]
+    CAST[0] = np.clip((thick / k - LOOK['thin_px']) / 4, 0, 1).astype(np.float32)[lab] * keep[lab]
+    CAST[1] = keep[lab]                                               # and how much of a light edge
     r = int(round(3 * k)) * 2 + 1
     H = np.where(ink, nd.maximum_filter(np.where(ink, -1e9, H), size=r), H)
     thin = np.where(ink, nd.minimum_filter(np.where(ink, True, thin), size=r), thin)
@@ -181,7 +214,7 @@ def edges(a):
     lit = np.zeros((h, w), np.float32)
     for dd in range(1, max(1, int(round(LOOK['light_px'] * k))) + 1):
         lit = np.maximum(lit, _above(H, _shift(Hup, 0, dd, 1e9)))
-    lit *= ~ink
+    lit *= ~ink * CAST[1]
     # dark cloth on the same dark cloth (a pocket, a lapel, a hem): a pen line there cannot be told from the cloth, so whether it closed a shape changed
     # from picture to picture and the light edge twinkled (body kit, 23 Dec). The same colour just above the line: no light edge.
     lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
