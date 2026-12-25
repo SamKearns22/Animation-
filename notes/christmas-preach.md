@@ -3,9 +3,9 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 74 (no drawing before the beat sheet is agreed), 86 (practise Arceus first, on his Y), 97 (the King's hair from his own photos)
-- **Done:** brief and photos written down, kit list filled, 2025 speech read, questions 1-7 sent (25 Dec)
-- **Next:** on his answers: the beat sheet (notes/christmas-preach-beats.md), then the acting notes. Opus, high
-- **Needs Sam:** 1 King's line over the shop and drive pictures, mouth shut (pick), or said aloud; 2 showstopper runs about 6 s past the line (pick Y); 3 servants: footman uniform, lab coat, glasses (pick), footmen, or lab coats; 4 sign POKÉMON (pick) or POKE'MON as typed; 5 couple in front, three parents behind the King, no children (pick Y); 6 sounds for the magic (pick Y); 7 grey practice clip of Arceus, ropes and black hole first (pick Y)
+- **Done:** brief and photos written down, kit list filled, 2025 speech read, questions 1-7 answered, beat sheet sent (25 Dec); the Arceus practice opened in its own chat (notes/arceus-practice-job.md)
+- **Next:** on his Y to the beat sheet: write the date at its top, then acting notes with the queue's variety offered (rule 94), then the film's words and the shot board. Opus, high
+- **Needs Sam:** Y or changes to the beat sheet (notes/christmas-preach-beats.md); 1 the servant goes into the hole whole (pick) or stretched; 2 shot 4 through his teeth and shot 6 shouted (pick) or both shouted; his six recorded lines
 - **Read:** job-packs "Plan"; beat-sheet-template.md
 - **Lost / Added:** none yet
 - **Open rule requests:** none
@@ -77,6 +77,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 1 |      |      |      |      |                    |                  | open   |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- Sam's answers, 25 Dec: 1 the King's lines in the shop and on the drive carry on over the picture, his mouth shut, the cashier silent; 2 Y, the showstopper runs about 6 s past the line; 3 servants in a royal footman's uniform with a lab coat over it and glasses; 4 the sign reads POKÉMON SOLD OUT; 5 Y, one worn-out couple in front and three fed-up parents behind, no children; 6 N, no sounds: voices only; 7 Y, the practice clip first.
 - Branches named at the start (25 Dec): dumbsday-v2-beards, patriots-2-new-chat5, dumbsday-v2-final and commons-build-9 have work not on the main line; all belong to other films or jobs, left for their own chats.
 - The real 2025 speech (Lady Chapel, Westminster Abbey; text printed in full by HELLO!): opens on "The Queen and I", 15-30 words a sentence, calm and warm, paired clauses, lists of three, "I find it enormously encouraging", ends "with these words and my whole heart, I wish you all a most peaceful and very happy Christmas". The delivery to copy: slow, even, sincere, small nods, long pauses.
 - The real 2026 speech was filmed in Highgrove's hall (HELLO!, LBC, IBTimes), the first from Highgrove; the front door photo is from the same day's press pictures.
