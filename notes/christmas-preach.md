@@ -77,6 +77,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 1 |      |      |      |      |                    |                  | open   |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- First stills of all six shots together, 25 Dec (King still a first pass): everything draws. For the board: shot 3 has too much ceiling and floor, so frame it closer on the queue (the King's face is under 162 dots); K, M, W, Q, R need something that changes in shot 3 and F, G, H in shot 5 (the ropes come from extra()); the 6 s after line 5 is the hole; shot 6 needs the full shout's face from the King chat; no hand is on the green chair yet in shot 1.
+- The King chat's people file had F and H the wrong way round (H must be the strongest and the one taken): told it, 25 Dec; check it before the board.
 - Sam, 25 Dec: "1. 3 / 2. 2": the three parents behind are restless and shuffling; Arceus takes the servant pulling hardest (H; F is the gentle one, G the frightened one).
 - Sam, 25 Dec: "11 / Y to plan": the servant goes in whole, spinning and shrinking; shot 4 through his teeth, the shout kept for shot 6; the beat sheet agreed.
 - **Several chats at once** (Sam, 25 Dec: "Permission for multiple chats as long as they work well in conjunction"). Who owns what, so none edits another's files:
