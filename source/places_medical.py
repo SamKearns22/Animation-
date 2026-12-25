@@ -5,7 +5,7 @@
         a hospital trolley; its front is the FOOT end (faces right: feet to the right). `back`: how far the backrest is up (degrees). leads, tube: where the monitor's leads and the oxygen
         tube go, on the plan. Somebody on it: the plan's `NAME rides: the trolley` (he is laid on it by himself, side on or from the foot); it moves with `rolls: the trolley from X D to X D, from TIME by TIME`
   patient monitor: ..., rate 70               a bedside monitor with a moving trace, on a wheeled stand; `monitor on its bracket`: the case alone, clamped to a rail; its front is the screen
-  drip stand: ...                             a pole on five wheels with a bag
+  drip stand: at X Z, depth D, line X Z D     a pole on five wheels with a bag, its pump, and the line to whoever has it
   ward curtain: at X Z, depth D, wide, high   a pleated curtain on its ceiling track, wide as drawn (gathered: a small `wide`); faces the way its broad side looks
   gas panel | ward sink | glove boxes | clinical bin (words) | wall rail     what is on a bay's walls
   swing doors: at X Z, depth D, wide 1.7, swing A1 A2 (degrees each leaf now), words      double doors with their glass, kick plates and frame, opening towards the front; `swing` may change with time (doors(t))
@@ -173,8 +173,9 @@ def trolley(p, img, cam, a, t):
     if a['tube']:
         X, Z, D = a['tube']
         g = _to(F, X, Z, D)
-        o = chest(near * .10, .56, .20)
-        cord(F, [o, (near * (w - .02), o[1] - .06, o[2] - .10), tuple((np.array(g) + o) / 2 - (0, 0, .14)), g], (196, 226, 214), 2.6)
+        o = chest(near * .10, .462, .102)                                                       # where the mask's own tube comes down to (blocks_uniforms, oxygen): one tube from the mask to the wall
+        cord(F, [o, (near * (w - .04), o[1] + .05, o[2] - .045), tuple((np.array(g) + o) / 2 - (0, 0, .14)), g], (196, 226, 214), 2.6)
+        F.oval(lambda i, j: (o[0] + near * .01, o[1] + i, o[2] + j), 0, 0, .014, fill=(120, 170, 200))      # the joint
 
 
 def lay_on(img, cam, pc, who, draw):
@@ -277,9 +278,9 @@ def _monitor(F, img, cam, a, t):
     F.line([(-.07, 0, z0 + h), (-.06, 0, z0 + h + .03), (.06, 0, z0 + h + .03), (.07, 0, z0 + h)], GREY, 2.8)
 
 
-@piece('drip stand', (.5, .5, 1.95))
+@piece('drip stand', (.5, .5, 1.95), {'line': 'nums'}, {'line': None})
 def drip_stand(p, img, cam, a, t):
-    """A drip stand: five wheels, a pole, two hooks, a clear bag with its line."""
+    """A drip stand: five wheels, a pole, two hooks, a clear bag hung on one, its line down into the pump and out of it to `line X Z D` (behind whoever has it), or looped back to the pole. No end is ever loose."""
     F = Fr(a, p)
     F.shadow(img, cam, -.05, round_=True)
     for i in range(5):
@@ -292,7 +293,15 @@ def drip_stand(p, img, cam, a, t):
     z = F.h - .07
     F.hull([(u, v, q) for u, q in ((.075, z), (.185, z), (.195, z - .24), (.15, z - .28), (.11, z - .28), (.065, z - .24)) for v in (-.012, .012)], (222, 236, 240))
     F.poly([(u, -.013, q) for u, q in ((.068, z - .10), (.192, z - .10), (.193, z - .235), (.15, z - .272), (.11, z - .272), (.067, z - .235))], (190, 216, 228), INK, .8)
-    cord(F, [(.13, 0, z - .28), (.13, 0, z - .40), (.10, 0, z - .7), (.05, -.01, z - .95)], (222, 236, 240), 1.8)
+    F.line([(.112, -.013, z), (.13, -.013, z + .034), (.148, -.013, z)], INK, 3.4)                       # the bag's own loop, over the hook
+    F.line([(.112, -.013, z), (.13, -.013, z + .034), (.148, -.013, z)], (222, 236, 240), 1.8)
+    out = (.035, -.02, 1.03)                                                                # where the line leaves the pump
+    if a['line']:
+        g = _to(F, *a['line'])
+        cord(F, [out, (.06, -.02, .92), tuple((np.array(g) + out) / 2 - (0, 0, .16)), g], (222, 236, 240), 1.8)
+    else:
+        cord(F, [out, (.07, -.02, .90), (.05, -.02, .78), (0, -.014, .86)], (222, 236, 240), 1.8)
+    cord(F, [(.13, 0, z - .28), (.13, 0, z - .40), (.07, -.02, 1.33), (.035, -.02, 1.19)], (222, 236, 240), 1.8)
     F.box((-.03, .06, -.05, .03, 1.02, 1.2), (222, 224, 224), DT)
     F.rect(lambda s, q: (-.03 + s, -.0505, 1.02 + q), .015, .075, .10, .155, (62, 92, 88))
 

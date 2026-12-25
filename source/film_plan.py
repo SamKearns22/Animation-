@@ -936,7 +936,7 @@ class Film:
             f['held'] = {sd: dict(v) for sd, v in a['held'].items()}
         behind = None
         if rise is not None:
-            g = PO.rise(w, *rise)
+            g = PO.rise(w, *rise, room=.23 if view not in ('front', 'back') else None)            # side on his feet come back under him first, so he ends where he stands (else he snaps back 35 cm: Patriots 2 again)
             f = dict(f, root=g['root'], R=np.where(np.isin(np.arange(len(g['R'])), [B_.B[q] for q in ('neck', 'head')])[:, None, None], f['R'], g['R']), glide=True,
                      arms=dict(g['arms'], **{sd: arms[sd] for sd in f.get('held', {}) if sd in arms}))
         if k is not None and not plain_:
