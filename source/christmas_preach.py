@@ -33,5 +33,14 @@ def extra(t):
     import christmas_preach_drive as D
     return D.layers(FROM_PLAN, t)            # noqa: F821
 
+def _moments():
+    import christmas_preach_drive as D
+    W = D.when(FROM_PLAN)                    # noqa: F821
+    return {'5': [(q, W['t0'] + t) for q, t in (('it stamps', 1.0), ('it rears up', W['rear'] + .75), ('it floats', W['up'] + 1.3), ('the hole opens', W['open'] + .45),
+                                                ('he is lifted', W['lift'] + .75), ('he goes in', W['shut'] - .45), ('it lands', W['land'] + .7))]}
+
+
+BOARD_BEATS = _moments()
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
