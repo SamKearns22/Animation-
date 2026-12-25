@@ -688,6 +688,827 @@
    "repeats_maybe": [
     "No need to send to me.\n\nTreat this content as brand new and rebuild the film from beginnin"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "8eadc7e1",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.65,
+   "src": "estimate",
+   "sid": "session_01GznaASBjCvpEihBbRikWdK",
+   "effort": "high",
+   "steps": 72,
+   "hist_k": 187,
+   "kinds": {
+    "film-file search": 9.3,
+    "tool search": 18.3,
+    "renders": 8.8,
+    "pictures": 10.1,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "app tools (chats, files sent)": 1.8,
+    "reading kit code": 0.1,
+    "reading chat records": 1.3,
+    "Claude's words (thinking and writing)": 35.9,
+    "start-up reading": 13.0,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 18,
+    "tool search": 47,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 28,
+    "other": 24
+   },
+   "split": {
+    "usd": 9.6973,
+    "total": 9.6973,
+    "floor_k": 49,
+    "blocks": {
+     "new writes": 36.2,
+     "Claude's words": 28.7,
+     "carried history": 19.4,
+     "start-up floor": 15.7
+    },
+    "origins": {
+     "Claude's words": 43.2,
+     "result: tool search": 22.0,
+     "start-up floor": 15.7,
+     "result: pictures": 8.5,
+     "result: other": 4.3,
+     "result: film-file search": 3.9,
+     "result: renders": 1.2,
+     "messages and reminders": 1.1
+    },
+    "named": {
+     "writing code": 17.2,
+     "start-up reading (rules, tools, first files)": 15.7,
+     "reading kit code": 14.4,
+     "thinking": 12.4,
+     "writing notes": 8.9,
+     "looking at pictures": 8.5,
+     "reading notes": 5.3,
+     "commands": 3.8,
+     "running checks and tools": 3.2,
+     "app tools (chats, files sent)": 2.1,
+     "reading chat records": 2.1,
+     "reading guides": 1.6,
+     "renders": 1.2,
+     "the app's notices and reminders": 0.8,
+     "start-up and handover tools": 0.7,
+     "reading film code": 0.6,
+     "messages to Sam": 0.5,
+     "helper and chat prompts": 0.4,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "background-job notices": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 49,
+    "work_step": 13,
+    "work_pct": 0.66,
+    "reads": [
+     [
+      "source/places_furniture.py",
+      9.9,
+      0.1562
+     ],
+     [
+      "source/film_plan.py",
+      8.4,
+      0.1275
+     ],
+     [
+      "source/places.py",
+      4.3,
+      0.0659
+     ],
+     [
+      "source/blocks_acts.py",
+      3.8,
+      0.0574
+     ],
+     [
+      "notes/patriots-2-new.md",
+      3.2,
+      0.052
+     ],
+     [
+      "story/ready-places.txt",
+      2.9,
+      0.0445
+     ],
+     [
+      "notes/patriots-2-new-beats.md",
+      2.6,
+      0.0423
+     ],
+     [
+      "source/places_rooms.py",
+      2.4,
+      0.0371
+     ],
+     [
+      "source/patriots_2_new.py",
+      2.3,
+      0.0361
+     ],
+     [
+      "source/blocks_uniforms.py",
+      2.1,
+      0.0305
+     ],
+     [
+      "guides/job-packs.md",
+      1.9,
+      0.0305
+     ],
+     [
+      "guides/satire.md",
+      1.9,
+      0.0305
+     ],
+     [
+      "/tmp/refs.jpg",
+      1.6,
+      0.025
+     ],
+     [
+      "source/cover.py",
+      1.6,
+      0.0245
+     ],
+     [
+      "/tmp/ph/sheet.png",
+      1.6,
+      0.0224
+     ],
+     [
+      "source/physical.py",
+      1.2,
+      0.0182
+     ],
+     [
+      "source/sizes.py",
+      1.2,
+      0.0182
+     ],
+     [
+      "story/patriots-2-new-places.txt",
+      1.1,
+      0.017
+     ],
+     [
+      "story/engine-proof-places.txt",
+      0.7,
+      0.0105
+     ],
+     [
+      "story/patriots-2-new-plan.txt",
+      0.7,
+      0.0105
+     ],
+     [
+      "story/patriots-2-new-people.txt",
+      0.7,
+      0.0105
+     ],
+     [
+      "notes/known-fixes.md",
+      0.3,
+      0.0048
+     ],
+     [
+      "source/wikifetch.py",
+      0.3,
+      0.0048
+     ]
+    ],
+    "base_pct": 7.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 18
+    },
+    "other": {
+     "shared:handover.py": 5,
+     "film notes": 5,
+     "guides": 1,
+     "shared:places_furniture.py": 3,
+     "shared:catalogue.py": 1,
+     "shared:places.py": 5,
+     "shared:film_plan.py": 8,
+     "shared:blocks_acts.py": 1,
+     "shared:cover.py": 1,
+     "shared:blocks_uniforms.py": 3,
+     "shared:wikifetch.py": 1,
+     "other": 8,
+     "shared:blocks_side.py": 1,
+     "shared:blocks_flat.py": 1,
+     "shared:blocks_poses.py": 1,
+     "shared:physical.py": 1,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5 && git log --oneline | head -3 && python3 source/handover.p",
+      "",
+      8846
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/patriots-2-new.md guides/job-packs.md guides/satire.md",
+      "^#",
+      "",
+      12834
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/satire.md",
+      "git switch -c claude/patriots-2-new-chat-2 && git push -u origin claude/patriots",
+      "",
+      15257
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/patriots-2-new-beats.md",
+      "sed -n 71,125p /tmp/claude-limits/print-2865-22946.txt; echo ======; cat notes/p",
+      "",
+      10577
+     ],
+     [
+      4,
+      "film",
+      "before show",
+      "story/patriots-2-new* source/places_*.py source/patriots_2_new.py story/patriots",
+      "sed -n 126,170p /tmp/claude-limits/print-2865-22946.txt; ls references/patriots-",
+      "",
+      7632
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "story/patriots-2-new-places.txt source/places_furniture.py",
+      "cat story/patriots-2-new-places.txt; ls references/patriots-2-new | tail -9; sed",
+      "",
+      8614
+     ],
+     [
+      6,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "sed -n 130,420p source/places_furniture.py # all",
+      "",
+      17605
+     ],
+     [
+      7,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/places_*.py",
+      "^@piece\\|^def kind\\|^@kind",
+      "",
+      8395
+     ],
+     [
+      8,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "sed -n 420,780p source/places_furniture.py # all",
+      "",
+      17870
+     ],
+     [
+      9,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places*.py source/film_plan.py story/ready-places.txt",
+      "places_furniture\\|import places_",
+      "",
+      11413
+     ],
+     [
+      12,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1,140p source/film_plan.py # all",
+      "",
+      10177
+     ],
+     [
+      13,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 195,420p source/places.py # all",
+      "",
+      10763
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/film_plan.py source/patriots_2_new.py source/*.py",
+      "^def \\|^class \\|    def ",
+      "",
+      9368
+     ],
+     [
+      15,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 635,760p source/film_plan.py; sed -n 857,1027p source/film_plan.py # all",
+      "",
+      18472
+     ],
+     [
+      16,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_rooms.py",
+      "^def \\|^    def ",
+      "",
+      9754
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py source/propsheet.py",
+      "need_photo",
+      "",
+      15108
+     ],
+     [
+      18,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/places.py",
+      "def piece",
+      "",
+      13045
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "story/engine-proof-places.txt source/physical.py source/blocks_flat.py source/bl",
+      "chair",
+      "",
+      8439
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/*.py source/house_look.py source/physical.py source/s",
+      "ambulance\\|a&e\\|trolley\\|bay",
+      "",
+      14725
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_poses.py guides/kit-catalogue.md",
+      "^def \\|KIT\\[",
+      "",
+      8256
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "notes/known-fixes.md",
+      "openverse\\|wikimedia",
+      "",
+      818
+     ],
+     [
+      23,
+      "other",
+      "shared:wikifetch.py",
+      "notes/known-fixes.md source/wikifetch.py notes/patriots-2-new.md",
+      "alamy\\|firecrawl\\|image search",
+      "",
+      2681
+     ],
+     [
+      34,
+      "film",
+      "before show",
+      "story/patriots-2-new-places.txt source/places.py",
+      "E",
+      "",
+      1557
+     ],
+     [
+      35,
+      "film",
+      "before show",
+      "source/blocks_poses.py story/patriots-2-new-people.txt story/patriots-2-new-plac",
+      "sed -i \"s/ wheel=dict(L='wheel', R='wheel'), shrug/ wheel=dict(L='wheel', R='whe",
+      "",
+      1578
+     ],
+     [
+      37,
+      "film",
+      "before show",
+      "source/places_boxroom.py story/patriots-2-new-places.txt story/patriots-2-new-pe",
+      ",",
+      "",
+      651
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "t.py",
+      "",
+      7066
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "^LOOK",
+      "",
+      74
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "^LOOK",
+      "",
+      3738
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/places_furniture.py",
+      "outside\\|down\\b\\|'dressing'",
+      "",
+      14308
+     ],
+     [
+      44,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_*.py source/places.py",
+      "MORPH_CLOSE\\|MORPH_OPEN",
+      "",
+      9620
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^W.save(sys.argv\\[2\\])/W.resize((W.width*3\\/\\/8,W.height*3\\/\\/8)).save",
+      "",
+      3474
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/*.py",
+      "morphologyEx",
+      "",
+      8063
+     ],
+     [
+      54,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/physical.py",
+      "def tops\\|def top_of\\|def rest_on",
+      "",
+      4597
+     ],
+     [
+      55,
+      "film",
+      "before show",
+      "source/film_plan.py source/places_boxroom.py story/patriots-2-new-places.txt sou",
+      ",",
+      "",
+      629
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_people.py source/blocks_flat.py source/f",
+      "'over'\\|\\.get('over')\\|\\['over'\\]",
+      "",
+      16755
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/places_furniture.py source/blocks_flat.py",
+      "def spots",
+      "",
+      4905
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_people.py",
+      "sed -i \"s/ old = s.get('kit')\\$/ old = s.get('kit') or s['wear']/\" source/blocks",
+      "",
+      4365
+     ],
+     [
+      65,
+      "film",
+      "before show",
+      "source/blocks_people.py story/patriots-2-new-people.txt source/film_plan.py sour",
+      ", ",
+      "",
+      3014
+     ],
+     [
+      67,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/*.py source/film_plan.py source/places.py source/place",
+      "def solid",
+      "",
+      4885
+     ],
+     [
+      68,
+      "film",
+      "before show",
+      "source/film_plan.py source/physical.py source/places.py source/cover.py source/p",
+      "^LOOK\\|^init\\|^faults",
+      "",
+      1904
+     ],
+     [
+      76,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "file references/patriots-2-new/*.jpg | grep -v JPEG; git rm -q --cached referenc",
+      "",
+      217
+     ],
+     [
+      78,
+      "film",
+      "before show",
+      "source/places_sea.py source/places_parts.py source/physical.py source/film_plan.",
+      "\n    w = swell\n    pc = a['piece']\n    top = []\n    for i, u in enumerate(np.lin",
+      "",
+      1740
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "lifeboat-[12]",
+      "",
+      4534
+     ],
+     [
+      80,
+      "film",
+      "before show",
+      "notes/patriots-2-new.md story/patriots-2-new*.txt",
+      "sea\\|boat\\|dinghy\\|swell",
+      "",
+      8157
+     ],
+     [
+      81,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "git add -A && git commit -q -m \"The Patriots 2 again: last fixes to the mask and",
+      "",
+      6621
+     ],
+     [
+      83,
+      "film",
+      "before show",
+      "source/places_sea.py story/patriots-2-new-people.txt story/patriots-2-new-places",
+      "\n    pc, way = a['piece'], a['way']\n    level = lambda u: swell(pc.mid[0] + u + ",
+      "",
+      288
+     ],
+     [
+      85,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py",
+      "^[+-]",
+      "",
+      5997
+     ],
+     [
+      86,
+      "other",
+      "shared:places.py",
+      "source/places.py source/*.py",
+      "def turned_order",
+      "",
+      6015
+     ],
+     [
+      87,
+      "film",
+      "before show",
+      "source/places.py source/places_sea.py story/patriots-2-new-places.txt source/pla",
+      "^def curve",
+      "",
+      5158
+     ],
+     [
+      88,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "python3 - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert a in s,(p,",
+      "",
+      1268
+     ],
+     [
+      90,
+      "film",
+      "before show",
+      "source/places_sea.py story/patriots-2-new-places.txt",
+      "FAULT",
+      "",
+      97
+     ],
+     [
+      92,
+      "film",
+      "before show",
+      "story/patriots-2-new-places.txt",
+      "FAULT",
+      "",
+      84
+     ],
+     [
+      94,
+      "film",
+      "before show",
+      "source/places_sea.py story/patriots-2-new-people.txt story/*plan*",
+      "python3 - <<'E' import re def ed(p,*rs): s=open(p).read() for a,b in rs: assert ",
+      "",
+      1884
+     ],
+     [
+      96,
+      "other",
+      "film notes",
+      "story/engine-proof-plan.txt story/engine-proof*",
+      "head -c 600 story/engine-proof-plan.txt; ls story/engine-proof*; cat > /tmp/reg.",
+      "",
+      764
+     ],
+     [
+      98,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "    def bed\\|    def aboard\\|    def rolled",
+      "",
+      3591
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/patriots-2-new.md",
+      "places_\\|film_plan",
+      "",
+      15335
+     ],
+     [
+      100,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/*critique*.py source/kitlist.py source/propsheet.py",
+      "keeps one face and one pose\\|stands inside\\|has no words",
+      "",
+      6450
+     ],
+     [
+      101,
+      "film",
+      "before show",
+      "source/film_plan.py source/places_sea.py story/patriots-2-new-places.txt story/p",
+      "FA=0",
+      "",
+      2665
+     ],
+     [
+      104,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2 pyth",
+      "",
+      399
+     ],
+     [
+      108,
+      "other",
+      "shared:handover.py",
+      "guides/*next* guides/film-quality-rules.md source/handover.py",
+      "open the next chat\\|create_session",
+      "",
+      1438
+     ],
+     [
+      109,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git add -A && git commit -q -m \"Handover log Co-Authored-By: Claude Opus 5.6 <no",
+      "",
+      651
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "git |handover",
+      "",
+      612
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "git fetch",
+      "",
+      2773
+     ],
+     [
+      115,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 60 python3 source/handover.py nextmodel --film patriots-2-new 2>&1 | gre",
+      "",
+      4
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "sleep 45; cd /home/user/Animation- && git status --short | head -3",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
