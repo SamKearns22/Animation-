@@ -13,9 +13,9 @@ def one(a):
     d = BF.fall(t, w)
     G = AC.drawn(w, AC.face(d['F'][-8:], 'right'), 'right')[-1]
     p = BF.parts(G)
-    k, W, H = 300, 660, 260
-    c = (G['J']['P'][0] + G['J']['at'](B.SHY)[0]) / 2 - (.1 if d['rest'] != 'front' else -.1)
-    S = FL.Sheet((W, H), (c, .34), k, bg=(222, 214, 200))
+    k, W, H = 250, 660, 200
+    c = (G['J']['P'][0] + G['J']['at'](B.SHY)[0]) / 2 + (.2 if d['rest'] != 'front' else -.2)
+    S = FL.Sheet((W, H), (c, .30), k, bg=(222, 214, 200))
     S.shape(S.poly([(c - 6, 0), (c + 6, 0), (c + 6, -2), (c - 6, -2)]), (188, 178, 162))
     if d['behind']:
         d['behind'](S, G, len(d['F']) - 1)

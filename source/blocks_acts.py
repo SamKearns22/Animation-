@@ -671,6 +671,22 @@ ACTS = _Acts({n: _pose(n) for n in ('lie_trolley', 'crouch', 'squat', 'kneel', '
             run=run, stumble=stumble, kneel_down=kneel_down, crouch_down=crouch_down, lie_down=lie_down, get_up=get_up, rise=rise, climb_wall=climb_wall, ladder=ladder, pick_up=pick_up, carry=carry, carry_heavy=carry_heavy)
 
 
+def mirrored(f):
+    """A frame with left and right changed over."""
+    M_ = np.diag([-1., 1., 1.])
+    R = np.array(f['R'], float)
+    out = np.array(R)
+    for n, i in B.B.items():
+        o = n[:-1] + {'L': 'R', 'R': 'L'}[n[-1]] if n[-1] in 'LR' and n[:-1] + 'L' in B.B else n
+        out[i] = M_ @ R[B.B[o]] @ M_
+    g = dict(f, R=out, root=np.asarray(f['root'], float) * [-1, 1, 1])
+    if f.get('held'):
+        g['held'] = {{'L': 'R', 'R': 'L'}[sd]: v for sd, v in f['held'].items()}
+    return g
+
+
 def act(name, who, view='right'):
     d = ACTS[name](who)
+    if view == 'left' and d.get('mirror'):                             # a fall is made for the side we see: seen from the other, his left does what his right did
+        d = dict(d, F=[mirrored(f) for f in d['F']])
     return dict(d, F=face(d['F'], view), view=view, who=who)

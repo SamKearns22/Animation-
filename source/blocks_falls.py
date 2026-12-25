@@ -7,7 +7,7 @@ In a plan: `A does: trip from TIME`. Words after the fall, in any order (commas 
   parts(G) ..................... how far each part of someone lying is off the floor; _rest lays every one of them on it
   faults(d, who) ............... what is wrong with a landing, in words ([]: nothing): not down, floating, sunk, an arm over the face, still moving
 
-Every fall is tried a few ways for that build and the one that lands best is kept (blocks_falls.npz, so a film works nothing out twice). After the landing he is dead still, unless told.
+Every fall is tried a few ways for that build and the one that lands best is kept (blocks_falls.npz, so a film works nothing out twice). After the landing he goes slack (limp, _slacken) and lies dead still, unless told.
     python3 source/blocks_falls.py sheet OUT.jpg [WHO,WHO] [FALL,FALL]      rows of pictures; `make WHO,WHO` works out and keeps
 """
 import hashlib
@@ -25,7 +25,7 @@ import blocks_flat as FL
 FPS, SUB = 24, 32
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, 'blocks_falls.npz')
-VERSION = 16                                              # another number: every kept fall is worked out again
+VERSION = 19                                              # another number: every kept fall is worked out again
 SHARE = dict(pelvis=.26, chest=.26, head=.08, uarm=.028, farm=.022, thigh=.10, shin=.045, foot=.015)
 UP = {'pelvis', 'chest', 'head'}
 KIDS = [('pelvis', 'chest'), ('chest', 'head')] + [(a, b) for sd in 'LR' for a, b in (('chest', 'uarm' + sd), ('uarm' + sd, 'farm' + sd), ('pelvis', 'thigh' + sd), ('thigh' + sd, 'shin' + sd), ('shin' + sd, 'foot' + sd))]
@@ -446,8 +446,9 @@ def kept(who, name, bounce=False, loose=()):
         if bad:
             print(f'blocks_falls: {who} {name}: ' + '; '.join(b[1] for b in bad), file=sys.stderr)
         n = min(len(K), next((i for i in range(int((t + .3) * FPS), len(K)) if np.abs(np.array(K[i:i + 6])[:, :12] - K[i][:12]).max() < .012 or i / FPS > t + 1.3), len(K)) + 6)
+        M_, slack = _settle(who, K[:n], H, FALLS[name](who, 1.))
         new = {k + '.H': np.array([(h[0], h[1], h[2] in ('pelvis', 'chest', 'head')) for h in H if h[0] < n / FPS], np.float32).reshape(-1, 3),
-               k + '.X': np.array(X[:n], np.float32).reshape(n, -1, 3), k + '.t': np.array([t, x, cost], np.float32), k + '.M': _settle(who, K[:n], H, FALLS[name](who, 1.))}
+               k + '.X': np.array(X[:n], np.float32).reshape(n, -1, 3), k + '.t': np.array([t, x, cost, slack], np.float32), k + '.M': M_}
         _KEPT.update(new)
         _keep(new)
     return tuple(_KEPT[k + e] for e in ('.M', '.H', '.X', '.t'))
@@ -538,7 +539,122 @@ def _settle(who, K, H, c):
     M_[:, 5] += np.degrees(np.arcsin(np.clip(up[:, 1] / (.27 * q.k), 0, .6))) * (1 if back else -1)
     M_[:, 7] += up[:, 2]
     M_[:, 10] += up[:, 3]
-    return M_.astype(np.float32)
+    return M_.astype(np.float32), a / FPS
+
+
+def _aim(f, b, ax, to, roll=None):
+    """Bone b of frame f turned so that its own direction ax points to `to`; roll: which way its front (+z) then faces, as near as it can."""
+    R = f['R'][B.B[b]]
+    to = B.unit(np.asarray(to, float))
+    R = B.between(R @ ax, to) @ R
+    if roll is not None:
+        z = np.asarray(roll, float) - to * (np.asarray(roll, float) @ to)
+        z = B.unit(z)
+        y = -to * np.sign(ax[1]) if ax[1] else None
+        y = -to if ax[1] < 0 else to
+        R = np.stack([np.cross(y, z), y, z], 1)
+    f['R'][B.B[b]] = R
+
+
+LIE = dict(slip='up', rug_pull='belly', face_plant='side', fall_back='side swap', trip='up', shoved='belly swap', shoved_on='side swap', faint='belly', off_chair='up swap', down_steps='up')      # no two falls end the same: the arms (one flung up past his head, a hand on his belly, both by his sides), which leg folds more
+
+
+def limp(who, q, f, rest, way='up'):
+    """Frame f of someone who is down, gone slack: nothing holds a pose. The knees fall outwards and the legs lie along the floor, the feet flop over, the arms lie where they were flung, the head rolls to one side.
+    Bones keep their length; what is seen short is lying towards us or away."""
+    f = dict(f, R=np.array(f['R'], float), root=np.array(f['root'], float), limp=True)
+    k, back, swap = q.k, rest != 'front', 'swap' in way
+    o = 1 if back else -1                                 # which way his feet are from his hips
+    lk = .35 + .65 * q.s['limb']
+    for sd, out, near in (('R', -1., True), ('L', 1., False)):
+        J = B.joints(who, f)
+        H, A = J['hip' + sd], J['an' + sd]
+        D = float(np.clip(abs(A[2] - H[2]), (.56 if near != swap else .80) * (q.T + q.S), (.75 if near != swap else .965) * (q.T + q.S)))
+        kn, an = .058 * k * lk, (.084 if back else .062) * k                  # a knee and an ankle lying on their side
+        T, S = math.sqrt(max(.01, q.T ** 2 - (H[1] - kn) ** 2)), math.sqrt(q.S ** 2 - (kn - an) ** 2)
+        x = (T * T - S * S + D * D) / (2 * D)
+        w = math.sqrt(max(0., T * T - x * x))
+        t = np.array([out * w, kn - H[1], o * x])
+        sh = np.array([-out * w, an - kn, o * (D - x)])
+        up = np.array([out * .9, .45 * o, 0.])             # the knee faces outwards
+        _aim(f, 'thigh' + sd, np.array([0, -1., 0]), t, up)
+        _aim(f, 'shin' + sd, np.array([0, -1., 0]), sh, up)
+        ax = B.unit(sh)
+        if back:                                          # rolled out, the toes dropping away from him
+            toe = B.unit(np.array([out * (.55 if near else .42), .62, 0.]) + ax * .62)
+            y = -ax
+        else:                                             # face down: laid back on its top, the sole up
+            toe, y = B.unit(ax + [out * .35, 0, 0]), np.array([out * .25, -1., 0.])
+        y = B.unit(y - toe * (y @ toe))
+        f['R'][B.B['foot' + sd]] = np.stack([np.cross(y, toe), y, toe], 1)
+    f['loll'], f['tilt'] = True, 0.
+    for _ in range(3):                                    # the neck holds nothing: the head hangs from it until it lies on the floor
+        g = dict(f, R=np.array(f['R']))
+        for sd in 'LR':
+            for b in ('uarm', 'farm'):
+                _aim(g, b + sd, np.array([B.SG[sd], 0, 0.]), (0., .5, .8 * o))         # (his arms out of the way while it is measured)
+        G = AC.drawn(who, AC.face([g], 'right'), 'right')[0]
+        c, b_ = np.asarray(G['J']['at'](B.SHY))[:2], np.asarray(G['J']['P'])[:2]
+        d_ = 1 if c[0] > b_[0] else -1
+        x = c[0] + d_ * .10 * k
+        gap = lowest(G, sorted((x, x + d_ * .5 * k)), px=150, raw=True)
+        if abs(gap) < .006:
+            break
+        f['tilt'] = float(np.clip(f['tilt'] + (-1 if back else 1) * math.degrees(math.asin(float(np.clip(gap / (.20 * k), -.4, .4)))), -24, 24))
+    r = q.r
+    away = -1 if back else 1                              # past his head
+    for sd, out, near in (('R', -1., True), ('L', 1., False)):
+        J = B.joints(who, f)
+        S0 = J['sh' + sd]
+        u, w_ = q.s['uarm'] * k, q.s['farm'] * k
+        if near:                                          # out from the shoulder and back towards his hip, the elbow bent
+            e = np.array([out * .72, 0., -away * .62])
+            h = np.array([out * -.15, 0., -away * .96])
+        elif 'up' in way:                                 # thrown up past his head
+            e = np.array([out * .62, 0., away * .74])
+            h = np.array([-out * .25, 0., away * .95])
+        else:
+            e = np.array([out * .55, 0., -away * .80])
+            h = np.array([out * .35, 0., -away * .90])
+        dy = max(-u * .95, .050 * k - S0[1])
+        e = B.unit(e) * math.sqrt(u * u - dy * dy) + [0, dy, 0]
+        h = B.unit(h) * math.sqrt(w_ ** 2 - (r * .98 - .050 * k) ** 2) + [0, r * .98 - .050 * k, 0]
+        ax = np.array([B.SG[sd], 0, 0.])
+        _aim(f, 'uarm' + sd, ax, e)
+        _aim(f, 'farm' + sd, ax, h)
+        if near and back and 'belly' in way:              # fallen across him: the elbow on the floor, the hand on his middle
+            top = J['P'][1] + q.fr + r * .9
+            E = S0 + e
+            h = np.array([J['P'][0] - .02, top, S0[2] + .62 * q.sh]) - E
+            _aim(f, 'farm' + sd, ax, h)
+        f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
+    return f
+
+
+def _slacken(who, q, P, t0, rest, way):
+    """The frames from the moment he is down: every part drops to where it will lie, each in its own time and faster as it goes (a leg, the other, the arms, the head last, which rolls over)."""
+    L = limp(who, q, P[-1], rest, way)
+    PART = {'thighR': (.02, .40), 'shinR': (.02, .40), 'footR': (.10, .40), 'thighL': (.10, .46), 'shinL': (.10, .46), 'footL': (.18, .44), 'uarmR': (.0, .30), 'farmR': (.04, .32), 'handR': (.04, .32),
+            'uarmL': (.02, .36), 'farmL': (.06, .38), 'handL': (.06, .38)}
+    a = int(round(t0 * FPS))
+    n = max(len(P), a + int(.80 * FPS))
+    out = []
+    for i in range(n):
+        f = P[min(i, len(P) - 1)]
+        t = (i - a) / FPS
+        if t <= 0:
+            out.append(f)
+            continue
+        f = dict(f, R=np.array(f['R'], float), limp=True)
+        for b, (s0, d) in PART.items():
+            u = float(np.clip((t - s0) / d, 0, 1)) ** 2.1
+            j = B.B[b]
+            f['R'][j] = f['R'][j] @ AC.M.expR(AC.M.logR((f['R'][j].T @ L['R'][j])[None]) * u)[0] if u < 1 else L['R'][j]
+        w = t - .33                                       # the head goes over last, a little too far, and rocks back
+        f['loll'] = w >= 0
+        f['tilt'] = L['tilt'] + (7. * math.cos(w * 15) * math.exp(-w * 8) * (-1 if rest != 'front' else 1) if w < .7 else 0.) if w >= 0 else 0.
+        out.append(f)
+    return out
 
 
 def _head_in(G):
@@ -673,6 +789,7 @@ def fall(text, who):
     if o['glasses']:
         loose.append((.40 if not c.get('stiff') else .95, 'eyes', (.13, .035), (-.5 if back else .9, 1.2)))
     K, H, X, T = kept(who, name, False, loose)
+    slack = float(T[3])
     K = np.array(K)
     if o['bounce']:                                       # up off the floor and down again, twice, each a real drop's shape and time
         th = float(T[0]) if c.get('things') else float(H[np.argmax(H[:, 1] * H[:, 2]), 0])
@@ -697,6 +814,7 @@ def fall(text, who):
         K[:, 13] += dip[:, 0]
         K[:, 17] += dip[:, 1]
         P = AC.play(q, [(i / FPS, key(q, d), 'line') for i, d in enumerate(K)])
+    P = _slacken(who, q, P, slack, c['rest'], LIE[name])
     lead = c['W'][:i0]
     if lead:                                              # the lead's own small twist fades out as he goes
         d0 = AC.M.logR(np.einsum('bij,bkj->bik', c['W'][i0]['R'], P[0]['R']))
@@ -726,9 +844,12 @@ def fall(text, who):
         front.append(_loose(X[:, n], i0, at, o['drops'] if frm != 'eyes' else None, who))
     for f in F[i0:]:
         f['fall'] = True
+    if name == 'faint':                                   # out cold: his eyes are shut from when his knees go (a plan's own face is laid under it: film_plan)
+        for f in F[i0 + 10:]:
+            f['shut'], f['ex'] = True, dict(f.get('ex', {}), blink=1.)
     if o['up']:
-        F += _up(who, q, K[-1], back, len(F))
-    return dict(F=F, behind=_all(*behind), front=_all(*front), hits=hits, down=down, rest=c['rest'], fell=i0, up=o['up'])
+        F += _up(who, q, F[-1], back)
+    return dict(F=F, behind=_all(*behind), front=_all(*front), hits=hits, down=down, rest=c['rest'], fell=i0, up=o['up'], mirror=True)
 
 
 def _loose(X, i0, at, kind, who):
@@ -750,21 +871,27 @@ def _loose(X, i0, at, kind, who):
     return fn
 
 
-def _up(who, q, last, back, n):
+def _up(who, q, f0, back):
     """From wherever he lies: he gathers himself, then gets up as the kit does. Hands and feet go to their places over the floor, never through it."""
     U = (AC.rise if back else AC.get_up)(who)['F']
     lie = AC._floor_keys(q)[-1] if back else q.lie_front(0)
-    dz = float(last[0] - lie['hip'][0])
+    a = AC.read(q, f0)
+    dz = float(a['hip'][0] - lie['hip'][0])
     lie = {n: np.array(v, float) for n, v in lie.items()}
     for n in ('hip', 'L', 'R', 'hL', 'hR'):
         lie[n][0] += dz
     lie['onL'] = lie['onR'] = np.array([1.])
-    a = key(q, last)
+    a['knee'] = np.array([1.])
 
     def over(i, d):                                       # a hand on its way is lifted clear
         for h in ('hL', 'hR'):
             d[h][1] = max(d[h][1], q.r + .12 * q.k * math.sin(math.pi * min(1., i / FPS / .8)) * min(1., abs(lie[h][0] - a[h][0]) / .3))
     mix = AC.play(q, [(0, a), (.8, lie)], tweak=over)[1:]
+    for i, f in enumerate(mix):                           # out of the slack: he comes back into himself over the first of it, his head last
+        u_ = min(1., (i + 1) / 10.)
+        u_ = u_ * u_ * (3 - 2 * u_)
+        f['R'] = np.einsum('bij,bjk->bik', f0['R'], AC.M.expR(AC.M.logR(np.einsum('bji,bjk->bik', f0['R'], f['R'])) * u_))
+        f.update(fall=True, limp=i < 12, loll=i < 4)
     U = [dict(f, root=np.asarray(f['root'], float) + [0, 0, dz]) for f in U]
     d0 = AC.M.logR(np.einsum('bij,bkj->bik', mix[-1]['R'], U[0]['R']))
     for i, f in enumerate(U[:7]):
