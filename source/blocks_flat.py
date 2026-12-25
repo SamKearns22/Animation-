@@ -1947,7 +1947,7 @@ def _head(S, G):
             d.throat = [d.to(d.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         if tin and G['side'] and not SD.can(F):                      # his face turned in over a body side on: the neck under it is the side drawing's, and the collar stands round that one
             n_ = SD.Draw(F, tin, roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])
-            d.under = [n_.to(n_.neck[a:b]) for a, b in ((0, 24), (24, 48))]
+            d.side_throat = [n_.to(n_.neck[a:b]) for a, b in ((0, 24), (24, 48))]
         im = d.run()
         if key is not None:
             if keep is SAME and len(SAME) >= 24:
@@ -1955,7 +1955,7 @@ def _head(S, G):
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
     small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
-    G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in getattr(d, 'throat', getattr(d, 'under', None))] if hasattr(d, 'throat') or hasattr(d, 'under') else None      # the neck's front and back lines as drawn: the collar stands round them
+    G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in getattr(d, 'throat', getattr(d, 'side_throat', None))] if hasattr(d, 'throat') or hasattr(d, 'side_throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
     N = cv2.resize(d.N, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
     e = np.ones((2 * S.ss + 3,) * 2, np.uint8)

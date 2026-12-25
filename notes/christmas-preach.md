@@ -4,7 +4,8 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 94 (P, Q, R restless, never in step), 30 and 105 (notes 11, 12), 102 (weight and contact)
 - **Done:** notes 11 and 12, shot 5: the King side on to Arceus, his face turned in to three-quarter, nearer the camera (2.4 m, was 4.5) so that his brow reads on a phone; eyes follow it up; near brow up as the hole opens, held into the daylight. The six shots sent to Sam as a set, 25 Dec (`animations/christmas-preach-shot1.jpg` to `shot6.jpg`, and `christmas-preach-shot5-king.jpg`, his face close)
-- **Next:** (Opus, high) wait for his Y on the six; then movement in shot 3 (the cashier's shake turned in, P, Q, R shuffling, the couple's sigh and drop); then the animatic (first new film: the closer look, job-packs "Checks and animatic")
+- **Sam, 25 Dec, typed in the shoulders chat, passed on by it:** "The 3/4 faces jobs are complete and can be updated in this film." Done: shot 3 redrawn with them and sent again
+- **Next:** (Opus, high) wait for his Y on the six; then movement in shot 3 (the cashier's hand is half hidden behind the sign and stops 5 cm short: make her point AT it; her badge half under her arm; her shake turned in, P, Q, R shuffling, the couple's sigh and drop); then the animatic (first new film: the closer look, job-packs "Checks and animatic")
 - **Needs Sam:** Y or notes on the six shots. His six recorded lines, whenever he has them
 - **Read:** job-packs "Build", then "Checks and animatic"; shot 3 in story/christmas_preach-plan.txt
 - **Lost / Added:** changed: the King nearer in shot 5 (told to Sam; the camera is the same). Added: the star's light on his face. Before: a slack rope at the end; the gentle servant's hand held out; shot 4 a little wider than shot 2

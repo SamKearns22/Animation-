@@ -28,7 +28,7 @@ K shakes: slight at "near"
 
 ## shot 3 (the toy shop queue, from its side): to line 4 -0.15
 # Sam, 25 Dec: "I want the shot from the side of the queue, counter at the end to the left, everyone turned slightly inwards rather than all pointing to the side, just like the queue in Patriot Christmas."
-# (his own ask for a turn towards us, rule 38). THE TURN IS NOT DRAWN YET: notes/turned-in-job.md makes it and its word; until then `faces` below is flat profile and is never sent to him.
+# (his own ask for a turn towards us, rule 38). Drawn with `turned in`, passed by Sam 25 Dec.
 view: shop side
 people: C, M, W, K, P, Q, R
 C: at 0.85 2.08, faces M, turned in
