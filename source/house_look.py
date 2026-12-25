@@ -26,7 +26,7 @@ LOOK = dict(
     shadow_dx=4.0,       # down and right
     shadow_dy=6.0,
     shadow_soft=3.0,     # blur of the shadow's edge
-    patch=(.72, .22),     # a patch closed in by pen lines is part of what lies round it: this much of its edge meets the same colour, and it is smaller than this share of it
+    patch=(.30, .22),     # a patch closed in by pen lines is part of what lies round it: this much of its edge meets the same colour, and it is smaller than this share of it
     thin_px=4.0,         # a shape no thicker than twice this casts no shadow: wires, poles, ropes
     min_area=60,         # smaller patches (texture, sparks, specks) join the shape round them
     ramp=(0.5, 2.0),     # a shape lies fully on another only when that one is e^2 = 7 times bigger, not at all under
@@ -35,6 +35,7 @@ LOOK = dict(
 )
 
 _PAPER = {}
+CAST = [None]             # how strong a shadow each place's shape casts, 0 to 1, from the last shapes()
 
 
 # ------------------------------------------------------------------------------------------------------------ paper
@@ -93,10 +94,12 @@ def _one_paper(a, lab, area, line, k):
     same = big & (np.abs(col[i] - col[j]).max(1) < .02)
     whole, alike = np.bincount(i[big], cnt[big], n), np.bincount(i[same], cnt[same], n)
     to = np.arange(n)
-    for q in np.flatnonzero((alike > LOOK['patch'][0] * np.maximum(whole, 1)) & (alike > 0)):
+    r, g, b = col.T
+    skin = (r > g) & (g > b * .9) & (r - b > .10) & (r - b < .42) & (r > .22)      # a face is one piece however many lines are drawn on it (a nose, eye bags, the folds): on skin the edge's share and the size do not matter
+    for q in np.flatnonzero((alike > np.where(skin, .12, LOOK['patch'][0]) * np.maximum(whole, 1)) & (alike > 0)):
         js = j[same & (i == q)]
         t = js[np.argmax(area[js])]
-        if area[q] < LOOK['patch'][1] * area[t]:
+        if skin[q] or area[q] < LOOK['patch'][1] * area[t]:
             to[q] = t
     for _ in range(6):
         to = to[to]
@@ -134,9 +137,11 @@ def shapes(a):
     height = -np.log(np.maximum(area, 1)).astype(np.float32)
     H = height[lab]
     thin = (thick < LOOK['thin_px'] * k)[lab]
+    CAST[0] = np.clip((thick / k - LOOK['thin_px']) / 2.5, 0, 1).astype(np.float32)[lab]
     r = int(round(3 * k)) * 2 + 1
     H = np.where(ink, nd.maximum_filter(np.where(ink, -1e9, H), size=r), H)
     thin = np.where(ink, nd.minimum_filter(np.where(ink, True, thin), size=r), thin)
+    CAST[0] = np.where(ink, nd.maximum_filter(np.where(ink, 0., CAST[0]), size=r), CAST[0]).astype(np.float32)
     return H, ink, thin
 
 
@@ -164,7 +169,7 @@ def edges(a):
     Hc = np.where(thin, -1e9, H).astype(np.float32)
     dx, dy = int(round(LOOK['shadow_dx'] * k)), int(round(LOOK['shadow_dy'] * k))
     moved = _shift(Hc, dx, dy, -1e9)
-    s = nd.gaussian_filter(_above(moved, H), LOOK['shadow_soft'] * k)
+    s = nd.gaussian_filter(_above(moved, H) * _shift(CAST[0], dx, dy, 0.), LOOK['shadow_soft'] * k)      # a shape only just thick enough casts a faint one: a brow on the limit blinked
     near = int(round(2 * LOOK['shadow_soft'] * k)) * 2 + 1
     s *= _above(nd.maximum_filter(moved, size=near), H) > 0           # never on the casting shape itself
     a = a * (1 - LOOK['shadow'] * s[..., None])

@@ -31,7 +31,7 @@ FPS, D0 = 24, 8.5
 X0 = .30                                                     # where Arceus stands
 HOLE, STAR, RING = np.array([2.0, 4.62]), np.array([-.55, 6.75]), (.25, -.10)
 # who, the knot his rope is on, page x, metres from the camera
-MEN = dict(F=('neck', -1.72, 8.2), G=('wheel_low', 3.02, 9.5), H=('wheel_back', 2.12, 8.5))
+MEN = dict(F=('neck', -1.50, 8.2), G=('wheel_low', 2.62, 9.5), H=('wheel_back', 1.98, 8.5))
 
 
 def sm(a, b, t):

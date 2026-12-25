@@ -16,7 +16,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
     people: A, B                                      who is in it. Where they stand carries on from the shot before
-    camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
+    camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall; `view 1.1 times at 521 1010`: the view, that much nearer, its middle there
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right (`faces left, turned in`: side on but turned a little towards us, standing), or a person
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, up left, up right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
@@ -927,7 +927,7 @@ class Film:
             h = rise[0]
         act = self.leant(w, h, t) if h is None else self.actor[w][h]                         # (sat, the kit's own seated lean, below)
         rest_ = 'hang' if h is None or rise else 'lap'
-        arms, reach, gesture = self.arms(w, t, rest_), {}, {}
+        arms, reach, gesture, beside = self.arms(w, t, rest_), {}, {}, {}
         for sd in 'LR':
             c = K['hand ' + sd]
             a, b, u = self.now(c, t)
@@ -944,6 +944,10 @@ class Film:
             other = arms.pop(sd, None)
             if other and any(n not in ('hang', rest_) and x > .002 for n, x in other):         # a gesture while the hand is on a thing: from the thing to the gesture and back to it, elbow and hand each going straight (House of Commons:
                 gesture[sd], far = [('hang' if n == rest_ else n, x) for n, x in other], 1.    # it left the desk at once and hopped into the gesture). 'hang' is then where the reach has him
+            on_ = [q for q in (a, b) if q and q['at']]
+            if view == 'front' and h is None and not rise and not inn and sd not in gesture and all(q['at'][0] == 'on' and q['at'][1] not in self.cast for q in on_) and .24 < v[0] * (1 if sd == 'L' else -1) < .62 and .5 < v[1] / P.tall(w) * 1.0 + .05 < .62:
+                beside[sd], gesture[sd] = tuple(v[:2]), [('hang', 1 - far), ('rest_on', far)] if far < 1 else [('rest_on', 1.)]      # beside him at hip height: his elbow stays by his side (Sam, 25 Dec, the King's hand on the chair: the elbow was thrust out)
+                continue
             reach[sd] = (np.array(v, float), far)
         eyes, nod, turn = self.eyes(s, w, mk, t, view)
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
@@ -969,6 +973,8 @@ class Film:
             for q in K['sighs']:
                 if q['t0'] <= t < q['t1']:
                     P.sigh(f, t - q['t0'])
+        if beside:
+            f['rest_on'] = beside
         f['shake'] = self.shake(s, w, mk, t)
         a, b, u = self.now(K['points'], t)
         if (a and a['at'] or b and b['at']) and not plain_:
@@ -1196,6 +1202,9 @@ class Film:
         w = [q for q in w if q != 'follow']
         if not w or w == ['view']:
             return (1., 540., 960.), None
+        m = re.match(rf'view\s+({NUM})\s+times(?:\s+at\s+({NUM})\s+({NUM}))?$', what)
+        if m:                                                                                # the view itself, nearer: `view 1.1 times at 521 1010` (the middle of the picture, in the view's own dots)
+            return (float(m.group(1)), float(m.group(2) or 540), float(m.group(3) or 960)), None
         m = re.match(rf'on\s+(.+?)\s+high\s+({NUM})$', what)
         if m:                                                                                # close on things and people, by the metres the picture is tall
             box = []
