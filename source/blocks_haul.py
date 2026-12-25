@@ -7,6 +7,8 @@ it gives, the rope running out through the hands when the pull is more than a gr
                                 floor, size: the ground line they stand on and how big they are drawn (nearer us: lower and bigger); spare: metres of rope behind the hands; slack: extra rope to start with;
                                 heave: (seconds between pulls, seconds to the first); strong: 1 an ordinary man; calm: the second they stop pulling and only stand holding it (the rope then runs through their hands easily);
                                 push(second) -> a wind or a suction along the ground, m/s2, + to the right; until: the second they stop being ours (lifted off, say)
+                                offer(second) -> 0 to 1: the front hand lets go and is held out to the animal, palm first, the rope kept in the back hand (once nothing pulls);
+                                mood(second) -> the face, as film_plan.feel gives it;
                                 -> dict(F, G: the drawings; rope: [the rope from knot to front hand], tail: [the rope behind]; T: the pull, newtons; skid: [(second, x, how fast)]: where heels plough; grip: [(front, back)])
   draw(S, h, i, col) .......... picture i: the person with the rope between the arms
   Rope(L, a, b, ...) .......... a rope on its own: straight when tight, hanging when slack, lying on the ground; either end can be let go (b=None) or cut (cut(i))
@@ -106,7 +108,7 @@ def rope(S, P, col=ROPE, r=RR):
 
 
 # ------------------------------------------------------------------------------------------------ the pull
-def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), strong=1., until=None, gives=None, calm=None, look=None, push=None):
+def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), strong=1., until=None, gives=None, calm=None, look=None, push=None, mood=None, offer=None):
     knot = np.asarray(knot, float)
     N = len(knot) if until is None else min(len(knot), int(until * FPS))
     way = 1. if knot[0][0] > x else -1.
@@ -208,12 +210,12 @@ def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), 
                 feet.append(q.foot(ft[j], (-20. if j == 0 else -13.) * tight * min(1., max(0., dg) / 12.)))
         body = (-dg * .80, -dg * .95, -dg * (.95 - .30 * tight)) if dg > 0 else (-dg * 1.2 + 2, -dg * 1.6 + 3, -dg * 1.6 + 4)
         up_ = math.degrees(math.atan2(dr[1], dr[0]))
-        D.append(dict(hip=hip, spine=body, head=(-dg * .35 if dg > 0 else 6) - .25 * max(0., up_) + (look(i / FPS) if look else 0.), feet=feet, dir=dr, ar=ar))
+        D.append(dict(hip=hip, spine=body, head=(-dg * .35 if dg > 0 else 6) - .25 * max(0., up_) + (look(i / FPS) if look else 0.), feet=feet, dir=dr, ar=ar, offer=offer(i / FPS) if offer else 0., to=u.copy()))
         snap = float(np.clip((T - Tl) / 330., 0, 1))                             # a sudden jerk folds him forward over it
         D[-1]['spine'] = tuple(a + snap * b for a, b in zip(body, (4, 12, 18)))
         out['T'].append(T)
         out['L'].append(L)
-    F = _frames(q, D)
+    F = moods(_frames(q, D), mood)
     out['keys'], out['raw'] = LAST[:], F
     view = 'right' if way > 0 else 'left'
     F = AC.face(F if way > 0 else [AC.mirrored(f) for f in F], view)            # the far hand leads on the rope, whichever way they face
@@ -221,7 +223,8 @@ def haul(who, knot, x, floor=0., size=1., spare=2.2, slack=0., heave=(1.5, .3), 
     gr = []
     for g, d in zip(G, D):
         far = 'L' if g['near'] == 'R' else 'R'
-        gr.append((g['hand' + far], g['hand' + g['near']]))
+        a, b = g['hand' + far], g['hand' + g['near']]
+        gr.append((a + (b - a) * d['offer'], b))                                      # a hand held out is off the rope: it runs from the other one
     page = lambda P: np.asarray(P, float) * size + (x, floor)
     front = [page(a) for a, _ in gr]
     back = [page(b) for _, b in gr]
@@ -257,6 +260,14 @@ def round_(P):
 LAST = []
 
 
+def moods(F, mood):
+    """The face of every drawing from mood(second); nobody blinks in step (each by his own clock)."""
+    if mood:
+        for i, f in enumerate(F):
+            f['ex'] = dict(f.get('ex') or {}, **mood(i / FPS))
+    return F
+
+
 def _frames(q, D):
     k = q.k
     keys = []
@@ -269,6 +280,9 @@ def _frames(q, D):
         n = np.linalg.norm(g - sh)
         g = sh + (g - sh) * min(1., q.arm * .95 / n)
         b = g - d['dir'] * .20 * k
+        if d['offer'] > 0:
+            v = np.array([1., float(np.clip(d['to'][1] / max(.2, d['to'][0]), -.1, .75))])
+            g = g + (sh + v / np.linalg.norm(v) * .90 * q.arm - g) * d['offer']
         keys.append(q.key(tuple(d['hip']), d['spine'], d['head'], far, near, hL=('at', *g, -.4, -1.), hR=('at', *b, -.5, -1.)))
     LAST[:] = keys
     F, side = [], []

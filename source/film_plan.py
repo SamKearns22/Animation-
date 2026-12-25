@@ -10,7 +10,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
-                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen. `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
+                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
@@ -505,7 +505,7 @@ class Film:
         for i, w in enumerate(self.cast):
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
-                self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+                self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w and not q['off']], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
 
     def _read(self, w, ch, k, s):
         n, what = k['n'], k['what']
@@ -1293,6 +1293,16 @@ class Film:
             out.append(q)
         return out
 
+    PEOPLE_DARK = .62                                                                          # of the set's own dark: people keep some of their colour, or nobody could see them act
+
+    def shade(self, view):
+        """A place that goes dark (places_estate's `dark`) takes its people with it."""
+        k = max((float(i['raw'].get('dark') or 0) for i in self.sets['views'][view]['items']), default=0.)
+        if k <= 0:
+            return None
+        import places_estate as PE
+        return lambda a: np.asarray(PE.nightfall(Image.fromarray(a), k * self.PEOPLE_DARK).convert('RGB'))
+
     def draw_one(self, img, cam, p, shadow=True, only=None):
         """The one place a person is drawn. only: just these parts of him ('armL'), over what is there."""
         import blocks_look
@@ -1303,7 +1313,7 @@ class Film:
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only)
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set']))
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731
