@@ -60,3 +60,8 @@ shop row: references/props/street/shops.jpg
 parked car: references/props/street/car.jpg; references/props/street/terrace.jpg
 street lamp: references/props/street/shops.jpg; references/props/street/terrace.jpg
 street tree: references/ad-vanced-notice/street-uptown-winter.jpg
+
+# The House of Commons (source/places_chamber.py: the room measured and drawn 18 to 24 Dec, passed by Sam)
+commons chamber: references/commons/sam-photos/full-1.jpg
+full benches: references/commons/sam-photos/full-1.jpg
+stands here: references/commons/sam-photos/full-1.jpg

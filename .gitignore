@@ -75,3 +75,4 @@ source/data/world/**/*.jpg
 source/data/fixcheck/*/probe/
 source/data/commons_scene/
 source/data/commons_flat/
+source/data/commons_place/

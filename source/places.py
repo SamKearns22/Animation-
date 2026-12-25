@@ -30,6 +30,7 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
     ready: office                      (under ## plan) a whole furnished room, or a street, from story/ready-places.txt, drawn true
                                        from every camera; `without: the plant; the bin` leaves pieces out. The shared furniture, each
                                        at its real size: the top of places_furniture.py; streets: places_street.py
+    cameras: ready                     (after it) the ready room's own cameras as views too (house of commons: the twelve TV cameras)
     KIND: x -3.36 to 3.36, z 0 to 6.6, depth 6, step 0.48, seed 3 (the panelled wall)
           x, z: the front face's left to right and bottom to top (metres); depth: metres from the lens;
           at X Z: a point piece; look NAME: one of the kind's house looks (its trim); detail K: the trim at K of its
@@ -139,9 +140,15 @@ def parse(text):
             if view.get('name') != '(plan)':
                 raise DescriptionError(f'line {n}: "ready: {val}" goes under ## plan, so every camera sees the same room')
             its, cols = ready(val, n)
+            place['ready'] = val
             view['items'] += its
             for c, rgb in cols.items():
                 place['colours'].setdefault(c, rgb)
+            continue
+        if key == 'cameras':                             # `cameras: ready`: the ready room's own cameras, as this place's views
+            if view.get('name') != '(plan)' or val != 'ready' or not place.get('ready'):
+                raise DescriptionError(f'line {n}: `cameras: ready` goes under ## plan, after its `ready:` line')
+            place['cameras'] = True
             continue
         if key == 'without':
             gone = [q.strip() for q in val.split(';') if q.strip()]
@@ -174,6 +181,13 @@ def parse(text):
             raise DescriptionError(f'line {n}: "{key}" is not a plan piece (it is placed in a camera\'s metres): '
                                    f'give it to one view, not the shared plan')
         view['items'].append(it)
+    for pl in places.values():
+        if pl.pop('cameras', None):
+            for v, d in ready(pl['ready'], views=True).items():
+                if v not in views:                       # (a view the film writes itself wins)
+                    views[v] = dict(d, place=pl, items=[], people=dict(d['people']))
+                    pl['views'].append(v)
+        pl.pop('ready', None)
     for pl in places.values():                         # the shared plan's pieces go first in each of its views
         if 'plan' in pl:                                # (a turned camera orders them by the lens anyway)
             for v in pl['views']:
@@ -191,12 +205,14 @@ def parse(text):
 READY = os.path.join(ROOT, 'story', 'ready-places.txt')      # the furnished rooms any film may ask for by name
 
 
-def ready(name, n=0):
-    """([pieces], colours) of a ready room: its plan in story/ready-places.txt (`ready: office` under a film's ## plan)."""
+def ready(name, n=0, views=False):
+    """([pieces], colours) of a ready room: its plan in story/ready-places.txt (`ready: office` under a film's ## plan). views: its cameras instead."""
     if 'ready' not in _READY:
         with open(READY, encoding='utf-8') as f:
-            _READY['ready'] = parse(f.read())['places']
-    rooms = {k.replace('-', ' '): v for k, v in _READY['ready'].items()}
+            _READY['ready'] = parse(f.read())
+    if views:
+        return {v: d for v, d in _READY['ready']['views'].items() if d['place'] is _READY['ready']['places'][name.replace(' ', '-')]}
+    rooms = {k.replace('-', ' '): v for k, v in _READY['ready']['places'].items()}
     if name not in rooms:
         raise DescriptionError(f'line {n}: no ready room called "{name}" (there are: {", ".join(rooms)})')
     r = rooms[name]
@@ -630,8 +646,8 @@ def _nudged(a, b, o, most=.3):
     return _behind(a, b, o)
 
 
-_ROOMS = {'plan room', 'room', 'dressed room', 'street'}
-_GROUND = {'street'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
+_ROOMS = {'plan room', 'room', 'dressed room', 'street', 'commons chamber', 'full benches'}
+_GROUND = {'street', 'commons chamber', 'full benches'}                                                               # the outdoors itself, sky to kerb: before everything, houses beside it too
 _LAID = {'rug', 'sunlight'}                                                        # laid flat on the floor under the furniture
 _SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
 
