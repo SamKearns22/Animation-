@@ -5159,83 +5159,197 @@
    "chat": "90b7c252",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 0.05,
+   "cost": 1.47,
    "src": "estimate",
    "sid": "session_01J1JB7ZwowXVkBqt1R1QW5q",
-   "effort": "medium",
-   "steps": 3,
-   "hist_k": 44,
+   "effort": "xhigh",
+   "steps": 52,
+   "hist_k": 286,
    "kinds": {
-    "tool search": 19.9,
-    "reading notes": 6.6,
-    "app tools (chats, files sent)": 2.8,
-    "start-up reading": 55.9,
-    "Claude's words (thinking and writing)": 11.1,
-    "messages and reminders": 3.7
+    "film-file search": 2.8,
+    "tool search": 20.2,
+    "page.py": 0.6,
+    "renders": 15.0,
+    "pictures": 6.8,
+    "reading notes": 0.4,
+    "app tools (chats, files sent)": 2.3,
+    "reading chat records": 0.4,
+    "helper results": 0.3,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "reading kit code": 0.1,
+    "tool lookups": 0.3,
+    "Claude's words (thinking and writing)": 38.9,
+    "start-up reading": 7.7,
+    "messages and reminders": 3.5
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 1,
+    "film-file search": 3,
+    "tool search": 36,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 1,
     "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 2
+    "renders": 19,
+    "pictures": 17,
+    "other": 18
    },
    "split": {
-    "usd": 0.1756,
-    "total": 0.1756,
+    "usd": 5.3553,
+    "total": 5.3553,
     "floor_k": 35,
     "blocks": {
-     "start-up floor": 50.8,
-     "new writes": 40.7,
-     "Claude's words": 7.5,
-     "carried history": 1.0
+     "new writes": 37.6,
+     "carried history": 29.1,
+     "Claude's words": 25.1,
+     "start-up floor": 8.2
     },
     "origins": {
-     "start-up floor": 50.8,
-     "result: tool search": 28.1,
-     "Claude's words": 10.1,
-     "result: other": 7.6,
-     "messages and reminders": 3.4
+     "Claude's words": 41.5,
+     "result: tool search": 23.7,
+     "result: pictures": 10.2,
+     "start-up floor": 8.2,
+     "result: film-file search": 4.7,
+     "messages and reminders": 3.7,
+     "result: other": 3.7,
+     "result: renders": 3.5,
+     "result: page.py": 0.8
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 50.8,
-     "start-up and handover tools": 28.1,
-     "reading notes": 7.4,
-     "commands": 6.4,
-     "background-job notices": 2.5,
-     "thinking": 2.1,
-     "messages to Sam": 1.6,
-     "our hooks (start-up, checks after each step)": 0.9,
-     "app tools (chats, files sent)": 0.1
+     "writing code": 18.9,
+     "thinking": 12.6,
+     "reading kit code": 11.5,
+     "looking at pictures": 10.2,
+     "reading notes": 8.7,
+     "start-up reading (rules, tools, first files)": 8.2,
+     "commands": 5.4,
+     "renders": 3.7,
+     "writing notes": 3.6,
+     "reading guides": 3.2,
+     "start-up and handover tools": 2.9,
+     "running checks and tools": 2.2,
+     "app tools (chats, files sent)": 2.2,
+     "the app's notices and reminders": 1.9,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "background-job notices": 1.5,
+     "messages to Sam": 0.7,
+     "reading chat records": 0.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "helper and chat prompts": 0.3,
+     "helper results": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 35,
-    "work_step": null,
-    "work_pct": null,
+    "work_step": 18,
+    "work_pct": 0.54,
     "reads": [
+     [
+      "source/film_plan.py",
+      8.4,
+      0.1304
+     ],
+     [
+      "source/blocks_face.py",
+      6.2,
+      0.1007
+     ],
+     [
+      "source/mouths.py",
+      5.0,
+      0.0856
+     ],
+     [
+      "story/christmas_preach-plan.txt",
+      4.9,
+      0.0847
+     ],
+     [
+      "notes/ledger/sam/xy3y1c1t.md",
+      3.7,
+      0.0564
+     ],
+     [
+      "source/christmas_preach.py",
+      3.4,
+      0.0563
+     ],
+     [
+      "/tmp/m/s2.png",
+      3.2,
+      0.0509
+     ],
+     [
+      "source/blocks_people.py",
+      2.5,
+      0.0423
+     ],
+     [
+      "source/blocks_speech.py",
+      2.1,
+      0.0358
+     ],
+     [
+      "/tmp/m/s1.png",
+      1.7,
+      0.0283
+     ],
+     [
+      "/tmp/m/mil.jpg",
+      1.6,
+      0.0269
+     ],
+     [
+      "guides/satire.md",
+      1.5,
+      0.0259
+     ],
+     [
+      "notes/body-kit.md",
+      1.4,
+      0.0217
+     ],
      [
       "notes/mouth-job.md",
       1.0,
-      0.0084
+      0.0184
+     ],
+     [
+      "source/blocks_flat.py",
+      0.6,
+      0.0083
+     ],
+     [
+      "source/audio/milburn-long-in-the-making.words.json",
+      0.6,
+      0.0083
+     ],
+     [
+      "/tmp/m/cp.jpg",
+      0.1,
+      0.0021
      ]
     ],
-    "base_pct": 8.1
+    "base_pct": 6.8
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 3
     },
     "other": {
-     "shared:handover.py": 1
+     "shared:handover.py": 1,
+     "shared:blocks_speech.py": 4,
+     "shared:mouths.py": 2,
+     "shared:blocks_people.py": 1,
+     "shared:blocks_face.py": 5,
+     "other": 16,
+     "shared:film_plan.py": 4,
+     "shared:ed.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:body.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -5248,10 +5362,352 @@
       "cd /home/user/Animation-; git status | head -5; git log --oneline | head -3; ls ",
       "",
       15447
+     ],
+     [
+      5,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py source/mouths.py source/blocks_face.py source/blocks_peo",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      5050
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "story/christmas_preach-plan.txt guides/satire.md",
+      "The look",
+      "",
+      10114
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py",
+      "cd /home/user/Animation-; git merge -q --ff-only origin/claude/create-claude-md-",
+      "",
+      3215
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "story/christmas_preach-plan.txt source/audio",
+      "milburn|dumbsday-v2",
+      "",
+      9461
+     ],
+     [
+      10,
+      "other",
+      "shared:mouths.py",
+      "guides/satire.md source/mouths.py",
+      "look\\b",
+      "",
+      8419
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_face.py",
+      "def mouth\\|def _lip\\|def _ln\\|def brow\\|def lid\\|def eye\\|jaw\\|'close'\\|pucker",
+      "",
+      9837
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 1194,1360p source/blocks_face.py # all",
+      "",
+      10553
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_face.py",
+      "guides/satire.md source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 16,60p guides/satire.md # all sed -n 554,570p s",
+      "",
+      12184
+     ],
+     [
+      14,
+      "other",
+      "shared:mouths.py",
+      "source/mouths.py",
+      "cd /home/user/Animation-; sed -n 140,325p source/mouths.py # all ls -R . 2>/dev/",
+      "",
+      11622
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; mkdir -p /tmp/m; ffprobe -v error -show_entries stream",
+      "",
+      1067
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "source/film_plan.py source/*.py source/christmas_preach* source/christmas_preach",
+      "Actor(\\|\\.lips\\|def feeling\\|def face_at\\|SHAPED\\|ex\\b.*talk\\|'ex'\\]",
+      "",
+      13727
+     ],
+     [
+      23,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 330,372p source/film_plan.py; sed -n 940,1066p ",
+      "",
+      15524
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "magpie\\|after effects",
+      "",
+      2770
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "/home/user/Animation-/research/*ilmcow*",
+      " 2>&1 | tail -4; curl -sSL -m 30 -o /dev/null -w ",
+      "",
+      551
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py notes/ledger/sam/xy3y1c1t.md notes/dumbsday-v2.md notes/",
+      "mouth",
+      "",
+      14847
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_face.py",
+      "notes/body-kit.md source/blocks_face.py source/blocks_flat.py source/blocks_body",
+      "\\bex\\b\\|'ex'",
+      "",
+      11577
+     ],
+     [
+      39,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py",
+      "^    def \\|^def ",
+      "",
+      7951
+     ],
+     [
+      40,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 371,420p source/film_plan.py; sed -n 1304,1320p",
+      "",
+      10203
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_speech.py",
+      "/home/user/Animation-/source/data/cmudict.gz source/data/cmudict.gz /home/user/A",
+      "cd /home/user/Animation-; git status --short | head; mkdir -p /tmp/m/cd; mv cmud",
+      "",
+      2618
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "notes/mouth-job",
+      "film \\?cow",
+      "",
+      4562
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "notes/*.json source/data/films.json",
+      "cd /home/user/Animation-; ls notes/*.json films.json source/data/films.json 2>/d",
+      "",
+      6708
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "dumbsday\\|christmas-preach\\|body-kit\\|commons\\|patriot",
+      "",
+      823
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "listening|salt|^sam|^andrew|^dam|king-in|pee-pee",
+      "",
+      4674
+     ],
+     [
+      53,
+      "other",
+      "shared:ed.py",
+      "source/ed.py guides/*.md guides/satire.md",
+      "mouth",
+      "",
+      778
+     ],
+     [
+      57,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/film_plan.py source/quickrender.py",
+      "small\\|\\.SS\\b\\|setss\\|quick",
+      "",
+      5823
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/mouths",
+      "cat > /tmp/m/p.py <<'E' import sys,time,cProfile,pstats; sys.argv=['x','times'];",
+      "",
+      2966
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "notes/learn/mouths/bench.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/learn/mouths/bench.py'; s=ope",
+      "",
+      884
+     ],
+     [
+      61,
+      "other",
+      "shared:body.py",
+      "source/body.py source/*.py",
+      "mouths.at\\|mouths.track\\|'v:'",
+      "",
+      4226
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "notes/learn/mouths/bench.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/learn/mouths/bench.py'; s=ope",
+      "",
+      106
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "sleep 20; cp /tmp/m/k1.png /tmp/m/new-look.png; ls -la /tmp/m/k*.png; pgrep -fa ",
+      "",
+      184
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py notes/learn/mouths/chart.py",
+      "cd /home/user/Animation-; sed -i 's|np.c_\\[cx + x, ym + dn + 2.5 \\* k\\]|np.c_[cx",
+      "",
+      325
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "notes/learn/mouths/bench.py",
+      "cd /home/user/Animation-; (MOUTHS=fitted+act timeout 60 python3 notes/learn/mout",
+      "",
+      1255
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "notes/learn/mouths/bench.py",
+      "cd /home/user/Animation-; cat > /tmp/m/all.sh <<'E' cd /home/user/Animation- for",
+      "",
+      58
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "cd /tmp/m; a=$(ls run-*/ | grep -c png); sleep 60; b=$(ls run-*/ | grep -c png);",
+      "",
+      117
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "notes/learn/mouths/clip.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/learn/mouths/clip.py'; s=open",
+      "",
+      441
+     ],
+     [
+      90,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_speech.py source/blocks_people.py source/fil",
+      "cd /home/user/Animation-; git worktree remove --force /tmp/m/base; git status --",
+      "",
+      1682
+     ],
+     [
+      91,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/house_look.py",
+      "act.acted",
+      "",
+      2576
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "Traceback|Error",
+      "",
+      267
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 2
   },
   {
    "date": "2026-12-25",
