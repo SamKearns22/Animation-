@@ -16,6 +16,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
 
 The drawn clothes are blocks_wear's designs, the head is blocks_face's, both unchanged. Test sheets and clips: notes/learn/body-kit/flat.py.
 """
+import copy
 import math
 import sys
 
@@ -1729,11 +1730,26 @@ def _armhole(S, G, Sh, path, rr, hide, hang):
         S.line((1 - u) ** 2 * p + 2 * u * (1 - u) * c + u * u * end, 1., clip=G['torso'])
 
 
+_BARE = {}
+
+
+def _without(F):
+    """The same traced head with its glasses off."""
+    if id(F) not in _BARE:
+        c = copy.copy(F)
+        c.P = {n: v for n, v in F.P.items() if n != 'glasses'}
+        _BARE[id(F)] = c
+    return _BARE[id(F)]
+
+
 def _head(S, G):
     """The traced head in one of its flat drawings. Returns lay(over): over=False the neck and the head, True only what hangs over the collar."""
     import blocks_face as BF
     s, J, v, p = G['s'], G['J'], G['view'], G['p']
     F, u = B.face_of(s), J['u']
+    bare = bool(J['F'].get('bare')) and 'glasses' in F.P             # blocks_falls: his glasses have come off
+    if bare:
+        F = _without(F)
     Rh, Rc = J['R'][B.B['head']], J['R'][B.B['chest']]
     yaw = VIEWS[v] + (p['head'] or 0)
     H = B.Ry(-(VIEWS[v] + 0)) @ Rh                                   # the head against a body facing the way it is drawn
@@ -1776,7 +1792,7 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], bool(s.get('masked')), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
         keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
@@ -2086,6 +2102,8 @@ def proportions(who):
 def shadow(S, G, floor=0.):
     """The soft-edged flat shadow under planted feet, a plain ellipse."""
     x = [G[a + sd][0] for a in ('heel', 'ball') for sd in 'LR']
+    if G['J']['F'].get('fall'):                                      # blocks_falls: under all of him that is near the floor
+        x = [p[0] for p in (G['J']['P'], G['J']['at'](B.SHY), G['heelL'], G['heelR']) if p[1] < floor + .5] or [G['J']['P'][0]]
     c = S.pt([(min(x) + max(x)) / 2, floor])
     a = S.mask()
     cv2.ellipse(a, tuple(int(q) for q in c), (int(((max(x) - min(x)) / 2 + .10) * S.px), int(.030 * S.px)), 0, 0, 360, 46, -1, cv2.LINE_AA)

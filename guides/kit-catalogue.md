@@ -49,7 +49,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Held things:** mug, pint, phone, paper, book, clipboard, microphone, pen, briefcase | `source/blocks_flat.py` | the plan's `holds:` |
 | **Walks and other recorded moves,** feet planted | `source/blocks_moves.py`, `source/blocks_mocap.py` | the plan's `walks:`, `runs:` |
 | **Off their feet and on the move,** seen from the side: run, stumble, lean, kneel, crouch, squat, all fours, sit on the floor, lie on back or front, on the elbows, get up, climb a wall or ladder, pick up, carry light or heavy | `source/blocks_acts.py` | the plan's `does:` |
-| **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, falling flat, wrestling |
+| **Falls** seen from the side, worked out by weight, a thud on the landing, then dead still: `slip`, `rug_pull`, `face_plant`, `fall_back`, `trip`, `shoved` (from in front), `shoved_on` (from behind), `faint`, `off_chair`, `down_steps`; words after it: `bounce`, `gets up`, `loses glasses`, `drops mug`, `quiet` | `source/blocks_falls.py` | the plan's `does: trip, gets up from TIME`; any build; see them: animations/falls.mp4 |
+| **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, wrestling (falling flat: Falls, above) |
 | **Dances** facing us: step and clap, disco, dad, arms up, jumping, hips, twirl; slow dance and conga side on | `source/blocks_dance.py` | on the beat |
 | **Feelings and gestures by name** | `source/actingset.py` | `guides/acting-set.md` |
 | Lips from the sounds of the words | `source/blocks_speech.py` | by itself |
