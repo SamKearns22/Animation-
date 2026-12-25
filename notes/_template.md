@@ -39,6 +39,7 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 ## Notes
 Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
 - **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Shot and time:** the shots by name or number, his seconds as he gave them (his phone's clock; write "corner" after a time read off the picture). `beside.py` finds each moment from these two cells.
 - **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
 - **Line:** its line in guides/critique-checklist.md, or a new one.
 - **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.

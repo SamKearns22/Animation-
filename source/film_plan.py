@@ -1769,6 +1769,9 @@ def main(g, a=None):
         if small and '--span' not in a:                             # the animatic is done: what a stranger sees in it, beside what the plan meant (stranger.py); nothing waits for it
             import stranger
             stranger.pack(name, a[1])
+        if small and '--span' in a:                                 # a clip: Sam's notes on these seconds, before and now (beside.py)
+            import beside
+            beside.tell(name, a[1], at=(float(a[a.index('--span') + 1]), min(g['DUR'], float(a[a.index('--span') + 2]))))
         if not g['SUBS_IN_PICTURE']:
             print(f'no subtitles in this render: finish it with  python3 source/finish.py {a[1]} OUT.mp4 --film {mod}')
     else:
