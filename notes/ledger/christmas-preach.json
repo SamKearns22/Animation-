@@ -7,81 +7,87 @@
    "chat": "4d02f2ee",
    "stage": "auto",
    "round": null,
-   "notes": 4,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 0.91,
+   "cost": 1.65,
    "src": "estimate",
    "sid": "session_01J1JB7Vwisv6HRQjiZ1jUEh",
    "effort": "xhigh",
-   "steps": 32,
-   "hist_k": 188,
+   "steps": 63,
+   "hist_k": 283,
    "kinds": {
-    "tool search": 26.3,
-    "page.py": 1.6,
-    "renders": 9.9,
-    "tool lookups": 0.5,
-    "reading guides": 0.2,
-    "app tools (chats, files sent)": 5.7,
-    "helper results": 0.7,
-    "reading chat records": 4.8,
-    "git and saving": 0.3,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "Claude's words (thinking and writing)": 35.4,
-    "start-up reading": 11.7,
-    "messages and reminders": 2.8
+    "film-file search": 2.2,
+    "tool search": 22.5,
+    "page.py": 2.0,
+    "renders": 8.5,
+    "pictures": 1.8,
+    "tool lookups": 0.3,
+    "reading guides": 0.1,
+    "app tools (chats, files sent)": 5.2,
+    "helper results": 0.4,
+    "reading chat records": 5.1,
+    "git and saving": 0.2,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 10.4,
+    "messages and reminders": 2.9
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 28,
+    "film-file search": 6,
+    "tool search": 40,
     "whole-file .py read": 0,
-    "page.py": 1,
+    "page.py": 3,
     "routine": 0,
-    "renders": 6,
-    "pictures": 0,
-    "other": 26
+    "renders": 12,
+    "pictures": 6,
+    "other": 37
    },
    "split": {
-    "usd": 3.2045,
-    "total": 3.2045,
+    "usd": 5.9251,
+    "total": 5.9251,
     "floor_k": 33,
     "blocks": {
-     "new writes": 38.0,
-     "Claude's words": 29.9,
-     "carried history": 17.1,
-     "start-up floor": 15.1
+     "new writes": 33.2,
+     "carried history": 30.2,
+     "Claude's words": 24.9,
+     "start-up floor": 11.7
     },
     "origins": {
-     "Claude's words": 45.5,
-     "result: tool search": 24.4,
-     "start-up floor": 15.1,
-     "result: other": 8.3,
-     "messages and reminders": 3.6,
-     "result: renders": 1.6,
-     "result: page.py": 1.5
+     "Claude's words": 42.9,
+     "result: tool search": 23.2,
+     "start-up floor": 11.7,
+     "result: other": 9.7,
+     "messages and reminders": 3.3,
+     "result: pictures": 2.4,
+     "result: renders": 2.3,
+     "result: page.py": 2.2,
+     "result: film-file search": 2.2
     },
     "named": {
-     "writing notes": 16.2,
-     "start-up reading (rules, tools, first files)": 15.1,
-     "thinking": 14.8,
-     "reading guides": 13.6,
-     "commands": 8.0,
-     "reading notes": 5.6,
-     "app tools (chats, files sent)": 4.6,
-     "start-up and handover tools": 4.2,
-     "reading chat records": 3.2,
-     "helper and chat prompts": 3.0,
-     "messages to Sam": 2.8,
-     "background-job notices": 2.6,
-     "running checks and tools": 2.1,
-     "renders": 1.6,
-     "the app's notices and reminders": 0.9,
-     "writing code": 0.7,
-     "reading kit code": 0.3,
+     "writing notes": 14.1,
+     "thinking": 13.4,
+     "start-up reading (rules, tools, first files)": 11.7,
+     "reading guides": 11.0,
+     "commands": 7.9,
+     "reading notes": 6.8,
+     "reading chat records": 5.0,
+     "start-up and handover tools": 4.5,
+     "app tools (chats, files sent)": 4.4,
+     "helper and chat prompts": 3.1,
+     "renders": 2.6,
+     "messages to Sam": 2.6,
+     "looking at pictures": 2.4,
+     "reading kit code": 2.4,
+     "running checks and tools": 2.3,
+     "background-job notices": 2.1,
+     "writing code": 1.9,
+     "the app's notices and reminders": 1.0,
+     "reading film code": 0.2,
+     "our hooks (start-up, checks after each step)": 0.2,
      "small shell commands (listing, moving, copying)": 0.2,
-     "tool lookups": 0.2,
+     "tool lookups": 0.1,
      "helper results": 0.1,
-     "our hooks (start-up, checks after each step)": 0.1,
      "messages from Sam": 0.1
     },
     "leftover": 0.0
@@ -94,135 +100,135 @@
      [
       "guides/kit-catalogue.md",
       6.1,
-      0.0788
+      0.1165
      ],
      [
       "guides/job-packs.md",
       4.0,
-      0.0562
+      0.0813
      ],
      [
       "notes/next-jobs.md",
       3.4,
-      0.0416
+      0.0629
      ],
      [
       "notes/christmas-preach.md",
       1.9,
-      0.0234
+      0.0351
      ],
      [
       "notes/_template.md",
       1.6,
+      0.0307
+     ],
+     [
+      "source/wikifetch.py",
+      1.1,
       0.0208
      ],
      [
       "guides/satire.md",
       1.0,
-      0.0138
+      0.0202
      ],
      [
       "guides/preflight.md",
       1.0,
-      0.0138
+      0.0202
      ],
      [
       "guides/tiktok-design.md",
       1.0,
-      0.0138
-     ],
-     [
-      "source/wikifetch.py",
-      1.1,
-      0.0138
+      0.0202
      ],
      [
       "notes/tool-jobs.tsv",
       0.9,
-      0.0094
+      0.0147
      ],
      [
       "notes/falling-job.md",
       0.9,
-      0.0094
+      0.0147
      ],
      [
       "source/moveplan.py",
       0.9,
-      0.0094
-     ],
-     [
-      "guides/beat-sheet-template.md",
-      0.7,
-      0.0093
-     ],
-     [
-      "source/kitlist.py",
-      0.7,
-      0.0093
+      0.0147
      ],
      [
       "notes/patriots-2-new-beats.md",
       0.8,
-      0.0091
+      0.0141
      ],
      [
       "notes/learn/horse-gallop/README.md",
       0.8,
-      0.0091
+      0.0141
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      0.7,
+      0.0138
+     ],
+     [
+      "source/kitlist.py",
+      0.7,
+      0.0138
      ],
      [
       "guides/pose-kits.md",
       0.6,
-      0.0071
+      0.011
      ],
      [
       "guides/film-quality-rules.md",
       0.6,
-      0.0071
+      0.011
      ],
      [
       "guides/best-practice.md",
       0.6,
-      0.0071
+      0.011
      ],
      [
       "notes/ledger/sam/jiz1jueh.md",
       0.4,
-      0.0056
+      0.0082
      ],
      [
       "notes/archive/poker-mon.md",
       0.4,
-      0.0056
+      0.0082
      ],
      [
       "story/status.md",
       0.3,
-      0.0031
+      0.0047
      ],
      [
       "notes/christmas-preach-beats.md",
       0.0,
-      0.0005
+      0.0008
      ],
      [
       "notes/arceus-practice-job.md",
       0.0,
-      0.0005
+      0.0008
      ]
     ],
-    "base_pct": 6.6
+    "base_pct": 7.1
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 6
     },
     "other": {
      "guides": 8,
-     "other": 4,
-     "film notes": 5,
+     "other": 5,
+     "film notes": 6,
      "shared:branches.py": 2,
      "shared:places_grotto.py": 1,
      "shared:wikifetch.py": 1,
@@ -231,8 +237,11 @@
      "shared:handover.py": 1,
      "shared:moveplan.py": 1,
      "shared:rough.py": 1,
-     "shared:film_plan.py": 1,
-     "shared:voices.py": 1
+     "shared:film_plan.py": 7,
+     "shared:voices.py": 1,
+     "shared:limits.py": 1,
+     "shared:blocks_haul.py": 2,
+     "shared:blocks_people.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -488,10 +497,172 @@
       "variety",
       "",
       4208
+     ],
+     [
+      61,
+      "film",
+      "before show",
+      "notes/christmas-preach-beats.md story/christmas_preach-plan.txt notes/christmas-",
+      ",",
+      "",
+      4892
+     ],
+     [
+      68,
+      "film",
+      "before show",
+      "notes/christmas-preach-places.md story/christmas_preach-places.txt notes/christm",
+      "^# place\\|^## view\\|^camera\\|^people",
+      "",
+      6370
+     ],
+     [
+      76,
+      "film",
+      "before show",
+      "source/film_plan.py story/christmas_preach-people.txt notes/christmas-preach-kin",
+      "^# [A-Z]:",
+      "",
+      4011
+     ],
+     [
+      77,
+      "film",
+      "before show",
+      "story/christmas_preach-people.txt",
+      "preach",
+      "",
+      1877
+     ],
+     [
+      79,
+      "film",
+      "before show",
+      "source/christmas_preach.py",
+      "cd /home/user/Animation-; for t in 1 5 12 20 28 33 47; do :; done; sed -n '1,30p",
+      "",
+      3178
+     ],
+     [
+      80,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; python3 .claude/hooks/limits.py sheet /tmp/claude-limi",
+      "",
+      29
+     ],
+     [
+      82,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/christmas-preach.md'; s=open(",
+      "",
+      18
+     ],
+     [
+      84,
+      "film",
+      "before show",
+      "story/christmas_preach-people.txt notes/christmas-preach-king.md",
+      "^# [FGH]:\\|^body",
+      "",
+      3915
+     ],
+     [
+      86,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/*.py",
+      "looks",
+      "",
+      6027
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "notes/learn/arceus/clip.py",
+      "cd /home/user/Animation-; sed -n 71,175p notes/learn/arceus/clip.py | cut -c1-33",
+      "",
+      5377
+     ],
+     [
+      89,
+      "other",
+      "shared:blocks_haul.py",
+      "notes/learn/arceus/clip.py source/blocks_haul.py source/cosmic.py source/arceus.",
+      "^def ",
+      "",
+      6036
+     ],
+     [
+      90,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/satire_template.py source/film_engine.py source/*.py ",
+      "extra",
+      "",
+      2649
+     ],
+     [
+      91,
+      "other",
+      "shared:blocks_haul.py",
+      "source/blocks_haul.py",
+      "cd /home/user/Animation-; sed -n 71,112p /tmp/claude-limits/print-20213-15589.tx",
+      "",
+      4539
+     ],
+     [
+      92,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py source/blocks_flat.py",
+      "class Sheet",
+      "",
+      7514
+     ],
+     [
+      93,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/*.py source/blocks_face.py source/blocks_speech.py so",
+      "def face_of",
+      "",
+      3476
+     ],
+     [
+      94,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py",
+      "face_of\\|P.person(\\|P.who(\\|self.who\\[",
+      "",
+      609
+     ],
+     [
+      95,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_body.py source/blocks_flat.py source/film_",
+      "B\\.S\\[\\|BB\\.S\\[\\|def sizes_of\\|def body_of\\|def who(\\|face_of(",
+      "",
+      3267
+     ],
+     [
+      101,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "^[AM] ",
+      "",
+      18
      ]
     ]
    },
-   "notes_auto": 4,
+   "notes_auto": 5,
    "repeats_maybe": [
     "References. 1 and 2, king at Highgrove, 3, king on drive at Highgrove, 4 and 5, Arceus, 6,"
    ]
@@ -1533,6 +1704,752 @@
       "date -u; python3 - <<'E' f='story/christmas_preach-places.txt'; s=open(f).read()",
       "",
       931
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "39201f4f",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.92,
+   "src": "estimate",
+   "sid": "session_01J1JB7WuiMDaxL6HNz5zGry",
+   "effort": "high",
+   "steps": 62,
+   "hist_k": 360,
+   "kinds": {
+    "film-file search": 1.6,
+    "tool search": 24.9,
+    "whole-file .py read": 1.6,
+    "renders": 6.0,
+    "pictures": 11.1,
+    "reading chat records": 0.5,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "app tools (chats, files sent)": 2.8,
+    "running checks and tools": 0.3,
+    "reading kit code": 0.5,
+    "reading notes": 0.4,
+    "helper results": 0.2,
+    "Claude's words (thinking and writing)": 39.8,
+    "start-up reading": 7.7,
+    "messages and reminders": 1.7
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 58,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 28,
+    "other": 20
+   },
+   "split": {
+    "usd": 6.919,
+    "total": 6.919,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 37.6,
+     "carried history": 32.8,
+     "Claude's words": 22.3,
+     "start-up floor": 7.3
+    },
+    "origins": {
+     "Claude's words": 37.9,
+     "result: tool search": 29.8,
+     "result: pictures": 13.0,
+     "start-up floor": 7.3,
+     "result: other": 5.8,
+     "result: whole-file .py read": 1.7,
+     "messages and reminders": 1.6,
+     "result: renders": 1.4,
+     "result: film-file search": 1.4
+    },
+    "named": {
+     "writing code": 21.5,
+     "reading kit code": 20.4,
+     "looking at pictures": 13.0,
+     "thinking": 9.4,
+     "start-up reading (rules, tools, first files)": 7.3,
+     "reading notes": 7.0,
+     "commands": 5.1,
+     "app tools (chats, files sent)": 3.4,
+     "running checks and tools": 3.1,
+     "start-up and handover tools": 1.9,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "renders": 1.7,
+     "messages to Sam": 1.0,
+     "the app's notices and reminders": 0.8,
+     "writing notes": 0.7,
+     "reading chat records": 0.6,
+     "background-job notices": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "helper and chat prompts": 0.2,
+     "reading guides": 0.2,
+     "helper results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 4,
+    "work_pct": 0.1,
+    "reads": [
+     [
+      "notes/christmas-preach-king.md",
+      4.1,
+      0.0814
+     ],
+     [
+      "guides/satire.md",
+      2.1,
+      0.0414
+     ],
+     [
+      "notes/blocks-faces.md",
+      2.1,
+      0.0414
+     ],
+     [
+      "notes/christmas-preach-beats.md",
+      1.7,
+      0.0346
+     ],
+     [
+      "notes/christmas-preach.md",
+      1.7,
+      0.0346
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-1-king-tree-fireplace.jpg",
+      1.6,
+      0.0314
+     ],
+     [
+      "guides/figure-rig.md",
+      0.6,
+      0.0113
+     ],
+     [
+      "story/christmas_preach-people.txt",
+      0.6,
+      0.0113
+     ],
+     [
+      "story/christmas_preach-plan.txt",
+      0.6,
+      0.0113
+     ],
+     [
+      "story/dumbsday-people.txt",
+      0.6,
+      0.0113
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-3-king-drive-front-door.jpg",
+      0.2,
+      0.0034
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/sam-2-king-close-tree.jpg",
+      0.2,
+      0.0034
+     ]
+    ],
+    "base_pct": 6.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 3,
+     "shared:blocks_face.py": 5,
+     "shared:whophotos.py": 1,
+     "shared:limits.py": 2,
+     "other": 8,
+     "shared:blocks_people.py": 5,
+     "shared:blocks_wear.py": 3,
+     "shared:people.py": 1,
+     "shared:blocks_uniforms.py": 3,
+     "shared:blocks_dd_b.py": 2,
+     "shared:blocks_flat.py": 11,
+     "shared:blocks_body.py": 2,
+     "shared:body.py": 1,
+     "shared:film_plan.py": 2,
+     "shared:blocks_poses.py": 5,
+     "shared:blocks_haul.py": 1,
+     "shared:cosmic.py": 1,
+     "shared:kittests.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/christmas-preach-king.md",
+      "git status --short | head && git branch -a | head -20 && git fetch origin claude",
+      "",
+      16288
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/satire.md notes/blocks-faces.md guides/figure-rig.md notes/christmas-prea",
+      "^#",
+      "",
+      3234
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/christmas-preach-beats.md notes/christmas-preach.md",
+      "cat notes/christmas-preach-beats.md; sed -n 1,400p notes/christmas-preach.md | c",
+      "",
+      13983
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/satire.md notes/blocks-faces.md",
+      "cat guides/satire.md | head -60; cat notes/blocks-faces.md",
+      "",
+      16917
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "guides/figure-rig.md story/christmas_preach-people.txt story/christmas_preach-pl",
+      "^def \\|^class ",
+      "",
+      9256
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      ".claude/hooks/limits.py story/christmas_preach-people.txt",
+      "^[^:]*\\|, [0-9]*x[0-9]*,",
+      "",
+      3180
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "^def \\|^class ",
+      "",
+      4411
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/wikifetch.py source/whophotos.py",
+      "git diff HEAD FETCH_HEAD -- source/blocks_face.py | head -150 | cut -c1-200; ech",
+      "",
+      6314
+     ],
+     [
+      18,
+      "other",
+      "shared:whophotos.py",
+      "source/whophotos.py",
+      "cat references/faces/farage/trace.py | cut -c1-400; cat references/faces/farage/",
+      "",
+      6463
+     ],
+     [
+      23,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /tmp/k && python3 get.py <<'E' f1.jpg https://a57.foxnews.com/static.foxnews.",
+      "",
+      108
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "warn\\|INFO\\|W0000\\|I0000",
+      "",
+      4810
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "W0\\|I0\\|INFO",
+      "",
+      4742
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "python3 - 2>/dev/null <<'E' import sys;sys.path.insert(0,'source') import blocks",
+      "",
+      6967
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "01-front-highgrove-close.jpg",
+      "",
+      68
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/people.py",
+      "sed -n 1,60p source/blocks_people.py | cut -c1-240; sed -n 1,110p source/people.",
+      "",
+      7169
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/blocks_uniforms.py",
+      "sed -n 1,60p source/blocks_wear.py | cut -c1-260; sed -n 1,140p source/blocks_un",
+      "",
+      5392
+     ],
+     [
+      41,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "python3 - <<'E' f='references/faces/charles/trace.py'; s=open(f).read() for a,b ",
+      "",
+      5512
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_flat.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      6761
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 16,56p source/blocks_uniforms.py | cut -c1-230; sed -n 380,470p source/bl",
+      "",
+      4596
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n 72,205p source/blocks_people.py | cut -c1-330",
+      "",
+      5747
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py source/blocks_wear.py",
+      "class On",
+      "",
+      7212
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms.py",
+      "pocket\\|tie\\b\\|'tie'\\|lapel\\|button",
+      "",
+      7356
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 860,962p source/blocks_flat.py | cut -c1-210; sed -n 1279,1332p source/bl",
+      "",
+      6295
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_folk.py",
+      "KIT\\b\\|KIT\\.\\|KIT\\[",
+      "",
+      7734
+     ],
+     [
+      51,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_wear.py source/blocks_body.py source/blocks_",
+      "_garb(",
+      "",
+      6909
+     ],
+     [
+      53,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /tmp/k && python3 get.py <<'E' u1.webp https://www.royal.uk/sites/default/fil",
+      "",
+      54
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_flat.py",
+      "normal day-to-day dress",
+      "",
+      7912
+     ],
+     [
+      61,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_*.py",
+      "'coat'\\|overcoat\\|parka\\|puffer\\|long coat",
+      "",
+      7137
+     ],
+     [
+      62,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py source/blocks_flat.py",
+      "sed -n 285,425p source/blocks_dd_b.py | cut -c1-250; sed -n 1222,1278p source/bl",
+      "",
+      4637
+     ],
+     [
+      63,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_wear.py source/blocks_haul.py",
+      "sed -n 1066,1222p source/blocks_flat.py | cut -c1-220; sed -n 100,125p source/bl",
+      "",
+      5874
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "sed -n 71,150p /tmp/claude-limits/print-11434-3849.txt | cut -c1-250; sed -n 71,",
+      "",
+      5186
+     ],
+     [
+      65,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py source/blocks_flat.py",
+      "'gambit'",
+      "",
+      10203
+     ],
+     [
+      66,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_*.py",
+      "scarf",
+      "",
+      4993
+     ],
+     [
+      67,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/blocks_people.py source/blocks_flat.py source/block",
+      "_coat_side",
+      "",
+      7631
+     ],
+     [
+      68,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_dd_b.py",
+      "^def _coat_side",
+      "",
+      5346
+     ],
+     [
+      69,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_dd_b.py source/blocks_uniforms.py",
+      "^from\\|^import",
+      "",
+      2668
+     ],
+     [
+      71,
+      "other",
+      "shared:body.py",
+      "source/body.py source/people.py source/blocks_shapes.py source/blocks_people.py",
+      "^FIGS\\|FIGS = \\|WOMAN_F\\|'hourglass'",
+      "",
+      1643
+     ],
+     [
+      77,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' f='source/blocks_flat.py'; s=open(f).read() s=s.replace(\"SLEEVE ",
+      "",
+      15
+     ],
+     [
+      80,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_face.py",
+      "ex.get\\|ex\\['",
+      "",
+      6253
+     ],
+     [
+      81,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/film_*.py source/blocks_*.py source/film_engine.py ",
+      "FEELINGS\\|actingset",
+      "",
+      6716
+     ],
+     [
+      82,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_flat.py source/film_engine.py source/film_pl",
+      "'ex'\\]\\|\\.get('ex'\\|\\",
+      "",
+      4017
+     ],
+     [
+      83,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_speech.py",
+      "class Lips",
+      "",
+      6428
+     ],
+     [
+      84,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_poses.py notes/learn",
+      "sed -n 366,474p source/blocks_people.py | cut -c1-220; sed -n 1,60p source/block",
+      "",
+      5727
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/learn/christmas-preach notes/learn/christmas-preach/cast_sheet.py",
+      "out",
+      "",
+      3200
+     ],
+     [
+      87,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py notes/learn/christmas-preach/cast_sheet.py source/nametest",
+      "^STATES\\|^BOTH\\|^    '",
+      "",
+      2636
+     ],
+     [
+      89,
+      "film",
+      "before show",
+      "source/blocks_face.py /home/user/Animation-/notes/learn/christmas-preach source/",
+      "King Charles,Joe Biden,Prince Philip,David Attenborough,Bernie Sanders,Michael H",
+      "",
+      1693
+     ],
+     [
+      91,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "pocket\\|chair back\\|'put'",
+      "",
+      3557
+     ],
+     [
+      92,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "sed -n 128,284p source/blocks_poses.py | cut -c1-250",
+      "",
+      7158
+     ],
+     [
+      93,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py",
+      "tucked",
+      "",
+      3628
+     ],
+     [
+      94,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py notes/learn/christmas-preach/cast_sheet.py",
+      "\\",
+      "",
+      31
+     ],
+     [
+      96,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py notes/learn/christmas-preach/cast_sheet.py",
+      "python3 - <<'E' def sub(f,prs): s=open(f).read() for a,b in prs: assert s.count(",
+      "",
+      161
+     ],
+     [
+      99,
+      "other",
+      "shared:blocks_haul.py",
+      "source/blocks_haul.py source/blocks_falls.py source/blocks_acts.py source/cosmic",
+      "^def haul\\|^def draw\\|^def sheet",
+      "",
+      3841
+     ],
+     [
+      100,
+      "other",
+      "shared:cosmic.py",
+      "notes/arceus-practice-job.md source/cosmic.py source/blackhole*.py source/arceus",
+      "^def ",
+      "",
+      5379
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "notes/learn/christmas-preach/cast_sheet.py",
+      ", dict(), (0, .93, 2.02), 800, .45)] + [(w, v, k, c, 800, .45) for w, v, k, c, _",
+      "",
+      98
+     ],
+     [
+      105,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py notes/learn/christmas-preach/cast_sheet.py /home/user/Anim",
+      "/tmp/k/zz.png",
+      "",
+      12
+     ],
+     [
+      108,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py notes/learn/christmas-preach/cast_sheet.py /home/user/",
+      "K",
+      "",
+      1708
+     ],
+     [
+      111,
+      "other",
+      "shared:film_plan.py",
+      "guides/kit-catalogue.md guides/film-quality-rules.md source/film_plan.py source/",
+      "K face\\|own",
+      "",
+      5209
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/christmas-preach",
+      "(-166, 86), (-152, 40), (-146, 8), (-128, -2), (-108, 10), (-100, 40)",
+      "",
+      13
+     ],
+     [
+      115,
+      "other",
+      "shared:kittests.py",
+      "notes/learn/christmas-preach/cast_sheet.py source/kittests.py source/blocks_peop",
+      "fail\\|passed",
+      "",
+      651
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "passed",
+      "",
+      632
+     ],
+     [
+      117,
+      "film",
+      "before show",
+      "notes/christmas-preach-king.md notes/learn/christmas-preach guides/kit-catalogue",
+      "git add -A animations/christmas-preach-cast.jpg notes/christmas-preach-king.md n",
+      "",
+      502
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "git add notes && git commit -qm \"Handover log, meter Co-Authored-By: Claude Opus",
+      "",
+      114
      ]
     ]
    },

@@ -1091,7 +1091,7 @@ def _skirt(G):
         hb = hb - np.logaddexp(0, (hb - lb + .015) / .02) * .02 * (1 - sat)         # the leg behind pushes it back, softly
         bend_ = lambda a, z, e: a + (z - a) * u ** e
         z = .014 if cape or s.get('robe_long') else 0.                  # a coat clears the seat of the trousers under it
-        bs = [(-b(.10) - z, .10), (-b(.05) - z, .05)]
+        bs = [(-b(.10) - z, .10), (-b(.05) - z, .05)] if cape else [(-b(.16), .16), (-b(.10) - z * .35, .10), (-b(.05) - z * .8, .05)] if z else [(-b(.10), .10), (-b(.05), .05)]
         back = np.stack([c0[0] + g * k * bend_(-b(.02) - z, hb, 1.15), Y(u)], 1)
         ease = ((1 - u) ** 2)[:, None]                                   # it leaves the body where the body is, however he leans
         back = back + (body(G, [(g * (-b(.02) - z), .0)])[0] - back[0]) * ease

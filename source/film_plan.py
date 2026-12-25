@@ -10,7 +10,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
-                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: the speaker is not seen. `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
+                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
@@ -19,7 +19,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right, or a person
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
-    A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed
+    A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
@@ -321,16 +321,23 @@ def _act(who, name, view):
     return AC.act(name, who, 'left' if view == 'left' else 'right')
 
 
-def feel(words):
-    """'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's, looked at there on eleven people)."""
+def feel(words, own=None):
+    """'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's, looked at there on eleven people).
+    own: this person's own looks by name (P['looks'] in their trace), read before the shared feelings. `voice`: how far the words open his jaw in it: a third through shut teeth, a third more in a shout."""
     import actingset as AS
     w = words.split()
+    if own and w and w[0] in own and len(w) < 3:
+        big = dict(slight=.55, clear=1., big=1.2).get(w[1] if len(w) == 2 else 'clear')
+        if big is None:
+            raise Bad(f'"{w[1]}" is not slight, clear or big')
+        ex = {q: 1 + (v - 1) * big if q == 'lids' else v * big for q, v in own[w[0]].items() if q != 'look'}      # his eyes go where the plan sends them
+        return dict(ex, voice=.33 if ex.get('clench') else 1.3 if ex.get('jaw', 0) >= 1 else 1.)
     if not w or w[0] in ('calm', 'neutral'):
         return {}
     if w[0] == 'shut':                                                                       # eyes closed, the face at rest
         return dict(blink=1.)
     if w[0] not in AS.FEELINGS or len(w) > 2:
-        raise Bad(f'no feeling "{words}" (calm, shut, {", ".join(AS.FEELINGS)}; slight, clear or big)')
+        raise Bad(f'no feeling "{words}" (calm, shut, {", ".join([*(own or {}), *AS.FEELINGS])}; slight, clear or big)')
     try:
         sp = AS.feeling(w[0], (w[1] if w[1] in AS.STRENGTH else float(w[1])) if len(w) == 2 else 'clear')
     except ValueError:
@@ -498,13 +505,13 @@ class Film:
         for i, w in enumerate(self.cast):
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
-                self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+                self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w and not q['off']], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
 
     def _read(self, w, ch, k, s):
         n, what = k['n'], k['what']
         try:
             if ch == 'face':
-                k['ex'] = feel(what)
+                k['ex'] = feel(what, self.own_looks(w))
             elif ch == 'looks':
                 k['to'] = re.sub(r'^at\s+', '', what)
             elif ch == 'arms':
@@ -917,10 +924,13 @@ class Film:
             f['R'] = np.array(f['R'])
             f['R'][B_.B['head']] = B_.Ry(side_on) @ f['R'][B_.B['head']]
         ex, talk = f['ex'], act.lips(t)[1]
-        for q, v in self.feeling(w, t).items():                                              # the feeling's own mouth gives way to the words and comes back after them
+        mood = self.feeling(w, t)
+        ex['jaw'] = ex.get('jaw', 0.) * mood.pop('voice', 1.)
+        teeth = mood.get('clench', 0.) > .5                                                  # said through shut teeth: the lips stay drawn back from them
+        for q, v in mood.items():                                              # the feeling's own mouth gives way to the words and comes back after them
             if q == 'gaze':
                 continue
-            ex[q] = ex.get(q, 0.) + v * (1 - talk) if q in ('jaw', 'wide', 'lip_up') else v * (1 - .22 * talk) if q == 'smile' else v
+            ex[q] = ex.get(q, 0.) + v * (1 - (.3 if teeth else 1.) * talk) if q in ('jaw', 'wide', 'lip_up') else v * (1 - .22 * talk) if q == 'smile' else v
         blink = f['face'].get('open', 1.)
         f['ex'] = {q: v for q, v in ex.items() if q == 'lids' or abs(v) > .004}
         if blink < .5:
@@ -1043,10 +1053,15 @@ class Film:
             out = {sd: [(rest if n == 'hang' else n, v) for n, v in q] for sd, q in out.items()}
         return {} if all(v == [(rest, 1.)] for v in out.values()) else out
 
+    def own_looks(self, w):
+        """The looks drawn for this one person (looks=dict(...) in their trace), by name; {} for anybody without."""
+        s = self.cast.get(w)
+        return (B_.face_of(s).P.get('looks') or {}) if s and s.get('face') else {}
+
     def feeling(self, w, t):
         a, b, u = self.now(self.K[w]['face'], t)
         A, Z = (a or {}).get('ex', {}), (b or {}).get('ex', {})
-        rest = lambda q: 1. if q == 'lids' else 0.                                            # noqa: E731
+        rest = lambda q: 1. if q in ('lids', 'voice') else 0.                                            # noqa: E731
         return {q: A.get(q, rest(q)) * (1 - u) + Z.get(q, rest(q)) * u for q in {*A, *Z}} if b else dict(A)
 
     def nod_size(self, s, mk, t):
@@ -1278,6 +1293,16 @@ class Film:
             out.append(q)
         return out
 
+    PEOPLE_DARK = .62                                                                          # of the set's own dark: people keep some of their colour, or nobody could see them act
+
+    def shade(self, view):
+        """A place that goes dark (places_estate's `dark`) takes its people with it."""
+        k = max((float(i['raw'].get('dark') or 0) for i in self.sets['views'][view]['items']), default=0.)
+        if k <= 0:
+            return None
+        import places_estate as PE
+        return lambda a: np.asarray(PE.nightfall(Image.fromarray(a), k * self.PEOPLE_DARK).convert('RGB'))
+
     def draw_one(self, img, cam, p, shadow=True, only=None):
         """The one place a person is drawn. only: just these parts of him ('armL'), over what is there."""
         import blocks_look
@@ -1288,7 +1313,7 @@ class Film:
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only)
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set']))
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731

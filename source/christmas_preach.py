@@ -27,5 +27,11 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'christmas_preach')
 
+
+def extra(t):
+    """Shot 5: Arceus, the three on the ropes, the magic and the hole."""
+    import christmas_preach_drive as D
+    return D.layers(FROM_PLAN, t)            # noqa: F821
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
