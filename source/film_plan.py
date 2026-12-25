@@ -1733,7 +1733,12 @@ def film(g, name):
 
     def mouths_seen(t):
         z = one(t)['cam'][0]
-        say = lambda w: 'set' if F.actor[w][None].lips(t)[1] < .3 else 'v:' + mouths.at(F.track[w], t)       # noqa: E731
+        import blocks_speech as BS
+        drawn = dict(M='MBP', a='E', A='AI', W='WQ', F='FV')
+
+        def say(w):                                                                           # the very mouth that is drawn, in the older checks' names
+            n = BS.CUT[int(F.actor[w][None].lips(t)[0].get('say', 1)) - 1]
+            return 'set' if n == 'rest' else 'v:' + drawn.get(n, n)
         yaw = dict(front=0., right=90., left=-90., back=180.)
         return [(p['who'], say(p['who']).replace('v:rest', 'set'), yaw[p['view']], .26 / p['m'] * z) for p in seen_at(t) if p['view'] != 'back']
 

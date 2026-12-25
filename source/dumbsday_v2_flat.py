@@ -57,7 +57,6 @@ STANDIN = 'thor'
 WHO = {w: 'dd_' + w for w in HEROES + ['doom']}
 SEEN = dict(steve=1221, thor=1229, cyclops=1265, reed=1256, samw=1250, gambit=1263, shangchi=1266, mystique=1281, nightcrawler=1268, yelena=1248, doom=1185)
 #                                     how tall V2 draws each, soles to crown, in V2's units (928 to the neck): measured on V2's own drawings
-TALK = 1.35                         # the jaw a little wider than the kit's, so that speech reads at phone size
 LEAST_OPEN, MOST_SQUINT = .82, .25  # nobody's eyes close to slits (Sam, 19 and 23 Dec: "Rogers's eyes are a bit closed"); blinks are apart from this
 SIDE = {'L': 'R', 'R': 'L'}         # V2's L is the left of the picture; the kit's L is the person's own left
 
@@ -119,7 +118,6 @@ def lips(who, t):
     for L in _LIPS.get(who, ()):
         if L.span[0] - .4 < t < L.span[1] + .5:
             ex, talk = L.at(t)
-            ex['jaw'] = min(1.2, ex['jaw'] * TALK)
             return ex, talk
     return {}, 0.
 

@@ -62,7 +62,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Fights** seen from the side: jab, swing, body blow, uppercut, block, duck, kick, shove, reel back, down on a knee | `source/blocks_bouts.py` | not yet: weapons, wrestling (falling flat: Falls, above) |
 | **Dances** facing us: step and clap, disco, dad, arms up, jumping, hips, twirl; slow dance and conga side on | `source/blocks_dance.py` | on the beat |
 | **Feelings and gestures by name** | `source/actingset.py` | `guides/acting-set.md` |
-| Lips from the sounds of the words | `source/blocks_speech.py` | by itself |
+| **Talking:** flat cut-out mouths swapped by the sound of each word and held, front, side and in a balaclava; shouts, gasps and laughs the same; brows, lids and a head dip on the words that matter | `source/blocks_speech.py`; drawn by `blocks_face.Draw.fitted`, `blocks_side._cutout` | by itself (Sam's pick, 25 Dec); a new name's sounds: `blocks_speech.py learn` |
 | Shoving through a queue; children pulled clear | `source/blocks_queue.py` | Patriot Christmas, practice |
 | A leap onto a seated person's lap, and sitting across it | `source/blocks_lap.py` | Patriot Christmas, practice |
 | A cloth thing held up in two hands, let fall open, turned (a balaclava) | `source/blocks_fabric.py` | |

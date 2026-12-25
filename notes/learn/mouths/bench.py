@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The mouth bench (notes/mouth-job.md): the King says the same words in every way of drawing a mouth, so they can be put side by side. Nothing of the film itself is touched.
-    MOUTHS=slide|cut|cut+act|lips+act python3 notes/learn/mouths/bench.py sheet OUT.png T0 T1 [step]      a strip of his face, drawing by drawing
-    MOUTHS=... python3 notes/learn/mouths/bench.py run DIR [T0 T1]                                         every drawing of the bench, 540 wide, on twos
+"""The mouth bench (notes/mouth-job.md): the King says one real take of Sam's and his lines 1 and 2, to look at a change of the mouths or the acting. Nothing of the film itself is touched.
+    python3 notes/learn/mouths/bench.py sheet OUT.png T0 T1 [step]      a strip of his face, drawing by drawing
+    python3 notes/learn/mouths/bench.py run DIR [T0 T1]                                         every drawing of the bench, 540 wide, on twos
 """
 import os, re, sys, time
 from concurrent.futures import ProcessPoolExecutor

@@ -28,3 +28,12 @@ Can you see a way of upgrading our cut-outs to be more in line with our current 
 ### 2026-12-25T21:41:04
 1
 
+### 2026-12-25T21:55:12
+Okay go ahead and open that chat
+
+### 2026-12-25T22:02:39
+Do we have any reserve jobs left on the project?
+
+### 2026-12-25T22:03:55
+Do the two
+

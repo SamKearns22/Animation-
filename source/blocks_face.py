@@ -489,6 +489,20 @@ def house(P, **over):
     return Q
 
 
+def said_as(ex):
+    """(which cut-out mouth, how big, how damp the wool of a balaclava gets over it) from a face's values, front or side; what used to stretch the mouth and drop the jaw is taken out of them."""
+    import blocks_speech as BS
+    say, jaw, pk, wd = int(round(ex.pop('say', 0))), ex.pop('jaw', 0), ex.get('pucker', 0), ex.get('wide', 0)
+    if say < 2 and not ex.get('close', 0) > .5:
+        say = BS.opened(jaw, pk, wd)                             # a gasp, a laugh, a shout between two words
+    n = BS.CUT[say - 1] if say else 'rest'
+    if ex.get('clench') and n not in ('rest', 'M'):              # said through shut teeth: only the mouths that show them
+        n = 'E' if n in ('E', 'a', 'A', 'L') else 'etc'; say = BS.CUT.index(n) + 1
+    if say > 1:
+        ex.update(wide=0, pucker=0, close=0, lip_up=0, lip_down=0)
+    return say, 1.4 if jaw > 1.02 else 1., jaw + .5 * pk
+
+
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
 TURNED = 27.                                      # a head turned a little towards us: how far round, degrees. ONE number for every part of the face; where each part goes is measured (_measured), never set by eye
@@ -514,14 +528,7 @@ class Draw:
                 self.ex.setdefault('look', tuple(q * k for q in v))
             elif n not in ex:
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
-        self.say = int(round(self.ex.pop('say', 0)))               # a held mouth (blocks_speech.CUT), 1 the resting one; 0: the lips slide, as before
-        if self.say and __import__('blocks_speech').WAY == 'cut' and not getattr(F, 'knit', None):
-            import blocks_speech as BS
-            n = BS.CUT[self.say - 1]; self.big = float(np.clip(self.ex.get('jaw', 0) / max(BS.POSE[n][0], .01), .6, 1.4)) if BS.POSE[n][0] else 1.
-            if n != 'rest':                                      # a paper cut-out laid on a face that stays still: no jaw drops, no chin slides, nothing stretches (Sam, 25 Dec: "2D dialogue paper cut outs like we did for all of our previous films")
-                self.ex.update(jaw=0., wide=0, pucker=0, close=0, lip_up=0, lip_down=0)
-        else:
-            self.say = 0
+        self.say, self.big, self.damp = said_as(self.ex)           # the flat cut-out his mouth is now (blocks_speech.CUT), 0 or 1: his own, shut. No jaw ever drops, no chin slides (Sam, 25 Dec)
         self.k = 1 if R is not None else 1.5 if scale > 1 else 2; self.S = scale * self.k           # drawn bigger, then shrunk
         self.scale = scale; self.hs = F.P.get('house')
         self.solo, self.hang, self.hairline = R is not None, hang, None
@@ -1098,7 +1105,7 @@ class Draw:
             n = self.rings.shape[1]; back = (np.pi * 1.5 + np.linspace(.12, np.pi - .12, 15)) / (2 * np.pi) * n      # behind, each rib carries on from the head's
             for i in np.r_[np.arange(n / 4 + 3, 3 * n / 4 - 1, 3), back]:
                 a = int(i) % n; T = self.rings[2:, a] * (1 - i % 1) + self.rings[2:, (a + 1) % n] * (i % 1); self.stroke((T - PIVOT) @ self.R + PIVOT, 1.5, k['rib'], (1, 1), clip=clip, tol=9)
-        j = self.ex.get('jaw', 0) + .5 * self.ex.get('pucker', 0)
+        j = self.damp
         if j > .1:
             t = np.linspace(0, 2 * np.pi, 40); w_ = 24 - 7 * self.ex.get('pucker', 0) + 5 * self.ex.get('wide', 0)
             X, Y = w_ * np.cos(t), F.P['mouth_y'] + 4 + (3 + 9 * min(1.2, j)) * np.sin(t); q = F.on_knit(X, Y, 1.0, 1.5); jw = self.ex.pop('jaw', 0); self.poly(q, k.get('damp', (14, 13, 16)), clip); self.ex['jaw'] = jw
@@ -1277,7 +1284,7 @@ class Draw:
         return bool(self.P['mouth'].get('full', q['ob'].max() - q['ot'].min() > 24))
 
     def fitted(self, clip, name):
-        """The cut-outs of mouths.draw brought up to the traced heads (Sam, 25 Dec: "upgrading our cut-outs to be more in line with our current builds"). Still flat, still swapped, the face under them still. What is new: as wide as this person's own
+        """One of the ten talking mouths (the series' own cut-outs, mouths.draw, made again for the traced heads: Sam's pick, 25 Dec). Flat, swapped one for the next, the face under them still. As wide as this person's own
         mouth allows, in the head's own thin line, teeth and tongue cut to the opening, their own lips as one flat shape round it when they are full ones (thin lips are left out, as they always were), and three sets by the feeling: corners level, up or down."""
         P, c, F, ex, M = self.P, self.P['col'], self.F, self.ex, self.P['mouth']; it = np.asarray(M['it'], float)
         cx = (it[0, 0] + it[-1, 0]) / 2; ym = float(np.interp(cx, it[:, 0], it[:, 1])); own = (it[-1, 0] - it[0, 0]) / 2; k = .86 * float(F.hw(np.array([0.]))[0]) / 68.
@@ -1290,7 +1297,7 @@ class Draw:
             self._ln(put(np.c_[cx + x, ym + 1.5 * k + lift(cx + x, w)]), line * 1.35, clip, (.6, .6)); x = np.linspace(-.42 * w, .42 * w, 20)
             self._ln(put(np.c_[cx + x, 0 * x + ym + 7 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
             return
-        w, up, dn, sq, teeth, tongue = self.FITTED[name]; round_ = name in 'OUW'; w *= k * (wide if not round_ else 1.); up *= k; dn *= k; sm *= not round_
+        w, up, dn, sq, teeth, tongue = self.FITTED[name]; round_ = name in 'OUW'; w *= k * (wide if not round_ else 1.); up *= k; dn *= k * (self.big if dn > 9 else 1.); sm *= not round_; w *= (1.12 if self.big > 1 else 1.) * (1.3 if ex.get('clench') else 1.)
         t = np.linspace(0, 2 * np.pi, 97)[:-1]; e = 1 - .55 * sq; x, y = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** e, np.sign(np.sin(t)) * np.abs(np.sin(t)) ** e
         x = x * np.where(y > 0, 1 - .28 * y * (sq > 0), 1.); y = (dn - up) / 2 + y * (up + dn) / 2 if round_ else np.where(y < 0, y * up, y * dn) * (1 + .05 * x)                        # cut by hand: never quite even
         X = np.c_[cx + w * x, ym + y]; X[:, 1] += lift(X[:, 0], w)
@@ -1313,41 +1320,12 @@ class Draw:
         if name == 'F':                                           # the lower lip tucked up under the top teeth
             x = np.linspace(-.55 * w, .55 * w, 20); self._ln(put(np.c_[cx + x, 0 * x + ym + dn + 2.5 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
 
-    def said(self, clip, name):
-        """The series' own talking mouths (mouths.draw: the flat paper cut-outs of every film up to Milburn), laid on this face where the person's own mouth is, at the same size beside the head as they always were. The face under them stays
-        still and they never bend: the next sound is another cut-out. An angry or a glad face has its own set, as before."""
-        import mouths
-        F, ex, M = self.F, self.ex, self.P['mouth']; it = np.asarray(M['it'], float)
-        cx = (it[0, 0] + it[-1, 0]) / 2; ym = float(np.interp(cx, it[:, 0], it[:, 1])); k = .86 * float(F.hw(np.array([0.]))[0]) / 68.
-        put = lambda A: (self._slid(F.on_skin(np.asarray(A, float) * k + [cx, ym - 1.5 * k], 1.5)) - PIVOT) @ self.R.T + PIVOT      # noqa: E731
-        fine = lambda q, shut: np.vstack([np.linspace(u, v, 7)[:-1] for u, v in zip(q, [*q[1:], q[0]] if shut else q[1:])] + [np.asarray(q[-1:] if not shut else q[:1], float)])                # noqa: E731
-        me = self
-
-        class Pen:
-            whole = None                                         # the opening: teeth and tongue are cut to it
-
-            def line(_, pts, col, w, *a):
-                me._ln(put(fine(np.asarray(pts, float), False)), w * k * .92, clip, (.8, .8), col)
-
-            def poly(_, pts, fill, col=None, w=0, *a):
-                T = put(fine(np.asarray(pts, float), True)); m = me._pg(T, fill, _.whole if col is None and _.whole is not None else clip)
-                if col is not None:
-                    _.whole = m; me._ln(np.vstack([T, T[1:3]]), w * k * .92, clip, (1, 1), col)
-
-            def ell(_, x, y, rx, ry, fill, col=None, w=0, *a):
-                t = np.linspace(0, 2 * np.pi, 41)[:-1]; _.poly(np.c_[x + rx * np.cos(t), y + ry * np.sin(t)], fill, col, w)
-        shape = dict(M='MBP', a='E', A='AI', W='WQ', F='FV').get(name, name); sm = ex.get('smile', 0)
-        shape += '!' if (sm <= -.45 or ex.get('frown', 0) > 1) and shape in ('etc', 'E', 'AI') else '^' if sm >= .75 and shape in ('etc', 'E', 'AI', 'O') else ''
-        mouths.draw(Pen(), dict(lips=1, lip_c=self.P['col']['lip']) if M.get('lipstick') else {}, 0., 0., shape, INK)
-
     def mouth(self, clip):
         P, c, F, ex = self.P, self.P['col'], self.F, self.ex
         if self.say > 1:
-            import blocks_speech as BS
-            if not BS.FIT:
-                return self.said(clip, BS.CUT[self.say - 1])
-            if BS.CUT[self.say - 1] != 'M' or not self.full_lips():
-                return self.fitted(clip, BS.CUT[self.say - 1])
+            name = __import__('blocks_speech').CUT[self.say - 1]
+            if name != 'M' or not self.full_lips():
+                return self.fitted(clip, name)
             ex['close'] = 1.                                     # m, b, p with full lips: their own mouth, shut
         M = P['mouth']; n = 50
         def res(p):

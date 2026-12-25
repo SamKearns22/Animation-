@@ -36,11 +36,11 @@ On his answer: make it the one way for every film, add it to `guides/satire.md` 
 - **No acting:** each shot had one look, held; nothing but the mouth moved.
 - **FilmCow's own way:** its maker's how-to article is gone and the archive is blocked from here. Wikipedia (Llamas with Hats, citing that article): characters drawn in Flash, lip sync done in Magpie Pro 2, moved in After Effects; Magpie Pro is a tool that gives each frame one of a set of drawn mouths.
   Their videos were NOT watched here (no video player).
-## Built, all OFF by default (nothing any film uses has changed)
-`MOUTHS=` before any film's command: `fitted+act` = option 1; `cut+act` = option 2; `before` = option 3; `four` = the first film's four mouths; `slide` or nothing = today's. Code: `blocks_speech` (Cuts picks and holds, Beats acts, Before), `blocks_face.Draw.said` (the original cut-outs) and `.fitted` (made again),
-`blocks_people.Actor.acted / beat`, one line in `film_plan.frame`. Look: `notes/learn/mouths/` bench.py (the King saying one real take and his lines 1 and 2), chart.py (every mouth on any face), clip.py.
-- Not done: heads seen from the side and knitted or masked faces still use the jaw (held poses, not cut-outs); Arceus is not in the dictionary.
-
-## Where it stands (25 Dec, evening)
-- **Sent to Sam:** `animations/mouths-options.mp4` (29 s: Milburn, today, 1, 2, 3 saying the same line of his; then shots 1 and 2 in today, 1, 2, 3 at once, silent). **Waits for his number: 1 (our pick), 2 or 3.**
-- **On his answer:** make it the default (`blocks_speech.WAY`, `ACT`), the same for heads from the side; delete the versions not picked; `guides/satire.md` "The look" (the mouth line) and the catalogue; one line in `notes/christmas-preach.md` "Needs"; main line.
+## Done (Sam, 25 Dec: "1"): the one way for every film
+- **His pick, 1:** the cut-outs made again for the traced heads, with the face acting on the words that matter. From `animations/mouths-options.mp4` (Milburn, today, 1, 2, 3). It is by itself in every film; the sliding mouth and versions 2 and 3 are taken out (git has them: commit 00fcef2).
+- **Since the clip:** the same from the side, in beards and balaclavas; through shut teeth (two mouths, both rows); an open-mouthed feeling (shout, gasp, laugh) is a cut-out too and no longer drops the jaw; a shout is 1.4 times deeper; full lips are kept, thin ones left out; the film check reads the mouth that is drawn.
+- **Where:** `blocks_speech` (Lips picks and holds, Beats acts), `blocks_face.said_as / fitted`, `blocks_side._cutout`, `blocks_people.Actor.acted / beat`, one line in `film_plan.frame`. A word in no dictionary is said aloud as it is guessed: set it with `blocks_speech.py learn WORD "SOUNDS"` (Arceus is in).
+- **Look:** `notes/learn/mouths/chart.py` (every mouth on any face, any look, `@side`), `bench.py` (the King on one real take and his lines 1 and 2).
+- **Films already finished** keep their videos. A film drawn again from the main line gets the new mouths.
+- **Sam's words in this chat, as typed (25 Dec):** "Hmm. Maybe just follow the instructions next time." (this chat had stopped to wait instead of starting: a job page is a go) / "I worry you no longer no what Filmcow is as it was the essential style given at the beginning of the project, the very first videos." (now in guides/satire.md) / "Do you see the code for how dialogue was done prior to our recent upgrades?" (yes, source/mouths.py) / "1" (his pick)
+- **This job is finished.** Sent after his pick: `animations/mouths-shots-4-and-6.jpg`.
