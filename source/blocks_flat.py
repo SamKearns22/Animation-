@@ -902,7 +902,7 @@ def _torso(S, G):
     gath = lambda y: .014 * np.clip((-.045 - y) / .05, 0, 1) if s['wear'] == 'bomber' else 0.     # gathered into its ribbed hem
     if not G['side']:
         ys = np.r_[np.linspace(.405, .10, 12), np.linspace(.07, hem, 7)]
-        fold_ = any(a in ('fold_over', 'fold_under', 'support') for a in G.get('arm', {}).values())
+        fold_ = any(a in ('fold_over', 'fold_under', 'support', 'accuse') for a in G.get('arm', {}).values())
         j_, x0_ = _joint(s) * (.80 if G.get('turned') else 1.) - (.045 if fold_ else .036 if G.get('turned') else .030), n + .020                               # the coat's own top stays just under the line _shoulder draws from the collar to the joint: that line is the one seen
         yt = _slope(G) - (.016 if fold_ else .009 if G.get('turned') else .008)
         under = [(x0_ + (j_ - x0_) * u, .4975 + (yt - .4975) * u - .004 * (u < 1)) for u in (.33, .67, 1., 1.)] + [(j_ + .014, yt - .020)]
@@ -1632,7 +1632,7 @@ def _arm(S, G, sd):
         d_ = B.unit(path[-1] - path[-3])
         n_ = np.array([-d_[1], d_[0]])
         S.line([path[-1] + n_ * q * rr[-1] for q in (-1, 1)], 1)         # the sleeve's end, also where it lies on the chest; the forearm goes over it
-    if hide is not None and hang > (.90 if not G['side'] else 0) and not own:                       # an arm held away from the body has its corner under the arm, and no line on the chest
+    if hide is not None and hang > (.90 if not G['side'] else 0) and not own and G.get('arm', {}).get(sd) != 'accuse':                       # an arm held away from the body has its corner under the arm, and no line on the chest
         _armhole(S, G, Sh, path, rr, hide, hang, m)
     if s.get('short') and crook:
         S.im[fm] = bare_
@@ -1769,6 +1769,7 @@ def _shoulder(S, G, Sh, path, rr, U):
     n = n * (1 if n[len(n) // 4] @ (out + up * .6) > 0 else -1)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
     i = min(int(np.searchsorted(L, .118 * k)), len(path) - 3)
+    i = min(int(np.searchsorted(L, (.118 + .055 * float(np.clip(d[i] @ -out / .35, 0, 1))) * k)), len(path) - 3)      # in across him: a longer, softer round
     b, tb = path[i] + n[i] * rr[i], d[i]                               # where the corner has become the sleeve's own edge
     a, t = _slope_line(G, Sh, float(np.clip(d[i] @ -out / .35, 0, 1)))      # an arm that comes in across the body: the corner is rounder still
     ta = B.unit(t - a)

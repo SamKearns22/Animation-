@@ -14,6 +14,8 @@ def cell(a):
     f = PO.stand(who); f["root"] = f["root"] + [E("DX", 0.), 0, 0]; f['R'] = np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[v]), f['R'])
     for x in q[2:]:
         if x in ('t1', 't-1'): f['turned'] = int(x[1:])
+        elif x[:3] == 'as=': f['accuse_as'] = int(x[3:])
+        elif x[:3] == 'at=': f['point'] = {'R': tuple(float(v) for v in x[3:].split(','))}
         elif '=' in x: f['arms'] = dict(p.split('=') for p in x.split('+'))
         elif x: f['arms'] = x
     G = FL.track(who, [f], view=v)[0]
