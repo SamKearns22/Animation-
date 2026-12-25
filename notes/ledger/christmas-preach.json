@@ -4965,6 +4965,105 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-25",
+   "chat": "90b7c252",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.05,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZwowXVkBqt1R1QW5q",
+   "effort": "medium",
+   "steps": 3,
+   "hist_k": 44,
+   "kinds": {
+    "tool search": 19.9,
+    "reading notes": 6.6,
+    "app tools (chats, files sent)": 2.8,
+    "start-up reading": 55.9,
+    "Claude's words (thinking and writing)": 11.1,
+    "messages and reminders": 3.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 1,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 2
+   },
+   "split": {
+    "usd": 0.1756,
+    "total": 0.1756,
+    "floor_k": 35,
+    "blocks": {
+     "start-up floor": 50.8,
+     "new writes": 40.7,
+     "Claude's words": 7.5,
+     "carried history": 1.0
+    },
+    "origins": {
+     "start-up floor": 50.8,
+     "result: tool search": 28.1,
+     "Claude's words": 10.1,
+     "result: other": 7.6,
+     "messages and reminders": 3.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 50.8,
+     "start-up and handover tools": 28.1,
+     "reading notes": 7.4,
+     "commands": 6.4,
+     "background-job notices": 2.5,
+     "thinking": 2.1,
+     "messages to Sam": 1.6,
+     "our hooks (start-up, checks after each step)": 0.9,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/mouth-job.md",
+      1.0,
+      0.0084
+     ]
+    ],
+    "base_pct": 8.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "notes/mouth-job.md source/handover.py",
+      "cd /home/user/Animation-; git status | head -5; git log --oneline | head -3; ls ",
+      "",
+      15447
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
