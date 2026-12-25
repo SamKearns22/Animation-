@@ -1,29 +1,10 @@
 The solid room: patriots-2-new 0.00-64.25 s, 258 frames at 12 a second
-  THROUGH: RAN on 248 frames of 258
-  SEEN: RAN on 248 frames of 258
-  OWN: RAN on 248 frames of 258
+  THROUGH: RAN on 246 frames of 258
+  SEEN: RAN on 246 frames of 258
+  OWN: RAN on 246 frames of 258
   THROUGH, left out: the dinghy, the lifeboat, the trolley (not box-shaped as drawn, or deeper than 1.6 m: only who is in front is judged there)
   8.75-8.75 s  THROUGH  patriot forearmR into the near can's level panel at 0.89 m by 3 cm (worst at 8.75 s)  [world-01.jpg]
   8.75-8.75 s  THROUGH  patriot handR into the near can's level panel at 0.89 m by 3 cm (worst at 8.75 s)  [world-02.jpg]
-  19.50-20.00 s  THROUGH  dinc body into dind's thighR by 14 cm (worst at 19.75 s)  [world-03.jpg]
-  19.75-19.75 s  THROUGH  dinc armR into dind's body by 12 cm (worst at 19.75 s)  [world-04.jpg]
-  19.75-19.75 s  THROUGH  dinc body into dind's armL by 7 cm (worst at 19.75 s)  [world-05.jpg]
-  19.75-19.75 s  THROUGH  dinc body into dind's body by 9 cm (worst at 19.75 s)  [world-06.jpg]
-  19.75-19.75 s  THROUGH  dinc body into dind's forearmL by 20 cm (worst at 19.75 s)  [world-07.jpg]
-  19.75-19.75 s  THROUGH  dinc body into dind's forearmR by 17 cm (worst at 19.75 s)  [world-08.jpg]
-  19.75-19.75 s  THROUGH  dinc body into dind's handL by 21 cm (worst at 19.75 s)  [world-09.jpg]
-  19.75-20.00 s  THROUGH  dinc body into dind's handR by 18 cm (worst at 19.75 s)  [world-10.jpg]
-  19.75-20.00 s  THROUGH  dinc body into dind's thighL by 9 cm (worst at 20.00 s)  [world-11.jpg]
-  19.75-20.00 s  THROUGH  dinc thighR into dind's thighR by 11 cm (worst at 19.75 s)  [world-12.jpg]
-  20.00-20.00 s  THROUGH  dinc armR into dind's forearmR by 7 cm (worst at 20.00 s)  [world-13.jpg]
-  20.00-20.00 s  THROUGH  dinc armR into dind's handR by 6 cm (worst at 20.00 s)  [world-14.jpg]
-  43.75-43.75 s  THROUGH  param armL into the corridor's panel 3.10 m wide, 0.00-2.75 m up by 5 cm (worst at 43.75 s)  [world-15.jpg]
-  43.75-43.75 s  THROUGH  param armL into the doors's upright 9 cm wide, 0.00-2.21 m up by 5 cm (worst at 43.75 s)  [world-16.jpg]
-  43.75-43.75 s  THROUGH  param forearmL into the corridor's panel 3.10 m wide, 0.00-2.75 m up by 4 cm (worst at 43.75 s)  [world-17.jpg]
-  43.75-43.75 s  THROUGH  param forearmL into the doors's upright 9 cm wide, 0.00-2.21 m up by 4 cm (worst at 43.75 s)  [world-18.jpg]
-  43.75-43.75 s  THROUGH  param handL into the doors's panel 0.90 m wide, 0.01-2.11 m up by 4 cm (worst at 43.75 s)  [world-19.jpg]
-  44.00-44.00 s  THROUGH  param armL into the doors's panel 0.90 m wide, 0.01-2.11 m up by 5 cm (worst at 44.00 s)  [world-20.jpg]
-  44.00-44.00 s  THROUGH  param forearmL into the doors's panel 0.90 m wide, 0.01-2.11 m up by 4 cm (worst at 44.00 s)  [world-21.jpg]
-  44.75-44.75 s  THROUGH  nurseb handL into the doors's panel 0.90 m wide, 0.01-2.11 m up by 3 cm (worst at 44.75 s)  [world-22.jpg]
-  45.00-45.00 s  THROUGH  nurseb forearmL into the doors's panel 0.90 m wide, 0.01-2.11 m up by 3 cm (worst at 45.00 s)  [world-23.jpg]
-  59.00-59.00 s  THROUGH  doctor thighL into nursea's handL by 6 cm (worst at 59.00 s)  [world-24.jpg]
+  43.75-44.00 s  THROUGH  param armL into the doors's panel 0.97 m wide, 0.01-2.11 m up by 5 cm (worst at 43.75 s)  [world-03.jpg]
+  43.75-43.75 s  THROUGH  param forearmL into the doors's panel 0.97 m wide, 0.01-2.11 m up by 4 cm (worst at 43.75 s)  [world-04.jpg]
+  59.00-59.00 s  THROUGH  doctor thighL into nursea's handL by 6 cm (worst at 59.00 s)  [world-05.jpg]
