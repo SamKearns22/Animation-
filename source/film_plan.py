@@ -24,7 +24,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), or `to X Y` (metres from between the feet)
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
-    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture)
+    A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on
     A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
@@ -472,9 +472,10 @@ class Film:
                 if not -15 <= k['deg'] <= 30:
                     raise Bad('a body leans 30 degrees forward at most, 15 back')
             elif ch == 'turns':
-                k['deg'] = float(what)
+                k['round'] = dict(left=-80., right=80.).get(what)
+                k['deg'] = 0. if k['round'] else float(what)
                 if abs(k['deg']) > 25:
-                    raise Bad('a head turns 25 degrees at most in this drawing (further is another drawing: faces left or right)')
+                    raise Bad('a head turns 25 degrees at most in this drawing (further: `turns: left` or `right`, the head side on; or the whole body: faces left or right)')
             elif ch == 'nods':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t - .12, t1=t + .45)
@@ -791,6 +792,11 @@ class Film:
         f['shake'] = self.shake(s, w, mk, t)
         if gesture:
             f.update(arms={**f.get('arms', {}), **gesture}, glide='ahead')
+        a, b, u = self.now(K['turns'], t)
+        side_on = ((b if b and u >= .5 else a) or {}).get('round')
+        if side_on and view == 'front':                                                      # the head drawn side on over a body that faces us: a straight swap, as every turn
+            f['R'] = np.array(f['R'])
+            f['R'][B_.B['head']] = B_.Ry(side_on) @ f['R'][B_.B['head']]
         ex, talk = f['ex'], act.lips(t)[1]
         for q, v in self.feeling(w, t).items():                                              # the feeling's own mouth gives way to the words and comes back after them
             if q == 'gaze':
@@ -1044,7 +1050,7 @@ class Film:
             if d < .25:
                 continue
             X, Y = cam.foot(x, d, mk['up'], self.hang(w, t))
-            out.append(dict(who=w, f=f, view=view, X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
+            out.append(dict(who=w, f=f, view=view, set=s['view'], X=X, Y=Y, m=1. / cam.ppm(d, mk['up']), d=d, behind=behind, touch=self.touching(w, t), on=self.leaning(s, w, mk, t)))
         beds = [(name, *self.bed(s, name, t).mid, tuple(w for w, q in s['rides'].items() if q[1] == name)) for name in sorted({r['thing'] for r in s['rolls']} | {q[1] for q in s['rides'].values()})]
         return dict(shot=s['name'], view=s['view'], cam=self.camera(s, t), people=out, things=self.things(s, t, out), beds=beds, changed=self.changed(s, t))
 
@@ -1115,7 +1121,8 @@ class Film:
         first = None
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only, only=only)
+        among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only)
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731

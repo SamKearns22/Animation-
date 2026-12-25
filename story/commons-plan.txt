@@ -39,6 +39,7 @@ people: speaker
 speaker face: calm
 speaker looks: us from 3.3 over .5
 speaker arms: lap from 3.3 over .8
+speaker holds: nothing from 3.9 over .2
 
 ## shot opening (from the Speaker's end: the PM at the box, the packed benches behind): to 9
 view: commons-1
@@ -113,18 +114,19 @@ burnham arms: lap | R out L lap from "Point" -0.15 over .25 | lap from 34.0 over
 view: commons-5-stood
 people: speaker
 speaker face: calm
-speaker holds: nothing
-speaker looks: us
-speaker arms: lap | hang from 35.2 over .5 | R aside L hang from 36.2 over .6 | hang from 38.2 over .6
+speaker holds: both paper | nothing from 35.3 over .2
+speaker looks: reading | us from 34.92 over .4
+speaker arms: read | lap from 34.92 over .55 | hang from 35.7 over .5 | R aside L hang from 36.2 over .6 | hang from 38.2 over .6
 speaker sits: stands from 35.2 over 1
 
 ## shot leader (a party leader on their feet beyond the gangway): to 41.9
 view: commons-11
 people: mp145
 crowd: looks at mp145
-mp145: at 2.8588 -5.4588, up 0.1176, faces us
+mp145: at 2.79 -5.4588, up 0.1176, faces us
 mp145 face: calm
-mp145 looks: speaker
+mp145 looks: us
+mp145 turns: left
 mp145 holds: L paper
 mp145 arms: L read | R open L read from 39.2 over .5 | R hang L read from 41.3 over .6
 
@@ -134,7 +136,7 @@ people: mp71
 crowd: looks at mp71
 mp71: at -5.0235 2.1765, up 0.8235, faces us
 mp71 face: calm
-mp71 looks: speaker
+mp71 looks: us
 mp71 holds: L paper
 mp71 arms: L read | R open L read from 42.2 over .5 | R hang L read from 44.3 over .6
 

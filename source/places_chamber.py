@@ -34,6 +34,7 @@ DATA = os.path.join(HERE, 'data', 'commons_place')
 PITCH = .52                            # m of bench an MP (camera 4's still)
 HIP_IN = .22                           # m from the seat's front edge to the hip
 CUSHION = .5                           # m: a bench's seat may be this much nearer than somebody and still not hide them: their lap lies on it, their hips sink into it
+SOLES = .35                            # m: the same for a floor under somebody's shoes
 CAMERA_ROOM = 1.3                      # m: nobody sits where a TV camera stands
 wrap = lambda a: (a + 180) % 360 - 180                                                       # noqa: E731
 
@@ -68,6 +69,13 @@ def across_floor(c, zoom, w, h):
     return (math.cos(b) - q * math.sin(b)).astype(np.float32)[:, None] / LIFE
 
 
+def _climb(c, zoom, w, h):
+    """How much higher a line of sight gets for every metre along the lens, for every row of a picture."""
+    q = (c['horizon'] - ((np.arange(h) + .5) * 1080. / w - 960.) / zoom[0] - zoom[2]) / c['lens']
+    b = math.radians(c.get('tilt', 0.))
+    return (math.sin(b) + q * math.cos(b)).astype(np.float32)[:, None]
+
+
 def _zoom(cam):
     return tuple(round(float(v), 4) for v in (cam.z, cam.cx, cam.cy))
 
@@ -82,7 +90,7 @@ def _print(*files):
 
 
 def room(c, zoom, size):
-    """(the empty chamber, how far across the floor every dot of it is) for one camera and framing."""
+    """(the empty chamber, how far across the floor every dot of it is, which bench's seat it shows) for one camera and framing."""
     key = hashlib.sha1(repr((sorted(c.items()), zoom, size, _print('commons_set.py', 'sets.py', 'places_chamber.py'))).encode()).hexdigest()[:20]
     if key in _ROOM:
         return _ROOM[key]
@@ -99,23 +107,28 @@ def room(c, zoom, size):
             try:
                 S.draw_parts(img, lens(c, zoom), CS.parts(), per_pixel=True)
                 z = S.ZBUF[0]
-                S.ZBUF[0] = np.full((size[1], size[0]), np.inf, np.float32)
-                S.draw_parts(Image.new('RGBA', size, (0, 0, 0, 0)), lens(c, zoom), CS.bench_rows(seats=True), per_pixel=True)
-                z = np.where(np.isfinite(S.ZBUF[0]) & (np.abs(z - S.ZBUF[0]) < .02), z + CUSHION * LIFE, z)      # the leather gives: whoever sits on it is not cut by its flat top
+                seat = np.zeros(z.shape, np.int8)                       # which bench's leather each dot shows: side * (row + 1), 0 none
+                for q in [(a, b) for a in (-1, 1) for b in range(5)]:
+                    S.ZBUF[0] = np.full((size[1], size[0]), np.inf, np.float32)
+                    S.draw_parts(Image.new('RGBA', size, (0, 0, 0, 0)), lens(c, zoom), CS.bench_rows({q}, seats=True), per_pixel=True)
+                    seat[np.isfinite(S.ZBUF[0]) & (np.abs(z - S.ZBUF[0]) < .02)] = q[0] * (q[1] + 1)
             finally:
                 S.ZBUF[0] = zb
         finally:
             CS.B.SS, body.SMOOTH[0] = was, soft
+        up = c['up'] * LIFE + z * _climb(c, zoom, *size)                # how high each dot is: the floor and the benches' steps give a little too, or they cut the soles off whoever stands on them (seen from above a shoe reaches below its own foot)
+        for y in [0.] + [CS.SPEC['step0'] + k * CS.SPEC['rise'] for k in range(5)]:
+            z = np.where(np.abs(up - y) < .004, z + SOLES * LIFE, z)
         rgb = Image.new('RGBA', size, (255, 255, 255, 255))
         rgb.alpha_composite(img)
         os.makedirs(os.path.dirname(fn), exist_ok=True)
         part = f'{fn}.{os.getpid()}.npz'
-        np.savez(part, rgb=np.asarray(rgb)[..., :3], z=(z * across_floor(c, zoom, *size)).astype(np.float32))
+        np.savez(part, rgb=np.asarray(rgb)[..., :3], z=(z * across_floor(c, zoom, *size)).astype(np.float32), seat=seat)
         os.replace(part, fn)
     d = np.load(fn)
     if len(_ROOM) > 1:
         _ROOM.clear()
-    _ROOM[key] = d['rgb'], d['z']
+    _ROOM[key] = d['rgb'], d['z'], d['seat']
     return _ROOM[key]
 
 
@@ -124,7 +137,7 @@ def chamber(p, img, cam, a, t):
     import cover
     c = a['piece'].view['camera']
     w, h = img.size
-    rgb, z = room(c, _zoom(cam.cam), (w, h))
+    rgb, z, _ = room(c, _zoom(cam.cam), (w, h))
     img.paste(Image.fromarray(rgb).convert(img.mode))
     zb = cover.depths_of(img)
     if zb is not None:
@@ -580,8 +593,9 @@ def cards(S, todo, zoom, size, told=None):
     return [_CARDS[n] for n in keys]
 
 
-def lay(img, who, d, c):
-    """A card laid on the picture: whatever is nearer stays in front of it, dot by dot, and it leaves its own distances."""
+def lay(img, who, d, c, own=None):
+    """A card laid on the picture: whatever is nearer stays in front of it, dot by dot, and it leaves its own distances. own: (the room's distances, where it shows the seat they sit on): the leather
+    gives under them, so their lap is never cut by its flat top."""
     import cover
     im, x, y, near, far = c
     h, w = im.shape[:2]
@@ -589,7 +603,8 @@ def lay(img, who, d, c):
     zb = cover.depths_of(img)
     if zb is not None:
         z = zb[y:y + h, x:x + w]
-        win = (al > 0) & (d + near <= z + cover.NEAR_TOL)
+        give = 0. if own is None else CUSHION * (own[1][y:y + h, x:x + w] & (np.abs(z - own[0][y:y + h, x:x + w]) < .01))
+        win = (al > 0) & (d + near <= z + cover.NEAR_TOL + give)
         z[win] = (d + far)[win]
         cover.shown(who, d, (x, y, x + w, y + h), z, win)
         al = al * win
@@ -616,11 +631,18 @@ def member(name):
 @kind('full benches', plan=True, band=True, still=False, told=told_apart, member=member)
 def benches(p, img, cam, a, t):
     told = (a.get('feed') or {}).get('crowd') or NOBODY
-    S = shot(a['piece'].view['camera'])
+    import cover
+    c = a['piece'].view['camera']
+    S, (_, z, seat) = shot(c), room(c, _zoom(cam.cam), img.size)
+    row = lambda p: p[0] * (p[1] + 1)                                    # noqa: E731
     todo = sorted(doing(S, told, t), key=lambda q: -q[0]['d'])
-    for (q, _), c in zip(todo, cards(S, todo, _zoom(cam.cam), img.size, told)):
-        if c is not None:
-            lay(img, q['who'], q['d'], c)
+    for (q, _), k in zip(todo, cards(S, todo, _zoom(cam.cam), img.size, told)):
+        if k is not None:
+            lay(img, q['who'], q['d'], k, None if 'bar' in q else (z, seat == row(q['p'])))
+    zb = cover.depths_of(img)
+    for x, d in [q for q in told['gone'] if not isinstance(q, str)] if zb is not None else ():
+        for p in {row(p) for p in seats() if math.hypot(p[2] / LIFE - x, p[4] / LIFE - d) < .2}:      # somebody of the shot sits here: they are drawn next, and the seat gives under them too
+            np.add(zb, CUSHION, out=zb, where=(seat == p) & (np.abs(zb - z) < .01))
 
 
 if __name__ == '__main__':
