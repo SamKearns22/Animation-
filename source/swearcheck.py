@@ -57,6 +57,17 @@ def hidden(w):
     return 1, max(2, i1)
 
 
+def starred(text):
+    """A subtitle with every swear in it starred in the middle (F**k you, f***ing): the caption itself does it, take or no take (rule 26)."""
+    def one(m):
+        w = m.group(0)
+        if '*' in w or not SWEAR.match(_bare(w) or '-'):
+            return w
+        a, b = hidden(w)
+        return w[:a] + '*' * (b - a) + w[b:]
+    return re.sub(r"[A-Za-z*]+", one, text) if text else text
+
+
 def swears_heard(film):
     """[(line, word, film start, film end)] for each swear heard in the film's takes (saved word times)."""
     import words
@@ -96,6 +107,8 @@ def faults(film, clean):
             out.append(f'SWEAR HEARD, NOT BLEEPED: line {ln.get("n", "?")} says "{w}" at {m0:.2f} s: no 1 kHz beep there '
                        f'(tone {share:.2f} of the sound); every swear gets a beep over its middle (rule 26)')
         written = re.findall(r"[A-Za-z*]+", ln.get('sub') or ln.get('text', ''))
+        if hasattr(film, 'FROM_PLAN'):                             # its captions star themselves (starred)
+            written = []
         if any(SWEAR.match(_bare(t) or '-') and '*' not in t for t in written):
             out.append(f'SWEAR WRITTEN OUT: line {ln.get("n", "?")} shows "{w}" in full in the subtitles; star its middle '
                        f'(w**k, f***ing)')

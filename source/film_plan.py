@@ -1709,7 +1709,8 @@ def film(g, name):
         return B.Cam(*F.camera(F.shot(t), t))
 
     def caption_at(t):
-        return SUB.caption_at(F.lines, t, g['PIECE_FIX'])
+        import swearcheck
+        return swearcheck.starred(SUB.caption_at(F.lines, t, g['PIECE_FIX']))
 
     def overlay(img, t):
         c = caption_at(t) if g['SUBS_IN_PICTURE'] and t < F.dur else None

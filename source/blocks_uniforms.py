@@ -578,9 +578,11 @@ def _polo(o, s, u, n):
         o.piece([(-.016, .425), (.016, .425), (.016, .312), (-.016, .312)], dk(top, .93), .8)
         for y in (.385, .345):
             o.ball(0, y, .0052, WHITE, .5)
-        o.piece([(.034, .345), (.096, .345), (.096, .306), (.034, .306)], WHITE, .8)
-        o.piece([(.034, .345), (.096, .345), (.096, .334), (.034, .334)], u['badge'], .5)
-        o.line([(.043, .320), (.087, .320)], 1.5, BLACK)
+        d = -1. if o.G.get('turned', 0) > 0 else 1.                    # turned in towards that side, the sleeve covers that breast: the badge is on the other one, whole
+        q = lambda *P: [(x * d, y) for x, y in P]                     # noqa: E731
+        o.piece(q((.034, .345), (.096, .345), (.096, .306), (.034, .306)), WHITE, .8)
+        o.piece(q((.034, .345), (.096, .345), (.096, .334), (.034, .334)), u['badge'], .5)
+        o.line(q((.043, .320), (.087, .320)), 1.5, BLACK)
     elif o.v == 'left':
         x = o.f(.335) - .070
         o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .314), (x - .020, .314)], WHITE, .8)
