@@ -29,7 +29,7 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 - **Seated:** the head never dips below its seated height on the way up or down. Standing up 1.1 s (feet back first, hips lift into the lean); sitting down 1.3 s (slows before the seat, settles); a plonk 0.55 s.
 
 ## 5. Hands and props
-- Every hand is a plain circle; grips are implied. The one finger gesture is pointing (Sam, 25 Dec: "learn to point (produce a pointing finger)"): `arms: R accuse` points at us, `arms: R point` at a thing beside or ahead; the kit draws the hand. Anything else: the whole arm or a prop.
+- Every hand is a plain circle; grips are implied. The one finger gesture is pointing, the same circle with one simple finger, never a drawn fist, thumb or nail (Sam, 25 Dec: "Our hands are circles but a point can produce one simple finger"): `arms: R accuse` points at us, `arms: R point` at a thing beside or ahead; the kit draws the hand. Anything else: the whole arm or a prop.
 - **Holding:** the upper arm hangs, the forearm comes forward. A thing shown to us across the palm (a phone screen, a badge) goes over the hand; a thing gripped with the fingers on our side (a glass, a handle, a fan of cards) has the hand over it. Never behind the head or back. One prop a hand, and the prop turns to suit the arm, never the wrist.
 - A hat or helmet is fitted to the head as drawn. Badges and bands are part of the garment, under the arms.
 

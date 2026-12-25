@@ -17,7 +17,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall
-    A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right, or a person
+    A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right (`faces left, turned in`: side on but turned a little towards us, standing), or a person
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
@@ -199,8 +199,14 @@ def parse(text):
                         mk['faces'] = v
                     elif k == 'up' and v:
                         mk['up'] = float(v)
+                    elif o == 'turned in':
+                        mk['turned'] = True
                     else:
-                        raise bad(f'"{o}" is not faces or up')
+                        raise bad(f'"{o}" is not faces, turned in or up')
+                if mk['faces']:
+                    mk.setdefault('turned', False)                    # a new way of facing is square again unless it says so
+                if mk.get('turned') and mk['faces'] in ('us', 'away'):
+                    raise bad('`turned in` goes with faces left, faces right or faces somebody: side on, turned a little towards us')
                 shot['marks'][who] = mk
             elif ch == 'rides':
                 shot['rides'][who] = (n, val)
@@ -745,7 +751,22 @@ class Film:
         return out
 
     def view_of(self, w, mk, s, t):
-        """Which drawing of him the camera sees: front, right, left or back."""
+        """Which drawing of him the camera sees: front, right, left or back. `turned in` is the front one, slid the way he faces (blocks_flat._inward; frame's f['turned'])."""
+        v = self.way_of(w, mk, s, t)
+        return 'front' if self.turned_in(w, mk, v, t) else v
+
+    def turned_in(self, w, mk, v, t):
+        """+1: turned a little towards us and facing the right of the picture, -1: the left, 0: square on."""
+        k = mk['move']
+        if not mk.get('turned') or v not in ('left', 'right') or k is not None and k['kind'] in WALK and k['t0'] - LEAD <= t < k['t1'] + .12:
+            return 0
+        a, b, _ = self.now(self.K[w]['sits'], t)
+        if a and a['h'] is not None or b and b['h'] is not None:
+            raise Bad(f'line {mk["n"]}: {w} is turned in and sat: that drawing is for people on their feet')
+        return 1 if v == 'right' else -1
+
+    def way_of(self, w, mk, s, t):
+        """The way he faces in the picture: front, right, left or back."""
         k, f = mk['move'], mk['faces']
         if k is not None and k['kind'] in WALK and t < k['t1'] + .12:
             h = PH.heading(k, float(np.clip(np.interp((t - k['t0']) * 24., np.arange(len(k['go'])), k['go']) / max(k['way'], 1e-6), 0, 1)))
@@ -873,7 +894,8 @@ class Film:
 
     def frame(self, s, w, mk, t, plain_=False):
         """(the frame of him, the drawing it is seen as, what is drawn behind him) at t. plain_: only how he stands (for somebody else's hand)."""
-        view, K, k = self.view_of(w, mk, s, t), self.K[w], mk['move']
+        way, K, k = self.way_of(w, mk, s, t), self.K[w], mk['move']
+        inn = self.turned_in(w, mk, way, t); view = 'front' if inn else way
         a, b, u = self.now(K['sits'], t)
         h = a['h'] if a else None
         rise = None
@@ -905,7 +927,9 @@ class Film:
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         for tries in range(4 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again
-            f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view]) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean)
+            f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean)
+            if inn:
+                f['turned'] = inn
             if reach:
                 f['placed'] = tuple(sd for sd, (_, far) in sorted(reach.items()) if far > .5)
             if not reach or tries == 3:
@@ -966,7 +990,7 @@ class Film:
                 if not any(sd in f.get('held', {}) for sd in 'LR') and all(arms.get(sd, [('hang', 1.)]) == [('hang', 1.)] for sd in 'LR'):
                     f.pop('arms', None)
             else:
-                d = _act(w, k['what'], view)
+                d = _act(w, k['what'], way)
                 i = min(int(round((t - k['t0']) * 24)), len(d['F']) - 1)
                 if d['view'] == 'front':
                     i = int(round((t - k['t0']) * 24)) % len(d['F'])
@@ -1081,7 +1105,8 @@ class Film:
 
     def eyes(self, s, w, mk, t, view):
         a, b, u = self.now(self.K[w]['looks'], t)
-        rest = mk['faces'] if mk['faces'] in self.cast else 'us'
+        way = self.way_of(w, mk, s, t); inn = self.turned_in(w, mk, way, t)
+        rest = mk['faces'] if mk['faces'] in self.cast else way if inn else 'us'            # (turned in, with nobody to look at, he looks the way he faces)
 
         def own():                                                                          # nothing written: whom he speaks to, or whoever speaks (playing.minds)
             p, q, r = self.now(self.minds[w], t)
@@ -1091,6 +1116,8 @@ class Film:
         v = np.array(one(a), float)
         if b:
             v = v + (np.array(one(b), float) - v) * u
+        if inn:                                                                             # the face has gone part of that way already: the eyes go the rest, or come back to us
+            v[0] = np.clip(v[0] - .5 * inn, -1, 1)
         turn = float(v[2])
         nod = -6. * float(v[1]) + 13. * (((a or {}).get('to') == 'reading') * (1 - u) + ((b or {}).get('to') == 'reading') * u)
         c, d, u = self.now(self.K[w]['turns'], t)
@@ -1272,7 +1299,7 @@ class Film:
                 if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6) is not s:
                     continue
                 mk = self.mark(w, k['t0'] + 1e-6)
-                a = _act(w, k['what'], self.view_of(w, mk, s, k['t0'] + 1e-6)) if mk else {}
+                a = _act(w, k['what'], self.way_of(w, mk, s, k['t0'] + 1e-6)) if mk else {}
                 x, d = self.seen(s['view'], mk['x'], mk['d']) if mk else (0., 0.)
                 if d < .4 or not (a.get('behind') or a.get('front')):
                     continue

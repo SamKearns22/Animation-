@@ -1,0 +1,570 @@
+{
+ "film": "turned-in-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-25",
+   "chat": "e1970b9f",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.35,
+   "src": "estimate",
+   "sid": "session_01J1JB7XyXabXWXJQBHb6m4X",
+   "effort": "high",
+   "steps": 42,
+   "hist_k": 302,
+   "kinds": {
+    "tool search": 32.3,
+    "whole-file .py read": 0.6,
+    "page.py": 1.0,
+    "renders": 5.7,
+    "pictures": 12.1,
+    "reading chat records": 0.7,
+    "reading guides": 1.3,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 37.3,
+    "start-up reading": 7.6,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 41,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 11,
+    "pictures": 25,
+    "other": 7
+   },
+   "split": {
+    "usd": 4.9556,
+    "total": 4.9556,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 43.1,
+     "carried history": 27.2,
+     "Claude's words": 22.4,
+     "start-up floor": 7.3
+    },
+    "origins": {
+     "result: tool search": 41.0,
+     "Claude's words": 35.8,
+     "result: pictures": 9.5,
+     "start-up floor": 7.3,
+     "result: other": 2.6,
+     "result: renders": 1.3,
+     "messages and reminders": 1.1,
+     "result: page.py": 1.0,
+     "result: whole-file .py read": 0.3
+    },
+    "named": {
+     "reading kit code": 36.1,
+     "writing code": 15.2,
+     "thinking": 14.3,
+     "looking at pictures": 9.5,
+     "start-up reading (rules, tools, first files)": 7.3,
+     "commands": 4.2,
+     "reading notes": 2.4,
+     "running checks and tools": 2.2,
+     "start-up and handover tools": 2.1,
+     "reading guides": 1.7,
+     "writing notes": 1.1,
+     "reading chat records": 0.8,
+     "renders": 0.8,
+     "messages to Sam": 0.7,
+     "the app's notices and reminders": 0.7,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 12,
+    "work_pct": 0.44,
+    "reads": [
+     [
+      "source/blocks_flat.py",
+      29.1,
+      0.4243
+     ],
+     [
+      "source/blocks_face.py",
+      8.2,
+      0.123
+     ],
+     [
+      "source/blocks_uniforms.py",
+      4.3,
+      0.0601
+     ],
+     [
+      "source/blocks_people.py",
+      3.7,
+      0.0545
+     ],
+     [
+      "source/blocks_side.py",
+      2.8,
+      0.0403
+     ],
+     [
+      "guides/satire.md",
+      2.0,
+      0.0315
+     ],
+     [
+      "guides/pose-kits.md",
+      2.0,
+      0.0315
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/queue-patriot-christmas-1.jpg",
+      1.6,
+      0.025
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0243
+     ],
+     [
+      "/tmp/ti/base.jpg",
+      1.6,
+      0.0234
+     ],
+     [
+      "notes/head-shake-job.md",
+      1.5,
+      0.0232
+     ],
+     [
+      "guides/figure-rig.md",
+      1.2,
+      0.0186
+     ],
+     [
+      "notes/turned-in-job.md",
+      1.1,
+      0.0173
+     ],
+     [
+      "story/christmas_preach-people.txt",
+      0.8,
+      0.0115
+     ],
+     [
+      "/home/user/Animation-/references/christmas-preach/queue-patriot-christmas-2.jpg",
+      0.2,
+      0.0027
+     ],
+     [
+      "/home/user/Animation-/references/faces/charles/06-turned-purewow.jpg",
+      0.2,
+      0.0027
+     ]
+    ],
+    "base_pct": 5.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "shared:film_plan.py": 4,
+     "film notes": 4,
+     "shared:blocks_face.py": 7,
+     "shared:blocks_flat.py": 12,
+     "other": 4,
+     "shared:blocks_body.py": 1,
+     "shared:blocks_side.py": 2,
+     "shared:blocks_poses.py": 1,
+     "shared:blocks_beard.py": 1,
+     "shared:kittests.py": 2,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/turned-in-job.md",
+      "cd /home/user/Animation-; git status | head -5; git branch -a | head; git remote",
+      "",
+      4329
+     ],
+     [
+      1,
+      "other",
+      "shared:film_plan.py",
+      "source/blocks_ source/film_plan.py guides/satire.md guides/pose-kits.md guides/f",
+      "cd /home/user/Animation-; git fetch origin claude/create-claude-md-oe8z4g 2>&1 |",
+      "",
+      1175
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/figure-rig.md notes/head-shake-job.md",
+      "cd /home/user/Animation-; cat guides/figure-rig.md notes/head-shake-job.md; ls r",
+      "",
+      9542
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 1,140p source/blocks_face.py",
+      "",
+      4582
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_side.py",
+      "cd /home/user/Animation-; sed -n 1,140p source/blocks_flat.py; sed -n 1,60p sour",
+      "",
+      7276
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "story/christmas_preach-people.txt story/christmas_preach-plan.txt",
+      "queue\\|shot 3\\|toy",
+      "",
+      3035
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      5128
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py source/blocks_people.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      6597
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; git log --oneline HEAD..origin/claude/dumbsday-v2-bear",
+      "",
+      6682
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 612,720p source/blocks_face.py; echo =======; s",
+      "",
+      8117
+     ],
+     [
+      18,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 936,1130p source/blocks_face.py # all",
+      "",
+      13300
+     ],
+     [
+      19,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1755,1990p source/blocks_flat.py # all",
+      "",
+      15127
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1995,2120p source/blocks_flat.py; sed -n 90,300",
+      "",
+      17212
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^class Sheet",
+      "",
+      2151
+     ],
+     [
+      22,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      14717
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "__main__",
+      "",
+      41
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 386,610p source/blocks_flat.py # all",
+      "",
+      11803
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 684,925p source/blocks_flat.py # all",
+      "",
+      15735
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1063,1400p source/blocks_flat.py # all",
+      "",
+      20894
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1400,1750p source/blocks_flat.py # all",
+      "",
+      24491
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms.py",
+      "^def \\|_on(\\|\\['sh'\\|hang\\|view'\\]",
+      "",
+      5221
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_uniforms.py",
+      "def body_ring",
+      "",
+      17168
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_beard.py source/blocks_side.py source/film_e",
+      "shake\\|_slid",
+      "",
+      15219
+     ],
+     [
+      35,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_beard.py",
+      "def \\|yaw",
+      "",
+      11784
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "\\",
+      "",
+      1116
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "__main__",
+      "",
+      44
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_shapes.py source/blocks_people.py source/blo",
+      "bun\\b\\|'bun'\\|pony",
+      "",
+      4304
+     ],
+     [
+      52,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py",
+      "'left'\\|'front'\\|\\bview\\b",
+      "",
+      20198
+     ],
+     [
+      54,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py source/film_plan.py source/*.py",
+      ")\nopen(p,'w').write(s)\np='source/blocks_face.py'; s=open(p).read()\nr(",
+      "",
+      19760
+     ],
+     [
+      55,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/physical.py source/blocks_poses.py",
+      "def key",
+      "",
+      13897
+     ],
+     [
+      57,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py story/christmas_preach-plan.txt",
+      "BASE\\|NAMES\\|def named",
+      "",
+      2145
+     ],
+     [
+      58,
+      "other",
+      "film notes",
+      "story/christmas_preach-plan.txt",
+      "front",
+      "",
+      1312
+     ],
+     [
+      60,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/christmas_preach.py",
+      "/tmp/ti/chk.png",
+      "",
+      3122
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "/home/user/Animation-/story/christmas_preach-plan.txt",
+      "cd /home/user/Animation-; cat > /tmp/ti/shop.py <<'E' import sys; sys.path.inser",
+      "",
+      377
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/film_plan.py source/*.py",
+      "def paint",
+      "",
+      6525
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      ")]\n    with mp.get_context(",
+      "",
+      299
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/CATALOGUE* notes/*.md guides/film-quality-rules.md",
+      "hree-quarter",
+      "",
+      4576
+     ],
+     [
+      75,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/blocks_flat.py guides/kit-catalogue.md source/blocks_f",
+      ",",
+      "",
+      558
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "front",
+      "",
+      560
+     ],
+     [
+      78,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py notes/learn/turned-in/turned-in.jpg",
+      "cd /home/user/Animation-; sed -i \"s/ws=\\['F'.*/ws=['patriot','harry','thor','bur",
+      "",
+      87
+     ],
+     [
+      81,
+      "other",
+      "shared:handover.py",
+      "notes/turned-in-job.md source/handover.py",
+      "s cape, three politicians. Not tried: children, held things, skirts.\\n  - `kitte",
+      "",
+      487
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}

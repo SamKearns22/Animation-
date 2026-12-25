@@ -11,6 +11,7 @@ blocks_body is never drawn: it only says how long the bones are, when things mov
   chair(sheet, **seat_of(G)) .... a flat chair, side or front, under whoever sits in drawing G
   G['seam'] ............ after person(): where each hanging sleeve's inner line stopped (share of the upper arm) and how far it bends out
   proportions(who) ..... height in heads, trunk, legs, shoulders and any fault against the size Sam picked (note 5: no puppets)
+  frame['turned'] = 1 | -1 . turned a little towards us, facing the right or the left of the picture (_inward; in a plan: `faces left, turned in`): the front drawing slid the way he faces, flat; standing only
   Clothes, each with its own front, side and back: suit (_side_suit, _collar), school robe (_robe), Thor's armour and cape (_side_armour, _cape), The Patriot's
   jacket (_side_bomber, _stand, _badge, _cargo). Robes and capes hang from _skirt and trail by 'sway' (_sway); long hair lies over the arms (_hair_over).
 
@@ -114,7 +115,8 @@ def _tilt(R, side):
 
 def flat(who, f, p):
     v = p['view']
-    T = B.Ry(p['turn'])
+    inn = float(np.sign(f.get('turned', 0))) if v == 'front' else 0.      # turned a little towards us: +1 he faces the right of the picture, -1 the left
+    T = B.Ry(p['turn'] + inn * INWARD)
     F2 = dict(f, R=np.einsum('ij,njk->nik', T, f['R']), root=T @ (np.asarray(f['root'], float) - p['pivot']) * [1, 1, 1] + p['pivot'])
     J = B.joints(who, F2)
     st = J['s'].get('stoop')
@@ -133,7 +135,7 @@ def flat(who, f, p):
     tip = 0. if side else f.get('tip', TIP)                          # f['tip']: someone sat facing us is seen from a little higher, so that his lap shows (blocks_crowd.seats)
     z0 = J['P'][2]
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
-    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None)      # act: off his seat, down on the floor or climbing (blocks_acts)
+    G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None, turned=inn)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
@@ -153,13 +155,19 @@ def flat(who, f, p):
             G['sh' + sd] = sh[0] + [np.clip((J['sh' + sd][0] - sh[0][0]) * .8, -.07, .07), np.clip(lift, -.02, .09)]
             G['hip' + sd] = pt(J['P']) + [np.clip((J['hip' + sd][0] - J['P'][0]) * .6, -.03, .03), 0]
         else:
-            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k + [0, np.clip(lift, -.045, .09)]
-            G['hip' + sd] = pt(J['P']) + [o * sg * s['hipx'] * k, 0]
+            q = 1. if not inn else SHOULDERS[0 if o * sg * inn < 0 else 1]       # turned in, both shoulders and both hips come nearer the middle
+            G['sh' + sd] = sh[0] + sh[1] * o * sg * s['shx'] * s['wide'] * k * q + [0, np.clip(lift, -.045, .09)]
+            G['hip' + sd] = pt(J['P']) + [o * sg * s['hipx'] * k * (HIPS if inn else 1.), 0]
         for a, b, c, L1, L2, e in (('sh', 'el', 'wr', s['uarm'], s['farm'], 0), ('hip', 'kn', 'an', s['thigh'], s['shin'], 1)):
             G[b + sd], G[c + sd] = _limb(G, sd, a, b, c, L1 * k, L2 * k, e)
         an, h, bl = pt(J['an' + sd]), pt(J['heel' + sd]), pt(J['ball' + sd])
         G['an' + sd], G['heel' + sd], G['ball' + sd] = an, h, bl
-        if not side:
+        if inn:                                                      # a hanging arm hangs: seen partly from the side it would point ahead of him; one that is raised or points stays where it was put
+            A, L = G['sh' + sd], (s['uarm'] + s['farm']) * k
+            q = 1 - HANGS * float(np.clip(((A - G['wr' + sd])[1] / L - .55) / .3, 0, 1))
+            for j in ('el', 'wr'):
+                G[j + sd] = np.array([A[0] + (G[j + sd][0] - A[0]) * (q if (G[j + sd][0] - A[0]) * inn > 0 else 1.), G[j + sd][1]])
+        elif not side:
             _flow(G, sd)
         w, e = G['wr' + sd], G['el' + sd]
         G['hand' + sd] = w + B.unit(w - e) * B.hand_r(s) * k * .72
@@ -349,8 +357,28 @@ def body(G, pts):
     out = []
     for x, y in np.asarray(pts, float):
         p, ax, up = _on(G, y)
-        out.append(p + ax * x * G['k'])
+        out.append(p + ax * (_inward(G, x, y) if G.get('turned') else x) * G['k'])
     return np.array(out)
+
+
+# Turned a little towards us (Sam, 25 Dec, the shop queue: "everyone turned slightly inwards"). A fourth FLAT drawing, made from the front one: everything drawn on the body slides across it the way he
+# faces, most in the middle and nothing at the edges, and the body is a little narrower. No solid is turned and nothing is shaded. Every garment is laid by body(), so every garment has it.
+INWARD = 38.                                                    # how far round the limbs hang and the feet point, degrees
+NARROW, ACROSS = .86, .34                                       # how wide the body is beside the front one; how far its middle line goes, share of the half width there
+HANGS = .55                                                     # how much of a hanging arm's reach ahead of him is taken back
+SHOULDERS, HIPS = (.80, .84), .62                               # the near and the far shoulder's distance from the spine, and the hips', beside the front drawing's
+
+
+def _inward(G, x, y, h=None):
+    """Where a point of the front drawing (x across, y up; metres of a size-1 body) is when he is turned in."""
+    if 'half' not in G:
+        ys = np.linspace(-.12, .43, 23)
+        n = _neck_w(G) * 1.18
+        G['half'] = np.r_[ys, .475, .505, .60], np.r_[[_w(G, q)[0] for q in ys], (_w(G, .43)[0] + 2 * n) / 3, n, n]
+    h, d = h or float(np.interp(max(y, .0), *G['half'])), G['turned']
+    u = x * d / h                                                 # + the way he faces
+    c = min(1., max(-1., u))
+    return d * h * (NARROW * u + ACROSS * (1 - c * c))
 
 
 # ------------------------------------------------------------------------------------------------ the page
@@ -1152,12 +1180,19 @@ def _skirt(G):
         out['far'] = out['far'] if cape or c0[1] - y1 > .10 * k else None
     if not cape:
         n = _neck_w(G)
+        turn_ = lambda P: P                                          # noqa: E731
+        if G.get('turned'):                                          # turned in, the skirts slide the way he faces as the body does; what body() laid has done so already
+            wide = lambda y: G['half'][1][int(np.argmin(abs(G['half'][0])))] + (hx - w) * float(np.clip((c0[1] - y) / (c0[1] - yh), 0, 1))      # noqa: E731
+            turn_ = lambda P: np.array([[c0[0] + _inward(G, (x - c0[0]) / k, -.03, wide(y)) * k, y] if y <= c0[1] + 1e-6 else [x, y] for x, y in P])      # noqa: E731
         for sd, sg in (('a', 1), ('b', -1)):
             gp = s.get('gape', 0.)                                 # a coat worn less open: its fronts this much nearer the middle
             xi = max(n + .066, .105) + .055 * sat - gp
             inn = pushed(sg, np.vstack([side(sg, n + .070 - gp, xi)]), -.02)
             up_ = body(G, np.array([(sg * (n + .030), .520), (sg * (n + .040), .47), (sg * (n + .056 - gp * .8), .38), (sg * (n + .066 - gp), .22), (sg * (n + .070 - gp), .08)]))
-            out[sd] = (np.vstack([_curve(up_, False), inn]), e[sg])
+            out[sd] = (np.vstack([_curve(up_, False), turn_(inn)]), turn_(e[sg]))
+        if G.get('turned') and out['far'] is not None:
+            a, b = turn_(e[1]), turn_(e[-1])
+            out['far'] = np.vstack([a + lift, hem(a[-1] + lift, b[-1] + lift, .010), (b + lift)[::-1]])
     return out
 
 
@@ -1810,10 +1845,10 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, G['turned'], lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, G['turned'], scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
@@ -1821,7 +1856,7 @@ def _head(S, G):
         why = 'facing' if facing else SD.can(F)
         if why and not facing:
             SD.say(s['face'], why)
-        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
+        make = lambda scale: BF.Draw(F, 0, 0, 0, ex, scale, None, 0, None, R=R_, hang=hang, line=S.lw, snap=(float(px[0]), float(px[1])), neck=Q, slide=nod * (1 if abs(wrap(yaw)) < 45 else -1), shake=shake, turned=G['turned']) if why else SD.Draw(F, float(np.sign(wrap(yaw))), roll, ex, scale, S.lw, (float(px[0]), float(px[1])), -lean, Q[-1].mean(0)[:2])      # from the side: a flat drawing of its own (Sam, 24 Dec), nothing turned
         d = make(scale)
         q_ = [float(px[i]) + (d.box[n] - 130 * (i == 1)) * scale for n, i in enumerate((0, 1, 0, 1))]
         if HEADS is None and scale > 1 and (q_[0] > S.W or q_[1] > S.H or q_[2] < 0 or q_[3] < 0):
@@ -1863,6 +1898,10 @@ def _head(S, G):
         if small > 1:
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
+    if G['turned'] and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
+        ink, nk_ = np.array(INK, float), np.array(F.P['col']['shade'], float) - np.array(INK, float)
+        w_ = np.clip(1.15 - ((im[..., :3].astype(float) - ink) @ nk_) / (nk_ @ nk_), 0, 1)
+        head = np.where(head & (fore == 0), np.where(w_ > .35, w_, 0.), head.astype(float))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
         im = _bald_nape(S, F, im, N, d.box, scale, roll, float(np.sign(wrap(yaw))))
     elif v == 'back' and not F.P.get('hair') and str(s['face']).startswith('made-'):            # (The Patriot keeps the back of the head Sam passed) a bald head from behind is one skin with its nape
@@ -1989,6 +2028,12 @@ def arms_behind(G):
     """Which arms are drawn behind the body, front on or from behind."""
     if G['side']:
         return []
+    if G.get('turned'):                                            # turned in, the far arm is behind him unless it comes round in front
+        sd = 'L' if G['turned'] > 0 else 'R'
+        c = _on(G, .25)[0][0]
+        if G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap', 'pocket', 'behind'):
+            return []
+        return [sd] if (G['hand' + sd][0] - c) * G['turned'] > .06 * G['k'] and G['hand' + sd][1] < G['sh' + sd][1] - .25 * G['k'] else []
     if 'sides' in G:                                               # settled over the whole move (_sides)
         return [sd for sd in 'LR' if G['sides'][sd]]
     across = lambda sd: abs((G['hand' + sd] - _on(G, .15)[0]) @ _on(G, .15)[1]) < (_w(G, .10)[0] - .03) * G['k']      # in front of his chest, so hidden from behind
