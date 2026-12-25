@@ -22,6 +22,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
     A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
+                                                      `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on
@@ -528,6 +529,8 @@ class Film:
                 if m2 and m2.group(1) not in self.cast:
                     raise Bad(f'nobody called "{m2.group(1)}"')
                 k['at'] = ('hand', m2.group(1), m2.group(2)) if m2 else None if what == 'rest' else ('to', float(m.group(1)), float(m.group(2)), float(m.group(3) or .12)) if m else on if what.startswith('on ') else 0
+                if k['at'] and k['at'][:2] == ('on', 'rail') and w in s['rides'] and 'rail' in self.bed(s, s['rides'][w][1], s['t0']).kind:
+                    k['at'] = ('rail', k['at'][2] if len(k['at']) > 2 else .40)                 # his own boat's rail, that far ahead of him: it goes up and down with her, and so does the hand
                 if k['at'] == 0:
                     raise Bad('a hand goes `on THING`, `on PERSON`, `in PERSON\'s L`, `to X Y` or to `rest`')
                 if k['at'] and k['at'][0] == 'on' and k['at'][1] not in self.cast and not self.thing(s['view'], k['at'][1]):
@@ -789,6 +792,15 @@ class Film:
             ox, od = self.seen(s['view'], o['x'], o['d'])
             q, qd = min(((G['sh' + j], od - flatsolid.zs(G, j)[0]) for j in 'LR'), key=lambda j: math.hypot(ox + j[0][0] - x, j[1] - d))      # the shoulder on his side, also in depth: aimed at the
             tx, ty, td, over = ox + q[0], o['up'] + q[1] + .05 * P.tall(to[1]) / 1.75 + .7 * r, qd, 0.                                                                       # middle of them, his forearm went 11 cm into their back
+        elif to[0] == 'rail':                                                                # the near rail of the boat he is aboard, as she pitches now (a hand at a fixed height left it at every wave: The Patriots 2, animatic 3)
+            p = self.bed(s, s['rides'][w][1], t)
+            px = mk['x'] + dict(right=1., left=-1.).get(view, out) * to[1]
+            ry, pd = p.kind['rail'](p, px, t)
+            if abs(self.level(s['view'])[1].get('facing', 0.)) < 1.:                            # that far ahead of him as the picture has it, however much further off the rail is than he
+                px = float(np.interp(cam.p(x, d, 0.)[0] + (px - mk['x']) * cam.ppm(d), *zip(*((cam.p(self.seen(s['view'], q, pd)[0], pd, 0.)[0], q) for q in (px - 9., px + 9.)))))
+                ry, pd = p.kind['rail'](p, px, t)
+            tx, td = self.seen(s['view'], px, pd)
+            ty = ry + .35 * r
         elif to[0] == 'at':                                                                  # a place on the plan (physical.py): the hand comes to it, whichever camera sees it
             tx, td = self.seen(s['view'], to[1], to[2])
             ty = to[3] + PH.FOOT.get(to[4], .035)
@@ -807,7 +819,7 @@ class Film:
         X, Y = cam.p(tx, td, ty)
         X0, Y0 = cam.foot(x, d, mk['up'], self.hang(w, t))
         k = cam.ppm(d, mk['up'])
-        z = float(np.clip(d - td, -.05, .30)) + over
+        z = float(np.clip(d - td, -.05, .30)) + over if to[0] != 'rail' else .12              # the rail is drawn in front of him; his arm goes no further out than for a place beside him
         if view == 'front' and to[0] == 'on' and to[1] not in self.cast:                     # a desk between him and the lens shows lower down the picture than it is: the arm keeps its real length, elbow bent, never pulled straight (24 Dec)
             tall, h = P.tall(w), (self.now(self.K[w]['sits'], t)[0] or {}).get('h')
             sh = .82 * tall - (0. if h is None else .50 * tall - h - .03)
@@ -1009,6 +1021,8 @@ class Film:
                 K.append(dict(sides={sd: [(to, 1.)]}, t0=at, t1=at))
             was = k['held']
         K += [dict(k, sides=k['arms']) for k in self.K[w]['arms']]
+        for k in self.K[w]['topples']:                                                       # going over, the arm on the high side is flung out to that side, unless the plan has it somewhere: left at rest it hung stiff
+            K.append(dict(sides={'L' if k['way'] < 0 else 'R': [('shrug', 1.)]}, t0=k['t0'] - .1, t1=k['t0'] + .3))      # across his chest like a loose piece, through the desk (The Patriots 2, animatic 3)
         for sd in 'LR':
             for k in self.K[w]['hand ' + sd]:
                 if k['at'] is not None and k['at'][0] != 'held' and not k.get('straight'):
@@ -1490,12 +1504,19 @@ class Film:
                     s = self.shot(k['t1'] + 1e-6)
                     if not k['at'] or w not in s['people']:
                         continue
-                    t = k['t1'] + 1e-4
-                    mk = self.mark(w, t)
-                    f, view, _ = self.frame(s, w, mk, t)
-                    G = P.laid(w, f, view)
-                    want = self.spot(s, w, mk, sd, k['at'], t, view)[:2]
-                    off = float(np.hypot(*(G['hand' + sd] - want)))
+                    if k['at'][0] == 'hand':                                                 # hand in hand is held for as long as the plan says, not only taken: two boats heaved apart and the hands came loose for two seconds (The Patriots 2, animatic 3)
+                        end = min([q['t0'] for q in self.K[w]['hand ' + sd] if q['t0'] > k['t1']] + [s['t1'] - .02])
+                        ts = np.arange(k['t1'] + 1e-4, max(end, k['t1'] + .01), .25)
+                    else:
+                        ts = [k['t1'] + 1e-4]
+                    off, t = 0., ts[0]
+                    for t_ in ts:
+                        mk = self.mark(w, t_)
+                        f, view, _ = self.frame(s, w, mk, t_)
+                        G = P.laid(w, f, view)
+                        miss = float(np.hypot(*(G['hand' + sd] - self.spot(s, w, mk, sd, k['at'], t_, view)[:2])))
+                        if miss > off:
+                            off, t = miss, t_
                     if off > .03:
                         out.append(f'line {k["n"]}: {w}\'s {dict(L="left", R="right")[sd]} hand cannot get {k["what"]}: {off * 100:.0f} cm short at {t:.2f} s (stand nearer, or use the other hand)')
         return out

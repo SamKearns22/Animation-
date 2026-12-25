@@ -75,10 +75,10 @@ crewa rides: the lifeboat
 crewb rides: the lifeboat
 crewc rides: the lifeboat
 crewd rides: the lifeboat
-crewa hand R: to 0.42 1.0
-crewb hand R: to 0.36 1.27
+crewa hand R: on the rail 0.42
+crewb hand R: on the rail 0.36
 crewc arms: hang
-crewd hand R: to 0.42 1.16
+crewd hand R: on the rail 0.42
 crewa face: pleading big
 crewb face: irritated big
 crewc face: sad big
@@ -93,9 +93,9 @@ crewb rides: the lifeboat
 crewc rides: the lifeboat
 crewd rides: the lifeboat
 crewa arms: R eyes from "and" +.1 fast | hang from "and" +.9
-crewa hand R: to 0.42 1.2 | rest from "and" fast | to 0.42 1.2 from "your" +.3
-crewd hand R: to 0.42 1.16 | to 0.52 1.42 from "require" -.2 fast
-crewb hand R: to 0.36 1.27
+crewa hand R: on the rail 0.42 | rest from "and" fast | on the rail 0.42 from "your" +.3
+crewd hand R: on the rail 0.40 | on the rail 0.52 from "require" -.2 fast
+crewb hand R: on the rail 0.36
 crewc arms: hang
 crewc nods: at "require"
 crewb looks: right | crewd from "require" +.2
@@ -116,10 +116,10 @@ crewb rides: the lifeboat
 crewd rides: the lifeboat
 dine: at -2.75 8.72, faces us
 dinf: at -1.9 8.72, faces us
-dind: at -0.94 8.72, up 0.13, faces right
-dinc: at -0.25 8.72, faces us
-dina: at 0.55 8.72, faces us
-boy: at 1.15 8.72, faces us
+dind: at -0.94 8.72, up 0.19, faces right
+dinc: at -0.05 8.72, faces us
+dina: at 0.63 8.72, faces us
+boy: at 1.2 8.72, faces us
 dinh: at 1.85 8.72, faces us
 dinb: at 2.65 8.72, faces us
 ding: at -1.94 7.28, faces right
@@ -154,7 +154,8 @@ crewb looks: dind
 crewd face: pleading big | sincere big from "rescue"
 crewd looks: dina | dine from "people" | dina from "rescue"
 crewb hand R: rest
-crewb hand L: to -0.38 0.86 from "so-called" over .8
+crewb hand L: to -0.36 0.72 from "so-called" over .8
+crewb leans: 0 | 26 from "so-called" over .8
 dind sits: 0.46 | stands from "so-called"
 dind hand R: in crewb's L from "you go" +.2 over .6
 dind looks: down | crewb from "consider"

@@ -15,6 +15,16 @@
 - **For Claude:** at most 3 drawing helpers at once and one heavy job at a time (2 to 3.5 GB each; more were killed). Stop a job by its number, never by a word in its name (that stopped my own shell). A setting (hands, arms, looks) carries on into the next shot until it is reset there. Kittest knee_one_shape fails on the main line too (Kemi's knee in the 3D sitting body, not used here): not this film's. If usage runs out it comes back at 4:01am UK time: carry on.
 - **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted).
 
+## Animatic 3: what was found, and how each was mended (chat 5, 25 Dec: the last round; my own look, the clipping check, critique round 3, a stranger's look)
+| shot | found | state |
+|---|---|---|
+| dinghy | the clasped hands come apart for some 2 s (18 cm at 23 s): two boats heave on their own (seen before: the hand-taking) | mended: he leans down to her, she stands 6 cm higher, both boats lie calmer. Why the first mend failed: the plan's check looked only at the moment a hand is taken. In the tool now: film_plan's faults follow a held hand till it lets go |
+| dinghy | getting up, she goes through the grey-bearded man beside her (up to 21 cm) | mended: he sits 20 cm further along |
+| crew, boat | hands leave the rail as the boat pitches (seen before in animatic 2: hands beside the rail) | mended in the tool: `hand R: on the rail .42` (film_plan, places_sea): the hand goes with the rail. The first mend was a fixed height |
+| screen | as he falls off the chair his free arm hangs stiff across his chest like a loose piece, and through the desk | mended in the tool: whoever topples flings out the arm on the high side (film_plan.arms) |
+| doors | arms and hands 3 to 5 cm into the door leaves | the doorway is 14 cm wider (1.98 m, as in a real hospital); what is left is in Exceptions |
+| not faults (my judgement, critique round 3: 24 lines, 4 of them real and above) | seated on the chair (the thigh lies on the seat); night blue (decided: a dark room); arms over the chest (house style); cans plain on purpose; typing hands lift between jabs; the side wall and the back wall are different walls; crossed eyes and the hand on his chest are there at full size; the can falls off the far edge of the desk; two of the four crew in the dinghy shot; spray; passengers' legs behind the tube; twelve aboard; blanket over his legs; leads to a monitor out of the picture; the ambulance's yellow outside seen as a cut-away; its word cut as the camera goes in; staff looking at whoever speaks; the nurses push from behind; wall unit; heads bob as they walk out | left |
+
 ## Animatic 2: what was found, and how each was mended (chat 4, 25 Dec: the clipping check, my own look, a stranger's look and critique round 2)
 | shot | found | state |
 |---|---|---|
