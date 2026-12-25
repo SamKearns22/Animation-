@@ -992,7 +992,7 @@ class Film:
             f['R'][B_.B['head']] = B_.Ry(-90. if view == 'right' else 90.) @ f['R'][B_.B['head']]
             f['head_in'] = 1
         ex, talk = f['ex'], act.lips(t)[1]
-        mood = self.feeling(w, t)
+        mood = act.acted(self.feeling(w, t), t)
         ex['jaw'] = ex.get('jaw', 0.) * mood.pop('voice', 1.)
         teeth = mood.get('clench', 0.) > .5                                                  # said through shut teeth: the lips stay drawn back from them
         for q, v in mood.items():                                              # the feeling's own mouth gives way to the words and comes back after them
