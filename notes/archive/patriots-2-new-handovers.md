@@ -1,0 +1,14 @@
+# Old handovers of patriots-2-new
+
+## Until the end of chat 3: where things stood (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 104 and 3 (clothes, props and places beside real photos), 96 (everybody acts), 102 (moves worked out in metres)
+- **Chat count: chat 2 of 8. Animatic rounds used: 0 of 3.**
+- **Done (chat 1, 24 Dec):** the brief, the beat sheet (notes/patriots-2-new-beats.md), what he says on every take, 16 reference photos, the kit list, the build plan below, and ALL 22 PEOPLE with their uniforms (source/blocks_uniforms.py; looked at front, side and back; the sheet: `python3 source/blocks_people.py sheet patriots-2-new OUT.jpg`, about a minute). The doctor has brown curls and no glasses: with a side parting and glasses he looked like Starmer.
+- **Done (chat 2, 25 Dec):** ALL THE PLACES (story/patriots-2-new-places.txt: boxroom, ambulance, corridor, bay, sea, rescue), looked at small and close with the people in them; the oxygen mask and leads; new plan words `rides:`, `rolls:`, `changes:`. Marks that worked: "Working marks" under the Build plan. engine-proof still draws exactly as before.
+- **Next:** (Build, Opus, high) chat 3: the topple and the rolling can ("Build plan" 3), then the plan, the sounds and animatic 1 (4, 5) if there is room; chat 4: the rest of that and its critique; chats 5-6: animatics 2 and 3 with their critiques; chat 7: the final; chat 8 in hand.
+- **Needs Sam:** nothing, and never ask before the final
+- **Read:** guides/job-packs.md "Build"; guides/satire.md "The look"; here: Sam's order, What he says on the recordings, Decisions, Build plan, Notes; notes/patriots-2-new-beats.md.
+- **Lost / Added:** for the final message: Lost the script's title card (his newer rule); Added nothing yet.
+- **Open rule requests:** none
+- **For Claude:** places_boxroom.py, places_medical.py, places_sea.py (their MAPs); source/patriots_2_new.py (made by film_plan.py new); film_plan.py (paint, extra), blocks_people.py `_dressed`, places_furniture.py `Fr` and `piece`, blocks_dd_b.py `On`, blocks_chamber.py. If usage runs out it comes back at 4:01am UK time: carry on.
+

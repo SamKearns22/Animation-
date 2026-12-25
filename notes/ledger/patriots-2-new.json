@@ -2658,5 +2658,123 @@
    "notes_auto": 0
   }
  ],
- "checks": {}
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-12-25",
+    "hunt": 1,
+    "faults": 24,
+    "cant_tell": 1,
+    "open": [
+     "15 M2: crew never reach down; no hands meet",
+     "7,15,24-25 P7: dinghy people stand posed in a row, not seated, cold or tired",
+     "6,20-23 P7: crew have no feet or deck, look perched on the hull",
+     "6,20-23 P2: identical pointing arms, blank faces, no concern",
+     "6,20-23 P5: arms start at collar, pasted over lifejackets",
+     "6,20-23,25 O6: spray reads as pebbles; black wave line reads as cable",
+     "5 A2: boat sits level, not skimming; no flags or lettering; detached mast",
+     "1-2,4,19 S1: hard black wedges swallow room and legs; bed is a blob",
+     "3 P1: ball hands hover over keys; no jabbing",
+     "1-4,8,14 S6: trays, window, chair not consistent between views",
+     "8,14 P3: akimbo arms look detached, rubbery",
+     "14 M3: badge slides down arm, poppy vanishes; crossed eyes, clutch, rolling can unreadable",
+     "9,11,13,26,30,32 P6: stray pink ball beside patient, even when alone",
+     "9,11,13,26,30,32 O2: legs lie on top of blanket; black lump at foot",
+     "9,11,13,26,30,32 O5: heart electrodes stuck on jacket",
+     "9,16 O1: \"AMBULANCE\" chopped",
+     "9,16,26 S3: ambulance reads as kitchen",
+     "9,16,26 P2: paramedic folds arms, not tending; eye roll unreadable",
+     "10,17,27-29 P1: nobody pushes the trolley",
+     "10,17,27-29 A2: swing doors vanish; trolley is a wheelless block",
+     "17,28 P10: woman paramedic walks through door jamb/wall",
+     "18 M1: no nodding or chatting; staff slide off one by one behind a grey post",
+     "11,13 S6: drip stand and sockets appear only when alone",
+     "5,7 S8: flat grey sky and sea dominate; people tiny",
+     "16,18 P12: mouth frames labelled by speaker"
+    ]
+   }
+  ],
+  "lines": {
+   "M2": {
+    "faults": 1,
+    "false": 0
+   },
+   "P7": {
+    "faults": 2,
+    "false": 0
+   },
+   "P2": {
+    "faults": 2,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "O6": {
+    "faults": 1,
+    "false": 0
+   },
+   "A2": {
+    "faults": 2,
+    "false": 0
+   },
+   "S1": {
+    "faults": 1,
+    "false": 0
+   },
+   "P1": {
+    "faults": 2,
+    "false": 0
+   },
+   "S6": {
+    "faults": 2,
+    "false": 0
+   },
+   "P3": {
+    "faults": 1,
+    "false": 0
+   },
+   "M3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "O2": {
+    "faults": 1,
+    "false": 0
+   },
+   "O5": {
+    "faults": 1,
+    "false": 0
+   },
+   "O1": {
+    "faults": 1,
+    "false": 0
+   },
+   "S3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P10": {
+    "faults": 1,
+    "false": 0
+   },
+   "M1": {
+    "faults": 1,
+    "false": 0
+   },
+   "S8": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }

@@ -1,0 +1,76 @@
+== critique, round 1 pass 2 (2026-12-25): 24 fault(s), 1 can't tell
+-- look.md --
+1: Dark blue room, hooded masked figure sits at desk with screen, window, sofa.
+2: Closer: hooded figure types at screen, cans, trays; dark diagonal wedges cover room.
+3: Desk close-up: sleeve, round mitten hands, keyboard, cans, food tray, lit screen.
+4: Hooded figure in profile on chair, arm badge, staring calmly at unseen screen.
+5: Orange and navy lifeboat on grey sea, four crew in yellow along rail.
+6: Four lifeboat crew, white helmets, yellow jackets, reaching arms out over rail.
+7: Lifeboat behind grey dinghy packed with people in orange lifejackets; crew stand watching.
+8: Masked hooded man faces us, typing; poppy, arm badges "PP", cans, door, picture.
+9: "AMBULANCE" (A cut off); masked patient on stretcher, two green paramedics, one arms folded.
+10: "A&E" sign; paramedics and nurses walk patient on trolley through doorway down corridor.
+11: Ward with blue curtain; patient on trolley, medical staff gathered around, looking.
+12: Close-up: curly-haired medic with stethoscope, two nurses looking sideways, patient's blanket.
+13: Masked patient alone on trolley in ward, blue curtain, nobody attending.
+14: Masked man types, then tips sideways and falls out of view; empty room remains.
+15: Push in on lifeboat and dinghy; people in lifejackets sit still, crew gesture.
+16: "AMBULANCE"; zoom into stretcher patient and two paramedics, patient pushed partly out of frame.
+17: "A&E" doors open; staff wheel patient toward us, camera closing on them.
+18: Medics lean in close-up, then walk off sideways one by one; tissue boxes.
+19: Dark room, hooded figure at desk, seen through dark diagonal wedges.
+20: Lifeboat crew woman, white helmet, arm outstretched; second crew member cut off above.
+21: Bearded crewman in white helmet, red lifejacket, reaching out over rail.
+22: Crew woman reaching forward at rail; another crew member cut off at right edge.
+23: Dark-skinned crew member, white helmet, arm stretched across, cut off at left.
+24: Two crew standing on lifeboat above seated people in orange lifejackets.
+25: Dinghy of people in lifejackets, seated or floating-legged, beside lifeboat; crew heads cropped.
+26: Masked patient with oxygen mask, wires; woman paramedic, bearded paramedic arms folded, glancing.
+27: "PP"; masked patient on trolley upright, bearded paramedic walking, poppy on patient's chest.
+28: Woman paramedic and blue-uniformed nurse walking through doorway, looking sideways, one foot raised.
+29: "PP"; bearded paramedic walks by door frame, redhead nurse behind, yellow bin.
+30: Patient on trolley, five staff behind, woman paramedic talking, others glancing aside.
+31: Bearded paramedic in profile, standing sideways, hand forward near blanket edge.
+32: Masked patient reclined on trolley, oxygen mask, wires, blue curtain, tissue boxes, unattended.
+-- result.md --
+## Faults
+FAULT M2 [15]: crew never reach down; no hands meet
+FAULT P7 [7, 15, 24, 25]: dinghy people stand posed in a row, not seated, cold or tired
+FAULT P7 [6, 20-23]: crew have no feet or deck, look perched on the hull
+FAULT P2 [6, 20-23]: identical pointing arms, blank faces, no concern
+FAULT P5 [6, 20-23]: arms start at collar, pasted over lifejackets
+FAULT O6 [6, 20-23, 25]: spray reads as pebbles; black wave line reads as cable
+FAULT A2 [5]: boat sits level, not skimming; no flags or lettering; detached mast
+FAULT S1 [1, 2, 4, 19]: hard black wedges swallow room and legs; bed is a blob
+FAULT P1 [3]: ball hands hover over keys; no jabbing
+FAULT S6 [1-4, 8, 14]: trays, window, chair not consistent between views
+FAULT P3 [8, 14]: akimbo arms look detached, rubbery
+FAULT M3 [14]: badge slides down arm, poppy vanishes; crossed eyes, clutch, rolling can unreadable
+FAULT P6 [9, 11, 13, 26, 30, 32]: stray pink ball beside patient, even when alone
+FAULT O2 [9, 11, 13, 26, 30, 32]: legs lie on top of blanket; black lump at foot
+FAULT O5 [9, 11, 13, 26, 30, 32]: heart electrodes stuck on jacket
+FAULT O1 [9, 16]: "AMBULANCE" chopped
+FAULT S3 [9, 16, 26]: ambulance reads as kitchen
+FAULT P2 [9, 16, 26]: paramedic folds arms, not tending; eye roll unreadable
+FAULT P1 [10, 17, 27-29]: nobody pushes the trolley
+FAULT A2 [10, 17, 27-29]: swing doors vanish; trolley is a wheelless block
+FAULT P10 [17, 28]: woman paramedic walks through door jamb/wall
+FAULT M1 [18]: no nodding or chatting; staff slide off one by one behind a grey post
+FAULT S6 [11, 13]: drip stand and sockets appear only when alone
+FAULT S8 [5, 7]: flat grey sky and sea dominate; people tiny
+
+CAN'T TELL P12 [16, 18]: mouth frames labelled by speaker
+
+## Checked
+1-32
+
+## Cold look
+Missed: hand-taking (15), rolling can and crossed eyes (14), eye roll (16), nodding and chatting (18), skimming spray (5), concern (6). Bed read as sofa.
+
+## Not on the list
+- Patient sits bolt upright, staring at camera. suggested line: patients recline.
+- Glove/tissue boxes sit behind doctor's head. suggested line: nothing crowds a speaker's head.
+- Nurses' upward side-eyes look mocking. suggested line: listeners look at the speaker.
+- Trolley lacks side rails; navy bar floats. suggested line: furniture keeps its defining parts.
+- Curtain hangs from no ceiling track. suggested line: hanging things show their support.
+
