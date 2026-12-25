@@ -1293,7 +1293,7 @@ class Film:
             return go
 
         def arm(p, sds, b):
-            under = (b.it['name'], *(q.it['name'] for q in self.pieces(st['view']) if q is not b and q.d0 is not None and abs(q.z1 - b.z0) < .03 and q.x0 <= b.mid[0] <= q.x1 and q.d0 <= b.mid[1] <= q.d1))
+            under = (b.it['name'], *(q.it['name'] for q in self.pieces(st['view']) if q is not b and q.d0 is not None and abs(q.z1 - b.z0) < .03 and q.x0 <= (b.x0 + b.x1) / 2 <= q.x1 and q.d0 <= (b.d0 + b.d1) / 2 <= q.d1))
 
             def go(im):
                 n = cover.mark()
