@@ -3,8 +3,9 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
-- **The new people look 3D to him** (Sam, 24 Dec: "Those people are clearly 3D models and not our house 2D flat style"; 25 Dec: "Do the two"): STARTED 25 Dec, its own chat; session_01J1JB7VssCrMP9DQFq4Ji1J; do not open it again. notes/look-3d-job.md.
+- **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
 - **A prop drawn with no row in the film's list** (Sam, 25 Dec: "Do the two"): BUILT 25 Dec (`source/proprows.py`; it runs by itself); do not open it again. Left for Christmas Preach's main chat: Arceus has no shadow in shot 5 (notes/prop-rows-job.md, "For the film").
+- **Rare Pokemon cards, a card binder, a royal library** (Sam, 26 Dec: "find prop photos ... And build them"): photos found; STARTED 26 Dec, its own chat; do not open it again. notes/royal-library-cards-job.md.
 - **A flat person turned a little towards us** (Sam, 25 Dec: "everyone turned slightly inwards rather than all pointing to the side"): STARTED 25 Dec, its own chat; do not open it again. notes/turned-in-job.md.
 - **Christmas Preach's King, clothes and places** (Sam's Y, 25 Dec): two chats STARTED 25 Dec; do not open them again. notes/christmas-preach-king.md, notes/christmas-preach-places.md.
 - **Arceus practice clip** (Sam's Y, 25 Dec, for Christmas Preach): STARTED 25 Dec, its own chat; do not open it again. The creature, three people on ropes, one pulled into a black hole, in grey. notes/arceus-practice-job.md.
