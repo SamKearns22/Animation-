@@ -355,6 +355,11 @@ def settle(F, g=None, write=True, show=False):
         say.append(('DONE FOR YOU: ' if write else 'WOULD BE PUT IN: ') + f'{len(new)} thing{"s" * (len(new) > 1)} drawn with no row in the film\'s list'
                    + (f' (notes/{os.path.basename(path)}, "Plan extras")' if at is not None else ' (it has no "Plan extras" table)') + (': put in, with the real sizes' if write else '')
                    + '. ' + '; '.join(q for q in (', '.join(hand), f'{len(sets)} of the set: ' + ', '.join(sets) if sets else '') if q))
+    import blocks_flat as FL
+    hands = {f'{f.__module__}.{f.__name__}' for f in FL.HELD.values()}
+    bare = [r['name'] for r in found.values() if r['key'] in hands and 'no photo on file' in row(r)[3]]
+    if bare:
+        say.append(f'NO PHOTO: {", ".join(bare)}: this film needs one now (Sam, 26 Dec: "wait for screenplay that needs them"): find a real photo, put it in references/props.txt under its kind, and set our drawing beside it')
     for r in found.values():
         i = next((i for i in rows if _has(lines[i], r)), None)
         size = lines[i][2] if i is not None and len(lines[i]) > 2 else row(r)[2]

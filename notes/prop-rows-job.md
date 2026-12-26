@@ -26,7 +26,7 @@ Written up: notes/archive/next-jobs-to-24-dec.md (about lines 45 to 60, "Limits 
   - run the everyday way (`stills`) in a separate copy: 21 and 28 rows written into the two films' lists, a second run adds none
 - **What it cannot see:** a thing that shows for a moment (a puff of dust); one function that draws two things at once; whether it LOOKS like the real thing; clothes; a wrong distance given by the film's own drawing. Old films, not made from their words (Vetoed, Dumbsday), are as before.
 - **Cost:** under a second when the film has no drawing of its own; Christmas Preach about 30 s, once after each change to that code.
-- **Found on the way:** ten of the twelve things a hand can hold in the kit (mug, phone, paper, pen, pint, bag, clipboard, microphone, book, cut bottle) have no real photo on file; their rows say so.
+- **Found on the way:** ten of the twelve things a hand can hold in the kit (mug, phone, paper, pen, pint, bag, clipboard, microphone, book, cut bottle) have no real photo on file; their rows say so. Sam, 26 Dec: "N, wait for screenplay that needs them": not a job of its own; the tool says `NO PHOTO` when a film has somebody hold one, and that film's chat finds it then.
 
 ### For the film (Christmas Preach's main chat; nothing of it changed here)
 - **Arceus has no shadow on the gravel in shot 5; the three men have.** `christmas_preach_drive.layers`: the shadow's `lambda S` uses `r`, which is given the black hole's size further down before the shadow is drawn, so it comes out 2 cm wide. Hold it: `lambda S, c=c, r=r, e=e, air=air:`. Then answer its `?` row with `-`.
