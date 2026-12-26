@@ -1,5 +1,14 @@
 # Kit job: rare Pokemon cards, a card binder and a royal library (its own chat, Opus, high; Sam's go, 26 Dec)
 
+## BUILT, 26 Dec (chat 1). Waiting for Sam's look
+- **The monsters are our own, never Pokemon's** (names, shapes, colours, card back and binder emblem invented here): Cindermoth, Tidebell, Lampowl, Goldhorn, Mosshog. The card photos are for a card's size, layout and case only: do not draw their creatures. Sam told in the chat.
+- Pictures sent: `notes/royal-library-cards/photos-and-ours.jpg`, `notes/royal-library-cards/whole-scene.jpg`.
+- Files: `source/cards.py` (cards, cases, binder, as lists of flat shapes; also in a hand), `source/places_library.py` (the library's pieces; cards and binder on things), `ready: royal library` + `cameras: ready` (views royal-library, royal-library-case) in `story/ready-places.txt`.
+- In a plan: `A holds: R slab cindermoth shown` (cased, turned to us; without `shown` we see its back) | `R card tidebell` | `L binder` | `both binder open shown`. On things: `rare card: at X Z, depth D, card goldhorn, cased 1, lies stands`; `card binder: at X Z, depth D, lies open, page 0.3`; `ebony case: ... shows cards`.
+- Test clip: `source/library_test.py` (plan clean, 13 things named, no CANNOT TELL). Head-shake frame at 1.2 s dot for dot the same before and after.
+- Not looked at yet: cards and binder held by someone seen from the side or from behind; the binder under an arm is not drawn.
+
+
 **Sam's words, 26 Dec:** "In fact, find prop photos for rare Pokemon cards, a UK royal literature library/archive, a beautiful Pokemon card collection binder", then "And build them". (Just before: "N, wait for screenplay that needs them", about photos of a mug, phone, paper and the like: leave those.)
 
 **Photos: found** (`references/props/royal-library-cards/`, registered in references/props.txt):

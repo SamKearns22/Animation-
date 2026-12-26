@@ -298,8 +298,8 @@ def acts(F):
 
 # -------------------------------------------------------- real sizes, and words on a phone
 # (proprows puts each of these things in the film's own list, notes/FILM.md)
-REAL = dict(bailer='cut 2L bottle', mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase, end on', hammer='mjolnir', shield='round shield')
-OUTDOORS = {'terrace', 'shop row', 'street tree', 'rug', 'sunlight', 'pot plant'}             # made as wide as the place asks
+REAL = dict(bailer='cut 2L bottle', mug='mug', pint='pint glass', phone='phone', paper='A4 paper', book='open paperback', clipboard='clipboard', mic='microphone', pen='biro', bag='briefcase, end on', hammer='mjolnir', shield='round shield', card='rare card', slab='graded card', binder='card binder')
+OUTDOORS = {'terrace', 'shop row', 'street tree', 'rug', 'sunlight', 'pot plant', 'oak bookcase', 'library gallery', 'library carpet'}             # made as wide as the place asks
 READ = 24                       # dots (of the picture's 1080 across) a letter must be tall to be read on a phone: 9 points, about 1.4 mm
 
 

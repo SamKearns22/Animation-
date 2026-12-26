@@ -241,3 +241,36 @@ camera: up 5.176471, horizon 960, lens 6674.0942, at -6.117647 -4.705882, facing
 
 ## view: commons-12 (a government backbencher stood at their seat)
 camera: up 5.176471, horizon 960, lens 8022.7835, at 6.117647 2.352941, facing -90.936161, tilt -17.248074
+
+# place: royal-library
+colours: wall 176 116 62 | floor 150 100 62 | oak 176 116 62 | rug 150 40 52
+
+## plan (the Royal Library at Windsor: oak cases to a railed gallery, a tall window, black glass cases; source/places_library.py)
+dressed room: x -3.4 to 3.4, z 0 to 5.2, depth 0 to 9.0, style grand, wall wall, floor floor, floor kind boards, trim oak, dado 0 (the room)
+oak bookcase: at 0 0, depth 8.82, wide 6.8, high 2.75, bays 6, seed 2 (the far cases)
+library gallery: at 0 2.75, depth 8.15, wide 6.8 (the far gallery)
+oak bookcase: at 0 2.97, depth 8.82, wide 6.8, high 2.1, bays 6, shelves 5, seed 9 (the far gallery's cases)
+oak bookcase: at 3.22 0, depth 7.86, faces left, wide 1.5, high 2.75, bays 1, seed 4 (the right cases, far)
+library window: at 3.4 0.1, depth 6.3, faces left (the tall window)
+oak bookcase: at 3.22 0, depth 2.84, faces left, wide 5.35, high 2.75, bays 5, seed 6 (the right cases, near)
+library gallery: at 2.56 2.75, depth 3.9, faces left, wide 7.5 (the right gallery)
+oak bookcase: at 3.22 2.97, depth 4.1, faces left, wide 7.9, high 2.1, bays 7, shelves 5, seed 12 (the right gallery's cases)
+oak bookcase: at -3.22 0, depth 7.81, faces right, wide 1.6, high 2.75, bays 1, seed 7 (the left cases, far)
+miniatures panel: at -3.4 0.55, depth 6.66, faces right, seed 3 (the round portraits)
+oak bookcase: at -3.22 0, depth 3.24, faces right, wide 6.15, high 2.75, bays 5, seed 8 (the left cases, near)
+library gallery: at -2.56 2.75, depth 3.9, faces right, wide 7.5 (the left gallery)
+oak bookcase: at -3.22 2.97, depth 4.1, faces right, wide 7.9, high 2.1, bays 7, shelves 5, seed 14 (the left gallery's cases)
+library carpet: at 0 0, depth 4.6, wide 3.0, deep 6.4, colour rug (the red carpet)
+ebony case: at 0.1 0, depth 6.3, wide 1.8, deep 1.3, sides 8, seed 1 (the eight-sided case)
+bracket clock: at 0.1 0.92, depth 6.3 (the clock)
+ebony case: at 1.75 0, depth 4.1, wide 1.7, deep 0.8, seed 2 (the glass case)
+library chair: at 2.2 0, depth 5.3, turn -20 (the chair by the window)
+library chair: at -2.4 0, depth 6.6, turn 25 (the chair by the left cases)
+
+## view: royal-library (wide, from the near left corner to the window)
+camera: up 1.5, horizon 900, lens 1100, at -2.4 0.4, facing 24
+people: A 3.4, B 3.4
+
+## view: royal-library-case (across the glass case, towards the left cases)
+camera: up 1.62, horizon 640, lens 1250, at 2.6 2.1, facing -32
+people: A 5.2
