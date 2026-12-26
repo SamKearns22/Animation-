@@ -1,0 +1,5 @@
+The solid room: rough-look 0.00-10.50 s, 43 frames at 12 a second
+  THROUGH: RAN on 43 frames of 43
+  SEEN: RAN on 43 frames of 43
+  OWN: RAN on 43 frames of 43
+  nothing found

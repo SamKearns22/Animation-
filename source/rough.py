@@ -228,6 +228,11 @@ def person(S, G, bare):
             (a, b), p = field(c * u + s * t + off, -s * u + c * t + off * .7, 1.6 if name == 'head' else 3.0, r, size)
             v[:, k] = c * a - s * b, s * a + c * b, p
         out[:, m] = v
+    join = cv2.morphologyEx(L.astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0      # where two parts meet the one's wobble runs over into the other's: a line on the join itself was torn into dots
+    if join.any():
+        w = np.clip(cv2.GaussianBlur(cv2.dilate(join.astype(np.float32), np.ones((9, 9), np.uint8)), (0, 0), 2), 0, 1)
+        for v in out[:2]:
+            v += (cv2.GaussianBlur(v, (0, 0), 4) - v) * w
     at = np.s_[y0 * q:min(S.H, y1 * q), x0 * q:min(S.W, x1 * q)]
     th, tw = at[0].stop - at[0].start, at[1].stop - at[1].start
 
