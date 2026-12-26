@@ -19,6 +19,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). The new people looking 3D to him: started 25 Dec, notes/look-3d-job.md. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
+- **The old rough paper look on today's people** (Sam, 26 Dec): a still test sent, two questions open in its own chat; nothing built. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").
 
 ## Small and owed
