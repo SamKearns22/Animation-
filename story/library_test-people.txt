@@ -14,3 +14,9 @@ body: 1.68 m, build hourglass, woman
 skin: olive | hair: bob, 150 56 40
 eyes: 84 96 70 | lips: 186 96 92
 outfit: jumper 150 60 70, trousers 50 46 50, shoes 60 44 40
+
+# K: the King (as in Christmas Preach)
+head: house charles
+body: 1.78 m, build older, man
+outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
+flat: smart 150 122 134, square

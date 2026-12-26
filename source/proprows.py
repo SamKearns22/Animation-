@@ -91,7 +91,7 @@ def pieces(F):
             q = kinds.setdefault(f'{fn.__module__}.{fn.__name__}', dict(kind=k, items={}))
             size = getattr(p, 'real', None)
             size = (size[0], size[2]) if size else (p.x1 - p.x0, p.z1 - p.z0) if 'x' in p.it['raw'] and 'z' in p.it['raw'] else None
-            want = (1.05, .43) if k == 'table' and size and size[1] < .6 else real(k)                    # a coffee table is a real table too (physical.sized)
+            want = (1.05, .43) if k == 'table' and size and size[1] < .6 else (p.true[0], p.true[2]) if p.kind.get('sizes') else real(k)                    # a coffee table is a real table too (physical.sized)
             off = bool(size and want and k not in ANY and not p.kind.get('wall') and any(not 1 - sizes.TOL <= a / b <= 1 + sizes.TOL for a, b in zip(size, want)))
             q['items'][p.it['name']] = (size, off)
     return [dict(key=key, name=(next(iter(q['items'])) if len(q['items']) == 1 else f'{q["kind"]}, {len(q["items"])} of them'), kind=q['kind'], set=True, any=q['kind'] in ANY,

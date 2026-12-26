@@ -639,3 +639,4 @@ def bag(S, G, sd, how):
 FL.HELD.update(bailer=bailer, mug=mug, pint=pint, phone=phone, paper=paper, book=book, clipboard=clipboard, mic=mic, pen=pen, bag=bag)
 import cards                      # noqa: E402  rare cards, bare and in their cases, and the card binder (Sam, 26 Dec)
 FL.HELD.update(cards.HELD)
+FL.CHEST_WIDE.update(cards.HELD)

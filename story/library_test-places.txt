@@ -4,21 +4,21 @@
 ## plan (the royal library)
 ready: royal library
 cameras: ready
-without: the eight-sided case
-ebony case: at 0.1 0, depth 6.3, wide 1.8, deep 1.3, sides 8, shows cards, seed 1 (the eight-sided case)
-card binder: at 1.35 0.93, depth 4.05, faces us, first 0 (the open binder)
-card binder: at 2.15 0.93, depth 4.05, faces us, first 2, page 0.3 (the binder with a leaf turning)
-card binder: at -0.32 0.93, depth 5.95, faces us, lies shut (the shut binder)
-rare card: at -0.1 0.93, depth 5.9, card lampowl (the lying card)
-rare card: at 0.0 0.93, depth 5.9, card lampowl, lies back (the card on its face)
-rare card: at 0.24 0.93, depth 5.92, card goldhorn, cased 1 (the lying cased card)
-rare card: at 0.42 0.93, depth 5.95, card mosshog, cased 1, lies stands (the standing cased card)
-rare card: at 0.56 0.93, depth 5.92, card tidebell, lies stands (the standing card)
+without: the glass case; the chair by the window; the clock
+ebony case: at 0.2 0, depth 3.6, wide 1.9, deep 0.8, shows nothing, seed 2 (the glass case)
+card binder: at 0.2 0.93, depth 3.55, faces us, first 0 (the open binder)
+rare card: at -0.36 0.93, depth 3.62, card goldhorn, cased 1, lies stands, turn 8 (the gold card)
+rare card: at -0.21 0.93, depth 3.8, card cindermoth, cased 1, lies stands, turn 4 (the moth card)
+rare card: at 0.61 0.93, depth 3.8, card tidebell, cased 1, lies stands, turn -4 (the jellyfish card)
+rare card: at 0.76 0.93, depth 3.62, card lampowl, cased 1, lies stands, turn -8 (the owl card)
+rare card: at -0.2 0.93, depth 3.4, card mosshog, cased 1 (the boar card)
+rare card: at 0.6 0.93, depth 3.38, card cindermoth, lies back (the card on its face)
+card binder: at -0.35 0.93, depth 6.2, faces us, lies shut (the shut binder)
 
-## view: table (down on the glass case)
-camera: up 1.75, horizon 330, lens 1500, at 1.75 2.6, facing 0
-people: A 5.2
+## view: collection (the King behind his glass case)
+camera: up 1.75, horizon 610, lens 1640, at 0.2 1.5, facing 0
+people: K 4.25
 
-## view: small (down on the eight-sided case)
-camera: up 1.6, horizon 300, lens 1500, at 0.12 4.9, facing 0
-people: A 7.6
+## view: over (down on the glass case)
+camera: up 1.95, horizon 330, lens 1500, at 0.2 2.0, facing 0
+people: K 4.25

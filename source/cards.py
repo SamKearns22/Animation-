@@ -2,7 +2,8 @@
 """MAP  cards: rare collector's cards and the binder they live in, flat 2D (Sam, 26 Dec; notes/royal-library-cards-job.md).
 
 THE MONSTERS ARE OUR OWN (names, shapes and colours invented here, 26 Dec); never a real game's creature, card back or emblem.
-  RARE ....... cindermoth, tidebell, lampowl, goldhorn, mosshog: a yellow border, a name bar, a picture box with hard-edged shine, ruled small print
+  RARE ....... each rare in its own way (Sam, 26 Dec: "very rare"), all with a foil border of hard-edged slants: cindermoth a first printing (a star stamp with a 1), tidebell a picture that fills the card,
+               lampowl black and gold, goldhorn the gold trophy (laurels, No 1), mosshog silver foil
   ORDINARY ... n0 to n11: quieter ones for the pockets of a binder
 
 A drawing is a LIST of flat shapes in metres of its own sheet (x across from the left, y up from the bottom): [(points, colour or None, line weight 0 = none, open?)].
@@ -149,8 +150,9 @@ def mosshog():
 
 
 LOOK = {   # border, panel, name
-    'cindermoth': (YELLOW, (240, 150, 100), 'CINDERMOTH'), 'tidebell': (YELLOW, (138, 196, 212), 'TIDEBELL'), 'lampowl': (YELLOW, (186, 166, 212), 'LAMPOWL'),
-    'goldhorn': ((222, 178, 70), (250, 222, 130), 'GOLDHORN'), 'mosshog': (YELLOW, (166, 200, 134), 'MOSSHOG')}
+    # border, panel, name; then the foil's second colour and what makes it rare
+    'cindermoth': (YELLOW, (240, 150, 100), 'CINDERMOTH'), 'tidebell': (YELLOW, (138, 196, 212), 'TIDEBELL'), 'lampowl': ((36, 32, 44), (62, 52, 84), 'LAMPOWL'),
+    'goldhorn': ((222, 178, 70), (250, 222, 130), 'GOLDHORN'), 'mosshog': ((186, 194, 202), (166, 200, 134), 'MOSSHOG')}
 CALM = ((206, 214, 208), (214, 190, 160), (178, 204, 220), (222, 200, 206), (198, 210, 168), (210, 204, 226))
 
 
@@ -194,20 +196,99 @@ def _s(items):
     return [(tuple(it) + (False,))[:4] for it in items]
 
 
+FOIL = {'cindermoth': (255, 236, 160), 'tidebell': (190, 240, 236), 'lampowl': (96, 84, 122), 'goldhorn': (255, 240, 178), 'mosshog': (246, 248, 250)}
+
+
+def _laurel(x, y, r, col):
+    """Two sprigs of leaves round a medal."""
+    o = []
+    for q in (-1, 1):
+        for i in range(6):
+            a = math.radians(-62 + i * 25)
+            u, v = x + q * r * math.cos(a), y + r * math.sin(a)
+            o.append((ell(u, v, r * .30, r * .13, rot=math.degrees(a) * q + (90 if q > 0 else -90) + 28 * q, n=10), col, .4))
+    return o
+
+
+@functools.lru_cache(None)
+def _rare(which, lvl):
+    """A very rare card."""
+    W, H = CARD
+    border, panel, name = LOOK[which]
+    foil, art, full = _mix(border, FOIL[which], .62), ART[which](), which == 'tidebell'
+    dark = which == 'lampowl'
+    ink, bar = ((250, 226, 150), (30, 28, 38)) if dark else (INK, PAPER)
+    o = [(rect(0, W, 0, H, .003), border, 1)]
+    if lvl:                                                                       # the foil: hard slants round the border, one flat colour each
+        e = .0032
+        for i in range(9):
+            y = .004 + i * .0098
+            for x0, x1 in ((.0004, e), (W - e, W - .0004)):
+                o.append(([(x0, y), (x1, y + .0022), (x1, y + .0058), (x0, y + .0036)], foil, 0))
+        for i in range(6):
+            x = .005 + i * .0098
+            for y0, y1 in ((.0004, e), (H - e, H - .0004)):
+                o.append(([(x, y0), (x + .0022, y1), (x + .0058, y1), (x + .0036, y0)], foil, 0))
+    if dark:
+        o.append((rect(.0029, W - .0029, .0029, H - .0029), GOLD, 0))                 # a gold line inside the black
+    o.append((rect(.0035, W - .0035, .0035, H - .0035), art[0][1] if full else panel, .7 if lvl else 0))
+    if full:                                                                      # the picture runs to the border: water, light, the creature large
+        x0, x1, y0, y1 = .0035, W - .0035, .0035, H - .0035
+        for a, b, u in ((.10, .28, .55), (.36, .43, .8), (.62, .72, .4)):
+            w = x1 - x0
+            o.append(([(x0 + w * a, y0), (x0 + w * b, y0), (x0 + w * min(1, b + .27), y1), (x0 + w * min(1, a + .27), y1)], _mix(art[0][1], (150, 220, 212), u), 0))
+        o.append(([(x0, y0), (x1, y0), (x1, .017), (.040, .021), (.018, .015), (x0, .020)], (24, 66, 90), 0))
+        k = .052
+        o += _put(_s(art[5:]), W / 2 - .7 * k, .0270, k)
+        if lvl:
+            o += [(ell(x, y, r), None, .5) for x, y, r in ((.012, .060, .0018), (.052, .036, .0022), (.049, .066, .0014), (.013, .034, .0013))]
+    if lvl:
+        o.append((rect(.0055, W - .0055, H - .0135, H - .0055), bar, .6))
+        o += word(name, .0075, H - .0120, .0062, .036, ink, bar) if lvl > 1 else [(rect(.0075, .036, H - .0108, H - .0082), ink if dark else (92, 84, 80), 0)]
+        o.append((star(W - .0100, H - .0095, .0034, n=5), GOLD, .5))
+    if not full:
+        k = .0364
+        x, y = (W - 1.4 * k) / 2, H - .0155 - k
+        o += _put(_s(art if lvl else [q[:2] + (0,) for q in art]), x, y, k)
+        o.append((rect(x, x + 1.4 * k, y, y + k), None, .9))
+    else:
+        y = .0215
+    if lvl and which == 'goldhorn':                                                # the trophy: a medal in laurels where the small print would be
+        cx, cy = W / 2, .0195
+        o += _laurel(cx, cy, .0118, (150, 112, 44)) + [(ell(cx, cy, .0080), (252, 232, 150), .7), (ell(cx, cy, .0066), GOLD, .5)]
+        if lvl > 1:
+            o += word('1', cx - .0016, cy - .0040, .0092, .0070, INK, GOLD)
+        o += [(rect(.0085, .0165, .0085, .0091), GOLD_D, 0), (rect(W - .0165, W - .0085, .0085, .0091), GOLD_D, 0)]
+    elif lvl:
+        c = (244, 208, 110) if dark else art[0][1]
+        txt = (238, 226, 190) if dark else (84, 76, 74)
+        if full:
+            o.append((rect(.0065, W - .0065, .0062, .0235), PAPER, .6))
+        for j, yy in enumerate((y - .0050, y - .0110) if full else (y - .0085, y - .0175)):
+            o += [(ell(.0105, yy, .0022), c, .5), (rect(.0165, .036 - .004 * j, yy - .0009, yy + .0009), txt, 0), (rect(W - .0125, W - .0085, yy - .0013, yy + .0013), txt, 0)]
+        if lvl > 1 and not full:
+            o += [(rect(.0165, .046, yy - .0040, yy - .0034), _mix(panel, txt, .45), 0) for yy in (y - .0085, y - .0175)]
+            o += [(rect(.0085, .040, .0070, .0076), _mix(panel, txt, .45), 0)]
+    o.append((rect(0, W, 0, H, .003), None, 1))                                   # the outer line again, over the foil
+    if lvl > 1 and which == 'cindermoth':                                             # the first printing's stamp, at the picture's lower corner
+        cx, cy = .0118, H - .0155 - .0364
+        o += [(star(cx, cy, .0056, r1=.78, n=12), (40, 34, 38), .5)]
+        o += word('1', cx - .0011, cy - .0029, .0068, .0060, (250, 246, 232), (40, 34, 38))
+    return _s(o)
+
+
 @functools.lru_cache(None)
 def _face(which, lvl):
+    if which in LOOK:
+        return _rare(which, lvl)
     W, H = CARD
-    rare = which in LOOK
-    i = 0 if rare else int(which[1:])
-    border, panel, name = LOOK[which] if rare else (((226, 206, 132), (204, 204, 198))[i % 2], CALM[i % 6], '')
+    i = int(which[1:])
+    border, panel = ((226, 206, 132), (204, 204, 198))[i % 2], CALM[i % 6]
     o = [(rect(0, W, 0, H, .003), border, 1), (rect(.0035, W - .0035, .0035, H - .0035), panel, .7 if lvl else 0)]
-    art = ART[which]() if rare else ordinary(i)
+    art = ordinary(i)
     if lvl:
         o += [(rect(.0055, W - .0055, H - .0135, H - .0055), PAPER, .6)]
-        if name and lvl > 1:
-            o += word(name, .0075, H - .0120, .0062, .036, INK, PAPER)
-        else:
-            o += [(rect(.0075, .036 if rare else .028, H - .0108, H - .0082), (92, 84, 80), 0)]
+        o += [(rect(.0075, .028, H - .0108, H - .0082), (92, 84, 80), 0)]
         o += [(ell(W - .0100, H - .0095, .0028), art[0][1], .5)]
     k = .0364 / 1.0
     x, y = (W - 1.4 * k) / 2, H - .0155 - k
@@ -220,8 +301,6 @@ def _face(which, lvl):
         if lvl > 1:
             o += [(rect(.0165, .046, yy - .0040, yy - .0034), _mix(panel, INK, .4), 0) for yy in (y - .0085, y - .0175)]
             o += [(rect(.0075, W - .0075, .0095, .0100), _mix(panel, INK, .4), 0), (rect(.0075, .034, .0065, .0070), _mix(panel, INK, .4), 0)]
-        if rare:
-            o.append((ell(W - .0100, .0085, .0021), GOLD, .5))
     return _s(o)
 
 
@@ -261,7 +340,7 @@ def slab(which, px=3000, turned=False):
     return o + _s([([(.0046, .020), (.0046, .046), (.0074, .056), (.0074, .030)], (250, 252, 252), 0)])      # one hard-edged glint down the plastic beside the card
 
 
-def cover(px=1200, turned=False):
+def cover(px=1200, turned=False, pull=True):
     """The binder shut: dark red leather, a stitched edge, two gold tooled lines with corner leaves, a gold star ball, the spine's crease on its left (turned: its back, plain, the spine on the right)."""
     W, H = BINDER
     o = [(rect(0, W, 0, H, .012), LEATHER, 1), (rect(0, .026, .006, H - .006, .004), LEATHER_D, .8)]
@@ -278,7 +357,7 @@ def cover(px=1200, turned=False):
                 o += [([(x, y), (x + sx * .034, y + sy * .006), (x + sx * .012, y + sy * .013)], GOLD, 0), ([(x, y), (x + sx * .006, y + sy * .034), (x + sx * .013, y + sy * .012)], GOLD, 0)]
         cx, cy = .026 + (W - .026) / 2, H * .53
         o += [(ell(cx, cy, .056, n=40), GOLD, .9), (ell(cx, cy, .049, n=40), LEATHER_D, .7), (star(cx, cy, .045), GOLD, .8), (ell(cx, cy, .013), PAPER, .8), (ell(cx, cy, .007), GOLD, .6)]
-    o += [(rect(.040, .052, -.004, .009), GOLD_D, .7), (rect(.038, .054, -.036, -.003, .005), GOLD, .9), (ell(.046, -.027, .003), LEATHER_D, .5)]      # the zip's gold pull, by the spine
+    o += [] if not pull else [(rect(.040, .052, -.004, .009), GOLD_D, .7), (rect(.038, .054, -.036, -.003, .005), GOLD, .9), (ell(.046, -.027, .003), LEATHER_D, .5)]      # the zip's gold pull, by the spine
     if turned:
         o = [([(W - a, b) for a, b in it[0]],) + tuple(it[1:]) for it in o]
     return _s(o)
@@ -324,14 +403,14 @@ def lay(F, at, items, k=1.):
         if open_:
             F.line([at(*q) for q in pts], col, 1.1 * w * k)
         else:
-            F.poly([at(*q) for q in pts], col, INK if w else None, 1.2 * (w or 1) * k)
+            F.poly([at(*q) for q in pts], col, INK if w else col, 1.2 * w * k if w else .5)          # a shape with no line is edged in its own colour, so its edge is smooth
 
 
 # ------------------------------------------------------------------------------------------------ in a hand (blocks_poses' own _prop places them)
 WORDS = {'card': RARE + ('shown',), 'slab': RARE + ('shown',), 'binder': ('open', 'shown')}
 
 
-def _hold(S, G, sd, how, items, w, h, y0, side=.42):
+def _hold(S, G, sd, how, items, w, h, y0, side=.66):
     """Laid over the circle hand. From the side it is turned a little to us, so that it reads as a card and not a stick."""
     import cv2
     import numpy as np
@@ -386,7 +465,7 @@ def binder(S, G, sd, how):
         if _seen(G, how):
             it = spread(px)
         else:                                                       # its outside: the back cover, the spine, the front cover
-            it = _put(cover(px, turned=True), 0, 0, 1.) + _s([(rect(BINDER[0] - .002, BINDER[0] + SPINE + .002, 0, BINDER[1]), LEATHER_D, .9)]) + _put(cover(px), BINDER[0] + SPINE, 0, 1.)
+            it = _put(cover(px, turned=True, pull=False), 0, 0, 1.) + _s([(rect(BINDER[0] - .002, BINDER[0] + SPINE + .002, 0, BINDER[1]), LEATHER_D, .9)]) + _put(cover(px, pull=False), BINDER[0] + SPINE, 0, 1.) + _s([(rect(W / 2 - .008, W / 2 + .008, -.036, -.001, .005), GOLD, .9)])
         _hold(S, G, sd, how, it, W, BINDER[1], -.05, side=.30)
     if not how.get('free'):
         BP._thumbs(S, G, sd, how.get('two'))

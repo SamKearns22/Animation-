@@ -20,12 +20,27 @@ import random
 
 import cards as C
 from body import INK
-from places_furniture import DT, LW, Fr, lt, piece, tint
+from places_furniture import DT, LW, Fr, lt, piece
 from setparts import dk, mix
 
 OAK, EBONY, IVORY, RED = (176, 116, 62), (44, 38, 42), (232, 222, 196), (142, 38, 44)
 GILT, FELT = (206, 166, 82), (150, 44, 54)
 OLD = ((122, 70, 44), (98, 56, 40), (146, 92, 54), (134, 44, 42), (104, 34, 42), (58, 84, 66), (52, 68, 92), (188, 158, 110), (74, 54, 48), (168, 112, 60))
+
+
+def tint(img, cam, q, colour, alpha):
+    """A flat see-through patch with a smooth edge (light on a glass top)."""
+    from PIL import Image, ImageDraw
+    if not q:
+        return
+    P = [cam.P(*c) for c in q]
+    x0, y0 = max(0, int(min(c[0] for c in P)) - 1), max(0, int(min(c[1] for c in P)) - 1)
+    x1, y1 = min(img.width, int(max(c[0] for c in P)) + 2), min(img.height, int(max(c[1] for c in P)) + 2)
+    if x1 <= x0 or y1 <= y0:
+        return
+    m = Image.new('L', ((x1 - x0) * 4, (y1 - y0) * 4), 0)
+    ImageDraw.Draw(m).polygon([((c[0] - x0) * 4, (c[1] - y0) * 4) for c in P], fill=int(255 * alpha))
+    img.paste(Image.new(img.mode, (x1 - x0, y1 - y0), tuple(colour) + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), m.resize((x1 - x0, y1 - y0), Image.BOX))
 
 
 def _row(F, r, u0, u1, v, z, high, tall):
@@ -165,8 +180,8 @@ def _leaf(F, at, s, t, L, up=False):
         for g in (-1, 1):
             x = g * L * i / n
             for e in (-1, 1):
-                F.poly([q(x, 0), q(x - g * .012, e * .016), q(x - g * .032, e * .018), q(x - g * .022, e * .004)], IVORY, None)
-    F.poly([q(.017 * math.cos(k * math.pi / 5) * (1 if k % 2 else .55), .017 * math.sin(k * math.pi / 5) * (1 if k % 2 else .55)) for k in range(10)], IVORY, None)
+                F.poly([q(x, 0), q(x - g * .012, e * .016), q(x - g * .032, e * .018), q(x - g * .022, e * .004)], IVORY, IVORY, .5)
+    F.poly([q(.017 * math.cos(k * math.pi / 5) * (1 if k % 2 else .55), .017 * math.sin(k * math.pi / 5) * (1 if k % 2 else .55)) for k in range(10)], IVORY, IVORY, .5)
 
 
 def _shows(F, what, w, d, z, r, seed):
@@ -376,7 +391,12 @@ def _px(F):
     return F.pc.L.ppm(max(.1, F.near(0, 0, 0)))
 
 
-@piece('rare card', (.063, .088, .002), {'card': 's', 'cased': 'n', 'lies': 's'}, {'card': 'cindermoth', 'cased': 0, 'lies': 'face'})
+def _card_size(raw):
+    W, H = C.SLAB if float(raw.get('cased', 0)) else C.CARD
+    return (W, .075, H) if raw.get('lies') == 'stands' else (W, H, .006 if float(raw.get('cased', 0)) else .002)
+
+
+@piece('rare card', (.063, .088, .002), {'card': 's', 'cased': 'n', 'lies': 's'}, {'card': 'cindermoth', 'cased': 0, 'lies': 'face'}, sizes=_card_size)
 def rare_card(p, img, cam, a, t):
     """One card on a surface: lying face up, lying on its face, or standing (its case on its own edge, a bare one on a little rest)."""
     F = Fr(a, p)
@@ -399,7 +419,7 @@ def rare_card(p, img, cam, a, t):
     C.lay(F, lambda s, q: (s - W / 2, q - H / 2, e), C.slab(a['card'], px, turned=a['lies'] == 'back') if cased else C.back(px) if a['lies'] == 'back' else C.face(a['card'], px))
 
 
-@piece('card binder', (.56, .35, .035), {'lies': 's', 'page': 'n', 'first': 'n'}, {'lies': 'open', 'page': 0., 'first': 0})
+@piece('card binder', (.56, .35, .035), {'lies': 's', 'page': 'n', 'first': 'n'}, {'lies': 'open', 'page': 0., 'first': 0}, sizes=lambda raw: (C.BINDER[0], C.BINDER[1], .038) if raw.get('lies') == 'shut' else (.56, .35, .035))
 def card_binder(p, img, cam, a, t):
     """The red leather binder on a table: shut, or open at two pages of nine. page: a leaf on its way over, 0 lying on the right to 1 lying on the left."""
     F = Fr(a, p)
@@ -442,4 +462,4 @@ def library_carpet(p, img, cam, a, t):
             u, v = -n * .21 + (i + .5 * (j % 2)) * .42, -m * .21 + j * .42
             if F.near(u, v, 0) > .5:
                 for r_, col in ((.095, dk(c, .72)), (.045, g)):
-                    F.poly([(u - r_, v, 0), (u, v - r_, 0), (u + r_, v, 0), (u, v + r_, 0)], col, None)
+                    F.poly([(u - r_, v, 0), (u, v - r_, 0), (u + r_, v, 0), (u, v + r_, 0)], col, col, .5)

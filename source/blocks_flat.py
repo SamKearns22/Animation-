@@ -41,6 +41,7 @@ PEN = .5                                                        # every line's t
 wrap = lambda a: (a + 180) % 360 - 180
 GARB = {}                                                       # garments kept in files of their own (blocks_dd_a ...): design name -> dict(side=fn(S, G, m), collar=fn(S, G, n, q), arm=fn(S, G, sd, Sh, path, rr, t, m)), each optional
 FINGER = None                                                   # blocks_poses.finger: the pointing hand
+CHEST_WIDE = set()                                              # kinds as wide as a chest (cards, a binder): seen from behind they are laid down before the arms and the back that hide them
 HELD = {}                                                       # things held or worn on an arm: kind -> fn(S, G, sd, how), drawn over the hand; a person's s['held'] or a frame's F['held']: {'R': dict(kind='hammer')}
 _garb = lambda s: GARB.get(s.get('design', s['wear']), {})
 SAME = {}                                                        # the last heads drawn, each with all that decides it to the last dot: asked for again, they are not drawn again
@@ -1674,7 +1675,7 @@ def _arm(S, G, sd):
     how = (G['J']['F'].get('held', s.get('held')) or {}).get(sd)
     if not how and G.get('arm', {}).get(sd) in ('accuse', 'point') and sd not in G.get('tucked', ()):      # a pointing finger (blocks_poses.finger)
         FINGER(S, G, sd)
-    if how:
+    if how and sd not in G.get('laid', ()):
         HELD[how['kind']](S, G, sd, how)
     if _kit(s, 'arm'):
         _kit(s, 'arm')(S, G, sd, path, rr, m)
@@ -2203,6 +2204,12 @@ def _person(S, G):
     G['torso'] = None
     _lining(S, G)
     S.did('body')
+    if v == 'back' and CHEST_WIDE:
+        had = G['J']['F'].get('held', G['s'].get('held')) or {}
+        G['laid'] = tuple(sd for sd in behind if had.get(sd, {}).get('kind') in CHEST_WIDE)
+        for sd in G['laid']:
+            HELD[had[sd]['kind']](S, G, sd, had[sd])
+            S.did('arm' + sd)
     for sd in behind:
         _arm(S, G, sd)
         S.did('arm' + sd)
