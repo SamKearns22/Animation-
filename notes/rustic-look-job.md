@@ -10,6 +10,14 @@
 - How: `ODD=1 python3 notes/learn/look3d/rustic.py OUT.png 0,1,3,4` (and once without ODD), then `rustic_sheet2.py`. `odd()` moves the trace's own points before the head is built (outline, hair, features, ears), a few numbers a person in `ODD`: taller, other widths, eyes, nose and mouth 10 to 24% smaller, one or two features pushed.
 - Not carried over yet: the King's `looks`, beards, side views, open mouths, hats. Also worth knowing: `blocks_face.HOUSE['push']` = .5 halves the exaggeration written in every trace since the 23 Dec finish.
 
+## His pick (26 Dec): "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too but Charles's become too closed?"
+- **So:** rough line and paper, scissor-cut edges, calmer eyes, ORDINARY heads. The odder heads are out: a choice, do not offer them again.
+- **The King's eyes:** the lids came down by the same share on everybody, and his were low already (67% of his iris showing; 57% after). Now the lids come down to .84 but never past 72% of the iris: whoever is already there is left alone (the King and Mamdani; Burnham, Rayner and invented people still calm down).
+- **The moving test:** `notes/learn/look3d/rustic_move.py` (still scratch, it patches the tools only while it runs), sent as `animations/rustic-look-moving.mp4`, with `animations/rustic-king-eyes.jpg`. Everything rough is fixed to its piece: the head's snips in head units (`_snip`), the hair's pencil lines as strands of the trace (`pencil`), the wobble and uneven pen read in the place of the head, body and each half limb (`rough`, laid on `Sheet` right after `FL.person`, by its own part map); the set has its own, still (`finish`).
+- **Found and mended while testing:** pencil lines left out when they crossed came and went in a head shake (they may cross now); a rough glasses rim was half outline, half shape, so its shadow came in specks (dark and thin counts as outline up to 11 dots, not 7).
+- **Waiting for:** Y to build it into the tools for every new film.
+- **To build it:** the same code in `blocks_flat`/`blocks_face`/`house_look` (one setting), then try: a moving camera (the wobble is in picture dots: it would slide in a zoom), side heads (no snips there yet, only the wobble), beards, balaclavas, children, crowds, night, tiny people, held props; `places_chamber` and crowds that do not go through `FL.person`; time a drawing takes; `guides/satire.md` "The look"; catalogue.
+
 ## Found by looking (old films beside Patriot Christmas, Patriots 2 new, Dumbsday V2, Christmas Preach)
 - Outlines: ours are perfectly smooth curves; the old ones are straight snips with a pen line that catches and breaks.
 - Eyes: ours are realistic (white, coloured iris, round pupil) and rather open. Milburn's and Vance's are small and half shut; Patriots 2's are a plain dot.
@@ -25,7 +33,7 @@
 - Faults left in it: a blotchy shadow under Rayner's lip; the ragged inner edge of her hair is there today too.
 - Not in the test: pushed head shapes, squarer shoulders.
 
-## If he picks 1 or 2
-A moving test (a walk, a head shake, a close-up talking) before any film; then the tool, `guides/satire.md` "The look", the catalogue. Christmas Preach is half drawn in today's look: its own chat asks him about that.
+## Films under way
+Christmas Preach is half drawn in today's look: its own chat asks him about that.
 
 Branches the start listed, not merged (nothing built here): dumbsday-v2-beards, patriots-2-new-chat5, dumbsday-v2-final, commons-build-9.
