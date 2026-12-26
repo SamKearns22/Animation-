@@ -20,7 +20,7 @@ from scipy import ndimage as nd  # noqa: E402
 
 STEPS = [(0, 0), (.5, 0), (1, .5), (1.5, 1), (2, 1), (2.5, .5), (3, 0), (3.5, -.5)]      # tilt, nod
 LIGHTS = dict(day=(1, 1, 1), dim=(.80, .74, .80), dark=(.42, .50, .78))
-FEW = ('charles', 'folk-m1', 'burghart', 'abbott', 'meloni', 'invented-santa')
+FEW = ('charles', 'folk-m1', 'burghart', 'abbott', 'meloni', 'evans')
 
 
 def heads():
