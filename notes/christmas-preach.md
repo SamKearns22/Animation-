@@ -7,6 +7,7 @@
 - **Notes 14 to 17:** he answered with notes 18 and 19 and passed the shadows ("are fixed"); shot 1's arm and shot 5's framing had no note. **Animatic 2** made 25 Dec (note 20): `animations/christmas-preach-vertical.mp4`, still no recordings
 - **Next:** (Opus, high) his notes on animatic 2. The mouths are finished and in every film (guides/satire.md; session_01J1JB7ZwowXVkBqt1R1QW5q). Then: his six recordings (`source/audio/christmas-preach-1.m4a` to `-6.m4a`, line order; take the plan's `takes` out), the swear bleeped (film_plan's soundtrack does NOT bleep takes yet: build it there first); animatic 3 with his voice
 - **Mouths, done (Sam picked 1, 25 Dec; note 13):** flat cut-outs and a face that acts on the words that matter are in the kit, by themselves: merge the main line and draw shots 1, 2, 4 and 6 again; nothing to change in the plan. Tried on shots 4 and 6: they read as shut teeth and a rage
+- **The people's look:** stays as it is now (Sam, 26 Dec, notes/look-3d-job.md): nothing to draw again
 - **Needs Sam:** Y or notes on animatic 2; six recordings; the Hook Text
 - **Read:** job-packs "Build", then "Checks and animatic", the film from story/christmas_preach-plan.txt
 - **Lost / Added:** changed: the King nearer in shot 5 (told to Sam; the camera is the same). Added: the star's light on his face. Before: a slack rope at the end; the gentle servant's hand held out; shot 4 a little wider than shot 2
