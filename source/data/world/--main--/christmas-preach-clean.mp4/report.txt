@@ -1,7 +1,7 @@
-The solid room: christmas_preach 0.00-52.75 s, 212 frames at 12 a second
-  THROUGH: RAN on 212 frames of 212
-  SEEN: RAN on 212 frames of 212
-  OWN: RAN on 212 frames of 212
+The solid room: christmas_preach 0.00-53.50 s, 215 frames at 12 a second
+  THROUGH: RAN on 215 frames of 215
+  SEEN: RAN on 215 frames of 215
+  OWN: RAN on 215 frames of 215
   14.75-23.00 s  THROUGH  M forearmR into the counter's panel 3.46 m wide, 0.91-0.96 m up by 4 cm (worst at 20.00 s)  [world-01.jpg]
   14.75-20.50 s  THROUGH  P forearmL into R's body by 13 cm (worst at 19.25 s)  [world-02.jpg]
   14.75-20.50 s  THROUGH  P handL into R's body by 14 cm (worst at 19.25 s)  [world-03.jpg]

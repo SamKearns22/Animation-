@@ -8,6 +8,7 @@
 - **Time:** the drawing costs about 4 to 6 s more a picture at full size, the paper about 6 s less (it is laid at the finished size now, not at twice that): the same film time as before.
 - **A slip, put right:** the look was first saved as `source/rough.py`, over the shot-board tool of that name, and pushed for about an hour (26 Dec). The board tool is back exactly as it was and draws a board; the look is `source/rustic.py`.
 - **Checks:** clipping and solid room clean on the clip; the film's audits say the same with the look on and off (the clip); shadows: the near-hard edge of the passed clip blinked on and off as heads moved (shadowtest, four heads by day and in the dark: 9,079 dots, a clean line about 500 or less), so the edge is soft again, as before 26 Dec, and only the reach is longer: 1,086. What is left is mostly dark hair and dark coats in dim light. Sam is told. Tried and worse: finding shapes on a blurred picture, slivers of hair borrowing the shadow beside them.
+- **Caught on the first film:** a person drawn on a window of another sheet (blocks_haul) was painted on a copy and vanished; put right in blocks_flat.person (26 Dec).
 - **Not done:** a hat on a flat head (no person in the kit wears one but the hard-hatted boat crew, seen small).
 
 **Sam's words**
