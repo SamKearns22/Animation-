@@ -21,7 +21,27 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| layers (the film's own drawing) | NOT KNOWN YET, drawn in christmas_preach_drive.layers | ? about 0.024 x 0.176 m | shot 5; no photo on file; put in by film_plan | drawn |
+| the rope | KNOWN prop, drawn in blocks_haul.draw | hauling rope; 1x | shot 5; no photo on file; put in by film_plan | drawn |
+| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.56 x 3.28 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
+| the rug | set piece, drawn in places_furniture.rug | - | photo references/ad-vanced-notice/study-canons-ashby.jpg; put in by film_plan | drawn |
+| the doorway | set piece, drawn in places_estate.hall_doorway | hall doorway; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the gilt painting | set piece, drawn in places_estate.hall_painting | hall painting; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the fireplace | set piece, drawn in places_estate.carved_mantel | carved mantel; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the portrait | set piece, drawn in places_furniture.wall_picture | - | photo references/sitting/oval-office-armchairs-sofas.jpg; put in by film_plan | drawn |
+| the Christmas tree | set piece, drawn in places_estate.lit_tree | lit tree; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the green chair | set piece, drawn in places_estate.hall_chair | hall chair; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| toy shelves, 14 of them | set piece, drawn in places_toyshop.toy_shelves | toy shelves; 1.30 x 2.30 m (the back shelves, 4) | photo references/places/christmas-preach/shop-02-aisles-roof-signs-swindon-adver.jpg; put in by film_plan | drawn |
+| blue fascia, 2 of them | set piece, drawn in places_toyshop.blue_fascia | - | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the counter | set piece, drawn in places_toyshop.shop_counter | shop counter; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the till | set piece, drawn in places_toyshop.shop_till | shop till; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the sold out sign | set piece, drawn in places_toyshop.counter_notice | counter notice; 1x | photo references/christmas-preach/shop-notice-target-2021.jpg; put in by film_plan | drawn |
+| the right rail | set piece, drawn in places_toyshop.queue_rail | queue rail; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the picture panels on the far wall | set piece, drawn in places_toyshop.picture_band | - | photo references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg; put in by film_plan | drawn |
+| hung stars, 2 of them | set piece, drawn in places_grotto.hung_stars | - | photo references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg; put in by film_plan | drawn |
+| the front of the house | set piece, drawn in places_estate.highgrove_front | highgrove front; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
+| shrub bed, 3 of them | set piece, drawn in places_estate.shrub_bed | shrub bed; 3.40 x 2.10 m (the shrubs on the left), 5.00 x 1.50 m (the shrubs on the right), 1.30 x 0.42 m (the low plant) | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
+| box ball pot, 2 of them | set piece, drawn in places_estate.box_ball_pot | box ball pot; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 

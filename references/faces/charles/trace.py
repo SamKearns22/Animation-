@@ -23,6 +23,15 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=128, jaw_drop=30, rest=dict(l
     looks=dict(                                                 # Christmas Preach: his own face for each shot, in the head's own words (blocks_face); a line said in it moves the mouth on top of it
         warm=dict(smile=.62, wide=.25, worry=.30, brow=.25, lids=1.0, squint=.15),                       # shot 1
         grave=dict(smile=-.38, worry=1.25, brow=.10, lids=.92),                                          # shot 2
+        # shots 1 and 2, a look for each thought (Sam, 26 Dec: "Try and refine the acting in shots 1 and 2"): one look held for a whole line had nothing in it but the mouth
+        composed=dict(smile=.05, brow=.05, lids=.88),                                                    # before he speaks, and when the smile has gone
+        kindly=dict(smile=.45, worry=.45, brow=.55, lids=1.0, squint=.1),                                # "Good afternoon"
+        beaming=dict(smile=1.05, wide=.30, brow=.95, worry=.25, lids=.95, squint=.45),                   # "Merry Christmas"
+        troubled=dict(smile=-.25, worry=.95, brow=.15, lids=.84),                                        # "This year,"
+        sorrow=dict(smile=-.55, worry=1.75, brow=.55, lids=.90),                                         # "an epidemic of scalpers"
+        disdain=dict(smile=-.85, frown=2.0, brow=-.55, browR=1.6, lids=.72, squint=.25, lip_up=.35),     # "smash-and-grab hoodlums"
+        appeal=dict(smile=-.20, worry=1.6, brow=1.35, lids=1.08),                                        # "for many of us"
+        solemn=dict(smile=-.60, worry=1.0, brow=-.25, frown=.4, lids=.86),                               # "Pokemon cards"
         sour=dict(smile=-.95, frown=2.1, lids=.82, squint=.25, pucker=.30, brow=-.55, look=(.55, .05)),   # shot 3, his mouth shut, eyes to the sign
         betrayed=dict(smile=-.50, wide=.65, frown=2.2, brow=-.35, lids=1.08, squint=.2, lip_up=1.3, lip_down=1.5, clench=1),     # shot 4, through his teeth
         unimpressed=dict(smile=-.30, lids=.76, brow=-.15),                                               # shot 5; only his eyes move: look (x, y)
