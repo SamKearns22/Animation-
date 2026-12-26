@@ -26,5 +26,5 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Waiting for Sam to say go
 
-- **The old rough paper look on today's people** (Sam, 26 Dec): a still test sent, two questions open in its own chat; nothing built. notes/rustic-look-job.md.
+- **The old rough paper look on today's people** (Sam, 26 Dec): two still tests sent, his Y or N open in its own chat; nothing built. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").

@@ -6,3 +6,6 @@ Whilst the technical aspects of our characters (bodies, movement, facial recogni
 ### 2026-12-26T10:42:49
 Hello. Please show me 1 and 2 combined.
 
+### 2026-12-26T12:27:23
+I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too but Charles's become too closed?
+
