@@ -1,3 +1,5 @@
+# FINISHED 26 Dec: Sam keeps the people as they are now (see the end)
+
 # Tool job: the new people look 3D to Sam (its own chat, Opus, high; his go, 25 Dec: "Do the two")
 
 **Sam's words:**
@@ -40,3 +42,8 @@
 - **Off means off:** eight drawings of Christmas Preach (2, 7, 16, 18.5, 28, 35, 41 and 50 s) came out dot for dot the same as the main line's, merged 25 Dec. Tools: `notes/learn/look3d/bench.py` (stills, strips, a run), `join.py` (the labelled clip).
 - **On his answer:** make the picked way the only one, take the others out; try walking, side heads (`blocks_side` draws its own: same finish needed there for 2 or 3), `turns: in`, balaclavas; `guides/satire.md` "The look"; the catalogue; one line in notes/christmas-preach.md, and tell him a half-drawn film would mix the two.
 - **Seen, there today too, not mended:** two or three tiny black marks where the King's jaw meets his collar at the far end of a head shake, and on Rayner's collar beside her hair; the inner edge of her hair has no line and is ragged. Mend them with the picked way.
+
+## Done (Sam, 26 Dec: "Keep it with how it is now")
+- **His choice:** none of 1, 2 or 3. The people stay as the kit draws them: the face, the neck, the outlines, and the head shake and nod as they are. A choice, not a mistake (CLAUDE.md, Right first time 7). Do not offer these options again unless he brings the look up.
+- **Taken out of the tool** (`blocks_face`, `blocks_flat`, `blocks_wear` are letter for letter what they were before; git has the options: commit de596a9). `notes/learn/look3d/bench.py` still draws today's people; its ways 1 to 3 and `join.py` need that commit.
+- **Not mended, since he kept things as they are:** the tiny black marks at the King's and Rayner's collars. Told to him.

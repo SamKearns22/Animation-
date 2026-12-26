@@ -509,55 +509,13 @@ TURNED = 27.                                      # a head turned a little towar
 SHAKE_EDGE = .7                                   # how much less than the middle of the face its outline, hair and ears move in a head shake
 
 
-WAY = int(os.environ.get('HEAD_WAY', 0))           # OPTIONS for Sam, off (0) until he picks (notes/look-3d-job.md): 1 the head moves as one stiff flat card; 2 and its face is drawn flatter (paper); 3 and it is cut by hand (cut_by_hand)
-STIFF = 0.9, 2.0                                  # how far the card slides, head units: for each unit of a shake, of a nod. In a shake it also tips on its pin at the neck (blocks_flat._head, TIPS)
-TIPS = .4                                         # degrees for each unit of a shake
-
-
-_CUT = np.random.default_rng(7).uniform(.25, 1, (2, 64, 64)) * (1 - 2 * (np.indices((64, 64)).sum(0) % 2))      # in, out, in, out: nothing drifts to one side
-
-
-def cut_by_hand(p, step, far):
-    """How far scissors strayed from the drawn line at each point p: straight little snips `step` long, `far` at most. The same place always gives the same cut."""
-    from scipy.ndimage import map_coordinates
-    q = np.asarray(p, float); c = (q.reshape(-1, 2) / step + 31.3).T
-    return np.stack([map_coordinates(g, c, order=1, mode='grid-wrap') for g in _CUT], -1).reshape(q.shape) * far
-
-
-def paper(F):
-    """The same traced face as plain cut paper (WAY 2): one even line for everything, no nostrils filled in, brows outlined, thin lips one line and full ones one outlined shape, no shiny hair, the neck the colour of the face. Every traced shape stays where it is."""
-    P = F.P
-    if not P.get('house') or F.knit:
-        return P
-    if not hasattr(F, '_paper'):
-        Q = dict(P); c = Q['col'] = dict(P['col']); lum = lambda v: float(np.dot(v, (.3, .59, .11)))    # noqa: E731
-        Q['house'] = {**P['house'], 'even': 2.5, 'ends': 1.}; c['shade'] = c['ear'] = c['skin']
-        Q['nose'] = {**P['nose'], 'fill': []}; Q['brows'] = {k: {**b, 'ink': 2.5} for k, b in P['brows'].items()}
-        m = P['mouth']; y = {k: np.asarray(m[k], float)[:, 1] for k in ('ot', 'ob')}; full = bool(m.get('full', y['ob'].max() - y['ot'].min() > 24))
-        Q['mouth'] = {**m, 'rim': 2.5 if full else 0, 'full': full}
-        if not full:
-            c['lip'] = c['lip_low'] = c['skin']
-        if 'strand' in c and lum(c['strand']) > lum(c['hair']):
-            c['strand'] = tuple(int(v * .55) for v in c['hair'])
-        Q['strands'] = [{k: v for k, v in st.items() if k != 'c' or lum(v) <= lum(c['hair'])} for st in P.get('strands', [])]
-        if 'glasses' in P:
-            Q['glasses'] = {**P['glasses'], 'glint': 0}
-        F._paper = Q
-    return F._paper
-
-
-def neck_of(F):
-    """The colour of a bare neck: a little darker than the face, or cut from the same paper (WAY 2)."""
-    return (F.P if WAY < 2 else paper(F))['col']['shade']
-
-
 def hang_long(F):
     return bool(F.shells) and F.shells[0]['ys'][-1] > F.y1 + 20
 
 
 class Draw:
     def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0., shake=0., turned=0.):
-        self.F, self.P, self.box, self.bg = F, F.P if WAY < 2 else paper(F), box, bg
+        self.F, self.P, self.box, self.bg = F, F.P, box, bg
         self.turned = float(np.sign(turned)) if R is not None else 0.      # turned a little towards us: +1 the face goes to the right of the picture, -1 to the left (_inward; Sam, 25 Dec, the shop queue)
         self.tin = self.turned                                 # the same, kept while _ln works back from the picture
         self.shake = shake                                     # a flat head shake: the drawn face slides sideways, the outline, hair and ears a little the same way (Sam, 24 Dec)
@@ -572,7 +530,7 @@ class Draw:
                 self.ex[n] = v * k if n != 'lids' else 1 + (v - 1) * k
         self.say, self.big, self.damp = said_as(self.ex)           # the flat cut-out his mouth is now (blocks_speech.CUT), 0 or 1: his own, shut. No jaw ever drops, no chin slides (Sam, 25 Dec)
         self.k = 1 if R is not None else 1.5 if scale > 1 else 2; self.S = scale * self.k           # drawn bigger, then shrunk
-        self.scale = scale; self.hs = self.P.get('house')
+        self.scale = scale; self.hs = F.P.get('house')
         self.solo, self.hang, self.hairline = R is not None, hang, None
         if self.solo:
             yaw = float(np.degrees(np.arctan2(R[0, 2], R[2, 2])))
@@ -584,7 +542,7 @@ class Draw:
             __import__('flat2d').solid('a head turned or tipped in 3D: ' + str(getattr(F, 'who', '') or 'blocks_face'))
         self.nk = None
         if neck is not None:                                     # filled in between its rings
-            if shake or self.turned or WAY and slide:            # the top of the neck goes with the jaw, or its corner shows beside the cheek; at the collar it stands still
+            if shake or self.turned:                             # the top of the neck goes with the jaw, or its corner shows beside the cheek; at the collar it stands still
                 n_ = np.asarray(neck, float); q = n_.reshape(-1, 3); w = 1 - ss(q[:, 1], F.P['mouth_y'] + 10, max(F.y1 + 30, F.P['mouth_y'] + 60))
                 q = q + (self._slid(q) - q) * w[:, None] * (1 if self.R[0, 0] > 0 else -1); neck = q.reshape(n_.shape)
             v = np.concatenate([neck, neck[:, :1]], 1).astype(np.float32); step = .55 if scale > .4 else .8
@@ -630,7 +588,7 @@ class Draw:
                 w = ss(X[:, 1], self.F.y1 + 4, self.F.y1 + 100) if hair is None else np.where(hair, ss(X[:, 1], 40, self.F.y1 + 110), 0)
                 w = w[:, None]
                 if w.any():
-                    T = T * (1 - w) + ((X - PIVOT) @ self.hang.T + PIVOT + self._card()) * w
+                    T = T * (1 - w) + ((X - PIVOT) @ self.hang.T + PIVOT) * w
             return T
         return (X - PIVOT) @ R.T + PIVOT
 
@@ -639,10 +597,6 @@ class Draw:
         if not self.slide and not self.shake and not self.turned:
             return X
         X = np.array(X, float)
-        if WAY:                                                  # one stiff card: every part of the head goes as far as every other
-            if self.turned:
-                X[:, 0] = self._inward(X[:, 0], X[:, 1])
-            return X + np.array([STIFF[0] * self.shake, STIFF[1] * self.slide, 0.])
         if self.turned:
             X[:, 0] = self._inward(X[:, 0], X[:, 1])
         x, y = X[:, 0].copy(), X[:, 1].copy()
@@ -651,10 +605,6 @@ class Draw:
         if self.shake:
             X[:, 0] = x + 2.0 * self.shake * (1 - SHAKE_EDGE * ss(self._from_middle(x, y), 30, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110))
         return X
-
-    def _card(self):
-        """Hair lying on the shoulders is cut from the same card as the head (WAY): it slides with it."""
-        return np.array([STIFF[0] * self.shake, STIFF[1] * self.slide, 0.]) if WAY else 0.
 
     def _from_middle(self, x, y):
         """How far from the middle of the FACE, 125 at its edge. Turned in, the middle is not the middle of the head: counted from there, the eyes and nose were taken for the edge and a head shake
@@ -786,7 +736,7 @@ class Draw:
             q = X[hair]; w = ss(q[:, 1], 40, self.F.y1 + 110); on = w > 0
             if on.any():
                 hair, q, w = hair[on], q[on], w[on][:, None]
-                T[hair] = T[hair] * (1 - w) + ((q - PIVOT) @ self.hang.T + PIVOT + self._card()) * w
+                T[hair] = T[hair] * (1 - w) + ((q - PIVOT) @ self.hang.T + PIVOT) * w
         return T.astype(np.float32)
 
     def _nearest(self, T, I, mid_, D, N, mid, w, h):
@@ -906,12 +856,6 @@ class Draw:
             N[m] = BEARD if 'beard' in self.P and 'foot' not in self.P['beard'] else SKIN; D[m] = t_[:, 2].mean()
         self.D, self.N = D, N
 
-    def _snip(self):
-        """WAY 3: the outline of the head, its hair and ears cut by hand; fixed to the card, so it never crawls. The features inside stay as traced."""
-        h, w = self.N.shape; Y, X = np.mgrid[:h, :w].astype(np.float32); T = np.stack([X.ravel() / RES + self.box[0] - PIVOT[0], Y.ravel() / RES + self.box[1] - PIVOT[1]], 1) @ self.R[:2, :2] * [np.sign(self.R[0, 0]) or 1, 1]
-        d = cut_by_hand(T / 100., .22, .022) * 100 * RES; dx, dy = (v.reshape(h, w).astype(np.float32) for v in d.T)
-        self.N, self.D = (cv2.remap(v.astype(np.float32), X + dx, Y + dy, cv2.INTER_NEAREST).astype(v.dtype) for v in (self.N, self.D))
-
     def field(self, mask, sig=1.5):
         f = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), sig * (1.8 if self.hs else 1))      # the house outline is one smooth pen line
         return cv2.resize(f, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
@@ -1013,7 +957,7 @@ class Draw:
     def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0, facing=None):
         """A pen line: w wide, thinning to `ends` of that at each tip; hidden stretches are left out."""
         if self.hs:                                              # the house line: thin and even
-            w, belly = (w if 'even' not in self.hs or w > 5 else self.hs['even']) * self.hs['pen'], 0; ends = tuple(max(v, self.hs['ends']) for v in ends)
+            w, belly = w * self.hs['pen'], 0; ends = tuple(max(v, self.hs['ends']) for v in ends)
         T = self.turn(X, R); k = self.seen(T, tol) if seen else np.ones(len(T), bool)
         if facing is not None:
             k = k & ((facing[0] @ self.R.T)[:, 2] > facing[1])
@@ -1047,7 +991,7 @@ class Draw:
         self.im[..., :3] = INK
         if self.bg is not None:
             self.im[...] = (*self.bg, 255)
-        self.solids(); self.F.knit or WAY < 3 or self._snip(); BD.front_shape(self); self.turned and self._backhead()                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
+        self.solids(); BD.front_shape(self); self.turned and self._backhead()                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
         P = self.P; c = P['col']
         lw = P.get('lw', 2.6)
         # flat fills with ink, back to front; each lies under those after it, so no gap shows

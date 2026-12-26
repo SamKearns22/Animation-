@@ -164,7 +164,7 @@ def painted(s, n):
     if key not in _PAINT:
         C = Cloth(s['top'])
         L = []
-        skin = __import__('blocks_face').neck_of(B.face_of(s))
+        skin = B.face_of(s).P['col']['shade']
         for d in DESIGN[s['wear']](s, n):
             cl = d.get('closed', 1)
             p = np.asarray(d['p'], float) if d.get('raw') else curve(d['p'], bool(cl))
