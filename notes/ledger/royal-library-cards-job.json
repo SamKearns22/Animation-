@@ -1,0 +1,415 @@
+{
+ "film": "royal-library-cards-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-26",
+   "chat": "a678ed21",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.81,
+   "src": "estimate",
+   "sid": "session_01J1JB7WZcP7haDjZ7wDjHGB",
+   "effort": "medium",
+   "steps": 20,
+   "hist_k": 205,
+   "kinds": {
+    "tool search": 30.1,
+    "page.py": 1.0,
+    "renders": 14.8,
+    "pictures": 7.1,
+    "reading chat records": 0.8,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "app tools (chats, files sent)": 2.2,
+    "Claude's words (thinking and writing)": 38.1,
+    "start-up reading": 5.3,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 20,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 8,
+    "other": 8
+   },
+   "split": {
+    "usd": 2.9667,
+    "total": 2.9667,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 45.8,
+     "Claude's words": 34.1,
+     "carried history": 13.0,
+     "start-up floor": 7.1
+    },
+    "origins": {
+     "Claude's words": 50.6,
+     "result: tool search": 27.2,
+     "result: pictures": 7.6,
+     "start-up floor": 7.1,
+     "result: renders": 3.0,
+     "result: other": 2.4,
+     "result: page.py": 1.6,
+     "messages and reminders": 0.6
+    },
+    "named": {
+     "writing code": 20.5,
+     "reading kit code": 18.8,
+     "writing notes": 16.2,
+     "thinking": 8.8,
+     "looking at pictures": 7.6,
+     "start-up reading (rules, tools, first files)": 7.1,
+     "commands": 4.4,
+     "reading notes": 4.2,
+     "start-up and handover tools": 3.6,
+     "running checks and tools": 2.9,
+     "renders": 1.7,
+     "app tools (chats, files sent)": 1.3,
+     "reading chat records": 1.0,
+     "messages to Sam": 0.6,
+     "reading guides": 0.6,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "the app's notices and reminders": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 8,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/places_furniture.py",
+      12.0,
+      0.1321
+     ],
+     [
+      "source/places_parts.py",
+      6.2,
+      0.0674
+     ],
+     [
+      "source/blocks_poses.py",
+      5.7,
+      0.0626
+     ],
+     [
+      "source/proprows.py",
+      2.2,
+      0.0242
+     ],
+     [
+      "/home/user/Animation-/references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg",
+      1.6,
+      0.0179
+     ],
+     [
+      "/tmp/binders.png",
+      1.6,
+      0.0176
+     ],
+     [
+      "source/film_plan.py",
+      1.6,
+      0.0171
+     ],
+     [
+      "source/physical.py",
+      1.4,
+      0.0154
+     ],
+     [
+      "notes/royal-library-cards-job.md",
+      1.3,
+      0.0153
+     ],
+     [
+      "source/places_estate.py",
+      1.0,
+      0.0109
+     ],
+     [
+      "notes/next-jobs.md",
+      0.9,
+      0.01
+     ],
+     [
+      "guides/kit-catalogue.md",
+      0.9,
+      0.01
+     ],
+     [
+      "notes/look-3d-job.md",
+      0.9,
+      0.01
+     ],
+     [
+      "story/engine-proof-plan.txt",
+      0.8,
+      0.0089
+     ],
+     [
+      "source/engine_proof.py",
+      0.8,
+      0.0089
+     ],
+     [
+      "story/ready-places.txt",
+      0.8,
+      0.0086
+     ],
+     [
+      "source/sizes.py",
+      0.8,
+      0.0081
+     ],
+     [
+      "source/blocks_flat.py",
+      0.7,
+      0.0072
+     ],
+     [
+      "story/head-shake-places.txt",
+      0.2,
+      0.0023
+     ],
+     [
+      "story/head-shake-plan.txt",
+      0.2,
+      0.0023
+     ],
+     [
+      "source/head_shake.py",
+      0.2,
+      0.0023
+     ],
+     [
+      "source/ink.py",
+      0.2,
+      0.0023
+     ],
+     [
+      "/tmp/cards.png",
+      0.2,
+      0.0019
+     ]
+    ],
+    "base_pct": 4.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "guides": 1,
+     "shared:blocks_poses.py": 2,
+     "shared:places_furniture.py": 4,
+     "shared:places_parts.py": 1,
+     "shared:sizes.py": 1,
+     "shared:proprows.py": 1,
+     "shared:film_plan.py": 3,
+     "shared:blocks_flat.py": 2,
+     "shared:head_shake.py": 1,
+     "shared:cards.py": 1,
+     "shared:places.py": 1,
+     "other": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/royal-library-cards-job.md",
+      "cd /home/user/Animation-; git status --short | head; git branch --show-current; ",
+      "",
+      5263
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "cd /home/user/Animation-; git show origin/claude/create-claude-md-oe8z4g:guides/",
+      "",
+      3784
+     ],
+     [
+      2,
+      "other",
+      "shared:blocks_poses.py",
+      "source/places_*.py source/blocks_poses.py source/proprows.py source/film_plan.py",
+      "library-cards",
+      "",
+      6054
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "cd /home/user/Animation-; sed -n 385,639p source/blocks_poses.py # all",
+      "",
+      14715
+     ],
+     [
+      9,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "cd /home/user/Animation-; sed -n 1,140p source/places_furniture.py # all",
+      "",
+      8081
+     ],
+     [
+      12,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "cd /home/user/Animation-; sed -n 140,425p source/places_furniture.py # all",
+      "",
+      17361
+     ],
+     [
+      13,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "cd /home/user/Animation-; sed -n 425,760p source/places_furniture.py # all",
+      "",
+      16835
+     ],
+     [
+      14,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py",
+      "cd /home/user/Animation-; cat source/places_parts.py | sed -n 1,330p # all",
+      "",
+      19726
+     ],
+     [
+      15,
+      "other",
+      "shared:sizes.py",
+      "source/*.py story/ready-places.txt source/sizes.py source/physical.py source/fil",
+      "places_estate\\|places_grotto",
+      "",
+      9021
+     ],
+     [
+      16,
+      "other",
+      "shared:proprows.py",
+      "source/proprows.py",
+      "cd /home/user/Animation-; sed -n 1,130p source/proprows.py # all",
+      "",
+      8959
+     ],
+     [
+      17,
+      "other",
+      "shared:film_plan.py",
+      "guides/*.md story/*.txt source/film_plan.py notes/next-jobs.md guides/kit-catalo",
+      "holds:",
+      "",
+      11113
+     ],
+     [
+      18,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_estate.py source/places_boxroom.py sour",
+      "^@piece\\|^@kind",
+      "",
+      9962
+     ],
+     [
+      19,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_body.py source/body.py source/blocks_poses.p",
+      "def shape\\|def poly\\|def line\\|def disc\\|def tube",
+      "",
+      8090
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/physical.py story/engine-proof-plan.txt source/engine",
+      "'held'\\|\\",
+      "",
+      10129
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_body.py source/physical.py",
+      "def hand_r",
+      "",
+      5571
+     ],
+     [
+      24,
+      "other",
+      "shared:head_shake.py",
+      "story/head-shake-places.txt story/head-shake-plan.txt source/head_shake.py sourc",
+      "sleeping\\|on top\\|def _behind\\|def order",
+      "",
+      5261
+     ],
+     [
+      27,
+      "other",
+      "shared:cards.py",
+      "source/cards.py source/places_library.py notes/royal-library-cards-job.md story/",
+      "oak bookcase",
+      "",
+      2370
+     ],
+     [
+      31,
+      "other",
+      "shared:places.py",
+      "source/places.py source/physical.py source/film_plan.py source/cover.py",
+      "'wall'\\|\\",
+      "",
+      764
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A; git commit -qm \"Handover log: royal librar",
+      "",
+      102
+     ],
+     [
+      43,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; for i in 1 2 3; do git fetch -q origin claude/create-c",
+      "",
+      199
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}

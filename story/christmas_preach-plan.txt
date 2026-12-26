@@ -7,14 +7,16 @@ line 2 K: This year, an epidemic of scalpers and smash-and-grab hoodlums have ma
 line 3 K: I am literally the King of England and not even I can obtain the boosters or expansions I need. | after 0.4, takes 8, off
 line 4 K: I will get my shiny Arceus no matter how much crime you disgusting peasants commit! | after 0.4, takes 6.5
 line 5 K: My nerd servants tried to make me feel better by creating a real Arceus using genetic modification and artificial intelligence. | after 0.5, takes 9, off
-line 6 K: Fuck you, I want the card for my royal collection, not your filthy monstrosity. | after 6.4, takes 6.5
+line 6 K: Fuck you, I want the card for my royal collection, not your filthy Jurassic Park monstrosity. | after 6.4, takes 7.3
 
 ## shot 1 (the hall, as photo 1): to line 2 -0.15
 view: hall wide
 people: K
 K: at 0 1.5, faces us
-K face: warm
+# Sam, 26 Dec: "Try and refine the acting in shots 1 and 2": a look for each thought, not one held through the line
+K face: composed | kindly from 0.45 by 0.65 | beaming from "Merry" by "Merry" +.17 | composed from line 1 end +.12 by line 1 end +.24
 K looks: us
+K nods: at "Good" +.15
 K hand R: on the green chair .36
 K nods: at "Merry"
 
@@ -22,8 +24,11 @@ K nods: at "Merry"
 view: hall close
 people: K
 K hand R: rest
-K face: grave
-K looks: us
+# troubled; sorrow; royal distaste, his eyes away from the word; an appeal, hand on heart; and the cards, deadly serious
+K face: troubled | sorrow from "epidemic" by "epidemic" +.17 | disdain from "smash-and-grab" by "smash-and-grab" +.17 | sorrow from "have" by "have" +.2 | appeal from "many" by "many" +.2 | solemn from "Pokémon" by "Pokémon" +.17
+K looks: us | down from "year," by "year," +.1 | us from "epidemic" by "epidemic" +.1 | left from "hoodlums" by "hoodlums" +.1 | us from "have" by "have" +.1
+K arms: hang | R chest from "for" by "many" +.25
+K nods: at "cards."
 K shakes: slight at "near"
 
 ## shot 3 (the toy shop queue, from its side): to line 4 -0.15

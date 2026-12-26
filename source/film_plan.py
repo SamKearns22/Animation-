@@ -32,6 +32,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
     A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front, and side on with `turns: in`; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
+                                                      `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
@@ -593,12 +594,19 @@ class Film:
                 t = round(self.when(m.group(2), n, s) * FPS) / FPS                                # on a drawing, so that each swing's far end is drawn
                 k.update(t0=t, t1=t + SWINGS[-1][0], by=.55 if m.group(1) else 1.)
             elif ch == 'holds':
-                m = re.match(r'([LR]|both)\s+(\w+)$', what)
+                m = re.match(r'([LR]|both)\s+(\w+)((?:\s+\w+)*)$', what)
                 if not m and what != 'nothing':
                     raise Bad('`holds: R mug`, `holds: both paper` or `holds: nothing`')
                 if m and m.group(2) not in P.FL.HELD:
                     raise Bad(f'nobody has drawn a {m.group(2)} to hold ({", ".join(sorted(P.FL.HELD))}): it needs a photo, its real size (sizes.SIZES) and a drawing first')
-                k['held'] = {} if not m else {sd: dict(kind=m.group(2), two=1) for sd in 'LR'} if m.group(1) == 'both' else {m.group(1): dict(kind=m.group(2))}
+                more = {}
+                if m and m.group(3):                                                             # which one, and how it is held: `R slab tidebell shown`, `both binder open`
+                    import cards
+                    bad = [w for w in m.group(3).split() if w not in cards.WORDS.get(m.group(2), ())]
+                    if bad:
+                        raise Bad(f'a {m.group(2)} has no "{bad[0]}" ({", ".join(cards.WORDS.get(m.group(2), ())) or "no more words"})')
+                    more = dict(words=tuple(m.group(3).split()))
+                k['held'] = {} if not m else {sd: dict(kind=m.group(2), two=1, **more) for sd in 'LR'} if m.group(1) == 'both' else {m.group(1): dict(kind=m.group(2), **more)}
             elif ch == 'sits':
                 m = re.match(rf'({NUM})(\s+on a chair)?$', what)
                 if not m and what != 'stands':

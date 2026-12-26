@@ -5,10 +5,10 @@
 - **Rules that bite next:** 94 (P, Q, R restless, never in step), 30 and 105 (notes 11, 12), 102 (weight and contact)
 - **Done:** the six shots passed by Sam, 25 Dec ("Y proceed full speed to animatic"). Shot 3 movement (points at the sign, two head shakes, her eyes shut and a sigh, his shoulders drop, P Q R shifting foot to foot out of step). Animatic 1 made and sent, 25 Dec: `animations/christmas-preach-vertical.mp4`, 48 s, no sound (no recordings yet), subtitles in, no Hook Text
 - **Notes 14 to 17:** he answered with notes 18 and 19 and passed the shadows ("are fixed"); shot 1's arm and shot 5's framing had no note. **Animatic 2** made 25 Dec (note 20): `animations/christmas-preach-vertical.mp4`, still no recordings
-- **Next:** (Opus, high) his notes on animatic 2. The mouths are finished and in every film (guides/satire.md; session_01J1JB7ZwowXVkBqt1R1QW5q). Then: his six recordings (`source/audio/christmas-preach-1.m4a` to `-6.m4a`, line order; take the plan's `takes` out), the swear bleeped (film_plan's soundtrack does NOT bleep takes yet: build it there first); animatic 3 with his voice
+- **Next:** (Opus, high) his notes on animatic 3 (26 Dec: notes 21, 22). The mouths are finished and in every film (guides/satire.md; session_01J1JB7ZwowXVkBqt1R1QW5q). Then: his six recordings (`source/audio/christmas-preach-1.m4a` to `-6.m4a`, line order; take the plan's `takes` out), the swear bleeped (film_plan's soundtrack does NOT bleep takes yet: build it there first); animatic 3 with his voice
 - **Mouths, done (Sam picked 1, 25 Dec; note 13):** flat cut-outs and a face that acts on the words that matter are in the kit, by themselves: merge the main line and draw shots 1, 2, 4 and 6 again; nothing to change in the plan. Tried on shots 4 and 6: they read as shut teeth and a rage
 - **The people's look:** stays as it is now (Sam, 26 Dec, notes/look-3d-job.md): nothing to draw again
-- **Needs Sam:** Y or notes on animatic 2; six recordings; the Hook Text
+- **Needs Sam:** Y or notes on animatic 3; six recordings; the Hook Text
 - **Read:** job-packs "Build", then "Checks and animatic", the film from story/christmas_preach-plan.txt
 - **Lost / Added:** changed: the King nearer in shot 5 (told to Sam; the camera is the same). Added: the star's light on his face. Before: a slack rope at the end; the gentle servant's hand held out; shot 4 a little wider than shot 2
 - **Checks on animatic 2:** 14 clipping lines, all shot 3, the same as animatic 1's: arms hidden behind people in the packed queue, looked at, nothing seen; shot 5's three servants are not covered by the check. The clean render is source/data/christmas-preach-clean.mp4
@@ -22,7 +22,27 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| layers (the film's own drawing) | NOT KNOWN YET, drawn in christmas_preach_drive.layers | ? about 0.024 x 0.176 m | shot 5; no photo on file; put in by film_plan | drawn |
+| the rope | KNOWN prop, drawn in blocks_haul.draw | hauling rope; 1x | shot 5; no photo on file; put in by film_plan | drawn |
+| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.56 x 3.28 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
+| the rug | set piece, drawn in places_furniture.rug | - | photo references/ad-vanced-notice/study-canons-ashby.jpg; put in by film_plan | drawn |
+| the doorway | set piece, drawn in places_estate.hall_doorway | hall doorway; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the gilt painting | set piece, drawn in places_estate.hall_painting | hall painting; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the fireplace | set piece, drawn in places_estate.carved_mantel | carved mantel; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the portrait | set piece, drawn in places_furniture.wall_picture | - | photo references/sitting/oval-office-armchairs-sofas.jpg; put in by film_plan | drawn |
+| the Christmas tree | set piece, drawn in places_estate.lit_tree | lit tree; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| the green chair | set piece, drawn in places_estate.hall_chair | hall chair; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
+| toy shelves, 14 of them | set piece, drawn in places_toyshop.toy_shelves | toy shelves; 1.30 x 2.30 m (the back shelves, 4) | photo references/places/christmas-preach/shop-02-aisles-roof-signs-swindon-adver.jpg; put in by film_plan | drawn |
+| blue fascia, 2 of them | set piece, drawn in places_toyshop.blue_fascia | - | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the counter | set piece, drawn in places_toyshop.shop_counter | shop counter; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the till | set piece, drawn in places_toyshop.shop_till | shop till; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the sold out sign | set piece, drawn in places_toyshop.counter_notice | counter notice; 1x | photo references/christmas-preach/shop-notice-target-2021.jpg; put in by film_plan | drawn |
+| the right rail | set piece, drawn in places_toyshop.queue_rail | queue rail; 1x | photo references/places/christmas-preach/shop-01-till-counter-schelle-retaildetail.jpg; put in by film_plan | drawn |
+| the picture panels on the far wall | set piece, drawn in places_toyshop.picture_band | - | photo references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg; put in by film_plan | drawn |
+| hung stars, 2 of them | set piece, drawn in places_grotto.hung_stars | - | photo references/patriot-christmas/grotto/01-sylvia-park-grotto-rope-trees-1news.jpg; put in by film_plan | drawn |
+| the front of the house | set piece, drawn in places_estate.highgrove_front | highgrove front; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
+| shrub bed, 3 of them | set piece, drawn in places_estate.shrub_bed | shrub bed; 3.40 x 2.10 m (the shrubs on the left), 5.00 x 1.50 m (the shrubs on the right), 1.30 x 0.42 m (the low plant) | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
+| box ball pot, 2 of them | set piece, drawn in places_estate.box_ball_pot | box ball pot; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
@@ -98,6 +118,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 18 | 5 | 41.0 to 42.6 | "Have Charles close his eyes and shake his head as the servant gets sucked into the portal." | acting (his own new idea) | - | - | done: the eyebrow goes up as the hole opens, then eyes shut and a head shake while the man goes in, open again when he is gone. The shake hardly moved on a face turned in (5 dots): the tool counted from the middle of the head, not of the face. Fixed in the tool (blocks_face._from_middle), every film |
 | 19 | all | the kits | "The twitching shadows are fixed but can we fix them permanently so it doesn't come back in our kits?" (17 passed) | paper look | the fix of note 17 asked for a skin colour and a closed line: tried on all 45 heads it still blinked on others (the skin inside glasses, a beard, dark skin, a dark place) | - | fixed in the tool (house_look._one_paper): no skin colour, no closed line asked for; a shadow fades, never switches; the same by day and in the dark. All 45 heads, blinking dots at full size by day: 21,978 before 25 Dec, 8,516 after note 17, 1,123 now; heads over 100 dots in any light: 34, 25, 7 (hemsworth, farage, cumming, simu-liu ... still have a little). Bench: source/shadowtest.py (by hand, when house_look changes; not an automatic check: that needs his Y) |
 | 20 | all | whole | "Implement all changes and then produce new animatic" | - | - | - | animatic 2: notes 14 to 19 and the mouth chat's way (his pick, 1) |
+| 21 | 6 | line 6 | "Change dialogue to 'filthy Jurassic Park monstrosity'" | script (his own new words) | - | - | done: line 6, "not your filthy Jurassic Park monstrosity." His guessed time 6.5 to 7.3 s, so shot 6 is 0.8 s longer until his recording |
+| 22 | 1, 2 | whole | "Try and refine the acting in shots 1 and 2" | acting | the plan gave one look to a whole line (warm; grave); the stressed-word beats only trembled on top of it | seen before (13) | done: a look for each thought, his own new looks in references/faces/charles/trace.py (composed, kindly, beaming; troubled, sorrow, disdain, appeal, solemn). Added: a small bow at "Good afternoon", eyes down on "year", aside on "hoodlums", his hand to his heart from "for many of us", a nod on "cards" |
 | - | all | the paper | "Can I check we are still using the usual paper colour filter over our videos originally started in the JD Vance film?" | question | - | - | answered: yes, unchanged since 12 Nov (0.70 / 0.45; measured on the films: Milburn .46, this one .43 to .44). The saved animations/ad-vanced-notice-vertical.mp4 has NO paper on it: told him |
 
 | not kit | christmas_preach_drive.py | shot 5 only: this film's creature, ropes and hole laid out on its own drive; the pieces it uses have their rows |

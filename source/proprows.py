@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MARK = 'put in by film_plan'
 LIGHT = {'screen light', 'night', 'moonbeam', 'flicker', 'flood light', 'night behind', 'cloud', 'oval', 'sunlight'}           # light and weather: no size
-ANY = {'hung stars', 'wall picture', 'wall sign', 'wall board', 'wall rail', 'blue fascia', 'picture band', 'rug', 'pot plant', 'terrace', 'shop row', 'street tree'}      # real ones come in every size
+ANY = {'hung stars', 'wall picture', 'wall sign', 'wall board', 'wall rail', 'blue fascia', 'picture band', 'rug', 'pot plant', 'terrace', 'shop row', 'street tree', 'oak bookcase', 'library gallery', 'library carpet'}      # real ones come in every size
 # what a kit function draws, for a film's own extra(): (name, its kind in sizes.SIZES, its size when that is not to be read off the picture). None: no thing with a size (light, dust, a mark, a person: his size is blocks_people's)
 KIT = {'arceus.draw': ('Arceus', 'arceus', None), 'blocks_haul.draw': ('the rope', 'hauling rope', 'RR'), 'blocks_haul.rope': ('the rope', 'hauling rope', 'RR'), 'arceus.noose': ('the rope', 'hauling rope', None), 'arceus.hitch': ('the rope', 'hauling rope', None), 'blocks_haul.marks': None, 'blocks_haul.spray': None,
        'blocks_haul.window': None, 'blocks_haul.own': None, 'blocks_flat.person': None, 'blocks_people.draw': None, 'blocks_flat.chair': ('the kit\'s chair', 'side chair', None),

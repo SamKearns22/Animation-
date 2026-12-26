@@ -32,8 +32,8 @@ Voices only (his N to sounds, 25 Dec). The speech carries on over shots 3 and 5;
 - 6 Daylight. Arceus lands softly. The other two stare, ropes slack. The King's eyes went up with the man and come back down; nothing else on him moved. Laugh: that.
 
 **Shot 6: the hall, closest of all** (line 6)
-"F*** you, I want the card for my royal collection, not your filthy monstrosity."
-- Wants: his card. Feels: pure rage, at the top of his voice. Notice: the Christmas tree still twinkling behind it. Laugh: "filthy monstrosity". Move: the head shakes with the words; half a second of heavy breathing, then the end.
+"F*** you, I want the card for my royal collection, not your filthy Jurassic Park monstrosity."
+- Wants: his card. Feels: pure rage, at the top of his voice. Notice: the Christmas tree still twinkling behind it. Laugh: "filthy Jurassic Park monstrosity". Move: the head shakes with the words; half a second of heavy breathing, then the end.
 
 Questions sent with it, both answered 1: 1 the servant goes in whole, spinning and shrinking (pick; he said no to stretching a falling body, 24 Dec), or stretched long and thin; 2 shot 4 through his teeth and shot 6 a full shout (pick), or both shouted.
 Added by me, named to him: the sky going dark, the ring and star of light (photo 6), the slack ropes and his eyes at the end.
