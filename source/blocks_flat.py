@@ -408,6 +408,7 @@ class Sheet:
         self.im = np.full((self.H, self.W, 3), bg, np.uint8) if not isinstance(bg, np.ndarray) else cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
         self.lw = max(line * PEN * self.px, .8 * ss)                    # never so fine that it breaks up when people are small
 
+    cut = False                                                         # a limb already cut by hand along its middle (tube, WAY 3)
     lab = None                                                          # follow(): which part of a person painted each finished dot (flatsolid.py)
 
     def follow(self):
@@ -433,6 +434,9 @@ class Sheet:
 
     def pt(self, p):
         p = np.asarray(p, float)
+        BF = __import__('blocks_face')
+        if BF.WAY > 2 and not self.cut:                                                      # an option for Sam (notes/look-3d-job.md): clothes cut by hand
+            p = p + BF.cut_by_hand(p, .19, .008)
         return np.stack([self.W / 2 + (p[..., 0] - self.at[0]) * self.px, self.H / 2 - (p[..., 1] - self.at[1]) * self.px], -1)
 
     def mask(self):
@@ -452,6 +456,13 @@ class Sheet:
         """A limb: discs along a path and what lies between them; a cut end is square."""
         m = self.mask() if m is None else m
         path, r = np.asarray(path, float), np.asarray(r, float)
+        if __import__('blocks_face').WAY > 2 and not self.cut:
+            w = __import__('blocks_face').cut_by_hand(path, .19, 1.)
+            self.cut = True
+            try:
+                return self.tube(path + .006 * w, r * (1 + .06 * w[:, 1]), m, start, end)
+            finally:
+                self.cut = False
         d = np.gradient(path, axis=0)
         d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
         nn = np.stack([-d[:, 1], d[:, 0]], 1)
@@ -999,7 +1010,7 @@ def _torso(S, G):
                 f = S.mask()
                 cv2.fillPoly(f, [np.round(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
                 f = np.minimum(f, m)
-                S._ink(f, 0, 0, B.face_of(s).P['col']['shade'] if d['c'] == 'skin' else d['c'])
+                S._ink(f, 0, 0, __import__('blocks_face').neck_of(B.face_of(s)) if d['c'] == 'skin' else d['c'])
             if d.get('w'):
                 S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), d.get('col', INK), clip=m, closed=bool(cl))
         if _kit(s, 'paint'):
@@ -1079,7 +1090,7 @@ def _side_suit(S, G, m):
     S._ink(v, 0, 0, s['shirt'])
     if not s.get('tie'):                                             # an open neck: skin above the top button
         q = np.minimum(S.poly(at([(f(.40) + .02, .372), (f(.40) - .004, .380), (f(.455) - .05, .50), (.2, .50)])), m)
-        S._ink(q, 0, 0, B.face_of(s).P['col']['shade'])
+        S._ink(q, 0, 0, __import__('blocks_face').neck_of(B.face_of(s)))
     if s.get('tie'):
         t = [(f(min(y, .455)) + .02, y) for y in ys] + [(f(min(y, .455)) - .015 * np.clip((y - bot) / .10, 0, 1), y) for y in ys[::-1]]
         q = np.minimum(S.poly(at(t)), m)
@@ -1150,7 +1161,7 @@ def _side_armour(S, G, m):
     f, b = (lambda y: _w(G, y)[1]), (lambda y: _w(G, y)[2])
     at = lambda p: body(G, np.array(p, float) * [g, 1])
     nk = _curve([(-.14, .487), (-.02, .484), (.040, .468), (f(.44) + .03, .430)], False)
-    S.fill(m & S.poly(at(np.vstack([nk, [(.3, .60), (-.3, .60)]]))), B.face_of(s).P['col']['shade'])
+    S.fill(m & S.poly(at(np.vstack([nk, [(.3, .60), (-.3, .60)]]))), __import__('blocks_face').neck_of(B.face_of(s)))
     S.line(at(nk), 1, clip=m)
     for r, c, w in ((.026, s['metal'], .9), (.013, dk(s['metal'], .78), .6)):
         S.shape(S.poly(at([(f(.392) - .022 + r * .45 * math.cos(t), .388 + r * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 33)[:-1]])), c, w, clip=m)
@@ -1903,6 +1914,8 @@ def _head(S, G):
     shake = float(J['F'].get('shake', 0.)) * (1 if abs(wrap(yaw)) < 45 else -1) if facing else 0.      # a head shake: Draw's `shake`, + to the right of the picture
     if HEADS is not None:
         roll, nod, shake = 2 * round(roll / 2), 3 * round(nod / 3), 2 * round(shake / 2)
+    if BF.WAY and facing:
+        roll += BF.TIPS * shake
     turnR = B.Rz(-roll) @ B.Ry(yaw)      # flat (Sam, 24 Dec): never tipped; the nod is Draw's `slide`
     Jn = dict(J, A=np.array([A[0], A[1], 0.]), R=np.array(J['R']), sq=np.array(J['sq']))
     Jn['R'][B.B['head']] = turnR
@@ -1984,7 +1997,7 @@ def _head(S, G):
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
     if tin and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
-        ink, nk_ = np.array(INK, float), np.array(F.P['col']['shade'], float) - np.array(INK, float)
+        ink, nk_ = np.array(INK, float), np.array(BF.neck_of(F), float) - np.array(INK, float)
         w_ = np.clip(1.15 - ((im[..., :3].astype(float) - ink) @ nk_) / (nk_ @ nk_), 0, 1)
         head = np.where(head & (fore == 0), np.where(w_ > .35, w_, 0.), head.astype(float))
     if G['side'] and not facing and not F.P.get('hair') and not F.knit and hasattr(d, 'nk'):
