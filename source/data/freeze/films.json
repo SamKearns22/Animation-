@@ -634,5 +634,16 @@
   "pre": "import house_look; M.whole = lambda t: house_look.apply(M.picture(M.drawn_at(t)).convert('RGBA'))",
   "fn": "whole",
   "posted": "2026-12-24"
+ },
+ "dumbsday-v2": {
+  "module": "dumbsday_v2",
+  "videos": [
+   "dumbsday-v2-final3.mp4"
+  ],
+  "saves": {
+   "dumbsday-v2-final3.mp4": "0108e8d70"
+  },
+  "save": "0108e8d70",
+  "posted": "2026-12-26"
  }
 }
