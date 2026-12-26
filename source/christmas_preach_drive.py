@@ -26,6 +26,7 @@ import blocks_flat as FL         # noqa: E402
 import blocks_haul as H          # noqa: E402
 import cosmic as C               # noqa: E402
 import kit                       # noqa: E402
+import rustic                    # noqa: E402
 
 FPS, D0 = 24, 8.5
 X0 = .30                                                     # where Arceus stands
@@ -346,7 +347,9 @@ def layers(F, t):
     man('G')
 
     def beast(S):
+        bare = S.im.copy()
         A.draw(S, p, dict(neck=A.noose, wheel=lambda s_, R: (A.hitch(s_, R, 'wheel_low'), A.hitch(s_, R, 'wheel_back'))))
+        rustic.thing(S, bare, (p['x'], p['y'] + 1.4), p.get('pitch', 0.))      # the rough paper look's line goes with it
         for t0, n, z, _ in Z['beats']:
             dust(S, Z['stand'][n][1], 0., now - t0, .75 * z)
         for n in ('nf', 'nh'):

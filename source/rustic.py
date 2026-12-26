@@ -8,6 +8,7 @@ Every new film has it with nothing to write. A film that keeps the clean line sa
   pencil(P) .............. pencil lines in the hair, more strands of the trace (blocks_face.Draw, blocks_side.Draw)
   calm(...) .............. lids a little lower, never past a floor; the iris a little smaller (blocks_face.Draw.eye, blocks_side.Draw._eye)
   person(S, G, bare) ..... everything one person painted on a sheet: wobble and uneven pen in the place of the head, the body and each half limb (blocks_flat.person)
+  thing(S, bare, at, turn) the same for an animal, a car, anything else that moves (a film's own extra calls it)
   page, mine, whole, line  the set's own rough line, laid once when the whole picture is painted (film_plan.Film.paint); people have theirs already and are left out of it
   LOOK, colour ........... duller, warmer colours; a longer shadow, more grain (house_look.apply)
 
@@ -182,7 +183,7 @@ def _changed(a, b):
 def person(S, G, bare):
     """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to."""
     RAN[0] += 1
-    ss, page = S.ss, getattr(S, 'page', 1.)
+    ss, page = S.ss, getattr(S, 'page', PAGE[0])
     px, step = 1. / (ss * page), max(1, int(round(page)))                 # a finished dot; and the wobble is worked out at every second one
     mask = _changed(S.im, bare)
     x, y, w, h = cv2.boundingRect(mask)
@@ -243,6 +244,31 @@ def person(S, G, bare):
     _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px)
 
 
+def thing(S, bare, at, turn=0., cut=3., ref=None):
+    """An animal, a car, anything that moves and is no person: everything painted on S since `bare`, made rough in its own place, so its edges go with it and never crawl. at: a point of it, metres;
+    turn: how far it leans, degrees, anticlockwise; ref: dots to a metre its wobble is made for (its size at the middle of the shot), if it grows or shrinks."""
+    if not ON[0]:
+        return
+    RAN[0] += 1
+    mask = _changed(S.im, bare)
+    x, y, w, h = cv2.boundingRect(mask)
+    if not w:
+        return
+    px, q = 1. / (S.ss * getattr(S, 'page', PAGE[0])), 2
+    g = int(round(8 / px))
+    at_ = np.s_[max(0, y - g):min(S.H, y + h + g), max(0, x - g):min(S.W, x + w + g)]
+    H, W = at_[0].stop - at_[0].start, at_[1].stop - at_[1].start
+    yy, xx = np.mgrid[:int(np.ceil(H * px / q)) + 1, :int(np.ceil(W * px / q)) + 1].astype(np.float32)      # every second finished dot
+    A = np.asarray(S.pt(np.asarray(at, float)), float) * px
+    r = S.px * px / (ref or S.px * px)
+    X, Y = (xx * q + at_[1].start * px - A[0]) / r, (yy * q + at_[0].start * px - A[1]) / r
+    c, s = np.cos(-np.radians(turn)), np.sin(-np.radians(turn))
+    (a, b), pen = field(c * X + s * Y + 300, -s * X + c * Y + 200, cut, r, size_of(S.px * px / r))
+    M = np.float32([[px / q, 0, 0], [0, px / q, 0]])
+    big = lambda v: cv2.warpAffine(cv2.GaussianBlur(np.asarray(v, np.float32), (0, 0), .9), M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)      # noqa: E731
+    _lay(S.im, at_, bare, mask, big(c * a - s * b) / px, big(s * a + c * b) / px, big(pen), 1. / px)
+
+
 def _lay(im, at, bare, mask, dx, dy, pen, dot):
     """The piece `at` of im moved by dx, dy, its lines thicker where the pen presses; what was bare shows where an edge has gone in."""
     a, b, mask = im[at], bare[at], mask[at]
@@ -260,10 +286,12 @@ def _lay(im, at, bare, mask, dx, dy, pen, dot):
 
 # ------------------------------------------------------------------------------------------------ the set
 _NOW = {}
+PAGE = [1.]                   # dots of the picture being painted to a finished one: for a sheet that does not say (Sheet.page)
 
 
 def page(img):
     """A new picture begins: nobody is on it yet."""
+    PAGE[0] = img.size[0] / 1080
     _NOW.update(img=img, on=np.zeros(img.size[::-1], bool), rec=np.zeros((*img.size[::-1], 3), np.uint8))
 
 
