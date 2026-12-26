@@ -806,6 +806,827 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-26",
+   "chat": "f3682666",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.7,
+   "src": "estimate",
+   "sid": "session_01J1JB7XojiAEM2qCQsgrZHt",
+   "effort": "medium",
+   "steps": 52,
+   "hist_k": 328,
+   "kinds": {
+    "tool search": 29.9,
+    "whole-file .py read": 0.5,
+    "renders": 7.7,
+    "pictures": 8.6,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "reading chat records": 0.4,
+    "running checks and tools": 0.3,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 38.9,
+    "start-up reading": 10.8,
+    "messages and reminders": 2.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 65,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 13,
+    "pictures": 24,
+    "other": 7
+   },
+   "split": {
+    "usd": 6.2061,
+    "total": 6.2061,
+    "floor_k": 35,
+    "blocks": {
+     "new writes": 37.8,
+     "carried history": 29.5,
+     "Claude's words": 22.4,
+     "start-up floor": 10.4
+    },
+    "origins": {
+     "Claude's words": 37.6,
+     "result: tool search": 34.2,
+     "result: pictures": 12.1,
+     "start-up floor": 10.4,
+     "messages and reminders": 1.9,
+     "result: renders": 1.8,
+     "result: other": 1.1,
+     "result: whole-file .py read": 0.9
+    },
+    "named": {
+     "reading kit code": 22.0,
+     "writing code": 17.0,
+     "looking at pictures": 12.1,
+     "thinking": 11.8,
+     "start-up reading (rules, tools, first files)": 10.4,
+     "reading notes": 7.0,
+     "commands": 5.4,
+     "writing notes": 2.7,
+     "renders": 2.6,
+     "start-up and handover tools": 2.5,
+     "running checks and tools": 2.2,
+     "the app's notices and reminders": 1.3,
+     "messages to Sam": 0.7,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading guides": 0.6,
+     "reading chat records": 0.5,
+     "background-job notices": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 35,
+    "work_step": 13,
+    "work_pct": 0.57,
+    "reads": [
+     [
+      "source/film_plan.py",
+      9.1,
+      0.1533
+     ],
+     [
+      "source/blocks_face.py",
+      6.5,
+      0.1056
+     ],
+     [
+      "source/blocks_flat.py",
+      5.7,
+      0.0947
+     ],
+     [
+      "notes/learn/look3d/rustic_move.py",
+      5.3,
+      0.0931
+     ],
+     [
+      "source/house_look.py",
+      4.3,
+      0.0746
+     ],
+     [
+      "source/blocks_side.py",
+      4.6,
+      0.0742
+     ],
+     [
+      "source/places.py",
+      3.0,
+      0.0514
+     ],
+     [
+      "notes/learn/look3d/bench.py",
+      2.6,
+      0.045
+     ],
+     [
+      "source/blocks_people.py",
+      1.7,
+      0.0284
+     ],
+     [
+      "/home/user/Animation-/animations/rustic-king-eyes.jpg",
+      1.6,
+      0.0282
+     ],
+     [
+      "source/quickrender.py",
+      1.5,
+      0.0239
+     ],
+     [
+      "source/blocks_scene.py",
+      1.3,
+      0.0223
+     ],
+     [
+      "source/freeze.py",
+      1.3,
+      0.0222
+     ],
+     [
+      "notes/next-jobs.md",
+      1.3,
+      0.0222
+     ],
+     [
+      "story/christmas_preach-plan.txt",
+      0.9,
+      0.015
+     ],
+     [
+      "source/places_chamber.py",
+      0.9,
+      0.0147
+     ],
+     [
+      "source/christmas_preach.py",
+      0.7,
+      0.0122
+     ],
+     [
+      "source/film_engine.py",
+      0.7,
+      0.0122
+     ],
+     [
+      "source/cover.py",
+      0.6,
+      0.0094
+     ],
+     [
+      "source/body.py",
+      0.3,
+      0.0055
+     ],
+     [
+      "source/fixcheck.py",
+      0.3,
+      0.0055
+     ],
+     [
+      "source/paperlook.py",
+      0.3,
+      0.0055
+     ]
+    ],
+    "base_pct": 5.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 3,
+     "guides": 1,
+     "shared:house_look.py": 4,
+     "other": 8,
+     "shared:blocks_people.py": 2,
+     "shared:blocks_flat.py": 10,
+     "shared:blocks_scene.py": 1,
+     "shared:christmas_preach.py": 1,
+     "shared:film_plan.py": 7,
+     "shared:places.py": 2,
+     "shared:freeze.py": 2,
+     "shared:blocks_face.py": 5,
+     "shared:quickrender.py": 1,
+     "shared:body.py": 1,
+     "shared:blocks_side.py": 4,
+     "film notes": 3,
+     "shared:places_estate.py": 1,
+     "shared:people_christmas.py": 1,
+     "shared:patriots_2_new.py": 1,
+     "shared:burnham.py": 1,
+     "shared:places_furniture.py": 1,
+     "shared:kittests.py": 3,
+     "shared:humancheck.py": 1,
+     "shared:people.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      911
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/rustic* notes/learn/look3d/rustic_move.py",
+      "python3 source/handover.py -h | head -40; ls notes/rustic* source | head -200; w",
+      "",
+      5951
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/satire.md guides/job-packs.md",
+      "^#",
+      "",
+      4629
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/learn/look3d/rustic_move.py",
+      "python3 source/handover.py start session_01J1JB7YuGsENMmoEQJFZhYJ --notes rustic",
+      "",
+      8726
+     ],
+     [
+      7,
+      "other",
+      "shared:house_look.py",
+      "notes/learn/look3d/rustic_move.py source/house_look.py source/blocks_face.py sou",
+      "sed -n '95,190p' notes/learn/look3d/rustic_move.py; wc -l source/house_look.py s",
+      "",
+      4780
+     ],
+     [
+      10,
+      "other",
+      "shared:house_look.py",
+      "source/*.py source/house_look.py notes/christmas* source/*preach* source/*christ",
+      "house_look|HL\\.(apply|LOOK|on)|\\bHL\\b",
+      "",
+      4953
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "source/*.py notes/learn/look3d/bench.py",
+      "FL\\.person|blocks_flat|def person|def follow|class Sheet|def draw\\b|def draw\\(|S",
+      "",
+      8704
+     ],
+     [
+      12,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "sed -n '70,175p' source/house_look.py",
+      "",
+      6688
+     ],
+     [
+      13,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/blocks_people.py",
+      "sed -n '175,215p' source/house_look.py; echo =====; sed -n '400,553p' source/blo",
+      "",
+      7232
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_flat.py",
+      "sed -n '475,553p' source/blocks_people.py | cut -c1-420; echo ====; sed -n '395,",
+      "",
+      5992
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '436,560p' source/blocks_flat.py | cut -c1-500 | head -100",
+      "",
+      4903
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '2060,2315p' source/blocks_flat.py | cut -c1-600 | head -110",
+      "",
+      5513
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_scene.py",
+      "source/blocks_scene.py",
+      "sed -n '1,60p' source/blocks_scene.py | cut -c1-500; sed -n '430,520p' source/bl",
+      "",
+      5189
+     ],
+     [
+      18,
+      "other",
+      "shared:christmas_preach.py",
+      "source/christmas_preach.py source/film_engine.py",
+      "wc -l source/christmas_preach.py source/film_engine.py && head -60 source/christ",
+      "",
+      5674
+     ],
+     [
+      19,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py source/places_*.py",
+      "wc -l source/film_plan.py source/places.py source/places_*.py; sed -n '1,110p' s",
+      "",
+      11761
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "^( {0,4})(def|class) |LevelCam|house_look|zoom|push",
+      "",
+      3698
+     ],
+     [
+      21,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "^(def|class) ",
+      "",
+      5547
+     ],
+     [
+      22,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '1204,1290p' source/film_plan.py | cut -c1-330",
+      "",
+      5403
+     ],
+     [
+      23,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '1404,1550p' source/film_plan.py | cut -c1-420 | head -118",
+      "",
+      8492
+     ],
+     [
+      24,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '369,402p;453,476p;1520,1550p' source/film_plan.py | cut -c1-330; sed -n ",
+      "",
+      7070
+     ],
+     [
+      25,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '1855,1961p' source/film_plan.py | cut -c1-260; sed -n '132,226p' source/",
+      "",
+      7124
+     ],
+     [
+      26,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/christmas_preach-plan.txt",
+      "sed -n '132,227p' source/film_plan.py | cut -c1-240; head -20 story/christmas_pr",
+      "",
+      7156
+     ],
+     [
+      27,
+      "other",
+      "shared:places.py",
+      "source/places.py source/body.py",
+      "class Cam",
+      "",
+      6632
+     ],
+     [
+      28,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/body.py notes/next-jobs.md",
+      "P\\.canvas\\|def canvas",
+      "",
+      10719
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_face.py",
+      "source/*.py source/christmas source/blocks_face.py",
+      "FL\\.person\\(|FL\\._person|BP\\.draw\\(|\\bP\\.draw\\(|TP\\.draw|side_door|side_done",
+      "",
+      5298
+     ],
+     [
+      30,
+      "other",
+      "shared:quickrender.py",
+      "source/quickrender.py",
+      "cat /tmp/rl/before.log; cd /home/user/Animation- && cat source/quickrender.py | ",
+      "",
+      5841
+     ],
+     [
+      31,
+      "other",
+      "shared:body.py",
+      "source/body.py source/film_engine.py source/finish.py source/preflight.py source",
+      "picture_code\\|def code_print\\|code_from\\|prints",
+      "",
+      4058
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 516,560p source/blocks_face.py | cut -c1-260; sed -n 752,768p source/bloc",
+      "",
+      8891
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 159,200p source/blocks_face.py | cut -c1-260; sed -n 1157,1290p source/bl",
+      "",
+      6659
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cat /tmp/rl/before.log; cd /home/user/Animation- && sed -n 675,751p source/block",
+      "",
+      8011
+     ],
+     [
+      35,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_face.py source/blocks_flat.py source/blocks_",
+      "^(def|class) |^    def ",
+      "",
+      7242
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py notes/learn/look3d/bench.py",
+      "SS\\b\\|SS =",
+      "",
+      5013
+     ],
+     [
+      37,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py",
+      "resize\\|SUPER",
+      "",
+      7522
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1875,2058p source/blocks_flat.py | cut -c1-330 | head -118",
+      "",
+      9259
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_side.py",
+      "source/blocks_side.py source/blocks_face.py source/cover.py",
+      "import",
+      "",
+      7146
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic_move.py notes/learn/look3d/bench.py",
+      "sed -n '/^B.PLAN/,/^def one/p' notes/learn/look3d/rustic_move.py; sed -n 1,45p n",
+      "",
+      3628
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/film_plan.py source/film_engine.py story/christmas_",
+      "lids\\|iris\\|white",
+      "",
+      4864
+     ],
+     [
+      50,
+      "other",
+      "film notes",
+      "story/*-people.txt story/*places.txt",
+      "^# \\|^masked\\|^flat\\|^head",
+      "",
+      9485
+     ],
+     [
+      51,
+      "other",
+      "shared:places_estate.py",
+      "story/head-shake-people.txt story/head-shake-places.txt story/christmas_preach-p",
+      "dark",
+      "",
+      5310
+     ],
+     [
+      52,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_wear.py source/people_faces.py source/peop",
+      "masked|balaclava",
+      "",
+      9587
+     ],
+     [
+      53,
+      "other",
+      "shared:people_christmas.py",
+      "story/*people.txt source/people_christmas.py story/*-plan.txt story/*places.txt ",
+      "blindfold\\|hood\\|knit",
+      "",
+      2440
+     ],
+     [
+      54,
+      "other",
+      "shared:patriots_2_new.py",
+      "source/patriots_2_new.py source/commons*.py source/engine_proof.py source/film_p",
+      "patriots-2-new\\|patriots 2",
+      "",
+      3477
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "^$\\|user\\|sys",
+      "",
+      161
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "cd /tmp/rl && python3 - <<'E' from PIL import Image a=Image.open('t/christmas_pr",
+      "",
+      44
+     ],
+     [
+      62,
+      "other",
+      "shared:burnham.py",
+      "source/places*.py source/burnham.py source/cards.py source/body.py source/letter",
+      "\\.text\\(|def .*(sign|letter|word|text)",
+      "",
+      1743
+     ],
+     [
+      63,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_shop.py source/body.py source/burnham.p",
+      "sed -n 1085,1130p source/places_furniture.py | cut -c1-200; sed -n 144,175p sour",
+      "",
+      5300
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' from PIL import Image T='/tmp/rl/t/'; o=lambda f:Image.open(T+f)",
+      "",
+      408
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/look3d",
+      "cat > /tmp/rl/mend.py <<'E' import sys; sys.path[:0]=['/home/user/Animation-/not",
+      "",
+      225
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "im = _bald_nape(S",
+      "",
+      4790
+     ],
+     [
+      74,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' p='source/blocks_flat.py'; s=open(p,encoding='utf-8').read() a=\"",
+      "",
+      31
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "cat /tmp/rl/cs.log | grep commons",
+      "",
+      57
+     ],
+     [
+      77,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py notes/dumb*",
+      ")\nopen(p,'w',encoding='utf-8').write(s)\nE\npython3 /tmp/rl/mend.py 2>&1 | tail -3",
+      "",
+      31
+     ],
+     [
+      78,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittest* source/shadowtest.py",
+      "python3 source/kittests.py -h 2>&1 | head -20; ls source/kittest* source/shadowt",
+      "",
+      1021
+     ],
+     [
+      83,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 996,1012p source/blocks_flat.py | cut -c1-260; sed -n 1622,1632p source/b",
+      "",
+      4637
+     ],
+     [
+      85,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/rough.py /home/user/Animation-/source/blocks_flat.p",
+      "python3 - <<'E' p='source/blocks_flat.py'; s=open(p,encoding='utf-8').read() i=s",
+      "",
+      67
+     ],
+     [
+      90,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' p='source/blocks_flat.py'; s=open(p,encoding='utf-8').read() s=s",
+      "",
+      245
+     ],
+     [
+      92,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' p='source/blocks_flat.py'; s=open(p,encoding='utf-8').read() def",
+      "",
+      651
+     ],
+     [
+      93,
+      "other",
+      "shared:humancheck.py",
+      ".claude/agents .claude/hooks source/humancheck.py source/clipcheck.py source/pre",
+      "outline\\|thin_edge\\|even line",
+      "",
+      136
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sleep 75; cat /tmp/rl/after.log; tail -3 /tmp/claude-0/-home-user-Animation-/*/t",
+      "",
+      1235
+     ],
+     [
+      96,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 /tmp/rl/cmp.py; python3 source/kittests.py 2>&1 | tail -4",
+      "",
+      711
+     ],
+     [
+      98,
+      "other",
+      "shared:freeze.py",
+      "notes/patriots-2-new.md source/freeze.py notes/*.md",
+      "patriots-2\\|commons",
+      "",
+      1849
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "story/commons-places.txt story/patriots-2-new-places.txt story/patriots-2-new-pe",
+      "^# patriot",
+      "",
+      5803
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "story/patriots-2-new-plan.txt story/commons-people.txt",
+      "changes:\\|shot room",
+      "",
+      2089
+     ],
+     [
+      102,
+      "other",
+      "shared:people.py",
+      "source/people.py story/*people.txt",
+      "child",
+      "",
+      605
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "sleep 60; ls /root/.cache/filmcache/rough-look-1080x1920-ss2/*.png | wc -l; tail",
+      "",
+      129
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
