@@ -16,3 +16,7 @@ Can I check we are still using the usual paper colour filter over our videos ori
 ### 2026-12-26T09:39:46
 Change dialogue to 'filthy Jurassic Park monstrosity'
 
+### 2026-12-26T09:40:11
+Try and refine the acting in shots 1 and 2
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
