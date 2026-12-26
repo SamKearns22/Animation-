@@ -213,7 +213,10 @@
   52.0,
   52.25,
   52.5,
-  52.75
+  52.75,
+  53.0,
+  53.25,
+  53.5
  ],
  "faults": [
   "14.75-23.00 s: solid room THROUGH: M forearmR into the counter's panel 3.46 m wide, 0.91-0.96 m up by 4 cm (worst at 20.00 s)",
@@ -234,9 +237,9 @@
   "clipcheck: COULD NOT TEST (shot 5): 3 flat people (F, G, H) drawn without blocks_people.draw, so nobody checked their own arms, or which of their parts is in front: look at them by eye, or draw them with blocks_people.draw"
  ],
  "world": [
-  "THROUGH: RAN on 212 frames of 212",
-  "SEEN: RAN on 212 frames of 212",
-  "OWN: RAN on 212 frames of 212"
+  "THROUGH: RAN on 215 frames of 215",
+  "SEEN: RAN on 215 frames of 215",
+  "OWN: RAN on 215 frames of 215"
  ],
- "sha1": "f782c40f3958f2d693a544ea977382249229e875"
+ "sha1": "3ee38d570527515b3689b36802d5719ca8dded92"
 }
