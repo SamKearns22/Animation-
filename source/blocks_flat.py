@@ -1395,6 +1395,7 @@ def _neck_w(G):
 def _collar(S, G):
     """What stands round the neck: a shirt collar and tie knot, an open collar, a school shirt in a robe, or a jacket's stand collar."""
     s, v, g = G['s'], G['view'], G['face']
+    G['leaf'] = None
     if _kit(s, 'collar'):
         return _kit(s, 'collar')(S, G)
     if s['wear'] == 'armour':
@@ -1417,8 +1418,10 @@ def _collar(S, G):
         for x, y in ((-.007, .484), (.007, .484), (0, .474), (-.006, .464), (.006, .464)) if s.get('tie_dots') else ():      # the knot has the tie's own pattern
             S.fill(S.disc(body(G, [(x, y)])[0], .0021 * G['k']), s['tie_dots'])
     elif v == 'front':                                             # open at the neck: one leaf each side, down to the top button
+        G['leaf'] = S.mask()
         for sg in (1, -1):
             p = _curve(np.array([(.003, .366), (.003, .366), (n * .52, .430), (n - .003, .486), (n * 1.02, .522), (n * 1.02, .522), (n + .026, .500), (n + .030, .462), (n + .030, .462), (n + .010, .412), (.004, .360), (.004, .360)]) * [sg, 1])
+            S.poly(body(G, p), G['leaf'])
             S.shape(S.poly(body(G, p)), sh, .85)
     elif v == 'back':
         p = [(-n * 1.05, .508), (-n * 1.05, .508), (-n * 1.02, .530), (-n * 1.02, .530), (0, .522), (n * 1.02, .530), (n * 1.02, .530), (n * 1.05, .508), (n * 1.05, .508), (0, .500)]
@@ -1626,6 +1629,8 @@ def _arm(S, G, sd):
                 S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         if G['side'] and sd not in G.get('tucked', ()):                  # a hand up at the chin lies over the shoulder's outline (the line ran across it: Commons, 24 Dec)
             near = near & ~S.disc(G['hand' + sd], r)
+        if rough.ON[0] and G.get('leaf') is not None:                    # the shoulder's line ends under an open collar's leaf (its last bit stood on the collar, a dark speck)
+            near = near & ~G['leaf']
         for q in S.edge(U, 3 * S.ss if cap else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
     else:
@@ -1978,6 +1983,9 @@ def _head(S, G):
     head = (cv2.dilate(fore, e) > 0) & ~behind
     if hasattr(d, 'throat'):
         head &= (N == 0) | (fore > 0)                                 # (a flat side head knows its own ink: no rim of neck comes along under the hair)
+    pen = under = None
+    if behind.any() and rough.ON[0]:
+        fore, head, pen, under = _hair_cut(S, N, fore, behind, scale)
     _w0, _h0 = np.nonzero(head.any(0))[0], np.nonzero((head & ~np.isin(N, (BF.HAIR, BF.HAIRIN))).any(1))[0]
     if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
         o_ = S.pt(np.zeros(2))
@@ -1985,6 +1993,14 @@ def _head(S, G):
         if small > 1:
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
+    rimmed = None
+    if rough.ON[0] and facing and not tin and not F.knit:            # over the collar the jaw's line is drawn afresh, whole and even: cut out of the head's picture it brought scraps of the neck's own line, specks under the King's jaw as he shook his head
+        n_, l_, t_, _ = cv2.connectedComponentsWithStats(fore.astype(np.uint8))
+        fore = fore * ~np.isin(l_, [i for i in range(1, n_) if t_[i, cv2.CC_STAT_AREA] < (8 * scale) ** 2])      # no crumbs
+        q_ = cv2.GaussianBlur(fore.astype(np.float32), (0, 0), max(1., 2.7 * scale / BF.RES)) > .5
+        q_ = cv2.distanceTransform((~q_).astype(np.uint8), cv2.DIST_L2, 5)
+        rimmed = np.clip(S.lw / 2 - q_ + .5, 0, 1) * (q_ > 0) * ~(np.isin(N, (BF.HAIR, BF.HAIRIN)) if behind.any() else behind)
+        head = np.where(fore > 0, 1., rimmed)
     if tin and not F.knit:                                   # over the collar the head brings its own ink and nothing of the neck under it: no pale rim below the chin, the beard or the hair
         ink, nk_ = np.array(INK, float), np.array(F.P['col']['shade'], float) - np.array(INK, float)
         w_ = np.clip(1.15 - ((im[..., :3].astype(float) - ink) @ nk_) / (nk_ @ nk_), 0, 1)
@@ -2008,8 +2024,18 @@ def _head(S, G):
         al = c[..., 3:] / 255
         if over:
             al = al * head[b0 - y0:b1 - y0, a0 - x0:a1 - x0, None]
+            if rimmed is not None:
+                w_ = rimmed[b0 - y0:b1 - y0, a0 - x0:a1 - x0, None].astype(np.float32)
+                c = np.dstack([c[..., :3] * (1 - w_) + np.array(INK, np.float32) * w_, c[..., 3:]])
         r = S.im[b0:b1, a0:a1]
+        shut = None
+        if over and pen is not None:                                 # the pen goes only where clothes cover the hair behind: hair beside hair has no line
+            q = np.s_[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
+            shut = under[q] & (np.abs(r.astype(np.float32) - c[..., :3]).max(-1) > 24)
+            shut = cv2.dilate(cv2.morphologyEx(shut.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2 * S.ss + 1,) * 2, np.uint8)), np.ones((int(S.lw) + 3,) * 2, np.uint8)) * (pen[q] / 255.)
         r[:] = np.round(r * (1 - al) + c[..., :3] * al).astype(np.uint8)
+        if shut is not None:
+            r[:] = np.round(r * (1 - shut[..., None]) + np.array(INK) * shut[..., None]).astype(np.uint8)
     return lay
 
 
@@ -2051,6 +2077,37 @@ def _bald_nape(S, F, im, N, box, scale, roll, g):
     im[..., :3] = (im[..., :3] * (1 - w) + np.array(INK) * w).astype(np.uint8)
     im[..., 3] = np.maximum(im[..., 3], ln * zone)
     return im
+
+
+def _hair_cut(S, N, fore, behind, scale):
+    """Long hair comes over the collar where it hangs in front and stays under it where it hangs behind. The parting between the two was a bare ragged cut with specks of ink beside it: now it is one easy
+    line with the pen on it, like every other edge (Sam's rough look, 26 Dec; a film with `look: smooth` keeps the old one)."""
+    import blocks_face as BF
+    hair = np.isin(N, (BF.HAIR, BF.HAIRIN))
+    f = min(1., .5 / scale)                                           # worked out small: only the broad shape matters
+    size, sm = N.shape[1::-1], lambda m: cv2.resize(m.astype(np.float32), None, fx=f, fy=f, interpolation=cv2.INTER_AREA)      # noqa: E731
+    u = scale * f
+    a, b = sm(fore), sm(behind)
+    all_ = np.maximum(a + b, 1e-3)
+    q = cv2.GaussianBlur(a, (0, 0), 5 * u) / np.maximum(cv2.GaussianBlur(all_, (0, 0), 5 * u), 1e-3)      # of the hair here, how much hangs in front: the hair's own outside edge does not count
+    near = cv2.dilate((b > .5).astype(np.float32), np.ones((int(26 * u) | 1,) * 2, np.uint8))
+    q, near = (cv2.resize(v, size, interpolation=cv2.INTER_LINEAR) for v in (q, near))
+    zone = hair & (near > .5)
+    front = np.where(zone, q > .5, fore > 0)
+    k = max(1, int(round(S.lw)))
+    n_, lab, st, _ = cv2.connectedComponentsWithStats((front & hair).astype(np.uint8))
+    for i in range(1, n_):                                            # no crumbs
+        if st[i, cv2.CC_STAT_AREA] < (14 * scale) ** 2:
+            front[lab == i] = False
+    back = hair & ~front
+    e = np.ones((2 * S.ss + 3,) * 2, np.uint8)
+    rim = cv2.dilate((front & (~hair | (near < .5))).astype(np.uint8), e) > 0      # beside the parting the hair brings only its own line: a scrap of the neck's was a dark speck on the collar
+    head = (front | rim) & ~back
+    cs, _ = cv2.findContours(front.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    ln = np.zeros(N.shape, np.uint8)
+    cv2.drawContours(ln, [c for c in cs if len(c) > 30 * scale], -1, 255, k, cv2.LINE_AA)
+    ln[cv2.dilate(back.astype(np.uint8), np.ones((k + 2,) * 2, np.uint8)) == 0] = 0
+    return front.astype(np.uint8), head, ln, back                      # what comes over the collar; where; the parting's pen line; the hair that stays under
 
 
 def _hair_over(S, G, lay, *arms):

@@ -1505,6 +1505,8 @@ class Film:
             actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
         if rough.ON[0]:
             rough.page(img)
+            import setparts
+            letters, setparts.LETTERS[0] = setparts.LETTERS[0], []
             rough.REF.clear()
             rough.REF.update(self.wobble(s, st))
             extra = [(d, lambda im, fn=fn: rough.whole(im, fn), *q) for d, fn, *q in extra]
@@ -1515,7 +1517,13 @@ class Film:
         actors = [a for a in actors if not any(a is q for q in past)]
         with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
             PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None, feed=crowd and dict(crowd=crowd))
-        return rough.line(img, st['cam'], self.still_zoom(s)) if rough.ON[0] and cover.REC[0] is None else img
+        if rough.ON[0]:
+            found, setparts.LETTERS[0] = setparts.LETTERS[0], letters
+            if letters is not None:
+                letters += found
+            if cover.REC[0] is None:                                                         # (the checks look at people and pieces, not at the set's line)
+                img = rough.line(img, st['cam'], self.still_zoom(s), rough.small((self.name, st['view']), found, img.size[0], st['cam']))
+        return img
 
     def still_zoom(self, s):
         """The zoom this shot's rough line is made for: the middle of all it goes through."""

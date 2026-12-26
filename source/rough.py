@@ -73,6 +73,10 @@ def snip(D):
     q = T / 100. / SNIP[0]
     dx, dy = (noise(i, q[:, 0], q[:, 1], 1.).reshape(h, w) * SNIP[1] * 100 * r for i in (0, 2))
     D.N, D.D = (cv2.remap(v.astype(np.float32), (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_NEAREST).astype(v.dtype) for v in (D.N, D.D))
+    n = (D.N == BF.NECK).astype(np.uint8)                              # a sliver of neck beside the jaw is jaw: its own line ran beside the jaw's, in specks, when a head shook
+    if n.any():
+        thin = n & ~cv2.morphologyEx(n, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(4 * r)) + 1,) * 2))
+        D.N[(thin > 0) & (cv2.dilate((D.N == BF.SKIN).astype(np.uint8), np.ones((2 * int(round(5 * r)) + 1,) * 2, np.uint8)) > 0)] = BF.SKIN
 
 
 def cut(q, k=1.):
@@ -279,27 +283,50 @@ def whole(img, fn):
     return out
 
 
-def _set_field(w, h, cam, z0):
+def small(place, found, w, cam):
+    """The lettering drawn on this set (setparts.LETTERS: words, letter height, middle, in the picture's dots), kept in the view's own dots: the back of a set is drawn once and laid down again. Returns all of it."""
+    k, (z, cx, cy) = w / 1080, cam
+    L = _LETTERS.setdefault(place, {})
+    for text, tall, (x, y) in found:
+        x, y, q = (x / k - 540) / z + cx, (y / k - 960) / z + cy, tall / k / z
+        L[text, round(x / 8), round(y / 8)] = (x, y, .5 * len(text) * q * .85 + q, q)
+    return tuple(L.values())
+
+
+_LETTERS = {}
+
+
+def _set_field(w, h, cam, z0, words=()):
     """The set's wobble for a camera (zoom, middle): read in the view's own dots, so it stays on the wall while the camera moves."""
-    key = (w, h, tuple(round(float(q), 4) for q in cam), round(z0, 4))
+    key = (w, h, tuple(round(float(q), 4) for q in cam), round(z0, 4), words)
     if _NOW.get('key') != key:
         z, cx, cy = cam
         k = w / 1080
         yy, xx = np.mgrid[:h, :w].astype(np.float32)
         u, v = ((xx + .5) / k - 540) / z + cx, ((yy + .5) / k - 960) / z + cy
         (dx, dy), pen = field(u * z0, v * z0, SET, z / z0)
+        if words:                                                    # small lettering stays readable: the smaller, the straighter
+            calm_ = np.ones((h, w), np.float32)
+            for x, y, half, tall in words:
+                f = float(np.clip(tall * z / 40, .2, 1))
+                if f < 1:
+                    X, Y, a, b = ((x - cx) * z + 540) * k, ((y - cy) * z + 960) * k, half * z * k, 1.1 * tall * z * k
+                    at = np.s_[max(0, int(Y - b)):max(0, int(Y + b)), max(0, int(X - a)):max(0, int(X + a))]
+                    calm_[at] = np.minimum(calm_[at], f)
+            calm_ = cv2.GaussianBlur(calm_, (0, 0), 3 * k)
+            dx, dy, pen = dx * calm_, dy * calm_, pen * calm_
         _NOW.update(key=key, field=tuple(np.asarray(q, np.float32) for q in (xx + dx * k, yy + dy * k, pen)))
     return _NOW['field']
 
 
-def line(img, cam, z0):
-    """The set's own rough line on the finished picture. cam: (zoom, cx, cy); z0: the zoom this shot's line was made for."""
+def line(img, cam, z0, words=()):
+    """The set's own rough line on the finished picture. cam: (zoom, cx, cy); z0: the zoom this shot's line was made for; words: small()."""
     from PIL import Image
     a = np.array(img.convert('RGB'))
     h, w = a.shape[:2]
     k = w / 1080
     on = _NOW['on'] & (_changed(a, _NOW['rec']) == 0) if _NOW.get('img') is img else np.zeros((h, w), bool)
-    X, Y, pen = _set_field(w, h, cam, z0)
+    X, Y, pen = _set_field(w, h, cam, z0, words)
     s = cv2.remap(a, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     m = on.astype(np.uint8) * 255
     hit = cv2.remap(m, X, Y, cv2.INTER_LINEAR) > 0
