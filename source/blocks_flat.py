@@ -2199,7 +2199,6 @@ def person(S, G):
     """One person drawn on the sheet, with the rough paper look's own line when the film has it (rustic.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
     if not rustic.ON[0]:
         return _whole(S, G)
-    S.im = np.ascontiguousarray(S.im)
     bare, own = S.im.copy(), S.lab is None
     if own:
         S.follow()
