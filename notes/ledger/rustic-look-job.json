@@ -1,0 +1,744 @@
+{
+ "film": "rustic-look-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-26",
+   "chat": "afa0412e",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.79,
+   "src": "estimate",
+   "sid": "session_01J1JB7YuGsENMmoEQJFZhYJ",
+   "effort": "xhigh",
+   "steps": 51,
+   "hist_k": 260,
+   "kinds": {
+    "tool search": 19.3,
+    "whole-file .py read": 0.7,
+    "page.py": 0.5,
+    "renders": 6.4,
+    "pictures": 6.9,
+    "reading notes": 1.8,
+    "app tools (chats, files sent)": 0.5,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 31.4,
+    "memory lapses (re-paying for the whole chat after a gap)": 22.5,
+    "start-up reading": 8.5,
+    "messages and reminders": 1.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 47,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 23,
+    "other": 8
+   },
+   "split": {
+    "usd": 6.5642,
+    "total": 6.5642,
+    "floor_k": 33,
+    "blocks": {
+     "new writes": 51.5,
+     "Claude's words": 20.9,
+     "carried history": 18.5,
+     "start-up floor": 9.1
+    },
+    "origins": {
+     "Claude's words": 33.5,
+     "cache re-write": 24.0,
+     "result: tool search": 16.2,
+     "result: pictures": 12.0,
+     "start-up floor": 9.1,
+     "result: other": 1.7,
+     "messages and reminders": 1.4,
+     "result: renders": 1.2,
+     "result: page.py": 0.7,
+     "result: whole-file .py read": 0.2
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 24.0,
+     "thinking": 12.5,
+     "looking at pictures": 12.0,
+     "writing code": 11.3,
+     "start-up reading (rules, tools, first files)": 9.1,
+     "reading notes": 6.7,
+     "reading kit code": 5.4,
+     "commands": 4.1,
+     "writing notes": 4.0,
+     "small shell commands (listing, moving, copying)": 2.6,
+     "reading guides": 2.1,
+     "renders": 1.6,
+     "messages to Sam": 1.6,
+     "the app's notices and reminders": 1.0,
+     "running checks and tools": 1.0,
+     "start-up and handover tools": 0.7,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 33,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      7.7,
+      0.1051
+     ],
+     [
+      "source/house_look.py",
+      3.2,
+      0.0507
+     ],
+     [
+      "source/blocks_flat.py",
+      3.4,
+      0.0438
+     ],
+     [
+      "/tmp/rustic/rustic-look-combined.jpg",
+      3.2,
+      0.0381
+     ],
+     [
+      "guides/satire.md",
+      2.1,
+      0.0368
+     ],
+     [
+      "guides/job-packs.md",
+      1.8,
+      0.032
+     ],
+     [
+      "notes/next-jobs.md",
+      1.8,
+      0.0301
+     ],
+     [
+      "notes/look-3d-job.md",
+      1.7,
+      0.029
+     ],
+     [
+      "/tmp/s/mil.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "/tmp/s/pc.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "/tmp/s/all.jpg",
+      1.6,
+      0.0266
+     ],
+     [
+      "/tmp/s/look.jpg",
+      1.6,
+      0.0256
+     ],
+     [
+      "/tmp/s/t/a.png",
+      1.7,
+      0.0255
+     ],
+     [
+      "/tmp/s/b.png",
+      1.6,
+      0.0246
+     ],
+     [
+      "/tmp/s/t/rustic-look-test.jpg",
+      1.6,
+      0.0234
+     ],
+     [
+      "/tmp/s/cmp.jpg",
+      1.6,
+      0.0227
+     ],
+     [
+      "/home/user/Animation-/animations/rustic-look-test.jpg",
+      1.6,
+      0.0218
+     ],
+     [
+      "source/blocks_body.py",
+      1.6,
+      0.0204
+     ],
+     [
+      "source/blocks_people.py",
+      1.8,
+      0.019
+     ],
+     [
+      "/tmp/rustic/m.png",
+      1.6,
+      0.016
+     ],
+     [
+      "/tmp/s/chk.png",
+      1.7,
+      0.0152
+     ],
+     [
+      "/tmp/s/strip.jpg",
+      1.6,
+      0.015
+     ],
+     [
+      "source/ink.py",
+      0.8,
+      0.0132
+     ],
+     [
+      "notes/learn/look3d/bench.py",
+      0.7,
+      0.0105
+     ],
+     [
+      "story/head-shake-people.txt",
+      0.7,
+      0.0094
+     ],
+     [
+      "source/film_plan.py",
+      0.8,
+      0.009
+     ],
+     [
+      "source/quickrender.py",
+      0.8,
+      0.009
+     ],
+     [
+      "notes/learn/look3d/rustic.py",
+      0.7,
+      0.0087
+     ],
+     [
+      "/home/user/Animation-/notes/learn/look3d/bench.py",
+      0.4,
+      0.0071
+     ],
+     [
+      "/home/user/Animation-/notes/ledger/sam/t1r1qw5q.md",
+      0.4,
+      0.0071
+     ],
+     [
+      "guides/film-quality-rules.md",
+      0.5,
+      0.007
+     ],
+     [
+      "notes/rustic-look-job.md",
+      0.5,
+      0.007
+     ],
+     [
+      "notes/learn/look3d/rustic_move.py",
+      0.5,
+      0.005
+     ],
+     [
+      "story/head-shake-places.txt",
+      0.4,
+      0.0039
+     ],
+     [
+      "notes/ledger/sam/eqjfzhyj.md",
+      0.3,
+      0.0038
+     ],
+     [
+      "/tmp/s/adv.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/s/pat.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/s/lal.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/s/p2n.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/s/dum.jpg",
+      0.1,
+      0.0021
+     ]
+    ],
+    "base_pct": 5.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 3,
+     "other": 14,
+     "film notes": 8,
+     "shared:house_look.py": 3,
+     "shared:blocks_flat.py": 3,
+     "shared:blocks_face.py": 13,
+     "shared:blocks_body.py": 1,
+     "shared:film_plan.py": 1,
+     "shared:blocks_people.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "^#",
+      "",
+      2162
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; ls -la animations | awk '{print $5,$9}' | head -300; c",
+      "",
+      7194
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -n '71,170p' /tmp/claude-limits/print-24296-21643.",
+      "",
+      3150
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "cd /home/user/Animation-; sed -n '1,46p' guides/satire.md",
+      "",
+      8363
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "house_look|paper look|paper grain|glossy|dead.eye|rustic|cut-?out",
+      "",
+      18702
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "cd /home/user/Animation-; sed -n '10,40p' notes/next-jobs.md | cut -c1-1500; ls ",
+      "",
+      6530
+     ],
+     [
+      7,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/houseline.py source/paperlook.py source/ink.py sourc",
+      "cd /home/user/Animation-; wc -l source/house_look.py source/houseline.py source/",
+      "",
+      7848
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; for f in listening-and-learning-vertical milburn-verti",
+      "",
+      917
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_flat.py",
+      "notes/look-3d-job.md source/blocks_flat.py source/blocks_face.py",
+      "outline\\|wobbl\\|lumpy\\|_snip\\|WAY\\b\\|STIFF",
+      "",
+      11013
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_face.py",
+      "notes/learn/look3d/bench.py source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 30,90p notes/learn/look3d/bench.py; sed -n 509,",
+      "",
+      5337
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 405,560p source/blocks_flat.py | cut -c1-330",
+      "",
+      5527
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "def \\|class ",
+      "",
+      4834
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 1011,1050p source/blocks_face.py | cut -c1-420",
+      "",
+      2277
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "notes/learn/look3d/bench.py",
+      "cd /home/user/Animation-; (time HEAD_WAY=0 python3 notes/learn/look3d/bench.py s",
+      "",
+      69
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 1226,1262p source/blocks_face.py | cut -c1-380;",
+      "",
+      5771
+     ],
+     [
+      35,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py /home/user/Animation-/notes/learn/look3d",
+      "cd /home/user/Animation-; sed -n 909,914p source/blocks_face.py | cut -c1-600; m",
+      "",
+      1111
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; sed -i \"s/}\\[w\\], True).P\\['col'\\]\\['hair'\\])/}[w], Tr",
+      "",
+      181
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/learn/look3d/rustic.py notes/learn/look3d/rus",
+      "cd /home/user/Animation-; sed -n 78,92p guides/film-quality-rules.md | cut -c1-7",
+      "",
+      3904
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic.py notes/learn/look3d/rustic_sheet.py",
+      "_rustic",
+      "",
+      319
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py notes/look-3d-job.md story/status.md guides/satire.md",
+      "WAY",
+      "",
+      5003
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "notes/learn/look3d notes/learn/look3d/rustic.py",
+      "cd /home/user/Animation-; python3 - <<'E' import sys; sys.path[:0]=['notes/learn",
+      "",
+      1252
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "notes/look-3d-job.md notes/ledger/sam notes/ledger/sam/eqjfzhyj.md",
+      "Keep it with how it is now",
+      "",
+      1098
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic.py notes/learn/look3d/rustic_sheet.py",
+      "today",
+      "",
+      185
+     ],
+     [
+      49,
+      "other",
+      "film notes",
+      "notes/rustic-look-job.md notes/learn/look3d/rustic.py guides/satire.md notes/nex",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/rustic-look-job.md'; s=open(p",
+      "",
+      514
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      "notes/rustic-look-job.md",
+      "cd /home/user/Animation-; H=$(git rev-parse HEAD); echo $H; git ls-remote origin",
+      "",
+      578
+     ],
+     [
+      52,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py source/house_look.py notes/rustic-lo",
+      "cd /home/user/Animation-; git status --short | head -3; git fetch -q origin clau",
+      "",
+      3566
+     ],
+     [
+      53,
+      "other",
+      "shared:blocks_face.py",
+      "source/*.py source/blocks_face.py story/head-shake-people.txt",
+      "BF.load\\|BF.house\\|BF.Face(\\|blocks_face.load\\|Face(",
+      "",
+      5884
+     ],
+     [
+      54,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_flat.py source/blocks_people.py source/block",
+      "y0\\b\\|F\\.y1\\|\\.crown\\|HEAD_H\\|head_h",
+      "",
+      6474
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic.py notes/learn/look3d/rustic_sheet2.py",
+      "cd /home/user/Animation-; sed -i \"s/'Sid': (60, 44, 34)/'Sid': (70, 56, 44)/\" no",
+      "",
+      259
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_speech.py",
+      "dimple\\|corner",
+      "",
+      5736
+     ],
+     [
+      62,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py /home/user/Animation-/notes/learn/look3d/rustic.py notes/l",
+      "cd /home/user/Animation-; sed -n 1393,1400p source/blocks_face.py | cut -c1-240;",
+      "",
+      632
+     ],
+     [
+      64,
+      "other",
+      "film notes",
+      "notes/rustic-look-job.md notes/learn/look3d/rustic.py notes/next-jobs.md notes/l",
+      "reject\\|error",
+      "",
+      202
+     ],
+     [
+      66,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py source/quickrender.py source/blocks_flat.py sour",
+      "\\.did(\\|\\.follow()\\|\\.labels()",
+      "",
+      3098
+     ],
+     [
+      67,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/quickrender.py source/blocks_flat.py",
+      "_snip",
+      "",
+      6540
+     ],
+     [
+      68,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 420,475p source/blocks_people.py | cut -c1-330;",
+      "",
+      6676
+     ],
+     [
+      69,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def body(\\|^def _on(\\|^def limb\\|G\\['arm\\|G\\['leg\\|G\\['path",
+      "",
+      4802
+     ],
+     [
+      70,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_people.py source/film_plan.py story/engine-p",
+      "strands",
+      "",
+      7502
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "story/head-shake-places.txt notes/learn/look3d",
+      "cd /home/user/Animation-; cat story/head-shake-places.txt | head -40 | cut -c1-2",
+      "",
+      1457
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic_move.py",
+      "^user\\|^sys",
+      "",
+      517
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic_move.py",
+      "^user\\|^sys",
+      "",
+      54
+     ],
+     [
+      76,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py notes/learn/look3d/rustic_move.py",
+      "cd /home/user/Animation-; sed -n '/^ def crosses(/,/^ def features/p' source/blo",
+      "",
+      948
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic_move.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/learn/look3d/rustic_move.py';",
+      "",
+      40
+     ],
+     [
+      86,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "cd /home/user/Animation-; sed -n '/^def shapes/,/thickness: how far/p' source/ho",
+      "",
+      1551
+     ],
+     [
+      87,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py notes/learn/look3d/rustic_move.py /home/user/Animation-/not",
+      "_disk(",
+      "",
+      670
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "notes/learn/look3d/rustic_move.py",
+      "^Sid walks",
+      "",
+      90
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "notes/learn/look3d/rustic_sheet3.py notes/rustic-look-job.md notes/learn/look3d/",
+      "rough paper look",
+      "",
+      248
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "rustic_move.py run",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 1
+  }
+ ],
+ "checks": {}
+}
