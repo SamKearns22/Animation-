@@ -3,6 +3,8 @@
 Title: Dumbsday V2. Sam, 22 Dec 2026: "Y to all, consider this a different branch of the film, Dumbsday V2, so that the
 original is protected." Same script, takes, shots and framings as the original (locked); only the seven points below.
 
+**Posted 26 Dec 2026** (Sam: "post"): animations/dumbsday-v2-final3.mp4, saved in films.json as dumbsday-v2 (save 0108e8d70, bookmark film/dumbsday-v2). Nothing open.
+
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Needs Sam:** his notes on the final with the new beards (**animations/dumbsday-v2-final3.mp4**, sent 25 Dec, his "Y" to it that morning; now the one to post), or "posted".
 - **Next:** once posted: films.json and its saved copy. Any change is redrawn from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final; clean render there: animations/dumbsday-v2-flat-clean3.mp4), never the main line: there everyone's talking mouths and tipped heads are drawn differently (looked at, 25 Dec).

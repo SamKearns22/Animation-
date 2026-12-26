@@ -4,9 +4,7 @@
 
 ## Films
 
-**Dumbsday V2** (notes/dumbsday-v2.md)
-Needs Sam: his notes on the final with the new beards (**animations/dumbsday-v2-final3.mp4**, sent 25 Dec, his "Y" to it that morning; now the one to post), or "posted".
-Next: once posted: films.json and its saved copy. Any change is redrawn from the branch **claude/dumbsday-v2-beards** (made from claude/dumbsday-v2-final;
+None in the making.
 
 ## Jobs under way
 
