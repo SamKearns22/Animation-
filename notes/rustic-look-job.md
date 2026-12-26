@@ -6,6 +6,10 @@
 
 **Sent to him:** `animations/rustic-look-test.jpg` (the three films he named; today; 1; 2). Waiting for: question 1 (1, 2 or leave it) and question 2 (pushed head shapes for new people, Y/N).
 
+**26 Dec, his reply:** "Please show me 1 and 2 combined." Version 2 already holds version 1, so read as questions 1 and 2 together. Sent `animations/rustic-look-combined.jpg`: Burnham, Rayner, the King and an invented man, each today | version 2 | version 2 with an odder head. Waiting for: build the third column, Y/N; and if Y, who gets an odder head.
+- How: `ODD=1 python3 notes/learn/look3d/rustic.py OUT.png 0,1,3,4` (and once without ODD), then `rustic_sheet2.py`. `odd()` moves the trace's own points before the head is built (outline, hair, features, ears), a few numbers a person in `ODD`: taller, other widths, eyes, nose and mouth 10 to 24% smaller, one or two features pushed.
+- Not carried over yet: the King's `looks`, beards, side views, open mouths, hats. Also worth knowing: `blocks_face.HOUSE['push']` = .5 halves the exaggeration written in every trace since the 23 Dec finish.
+
 ## Found by looking (old films beside Patriot Christmas, Patriots 2 new, Dumbsday V2, Christmas Preach)
 - Outlines: ours are perfectly smooth curves; the old ones are straight snips with a pen line that catches and breaks.
 - Eyes: ours are realistic (white, coloured iris, round pupil) and rather open. Milburn's and Vance's are small and half shut; Patriots 2's are a plain dot.
