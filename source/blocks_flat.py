@@ -25,7 +25,7 @@ import cv2
 import numpy as np
 
 import blocks_body as B
-import rough
+import rustic
 from blocks_body import INK, SG, YS, dk, rad
 
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
@@ -1629,7 +1629,7 @@ def _arm(S, G, sd):
                 S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         if G['side'] and sd not in G.get('tucked', ()):                  # a hand up at the chin lies over the shoulder's outline (the line ran across it: Commons, 24 Dec)
             near = near & ~S.disc(G['hand' + sd], r)
-        if rough.ON[0] and G.get('leaf') is not None:                    # the shoulder's line ends under an open collar's leaf (its last bit stood on the collar, a dark speck)
+        if rustic.ON[0] and G.get('leaf') is not None:                    # the shoulder's line ends under an open collar's leaf (its last bit stood on the collar, a dark speck)
             near = near & ~G['leaf']
         for q in S.edge(U, 3 * S.ss if cap else 3.5 * S.ss):
             S.stroke(q, clip=near, closed=True)
@@ -1934,10 +1934,10 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (rough.ON[0], s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (rustic.ON[0], s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (rough.ON[0], id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (rustic.ON[0], id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
@@ -1984,7 +1984,7 @@ def _head(S, G):
     if hasattr(d, 'throat'):
         head &= (N == 0) | (fore > 0)                                 # (a flat side head knows its own ink: no rim of neck comes along under the hair)
     pen = under = None
-    if behind.any() and rough.ON[0]:
+    if behind.any() and rustic.ON[0]:
         fore, head, pen, under = _hair_cut(S, N, fore, behind, scale)
     _w0, _h0 = np.nonzero(head.any(0))[0], np.nonzero((head & ~np.isin(N, (BF.HAIR, BF.HAIRIN))).any(1))[0]
     if len(_w0) and len(_h0):                                        # where the head came out, metres (left, foot, right, top; hanging hair does not lengthen it): the closer look and the face-size line read it
@@ -1994,7 +1994,7 @@ def _head(S, G):
             c_ = [float(px[0]) - o_[0], o_[1] - float(px[1])] * 2
             G['head_box'] = tuple((b * S.px - m) * small / S.px + m / S.px for b, m in zip(G['head_box'], c_))
     rimmed = None
-    if rough.ON[0] and facing and not tin and not F.knit:            # over the collar the jaw's line is drawn afresh, whole and even: cut out of the head's picture it brought scraps of the neck's own line, specks under the King's jaw as he shook his head
+    if rustic.ON[0] and facing and not tin and not F.knit:            # over the collar the jaw's line is drawn afresh, whole and even: cut out of the head's picture it brought scraps of the neck's own line, specks under the King's jaw as he shook his head
         n_, l_, t_, _ = cv2.connectedComponentsWithStats(fore.astype(np.uint8))
         fore = fore * ~np.isin(l_, [i for i in range(1, n_) if t_[i, cv2.CC_STAT_AREA] < (8 * scale) ** 2])      # no crumbs
         q_ = cv2.GaussianBlur(fore.astype(np.float32), (0, 0), max(1., 2.7 * scale / BF.RES)) > .5
@@ -2196,8 +2196,8 @@ def _person_on(S, G):
 
 
 def person(S, G):
-    """One person drawn on the sheet, with the rough paper look's own line when the film has it (rough.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
-    if not rough.ON[0]:
+    """One person drawn on the sheet, with the rough paper look's own line when the film has it (rustic.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
+    if not rustic.ON[0]:
         return _whole(S, G)
     S.im = np.ascontiguousarray(S.im)
     bare, own = S.im.copy(), S.lab is None
@@ -2205,7 +2205,7 @@ def person(S, G):
         S.follow()
         S.own = True                                                # (nobody asked for the parts: the clipping checks' side door stays open)
     out = _whole(S, G)
-    rough.person(S, G, bare)
+    rustic.person(S, G, bare)
     if own:
         S.lab, S.own = None, False
     return out

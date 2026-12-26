@@ -18,7 +18,7 @@ import sys
 
 import cv2
 import numpy as np
-import rough
+import rustic
 from scipy.interpolate import CubicSpline, PchipInterpolator, RBFInterpolator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -992,7 +992,7 @@ class Draw:
         self.im[..., :3] = INK
         if self.bg is not None:
             self.im[...] = (*self.bg, 255)
-        self.solids(); rough.ON[0] and not self.F.knit and rough.snip(self); BD.front_shape(self); self.turned and self._backhead()                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
+        self.solids(); rustic.ON[0] and not self.F.knit and rustic.snip(self); BD.front_shape(self); self.turned and self._backhead()                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
         P = self.P; c = P['col']
         lw = P.get('lw', 2.6)
         # flat fills with ink, back to front; each lies under those after it, so no gap shows
@@ -1035,13 +1035,13 @@ class Draw:
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
         self.hairlines = {}
         self.hairline = np.True_ if self.solo and hang_long(self.F) else None
-        for n, st in enumerate(list(P.get('strands', [])) + (rough.pencil(self.F) if rough.ON[0] else [])):
+        for n, st in enumerate(list(P.get('strands', [])) + (rustic.pencil(self.F) if rustic.ON[0] else [])):
             sides = (-1, 1) if st.get('side') else (2,) if st.get('back') else (0,)
             for sd in sides:
                 if st.get('only') and sd != st['only']:
                     continue
                 X = self.F.on_hair(smooth(st['p'], 60), st.get('n', 0), sd)
-                if self.hs and st.get('face') != rough.PENCIL and self.crosses(X, (self.F.normal, st.get('face', .42 if not sd else .74)), plait=('plait', sd != 0) if 'face' in st else None):
+                if self.hs and st.get('face') != rustic.PENCIL and self.crosses(X, (self.F.normal, st.get('face', .42 if not sd else .74)), plait=('plait', sd != 0) if 'face' in st else None):
                     continue
                 self.stroke(X, st.get('w', 1.7), st.get('c', c['strand']), clip=hair, a=st.get('a', 1), tol=12, facing=(self.F.normal, st.get('face', .42 if not self.hs or not sd else .74)))
         self.hairline = None
@@ -1223,10 +1223,10 @@ class Draw:
         on = self.side_eye(e, sg); sn = on == F.on_skin or abs(self.yaw) > 101           # an eye opened towards the side is drawn whole
         up, lo = smooth(e['up'], 40), smooth(e['lo'], 40)
         op = ex.get('lids', 1.0)
-        if rough.ON[0]:                                            # calmer eyes (rough.calm)
-            op, small = rough.calm(op, e['iris'][2], float(np.max(lo[:, 1] - up[:, 1])))
+        if rustic.ON[0]:                                            # calmer eyes (rustic.calm)
+            op, small = rustic.calm(op, e['iris'][2], float(np.max(lo[:, 1] - up[:, 1])))
             e = {**e, 'low': 2.4, 'lash': 4.6 if small < .958 else 4.0, 'iris': (*e['iris'][:2], e['iris'][2] * small)}
-            c = {**c, 'white': rough.WHITE}
+            c = {**c, 'white': rustic.WHITE}
         op *= 1 - ex.get('blink', 0)                               # both inner corner to outer corner, or left to right
         q = np.linspace(0, 1, 40)
         base = lo.copy()

@@ -31,7 +31,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
-import rough                            # noqa: E402
+import rustic                            # noqa: E402
 import blocks_folk as FO                # noqa: E402
 import blocks_poses as PO               # noqa: E402
 import blocks_shapes as SH              # noqa: E402
@@ -454,10 +454,10 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             first(S, G)
         if follow:
             S.follow()
-        if rough.ON[0] and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
+        if rustic.ON[0] and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
             before = S.im.copy()
             FL.person(S, G)
-            theirs.append(cv2.resize(rough._changed(S.im, before), (w, h), interpolation=cv2.INTER_AREA))
+            theirs.append(cv2.resize(rustic._changed(S.im, before), (w, h), interpolation=cv2.INTER_AREA))
         else:
             FL.person(S, G)
         parts[:] = (S.labels(), S.names, S.lab) if follow else ()
@@ -498,8 +498,8 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         return G
     under[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
     img.paste(Image.fromarray(under).crop(trim).convert(img.mode), bx[:2])
-    if rough.ON[0]:
-        rough.mine(img, bx, (own if own is not None else a)[trim[1]:trim[3], trim[0]:trim[2]] * (a[trim[1]:trim[3], trim[0]:trim[2]] > 0) > 0)
+    if rustic.ON[0]:
+        rustic.mine(img, bx, (own if own is not None else a)[trim[1]:trim[3], trim[0]:trim[2]] * (a[trim[1]:trim[3], trim[0]:trim[2]] > 0) > 0)
     return G
 
 

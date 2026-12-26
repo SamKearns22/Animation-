@@ -8,7 +8,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
     python3 source/NAME.py cast | stills | check | final  as every film (main())
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
-    look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rough.py), which every new film has
+    look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rustic.py), which every new film has
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -315,7 +315,7 @@ def _walk(who, kind, way, secs):
     return out, go, pace
 
 
-import rough                     # noqa: E402  the rough paper look
+import rustic                     # noqa: E402  the rough paper look
 import blocks_body as B_         # noqa: E402  (after the page's own B)
 
 
@@ -1421,7 +1421,7 @@ class Film:
         first = None
         if p['f'].get('tipped'):
             import blocks_topple as TP
-            return rough.whole(img, lambda im: TP.draw(im, cam, p))
+            return rustic.whole(img, lambda im: TP.draw(im, cam, p))
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
@@ -1500,16 +1500,16 @@ class Film:
                 hx, hd = ([float(np.clip(v, *e)) for v in w] for w, e in zip(zip(*H), ((b.x0, b.x1), (b.d0, b.d1))))
                 actors.append((min(self.seen(st['view'], x, b.d0)[1] for x in hx) - .02, arm(p, sds, b), *([(min(hx) - .06, max(hx) + .06, b.z1 + .01, b.z1 + .3, min(hd) - .06, max(hd) + .06)] if turned else [])))
         for c in st['things']:
-            fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: rough.whole(im, lambda im: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view'])))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
+            fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: rustic.whole(im, lambda im: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view'])))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
             actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
-        if rough.ON[0]:
-            rough.page(img)
+        if rustic.ON[0]:
+            rustic.page(img)
             import setparts
             letters, setparts.LETTERS[0] = setparts.LETTERS[0], []
-            rough.REF.clear()
-            rough.REF.update(self.wobble(s, st))
-            extra = [(d, lambda im, fn=fn: rough.whole(im, fn), *q) for d, fn, *q in extra]
+            rustic.REF.clear()
+            rustic.REF.update(self.wobble(s, st))
+            extra = [(d, lambda im, fn=fn: rustic.whole(im, fn), *q) for d, fn, *q in extra]
         actors += [(d, fn) for d, fn, *_ in extra]
         crowd = self.crowd(s, t)
         door = next((q for q in self.pieces(st['view']) if q.it['kind'] == 'swing doors' and abs(q.cam_at[0] - q.mid[0]) < 3), None)
@@ -1517,12 +1517,12 @@ class Film:
         actors = [a for a in actors if not any(a is q for q in past)]
         with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
             PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None, feed=crowd and dict(crowd=crowd))
-        if rough.ON[0]:
+        if rustic.ON[0]:
             found, setparts.LETTERS[0] = setparts.LETTERS[0], letters
             if letters is not None:
                 letters += found
             if cover.REC[0] is None:                                                         # (the checks look at people and pieces, not at the set's line)
-                img = rough.line(img, st['cam'], self.still_zoom(s), rough.small((self.name, st['view']), found, img.size[0], st['cam']))
+                img = rustic.line(img, st['cam'], self.still_zoom(s), rustic.small((self.name, st['view']), found, img.size[0], st['cam']))
         return img
 
     def still_zoom(self, s):
@@ -1568,7 +1568,7 @@ class Film:
     def key(self, t, extra=()):
         """A fingerprint of everything that is on the drawing at t."""
         st = self.state(t)
-        return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rough.ON[0] else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
+        return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rustic.ON[0] else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
                            *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
 
@@ -1753,7 +1753,7 @@ def film(g, name):
     import subtitles as SUB
     B.SMOOTH[0] = True           # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"); set by a film, not by reading this file
     F = Film(name)
-    rough.ON[0] = F.D['look'] != 'smooth'                          # the film's own setting: the rough paper look, unless its plan says otherwise
+    rustic.ON[0] = F.D['look'] != 'smooth'                          # the film's own setting: the rough paper look, unless its plan says otherwise
     one = lru_cache(4)(lambda t: F.state(t))
     more = lambda t: list(g['extra'](t)) if g.get('extra') else []                                # noqa: E731
 

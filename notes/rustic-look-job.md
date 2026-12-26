@@ -1,7 +1,7 @@
 # Tool job: the rough paper look, built in for every new film (Sam's Y, 26 Dec; its own chat, Opus, medium)
 
 ## Where things stand
-- **BUILT 26 Dec, chat 1.** All of it is in `source/rough.py` (its MAP says what is where) and called by blocks_face, blocks_side, blocks_flat, blocks_people, house_look, film_plan, film_engine. The clip drawn by the finished tools alone: `animations/rough-look-clip.mp4` (story/rough-look-*.txt). **Waits for Sam:** is it passed for every new film (Y or notes).
+- **BUILT 26 Dec, chat 1.** All of it is in `source/rustic.py` (its MAP says what is where) and called by blocks_face, blocks_side, blocks_flat, blocks_people, house_look, film_plan, film_engine. The clip drawn by the finished tools alone: `animations/rough-look-clip.mp4` (story/rough-look-*.txt). **Waits for Sam:** is it passed for every new film (Y or notes).
 - **One setting:** `look: smooth` in a plan keeps the clean line: Christmas Preach (eight drawings dot for dot the same), The Patriots 2 rebuilt, the Commons scene. Nothing written: rough. A film older than the plan files is always smooth.
 - **Tried and looked at, phone size and full size:** a push in, side and turned-in heads (snips there now too), a full beard, stubble, moustaches, bald heads, a child, a balaclava in the dark and on a trolley, a full House of Commons, a boat at sea, ropes and magic at night, hands on a desk, small signs.
 - **Mended (rough look only):** long hair over a collar has a pen line, no ragged edge and no specks at the collar (Rayner); no specks under the jaw as a head shakes (the King). The shadow under a full lip is one clean shape.

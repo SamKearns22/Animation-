@@ -279,8 +279,8 @@ def _frame_once(args):
     t = i / j['fps']
     j['set_ss'](j['ss'])
     path = os.path.join(j['cache'], f'{i:04d}.png')
-    import rough
-    rough.ON[0] = j.get('rough', False)            # the film's own setting (its plan); a film from before the plan files keeps its clean line
+    import rustic
+    rustic.ON[0] = j.get('rough', False)            # the film's own setting (its plan); a film from before the plan files keeps its clean line
     import fixtrace                               # fixcheck.py (Sam, 21 Dec): each bearded head's place, beside the
     fixtrace.start()                              # frame (NNNN.fix.json), for the fix checks
     reuse = reuse and frame_kept(path, j['prints'][i])   # kept only if drawn by this code

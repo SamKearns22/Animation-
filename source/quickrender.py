@@ -61,11 +61,11 @@ def look(pic, size):
     k = pic.size[0] // size[0]
     if k < 2 or pic.size != (size[0] * k, size[1] * k):
         return None
-    import rough
-    key = ('small', *size, rough.ON[0])
+    import rustic
+    key = ('small', *size, rustic.ON[0])
     if key not in H._PAPER:
         was = H.LOOK['paper_depth']
-        H.LOOK['paper_depth'] = rough.LOOK['paper_depth'] if rough.ON[0] else was
+        H.LOOK['paper_depth'] = rustic.LOOK['paper_depth'] if rustic.ON[0] else was
         try:
             sheet = Image.fromarray(H.paper(*pic.size))
         finally:

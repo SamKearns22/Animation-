@@ -13,7 +13,7 @@ picture's flat colours, not from its black outlines: an outline belongs to the s
 """
 import numpy as np
 from PIL import Image
-import rough
+import rustic
 from scipy import ndimage as nd
 
 # The one setting (brief: "a single setting so it can be changed"). Sizes are at 1080 wide and scale with the picture.
@@ -235,7 +235,7 @@ def edges(a):
 # ------------------------------------------------------------------------------------------------------------ apply
 def apply(img, sheet=None):
     """The house look on one drawing (PIL image, no captions yet) -> PIL RGB image. sheet: the paper to lay it on (quickrender: the full sheet made smaller)."""
-    if rough.ON[0]:
+    if rustic.ON[0]:
         return _rough(img, sheet)
     a = np.asarray(img.convert('RGB'), np.float32) / 255
     a = lay_on_paper(edges(a), LOOK['paper'], sheet)
@@ -243,15 +243,15 @@ def apply(img, sheet=None):
 
 
 def _rough(img, sheet=None):
-    """The rough paper look's colours, shadows and grain (rough.py; Sam, 26 Dec). A picture drawn bigger than 1080 wide is made that size first: the grain he passed is a finished picture's, and shrunk
+    """The rough paper look's colours, shadows and grain (rustic.py; Sam, 26 Dec). A picture drawn bigger than 1080 wide is made that size first: the grain he passed is a finished picture's, and shrunk
     afterwards it was half as strong (and it is four times quicker). It is handed back at its own size, each dot a square."""
     size, k = img.size, img.size[0] // 1080
     if k > 1 and sheet is None and img.size[0] == 1080 * k and img.size[1] % k == 0:
         img = img.convert('RGB').resize((1080, size[1] // k), Image.LANCZOS)
     keep = dict(LOOK)
-    LOOK.update(rough.LOOK)
+    LOOK.update(rustic.LOOK)
     try:
-        a = np.clip(rough.colour(np.asarray(img.convert('RGB'), np.float32) / 255), 0, 1).astype(np.float32)
+        a = np.clip(rustic.colour(np.asarray(img.convert('RGB'), np.float32) / 255), 0, 1).astype(np.float32)
         a = lay_on_paper(edges(a), LOOK['paper'], sheet)
     finally:
         LOOK.update(keep)
