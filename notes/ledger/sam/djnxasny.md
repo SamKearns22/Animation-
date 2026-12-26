@@ -13,3 +13,6 @@ Implement all changes and then produce new animatic
 Can I check we are still using the usual paper colour filter over our videos originally started in the JD Vance film?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-26T09:39:46
+Change dialogue to 'filthy Jurassic Park monstrosity'
+
