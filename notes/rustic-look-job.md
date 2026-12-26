@@ -1,8 +1,8 @@
 # Tool job: the rough paper look, built in for every new film (Sam's Y, 26 Dec; its own chat, Opus, medium)
 
 ## Where things stand
-- **BUILT 26 Dec, chat 1.** All of it is in `source/rustic.py` (its MAP says what is where) and called by blocks_face, blocks_side, blocks_flat, blocks_people, house_look, film_plan, film_engine. The clip drawn by the finished tools alone: `animations/rough-look-clip.mp4` (story/rough-look-*.txt). **Waits for Sam:** is it passed for every new film (Y or notes).
-- **One setting:** `look: smooth` in a plan keeps the clean line: Christmas Preach (eight drawings dot for dot the same), The Patriots 2 rebuilt, the Commons scene. Nothing written: rough. A film older than the plan files is always smooth.
+- **BUILT 26 Dec, chat 1.** All of it is in `source/rustic.py` (its MAP says what is where) and called by blocks_face, blocks_side, blocks_flat, blocks_people, house_look, film_plan, film_engine. The clip drawn by the finished tools alone: `animations/rough-look-clip.mp4` (story/rough-look-*.txt). **PASSED for every new film (Sam, 26 Dec: "Y and please rerender our latest film in this style").** Christmas Preach redrawn in it the same evening.
+- **One setting:** `look: smooth` in a plan keeps the clean line (Christmas Preach with it: eight drawings dot for dot the same): The Patriots 2 rebuilt, the Commons scene. Nothing written: rough. A film older than the plan files is always smooth.
 - **Tried and looked at, phone size and full size:** a face close-up, someone from behind, a push in, side and turned-in heads (snips there now too), a full beard, stubble, moustaches, bald heads, a child, a balaclava in the dark and on a trolley, a full House of Commons, a boat at sea, ropes and magic at night, hands on a desk, small signs.
 - **Mended (rough look only):** long hair over a collar has a pen line, no ragged edge and no specks at the collar (Rayner); no specks under the jaw as a head shakes (the King). The shadow under a full lip is one clean shape.
 - **Time:** the drawing costs about 4 to 6 s more a picture at full size, the paper about 6 s less (it is laid at the finished size now, not at twice that): the same film time as before.
@@ -17,7 +17,7 @@
 
 **What he said yes to** is the clip `animations/rustic-look-moving.mp4` and "Now" in `animations/rustic-king-eyes.jpg`. The built look must match them: rough uneven pen line, straight scissor snips on every outside edge, pencil in the hair (lighter on white hair), duller warmer colours, near-hard shadows, stronger grain, calmer eyes with a floor. Ordinary heads. The faces, necks, mouths, and the way a head shakes and nods stay as they are now (his "Keep it with how it is now", 26 Dec).
 
-**Told to him:** Christmas Preach keeps today's look unless he tells its own chat otherwise; new films get the rough look by themselves; the dark specks at Rayner's collar get mended here.
+**Told to him:** Christmas Preach keeps today's look unless he tells its own chat otherwise (he did, here, 26 Dec); new films get the rough look by themselves; the dark specks at Rayner's collar get mended here.
 
 ## Working code
 `notes/learn/look3d/rustic_move.py`: everything he saw. `run DIR [T0 T1]` draws the clip, `still OUT.png T ...` stills, `LOOK=0` today's look. It patches the tools while it runs; the build moves each part into its tool:

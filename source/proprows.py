@@ -34,8 +34,8 @@ ANY = {'hung stars', 'wall picture', 'wall sign', 'wall board', 'wall rail', 'bl
 KIT = {'arceus.draw': ('Arceus', 'arceus', None), 'blocks_haul.draw': ('the rope', 'hauling rope', 'RR'), 'blocks_haul.rope': ('the rope', 'hauling rope', 'RR'), 'arceus.noose': ('the rope', 'hauling rope', None), 'arceus.hitch': ('the rope', 'hauling rope', None), 'blocks_haul.marks': None, 'blocks_haul.spray': None,
        'blocks_haul.window': None, 'blocks_haul.own': None, 'blocks_flat.person': None, 'blocks_people.draw': None, 'blocks_flat.chair': ('the kit\'s chair', 'side chair', None),
        'cosmic.star': None, 'cosmic.circle': None, 'cosmic.hole': None, 'cosmic.snap': None, 'cosmic.loose': None, 'cosmic.spin': None, 'cosmic.night': None, 'kit.glow': None}
-NO_INK = {'__init__', 'mask', 'P', 'S'}                                                                    # the pen taken up, not a stroke
-PENS = {'blocks_flat', 'blocks_body', 'body', 'kit', 'setparts', 'places_parts', 'camera', 'places'}       # a call of these is a stroke of the pen, not a thing, unless KIT names it
+NO_INK = {'__init__', 'mask', 'P', 'S', 'thing'}                                                                    # the pen taken up, not a stroke
+PENS = {'blocks_flat', 'blocks_body', 'body', 'kit', 'setparts', 'places_parts', 'camera', 'places', 'rustic'}       # a call of these is a stroke of the pen, not a thing, unless KIT names it
 
 
 def real(kind):
