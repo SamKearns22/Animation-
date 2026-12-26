@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The "do they look 3D?" bench (notes/look-3d-job.md): five people of today's kit (glasses, long hair, a beard, the King, an invented man) stand, shake their heads and nod. No film is touched.
+"""The "do they look 3D?" bench (notes/look-3d-job.md): five people of today's kit (glasses, long hair, a beard, the King, an invented man) stand, shake their heads and nod. No film is touched. Sam kept way 0, today's (26 Dec); ways 1 to 3 are in git only, commit de596a9.
     python3 notes/learn/look3d/bench.py still OUT.png [WAY ...]                 their faces, one row a way (blocks_face.WAY)
     python3 notes/learn/look3d/bench.py strip OUT.png WHO T0 T1 [WAY ...]       one person drawing by drawing, one row a way
     python3 notes/learn/look3d/bench.py run DIR WAY [T0 T1]                      every drawing, on twos
