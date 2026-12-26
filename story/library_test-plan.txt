@@ -1,45 +1,57 @@
-# Test clip: the royal library, a cased card in a hand, the binder open on the case
-line 1 A: It is a ten. | at 0.5, takes 1.2
+# Test clip: the King and his collection in the royal library; then the held things from the side and from behind
 
-## shot wide: to 2.0
+## shot king: to 3.0
+view: collection
+people: K
+K: at 0.2 4.25, faces us
+K looks: reading
+K face: content
+K hand R: on the glass case .3
+K nods: at 1.6
+
+## shot close: to 5.0
+people: K
+camera: chest K
+K looks: reading
+K nods: at 4.0
+
+## shot over: to 7.0
+view: over
+people: K
+K looks: reading
+K nods: at 6.0
+
+## shot side: to 9.0
 view: royal-library
+join: later
 people: A, B
-A: at -0.35 3.4, faces us
-B: at -1.35 3.5, faces us
-A face: proud
+A: at -0.9 3.2, faces right
+B: at 0.5 3.05, faces left
+camera: knees A B
 A holds: R slab cindermoth shown
-B holds: L binder
-A looks: at us
+B holds: both binder open
+A nods: at 8.0
 B looks: at A
-B nods: at 1.2
+B nods: at 8.2
 
-## shot open: to 4.0
-people: B
-camera: knees B
+## shot behind: to 11.0
 join: later
-B holds: both binder open shown
-B looks: at us
-B nods: at 2.8
-
-## shot case: to 6.0
-view: royal-library-case
-join: later
-people: A
-A: at 0.6 4.9, faces us
-A holds: R slab cindermoth shown
-A nods: at 4.8
-
-## shot table: to 8.0
-view: table
-join: later
-people: A
-A: at 0.95 5.0, faces us
-A nods: at 6.8
-
-## shot small: to 10.0
-view: small
-join: later
-people: A
-A: at 0.1 7.6, faces us
+people: A, B
+A: at -0.9 3.2, faces away
+B: at 0.2 3.05, faces away
+camera: knees A B
 A holds: R card goldhorn
-A nods: at 8.8
+B holds: both binder open
+A nods: at 10.0
+B nods: at 10.2
+
+## shot backs: to 13.0
+join: later
+people: A, B
+A: at -0.9 3.2, faces us
+B: at 0.2 3.05, faces us
+camera: knees A B
+A holds: R slab goldhorn
+B holds: both binder open
+A nods: at 12.0
+B nods: at 12.2

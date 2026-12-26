@@ -330,7 +330,7 @@ def sized(F):
     seen = set()
     for view in dict.fromkeys(s['view'] for s in F.D['shots']):
         for p in F.pieces(view):
-            k, real = p.it['kind'], p.kind.get('size')
+            k, real = p.it['kind'], getattr(p, 'true', None) or p.kind.get('size')
             if id(p.it) in seen or p.d0 is None or k in OUTDOORS or k in _NOT:
                 continue
             seen.add(id(p.it))

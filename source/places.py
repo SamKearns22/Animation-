@@ -381,7 +381,8 @@ class Piece:
         piece's `depth` (or its x, on a side wall) is the wall itself; it stands out from it into the room."""
         if 'at' not in raw:
             raise DescriptionError(f'line {self.it["line"]}: {self.it["kind"]} is placed by its middle: at X Z, depth D')
-        self.real = tuple(float(raw.get(k, v)) for k, v in zip(('wide', 'deep', 'high'), self.kind['size']))
+        self.true = self.kind['sizes'](raw) if self.kind.get('sizes') else self.kind['size']            # sizes: a kind whose real size hangs on its words (a binder shut or open)
+        self.real = tuple(float(raw.get(k, v)) for k, v in zip(('wide', 'deep', 'high'), self.true))
         way = raw.get('faces', 'us')
         if way not in FACES:
             raise DescriptionError(f'line {self.it["line"]}: faces {way}: say us, away, left or right')
