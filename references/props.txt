@@ -121,3 +121,17 @@ picture band: references/places/christmas-preach/shop-05-baby-room-swindon-adver
 
 # Christmas Preach, the drive (source/arceus.py): Sam's own pictures
 arceus: references/christmas-preach/sam-4-arceus-design.jpg; references/christmas-preach/sam-5-arceus-leaping.jpg
+
+# Rare Pokemon cards, a card binder and the Royal Library (Sam, 26 Dec: "find prop photos ... And build them"; notes/royal-library-cards-job.md). Pages they came from: that page.
+rare card: references/props/royal-library-cards/card-charizard-1st-edition-1999-luxe.jpg; references/props/royal-library-cards/card-pikachu-illustrator-1998-luxe.jpg
+graded card: references/props/royal-library-cards/card-charizard-1st-edition-1999-luxe.jpg; references/props/royal-library-cards/card-blastoise-1999-luxe.jpg; references/props/royal-library-cards/card-trophy-pikachu-gold-1997-luxe.jpg; references/props/royal-library-cards/card-kangaskhan-1998-luxe.jpg
+card binder: references/props/royal-library-cards/binder-open-two-pages-bleedingcool-a.jpg; references/props/royal-library-cards/binder-open-two-pages-bleedingcool-b.jpg; references/props/royal-library-cards/binder-red-leather-closed-pokemondeal.jpg
+royal library: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+oak bookcase: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+library gallery: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+library window: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+ebony case: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+library chair: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+bracket clock: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+miniatures panel: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+library carpet: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg

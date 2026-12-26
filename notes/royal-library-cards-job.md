@@ -1,0 +1,29 @@
+# Kit job: rare Pokemon cards, a card binder and a royal library (its own chat, Opus, high; Sam's go, 26 Dec)
+
+## BUILT, 26 Dec (chat 1). Waiting for Sam's look
+- **The monsters are our own, never Pokemon's** (names, shapes, colours, card back and binder emblem invented here): Cindermoth, Tidebell, Lampowl, Goldhorn, Mosshog. The card photos are for a card's size, layout and case only: do not draw their creatures. Sam told in the chat.
+- Pictures sent: `notes/royal-library-cards/photos-and-ours.jpg`, `notes/royal-library-cards/whole-scene.jpg`.
+- Files: `source/cards.py` (cards, cases, binder, as lists of flat shapes; also in a hand), `source/places_library.py` (the library's pieces; cards and binder on things), `ready: royal library` + `cameras: ready` (views royal-library, royal-library-case) in `story/ready-places.txt`.
+- In a plan: `A holds: R slab cindermoth shown` (cased, turned to us; without `shown` we see its back) | `R card tidebell` | `L binder` | `both binder open shown`. On things: `rare card: at X Z, depth D, card goldhorn, cased 1, lies stands`; `card binder: at X Z, depth D, lies open, page 0.3`; `ebony case: ... shows cards`.
+- Test clip: `source/library_test.py` (plan clean, 13 things named, no CANNOT TELL). Head-shake frame at 1.2 s dot for dot the same before and after.
+- Not looked at yet: cards and binder held by someone seen from the side or from behind; the binder under an arm is not drawn.
+
+
+**Sam's words, 26 Dec:** "In fact, find prop photos for rare Pokemon cards, a UK royal literature library/archive, a beautiful Pokemon card collection binder", then "And build them". (Just before: "N, wait for screenplay that needs them", about photos of a mug, phone, paper and the like: leave those.)
+
+**Photos: found** (`references/props/royal-library-cards/`, registered in references/props.txt):
+- library: the real Royal Library at Windsor Castle (festival.forarthistory.org.uk, "Visit the Royal Library at Windsor Castle"). Oak bookcases floor to ceiling, old leather books in browns, reds, greens and gold; an iron-railed gallery of more shelves above; tall bright window recess; black ebony cases inlaid with ivory leaves, glass tops, open manuscripts inside; carved black chairs in dark red leather; a clock; upright panels of round miniatures; red patterned carpet on boards
+- cards, each in its grading case (luxe.digital, "most expensive Pokemon cards"): Charizard 1st edition 1999, Blastoise 1999, Pikachu Illustrator 1998, gold trophy Pikachu No.1 1997, Kangaskhan 1998
+- binder: two open nine-pocket pages full of cards (bleedingcool.com, Vault X review); a red leather one closed, and empty pockets with the zip (pokemondeal.com)
+- Wikimedia Commons and Openverse refused with "too many requests", Royal Collection Trust's own pages refuse automatic reading: do not try to get round either. If one more view of the library is needed, search news pages.
+
+## Build (flat 2D house style: guides/satire.md "The look", read first; one flat colour a shape, one thin line, no gradients; a card's shine is hard-edged flat shapes)
+1. **Rare cards:** the five, each its own simple flat picture that is known at phone size by its creature, colours and layout (yellow border, picture box, name bar), never a pasted photo; small print as ruled marks, only the name in letters. Card 6.3 x 8.8 cm; grading case about 8 x 13.5 cm (look both up, put them in source/sizes.py). A bare card and a cased one. HELD in one hand (`holds: R card`, beside mug and phone in source/blocks_poses.py HELD; the plan picks which card), shown to us and seen from behind (blue back); also lying or standing on a surface as a set piece.
+2. **The binder:** beautiful: dark red leather, stitched edge, gold tooled lines, a gold ball emblem, gold zip pull (my choice, from the photos: tell Sam). Closed and held by the hand or under the arm; open, held in both hands (its pages towards him, or turned to us); lying open on a table, two pages of nine pockets, a page that turns if it comes cheaply. Cards in it are the five above and quieter ordinary ones, no two neighbours alike. Real size looked up.
+3. **The royal library:** a new places module, `source/places_library.py`, with the pieces above, each `@piece(...)` with `Fr` from places_furniture (see source/places_estate.py for how), and a READY ROOM in `story/ready-places.txt` (`ready: royal library`) with two cameras: one wide, one across a glass case. One plan in metres, true from any camera. A glass case can show cards or manuscripts (`shows cards`). No royal arms, no joke, no words Sam has not given.
+4. Test clip NOT needed: one still of each, then one picture with a person in the library holding a cased card and the binder open on the case. Look at phone size and full size beside the photos (rule 104), clipping and sizes clean; `python3 source/film_plan.py faults` on the small test film. `source/proprows.py` must name them all with no `CANNOT TELL`.
+5. Send Sam ONE labelled picture (photos above, ours below) and one of the whole scene. Say what was chosen. Ask only about these drawings. Where they will be used is his; if it is Christmas Preach, its main chat has that.
+
+## Limits
+- Christmas Preach's main chat has that film open: do not touch its plan, places or notes. Small edits in shared files (blocks_poses.py, sizes.py, props.txt, ready-places.txt), merge the main line often. Nothing existing may be drawn differently: one frame of the head-shake film dot for dot the same before and after.
+- At the end: rows in guides/kit-catalogue.md, this page, notes/next-jobs.md, the main line.

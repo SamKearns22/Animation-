@@ -5,6 +5,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 ## Under way
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
 - **A prop drawn with no row in the film's list** (Sam, 25 Dec: "Do the two"): BUILT 25 Dec (`source/proprows.py`; it runs by itself); do not open it again. Left for Christmas Preach's main chat: Arceus has no shadow in shot 5 (notes/prop-rows-job.md, "For the film").
+- **Rare Pokemon cards, a card binder, a royal library** (Sam, 26 Dec: "find prop photos ... And build them"): BUILT 26 Dec, with five monsters of our own in place of Pokemon's; waiting for Sam's look. notes/royal-library-cards-job.md.
 - **A flat person turned a little towards us** (Sam, 25 Dec: "everyone turned slightly inwards rather than all pointing to the side"): STARTED 25 Dec, its own chat; do not open it again. notes/turned-in-job.md.
 - **Christmas Preach's King, clothes and places** (Sam's Y, 25 Dec): two chats STARTED 25 Dec; do not open them again. notes/christmas-preach-king.md, notes/christmas-preach-places.md.
 - **Arceus practice clip** (Sam's Y, 25 Dec, for Christmas Preach): STARTED 25 Dec, its own chat; do not open it again. The creature, three people on ropes, one pulled into a black hole, in grey. notes/arceus-practice-job.md.
@@ -18,6 +19,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). The new people looking 3D to him: started 25 Dec, notes/look-3d-job.md. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
+- **The old rough paper look on today's people** (Sam, 26 Dec): a still test sent, two questions open in its own chat; nothing built. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").
 
 ## Small and owed
