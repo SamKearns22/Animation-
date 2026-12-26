@@ -8,6 +8,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
     python3 source/NAME.py cast | stills | check | final  as every film (main())
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
+    look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rough.py), which every new film has
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -131,7 +132,7 @@ def keys(s):
 
 def parse(text):
     """The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts)]). Every part keeps its line number."""
-    D = dict(hook=None, lines=[], sounds=[], shots=[])
+    D = dict(look='rough', hook=None, lines=[], sounds=[], shots=[])
     shot = None
     for n, raw in enumerate(text.splitlines(), 1):
         s = re.sub(r'(^|\s)#(?!#).*$', '', raw).strip() if not raw.startswith('##') else raw.strip()
@@ -161,6 +162,10 @@ def parse(text):
             if any(q['no'] == ln['no'] for q in D['lines']):
                 raise bad(f'line {ln["no"]} is there twice')
             D['lines'].append(ln)
+        elif head == 'look':
+            if val not in ('smooth', 'rough'):
+                raise bad('`look: smooth`, or no look line (the rough paper look)')
+            D['look'] = val
         elif head == 'hook':
             words, *opt = split(val, r'\s\|\s')
             D['hook'] = (words, {k: float(v) for k, v in (o.split() for o in (opt[0].split(',') if opt else ()))})
@@ -171,7 +176,7 @@ def parse(text):
                 raise bad('a sound needs its time (| at TIME)')
             D['sounds'].append(dict(file=words, at=o['at'], gain=float(o.get('gain', 1.)), n=n))
         elif shot is None:
-            raise bad('before the first shot only hook, line and sound')
+            raise bad('before the first shot only look, hook, line and sound')
         elif head == 'view':
             shot['view'] = val
         elif head == 'join':
@@ -310,6 +315,7 @@ def _walk(who, kind, way, secs):
     return out, go, pace
 
 
+import rough                     # noqa: E402  the rough paper look
 import blocks_body as B_         # noqa: E402  (after the page's own B)
 
 
@@ -1415,7 +1421,7 @@ class Film:
         first = None
         if p['f'].get('tipped'):
             import blocks_topple as TP
-            return TP.draw(img, cam, p)
+            return rough.whole(img, lambda im: TP.draw(im, cam, p))
         if p['behind'] and p['behind'][0] == 'chair':
             first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
@@ -1494,9 +1500,14 @@ class Film:
                 hx, hd = ([float(np.clip(v, *e)) for v in w] for w, e in zip(zip(*H), ((b.x0, b.x1), (b.d0, b.d1))))
                 actors.append((min(self.seen(st['view'], x, b.d0)[1] for x in hx) - .02, arm(p, sds, b), *([(min(hx) - .06, max(hx) + .06, b.z1 + .01, b.z1 + .3, min(hd) - .06, max(hd) + .06)] if turned else [])))
         for c in st['things']:
-            fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view']))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
+            fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: rough.whole(im, lambda im: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view'])))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
             actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
+        if rough.ON[0]:
+            rough.page(img)
+            rough.REF.clear()
+            rough.REF.update(self.wobble(s, st))
+            extra = [(d, lambda im, fn=fn: rough.whole(im, fn), *q) for d, fn, *q in extra]
         actors += [(d, fn) for d, fn, *_ in extra]
         crowd = self.crowd(s, t)
         door = next((q for q in self.pieces(st['view']) if q.it['kind'] == 'swing doors' and abs(q.cam_at[0] - q.mid[0]) < 3), None)
@@ -1504,7 +1515,28 @@ class Film:
         actors = [a for a in actors if not any(a is q for q in past)]
         with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
             PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None, feed=crowd and dict(crowd=crowd))
-        return img
+        return rough.line(img, st['cam'], self.still_zoom(s)) if rough.ON[0] and cover.REC[0] is None else img
+
+    def still_zoom(self, s):
+        """The zoom this shot's rough line is made for: the middle of all it goes through."""
+        if 'zoom0' not in s:
+            z = [self.camera(s, t)[0] for t in np.linspace(s['t0'], s['t1'] - .01, 9)]
+            s['zoom0'] = math.sqrt(min(z) * max(z))
+        return s['zoom0']
+
+    def wobble(self, s, st):
+        """How big (dots to a metre) each person's rough line is made for, one number a shot: read anew at every size it crawled over somebody who walks to us or is zoomed in on."""
+        R = s.setdefault('wobble', {})
+        for p in st['people']:
+            w = p['who']
+            if w not in R:
+                m = []
+                for t in np.linspace(s['t0'], s['t1'] - .01, 5):
+                    mk = self.mark(w, t)
+                    if mk is not None and w not in s['rides']:
+                        m.append(self.level(s['view'])[0].ppm(self.seen(s['view'], mk['x'], mk['d'])[1], mk['up']))
+                R[w] = (math.sqrt(min(m) * max(m)) if m else 1. / p['m']) * self.still_zoom(s)
+        return R
 
     @staticmethod
     def _print(*what):
@@ -1528,7 +1560,7 @@ class Film:
     def key(self, t, extra=()):
         """A fingerprint of everything that is on the drawing at t."""
         st = self.state(t)
-        return self._print(st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
+        return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rough.ON[0] else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
                            *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
 
@@ -1713,6 +1745,7 @@ def film(g, name):
     import subtitles as SUB
     B.SMOOTH[0] = True           # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"); set by a film, not by reading this file
     F = Film(name)
+    rough.ON[0] = F.D['look'] != 'smooth'                          # the film's own setting: the rough paper look, unless its plan says otherwise
     one = lru_cache(4)(lambda t: F.state(t))
     more = lambda t: list(g['extra'](t)) if g.get('extra') else []                                # noqa: E731
 

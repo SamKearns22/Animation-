@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 
 import blocks_face as BF
+import rough
 
 FLAT = dict(deep=.86,          # how far the back of the head stands out, beside the old solid's
             chin=44,           # the chin's front
@@ -181,6 +182,9 @@ class Draw:
         bez = lambda a, m, n, b, t=np.linspace(0, 1, 24)[:, None]: (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * m + 3 * (1 - t) * t * t * n + t ** 3 * b
         top, nape = np.array([nf, self.y1 - 34.]), np.array([nb, 112.])
         self.neck = np.vstack([bez(top, top + [0, 40], ff - dn * 40, ff), bez(nape, nape + [0, 40], fb - dn * 40, fb)[::-1], [(nb + 8, 60), (nb + 30, 40), (self.o['corner'][0] + 8, 40), (nf - 10, 90)]])
+        if rough.ON[0]:                                               # scissor snips, as on the head from the front
+            self.skull, self.face = rough.cut(self.skull), rough.cut(self.face)
+            self.hair, self.tail = ([(h, rough.cut(q), fit) for h, q, fit in H] for H in (self.hair, self.tail))
         self.outline = [(self.skull, False), (self.neck, False)] + [(q, True) for _, q, _ in self.hair + self.tail]
         if 'glasses' in P:
             self.outline.append((np.array([(66., 0.)]), False))
@@ -240,6 +244,10 @@ class Draw:
             for col, ps in by.items():
                 z = np.zeros_like(m); cv2.polylines(z, ps, False, 255, max(1, int(round(self.lw * self.sup * .62))), cv2.LINE_AA, 4)
                 self.paint(np.minimum(z, m), col)
+            for st in rough.pencil(self.F, True) if rough.ON[0] else []:
+                if P['hair'][st['n']] is h:
+                    z = np.zeros_like(m); cv2.polylines(z, [np.round(self.dots(fit(BF.smooth(st['p'], 20)), True) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * self.sup * .36 * st['w']))), cv2.LINE_AA, 4)
+                    self.paint(np.minimum(z, m), st['c'], st['a'])
         self._glasses(arm=True)
         if self.bm is not None:
             __import__('blocks_beard').side_join(self)
@@ -292,12 +300,15 @@ class Draw:
         e = P['eyes']['L']; up, lo = np.asarray(e['up'], float), np.asarray(e['lo'], float)
         ye = float(e['iris'][1]); H = float(lo[:, 1].max() - up[:, 1].min()); W = .55 * abs(up[-1, 0] - up[0, 0])
         zf = float(self.fz(-4.)) - 19; op = max(0., ex.get('lids', 1.) * (1 - ex.get('blink', 0)))
+        small = 1.
+        if rough.ON[0]:
+            op, small = rough.calm(op, e['iris'][2], H)
         bot = float(lo[:, 1].max()) - 1; top = bot - H * op; back = (zf - W, float(up[-1, 1]) + 1)
         U = BF.smooth([(zf + 1.5, top + 1.5), (zf - W * .35, top + .5 + .5 * (1 - op)), back], 24); L = BF.smooth([(zf - 1.5, bot), (zf - W * .5, bot + .5), back], 20)
         if op > .1:
             m = np.minimum(self.mask(np.vstack([U, L[::-1]])), self.skin)
-            self.paint(m, c.get('white', (246, 244, 240)))
-            gx, gy = ex.get('look', (0, 0)); r = e['iris'][2]; t = np.linspace(0, 2 * np.pi, 30)
+            self.paint(m, rough.WHITE if rough.ON[0] else c.get('white', (246, 244, 240)))
+            gx, gy = ex.get('look', (0, 0)); r = e['iris'][2] * small; t = np.linspace(0, 2 * np.pi, 30)
             ahead = -abs(gx) * 3
             for k, col in ((1., c['iris']), (.52, (22, 17, 18))):
                 self.paint(np.minimum(self.mask(np.stack([zf - 5 + ahead + .62 * k * r * np.cos(t), ye + gy * 7 + k * r * np.sin(t)], 1)), m), col)

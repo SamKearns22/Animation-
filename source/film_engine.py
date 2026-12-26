@@ -279,6 +279,8 @@ def _frame_once(args):
     t = i / j['fps']
     j['set_ss'](j['ss'])
     path = os.path.join(j['cache'], f'{i:04d}.png')
+    import rough
+    rough.ON[0] = j.get('rough', False)            # the film's own setting (its plan); a film from before the plan files keeps its clean line
     import fixtrace                               # fixcheck.py (Sam, 21 Dec): each bearded head's place, beside the
     fixtrace.start()                              # frame (NNNN.fix.json), for the fix checks
     reuse = reuse and frame_kept(path, j['prints'][i])   # kept only if drawn by this code
@@ -301,6 +303,7 @@ def _frame_once(args):
         import house_look
         import quickrender
         small = quickrender.look(pic, j['size']) if j.get('review') else None   # a review copy: laid at its own size (24 Dec)
+        small = small or (house_look.apply(pic) if j.get('rough') and pic.size[0] > j['size'][0] else None)      # rough: made at the finished size and handed back big, a square a dot
         pic = (small or house_look.apply(pic)).convert(pic.mode)   # same kind of image back (captions want RGBA)
     im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.BOX if small else Image.LANCZOS)
     if j.get('stamp'):
@@ -449,7 +452,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     if '--nostamp' in sys.argv:                   # the message above promises it (rule 47); a story post carries no corner clock
         stamp = False
     _JOB.update(prints=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
-                shot_of=shot_of, stamp=stamp, look=look, film=main, review=review)
+                shot_of=shot_of, stamp=stamp, look=look, film=main, review=review,
+                rough=hasattr(main, 'FROM_PLAN') and main.FROM_PLAN.D.get('look') != 'smooth')
     fine, t_start = Q.people(True) if review else None, time.time()
     fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
     if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):

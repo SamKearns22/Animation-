@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 
 import blocks_body as B
+import rough
 from blocks_body import INK, SG, YS, dk, rad
 
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
@@ -1928,10 +1929,10 @@ def _head(S, G):
     key = None
     if HEADS is not None:
         ex = {n: tuple(round(float(q), 1) for q in v) if isinstance(v, tuple) else round(v * 5) / 5 if n != 'lids' else round(v, 1) for n, v in ex.items()}
-        key = (s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
+        key = (rough.ON[0], s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (rough.ON[0], id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
@@ -2129,7 +2130,7 @@ def arms_behind(G):
 def _person_on(S, G):
     """The whole person, back to front. Drawn by a film's own route (not blocks_people.draw), the clipping checks are handed them all the same (cover.side_door, 24 Dec)."""
     c = sys.modules.get('cover')
-    mine = c is not None and S.lab is None and c.side_door(S, G)
+    mine = c is not None and (S.lab is None or getattr(S, 'own', False)) and c.side_door(S, G)
     try:
         return _person(S, G)
     finally:
@@ -2138,6 +2139,22 @@ def _person_on(S, G):
 
 
 def person(S, G):
+    """One person drawn on the sheet, with the rough paper look's own line when the film has it (rough.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
+    if not rough.ON[0]:
+        return _whole(S, G)
+    S.im = np.ascontiguousarray(S.im)
+    bare, own = S.im.copy(), S.lab is None
+    if own:
+        S.follow()
+        S.own = True                                                # (nobody asked for the parts: the clipping checks' side door stays open)
+    out = _whole(S, G)
+    rough.person(S, G, bare)
+    if own:
+        S.lab, S.own = None, False
+    return out
+
+
+def _whole(S, G):
     """One person drawn on the sheet. Someone lying after a fall (blocks_falls) ends at the floor: a belly or hair that would dip into it is pressed flat there, with its line."""
     if not G['J']['F'].get('fall') or min(G['J']['P'][1], G['J']['at'](B.SHY)[1]) > .6 * G['k']:
         return _person_on(S, G)

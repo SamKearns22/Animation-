@@ -2,6 +2,7 @@
 # K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F the gentle servant, G the frightened one, H the strongest, pulling hardest: he is taken. People: story/christmas_preach-people.txt; places and views: story/christmas_preach-places.txt.
 # `takes` are guesses at a slow royal pace until Sam's six recordings are in. Marks are the places chat's own (notes/christmas-preach-places.md, "For the film"). The ropes, the creature, the hole and the magic come from the film's extra() (notes/arceus-practice-job.md, "For the film").
 
+look: smooth    # Sam, 26 Dec: this film keeps the look it was started in; the rough paper look (source/rough.py) is for new films
 line 1 K: Good afternoon and a very Merry Christmas. | at 0.6, takes 3.4
 line 2 K: This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokémon cards. | after 0.5, takes 10
 line 3 K: I am literally the King of England and not even I can obtain the boosters or expansions I need. | after 0.4, takes 8, off

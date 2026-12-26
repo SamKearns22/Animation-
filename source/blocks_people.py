@@ -31,6 +31,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
+import rough                            # noqa: E402
 import blocks_folk as FO                # noqa: E402
 import blocks_poses as PO               # noqa: E402
 import blocks_shapes as SH              # noqa: E402
@@ -440,19 +441,25 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     name = who if isinstance(who, str) else who.get('who')
     k_, rec, zb = 1080. / img.size[0], cover.REC[0] is not None and cover.REC[0].mode == 'cover', cover.depths_of(img)
     (name, d) = (name, float(depth)) if depth is not None else cover.flat_depth(name, X * k_, Y * k_) if rec or zb is not None else (name, None)
-    follow, parts = rec or zb is not None and d is not None, []
+    follow, parts, theirs = rec or zb is not None and d is not None, [], []
 
     def page(bg):
         S = FL.Sheet((w, h), at, ppm, ss=ss)
         S.im[:] = bg
         S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
+        S.page = SS
         if shadow and not clear:
             FL.shadow(S, G)
         if first:
             first(S, G)
         if follow:
             S.follow()
-        FL.person(S, G)
+        if rough.ON[0] and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
+            before = S.im.copy()
+            FL.person(S, G)
+            theirs.append(cv2.resize(rough._changed(S.im, before), (w, h), interpolation=cv2.INTER_AREA))
+        else:
+            FL.person(S, G)
         parts[:] = (S.labels(), S.names, S.lab) if follow else ()
         return S.im
     if clear:                                                           # alone on a clear page: what differs from a colour nobody wears, close to the ink's own so that no edge carries a rim of it
@@ -460,6 +467,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     else:
         bg = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
     out = page(bg)
+    own = theirs[-1] if theirs else None
     a = cv2.resize((out != bg).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
     c = c if shade is None else shade(c)
@@ -490,6 +498,8 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         return G
     under[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
     img.paste(Image.fromarray(under).crop(trim).convert(img.mode), bx[:2])
+    if rough.ON[0]:
+        rough.mine(img, bx, (own if own is not None else a)[trim[1]:trim[3], trim[0]:trim[2]] * (a[trim[1]:trim[3], trim[0]:trim[2]] > 0) > 0)
     return G
 
 

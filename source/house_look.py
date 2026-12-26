@@ -13,6 +13,7 @@ picture's flat colours, not from its black outlines: an outline belongs to the s
 """
 import numpy as np
 from PIL import Image
+import rough
 from scipy import ndimage as nd
 
 # The one setting (brief: "a single setting so it can be changed"). Sizes are at 1080 wide and scale with the picture.
@@ -31,6 +32,7 @@ LOOK = dict(
     step=.07,            # a step this big between two dots beside each other is another colour (less between dark ones)
     same=.05,            # how far two colours may be apart and still be the same paper, as a share of how bright they are (the same in the dark as by day)
     sliver_px=2.6,       # half the thickness of what is looked through: pen lines and the slivers between two of them
+    ink_px=3.0,          # half the thickness of the thickest pen line (dark and thin: an outline, not a black shape)
     thin_px=4.0,         # a shape no thicker than twice this casts no shadow: wires, poles, ropes
     min_area=60,         # smaller patches (texture, sparks, specks) join the shape round them
     ramp=(0.5, 2.0),     # a shape lies fully on another only when that one is e^2 = 7 times bigger, not at all under
@@ -46,8 +48,9 @@ CAST = [None, 1.]         # how strong a shadow each place's shape casts, 0 to 1
 def paper(w, h):
     """The paper picture, w x h, grey around 0.5: fine grain averaged with soft blotches. Seeded, so every frame and
     every render get the same sheet (paper doesn't crawl)."""
-    if (w, h) in _PAPER:
-        return _PAPER[(w, h)]
+    key = (w, h) if LOOK['paper_depth'] == .45 else (w, h, LOOK['paper_depth'])
+    if key in _PAPER:
+        return _PAPER[key]
     # made by exactly the steps of the test Sam chose (12 Nov). A first build copied the recipe by hand and came out
     # with twice the blotches and half the grain: "far more smudged" (Sam, 12 Nov). Never re-derive it.
     import subprocess
@@ -62,7 +65,7 @@ def paper(w, h):
     blot = make(f'{max(8, w // 8)}x{max(8, h // 8)}', f'noise=alls=90,gblur=sigma=4,eq=contrast=4,scale={w}:{h}')
     p = (grain + blot) / 2
     p = p.mean() + LOOK['paper_depth'] * (p - p.mean())
-    _PAPER[(w, h)] = p
+    _PAPER[key] = p
     return p
 
 
@@ -146,7 +149,7 @@ def shapes(a):
     k = w / 1080
     lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
     dark = lum < 0.2
-    ink = dark & ~nd.binary_opening(dark, _disk(3 * k))           # dark and thin: an outline, not a black coat
+    ink = dark & ~nd.binary_opening(dark, _disk(LOOK['ink_px'] * k))           # dark and thin: an outline, not a black coat
     e = np.zeros((h, w), bool)
     b = LOOK['step'] * np.clip(a.max(2) / .45, .3, 1)              # what counts as another colour: less of a step between dark colours, or in the dark hair and skin were one piece on some drawings and two on others
     d = np.abs(np.diff(a, axis=1)).max(2) > np.maximum(b[:, 1:], b[:, :-1])                   # a colour change between neighbours
@@ -232,9 +235,28 @@ def edges(a):
 # ------------------------------------------------------------------------------------------------------------ apply
 def apply(img, sheet=None):
     """The house look on one drawing (PIL image, no captions yet) -> PIL RGB image. sheet: the paper to lay it on (quickrender: the full sheet made smaller)."""
+    if rough.ON[0]:
+        return _rough(img, sheet)
     a = np.asarray(img.convert('RGB'), np.float32) / 255
     a = lay_on_paper(edges(a), LOOK['paper'], sheet)
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
+def _rough(img, sheet=None):
+    """The rough paper look's colours, shadows and grain (rough.py; Sam, 26 Dec). A picture drawn bigger than 1080 wide is made that size first: the grain he passed is a finished picture's, and shrunk
+    afterwards it was half as strong (and it is four times quicker). It is handed back at its own size, each dot a square."""
+    size, k = img.size, img.size[0] // 1080
+    if k > 1 and sheet is None and img.size[0] == 1080 * k and img.size[1] % k == 0:
+        img = img.convert('RGB').resize((1080, size[1] // k), Image.LANCZOS)
+    keep = dict(LOOK)
+    LOOK.update(rough.LOOK)
+    try:
+        a = np.clip(rough.colour(np.asarray(img.convert('RGB'), np.float32) / 255), 0, 1).astype(np.float32)
+        a = lay_on_paper(edges(a), LOOK['paper'], sheet)
+    finally:
+        LOOK.update(keep)
+    out = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+    return out if out.size == size else out.resize(size, Image.NEAREST)
 
 
 def for_sam(img):

@@ -492,6 +492,7 @@ def card(q, f, X, Y, ppm, size):
     KEY = np.array(np.array(B.INK) + 2, np.uint8)
     S.im[:] = KEY
     S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * size[0] / 1080)
+    S.page = size[0] / 1080
     S.follow()
     FL.person(S, G)
     a = cv2.resize((S.im != KEY).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)

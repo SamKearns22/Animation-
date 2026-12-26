@@ -1044,7 +1044,8 @@ def side_door(S, G):
 def side_done(S, G):
     ASIDE[0][:] = [q for q in ASIDE[0] if q['G']['who'] != G['who'] or q['S'] is S]          # the same person drawn again (on black, then on white): once
     ASIDE[0].append(dict(S=S, G=G, lab=S.labels(), names=S.names))
-    S.lab = None
+    if not getattr(S, 'own', False):                               # (the rough line still needs them: blocks_flat.person)
+        S.lab = None
 
 
 def _found(img, before, side):

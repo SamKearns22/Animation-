@@ -61,9 +61,15 @@ def look(pic, size):
     k = pic.size[0] // size[0]
     if k < 2 or pic.size != (size[0] * k, size[1] * k):
         return None
-    key = ('small', *size)
+    import rough
+    key = ('small', *size, rough.ON[0])
     if key not in H._PAPER:
-        sheet = Image.fromarray(H.paper(*pic.size))
+        was = H.LOOK['paper_depth']
+        H.LOOK['paper_depth'] = rough.LOOK['paper_depth'] if rough.ON[0] else was
+        try:
+            sheet = Image.fromarray(H.paper(*pic.size))
+        finally:
+            H.LOOK['paper_depth'] = was
         H._PAPER[key] = np.asarray(sheet.resize(size, Image.LANCZOS), np.float32)
     return H.apply(pic.convert('RGB').resize(size, Image.LANCZOS), H._PAPER[key]).resize(pic.size, Image.NEAREST)
 

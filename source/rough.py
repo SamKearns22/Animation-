@@ -1,794 +1,322 @@
-#!/usr/bin/env python3
-"""MAP  The rough command (ranking item 1; overnight chat 10, 14 Nov). Rule 11: a quick rough of every new person, place
-and move on ONE sheet before it is built, each sent once. Closest before it: the hand-made roughs (protest_tiers_roughs:
-pencil, by hand, per film), people.py sheet, places.py picture, acting.py moves. What is new: one command reads the
-film's three description files (story/FILM-people.txt, -places.txt, -moves.txt) and draws only what Sam has NOT yet seen
-on a rough (new, or changed since), with the three kits themselves, so the rough is the thing that will be built, not a
-sketch of it; a record (story/FILM-roughs.txt) keeps what was sent, so nothing is sent twice, and the pre-flight warns
-about anything built that never went on a rough.
+"""MAP  rough: the rough paper look, built in (Sam, 26 Dec: "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too"; passed on the clip animations/rustic-look-moving.mp4).
+Every new film has it with nothing to write. A film that keeps the clean line says `look: smooth` at the top of its plan (Christmas Preach). A film made before the plan files is always smooth (film_engine).
 
-  People: front, side, back at true heights (people.py). Crowds: their first 6 members.
-  Places: each view painted by the places kit through its own camera, blue 1.75 m outlines at its people's depths.
-  Moves: each block's person alone at its key moments (the start, each hand key, the word it lands on, the end), with
-    the time and the word under each; a block left as code says so. With no film code yet (a new film), the moves are
-    drawn on a draft clock: each word or beat the block names gets its own second, in the order written (the poses are
-    the real ones; only the timing waits for the voice). A film with code (acting.FILMS) gets its true times.
+  ON[0] .................. the one setting. film_plan.film sets it from the plan; read it when drawing, never when a file is loaded
+  noise, field, levels ... the wobble: a fixed lattice of numbers read in a thing's OWN place and size, so an edge never crawls: levels() is for something that grows or shrinks (a zoom, a walk to us)
+  snip(D) ................ the head's outside edges cut with scissors, in the head's own units (blocks_face.Draw, after solids())
+  cut(q) ................. the same for the outlines of a head seen from the side (blocks_side._shapes)
+  pencil(P) .............. pencil lines in the hair, more strands of the trace (blocks_face.Draw, blocks_side.Draw)
+  calm(...) .............. lids a little lower, never past a floor; the iris a little smaller (blocks_face.Draw.eye, blocks_side.Draw._eye)
+  person(S, G, bare) ..... everything one person painted on a sheet: wobble and uneven pen in the place of the head, the body and each half limb (blocks_flat.person)
+  page, mine, whole, line  the set's own rough line, laid once when the whole picture is painted (film_plan.Film.paint); people have theirs already and are left out of it
+  LOOK, colour ........... duller, warmer colours; near-hard shadows, more grain (house_look.apply)
 
-    python3 source/rough.py sheet FILM OUT.jpg [--all] [--draft]   the sheet (--all: everything, sent or not;
-                                                                    --draft: the draft clock even with film code)
-    python3 source/rough.py sent FILM [OUT.jpg] --delivered                  after sending: records everything on the sheet
-    python3 source/rough.py check FILM                             what is built but never sent on a rough (rule 11)
-    python3 source/rough.py board FILM OUT.jpg [--root DIR]        the shot board (craft-step2): every shot in the
-                                 film's SHOTS through its own picture(t): start, key beat, end, and the next shot's
-                                 first frame; app-safe box and frame thirds drawn over; a film's BOARD_BEATS
-                                 ({shot: [(label, seconds)]}) adds a frame per named moment under its shot (a shot
-                                 over LONG_SHOT seconds without them is named: Vetoed, Sam 17 Dec); under each shot its row
-                                 (story/FILM-board.txt: camera, lead, focus, next focus, match, choices; a field
-                                 missing is printed red "not planned"). --root: a checkout of an older commit (the
-                                 learn step draws from a film's first plan). Leaves OUT.jpg.json beside it.
-                                 --shots A,B: only those shots (a re-staged shot drawn as built, before it moves:
-                                 lesson staging-stills, source/staging.py)
-                                 Under each shot: its biggest face beside films Sam liked (facesize.py), and at the
-                                 top the closest look at each person he has seen before; under 75% is red, with the two
-                                 pictures side by side
-    python3 source/rough.py sent FILM OUT.jpg --delivered --board   after sending the board: records each shot and
-                                 its frames' digest (story/FILM-board-sent.txt) and ends the ledger's "board" stage
-
-Map: items 40 | the record 85 | people 110 | places 135 | moves (draft clock 170, key times 210, tiles 240) |
-     the sheet 310 | the board 420 | the board's record and gate 558 | main 712
+Sizes are in dots of a finished 1080 picture.
 """
-import datetime
-import hashlib
-import os
-import re
-import sys
+import zlib
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-BG = (232, 228, 222)
+import cv2
+import numpy as np
+from scipy import ndimage as nd
 
-
-# ---------------------------------------------------------------------------------------------- items
-def _path(film, kind):
-    return os.path.join(ROOT, 'story', f'{film.replace("_", "-")}-{kind}.txt')   # story files use - (either spelling in)
-
-
-def _blocks(text, head):
-    """[(name, block text)] for every block that starts with a line matching `head` (its group 1 is the name)."""
-    out, cur, buf = [], None, []
-    for line in text.splitlines():
-        m = re.match(head, line)
-        if m:
-            if cur:
-                out.append((cur, '\n'.join(buf).strip()))
-            cur, buf = m.group(1), [line]
-        elif cur:
-            buf.append(line)
-    if cur:
-        out.append((cur, '\n'.join(buf).strip()))
-    return out
+ON = [True]
+CALM, FLOOR = .84, .72        # lids come down to this much of how they were, but never past where they show this share of the iris; eyes already that low are left alone (the King's: "become too closed?", Sam, 26 Dec)
+SNIP = .27, .036              # the head's scissor snips: how long, how far out (100 head units)
+SIZES = 500., 2000.           # dots to a metre: people drawn smaller than the first have a smaller wobble to match (a far head keeps its features), bigger than the second a bigger one
+SET = 2.2                     # how far the set's lines wander
+LOOK = dict(shadow_soft=1., shadow=.30, shadow_dx=5., shadow_dy=7., paper_depth=.72, light=.12, ink_px=5.7)      # over house_look.LOOK. ink_px: an outline is dark and up to 11 dots thick, not 7: a glasses rim with a rough edge was half outline, half shape, and its shadow came in specks
+WHITE = (234, 229, 216)       # the white of an eye
+_G = [np.random.default_rng(40 + i).uniform(-1, 1, (64, 64)).astype(np.float32) for i in range(5)]
 
 
-def _digest(s):
-    s = '\n'.join(ln.split('  #')[0].rstrip() for ln in s.splitlines() if ln.strip() and not ln.startswith('# ---'))
-    return hashlib.sha1(s.encode()).hexdigest()[:10]
+# ------------------------------------------------------------------------------------------------ the wobble
+def noise(i, u, v, step):
+    """The lattice read at any places, straight between its points (so an edge moved by it is cut in straight snips)."""
+    u, v = np.mod(np.asarray(u, np.float32) / step, 64), np.mod(np.asarray(v, np.float32) / step, 64)
+    a, b = u.astype(np.int32), v.astype(np.int32)
+    p, q = u - a, v - b
+    a, b = a & 63, b & 63
+    c, d = (a + 1) & 63, (b + 1) & 63
+    g = _G[i]
+    return (g[b, a] * (1 - p) + g[b, c] * p) * (1 - q) + (g[d, a] * (1 - p) + g[d, c] * p) * q
 
 
-def items(film):
-    """{(kind, name): digest} for every person, place view and moves block the film describes."""
-    out = {}
-    p = _path(film, 'people')
-    if os.path.exists(p):
-        for name, b in _blocks(open(p).read(), r'#\s*([a-z][a-z_0-9]*):\s'):
-            out[('person', name)] = _digest(b)
-    p = _path(film, 'places')
-    if os.path.exists(p):
-        text = open(p).read()
-        for place, pb in _blocks(text, r'#\s*place:\s*(.+?)\s*$'):
-            colours = pb.split('## view')[0]                 # a place's colours change every view of it
-            for name, b in _blocks(pb, r'##\s*view:\s*(\S+)'):
-                out[('place', name)] = _digest(colours + b)
-    p = _path(film, 'moves')
-    if os.path.exists(p):
-        text = open(p).read()
-        lib = text.split('\n## ')[0]                          # the film's own gaits, places, body moves
-        import acting
-        keys = list(acting.load(film)['shots'])               # the kit's own keys, in the file's order
-        for key, (head, b) in zip(keys, _blocks(text, r'##\s*([a-z0-9_]+:\s*[a-z0-9_]+)')):
-            used = [ln for ln in lib.splitlines() if re.match(r'(gait|place|body) (\S+?):', ln)
-                    and re.match(r'(gait|place|body) (\S+?):', ln).group(2) in b]
-            out[('move', key)] = _digest('\n'.join(used) + b)
-    return out
+def levels(r):
+    """A thing drawn r times the size its wobble was made for: [(how much finer the wobble is read, its weight)]. It grows with the thing, so it never slides over it; from about 1.6 times on it hands over
+    to a finer one, so that a long walk to the camera does not end in huge snips."""
+    L = np.log2(max(r, 1e-3))
+    lo = np.floor(L)
+    w = float(np.clip((L - lo - .55) / .4, 0, 1))
+    w = w * w * (3 - 2 * w)
+    return [(2. ** (lo + i), k) for i, k in ((0, 1 - w), (1, w)) if k > .01]
 
 
-# ---------------------------------------------------------------------------------------------- the record
-def record_path(film):
-    return _path(film, 'roughs')
+def field(u, v, cut, r=1., size=1.):
+    """At places u, v (dots, in a part's own frame, at the size the wobble was made for): (dx, dy) now, and how hard the pen presses, 0 to 1. r: how much bigger it is drawn now; size: snips this much bigger."""
+    dx = dy = pen = 0.
+    for k, w in levels(r):
+        a, b, s = u * k / size, v * k / size, w * size * r / k
+        dx = dx + s * (cut * noise(0, a, b, 40) + .7 * noise(1, a, b, 5.3))
+        dy = dy + s * (cut * noise(2, a, b, 40) + .7 * noise(3, a, b, 5.3))
+        pen = pen + w * np.clip(.5 + .5 * noise(4, a, b, 9.3), 0, 1)
+    return (dx, dy), pen
 
 
-def record(film):
-    """{(kind, name): (digest, date)} of everything already sent on a rough."""
-    out = {}
-    if os.path.exists(record_path(film)):
-        for ln in open(record_path(film)):
-            f = ln.split()
-            if len(f) >= 4 and not ln.startswith('#'):
-                out[(f[0], f[1])] = (f[2], f[3])
-    return out
+# ------------------------------------------------------------------------------------------------ the head
+def snip(D):
+    """blocks_face.Draw's piece map with its edges cut in straight snips. The snips belong to the head: they turn and lean with it."""
+    import blocks_face as BF
+    h, w = D.N.shape
+    r, P0 = BF.RES, BF.PIVOT
+    Y, X = np.mgrid[:h, :w].astype(np.float32)
+    T = np.stack([X.ravel() / r + D.box[0] - P0[0], Y.ravel() / r + D.box[1] - P0[1]], 1) @ D.R[:2, :2] * [np.sign(D.R[0, 0]) or 1, 1]
+    q = T / 100. / SNIP[0]
+    dx, dy = (noise(i, q[:, 0], q[:, 1], 1.).reshape(h, w) * SNIP[1] * 100 * r for i in (0, 2))
+    D.N, D.D = (cv2.remap(v.astype(np.float32), (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_NEAREST).astype(v.dtype) for v in (D.N, D.D))
 
 
-def new_items(film, every=False):
-    """[(kind, name, why)] for what goes on the sheet: never sent ('new'), or changed since ('changed since DATE')."""
-    sent = record(film)
-    out = []
-    for k, dg in items(film).items():
-        if every or k not in sent:
-            out.append((k[0], k[1], 'new' if k not in sent else 'sent ' + sent[k][1]))
-        elif sent[k][0] != dg:
-            out.append((k[0], k[1], f'changed since the rough of {sent[k][1]}'))
-    return out
+def cut(q, k=1.):
+    """An outline in head units (z ahead, y down) with the same snips; a point two outlines share goes the same way in both."""
+    q = np.asarray(q, float)
+    L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+    t = np.union1d(L, np.arange(0, L[-1], 4.))
+    p = np.stack([np.interp(t, L, q[:, i]) for i in (0, 1)], 1)
+    a = p / 100. / SNIP[0]
+    face = 1 - .55 * np.clip((p[:, 0] + 20) / 40, 0, 1)                 # the profile itself keeps its likeness: less there
+    return p + np.stack([noise(i, a[:, 0], a[:, 1], 1.) for i in (0, 2)], 1) * (SNIP[1] * 100 * k * face)[:, None]
 
 
-def mark_sent(film, sheet=''):
-    have = items(film)
-    rec = record(film)
-    day = datetime.date.today().isoformat()
-    for k, dg in have.items():
-        if rec.get(k, (None,))[0] != dg:
-            rec[k] = (dg, day)
-    with open(record_path(film), 'w') as f:
-        f.write(f'# What Sam has seen on a rough (rule 11; source/rough.py). kind name digest date. Last: {sheet}\n')
-        for (kind, name), (dg, d) in sorted(rec.items()):
-            f.write(f'{kind} {name} {dg} {d}\n')
-    return len(have)
+def tone(c):
+    """The pencil on this hair. White hair gets a lighter one (it turned the King grey)."""
+    c = np.array(c, float)
+    return tuple(int(v) for v in (c * .70 if c.sum() > 480 else c * .45 if c.sum() > 150 else np.minimum(c * 1.9 + 14, 255)))
 
 
-# ---------------------------------------------------------------------------------------------- people
-def people_tile(film, names, crowd=6):
-    """The people kit's own sheet for just these people (and these crowds' first members)."""
-    import people as P
-    import tempfile
-    from PIL import Image
-    cast = {w: sp for w, sp in P.load(film).items() if w in names}
-    crowds = [w for w in P.crowds(film) if w in names]
-    if not cast and not crowds:
-        return None
-    if crowds:
-        for w in crowds:
-            for i in range(crowd):
-                cast[f'{w}{i}'] = P.crowd_person(P.crowds(film)[w], i)
-    out = os.path.join(tempfile.mkdtemp(), 'people.jpg')
-    P.sheet(film, out, cast=cast, yaws=(0, 90, 180), crowd=0)
-    return Image.open(out).convert('RGB')
-
-
-# ---------------------------------------------------------------------------------------------- places
-def place_tile(film, view, w=300):
-    """One view painted by the places kit alone through its camera; blue outlines (1.75 m) at its people's depths."""
-    import places as PL
-    from PIL import Image, ImageDraw
-    import people_parts as PP
-    B = PP.B
-    B.SS = 1
-    desc = PL.load(film)
-    v = desc['views'][view]
-    lv, cam = PL.level(v), B.Cam(1.0)               # metres through the view's level camera; the painter's 2D cam
-    img = B.canvas(BG)
-    ppl = sorted(v['people'].items(), key=lambda kv: -kv[1])
-    for layer in ('back', 'mid', 'front'):
-        if layer in ('mid', 'front'):
-            _standins(img, lv, ppl, layer, v)
-        paint = PL.painter(desc, view, layer)
-        if paint:
-            paint(img, cam, 0.0)
-    tile = img.convert('RGB')
-    tile.thumbnail((w, int(w * 16 / 9)))
-    return tile
-
-
-def _standins(img, cam, ppl, layer, v):
-    """1.75 m outlines where the view's people stand, spread across the frame (the composition, not the cast)."""
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(img)
-    n = len(ppl)
-    ds = sorted(v['people'].values())
-    for i, (who, dist) in enumerate(ppl):
-        if (layer == 'mid') != (dist >= ds[-1]):       # the farthest under the middle layer, the rest over it
-            continue
-        x = (i + 1) / (n + 1) * 2.4 - 1.2
-        X, Y = cam.p(x, dist, 0.0)
-        _, Yh = cam.p(x, dist, 1.75)
-        h = Y - Yh
-        wd = h * 0.24
-        lw = max(4, int(h / 90))                       # outlines: the painting stays readable through them
-        d.rounded_rectangle((X - wd / 2, Yh + h * 0.13, X + wd / 2, Y), radius=wd / 2.5, outline=(60, 60, 200), width=lw)
-        d.ellipse((X - h * 0.065, Yh, X + h * 0.065, Yh + h * 0.14), outline=(60, 60, 200), width=lw)
-
-
-# ---------------------------------------------------------------------------------------------- moves: draft clock
-def draft_side(film, desc):
-    """A film side for a film with no code yet: every shot 0..8 s, each word or beat a block names gets its own second
-    in the order written; people from the people file (no props, a plain seat)."""
-    import people as P
-    cast = P.install(P.load(film))
-    slots = {}
-
-    def slot(key):
-        return slots.setdefault(key, 1.0 + len(slots) * 1.0)
-    T = _Beats(slot)
-    seat = lambda: __import__('sitting').Seat('plastic', width=150)                       # noqa: E731
-
-    def sp(shot, who, t, mood, shades):
-        base = cast.get(who) or cast.get(f'{who}_{shot}') or next(iter(cast.values()))
-        return dict(base)
-    return dict(module=None, T=T, word_at=lambda n, w: slot((n, w)), line_end=lambda n: slot((n, 'end')),
-                line_start=lambda n: 0.0, span=lambda shot: (0.0, 8.0),
-                ground=lambda on, x, d: (540.0, 1800.0, 300.0), props=_Skip(), extras=_Skip(), seats=_Seats(seat),
-                sp=sp, mark=lambda shot, who: (540.0, 1800.0, 300.0), draft=True)
-
-
-class _Beats(dict):
-    def __init__(self, slot):
-        super().__init__()
-        self.slot = slot
-
-    def __getitem__(self, k):
-        return self.slot(('beat', k))
-
-
-class _Skip(dict):
-    def __getitem__(self, k):
-        return lambda *a: None
-
-
-class _Seats(dict):
-    def __init__(self, seat):
-        super().__init__()
-        self.seat = seat
-
-    def __getitem__(self, k):
-        return self.seat
-
-
-# ---------------------------------------------------------------------------------------------- moves: key times
-def key_times(desc, film, key, most=5):
-    """[(t, label)]: the block's start, the word it lands on and the shot's end always; then the moments most apart
-    from those among its hand keys, body moves, timed channels and the walk (mid-walk, landed)."""
-    import acting as A
-    b = A.block_for(desc, key)
-    landed = film['span'](b['shot'])[0] + A.walk_time(b['walk']) if b['walk'] else None
-    clock = A.Clock(film, b, b['shot'], landed)
-    start, cut = film['span'](b['shot'])
-    found = []
-
-    def add(text, label):
-        try:
-            found.append((clock(text) if isinstance(text, str) else float(text), label))
-        except Exception:
-            pass
-    for side, keys in b['hands']:
-        for k in keys:
-            add(k[2] if k[0] == 'at' else k[3], f'{k[1]}')
-    for m in b['body']:
-        add(m['a'], m['move'])
-    for line in b['keys']:
-        for v, when in line['keys']:
-            add(when, f"{line['ch']} {v:g}")
-    add((start + cut) / 2, 'mid-shot')
-    if landed is not None:
-        add((start + landed) / 2, 'walking')
-        add(landed, 'landed')
-    fixed = [(start + 0.05, 'start'), (cut - 0.1, 'end')]
-    if b['lands']:
-        try:
-            t = clock(b['lands'])
-            if start <= t <= cut:
-                fixed.append((t + (0.3 if film.get('draft') else 0.0), 'lands on ' + b['lands']))
-        except Exception:
-            pass
-    pool = [(t, lab) for t, lab in found if start + 0.3 < t < cut - 0.3]
-    picks = sorted(fixed)
-    while pool and len(picks) < most:
-        t, lab = max(pool, key=lambda c: min(abs(c[0] - p[0]) for p in picks))
-        if min(abs(t - p[0]) for p in picks) < 0.35:
+def _lines(f, n, seed, inside):
+    """n pencil lines inside an outline, fanning from its middle: [three points, how strong]."""
+    r = np.random.default_rng(seed)
+    f = f.astype(np.float32)
+    lo, hi = f.min(0), f.max(0)
+    cx, out = (lo[0] + hi[0]) / 2, []
+    for _ in range(900):
+        if len(out) >= n:
             break
-        picks.append((t, lab))
-        pool.remove((t, lab))
-    return sorted(picks)
+        p = r.uniform(lo, hi)
+        L = r.uniform(20, 50)
+        s = (p[0] - cx) / (hi[0] - lo[0]) * 1.1 + r.normal(0, .12)
+        d = np.array([s, np.sqrt(max(.1, 1 - min(.9, s * s)))]) * L
+        if min(cv2.pointPolygonTest(f[:, None], tuple(map(float, q)), True) for q in (p, p + d / 2, p + d)) < inside:
+            continue
+        out.append(([tuple(p), tuple(p + d / 2 + r.normal(0, .8, 2)), tuple(p + d)], r.uniform(.9, 1.5), r.uniform(.4, .8)))
+    return out
 
 
-# ---------------------------------------------------------------------------------------------- moves: tiles
-def move_tiles(film_name, keys, draft=False, tw=160, th=285):
-    """{key: [(image, caption)]} each block's person alone at its key times; a block left as code gets one caption."""
-    import acting as A
+PENCIL = .02                  # a pencil line's own `face` mark: these may cross, or they came and went as a head shook
+
+
+def pencil(F, side=False):
+    """This face's pencil lines, as strands of its trace: they go wherever the hair goes. Worked out once a face."""
+    P = F.P
+    if P.get('masked') or not P.get('hair'):
+        return []
+    key = '_pencil_side' if side else '_pencil'
+    if not hasattr(F, key):
+        import blocks_face as BF
+        out = []
+        for n, h in enumerate(P['hair']):
+            if h.get('behind') or side and 'side' not in h:
+                continue
+            c = h.get('c', P['col']['hair'])
+            for p, w, a in _lines(BF.smooth(h['side' if side else 'front'], 200, True), 55 if sum(c) > 480 else 85, 5, 3):
+                out.append(dict(p=p, n=n, w=w, c=tone(c), a=a, face=PENCIL, **({'side': True} if side else {})))
+        setattr(F, key, out)
+    return getattr(F, key)
+
+
+def calm(op, iris, high):
+    """(how open the lids are now, how much smaller the iris): op open before, iris its radius, high the eye's height when fully open."""
+    to = max(op * CALM, min(op, FLOOR * 2 * iris / max(high, 1e-6)))
+    k = float(np.clip((op - to) / max(1e-6, op * (1 - CALM)), 0, 1))
+    return to, 1 - .14 * k
+
+
+# ------------------------------------------------------------------------------------------------ a person on a sheet
+REF = {}                      # who -> dots to a metre at the middle of this shot (film_plan.Film.paint): the size their wobble is made for. Nobody here: the size they are drawn
+RAN = [0]                     # how many people were drawn
+
+
+def size_of(ppm):
+    return min(1., ppm / SIZES[0]) * max(1., ppm / SIZES[1])
+
+
+def _segments(S, G, px):
+    """The frames the wobble is read in, a part of the drawing each: {part: [(where it starts, its turn, where it ends)]} in finished dots."""
+    import blocks_body as BB
+    pt = lambda p: np.asarray(S.pt(np.asarray(p, float)[:2])) * px       # noqa: E731
+    J = G['J']
+    sh, hip = (pt(G['shL']) + pt(G['shR'])) / 2, (pt(G['hipL']) + pt(G['hipR'])) / 2
+    Rh, o = J['R'][BB.B['head']], 1 if G['view'] == 'front' else -1
+    roll = np.arctan2(Rh[0, 1], Rh[1, 1]) * .9 if G['side'] else np.clip(-np.arctan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3) * 1.3, -.45, .45)
+    t = sh - hip
+    body = [(hip, np.arctan2(t[0], -t[1]))]
+    A = pt(G['A']) if 'A' in G else sh
+    seg = {'body': body, 'before': body, 'head': [(A + [J['u'] * S.px * px * float(J['F'].get('shake', 0.)), 0], roll)]}
+    line = lambda a, b: (pt(G[a]), np.arctan2(*(pt(G[b]) - pt(G[a]))[::-1]), pt(G[b]))      # noqa: E731
+    for s in 'LR':
+        seg['arm' + s] = [line('sh' + s, 'el' + s), line('el' + s, 'hand' + s)]
+    seg['legs'] = [line('hip' + s, 'kn' + s) for s in 'LR'] + [line('kn' + s, 'an' + s) for s in 'LR']
+    return seg
+
+
+def _changed(a, b):
+    """Where two pictures differ, 255."""
+    d = cv2.absdiff(np.ascontiguousarray(a), np.ascontiguousarray(b))
+    return cv2.bitwise_not(cv2.inRange(d, (0, 0, 0), (0, 0, 0)))
+
+
+def person(S, G, bare):
+    """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to."""
+    RAN[0] += 1
+    ss, page = S.ss, getattr(S, 'page', 1.)
+    px, step = 1. / (ss * page), max(1, int(round(page)))                 # a finished dot; and the wobble is worked out at every second one
+    mask = _changed(S.im, bare)
+    x, y, w, h = cv2.boundingRect(mask)
+    if not w or not S.lab.any():
+        return
+    q = 2 * ss * step
+    g = 3 * q
+    y0, x0, y1, x1 = max(0, y - g) // q, max(0, x - g) // q, -(-min(S.H, y + h + g) // q), -(-min(S.W, x + w + g) // q)
+    lab = S.lab[y0 * step:y1 * step:step, x0 * step:x1 * step:step]
+    if not lab.any():
+        return
+    H, W = lab.shape
+    ix = nd.distance_transform_edt(lab == 0, return_distances=False, return_indices=True)
+    L = lab[ix[0], ix[1]]
+    ppm = S.px * px
+    r = ppm / (REF.get(G.get('who')) or ppm)
+    size = size_of(ppm / r)
+    seed = zlib.crc32(str(G['s'].get('face')).encode()) % 977
+    seg = _segments(S, G, px)
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    xx, yy = ((xx + x0) * q + q / 2) * px, ((yy + y0) * q + q / 2) * px
+    out = np.zeros((3, H, W), np.float32)
+    for i, name in enumerate(S.names):
+        m = L == i + 1
+        if not m.any():
+            continue
+        Q, X, Y = seg.get(name) or seg['body'], xx[m], yy[m]
+        who = np.zeros(len(X), int)
+        if len(Q) > 1:
+            D = []
+            for a, _, b in Q:
+                d = b - a
+                t = np.clip(((X - a[0]) * d[0] + (Y - a[1]) * d[1]) / max(1e-6, d @ d), 0, 1)
+                D.append(np.hypot(X - a[0] - t * d[0], Y - a[1] - t * d[1]))
+            who = np.argmin(D, 0)
+        v = np.zeros((3, len(X)), np.float32)
+        for j, k_ in enumerate(Q):
+            k = who == j
+            if not k.any():
+                continue
+            c, s = np.cos(k_[1]), np.sin(k_[1])
+            u, t = (X[k] - k_[0][0]) / r, (Y[k] - k_[0][1]) / r
+            off = seed + 131. * (zlib.crc32(name.encode()) % 17) + 57. * j
+            (a, b), p = field(c * u + s * t + off, -s * u + c * t + off * .7, 1.6 if name == 'head' else 3.0, r, size)
+            v[:, k] = c * a - s * b, s * a + c * b, p
+        out[:, m] = v
+    at = np.s_[y0 * q:min(S.H, y1 * q), x0 * q:min(S.W, x1 * q)]
+    th, tw = at[0].stop - at[0].start, at[1].stop - at[1].start
+
+    def big(a):
+        a = cv2.resize(cv2.GaussianBlur(a, (0, 0), .9), (W * q, H * q), interpolation=cv2.INTER_LINEAR)
+        return cv2.copyMakeBorder(a, 0, max(0, th - H * q), 0, max(0, tw - W * q), cv2.BORDER_REPLICATE)[:th, :tw]
+    _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px)
+
+
+def _lay(im, at, bare, mask, dx, dy, pen, dot):
+    """The piece `at` of im moved by dx, dy, its lines thicker where the pen presses; what was bare shows where an edge has gone in."""
+    a, b, mask = im[at], bare[at], mask[at]
+    Y, X = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32)
+    X += dx
+    Y += dy
+    o = cv2.remap(a, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    on = cv2.remap(mask, X, Y, cv2.INTER_LINEAR) > 127
+    o[~on] = b[~on]
+    el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(dot)) + 1,) * 2)
+    fat = cv2.erode(o, el)
+    pen = np.asarray(pen * (cv2.dilate(on.astype(np.uint8), el) > 0), np.float32)
+    im[at] = cv2.blendLinear(o, fat, 1 - pen, pen)
+
+
+# ------------------------------------------------------------------------------------------------ the set
+_NOW = {}
+
+
+def page(img):
+    """A new picture begins: nobody is on it yet."""
+    _NOW.update(img=img, on=np.zeros(img.size[::-1], bool), rec=np.zeros((*img.size[::-1], 3), np.uint8))
+
+
+def mine(img, box, m):
+    """These dots (m, in the box) are a person's, as they are now: the set's line is not laid over them."""
+    if _NOW.get('img') is not img:
+        return
+    x0, y0, x1, y1 = box
+    a = np.asarray(img.crop(box).convert('RGB'))
+    _NOW['rec'][y0:y1, x0:x1][m] = a[m]
+    _NOW['on'][y0:y1, x0:x1] |= m
+
+
+def whole(img, fn):
+    """Something drawn by a road of its own (a fall with the chair, a film's extra): if there are people in it, all of it has its own line."""
+    if _NOW.get('img') is not img:
+        return fn(img)
+    n, was = RAN[0], np.array(img.convert('RGB'))
+    out = fn(img)
+    if RAN[0] != n:
+        now = np.array(img.convert('RGB'))
+        mine(img, (0, 0, *img.size), _changed(now, was) > 0)
+    return out
+
+
+def _set_field(w, h, cam, z0):
+    """The set's wobble for a camera (zoom, middle): read in the view's own dots, so it stays on the wall while the camera moves."""
+    key = (w, h, tuple(round(float(q), 4) for q in cam), round(z0, 4))
+    if _NOW.get('key') != key:
+        z, cx, cy = cam
+        k = w / 1080
+        yy, xx = np.mgrid[:h, :w].astype(np.float32)
+        u, v = ((xx + .5) / k - 540) / z + cx, ((yy + .5) / k - 960) / z + cy
+        (dx, dy), pen = field(u * z0, v * z0, SET, z / z0)
+        _NOW.update(key=key, field=tuple(np.asarray(q, np.float32) for q in (xx + dx * k, yy + dy * k, pen)))
+    return _NOW['field']
+
+
+def line(img, cam, z0):
+    """The set's own rough line on the finished picture. cam: (zoom, cx, cy); z0: the zoom this shot's line was made for."""
     from PIL import Image
-    desc = A.load(film_name)
-    A.install_gaits(desc)
-    real = film_name in A.FILMS and not draft
-    film = A.film_side(film_name) if real else draft_side(film_name, desc)
-    import people_parts as PP
-    from satire_style import install_circle_hands
-    B, V = PP.B, PP.V
-    install_circle_hands(B)
-    keep = A.install(desc, film) if real else None
-    out = {}
-    try:
-        for key in keys:
-            b = A.block_for(desc, key)
-            if b.get('code') and not (b['hands'] or b['body'] or b['walk'] or b['keys'] or b['stance']):
-                out[key] = [(None, f'left as code: {b["code"]}')]
-                continue
-            tiles = []
-            for t, lab in key_times(desc, film, key):
-                try:
-                    sp, mark, yaw, j, hy = A.person(desc, film, key, t)
-                    s = 0.5 * sp.get('height', 1.75) / 1.75
-                    img = Image.new('RGBA', (1080, 1920), BG + (255,))
-                    V.person(img, B.Cam(1.0, 540, 960), 540, 840 - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
-                    img = img.crop((240, 40, 840, 1100)).convert('RGB')
-                    img.thumbnail((tw, th))
-                    tiles.append((img, f'{t:.1f}s {lab}'))
-                except Exception as e:                                  # named on the sheet, never dropped quietly
-                    tiles.append((None, f'{t:.1f}s {lab}: not drawn ({type(e).__name__}: {str(e)[:40]})'))
-            errs = {c.split(': ', 1)[1] for im, c in tiles if im is None}
-            if len(errs) == 1 and all(im is None for im, _ in tiles):
-                tiles = [(None, f'not drawn ({errs.pop().split("(", 1)[-1].rstrip(")")}): the person is the film\'s '
-                                f'own code; this block moves only {", ".join(k["ch"] for k in b["keys"]) or "a part"}')]
-            out[key] = tiles
-    finally:
-        if keep is not None:
-            A.uninstall(film, keep)
+    a = np.array(img.convert('RGB'))
+    h, w = a.shape[:2]
+    k = w / 1080
+    on = _NOW['on'] & (_changed(a, _NOW['rec']) == 0) if _NOW.get('img') is img else np.zeros((h, w), bool)
+    X, Y, pen = _set_field(w, h, cam, z0)
+    s = cv2.remap(a, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = on.astype(np.uint8) * 255
+    hit = cv2.remap(m, X, Y, cv2.INTER_LINEAR) > 0
+    s[hit | on] = a[hit | on]
+    r = int(round(k))
+    fat = cv2.erode(s, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2))
+    p = np.asarray(pen * (cv2.dilate(m, np.ones((2 * r + 1,) * 2, np.uint8)) == 0), np.float32)
+    s = cv2.blendLinear(s, fat, 1 - p, p)
+    out = Image.fromarray(s)
+    if img.mode == 'RGBA':
+        out.putalpha(img.getchannel('A'))
+    _NOW.pop('img', None)
     return out
 
 
-# ---------------------------------------------------------------------------------------------- the sheet
-def sheet(film, out, every=False, draft=False):
-    """One labelled sheet of everything new or changed; returns (path, [(kind, name, why)])."""
-    from PIL import Image, ImageDraw, ImageFont
-    todo = new_items(film, every)
-    font = lambda n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), n)      # noqa: E731
-    W = 1800
-    parts = []
-
-    def heading(text):
-        im = Image.new('RGB', (W, 60), BG)
-        ImageDraw.Draw(im).text((20, 14), text, font=font(30), fill=(30, 30, 30))
-        parts.append(im)
-    why = {(k, n): w for k, n, w in todo}
-    ppl = [n for k, n, _ in todo if k == 'person']
-    if ppl:
-        heading(f'People ({len(ppl)}): front, side, back; ' + ', '.join(f'{n} ({why["person", n]})' for n in ppl)[:110])
-        im = people_tile(film, set(ppl))
-        if im:
-            im.thumbnail((W, 100000))
-            parts.append(im)
-    views = [n for k, n, _ in todo if k == 'place']
-    if views:
-        heading(f'Places ({len(views)} views): the kit\'s painting, blue outlines (1.75 m) where its people stand')
-        tw, cols = 290, 6
-        th = int(tw * 16 / 9) + 40
-        rows = (len(views) + cols - 1) // cols
-        im = Image.new('RGB', (W, rows * th + 10), BG)
-        d = ImageDraw.Draw(im)
-        for i, v in enumerate(views):
-            x, y = 10 + (i % cols) * (tw + 8), (i // cols) * th
-            try:
-                im.paste(place_tile(film, v, tw), (x, y + 34))
-                lab = v
-            except Exception as e:
-                lab = f'{v}: not drawn ({type(e).__name__})'
-            d.text((x + 2, y + 6), f'{lab} ({why["place", v]})'[:34], font=font(17), fill=(30, 30, 30))
-        parts.append(im)
-    mv = [n for k, n, _ in todo if k == 'move']
-    if mv:
-        heading(f'Moves ({len(mv)} blocks): each person alone at the key moments'
-                + (' (draft clock: timing waits for the voice)' if draft or film not in _films() else ''))
-        tiles = move_tiles(film, mv, draft)
-        tw, th, per_row = 160, 285, 2
-        bw = 5 * (tw + 8)
-        rows = (len(mv) + per_row - 1) // per_row
-        im = Image.new('RGB', (W, rows * (th + 70) + 10), BG)
-        d = ImageDraw.Draw(im)
-        for i, k in enumerate(mv):
-            x, y = 10 + (i % per_row) * (bw + 60), (i // per_row) * (th + 70)
-            d.text((x, y + 4), f'{k} ({why["move", k]})', font=font(19), fill=(30, 30, 30))
-            for c, (tile, cap) in enumerate(tiles.get(k, [])):
-                if tile is not None:
-                    im.paste(tile, (x + c * (tw + 8), y + 30))
-                    d.text((x + c * (tw + 8), y + 32 + th), cap[:22], font=font(13), fill=(60, 60, 60))
-                else:
-                    d.text((x, y + 60 + 22 * c), cap[:80], font=font(15), fill=(150, 30, 30))
-        parts.append(im)
-    if not parts:
-        heading(f'{film}: nothing new since the last rough')
-    top = Image.new('RGB', (W, 70), BG)
-    ImageDraw.Draw(top).text((20, 16), f'{film}: the rough of every new thing (rule 11), {datetime.date.today()}',
-                             font=font(36), fill=(20, 20, 20))
-    parts.insert(0, top)
-    sheet_im = Image.new('RGB', (W, sum(p.height for p in parts)), BG)
-    y = 0
-    for p in parts:
-        sheet_im.paste(p, (0, y))
-        y += p.height
-    sheet_im.save(out, quality=84)
-    return out, todo
-
-
-# ---------------------------------------------------------------------------------------------- the board
-LONG_SHOT = 8.0                                   # seconds: a longer shot names its moments (BOARD_BEATS)
-BOARD_FIELDS = ('camera', 'lead', 'focus', 'next focus', 'match', 'choices')
-SAFE = (60, 310, 900, 1500)                       # the app's safe area at 1080 x 1920 (preflight.SAFE)
-_GRAB = r"""
-import json, os, sys
-root, mod, out = sys.argv[1], sys.argv[2], sys.argv[3]
-sys.path.insert(0, os.path.join(root, 'source')); os.chdir(root)
-import importlib; F = importlib.import_module(mod)
-shots, _seen, _num = [], {}, {}
-for _i, (n, a, b) in enumerate(F.SHOTS):         # a camera used twice (Dumbsday: L, D) is two rows: 'L' and 'L 2'
-    if float(b) > float(a):
-        _seen[n] = _seen.get(n, 0) + 1
-        nm = n if _seen[n] == 1 else f'{n} {_seen[n]}'
-        shots.append((nm, float(a), float(b)))
-        _num[nm] = _i + 1
-only = [x for x in os.environ.get('BOARD_ONLY', '').split(',') if x]   # --shots: a re-staged shot's own board
-beats = {k: float(v) for k, v in vars(F).items() if k.isupper() and isinstance(v, (int, float))
-         and not isinstance(v, bool) and k not in ('FPS', 'SR', 'W', 'H', 'DUR', 'BLACK_AT')}
-beats.update({k: float(v) for k, v in (getattr(F, 'T', None) or {}).items() if isinstance(v, (int, float))})
-starts = {round(a, 3) for _, a, _ in shots}
-want = {}
-for i, (n, a, b) in enumerate(shots):
-    if only and n not in only:
-        continue
-    mid = (a + b) / 2
-    inside = [(abs(t - mid), k, t) for k, t in beats.items() if a + 0.3 < t < b - 0.3 and round(t, 3) not in starts]
-    key = min(inside)[1:] if inside else ('middle', mid)
-    want[n] = [('start', a + 0.04), (key[0], key[1]), ('end', b - 0.06)]
-    if i + 1 < len(shots):
-        want[n].append(('next: ' + shots[i + 1][0], shots[i + 1][1] + 0.04))
-done, cache, faces = {}, {}, {}
-try:
-    import facesize as _FS                       # how big each face is, read as the frame is drawn (job G, 23 Dec)
-except ImportError:                              # an older checkout has none
-    _FS = None
-for n, moments in want.items():
-    done[n] = []
-    for lab, t in moments:
-        f = os.path.join(out, f'{t:.3f}.jpg')
-        if f not in cache:
-            try:
-                if _FS:
-                    with _FS.Heads() as h:
-                        im = F.picture(t).convert('RGB')
-                    faces[f] = h.sizes(im)
-                else:
-                    im = F.picture(t).convert('RGB')
-                im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
-            except Exception as e:
-                cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
-        done[n].append((lab, round(t, 2), f, cache[f]))
-extra = {}                                       # Vetoed (Sam, 17 Dec: "the board does not show the axe, kerosene
-for n, lst in (getattr(F, 'BOARD_BEATS', None) or {}).items():   # and pistol moments"): every named moment of a
-    if n not in want:                            # long shot gets its own frame, under the shot's row
-        continue
-    extra[n] = []
-    for lab, t in lst:
-        f = os.path.join(out, f'{float(t):.3f}.jpg')
-        if f not in cache:
-            try:
-                if _FS:
-                    with _FS.Heads() as h:
-                        im = F.picture(float(t)).convert('RGB')
-                    faces[f] = h.sizes(im)
-                else:
-                    im = F.picture(float(t)).convert('RGB')
-                im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
-            except Exception as e:
-                cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
-        extra[n].append((lab, round(float(t), 2), f, cache[f]))
-cast = getattr(F, 'SHOT_CAST', {})
-shots = [s for s in shots if not only or s[0] in only]
-print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra, faces=faces,
-                                 cast={n: cast[n] if n in cast else cast.get(_num[n]) for n, _, _ in shots})))   # by name or number
-"""
-
-
-def _commit(root):
-    import subprocess
-    r = subprocess.run(['git', '-C', root, 'log', '-1', '--format=commit %h, %ad', '--date=format:%d %b %H:%M'],
-                       capture_output=True, text=True)
-    return r.stdout.strip() or 'the film now'
-
-
-def board_rows(film, root=ROOT):
-    """{shot: {field: text}} from story/FILM-board.txt: a block per shot ('shot NAME'), one 'field: text' line each."""
-    p = os.path.join(root, 'story', f'{film.replace("_", "-")}-board.txt')
-    rows = {}
-    if os.path.exists(p):
-        for name, text in _blocks(open(p).read(), r'^shot\s+(\S+(?: \d+)?)\s*$'):
-            rows[name] = {k.strip().lower(): v.strip() for k, v in
-                          (ln.split(':', 1) for ln in text.splitlines()[1:] if ':' in ln)}
-    return rows
-
-
-def board_frames(film, root=ROOT, tmp=None, only=()):
-    """Runs the film's own code (at ROOT, or an older checkout) in its own process: its shots, cast and frames.
-    only: just these shots (a re-staged shot drawn as built, lesson staging-stills)."""
-    import json
-    import subprocess
-    import tempfile
-    tmp = tmp or tempfile.mkdtemp(prefix='board-')
-    r = subprocess.run([sys.executable, '-c', _GRAB, os.path.abspath(root), film.replace('-', '_'), tmp],
-                       capture_output=True, text=True, timeout=3600,
-                       env=dict(os.environ, BOARD_ONLY=','.join(only)))
-    line = next((ln for ln in r.stdout.splitlines() if ln.startswith('BOARD')), None)
-    if not line:
-        raise RuntimeError(f'the film did not draw: {(r.stderr or r.stdout).strip().splitlines()[-1:]}')
-    return json.loads(line[5:])
-
-
-def board(film, out, root=ROOT, only=()):
-    """The shot board: one row per shot, four frames (start, key beat, end, next shot's first) and its plan row.
-    only: just these shots (a re-staged shot, before it moves: staging.py)."""
-    from PIL import Image, ImageDraw, ImageFont
-    font = lambda n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), n)      # noqa: E731
-    got = board_frames(film, root, only=only)
-    rows = board_rows(film, root)
-    tw, th, gap = 216, 384, 10
-    W = max(40 + 4 * (tw + gap) + 30 + 640, 40 + 6 * (tw + gap))
-    sx, sy = tw / 1080, th / 1920
-    parts, missing = [], {}
-    for n, a, b in got['shots']:
-        im = Image.new('RGB', (W, th + 70), BG)
-        d = ImageDraw.Draw(im)
-        cast = got['cast'].get(n)
-        d.text((20, 8), f'{n}  {a:.1f}-{b:.1f}s ({b - a:.1f}s)  cast: {", ".join(cast) if cast else "NOBODY"}',
-               font=font(22), fill=(150, 30, 30) if not cast else (20, 20, 20))
-        for i, (lab, t, f, err) in enumerate(got['frames'][n]):
-            x, y = 20 + i * (tw + gap) + (30 if i == 3 else 0), 44
-            if err or not os.path.exists(f):
-                d.text((x, y + 40), f'not drawn: {err}'[:30], font=font(13), fill=(150, 30, 30))
-                continue
-            fr = Image.open(f).convert('RGB').resize((tw, th))
-            fd = ImageDraw.Draw(fr)
-            for k in (1, 2):                                            # thirds of the tall frame
-                fd.line([(0, th * k / 3), (tw, th * k / 3)], fill=(255, 255, 255), width=1)
-            x0, y0, x1, y1 = SAFE                                       # the app's safe area, dashed
-            box = [(x0 * sx, y0 * sy), (x1 * sx, y0 * sy), (x1 * sx, y1 * sy), (x0 * sx, y1 * sy), (x0 * sx, y0 * sy)]
-            for (p0, q0), (p1, q1) in zip(box, box[1:]):
-                L = max(abs(p1 - p0), abs(q1 - q0))
-                for s0 in range(0, int(L), 8):
-                    e0 = min(L, s0 + 4)
-                    fd.line([(p0 + (p1 - p0) * s0 / L, q0 + (q1 - q0) * s0 / L),
-                             (p0 + (p1 - p0) * e0 / L, q0 + (q1 - q0) * e0 / L)], fill=(255, 40, 40), width=1)
-            im.paste(fr, (x, y))
-            d.text((x, y + th + 2), f'{lab} {t:.1f}s'[:30], font=font(13), fill=(60, 60, 60))
-        if True:
-            x = 20 + 4 * (tw + gap) + 50
-            plan = rows.get(n) or rows.get(n.rsplit(' ', 1)[0], {})
-            yy = 50
-            for k in BOARD_FIELDS:
-                v = plan.get(k)
-                if not v:
-                    missing.setdefault(n, []).append(k)
-                txt = f'{k}: {v or "not planned"}'
-                for ln in [txt[i:i + 46] for i in range(0, len(txt), 46)][:3]:
-                    d.text((x, yy), ln, font=font(17), fill=(20, 20, 20) if v else (170, 40, 40))
-                    yy += 22
-                yy += 6
-        import facesize                                # job G (Sam's Y, 23 Dec): "too far away" as a number, before anything moves
-        mine = [x for x in got['frames'][n] if not x[0].startswith('next: ')] + got.get('extra', {}).get(n, [])
-        read = [got['faces'].get(f, {}) for _, _, f, err in mine if not err] if 'faces' in got else []
-        ln, small = facesize.verdict(film, read)
-        row = Image.new('RGB', (W, 32), BG)
-        ImageDraw.Draw(row).text((20, 4), ln, font=font(17), fill=(170, 40, 40) if small or 'NOT MEASURED' in ln else (20, 20, 20))
-        print(f'board: shot {n}: {ln}')
-        parts += [im, row]
-        ex = got.get('extra', {}).get(n, [])
-        if not ex and b - a > LONG_SHOT:           # Sam, 17 Dec: a long shot drawn as three frames hides its moments
-            print(f'board: shot {n} runs {b - a:.0f} s with three frames: name its moments in the film\'s BOARD_BEATS')
-        per = 6
-        for r0 in range(0, len(ex), per):          # its named moments, six to a row
-            row = Image.new('RGB', (W, th + 40), BG)
-            d = ImageDraw.Draw(row)
-            for i, (lab, t, f, err) in enumerate(ex[r0:r0 + per]):
-                x = 20 + i * (tw + gap)
-                if err or not os.path.exists(f):
-                    d.text((x, 40), f'not drawn: {err}'[:30], font=font(13), fill=(150, 30, 30))
-                    continue
-                row.paste(Image.open(f).convert('RGB').resize((tw, th)), (x, 4))
-                d.text((x, th + 8), f'{lab} {t:.1f}s'[:30], font=font(13), fill=(20, 20, 20))
-            parts.append(row)
-    top = Image.new('RGB', (W, 80), BG)
-    ImageDraw.Draw(top).text((20, 10), f'{film}: the shot board, {len(got["shots"])} shots: start, key beat, end, '
-                             f'next shot (red dashes: the app-safe area; white: thirds)', font=font(24), fill=(20, 20, 20))
-    ImageDraw.Draw(top).text((20, 44), f'drawn from {_commit(root)}, '
-                             f'{datetime.date.today()}', font=font(18), fill=(80, 80, 80))
-    parts.insert(0, top)
-    import facesize
-    heads = {n: [(x[2], got.get('faces', {}).get(x[2], {})) for x in got['frames'][n] + got.get('extra', {}).get(n, [])
-                 if not x[0].startswith('next: ')] for n, _, _ in got['shots']}
-    near = facesize.closest(film, {n: [z for _, z in v] for n, v in heads.items()}) if not only else []
-    at = 1
-    for ln, bad, n, ref in near:                       # the closest the film gets to each person, beside a film Sam liked
-        print(f'board: {ln}')
-        show = bad and ref and os.path.exists(facesize.pic_path(ref))
-        row = Image.new('RGB', (W, 34 + (th + 30 if show else 0)), BG)
-        d = ImageDraw.Draw(row)
-        d.text((20, 4), ln, font=font(20), fill=(170, 40, 40) if bad else (20, 20, 20))
-        if show:                                       # the two pictures side by side, the same size
-            who = ref['who']
-            f = max(heads[n], key=lambda x: max([h for w, h in x[1].items() if w.split('#')[0] == who], default=0))[0]
-            for i, (pic, lab) in enumerate(((f, f'this film, shot {n}'), (facesize.pic_path(ref), f'liked: {ref["film"]}, {ref["shot"]}'))):
-                row.paste(Image.open(pic).convert('RGB').resize((tw, th)), (20 + i * (tw + gap), 34))
-                d.text((20 + i * (tw + gap), 36 + th), lab[:28], font=font(13), fill=(60, 60, 60))
-        parts.insert(at, row)
-        at += 1
-    sheet_im = Image.new('RGB', (W, sum(p.height for p in parts)), BG)
-    y = 0
-    for p in parts:
-        sheet_im.paste(p, (0, y))
-        y += p.height
-    sheet_im.save(out, quality=82)
-    _board_note(film, out, got, root)
-    return out, got, missing
-
-
-# ---------------------------------------------------------------------------------------------- the board's record
-# Rule 11's record (craft chat 8, 18 Nov). `board` leaves a note beside the picture (OUT.jpg.json: each shot, its cast,
-# a digest of its four frames, the commit drawn from, how many move blocks the film had then); `sent FILM OUT.jpg
-# --delivered --board` copies it into story/FILM-board-sent.txt with the time it reached Sam.
-RULE_COMMIT = 'fbfe83b9'                            # rule 11 rewritten (Sam's Y, 18 Nov): films older than it keep the old line
-MOVE_BLOCK = r'^## *[a-z0-9_]+: *[a-z0-9_]+'
-
-
-def _git(root, *args):
-    import subprocess
-    r = subprocess.run(['git', '-C', root, *args], capture_output=True, text=True)
-    return r.stdout.strip() if r.returncode == 0 else None
-
-
-def _story(film, kind, root=ROOT):
-    return os.path.join(root, 'story', f'{film.replace("_", "-")}-{kind}')
-
-
-def move_blocks(film, root=ROOT):
-    p = _story(film, 'moves.txt', root)
-    return len(re.findall(MOVE_BLOCK, open(p).read(), re.M)) if os.path.exists(p) else 0
-
-
-def first_move(film, root=ROOT):
-    """(epoch, where) of the film's first move: the earliest commit adding a block to its moves file; blocks not yet
-    committed count from the file's last change. None: no moves yet."""
-    p = _story(film, 'moves.txt', root)
-    rel = os.path.relpath(p, root)
-    got = _git(root, 'log', '--reverse', '--format=%at %h', '-G', MOVE_BLOCK, '--', rel)
-    if got:
-        t, h = got.splitlines()[0].split()
-        return int(t), f'commit {h}'
-    if move_blocks(film, root):
-        return int(os.path.getmtime(p)), 'the moves file (not yet committed)'
-    return None
-
-
-def _board_note(film, out, got, root):
-    """The note beside the picture, so `sent --board` records exactly what was drawn (never a redraw)."""
-    import json
-    import time
-    digests = {}
-    for n, _, _ in got['shots']:
-        h = hashlib.sha1()
-        for _lab, _t, f, err in got['frames'][n]:
-            h.update(open(f, 'rb').read() if not err and os.path.exists(f) else err.encode())
-        digests[n] = h.hexdigest()[:10]
-    json.dump(dict(film=film, drawn=int(time.time()), commit=_git(root, 'rev-parse', '--short', 'HEAD') or 'none',
-                   moves=move_blocks(film, root), shots=got['shots'], cast=got['cast'], digests=digests),
-              open(out + '.json', 'w'))
-
-
-def board_record_path(film, root=ROOT):
-    return _story(film, 'board-sent.txt', root)
-
-
-def board_record(film, root=ROOT):
-    """[{delivered, drawn, commit, moves, file, shots: {name: (digest, cast)}}] for every board delivered, oldest first."""
-    out = []
-    p = board_record_path(film, root)
-    if os.path.exists(p):
-        for ln in open(p):
-            f = ln.split()
-            if ln.startswith('board '):
-                kv = dict(x.split('=', 1) for x in f[2:] if '=' in x)
-                out.append(dict(file=f[1], delivered=int(kv['delivered']), drawn=int(kv['drawn']),
-                                commit=kv.get('commit'), moves=int(kv.get('moves', 0)), shots={}))
-            elif ln.startswith('shot ') and out and len(f) >= 3:
-                out[-1]['shots'][f[1]] = (f[2], [c for c in (f[3] if len(f) > 3 else '').split(',') if c])
-    return out
-
-
-def mark_board_sent(film, out, root=ROOT):
-    """Records the board drawn into OUT as delivered now (its note must exist: draw it with `board` first)."""
-    import json
-    import time
-    note = out + '.json'
-    if not os.path.exists(note):
-        raise SystemExit(f'NOT recorded: {out} has no board note ({note}); draw it with rough.py board {film} {out}')
-    b = json.load(open(note))
-    if b['film'].replace('_', '-') != film.replace('_', '-'):
-        raise SystemExit(f'NOT recorded: {out} is the board of {b["film"]}, not {film}')
-    now = int(time.time())
-    p = board_record_path(film, root)
-    new = not os.path.exists(p)
-    with open(p, 'a') as f:
-        if new:
-            f.write('# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).\n'
-                    '# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); '
-                    'then one line per shot: shot NAME FRAMES-DIGEST CAST\n')
-        f.write(f'board {os.path.basename(out)} delivered={now} drawn={b["drawn"]} commit={b["commit"]} '
-                f'moves={b["moves"]} ({datetime.datetime.fromtimestamp(now):%d %b %H:%M})\n')
-        for n, _a, _b in b['shots']:
-            f.write(f'shot {n} {b["digests"][n]} {",".join(b["cast"].get(n) or []) or "-"}\n')
-    return b
-
-
-def _before_rule(film_mod, name, root):
-    """A film begun before rule 11's board (its code already there at RULE_COMMIT, or its notes archived)."""
-    src = getattr(film_mod, '__file__', '') or ''
-    if src and os.path.abspath(src).startswith(os.path.abspath(root) + os.sep):
-        if _git(root, 'cat-file', '-e', f'{RULE_COMMIT}:{os.path.relpath(src, root)}') is not None:
-            return True
-    return os.path.exists(os.path.join(root, 'notes', 'archive', f'{name}.md'))
-
-
-def _films():
-    import acting
-    return acting.FILMS
-
-
-def main(argv):
-    if len(argv) < 2 or argv[0] not in ('sheet', 'sent', 'check', 'board'):
-        print(__doc__.split('Map:')[0])
-        return 2
-    film = argv[1]
-    if argv[0] == 'board':
-        root = argv[argv.index('--root') + 1] if '--root' in argv else ROOT
-        only = tuple(argv[argv.index('--shots') + 1].split(',')) if '--shots' in argv else ()
-        out, got, missing = board(film, argv[2], root, only)
-        print(f'{out}: {len(got["shots"])} shots; plan rows missing fields on {len(missing)} shot(s)'
-              + ''.join(f'\n  {n}: {", ".join(m)}' for n, m in list(missing.items())[:3])
-              + (f'\n  ... and {len(missing) - 3} more' if len(missing) > 3 else '')
-              + (f'\n  nobody in: {", ".join(n for n, _, _ in got["shots"] if not got["cast"].get(n))}'
-                 if any(not got['cast'].get(n) for n, _, _ in got['shots']) else '')
-              + (f'\nafter SendUserFile has delivered it: python3 source/rough.py sent {film} {out} --delivered --board'
-                 if root == ROOT else ''))
-        return 0
-    if argv[0] == 'sent':
-        if '--delivered' not in argv:
-            print('NOT recorded: add --delivered once SendUserFile has delivered the sheet (a sheet is "sent" only when it arrived).')
-            return 1
-        rest = [a for a in argv[2:] if not a.startswith('--')]
-        if '--board' in argv:
-            if not rest:
-                print('NOT recorded: name the board picture: rough.py sent FILM OUT.jpg --delivered --board')
-                return 1
-            b = mark_board_sent(film, rest[0])
-            print(f'{film}: the board of {len(b["shots"])} shots recorded as seen '
-                  f'({os.path.relpath(board_record_path(film), ROOT)})')
-            import subprocess
-            import ledger
-            if ledger.load(film).get('stages'):            # the plan's "board" stage ends here (rule 24)
-                r = subprocess.run([sys.executable, os.path.join(HERE, 'ledger.py'), 'stage', film, 'board'],
-                                   capture_output=True, text=True)
-                print((r.stdout + r.stderr).strip())
-            return 0
-        n = mark_sent(film, rest[0] if rest else '')
-        print(f'{film}: {n} things recorded as seen on a rough ({os.path.relpath(record_path(film), ROOT)})')
-        return 0
-    out, todo = sheet(film, argv[2], '--all' in argv, '--draft' in argv)
-    print(f'{out}: {len(todo)} thing(s) ({sum(k == "person" for k, _, _ in todo)} people, '
-          f'{sum(k == "place" for k, _, _ in todo)} places, {sum(k == "move" for k, _, _ in todo)} moves)')
-    return 0
-
-
-if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+# ------------------------------------------------------------------------------------------------ the colours
+def colour(a):
+    """Duller and a little warmer (a: 0 to 1)."""
+    g = a.mean(2, keepdims=True)
+    return (g + (a - g) * .88) * np.array([1., .99, .955], np.float32)
