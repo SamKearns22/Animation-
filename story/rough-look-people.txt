@@ -1,0 +1,40 @@
+# The rough paper look's clip for Sam
+
+# Rayner: long hair
+head: house rayner, hair long, look detail
+house: cut cm_rayner, lashes 0.5, brow_taper 0.4
+hair colour: 190 96 54
+skin: 238 198 180
+lips: 204 122 112
+outfit: suit 240 236 228, shirt 236 230 218, no tie
+trousers: 240 236 228
+body: 1.63 m, woman, shoulders 134
+
+# Sid: invented
+body: 1.80 m, build average, man
+skin: pale | hair: side, 70 56 44
+face: jaw_wide +
+eyes: 90 110 130
+outfit: jumper 66 96 84, trousers 60 70 90, shoes 40 34 34
+
+# burnham: Andy Burnham, the Prime Minister, at the government despatch box: black suit, light blue shirt, dark red
+# tie, black-rimmed glasses (Sam's finished face-tool head, unchanged; the glasses are the pick's own)
+head: house burnham, hair swept, look detail
+outfit: suit 28 28 32, shirt 204 222 240, tie 112 28 40
+trousers: 28 28 32
+body: 1.78 m, man
+
+# Ted: a full beard
+head: house mamdani
+body: 1.88 m, build average, man
+outfit: suit 84 74 66, shirt 226 220 208, tie 74 92 84, trousers 84 74 66, shoes 40 34 34
+
+# Pip: a child (invented)
+head: child 8, hair curls
+body: 1.28 m
+skin: brown
+hair colour: 40 30 28
+outfit: jumper 178 66 58, trousers 60 70 90, shoes 40 34 34
+
+# patriot: The Patriot
+head: house patriot

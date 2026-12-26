@@ -1,5 +1,13 @@
 # Tool job: the rough paper look, built in for every new film (Sam's Y, 26 Dec; its own chat, Opus, medium)
 
+## Where things stand
+- **BUILT 26 Dec, chat 1.** All of it is in `source/rough.py` (its MAP says what is where) and called by blocks_face, blocks_side, blocks_flat, blocks_people, house_look, film_plan, film_engine. The clip drawn by the finished tools alone: `animations/rough-look-clip.mp4` (story/rough-look-*.txt). **Waits for Sam:** is it passed for every new film (Y or notes).
+- **One setting:** `look: smooth` in a plan keeps the clean line: Christmas Preach (eight drawings dot for dot the same), The Patriots 2 rebuilt, the Commons scene. Nothing written: rough. A film older than the plan files is always smooth.
+- **Tried and looked at, phone size and full size:** a push in, side and turned-in heads (snips there now too), a full beard, stubble, moustaches, bald heads, a child, a balaclava in the dark and on a trolley, a full House of Commons, a boat at sea, ropes and magic at night, hands on a desk, small signs.
+- **Mended (rough look only):** long hair over a collar has a pen line, no ragged edge and no specks at the collar (Rayner); no specks under the jaw as a head shakes (the King). The shadow under a full lip is one clean shape.
+- **Time:** the drawing costs about 4 to 6 s more a picture at full size, the paper about 6 s less (it is laid at the finished size now, not at twice that): the same film time as before.
+- **Not done:** a hat on a flat head (no person in the kit wears one but the hard-hatted boat crew, seen small).
+
 **Sam's words**
 - 26 Dec: "we are moving slightly away from the paper cut-out, rustic art style of Milburn, Advanced Notice, Patriot films, etc, and are bordering too close to a glossy, dead-eyed AI look. Could you come up with suggestions on how we can align the intended art style with the updated technical elements of the project?" (answered 26 Dec with the pictures and the clip)
 - 26 Dec, his pick: "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too but Charles's become too closed?"
@@ -19,7 +27,7 @@
 | `rough`: wobble and uneven pen in the place of the head, body and each half limb, from `Sheet.follow`'s part map | `blocks_flat.person` |
 | `finish` and `draw_`: the set's own rough line, people left out of it; colours; shadows, grain; an outline is dark and up to 11 dots thick, not 7 (a rough glasses rim threw specks) | `house_look`, `blocks_people.draw` |
 
-## Do
+## Do (all done, 26 Dec)
 1. **One setting, a film's own.** Rough for every new film with nothing to write; a film under way says `smooth` in its plan. Christmas Preach gets that word first, and eight of its drawings (2, 7, 16, 18.5, 28, 35, 41, 50 s) must come out dot for dot the same before and after. Finished films are frozen (`source/freeze.py`): leave them.
 2. **Build it in**, then draw the clip from the tools alone and set it beside the one he passed.
 3. **Not tried yet; make each work, looking at phone size and full size:** a camera that zooms or pans (the wobble is in picture dots, so it would slide: tie it to the scene's scale); side and turned-in heads (wobble only there now, no snips: `blocks_side`); beards, balaclavas, hats, children, bald heads; props held or lying; people drawn by another road than `FL.person` (crowds, `places_chamber`, falls, `draw` of their own); someone tiny and someone very close; dark scenes; the set's small lettering (it must stay readable); hands over a desk (`only=`).

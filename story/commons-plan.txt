@@ -2,6 +2,7 @@
 # cameras. No voices: the words are Hansard's of 17 December, each with its talking time. The shots, cameras, lengths and words are Sam's: locked.
 # At a box (both hands on it: an `arms:` line lifts one into a gesture, `hang` puts it back): -1.3794 0.8294 (government), 1.3794 0.8294 (opposition). Somebody's own seat: python3 source/places_chamber.py seats NAME
 
+look: smooth    # drawn and shown to Sam before the rough paper look (26 Dec): it keeps its clean line
 line 1 speaker: The Prime Minister. | at 3.9, takes 1.16
 line 2 burnham: Thank you, Mr Speaker. | at 6.6, takes 1.33
 line 3 burnham: based on a different theory of change, | at 9.9, takes 2.44

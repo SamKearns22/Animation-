@@ -1,5 +1,6 @@
 # The Patriots 2, built again: what is said, the shots, and what everybody does. Words: the top of source/film_plan.py. The beats: notes/patriots-2-new-beats.md.
 
+look: smooth    # drawn and shown to Sam before the rough paper look (26 Dec): it keeps its clean line
 line 1 patriot: Dear RNLI, as a British patriot, I have the deepest respect for your work saving lives at sea. However, I have some concerns. | at 0.3, pauses .4, audio patriots2-protester-1
 line 2 patriot: I recognise the courage and resilience your people require to do what they do. | after .3, pauses .4, audio patriots2-protester-2, off
 line 3 patriot: What you fail to consider is that some of the so-called 'people' you go to rescue are those who I personally don't like. | after .35, pauses .4, audio patriots2-protester-3, off

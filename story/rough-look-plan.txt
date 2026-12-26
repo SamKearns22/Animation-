@@ -1,0 +1,36 @@
+# The rough paper look's clip for Sam (notes/rustic-look-job.md): what had not been tried when he passed it. No look line: a new film has it by itself.
+
+line 1 Ted: This is only a test of how everybody looks. | at 0.6, takes 2.4
+
+## shot push (a slow push in: a beard, long hair, a side view, a child): to 4.6
+view: office
+people: Sid, Pip, Rayner, Ted
+camera: view | chest Ted from 1.2 over 3.0
+Sid: at -0.95 3.7, faces right
+Pip: at -0.42 3.5, faces us
+Rayner: at 0.12 3.85, faces us
+Ted: at 0.72 3.7, faces us
+Ted looks: at us
+Rayner looks: at us
+Rayner shakes: slight at 0.4
+Pip looks: at us
+Ted nods: at 3.4
+Ted face: calm
+
+## shot night (a balaclava, in the dark, from the side): to 7.6
+view: room-side
+people: patriot
+patriot: at 0.08 0.95, faces right
+patriot sits: 0.46 on a chair
+patriot looks: the computer
+patriot hand R: on the keyboard
+patriot hand L: on the keyboard
+patriot types: from 4.6 by 7.6
+patriot leans: 7
+
+## shot crowd (the House, full, the Prime Minister at the box): to 10.6
+view: commons-6
+people: burnham
+burnham: at -1.3794 0.8294, faces us
+burnham looks: us
+burnham shakes: at 8.0
