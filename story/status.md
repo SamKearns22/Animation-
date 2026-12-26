@@ -24,5 +24,5 @@ None in the making.
 
 ## Waiting for Sam to say go
 
-- **The rough paper look, built in for every new film** (Sam's Y, 26 Dec): BUILT 26 Dec, chat 1 (`source/rustic.py`); the clip is with Sam for his Y. notes/rustic-look-job.md.
+- **The rough paper look, built in for every new film** (Sam's Y, 26 Dec): BUILT 26 Dec, chat 1 (`source/rustic.py`), PASSED by Sam the same day. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").
