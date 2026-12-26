@@ -9,7 +9,7 @@ Every new film has it with nothing to write. A film that keeps the clean line sa
   calm(...) .............. lids a little lower, never past a floor; the iris a little smaller (blocks_face.Draw.eye, blocks_side.Draw._eye)
   person(S, G, bare) ..... everything one person painted on a sheet: wobble and uneven pen in the place of the head, the body and each half limb (blocks_flat.person)
   page, mine, whole, line  the set's own rough line, laid once when the whole picture is painted (film_plan.Film.paint); people have theirs already and are left out of it
-  LOOK, colour ........... duller, warmer colours; near-hard shadows, more grain (house_look.apply)
+  LOOK, colour ........... duller, warmer colours; a longer shadow, more grain (house_look.apply)
 
 Sizes are in dots of a finished 1080 picture.
 """
@@ -24,7 +24,8 @@ CALM, FLOOR = .84, .72        # lids come down to this much of how they were, bu
 SNIP = .27, .036              # the head's scissor snips: how long, how far out (100 head units)
 SIZES = 500., 2000.           # dots to a metre: people drawn smaller than the first have a smaller wobble to match (a far head keeps its features), bigger than the second a bigger one
 SET = 2.2                     # how far the set's lines wander
-LOOK = dict(shadow_soft=1., shadow=.30, shadow_dx=5., shadow_dy=7., paper_depth=.72, light=.12, ink_px=5.7)      # over house_look.LOOK. ink_px: an outline is dark and up to 11 dots thick, not 7: a glasses rim with a rough edge was half outline, half shape, and its shadow came in specks
+LOOK = dict(shadow_dx=5., shadow_dy=7., paper_depth=.72, light=.12, ink_px=4.)      # over house_look.LOOK. ink_px: an outline is dark and up to 8 dots thick, not 6: a glasses rim with a rough edge was half outline, half shape.
+# The shadows' edge and strength are house_look's own: near-hard ones (soft 1, .30, ink 5.7: the clip Sam passed) blinked on and off as heads moved, eight times as much (source/shadowtest.py; Sam, 25 Dec: "fix them permanently")
 WHITE = (234, 229, 216)       # the white of an eye
 _G = [np.random.default_rng(40 + i).uniform(-1, 1, (64, 64)).astype(np.float32) for i in range(5)]
 

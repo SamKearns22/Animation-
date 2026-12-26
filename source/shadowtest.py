@@ -5,7 +5,7 @@ is counted, by day, in a dim light and in the dark, at a final's size and an ani
   heads() ...... every traced head (references/faces) and eight invented ones
   drawn() ...... one head's eight clean drawings, kept in OUT
   blinks() ..... the count for one head, light and size
-    python3 source/shadowtest.py [NAME ...] [--all] [--look FILE.py] [--out DIR]     no names: six heads that blinked before (about a minute); --all: everyone (six minutes); --look: another house_look.py, to compare
+    python3 source/shadowtest.py [NAME ...] [--all] [--look FILE.py] [--out DIR] [--smooth]     no names: six heads that blinked before (about a minute); --all: everyone (six minutes); --look: another house_look.py, to compare
 """
 import importlib.util
 import os
@@ -64,12 +64,16 @@ def blinks(q):
     sp = importlib.util.spec_from_file_location('look_', look)
     H = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(H)
+    import rustic
+    if rustic.ON[0]:                                                  # the rough paper look: its own shadows and colours (--smooth: the clean line)
+        H.LOOK.update(rustic.LOOK)
     seen = []
     for i in range(len(STEPS)):
         a = cv2.imread(f'{out}/{n}-{i}.png')[..., ::-1].astype(np.float32) / 255
         if size != 1:
             a = cv2.resize(a, None, fx=size, fy=size, interpolation=cv2.INTER_AREA)
         a = np.concatenate([np.full((int(24 * size), *a.shape[1:]), a[3, -3]), a]).astype(np.float32) * np.array(LIGHTS[light], np.float32)      # clear above: hair that touched the top cut the wall behind in two
+        a = np.clip(rustic.colour(a), 0, 1).astype(np.float32) if rustic.ON[0] else a
         seen.append(np.clip((a - H.edges(a)).mean(2) / np.maximum(a.mean(2), .05), 0, 1))
     r = 9 if size == 1 else 5
     return n, sum(int(((x > .13) & (nd.maximum_filter(y, size=r) < .045)).sum() / size ** 2) for a, b in zip(seen, seen[1:]) for x, y in ((a, b), (b, a)))
@@ -78,11 +82,15 @@ def blinks(q):
 def main(a):
     opt = lambda k, d: a.pop(a.index(k) + 1) if k in a else d           # noqa: E731
     look, out = os.path.abspath(opt('--look', os.path.join(HERE, 'house_look.py'))), opt('--out', '/tmp/shadowtest')
+    if '--smooth' in a:
+        import rustic
+        rustic.ON[0], out = False, out + '-smooth'                     # (the helpers are forked, so they have it too)
     os.makedirs(out, exist_ok=True)
     names = [q for q in a if q[:2] != '--'] or (heads() if '--all' in a else list(FEW))
     J = [(n, li, s, look, out) for n in names for li in LIGHTS for s in (1, .5)]
     got = {}
-    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
+    import multiprocessing
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1), mp_context=multiprocessing.get_context('fork')) as ex:
         list(ex.map(drawn, [(n, out) for n in names]))
         for n, c in ex.map(blinks, J):
             got.setdefault(n, []).append(c)
