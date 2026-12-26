@@ -34,13 +34,13 @@ def _snip(self):
 
 
 def pencil(P):
-    """Pencil lines in the hair, as strands of the trace: they go wherever the hair goes."""
-    c = np.array(P['col']['hair'], float); tone = tuple(int(v) for v in (c * .45 if c.sum() > 150 else np.minimum(c * 1.9 + 14, 255))); r = np.random.default_rng(5); out = []
+    """Pencil lines in the hair, as strands of the trace: they go wherever the hair goes. White hair gets a lighter pencil (it turned the King grey)."""
+    c = np.array(P['col']['hair'], float); tone = tuple(int(v) for v in (c * .70 if c.sum() > 480 else c * .45 if c.sum() > 150 else np.minimum(c * 1.9 + 14, 255))); r = np.random.default_rng(5); out = []
     for n, h in enumerate(P.get('hair', [])):
         if h.get('behind'): continue
         f = BF.smooth(h['front'], 200, True).astype(np.float32); lo, hi = f.min(0), f.max(0); cx = (lo[0] + hi[0]) / 2; k = 0
         for _ in range(900):
-            if k >= 85: break
+            if k >= (55 if c.sum() > 480 else 85): break
             p = r.uniform(lo, hi); L = r.uniform(20, 50); s = (p[0] - cx) / (hi[0] - lo[0]) * 1.1 + r.normal(0, .12); d = np.array([s, np.sqrt(max(.1, 1 - min(.9, s * s)))]) * L
             if min(cv2.pointPolygonTest(f[:, None], tuple(map(float, q)), True) for q in (p, p + d / 2, p + d)) < 3: continue
             out.append(dict(p=[tuple(p), tuple(p + d / 2 + r.normal(0, .8, 2)), tuple(p + d)], n=n, w=r.uniform(.9, 1.5), c=tone, a=r.uniform(.4, .8), face=.02)); k += 1
