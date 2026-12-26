@@ -1,4 +1,42 @@
-# The old rough paper look on today's people (Sam, 26 Dec: suggestions asked for; nothing built)
+# Tool job: the rough paper look, built in for every new film (Sam's Y, 26 Dec; its own chat, Opus, medium)
+
+**Sam's words**
+- 26 Dec: "we are moving slightly away from the paper cut-out, rustic art style of Milburn, Advanced Notice, Patriot films, etc, and are bordering too close to a glossy, dead-eyed AI look. Could you come up with suggestions on how we can align the intended art style with the updated technical elements of the project?" (answered 26 Dec with the pictures and the clip)
+- 26 Dec, his pick: "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too but Charles's become too closed?"
+- 26 Dec, on the moving clip and "Shall I build it in?": "Y"
+
+**What he said yes to** is the clip `animations/rustic-look-moving.mp4` and "Now" in `animations/rustic-king-eyes.jpg`. The built look must match them: rough uneven pen line, straight scissor snips on every outside edge, pencil in the hair (lighter on white hair), duller warmer colours, near-hard shadows, stronger grain, calmer eyes with a floor. Ordinary heads. The faces, necks, mouths, and the way a head shakes and nods stay as they are now (his "Keep it with how it is now", 26 Dec).
+
+**Told to him:** Christmas Preach keeps today's look unless he tells its own chat otherwise; new films get the rough look by themselves; the dark specks at Rayner's collar get mended here.
+
+## Working code
+`notes/learn/look3d/rustic_move.py`: everything he saw. `run DIR [T0 T1]` draws the clip, `still OUT.png T ...` stills, `LOOK=0` today's look. It patches the tools while it runs; the build moves each part into its tool:
+| part | where it belongs |
+|---|---|
+| `_snip`: the head's edges cut in head units, so they never crawl | `blocks_face.Draw`, after `solids()` |
+| `pencil`: hair lines as strands of the trace; they may cross (`crosses` left some out, and they came and went in a head shake) | `blocks_face.Face` |
+| `eye`: lids to .84, never past 72% of the iris showing; eyes already that low are left alone; iris 14% smaller only where lids came down; off-white | `blocks_face.Draw.eye` |
+| `rough`: wobble and uneven pen in the place of the head, body and each half limb, from `Sheet.follow`'s part map | `blocks_flat.person` |
+| `finish` and `draw_`: the set's own rough line, people left out of it; colours; shadows, grain; an outline is dark and up to 11 dots thick, not 7 (a rough glasses rim threw specks) | `house_look`, `blocks_people.draw` |
+
+## Do
+1. **One setting, a film's own.** Rough for every new film with nothing to write; a film under way says `smooth` in its plan. Christmas Preach gets that word first, and eight of its drawings (2, 7, 16, 18.5, 28, 35, 41, 50 s) must come out dot for dot the same before and after. Finished films are frozen (`source/freeze.py`): leave them.
+2. **Build it in**, then draw the clip from the tools alone and set it beside the one he passed.
+3. **Not tried yet; make each work, looking at phone size and full size:** a camera that zooms or pans (the wobble is in picture dots, so it would slide: tie it to the scene's scale); side and turned-in heads (wobble only there now, no snips: `blocks_side`); beards, balaclavas, hats, children, bald heads; props held or lying; people drawn by another road than `FL.person` (crowds, `places_chamber`, falls, `draw` of their own); someone tiny and someone very close; dark scenes; the set's small lettering (it must stay readable); hands over a desk (`only=`).
+4. **Mend** the dark specks at Rayner's collar beside her hair and the ragged inner edge of her hair (there in today's look too), the King's at the end of a head shake, and the blotchy shadow under a full lip.
+5. **Time:** a drawing with the look took about 7 to 9 s of one processor at full size. Measure it beside today's; say so if a film's render grows by more than a quarter, and bring it down.
+6. **Checks that read edges, colours or outlines** (clipping, `humancheck`, `fixcheck`, `shadowtest`, `kittests`) were made for clean lines: run them; a check that now cries wolf is taught the new line, never switched off.
+7. **Write it down:** `guides/satire.md` "The look" (its lines on a thin even outline, on people staying as the kit draws them, on lids; keep it short), the catalogue, this page, `notes/next-jobs.md`, one line in notes/christmas-preach.md.
+8. **To Sam, in that chat:** one moving clip drawn by the finished tools (a beard, a balaclava, a side view, a crowd, a slow zoom, a night scene), 10 lines, one numbered question: is it passed for every new film.
+
+## Limits
+- Ask Sam only about this look. Do not offer flatter faces or odder heads again: he turned both down (26 Dec).
+- Christmas Preach, chat 4 uses the same files: merge the main line often, small edits.
+- Do not message the chat that opened you; write it here.
+- Branches the start lists, not merged by this job: dumbsday-v2-beards, patriots-2-new-chat5, dumbsday-v2-final, commons-build-9.
+
+---
+# How it was arrived at (26 Dec; only if something above is unclear)
 
 **Sam's words:** the bodies, movement and acting are "undoubtedly superior now", but "we are moving slightly away from the paper cut-out, rustic art style of Milburn, Advanced Notice, Patriot films, etc, and are bordering too close to a glossy, dead-eyed AI look."
 

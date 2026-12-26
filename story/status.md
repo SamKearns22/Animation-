@@ -26,5 +26,5 @@ Next: once posted: films.json and its saved copy. Any change is redrawn from the
 
 ## Waiting for Sam to say go
 
-- **The old rough paper look on today's people** (Sam, 26 Dec): he picked the rough look with calmer eyes and ordinary heads, 26 Dec; a moving test is with him for his Y, then it is built into the tools. notes/rustic-look-job.md.
+- **The rough paper look, built in for every new film** (Sam's Y, 26 Dec): STARTED 26 Dec, its own chat; do not open it again. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").
