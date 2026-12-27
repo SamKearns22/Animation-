@@ -3,3 +3,7 @@
 ### 2026-12-27T13:21:58
 And the shadow flicker fix.
 
+### 2026-12-27T13:41:49
+Just the shadow flicker and the new scene
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
