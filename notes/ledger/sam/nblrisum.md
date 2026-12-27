@@ -53,3 +53,6 @@ Finished, posted. Make 1.2 our standard for now. Ensure our art style here remai
 ### 2026-12-27T19:34:42
 1. Is the house style. I thought you did draw Christmas preach in the rough paper look?
 
+### 2026-12-27T19:35:56
+Oh no, you're right, damn, that is a bad mistake. No point redrawing as it is already done now.
+
