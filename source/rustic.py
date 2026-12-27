@@ -25,7 +25,9 @@ CALM, FLOOR = .84, .72        # lids come down to this much of how they were, bu
 SNIP = .27, .036              # the head's scissor snips: how long, how far out (100 head units)
 SIZES = 500., 2000.           # dots to a metre: people drawn smaller than the first have a smaller wobble to match (a far head keeps its features), bigger than the second a bigger one
 SET = 2.2                     # how far the set's lines wander
-LOOK = dict(shadow_dx=5., shadow_dy=7., paper_depth=.72, light=.12, ink_px=4.)      # over house_look.LOOK. ink_px: an outline is dark and up to 8 dots thick, not 6: a glasses rim with a rough edge was half outline, half shape.
+LOOK = dict(shadow_dx=5., shadow_dy=7., paper_depth=.72, light=.12, ink_px=4., patch=(0., .02), patch_big=(9., 10.), lines_join=True, thin_px=2.6, same=.08)      # over house_look.LOOK. ink_px: an outline is dark and up to 8 dots thick, not 6: a glasses rim with a rough edge was half outline, half shape.
+# patch, patch_big, lines_join: skin beside skin, or coat beside coat, is ONE piece of paper whatever lines lie between, however big the patch; only another colour casts a shadow. house_look's own
+# limit (a patch under 30% of the face) let the King's cheek through: beside his nose a shadow came and went all through the queue (Sam, 25 and 27 Dec).
 # The shadows' edge and strength are house_look's own: near-hard ones (soft 1, .30, ink 5.7: the clip Sam passed) blinked on and off as heads moved, eight times as much (source/shadowtest.py; Sam, 25 Dec: "fix them permanently")
 WHITE = (234, 229, 216)       # the white of an eye
 _G = [np.random.default_rng(40 + i).uniform(-1, 1, (64, 64)).astype(np.float32) for i in range(5)]

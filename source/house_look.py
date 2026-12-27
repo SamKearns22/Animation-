@@ -29,11 +29,13 @@ LOOK = dict(
     shadow_soft=3.0,     # blur of the shadow's edge
     patch=(.06, .16),    # a patch closed in by pen lines is part of what lies round it: with this much of its edge on the same colour its shadow starts to fade, with this much it has none
     patch_big=(.30, .45), # unless it is big beside it: from this share of its size its shadow comes back, at this share it is whole (an arm across a coat)
+    lines_join=False,    # thin pieces (pencil lines, slivers) belong to the piece they lie on; on in the rough paper look (rustic.LOOK)
     step=.07,            # a step this big between two dots beside each other is another colour (less between dark ones)
     same=.05,            # how far two colours may be apart and still be the same paper, as a share of how bright they are (the same in the dark as by day)
     sliver_px=2.6,       # half the thickness of what is looked through: pen lines and the slivers between two of them
     ink_px=3.0,          # half the thickness of the thickest pen line (dark and thin: an outline, not a black shape)
     thin_px=4.0,         # a shape no thicker than twice this casts no shadow: wires, poles, ropes
+    thin_fade=4.,        # from there its shadow comes in over this much more thickness
     min_area=60,         # smaller patches (texture, sparks, specks) join the shape round them
     ramp=(0.5, 2.0),     # a shape lies fully on another only when that one is e^2 = 7 times bigger, not at all under
                          # e^0.5 = 1.6 times, fading between: near-equal shapes (a checked shirt's squares and bars)
@@ -109,13 +111,14 @@ def _one_paper(a, lab, area, inner, k, thick):
     if slim[lab].any():
         ix = nd.distance_transform_edt(slim[lab], return_distances=False, return_indices=True)
         near = lab[ix[0], ix[1]]
+    lab = near if LOOK['lines_join'] else lab                         # a line or a sliver drawn on a piece is part of it: pencil lines in white hair cut its edge into slivers that cast a shadow on one drawing and not on the next
     A, Bb = [], []
     for p, q in ((near[:, :-1], near[:, 1:]), (near[:-1], near[1:])):
         m = p != q
         A += [p[m], q[m]]; Bb += [q[m], p[m]]
     key, cnt = np.unique(np.concatenate(A).astype(np.int64) * n + np.concatenate(Bb), return_counts=True)
     if not len(key):
-        return lab, area, keep
+        return lab, np.bincount(lab.ravel(), minlength=n), keep
     i, j = key // n, key % n
     big = area[j] > area[i]
     same = big & (np.abs(col[i] - col[j]).max(1) < LOOK['same'] * np.maximum(col[i].max(1), .35))
@@ -172,7 +175,7 @@ def shapes(a):
     height = -np.log(np.maximum(area, 1)).astype(np.float32)
     H = height[lab]
     thin = (thick < LOOK['thin_px'] * k)[lab]
-    CAST[0] = np.clip((thick / k - LOOK['thin_px']) / 4, 0, 1).astype(np.float32)[lab] * keep[lab]
+    CAST[0] = np.clip((thick / k - LOOK['thin_px']) / LOOK['thin_fade'], 0, 1).astype(np.float32)[lab] * keep[lab]
     CAST[1] = keep[lab]                                               # and how much of a light edge
     r = int(round(3 * k)) * 2 + 1
     H = np.where(ink, nd.maximum_filter(np.where(ink, -1e9, H), size=r), H)
