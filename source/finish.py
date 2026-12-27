@@ -275,9 +275,10 @@ def main():
             burn_subtitles(film, step, subbed)
             step = subbed
         fast = os.path.join(tmp, 'fast.mp4')       # rule 70: 1.1x, voices at their pitch; Hook Text and sign-off after,
-        speed_up(step, fast, SUB.SPEED)            # so the 0.5 s pop and the 1 s sign-off keep their own timing
+        pace = getattr(film, 'PACE', None) or SUB.SPEED      # a film's own pace (`pace:` in its plan; Christmas Preach, 27 Dec), or the usual one
+        speed_up(step, fast, pace)                 # so the 0.5 s pop and the 1 s sign-off keep their own timing
         step = fast
-        print(f'delivered at {SUB.SPEED:g}x (rule 70)')
+        print(f'delivered at {pace:g}x (rule 70' + (', the film\'s own pace)' if pace != SUB.SPEED else ')'))
         if hook:
             hooked = os.path.join(tmp, 'hooked.mp4')
             subprocess.run([sys.executable, os.path.join(HERE, 'hook_text.py'), step, hooked, hook] + extra, check=True)

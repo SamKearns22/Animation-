@@ -9,6 +9,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rustic.py), which every new film has
+    pace: 1.43                                        how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Left out: the usual 1.1 (rule 70)
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -133,7 +134,7 @@ def keys(s):
 
 def parse(text):
     """The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts)]). Every part keeps its line number."""
-    D = dict(look='rough', hook=None, lines=[], sounds=[], shots=[])
+    D = dict(look='rough', pace=None, hook=None, lines=[], sounds=[], shots=[])
     shot = None
     for n, raw in enumerate(text.splitlines(), 1):
         s = re.sub(r'(^|\s)#(?!#).*$', '', raw).strip() if not raw.startswith('##') else raw.strip()
@@ -167,6 +168,10 @@ def parse(text):
             if val not in ('smooth', 'rough'):
                 raise bad('`look: smooth`, or no look line (the rough paper look)')
             D['look'] = val
+        elif head == 'pace':
+            if not re.fullmatch(NUM, val) or not 1 <= float(val) <= 2:
+                raise bad('`pace: 1.43` (1 to 2 times faster than drawn), or no pace line (1.1)')
+            D['pace'] = float(val)
         elif head == 'hook':
             words, *opt = split(val, r'\s\|\s')
             D['hook'] = (words, {k: float(v) for k, v in (o.split() for o in (opt[0].split(',') if opt else ()))})
@@ -177,7 +182,7 @@ def parse(text):
                 raise bad('a sound needs its time (| at TIME)')
             D['sounds'].append(dict(file=words, at=o['at'], gain=float(o.get('gain', 1.)), n=n))
         elif shot is None:
-            raise bad('before the first shot only look, hook, line and sound')
+            raise bad('before the first shot only look, pace, hook, line and sound')
         elif head == 'view':
             shot['view'] = val
         elif head == 'join':
@@ -1916,7 +1921,7 @@ def film(g, name):
     kinds = {k for k, on in (('people', F.cast), ('voices', F.lines), ('effects', F.D['sounds'])) if on}
     XS = {w: F.level(s['view'])[0].p(*F.seen(s['view'], m['x'], m['d']), 0.)[0] for s in reversed(F.D['shots']) for w in s['people'] for m in [F.mark(w, s['t0'])] if m}
     g.update(FILM=name, FROM_PLAN=F, NAME=name, FPS=FPS, SR=F.sr, HAS=kinds | {'rooms', 'props'}, TITLE=TITLE, CAST=F.cast, LINES=F.lines, SHOTS=shots, SHOT_CAST={s['name']: list(s['people']) for s in F.D['shots']},
-             DUR=F.dur, BLACK_AT=F.dur, FAMOUS=[], CUT_RESTS_OK=[], HOOK=F.D['hook'], SUBS_IN_PICTURE=True, PIECE_FIX={}, PROP_SIZES=[q for q in PH.sized(F) if isinstance(q[1], str)], OUTFIT={}, HEIGHTS={}, ALLOWED=[], CONTACTS=[], MOMENTUM=[],
+             DUR=F.dur, BLACK_AT=F.dur, FAMOUS=[], CUT_RESTS_OK=[], HOOK=F.D['hook'], PACE=F.D['pace'], SUBS_IN_PICTURE=True, PIECE_FIX={}, PROP_SIZES=[q for q in PH.sized(F) if isinstance(q[1], str)], OUTFIT={}, HEIGHTS={}, ALLOWED=[], CONTACTS=[], MOMENTUM=[],
              PUSHES=[], ALLOWED_CONTACTS=[], ALLOWED_POPS=[], SET_EXCLUDE=[], TOUCHES=[], FREE_MOVES=[], RESTS=[], SOUND_SOURCES={}, EFFECTS=[], JOKE_PROPS=[], ORDER_SWAPS=[], TRACK=F.track, XS=XS,
              picture=picture, frame_key=frame_key, told=told, code_from=('film_plan',), cam_for=cam_for, caption_at=caption_at, overlay=overlay, frame_image=frame_image, mouths_seen=mouths_seen, draw_order=draw_order,
              look_things=look_things, soundtrack=soundtrack, checks=checks, scene=scene_, project=project, audits=audits, cast_sheet=cast_sheet, LINE_SUBJECTS=LINE_SUBJECTS,

@@ -183,7 +183,7 @@ def speed_of(finished, clean):
     if not clean:
         return subtitles.SPEED
     a, b = Film(finished).len, Film(clean).len
-    return min((1., 1.1, 1.2, subtitles.SPEED), key=lambda k: abs(b / k - a))
+    return min((1., 1.1, 1.2, 1.43, subtitles.SPEED), key=lambda k: abs(b / k - a))
 
 
 def _differs(a, b):
