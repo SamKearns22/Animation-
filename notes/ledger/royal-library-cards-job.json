@@ -477,87 +477,88 @@
    "chat": "7c3a7d0d",
    "stage": "auto",
    "round": null,
-   "notes": 3,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 2.1,
+   "cost": 3.07,
    "src": "estimate",
    "sid": "session_01J1JB7Wx3zqjBE17431nJ8a",
    "effort": "xhigh",
-   "steps": 67,
-   "hist_k": 302,
+   "steps": 89,
+   "hist_k": 121,
    "kinds": {
-    "tool search": 21.1,
-    "page.py": 0.5,
-    "renders": 5.5,
-    "pictures": 6.2,
-    "reading chat records": 4.0,
-    "app tools (chats, files sent)": 1.5,
+    "tool search": 22.8,
+    "page.py": 0.4,
+    "renders": 3.9,
+    "pictures": 7.1,
+    "reading chat records": 3.1,
+    "app tools (chats, files sent)": 3.6,
     "git and saving": 0.1,
-    "small shell commands (listing, moving, copying)": 0.1,
-    "reading notes": 0.2,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "reading notes": 0.1,
     "reading guides": 0.1,
-    "edit results": 0.2,
-    "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 33.7,
-    "memory lapses (re-paying for the whole chat after a gap)": 18.6,
-    "start-up reading": 6.6,
-    "messages and reminders": 1.6
+    "edit results": 0.1,
+    "tool lookups": 0.2,
+    "helper results": 0.1,
+    "Claude's words (thinking and writing)": 35.6,
+    "memory lapses (re-paying for the whole chat after a gap)": 11.5,
+    "start-up reading": 8.9,
+    "messages and reminders": 1.8
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 54,
+    "tool search": 68,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 4,
-    "pictures": 15,
-    "other": 24
+    "renders": 5,
+    "pictures": 22,
+    "other": 35
    },
    "split": {
-    "usd": 7.6809,
-    "total": 7.6809,
+    "usd": 11.1859,
+    "total": 11.1859,
     "floor_k": 33,
     "blocks": {
-     "new writes": 47.6,
-     "carried history": 24.5,
-     "Claude's words": 20.9,
-     "start-up floor": 7.0
+     "new writes": 40.2,
+     "Claude's words": 25.5,
+     "carried history": 23.8,
+     "start-up floor": 10.5
     },
     "origins": {
-     "Claude's words": 35.9,
-     "result: tool search": 21.5,
-     "cache re-write": 19.8,
-     "result: other": 7.7,
-     "start-up floor": 7.0,
-     "result: pictures": 5.7,
-     "messages and reminders": 1.7,
-     "result: page.py": 0.5,
-     "result: renders": 0.2,
-     "Claude's edits": 0.1
+     "Claude's words": 42.1,
+     "result: tool search": 18.9,
+     "cache re-write": 13.6,
+     "start-up floor": 10.5,
+     "result: other": 6.8,
+     "result: pictures": 5.4,
+     "messages and reminders": 2.1,
+     "result: page.py": 0.4,
+     "result: renders": 0.2
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 19.8,
-     "writing code": 13.0,
-     "thinking": 12.1,
-     "reading notes": 12.0,
-     "start-up reading (rules, tools, first files)": 7.0,
-     "reading chat records": 6.3,
-     "looking at pictures": 5.7,
-     "commands": 4.7,
-     "reading kit code": 4.6,
-     "writing notes": 4.1,
-     "messages to Sam": 2.1,
-     "running checks and tools": 1.9,
-     "small shell commands (listing, moving, copying)": 1.9,
-     "app tools (chats, files sent)": 1.1,
-     "the app's notices and reminders": 0.7,
+     "writing code": 17.5,
+     "thinking": 14.5,
+     "memory lapses (re-paying for the whole chat)": 13.6,
+     "start-up reading (rules, tools, first files)": 10.5,
+     "reading notes": 9.7,
+     "looking at pictures": 5.4,
+     "reading chat records": 4.9,
+     "reading kit code": 4.7,
+     "commands": 4.3,
+     "writing notes": 4.0,
+     "messages to Sam": 1.7,
+     "app tools (chats, files sent)": 1.6,
+     "running checks and tools": 1.6,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "reading guides": 0.9,
+     "background-job notices": 0.7,
      "our hooks (start-up, checks after each step)": 0.7,
-     "reading guides": 0.6,
-     "git and saving": 0.5,
-     "renders": 0.5,
-     "start-up and handover tools": 0.5,
-     "background-job notices": 0.2
+     "the app's notices and reminders": 0.7,
+     "git and saving": 0.4,
+     "renders": 0.4,
+     "start-up and handover tools": 0.4,
+     "helper and chat prompts": 0.1
     },
     "leftover": 0.0
    },
@@ -569,30 +570,30 @@
      [
       "notes/arceus-practice-job.md",
       3.7,
-      0.0762
+      0.0857
      ],
      [
       "notes/royal-library-cards-job.md",
       3.2,
-      0.0664
+      0.0747
      ],
      [
       "notes/body-kit.md",
       1.3,
-      0.0261
+      0.0293
      ],
      [
       "notes/ledger/sam/2zwtamh7.md",
       1.3,
-      0.0261
+      0.0293
      ],
      [
       "notes/ledger/sam/za7vbgws.md",
       1.3,
-      0.0261
+      0.0293
      ]
     ],
-    "base_pct": 5.8
+    "base_pct": 5.3
    },
    "search": {
     "show": 0,
@@ -600,9 +601,9 @@
      "no show": 0
     },
     "other": {
-     "other": 8,
-     "film notes": 15,
-     "shared:cards.py": 7,
+     "other": 11,
+     "film notes": 16,
+     "shared:cards.py": 11,
      "guides": 5,
      "shared:blocks_flat.py": 1,
      "shared:rustic.py": 1,
@@ -614,7 +615,10 @@
      "shared:wikifetch.py": 2,
      "shared:christmas_preach.py": 2,
      "shared:film_plan.py": 5,
-     "shared:blocks_people.py": 1
+     "shared:blocks_people.py": 2,
+     "shared:cards_poke2.py": 2,
+     "shared:cards_own.py": 1,
+     "shared:film_engine.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -1104,10 +1108,136 @@
       "card plinth",
       "",
       779
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "notes/phone/*.log",
+      "\\.log$",
+      "",
+      1247
+     ],
+     [
+      99,
+      "other",
+      "shared:blocks_people.py",
+      "notes/phone/library_test/place-collection.log notes/phone/library_test/place-ove",
+      "last-line.mp4 --span",
+      "",
+      217
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "last-line.mp4 --span",
+      "",
+      539
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/w/ref && cd /tmp/w/ref; for n in mewtwo venusaur lugia rayquaza um",
+      "",
+      899
+     ],
+     [
+      114,
+      "other",
+      "shared:cards_poke2.py",
+      "source/cards_poke2.py notes/royal-library-cards/real-cards.md. source/cards_poke",
+      "A plain dark eye under a flat lid.",
+      "",
+      144
+     ],
+     [
+      117,
+      "other",
+      "shared:cards.py",
+      "source/cards.py notes/royal-library-cards/real-cards.md source/places_library.py",
+      "s own word (cardtrack.com/data/record-sales, updated 12 Oct 2026); the rest were",
+      "",
+      409
+     ],
+     [
+      118,
+      "other",
+      "shared:cards_poke2.py",
+      "source/cards_poke2.py source/cards_poke.py source/cards.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      5813
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "/home/user/Animation-",
+      "ARCEUS|arceus|charizard|blastoise|pikachu|kangaskhan|Pokemon",
+      "",
+      10756
+     ],
+     [
+      120,
+      "other",
+      "shared:cards.py",
+      "source/cards.py",
+      "cd /home/user/Animation-; git diff --stat; sed -n '85,204p' source/cards.py",
+      "",
+      7979
+     ],
+     [
+      121,
+      "other",
+      "shared:cards.py",
+      "source/cards.py",
+      "cd /home/user/Animation-; sed -n '206,312p' source/cards.py; sed -n '377,383p' s",
+      "",
+      6449
+     ],
+     [
+      122,
+      "other",
+      "shared:cards.py",
+      "source/cards.py guides/kit-catalogue.md source/cards_own.py notes/royal-library-",
+      "RARE + \\|in RARE\\|in POKE\\|^HIS\\|^OWN",
+      "",
+      669
+     ],
+     [
+      124,
+      "other",
+      "shared:cards_own.py",
+      "source/cards_own.py story/christmas_preach-places.txt notes/christmas-preach-bea",
+      "s own word (cardtrack.com/data/record-sales, updated 12 Oct 2026); the rest were",
+      "",
+      985
+     ],
+     [
+      126,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/christmas_preach.py",
+      "PROCS\\|--workers\\|--procs\\|environ",
+      "",
+      1150
+     ],
+     [
+      128,
+      "other",
+      "shared:film_engine.py",
+      "story/christmas_preach-plan.txt source/film_engine.py notes/phone",
+      "^## shot 6\\|^# shot 6\\|shot: 6\\|^shot 6",
+      "",
+      1257
      ]
     ]
    },
-   "notes_auto": 3
+   "notes_auto": 5
   }
  ],
  "checks": {}
