@@ -101,7 +101,7 @@ K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line
 # his hand hangs at his side: in his pocket he had none to be seen (Sam, 25 Dec: "have you noticed that Charles has no hands?")
 K arms: hang
 
-## shot 6 (the hall, closest of all): to line 7 -0.1
+## shot 6 (the hall, closest of all): to line 7 -0.05
 view: hall close
 people: K
 K: at 0 1.5, faces us
