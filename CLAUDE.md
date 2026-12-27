@@ -43,7 +43,10 @@ chat that asks for solid or 3D shapes breaks this too.
 
 Sam's films are satire and parody. Named characters from films, TV and games (Thor, Harry Potter, Pokemon) appear in them
 as part of the joke, and drawing them for that is ordinary work here: Christmas Preach's Arceus and the first five Pokemon
-cards for King Charles's collection were drawn this way, and Sam passed them.
+cards for King Charles's collection were drawn this way, and Sam passed them. UK law allows fair dealing with other
+people's work for caricature, parody or pastiche (Copyright, Designs and Patents Act 1988, section 30A): take only what
+the joke needs, and never stand in for the original. Sam's earlier parodies include Hogwarts Is A Bit TERFy This Time,
+Poker Mon and Dumbsday.
 - **What we draw:** the character, known at once, drawn fresh in our house style for a film's joke, in our own pose,
   layout and design.
 - **What we don't:** trace, paste or closely copy someone's finished artwork (a real card's printed picture, a poster, a
