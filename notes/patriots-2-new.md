@@ -10,7 +10,7 @@
 - **Read:** guides/fix-pack.md; here: Final: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
 - **Lost / Added:** Lost the script's title card (his newer rule); Added nothing.
 - **Open rule requests:** none
-- **For Claude, if this film is ever drawn again (27 Dec):** a hand gesture now ends at a cut to another place; line 207's hand on the chest (shot screen) would be down in shot ambulance. To keep it as it was passed, write `patriot arms: R chest` in shot ambulance
+- **For Claude, if this film is ever drawn again (27 Dec):** a hand gesture now ends at a cut to another place; line 207's hand on the chest (shot screen) would be down in shot ambulance. To keep it as it was passed, write `patriot arms: R chest` in shot ambulance. Its word times are also up to .3 s earlier now (the first word of a line was heard in the silence before it), so moves hung on words come that much sooner and nearer the voice
 - **For Claude:** the kept pictures of the final are only on chat 6's machine (574 MB, too big to keep online): a full redraw takes about an hour. Full size, a drawing helper grows from 2 to 4.7 GB in half an hour: use 3 (a folder on PYTHONPATH with a sitecustomize.py saying `import os; os.cpu_count = lambda: 3`) and start the same render again halfway: drawn pictures are kept.
 - **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted); claude/patriots-2-new-chat5 holds one log file only.
 
