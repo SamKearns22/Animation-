@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """MAP  cards: rare collector's cards and the binder they live in, flat 2D (Sam, 26 Dec; notes/royal-library-cards-job.md).
 
-THE MONSTERS ARE OUR OWN (names, shapes and colours invented here, 26 Dec); never a real game's creature, card back or emblem.
+Two families. Our own monsters (names, shapes and colours invented here, 26 Dec), below. And five of Pokemon's characters for the King's collection, in our own poses, pictures and card design (Sam, 27 Dec): cards_poke.py:
+  charizard | blastoise | pikachu | kangaskhan | arceus (the shiny one). No real card's picture, layout, back or emblem is drawn anywhere.
   RARE ....... each rare in its own way (Sam, 26 Dec: "very rare"), all with a foil border of hard-edged slants: cindermoth a first printing (a star stamp with a 1), tidebell a picture that fills the card,
                lampowl black and gold, goldhorn the gold trophy (laurels, No 1), mosshog silver foil
   ORDINARY ... n0 to n11: quieter ones for the pockets of a binder
@@ -185,6 +186,7 @@ def ordinary(i):
 
 
 ART = dict(cindermoth=cindermoth, tidebell=tidebell, lampowl=lampowl, goldhorn=goldhorn, mosshog=mosshog)
+POKE = ('charizard', 'blastoise', 'pikachu', 'kangaskhan', 'arceus')      # drawn in cards_poke.py
 
 
 # ------------------------------------------------------------------------------------------------ the sheets
@@ -279,6 +281,9 @@ def _rare(which, lvl):
 
 @functools.lru_cache(None)
 def _face(which, lvl):
+    if which in POKE:
+        import cards_poke
+        return cards_poke.card(which, lvl)
     if which in LOOK:
         return _rare(which, lvl)
     W, H = CARD
@@ -407,7 +412,7 @@ def lay(F, at, items, k=1.):
 
 
 # ------------------------------------------------------------------------------------------------ in a hand (blocks_poses' own _prop places them)
-WORDS = {'card': RARE + ('shown',), 'slab': RARE + ('shown',), 'binder': ('open', 'shown')}
+WORDS = {'card': RARE + POKE + ('shown',), 'slab': RARE + POKE + ('shown',), 'binder': ('open', 'shown')}
 
 
 def _hold(S, G, sd, how, items, w, h, y0, side=.66):
@@ -438,7 +443,7 @@ def _seen(G, how):
 
 
 def _which(how):
-    return next((w for w in how.get('words', ()) if w in RARE), 'cindermoth')
+    return next((w for w in how.get('words', ()) if w in RARE + POKE), 'cindermoth')
 
 
 def card(S, G, sd, how):

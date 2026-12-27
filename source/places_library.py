@@ -10,7 +10,7 @@ Drawn from references/props/royal-library-cards/library-windsor-royal-library-ar
   library chair ...... carved black, dark red leather
   bracket clock ...... the small arched clock that stands on a case
   miniatures panel ... an upright gilt board of round portraits (n)
-  rare card .......... card cindermoth | tidebell | lampowl | goldhorn | mosshog; cased 1; lies face | back | stands      (cards.py draws them)
+  rare card .......... card cindermoth | tidebell | lampowl | goldhorn | mosshog, or charizard | blastoise | pikachu | kangaskhan | arceus; cased 1; lies face | back | stands      (cards.py draws them)
   card binder ........ lies open | shut; page 0 to 1: a leaf turning; first: which two pages
 
 Lines and shapes: places_furniture.Fr. Nothing here has letters on it.
@@ -400,8 +400,8 @@ def _card_size(raw):
 def rare_card(p, img, cam, a, t):
     """One card on a surface: lying face up, lying on its face, or standing (its case on its own edge, a bare one on a little rest)."""
     F = Fr(a, p)
-    if a['card'] not in C.RARE:
-        raise ValueError(f'no card called "{a["card"]}" ({", ".join(C.RARE)})')
+    if a['card'] not in C.RARE + C.POKE:
+        raise ValueError(f'no card called "{a["card"]}" ({", ".join(C.RARE + C.POKE)})')
     px, cased = _px(F), bool(a['cased'])
     W, H = C.SLAB if cased else C.CARD
     e = .006 if cased else .0012
