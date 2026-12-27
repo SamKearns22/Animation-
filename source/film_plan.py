@@ -1180,7 +1180,7 @@ class Film:
         return {q: A.get(q, rest(q)) * (1 - u) + Z.get(q, rest(q)) * u for q in {*A, *Z}} if b else dict(A)
 
     def still_saying(self, w, t):
-        """1 while a face that is open by itself (a shout, a gasp) may hold the mouth open, 0 once the words it was put on for are over: a shout shuts within .12 s of the last word, and in a pause of .3 s or more.
+        """1 while a face that is open by itself (a shout, a gasp) may hold the mouth open, 0 once the words it was put on for are over: a shout shuts within .12 s of the last word, and in a pause of .18 s or more (two drawings: "Well, (gape) f**k you").
         (Christmas Preach, 27 Dec: the King's mouth sprang wide and silent after "you.") A gasp that starts after the words, or on somebody who has said nothing in this shot, stays open."""
         s = self.shot(t)
         said = [(a, b) for a, b, sh in self.track.get(w, ()) if sh != 'rest' and s['t0'] - .3 < b <= t + 1e-6]
@@ -1189,7 +1189,7 @@ class Film:
             return 1.
         end = max(q for _, q in said)
         on = min((p for p, q, sh in self.track[w] if sh != 'rest' and p > end - 1e-6 and p < s['t1']), default=1e9)
-        return 1. if on - end < .3 else 1. - smooth(min(1., (t - end) / .12)) if t < on else 1.
+        return 1. if on - end < .18 else 1. - smooth(min(1., (t - end) / .12)) if t < on else 1.
 
     def nod_size(self, s, mk, t):
         """Degrees of a nod that moves a face about 14 dots down the picture, whatever the framing: 4 in a chest shot, 11 with the knees in (measured). One size for all was too small to see in a wide shot and comic in a close one (Open Wounds
