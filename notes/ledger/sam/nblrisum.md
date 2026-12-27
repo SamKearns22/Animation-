@@ -41,3 +41,6 @@ Can I see the small version?
 ### 2026-12-27T16:13:41
 Okay. Sorry, we will need to try it at 1.2 and 1.1. My voice is moving too fast and it loses the character. Return our standard to 1.1
 
+### 2026-12-27T16:23:58
+We stick with 1.2. We need to introduce the joke sooner so please add a Pikachu face badge on the opposite side of his suit jacket to his pocket square and a few pokeball baubles on the tree. The last syllable of 'Christmas' is cut off. I want the Arceus-servant scene to better fit the dialogue line so shave a bit off the opening and close of its animation cycle to make it fit.
+
