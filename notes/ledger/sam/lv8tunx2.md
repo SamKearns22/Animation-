@@ -6,3 +6,6 @@ You have recently added a rule about drawing copyrighted characters in a satiric
 ### 2026-12-27T13:42:48
 If you can't improve the rule to make it work, is it worth keeping
 
+### 2026-12-27T14:49:08
+Would it help to provide context? Links to the Harry Potter parody, the Dragonite parody, the Avengers parody, etc, as well as links to the UK laws surrounding parody and satire? Remember the internet is flooded with such joke films
+
