@@ -187,6 +187,7 @@ def ordinary(i):
 
 ART = dict(cindermoth=cindermoth, tidebell=tidebell, lampowl=lampowl, goldhorn=goldhorn, mosshog=mosshog)
 POKE = ('charizard', 'blastoise', 'pikachu', 'kangaskhan', 'arceus')      # drawn in cards_poke.py
+HIS = POKE[:4]                   # what the King owns. Never an Arceus: he hasn't got one, that is the whole joke (Sam, 27 Dec). His binder and his glass case are filled from these
 
 
 # ------------------------------------------------------------------------------------------------ the sheets
@@ -370,8 +371,8 @@ def cover(px=1200, turned=False, pull=True):
 
 def pocketful(first):
     """Which nine cards are on a page: rare ones among quiet ones, no two neighbours alike (nor across the spine)."""
-    P = {0: ('n0', 'tidebell', 'n1', 'n2', 'n3', 'cindermoth', 'goldhorn', 'n4', 'n5'), 1: ('n9', 'lampowl', 'n6', 'n11', 'n8', 'n7', 'mosshog', 'n10', 'n2'),
-         2: ('n3', 'n8', 'n5', 'mosshog', 'n10', 'n1', 'n6', 'lampowl', 'n2'), 3: ('n4', 'cindermoth', 'n7', 'n9', 'n0', 'tidebell', 'n11', 'n2', 'n8')}
+    P = {0: ('n0', 'blastoise', 'n1', 'n2', 'n3', 'charizard', 'pikachu', 'n4', 'n5'), 1: ('n9', 'kangaskhan', 'n6', 'n11', 'n8', 'n7', 'n0', 'n10', 'n2'),
+         2: ('n3', 'n8', 'n5', 'pikachu', 'n10', 'n1', 'n6', 'kangaskhan', 'n2'), 3: ('n4', 'charizard', 'n7', 'n9', 'n0', 'blastoise', 'n11', 'n2', 'n8')}
     return P[first % 4]
 
 

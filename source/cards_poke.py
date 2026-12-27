@@ -7,7 +7,7 @@ The characters are Pokemon's; the poses, the pictures and the card are drawn her
   blastoise .. squat and head on, both cannons up, blue foil
   pikachu .... sat down facing us, one ear over, the gold trophy (laurels, No 1)
   kangaskhan . one hand on her pouch, the baby looking out, silver foil
-  arceus ..... the shiny one (pale yellow, not white), side on upon a peak, black and gold
+  arceus ..... the shiny one (pale yellow, not white), side on upon a peak, black and gold. The one the King wants and has not got (Sam, 27 Dec): never among his own cards (cards.HIS)
 
   card(which, lvl) ... a card as cards.py's own lists. A picture is 1.4 wide and 1.5 tall, y up; the lowest .12 is under the name plate.
   sm(points) ......... a cut curve through points; a point with a third number is a sharp corner

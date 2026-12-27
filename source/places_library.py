@@ -189,12 +189,12 @@ def _shows(F, what, w, d, z, r, seed):
     top = lambda s, t: (s, t, z)                                                      # noqa: E731
     if what == 'cards':
         n = max(2, int((2 * w - .1) / .15))
-        names = [C.RARE[(i + seed) % 5] for i in range(n)]
+        names = [C.HIS[(i + seed) % 4] for i in range(n)]
         px = F.pc.L.ppm(max(.3, F.near(0, 0, z)))
         for j, v in enumerate((-.5, .16) if d > .24 else (-.3,)):
             for i, m in enumerate(names):
                 u = -w + .05 + (i + .5) * (2 * w - .1) / n
-                C.lay(F, lambda s, t_, u=u, v=v: top(u - C.SLAB[0] / 2 + s, v * d + t_), C.slab(m if not j else C.RARE[(i + seed + 2) % 5], px), .8)
+                C.lay(F, lambda s, t_, u=u, v=v: top(u - C.SLAB[0] / 2 + s, v * d + t_), C.slab(m if not j else C.HIS[(i + seed + 2) % 4], px), .8)
     elif what == 'manuscripts':
         n = max(1, int(2 * w / .52))
         for i in range(n):
