@@ -1,5 +1,11 @@
 # Kit job: rare Pokemon cards, a card binder and a royal library (its own chat, Opus, high; Sam's go, 26 Dec)
 
+## 27 Dec: Sam's 16 cards put in the binder (still pictures)
+- Sam sent a sheet of 16 finished cards and asked for them in the binder. They are laid in as they are, one to a pocket; Charizard and Kangaskhan, from `pokemon-cards.jpg`, fill the last two of the 18. No Arceus (his joke, 27 Dec). No character was drawn new.
+- Pictures: `charles-binder-full.jpg` (the King and his binder), `binder-close.jpg` (the open binder from above), in notes/royal-library-cards/.
+- **Only these two pictures have them.** The binder the films draw (`cards.pocketful`) is unchanged, so a film still shows the old mix with our own quiet cards.
+- Not done: the cards have not been matched to real cards and their prices.
+
 ## Sam's note, 26 Dec (second message): "check your work. Add Charles looking calm and satisfied towards his collection. Please make the cards actual very rare cards from Pokemon TCG."
 - **Charles: done.** `head: house charles`, new look `content` in his trace file, `looks: reading` (head bowed to the case), one hand on the case; story/library_test-*.txt, view `collection`.
 - **Real Pokemon cards: not done, and Sam told so:** other people's characters and card designs are not drawn here. Our own five were made rarer instead: Cindermoth first printing (stamp with a 1), Tidebell full picture, Lampowl black and gold, Goldhorn gold trophy with laurels, Mosshog silver foil. Pokemon's characters may go on the cards as part of a film's joke, in our own style, never as a copy of a real card's printed picture (Sam's Y, 27 Dec).
