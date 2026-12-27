@@ -47,3 +47,6 @@ We stick with 1.2. We need to introduce the joke sooner so please add a Pikachu 
 ### 2026-12-27T16:41:39
 We are aiming for a 5pm posting time by the way, I understand that might not be possible, but please bear it in mind.
 
+### 2026-12-27T19:18:22
+Finished, posted. Make 1.2 our standard for now. Ensure our art style here remains our house style in all clips including practice clips.
+
