@@ -267,6 +267,10 @@ def closed(v, most, path):
     for x, y, w in W.times(path):                                                              # ('so', '-called') is one word
         if w.startswith('-') and heard:
             heard[-1] = (heard[-1][0], y, heard[-1][2] + w)
+        elif heard and y - x < .03 and heard[-1][1] - heard[-1][0] > .2:                      # heard with no time of its own ("of England,"): it was said in the time of the word before, shared by their letters
+            p, q, u = heard[-1]
+            k = p + (q - p) * len(plain(u)) / max(1, len(plain(u)) + len(plain(w)))
+            heard[-1:] = [(p, k, u), (k, q, w)]
         else:
             heard.append((x, y, w))
     for w in heard:                                                                    # a heard word's time is up to .4 s out beside a silence: each stretch of talk has its own words, spread from its start to its end
@@ -274,6 +278,7 @@ def closed(v, most, path):
     said = []
     for (a, b), ws in zip(S, words):
         if ws:
+            ws = [(max(p, a), max(q, a + .04), w) for p, q, w in ws]                    # the listener starts a line's first word in the silence before it ("Good" 1.07 s early: Christmas Preach, 27 Dec), which squeezed every word after it late
             c, d = ws[0][0], ws[-1][1]
             said += [(at(a + (p - c) / (d - c) * (b - a)), at(a + (q - c) / (d - c) * (b - a)), w) for p, q, w in ws]
     return np.concatenate(out), said
@@ -419,7 +424,8 @@ class Film:
         import audiokit as MA
         self.sr, t = MA.SR, 0.
         for i, q in enumerate(self.D['lines']):
-            q['audio'] = q['audio'] or f'{self.name}-{q["no"]}'
+            both = [f'{self.name}-{q["no"]}', f'{self.name}-{q["no"]}'.replace('_', '-')]            # christmas_preach-1 or christmas-preach-1
+            q['audio'] = q['audio'] or next((x for x in both if os.path.exists(os.path.join(HERE, 'audio', x + '.m4a'))), both[0])
             q['_voice'] = MA.line(q['audio']) if os.path.exists(os.path.join(HERE, 'audio', q['audio'] + '.m4a')) else None
             q['start'] = self.when(q['at'], q['n']) if q['at'] is not None else t + (q['after'] if i else .3)
             if q['_voice'] is not None:
@@ -1828,12 +1834,13 @@ def film(g, name):
 
     def soundtrack(stems=False):
         import blocks_falls as FA
+        import swearcheck
         n = int((F.dur + .3) * F.sr)
         voice, rest = np.zeros(n), np.zeros(n)                                                    # no room tone: it comes up as a hiss (Sam, 19 Oct)
         for ln in F.lines:
             if ln['_voice'] is not None:
                 i = int(ln['start'] * F.sr)
-                seg = ln['_voice'][:max(0, n - i)]
+                seg = swearcheck.bleeped(ln['_voice'], F.sr, ln.get('_said') or ())[:max(0, n - i)]       # rule 26: every swear he says, by itself
                 voice[i:i + len(seg)] += seg
         for q in F.D['sounds']:
             f = _sound(q)

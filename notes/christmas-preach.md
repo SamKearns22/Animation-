@@ -26,7 +26,7 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 |---|---|---|---|---|
 | layers (the film's own drawing) | NOT KNOWN YET, drawn in christmas_preach_drive.layers | ? about 0.024 x 0.176 m | shot 5; no photo on file; put in by film_plan | drawn |
 | the rope | KNOWN prop, drawn in blocks_haul.draw | hauling rope; 1x | shot 5; no photo on file; put in by film_plan | drawn |
-| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.56 x 3.28 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
+| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.94 x 3.16 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
 | the rug | set piece, drawn in places_furniture.rug | - | photo references/ad-vanced-notice/study-canons-ashby.jpg; put in by film_plan | drawn |
 | the doorway | set piece, drawn in places_estate.hall_doorway | hall doorway; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
 | the gilt painting | set piece, drawn in places_estate.hall_painting | hall painting; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |

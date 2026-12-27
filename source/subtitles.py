@@ -197,6 +197,31 @@ def need(text, speed=SPEED, fps=12):
 
 
 LATE = 0.5           # s: the most a piece may come up after its own syllable (the voice check allows 0.6)
+EARLY = 0.3          # s: the most a piece may come up before its own syllable (Christmas Preach, 27 Dec: "King of England" was up .85 s before he said it)
+
+
+def share(out, said, end, speed):
+    """Pieces that cannot all have their reading time (he says the line faster than the limit): every one is short by the same share, none far from its own syllable. Was: the first piece paid for
+    them all ("I am literally the" gone in half a second)."""
+    def put(part):
+        at, n = [said[0]], [need(p[0], speed) * part for p in out]
+        for k in range(1, len(out)):
+            at.append(max(said[k], at[-1] + n[k - 1]))
+            if at[k] > said[k] + LATE:
+                return None
+        lim = end
+        for k in range(len(out) - 1, 0, -1):
+            at[k] = min(at[k], lim - n[k])
+            if at[k] < said[k] - EARLY:
+                return None
+            lim = at[k]
+        return at if lim - at[0] >= n[0] - 1e-6 else None
+    lo, hi, best = 0., 1., list(said)
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        got = put(mid)
+        lo, hi, best = (mid, hi, got) if got else (lo, mid, best)
+    return [[p[0], a] for p, a in zip(out, best)]
 
 
 def fit(out, end, speed=SPEED):
@@ -220,7 +245,7 @@ def fit(out, end, speed=SPEED):
             lim = out[k][1]
         gaps = [((out[k + 1][1] if k + 1 < len(out) else end) - out[k][1]) - need(out[k][0], speed)
                 for k in range(len(out))]
-        bad = [k for k, g in enumerate(gaps) if g < -1e-6] + [k for k in range(len(out)) if out[k][1] > said[k] + LATE]
+        bad = [k for k, g in enumerate(gaps) if g < -1e-6] + [k for k in range(len(out)) if not said[k] - EARLY <= out[k][1] <= said[k] + LATE]
         bad = list(dict.fromkeys(bad))
         if not bad or len(out) < 2:
             return out
@@ -237,10 +262,8 @@ def fit(out, end, speed=SPEED):
                     break
             if joined:
                 break
-        if not joined:                                      # in step with the voice wins: a piece that cannot
-            for k in range(len(out)):                       # join is never later than LATE after its syllable (the
-                out[k][1] = min(out[k][1], said[k] + LATE)  # piece before is then short, and the check says so)
-            return out
+        if not joined:                                      # in step with the voice wins: the shortage is shared, and the check says what is short
+            return share(out, said, end, speed)
 
 
 def caption_at(lines, t, fix=None, lead=0.05, tail=0.45):

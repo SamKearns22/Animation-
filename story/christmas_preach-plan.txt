@@ -1,15 +1,17 @@
 # Christmas Preach: the shot plan (every word: top of source/film_plan.py). Agreed beat sheet: notes/christmas-preach-beats.md.
 # K the King | C cashier | M, W the couple in front | P, Q, R three parents behind | F the gentle servant, G the frightened one, H the strongest, pulling hardest: he is taken. People: story/christmas_preach-people.txt; places and views: story/christmas_preach-places.txt.
-# `takes` are guesses at a slow royal pace until Sam's six recordings are in. Marks are the places chat's own (notes/christmas-preach-places.md, "For the film"). The ropes, the creature, the hole and the magic come from the film's extra() (notes/arceus-practice-job.md, "For the film").
+# Marks are the places chat's own (notes/christmas-preach-places.md, "For the film"). The ropes, the creature, the hole and the magic come from the film's extra() (notes/arceus-practice-job.md, "For the film").
 
 # Sam, 27 Dec, on the copy 1.3 times faster than the usual 1.1: "1.3 definitely better for short video content." 1.1 x 1.3 = 1.43
 pace: 1.43
-line 1 K: Good afternoon and a very Merry Christmas. | at 0.6, takes 3.4
-line 2 K: This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokémon cards. | after 0.5, takes 10
-line 3 K: I am literally the King of England and not even I can obtain the boosters or expansions I need. | after 0.4, takes 8, off
-line 4 K: I will get my shiny Arceus no matter how much crime you disgusting peasants commit! | after 0.4, takes 6.5
-line 5 K: My nerd servants tried to make me feel better by creating a real Arceus using genetic modification and artificial intelligence. | after 0.5, takes 9, off
-line 6 K: Fuck you, I want the card for my royal collection, not your filthy Jurassic Park monstrosity. | after 6.4, takes 7.3
+# Sam's seven recordings, 27 Dec (source/audio/christmas-preach-1 to -7.m4a), word for word as he says them: "There are some minor changes to the words to listen for" (line 3 "that I need", line 5 "idiot servants attempted", line 6 "Well,")
+line 1 K: Good afternoon, and a very Merry Christmas. | at 0.6, pauses .6
+line 2 K: This year, an epidemic of scalpers and smash-and-grab hoodlums have made it near impossible for many of us to obtain Pokémon cards. | after 0.5, pauses .6
+line 3 K: I am literally the King of England and not even I can obtain the boosters or expansions that I need. | after 0.4, pauses .6, off
+line 4 K: I will get my shiny Arceus no matter how much crime you disgusting peasants commit! | after 0.4, pauses .6
+line 5 K: My idiot servants attempted to make me feel better by creating a real Arceus using genetic modification and artificial intelligence. | after 0.5, pauses .6, off
+line 6 K: Well, fuck you. | after 6.4, pauses .6
+line 7 K: I want the card for my royal collection, not your filthy Jurassic Park monstrosity. | after 0.35, pauses .6
 
 ## shot 1 (the hall, as photo 1): to line 2 -0.15
 view: hall wide
@@ -100,7 +102,7 @@ K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line
 # his hand hangs at his side: in his pocket he had none to be seen (Sam, 25 Dec: "have you noticed that Charles has no hands?")
 K arms: hang
 
-## shot 6 (the hall, closest of all): to "I want" -0.1
+## shot 6 (the hall, closest of all): to line 7 -0.1
 view: hall close
 people: K
 K: at 0 1.5, faces us

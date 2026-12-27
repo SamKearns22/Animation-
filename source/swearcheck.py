@@ -68,6 +68,49 @@ def starred(text):
     return re.sub(r"[A-Za-z*]+", one, text) if text else text
 
 
+def spans(v, sr, said):
+    """[(start, end)] seconds into the take `v` where the bleep goes: over the VOWEL of each swear in `said` [(start, end, word)], found in the sound itself (a heard word is up to .1 s out, and
+    a short swear is not much longer), with its first and last letters left to be heard, as the subtitle stars it (f**k)."""
+    out, hop = [], int(.01 * sr)
+    for a, b, w in said:
+        w = _bare(w)
+        if not SWEAR.match(w or '-'):
+            continue
+        i0, i1 = hidden(w)
+        m0, m1 = a + (b - a) * i0 / len(w), a + (b - a) * i1 / len(w)
+        k0, k1 = max(0, int((a - .12) * 100)), int((b + .12) * 100)
+        low = []
+        for k in range(k0, k1):
+            x = v[k * hop:k * hop + 2 * hop]
+            f = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2 if len(x) == 2 * hop else np.zeros(1)
+            low.append(10 * math.log10(f[int(80 * .02):int(900 * .02) + 1].sum() + 1e-9))
+        near = [k for k in range(len(low)) if a - .04 <= (k0 + k) / 100 <= b + .04]
+        if near:
+            top = i = j = max(near, key=lambda k: low[k])
+            while i > 0 and low[i - 1] > low[top] - 12:
+                i -= 1
+            while j < len(low) - 1 and low[j + 1] > low[top] - 12:
+                j += 1
+            v0, v1 = (k0 + i) / 100, (k0 + j) / 100 + .02
+            m0 = v0 if w[0] in 'fsptckh' else max(m0, v0)                 # a voiced first letter (w, b, d) runs into the vowel: its share of the word is left
+            m1 = v1 if i1 == len(w) - 1 and w[-1] in 'ptkcsh' else max(m1, m0 + .08)
+        if w[-1] in 'ptkc':                                               # long enough to be heard as a bleep: on through the shut mouth before the last k or t
+            m1 = max(m1, min(m0 + .17, b - .01))
+        out.append((max(0., m0), m1))
+    return out
+
+
+def bleeped(v, sr, said, pad=.01):
+    """The take with a 1 kHz tone over every swear in it (rule 26)."""
+    v = v.copy()
+    for a, b in spans(v, sr, said):
+        i, j = max(0, int((a - pad) * sr)), min(len(v), int((b + pad) * sr))
+        k = np.arange(j - i)
+        r = np.clip(np.minimum(k, len(k) - 1 - k) / (.006 * sr), 0, 1)
+        v[i:j] = v[i:j] * (1 - r) + .18 * np.sin(2 * math.pi * 1000 * k / sr) * r
+    return v
+
+
 def swears_heard(film):
     """[(line, word, film start, film end)] for each swear heard in the film's takes (saved word times)."""
     import words
@@ -77,6 +120,9 @@ def swears_heard(film):
             for w, (a, b) in zip(ln['text'].split(), ln['words']):      # (Patriot Christmas, 24 Dec: this gate saw no take and said nothing)
                 if SWEAR.match(_bare(w) or '-') and (ln.get('n'), _bare(w)) not in fine:
                     out.append((ln, _bare(w), a, b))
+            continue
+        if ln.get('_said') and ln.get('start') is not None:                    # a plan's take, its silence cut off: the words where they are in what is played
+            out += [(ln, _bare(w), ln['start'] + a, ln['start'] + b) for a, b, w in ln['_said'] if SWEAR.match(_bare(w) or '-') and (ln.get('n'), _bare(w)) not in fine]
             continue
         if not ln.get('audio') or ln.get('start') is None:
             continue
