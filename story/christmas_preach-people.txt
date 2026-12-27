@@ -5,7 +5,8 @@
 head: house charles
 body: 1.78 m, build older, man
 outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
-flat: smart 150 122 134, square
+# Sam, 27 Dec: "add a Pikachu face badge on the opposite side of his suit jacket to his pocket square"
+flat: smart 150 122 134, square, pin
 
 # F: first servant, the gentle one (invented), in uniform: a hand held out to calm it
 body: 1.78 m, build average, man

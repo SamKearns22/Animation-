@@ -6,7 +6,7 @@
     tunic R G B .............. a nurse's tunic: open collar, white piping, zip, hip pockets, fob watch
     crew ..................... lifeboat crew: yellow jacket, red life jacket with black straps, white helmet with its chin strap (crew-1.jpg)
     lifejacket R G B ......... a foam life jacket over whatever coat the person's `outfit:` line gives (dinghy-1.jpg)
-    smart R G B, square ...... over a suit (`outfit: suit`): the tie woven with small dots of that colour; square: a white pocket square (the King, Christmas Preach)
+    smart R G B, square ...... over a suit (`outfit: suit`): the tie woven with small dots of that colour; square: a white pocket square; pin: an enamel pin of Pikachu's face on the other breast (blocks_wear.pin_face) (the King, Christmas Preach)
     labcoat [R G B] .......... a white lab coat, open; `footman`: a royal footman's everyday uniform under it (scarlet waistcoat edged in gold, black tailcoat, black tie: references/garments/christmas-preach/);
                                else the person's own shirt and tie, or jumper, shows. Swings with the legs, holds in a rope pull and off the ground
     overcoat R G B ........... a long open winter coat over their jumper or shirt; scarf R G B
@@ -644,8 +644,8 @@ def _dress_new(s, kind, nums, more, line):
     opt = {}
     for q in more:
         w, *v = q.split()
-        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
-            raise ValueError(f'flat {line!r}: after {kind} come footman, square, lanyard, badge R G B, scarf R G B')
+        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard', 'pin') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
+            raise ValueError(f'flat {line!r}: after {kind} come footman, square, pin, lanyard, badge R G B, scarf R G B')
         opt[w] = col(v) or True
     if nums and (len(nums) != 3 or not all(re.fullmatch(r'\d+', q) for q in nums)):
         raise ValueError(f'flat {line!r}: a colour is three numbers')
@@ -653,7 +653,7 @@ def _dress_new(s, kind, nums, more, line):
     if kind == 'smart':
         if s['wear'] != 'two_piece':
             raise ValueError('smart goes over a suit (outfit: suit ..., tie ...)')
-        return dict(s, tie_dots=c, square=WHITE if opt.get('square') is True else opt.get('square'))
+        return dict(s, tie_dots=c, square=WHITE if opt.get('square') is True else opt.get('square'), pin=bool(opt.get('pin')))
     if kind in ('labcoat', 'overcoat'):
         under = 'footman' if opt.get('footman') else 'shirt' if s['wear'] == 'two_piece' else 'jumper'
         top = SCARLET if under == 'footman' else s['shirt'] if under == 'shirt' else s['top']

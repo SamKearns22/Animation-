@@ -40,13 +40,18 @@ def sm(a, b, t):
     return u * u * (3 - 2 * u)
 
 
+CLOSE = .5                                                   # the close (the hole shut, down to the ground, daylight) at this share of the practice clip's time
+
+
 @lru_cache(4)
 def when(F):
     n = next(i for i, s in enumerate(F.D['shots']) if s['view'] == 'drive')
     s = F.D['shots'][n]
     w = lambda q: F.when(q, 0, s) - s['t0']                                       # noqa: E731
-    g, o = w('"genetic"'), w('line 5 end') + .3
-    return dict(t0=s['t0'], end=s['t1'] - s['t0'], rear=min(w('"real"') - .5, g - 1.5), up=g, open=o, lift=o + .5, free=o + 1.6, shut=o + 2.75, day=o + 3.9, land=o + 4.6)
+    # Sam, 27 Dec: "I want the Arceus-servant scene to better fit the dialogue line so shave a bit off the opening and close of its animation cycle to make it fit": less stamping before the magic, which comes on
+    # "real Arceus"; the hole opens on "modification" and has shut by the line's end; down and daylight in one second, not two and a half. The rearing, the magic and the man's flight keep their own speed.
+    g, o = w('"real"') + .1, w('"modification"') + .15
+    return dict(t0=s['t0'], end=s['t1'] - s['t0'], rear=g - 1.5, up=g, open=o, lift=o + .5, free=o + 1.6, shut=o + 2.75, day=o + 2.75 + 1.15 * CLOSE, land=o + 2.75 + 1.85 * CLOSE)
 
 
 @lru_cache(4)
@@ -87,7 +92,7 @@ def act(F):
     n = max(1, int(round((g - .05 - m) / .38)))
     for k in range(1, n + 1):                                                    # it holds there, and shakes at the ropes
         put(m + (g - .05 - m) * k / n, x=X0 + .10 + (.05 if k % 2 else 0), pitch=43 if k % 2 else 49, neck=-35 if k % 2 else -23, head=1 if k % 2 else 5, jaw=20, y=-.06)
-    f = lambda c: g + (c - 6.25) / 2.3 * (o - g) if c < 8.55 else o + c - 8.55     # noqa: E731  the practice clip's seconds from the float on
+    f = lambda c: g + (c - 6.25) / 2.3 * (o - g) if c < 8.55 else o + c - 8.55 if c < 11.3 else o + 2.75 + (c - 11.3) * CLOSE     # noqa: E731  the practice clip's seconds from the float on
     for c, v in ((6.9, .62), (7.6, 1.22), (8.6, 1.27), (9.6, 1.20), (10.6, 1.27), (11.7, 1.24), (12.6, .45), (13.15, .03), (13.35, -.05), (13.8, 0)):
         put(f(c), y=v)
     for c, v in ((7.0, 24), (7.6, 9), (8.6, 7), (11.5, 8), (12.6, 4), (13.2, 0)):

@@ -281,6 +281,8 @@ def closed(v, most, path):
             ws = [(max(p, a), max(q, a + .04), w) for p, q, w in ws]                    # the listener starts a line's first word in the silence before it ("Good" 1.07 s early: Christmas Preach, 27 Dec), which squeezed every word after it late
             c, d = ws[0][0], ws[-1][1]
             said += [(at(a + (p - c) / (d - c) * (b - a)), at(a + (q - c) / (d - c) * (b - a)), w) for p, q, w in ws]
+    if said and not words[-1] and S[-1][1] - S[-1][0] >= .08:                          # a last syllable after a small gap ("Christ-mas") belongs to the last word: his mouth says it too
+        said[-1] = (said[-1][0], at(S[-1][1]), said[-1][2])
     return np.concatenate(out), said
 
 

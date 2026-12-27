@@ -1094,6 +1094,14 @@ def _side_suit(S, G, m):
     S.line(at(inn), .9, clip=m)
     S.line(at(_curve(lap, False)), .85, clip=m)
     S.stroke(S.edge(m)[0], 1, closed=True)
+    if s.get('pin') and G['view'] == 'right':                            # the pin, on his right breast
+        from blocks_wear import pin_face
+        for q, c, w, closed, smooth in pin_face(f(.36) - .078, .362, sx=.72):
+            q = at(_curve(np.array(q)) if smooth and closed else np.array(q))
+            if c:
+                S.shape(S.poly(q), c, w, clip=m) if w else S._ink(np.minimum(S.poly(q), m), 0, 0, c)
+            else:
+                S.line(q, w, clip=m)
     if s.get('square') and G['view'] == 'left':                          # the pocket square, on his left
         x = f(.36) - .082
         S.shape(S.poly(at(_curve(np.array([(x - .015, .350), (x - .015, .350), (x - .017, .362), (x - .008, .370), (x, .367), (x, .367), (x + .008, .376), (x + .015, .366), (x + .015, .352), (x + .015, .352)])))), s['square'], .7, clip=m)

@@ -11,7 +11,7 @@ hall doorway: at -0.34 0, depth 4.1, high 3 (the doorway)
 hall painting: at 1.42 1.86, depth 4.1, wide 1.7, high 1.3 (the gilt painting)
 carved mantel: at 1.24 0, depth 4.1, wide 1.7, seed 2 (the fireplace)
 wall picture: at -2.3 1.5, depth 4.1, shows portrait, wide 0.8, high 1.05 (the portrait)
-lit tree: at -0.78 0, depth 3.1, wide 1.75, high 2.75, seed 3 (the Christmas tree)
+lit tree: at -0.78 0, depth 3.1, wide 1.75, high 2.75, seed 3, pokeballs 5 (the Christmas tree)
 hall chair: at -0.53 0, depth 1.2, faces us, wide .66, high .86, colour green (the green chair)
 
 ## view: hall wide (straight on, as photo 1: hips up)

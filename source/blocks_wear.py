@@ -91,9 +91,29 @@ def two_piece(s, n):
     if not f:
         x = .031 if s.get('square') else 0.                       # a pocket with a square in it stands clear of the lapel
         D.append(dict(p=dbl((.082 + x, .352), (.122 + x, .360), (.123 + x, .350), (.083 + x, .342)), c=top, w=.7))
+    if s.get('pin'):                                             # on his right lapel, level with the square
+        D += [dict(p=q, w=w, **(dict(c=c) if c else {}), **({} if closed else dict(closed=0)), **({} if smooth else dict(raw=1))) for q, c, w, closed, smooth in pin_face(-.114, .366)]
     D += [dict(p=q, c=top, w=.8, sheet=1) for q in (dbl((.070, .030), (.140, .036), (.142, .004), (.071, -.003)), mir(dbl((.070, .030), (.140, .036), (.142, .004), (.071, -.003))))]
     D += [dict(p=[(0, .488), (0, .20), (0, -.16)], closed=0, w=.7, back=1), dict(p=[(-n - .02, .497), (-n - .012, .478), (0, .470), (n + .012, .478), (n + .02, .497)], closed=0, w=.85, back=1)]
     return D
+
+
+def pin_face(cx, cy, k=.066, sx=1.):
+    """[(points, colour, pen, closed, smooth)]: an enamel pin of Pikachu's face, our own drawing, metres on a chest (y up). k: the face's width; sx: narrower when the chest is seen side on. Sam, 27 Dec: "We need to
+    introduce the joke sooner so please add a Pikachu face badge on the opposite side of his suit jacket to his pocket square" (the King wears it for his Christmas speech as others wear a medal)."""
+    Y, INK_, RED, WH = (250, 208, 50), (34, 28, 30), (222, 62, 48), (255, 255, 255)
+    at = lambda q: [(cx + x * k * sx, cy + y * k) for x, y in q]                                              # noqa: E731
+    ring = lambda x, y, r: [(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * np.pi, 17)[:-1]]      # noqa: E731
+    out = []
+    for g in (-1, 1):
+        ear = [(-.42, .16), (-.60, .56), (-.66, .98), (-.36, .74), (-.12, .34)]
+        tip = [(-.585, .56), (-.66, .98), (-.40, .77), (-.47, .62)]
+        out += [(at([(g * x, y) for x, y in ear]), Y, .8, 1, 0), (at([(g * x, y) for x, y in tip]), INK_, 0, 1, 0)]
+    out.append((at([(-.50, -.10), (-.45, .20), (-.25, .39), (0, .43), (.25, .39), (.45, .20), (.50, -.10), (.36, -.35), (0, -.44), (-.36, -.35)]), Y, .8, 1, 1))
+    for g in (-1, 1):
+        out += [(at(ring(g * .345, -.13, .115)), RED, 0, 1, 1), (at(ring(g * .21, .09, .095)), INK_, 0, 1, 1), (at(ring(g * .185, .125, .036)), WH, 0, 1, 1)]
+    out += [(at(ring(0, -.03, .028)), INK_, 0, 1, 1), (at([(-.14, -.12), (-.07, -.19), (0, -.13), (.07, -.19), (.14, -.12)]), None, .55, 0, 1)]
+    return out
 
 
 def robe(s, n):

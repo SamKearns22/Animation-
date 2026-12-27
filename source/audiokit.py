@@ -142,7 +142,15 @@ def smooth_tail(y):
     voiced = np.where(run)[0]                                                 # (a thump is shorter)
     if not len(voiced):
         return y
-    t0 = (voiced[-1] + 5) * w                                          # the unvoiced tail starts here
+    last = voiced[-1] + 5
+    loud, k = lv > lv.max() - 25, last + 10                            # a syllable after a small gap is still a word, however breathy: 60 ms as loud as speech, after a tenth of a second that is
+    while k < n - 6:                                                   # mostly quiet. The phone's bursts are shorter. ("Christ-mas" and "intelli-gence" lost their ends: Sam, 27 Dec)
+        if loud[k:k + 6].all() and (~loud[k - 10:k]).sum() >= 7:
+            while k < n and loud[k]:
+                k += 1
+            last = k
+        k += 1
+    t0 = last * w                                                      # the unvoiced tail starts here
     if len(y) - t0 < 2 * w:
         return y
     from scipy.ndimage import uniform_filter1d

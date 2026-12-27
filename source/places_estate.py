@@ -4,7 +4,7 @@ Every piece is flat, at its real size, on one plan in metres, true from any came
 
 INDOORS (use with `dressed room`, style grand)
   carved mantel: at X 0, depth WALL   a white carved marble chimneypiece, fluted jambs, medallions; the fire is lit and moves; `garland 1`: greenery, lights that twinkle, red flowers, a dark urn
-  lit tree: at X 0, depth D           a full natural fir with warm white lights (each on its own slow, uneven twinkle), red and gold baubles, a star; `star 0`: none
+  lit tree: at X 0, depth D           a full natural fir with warm white lights (each on its own slow, uneven twinkle), red and gold baubles, a star; `star 0`: none; `pokeballs 5`: that many of the baubles are Poke Balls, bigger (at most 6)
   hall painting: at X Z, depth WALL   an old dark landscape in a deep gilt frame
   hall doorway: at X 0, depth WALL    a tall cream door case, open on a dim room
   hall chair: at X 0, depth D         a green upholstered chair with an arched back 1.03 m high, to rest a hand on
@@ -209,7 +209,21 @@ class _Flat:
 _TREES = {}
 
 
-@piece('lit tree', (1.9, 1.7, 2.8), {'star': 'n', 'lights': 'n'}, {'star': 1, 'lights': 120})
+def pokeball(G, s, u, R, tilt):
+    """A Poke Ball hung as a bauble (Sam, 27 Dec: "a few pokeball baubles on the tree"): red over white, a black band, a white button; its gilt cap and loop on top. tilt: degrees, each its own."""
+    P, k = G.disc(G.q(s, u), R, (246, 244, 238))
+    c, d, r = math.cos(math.radians(tilt)), math.sin(math.radians(tilt)), R * k
+    at = lambda x, y: (P[0] + (x * c - y * d) * r, P[1] + (x * d + y * c) * r)                                  # noqa: E731
+    arc = lambda a, b, q=1.: [at(q * math.cos(t), -q * math.sin(t)) for t in np.linspace(a, b, 19)]              # noqa: E731
+    e = math.asin(.13)
+    G.p.poly(arc(e, math.pi - e), (214, 40, 44), INK, DT)
+    G.p.poly(arc(-e, e)[::6] + arc(math.pi - e, math.pi + e)[::6], INK, None)
+    for q, col in ((.36, INK), (.21, (250, 249, 245))):
+        G.p.poly([at(q * math.cos(t), q * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 17)[:-1]], col, None)
+    G.p.poly([at(-.20, -1.22), at(.20, -1.22), at(.24, -.95), at(-.24, -.95)], GILT, INK, .9)
+
+
+@piece('lit tree', (1.9, 1.7, 2.8), {'star': 'n', 'lights': 'n', 'pokeballs': 'n'}, {'star': 1, 'lights': 120, 'pokeballs': 0})
 def lit_tree(p, img, cam, a, t):
     """The hall's fir: boughs laid from the bottom up, each its own; baubles and warm lights among them."""
     G = _Flat(a, p)
@@ -241,7 +255,10 @@ def lit_tree(p, img, cam, a, t):
         if all(math.hypot(s - e, u - f) > .068 for e, f in spots):
             spots.append((s, u))
     n = min(int(a['lights']), max(0, len(spots) - 56))
+    balls = [(q * half(v * h), v * h) for q, v in ((.30, .47), (-.34, .37), (.52, .27), (-.06, .62), (.02, .24), (.20, .74))[:int(a['pokeballs'])]]      # where each shows: spread over the front, clear of the edges
     for i, (s, u) in enumerate(spots[n:n + 56]):
+        if any(math.hypot(s - e, u - v) < .125 for e, v in balls):
+            continue
         col = ((176, 30, 40), (206, 160, 62), (176, 30, 40), (226, 214, 190), (140, 24, 48))[i % 5]
         R = r.uniform(.034, .05)
         P, k = G.disc(G.q(s, u), R, col)
@@ -249,6 +266,8 @@ def lit_tree(p, img, cam, a, t):
     for i, (s, u) in enumerate(spots[:n]):
         c = G.q(s, u)
         bulb(p, G.pc.P(*c), G.pc.L.ppm(max(.1, G.pc.cam_d(c[0], c[2]))) / G.pc.k, _twinkle(t, i, 3))
+    for i, (s, u) in enumerate(balls):
+        pokeball(G, s, u, .070, (-14, 11, -6, 16, 8, -10)[i])
     if a['star']:
         G.poly([G.q((.15 if i % 2 == 0 else .062) * math.sin(i * math.pi / 5), h - .03 + (.15 if i % 2 == 0 else .062) * math.cos(i * math.pi / 5)) for i in range(10)], (232, 190, 88))
 

@@ -26,7 +26,7 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 |---|---|---|---|---|
 | layers (the film's own drawing) | NOT KNOWN YET, drawn in christmas_preach_drive.layers | ? about 0.024 x 0.176 m | shot 5; no photo on file; put in by film_plan | drawn |
 | the rope | KNOWN prop, drawn in blocks_haul.draw | hauling rope; 1x | shot 5; no photo on file; put in by film_plan | drawn |
-| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.94 x 3.16 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
+| Arceus | KNOWN prop, drawn in arceus.draw | arceus; 2.56 x 3.27 m | shot 5; photo references/christmas-preach/sam-4-arceus-design.jpg; put in by film_plan | drawn |
 | the rug | set piece, drawn in places_furniture.rug | - | photo references/ad-vanced-notice/study-canons-ashby.jpg; put in by film_plan | drawn |
 | the doorway | set piece, drawn in places_estate.hall_doorway | hall doorway; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
 | the gilt painting | set piece, drawn in places_estate.hall_painting | hall painting; 1x | photo references/christmas-preach/sam-1-king-tree-fireplace.jpg; put in by film_plan | drawn |
@@ -54,6 +54,7 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 | the chair by the left cases | set piece, drawn in places_library.library_chair | library chair; 1x | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
 | card binder, 2 of them | set piece, drawn in places_library.card_binder | card binder; 1x | photo references/props/royal-library-cards/binder-open-two-pages-bleedingcool-a.jpg; put in by film_plan | drawn |
 | rare card, 5 of them | set piece, drawn in places_library.rare_card | rare card; 1x | photo references/props/royal-library-cards/card-charizard-1st-edition-1999-luxe.jpg; put in by film_plan | drawn |
+| dust (the film's own drawing) | NOT KNOWN YET, drawn in christmas_preach_drive.dust | ? about 0.70 x 0.23 m | shot 5; no photo on file; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
