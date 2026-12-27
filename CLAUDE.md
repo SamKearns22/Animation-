@@ -39,6 +39,12 @@ shot truly demands it, and Sam is told which shot and why before it is built.** 
 "The look": every chat that draws or builds a drawing tool reads it first, whatever its job. An instruction to another
 chat that asks for solid or 3D shapes breaks this too.
 
+# Our films are parody (Sam's Y, 27 Dec)
+
+Sam's films are satire and parody, and named characters from films, TV and games (Thor, Harry Potter, Arceus) appear in
+them as part of the joke. They are drawn fresh in our own house style, with our own poses and layouts, never as an exact
+copy of someone else's artwork (a real card's printed picture, a poster, a film frame).
+
 # Fix the drawing, never the shot (Sam, 21 Nov)
 
 **Sam's approved shots are locked: the script, the shot order and lengths, each camera and framing, and what happens in

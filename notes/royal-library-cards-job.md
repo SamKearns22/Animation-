@@ -2,7 +2,7 @@
 
 ## Sam's note, 26 Dec (second message): "check your work. Add Charles looking calm and satisfied towards his collection. Please make the cards actual very rare cards from Pokemon TCG."
 - **Charles: done.** `head: house charles`, new look `content` in his trace file, `looks: reading` (head bowed to the case), one hand on the case; story/library_test-*.txt, view `collection`.
-- **Real Pokemon cards: not done, and Sam told so:** other people's characters and card designs are not drawn here. Our own five were made rarer instead: Cindermoth first printing (stamp with a 1), Tidebell full picture, Lampowl black and gold, Goldhorn gold trophy with laurels, Mosshog silver foil. Do not swap real ones in later.
+- **Real Pokemon cards: not done, and Sam told so:** other people's characters and card designs are not drawn here. Our own five were made rarer instead: Cindermoth first printing (stamp with a 1), Tidebell full picture, Lampowl black and gold, Goldhorn gold trophy with laurels, Mosshog silver foil. Pokemon's characters may go on the cards as part of a film's joke, in our own style, never as a copy of a real card's printed picture (Sam's Y, 27 Dec).
 - **Checked, found and fixed:** a binder or card held by someone seen from behind was drawn through their back (now laid down first: `blocks_flat.CHEST_WIDE`); two zip pulls on the binder's outside; a shut binder and a cased card counted as the size of an open one and a bare one (`sizes=` in places_library, read by places, physical, proprows); jagged edges on the ivory and the glass light; a side-held card too narrow to read.
 - Looked at from the front, side and behind. Head-shake frame still dot for dot the same.
 - Pictures: `charles-and-his-collection.jpg`, `charles-close.jpg`, `rare-cards.jpg` in notes/royal-library-cards/ (`photos-and-ours.jpg` shows the first card designs).
@@ -10,7 +10,7 @@
 
 
 ## BUILT, 26 Dec (chat 1). Waiting for Sam's look
-- **The monsters are our own, never Pokemon's** (names, shapes, colours, card back and binder emblem invented here): Cindermoth, Tidebell, Lampowl, Goldhorn, Mosshog. The card photos are for a card's size, layout and case only: do not draw their creatures. Sam told in the chat.
+- **The monsters are our own, never Pokemon's** (names, shapes, colours, card back and binder emblem invented here): Cindermoth, Tidebell, Lampowl, Goldhorn, Mosshog. The card photos are for a card's size, layout and case only. Pokemon's characters may go on the cards as part of a film's joke, in our own style, never as a copy of a real card's printed picture (Sam's Y, 27 Dec). Sam told in the chat.
 - Pictures sent: `notes/royal-library-cards/photos-and-ours.jpg`, `notes/royal-library-cards/whole-scene.jpg`.
 - Files: `source/cards.py` (cards, cases, binder, as lists of flat shapes; also in a hand), `source/places_library.py` (the library's pieces; cards and binder on things), `ready: royal library` + `cameras: ready` (views royal-library, royal-library-case) in `story/ready-places.txt`.
 - In a plan: `A holds: R slab cindermoth shown` (cased, turned to us; without `shown` we see its back) | `R card tidebell` | `L binder` | `both binder open shown`. On things: `rare card: at X Z, depth D, card goldhorn, cased 1, lies stands`; `card binder: at X Z, depth D, lies open, page 0.3`; `ebony case: ... shows cards`.
