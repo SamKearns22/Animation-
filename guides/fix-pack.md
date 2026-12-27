@@ -4,7 +4,7 @@ For a round of Sam's notes: this page and the printout of `python3 source/handov
 **Approved shots stay as they are:** script, order, lengths, cameras, framings, what happens. Fix the drawing, never the shot.
 
 ## Each note, in this order
-**First, every note is a row in the film's notes table with its shot and his seconds exactly as he gave them** (his phone's clock runs 1.1 times faster than the corner's: never convert). No time: the shots, by name.
+**First, every note is a row in the film's notes table with its shot and his seconds exactly as he gave them** (his phone's clock runs faster than the corner's, 1.1 or 1.43 times, by the film's `pace:`: never convert). No time: the shots, by name.
 0. **Choice or mistake?** A choice (taste, or Sam seeing what he wants once it is built) is made as asked: status "choice: ...", no steps 3 on, never a lesson. A mistake (what was described did not come out right) takes every step. Unsure: ask him in the one message, your pick first.
 1. **Restate it** in one line with its fix (rule 87). A fix that fails twice stops: 2-3 options as stills. "Seen before" means the first fix went into a picture: find why, tell him, mend the tool (rule 30).
 2. **Find the code** (1 step): `python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO`. A function you know by name: `python3 source/fn.py MODULE.NAME`. On a film made from its plan, first look whether the plan's words can say it: `film_plan.py faults FILM`.

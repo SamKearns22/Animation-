@@ -9,7 +9,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rustic.py), which every new film has
-    pace: 1.43                                        how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Left out: the usual 1.1 (rule 70)
+    pace: 1.43                                        how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Every new film has it from the template (Sam, 27 Dec: "Y for now. We can always change it back"). Left out: 1.1, as films before that day
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -410,7 +410,7 @@ class Film:
         self._time_lines()
         self._time_shots()
         self.lines = [dict(who=q['who'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
-                           _dur=q['end'] - q['start'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {'guess': q['heard']} if q['_voice'] is None else {})) for q in self.D['lines']]
+                           _dur=q['end'] - q['start'], _pace=self.D['pace'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {'guess': q['heard']} if q['_voice'] is None else {})) for q in self.D['lines']]
         self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in (HW.track(q['_said']) if q.get('_said') else mouths.track(q['text'], q['_stretches']))] for w in self.cast}
         self._tracks()
 

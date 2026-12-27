@@ -41,7 +41,7 @@ def faults(film, name):
     import subtitles
     end = getattr(film, 'BLACK_AT', getattr(film, 'DUR', 0))
     moves = os.path.join(ROOT, 'story', name.replace('_', '-') + '-moves.txt')
-    todo = [('captions', lambda: subtitles.readable_faults(film.caption_at, end, getattr(film, 'FPS', 12)),
+    todo = [('captions', lambda: subtitles.readable_faults(film.caption_at, end, getattr(film, 'FPS', 12), getattr(film, 'PACE', None) or subtitles.SPEED),
              '' if hasattr(film, 'caption_at') and end else 'no caption_at(t), or no DUR'),
             ('real sizes', lambda: sizes.faults(film), '' if getattr(film, 'PROP_SIZES', None) else 'no PROP_SIZES'),
             ('Hook Text', lambda: hookcheck.faults(film), '' if hasattr(film, 'HOOK') else 'no Hook Text yet (Sam gives it)'),

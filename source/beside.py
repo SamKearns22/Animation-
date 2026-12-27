@@ -7,7 +7,7 @@ It cannot tell whether a fault has gone: somebody looks. It does say: a note whe
 
     python3 source/beside.py FILM NEW.mp4 [--old WATCHED.mp4] [--at T0 T1]          by hand (--at: NEW.mp4 is a clip of these seconds)
 
-HIS CLOCK: a finished film plays 1.1 times faster than it is drawn (rule 70), so 43 s on his phone is 47 s on the corner's clock (Coplifting, 8 Dec: a chat looked in the wrong place). A time in a row is read as his phone's, unless
+HIS CLOCK: a finished film plays 1.1 times faster than it is drawn, or its plan's own `pace:` (1.43 from 27 Dec; rule 70), so 43 s on his phone is 47 s on the corner's clock (Coplifting, 8 Dec: a chat looked in the wrong place). A time in a row is read as his phone's, unless
 only the corner's reading falls in the shot the row names, or the cell says "corner"; the line printed says which moment was taken. A row with shots and no time: every shot it names is compared, and the moment that changed most is shown.
 
   notes(film) ........... his notes, from the table: number, words, shots, seconds as he gave them
