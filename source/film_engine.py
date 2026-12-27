@@ -462,7 +462,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                 rough=rough)
     fine, t_start = Q.people(True) if review else None, time.time()
     fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
-    if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):
+    was_look = {open(f).read().endswith(' rough') for i in range(first, n) for f in [os.path.join(cache, f'{i:04d}.code')] if os.path.exists(f)}      # kept drawings all in the other look: nothing to compare (it took 7 minutes on the Commons, 27 Dec)
+    if review and not span and not redo and fresh and rough in was_look and (old_sw == switches or old_sw is None):
         with Helpers() as pool:        # 24 Dec: which shots did the change of code really change?
             same, tried, todo = Q.sort_out([i for i in range(first, n) if i not in lost], shot_of, fps, cache, code, pool)
         if tried:
