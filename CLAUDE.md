@@ -36,7 +36,7 @@ like it worked is worse than saying "I can't yet".)
 **House style first. Every new kit, person, place, prop and movement is built in our house style before anything else:
 flat 2D drawings, one flat colour per shape, one thin even line, the paper look and circle hands. 3D is used only when a
 shot truly demands it, and Sam is told which shot and why before it is built.** The whole style is `guides/satire.md`
-"The look": every chat that draws or builds a drawing tool reads it first, whatever its job. An instruction to another
+"The look" (for every clip, practice clips too: Sam, 27 Dec): every chat that draws or builds a drawing tool reads it first, whatever its job. An instruction to another
 chat that asks for solid or 3D shapes breaks this too.
 
 # Our films are parody (Sam's Y, 27 Dec; improved the same day, at Sam's ask)

@@ -115,21 +115,21 @@ def faults(film, hook=None):
         return []
     text, opts = hook
     hb = hook_box(text, **opts)
-    until = opts.get('until', 3.6)                  # seconds of the delivered file (rule 70: played at 1.1x),
+    until = opts.get('until', 3.6)                  # seconds of the delivered file (rule 70: played at our standard speed),
     import subtitles as SUB                         # so the film's own clock runs SPEED times as far
     import cover
     fps = getattr(film, 'FPS', 12)
     own = getattr(film, 'KEEP_CLEAR', None)
     keep, out = list(own or []), []
     if own is None or cover.picture_fn(film) is not None:
-        drawn, said = drawn_keep_clear(film, until * SUB.SPEED, (text, opts))
+        drawn, said = drawn_keep_clear(film, until * (getattr(film, 'PACE', None) or SUB.SPEED), (text, opts))
         if drawn is None:
             out.append(f'Hook Text: COULD NOT TEST: {said}')
         else:
             keep = drawn + keep
             print('Checks: Hook Text against ' + said + (f" and the film's own {len(own)}-item KEEP_CLEAR" if own else ''))
     for name, box_at in keep:
-        for i in range(int(until * SUB.SPEED * fps) + 1):
+        for i in range(int(until * (getattr(film, 'PACE', None) or SUB.SPEED) * fps) + 1):
             b = box_at(i / fps)
             if b and min(hb[2], b[2]) - max(hb[0], b[0]) > 0 and min(hb[3], b[3]) - max(hb[1], b[1]) > 0:
                 out.append(f'{i / fps:.2f} s: the Hook Text {hb} covers {name} {tuple(int(v) for v in b)}')

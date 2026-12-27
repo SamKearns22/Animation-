@@ -273,6 +273,9 @@ def _steady(args):
     raise RuntimeError(f'frame {i / _JOB["fps"]:.2f} s: the drawing size keeps changing while it is drawn: {moved}')
 
 
+SMOOTH_FILMS = ('dumbsday',)       # drawn without a plan and passed before the rough paper look (26 Dec); nothing is added here
+
+
 def _frame_once(args):
     i, reuse = args
     j = _JOB
@@ -280,7 +283,7 @@ def _frame_once(args):
     j['set_ss'](j['ss'])
     path = os.path.join(j['cache'], f'{i:04d}.png')
     import rustic
-    rustic.ON[0] = j.get('rough', False)            # the film's own setting (its plan); a film from before the plan files keeps its clean line
+    rustic.ON[0] = j.get('rough', False)            # the house look for everything, a plan or not (Sam, 27 Dec); only the films Sam passed before it (SMOOTH_FILMS) keep their clean line
     import fixtrace                               # fixcheck.py (Sam, 21 Dec): each bearded head's place, beside the
     fixtrace.start()                              # frame (NNNN.fix.json), for the fix checks
     reuse = reuse and frame_kept(path, j['prints'][i])   # kept only if drawn by this code
@@ -357,7 +360,7 @@ class Helpers:
 # BUILT-IN 29 | Every review copy shows the film time and shot in a corner. | test: none named
 # BUILT-IN 66 | A render that fails or is stopped leaves no old file standing in for it. | test: none named
 def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, write_wav, set_ss, crf=20,
-           reuse=False, redo=(), preset='slow', span=None, stamp=None, lock=None, look=None):
+           reuse=False, redo=(), preset='slow', span=None, stamp=None, lock=None, look=None, of=None):
     """picture(t) -> image without captions or title; overlay(img, t) -> img with them; shot_of(t) -> shot name;
     sound() -> the mixed soundtrack array; write_wav(path, mix). The cache ($FILM_CACHE or ~/.cache/filmcache) is
     only trusted when reuse=True: it cannot know what code changed, so name the shots that did (redo).
@@ -369,7 +372,10 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     look (rule S7): the house look on every drawing (None = HOUSE_LOOK); False only for a tool's own demo, never a film. A film at 12 fps
     comes out at 24 fps, every drawing held 2 frames (FILE_FPS)."""
     look = HOUSE_LOOK if look is None else look
-    main = sys.modules.get('__main__')
+    # of: the film's own module (film_plan gives it). The program that was started is only a guess: a helper script started Christmas Preach's posted final (27 Dec), had no plan, and the film was drawn in the old clean line
+    main = of or sys.modules.get('__main__')
+    rough = main.FROM_PLAN.D.get('look') != 'smooth' if hasattr(main, 'FROM_PLAN') else not str(name).startswith(SMOOTH_FILMS)
+    print('look: ' + ('the house look (rough paper)' if rough else 'the old clean line'), flush=True)
     film = one_copy(main)                         # Vetoed lessons fix 3: `import FILM` mid-frame finds this copy
     held = os.path.splitext(out)[0] + '.held.mp4'  # chat 30 (Sam's Y, 15 Nov): a stopped render's video, kept aside
     for f in (out, held):                         # rule 66 (Sam, 3 Nov): never an old file standing in for a new render:
@@ -398,7 +404,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
     import quickrender as Q
     review = Q.review(size, ss)
-    code = {i: c + (f' people {Q.FINE}' if review else '') for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others
+    code = {i: c + (f' people {Q.FINE}' if review else '') + (' rough' if rough else '') for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others
     # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
     # onwards"): the cache remembers the film's new-film drawing switches (people.KIT_SWITCHES: the grown hairline and
     # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
@@ -453,7 +459,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         stamp = False
     _JOB.update(prints=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
                 shot_of=shot_of, stamp=stamp, look=look, film=main, review=review,
-                rough=hasattr(main, 'FROM_PLAN') and main.FROM_PLAN.D.get('look') != 'smooth')
+                rough=rough)
     fine, t_start = Q.people(True) if review else None, time.time()
     fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
     if review and not span and not redo and fresh and (old_sw == switches or old_sw is None):
@@ -498,6 +504,11 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         raise
     os.remove(wav)
     t_drawn = time.time()
+    if getattr(main, 'PRACTICE', False):           # a practice clip is sent as made: no checks, nothing kept (Sam; practice.py)
+        if review:
+            Q.put_back(fine)
+        print(f'done: {out} ({os.path.getsize(out) / 1e6:.2f} MB)', flush=True)
+        return
     try:                                          # rule 99 (Sam, 5 Dec): every clip clipping-checked before it is sent
         import clipstamp
         if review:

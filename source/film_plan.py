@@ -9,7 +9,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rustic.py), which every new film has
-    pace: 1.2                                         how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch), only for a film Sam has HEARD at that speed with his own voice. Left out: our standard, 1.1 (Sam, 27 Dec, on 1.43 with his voice in: "My voice is moving too fast and it loses the character. Return our standard to 1.1")
+    pace: 1.1                                         how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Left out: our standard, 1.2 (subtitles.SPEED; Sam, 27 Dec). Any other speed only for a film Sam has HEARD at it with his own voice: 1.43, picked on a silent copy, "loses the character"
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -170,7 +170,7 @@ def parse(text):
             D['look'] = val
         elif head == 'pace':
             if not re.fullmatch(NUM, val) or not 1 <= float(val) <= 2:
-                raise bad('`pace: 1.2` (1 to 2 times faster than drawn), or no pace line (1.1)')
+                raise bad('`pace: 1.1` (1 to 2 times faster than drawn), or no pace line (our standard: subtitles.SPEED)')
             D['pace'] = float(val)
         elif head == 'hook':
             words, *opt = split(val, r'\s\|\s')
@@ -1812,6 +1812,9 @@ def film(g, name):
     import subtitles as SUB
     B.SMOOTH[0] = True           # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"); set by a film, not by reading this file
     F = Film(name)
+    if F.D['look'] == 'smooth' and name.replace('_', '-') not in ('commons', 'patriots-2-new'):          # Sam, 27 Dec: Christmas Preach's look is the house style in every clip; only the two films he had seen without it keep theirs
+        print('DONE FOR YOU: `look: smooth` is only for the two films shown to Sam before 26 Dec: this one has the house look')
+        F.D['look'] = 'rough'
     rustic.ON[0] = F.D['look'] != 'smooth'                          # the film's own setting: the rough paper look, unless its plan says otherwise
     one = lru_cache(4)(lambda t: F.state(t))
     more = lambda t: list(g['extra'](t)) if g.get('extra') else []                                # noqa: E731
@@ -2015,7 +2018,7 @@ def main(g, a=None):
         g['FROM_PLAN'].rendering = '--span' not in a
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
                  write_wav=MA.write_wav, set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
-                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None)
+                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None, stamp=False if '--nostamp' in a else None, of=sys.modules[g['__name__']])
         if small and '--span' not in a:                             # the animatic is done: what a stranger sees in it, beside what the plan meant (stranger.py); nothing waits for it
             import stranger
             stranger.pack(name, a[1])
