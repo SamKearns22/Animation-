@@ -182,12 +182,13 @@ def _changed(a, b):
     return cv2.bitwise_not(cv2.inRange(d, (0, 0, 0), (0, 0, 0)))
 
 
-def person(S, G, bare):
-    """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to."""
+def person(S, G, bare, painted=None):
+    """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to.
+    painted: the dots they really painted (255), when their own colour is already on the sheet: blocks_flat.person."""
     RAN[0] += 1
     ss, page = S.ss, getattr(S, 'page', PAGE[0])
     px, step = 1. / (ss * page), max(1, int(round(page)))                 # a finished dot; and the wobble is worked out at every second one
-    mask = _changed(S.im, bare)
+    mask = _changed(S.im, bare) if painted is None else painted
     x, y, w, h = cv2.boundingRect(mask)
     if not w or not S.lab.any():
         return

@@ -410,6 +410,7 @@ class Sheet:
         self.im = np.full((self.H, self.W, 3), bg, np.uint8) if not isinstance(bg, np.ndarray) else cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
         self.lw = max(line * PEN * self.px, .8 * ss)                    # never so fine that it breaks up when people are small
 
+    alone = None                                                        # person(): the dots painted, whatever their colour, while a trial drawing is made
     lab = None                                                          # follow(): which part of a person painted each finished dot (flatsolid.py)
 
     def follow(self):
@@ -432,6 +433,10 @@ class Sheet:
             self.names.append(name)
         self.lab[ch] = self.names.index(name) + 1
         self._was[ch] = now[ch]
+        if self.alone is not None:                                  # person(): each part on a clean sheet, so a black sleeve on a black coat is still a sleeve
+            self.alone |= rustic._changed(self.im, np.full_like(self.im, NOBODY))
+            self.im[:] = NOBODY
+            self._was[:] = NOBODY
 
     def pt(self, p):
         p = np.asarray(p, float)
@@ -2203,6 +2208,9 @@ def _person_on(S, G):
             c.side_done(S, G)
 
 
+NOBODY = (3, 251, 7)              # a colour no person or thing has
+
+
 def person(S, G):
     """One person drawn on the sheet, with the rough paper look's own line when the film has it (rustic.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
     if not rustic.ON[0]:
@@ -2211,8 +2219,21 @@ def person(S, G):
     if own:
         S.follow()
         S.own = True                                                # (nobody asked for the parts: the clipping checks' side door stays open)
+    painted = None
+    if getattr(S, 'again', False):                                  # an arm laid over a thing they stand behind: their own sleeve is under it already, so its colour cannot tell what is painted now
+        was, lab, names = S._was, S.lab, S.names                    # (a scrap of paper showed through the Prime Minister's sleeve, a tree light beside the King's: 27 Dec). So: once alone on a colour nobody wears, for its shape
+        S.im[:] = NOBODY
+        S.follow()
+        S.alone = np.zeros(S.im.shape[:2], np.uint8)
+        _whole(S, G)
+        painted, parts = S.alone | rustic._changed(S.im, np.full_like(S.im, NOBODY)), (S.lab, S.names)
+        S.alone = None
+        S.im[:] = bare
+        S._was, S.lab, S.names = was, lab, names
     out = _whole(S, G)
-    rustic.person(S, G, bare)
+    if painted is not None:
+        S.lab, S.names = parts                                      # which part each dot is, told from the same clean drawing
+    rustic.person(S, G, bare, painted)
     if own:
         S.lab, S.own = None, False
     return out

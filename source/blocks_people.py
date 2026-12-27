@@ -448,6 +448,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         S.im[:] = bg
         S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
         S.page = SS
+        S.again = bool(only)
         if shadow and not clear:
             FL.shadow(S, G)
         if first:
