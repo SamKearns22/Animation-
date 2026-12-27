@@ -1812,8 +1812,8 @@ def film(g, name):
     import subtitles as SUB
     B.SMOOTH[0] = True           # lines and shading that never pop in and out (Sam, 23 Dec: "this happens a lot in the films"); set by a film, not by reading this file
     F = Film(name)
-    if F.D['look'] == 'smooth' and name.replace('_', '-') not in ('commons', 'patriots-2-new'):          # Sam, 27 Dec: Christmas Preach's look is the house style in every clip; only the two films he had seen without it keep theirs
-        print('DONE FOR YOU: `look: smooth` is only for the two films shown to Sam before 26 Dec: this one has the house look')
+    if F.D['look'] == 'smooth' and name.replace('_', '-') != 'patriots-2-new':          # Sam, 27 Dec: Christmas Preach's look is the house style in every clip; only Patriots 2, which he had seen without it, keeps its own (Commons redrawn in the house look at his word, 27 Dec)
+        print('DONE FOR YOU: `look: smooth` is only for Patriots 2, shown to Sam before 26 Dec: this one has the house look')
         F.D['look'] = 'rough'
     rustic.ON[0] = F.D['look'] != 'smooth'                          # the film's own setting: the rough paper look, unless its plan says otherwise
     one = lru_cache(4)(lambda t: F.state(t))

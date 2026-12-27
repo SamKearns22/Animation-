@@ -1,5 +1,5 @@
 """MAP  rustic: the rough paper look, built in (Sam, 26 Dec: "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too"; passed on the clip animations/rustic-look-moving.mp4).
-Every new film has it with nothing to write. A film that keeps the clean line says `look: smooth` at the top of its plan (Christmas Preach). A film made before the plan files is always smooth (film_engine).
+Every new film has it with nothing to write. `look: smooth` in a plan is only for Patriots 2 (Sam, 27 Dec: the rough look is the house style). A film made before the plan files is always smooth (film_engine).
 
   ON[0] .................. the one setting. film_plan.film sets it from the plan; read it when drawing, never when a file is loaded
   noise, field, levels ... the wobble: a fixed lattice of numbers read in a thing's OWN place and size, so an edge never crawls: levels() is for something that grows or shrinks (a zoom, a walk to us)

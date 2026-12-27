@@ -424,7 +424,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         for i in range(first, n):                 # stamp names the whole code, so any edit made every frame stale and a 2-shot
             if shot_of(i / fps) not in redo:      # fix redrew the film (45 min). The caller names what changed; the rest keep
                 base = os.path.join(cache, f'{i:04d}')   # their drawing (stamped again with this code).
-                if os.path.exists(base + '.png') and os.path.exists(base + '.code'):
+                if os.path.exists(base + '.png') and os.path.exists(base + '.code') and open(base + '.code').read().endswith(' rough') == rough:      # never a drawing in the other look (27 Dec)
                     with open(base + '.code', 'w') as fh:
                         fh.write(code[i])
     lost = set()                                  # --redo-frames 340,341: just those frames drawn again (a faulty frame)
