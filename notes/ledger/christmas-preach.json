@@ -7916,6 +7916,434 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-27",
+   "chat": "f2bad419",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.52,
+   "src": "estimate",
+   "sid": "session_01J1JB7Ym12jnKKgNBLriSUM",
+   "effort": "xhigh",
+   "steps": 30,
+   "hist_k": 133,
+   "kinds": {
+    "film-file search": 4.6,
+    "tool search": 26.8,
+    "whole-file .py read": 0.9,
+    "renders": 1.6,
+    "pictures": 9.0,
+    "reading chat records": 3.6,
+    "running checks and tools": 1.2,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 0.8,
+    "reading kit code": 0.2,
+    "Claude's words (thinking and writing)": 33.0,
+    "start-up reading": 14.9,
+    "messages and reminders": 2.5
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 28,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 9,
+    "other": 10
+   },
+   "split": {
+    "usd": 1.8932,
+    "total": 1.8932,
+    "floor_k": 33,
+    "blocks": {
+     "new writes": 42.3,
+     "Claude's words": 23.3,
+     "carried history": 18.4,
+     "start-up floor": 16.0
+    },
+    "origins": {
+     "Claude's words": 35.4,
+     "result: tool search": 26.3,
+     "start-up floor": 16.0,
+     "result: pictures": 7.2,
+     "result: other": 6.6,
+     "result: film-file search": 4.8,
+     "messages and reminders": 2.7,
+     "result: renders": 0.8,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 16.0,
+     "reading notes": 14.6,
+     "writing code": 13.3,
+     "commands": 11.7,
+     "renders": 8.2,
+     "thinking": 7.7,
+     "looking at pictures": 7.2,
+     "reading kit code": 4.7,
+     "reading chat records": 4.5,
+     "running checks and tools": 3.9,
+     "messages to Sam": 1.6,
+     "git and saving": 1.4,
+     "background-job notices": 1.2,
+     "writing notes": 1.1,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "the app's notices and reminders": 0.7,
+     "tool lookups": 0.2,
+     "reading guides": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 33,
+    "work_step": 5,
+    "work_pct": 0.13,
+    "reads": [
+     [
+      "notes/christmas-preach.md",
+      6.6,
+      0.087
+     ],
+     [
+      "source/shadowtest.py",
+      2.1,
+      0.0266
+     ],
+     [
+      "notes/ledger/sam/nblrisum.md",
+      0.9,
+      0.0114
+     ],
+     [
+      "notes/ledger/sam/cqsgrzht.md",
+      0.9,
+      0.0114
+     ],
+     [
+      "notes/rustic-look-job.md",
+      0.9,
+      0.0114
+     ]
+    ],
+    "base_pct": 10.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "other": 14,
+     "film notes": 4,
+     "shared:shadowtest.py": 1,
+     "shared:film_plan.py": 1,
+     "shared:finish.py": 2,
+     "shared:house_look.py": 2,
+     "shared:limits.py": 3,
+     "guides": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status -sb | head; git log --format='%h %ad %an %s' --date=short -15; ls; ls",
+      "",
+      2110
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "shadow[^.]{0,60}flicker|flicker[^.]{0,60}shadow",
+      "",
+      986
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/ledger/sam/nblrisum.md notes/ledger/sam/cqsgrzht.md notes/rustic-look-job.",
+      "cat notes/ledger/sam/nblrisum.md; echo ------; cat notes/ledger/sam/cqsgrzht.md;",
+      "",
+      13651
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md",
+      "sed -n 1,60p notes/christmas-preach.md | cut -c1-900; echo ....; sed -n 100,140p",
+      "",
+      22904
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "Sam's message saved",
+      "",
+      4905
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/ledger/sam",
+      "^(===|\\+)",
+      "",
+      4192
+     ],
+     [
+      10,
+      "other",
+      "shared:shadowtest.py",
+      "source/shadowtest.py source/christmas* story/christmas*",
+      "git merge -q --ff-only FETCH_HEAD; git status -sb | head -3; git show f8fd05e | ",
+      "",
+      8313
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/film_plan.py source/film_engine.py source/christmas_preach*.py story/chri",
+      "argv|add_argument|usage|T0|'clip'|\\",
+      "",
+      15676
+     ],
+     [
+      12,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py",
+      "shot|error|Trace",
+      "",
+      6439
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "/root/.claude/projects/-home-user-Animation-/f2bad419-60d3-5df4-9819-8905ae62bdc",
+      "python3 source/(christmas_preach|finish)\\.py[^\\",
+      "",
+      1133
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/data source/christmas_preach.py source/data/christmas-preach-queue-clean.",
+      "mkdir -p source/data /tmp/q && (nohup python3 source/christmas_preach.py final s",
+      "",
+      1045
+     ],
+     [
+      17,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "1\\.1\\b|atempo|setpts",
+      "",
+      901
+     ],
+     [
+      18,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "mkdir -p /tmp/q/old && cd ~/.cache/filmcache/christmas_preach-540x960-ss1 && for",
+      "",
+      2612
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "/home/user/Animation-/story/christmas_preach-plan.txt",
+      "K the King\\|K at\\|K: at.*",
+      "",
+      503
+     ],
+     [
+      21,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/film_engine.py source/rustic.py",
+      "^def |^    def ",
+      "",
+      1223
+     ],
+     [
+      24,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/quickrender.py",
+      "def look",
+      "",
+      5287
+     ],
+     [
+      25,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg /tmp/q/one.pn",
+      "",
+      28
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/q/measure.py <<'E' \"\"\"Shadows that blink on the King's face in the qu",
+      "",
+      100
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "cd /tmp/q && time python3 measure.py 177 201 540 && cat > count.py <<'E' import ",
+      "",
+      374
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cd /tmp/q && cat > all.py <<'E' import sys, numpy as np from scipy import ndimag",
+      "",
+      738
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "christmas_preach.py final",
+      "",
+      651
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/christmas-preach-queue*",
+      "cd /tmp/q && tail -n 5 render.log | cut -c1-300; ls -la /home/user/Animation-/so",
+      "",
+      1347
+     ],
+     [
+      39,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "cd /tmp/q && cat > spots2.py <<'E' import sys, numpy as np from scipy import ndi",
+      "",
+      830
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "measure.py 177",
+      "",
+      1105
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "source/data/christmas-preach-queue-clean.mp4",
+      "ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,nb_fr",
+      "",
+      353
+     ],
+     [
+      43,
+      "other",
+      "guides",
+      "/home/user/Animation-/guides/job-packs.md",
+      "return i",
+      "",
+      1533
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md notes/rustic-look-job.md",
+      "christmas_preach.py final",
+      "",
+      95
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "cd /tmp/q && timeout 110 bash -c 'until [ -s face1080.npz ] && ! pgrep -f measur",
+      "",
+      1040
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "source/data/world/christmas_preach* source/data/christmas-preach-queue*",
+      "THROUGH|SEEN|OWN|clip|goes|inside|behind",
+      "",
+      4813
+     ],
+     [
+      49,
+      "other",
+      "film notes",
+      "source/data/christmas-preach-queue-clean.mp4 source/data/christmas-preach-queue-",
+      "cp source/data/christmas-preach-queue-clean.mp4 animations/christmas-preach-queu",
+      "",
+      3807
+     ],
+     [
+      52,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "python3 /home/user/Animation-/.claude/hooks/limits.py sheet /tmp/claude-limits/s",
+      "",
+      28
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "source/data/beside/christmas-preach source/data/christmas-preach-queue-clean.mp4",
+      "git add notes animations/christmas-preach-queue-clip.mp4* animations/christmas-p",
+      "",
+      599
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {}
