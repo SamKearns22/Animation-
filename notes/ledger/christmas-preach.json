@@ -7922,86 +7922,86 @@
    "chat": "f2bad419",
    "stage": "auto",
    "round": null,
-   "notes": 5,
+   "notes": 7,
    "repeats": [],
    "model": "opus",
-   "cost": 2.81,
+   "cost": 3.33,
    "src": "estimate",
    "sid": "session_01J1JB7Ym12jnKKgNBLriSUM",
    "effort": "xhigh",
-   "steps": 120,
-   "hist_k": 85,
+   "steps": 147,
+   "hist_k": 165,
    "kinds": {
-    "film-file search": 5.1,
-    "tool search": 22.1,
-    "whole-file .py read": 0.2,
-    "page.py": 0.6,
-    "routine": 0.6,
-    "renders": 2.5,
-    "pictures": 9.2,
-    "reading chat records": 3.2,
-    "running checks and tools": 0.5,
-    "small shell commands (listing, moving, copying)": 0.7,
-    "tool lookups": 0.1,
+    "film-file search": 5.4,
+    "tool search": 21.6,
+    "whole-file .py read": 0.1,
+    "page.py": 0.5,
+    "routine": 0.5,
+    "renders": 3.9,
+    "pictures": 8.4,
+    "reading chat records": 2.7,
+    "running checks and tools": 0.7,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "tool lookups": 0.2,
     "app tools (chats, files sent)": 0.8,
-    "reading kit code": 0.1,
-    "Claude's words (thinking and writing)": 36.8,
-    "start-up reading": 13.4,
-    "messages and reminders": 4.4
+    "reading notes": 0.2,
+    "Claude's words (thinking and writing)": 36.7,
+    "start-up reading": 13.9,
+    "messages and reminders": 3.8
    },
    "calls": {
-    "film-file search": 14,
-    "tool search": 90,
+    "film-file search": 21,
+    "tool search": 106,
     "whole-file .py read": 2,
     "page.py": 2,
     "routine": 3,
-    "renders": 14,
-    "pictures": 29,
-    "other": 32
+    "renders": 18,
+    "pictures": 32,
+    "other": 37
    },
    "split": {
-    "usd": 10.2775,
-    "total": 10.2775,
+    "usd": 12.198,
+    "total": 12.198,
     "floor_k": 33,
     "blocks": {
-     "carried history": 41.5,
-     "new writes": 26.4,
-     "Claude's words": 18.9,
-     "start-up floor": 13.2
+     "carried history": 37.2,
+     "new writes": 27.5,
+     "Claude's words": 20.8,
+     "start-up floor": 14.5
     },
     "origins": {
-     "Claude's words": 36.3,
-     "result: tool search": 24.7,
-     "start-up floor": 13.2,
-     "result: pictures": 9.6,
-     "result: other": 5.7,
-     "result: film-file search": 4.8,
-     "messages and reminders": 4.3,
-     "result: renders": 0.9,
-     "result: page.py": 0.4,
+     "Claude's words": 38.2,
+     "result: tool search": 22.9,
+     "start-up floor": 14.5,
+     "result: pictures": 8.5,
+     "result: other": 5.1,
+     "result: film-file search": 4.9,
+     "messages and reminders": 4.0,
+     "result: renders": 1.4,
+     "result: page.py": 0.3,
      "result: routine": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 13.2,
-     "commands": 10.2,
-     "thinking": 9.8,
-     "looking at pictures": 9.6,
-     "writing code": 9.5,
-     "reading notes": 9.4,
-     "reading kit code": 7.8,
-     "reading chat records": 6.8,
-     "renders": 4.8,
-     "writing notes": 4.7,
-     "running checks and tools": 4.1,
-     "messages to Sam": 2.0,
+     "start-up reading (rules, tools, first files)": 14.5,
+     "thinking": 11.2,
+     "writing code": 10.2,
+     "commands": 9.9,
+     "looking at pictures": 8.5,
+     "reading notes": 8.5,
+     "reading kit code": 7.0,
+     "reading chat records": 5.7,
+     "renders": 5.1,
+     "writing notes": 5.0,
+     "running checks and tools": 4.2,
+     "messages to Sam": 1.9,
      "the app's notices and reminders": 1.7,
-     "our hooks (start-up, checks after each step)": 1.4,
-     "background-job notices": 1.2,
-     "small shell commands (listing, moving, copying)": 1.2,
-     "reading film code": 0.9,
-     "git and saving": 0.6,
-     "start-up and handover tools": 0.5,
-     "reading guides": 0.3,
+     "reading film code": 1.3,
+     "our hooks (start-up, checks after each step)": 1.2,
+     "background-job notices": 1.1,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "reading guides": 0.7,
+     "git and saving": 0.5,
+     "start-up and handover tools": 0.4,
      "app tools (chats, files sent)": 0.2,
      "tool lookups": 0.1
     },
@@ -8038,18 +8038,18 @@
       0.0259
      ]
     ],
-    "base_pct": 7.8
+    "base_pct": 8.1
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 14
+     "no show": 21
     },
     "other": {
-     "other": 35,
-     "film notes": 9,
+     "other": 37,
+     "film notes": 11,
      "shared:shadowtest.py": 1,
-     "shared:film_plan.py": 8,
+     "shared:film_plan.py": 15,
      "shared:finish.py": 5,
      "shared:house_look.py": 2,
      "shared:limits.py": 4,
@@ -8057,11 +8057,14 @@
      "shared:cards.py": 4,
      "shared:places_furniture.py": 1,
      "shared:rustic.py": 2,
-     "shared:subtitles.py": 6,
+     "shared:subtitles.py": 7,
      "shared:handover.py": 3,
      "shared:blocks_poses.py": 6,
      "shared:blocks_flat.py": 1,
-     "shared:physical.py": 1
+     "shared:physical.py": 1,
+     "shared:words.py": 2,
+     "shared:playing.py": 1,
+     "shared:blocks_face.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -9001,10 +9004,217 @@
       "Checks",
       "",
       265
+     ],
+     [
+      186,
+      "other",
+      "other",
+      "",
+      "git log origin/claude/fervent-curie-10vv42..HEAD --oneline | head -4; timeout 60",
+      "",
+      331
+     ],
+     [
+      187,
+      "other",
+      "shared:film_plan.py",
+      "/root/.claude/uploads/f2bad419-60d3-5df4-9819-8905ae62bdc5/*-K*.m4a source/film_",
+      "recording|takes|\\.m4a|whisper|transcri|listen",
+      "",
+      2329
+     ],
+     [
+      188,
+      "other",
+      "other",
+      "source/audio",
+      "python3 -c \" import importlib for m in ('whisper','faster_whisper','vosk','pocke",
+      "",
+      698
+     ],
+     [
+      189,
+      "other",
+      "shared:words.py",
+      "source/words.py source/takes.py source/listening.py guides/film-quality-rules.md",
+      "bleep",
+      "",
+      8222
+     ],
+     [
+      190,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py guides/job-packs.md notes/christmas-preach*.md",
+      "voice\\|recording",
+      "",
+      8154
+     ],
+     [
+      191,
+      "other",
+      "shared:words.py",
+      "/root/.claude/uploads/f2bad419-60d3-5df4-9819-8905ae62bdc5/*-K source/words.py",
+      "mkdir -p /tmp/q/v && cd /tmp/q/v && for i in 1 2 3 4 5 6 7; do cp /root/.claude/",
+      "",
+      858
+     ],
+     [
+      194,
+      "film",
+      "before show",
+      "source/christmas_preach.py source/film_plan.py source/swearcheck.py source/audio",
+      "when(\\|line 5\\|nerd\\|tried\\|idiot",
+      "",
+      5869
+     ],
+     [
+      195,
+      "film",
+      "before show",
+      "source/audio/ source/swearcheck.py source/dumbsday_v2.py source/christmas_preach",
+      "words\\[\\|W\\.\\|when(",
+      "",
+      5514
+     ],
+     [
+      200,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/swearcheck.py",
+      "cat > /tmp/q/pat.py <<'E' import sys; sys.path.insert(0,'/home/user/Animation-/s",
+      "",
+      1302
+     ],
+     [
+      201,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py notes/christmas-preach.md notes/christmas-preach-beats.md no",
+      "\\bsounds?\\b",
+      "",
+      5171
+     ],
+     [
+      202,
+      "other",
+      "shared:playing.py",
+      "source/playing.py source/subtitles.py",
+      "^def words",
+      "",
+      7237
+     ],
+     [
+      203,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py source/*.py source/kittests.py",
+      "\\.fit(\\|fit(out",
+      "",
+      3027
+     ],
+     [
+      205,
+      "film",
+      "before show",
+      "source/christmas_preach.py source/data/christmas-preach-clean.mp4 notes/christma",
+      "6\\b.*shout\\|Shot 6\\|shot 6",
+      "",
+      709
+     ],
+     [
+      208,
+      "film",
+      "before show",
+      "source/christmas_preach.py",
+      "christmas-preach-clean.mp4 --small",
+      "",
+      65
+     ],
+     [
+      210,
+      "film",
+      "before show",
+      "source/blocks_looks.py source/film_plan.py source/blocks_face.py source/blocks_f",
+      "^CANNOT",
+      "",
+      1678
+     ],
+     [
+      211,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/film_plan.py",
+      "shout",
+      "",
+      4367
+     ],
+     [
+      212,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "'voice'\\|\\",
+      "",
+      847
+     ],
+     [
+      213,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1018,1066p source/film_plan.py | cut -c1-260; tail -2 /tmp/q/full3.log | ",
+      "",
+      4061
+     ],
+     [
+      214,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/actingset.py",
+      "def feeling",
+      "",
+      3548
+     ],
+     [
+      215,
+      "film",
+      "before show",
+      "source/film_plan.py source/christmas_preach.py",
+      "clean.mp4 --small",
+      "",
+      367
+     ],
+     [
+      217,
+      "film",
+      "before show",
+      "source/christmas_preach.py source/data/christmas-preach-clean.mp4",
+      "git add -A && git commit -q -m \"A shout shuts when the words are over (film_plan",
+      "",
+      31
+     ],
+     [
+      219,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md source/audio/christmas-preach-1 notes/patriots-2-new.m",
+      "python3 - <<'E' import re p='notes/christmas-preach.md'; s=open(p).read() a=\"| -",
+      "",
+      618
+     ],
+     [
+      220,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md",
+      "^frame|PROGRESS|what changed",
+      "",
+      2
      ]
     ]
    },
-   "notes_auto": 5
+   "notes_auto": 7
   }
  ],
  "checks": {}
