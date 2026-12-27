@@ -9,7 +9,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
     look: smooth                                      the clean even line of the films before 26 Dec. Left out: the rough paper look (rustic.py), which every new film has
-    pace: 1.43                                        how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Every new film has it from the template (Sam, 27 Dec: "Y for now. We can always change it back"). Left out: 1.1, as films before that day
+    pace: 1.2                                         how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch), only for a film Sam has HEARD at that speed with his own voice. Left out: our standard, 1.1 (Sam, 27 Dec, on 1.43 with his voice in: "My voice is moving too fast and it loses the character. Return our standard to 1.1")
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
@@ -170,7 +170,7 @@ def parse(text):
             D['look'] = val
         elif head == 'pace':
             if not re.fullmatch(NUM, val) or not 1 <= float(val) <= 2:
-                raise bad('`pace: 1.43` (1 to 2 times faster than drawn), or no pace line (1.1)')
+                raise bad('`pace: 1.2` (1 to 2 times faster than drawn), or no pace line (1.1)')
             D['pace'] = float(val)
         elif head == 'hook':
             words, *opt = split(val, r'\s\|\s')

@@ -1,8 +1,6 @@
 # The film template's shot plan. Copy the three template files (python3 source/film_plan.py new NAME) and write the film here: this, the people file and the places
 # file ARE the film. Every word it knows is at the top of source/film_plan.py; `python3 source/film_plan.py faults NAME` says, by line number, what cannot be drawn.
 
-# every new short film plays 1.3 times faster than our old 1.1 (Sam, 27 Dec: "1.3 definitely better for short video content", "Y for now. We can always change it back"). To change it back: take this line out here
-pace: 1.43
 hook: Hook Text here | y 880, tilt -7
 
 line 1 A: This is a template line. | at 0.3, takes 2.1
