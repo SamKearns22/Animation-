@@ -231,7 +231,8 @@
   "22.50-22.75 s: solid room THROUGH: C forearmL into the counter's level panel at 0.96 m by 2 cm (worst at 22.50 s)",
   "22.75-23.00 s: solid room THROUGH: P forearmL into R's body by 12 cm (worst at 23.00 s)",
   "22.75-23.00 s: solid room THROUGH: P handL into R's body by 13 cm (worst at 23.00 s)",
-  "23.00-23.00 s: solid room THROUGH: P armL into R's body by 6 cm (worst at 23.00 s)"
+  "23.00-23.00 s: solid room THROUGH: P armL into R's body by 6 cm (worst at 23.00 s)",
+  "46.50-49.50 s: solid room SEEN: K handR shows though the glass case's level panel at 0.92 m stands between it and the camera"
  ],
  "untested": [
   "clipcheck: COULD NOT TEST (shot 5): 3 flat people (F, G, H) drawn without blocks_people.draw, so nobody checked their own arms, or which of their parts is in front: look at them by eye, or draw them with blocks_people.draw"
@@ -241,6 +242,6 @@
   "SEEN: RAN on 215 frames of 215",
   "OWN: RAN on 215 frames of 215"
  ],
- "sha1": "055443bfb36e54c05beaf34d834c5d3b2cbf53a6",
+ "sha1": "3537a931befe007c7bd8849d5794e4245b9a7dcd",
  "made_from": "christmas-preach-clean.mp4"
 }
