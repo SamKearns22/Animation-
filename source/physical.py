@@ -375,6 +375,8 @@ def readable(F):
             try:
                 p.fresh().draw(B.canvas(), cam, 0.)
                 for text, tall, (x, y) in setparts.LETTERS[0]:
+                    if text[:1] == '#':                                                # a whole card, not words
+                        continue
                     if 0 < x < 1080 * B.SS and 0 < y < 1920 * B.SS and text.strip() and tall / B.SS < READ:
                         small[text] = tall / B.SS
             finally:

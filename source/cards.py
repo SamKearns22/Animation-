@@ -369,6 +369,22 @@ def cover(px=1200, turned=False, pull=True):
     return _s(o)
 
 
+HIS18 = ('rayquaza', 'mudkip', 'mewtwo', 'espeon', 'mew', 'charizard', 'umbreon', 'illustrator', 'raichu',                     # the open binder's left page, top left first ...
+         'magikarp', 'kangaskhan', 'psyduck', 'gyarados', 'chansey', 'lugia', 'gengar', 'venusaur', 'blastoise')             # ... and its right. Sam's own choice and order, 27 Dec. Never an Arceus
+_ATLAS = []
+
+
+def picture(name):
+    """One of the King's 18 finished cards, RGBA, 240 x 330 (references/props/royal-library-cards/his-18-cards.png: six to a row)."""
+    if not _ATLAS:
+        import os
+        import numpy as np
+        from PIL import Image
+        _ATLAS.append(np.asarray(Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'references', 'props', 'royal-library-cards', 'his-18-cards.png')).convert('RGBA')))
+    i = HIS18.index(name)
+    return _ATLAS[0][(i // 6) * 330:(i // 6 + 1) * 330, (i % 6) * 240:(i % 6 + 1) * 240]
+
+
 def pocketful(first):
     """Which nine cards are on a page: rare ones among quiet ones, no two neighbours alike (nor across the spine)."""
     P = {0: ('n0', 'blastoise', 'n1', 'n2', 'n3', 'charizard', 'pikachu', 'n4', 'n5'), 1: ('n9', 'kangaskhan', 'n6', 'n11', 'n8', 'n7', 'n0', 'n10', 'n2'),
@@ -376,19 +392,24 @@ def pocketful(first):
     return P[first % 4]
 
 
-def page(px=1200, first=0):
+def page(px=1200, first=0, his=False):
+    """One page of nine. his: the King's 18 finished cards, laid in as pictures (pages 0 and 1; only on a set piece: `lay` with its img)."""
     W, H = PAGE
     o = [(rect(0, W, 0, H, .003), (46, 48, 56), .9)]
     pw, ph = W / 3, H / 3
     for i, c in enumerate(pocketful(first)):
         x, y = (i % 3) * pw, (2 - i // 3) * ph
+        if his and first < 2:
+            x0, y0 = x + (pw - CARD[0]) / 2, y + (ph - CARD[1]) / 2 - .002
+            o.append(([(x0, y0), (x0 + CARD[0], y0), (x0 + CARD[0], y0 + CARD[1]), (x0, y0 + CARD[1])], ('picture', HIS18[first * 9 + i]), 0))
+            continue
         o += _put(face(c, px), x + (pw - CARD[0]) / 2, y + (ph - CARD[1]) / 2 - .002, 1.)
     for i in (1, 2):
         o += [([(i * pw, .002), (i * pw, H - .002)], (112, 116, 128), .7, True), ([(.002, i * ph), (W - .002, i * ph)], (112, 116, 128), .7, True)]
     return _s(o)
 
 
-def spread(px=1200, first=0):
+def spread(px=1200, first=0, his=False):
     """The binder lying open, seen square on: two leather covers, the zip round them, two pages of nine, the gold pull at the foot of the spine."""
     W, H = 2 * BINDER[0] + SPINE, BINDER[1]
     o = [(rect(0, W, 0, H, .012), LEATHER, 1), (rect(.015, W - .015, .012, H - .012, .007), (38, 34, 38), .7), (rect(BINDER[0], BINDER[0] + SPINE, .006, H - .006), LEATHER_D, .7)]
@@ -398,14 +419,40 @@ def spread(px=1200, first=0):
             if x < W - .024 and not BINDER[0] - .002 < x < BINDER[0] + SPINE + .002:
                 o += [(rect(x, x + .005, y, y + .0035), GOLD_D, 0) for y in (.0135, H - .0170)]
     y = (H - PAGE[1]) / 2
-    o = _s(o) + _put(page(px, first), BINDER[0] - PAGE[0] - .004, y, 1.) + _put(page(px, first + 1), BINDER[0] + SPINE + .004, y, 1.)
+    o = _s(o) + _put(page(px, first, his), BINDER[0] - PAGE[0] - .004, y, 1.) + _put(page(px, first + 1, his), BINDER[0] + SPINE + .004, y, 1.)
     x = BINDER[0] + SPINE / 2
     return o + _s([(rect(x - .003, x + .003, -.004, .010), GOLD_D, .7), (rect(x - .008, x + .008, -.036, -.003, .005), GOLD, .9), (ell(x, -.027, .003), LEATHER_D, .5)])
 
 
-def lay(F, at, items, k=1.):
-    """A list on a face of a set piece: at(s, t) as places_furniture.Fr.on gives it."""
+def _lay_picture(F, img, ring, name):
+    """A finished card laid in the pocket's own perspective (ring: bottom left, bottom right, top right, top left). Warped three times too big and shrunk, so its lines stay clean."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+    q = F.two_pts(ring)
+    if len(q) < 4:
+        return
+    dst, art = np.float32([F.p.cam.P(*c) for c in q]), picture(name)
+    x0, y0 = np.floor(dst.min(0)).astype(int) - 1
+    x1, y1 = np.ceil(dst.max(0)).astype(int) + 2
+    if x1 <= 0 or y1 <= 0 or x0 >= img.size[0] or y0 >= img.size[1]:
+        return
+    import setparts
+    if setparts.LETTERS[0] is not None:                                                # the card has its own rough line: the set's wobble leaves its picture and its name alone (rustic.small)
+        setparts.LETTERS[0].append(('#' + name, float(np.ptp(dst[:, 1])), tuple(float(v) for v in dst.mean(0))))
+    n, H, W = 3, *art.shape[:2]
+    M = cv2.getPerspectiveTransform(np.float32([[0, H], [W, H], [W, 0], [0, 0]]), (dst - np.float32([x0, y0])) * n)
+    u = cv2.warpPerspective(art, M, (int(x1 - x0) * n, int(y1 - y0) * n), flags=cv2.INTER_AREA)
+    u = Image.fromarray(cv2.resize(u, (int(x1 - x0), int(y1 - y0)), interpolation=cv2.INTER_AREA))
+    img.paste(u.convert(img.mode), (int(x0), int(y0)), u.getchannel('A'))
+
+
+def lay(F, at, items, k=1., img=None):
+    """A list on a face of a set piece: at(s, t) as places_furniture.Fr.on gives it. img: the page, when a card among them is a picture."""
     for pts, col, w, open_ in items:
+        if col and col[0] == 'picture':
+            _lay_picture(F, img, [at(*q) for q in pts], col[1])
+            continue
         if open_:
             F.line([at(*q) for q in pts], col, 1.1 * w * k)
         else:

@@ -82,3 +82,21 @@ people: C 2.05, M 2.84, W 3.03, K 3.27, P 3.47, Q 3.6, R 3.74
 ## view: shop queue (from behind the queue, the cashier facing us)
 camera: up 1.72, horizon 760, lens 1900, at 0.55 6.2, facing 180
 people: C 1.5, M 3.3, K 3.75, P 4.6, Q 5.3, R 6.1
+
+# place: library
+
+## plan (the Royal Library and the King's card collection; Sam, 27 Dec: as notes/royal-library-cards/charles-binder-full.jpg)
+ready: royal library
+without: the glass case; the chair by the window; the clock
+ebony case: at 0.2 0, depth 3.6, wide 1.9, deep 0.8, shows nothing, seed 2 (the glass case)
+card binder: at 0.2 0.93, depth 3.55, faces us, first 0 (the open binder)
+rare card: at -0.36 0.93, depth 3.62, card pikachu, cased 1, lies stands, turn 8 (the Pikachu card)
+rare card: at -0.21 0.93, depth 3.8, card charizard, cased 1, lies stands, turn 4 (the Charizard card)
+rare card: at 0.61 0.93, depth 3.8, card blastoise, cased 1, lies stands, turn -4 (the Blastoise card)
+rare card: at 0.76 0.93, depth 3.62, card kangaskhan, cased 1, lies stands, turn -8 (the Kangaskhan card)
+rare card: at 0.6 0.93, depth 3.38, card charizard, lies back (the card on its face)
+card binder: at -0.35 0.93, depth 6.2, faces us, lies shut (the shut binder)
+
+## view: library (down on the glass case, the King behind it)
+camera: up 1.95, horizon 330, lens 1500, at 0.2 2.0, facing 0
+people: K 4.25

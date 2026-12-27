@@ -11,7 +11,7 @@ Drawn from references/props/royal-library-cards/library-windsor-royal-library-ar
   bracket clock ...... the small arched clock that stands on a case
   miniatures panel ... an upright gilt board of round portraits (n)
   rare card .......... card cindermoth | tidebell | lampowl | goldhorn | mosshog, or charizard | blastoise | pikachu | kangaskhan | arceus; cased 1; lies face | back | stands      (cards.py draws them)
-  card binder ........ lies open | shut; page 0 to 1: a leaf turning; first: which two pages
+  card binder ........ lies open | shut; page 0 to 1: a leaf turning; first: which two pages (0: the King's own 18 finished cards, cards.HIS18)
 
 Lines and shapes: places_furniture.Fr. Nothing here has letters on it.
 """
@@ -432,7 +432,7 @@ def card_binder(p, img, cam, a, t):
         return
     W = 2 * C.BINDER[0] + C.SPINE
     F.box((-W / 2, W / 2, -H / 2, H / 2, 0, .022), C.LEATHER, DT, cut=0)
-    C.lay(F, lambda s, q: (s - W / 2, q - H / 2, .022), C.spread(px, first))
+    C.lay(F, lambda s, q: (s - W / 2, q - H / 2, .022), C.spread(px, first, his=not float(a['page'])), img=img)      # (a leaf on its way over still has the old mix on it)
     u = float(a['page'])
     if 0 < u < 1:                                                                     # one stiff leaf on the spine
         PW, PH = C.PAGE

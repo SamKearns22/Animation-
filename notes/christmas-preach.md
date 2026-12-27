@@ -45,6 +45,15 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 | the front of the house | set piece, drawn in places_estate.highgrove_front | highgrove front; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
 | shrub bed, 3 of them | set piece, drawn in places_estate.shrub_bed | shrub bed; 3.40 x 2.10 m (the shrubs on the left), 5.00 x 1.50 m (the shrubs on the right), 1.30 x 0.42 m (the low plant) | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
 | box ball pot, 2 of them | set piece, drawn in places_estate.box_ball_pot | box ball pot; 1x | photo references/christmas-preach/sam-3-king-drive-front-door.jpg; put in by film_plan | drawn |
+| oak bookcase, 8 of them | set piece, drawn in places_library.oak_bookcase | - | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| library gallery, 3 of them | set piece, drawn in places_library.library_gallery | - | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| the tall window | set piece, drawn in places_library.library_window | library window; 1x | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| the round portraits | set piece, drawn in places_library.miniatures_panel | miniatures panel; 1x | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| the red carpet | set piece, drawn in places_library.library_carpet | - | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| ebony case, 2 of them | set piece, drawn in places_library.ebony_case | ebony case; 1x | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| the chair by the left cases | set piece, drawn in places_library.library_chair | library chair; 1x | photo references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg; put in by film_plan | drawn |
+| card binder, 2 of them | set piece, drawn in places_library.card_binder | card binder; 1x | photo references/props/royal-library-cards/binder-open-two-pages-bleedingcool-a.jpg; put in by film_plan | drawn |
+| rare card, 5 of them | set piece, drawn in places_library.rare_card | rare card; 1x | photo references/props/royal-library-cards/card-charizard-1st-edition-1999-luxe.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
