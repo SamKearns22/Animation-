@@ -11,3 +11,6 @@ Just the shadow flicker and the new scene
 It's in Pokemon Card Job for Royal Archive chat
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-27T14:46:52
+Please have his arms crossed in frustration in the queue, and in the following shot his arm at his side until he points. He is in the 'sincere' pose for too long. Otherwise good.
+
