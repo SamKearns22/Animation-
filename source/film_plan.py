@@ -1191,6 +1191,25 @@ class Film:
         on = min((p for p, q, sh in self.track[w] if sh != 'rest' and p > end - 1e-6 and p < s['t1']), default=1e9)
         return 1. if on - end < .18 else 1. - smooth(min(1., (t - end) / .12)) if t < on else 1.
 
+    def leave_with_the_shot(self, fix):
+        """A subtitle whose words are over leaves at the cut, and the next comes up with the new shot, if its own words start there ("for my royal collection," hung over the cut back to the hall,
+        twice: 26 and 27 Dec)."""
+        import subtitles as SUB
+        for ln in self.lines:
+            hw = ln.get('words') or ln.get('guess')
+            if ln.get('_cut') or not hw:
+                continue
+            ln['_cut'], q, k = True, [list(p) for p in SUB.pieces(ln, fix)], 0
+            if sum(len(c.split()) for c, _ in q) != len(hw):
+                continue
+            for i, (c, at) in enumerate(q):
+                if i:
+                    for cut in (s['t0'] - ln['start'] for s in self.D['shots']):
+                        if hw[k - 1][1] - ln['start'] <= cut + .12 and hw[k][0] - ln['start'] - .3 <= cut < at:
+                            q[i][1] = cut
+                k += len(c.split())
+            ln['_pieces'] = [tuple(p) for p in q]
+
     def nod_size(self, s, mk, t):
         """Degrees of a nod that moves a face about 14 dots down the picture, whatever the framing: 4 in a chest shot, 11 with the knees in (measured). One size for all was too small to see in a wide shot and comic in a close one (Open Wounds
         notes 23.1 and 26: 7 dots read as no nod, 22 as a head-bob)."""
@@ -1807,6 +1826,10 @@ def film(g, name):
 
     def caption_at(t):
         import swearcheck
+        F.leave_with_the_shot(g['PIECE_FIX'])
+        c0 = F.shot(t)['t0'] if t < F.dur else 0.
+        if any(ln['end'] <= c0 + .02 and t < ln['end'] + .5 for ln in F.lines) and not any(ln['start'] - .05 <= t < ln['end'] for ln in F.lines):
+            return None                                                                     # his line ended before this shot began: its subtitle went with the shot it was said in
         return swearcheck.starred(SUB.caption_at(F.lines, t, g['PIECE_FIX']))
 
     def overlay(img, t):
