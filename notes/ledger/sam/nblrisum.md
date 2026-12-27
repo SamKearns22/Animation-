@@ -38,3 +38,6 @@ Apologies, could you make this a final render?
 Can I see the small version?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-27T16:13:41
+Okay. Sorry, we will need to try it at 1.2 and 1.1. My voice is moving too fast and it loses the character. Return our standard to 1.1
+
