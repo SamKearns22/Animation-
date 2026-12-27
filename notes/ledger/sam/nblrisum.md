@@ -14,3 +14,6 @@ It's in Pokemon Card Job for Royal Archive chat
 ### 2026-12-27T14:46:52
 Please have his arms crossed in frustration in the queue, and in the following shot his arm at his side until he points. He is in the 'sincere' pose for too long. Otherwise good.
 
+### 2026-12-27T15:13:51
+Please create a separate version at 1.3x speed.
+
