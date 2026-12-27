@@ -1479,6 +1479,326 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-27",
+   "chat": "14bb96f7",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.48,
+   "src": "estimate",
+   "sid": "session_01J1JB7VY6ZSYKUBLV8tuNX2",
+   "effort": "xhigh",
+   "steps": 16,
+   "hist_k": 152,
+   "kinds": {
+    "tool search": 36.3,
+    "whole-file .py read": 0.6,
+    "pictures": 3.3,
+    "reading chat records": 7.5,
+    "running checks and tools": 2.8,
+    "reading guides": 1.1,
+    "edit results": 0.9,
+    "Claude's words (thinking and writing)": 34.1,
+    "start-up reading": 12.8,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 23,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 1,
+    "other": 10
+   },
+   "split": {
+    "usd": 1.7419,
+    "total": 1.7419,
+    "floor_k": 33,
+    "blocks": {
+     "new writes": 54.7,
+     "Claude's words": 22.5,
+     "start-up floor": 12.1,
+     "carried history": 10.8
+    },
+    "origins": {
+     "result: tool search": 42.8,
+     "Claude's words": 32.2,
+     "start-up floor": 12.1,
+     "result: other": 10.7,
+     "result: pictures": 1.4,
+     "messages and reminders": 0.5,
+     "Claude's edits": 0.2,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "reading chat records": 22.8,
+     "thinking": 15.4,
+     "start-up reading (rules, tools, first files)": 12.1,
+     "small shell commands (listing, moving, copying)": 11.1,
+     "commands": 8.2,
+     "reading notes": 7.3,
+     "reading guides": 7.2,
+     "writing code": 4.7,
+     "reading kit code": 3.4,
+     "writing notes": 2.5,
+     "running checks and tools": 1.7,
+     "messages to Sam": 1.7,
+     "looking at pictures": 1.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "the app's notices and reminders": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 33,
+    "work_step": 11,
+    "work_pct": 0.36,
+    "reads": [
+     [
+      "guides/job-packs.md",
+      4.1,
+      0.0367
+     ],
+     [
+      "notes/arceus-practice-job.md",
+      1.6,
+      0.0165
+     ]
+    ],
+    "base_pct": 5.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 3,
+     "other": 11,
+     "film notes": 6,
+     "shared:cards.py": 1,
+     "shared:cards_poke.py": 1,
+     "shared:cards_poke2.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "",
+      "git status | head -5 && git branch -a | head -20 && git log --oneline | head -15",
+      "",
+      2485
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "parod|copyright|censor|refus(ed|al)|content filter|blocked by|trademark|usage po",
+      "",
+      12866
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "Sam's message saved|^.{36}Ledger",
+      "",
+      8999
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/arceus* notes/royal-library* notes/arceus-practice-job.md",
+      "ls notes/arceus* notes/royal-library* ; cat notes/arceus-practice-job.md | cut -",
+      "",
+      6242
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/royal-library-cards-job.md",
+      "cut -c1-1800 notes/royal-library-cards-job.md | head -100",
+      "",
+      7159
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "arceus|harry potter|\\bthor\\b|pok[e\u00e9]mon|charizard|mewtwo|dumbledore|gandalf|disn",
+      "",
+      2420
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/sam-notes notes/royal-library-cards-job.md",
+      "git log -3 --stat --format='%h %ad %s' --date=iso | cat; ls notes/sam-notes | ta",
+      "",
+      3287
+     ],
+     [
+      8,
+      "other",
+      "shared:cards.py",
+      "source/cards.py source/places_library.py source/christmas_preach.py source/propr",
+      "arceus|pokemon|pok[e\u00e9]mon|charizard|own five|cindermoth|never",
+      "",
+      10005
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/ledger/sam/* notes/ledger/sam/x2qtt9af.md notes/ledger/sam",
+      "for f in 7431nj8a x2qtt9af 7wjdhgb lv8tunx2; do for g in notes/ledger/sam/*$f*; ",
+      "",
+      3711
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "cd /root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d",
+      "",
+      14698
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "cd /root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d",
+      "",
+      474
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "TEXT:|USE:|denied|refus",
+      "",
+      11221
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "sed -n '66,100p' /tmp/claude-limits/mcp-16138-56138.txt # all",
+      "",
+      14808
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "sed -n '96,132p' /tmp/claude-limits/mcp-16138-56138.txt # all",
+      "",
+      19907
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "RESULT|SYSTEM",
+      "",
+      9270
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "cd /root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d",
+      "",
+      10057
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d4d3",
+      "cd /root/.claude/projects/-home-user-Animation-/14bb96f7-c445-5344-9511-e34b090d",
+      "",
+      4449
+     ],
+     [
+      25,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "Working with Sam",
+      "",
+      16319
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/*.md story/*.md story/*.txt source/*.py notes/next-jobs.md guides/kit-cata",
+      "never Pokemon|other people's characters|real ones in later|not drawn here|own mo",
+      "",
+      6031
+     ],
+     [
+      29,
+      "other",
+      "guides",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit origin",
+      "",
+      541
+     ],
+     [
+      32,
+      "other",
+      "shared:cards_poke.py",
+      "notes/royal-library-cards-job.md source/cards_poke.py notes/next-jobs.md",
+      "in place of Pokemon",
+      "",
+      6366
+     ],
+     [
+      33,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/royal-library-cards-job.md",
+      "git add CLAUDE.md notes/next-jobs.md notes/royal-library-cards-job.md && git com",
+      "",
+      2337
+     ],
+     [
+      34,
+      "other",
+      "shared:cards_poke2.py",
+      "story/christmas_preach-places.txt story/christmas_preach-plan.txt source/cards_p",
+      "place: library",
+      "",
+      201
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {}
