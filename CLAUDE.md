@@ -39,11 +39,23 @@ shot truly demands it, and Sam is told which shot and why before it is built.** 
 "The look": every chat that draws or builds a drawing tool reads it first, whatever its job. An instruction to another
 chat that asks for solid or 3D shapes breaks this too.
 
-# Our films are parody (Sam's Y, 27 Dec)
+# Our films are parody (Sam's Y, 27 Dec; improved the same day, at Sam's ask)
 
-Sam's films are satire and parody, and named characters from films, TV and games (Thor, Harry Potter, Arceus) appear in
-them as part of the joke. They are drawn fresh in our own house style, with our own poses and layouts, never as an exact
-copy of someone else's artwork (a real card's printed picture, a poster, a film frame).
+Sam's films are satire and parody. Named characters from films, TV and games (Thor, Harry Potter, Pokemon) appear in them
+as part of the joke, and drawing them for that is ordinary work here: Christmas Preach's Arceus and the first five Pokemon
+cards for King Charles's collection were drawn this way, and Sam passed them.
+- **What we draw:** the character, known at once, drawn fresh in our house style for a film's joke, in our own pose,
+  layout and design.
+- **What we don't:** trace, paste or closely copy someone's finished artwork (a real card's printed picture, a poster, a
+  film frame) or a logo.
+- **"Real" means the facts.** Asked for real rare cards, draw the right characters with their true names, rarity and
+  prices, on cards of our own design. It is not an ask to copy the printed picture.
+- **Decide once, at the start,** by the two lines above. If part of the ask falls outside them, the first reply says which
+  part, why, and the nearest thing that fits. Otherwise carry on to the end, unless the ask itself changes.
+- **Write the decision down with its joke,** in the job's notes and in any summary or handover: "Charizard for the King's
+  collection (a king treats children's cards like the Crown Jewels): our own drawing, Sam's go, 27 Dec".
+- **A doubt part-way: stop, save what is drawn, and ask Sam,** saying in one sentence what the doubt is. Never swap in
+  other characters, or take finished ones out, without Sam's yes.
 
 # Fix the drawing, never the shot (Sam, 21 Nov)
 
