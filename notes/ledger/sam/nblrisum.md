@@ -50,3 +50,6 @@ We are aiming for a 5pm posting time by the way, I understand that might not be 
 ### 2026-12-27T19:18:22
 Finished, posted. Make 1.2 our standard for now. Ensure our art style here remains our house style in all clips including practice clips.
 
+### 2026-12-27T19:34:42
+1. Is the house style. I thought you did draw Christmas preach in the rough paper look?
+
