@@ -3,7 +3,7 @@
 ## 27 Dec: Sam's 16 cards put in the binder (still pictures)
 - Sam sent a sheet of 16 finished cards and asked for them in the binder. They are laid in as they are, one to a pocket; Charizard and Kangaskhan, from `pokemon-cards.jpg`, fill the last two of the 18. No Arceus (his joke, 27 Dec). No character was drawn new.
 - Pictures: `charles-binder-full.jpg` (the King and his binder), `binder-close.jpg` (the open binder from above), in notes/royal-library-cards/.
-- **Only these two pictures have them.** The binder the films draw (`cards.pocketful`) is unchanged, so a film still shows the old mix with our own quiet cards.
+- **In the films too, since 27 Dec afternoon:** an open `card binder` (first 0) draws these 18 (`cards.HIS18`, cut from binder-close.jpg into references/props/royal-library-cards/his-18-cards.png). First used in Christmas Preach, shot 6b. A binder held in the hands, and one with a leaf turning, still have the old mix.
 - Not done: the cards have not been matched to real cards and their prices.
 
 ## Sam's note, 26 Dec (second message): "check your work. Add Charles looking calm and satisfied towards his collection. Please make the cards actual very rare cards from Pokemon TCG."
