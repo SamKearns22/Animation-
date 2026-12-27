@@ -7,12 +7,11 @@ cameras: ready
 without: the glass case; the chair by the window; the clock
 ebony case: at 0.2 0, depth 3.6, wide 1.9, deep 0.8, shows nothing, seed 2 (the glass case)
 card binder: at 0.2 0.93, depth 3.55, faces us, first 0 (the open binder)
-rare card: at -0.36 0.93, depth 3.62, card goldhorn, cased 1, lies stands, turn 8 (the gold card)
-rare card: at -0.21 0.93, depth 3.8, card cindermoth, cased 1, lies stands, turn 4 (the moth card)
-rare card: at 0.61 0.93, depth 3.8, card tidebell, cased 1, lies stands, turn -4 (the jellyfish card)
-rare card: at 0.76 0.93, depth 3.62, card lampowl, cased 1, lies stands, turn -8 (the owl card)
-rare card: at -0.2 0.93, depth 3.4, card mosshog, cased 1 (the boar card)
-rare card: at 0.6 0.93, depth 3.38, card cindermoth, lies back (the card on its face)
+rare card: at -0.36 0.93, depth 3.62, card pikachu, cased 1, lies stands, turn 8 (the Pikachu card)
+rare card: at -0.21 0.93, depth 3.8, card charizard, cased 1, lies stands, turn 4 (the Charizard card)
+rare card: at 0.61 0.93, depth 3.8, card blastoise, cased 1, lies stands, turn -4 (the Blastoise card)
+rare card: at 0.76 0.93, depth 3.62, card kangaskhan, cased 1, lies stands, turn -8 (the Kangaskhan card)
+rare card: at 0.6 0.93, depth 3.38, card charizard, lies back (the card on its face)
 card binder: at -0.35 0.93, depth 6.2, faces us, lies shut (the shut binder)
 
 ## view: collection (the King behind his glass case)

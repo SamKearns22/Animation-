@@ -10,7 +10,7 @@ Drawn from references/props/royal-library-cards/library-windsor-royal-library-ar
   library chair ...... carved black, dark red leather
   bracket clock ...... the small arched clock that stands on a case
   miniatures panel ... an upright gilt board of round portraits (n)
-  rare card .......... card cindermoth | tidebell | lampowl | goldhorn | mosshog; cased 1; lies face | back | stands      (cards.py draws them)
+  rare card .......... card cindermoth | tidebell | lampowl | goldhorn | mosshog, or charizard | blastoise | pikachu | kangaskhan | arceus; cased 1; lies face | back | stands      (cards.py draws them)
   card binder ........ lies open | shut; page 0 to 1: a leaf turning; first: which two pages
 
 Lines and shapes: places_furniture.Fr. Nothing here has letters on it.
@@ -189,12 +189,12 @@ def _shows(F, what, w, d, z, r, seed):
     top = lambda s, t: (s, t, z)                                                      # noqa: E731
     if what == 'cards':
         n = max(2, int((2 * w - .1) / .15))
-        names = [C.RARE[(i + seed) % 5] for i in range(n)]
+        names = [C.HIS[(i + seed) % 4] for i in range(n)]
         px = F.pc.L.ppm(max(.3, F.near(0, 0, z)))
         for j, v in enumerate((-.5, .16) if d > .24 else (-.3,)):
             for i, m in enumerate(names):
                 u = -w + .05 + (i + .5) * (2 * w - .1) / n
-                C.lay(F, lambda s, t_, u=u, v=v: top(u - C.SLAB[0] / 2 + s, v * d + t_), C.slab(m if not j else C.RARE[(i + seed + 2) % 5], px), .8)
+                C.lay(F, lambda s, t_, u=u, v=v: top(u - C.SLAB[0] / 2 + s, v * d + t_), C.slab(m if not j else C.HIS[(i + seed + 2) % 4], px), .8)
     elif what == 'manuscripts':
         n = max(1, int(2 * w / .52))
         for i in range(n):
@@ -400,8 +400,8 @@ def _card_size(raw):
 def rare_card(p, img, cam, a, t):
     """One card on a surface: lying face up, lying on its face, or standing (its case on its own edge, a bare one on a little rest)."""
     F = Fr(a, p)
-    if a['card'] not in C.RARE:
-        raise ValueError(f'no card called "{a["card"]}" ({", ".join(C.RARE)})')
+    if a['card'] not in C.RARE + C.POKE:
+        raise ValueError(f'no card called "{a["card"]}" ({", ".join(C.RARE + C.POKE)})')
     px, cased = _px(F), bool(a['cased'])
     W, H = C.SLAB if cased else C.CARD
     e = .006 if cased else .0012
