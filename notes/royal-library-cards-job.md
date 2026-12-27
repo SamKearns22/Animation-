@@ -1,5 +1,11 @@
 # Kit job: rare Pokemon cards, a card binder and a royal library (its own chat, Opus, high; Sam's go, 26 Dec)
 
+## 27 Dec: Sam's 16 cards put in the binder (still pictures)
+- Sam sent a sheet of 16 finished cards and asked for them in the binder. They are laid in as they are, one to a pocket; Charizard and Kangaskhan, from `pokemon-cards.jpg`, fill the last two of the 18. No Arceus (his joke, 27 Dec). No character was drawn new.
+- Pictures: `charles-binder-full.jpg` (the King and his binder), `binder-close.jpg` (the open binder from above), in notes/royal-library-cards/.
+- **In the films too, since 27 Dec afternoon:** an open `card binder` (first 0) draws these 18 (`cards.HIS18`, cut from binder-close.jpg into references/props/royal-library-cards/his-18-cards.png). First used in Christmas Preach, shot 6b. A binder held in the hands, and one with a leaf turning, still have the old mix.
+- Not done: the cards have not been matched to real cards and their prices.
+
 ## Sam's note, 26 Dec (second message): "check your work. Add Charles looking calm and satisfied towards his collection. Please make the cards actual very rare cards from Pokemon TCG."
 - **Charles: done.** `head: house charles`, new look `content` in his trace file, `looks: reading` (head bowed to the case), one hand on the case; story/library_test-*.txt, view `collection`.
 - **Real Pokemon cards: held back on 26 Dec; that no longer stands.** Sam's go, 27 Dec: Charizard, Blastoise, Pikachu, Kangaskhan and a shiny Arceus, for the joke that a king treats children's cards like the Crown Jewels; drawn (`source/cards_poke.py`) and passed ("Yes!"). The King never owns the Arceus. How such characters are drawn: CLAUDE.md, "Our films are parody". Fifteen more were drawn on 27 Dec, then taken out without Sam's yes; their whole file (`cards_poke2.py`) is not in the project, but is in the record of the chat session_01J1JB7Wx3zqjBE17431nJ8a at 12:24:52 UTC. On 26 Dec our own five were made rarer instead: Cindermoth first printing (stamp with a 1), Tidebell full picture, Lampowl black and gold, Goldhorn gold trophy with laurels, Mosshog silver foil. Pokemon's characters may go on the cards as part of a film's joke, in our own style, never as a copy of a real card's printed picture (Sam's Y, 27 Dec).

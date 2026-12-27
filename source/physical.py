@@ -46,6 +46,7 @@ def settle(F):
     go_round(F)
     chairs(F)
     hand_to_hand(F)
+    gestures_end(F)
     let_go(F)
     for w in F.cast:
         for sd in 'LR':
@@ -375,6 +376,8 @@ def readable(F):
             try:
                 p.fresh().draw(B.canvas(), cam, 0.)
                 for text, tall, (x, y) in setparts.LETTERS[0]:
+                    if text[:1] == '#':                                                # a whole card, not words
+                        continue
                     if 0 < x < 1080 * B.SS and 0 < y < 1920 * B.SS and text.strip() and tall / B.SS < READ:
                         small[text] = tall / B.SS
             finally:
@@ -583,6 +586,29 @@ def on_table(F, s, t):
 
 
 # -------------------------------------------------------- hands that let go
+GESTURE = ('chest', 'accuse', 'raise', 'wave', 'shrug', 'out')      # said with a hand, for a moment: not a way of standing (folded, hips, behind ... carry on)
+
+
+def gestures_end(F):
+    """A hand gesture ends with its scene: at a cut to another place, or to later, the hand is down unless the plan says otherwise there (Sam, 27 Dec: the King's hand stayed on his heart through the whole
+    queue and into the shot after: "in the 'sincere' pose for too long")."""
+    import playing as PY
+    S = F.D['shots']
+    cuts = [b for a, b in zip(S, S[1:]) if not PY.joined(F, a, b)]
+    for w in F.cast:
+        K = F.K[w]['arms']
+        for k in sorted(K, key=lambda k: (k['t1'], k['t0'])):
+            sides = [sd for sd, v in k['arms'].items() if v[0][0] in GESTURE]
+            for sd in sides:
+                end = min((q['t0'] for q in K if q is not k and q['t0'] >= k['t1'] and sd in q['arms']), default=F.dur)
+                b = next((b for b in cuts if k['t1'] < b['t0'] < end - 1e-6), None)
+                if b is not None:
+                    t = b['t0']
+                    K.append(dict(k, what='hang', arms={sd: [('hang', 1.)]}, t0=t, t1=t, given=(t, t), shot=b['name'], ours=True))
+                    F.did.append(f'line {k["n"]}: {w}\'s hand is down again from the cut at {t:.1f} s ({k["arms"][sd][0][0]} was for shot {k["shot"]}; write `{w} arms:` in shot {b["name"]} to keep it up)')
+        K.sort(key=lambda k: (k['t1'], k['t0']))
+
+
 def let_go(F):
     import film_plan as FP
     for w in F.cast:

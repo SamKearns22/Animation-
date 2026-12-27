@@ -43,6 +43,8 @@ K: at 0.8 3.3, faces C, turned in
 P: at 0.35 3.46, faces C, turned in
 Q: at -0.1 3.62, faces C, turned in
 R: at 0.6 3.72, faces C, turned in
+# Sam, 27 Dec: "have his arms crossed in frustration in the queue, and in the following shot his arm at his side until he points. He is in the 'sincere' pose for too long"
+K arms: folded
 K face: sour
 K looks: at the sold out sign | at C from "England"
 C points: R at the sold out sign from "literally" by "literally" +.45
@@ -71,7 +73,7 @@ people: K
 K: at 0 1.5, faces us
 K face: betrayed
 K looks: us
-K arms: R accuse from "you"
+K arms: hang | R accuse from "you"
 
 ## shot 5 (the drive, the showstopper): to line 6 -0.15
 view: drive
@@ -96,8 +98,29 @@ K lit: 0 | .68 from "genetic" by "intelligence" | 0 from line 5 end +3.5 by line
 # his hand hangs at his side: in his pocket he had none to be seen (Sam, 25 Dec: "have you noticed that Charles has no hands?")
 K arms: hang
 
-## shot 6 (the hall, closest of all): to end +0.6
+## shot 6 (the hall, closest of all): to "I want" -0.1
 view: hall close
+people: K
+K: at 0 1.5, faces us
+camera: face K
+K face: shout
+K looks: us
+
+## shot 6b (his card collection, a cutaway in the middle of his line): to "not your" -0.1
+# Sam, 27 Dec: "add it to the scene ... It would appear during the 'royal collection' line after the fuck you"; the picture he chose: notes/royal-library-cards/charles-binder-full.jpg
+view: library
+join: later
+voice: over
+people: K
+K: at 0.2 4.25, faces us
+K face: content
+K looks: reading
+K hand R: on the glass case .3
+K nods: at "royal"
+
+## shot 6c (back in the hall, as shot 6): to end +0.6
+view: hall close
+join: later
 people: K
 K: at 0 1.5, faces us
 camera: face K

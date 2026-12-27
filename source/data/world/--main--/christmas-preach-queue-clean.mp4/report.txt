@@ -1,0 +1,17 @@
+The solid room: christmas_preach 14.75-23.00 s, 34 frames at 12 a second
+  THROUGH: RAN on 34 frames of 34
+  SEEN: RAN on 34 frames of 34
+  OWN: RAN on 34 frames of 34
+  14.75-23.00 s  THROUGH  M forearmR into the counter's panel 3.46 m wide, 0.91-0.96 m up by 4 cm (worst at 20.00 s)  [world-01.jpg]
+  14.75-20.50 s  THROUGH  P forearmL into R's body by 13 cm (worst at 19.25 s)  [world-02.jpg]
+  14.75-20.50 s  THROUGH  P handL into R's body by 14 cm (worst at 19.25 s)  [world-03.jpg]
+  16.00-17.50 s  THROUGH  P forearmL into R's thighR by 7 cm (worst at 16.00 s)  [world-04.jpg]
+  17.75-19.00 s  THROUGH  C forearmL into the counter's level panel at 0.96 m by 2 cm (worst at 17.75 s)  [world-05.jpg]
+  17.75-17.75 s  THROUGH  K body into W's forearmL by 6 cm (worst at 17.75 s)  [world-06.jpg]
+  19.25-19.50 s  THROUGH  P forearmL into R's thighR by 8 cm (worst at 19.25 s)  [world-07.jpg]
+  20.75-22.50 s  THROUGH  P armL into R's armR by 8 cm (worst at 22.25 s)  [world-08.jpg]
+  20.75-22.50 s  THROUGH  P forearmL into R's armR by 6 cm (worst at 22.00 s)  [world-09.jpg]
+  22.50-22.75 s  THROUGH  C forearmL into the counter's level panel at 0.96 m by 2 cm (worst at 22.50 s)  [world-10.jpg]
+  22.75-23.00 s  THROUGH  P forearmL into R's body by 12 cm (worst at 23.00 s)  [world-11.jpg]
+  22.75-23.00 s  THROUGH  P handL into R's body by 13 cm (worst at 23.00 s)  [world-12.jpg]
+  23.00-23.00 s  THROUGH  P armL into R's body by 6 cm (worst at 23.00 s)  [world-13.jpg]

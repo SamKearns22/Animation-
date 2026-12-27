@@ -181,7 +181,12 @@ def _st(G, sd, name):
             return E, E + V(-.75, .30) * lf * .6
         E = down(-9 if over else -7, .90 if over else .86)
         e_ = E if over else E + V(0, -.012 * k)
-        return e_, e_ + B.unit(V(-1, .20 if over else .13)) * lf * (1. if over else .93)
+        d_, n_ = B.unit(V(-1, .20 if over else .13)), lf * (1. if over else .93)
+        if G.get('turned'):                                             # turned in he is narrower, and the forearms come round towards us: each hand still ends on the other arm, level with its elbow, never out past his side (Sam, 27 Dec: the King in the queue)
+            c_ = FL._on(G, .25)[0]
+            there = (G['sh' + ('L' if sd == 'R' else 'R')] - c_) @ ax * -o - lu * .86 * math.sin(rad(7))      # the other elbow, out from the middle
+            n_ = min(n_, max(.45 * lf, (there * (.94 if over else .62) + (e_ - c_) @ ax * o) / (d_ @ ax * -o)))
+        return e_, e_ + d_ * n_
     if name == 'support':                                               # across the belly, under the other elbow
         if G['side']:
             E = down(8, .90)

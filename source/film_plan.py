@@ -16,6 +16,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
+    voice: over                                       a line runs on over this shot like a voice over a picture: whoever is seen keeps his mouth shut and does not act it (a cutaway in the middle of his own line)
     people: A, B                                      who is in it. Where they stand carries on from the shot before
     camera: whole A B | chest B from TIME over .6     view (as the places file has it), or whole / knees / waist / chest / face of these people; `follow` keeps with them; `on the keyboard, the near can high .7`: close on things (or people), the picture .7 m tall; `view 1.1 times at 521 1010`: the view, that much nearer, its middle there
     A: at -0.45 3.2, faces B                          a mark: metres across and away on the PLACE'S OWN PLAN, as in the places file (with the camera at 0 0 that is also across and away from the camera) (, up .18: on a stage). faces us, away, left, right (`faces left, turned in`: side on but turned a little towards us, standing), or a person
@@ -183,6 +184,10 @@ def parse(text):
             if val != 'later':
                 raise bad('`join: later` (time has passed), or no join line')
             shot['join'] = val
+        elif head == 'voice':
+            if val != 'over':
+                raise bad('`voice: over` (the line is only heard in this shot), or no voice line')
+            shot['voice'] = val
         elif head == 'people':
             shot['people'] = [x.strip() for x in val.split(',') if x.strip()]
         elif head in ('camera', 'crowd'):
@@ -400,7 +405,7 @@ class Film:
         self._time_lines()
         self._time_shots()
         self.lines = [dict(who=q['who'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
-                           _dur=q['end'] - q['start'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {})) for q in self.D['lines']]
+                           _dur=q['end'] - q['start'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {'guess': q['heard']} if q['_voice'] is None else {})) for q in self.D['lines']]
         self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in (HW.track(q['_said']) if q.get('_said') else mouths.track(q['text'], q['_stretches']))] for w in self.cast}
         self._tracks()
 
@@ -524,6 +529,15 @@ class Film:
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
                 self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w and not q['off']], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+
+    def acts(self, w, h, t):
+        """Who acts him at t: the one who says his lines, or in a `voice: over` shot one who has none, so his mouth is shut."""
+        if self.shot(t).get('voice') != 'over':
+            return self.actor[w][h]
+        key = ('quiet', w, h)
+        if key not in self.kept:
+            self.kept[key] = P.Actor(w, [], seed=7 + 4 * list(self.cast).index(w), seat=h, rate=self.sr, dur=self.dur)
+        return self.kept[key]
 
     def _read(self, w, ch, k, s):
         n, what = k['n'], k['what']
@@ -940,7 +954,7 @@ class Film:
         if b is not None and h != b['h']:                                                    # sitting down or getting up, his feet where they are
             rise = (h if b['h'] is None else b['h'], u if b['h'] is None else 1 - u)
             h = rise[0]
-        act = self.leant(w, h, t) if h is None else self.actor[w][h]                         # (sat, the kit's own seated lean, below)
+        act = self.leant(w, h, t) if h is None else self.acts(w, h, t)                         # (sat, the kit's own seated lean, below)
         rest_ = 'hang' if h is None or rise else 'lap'
         arms, reach, gesture, beside = self.arms(w, t, rest_), {}, {}, {}
         for sd in 'LR':
@@ -1099,11 +1113,11 @@ class Film:
         a, b, u = self.now(self.K[w]['leans'], t)
         deg = round(4 * ((a or {}).get('deg', 0.) * (1 - u) + (b or {}).get('deg', 0.) * u)) / 4
         if not deg:
-            return self.actor[w][h]
+            return self.acts(w, h, t)
         import copy
-        key = ('leant', w, h, deg)
+        key = ('leant', w, h, deg, self.shot(t).get('voice'))
         if key not in self.kept:
-            act = self.kept[key] = copy.copy(self.actor[w][h])
+            act = self.kept[key] = copy.copy(self.acts(w, h, t))
             act.f0 = dict(act.f0, R=np.array(act.f0['R']))
             for m, part in (('abdomen', .45), ('chest', 1.), ('neck', .6), ('head', .2)):    # bent at the hips, the head carried back up to look ahead
                 if m in B_.B:

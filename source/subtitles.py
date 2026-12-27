@@ -163,7 +163,7 @@ def pieces(ln, fix=None, most=4):
         return ln['_pieces']
     ch = chunks(ln.get('sub') or ln['text'], most=most)
     out = [[ch[0][0], 0.0]]
-    hw = ln.get('words')                    # heard word times (source/words.py, seconds on the film's clock): exact
+    hw = ln.get('words') or ln.get('guess')                  # heard word times (source/words.py, seconds on the film's clock): exact. guess: no recording yet, the times the mouths and the cuts go by (film_plan), so a piece never hangs over a cut (27 Dec)
     if len(ch) > 1 and hw and len(hw) == sum(len(c.split()) for c, _ in ch):
         k = 0
         for (c, _), (prev, _) in zip(ch[1:], ch[:-1]):

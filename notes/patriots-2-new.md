@@ -10,6 +10,7 @@
 - **Read:** guides/fix-pack.md; here: Final: what was found, Decisions, Exceptions; story/patriots-2-new-plan.txt.
 - **Lost / Added:** Lost the script's title card (his newer rule); Added nothing.
 - **Open rule requests:** none
+- **For Claude, if this film is ever drawn again (27 Dec):** a hand gesture now ends at a cut to another place; line 207's hand on the chest (shot screen) would be down in shot ambulance. To keep it as it was passed, write `patriot arms: R chest` in shot ambulance
 - **For Claude:** the kept pictures of the final are only on chat 6's machine (574 MB, too big to keep online): a full redraw takes about an hour. Full size, a drawing helper grows from 2 to 4.7 GB in half an hour: use 3 (a folder on PYTHONPATH with a sitecustomize.py saying `import os; os.cpu_count = lambda: 3`) and start the same render again halfway: drawn pictures are kept.
 - **Branches not merged, on purpose:** the three named under Sam's order, claude/dumbsday-v2-beards and claude/dumbsday-v2-final (Dumbsday, kept apart until it is posted); claude/patriots-2-new-chat5 holds one log file only.
 
@@ -107,7 +108,34 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| the bailer held | KNOWN prop, drawn in blocks_poses.bailer | cut 2L bottle; 0.10 x 0.17 m | no photo on file; put in by film_plan | drawn |
+| the kit's chair | KNOWN prop, drawn in blocks_flat.chair | side chair; 0.47 x 0.92 m | photo references/newsdesk/chairs-1.jpg; put in by film_plan | drawn |
+| the window | set piece, drawn in places_furniture.wall_window | wall window; 1x | photo references/blessed/12-cell-prefab-guardian.jpg; put in by film_plan | drawn |
+| wall picture, 2 of them | set piece, drawn in places_furniture.wall_picture | - | photo references/sitting/oval-office-armchairs-sofas.jpg; put in by film_plan | drawn |
+| the door | set piece, drawn in places_furniture.wall_door | wall door; 1x | photo references/midterminal/oval-4-desk-cream.jpg; put in by film_plan | drawn |
+| the bed | set piece, drawn in places_boxroom.single_bed | single bed; 1x | photo references/patriots-2-new/bedroom-1.jpg; put in by film_plan | drawn |
+| the open box | set piece, drawn in places_boxroom.cardboard_box | cardboard box; 1x | photo references/patriots-2-new/cardboard-boxes-1.jpg; put in by film_plan | drawn |
+| the desk | set piece, drawn in places_furniture.desk | desk; 1x | photo references/dwpd/02-jobcentre-desks-empty.jpg; put in by film_plan | drawn |
+| the computer | set piece, drawn in places_boxroom.computer_monitor | computer monitor; 1x | photo references/patriots-2-new/bedroom-2.jpg; put in by film_plan | drawn |
+| the keyboard | set piece, drawn in places_boxroom.keyboard | keyboard; 1x | photo references/dwpd/02-jobcentre-desks-empty.jpg; put in by film_plan | drawn |
+| curry tub, 3 of them | set piece, drawn in places_boxroom.curry_tub | curry tub; 1x | photo references/patriots-2-new/takeaway-1.jpg; put in by film_plan | drawn |
+| the sauce pot | set piece, drawn in places_boxroom.sauce_pot | sauce pot; 1x | photo references/patriots-2-new/takeaway-1.jpg; put in by film_plan | drawn |
+| lager can, 4 of them | set piece, drawn in places_boxroom.lager_can | lager can; 1x | photo references/patriots-2-new/crushed-can-1.jpg; put in by film_plan | drawn |
+| the lifeboat | set piece, drawn in places_sea.lifeboat | lifeboat; 1x | photo references/patriots-2-new/lifeboat-crew.jpg; put in by film_plan | drawn |
+| the dinghy | set piece, drawn in places_sea.dinghy | dinghy; 1x | photo references/patriots-2-new/dinghy-1.jpg; put in by film_plan | drawn |
+| the trolley | set piece, drawn in places_medical.trolley | trolley; 1x | photo references/patriots-2-new/trolley-1.jpg; put in by film_plan | drawn |
+| the monitor | set piece, drawn in places_medical.monitor_box | monitor on its bracket; 1x | photo references/patriots-2-new/patient-monitor-1.jpg; put in by film_plan | drawn |
+| the doors | set piece, drawn in places_medical.swing_doors | swing doors; 1x | photo references/patriots-2-new/swing-doors-1.jpg; put in by film_plan | drawn |
+| wall sign, 2 of them | set piece, drawn in places_medical.wall_sign | - | photo references/patriots-2-new/swing-doors-2.jpg; put in by film_plan | drawn |
+| the noticeboard | set piece, drawn in places_furniture.wall_board | - | photo references/dwpd/02-jobcentre-desks-empty.jpg; put in by film_plan | drawn |
+| clinical bin, 2 of them | set piece, drawn in places_medical.clinical_bin | clinical bin; 1x | photo references/patriots-2-new/bay-2.jpg; put in by film_plan | drawn |
+| wall rail, 2 of them | set piece, drawn in places_medical.wall_rail | - | photo references/patriots-2-new/bay-1.jpg; put in by film_plan | drawn |
+| the gas panel | set piece, drawn in places_medical.gas_panel | gas panel; 1x | photo references/patriots-2-new/bay-1.jpg; put in by film_plan | drawn |
+| the glove boxes | set piece, drawn in places_medical.glove_boxes | glove boxes; 1x | photo references/patriots-2-new/bay-2.jpg; put in by film_plan | drawn |
+| the sink | set piece, drawn in places_medical.ward_sink | ward sink; 1x | photo references/patriots-2-new/bay-1.jpg; put in by film_plan | drawn |
+| the curtain | set piece, drawn in places_medical.ward_curtain | ward curtain; 1x | photo references/patriots-2-new/bay-1.jpg; put in by film_plan | drawn |
+| the monitor | set piece, drawn in places_medical.patient_monitor | patient monitor; 0.34 x 1.45 m (the monitor) | photo references/patriots-2-new/patient-monitor-1.jpg; put in by film_plan | drawn |
+| the drip stand | set piece, drawn in places_medical.drip_stand | drip stand; 1x | photo references/patriots-2-new/bay-2.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 

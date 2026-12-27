@@ -325,7 +325,7 @@ def small(place, found, w, cam):
     L = _LETTERS.setdefault(place, {})
     for text, tall, (x, y) in found:
         x, y, q = (x / k - 540) / z + cx, (y / k - 960) / z + cy, tall / k / z
-        L[text, round(x / 8), round(y / 8)] = (x, y, .5 * len(text) * q * .85 + q, q)
+        L[text, round(x / 8), round(y / 8)] = (x, y, .36 * q, .47 * q, .15) if text[:1] == '#' else (x, y, .5 * len(text) * q * .85 + q, q)      # '#': a whole card (cards._lay_picture), its own rough line already on it: held nearly still
     return tuple(L.values())
 
 
@@ -343,8 +343,8 @@ def _set_field(w, h, cam, z0, words=()):
         (dx, dy), pen = field(u * z0, v * z0, SET, z / z0)
         if words:                                                    # small lettering stays readable: the smaller, the straighter
             calm_ = np.ones((h, w), np.float32)
-            for x, y, half, tall in words:
-                f = float(np.clip(tall * z / 40, .2, 1))
+            for x, y, half, tall, *held in words:
+                f = held[0] if held else float(np.clip(tall * z / 40, .2, 1))
                 if f < 1:
                     X, Y, a, b = ((x - cx) * z + 540) * k, ((y - cy) * z + 960) * k, half * z * k, 1.1 * tall * z * k
                     at = np.s_[max(0, int(Y - b)):max(0, int(Y + b)), max(0, int(X - a)):max(0, int(X + a))]
