@@ -25,6 +25,7 @@ from body import INK
 UP, HORIZON, LENS = 1.6, 772., 2880.              # the view `podium`
 BACK, FRONT = 3.25, 2.75                          # how far off the two rows sit
 TOP, SS = 1440, 3                                 # the strip of the page they are on; how many times too big it is drawn
+LILAC = (146, 122, 160)                           # the note-taker's cardigan
 PEN = 3.6                                         # an outline, dots of the finished page (as thick as the man's at the lectern)
 
 
@@ -82,6 +83,18 @@ def curve(P, n=7, closed=True):
     return np.array(out if closed else out + [np.asarray(P[-1], float)])
 
 
+def tufts(P, n=16, out=.0045, seed=1):
+    """The line P with short uneven tufts of hair along it, instead of a clean cut."""
+    r, P = random.Random(seed), np.asarray(P, float)
+    L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    u = np.linspace(0, L[-1], 2 * n + 1)
+    Q = np.stack([np.interp(u, L, P[:, i]) for i in (0, 1)], 1)
+    d = np.gradient(Q, axis=0)
+    m = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(*d.T)[:, None] + 1e-9)
+    k = np.array([0. if i % 2 == 0 else out * r.uniform(.5, 1.3) for i in range(len(Q))])
+    return Q + m * k[:, None]
+
+
 def dark(c, k=.8):
     return tuple(int(v * k) for v in c)
 
@@ -112,8 +125,8 @@ def ears(S, x, y, skin, size=1.):
 
 # ------------------------------------------------------------------------------------------------ the six
 def ann_body(S, a):
-    """Left, back row: ochre cardigan with a ribbed neck."""
-    c = (190, 146, 70)
+    """Left, back row: lilac cardigan with a ribbed neck."""
+    c = LILAC
     P = shoulders(S, .235, .02, c)
     S.clip(P, lambda: S.poly(curve([(-.12, .07), (.12, .07), (.10, -.018), (0, -.040), (-.10, -.018)]), dark(c, .84)))
     for x in (-.07, -.035, 0, .035, .07):
@@ -154,7 +167,7 @@ def bob_head(S, a):
     if look == 0:
         ears(S, .120, .170, skin, 1.1)
         S.poly(curve(both([(.010, .322), (.064, .312), (.106, .270), (.124, .210), (.116, .130), (.080, .070), (.030, .052)])), skin)
-        S.poly(curve([(.106, .276), (.126, .222), (.126, .165), (.112, .110), (.076, .062), (.028, .048), (-.030, .046), (-.078, .062), (-.114, .112), (-.128, .168), (-.127, .224), (-.108, .274), (-.086, .262), (-.048, .238), (0, .230), (.048, .239), (.086, .264)]), h)
+        S.poly(np.vstack([curve([(.106, .276), (.126, .222), (.126, .165), (.112, .110), (.076, .062), (.028, .048), (-.030, .046), (-.078, .062), (-.114, .112), (-.128, .168), (-.127, .224), (-.108, .274)], closed=False), tufts(curve([(-.108, .274), (-.080, .254), (-.044, .238), (0, .232), (.044, .238), (.080, .254), (.106, .276)], closed=False), 8)]), h)
         for x in (-.104, -.074, -.040, -.006, .030, .064, .098):                          # combed straight down
             S.line(curve([(x, .212 + abs(x) * .35), (x * 1.02, .15), (x * .86, .078)], 5, False), .42, dark(h, .62))
         S.line(curve([(-.040, .020), (0, .012), (.042, .021)], 4, False), .5, dark(skin, .6))
@@ -163,7 +176,7 @@ def bob_head(S, a):
         return
     if look == 1:                                                                     # his far cheek and the arm of his glasses come round
         S.poly(curve([(.030, .322), (.082, .304), (.114, .262), (.126, .214), (.128, .176), (.120, .120), (.098, .072), (.050, .050), (-.030, .050), (-.082, .074), (-.114, .130), (-.120, .206), (-.100, .272), (-.050, .314)]), skin)
-        S.poly(curve([(.030, .262), (.046, .200), (.034, .110), (.008, .056), (-.040, .046), (-.084, .064), (-.117, .124), (-.127, .186), (-.112, .268), (-.080, .262), (-.030, .238)]), h)
+        S.poly(np.vstack([curve([(-.112, .268), (-.127, .186), (-.117, .124), (-.084, .064), (-.040, .046), (.008, .056)], closed=False)[::1], curve([(.008, .056), (.034, .110), (.046, .200), (.030, .256)], closed=False), tufts(curve([(.030, .256), (-.010, .240), (-.060, .246), (-.112, .268)], closed=False)[::-1], 6)[::-1]]), h)
         for x in (-.094, -.060, -.026, .006):
             S.line(curve([(x - .004, .214), (x, .150), (x + .008, .084)], 4, False), .42, dark(h, .62))
         S.line([(.058, .196), (.130, .204)], 1.1, (44, 40, 44))
@@ -173,15 +186,16 @@ def bob_head(S, a):
     F = [(-.030, .322), (.030, .318), (.074, .292), (.096, .252), (.100, .226), (.106, .212), (.136, .168), (.134, .154), (.112, .148), (.116, .132), (.108, .124), (.112, .110), (.104, .098), (.104, .070), (.084, .050), (.030, .046), (-.060, .056)]
     B = [(-.100, .110), (-.122, .180), (-.112, .250), (-.076, .302)]
     S.poly(curve(F + B, 5), skin)                                                     # side on: brow, nose, shut mouth, chin
-    S.poly(curve([(.022, .262), (.026, .206), (.004, .140), (-.020, .070), (-.064, .052), (-.102, .106), (-.127, .176), (-.118, .258), (-.080, .262), (-.030, .246)], 5), h)
+    S.poly(np.vstack([curve([(-.116, .252), (-.127, .176), (-.102, .106), (-.064, .052), (-.024, .066)], closed=False), curve([(-.024, .066), (-.010, .110), (.002, .150), (.030, .172), (.034, .214), (.012, .244)], closed=False), tufts(curve([(-.116, .252), (-.070, .238), (-.028, .234), (.012, .244)], closed=False), 6)[::-1]]), h)
     for x in (-.098, -.070, -.040):
         S.line(curve([(x, .226), (x + .002, .160), (x + .018, .094)], 4, False), .42, dark(h, .62))
     S.poly(curve([(-.018, .206), (.010, .204), (.020, .172), (.006, .134), (-.012, .138), (-.020, .172)], 5), skin)
     S.line(curve([(-.006, .190), (.008, .174), (-.002, .152)], 4, False), .45)
-    eye = curve([(.066, .190), (.078, .199), (.092, .198), (.096, .190), (.092, .181), (.078, .180)], 4)
-    S.poly(eye, (234, 229, 216), INK, .45)                                            # one flat eye, the lid a little low, looking ahead
-    S.clip(eye, lambda: S.poly([(.088 + .0085 * math.cos(g), .189 + .0095 * math.sin(g)) for g in np.linspace(0, 6.28, 15)[:-1]], (62, 50, 46), None))
-    S.line(curve([(.064, .194), (.078, .201), (.097, .198)], 4, False), .8)
+    eye = np.array([(.100, .199), (.1015, .190), (.099, .181), (.086, .182), (.070, .188), (.084, .196)])
+    S.poly(eye, (234, 229, 216), None)                                                # a flat eye side on: a wedge, open at the front, the lid a little low
+    S.clip(eye, lambda: S.poly([(.098 + .0055 * math.cos(g), .190 + .0095 * math.sin(g)) for g in np.linspace(0, 6.28, 15)[:-1]], (62, 50, 46), None))
+    S.line([(.068, .189), (.084, .198), (.103, .200)], .85)
+    S.line([(.074, .186), (.088, .181), (.099, .180)], .45)
     S.line(curve([(.060, .226), (.080, .234), (.100, .226)], 4, False), 1.6, (112, 108, 106))
     S.line(curve([(.080, .112), (.094, .115), (.109, .121)], 4, False), .7)
     S.line([(.006, .206), (.056, .206)], .9, (44, 40, 44))                             # thin round-cornered glasses
@@ -219,22 +233,24 @@ def cass_head(S, a):
 
 
 def dee_body(S, a):
-    """Left, front row: a green jumper."""
-    c = (92, 124, 92)
-    P = shoulders(S, .225, .02, c)
-    S.clip(P, lambda: S.poly(curve([(-.12, .06), (.12, .06), (.08, -.026), (-.08, -.026)]), dark(c, .84)))
+    """Left, front row: a green roll-neck jumper."""
+    shoulders(S, .225, .0, (92, 124, 92), .080)
 
 
 def dee_head(S, a):
-    """A straight ginger bob, parted, tucked behind nothing."""
-    h = (168, 84, 44)
-    neck(S, .050, (232, 190, 166))
-    S.poly(np.vstack([curve([(.004, .345), (.066, .334), (.112, .290), (.133, .220), (.139, .140), (.150, .040), (.146, .020)], closed=False),
-                      curve([(.100, .010), (.050, .016), (0, .008), (-.050, .015), (-.104, .006)], closed=False),
-                      curve([(-.150, .018), (-.148, .050), (-.139, .140), (-.130, .222), (-.108, .292), (-.060, .336)], closed=False)]), h)
+    """Short ginger hair to the ears, parted, a bare nape, the roll of her jumper round it."""
+    skin, h, c = (232, 190, 166), (168, 84, 44), (92, 124, 92)
+    neck(S, .054, skin)
+    S.poly(curve([(-.066, .066), (0, .058), (.066, .067), (.074, .040), (.070, -.010), (0, -.020), (-.070, -.010), (-.075, .040)], 5), dark(c, .9))
+    for x in (-.045, -.022, .002, .026, .048):
+        S.line([(x, .050), (x, -.004)], .42, dark(c, .55))
+    ears(S, .116, .150, skin, .9)
+    S.poly(np.vstack([curve([(.004, .345), (.066, .334), (.110, .290), (.129, .225), (.130, .160)], closed=False),
+                      tufts(curve([(.130, .160), (.112, .126), (.062, .098), (0, .092), (-.060, .099), (-.108, .128), (-.130, .162)], closed=False), 7, .007, 3),
+                      curve([(-.130, .162), (-.129, .225), (-.108, .292), (-.060, .336)], closed=False)]), h)
     S.line(curve([(.022, .342), (.014, .300), (.020, .262)], 5, False), .6, dark(h, .5))
-    for x, z in ((-.108, .26), (-.074, .30), (-.036, .27), (.004, .24), (.050, .28), (.088, .27), (.116, .22)):
-        S.line(curve([(x * .75 + .004, z), (x * 1.02, .16), (x * 1.08, .035)], 5, False), .42, dark(h, .66))
+    for x, z in ((-.108, .24), (-.074, .29), (-.036, .26), (.004, .23), (.050, .27), (.088, .26)):
+        S.line(curve([(x * .75 + .004, z), (x * 1.0, .19), (x * .94, .132)], 5, False), .42, dark(h, .66))
 
 
 def eli_body(S, a):
@@ -281,7 +297,9 @@ def fay_head(S, a):
     S.poly(curve([(.010, .300), (.050, .284), (.066, .220), (.058, .130), (.040, .040), (.006, -.030), (-.022, .030), (-.046, .130), (-.052, .216), (-.036, .284)]), dark(h, .93))
     for x in (-.022, .006, .032):
         S.line(curve([(x * .7, .25), (x * 1.1, .15), (x * .7 + .004, .04)], 5, False), .42, dark(h, .6))
-    S.poly([(-.036, .292), (.044, .292), (.042, .270), (-.034, .270)], (62, 112, 120))
+    S.poly(curve([(-.046, .296), (-.020, .306), (.008, .299), (.034, .306), (.056, .292), (.050, .268), (.026, .262), (.002, .268), (-.022, .261), (-.044, .270)], 5), (62, 112, 120))      # a gathered hair band
+    for x in (-.026, -.006, .014, .034):
+        S.line([(x, .298), (x + .002, .272)], .42, (36, 66, 72))
 
 
 def pad(S, t, writing):
@@ -296,9 +314,16 @@ def pad(S, t, writing):
             continue
         S.line([(.230, -.050 - .026 * i), (.230 + (.085 if full else .085 * u), -.047 - .026 * i)], .5, (96, 100, 120))
     q = .240 + .075 * u, -.047 - .026 * (row + 1) + (.006 * math.sin(t * 21) if writing else 0.)
+    c = q[0] + .036, q[1] - .004
+    e = np.array([.300, -.40]) - c                                                    # her sleeve, up from below to the hand
+    n = np.array([-e[1], e[0]]) / np.hypot(*e)
+    S.poly([c - n * .030, c + n * .030, c + e + n * .046, c + e - n * .046], LILAC)
+    m = e / np.hypot(*e)
+    S.poly([c + m * .030 - n * .035, c + m * .030 + n * .035, c + m * .055 + n * .037, c + m * .055 - n * .037], dark(LILAC, .8))      # its cuff
+    S.poly([(.150, -.100), (.206, -.092), (.206, -.168), (.150, -.180)], dark(LILAC, .8))
+    S.poly([(.222 + .034 * math.cos(g), -.128 + .034 * math.sin(g)) for g in np.linspace(0, 2 * math.pi, 26)[:-1]], (214, 166, 132))      # the other hand holds it
     S.line([q, (q[0] + .042, q[1] + .058)], 1.9)
     S.line([q, (q[0] + .042, q[1] + .058)], .9, (60, 84, 150))
-    c = q[0] + .036, q[1] - .004
     S.poly([(c[0] + .036 * math.cos(g), c[1] + .036 * math.sin(g)) for g in np.linspace(0, 2 * math.pi, 26)[:-1]], (214, 166, 132))
 
 
@@ -306,9 +331,9 @@ def pad(S, t, writing):
 WHO = (dict(name='Ann', x=-.500, d=BACK, up=.000, k=.90, body=ann_body, head=ann_head, writes=True),
        dict(name='Bob', x=.128, d=BACK, up=.000, k=.95, body=bob_body, head=bob_head, turns=True),
        dict(name='Cass', x=.445, d=BACK, up=-.030, k=.90, body=cass_body, head=cass_head),
-       dict(name='Dee', x=-.025, d=FRONT, up=.010, k=.88, body=dee_body, head=dee_head),
+       dict(name='Dee', x=-.025, d=FRONT, up=.062, k=.88, body=dee_body, head=dee_head),
        dict(name='Eli', x=.278, d=FRONT, up=-.012, k=.92, body=eli_body, head=eli_head),
-       dict(name='Fay', x=.505, d=FRONT, up=-.020, k=.86, body=fay_body, head=fay_head))
+       dict(name='Fay', x=.480, d=FRONT, up=-.020, k=.86, body=fay_body, head=fay_head))
 SEAT = {BACK: .465, FRONT: .425}                                                      # the base of the neck, metres over the platform's floor
 
 

@@ -91,7 +91,7 @@ def _serif(F, img, text, ring, colour, weight=800, tall=1.):
 
 # ------------------------------------------------------------------------------------------------ the room
 @piece('press backdrop', (6., .05, 2.95), {'panel': 'n', 'bay': 'n', 'side': 'n', 'ahead': 'n', 'wood': 'c', 'curtain': 'c', 'carpet': 'c'},
-       {'panel': .44, 'bay': .78, 'side': 1.02, 'ahead': 5.9, 'wood': (128, 62, 44), 'curtain': (38, 62, 104), 'carpet': (66, 68, 80)}, wall=True, band=True)
+       {'panel': .44, 'bay': .78, 'side': 1.02, 'ahead': 5.9, 'wood': (128, 62, 44), 'curtain': (38, 62, 104), 'carpet': (92, 98, 114)}, wall=True, band=True)
 def press_backdrop(p, img, cam, a, t):
     """The end of the room, square on: ceiling, carpet, walls, the wood panel behind the sign, curtains."""
     F = Fr(a, p)
@@ -141,6 +141,7 @@ def press_backdrop(p, img, cam, a, t):
             F.line([(s * u, 0, .02), (s * (u + foot), 0, beam)], INK, DT)
             u, k = u + n, k + 1
     up(-w, w, beam, h, (176, 184, 196), INK, LW)
+    up(-S, S, 0, .09, (52, 54, 64), INK, LW)                                          # a dark skirting: where the wall stops and the carpet starts
     F.line([(-w, 0, beam + .05), (w, 0, beam + .05)], (128, 136, 150), DT)
 
 
@@ -179,8 +180,12 @@ def pentagon_sign(p, img, cam, a, t):
     put = lambda P, c, lw=DT, ln=INK: F.poly([at(*q) for q in P], c, ln, lw)           # noqa: E731
     for i, j, c in ((1, 2, dk(pale, .80)), (3, 4, dk(pale, .80)), (2, 3, lt(pale, .38))):
         put([o[i], o[j], lo[j], lo[i]], c)
-        for q in (.36, .70):                                                          # the rows of windows, as two thin lines
-            F.line([at(o[i][0], o[i][1] - tall * q), at(o[j][0], o[j][1] - tall * q)], line, DT)
+        n = 15 if (i, j) == (2, 3) else 5                                             # its windows, two rows
+        for m in range(n):
+            for z in (.22, .62):
+                e = lambda f, d: (o[i][0] + (o[j][0] - o[i][0]) * f, o[i][1] + (o[j][1] - o[i][1]) * f - tall * d)      # noqa: E731, B023
+                f0 = (m + .28) / n
+                put([e(f0, z), e(f0 + .46 / n, z), e(f0 + .46 / n, z + .20), e(f0, z + .20)], line, 0, None)
     put([(-.062, o[2][1] + .004), (.062, o[2][1] + .004), (.055, lo[2][1] - .006), (-.055, lo[2][1] - .006)], lt(pale, .6))      # the door block
     put(o, pale)
     for k in (.40, .305, .21):                                                      # its rings
@@ -194,17 +199,23 @@ def pentagon_sign(p, img, cam, a, t):
 
 # ------------------------------------------------------------------------------------------------ the eagle (ours)
 def _eagle(put, k=1., plain=False):
-    """A simple eagle with a striped shield, wings up; put(points, fill, lw) in units where the bird is about 1 wide."""
-    brown, dark, white = (122, 72, 52), (92, 54, 42), (238, 234, 224)
+    """A simple eagle with a striped shield, wings spread; put(points, fill, lw) in units where the bird is about 1 wide."""
+    brown, dark, white = (150, 94, 62), (98, 58, 44), (240, 236, 226)
     for s in (-1, 1):
-        wing = [(.05, .06), (.17, .13), (.24, .27), (.27, .43), (.36, .50), (.42, .42), (.47, .33), (.455, .27), (.475, .20), (.435, .15), (.43, .07), (.375, .04), (.35, -.03), (.28, -.05), (.22, -.11), (.12, -.12)]
-        put([(s * x, y) for x, y in wing], brown, 1.)
-        for b in ([(.20, .10), (.36, .19), (.45, .26)], [(.17, .02), (.33, .08), (.43, .13)], [(.25, .22), (.36, .32), (.43, .38)]):
-            put([(s * x, y) for x, y in b], None, 1.)
-    put([(-.07, -.22), (-.13, -.40), (0, -.36), (.13, -.40), (.07, -.22)], white, 1.)                    # tail
-    put(_curve([(-.10, .06), (-.115, -.08), (-.08, -.24), (0, -.29), (.08, -.24), (.115, -.08), (.10, .06), (0, .12)], 5), dark, 1.)
-    put(_curve([(-.080, .05), (-.072, .15), (-.030, .235), (.045, .228), (.078, .16), (.080, .05)], 5), white, 1.)       # head, looking to its right wing
-    put([(.066, .208), (.150, .165), (.074, .146)], GOLD, 1.)
+        root = ((.10, .06), (.14, .11), (.18, .16), (.215, .21), (.245, .26), (.265, .30), (.275, .335))
+        tip = ((.185, -.15), (.285, -.115), (.375, -.035), (.445, .075), (.490, .205), (.500, .345), (.450, .500))
+        for (x0, y0), (x1, y1) in zip(root, tip):                                     # long pointed flight feathers hanging from the raised arm of the wing
+            n = math.hypot(x1 - x0, y1 - y0)
+            ex, ey = (x1 - x0) / n, (y1 - y0) / n
+            q = lambda d, e: (s * (x0 + d * n * ex - e * ey), y0 + d * n * ey + e * ex)      # noqa: E731, B023
+            put([q(0, -.036), q(.60, -.040), q(.88, -.024), q(1, 0), q(.88, .026), q(.60, .040), q(0, .036)], dark, .9)
+        put(_curve([(s * x, y) for x, y in ((.045, .02), (.075, .14), (.150, .275), (.235, .385), (.300, .395), (.325, .345), (.285, .250), (.215, .145), (.130, .010))], 5), brown, 1.)      # the arm of the wing, up to its bend
+    for x in (-.075, 0, .075):                                                        # tail: three white feathers
+        put([(x * .7 - .035, -.22), (x * 1.5 - .045, -.40), (x * 1.5 + .045, -.40), (x * .7 + .035, -.22)], white, 1.)
+    put(_curve([(-.085, .10), (-.110, -.05), (-.080, -.23), (0, -.28), (.080, -.23), (.110, -.05), (.085, .10), (0, .13)], 5), brown, 1.)
+    put([(-.075, .075), (-.040, .040), (-.012, .075), (.018, .040), (.046, .075), (.076, .068), (.070, .15), (.074, .215), (.030, .262), (-.022, .250), (-.052, .195)], white, 1.)      # white head, its ragged ruff
+    put([(.066, .228), (.128, .212), (.150, .160), (.112, .176), (.072, .172)], GOLD, 1.)                 # hooked beak
+    put([(.022, .212), (.050, .222), (.052, .200), (.028, .194)], (40, 34, 36), 0)                     # eye
     if not plain:
         for i, (x, y) in enumerate(((-.36, -.17), (-.33, -.25), (-.27, -.32))):                              # arrows on one side
             put([(-.06, -.21 + .01 * i), (x, y)], (None, GOLD), 2.2)
@@ -283,11 +294,11 @@ def press_flag(p, img, cam, a, t):
         for i, Q in quads:
             put(Q, fold(i, sky if shows == 'blue' or i > 2 else white))
         c = (.055 if shows == 'blue' else .02, 1.16)
-        k = .60
+        k = .62
         bare = img.copy()                                                             # the badge is on the cloth: cut to the flag's own edge
 
         def bird(P, col, lw):
-            P = [(c[0] + x * k * .72, v - .002, c[1] + y * k * 1.22) for x, y in P]
+            P = [(c[0] + x * k * .80, v - .002, c[1] + y * k * 1.10) for x, y in P]
             if isinstance(col, tuple) and col and col[0] is None:
                 F.line(P, INK, DT * lw * 1.7)
                 F.line(P, col[1], DT * lw)
@@ -336,7 +347,7 @@ def _seal(F, img, u, v, z, R):
         F.poly([at(.18 * r * math.cos(g), .18 * r * math.sin(g)), at(.97 * r * math.cos(g - .065), .97 * r * math.sin(g - .065)), at(.97 * r * math.cos(g + .065), .97 * r * math.sin(g + .065))], lt(sky, .42), None)
 
     def bird(P, col, lw):
-        P = [at(x * r * 1.72, y * r * 1.55 - .02 * r) for x, y in P]
+        P = [at(x * r * 1.70, y * r * 1.62 - .02 * r) for x, y in P]
         if isinstance(col, tuple) and col and col[0] is None:
             F.line(P, INK, DT * lw * 1.5)
             F.line(P, col[1], DT * lw * .9)
@@ -371,7 +382,7 @@ def press_lectern(p, img, cam, a, t):
     w, d, h = F.w / 2, F.d / 2, F.h
     lip, deep = h - .035, .205                                                         # the front edge sits a little lower; how deep the front band is
     body = .39
-    wood, foot = (128, 62, 44), .05                                                    # a wood body that widens to the floor, dark blue posts at its corners and middle (wide enough to hide him)
+    wood, foot = (168, 104, 66), .05                                                    # a wood body that widens to the floor, dark blue posts at its corners and middle (wide enough to hide him)
     q = lambda k, z: (k * (body + foot * (1 - z / lip)), -d + .04, z)                  # noqa: E731
     F.poly([q(-1, 0), q(1, 0), q(1, lip - .1), q(-1, lip - .1)], wood, INK, LW)
     for k0, k1 in ((-1, -.90), (-.055, .055), (.90, 1)):
@@ -389,9 +400,11 @@ def press_lectern(p, img, cam, a, t):
     m = float(a['mic'])                                                               # the microphone, bent over towards him
     P = _curve([(m, h - .01), (m + .004, h + .09), (m - .004, h + .18), (m - .022, h + .235)], 8, closed=False)
     F.line([(x, d - .1, z) for x, z in P], INK, 7.)
-    F.line([(x, d - .1, z) for x, z in P], (84, 86, 94), 3.4)
+    F.line([(x, d - .1, z) for x, z in P], (150, 152, 160), 3.4)
     F.drum(m, d - .1, h - .01, h + .015, .022, .018, (60, 62, 70))
     tip = [(m - .008, h + .215), (m - .034, h + .230), (m - .058, h + .292), (m - .046, h + .312), (m - .024, h + .312), (m - .012, h + .29)]
-    F.poly([(x, d - .1, z) for x, z in _curve(tip, 4)], (58, 60, 68), INK, LW)
+    F.poly([(x, d - .1, z) for x, z in _curve(tip, 4)], (150, 152, 160), INK, LW)
+    for z in (.246, .268, .290):                                                      # its mesh
+        F.line([(m - .044 - (z - .246) * .3, d - .1, h + z), (m - .018 + (z - .246) * .1, d - .1, h + z)], (92, 94, 104), DT)
     if a['seal']:
         _seal(F, img, 0., -d - .012, lip - .085, float(a['seal']))
