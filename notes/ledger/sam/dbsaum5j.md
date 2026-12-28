@@ -30,3 +30,16 @@ What most concerns me is why the project began drawing in a house style we don't
 
 It was quickly fixed but I absolutely do not want to see that original style again
 
+### 2026-12-28T16:49:04
+I'd list this finished film as the one to copy for now as it is our latest
+
+### 2026-12-28T16:51:25
+Okay, I don't actually mind a bit of ripple! I think it's distinctive. But the ripple made the buildings in shot one curvy whereas the ones in shot two were alright.
+
+### 2026-12-28T16:52:24
+Can't wait to see it.
+
+### 2026-12-28T16:57:16
+Best hashtags for this film
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
