@@ -118,7 +118,7 @@ def aeroplane(u, beat=None):
     x, y = m['p'][:2]
     late = beat is not None and u > beat
     return dict(hands={'R': m['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3))}, eyes=_eyes(x + .04, y), nod=float(-(y - 1.50) * 22.), turn=float(np.clip(x * 38, -15, 15)),
-                lean=2. + 6. * float(np.clip((m['big'] - 1.) / .12, 0, 1.)), bounce=.0, shrug=.012 if not late else .022)
+                lean=2. + 1.5 * float(np.clip((m['big'] - 1.) / .12, 0, 1.)), bounce=.0, shrug=.012 if not late else .022)
 
 
 def _eyes(x, y):
