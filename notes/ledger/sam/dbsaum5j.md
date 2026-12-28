@@ -3,3 +3,6 @@
 ### 2026-12-28T12:07:30
 Remove hook text and post
 
+### 2026-12-28T12:17:51
+Run final without hook text, thanks for fixing my spelling, let's talk about what happened with the house style and line work after that is rended
+
