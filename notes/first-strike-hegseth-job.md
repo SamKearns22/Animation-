@@ -1,7 +1,7 @@
 # First Strike: Pete Hegseth, his clothes, his toys and his joy (28 Dec; one of five side chats)
 
 Read notes/first-strike-parts.md first (rules for every part), then notes/first-strike-beats.md shots 3 and 5, notes/first-strike.md "What we draw", notes/blocks-faces.md "How to draw a new face" and its verdict on the look, guides/acting-set.md.
-**State:** PROPORTIONS BEING MENDED after Sam's two notes (below). First version done 28 Dec: head, suit, two toys, two joys and both moves, proved in a clip. "For the film" at the foot is all the main chat needs.
+**State:** DONE 28 Dec, proportions mended after Sam's two notes (below), clip sent to him, every check clean; waits for his word on it: head, suit, two toys, two joys and both moves, proved in a clip. "For the film" at the foot is all the main chat needs.
 
 ## From Sam, 28 Dec, in this chat (after the practice clip)
 - **His recordings** ("Hesgeth dialogue including one final line, God Bless America."), saved untouched in source/audio/: first-strike-sam-lines-1-2, -lines-3-4, -line-5, -line-6, -line-7-new (.m4a). Heard: 1-2 "The United States was seconds away from a Cuban drone attack that would have levelled the entire east coast." 3.8 to 11.7 s, "This was the most dangerous moment in our nation's history." 12.6 to 16.7 s; 3-4 "Luckily, we have taken action." 3.8 to 7.1 s, "This morning, we have stopped the threat of Cuban weapon supremacy." 8.3 to 13.1 s; 5 the school trips; 6 the terrorists "neutralised"; 7 NEW, the film's last line: "God bless America."
