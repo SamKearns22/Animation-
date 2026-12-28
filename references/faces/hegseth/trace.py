@@ -5,7 +5,7 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     col=dict(skin=(229, 170, 144), shade=(204, 144, 120), hair=(76, 66, 62), hair_in=(50, 42, 40), strand=(158, 146, 136), brow=(104, 74, 56), lip=(198, 122, 108), line=(122, 74, 56), iris=(62, 72, 66), cloth=(50, 50, 58)),
     head=[(-204, 0), (-195, 50), (-175, 86), (-145, 107), (-100, 118), (-50, 122), (0, 122), (50, 120), (95, 119), (126, 114), (150, 104), (170, 86), (184, 60), (192, 30), (195, 0)],
     profile=profile(-204, 195, tip=68, tipz=84, base=80, mouth=117, brow=54), back=skull(-204),
-    neck=dict(w=82, front=-20, back=-182, top=80, foot=250, flare=.2), bust=[(232, 60, 40), (238, 108, 64), (254, 172, 84), (280, 230, 96), (326, 254, 106), (430, 262, 114)],
+    neck=dict(w=72, front=-20, back=-182, top=80, foot=250, flare=.2), bust=[(232, 60, 40), (238, 108, 64), (254, 172, 84), (280, 230, 96), (326, 254, 106), (430, 262, 114)],
     ear=dict(y=22, z=-118, flare=54, shape=[(0, -36), (10, -48), (25, -52), (37, -40), (41, -16), (36, 10), (25, 33), (13, 50), (3, 54), (-6, 42), (-8, 8)], lines=[[(6, -32), (18, -42), (30, -33), (32, -12), (26, 10), (18, 26)], [(11, -14), (19, -7), (15, 8), (5, 14)]]),
     hair=[dict(
         front=[(-124, 36), (-132, -10), (-138, -60), (-139, -105), (-133, -140), (-116, -172), (-88, -200), (-50, -220), (-6, -231), (36, -226), (74, -210), (106, -184), (130, -150), (143, -108), (144, -62), (137, -12), (126, 36),
@@ -34,5 +34,5 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     # First Strike: innocent joy, a boy at Christmas; the eyes follow the toy. His brows slope down to his nose, so joy lifts their inner ends too: half of it is a minus frown, because more than .5 of `worry` is
     # taken for sorrow while he talks (blocks_speech.kind), and he frowned on the words that matter
     looks=dict(
-        toy=dict(smile=1.3, wide=.9, brow=2.5, worry=.45, frown=-1.4, lids=1.42, squint=.1, jaw=1.0),            # shot 3: brows right up, delighted
-        **{'toy big': dict(smile=1.6, wide=1.15, brow=3.3, worry=.5, frown=-1.7, lids=1.6, squint=.1, jaw=1.2)}))         # shot 5: beside himself
+        toy=dict(smile=1.1, wide=.6, brow=1.9, worry=.35, frown=-.9, lids=1.26, squint=.1, jaw=.8),            # shot 3: brows right up, delighted
+        **{'toy big': dict(smile=1.3, wide=.85, brow=2.4, worry=.35, frown=-.85, lids=1.36, squint=.1, jaw=.95)}))         # shot 5: beside himself

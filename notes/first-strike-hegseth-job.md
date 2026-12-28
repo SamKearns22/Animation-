@@ -8,6 +8,20 @@ Read notes/first-strike-parts.md first (rules for every part), then notes/first-
 - **Note 1:** "I like it but the proportions of everything seems off, especially in comparison to prior films"
 - **Note 2:** "everything should be normal and logical, proportioned, and not a caricature of objects and people. We don't want to cross over into that overemphasized AI look, and we're aiming for a much more understated look, like we've done for our previous films. I wouldn't want our house style to lead us in this direction at all."
 
+**What was wrong, measured with his head's height as the ruler** (Press Secretary, Midterminal, Vetoed, Milburn, Christmas Preach; sam-6 and sam-7):
+
+| | before | finished films / photo | now |
+|---|---|---|---|
+| hand across | .27 | .16 to .20 | .20 |
+| tie at its widest | .20 | .08 to .17 | .13 |
+| toy missile | 25 cm, longer than his head is wide, and swelling up to 1.4 times | a toy a hand can hide half of | 17 cm, at most 1.12 times |
+| elbows while playing | out at shoulder height, like wings | hanging | hanging (blocks_people `elbows`) |
+| swoops and loops | up over his head | small | shoulder to chin |
+| chin to the lectern's top | .8 to 1.0 heads | 1.4 heads (press-secretary; sam-7 1.45) | 1.45 with the lectern at `high 1.0` |
+| suit check, collar, sleeves, neck, grin, bounce | bold | quiet | all brought down |
+
+**Why it slipped:** I checked him beside photos and in his own room, never beside a finished film; the clip was sent on that. Sizes were in true metres (a 1.15 m lectern, a 25 cm toy), but our heads are larger than life (33 cm), so true-size things bury him or look huge beside him: size a thing by his HEAD, as in the finished films.
+
 ## What to draw
 1. **His head,** traced from photos into references/faces/hegseth (4 or more front or three-quarter photos from several sources; `python3 source/wikifetch.py search "Pete Hegseth Pentagon 2026"` lists a dozen free ones; Sam's are references/first-strike/sam-6 and sam-7). What a stranger knows him by, from Sam's photos: dark hair swept straight back and high, greying at the sides; heavy, low, straight brows; a square jaw with light stubble; narrow eyes with lines beside them. House finish, deadpan at rest. Check each photo is him (`source/whophotos.py`).
 2. **His clothes, new** (rule 104, beside sam-6 at full size): dark check suit, white shirt, navy tie with red and white stripes, a pocket square striped like the US flag, a small lapel pin, a dark watch. In story/first_strike-people.txt he is **H** (1.83 m, athletic); take out the template's two people.
@@ -29,7 +43,7 @@ A 5-second clip in the house look (source/practice.py) of both moves behind a pl
 **Plan lines to write** (story/first_strike-plan.txt; the main chat's file, so not written there by me):
 
     shot 3   H face: toy | toy from line 3 end              (the second half keeps the open grin once he stops talking)
-             H hand L: on the lectern .30
+             H hand L: on the lectern .30          (with the lectern at `high 1.0`, below)
              H plays: aeroplane | dive from "action"
     shot 5   H face: toy big | toy big from line 6 end
              H plays: toys big | hit from "neutralised"
@@ -37,6 +51,7 @@ A 5-second clip in the house look (source/practice.py) of both moves behind a pl
 - The main chat had already written both `plays:` lines when this page was finished. **Still to add there:** the two "from line N end" halves (without them his mouth shuts into a small smile when he stops), and the .30, which keeps his hand clear of the paper cup.
 - The practice clip is in the real press room with its reporters, so what it shows is what the film draws.
 - Seen in the room, not mine: a small white bar with a dark outline, right of the lectern in front of the white flag, about x 830, y 1058. It is in pressroom-shot5.jpg too.
+- **The lectern's line** in story/first_strike-places.txt, tried and looked at in story/hegseth-proof-places.txt: `press lectern: at 0 0, depth 3.62, wide 0.92, high 1.0, mic -0.165 (the lectern)`.
 - `plays:` moves his arms, toys, eyes, head, bounce and shoulders. While it is on, `looks:` and arm lines are ignored for him; he looks at the toy, and to us at the end of `toys big`.
 - After `hit` the drone goes up and tips over, the missile stops, and he holds, grinning, till the shot ends. Leave at least 1 second.
 - "neutralised" is now in the shared list of spoken sounds, so his mouth shapes it rightly.

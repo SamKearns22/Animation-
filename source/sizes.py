@@ -27,7 +27,7 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'rare card': (0.063, 0.088), 'graded card': (0.08, 0.135), 'card binder': (0.26, 0.35),        # 26 Dec: a trading card; its grading case 80 x 135 x 6 mm; a nine-pocket zip binder shut, 26 x 35 x 4 cm (its maker's page)
     'A4 paper': (0.21, 0.297), 'biro': (0.145, 0.01), 'pencil': (0.175, 0.008), 'mug': (0.085, 0.095),
     'pint glass': (0.088, 0.15), 'open paperback': (0.22, 0.178), 'clipboard': (0.23, 0.32), 'mjolnir': (0.24, 0.50), 'round shield': (0.76, 0.76),        # what the flat people hold (physical.REAL, 24 Dec)
-    'toy missile': (0.252, 0.12), 'toy drone': (0.22, 0.225),        # First Strike's toys, our own designs, a chunky toy's real size (toys.py; the drone 30 cm across, drawn from a little above)
+    'toy missile': (0.17, 0.08), 'toy drone': (0.15, 0.15),        # First Strike's toys, our own designs, a chunky toy's real size (toys.py; the drone 30 cm across, drawn from a little above)
     'takeaway cup': (0.09, 0.15), 'can': (0.066, 0.115), 'pen pot': (0.08, 0.1), 'desk plant': (0.15, 0.25),
     'phone': (0.072, 0.15), 'laptop open': (0.33, 0.23), 'monitor': (0.55, 0.36), 'keyboard': (0.44, 0.03),
     'lanyard card': (0.054, 0.086), 'playing card': (0.063, 0.088), 'poker chip': (0.039, 0.0033), 'small handbag': (0.25, 0.18), 'briefcase': (0.42, 0.32), 'briefcase, end on': (0.11, 0.32),

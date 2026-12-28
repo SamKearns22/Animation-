@@ -17,11 +17,12 @@ import blocks_shapes as SH
 import blocks_wear as W
 import toys                            # noqa: F401  (what he holds)
 
-CLOTH, CHECK, SHIRT, NAVY, RED, WHITE, FLAG = (62, 64, 78), (50, 50, 61), (243, 242, 238), (38, 44, 84), (186, 44, 52), (240, 236, 228), (50, 86, 154)
+CLOTH, CHECK, SHIRT, NAVY, RED, WHITE, FLAG = (62, 64, 78), (55, 56, 69), (243, 242, 238), (38, 44, 84), (186, 44, 52), (240, 236, 228), (50, 86, 154)
 WATCH = (34, 34, 40)
 B.SEVEN['hegseth'] = dict({k: v for k, v in SH.shape('athletic', 'm').items() if k not in ('short', 'seam', 'style', 'skin', 'hair', 'brow')}, face='hegseth', wear='two_piece', kit='hegseth', design='hegseth', top=CLOTH, legs=CLOTH, shirt=SHIRT, tie=NAVY, square=FLAG, shoe=(40, 30, 28))
+B.SEVEN['hegseth'].update(hand=.80, arms=.90, limb=1.02)      # hands and sleeves as in the finished films (Sam, 28 Dec: "not a caricature of objects and people"): a hand a fifth of his head's height, measured on five of them
 B.CAST['hegseth'] = dict(style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), **B.SEVEN['hegseth'])
-BAND, STEP = .019, .092                # the check's dark bands: how wide, how far apart
+BAND, STEP = .010, .092                # the check's dark bands: how wide, how far apart
 
 
 def suit(s, n):
@@ -32,10 +33,10 @@ def suit(s, n):
         for y in np.arange(-3, 6) * STEP + .035:
             D.append(dict(p=[(-.36, y - BAND / 2), (.36, y - BAND / 2), (.36, y + BAND / 2), (-.36, y + BAND / 2)], c=CHECK, w=0, raw=1, back=back))
     low = .150                                                                                 # where the jacket shuts
-    half = lambda y: (n + .012) * float(np.clip((y - low) / (.462 - low), 0, 1)) ** 1.15        # noqa: E731
+    half = lambda y: (n - .004) * float(np.clip((y - low) / (.462 - low), 0, 1)) ** 1.15        # noqa: E731
     ys = np.linspace(low, .462, 10)
     D.append(dict(p=[(-half(y), y) for y in ys] + [(-n - .006, .56), (n + .006, .56)] + [(half(y), y) for y in ys[::-1]], c=s['shirt'], w=0, raw=1))
-    wide = lambda y: min(float(np.interp(y, [low, .185, .22, .30, .40, .464], [0, .036, .041, .036, .024, .013])), max(0., half(y) - .001))      # noqa: E731  the tie
+    wide = lambda y: min(float(np.interp(y, [low, .185, .22, .30, .40, .464], [0, .024, .027, .024, .017, .011])), max(0., half(y) - .001))      # noqa: E731  the tie
     ty = np.linspace(low, .464, 24)
     D.append(dict(p=[(-wide(y), y) for y in ty] + [(wide(y), y) for y in ty[::-1]], c=s['tie'], w=0, raw=1))
     for y0 in (.425, .335, .240):                                                              # pairs of stripes, white over red, rising to the right

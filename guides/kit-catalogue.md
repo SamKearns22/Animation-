@@ -92,7 +92,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | what | file | notes |
 |---|---|---|
 | **A new prop, from its own photo,** drawn alone from every camera beside it | `source/propsheet.py`, `references/props.txt` | refuses a new kind with no photo; real sizes: `source/sizes.py` |
-| **Toy missile and toy drone** (28 Dec), 25 and 30 cm, held in a fist, no brand | `source/toys.py` | `holds: R toymissile`, `holds: L toydrone`; from the side only, never pointing at us |
+| **Toy missile and toy drone** (28 Dec), 17 cm long and 20 cm across, held in a fist, no brand | `source/toys.py` | `holds: R toymissile`, `holds: L toydrone`; from the side only, never pointing at us |
 | **Everything a film draws, put in its list by itself,** its own drawings too | `source/proprows.py` | runs with any film made from its words; `CANNOT TELL`: say what the thing is in its row; `python3 source/proprows.py FILM` only looks |
 | **Clothes beside a real photo** | `source/garmentcheck.py`, `references/garments/` | rule 104 |
 | **A swarm:** missiles or anything handed in (a drone), one to hundreds, from left, right, high and past the camera, each to its own target with its own trail (28 Dec) | `source/swarm.py` | function of time; `.arrivals` says when and where each lands |
