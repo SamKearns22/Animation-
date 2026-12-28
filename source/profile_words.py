@@ -10,10 +10,12 @@ Never: shine, gradients, even drips, a ring of splatter, long thin runs (they re
   drop ......... a thrown drop, longer the way it flew
   pour ......... one line poured by hand: thick where the hand slows, thin where it hurries
   lids ......... the two o's of `Joos` as a deadpan pair of eyes
+  socials ...... the picture he chose, cut for each app
   smear ........ one stroke of a wet finger, going dry in streaks
   PICS ......... the pictures
 
     python3 source/profile_words.py draw DIR [NAME...]    the pictures, 1080 x 1080
+    python3 source/profile_words.py socials DIR           Sam's picture (4A) in each app's size
     python3 source/profile_words.py four DIR              4 as sent (4A), with the look (4B), as a prop in our films (4C)
     python3 source/profile_words.py line OUT.jpg DIR      all of them as circles at phone sizes, on light and dark
 """
@@ -170,8 +172,8 @@ def pour(a, pts, x, base, u, w, seed):
     return a
 
 
-def done(mask):
-    m = cv2.resize(blur(np.clip(mask, 0, 1), .35), (N, N), interpolation=cv2.INTER_AREA)[..., None]
+def done(mask, px=N):
+    m = cv2.resize(blur(np.clip(mask, 0, 1), .35 * N / px), (px, px), interpolation=cv2.INTER_AREA)[..., None]
     return Image.fromarray((np.array(WHITE) * (1 - m) + np.array(CRAN) * m + .5).astype(np.uint8))
 
 
@@ -256,8 +258,8 @@ def lids(a, look=0., low=.33):
     return (blur(a, 1.3) > .5).astype(np.float32)
 
 
-def poured(eyes=False):
-    """Written by pouring it. eyes: the o's look back (lids)."""
+def poured(eyes=False, bare=False):
+    """Written by pouring it. eyes: the o's look back (lids). bare: the shape alone, for socials()."""
     ms = []
     x = 118
     for i, (p, up, room) in enumerate(((C, 0, .30), (R1, -5, .36), (A, 4, .34), (NN, -4, .46), (B, 3, .42), (R2, -5, .38), (I, 3, 0))):
@@ -275,7 +277,25 @@ def poured(eyes=False):
         return lids(a)
     for z in ((904, 836, 14, 1.35, -14), (957, 803, 6, 1.5, -32)):          # the last of it, lifting away
         drop(a, *z)
-    return done(a)
+    return a if bare else done(a)
+
+
+SOCIALS = {'tiktok-instagram-1080': 1080, 'youtube-800': 800, 'x-400': 400}
+
+
+def socials(d, room=.90):
+    """Sam's picture (4A, 28 Dec) cut for each app: the words centred in the circle by their own outline, reaching `room`
+    of the way to its edge, each size made from the large drawing and never from a smaller one."""
+    a = poured(bare=True)
+    pts = np.argwhere(a > .5)[:, ::-1]
+    (cx, cy), rad = cv2.minEnclosingCircle(cv2.convexHull(pts.astype(np.float32)))
+    k = room * M / 2 / rad
+    a = cv2.warpAffine(a, np.float32([[k, 0, M / 2 - k * cx], [0, k, M / 2 - k * cy]]), (M, M), flags=cv2.INTER_AREA)
+    print(f'words at {k:.0%} of their size, moved {(M / 2 - cx) / K:.0f} across, {(M / 2 - cy) / K:.0f} down')
+    for n, px in SOCIALS.items():
+        out = os.path.join(d, f'cranbrijoos-{n}.png')
+        done(a, px).save(out, optimize=True)
+        print(out)
 
 
 def stare():
@@ -392,6 +412,9 @@ if __name__ == '__main__':
         os.makedirs(a[1], exist_ok=True)
         for i, n in enumerate(FOUR):
             print(save((n, a[1], '4' + 'ABC'[i])), flush=True)
+    elif a[:1] == ['socials']:
+        os.makedirs(a[1], exist_ok=True)
+        socials(a[1])
     elif a[:1] == ['line']:
         print(line(a[1], a[2]))
     else:

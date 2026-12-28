@@ -3,7 +3,7 @@
 **Contents:** Account · The video file · Hook Text · Title and sign-off (only when asked) · What holds viewers · Posting
 
 ## Account
-- **CranbriJoos**, @cranbrijoos (TikTok and X). Bio (3 Nov): **"Jokes about UK politics, global events and other nonsense. Follow to 'lmao'. All opinions are your own. "Superlative cinematography" -- a crow I showed this to."** Picture: the beaver in white fire (`profile/`).
+- **CranbriJoos**, @cranbrijoos (TikTok and X). Bio (3 Nov): **"Jokes about UK politics, global events and other nonsense. Follow to 'lmao'. All opinions are your own. "Superlative cinematography" -- a crow I showed this to."** Picture (Sam, 28 Dec): the words "Cranbri Joos" poured in cranberry juice, red on white (`profile/socials/`, one file per app).
 - **The account's thing** (Sam, 15 Oct): breaking news and current cultural satire, in one consistent look; real politicians are the cast, built once and reused when they are back in the news. The Salt is the one recurring comedy bit. A same-day reaction is 15-25 s with two people; a feature is 30-45 s within 48 hours.
 
 ## The video file

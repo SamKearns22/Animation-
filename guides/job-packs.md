@@ -51,7 +51,7 @@ Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guide
 - **The film's end** (Sam asks for its lessons): `python3 source/kitfilm.py lessons FILM`. New films and jobs go into `notes/ledger/kinds.tsv`; recheck each RECHECK rating in `notes/process-breakdown.md` by judgement and send Sam the file.
 
 ### My accounts (Sam, 26 Oct)
-**CranbriJoos** on every platform. TikTok (main): `www.tiktok.com/@cranbrijoos`. YouTube Shorts second: same name and picture (`profile/cranbrijoos-tiktok-1080-eyes-open.png`, the beaver's face); every Short's description and pinned comment points back to TikTok.
+**CranbriJoos** on every platform. TikTok (main): `www.tiktok.com/@cranbrijoos`. YouTube Shorts second: same name and picture (`profile/socials/`, the name poured in cranberry juice; Sam, 28 Dec); every Short's description and pinned comment points back to TikTok.
 
 ## A tool job (Opus, high to design; medium to build)
 Read: the job's page (`notes/NAME-job.md`) and its line in `notes/next-jobs.md`; the tool's MAP.
