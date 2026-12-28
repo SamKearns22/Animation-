@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import blocks_acts as AC                 # noqa: E402
 import blocks_flat as FL                 # noqa: E402
+import houseline                         # noqa: E402
 
 FPS, SUB, G9 = 24, 10, 9.81
 ROPE, RR = (188, 164, 122), .017
@@ -316,7 +317,7 @@ def own(S, h):
     w = object.__new__(type(S))
     w.__dict__.update(S.__dict__)
     w.px, w.at = S.px * h['size'], (np.asarray(S.at) - (h['x'], h['floor'])) / h['size']
-    w.lw = max(FL.LINE * FL.PEN * w.px, .8 * S.ss)
+    w.lw = houseline.nib(w.px, S.ss)
     return w
 
 

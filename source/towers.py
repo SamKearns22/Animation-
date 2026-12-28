@@ -18,6 +18,8 @@ import cv2
 import numpy as np
 
 import blast as B
+import houseline
+import rustic
 from blast import G, INK
 
 LOOKS = {   # wall, the side's wall, roof, glass, balcony or slab
@@ -253,7 +255,7 @@ class Tower:
             c = np.array([[[q[0], q[1]], [q[2], q[1]], [q[2], q[3]], [q[0], q[3]]] for q in Q])
             c = place(c.reshape(-1, 2)).reshape(-1, 4, 2) - (x0, y0)
             tall = np.abs(c[:, 2, 1] - c[:, 1, 1]).mean() / k
-            pen = 0 if tall < 5 else max(1, int(round((1.2 if tall < 26 else 2.) * k)))
+            pen = 0 if tall < 5 else max(1, int(houseline.line(1.2 if tall < 26 else 2., 2., k) + .49)) if rustic.fine() else max(1, int(round((1.2 if tall < 26 else 2.) * k)))
             for i, q in enumerate(Q):
                 col = q[4] if burnt is None else burnt(i, q)
                 cv2.fillPoly(T, [B._i(c[i])], col, cv2.LINE_AA, B.SH)

@@ -276,6 +276,12 @@ def _steady(args):
 SMOOTH_FILMS = ('dumbsday',)       # drawn without a plan and passed before the rough paper look (26 Dec); nothing is added here
 
 
+def _worn(base):
+    """The look a kept drawing was made with: the last word of its stamp."""
+    w = open(base + '.code').read().rsplit(' ', 1)[-1]
+    return w if w in ('rough', 'straight') else 'smooth'
+
+
 def _frame_once(args):
     i, reuse = args
     j = _JOB
@@ -283,7 +289,7 @@ def _frame_once(args):
     j['set_ss'](j['ss'])
     path = os.path.join(j['cache'], f'{i:04d}.png')
     import rustic
-    rustic.ON[0] = j.get('rough', False)            # the house look for everything, a plan or not (Sam, 27 Dec); only the films Sam passed before it (SMOOTH_FILMS) keep their clean line
+    rustic.wear(j.get('wears', 'smooth'))           # the house look for everything, a plan or not (Sam, 27 Dec); only the films Sam passed before it (SMOOTH_FILMS, rustic.KEPT) keep their own
     import fixtrace                               # fixcheck.py (Sam, 21 Dec): each bearded head's place, beside the
     fixtrace.start()                              # frame (NNNN.fix.json), for the fix checks
     reuse = reuse and frame_kept(path, j['prints'][i])   # kept only if drawn by this code
@@ -374,8 +380,10 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     look = HOUSE_LOOK if look is None else look
     # of: the film's own module (film_plan gives it). The program that was started is only a guess: a helper script started Christmas Preach's posted final (27 Dec), had no plan, and the film was drawn in the old clean line
     main = of or sys.modules.get('__main__')
-    rough = main.FROM_PLAN.D.get('look') != 'smooth' if hasattr(main, 'FROM_PLAN') else not str(name).startswith(SMOOTH_FILMS)
-    print('look: ' + ('the house look (rough paper)' if rough else 'the old clean line'), flush=True)
+    import rustic
+    wears = main.FROM_PLAN.D.get('look') if hasattr(main, 'FROM_PLAN') else 'smooth' if str(name).startswith(SMOOTH_FILMS) else rustic.look_of(name)
+    rough = wears != 'smooth'                       # the paper look; its edge: wears
+    print('look: ' + {'straight': 'the house look (straight, clean, fine line on paper)', 'rough': 'the rough edge of 26 Dec (a film Sam passed in it)', 'smooth': 'the old clean line'}[wears], flush=True)
     film = one_copy(main)                         # Vetoed lessons fix 3: `import FILM` mid-frame finds this copy
     held = os.path.splitext(out)[0] + '.held.mp4'  # chat 30 (Sam's Y, 15 Nov): a stopped render's video, kept aside
     for f in (out, held):                         # rule 66 (Sam, 3 Nov): never an old file standing in for a new render:
@@ -404,7 +412,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
     import quickrender as Q
     review = Q.review(size, ss)
-    code = {i: c + (f' people {Q.FINE}' if review else '') + (' rough' if rough else '') for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others
+    code = {i: c + (f' people {Q.FINE}' if review else '') + ('' if wears == 'smooth' else ' ' + wears) for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others
     # Hairline rollout (Sam, 19 Dec: "Make it so the new hairstyles are automatically adopted by the next animatic and
     # onwards"): the cache remembers the film's new-film drawing switches (people.KIT_SWITCHES: the grown hairline and
     # every kit switch after it) its frames were drawn with. When they differ, no frame drawn before is kept, even with
@@ -424,7 +432,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         for i in range(first, n):                 # stamp names the whole code, so any edit made every frame stale and a 2-shot
             if shot_of(i / fps) not in redo:      # fix redrew the film (45 min). The caller names what changed; the rest keep
                 base = os.path.join(cache, f'{i:04d}')   # their drawing (stamped again with this code).
-                if os.path.exists(base + '.png') and os.path.exists(base + '.code') and open(base + '.code').read().endswith(' rough') == rough:      # never a drawing in the other look (27 Dec)
+                if os.path.exists(base + '.png') and os.path.exists(base + '.code') and _worn(base) == wears:      # never a drawing in the other look (27 Dec)
                     with open(base + '.code', 'w') as fh:
                         fh.write(code[i])
     lost = set()                                  # --redo-frames 340,341: just those frames drawn again (a faulty frame)
@@ -459,11 +467,11 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         stamp = False
     _JOB.update(prints=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
                 shot_of=shot_of, stamp=stamp, look=look, film=main, review=review,
-                rough=rough)
+                rough=rough, wears=wears)
     fine, t_start = Q.people(True) if review else None, time.time()
     fresh = [i for i in range(first, n) if not (i in lost or shot_of(i / fps) in redo or frame_kept(os.path.join(cache, f'{i:04d}.png'), code[i]))]
-    was_look = {open(f).read().endswith(' rough') for i in range(first, n) for f in [os.path.join(cache, f'{i:04d}.code')] if os.path.exists(f)}      # kept drawings all in the other look: nothing to compare (it took 7 minutes on the Commons, 27 Dec)
-    if review and not span and not redo and fresh and rough in was_look and (old_sw == switches or old_sw is None):
+    was_look = {_worn(f[:-5]) for i in range(first, n) for f in [os.path.join(cache, f'{i:04d}.code')] if os.path.exists(f)}      # kept drawings all in the other look: nothing to compare (it took 7 minutes on the Commons, 27 Dec)
+    if review and not span and not redo and fresh and wears in was_look and (old_sw == switches or old_sw is None):
         with Helpers() as pool:        # 24 Dec: which shots did the change of code really change?
             same, tried, todo = Q.sort_out([i for i in range(first, n) if i not in lost], shot_of, fps, cache, code, pool)
         if tried:

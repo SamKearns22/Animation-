@@ -506,7 +506,9 @@ class Piece:
     def draw(self, img, cam, t):
         import body as B
         lc = B.Local(cam, self.ox, self.oy, self.k)
-        self.kind['fn'](B.Pen(img, lc), img, lc, self.args, t)
+        pen, fn = B.Pen(img, lc), self.kind['fn']
+        pen.full = getattr(sys.modules.get(fn.__module__), 'LW', B.Pen.full)      # this module's own number for an outline (houseline.py)
+        fn(pen, img, lc, self.args, t)
 
     def screen_box(self):
         """The front face's box on the screen (world px at zoom 1), for the checks."""

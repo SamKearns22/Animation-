@@ -31,6 +31,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
+import houseline                         # noqa: E402
 import rustic                            # noqa: E402
 import blocks_folk as FO                # noqa: E402
 import blocks_poses as PO               # noqa: E402
@@ -455,7 +456,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     def page(bg):
         S = FL.Sheet((w, h), at, ppm, ss=ss)
         S.im[:] = bg
-        S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * SS)
+        S.lw = houseline.nib(S.px, ss, SS)
         S.page = SS
         S.again = bool(only)
         if shadow and not clear:
@@ -464,7 +465,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             first(S, G)
         if follow:
             S.follow()
-        if rustic.ON[0] and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
+        if rustic.rough() and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
             before = S.im.copy()
             FL.person(S, G)
             theirs.append(cv2.resize(rustic._changed(S.im, before), (w, h), interpolation=cv2.INTER_AREA))
@@ -511,7 +512,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         return G
     under[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
     img.paste(Image.fromarray(under).crop(trim).convert(img.mode), bx[:2])
-    if rustic.ON[0]:
+    if rustic.rough():
         rustic.mine(img, bx, (own if own is not None else a)[trim[1]:trim[3], trim[0]:trim[2]] * (a[trim[1]:trim[3], trim[0]:trim[2]] > 0) > 0)
     return G
 
@@ -530,6 +531,7 @@ def spot(G, name, cam, x, floor, m):
 # ------------------------------------------------------------------------------------------------ the sheet
 def _cell(a):
     film, text, who, view, px, H = a
+    rustic.wear(rustic.look_of(film))
     cast(film, text)
     f = PO.turn(PO.stand(who), view)
     S = FL.Sheet((int(px * .95), H), (0, H / px / 2 - .10), px, bg=(230, 226, 220))

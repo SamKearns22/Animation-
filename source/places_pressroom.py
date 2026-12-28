@@ -18,7 +18,7 @@ from body import INK
 from places_furniture import Fr, _words, lt, piece
 from setparts import dk, mix
 
-LW, DT = 1.1, .75             # finer than the house's 1.6 and 1.1: this room is a quiet background (Sam, 28 Dec: "understated")
+LW, DT = 1.1, .75             # an outline, a line inside: First Strike's own widths (Sam, 28 Dec: "understated"). A new film's: houseline.py
 GOLD, NAVY, RED, CREAM = (206, 164, 74), (38, 46, 92), (178, 48, 52), (236, 232, 222)
 
 

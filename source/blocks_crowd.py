@@ -23,6 +23,7 @@ import blocks_flat as FL
 import blocks_folk as FO
 import blocks_moves as M
 import blocks_poses as PO
+import houseline
 from blocks_dance import JOY, K, SMILE, flip
 from blocks_reel import CROSS
 
@@ -291,7 +292,7 @@ def seats(n=18, what=None, seed=9, size=(1080, 720), rows=3, tall=2.5, step=.40,
         S = 3
         dk = lambda c, a: tuple(int(v * a) for v in c)
         big = cv2.resize(im, None, fx=S, fy=S, interpolation=cv2.INTER_LINEAR)
-        pen = max(1, int(round(max(FL.LINE * FL.PEN * px, .8) * S)))
+        pen = max(1, int(round(houseline.nib(px * S, S, 1.))))
         y_ = lambda h, z: h - LAP * z                                        # a height h, z ahead of the hips, as we see it from a little above
         lip = y_(SEAT, .36)
         for a, b, c in ((.92, .40, bench), (.965, .915, wood), (y_(SEAT, -.16), lip, tuple(min(255, int(v * 1.22)) for v in bench)), (lip, lip - .085, bench), (lip - .085, y_(.0, .30), dk(bench, .74))):      # back, rail, the seat's top, its front edge, the panel under it

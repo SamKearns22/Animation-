@@ -19,6 +19,8 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import houseline               # noqa: E402
+import rustic                  # noqa: E402
 from ink import INK              # noqa: E402
 from setparts import dk, mix     # noqa: E402
 
@@ -27,7 +29,7 @@ SPEED = 23.                      # metres a second the air view slides to the ri
 START = {'bay': 0., 'air': 0.}   # when each view's shot begins on the film's clock (the film sets it)
 THINGS = {}                      # {view: [things]}: drones, missiles, lasers: anything with items(blast.View, seconds of the shot) -> [(metres away, paint(array))], each laid at its own distance among the towers
 RAID = {}                        # {view: miami_hit.attack(...)}: the city under attack; empty, it stands whole
-LW, DT = 2, 1                    # the outline and the line inside a shape, in dots of a 1080 page
+LW, DT = 2, 1                    # an outline, a line inside a shape: First Strike's own widths. A new film's: houseline.py
 SUN = (.86, -.51)                # where the light comes from, on the plan: over the sea on the right, a little on our side
 
 
@@ -62,7 +64,7 @@ class Pen:
 
     def lines(self, qs, col=INK, lw=DT, shut=False):
         if len(qs):
-            cv2.polylines(self.a, [np.round(np.asarray(q, float) * 16).astype(np.int32) for q in qs], shut, self.c(col), max(1, int(round(lw * self.k))), cv2.LINE_AA, 4)
+            cv2.polylines(self.a, [np.round(np.asarray(q, float) * 16).astype(np.int32) for q in qs], shut, self.c(col), max(1, int(houseline.line(lw, LW, self.k, True) + .49)) if rustic.fine() else max(1, int(round(lw * self.k))), cv2.LINE_AA, 4)
 
 
 # ================================================================================================ the lens
@@ -106,6 +108,8 @@ def view_of(L):
 def rough(q, key, ppm, amp=1.9, shut=True):
     """An outline cut by hand: each edge in a few straight snips, nudged, always the same for the same thing (it goes along with it when the camera slides)."""
     q = np.asarray(q, float)
+    if rustic.fine():
+        return q                                                # straight edges (Sam, 28 Dec)
     out, n = [], len(q)
     for i in range(n if shut else n - 1):
         a, b = q[i], q[(i + 1) % n]
@@ -1004,7 +1008,6 @@ def draw_ground(a, L, t):
 def own_line(img, view, L=None):
     """A tower's edges are cut by hand once, in rough(), and are otherwise ruled straight. The set's own wobble on top of that bent every wall and row of windows (Sam, 28 Dec: "a little wobbly in their lines"), and in the air
     view, which slides, it would ripple as well: so it is kept off the whole air view, and off the bay view down to the shore (the water keeps it)."""
-    import rustic
     w, h = img.size
     m = np.ones((h, w), bool)
     if view == 'bay':

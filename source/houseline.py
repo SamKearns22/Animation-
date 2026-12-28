@@ -1,4 +1,12 @@
-"""MAP: one line weight for every kit (R8 A6, 27 Nov).
+"""MAP: THE HOUSE LINE: one fine, even outline for everything (Sam, 28 Dec: "One fine outline for everything, as thin as Hegseth's press room": "Y"). The numbers are here and nowhere else.
+  LW, DT ................. the outline, and the line inside a shape, in dots of the finished 1080 page
+  line(asked, full, k) ... what a pen really draws. asked: the width a drawing asks for; full: that module's own number for an outline; k: dots of its sheet to a finished one. In a new film a module's number only
+                           says WHICH line it is (an outline, a line inside, a hair), or that it is a thing with a thickness of its own (a cable, a pole: thing=True). How thick a line is comes from here.
+                           In a film that keeps the line it was passed with (rustic.KEPT) it comes back as asked.
+  nib(px, ss, page) ...... a person's line on a sheet: finer when they are small, never thicker than LW
+  Every flat pen asks one of the two: body.Pen (all sets), blocks_flat.Sheet (people, cards, held things), places_miami.Pen, places_havana.Cut, drone, blast (towers, swarm), blocks_reporters, blocks_crowd, practice.
+  python3 source/linetest.py   draws and measures it, beside our posted films
+Below: the older rule for the old solid kits (whale, wolf, horse, robot), matched to the old solid people (R8 A6, 27 Nov).
 Open Wounds note 16 (Sam, 26 Nov: "the line work on the wolves is very thick in comparison to our house style") was
 one kit drawing its own outline. The fix there (wolf.house_ctx) is now the shared rule: every kit's outline is the
 people's own at the same size on screen.
@@ -19,6 +27,26 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rustic                # noqa: E402  (which line this film has)
+
+LW, DT = 1.1, .75            # Sam, 28 Dec
+
+
+def line(asked, full, k=1., thing=False, small=1.):
+    """The width to draw, in dots of the sheet. small: under 1 for something drawn small, whose line goes down with it."""
+    if not rustic.fine():
+        return asked * k
+    r = asked / full
+    if thing and r >= 1.5:
+        return asked * k                                    # a cable, a clock's hand: its own thickness
+    return (LW * small if r >= .8 else min(asked, DT)) * k
+
+
+def nib(px, ss=1, page=None):
+    """A person's line on a sheet: px dots of the sheet to a metre; ss: how many times too big it is drawn; page: dots of the page to a finished one."""
+    import blocks_flat as FL
+    own = max(FL.LINE * FL.PEN * px, .8 * ss * (page or 1.))
+    return min(own, LW * ss * (page or max(1., rustic.PAGE[0]))) if rustic.fine() else own
 
 OUT = (20, 16, 16)          # the house ink (satire_style.OUT)
 INK_SEEN = (22, 18, 19)     # the people's ink as it lands in a frame (measured, 27 Nov)

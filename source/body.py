@@ -18,6 +18,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import houseline
+import rustic
 from ink import INK, curve, oval, soft
 
 
@@ -102,11 +104,19 @@ class Pen:
         self.img, self.cam = img, cam
         self.d = ImageDraw.Draw(img)
 
-    def w(self, lw):
-        return max(1, int(round(lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6)))
+    full = 1.6                           # what the module drawing calls an outline (its own LW; places.Piece.draw sets it). It says which line is meant; how thick that is: houseline.py
 
-    def true_w(self, lw):
-        return max(1.0, lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6) if SMOOTH[0] else self.w(lw)
+    def wide(self, lw, thing=False):
+        if not rustic.fine():
+            return lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6
+        s = max(0.25, self.cam.s) ** 0.6
+        return houseline.line(lw * 0.75 * s, self.full * 0.75 * s, SS, thing, min(1.0, s))
+
+    def w(self, lw, thing=False):
+        return max(1, int(round(self.wide(lw, thing))))
+
+    def true_w(self, lw, thing=False):
+        return max(1.0, self.wide(lw, thing)) if SMOOTH[0] else self.w(lw, thing)
 
     _part = None                         # the open part's mask drawer (see part()), else None
     _cover = None                        # [mask drawer, the body's points, body drawn yet] while cover() is open
@@ -126,17 +136,17 @@ class Pen:
                 self._part[1] = max(self._part[1], self.true_w(lw))
                 return
         if line:
-            self._stroke(q + [q[0]], line, lw)
+            self._stroke(q + [q[0]], line, lw, fill is None and tuple(line[:3]) != tuple(INK[:3]))
         elif fill is not None and SMOOTH[0]:              # a soft shape with no outline: its own edge smoothed (shading crawled too)
             self._stroke(q + [q[0]], fill, None)
 
-    def _stroke(self, q, colr, lw):
+    def _stroke(self, q, colr, lw, thing=False):
         """One line as it should look: its true width, soft at the edge (SMOOTH). lw None: only a shape's hard edge softened."""
         if not SMOOTH[0] or self.img.mode not in ('RGB', 'RGBA') or len(q) < 2:
             if lw is not None:
-                self.d.line(q, fill=colr, width=self.w(lw), joint='curve')
+                self.d.line(q, fill=colr, width=self.w(lw, thing), joint='curve')
             return
-        soft_stroke(self.img, q, colr, 1.0 if lw is None else self.true_w(lw))
+        soft_stroke(self.img, q, colr, 1.0 if lw is None else self.true_w(lw, thing))
 
     def cover(self, started=False):
         """Right first time, limit 1 (Open Wounds cast v2, Sam's n6: "Kemi's orange detailing travels over her white
@@ -217,7 +227,7 @@ class Pen:
         self.poly(pts, fill, line, lw)
 
     def line(self, pts, colr=INK, lw=4):
-        self._stroke([self.cam.P(*p) for p in pts], colr, lw)
+        self._stroke([self.cam.P(*p) for p in pts], colr, lw, True)
 
 
 def canvas(colr=(0, 0, 0)):

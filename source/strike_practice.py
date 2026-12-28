@@ -16,6 +16,7 @@ import practice                  # noqa: E402
 import swarm                     # noqa: E402
 import towers                    # noqa: E402
 
+practice.LOOK[0] = 'rough'       # First Strike's practice clip, passed by Sam 28 Dec: it comes out as it was
 DAY, SECS = 4.4, 8.3
 
 

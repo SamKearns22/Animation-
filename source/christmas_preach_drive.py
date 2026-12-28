@@ -26,6 +26,7 @@ import blocks_flat as FL         # noqa: E402
 import blocks_haul as H          # noqa: E402
 import cosmic as C               # noqa: E402
 import kit                       # noqa: E402
+import houseline                 # noqa: E402
 import rustic                    # noqa: E402
 
 FPS, D0 = 24, 8.5
@@ -259,7 +260,7 @@ def on(img, cam, box, fn, dark=0.):
     S = FL.Sheet((w, h), ((b[0] + w / 2 - X) / ppm, (Y - b[1] - h / 2) / ppm), ppm, ss=ss)
     was = np.array(img.crop(b).convert('RGB'))
     S.im[:] = big = np.repeat(np.repeat(was, ss, 0), ss, 1)
-    S.lw = max(FL.LINE * FL.PEN * S.px, .8 * ss * img.size[0] / 1080)
+    S.lw = houseline.nib(S.px, ss, img.size[0] / 1080)
     fn(S)
     a = cv2.resize((S.im != big).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(S.im, (w, h), interpolation=cv2.INTER_AREA)

@@ -10,3 +10,5 @@ cost-cutting-job	built	vetoed	12	yes	film_plan faults on the proof scene drawn t
 cost-cutting-job	built	patriot-christmas	24	yes	a move that would jump or somebody gone mid-shot is refused by line number (faults: would jump; is gone in the middle of the picture); tried on the proof scene, not on the old film's own code
 clipping-job	built	patriot-christmas	34	no	old-style Santa: the own-arm check reads flat people only; the same fault staged on a flat person is caught (clip_probe own, swap)
 cost-cutting-job	built	huangderful-notes	29	no	proof scene with Clive told to face Priya: he is drawn side on to her; but a plan that leaves somebody facing us when they should watch another is drawn as written and not flagged
+house-line	built	first-strike	5	yes	first_strike.picture(3) with the house look: the towers' edges are straight, line 3.3 to 1.5 dots
+house-line	built	brexit-is-done-notes	16	no	the wolves are an old solid kit, on houseline's older rule

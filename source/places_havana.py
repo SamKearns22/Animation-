@@ -28,6 +28,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.modules.setdefault('places_havana', sys.modules[__name__])      # run by itself it is still the one copy the kit uses
+import houseline               # noqa: E402
+import rustic                  # noqa: E402
 from drone import _hull, bench, cut, draw as drone_draw, fill, stroke, tone      # noqa: E402
 from ink import INK                                                              # noqa: E402
 from places_parts import kind                                                    # noqa: E402  (first: it loads the rest)
@@ -148,13 +150,13 @@ class Cut:
         if col is not None:
             fill(self.arr, q, col)
         if line:
-            stroke(self.arr, q, self.pen * lw, self.r, line)
+            stroke(self.arr, q, houseline.line(self.pen * lw / self.ss, self.pen / self.ss, self.ss), self.r, line)
 
     def rect(self, u0, u1, z0, z1, col, line=INK, lw=1.):
         self.poly([(u0, z0), (u1, z0), (u1, z1), (u0, z1)], col, line, lw)
 
     def line(self, pts, lw=.6, col=INK):
-        stroke(self.arr, self.at(pts), max(1.1, self.pen * lw), self.r, col, shut=False)
+        stroke(self.arr, self.at(pts), max(1.1, houseline.line(self.pen * lw / self.ss, self.pen / self.ss, self.ss, True)), self.r, col, shut=False)
 
     def bar(self, a, b, w, col, lw=.8, w2=None):
         """A straight beam from a to b, w metres thick."""

@@ -19,6 +19,9 @@ import sys
 import cv2
 import numpy as np
 
+import houseline               # noqa: E402
+import rustic                  # noqa: E402
+
 INK = (24, 20, 22)
 G = 9.8
 PAL = {
@@ -60,7 +63,7 @@ def scene(img, view, t, things):
 
 # ------------------------------------------------------------------------------------------------ painting
 SH = 4                                      # cv2's parts of a dot
-LINE = 2.4                                  # the one line, dots at 1080 wide
+LINE = 2.4                                  # `an outline` here, dots at 1080 wide: First Strike's own width. A new film's: houseline.py
 
 
 def _i(p):
@@ -72,13 +75,13 @@ def poly(a, pts, fill=None, line=LINE, ink=INK, shut=True):
     if fill is not None:
         cv2.fillPoly(a, [q], fill, cv2.LINE_AA, SH)
     if line:
-        cv2.polylines(a, [q], shut, ink, max(1, int(round(line * a.shape[1] / 1080))), cv2.LINE_AA, SH)
+        cv2.polylines(a, [q], shut, ink, max(1, int(houseline.line(line, LINE, a.shape[1] / 1080, True) + .49)) if rustic.fine() else max(1, int(round(line * a.shape[1] / 1080))), cv2.LINE_AA, SH)
 
 
 def heap(a, shapes, fill, line=LINE):
     """Many lumps [(points round 0, x, y, wide, tall)] in dots, one colour, one line round the lot. Lumps off the page or under a dot are left out."""
     h, w = a.shape[:2]
-    e = line * w / 1080
+    e = houseline.line(line, LINE, w / 1080)
     keep = [s for s in shapes if s[3] > 1.2 and -s[3] * 2 < s[1] < w + s[3] * 2 and -s[4] * 2 < s[2] < h + s[4] * 2]
     for grow, c in ((e, INK), (0., fill)):
         for u, x, y, rx, ry in keep:

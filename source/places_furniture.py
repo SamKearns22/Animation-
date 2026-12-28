@@ -31,7 +31,7 @@ from body import INK
 from places_parts import kind
 from setparts import dk, mix
 
-LW = 1.6                         # the house's one line; DT: the same line for detail inside a shape
+LW = 1.6                         # `an outline`, and DT `a line inside a shape`: which line is meant. How thick each is drawn: houseline.py, the one place (these are the widths only in the films of rustic.KEPT)
 DT = 1.1
 WHITE = (255, 255, 255)
 CUT = .004                       # m: how far a hand-cut corner strays

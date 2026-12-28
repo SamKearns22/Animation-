@@ -30,6 +30,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import houseline               # noqa: E402
+import rustic                  # noqa: E402
 from ink import INK                                     # noqa: E402
 
 SPAN, LONG = 2.4, .86            # m. No size is published. The grey one stands on a bench scale (about 32 cm wide): its middle is about 36 cm across, and the orange one is about 6.5 middles wide
@@ -117,6 +119,9 @@ def stroke(arr, q, w, rnd, col=INK, shut=True):
     """The one pen line, pressed a little harder here and there."""
     q = np.asarray(q, float)
     n = len(q)
+    if rustic.fine():                       # one even line (Sam, 28 Dec)
+        cv2.polylines(arr, [_i(q)], shut, (*col, 255)[:arr.shape[2]], max(1, int(w + .49)), cv2.LINE_AA, _S)
+        return
     if w < 1.15:
         cv2.polylines(arr, [_i(q)], shut, (*col, 255)[:arr.shape[2]], 1, cv2.LINE_AA, _S)
         return
@@ -135,6 +140,8 @@ def stroke(arr, q, w, rnd, col=INK, shut=True):
 
 def cut(q, rnd, by):
     """Corners and long edges cut by hand: every long edge has one or two shallow snips."""
+    if rustic.fine():
+        return np.asarray(q)                # straight edges
     out = []
     n = len(q)
     for i in range(n):
@@ -168,7 +175,7 @@ def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., tur
         return L
     below = L.faces((0, 0, -1))
     wing = tone(main, .86 if below else 1.)
-    pen = min(2.6, max(1., wide / 220))      # fine, even on a near one (Sam, 28 Dec: "understated")
+    pen = min(houseline.line(2.6, 2.6, max(1., rustic.PAGE[0])) if rustic.fine() else 2.6, max(1., wide / 220))      # fine, even on a near one (Sam, 28 Dec: "understated")
     lined, some, full = wide >= 27, wide > 62, wide > 150
     opened = opened or side == 'bench'
     ink = INK if dark > .6 else tone(INK, .7)
@@ -306,7 +313,6 @@ def _apply(img, items):
         return img
     from PIL import Image
 
-    import rustic
     img.paste(Image.fromarray(a, img.mode), (x0, y0))
     rustic.mine(img, (x0, y0, x1, y1), (a[..., :3] != was[..., :3]).any(2))      # it has its own rough line: the set's, which stands still on the page, would crawl over it
     return img
@@ -361,7 +367,7 @@ def bench(img, x, y, scale, seed=0, way=1, dark=1., wide=2.3, turn=52):
     was = a.copy()
     r = random.Random(seed * 131 + 5)
     ink = INK if dark > .6 else tone(INK, .7)
-    pen = min(4.2, max(1., 2.4 * scale / 140))
+    pen = min(houseline.line(4.2, 4.2, max(1., rustic.PAGE[0])) if rustic.fine() else 4.2, max(1., 2.4 * scale / 140))
     L = _Lay(x - x0, y - y0, scale, (0, -12), 0)
     w = wide / 2
     steel, wood = tone((112, 118, 122), dark), tone((176, 126, 82), dark)
@@ -383,7 +389,6 @@ def bench(img, x, y, scale, seed=0, way=1, dark=1., wide=2.3, turn=52):
     if pil:
         from PIL import Image
 
-        import rustic
         img.paste(Image.fromarray(a, img.mode), (x0, y0))
         rustic.mine(img, (x0, y0, x1, y1), (a[..., :3] != was[..., :3]).any(2))
     else:

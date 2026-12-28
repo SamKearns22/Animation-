@@ -1,0 +1,21 @@
+# The house line's proof (notes/house-line-job.md, 28 Dec): an ordinary room and an ordinary street, as the kit has them.
+
+# place: office
+colours: wall 206 216 210
+
+## plan (an ordinary office)
+ready: office
+
+## view: office (the whole room, straight on)
+camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
+people: A 3.6, B 4.7
+
+# place: street
+colours: brick 180 98 76 | trim 232 224 206 | tarmac 112 115 122 | pavement 186 181 171
+
+## plan (an ordinary street)
+ready: street
+
+## view: street (looking along it, on the right-hand pavement)
+camera: up 1.45, horizon 960, lens 1250, at 4.15 0, facing -9
+people: A 3.4, B 3.4

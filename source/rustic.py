@@ -1,5 +1,7 @@
-"""MAP  rustic: the rough paper look, built in (Sam, 26 Dec: "I think I want the original option 1 with the scissor cut edges. I like the calmer eyes too"; passed on the clip animations/rustic-look-moving.mp4).
-Every new film has it with nothing to write. `look: smooth` in a plan is only for Patriots 2 (Sam, 27 Dec: the rough look is the house style). A film made before the plan files is always smooth (film_engine).
+"""MAP  rustic: the paper look, built in: the paper's colours, shadows and grain, pencil in the hair, calmer eyes (Sam, 26 Dec). Every new film, clip and picture has it with nothing to write.
+The edge is STRAIGHT, CLEAN AND FINE (Sam, 28 Dec; notes/house-line-job.md). The ripple, the snips and the swelling pen below are off: only the films in KEPT, drawn before that day, still have them, and no plan word turns them on.
+
+  EDGE, KEPT, look_of, wear, rough, fine .. which line this film has; how thick it is: houseline.py
 
   ON[0] .................. the one setting. film_plan.film sets it from the plan; read it when drawing, never when a file is loaded
   noise, field, levels ... the wobble: a fixed lattice of numbers read in a thing's OWN place and size, so an edge never crawls: levels() is for something that grows or shrinks (a zoom, a walk to us)
@@ -21,6 +23,30 @@ import numpy as np
 from scipy import ndimage as nd
 
 ON = [True]
+EDGE = ['straight']           # 'straight': clean straight edges and one even pen (houseline.py), for every new film, clip and picture (Sam, 28 Dec: "A straight and clean, like Christmas Preach"). 'rough': the ripple, the
+#                               scissor snips and the swelling pen of 26 Dec, OUT ("I absolutely do not want to see that original style again"): only for a film in KEPT
+KEPT = {'first-strike': 'rough', 'commons': 'rough', 'christmas-preach': 'rough', 'rough-look': 'rough', 'patriots-2-new': 'smooth'}      # films drawn, and seen by Sam, before 28 Dec: they come out as they were. Nothing is added here
+
+
+def look_of(name):
+    """'straight', 'rough' or 'smooth' (the old clean line, without the paper look's colours, eyes and pencil): what this film is drawn with."""
+    return KEPT.get(str(name).replace('_', '-'), 'straight')
+
+
+def wear(look):
+    """From here on everything is drawn with this look."""
+    ON[0], EDGE[0] = look != 'smooth', 'rough' if look == 'rough' else 'straight'
+
+
+def rough():
+    return ON[0] and EDGE[0] == 'rough'
+
+
+def fine():
+    """The house line: straight, even, one width (houseline.LW)."""
+    return ON[0] and EDGE[0] != 'rough'
+
+
 PRESS = [1.]                  # how hard the pen presses (its thick places): 1 the house's; less for a film whose lines must stay fine (First Strike: "a much more understated look", Sam, 28 Dec)
 CALM, FLOOR = .84, .72        # lids come down to this much of how they were, but never past where they show this share of the iris; eyes already that low are left alone (the King's: "become too closed?", Sam, 26 Dec)
 SNIP = .27, .036              # the head's scissor snips: how long, how far out (100 head units)
@@ -73,19 +99,26 @@ def snip(D):
     import blocks_face as BF
     h, w = D.N.shape
     r, P0 = BF.RES, BF.PIVOT
-    Y, X = np.mgrid[:h, :w].astype(np.float32)
-    T = np.stack([X.ravel() / r + D.box[0] - P0[0], Y.ravel() / r + D.box[1] - P0[1]], 1) @ D.R[:2, :2] * [np.sign(D.R[0, 0]) or 1, 1]
-    q = T / 100. / SNIP[0]
-    dx, dy = (noise(i, q[:, 0], q[:, 1], 1.).reshape(h, w) * SNIP[1] * 100 * r for i in (0, 2))
-    D.N, D.D = (cv2.remap(v.astype(np.float32), (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_NEAREST).astype(v.dtype) for v in (D.N, D.D))
+    if rough():
+        _snips(D, h, w, r, P0)
     n = (D.N == BF.NECK).astype(np.uint8)                              # a sliver of neck beside the jaw is jaw: its own line ran beside the jaw's, in specks, when a head shook
     if n.any():
         thin = n & ~cv2.morphologyEx(n, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(4 * r)) + 1,) * 2))
         D.N[(thin > 0) & (cv2.dilate((D.N == BF.SKIN).astype(np.uint8), np.ones((2 * int(round(5 * r)) + 1,) * 2, np.uint8)) > 0)] = BF.SKIN
 
 
+def _snips(D, h, w, r, P0):
+    Y, X = np.mgrid[:h, :w].astype(np.float32)
+    T = np.stack([X.ravel() / r + D.box[0] - P0[0], Y.ravel() / r + D.box[1] - P0[1]], 1) @ D.R[:2, :2] * [np.sign(D.R[0, 0]) or 1, 1]
+    q = T / 100. / SNIP[0]
+    dx, dy = (noise(i, q[:, 0], q[:, 1], 1.).reshape(h, w) * SNIP[1] * 100 * r for i in (0, 2))
+    D.N, D.D = (cv2.remap(v.astype(np.float32), (X + dx).astype(np.float32), (Y + dy).astype(np.float32), cv2.INTER_NEAREST).astype(v.dtype) for v in (D.N, D.D))
+
+
 def cut(q, k=1.):
     """An outline in head units (z ahead, y down) with the same snips; a point two outlines share goes the same way in both."""
+    if not rough():
+        return q
     q = np.asarray(q, float)
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
     t = np.union1d(L, np.arange(0, L[-1], 4.))
@@ -187,6 +220,8 @@ def person(S, G, bare, painted=None):
     """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to.
     painted: the dots they really painted (255), when their own colour is already on the sheet: blocks_flat.person."""
     RAN[0] += 1
+    if not rough():
+        return
     ss, page = S.ss, getattr(S, 'page', PAGE[0])
     px, step = 1. / (ss * page), max(1, int(round(page)))                 # a finished dot; and the wobble is worked out at every second one
     mask = _changed(S.im, bare) if painted is None else painted
@@ -251,7 +286,7 @@ def person(S, G, bare, painted=None):
 def thing(S, bare, at, turn=0., cut=3., ref=None):
     """An animal, a car, anything that moves and is no person: everything painted on S since `bare`, made rough in its own place, so its edges go with it and never crawl. at: a point of it, metres;
     turn: how far it leans, degrees, anticlockwise; ref: dots to a metre its wobble is made for (its size at the middle of the shot), if it grows or shrinks."""
-    if not ON[0]:
+    if not rough():
         return
     RAN[0] += 1
     mask = _changed(S.im, bare)
@@ -296,6 +331,9 @@ PAGE = [1.]                   # dots of the picture being painted to a finished 
 def page(img):
     """A new picture begins: nobody is on it yet."""
     PAGE[0] = img.size[0] / 1080
+    if not rough():
+        _NOW.clear()
+        return
     _NOW.update(img=img, on=np.zeros(img.size[::-1], bool), rec=np.zeros((*img.size[::-1], 3), np.uint8))
 
 
@@ -359,6 +397,8 @@ def _set_field(w, h, cam, z0, words=()):
 
 def line(img, cam, z0, words=()):
     """The set's own rough line on the finished picture. cam: (zoom, cx, cy); z0: the zoom this shot's line was made for; words: small()."""
+    if not rough():
+        return img
     from PIL import Image
     a = np.array(img.convert('RGB'))
     h, w = a.shape[:2]

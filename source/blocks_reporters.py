@@ -19,6 +19,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+import houseline
 import rustic
 from body import INK
 
@@ -26,7 +27,7 @@ UP, HORIZON, LENS = 1.6, 772., 2880.              # the view `podium`
 BACK, FRONT = 3.25, 2.75                          # how far off the two rows sit
 TOP, SS = 1440, 3                                 # the strip of the page they are on; how many times too big it is drawn
 LILAC = (146, 122, 160)                           # the note-taker's cardigan
-PEN = 2.3                                         # an outline, dots of the finished page (as thick as the man's at the lectern)
+PEN = 2.3                                         # an outline, dots of the finished page: First Strike's own width. A new film's: houseline.py
 
 
 class Strip:
@@ -57,10 +58,10 @@ class Strip:
         if fill is not None:
             cv2.fillPoly(self.im, [q], fill, cv2.LINE_AA, 4)
         if line is not None:
-            cv2.polylines(self.im, [q], True, line, max(1, round(PEN * w * SS * self.k)), cv2.LINE_AA, 4)
+            cv2.polylines(self.im, [q], True, line, max(1, round(houseline.line(PEN * w, PEN, SS * self.k))), cv2.LINE_AA, 4)
 
     def line(self, P, w=.6, col=INK):
-        cv2.polylines(self.im, [np.round(self.pt(P) * 16).astype(np.int32)], False, col, max(1, round(PEN * w * SS * self.k)), cv2.LINE_AA, 4)
+        cv2.polylines(self.im, [np.round(self.pt(P) * 16).astype(np.int32)], False, col, max(1, round(houseline.line(PEN * w, PEN, SS * self.k, True))), cv2.LINE_AA, 4)
 
     def clip(self, P, fn):
         """What fn draws, only inside the shape P."""

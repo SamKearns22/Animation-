@@ -1,0 +1,21 @@
+# The house line's proof (notes/house-line-job.md, 28 Dec): one room, one street, somebody walking, a slow push in. No recording: stand-in times.
+line 1 Clive: Priya, this is Dale. He starts today. | at 0.6, takes 2.2
+line 2 Dale: I walked all the way in. | after 0.6, takes 1.7
+
+## shot room: to line 2 -0.3
+view: office
+people: Clive, Priya
+Clive: at -0.62 3.75, faces us
+Priya: at 0.56 3.75, faces us
+Priya sits: 0.44 on a chair
+Priya arms: lap
+Priya face: bored
+Clive looks: at Priya
+
+## shot street: to end +1.0
+view: street
+people: Dale
+camera: view | view 1.15 times at 520 1000 from 3.3 over 2.2
+Dale: at 3.7 5.2, faces us
+Dale walks: from 3.7 5.2 to 3.9 3.6, by 5.4
+Dale face: hopeful

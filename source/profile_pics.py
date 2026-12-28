@@ -27,6 +27,8 @@ import blocks_poses as PO           # noqa: E402
 import house_look                   # noqa: E402
 import rustic                       # noqa: E402
 
+rustic.wear('rough')                # these pictures were drawn, and picked by Sam, before 28 Dec: they come out as they were
+
 N = 1080
 PEN = 4.2                            # every outline, dots of the finished square
 FONT = os.path.join(HERE, 'fonts', 'TikTokSans-Bold.woff')

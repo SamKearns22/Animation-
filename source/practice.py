@@ -5,7 +5,8 @@ including practice clips"). The look is whatever rustic.py and house_look.py lay
   clip(out, draw, secs) .... draw(img, t) paints one picture on a PIL page 1080 x 1920 (people with blocks_people.draw, a thing of its own through rustic.thing); 12 drawings a second, `PROGRESS n%` as it goes
   still(out, draw, t) ...... one picture of it
   strip(out, draw, times) .. several side by side, to look at before the clip is made
-  finish(img) .............. a picture already painted some other way (a Sheet, an array): the set's rough line, the colours, the shadows and the paper laid on it
+  finish(img) .............. a picture already painted some other way (a Sheet, an array): the colours, the shadows and the paper laid on it
+  beside(out, pics) ........ run by all of them: OUT-beside-our-films.jpg, the picture next to three finished films at the same size, and how thick its lines are (linetest.py): look at it first
   room(img) ................ what is behind when the clip brings nothing: a plain painted wall, a skirting board and a floor (bg=None in clip)
 
 A practice with places, words or acting in it is quicker as a short plan (python3 source/film_plan.py new NAME): a plan has the look by itself too.
@@ -21,9 +22,11 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import house_look                # noqa: E402
+import houseline                 # noqa: E402
 import rustic                    # noqa: E402
 
 W, H, FPS = 1080, 1920, 12
+LOOK = ['straight']              # the house line (Sam, 28 Dec), whatever film's people the clip borrows; only First Strike's own practice clip, passed before that day, keeps the old edge
 PRACTICE = True                  # film_engine.render: no film checks
 WALL, SKIRT, FLOOR = (176, 160, 138), (222, 211, 190), (132, 104, 78)
 
@@ -36,13 +39,13 @@ def room(img, floor=1500):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, floor), fill=WALL)
     d.rectangle((0, floor, W, H), fill=FLOOR)
-    d.rectangle((-9, floor - 46, W + 9, floor), fill=SKIRT, outline=INK, width=4)
+    d.rectangle((-9, floor - 46, W + 9, floor), fill=SKIRT, outline=INK, width=max(1, round(houseline.line(4, 4))))
 
 
 def finish(img, zoom=1.):
     """The set's rough line and the paper look on a painted picture; people on it that rustic knows keep the line they have."""
     img = img if isinstance(img, Image.Image) else Image.fromarray(np.asarray(img, np.uint8))
-    rustic.ON[0] = True
+    rustic.wear(LOOK[0])
     return house_look.apply(rustic.line(img.convert('RGB'), (1., 540., 960.), zoom)).convert('RGB')
 
 
@@ -50,7 +53,7 @@ def painted(draw, t, bg=None):
     """One picture with its lines, before the paper (the engine lays that)."""
     import body
     body.SS = 1                     # this page is 1080 dots wide: one dot is one dot (at the films' 2 everybody came out twice the size)
-    rustic.ON[0] = True
+    rustic.wear(LOOK[0])
     img = Image.new('RGB', (W, H), WALL)
     room(img) if bg is None else img.paste(bg if isinstance(bg, Image.Image) else bg(t))
     rustic.page(img)
@@ -75,7 +78,15 @@ def clip(out, draw, secs, size=(1080, 1920), bg=None, sound=None):
                  write_wav=(lambda path, mix: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', sound, '-t', str(secs), path], check=True)) if sound else _silence(secs), set_ss=lambda v: setattr(body, 'SS', 1), redo=('clip',), stamp=False, of=sys.modules[__name__])
     finally:
         cv2.setNumThreads(was)
+    beside(out, [picture(draw, secs / 2, bg)])
     return out
+
+
+def beside(out, pics):
+    """What was made, beside our finished films at the same size: OUT-beside-our-films.jpg (linetest.py)."""
+    if LOOK[0] == 'straight':
+        import linetest
+        linetest.tell(pics, os.path.splitext(out)[0] + '-beside-our-films.jpg')
 
 
 def _silence(secs):
@@ -83,12 +94,16 @@ def _silence(secs):
 
 
 def still(out, draw, t=0., bg=None):
-    picture(draw, t, bg).save(out, quality=93)
+    im = picture(draw, t, bg)
+    im.save(out, quality=93)
+    beside(out, [im])
     return out
 
 
 def strip(out, draw, times, bg=None, tall=640):
-    ims = [picture(draw, t, bg).resize((tall * W // H, tall), Image.LANCZOS) for t in times]
+    ims = [picture(draw, t, bg) for t in times]
+    beside(out, ims[:2])
+    ims = [im.resize((tall * W // H, tall), Image.LANCZOS) for im in ims]
     Image.fromarray(np.hstack([np.asarray(im) for im in ims])).save(out, quality=93)
     return out
 

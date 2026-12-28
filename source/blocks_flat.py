@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 
 import blocks_body as B
+import houseline
 import rustic
 from blocks_body import INK, SG, YS, dk, rad
 
@@ -408,7 +409,7 @@ class Sheet:
         self.W, self.H, self.ss = size[0] * ss, size[1] * ss, ss
         self.px, self.at = px * ss, np.asarray(at, float)
         self.im = np.full((self.H, self.W, 3), bg, np.uint8) if not isinstance(bg, np.ndarray) else cv2.resize(bg, (self.W, self.H), interpolation=cv2.INTER_CUBIC)
-        self.lw = max(line * PEN * self.px, .8 * ss)                    # never so fine that it breaks up when people are small
+        self.lw = houseline.nib(self.px * line / LINE, ss)              # never so fine that it breaks up when people are small
 
     alone = None                                                        # person(): the dots painted, whatever their colour, while a trial drawing is made
     lab = None                                                          # follow(): which part of a person painted each finished dot (flatsolid.py)
@@ -2255,7 +2256,7 @@ NOBODY = (3, 251, 7)              # a colour no person or thing has
 
 def person(S, G):
     """One person drawn on the sheet, with the rough paper look's own line when the film has it (rustic.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
-    if not rustic.ON[0]:
+    if not rustic.rough():
         return _whole(S, G)
     bare, own = S.im.copy(), S.lab is None
     if own:
