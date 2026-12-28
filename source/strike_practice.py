@@ -34,8 +34,8 @@ def day():
     V = B.View((0, 150, 0), 4750, 330)
     T = towers.Tower(1, -25, 500, 27, 22, 122, 'flats', turn=-24)
     hit = .75
-    T.hit(hit, .66)
-    one = swarm.Swarm(7, [tuple(T.struck)], [(hit, 1)], sides=dict(high=1), flight=(.85, .85), size=9, near=14, start=(92, 92))
+    T.hit(hit, .66, quick=2.4)
+    one = swarm.Swarm(7, [tuple(T.struck)], [(hit, 1)], sides=dict(high=1), flight=(.85, .85), size=11, near=14, start=(92, 92))
     more = [towers.Tower(2, 42, 640, 30, 24, 96, 'glass', turn=-24), towers.Tower(3, -58, 610, 26, 22, 84, 'bands', turn=-24), towers.Tower(4, 6, 700, 34, 24, 70, 'flats', turn=20, wall=(206, 190, 176))]
     r = np.random.default_rng(3)
     low = [towers.Tower(20 + i, x, z, r.uniform(20, 32), 18, r.uniform(9, 22), ('bands', 'flats')[i % 2], turn=-24, wall=[(214, 200, 178), (196, 170, 148), (186, 190, 184)][i % 3])
@@ -80,9 +80,9 @@ def night():
             return tuple(sheds[i > 0].point(.45, .55) - (0, 0, 1))
         k = r.uniform()
         if k < .11:
-            return r.uniform(-50, 50), 0., Z - r.uniform(12, 90)                    # short, in the water
+            return r.uniform(-50, 50), 0., Z - r.uniform(15, 190)                    # short, in the water
         return r.uniform(-54, 54), TOP, Z + r.uniform(1, 16)
-    sw = swarm.Swarm(9, where, [(.7, 1), (1.4, 2), (1.95, 11), (2.8, 90), (SECS - DAY + 1.2, 460)], view=V, look='night', sides=dict(left=1, right=1, high=.8, over=.5))
+    sw = swarm.Swarm(9, where, [(.7, 1), (1.4, 2), (1.95, 11), (2.8, 90), (SECS - DAY + 1.2, 460)], view=V, look='night', sides=dict(left=1, right=1, high=.8, over=.5), first='left')
     first = {i: t for t, _, i in sw.arrivals}
     sheds[0].hit(first[0], how='blown', quick=1.3, blast=17)
     sheds[1].hit(first[5], how='blown', quick=1.3, blast=13)

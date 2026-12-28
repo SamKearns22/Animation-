@@ -3,6 +3,7 @@
   Swarm(seed, targets, when, ...) .. targets: [(x, y, z)] in metres, taken in a shuffled order, over and over; or targets(i, r) -> (x, y, z), r its own chances
      when ...... [(seconds, how many have ARRIVED by then)], e.g. [(.6, 1), (1.4, 11), (3.3, 300)]: between two of them the rush builds evenly by multiplying
      sides ..... how often from each: dict(left=1, right=1, high=.6, over=.8). 'over' comes from beside and above the camera, big, and shrinks away from us (it needs view, to know where we stand)
+     first ..... which side the very first comes from, when it must be seen
      flight .... shortest and longest seconds in the air;  weave: metres it wanders off its line (a drone; 0 = a missile);  size: its length in metres
      thing ..... what is drawn: thing(array, f) with f a Fly (below); `missile` is here, a film hands in its own (the drone)
      trail ..... None, or dict(secs, wide, colour): little lumps of smoke left hanging along its way, closest behind it, breaking up at the old end
@@ -29,7 +30,7 @@ class Fly:
 
 
 class Swarm:
-    def __init__(self, seed, targets, when, sides=None, flight=(.9, 1.35), size=7., weave=0., thing=None, trail=True, leave=False, view=None, look='day', arch=1., start=(75, 115), near=0.):
+    def __init__(self, seed, targets, when, sides=None, flight=(.9, 1.35), size=7., weave=0., thing=None, trail=True, leave=False, view=None, look='day', arch=1., start=(75, 115), near=0., first=None):
         self.near, self.seed, self.size, self.weave, self.thing, self.leave = near, seed, size, weave, thing or missile, leave
         self.trail = dict(secs=.36, wide=.14, colour={'day': (226, 220, 208), 'night': (98, 100, 116)}[look]) if trail is True else trail
         sides = sides or dict(left=1, right=1, high=.7, over=.7)
@@ -40,6 +41,8 @@ class Swarm:
         t = t + np.where(np.arange(n) == 0, 0, r.uniform(-.7, .7, n) * np.clip(gap, .01, .2))          # no two in step
         names = list(sides)
         side = r.choice(len(names), n, p=np.array([sides[k] for k in names], float) / sum(sides.values()))
+        if first:                                                               # the one everybody watches
+            side[0] = names.index(first)
         order = np.concatenate([r.permutation(len(targets)) for _ in range(n // len(targets) + 1)]) if not callable(targets) else None
         S, E, C, F = np.zeros((n, 3)), np.zeros((n, 3)), np.zeros((n, 3)), r.uniform(*flight, n)
         for i in range(n):
@@ -89,7 +92,7 @@ class Swarm:
         if self.trail:
             hang = np.flatnonzero((t > start) & (t < self.land + T))
             if len(hang):
-                gap = .016                                                              # a lump every so often, each left where it was made
+                gap = .011                                                              # a lump every so often, each left where it was made
                 k = np.floor(t / gap)[None] - np.arange(int(T / gap) + 1)
                 ts = np.repeat(k * gap, len(hang), 0) if k.ndim == 2 else np.repeat(k[None] * gap, len(hang), 0)
                 ts = ts + (self.wob[0][hang, :1] / 6.3) * gap * .5
@@ -98,14 +101,14 @@ class Swarm:
                 x, y, s = view.at(self.where(np.repeat(hang[:, None], ts.shape[1], 1), ts))
                 q = old / T
                 j = (hang[:, None] * 13 + np.round(ts / gap).astype(int) * 7) % len(B.LUMP)
-                r = np.minimum(self.size * self.trail['wide'] * (.45 + .9 * q) * np.clip((1 - q) / .7, 0, 1) * (.7 + .6 * ((j * 5) % 11) / 10) * s, 24 * view.k) * ok
+                r = np.minimum(self.size * self.trail['wide'] * (.62 + .7 * q) * np.clip((1 - q) / .6, 0, 1) * (.7 + .6 * ((j * 5) % 11) / 10) * s, 24 * view.k) * ok
                 near = s > 1.6 * np.median(s[ok]) if ok.any() else ok
                 for close in (False, True):                                             # those far off as one cloud, those close to us as another in front
                     m = np.argwhere(ok & (near == close))
                     if len(m):
                         d = view.f * view.k / float(np.median(s[ok & (near == close)]))
                         L = [(B.LUMP[j[a, b]], x[a, b], y[a, b], r[a, b], r[a, b]) for a, b in m if r[a, b] > 1.6]
-                        out.append((d + .5 - self.near, lambda a, L=L, close=close: B.heap(a, L, self.trail['colour'], B.LINE * (.9 if close else .5))))
+                        out.append((d + (1 if close else 25) - self.near, lambda a, L=L, close=close: B.heap(a, L, self.trail['colour'], B.LINE * (.9 if close else .5))))
         if len(on):
             p, q = self.where(on, t), self.where(on, t - .02)
             v = p - q
