@@ -160,7 +160,7 @@ def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., tur
     main = tone(GREY if grey else CREAM, r.uniform(.94, 1.03) * dark)
     L = _Lay(x, y, scale, side, bank, climb, turn, near)
     wide = SPAN * scale * (1. if near is None else 1.)
-    if wide < 15:                                                                                         # a speck: its two wings, one thin dark mark (its colours broke up into orange dots)
+    if wide < 27:                                                                                         # a speck: its two wings, one thin dark mark (its colours broke up into orange dots)
         q = L([(-1.2, -.45, .05), (0, .1, 0), (1.2, -.45, .05)])
         if wide < 4:                                                                                      # never less than a mark three dots across
             q = q.mean(0) + (q - q.mean(0)) * (4 / max(wide, .5))
@@ -169,7 +169,7 @@ def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., tur
     below = L.faces((0, 0, -1))
     wing = tone(main, .86 if below else 1.)
     pen = min(4.6, max(1., wide / 130))
-    lined, some, full = wide > 26, wide > 62, wide > 150
+    lined, some, full = wide >= 27, wide > 62, wide > 150
     opened = opened or side == 'bench'
     ink = INK if dark > .6 else tone(INK, .7)
     todo = []
