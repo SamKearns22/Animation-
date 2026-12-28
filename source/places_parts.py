@@ -527,3 +527,4 @@ import places_sea       # noqa: E402,F401  (registers a rough grey sea, a low sk
 import places_estate   # noqa: E402,F401  (registers Highgrove: its hall at Christmas, its front and the drive that can go dark; Christmas Preach, 25 Dec)
 import places_toyshop  # noqa: E402,F401  (registers a toy superstore: counter, till, tent sign, shelves of invented toys, queue rail; Christmas Preach, 25 Dec)
 import places_library  # noqa: E402,F401  (registers the Royal Library at Windsor, and rare cards and their binder on things; Sam, 26 Dec)
+import places_pressroom  # noqa: E402,F401  (registers the Pentagon press room: backdrop, oval sign, flags, lectern with its seal; First Strike, 28 Dec)
