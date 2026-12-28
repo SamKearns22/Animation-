@@ -31,7 +31,7 @@ M.THINGS['bay'] = [...]; M.THINGS['air'] = [...]         # drones, missiles, las
 - **Seconds a drawing takes** (1080 page): bay .12, air .35 whole, about 1 at the height of the raid; the paper look adds 2. Working out the raid: 1.5 s, once.
 - **How the shared falls were joined:** a tower stays my own drawing until it is hit; its stump is that drawing cut along the break; the falling pieces are towers.py's with my windows on them. Dust and smoke from towers.py are thinned (a whole city hid itself).
 - **The rough line:** the air view cuts its own edges and keeps the set's page-wide wobble off (`own_line`): that wobble stays on the page, and walls would ripple as they slid past.
-- **What it cannot do:** neighbours do not shake when a tower falls beside them, and a falling top can pass in front of one that still stands; the slide is steady only (no other camera move); no zoom has been tried; the film's own stills could not be run yet (the plan had no `people:` line for shot 1), so the film's paint has been tried only through the places picture.
+- **What it cannot do:** neighbours do not shake when a tower falls beside them, and a falling top can pass in front of one that still stands; the slide is steady only (no other camera move); no zoom has been tried. The film's own stills could not be run yet (the plan had no `people:` line for shot 1); the places file was painted through places.paint_with instead, at 1080 and 2160 wide, with a swarm of missiles joined in, and came out right.
 - **Learned:** practice.clip keeps its pictures in one store for every clip: two clips made one after the other shared pictures (the slide began with the water). Give each its own FILM_CACHE folder.
 
 ## The checklists (sam-1 to sam-3)

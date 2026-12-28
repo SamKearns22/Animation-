@@ -1035,6 +1035,7 @@ def miami(p, img, cam, a, t):
     if a['raid'] == 'yes' and view not in RAID:
         import miami_hit
         RAID[view] = miami_hit.attack(view)
+    cam = getattr(cam, 'cam', cam)                                                  # the film's own camera, not the piece's
     paint(img, view, t, zoom=(cam.z, cam.cx, cam.cy))
 
 
