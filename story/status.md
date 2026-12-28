@@ -8,7 +8,6 @@ None in the making.
 
 ## Jobs under way
 
-- **One fine line for every new film: people ripple gently, settings and props are straight** (Sam, 28 Dec): BUILT and proved 28 Dec, on the main line; waits for his Y on animations/house-line-proof.jpg. notes/house-line-job.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).

@@ -1,5 +1,5 @@
 """MAP  rustic: the paper look, built in: the paper's colours, shadows and grain, pencil in the hair, calmer eyes (Sam, 26 Dec). Every new film, clip and picture has it with nothing to write.
-The edge: ONE FINE, EVEN PEN; PEOPLE AND OTHER CHARACTERS RIPPLE GENTLY, SETTINGS AND PROPS ARE STRAIGHT (Sam, 28 Dec; notes/house-line-job.md). The thick swelling pen of 26 Dec is off: only the films in KEPT, drawn before that day, still have it, and no plan word turns it on.
+The edge: ONE FINE, EVEN PEN; PEOPLE AND OTHER CHARACTERS RIPPLE GENTLY, SETTINGS AND PROPS ARE STRAIGHT (Sam, 28 Dec; notes/archive/house-line-job.md). The thick swelling pen of 26 Dec is off: only the films in KEPT, drawn before that day, still have it, and no plan word turns it on.
 
   EDGE, KEPT, look_of, wear, fine .. which line this film has; how thick it is: houseline.py
   straight(S, draw) ....................... a thing in somebody's hand stays straight while they ripple (blocks_flat.hold does it)

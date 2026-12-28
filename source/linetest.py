@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MAP  linetest: a new film's first pictures beside our finished films, at the same size, so whoever draws sees any drift before Sam does (Sam, 28 Dec: "What most concerns me is why the project began drawing in
-a house style we don't use"; notes/house-line-job.md). It runs by itself: film_plan's cast sheet, stills and small renders, and every practice still, strip and clip, come out with it.
+a house style we don't use"; notes/archive/house-line-job.md). It runs by itself: film_plan's cast sheet, stills and small renders, and every practice still, strip and clip, come out with it.
 
   widths(img) ............ how thick each pen line on a finished picture is, across the line, in dots of a 1080 page
   thick(img) ............. the middle one of them (the captions' heavy outline left out)

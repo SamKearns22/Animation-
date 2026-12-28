@@ -1,6 +1,6 @@
 # One fine line, a gentle ripple on people, straight settings and props, for every new film (a tool job, 28 Dec; Opus, high)
 
-**State:** BUILT and proved, 28 Dec; waits for Sam's Y on `animations/house-line-proof.jpg` (asked in chat session_01GznaAU5D6UaoXE13vjWCGh). On his Y: set this to DONE and take the line out of notes/next-jobs.md.
+**State:** DONE. Sam, 28 Dec, shown `animations/house-line-proof.jpg` and asked "This is every new film from now on: Y or N?": "Y". New films and clips can start.
 
 **HIS LAST WORD, typed in this job's chat, 28 Dec (it replaces everything below about the edge):** "Maybe it's more accurate to say props/settings get straight lines but humans and other characters get the ripple?"
 
