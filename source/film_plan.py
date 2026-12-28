@@ -37,7 +37,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
-    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
+    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
@@ -601,7 +601,7 @@ class Film:
                     raise Bad(f'no thing "{m.group(2)}" in view {s["view"]}')
             elif ch == 'plays':
                 import toys
-                if what not in (*toys.MOVES, *toys.MOVES.values(), 'nothing'):
+                if what not in (*toys.MOVES, *toys.MOVES.values(), *toys.PRESS, *toys.CUES, 'nothing'):
                     raise Bad(f'`plays: {" | ".join(f"{a}, then {b} from TIME" for a, b in toys.MOVES.items())}` or `nothing from TIME`')
                 k.update(t1=s['t1'])
             elif ch == 'shuffles':
@@ -1148,9 +1148,11 @@ class Film:
         """What `plays:` has him do at t (toys.flight), or None."""
         import toys
         K = [k for k in self.K[w]['plays'] if s['t0'] - 1e-6 <= k['t0'] < s['t1']]
-        go = next((k for k in reversed(K) if k['t0'] <= t + 1e-6 and k['what'] in (*toys.MOVES, 'nothing')), None)
+        go = next((k for k in reversed(K) if k['t0'] <= t + 1e-6 and k['what'] in (*toys.MOVES, *toys.PRESS, 'nothing')), None)
         if go is None or go['what'] == 'nothing':
             return None
+        if go['what'] in toys.PRESS:
+            return toys.flight(go['what'], t - go['t0'], [(k['what'], k['t0'] - go['t0']) for k in K if k['t0'] >= go['t0'] and k['what'] in toys.CUES])
         on = next((k['t0'] for k in K if k['t0'] >= go['t0'] and k['what'] == toys.MOVES[go['what']]), None)
         return toys.flight(go['what'], t - go['t0'], None if on is None else on - go['t0'])
 

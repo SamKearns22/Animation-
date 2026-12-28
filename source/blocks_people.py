@@ -491,6 +491,9 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
             if only:
                 win = np.isin(t(lab), [names.index(q) + 1 for q in only if q in names]).astype(np.uint8)      # (a dot already his own colour is not named: the gaps are closed, or the thing's ink shows through his hand)
+                n_, c_, st_, _ = cv2.connectedComponentsWithStats(win, connectivity=8)              # a scrap of the body's own outline that the arm repainted is not arm: it stood on the desk as a black speck (First Strike, 28 Dec)
+                if n_ > 2:
+                    win = (np.r_[False, st_[1:, cv2.CC_STAT_AREA] > .02 * st_[1:, cv2.CC_STAT_AREA].max()][c_]).astype(np.uint8)
                 win = (t(a) > 0) & (cv2.morphologyEx(win, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
             else:
                 win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further

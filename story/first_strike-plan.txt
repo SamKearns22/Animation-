@@ -4,31 +4,32 @@
 
 line 1 H: The United States was seconds away from a Cuban drone attack | at 1.8, takes 3.7, off
 line 2 H: that would have levelled the entire east coast. This was the most dangerous moment in our nation's history. | after .35, takes 6.3, off
-line 3 H: Luckily, we have taken action. | after 2.2, takes 2.0
-line 4 H: This morning, we have stopped the threat of Cuban weapon supremacy. | after 1.9, takes 3.8, off
+line 3 H: Luckily, we have taken action. | after 2.7, takes 2.0
+line 4 H: This morning, we have stopped the threat of Cuban weapon supremacy. | after 2.35, takes 3.8, off
 # after line 4: about seven seconds of missiles before he speaks again, and they go on under him
 line 5 H: Several school trips were visiting the facility at that time. | after 7.0, takes 3.4, off
 line 6 H: And we can confirm that those terrorists have been neutralised. | after 1.6, takes 3.6
-# a held, happy, silent beat, then Sam's new last line (28 Dec)
-line 7 H: God bless America. | after 1.0, takes 2.0
+# he plays, then snaps back for Sam's new last line (28 Dec)
+line 7 H: God bless America. | after 1.4, takes 2.0
 
 ## shot 1 (Miami across the water; the drones come in): to line 2 -0.1
 view: bay
 people: nobody
 
-## shot 2 (sliding along the skyline; the city is levelled): to line 3 -0.7
+## shot 2 (sliding along the skyline; the city is levelled): to line 3 -1.2
 join: later
 view: air
 people: nobody
 
-## shot 3 (the podium: here comes the aeroplane): to line 3 end +.45
+## shot 3 (the podium: here comes the aeroplane): to line 3 end +.9
 join: later
 view: podium
 people: H
 camera: view
 H: at 0 4, faces us
-H face: toy | toy from line 3 end
-H plays: aeroplane | dive from "action"
+# Sam, 28 Dec: serious and cocky to the reporters while he speaks, acting out the strike with the toys and the same face; a boy at Christmas in every break between sentences
+H face: toy | smug from "luckily" -.2 | toy from "action" +.85
+H plays: press | serious from "luckily" -.25 | dive from "action" +.1 | play from "action" +.9
 H hand L: on the lectern .30
 
 ## shot 4 (Havana, night; asleep, then all the missiles there are): to line 6 -0.8
@@ -36,11 +37,11 @@ join: later
 view: yard
 people: nobody
 
-## shot 5 (the podium: all his toys at once): to end +1.0
+## shot 5 (the podium: all his toys at once): to end +.7
 join: later
 view: podium
 people: H
 camera: view
 H: at 0 4, faces us
-H face: toy big | toy big from line 6 end
-H plays: toys big | hit from "neutralised"
+H face: toy big | smug from "and" -.2 | toy big from "neutralised" +1.3 | smug from "god" -.2 | toy big from "america" +1.6
+H plays: press big | serious from "and" -.25 | show from "terrorists" -.1 | hit from "neutralised" +.3 | play from "neutralised" +1.35 | serious from "god" -.25 | play from "america" +1.65

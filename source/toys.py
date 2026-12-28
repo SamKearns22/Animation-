@@ -6,6 +6,9 @@ Our own designs, no brand. Real toy sizes: the missile 25 cm long, the drone 30 
   IN A PLAN (film_plan), anybody facing us and standing:
     A plays: aeroplane | dive from "action"            one arm up, the missile in slow, coaxing up-and-down swoops towards us; on the word it dives. His other hand is the plan's own (`hand L: on the lectern`)
     A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing a drone in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
+    A plays: press | serious from "luckily" -.2 | dive from "action" | play from "action" +.9          the official and the boy (Sam, 28 Dec): between sentences he plays, eyes on the toy; while he speaks he faces us, chin
+                                                       up, and the toys act out what he says with nobody at home in his face. `press` starts playing with the missile; `press big` with both toys, and has two more:
+                                                       `show from "terrorists"` (he holds the drone up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
     A plays: nothing from TIME                         down again
   flight(name, u, beat) ... where hands and toys are u seconds in (beat: the word's own seconds, None: it never comes): dict(hands, toys, eyes, nod, turn, lean, bounce, shrug); metres from between his feet, for a man of 1.8 m
   THE RULE OF BOTH MOVES (check() measures it): the toys go in arcs in the air, out in front and to the sides; both hands always above 1.24 m, no part of a toy below a lectern's top (1.15 m) or near his mouth.
@@ -24,6 +27,8 @@ import blocks_flat as FL                # noqa: E402
 
 RED, WHITE, YELLOW, BLUE, DARK, CREAM = (206, 52, 44), (240, 236, 224), (240, 190, 56), (58, 104, 168), (56, 54, 58), (236, 220, 184)
 MOVES = {'aeroplane': 'dive', 'toys big': 'hit'}        # each move and the thing that happens in it on a word
+PRESS = ('press', 'press big')                          # the official and the boy: any of CUES, in any order, each on its word
+CUES = ('serious', 'play', 'dive', 'show', 'hit')
 
 
 # ------------------------------------------------------------------------------------------------ the two toys
@@ -163,7 +168,60 @@ def toys_big(u, beat=None):
                 bounce=.022 * hop * (1 - still) * big + .004 * breath * still, shrug=.014 * (1 - still) + (.008 + .008 * breath) * still)
 
 
+SNAP, LET = .20, .34                                       # seconds he takes to be the official again; to be the boy
+
+
+def press(u, cues, big=False):
+    """The official and the boy, u seconds in. cues: [(one of CUES, its second)]."""
+    at = lambda n: [t for c, t in cues if c == n]                                     # noqa: E731
+    w = 0.                                                                               # 0 the boy, 1 the official
+    for c, t in sorted((q for q in cues if q[0] in ('serious', 'play')), key=lambda q: q[1]):
+        if u > t:
+            w = w + (1 - w) * ease((u - t) / SNAP) if c == 'serious' else w * (1 - ease((u - t) / LET))
+    # the boy
+    v = u if big else u * 1.2
+    m0, d0 = _loops(v) if big else (_swoop(v), _one(.35, 1.36, 14, 1.0, .24))
+    hop = abs(math.sin(math.pi * u / HOP))
+    c0 = m0['p'] * .35 + d0['p'] * .65 if big else m0['p'] + np.array([.04, 0, 0])
+    # the official: toys held still like papers, one small beat of the hand now and then
+    beat = .012 * max(0., math.sin(2 * math.pi * u / 1.3))
+    m1, d1 = _one(-.325, 1.300 + beat, 14, 1.0, .26), _one(.325, 1.300 + beat * .5, 14, 1.0, .26)
+    look = 0.
+    for t in at('dive'):                                                                 # up and back, then down at us, his eyes never leaving us
+        if u > t - .46:
+            up, low = _one(-.390, 1.600, 16, 1.0, .20), _one(-.250, 1.345, -40, 1.10, .32)
+            m1 = mix(m1, up, ease((u - t + .46) / .40)) if u <= t else mix(up, low, ease((u - t) / .30) ** .8)
+            if u > t + .75:
+                m1 = mix(m1, _one(-.325, 1.300, 14, 1.0, .26), ease((u - t - .75) / .4))
+    for t in at('show'):
+        if u > t:
+            d1 = mix(d1, _one(.345, 1.500, 10, 1.05, .28), ease((u - t) / .30))
+    for t in at('hit'):
+        if u > t - .50:
+            a, b = (_one(-.380, 1.440, -4, 1.0, .24), _one(.345, 1.480, 10, 1.04, .28)), (_one(.040, 1.290, 4, 1.0, .30), _one(.205, 1.305, 6, 1.0, .28))
+            if u <= t - .20:
+                q = ease((u - t + .50) / .30); m1, d1 = mix(m1, a[0], q), mix(d1, a[1], q)
+            elif u <= t:
+                q = ((u - t + .20) / .20) ** 1.6; m1, d1 = mix(a[0], b[0], q), mix(a[1], b[1], q)
+            else:                                                                        # the missile goes back to its place; the drone drops its nose and hangs there
+                q, k = 1 - math.exp(-(u - t) * 8), math.exp(-(u - t) * 4) * math.sin((u - t) * 15)
+                m1, d1 = mix(b[0], _one(-.325, 1.300, 14, 1.0, .26), q), mix(b[1], _one(.335, 1.345, -66, 1.0, .26), q)
+                d1['ang'] += 16 * k
+            look = ease((u - t - .12) / .10) * (1 - ease((u - t - .55) / .12))           # one glance at it
+    dead = any(t < u for t in at('hit')) and w > .5
+    pan = 6. * math.sin(2 * math.pi * u / 3.8)                                           # slowly along the rows of reporters
+    e0, e1 = np.array(_eyes(c0[0], c0[1])), np.array([-pan * .012, 0.]) * (1 - look) + np.array(_eyes(.335, 1.36)) * look
+    m, d = mix(m0, m1, w), mix(d0, d1, w)
+    f = lambda a, b: float(a * (1 - w) + b * w)                                      # noqa: E731
+    toy = lambda kind, q, **k: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **k)      # noqa: E731
+    return dict(hands=dict(R=m['p'], **({'L': d['p']} if big else {})), toys=dict(R=toy('toymissile', m), **({'L': toy('toydrone', d, spin=0. if dead else round(u * 40 % 6.28, 2))} if big else {})),
+                eyes=tuple(float(q) for q in e0 * (1 - w) + e1 * w), nod=f(-(c0[1] - 1.52) * 20. - 1.5 * hop, -3.), turn=f(np.clip(c0[0] * 38, -14, 14), pan), lean=f(2., 0.),
+                bounce=f((.022 if big else .014) * hop, 0.), shrug=f(.014, 0.))
+
+
 def flight(name, u, beat=None):
+    if name in PRESS:
+        return press(u, beat or [], name == 'press big')
     return {'aeroplane': aeroplane, 'toys big': toys_big}[name](u, beat)
 
 
@@ -181,7 +239,8 @@ def outline(toy, hand):
 def check(top=1.15, mouth=(0., 1.60), half=.70):
     """[(the move, second, what is wrong)] over every drawing of both moves; and prints how near each comes."""
     out, near = [], {}
-    for name, secs, beat in (('aeroplane', 4., 3.), ('toys big', 6., 4.)):
+    for name, secs, beat in (('aeroplane', 4., 3.), ('toys big', 6., 4.), ('press', 7., [('serious', 1.2), ('dive', 4.), ('play', 5.)]),
+                             ('press big', 12., [('serious', 1.2), ('show', 3.), ('hit', 4.4), ('play', 5.6), ('serious', 8.), ('play', 10.)])):
         for i in range(int(secs * 12)):
             q = flight(name, i / 12, beat)
             for sd, h in q['hands'].items():
