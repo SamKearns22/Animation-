@@ -10,72 +10,72 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.98,
+   "cost": 3.5,
    "src": "estimate",
    "sid": "session_01GznaAT16GNSX14X1nMgsDN",
    "effort": "high",
-   "steps": 108,
-   "hist_k": 279,
+   "steps": 129,
+   "hist_k": 324,
    "kinds": {
-    "tool search": 28.7,
-    "renders": 6.5,
-    "pictures": 8.7,
-    "reading notes": 0.4,
-    "reading chat records": 1.1,
+    "tool search": 27.7,
+    "renders": 6.3,
+    "pictures": 8.8,
+    "reading notes": 0.3,
+    "reading chat records": 1.2,
     "app tools (chats, files sent)": 1.4,
-    "small shell commands (listing, moving, copying)": 0.6,
-    "Claude's words (thinking and writing)": 34.4,
-    "start-up reading": 14.8,
-    "messages and reminders": 3.5
+    "small shell commands (listing, moving, copying)": 0.5,
+    "Claude's words (thinking and writing)": 34.9,
+    "start-up reading": 14.9,
+    "messages and reminders": 4.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 110,
+    "tool search": 128,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 26,
-    "pictures": 41,
-    "other": 21
+    "renders": 30,
+    "pictures": 45,
+    "other": 22
    },
    "split": {
-    "usd": 10.9181,
-    "total": 10.9181,
+    "usd": 12.8239,
+    "total": 12.8239,
     "floor_k": 50,
     "blocks": {
-     "new writes": 39.2,
-     "carried history": 23.7,
-     "Claude's words": 21.9,
-     "start-up floor": 15.2
+     "new writes": 36.2,
+     "carried history": 28.1,
+     "Claude's words": 20.8,
+     "start-up floor": 14.9
     },
     "origins": {
-     "Claude's words": 35.3,
-     "result: tool search": 29.1,
-     "start-up floor": 15.2,
-     "result: pictures": 11.1,
-     "result: other": 4.3,
-     "messages and reminders": 3.6,
-     "result: renders": 1.5
+     "Claude's words": 35.0,
+     "result: tool search": 28.1,
+     "start-up floor": 14.9,
+     "result: pictures": 11.6,
+     "result: other": 4.5,
+     "messages and reminders": 4.0,
+     "result: renders": 1.9
     },
     "named": {
-     "reading kit code": 17.0,
-     "start-up reading (rules, tools, first files)": 15.2,
-     "writing code": 14.9,
-     "thinking": 11.5,
-     "looking at pictures": 11.1,
-     "reading notes": 5.8,
-     "commands": 5.7,
+     "reading kit code": 16.0,
+     "start-up reading (rules, tools, first files)": 14.9,
+     "writing code": 14.4,
+     "looking at pictures": 11.6,
+     "thinking": 11.3,
+     "commands": 5.9,
+     "reading notes": 5.6,
      "running checks and tools": 5.1,
-     "the app's notices and reminders": 2.8,
-     "renders": 2.5,
+     "the app's notices and reminders": 3.1,
+     "renders": 2.9,
+     "writing notes": 2.0,
      "app tools (chats, files sent)": 2.0,
-     "writing notes": 1.9,
-     "reading chat records": 1.7,
-     "messages to Sam": 0.8,
-     "background-job notices": 0.5,
+     "reading chat records": 1.9,
+     "messages to Sam": 0.9,
+     "background-job notices": 0.6,
      "helper and chat prompts": 0.5,
-     "start-up and handover tools": 0.5,
-     "small shell commands (listing, moving, copying)": 0.4,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "start-up and handover tools": 0.4,
      "our hooks (start-up, checks after each step)": 0.3
     },
     "leftover": 0.0
@@ -276,7 +276,7 @@
       0.0003
      ]
     ],
-    "base_pct": 9.9
+    "base_pct": 10.1
    },
    "search": {
     "show": 0,
@@ -290,9 +290,9 @@
      "shared:wikifetch.py": 3,
      "shared:limits.py": 1,
      "shared:actingset.py": 1,
-     "shared:film_plan.py": 7,
+     "shared:film_plan.py": 9,
      "shared:blocks_people.py": 5,
-     "other": 27,
+     "other": 35,
      "shared:blocks_speech.py": 2,
      "shared:blocks_wear.py": 2,
      "shared:blocks_flat.py": 5,
@@ -302,7 +302,7 @@
      "shared:blocks_body.py": 3,
      "shared:proprows.py": 1,
      "shared:blocks_hegseth.py": 3,
-     "shared:toys.py": 2,
+     "shared:toys.py": 3,
      "shared:catalogue.py": 2,
      "shared:hegseth_proof.py": 4,
      "shared:nametest.py": 1,
@@ -314,7 +314,11 @@
      "shared:kittests.py": 2,
      "shared:takes.py": 1,
      "shared:facesize.py": 1,
-     "shared:places.py": 1
+     "shared:places.py": 1,
+     "shared:solidroom.py": 1,
+     "shared:clipstamp.py": 1,
+     "shared:world.py": 4,
+     "shared:flatsolid.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -1308,6 +1312,168 @@
       "cd /home/user/Animation-; git checkout -q notes/phone/made.tsv; rm -rf notes/pho",
       "",
       55
+     ],
+     [
+      199,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/heg/v2.log | cut -c1-200",
+      "",
+      112
+     ],
+     [
+      204,
+      "other",
+      "other",
+      "",
+      "^done:\\|Traceback",
+      "",
+      398
+     ],
+     [
+      205,
+      "other",
+      "other",
+      "notes/phone/hegseth-proof notes/phone/made.tsv",
+      "PROGRESS 25",
+      "",
+      10
+     ],
+     [
+      206,
+      "other",
+      "other",
+      "",
+      "grep -v PROGRESS /tmp/heg/v3.log | tail -9 | cut -c1-300; cd /home/user/Animatio",
+      "",
+      1480
+     ],
+     [
+      208,
+      "other",
+      "shared:film_plan.py",
+      "source/data/world/--main--/v3.mp4 story/first_strike-places.txt story/first_stri",
+      "^$",
+      "",
+      2642
+     ],
+     [
+      209,
+      "other",
+      "shared:solidroom.py",
+      "source/*.py source/solidroom.py",
+      "solid room",
+      "",
+      1013
+     ],
+     [
+      211,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "cd /home/user/Animation-; sed -n 66,80p source/clipstamp.py | cut -c1-200; cat >",
+      "",
+      862
+     ],
+     [
+      213,
+      "other",
+      "other",
+      "source/data/world/*/zz.mp4",
+      "cd /home/user/Animation-; sed -i \"s/fn(F,T))/fn(F,T,'zz.mp4'))/\" /tmp/heg/w.py; ",
+      "",
+      480
+     ],
+     [
+      214,
+      "other",
+      "shared:world.py",
+      "source/world.py source/film_plan.py",
+      "THROUGH",
+      "",
+      4281
+     ],
+     [
+      215,
+      "other",
+      "shared:toys.py",
+      "source/toys.py source/data/world/*/zz.mp4",
+      "lean=2",
+      "",
+      621
+     ],
+     [
+      216,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/data/world/*/zz.mp4 source/world.py",
+      "cd /home/user/Animation-; sed -i 's/T=\\[.*/T=[0.,.5,1.,1.75,2.3]/' /tmp/heg/w.py",
+      "",
+      1879
+     ],
+     [
+      217,
+      "other",
+      "shared:world.py",
+      "source/world.py source/*.py source/film_plan.py",
+      "def _flat_real",
+      "",
+      6308
+     ],
+     [
+      218,
+      "other",
+      "shared:flatsolid.py",
+      "source/flatsolid.py",
+      "^ *$",
+      "",
+      3295
+     ],
+     [
+      219,
+      "other",
+      "shared:world.py",
+      "source/world.py source/cover.py source/blocks_people.py source/flatsolid.py",
+      "flat_person",
+      "",
+      5633
+     ],
+     [
+      220,
+      "other",
+      "shared:world.py",
+      "source/world.py source/film_plan.py source/data/world/*/z",
+      "^class.*Film\\|^class",
+      "",
+      860
+     ],
+     [
+      222,
+      "other",
+      "other",
+      "",
+      "^done:\\|Traceback",
+      "",
+      398
+     ],
+     [
+      223,
+      "other",
+      "other",
+      "",
+      "PROGRESS 25",
+      "",
+      10
+     ],
+     [
+      224,
+      "other",
+      "other",
+      "",
+      "PROGRESS 25",
+      "",
+      139
      ]
     ]
    },
