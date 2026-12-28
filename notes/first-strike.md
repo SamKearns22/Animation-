@@ -4,8 +4,9 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 3 (each place beside its photos), 97 (his hair, one shape from the photos), 96 (acting that shows)
 - **Done:** beat sheet agreed 28 Dec, then his change (brief rows 22, 23). Five side chats opened on his word ("Proceed to open multiple chats to speed up the work"): who draws what is notes/first-strike-parts.md
-- **Next (this, the main chat):** acting notes, the plan file, the made sounds; then, as the parts come in, the cast sheet and the shot board (Opus, high)
-- **Needs Sam:** nothing now
+- **Also done:** acting notes (in the beats page), the plan (story/first_strike-plan.txt; it cannot be read until the places' views are in), the made sounds (source/first_strike_sound.py, measured, not yet heard by anyone)
+- **Next (this, the main chat):** as each part's message comes in, join it; then the cast sheet and the shot board to Sam, before any movement of the whole film (Opus, high)
+- **Needs Sam:** his six recordings, whenever he likes (asked 28 Dec)
 - **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
 - **Lost / Added:** Lost: the hidden-arm gag ("What we draw"); the crossed eyes (his choice). Added: toy missile, school bus (his Y); a toy drone in his other hand in shot 5 (told to him)
 - **Open rule requests:** none. For this film only: all assets built from scratch (Sam, 28 Dec), so rule 28 (reuse first) does not apply to what is seen
