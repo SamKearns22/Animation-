@@ -1,7 +1,7 @@
 # First Strike practice: a falling tower and a missile swarm (Sam's Y, 28 Dec; question 5 of notes/first-strike-beats.md)
 
 **What Sam said yes to:** "First, a short practice clip of one tower falling and one missile swarm, as we've never drawn either (about 2% of a week)." And, the same day: "I'd build all assets from scratch as you are on a better setting and model for it now."
-**State:** DONE 28 Dec: animations/first-strike-practice.mp4 (8.3 s: day 4.4, night 3.9) made and sent to Sam in the practice chat; his answer is not in yet. The film's main chat ("First Strike satire screenplay") draws the people, the press room, the drone and the places meanwhile: draw none of those here.
+**State:** DONE 28 Dec: animations/first-strike-practice.mp4 (8.3 s: day 4.4, night 3.9) made and sent to Sam in the practice chat. **PASSED by Sam, 28 Dec: "Yes!" to "Do the tower and the swarm go into the film as drawn?"** Use both as they are; change neither without asking him. The film's main chat ("First Strike satire screenplay") draws the people, the press room, the drone and the places meanwhile: draw none of those here.
 
 ## The clip (one, about 6 seconds, 1080 x 1920, house look by source/practice.py)
 1. **Day, about 3 s: one tower.** A cream and glass Miami tower (references/first-strike/sam-1 and sam-3) among two or three plain neighbours. A small missile hits it two thirds up; a burst; the top breaks off along a ragged line, tips by its own weight, slides and falls in pieces that keep their windows; the stump burns; dust rolls out at the foot. The neighbours stay whole.
