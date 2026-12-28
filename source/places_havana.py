@@ -59,7 +59,7 @@ def state(name, t):
 
 def heat(t):
     """How much is alight: it grows with every thing hit and stays."""
-    return min(1., sum((0, .45, 1., .8)[state(k, t)[0]] for k in ORDER) / (len(ORDER) * .8))
+    return min(1., sum((0, .2, .7, .95)[state(k, t)[0]] for k in ORDER) / (len(ORDER) * .92))
 
 
 def on(t):
@@ -196,8 +196,11 @@ class Cut:
             return
         n = self.n - 1
         q = random.Random(int(self.a.get('seed') or 0) * 97 + 13)
-        us = np.arange(-wide / 2 - 2, wide / 2 + 2 + step, step)
-        tall = [high * f * (.72 + .5 * q.random()) for f in np.repeat(frac[n], len(us))]
+        us, tall, h_ = [-wide / 2 - 2], [high * frac[n]], frac[n]
+        while us[-1] < wide / 2 + 2:                                                               # stretches of wall still standing, sudden drops, single spikes: never an even row of teeth
+            us.append(us[-1] + step * q.choice((.25, .5, 1., 1.8, 2.6)))
+            h_ += q.choice((0., .02, -.04, .30, -.34)) * frac[n] + (frac[n] - h_) * .45
+            tall.append(high * max(.05, h_))
         if n == 0:                                                                                 # one great bite where it was struck
             c = q.uniform(-.22, .22) * wide
             tall = [high * 1.3 if abs(u - c) > wide * .17 else high * (.42 + .3 * q.random()) for u in us]
@@ -301,11 +304,6 @@ def h_hill(p, img, cam, a, t):
     us = np.linspace(-w / 2, w / 2, 40)
     col = warm(HILL, .28 * round(heat(t) * 4) / 4, (120, 52, 34))
     c.poly([(u, top(u) + r.uniform(-.3, .5)) for u in us] + [(w / 2, -4), (-w / 2, -4)], col, INK, .8)
-    for i in range(4):                                                                             # the few houses on it still awake
-        u = r.uniform(-.38, .22) * w
-        z = top(u) * r.uniform(.3, .65)
-        if c.n < 2:
-            c.rect(u, u + .8, z, z + .7, tone(WARM, .72), None)
     for i in range(int(a['palms'])):
         u = -w * .42 + i * w * .82 / max(1, a['palms'] - 1) + r.uniform(-1.4, 1.4)
         z, tall, lean = top(u) - .5, r.uniform(5., 7.6), r.uniform(-1.2, 1.4)
@@ -381,7 +379,7 @@ def h_fence(p, img, cam, a, t):
 
 @piece('havana bus', (8.2, 2.4, 3.1), {'name': 's', 'pool': 'n'}, {'name': 'bus', 'pool': 1.}, still=False)
 def h_bus(p, img, cam, a, t):
-    """A Havana school bus side on, facing left: yellow, eight windows with their top lights, a black band lettered TRANSPORTE ESCOLAR, black stripes low down. EMPTY: only dark glass and seat backs."""
+    """A Havana school bus side on, facing left: yellow, eight windows with their top lights, a black band lettered TRANSPORTE ESCOLAR, black stripes low down. EMPTY: plain dark glass, not even seats, so that nothing in a window can be taken for a head."""
     c = _cut(img, cam, a, 'bus', t)
     if not c:
         return
@@ -396,8 +394,6 @@ def h_bus(p, img, cam, a, t):
         w = .78 if i != 1 else .52
         c.rect(u, u + w, 1.66, 2.36, glass, INK, .7)
         c.rect(u, u + w, 2.44, 2.72, tone(glass, 1.18), INK, .55)
-        if i > 1:
-            c.poly([(u + .18, 1.68), (u + .18, 1.96), (u + .50, 1.96), (u + .54, 1.68)], (36, 42, 45), None)                    # an empty seat's back
     c.poly([(-b + .03, 1.10), (b - .01, 1.10), (b - .01, 1.55), (-b + .05, 1.55)], black, None)
     c.words('TRANSPORTE ESCOLAR', -2.35, 2.75, 1.17, 1.48, (236, 230, 208), worn=0.)
     c.rect(-b + .02, b - .02, .72, .80, black, None)
@@ -473,7 +469,7 @@ def h_crane(p, img, cam, a, t):
 # ------------------------------------------------------------------------------------------------ the drone factory
 @piece('havana works', (14.4, 9, 8.6), {'name': 's'}, {'name': 'works'}, still=False)
 def h_works(p, img, cam, a, t):
-    """The great threat: a blue-sided tin shed, its doors slid open on a warm lit inside: three drones in bits on trestle benches, one hung on the wall."""
+    """The great threat: a blue-sided tin shed, its doors slid open on a warm lit inside: three drones in bits on trestle benches, two hung on the wall."""
     c = _cut(img, cam, a, 'works', t)
     if not c:
         return
@@ -493,7 +489,7 @@ def h_works(p, img, cam, a, t):
         c.line([(-b - .4 + i * 15.2 / 12, e), (-b + .3 + i * 13.8 / 12, h - .1)], .32, tone(tin, .7))
     c.poly([(2.2, e + .5), (4.6, e + .5), (4.4, e + 1.6), (2.1, e + 1.6)], (122, 82, 62), INK, .5)
     asleep = c.n == 0
-    inside, floor = ((206, 152, 84), (128, 104, 80)) if asleep else ((210, 104, 44), (96, 56, 40))
+    inside, floor = ((206, 152, 84), (128, 104, 80)) if asleep else ((112, 58, 38), (58, 40, 34))
     c.rect(d0, d1, 0, dz, inside)
     c.rect(d0, d1, 0, .75, floor, None)
     if asleep:
@@ -505,10 +501,17 @@ def h_works(p, img, cam, a, t):
         for z in (2.1, 2.7):
             c.line([(-4.9, z), (-3.9, z)], .5)
         x, y = c.at([(1.75, 3.05)])[0]
-        drone_draw(c.arr, x, y, c.k * .98, (0, -78), 0, 4, 0., coat='grey')                          # one hung on the wall, whole
+        drone_draw(c.arr, x, y, c.k * .98, (0, -78), 0, 4, 0., coat='grey')                          # two hung on the wall, whole
+        x, y = c.at([(-1.75, 3.05)])[0]
+        drone_draw(c.arr, x, y, c.k * .98, (0, -78), 0, 7, 0., coat='cream')
         for i, u in enumerate((-3.45, 0.05, 3.45)):
             x, y = c.at([(u, .30)])[0]
             bench(c.arr, x, y, c.k * 1.0, (1, 6, 3)[i], (1, -1, -1)[i], wide=2.6, turn=38)
+    else:                                                                                            # its roof beams down across what was the benches
+        for u, w, z in ((-4.6, 3.1, 3.4), (-1.6, 2.2, 4.3), (.6, 3.6, 2.6), (2.4, 1.9, 4.0)):
+            c.bar((u, .1), (u + w, z), .24, (40, 32, 30), .7)
+        for u in (-3.45, .05, 3.45):
+            c.poly([(u - 1.3, .3), (u - 1.1, 1.05), (u + .2, .75), (u + 1.2, 1.2), (u + 1.35, .3)], (52, 42, 38), INK, .7)
     c.rect(d0 - 1.9, d0 + .1, 0, dz + .1, tone(blue, .82))                                           # the doors, slid back
     c.rect(d1 - .1, d1 + 1.9, 0, dz + .1, tone(blue, .82))
     for u in (d0 - .9, d1 + .9):
@@ -615,16 +618,22 @@ def h_quay(p, img, cam, a, t):
     if a['words']:
         c.words(a['words'], -4.5, 7.5, .72, 1.72, (92, 74, 66), worn=.27)
     for q in np.arange(-b + 1.5, b, 5.2):
-        c.rect(q - .22, q + .22, h, h + .5, (52, 56, 56), INK, .7)
-    if c.n:                                                                                             # bites, black tongues of soot, then broken teeth
+        c.rect(q - .2, q + .2, h, h + .26, (52, 56, 56), INK, .6)
+    if c.n:                                                                                             # scorched, then bites out of it, wide and uneven, with rubble in them
+        kk = (.80, .52, .36)[c.n - 1]
         m = c.drawn()
-        kk = (.80, .50, .34)[c.n - 1]
         c.arr[m] = (c.arr[m] * kk + np.array(SOOT) * (1 - kk)).astype(np.uint8)
         q = random.Random(5)
-        for i in range((6, 14, 22)[c.n - 1]):
-            x, w, dp = q.uniform(-22, 22), q.uniform(.8, 2.1), q.uniform(.5, 1.5) * (.7, 1., 1.25)[c.n - 1]
-            c.poly([(x - w, h + .7), (x - w * .5, h - dp * .7), (x - w * .1, h - dp * .5), (x + w * .3, h - dp), (x + w, h + .7)], (62, 34, 28), None)
-            c.line([(x - w * .8, h), (x - w * .5, h - dp * .7), (x - w * .1, h - dp * .5), (x + w * .3, h - dp), (x + w * .85, h)], .8)
+        for i in range((3, 6, 9)[c.n - 1]):
+            x, w, dp = -23 + 46 * (i * .382 % 1) + q.uniform(-1, 1), q.uniform(1.2, 3.4), q.uniform(.5, 1.5) * (.7, 1., 1.2)[c.n - 1]
+            lip = [(x - w, h + .02), (x - w * q.uniform(.7, .9), h - dp * .35), (x - w * q.uniform(.3, .6), h - dp * q.uniform(.7, 1.)), (x + w * q.uniform(0, .3), h - dp * q.uniform(.6, 1.)), (x + w * .6, h - dp * q.uniform(.3, .9)), (x + w, h + .02)]
+            hole = np.zeros(m.shape, np.uint8)
+            fill(hole, c.at(lip + [(x + w, h + .8), (x - w, h + .8)]), 255)
+            c.arr[hole > 127] = tone(SOOT, .8)
+            c.line(lip, .8)
+            for _ in range(3):
+                u, k = x + q.uniform(-.8, .8) * w, q.uniform(.3, .8)
+                c.poly([(u - k, h - dp * .8), (u - k * .5, h - dp * .8 + k), (u + k * .4, h - dp * .8 + k * .8), (u + k, h - dp * .8)], tone((84, 74, 66), q.uniform(.6, .9)), INK, .6)
     c.done()
 
 
@@ -658,7 +667,7 @@ def h_water(p, img, cam, a, t):
     y = y0 + 5
     while y < 1930:
         rows.append(y)
-        y += 4.5 + (y - y0) * .038
+        y += (4.5 + (y - y0) * .038) * (.62 + .76 * ((len(rows) * .618) % 1))
     fire = []
     for g in _HOT(t):
         fire.append(g)
@@ -674,9 +683,9 @@ def h_water(p, img, cam, a, t):
             x = (r.uniform(-150, 1230) + (6 + 26 * near) * math.sin(t * .55 + i * .7 + k)) % 1380 - 150
             sliver(x, y + r.uniform(-2, 2), big * r.uniform(.5, 1.25), 1.1 + 5 * near, dark if (i + k) % 2 else pale, 1.2 * near)
         if hot > .25:                                                                                    # the sky's red on every ripple's back
-            for k in range(int(3 + 7 * hot)):
+            for k in range(int(1 + 6 * hot * (1 - .5 * near))):
                 x = (r.uniform(-150, 1230) + (8 + 26 * near) * math.sin(t * .6 + i + k * 1.7)) % 1380 - 150
-                sliver(x, y, big * r.uniform(.4, 1.) * hot, 1.2 + 5.5 * near, sheen)
+                sliver(x, y + r.uniform(-9, 9) * near, big * r.uniform(.4, 1.) * hot, 1.2 + 5.5 * near, sheen, r.uniform(-1.5, 1.5) * near)
     def column(x, wide, strong, col, reach, key):                                                        # noqa: E306
         for i, y in enumerate(rows):
             far = (y - y0) / (1920 - y0)
@@ -706,6 +715,89 @@ def _HOT(t):
     return [(f['x'], min(16., f['wide']), f['size'] * min(1., .35 + f['since'] * .8)) for f in fires(t) if f['name'] not in ('quay', 'hill')]
 
 
+# ------------------------------------------------------------------------------------------------ the missiles (swarm.py) and what they do (blast.py)
+_NOW = {}
+SPOT = dict(works=.55, crane=.32, bus=.5, quay=.9, hill=.6)                                              # how far up a thing its first missile strikes; else .45
+FLAMES = dict(works=(13, 11), crane=(5, 9), launch=(5, 5), bus=(7.5, 5.5), fence=(5, 3), quay=(26, 5), hill=(20, 9), **{'hut a': (5.5, 7), 'hut b': (5, 7), 'ship 21': (13, 10), 'ship 14': (14, 9)})      # wide, tall
+
+
+def view(w=1080):
+    """The yard's camera as blast.py and swarm.py want it: metres x across, y up, z away, the same as the plan's."""
+    import blast as B
+    c = _pieces()[0].view['camera']
+    return B.View(eye=(0., c['up'], 0.), f=c['lens'], horizon=c['horizon'], w=w)
+
+
+def strike(t0, long=13., count=430, seed=9):
+    """The whole attack, once, at the film's start (or whenever its times change): the first missile lands at t0 on the drone shed; a second; eleven, one for each thing in the yard; then more and more until
+    `count` have come in at t0 + long, most of them on rubble. Each thing breaks when its own missile lands (HITS)."""
+    import blast as B
+    import swarm
+    g = {q['name']: q for q in targets()}
+    names = sorted(ORDER, key=lambda k: ORDER[k][0])
+
+    def where(i, r):
+        if i < len(names):
+            q = g[names[i]]
+            return q['x'] * (1. if abs(q['x']) < 17 else .8) + (0 if names[i] != 'quay' else 1.), q['z'] + q['high'] * SPOT.get(names[i], .45), q['d'] - .5
+        if r.uniform() < .15:
+            return r.uniform(-17, 17), 0., r.uniform(72, 96)                                             # short: into the water
+        return r.uniform(-21, 20), 2.2 + r.uniform(0, 4) ** 1.2 * (i < 90), r.uniform(100.5, 112)
+    V = view()
+    S = swarm.Swarm(seed, where, [(t0, 1), (t0 + 1.4, 2), (t0 + 3.0, 11), (t0 + 5.4, 90), (t0 + long, count)], view=V, look='night', sides=dict(left=1, right=1, high=.8, over=.45), first='left', size=4.8)
+    HITS.clear()
+    things = [S]
+    r = np.random.default_rng(seed)
+    for t, p, i in S.arrivals:
+        if i < len(names):
+            n = names[i]
+            h, b, e = ORDER[n]
+            HITS[n] = (t + .14, t + min(1.3, b - h + .2), t + e - h)                                        # it breaks once the blast is over it, not before
+        if p[1] <= 0:
+            b = B.Burst(1000 + i, p, t, r.uniform(2.6, 4.4), 'splash', 'night', n=9, near=1)
+            b.pal = dict(b.pal, water=[(40, 66, 66), (66, 96, 94), (112, 138, 130)])                      # this water's own colours: pale blue ones read as balloons
+            things.append(b)
+        else:
+            things.append(B.Burst(1000 + i, p, t, r.uniform(8, 11) if i < 12 else r.uniform(4, 8.5), look='night', n=11, slow=.85, near=1.5))
+        if p[1] > 0 and i < 70:
+            things.append(B.Debris(3100 + i, p, t, 9, .5, throw=15, ground=2.2, look='night', near=2, stay=False))
+    for j, n in enumerate(names):
+        q, h = g[n], HITS[n]
+        w, tall = FLAMES[n]
+        k = (lambda h: lambda t: float(np.interp(t, (h[0] + .2, h[1], h[2], h[2] + 3.), (0., .8, 1.1, .75))))(h)
+        x = q['x'] if n != 'ship 21' else 17.5
+        P = np.array([x, q['z'] if n[:4] != 'ship' else 2.2, q['d']], float)
+        things.append(B.Fire(60 + j, P, w, h[0] + .2, tall=tall, look='night', grow=k, near=-.4))         # the big flames stand behind it, so its torn edge shows against them
+        if n not in ('hill', 'quay', 'fence'):
+            things.append(B.Fire(90 + j, P + (w * .22 * (-1) ** j, 0, 0), w * .34, h[1], tall=tall * .36, look='night', grow=k, near=.4))
+        if n in ('works', 'hut a', 'ship 21', 'crane'):
+            things.append(B.Smoke(120 + j, P + (0, 4, 3), w * .55, h[0] + .3, rise=15, wind=(2.4, -1.2, 1.8, 3., 1.2)[j % 5], life=4.2, every=.14, big=4.4, look='night', grow=k, near=-1.))
+    _NOW.update(things=things, S=S)
+    return S
+
+
+def extra(t):
+    """For the film's own extra(t) in this shot: [(metres from the camera, draw(img), a number that changes)]. Everything in the air and alight, in slices, so it goes between the yard's own pieces by distance."""
+    import body as Bd
+    V = view(1080 * Bd.SS)
+    todo = sorted((it for th in _NOW.get('things', ()) for it in th.items(V, t)), key=lambda it: -it[0])
+    edges = sorted({p.mid[1] if hasattr(p, 'mid') else p.d0 for p in _pieces()}, reverse=True)
+    slices = {}
+    for far, paint in todo:
+        slices.setdefault(sum(far <= e for e in edges), []).append((far, paint))
+
+    def draw(ps):
+        def go(img):
+            from PIL import Image
+            a = np.array(img.convert('RGB'))
+            for _, paint in ps:
+                paint(a)
+            img.paste(Image.fromarray(a))
+        return go
+    out = [(ps[0][0] - 1e-3, draw(ps), (on(t), k)) for k, ps in slices.items()]
+    return out or [(1., lambda img: None, (on(t), 'still'))]
+
+
 # ------------------------------------------------------------------------------------------------ the pictures
 def picture(t=0., over=None):
     """The yard alone at a time, as a film would show it, before the paper."""
@@ -722,11 +814,12 @@ def main(out):
 
     import practice as P
     from PIL import Image
-    begin(0.)
-    s = Image.new('RGB', (3240, 1920))
-    for i, t in enumerate((-1., 3.4, 9.)):
+    strike(0.)
+    T = (-1.5, 2.2, 4.2, 9.)
+    s = Image.new('RGB', (1080 * len(T), 1920))
+    for i, t in enumerate(T):
         k = time.time()
-        im = picture(t)
+        im = picture(t, [e[:2] for e in extra(t)])
         print(f't {t}: {time.time() - k:.2f} s')
         s.paste(P.finish(im.convert('RGB').resize((1080, 1920), Image.LANCZOS)), (1080 * i, 0))
     s.save(out)
