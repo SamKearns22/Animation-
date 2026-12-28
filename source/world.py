@@ -268,6 +268,9 @@ def _flat_world(r, who, d, G, X, Y, ppm):
         unit = ppm * d / lens
         X3, Y3, Z3 = (X - cen) * d / lens, float(c['up']) - (Y - float(c['horizon'])) * d / lens, d
     place = lambda x, y, z: (X3 + x * unit, Y3 + y * unit, Z3 - z * unit)
+    if not (c.get('sets_cam') or c.get('tilt')):           # a level lens: a part nearer to it than his middle is where the picture shows it AT ITS OWN distance (a hand resting on a lectern 28 cm ahead of him, 4 m off, read 4 cm low, sunk in the top: First Strike, 28 Dec)
+        cx_ = float(c.get('across', 0.))
+        place = lambda x, y, z: (cx_ + (X3 + x * unit - cx_) * (1 - z * unit / Z3), float(c['up']) - (float(c['up']) - Y3 - y * unit) * (1 - z * unit / Z3), Z3 - z * unit)      # noqa: E731
     yaw = {'front': 0.0, 'right': 90.0, 'left': -90.0, 'back': 180.0}[G['view']]
     r.people[who] = dict(who=who, flat=True, yaw=yaw, face=dict(head_yaw=yaw), cd=Z3, cx=X3, unit=unit, lean=0.0, slack=None,
                          wrists={sd: (X + G['hand' + sd][0] * ppm, Y - G['hand' + sd][1] * ppm) for sd in 'LR'},

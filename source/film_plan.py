@@ -1007,7 +1007,7 @@ class Film:
                 arms.pop(sd, None), gesture.pop(sd, None), beside.pop(sd, None)
                 reach[sd] = (np.array(v, float) * size, 1.)
             for sd in {*reach} - {*toy['hands']}:                                            # his other hand, resting on something near him: no further out than the drawing can put it (it hung 8 cm above the lectern)
-                reach[sd][0][2] = min(reach[sd][0][2], .15)
+                reach[sd][0][2] = min(reach[sd][0][2], .28)
             eyes, nod, turn, lean_ = toy['eyes'], toy['nod'], toy['turn'], toy['lean']
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)

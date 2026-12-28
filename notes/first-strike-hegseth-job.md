@@ -50,8 +50,7 @@ A 5-second clip in the house look (source/practice.py) of both moves behind a pl
 
 - The main chat had already written both `plays:` lines when this page was finished. **Still to add there:** the two "from line N end" halves (without them his mouth shuts into a small smile when he stops), and the .30, which keeps his hand clear of the paper cup.
 - The practice clip is in the real press room with its reporters, so what it shows is what the film draws.
-- Seen in the room, not mine: a small white bar with a dark outline, right of the lectern in front of the white flag, about x 830, y 1058. It is in pressroom-shot5.jpg too.
-- **The lectern's line** in story/first_strike-places.txt, tried and looked at in story/hegseth-proof-places.txt: `press lectern: at 0 0, depth 3.62, wide 0.92, high 1.0, mic -0.165 (the lectern)`.
+- **The room** is the main chat's own (lectern `high 1.07`); the practice clip uses a copy of it.
 - `plays:` moves his arms, toys, eyes, head, bounce and shoulders. While it is on, `looks:` and arm lines are ignored for him; he looks at the toy, and to us at the end of `toys big`.
 - After `hit` the drone goes up and tips over, the missile stops, and he holds, grinning, till the shot ends. Leave at least 1 second.
 - "neutralised" is now in the shared list of spoken sounds, so his mouth shapes it rightly.
@@ -65,8 +64,8 @@ A 5-second clip in the house look (source/practice.py) of both moves behind a pl
 - The toys are drawn from the side and a little above, never pointing straight at us: the aeroplane comes towards us by growing and dipping.
 - On his toes, his whole body hops; his feet are not drawn bending. The lectern hides them.
 
-**Shared files I added to** (small, nothing taken away): source/film_plan.py (the plan word `plays:`, looks with a two-word name, the other hand's rest while playing), source/blocks_people.py (a traced head with its own blocks_NAME.py brings its clothes by itself), source/proprows.py, source/physical.py, source/sizes.py, references/props.txt (the two toys), source/data/sounds.json ("neutralised"), source/cover.py (next line).
+**Shared files I added to** (small, nothing taken away): source/film_plan.py (the plan word `plays:`, looks with a two-word name, the other hand's rest while playing), source/blocks_people.py (a traced head with its own blocks_NAME.py brings its clothes by itself), source/proprows.py, source/physical.py, source/sizes.py, references/props.txt (the two toys), source/data/sounds.json ("neutralised"), source/cover.py, source/world.py (next lines).
 
-**A false stop mended:** the clipping check said "H legs is drawn over the lectern: not sendable" in shots 3 and 5 of the film itself. Nothing was wrong in the picture: it counted black outline dots of a reporter as his hidden shoes. source/cover.py `_ray_over` now ignores outlines, as its sister `_over` always did; legs painted over the lectern on purpose are still caught (110,000 dots).
+**A false stop mended:** the clipping check said "H legs is drawn over the lectern: not sendable" in shots 3 and 5 of the film itself. Nothing was wrong in the picture: it counted black outline dots of a reporter as his hidden shoes. source/cover.py `_ray_over` now ignores outlines, as its sister `_over` always did; legs painted over the lectern on purpose are still caught (110,000 dots). And source/world.py now reads a part nearer the lens than his middle at the height the picture shows it for ITS distance: the hand resting on the lectern had read 4 cm sunk in the wood. A hand sunk 7 cm on purpose is still caught.
 
 **Choices made:** drawn as satire of a public figure, from news photos, in our own drawing. The toy missile is stubby, white with a red nose and fins; the toy drone is a small cream copy of the Cuban one with a plain blue badge, so a stranger links it to shot 1.
