@@ -777,6 +777,42 @@ def _folds(S, G, a, m, e, r):
         S.line([m + q * (r * .95 - .030 * u) * G['k'] + n * w * (.012 + .020 * u) * G['k'] for u in np.linspace(0, 1, 5)], .7)
 
 
+CROOK = 50                                                       # degrees of bend from which the forearm is its own piece of paper, laid over the upper arm
+
+
+def _notch(S, a, m, e, path, rr, mask):
+    """The inside of a bent elbow is a clean corner: the sleeve without the cloth that filled it (the rounded path webbed the forearm to the upper arm; Sam, 28 Dec: "glued together at the inner elbow")."""
+    q = B.unit(B.unit(e - m) - B.unit(m - a))
+    t = B.along(path)
+    i = int(np.argmin(np.linalg.norm(path - m, axis=1)))
+    u = np.linspace(0, 1, 24)
+    on = lambda p0, p1, t0, t1: S.tube(p0 + (p1 - p0) * u[:, None], np.interp(t0 + (t1 - t0) * u, t, rr))      # noqa: E731
+    two = on(path[0], m, 0., t[i]) | on(m, path[-1], t[i], 1.)
+    w = 6 * rr[i]
+    n = np.array([-q[1], q[0]])
+    inner = S.poly([m + n * w, m - n * w, m - n * w + q * w, m + n * w + q * w]) & S.disc(m, 4.5 * rr[i])
+    return mask & ~(inner & ~two)
+
+
+def _crook(S, G, a, m, e, path, rr, cloth, clear):
+    """The forearm's inner edge, whole: from the cuff down past the corner of the elbow into the sleeve, level with the joint, where it bends towards the elbow's point and dies away. How far it runs into the
+    sleeve comes from the bend itself: a little at a wide angle, all along the arm when it is folded back. cloth: where a line may show (its outside edge has the sleeve's own outline); clear: the hand."""
+    f = B.unit(e - m)
+    n = np.array([-f[1], f[0]])
+    mid = _on(G, B.SHY)[0]
+    side = B.unit(a - m) + (.40 * np.array([np.sign(mid[0] - m[0]), 0.]) if not G['side'] else 0)      # folded straight back on itself: the edge beside the body
+    n = n if n @ side > 0 else -n
+    t = B.along(path)
+    i = int(np.argmin(np.linalg.norm(path - m, axis=1)))
+    if G.get('torso') is not None:                                   # across the chest its other edge shows too (a raised arm's shoulder wiped it)
+        S.line([m + (e - m) * x - n * np.interp(t[i] + (1 - t[i]) * x, t, rr) for x in np.linspace(.93, .34, 16)], 1., clip=cv2.erode(G['torso'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) & ~clear)
+    v = np.linspace(.93, 0, 24)
+    P = [m + (e - m) * x + n * np.interp(t[i] + (1 - t[i]) * x, t, rr) for x in v]
+    r = rr[i]
+    P += [m + n * r * (1 - .42 * x * x) - f * r * .50 * x for x in np.linspace(.12, 1, 8)]
+    S.line(P, 1., clip=cv2.erode(cloth, np.ones((2 * int(S.lw * .5) + 1,) * 2, np.uint8)) & ~clear)
+
+
 # A shoe seen from above: how far out (+, away from the other foot) and how far ahead of the ankle, metres; and the same foot at rising heights (Sam, 23 Dec: "The ankle area ... needs work")
 SOLE = np.array([(0, -.082), (.026, -.075), (.036, -.048), (.034, .0), (.040, .050), (.053, .105), (.053, .145), (.040, .178), (.014, .196), (-.012, .194), (-.034, .172), (-.045, .135), (-.045, .100), (-.034, .050), (-.030, .0), (-.034, -.048), (-.026, -.075)])
 WELT = .017                                                      # how thick the sole is
@@ -1564,6 +1600,9 @@ def _arm(S, G, sd):
         u = np.linspace(0, cut, max(36, int((t <= cut).sum())))
         path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .10, .30, .60, 1], [.030, .044, .057, .062, .064]) * k * lk
     m = S.tube(path, rr)
+    bent_ = not s.get('short') and wear != 'armour' and _turn(Sh, E, Wr) > CROOK
+    if bent_:
+        m = _notch(S, Sh, E, Wr, path, rr, m)
     if hang > .5 and not G['side'] and G.get('torso') is not None and not s.get('short') and wear != 'armour':
         _sliver(S, G, path, m, S.disc(G['hand' + sd], r), Sh, base)
     lift = float(np.clip((B.unit(E - Sh)[1] + .1) / .5, 0, 1)) if (_garb(s) or _kit(s, 'paint') or _kit(s, 'arm')) and not own and not G['side'] and G.get('torso') is not None else 0.
@@ -1588,6 +1627,7 @@ def _arm(S, G, sd):
             hide = hide | cv2.dilate(gus, np.ones((2 * int(S.lw) + 5,) * 2, np.uint8)) & cv2.erode(G['torso'], np.ones((2 * S.ss + 1,) * 2, np.uint8))
         i_e = int(np.argmin(np.linalg.norm(path - E, axis=1)))
         folded = lift > 0 and Wr[1] > E[1] - .06 * k and np.linalg.norm(G['hand' + sd] - Sh) < .30 * k      # a raised arm bent back to the head: only the upper arm grows out of the shoulder
+        folded = folded or bent_                                    # and so with any bent arm: closing the gap under the whole of it filled the inside of the elbow
         U = _close((S.tube(path[:i_e + 1], rr[:i_e + 1]) if folded and i_e > 3 else m) | G['torso'], (.02 if G.get('arm', {}).get(sd, 'hang') != 'hang' else .10) * k * S.px) | m         # (closing the gap under the forearm too left a dark spike there)
         inside = 0
         cap = not G['side'] and (hang > 0 or B.unit(E - Sh)[1] < .10)      # hanging or held out, not raised: the slope, the corner, the arm
@@ -1665,7 +1705,7 @@ def _arm(S, G, sd):
         S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([c_ + n_ * .94 * w_ + d_ * .22 * w_, c_ + n_ * .94 * w_ - d_ * .3 * w_, c_ - d_ * .3 * w_, c_ + d_ * .22 * w_]) | S.disc(c_, 1.10 * w_) & S.poly([c_ + n_ * .72 * w_ + d_ * 3 * w_, c_ + n_ * .72 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ + d_ * 3 * w_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
     if hide is not None and hang > 0 and not own and not G['side'] and _turn(Sh, E, Wr) > 55:
         _gap(S, G['torso'] | m | near & U, base, near)
-    if _turn(Sh, E, Wr) > 55:
+    if not bent_ and _turn(Sh, E, Wr) > 55:
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
         i = int(np.searchsorted(t, .15))
@@ -1689,6 +1729,8 @@ def _arm(S, G, sd):
             _badge(S, G, sd, Sh, path, rr, m)
     if 'arm' in _garb(s):
         _garb(s)['arm'](S, G, sd, Sh, path, rr, t, m)
+    if bent_:                                                        # over the cloth's pattern, under the hand and what it holds
+        _crook(S, G, Sh, E, Wr, path, rr, m | (G['torso'] if G.get('torso') is not None else 0), S.disc(G['hand' + sd], r) * (sd not in G.get('tucked', ())))
     if G['J']['F'].get('glide') == 'ahead' and not G['side'] and np.linalg.norm(G['hand' + sd] - E) < .12 * k and sd not in G.get('tucked', ()):      # the forearm points at us: the hand is in front of its own sleeve
         S.shape(S.disc(G['hand' + sd], r), skin)
     how = (G['J']['F'].get('held', s.get('held')) or {}).get(sd)

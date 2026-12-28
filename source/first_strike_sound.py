@@ -224,9 +224,11 @@ def bed(F, missiles, clacks=()):
 
 
 def write(path, x):
-    with wave.open(path, 'wb') as f:
+    part = f'{path}.{os.getpid()}'                                                         # whole or not at all: several jobs of one render make it at the same moment
+    with wave.open(part, 'wb') as f:
         f.setnchannels(1), f.setsampwidth(2), f.setframerate(SR)
         f.writeframes((np.clip(x, -1, 1) * 32000).astype('<i2').tobytes())
+    os.replace(part, path)
     return path
 
 
