@@ -48,3 +48,6 @@ I'd build all assets from scratch as you are on a better setting and model for i
 ### 2026-12-28T09:32:00
 Y to all except 3, no hands up.
 
+### 2026-12-28T09:33:05
+Instead of crossed eyes, we will go for increased levels of childlike enthusiasm, big 'playing with toys at Christmas' energy. Big 'here comes the aeroplane' as someone feeds a baby vibes.
+
