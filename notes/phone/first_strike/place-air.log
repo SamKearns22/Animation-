@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/home/user/Animation-/source/phonelook_draw.py", line 143, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 131, in main
+    out = draw(argv[1], argv[2], argv[3], argv[4] if len(argv) > 4 else None)
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in draw
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+          'pose': lambda: draw_pose(name)}[kind]()
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in <lambda>
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+                                                                      ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 72, in draw_place
+    return _strip([_phone(places.picture(view, film))], [view], f'{film}, {view}: as a phone shows it')
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 890, in picture
+    paint_with(img, desc, view, B.Cam(1.0), 0.0, [], layers=('back', 'mid', 'front'))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 759, in paint_with
+    it.draw(img, cam, t)
+    ~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 509, in draw
+    self.kind['fn'](B.Pen(img, lc), img, lc, self.args, t)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places_miami.py", line 1035, in miami
+    paint(img, view, t, zoom=(cam.z, cam.cx, cam.cy))
+                              ^^^^^
+AttributeError: 'Local' object has no attribute 'z'

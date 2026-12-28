@@ -505,6 +505,8 @@ meter	2026-12-28T09:35:15Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job	
 meter	2026-12-28T09:35:22Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job	1	2027-01-02T21:00:00Z
 meter	2026-12-28T09:33:01Z	A	01GznaARSSCywqviTcayxCWA	first-strike	0	2027-01-02T21:00:00Z
 meter	2026-12-28T09:35:21Z	A	01GznaARSSCywqviTcayxCWA	first-strike	1	2027-01-02T21:00:00Z
+meter	2026-12-28T09:36:39Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job	1	2027-01-02T21:00:00Z
+meter	2026-12-28T09:36:48Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job	1	2027-01-02T21:00:00Z
 meter	2026-12-28T09:37:50Z	A	01GznaARSSCywqviTcayxCWA	first-strike	1	2027-01-02T21:00:00Z
 meter	2026-12-28T09:36:39Z	A	01GznaATbyFansREvmTSub8z	first-strike-havana-job	1	2027-01-02T21:00:00Z
 meter	2026-12-28T09:37:59Z	A	01GznaATbyFansREvmTSub8z	first-strike-havana-job	1	2027-01-02T21:00:00Z
@@ -523,3 +525,9 @@ meter	2026-12-28T09:43:49Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job	
 meter	2026-12-28T09:44:39Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job	3	2027-01-02T21:00:00Z
 meter	2026-12-28T09:48:26Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job	4	2027-01-02T21:00:00Z
 worked	2026-12-28T09:35:13Z	A	01GznaAVbM6eyKtYw1n6vZJb	first-strike-practice-job		2026-12-28T09:49:17Z
+worked	2026-12-28T09:36:37Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job		2026-12-28T09:52:58Z
+meter	2026-12-28T09:50:59Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job	4	2027-01-02T21:00:00Z
+meter	2026-12-28T09:52:22Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job	5	2027-01-02T21:00:00Z
+meter	2026-12-28T09:54:36Z	A	01GznaASnvXcRehhdrD8idYE	first-strike-miami-job	5	2027-01-02T21:00:00Z
+meter	2026-12-28T09:55:34Z	A	01GznaATbyFansREvmTSub8z	first-strike-havana-job	5	2027-01-02T21:00:00Z
+worked	2026-12-28T09:36:36Z	A	01GznaATbyFansREvmTSub8z	first-strike-havana-job		2026-12-28T09:56:23Z

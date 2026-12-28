@@ -12,7 +12,7 @@
       near ..... metres from our eye, for one that fills the picture (true perspective); left out: none
   many(img, items) ..... hundreds at once, far to near: items are dicts of draw's words (x, y, scale, side, bank, seed, t). Quicker than one draw each
   nose(x, y, scale, side, bank, ...) ....... the dot its nose is at (a laser or a missile starts there); under(...): the two dots under its wings
-  bench(img, x, y, scale, seed, way) ....... a trestle bench with a drone in bits on a foam block: x, y the floor under its middle; way 1 or -1: which way it points; dark: its colours in a dim place
+  bench(img, x, y, scale, seed, way) ....... a trestle bench with a drone in bits on a foam block: x, y the floor under its middle; way 1 or -1: which way it points; turn: how far round (0 at us); dark: its colours in a dim place
   SPAN, LONG ........... its size, metres (source/sizes.py 'cuban drone')
 
     python3 source/drone.py OUT.jpg       its sheet: every side, beside sam-4
@@ -327,7 +327,7 @@ def _box(arr, L, b, col, pen, r, ink):
             stroke(arr, q, pen, r, ink)
 
 
-def bench(img, x, y, scale, seed=0, way=1, dark=1., wide=2.3):
+def bench(img, x, y, scale, seed=0, way=1, dark=1., wide=2.3, turn=52):
     """A drone in bits on a trestle bench. x, y: the floor under the bench's middle; it stands 0.8 m high, `wide` m long."""
     X, Y = 1.7 * scale + 8, 2.1 * scale + 8
     pil = not isinstance(img, np.ndarray)
@@ -357,7 +357,7 @@ def bench(img, x, y, scale, seed=0, way=1, dark=1., wide=2.3):
             u, v = r.uniform(.45, w - .15) * (-1, 1)[k % 2], r.uniform(-.33, -.2)
             stroke(a, L([(u, v, .805), (u + .16, v + r.uniform(-.05, .05), .805)]), max(1.5, .035 * scale), r, tone(((60, 92, 150), (176, 62, 50), (62, 60, 62))[k], dark), shut=False)
     px, py = L([(0, .02, 1.13)])[0]
-    _paint(a, px, py, scale, (180 + way * -52, -25), way * 4., seed, 0., dark=dark, opened=True)
+    _paint(a, px, py, scale, (180 - way * turn, -25), way * 4., seed, 0., dark=dark, opened=True)
     if pil:
         from PIL import Image
 
