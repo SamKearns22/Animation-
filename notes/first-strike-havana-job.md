@@ -19,6 +19,7 @@ The drone's sheet beside sam-4; a still of the yard beside sam-5 with the checkl
 - `drone.many(img, items)` for a crowd, far to near: 400 in one drawing took 0.11 s. Its own rough line is on it, so it never crawls: do not put it through rustic.thing.
 - `drone.nose(...)` is where a laser starts, `drone.under(...)` the two dots under its wings where a missile starts.
 - `drone.bench(img, x, y, scale, seed, way, dark)`: the trestle bench with one in bits (the yard's shed; usable elsewhere).
+- **In the swarm (tried, 28 Dec: 319 at once, 0.12 s):** shot 1 `swarm.Swarm(3, targets far off and high, when, sides=dict(over=1), view=V, flight=(3., 4.4), size=drone.LONG, weave=1.5, trail=None, thing=drone.flyer(14))`; shot 2 `sides=dict(right=1), flight=(2., 3.), leave=True, thing=drone.flyer(-24)`. They turn, climb and lean along their own paths. `when` counts arrivals, so the first is seen a flight's length (3 to 4.4 s) before its number. Picture: notes/first-strike-pics/drone-swarm.jpg (shot 1's above, shot 2's below).
 - Chosen here: the badge is a cream star on brick red (on blue it read as the American air force's); a propeller at the back, which the photos do not show but it could not fly without; one in four is grey, as in the photo.
 - Cannot do: break up. A hit one is the blast's job (source/blast.py).
 

@@ -12,6 +12,8 @@
       near ..... metres from our eye, for one that fills the picture (true perspective); left out: none
   many(img, items) ..... hundreds at once, far to near: items are dicts of draw's words (x, y, scale, side, bank, seed, t). Quicker than one draw each
   nose(x, y, scale, side, bank, ...) ....... the dot its nose is at (a laser or a missile starts there); under(...): the two dots under its wings
+  flyer(up=14) ......... the drone as swarm.py's `thing`: Swarm(..., thing=drone.flyer(14), size=drone.LONG, weave=1.5, trail=None). It turns, climbs and leans along its own path.
+                         up: degrees we look up at them (14 from the water, shot 1; -24 from the air, shot 2)
   bench(img, x, y, scale, seed, way) ....... a trestle bench with a drone in bits on a foam block: x, y the floor under its middle; way 1 or -1: which way it points; turn: how far round (0 at us); dark: its colours in a dim place
   SPAN, LONG ........... its size, metres (source/sizes.py 'cuban drone')
 
@@ -158,6 +160,12 @@ def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., tur
     main = tone(GREY if grey else CREAM, r.uniform(.94, 1.03) * dark)
     L = _Lay(x, y, scale, side, bank, climb, turn, near)
     wide = SPAN * scale * (1. if near is None else 1.)
+    if wide < 15:                                                                                         # a speck: its two wings, one thin dark mark (its colours broke up into orange dots)
+        q = L([(-1.2, -.45, .05), (0, .1, 0), (1.2, -.45, .05)])
+        if wide < 4:                                                                                      # never less than a mark three dots across
+            q = q.mean(0) + (q - q.mean(0)) * (4 / max(wide, .5))
+        stroke(arr, q, 1., r, tone((74, 72, 74), dark), shut=False)
+        return L
     below = L.faces((0, 0, -1))
     wing = tone(main, .86 if below else 1.)
     pen = min(4.6, max(1., wide / 130))
@@ -310,6 +318,20 @@ def draw(img, x, y, scale, side='behind', bank=0., seed=0, t=0., **more):
 
 def many(img, items):
     return _apply(img, items)
+
+
+def flyer(up=14, **more):
+    def thing(a, f):
+        turn = math.radians(f.turn)
+        dx, dy, dz = f.ahead * math.cos(turn), f.ahead * math.sin(turn), math.sqrt(max(0., 1 - f.ahead ** 2)) * (1 if f.away else -1)
+        x, y = f.at
+        scale = (f.px[0] + f.px[1]) / 2
+        m = SPAN * .6 * scale + 8
+        if x < -m or y < -m or x > a.shape[1] + m or y > a.shape[0] + m:
+            return
+        rock = 5 * math.sin(f.t * 2.3 + f.i * 1.7)                                                          # never quite level, no two alike
+        _paint(a, x, y, scale, (math.degrees(math.atan2(dx, dz)), up), max(-40., min(40., -f.lean * 38)) + rock, f.i, f.t, climb=max(-30., min(30., math.degrees(math.asin(max(-1., min(1., dy)))))), **more)
+    return thing
 
 
 def _point(p, x, y, scale, side='behind', bank=0., climb=0., turn=0., near=None, **_):
