@@ -413,3 +413,15 @@ Coplifting 1.2 per 1,000 but 116 followers, the most from one film. Target stays
 hits are not direct factors: each film is tested on its own with strangers. Our own proof: after Bingo Bingo (17.9K) the
 next films sat at about 1K (20 Oct snapshot). Indirect help: new followers see the next film early; profile visitors
 watch older films. Check: the next films' first-day views against the usual (about 1K) and older films' views this week.
+
+## Snapshot: Mon 28 Dec 2026, 18:19 (First Strike, 78 minutes after posting; TikTok Video analysis; Sam's phone screen)
+
+| Film | Posted | Age | Length | Views | Avg watch (share) | Watched in full | Likes /100 | Shares /1,000 | Saves /1,000 | Comments /1,000 | New followers |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| First Strike | Mon 28 Dec, 5:01pm | 1.3 h | 45.96 s | 438 | 18.4 s (40%) | 15.84% | 8.2 | 4.6 | 11.4 | 11.4 | 0 |
+
+Raw numbers: 36 likes, 5 comments, 2 shares, 5 saves, total play time 2 h 29 m 29 s. Sam: "Views are crawling up. Crawling so slowly."
+Reading (Claude, 28 Dec): the earliest screen in this log, so no film has a like-for-like figure. About 340 views an hour: near
+MidTerminal (1,769 at 4 h 45 m, about 370), well under TERFwarts (7,294 at 5 h) and Roadster (4,529 at 2 h 50 m), well over Halo No-No
+(214 at 2.5 h). Full views and likes are level with Coplifting at 21 h (16.3%, 7.1), but on 438 views a handful of people move every share.
+Fair comparison: Tue 29 Dec, early afternoon to 5pm, against Coplifting at 21 h.
