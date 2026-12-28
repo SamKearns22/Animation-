@@ -1,7 +1,12 @@
 # First Strike: Pete Hegseth, his clothes, his toys and his joy (28 Dec; one of five side chats)
 
 Read notes/first-strike-parts.md first (rules for every part), then notes/first-strike-beats.md shots 3 and 5, notes/first-strike.md "What we draw", notes/blocks-faces.md "How to draw a new face" and its verdict on the look, guides/acting-set.md.
-**State:** DONE 28 Dec: head, suit, two toys, two joys and both moves, proved in a clip. "For the film" at the foot is all the main chat needs.
+**State:** PROPORTIONS BEING MENDED after Sam's two notes (below). First version done 28 Dec: head, suit, two toys, two joys and both moves, proved in a clip. "For the film" at the foot is all the main chat needs.
+
+## From Sam, 28 Dec, in this chat (after the practice clip)
+- **His recordings** ("Hesgeth dialogue including one final line, God Bless America."), saved untouched in source/audio/: first-strike-sam-lines-1-2, -lines-3-4, -line-5, -line-6, -line-7-new (.m4a). Heard: 1-2 "The United States was seconds away from a Cuban drone attack that would have levelled the entire east coast." 3.8 to 11.7 s, "This was the most dangerous moment in our nation's history." 12.6 to 16.7 s; 3-4 "Luckily, we have taken action." 3.8 to 7.1 s, "This morning, we have stopped the threat of Cuban weapon supremacy." 8.3 to 13.1 s; 5 the school trips; 6 the terrorists "neutralised"; 7 NEW, the film's last line: "God bless America."
+- **Note 1:** "I like it but the proportions of everything seems off, especially in comparison to prior films"
+- **Note 2:** "everything should be normal and logical, proportioned, and not a caricature of objects and people. We don't want to cross over into that overemphasized AI look, and we're aiming for a much more understated look, like we've done for our previous films. I wouldn't want our house style to lead us in this direction at all."
 
 ## What to draw
 1. **His head,** traced from photos into references/faces/hegseth (4 or more front or three-quarter photos from several sources; `python3 source/wikifetch.py search "Pete Hegseth Pentagon 2026"` lists a dozen free ones; Sam's are references/first-strike/sam-6 and sam-7). What a stranger knows him by, from Sam's photos: dark hair swept straight back and high, greying at the sides; heavy, low, straight brows; a square jaw with light stubble; narrow eyes with lines beside them. House finish, deadpan at rest. Check each photo is him (`source/whophotos.py`).
