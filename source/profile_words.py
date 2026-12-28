@@ -9,10 +9,12 @@ Never: shine, gradients, even drips, a ring of splatter, long thin runs (they re
   settle ....... a shape becomes a puddle of `grow` times its area; the holes of a, b, o stay dry
   drop ......... a thrown drop, longer the way it flew
   pour ......... one line poured by hand: thick where the hand slows, thin where it hurries
+  lids ......... the two o's of `Joos` as a deadpan pair of eyes
   smear ........ one stroke of a wet finger, going dry in streaks
   PICS ......... the pictures
 
     python3 source/profile_words.py draw DIR [NAME...]    the pictures, 1080 x 1080
+    python3 source/profile_words.py four DIR              4 as sent (4A), with the look (4B), as a prop in our films (4C)
     python3 source/profile_words.py line OUT.jpg DIR      all of them as circles at phone sizes, on light and dark
 """
 import math
@@ -25,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, 'fonts', 'TikTokSans-Bold.woff')
-CRAN, WHITE = (190, 24, 48), (255, 255, 255)          # the carton's red (profile_pics.CRAN)
+CRAN, WHITE, INK = (190, 24, 48), (255, 255, 255), (30, 26, 28)          # the carton's red (profile_pics.CRAN)
 N, K = 1080, 3                                        # the picture; drawn this many times larger
 M = N * K
 
@@ -237,22 +239,59 @@ O2 = [(.58, .96), (.2, .96), (.0, .5), (.22, .03), (.62, .0), (.88, .42), (.76, 
 S = [(.68, .84), (.42, 1.03), (.1, .86), (.18, .58), (.5, .44), (.68, .2), (.42, -.04), (.0, .1)]
 
 
-def poured():
-    """Written by pouring it."""
+def lids(a, look=0., low=.33):
+    """The two o's of `Joos` as our films' resting face: lids a little low, the pupil hanging from the lid. Red and white
+    only. look: which way they look (-1 to 1); low: how far down the lids are."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a < .5).astype(np.uint8), connectivity=4)
+    eye = sorted((i for i in range(1, n) if i != lab[0, 0] and st[i, 1] > TOP * K), key=lambda i: -st[i, 4])[:2]
+    y, x = np.mgrid[0:M, 0:M].astype(np.float32)
+    top, tall = min(st[i, 1] for i in eye), max(st[i, 3] for i in eye)
+    lid = top + low * tall                                                                    # one level for both: deadpan
+    for i in sorted(eye, key=lambda i: st[i, 0]):
+        l, t, w, h = st[i, :4]
+        hole = lab == i
+        cx = l + w / 2
+        a[hole & (y < lid + .05 * (x - cx))] = 1
+        a[hole & (np.hypot(x - cx - look * .2 * w, y - lid - .09 * h) < .27 * w)] = 1
+    return (blur(a, 1.3) > .5).astype(np.float32)
+
+
+def poured(eyes=False):
+    """Written by pouring it. eyes: the o's look back (lids)."""
     ms = []
     x = 118
     for i, (p, up, room) in enumerate(((C, 0, .30), (R1, -5, .36), (A, 4, .34), (NN, -4, .46), (B, 3, .42), (R2, -5, .38), (I, 3, 0))):
         ms.append(pour(blank(), p, x, TOP - 30 - up, (108, 140), 32, 30 + i))
         x += (max(q[0] for q in p) + room) * 108
     drop(ms[-1], x - 12, 258, 20, 1.12, 30)
-    x = 214
+    x = 180 if eyes else 214
     for i, (p, up, room) in enumerate(((J, 0, .34), (O1, 5, .30), (O2, -6, .36), (S, 4, 0))):
-        ms.append(pour(blank(), p, x, LOW + 38 - up, (146, 172), 42, 60 + i))
-        x += (max(q[0] for q in p) + room) * 146
+        o = eyes and p in (O1, O2)
+        u = (194, 182) if o else (146, 172)                                                   # room for the eyes
+        ms.append(pour(blank(), p, x, LOW + 38 - up, u, 35 if o else 42, 60 + i))
+        x += max(q[0] for q in p) * u[0] + room * 146
     a = settle(ms, 1.03, 41, .09, 3., 12, .8, 48, reach=0)
+    if eyes:
+        return lids(a)
     for z in ((904, 836, 14, 1.35, -14), (957, 803, 6, 1.5, -32)):          # the last of it, lifting away
         drop(a, *z)
     return done(a)
+
+
+def stare():
+    """The poured words, and the o's look back."""
+    return done(poured(True))
+
+
+def film():
+    """The same as a prop in our films: the thin dark line round it, on our paper."""
+    import house_look
+    a = poured(True)
+    solid = (a > .5).astype(np.uint8)
+    d = cv2.distanceTransform(solid, cv2.DIST_L2, 5) + cv2.distanceTransform(1 - solid, cv2.DIST_L2, 5)
+    im = np.asarray(done(a), np.float32)
+    m = cv2.resize((d < 2.1 * K).astype(np.float32), (N, N), interpolation=cv2.INTER_AREA)[..., None]
+    return house_look.for_sam(Image.fromarray((im * (1 - m) + np.array(INK) * m + .5).astype(np.uint8)))
 
 
 def smear(a, pts, x, base, u, w, seed, juice=1.):
@@ -313,12 +352,13 @@ def finger():
 
 
 PICS = {'carton': carton, 'spilled': spilled, 'melt': melt, 'poured': poured, 'finger': finger}
+FOUR = {'as-sent': poured, 'stare': stare, 'film': film}                              # his pick, 4, and what it could gain
 
 
 def save(a):
     name, d, i = a
     out = os.path.join(d, f'{i}-{name}.png')
-    PICS[name]().save(out, optimize=True)
+    {**PICS, **FOUR}[name]().save(out, optimize=True)
     return out
 
 
@@ -334,7 +374,7 @@ def line(out, d):
             m = Image.new('L', (r * 4, r * 4))
             ImageDraw.Draw(m).ellipse((0, 0, r * 4 - 1, r * 4 - 1), fill=255)
             W.paste(im.resize((r, r), Image.LANCZOS), (i * 480 + x, y), m.resize((r, r), Image.LANCZOS))
-        ImageDraw.Draw(W).text((i * 480 + 248, 22), n[0], font=f, fill=(20, 20, 20))
+        ImageDraw.Draw(W).text((i * 480 + 235, 22), n.split('-')[0], font=f, fill=(20, 20, 20))
     W.save(out, quality=93)
     return out
 
@@ -348,6 +388,10 @@ if __name__ == '__main__':
         with get_context('forkserver').Pool(3) as p:
             for r in p.imap_unordered(save, jobs):
                 print(r, flush=True)
+    elif a[:1] == ['four']:
+        os.makedirs(a[1], exist_ok=True)
+        for i, n in enumerate(FOUR):
+            print(save((n, a[1], '4' + 'ABC'[i])), flush=True)
     elif a[:1] == ['line']:
         print(line(a[1], a[2]))
     else:

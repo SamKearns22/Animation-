@@ -6,7 +6,9 @@
 **Sam's words:** "Profile picture only using the red CranbriJoos logo and lettering on white background, five concepts." "By which I mean the words written on the carton. Maybe written like it is spilled cranberry juice? I want to avoid any 'AI Generated' tells."
 - **Done, 28 Dec:** five drawn and sent (`profile/words/`, 1080 x 1080). Made by `source/profile_words.py`. The carton's own red and words, flat, on plain white.
   1 the carton's words exactly as printed; 2 both words are the spill, running off at the "s"; 3 "Cranbri" printed, "Joos" standing in the puddle that has run out of it; 4 written by pouring the juice; 5 written with a finger dipped in juice, each stroke running dry.
-- **Needs Sam:** which one (this set, or one of the 27 Dec five). My pick: 4.
+- **Sam's pick, 28 Dec: 4 (poured)** ("I like 4 too. Would you change anything that makes it more representative of our project").
+- **My answer, drawn and sent (`profile/words/four/`):** 4A as sent; 4B the two o's of "Joos" become our films' deadpan half-lidded eyes, red and white only (`lids` in the tool); 4C is 4B as a prop in our films: thin dark line, paper look, so cream and not pure white.
+- **Needs Sam:** 4A, 4B or 4C. My pick: 4B (it keeps his "only red on white").
 - **Next, on his pick:** as below, "Next, on his pick".
 - **Learned:** long thin red runs read as blood or a horror title, so juice here is puddles and short lobes. White shapes left inside a letter read as balloon shine (an AI look). Repeated letters (two r's, two o's) must differ: the liquid tool does it by itself. Real spills looked at first: soft lobes, few drops, all thrown one way.
 
