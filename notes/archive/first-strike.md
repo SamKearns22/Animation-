@@ -2,16 +2,15 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/first-strike-handovers.md)
-- **Rules that bite next:** 30, 97, 96. This is the film's main chat: it asks Sam about the film. **Animatic 2 is SENT** (28 Dec, animations/first-strike-animatic.mp4), all seven notes answered in the table below; waiting for his reply
+- **Rules that bite next:** 30, 97, 96. This is the film's main chat: it asks Sam about the film. **Animatic 2 is SENT** (28 Dec, animations/first-strike-animatic.mp4), all seven notes answered in the table below
 - **THE NEW FINAL IS SENT (28 Dec, about 17:00), the one to post:** notes 9 (voice and text together, a second earlier) and 10 (toy F-16) in it; he chose to leave the missile hitting his own jet. animations/first-strike-vertical.mp4, 46 s
 - **House style talk: answered** (28 Dec): "A" straight clean edges, "Y" one fine outline; "I absolutely do not want to see that original style again". Then: "I don't actually mind a bit of ripple! I think it's distinctive", but not on buildings; First Strike is the film to copy. Guide mended; the tools are notes/house-line-job.md, its own chat
 - **Checks looked at and fine:** the lectern hand "seen through the panel" (it rests on top), the yard's fence "over the crane" (nothing crosses on the page). **Not run:** a fresh viewer's look, `toys.py check`; "history" and the effects measured, never heard; the arm change tried on one other film only
 - **What we draw (keep):** satire of a real strike. Both his hands stay in sight above the lectern, toys fly in arcs, never near his mouth or low behind the lectern; no hidden-arm gag nor anything that suggests it; no children drawn; seal and sign are our own
 - **Hashtags suggested (28 Dec, checked in today's TikTok posts):** #Cuba #Havana #PeteHegseth #PoliticalSatire #Satire
 - **His words, 28 Dec, all done:** "Run final without hook text, thanks for fixing my spelling, let's talk about what happened with the house style and line work after that is rended". "One fine outline for everything, as thin as Hegseth's press room?" Y. "What most concerns me is why the project began drawing in a house style we don't use." "I absolutely do not want to see that original style again". "I'd list this finished film as the one to copy for now as it is our latest". "But the ripple made the buildings in shot one curvy whereas the ones in shot two were alright." (Held in guides/satire.md "The look" and notes/house-line-job.md)
-- **Needs Sam:** his word when it is posted (then guides/job-packs.md "Final and posting")
+- **POSTED AND FINISHED (his word, 28 Dec: "All posted and finished").** Saved as posted (source/data/freeze/films.json); its nine made sounds are in the store (112 to 120). Its drafts are still in animations/drafts. The house line carries on in notes/house-line-job.md
 - **News checked 28 Dec, 12:10 UTC:** CBS: Cuba's president says one person was injured; no report of children hurt. **Before he posts:** look again (the school-trips line is his invention)
-- **Next:** a round of his notes. Opus, medium
 - **Read:** the notes-round pack in guides/job-packs.md; guides/satire.md "The look"
 
 

@@ -645,5 +645,16 @@
   },
   "save": "0108e8d70",
   "posted": "2026-12-26"
+ },
+ "first-strike": {
+  "module": "first_strike",
+  "videos": [
+   "first-strike-vertical.mp4"
+  ],
+  "saves": {
+   "first-strike-vertical.mp4": "cf96773e48c225f2f43a9355967d19fe063f6c7a"
+  },
+  "save": "cf96773e48c225f2f43a9355967d19fe063f6c7a",
+  "posted": "2026-12-28"
  }
 }

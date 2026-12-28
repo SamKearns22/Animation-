@@ -3,8 +3,8 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
-- **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/first-strike-parts.md.
-- **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/first-strike-practice-job.md.
+- **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
+- **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
 - **A prop drawn with no row in the film's list** (Sam, 25 Dec: "Do the two"): BUILT 25 Dec (`source/proprows.py`; it runs by itself); do not open it again. Left for Christmas Preach's main chat: Arceus has no shadow in shot 5 (notes/prop-rows-job.md, "For the film").
 - **Rare Pokemon cards, a card binder, a royal library** (Sam, 26 Dec: "find prop photos ... And build them"): BUILT 26 Dec with five monsters of our own; five Pokemon cards added 27 Dec and passed by Sam. notes/royal-library-cards-job.md.

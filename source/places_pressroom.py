@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAP  places_pressroom: the Pentagon press room as set pieces (First Strike, 28 Dec 2026; notes/first-strike-pressroom-job.md). Drawn new from references/first-strike/sam-6 and sam-7, and pressroom-*.jpg (the empty room, its ceiling, its lectern).
+"""MAP  places_pressroom: the Pentagon press room as set pieces (First Strike, 28 Dec 2026; notes/archive/first-strike-pressroom-job.md). Drawn new from references/first-strike/sam-6 and sam-7, and pressroom-*.jpg (the empty room, its ceiling, its lectern).
 One plan in metres, seen front on; each piece at its real size.
 
   press backdrop ..... the end of the room: a wood panel behind the sign, a grey-blue one each side, wood again, then dark blue curtains; the pale beam over them, the tiled ceiling, the platform's
