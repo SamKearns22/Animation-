@@ -1,0 +1,18 @@
+{
+ "film": "first-strike",
+ "estimate": null,
+ "chats": [],
+ "checks": {},
+ "stages": [
+  {
+   "name": "plan",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-28",
+    "spent": 0,
+    "steps": 21
+   },
+   "unplanned": true
+  }
+ ]
+}

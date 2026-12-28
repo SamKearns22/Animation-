@@ -1,0 +1,143 @@
+# Notes for first-strike (one file, numbered; mark each done as it is fixed)
+
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 74 (nothing drawn before his Y on the beat sheet), 3 (each place beside its photos), 97 (his hair, one shape from the photos)
+- **Done:** brief in the checklist, facts checked, his seven photos saved (references/first-strike), the list of what must be built, the beat sheet and five questions sent 28 Dec
+- **Next:** on his answers: acting notes, then the shot board and the cast sheet (Opus, high)
+- **Needs Sam:** Y to the beat sheet; questions 1 to 5 (notes/first-strike-beats.md, foot)
+- **Read:** job-packs "Plan" from step 4, then "Build"; this film's "What we draw" first
+- **Lost / Added:** Lost: the hidden-arm gag (see "What we draw"). Added, only on his Y: toy missile, school bus, reporters' hands going down
+- **Open rule requests:** none. For this film only: all assets built from scratch (Sam, 28 Dec), so rule 28 (reuse first) does not apply to what is seen
+- **For Claude:** film name first_strike in code, first-strike in the ledger. Photos of Hegseth: `python3 source/wikifetch.py search "Pete Hegseth Pentagon 2026"` lists a dozen free ones (medal presentation 4 May, press briefings 31 March, 8 April, 5 May); not fetched yet. Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (Dumbsday's own job), claude/patriots-2-new-chat5 (a log)
+
+## What we draw (decided at the start, 28 Dec; CLAUDE.md "Our films are parody")
+- **Drawn:** Pete Hegseth, a public figure, as satire of a real strike (F-35s hit a Havana naval shipyard early on 28 Dec 2026, said to hold attack drones; AP says it was "not clear if Cuba has such a program"). Joke: a man thrilled by the violence he has let loose, justified by a threat he made up. The fantasy attack on Miami is his lie, shown.
+- **Not drawn:** the hidden-arm gag in shots 3 and 5 (a sexual picture of a real person, implied or not). Nor any stand-in that still suggests it: BOTH hands stay in sight above the lectern in every podium shot. Sam is told in the first reply, with the nearest thing that fits as question 1. The crossed eyes and the glee stay.
+- **Facts checked 28 Dec:** AP, CBS, CNN. No report of any schoolchildren hurt, or of any casualty figure yet: the school trips line is Sam's invention. Look again before posting.
+- The seal and the oval sign are our own simple versions, never a traced logo.
+
+## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
+KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
+"NEW prop, drawn in MODULE.function, ...". "Real size; drawn at": its kind in source/sizes.py (add it after looking it up) and the size it is drawn at, or "1x"; "-" if not a prop. Another size than life needs Sam's own words in the cell.
+A film made from its words fills in its props by itself, with their real sizes (`source/proprows.py`, whenever its plan is looked at or it is drawn): write only the rows it cannot know, and answer the ones it marks `?`.
+Eyelines, holds, every sound effect and every bleeped word are listed under the table. No prices (Sam, 23 Dec).
+
+| thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
+|---|---|---|---|---|
+|   |   |   |   |   |
+
+Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+
+## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
+| # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
+|---|------|------|
+| 1 | Film Title: First Strike |      |
+| 2 | Real event: The US has attacked Cuba on dubious pretences |      |
+| 3 | Satire: Hesgeth is disgustingly delighted by the disproportionate violence he has released. |      |
+| 4 | SHOT 1. Showstopper scene: We stare over shimmering waters at the coastal edifice of Miami. |      |
+| 5 | SHOT 1. Immediately from the camera's side, Cuban attack drones sweep into the view and begin filling the sky and streaking menacingly towards the city. |      |
+| 6 | SHOT 1, line 1, the voice of Pete Hesgeth: "The United States was seconds away from a Cuban drone attack" |      |
+| 7 | SHOT 2. Showstopper scene: New visual. We sweep horizontally over the skyline of Miami against a pink and blue morning sky. |      |
+| 8 | SHOT 2. The Cuban drones are firing tiny blue lasers and missiles into the city. |      |
+| 9 | SHOT 2. Skyscrapers are exploding. The streets are bursting into flames. All is total devastation. The city is being levelled. |      |
+| 10 | SHOT 2, line 2, Hesgeth (continuing): "that would have levelled the entire east coast. This was the most dangerous moment in our nation's history." |      |
+| 11 | SHOT 3. We cut to the Pentagon press room. Hesgeth is gawking in victorious glee towards reporters from the podium. |      |
+| 12 | SHOT 3. The hidden-arm gag: his arm behind the podium, moving back and forth violently, implying he is masturbating. NOT DRAWN (see "What we draw"); a stand-in is put to Sam as question 1 |      |
+| 13 | SHOT 3. His pupils cross a tiny bit. |      |
+| 14 | SHOT 3, line 3, Hesgeth (at the podium): "Luckily, we have taken action." |      |
+| 15 | SHOT 4. Cut to Cuban drone factory and naval in Havana. It is the dark of night. |      |
+| 16 | SHOT 4, line 4, Hesgeth (voice over): "This morning, we have stopped the threat of Cuban weapon supremacy." |      |
+| 17 | SHOT 4. Showstopper scene: A genuinely hilarious amount of missiles streak in from every aerial direction and pulverise the facility in overwhelming flame and smoke. The missiles just keep coming and coming. |      |
+| 18 | SHOT 4, line 5, Hesgeth: "Several school trips were visiting the facility at that time." |      |
+| 19 | SHOT 5. (Back to podium. His eyes are even more crossed and his arm is moving at even faster speed). The arm: as row 12 |      |
+| 20 | SHOT 5, line 6, Hesgeth: "And we can confirm that those terrorists have been neutralised." |      |
+| 21 | All assets built from scratch (Sam, 28 Dec: "I'd build all assets from scratch as you are on a better setting and model for it now."): every person, garment, place, prop, vehicle and effect seen in this film is drawn new; only the engine that joins, talks and lays the paper look is shared |      |
+
+## References as checklists: what each photo shows, and whether ours matches (compare.py)
+| reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
+|---|------|------|
+| sam-1-miami-from-the-water.jpg | eye level across a wide blue bay, water the bottom quarter; a low dark-green strip of palms and trees at the shore; about 25 towers, white, cream and glass blue, uneven heights, the tallest just right of the middle (pale blue glass, flat top), a slim dark brown one left of it, a white block with an orange zigzag at its foot; sky deep blue to pale pink low down |  |
+| sam-2-miami-from-above-day.jpg | from the air: a rounded green point of land with palms and a curved white block, a low road bridge over the water, towers in ranks behind, moored yachts, cloud |  |
+| sam-3-miami-from-above-sunset.jpg | from the air: the shore curving away up the frame, towers cream, orange-lit and glass, blue tennis courts, car parks, a sea-wall path, streets between; sky orange, pink and grey-blue, sea on the right |  |
+| sam-4-cuban-drone.jpg | cream one-piece flying wing: long thin swept wings, a blunt body with a dark pointed nose, open hatch in its back with wires, upright fins at the wing tips with a small round badge; a second, grey, behind; on a white foam block on a bench |  |
+| sam-5-havana-shipyard-night.jpg | seen across dark green water: a long pale quay wall, grey patrol ships with masts, one tall yellow jib crane on a green base left of the middle, blue-sided shed, two small white gabled sheds with worn lettering on the left, a dark hill and palms, dark smoke-grey sky |  |
+| sam-6-hegseth-podium-both-hands.jpg | front on, waist up: dark check suit, white shirt, navy tie with red and white stripes, a flag-striped pocket square, small lapel pin, dark watch and ring; swept-back dark hair greying at the sides, heavy low brows, square jaw, light stubble; blue lectern with a round eagle seal lettered DEPARTMENT OF WAR; oval sign behind, a pale five-sided building on black, THE PENTAGON; wood panel and grey-blue walls |  |
+| sam-7-hegseth-podium-pointing.jpg | from the reporters' seats: blue suit, dark tie, pointing; US flag and two blue and white eagle flags; dark curtains; backs of heads and raised hands along the bottom |  |
+
+## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
+| check | who | why | looked at full size (sheet, panel) |
+|---|---|---|---|
+
+## Notes
+Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
+- **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Shot and time:** the shots by name or number, his seconds as he gave them (his phone's clock; write "corner" after a time read off the picture). `beside.py` finds each moment from these two cells.
+- **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
+- **Line:** its line in guides/critique-checklist.md, or a new one.
+- **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.
+- **Critique saw it?** yes, no, or "no critique".
+
+| # | shot | time | note | line | tool that let it through | critique saw it? | status |
+|---|------|------|------|------|--------------------|------------------|--------|
+| 1 |      |      |      |      |                    |                  | open   |
+
+Decisions made (kept so a long session or a new session never has to rediscover them):
+- 
+
+Screenplay and title: given 28 Dec 2026 (the film's start)
+
+## Kit found at the start
+(kitfilm begin, 28 Dec: the empty list to fill by reading the catalogue)
+
+## What we have, can adapt, must build
+(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once. One row per person, garment, hair, place, prop, pose, move, group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from (replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 source/kitlist.py check FILM`, and `sam FILM` prints the list that goes to Sam with the script. No prices.)
+1. Film Title: First Strike
+2. Real event: The US has attacked Cuba on dubious pretences
+3. Satire: Hesgeth is disgustingly delighted by the disproportionate violence he has released.
+4. SHOT 1. Showstopper scene: We stare over shimmering waters at the coastal edifice of Miami.
+5. SHOT 1. Immediately from the camera's side, Cuban attack drones sweep into the view and begin filling the sky and streaking menacingly towards the city.
+6. SHOT 1, line 1, the voice of Pete Hesgeth: "The United States was seconds away from a Cuban drone attack"
+7. SHOT 2. Showstopper scene: New visual. We sweep horizontally over the skyline of Miami against a pink and blue morning sky.
+8. SHOT 2. The Cuban drones are firing tiny blue lasers and missiles into the city.
+9. SHOT 2. Skyscrapers are exploding. The streets are bursting into flames. All is total devastation. The city is being levelled.
+10. SHOT 2, line 2, Hesgeth (continuing): "that would have levelled the entire east coast. This was the most dangerous moment in our nation's history."
+11. SHOT 3. We cut to the Pentagon press room. Hesgeth is gawking in victorious glee towards reporters from the podium.
+12. SHOT 3. The hidden-arm gag: his arm behind the podium, moving back and forth violently, implying he is masturbating. NOT DRAWN (see "What we draw"); a stand-in is put to Sam as question 1
+13. SHOT 3. His pupils cross a tiny bit.
+14. SHOT 3, line 3, Hesgeth (at the podium): "Luckily, we have taken action."
+15. SHOT 4. Cut to Cuban drone factory and naval in Havana. It is the dark of night.
+16. SHOT 4, line 4, Hesgeth (voice over): "This morning, we have stopped the threat of Cuban weapon supremacy."
+17. SHOT 4. Showstopper scene: A genuinely hilarious amount of missiles streak in from every aerial direction and pulverise the facility in overwhelming flame and smoke. The missiles just keep coming and coming.
+18. SHOT 4, line 5, Hesgeth: "Several school trips were visiting the facility at that time."
+19. SHOT 5. (Back to podium. His eyes are even more crossed and his arm is moving at even faster speed). The arm: as row 12
+20. SHOT 5, line 6, Hesgeth: "And we can confirm that those terrorists have been neutralised."
+21. All assets built from scratch (Sam, 28 Dec: "I'd build all assets from scratch as you are on a better setting and model for it now."): every person, garment, place, prop, vehicle and effect seen in this film is drawn new; only the engine that joins, talks and lays the paper look is shared
+
+| brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
+|---|---|---|---|---|
+| 1-3 | lines with nothing to draw | NONE | - | title, event, satire |
+| 4, 6 | Miami from the water: bay that shimmers, tree line, about 25 towers copied from photo 1 | NEW | - | nearest: places_sea.py (grey rough sea), places_site.py skyline (far grey town); neither used |
+| 5, 8 | the Cuban drone, from photo 4: from behind, side on, from below and tiny in the distance | NEW | - | nothing in the kit flies; real wingspan to be looked up for sizes.py |
+| 5, 8 | a swarm that enters past the camera and spreads, no two in step | NEW | film_plan.py | the plan has no word for things that fly: teach it one, for every film |
+| 7, 9 | Miami from the air, sideways sweep: near roofs and streets, middle towers, far towers, bay, pink and blue morning sky, all as flat layers sliding at their own speeds (no 3D) | NEW | - | nearest: places_street.py; photos 2 and 3 |
+| 8 | tiny blue lasers and small missiles from the drones, hitting where they point | NEW | - | nearest: cosmic.py (flat light) |
+| 9, 17 | explosions, fire and smoke, flat and lumpy | NEW | - | nearest: fxsprites.py; drawn new on his ask |
+| 9 | a tower that is hit, breaks, tips and falls in pieces; streets that catch fire and stay burning | NEW | - | nothing like it; practise first (question 5) |
+| 6, 10, 16, 18 | his voice over pictures | HAVE | film_plan.py | plan word `voice: over` |
+| 11, 14, 19, 20 | Pete Hegseth: head traced from photos, front on, talking, gleeful; check suit, striped tie, flag pocket square | NEW | - | new trace in references/faces/hegseth; the house way of drawing a body and swapping mouths stays (Sam, 26 Dec) |
+| 13, 19 | pupils crossing a little, then a lot | ADAPT | blocks_face.py | `looks: crossed` has one strength; it needs a small and a large |
+| 12, 19 | the stand-in: a toy missile flown in one raised hand, faster the second time, other hand flat on the lectern | NEW | - | nearest: the plan's `holds:`; waits for his answer to question 1 |
+| 11, 19 | the Pentagon press room: lectern with round seal, oval sign, wood panel, grey-blue walls, US flag, two eagle flags, dark curtains | NEW | - | nearest: burnham_c.py lectern; photos 6 and 7 |
+| 11, 19 | reporters from behind, along the bottom of the picture, hands up | NEW | - | nearest: blocks_crowd.py from behind |
+| 15, 16 | the Havana drone factory and naval yard at night, seen across the water: quay wall, patrol ships, yellow crane, sheds, hill, palms; drones on benches seen through an open shed door | NEW | - | nearest: places_boxroom.py (night light); photo 5 |
+| 17 | missiles from every side, more and more, still coming when there is nothing left | NEW | - | same word of the plan as the drones |
+| 18 | a school bus parked at the gate, seen before the first missile (only on his Y, question 2) | NEW | - | nothing in the kit; no child is ever drawn |
+| 21 | the engine that joins, talks and lays the paper look | HAVE | film_plan.py | not an asset: shared by every film |
+
+## Methods for this film (read before planning)
+(methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
+- Anyone seen from behind (brief: "back to"): the person's own back drawing; hands held in front are hidden, so choose a pose that reads from there. Tool: blocks_flat.py (back). Not: a pose that reads only from the front.
+- Light in a place seen in more than one shot (brief: "night"): light from a real source in the place (window, lamp, moon), written once in the place's plan; compare every view of it on one sheet. Tool: places.py. Not: light set per shot (The Patriot 5 notes 39, 44, 47, 48). Proof: by eye.
+- A leap, pounce or animal attack (brief: "attack"): the leap's path ends on the victim's chest and rides him down; the victim's own fall is still an old solid drawing: learn it flat first. Tool: attack.py; pounce.py; wolf.py; blocks_lap.py (onto a lap). Not: wolves that jumped over the man yet he fell (Open Wounds 13).
+- Shock, a stare, any feeling (brief: "stare"): a feeling by name and strength, never a guessed setting. Tool: actingset.py; guides/acting-set.md. Not: eyes that could not open (The Patriot 5, 51).

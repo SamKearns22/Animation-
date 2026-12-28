@@ -1,0 +1,40 @@
+# Beat sheet: first-strike
+
+Beat sheet agreed by Sam: (not yet)
+Acting notes sent to Sam: (not yet)
+Crowd variety offered to Sam: 28 Dec (question 3)
+
+About 65 spoken words, 20 seconds of voice; with the two attacks given room, 35 to 40 seconds.
+
+**Shot 1: across the water to Miami, still camera** (line 1, his voice only)
+"The United States was seconds away from a Cuban drone attack"
+- A calm second of glittering water and the city. Then drones pour in past us from beside the camera, big and close, shrinking as they race for the towers until the sky is full.
+- Voice: grave, a man telling a war story he made up. Notice: how many there are. Laugh: none yet; it should look frightening. Move: the first drone enters just before "seconds away".
+
+**Shot 2: from the air, one steady slide sideways along the skyline, pink and blue morning** (line 2, his voice only)
+"that would have levelled the entire east coast. This was the most dangerous moment in our nation's history."
+- Tiny blue lasers and small missiles from the drones; each hit does something: a tower bursts, one tips and falls, a street catches fire. It builds from one hit to everything. No people seen.
+- Voice: swelling, enjoying it. Notice: by the last word nothing is standing. Laugh: how far over the top his lie goes. Move: the tallest tower goes on "entire east coast".
+
+**Shot 3: the Pentagon press room, front on, him at the lectern over the backs of the reporters' heads** (line 3)
+"Luckily, we have taken action."
+- Wants: applause. Feels: a child on Christmas morning. Notice: the grin, wide and a bit wet, on a man announcing a war. Laugh: "Luckily".
+- Move: (question 1) a toy missile swooped round in one raised hand, the other flat on the lectern; his pupils cross a tiny bit as it passes his nose. On "action" the toy dives, and we cut.
+
+**Shot 4: the Havana yard across black water, night, still camera** (lines 4 and 5, his voice only)
+"This morning, we have stopped the threat of Cuban weapon supremacy." Then: "Several school trips were visiting the facility at that time."
+- A small, shabby, sleepy place: one crane, rusty boats, a few drones on benches in a lit shed. Held quiet through "weapon supremacy". Laugh one: this is the threat.
+- Then one missile, then ten, then hundreds from every side, long after there is anything left to hit. Laugh two: they keep coming.
+- "Several school trips" is said flat over the fire, with more still landing. Notice: he says it like the weather.
+
+**Shot 5: the podium again, same camera** (line 6)
+"And we can confirm that those terrorists have been neutralised."
+- Wants: to be congratulated. Feels: beside himself. Notice: his eyes, now badly crossed. Laugh: "terrorists", then a silent held second on his face. End.
+- Move: the toy goes round much faster than before.
+
+## Questions sent to Sam, 28 Dec (his answers go beside them)
+1. The stand-in for the arm: a toy missile. Y, or 2: he bounces on his toes, both fists shaking in the air, faster the second time.
+2. A school bus parked at the yard's gate, seen before the first missile; children never seen. Y or N.
+3. The reporters: hands up in shot 3, all slowly down in shot 5. Y, or N for hands up both times.
+4. Sounds under his voice: drone buzz, whooshes, blasts. Y or N.
+5. Practise first: one tower falling and one missile swarm as a short clip, about 2% of a week. Y or N.
