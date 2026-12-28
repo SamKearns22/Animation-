@@ -1,8 +1,8 @@
 # Beat sheet: first-strike
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 28 Dec ("Y to all except 3, no hands up.")
 Acting notes sent to Sam: (not yet)
-Crowd variety offered to Sam: 28 Dec (question 3)
+Crowd variety offered to Sam: 28 Dec (question 3; his answer: no hands up, in either shot)
 
 About 65 spoken words, 20 seconds of voice; with the two attacks given room, 35 to 40 seconds.
 
@@ -33,8 +33,8 @@ About 65 spoken words, 20 seconds of voice; with the two attacks given room, 35 
 - Move: the toy goes round much faster than before.
 
 ## Questions sent to Sam, 28 Dec (his answers go beside them)
-1. The stand-in for the arm: a toy missile. Y, or 2: he bounces on his toes, both fists shaking in the air, faster the second time.
-2. A school bus parked at the yard's gate, seen before the first missile; children never seen. Y or N.
-3. The reporters: hands up in shot 3, all slowly down in shot 5. Y, or N for hands up both times.
-4. Sounds under his voice: drone buzz, whooshes, blasts. Y or N.
-5. Practise first: one tower falling and one missile swarm as a short clip, about 2% of a week. Y or N.
+1. **Y, the toy missile.** The stand-in for the arm: a toy missile. Y, or 2: he bounces on his toes, both fists shaking in the air, faster the second time.
+2. **Y.** A school bus parked at the yard's gate, seen before the first missile; children never seen. Y or N.
+3. **No hands up, in either shot.** The reporters: hands up in shot 3, all slowly down in shot 5. Y, or N for hands up both times.
+4. **Y.** Sounds under his voice: drone buzz, whooshes, blasts. Y or N.
+5. **Y.** Practise first: one tower falling and one missile swarm as a short clip, about 2% of a week. Y or N.
