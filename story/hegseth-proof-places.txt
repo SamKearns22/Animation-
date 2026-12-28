@@ -1,9 +1,17 @@
-# The proof of Pete Hegseth's two moves (First Strike): a plain wall and a plain box the lectern's size.
-# place: box
-colours: wall 150 156 172 | floor 90 84 80 | ceiling 200 200 200 | navy 40 56 96
+# place: press
+colours: wall 124 133 154
 
-## view: podium (him behind the box, as shots 3 and 5 have him)
-camera: up 1.45, horizon 894, lens 2880
-people: H 4
-room: x -2.6 to 2.6, z 0 to 3.0, depth 5.6, fill wall, floor floor, ceiling ceiling (the room)
-block: x -0.42 to 0.42, z 0 to 1.15, depth 3.68 to 3.76, colour navy (the lectern)
+## plan (the press room, front on; the lens stands at 0 0; the platform's floor is z 0, the reporters' floor 0.36 lower)
+press backdrop: at 0 0, depth 6.6 (the walls and curtains)
+stage lights: at 0 2.42, depth 6.0 (the stage lights)
+pentagon sign: at 0 1.34, depth 6.55 (the oval sign)
+press flag: at -1.03 0, depth 6.15, shows us, spread 0.40 0.40 (the US flag)
+press flag: at -0.71 0, depth 6.0, shows blue, spread 0.30 0.29 (the blue eagle flag)
+press flag: at 0.86 0, depth 6.1, shows white, spread 0.32 0.40 (the white and blue eagle flag)
+press lectern: at 0 0, depth 3.62, mic -0.165 (the lectern)
+
+## view: podium (front on at him behind the lectern, over the reporters' heads; shots 3 and 5)
+camera: at 0 0, facing 0, up 1.6, horizon 772, lens 2880
+people: H 4.0
+
+# ---------------------------------------------------------------- the press room chat: to here

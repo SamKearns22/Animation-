@@ -27,5 +27,9 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'hegseth-proof')
 
+def extra(t):
+    import blocks_reporters as R
+    return R.extra(t, 'watch')
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

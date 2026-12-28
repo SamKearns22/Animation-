@@ -34,5 +34,5 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     # First Strike: innocent joy, a boy at Christmas; the eyes follow the toy. His brows slope down to his nose, so joy lifts their inner ends too: half of it is a minus frown, because more than .5 of `worry` is
     # taken for sorrow while he talks (blocks_speech.kind), and he frowned on the words that matter
     looks=dict(
-        toy=dict(smile=1.0, wide=.5, brow=1.9, worry=.45, frown=-.6, lids=1.22, squint=.1, jaw=.95),            # shot 3: brows right up, delighted
-        **{'toy big': dict(smile=1.3, wide=.9, brow=2.9, worry=.5, frown=-.95, lids=1.42, squint=.1, jaw=1.1)}))         # shot 5: beside himself
+        toy=dict(smile=1.3, wide=.9, brow=2.5, worry=.45, frown=-1.4, lids=1.42, squint=.1, jaw=1.0),            # shot 3: brows right up, delighted
+        **{'toy big': dict(smile=1.6, wide=1.15, brow=3.3, worry=.5, frown=-1.7, lids=1.6, squint=.1, jaw=1.2)}))         # shot 5: beside himself

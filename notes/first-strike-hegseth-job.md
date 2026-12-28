@@ -1,7 +1,7 @@
 # First Strike: Pete Hegseth, his clothes, his toys and his joy (28 Dec; one of five side chats)
 
 Read notes/first-strike-parts.md first (rules for every part), then notes/first-strike-beats.md shots 3 and 5, notes/first-strike.md "What we draw", notes/blocks-faces.md "How to draw a new face" and its verdict on the look, guides/acting-set.md.
-**State:** STARTED 28 Dec.
+**State:** DONE 28 Dec: head, suit, two toys, two joys and both moves, proved in a clip. "For the film" at the foot is all the main chat needs.
 
 ## What to draw
 1. **His head,** traced from photos into references/faces/hegseth (4 or more front or three-quarter photos from several sources; `python3 source/wikifetch.py search "Pete Hegseth Pentagon 2026"` lists a dozen free ones; Sam's are references/first-strike/sam-6 and sam-7). What a stranger knows him by, from Sam's photos: dark hair swept straight back and high, greying at the sides; heavy, low, straight brows; a square jaw with light stubble; narrow eyes with lines beside them. House finish, deadpan at rest. Check each photo is him (`source/whophotos.py`).
@@ -17,4 +17,36 @@ Read notes/first-strike-parts.md first (rules for every part), then notes/first-
 A 5-second clip in the house look (source/practice.py) of both moves behind a plain box the lectern's size, with a mouth talking (any take will do), looked at in motion at phone size and mended before you say done.
 
 ## For the film
-(this chat fills it in)
+**See it:** `notes/first-strike-pics/hegseth-toys.jpg` (both shots, 1080x1920 paper look) and the 6.6-second practice clip `animations/first-strike-hegseth-practice.mp4`. In the real press room. Made by `python3 source/hegseth_proof.py final OUT.mp4 --nostamp` (add `--small` for half size) from story/hegseth-proof-{people,places,plan}.txt.
+
+**People file** (in story/first_strike-people.txt already): H, `head: house hegseth`, `body: 1.83 m, build athletic, man`. His suit, tie, flag pocket square, pin, cuffs and watch come by themselves with the head.
+
+**Plan lines to write** (story/first_strike-plan.txt; the main chat's file, so not written there by me):
+
+    shot 3   H face: toy | toy from line 3 end              (the second half keeps the open grin once he stops talking)
+             H hand L: on the lectern .30
+             H plays: aeroplane | dive from "action"
+    shot 5   H face: toy big | toy big from line 6 end
+             H plays: toys big | hit from "neutralised"
+
+- The main chat had already written both `plays:` lines when this page was finished. **Still to add there:** the two "from line N end" halves (without them his mouth shuts into a small smile when he stops), and the .30, which keeps his hand clear of the paper cup.
+- The practice clip is in the real press room with its reporters, so what it shows is what the film draws.
+- Seen in the room, not mine: a small white bar with a dark outline, right of the lectern in front of the white flag, about x 830, y 1058. It is in pressroom-shot5.jpg too.
+- `plays:` moves his arms, toys, eyes, head, bounce and shoulders. While it is on, `looks:` and arm lines are ignored for him; he looks at the toy, and to us at the end of `toys big`.
+- After `hit` the drone goes up and tips over, the missile stops, and he holds, grinning, till the shot ends. Leave at least 1 second.
+- "neutralised" is now in the shared list of spoken sounds, so his mouth shapes it rightly.
+
+**Seconds a drawing:** about 4.5 at full size in the real room, reporters included, with the machine's four jobs side by side (17 each on its own); 24 drawings of the film are 2 seconds.
+
+**Rule on his hands, built in:** `python3 source/toys.py check` measures every drawing of both moves, bounce and shoulders counted: both hands above the lectern, toys clear of his mouth, out to the sides, never to and fro in one place. It passes.
+
+**What it can't do**
+- He plays standing and facing us only (a slight head turn is fine). From the side or back his hair has no grey in it.
+- The toys are drawn from the side and a little above, never pointing straight at us: the aeroplane comes towards us by growing and dipping.
+- On his toes, his whole body hops; his feet are not drawn bending. The lectern hides them.
+
+**Shared files I added to** (small, nothing taken away): source/film_plan.py (the plan word `plays:`, looks with a two-word name, the other hand's rest while playing), source/blocks_people.py (a traced head with its own blocks_NAME.py brings its clothes by itself), source/proprows.py, source/physical.py, source/sizes.py, references/props.txt (the two toys), source/data/sounds.json ("neutralised"), source/cover.py (next line).
+
+**A false stop mended:** the clipping check said "H legs is drawn over the lectern: not sendable" in shots 3 and 5 of the film itself. Nothing was wrong in the picture: it counted black outline dots of a reporter as his hidden shoes. source/cover.py `_ray_over` now ignores outlines, as its sister `_over` always did; legs painted over the lectern on purpose are still caught (110,000 dots).
+
+**Choices made:** drawn as satire of a public figure, from news photos, in our own drawing. The toy missile is stubby, white with a red nose and fins; the toy drone is a small cream copy of the Cuban one with a plain blue badge, so a stranger links it to shot 1.
