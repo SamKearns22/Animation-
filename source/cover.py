@@ -881,6 +881,7 @@ def _ray_over(pc, ot, frame, holes=()):
         if hx1 > hx0 and hy1 > hy0:
             hm = ND_dilate(h['mask'][hy0 - h['box'][1]:hy1 - h['box'][1], hx0 - h['box'][0]:hx1 - h['box'][0]])
             shows[hy0 - y0:hy1 - y0, hx0 - x0:hx1 - x0] &= ~hm
+    shows = _solid(shows)                             # as _over: outlines are the same ink on everything and prove nothing (his hidden shoes and a reporter's outline: First Strike, 28 Dec)
     ys, xs = np.nonzero(shows)
     if len(ys) * pc['k'] ** 2 < MIN_PX:
         return 0
