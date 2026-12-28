@@ -528,3 +528,4 @@ import places_estate   # noqa: E402,F401  (registers Highgrove: its hall at Chri
 import places_toyshop  # noqa: E402,F401  (registers a toy superstore: counter, till, tent sign, shelves of invented toys, queue rail; Christmas Preach, 25 Dec)
 import places_miami   # noqa: E402,F401  (registers Miami from the water and from the air, whole or under attack; First Strike, 28 Dec)
 import places_library  # noqa: E402,F401  (registers the Royal Library at Windsor, and rare cards and their binder on things; Sam, 26 Dec)
+import places_havana  # noqa: E402,F401  (registers Havana's naval yard at night, its school bus and its end; First Strike, 28 Dec)

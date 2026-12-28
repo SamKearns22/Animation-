@@ -135,6 +135,17 @@ library chair: references/props/royal-library-cards/library-windsor-royal-librar
 bracket clock: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 miniatures panel: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 library carpet: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+havana sky: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana hill: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana hut: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana fence: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana crane: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana works: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana ship: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana launch: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana quay: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana water: references/first-strike/sam-5-havana-shipyard-night.jpg
+havana bus: references/first-strike/havana/bus-giron-side-below-windows.jpg
 
 # First Strike
 miami: references/first-strike/sam-1-miami-from-the-water.jpg; references/first-strike/sam-2-miami-from-above-day.jpg; references/first-strike/sam-3-miami-from-above-sunset.jpg
