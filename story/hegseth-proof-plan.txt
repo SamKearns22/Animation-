@@ -1,4 +1,4 @@
-# The proof of `plays:` (source/toys.py): both moves, talking, behind a box the lectern's size.
+# The proof of `plays:` (source/toys.py): both moves, talking, in the real press room.
 pace: 1
 line 1 H: Luckily, we have taken action. | at .5, takes 1.7
 line 2 H: And we can confirm that those terrorists have been neutralised. | at 2.9, takes 2.6
@@ -7,8 +7,8 @@ line 2 H: And we can confirm that those terrorists have been neutralised. | at 2
 view: podium
 people: H
 H: at 0 4, faces us
-H face: toy
-H hand L: on the lectern .40
+H face: toy | toy from line 1 end
+H hand L: on the lectern .30
 H plays: aeroplane | dive from "action"
 
 ## shot 2 (all his toys at once): to end +1.1
