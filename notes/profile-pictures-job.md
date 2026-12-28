@@ -2,6 +2,14 @@
 
 **Sam's words:** "CranbriJoos desperately needs new profile pictures across all socials. Workshop five options inspired by our films."
 
+## Second set: the words alone (Sam, 28 Dec)
+**Sam's words:** "Profile picture only using the red CranbriJoos logo and lettering on white background, five concepts." "By which I mean the words written on the carton. Maybe written like it is spilled cranberry juice? I want to avoid any 'AI Generated' tells."
+- **Done, 28 Dec:** five drawn and sent (`profile/words/`, 1080 x 1080). Made by `source/profile_words.py`. The carton's own red and words, flat, on plain white.
+  1 the carton's words exactly as printed; 2 both words are the spill, running off at the "s"; 3 "Cranbri" printed, "Joos" standing in the puddle that has run out of it; 4 written by pouring the juice; 5 written with a finger dipped in juice, each stroke running dry.
+- **Needs Sam:** which one (this set, or one of the 27 Dec five). My pick: 4.
+- **Next, on his pick:** as below, "Next, on his pick".
+- **Learned:** long thin red runs read as blood or a horror title, so juice here is puddles and short lobes. White shapes left inside a letter read as balloon shine (an AI look). Repeated letters (two r's, two o's) must differ: the liquid tool does it by itself. Real spills looked at first: soft lobes, few drops, all thrown one way.
+
 ## Where it stands
 - **Done, 27 Dec:** five drawn and sent (`profile/options/`, 1080 x 1080, each under 0.5 MB, so one file fits every app). Made by `source/profile_pics.py`.
   1 the beaver (Dam) with the CranbriJoos carton; 2 the pigeon with lips (The Park); 3 The Patriot drinking through his balaclava; 4 the Coplifting officer with a sausage roll; 5 the lord (The Salt) with a straw in his wine glass.
