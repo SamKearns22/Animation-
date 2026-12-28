@@ -209,10 +209,10 @@ def bed(F, missiles, clacks=()):
     for i, (t, _) in enumerate(thin(lands, 1.05)):
         lay(q, own[i % 2], t, .42)
     lay(out, edges(np.tanh(1.2 * q) / 1.2, .01, .04), shot['t0'], .8)
-    under = np.ones(len(out))                                                             # his words come first: everything drops to under half while he speaks, and swells back between his lines
+    under = np.ones(len(out))                                                             # his words come first: everything drops to under a quarter while he speaks, and swells back between his lines
     for ln in F.lines:
         a, b = int(max(0, ln['start'] - .15) * SR), int((ln['end'] + .25) * SR)
-        under[a:b] = .42
+        under[a:b] = .22
     k = int(.18 * SR)
     ramp = np.cumsum(np.r_[np.full(k, under[0]), under, np.full(k, under[-1])])
     out *= ((ramp[k:] - ramp[:-k]) / k)[k // 2:][:len(out)]

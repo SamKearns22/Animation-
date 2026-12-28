@@ -168,7 +168,7 @@ def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., tur
         return L
     below = L.faces((0, 0, -1))
     wing = tone(main, .86 if below else 1.)
-    pen = min(4.6, max(1., wide / 130))
+    pen = min(2.6, max(1., wide / 220))      # fine, even on a near one (Sam, 28 Dec: "understated")
     lined, some, full = wide >= 27, wide > 62, wide > 150
     opened = opened or side == 'bench'
     ink = INK if dark > .6 else tone(INK, .7)
