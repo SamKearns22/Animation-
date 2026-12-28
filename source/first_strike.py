@@ -36,10 +36,34 @@ SALVO = FROM_PLAN.when('line 4 end +.45', _YARD['n'], _YARD)                    
 MISSILES = places_havana.strike(SALVO, long=_YARD['t1'] - SALVO + 1.)            # and they are still landing when the shot is cut
 
 
-def extra(t):
-    """Shot 4: the missiles, blasts, fire and smoke, laid between the yard's own pieces."""
-    return places_havana.extra(t) if _YARD['t0'] <= t < _YARD['t1'] else []
+_LOOKS = FROM_PLAN.when('"terrorists"', FROM_PLAN.D['shots'][4]['n'], FROM_PLAN.D['shots'][4]) - FROM_PLAN.D['shots'][4]['t0'] - .75      # noqa: F821  one reporter has turned to look at the next by the word
 
+
+def extra(t):
+    """Shots 3 and 5: the reporters' backs. Shot 4: the missiles, blasts, fire and smoke, laid between the yard's own pieces."""
+    import blocks_reporters as R
+    shot = FROM_PLAN.shot(t)                 # noqa: F821
+    if shot is _YARD:
+        return places_havana.extra(t)
+    if shot['name'].startswith('3'):
+        return R.extra(t - shot['t0'], 'watch')
+    if shot['name'].startswith('5'):
+        return R.extra(t - shot['t0'], 'still', turn=_LOOKS)
+    return []
+
+
+def _effects():
+    """Drone buzz, lasers, whooshes and blasts under his voice (Sam's Y, 28 Dec), made on the plan's own times and laid in as one file."""
+    import audiokit
+    import filmkit
+    import first_strike_sound as FS
+    F = FROM_PLAN                            # noqa: F821
+    three, five = F.D['shots'][2], F.D['shots'][4]
+    path = FS.bed(F, MISSILES, clacks=[F.when('"action"', three['n'], three) + .34, F.when('"neutralised"', five['n'], five) + .3])
+    F.D['sounds'].append(dict(file='source/data/first-strike-fx.wav', at=f'{filmkit.onset(audiokit.load(path), F.sr):.4f}', gain=1., n=0))      # its own second 0 on the film's
+
+
+_effects()
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

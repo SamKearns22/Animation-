@@ -81,3 +81,6 @@ source/data/*-animatic.mp4
 source/data/*-animatic.mp4.look.json
 source/data/critique-src/p2n-*.png
 source/data/*-animatic.mp4.wav
+
+# First Strike: its effects, made again from the plan each time (source/first_strike_sound.py)
+source/data/first-strike-fx.wav

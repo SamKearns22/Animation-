@@ -27,7 +27,21 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.25 x 0.12 m | no photo on file; put in by film_plan | drawn |
+| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.22 x 0.22 m | no photo on file; put in by film_plan | drawn |
+| the stage lights | set piece, drawn in places_pressroom.stage_lights | stage lights; 1x | photo references/first-strike/pressroom-ceiling-lights-wpsproav.jpg; put in by film_plan | drawn |
+| the oval sign | set piece, drawn in places_pressroom.pentagon_sign | pentagon sign; 1x | photo references/first-strike/sam-6-hegseth-podium-both-hands.jpg; put in by film_plan | drawn |
+| press flag, 3 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| the lectern | set piece, drawn in places_pressroom.press_lectern | press lectern; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| hill | set piece, drawn in places_havana.h_hill | havana hill; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| havana ship, 2 of them | set piece, drawn in places_havana.h_ship | havana ship; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| works | set piece, drawn in places_havana.h_works | havana works; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| havana hut, 2 of them | set piece, drawn in places_havana.h_hut | havana hut; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| fence | set piece, drawn in places_havana.h_fence | havana fence; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| crane | set piece, drawn in places_havana.h_crane | havana crane; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| bus | set piece, drawn in places_havana.h_bus | havana bus; 1x | photo references/first-strike/havana/bus-giron-side-below-windows.jpg; put in by film_plan | drawn |
+| quay | set piece, drawn in places_havana.h_quay | havana quay; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| launch | set piece, drawn in places_havana.h_launch | havana launch; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
