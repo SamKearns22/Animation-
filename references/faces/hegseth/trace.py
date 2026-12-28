@@ -26,13 +26,13 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     nose=dict(lines=[dict(p=[(-20, 42), (-30, 53), (-33, 65), (-26, 75), (-17, 74)], w=2.3), dict(p=[(20, 42), (30, 53), (33, 65), (26, 75), (17, 74)], w=2.3), dict(p=[(-17, 74), (-8, 81), (0, 83), (8, 81), (17, 74)], w=2.4), dict(p=[(12, 4), (13, 24), (19, 41)], w=1.6)],
               fill=[[(-24, 74), (-14, 69), (-8, 77), (-16, 79)], [(24, 74), (14, 69), (8, 77), (16, 79)]]),
     lines=[dict(p=q, w=1.9, smile=1) for q in ([(38, 66), (52, 82), (62, 104)], [(-38, 66), (-52, 82), (-62, 104)])]
-        + [dict(p=q, w=1.5) for q in ([(87, -1), (97, -5), (106, -6)], [(88, 6), (98, 8), (106, 12)], [(-87, -1), (-97, -5), (-106, -6)], [(-88, 6), (-98, 8), (-106, 12)])]
-        + [dict(p=[(-15, 152), (0, 149), (15, 152)], w=1.7), dict(p=[(-7, -34), (-10, -22)], w=1.4, brow=1), dict(p=[(7, -34), (10, -22)], w=1.4, brow=1), dict(p=[(-64, -64), (-22, -60), (20, -62), (66, -66)], w=1.4, brow=1), dict(p=[(-48, -81), (0, -78), (50, -82)], w=1.4, brow=1)],
+        + [dict(p=q, w=1.5) for q in ([(88, 6), (98, 8), (106, 12)], [(-88, 6), (-98, 8), (-106, 12)])]
+        + [dict(p=[(-15, 152), (0, 149), (15, 152)], w=1.7), dict(p=[(-64, -64), (-22, -60), (20, -62), (66, -66)], w=1.4, brow=1)],
     mouth=dict(ot=[(-47, 118), (-20, 111), (-6, 109), (0, 111), (6, 109), (20, 111), (47, 117)], it=[(-47, 118), (-18, 118), (0, 119), (18, 118), (47, 117)], ib=[(-47, 118), (-18, 118), (0, 119), (18, 118), (47, 117)], ob=[(-36, 122), (-16, 131), (0, 133), (16, 131), (36, 121)], w=2.6, teeth=9),
     clothes=suit(shirt=(240, 238, 234), tie=(38, 42, 72), jacket_dark=(44, 44, 52), top=222, w=74),
     shades=[dict(c=(218, 159, 134), p=[(0, 86), (24, 88), (46, 98), (62, 108), (80, 92), (100, 60), (113, 48), (113, 48), (140, 60), (140, 60), (140, 215), (140, 215), (-140, 215), (-140, 215), (-140, 60), (-140, 60), (-113, 48), (-113, 48), (-100, 60), (-80, 92), (-62, 108), (-46, 98), (-24, 88)])],      # light stubble: one flat patch
     # First Strike: innocent joy, a boy at Christmas; the eyes follow the toy. His brows slope down to his nose, so joy lifts their inner ends too: half of it is a minus frown, because more than .5 of `worry` is
     # taken for sorrow while he talks (blocks_speech.kind), and he frowned on the words that matter
     looks=dict(
-        toy=dict(smile=1.1, wide=.6, brow=1.9, worry=.35, frown=-.9, lids=1.26, squint=.1, jaw=.8),            # shot 3: brows right up, delighted
-        **{'toy big': dict(smile=1.3, wide=.85, brow=2.4, worry=.35, frown=-.85, lids=1.36, squint=.1, jaw=.95)}))         # shot 5: beside himself
+        toy=dict(smile=1.4, wide=.9, brow=2.1, worry=.3, frown=-.95, lids=1.32, squint=.15, jaw=.8),            # shot 3: brows right up, delighted
+        **{'toy big': dict(smile=1.7, wide=1.15, brow=2.7, worry=.3, frown=-1.0, lids=1.40, squint=.15, jaw=.95)}))         # shot 5: beside himself

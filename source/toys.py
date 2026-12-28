@@ -112,13 +112,13 @@ def aeroplane(u, beat=None):
         m = mix(_swoop(min(u, beat)), up, ease((u - beat + .34) / .30)) if u <= beat else mix(up, low, ease((u - beat) / .36) ** .8)
     x, y = m['p'][:2]
     late = beat is not None and u > beat
-    return dict(hands={'R': m['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3))}, eyes=_eyes(x + .04, y), nod=float(-(y - 1.50) * 22.), turn=float(np.clip(x * 24, -13, 13)),
+    return dict(hands={'R': m['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3))}, eyes=_eyes(x + .04, y), nod=float(-(y - 1.50) * 22.), turn=float(np.clip(x * 38, -15, 15)),
                 lean=2. + 6. * float(np.clip((m['big'] - 1.) / .12, 0, 1.)), bounce=.0, shrug=.012 if not late else .022)
 
 
 def _eyes(x, y):
-    """The eyes on a thing at x, y (metres): they lead, the head goes a third of the way."""
-    return float(np.clip(x / .50, -1, 1)) * .85, float(np.clip((y - 1.66) / .32, -1, 1)) * .75
+    """The eyes on a thing at x, y (metres): they lead, the head turns with them, so they never sit in the corners (it looked shifty)."""
+    return float(np.clip(x / .50, -1, 1)) * .55, float(np.clip((y - 1.66) / .32, -1, 1)) * .75
 
 
 LOOP, LAG = 1.0, 1.05                                      # seconds a loop takes; how far behind the drone the missile is (radians)
@@ -159,7 +159,7 @@ def toys_big(u, beat=None):
     at = (m['p'] * .35 + d['p'] * .65) if t < 0 or t > 1e8 else d['p'] * (1 - still) + np.array([.0, 1.70, 0]) * still      # his eyes: on the chase, on the hit, then up at us
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3)),
                                                       'L': dict(kind='toydrone', ang=round(float(d['ang']), 1), big=round(float(d['big']), 3), spin=round(u * 40 % 6.28, 2) if still < 1 else 0.)},
-                eyes=_eyes(at[0], at[1]), nod=float(-(at[1] - 1.52) * 20.) - 1.5 * hop * (1 - still), turn=float(np.clip(at[0] * 26, -12, 12)), lean=2.,
+                eyes=_eyes(at[0], at[1]), nod=float(-(at[1] - 1.52) * 20.) - 1.5 * hop * (1 - still), turn=float(np.clip(at[0] * 38, -14, 14)), lean=2.,
                 bounce=.022 * hop * (1 - still) * big + .004 * breath * still, shrug=.014 * (1 - still) + (.008 + .008 * breath) * still)
 
 
