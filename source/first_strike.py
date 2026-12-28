@@ -39,7 +39,7 @@ SALVO = FROM_PLAN.when('line 4 end +.45', _YARD['n'], _YARD)                    
 MISSILES = places_havana.strike(SALVO, long=_YARD['t1'] - SALVO + 1.)            # and they are still landing when the shot is cut
 
 
-_LOOKS = FROM_PLAN.when('"terrorists"', FROM_PLAN.D['shots'][4]['n'], FROM_PLAN.D['shots'][4]) - FROM_PLAN.D['shots'][4]['t0'] - .75      # noqa: F821  one reporter has turned to look at the next by the word
+_LOOKS = FROM_PLAN.when('"neutralised"', FROM_PLAN.D['shots'][4]['n'], FROM_PLAN.D['shots'][4]) - FROM_PLAN.D['shots'][4]['t0'] + .45      # noqa: F821  two reporters turn to each other at the word, brows up, and back again (Sam, 28 Dec)
 
 
 def extra(t):

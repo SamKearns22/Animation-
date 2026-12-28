@@ -108,7 +108,13 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
-| 1 |      |      |      |      |                    |                  | open   |
+| 1 | 5 | end | "History" is cut off at the end. | sound | audiokit.last_word: a take's last word is kept whole, for every film | no critique | fixed - the end of the word is kept (measured, not heard); new kind |
+| 2 | 3, 5 | all | It's that pose you are addicted to again but no human ever uses. | pose | the rule stood only in guides/figure-rig.md; now in blocks_people reach, blocks_poses rest_on and film_plan.spot: a resting arm's elbow hangs | no critique | fixed - seen before: the first fix was a written rule, not the tool |
+| 3 | 1 | 0-6 | make the drones come in quicker in scene 1 | choice | choice | no critique | choice: in from the first picture (first_strike_air.In) |
+| 4 | 1 | 0-3 | hook text 'HESGETH SAVES AMERICA' | choice | choice | no critique | choice: on the picture, spelt HEGSETH; he is told |
+| 5 | 1 | all | the buildings in shot 1 are a little wobbly in their lines | line | places_miami.own_line: the paper wobble was laid over the ruled towers; now kept off all of them. Also the water was painted last and cut near drones off at the shore: now laid at its own distance | no critique | fixed - walls and windows ruled straight; new kind |
+| 6 | 5 | all | one of the reporters is facing sideways for the whole video. Maybe some shuffling, small movements among them. Maybe he and his colleague look at each other and raise eyebrows at 'neutralised' | acting | blocks_reporters.glance: a look at a neighbour always ends; pose: 'still' no longer nearly frozen | no critique | fixed - he faces front, he and the woman beside him turn at the word, brows up, turn back; the man in front sinks in his seat; new kind |
+| 7 | 3, 5 | all | This reporter's neck seam/collar and left arm positioning are not right. | drawing | blocks_reporters: necks painted before the clothes, collar() goes round in front, _sleeve() starts where it is hidden | no critique | fixed - all six necks; both her arms are whole sleeves; new kind |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 

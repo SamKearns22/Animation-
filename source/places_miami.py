@@ -971,6 +971,9 @@ def draw_sky(a, L, t):
     sky(Pen(a, L.k), L, t)
 
 
+WATER_ALONE = []              # the bay as painted, before anything flies over it (own_line)
+
+
 def draw_city(a, L, t, far=1e9, near=0.):
     """Everything that stands between `near` and `far` metres away, far to near."""
     pen, raid = Pen(a, L.k), RAID.get(L.view)
@@ -982,10 +985,15 @@ def draw_city(a, L, t, far=1e9, near=0.):
         todo += [(d, 'fx', fn) for d, fn in raid.items(L, t - START[L.view]) if near <= d < far]
     if L.view == 'air':
         todo += [(q[0], 'small', q) for q in small_things('air') if near <= q[0] < far]
+    if L.view == 'bay' and near < 880 < far:                                         # the water lies this side of the shore: whatever flies nearer than that is in front of both (painted last, it cut the near drones off at the tree line)
+        todo.append((880, 'bay', None))
     for _, what, q in sorted(todo, key=lambda v: -v[0]):
+        if what == 'bay':
+            shore_bay(pen, L, t)
+            draw_ground(a, L, t)
+            WATER_ALONE[:] = [a.copy()]
+            continue
         tower(pen, L, q) if what == 'tower' else q(a) if what == 'fx' else small(pen, L, q, t)
-    if L.view == 'bay' and near < 880 < far:
-        shore_bay(pen, L, t)
 
 
 def draw_ground(a, L, t):
@@ -993,11 +1001,16 @@ def draw_ground(a, L, t):
     ground(pen, L, t) if L.view == 'air' else water_bay(pen, L, t)
 
 
-def own_line(img, view):
-    """The air view slides: its outlines are cut by hand in rough(), and go along with each tower. The set's own wobble stays on the page and would make every wall ripple as it passes, so it is kept off."""
-    if view == 'air':
-        import rustic
-        rustic.mine(img, (0, 0, *img.size), np.ones(img.size[::-1], bool))
+def own_line(img, view, L=None):
+    """A tower's edges are cut by hand once, in rough(), and are otherwise ruled straight. The set's own wobble on top of that bent every wall and row of windows (Sam, 28 Dec: "a little wobbly in their lines"), and in the air
+    view, which slides, it would ripple as well: so it is kept off the whole air view, and off the bay view down to the shore (the water keeps it)."""
+    import rustic
+    w, h = img.size
+    m = np.ones((h, w), bool)
+    if view == 'bay':
+        low = int(round(L.P(0, 900., 0.)[1])) - 2
+        m[low:] = (np.asarray(img.convert('RGB'))[low:] != WATER_ALONE[0][low:, :, :3]).any(2)      # what flies over the water keeps its own line too
+    rustic.mine(img, (0, 0, w, h), m)
 
 
 def paint(img, view, t, between=(), zoom=(1., 540., 960.)):
@@ -1016,10 +1029,8 @@ def paint(img, view, t, between=(), zoom=(1., 540., 960.)):
         fn(im)
         a, last = np.array(im), d
     draw_city(a, L, t, last, 0.)
-    if view == 'bay':
-        draw_ground(a, L, t)
     img.paste(Image.fromarray(a))
-    own_line(img, view)
+    own_line(img, view, L)
     return img
 
 
