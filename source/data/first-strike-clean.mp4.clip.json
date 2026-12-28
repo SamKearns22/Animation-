@@ -234,7 +234,8 @@
   57.25
  ],
  "faults": [
-  "23.75 s (shot 4): fence (103.85 m away) is drawn over crane (107.50 m, nearer): passes through it on screen (52 of 230 frames checked, up to 716 px)"
+  "23.75 s (shot 4): fence (103.85 m away) is drawn over crane (107.50 m, nearer): passes through it on screen (52 of 230 frames checked, up to 716 px)",
+  "17.50-23.50 s: solid room SEEN: H handL shows though the lectern's panel 0.80 m wide, 1.04-1.07 m up stands between it and the camera"
  ],
  "untested": [],
  "world": [
@@ -242,5 +243,5 @@
   "SEEN: RAN on 77 frames of 230",
   "OWN: RAN on 77 frames of 230"
  ],
- "sha1": "a6dc8bec232ef67d55fc7266cba50f3125263b12"
+ "sha1": "a238b43fc659976ce71d7eb958ef68a278b78b7f"
 }
