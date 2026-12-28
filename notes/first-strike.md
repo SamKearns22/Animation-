@@ -3,10 +3,11 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/first-strike-handovers.md)
 - **Rules that bite next:** 30, 97, 96. This is the film's main chat: it asks Sam about the film. **Animatic 2 is SENT** (28 Dec, animations/first-strike-animatic.mp4), all seven notes answered in the table below; waiting for his reply
-- **Hook Text:** none (Sam, 28 Dec: "Remove hook text and post"). Animatic 2 sent again without it; asked if he wants the full-size final
+- **THE FINAL IS SENT** (28 Dec; Sam: "Run final without hook text"): animations/first-strike-vertical.mp4, full size, no Hook Text, no stamp. Posting is his; the posting-day steps are in guides/job-packs.md "Final and posting"
+- **Now: the house style and line work talk he asked for** ("let's talk about what happened with the house style and line work after that is rended"). Sent him notes/first-strike-pics/line-work-compare.jpg. Found: (1) one film, three outline widths: press room 1.1, city 2, reporters 2.3 dots, because each set module has its own number; (2) the ripple and swelling pen of rustic.py came in on 26 Dec at his pick, so earlier films have straight clean lines; (3) his "understated" note went into this film only (rustic.PRESS .2). Three questions asked; change NO style until he answers
 - **Checks looked at and fine:** the lectern hand "seen through the panel" (it rests on top), the yard's fence "over the crane" (nothing crosses on the page). **Not run:** a fresh viewer's look, `toys.py check`; "history" and the effects measured, never heard; the arm change tried on one other film only
 - **What we draw (keep):** satire of a real strike. Both his hands stay in sight above the lectern, toys fly in arcs, never near his mouth or low behind the lectern; no hidden-arm gag nor anything that suggests it; no children drawn; seal and sign are our own
-- **Needs Sam (asked with animatic 2):** 1. Y for the full-size final? 2. finer outlines in every new film (pick: Y)? Neither is answered yet: no final without his clear Y
+- **Needs Sam:** his answers to the line work questions
 - **News checked 28 Dec, 12:10 UTC:** CBS: Cuba's president says one person was injured; no report of children hurt. **Before he posts:** look again (the school-trips line is his invention)
 - **Next:** a round of his notes. Opus, medium
 - **Read:** the notes-round pack in guides/job-packs.md; guides/satire.md "The look"
@@ -110,7 +111,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 5 | 1 | all | the buildings in shot 1 are a little wobbly in their lines | line | places_miami.own_line: the paper wobble was laid over the ruled towers; now kept off all of them. Also the water was painted last and cut near drones off at the shore: now laid at its own distance | no critique | fixed - walls and windows ruled straight; new kind |
 | 6 | 5 | all | one of the reporters is facing sideways for the whole video. Maybe some shuffling, small movements among them. Maybe he and his colleague look at each other and raise eyebrows at 'neutralised' | acting | blocks_reporters.glance: a look at a neighbour always ends; pose: 'still' no longer nearly frozen | no critique | fixed - he faces front, he and the woman beside him turn at the word, brows up, turn back; the man in front sinks in his seat; new kind |
 | 7 | 3, 5 | all | This reporter's neck seam/collar and left arm positioning are not right. | drawing | blocks_reporters: necks painted before the clothes, collar() goes round in front, _sleeve() starts where it is hidden | no critique | fixed - all six necks; both her arms are whole sleeves; new kind |
-| 8 | 1 | 0-3 | Remove hook text and post | choice | choice | no critique | choice: Hook Text out of the plan, film sent again without it. Whether "post" means the full-size final is NOT settled: asked; no final started |
+| 8 | 1 | 0-3 | Remove hook text and post | choice | choice | no critique | choice: Hook Text out of the plan, film sent again without it. He then said "Run final without hook text": final made and sent |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 

@@ -1,0 +1,5 @@
+The solid room: first_strike 0.00-57.25 s, 230 frames at 12 a second
+  THROUGH: RAN on 77 frames of 230
+  SEEN: RAN on 77 frames of 230
+  OWN: RAN on 77 frames of 230
+  17.50-23.50 s  SEEN     H handL shows though the lectern's panel 0.80 m wide, 1.04-1.07 m up stands between it and the camera  [world-01.jpg]
