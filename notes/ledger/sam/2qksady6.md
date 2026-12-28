@@ -8,3 +8,6 @@ Latest film metrics. YT reading strange. Sometimes a video just won't move there
 Metrics for our other recent 3 films
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-28T23:35:04
+No just the older version
+
