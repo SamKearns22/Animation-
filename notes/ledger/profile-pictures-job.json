@@ -523,78 +523,79 @@
    "chat": "ba87aee1",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 5,
    "repeats": [],
    "model": "opus",
-   "cost": 0.65,
+   "cost": 0.99,
    "src": "estimate",
    "sid": "session_01GznaATuAMTNzhi5xLERAGm",
    "effort": "xhigh",
-   "steps": 22,
-   "hist_k": 151,
+   "steps": 35,
+   "hist_k": 205,
    "kinds": {
-    "tool search": 11.2,
-    "whole-file .py read": 3.0,
+    "tool search": 13.5,
+    "whole-file .py read": 2.0,
     "page.py": 1.6,
-    "renders": 9.2,
-    "pictures": 13.1,
-    "app tools (chats, files sent)": 5.3,
-    "small shell commands (listing, moving, copying)": 1.6,
-    "reading chat records": 0.3,
-    "Claude's words (thinking and writing)": 36.2,
-    "start-up reading": 17.7,
-    "messages and reminders": 0.9
+    "renders": 7.0,
+    "pictures": 13.5,
+    "app tools (chats, files sent)": 5.7,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "reading chat records": 0.2,
+    "running checks and tools": 0.5,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 15.0,
+    "messages and reminders": 1.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 16,
+    "tool search": 25,
     "whole-file .py read": 2,
-    "page.py": 1,
+    "page.py": 2,
     "routine": 0,
-    "renders": 5,
-    "pictures": 13,
-    "other": 7
+    "renders": 6,
+    "pictures": 17,
+    "other": 12
    },
    "split": {
-    "usd": 2.3963,
-    "total": 2.3963,
+    "usd": 3.6206,
+    "total": 3.6206,
     "floor_k": 46,
     "blocks": {
-     "new writes": 33.4,
-     "Claude's words": 32.5,
-     "start-up floor": 23.9,
-     "carried history": 10.2
+     "new writes": 33.8,
+     "Claude's words": 31.0,
+     "start-up floor": 19.2,
+     "carried history": 16.0
     },
     "origins": {
      "Claude's words": 48.9,
-     "start-up floor": 23.9,
-     "result: pictures": 12.4,
-     "result: tool search": 7.0,
-     "result: other": 3.7,
+     "start-up floor": 19.2,
+     "result: pictures": 13.3,
+     "result: tool search": 9.0,
+     "result: other": 4.7,
      "result: page.py": 2.4,
-     "messages and reminders": 1.2,
+     "messages and reminders": 2.0,
      "result: renders": 0.3,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 23.9,
-     "writing code": 22.7,
-     "thinking": 17.3,
-     "looking at pictures": 12.4,
-     "commands": 6.8,
-     "app tools (chats, files sent)": 3.5,
+     "writing code": 21.6,
+     "start-up reading (rules, tools, first files)": 19.2,
+     "thinking": 16.3,
+     "looking at pictures": 13.3,
+     "commands": 7.0,
+     "reading notes": 4.8,
+     "app tools (chats, files sent)": 4.4,
      "start-up and handover tools": 2.9,
-     "reading notes": 2.3,
-     "reading kit code": 1.8,
+     "messages to Sam": 2.0,
+     "writing notes": 2.0,
+     "reading kit code": 1.5,
      "running checks and tools": 1.5,
-     "messages to Sam": 1.1,
-     "small shell commands (listing, moving, copying)": 1.0,
-     "writing notes": 0.9,
+     "our hooks (start-up, checks after each step)": 1.2,
+     "small shell commands (listing, moving, copying)": 0.8,
      "the app's notices and reminders": 0.6,
-     "our hooks (start-up, checks after each step)": 0.5,
      "renders": 0.3,
-     "reading chat records": 0.2,
-     "background-job notices": 0.2
+     "background-job notices": 0.2,
+     "reading chat records": 0.2
     },
     "leftover": 0.0
    },
@@ -606,45 +607,45 @@
      [
       "source/profile_pics.py",
       2.8,
-      0.0307
+      0.0379
      ],
      [
       "source/signoff.py",
       2.3,
-      0.0263
+      0.0322
      ],
      [
       "/home/user/Animation-/references/blessed/likeness/brand-card.jpg",
       1.6,
-      0.0186
+      0.0227
      ],
      [
       "/tmp/work/s1.jpg",
       1.6,
-      0.0179
+      0.0221
      ],
      [
       "/tmp/work/refs.jpg",
       1.6,
-      0.017
+      0.0211
      ],
      [
       "notes/ledger/sam/5xleragm.md",
       0.7,
-      0.0076
+      0.0093
      ],
      [
       "notes/profile-pictures-job.md",
       0.6,
-      0.0069
+      0.0084
      ],
      [
       "/home/user/Animation-/profile/cranbrijoos-tiktok-1080.png",
       0.2,
-      0.0019
+      0.0023
      ]
     ],
-    "base_pct": 8.2
+    "base_pct": 8.8
    },
    "search": {
     "show": 0,
@@ -653,12 +654,14 @@
     },
     "other": {
      "other": 4,
-     "guides": 1,
+     "guides": 2,
      "shared:profile_pics.py": 4,
-     "shared:signoff.py": 2,
+     "shared:signoff.py": 3,
      "shared:limits.py": 1,
-     "shared:profile_words.py": 2,
-     "shared:handover.py": 2
+     "shared:profile_words.py": 3,
+     "shared:handover.py": 2,
+     "shared:blocks_flat.py": 1,
+     "film notes": 5
     },
     "ticked": 0,
     "edited film code": false,
@@ -806,10 +809,94 @@
       "cd /home/user/Animation-; git add -A notes && git commit -q -m \"End-of-chat chec",
       "",
       267
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/house_look.py /home/user/Animation-/source/profile_",
+      "^INK\\|^PEN",
+      "",
+      873
+     ],
+     [
+      48,
+      "other",
+      "film notes",
+      "notes/profile-pictures-job.md",
+      "cd /home/user/Animation-; python3 - <<'EOF' p='notes/profile-pictures-job.md' s=",
+      "",
+      2070
+     ],
+     [
+      51,
+      "other",
+      "shared:profile_words.py",
+      "source/profile_words.py",
+      "cd /home/user/Animation-; git add source/profile_words.py profile/words notes &&",
+      "",
+      346
+     ],
+     [
+      52,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/tiktok-design.md notes/*.md",
+      "my accounts",
+      "",
+      6130
+     ],
+     [
+      58,
+      "other",
+      "shared:signoff.py",
+      "guides/tiktok-design.md guides/job-packs.md notes/profile-pictures-job.md source",
+      "cd /home/user/Animation-; python3 - <<'EOF' def sub(p,a,b): s=open(p).read(); as",
+      "",
+      820
+     ],
+     [
+      59,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "first strike|[0-9]+ ?(min|m) (after|in)|[0-9.]+ ?h(ours?)?\\b|first hour",
+      "",
+      5492
+     ],
+     [
+      61,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; sed -n '124,150p;178,192p' story/metrics.md | cut -c1-",
+      "",
+      9409
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "story/metrics.md research/tiktok-posting-research.md notes/*.md notes/archive/*.",
+      "after (about )?(1|2|3|one|two|three)(\\.[0-9])? ?h|[^0-9](1|2|3)(\\.[0-9])? ?h (ol",
+      "",
+      3733
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; M=claude/create-claude-md-oe8z4g; cat >> story/metrics",
+      "",
+      156
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 5,
+   "repeats_maybe": [
+    "I like 4 too.\n\nWould you change anything that makes it more representative of our project"
+   ]
   }
  ],
  "checks": {}
