@@ -18,3 +18,7 @@ Would you change anything that makes it more representative of our project
 ### 2026-12-28T17:59:14
 4a. Size for our socials
 
+### 2026-12-28T18:19:49
+Views are crawling up. Crawwling so slowly.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
