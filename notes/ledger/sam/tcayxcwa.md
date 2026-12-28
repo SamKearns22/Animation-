@@ -42,3 +42,6 @@ Reference photos attached:
 6 and 7. Hesgeth at Pentagon press podium
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-28T09:27:27
+I'd build all assets from scratch as you are on a better setting and model for it now.
+
