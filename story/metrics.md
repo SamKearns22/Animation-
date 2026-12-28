@@ -425,3 +425,25 @@ Reading (Claude, 28 Dec): the earliest screen in this log, so no film has a like
 MidTerminal (1,769 at 4 h 45 m, about 370), well under TERFwarts (7,294 at 5 h) and Roadster (4,529 at 2 h 50 m), well over Halo No-No
 (214 at 2.5 h). Full views and likes are level with Coplifting at 21 h (16.3%, 7.1), but on 438 views a handful of people move every share.
 Fair comparison: Tue 29 Dec, early afternoon to 5pm, against Coplifting at 21 h.
+
+## Snapshot: Mon 28 Dec 2026, 23:20-23:21 (First Strike, about 6 h 20 m after posting; all three platforms; Sam's phone screens)
+
+| Platform | Views | Watch | Likes | Comments | Shares / sends | Saves | Reposts | New followers |
+|---|---|---|---|---|---|---|---|---|
+| Instagram reel | 6,062 (Instagram 5,412, Facebook 650) | skip rate 24.5% | 109 | 23 | 127 | 14 | 13 | not shown |
+| TikTok | 708 | 18.1 s (39%), 16.17% in full | 49 | 5 | 3 | 6 | - | 2 |
+| YouTube Shorts | 8 | 56.0% average viewed | 1 | not shown | not shown | not shown | - | not shown |
+
+Instagram's own rates, every one marked green against Sam's usual: skip 24.5% (lower), share 3.2%, like 2.6%, save 0.4%, repost 0.3%,
+comment 0.6% (all higher). TikTok total play time 4 h 02 m 25 s. YouTube: 9 of 10 by views at the same age, Public, Notices empty.
+Sam: "YT reading strange. Sometimes a video just won't move there, only get a few views as if censored. But no censorship
+notifications. Most get 1.2k-1.6k views there."
+Reading (Claude, 28 Dec):
+- Instagram is the strong one: 23 sends per 1,000 Instagram views (21 with Facebook) against Coplifting's 17.7 at 21 h.
+- TikTok slowed: 438 at 78 minutes, 708 at 6 h 20 m (about 340 an hour, then about 54). Watch and full views held level.
+- YouTube repeats Elder Scrolls (17 views in 4 days, 61.1% viewed, while 23.1K on Instagram): hardly shown, not disliked. The subject
+  does not explain it: Small Boats, Midterms, Netanyahu and Zelensky films all got 700-1.6K there, and Elder Scrolls was a Swindon joke.
+- The number that settles it is "Shown in feed" (YouTube Studio, the film's analytics). Near nothing = YouTube never tested it.
+- Web check (28 Dec): YouTube's help page says Shorts are ranked on how people react when shown. On its help forum other creators report the
+  same thing since spring 2026 (normal Shorts, then odd ones "0-10 shown in feed", good watch figures, no warnings); no YouTube
+  answer found. Re-uploading: opinions differ, no proof either way. Offered to Sam as a test only if "Shown in feed" stays near nothing.
