@@ -58,8 +58,8 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     # dispenser ~1.17 x 2.2 m; a pylon price board ~2.6 x 2.6 m; a canopy clearance 4.9 m (16 ft); an acacia ~2.5 m
     'pedestal desk': (1.8, 0.78), 'tumbler': (0.085, 0.1), 'desk flag': (0.915, 0.61), 'fireplace': (1.3, 1.3),
     'bookcase': (0.8, 3.3), 'oil tanker': (330.0, 36.0), 'pickup truck': (5.9, 1.95), 'fuel pump': (1.17, 2.2),
-    # First Strike (28 Dec): the Cuban drone, judged against the bench scale it stands on (references/first-strike/havana); a Giron VI school bus 9.4 x 2.9 m; a trestle bench
-    'cuban drone': (2.4, 0.37), 'giron school bus': (9.4, 2.9), 'trestle bench': (2.3, 0.8),
+    # First Strike (28 Dec): the Cuban drone, judged against the bench scale it stands on (references/first-strike/havana); a Giron school bus 8.2 x 3.1 m (its photo's proportions); a trestle bench
+    'cuban drone': (2.4, 0.37), 'giron school bus': (8.2, 3.1), 'trestle bench': (2.3, 0.8),
     'price sign': (2.6, 2.6), 'gas canopy': (8.5, 4.9), 'thorn tree': (2.5, 2.4),
 }
 
