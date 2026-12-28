@@ -37,6 +37,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
+    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
@@ -90,7 +91,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sighs')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sighs', 'plays')
 
 
 class Bad(ValueError):
@@ -361,6 +362,8 @@ def feel(words, own=None):
     own: this person's own looks by name (P['looks'] in their trace), read before the shared feelings. `voice`: how far the words open his jaw in it: a third through shut teeth, a third more in a shout."""
     import actingset as AS
     w = words.split()
+    if own and words.strip() in own:                                                           # a look of his own with more than one word (`toy big`)
+        return dict({q: v for q, v in own[words.strip()].items() if q != 'look'}, voice=1.)
     if own and w and w[0] in own and len(w) < 3:
         big = dict(slight=.55, clear=1., big=1.2).get(w[1] if len(w) == 2 else 'clear')
         if big is None:
@@ -596,6 +599,11 @@ class Film:
                 k['at'] = m and (m.group(1), m.group(2))
                 if m and not self.thing(s['view'], m.group(2)):
                     raise Bad(f'no thing "{m.group(2)}" in view {s["view"]}')
+            elif ch == 'plays':
+                import toys
+                if what not in (*toys.MOVES, *toys.MOVES.values(), 'nothing'):
+                    raise Bad(f'`plays: {" | ".join(f"{a}, then {b} from TIME" for a, b in toys.MOVES.items())}` or `nothing from TIME`')
+                k.update(t1=s['t1'])
             elif ch == 'shuffles':
                 if what not in ('', 'some', 'big', 'slight'):
                     raise Bad('`shuffles: some`, `big` or `slight`, all through the shot or from TIME by TIME')
@@ -992,11 +1000,20 @@ class Film:
                 continue
             reach[sd] = (np.array(v, float), far)
         eyes, nod, turn = self.eyes(s, w, mk, t, view)
+        toy = self.toying(s, w, t) if view == 'front' and h is None and not plain_ else None
+        if toy:                                                                              # a toy flown (toys.py): the hands that hold one, the eyes and the head are the move's own
+            size = P.tall(w) / 1.83
+            for sd, v in toy['hands'].items():
+                arms.pop(sd, None), gesture.pop(sd, None), beside.pop(sd, None)
+                reach[sd] = (np.array(v, float) * size, 1.)
+            for sd in {*reach} - {*toy['hands']}:                                            # his other hand, resting on something near him: no further out than the drawing can put it (it hung 8 cm above the lectern)
+                reach[sd][0][2] = min(reach[sd][0][2], .15)
+            eyes, nod, turn, lean_ = toy['eyes'], toy['nod'], toy['turn'], toy['lean']
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         for tries in range(4 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again
-            f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean)
+            f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
             if reach:
@@ -1063,6 +1080,10 @@ class Film:
         a, b, u = self.now(K['holds'], t)
         if a and a['held']:
             f['held'] = {sd: dict(v) for sd, v in a['held'].items()}
+        if toy:
+            f['held'] = {**f.get('held', {}), **toy['toys']}
+            f['root'] = np.asarray(f['root'], float) + [0, toy['bounce'], 0]
+            f['shrug'] = {sd: toy['shrug'] for sd in 'LR'}
         behind = None
         if rise is not None:
             g = PO.rise(w, *rise, room=.23 if view not in ('front', 'back') else None)            # side on his feet come back under him first, so he ends where he stands (else he snaps back 35 cm: Patriots 2 again)
@@ -1121,6 +1142,16 @@ class Film:
             q, _ = PH.seat_drawn(self, s, c, t)
             behind = ('chair', q)
         return (PO.turn(f, view) if view != 'front' else f), view, behind
+
+    def toying(self, s, w, t):
+        """What `plays:` has him do at t (toys.flight), or None."""
+        import toys
+        K = [k for k in self.K[w]['plays'] if s['t0'] - 1e-6 <= k['t0'] < s['t1']]
+        go = next((k for k in reversed(K) if k['t0'] <= t + 1e-6 and k['what'] in (*toys.MOVES, 'nothing')), None)
+        if go is None or go['what'] == 'nothing':
+            return None
+        on = next((k['t0'] for k in K if k['t0'] >= go['t0'] and k['what'] == toys.MOVES[go['what']]), None)
+        return toys.flight(go['what'], t - go['t0'], None if on is None else on - go['t0'])
 
     def leant(self, w, h, t):
         """The actor, leaning as far as the plan has him at t: his hands reach from there."""
