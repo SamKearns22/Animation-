@@ -475,3 +475,4 @@ Reading (Claude, 28 Dec):
 - YouTube: these three got normal or slowish reach, one of them a day before First Strike's 8 views. So the whole channel is not held back; it is one film at a time.
 - First Strike at 6 h 20 m already has more TikTok views than King at 30 h and Patriot Christmas at 4 days.
 
+- Dumbsday V2 (26 Dec) was never put on YouTube, only the 20 Dec version (Sam, 28 Dec): so we have no example yet of a second upload there.
