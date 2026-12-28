@@ -1033,6 +1033,159 @@
     ]
    },
    "notes_auto": 4
+  },
+  {
+   "date": "2026-12-28",
+   "chat": "f82f3646",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.14,
+   "src": "estimate",
+   "sid": "session_01GznaARSLznBLSEnjv4vQE8",
+   "effort": "xhigh",
+   "steps": 4,
+   "hist_k": 71,
+   "kinds": {
+    "tool search": 25.7,
+    "reading guides": 4.2,
+    "start-up reading": 49.8,
+    "Claude's words (thinking and writing)": 19.2,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 6,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.5258,
+    "total": 0.5258,
+    "floor_k": 46,
+    "blocks": {
+     "start-up floor": 46.6,
+     "new writes": 38.1,
+     "Claude's words": 14.3,
+     "carried history": 1.0
+    },
+    "origins": {
+     "start-up floor": 46.6,
+     "result: tool search": 28.7,
+     "Claude's words": 18.0,
+     "result: other": 5.7,
+     "messages and reminders": 1.0
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 46.6,
+     "reading notes": 18.6,
+     "thinking": 8.6,
+     "reading guides": 7.5,
+     "commands": 5.3,
+     "running checks and tools": 4.7,
+     "reading kit code": 3.0,
+     "messages to Sam": 2.7,
+     "writing code": 1.5,
+     "background-job notices": 0.7,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "our hooks (start-up, checks after each step)": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/tool-jobs.tsv",
+      3.0,
+      0.0249
+     ],
+     [
+      "guides/project-map.md",
+      2.2,
+      0.0178
+     ]
+    ],
+    "base_pct": 5.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 1,
+     "other": 4,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/*.md",
+      "cd /home/user/Animation-; git log --oneline | head -15; ls; ls source | wc -l; l",
+      "",
+      2654
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "notes/*.md",
+      "twice|again|came back|recurr|repeat(ed)? (note|fault)|slipped",
+      "",
+      15766
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/rules-nothing-keeps.md notes/stranger-test-job.md notes/tool-jobs.tsv",
+      "cd /home/user/Animation-; cut -c1-500 notes/rules-nothing-keeps.md | head -60; e",
+      "",
+      12170
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "views|watched|retention|followers",
+      "",
+      823
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "mediapipe|film yourself|filming yourself|selfie|face capture|performance capture",
+      "",
+      7833
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "mediapipe|film yourself|filming yourself|selfie|face capture|performance capture",
+      "",
+      5000
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
