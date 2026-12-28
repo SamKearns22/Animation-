@@ -4,8 +4,16 @@
 # ---------------------------------------------------------------- the Miami chat: from here
 
 # place: miami bay
+colours: sea 54 100 160
+## view: bay (Miami across the water)
+camera: up 2.5, horizon 1236, lens 2376
+miami: x -220 to 220, z 0 to 320, depth 900 (Miami across the bay)
 
 # place: miami air
+colours: sea 92 156 178
+## view: air (Miami from the air, sliding right)
+camera: up 150, horizon 640, lens 1200
+miami: x -70 to 70, z 0 to 260, depth 160, raid yes (Miami from the air)
 
 # ---------------------------------------------------------------- the Miami chat: to here
 

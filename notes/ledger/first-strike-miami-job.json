@@ -1,0 +1,549 @@
+{
+ "film": "first-strike-miami-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-28",
+   "chat": "b396cc08",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.27,
+   "src": "estimate",
+   "sid": "session_01GznaASnvXcRehhdrD8idYE",
+   "effort": "high",
+   "steps": 35,
+   "hist_k": 255,
+   "kinds": {
+    "tool search": 25.3,
+    "whole-file .py read": 13.3,
+    "page.py": 0.2,
+    "renders": 6.2,
+    "pictures": 8.5,
+    "reading chat records": 0.4,
+    "reading kit code": 0.1,
+    "app tools (chats, files sent)": 0.4,
+    "Claude's words (thinking and writing)": 37.6,
+    "start-up reading": 7.6,
+    "messages and reminders": 0.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 37,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 17,
+    "other": 4
+   },
+   "split": {
+    "usd": 4.6339,
+    "total": 4.6339,
+    "floor_k": 50,
+    "blocks": {
+     "Claude's words": 36.2,
+     "new writes": 35.4,
+     "carried history": 16.8,
+     "start-up floor": 11.6
+    },
+    "origins": {
+     "Claude's words": 57.4,
+     "result: tool search": 19.8,
+     "start-up floor": 11.6,
+     "result: pictures": 9.5,
+     "result: other": 0.8,
+     "messages and reminders": 0.5,
+     "result: page.py": 0.2,
+     "result: renders": 0.2
+    },
+    "named": {
+     "writing code": 30.7,
+     "thinking": 19.3,
+     "start-up reading (rules, tools, first files)": 11.6,
+     "reading kit code": 11.2,
+     "looking at pictures": 9.5,
+     "reading notes": 4.7,
+     "commands": 4.3,
+     "writing notes": 2.8,
+     "reading guides": 1.8,
+     "running checks and tools": 1.6,
+     "start-up and handover tools": 0.7,
+     "reading chat records": 0.5,
+     "app tools (chats, files sent)": 0.4,
+     "messages to Sam": 0.3,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "renders": 0.2,
+     "the app's notices and reminders": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 11,
+    "work_pct": 0.49,
+    "reads": [
+     [
+      "source/places.py",
+      7.6,
+      0.1035
+     ],
+     [
+      "source/rustic.py",
+      2.5,
+      0.0331
+     ],
+     [
+      "source/places_sea.py",
+      2.3,
+      0.0317
+     ],
+     [
+      "/home/user/Animation-/references/first-strike/sam-3-miami-from-above-sunset.jpg",
+      1.8,
+      0.0245
+     ],
+     [
+      "source/practice.py",
+      1.7,
+      0.0229
+     ],
+     [
+      "/home/user/Animation-/references/first-strike/sam-1-miami-from-the-water.jpg",
+      1.6,
+      0.0224
+     ],
+     [
+      "/home/user/Animation-/references/first-strike/sam-2-miami-from-above-day.jpg",
+      1.6,
+      0.0224
+     ],
+     [
+      "notes/first-strike-beats.md",
+      1.3,
+      0.0183
+     ],
+     [
+      "guides/satire.md",
+      1.3,
+      0.0181
+     ],
+     [
+      "notes/first-strike.md",
+      1.3,
+      0.0181
+     ],
+     [
+      "source/body.py",
+      1.4,
+      0.0181
+     ],
+     [
+      "notes/first-strike-practice-job.md",
+      1.1,
+      0.0152
+     ],
+     [
+      "notes/first-strike-parts.md",
+      1.0,
+      0.0145
+     ],
+     [
+      "notes/first-strike-miami-job.md",
+      1.0,
+      0.0145
+     ],
+     [
+      "story/first_strike-plan.txt",
+      0.5,
+      0.0068
+     ],
+     [
+      "source/first_strike.py",
+      0.5,
+      0.0068
+     ],
+     [
+      "story/first_strike-places.txt",
+      0.5,
+      0.0065
+     ],
+     [
+      "source/house_look.py",
+      0.5,
+      0.006
+     ]
+    ],
+    "base_pct": 7.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 3,
+     "shared:places.py": 5,
+     "guides": 1,
+     "shared:places_sea.py": 2,
+     "shared:practice.py": 1,
+     "shared:first_strike.py": 1,
+     "shared:film_plan.py": 2,
+     "shared:rustic.py": 2,
+     "shared:places_parts.py": 2,
+     "shared:places_miami.py": 2,
+     "shared:towers.py": 4,
+     "shared:blast.py": 1,
+     "shared:miami_hit.py": 2,
+     "shared:body.py": 2,
+     "shared:limits.py": 2,
+     "shared:drone.py": 1,
+     "shared:sizes.py": 1,
+     "other": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/first-strike*",
+      "cd /home/user/Animation-; git status | head; git log --oneline | head -3; B=$(gi",
+      "",
+      3871
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/first-strike-parts.md notes/first-strike-miami-job.md notes/first-strike-p",
+      "cd /home/user/Animation-; git status | head -5; git switch -c claude/first-strik",
+      "",
+      8060
+     ],
+     [
+      4,
+      "other",
+      "shared:places.py",
+      "notes/first-strike-beats.md notes/first-strike.md source/places.py source/engine",
+      "References as checklists",
+      "",
+      10295
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/satire.md research/crowds-and-big-action.md guides/film-quality-rules.md",
+      "^#",
+      "",
+      10039
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "guides/satire.md notes/first-strike.md",
+      "cd /home/user/Animation-; sed -n 22,34p guides/satire.md; sed -n 78,140p notes/f",
+      "",
+      10369
+     ],
+     [
+      7,
+      "other",
+      "shared:places.py",
+      "source/places.py story/*places* notes/first-strike-practice-job.md",
+      "cd /home/user/Animation-; wc -l source/places.py; sed -n 1,75p source/places.py;",
+      "",
+      8703
+     ],
+     [
+      12,
+      "other",
+      "shared:places.py",
+      "story/first_strike-places.txt source/places.py source/places_* source/places_sea",
+      "cd /home/user/Animation-; cat story/first_strike-places.txt; sed -n 250,330p sou",
+      "",
+      3791
+     ],
+     [
+      13,
+      "other",
+      "shared:places_sea.py",
+      "source/places_sea.py source/practice.py",
+      "cd /home/user/Animation-; sed -n 1,60p source/places_sea.py; echo ======; cat so",
+      "",
+      6841
+     ],
+     [
+      14,
+      "other",
+      "shared:places_sea.py",
+      "source/places_sea.py source/places_furniture.py source/places_parts.py",
+      "^def \\|^class \\|^LW\\|^DT\\|    def ",
+      "",
+      5862
+     ],
+     [
+      15,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "cd /home/user/Animation-; sed -n 330,470p source/places.py",
+      "",
+      6055
+     ],
+     [
+      16,
+      "other",
+      "shared:practice.py",
+      "source/practice.py source/rustic.py source/house_look.py",
+      "^def ",
+      "",
+      6538
+     ],
+     [
+      17,
+      "other",
+      "shared:first_strike.py",
+      "story/first_strike-plan.txt source/first_strike.py",
+      "cd /home/user/Animation-; git merge -q origin/claude/create-claude-md-oe8z4g; ca",
+      "",
+      4047
+     ],
+     [
+      18,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py",
+      "slide\\|truck\\|moving\\|'t' in\\|layers(",
+      "",
+      2635
+     ],
+     [
+      19,
+      "other",
+      "shared:rustic.py",
+      "source/rustic.py source/setparts.py",
+      "def Level\\|class Level",
+      "",
+      4754
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py",
+      "places\\.\\|PL\\.\\|extra(",
+      "",
+      6830
+     ],
+     [
+      22,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "cd /home/user/Animation-; sed -n 395,412p source/places.py | cut -c1-300; sed -n",
+      "",
+      6267
+     ],
+     [
+      23,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/body.py",
+      "def kind",
+      "",
+      5565
+     ],
+     [
+      24,
+      "other",
+      "shared:rustic.py",
+      "source/rustic.py source/house_look.py",
+      "cd /home/user/Animation-; sed -n 295,335p source/rustic.py; sed -n 239,265p sour",
+      "",
+      3772
+     ],
+     [
+      32,
+      "other",
+      "shared:places_miami.py",
+      "source/places_miami.py",
+      "cd /home/user/Animation-; sed -i \"s/return Lens(view, SPEED \\* (t - START\\['air'",
+      "",
+      613
+     ],
+     [
+      34,
+      "other",
+      "shared:towers.py",
+      "source/towers.py source/blast.py source/swarm.py",
+      "^def \\|^class \\|    def ",
+      "",
+      6784
+     ],
+     [
+      36,
+      "other",
+      "shared:towers.py",
+      "source/towers.py",
+      "cd /home/user/Animation-; sed -n 98,250p source/towers.py # all",
+      "",
+      9886
+     ],
+     [
+      37,
+      "other",
+      "shared:towers.py",
+      "source/towers.py",
+      "cd /home/user/Animation-; sed -n 250,378p source/towers.py # all",
+      "",
+      7496
+     ],
+     [
+      38,
+      "other",
+      "shared:blast.py",
+      "source/blast.py",
+      "cd /home/user/Animation-; sed -n 1,180p source/blast.py # all",
+      "",
+      9227
+     ],
+     [
+      39,
+      "other",
+      "shared:towers.py",
+      "source/towers.py source/blast.py",
+      "cd /home/user/Animation-; sed -n 76,98p source/towers.py; sed -n 180,300p source",
+      "",
+      8816
+     ],
+     [
+      42,
+      "other",
+      "shared:miami_hit.py",
+      "source/miami_hit.py source/places_miami.py",
+      ",",
+      "",
+      495
+     ],
+     [
+      44,
+      "other",
+      "shared:body.py",
+      "source/body.py source/places_parts.py source/places.py source/miami_hit.py sourc",
+      "^class Cam",
+      "",
+      4707
+     ],
+     [
+      45,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places.py source/first_strike.py",
+      "_kept_back",
+      "",
+      4562
+     ],
+     [
+      46,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py notes/phone/first_strike/place-bay.png notes/phone/first",
+      "bay",
+      "",
+      791
+     ],
+     [
+      48,
+      "other",
+      "shared:miami_hit.py",
+      "source/miami_hit.py source/places_miami.py",
+      ")\nr(",
+      "",
+      424
+     ],
+     [
+      51,
+      "other",
+      "shared:drone.py",
+      "guides/kit-catalogue.md notes/first-strike-practice-job.md source/drone.py",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      8668
+     ],
+     [
+      53,
+      "other",
+      "shared:sizes.py",
+      "source/sizes.py source/miami_hit.py",
+      "tower\\|house\\|cuban drone",
+      "",
+      480
+     ],
+     [
+      54,
+      "other",
+      "shared:places_miami.py",
+      "source/places_miami.py source/*.py source/practice.py",
+      "/tmp/c.py",
+      "",
+      1263
+     ],
+     [
+      56,
+      "other",
+      "shared:limits.py",
+      "notes/first-strike-pics/miami-bay.jpg notes/first-strike-pics/miami-air.jpg note",
+      "cd /home/user/Animation-; sed -i 's/^if v/&/' /tmp/m.py; python3 /tmp/m.py bay n",
+      "",
+      563
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "air",
+      "",
+      891
+     ],
+     [
+      60,
+      "other",
+      "shared:body.py",
+      "source/body.py source/places_miami.py",
+      "cd /home/user/Animation-; sed -n 58,84p source/body.py; python3 - <<'E' p='sourc",
+      "",
+      1490
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "notes/first-strike-miami-job.md",
+      "cd /home/user/Animation-; sed -i \"s/; the film's own stills could not be run yet",
+      "",
+      66
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "/tmp/c.py",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
