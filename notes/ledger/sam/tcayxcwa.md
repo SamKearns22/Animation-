@@ -65,3 +65,12 @@ Once fixed provide animatic
 ### 2026-12-28T10:53:29
 I think it would be funnier if Hesgeth was switching between giving his usual serious, cocky, embarrassing speech style, facing the reporters, and then in any breaks between sentences switching to childlike excitement and playing with the toys. When he talks about the operation and strikes, he can keep his usual serious cringe shit-eating expression but emulate the actions with the toys.
 
+### 2026-12-28T11:17:01
+Brilliant work. Genuinely.
+
+'History' is cut off at the end.
+
+See reference. It's that pose you are addicted to again but no human ever uses.
+
+Redo those bits and repost.
+
