@@ -78,3 +78,6 @@ Redo those bits and repost.
 And make the drones come in quicker in scene 1 with hook text 'HESGETH SAVES AMERICA'
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-28T11:32:44
+Just noticed that one of the reporters is facing sideways for the whole video. Maybe some shuffling, small movements among them. Maybe he and his colleague look at each other and raise eyebrows at 'neutralised'
+
