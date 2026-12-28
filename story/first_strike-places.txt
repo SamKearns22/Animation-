@@ -1,0 +1,24 @@
+# First Strike: its places (source/places.py: the words; metres: x across, z up, depth away from the camera).
+# Each block below belongs to ONE side chat (notes/first-strike-parts.md): edit only your own.
+
+# ---------------------------------------------------------------- the Miami chat: from here
+
+# place: miami bay
+
+# place: miami air
+
+# ---------------------------------------------------------------- the Miami chat: to here
+
+
+# ---------------------------------------------------------------- the press room chat: from here
+
+# place: press
+
+# ---------------------------------------------------------------- the press room chat: to here
+
+
+# ---------------------------------------------------------------- the Havana chat: from here
+
+# place: havana
+
+# ---------------------------------------------------------------- the Havana chat: to here
