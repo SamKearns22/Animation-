@@ -12,7 +12,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     pace: 1.1                                         how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Left out: our standard, 1.2 (subtitles.SPEED; Sam, 27 Dec). Any other speed only for a film Sam has HEARD at it with his own voice: 1.43, picked on a silent copy, "loses the character"
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
-                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s
+                                                      (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s. `voice .55`: his first word is HEARD at .55 s; the recording's own silence before it is cut off (`at` places the recording, silence and all)
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
@@ -153,15 +153,15 @@ def parse(text):
         m = re.match(r'line\s+(\d+)\s+(\S+)(?:\s+to\s+(\S+))?$', head)
         if m:
             words, *opt = split(val, r'\s\|\s')
-            ln = dict(no=int(m.group(1)), who=m.group(2), to=m.group(3), text=words, at=None, after=.35, takes=None, audio=None, off=False, n=n)
+            ln = dict(no=int(m.group(1)), who=m.group(2), to=m.group(3), text=words, at=None, after=.35, takes=None, audio=None, voice=None, off=False, n=n)
             for o in split(opt[0], ',') if opt else ():
                 k, _, v = o.partition(' ')
                 if k == 'off':
                     ln['off'] = True
-                elif k in ('at', 'after', 'takes', 'audio', 'pauses') and v:
+                elif k in ('at', 'after', 'takes', 'audio', 'pauses', 'voice') and v:
                     ln[k] = v if k in ('at', 'audio') else float(v)
                 else:
-                    raise bad(f'"{o}" is not at, after, takes, audio, pauses or off')
+                    raise bad(f'"{o}" is not at, after, takes, audio, pauses, voice or off')
             if any(q['no'] == ln['no'] for q in D['lines']):
                 raise bad(f'line {ln["no"]} is there twice')
             D['lines'].append(ln)
@@ -436,6 +436,15 @@ class Film:
             if q['_voice'] is not None:
                 if q.get('pauses'):
                     q['_voice'], q['_said'] = closed(q['_voice'], q['pauses'], os.path.join(HERE, 'audio', q['audio'] + '.m4a'))
+                if q['voice'] is not None:                                                   # by his first word, not by the silence the recording begins with (Sam, 28 Dec: First Strike began a second late)
+                    cut = max(0., MA.pauses(q['_voice'], .12)[0][0] - .05)
+                    q['_voice'] = q['_voice'][int(cut * self.sr):].copy()
+                    k = int(.012 * self.sr)
+                    q['_voice'][:k] *= np.linspace(0, 1, k)
+                    q['_said'] = q.get('_said') and [(a - cut, b - cut, w) for a, b, w in q['_said']]
+                    q['start'] = q['voice'] - (MA.pauses(q['_voice'], .12)[0][0])
+                    if q['start'] < 0:
+                        raise Bad(f"line {q['n']}: voice {q['voice']:g} is too early: his first word needs {q['voice'] - q['start']:.2f} s before it")
                 d = len(q['_voice']) / self.sr
                 q['_stretches'] = MA.pauses(q['_voice'], .12)
             else:

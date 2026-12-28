@@ -2,13 +2,13 @@
 """MAP  toys: a grown man's toys and how he flies them (First Strike, 28 Dec 2026; Sam: "big 'playing with toys at Christmas' energy. Big 'here comes the aeroplane' as someone feeds a baby vibes").
 Our own designs, no brand. Real toy sizes: the missile 25 cm long, the drone 30 cm across (a little copy of references/first-strike/sam-4-cuban-drone.jpg).
 
-  HELD (blocks_flat) ... toymissile, toydrone: in a fist. how: ang (degrees: 0 nose to the right of the picture, + is up), way (-1: the nose to the left, its top still up), big (nearer to us)
+  HELD (blocks_flat) ... toymissile, toydrone, toyjet (an F-16): in a fist. how: ang (degrees: 0 nose to the right of the picture, + is up), way (-1: the nose to the left, its top still up), big (nearer to us)
   IN A PLAN (film_plan), anybody facing us and standing:
     A plays: aeroplane | dive from "action"            one arm up, the missile in slow, coaxing up-and-down swoops towards us; on the word it dives. His other hand is the plan's own (`hand L: on the lectern`)
-    A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing a drone in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
+    A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing an F-16 in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
     A plays: press | serious from "luckily" -.2 | dive from "action" | play from "action" +.9          the official and the boy (Sam, 28 Dec): between sentences he plays, eyes on the toy; while he speaks he faces us, chin
                                                        up, and the toys act out what he says with nobody at home in his face. `press` starts playing with the missile; `press big` with both toys, and has two more:
-                                                       `show from "terrorists"` (he holds the drone up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
+                                                       `show from "terrorists"` (he holds the F-16 up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
     A plays: nothing from TIME                         down again
   flight(name, u, beat) ... where hands and toys are u seconds in (beat: the word's own seconds, None: it never comes): dict(hands, toys, eyes, nod, turn, lean, bounce, shrug); metres from between his feet, for a man of 1.8 m
   THE RULE OF BOTH MOVES (check() measures it): the toys go in arcs in the air, out in front and to the sides; both hands always above 1.24 m, no part of a toy below a lectern's top (1.15 m) or near his mouth.
@@ -84,7 +84,37 @@ def toydrone(S, G, sd, how):
     _fist(S, G, sd, how)
 
 
-FL.HELD.update(toymissile=toymissile, toydrone=toydrone)
+# A toy F-16, seen from the side and a little above. What says F-16: one tall swept tail, a bubble canopy, the air intake under the chin, cropped wings with a missile on each tip, one round exhaust.
+JETSIZE = 1.95                                           # beside the shapes' own metres, after SIZE: 23 cm long, a die-cast one on a boy's shelf
+JET = dict(
+    far_wing=[(.016, .012), (-.022, .044), (-.040, .044), (-.040, .012)], far_rail=[(-.048, .0425), (-.010, .0425), (-.003, .045), (-.010, .0475), (-.048, .0475)],
+    far_tail=[(-.066, .008), (-.088, .024), (-.100, .024), (-.094, .008)],
+    pipe=[(-.086, -.0105), (-.108, -.0075), (-.108, .0085), (-.086, .0125)],
+    fin=[(-.034, .015), (-.050, .024), (-.080, .068), (-.100, .068), (-.092, .012)], stripe=[(-.0733, .058), (-.080, .068), (-.100, .068), (-.0981, .058)],
+    body=[(-.090, .0125), (-.040, .0165), (.012, .0185), (.052, .0125), (.084, .0065), (.108, .0005), (.084, -.0065), (.050, -.0085), (.046, -.0195), (.012, -.0205), (-.040, -.0165), (-.090, -.0105)],
+    nose=[(.078, .0078), (.095, .0042), (.112, .0002), (.095, -.0042), (.078, -.0070)],
+    mouth=[(.0475, -.0080), (.0540, -.0110), (.0520, -.0205), (.0420, -.0215), (.0385, -.0150)],
+    glass=[(.060, .0112), (.050, .0235), (.036, .0280), (.022, .0250), (.010, .0180), (.032, .0145)],
+    wing=[(.022, -.0040), (-.026, -.0440), (-.047, -.0440), (-.046, -.0060)], rail=[(-.058, -.0470), (-.016, -.0470), (-.006, -.0440), (-.016, -.0410), (-.058, -.0410)],
+    tail=[(-.066, -.0030), (-.094, -.0240), (-.108, -.0240), (-.098, -.0040)])
+GREY, GREY2, GLASS = (168, 176, 186), (142, 151, 163), (74, 92, 112)
+
+
+def toyjet(S, G, sd, how):
+    """Its belly sits on his fingers and all of it is in front of them, so nothing of its shape is hidden (the drone's middle was behind his fist, and nobody could tell what it was: Sam, 28 Dec)."""
+    put = _put(G, sd, how)
+    at = lambda p: put((np.asarray(p, float) + [.012, .020]) * JETSIZE)                       # noqa: E731
+    P = lambda n: S.poly(at(JET[n]))                                                         # noqa: E731
+    _fist(S, G, sd, how)
+    for n, c, w in (('far_tail', GREY2, .7), ('far_rail', WHITE, .6), ('far_wing', GREY2, .8), ('pipe', DARK, .8), ('fin', GREY, .85), ('stripe', RED, .7), ('body', GREY, .9), ('nose', DARK, .7), ('mouth', DARK, .7), ('glass', GLASS, .8),
+                    ('tail', GREY2, .8), ('rail', WHITE, .7), ('wing', GREY2, .85)):
+        S.shape(P(n), c, w)
+    c, r = np.array([-.0215, -.0225]), .0088                                                  # a white star in a blue disc on the wing, squashed as the wing is
+    S.shape(S.poly(at([c + [r * math.cos(g) * 1.0, r * .85 * math.sin(g)] for g in np.linspace(0, 2 * math.pi, 21)[:-1]])), (44, 62, 110), .4)
+    S.shape(S.poly(at([c + np.array([math.cos(g), .85 * math.sin(g)]) * r * (.86 if i % 2 == 0 else .36) for i, g in enumerate(math.pi / 2 + np.arange(10) * math.pi / 5)])), WHITE, 0)
+
+
+FL.HELD.update(toymissile=toymissile, toydrone=toydrone, toyjet=toyjet)
 
 
 # ------------------------------------------------------------------------------------------------ the two moves
@@ -163,7 +193,7 @@ def toys_big(u, beat=None):
     breath = math.sin(2 * math.pi * u / .62)
     at = (m['p'] * .35 + d['p'] * .65) if t < 0 or t > 1e8 else d['p'] * (1 - still) + np.array([.0, 1.70, 0]) * still      # his eyes: on the chase, on the hit, then up at us
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3)),
-                                                      'L': dict(kind='toydrone', ang=round(float(d['ang']), 1), big=round(float(d['big']), 3), spin=round(u * 40 % 6.28, 2) if still < 1 else 0.)},
+                                                      'L': dict(kind='toyjet', ang=round(float(d['ang']), 1), big=round(float(d['big']), 3))},
                 eyes=_eyes(at[0], at[1]), nod=float(-(at[1] - 1.52) * 20.) - 1.5 * hop * (1 - still), turn=float(np.clip(at[0] * 38, -14, 14)), lean=2.,
                 bounce=.022 * hop * (1 - still) * big + .004 * breath * still, shrug=.014 * (1 - still) + (.008 + .008 * breath) * still)
 
@@ -208,13 +238,12 @@ def press(u, cues, big=False):
                 m1, d1 = mix(b[0], _one(-.325, 1.300, 14, 1.0, .26), q), mix(b[1], _one(.335, 1.345, -66, 1.0, .26), q)
                 d1['ang'] += 16 * k
             look = ease((u - t - .12) / .10) * (1 - ease((u - t - .55) / .12))           # one glance at it
-    dead = any(t < u for t in at('hit')) and w > .5
     pan = 6. * math.sin(2 * math.pi * u / 3.8)                                           # slowly along the rows of reporters
     e0, e1 = np.array(_eyes(c0[0], c0[1])), np.array([-pan * .012, 0.]) * (1 - look) + np.array(_eyes(.335, 1.36)) * look
     m, d = mix(m0, m1, w), mix(d0, d1, w)
     f = lambda a, b: float(a * (1 - w) + b * w)                                      # noqa: E731
     toy = lambda kind, q, **k: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **k)      # noqa: E731
-    return dict(hands=dict(R=m['p'], **({'L': d['p']} if big else {})), toys=dict(R=toy('toymissile', m), **({'L': toy('toydrone', d, spin=0. if dead else round(u * 40 % 6.28, 2))} if big else {})),
+    return dict(hands=dict(R=m['p'], **({'L': d['p']} if big else {})), toys=dict(R=toy('toymissile', m), **({'L': toy('toyjet', d)} if big else {})),
                 eyes=tuple(float(q) for q in e0 * (1 - w) + e1 * w), nod=f(-(c0[1] - 1.52) * 20. - 1.5 * hop, -3.), turn=f(np.clip(c0[0] * 38, -14, 14), pan), lean=f(2., 0.),
                 bounce=f((.022 if big else .014) * hop, 0.), shrug=f(.014, 0.))
 
@@ -231,6 +260,8 @@ def outline(toy, hand):
     G = {'handR': np.asarray(hand[:2], float)}
     if toy['kind'] == 'toymissile':
         at, q = _put(G, 'R', toy), [p for v in MISSILE.values() for p in v]
+    elif toy['kind'] == 'toyjet':
+        at, q = _put(G, 'R', toy), [((x + .012) * JETSIZE, (y + .020) * JETSIZE) for v in JET.values() for x, y in v]
     else:
         at, q = _put(G, 'R', toy, .026), [p for v in (DRONE['wing'], [(x, -y) for x, y in DRONE['wing']], DRONE['nose'], [(x, y + .09) for x, y in DRONE['tip']], [(x, y - .09) for x, y in DRONE['tip']]) for p in v]
     return at(q)

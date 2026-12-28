@@ -1,0 +1,5 @@
+The solid room: first_strike 0.00-8.75 s, 36 frames at 12 a second
+  THROUGH: DID NOT RUN (no person could be placed in the room)
+  SEEN: DID NOT RUN (no person could be placed in the room)
+  OWN: DID NOT RUN (no flat 2D person placed in the room)
+  nothing found

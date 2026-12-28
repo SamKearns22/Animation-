@@ -154,6 +154,13 @@ def line_caption(ln, u):
 
 # ------------------------------------------------------------------------------- the kit's style (rule 62, 11 Nov)
 
+def spoken_from(ln):
+    """Seconds into the line when the voice is first heard: a recording often begins with silence, and the words came up with the recording, up to 1.05 s before he spoke (First Strike line 1; Sam, 28 Dec: "The dialogue needs to kick in
+    when the text appears")."""
+    S = ln.get('_stretches') if ln.get('_voice') is not None else None
+    return max(0., float(S[0][0])) if S else 0.
+
+
 def pieces(ln, fix=None, most=4):
     """[(text, start)] seconds into the line: 3-5 words at a time, each up on the syllable it starts with (the take's
     syllable beats), never joined into longer rows; a piece shorter than 0.45 s pushes the next a touch later.
@@ -162,7 +169,7 @@ def pieces(ln, fix=None, most=4):
     if '_pieces' in ln:
         return ln['_pieces']
     ch = chunks(ln.get('sub') or ln['text'], most=most)
-    out = [[ch[0][0], 0.0]]
+    out = [[ch[0][0], spoken_from(ln)]]
     hw = ln.get('words') or ln.get('guess')                  # heard word times (source/words.py, seconds on the film's clock): exact. guess: no recording yet, the times the mouths and the cuts go by (film_plan), so a piece never hangs over a cut (27 Dec)
     if len(ch) > 1 and hw and len(hw) == sum(len(c.split()) for c, _ in ch):
         k = 0
@@ -270,10 +277,11 @@ def caption_at(lines, t, fix=None, lead=0.05, tail=0.45):
     """The piece on screen at t (or None): each line's pieces from just before it starts to `tail` after it ends,
     never running into the next line."""
     for i, ln in enumerate(lines):
-        nxt = lines[i + 1]['start'] - lead if i + 1 < len(lines) else 1e9
-        if ln['start'] - lead <= t < min(ln['end'] + tail, nxt):
+        nxt = lines[i + 1]['start'] - 2 * lead if i + 1 < len(lines) else 1e9
+        if ln['start'] + spoken_from(ln) - lead <= t < min(ln['end'] + tail, nxt):
             u = t - ln['start']
-            return [c for c, a in pieces(ln, fix) if a <= u or a == 0.0][-1]
+            P = pieces(ln, fix)
+            return [c for i, (c, a) in enumerate(P) if a <= u or not i][-1]
     return None
 
 
