@@ -3,3 +3,10 @@
 ### 2026-12-28T17:37:24
 Profile picture only using the red CranbriJoos logo and lettering on white background, five concepts
 
+### 2026-12-28T17:41:34
+By which I mean the words written on the carton 
+
+Maybe written like it is spilled cranberry juice?
+
+I want to avoid any 'AI Generated' tells
+
