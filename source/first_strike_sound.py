@@ -10,6 +10,7 @@
   rumble(s, r) ......... a tower coming down: low, lumpy, with rubble in it
   clack(r) ............. toy on toy, or toy on the lectern: light plastic
   salvo(hits, s) ....... shot 4: a whoosh and a pop for each (time, size 0 to 1), thinned by itself when they come faster than an ear can tell apart (12 a second), the low roar growing with them
+  bed(F) ............... the whole film's effects as one file, source/data/first-strike-fx.wav, on the plan's times and the pictures' own (first_strike_air.NOW, places_havana's missiles); first_strike.py hands it to the plan
 The big blasts are Sam's own recordings in the store: `big explosion` (48), `explosion` (49).
 
     python3 source/first_strike_sound.py test OUT_DIR      one file of each, and its loudness and main note
@@ -160,6 +161,59 @@ def salvo(hits, s, seed=5):
     grow = np.minimum(1, np.cumsum(n) / 90)
     bed = low(r.standard_normal(len(out)), 210) * 3.2 * wander(len(out), r, 7, .35) * np.interp(T(s), np.linspace(0, s, len(grow)), grow)
     return edges(np.tanh(1.1 * out + .3 * bed), .01, .3)
+
+
+def lay(out, x, at, g=1.):
+    a = int(at * SR)
+    x = x[-a:] if a < 0 else x
+    a = max(0, a)
+    n = min(len(x), len(out) - a)
+    if n > 0:
+        out[a:a + n] += g * x[:n]
+
+
+def thin(times, gap):
+    out, last = [], -9.
+    for q in sorted(times, key=lambda q: q if np.isscalar(q) else q[0]):
+        t = q if np.isscalar(q) else q[0]
+        if t - last >= gap:
+            out.append(q)
+            last = t
+    return out
+
+
+def bed(F, missiles, clacks=()):
+    import audiokit
+    import first_strike_air as A
+    import sounds
+    r = np.random.default_rng(12)
+    out = np.zeros(int((F.dur + .5) * SR))
+    own = [fit(np.asarray(audiokit.load(sounds.path(n)), float)[:int(3.2 * SR)], .8) for n in ('big explosion', 'explosion')]
+    (a0, a1), (b0, b1) = A.NOW['bay'], A.NOW['air']
+    lay(out, edges(drones(A.NOW['came'].entries, a1 - a0), .01, .05), a0, .5)
+    s = np.zeros(int((b1 - b0) * SR))                                                    # shot 2, cut clean at both ends: the sound goes with the picture
+    lay(s, fit(sum(low(drone(b1 - b0, r), 1300) for _ in range(5))), 0, .1)
+    for t, rocket in thin(A.NOW['fire'].times, .1):
+        lay(s, whoosh(A.Fire.SHOT, r) if rocket else zap(r), t, .16 if rocket else .22)
+    hits = A.NOW['raid'].targets
+    for i, (t, _, name) in enumerate(thin([q for q in hits if q[1][2] < 1700], .13)):
+        lay(s, pop(r, float(r.uniform(.2, .8))), t, .34)
+    for i, t in enumerate(thin([q[0] for q in hits if q[1][1] > 40 and q[1][2] < 1700], .75)):
+        lay(s, own[i % 2], t, .4)
+        lay(s, rumble(3.2, r), t + .4, .3)
+    lay(out, edges(np.tanh(1.2 * s) / 1.2, .01, .04), b0, .8)
+    shot = F.D['shots'][3]
+    q = np.zeros(int((shot['t1'] - shot['t0']) * SR))
+    lands = [(float(t) - shot['t0'], float(r.uniform(.15, .8))) for t, _, _ in missiles.arrivals if shot['t0'] < t < shot['t1']]
+    lay(q, salvo(lands, shot['t1'] - shot['t0']), 0, .8)
+    for i, (t, _) in enumerate(thin(lands, 1.05)):
+        lay(q, own[i % 2], t, .42)
+    lay(out, edges(np.tanh(1.2 * q) / 1.2, .01, .04), shot['t0'], .8)
+    for t in clacks:
+        lay(out, clack(r), t, .5)
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'first-strike-fx.wav')
+    write(path, out)
+    return path
 
 
 def write(path, x):

@@ -112,6 +112,11 @@ class Hit(towers.Tower):
                 self.back.insert(j, B.Fire(self.seed + 7 + j, self.world(np.array([w * u, float(np.median(self.cut[:, 1])) - 1.]), self.d * n), w * k, t + .2 + .4 * j, tall=5.))
         big = max(w * .7, h * .28) * (.85 if low else 1.)
         self.things = [B.Burst(self.seed + 3, at - self.N * 2, t, min(big, 13. if low else 34.))]
+        if low and T['d'] < 260:                                                       # a wide near roof goes behind a row of bursts, never from whole to burnt in one bare drawing
+            across, back = max(2, round(w / 15)), max(1, round(self.d / 17))
+            for j in range(across * back):
+                spot = self.world(np.array([w * (j % across + .5) / across, h * .96]), self.d * (j // across + .5) / back)
+                self.things.append(B.Burst(self.seed + 20 + j, spot, t + .1 * M.rnd('rb', self.seed, j), 9.5 + 3. * M.rnd('rs', self.seed, j), slow=1.15))
         if T['d'] < 720:
             self.things += [B.Debris(self.seed + 4, at - self.N * 3, t, 14, w * .05, throw=16., quick=quick, colours=[self.wall, self.inside]), B.Dust(self.seed + 5, self.foot + self.U * w / 2 - self.N * 3, t + .25, reach=min(w, 30.) * 1.1, size=min(w * .2, 4.5), life=2.)]
         return self
