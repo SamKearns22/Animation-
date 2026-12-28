@@ -45,3 +45,6 @@ Reference photos attached:
 ### 2026-12-28T09:27:27
 I'd build all assets from scratch as you are on a better setting and model for it now.
 
+### 2026-12-28T09:32:00
+Y to all except 3, no hands up.
+
