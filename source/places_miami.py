@@ -25,6 +25,7 @@ from setparts import dk, mix     # noqa: E402
 LENS = {'bay': (2.5, 1236., 2376.), 'air': (150., 640., 1200.)}      # height (m), the horizon's row, the lens (dots)
 SPEED = 23.                      # metres a second the air view slides to the right
 START = {'bay': 0., 'air': 0.}   # when each view's shot begins on the film's clock (the film sets it)
+RAID = {}                        # {view: miami_hit.attack(...)}: the city under attack; empty, it stands whole
 LW, DT = 2, 1                    # the outline and the line inside a shape, in dots of a 1080 page
 SUN = (.86, -.51)                # where the light comes from, on the plan: over the sea on the right, a little on our side
 
@@ -693,7 +694,7 @@ def _air():
     out = []
     for name, x, d, w, h, deep, k in HEROES:
         out.append(T(name, x, d, w, h, deep, **k))
-    clear = [(x - w / 2 - 9, x + w / 2 + 9, d - deep / 2 - 6, d + deep / 2 + 6) for _, x, d, w, _, deep, _ in HEROES]
+    clear = [(8, 74, 355, 486)] + [(x - w / 2 - 9, x + w / 2 + 9, d - deep / 2 - 6, d + deep / 2 + 6) for _, x, d, w, _, deep, _ in HEROES]
     tall = ((6, 17), (12, 46), (38, 104), (62, 172), (84, 212), (74, 196), (60, 176), (46, 140))
     LAST[0] = None
     for r, (d0, d1) in enumerate(ROWS):
@@ -723,7 +724,7 @@ def plot(r, c):
     if r > 3:
         return ''
     if r == 0:
-        return {8: 'park', 11: 'courts', 5: 'cars', 14: 'park'}.get(c, '')
+        return {8: 'park', 11: 'courts', 5: 'cars', 12: 'park', 14: 'park'}.get(c, '')
     q = rnd('plot', r, c)
     return 'park' if q < .10 else 'cars' if q < .19 else 'courts' if q < .26 else ''
 
@@ -959,12 +960,14 @@ def draw_sky(a, L, t):
 
 def draw_city(a, L, t, far=1e9, near=0.):
     """Everything that stands between `near` and `far` metres away, far to near."""
-    pen = Pen(a, L.k)
-    todo = [(T_['d'], 'tower', T_) for T_ in city(L.view) if near <= T_['d'] < far and L.seen(T_['x'], T_['d'], T_['w'])]
+    pen, raid = Pen(a, L.k), RAID.get(L.view)
+    todo = [(T_['d'], 'tower', T_) for T_ in city(L.view) if near <= T_['d'] < far and L.seen(T_['x'], T_['d'], T_['w']) and not (raid and raid.gone(T_['name'], t - START[L.view]))]
+    if raid:
+        todo += [(d, 'fx', fn) for d, fn in raid.items(L, t - START[L.view]) if near <= d < far]
     if L.view == 'air':
         todo += [(q[0], 'small', q) for q in small_things('air') if near <= q[0] < far]
     for _, what, q in sorted(todo, key=lambda v: -v[0]):
-        tower(pen, L, q) if what == 'tower' else small(pen, L, q, t)
+        tower(pen, L, q) if what == 'tower' else q(a) if what == 'fx' else small(pen, L, q, t)
     if L.view == 'bay' and near < 880 < far:
         shore_bay(pen, L, t)
 
