@@ -33,4 +33,4 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     shades=[dict(c=(218, 159, 134), p=[(0, 86), (24, 88), (46, 98), (62, 108), (80, 92), (100, 60), (113, 48), (113, 48), (140, 60), (140, 60), (140, 215), (140, 215), (-140, 215), (-140, 215), (-140, 60), (-140, 60), (-113, 48), (-113, 48), (-100, 60), (-80, 92), (-62, 108), (-46, 98), (-24, 88)])],      # light stubble: one flat patch
     looks=dict(                                                 # First Strike: innocent joy, a boy at Christmas; the eyes go where the plan sends them (the toy)
         toy=dict(smile=1.0, wide=.5, brow=1.9, worry=.95, lids=1.22, squint=.1, jaw=.95),            # shot 3: brows right up, delighted
-        toys=dict(smile=1.3, wide=.9, brow=2.9, worry=1.25, lids=1.42, squint=.1, jaw=1.1)))          # shot 5: beside himself
+        **{'toy big': dict(smile=1.3, wide=.9, brow=2.9, worry=1.25, lids=1.42, squint=.1, jaw=1.1)}))         # shot 5: beside himself

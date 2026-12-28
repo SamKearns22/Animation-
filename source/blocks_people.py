@@ -128,6 +128,8 @@ def entry(d):
     sex = {'woman': 'f', 'man': 'm'}.get(d.get('sex')) or ('f' if st in PF.WOMEN or d.get('outfit') in ('dress', 'blouse') or str(word).startswith('f') or d.get('lashes') else 'm')
     word = _build(word, sex)
     face, tint = _head(d, sex, age, no)
+    if os.path.exists(os.path.join(HERE, f'blocks_{face}.py')):          # a real person whose own clothes are drawn in a file of their own (blocks_hegseth): it puts them in SEVEN
+        __import__(f'blocks_{face}')
     own = next((s for n, s in {**B.SEVEN}.items() if s['face'] == face), None)
     if own is not None:                                                 # somebody the kit already has, their own body (The Patriot, Farage ...)
         s = dict(style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), **own)
