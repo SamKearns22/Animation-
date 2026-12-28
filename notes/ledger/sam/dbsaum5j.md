@@ -19,3 +19,14 @@ Is this a final?
 ### 2026-12-28T16:21:52
 A, Y
 
+### 2026-12-28T16:44:09
+1. Edges in new films: A straight and clean, like Christmas Preach, or B keep the ripple? (my pick: A)
+2. One fine outline for everything, as thin as Hegseth's press room? Y/N (my pick: Y)
+
+A
+Y
+
+What most concerns me is why the project began drawing in a house style we don't use.
+
+It was quickly fixed but I absolutely do not want to see that original style again
+
