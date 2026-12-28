@@ -13,4 +13,11 @@ Read notes/first-strike-parts.md first (rules for every part), then notes/first-
 The drone's sheet beside sam-4; a still of the yard beside sam-5 with the checklist ticked; the yard at three stages: asleep, half gone, gone.
 
 ## For the film
-(this chat fills it in)
+**The drone: DONE and on the main line (28 Dec), `source/drone.py`; every word is in the MAP at its top.**
+- `drone.draw(img, x, y, scale, side, bank, seed, t)`: x, y the dot its middle is at; scale dots to a metre there. It is 2.4 m across, so scale 400 fills the page and scale 4 is a speck.
+- Sides: `'behind'` (shot 1), `'right'` and `'left'` (shot 2, the way it flies), `'front'`, or any `(turn, up)`; `turn=` bends it along a path, `climb=` its nose up. `near=` metres from our eye for one that fills the picture.
+- `drone.many(img, items)` for a crowd, far to near: 400 in one drawing took 0.11 s. Its own rough line is on it, so it never crawls: do not put it through rustic.thing.
+- `drone.nose(...)` is where a laser starts, `drone.under(...)` the two dots under its wings where a missile starts.
+- `drone.bench(img, x, y, scale, seed, way, dark)`: the trestle bench with one in bits (the yard's shed; usable elsewhere).
+- Chosen here: the badge is a cream star on brick red (on blue it read as the American air force's); a propeller at the back, which the photos do not show but it could not fly without; one in four is grey, as in the photo.
+- Cannot do: break up. A hit one is the blast's job (source/blast.py).
