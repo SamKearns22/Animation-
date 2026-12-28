@@ -12,10 +12,12 @@ line 6 H: And we can confirm that those terrorists have been neutralised. | afte
 
 ## shot 1 (Miami across the water; the drones come in): to line 2 -0.1
 view: bay
+people: nobody
 
 ## shot 2 (sliding along the skyline; the city is levelled): to line 3 -0.7
 join: later
 view: air
+people: nobody
 
 ## shot 3 (the podium: here comes the aeroplane): to line 3 end +.45
 join: later
@@ -28,6 +30,7 @@ H looks: us
 ## shot 4 (Havana, night; asleep, then all the missiles there are): to line 6 -0.8
 join: later
 view: yard
+people: nobody
 
 ## shot 5 (the podium: all his toys at once): to end +1.3
 join: later
