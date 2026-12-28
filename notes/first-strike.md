@@ -5,7 +5,7 @@
 - **Rules that bite next:** 3 (each place beside its photos), 97 (his hair, one shape from the photos), 96 (acting that shows)
 - **Done:** beat sheet agreed 28 Dec, then his change (brief rows 22, 23). Five side chats opened on his word ("Proceed to open multiple chats to speed up the work"): who draws what is notes/first-strike-parts.md
 - **Also done:** acting notes (in the beats page), the plan (story/first_strike-plan.txt; it cannot be read until the places' views are in), the made sounds (source/first_strike_sound.py, measured, not yet heard by anyone)
-- **In so far:** the falling tower, blasts and swarm (28 Dec; looked at, good). His Y or changes to that clip are asked for in the practice chat, not here. Miami (looked at, excellent), and joined with the drones, lasers and missiles by source/first_strike_air.py (tried with made-up times at 1080; in motion and inside the film not yet: the plan cannot be read until `podium` and `yard` are in). Havana, the drone and the bus (looked at, excellent), its missiles hung on the end of line 4 in source/first_strike.py. Three stills sent to Sam 28 Dec: miami-drones, miami-attack, havana-yard (notes/first-strike-pics). Still drawing: Hegseth, press room
+- **In so far:** the falling tower, blasts and swarm (28 Dec; looked at, good). His Y or changes to that clip are asked for in the practice chat, not here. Miami (looked at, excellent), and joined with the drones, lasers and missiles by source/first_strike_air.py (tried with made-up times at 1080; in motion and inside the film not yet: the plan cannot be read until `podium` and `yard` are in). Havana, the drone and the bus (looked at, excellent), its missiles hung on the end of line 4 in source/first_strike.py. Three stills sent to Sam 28 Dec: miami-drones, miami-attack, havana-yard (notes/first-strike-pics). The press room and reporters, and Hegseth with his toys (`plays:`), all joined: the whole film runs from its plan (28 Dec), effects under his voice too (source/first_strike_sound.py bed). Asked of the Hegseth chat: his two joyful faces read sly and worried, make them a delighted little boy's. The microphone moved off his collar, the paper cup taken out (his resting arm cut it). Next: his faces in, then the cast picture and one picture a shot to Sam
 - **Next (this, the main chat):** as each part's message comes in, join it; then the cast sheet and the shot board to Sam, before any movement of the whole film (Opus, high)
 - **Needs Sam:** his six recordings, whenever he likes (asked 28 Dec)
 - **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
@@ -27,7 +27,21 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.25 x 0.12 m | no photo on file; put in by film_plan | drawn |
+| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.22 x 0.22 m | no photo on file; put in by film_plan | drawn |
+| the stage lights | set piece, drawn in places_pressroom.stage_lights | stage lights; 1x | photo references/first-strike/pressroom-ceiling-lights-wpsproav.jpg; put in by film_plan | drawn |
+| the oval sign | set piece, drawn in places_pressroom.pentagon_sign | pentagon sign; 1x | photo references/first-strike/sam-6-hegseth-podium-both-hands.jpg; put in by film_plan | drawn |
+| press flag, 3 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| the lectern | set piece, drawn in places_pressroom.press_lectern | press lectern; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| hill | set piece, drawn in places_havana.h_hill | havana hill; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| havana ship, 2 of them | set piece, drawn in places_havana.h_ship | havana ship; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| works | set piece, drawn in places_havana.h_works | havana works; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| havana hut, 2 of them | set piece, drawn in places_havana.h_hut | havana hut; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| fence | set piece, drawn in places_havana.h_fence | havana fence; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| crane | set piece, drawn in places_havana.h_crane | havana crane; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| bus | set piece, drawn in places_havana.h_bus | havana bus; 1x | photo references/first-strike/havana/bus-giron-side-below-windows.jpg; put in by film_plan | drawn |
+| quay | set piece, drawn in places_havana.h_quay | havana quay; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
+| launch | set piece, drawn in places_havana.h_launch | havana launch; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
@@ -66,8 +80,8 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 | sam-3-miami-from-above-sunset.jpg | from the air: the shore curving away up the frame, towers cream, orange-lit and glass, blue tennis courts, car parks, a sea-wall path, streets between; sky orange, pink and grey-blue, sea on the right |  |
 | sam-4-cuban-drone.jpg | cream one-piece flying wing: long thin swept wings, a blunt body with a dark pointed nose, open hatch in its back with wires, upright fins at the wing tips with a small round badge; a second, grey, behind; on a white foam block on a bench | Y, all of it (first-strike-havana-job.md) |
 | sam-5-havana-shipyard-night.jpg | seen across dark green water: a long pale quay wall, grey patrol ships with masts, one tall yellow jib crane on a green base left of the middle, blue-sided shed, two small white gabled sheds with worn lettering on the left, a dark hill and palms, dark smoke-grey sky | Y, all of it (first-strike-havana-job.md) |
-| sam-6-hegseth-podium-both-hands.jpg | front on, waist up: dark check suit, white shirt, navy tie with red and white stripes, a flag-striped pocket square, small lapel pin, dark watch and ring; swept-back dark hair greying at the sides, heavy low brows, square jaw, light stubble; blue lectern with a round eagle seal lettered DEPARTMENT OF WAR; oval sign behind, a pale five-sided building on black, THE PENTAGON; wood panel and grey-blue walls |  |
-| sam-7-hegseth-podium-pointing.jpg | from the reporters' seats: blue suit, dark tie, pointing; US flag and two blue and white eagle flags; dark curtains; backs of heads and raised hands along the bottom |  |
+| sam-6-hegseth-podium-both-hands.jpg | front on, waist up: dark check suit, white shirt, navy tie with red and white stripes, a flag-striped pocket square, small lapel pin, dark watch and ring; swept-back dark hair greying at the sides, heavy low brows, square jaw, light stubble; blue lectern with a round eagle seal lettered DEPARTMENT OF WAR; oval sign behind, a pale five-sided building on black, THE PENTAGON; wood panel and grey-blue walls | room, sign, lectern, seal, microphone: yes (him: his own chat) |
+| sam-7-hegseth-podium-pointing.jpg | from the reporters' seats: blue suit, dark tie, pointing; US flag and two blue and white eagle flags; dark curtains; backs of heads and raised hands along the bottom | flags, curtains, heads: yes; raised hands left out on Sam's word (him: his own chat) |
 
 ## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |

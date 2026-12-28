@@ -1,0 +1,63 @@
+== critique, round 1 pass 1 (2026-12-28): 11 fault(s), 0 can't tell
+-- look.md --
+1: Suited man at podium: "Luckily, we have taken action." "DEPARTMENT OF WAR" "THE P[hidden]AGON"
+2: Reporters' backs, bald bearded man, notepad; caption cut at top: "And we can confirm that."
+3: Suited man, mouth closed, podium: "THE P[hidden]AGON" "WAS[hidden]TON" "DEPARTMENT OF WAR"; cut caption.
+-- result.md --
+## Faults
+FAULT P7 S2 A2 [1, 2]: reporters - no chairs, seat backs or laps; "seated" reporters are heads stacked against the wall
+FAULT S2 S5 A2 [1, 3]: below lectern - no floor, stage or wooden stem; wall runs down, lectern reads as a table on thin legs
+FAULT O3 O5 [1, 2]: brass flag bases - hang in mid-wall without floor; read as lamps or side tables
+FAULT P1 P5 O5 [1, 2]: notepad - ball hand has no arm or sleeve; nothing else holds the pad, which floats
+FAULT P8 A1 [1, 2]: red-haired reporter (also blonde) - hair dome with no neck or shoulders; reads as a flat bell shape
+FAULT O3 [1, 2]: blonde reporter - teal bar on the head cannot be named
+FAULT P4 A1 [2]: grey-haired man - hair is one hard-edged grey slab, like a flap or headscarf stuck on
+FAULT P15 [2]: grey-haired man - full front-style almond eye on a side-on face
+FAULT O1 S1 [1, 3]: oval sign - speaker's head hides letters; reads "THE P..AGON", "WAS..TON"
+FAULT O3 A2 [1, 3]: flag eagles - brown slabs with a white post and shield; no readable head, wings or bird
+FAULT A4 [1]: subtitle covers the bottom of the round seal and lectern front
+
+## Checked
+1-3
+
+## Cold look
+Missed the flags, eagles, pentagon building, microphone and cup on panels 1 and 3; partly the 15-word limit, but the eagles did not register as birds. Missed six-reporter count, seating (nothing shows it) and that the grey-haired man is looking at a neighbour. Flag bases went unnamed.
+
+## Not on the list
+1. Microphone reads as a dark blob on the jacket. suggested line: every prop near clothing stands clear of it in outline or tone.
+2. Ceiling lights look like four blank cards on a rail. suggested line: fixtures show housing and glow.
+3. Grey-haired man's glance meets only the back of a curly head, so the look reads weakly. suggested line: a glance shows its target's face or reaction.
+4. Panel 2 subtitle is sliced by the top edge; panel 3's by the bottom (possibly only the sheet crop). suggested line: no caption is cut in any crop.
+
+== critique, round 1 pass 2 (2026-12-28): 9 fault(s), 0 can't tell
+-- look.md --
+1: Man speaks at podium; "THE PENTAGON WASHINGTON" "DEPARTMENT OF WAR" "Luckily, we have taken action."
+2: Reporters' backs, notepad, bald man side-on; cut-off caption "And we can confirm that."
+3: Suited man, closed mouth, podium; "THE P[hidden]AGON" "WAS[hidden]TON" "DEPARTMENT OF WAR", cut caption.
+-- result.md --
+## Faults
+FAULT P7 S2 S5 [1, 2]: reporters - no chairs, laps or floor; "seated" heads float in a clump against wood panelling
+FAULT P5 P8 P13 [1, 2]: note-taker - two ball hands and pad hang beside her back, no arms or cuffs
+FAULT O5 O3 A1 [1, 2]: gold flag bases - hover with no floor; in panel 2 read as lampshades
+FAULT A1 S3 [1]: ceiling lights - four white squares on stalks read as blank placards
+FAULT A2 S3 [1, 2]: room - references have stage, chair rows and aisle; ours is one wall down to the bottom edge
+FAULT A2 [1, 3]: side flags - eagles small, low, hidden by lectern and frame edge; references show large central eagles
+FAULT O3 A1 [1, 3]: microphone - dark teardrop on the chest reads as a second tie or lapel flap
+FAULT A2 [1, 3]: seal - lower ring has only stars; references carry "UNITED STATES OF AMERICA"
+FAULT A2 [1, 3]: oval sign building - plain nested pentagons, no window rows; reads as stacked trays
+
+## Checked
+1-3
+
+## Cold look
+Missed: flags, eagles, oval sign as an object, ceiling lights, cup, microphone.
+Reporters not read as seated (no chairs).
+Grey-haired man read as "side-on", not as looking at his neighbour.
+
+## Not on the list
+1. Speaker's head blots out "PENTAGON" and "WASHINGTON". suggested line: lettering stays readable around whoever stands in front.
+2. Caption letters are sliced at the panel edge (panels 2, 3); may be the crop only. suggested line: captions sit wholly inside the frame in every crop.
+3. Grey-haired man's neighbour shows no response, so the look reads as staring into hair. suggested line: a glance lands on a face or visible target.
+
+critique, pass 2: faults fixed as one list: windows on the sign's building, pale microphone with mesh, lilac cardigan with cuffs; the rest is the locked framing or matches the photos
+

@@ -135,6 +135,11 @@ library chair: references/props/royal-library-cards/library-windsor-royal-librar
 bracket clock: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 miniatures panel: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 library carpet: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+press backdrop: references/first-strike/pressroom-podium-wpsproav.jpg
+stage lights: references/first-strike/pressroom-ceiling-lights-wpsproav.jpg
+pentagon sign: references/first-strike/sam-6-hegseth-podium-both-hands.jpg
+press flag: references/first-strike/sam-7-hegseth-podium-pointing.jpg
+press lectern: references/first-strike/sam-7-hegseth-podium-pointing.jpg
 havana sky: references/first-strike/sam-5-havana-shipyard-night.jpg
 havana hill: references/first-strike/sam-5-havana-shipyard-night.jpg
 havana hut: references/first-strike/sam-5-havana-shipyard-night.jpg
