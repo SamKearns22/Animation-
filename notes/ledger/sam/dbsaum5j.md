@@ -13,3 +13,6 @@ The dialogue needs to kick in when the text appears in shot one. Currently it ha
 Can we improve the look of the plane in his hand? Make it an F16 toy?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-28T16:21:12
+Is this a final?
+
