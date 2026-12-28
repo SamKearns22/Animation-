@@ -30,3 +30,6 @@ What most concerns me is why the project began drawing in a house style we don't
 
 It was quickly fixed but I absolutely do not want to see that original style again
 
+### 2026-12-28T16:49:04
+I'd list this finished film as the one to copy for now as it is our latest
+
