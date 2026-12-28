@@ -334,6 +334,8 @@ class Actor:
                 return L.at(t)
         return {}, 0.
 
+    elbows = {}                                               # {'R': how far out to the side that reaching arm's elbow points, 0 straight down}; not named: the usual, well out
+
     def at(self, t, arms=None, reach=None, look=0., face=None, turn=0., nod=0., view='front', lean=0.):
         """The frame at t. arms: hands by name, as blocks_poses ('folded', {'R': 'chin'}); reach: {'R': (x, y, z, how far it has come 0 to 1)} a hand put at a place, metres from between the feet (x to
         the right of the picture, y up, z towards us); look: -1 to 1, where the eyes go; face: the feeling (blocks_body.FACE words); turn: the head round to the side, degrees (25 at most: further is another drawing)."""
@@ -361,7 +363,7 @@ class Actor:
             if w <= 0:
                 continue
             J = B.joints(self.who, f)
-            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd], -.6, -.2]))
+            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd], -.6, -.2]) if sd not in self.elbows else np.array([B.SG[sd] * self.elbows[sd], -1., -.1]))
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
             if f.get('arms') and sd in f['arms']:                       # sat, his hands lie in his lap by name: the one that reaches does not
                 f['arms'] = {q: v for q, v in f['arms'].items() if q != sd}

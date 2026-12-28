@@ -29,7 +29,7 @@ MOVES = {'aeroplane': 'dive', 'toys big': 'hit'}        # each move and the thin
 # ------------------------------------------------------------------------------------------------ the two toys
 def _put(G, sd, how, lift=0.):
     """Dots of the toy's own plane (x towards its nose, y up, metres) into the picture, the grip on the hand."""
-    a, w, q = math.radians(how.get('ang', 0.)), how.get('way', 1), how.get('big', 1.)
+    a, w, q = math.radians(how.get('ang', 0.)), how.get('way', 1), how.get('big', 1.) * SIZE
     X, Y = np.array([math.cos(a) * w, math.sin(a)]), np.array([-math.sin(a) * w, math.cos(a)])
     return lambda p: G['hand' + sd] + ((np.asarray(p, float) + [0, lift]) @ np.stack([X, Y])) * q
 
@@ -45,6 +45,7 @@ MISSILE = dict(                                           # every shape in metre
     body=[(-.104, -.026), (.078, -.029), (.078, .029), (-.104, .026)],
     nose=[(.076, -.030), (.076, -.030), (.104, -.026), (.127, -.012), (.134, 0), (.127, .012), (.104, .026), (.076, .030), (.076, .030)],
     band=[(.052, -.0287), (.066, -.029), (.066, .029), (.052, .0287)], fin=[(-.112, -.007), (-.056, -.004), (-.056, .004), (-.112, .007)])
+SIZE = .68                                               # both toys, beside the shapes' own metres: 17 cm and 15 cm long (Sam, 28 Dec: "everything should be normal and logical, proportioned"; at 1 the missile was longer than his head is wide)
 _K = .60                                                  # the drone is seen from a little above: its wings are drawn that much of their length
 DRONE = dict(
     wing=[(.052, .010), (-.052, .150 * _K), (-.088, .150 * _K), (-.050, .010)], tip=[(-.050, 0), (-.094, 0), (-.100, .044), (-.072, .044)],
@@ -101,43 +102,43 @@ SWOOP = 1.5                                                # seconds from the to
 def _swoop(u):
     f = 2 * math.pi * u / SWOOP
     near = (1 - math.cos(f)) / 2                          # nearest to us at the bottom of the scoop
-    return _one(-.45 + .115 * math.sin(f - .55), 1.615 + .165 * math.cos(f), -36 * math.sin(f), 1.02 + .24 * near, .16 + .16 * near)
+    return _one(-.37 + .085 * math.sin(f - .55), 1.500 + .105 * math.cos(f), -28 * math.sin(f), 1.0 + .07 * near, .20 + .10 * near)
 
 
 def aeroplane(u, beat=None):
-    up, low = _one(-.50, 1.80, 24, 1.0, .14), _one(-.27, 1.375, -52, 1.42, .36)
+    up, low = _one(-.40, 1.630, 18, 1.0, .18), _one(-.25, 1.340, -40, 1.12, .32)
     m = _swoop(u)
     if beat is not None and u > beat - .34:               # drawn back and up before it, then down and at us
         m = mix(_swoop(min(u, beat)), up, ease((u - beat + .34) / .30)) if u <= beat else mix(up, low, ease((u - beat) / .36) ** .8)
     x, y = m['p'][:2]
     late = beat is not None and u > beat
-    return dict(hands={'R': m['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3))}, eyes=_eyes(x + .04, y), nod=float(-(y - 1.62) * 26.), turn=float(np.clip(x * 24, -13, 13)),
-                lean=2. + 6. * float(np.clip((m['big'] - 1.) / .3, 0, 1.2)), bounce=.0, shrug=.012 if not late else .022)
+    return dict(hands={'R': m['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3))}, eyes=_eyes(x + .04, y), nod=float(-(y - 1.50) * 22.), turn=float(np.clip(x * 24, -13, 13)),
+                lean=2. + 6. * float(np.clip((m['big'] - 1.) / .12, 0, 1.)), bounce=.0, shrug=.012 if not late else .022)
 
 
 def _eyes(x, y):
     """The eyes on a thing at x, y (metres): they lead, the head goes a third of the way."""
-    return float(np.clip(x / .50, -1, 1)) * .85, float(np.clip((y - 1.70) / .32, -1, 1)) * .75
+    return float(np.clip(x / .50, -1, 1)) * .85, float(np.clip((y - 1.66) / .32, -1, 1)) * .75
 
 
-LOOP, LAG = .84, 1.05                                      # seconds a loop takes; how far behind the drone the missile is (radians)
+LOOP, LAG = 1.0, 1.05                                      # seconds a loop takes; how far behind the drone the missile is (radians)
 HOP = .42                                                  # seconds between two bounces
 
 
 def _loops(u):
     f = 2 * math.pi * u / LOOP
-    sway = .045 * math.sin(2 * math.pi * u / 2.3)          # the whole chase drifts from side to side: no two loops the same
+    sway = .025 * math.sin(2 * math.pi * u / 2.3)          # the whole chase drifts from side to side: no two loops the same
     g = f - LAG
-    d = _one(.415 + sway * .6 + .085 * math.cos(f), 1.60 + .135 * math.sin(f), 40 * math.cos(f), 1.04, .22)
-    m = _one(-.405 + sway + .105 * math.cos(g), 1.56 + .150 * math.sin(g), 46 * math.cos(g), 1.06, .22)
+    d = _one(.350 + sway * .6 + .060 * math.cos(f), 1.500 + .085 * math.sin(f), 30 * math.cos(f), 1.0, .24)
+    m = _one(-.345 + sway + .070 * math.cos(g), 1.475 + .095 * math.sin(g), 34 * math.cos(g), 1.0, .24)
     return m, d
 
 
 def toys_big(u, beat=None):
     m, d = _loops(u)
     t = 1e9 if beat is None else u - beat
-    wind = (_one(-.44, 1.42, -8, 1.06), _one(.38, 1.40, 8, 1.06))                          # the last look before it strikes
-    hit = (_one(.105, 1.252, 4, 1.14, .30), _one(.340, 1.270, 6, 1.10, .26))                # nose on tail, in front of his tie
+    wind = (_one(-.36, 1.400, -8, 1.0, .24), _one(.34, 1.390, 8, 1.0, .24))                          # the last look before it strikes
+    hit = (_one(.040, 1.270, 4, 1.0, .30), _one(.205, 1.285, 6, 1.0, .28))                # nose on tail, in front of his tie
     if beat is not None and t > -.62:
         b = min(u, beat - .24)
         m0, d0 = _loops(b)
@@ -148,9 +149,9 @@ def toys_big(u, beat=None):
         else:                                              # knocked up and over, still in his fist; the missile springs back
             q = 1 - math.exp(-t * 9)
             ring = math.exp(-t * 3.2) * math.sin(t * 17)
-            m = mix(hit[0], _one(-.38, 1.44, 8, 1.04), q)
-            d = mix(hit[1], _one(.43, 1.66, -196, 1.04), q)
-            m['p'][1] += .030 * ring; d['p'][1] += .050 * ring; d['ang'] += 34 * ring
+            m = mix(hit[0], _one(-.33, 1.420, 8, 1.0, .24), q)
+            d = mix(hit[1], _one(.36, 1.530, -64, 1.0, .24), q)
+            m['p'][1] += .018 * ring; d['p'][1] += .030 * ring; d['ang'] += 20 * ring
     still = 0. if beat is None else ease((t - .55) / .45)                                    # the bouncing dies down into breath
     hop = abs(math.sin(math.pi * u / HOP))
     big = 1.6 * math.exp(-t * 2.6) if 0 < t < 9 else 1.
@@ -158,8 +159,8 @@ def toys_big(u, beat=None):
     at = (m['p'] * .35 + d['p'] * .65) if t < 0 or t > 1e8 else d['p'] * (1 - still) + np.array([.0, 1.70, 0]) * still      # his eyes: on the chase, on the hit, then up at us
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': dict(kind='toymissile', ang=round(float(m['ang']), 1), big=round(float(m['big']), 3)),
                                                       'L': dict(kind='toydrone', ang=round(float(d['ang']), 1), big=round(float(d['big']), 3), spin=round(u * 40 % 6.28, 2) if still < 1 else 0.)},
-                eyes=_eyes(at[0], at[1]), nod=float(-(at[1] - 1.64) * 24.) - 3. * hop * (1 - still), turn=float(np.clip(at[0] * 26, -12, 12)), lean=2.,
-                bounce=.042 * hop * (1 - still) * big + .004 * breath * still, shrug=.030 * (1 - still) + (.014 + .012 * breath) * still)
+                eyes=_eyes(at[0], at[1]), nod=float(-(at[1] - 1.52) * 20.) - 1.5 * hop * (1 - still), turn=float(np.clip(at[0] * 26, -12, 12)), lean=2.,
+                bounce=.022 * hop * (1 - still) * big + .004 * breath * still, shrug=.014 * (1 - still) + (.008 + .008 * breath) * still)
 
 
 def flight(name, u, beat=None):
