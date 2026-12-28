@@ -15,3 +15,6 @@ I like 4 too.
 
 Would you change anything that makes it more representative of our project
 
+### 2026-12-28T17:59:14
+4a. Size for our socials
+
