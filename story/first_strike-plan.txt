@@ -2,7 +2,6 @@
 # H is Pete Hegseth. Lines 1, 2, 4 and 5 are his voice over pictures (`off`). The drones, missiles, blasts, falling towers, the toys' flying and the reporters come from the film's extra() and the parts' own modules.
 # Sam's own recordings (28 Dec) are in: source/audio/first-strike-1 to -7.m4a, cut from his files first-strike-sam-*.m4a; everything below hangs on his words, never on seconds. The finished film plays 1.2 times as fast (our standard).
 
-hook: HEGSETH SAVES AMERICA | y 1120
 line 1 H: The United States was seconds away from a Cuban drone attack | at 1.8, takes 3.7, off
 line 2 H: that would have levelled the entire east coast. This was the most dangerous moment in our nation's history. | after .35, takes 6.3, off
 line 3 H: Luckily, we have taken action. | after 2.7, takes 2.0
