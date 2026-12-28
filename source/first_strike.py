@@ -29,6 +29,9 @@ film_plan.film(globals(), 'first_strike')
 
 import first_strike_air          # noqa: E402
 import places_havana             # noqa: E402
+import rustic                    # noqa: E402
+
+rustic.PRESS[0] = .2              # fine lines, as in the earlier press film (Sam, 28 Dec: "a much more understated look")
 
 first_strike_air.begin(FROM_PLAN)            # noqa: F821  (shots 1 and 2: the drones, their fire and the city's fall, hung on the plan's words)
 _YARD = FROM_PLAN.D['shots'][3]              # noqa: F821

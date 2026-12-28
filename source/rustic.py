@@ -21,6 +21,7 @@ import numpy as np
 from scipy import ndimage as nd
 
 ON = [True]
+PRESS = [1.]                  # how hard the pen presses (its thick places): 1 the house's; less for a film whose lines must stay fine (First Strike: "a much more understated look", Sam, 28 Dec)
 CALM, FLOOR = .84, .72        # lids come down to this much of how they were, but never past where they show this share of the iris; eyes already that low are left alone (the King's: "become too closed?", Sam, 26 Dec)
 SNIP = .27, .036              # the head's scissor snips: how long, how far out (100 head units)
 SIZES = 500., 2000.           # dots to a metre: people drawn smaller than the first have a smaller wobble to match (a far head keeps its features), bigger than the second a bigger one
@@ -63,7 +64,7 @@ def field(u, v, cut, r=1., size=1.):
         dx = dx + s * (cut * noise(0, a, b, 40) + .7 * noise(1, a, b, 5.3))
         dy = dy + s * (cut * noise(2, a, b, 40) + .7 * noise(3, a, b, 5.3))
         pen = pen + w * np.clip(.5 + .5 * noise(4, a, b, 9.3), 0, 1)
-    return (dx, dy), pen
+    return (dx, dy), pen * PRESS[0]
 
 
 # ------------------------------------------------------------------------------------------------ the head

@@ -15,9 +15,10 @@ import math
 import random
 
 from body import INK
-from places_furniture import DT, LW, Fr, _words, lt, piece
+from places_furniture import Fr, _words, lt, piece
 from setparts import dk, mix
 
+LW, DT = 1.1, .75             # finer than the house's 1.6 and 1.1: this room is a quiet background (Sam, 28 Dec: "understated")
 GOLD, NAVY, RED, CREAM = (206, 164, 74), (38, 46, 92), (178, 48, 52), (236, 232, 222)
 
 
@@ -163,18 +164,19 @@ def stage_lights(p, img, cam, a, t):
 
 
 # ------------------------------------------------------------------------------------------------ the sign
-@piece('pentagon sign', (1.44, .06, 1.02), {}, {}, wall=True)
+@piece('pentagon sign', (1.20, .06, .85), {}, {}, wall=True)
 def pentagon_sign(p, img, cam, a, t):
     F = Fr(a, p)
     A, B, zc, v = F.w / 2, F.h / 2, F.h / 2, -F.d / 2
     dark, rim, pale, line = (44, 46, 56), (232, 231, 226), (186, 206, 206), (92, 116, 124)
-    at = lambda s, q: (s, v, zc + q)                                                  # noqa: E731
-    F.oval(at, 0, 0, A, B, rim, LW, n=60)
-    F.oval(at, 0, 0, A - .055, B - .055, dark, DT, n=60)
+    k = A / .72                                                                       # everything on it grows and shrinks with it
+    at = lambda s, q: (s * k, v, zc + q * k)                                          # noqa: E731
+    F.oval(at, 0, 0, .72, B / k, rim, LW, n=60)
+    F.oval(at, 0, 0, .672, B / k - .048, dark, DT, n=60)
     # the building: a flat five-sided roof seen from above and in front, its near walls below it
     cz, sq = .185, .40                                                                # the roof's middle; how flat we see it
     ang = [math.radians(90 + 72 * i) for i in range(5)]                                 # a corner at the far side, a flat wall towards us
-    five = lambda k, dz=0.: [(k * math.cos(g) * 1.0, cz + k * math.sin(g) * sq + dz) for g in ang]      # noqa: E731
+    five = lambda e, dz=0.: [(e * math.cos(g) * 1.0, cz + e * math.sin(g) * sq + dz) for g in ang]      # noqa: E731
     R, tall = .50, .090
     o, lo = five(R), five(R, -tall)
     put = lambda P, c, lw=DT, ln=INK: F.poly([at(*q) for q in P], c, ln, lw)           # noqa: E731
@@ -188,8 +190,8 @@ def pentagon_sign(p, img, cam, a, t):
                 put([e(f0, z), e(f0 + .46 / n, z), e(f0 + .46 / n, z + .20), e(f0, z + .20)], line, 0, None)
     put([(-.062, o[2][1] + .004), (.062, o[2][1] + .004), (.055, lo[2][1] - .006), (-.055, lo[2][1] - .006)], lt(pale, .6))      # the door block
     put(o, pale)
-    for k in (.40, .305, .21):                                                      # its rings
-        put(five(k), dk(pale, .84) if k in (.40, .21) else pale, DT, line)
+    for e in (.40, .305, .21):                                                      # its rings
+        put(five(e), dk(pale, .84) if e in (.40, .21) else pale, DT, line)
     put(five(.115), (150, 172, 150), DT, line)                                        # the green middle
     for g in ang:                                                                     # the five corridors
         F.line([at(.10 * math.cos(g), cz + .10 * math.sin(g) * sq), at(R * math.cos(g), cz + R * math.sin(g) * sq)], lt(pale, .45), LW)
@@ -374,14 +376,14 @@ def _seal(F, img, u, v, z, R):
         F.poly([at(*c) for c in _star(R * .828 * math.cos(g), R * .828 * math.sin(g), R * .062, math.pi / 2 - g + math.pi)], GOLD, None)
 
 
-@piece('press lectern', (1.02, .36, 1.15), {'mic': 'n', 'seal': 'n'}, {'mic': -.05, 'seal': .165})
+@piece('press lectern', (.80, .32, 1.15), {'mic': 'n', 'seal': 'n'}, {'mic': -.05, 'seal': .125})
 def press_lectern(p, img, cam, a, t):
     """The lectern: a wide shallow dark blue desk top with rounded ends on a solid wood body, the seal on its front, one thin microphone."""
     F = Fr(a, p)
     c = a['colour'] or (40, 50, 98)
     w, d, h = F.w / 2, F.d / 2, F.h
-    lip, deep = h - .035, .205                                                         # the front edge sits a little lower; how deep the front band is
-    body = .39
+    lip, deep = h - .03, .185                                                         # the front edge sits a little lower; how deep the front band is
+    body = .30
     wood, foot = (168, 104, 66), .05                                                    # a wood body that widens to the floor, dark blue posts at its corners and middle (wide enough to hide him)
     q = lambda k, z: (k * (body + foot * (1 - z / lip)), -d + .04, z)                  # noqa: E731
     F.poly([q(-1, 0), q(1, 0), q(1, lip - .1), q(-1, lip - .1)], wood, INK, LW)
@@ -397,8 +399,8 @@ def press_lectern(p, img, cam, a, t):
     F.poly([(u, -d, lip + bow(u)) for u in us] + [(u, -d, lip + bow(u) - .020) for u in reversed(us)], (164, 176, 206), INK, DT)      # its light edge
     m = float(a['mic'])                                                               # the microphone, bent over towards him
     P = _curve([(m, h - .01), (m + .004, h + .09), (m - .004, h + .18), (m - .022, h + .235)], 8, closed=False)
-    F.line([(x, d - .1, z) for x, z in P], INK, 7.)
-    F.line([(x, d - .1, z) for x, z in P], (150, 152, 160), 3.4)
+    F.line([(x, d - .1, z) for x, z in P], INK, 4.6)
+    F.line([(x, d - .1, z) for x, z in P], (150, 152, 160), 2.2)
     F.drum(m, d - .1, h - .01, h + .015, .022, .018, (60, 62, 70))
     tip = [(m - .008, h + .215), (m - .034, h + .230), (m - .058, h + .292), (m - .046, h + .312), (m - .024, h + .312), (m - .012, h + .29)]
     F.poly([(x, d - .1, z) for x, z in _curve(tip, 4)], (150, 152, 160), INK, LW)

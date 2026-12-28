@@ -26,7 +26,7 @@ UP, HORIZON, LENS = 1.6, 772., 2880.              # the view `podium`
 BACK, FRONT = 3.25, 2.75                          # how far off the two rows sit
 TOP, SS = 1440, 3                                 # the strip of the page they are on; how many times too big it is drawn
 LILAC = (146, 122, 160)                           # the note-taker's cardigan
-PEN = 3.6                                         # an outline, dots of the finished page (as thick as the man's at the lectern)
+PEN = 2.3                                         # an outline, dots of the finished page (as thick as the man's at the lectern)
 
 
 class Strip:
