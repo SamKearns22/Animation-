@@ -4,13 +4,13 @@ a house style we don't use"; notes/house-line-job.md). It runs by itself: film_p
 
   widths(img) ............ how thick each pen line on a finished picture is, across the line, in dots of a 1080 page
   thick(img) ............. the middle one of them (the captions' heavy outline left out)
-  beside(pics, out) ...... the new pictures, then Press Secretary, Milburn and Christmas Preach, all as frames of the same width, each with its line's thickness under it; under them a square of each at full size
+  beside(pics, out) ...... the new pictures, then our finished films (First Strike first: the one to copy, Sam, 28 Dec), all as frames of the same width, each with its line's thickness under it; under them a square of each at full size
   tell(pics, out) ........ beside(), and one plain line said: the same as ours, or `LOOK: ... thicker than our films`
   same_size(pic) ......... a picture as a 1080 page
 
     python3 source/linetest.py beside OUT.jpg PIC [PIC ...]
     python3 source/linetest.py measure PIC [PIC ...]
-Our three frames: source/data/house. How thick a line is drawn is houseline.py's; nothing is chosen here.
+Our frames: source/data/house; when a later film becomes the one to copy, its frame goes first there and in OURS. How thick a line is drawn is houseline.py's; nothing is chosen here.
 """
 import os
 import sys
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-OURS = [(n, os.path.join(HERE, 'data', 'house', f)) for n, f in (('Press Secretary', 'press-secretary.jpg'), ('Milburn', 'milburn.jpg'), ('Christmas Preach', 'christmas-preach.jpg'))]
+OURS = [(n, os.path.join(HERE, 'data', 'house', f)) for n, f in (('First Strike', 'first-strike.jpg'), ('Press Secretary', 'press-secretary.jpg'), ('Milburn', 'milburn.jpg'), ('Christmas Preach', 'christmas-preach.jpg'))]
 AT = {'Milburn': (350, 850)}    # where its full-size square is taken: a face
 MOST = 2.1                      # our own films' middle line is 1.4 to 1.9 dots by this measure, First Strike's first morning 2.4 to 3.3 (28 Dec)
 

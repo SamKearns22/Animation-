@@ -141,7 +141,7 @@ def stroke(arr, q, w, rnd, col=INK, shut=True):
 def cut(q, rnd, by):
     """Corners and long edges cut by hand: every long edge has one or two shallow snips."""
     if rustic.fine():
-        return np.asarray(q)                # straight edges
+        return np.asarray(q)                # settings and props are straight (Sam, 28 Dec)
     out = []
     n = len(q)
     for i in range(n):

@@ -108,7 +108,7 @@ def arm(S, G, sd, path, rr, m):
     how = (G['J']['F'].get('held') or {}).get(sd)                                                # the hand, and what it holds, in front of its own cuff
     S.shape(S.disc(G['hand' + sd], r), B.face_of(G['s']).P['col']['skin'])
     if how and sd not in G.get('laid', ()):
-        FL.HELD[how['kind']](S, G, sd, how)
+        FL.hold(S, G, sd, how)
 
 
 W.DESIGN['hegseth'] = suit

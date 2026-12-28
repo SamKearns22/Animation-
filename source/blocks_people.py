@@ -465,7 +465,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             first(S, G)
         if follow:
             S.follow()
-        if rustic.rough() and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
+        if rustic.ON[0] and (shadow or first) and not clear:            # a chair and a shadow are the set's: they take its line, not theirs
             before = S.im.copy()
             FL.person(S, G)
             theirs.append(cv2.resize(rustic._changed(S.im, before), (w, h), interpolation=cv2.INTER_AREA))
@@ -512,7 +512,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         return G
     under[..., :3] = np.where(a[..., None] > 0, c, under[..., :3])
     img.paste(Image.fromarray(under).crop(trim).convert(img.mode), bx[:2])
-    if rustic.rough():
+    if rustic.ON[0]:
         rustic.mine(img, bx, (own if own is not None else a)[trim[1]:trim[3], trim[0]:trim[2]] * (a[trim[1]:trim[3], trim[0]:trim[2]] > 0) > 0)
     return G
 

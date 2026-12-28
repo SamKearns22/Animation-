@@ -8,7 +8,7 @@ read here, joined, and given to film_engine; nothing is joined by hand. The film
     python3 source/NAME.py cast | stills | check | final  as every film (main())
 
 THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by ' | ')
-    look: smooth | rough                              never in a new film: it has the house look by itself (straight, clean, fine: rustic.py, houseline.py). Only the films in rustic.KEPT keep the look they were passed with
+    look: smooth | rough                              never in a new film: it has the house look by itself (rustic.py, houseline.py). Only the films in rustic.KEPT keep the look they were passed with
     pace: 1.1                                         how many times faster than it is drawn the finished film plays (finish.py; voices keep their pitch). Left out: our standard, 1.2 (subtitles.SPEED; Sam, 27 Dec). Any other speed only for a film Sam has HEARD at it with his own voice: 1.43, picked on a silent copy, "loses the character"
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
@@ -1620,8 +1620,8 @@ class Film:
             fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: rustic.whole(im, lambda im: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view'])))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
             actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
-        rustic.page(img)
-        if rustic.rough():
+        if rustic.ON[0]:
+            rustic.page(img)
             import setparts
             letters, setparts.LETTERS[0] = setparts.LETTERS[0], []
             rustic.REF.clear()
@@ -1634,7 +1634,7 @@ class Film:
         actors = [a for a in actors if not any(a is q for q in past)]
         with cover.nearest(img):                                                             # whatever is nearer the lens shows, dot by dot (clipping job, 24 Dec)
             PL.paint_with(img, sets, st['view'], cam, t, actors, layers=('back', 'mid', 'front'), beyond=[a[1] for a in sorted(past, key=lambda a: -a[0])] or None, feed=crowd and dict(crowd=crowd))
-        if rustic.rough():
+        if rustic.ON[0]:
             found, setparts.LETTERS[0] = setparts.LETTERS[0], letters
             if letters is not None:
                 letters += found
@@ -1685,7 +1685,7 @@ class Film:
     def key(self, t, extra=()):
         """A fingerprint of everything that is on the drawing at t."""
         st = self.state(t)
-        return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rustic.rough() else [['straight', houseline.LW, houseline.DT]] if rustic.fine() else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
+        return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rustic.ON[0] else []), *([['house', houseline.LW, houseline.DT]] if rustic.fine() else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
                            *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
 
@@ -1872,7 +1872,7 @@ def film(g, name):
     F = Film(name)
     look = rustic.look_of(name)
     if F.D['look'] and F.D['look'] != look:
-        print(f'DONE FOR YOU: `look: {F.D["look"]}` is only for films Sam passed in it before 28 Dec (rustic.KEPT): this one has the house look, straight, clean and fine')
+        print(f'DONE FOR YOU: `look: {F.D["look"]}` is only for films Sam passed in it before 28 Dec (rustic.KEPT): this one has the house look')
     F.D['look'] = look
     rustic.wear(look)
     one = lru_cache(4)(lambda t: F.state(t))
@@ -2048,7 +2048,7 @@ def listed(g):
 
 
 def beside_ours(g, out, times=()):
-    """The film's first pictures (its people on a plain wall at the podium's size when it is the cast sheet; else its own pictures) beside Press Secretary, Milburn and Christmas Preach, in the finished look:
+    """The film's first pictures (its people on a plain wall at the podium's size when it is the cast sheet; else its own pictures) beside our finished films (First Strike first), in the finished look:
     OUT-beside-our-films.jpg. Every time, by itself: whoever draws sees a drift before Sam does (linetest.py; Sam, 28 Dec). A film of rustic.KEPT has a look of its own and is not set beside them."""
     if not rustic.fine():
         return

@@ -279,7 +279,7 @@ SMOOTH_FILMS = ('dumbsday',)       # drawn without a plan and passed before the 
 def _worn(base):
     """The look a kept drawing was made with: the last word of its stamp."""
     w = open(base + '.code').read().rsplit(' ', 1)[-1]
-    return w if w in ('rough', 'straight') else 'smooth'
+    return w if w in ('rough', 'house') else 'smooth'
 
 
 def _frame_once(args):
@@ -383,7 +383,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     import rustic
     wears = main.FROM_PLAN.D.get('look') if hasattr(main, 'FROM_PLAN') else 'smooth' if str(name).startswith(SMOOTH_FILMS) else rustic.look_of(name)
     rough = wears != 'smooth'                       # the paper look; its edge: wears
-    print('look: ' + {'straight': 'the house look (straight, clean, fine line on paper)', 'rough': 'the rough edge of 26 Dec (a film Sam passed in it)', 'smooth': 'the old clean line'}[wears], flush=True)
+    print('look: ' + {'house': 'the house look (one fine even line, people ripple gently, settings and props straight, on paper)', 'rough': 'the rough edge of 26 Dec (a film Sam passed in it)', 'smooth': 'the old clean line'}[wears], flush=True)
     film = one_copy(main)                         # Vetoed lessons fix 3: `import FILM` mid-frame finds this copy
     held = os.path.splitext(out)[0] + '.held.mp4'  # chat 30 (Sam's Y, 15 Nov): a stopped render's video, kept aside
     for f in (out, held):                         # rule 66 (Sam, 3 Nov): never an old file standing in for a new render:

@@ -109,7 +109,7 @@ def rough(q, key, ppm, amp=1.9, shut=True):
     """An outline cut by hand: each edge in a few straight snips, nudged, always the same for the same thing (it goes along with it when the camera slides)."""
     q = np.asarray(q, float)
     if rustic.fine():
-        return q                                                # straight edges (Sam, 28 Dec)
+        return q                                                # settings are straight (Sam, 28 Dec)
     out, n = [], len(q)
     for i in range(n if shut else n - 1):
         a, b = q[i], q[(i + 1) % n]

@@ -1,7 +1,8 @@
 """MAP  rustic: the paper look, built in: the paper's colours, shadows and grain, pencil in the hair, calmer eyes (Sam, 26 Dec). Every new film, clip and picture has it with nothing to write.
-The edge is STRAIGHT, CLEAN AND FINE (Sam, 28 Dec; notes/house-line-job.md). The ripple, the snips and the swelling pen below are off: only the films in KEPT, drawn before that day, still have them, and no plan word turns them on.
+The edge: ONE FINE, EVEN PEN; PEOPLE AND OTHER CHARACTERS RIPPLE GENTLY, SETTINGS AND PROPS ARE STRAIGHT (Sam, 28 Dec; notes/house-line-job.md). The thick swelling pen of 26 Dec is off: only the films in KEPT, drawn before that day, still have it, and no plan word turns it on.
 
-  EDGE, KEPT, look_of, wear, rough, fine .. which line this film has; how thick it is: houseline.py
+  EDGE, KEPT, look_of, wear, fine .. which line this film has; how thick it is: houseline.py
+  straight(S, draw) ....................... a thing in somebody's hand stays straight while they ripple (blocks_flat.hold does it)
 
   ON[0] .................. the one setting. film_plan.film sets it from the plan; read it when drawing, never when a file is loaded
   noise, field, levels ... the wobble: a fixed lattice of numbers read in a thing's OWN place and size, so an edge never crawls: levels() is for something that grows or shrinks (a zoom, a walk to us)
@@ -10,7 +11,7 @@ The edge is STRAIGHT, CLEAN AND FINE (Sam, 28 Dec; notes/house-line-job.md). The
   pencil(P) .............. pencil lines in the hair, more strands of the trace (blocks_face.Draw, blocks_side.Draw)
   calm(...) .............. lids a little lower, never past a floor; the iris a little smaller (blocks_face.Draw.eye, blocks_side.Draw._eye)
   person(S, G, bare) ..... everything one person painted on a sheet: wobble and uneven pen in the place of the head, the body and each half limb (blocks_flat.person)
-  thing(S, bare, at, turn) the same for an animal, a car, anything else that moves (a film's own extra calls it)
+  thing(S, bare, at, turn) the same for an animal or a creature, never a prop (a film's own extra calls it)
   page, mine, whole, line  the set's own rough line, laid once when the whole picture is painted (film_plan.Film.paint); people have theirs already and are left out of it
   LOOK, colour ........... duller, warmer colours; a longer shadow, more grain (house_look.apply)
 
@@ -23,27 +24,24 @@ import numpy as np
 from scipy import ndimage as nd
 
 ON = [True]
-EDGE = ['straight']           # 'straight': clean straight edges and one even pen (houseline.py), for every new film, clip and picture (Sam, 28 Dec: "A straight and clean, like Christmas Preach"). 'rough': the ripple, the
-#                               scissor snips and the swelling pen of 26 Dec, OUT ("I absolutely do not want to see that original style again"): only for a film in KEPT
+EDGE = ['house']              # 'house': an even pen (houseline.py), a gentle ripple on people and other characters, every setting and prop straight: every new film, clip and picture (Sam, 28 Dec, his last word:
+#                               "props/settings get straight lines but humans and other characters get the ripple").
+#                               'rough': the thick, swelling pen of 26 Dec, OUT ("I absolutely do not want to see that original style again"): only for a film in KEPT
 KEPT = {'first-strike': 'rough', 'commons': 'rough', 'christmas-preach': 'rough', 'rough-look': 'rough', 'patriots-2-new': 'smooth'}      # films drawn, and seen by Sam, before 28 Dec: they come out as they were. Nothing is added here
 
 
 def look_of(name):
-    """'straight', 'rough' or 'smooth' (the old clean line, without the paper look's colours, eyes and pencil): what this film is drawn with."""
-    return KEPT.get(str(name).replace('_', '-'), 'straight')
+    """'house', 'rough' or 'smooth' (the old clean line, without the paper look's colours, eyes and pencil): what this film is drawn with."""
+    return KEPT.get(str(name).replace('_', '-'), 'house')
 
 
 def wear(look):
     """From here on everything is drawn with this look."""
-    ON[0], EDGE[0] = look != 'smooth', 'rough' if look == 'rough' else 'straight'
-
-
-def rough():
-    return ON[0] and EDGE[0] == 'rough'
+    ON[0], EDGE[0] = look != 'smooth', 'rough' if look == 'rough' else 'house'
 
 
 def fine():
-    """The house line: straight, even, one width (houseline.LW)."""
+    """The house line: one even width (houseline.LW), a gentle ripple on characters, settings and props straight."""
     return ON[0] and EDGE[0] != 'rough'
 
 
@@ -90,7 +88,7 @@ def field(u, v, cut, r=1., size=1.):
         dx = dx + s * (cut * noise(0, a, b, 40) + .7 * noise(1, a, b, 5.3))
         dy = dy + s * (cut * noise(2, a, b, 40) + .7 * noise(3, a, b, 5.3))
         pen = pen + w * np.clip(.5 + .5 * noise(4, a, b, 9.3), 0, 1)
-    return (dx, dy), pen * PRESS[0]
+    return (dx, dy), pen * (0. if fine() else PRESS[0])          # the house pen is even: no line swells
 
 
 # ------------------------------------------------------------------------------------------------ the head
@@ -99,8 +97,7 @@ def snip(D):
     import blocks_face as BF
     h, w = D.N.shape
     r, P0 = BF.RES, BF.PIVOT
-    if rough():
-        _snips(D, h, w, r, P0)
+    _snips(D, h, w, r, P0)
     n = (D.N == BF.NECK).astype(np.uint8)                              # a sliver of neck beside the jaw is jaw: its own line ran beside the jaw's, in specks, when a head shook
     if n.any():
         thin = n & ~cv2.morphologyEx(n, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(4 * r)) + 1,) * 2))
@@ -117,8 +114,6 @@ def _snips(D, h, w, r, P0):
 
 def cut(q, k=1.):
     """An outline in head units (z ahead, y down) with the same snips; a point two outlines share goes the same way in both."""
-    if not rough():
-        return q
     q = np.asarray(q, float)
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
     t = np.union1d(L, np.arange(0, L[-1], 4.))
@@ -220,8 +215,6 @@ def person(S, G, bare, painted=None):
     """Everything this person painted on the sheet S (bare: the sheet before them), its edges and lines made rough in the place of the part each belongs to.
     painted: the dots they really painted (255), when their own colour is already on the sheet: blocks_flat.person."""
     RAN[0] += 1
-    if not rough():
-        return
     ss, page = S.ss, getattr(S, 'page', PAGE[0])
     px, step = 1. / (ss * page), max(1, int(round(page)))                 # a finished dot; and the wobble is worked out at every second one
     mask = _changed(S.im, bare) if painted is None else painted
@@ -280,13 +273,13 @@ def person(S, G, bare, painted=None):
     def big(a):
         a = cv2.resize(cv2.GaussianBlur(a, (0, 0), .9), (W * q, H * q), interpolation=cv2.INTER_LINEAR)
         return cv2.copyMakeBorder(a, 0, max(0, th - H * q), 0, max(0, tw - W * q), cv2.BORDER_REPLICATE)[:th, :tw]
-    _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px)
+    _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px, getattr(S, 'hard', None))
 
 
 def thing(S, bare, at, turn=0., cut=3., ref=None):
-    """An animal, a car, anything that moves and is no person: everything painted on S since `bare`, made rough in its own place, so its edges go with it and never crawl. at: a point of it, metres;
+    """A CHARACTER that is no person drawn by the kit (an animal, a creature, somebody drawn by a file of their own). Never a car or any other prop: those are straight, and need nothing. Everything painted on S since `bare`, made rough in its own place, so its edges go with it and never crawl. at: a point of it, metres;
     turn: how far it leans, degrees, anticlockwise; ref: dots to a metre its wobble is made for (its size at the middle of the shot), if it grows or shrinks."""
-    if not rough():
+    if not ON[0]:
         return
     RAN[0] += 1
     mask = _changed(S.im, bare)
@@ -308,10 +301,28 @@ def thing(S, bare, at, turn=0., cut=3., ref=None):
     _lay(S.im, at_, bare, mask, big(c * a - s * b) / px, big(s * a + c * b) / px, big(pen), 1. / px)
 
 
-def _lay(im, at, bare, mask, dx, dy, pen, dot):
+def straight(S, draw):
+    """A thing in somebody's hand: drawn on their sheet, and kept straight while their own edges ripple (blocks_flat.hold)."""
+    if not fine() or S.lab is None:
+        return draw()
+    was = S.im.copy()
+    draw()
+    m = _changed(S.im, was) > 0
+    if getattr(S, 'hard', None) is None:
+        S.hard = np.zeros(m.shape, bool), np.zeros_like(S.im)
+    S.hard[0][m] = True
+    S.hard[1][m] = S.im[m]
+
+
+def _lay(im, at, bare, mask, dx, dy, pen, dot, hard=None):
     """The piece `at` of im moved by dx, dy, its lines thicker where the pen presses; what was bare shows where an edge has gone in."""
     a, b, mask = im[at], bare[at], mask[at]
     Y, X = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32)
+    if hard is not None:                                          # the ripple dies away towards what they hold, so the thing is straight and the hand's edge still meets it (pasted back over, it cut the hand's line)
+        h = hard[0][at] & (hard[1][at] == a).all(-1)
+        if h.any():
+            keep = np.clip((cv2.distanceTransform((~h).astype(np.uint8), cv2.DIST_L2, 5) - 2.5 * dot) / (9 * dot), 0, 1)
+            dx, dy = dx * keep, dy * keep
     X += dx
     Y += dy
     o = cv2.remap(a, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
@@ -331,7 +342,7 @@ PAGE = [1.]                   # dots of the picture being painted to a finished 
 def page(img):
     """A new picture begins: nobody is on it yet."""
     PAGE[0] = img.size[0] / 1080
-    if not rough():
+    if fine():                                                    # the set has no ripple to keep anybody out of
         _NOW.clear()
         return
     _NOW.update(img=img, on=np.zeros(img.size[::-1], bool), rec=np.zeros((*img.size[::-1], 3), np.uint8))
@@ -397,8 +408,8 @@ def _set_field(w, h, cam, z0, words=()):
 
 def line(img, cam, z0, words=()):
     """The set's own rough line on the finished picture. cam: (zoom, cx, cy); z0: the zoom this shot's line was made for; words: small()."""
-    if not rough():
-        return img
+    if fine():
+        return img                                                # settings are straight (Sam, 28 Dec)
     from PIL import Image
     a = np.array(img.convert('RGB'))
     h, w = a.shape[:2]

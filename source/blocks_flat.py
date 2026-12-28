@@ -1738,7 +1738,7 @@ def _arm(S, G, sd):
     if not how and G.get('arm', {}).get(sd) in ('accuse', 'point') and sd not in G.get('tucked', ()):      # a pointing finger (blocks_poses.finger)
         FINGER(S, G, sd)
     if how and sd not in G.get('laid', ()):
-        HELD[how['kind']](S, G, sd, how)
+        hold(S, G, sd, how)
     if _kit(s, 'arm'):
         _kit(s, 'arm')(S, G, sd, path, rr, m)
     if _kit(s, 'held'):
@@ -2254,15 +2254,20 @@ def _person_on(S, G):
 NOBODY = (3, 251, 7)              # a colour no person or thing has
 
 
+def hold(S, G, sd, how):
+    """What a hand holds: a prop, so its edges stay straight while the person's ripple (Sam, 28 Dec)."""
+    rustic.straight(S, lambda: HELD[how['kind']](S, G, sd, how))
+
+
 def person(S, G):
     """One person drawn on the sheet, with the rough paper look's own line when the film has it (rustic.py). S.page: dots of the sheet to a finished one (a page twice the size is 2)."""
-    if not rustic.rough():
+    if not rustic.ON[0]:
         return _whole(S, G)
     bare, own = S.im.copy(), S.lab is None
     if own:
         S.follow()
         S.own = True                                                # (nobody asked for the parts: the clipping checks' side door stays open)
-    painted = None
+    painted, S.hard = None, None
     if getattr(S, 'again', False):                                  # an arm laid over a thing they stand behind: their own sleeve is under it already, so its colour cannot tell what is painted now
         was, lab, names = S._was, S.lab, S.names                    # (a scrap of paper showed through the Prime Minister's sleeve, a tree light beside the King's: 27 Dec). So: once alone on a colour nobody wears, for its shape
         S.im[:] = NOBODY
@@ -2270,7 +2275,7 @@ def person(S, G):
         S.alone = np.zeros(S.im.shape[:2], np.uint8)
         _whole(S, G)
         painted, parts = S.alone | rustic._changed(S.im, np.full_like(S.im, NOBODY)), (S.lab, S.names)
-        S.alone = None
+        S.alone = S.hard = None
         S.im[:] = bare
         S._was, S.lab, S.names = was, lab, names
     out = _whole(S, G)
@@ -2353,7 +2358,7 @@ def _person(S, G):
         had = G['J']['F'].get('held', G['s'].get('held')) or {}
         G['laid'] = tuple(sd for sd in behind if had.get(sd, {}).get('kind') in CHEST_WIDE)
         for sd in G['laid']:
-            HELD[had[sd]['kind']](S, G, sd, had[sd])
+            hold(S, G, sd, had[sd])
             S.did('arm' + sd)
     for sd in behind:
         _arm(S, G, sd)

@@ -2,7 +2,7 @@
 """MAP  practice: the one way to make a practice clip, a test clip or a test still, in the house look by itself (Sam, 27 Dec: "Ensure our art style here remains our house style in all clips
 including practice clips"). The look is whatever rustic.py and house_look.py lay on a film. Nothing here switches the look off, and there is no grey version.
 
-  clip(out, draw, secs) .... draw(img, t) paints one picture on a PIL page 1080 x 1920 (people with blocks_people.draw, a thing of its own through rustic.thing); 12 drawings a second, `PROGRESS n%` as it goes
+  clip(out, draw, secs) .... draw(img, t) paints one picture on a PIL page 1080 x 1920 (people with blocks_people.draw, a creature of its own through rustic.thing; settings and props just drawn, they are straight); 12 drawings a second, `PROGRESS n%` as it goes
   still(out, draw, t) ...... one picture of it
   strip(out, draw, times) .. several side by side, to look at before the clip is made
   finish(img) .............. a picture already painted some other way (a Sheet, an array): the colours, the shadows and the paper laid on it
@@ -26,7 +26,7 @@ import houseline                 # noqa: E402
 import rustic                    # noqa: E402
 
 W, H, FPS = 1080, 1920, 12
-LOOK = ['straight']              # the house line (Sam, 28 Dec), whatever film's people the clip borrows; only First Strike's own practice clip, passed before that day, keeps the old edge
+LOOK = ['house']                 # the house line (Sam, 28 Dec), whatever film's people the clip borrows; only First Strike's own practice clip, passed before that day, keeps the old edge
 PRACTICE = True                  # film_engine.render: no film checks
 WALL, SKIRT, FLOOR = (176, 160, 138), (222, 211, 190), (132, 104, 78)
 
@@ -84,7 +84,7 @@ def clip(out, draw, secs, size=(1080, 1920), bg=None, sound=None):
 
 def beside(out, pics):
     """What was made, beside our finished films at the same size: OUT-beside-our-films.jpg (linetest.py)."""
-    if LOOK[0] == 'straight':
+    if LOOK[0] == 'house':
         import linetest
         linetest.tell(pics, os.path.splitext(out)[0] + '-beside-our-films.jpg')
 
