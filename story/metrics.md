@@ -447,3 +447,31 @@ Reading (Claude, 28 Dec):
 - Web check (28 Dec): YouTube's help page says Shorts are ranked on how people react when shown. On its help forum other creators report the
   same thing since spring 2026 (normal Shorts, then odd ones "0-10 shown in feed", good watch figures, no warnings); no YouTube
   answer found. Re-uploading: opinions differ, no proof either way. Offered to Sam as a test only if "Shown in feed" stays near nothing.
+
+## Snapshot: Mon 28 Dec 2026, 23:27-23:29 (The King's Preach, Dumbsday, Patriot Christmas Special; Sam's phone screens)
+
+TikTok:
+
+| Film | Posted | Age | Length | Views | Avg watch (share) | Watched in full | Likes /100 | Shares /1,000 | Saves /1,000 | Comments /1,000 | New followers |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| The King's Preach | Sun 27 Dec, 5:18pm | 30 h | 40.50 s | 665 | 6.8 s (17%) | 5.55% | 1.8 | 16.5 | 3.0 | 3.0 | 0 |
+| Dumbsday V2 | Sat 26 Dec, 4:42pm | 55 h | 70.46 s | 1,369 | 21.8 s (31%) | 11.62% | 5.5 | 2.9 | 5.1 | 0.7 | 1 |
+| Patriot Christmas Special | Thu 24 Dec, 4:13pm | 4 d 7 h | 81.67 s | 683 | 16.6 s (20%) | 6.05% | 3.2 | 1.5 | 5.9 | 0 | 0 |
+
+Raw TikTok: King 12 likes, 2 comments, 11 shares, 2 saves, 1 h 23 m 31 s play time; Dumbsday 75, 1, 4, 7, 9 h 25 m 02 s; Patriot 22, 0, 1, 4, 3 h 29 m 47 s.
+
+| Film | Instagram views | Likes | Comments | Sends | Saves | YouTube views (age) | YouTube avg % viewed | YouTube likes | YouTube rank |
+|---|---|---|---|---|---|---|---|---|---|
+| The King's Preach | 434 | 5 | none shown | none shown | none shown | 460 (1 d 6 h) | 60.5% (up) | 1 | 8 of 10 |
+| Dumbsday | 6.5K | 83 | 4 | 46 | 12 | 1.2K (8 d 6 h; the 20 Dec first version, 1:06) | 48.1% (down) | 17 | 4 of 10 |
+| Patriot Christmas Special | 1.6K | 28 | 5 | 12 | 3 | 1.2K (4 d 7 h) | 53.2% (down) | 22 (up) | 4 of 10 |
+
+Reading (Claude, 28 Dec):
+- King: the first word of the joke ("Pokemon cards") is spoken about 11 s into the posted film; the average TikTok viewer leaves at 6.8 s.
+  The old "leave at 4-7 s" pattern (8 and 23 Oct). Those who stay pass it on (16.5 shares per 1,000, over Coplifting's 13.0, but only 11 shares),
+  and YouTube viewers watched 60.5%: the start is the weak part, not the film.
+- Dumbsday (joke in its first sentence) and First Strike (attack from the first word) hold 21.8 s and 18.1 s.
+- Patriot Christmas: 82 s, 20% watched. Christmas Eve posting may also have hurt; one film cannot separate the two.
+- YouTube: these three got normal or slowish reach, one of them a day before First Strike's 8 views. So the whole channel is not held back; it is one film at a time.
+- First Strike at 6 h 20 m already has more TikTok views than King at 30 h and Patriot Christmas at 4 days.
+
