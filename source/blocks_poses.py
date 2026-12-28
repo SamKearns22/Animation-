@@ -290,6 +290,8 @@ def _st(G, sd, name):
         n = np.linalg.norm(H - E)
         if not .62 * lf <= n <= lf:                                       # too near or too far for that: the upper arm swings just as much as it must
             E = min((down(q) for q in range(0, 60, 2)), key=lambda e: abs(np.linalg.norm(H - e) - float(np.clip(n, .62 * lf, lf))) + .002 * abs(np.linalg.norm(e - down(7))))
+            if not G['side'] and math.degrees(math.acos(float(np.clip((Sh - E)[1] / (np.linalg.norm(Sh - E) + 1e-9), -1, 1)))) > 20:      # no elbow winged out to use up the arm's length: he reaches towards us, so the arm is nearly straight and looks shorter (Sam, 28 Dec: "that pose you are addicted to again but no human ever uses")
+                E = Sh + (H - Sh) * lu / (lu + lf) + V(.030, 0) * G['k']
         return E, H
     if name == 'point':                                                 # the whole arm out, the finger at a thing beside him (side on: ahead); F['point'] = {'R': (x, y)} says where, metres from between his feet
         to = (G['J']['F'].get('point_to') or {}).get(sd)                  # (a plan's `points:`) the fingertip ON a place of the picture, the elbow bent by how near it is
