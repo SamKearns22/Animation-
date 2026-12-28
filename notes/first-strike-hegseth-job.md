@@ -23,13 +23,15 @@ A 5-second clip in the house look (source/practice.py) of both moves behind a pl
 
 **Plan lines to write** (story/first_strike-plan.txt; the main chat's file, so not written there by me):
 
-    shot 3   H face: toy
-             H hand L: on the LECTERN .40
-             H plays: aeroplane | dive from "WORD"          (a word of his own line in that shot)
-    shot 5   H face: toy big | toy big from line 6 end      (the second half keeps the open grin once he stops talking)
+    shot 3   H face: toy | toy from line 3 end              (the second half keeps the open grin once he stops talking)
+             H hand L: on the lectern .30
+             H plays: aeroplane | dive from "action"
+    shot 5   H face: toy big | toy big from line 6 end
              H plays: toys big | hit from "neutralised"
 
-- LECTERN is the press room's own name for its lectern; .40 is how far to his left (metres) the hand rests, right for a lectern 1.15 m high and about 1.2 m wide, with him close behind it. If the hand hangs in the air or sinks, move the lectern to or from him by a few cm in the places file, not the hand.
+- The main chat had already written both `plays:` lines when this page was finished. **Still to add there:** the two "from line N end" halves (without them his mouth shuts into a small smile when he stops), and the .30, which keeps his hand clear of the paper cup.
+- The practice clip is in the real press room with its reporters, so what it shows is what the film draws.
+- Seen in the room, not mine: a small white bar with a dark outline, right of the lectern in front of the white flag, about x 830, y 1058. It is in pressroom-shot5.jpg too.
 - `plays:` moves his arms, toys, eyes, head, bounce and shoulders. While it is on, `looks:` and arm lines are ignored for him; he looks at the toy, and to us at the end of `toys big`.
 - After `hit` the drone goes up and tips over, the missile stops, and he holds, grinning, till the shot ends. Leave at least 1 second.
 - "neutralised" is now in the shared list of spoken sounds, so his mouth shapes it rightly.
