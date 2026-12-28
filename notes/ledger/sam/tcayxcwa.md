@@ -84,3 +84,7 @@ Just noticed that one of the reporters is facing sideways for the whole video. M
 ### 2026-12-28T11:33:30
 Have you noticed that the buildings in shot 1 are a little wobbly in their lines?
 
+### 2026-12-28T11:34:51
+This reporter's neck seam/collar and left arm positioning are not right.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
