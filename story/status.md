@@ -8,6 +8,7 @@ None in the making.
 
 ## Jobs under way
 
+- **First Strike, the film** (main chat): animatic 1 sent 28 Dec; Sam's notes on it half done and saved. Next: straight tower edges in shot 1, livelier reporters, then animatic 2 to Sam. No final without his clear Y. notes/first-strike.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
