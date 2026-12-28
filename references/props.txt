@@ -149,3 +149,6 @@ havana bus: references/first-strike/havana/bus-giron-side-below-windows.jpg
 
 # First Strike
 miami: references/first-strike/sam-1-miami-from-the-water.jpg; references/first-strike/sam-2-miami-from-above-day.jpg; references/first-strike/sam-3-miami-from-above-sunset.jpg
+
+toymissile: references/first-strike/toys/toy-rockets-tenderleaf.jpg
+toydrone: references/first-strike/sam-4-cuban-drone.jpg
