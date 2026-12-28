@@ -27,5 +27,9 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'first_strike')
 
+import first_strike_air          # noqa: E402
+
+first_strike_air.begin(FROM_PLAN)            # noqa: F821  (shots 1 and 2: the drones, their fire and the city's fall, hung on the plan's words)
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

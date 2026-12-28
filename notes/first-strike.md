@@ -5,7 +5,7 @@
 - **Rules that bite next:** 3 (each place beside its photos), 97 (his hair, one shape from the photos), 96 (acting that shows)
 - **Done:** beat sheet agreed 28 Dec, then his change (brief rows 22, 23). Five side chats opened on his word ("Proceed to open multiple chats to speed up the work"): who draws what is notes/first-strike-parts.md
 - **Also done:** acting notes (in the beats page), the plan (story/first_strike-plan.txt; it cannot be read until the places' views are in), the made sounds (source/first_strike_sound.py, measured, not yet heard by anyone)
-- **In so far:** the falling tower, blasts and swarm (28 Dec; looked at, good). His Y or changes to that clip are asked for in the practice chat, not here. Still drawing: Hegseth, press room, Miami, Havana
+- **In so far:** the falling tower, blasts and swarm (28 Dec; looked at, good). His Y or changes to that clip are asked for in the practice chat, not here. Miami (looked at, excellent), and joined with the drones, lasers and missiles by source/first_strike_air.py (tried with made-up times at 1080; in motion and inside the film not yet: the plan cannot be read until `podium` and `yard` are in). Still drawing: Hegseth, press room, Havana
 - **Next (this, the main chat):** as each part's message comes in, join it; then the cast sheet and the shot board to Sam, before any movement of the whole film (Opus, high)
 - **Needs Sam:** his six recordings, whenever he likes (asked 28 Dec)
 - **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
