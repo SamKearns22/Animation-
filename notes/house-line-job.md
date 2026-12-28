@@ -14,6 +14,7 @@
 - The middle line, in dots: our finished films 1.1 to 1.7; First Strike's rejected first morning 3.0 to 3.3; the new pictures 1.4 (press room, office, street), 1.6 (Miami, Havana).
 - Older films re-drawn and compared dot for dot, all the same: First Strike 3, 10, 17, 44 s and its practice strip; Commons 1.5, 12, 25 s; Patriots 2 4, 20 s; Christmas Preach 36 s.
 - Movement: two seconds of a slow push down the street (line 1.38 to 1.43 dots all through, no crawl beyond the paper's own grain); eight drawings of Hegseth's hand and toy (first try cut the hand's line beside the toy; mended).
+- `kittests.py knee_one_shape` (old solid people) fails on kemi's right knee; it fails word for word the same on the code from before this job (1172dff). Not touched.
 - **Not covered:** the old solid (3D) kits, which keep houseline's older rule and are not used in new films.
 - Branches the start list named, not merged (old Dumbsday v2 and Patriots 2 work, not this job's): claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5, claude/dumbsday-v2-final.
 
