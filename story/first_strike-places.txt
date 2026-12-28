@@ -4,8 +4,16 @@
 # ---------------------------------------------------------------- the Miami chat: from here
 
 # place: miami bay
+colours: sea 54 100 160
+## view: bay (Miami across the water)
+camera: up 2.5, horizon 1236, lens 2376
+miami: x -220 to 220, z 0 to 320, depth 900 (Miami across the bay)
 
 # place: miami air
+colours: sea 92 156 178
+## view: air (Miami from the air, sliding right)
+camera: up 150, horizon 640, lens 1200
+miami: x -70 to 70, z 0 to 260, depth 160, raid yes (Miami from the air)
 
 # ---------------------------------------------------------------- the Miami chat: to here
 
@@ -34,5 +42,23 @@ people: H 4.0
 # ---------------------------------------------------------------- the Havana chat: from here
 
 # place: havana
+# Shot 4: a still camera across black water, night. 27 dots to a metre at the quay (depth 100). Everything here can be destroyed: places_havana.begin(seconds); its MAP says how.
+colours: night 40 58 60 | black water 24 42 41
+## view: yard (the Havana naval yard across the water)
+camera: up 3, horizon 1080, lens 2700
+## plan (the yard)
+havana sky: x -80 to 80, z 0 to 120, depth 400, colour night, seed 2 (sky)
+havana hill: at -11 1.5, depth 170, seed 3 (hill)
+havana ship: at 14.6 0, depth 125, seed 5, name ship 14, number 14, far 1 (ship 14)
+havana ship: at 21.2 0, depth 114, seed 2, name ship 21, number 21 (ship 21)
+havana works: at 6.9 2.2, depth 102, seed 4 (works)
+havana hut: at -18.6 2.2, depth 105, seed 1, wide 4.7, high 4.7, name hut a, words TALLER 3, lamp 1 (hut a)
+havana hut: at -14.4 2.2, depth 108, seed 2, wide 4.8, high 4.5, name hut b, words ASTILLERO (hut b)
+havana fence: at -9.6 2.2, depth 104, seed 1, wide 9.4 (fence)
+havana crane: at -3.1 2.2, depth 105, seed 1 (crane)
+havana bus: at -9.6 2.2, depth 102, seed 1 (bus)
+havana quay: at 0 0, depth 100, seed 3, words ZONA NAVAL (quay)
+havana water: x -60 to 60, z -1 to 0, depth 99.5, colour black water (water)
+havana launch: at 15.4 0, depth 96, seed 1 (launch)
 
 # ---------------------------------------------------------------- the Havana chat: to here
