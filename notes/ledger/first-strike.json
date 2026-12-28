@@ -1467,6 +1467,253 @@
    "repeats_maybe": [
     "Brilliant work. Genuinely.\n\n'History' is cut off at the end.\n\nSee reference. It's that pos"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "chat": "cfb49be0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.52,
+   "src": "estimate",
+   "sid": "session_01GznaARfEtuHCNsdbSAuM5j",
+   "effort": "medium",
+   "steps": 17,
+   "hist_k": 151,
+   "kinds": {
+    "film-file search": 5.8,
+    "tool search": 9.7,
+    "whole-file .py read": 0.8,
+    "routine": 0.4,
+    "renders": 17.9,
+    "pictures": 13.5,
+    "reading chat records": 0.6,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 31.9,
+    "start-up reading": 17.2,
+    "messages and reminders": 1.5
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 6,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 6,
+    "pictures": 12,
+    "other": 4
+   },
+   "split": {
+    "usd": 1.9039,
+    "total": 1.9039,
+    "floor_k": 50,
+    "blocks": {
+     "new writes": 42.4,
+     "Claude's words": 26.7,
+     "start-up floor": 21.1,
+     "carried history": 9.7
+    },
+    "origins": {
+     "Claude's words": 39.1,
+     "start-up floor": 21.1,
+     "result: tool search": 14.5,
+     "result: pictures": 10.4,
+     "result: film-file search": 8.2,
+     "result: renders": 4.1,
+     "messages and reminders": 1.8,
+     "result: other": 0.5,
+     "result: routine": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 21.1,
+     "writing code": 18.6,
+     "thinking": 15.0,
+     "reading notes": 12.0,
+     "looking at pictures": 10.4,
+     "reading guides": 6.9,
+     "renders": 4.3,
+     "commands": 3.7,
+     "reading kit code": 2.7,
+     "writing notes": 1.4,
+     "the app's notices and reminders": 1.3,
+     "start-up and handover tools": 0.7,
+     "reading chat records": 0.4,
+     "messages to Sam": 0.4,
+     "running checks and tools": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 6,
+    "work_pct": 0.21,
+    "reads": [
+     [
+      "source/places_miami.py",
+      4.8,
+      0.0506
+     ],
+     [
+      "notes/first-strike.md",
+      3.9,
+      0.042
+     ],
+     [
+      "source/blocks_reporters.py",
+      3.4,
+      0.0363
+     ],
+     [
+      "guides/fix-pack.md",
+      3.4,
+      0.0363
+     ],
+     [
+      "guides/job-packs.md",
+      2.1,
+      0.0231
+     ],
+     [
+      "source/rustic.py",
+      2.1,
+      0.0218
+     ],
+     [
+      "source/first_strike.py",
+      1.8,
+      0.0189
+     ],
+     [
+      "notes/first-strike-pics/sam-note-reporter-ann.jpg",
+      1.6,
+      0.0173
+     ],
+     [
+      "/tmp/a/t1.0.jpg",
+      1.6,
+      0.0163
+     ],
+     [
+      "story/first-strike-plan.txt",
+      0.2,
+      0.0022
+     ]
+    ],
+    "base_pct": 8.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 2,
+     "shared:blocks_reporters.py": 1,
+     "shared:places_miami.py": 1,
+     "other": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/first-strike.md guides/job-packs.md",
+      "^#",
+      "",
+      3001
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/first-strike.md guides/job-packs.md",
+      "cd /home/user/Animation-; cat notes/first-strike.md; sed -n 1,46p guides/job-pac",
+      "",
+      17135
+     ],
+     [
+      5,
+      "other",
+      "shared:blocks_reporters.py",
+      "source/blocks_reporters.py guides/fix-pack.md",
+      "cd /home/user/Animation-; cat source/blocks_reporters.py; cat guides/fix-pack.md",
+      "",
+      27386
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/first_strike.py source/places_miami.py source/rustic.py notes/first-strik",
+      "cd /home/user/Animation-; cat source/first_strike.py; wc -l source/places_miami.",
+      "",
+      14246
+     ],
+     [
+      7,
+      "other",
+      "shared:places_miami.py",
+      "source/places_miami.py source/*.py source/rustic.py",
+      "own_line\\|rough(",
+      "",
+      10878
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "source/places_miami.py source/rustic.py story/first-strike-plan.txt",
+      "bay\\|view\\|shot",
+      "",
+      16738
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/first_strike.py story/first-strike-plan.txt notes/first-strike.md",
+      "neutralised\\|terrorists\\|shot",
+      "",
+      858
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "story/first*strike*plan.txt story/first*strike*places.txt",
+      "cd /home/user/Animation-; ls story | grep -i strike; cat story/first*strike*plan",
+      "",
+      4598
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/places_miami.py source/*.py source/first_strike.py",
+      "own_line",
+      "",
+      1340
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "cd /tmp; python3 - <<'E' import numpy as np from PIL import Image a,b=(np.asarra",
+      "",
+      130
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
