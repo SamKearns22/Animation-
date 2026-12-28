@@ -195,8 +195,8 @@ def pentagon_sign(p, img, cam, a, t):
     put(five(.115), (150, 172, 150), DT, line)                                        # the green middle
     for g in ang:                                                                     # the five corridors
         F.line([at(.10 * math.cos(g), cz + .10 * math.sin(g) * sq), at(R * math.cos(g), cz + R * math.sin(g) * sq)], lt(pale, .45), LW)
-    _serif(F, img, 'THE PENTAGON', [at(-.575, -.186), at(.575, -.186), at(.575, -.084), at(-.575, -.084)], CREAM)
-    _serif(F, img, 'WASHINGTON', [at(-.345, -.296), at(.345, -.296), at(.345, -.232), at(-.345, -.232)], CREAM)
+    _serif(F, img, 'THE PENTAGON', [at(-.53, -.212), at(.53, -.212), at(.53, -.118), at(-.53, -.118)], CREAM)
+    _serif(F, img, 'WASHINGTON', [at(-.31, -.312), at(.31, -.312), at(.31, -.255), at(-.31, -.255)], CREAM)
 
 
 # ------------------------------------------------------------------------------------------------ the eagle (ours)
@@ -295,8 +295,8 @@ def press_flag(p, img, cam, a, t):
         sky, white = (112, 170, 212), (234, 232, 226)
         for i, Q in quads:
             put(Q, fold(i, sky if shows == 'blue' or i > 2 else white))
-        c = (.055 if shows == 'blue' else .02, 1.16)
-        k = .62
+        c = (.055 if shows == 'blue' else .02, 1.0)
+        k = .50                                                                       # below his flying hands, so a toy is never read against feathers
         bare = img.copy()                                                             # the badge is on the cloth: cut to the flag's own edge
 
         def bird(P, col, lw):
@@ -376,7 +376,7 @@ def _seal(F, img, u, v, z, R):
         F.poly([at(*c) for c in _star(R * .828 * math.cos(g), R * .828 * math.sin(g), R * .062, math.pi / 2 - g + math.pi)], GOLD, None)
 
 
-@piece('press lectern', (.80, .32, 1.15), {'mic': 'n', 'seal': 'n'}, {'mic': -.05, 'seal': .125})
+@piece('press lectern', (.80, .32, 1.15), {'mic': 'n', 'seal': 'n'}, {'mic': -.05, 'seal': .112})
 def press_lectern(p, img, cam, a, t):
     """The lectern: a wide shallow dark blue desk top with rounded ends on a solid wood body, the seal on its front, one thin microphone."""
     F = Fr(a, p)
@@ -398,13 +398,10 @@ def press_lectern(p, img, cam, a, t):
     F.poly(band, c, INK, LW)
     F.poly([(u, -d, lip + bow(u)) for u in us] + [(u, -d, lip + bow(u) - .020) for u in reversed(us)], (164, 176, 206), INK, DT)      # its light edge
     m = float(a['mic'])                                                               # the microphone, bent over towards him
-    P = _curve([(m, h - .01), (m + .004, h + .09), (m - .004, h + .18), (m - .022, h + .235)], 8, closed=False)
-    F.line([(x, d - .1, z) for x, z in P], INK, 4.6)
-    F.line([(x, d - .1, z) for x, z in P], (150, 152, 160), 2.2)
-    F.drum(m, d - .1, h - .01, h + .015, .022, .018, (60, 62, 70))
-    tip = [(m - .008, h + .215), (m - .034, h + .230), (m - .058, h + .292), (m - .046, h + .312), (m - .024, h + .312), (m - .012, h + .29)]
-    F.poly([(x, d - .1, z) for x, z in _curve(tip, 4)], (150, 152, 160), INK, LW)
-    for z in (.246, .268, .290):                                                      # its mesh
-        F.line([(m - .044 - (z - .246) * .3, d - .1, h + z), (m - .018 + (z - .246) * .1, d - .1, h + z)], (92, 94, 104), DT)
+    P = _curve([(m, h - .01), (m + .003, h + .05), (m - .002, h + .10), (m + .010, h + .135)], 8, closed=False)
+    F.line([(x, d - .1, z) for x, z in P], INK, 3.)                                   # thin and dark, as in sam-7: never a pale blob on his sleeve
+    F.drum(m, d - .1, h - .01, h + .008, .016, .013, (60, 62, 70))
+    tip = [(m + .002, h + .128), (m + .008, h + .160), (m + .024, h + .172), (m + .034, h + .160), (m + .024, h + .128)]
+    F.poly([(x, d - .1, z) for x, z in _curve(tip, 4)], (70, 72, 82), INK, DT)
     if a['seal']:
-        _seal(F, img, 0., -d - .012, lip - .085, float(a['seal']))
+        _seal(F, img, 0., -d - .012, lip - .055, float(a['seal']))                    # its top stands a little over the desk's edge, as in sam-6; its foot stays clear of the subtitles

@@ -27,9 +27,8 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.25 x 0.12 m | photo references/first-strike/toys/toy-rockets-tenderleaf.jpg; put in by film_plan | drawn |
-| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.22 x 0.22 m | photo references/first-strike/sam-4-cuban-drone.jpg; put in by film_plan | drawn |
-| the stage lights | set piece, drawn in places_pressroom.stage_lights | stage lights; 1x | photo references/first-strike/pressroom-ceiling-lights-wpsproav.jpg; put in by film_plan | drawn |
+| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.169 x 0.080 m | photo references/first-strike/toys/toy-rockets-tenderleaf.jpg; put in by film_plan | drawn |
+| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.15 x 0.15 m | photo references/first-strike/sam-4-cuban-drone.jpg; put in by film_plan | drawn |
 | the oval sign | set piece, drawn in places_pressroom.pentagon_sign | pentagon sign; 1x | photo references/first-strike/sam-6-hegseth-podium-both-hands.jpg; put in by film_plan | drawn |
 | press flag, 3 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
 | the lectern | set piece, drawn in places_pressroom.press_lectern | press lectern; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |

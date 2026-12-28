@@ -29,7 +29,7 @@ pentagon sign: at 0 2.13, depth 6.55 (the oval sign)
 press flag: at -1.03 0, depth 6.15, shows us, spread 0.40 0.40 (the US flag)
 press flag: at -0.71 0, depth 6.0, shows blue, spread 0.30 0.29 (the blue eagle flag)
 press flag: at 0.86 0, depth 6.1, shows white, spread 0.32 0.40 (the white and blue eagle flag)
-press lectern: at 0 0, depth 3.62, high 1.0, mic -0.165 (the lectern)
+press lectern: at 0 0, depth 3.62, high 1.07, mic -0.12 (the lectern)
 
 ## view: podium (front on at him behind the lectern, over the reporters' heads; shots 3 and 5)
 camera: at 0 0, facing 0, up 1.6, horizon 772, lens 2880
