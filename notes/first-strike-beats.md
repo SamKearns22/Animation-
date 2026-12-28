@@ -1,6 +1,6 @@
 # Beat sheet: first-strike
 
-Beat sheet agreed by Sam: 28 Dec ("Y to all except 3, no hands up.")
+Beat sheet agreed by Sam: 28 Dec ("Y to all except 3, no hands up."). Changed by him the same day: "Instead of crossed eyes, we will go for increased levels of childlike enthusiasm, big 'playing with toys at Christmas' energy. Big 'here comes the aeroplane' as someone feeds a baby vibes." NO crossed eyes in any shot.
 Acting notes sent to Sam: (not yet)
 Crowd variety offered to Sam: 28 Dec (question 3; his answer: no hands up, in either shot)
 
@@ -18,8 +18,8 @@ About 65 spoken words, 20 seconds of voice; with the two attacks given room, 35 
 
 **Shot 3: the Pentagon press room, front on, him at the lectern over the backs of the reporters' heads** (line 3)
 "Luckily, we have taken action."
-- Wants: applause. Feels: a child on Christmas morning. Notice: the grin, wide and a bit wet, on a man announcing a war. Laugh: "Luckily".
-- Move: (question 1) a toy missile swooped round in one raised hand, the other flat on the lectern; his pupils cross a tiny bit as it passes his nose. On "action" the toy dives, and we cut.
+- Wants: everybody to look at his toy. Feels: a boy at Christmas who has just unwrapped the best one. Notice: a grown man announcing a war, playing. Laugh: "Luckily".
+- Move: a toy missile in one raised hand, flown in slow, coaxing up-and-down swoops towards the reporters, "here comes the aeroplane", as you would bring a spoon to a baby: brows up, eyes following it, delighted. The other hand rests on the lectern's top edge, in sight. On "action" the toy dives, and we cut.
 
 **Shot 4: the Havana yard across black water, night, still camera** (lines 4 and 5, his voice only)
 "This morning, we have stopped the threat of Cuban weapon supremacy." Then: "Several school trips were visiting the facility at that time."
@@ -29,8 +29,8 @@ About 65 spoken words, 20 seconds of voice; with the two attacks given room, 35 
 
 **Shot 5: the podium again, same camera** (line 6)
 "And we can confirm that those terrorists have been neutralised."
-- Wants: to be congratulated. Feels: beside himself. Notice: his eyes, now badly crossed. Laugh: "terrorists", then a silent held second on his face. End.
-- Move: the toy goes round much faster than before.
+- Wants: never to have to stop playing. Feels: beside himself, the most excited he has ever been. Notice: pure joy on the word "terrorists". Laugh: "terrorists", then a silent held second on his happy, breathless face. End.
+- Move: everything bigger and faster than shot 3: bouncing on his toes, a toy missile in one hand and a toy drone in the other, the missile chasing the drone in loops; on "neutralised" it hits it. (The second toy is ours, from "playing with toys": told to Sam as Added.)
 
 ## Questions sent to Sam, 28 Dec (his answers go beside them)
 1. **Y, the toy missile.** The stand-in for the arm: a toy missile. Y, or 2: he bounces on his toes, both fists shaking in the air, faster the second time.

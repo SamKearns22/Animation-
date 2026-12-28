@@ -2,18 +2,18 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 74 (nothing drawn before his Y on the beat sheet), 3 (each place beside its photos), 97 (his hair, one shape from the photos)
-- **Done:** brief in the checklist, facts checked, his seven photos saved (references/first-strike), the list of what must be built, the beat sheet and five questions sent 28 Dec
-- **Next:** on his answers: acting notes, then the shot board and the cast sheet (Opus, high)
-- **Needs Sam:** Y to the beat sheet; questions 1 to 5 (notes/first-strike-beats.md, foot)
-- **Read:** job-packs "Plan" from step 4, then "Build"; this film's "What we draw" first
-- **Lost / Added:** Lost: the hidden-arm gag (see "What we draw"). Added, only on his Y: toy missile, school bus, reporters' hands going down
+- **Rules that bite next:** 3 (each place beside its photos), 97 (his hair, one shape from the photos), 96 (acting that shows)
+- **Done:** beat sheet agreed 28 Dec, then his change (brief rows 22, 23). Five side chats opened on his word ("Proceed to open multiple chats to speed up the work"): who draws what is notes/first-strike-parts.md
+- **Next (this, the main chat):** acting notes, the plan file, the made sounds; then, as the parts come in, the cast sheet and the shot board (Opus, high)
+- **Needs Sam:** nothing now
+- **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
+- **Lost / Added:** Lost: the hidden-arm gag ("What we draw"); the crossed eyes (his choice). Added: toy missile, school bus (his Y); a toy drone in his other hand in shot 5 (told to him)
 - **Open rule requests:** none. For this film only: all assets built from scratch (Sam, 28 Dec), so rule 28 (reuse first) does not apply to what is seen
-- **For Claude:** film name first_strike in code, first-strike in the ledger. Photos of Hegseth: `python3 source/wikifetch.py search "Pete Hegseth Pentagon 2026"` lists a dozen free ones (medal presentation 4 May, press briefings 31 March, 8 April, 5 May); not fetched yet. Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (Dumbsday's own job), claude/patriots-2-new-chat5 (a log)
+- **For Claude:** film name first_strike in code, first-strike in the ledger. Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (Dumbsday's own job), claude/patriots-2-new-chat5 (a log)
 
 ## What we draw (decided at the start, 28 Dec; CLAUDE.md "Our films are parody")
 - **Drawn:** Pete Hegseth, a public figure, as satire of a real strike (F-35s hit a Havana naval shipyard early on 28 Dec 2026, said to hold attack drones; AP says it was "not clear if Cuba has such a program"). Joke: a man thrilled by the violence he has let loose, justified by a threat he made up. The fantasy attack on Miami is his lie, shown.
-- **Not drawn:** the hidden-arm gag in shots 3 and 5 (a sexual picture of a real person, implied or not). Nor any stand-in that still suggests it: BOTH hands stay in sight above the lectern in every podium shot. Sam is told in the first reply, with the nearest thing that fits as question 1. The crossed eyes and the glee stay.
+- **Not drawn:** the hidden-arm gag in shots 3 and 5 (a sexual picture of a real person, implied or not). Nor any stand-in that still suggests it: BOTH hands stay in sight above the lectern in every podium shot. Sam is told in the first reply, with the nearest thing that fits as question 1. The glee stays. (The crossed eyes went on 28 Dec, his choice: see row 22.)
 - **Facts checked 28 Dec:** AP, CBS, CNN. No report of any schoolchildren hurt, or of any casualty figure yet: the school trips line is Sam's invention. Look again before posting.
 - The seal and the oval sign are our own simple versions, never a traced logo.
 
@@ -44,7 +44,7 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 | 10 | SHOT 2, line 2, Hesgeth (continuing): "that would have levelled the entire east coast. This was the most dangerous moment in our nation's history." |      |
 | 11 | SHOT 3. We cut to the Pentagon press room. Hesgeth is gawking in victorious glee towards reporters from the podium. |      |
 | 12 | SHOT 3. The hidden-arm gag: his arm behind the podium, moving back and forth violently, implying he is masturbating. NOT DRAWN (see "What we draw"); a stand-in is put to Sam as question 1 |      |
-| 13 | SHOT 3. His pupils cross a tiny bit. |      |
+| 13 | SHOT 3. His pupils cross a tiny bit. | replaced by row 22 |
 | 14 | SHOT 3, line 3, Hesgeth (at the podium): "Luckily, we have taken action." |      |
 | 15 | SHOT 4. Cut to Cuban drone factory and naval in Havana. It is the dark of night. |      |
 | 16 | SHOT 4, line 4, Hesgeth (voice over): "This morning, we have stopped the threat of Cuban weapon supremacy." |      |
@@ -53,6 +53,8 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 | 19 | SHOT 5. (Back to podium. His eyes are even more crossed and his arm is moving at even faster speed). The arm: as row 12 |      |
 | 20 | SHOT 5, line 6, Hesgeth: "And we can confirm that those terrorists have been neutralised." |      |
 | 21 | All assets built from scratch (Sam, 28 Dec: "I'd build all assets from scratch as you are on a better setting and model for it now."): every person, garment, place, prop, vehicle and effect seen in this film is drawn new; only the engine that joins, talks and lays the paper look is shared |      |
+| 22 | Sam, 28 Dec: "Instead of crossed eyes, we will go for increased levels of childlike enthusiasm, big 'playing with toys at Christmas' energy. Big 'here comes the aeroplane' as someone feeds a baby vibes." |      |
+| 23 | Sam, 28 Dec: "Y to all except 3, no hands up.": toy missile; school bus at the gate (no children seen); reporters from behind with NO hands up in either podium shot; sounds under the voice; practice first |      |
 
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
@@ -126,13 +128,14 @@ Screenplay and title: given 28 Dec 2026 (the film's start)
 | 9 | a tower that is hit, breaks, tips and falls in pieces; streets that catch fire and stay burning | NEW | - | nothing like it; practise first (question 5) |
 | 6, 10, 16, 18 | his voice over pictures | HAVE | film_plan.py | plan word `voice: over` |
 | 11, 14, 19, 20 | Pete Hegseth: head traced from photos, front on, talking, gleeful; check suit, striped tie, flag pocket square | NEW | - | new trace in references/faces/hegseth; the house way of drawing a body and swapping mouths stays (Sam, 26 Dec) |
-| 13, 19 | pupils crossing a little, then a lot | ADAPT | blocks_face.py | `looks: crossed` has one strength; it needs a small and a large |
-| 12, 19 | the stand-in: a toy missile flown in one raised hand, faster the second time, other hand flat on the lectern | NEW | - | nearest: the plan's `holds:`; waits for his answer to question 1 |
+| 13 | crossed eyes: taken out by Sam, 28 Dec | NONE | - | see brief row 22 |
+| 22 | childlike joy at two strengths: his own looks "toy" and "toy big", eyes that follow the toy | NEW | - | nearest: actingset.py hopeful, proud |
+| 12, 19 | the stand-in: a toy missile flown in one raised hand; in shot 5 faster, a toy drone in the other hand | NEW | - | nearest: the plan's `holds:` |
 | 11, 19 | the Pentagon press room: lectern with round seal, oval sign, wood panel, grey-blue walls, US flag, two eagle flags, dark curtains | NEW | - | nearest: burnham_c.py lectern; photos 6 and 7 |
-| 11, 19 | reporters from behind, along the bottom of the picture, hands up | NEW | - | nearest: blocks_crowd.py from behind |
+| 11, 19 | reporters from behind, along the bottom of the picture, no hands up | NEW | - | nearest: blocks_crowd.py from behind |
 | 15, 16 | the Havana drone factory and naval yard at night, seen across the water: quay wall, patrol ships, yellow crane, sheds, hill, palms; drones on benches seen through an open shed door | NEW | - | nearest: places_boxroom.py (night light); photo 5 |
 | 17 | missiles from every side, more and more, still coming when there is nothing left | NEW | - | same word of the plan as the drones |
-| 18 | a school bus parked at the gate, seen before the first missile (only on his Y, question 2) | NEW | - | nothing in the kit; no child is ever drawn |
+| 18 | a school bus parked at the gate, seen before the first missile (his Y) | NEW | - | nothing in the kit; no child is ever drawn |
 | 21 | the engine that joins, talks and lays the paper look | HAVE | film_plan.py | not an asset: shared by every film |
 
 ## Methods for this film (read before planning)
