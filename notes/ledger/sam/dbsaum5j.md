@@ -9,3 +9,7 @@ Run final without hook text, thanks for fixing my spelling, let's talk about wha
 ### 2026-12-28T16:08:03
 The dialogue needs to kick in when the text appears in shot one. Currently it happens a few seconds afterwards. I want to bring the line starting forward by a second too.
 
+### 2026-12-28T16:12:13
+Can we improve the look of the plane in his hand? Make it an F16 toy?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
