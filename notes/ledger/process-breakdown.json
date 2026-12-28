@@ -467,6 +467,243 @@
    "notes_auto": 0,
    "usd": 3.95,
    "account": "C"
+  },
+  {
+   "date": "2026-12-28",
+   "chat": "60ece524",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.36,
+   "src": "estimate",
+   "sid": "session_01GznaAVPavHHbwH2qkSadY6",
+   "effort": "xhigh",
+   "steps": 10,
+   "hist_k": 118,
+   "kinds": {
+    "tool search": 16.6,
+    "app tools (chats, files sent)": 18.7,
+    "start-up reading": 41.5,
+    "Claude's words (thinking and writing)": 22.4,
+    "messages and reminders": 0.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 16,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 11
+   },
+   "split": {
+    "usd": 1.3301,
+    "total": 1.3301,
+    "floor_k": 56,
+    "blocks": {
+     "start-up floor": 41.8,
+     "new writes": 37.4,
+     "Claude's words": 16.2,
+     "carried history": 4.7
+    },
+    "origins": {
+     "start-up floor": 41.8,
+     "result: other": 22.8,
+     "Claude's words": 22.5,
+     "result: tool search": 12.1,
+     "messages and reminders": 0.8
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 41.8,
+     "app tools (chats, files sent)": 22.8,
+     "commands": 10.3,
+     "reading notes": 9.5,
+     "thinking": 6.4,
+     "writing notes": 3.8,
+     "small shell commands (listing, moving, copying)": 2.1,
+     "messages to Sam": 2.0,
+     "reading chat records": 0.6,
+     "background-job notices": 0.4,
+     "the app's notices and reminders": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": 6,
+    "work_pct": 0.29,
+    "reads": [
+     [
+      "story/metrics.md",
+      5.5,
+      0.0502
+     ]
+    ],
+    "base_pct": 7.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 6,
+     "film notes": 10
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "skip rate|watch time|metrics|views",
+      "",
+      1700
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "story/metrics.md story/growth-analysis-3-nov.md",
+      "youtube|YT",
+      "",
+      651
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "story/growth-analysis-3-nov.md story/growth-analysis-18-oct.md research/*.md not",
+      "youtube|\\bYT\\b",
+      "",
+      869
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "wc story/metrics.md && head -c 9000 story/metrics.md",
+      "",
+      7140
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "youtube|\\bYT\\b|shorts",
+      "",
+      1999
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "first strike|hegseth|instagram|reels",
+      "",
+      8793
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "git (fetch|index-pack|fetch-pack|remote)",
+      "",
+      197
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "sed -n '186,206p;254,288p' story/metrics.md",
+      "",
+      5434
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "story/metrics.md source/say* source/reply* guides/film-quality-rules.md guides/j",
+      "TERFwarts|MidTerminal|Halo No|Roadster",
+      "",
+      5348
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sed -n '71,170p' /tmp/claude-limits/mcp-20996-2593.txt | cut -c1-900",
+      "",
+      4844
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "git (fetch|index-pack)",
+      "",
+      183
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "python3 - <<'E' p='story/metrics.md' s=open(p).read().rstrip('\\n') s+=''' ## Sna",
+      "",
+      989
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/60ece524-1622-5786-bf66-64697200dad",
+      "python3 -I -c ' import json,re d=json.load(open(\"/root/.claude/projects/-home-us",
+      "",
+      2298
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "git (fetch|index-pack)",
+      "",
+      410
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "git fetch -q --shallow-since",
+      "",
+      641
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "time timeout 80 git fetch -q --no-tags origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      733
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {},
