@@ -135,3 +135,6 @@ library chair: references/props/royal-library-cards/library-windsor-royal-librar
 bracket clock: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 miniatures panel: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
 library carpet: references/props/royal-library-cards/library-windsor-royal-library-arthistoryfestival.jpg
+
+# First Strike
+miami: references/first-strike/sam-1-miami-from-the-water.jpg; references/first-strike/sam-2-miami-from-above-day.jpg; references/first-strike/sam-3-miami-from-above-sunset.jpg

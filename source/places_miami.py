@@ -25,6 +25,7 @@ from setparts import dk, mix     # noqa: E402
 LENS = {'bay': (2.5, 1236., 2376.), 'air': (150., 640., 1200.)}      # height (m), the horizon's row, the lens (dots)
 SPEED = 23.                      # metres a second the air view slides to the right
 START = {'bay': 0., 'air': 0.}   # when each view's shot begins on the film's clock (the film sets it)
+THINGS = {}                      # {view: [things]}: drones, missiles, lasers: anything with items(blast.View, seconds of the shot) -> [(metres away, paint(array))], each laid at its own distance among the towers
 RAID = {}                        # {view: miami_hit.attack(...)}: the city under attack; empty, it stands whole
 LW, DT = 2, 1                    # the outline and the line inside a shape, in dots of a 1080 page
 SUN = (.86, -.51)                # where the light comes from, on the plan: over the sea on the right, a little on our side
@@ -93,6 +94,13 @@ class Lens:
 
 def lens(view, t, zoom=(1., 540., 960.), k=1.):
     return Lens(view, 58. + SPEED * (t - START['air']) if view == 'air' else 0., zoom, k)
+
+
+def view_of(L):
+    """The same camera as blast.py and swarm.py know it (they write a place as x, up, away)."""
+    import blast
+    z, cx, cy = L.zoom
+    return blast.View((L.x, L.up, 0.), L.f * z, (L.hz - cy) * z + 960., (540. - cx) * z + 540., 3., 1080 * L.k)
 
 
 def rough(q, key, ppm, amp=1.9, shut=True):
@@ -636,7 +644,7 @@ STYLES = (('balcony', WHITE, (116, 150, 180)), ('balcony', CREAM, (128, 132, 150
           ('grid', WHITE, (124, 150, 180)), ('rib', CREAM, (124, 128, 150)), ('glass', (140, 166, 192), (78, 122, 166)), ('balcony', (244, 212, 172), (134, 118, 128)), ('bands', (228, 206, 188), (100, 122, 152)),
           ('balcony', (214, 232, 232), (100, 160, 176)), ('rib', WHITE, (92, 128, 168)), ('grid', (232, 184, 150), (120, 104, 120)), ('slab', WHITE, (112, 136, 168)))
 HEROES = (      # the ones known from the first shot, and what they stand on: (row, x from, x to) kept clear for them
-    ('panorama', 150, 628, 42, 262, 34, dict(style='glass', col=(214, 230, 240), win=(142, 188, 216), top='crown')),
+    ('panorama', 150, 628, 42, 252, 34, dict(style='glass', col=(214, 230, 240), win=(142, 188, 216), top='crown')),
     ('brown tower', 84, 612, 27, 214, 28, dict(style='balcony', col=BROWN, win=(52, 44, 50), top='plant', mark='patch')),
     ('zigzag slab', 40, 500, 58, 118, 22, dict(style='slab', col=(240, 238, 236), win=(110, 128, 156), top='plant', mark='zigzag')),
     ('navy tower', 216, 655, 32, 226, 30, dict(style='glass', col=(120, 150, 186), win=NAVY, top='plant')),
@@ -928,7 +936,9 @@ def _small():
 def small(pen, L, q, t):
     d, what, x, key = q[:4]
     if what == 'go':
-        x = x + q[4] * (t - START['air'])
+        stop = 1.6 + 2.4 * rnd(key, 'stop') if RAID.get('air') else 1e9                # under attack the cars pull up, one after another
+        u = t - START['air']
+        x = x + q[4] * (u if u < stop else stop + .5 * (1 - math.exp(-2 * (u - stop))))
         if x > coast(d) - 12:
             return
     if what == 'boat' and q[4]:
@@ -939,6 +949,9 @@ def small(pen, L, q, t):
         return
     light = haze(dict(d=d), 'air')
     line = mix(INK, light[0], light[1] * .8)
+    black = what in ('palm', 'tree') and RAID.get('air') and RAID['air'].burnt(x, d, t - START['air'])
+    if black:
+        light = (62, 54, 56), .86
     if what == 'palm':
         palm(pen, L, x, d, 8 + 5 * rnd(key, 'h'), mix(((92, 138, 88), (108, 148, 84), (78, 126, 92))[int(rnd(key, 'c') * 2.99)], *light), line, key, sway=math.sin(t * 1.2 + x))
     elif what == 'tree':
@@ -962,6 +975,9 @@ def draw_city(a, L, t, far=1e9, near=0.):
     """Everything that stands between `near` and `far` metres away, far to near."""
     pen, raid = Pen(a, L.k), RAID.get(L.view)
     todo = [(T_['d'], 'tower', T_) for T_ in city(L.view) if near <= T_['d'] < far and L.seen(T_['x'], T_['d'], T_['w']) and not (raid and raid.gone(T_['name'], t - START[L.view]))]
+    if THINGS.get(L.view):
+        v = view_of(L)
+        todo += [(d, 'fx', fn) for th in THINGS[L.view] for d, fn in th.items(v, t - START[L.view]) if near <= d < far]
     if raid:
         todo += [(d, 'fx', fn) for d, fn in raid.items(L, t - START[L.view]) if near <= d < far]
     if L.view == 'air':
@@ -1005,6 +1021,21 @@ def paint(img, view, t, between=(), zoom=(1., 540., 960.)):
     img.paste(Image.fromarray(a))
     own_line(img, view)
     return img
+
+
+# ================================================================================================ the word for places.py
+from places_parts import kind    # noqa: E402
+
+
+@kind('miami', params={'raid': 's'}, defaults={'raid': 'no'}, band=True)
+def miami(p, img, cam, a, t):
+    """The whole of Miami in one line: which camera, the place's view says (bay or air). `raid yes`: the city is destroyed during the shot, on the times RAID was given, or the usual ones."""
+    pc = a['piece']
+    view = 'air' if pc.L.p(0, 100., 0)[1] > 1300 else 'bay'
+    if a['raid'] == 'yes' and view not in RAID:
+        import miami_hit
+        RAID[view] = miami_hit.attack(view)
+    paint(img, view, t, zoom=(cam.z, cam.cx, cam.cy))
 
 
 if __name__ == '__main__':

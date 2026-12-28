@@ -2,7 +2,7 @@
 same drawing cut along a ragged line, and what falls off it falls by towers.py.
 
   attack(view, first, tallest, last) .. the whole raid, worked out once: every tower and the streets, few hits at first, then more and more; `tallest` is when the tallest tower goes. Times are the shot's own seconds
-     .targets ........ [(when, (x, d, z), name)] in the order they are hit: where a drone's laser or missile must point, and when it arrives
+     .targets ........ [(when, (x, up, away), name)] in the order they are hit, in blast.py's and swarm.py's metres: where a drone's laser or missile must point, and when it arrives
      .items(L, t) .... what to paint at t: [(metres away, paint(array))]
      .gone(name, t) .. whether the tower has been hit (then its own drawing is left out: items() has it)
   Hit(T, t, up, how, fall, full) ...... one tower of city(): struck at t, `up` of its height; how 'tip' (leans, slides off, falls) or 'blown'; full False: a far one, which only loses its top in a burst
@@ -76,6 +76,14 @@ class Hit(towers.Tower):
         self.full = full
         if full:
             self.hit(t, up, how, fall, quick, parts=(3, 3) if T['h'] > 60 else (2, 3), blast=blast, burn=True)
+            dust = [q for q in self.things if isinstance(q, B.Dust)]
+            for j, q in enumerate(dust):                                               # a whole city falls here: fewer clouds, sooner gone, or they hide the ruins
+                if j % 3:
+                    self.things.remove(q)
+                q.l, q.life, q.r = q.l * .62, q.life * .62, q.r * .85
+            for q in self.back:                                                        # a wide low block smokes from many small places, not in one giant puff
+                if isinstance(q, B.Smoke):
+                    q.r = q.r * min(1., 7.5 / (self.w * .26))
             if not smoke:
                 self.back = self.back[1:]
             if not fire:
@@ -96,13 +104,16 @@ class Hit(towers.Tower):
         low = h < 36
         self.back = []
         if smoke:
-            self.back.append(B.Smoke(self.seed + 1, mid, w * .6, t + .1, rise=17., wind=5., life=4., every=.13 if low else .2, big=w * (.2 if low else .34)))
+            self.back.append(B.Smoke(self.seed + 1, mid, w * .6, t + .1, rise=17., wind=5., life=4., every=.13 if low else .2, big=min(5., w * .2) if low else min(11., w * .34)))
         if fire:
             self.back.append(B.Fire(self.seed + 2, mid - (0, h * .03, 0), w * .8, t + .1, tall=min(w * .5, 5. + h * .14)))
+        if fire and low and self.d > 24:                                               # a deep roof burns in more than one place
+            for j, (u, n, k) in enumerate(((.24, .68, .30), (.76, .55, .34), (.56, .06, .30))):
+                self.back.insert(j, B.Fire(self.seed + 7 + j, self.world(np.array([w * u, float(np.median(self.cut[:, 1])) - 1.]), self.d * n), w * k, t + .2 + .4 * j, tall=5.))
         big = max(w * .7, h * .28) * (.85 if low else 1.)
-        self.things = [B.Burst(self.seed + 3, at - self.N * 2, t, min(big, 34.))]
+        self.things = [B.Burst(self.seed + 3, at - self.N * 2, t, min(big, 13. if low else 34.))]
         if T['d'] < 720:
-            self.things += [B.Debris(self.seed + 4, at - self.N * 3, t, 14, w * .05, throw=16., quick=quick, colours=[self.wall, self.inside]), B.Dust(self.seed + 5, self.foot + self.U * w / 2 - self.N * 3, t + .25, reach=w * 1.1, size=w * .2, life=2.6)]
+            self.things += [B.Debris(self.seed + 4, at - self.N * 3, t, 14, w * .05, throw=16., quick=quick, colours=[self.wall, self.inside]), B.Dust(self.seed + 5, self.foot + self.U * w / 2 - self.N * 3, t + .25, reach=min(w, 30.) * 1.1, size=min(w * .2, 4.5), life=2.)]
         return self
 
     # ------------------------------------------------------------------------------------------ drawing
@@ -200,16 +211,21 @@ class Scorch:
 
 class Attack:
     def __init__(self, view, hits, fires, scorch):
-        self.view, self.hits, self.fires, self.scorch = view, hits, fires, scorch
-        self.targets = sorted([(h.T_when, (float(h.struck[0]), float(h.struck[2]), float(h.struck[1])), n) for n, h in hits.items()] + [(s.t0, (s.x, s.d, 0.), f'street {i}') for i, s in enumerate(scorch)])
+        self.view, self.hits, self.fires, self.scorch, self.char = view, hits, fires, scorch, {}
+        self.targets = sorted([(h.T_when, tuple(float(v) for v in h.struck), n) for n, h in hits.items()] + [(s.t0, (s.x, 0., s.d), f'street {i}') for i, s in enumerate(scorch)])
+
+    def burnt(self, x, d, t):
+        """Whether a palm or a tree here has been burnt black by a fire beside it."""
+        if (x, d) not in self.char:
+            self.char[x, d] = min([s.t0 + .5 for s in self.scorch if abs(s.x - x) < s.wide + 5 and abs(s.d - d) < s.wide * .6 + 7], default=1e9)
+        return t > self.char[x, d]
 
     def gone(self, name, t):
         h = self.hits.get(name)
         return h is not None and t >= h.t_hit
 
     def items(self, L, t):
-        z, cx, cy = L.zoom
-        view = B.View((L.x, L.up, 0.), L.f * z, (L.hz - cy) * z + 960., (540. - cx) * z + 540., 3., 1080 * L.k)
+        view = M.view_of(L)
         out = []
         for name, h in self.hits.items():
             if t < h.T_when or not L.seen(h.T['x'], h.T['d'], h.T['w'] + (h.T['h'] if h.full else 30.) + 25.):
@@ -226,7 +242,7 @@ class Attack:
 
 
 @functools.lru_cache(4)
-def attack(view='air', first=.9, tallest=2.5, last=8.4, end=9.6):
+def attack(view='air', first=.9, tallest=2.5, last=7.1, end=9.6):
     """The raid. One hit, then a few, then too many to follow; by `last` every tower we can see has been struck."""
     city = [q for q in M.city(view) if not q['name'].startswith(('beach', 'island'))]
     lens = lambda t: M.lens(view, t + M.START[view])                                   # noqa: E731
@@ -241,6 +257,9 @@ def attack(view='air', first=.9, tallest=2.5, last=8.4, end=9.6):
         T = by[name]
         when = first + (last - first) * ((i / (n - 1)) ** .52 if i else 0.)
         hits[name] = when, T
+    for i, T in enumerate(sorted((by[k] for k in names if by[k]['d'] < 240), key=lambda q: q['x'])):      # the near roofs go while they are in the middle of the picture
+        mid = (T['x'] - 58.) / M.SPEED
+        hits[T['name']] = min(last, max(first + 1.6 + .5 * i, mid - .4)), T
     if 'panorama' in by:
         hits['panorama'] = tallest, by['panorama']
     done = {}
@@ -257,9 +276,9 @@ def attack(view='air', first=.9, tallest=2.5, last=8.4, end=9.6):
         fall = 1 if gap[1] >= gap[-1] else -1
         shown = lens(when).seen(T['x'], T['d'], T['w'])
         full = T['d'] < 730 and T['h'] > 44 and shown and T['top'] != 'round' and 'foot' not in T
-        up = .34 + .30 * key if T['h'] > 90 else .42 + .26 * key
+        up = .24 + .30 * key if T['h'] > 90 else .32 + .28 * key
         if name == 'panorama':
-            up, fall = .50, -1
+            up, fall = .46, -1
         if T['h'] < 36:
             up = .5
         h = Hit(T, view)
@@ -281,6 +300,12 @@ def attack(view='air', first=.9, tallest=2.5, last=8.4, end=9.6):
             if x < M.coast(d) - 12 and M.rnd('fck', c, i) < .5:
                 spots.append((x, d))
     spots = [q for q in spots if any(lens(t).seen(q[0], q[1], 10) for t in (0., 3., 6., end))]
+    for i in range(150):                                                              # parks, courts, car parks: nothing is spared
+        x, d = -40 + 420 * M.rnd('gx', i), 160 + 270 * M.rnd('gd', i)
+        c = max(k for k, v in enumerate(M.CROSS) if v < x)
+        row = next((k for k, (a, b) in enumerate(M.ROWS) if a + 4 < d < b - 4), None)
+        if row is not None and M.plot(row, c) and x < M.coast(d) - 12 and any(lens(t).seen(x, d, 10) for t in (0., 3., 6., end)):
+            spots.append((x, d))
     spots.sort(key=lambda q: M.rnd('fo', *q))
     for i, (x, d) in enumerate(spots):
         when = first + 1.2 + (last - first - 1.) * (i / len(spots)) ** .6
@@ -291,10 +316,15 @@ def attack(view='air', first=.9, tallest=2.5, last=8.4, end=9.6):
                   (x, d, B.Debris(s, (x, 1., d), when, 9, .9, throw=11., quick=1.6))]
         if i % 3 == 0:
             fires.append((x, d, B.Smoke(s, (x, 4., d), wide * .6, when + .2, rise=11., wind=4., life=3.2, every=.16, big=wide * .3)))
+    for i in range(9):                                                                 # and across the bay, the far beach
+        x, when = -500 + 330 * i + 200 * M.rnd('bx', i), first + 2.6 + (last - first - 2.6) * M.rnd('bw', i)
+        p = (x, 40., 3850.)
+        fires += [(x, 3850., B.Burst(700 + i, p, when, 95., slow=1.6)), (x, 3850., B.Fire(700 + i, (x, 0., 3850.), 170., when + .2, tall=75.)),
+                  (x, 3850., B.Smoke(700 + i, p, 90., when + .2, rise=62., wind=16., life=6., every=.4, big=52.))]
     return Attack(view, done, fires, scorch)
 
 
 if __name__ == '__main__':
     r = attack()
     for q in r.targets:
-        print('%.2f  %s  (%.0f, %.0f, up %.0f)' % (q[0], q[2], *q[1]))
+        print('%.2f  %s  (x %.0f, up %.0f, away %.0f)' % (q[0], q[2], *q[1]))
