@@ -222,26 +222,17 @@
   54.25,
   54.5,
   54.75,
-  55.0,
-  55.25,
-  55.5,
-  55.75,
-  56.0,
-  56.25,
-  56.5,
-  56.75,
-  57.0,
-  57.25
+  55.0
  ],
  "faults": [
-  "23.75 s (shot 4): fence (103.85 m away) is drawn over crane (107.50 m, nearer): passes through it on screen (52 of 230 frames checked, up to 716 px)",
-  "17.50-23.50 s: solid room SEEN: H handL shows though the lectern's panel 0.80 m wide, 1.04-1.07 m up stands between it and the camera"
+  "21.50 s (shot 4): fence (103.85 m away) is drawn over crane (107.50 m, nearer): passes through it on screen (52 of 221 frames checked, up to 717 px)",
+  "15.00-21.25 s: solid room SEEN: H handL shows though the lectern's panel 0.80 m wide, 1.04-1.07 m up stands between it and the camera"
  ],
  "untested": [],
  "world": [
-  "THROUGH: RAN on 77 frames of 230",
-  "SEEN: RAN on 77 frames of 230",
-  "OWN: RAN on 77 frames of 230"
+  "THROUGH: RAN on 78 frames of 221",
+  "SEEN: RAN on 78 frames of 221",
+  "OWN: RAN on 78 frames of 221"
  ],
- "sha1": "ae0cc4776f94f32462029faba364f88cc27244a0"
+ "sha1": "639d6be408ad4bddc139429fe4e86e9bff4ef85d"
 }
