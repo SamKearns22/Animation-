@@ -517,6 +517,299 @@
     ]
    },
    "notes_auto": 1
+  },
+  {
+   "date": "2026-12-28",
+   "chat": "ba87aee1",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.65,
+   "src": "estimate",
+   "sid": "session_01GznaATuAMTNzhi5xLERAGm",
+   "effort": "xhigh",
+   "steps": 22,
+   "hist_k": 151,
+   "kinds": {
+    "tool search": 11.2,
+    "whole-file .py read": 3.0,
+    "page.py": 1.6,
+    "renders": 9.2,
+    "pictures": 13.1,
+    "app tools (chats, files sent)": 5.3,
+    "small shell commands (listing, moving, copying)": 1.6,
+    "reading chat records": 0.3,
+    "Claude's words (thinking and writing)": 36.2,
+    "start-up reading": 17.7,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 16,
+    "whole-file .py read": 2,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 13,
+    "other": 7
+   },
+   "split": {
+    "usd": 2.3963,
+    "total": 2.3963,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 33.4,
+     "Claude's words": 32.5,
+     "start-up floor": 23.9,
+     "carried history": 10.2
+    },
+    "origins": {
+     "Claude's words": 48.9,
+     "start-up floor": 23.9,
+     "result: pictures": 12.4,
+     "result: tool search": 7.0,
+     "result: other": 3.7,
+     "result: page.py": 2.4,
+     "messages and reminders": 1.2,
+     "result: renders": 0.3,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.9,
+     "writing code": 22.7,
+     "thinking": 17.3,
+     "looking at pictures": 12.4,
+     "commands": 6.8,
+     "app tools (chats, files sent)": 3.5,
+     "start-up and handover tools": 2.9,
+     "reading notes": 2.3,
+     "reading kit code": 1.8,
+     "running checks and tools": 1.5,
+     "messages to Sam": 1.1,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "writing notes": 0.9,
+     "the app's notices and reminders": 0.6,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "renders": 0.3,
+     "reading chat records": 0.2,
+     "background-job notices": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 9,
+    "work_pct": 0.32,
+    "reads": [
+     [
+      "source/profile_pics.py",
+      2.8,
+      0.0307
+     ],
+     [
+      "source/signoff.py",
+      2.3,
+      0.0263
+     ],
+     [
+      "/home/user/Animation-/references/blessed/likeness/brand-card.jpg",
+      1.6,
+      0.0186
+     ],
+     [
+      "/tmp/work/s1.jpg",
+      1.6,
+      0.0179
+     ],
+     [
+      "/tmp/work/refs.jpg",
+      1.6,
+      0.017
+     ],
+     [
+      "notes/ledger/sam/5xleragm.md",
+      0.7,
+      0.0076
+     ],
+     [
+      "notes/profile-pictures-job.md",
+      0.6,
+      0.0069
+     ],
+     [
+      "/home/user/Animation-/profile/cranbrijoos-tiktok-1080.png",
+      0.2,
+      0.0019
+     ]
+    ],
+    "base_pct": 8.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 4,
+     "guides": 1,
+     "shared:profile_pics.py": 4,
+     "shared:signoff.py": 2,
+     "shared:limits.py": 1,
+     "shared:profile_words.py": 2,
+     "shared:handover.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cranbri",
+      "",
+      651
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "git|grep|find",
+      "",
+      2790
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "source/*.py guides/* notes/*.md",
+      "cranb|logo|brand|signoff|sign-off|endcard|profile",
+      "",
+      2210
+     ],
+     [
+      4,
+      "other",
+      "shared:profile_pics.py",
+      "notes/profile-pictures-job.md guides/tiktok-design.md guides/film-quality-rules.",
+      "cranbri|logo|brand",
+      "",
+      2378
+     ],
+     [
+      5,
+      "other",
+      "shared:signoff.py",
+      "source/signoff.py",
+      "cd /home/user/Animation-; cat source/signoff.py | head -150",
+      "",
+      6438
+     ],
+     [
+      8,
+      "other",
+      "shared:signoff.py",
+      "notes/ledger/sam/5xleragm.md source/signoff.py",
+      "cd /home/user/Animation-; git status -sb | head -5; git log -1 --format='%h %cd ",
+      "",
+      5337
+     ],
+     [
+      9,
+      "other",
+      "shared:profile_pics.py",
+      "source/profile_pics.py",
+      "cranbri|carton|letter|font|def |RED",
+      "",
+      2021
+     ],
+     [
+      13,
+      "other",
+      "shared:profile_pics.py",
+      "source/profile_pics.py",
+      "cd /home/user/Animation-; sed -n 19,56p source/profile_pics.py; sed -n '/^def wo",
+      "",
+      4296
+     ],
+     [
+      16,
+      "other",
+      "shared:profile_pics.py",
+      "source/profile_pics.py guides/film-quality-rules.md",
+      "end of every chat",
+      "",
+      6800
+     ],
+     [
+      17,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "image data",
+      "",
+      751
+     ],
+     [
+      22,
+      "other",
+      "shared:profile_words.py",
+      "/home/user/Animation-/source/profile_words.py source/profile_words.py",
+      "cd /home/user/Animation-; cat > /tmp/work/patch.py <<'EOF' import re p='/home/us",
+      "",
+      141
+     ],
+     [
+      34,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; python3 source/handover.py --help 2>&1 | head -25; git",
+      "",
+      2419
+     ],
+     [
+      38,
+      "other",
+      "shared:profile_words.py",
+      "source/profile_words.py notes/profile-pictures-job.md",
+      "cd /home/user/Animation-; git add source/profile_words.py profile/words notes/pr",
+      "",
+      472
+     ],
+     [
+      40,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; timeout 80 python3 source/handover.py end --film profi",
+      "",
+      584
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head -5; git log origin/claude/cr",
+      "",
+      38
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A notes && git commit -q -m \"End-of-chat chec",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 2
   }
  ],
  "checks": {}
