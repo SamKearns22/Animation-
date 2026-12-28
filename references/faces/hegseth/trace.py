@@ -31,6 +31,8 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     mouth=dict(ot=[(-47, 118), (-20, 111), (-6, 109), (0, 111), (6, 109), (20, 111), (47, 117)], it=[(-47, 118), (-18, 118), (0, 119), (18, 118), (47, 117)], ib=[(-47, 118), (-18, 118), (0, 119), (18, 118), (47, 117)], ob=[(-36, 122), (-16, 131), (0, 133), (16, 131), (36, 121)], w=2.6, teeth=9),
     clothes=suit(shirt=(240, 238, 234), tie=(38, 42, 72), jacket_dark=(44, 44, 52), top=222, w=74),
     shades=[dict(c=(218, 159, 134), p=[(0, 86), (24, 88), (46, 98), (62, 108), (80, 92), (100, 60), (113, 48), (113, 48), (140, 60), (140, 60), (140, 215), (140, 215), (-140, 215), (-140, 215), (-140, 60), (-140, 60), (-113, 48), (-113, 48), (-100, 60), (-80, 92), (-62, 108), (-46, 98), (-24, 88)])],      # light stubble: one flat patch
-    looks=dict(                                                 # First Strike: innocent joy, a boy at Christmas; the eyes go where the plan sends them (the toy)
-        toy=dict(smile=1.0, wide=.5, brow=1.9, worry=.95, lids=1.22, squint=.1, jaw=.95),            # shot 3: brows right up, delighted
-        **{'toy big': dict(smile=1.3, wide=.9, brow=2.9, worry=1.25, lids=1.42, squint=.1, jaw=1.1)}))         # shot 5: beside himself
+    # First Strike: innocent joy, a boy at Christmas; the eyes follow the toy. His brows slope down to his nose, so joy lifts their inner ends too: half of it is a minus frown, because more than .5 of `worry` is
+    # taken for sorrow while he talks (blocks_speech.kind), and he frowned on the words that matter
+    looks=dict(
+        toy=dict(smile=1.0, wide=.5, brow=1.9, worry=.45, frown=-.6, lids=1.22, squint=.1, jaw=.95),            # shot 3: brows right up, delighted
+        **{'toy big': dict(smile=1.3, wide=.9, brow=2.9, worry=.5, frown=-.95, lids=1.42, squint=.1, jaw=1.1)}))         # shot 5: beside himself

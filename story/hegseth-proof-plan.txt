@@ -8,7 +8,7 @@ view: podium
 people: H
 H: at 0 4, faces us
 H face: toy
-H hand L: on the lectern
+H hand L: on the lectern .40
 H plays: aeroplane | dive from "action"
 
 ## shot 2 (all his toys at once): to end +1.1
@@ -16,5 +16,5 @@ join: later
 view: podium
 people: H
 H: at 0 4, faces us
-H face: toy big
+H face: toy big | toy big from line 2 end
 H plays: toys big | hit from "neutralised"

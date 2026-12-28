@@ -136,8 +136,8 @@ def _loops(u):
 def toys_big(u, beat=None):
     m, d = _loops(u)
     t = 1e9 if beat is None else u - beat
-    wind = (_one(-.44, 1.46, -8, 1.06), _one(.38, 1.46, 8, 1.06))                          # the last look before it strikes
-    hit = (_one(.105, 1.318, 4, 1.14, .30), _one(.340, 1.335, 6, 1.10, .26))                # nose on tail, in front of his tie
+    wind = (_one(-.44, 1.42, -8, 1.06), _one(.38, 1.40, 8, 1.06))                          # the last look before it strikes
+    hit = (_one(.105, 1.252, 4, 1.14, .30), _one(.340, 1.270, 6, 1.10, .26))                # nose on tail, in front of his tie
     if beat is not None and t > -.62:
         b = min(u, beat - .24)
         m0, d0 = _loops(b)
@@ -184,8 +184,9 @@ def check(top=1.15, mouth=(0., 1.60), half=.70):
         for i in range(int(secs * 12)):
             q = flight(name, i / 12, beat)
             for sd, h in q['hands'].items():
+                h = np.asarray(h, float) + [0, q['bounce'] + q['shrug'], 0]                    # as drawn: his shoulders and his bounce carry the hands up with them
                 P = outline(q['toys'][sd], h)
-                v = dict(hand=h[1] - 1.24, lectern=P[:, 1].min() - top - .01, mouth=np.hypot(P[:, 0] - mouth[0], P[:, 1] - mouth[1]).min() - .16, side=half - np.abs(P[:, 0]).max())
+                v = dict(hand=h[1] - 1.24, lectern=P[:, 1].min() - top - .01, mouth=np.hypot(P[:, 0] - mouth[0], P[:, 1] - mouth[1] - q['bounce']).min() - .16, side=half - np.abs(P[:, 0]).max())
                 for k, x in v.items():
                     near[name, k] = min(near.get((name, k), 9.), float(x))
                     if x < 0:
