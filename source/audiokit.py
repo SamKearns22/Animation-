@@ -494,8 +494,39 @@ def line(name):
             x = polish(x)                 # before restore_tail, so the de-esser never eats a restored "k" or "t"
         if name in RESTORE_TAIL:
             x = restore_tail(raw, x)
+        x = last_word(name, raw, x)
         CACHE[name] = x * 10 ** ((LINE_LUFS - lufs(x)) / 20)
     return CACHE[name]
+
+
+def last_word(name, raw, x):
+    """A take's last word kept whole. A word said softly at its end ("histo-ry") was pressed down 10 dB more by the clean-up and then lost under a blast (First Strike; Sam, 28 Dec: "'History' is cut off at the
+    end"). Inside the last word only (its times as heard: NAME.words.json), what the clean-up took is put back from the recording, and an ending far under the rest of the line is lifted, 9 dB at most."""
+    import json
+    p = os.path.join(HERE, 'audio', name + '.words.json')
+    if not os.path.exists(p):
+        return x
+    W = json.load(open(p)).get('words') or []
+    if not W:
+        return x
+    from scipy.ndimage import uniform_filter1d
+    from scipy.signal import butter, sosfiltfilt
+    n = min(len(raw), len(x))
+    band = butter(3, [250, 5000], 'band', fs=SR, output='sos')
+    level = lambda y: 10 * np.log10(uniform_filter1d(sosfiltfilt(band, y[:n]) ** 2, int(.03 * SR)) + 1e-10)      # noqa: E731
+    R, X = level(raw), level(x)
+    loud = R > np.percentile(R, 97) - 14
+    g = float(np.median((X - R)[loud]))
+    at = np.arange(n) / SR
+    said = (at >= W[-1][0]) & (at <= W[-1][1] + .30) & (R > np.percentile(R, 97) - 30) & (R > np.percentile(R, 8) + 7)
+    lack = np.where(said, R + g - X, 0.)
+    lift = np.where(said, np.clip(np.percentile(X, 97) - 13 - (R + g), 0, 9), 0.)
+    k = int(.03 * SR)
+    w = uniform_filter1d(((lack > 3) | (lift > 1)).astype(float), k)
+    back = sosfiltfilt(butter(2, 90, 'high', fs=SR, output='sos'), raw[:n]) * 10 ** ((g + uniform_filter1d(lift, k)) / 20)
+    out = np.array(x, float)
+    out[:n] = out[:n] * (1 - w) + back * w
+    return out.astype(np.asarray(x).dtype)
 
 
 def noise_floor_db(x):

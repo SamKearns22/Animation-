@@ -24,7 +24,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, up left, up right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
-    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
+    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out; `.16 .12`: and that far on to it from his side), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
@@ -580,8 +580,8 @@ class Film:
                 k['jabs'] = self.hammer(k['t0'], k['t1']) if what == 'hard' else self.jabs(w, k['t0'], k['t1'])
             elif ch in ('hand R', 'hand L'):
                 m = re.match(rf'(?:to\s+)?({NUM})\s+({NUM})(?:\s+({NUM}))?$', what)
-                on = re.match(rf'on\s+(?:the\s+)?(.+?)(?:\s+({NUM}))?$', what)
-                on = on and (('on', on.group(1)) if on.group(2) is None else ('on', on.group(1), float(on.group(2))))
+                on = re.match(rf'on\s+(?:the\s+)?(.+?)(?:\s+({NUM}))?(?:\s+({NUM}))?$', what)
+                on = on and ('on', on.group(1), *(float(q) for q in on.groups()[1:] if q is not None))
                 m2 = re.match(r"in\s+(\S+)'s\s+([LR])$", what)
                 if m2 and m2.group(1) not in self.cast:
                     raise Bad(f'nobody called "{m2.group(1)}"')
@@ -918,10 +918,17 @@ class Film:
             tx = float(np.clip(x + out * (to[2] if len(to) > 2 else min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
             ty, ds = p.z1 + .75 * r + (self.lifted(w, sd, t) if p.it['kind'] == 'keyboard' else 0.), (min(q[1] for q in box), max(q[1] for q in box))
             into = min(.075, (ds[1] - ds[0]) / 2) if c_.get('facing', 0.) and view == 'front' else min(r, (ds[1] - ds[0]) / 2) if cam.tilt else 0.       # from the front, on the thing and not at its edge (his hands stopped behind the keyboard)
-            td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0] + into, ds[1] - into))
+            into = min(float(to[3]), ds[1] - ds[0]) if len(to) > 3 else into                   # the plan says how far on to it (`on the lectern .36 .16`)
+            td = float(np.clip(self.seen(s['view'], mk['x'], mk['d'])[1], ds[0] + into, ds[1] - into)) if len(to) <= 3 else ds[1] - into
         X, Y = cam.p(tx, td, ty)
         X0, Y0 = cam.foot(x, d, mk['up'], self.hang(w, t))
         k = cam.ppm(d, mk['up'])
+        if view == 'front' and to[0] == 'on' and to[1] not in self.cast and len(to) <= 3 and (self.now(self.K[w]['sits'], t)[0] or {}).get('h') is None:
+            tall, dirn = P.tall(w), 1 if sd == 'L' else -1                                   # standing at a desk or a lectern he puts his hand as far on to it as his arm goes nearly straight, as people do; on the edge by his stomach the elbow had nowhere to go but out ("that pose you are addicted to again but no human ever uses": Sam, 28 Dec)
+            for td in np.linspace(td, min(td, max(ds[0] + r, ds[0] + .02)), 14):
+                X, Y = cam.p(tx, td, ty)
+                if math.hypot((X - X0) / k - dirn * .122 * tall, (Y0 - Y) / k - .762 * tall) >= .325 * tall:
+                    break
         z = float(np.clip(d - td, -.05, .30)) + over if to[0] != 'rail' else .12              # the rail is drawn in front of him; his arm goes no further out than for a place beside him
         if view == 'front' and to[0] == 'on' and to[1] not in self.cast:                     # a desk between him and the lens shows lower down the picture than it is: the arm keeps its real length, elbow bent, never pulled straight (24 Dec)
             tall, h = P.tall(w), (self.now(self.K[w]['sits'], t)[0] or {}).get('h')
@@ -1012,20 +1019,27 @@ class Film:
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
-        for tries in range(4 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again
+        best = (9., None)
+        for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
             act.elbows = {sd: .45 for sd in toy['hands']} if toy else {}                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
             if reach:
                 f['placed'] = tuple(sd for sd, (_, far) in sorted(reach.items()) if far > .5)
-            if not reach or tries == 3:
+            put = [sd for sd, (_, far) in reach.items() if far > .99]
+            if not put:
                 break
             G = P.laid(w, PO.turn(f, view) if view != 'front' else f, view)
-            for sd, (v, far) in reach.items():
-                if far > .3:
-                    miss = v[:2] - G['hand' + sd]
-                    go[sd][:2] += np.clip(miss, -.15, .15) if far > .99 else 0.
+            miss = {sd: reach[sd][0][:2] - G['hand' + sd] for sd in put}
+            off = max(float(np.hypot(*q)) for q in miss.values())
+            if off < best[0]:
+                best = (off, f)
+            if off < .004 or tries == 7:
+                f = best[1]
+                break
+            for sd in put:
+                go[sd][:2] += np.clip(miss[sd], -.15, .15) * (1. if tries < 2 else .5)
         if h is None and not plain_:
             for q in K['shuffles']:
                 if q['t0'] <= t < q['t1']:

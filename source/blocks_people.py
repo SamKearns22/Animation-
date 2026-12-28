@@ -363,7 +363,12 @@ class Actor:
             if w <= 0:
                 continue
             J = B.joints(self.who, f)
-            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd], -.6, -.2]) if sd not in self.elbows else np.array([B.SG[sd] * self.elbows[sd], -1., -.1]))
+            hangs = float(np.clip((J['sh' + sd][1] - to[1] - .03) / .07, 0, 1))      # a hand resting lower than the shoulder: the elbow hangs under it, by his side. It was flung "well out" for every hand on a desk, a pose "no human ever uses" (Sam, 28 Dec; guides/figure-rig.md had the rule, this line did not)
+            if hangs > 0 and view == 'front' and self.seat is None and sd not in self.elbows:      # standing at a desk or a lectern: seen from the front how far ahead the hand lies cannot be told, so the arm goes out to it nearly straight, as people lean on one; folded up it was that pose again, or the hand hung in the air
+                s_, L_ = J['sh' + sd], .955 * (np.linalg.norm(J['el' + sd] - J['sh' + sd]) + np.linalg.norm(J['wr' + sd] - J['el' + sd]))
+                flat = math.hypot(to[0] - s_[0], to[1] - s_[1])
+                to[2] = to[2] * (1 - hangs) + (s_[2] + math.sqrt(max(0., L_ * L_ - flat * flat))) * hangs
+            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd] * (1 - .80 * hangs), -.6 - .4 * hangs, -.2 - .30 * hangs]) if sd not in self.elbows else np.array([B.SG[sd] * self.elbows[sd], -1., -.1]))
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
             if f.get('arms') and sd in f['arms']:                       # sat, his hands lie in his lap by name: the one that reaches does not
                 f['arms'] = {q: v for q, v in f['arms'].items() if q != sd}

@@ -22,12 +22,12 @@ BLUE, PALE = (46, 124, 232), (196, 230, 252)
 
 class In:
     """Each flies a straight line on the plan, from just outside the picture beside our eye to its own place over the city, getting further away at a steady rate; so it sweeps in huge and shrinks to a dash."""
-    FAR = 4.3                                                                             # seconds from beside us to the towers
+    FAR = 3.0                                                                             # seconds from beside us to the towers
 
-    def __init__(self, secs, first=1.1, n=195, seed=4):
+    def __init__(self, secs, first=.0, n=235, seed=4):                          # in from the first picture (Sam, 28 Dec: "make the drones come in quicker"; it was 1.1 s of calm, then slower)
         r = np.random.default_rng([33, seed])
         k = np.arange(n)
-        self.t0 = first + (secs - first - .1) * (k / n) ** .66 + np.where(k < 1, 0, r.uniform(-.06, .06, n))
+        self.t0 = first + (secs - first - .1) * (k / n) ** 1.15 + np.where(k < 1, 0, r.uniform(-.06, .06, n))
         self.z0, self.z1 = r.uniform(3.2, 6.5, n), r.uniform(560, 830, n)
         side = np.where(k == 0, -1, np.where(k == 1, 1, r.choice((-1, 1), n)))            # the first from the left, the next from the right
         u, v = r.random(n), r.random(n)
@@ -182,7 +182,7 @@ def begin(F):
     shots = F.D['shots']
     a, b, c = shots[:3]
     M.START['bay'], M.START['air'] = a['t0'], b['t0']
-    came = In(b['t0'] - a['t0'], first=1.1)
+    came = In(b['t0'] - a['t0'], first=0.)
     M.THINGS['bay'] = [came]
     end = c['t0'] - b['t0']
     tall = F.when('"entire"', b['n'], b) - b['t0']
