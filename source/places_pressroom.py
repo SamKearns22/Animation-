@@ -395,7 +395,6 @@ def press_lectern(p, img, cam, a, t):
     band = [(u, -d, lip + bow(u)) for u in us] + [(w - .008, -d, lip - deep * .55), (w - .05, -d, lip - deep * .92)] + [(u, -d, lip - deep - .018 * (1 - (u / w) ** 2)) for u in reversed(us[2:-2])] + [(-w + .05, -d, lip - deep * .92), (-w + .008, -d, lip - deep * .55)]
     F.poly(band, c, INK, LW)
     F.poly([(u, -d, lip + bow(u)) for u in us] + [(u, -d, lip + bow(u) - .020) for u in reversed(us)], (164, 176, 206), INK, DT)      # its light edge
-    F.poly([(.344, .06, h + .078), (.416, .06, h + .078), (.416, .06, h + .092), (.344, .06, h + .092)], (246, 244, 238), INK, DT)
     m = float(a['mic'])                                                               # the microphone, bent over towards him
     P = _curve([(m, h - .01), (m + .004, h + .09), (m - .004, h + .18), (m - .022, h + .235)], 8, closed=False)
     F.line([(x, d - .1, z) for x, z in P], INK, 7.)

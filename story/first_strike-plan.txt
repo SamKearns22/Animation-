@@ -25,9 +25,9 @@ view: podium
 people: H
 camera: view
 H: at 0 4, faces us
-H face: toy
+H face: toy | toy from line 3 end
 H plays: aeroplane | dive from "action"
-H hand L: on the lectern
+H hand L: on the lectern .30
 
 ## shot 4 (Havana, night; asleep, then all the missiles there are): to line 6 -0.8
 join: later
@@ -40,5 +40,5 @@ view: podium
 people: H
 camera: view
 H: at 0 4, faces us
-H face: toy big
+H face: toy big | toy big from line 6 end
 H plays: toys big | hit from "neutralised"

@@ -6,8 +6,8 @@
 - **Done:** beat sheet agreed 28 Dec, then his change (brief rows 22, 23). Five side chats opened on his word ("Proceed to open multiple chats to speed up the work"): who draws what is notes/first-strike-parts.md
 - **Also done:** acting notes (in the beats page), the plan (story/first_strike-plan.txt; it cannot be read until the places' views are in), the made sounds (source/first_strike_sound.py, measured, not yet heard by anyone)
 - **In so far:** the falling tower, blasts and swarm (28 Dec; looked at, good). His Y or changes to that clip are asked for in the practice chat, not here. Miami (looked at, excellent), and joined with the drones, lasers and missiles by source/first_strike_air.py (tried with made-up times at 1080; in motion and inside the film not yet: the plan cannot be read until `podium` and `yard` are in). Havana, the drone and the bus (looked at, excellent), its missiles hung on the end of line 4 in source/first_strike.py. Three stills sent to Sam 28 Dec: miami-drones, miami-attack, havana-yard (notes/first-strike-pics). The press room and reporters, and Hegseth with his toys (`plays:`), all joined: the whole film runs from its plan (28 Dec), effects under his voice too (source/first_strike_sound.py bed). Asked of the Hegseth chat: his two joyful faces read sly and worried, make them a delighted little boy's. The microphone moved off his collar, the paper cup taken out (his resting arm cut it). Next: his faces in, then the cast picture and one picture a shot to Sam
-- **Next (this, the main chat):** as each part's message comes in, join it; then the cast sheet and the shot board to Sam, before any movement of the whole film (Opus, high)
-- **Needs Sam:** his six recordings, whenever he likes (asked 28 Dec)
+- **Next:** on his Y: the animatic, `python3 source/first_strike.py final source/data/first-strike-clean.mp4 --small`, then finish.py; "terrorists" gets a subtitle of its own; watch him blink off the key words (15.05 s was a blink). His recordings (source/audio/first-strike-1 to -6.m4a) go in whenever they come: everything hangs on his words. Best in a fresh chat (Opus, medium) once he has answered here
+- **Needs Sam:** 1. Y to the drawings; 2. the animatic now with guessed timings, or after his six recordings. Hook Text at the first animatic
 - **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
 - **Lost / Added:** Lost: the hidden-arm gag ("What we draw"); the crossed eyes (his choice). Added: toy missile, school bus (his Y); a toy drone in his other hand in shot 5 (told to him)
 - **Open rule requests:** none. For this film only: all assets built from scratch (Sam, 28 Dec), so rule 28 (reuse first) does not apply to what is seen
@@ -27,8 +27,8 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.25 x 0.12 m | no photo on file; put in by film_plan | drawn |
-| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.22 x 0.22 m | no photo on file; put in by film_plan | drawn |
+| the toymissile held | KNOWN prop, drawn in toys.toymissile | toy missile; 0.25 x 0.12 m | photo references/first-strike/toys/toy-rockets-tenderleaf.jpg; put in by film_plan | drawn |
+| the toydrone held | KNOWN prop, drawn in toys.toydrone | toy drone; 0.22 x 0.22 m | photo references/first-strike/sam-4-cuban-drone.jpg; put in by film_plan | drawn |
 | the stage lights | set piece, drawn in places_pressroom.stage_lights | stage lights; 1x | photo references/first-strike/pressroom-ceiling-lights-wpsproav.jpg; put in by film_plan | drawn |
 | the oval sign | set piece, drawn in places_pressroom.pentagon_sign | pentagon sign; 1x | photo references/first-strike/sam-6-hegseth-podium-both-hands.jpg; put in by film_plan | drawn |
 | press flag, 3 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
@@ -43,7 +43,7 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 | quay | set piece, drawn in places_havana.h_quay | havana quay; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
 | launch | set piece, drawn in places_havana.h_launch | havana launch; 1x | photo references/first-strike/sam-5-havana-shipyard-night.jpg; put in by film_plan | drawn |
 
-Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+Shot board sent: 28 Dec, with his cast picture (notes/first-strike-pics/board: hegseth, shot-1, -2, -3, -4-missiles, -5-end); waiting for his Y. (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
 ## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
