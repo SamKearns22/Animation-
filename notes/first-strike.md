@@ -10,8 +10,9 @@
 - **His recordings are in** (seven lines, line 7 new: "God bless America.", after a silent beat). The film is 56.3 s drawn, about 47 s finished. Effects at .22 under his voice
 - **28 Dec, Sam's new acting** (over the agreed beat sheet): "switching between giving his usual serious, cocky, embarrassing speech style, facing the reporters, and then in any breaks between sentences switching to childlike excitement and playing with the toys. When he talks about the operation and strikes, he can keep his usual serious cringe ... expression but emulate the actions with the toys." Built: `plays: press` and `press big` (toys.py), `face: smug` / `toy` on the same words. Shots 3 and 5 hold a little longer either side of his words for the play
 - **28 Dec, elbows:** "glued together at the inner elbow": mended in the kit for everyone (blocks_flat `_notch`, `_crook`; only the upper arm is joined to the shoulder)
-- **Next:** on his Y: the animatic, `python3 source/first_strike.py final source/data/first-strike-clean.mp4 --small`, then finish.py. A re-heard line 6 must keep "neutralised" spelt our way in first-strike-6.words.json
-- **Needs Sam:** Y to the new sizes and the animatic. Finer lines for every new film, or only this one? Hook Text at the first animatic
+- **Animatic 1 sent 28 Dec:** animations/first-strike-animatic.mp4 (47.9 s, 540x960, his voice, subtitles, effects). Clipping check ran on 230 frames: one line, the yard's dark fence between the crane's legs (looked at: nothing to see). Not run: the fresh-viewer look (stranger.py). Nobody has heard the effects by ear: measured only
+- **Next:** his notes on it; then, on his clear Y, the full-size final (`final source/data/first-strike-clean.mp4`, then finish.py). Merge the main line first. News check again before he posts (the school-trips line is his invention)
+- **Needs Sam:** notes or Y on the animatic; his Hook Text; finer lines for every new film, or only this one?
 - **Read:** job-packs "Plan" from step 4, then "Build"; "What we draw" below first
 - **Lost / Added:** Lost: the hidden-arm gag ("What we draw"); the crossed eyes (his choice). Added: toy missile, school bus (his Y); a toy drone in his other hand in shot 5 (told to him)
 - **Open rule requests:** none. For this film only: all assets built from scratch (Sam, 28 Dec), so rule 28 (reuse first) does not apply to what is seen
