@@ -1,11 +1,11 @@
 # Keyboard Karen: the shot plan (beat sheet agreed 29 Dec: notes/keyboard-karen-beats.md). Stand-in times until Sam's recordings.
-line 1 J: The people of Gaza are suffering. Not enough supplies are getting in | at 0.9, takes 4.4
+line 1 J: The people of Gaza are suffering. Not enough supplies are getting in | at 0.9, takes 5.2
 line 2 K: What about Sudan? | after 0.0, takes 1.3
 line 3 J: Excuse me? | after 1.3, takes 0.9
 line 4 K: What about Yemen? | after 0.35, takes 1.3
 line 5 J: Well... | after 0.8, takes 0.7
 line 6 K: What about this dead cat? | after 0.7, takes 1.8
-line 7 K: This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help! | after 1.0, takes 7.4, off
+line 7 K: This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help! | after 1.0, takes 8.8, off
 
 ## shot 1: to line 2
 view: track
