@@ -157,3 +157,12 @@ miami: references/first-strike/sam-1-miami-from-the-water.jpg; references/first-
 
 toymissile: references/first-strike/toys/toy-rockets-tenderleaf.jpg
 toydrone: references/first-strike/sam-4-cuban-drone.jpg
+
+# Keyboard Karen (29 Dec: source/places_gaza.py; clothes: source/blocks_uniforms.py `press`)
+gaza land: references/keyboard-karen/gaza/08-dirt-road-negev.jpg
+gaza city: references/keyboard-karen/gaza/01-ruins-from-israel-npr.jpg; references/keyboard-karen/gaza/03-border-opb.jpg
+gaza minaret: references/keyboard-karen/gaza/03-border-opb.jpg
+gaza smoke: references/keyboard-karen/gaza/03-border-opb.jpg; references/keyboard-karen/gaza/07-smoke-bbc.jpg
+gaza wall: references/keyboard-karen/gaza/06-wall-stock.jpg
+scrub: references/keyboard-karen/gaza/09-dry-bush-negev.jpg
+scatter: references/keyboard-karen/gaza/08-dirt-road-negev.jpg; references/keyboard-karen/gaza/09-dry-bush-negev.jpg

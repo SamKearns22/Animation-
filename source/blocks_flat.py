@@ -1881,7 +1881,18 @@ def _sliver(S, G, path, m, hand, Sh, col):
     if len(by):
         c_, n_ = np.unique(by.reshape(-1, 3), axis=0, return_counts=True)
         col = tuple(int(v) for v in c_[n_.argmax()])
-    S._ink(cv2.dilate(g, q(S.lw + S.ss)) & cv2.erode(full | g, q(S.ss)), 0, 0, col)
+    fill = cv2.dilate(g, q(S.lw + S.ss)) & cv2.erode(full | g, q(S.ss))
+    if _kit(G['s'], 'rows'):                                           # armour over a shirt: the cloth beside the gap is not one colour all the way down, so each row takes its own
+        beside_ = (cv2.dilate(g, q(S.lw * 7)) & cv2.erode(t, q(S.lw * 2 + S.ss)) & ~m) > 0
+        for y in np.flatnonzero(fill.any(1)):
+            c = S.im[y][beside_[y]]
+            if len(c):
+                c_, n_ = np.unique(c, axis=0, return_counts=True)
+                c_ = c_[c_.sum(1) > 150] if (c_.sum(1) > 150).any() else c_      # not the pen
+                col = tuple(int(v) for v in c_[np.argmax([(c == u).all(1).sum() for u in c_])])
+            S._ink(fill[y:y + 1], 0, int(y), col)
+    else:
+        S._ink(fill, 0, 0, col)
     near = cv2.dilate(g, q(S.lw * 2 + S.ss))
     for e in S.edge(full | g):
         S.stroke(e, clip=near & ~hand, closed=True)

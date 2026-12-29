@@ -62,6 +62,9 @@ _LINES = dict(crop=[], beanie=_L('-116 -84, -60 -100, 0 -104, 60 -100, 116 -84')
               bob=_L('0 -196, 58 -150, 104 -80, 122 20, 120 90', '0 -196, -58 -150, -104 -80, -122 20, -120 90') + _L('0 -150, -80 -100, -100 0, -96 110', '-50 -180, -150 -120, -178 0, -172 116', '-120 -194, -220 -110, -234 0, -224 110', side=1) + _L('-20 -190, -60 -60, -66 110', '20 -190, 60 -60, 66 110', back=1))
 _BUN = dict(front=_K('0 -136, 30 -144, 44 -172, 38 -204, 18 -222, 0 -226, -18 -222, -38 -204, -44 -172, -30 -144'), side=_K('-196 -126, -178 -158, -184 -196, -212 -218, -246 -216, -270 -192, -272 -158, -250 -134, -224 -124'), mid=[(-240, -224), (-100, -226)], behind=True, turn=(38, 62), inner_from=999, lift=0)
 _SETS = dict(crop=[_CROP], quiff=[_QUIFF], curls=[_CURLS], beanie=[_BEANIE], long=[_LONG], bob=[_BOB], bald=[])
+# a bun tied high on the crown, so that it shows from the front too (Keyboard Karen: "hair tied up in a bun")
+_TOPBUN = dict(front=_K('0 -176, 34 -184, 60 -204, 66 -236, 48 -266, 14 -280, -20 -278, -52 -262, -67 -232, -58 -202, -32 -184'), side=_K('-92 -176, -56 -186, -30 -206, -24 -238, -44 -268, -80 -282, -116 -278, -146 -258, -156 -226, -142 -196, -118 -182'), mid=[(-160, -276), (-20, -280)], behind=True, top=True, turn=(38, 62), inner_from=999, lift=0)
+_COIL = _L('-46 -216, -18 -246, 22 -248, 46 -226', '-30 -200, 4 -216, 40 -206') + _L('0 0, 0 0', '-136 -222, -108 -252, -66 -250, -42 -226')[1:]
 HAIR = dict(m=('crop', 'parted', 'quiff', 'curls', 'bald', 'beanie'), w=('tied', 'bob', 'long', 'curls', 'bun', 'crop', 'beanie'))
 
 # how a face is built: soft patches moved or scaled (blocks_face.pushed; the house finish halves them, so they are written double)
@@ -96,7 +99,7 @@ WOOL = ((150, 60, 54), (56, 88, 112), (94, 104, 74), (196, 150, 70))
 MADE = {}                                                              # name -> how that head is made
 
 
-def _build(base, hair, shape, nose, glasses, beard, skin, col, wool):
+def _build(base, hair, shape, nose, glasses, beard, skin, col, wool, old=0):
     P = BF.load(base)
     P = copy.deepcopy(P)
     c = P['col']
@@ -119,7 +122,12 @@ def _build(base, hair, shape, nose, glasses, beard, skin, col, wool):
     elif hair == 'bun':
         P['hair'] = [P['hair'][0], copy.deepcopy(_BUN)]
         P['strands'] = [q for q in P['strands'] if q['p'][0][0] > -280]
+    elif hair == 'topbun':
+        P['hair'] = [P['hair'][0], copy.deepcopy(_TOPBUN)]
+        P['strands'] = [q for q in P['strands'] if q['p'][0][0] > -280]
     P['push'] = list(P.get('push', [])) + SHAPES[shape] + NOSES[nose]
+    if old:
+        _age(P, old)
     if glasses:
         P['glasses'] = copy.deepcopy(GLASSES[glasses])
     if beard:
@@ -128,9 +136,28 @@ def _build(base, hair, shape, nose, glasses, beard, skin, col, wool):
     return P
 
 
-def head(base='man', hair='parted', shape='plain', nose='plain', glasses=None, beard=None, skin=1, col='brown', wool=0):
+def _age(P, old):
+    """Years on an invented face, as the traced real ones have them: old 1, late thirties to mid forties (a fold beside the mouth, a crease under each eye); 2, fifty or so (deeper folds,
+    bags, two lines between the brows, one across the forehead, the corners of the mouth pulled down). Plain pen lines, no shading."""
+    ym = P.get('mouth_y', 110)
+    mir = lambda q: [(-x, y) for x, y in q]                                                         # noqa: E731
+    both = lambda q, **k: [dict(p=q, **k), dict(p=mir(q), **k)]                                     # noqa: E731
+    fold = [(31, ym - 46), (43, ym - 30), (50, ym - 10)] if old == 1 else [(31, ym - 48), (47, ym - 30), (56, ym - 6), (55, ym + 10)]
+    L = both(fold, w=1.5 if old == 1 else 1.9, smile=1)
+    if old > 1:
+        L += both([(33, ym + 12), (39, ym + 24), (40, ym + 36)], w=1.5) + both([(6, -34), (8, -20)], w=1.5) + [dict(p=[(-40, -66), (-6, -62), (38, -66)], w=1.4, brow=1)]
+    P['lines'] = list(P.get('lines', [])) + L
+    for k, e in P['eyes'].items():
+        sg = 1 if e['iris'][0] > 0 else -1
+        bag = [(sg * x, y) for x, y in ((34, 17), (50, 22), (68, 17))]
+        e['crease'] = list(e.get('crease', []))[:1] + [dict(p=bag, w=1.3 if old == 1 else 1.6, a=.8)]
+
+
+def head(base='man', hair='parted', shape='plain', nose='plain', glasses=None, beard=None, skin=1, col='brown', wool=0, old=0):
     a = ('invented-' + base, hair, shape, nose, glasses, beard, skin, col, WOOL[wool % 4])
     name = 'made-' + '-'.join(str(q) for q in a[:-1] + (wool % 4,))
+    if old:
+        a, name = a + (int(old),), f'{name}-old{int(old)}'
     MADE[name] = a
     return name
 

@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""MAP  The places kit's desert scrubland outside Gaza (Keyboard Karen, 29 Dec 2026; photos: references/keyboard-karen/gaza). Flat, on one plan in metres, true from any camera.
+
+  gaza land: x -400 to 400, z 0 to 60, depth -40 to 900      the empty hazy sky, the dust, darker patches of it, and the dirt track with its two wheel ruts winding from the wall to the lens (TRACK: the plan's own metres)
+  gaza city: at X 0, depth D       the skyline behind the wall: shattered blocks (floors hanging, holes, bare rods), a few still standing, rubble at their feet, a broken minaret. seed
+  gaza smoke: at X 0, depth D      one drift of grey smoke going up and leaning with the wind; it creeps (a new drawing every half second), seed, rise and girth (metres), lean
+  gaza wall: at X 0, depth D, runs X1 D1    the tall grey concrete slabs from X D to X1 D1, a watchtower, lamp poles, coils of wire on top
+  scrub: at X 0, depth D, wide 1.1, seed       a dry thorny bush;   stones: at X 0, depth D, seed      a few stones
+  scatter: at X 0, depth D, across W, along L, n 14, seed      many of both over a stretch of ground, never on the track
+
+Far things are paler, with a thinner line (haze()). Map: helpers 30 | land 60 | city 130 | smoke 215 | wall 250 | scrub, stones 320
+"""
+import math
+import random
+
+import numpy as np
+
+from body import INK
+from places_furniture import DT, lt, piece
+from places_parts import kind
+from setparts import dk, mix
+
+SKY, LOW = (206, 212, 212), (226, 220, 206)              # overhead, and along the horizon
+DUST, TRACK_C, RUT = (214, 190, 150), (228, 208, 172), (210, 188, 150)
+CONCRETE = (176, 174, 166)
+RUIN = ((178, 168, 152), (190, 180, 162), (164, 156, 146), (200, 188, 166), (170, 158, 138))
+SMOKE = ((112, 112, 116), (138, 138, 140), (160, 160, 160))
+BUSH = ((190, 160, 112), (202, 174, 126), (178, 152, 110), (206, 182, 138))
+STONE = ((186, 170, 144), (168, 154, 132), (202, 188, 162))
+# the middle of the track, metres on the plan (x across, d away from the first camera), from behind the lens to the gate in the wall
+TRACK = ((1.5, -8), (.75, -1), (.15, 3), (-.35, 6.5), (-.2, 10), (.8, 15), (1.7, 21), (1.2, 30), (-1.8, 42), (-6.6, 58), (-13, 82), (-21, 118))
+WIDE = 2.5
+
+
+def haze(c, D):
+    """A colour D metres off, gone towards the pale of the horizon."""
+    return mix(c, LOW, min(.62, max(0., (D - 25) / 420)))
+
+
+def ink(D):
+    return mix(INK, haze((120, 112, 100), D), min(.75, max(0., (D - 40) / 260)))
+
+
+def _way(n=150):
+    from scipy.interpolate import CubicSpline
+    T = np.asarray(TRACK, float)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T) ** .5)]
+    u = np.r_[np.linspace(0, s[-1] * .55, n), np.linspace(s[-1] * .55, s[-1], n // 2)[1:]]
+    P = CubicSpline(s, T)(u)
+    d = np.gradient(P, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    return P, np.stack([d[:, 1], -d[:, 0]], 1)
+
+
+_WAY = _way()
+
+
+def on_track(x, d, room=.35):
+    P, _ = _WAY
+    return np.hypot(P[:, 0] - x, P[:, 1] - d).min() < WIDE / 2 + room
+
+
+@kind('gaza land', params={'sky': 'c', 'dust': 'c'}, defaults={'sky': SKY, 'dust': DUST}, plan=True, band=True)
+def land(p, img, cam, a, t):
+    """Sky, haze, dust and the track."""
+    pc = a['piece']
+    ox, od, _ = pc.cam_at
+    f, r_ = pc._f, pc._r
+    ahead = lambda s, g, z: (ox + f[0] * g + r_[0] * s, z, od + f[1] * g + r_[1] * s)         # noqa: E731
+
+    def lay(pts, fill, line=None, lw=DT):
+        q = pc.poly3(pts)
+        if q:
+            p.poly(q, fill, line, lw)
+    lay([ahead(-900, 800, -60), ahead(900, 800, -60), ahead(900, 800, 900), ahead(-900, 800, 900)], a['sky'])
+    for k, (z, u) in enumerate(((62, .35), (34, .7), (15, 1.))):                               # the haze over the horizon: flat bands, their edges long and uneven
+        r = random.Random(k + 5)
+        top = [ahead(-420 + 21 * i, 790, z + r.uniform(-4, 4) + 5 * math.sin(i * .45 + 2 * k)) for i in range(41)]
+        lay(top + [ahead(420, 790, -5), ahead(-420, 790, -5)], mix(a['sky'], LOW, u))
+    lay([ahead(-900, -3, 0), ahead(900, -3, 0), ahead(900, 760, 0), ahead(-900, 760, 0)], haze(a['dust'], 300))
+    lay([ahead(-900, -3, 0), ahead(900, -3, 0), ahead(900, 150, 0), ahead(-900, 150, 0)], haze(a['dust'], 95))
+    lay([ahead(-900, -3, 0), ahead(900, -3, 0), ahead(900, 60, 0), ahead(-900, 60, 0)], a['dust'])
+    r = random.Random(11)
+    for i in range(46):                                                                        # broad flat patches where the ground is darker or paler, and low far rises
+        d = 1.5 * (90 ** (i / 45.)) + r.uniform(0, 1)
+        x, w, l = r.uniform(-.5, .5) * (4 + d * .9), r.uniform(.5, 1.5) * (1 + d * .06), r.uniform(.12, .34) * (1 + d * .12)
+        n = 18
+        lay([(x + w * (1 + .16 * math.sin(3 * g + i)) * math.cos(g), 0, d + l * math.sin(g) * (1 + .2 * math.cos(2 * g + i))) for g in np.linspace(0, 2 * math.pi, n, endpoint=False)],
+            haze(dk(a['dust'], .94) if i % 3 else lt(a['dust'], .22), d))
+    P, N = _WAY
+    rr = np.random.default_rng(4)
+    wob = np.convolve(rr.normal(0, 1, len(P) + 8), np.ones(5) / 5, 'same')[4:-4]
+    def ribbon(lo, hi, k, col, line, jit):
+        """The strip between lo and hi metres off the track's middle, cut where it passes the lens."""
+        L, R = P + N * (lo + jit * wob)[:, None], P + N * (hi + jit * wob[::-1])[:, None]
+        for i in range(0, len(P) - 1, k):
+            j = min(i + k, len(P) - 1)
+            D = pc.cam_d(*P[(i + j) // 2])
+            if D < -1:
+                continue
+            pts = [(x, 0, d) for x, d in L[i:j + 1]] + [(x, 0, d) for x, d in R[i:j + 1][::-1]]
+            lay(pts, haze(col, max(D, 0)))
+        if line:
+            for E in (L, R):
+                Q = [q for q in E if pc.cam_d(*q) > .25]
+                if len(Q) > 2:
+                    near = [q for q in Q if pc.cam_d(*q) < 70]
+                    if len(near) > 2:
+                        p.line([pc.P(x, 0, d) for x, d in near], dk(a['dust'], .62), DT)
+    one = np.ones(len(P))
+    ribbon(-one * WIDE / 2, one * WIDE / 2, 3, TRACK_C, True, .07)
+    for s in (-1, 1):
+        ribbon(one * (s * .66 - .12), one * (s * .66 + .12), 3, RUT, False, .02)
+
+
+# ================================================================================================ the city behind the wall
+def _ruin(r, w, h, state):
+    """One block's front: (outline, [(hole, shade)], [lines], [rods]) metres, u along and z up. state 0 standing, 1 broken at the top, 2 a stump."""
+    fl = 3.1
+    n = max(2, int(h / fl))
+    top = []
+    if state == 0:
+        top = [(-w / 2, h), (w / 2, h)]
+    else:
+        m = int(w / 1.4) + 3
+        for i in range(m + 1):
+            u = -w / 2 + w * i / m
+            q = h * (.62 if state == 1 else .32) + h * (.34 if state == 1 else .22) * math.sin(math.pi * (i / m) ** r.choice((.6, 1.4))) + r.uniform(-.09, .09) * h
+            top += [(u, round(q / fl * 2) * fl / 2 + r.uniform(-.3, .3))]
+            if r.random() < .55 and i < m:
+                top += [(u + w / m * .5, top[-1][1]), (u + w / m * .5, top[-1][1] - r.uniform(.6, 2.6))]
+    out = [(-w / 2, -1)] + top + [(w / 2, -1)]
+    roof = lambda u: np.interp(u, [q[0] for q in top], [q[1] for q in top])                      # noqa: E731
+    holes = []
+    c = max(2, int(w / 3.0))
+    for k in range(n):
+        for i in range(c):
+            u, z = -w / 2 + (i + .5) * w / c, k * fl + 1.0
+            if z + 1.7 > roof(u) - .5 or r.random() < .10:
+                continue
+            if r.random() < (.10 if state == 0 else .30):                                         # blown out: a ragged hole over two windows
+                a, b = w / c * r.uniform(.42, .72), r.uniform(1.1, 1.9)
+                if z + b + .8 < roof(u) and abs(u) + a < w / 2:
+                    holes.append([(u + a * math.cos(g) * r.uniform(.75, 1.1), z + .8 + b * math.sin(g) * r.uniform(.75, 1.1)) for g in np.linspace(0, 2 * math.pi, 9, endpoint=False)])
+                    continue
+            holes.append([(u - .55, z), (u + .55, z), (u + .55, z + 1.5), (u - .55, z + 1.5)])
+    lines = [[(-w / 2, k * fl), (w / 2, k * fl)] for k in range(1, n) if min(roof(-w / 2 + .1), roof(w / 2 - .1)) > k * fl + .4]
+    rods = [[(u, roof(u) - .2), (u + r.uniform(-.7, .7), roof(u) + r.uniform(.7, 1.9))] for u in (r.uniform(-w / 2 + .3, w / 2 - .3) for _ in range(0 if state == 0 else 5))]
+    return out, holes, lines, rods
+
+
+@piece('gaza city', (110, 1, 26), params={'spread': 'n', 'reach': 'n', 'blocks': 'n'}, defaults={'spread': 120, 'reach': 120, 'blocks': 26}, band=True)
+def city(p, img, cam, a, t):
+    """The skyline, square to the lens: far rows first."""
+    pc = a['piece']
+    x0, d0 = pc.mid[0], pc.mid[1]
+    r = random.Random(int(a.get('seed', 0)) * 17 + 3)
+    n = int(a['blocks'])
+    spots = []
+    for i in range(n):
+        spots.append((x0 + a['spread'] * ((i + r.uniform(.2, .8)) / n - .5), d0 + a['reach'] * r.random(), r.uniform(9, 17), r.uniform(11, 27), r.choice((0, 1, 1, 1, 2, 2))))
+    for i, (x, d, w, h, st) in enumerate(sorted(spots, key=lambda q: -q[1])):
+        D = pc.cam_d(x, d)
+        if D < 5:
+            continue
+        rr = random.Random(int(x * 97) + i)
+        col, ln = haze(rr.choice(RUIN), D), ink(D)
+        ux, ud = pc._r
+        at = lambda u, z: (x + u * ux, z, d + u * ud)                                             # noqa: E731,B023
+        out, holes, lines, rods = _ruin(rr, w, h, st)
+        q = pc.poly3([at(*v) for v in out])
+        if not q:
+            continue
+        for rod in rods:
+            p.line([pc.P(*at(*v)) for v in rod], ln, .8)
+        if st == 0 or rr.random() < .5:                                                          # its side, turned from the light
+            s = 1 if x < pc.cam_at[0] else -1
+            u, zt = s * w / 2, out[-2][1] if s > 0 else out[1][1]
+            e = s * w * .22
+            side = pc.poly3([at(u, -1), at(u + e, -1), at(u + e, zt - rr.uniform(0, 1.2)), at(u, zt)])
+            if side:
+                p.poly(side, dk(col, .84), ln, .9)
+        p.poly(q, col, ln, .9)
+        for hole in holes:
+            q = pc.poly3([at(*v) for v in hole])
+            if q:
+                p.poly(q, dk(col, .60), None)
+        for ln_ in lines:
+            p.line([pc.P(*at(*v)) for v in ln_], dk(col, .80), .7)
+        heap = [(-w * .75 + w * 1.5 * k / 12, (0 if k in (0, 12) else rr.uniform(.5, 1.) * (3.6 if st else 1.8))) for k in range(13)]
+        q = pc.poly3([at(*v) for v in heap])
+        if q:
+            p.poly(q, dk(col, .93), ln, .8)
+
+
+@piece('gaza minaret', (4, 4, 24), band=True)
+def minaret(p, img, cam, a, t):
+    """A minaret still up among the ruins, its top broken off."""
+    pc = a['piece']
+    x, d = pc.mid[0], pc.mid[1]
+    D = pc.cam_d(x, d)
+    if D < 5:
+        return
+    ux, ud = pc._r
+    at = lambda u, z: (x + u * ux, z, d + u * ud)                                                 # noqa: E731
+    col, ln = haze((206, 196, 174), D), ink(D)
+    for q, c in (([(-1.5, 0), (1.5, 0), (1.25, 17), (-1.25, 17)], col), ([(-2.1, 17), (2.1, 17), (2.1, 18.1), (-2.1, 18.1)], dk(col, .9)), ([(-1.1, 18.1), (1.1, 18.1), (1.05, 23), (.5, 22.2), (.1, 24.4), (-.5, 23.2), (-1.05, 23.8)], col)):
+        p.poly(pc.poly3([at(*v) for v in q]), c, ln, .9)
+    for z in (6, 11.5, 20):
+        p.poly(pc.poly3([at(-.3, z), at(.3, z), at(.3, z + 1.4), at(-.3, z + 1.4)]), dk(col, .6), None)
+
+
+# ================================================================================================ smoke
+@piece('gaza smoke', (12, 1, 70), params={'rise': 'n', 'girth': 'n', 'lean': 'n'}, defaults={'rise': 70, 'girth': 12, 'lean': .5}, band=True)
+def smoke(p, img, cam, a, t):
+    """A slow grey drift: lumps that rise a little, spread and thin out with height."""
+    pc = a['piece']
+    x, d = pc.mid[0], pc.mid[1]
+    D = pc.cam_d(x, d)
+    if D < 5:
+        return
+    ux, ud = pc._r
+    seed = int(a.get('seed', 0))
+    r = random.Random(seed * 31 + 7)
+    T = math.floor((t or 0) * 2) / 2                                                             # a new drawing twice a second: it creeps, it does not boil
+    n = 34
+    puffs = []
+    for i in range(n):
+        u0, s0, k0, off = r.random(), r.uniform(.7, 1.25), r.uniform(-1, 1), r.random() * 9
+        u = (u0 + T * .010) % 1.
+        z = a['rise'] * u ** 1.15
+        w = a['girth'] * (.42 + 1.05 * u) * s0
+        puffs.append((u, x + (a['lean'] * z * (.35 + .65 * u) + k0 * a['girth'] * (.20 + .55 * u)), z, w, off))
+    for lay_ in (0, 1):                                                                          # dark lumps behind, paler ones over them: two flat greys, no line between
+        for u, px, z, w, off in sorted(puffs, key=lambda q: q[2]):
+            c = mix(haze(SMOKE[1 if lay_ else 0], D * .25), mix(SKY, LOW, .4), min(.88, .10 + .80 * u ** 1.6))
+            k = .72 if lay_ else 1.
+            m = 36
+            pts = [(px - (0 if not lay_ else .16 * w) + k * w * .5 * math.cos(g) * (1 + .13 * math.sin(3 * g + off)), z + (0 if not lay_ else .10 * w) + k * w * .40 * math.sin(g) * (1 + .13 * math.cos(4 * g + off))) for g in np.linspace(0, 2 * math.pi, m, endpoint=False)]
+            q = pc.poly3([(x + (qx - x) * ux, max(-1, qz), d + (qx - x) * ud) for qx, qz in pts])
+            if q:
+                p.poly(q, c, None)
+
+
+# ================================================================================================ the wall
+@piece('gaza wall', (2, 1, 8), params={'runs': 'nums', 'tall': 'n', 'tower': 'n'}, defaults={'runs': (0., 200.), 'tall': 8.0, 'tower': .38}, band=True)
+def wall(p, img, cam, a, t):
+    """Slabs of concrete side by side, each a touch its own grey; wire along the top, lamp poles, one watchtower."""
+    pc = a['piece']
+    A, B_ = np.array(pc.mid[:2], float), np.array(a['runs'][:2], float)
+    way = B_ - A
+    L = float(np.linalg.norm(way))
+    e = way / L
+    H = a['tall']
+    n = int(L / 2.4)
+    r = random.Random(int(a.get('seed', 0)) + 9)
+    slabs = [(i, A + e * L * i / n, A + e * L * (i + 1) / n, r.uniform(.95, 1.05), r.uniform(-.05, .05)) for i in range(n)]
+    poles = [(A + e * L * f, None) for f in (.05, .17, .30, .47, .66, .86)]
+    for q, _ in poles:                                                                           # behind it
+        D = pc.cam_d(*q)
+        if D > 5:
+            c = haze((112, 112, 110), D)
+            p.line([pc.P(q[0], H - .5, q[1]), pc.P(q[0], H + 6.5, q[1])], mix(c, ink(D), .3), 1.5)
+            p.line([pc.P(q[0] - .9, H + 6.5, q[1]), pc.P(q[0] + .9, H + 6.5, q[1])], mix(c, ink(D), .3), 2.2)
+    tw = A + e * L * a['tower']
+    D = pc.cam_d(*tw)
+    if D > 5:                                                                                    # the watchtower: a round shaft, a wider cabin with a dark band of glass, a flat lid
+        ux, ud = pc._r
+        at = lambda u, z: (tw[0] + u * ux, z, tw[1] + u * ud)                                     # noqa: E731
+        c, ln = haze((168, 166, 158), D), ink(D)
+        for q, col in (([(-1.5, 0), (1.5, 0), (1.5, H + 5), (-1.5, H + 5)], c), ([(-1.5, H + 5), (1.5, H + 5), (2.5, H + 6.4), (-2.5, H + 6.4)], dk(c, .86)), ([(-2.5, H + 6.4), (2.5, H + 6.4), (2.5, H + 9.4), (-2.5, H + 9.4)], c),
+                       ([(-2.5, H + 7.3), (2.5, H + 7.3), (2.5, H + 8.7), (-2.5, H + 8.7)], haze((66, 78, 84), D)), ([(-2.9, H + 9.4), (2.9, H + 9.4), (2.7, H + 10.1), (-2.7, H + 10.1)], dk(c, .8))):
+            p.poly(pc.poly3([at(*v) for v in q]), col, ln, 1.)
+        for u in (-1.2, 0, 1.2):
+            p.line([pc.P(*at(u, H + 7.3)), pc.P(*at(u, H + 8.7))], ln, .8)
+        p.line([pc.P(*at(1.6, H + 10.1)), pc.P(*at(1.6, H + 13.5))], ln, .9)
+    for i, u, v, k, dz in sorted(slabs, key=lambda q: -pc.cam_d(*((q[1] + q[2]) / 2))):
+        D = pc.cam_d(*((u + v) / 2))
+        if D < 3:
+            continue
+        c, ln = haze(dk(CONCRETE, k), D), ink(D)
+        q = pc.poly3([(u[0], -1, u[1]), (v[0], -1, v[1]), (v[0], H + dz, v[1]), (u[0], H + dz, u[1])])
+        if q:
+            p.poly(q, c, ln, .9 if D < 170 else .6)
+            foot = pc.poly3([(u[0], -1, u[1]), (v[0], -1, v[1]), (v[0], .9, v[1]), (u[0], .9, u[1])])
+            p.poly(foot, dk(c, .90), None)
+            if D < 170 and i % 3 == 1:                                                           # the lifting holes
+                m = (u + v) / 2
+                p.line([pc.P(m[0], H * .80, m[1]), pc.P(m[0], H * .80 - .45, m[1])], dk(c, .6), 1.6)
+    top = []
+    for i in range(int(L / 1.1)):                                                                # wire: one loose coil
+        q = A + e * (i * 1.1)
+        top.append((q[0], H + .15 + (.85 if i % 2 else 0) + .1 * math.sin(i * 1.7), q[1]))
+    top = [q for q in top if pc.cam_d(q[0], q[2]) > 5]
+    for i in range(0, len(top) - 1, 12):
+        D = pc.cam_d(top[i][0], top[i][2])
+        if D < 200:
+            p.line([pc.P(*q) for q in top[i:i + 13]], mix(ink(D), haze(CONCRETE, D), .25), .7)
+
+
+# ================================================================================================ scrub and stones
+def _bush(p, pc, x, d, w, seed):
+    D = pc.cam_d(x, d)
+    if D < .35:
+        return
+    r = random.Random(int(seed) * 71 + 5)
+    ux, ud = pc._r
+    at = lambda u, z: (x + u * ux, z, d + u * ud)                                                 # noqa: E731
+    h = w * r.uniform(.40, .58)
+    c = haze(r.choice(BUSH), D)
+    lw = 1. if D < 9 else .8
+    k0 = 9 if D > 14 else 15
+    tips, pts = [], [(-w * .30, 0)]
+    for i in range(k0):                                                                          # a tangle of dry stalks: uneven tips fanning out, shallow gaps between them
+        g = math.pi * (i + .5) / k0 + r.uniform(-.07, .07)
+        q = r.uniform(.78, 1.12)
+        tips.append((-w / 2 * math.cos(g) * q, h * math.sin(g) ** .6 * q))
+        g2 = math.pi * (i + 1) / k0
+        pts += [tips[-1]] + ([(-w / 2 * math.cos(g2) * .80, h * math.sin(g2) ** .6 * .80)] if i < k0 - 1 else [])
+    pts.append((w * .30, 0))
+    q = pc.poly3([at(*v) for v in pts])
+    if not q:
+        return
+    sh = pc.poly3([(x + w * .52 * math.cos(g) + w * .08, 0, d + w * .14 * math.sin(g)) for g in np.linspace(0, 2 * math.pi, 16, endpoint=False)])
+    if sh:
+        p.poly(sh, haze(dk(DUST, .82), D), None)
+    p.poly(q, c, ink(D) if D > 40 else mix(INK, c, .30), lw * .85)
+    if D < 30:
+        for i, e in enumerate(tips):                                                             # the stalks themselves
+            if D < 12 or i % 2:
+                p.line([pc.P(*at(e[0] * .30, 0)), pc.P(*at(e[0] * .62, e[1] * .52)), pc.P(*at(e[0] * .93, e[1] * .93))], dk(c, .72), .7)
+
+
+def _stone(p, pc, x, d, w, r):
+    D = pc.cam_d(x, d)
+    if D < .35 or D > 45:
+        return
+    ux, ud = pc._r
+    h, c = w * r.uniform(.45, .7), haze(r.choice(STONE), D)
+    pts = [(w / 2 * math.cos(g) * r.uniform(.85, 1.1), max(0, h * math.sin(g) * r.uniform(.85, 1.1))) for g in np.linspace(0, math.pi, 7)]
+    sh = pc.poly3([(x + w * .62 * math.cos(g) + w * .12, 0, d + w * .2 * math.sin(g)) for g in np.linspace(0, 2 * math.pi, 12, endpoint=False)])
+    if sh:
+        p.poly(sh, haze(dk(DUST, .82), D), None)
+    q = pc.poly3([(x + u * ux, z, d + u * ud) for u, z in pts])
+    if q:
+        p.poly(q, c, INK if D < 25 else ink(D), .8)
+
+
+@piece('scrub', (1., .4, .5))
+def scrub(p, img, cam, a, t):
+    pc = a['piece']
+    _bush(p, pc, pc.mid[0], pc.mid[1], pc.real[0], a.get('seed', 0))
+
+
+@piece('scatter', (1, 1, .5), params={'across': 'n', 'along': 'n', 'n': 'n'}, defaults={'across': 12, 'along': 20, 'n': 16}, band=True)
+def scatter(p, img, cam, a, t):
+    """Bushes and stones over a stretch of ground, thicker further off, never on the track."""
+    pc = a['piece']
+    r = random.Random(int(a.get('seed', 0)) * 13 + 1)
+    out = []
+    for i in range(int(a['n'])):
+        x, d = pc.mid[0] + a['across'] * r.uniform(-.5, .5), pc.mid[1] + a['along'] * r.uniform(-.5, .5)
+        out.append((x, d, r.random(), r.uniform(.45, 1.35), i, random.Random(i * 7 + 1)))
+    for x, d, u, w, i, rr in sorted(out, key=lambda q: -pc.cam_d(q[0], q[1])):
+        if on_track(x, d, w / 2 + .1):
+            continue
+        if u < .62:
+            _bush(p, pc, x, d, w, i + int(a.get('seed', 0)) * 50)
+        else:
+            _stone(p, pc, x, d, .10 + .16 * rr.random(), rr)

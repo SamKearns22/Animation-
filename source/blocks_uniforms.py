@@ -13,6 +13,8 @@
     puffer R G B ............. a padded coat; scarf R G B
     polo R G B, badge R G B .. a shop's polo, collar and name badge in the second colour
     coat | hoodie ............ a zipped coat with pockets and a hood, a hoodie with its pouch and strings
+    polo ..., plain, shades .. the same polo with no badge (off duty); shades: sunglasses pushed up on the head (Keyboard Karen)
+    press R G B .............. a conflict reporter's body armour with PRESS on chest and back, and the helmet to match, over the person's own jumper or shirt; `no helmet` (Keyboard Karen: references/keyboard-karen/press)
     then, after commas: stethoscope, lanyard, hood, no helmet
   dress_as(s, line) .......... puts it on a CAST entry (blocks_people calls it)
     oxygen ................... an oxygen mask over nose and mouth with its strap round the head, its tube going down to the chest (oxygen-mask-1, -2.jpg); as a line of its own (`flat: oxygen`) it goes over
@@ -52,7 +54,7 @@ def _put(S, G, p, col, w=.9, line=None):
 def _paint(S, G, m):
     o, s = On(S, G, m), G['s']
     u = s['uni']
-    {'paramedic': _paramedic, 'scrubs': _scrubs, 'tunic': _tunic, 'crew': _crew_front, 'coat': _coat, 'hoodie': _hoodie, 'polo': _polo, 'puffer': _puffer}[u['kind']](o, s, u, FL._neck_w(G))
+    {'paramedic': _paramedic, 'scrubs': _scrubs, 'tunic': _tunic, 'crew': _crew_front, 'coat': _coat, 'hoodie': _hoodie, 'polo': _polo, 'puffer': _puffer, 'press': _press}[u['kind']](o, s, u, FL._neck_w(G))
     if u.get('jacket'):
         _life(o, s, u['jacket'], FL._neck_w(G), u['kind'] != 'crew')
 
@@ -318,8 +320,12 @@ def _over(S, G):
         return
     if u.get('stethoscope'):
         _steth(S, G, n)
-    if u.get('helmet'):
+    if u.get('helmet') == 'press':
+        _ballistic(S, G, u['armour'])
+    elif u.get('helmet'):
         _helmet(S, G)
+    if u.get('shades'):
+        _shades(S, G)
 
 
 def _tube(S, G, p, r, col, w=.7):
@@ -395,6 +401,104 @@ def _helmet(S, G):
         S.line([at(x, y) for x, y in _curve([(-156, y1 - .50 * H), (0, y1 - .56 * H), (156, y1 - .50 * H)], False)], .7)
 
 
+def letters(S, word, at, width, col, clip=None):
+    """A word in plain capitals laid on cloth or a helmet, no pen line round it. at(x, y): where a point lands on the sheet; x and y in the word's own box, x -.5 to .5 of `width`, y up from its middle, the same unit."""
+    import os
+
+    import cv2
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'DejaVuSans-Bold.ttf'), 200)
+    x0, y0, x1, y1 = f.getbbox(word)
+    im = Image.new('L', (x1 - x0 + 20, y1 - y0 + 20))
+    ImageDraw.Draw(im).text((10 - x0, 10 - y0), word, font=f, fill=255)
+    cs, _ = cv2.findContours((np.asarray(im) > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_TC89_L1)
+    k = width / (x1 - x0)
+    m = None
+    for c in cs:                                                               # the holes of P and R: left out where an odd number of outlines lie over them
+        c = c[:, 0, :].astype(float)
+        q = S.poly(np.array([at(*q) for q in np.c_[(c[:, 0] - im.width / 2) * k, (im.height / 2 - c[:, 1]) * k]]))
+        m = q if m is None else m ^ q
+    S.fill(m if clip is None else m & clip, col)
+
+
+def _press(o, s, u, n):
+    """Body armour over a shirt: wide shoulder pads, a round neck, PRESS high on the chest, rows of webbing, a belt of it round the sides."""
+    c = u['armour']
+    d, w, lo = dk(c, .74), o.w, .030
+    if o.side:
+        f, b = o.f, o.b
+        o.piece([(-b(.45) * .45, .535), (f(.45) * .55, .525), (f(.42) + .05, .440), (.5, .40), (.5, lo), (-.5, lo), (-.5, .42), (-b(.42) - .02, .47)], c, 1)
+        o.piece([(-.045, .60), (.050, .60), (.052, .36), (.030, .285), (-.030, .285), (-.056, .36)], tuple(s['top']), .9)      # the arm hole: his shirt shows round the shoulder
+        o.piece([(-.5, .235), (.5, .235), (.5, .085), (-.5, .085)], d, .8)
+        for y in (.185, .135):
+            o.line([(-.5, y), (.5, y)], .7)
+        return
+    back = o.v == 'back'
+    neck = [(n * .62, .468), (0, .456)] if back else [(n * .74, .455), (n * .40, .420), (0, .408)]
+    half = [(n * 1.02, .54), (n + .066, .515), (w(.44) * .74, .43), (w(.36) * .74, .36), (w(.30) * .84, .30), (w(.24) * 1.1, .262), (w(.1) * 1.2, lo)]
+    o.piece([(-x, y) for x, y in half[::-1]] + [(-x, y) for x, y in neck[:-1]] + neck[::-1] + half, c, 1)
+    for sg in (1, -1):                                                        # the pads on the shoulders
+        o.piece([(sg * n * 1.0, .545), (sg * (n + .070), .52), (sg * (n + .062), .455), (sg * (n + .004), .455)], d, .8)
+    for y in (.232, .172, .112):
+        o.piece([(-.5, y + .013), (.5, y + .013), (.5, y - .013), (-.5, y - .013)], d, .7)
+    if back:
+        letters(o.S, 'PRESS', lambda x, y: o.at([(-x, .335 + y)])[0], .215, WHITE, o.m)
+    else:
+        letters(o.S, 'PRESS', lambda x, y: o.at([(x, .335 + y)])[0], .215, WHITE, o.m)
+
+
+def _ballistic(S, G, c):
+    """A reporter's helmet: a round shell down over the ears, its rim turned out a little, PRESS on the front, a black strap under the chin."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    q = PO.spots(G)
+    F = B.face_of(G['s'])
+    at, y0, y1 = q['at'], F.y0, F.y1
+    H, d = y1 - y0, dk(c, .74)
+    h = lambda P: S.poly([at(x, y) for x, y in _curve(P)])                       # noqa: E731
+    if G['side']:
+        S.line([at(-52, y1 - .44 * H), at(-14, y1 - 60), at(40, y1 + 3)], 2.4, BLACK)
+        S.line([at(-96, y1 - .40 * H), at(-14, y1 - 60)], 2.4, BLACK)
+        P = [(140, y1 - .70 * H), (146, y1 - .735 * H), (128, y1 - .84 * H), (80, y0 - 14), (-20, y0 - 36), (-116, y0 - 14), (-172, y1 - .72 * H), (-184, y1 - .44 * H), (-176, y1 - .385 * H), (-110, y1 - .36 * H), (-40, y1 - .39 * H), (0, y1 - .52 * H), (40, y1 - .66 * H)]
+        S.shape(h(P), c, 1)
+        S.line([at(x, y) for x, y in _curve([(-180, y1 - .47 * H), (-104, y1 - .43 * H), (-50, y1 - .46 * H), (-12, y1 - .58 * H), (36, y1 - .72 * H), (138, y1 - .765 * H)], False)], .7)
+    elif G['view'] == 'front':
+        for sg in (1, -1):
+            S.line([at(sg * 122, y1 - .40 * H), at(sg * 104, y1 - 60), at(sg * 40, y1 + 5)], 2.4, BLACK)
+        S.line([at(-40, y1 + 5), at(40, y1 + 5)], 2.6, BLACK)
+        P = [(-122, y1 - .385 * H), (-160, y1 - .40 * H), (-164, y1 - .52 * H), (-150, y1 - .82 * H), (-92, y0 - 20), (0, y0 - 38), (92, y0 - 20), (150, y1 - .82 * H), (164, y1 - .52 * H), (160, y1 - .40 * H), (122, y1 - .385 * H), (116, y1 - .56 * H), (88, y1 - .69 * H), (0, y1 - .72 * H), (-88, y1 - .69 * H), (-116, y1 - .56 * H)]
+        S.shape(h(P), c, 1)
+        S.line([at(x, y) for x, y in _curve([(-158, y1 - .45 * H), (-132, y1 - .60 * H), (-96, y1 - .74 * H), (0, y1 - .77 * H), (96, y1 - .74 * H), (132, y1 - .60 * H), (158, y1 - .45 * H)], False)], .7)
+        letters(S, 'PRESS', lambda x, y: at(x, y1 - .925 * H - y), 150, WHITE)
+    else:
+        P = [(-150, y1 - .37 * H), (-164, y1 - .45 * H), (-150, y1 - .82 * H), (-92, y0 - 20), (0, y0 - 38), (92, y0 - 20), (150, y1 - .82 * H), (164, y1 - .45 * H), (150, y1 - .37 * H), (0, y1 - .33 * H)]
+        S.shape(h(P), c, 1)
+        S.line([at(x, y) for x, y in _curve([(-162, y1 - .43 * H), (0, y1 - .39 * H), (162, y1 - .43 * H)], False)], .7)
+        letters(S, 'PRESS', lambda x, y: at(x, y1 - .80 * H - y), 150, WHITE)
+
+
+def _shades(S, G):
+    """Sunglasses pushed up on top of the hair."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    q = PO.spots(G)
+    F = B.face_of(G['s'])
+    at, y0 = q['at'], F.y0
+    c, g = (46, 38, 42), (92, 78, 84)
+    if G['view'] == 'front':
+        S.line([at(-14, y0 + 34), at(0, y0 + 30), at(14, y0 + 34)], 2.6, c)
+        for sg in (1, -1):
+            S.line([at(sg * 88, y0 + 34), at(sg * 112, y0 + 62)], 2.6, c)
+            P = [(sg * x, y0 + y) for x, y in ((14, 22), (52, 12), (90, 24), (92, 46), (66, 66), (30, 62), (14, 44))]
+            S.shape(S.poly([at(*p) for p in _curve(P)]), c, 1)
+            P = [(sg * (52 + (x - 52) * .74), y0 + 38 + (y - 38) * .70) for x, y in ((14, 22), (52, 12), (90, 24), (92, 46), (66, 66), (30, 62), (14, 44))]
+            S.shape(S.poly([at(*p) for p in _curve(P)]), g, 0)
+    elif G['side']:
+        S.line([at(66, y0 + 26), at(10, y0 + 44), at(-52, y0 + 98)], 2.8, c)
+        P = [(58, y0 + 10), (82, y0 + 16), (100, y0 + 44), (90, y0 + 58), (66, y0 + 44)]
+        S.shape(S.poly([at(*p) for p in _curve(P)]), c, 1)
+
+
 def _paint_all(S, G, m):
     _paint(S, G, m)
     if G['s']['uni'].get('lanyard'):
@@ -402,6 +506,7 @@ def _paint_all(S, G, m):
 
 
 FL.KIT['uniform'] = dict(paint=_paint_all, collar=_collar, arm=_arm, leg=_leg, over=_over)
+FL.KIT['press'] = dict(FL.KIT['uniform'], own=True, rows=True, collar=lambda S, G: _press_collar(S, G))
 FL.KIT['puffer'] = dict(paint=_paint_all, collar=lambda S, G: (_collar(S, G), G['s']['uni'].get('scarf') and _scarf(S, G, G['s']['uni']['scarf'])), arm=lambda *a: _puffer_arm(*a), over=_over)
 FL.KIT['uniform_jacket'] = dict(FL.KIT['uniform'], own=True)              # under a life jacket the sleeve is another colour than the chest
 
@@ -578,12 +683,14 @@ def _polo(o, s, u, n):
         o.piece([(-.016, .425), (.016, .425), (.016, .312), (-.016, .312)], dk(top, .93), .8)
         for y in (.385, .345):
             o.ball(0, y, .0052, WHITE, .5)
+        if u.get('plain'):
+            return
         d = -1. if o.G.get('turned', 0) > 0 else 1.                    # turned in towards that side, the sleeve covers that breast: the badge is on the other one, whole
         q = lambda *P: [(x * d, y) for x, y in P]                     # noqa: E731
         o.piece(q((.034, .345), (.096, .345), (.096, .306), (.034, .306)), WHITE, .8)
         o.piece(q((.034, .345), (.096, .345), (.096, .334), (.034, .334)), u['badge'], .5)
         o.line(q((.043, .320), (.087, .320)), 1.5, BLACK)
-    elif o.v == 'left':
+    elif o.v == 'left' and not u.get('plain'):
         x = o.f(.335) - .070
         o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .314), (x - .020, .314)], WHITE, .8)
         o.piece([(x - .020, .352), (x + .020, .352), (x + .020, .341), (x - .020, .341)], u['badge'], .5)
@@ -634,8 +741,25 @@ def _puffer_arm(S, G, sd, path, rr, m):
         S.line([path[i] + e, path[i] - e], .8, clip=m)
 
 
+def _press_collar(S, G):
+    """The shirt's own collar above the armour; from the side the armour itself is laid here, as every garment is."""
+    s, n, v = G['s'], FL._neck_w(G), G['view']
+    if G['side'] and G.get('torso') is not None:
+        _paint_all(S, G, G['torso'])
+        for e in S.edge(G['torso']):
+            S.stroke(e, 1, closed=True)
+    c = dk(s['top'], 1.05)
+    if v == 'front':
+        for sg in (1, -1):
+            _put(S, G, [(sg * .010, .436), (sg * n * .94, .532), (sg * (n + .016), .508), (sg * (n + .010), .462), (sg * .044, .412)], c, .85)
+    elif G['side']:
+        _put(S, G, [(-.090, .484), (-.080, .524), (.020, .512), (.068, .480), (.080, .444), (.046, .440), (-.010, .474)], c, .85)
+    else:
+        _put(S, G, [(-n - .020, .488), (-n - .002, .524), (n + .002, .524), (n + .020, .488), (0, .476)], c, .85)
+
+
 # ------------------------------------------------------------------------------------------------ putting it on
-KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket')
+KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket', 'press')
 
 
 def _dress_new(s, kind, nums, more, line):
@@ -644,7 +768,7 @@ def _dress_new(s, kind, nums, more, line):
     opt = {}
     for q in more:
         w, *v = q.split()
-        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard', 'pin') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
+        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard', 'pin', 'plain', 'shades') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
             raise ValueError(f'flat {line!r}: after {kind} come footman, square, pin, lanyard, badge R G B, scarf R G B')
         opt[w] = col(v) or True
     if nums and (len(nums) != 3 or not all(re.fullmatch(r'\d+', q) for q in nums)):
@@ -661,7 +785,7 @@ def _dress_new(s, kind, nums, more, line):
         s.pop('design', None)
         return s
     if kind == 'polo':
-        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard')))
+        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard'), plain=bool(opt.get('plain')), shades=bool(opt.get('shades'))))
     return dict(s, kit='puffer', top=c or s['top'], uni=dict(kind='puffer', hood=False, scarf=opt.get('scarf')))
 
 
@@ -680,7 +804,7 @@ def dress_as(s, line):
         return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]
     if kind not in KINDS or not all(re.fullmatch(r'\d+', q) for q in nums) or len(nums) not in (0, 3) or any(q not in ('stethoscope', 'lanyard', 'hood', 'hoodie', 'no helmet') for q in more):
-        raise ValueError(f'flat {line!r}: {", ".join(KINDS)} (scrubs, tunic and lifejacket with R G B), then stethoscope, lanyard, hood, no helmet')
+        raise ValueError(f'flat {line!r}: {", ".join(KINDS)} (scrubs, tunic, lifejacket and press with R G B), then stethoscope, lanyard, hood, no helmet')
     c = tuple(int(v) for v in nums) or None
     short = s['wear'] == 'plain_tee'
     s, u = dict(s, kit='uniform'), dict(kind=kind, **{q: True for q in more if q in ('stethoscope', 'lanyard', 'hood')})
@@ -692,6 +816,10 @@ def dress_as(s, line):
         u.update(jacket=(206, 44, 52), helmet='no helmet' not in more)
     elif kind == 'lifejacket':
         u.update(kind='hoodie' if 'hoodie' in more else 'coat', jacket=c or (238, 104, 38))
+    elif kind == 'press':
+        u.update(armour=c or (52, 88, 140), helmet='no helmet' not in more and 'press')
+        s['uni'] = u
+        return dict(s, kit='press')
     s['uni'] = u
     if u.get('jacket'):
         s['kit'] = 'uniform_jacket'
