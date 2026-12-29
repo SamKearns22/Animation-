@@ -3,9 +3,11 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
-- **Done (29 Dec, chat 1):** the first animatic, all 8 shots, 21.5 s as he sees it (1.2x): `animations/keyboard-karen-vertical.mp4`, made on his "Just animatic for now". Subtitles, flies, engine and thud in; no voices, no Hook Text. The closer look was used on it (its finds are below)
-- **Next:** his notes on the animatic: a fresh chat, Opus, medium. Then his takes in (`takes` in the plan), then the rest of the script (Opus, high: new shots)
-- **Needs Sam:** notes on the animatic; his takes; his Hook Text; the rest of the script. His Y on the cat is asked in the cat's own chat
+- **Done (29 Dec, chat 1):** the first animatic, all 8 shots, 21.5 s as he sees it (1.2x), `animations/keyboard-karen-vertical.mp4`: no voices, no Hook Text. He said "Otherwise this is great" (29 Dec) with three notes, rows 2, 3 and 4: nothing else in it changes
+- **Next (chat 2, Opus, medium):** the three notes, then the animatic again (`--small`, only what changed is redrawn), his notes before and now with it
+  - **Row 2, the walk:** find real correspondents walking to camera first (rule 104: look, then draw). Aim: a slow, level walk at an even pace, eyes on us throughout, head steady with a slight tilt, hands together at the waist (`clasped` is a known arm word; see it with the vest), opening on "suffering" and coming back together; he stops and settles before "Not enough supplies". His script: he "approaches slowly down the track". Shot length, camera, start and end places stay (`story/keyboard_karen-plan.txt`, shot 1)
+  - **Row 4, the paw:** shot 8, from the cat's own low view as the car drives off: her black and white foreleg stretched out in front of us, held up a moment, then flopping to the road with weight, one small settle, still after. Clear of the subtitles and of the car. Same cat, `source/cat.py`; comic, no blood. Say in the reply "Added: the paw". Ask nothing first: he has asked for it
+- **Needs Sam:** his takes; his Hook Text; the rest of the script (never ask twice in one message). His Y on the cat is asked in the cat's own chat
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
 - **Open rule requests:** none
 - **Shared kit changed here:** a slowed walk or run is truly slower (`blocks_moves.slower`; it was sped up, then stood still: films drawn again would walk a little differently); a plea of any strength never scowls on a stressed word (`blocks_speech.kind`); a ground says `ground=True`, a piece standing on another says `on NAME` (`cover.py`, `places.py`); crown bun turns with the head; `ground suburb`; `camera turns`; `dangle` arm
@@ -95,6 +97,10 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 | 6 and 7 | the whip round | "The camera 180s." (from his script, not a fault) | new shot | choice: his own script; `camera turns` in the plan (film_plan) | no critique | done: the camera whips from the cat round to the car, drawn all the way round; in the animatic sent 29 Dec |
+| 2 | 1 | no time given | "Can we come up with a more sincere news reader walk-forward for shot 1?" | new | choice: he saw it and wants it better. The walk is the kit's plain walk with arms hanging, one hand up on "suffering" | no | open |
+| 3 | every shot with his face (1, 3, 4) | no time given | "Do you notice he has two lower corners of his beard not filled in?" | new | MISTAKE: the stubble's fill stops short of the jaw line at the two chin corners (bare slivers, plainest in shot 4). Tool: the beard in blocks_face (`_beard`, the BEARD ids at 265, `noink`) with `beard: stubble` and `face: jaw_wide +`: mend it there for every stubble on a wide jaw, not in his picture | no: I looked at his face close up three times and missed it | open |
+| 4 | 8 | when we look towards the back of the Range Rover | "Let's add an outstretched paw flopping to the ground when we look towards the back of the Range Rover." | new | choice: a new idea on seeing it | no critique | open |
+| 5 | 5 to 6 | the cut to the road | asked whether the flies may stop dead at the cut: "Otherwise this is great." | - | choice: taken as keep | - | done: the flies stop dead at the cut, as sent |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
