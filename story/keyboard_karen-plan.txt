@@ -108,14 +108,14 @@ camera: view 1.62 times at 812 940
 K: at 0.74 3.45, faces left, turned in
 K looks: at J
 K face: furious slight | exasperated clear from line 9 -0.15 | furious clear from "hypocrite" -0.1
-K arms: R carry L hip | upheld from line 9 -0.1 over .35
+K arms: R carry L hip | upheld from line 9 -0.05 over .5
 K nods: at "hypocrite"
 
 ## shot 11: to line 10 end +0.3
 view: both
 people: J, K
 camera: view 1.16 times at 540 1056
-changes: the strike age 0 to 60, from line 10 -1.6 by line 10 +58.4, evenly
+changes: the strike age 0 to 60, from line 10 -1.85 by line 10 +58.15, evenly
 J: at -0.24 3.45, faces right, turned in
 J looks: at K
 J face: irritated clear | exasperated slight from line 10 -1.0 over .15 | irritated big from line 10 -0.3
@@ -131,7 +131,7 @@ K nods: at "all"
 view: both
 people: J
 camera: view 2.35 times at 356 815
-changes: the strike age 0 to 60, from line 10 -1.6 by line 10 +58.4, evenly
+changes: the strike age 0 to 60, from line 10 -1.85 by line 10 +58.15, evenly
 J: at -0.24 3.45, faces right, turned in
 J looks: at K
 J face: irritated clear | irritated big from "entire" -0.1
@@ -141,7 +141,7 @@ J nods: at "entire"
 view: both
 people: K
 camera: view 2.3 times at 725 850
-changes: the strike age 0 to 60, from line 10 -1.6 by line 10 +58.4, evenly
+changes: the strike age 0 to 60, from line 10 -1.85 by line 10 +58.15, evenly
 K: at 0.74 3.45, faces left, turned in
 K looks: at J | up left from line 12 -0.15 over .15 | up from line 12 +0.1 over .15 | up right from line 12 +0.3 over .2 | at J from "obviously" -0.1 over .2
 K face: irritated clear | exasperated clear from line 12 -0.15 | furious clear from "obviously" -0.1

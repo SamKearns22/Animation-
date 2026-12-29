@@ -36,6 +36,8 @@ Need a change in the other's column? A new arm pose is yours to add in `blocks_p
 
 ## For the film (questions and requests for chat 3)
 - **Sam's note, 29 Dec, typed in chat 4 on a still of shot 11** (his picture: references/keyboard-karen/sam/arm-over-vest-29dec.jpg): "Inner right arm eating into press jacket?" Every shot where J is turned in (3, 4, 9, 11, 12). The cut-off S is already mended (0ffb92cd). Still there after merging it: the sleeve covers the vest's edge down the chest, then the vest jumps out in front of the sleeve at the first dark stripe, a notch. MISTAKE, in the shared tool: `blocks_flat.draw`, "forearms out of sight behind the body": the far sleeve is laid over the body only inside a disc of .24 round the shoulder (`up_`), so where the disc ends the order flips in one step. It wants one unbroken line: the sleeve's inner edge running down into the body's side, or the vest in front all the way below the shoulder pad. blocks_* is chat 3's, so not touched here. Answered to Sam in chat 4 (a real fault, cause found, passed to the main chat).
+- The arm note above: mended by chat 3 (28d577d3), merged here before the clip.
+- A render of this film grows about 60 to 100 MB a frame in each helper (measured here, shots 9, 12, 13): four helpers ran the machine out of memory after about 240 frames. The frames are kept, so the same command again carries on. The whole animatic will meet it too: run it in a loop (`until COMMAND; do :; done`, 4 tries at most).
 
 ## Where it stands
 - 29 Dec: opened by chat 3.
