@@ -166,8 +166,11 @@ gaza land: references/keyboard-karen/gaza/08-dirt-road-negev.jpg
 gaza city: references/keyboard-karen/gaza/01-ruins-from-israel-npr.jpg; references/keyboard-karen/gaza/03-border-opb.jpg
 gaza minaret: references/keyboard-karen/gaza/03-border-opb.jpg
 gaza smoke: references/keyboard-karen/gaza/03-border-opb.jpg; references/keyboard-karen/gaza/07-smoke-bbc.jpg
+gaza strike: references/keyboard-karen/strike/01-fireball-ap.jpg; references/keyboard-karen/strike/02-column-rising-ap.jpg; references/keyboard-karen/strike/03-billow-ap.jpg; references/keyboard-karen/strike/04-black-smoke-ap.jpg; references/keyboard-karen/strike/05-tower-smoke-aljazeera-epa.jpg; references/keyboard-karen/gaza/07-smoke-bbc.jpg
 gaza wall: references/keyboard-karen/gaza/06-wall-stock.jpg
 scrub: references/keyboard-karen/gaza/09-dry-bush-negev.jpg
 scatter: references/keyboard-karen/gaza/08-dirt-road-negev.jpg; references/keyboard-karen/gaza/09-dry-bush-negev.jpg
 suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keyboard-karen/street/01-north-carolina.jpg; references/keyboard-karen/street/03-sidewalk-mailbox.jpg
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
+gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
+gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg

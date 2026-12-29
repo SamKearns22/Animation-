@@ -136,6 +136,11 @@ FEELINGS = {
     'exasperated': [dict(brow_up=0.03, frown=-0.015, corners=-0.4, blink=True),
                     dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6, gaze_dy=-0.5, look=0.45),
                     dict(lid4=0.15, brow_up=0.06, frown=-0.035, corners=-1.1, gaze_dy=-0.7, look=0.55)],
+    # concerned: worried FOR somebody, steady and grave: the inner ends of the brows well up, eyes open and on the person, the mouth closed and a little down. Not pleading (no wide eyes, asks for nothing), not sad
+    # (eyes level, not down). For a reporter telling us how bad it is (Keyboard Karen; Sam, 29 Dec: "Have his eyebrows look concerned"; pleading and apologetic lifted the whole brow and read as calm on a thick, straight one).
+    'concerned': [dict(frown=-0.10, brow_up=-0.01, corners=-0.3, lid4=0.04),
+                  dict(frown=-0.135, brow_up=-0.015, corners=-0.55, lid4=0.04),
+                  dict(frown=-0.155, brow_up=-0.01, corners=-0.85, lid4=0.0, wide=0.1)],
 }
 
 STRENGTH = ('slight', 'clear', 'big')

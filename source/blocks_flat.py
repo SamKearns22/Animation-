@@ -762,6 +762,9 @@ def _hip_w(G, y):
     return float(np.mean([_w(G, max(y + q, -.03))[0] for q in np.linspace(-.09, .09, 13)]))
 
 
+NECK_FAR = .80                                                      # how much of the neck's far half shows turned in, beside its front width
+
+
 def _seat(S, G, over):
     """The top of the trousers, waist to crotch, one piece with the legs; the shirt's hem lies over its top edge. over: the leg drawn last."""
     s, k = G['s'], G['k']
@@ -785,6 +788,16 @@ def _seat(S, G, over):
     m = S.poly(np.vstack([out[0], crotch + (inn['L'] - inn['R']) / 2 * np.cos(np.linspace(0, math.pi, 14)[:, None]) + up * min(.5 * gap, .016 * k) * np.sin(np.linspace(0, math.pi, 14)[:, None]) if gap > 0 else [crotch], out[1][::-1]]))
     low = S.poly([c + ax * k - up * .083 * k, c - ax * k - up * .083 * k, c - ax * k - up * k, c + ax * k - up * k])
     S.shape(m, s['legs'], hide=low)
+    if s.get('belt') and top:                                          # a belt round the waistband, just under the tucked shirt: loops, a plain buckle (`belt` in a people file; Sam, 29 Dec)
+        y, h = top + .004, .038
+        band = lambda x0, x1, a, b: S.poly(body(G, [(x0, a), (x1, a), (x1, b), (x0, b)]))      # noqa: E731
+        S.shape(band(-.5, .5, y, y - h), s['belt'], .8, clip=m)
+        for x in (-.088, .088):
+            S.shape(band(x - .0055, x + .0055, y, y - h - .004), s['legs'], .7, clip=m)
+        if v_front(G):
+            S.shape(band(-.024, .024, y - .002, y - h + .002), (206, 178, 96), .8, clip=m)
+            S.shape(band(-.014, .014, y - .010, y - h + .010), s['belt'], .6, clip=m)
+            S.line(body(G, [(-.004, y - h / 2), (.024, y - h / 2)]), 1.4, (206, 178, 96))
     if gap > 0:
         u = np.linspace(0, math.pi, 14)[:, None]
         S.line(crotch + (inn['L'] - inn['R']) / 2 * np.cos(u) + up * min(.5 * gap, .016 * k) * np.sin(u), .9)
@@ -2103,6 +2116,8 @@ def _head(S, G):
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
     Q = (Q - Jn['A']) * [1, -1, 1] / u + np.array([0, 130, -90.])
+    if G['turned']:                                                  # turned in, the collar comes round with him and the neck inside it with it: its far side stays within the collar (it stuck out past it below the jaw: Sam, 29 Dec, "Neck spillover on 3/4")
+        Q[..., 0] = np.where(Q[..., 0] * G['turned'] > 0, Q[..., 0] * NECK_FAR, Q[..., 0])
     ex = {**B.acting(s, J['F']['face']), **J['F'].get('ex', {})}
     if p['head'] == 0 and abs(p['look']) > .25 and facing and 'look' not in ex:
         ex['look'] = (float(p['look']), 0.)                          # a small turn of the head is told by the eyes
@@ -2136,6 +2151,7 @@ def _head(S, G):
                 del SAME[next(iter(SAME))]
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
+    G['inward'] = d._inward if tin and hasattr(d, '_inward') else None      # what is worn on the head slides with the face as it turns in (sunglasses)
     small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
     G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in getattr(d, 'throat', getattr(d, 'side_throat', None))] if hasattr(d, 'throat') or hasattr(d, 'side_throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))

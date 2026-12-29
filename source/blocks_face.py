@@ -507,6 +507,7 @@ def said_as(ex):
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
 TURNED = 27.                                      # a head turned a little towards us: how far round, degrees. ONE number for every part of the face; where each part goes is measured (_measured), never set by eye
+EAR_IN, JAW_RUN = 17., 70.                         # turned in: how far inside the edge of the head the near ear sits (the hair shows behind it); how far below its lobe the jaw joins its own line
 SHAKE_EDGE = .7                                   # how much less than the middle of the face its outline, hair and ears move in a head shake
 
 
@@ -671,13 +672,38 @@ class Draw:
         q = [min(p[1] for p in h['front']) for h in self.P.get('hair', []) if not h.get('behind')]
         return min(q) - 2 if q and any(h.get('behind') for h in self.P['hair']) else -9e3
 
-    def _near_ear(self, X):
-        """The ear on our side: as far back as it is measured to be, and seen more from its own flat side."""
-        e = self.P['ear']; sg, al, t = -self.turned, np.radians(e.get('flare', 32)), np.radians(TURNED); hw = float(self.F.hw(e['y'])); x0 = hw - e.get('in', 3)
-        X = np.array(X, float); edge = abs(float(self._inward(np.array([sg * hw]), np.array([float(e['y'])]))[0]))
-        q = X[:, 0] * sg - x0; to = edge - e.get('in', 3) - 5 + np.where(q < 0, .15 * q, q) * .88 * np.sin(min(al + t, np.pi / 2)) / np.sin(al)      # how far out it comes in the picture
-        X[:, 0] = sg * (hw + to - edge); X[:, 2] += 260
-        return X
+    def _near_ear(self, a, b):
+        """Where a point of the ear on our side lands in the picture, turned in: a back from its front edge, b down from its middle, as the person's own `ear` shape has them. The ear is drawn flat, its own whole shape
+        seen a little from the front, standing EAR_IN inside the edge of the head, so that the hair shows behind it. (Its points used to be slid with the cheek, which pulled them into a pointed leaf stuck on the
+        edge of the face: Sam, 29 Dec, "looks very weird".)"""
+        e = self.P['ear']; sg, al, t = -self.turned, np.radians(e.get('flare', 32)), np.radians(TURNED); a, b = np.broadcast_arrays(np.asarray(a, float), np.asarray(b, float))
+        o = self._slid(np.array([[sg * float(self.F.hw(e['y'])), float(e['y']), -60.]]))[0]
+        x = o[0] + sg * (a * .88 * np.sin(min(al + t, np.pi / 2)) - EAR_IN - .10 * b)
+        return (np.stack([x, o[1] + b, np.full(x.shape, -40.)], -1) - PIVOT) @ self.R.T + PIVOT
+
+    def _ear_on(self):
+        """Turned in: the near ear laid on the side of the head, and the jaw run up to its lobe (behind the lobe is hair and neck, never cheek)."""
+        if 'ear' not in self.P or not self.turned or self._locks() or self.F.knit:
+            return
+        r, e, sg = RES, self.P['ear'], -self.turned; q = smooth(e['shape'], 160, True); lo = float(q[:, 1].max()); la = float(q[q[:, 1] > lo - 6][:, 0].mean())
+        dots = lambda T: [np.round((T[:, :2] - [self.box[0], self.box[1]]) * r * 16).astype(np.int32)]    # noqa: E731
+        ys = np.linspace(lo - 40, lo + JAW_RUN, 30); y = e['y'] + ys; hw = self.F.hw(y)
+        edge = self._slid(np.c_[sg * hw, y, np.full(len(y), -60.)]); edge = (edge - PIVOT) @ self.R.T + PIVOT
+        lobe = self._near_ear(np.full(len(ys), la), ys); w = ss(ys, lo - 6, lo + JAW_RUN)[:, None]; jaw = lobe * (1 - w) + edge * w      # from the lobe down into the jaw's own line
+        cut = np.zeros(self.N.shape, np.uint8); cv2.fillPoly(cut, dots(np.vstack([jaw, edge[::-1] + [sg * 60, 0, 0]])), 1, cv2.LINE_8, 4)
+        m = (cut > 0) & np.isin(self.N, (SKIN, BEARD)); self.N[m] = 0; self.D[m] = -200
+        self.near_ear = np.zeros(self.N.shape, np.uint8); cv2.fillPoly(self.near_ear, dots(self._near_ear(q[:, 0], q[:, 1])), 1, cv2.LINE_8, 4)
+
+    def _ear_over(self):
+        m = getattr(self, 'near_ear', None)
+        if m is not None:
+            self.N[m > 0] = EARL if self.turned > 0 else EARR; self.D[m > 0] = 200; self.near_ear = None
+
+    def _ear_front(self):
+        """The stretch down the front of the near ear with no line, between where the rim curls in and the lobe: there the ear grows out of the cheek."""
+        e = self.P['ear']; q = smooth(e['shape'], 160, True); lo, hi = q.min(0), q.max(0); h = hi[1] - lo[1]
+        q = q[(q[:, 0] < lo[0] + .28 * (hi[0] - lo[0])) & (q[:, 1] > lo[1] + .30 * h) & (q[:, 1] < lo[1] + .86 * h)]
+        return q[np.argsort(q[:, 1])]
 
     def _behind(self):
         """The side drawing's back half as outlines about the pivot: [(points, what it is)]."""
@@ -763,8 +789,8 @@ class Draw:
                     C_ = C_.copy(); q = ((C_[:, 1] < self._front_crown()) | (C_[:, 1] < self._front_crown() + 50) & (C_[:, 2] < -165) & (np.abs(C_[:, 0]) < 50)) & (I_ == HAIR); C_[q] = [0, 0, -300]
                 if far and self._locks():                        # long hair lies over it, as from the front
                     C_ = C_.copy(); e = I_ == EARL + EARR - far; C_[e] = [0, 0, -300]
-                elif far and (I_ == EARL + EARR - far).any():      # and the near one is on the side of the head that we see, a little wider
-                    C_ = C_.copy(); e = I_ == EARL + EARR - far; C_[e] = self._near_ear(C_[e])
+                elif far and (I_ == EARL + EARR - far).any():      # and the near one is laid on flat afterwards (_ear_on)
+                    C_ = C_.copy(); e = I_ == EARL + EARR - far; C_[e] = [0, 0, -300]
                 self._nearest(self._turned(C_, jaw_, hair_), I_, mid_, D, N, mid, w, h)
             if self.nk is not None:
                 for a in range(0, len(self.nk), BATCH):
@@ -955,11 +981,11 @@ class Draw:
             self.paint(m * a, col, at)
         return m, at
 
-    def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0, facing=None):
+    def stroke(self, X, w=2.2, col=INK, ends=(.25, .25), R=None, clip=None, a=1.0, seen=True, tol=9, belly=0, facing=None, flat=False):
         """A pen line: w wide, thinning to `ends` of that at each tip; hidden stretches are left out."""
         if self.hs:                                              # the house line: thin and even
             w, belly = w * self.hs['pen'], 0; ends = tuple(max(v, self.hs['ends']) for v in ends)
-        T = self.turn(X, R); k = self.seen(T, tol) if seen else np.ones(len(T), bool)
+        T = np.asarray(X, float) if flat else self.turn(X, R); k = self.seen(T, tol) if seen and not flat else np.ones(len(T), bool)      # flat: X is already where it lies in the picture
         if facing is not None:
             k = k & ((facing[0] @ self.R.T)[:, 2] > facing[1])
         if self.ink > 1.5 and w < (1.7 if not self.hs else .85):
@@ -992,7 +1018,7 @@ class Draw:
         self.im[..., :3] = INK
         if self.bg is not None:
             self.im[...] = (*self.bg, 255)
-        self.solids(); rustic.ON[0] and not self.F.knit and rustic.snip(self); BD.front_shape(self); self.turned and self._backhead()                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
+        self.solids(); rustic.ON[0] and not self.F.knit and rustic.snip(self); BD.front_shape(self); self.turned and (self._ear_on(), self._backhead(), self._ear_over())                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
         P = self.P; c = P['col']
         lw = P.get('lw', 2.6)
         # flat fills with ink, back to front; each lies under those after it, so no gap shows
@@ -1025,10 +1051,14 @@ class Draw:
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
+                if sg * self.turned < 0:
+                    self.stroke(self._near_ear(*self._ear_front().T), 7, c.get('ear', c['skin']), ends=(1, 1), clip=self.mask([i, SKIN]), flat=True)
                 for ln in P['ear'].get('lines', []):
-                    q = smooth(ln, 40); X = pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', []))
-                    X = self._near_ear(X) if sg * self.turned < 0 else X
-                    self.stroke(X, 1.7, c.get('line', INK), clip=cl, tol=14)
+                    q = smooth(ln, 40)
+                    if sg * self.turned < 0:
+                        self.stroke(self._near_ear(*q.T), 1.7, c.get('line', INK), clip=cl, flat=True)
+                        continue
+                    self.stroke(pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', [])), 1.7, c.get('line', INK), clip=cl, tol=14)
         for sh in P.get('patches', []):                            # a flat patch of another colour in the hair (dark roots)
             self.poly(self.F.on_hair(smooth(sh['p'], 120, True), 0, 0, 4), sh['c'], hair)
         for sh in P.get('shine', []):

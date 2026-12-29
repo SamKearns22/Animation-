@@ -15,4 +15,4 @@ skin: pale | hair: knot, 206 166 98
 face: chin_long +, aged 2
 eyes: 96 118 130 | lips: 186 92 100
 outfit: jumper 226 132 152, trousers 238 236 230, shoes 236 234 228
-flat: polo 226 132 152, badge 250 246 240, plain, shades
+flat: polo 226 132 152, badge 250 246 240, plain, shades, belt 134 88 54

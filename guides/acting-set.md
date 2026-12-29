@@ -24,6 +24,7 @@ Fifteen feelings at three strengths and ten gestures. **Every film picks from he
 | hopeful | brows up a touch, bright eyes on them, a small smile starting | head lifts, hands together | pleading has the corners down |
 | curious | brows up, one a little higher, eyes on the thing | the head leads: tilted, forward | failed twice in a wide shot on the face alone |
 | sincere | steady eyes straight on them, soft brows | square on, a hand to the chest, a small nod | curious tilts; this is still |
+| concerned | inner brow ends well up, outer ends down, eyes open and on them, mouth shut and a little down | still; hands together | worried FOR somebody; pleading asks, sad looks down |
 | apologetic | worried brows, eyes on them, corners down | a small bow, open palms | owns it; sheepish looks away |
 | sheepish | eyes drop first, a pressed smile, then the head away; eyes flick up and off again (4-5 s in all) | a hand to the back of the neck | |
 
