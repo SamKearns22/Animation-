@@ -50,3 +50,10 @@ This film is not yet complete. Please begin with what you have.
 ### 2026-12-29T12:56:37
 Just animatic for now
 
+### 2026-12-29T17:21:50
+Can we come up with a more sincere news reader walk-forward for shot 1?
+
+Do you notice he has two lower corners of his beard not filled in?
+
+Otherwise this is great.
+
