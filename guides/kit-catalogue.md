@@ -82,6 +82,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A leap, pounce or attack, and the victim's fall | `source/pounce.py`, `source/attack.py` | wolves and people; other animals: learn first |
 | Humpback whale from any view, five patterns; climbs, dives, blows | `source/whale.py` | `reel OUT.mp4 --small` |
 | Horse, pony, donkey with a rider: walk, trot, canter, gallop | `source/mounts.py` | side on, an old plain drawing; the look Sam passed: `notes/learn/horse-gallop` |
+| A black and white cat, life size: runs, brakes, stands, turns its head to us, is alarmed; front on; dead, hung by the scruff and swinging by weight (Xs, tongue) | `source/cat.py` | flat, traced from photos; planted paws cannot slide; `arrive`, `stand`, `front`, `dead`; no view from behind; not yet passed by Sam (29 Dec) |
 | Arceus, 3.2 m, white and gold: stands, stamps, strains, rears, floats, lands, looks back over its shoulder, opens its mouth; rope loops for neck and wheel | `source/arceus.py` | side on, flat, traced from Sam's picture; planted hooves cannot slide; passed by Sam, 25 Dec ("Perfect") |
 | Cars in 3D: a 1970s muscle car and a police saloon, whole or crashed, people seen through the glass, lights | `source/gta_cars.py` | a new car is a new `SPECS` entry |
 | Rollercoaster ride front on, riders and camera on springs | `source/coaster.py`, `source/coaster_practice.py` | `notes/learn/coaster/coaster-practice.mp4` |

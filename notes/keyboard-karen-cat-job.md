@@ -1,7 +1,7 @@
 # Keyboard Karen practice: the cat (Sam's Y, 29 Dec; question 4 of notes/keyboard-karen-beats.md)
 
 **What Sam said yes to:** "A short practice clip of the cat running, stopping and turning first, as we've never drawn a cat." His answer: "4y".
-**State:** STARTED 29 Dec, its own chat; do not open it again. The film's main chat ("Keyboard Karen satire script") draws the people, the places, the car, the flies and the BLAM meanwhile: draw none of those here.
+**State:** DRAWN 29 Dec, clip sent to Sam (animations/keyboard-karen-cat-practice.mp4); his Y or N on it is awaited, in the cat's own chat. Do not open it again. The film's main chat ("Keyboard Karen satire script") draws the people, the places, the car, the flies and the BLAM meanwhile: draw none of those here.
 **The film:** Keyboard Karen, a satire of "what about" comments, come to life. A woman thrusts a dead cat at a reporter; then we see the same cat alive on an American suburban road, about to meet a Range Rover. We never see it struck.
 
 ## The cat
@@ -24,4 +24,11 @@ Black and white, short hair, an ordinary grown cat (about 0.46 m long without th
 - It is process work, under this job's name (`ledger.py appcost keyboard-karen-cat-job COST --stage process`).
 
 ## For the film
-(to be filled: how to call it, how long a drawing takes, what it cannot do)
+Everything is in `source/cat.py` (its MAP is at the top). S is a `blocks_flat.Sheet` in metres, the ground at height 0; `practice_page` at the foot of the file is a worked example of both shots.
+- **Shot 6, alive:** `cat.draw(S, cat.arrive(t, stop=X, come=1.0, t_look=1.75, t_alarm=2.45))`. It is `come` metres left of `stop` at t=0, so begin with it out of the picture: come = stop + half the picture's width + 0.27. `face=-1` runs in from the right. It has stopped about 0.9 s after t=0 and is settled by about 1.9 s; `t_look` and `t_alarm` move to fit the line. Its own ground shadow comes with it (`shadow=False` in the pose turns it off).
+- **Shot 5, dead, in Karen's fist:** work out where her hand is at any time as `hand(t) -> (x, y)`, draw her, then `cat.dead(S, t, hand, arm=None)`, then lay her circle hand over it again at that point. t=0 is before it moves: the swing is worked out from how the hand has moved since. `cat.hoist(at, t0, rise, secs, side)` is a ready path (up fast from below, held). From hand to hind paws 0.46 m, to the tail's tip 0.56 m: allow for it under her fist.
+- **Also there:** `cat.stand(x, look, alarm)`, `cat.run(t, x0, v)`, and `cat.front(S, x, alarm)`, the whole cat facing us (for the shot from the car, if wanted).
+- **Time:** about 0.25 to 0.4 s a drawing on a 1080 x 1920 page.
+- **It cannot (yet):** be seen from behind or from above, sit, lie, jump or miaow; run at more than about 1.7 m a second (its strides are short; say `stride=` longer and look at `cat.LATE`).
+- **Chosen here:** the dead cat's Xs are on pale round eyes, as black Xs do not show on black fur; its body is long and stretched because it hangs.
+- **Looked at:** `python3 source/cat.py sheet|runs|deads OUT.jpg`. In the run a planted paw moves 0 mm; in the stop the front paws slide 4 to 6 cm on purpose, as a skid.

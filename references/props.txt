@@ -119,6 +119,9 @@ ball cage: references/places/christmas-preach/shop-04-bikes-aisle-swindon-adver.
 counter notice: references/christmas-preach/shop-notice-target-2021.jpg
 picture band: references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg
 
+# Keyboard Karen (source/cat.py)
+cat: references/keyboard-karen/cat/03-on-road-facing.jpg; references/keyboard-karen/cat/01-running.jpg; references/keyboard-karen/cat/05-frightened-face.jpg; references/keyboard-karen/cat/06-held-by-the-scruff.jpg
+
 # Christmas Preach, the drive (source/arceus.py): Sam's own pictures
 arceus: references/christmas-preach/sam-4-arceus-design.jpg; references/christmas-preach/sam-5-arceus-leaping.jpg
 

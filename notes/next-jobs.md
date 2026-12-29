@@ -40,4 +40,4 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **3D kept out of the kits** (Sam, 24 Dec): DONE 24 Dec, notes/flat-audit-24-dec.md. Left over, only if Sam asks: Cyclops's visor, Reed's grey streak and moustache and Gambit's headband from the side (Dumbsday is finished).
 
 ## Added 29 Dec (Sam)
-- **Keyboard Karen's practice clip, the cat** (Sam's Y, 29 Dec): STARTED 29 Dec, its own chat; do not open it again. notes/keyboard-karen-cat-job.md.
+- **Keyboard Karen's practice clip, the cat** (Sam's Y, 29 Dec): DRAWN 29 Dec, clip with Sam for his Y; do not open it again. How to use it: notes/keyboard-karen-cat-job.md, "For the film".

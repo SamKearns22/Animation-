@@ -19,6 +19,7 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'balaclava held open': (0.35, 0.40), 'santa throne': (1.2, 2.0), 'small present': (0.14, 0.12),   # The Patriot Christmas Special, 23 Dec
     'arceus': (2.4, 3.2), 'hauling rope': (1.0, 0.034),   # Christmas Preach, 25 Dec: 3.2 m tall in the games; a hauling (tug of war) rope 3 to 4 cm thick, any length
     'person': (0.45, 1.75), 'child': (0.3, 1.2),
+    'cat': (0.46, 0.25),   # Keyboard Karen, 29 Dec: a grown short-haired cat, nose to rump without the tail (about 0.25 to 0.30 m more), and its height at the shoulder
     # weapons and kit (Prepper Minister, 25 Oct): a pistol crossbow with stock out ~72 cm long, limbs ~30 cm across
     # folded; an M134-style minigun ~80-90 cm; a Glock 17 18.6 x 13.8 cm; a 24-inch machete ~60 cm; a 2-litre bottle
     # ~10.5 x 33 cm; an Echo Dot 10 x 9 cm; the film's robots 2.1 m tall
