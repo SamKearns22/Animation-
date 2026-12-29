@@ -767,7 +767,7 @@ def _hip_w(G, y):
     return float(np.mean([_w(G, max(y + q, -.03))[0] for q in np.linspace(-.09, .09, 13)]))
 
 
-NECK_FAR = .80                                                      # how much of the neck's far half shows turned in, beside its front width
+NECK_FAR = .97                                                      # how much of the neck's far half shows turned in, beside its front width: a neck is round, so all but what the collar's own turn takes (it was .80 to hide inside a collar drawn too narrow, 29 Dec)
 
 
 def _seat(S, G, over):
