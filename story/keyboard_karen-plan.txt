@@ -11,6 +11,7 @@ line 9 K: You're clearly just a hypocrite. | after .8, takes 2.3
 line 10 K: Gaza, Gaza, Gaza. That's all you people talk about, as if nobody else in the world is suffering. | after 2.3, takes 6.6
 line 11 J: You expect me to acknowledge the entire pantheon of suffering every time I open my mouth? | after .35, takes 5.4
 line 12 K: Urgh, obviously! | after .45, takes 1.9
+sound: explosion | at line 10 -1.1, gain .6
 
 ## shot 1: to line 2
 view: track
@@ -95,9 +96,10 @@ J looks: at K
 J face: irritated slight | irritated clear from line 8 -0.1
 J arms: hang
 K: at 0.74 3.45, faces left, turned in
-K face: furious slight
+K face: furious slight | irritated clear from "expect" | furious clear from line 8 end -0.1
 K looks: at J
 K arms: R carry L hip
+K nods: at "know"
 
 ## shot 10: to line 9 end +0.35
 view: both

@@ -71,13 +71,13 @@ Shot board sent: 29 Dec (all 8 shots; notes/phone/keyboard_karen)
 | 28 | Line 1 now ends "getting in-" (the dash implies interruption) | yes |
 | 29 | Line 2 is now "Yeah? What about Sudan?" | yes |
 | 30 | Line 5 is now "Well-" (he is interrupted) | yes: she cuts him off, no pause |
-| 31 | "J and K. J looks annoyed. 'Why would you expect me to know about that?'" | part two (shot 9) |
-| 32 | "K (exasperated, holding up her hands): 'You're clearly just a hypocrite.'" | part two (shot 10) |
-| 33 | "Back to them both. J looking quite annoyed now." | part two (shot 11) |
-| 34 | "In the background, a missile lands in the city and throws up black smoke and flame." | part two (shot 11) |
-| 35 | "K (mocking): 'Gaza, Gaza, Gaza. That's all you people talk about, as if nobody else in the world is suffering.'" | part two (shot 11) |
-| 36 | "Close up. J: 'You expect me to acknowledge the entire pantheon of suffering every time I open my mouth?'" | part two (shot 12) |
-| 37 | "K (rolling her eyes, really irritated): Urgh, obviously!" | part two (shot 13) |
+| 31 | "J and K. J looks annoyed. 'Why would you expect me to know about that?'" | built, shot 9 (clip to Sam, 29 Dec) |
+| 32 | "K (exasperated, holding up her hands): 'You're clearly just a hypocrite.'" | built, shot 10: `upheld`, the cat swings with her fist (clip to Sam, 29 Dec) |
+| 33 | "Back to them both. J looking quite annoyed now." | built, shot 11: irritated, his eyes shut a moment as it lands, then crosser (clip to Sam, 29 Dec) |
+| 34 | "In the background, a missile lands in the city and throws up black smoke and flame." | built, shot 11: `gaza strike`, line 10 -1.1; burns on in 12 and 13 (clip to Sam, 29 Dec) |
+| 35 | "K (mocking): 'Gaza, Gaza, Gaza. That's all you people talk about, as if nobody else in the world is suffering.'" | built, shot 11: head wags on each Gaza, no smile (clip to Sam, 29 Dec) |
+| 36 | "Close up. J: 'You expect me to acknowledge the entire pantheon of suffering every time I open my mouth?'" | built, shot 12: chest, the fire over his shoulder (clip to Sam, 29 Dec) |
+| 37 | "K (rolling her eyes, really irritated): Urgh, obviously!" | built, shot 13: eyes left, up, right, back on "obviously" (clip to Sam, 29 Dec) |
 
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |

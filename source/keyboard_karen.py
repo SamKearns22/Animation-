@@ -57,7 +57,10 @@ BOARD_BEATS = {'1': [('"suffering"', _when('"suffering"', '1') + .3)],
                '5': [('the cat', _when('"dead"', '5') + .45)],
                '6': [('its fright', _when('"Range" -0.35', '6')), ('the whip round', _when('"Range" -0.05', '6'))],
                '7': [('it does not slow', _when('"even"', '7'))],
-               '8': [('BLAM', _when('"stop" +0.4', '8')), ('it drives off', _when('"nothing"', '8'))]}
+               '8': [('BLAM', _when('"stop" +0.4', '8')), ('it drives off', _when('"nothing"', '8'))],
+               '10': [('her hands go up', _when('line 9 +0.6', '10'))],
+               '11': [('the missile', _when('line 10 -1.25', '11')), ('it lands', _when('line 10 -0.8', '11')), ('black smoke', _when('"people"', '11'))],
+               '13': [('her eyes roll', _when('line 12 +0.3', '13'))]}
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
