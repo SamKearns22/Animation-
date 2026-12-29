@@ -436,11 +436,15 @@ def _press(o, s, u, n):
     back = o.v == 'back'
     neck = [(n * .62, .468), (0, .456)] if back else [(n * .74, .455), (n * .40, .420), (0, .408)]
     half = [(n * 1.02, .54), (n + .066, .515), (w(.44) * .74, .43), (w(.36) * .74, .36), (w(.30) * .84, .30), (w(.24) * 1.1, .262), (w(.1) * 1.2, lo)]
-    o.piece([(-x, y) for x, y in half[::-1]] + [(-x, y) for x, y in neck[:-1]] + neck[::-1] + half, c, 1)
+    turn = 0. if back else float(o.G.get('turned') or 0)                       # turned in, the arm hole on the far side goes round out of sight: the edge there runs down in one easy curve (it stood out in a step at the webbing: 29 Dec)
+    far = [(n * 1.02, .54), (n + .066, .515), (w(.44) * .80, .44), (w(.38) * .82, .38), (w(.32) * .82, .32), (w(.27) * .825, .27), (w(.21) * .86, .21), (w(.15) * .92, .15), (w(.09) * .98, .09), (w(.03) * 1.04, lo)]
+    L, R = (far if turn < 0 else half), (far if turn > 0 else half)
+    o.piece([(-x, y) for x, y in L[::-1]] + [(-x, y) for x, y in neck[:-1]] + neck[::-1] + R, c, 1)
     for sg in (1, -1):                                                        # the pads on the shoulders
         o.piece([(sg * n * 1.0, .545), (sg * (n + .070), .52), (sg * (n + .062), .455), (sg * (n + .004), .455)], d, .8)
+    end = lambda sg, y: sg * (float(np.interp(-y, [-q[1] for q in far], [q[0] for q in far])) if turn * sg > 0 else .5)      # the webbing ends where the vest does  # noqa: E731
     for y in (.232, .172, .112):
-        o.piece([(-.5, y + .013), (.5, y + .013), (.5, y - .013), (-.5, y - .013)], d, .7)
+        o.piece([(end(-1, y + .013), y + .013), (end(1, y + .013), y + .013), (end(1, y - .013), y - .013), (end(-1, y - .013), y - .013)], d, .7)
     if back:
         letters(o.S, 'PRESS', lambda x, y: o.at([(-x, .335 + y)])[0], .215, WHITE, o.m)
     else:
