@@ -10,3 +10,6 @@ FB metrics on current video
 ### 2026-12-29T19:22:34
 Are these results actually any good or am I kidding myself?
 
+### 2026-12-29T19:26:20
+251 new follows
+
