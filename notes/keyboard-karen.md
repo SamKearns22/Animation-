@@ -73,6 +73,13 @@ Shot board sent: 29 Dec (all 8 shots; notes/phone/keyboard_karen)
 |---|------|------|
 |   |      |      |
 
+## The closer look at the first animatic (blocks_look, 29 Dec; Sam's Y, 23 Dec: one film only)
+Found and mended before Sam saw it: he froze mid-step for a second (a slowed walk was sped up, then stopped: `blocks_moves.slower`); he scowled on "people of Gaza" (a slight plea counted as grave: `blocks_speech.kind`).
+Looked at and left: the leaps at 7.83 and 11.58 s are cuts; his body holds still on "Well..." on purpose (caught); his open hand goes up and down in about three drawings.
+Changed for every film: a slowed walk or run (`film_plan`, `blocks_acts.run`, `carry`, `blocks_crowd`) is now truly slower. Earlier finished films are not redrawn; one drawn again would walk a little differently.
+A new ground says `ground=True`; a set piece standing on another says `on NAME` (cover.py, places.py).
+Set beside Sam's own notes when he gives them (notes/blocks-seeing.md), then ask him whether to keep the closer look.
+
 ## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
