@@ -271,6 +271,11 @@ def _st(G, sd, name):
         if G['side']:
             return by(Sh + V(.52, -.16) * k, V(1, -.06), 1.)
         return by(P(FL._joint(s) + .36, .235), V(.96, -.05), .92)
+    if name == 'dangle':                                                # held straight out at arm's length, level with the shoulder, something hanging from the fist (Karen's dead cat, 29 Dec)
+        if G['side']:
+            return Sh + V(1, -.02) * lu, Sh + V(1, -.02) * (lu + lf) * .985
+        H = Sh + V(.985, .06) * (lu + lf) * .97
+        return Sh + (H - Sh) * lu / (lu + lf) - [0, .010 * k], H
     if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
         t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
         H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
@@ -321,7 +326,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse', 'point')
+STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 

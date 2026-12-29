@@ -127,7 +127,7 @@ def street(p, img, cam, a, t):
             q = lo + (hi - lo) * i / m
             rule((q, max(d0, od - 24)), (q, min(d1, od + 24)), joint, .9)
     lay([(ra, 0, d0), (rb, 0, d0), (rb, 0, d1), (ra, 0, d1)], a['tarmac'], INK, DT)
-    for _ in range(7):                                                                        # mended patches
+    for _ in range(0 if green else 7):                                                        # mended patches
         u, d, w, l = rnd.uniform(ra + .5, rb - 1.6), rnd.uniform(max(d0, -12), min(d1, 34)), rnd.uniform(.7, 1.5), rnd.uniform(1.2, 3.4)
         lay([(u, 0, d), (u + w, 0, d), (u + w, 0, d + l), (u, 0, d + l)], tuple(int(v * .93) for v in a['tarmac']), None)
     if green:                                                                                 # cracks sealed with tar, as American residential roads have, and a manhole

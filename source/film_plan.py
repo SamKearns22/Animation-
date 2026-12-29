@@ -750,8 +750,9 @@ class Film:
         if s.get('spin', 0) < 3:
             return img
         import cv2
-        n = int(min(460, .5 * self.level(s['view'])[1]['lens'] * math.radians(s['spin']))) | 1
-        return type(img).fromarray(cv2.blur(np.asarray(img), (n, 1), borderType=cv2.BORDER_REPLICATE)) if hasattr(img, 'size') and not isinstance(img, np.ndarray) else cv2.blur(img, (n, 1), borderType=cv2.BORDER_REPLICATE)
+        n = int(min(460, .5 * self.level(s['view'])[1]['lens'] * math.radians(s['spin'])) * img.size[0] / 1080) | 1
+        from PIL import Image
+        return Image.fromarray(cv2.blur(np.asarray(img.convert('RGB')), (n, 1), borderType=cv2.BORDER_REPLICATE)).convert(img.mode)
 
     def thing(self, view, name):
         name = re.sub(r'^the\s+', '', name)

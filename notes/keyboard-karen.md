@@ -20,7 +20,9 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| suburb homes, 2 of them | set piece, drawn in places_suburb.suburb_homes | suburb homes; 1x | photo references/keyboard-karen/street/02-detached.jpg; put in by film_plan | drawn |
+| street tree, 4 of them | set piece, drawn in places_street.street_tree | - | photo references/ad-vanced-notice/street-uptown-winter.jpg; put in by film_plan | drawn |
+| the car | set piece, drawn in places_suburb.big_car | big car; 1x | photo references/keyboard-karen/car/04-front.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 

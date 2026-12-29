@@ -27,5 +27,19 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'keyboard_karen')
 
+_F = FROM_PLAN                                   # noqa: F821
+
+
+def _when(s, shot):
+    q = next(q for q in _F.D['shots'] if q['name'] == shot)
+    return _F.when(s, q['n'], q)
+
+
+def extra(t):
+    """What the plan has no words for: the dead cat and its flies (shot 5), the live cat (6), the BLAM (7 into 8)."""
+    import karen_bits as KB
+    return KB.extra(_F, _when, t)
+
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

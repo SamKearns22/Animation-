@@ -26,7 +26,7 @@ BUSH = ((98, 138, 86), (118, 154, 96), (84, 122, 84))
 SMALL = 30                       # dots to a metre: under this a house keeps its shapes and loses its small lines
 
 
-@piece('suburb homes', (68., 18., 8.8), {'lot': 'n', 'flag': 'n'}, {'lot': 17., 'flag': -1.})
+@piece('suburb homes', (170., 18., 8.8), {'lot': 'n', 'flag': 'n'}, {'lot': 17., 'flag': -1.})
 def suburb_homes(p, img, cam, a, t):
     """A row of detached houses: a gabled front over the garage, a porch, shutters, a drive to the kerb and a mailbox."""
     F = Fr(a, p)
@@ -158,10 +158,10 @@ def big_car(p, img, cam, a, t):
     lu, lv, lz = F.lens
 
     def half(z):
-        return w - .06 * max(0., (.52 - z) / .22) - .10 * max(0., (z - .98) / .2) ** 1.5
+        return w - .03 * max(0., (.52 - z) / .22) - .07 * max(0., (z - .98) / .2) ** 1.5
 
     def lean(z):
-        return w - .12 - .20 * max(0., z - 1.15) / .7
+        return w - .10 - .14 * max(0., z - 1.15) / .7
 
     def skin(ring, wide, cols, closed=True):
         for j in range(len(ring) if closed else len(ring) - 1):
@@ -220,16 +220,15 @@ def big_car(p, img, cam, a, t):
             F.rect(at, -L + 1.46, -L + 1.54, .58, 1.06, steel, .7)
         if lv < -L:                                                                           # the nose
             at = on(low, low[:4], -.006)
-            F.poly([at(-.60, 1.02), at(.60, 1.02), at(.55, .80), at(-.55, .80)], dark, INK, DT)
-            for z in (.855, .91, .965):
+            F.poly([at(-.61, 1.03), at(.61, 1.03), at(.57, .79), at(-.57, .79)], dark, INK, DT)
+            for z in (.838, .886, .934, .982):
                 F.line([at(-.55, z), at(.55, z)], (120, 126, 136), 1.6)
             for s in (-1, 1):
-                F.poly([at(s * .64, 1.015), at(s * .97, 1.0), at(s * .985, .90), at(s * .90, .85), at(s * .66, .87)], dark, INK, DT)
-                F.poly([at(s * .67, .985), at(s * .955, .975), at(s * .955, .915), at(s * .69, .90)], (255, 250, 214) if a['lights'] else pale, INK, .8)
-            F.poly([at(-.86, .60), at(.86, .60), at(.80, .455), at(-.80, .455)], dark, INK, DT)
-            F.poly([at(-.82, .545), at(.82, .545), at(.80, .515), at(-.80, .515)], steel, None)
-            F.poly([at(-.60, .41), at(.60, .41), at(.50, .325), at(-.50, .325)], steel, INK, DT)
-            F.poly([at(-.17, .745), at(.17, .745), at(.17, .645), at(-.17, .645)], (246, 246, 240), INK, DT)
+                F.poly([at(s * .64, 1.03), at(s * .985, 1.015), at(s * .99, .90), at(s * .62, .87)], dark, INK, DT)
+                F.poly([at(s * .67, 1.0), at(s * .965, .99), at(s * .965, .945), at(s * .665, .93)], (255, 250, 214) if a['lights'] else pale, INK, .8)
+            F.poly([at(-.90, .60), at(.90, .60), at(.88, .45), at(-.88, .45)], dark, INK, DT)
+            F.poly([at(-.87, .54), at(.87, .54), at(.87, .515), at(-.87, .515)], steel, None)
+            F.poly([at(-.62, .395), at(.62, .395), at(.54, .33), at(-.54, .33)], steel, INK, DT)
         if lv > L:                                                                            # the tail
             at = on(low, low[7:], .006)
             F.poly([at(-.88, 1.015), at(.88, 1.015), at(.88, .925), at(-.88, .925)], dark, INK, DT)
@@ -254,7 +253,7 @@ def big_car(p, img, cam, a, t):
 
     def mirrors(which):
         for s in which:
-            F.box((min(s * (w - .10), s * (w + .16)), max(s * (w - .10), s * (w + .16)), -L + 1.72, -L + 1.86, 1.17, 1.37), dk(c, .82), DT, cut=.004)
+            F.box((min(s * (w - .10), s * (w + .20)), max(s * (w - .10), s * (w + .20)), -L + 1.72, -L + 1.86, 1.17, 1.42), dk(c, .82), DT, cut=.004)
     away = [s for s in (-1, 1) if s not in seen]
     wheels(away)
     mirrors(away)
