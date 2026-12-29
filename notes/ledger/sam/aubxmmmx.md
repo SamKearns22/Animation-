@@ -33,3 +33,6 @@ Close up. J: “You expect me to acknowledge the entire pantheon of suffering ev
 
 K (rolling her eyes, really irritated): Urgh, obviously!
 
+### 2026-12-29T23:08:13
+Sunglasses aren't quite right, a bit too high on head and no opposite strap is visible at 3/4
+
