@@ -3,3 +3,6 @@
 ### 2026-12-29T22:19:58
 Research and then execute an audit on how accurate the proportions and connectivity of our human body kits are in our main standing poses, front, back, 3/4, side. Whilst we have our house style, we want our human bodies to have high fidelity. We don't want to compromise the house style, just analyse that we are getting the main components right (arms, legs, torso, neck etc)
 
+### 2026-12-29T22:40:43
+Y to all.
+
