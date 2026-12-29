@@ -464,8 +464,8 @@ def _ballistic(S, G, c):
         S.line([at(x, y) for x, y in _curve([(-180, y1 - .47 * H), (-104, y1 - .43 * H), (-50, y1 - .46 * H), (-12, y1 - .58 * H), (36, y1 - .72 * H), (138, y1 - .765 * H)], False)], .7)
     elif G['view'] == 'front':
         for sg in (1, -1):
-            S.line([at(sg * 122, y1 - .40 * H), at(sg * 104, y1 - 60), at(sg * 40, y1 + 5)], 2.4, BLACK)
-        S.line([at(-40, y1 + 5), at(40, y1 + 5)], 2.6, BLACK)
+            y = np.r_[np.linspace(y1 - .42 * H, y1 - 16, 16), y1 - 3]                 # on his own jaw, whatever its shape, just inside its edge, and under the chin out of sight. It was three straight lines
+            S.line([at(sg * x, v) for x, v in zip(np.minimum(F.hw(y) * .93, 300), y)], 2.4, BLACK)      # beside the jaw: the neck between looked like two corners of his beard not filled in (Sam, 29 Dec)
         P = [(-122, y1 - .385 * H), (-160, y1 - .40 * H), (-164, y1 - .52 * H), (-150, y1 - .82 * H), (-92, y0 - 20), (0, y0 - 38), (92, y0 - 20), (150, y1 - .82 * H), (164, y1 - .52 * H), (160, y1 - .40 * H), (122, y1 - .385 * H), (116, y1 - .56 * H), (88, y1 - .69 * H), (0, y1 - .72 * H), (-88, y1 - .69 * H), (-116, y1 - .56 * H)]
         S.shape(h(P), c, 1)
         S.line([at(x, y) for x, y in _curve([(-158, y1 - .45 * H), (-132, y1 - .60 * H), (-96, y1 - .74 * H), (0, y1 - .77 * H), (96, y1 - .74 * H), (132, y1 - .60 * H), (158, y1 - .45 * H)], False)], .7)
@@ -679,7 +679,7 @@ def _polo(o, s, u, n):
     """A toy shop's polo: a buttoned placket, the name badge on the left breast."""
     top = s['top']
     if o.v == 'front':
-        o.piece([(-n * .80, .53), (n * .80, .53), (0, .405)], _skin(s), .7)
+        o.piece([(-n * 1.02, .535), (n * 1.02, .535), (.004, .405), (-.004, .405)], _skin(s), .7)      # its edges lie under the collar: no strip of shirt inside it
         o.piece([(-.016, .425), (.016, .425), (.016, .312), (-.016, .312)], dk(top, .93), .8)
         for y in (.385, .345):
             o.ball(0, y, .0052, WHITE, .5)
@@ -785,7 +785,7 @@ def _dress_new(s, kind, nums, more, line):
         s.pop('design', None)
         return s
     if kind == 'polo':
-        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard'), plain=bool(opt.get('plain')), shades=bool(opt.get('shades'))))
+        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), high=.055, uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard'), plain=bool(opt.get('plain')), shades=bool(opt.get('shades'))))
     return dict(s, kit='puffer', top=c or s['top'], uni=dict(kind='puffer', hood=False, scarf=opt.get('scarf')))
 
 

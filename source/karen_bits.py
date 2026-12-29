@@ -186,6 +186,20 @@ def _blam(F, when, t):
     return [(.02, lambda img: burst(img, u, shake), 'blam', u, shake)] if u < 2 else []
 
 
+def _foreleg(when, t):
+    """Shot 8 (Sam, 29 Dec): "an outstretched paw flopping to the ground when we look towards the back of the Range Rover". Up as the BLAM clears, down on "it and you", then still. Under the words and beside the car."""
+    q = t - (when('"stop"', '7') + .95)
+    if q < -.05:
+        return []
+
+    def draw(img):
+        k = img.size[0] / 1080.
+        S = _page(img, 1000 * k, (.54, -.96))
+        cat.foreleg(S, max(0., q))
+        _onto(img, S)
+    return [(.3, draw, 'paw', round(min(q, 1.3), 3))]
+
+
 def extra(F, when, t):
     n = F.shot(t)['name']
     if n == '5':
@@ -193,5 +207,5 @@ def extra(F, when, t):
     if n == '6':
         return _alive(F, when, t)
     if n in ('7', '8'):
-        return _blam(F, when, t)
+        return _blam(F, when, t) + (_foreleg(when, t) if n == '8' else [])
     return []

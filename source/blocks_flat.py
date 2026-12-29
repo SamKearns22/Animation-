@@ -702,6 +702,49 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
+    if _high(G) and len(sides) == 2:
+        _seat(S, G, sides[-1])
+
+
+def _high(G):
+    """How high the trousers come over a tucked shirt (metres above the hips), stood up and seen from the front or behind; nought: the shirt ends at the hips, as it did (its people looked all shirt under
+    crossed arms: Sam, 29 Dec, "weird proportions"; a real waistband sits just under the elbows). Side on and sat it still ends at the hips."""
+    s = G['s']
+    return 0. if G['side'] or G['act'] or G.get('sat', 0) > 0 or s.get('bare') else s.get('high', 0.)
+
+
+def _hip_w(G, y):
+    """Half the shirt's width at y under a high waistband: the body's own, evened out."""
+    return float(np.mean([_w(G, max(y + q, -.03))[0] for q in np.linspace(-.09, .09, 13)]))
+
+
+def _seat(S, G, over):
+    """The top of the trousers, waist to crotch, one piece with the legs; the shirt's hem lies over its top edge. over: the leg drawn last."""
+    s, k = G['s'], G['k']
+    top, r_ = _high(G), .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) * k
+    c, ax, up = _on(G, 0.)
+    out, inn = [], {}
+    for sd in 'LR':
+        o = ax * (1. if (G['hip' + sd] - c) @ ax > 0 else -1.)
+        H, K = G['hip' + sd], G['kn' + sd]
+        d = B.unit(K - H)
+        n = np.array([-d[1], d[0]])
+        n = n if n @ o > 0 else -n
+        inn[sd] = H + d * .100 * k - n * r_
+        w0 = body(G, [(math.copysign(_hip_w(G, top) - .004, o @ ax), top + .002)])[0]
+        a, b = H + d * .085 * k + n * r_, H + d * .150 * k + n * (r_ - 2.5 * S.lw / S.px)
+        h_ = w0 + (a - w0) * .5 + o * .010 * k                         # a soft hip, waist to thigh
+        u = np.linspace(0, 1, 16)[:, None]
+        out.append(np.vstack([(1 - u) ** 2 * w0 + 2 * u * (1 - u) * h_ + u * u * a, [b]]))
+    gap = float(np.sign((G['hipL'] - G['hipR']) @ ax) * (inn['L'] - inn['R']) @ ax)      # daylight between the legs, or one lies over the other
+    crotch = (inn['L'] + inn['R']) / 2 if gap > 0 else inn[over]
+    m = S.poly(np.vstack([out[0], crotch + (inn['L'] - inn['R']) / 2 * np.cos(np.linspace(0, math.pi, 14)[:, None]) + up * min(.5 * gap, .016 * k) * np.sin(np.linspace(0, math.pi, 14)[:, None]) if gap > 0 else [crotch], out[1][::-1]]))
+    low = S.poly([c + ax * k - up * .083 * k, c - ax * k - up * .083 * k, c - ax * k - up * k, c + ax * k - up * k])
+    S.shape(m, s['legs'], hide=low)
+    if gap > 0:
+        u = np.linspace(0, math.pi, 14)[:, None]
+        S.line(crotch + (inn['L'] - inn['R']) / 2 * np.cos(u) + up * min(.5 * gap, .016 * k) * np.sin(u), .9)
+    S.line([crotch + up * (.055 * k + (min(.5 * gap, .016 * k) if gap > 0 else 0)), crotch + up * (min(.5 * gap, .016 * k) if gap > 0 else 0)], .8)      # a short seam up from the crotch
 
 
 def v_front(G):
@@ -945,7 +988,8 @@ def _torso(S, G):
     hem = {'robe': -.060, 'bomber': -.100, 'armour': -.070}.get(s['wear']) or wr['hem'] - wr.get('skirt', 0)
     gath = lambda y: .014 * np.clip((-.045 - y) / .05, 0, 1) if s['wear'] == 'bomber' else 0.     # gathered into its ribbed hem
     if not G['side']:
-        ys = np.r_[np.linspace(.405, .10, 12), np.linspace(.07, hem, 7)]
+        hem = _high(G) or hem
+        ys = np.r_[np.linspace(.405, .10, 12), np.linspace(.07, hem, 7 if hem < .03 else 2)]
         fold_ = any(a in ('fold_over', 'fold_under', 'support', 'accuse') for a in G.get('arm', {}).values())
         j_, x0_ = _joint(s) * (.80 if G.get('turned') else 1.) - (.045 if fold_ else .036 if G.get('turned') else .030), n + .020                               # the coat's own top stays just under the line _shoulder draws from the collar to the joint: that line is the one seen
         yt = _slope(G) - (.016 if fold_ else .009 if G.get('turned') else .008)
@@ -958,6 +1002,8 @@ def _torso(S, G):
             w = (_drape if s['wear'] == 'robe' else _w)(G, max(y, -.03))[0]
             if s['wear'] == 'robe' and v == 'front' and y < .08:          # the jumper's foot stays inside the robe
                 w = min(w, _w(G, max(y, -.03))[0]) - .012
+            if _high(G) and y < .32:                                      # one easy curve from the ribs over the waist to the hips, no notch at the waist
+                w = _hip_w(G, y)
             right.append((w + (.006 * (hem - y) / hem if y < 0 else 0) - (.004 if .1 < y < .3 else 0) - gath(y), y))
         c = _curve(np.array(right), False)
         P = np.vstack([c, (c * [-1, 1])[::-1]])
@@ -1589,17 +1635,21 @@ def _arm(S, G, sd):
     else:
         rr = np.interp(t, [0, .08, .20, .35, .5, .62, .85, 1], SLEEVE.get('coat' if s.get('robe_long') else wear) or ([.026, .043, .054, .055, .052, .050, .046, .044] if s['sex'] == 'm' else [.023, .038, .048, .050, .049, .047, .043, .042])) * k * lk
     if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
+        slim = 1. if s['sex'] == 'm' else .84                          # a woman's bare arm and short sleeve are as much slimmer as her long sleeve is (both were a man's: big round sleeves on Karen; Sam, 29 Dec)
+        crossed = not G['side'] and G.get('arm', {}).get(sd) in ('fold_over', 'fold_under')
         cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
-        ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
+        ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk * slim
         ub = np.linspace(max(0., cut - .06), 1, 60)                     # (the path has few points along a straight bone: the bare arm began below its sleeve)
         ba = S.tube(np.stack([np.interp(ub, t, path[:, j]) for j in (0, 1)], 1), np.interp(ub, t, ra), start=False)
+        if crossed and sd not in G.get('tucked', ()):                  # bare arms crossed: forearm and hand are one piece of skin, so no wrist line runs through the hand (Sam, 29 Dec: "stray lines")
+            ba = ba | S.disc(G['hand' + sd], r)
         S.shape(ba, skin)
         crook = _turn(Sh, E, Wr) > 80 and fa[1] > .45                                # folded back on itself, the forearm lies over the sleeve
         if crook:
             fm = cv2.dilate(ba & S.tube(path[t > .60], ra[t > .60] * 1.05) | S.disc(G['hand' + sd], r) * (sd not in G.get('tucked', ())), np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) > 0
             bare_ = S.im[fm].copy()
         u = np.linspace(0, cut, max(36, int((t <= cut).sum())))
-        path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .10, .30, .60, 1], [.030, .044, .057, .062, .064]) * k * lk
+        path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .10, .30, .60, 1], [.030, .044, .057, .062, .064]) * k * lk * slim
     m = S.tube(path, rr)
     bent_ = not s.get('short') and wear != 'armour' and _turn(Sh, E, Wr) > CROOK
     if bent_:
@@ -1678,9 +1728,9 @@ def _arm(S, G, sd):
         if not own:
             S._ink(band & cv2.erode(U, e[:-1, :-1]), 0, 0, base)            # the shoulder's outline is one curve, body and sleeve together
             S._ink(near & U & ~G['torso'] & ~cv2.erode(m, e), 0, 0, base)
-            if lift > 0:                                               # under a raised sleeve no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
+            if lift > 0 or s.get('short'):                             # under a raised sleeve, or a short one, no trace of the body's outline or the sleeve's own is left inside (it showed beside a collar on white cloth)
                 r_ = np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8)
-                S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | cv2.dilate(m, r_) & ~cv2.erode(m, r_)) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
+                S._ink((cv2.dilate(G['torso'], r_) & ~cv2.erode(G['torso'], r_) | (cv2.dilate(m, r_) & ~cv2.erode(m, r_) if lift > 0 else 0)) & (near if lift <= 0 else 255) & cv2.erode(U, r_) & S.disc(Sh, .16 * k) & ~_kept(S, G, base), 0, 0, base)
         if G['side'] and sd not in G.get('tucked', ()):                  # a hand up at the chin lies over the shoulder's outline (the line ran across it: Commons, 24 Dec)
             near = near & ~S.disc(G['hand' + sd], r)
         if rustic.ON[0] and G.get('leaf') is not None:                    # the shoulder's line ends under an open collar's leaf (its last bit stood on the collar, a dark speck)
@@ -1706,7 +1756,7 @@ def _arm(S, G, sd):
         S.shape(S.tube(path[i_:], rr[i_:], start=False), base, hide=S.poly([c_ + n_ * .94 * w_ + d_ * .22 * w_, c_ + n_ * .94 * w_ - d_ * .3 * w_, c_ - d_ * .3 * w_, c_ + d_ * .22 * w_]) | S.disc(c_, 1.10 * w_) & S.poly([c_ + n_ * .72 * w_ + d_ * 3 * w_, c_ + n_ * .72 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ - d_ * 3 * w_, c_ - n_ * 3 * w_ + d_ * 3 * w_]))     # a long sleeve bent up to the face: its forearm lies over the chest with its own outline (the shoulder's one curve had wiped it: engine proof scene, 24 Dec)
     if hide is not None and hang > 0 and not own and not G['side'] and _turn(Sh, E, Wr) > 55:
         _gap(S, G['torso'] | m | near & U, base, near)
-    if not bent_ and _turn(Sh, E, Wr) > 55:
+    if not bent_ and not s.get('short') and _turn(Sh, E, Wr) > 55:      # cloth folds; bare skin does not (two loose ticks on a bare forearm: Sam, 29 Dec)
         _folds(S, G, Sh, E, Wr, .046 * lk)
     if wear == 'armour' or s.get('guard'):                           # the cape's red cap (or a shoulder guard) over the top of the arm
         i = int(np.searchsorted(t, .15))

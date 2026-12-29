@@ -10,6 +10,7 @@ MAP  (metres; S is a blocks_flat.Sheet; every drawing is a function of its pose,
   dead(S, t, hand, arm, sleeve, skin)  hung by the scruff from a circle hand: big Xs, the tip of its tongue out; it swings by weight. hand(t) -> (x, y) metres, any path; t=0 it hangs still
                                arm=None: no arm or hand drawn (the film's own person holds it: dead(..., arm=None), then draw their hand at the same point, over it)
   hoist(at, t0, ...) ......... a hand path for dead(): up fast from below the picture to `at`, and held
+  foreleg(S, q) .............. its own near foreleg seen as the cat sees it: held up, the wrist goes limp, it flops onto the road, comes up once a little, lies still (flop(q): the timing)
   LATE ....................... said here as it is drawn: any paw that could not reach its place
 face left with face=-1. Real size: 0.25 m at the shoulder (sizes.py 'cat').
     python3 source/cat.py sheet OUT.jpg      every pose
@@ -523,6 +524,74 @@ def dead(S, t, hand=None, arm=(-1., -.22), sleeve=(150, 160, 166), skin=(226, 18
 
 
 # ------------------------------------------------------------------------------------------------ to look at
+# ------------------------------------------------------------------------------------------------ its own foreleg, seen as the cat sees it
+FLOP = dict(limp=.30, go=.62, down=.34, lift=.052, settle=.24)        # when the paw droops at the wrist, when the arm gives way, how long it falls, how far the paw comes up off the road once, how long that takes
+
+
+def flop(q):
+    """(how far down the arm is, 0 held up, 1 on the road; how limp the wrist is, 0 to 1), q seconds after we see it. It drops faster and faster, comes up once a little and lies still."""
+    g = FLOP
+    limp = float(np.clip((q - g['limp']) / .22, 0, 1))
+    v = (q - g['go']) / g['down']
+    if v < 1:
+        return max(0., v) ** 2.2 + .018 * math.sin(9 * q) * (v <= 0) * min(1., q / .1), limp * limp * (3 - 2 * limp)
+    w = (q - g['go'] - g['down']) / g['settle']
+    return 1. - g['lift'] * math.sin(math.pi * min(1., w)), 1.
+
+
+def foreleg(S, q, root=(.985, -2.02), up=(.945, -1.18), rest=(.655, -1.700)):
+    """The dead or dying cat's own near foreleg stretched out in front of the lens: black above, a white sock, as in `draw` and `dead`. S: a sheet in thousandths of the picture's width (x across, y up
+    from its top edge). It comes in at the bottom edge, stands up, then flops onto the road. No blood."""
+    bare = S.im.copy()
+    root, up, rest = (np.array(v, float) for v in (root, up, rest))
+    u, limp = flop(q)
+
+    def at(u, limp):
+        """Root, bend, wrist, tip of the paw."""
+        side = min(1., max(0., u)) ** 2.4                              # nearly straight down at first, over to the side as it lands
+        W = np.array([up[0] + (rest[0] - up[0]) * side, up[1] + (rest[1] - up[1]) * u])
+        d = (W - root) / np.linalg.norm(W - root)
+        n = np.array([-d[1], d[0]])
+        E = root + (W - root) * .52 + n * (-.030 + .055 * u)
+        a = math.atan2(*(W - E)[::-1]) + math.radians(105 * limp * (1 - u) + 14 * u)      # held up, the paw hangs over from the wrist, to the left; on the road it lies on from the arm
+        return root, E, W, W + (.112 - .012 * u) * np.array([math.cos(a), math.sin(a)])
+
+    def parts(u, limp, d=(0., 0.)):
+        R, E, W, T = (v + d for v in at(u, limp))
+        t = np.linspace(0, 1, 40)[:, None]
+        arm = (1 - t) ** 2 * R + 2 * t * (1 - t) * (2 * E - (R + W) / 2) + t * t * W
+        r = np.interp(t[:, 0], [0, .5, .85, 1], [.100, .078, .062, .064])
+        c = W + (T - W) * .50
+        f = (T - W) / np.linalg.norm(T - W)
+        g = np.array([-f[1], f[0]])
+        v = np.linspace(0, 2 * math.pi, 60)[:, None]
+        pad = c + f * .098 * np.cos(v) + g * .088 * np.sin(v) * (1 + .10 * np.cos(v))
+        return arm, r, S.tube(arm, r, end=True), S.poly(pad), T, f, g
+
+    sh = parts(1., 1., (.016, -.030))                                   # its shadow on the road, coming out to meet it
+    n = int(40 * min(1., max(0., (u - .25) / .55)))
+    m = (S.tube(sh[0][:n], sh[1][:n], end=True) if n > 2 else S.mask()) > 0
+    if u > .85:
+        m |= sh[3] > 127
+    S.im[m] = np.round(S.im[m] * SHADOW).astype(np.uint8)
+    arm, r, leg, pad, T, f, g = parts(u, limp)
+    whole = leg | pad
+    S.shape(whole, BLACK, soft=.8 * S.ss)
+    i = 22
+    d = arm[i + 1] - arm[i - 1]
+    d /= np.linalg.norm(d)
+    n = np.array([-d[1], d[0]])
+    sock = pad | S.tube(arm[i:], r[i:] + .01, start=False, end=True)
+    for x, w, h in ((-.62, .30, .020), (-.02, .34, .028), (.60, .32, .018)):      # its top edge in three points of fur, whichever way the arm bends
+        sock = sock | S.poly([arm[i] + n * (x - w) * r[i] + d * .004, arm[i] + n * x * r[i] - d * h, arm[i] + n * (x + w) * r[i] + d * .004])
+    S.shape(whole & sock, WHITE, soft=.8 * S.ss)
+    for x in (-.034, .034):                                             # its toes
+        t = np.linspace(0, 1, 10)[:, None]
+        a, b = T + g * x * 1.15 + f * .040, T + g * x - f * .030
+        S.stroke(S.pt(a + (b - a) * t), .9, clip=whole)
+    rustic.thing(S, bare, tuple(T), 0.)
+
+
 def _tile(fn, w=560, h=440, at=(0., .19), px=640, bg=(150, 150, 148), ss=3):
     S = FL.Sheet((w, h), at, px, bg=bg, ss=ss)
     fn(S)
