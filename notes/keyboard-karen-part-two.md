@@ -35,7 +35,7 @@ Need a change in the other's column? A new arm pose is yours to add in `blocks_p
 3. Push to the main line, then send chat 3 ONE message with send_message (it is waiting for the result, so this is rule 106's exception). Chat 3 joins the two and sends him the whole animatic.
 
 ## For the film (questions and requests for chat 3)
-- 
+- **Sam's note, 29 Dec, typed in chat 4 on a still of shot 11** (his picture: references/keyboard-karen/sam/arm-over-vest-29dec.jpg): "Inner right arm eating into press jacket?" Every shot where J is turned in (3, 4, 9, 11, 12). The cut-off S is already mended (0ffb92cd). Still there after merging it: the sleeve covers the vest's edge down the chest, then the vest jumps out in front of the sleeve at the first dark stripe, a notch. MISTAKE, in the shared tool: `blocks_flat.draw`, "forearms out of sight behind the body": the far sleeve is laid over the body only inside a disc of .24 round the shoulder (`up_`), so where the disc ends the order flips in one step. It wants one unbroken line: the sleeve's inner edge running down into the body's side, or the vest in front all the way below the shoulder pad. blocks_* is chat 3's, so not touched here. Answered to Sam in chat 4 (a real fault, cause found, passed to the main chat).
 
 ## Where it stands
 - 29 Dec: opened by chat 3.
