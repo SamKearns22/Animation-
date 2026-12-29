@@ -1850,6 +1850,399 @@
     ]
    },
    "notes_auto": 4
+  },
+  {
+   "date": "2026-12-29",
+   "chat": "dcebf1f7",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.12,
+   "src": "estimate",
+   "sid": "session_01GznaAR5LwuaWYTMW2W2wST",
+   "effort": "medium",
+   "steps": 36,
+   "hist_k": 260,
+   "kinds": {
+    "film-file search": 2.9,
+    "tool search": 17.5,
+    "whole-file .py read": 0.6,
+    "page.py": 0.7,
+    "routine": 0.3,
+    "renders": 7.6,
+    "pictures": 12.2,
+    "git and saving": 1.5,
+    "reading chat records": 0.6,
+    "app tools (chats, files sent)": 3.1,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "Claude's words (thinking and writing)": 31.6,
+    "start-up reading": 20.1,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 5,
+    "tool search": 24,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 1,
+    "renders": 13,
+    "pictures": 20,
+    "other": 11
+   },
+   "split": {
+    "usd": 4.1107,
+    "total": 4.1107,
+    "floor_k": 53,
+    "blocks": {
+     "new writes": 40.2,
+     "carried history": 20.4,
+     "Claude's words": 19.7,
+     "start-up floor": 19.6
+    },
+    "origins": {
+     "Claude's words": 30.8,
+     "start-up floor": 19.6,
+     "result: tool search": 18.4,
+     "result: pictures": 11.9,
+     "result: other": 7.5,
+     "result: renders": 5.0,
+     "result: film-file search": 3.7,
+     "result: page.py": 1.1,
+     "messages and reminders": 1.1,
+     "result: whole-file .py read": 0.8,
+     "result: routine": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.6,
+     "reading kit code": 14.9,
+     "looking at pictures": 11.9,
+     "writing code": 11.7,
+     "thinking": 11.4,
+     "renders": 6.5,
+     "commands": 5.4,
+     "app tools (chats, files sent)": 4.4,
+     "running checks and tools": 2.5,
+     "reading notes": 2.3,
+     "start-up and handover tools": 2.3,
+     "git and saving": 2.1,
+     "writing notes": 1.8,
+     "reading chat records": 0.7,
+     "reading guides": 0.6,
+     "messages to Sam": 0.5,
+     "the app's notices and reminders": 0.5,
+     "background-job notices": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 3,
+    "work_pct": 0.18,
+    "reads": [
+     [
+      "/home/user/Animation-/references/keyboard-karen/sam/karen-crossed-arms-29dec.jpg",
+      1.6,
+      0.023
+     ],
+     [
+      "story/keyboard_karen-plan.txt",
+      1.1,
+      0.0161
+     ]
+    ],
+    "base_pct": 9.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 5
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "shared:blocks_poses.py": 3,
+     "shared:limits.py": 1,
+     "shared:blocks_flat.py": 6,
+     "shared:blocks_uniforms.py": 2,
+     "shared:look.py": 1,
+     "shared:film_plan.py": 3,
+     "shared:blocks_shapes.py": 1,
+     "shared:blocks_people.py": 1,
+     "shared:blocks_face.py": 1,
+     "shared:cat.py": 2,
+     "shared:karen_bits.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; git status --short | head; git fetch -q --shallow-sinc",
+      "",
+      8081
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "story/keyboard_karen-plan.txt source/data/keyboard* source/*karen*",
+      "cd /home/user/Animation-; git status --short | head; git fetch -q origin claude/",
+      "",
+      4400
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "story/keyboard_karen-plan.txt source/keyboard_karen.py source/karen_bits.py sour",
+      "cd /home/user/Animation-; sed -n '85,121p' story/keyboard_karen-plan.txt; cat so",
+      "",
+      4653
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "story/keyboard_karen-plan.txt source/karen_bits.py",
+      "cd /home/user/Animation-; sed -n 85,121p story/keyboard_karen-plan.txt; sed -n 6",
+      "",
+      5290
+     ],
+     [
+      11,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "cd /home/user/Animation-; sed -n 165,330p source/blocks_poses.py",
+      "",
+      7912
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_*.py source/film_plan.py source/blocks_pose",
+      "folded\\|fold_",
+      "",
+      9836
+     ],
+     [
+      20,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /tmp/k; curl -s -m 20 -o p1.jpg \"https://thumbs.dreamstime.com/b/woman-pink-p",
+      "",
+      3169
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/blocks_flat.py source/blocks_uniforms.py source/blocks_shapes.py story/ke",
+      "'fold_\\|tucked\\|'first'\\|arm.*get.*hang",
+      "",
+      4479
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "cd /home/user/Animation-; sed -n 1555,1760p source/blocks_flat.py | cut -c1-420 ",
+      "",
+      16905
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "cd /home/user/Animation-; sed -n 660,760p source/blocks_uniforms.py | cut -c1-40",
+      "",
+      4986
+     ],
+     [
+      26,
+      "other",
+      "shared:look.py",
+      "source/look.py source/blocks_flat.py source/blocks_shapes.py",
+      "tucked_tee\\|def torso\\|def _torso\\|hips'\\|'waist\\|straight",
+      "",
+      2538
+     ],
+     [
+      27,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/blocks_flat.py",
+      "^    def \\|^def ",
+      "",
+      7014
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_shapes.py",
+      "source/blocks_shapes.py source/blocks_flat.py source/blocks_uniforms.py",
+      "_w(G\\b\\|^def _w\\|^def _widths",
+      "",
+      12651
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/data",
+      "cd /home/user/Animation-; cat > /tmp/k/person.py <<'E' \"\"\"quick: python3 /tmp/k/",
+      "",
+      7187
+     ],
+     [
+      32,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks*.py source/body.py",
+      "turned",
+      "",
+      6432
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/film_plan.py",
+      "def _trousers\\|def _legs\\|def _leg\\b\\|def _leg(",
+      "",
+      6172
+     ],
+     [
+      34,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "    def [a-z_]*(self, t\\|    def [a-z_]*(self, st\\|    def frame\\|    def state\\",
+      "",
+      288
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms story/*people*.txt source/people_*.",
+      "HEM_\\|def _hips\\|_legs(S, G\\|tuck",
+      "",
+      4671
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "'collar')",
+      "",
+      6057
+     ],
+     [
+      40,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms.py source/blocks_poses.py",
+      "hipL",
+      "",
+      215
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      ",",
+      "",
+      31
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_folk.py source/blocks_people.py",
+      "def _beard",
+      "",
+      6277
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_beard.py",
+      "stubble",
+      "",
+      5148
+     ],
+     [
+      54,
+      "film",
+      "before show",
+      "story/keyboard_karen-plan.txt source/film_plan.py source/actingset.py source/cat",
+      "sincere",
+      "",
+      6526
+     ],
+     [
+      58,
+      "other",
+      "shared:cat.py",
+      "source/cat.py",
+      "cd /home/user/Animation-; sed -n 216,242p source/cat.py | cut -c1-260; sed -n 47",
+      "",
+      5385
+     ],
+     [
+      59,
+      "other",
+      "shared:karen_bits.py",
+      "source/karen_bits.py",
+      "cd /home/user/Animation-; sed -n 10,45p source/karen_bits.py | cut -c1-220; pyth",
+      "",
+      1440
+     ],
+     [
+      60,
+      "other",
+      "shared:cat.py",
+      "source/cat.py source/blocks_flat.py source/rustic.py",
+      "keyboard_karen.py final",
+      "",
+      6332
+     ],
+     [
+      65,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/*.py source/film_plan.py guides/satire.md",
+      "name == 'open'\\|name == 'out'\\|name == 'desk'\\|name in ('open'",
+      "",
+      5974
+     ],
+     [
+      74,
+      "other",
+      "film notes",
+      "notes/keyboard-karen.md",
+      "^| [2346] |",
+      "",
+      1330
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
