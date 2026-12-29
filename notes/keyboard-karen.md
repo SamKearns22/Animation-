@@ -3,14 +3,14 @@
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
-- **Done (29 Dec, chat 2):** second animatic with his four notes (rows 2, 3, 4, 6 of the notes table), `animations/keyboard-karen-vertical.mp4`, and `animations/keyboard-karen-before-and-now.mp4`. Script, order, lengths, cameras unchanged. Checks clean; sound 1.6 under our usual level (one loud thud holds it down): set it when his voices are in
-- **Next:** his answer on this animatic, in chat 2 (the film's main chat). No final without his clear yes
+- **Two chats:** chat 3 is the film's MAIN chat (shots 1 to 8, and the joining). Chat 4, "Keyboard Karen, part two: shots 9 to 13", builds the new page; who owns which file: notes/keyboard-karen-part-two.md
+- **Done (29 Dec, chat 3):** notes 7 to 15: third animatic of shots 1 to 8, `animations/keyboard-karen-animatic.mp4`, each note before and now in `animations/drafts/keyboard-karen-beside.mp4`
+- **Next:** his answer on shots 1 to 8. When part two is on the main line: merge, both parts on one sheet, one joined animatic to Sam. No final without his clear yes
 - **After the final is out:** switch on the mended bodies (Sam's Y, 29 Dec): two commands in notes/body-audit-job.md. Not before: Karen would change mid-film
-- **Needs Sam:** his takes; his Hook Text; the rest of the script (never ask twice in one message). His Y on the cat is asked in the cat's own chat
+- **Needs Sam:** his takes; his Hook Text (asked before, never twice in one message)
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
-- **Her ear and sunglasses turned a little (his note, 29 Dec): the causes are found,** both in shared tools: the last part of notes/body-audit-job.md
 - **Open rule requests:** none
-- **Shared kit changed here:** arm words `waist`, `offer`; bare crossed arms; a woman's short sleeves slimmer; polo with trousers to the waist (front and back only; side on or sat it still ends at the hips); press helmet's strap on the jaw; `cat.foreleg`; a slowed walk or run is truly slower (`blocks_moves.slower`; it was sped up, then stood still: films drawn again would walk a little differently); a plea of any strength never scowls on a stressed word (`blocks_speech.kind`); a ground says `ground=True`, a piece standing on another says `on NAME` (`cover.py`, `places.py`); crown bun turns with the head; `ground suburb`; `camera turns`; `dangle` arm
+- **Shared kit changed here:** a turned-in head's near ear whole (`blocks_face`), its neck inside the collar (`NECK_FAR`); `shades` turn with the head; helmet, strap and PRESS turn too, the vest's far edge one easy curve; `belt R G B` on any polo; the feeling `concerned`; `gaza dust`, `gaza whirl`. Looked at on seven Christmas Preach people: ears and necks fine
 - **News check (29 Dec):** line 1 is still true: UN, 22 Dec: the new Israeli government has not eased the blockade on aid; OCHA, 14 Dec: "initial indications" that supplies may rise. Sudan and Yemen both still at war. Look again before he posts
 - **For Claude:** story and code files are `keyboard_karen`, except the board rows `story/keyboard-karen-board.txt`; notes and references `keyboard-karen`. The film's own bits: `source/karen_bits.py`. The car is our own drawing, no badge or name. His face must look like no real Gaza journalist: the press photos are for vest and helmet only. Branches with other films' work, not merged here (each its own film's job): claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5 (a log), claude/dumbsday-v2-final
 

@@ -103,15 +103,14 @@
   24.5,
   24.75,
   25.0,
-  25.25,
-  25.5
+  25.25
  ],
  "faults": [],
  "untested": [],
  "world": [
-  "THROUGH: RAN on 64 frames of 103",
-  "SEEN: RAN on 64 frames of 103",
-  "OWN: RAN on 64 frames of 103"
+  "THROUGH: RAN on 63 frames of 102",
+  "SEEN: RAN on 63 frames of 102",
+  "OWN: RAN on 63 frames of 102"
  ],
- "sha1": "beee2d9687ba55a394eeb29b9d2b61532a3c5d2e"
+ "sha1": "e115200269dc3b04f54b336c34fb439b76f57eb8"
 }
