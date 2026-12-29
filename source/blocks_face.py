@@ -633,8 +633,9 @@ class Draw:
             c, s_ = np.cos(np.radians(TURNED)), np.sin(np.radians(TURNED)); ys = np.arange(F.y0, F.y1 + 1, 4.); u = np.linspace(-1, 1, 161); hw = np.maximum(F.hw(ys), 24.)[:, None]; h = float(hw.max())
             w = np.maximum(hw, h * np.where(ys < 20, .92, .60)[:, None]); w = gaussian_filter(w, (3, 0), mode='nearest')      # (hair stands out past the skull at the crown and beside the chin: it goes with it, no kink where the skull ends)
             X = u[None] * w; Z = F.Z(np.clip(X, -.96 * hw, .96 * hw).ravel(), np.repeat(ys, len(u))).reshape(X.shape); Z = np.maximum(Z, -96.); q = X * c + (Z - PIVOT[2]) * s_
-            q -= self._past_cheek() * s_ * ss(-X / hw, .55, 1.)      # the near cheek runs on back to the ear
-            m = len(u) // 2; least = .14 * np.abs(np.diff(X, axis=1))
+            lobe = self.P['ear']['y'] + max(p[1] for p in self.P['ear']['shape']) if 'ear' in self.P else 60.
+            q -= self._past_cheek() * s_ * ss(-X / hw, .55, 1.) * (1 - ss(ys, lobe - 30, lobe + 25))[:, None]      # the near cheek runs on back to the ear; under the lobe the jaw goes straight down to the chin, as the person's own does (run back all the way down, a narrow jaw came out square and 14 in 100 too wide: Sam, 29 Dec, "something is still off")
+            m = len(u) // 2; least = .05 * np.abs(np.diff(X, axis=1))      # (.14 pushed the far cheek out a tenth past where it is)
             for k in range(m + 1, len(u)):
                 q[:, k] = np.maximum(q[:, k], q[:, k - 1] + least[:, k - 1])
             for k in range(m - 1, -1, -1):

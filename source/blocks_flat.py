@@ -383,11 +383,11 @@ def body(G, pts):
 
 
 # Turned a little towards us (Sam, 25 Dec, the shop queue: "everyone turned slightly inwards"). A fourth FLAT drawing, made from the front one: everything drawn on the body slides across it the way he
-# faces, most in the middle and nothing at the edges, and the body is a little narrower. No solid is turned and nothing is shaded. Every garment is laid by body(), so every garment has it.
-INWARD = 38.                                                    # how far round the limbs hang and the feet point, degrees
-NARROW, ACROSS = .86, .34                                       # how wide the body is beside the front one; how far its middle line goes, share of the half width there
+# faces, most in the middle and nothing at the edges, and the body is as narrow as his own depth makes it. No solid is turned and nothing is shaded. Every garment is laid by body(), so every garment has it.
+INWARD = 27.                                                    # how far round he is, degrees: ONE turn for the whole person, the head's own (blocks_face.TURNED). Until 29 Dec each part had its own, set by eye: the head 27, the feet 38, the trunk as narrow as at 48, the hips as at 52, so
+#                                                                 a turned person was a thinner one under the same head (Sam: "tell me that those are the same faces and body dimensions, just turned"). How wide each height comes out is worked out from that person's own width and depth (_inward)
 HANGS = .62                                                     # how much of a hanging arm's reach ahead of him is taken back
-SHOULDERS, HIPS = (.80, .84), .62                               # the near and the far shoulder's distance from the spine, and the hips', beside the front drawing's
+SHOULDERS, HIPS = (math.cos(math.radians(INWARD)),) * 2, math.cos(math.radians(INWARD))      # the near and the far shoulder's distance from the spine, and the hips', beside the front drawing's
 
 
 def _inward(G, x, y, h=None):
@@ -396,10 +396,15 @@ def _inward(G, x, y, h=None):
         ys = np.linspace(-.12, .43, 23)
         n = _neck_w(G) * 1.18
         G['half'] = np.r_[ys, .475, .505, .60], np.r_[[_w(G, q)[0] for q in ys], (_w(G, .43)[0] + 2 * n) / 3, n, n]
+        c_, s_ = math.cos(math.radians(INWARD)), math.sin(math.radians(INWARD))
+        R = np.array([_w(G, q) for q in ys])                       # his half width, and how far his front and back stand from the middle, at each height
+        wide = [np.hypot(c_, s_ * (f + b) / (2 * w)) for w, f, b in R]       # an oval as wide and as deep as he is, turned
+        G['oval'] = np.r_[ys, .475, .505, .60], np.r_[wide, [wide[-1], .97, .97]], np.r_[[min(s_ * f / w, .46 * q) for (w, f, _), q in zip(R, wide)], [.36, .34, .34]]
     h, d = h or float(np.interp(max(y, .0), *G['half'])), G['turned']
+    narrow, across = (float(np.interp(y, G['oval'][0], G['oval'][i])) for i in (1, 2))      # how wide he is there beside the front drawing; how far his middle line goes, share of the half width
     u = x * d / h                                                 # + the way he faces
     c = min(1., max(-1., u))
-    return d * h * (NARROW * u + ACROSS * (1 - c * c))
+    return d * h * (narrow * u + across * (1 - c * c))
 
 
 # ------------------------------------------------------------------------------------------------ the page
