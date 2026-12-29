@@ -41,5 +41,12 @@ def extra(t):
     return KB.extra(_F, _when, t)
 
 
+BOARD_BEATS = {'1': [('"suffering"', _when('"suffering"', '1') + .3)],
+               '3': [('the empty desert', _when('line 2 end +1.0', '3'))],
+               '5': [('the cat', _when('"dead"', '5') + .45)],
+               '6': [('its fright', _when('"Range" -0.35', '6')), ('the whip round', _when('"Range" -0.05', '6'))],
+               '7': [('it does not slow', _when('"even"', '7'))],
+               '8': [('BLAM', _when('"stop" +0.4', '8')), ('it drives off', _when('"nothing"', '8'))]}
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

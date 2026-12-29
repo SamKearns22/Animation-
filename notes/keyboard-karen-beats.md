@@ -40,3 +40,11 @@ Line 7, Karen's voice: "This cat was hit by a jerk in a Range Rover who didn't e
 Questions sent with it: 1 where the BLAM lands; 2 who is driving; 3 the three sounds; 4 the cat practice clip.
 Chosen by me, named to him: the cat black and white (ginger is lost against sand); Karen about fifty, blonde bun, pink polo, white trousers, sunglasses on her head; his short dark beard; the car without its badge.
 Added, on his answer 1: the back of the Range Rover driving off.
+
+## Acting notes (sent to Sam with the shot board, 29 Dec)
+1. Him: walks up slowly, stops, pleads; one hand opens on "suffering". Tired and sincere, never silly.
+2. Karen: arms crossed, chin up, already annoyed, as if she had been there for hours.
+3. Him: looks at her, at the empty desert, at her again; "Excuse me?" politely. Her: does not move; nods hard on "Yemen".
+4. Him: eyes down, thinks, back to her. "Well..." is a real attempt at an answer.
+5. Karen: cross, then furious as the cat comes up at arm's length on "this"; pleased with herself after "cat". The cat swings and settles.
+6 to 8. The cat trots in, stops, looks round, takes fright. The car never slows.

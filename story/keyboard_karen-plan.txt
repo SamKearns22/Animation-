@@ -11,8 +11,8 @@ line 7 K: This cat was hit by a jerk in a Range Rover who didn't even stop to ch
 view: track
 people: J
 camera: view
-J: at -0.28 6.0, faces us
-J walks: from -0.28 6.0 to -0.12 3.3, from 0.05 by 3.3
+J: at -0.28 5.6, faces us
+J walks: from -0.28 5.6 to -0.12 2.8, from 0.05 by 3.3
 J looks: us
 J face: pleading slight | pleading clear from "suffering"
 J arms: hang | R open L hang from "suffering" -0.3 | hang from "Not" +0.6
@@ -21,7 +21,7 @@ J arms: hang | R open L hang from "suffering" -0.3 | hang from "Not" +0.6
 view: both
 people: K
 camera: waist K
-K: at 0.9 3.45, faces left, turned in
+K: at 0.62 3.45, faces left, turned in
 K arms: folded
 K face: irritated clear
 K looks: at J
@@ -29,13 +29,13 @@ K looks: at J
 ## shot 3: to line 4 end +0.35
 view: both
 people: J, K
-camera: knees J K
+camera: view 1.32 times at 520 1160
 J: at -0.12 3.45, faces us
 J turns: 16
 J looks: at K | left from line 2 end +0.8 | at K from line 2 end +1.15
 J face: startled clear | curious clear from line 3 | startled slight from "Yemen"
 J arms: hang
-K: at 0.9 3.45, faces left, turned in
+K: at 0.62 3.45, faces left, turned in
 K arms: folded
 K face: irritated slight | irritated clear from "Excuse"
 K looks: at J
@@ -53,8 +53,8 @@ J face: startled slight | apologetic clear from "Well"
 ## shot 5: to line 6 end +0.75
 view: both
 people: K
-camera: view 2.95 times at 760 832 | view 1.45 times at 628 1165 from "this" -0.12 by "dead" +0.12
-K: at 0.9 3.45, faces left, turned in
+camera: view 2.95 times at 743 832 | view 1.45 times at 611 1165 from "this" -0.12 by "dead" +0.12
+K: at 0.62 3.45, faces left, turned in
 K face: irritated clear | furious clear from "this" -0.1 | smug clear from line 6 end +0.05
 K looks: at J
 K arms: hang | R dangle L hang from "this" -0.12 by "dead" +0.05

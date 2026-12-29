@@ -19,7 +19,7 @@ camera: at 0 0, facing 0, up 1.5, horizon 720, lens 3000
 people: J 4.0
 
 ## view: both (the two of them on the track; shot 3)
-camera: at 0.5 -0.6, facing 0, up 1.45, horizon 760, lens 2300
+camera: at 0.25 -0.6, facing 0, up 1.45, horizon 760, lens 2300
 people: J 4.0, K 4.0
 
 # place: road
