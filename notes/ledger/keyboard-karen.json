@@ -2290,82 +2290,82 @@
    "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 2.0,
+   "cost": 2.5,
    "src": "estimate",
    "sid": "session_01GznaASL4GCJB5yaUBxmmmX",
    "effort": "xhigh",
-   "steps": 68,
-   "hist_k": 358,
+   "steps": 86,
+   "hist_k": 129,
    "kinds": {
-    "film-file search": 6.3,
-    "tool search": 22.7,
-    "page.py": 1.5,
-    "routine": 0.3,
-    "renders": 4.4,
-    "pictures": 9.7,
-    "app tools (chats, files sent)": 0.9,
-    "reading notes": 1.4,
-    "reading chat records": 0.7,
+    "film-file search": 5.2,
+    "tool search": 20.9,
+    "page.py": 1.3,
+    "routine": 0.4,
+    "renders": 4.2,
+    "pictures": 9.2,
+    "app tools (chats, files sent)": 0.8,
+    "reading notes": 1.2,
+    "reading chat records": 0.6,
     "small shell commands (listing, moving, copying)": 0.3,
-    "Claude's words (thinking and writing)": 37.8,
-    "start-up reading": 12.6,
-    "messages and reminders": 1.3
+    "Claude's words (thinking and writing)": 34.7,
+    "start-up reading": 19.7,
+    "messages and reminders": 1.5
    },
    "calls": {
     "film-file search": 12,
-    "tool search": 49,
+    "tool search": 60,
     "whole-file .py read": 0,
     "page.py": 2,
-    "routine": 1,
-    "renders": 10,
-    "pictures": 23,
-    "other": 13
+    "routine": 2,
+    "renders": 13,
+    "pictures": 27,
+    "other": 14
    },
    "split": {
-    "usd": 7.3211,
-    "total": 7.3211,
+    "usd": 9.1644,
+    "total": 9.1644,
     "floor_k": 49,
     "blocks": {
-     "new writes": 33.7,
-     "carried history": 31.9,
-     "Claude's words": 22.0,
-     "start-up floor": 12.4
+     "carried history": 30.6,
+     "new writes": 30.0,
+     "Claude's words": 20.0,
+     "start-up floor": 19.5
     },
     "origins": {
-     "Claude's words": 37.1,
-     "result: tool search": 26.4,
-     "start-up floor": 12.4,
-     "result: pictures": 12.0,
-     "result: film-file search": 4.4,
-     "result: other": 4.2,
-     "messages and reminders": 1.3,
-     "result: page.py": 1.1,
+     "Claude's words": 34.4,
+     "result: tool search": 24.1,
+     "start-up floor": 19.5,
+     "result: pictures": 11.1,
+     "result: film-file search": 3.8,
+     "result: other": 3.6,
+     "messages and reminders": 1.5,
+     "result: page.py": 1.0,
      "result: renders": 0.8,
-     "result: routine": 0.1
+     "result: routine": 0.2
     },
     "named": {
-     "reading kit code": 16.4,
-     "thinking": 14.9,
-     "start-up reading (rules, tools, first files)": 12.4,
-     "writing code": 12.1,
-     "looking at pictures": 12.0,
-     "reading notes": 7.0,
+     "start-up reading (rules, tools, first files)": 19.5,
+     "reading kit code": 14.7,
+     "thinking": 13.7,
+     "looking at pictures": 11.1,
+     "writing code": 11.0,
+     "reading notes": 6.6,
      "commands": 4.7,
-     "writing notes": 4.3,
-     "reading guides": 3.5,
-     "start-up and handover tools": 2.2,
-     "running checks and tools": 2.1,
-     "small shell commands (listing, moving, copying)": 1.6,
-     "reading film code": 1.2,
-     "app tools (chats, files sent)": 1.0,
-     "renders": 0.9,
-     "reading chat records": 0.8,
+     "writing notes": 3.9,
+     "reading guides": 3.0,
+     "start-up and handover tools": 1.9,
+     "running checks and tools": 1.9,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "renders": 1.1,
+     "reading film code": 1.0,
+     "app tools (chats, files sent)": 0.9,
      "messages to Sam": 0.7,
-     "the app's notices and reminders": 0.6,
+     "reading chat records": 0.7,
+     "the app's notices and reminders": 0.7,
      "background-job notices": 0.5,
-     "helper and chat prompts": 0.4,
-     "our hooks (start-up, checks after each step)": 0.3,
-     "tool lookups": 0.2,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "helper and chat prompts": 0.3,
+     "tool lookups": 0.1,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -2378,165 +2378,165 @@
      [
       "source/blocks_face.py",
       6.3,
-      0.1146
+      0.1234
      ],
      [
       "source/blocks_uniforms.py",
       5.2,
-      0.0978
+      0.1051
      ],
      [
       "source/film_plan.py",
       4.3,
-      0.0862
+      0.0922
      ],
      [
       "guides/film-quality-rules.md",
       3.0,
-      0.0582
+      0.0623
      ],
      [
       "source/keyboard_karen.py",
       2.6,
-      0.0537
+      0.0573
      ],
      [
       "guides/job-packs.md",
       2.4,
-      0.0498
+      0.0531
      ],
      [
       "source/blocks_people.py",
       2.3,
-      0.042
+      0.0452
      ],
      [
       "guides/satire.md",
       1.7,
-      0.0326
+      0.035
      ],
      [
       "/tmp/k/sheet1.jpg",
       1.6,
-      0.0317
+      0.0339
      ],
      [
       "/tmp/k/now/t6.8.jpg",
       1.6,
-      0.0317
+      0.0339
      ],
      [
       "notes/keyboard-karen.md",
       1.4,
-      0.0294
+      0.0314
      ],
      [
       "notes/keyboard-karen-beats.md",
       1.4,
-      0.0294
+      0.0314
      ],
      [
       "source/page.py",
       1.5,
-      0.029
+      0.0311
      ],
      [
       "/tmp/k/h0.png",
       1.6,
-      0.0282
+      0.0304
      ],
      [
       "/tmp/k/s2.jpg",
       1.6,
-      0.0275
+      0.0298
      ],
      [
       "notes/ledger/sam/aubxmmmx.md",
       1.2,
-      0.0257
+      0.0274
      ],
      [
       "notes/next-jobs.md",
       1.2,
-      0.0257
+      0.0274
      ],
      [
       "source/blocks_folk.py",
       1.3,
-      0.0239
+      0.0257
      ],
      [
       "notes/turned-in-job.md",
       1.3,
-      0.0239
+      0.0257
      ],
      [
       "story/keyboard_karen-plan.txt",
       1.1,
-      0.0225
+      0.024
      ],
      [
       "source/karen_bits.py",
       0.6,
-      0.0119
+      0.0127
      ],
      [
       "notes/ledger/sam/q6dr6vqg.md",
       0.6,
-      0.0116
+      0.0124
      ],
      [
       "guides/beat-sheet-template.md",
       0.6,
-      0.0116
+      0.0124
      ],
      [
       "guides/fix-pack.md",
       0.5,
-      0.0112
+      0.012
      ],
      [
       "story/keyboard_karen-people.txt",
       0.5,
-      0.0112
+      0.012
      ],
      [
       "story/keyboard_karen-places.txt",
       0.5,
-      0.0112
+      0.012
      ],
      [
       "source/karen_sound.py",
       0.5,
-      0.011
+      0.0118
      ],
      [
       "notes/archive/keyboard-karen-handovers.md",
       0.5,
-      0.011
+      0.0118
      ],
      [
       "source/blocks_side.py",
       0.6,
-      0.0108
+      0.0117
      ],
      [
       "story/keyboard-karen-board.txt",
       0.5,
-      0.0106
+      0.0113
      ],
      [
       "source/blocks_poses.py",
       0.5,
-      0.0093
+      0.01
      ],
      [
       "notes/learn/turned-in/turned-in-3.jpg",
       0.1,
-      0.0024
+      0.0026
      ]
     ],
-    "base_pct": 9.1
+    "base_pct": 9.3
    },
    "search": {
     "show": 1,
@@ -2546,22 +2546,23 @@
      "after show": 7
     },
     "other": {
-     "other": 8,
+     "other": 11,
      "guides": 3,
-     "shared:film_plan.py": 5,
+     "shared:film_plan.py": 6,
      "shared:handover.py": 1,
      "shared:karen_sound.py": 1,
-     "film notes": 3,
-     "shared:blocks_uniforms.py": 6,
+     "film notes": 5,
+     "shared:blocks_uniforms.py": 8,
      "shared:blocks_face.py": 5,
      "shared:blocks_folk.py": 2,
      "shared:blocks_people.py": 4,
      "shared:blocks_poses.py": 1,
-     "shared:blocks_flat.py": 4,
+     "shared:blocks_flat.py": 6,
      "shared:touch.py": 1,
      "shared:actingset.py": 3,
      "shared:places_gaza.py": 1,
-     "shared:places.py": 1
+     "shared:places.py": 1,
+     "shared:finish.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -3114,6 +3115,105 @@
       "^\\| (7|8|9|1[0-5]) \\| [0-9]",
       "",
       1755
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "PROGRESS|frame [0-9]",
+      "",
+      78
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "keyboard_karen.py final",
+      "",
+      111
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "source/data/keyboard-karen-clean.mp4",
+      "keyboard_karen.py final",
+      "",
+      2820
+     ],
+     [
+      113,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/data/keyboard-karen-clean.mp4",
+      "Warning\\|cv2.poly",
+      "",
+      1583
+     ],
+     [
+      117,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/beside.py notes/keyboard-karen.md",
+      "'PRESS'",
+      "",
+      8131
+     ],
+     [
+      119,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/beside.py",
+      "turned",
+      "",
+      1220
+     ],
+     [
+      121,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "armpit|arm hole|armhole|shoulder.*over|over the (vest|chest|body)|pit",
+      "",
+      2476
+     ],
+     [
+      122,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1748,1762p source/blocks_flat.py | cut -c1-420; echo ----; sed -n 1965,20",
+      "",
+      6975
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "source/data/beside/keyboard-karen/notes.json notes/keyboard-karen.md notes/next-",
+      "^## \\|^# ",
+      "",
+      4830
+     ],
+     [
+      128,
+      "other",
+      "film notes",
+      "source/data/beside/keyboard-karen/ source/data/beside/keyboard-karen/74ec34581f.",
+      "s near ear whole (`blocks_face`), its neck inside the collar (`NECK_FAR`); `shad",
+      "",
+      306
+     ],
+     [
+      129,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "Warn\\|cv2",
+      "",
+      1275
      ]
     ]
    },
