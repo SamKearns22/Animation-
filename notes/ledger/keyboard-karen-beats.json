@@ -1,0 +1,388 @@
+{
+ "film": "keyboard-karen-beats",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-29",
+   "chat": "1bc57c01",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.92,
+   "src": "estimate",
+   "sid": "session_01GznaASNzMzxThVgciWniGB",
+   "effort": "high",
+   "steps": 28,
+   "hist_k": 195,
+   "kinds": {
+    "tool search": 16.1,
+    "page.py": 0.9,
+    "renders": 19.3,
+    "pictures": 8.0,
+    "reading chat records": 1.4,
+    "app tools (chats, files sent)": 2.3,
+    "Claude's words (thinking and writing)": 36.0,
+    "start-up reading": 15.4,
+    "messages and reminders": 0.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 20,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 16,
+    "other": 8
+   },
+   "split": {
+    "usd": 3.3722,
+    "total": 3.3722,
+    "floor_k": 53,
+    "blocks": {
+     "new writes": 33.7,
+     "Claude's words": 32.3,
+     "start-up floor": 21.1,
+     "carried history": 12.9
+    },
+    "origins": {
+     "Claude's words": 49.5,
+     "start-up floor": 21.1,
+     "result: tool search": 11.8,
+     "result: pictures": 9.6,
+     "result: other": 4.2,
+     "result: renders": 1.9,
+     "result: page.py": 1.2,
+     "messages and reminders": 0.8
+    },
+    "named": {
+     "writing code": 23.9,
+     "start-up reading (rules, tools, first files)": 21.1,
+     "thinking": 19.8,
+     "looking at pictures": 9.6,
+     "commands": 5.1,
+     "reading kit code": 4.9,
+     "start-up and handover tools": 3.2,
+     "app tools (chats, files sent)": 3.0,
+     "reading guides": 2.5,
+     "reading notes": 2.0,
+     "running checks and tools": 1.3,
+     "reading chat records": 1.2,
+     "renders": 0.9,
+     "messages to Sam": 0.6,
+     "the app's notices and reminders": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 13,
+    "work_pct": 0.55,
+    "reads": [
+     [
+      "source/arceus.py",
+      4.9,
+      0.0618
+     ],
+     [
+      "source/practice.py",
+      3.2,
+      0.0392
+     ],
+     [
+      "source/blocks_flat.py",
+      2.1,
+      0.0239
+     ],
+     [
+      "source/wolf.py",
+      1.9,
+      0.0238
+     ],
+     [
+      "source/rustic.py",
+      1.6,
+      0.0203
+     ],
+     [
+      "/home/user/Animation-/references/keyboard-karen/cat/01-running.jpg",
+      1.6,
+      0.0198
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0192
+     ],
+     [
+      "/tmp/claude-limits/sheet2.jpg",
+      1.6,
+      0.0189
+     ],
+     [
+      "/tmp/refs/both.png",
+      1.6,
+      0.0182
+     ],
+     [
+      "notes/keyboard-karen-cat-job.md",
+      1.3,
+      0.0168
+     ],
+     [
+      "guides/satire.md",
+      1.3,
+      0.0168
+     ],
+     [
+      "source/houseline.py",
+      0.7,
+      0.0085
+     ],
+     [
+      "source/sizes.py",
+      0.7,
+      0.0085
+     ],
+     [
+      "guides/job-packs.md",
+      0.6,
+      0.0083
+     ],
+     [
+      "/home/user/Animation-/references/keyboard-karen/cat/03-on-road-facing.jpg",
+      0.2,
+      0.0021
+     ],
+     [
+      "/home/user/Animation-/references/keyboard-karen/cat/02-trotting.jpg",
+      0.2,
+      0.002
+     ],
+     [
+      "/home/user/Animation-/references/keyboard-karen/cat/04-running.jpg",
+      0.2,
+      0.002
+     ],
+     [
+      "/tmp/refs/grid.png",
+      0.1,
+      0.0016
+     ]
+    ],
+    "base_pct": 8.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 1,
+     "shared:practice.py": 1,
+     "shared:wolf.py": 1,
+     "shared:arceus.py": 3,
+     "shared:rustic.py": 2,
+     "shared:blocks_flat.py": 3,
+     "shared:blocks_body.py": 1,
+     "shared:houseline.py": 1,
+     "shared:cat.py": 2,
+     "shared:ledger.py": 1,
+     "shared:sizes.py": 1,
+     "other": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5; git log --oneline | head -3; python3 source/handover.py st",
+      "",
+      2323
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/keyboard-karen-cat-job.md guides/satire.md guides/job-packs.md",
+      "tool job",
+      "",
+      10338
+     ],
+     [
+      4,
+      "other",
+      "shared:practice.py",
+      "guides/job-packs.md source/practice.py source/wolf.py source/arceus.py source/si",
+      "git checkout -b claude/keyboard-karen-cat && git push -u origin claude/keyboard-",
+      "",
+      7781
+     ],
+     [
+      5,
+      "other",
+      "shared:wolf.py",
+      "source/wolf.py source/sizes.py guides/kit-catalogue.md",
+      "cat\\b\\|wolf\\|dog",
+      "",
+      7442
+     ],
+     [
+      6,
+      "other",
+      "shared:arceus.py",
+      "source/arceus.py",
+      "ls -la references/keyboard-karen/ references/keyboard-karen/cat; sed -n 60,175p ",
+      "",
+      9011
+     ],
+     [
+      7,
+      "other",
+      "shared:arceus.py",
+      "source/arceus.py source/practice.py",
+      "sed -n 175,260p source/arceus.py; echo; echo =====; sed -n 48,85p source/practic",
+      "",
+      4894
+     ],
+     [
+      8,
+      "other",
+      "shared:rustic.py",
+      "source/rustic.py source/houseline.py source/sizes.py",
+      "^def \\|^class ",
+      "",
+      8055
+     ],
+     [
+      10,
+      "other",
+      "shared:arceus.py",
+      "source/arceus.py",
+      "^def draw(S, p",
+      "",
+      2730
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/practice.py source/*.py",
+      "def \\|hand",
+      "",
+      6248
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_flat.py",
+      "source/body*.py source/blocks*.py source/blocks_flat.py source/body.py",
+      "def hand_r",
+      "",
+      568
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py",
+      "^HAND",
+      "",
+      114
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_flat.py",
+      "notes/keyboard-karen-beats.md source/blocks_flat.py source/practice.py",
+      "cat\\b\\|cat's\\|shot 5\\|shot 6",
+      "",
+      3410
+     ],
+     [
+      27,
+      "other",
+      "shared:rustic.py",
+      "source/*.py source/rustic.py source/houseline.py source/blocks_flat.py",
+      "rustic.thing(",
+      "",
+      3710
+     ],
+     [
+      33,
+      "other",
+      "shared:houseline.py",
+      "source/houseline.py source/linetest.py",
+      "^LW\\|^def line",
+      "",
+      1632
+     ],
+     [
+      36,
+      "other",
+      "shared:cat.py",
+      "source/cat.py",
+      "LOOK\\|line\\|PROGRESS 75\\|error\\|reach",
+      "",
+      576
+     ],
+     [
+      41,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger/app-costs.tsv notes/next-jobs.md",
+      "estimate",
+      "",
+      3403
+     ],
+     [
+      45,
+      "other",
+      "shared:sizes.py",
+      "source/sizes.py source/ledger.py source/handover.py",
+      "cat\\b",
+      "",
+      1722
+     ],
+     [
+      46,
+      "other",
+      "shared:cat.py",
+      "source/cat.py",
+      "git add -A && git commit -q -m \"Keyboard Karen: the cat, alive and dead, and its",
+      "",
+      469
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "git status --short; if ! git diff --quiet; then git commit -qam \"Meter reading (",
+      "",
+      73
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "git log --oneline | head -3; M=claude/create-claude-md-oe8z4g; git fetch -q orig",
+      "",
+      468
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
