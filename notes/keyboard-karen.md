@@ -6,7 +6,7 @@
 - **Two chats:** chat 3 is the film's MAIN chat (shots 1 to 8, and the joining). Chat 4, "Keyboard Karen, part two: shots 9 to 13", builds the new page; who owns which file: notes/keyboard-karen-part-two.md
 - **Done (29 Dec, chat 3):** notes 7 to 15: third animatic of shots 1 to 8, `animations/keyboard-karen-animatic.mp4`, each note before and now in `animations/drafts/keyboard-karen-beside.mp4`
 - **Next:** his answer on shots 1 to 8. When part two is on the main line: merge, both parts on one sheet, one joined animatic to Sam. No final without his clear yes
-- **After the final is out:** switch on the mended bodies (Sam's Y, 29 Dec): two commands in notes/body-audit-job.md. Not before: Karen would change mid-film
+- **AS SOON AS SAM PASSES THE ANIMATIC, BEFORE THE FINAL: switch on the mended bodies.** Sam, 29 Dec: "once the latest film's animatic is wrapped up I want all these body changes applied to it" (this replaces "after the final"). `git fetch origin claude/magical-galileo-4lu9bl && git merge FETCH_HEAD`, then one sheet of every shot, then the final. Tried on all 13 shots (chat body-audit, 29 Dec): nothing clashes, no shot or camera changes. What changes: J and K turned are as wide as from the front, skull and hair behind the ear whole, Karen's trousers and wrists. Do not mend turned heads or bodies here meanwhile: it is done there
 - **Needs Sam:** his takes; his Hook Text (asked before, never twice in one message)
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
 - **Open rule requests:** none
