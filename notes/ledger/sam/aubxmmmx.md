@@ -40,3 +40,7 @@ Sunglasses aren't quite right, a bit too high on head and no opposite strap is v
 Neck spillover on 3/4. Get another chat on building the film whilst this one edits what already exists. Make sure both sections are consistent with each other
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-29T23:33:46
+Combine it with the rough cut of the initial section
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
