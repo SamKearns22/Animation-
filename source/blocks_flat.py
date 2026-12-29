@@ -1663,7 +1663,9 @@ def _arm(S, G, sd):
             bare_ = S.im[fm].copy()
         u = np.linspace(0, cut, max(36, int((t <= cut).sum())))
         path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .10, .30, .60, 1], [.030, .044, .057, .062, .064]) * k * lk * slim
+        G.setdefault('sleeve_end', {})[sd] = path[-1], B.unit(path[-1] - path[-3])
     m = S.tube(path, rr)
+    G.setdefault('arm_m', {})[sd] = m
     bent_ = not s.get('short') and wear != 'armour' and _turn(Sh, E, Wr) > CROOK
     if bent_:
         m = _notch(S, Sh, E, Wr, path, rr, m)
@@ -2379,6 +2381,39 @@ def _whole(S, G):
     return out
 
 
+def _far_edge(S, G, sd, was):
+    """Turned in, the far arm that hangs starts on the shoulder and ends behind the body. (where it lies over the body, the pen line that ends it there or None); None: nothing to see, one cloth. It used to stop along a
+    circle with no line, a torn edge on 18 people of 29 (the audit, 29 Dec). A short sleeve lies over the body whole, down to its own hem; a long one of another colour runs in one curve into the body's side."""
+    k, Sh = G['k'], G['sh' + sd]
+    if sd in G.get('sleeve_end', {}):
+        p, d = G['sleeve_end'][sd]
+        n, a = np.array([-d[1], d[0]]), p + d * .55 * S.lw / S.px
+        return S.poly([a + n * .4 * k, a - n * .4 * k, a - n * .4 * k - d * .6 * k, a + n * .4 * k - d * .6 * k]), None
+    m, T = G['arm_m'][sd] > 0, G['torso'] > 0
+    out = 1 if Sh[0] > _on(G, B.SHY)[0][0] else -1
+    r0, r1 = (int(S.pt(Sh - [0, q * k])[1]) for q in (.13, .27))
+    X, rows = [], np.arange(max(0, r0), min(S.H, r1))
+    for r in rows:
+        a, b = np.nonzero(m[r])[0], np.nonzero(T[r])[0]
+        if not len(a) or not len(b):
+            return None
+        X.append((a[0], b[-1]) if out > 0 else (a[-1], b[0]))
+    X = np.array(X, float)
+    if not len(X) or ((X[:, 1] - X[:, 0]) * out).max() < 2 * S.lw:      # the arm never lies over the body here
+        return None
+    u = np.linspace(0, 1, len(rows))
+    x = X[:, 0] + np.maximum((X[:, 1] - X[:, 0]) * out, 0) * out * u * u * (3 - 2 * u)
+    c = np.stack([x, rows.astype(float)], 1)
+    q = np.clip(np.round(np.stack([x + out * 2.5 * S.lw, x - out * 2.5 * S.lw], 1)).astype(int), 0, S.W - 1)
+    mid = slice(len(rows) // 4, 3 * len(rows) // 4)
+    if np.median(np.abs(S.im[rows[mid], q[mid, 0]].astype(int) - was[rows[mid], q[mid, 1]]).sum(1)) < 30:
+        return None                                                   # the same cloth: no edge, as it was
+    far = (S.W + 9) if out > 0 else -9
+    area = S.mask()
+    cv2.fillPoly(area, [np.round(np.vstack([[c[0, 0] - out * .3 * S.px, 0], [c[0, 0] - out * .3 * S.px, rows[0]], c, [far, rows[-1]], [far, 0]])).astype(np.int32)], 255)
+    return area, c
+
+
 def _person(S, G):
     if G['s'].get('draw'):                                          # someone drawn by his own file (Doom: blocks_dd_d)
         out = G['s']['draw'](S, G)
@@ -2465,7 +2500,12 @@ def _person(S, G):
                 out_ = S.mask()
             else:
                 out_ = ~cv2.dilate(G['torso'], np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # beside the body the arm is the same arm
+            seam = _far_edge(S, G, sd, was) if G.get('turned') and G.get('arm', {}).get(sd, 'hang') == 'hang' else None
+            if seam:
+                up_ = seam[0]
             S.im[(up_ | out_) == 0] = was[(up_ | out_) == 0]
+            if seam and seam[1] is not None:
+                S.stroke(seam[1], 1.)
             S.did('arm' + sd)
     for sd in 'RL' if G.get('first') == 'R' else 'LR':
         if sd not in behind:
