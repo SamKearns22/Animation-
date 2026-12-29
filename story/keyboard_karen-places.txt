@@ -21,3 +21,24 @@ people: J 4.0
 ## view: both (the two of them on the track; shot 3)
 camera: at 0.5 -0.6, facing 0, up 1.45, horizon 760, lens 2300
 people: J 4.0, K 4.0
+
+# place: road
+# An American suburban road in broad daylight (source/places_suburb.py). The lens stands on it at a cat's height and never leaves the spot; it can turn right round.
+colours: sky 158 204 234
+## plan (the road)
+street: x -22 to 22, z 0 to 30, depth -140 to 140, road -3.5 3.5, ground suburb, markings none, weather sun, pavement 206 202 192 (the road itself)
+suburb homes: at 12.5 0, depth 0, faces left, wide 170, deep 18, seed 1, flag 6 (homes on the right)
+suburb homes: at -12.5 0, depth 0, faces right, wide 170, deep 18, seed 2 (homes on the left)
+street tree: at 4.4 0, depth 13, seed 1 (tree 1)
+street tree: at -4.4 0, depth 21, seed 2 (tree 2)
+street tree: at -4.4 0, depth -15, seed 3 (tree 3)
+street tree: at 4.4 0, depth -24, seed 4 (tree 4)
+big car: at 0 0, depth -60, faces away (the car)
+
+## view: road (low, where the cat stops; shots 6 to 8)
+camera: at 0 0, facing 0, up 0.42, horizon 1040, lens 1500
+people: J 4.0
+
+## view: roadback (the same spot, the other way: for looking at the car's front)
+camera: at 0 0, facing 180, up 0.42, horizon 1040, lens 1500
+people: J 4.0

@@ -6,7 +6,7 @@ A STREET IN ONE LINE (under `## plan`):   ready: street  (a terrace each side)  
 OR PIECE BY PIECE:
   street: x -5.2 to 5.2, z 0 to 30, depth -40 to 66, road -3 3     the ground and all round it: the road and its markings, pavements and kerbs, the sky and its clouds, and roofs and
       trees all the way round the horizon, so no camera finds an empty edge. It runs away from us; people stand at height 0 on pavement and road alike.
-      sky, tarmac, pavement: colours; weather sun | cloud | dusk
+      sky, tarmac, pavement: colours; weather sun | cloud | dusk; ground suburb: lawns, a verge and a path (source/places_suburb.py has its houses)
   terrace: at 9.2 0, depth 12, faces left, wide 60, deep 8      a row of brick houses (style bay: bay windows, gables, a small front yard and wall | plain: flat fronts on the pavement)
   shop row: at -9 0, depth 12, faces right, wide 48, words BAKER / CHEMIST / NEWS      a parade with flats over it; the names are used in turn
   parked car, street lamp, street tree: at X 0, depth D      `faces` is the way its front points
@@ -25,6 +25,7 @@ from places_parts import kind
 from setparts import dk, mix
 
 GLASS = (196, 214, 222)
+LAWN = (142, 172, 104)
 STONE = (232, 224, 206)
 SLATE = (98, 96, 106)
 FAR = 38                         # dots to a metre: under this a house keeps its shapes and loses its small lines
@@ -34,7 +35,7 @@ FAR = 38                         # dots to a metre: under this a house keeps its
 WEATHER = {'sun': ((168, 206, 230), (248, 249, 247)), 'cloud': ((206, 214, 220), (228, 232, 235)), 'dusk': ((236, 186, 150), (248, 216, 190))}
 
 
-@kind('street', params={'road': 'nums', 'sky': 'c', 'cloud': 'c', 'tarmac': 'c', 'pavement': 'c', 'weather': 's', 'markings': 's'},
+@kind('street', params={'road': 'nums', 'sky': 'c', 'cloud': 'c', 'tarmac': 'c', 'pavement': 'c', 'weather': 's', 'markings': 's', 'ground': 's'},
       defaults={'road': (-3., 3.), 'tarmac': (112, 115, 122), 'pavement': (186, 181, 171), 'weather': 'sun', 'markings': 'dashes'}, plan=True, band=True)
 def street(p, img, cam, a, t):
     """The ground, the sky and the horizon all round (x: pavement to pavement, depth: how far the road runs)."""
@@ -62,6 +63,7 @@ def street(p, img, cam, a, t):
         x, d = round_(b, D)
         c, s = math.cos(b), math.sin(b)
         lay([(x + u * c, z, d - u * s) for u, z in pts], fill, line, lw)
+    green = a.get('ground') == 'suburb'                                                       # an American suburb: lawn, a grass verge and a path instead of paving up to the walls; mostly trees round the horizon (Keyboard Karen, 29 Dec)
     n = 15
     for i in range(n):                                                                        # clouds: flat, scalloped, each its own
         b, D = 2 * math.pi * (i + rnd.uniform(-.25, .25)) / n, 420.
@@ -76,7 +78,7 @@ def street(p, img, cam, a, t):
         b = 0.
         while b < 2 * math.pi:
             w = rnd.uniform(9, 17) if ring else rnd.uniform(14, 26)
-            if rnd.random() < .34:
+            if rnd.random() < (1. if green else .34):
                 h, k = rnd.uniform(6, 10), rnd.choice((3, 4, 5))
                 facing(b, D, [(-.8 * w + 1.6 * w * j / 24, h * (.35 + .65 * (1 - (2 * j / 24 - 1) ** 2) ** .5) * (.84 + .16 * abs(math.sin(math.pi * k * j / 24)))) for j in range(25)] + [(.8 * w, -2), (-.8 * w, -2)],
                        haze((112, 148, 104), fade), INK, .8)
@@ -86,10 +88,10 @@ def street(p, img, cam, a, t):
                 facing(b, D, [(-w * .55, h), (w * .55, h), (w * .5, h + 2.6), (-w * .5, h + 2.6)], haze(SLATE, fade), INK, .8)
             b += w * (1.02 if ring else 1.08) / D
     g = 230.
-    lay([(mx - g, 0, md - g), (mx + g, 0, md - g), (mx + g, 0, md + g), (mx - g, 0, md + g)], haze((150, 158, 132), .1), None)       # open ground between the last house and the horizon
+    lay([(mx - g, 0, md - g), (mx + g, 0, md - g), (mx + g, 0, md + g), (mx - g, 0, md + g)], haze(LAWN if green else (150, 158, 132), .1), None)       # open ground between the last house and the horizon
     x0, x1 = min(x0, ox - 6 if ox < x0 else x0), max(x1, ox + 6 if ox > x1 else x1)           # the lens stands in a row that is taken away: the pavement runs on under it
     # the road, its pavements
-    lay([(x0, 0, d0), (x1, 0, d0), (x1, 0, d1), (x0, 0, d1)], a['pavement'], INK, LW)
+    lay([(x0, 0, d0), (x1, 0, d0), (x1, 0, d1), (x0, 0, d1)], LAWN if green else a['pavement'], None if green else INK, LW)
     ra, rb = a['road'][:2]
     lens = lambda x, d: pc.L.ppm(max(.1, pc.cam_d(x, d)))                                     # noqa: E731
 
@@ -105,7 +107,11 @@ def street(p, img, cam, a, t):
         p.line([pc.P(A[0], 0, A[1]), pc.P(B_[0], 0, B_[1])], col, lw)
     joint = dk(a['pavement'], .84)
     e = .9
-    for lo, hi in ((x0, ra), (rb, x1)):                                                       # paving slabs, near ones only: a few a different grey
+    walks = ((ra - 3.1, ra - 1.7), (rb + 1.7, rb + 3.1)) if green else ((x0, ra), (rb, x1))
+    if green:
+        for lo, hi in walks:
+            lay([(lo, 0, d0), (hi, 0, d0), (hi, 0, d1), (lo, 0, d1)], a['pavement'], INK, DT)
+    for lo, hi in walks:                                                       # paving slabs, near ones only: a few a different grey
         m = max(1, round((hi - lo) / .75))
         for j in range(int((d1 - d0) / e)):
             d = d0 + j * e
@@ -124,6 +130,14 @@ def street(p, img, cam, a, t):
     for _ in range(7):                                                                        # mended patches
         u, d, w, l = rnd.uniform(ra + .5, rb - 1.6), rnd.uniform(max(d0, -12), min(d1, 34)), rnd.uniform(.7, 1.5), rnd.uniform(1.2, 3.4)
         lay([(u, 0, d), (u + w, 0, d), (u + w, 0, d + l), (u, 0, d + l)], tuple(int(v * .93) for v in a['tarmac']), None)
+    if green:                                                                                 # cracks sealed with tar, as American residential roads have, and a manhole
+        for _ in range(16):
+            u, d, run, over = rnd.uniform(ra + .3, rb - .3), rnd.uniform(max(d0, od - 26), min(d1, od + 26)), rnd.uniform(1.2, 4.5), rnd.uniform(-1.6, 1.6)
+            m = [(u + over * k / 8 + rnd.uniform(-.10, .10), d + run * k / 8) for k in range(9)]
+            m = [(min(max(x, ra + .15), rb - .15), y) for x, y in m]
+            lay([(x - .025, 0, y) for x, y in m] + [(x + .03, 0, y) for x, y in reversed(m)], dk(a['tarmac'], .80), None)
+        for x, d in ((-1.5, 6.4), (1.4, -8.)):
+            lay([(x + .34 * math.cos(g), 0, d + .34 * math.sin(g)) for g in np.linspace(0, 2 * math.pi, 28, endpoint=False)], dk(a['tarmac'], .86), INK, DT)
     for s, q in ((1, ra), (-1, rb)):                                                          # the kerb: a pale stone and its shade in the gutter
         lay([(q - s * .16, 0, d0), (q, 0, d0), (q, 0, d1), (q - s * .16, 0, d1)], lt(a['pavement'], .34), INK, DT)
         lay([(q, 0, d0), (q + s * .1, 0, d0), (q + s * .1, 0, d1), (q, 0, d1)], dk(a['tarmac'], .82), None)

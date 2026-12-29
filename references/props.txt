@@ -166,3 +166,5 @@ gaza smoke: references/keyboard-karen/gaza/03-border-opb.jpg; references/keyboar
 gaza wall: references/keyboard-karen/gaza/06-wall-stock.jpg
 scrub: references/keyboard-karen/gaza/09-dry-bush-negev.jpg
 scatter: references/keyboard-karen/gaza/08-dirt-road-negev.jpg; references/keyboard-karen/gaza/09-dry-bush-negev.jpg
+suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keyboard-karen/street/01-north-carolina.jpg; references/keyboard-karen/street/03-sidewalk-mailbox.jpg
+big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
