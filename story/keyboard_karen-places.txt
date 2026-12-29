@@ -1,0 +1,44 @@
+# Keyboard Karen: the places, each one plan in metres (x across, d away from the first camera, z up).
+
+# place: gaza
+# The scrubland outside Gaza (source/places_gaza.py). The track winds from the wall, far left, to the lens. He stands on it; she stands on its right side.
+colours: sand 214 190 150
+## plan (the scrubland)
+gaza land: x -400 to 400, z 0 to 60, depth -40 to 900 (the land)
+gaza smoke: at -52 0, depth 330, seed 1, rise 74, girth 15, lean 0.42 (smoke 1)
+gaza smoke: at -24 0, depth 400, seed 2, rise 58, girth 13, lean 0.5 (smoke 2)
+gaza smoke: at -6 0, depth 460, seed 5, rise 44, girth 10, lean 0.55 (smoke 3)
+gaza city: at -38 0, depth 215, seed 6, spread 112, reach 130, blocks 32 (the ruins)
+gaza minaret: at -27 0, depth 212 (the minaret)
+gaza wall: at -46 0, depth 74, runs 44 330, seed 1, tower 0.47 (the wall)
+scatter: at 0 0, depth 52, across 60, along 50, n 46, seed 3 (far scrub)
+scatter: at 0 0, depth 17, across 18, along 20, n 26, seed 4 (scrub)
+
+## view: track (down the track, long lens: him coming, Gaza over his shoulder; shot 1)
+camera: at 0 0, facing 0, up 1.5, horizon 720, lens 3000
+people: J 4.0
+
+## view: both (the two of them on the track; shot 3)
+camera: at 0.25 -0.6, facing 0, up 1.45, horizon 760, lens 2300
+people: J 4.0, K 4.0
+
+# place: road
+# An American suburban road in broad daylight (source/places_suburb.py). The lens stands on it at a cat's height and never leaves the spot; it can turn right round.
+colours: sky 158 204 234
+## plan (the road)
+street: x -22 to 22, z 0 to 30, depth -140 to 140, road -3.5 3.5, ground suburb, markings none, weather sun, pavement 206 202 192 (the road itself)
+suburb homes: at 12.5 0, depth 0, faces left, seed 1, flag 6 (homes on the right)
+suburb homes: at -12.5 0, depth 0, faces right, seed 2 (homes on the left)
+street tree: at 4.4 0, depth 13, seed 1, on homes on the right (tree 1)
+street tree: at -4.4 0, depth 21, seed 2, on homes on the left (tree 2)
+street tree: at -4.4 0, depth -15, seed 3, on homes on the left (tree 3)
+street tree: at 4.4 0, depth -24, seed 4, on homes on the right (tree 4)
+big car: at 0 0, depth -60, faces away (the car)
+
+## view: road (low, where the cat stops; shots 6 to 8)
+camera: at 0 0, facing 0, up 0.42, horizon 1040, lens 1500
+people: J 4.0
+
+## view: roadback (the same spot, the other way: for looking at the car's front)
+camera: at 0 0, facing 180, up 0.42, horizon 1040, lens 1500
+people: J 4.0

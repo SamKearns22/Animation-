@@ -42,9 +42,9 @@ dk = lambda c, a: tuple(int(np.clip(v * a, 0, 255)) for v in c)
 lum = lambda c: .3 * c[0] + .59 * c[1] + .11 * c[2]
 
 # ------------------------------------------------------------------------------------------------ a person from their lines
-CUTS = dict(crop='crop', bald='bald', side='parted', bob='bob', long='long', curly='curls', bun='bun', pony='tied', none='bald', curls='curls', knot='bun', short='crop', shag='long', slick='quiff', taper='crop', fringe='crop',
+CUTS = dict(crop='crop', bald='bald', side='parted', bob='bob', long='long', curly='curls', bun='bun', pony='tied', none='bald', curls='curls', knot='topbun', short='crop', shag='long', slick='quiff', taper='crop', fringe='crop',
             receding='crop', back='quiff', swept='quiff')
-WOMENS = ('bun', 'tied')                 # the kit's bun and ponytail are cut for the woman's head
+WOMENS = ('bun', 'topbun', 'tied')                 # the kit's bun and ponytail are cut for the woman's head
 BUILDS = dict(man='average', woman='hourglass', male='average', female='hourglass', broad='stocky', curvy='hourglass', plump='full', muscular='jacked')
 KIT_EXTRAS = ('skirt', 'open shirt')     # the extras these people have
 
@@ -105,7 +105,7 @@ def _head(d, sex, age, no):
         if d.get(k):
             no.append(w)
     gl = None if d.get('glasses') is None else 'square' if d.get('glasses_thick') or lum(d['glasses']) < 70 else 'round'
-    name = FO.head(base, cut, shape, nose, gl, beard, sk, col)
+    name = FO.head(base, cut, shape, nose, gl, beard, sk, col, old=0 if age else int((d.get('face_m') or {}).get('aged', 0)))
     k = tuple(a / max(b, 1) for a, b in zip(skin, FO.SKINS[sk]['skin']))
     shade = tuple(int(np.clip(a * b, 0, 255)) for a, b in zip(FO.SKINS[sk]['shade'], k))
     strand = dk(hair, .66) if sum(hair) > 200 else tuple(min(255, int(v * 1.75 + 14)) for v in hair)

@@ -8,6 +8,7 @@ None in the making.
 
 ## Jobs under way
 
+- **SWITCH ON THE MENDED BODIES, as soon as Keyboard Karen's final is out** (Sam's "Y to all", 29 Dec): built and looked at, waiting on the branch `claude/magical-galileo-4lu9bl`.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).

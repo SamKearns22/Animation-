@@ -1,0 +1,18 @@
+# Keyboard Karen: the people. Both invented; his face must look like no real Gaza journalist (looked at beside the kit's real people).
+
+# J: the journalist, late thirties, of mixed Palestinian origin, in a conflict reporter's blue body armour and helmet
+body: 1.78 m, build average, man
+skin: 206 158 122 | hair: short, 44 36 34
+beard: stubble 58 48 44
+face: jaw_wide +, aged 1
+eyes: 78 56 40
+outfit: jumper 206 198 180, trousers 122 112 92, shoes 104 82 60
+flat: press 58 98 152
+
+# K: Karen, about fifty, white, stern, blonde hair tied up in a bun
+body: 1.66 m, build straight, woman
+skin: pale | hair: knot, 206 166 98
+face: chin_long +, aged 2
+eyes: 96 118 130 | lips: 186 92 100
+outfit: jumper 226 132 152, trousers 238 236 230, shoes 236 234 228
+flat: polo 226 132 152, badge 250 246 240, plain, shades

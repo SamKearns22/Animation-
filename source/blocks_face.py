@@ -689,7 +689,7 @@ class Draw:
         side = np.vstack([np.asarray(q, float)[:, :2] for q in [d.skull] + [q for _, q, _ in d.hair]]); lo, hi = side[:, 0].min(), side[:, 0].max()
         k = (np.hypot(a * np.cos(t), (hi - lo) / 2 * np.sin(t)) - ((lo + hi) / 2 - PIVOT[2]) * np.sin(t)) / max(60., PIVOT[2] - lo)      # an oval as wide as from the front and as deep as from the side, turned: how far back it reaches
         bald = np.asarray(d.skull, float)[:, :2]; bald = bald[bald[:, 1] < 100]
-        return [((np.c_[self.turned * (np.minimum(q[:, 0], -78.) + 90) * k, q[:, 1] + .9 * self.slide, np.full(len(q), -140.)] - PIVOT) @ self.R.T + PIVOT, i) for q, i in ([] if d.hair else [(bald, SKIN)]) + [(np.asarray(q, float)[:, :2], HAIR) for _, q, _ in d.hair + d.tail]]
+        return [((np.c_[self.turned * (np.minimum(q[:, 0], -78.) + 90) * k, q[:, 1] + .9 * self.slide, np.full(len(q), -140.)] - PIVOT) @ self.R.T + PIVOT, i) for q, i in ([] if d.hair else [(bald, SKIN)]) + [(np.asarray(q, float)[:, :2], HAIR) for _, q, _ in d.hair + [h for h in d.tail if not h[0].get('top')]]]
 
     def _crown(self, on):
         """The top of the head as round as this person's own front drawing has it, over what is drawn so far (on): row by row, as wide beside the width at the brow as it is there."""
@@ -759,7 +759,7 @@ class Draw:
             for a, C_, I_, mid_, jaw_, hair_ in F.batches():
                 if far and (I_ == far).any():                    # turned in, the far ear is behind the face
                     C_ = C_.copy(); C_[I_ == far] = C_[I_ == far] * [.5, 1, 1] - [0, 0, 60]
-                if self.turned and self._front_crown() > -9e3:
+                if self.turned and self._front_crown() > -9e3 and not any(h.get('top') for h in self.P['hair']):      # (a bun tied on the crown turns with the front drawing it belongs to)
                     C_ = C_.copy(); q = ((C_[:, 1] < self._front_crown()) | (C_[:, 1] < self._front_crown() + 50) & (C_[:, 2] < -165) & (np.abs(C_[:, 0]) < 50)) & (I_ == HAIR); C_[q] = [0, 0, -300]
                 if far and self._locks():                        # long hair lies over it, as from the front
                     C_ = C_.copy(); e = I_ == EARL + EARR - far; C_[e] = [0, 0, -300]

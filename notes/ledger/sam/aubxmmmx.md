@@ -1,0 +1,35 @@
+# Sam's messages, chat cse_01GznaASL4GCJB5yaUBxmmmX (handover.py log)
+
+### 2026-12-29T22:57:06
+Please begin shot 1 with J showing the same concern he shows later.
+
+“Not enough supplies are getting in—“ (the dash implies interruption)
+
+“Yeah? What about Sudan?”
+
+Have J and K stand slightly further apart. Turn J a bit towards her. Have his eyebrows look concerned. 
+
+“Well-“ (he is interrupted)
+
+Have her more accusative when she holds out the dead cat, no smile at the end.
+
+Add some swirls of dust in the desert.
+
+Give her a belt.
+
+Fix her sunglasses. Fix her ear, looks very weird.
+
+Film continued:
+
+J and K. J looks annoyed. “Why would you expect me to know about that?”
+
+K (exasperated, holding up her hands): “You’re clearly just a hypocrite.”
+
+Back to them both. J looking quite annoyed now. In the background, a missile lands in the city and throws up black smoke and flame.
+
+K (mocking): “Gaza, Gaza, Gaza. That’s all you people talk about, as if nobody else in the world is suffering.”
+
+Close up. J: “You expect me to acknowledge the entire pantheon of suffering every time I open my mouth?”
+
+K (rolling her eyes, really irritated): Urgh, obviously!
+

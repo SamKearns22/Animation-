@@ -254,8 +254,7 @@ def _walk(p, n):
     who = p['who']
     slow = float(np.clip(p['slow'], .85, 1.5))
     m = AC.looped(AC._recorded(who, 'walk').plain(), ((2 * n + 26) / FPS) / slow, lo=.8, hi=1.5)
-    L = (len(m) - 1) / FPS
-    m = m.retime([(0, 0), (L * slow, L)])
+    m = m.slower(slow)
     F = M.tracks(who, M.fit(who, m))[p['from_']:][:2 * n:2]
     while len(F) < n:
         F.append(F[-1])

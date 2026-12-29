@@ -119,6 +119,9 @@ ball cage: references/places/christmas-preach/shop-04-bikes-aisle-swindon-adver.
 counter notice: references/christmas-preach/shop-notice-target-2021.jpg
 picture band: references/places/christmas-preach/shop-05-baby-room-swindon-adver.jpg
 
+# Keyboard Karen (source/cat.py)
+cat: references/keyboard-karen/cat/03-on-road-facing.jpg; references/keyboard-karen/cat/01-running.jpg; references/keyboard-karen/cat/05-frightened-face.jpg; references/keyboard-karen/cat/06-held-by-the-scruff.jpg
+
 # Christmas Preach, the drive (source/arceus.py): Sam's own pictures
 arceus: references/christmas-preach/sam-4-arceus-design.jpg; references/christmas-preach/sam-5-arceus-leaping.jpg
 
@@ -157,3 +160,14 @@ miami: references/first-strike/sam-1-miami-from-the-water.jpg; references/first-
 
 toymissile: references/first-strike/toys/toy-rockets-tenderleaf.jpg
 toydrone: references/first-strike/sam-4-cuban-drone.jpg
+
+# Keyboard Karen (29 Dec: source/places_gaza.py; clothes: source/blocks_uniforms.py `press`)
+gaza land: references/keyboard-karen/gaza/08-dirt-road-negev.jpg
+gaza city: references/keyboard-karen/gaza/01-ruins-from-israel-npr.jpg; references/keyboard-karen/gaza/03-border-opb.jpg
+gaza minaret: references/keyboard-karen/gaza/03-border-opb.jpg
+gaza smoke: references/keyboard-karen/gaza/03-border-opb.jpg; references/keyboard-karen/gaza/07-smoke-bbc.jpg
+gaza wall: references/keyboard-karen/gaza/06-wall-stock.jpg
+scrub: references/keyboard-karen/gaza/09-dry-bush-negev.jpg
+scatter: references/keyboard-karen/gaza/08-dirt-road-negev.jpg; references/keyboard-karen/gaza/09-dry-bush-negev.jpg
+suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keyboard-karen/street/01-north-carolina.jpg; references/keyboard-karen/street/03-sidewalk-mailbox.jpg
+big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg

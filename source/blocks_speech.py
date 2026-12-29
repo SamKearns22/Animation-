@@ -212,6 +212,7 @@ SMALL = set("a an and are as at be been but by can could do for from had has hav
 #             what the face does on a stressed word, by the kind of feeling it is in; laid ON the feeling, never instead of it
 POPS = dict(warm=(dict(brow=1.25, lids=.08), dict(brow=.55, squint=.35, smile=.22), dict(browR=1.5, browL=.5, lids=.05)),
             grave=(dict(brow=1.15, worry=.35, lids=.07), dict(brow=-.75, frown=.9, worry=-.5, lids=-.06), dict(brow=.5, worry=.7, lids=-.10, smile=-.18)),
+            plea=(dict(brow=1.15, worry=.35, lids=.07), dict(brow=.55, worry=.45, lids=.12), dict(brow=.5, worry=.7, lids=-.10, smile=-.18)),      # pleading never scowls on a word (Keyboard Karen: "getting in" came out stern, 29 Dec)
             angry=(dict(brow=-.45, frown=.55, squint=.35, lids=-.05), dict(brow=1.0, lids=.16), dict(browR=1.2, browL=-.4, frown=.3)),
             flat=(dict(brow=.9, lids=.05), dict(browR=1.4, browL=-.1), dict(brow=-.55, lids=-.10, frown=.4)))
 
@@ -219,6 +220,8 @@ POPS = dict(warm=(dict(brow=1.25, lids=.08), dict(brow=.55, squint=.35, smile=.2
 def kind(mood):
     if mood.get('frown', 0) > .6:
         return 'angry'
+    if mood.get('worry', 0) > .3 and mood['worry'] > 1.6 * abs(mood.get('smile', 0)):              # known by its shape, not its strength: a slight plea scowled where a clear one did not (29 Dec); sadness pulls the mouth as far as the brows
+        return 'plea'
     if mood.get('worry', 0) > .5 or mood.get('smile', 0) < -.3:
         return 'grave'
     return 'warm' if mood.get('smile', 0) > .2 else 'flat'

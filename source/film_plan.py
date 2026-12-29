@@ -49,6 +49,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
                                                       Tied to an animal, car or boat we see: the film's extra() calls blocks_haul.haul with where the knot is
     A rides: the trolley                              laid on it (a trolley of places_medical), side on or from its foot, and goes where it goes: no mark, no sits; face, looks and lines as anybody
     A rides: the lifeboat                             aboard a boat of places_sea: his ordinary mark (and sits), as if it lay where the set file has it; he goes up, down and along with it
+    camera turns: 0 to 180, from TIME by TIME                 (of the shot) the lens turns on the spot, degrees to the right of the way the view faces: a whip pan, with its streaks
     rolls: the trolley from 0 6 to 0 3, from TIME by TIME      (of the shot, not of a person) a thing of the set moves over the floor, at one pace; `slowing`: it rolls to a stop
     changes: the doors swing 0 0 to 88 84, from TIME by TIME   (of the shot) a number of a thing of the set goes from one to another (doors that swing; `evenly`: at one pace, not eased). Whoever is further off than `swing doors` is seen through them
   Nothing goes through anything, vanishes or pops up: physical.py puts the plan right by itself and says so (`DONE FOR YOU`), or says it cannot (`CANNOT`), whenever the film's stills, check or video are made
@@ -203,6 +204,11 @@ def parse(text):
             if not m or len(m.group(3).split()) != len(m.group(4).split()):
                 raise bad('`changes: THING WORD NUMBERS to NUMBERS, from TIME by TIME`')
             shot['changes'].append(dict(thing=m.group(1), word=m.group(2), a=[float(q) for q in m.group(3).split()], b=[float(q) for q in m.group(4).split()], rest=m.group(5) or '', n=n))
+        elif head == 'camera turns':
+            m = re.match(rf'({NUM})\s+to\s+({NUM})\s*(?:,\s*(.*))?$', val)
+            if not m:
+                raise bad('`camera turns: DEGREES to DEGREES, from TIME by TIME` (added to the way the view faces)')
+            shot['turns'] = dict(a=float(m.group(1)), b=float(m.group(2)), rest=m.group(3) or '', n=n)
         elif head == 'rolls':
             m = re.match(rf'(.+?)\s+from\s+({NUM})\s+({NUM})\s+to\s+({NUM})\s+({NUM})\s*(?:,\s*(.*))?$', val)
             if not m:
@@ -517,8 +523,8 @@ class Film:
         here = {}
         self.beds, self.less = {}, {}
         for s in self.D['shots']:
-            for r in s['rolls'] + s['changes']:
-                if not any(i['name'] == r['thing'] for i in self.sets['views'][s['view']]['items']):
+            for r in s['rolls'] + s['changes'] + ([s['turns']] if s.get('turns') else []):
+                if 'thing' in r and not any(i['name'] == r['thing'] for i in self.sets['views'][s['view']]['items']):
                     raise Bad(f'line {r["n"]}: nothing called "{r["thing"]}" in view {s["view"]}')
                 q = keys('x ' + r['rest'].replace('slowing', '').replace('evenly', '').strip(' ,'))[0] if r['rest'] else dict(frm=None, by=None)
                 r.update(t0=self.when(q['frm'], r['n'], s) if q['frm'] else s['t0'], t1=self.when(q['by'], r['n'], s) if q['by'] else s['t1'], slowing='slowing' in r['rest'], evenly='evenly' in r['rest'])
@@ -723,7 +729,30 @@ class Film:
 
     # -------------------------------------------------------- what is where at t
     def shot(self, t):
-        return next((s for s in self.D['shots'] if t < s['t1'] - 1e-9), self.D['shots'][-1])
+        s = next((s for s in self.D['shots'] if t < s['t1'] - 1e-9), self.D['shots'][-1])
+        return self._facing(s, t) if s.get('turns') else s
+
+    def _facing(self, s, t):
+        """A shot whose camera turns on the spot (a whip pan: one camera in one set, so both ends are the same place; Keyboard Karen, 29 Dec): the shot as it is at t, its view facing where the lens points."""
+        r = s['turns']
+        at = lambda t: r['a'] + (r['b'] - r['a']) * smooth(float(np.clip((t - r['t0']) / max(1e-6, r['t1'] - r['t0']), 0, 1)))      # noqa: E731
+        a, spin = round(at(t), 2), round(abs(at(t) - at(t - 1. / FPS)), 1)
+        kept = s.setdefault('at_', {})
+        if (a, spin) not in kept:
+            v = self.sets['views'][s['view']]
+            name = f'{s["view"]}@{a:g}' if a else s['view']
+            self.sets['views'].setdefault(name, dict(v, camera=dict(v['camera'], facing=v['camera'].get('facing', 0.) + a)))
+            kept[a, spin] = dict(s, view=name, spin=spin)
+        return kept[a, spin]
+
+    def smear(self, img, s):
+        """The streaks of a fast turn: half of what went past the lens between two drawings, along the picture."""
+        if s.get('spin', 0) < 3:
+            return img
+        import cv2
+        n = int(min(460, .5 * self.level(s['view'])[1]['lens'] * math.radians(s['spin'])) * img.size[0] / 1080) | 1
+        from PIL import Image
+        return Image.fromarray(cv2.blur(np.asarray(img.convert('RGB')), (n, 1), borderType=cv2.BORDER_REPLICATE)).convert(img.mode)
 
     def thing(self, view, name):
         name = re.sub(r'^the\s+', '', name)
@@ -1437,7 +1466,7 @@ class Film:
                 else:
                     raise Bad(f'line {n}: crowd: `looks at SOMEBODY`, `government jeers`, `opposition jeers .45`, `some rise` or `calm`: "{k["what"]}"')
             look = sorted([q for q in look if not mine or q[0] < mine[0][0]] + mine, key=lambda q: q[0])
-            s['crowd_'] = dict(look=[(a, at(w, max(a, s['t0'])) or (0., 1.)) for a, w in look] or [(s['t0'], (0., 1.))], acts=acts, no=self.D['shots'].index(s))
+            s['crowd_'] = dict(look=[(a, at(w, max(a, s['t0'])) or (0., 1.)) for a, w in look] or [(s['t0'], (0., 1.))], acts=acts, no=next(i for i, q in enumerate(self.D['shots']) if q['name'] == s['name']))
         whole = [i / FPS for i in range(*(round(s[q] * FPS) for q in ('t0', 't1')))] if self.rendering else None        # a render asks for the whole shot at once
         return dict(s['crowd_'], span=whole, gone=[*s['people'], *((round(m['x'], 3), round(m['d'], 3)) for w in s['people'] for m in [self.mark(w, t)] if m)])
 
@@ -1498,7 +1527,7 @@ class Film:
                 out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d, c['up']), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
         for w in s['people']:                                                                # what an act is done with (the wall, the ladder, the plank tripped over, the box carried): there the whole shot, not
             for k in self.moves[w]:                                                          # only while the act lasts, and on a page of its own (on his, it was cut off at the edge of his own drawing)
-                if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6) is not s:
+                if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6)['name'] != s['name']:
                     continue
                 mk = self.mark(w, k['t0'] + 1e-6)
                 a = _act(w, k['what'], self.way_of(w, mk, s, k['t0'] + 1e-6)) if mk else {}
@@ -1640,7 +1669,7 @@ class Film:
                 letters += found
             if cover.REC[0] is None:                                                         # (the checks look at people and pieces, not at the set's line)
                 img = rustic.line(img, st['cam'], self.still_zoom(s), rustic.small((self.name, st['view']), found, img.size[0], st['cam']))
-        return img
+        return self.smear(img, s)
 
     def still_zoom(self, s):
         """The zoom this shot's rough line is made for: the middle of all it goes through."""

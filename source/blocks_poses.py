@@ -6,7 +6,7 @@
                                   room: metres free ahead of the hips when a bench or table is close in front: he tucks his feet, leans little and stays inside it
   turn(f, view) ................. the same frame seen 'front', 'right', 'left' or 'back'
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
-                                  between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'behind', 'desk', 'wheel')
+                                  between them. BOTH: pairs that belong together ('folded', 'hips', 'thinking', 'clasped', 'waist', 'offer', 'behind', 'desk', 'wheel')
   go(who, F, keys) .............. a whole move: keys [(seconds, arms)], eased, elbows swinging, never sliding through the body
   put, wave ..................... f['put'] = {'R': (x, y)}: a hand on a place of the picture (the despatch box); 'wave': up over the head, f['wave'] -1 to 1 (an order paper); 'aside': held out over the floor, palm down; 'pocket': a hand in the trouser pocket; 'accuse': pointing at us; 'point': the arm out, pointing at a thing (F['point']); both draw a pointing finger; 'open': opened in front of the chest
   f['glide'] = True ............. between two places shoulder and elbow turn evenly (without it a blend can flip from one side to the other in one picture); 'ahead': the forearms swing towards us, hands go straight up
@@ -179,9 +179,10 @@ def _st(G, sd, name):
         if v == 'back':
             E = down(9, .93)
             return E, E + V(-.75, .30) * lf * .6
-        E = down(-9 if over else -7, .90 if over else .86)
+        bare = bool(s.get('short'))                                     # bare arms crossed sit lower, the elbows just above the waist, and the hand comes up onto the other arm (real people in short sleeves: references/crossed-arms)
+        E = down(-9 if over else -7, (.99 if over else .95) if bare else .90 if over else .86)
         e_ = E if over else E + V(0, -.012 * k)
-        d_, n_ = B.unit(V(-1, .20 if over else .13)), lf * (1. if over else .93)
+        d_, n_ = B.unit(V(-1, (.30 if over else .16) if bare else .20 if over else .13)), lf * (1. if over else .93)
         if G.get('turned'):                                             # turned in he is narrower, and the forearms come round towards us: each hand still ends on the other arm, level with its elbow, never out past his side (Sam, 27 Dec: the King in the queue)
             c_ = FL._on(G, .25)[0]
             there = (G['sh' + ('L' if sd == 'R' else 'R')] - c_) @ ax * -o - lu * .86 * math.sin(rad(7))      # the other elbow, out from the middle
@@ -223,6 +224,14 @@ def _st(G, sd, name):
     if name == 'clasp':
         H = P(.030 if not G['side'] else w(.0) + .045, -.030)
         return by(H, V(-.62, -.72) if not G['side'] else V(.42, -1), .98)
+    if name == 'waist':                                                 # hands together in front of the navel, the elbows bent at his sides: a correspondent talking to us as he walks (Keyboard Karen, 29 Dec)
+        if G['side']:
+            return by(P(w(.14) + .110, .150), V(1, .06), .80)
+        return by(P(.034, .140 + .010 * (sd == 'R')), V(-.90, .10), .74)
+    if name == 'offer':                                                 # the same hands opened a little, still at the waist and inside his own width: "these people"
+        if G['side']:
+            return by(P(w(.14) + .165, .165), V(1, .12), .86)
+        return by(P(.128, .160), V(-.40, .30), .46)
     if name == 'behind':
         if G['side']:
             return by(P(-(FL._w(G, .02)[2] + .02), .015), V(-.42, -1), .95)
@@ -271,6 +280,11 @@ def _st(G, sd, name):
         if G['side']:
             return by(Sh + V(.52, -.16) * k, V(1, -.06), 1.)
         return by(P(FL._joint(s) + .36, .235), V(.96, -.05), .92)
+    if name == 'dangle':                                                # held straight out at arm's length, level with the shoulder, something hanging from the fist (Karen's dead cat, 29 Dec)
+        if G['side']:
+            return Sh + V(1, -.02) * lu, Sh + V(1, -.02) * (lu + lf) * .985
+        H = Sh + V(.985, .06) * (lu + lf) * .97
+        return Sh + (H - Sh) * lu / (lu + lf) - [0, .010 * k], H
     if name == 'put':                                                   # at a point of the picture (metres from between his feet), given by whoever built the place he stands in: F['put'] = {'R': (x, y)}
         t = (G['J']['F'].get('put') or {}).get(sd)                        # not said: on a table at his belt, in front of him
         H = (P(.15 if not G['side'] else w(.1) + .20, .06) if t is None else np.asarray(t, float)) + [0, r * .85]
@@ -321,8 +335,8 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'open', 'chest', 'pocket', 'accuse', 'point')
-BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
+STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'waist', 'offer', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
+BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), waist=dict(L='waist', R='waist'), offer=dict(L='offer', R='offer'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
 

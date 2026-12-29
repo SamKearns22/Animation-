@@ -3,6 +3,7 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
+- **SWITCH ON THE MENDED BODIES, as soon as Keyboard Karen's final is out** (Sam's "Y to all", 29 Dec): built and looked at, waiting on the branch `claude/magical-galileo-4lu9bl`. Whoever finishes Keyboard Karen merges it: two commands, in notes/body-audit-job.md. Until then never merge that branch: Karen would change mid-film. Before and after: animations/body-mended.jpg.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
@@ -38,3 +39,6 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **The rules built into the tools, and the short guides:** both DONE 24 Dec; their proof is the first new film. If it gets a note an old page would have prevented: `notes/archive/trim-guides-job.md` says how to find the lost line and put it back.
 - **Closed 24 Dec (Sam's Y): R1 body shapes, R23 smooth the old run.**
 - **3D kept out of the kits** (Sam, 24 Dec): DONE 24 Dec, notes/flat-audit-24-dec.md. Left over, only if Sam asks: Cyclops's visor, Reed's grey streak and moustache and Gambit's headband from the side (Dumbsday is finished).
+
+## Added 29 Dec (Sam)
+- **Keyboard Karen's practice clip, the cat** (Sam's Y, 29 Dec): DRAWN 29 Dec, clip with Sam for his Y; do not open it again. How to use it: notes/keyboard-karen-cat-job.md, "For the film".
