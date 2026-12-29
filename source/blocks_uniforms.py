@@ -444,7 +444,8 @@ def _press(o, s, u, n):
     if back:
         letters(o.S, 'PRESS', lambda x, y: o.at([(-x, .335 + y)])[0], .215, WHITE, o.m)
     else:
-        letters(o.S, 'PRESS', lambda x, y: o.at([(x, .335 + y)])[0], .215, WHITE, o.m)
+        d_ = float(o.G.get('turned') or 0)                                   # turned in, the word goes round with the chest and stays whole on it (its last letter ran off the far edge: 29 Dec)
+        letters(o.S, 'PRESS', lambda x, y: o.at([(x * (1. if not d_ else .80) - d_ * .030, .335 + y)])[0], .215, WHITE, o.m)
 
 
 def _ballistic(S, G, c):

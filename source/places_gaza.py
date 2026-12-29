@@ -377,52 +377,57 @@ def scatter(p, img, cam, a, t):
 DUST_C = ((226, 206, 168), (238, 222, 190), (206, 182, 142))
 
 
-def _lump(pc, x, d, z, w, h, off, ux, ud, n=22, rough=.12):
-    """One uneven flat puff, w wide and h high, its middle at x d and z up."""
-    return pc.poly3([(x + ux * q, max(.01, z + h * .5 * math.sin(g) * (1 + rough * math.cos(4 * g + off))), d + ud * q)
-                     for g in np.linspace(0, 2 * math.pi, n, endpoint=False) for q in (w * .5 * math.cos(g) * (1 + rough * math.sin(3 * g + off)),)])
+def _ribbon(pc, pts, ws, ux, ud):
+    """A flat strip along pts (metres along the wind, metres up), ws thick, no pen line: [(x, d) its foot on the plan, points] -> the picture's points."""
+    (x, d), P = pts
+    P, ws = np.asarray(P, float), np.asarray(ws, float)
+    g = np.gradient(P, axis=0)
+    n = np.c_[-g[:, 1], g[:, 0]] / (np.hypot(*g.T) + 1e-9)[:, None] * ws[:, None] / 2
+    return pc.poly3([(x + ux * q, max(.005, z), d + ud * q) for q, z in np.vstack([P + n, (P - n)[::-1]])])
 
 
 @piece('gaza dust', (1, 1, 1), params={'across': 'n', 'along': 'n', 'n': 'n', 'wind': 'n'}, defaults={'across': 20, 'along': 24, 'n': 7, 'wind': 1.3}, band=True)
 def dust(p, img, cam, a, t):
-    """Dust lifted off the ground by the wind: low puffs that run along it, roll over at the front in a curl, and thin to nothing. Twelve drawings a second; nothing in it repeats while anyone could notice."""
+    """Dust lifted off the ground by the wind: long thin streaks lying along the sand, the front one rolling over into a loose curl; they swell, run on and thin to nothing. Pale and flat, close to the sand's own
+    colour, twelve drawings a second. (First drawn as rows of lumps: it read as stones.)"""
     pc = a['piece']
     ux, ud = pc._r
     T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0))
     out = []
     for i in range(int(a['n'])):
         r = random.Random(S * 101 + i * 17 + 3)
-        life, lag = r.uniform(3.4, 5.6), r.uniform(0, 6)
+        life, lag = r.uniform(3.2, 5.2), r.uniform(0, 6)
         lap = math.floor((T + lag) / life)
         u = (T + lag) / life - lap                                                              # how far through its life; each time it comes back somewhere else
         q = random.Random(S * 101 + i * 17 + 3 + 1009 * lap)
         x, d = pc.mid[0] + a['across'] * q.uniform(-.5, .5) + a['wind'] * life * (u - .5), pc.mid[1] + a['along'] * q.uniform(-.5, .5)
-        out.append((x, d, u, q.uniform(.75, 1.3), q.random() * 9, lap * 31 + i))
-    for x, d, u, size, off, k in sorted(out, key=lambda v: -pc.cam_d(v[0], v[1])):
+        out.append((x, d, u, q.uniform(.75, 1.35), q.random() * 6.3, q.random() < .62))
+    for x, d, u, size, off, curls in sorted(out, key=lambda v: -pc.cam_d(v[0], v[1])):
         D = pc.cam_d(x, d)
         if D < 5:
             continue
-        g = math.sin(math.pi * min(1., u * 1.02)) ** .7                                         # it swells, then thins out
-        if g < .06:
+        g = math.sin(math.pi * min(1., max(0., u))) ** .8                                       # swelling, then thinning
+        if g < .05:
             continue
-        for back in (1, 0):
-            c = haze(DUST_C[2 if back else 1], D * .8)
-            for j in range(9):                                                                  # the tail along the ground, lower and thinner the further back
-                w = (1 - j / 9.) ** .8
-                puff = _lump(pc, x - ux * j * .30 * size, d - ud * j * .30 * size, (.05 + .11 * w * g + .02 * math.sin(off + j * 1.7 + T * 3)) * size - (.05 * size if back else 0), (.52 * w + .16) * size * (.45 + .55 * g), (.10 + .24 * w) * size * g, off + j * 2.1 + T * 1.6, ux, ud)
-                if puff:
-                    p.poly(puff, c, None)
-            for j in range(7):                                                                  # and the curl at its head, going over
-                e = 2.4 - j * .62 - T * 2.2 - off
-                rr = (.21 - .016 * j) * size * g
-                puff = _lump(pc, x + ux * (.18 * size + rr * math.cos(e)), d + ud * (.18 * size + rr * math.cos(e)), (.26 * g + .02) * size + rr * math.sin(e) - (.04 * size if back else 0), (.30 - .030 * j) * size * g, (.24 - .024 * j) * size * g, off + j + T * 2, ux, ud, 16)
-                if puff:
-                    p.poly(puff, c if j % 3 else haze(DUST_C[2 if back else 0], D * .8), None)
+        for j, (back, up, long_, thick, col) in enumerate(((.9, .02, 2.6, .10, 2), (.35, .09, 2.1, .085, 1), (0., .17, 1.7, .07, 0))):
+            v = np.linspace(0, 1, 26)
+            P = np.c_[(v - 1) * long_ * size * (.55 + .45 * g) - back * size, up * size + .035 * size * np.sin(v * 5.2 + off + j * 2 - T * 2.4) * (.3 + v)]
+            w = thick * size * g * np.sin(np.pi * np.clip(v, .001, .999)) ** .7 * (1 + .22 * np.sin(v * 11 + off + j - T * 3))
+            if j == 2 and curls:                                                                # the front streak goes over into a curl, tightening
+                e = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * (.45 + .75 * min(1., u * 1.6)), 34)
+                rr = np.linspace(.17, .055, 34) * size * (.5 + .5 * g) * (1 + .10 * np.sin(np.linspace(0, 9, 34) + off))
+                C = np.c_[rr * np.cos(e), P[-1, 1] + rr[0] + rr * np.sin(e)]
+                P = np.vstack([P[:-1], C + [P[-1, 0], 0]])
+                w = np.r_[thick * size * g * np.sin(np.pi / 2 * v[:-1]) ** .7, thick * size * g * np.linspace(1., .10, 34) * 1.15]
+            q = _ribbon(pc, ((x, d), P), w, ux, ud)
+            if q:
+                p.poly(q, haze(DUST_C[col], D * .8), None)
 
 
 @piece('gaza whirl', (2, 1, 6), params={'rise': 'n', 'drift': 'n'}, defaults={'rise': 5., 'drift': .35}, band=True)
 def whirl(p, img, cam, a, t):
-    """A dust devil a way off: a thin column of dust turning on itself, narrow at the foot and wider and paler going up, leaning and wandering along the ground as it goes. Flat torn bands, no line."""
+    """A dust devil a way off: one thin leaning funnel of dust, narrow at the foot, wider and fainter going up until it is the sky's own colour, with pale bands winding round it as it turns; a low skirt of dust
+    at its foot. Flat, no line. It wanders along the ground. (First drawn as piled lumps: it read as a stack of stones.)"""
     pc = a['piece']
     ux, ud = pc._r
     T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0)) * 2.7
@@ -430,25 +435,38 @@ def whirl(p, img, cam, a, t):
     D = pc.cam_d(x0, d0)
     if D < 6:
         return
-    n, H = 26, a['rise'] * (1 + .06 * math.sin(T * .9 + S))
-    way = lambda v: x0 + H * (.10 * v ** 1.4 + .055 * v * math.sin(3.1 * v - T * 1.9 + S))      # noqa: E731
-    rad = lambda v: a['rise'] * (.022 + .115 * v ** 1.25)                                       # noqa: E731
-    sky = mix(SKY, LOW, .5)
-    for j in range(7):                                                                          # what it kicks up at its foot
-        e = j * .9 + T * 5 + S
-        q = _lump(pc, x0 + ux * .42 * math.cos(e), d0 + ud * .42 * math.cos(e), .14 + .10 * math.sin(e * 1.3), .55, .30, e, ux, ud, 16)
-        if q:
-            p.poly(q, haze(DUST_C[2 if math.sin(e) > 0 else 0], D * .8), None)
-    for i in range(n):
-        v = i / (n - 1.)
-        z, r, m = H * v, rad(v), way(v)
-        for back in (1, 0):
-            e = T * 7. * (1.25 - .6 * v) + i * 1.9 + S + 3.1 * back                              # each band turns, slower higher up: it slides across the front, narrows at the edge and comes back behind
-            c = mix(haze(DUST_C[2 if back else (0, 1)[i % 2]], D * .8), sky, .75 * v ** 1.8)
-            w = r * (1.25 + .55 * math.sin(i * 2.3 + S))
-            q = _lump(pc, m + ux * r * .55 * math.cos(e), d0 + ud * r * .55 * math.cos(e), z + .04 * H * math.sin(e * .5), w, H / n * (1.7 + .5 * math.sin(i * 1.3)), e * .6 + i, ux, ud, 18, .16)
-            if q and v < .97:
-                p.poly(q, c, None)
+    H = a['rise'] * (1 + .05 * math.sin(T * .9 + S))
+    way = lambda v: H * (.13 * v ** 1.5 + .05 * v * np.sin(3.4 * v - T * 1.7 + S))              # noqa: E731
+    rad = lambda v: a['rise'] * (.020 + .10 * v ** 1.3)                                         # noqa: E731
+    sky = mix(SKY, LOW, .55)
+    tone = lambda c, v: mix(haze(c, D * .8), sky, float(np.clip(.18 + .86 * v ** .9, 0, 1)))    # noqa: E731
+    put = lambda P, c: (lambda q: q and p.poly(q, c, None))(pc.poly3([(x0 + ux * q, max(.005, z), d0 + ud * q) for q, z in P]))      # noqa: E731
+    for k, (w, h, col) in enumerate(((1.5, .34, 2), (1.0, .24, 0))):                            # its skirt
+        put([(w * .5 * math.cos(g) * (1 + .16 * math.sin(3 * g + T * 4 + k)), .10 + h * .5 * math.sin(g) * (1 + .2 * math.cos(2 * g - T * 5 + k))) for g in np.linspace(0, 2 * math.pi, 26, endpoint=False)], tone(DUST_C[col], 0.))
+    n, up = 15, .80
+    for k in range(5):                                                                          # its top is no edge at all: torn streaks going off down the wind, almost the sky's own colour
+        v = np.linspace(0, 1, 16)
+        z0, l = H * (up - .10 + .055 * k), a['rise'] * (.30 + .10 * math.sin(k * 2.1 + S))
+        P = np.c_[way(up) + (k - 2) * rad(up) * .30 + v * l - .1 * l, z0 + .10 * l * np.sin(v * 3 + k - T * 1.6) + .22 * l * v]
+        w = a['rise'] * .050 * np.sin(np.pi * v ** .6) ** .8
+        put(np.vstack([P + np.c_[0 * w, w / 2], (P - np.c_[0 * w, w / 2])[::-1]]), tone(DUST_C[2 if k % 2 else 1], .62 + .05 * k))
+    for i in range(n):                                                                          # the funnel, foot to top: each length a little nearer the sky's colour
+        v = up * np.linspace(i / n, min(1., (i + 1.15) / n), 9)
+        edge = lambda sg: np.c_[way(v) + sg * rad(v) * (1 + .20 * np.sin(v * 17 + sg * 1.3 - T * 6 + S)), v * H]      # noqa: B023,E731
+        q = np.vstack([edge(-1), edge(1)[::-1]])
+        if i > n - 5:                                                                           # torn along its upper edge
+            e = np.linspace(-1, 1, 11)
+            q = np.vstack([edge(-1), np.c_[way(v[-1]) + e * rad(v[-1]), v[-1] * H + H * .030 * (i - n + 5) / 4 * np.sin(e * 9 + i * 2 + T * 3)], edge(1)[::-1]])
+        put(q, tone(DUST_C[2], float(v[0]) * 1.12))
+    for i in range(6):                                                                          # pale bands winding up round it, on the side towards us
+        v0 = ((i + T * .55) / 6.) % 1.
+        if v0 > .62 or v0 < .03:
+            continue
+        s_ = np.linspace(-1, 1, 16)
+        vv = v0 + .055 * (s_ + 1) * (.6 + v0)
+        P = np.c_[way(vv) + rad(vv) * .92 * s_, vv * H - .05 * H * (.3 + v0) * (1 - s_ ** 2)]
+        w = .017 * H * (.45 + v0) * np.sqrt(np.clip(1 - s_ ** 2, 0, 1))
+        put(np.vstack([P + np.c_[0 * w, w], (P - np.c_[0 * w, w])[::-1]]), tone(DUST_C[0], float(v0)))
 
 
 # ================================================================================================ the missile strike
