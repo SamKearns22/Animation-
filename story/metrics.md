@@ -503,6 +503,10 @@ Reading (Claude, 29 Dec):
   Sam, later that night: "Oh yeah they are mostly British 100%" (no screen sent). This log backs it: every film past 10K on TikTok is British
   (Coplifting, Bingo Bingo, Russell Brand, Patriots 3, TERFwarts); the best American ones reached about 6K (MidTerminal, Roadster), the
   others 233-1.1K. British is a chance, not a promise: The King's Preach and Patriot Christmas sat under 700 the same week.
+- Facebook and Instagram viewers of this film: "largely American" (Sam, 29-30 Dec; no screen or percentages sent). So one film, two crowds:
+  Americans on Facebook and Instagram, British on TikTok. Russell Brand's Facebook crowd was 68% UK, so Facebook finds the crowd per film.
+- Sam wants his American-politics jokes to land with a UK audience too: "they often do". Judge that on TikTok by share watched in full and
+  likes, not views (MidTerminal 18.8% in full, First Strike 16.2%, Coplifting 16.3% at 21 h). Do not steer him off American stories.
 - Third time a film has broken out on one app after stalling: Elder Scrolls (Instagram), Russell Brand (Facebook, five days late), this one.
 - Facebook earning rules checked 29 Dec: Stars needs 500 followers held 30 days in a row (UK is on the list; crossed 29 Dec, so about
   28 Jan); Subscriptions 5,000 followers; Content Monetisation is by invitation, with an interest form.
