@@ -60,7 +60,7 @@ def on_track(x, d, room=.35):
     return np.hypot(P[:, 0] - x, P[:, 1] - d).min() < WIDE / 2 + room
 
 
-@kind('gaza land', params={'sky': 'c', 'dust': 'c'}, defaults={'sky': SKY, 'dust': DUST}, plan=True, band=True)
+@kind('gaza land', params={'sky': 'c', 'dust': 'c'}, defaults={'sky': SKY, 'dust': DUST}, plan=True, band=True, ground=True)
 def land(p, img, cam, a, t):
     """Sky, haze, dust and the track."""
     pc = a['piece']

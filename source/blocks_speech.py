@@ -220,7 +220,7 @@ POPS = dict(warm=(dict(brow=1.25, lids=.08), dict(brow=.55, squint=.35, smile=.2
 def kind(mood):
     if mood.get('frown', 0) > .6:
         return 'angry'
-    if mood.get('worry', 0) > .85:
+    if mood.get('worry', 0) > .3 and mood['worry'] > 1.6 * abs(mood.get('smile', 0)):              # known by its shape, not its strength: a slight plea scowled where a clear one did not (29 Dec); sadness pulls the mouth as far as the brows
         return 'plea'
     if mood.get('worry', 0) > .5 or mood.get('smile', 0) < -.3:
         return 'grave'

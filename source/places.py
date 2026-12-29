@@ -69,6 +69,9 @@ def _nums(s):
 def parse(text):
     """{'places': {name: {colours, views}}, 'views': {view: {place, camera, people, items}}}"""
     import places_parts as PP
+    own = {k for k, v in PP.KINDS.items() if v.get('ground')}      # a new ground says so itself, @kind(..., ground=True): the desert was on neither list, and everybody on it "passed through" it (29 Dec)
+    _ROOMS.update(own)
+    _GROUND.update(own)
     places, views = {}, {}
     place = view = None
     for n, raw in enumerate(text.splitlines(), 1):

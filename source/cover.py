@@ -785,6 +785,14 @@ def _excused(near, far):
 
 
 ROOMS = {'ambulance', 'plan room', 'room', 'dressed room', 'street'}      # as places._ROOMS: the ready rooms were missing, and everybody in one "passed through" it (24 Dec)
+
+
+def _ground(k):
+    """The set's own ground, sky to feet (@kind(..., ground=True)): everything stands on it, nothing can pass through it by being nearer."""
+    import places_parts as PP
+    return bool(PP.KINDS.get(k, {}).get('ground'))
+
+
 OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
 # Coplifting chat 5: glass-fronted pieces a person stands behind and shows through (the bake cases' clear sliding doors
 # read as the person "drawn over" the case). Their painting order against people is set by places.turned_order's
@@ -823,10 +831,13 @@ def _turned_faults(items):
     for i, (na, a) in enumerate(t3):
         for nb, b in t3[i + 1:]:
             early, late = (a, b) if na < nb else (b, a)
-            if late.get('kind') in ROOMS or early.get('kind') in ROOMS:
+            if late.get('kind') in ROOMS or early.get('kind') in ROOMS or _ground(late.get('kind')) or _ground(early.get('kind')):
                 continue                             # a room holds what is in it: its box is no single surface
             if late['box3']['opening'] or early['box3']['opening']:
                 continue
+            on = late.get('on') or ()
+            if early['name'] in (on if isinstance(on, tuple) else (on,)):
+                continue                             # its place says it stands on that one (`on NAME`: a street tree on the front grass of a row of homes, whose box begins at the kerb: 29 Dec)
             lb, eb = late['box3']['box'], early['box3']['box']
             if abs(lb[2] - eb[3]) < 0.01 or abs(eb[2] - lb[3]) < 0.01:
                 continue                             # one rests on the other (a coping on its wall, a roof on its
@@ -967,7 +978,7 @@ def faults(items, frame, allowed=lambda a, b: False):
             if bool(a.get('box3')) != bool(b.get('box3')):      # chat 17: an angled piece against someone: its depth
                 pc_, ot = (a, b) if a.get('box3') else (b, a)    # where they overlap, along the lens's line
                 if ot.get('kind') == 'person' and not ot.get('through') and not (    # people in the open only
-                        pc_['box3']['opening'] or pc_.get('kind') in ROOMS | GLAZED or _excused(pc_, ot)
+                        pc_['box3']['opening'] or pc_.get('kind') in ROOMS | GLAZED or _ground(pc_.get('kind')) or _excused(pc_, ot)
                         or allowed(pc_, ot)):
                     n = _ray_over(pc_, ot, frame, holes)
                     if n >= MIN_PX:

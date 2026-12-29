@@ -34,38 +34,39 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 | the car | set piece, drawn in places_suburb.big_car | big car; 1x | photo references/keyboard-karen/car/04-front.jpg; put in by film_plan | drawn |
 
 Acting notes sent to Sam: 29 Dec (with the board; words in notes/keyboard-karen-beats.md)
+Hook Text: Sam has not given one yet (animatic goes without: "Just animatic for now", 29 Dec); voices not in yet
 Shot board sent: 29 Dec (all 8 shots; notes/phone/keyboard_karen)
 
 ## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
 |---|------|------|
-| 1 | Title: Keyboard Karen |      |
-| 2 | The Satire: the pointless 'what aboutism' comments beneath any thread about Gaza, except it's happening in real life |      |
-| 3 | Location: desert scrubland beyond the walls of Gaza |      |
-| 4 | In the left distance, Israeli walls hemming in the beleaguered territory |      |
-| 5 | Shattered buildings and grey drifts of smoke marring the empty sky |      |
-| 6 | A dirt path cuts across the dust, winding its way in a diagonal towards the camera |      |
-| 7 | A man approaches slowly down the track, a few paces away |      |
-| 8 | He is of mixed Palestinian origin, late thirties |      |
-| 9 | Wearing the blue body armour and helmet of conflict journalists |      |
-| 10 | He looks sincere towards us, the opening moments of a sincere plea |      |
-| 11 | Journalist: "The people of Gaza are suffering. Not enough supplies are getting in-" (cut off) |      |
-| 12 | Sudden cut. To the right side of the track stands a Karen |      |
-| 13 | White, hair tied up in a bun, stern looking, arms crossed, she stands looking at J |      |
-| 14 | K: "What about Sudan?" |      |
-| 15 | The next shot captures them both, K stern and J bewildered that anybody is there at all |      |
-| 16 | J: "Excuse Me?" |      |
-| 17 | K (pointedly): "What about Yemen?" |      |
-| 18 | Close-up on J, caught in the glare of the woman's sudden appearance and hostility. J: "Well..." |      |
-| 19 | Back on K. She thrusts a dead cat towards J; she is accusative: "What about this dead cat?" |      |
-| 20 | The dead cat: comical large Xs for eyes, tongue slightly out, flies buzzing |      |
-| 21 | Cut to an American suburban road |      |
-| 22 | We see the cat, alive, run into the middle of the road and turn, alarmed |      |
-| 23 | The camera 180s |      |
-| 24 | The front of a Range Rover rapidly approaching from the cat's perspective |      |
-| 25 | It hits. A Batman BLAM |      |
-| 26 | K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!" |      |
-| 27 | "This film is not yet complete. Please begin with what you have." (more script to come from Sam) |      |
+| 1 | Title: Keyboard Karen | yes |
+| 2 | The Satire: the pointless 'what aboutism' comments beneath any thread about Gaza, except it's happening in real life | yes |
+| 3 | Location: desert scrubland beyond the walls of Gaza | yes |
+| 4 | In the left distance, Israeli walls hemming in the beleaguered territory | yes |
+| 5 | Shattered buildings and grey drifts of smoke marring the empty sky | yes |
+| 6 | A dirt path cuts across the dust, winding its way in a diagonal towards the camera | yes |
+| 7 | A man approaches slowly down the track, a few paces away | yes; he walks in from far off and stops close |
+| 8 | He is of mixed Palestinian origin, late thirties | yes, drawn as described; an invented face |
+| 9 | Wearing the blue body armour and helmet of conflict journalists | yes: blue vest and helmet, PRESS |
+| 10 | He looks sincere towards us, the opening moments of a sincere plea | yes |
+| 11 | Journalist: "The people of Gaza are suffering. Not enough supplies are getting in-" (cut off) | yes: cut off by the cut; stand-in times, no voice yet |
+| 12 | Sudden cut. To the right side of the track stands a Karen | yes |
+| 13 | White, hair tied up in a bun, stern looking, arms crossed, she stands looking at J | yes |
+| 14 | K: "What about Sudan?" | yes; no voice yet |
+| 15 | The next shot captures them both, K stern and J bewildered that anybody is there at all | yes |
+| 16 | J: "Excuse Me?" | yes; no voice yet |
+| 17 | K (pointedly): "What about Yemen?" | yes; no voice yet |
+| 18 | Close-up on J, caught in the glare of the woman's sudden appearance and hostility. J: "Well..." | yes; no voice yet |
+| 19 | Back on K. She thrusts a dead cat towards J; she is accusative: "What about this dead cat?" | yes: the cat comes up on "this" |
+| 20 | The dead cat: comical large Xs for eyes, tongue slightly out, flies buzzing | yes |
+| 21 | Cut to an American suburban road | yes |
+| 22 | We see the cat, alive, run into the middle of the road and turn, alarmed | yes |
+| 23 | The camera 180s | yes: whips round, 180 degrees |
+| 24 | The front of a Range Rover rapidly approaching from the cat's perspective | yes: no badge or logo on the car, our own drawing |
+| 25 | It hits. A Batman BLAM | yes: BLAM on "stop" (Sam, 29 Dec) |
+| 26 | K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!" | yes; no voice yet |
+| 27 | "This film is not yet complete. Please begin with what you have." (more script to come from Sam) | to come from Sam |
 
 ## References as checklists: what each photo shows, and whether ours matches (compare.py)
 | reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
