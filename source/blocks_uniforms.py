@@ -13,7 +13,7 @@
     puffer R G B ............. a padded coat; scarf R G B
     polo R G B, badge R G B .. a shop's polo, collar and name badge in the second colour
     coat | hoodie ............ a zipped coat with pockets and a hood, a hoodie with its pouch and strings
-    polo ..., plain, shades .. the same polo with no badge (off duty); shades: sunglasses pushed up on the head (Keyboard Karen)
+    polo ..., plain, shades .. the same polo with no badge (off duty); shades: sunglasses pushed up on the head; belt [R G B]: a leather belt with a buckle, tan unless a colour is given; from the front, turned in and from behind, not side on (Keyboard Karen)
     press R G B .............. a conflict reporter's body armour with PRESS on chest and back, and the helmet to match, over the person's own jumper or shirt; `no helmet` (Keyboard Karen: references/keyboard-karen/press)
     then, after commas: stethoscope, lanyard, hood, no helmet
   dress_as(s, line) .......... puts it on a CAST entry (blocks_people calls it)
@@ -478,25 +478,52 @@ def _ballistic(S, G, c):
 
 
 def _shades(S, G):
-    """Sunglasses pushed up on top of the hair."""
+    """Sunglasses pushed up on the head, the way they are worn: one frame lying across the front of the hair, its lower rims just at the hairline (higher, it perched on the crown: Sam, 29 Dec, "a bit too high on head"),
+    its arms running back over the hair to the tops of the ears. Turned in, they go round with the head, the far lens narrower, and BOTH arms show: the near one whole, the far one down the far edge of the hair
+    (Sam, 29 Dec: "no opposite strap is visible at 3/4"). Before that they were two loose discs over the forehead, still facing front on a turned head."""
     import blocks_poses as PO
     from blocks_dd_b import _curve
+    if G['view'] == 'back':
+        return
     q = PO.spots(G)
     F = B.face_of(G['s'])
-    at, y0 = q['at'], F.y0
+    at, top, ear = q['at'], F.y0 + 18., float((F.P.get('ear') or {}).get('y', 20))      # top: the height of the frame's own middle line
     c, g = (46, 38, 42), (92, 78, 84)
-    if G['view'] == 'front':
-        S.line([at(-14, y0 + 34), at(0, y0 + 30), at(14, y0 + 34)], 2.6, c)
-        for sg in (1, -1):
-            S.line([at(sg * 88, y0 + 34), at(sg * 112, y0 + 62)], 2.6, c)
-            P = [(sg * x, y0 + y) for x, y in ((14, 22), (52, 12), (90, 24), (92, 46), (66, 66), (30, 62), (14, 44))]
-            S.shape(S.poly([at(*p) for p in _curve(P)]), c, 1)
-            P = [(sg * (52 + (x - 52) * .74), y0 + 38 + (y - 38) * .70) for x, y in ((14, 22), (52, 12), (90, 24), (92, 46), (66, 66), (30, 62), (14, 44))]
-            S.shape(S.poly([at(*p) for p in _curve(P)]), g, 0)
-    elif G['side']:
-        S.line([at(66, y0 + 26), at(10, y0 + 44), at(-52, y0 + 98)], 2.8, c)
-        P = [(58, y0 + 10), (82, y0 + 16), (100, y0 + 44), (90, y0 + 58), (66, y0 + 44)]
-        S.shape(S.poly([at(*p) for p in _curve(P)]), c, 1)
+
+    def arm(P, w):                                                              # a flat strip with the pen line round it
+        P = np.array(_curve(P, False), float)
+        n = np.gradient(P, axis=0)
+        n = np.c_[-n[:, 1], n[:, 0]] / (np.hypot(*n.T) + 1e-9)[:, None] * w / 2
+        S.shape(S.poly([at(*p) for p in np.vstack([P + n, (P - n)[::-1]])]), c, .6)
+    if G['side']:
+        arm([(76, top + 0), (30, top + 26), (-12, ear - 46), (-24, ear - 34)], 7.)
+        P = [(68, top - 22), (84, top - 20), (101, top + 6), (103, top + 20), (91, top + 20), (75, top + 2)]
+        S.shape(S.poly([at(*p) for p in _curve(P)]), c, .9)
+        return
+    tin = G.get('turned') or 0
+    d_, th = np.sign(tin), np.radians(27.)                                       # (blocks_face.TURNED)
+
+    def go(x, y):                                                               # the frame is a shallow bow in front of the crown: turned in, it is that bow gone round with the head
+        return (x, y) if not tin else (d_ * (170 * np.sin(np.arcsin(np.clip(x * d_ / 170, -1, 1)) + th) - 100 * np.sin(th)), y)
+    e = float(F.hw(np.array([ear - 40.]))[0])
+    edge = lambda x, y: float(G['inward'](x, y)) if G.get('inward') else x        # noqa: E731
+    for sg in (1, -1):
+        h_ = np.array(go(sg * 90, top + 6))
+        if tin and sg == d_:                                                     # the far one: a short stretch down the far edge of the hair, gone round the head before it reaches the ear
+            z = np.array([edge(sg * (e + 1), ear - 62), ear - 62])
+            arm([h_, h_ * .5 + z * .5 + [sg * 5, -4], z], 6.)
+        elif tin:                                                               # the near one: back over the hair on our side to the top of the ear
+            z = np.array([edge(sg * (e - 6), ear - 40), ear - 42])
+            arm([h_, h_ * .62 + z * .38 + [sg * 14, -8], h_ * .28 + z * .72 + [sg * 10, -4], z], 6.5)
+        else:
+            arm([h_, (sg * 107, top + 26), (sg * 119, top + 54), (sg * (e + 6), ear - 40)], 6.5)
+    arm([go(-14, top - 6), go(0, top - 10), go(14, top - 6)], 6.)
+    rim = [(9, -10), (18, -18), (48, -21), (78, -12), (94, 2), (92, 20), (76, 33), (48, 34), (22, 26), (11, 8)]
+    m = np.mean(rim, 0)
+    for sg in (1, -1):
+        for k, col, w in ((1., c, .9), (.74, g, 0)):
+            P = [go(sg * (m[0] + (x - m[0]) * k), top + m[1] + (y - m[1]) * k) for x, y in rim]
+            S.shape(S.poly([at(*p) for p in _curve(P)]), col, w)
 
 
 def _paint_all(S, G, m):
@@ -768,8 +795,8 @@ def _dress_new(s, kind, nums, more, line):
     opt = {}
     for q in more:
         w, *v = q.split()
-        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard', 'pin', 'plain', 'shades') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
-            raise ValueError(f'flat {line!r}: after {kind} come footman, square, pin, lanyard, badge R G B, scarf R G B')
+        if w not in ('footman', 'badge', 'scarf', 'square', 'lanyard', 'pin', 'plain', 'shades', 'belt') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
+            raise ValueError(f'flat {line!r}: after {kind} come footman, square, pin, lanyard, shades, badge R G B, scarf R G B, belt R G B')
         opt[w] = col(v) or True
     if nums and (len(nums) != 3 or not all(re.fullmatch(r'\d+', q) for q in nums)):
         raise ValueError(f'flat {line!r}: a colour is three numbers')
@@ -785,7 +812,7 @@ def _dress_new(s, kind, nums, more, line):
         s.pop('design', None)
         return s
     if kind == 'polo':
-        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), high=.055, uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard'), plain=bool(opt.get('plain')), shades=bool(opt.get('shades'))))
+        return dict(s, wear='tucked_tee', kit='polo', top=c or s['top'], short=s.get('short', .62), seam=s.get('seam', .13), high=.055, uni=dict(kind='polo', badge=opt.get('badge') if isinstance(opt.get('badge'), tuple) else (250, 206, 60), lanyard=opt.get('lanyard'), plain=bool(opt.get('plain')), shades=bool(opt.get('shades'))), **({} if not opt.get('belt') else dict(belt=(134, 88, 54) if opt['belt'] is True else opt['belt'])))
     return dict(s, kit='puffer', top=c or s['top'], uni=dict(kind='puffer', hood=False, scarf=opt.get('scarf')))
 
 
