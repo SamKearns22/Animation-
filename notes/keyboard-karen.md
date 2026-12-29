@@ -33,7 +33,8 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 | street tree, 4 of them | set piece, drawn in places_street.street_tree | - | photo references/ad-vanced-notice/street-uptown-winter.jpg; put in by film_plan | drawn |
 | the car | set piece, drawn in places_suburb.big_car | big car; 1x | photo references/keyboard-karen/car/04-front.jpg; put in by film_plan | drawn |
 
-Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+Acting notes sent to Sam: 29 Dec (with the board; words in notes/keyboard-karen-beats.md)
+Shot board sent: 29 Dec (all 8 shots; notes/phone/keyboard_karen)
 
 ## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |

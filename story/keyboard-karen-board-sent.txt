@@ -1,0 +1,11 @@
+# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).
+# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); then one line per shot: shot NAME FRAMES-DIGEST CAST
+board keyboard-karen-shot-board.jpg delivered=1798547187 drawn=1798546966 commit=c238669 moves=0 (29 Dec 12:26)
+shot 1 915b9edc1b J
+shot 2 8c9c206adc K
+shot 3 f5124f31fa J,K
+shot 4 221f315363 J
+shot 5 a0e2c0d0be K
+shot 6 03e6fb78aa -
+shot 7 101caa8870 -
+shot 8 86a19060f4 -
