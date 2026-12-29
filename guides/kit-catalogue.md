@@ -130,6 +130,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 ## Planning, drawing and looking
 | what | file | notes |
 |---|---|---|
+| **How true a body is beside measured real people:** every size, the joins, four views, any build or film person | `notes/learn/body-kit/bodyaudit.py`, `references/anatomy/` | half a minute for all 23; standing only; what it found: `notes/body-audit-job.md` |
 | The list of what we have, can adapt, must build | `source/kitlist.py` | |
 | The shot board and roughs; numbered framings | `source/rough.py`, `source/staging.py` | rule 11 |
 | A photo beside our drawing; a real place beside its photos | `source/compare.py`, `source/benchmark.py` | |

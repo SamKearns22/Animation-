@@ -3,6 +3,7 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
+- **How true our bodies are, an audit** (Sam, 29 Dec: "analyse that we are getting the main components right (arms, legs, torso, neck etc)"): DONE 29 Dec, nothing in the kit changed; eight things found, picture animations/body-audit.jpg. Needs Sam: Y or N to the mends (asked in its own chat). notes/body-audit-job.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
