@@ -5,10 +5,12 @@
   gaza city: at X 0, depth D       the skyline behind the wall: shattered blocks (floors hanging, holes, bare rods), a few still standing, rubble at their feet, a broken minaret. seed
   gaza smoke: at X 0, depth D      one drift of grey smoke going up and leaning with the wind; it creeps (a new drawing every half second), seed, rise and girth (metres), lean
   gaza wall: at X 0, depth D, runs X1 D1    the tall grey concrete slabs from X D to X1 D1, a watchtower, lamp poles, coils of wire on top
+  gaza dust: at X 0, depth D, across W, along L, n 7, wind 1.3, seed    dust running along the ground on the wind, curling over at the front and thinning away (Sam, 29 Dec: "Add some swirls of dust")
+  gaza whirl: at X 0, depth D, rise 5, drift .35, seed   a dust devil turning a way off, wandering along at `drift` metres a second
   scrub: at X 0, depth D, wide 1.1, seed       a dry thorny bush;   stones: at X 0, depth D, seed      a few stones
   scatter: at X 0, depth D, across W, along L, n 14, seed      many of both over a stretch of ground, never on the track
 
-Far things are paler, with a thinner line (haze()). Map: helpers 30 | land 60 | city 130 | smoke 215 | wall 250 | scrub, stones 320
+Far things are paler, with a thinner line (haze()). Map: helpers 30 | land 60 | city 130 | smoke 215 | wall 250 | scrub, stones 320 | dust 380
 """
 import math
 import random
@@ -368,3 +370,81 @@ def scatter(p, img, cam, a, t):
             _bush(p, pc, x, d, w, i + int(a.get('seed', 0)) * 50)
         else:
             _stone(p, pc, x, d, .10 + .16 * rr.random(), rr)
+
+
+# ================================================================================================ dust on the wind
+DUST_C = ((226, 206, 168), (238, 222, 190), (206, 182, 142))
+
+
+def _lump(pc, x, d, z, w, h, off, ux, ud, n=22, rough=.12):
+    """One uneven flat puff, w wide and h high, its middle at x d and z up."""
+    return pc.poly3([(x + ux * q, max(.01, z + h * .5 * math.sin(g) * (1 + rough * math.cos(4 * g + off))), d + ud * q)
+                     for g in np.linspace(0, 2 * math.pi, n, endpoint=False) for q in (w * .5 * math.cos(g) * (1 + rough * math.sin(3 * g + off)),)])
+
+
+@piece('gaza dust', (1, 1, 1), params={'across': 'n', 'along': 'n', 'n': 'n', 'wind': 'n'}, defaults={'across': 20, 'along': 24, 'n': 7, 'wind': 1.3}, band=True)
+def dust(p, img, cam, a, t):
+    """Dust lifted off the ground by the wind: low puffs that run along it, roll over at the front in a curl, and thin to nothing. Twelve drawings a second; nothing in it repeats while anyone could notice."""
+    pc = a['piece']
+    ux, ud = pc._r
+    T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0))
+    out = []
+    for i in range(int(a['n'])):
+        r = random.Random(S * 101 + i * 17 + 3)
+        life, lag = r.uniform(3.4, 5.6), r.uniform(0, 6)
+        lap = math.floor((T + lag) / life)
+        u = (T + lag) / life - lap                                                              # how far through its life; each time it comes back somewhere else
+        q = random.Random(S * 101 + i * 17 + 3 + 1009 * lap)
+        x, d = pc.mid[0] + a['across'] * q.uniform(-.5, .5) + a['wind'] * life * (u - .5), pc.mid[1] + a['along'] * q.uniform(-.5, .5)
+        out.append((x, d, u, q.uniform(.75, 1.3), q.random() * 9, lap * 31 + i))
+    for x, d, u, size, off, k in sorted(out, key=lambda v: -pc.cam_d(v[0], v[1])):
+        D = pc.cam_d(x, d)
+        if D < 5:
+            continue
+        g = math.sin(math.pi * min(1., u * 1.02)) ** .7                                         # it swells, then thins out
+        if g < .06:
+            continue
+        for back in (1, 0):
+            c = haze(DUST_C[2 if back else 1], D * .8)
+            for j in range(9):                                                                  # the tail along the ground, lower and thinner the further back
+                w = (1 - j / 9.) ** .8
+                puff = _lump(pc, x - ux * j * .30 * size, d - ud * j * .30 * size, (.05 + .11 * w * g + .02 * math.sin(off + j * 1.7 + T * 3)) * size - (.05 * size if back else 0), (.52 * w + .16) * size * (.45 + .55 * g), (.10 + .24 * w) * size * g, off + j * 2.1 + T * 1.6, ux, ud)
+                if puff:
+                    p.poly(puff, c, None)
+            for j in range(7):                                                                  # and the curl at its head, going over
+                e = 2.4 - j * .62 - T * 2.2 - off
+                rr = (.21 - .016 * j) * size * g
+                puff = _lump(pc, x + ux * (.18 * size + rr * math.cos(e)), d + ud * (.18 * size + rr * math.cos(e)), (.26 * g + .02) * size + rr * math.sin(e) - (.04 * size if back else 0), (.30 - .030 * j) * size * g, (.24 - .024 * j) * size * g, off + j + T * 2, ux, ud, 16)
+                if puff:
+                    p.poly(puff, c if j % 3 else haze(DUST_C[2 if back else 0], D * .8), None)
+
+
+@piece('gaza whirl', (2, 1, 6), params={'rise': 'n', 'drift': 'n'}, defaults={'rise': 5., 'drift': .35}, band=True)
+def whirl(p, img, cam, a, t):
+    """A dust devil a way off: a thin column of dust turning on itself, narrow at the foot and wider and paler going up, leaning and wandering along the ground as it goes. Flat torn bands, no line."""
+    pc = a['piece']
+    ux, ud = pc._r
+    T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0)) * 2.7
+    x0, d0 = pc.mid[0] + a['drift'] * T + .3 * math.sin(T * .7 + S), pc.mid[1]
+    D = pc.cam_d(x0, d0)
+    if D < 6:
+        return
+    n, H = 26, a['rise'] * (1 + .06 * math.sin(T * .9 + S))
+    way = lambda v: x0 + H * (.10 * v ** 1.4 + .055 * v * math.sin(3.1 * v - T * 1.9 + S))      # noqa: E731
+    rad = lambda v: a['rise'] * (.022 + .115 * v ** 1.25)                                       # noqa: E731
+    sky = mix(SKY, LOW, .5)
+    for j in range(7):                                                                          # what it kicks up at its foot
+        e = j * .9 + T * 5 + S
+        q = _lump(pc, x0 + ux * .42 * math.cos(e), d0 + ud * .42 * math.cos(e), .14 + .10 * math.sin(e * 1.3), .55, .30, e, ux, ud, 16)
+        if q:
+            p.poly(q, haze(DUST_C[2 if math.sin(e) > 0 else 0], D * .8), None)
+    for i in range(n):
+        v = i / (n - 1.)
+        z, r, m = H * v, rad(v), way(v)
+        for back in (1, 0):
+            e = T * 7. * (1.25 - .6 * v) + i * 1.9 + S + 3.1 * back                              # each band turns, slower higher up: it slides across the front, narrows at the edge and comes back behind
+            c = mix(haze(DUST_C[2 if back else (0, 1)[i % 2]], D * .8), sky, .75 * v ** 1.8)
+            w = r * (1.25 + .55 * math.sin(i * 2.3 + S))
+            q = _lump(pc, m + ux * r * .55 * math.cos(e), d0 + ud * r * .55 * math.cos(e), z + .04 * H * math.sin(e * .5), w, H / n * (1.7 + .5 * math.sin(i * 1.3)), e * .6 + i, ux, ud, 18, .16)
+            if q and v < .97:
+                p.poly(q, c, None)

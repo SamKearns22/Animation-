@@ -392,7 +392,7 @@ def feel(words, own=None):
     c = mid('corners') + .35 * abs(mid('smirk'))
     f, b = mid('frown'), two(sp.get('brow_up', 0))
     ex = dict(smile=float(np.clip(c * (.95 if c > 0 else .6), -.9, 1.3)), lids=float(np.clip(1 - .62 * mid('lid4') + .8 * mid('wide'), .82, 1.4)), squint=min(.25, mid('squint')), jaw=.8 * mid('jaw'),
-              frown=min(1.1, f * 8) if f > 0 else 0., worry=min(1.1, -f * 11) if f < 0 else 0., browR=float(b[0]) * 11, browL=float(b[1]) * 11, gaze=float(np.clip(.55 * mid('gaze_dy'), -1, 1)))
+              frown=min(1.1, f * 8) if f > 0 else 0., worry=min(1.7, -f * 11) if f < 0 else 0., browR=float(b[0]) * 11, browL=float(b[1]) * 11, gaze=float(np.clip(.55 * mid('gaze_dy'), -1, 1)))
     if sp.get('sing_smile') and c > .5:
         ex.update(jaw=ex['jaw'] + .30, wide=.75, lip_up=.35)
     return ex

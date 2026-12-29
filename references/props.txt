@@ -171,3 +171,5 @@ scrub: references/keyboard-karen/gaza/09-dry-bush-negev.jpg
 scatter: references/keyboard-karen/gaza/08-dirt-road-negev.jpg; references/keyboard-karen/gaza/09-dry-bush-negev.jpg
 suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keyboard-karen/street/01-north-carolina.jpg; references/keyboard-karen/street/03-sidewalk-mailbox.jpg
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
+gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
+gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg

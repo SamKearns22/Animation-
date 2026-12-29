@@ -463,13 +463,27 @@ def _ballistic(S, G, c):
         S.shape(h(P), c, 1)
         S.line([at(x, y) for x, y in _curve([(-180, y1 - .47 * H), (-104, y1 - .43 * H), (-50, y1 - .46 * H), (-12, y1 - .58 * H), (36, y1 - .72 * H), (138, y1 - .765 * H)], False)], .7)
     elif G['view'] == 'front':
+        d_, inn = float(G.get('turned') or 0), G.get('inward')                   # turned in, shell, rim, letters and strap go round with the head; the near flap comes forward over the ear (it stayed facing front: 29 Dec)
         for sg in (1, -1):
             y = np.r_[np.linspace(y1 - .42 * H, y1 - 16, 16), y1 - 3]                 # on his own jaw, whatever its shape, just inside its edge, and under the chin out of sight. It was three straight lines
-            S.line([at(sg * x, v) for x, v in zip(np.minimum(F.hw(y) * .93, 300), y)], 2.4, BLACK)      # beside the jaw: the neck between looked like two corners of his beard not filled in (Sam, 29 Dec)
-        P = [(-122, y1 - .385 * H), (-160, y1 - .40 * H), (-164, y1 - .52 * H), (-150, y1 - .82 * H), (-92, y0 - 20), (0, y0 - 38), (92, y0 - 20), (150, y1 - .82 * H), (164, y1 - .52 * H), (160, y1 - .40 * H), (122, y1 - .385 * H), (116, y1 - .56 * H), (88, y1 - .69 * H), (0, y1 - .72 * H), (-88, y1 - .69 * H), (-116, y1 - .56 * H)]
+            x = sg * np.minimum(F.hw(y) * .93, 300)                                    # beside the jaw: the neck between looked like two corners of his beard not filled in (Sam, 29 Dec)
+            if d_ and inn:
+                x = np.array([float(inn(p, v)) for p, v in zip(x, y)])
+                if sg != d_:                                                           # in front of the ear, not over it, and round to the chin in one easy bend
+                    P = np.array(_curve([(d_ * -80., y1 - .40 * H), (d_ * -77., y1 - .24 * H), (d_ * -50., y1 - .10 * H), (x[-2], y1 - 12), (x[-1], y1 - 3)], False), float)
+                    x, y = P[:, 0], P[:, 1]
+            S.line([at(p, v) for p, v in zip(x, y)], 2.4, BLACK)
+        if not d_:
+            out, rim = [(-122, .385), (-160, .40), (-164, .52), (-150, .82)], [(122, .385), (116, .56), (88, .69), (0, .72), (-88, .69), (-116, .56)]
+            far, band = [(150, .82), (164, .52), (160, .40)], [(-158, .45), (-132, .60), (-96, .74), (0, .77), (96, .74), (132, .60), (158, .45)]
+        else:
+            out, rim = [(-86, .375), (-150, .385), (-168, .50), (-156, .82)], [(120, .40), (118, .56), (102, .69), (36, .72), (-44, .69), (-80, .56)]
+            far, band = [(142, .82), (154, .54), (148, .415)], [(-163, .44), (-100, .60), (-56, .74), (36, .77), (112, .74), (133, .60), (150, .47)]
+        f = lambda Q: [((d_ or 1.) * x, y1 - v * H) for x, v in Q]                    # noqa: E731
+        P = f(out) + [((d_ or 1.) * x, y) for x, y in ((-92, y0 - 20), (0, y0 - 38), (92, y0 - 20))] + f(far) + f(rim)
         S.shape(h(P), c, 1)
-        S.line([at(x, y) for x, y in _curve([(-158, y1 - .45 * H), (-132, y1 - .60 * H), (-96, y1 - .74 * H), (0, y1 - .77 * H), (96, y1 - .74 * H), (132, y1 - .60 * H), (158, y1 - .45 * H)], False)], .7)
-        letters(S, 'PRESS', lambda x, y: at(x, y1 - .925 * H - y), 150, WHITE)
+        S.line([at(x, y) for x, y in _curve(f(band), False)], .7)
+        letters(S, 'PRESS', lambda x, y: at(d_ * (40 - .0011 * (x * d_ - 40) ** 2 * (x * d_ > 0)) + x * (1. if not d_ else .92), y1 - .925 * H - y), 150, WHITE)
     else:
         P = [(-150, y1 - .37 * H), (-164, y1 - .45 * H), (-150, y1 - .82 * H), (-92, y0 - 20), (0, y0 - 38), (92, y0 - 20), (150, y1 - .82 * H), (164, y1 - .45 * H), (150, y1 - .37 * H), (0, y1 - .33 * H)]
         S.shape(h(P), c, 1)

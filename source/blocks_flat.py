@@ -718,6 +718,9 @@ def _hip_w(G, y):
     return float(np.mean([_w(G, max(y + q, -.03))[0] for q in np.linspace(-.09, .09, 13)]))
 
 
+NECK_FAR = .80                                                      # how much of the neck's far half shows turned in, beside its front width
+
+
 def _seat(S, G, over):
     """The top of the trousers, waist to crotch, one piece with the legs; the shirt's hem lies over its top edge. over: the leg drawn last."""
     s, k = G['s'], G['k']
@@ -2055,6 +2058,8 @@ def _head(S, G):
     turn = lambda R: R * np.outer(M, B.FLIP) if False else (np.diag([1., -1., 1.]) @ R @ np.diag([1., -1., 1.]))
     Q = B._neck(Jn)
     Q = (Q - Jn['A']) * [1, -1, 1] / u + np.array([0, 130, -90.])
+    if G['turned']:                                                  # turned in, the collar comes round with him and the neck inside it with it: its far side stays within the collar (it stuck out past it below the jaw: Sam, 29 Dec, "Neck spillover on 3/4")
+        Q[..., 0] = np.where(Q[..., 0] * G['turned'] > 0, Q[..., 0] * NECK_FAR, Q[..., 0])
     ex = {**B.acting(s, J['F']['face']), **J['F'].get('ex', {})}
     if p['head'] == 0 and abs(p['look']) > .25 and facing and 'look' not in ex:
         ex['look'] = (float(p['look']), 0.)                          # a small turn of the head is told by the eyes
