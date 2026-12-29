@@ -21,3 +21,6 @@ I still think something is off with our 3/4 builds.
 
 Look at the front-on and 3/4 build of j and k in latest film and tell me that those are the same faces and body dimensions, just turned. I just feel like something is still off.
 
+### 2026-12-29T23:36:32
+It's also the shape of the skull that seems slightly off
+
