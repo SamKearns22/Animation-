@@ -4,8 +4,10 @@
 
 ## Where things stand
 - **Done:** all 23 builds (7 men, 8 women, 8 children) in four views, 92 drawings, and six film people (Hegseth, Karen, the journalist, May, Badenoch, Blair), measured beside real people (references/anatomy/README.md) and good cartoons. Nothing in the kit was changed. Picture sent: animations/body-audit.jpg.
-- **Needs Sam:** Y or N to mending 1 to 6; to 7; to 8 (asked in this chat, 29 Dec).
-- **Next, on his Y (Opus high, a tool job):** the mends below, in `blocks_flat.py`, `blocks_shapes.py`, `blocks_side.py`, for every build; one sheet before and after beside First Strike; not on the main line until Keyboard Karen is finished, so nobody in it changes part-way.
+- **Sam, 29 Dec: "Y to all."** (mend 1 to 6 for everyone, switched on after Keyboard Karen is finished; lean the side-on neck forward a little, before and after shown; the heavy man's side matches his front, the muscly man's breadth stays as a comic exaggeration).
+- **Sam, 29 Dec, on seeing the neck: "The new neck looks bad. Keep the old one."** Put back exactly, length and lean, on every build, all views (6 and 7 undone; measured the same as before on all 23). A choice, not a fault: never raise it again.
+- **BUILT 29 Dec, all but 6 and 7, on the branch `claude/magical-galileo-4lu9bl` only.** Before and after sent: animations/body-mended.jpg.
+- **TO SWITCH ON, once Keyboard Karen's final is out:** `git fetch origin claude/magical-galileo-4lu9bl && git merge FETCH_HEAD` on the main line, run `bodyaudit.py`, push. Nothing else is needed. It touches `blocks_flat.py`, `blocks_shapes.py`, `blocks_body.py`, `blocks_poses.py`.
 - **Measure again:** `python3 notes/learn/body-kit/bodyaudit.py` (its first lines say how; half a minute).
 - Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (never to be merged: notes/body-kit.md), claude/patriots-2-new-chat5 (a log).
 
@@ -26,3 +28,25 @@ Arm, forearm, thigh and shin lengths; heights of elbow, wrist, hip and knee (adu
 
 Smaller, not on the picture: side on we see one leg and one foot (good cartoons show the far one a little ahead); turned in, the hips turn 52 degrees and the shoulders 35, so the legs cross further than they would; the two add up to legs that look like one.
 Looked wrong, is not: the black band at Hegseth's cuff is his watch.
+
+## What was mended, and how it now works (29 Dec, by the same tool)
+| no | before | after | where |
+|---|---|---|---|
+| 1 | torn edge on 18 of 29 | none (the muscly man's 1.5 cm is a misreading: his sleeve is closed, looked at close up) | `_far_edge`: a short sleeve lies over the body down to its own hem, a long one runs into the body in one curve |
+| 2, 8 | men's hips 13 to 41 in 100 too deep, heavy man 67 | 4 to 17, heavy man 28 (his front is 37, so both views are one man) | `SIDE`, `_side_trim`: how deep the side is comes from how wide the front is drawn, one rule for every build; `LEG_SIDE` |
+| 3 | average man's wrist 40 over, muscly 80 | 11 and 16; forearms 4 and 11 | `BARE`, `_bare_r`: muscle grows with the build, bone hardly |
+| 4 | women's thighs 13 to 27 thin | 13 thin at most (straight build), most within 7 | `thighs`, `shins` in `blocks_shapes.py`; hems let out to match |
+| 5 | Karen's shirt 10 cm longer side on | the same from every side, walking too | `_seat_side`: seat and near leg drawn as one piece |
+| 6, 7 | the neck | NOT CHANGED: Sam's choice, the old one | - |
+
+- **Children** under about 12 have their own depth (chest .74 of its width): 7,119 measured children (references/anatomy/README.md).
+- **Sitting** went wrong on the way (trousers bulged behind the slimmer shirt): the seat now takes its depth from what is worn over it.
+- **Looked at after:** all 23 builds and nine film people standing in four views; sitting, bench, desk, car; walking; arms folded, on hips, at the chin, pointing, raised; suits, robe, jumpers, skirts and dresses.
+- **Seen, not mine, not touched:** a bare forearm folded up over its own short sleeve has a finger's width of sleeve edge with no line (there before too).
+- Kit tests: 1 passed, 1 red (knee_one_shape, red since 20 Dec, the old solid body; word for word the same on the code before this job).
+
+## Karen turned a little (shots 2, 3, 5): why her ear and sunglasses look wrong (looked into 29 Dec, at Sam's question; not mended here: the film's main chat has his note)
+Our turned head is the FRONT drawing with its features slid across (27 degrees), not a drawing of its own.
+- **Ear:** `blocks_face._near_ear` widens the ear but keeps its back edge on the head's own outline, and with the hair up nothing is drawn behind it. So it sits on the very edge like a flap: large, blank (one faint inner line), no hair or skull behind. Really it stands well in from the edge with hair behind it. Everybody turned with ears showing has it (the average man too): mend it there, not for her.
+- **Sunglasses:** `blocks_uniforms._shades` has only a front and a side drawing. Turned in it draws the front one, in the middle of the head, both lenses alike, both arms showing: it never reads `turned`. The face has slid and the glasses have not. Mend: put its points through the head's own slide, far lens narrower, only the near arm, running back to the ear.
+- **This audit missed both:** it measured from the neck down and never looked at what is on the head.

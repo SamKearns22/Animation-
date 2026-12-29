@@ -476,3 +476,37 @@ Reading (Claude, 28 Dec):
 - First Strike at 6 h 20 m already has more TikTok views than King at 30 h and Patriot Christmas at 4 days.
 
 - Dumbsday V2 (26 Dec) was never put on YouTube, only the 20 Dec version (Sam, 28 Dec): so we have no example yet of a second upload there.
+
+## Snapshot: Tue 29 Dec 2026, 08:07, 19:21 and 22:57 (First Strike, "Hegseth saves America"; Facebook Post details and Instagram Reel insights; Sam's phone screens)
+
+Posted Mon 28 Dec, 5:02pm on Facebook. First Facebook reel past 100K.
+
+| Facebook | Age | Views | 3-second views | Reactions | Comments | Shares | Clicks | New followers |
+|---|---|---|---|---|---|---|---|---|
+| 08:07 | 15 h | 29,292 | not sent | 576 | 113 | 171 | 348 | 83 |
+| 19:21 | 26 h | 97,717 | 51,907 (53%) | 1.8K | 322 | 457 | 2.4K | 251 |
+| 22:57 | 30 h | 102,728 | 54,250 (53%) | 1.8K | 338 | 484 | 2.6K | 260 |
+
+- Facebook at 22:57: 74K viewers, about 99% non-followers; Reels tab 88.6%, Feed 10.8%. Laughs 674, angry 71. Page total 550 followers.
+- Shape of the chart: flat for about 10 h, a climb from about 3am to 2pm UK time, then nearly level (about 1,400 views an hour in the evening).
+- Retention (by eye): about half still watching at 15 s, about 30% at the end.
+- Instagram at 22:58: 17,666 views, 12,466 viewers, average watch 30 s, 39 new followers, skip rate 23.0%, share 3.4%, like 2.7%, save 0.6%,
+  repost 0.3%, comment 0.4% (all better than Sam's usual). 423 sends, 74 saves, 33 reposts (Instagram only). The 2,247 likes and 391
+  comments on the reel itself are Instagram and Facebook added together; the rates above are shares of viewers, not of views.
+- TikTok: Sam, about 23:00: "It tanked on TikTok though." No new TikTok figures sent; the last are 708 views at 6 h 20 m (above).
+
+Reading (Claude, 29 Dec):
+- Sends per 1,000 views: Instagram 24, Facebook 4.7, TikTok 4.2 (3 shares from 708 views, so a small number).
+- TikTok viewers watched and liked it about as much as Coplifting's did at 21 h (16.2% in full against 16.3%; likes 6.9 against 7.1 per
+  100) but passed it on less than half as often (4.2 against 9.0 per 1,000). Best guess, not proven: an American story shown to a mostly
+  British, younger crowd (the one location screen we have, 22 Oct: UK 74.4%, US 1.9%). Viewer locations for this film would settle it.
+  Sam, later that night: "Oh yeah they are mostly British 100%" (no screen sent). This log backs it: every film past 10K on TikTok is British
+  (Coplifting, Bingo Bingo, Russell Brand, Patriots 3, TERFwarts); the best American ones reached about 6K (MidTerminal, Roadster), the
+  others 233-1.1K. British is a chance, not a promise: The King's Preach and Patriot Christmas sat under 700 the same week.
+- Facebook and Instagram viewers of this film: "largely American" (Sam, 29-30 Dec; no screen or percentages sent). So one film, two crowds:
+  Americans on Facebook and Instagram, British on TikTok. Russell Brand's Facebook crowd was 68% UK, so Facebook finds the crowd per film.
+- Sam wants his American-politics jokes to land with a UK audience too: "they often do". Judge that on TikTok by share watched in full and
+  likes, not views (MidTerminal 18.8% in full, First Strike 16.2%, Coplifting 16.3% at 21 h). Do not steer him off American stories.
+- Third time a film has broken out on one app after stalling: Elder Scrolls (Instagram), Russell Brand (Facebook, five days late), this one.
+- Facebook earning rules checked 29 Dec: Stars needs 500 followers held 30 days in a row (UK is on the list; crossed 29 Dec, so about
+  28 Jan); Subscriptions 5,000 followers; Content Monetisation is by invitation, with an interest form.
