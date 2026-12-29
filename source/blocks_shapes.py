@@ -16,34 +16,34 @@ import blocks_flat as FL
 import blocks_wear as W
 from blocks_body import dk
 
-_M = dict(B.MAN, torso='m2', long=1.25, thigh=.374, shin=.374, uarm=.315, farm=.276, neck=74, deep=1.10, shx=.168, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
-_W = dict(B.WOMAN, torso='f2', size=.925, long=1.23, thigh=.376, shin=.376, uarm=.306, farm=.268, neck=74, deep=1.07, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
+_M = dict(B.MAN, torso='m2', long=1.25, thigh=.374, shin=.374, uarm=.315, farm=.276, neck=92, thighs=1.06, deep=1.10, shx=.168, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
+_W = dict(B.WOMAN, torso='f2', size=.925, long=1.23, thigh=.376, shin=.376, uarm=.306, farm=.268, neck=88, thighs=1.20, shins=1.08, deep=1.07, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
 
 MEN = dict(
-    slim=dict(size=1.0, shx=.160, wide=1.06, waist=.92, hips=.93, limb=.80, deep=.96, thigh=.380, shin=.380),
+    slim=dict(size=1.0, shx=.160, wide=1.06, waist=.92, hips=.93, limb=.80, thighs=1.12, shins=1.06, deep=.96, thigh=.380, shin=.380),
     average=dict(size=.985, wide=1.17, waist=1.13, hips=1.06, limb=1.02),
     athletic=dict(size=1.0, shx=.174, wide=1.28, waist=1.03, hips=1.03, limb=1.12, arms=1.04),
-    jacked=dict(size=1.01, shx=.186, wide=1.42, waist=1.10, hips=1.08, limb=1.26, arms=1.16, thighs=1.06, deep=1.20, round=3),
-    stocky=dict(size=.925, shx=.176, wide=1.34, waist=1.42, hips=1.27, limb=1.26, belly=.020, deep=1.22, long=1.27, thigh=.352, shin=.348, hipx=.098, round=3),
+    jacked=dict(size=1.01, shx=.186, wide=1.42, waist=1.10, hips=1.08, limb=1.26, arms=1.16, thighs=1.0, deep=1.20, round=3),
+    stocky=dict(size=.925, shx=.176, wide=1.34, waist=1.42, hips=1.27, limb=1.26, thighs=1.0, belly=.020, deep=1.22, long=1.27, thigh=.352, shin=.348, hipx=.098, round=3),
     heavy=dict(size=.975, shx=.174, wide=1.36, waist=1.84, hips=1.55, limb=1.24, belly=.110, deep=1.16, hipx=.112, thighs=1.18, seat=.012, round=9),
-    older=dict(size=.945, shx=.158, wide=1.08, waist=1.30, hips=1.08, limb=.84, belly=.045, deep=1.04, thigh=.366, shin=.366, stoop=11, round=1),
+    older=dict(size=.945, shx=.158, wide=1.08, waist=1.30, hips=1.08, limb=.84, thighs=1.18, shins=1.10, belly=.045, deep=1.04, thigh=.366, shin=.366, stoop=11, round=1),
 )
 WOMEN = dict(
     slim=dict(size=.935, shx=.130, wide=1.04, waist=1.00, hips=.92, limb=.76, bust=-.004, thigh=.380, shin=.380),
-    hourglass=dict(wide=1.20, waist=.98, hips=1.15, limb=.92, bust=.018, seat=.014, hipx=.096, thighs=1.08),
+    hourglass=dict(wide=1.20, waist=.98, hips=1.15, limb=.92, bust=.018, seat=.014, hipx=.096, thighs=1.24, shins=1.08),
     straight=dict(wide=1.10, waist=1.24, hips=.98, limb=.86, seat=-.006),
     athletic=dict(size=.945, shx=.150, wide=1.24, waist=1.10, hips=1.04, limb=1.02, arms=1.02, seat=.006),
-    jacked=dict(size=.95, shx=.166, wide=1.44, waist=1.20, hips=1.12, limb=1.18, arms=1.14, thighs=1.08, deep=1.14, seat=.008, round=3),
+    jacked=dict(size=.95, shx=.166, wide=1.44, waist=1.20, hips=1.12, limb=1.18, arms=1.14, thighs=1.16, shins=1.0, deep=1.14, seat=.008, round=3),
     pear=dict(size=.915, shx=.130, wide=1.04, waist=1.20, hips=1.42, limb=.84, thighs=1.50, shins=1.18, seat=.040, hipx=.114, round=6),
-    full=dict(shx=.144, wide=1.32, waist=1.64, hips=1.34, limb=1.08, belly=.052, bust=.036, seat=.010, hipx=.098, round=3),
+    full=dict(shx=.144, wide=1.32, waist=1.64, hips=1.34, limb=1.08, thighs=1.22, shins=1.04, belly=.052, bust=.036, seat=.010, hipx=.098, round=3),
     heavy=dict(size=.915, shx=.150, wide=1.44, waist=1.92, hips=1.52, limb=1.22, belly=.062, bust=.036, seat=.034, hipx=.118, thighs=1.24, shins=1.06, deep=1.12, round=9),
 )
-_K = dict(B.MAN, torso='m2', style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), hipx=.082, ankle=.080, neck=66)
+_K = dict(B.MAN, torso='m2', style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), hipx=.082, ankle=.080, neck=52, thighs=1.10, shins=1.06)
 KIDS = {
     (5, 'boy'): dict(size=.655, unit=.00120, long=1.13, thigh=.315, shin=.300, uarm=.262, farm=.228, shx=.142, wide=.98, waist=1.20, hips=1.03, belly=.026, limb=.84, deep=1.12, hand=1.02),
     (8, 'boy'): dict(size=.745, unit=.00113, long=1.12, thigh=.348, shin=.336, uarm=.282, farm=.245, shx=.143, wide=.97, waist=1.10, hips=.98, belly=.010, limb=.78, deep=1.04, hand=1.0),
     (11, 'boy'): dict(size=.83, unit=.00107, long=1.14, thigh=.364, shin=.360, uarm=.298, farm=.260, shx=.148, wide=.99, waist=1.05, hips=.96, limb=.80, deep=1.02, hand=1.0),
-    (15, 'boy'): dict(size=.94, unit=.00098, long=1.20, neck=72, thigh=.374, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
+    (15, 'boy'): dict(size=.94, unit=.00098, long=1.20, neck=82, thigh=.374, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
 }
 for _a, _d in (((5), {}), (8, dict(shx=.140, wide=.95)), (11, dict(size=.835, shx=.143, wide=.97, hips=1.02)), (15, dict(size=.905, torso='f2', shx=.134, wide=1.06, waist=1.10, hips=1.02, limb=.80, bust=.004, long=1.21, hipx=.088, thigh=.378, shin=.376))):
     KIDS[_a, 'girl'] = dict(KIDS[_a, 'boy'], sex='f', **_d)

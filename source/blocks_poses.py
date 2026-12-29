@@ -126,7 +126,7 @@ def spots(G):
     F = B.face_of(s)
     c, ax, up = FL._on(G, B.COLLAR)
     n = J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u])
-    A = c + np.array([n[0], n[1] - (0 if G['side'] else FL.TIP * .6) * n[2]])
+    A = c + np.array([n[0], n[1] - (0 if G['side'] else FL.TIP * .6) * n[2]]) + (FL._ahead(G) if G['side'] else 0)
     Rh = J['R'][B.B['head']]
     if G['side']:
         roll = math.atan2(Rh[0, 1], Rh[1, 1]) * .9
