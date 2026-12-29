@@ -12,7 +12,7 @@ view: track
 people: J
 camera: view
 J: at -0.28 5.6, faces us
-J walks: from -0.28 5.6 to -0.12 2.8, from 0.05 by 3.3
+J walks: from -0.28 5.6 to 0.06 2.8, from 0.05 by 3.3
 J looks: us
 J face: pleading slight | pleading clear from "suffering"
 J arms: hang | R open L hang from "suffering" -0.3 | hang from "Not" +0.6
