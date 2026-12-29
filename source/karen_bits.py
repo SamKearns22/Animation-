@@ -32,25 +32,32 @@ def _hand(F, t):
     return np.array(P.laid('K', p['f'], p['view'])['handR'], float), p
 
 
-def _path(F, when):
+CARRIED = (('5',), ('9', '10', '11', '13'))                 # the shots she has it in, by run: over a cut inside a run it goes on swinging
+
+
+def _path(F, name):
+    """(her fist's way through this run of shots, the shot). A shot of the run without her: the fist waits where it was."""
     if not hasattr(F, '_fist'):
-        s = next(q for q in F.D['shots'] if q['name'] == '5')
-        T = np.arange(s['t0'], s['t1'] + .2, 1 / 24.)
-        F._fist = T, np.array([_hand(F, min(t, s['t1'] - .01))[0] for t in T]), s
-    return F._fist
+        F._fist = {}
+        for run in CARRIED:
+            S = [q for q in F.D['shots'] if q['name'] in run]
+            T = np.concatenate([np.arange(s['t0'], s['t1'] - .01, 1 / 24.) for s in S])
+            F._fist.update({s['name']: (T, np.array([_hand(F, t)[0] for t in T]), S[0]['t0']) for s in S})
+    return F._fist[name]
 
 
 def _dead(F, when, t):
-    T, H, s = _path(F, when)
+    s = F.shot(t)
+    T, H, t0 = _path(F, s['name'])
     hand, p = _hand(F, t)
-    at = lambda q: (float(np.interp(s['t0'] + q, T, H[:, 0])), float(np.interp(s['t0'] + q, T, H[:, 1])))      # noqa: E731
+    at = lambda q: (float(np.interp(t0 + q, T, H[:, 0])), float(np.interp(t0 + q, T, H[:, 1])))      # noqa: E731
     z, cx, cy = F.camera(s, t)
     r = FL.B.hand_r(F.cast['K'])
 
     def draw(img):
         k = img.size[0] / 1080.
         S = _page(img, z / p['m'] * k, ((cx - p['X']) * p['m'], (p['Y'] - cy) * p['m']))
-        q = t - s['t0']
+        q = t - t0
         cat.dead(S, q, at, arm=None)
         S.shape(S.disc(hand, r), FL.B.face_of(F.cast['K']).P['col']['skin'])
         flies(S, t, np.array(at(q)) + (0, -.20))
@@ -202,7 +209,7 @@ def _foreleg(when, t):
 
 def extra(F, when, t):
     n = F.shot(t)['name']
-    if n == '5':
+    if any(n in run for run in CARRIED):
         return _dead(F, when, t)
     if n == '6':
         return _alive(F, when, t)
