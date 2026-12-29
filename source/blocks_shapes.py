@@ -16,6 +16,7 @@ import blocks_flat as FL
 import blocks_wear as W
 from blocks_body import dk
 
+# neck: short and upright is SAM'S CHOICE (29 Dec: a longer one, leaning forward as real necks do, "looks bad. Keep the old one"). Not a fault, whatever the measuring says.
 _M = dict(B.MAN, torso='m2', long=1.25, thigh=.374, shin=.374, uarm=.315, farm=.276, neck=74, thighs=1.06, deep=1.10, shx=.168, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
 _W = dict(B.WOMAN, torso='f2', size=.925, long=1.23, thigh=.376, shin=.376, uarm=.306, farm=.268, neck=74, thighs=1.20, shins=1.08, deep=1.07, style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32))
 
