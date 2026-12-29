@@ -38,3 +38,6 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **The rules built into the tools, and the short guides:** both DONE 24 Dec; their proof is the first new film. If it gets a note an old page would have prevented: `notes/archive/trim-guides-job.md` says how to find the lost line and put it back.
 - **Closed 24 Dec (Sam's Y): R1 body shapes, R23 smooth the old run.**
 - **3D kept out of the kits** (Sam, 24 Dec): DONE 24 Dec, notes/flat-audit-24-dec.md. Left over, only if Sam asks: Cyclops's visor, Reed's grey streak and moustache and Gambit's headband from the side (Dumbsday is finished).
+
+## Added 29 Dec (Sam)
+- **Keyboard Karen's practice clip, the cat** (Sam's Y, 29 Dec): STARTED 29 Dec, its own chat; do not open it again. notes/keyboard-karen-cat-job.md.

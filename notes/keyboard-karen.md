@@ -2,10 +2,10 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 74 (nothing drawn before his Y to the beat sheet), 86 (the cat is practised first, on his Y), 100 (each new prop beside its photo)
-- **Done (29 Dec, chat 1):** the brief, the have / adapt / new list, the beat sheet (notes/keyboard-karen-beats.md, sent, not agreed yet), 22 reference photos (references/keyboard-karen: gaza, press, car, street, cat)
-- **Next:** on his Y: acting notes, then the film's words (`film_plan.py new keyboard_karen`), roughs and the board (Opus, high). On a Y to question 4: the cat practice clip in its own chat
-- **Needs Sam:** Y to the plan; questions 1 to 4 (the beat sheet's foot). The rest of the script is still to come from him
+- **Rules that bite next:** 11 (the board before any movement), 86 (the cat is practised in its own chat), 100 (each new prop beside its photo)
+- **Done (29 Dec, chat 1):** the brief, the have / adapt / new list, the beat sheet (notes/keyboard-karen-beats.md, agreed 29 Dec), 22 reference photos (references/keyboard-karen: gaza, press, car, street, cat)
+- **Next:** acting notes, the film's words (`film_plan.py new keyboard_karen`), roughs and the board, in this chat (Opus, high). The cat: its own chat, notes/keyboard-karen-cat-job.md
+- **Needs Sam:** the rest of the script, whenever he has it. Answered 29 Dec: BLAM on "stop" then the car drives off; nobody seen at the wheel; the three sounds Y; the cat practice clip Y
 - **Read:** job-packs "Plan" from step 4, then "Build"
 - **Lost / Added:** nothing yet; what I chose is at the foot of the beat sheet
 - **Open rule requests:** none

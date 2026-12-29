@@ -1,6 +1,6 @@
 # Beat sheet: keyboard-karen
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 29 Dec ("11 / 21 / 3y / 5y", then "4y"). His answers: 1, BLAM on "stop", then the car drives off while she finishes; 1, nobody can be made out at the wheel; Y to the three sounds (flies, engine, one big comic thud); Y to the cat practice clip.
 The script so far, 8 shots, about 25 s as recorded, about 20 s at our usual 1.2x. More script to come from Sam ("This film is not yet complete").
 The rule of the film: he is played completely straight, and so is Gaza. Every laugh is on her.
 
@@ -35,8 +35,8 @@ Line 7, Karen's voice: "This cat was hit by a jerk in a Range Rover who didn't e
 - The front of the Range Rover, seen from the height of the cat, on the words "Range Rover". Notice: it is not slowing down. Move: it grows until it fills the picture.
 
 **Shot 8: BLAM** (over the picture)
-- On "stop": the comic-book burst. We never see the cat struck. My pick (question 1): the burst clears and the back of the car goes off down the road while she finishes. Laugh: BLAM landing on "stop".
+- On "stop": the comic-book burst. We never see the cat struck. His answer 1: the burst clears and the back of the car goes off down the road while she finishes. Laugh: BLAM landing on "stop".
 
 Questions sent with it: 1 where the BLAM lands; 2 who is driving; 3 the three sounds; 4 the cat practice clip.
 Chosen by me, named to him: the cat black and white (ginger is lost against sand); Karen about fifty, blonde bun, pink polo, white trousers, sunglasses on her head; his short dark beard; the car without its badge.
-Added if he says Y to 1: the back of the Range Rover driving off.
+Added, on his answer 1: the back of the Range Rover driving off.
