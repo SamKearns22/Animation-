@@ -472,7 +472,7 @@ def whirl(p, img, cam, a, t):
 # ================================================================================================ the missile strike
 # Drawn from references/keyboard-karen/strike (AP, Gaza City, 1 June 2025; EPA): a fireball of a few big lumps, pale in the middle and dark red at the rims, gone in a second or so; black smoke boiling out of its foot, rolling up into a head,
 # greyer the higher and older it is; then the black column goes on, with flame at its foot. Played straight.
-LANDS = .5                                               # s from its first sight to the hit
+LANDS = .75                                              # s from its first sight to the hit
 FIRE = ((248, 214, 118), (240, 164, 62), (214, 92, 38), (150, 52, 34))
 BLACK = ((44, 41, 43), (60, 56, 58), (73, 69, 70))
 
@@ -528,7 +528,7 @@ def strike(p, img, cam, a, t):
     if age < LANDS:                                                                              # down out of the sky on one straight line, nose first
         u = age / LANDS
         way = np.array([-.42, -1.]) / math.hypot(.42, 1.)
-        nose = np.array([0., 10.]) - way * (1 - u) * 92.
+        nose = np.array([0., 10.]) - way * (1 - u) * 80.
         nrm = np.array([-way[1], way[0]])
         for j in range(9):                                                                       # its thin trail, widening and paling behind it
             q = nose - way * (6.5 + j * 5.2)
@@ -570,7 +570,7 @@ def strike(p, img, cam, a, t):
         r = random.Random(seed * 61)
         top = [(-10.5, 11.5), (-9.2, 14.8), (-7.6, 14.1), (-6.9, 11.8), (-4.4, 11.2), (-3.2, 12.9), (-1.6, 10.6), (1.2, 10.1), (2.6, 11.7), (4.4, 10.8), (6., 13.4), (7.3, 16.6), (8.8, 16.1), (9.6, 12.2)]
         c = haze((104, 94, 84), D * .4)
-        p.poly(pc.poly3([at(*v) for v in [(-10.8, -1)] + top + [(10., -1)]]), c, ln, .9)
+        p.poly(pc.poly3([at(*v) for v in [(-10.8, 4)] + top + [(10., 4)]]), c, ln, .9)
         for u, z in ((-9., 11.), (-5.6, 8.6), (-1., 7.6), (3.4, 8.4), (7.6, 12.4), (7.4, 8.4)):
             hot = q > .8 and math.sin(math.floor(q * 8) * .9 + u * 3) > -.55
             p.poly(pc.poly3([at(u - .7, z), at(u + .7, z), at(u + .7, z + 1.7), at(u - .7, z + 1.7)]), (FIRE[1] if u < 0 else FIRE[2]) if hot else dk(c, .45), None)
@@ -584,7 +584,7 @@ def strike(p, img, cam, a, t):
         r = random.Random(seed * 41 + i)
         vx, vz, size = r.uniform(-19, 19), r.uniform(8, 21), r.uniform(.28, .75)
         z = 12 + vz * q - 4.9 * q * q
-        if z > 4 and q > .12:
+        if z > 4 and q > .3:
             g = r.random() * 6 + q * r.uniform(-7, 7)
             u = vx * q
             f = pc.poly3([at(u + size * math.cos(g + h) * k, z + size * math.sin(g + h) * k) for h, k in ((0, 1.3), (1.2, .7), (2.3, .8), (3.5, 1.1), (4.9, .5))])

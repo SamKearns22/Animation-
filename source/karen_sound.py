@@ -3,7 +3,8 @@
   flies(s, seed) ..... three flies: wings at 180 to 240 beats a second, each coming near, going off, stopping and starting
   car(s, away) ....... a big engine and its tyres; away(t) is how many metres off it is, so it swells and sinks and its note bends as it goes by
   thud() ............. a cartoon thud: a slap, a deep falling boom with enough middle to be heard on a phone, a short rattle
-  bed(F) ............. all three on the film's own times, one track
+  burning(s) ......... a fire a long way off: a low uneven roar and a few crackles
+  bed(F) ............. all of them on the film's own times, one track; with the missile coming down (first_strike_sound.whoosh). Its blast is Sam's own recording, `sound: explosion` in the plan
     python3 source/karen_sound.py test OUT.wav       flies 3 s, the car going by 4 s, the thud
 """
 import os
@@ -12,7 +13,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from first_strike_sound import SR, T, band, edges, fit, lay, low, wander, write          # noqa: E402
+from first_strike_sound import SR, T, band, edges, fit, lay, low, wander, whoosh, write          # noqa: E402
 
 
 def flies(s, seed=5):
@@ -58,6 +59,16 @@ def thud(seed=1):
     return edges(fit(np.tanh(1.1 * boom + 1.7 * mid + 1.1 * slap + 1.6 * rattle), .95), .0005, .2)
 
 
+def burning(s, seed=8):
+    r = np.random.default_rng(seed)
+    n = int(s * SR)
+    roar = low(r.standard_normal(n), 300) * wander(n, r, 3.5, .5) * 1.6
+    snaps = np.zeros(n)
+    for at in np.sort(r.uniform(0, s, int(s * 7))):
+        lay(snaps, band(r.standard_normal(900), 900, 4200) * np.exp(-np.arange(900) / 130.) * r.uniform(.15, .8), at)
+    return edges(fit(roar + .5 * snaps, .5), .8, .4)
+
+
 def bed(F):
     out = np.zeros(int((F.dur + .3) * SR))
     S = {s['name']: s for s in F.D['shots']}
@@ -76,6 +87,13 @@ def bed(F):
     lay(out, thud(), b, 1.)
     c = b + .55                                                                               # it goes off as the burst clears
     lay(out, car(eight['t1'] - c, lambda q: away('out', 1)(min(c + q, eight['t1'] - .01))), c, .26)
+    for n in ('9', '10', '11', '13'):                                                         # part two: the flies are still with the cat, under the words
+        lay(out, flies(S[n]['t1'] - S[n]['t0'], 5 + int(n)), S[n]['t0'], .13)
+    strike = next(r for r in S['11']['changes'] if r['thing'] == 'the strike')
+    from places_gaza import LANDS
+    hit = strike['t0'] + LANDS
+    lay(out, whoosh(.95, np.random.default_rng(3)), hit - .95, .34)
+    lay(out, burning(F.dur - hit - .6), hit + .6, .11)
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'keyboard-karen-fx.wav')
     write(p, np.clip(out, -.98, .98))
     return p
