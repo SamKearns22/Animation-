@@ -699,8 +699,9 @@ def _legs(S, G, sides):
             kb = K[1] - .070 * k * lk
             tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, (.034 if not G['act'] else .078) * k      # in the air his seat is round, no chair's corner
             ring = lambda c, r: np.asarray(c) + r * np.stack([np.cos(tt), np.sin(tt)], 1)
-            far_ = H[0] - (max(.112, _w(G, 0.)[2] - .034) * k - (r1 - .034 * k)) * g           # his seat is as deep as what he wears over it: no gap between the shirt and the chair, whatever his build
-            S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
+            bk_ = (_w(G, 0.)[2] + .001) * k                              # his seat is as deep as what he wears over it, no more and no less: no gap between the shirt and the chair, and no trousers bulging out behind the shirt
+            far_ = H[0] - (bk_ - r1) * g
+            S.poly(cv2.convexHull(np.vstack([ring(H + [-min(.050 * k, bk_ - r0) * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
             if w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
         sat_ = G.get('sat', 0) > .3
