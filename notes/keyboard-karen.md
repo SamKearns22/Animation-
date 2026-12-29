@@ -5,6 +5,7 @@
 - **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
 - **Done (29 Dec, chat 2):** second animatic with his four notes (rows 2, 3, 4, 6 of the notes table), `animations/keyboard-karen-vertical.mp4`, and `animations/keyboard-karen-before-and-now.mp4`. Script, order, lengths, cameras unchanged. Checks clean; sound 1.6 under our usual level (one loud thud holds it down): set it when his voices are in
 - **Next:** his answer on this animatic, in chat 2 (the film's main chat). No final without his clear yes
+- **After the final is out:** switch on the mended bodies (Sam's Y, 29 Dec): two commands in notes/body-audit-job.md. Not before: Karen would change mid-film
 - **Needs Sam:** his takes; his Hook Text; the rest of the script (never ask twice in one message). His Y on the cat is asked in the cat's own chat
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
 - **Open rule requests:** none
