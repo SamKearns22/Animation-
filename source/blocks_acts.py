@@ -522,7 +522,7 @@ def _recorded(who, name, t0=None, t1=None, slow=1.):
     if t0 is not None:
         m = m.cut(t0, t1)
     if slow != 1:
-        m = m.retime([(0, 0), ((len(m) - 1) / FPS * slow, (len(m) - 1) / FPS)])
+        m = m.slower(slow)
     return m
 
 
@@ -552,7 +552,7 @@ def run(who, seconds=2.):
     q = Q(who)
     a = 1 + .5 * (_slow(q) - 1)
     m = looped(_recorded(who, 'run'), seconds / a)
-    return dict(F=M.fit(who, m.retime([(0, 0), ((len(m) - 1) / FPS * a, (len(m) - 1) / FPS)])))
+    return dict(F=M.fit(who, m.slower(a)))
 
 
 def read(q, f):

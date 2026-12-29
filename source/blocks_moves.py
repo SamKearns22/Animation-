@@ -152,8 +152,15 @@ class Move:
         giving two keys close together in the move and further apart in the result."""
         from scipy.interpolate import PchipInterpolator
         a, b = np.array(keys, float).T
+        if a[-1] > (len(self) - 1) / FPS + .25:                            # handed over the wrong way round, a slower walk played faster and then stood still (29 Dec)
+            raise ValueError(f'retime: asked for {a[-1]:.2f} s into a move only {(len(self) - 1) / FPS:.2f} s long: each key is (time in the move, time it should happen); to slow a whole move use slower()')
         T = np.arange(b[0], b[-1] + 1e-6, 1 / FPS)
         return self.at(PchipInterpolator(b, a)(T) * FPS)
+
+    def slower(self, k):
+        """The whole move k times as long (k under 1: quicker). The one way to pace a move: no keys to hand over the wrong way round."""
+        L = (len(self) - 1) / FPS
+        return self if abs(k - 1) < 1e-6 else self.retime([(0, 0), (L, L * k)])
 
     def local(self):
         L = self.R.copy()
