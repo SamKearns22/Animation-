@@ -94,7 +94,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
-| 1 |      |      |      |      |                    |                  | open   |
+| 1 | 6 and 7 | the whip round | "The camera 180s." (from his script, not a fault) | new shot | choice: his own script; `camera turns` in the plan (film_plan) | no critique | done: the camera whips from the cat round to the car, drawn all the way round; in the animatic sent 29 Dec |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
