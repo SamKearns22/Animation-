@@ -36,3 +36,7 @@ K (rolling her eyes, really irritated): Urgh, obviously!
 ### 2026-12-29T23:08:13
 Sunglasses aren't quite right, a bit too high on head and no opposite strap is visible at 3/4
 
+### 2026-12-29T23:11:35
+Neck spillover on 3/4. Get another chat on building the film whilst this one edits what already exists. Make sure both sections are consistent with each other
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
