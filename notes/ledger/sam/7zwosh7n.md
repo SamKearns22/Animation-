@@ -23,3 +23,6 @@ It tanked on TikTok though.
 ### 2026-12-29T23:09:20
 Oh yeah they are mostly British 100%
 
+### 2026-12-29T23:09:56
+But I do want my jokes about American politics to land with a UK audience as well, they often do
+
