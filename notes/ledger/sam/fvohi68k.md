@@ -31,3 +31,7 @@ The fixes look very good.
 2. More importantly, once the latest film's animatic is wrapped up I want all these body changes applied to it.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-29T23:57:13
+Our people look like people, our children look like Christmas elves
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
