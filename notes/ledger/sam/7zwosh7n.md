@@ -7,3 +7,6 @@ What are the FB monetisation criteria
 FB metrics on current video
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-29T19:22:34
+Are these results actually any good or am I kidding myself?
+
