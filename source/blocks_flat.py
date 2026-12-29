@@ -404,6 +404,8 @@ def _inward(G, x, y, h=None):
     narrow, across = (float(np.interp(y, G['oval'][0], G['oval'][i])) for i in (1, 2))      # how wide he is there beside the front drawing; how far his middle line goes, share of the half width
     u = x * d / h                                                 # + the way he faces
     c = min(1., max(-1., u))
+    if G['s']['wear'] == 'armour':                               # a bare neck is round: its sides stay where they are, only what is on the chest goes round
+        across *= float(np.clip((.525 - y) / .025, 0, 1))
     return d * h * (narrow * u + across * (1 - c * c))
 
 
