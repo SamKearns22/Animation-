@@ -7,85 +7,89 @@
    "chat": "65e5beaa",
    "stage": "auto",
    "round": null,
-   "notes": 3,
+   "notes": 4,
    "repeats": [],
    "model": "opus",
-   "cost": 4.97,
+   "cost": 5.87,
    "src": "estimate",
    "sid": "session_01GznaAUq45TgZRqq6Dr6VQG",
    "effort": "xhigh",
-   "steps": 162,
-   "hist_k": 184,
+   "steps": 185,
+   "hist_k": 237,
    "kinds": {
-    "film-file search": 5.4,
-    "tool search": 20.3,
-    "page.py": 0.4,
+    "film-file search": 4.6,
+    "tool search": 18.3,
+    "page.py": 0.3,
     "routine": 0.2,
-    "renders": 5.6,
-    "pictures": 6.5,
-    "reading guides": 0.4,
-    "app tools (chats, files sent)": 2.6,
-    "tool lookups": 0.3,
-    "running checks and tools": 0.2,
-    "small shell commands (listing, moving, copying)": 0.5,
-    "reading chat records": 0.3,
+    "renders": 5.2,
+    "pictures": 5.8,
+    "reading guides": 0.3,
+    "app tools (chats, files sent)": 2.4,
+    "tool lookups": 0.2,
+    "running checks and tools": 0.1,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "reading chat records": 0.7,
     "reading notes": 0.1,
-    "Claude's words (thinking and writing)": 34.5,
-    "start-up reading": 21.8,
-    "messages and reminders": 1.2
+    "Claude's words (thinking and writing)": 32.0,
+    "start-up reading": 20.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 7.2,
+    "messages and reminders": 1.6
    },
    "calls": {
     "film-file search": 27,
-    "tool search": 129,
+    "tool search": 140,
     "whole-file .py read": 0,
     "page.py": 1,
-    "routine": 3,
-    "renders": 27,
-    "pictures": 38,
-    "other": 30
+    "routine": 4,
+    "renders": 32,
+    "pictures": 39,
+    "other": 42
    },
    "split": {
-    "usd": 18.1931,
-    "total": 18.1931,
+    "usd": 21.4914,
+    "total": 21.4914,
     "floor_k": 50,
     "blocks": {
-     "new writes": 28.9,
-     "carried history": 25.9,
-     "start-up floor": 23.6,
-     "Claude's words": 21.5
+     "new writes": 34.1,
+     "carried history": 24.1,
+     "start-up floor": 22.1,
+     "Claude's words": 19.7
     },
     "origins": {
-     "Claude's words": 37.4,
-     "start-up floor": 23.6,
-     "result: tool search": 20.3,
-     "result: pictures": 8.7,
-     "result: other": 4.6,
-     "result: film-file search": 2.4,
-     "messages and reminders": 1.3,
+     "Claude's words": 34.4,
+     "start-up floor": 22.1,
+     "result: tool search": 18.3,
+     "result: pictures": 7.8,
+     "cache re-write": 7.7,
+     "result: other": 4.4,
+     "result: film-file search": 2.2,
+     "messages and reminders": 1.7,
      "result: renders": 1.2,
-     "result: page.py": 0.3
+     "result: page.py": 0.3,
+     "result: routine": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 23.6,
-     "writing code": 12.2,
-     "thinking": 11.9,
-     "reading kit code": 11.1,
-     "looking at pictures": 8.7,
-     "writing notes": 6.7,
-     "commands": 5.9,
-     "reading notes": 4.7,
-     "running checks and tools": 3.4,
-     "app tools (chats, files sent)": 3.4,
-     "reading guides": 2.8,
+     "start-up reading (rules, tools, first files)": 22.1,
+     "thinking": 10.7,
+     "writing code": 10.5,
+     "reading kit code": 9.9,
+     "looking at pictures": 7.8,
+     "memory lapses (re-paying for the whole chat)": 7.7,
+     "writing notes": 6.3,
+     "commands": 5.8,
+     "reading notes": 4.3,
+     "running checks and tools": 3.0,
+     "app tools (chats, files sent)": 2.9,
+     "reading guides": 2.4,
      "renders": 1.6,
      "small shell commands (listing, moving, copying)": 0.9,
-     "messages to Sam": 0.7,
+     "messages to Sam": 0.8,
      "the app's notices and reminders": 0.7,
+     "reading chat records": 0.7,
      "start-up and handover tools": 0.6,
-     "our hooks (start-up, checks after each step)": 0.3,
-     "background-job notices": 0.3,
-     "reading chat records": 0.2,
-     "helper and chat prompts": 0.1
+     "background-job notices": 0.5,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "helper and chat prompts": 0.4
     },
     "leftover": 0.0
    },
@@ -290,7 +294,7 @@
       0.0033
      ]
     ],
-    "base_pct": 8.9
+    "base_pct": 8.6
    },
    "search": {
     "show": 0,
@@ -298,14 +302,14 @@
      "no show": 27
     },
     "other": {
-     "guides": 5,
-     "film notes": 8,
-     "other": 27,
+     "guides": 6,
+     "film notes": 10,
+     "other": 31,
      "shared:branches.py": 1,
      "shared:kitfilm.py": 2,
      "shared:sounds.py": 1,
      "shared:blocks_moves.py": 1,
-     "shared:film_plan.py": 17,
+     "shared:film_plan.py": 18,
      "shared:places_outside.py": 2,
      "shared:practice.py": 1,
      "shared:rough.py": 4,
@@ -314,7 +318,7 @@
      "shared:blocks_people.py": 1,
      "shared:toys.py": 1,
      "shared:blocks_body.py": 1,
-     "shared:blocks_face.py": 5,
+     "shared:blocks_face.py": 6,
      "shared:people.py": 1,
      "shared:blocks_flat.py": 3,
      "shared:places_parts.py": 2,
@@ -334,7 +338,8 @@
      "shared:blocks_crowd.py": 1,
      "shared:finish.py": 1,
      "shared:cover.py": 4,
-     "shared:blocks_look.py": 1
+     "shared:blocks_look.py": 1,
+     "shared:handover.py": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -1742,10 +1747,109 @@
       "^done:\\|Traceback\\|FAILED",
       "",
       267
+     ],
+     [
+      255,
+      "other",
+      "other",
+      "",
+      "PROGRESS\\|what changed",
+      "",
+      358
+     ],
+     [
+      256,
+      "other",
+      "other",
+      "",
+      "^done:\\|Traceback",
+      "",
+      150
+     ],
+     [
+      260,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^done:\\|Traceback",
+      "",
+      1161
+     ],
+     [
+      261,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/keyboard-karen.md story/status.md",
+      "karen",
+      "",
+      8720
+     ],
+     [
+      262,
+      "other",
+      "film notes",
+      "notes/keyboard-karen.md notes/archive/keyboard-karen-handovers.md guides/fix-pac",
+      ",\n",
+      "",
+      1194
+     ],
+     [
+      265,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 60 python3 source/handover.py end --film keyboard-karen 2>&1 | tail -22 ",
+      "",
+      1706
+     ],
+     [
+      268,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Keyboard Karen: handover check clean, sounds in ",
+      "",
+      169
+     ],
+     [
+      270,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "beard",
+      "",
+      1995
+     ],
+     [
+      271,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_poses.py guides/*.md source/*.py",
+      "hands\\|arms\\|palm\\|gestur\\|clasp",
+      "",
+      3256
+     ],
+     [
+      274,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git add -A && git commit -q -m \"Keyboard Karen: Sam's notes on the animatic (wal",
+      "",
+      159
+     ],
+     [
+      278,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Sam's message saved Co-Authored-By: Claude Opus ",
+      "",
+      263
      ]
     ]
    },
-   "notes_auto": 3
+   "notes_auto": 4
   }
  ],
  "checks": {}
