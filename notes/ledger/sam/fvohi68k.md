@@ -16,3 +16,8 @@ What explained the problems with the 3/4 Karen shot in our latest film?
 ### 2026-12-29T23:06:26
 I believe the other chat is fixing the ear and sunglasses for everyone.
 
+### 2026-12-29T23:27:02
+I still think something is off with our 3/4 builds. 
+
+Look at the front-on and 3/4 build of j and k in latest film and tell me that those are the same faces and body dimensions, just turned. I just feel like something is still off.
+
