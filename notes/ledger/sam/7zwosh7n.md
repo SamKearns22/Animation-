@@ -20,3 +20,6 @@ I'm above 500
 ### 2026-12-29T23:03:28
 It tanked on TikTok though.
 
+### 2026-12-29T23:09:20
+Oh yeah they are mostly British 100%
+
