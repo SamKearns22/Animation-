@@ -1,0 +1,151 @@
+# Notes for keyboard-karen (one file, numbered; mark each done as it is fixed)
+
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 74 (nothing drawn before his Y to the beat sheet), 86 (the cat is practised first, on his Y), 100 (each new prop beside its photo)
+- **Done (29 Dec, chat 1):** the brief, the have / adapt / new list, the beat sheet (notes/keyboard-karen-beats.md, sent, not agreed yet), 22 reference photos (references/keyboard-karen: gaza, press, car, street, cat)
+- **Next:** on his Y: acting notes, then the film's words (`film_plan.py new keyboard_karen`), roughs and the board (Opus, high). On a Y to question 4: the cat practice clip in its own chat
+- **Needs Sam:** Y to the plan; questions 1 to 4 (the beat sheet's foot). The rest of the script is still to come from him
+- **Read:** job-packs "Plan" from step 4, then "Build"
+- **Lost / Added:** nothing yet; what I chose is at the foot of the beat sheet
+- **Open rule requests:** none
+- **News check (29 Dec):** line 1 is still true: UN, 22 Dec: the new Israeli government has not eased the blockade on aid; OCHA, 14 Dec: "initial indications" that supplies may rise. Sudan and Yemen both still at war. Look again before he posts
+- **For Claude:** the car is our own drawing, no badge or name (CLAUDE.md, no logos). His face must look like no real Gaza journalist: the press photos are for the vest and helmet only. Branches with other films' work, not merged here (each its own film's job): claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5 (a log), claude/dumbsday-v2-final. `source/wikifetch.py search` gave KeyError 'query' then 429 on 29 Dec; the image search worked instead. New prop kinds need their line in references/props.txt when they are drawn
+
+## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
+KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
+"NEW prop, drawn in MODULE.function, ...". "Real size; drawn at": its kind in source/sizes.py (add it after looking it up) and the size it is drawn at, or "1x"; "-" if not a prop. Another size than life needs Sam's own words in the cell.
+A film made from its words fills in its props by itself, with their real sizes (`source/proprows.py`, whenever its plan is looked at or it is drawn): write only the rows it cannot know, and answer the ones it marks `?`.
+Eyelines, holds, every sound effect and every bleeped word are listed under the table. No prices (Sam, 23 Dec).
+
+| thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
+|---|---|---|---|---|
+|   |   |   |   |   |
+
+Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
+
+## The brief as a checklist: every detail of Sam's brief and notes, ticked before the first animatic
+| # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
+|---|------|------|
+| 1 | Title: Keyboard Karen |      |
+| 2 | The Satire: the pointless 'what aboutism' comments beneath any thread about Gaza, except it's happening in real life |      |
+| 3 | Location: desert scrubland beyond the walls of Gaza |      |
+| 4 | In the left distance, Israeli walls hemming in the beleaguered territory |      |
+| 5 | Shattered buildings and grey drifts of smoke marring the empty sky |      |
+| 6 | A dirt path cuts across the dust, winding its way in a diagonal towards the camera |      |
+| 7 | A man approaches slowly down the track, a few paces away |      |
+| 8 | He is of mixed Palestinian origin, late thirties |      |
+| 9 | Wearing the blue body armour and helmet of conflict journalists |      |
+| 10 | He looks sincere towards us, the opening moments of a sincere plea |      |
+| 11 | Journalist: "The people of Gaza are suffering. Not enough supplies are getting in-" (cut off) |      |
+| 12 | Sudden cut. To the right side of the track stands a Karen |      |
+| 13 | White, hair tied up in a bun, stern looking, arms crossed, she stands looking at J |      |
+| 14 | K: "What about Sudan?" |      |
+| 15 | The next shot captures them both, K stern and J bewildered that anybody is there at all |      |
+| 16 | J: "Excuse Me?" |      |
+| 17 | K (pointedly): "What about Yemen?" |      |
+| 18 | Close-up on J, caught in the glare of the woman's sudden appearance and hostility. J: "Well..." |      |
+| 19 | Back on K. She thrusts a dead cat towards J; she is accusative: "What about this dead cat?" |      |
+| 20 | The dead cat: comical large Xs for eyes, tongue slightly out, flies buzzing |      |
+| 21 | Cut to an American suburban road |      |
+| 22 | We see the cat, alive, run into the middle of the road and turn, alarmed |      |
+| 23 | The camera 180s |      |
+| 24 | The front of a Range Rover rapidly approaching from the cat's perspective |      |
+| 25 | It hits. A Batman BLAM |      |
+| 26 | K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!" |      |
+| 27 | "This film is not yet complete. Please begin with what you have." (more script to come from Sam) |      |
+
+## References as checklists: what each photo shows, and whether ours matches (compare.py)
+| reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
+|---|------|------|
+|   |      |      |
+
+## Exceptions: anyone or anything a check is told to leave out, one row each, looked at full size
+| check | who | why | looked at full size (sheet, panel) |
+|---|---|---|---|
+
+## Notes
+Every chat on this film writes each of Sam's notes as a ROW here; `handover.py end` stops until it has.
+- **Choice or mistake first:** a choice (taste, or what he wants once he sees it) is made as asked; its status starts "choice:" and its "tool that let it through" is "choice". A mistake (what was described did not come out right) takes the steps in guides/fix-pack.md. Unsure: ask him.
+- **Shot and time:** the shots by name or number, his seconds as he gave them (his phone's clock; write "corner" after a time read off the picture). `beside.py` finds each moment from these two cells.
+- **Status:** one line of what was done, and "new kind" or "seen before" (the first fix went into a picture: mend the tool).
+- **Line:** its line in guides/critique-checklist.md, or a new one.
+- **Tool that let it through:** the tool, step or guide, and what was changed in it so it can't happen again. "New" if none does this yet.
+- **Critique saw it?** yes, no, or "no critique".
+
+| # | shot | time | note | line | tool that let it through | critique saw it? | status |
+|---|------|------|------|------|--------------------|------------------|--------|
+| 1 |      |      |      |      |                    |                  | open   |
+
+Decisions made (kept so a long session or a new session never has to rediscover them):
+- 
+
+Screenplay and title: given 29 Dec 2026 (the film's start)
+
+## Kit found at the start
+(kitfilm begin, 29 Dec: the empty list to fill by reading the catalogue)
+
+## What we have, can adapt, must build
+(Fill this by READING, before any question to Sam: read guides/kit-catalogue.md whole, once. One row per person, garment, hair, place, prop, pose, move, group and effect; also each reaction, exit and hand-over of a thing, and each side a known face is seen from (replayed on three past scripts, those were the ones missed). HAVE: as it is; ADAPT: say what changes; NEW: name the nearest piece you looked at; NONE: lines with nothing to draw (dialogue, rules), e.g. "12-30". Every numbered line is answered. Then `python3 source/kitlist.py check FILM`, and `sam FILM` prints the list that goes to Sam with the script. No prices.)
+1. Title: Keyboard Karen
+2. The Satire: the pointless 'what aboutism' comments beneath any thread about Gaza, except it's happening in real life
+3. Location: desert scrubland beyond the walls of Gaza
+4. In the left distance, Israeli walls hemming in the beleaguered territory
+5. Shattered buildings and grey drifts of smoke marring the empty sky
+6. A dirt path cuts across the dust, winding its way in a diagonal towards the camera
+7. A man approaches slowly down the track, a few paces away
+8. He is of mixed Palestinian origin, late thirties
+9. Wearing the blue body armour and helmet of conflict journalists
+10. He looks sincere towards us, the opening moments of a sincere plea
+11. Journalist: "The people of Gaza are suffering. Not enough supplies are getting in-" (cut off)
+12. Sudden cut. To the right side of the track stands a Karen
+13. White, hair tied up in a bun, stern looking, arms crossed, she stands looking at J
+14. K: "What about Sudan?"
+15. The next shot captures them both, K stern and J bewildered that anybody is there at all
+16. J: "Excuse Me?"
+17. K (pointedly): "What about Yemen?"
+18. Close-up on J, caught in the glare of the woman's sudden appearance and hostility. J: "Well..."
+19. Back on K. She thrusts a dead cat towards J; she is accusative: "What about this dead cat?"
+20. The dead cat: comical large Xs for eyes, tongue slightly out, flies buzzing
+21. Cut to an American suburban road
+22. We see the cat, alive, run into the middle of the road and turn, alarmed
+23. The camera 180s
+24. The front of a Range Rover rapidly approaching from the cat's perspective
+25. It hits. A Batman BLAM
+26. K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!"
+27. "This film is not yet complete. Please begin with what you have." (more script to come from Sam)
+
+| brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
+|---|---|---|---|---|
+| 1-2 | the title and the idea of the film | NONE |  |  |
+| 3, 6 | the scrubland: dusty ground, low scrub and stones, a dirt track winding on a diagonal towards us | NEW | source/places_outside.py | nearest: the plain outdoor ground (`ground`), the gravel drive of source/places_estate.py; no desert, no bending track |
+| 4 | the wall: tall grey concrete slabs, a watchtower, wire and lamp poles, far off on the left | NEW | source/places_outside.py | nearest: the prison outer wall, razor wire and flood lights of source/places_yard.py; ours is seen small and far away |
+| 5 | shattered buildings on the skyline | NEW | source/towers.py | nearest: the burning stumps of source/towers.py; these stand broken and still, no fire |
+| 5 | grey smoke drifting up into an empty sky | ADAPT | source/blast.py | the smoke that stays, slower and greyer, far away, no blast |
+| 7 | the journalist walks slowly up the track towards us, seen from the front | HAVE | source/blocks_moves.py | the recorded walk, feet planted; looked at from the front in the rough before the board |
+| 8 | the journalist himself: late thirties, mixed Palestinian, short dark beard, tired eyes | ADAPT | source/blocks_folk.py | an invented face from the kit, beside our real ones so he looks like nobody known; the beard: source/blocks_beard.py |
+| 9 | blue body armour with PRESS on the chest, over a shirt | NEW | source/blocks_uniforms.py | nearest: the lifeboat life jacket and foam life jacket, front, side and back; checked beside references/keyboard-karen/press |
+| 9 | blue helmet with PRESS on it and a chin strap | NEW | source/blocks_uniforms.py | nearest: the lifeboat crew helmet (`_helmet`) |
+| 10 | his sincere look at us, open hands as he speaks | HAVE | source/actingset.py | feelings `sincere`, `pleading`; gesture palms up |
+| 11, 14, 16, 17 | the spoken lines | NONE |  |  |
+| 12 | a hard cut onto her in the middle of his word | HAVE | source/film_plan.py | two shots, her line laid on the end of his |
+| 13 | Karen: about fifty, white, blonde hair up in a bun, stern | ADAPT | source/blocks_folk.py | an invented face; the bun as one shape from front, side and turned a little, nearest: the low bun of source/blocks_reporters.py (from behind only) |
+| 13 | her clothes: pink polo shirt, white trousers, sunglasses pushed up on her head | ADAPT | source/blocks_uniforms.py | the shop polo without its badge; sunglasses NEW as a small prop, nearest: the kit glasses |
+| 13 | arms crossed, standing, staring at him | HAVE | source/blocks_poses.py | `arms: folded`, `faces left, turned in` |
+| 15 | the two of them, him doing a double take | HAVE | source/film_plan.py | startled, then bewildered: source/actingset.py; two turned-in people facing each other |
+| 18 | his close-up, lost for words | HAVE | source/film_plan.py | `camera: face` |
+| 19 | she thrusts the dead cat at him at arm's length | ADAPT | source/moveplan.py | a held thing brought up fast from below the picture, then swinging from her fist; nearest: `holds:` and `accuse` |
+| 20 | the dead cat: limp, big Xs for eyes, tongue slightly out | NEW | source/wolf.py | no cat anywhere in the kit; nearest: the wolf; hangs from her hand, swings and settles |
+| 20 | flies buzzing round it | NEW | source/swarm.py | a few dots with wings on uneven paths; nearest: the swarm |
+| 21 | the American suburban road: detached houses, lawns, driveways, mailboxes, pavements, trees | ADAPT | source/places_street.py | the street, its road, sky, trees and lamps are there; the houses, lawns and mailboxes are NEW beside references/keyboard-karen/street |
+| 22 | the cat alive: runs in from the side, stops in the middle, turns its head to us, alarmed | NEW | source/wolf.py | the same black and white cat; nearest: the wolf's run and skid (its planted paws), a new body and face; side on, then front on |
+| 23 | the camera whips round 180 degrees to look back down the road | ADAPT | source/places.py | one plan, a camera at the cat's height that turns; cameras facing any way exist, one turning during a shot does not |
+| 24 | the front of the Range Rover, growing fast, seen from the height of a cat | NEW | source/places_street.py | nearest: the kit's flat parked car and source/gta_cars.py (3D, not used); flat, dead front on, our own drawing, no badge or name |
+| 25 | the BLAM: a comic-book burst with the word, filling the picture | NEW | source/cosmic.py | nearest: the hard-edged star; hand-drawn letters, our own design |
+| 26 | her voice carrying on over the road | HAVE | source/film_plan.py | `off` line, `voice: over` |
+| 27 | the rest of the script is still to come | NONE |  |  |
+
+## Methods for this film (read before planning)
+(methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
+- Hair (brief: "hair"): a real person's is traced with their head from their own photos, one shape every view is taken from: name the signature traits first, no skin where the photos show hair; an invented person's is one of the kit's cuts. One version to Sam, never three. Tool: blocks_face.py (references/faces/NAME/trace.py); blocks_folk.HAIR. Not: pieces nudged per view by eye (Jensen Huang v1: "clearly the wrong tool"). Proof: rule 97.
+- A woman's or a child's build (brief: "woman"): the people file says woman, man or an age, and a build word; the figure is that build's own, never a man's with another head. Tool: blocks_shapes.py. Not: a man's body with a woman's head (Open Wounds 5, 7).
