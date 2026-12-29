@@ -41,6 +41,17 @@ def extra(t):
     return KB.extra(_F, _when, t)
 
 
+def _effects():
+    """Flies, the engine and one comic thud (Sam's Y, 29 Dec), made on the plan's own times and laid in as one file."""
+    import audiokit
+    import filmkit
+    import karen_sound
+    path = karen_sound.bed(_F)
+    _F.D['sounds'].append(dict(file='source/data/keyboard-karen-fx.wav', at=f'{filmkit.onset(audiokit.load(path), _F.sr):.4f}', gain=1., n=0))      # its own second 0 on the film's
+
+
+_effects()
+
 BOARD_BEATS = {'1': [('"suffering"', _when('"suffering"', '1') + .3)],
                '3': [('the empty desert', _when('line 2 end +1.0', '3'))],
                '5': [('the cat', _when('"dead"', '5') + .45)],

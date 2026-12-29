@@ -29,11 +29,11 @@ K looks: at J
 ## shot 3: to line 4 end +0.35
 view: both
 people: J, K
-camera: view 1.32 times at 520 1160
+camera: view 1.32 times at 520 1078
 J: at -0.12 3.45, faces us
 J turns: 16
 J looks: at K | left from line 2 end +0.8 | at K from line 2 end +1.15
-J face: startled clear | curious clear from line 3 | startled slight from "Yemen"
+J face: startled clear | startled slight from line 3 | startled clear from "Yemen"
 J arms: hang
 K: at 0.62 3.45, faces left, turned in
 K arms: folded
@@ -53,7 +53,7 @@ J face: startled slight | apologetic clear from "Well"
 ## shot 5: to line 6 end +0.75
 view: both
 people: K
-camera: view 2.95 times at 743 832 | view 1.45 times at 611 1165 from "this" -0.12 by "dead" +0.12
+camera: view 2.95 times at 743 832 | view 1.45 times at 592 1165 from "this" -0.24 by "dead" -0.02
 K: at 0.62 3.45, faces left, turned in
 K face: irritated clear | furious clear from "this" -0.1 | smug clear from line 6 end +0.05
 K looks: at J
