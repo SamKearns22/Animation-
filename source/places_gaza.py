@@ -7,10 +7,11 @@
   gaza wall: at X 0, depth D, runs X1 D1    the tall grey concrete slabs from X D to X1 D1, a watchtower, lamp poles, coils of wire on top
   gaza dust: at X 0, depth D, across W, along L, n 7, wind 1.3, seed    dust running along the ground on the wind, curling over at the front and thinning away (Sam, 29 Dec: "Add some swirls of dust")
   gaza whirl: at X 0, depth D, rise 5, drift .35, seed   a dust devil turning a way off, wandering along at `drift` metres a second
+  gaza strike: at X 0, depth D, age 0, seed   a missile coming down on the city and what it leaves: fireball, black smoke, flame that stays (Sam, 29 Dec). age: seconds since it comes into sight, by the plan's `changes: the strike age 0 to 60, from TIME by TIME +60, evenly` in every shot that can see it; it lands at LANDS. Nothing is drawn at 0
   scrub: at X 0, depth D, wide 1.1, seed       a dry thorny bush;   stones: at X 0, depth D, seed      a few stones
   scatter: at X 0, depth D, across W, along L, n 14, seed      many of both over a stretch of ground, never on the track
 
-Far things are paler, with a thinner line (haze()). Map: helpers 30 | land 60 | city 130 | smoke 215 | wall 250 | scrub, stones 320 | dust 380
+Far things are paler, with a thinner line (haze()). Map: helpers 30 | land 60 | city 130 | smoke 215 | wall 250 | scrub, stones 320 | dust 380 | strike 450
 """
 import math
 import random
@@ -466,3 +467,126 @@ def whirl(p, img, cam, a, t):
         P = np.c_[way(vv) + rad(vv) * .92 * s_, vv * H - .05 * H * (.3 + v0) * (1 - s_ ** 2)]
         w = .017 * H * (.45 + v0) * np.sqrt(np.clip(1 - s_ ** 2, 0, 1))
         put(np.vstack([P + np.c_[0 * w, w], (P - np.c_[0 * w, w])[::-1]]), tone(DUST_C[0], float(v0)))
+
+
+# ================================================================================================ the missile strike
+# Drawn from references/keyboard-karen/strike (AP, Gaza City, 1 June 2025; EPA): a fireball of a few big lumps, pale in the middle and dark red at the rims, gone in a second or so; black smoke boiling out of its foot, rolling up into a head,
+# greyer the higher and older it is; then the black column goes on, with flame at its foot. Played straight.
+LANDS = .5                                               # s from its first sight to the hit
+FIRE = ((248, 214, 118), (240, 164, 62), (214, 92, 38), (150, 52, 34))
+BLACK = ((44, 41, 43), (60, 56, 58), (73, 69, 70))
+
+
+def _strike_lumps(seed, q):
+    """[(x, z, width, colour, how old)] of the cloud q seconds after the hit, metres from the foot."""
+    fire, dark = [], []
+    r = random.Random(seed * 53 + 11)
+    for i in range(17):                                                                          # the fireball: thrown out at once, slowing, then lifting as it goes dark
+        g, far = r.uniform(-.1, 1.1) * math.pi, math.sqrt(r.random())
+        size, hot, off = r.uniform(8.5, 14.5) * (1.12 - .45 * far), r.uniform(.8, 1.25) * (.62 - .34 * far), r.random() * 9
+        go = 1 - math.exp(-q * 6.5)
+        x, z = 13. * far * math.cos(g) * go, 9 + 14. * far * math.sin(g) * go + 9. * q * (1 - .35 * far)
+        k = q / hot
+        c = FIRE[0] if k < .8 else FIRE[1] if k < 1.5 else FIRE[2] if k < 2.2 else FIRE[3] if k < 2.8 else None
+        if c:
+            fire.append((x, z, size * (.30 + .70 * go) * (1 if k < 2.2 else .82), c, off, k))
+        else:
+            dark.append((x + .30 * (q - 2.8 * hot) * 4, z, size * 1.05, q - .2, off))
+    n = int(min(q, 60.) / .11)
+    for i in range(max(0, n - 170), n + 1):                                                      # and the smoke, fed from its foot for as long as it burns
+        s = random.Random(seed * 97 + i * 13 + 5)
+        a = q - .10 - i * .11
+        if a <= 0:
+            continue
+        push = 1.25 if i < 12 else 1.                                                            # the first of it was thrown up by the blast
+        z = 5 + push * (40 * (1 - math.exp(-a / 2.6)) + 1.9 * a) * s.uniform(.82, 1.12)
+        x = s.uniform(-1, 1) * (3.2 + .16 * z) + .36 * max(0., z - 8) * (.35 + .010 * z)
+        dark.append((x, z, (6.2 + 9.5 * (1 - math.exp(-a / 2.4)) + .35 * a) * s.uniform(.78, 1.2), a, s.random() * 9))
+    return fire, dark
+
+
+@piece('gaza strike', (30, 1, 70), params={'age': 'n'}, defaults={'age': 0.}, band=True)
+def strike(p, img, cam, a, t):
+    """The missile, its fireball, the black smoke and the flame that stays."""
+    age = math.floor(float(a['age']) * 12 + 1e-6) / 12
+    if age <= 0:
+        return
+    pc = a['piece']
+    x0, d0 = pc.mid[0], pc.mid[1]
+    D = pc.cam_d(x0, d0)
+    if D < 5:
+        return
+    ux, ud = pc._r
+    at = lambda u, z: (x0 + u * ux, max(-1., z), d0 + u * ud)                                     # noqa: E731
+    seed, ln = int(a.get('seed', 0)), ink(D * .5)
+
+    def lump(x, z, w, off, col, line=None, turn=0.):
+        ring = [(x + w * .5 * math.cos(g) * (1 + .10 * math.sin(3 * g + off)), z + w * .45 * math.sin(g) * (1 + .10 * math.cos(4 * g + off))) for g in np.linspace(turn, turn + 2 * math.pi, 44, endpoint=False)]
+        q = pc.poly3([at(*v) for v in ring])
+        if q:
+            p.poly(q, col, line, .9)
+    if age < LANDS:                                                                              # down out of the sky on one straight line, nose first
+        u = age / LANDS
+        way = np.array([-.42, -1.]) / math.hypot(.42, 1.)
+        nose = np.array([0., 10.]) - way * (1 - u) * 92.
+        nrm = np.array([-way[1], way[0]])
+        for j in range(9):                                                                       # its thin trail, widening and paling behind it
+            q = nose - way * (6.5 + j * 5.2)
+            lump(q[0], q[1], 1.3 + .22 * j, j * 1.7, mix((150, 148, 146), mix(SKY, LOW, .4), .10 + .09 * j))
+        P = lambda f, s: tuple(nose - way * f + nrm * s)                                         # noqa: E731
+        lump(*(nose - way * 6.2), 2.0, 1., FIRE[1])
+        for ring, c in (([P(0, 0), P(1.1, .48), P(5.6, .48), P(5.6, -.48), P(1.1, -.48)], (74, 78, 80)), ([P(4.3, .48), P(6.0, 1.35), P(6.0, .48)], (52, 54, 56)), ([P(4.3, -.48), P(6.0, -1.35), P(6.0, -.48)], (52, 54, 56))):
+            q = pc.poly3([at(*v) for v in ring])
+            if q:
+                p.poly(q, c, ln, .8)
+        return
+    q = age - LANDS + 1 / 24.
+    fire, dark = _strike_lumps(seed, q)
+    sky = mix(SKY, LOW, .4)
+    fade = lambda z, old: min(.80, .04 + .62 * min(1., max(0., z - 26) / 70) ** 1.3 + .016 * max(0., old - 3))      # noqa: E731
+    order = sorted(dark, key=lambda v: -v[1])                                                    # the high, old smoke behind, the fresh black in front
+    for x, z, w, old, off in order:
+        lump(x, z, w * 1.10, off, haze(mix(BLACK[0], sky, fade(z, old)), D * .22))
+    for x, z, w, old, off in order:                                                              # the lit side of each roll: two flat greys, no line between them
+        lump(x - .13 * w, z + .10 * w, w * .74, off + 1, haze(mix(BLACK[1], sky, fade(z, old)), D * .22))
+    for i, (x, z, w, old, off) in enumerate(order):
+        if i % 2 == 0:
+            lump(x - .20 * w, z + .17 * w, w * .46, off + 2, haze(mix(BLACK[2], sky, fade(z, old)), D * .22))
+    if q > .55:                                                                                  # the flame that stays at its foot: a few tongues, each its own height and pace, a new drawing eight times a second
+        grow, T = min(1., (q - .55) / .9), math.floor(q * 8) / 8
+        for layer, (c, k) in enumerate(((FIRE[2], 1.), (FIRE[1], .66), (FIRE[0], .36))):
+            for i in range(6):
+                r = random.Random(seed * 29 + i)
+                u, tall, wide = -7. + 2.7 * i + r.uniform(-.9, .9), r.uniform(6.5, 13.) * (1 - .13 * abs(i - 2.6)), r.uniform(1.9, 3.1)
+                h = tall * grow * k * (.80 + .20 * math.sin(T * r.uniform(5, 9) + i * 2.1) + .10 * math.sin(T * 13 + i))
+                sway = .9 * math.sin(T * r.uniform(3, 6) + i) + .10 * h
+                v = np.linspace(0, 1, 9)
+                half = wide * (.55 + .45 * k) * grow * (1 - v) ** .75 * (.62 + .55 * np.sin(np.pi * np.minimum(1, v * 1.5)))
+                mid = u + sway * v ** 1.6 + .22 * wide * np.sin(v * 6 + T * 7 + i)
+                f = pc.poly3([at(m - s, 10. + h * z) for m, s, z in zip(mid, half, v)] + [at(m + s, 10. + h * z) for m, s, z in list(zip(mid, half, v))[::-1]])
+                if f:
+                    p.poly(f, c, None)
+    if q > .2:                                                                                   # what is left of the block it hit, scorched, its windows alight
+        r = random.Random(seed * 61)
+        top = [(-10.5, 11.5), (-9.2, 14.8), (-7.6, 14.1), (-6.9, 11.8), (-4.4, 11.2), (-3.2, 12.9), (-1.6, 10.6), (1.2, 10.1), (2.6, 11.7), (4.4, 10.8), (6., 13.4), (7.3, 16.6), (8.8, 16.1), (9.6, 12.2)]
+        c = haze((104, 94, 84), D * .4)
+        p.poly(pc.poly3([at(*v) for v in [(-10.8, -1)] + top + [(10., -1)]]), c, ln, .9)
+        for u, z in ((-9., 11.), (-5.6, 8.6), (-1., 7.6), (3.4, 8.4), (7.6, 12.4), (7.4, 8.4)):
+            hot = q > .8 and math.sin(math.floor(q * 8) * .9 + u * 3) > -.55
+            p.poly(pc.poly3([at(u - .7, z), at(u + .7, z), at(u + .7, z + 1.7), at(u - .7, z + 1.7)]), (FIRE[1] if u < 0 else FIRE[2]) if hot else dk(c, .45), None)
+    for x, z, w, c, off, k in sorted(fire, key=lambda v: -v[5]):                                 # hottest in front
+        lump(x, z, w * 1.14, off, FIRE[3] if k > 1.5 else FIRE[2])
+    for x, z, w, c, off, k in sorted(fire, key=lambda v: -v[5]):
+        lump(x, z, w, off, c)
+        if k < 1.5:
+            lump(x - .06 * w, z + .05 * w, w * .60, off + 1, FIRE[0] if k > .8 else (252, 232, 168))
+    for i in range(24):                                                                          # what it throws: bits of the building, each falling by its own weight, behind the wall for good
+        r = random.Random(seed * 41 + i)
+        vx, vz, size = r.uniform(-19, 19), r.uniform(8, 21), r.uniform(.28, .75)
+        z = 12 + vz * q - 4.9 * q * q
+        if z > 4 and q > .12:
+            g = r.random() * 6 + q * r.uniform(-7, 7)
+            u = vx * q
+            f = pc.poly3([at(u + size * math.cos(g + h) * k, z + size * math.sin(g + h) * k) for h, k in ((0, 1.3), (1.2, .7), (2.3, .8), (3.5, 1.1), (4.9, .5))])
+            if f:
+                p.poly(f, haze((70, 64, 60), D * .3), None)
