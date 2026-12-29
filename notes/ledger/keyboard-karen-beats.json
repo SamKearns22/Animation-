@@ -382,6 +382,1282 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-29",
+   "chat": "65e5beaa",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.47,
+   "src": "estimate",
+   "sid": "session_01GznaAUq45TgZRqq6Dr6VQG",
+   "effort": "xhigh",
+   "steps": 99,
+   "hist_k": 312,
+   "kinds": {
+    "tool search": 27.8,
+    "page.py": 0.6,
+    "renders": 6.8,
+    "pictures": 6.0,
+    "reading guides": 0.6,
+    "app tools (chats, files sent)": 3.5,
+    "tool lookups": 0.4,
+    "running checks and tools": 0.2,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading chat records": 0.4,
+    "Claude's words (thinking and writing)": 35.3,
+    "start-up reading": 17.1,
+    "messages and reminders": 0.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 105,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 18,
+    "pictures": 26,
+    "other": 25
+   },
+   "split": {
+    "usd": 12.6886,
+    "total": 12.6886,
+    "floor_k": 50,
+    "blocks": {
+     "new writes": 32.9,
+     "Claude's words": 24.5,
+     "carried history": 23.1,
+     "start-up floor": 19.5
+    },
+    "origins": {
+     "Claude's words": 40.4,
+     "result: tool search": 24.7,
+     "start-up floor": 19.5,
+     "result: pictures": 6.8,
+     "result: other": 6.2,
+     "result: renders": 1.2,
+     "messages and reminders": 0.8,
+     "result: page.py": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.5,
+     "thinking": 13.1,
+     "writing code": 12.5,
+     "reading kit code": 11.6,
+     "writing notes": 8.3,
+     "looking at pictures": 6.8,
+     "commands": 5.6,
+     "reading notes": 5.5,
+     "app tools (chats, files sent)": 4.7,
+     "reading guides": 4.0,
+     "running checks and tools": 3.4,
+     "renders": 1.3,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "start-up and handover tools": 0.8,
+     "the app's notices and reminders": 0.6,
+     "messages to Sam": 0.5,
+     "reading chat records": 0.3,
+     "helper and chat prompts": 0.2,
+     "background-job notices": 0.1,
+     "our hooks (start-up, checks after each step)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 21,
+    "work_pct": 0.86,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      8.1,
+      0.1282
+     ],
+     [
+      "source/blocks_uniforms.py",
+      9.1,
+      0.1158
+     ],
+     [
+      "guides/film-quality-rules.md",
+      5.0,
+      0.0804
+     ],
+     [
+      "guides/job-packs.md",
+      2.4,
+      0.0392
+     ],
+     [
+      "source/film_plan.py",
+      2.3,
+      0.0354
+     ],
+     [
+      "source/blocks_people.py",
+      2.6,
+      0.0333
+     ],
+     [
+      "source/wikifetch.py",
+      2.0,
+      0.0306
+     ],
+     [
+      "source/wolf.py",
+      1.7,
+      0.0262
+     ],
+     [
+      "source/places_street.py",
+      1.7,
+      0.025
+     ],
+     [
+      "notes/next-jobs.md",
+      1.6,
+      0.0244
+     ],
+     [
+      "/tmp/refs.jpg",
+      1.6,
+      0.023
+     ],
+     [
+      "guides/satire.md",
+      1.4,
+      0.0228
+     ],
+     [
+      "guides/preflight.md",
+      1.4,
+      0.0228
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      1.4,
+      0.0228
+     ],
+     [
+      "source/blocks_folk.py",
+      1.7,
+      0.0216
+     ],
+     [
+      "source/kitfilm.py",
+      1.3,
+      0.0205
+     ],
+     [
+      "source/places.py",
+      1.6,
+      0.0202
+     ],
+     [
+      "story/status.md",
+      1.3,
+      0.0198
+     ],
+     [
+      "notes/christmas-preach.md",
+      1.2,
+      0.0192
+     ],
+     [
+      "notes/christmas-preach-beats.md",
+      1.2,
+      0.0192
+     ],
+     [
+      "guides/acting-set.md",
+      1.2,
+      0.0192
+     ],
+     [
+      "notes/_template.md",
+      0.8,
+      0.0131
+     ],
+     [
+      "guides/tiktok-design.md",
+      0.8,
+      0.0131
+     ],
+     [
+      "notes/ledger/sam/q6dr6vqg.md",
+      0.7,
+      0.0113
+     ],
+     [
+      "source/rough.py",
+      0.8,
+      0.011
+     ],
+     [
+      "story/first_strike-places.txt",
+      0.8,
+      0.011
+     ],
+     [
+      "source/kitlist.py",
+      0.6,
+      0.0092
+     ],
+     [
+      "source/blocks_dd_b.py",
+      0.7,
+      0.0082
+     ],
+     [
+      "notes/archive/first-strike-practice-job.md",
+      0.6,
+      0.008
+     ],
+     [
+      "source/practice.py",
+      0.6,
+      0.008
+     ],
+     [
+      "notes/tool-jobs.tsv",
+      0.6,
+      0.008
+     ],
+     [
+      "notes/ledger/kinds.tsv",
+      0.6,
+      0.008
+     ],
+     [
+      "story/keyboard_karen-people.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "story/keyboard_karen-places.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "story/keyboard_karen-plan.txt",
+      0.4,
+      0.0051
+     ],
+     [
+      "source/keyboard_karen.py",
+      0.4,
+      0.0051
+     ],
+     [
+      "notes/keyboard-karen-beats.md",
+      0.3,
+      0.0045
+     ],
+     [
+      "story/engine-proof-plan.txt",
+      0.3,
+      0.0033
+     ],
+     [
+      "story/engine-proof-people.txt",
+      0.3,
+      0.0033
+     ]
+    ],
+    "base_pct": 7.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 5,
+     "film notes": 7,
+     "other": 14,
+     "shared:branches.py": 1,
+     "shared:kitfilm.py": 2,
+     "shared:sounds.py": 1,
+     "shared:blocks_moves.py": 1,
+     "shared:film_plan.py": 15,
+     "shared:places_outside.py": 2,
+     "shared:practice.py": 1,
+     "shared:rough.py": 5,
+     "shared:places.py": 2,
+     "shared:blocks_uniforms.py": 5,
+     "shared:blocks_people.py": 2,
+     "shared:toys.py": 1,
+     "shared:blocks_body.py": 1,
+     "shared:blocks_face.py": 5,
+     "shared:people.py": 1,
+     "shared:blocks_flat.py": 3,
+     "shared:places_parts.py": 3,
+     "shared:places_street.py": 7,
+     "shared:places_gaza.py": 4,
+     "shared:places_furniture.py": 1,
+     "shared:limits.py": 1,
+     "shared:cat.py": 3,
+     "shared:blocks_poses.py": 3,
+     "shared:karen_bits.py": 3,
+     "shared:blocks_speech.py": 3,
+     "shared:christmas_preach.py": 1,
+     "shared:first_strike_sound.py": 1,
+     "shared:karen_sound.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/*.md",
+      "git status | head; git log --oneline | head -8; git branch -a; ls; ls guides not",
+      "",
+      2478
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cat guides/job-packs.md | head -150",
+      "",
+      9572
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n '1,97p' guides/film-quality-rules.md | cut -c1-1500",
+      "",
+      19848
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/_template.md guides/tiktok-design.md",
+      "cat notes/_template.md; sed -n '/Hook Text/,/^## /p' guides/tiktok-design.md; ls",
+      "",
+      6465
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "sed -n '71,116p' /tmp/claude-limits/print-6405-29154.txt",
+      "",
+      6235
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "story/status.md notes/next-jobs.md",
+      "sed -n '71,123p' /tmp/claude-limits/print-6420-10244.txt; cat story/status.md | ",
+      "",
+      8167
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "gaza|karen|keyboard",
+      "",
+      1194
+     ],
+     [
+      9,
+      "other",
+      "shared:branches.py",
+      "notes/ledger/sam/q6dr6vqg.md source/branches.py source/kitfilm.py notes/archive",
+      "first-strike|christmas",
+      "",
+      5723
+     ],
+     [
+      10,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "sed -n 1,110p guides/kit-catalogue.md",
+      "",
+      21561
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "sed -n 111,219p guides/kit-catalogue.md",
+      "",
+      10885
+     ],
+     [
+      12,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/kitlist.py",
+      "sed -n 40,158p source/kitfilm.py; sed -n 1,70p source/kitlist.py",
+      "",
+      4713
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/christmas-preach.md notes/christmas-preach-beats.md guides/acting-set.md",
+      "head -c 7000 notes/christmas-preach.md; echo; echo ======; head -60 notes/christ",
+      "",
+      14799
+     ],
+     [
+      15,
+      "other",
+      "shared:sounds.py",
+      "source/sounds.py source/film_plan.py",
+      "cd /home/user/Animation-; for w in fly buzz thump hit \"car engine\" brakes bang h",
+      "",
+      9182
+     ],
+     [
+      17,
+      "other",
+      "shared:kitfilm.py",
+      "notes/_template.md notes/keyboard-karen.md source/kitfilm.py source/wikifetch.py",
+      "The people of Gaza are suffering. Not enough supplies are getting in-",
+      "",
+      8051
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "sed -n '71,117p' /tmp/claude-limits/print-6823-16393.txt | cut -c1-420",
+      "",
+      6369
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py source/film_plan.py source/blocks_mocap.py source/movepla",
+      "front",
+      "",
+      6976
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "notes/known-fixes.md",
+      "wikimedia",
+      "",
+      842
+     ],
+     [
+      33,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/sizes.py source/places_street.py",
+      "walks|front_walk|'walk'",
+      "",
+      6956
+     ],
+     [
+      34,
+      "other",
+      "shared:places_outside.py",
+      "notes/keyboard-karen.md source/places_outside.py source/places_estate.py source/",
+      ",",
+      "",
+      3046
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "story/status.md",
+      "git commit -q -m \"Keyboard Karen: brief, list of what to build, beat sheet and r",
+      "",
+      1001
+     ],
+     [
+      37,
+      "other",
+      "shared:practice.py",
+      "notes/archive/first-strike-practice-job.md source/practice.py notes/next-jobs.md",
+      "git pull -q --no-edit origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; cat ",
+      "",
+      12008
+     ],
+     [
+      38,
+      "other",
+      "shared:rough.py",
+      "source/rough.py guides/archive notes/first-strike-pics story/first_strike-places",
+      "sed -n 1,60p source/rough.py | cut -c1-420; ls guides/archive notes/first-strike",
+      "",
+      6586
+     ],
+     [
+      42,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/keyboard_karen* story/keyboard* story/engine-proof-pl",
+      "python3 source/film_plan.py new keyboard_karen; ls source/keyboard_karen* story/",
+      "",
+      2040
+     ],
+     [
+      43,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 1,95p source/places.py | cut -c1-330",
+      "",
+      6205
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 1,75p source/blocks_uniforms.py | cut -c1-330",
+      "",
+      4498
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 290,460p source/blocks_uniforms.py | cut -c1-260 # all",
+      "",
+      8172
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/*.py source/people_",
+      "polo",
+      "",
+      6010
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_folk.py source/blocks_face.py source/block",
+      "^HAIR\\|def .*hair\\|'bun'\\|'crop'\\|'long'",
+      "",
+      7916
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n '71,100p' /tmp/claude-limits/print-8368-18145.txt; sed -n 60,175p source/",
+      "",
+      8953
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 160,290p source/blocks_uniforms.py | cut -c1-250 # all",
+      "",
+      8319
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_folk.py",
+      "sed -n 570,640p source/blocks_uniforms.py | cut -c1-250 # all sed -n 60,195p sou",
+      "",
+      13713
+     ],
+     [
+      51,
+      "other",
+      "shared:toys.py",
+      "source/blocks_*.py source/toys.py source/places_furniture.py source/setparts.py ",
+      "def .*\\(letter\\|text\\|word\\|glyph\\)",
+      "",
+      5309
+     ],
+     [
+      55,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_flat.py source/blocks_wear.py source/blocks_",
+      "def shape\\|def poly\\|def line\\|def stroke\\|def edge\\|^class ",
+      "",
+      3737
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_side.py source/blocks_folk.py source/blocks_",
+      "wrinkle\\|crease\\|age line\\|'lines'\\|bags\\|jowl\\|nasolabial",
+      "",
+      8389
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "python3 - <<'E' from PIL import Image im=Image.open('/tmp/kk/cast1.jpg');im.crop",
+      "",
+      3094
+     ],
+     [
+      62,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/people.py source/*.py notes/*.md guides/*.md",
+      "lines=",
+      "",
+      11155
+     ],
+     [
+      63,
+      "other",
+      "shared:people.py",
+      "source/people.py source/blocks_face.py source/blocks_*.py",
+      "MEASURES\\|FACE_WORDS\\|def _pushes\\|chin_long",
+      "",
+      4439
+     ],
+     [
+      66,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "own",
+      "",
+      3327
+     ],
+     [
+      67,
+      "other",
+      "shared:places_outside.py",
+      "source/places_outside.py source/places_estate.py source/places_*.py source/place",
+      "sed -n 1,120p source/places_outside.py | sed -n 1,50p | cut -c1-240; sed -n 150,",
+      "",
+      15031
+     ],
+     [
+      68,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places.py source/places_estate.py source/places_st",
+      "^def kind",
+      "",
+      5781
+     ],
+     [
+      69,
+      "other",
+      "shared:places_street.py",
+      "story/first_strike-places.txt source/places_street.py story/first_strike-plan.tx",
+      "^def \\|^@kind",
+      "",
+      5175
+     ],
+     [
+      70,
+      "other",
+      "shared:places_gaza.py",
+      "source/places_gaza.py source/places_parts.py source/places.py source/places_furn",
+      "s own metres)\n  gaza city: at X 0, depth D       the skyline behind the wall: sh",
+      "",
+      3325
+     ],
+     [
+      71,
+      "other",
+      "shared:places_gaza.py",
+      "source/places_gaza.py source/places_parts.py story/keyboard_karen-places.txt /ho",
+      "^def picture\\|^def draw\\|^def paint_with\\|^def main",
+      "",
+      2066
+     ],
+     [
+      72,
+      "other",
+      "shared:places.py",
+      "story/keyboard_karen-places.txt source/places.py",
+      "sed -i 's/camera: at .5 -.6/camera: at 0.5 -0.6/' story/keyboard_karen-places.tx",
+      "",
+      2879
+     ],
+     [
+      78,
+      "other",
+      "shared:places_gaza.py",
+      "source/places_gaza.py story/keyboard_karen-places.txt story/keyboard_karen-plan.",
+      "^FACES",
+      "",
+      2120
+     ],
+     [
+      79,
+      "other",
+      "shared:film_plan.py",
+      "story/keyboard_karen-plan.txt source/film_plan.py source/keyboard_karen.py",
+      "^FACES\\|^LOOK",
+      "",
+      2501
+     ],
+     [
+      82,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 582,800p source/blocks_face.py | cut -c1-250 # all",
+      "",
+      16516
+     ],
+     [
+      83,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "_kit(s, 'own')\\|_kit(s,'own')",
+      "",
+      7118
+     ],
+     [
+      84,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_side.py source/blocks_flat.py",
+      "for q, i in (\\[\\] if d.hair",
+      "",
+      5091
+     ],
+     [
+      87,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "def level\\|def camera\\|def state\\|def paint\\|def extra\\|def key\\|'extra'\\|EXTRA",
+      "",
+      4984
+     ],
+     [
+      88,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py",
+      "sed -n 1446,1462p source/film_plan.py | cut -c1-300; sed -n 1560,1650p source/fi",
+      "",
+      13659
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch -q origin claude",
+      "",
+      622
+     ],
+     [
+      90,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py source/places.py source/film_plan.py source/places_parts",
+      "^@kind\\|^def \\|^piece(\\|plan=True",
+      "",
+      5035
+     ],
+     [
+      91,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2; sed",
+      "",
+      5752
+     ],
+     [
+      92,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py",
+      "sed -n 330,499p source/places_street.py | cut -c1-240 # all",
+      "",
+      11136
+     ],
+     [
+      93,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "^class Fr",
+      "",
+      6179
+     ],
+     [
+      94,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py notes/keyboard-karen-beats.md",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg references/ke",
+      "",
+      28
+     ],
+     [
+      96,
+      "other",
+      "shared:places_parts.py",
+      "notes/keyboard-karen-beats.md source/places_parts.py source/places.py",
+      "cam_d\\|poly3",
+      "",
+      4454
+     ],
+     [
+      97,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py source/cat.py",
+      "sed -n 135,235p source/places_street.py | cut -c1-230; git fetch -q origin 2>/de",
+      "",
+      651
+     ],
+     [
+      99,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py",
+      "sed -n 140,235p source/places_street.py | cut -c1-230",
+      "",
+      5063
+     ],
+     [
+      101,
+      "other",
+      "shared:cat.py",
+      "source/cat.py source/places_furniture.py source/places.py source/setparts.py sou",
+      "_words\\b",
+      "",
+      6124
+     ],
+     [
+      102,
+      "other",
+      "shared:film_plan.py",
+      "guides/*.md source/film_plan.py story/*-plan.txt source/houseline.py source/rust",
+      "whip\\b\\|whip pan\\|whips round",
+      "",
+      5454
+     ],
+     [
+      106,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py",
+      "    def shot\\b\\|    def shot(",
+      "",
+      9471
+     ],
+     [
+      107,
+      "other",
+      "shared:places_parts.py",
+      "story/keyboard_karen-places.txt source/places_parts.py guides/kit-catalogue.md s",
+      "keyboard\\|places_gaza",
+      "",
+      8327
+     ],
+     [
+      109,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places_parts.py source/places_suburb.py source/places",
+      "big car",
+      "",
+      309
+     ],
+     [
+      112,
+      "other",
+      "shared:places_street.py",
+      "source/places_street.py source/places_suburb.py story/keyboard_karen-places.txt ",
+      "cat\\|karen\\|keyboard",
+      "",
+      1948
+     ],
+     [
+      113,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -i \"s/for r in s\\['rolls'\\] + s\\['changes'\\] + \\[s\\['turns'\\]\\] \\* bool(s.ge",
+      "",
+      1344
+     ],
+     [
+      114,
+      "other",
+      "shared:cat.py",
+      "notes/keyboard-karen-cat-job.md source/cat.py",
+      "^def ",
+      "",
+      7995
+     ],
+     [
+      117,
+      "other",
+      "shared:cat.py",
+      "source/cat.py source/first_strike.py source/film_plan.py source/blocks_flat.py",
+      "def draw_one",
+      "",
+      5757
+     ],
+     [
+      118,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py source/film_plan.py source/body.py",
+      "'accuse'\\|'point'\\|'raise'\\|'out'\\|'aside'\\|'hold'",
+      "",
+      2625
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "sed -n '71,103p' /tmp/claude-limits/print-11698-27401.txt | cut -c1-200; cat > /",
+      "",
+      3158
+     ],
+     [
+      120,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/film_plan.py",
+      "carry\\b\\|'carry'\\|raise\\b.*:\\|'raise'\\|out=\\|carry=",
+      "",
+      1955
+     ],
+     [
+      121,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/film_plan.py",
+      "'accuse'",
+      "",
+      8759
+     ],
+     [
+      122,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/data/../first_strike_air.py source/blocks_reporters.p",
+      "    def _framed",
+      "",
+      6228
+     ],
+     [
+      124,
+      "other",
+      "shared:karen_bits.py",
+      "source/karen_bits.py source/places_suburb.py story/keyboard_karen-places.txt sto",
+      "^B\\b\\|import.* as B$\\|as B ",
+      "",
+      268
+     ],
+     [
+      126,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py story/keyboard_karen-plan.txt",
+      "error\\|warn\\|late",
+      "",
+      2112
+     ],
+     [
+      128,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places_street.py source/places_suburb.py story/keyboa",
+      "green = a.get\\|for _ in range(0 if green",
+      "",
+      355
+     ],
+     [
+      130,
+      "other",
+      "shared:karen_bits.py",
+      "source/karen_bits.py story/keyboard_karen-plan.txt source/film_plan.py",
+      "^shot [678]",
+      "",
+      126
+     ],
+     [
+      134,
+      "other",
+      "shared:rough.py",
+      "guides/acting-set.md source/rough.py",
+      "pleading\\|sincere\\|weary\\|worn\\|earnest\\|grave\\|exhausted",
+      "",
+      5024
+     ],
+     [
+      135,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_acting.py source/blocks_speech.py source/feeli",
+      "'frown'\\|frown=",
+      "",
+      1019
+     ],
+     [
+      136,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py source/film_plan.py story/*-board.txt",
+      "punch(\\|\\.accents\\|speech_look\\|BS\\.\\(look\\|stress\\|brows\\)",
+      "",
+      4309
+     ],
+     [
+      137,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_speech.py",
+      "BS.kind\\|kind(mood\\|\\.kind(",
+      "",
+      2313
+     ],
+     [
+      138,
+      "other",
+      "shared:blocks_speech.py",
+      "story/*-plan.txt source/blocks_speech.py",
+      "pleading",
+      "",
+      1011
+     ],
+     [
+      139,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py story/keyboard_karen-plan.txt source/rough.py source/*.p",
+      "ACTING_SENT\\|Acting notes",
+      "",
+      2792
+     ],
+     [
+      140,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "^LOOK\\|^$",
+      "",
+      1356
+     ],
+     [
+      141,
+      "other",
+      "film notes",
+      "story/keyboard_karen-places.txt story/keyboard_karen-plan.txt story/keyboard_kar",
+      "s length, left\nfocus: her face, then the cat",
+      "",
+      655
+     ],
+     [
+      142,
+      "other",
+      "shared:christmas_preach.py",
+      "source/christmas_preach.py source/keyboard_karen.py source/rough.py",
+      "sed -n 36,46p source/christmas_preach.py | cut -c1-200; python3 - <<'E' p='sourc",
+      "",
+      569
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "notes/keyboard-karen.md guides/kit-catalogue.md guides/film-quality-rules.md",
+      "cat.py",
+      "",
+      4148
+     ],
+     [
+      144,
+      "other",
+      "shared:places_gaza.py",
+      "guides/kit-catalogue.md source/places_gaza.py story/keyboard_karen-places.txt so",
+      "python3 - <<'E' p='guides/kit-catalogue.md' t=open(p,encoding='utf-8').read() L=",
+      "",
+      1746
+     ],
+     [
+      145,
+      "other",
+      "other",
+      "",
+      "rough.py board",
+      "",
+      614
+     ],
+     [
+      146,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "def read_plan\\|def _rows\\|board.txt'",
+      "",
+      1304
+     ],
+     [
+      148,
+      "other",
+      "shared:rough.py",
+      "story/keyboard_karen-board.txt story/keyboard-karen-board.txt story/keyboard_kar",
+      "cannot\\|nothing wrong",
+      "",
+      74
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "",
+      "rough.py sent\\|Error",
+      "",
+      267
+     ],
+     [
+      154,
+      "other",
+      "shared:first_strike_sound.py",
+      "source/first_strike_sound.py source/catalogue.py source/data/*.wav",
+      "sed -n '/^def /p' source/first_strike_sound.py | head -20; python3 source/catalo",
+      "",
+      1823
+     ],
+     [
+      155,
+      "other",
+      "other",
+      "",
+      "rough.py sent\\|Error",
+      "",
+      78
+     ],
+     [
+      158,
+      "other",
+      "other",
+      "",
+      "biggest",
+      "",
+      1186
+     ],
+     [
+      160,
+      "other",
+      "shared:rough.py",
+      "story/keyboard_karen-plan.txt source/rough.py source/film_plan.py source/first_s",
+      "cannot\\|nothing wrong",
+      "",
+      4563
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "rough.py sent\\|Error",
+      "",
+      267
+     ],
+     [
+      163,
+      "other",
+      "shared:karen_sound.py",
+      "source/karen_sound.py source/keyboard_karen.py source/data/keyboard-karen-fx.wav",
+      "python3 - <<'E' def edit(p,reps): t=open(p,encoding='utf-8').read() for a,b in r",
+      "",
+      511
+     ],
+     [
+      164,
+      "other",
+      "shared:karen_bits.py",
+      "source/data/first-strike-fx.wav nsource/data/keyboard-karen-fx.wav source/data/k",
+      "first-strike-fx",
+      "",
+      269
+     ],
+     [
+      167,
+      "other",
+      "other",
+      "",
+      "ls /tmp/kk/s10/p*/ ; python3 - <<'E' from PIL import Image import glob fs=sorted",
+      "",
+      253
+     ],
+     [
+      170,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/kk/board.log | cut -c1-140; python3 - <<'E' import sys; sys.path.in",
+      "",
+      288
+     ],
+     [
+      171,
+      "other",
+      "shared:film_plan.py",
+      "story/keyboard_karen-plan.txt source/film_plan.py source/rough.py",
+      "cannot\\|nothing wrong",
+      "",
+      126
+     ],
+     [
+      172,
+      "other",
+      "other",
+      "",
+      "timeout 60 git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneli",
+      "",
+      346
+     ],
+     [
+      174,
+      "other",
+      "other",
+      "",
+      "rough.py sent\\|Error",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 2
   }
  ],
  "checks": {}
