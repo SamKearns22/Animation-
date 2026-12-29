@@ -38,7 +38,7 @@ JOINT = (.165, .235), (1.15, 1.04)                                              
 CHEST = .73                                                     # how wide the chest is beside the shoulders, sleeves and all: the arms hang OUTSIDE it (nine cartoon suits and a real one: .67 to .80; ours was .92 to 1.0, so the joint sat inside the chest)
 LEAN = (3.5, 6.)                                                # how far out each hanging upper arm leans, degrees: the two are never the same (references/shoulders: 2 to 7; ours was 11.5 on both)
 SET_BACK = .026                                                 # side on, the shoulder sits this far behind the middle of the chest: the sleeve covers the back half of the coat, not its front
-SIDE = dict(m=(.65, .73, .68), f=(.85, .86, .67))                # how deep a body is from the side beside how wide it is drawn from the front, at the chest, waist and hips (6,068 measured people, clothes allowed for: references/anatomy; ours were .77, .82, .81): one rule for every build, so front and side are the same person
+SIDE = dict(m=(.65, .73, .68), f=(.85, .86, .67), child=(.74, .82, .74))      # how deep a body is from the side beside how wide it is drawn from the front, at the chest, waist and hips (6,068 measured people, clothes allowed for: references/anatomy; ours were .77, .82, .81): one rule for every build, so front and side are the same person. A child under about 12 is rounder: 7,119 measured children
 AHEAD = .042                                                     # side on, how far a neck leans the head forward, metres (a real neck slopes from the collar to the ear; ours stood straight up: Sam's Y, 29 Dec)
 LINE = .0030                                                    # the pen, metres
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
@@ -619,8 +619,8 @@ def _side_trim(G, g):
             return min(1., max(r * 2 * w * float(np.interp(y, *_TRIM_Y(G, g))), least if y < .1 else 0.) / max((f + b) * deep, 1e-6))
         lk = .35 + .65 * s['limb']
         least = (2 * LEG_SIDE[0] * lk * s.get('thighs', 1.) * deep + .012) * k
-        c, w, h = (share(y, r) for y, r in zip((.33, .14, 0.), SIDE['m' if s['sex'] == 'm' else 'f']))
-        G[key] = (-.03, .03, .10, .18, .28, .39, .47), (h, h, h * .4 + w * .6, w, c, c, 1.)
+        c, w, h = (share(y, r) for y, r in zip((.33, .14, 0.), SIDE['child' if s['size'] < .88 else 'm' if s['sex'] == 'm' else 'f']))
+        G[key] = (-.03, .03, .10, .18, .28, .39, .46, .50), (h, h, h * .4 + w * .6, w, c, c, c + (1 - c) * .15, 1.)
     return G[key]
 
 
@@ -714,7 +714,8 @@ def _legs(S, G, sides):
             if not boot:
                 _hem(S, G, sd, m, path[-1], rr[-1])
         if G['side'] and sd == G['near'] and _high(G):
-            m = _close(m | _seat_side(S, G), .05 * k * S.px)
+            m = m | _seat_side(S, G)
+            m = m | _close(m, .26 * k * S.px) & S.disc(H + [0, .02 * k], .19 * k)      # the crease of the hip in one easy curve, whatever the stride
         S.shape(m, dk(s['legs'], f))
         if lap_:
             S.shape(_thigh(S, H, K, k, lk * th), dk(s['legs'], f))
