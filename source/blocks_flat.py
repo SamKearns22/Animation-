@@ -39,7 +39,6 @@ CHEST = .73                                                     # how wide the c
 LEAN = (3.5, 6.)                                                # how far out each hanging upper arm leans, degrees: the two are never the same (references/shoulders: 2 to 7; ours was 11.5 on both)
 SET_BACK = .026                                                 # side on, the shoulder sits this far behind the middle of the chest: the sleeve covers the back half of the coat, not its front
 SIDE = dict(m=(.65, .73, .68), f=(.85, .86, .67), child=(.74, .82, .74))      # how deep a body is from the side beside how wide it is drawn from the front, at the chest, waist and hips (6,068 measured people, clothes allowed for: references/anatomy; ours were .77, .82, .81): one rule for every build, so front and side are the same person. A child under about 12 is rounder: 7,119 measured children
-AHEAD = .042                                                     # side on, how far a neck leans the head forward, metres (a real neck slopes from the collar to the ear; ours stood straight up: Sam's Y, 29 Dec)
 LINE = .0030                                                    # the pen, metres
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
@@ -2054,12 +2053,6 @@ def _without(F):
     return _BARE[id(F)]
 
 
-def _ahead(G):
-    """Side on, how far the neck's lean carries the head forward (AHEAD). A child's less, and an old back leans already (stoop)."""
-    s = G['s']
-    return _on(G, B.COLLAR)[1] * G['face'] * AHEAD * G['k'] * (.7 if s['size'] < .88 else 1.) * (.4 if s.get('stoop') else 1.)
-
-
 def _head(S, G):
     """The traced head in one of its flat drawings. Returns lay(over): over=False the neck and the head, True only what hangs over the collar."""
     import blocks_face as BF
@@ -2088,8 +2081,6 @@ def _head(S, G):
     A2 = _on(G, B.COLLAR)
     neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
     A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
-    if G['side']:                                                    # the neck leans the head a little ahead of the shoulders
-        A = A + _ahead(G)
     G['A'] = A
     shake = float(J['F'].get('shake', 0.)) * (1 if abs(wrap(yaw)) < 45 else -1) if facing else 0.      # a head shake: Draw's `shake`, + to the right of the picture
     if HEADS is not None:
