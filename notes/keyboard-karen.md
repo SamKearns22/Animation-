@@ -2,14 +2,13 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 11 (no movement before the board is seen), 74 (acting notes, sent with the board), 100, 104 (clothes looked at beside the press photos 29 Dec: right)
-- **Done (29 Dec, chat 1):** both people, the desert outside Gaza, the American road, the big car front and back, the whip round, the dead cat in her fist with flies, the live cat, the BLAM. All 8 shots draw from the plan (`film_plan.py faults`: nothing wrong). The cat came from its own chat and is merged
-- **Next:** on Sam's Y, the animatic (stand-in voices if his takes are not in), with the three sounds: flies, engine, one comic thud on the BLAM (none in the store fits flies or engine: make them, `source/first_strike_sound.py` is the nearest)
-- **Needs Sam:** Y to the board; his Hook Text; his takes; the rest of the script. His Y on the cat is asked in the cat's own chat
-- **Read:** job-packs "Build"
-- **Lost / Added:** Added: she stands closer to him than at first (74 cm), so both faces are bigger; the picture pulls back from her as the cat comes up; no number plate on the car's front, a blank one behind
+- **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
+- **Done (29 Dec, chat 1):** the first animatic, all 8 shots, 21.5 s as he sees it (1.2x): `animations/keyboard-karen-vertical.mp4`, made on his "Just animatic for now". Subtitles, flies, engine and thud in; no voices, no Hook Text. The closer look was used on it (its finds are below)
+- **Next:** his notes on the animatic: a fresh chat, Opus, medium. Then his takes in (`takes` in the plan), then the rest of the script (Opus, high: new shots)
+- **Needs Sam:** notes on the animatic; his takes; his Hook Text; the rest of the script. His Y on the cat is asked in the cat's own chat
+- **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
 - **Open rule requests:** none
-- **Shared kit changed here:** a pleading face no longer scowls on a stressed word (`blocks_speech.POPS plea`; also touches story/patriots-2-new-plan.txt if it is drawn again); a bun on the crown turns with the head (`blocks_face`, `blocks_folk`); street kit has `ground suburb`; plans have `camera turns`; arms have `dangle`
+- **Shared kit changed here:** a slowed walk or run is truly slower (`blocks_moves.slower`; it was sped up, then stood still: films drawn again would walk a little differently); a plea of any strength never scowls on a stressed word (`blocks_speech.kind`); a ground says `ground=True`, a piece standing on another says `on NAME` (`cover.py`, `places.py`); crown bun turns with the head; `ground suburb`; `camera turns`; `dangle` arm
 - **News check (29 Dec):** line 1 is still true: UN, 22 Dec: the new Israeli government has not eased the blockade on aid; OCHA, 14 Dec: "initial indications" that supplies may rise. Sudan and Yemen both still at war. Look again before he posts
 - **For Claude:** story and code files are `keyboard_karen`, except the board rows `story/keyboard-karen-board.txt`; notes and references `keyboard-karen`. The film's own bits: `source/karen_bits.py`. The car is our own drawing, no badge or name. His face must look like no real Gaza journalist: the press photos are for vest and helmet only. Branches with other films' work, not merged here (each its own film's job): claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5 (a log), claude/dumbsday-v2-final
 

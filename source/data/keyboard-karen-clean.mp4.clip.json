@@ -106,29 +106,12 @@
   25.25,
   25.5
  ],
- "faults": [
-  "0.00 s (shot 1): the ruins (214.50 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (28 of 103 frames checked, up to 158975 px)",
-  "0.00 s (shot 1): the minaret (210.00 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (25 of 103 frames checked, up to 12858 px)",
-  "0.00 s (shot 1): J body (5.48 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (47 of 103 frames checked, up to 538074 px)",
-  "0.00 s (shot 1): J legs (5.36 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (40 of 103 frames checked, up to 118394 px)",
-  "0.00 s (shot 1): J head (5.50 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (47 of 103 frames checked, up to 121993 px)",
-  "0.00 s (shot 1): J armL (5.34 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (47 of 103 frames checked, up to 13961 px)",
-  "0.00 s (shot 1): J armR (5.37 m away) is drawn over the land (900.00 m, nearer): passes through it on screen (47 of 103 frames checked, up to 10983 px)",
-  "6.25 s (shot 2): K body (3.93 m away) is drawn over the land (900.60 m, nearer): passes through it on screen (32 of 103 frames checked, up to 336380 px)",
-  "6.25 s (shot 2): K legs (3.93 m away) is drawn over the land (900.60 m, nearer): passes through it on screen (29 of 103 frames checked, up to 168446 px)",
-  "6.25 s (shot 2): K head (3.95 m away) is drawn over the land (900.60 m, nearer): passes through it on screen (32 of 103 frames checked, up to 53428 px)",
-  "6.25 s (shot 2): K armL (3.88 m away) is drawn over the land (900.60 m, nearer): passes through it on screen (32 of 103 frames checked, up to 25884 px)",
-  "6.25 s (shot 2): K armR (3.90 m away) is drawn over the land (900.60 m, nearer): passes through it on screen (32 of 103 frames checked, up to 43631 px)",
-  "16.00 s (shot 6): tree 1 (11.60 m away) is drawn over homes on the right (85.00 m, nearer): passes through it on screen (29 of 103 frames checked, up to 8199 px)",
-  "16.00 s (shot 6): tree 2 (19.60 m away) is drawn over homes on the left (85.00 m, nearer): passes through it on screen (29 of 103 frames checked, up to 11756 px)",
-  "19.00 s (shot 6): tree 4 (-25.40 m away) is drawn over homes on the right (87.16 m, nearer): passes through it on screen (9 of 103 frames checked, up to 6900 px)",
-  "19.25 s (shot 7): tree 3 (-16.40 m away) is drawn over homes on the left (85.00 m, nearer): passes through it on screen (8 of 103 frames checked, up to 10116 px)"
- ],
+ "faults": [],
  "untested": [],
  "world": [
   "THROUGH: RAN on 64 frames of 103",
   "SEEN: RAN on 64 frames of 103",
   "OWN: RAN on 64 frames of 103"
  ],
- "sha1": "aa6586ffb186d716b647312b493f3be36d9412a9"
+ "sha1": "3b2ff4b9163169eb9d95b70497eb0649dd3891bc"
 }
