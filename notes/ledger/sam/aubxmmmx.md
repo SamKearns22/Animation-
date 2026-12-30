@@ -95,3 +95,6 @@ Please make her point the cat towards him on 'Jerk' and have him raise his eyebr
 ### 2026-12-30T20:26:54
 Shadow flicker occurred throughout the video around the faces mostly
 
+### 2026-12-30T20:49:37
+Well the film is already posted so I wouldn't worry. But please be aware that the shadow flicker could come back.
+
