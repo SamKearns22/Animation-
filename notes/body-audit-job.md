@@ -9,7 +9,7 @@
 - **BUILT 29 Dec, all but 6 and 7, on the branch `claude/magical-galileo-4lu9bl` only.** Before and after sent: animations/body-mended.jpg.
 - **SWITCH-ON MOVED FORWARD (Sam, 29 Dec): "once the latest film's animatic is wrapped up I want all these body changes applied to it."** The film's main chat does it when he passes the animatic, before its final: `git fetch origin claude/magical-galileo-4lu9bl && git merge FETCH_HEAD`, one sheet of every shot, push. Written in notes/keyboard-karen.md. All 13 shots tried with it: nothing clashes.
 - **Turned a little (Sam, 29 Dec): "tell me that those are the same faces and body dimensions, just turned" (they were not), then "It's also the shape of the skull that seems slightly off". MENDED, his word: "The fixes look very good."** Picture sent: animations/turned-same-person.jpg. How it works now, below.
-- **NOW: the children.** Sam, 29 Dec: "Our children look...not good", "Our people look like people, our children look like Christmas elves".
+- **The children: a chat of its own, notes/children-job.md.** Sam, 29 Dec: "Our children look...not good", "Our people look like people, our children look like Christmas elves".
 - **Measure again:** `python3 notes/learn/body-kit/bodyaudit.py` (its first lines say how; half a minute).
 - Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (never to be merged: notes/body-kit.md), claude/patriots-2-new-chat5 (a log).
 
@@ -65,3 +65,6 @@ Before, every part had its own turn, set by eye: head 27 degrees, feet 38, trunk
 | ear, sunglasses' near arm | out where the ear truly stands | `EAR_IN`, `_shades` |
 | neck | round: as wide turned as from the front | `NECK_FAR`, `Draw.__init__` |
 Looked at: 23 builds, J, K, H, May, Blair, Farage, Badenoch, Kemi, Burnham, Harry, Thor, Steve, a bald man, a balaclava; arms folded, on hips, raised, pointing; suit, robe, dress; and every shot of Keyboard Karen.
+
+Sam's other words on it, 29 Dec: "I believe the other chat is fixing the ear and sunglasses for everyone." (it did: the ear drawn whole, the sunglasses turning; this job then moved both out to where the ear truly stands). "I just feel like something is still off." (he was right: the table above.)
+**FINISHED 30 Dec** but for the switch-on, which is Keyboard Karen's main chat's.
