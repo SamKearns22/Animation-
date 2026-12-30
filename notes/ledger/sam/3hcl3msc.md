@@ -12,3 +12,6 @@ Oh. I clicked through and it just posts it to my feed a second time.
 ### 2026-12-30T17:46:21
 God, what a pointless button. Why is Facebook so confusing and shit now?
 
+### 2026-12-30T18:04:50
+What's bad/average/good/great for retention rates
+
