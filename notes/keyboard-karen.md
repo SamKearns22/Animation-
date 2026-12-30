@@ -66,7 +66,7 @@ Shot board sent: 29 Dec (all 8 shots; notes/phone/keyboard_karen)
 | 23 | The camera 180s | yes: whips round, 180 degrees |
 | 24 | The front of a Range Rover rapidly approaching from the cat's perspective | yes: no badge or logo on the car, our own drawing |
 | 25 | It hits. A Batman BLAM | yes: BLAM on "stop" (Sam, 29 Dec) |
-| 26 | K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!" | yes; no voice yet |
+| 26 | K, over this scene: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you won't even mention it!" (his new ending, 30 Dec; was "and you did nothing to help!") | yes; no voice yet |
 | 27 | "This film is not yet complete. Please begin with what you have." (more script to come from Sam) | came 29 Dec: rows 28 to 39 |
 | 28 | Line 1 now ends "getting in-" (the dash implies interruption) | yes |
 | 29 | Line 2 is now "Yeah? What about Sudan?" | yes |
@@ -124,6 +124,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 16 | 4 | corner 12.6 s, picked to compare (3, 4, 9, 11 and 12; his picture: references/keyboard-karen/sam/arm-over-vest-29dec.jpg) | "Inner right arm eating into press jacket?" (typed in chat 4) | new | MISTAKE: the far sleeve was laid over the body only inside a circle, so the order flipped in one step (`blocks_flat._person`); `_far_edge` from the body audit's branch: one curve | fixed in the joined animatic |
 | 17 | all | - | "Combine it with the rough cut of the initial section" | new | choice | done: all 13 shots drawn as one film |
 | 18 | 12 | corner 42.0 s, picked to compare (all shots) | "Apply the body changes" (30 Dec) | new | choice: the mended bodies on; found while looking, mended in the tools: a nub of neck past the jaw below the ear on everyone turned (`blocks_face._neck_up`), a scrap of hair under the press helmet | in the fourth animatic |
+| 19 | 8 | corner 24.5 s, picked to compare (no time given) | "Change dialogue to 'and you won't even mention it!'" (30 Dec) | new | choice: taken as the end of line 7, in place of "and you did nothing to help!" (the only line with "and you") | in the fifth animatic |
+| 20 | 4 | corner 12.8 s, picked to compare | "Give 'Well-' an extra second of screen time" (30 Dec) | new | choice: the word itself drawn out, .45 to 1.45 s, his eyes going off and back; when his take is in, keep the shot 1.9 s long however short the take is | in the fifth animatic |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 

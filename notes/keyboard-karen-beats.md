@@ -28,7 +28,7 @@ Line 6, Karen: "What about this dead cat?"
 - Wants: to blame him. Feels: triumphant outrage. Notice: the cat, big Xs for eyes, tongue slightly out, flies. Laugh: "dead cat". Move: it comes up from below the picture at arm's length on "this", swings from her fist and settles; her other arm drops.
 
 **Shot 6: an American suburban road, broad daylight** (line 7 begins, over the picture)
-Line 7, Karen's voice: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you did nothing to help!"
+Line 7, Karen's voice: "This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you won't even mention it!" (Sam's new ending, 30 Dec)
 - The cat (black and white, the same one, alive) runs in from the side, stops in the middle, turns its head to us. Feels: alarm. Notice: it is the same cat. Laugh: none yet. Move: the run, the stop, the ears back.
 
 **Shot 7: the camera whips round 180 degrees** (over the picture)
