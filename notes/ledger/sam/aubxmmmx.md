@@ -78,3 +78,6 @@ Do an audit on our mouth movements in general and in this film. Her mouth stays 
 ### 2026-12-30T14:24:52
 Change to 'Pantheon of human suffering' and have him put his hand before him as if he is acknowledging her stupid point. Change to 'You're just a hypocrite, like all the other wokes!'
 
+### 2026-12-30T16:12:00
+Post dialogue of film here for me
+
