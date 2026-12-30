@@ -66,5 +66,5 @@ Before, every part had its own turn, set by eye: head 27 degrees, feet 38, trunk
 | neck | round: as wide turned as from the front | `NECK_FAR`, `Draw.__init__` |
 Looked at: 23 builds, J, K, H, May, Blair, Farage, Badenoch, Kemi, Burnham, Harry, Thor, Steve, a bald man, a balaclava; arms folded, on hips, raised, pointing; suit, robe, dress; and every shot of Keyboard Karen.
 
-Sam's other words on it, 29 Dec: "I believe the other chat is fixing the ear and sunglasses for everyone." (it did: the ear drawn whole, the sunglasses turning; this job then moved both out to where the ear truly stands). "I just feel like something is still off." (he was right: the table above.)
+Sam's other words on it, 29 Dec: "I believe the other chat is fixing the ear and sunglasses for everyone." (it did: the ear drawn whole, the sunglasses turning; this job then moved both out to where the ear truly stands). "I still think something is off with our 3/4 builds." "I just feel like something is still off." (he was right: the table above.)
 **FINISHED 30 Dec** but for the switch-on, which is Keyboard Karen's main chat's.
