@@ -7,82 +7,84 @@
    "chat": "5ee9089d",
    "stage": "auto",
    "round": null,
-   "notes": 3,
+   "notes": 6,
    "repeats": [],
    "model": "opus",
-   "cost": 3.0,
+   "cost": 5.26,
    "src": "estimate",
    "sid": "session_01GznaAUnzZ9WQZfFVoHi68k",
    "effort": "xhigh",
-   "steps": 87,
-   "hist_k": 279,
+   "steps": 154,
+   "hist_k": 310,
    "kinds": {
-    "tool search": 26.1,
-    "whole-file .py read": 2.6,
-    "page.py": 0.2,
-    "renders": 2.2,
-    "pictures": 8.5,
-    "reading kit code": 0.3,
-    "small shell commands (listing, moving, copying)": 1.0,
-    "app tools (chats, files sent)": 3.1,
-    "reading notes": 0.6,
+    "tool search": 24.8,
+    "whole-file .py read": 1.5,
+    "page.py": 0.1,
+    "renders": 2.5,
+    "pictures": 9.9,
+    "reading kit code": 0.2,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "app tools (chats, files sent)": 3.0,
+    "reading notes": 0.3,
     "reading files outside the project (scratch, logs)": 0.2,
-    "running checks and tools": 0.4,
-    "Claude's words (thinking and writing)": 35.4,
-    "start-up reading": 18.5,
-    "messages and reminders": 0.9
+    "running checks and tools": 0.2,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 36.2,
+    "start-up reading": 18.8,
+    "messages and reminders": 1.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 76,
+    "tool search": 142,
     "whole-file .py read": 8,
     "page.py": 1,
     "routine": 0,
-    "renders": 6,
-    "pictures": 39,
-    "other": 24
+    "renders": 13,
+    "pictures": 72,
+    "other": 44
    },
    "split": {
-    "usd": 10.9723,
-    "total": 10.9723,
+    "usd": 19.2644,
+    "total": 19.2644,
     "floor_k": 49,
     "blocks": {
-     "new writes": 36.3,
-     "Claude's words": 24.7,
-     "start-up floor": 20.0,
-     "carried history": 19.0
+     "new writes": 33.2,
+     "Claude's words": 24.8,
+     "carried history": 21.2,
+     "start-up floor": 20.7
     },
     "origins": {
-     "Claude's words": 38.3,
-     "result: tool search": 23.7,
-     "start-up floor": 20.0,
-     "result: pictures": 10.7,
-     "result: other": 4.3,
-     "messages and reminders": 1.0,
-     "result: renders": 0.8,
-     "result: whole-file .py read": 0.7,
-     "result: page.py": 0.4
+     "Claude's words": 39.9,
+     "start-up floor": 20.7,
+     "result: tool search": 20.4,
+     "result: pictures": 12.7,
+     "result: other": 3.3,
+     "messages and reminders": 1.3,
+     "result: renders": 1.0,
+     "result: whole-file .py read": 0.4,
+     "result: page.py": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 20.0,
-     "thinking": 14.9,
-     "writing code": 14.5,
-     "looking at pictures": 10.7,
-     "reading kit code": 9.5,
-     "reading notes": 7.5,
-     "commands": 4.2,
-     "writing notes": 3.5,
-     "app tools (chats, files sent)": 2.9,
-     "reading guides": 2.8,
-     "small shell commands (listing, moving, copying)": 2.2,
-     "running checks and tools": 1.8,
+     "start-up reading (rules, tools, first files)": 20.7,
+     "thinking": 17.3,
+     "writing code": 14.1,
+     "looking at pictures": 12.7,
+     "reading kit code": 7.6,
+     "reading notes": 5.9,
+     "commands": 4.1,
+     "running checks and tools": 3.1,
+     "writing notes": 3.1,
+     "app tools (chats, files sent)": 2.3,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "reading guides": 1.7,
      "renders": 1.4,
-     "messages to Sam": 1.2,
-     "reading chat records": 1.1,
-     "the app's notices and reminders": 0.7,
-     "start-up and handover tools": 0.4,
-     "reading files outside the project (scratch, logs)": 0.4,
-     "our hooks (start-up, checks after each step)": 0.2,
+     "messages to Sam": 1.1,
+     "the app's notices and reminders": 0.9,
+     "reading chat records": 0.8,
+     "start-up and handover tools": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "reading files outside the project (scratch, logs)": 0.3,
+     "helper and chat prompts": 0.2,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -238,7 +240,7 @@
       0.0019
      ]
     ],
-    "base_pct": 7.8
+    "base_pct": 7.9
    },
    "search": {
     "show": 0,
@@ -246,22 +248,26 @@
      "no show": 0
     },
     "other": {
-     "guides": 6,
-     "film notes": 12,
-     "shared:blocks_flat.py": 17,
-     "shared:blocks_shapes.py": 2,
+     "guides": 8,
+     "film notes": 18,
+     "shared:blocks_flat.py": 22,
+     "shared:blocks_shapes.py": 4,
      "shared:blocks_body.py": 2,
-     "shared:blocks_people.py": 3,
-     "other": 17,
+     "shared:blocks_people.py": 6,
+     "other": 32,
      "shared:blocks_side.py": 2,
      "shared:blocks_hegseth.py": 1,
-     "shared:blocks_poses.py": 3,
-     "shared:kittests.py": 4,
+     "shared:blocks_poses.py": 4,
+     "shared:kittests.py": 6,
      "shared:blocks_moves.py": 2,
      "shared:limits.py": 1,
      "shared:blocks_seats.py": 2,
      "shared:handover.py": 1,
-     "shared:blocks_face.py": 1
+     "shared:blocks_face.py": 23,
+     "shared:blocks_uniforms.py": 2,
+     "shared:blocks_beard.py": 1,
+     "shared:sheet.py": 2,
+     "shared:blocks_folk.py": 3
     },
     "ticked": 0,
     "edited film code": false,
@@ -949,10 +955,604 @@
       "M=\" Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: http",
       "",
       713
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/magical-galileo-4lu9bl; git status -sb | head -5; git",
+      "",
+      794
+     ],
+     [
+      155,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_uniforms.py source/blocks_flat.py",
+      "INWARD\\|^SHOULDERS\\|^HIPS\\|^NARROW",
+      "",
+      999
+     ],
+     [
+      156,
+      "other",
+      "guides",
+      "notes/*.md guides/*.md notes/archive",
+      "turned in\\|Turned in\\|3/4\\|three-quarter",
+      "",
+      8086
+     ],
+     [
+      158,
+      "other",
+      "film notes",
+      "notes/turned-in-job.md",
+      "sed -n 14,75p notes/turned-in-job.md | cut -c1-1500 # all",
+      "",
+      4506
+     ],
+     [
+      159,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "INWARD\\|^SHOULDERS\\|^HIPS\\|^NARROW",
+      "",
+      8670
+     ],
+     [
+      161,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_uniforms.py source/blocks_flat.py notes/ledg",
+      "timeout 60 git fetch -q origin claude/create-claude-md-oe8z4g; git log --format=",
+      "",
+      8885
+     ],
+     [
+      162,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 118,200p source/blocks_flat.py | cut -c1-250 # all",
+      "",
+      5525
+     ],
+     [
+      163,
+      "other",
+      "other",
+      "/notes/learn/body-kit",
+      "rm -rf /tmp/bk/main; git worktree add -q --detach /tmp/bk/main FETCH_HEAD && cat",
+      "",
+      15
+     ],
+     [
+      165,
+      "other",
+      "other",
+      "/notes/learn/body-kit",
+      "cat > /tmp/bk/turnm.py <<'E' import sys; sys.argv=[sys.argv[0]]+sys.argv[1:]; RO",
+      "",
+      1305
+     ],
+     [
+      166,
+      "other",
+      "other",
+      "",
+      "STYLE\\|Warn\\|print",
+      "",
+      2212
+     ],
+     [
+      169,
+      "other",
+      "shared:blocks_face.py",
+      "source/*.py source/blocks_face.py",
+      "NARROW\\|ACROSS\\|INWARD\\|SHOULDERS\\|\\bHIPS\\b\\|_past_cheek\\|HANGS",
+      "",
+      5998
+     ],
+     [
+      170,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "something is still off",
+      "",
+      1369
+     ],
+     [
+      173,
+      "other",
+      "shared:blocks_face.py",
+      "notes/keyboard-karen.md source/blocks_face.py source/blocks_body.py",
+      "neck\\|over the vest\\|spill",
+      "",
+      6174
+     ],
+     [
+      174,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py source/blocks_flat.py",
+      "^UU\\|^AA",
+      "",
+      467
+     ],
+     [
+      175,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /notes/learn/body-kit",
+      "sed -n 764,772p source/blocks_flat.py | cut -c1-300; sed -n 2116,2128p source/bl",
+      "",
+      1405
+     ],
+     [
+      177,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/cy=G\\['A'\\]\\[1\\]+cy/cy=FL._on(G,B.COLLAR)[0][1]+.13+cy/\" /tmp/bk/heads",
+      "",
+      31
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "",
+      "PW=300 PH=640 python3 /tmp/bk/poses.py /tmp/bk/aud/tn.png 9 J:turn:stand K:turn:",
+      "",
+      31
+     ],
+     [
+      180,
+      "other",
+      "film notes",
+      "notes/learn/body-kit/bodyaudit.py notes/body-audit-job.md",
+      "Seen, not mine",
+      "",
+      351
+     ],
+     [
+      184,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "EARL\\b\\|EARR\\b",
+      "",
+      2022
+     ],
+     [
+      185,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 736,762p source/blocks_face.py | cut -c1-420; echo ...; sed -n 783,798p s",
+      "",
+      3911
+     ],
+     [
+      186,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py /notes/learn/body-kit",
+      "python3 - <<'E' def ed(p,*prs): s=open(p).read() for a,b in prs: assert s.count(",
+      "",
+      60
+     ],
+     [
+      187,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py /notes/learn/body-kit",
+      "squeezed up to the edge\\|black slab",
+      "",
+      5677
+     ],
+     [
+      188,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_poses.py source/blocks_face.py",
+      "def _ballistic",
+      "",
+      6376
+     ],
+     [
+      189,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "),\n)\nE\ngit diff --stat; ls /tmp/bk/*.py; cat /tmp/bk/turnm.py | cut -c1-260 | he",
+      "",
+      5114
+     ],
+     [
+      190,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "def _measured",
+      "",
+      5547
+     ],
+     [
+      191,
+      "other",
+      "other",
+      "/notes/learn/body-kit",
+      "__main__",
+      "",
+      31
+     ],
+     [
+      193,
+      "other",
+      "shared:blocks_flat.py",
+      "notes/turned-in-job.md source/blocks_flat.py source/blocks_poses.py source/film_",
+      "true turn\\|really turn\\|solid\\|3D\\|slid\\|rotat",
+      "",
+      8969
+     ],
+     [
+      194,
+      "other",
+      "other",
+      "/notes/learn/body-kit",
+      "sed -i 's/^t=.*;W,H,K/&/; s/W,H,K=430,560,1.45/W,H,K=470,540,1.45/' /tmp/bk/skul",
+      "",
+      2232
+     ],
+     [
+      195,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "It's also the shape of the skull that seems slightly off",
+      "",
+      904
+     ],
+     [
+      197,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_side.py /home/user/Animation-/source/blocks_",
+      "def tail\\|d.tail\\|self.tail",
+      "",
+      1075
+     ],
+     [
+      200,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py /notes/learn/body-kit",
+      "python3 - <<'E' p='source/blocks_face.py'; s=open(p).read() a=\"self.N[on] = i; m",
+      "",
+      19
+     ],
+     [
+      203,
+      "other",
+      "shared:blocks_poses.py",
+      "/notes/learn/body-kit source/blocks_poses.py source/blocks_uniforms.py",
+      "def spots",
+      "",
+      4065
+     ],
+     [
+      207,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_face.py source/blocks_body.py source/blo",
+      "blocks_face as BF\\|import blocks_face",
+      "",
+      281
+     ],
+     [
+      208,
+      "other",
+      "film notes",
+      "notes/keyboard-karen.md",
+      "timeout 60 git fetch -q origin claude/create-claude-md-oe8z4g; git log --format=",
+      "",
+      2888
+     ],
+     [
+      212,
+      "other",
+      "film notes",
+      "story/*-cast.txt",
+      "python3 - <<'E' 2>&1 | grep -v STYLE | tail -8 import sys; sys.path[:0]=['source",
+      "",
+      253
+     ],
+     [
+      213,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/body-audit-job.md",
+      "ls source/kittests.py && (timeout 110 python3 source/kittests.py 2>&1 | grep -v ",
+      "",
+      8802
+     ],
+     [
+      214,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/'brexit-is-done')/'brexit-is-done','christmas_preach')/\" /tmp/bk/heads",
+      "",
+      12
+     ],
+     [
+      216,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "for a_, b_ in ((HAIR, SKIN)",
+      "",
+      3274
+     ],
+     [
+      217,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "(not self.F.knit)     #",
+      "",
+      1
+     ],
+     [
+      220,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "def run",
+      "",
+      2818
+     ],
+     [
+      224,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/*.py /home/user/Animation-/story/first_strike-cast.",
+      "_neck_w(",
+      "",
+      2269
+     ],
+     [
+      225,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1056,1072p source/blocks_flat.py | cut -c1-300; echo; sed -n 1096,1106p s",
+      "",
+      4031
+     ],
+     [
+      226,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git worktree list",
+      "",
+      202
+     ],
+     [
+      231,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py notes/learn/body-kit/bodyaudit.py",
+      "sed -i 's/np.isin(self.N, (SKIN, EARL, EARR) if self._locks() else (SKIN,)).asty",
+      "",
+      47
+     ],
+     [
+      236,
+      "other",
+      "shared:blocks_beard.py",
+      "notes/learn/body-kit source/blocks_beard.py",
+      "def front_shape",
+      "",
+      3927
+     ],
+     [
+      237,
+      "other",
+      "shared:blocks_people.py",
+      "story/keyboard_karen-cast.txt story/christmas_preach-cast.txt source/blocks_peop",
+      "ring\\|stud\\|earring",
+      "",
+      293
+     ],
+     [
+      240,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "42\\|48\\|K 5\\|K 6\\|K 7",
+      "",
+      555
+     ],
+     [
+      241,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py 2>&1 | grep -v STYLE | tail -2 | cut -c1-120",
+      "",
+      149
+     ],
+     [
+      245,
+      "other",
+      "other",
+      "",
+      "timeout 60 git fetch -q origin claude/create-claude-md-oe8z4g; git diff --stat H",
+      "",
+      492
+     ],
+     [
+      248,
+      "other",
+      "shared:blocks_shapes.py",
+      "notes/learn/body-kit source/blocks_shapes.py source/blocks_people.py source/bloc",
+      "boy_5\\|girl_11\\|boy_8\\|'child\\|child",
+      "",
+      5606
+     ],
+     [
+      249,
+      "other",
+      "other",
+      "/notes/learn/body-kit notes/learn/body-kit",
+      "\nimport sys; sys.path[:0]=['source','notes/learn/body-kit']\nimport blocks_body a",
+      "",
+      310
+     ],
+     [
+      250,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "python3 - <<'E' p='source/blocks_face.py'; s=open(p).read(); a=\"if self._locks()",
+      "",
+      19
+     ],
+     [
+      252,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py story/keyboard_karen-plan.txt",
+      "^UU\\|^AA",
+      "",
+      4695
+     ],
+     [
+      259,
+      "other",
+      "shared:blocks_shapes.py",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-1",
+      "python3 -I - <<'E' import json,glob d=json.load(open(sorted(glob.glob('/root/.cl",
+      "",
+      7967
+     ],
+     [
+      260,
+      "other",
+      "shared:blocks_people.py",
+      "source/*.py source/invent*.py source/blocks_people.py source/peoplefile.py",
+      "HEADS\\b",
+      "",
+      4943
+     ],
+     [
+      261,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "import.* as FO",
+      "",
+      4539
+     ],
+     [
+      262,
+      "other",
+      "other",
+      "source/*.py",
+      "invented-boy\\|invented_boy",
+      "",
+      4295
+     ],
+     [
+      264,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py",
+      "def head",
+      "",
+      4325
+     ],
+     [
+      265,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/bk/fm.py <<'E' import sys; sys.path[:0]=['source'] import numpy as np",
+      "",
+      618
+     ],
+     [
+      266,
+      "other",
+      "shared:blocks_folk.py",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-1",
+      "sed -i \"s/e=P\\['eyes'\\]\\[-1\\]/e=P['eyes']['l'] if isinstance(P['eyes'],dict) and",
+      "",
+      9326
+     ],
+     [
+      267,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/blocks_face.py",
+      "^def load",
+      "",
+      10618
+     ],
+     [
+      269,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md source/handover*.py .claude/hooks",
+      "^$\\|http",
+      "",
+      7298
+     ],
+     [
+      273,
+      "other",
+      "film notes",
+      "notes/body-audit-job.md notes/logs/handover-end.log /home/user/Animation-/notes/",
+      "python3 - <<'E' p='notes/body-audit-job.md'; s=open(p).read() s=s.replace('\"I ju",
+      "",
+      1202
+     ],
+     [
+      276,
+      "other",
+      "film notes",
+      "notes/keyboard-karen.md",
+      "AS SOON AS SAM PASSES THE ANIMATIC",
+      "",
+      65
+     ],
+     [
+      277,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "timeout 200 python3 source/sheet.py keyboard_karen 16 18 21 44.5 45.5 46.5 47.5 ",
+      "",
+      165
+     ],
+     [
+      279,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; if [ -n \"$(git status --short)\" ]; then git add -A",
+      "",
+      71
      ]
     ]
    },
-   "notes_auto": 3
+   "notes_auto": 6
   }
  ],
  "checks": {}
