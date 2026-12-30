@@ -542,3 +542,13 @@ Older political one, for scale: ministryofwit (opened June 2024) 15.1K.
 Reading (Claude, 30 Dec): fifth of twelve, but slower than four that opened later or took off later. The two that took off are about everyday life
 (bin night, a GP appointment, a bus driver), not politicians, and post several a day: the same thing Coplifting showed (20 Dec, above). They also
 lean on recurring characters; Sam has ruled a planned series out (19 Dec), so the usable part is the everyday setting.
+
+**Correction (Sam, 30 Dec, on the comparison above):** the two big accounts are "the same joke over and over"; "I'm aiming for developed skits, not just
+one note repeated jokes. That naturally makes my journey harder as the jokes require a bit more attention"; "I am always adapting my content based on
+what is happening in the world, too". So pure.raging and thestateofitshow are NOT like-for-like, and their speed is no yardstick for this channel.
+Never advise simpler or repeated jokes, or a change of the kind of film, on the strength of them. An everyday setting is one way in, not a rule:
+First Strike had none. What stays true: the weak films lose people before the idea arrives (King 6.8 s watched, joke at about 11 s; Keyboard Karen
+8.4 s), so the thing to work on is the opening, not the depth. Holding people is not enough by itself: Dumbsday (21.8 s), First Strike (18.1 s)
+and Patriot Christmas (16.6 s) held them and still had under 1,400 TikTok views each at the last count.
+Yardstick offered to Sam instead of 3,000 followers (his answer not given yet): to the end of March, about one film a month past 100K on any app
+(December had two), and most films held 16 s or more on average on TikTok.
