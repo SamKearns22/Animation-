@@ -36580,6 +36580,298 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-30",
+   "chat": "d291fe39",
+   "stage": "auto",
+   "round": null,
+   "notes": 2,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.69,
+   "src": "estimate",
+   "sid": "session_01GznaASfaWZ2Tsf8PL1dBcq",
+   "effort": "xhigh",
+   "steps": 19,
+   "hist_k": 201,
+   "kinds": {
+    "tool search": 18.9,
+    "app tools (chats, files sent)": 22.9,
+    "reading chat records": 2.4,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "Claude's words (thinking and writing)": 28.9,
+    "start-up reading": 25.5,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 22,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 22
+   },
+   "split": {
+    "usd": 2.5323,
+    "total": 2.5323,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 48.9,
+     "start-up floor": 21.5,
+     "Claude's words": 17.2,
+     "carried history": 12.4
+    },
+    "origins": {
+     "result: other": 31.1,
+     "Claude's words": 24.4,
+     "result: tool search": 22.6,
+     "start-up floor": 21.5,
+     "messages and reminders": 0.4
+    },
+    "named": {
+     "app tools (chats, files sent)": 28.4,
+     "start-up reading (rules, tools, first files)": 21.5,
+     "small shell commands (listing, moving, copying)": 16.3,
+     "commands": 10.8,
+     "thinking": 8.7,
+     "writing code": 3.4,
+     "reading chat records": 2.7,
+     "reading notes": 2.5,
+     "reading kit code": 1.9,
+     "messages to Sam": 1.4,
+     "git and saving": 1.4,
+     "reading files outside the project (scratch, logs)": 0.6,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "messages from Sam": 0.1,
+     "background-job notices": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 9,
+    "work_pct": 0.39,
+    "reads": [],
+    "base_pct": 6.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 7,
+     "guides": 1,
+     "film notes": 14
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git branch --show-current; git log --oneline | wc -l; ",
+      "",
+      2427
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "*.md",
+      "\\b(views|followers|subscribers|impressions|watch time|retention|likes|shares|eng",
+      "",
+      2869
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "",
+      "result|audience|stats|cost|budget|channel|growth|profile/|next-jobs|project-map|",
+      "",
+      3143
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "sed -n '71,159p' /tmp/claude-limits/mcp-10998-41391.txt",
+      "",
+      8576
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "Coplifting.{0,300}(views|View)",
+      "",
+      1485
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/ledger/app-costs.tsv notes/ledger/cost-audit-23-dec.md notes/cost-line-to-",
+      "cd /home/user/Animation-; git show FETCH_HEAD:notes/ledger/app-costs.tsv | wc -l",
+      "",
+      1663
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "cd /home/user/Animation-; git show FETCH_HEAD:notes/next-jobs.md | cut -c1-500 |",
+      "",
+      7344
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; git show FETCH_HEAD:story/metrics.md > /tmp/metrics.md",
+      "",
+      15033
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "research/roadmap-10k.md",
+      "cd /home/user/Animation-; git show FETCH_HEAD:research/roadmap-10k.md > /tmp/roa",
+      "",
+      4487
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "head -c 30000 /tmp/metrics.md | tail -c 15000 # all",
+      "",
+      14960
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "tail -c 13200 /tmp/metrics.md # all",
+      "",
+      13199
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "story/growth-analysis-3-nov.md",
+      "cd /home/user/Animation-; git ls-tree --name-only FETCH_HEAD story/; git show FE",
+      "",
+      7203
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/archive/real-cost-answer.md",
+      "sed -n '1,400p' /tmp/claude-limits/mcp-11092-53708.txt | sed -n '71,144p'; git -",
+      "",
+      7378
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "source/films.json story/status.md",
+      "films\\.json",
+      "",
+      4946
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/archive/cost-audit-23-dec.md",
+      "[0-9,]+ (tiktok )?(followers|subscribers)",
+      "",
+      8089
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "story/growth-analysis-18-oct.md source/data/freeze/films.json",
+      "cd /home/user/Animation-; git show FETCH_HEAD:story/growth-analysis-18-oct.md | ",
+      "",
+      758
+     ],
+     [
+      28,
+      "other",
+      "film notes",
+      "story/growth-analysis-18-oct.md source/data/freeze/films.json",
+      "cd /home/user/Animation-; git fetch -q --depth=50 origin claude/create-claude-md",
+      "",
+      5728
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "notes/archive/cost-audit-23-dec.md guides/project-map.md notes/*.md guides/*.md ",
+      "account|\u00a3|plan",
+      "",
+      3495
+     ],
+     [
+      38,
+      "other",
+      "film notes",
+      "notes/proposals/gifted-account.md notes/archive/*.md notes/*.md story/archive.md",
+      "posted[^a-z].{0,40}(nov|dec)|(nov|dec)[^a-z].{0,25}posted",
+      "",
+      7028
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; git status --short | head; git merge-base --is-ancesto",
+      "",
+      765
+     ],
+     [
+      42,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "cd /home/user/Animation-; git log --oneline refs/tmp/main..HEAD | head; git merg",
+      "",
+      425
+     ],
+     [
+      43,
+      "other",
+      "film notes",
+      "story/metrics.md",
+      "Similar accounts (what counts",
+      "",
+      147
+     ]
+    ]
+   },
+   "notes_auto": 2
   }
  ],
  "checks": {},
