@@ -7,9 +7,9 @@ line 5 J: Well— | after 0.8, takes 1.45
 line 6 K: What about this dead cat? | after 0.0, takes 1.8
 line 7 K: This cat was hit by a jerk in a Range Rover who didn't even stop to check on it and you won't even mention it! | after 1.0, takes 8.96, off
 line 8 J: Why would you expect me to know about that? | after 1.05, takes 2.5
-line 9 K: You're clearly just a hypocrite. | after .8, takes 2.3
+line 9 K: You're just a hypocrite, like all the other wokes! | after .8, takes 3.2
 line 10 K: Gaza, Gaza, Gaza. That's all you people talk about, as if nobody else in the world has problems. | after 2.3, takes 6.6
-line 11 J: You expect me to acknowledge the entire pantheon of suffering every time I do a report? | after .35, takes 5.4
+line 11 J: You expect me to acknowledge the entire pantheon of human suffering every time I do a report? | after .35, takes 5.9
 line 12 K: Urgh, obviously! | after .45, takes 1.9
 sound: explosion | at line 10 -1.1, gain .38
 
@@ -109,7 +109,7 @@ K: at 0.74 3.45, faces left, turned in
 K looks: at J
 K face: furious slight | exasperated clear from line 9 -0.15 | furious clear from "hypocrite" -0.1
 K arms: R carry L hip | upheld from line 9 -0.05 over .5
-K nods: at "hypocrite"
+K nods: at "hypocrite" | at "wokes"
 
 ## shot 11: to line 10 end +0.3
 view: both
@@ -135,7 +135,8 @@ changes: the strike age 0 to 60, from line 10 -1.85 by line 10 +58.15, evenly
 J: at -0.24 3.45, faces right, turned in
 J looks: at K
 J face: irritated clear | irritated big from "entire" -0.1
-J nods: at "entire"
+J arms: hang | L shrug from "acknowledge" -0.25 over .45 | hang from "every" -0.1 over .5
+J nods: at "acknowledge" | at "entire"
 
 ## shot 13: to line 12 end +1.0
 view: both
