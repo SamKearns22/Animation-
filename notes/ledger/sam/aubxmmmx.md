@@ -66,3 +66,12 @@ Fire flicker during the Sudan line?
 The desert dust -- I was thinking small swirls of dust rather than cyclones
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T12:37:14
+Check helmet strap, beard coverage and chin movements in these scenes.
+
+Elsewhere, change to 'nobody else in the world has problems.'
+
+Change to 'every time I do a report'.
+
+Do an audit on our mouth movements in general and in this film. Her mouth stays wide open for 'Gaza Gaza Gaza'. The mouth shapes in general aren't quite right and don't look as good as they did in Milburn. Weird shape, too wide, not timed well.
+
