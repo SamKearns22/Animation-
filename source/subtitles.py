@@ -312,7 +312,11 @@ def _font(ss=1):
 
 def rows(text, ss=1):
     import body as B
-    return B.wrap(text, _font(ss), WIDE * ss)
+    f = _font(ss)
+    R, w = B.wrap(text, f, WIDE * ss), text.split()
+    if len(R) == 2 and len(w) > 2:                # two rows of even length, never one word left alone under a full row ("Why would you expect / me", 30 Dec)
+        R = min(([' '.join(w[:i]), ' '.join(w[i:])] for i in range(1, len(w))), key=lambda q: max(f.getlength(q[0]), f.getlength(q[1])))
+    return R
 
 
 def draw(img, text, ss=None, base=None):
