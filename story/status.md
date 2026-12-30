@@ -8,7 +8,6 @@ None in the making.
 
 ## Jobs under way
 
-- **Mended bodies: SWITCHED ON 30 Dec** (Sam: "Apply the body changes"), on the main line for every film. Nothing left to do.
 - **The children** (Sam, 29 Dec: "Our children look...not good", "our children look like Christmas elves"): STARTED 30 Dec, its own chat; do not open it again. notes/children-job.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
