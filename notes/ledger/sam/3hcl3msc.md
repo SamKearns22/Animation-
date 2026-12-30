@@ -6,3 +6,6 @@ Surely a new reel is always shared with my followers? I'm confused
 ### 2026-12-30T17:44:00
 This is Facebook
 
+### 2026-12-30T17:45:32
+Oh. I clicked through and it just posts it to my feed a second time.
+
