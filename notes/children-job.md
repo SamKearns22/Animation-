@@ -6,8 +6,10 @@ A practice job on the kit, no film. The before picture: animations/children-befo
 ## Where things stand
 - **Rules that bite next:** Statement Three (house style first), 104 (beside real photos), 30
 - **BUILT 30 Dec** (chat "children", branch `claude/children-kit`, which starts from `claude/magical-galileo-4lu9bl`). Before and after sent to Sam: animations/children-after.jpg
-- **Needs Sam:** Y or N: use these children in every film from now on?
-- **Next, on his Y:** once Keyboard Karen's main chat has merged `claude/magical-galileo-4lu9bl` into the main line, merge `claude/children-kit` too (`git fetch origin claude/children-kit && git merge FETCH_HEAD`). No kit code of it on the main line before that. On a N: his note first, then `blocks_young.STYLE` / `ROUND` (how childlike) or `blocks_shapes.KIDS` (the body)
+- **PASSED, for now. Sam, 30 Dec: "It'll do for now".** Use them in every new film. Not a full "good": if he raises the children again, start from what he says, not from this as finished
+- **Needs Sam:** nothing
+- **SWITCH-ON, still to do (the first chat that starts after Keyboard Karen's animatic is passed and `claude/magical-galileo-4lu9bl` is on the main line):** `git fetch origin claude/children-kit && git merge FETCH_HEAD`, `python3 notes/learn/body-kit/kidline.py /tmp/a.png front,turn,side boy_5,girl_5,boy_11,girl_11,m_average`, look, push to the main line. The branch holds the mended bodies as well. No kit code of it on the main line before that
+- **To change them later:** `blocks_young.STYLE` / `ROUND` (how childlike the face is), `blocks_shapes.KIDS` (the body). Still to learn: bunches on a turned head
 - **Not yours:** Keyboard Karen; Harry and Ron (their own traced heads); the neck of the grown-ups (his choice, never raise it)
 
 ## How it works now (30 Dec)
