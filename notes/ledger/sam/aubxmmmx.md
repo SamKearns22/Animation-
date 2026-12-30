@@ -75,3 +75,6 @@ Change to 'every time I do a report'.
 
 Do an audit on our mouth movements in general and in this film. Her mouth stays wide open for 'Gaza Gaza Gaza'. The mouth shapes in general aren't quite right and don't look as good as they did in Milburn. Weird shape, too wide, not timed well.
 
+### 2026-12-30T14:24:52
+Change to 'Pantheon of human suffering' and have him put his hand before him as if he is acknowledging her stupid point. Change to 'You're just a hypocrite, like all the other wokes!'
+
