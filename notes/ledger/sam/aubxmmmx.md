@@ -44,3 +44,6 @@ Neck spillover on 3/4. Get another chat on building the film whilst this one edi
 Combine it with the rough cut of the initial section
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T09:06:57
+Apply the body changes
+
