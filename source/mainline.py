@@ -66,6 +66,21 @@ def to_main(updates, msg, root=None, remote='origin', branch=MAIN, tries=3):
     return None
 
 
+def push_own(root=None, remote='origin'):
+    """The chat's own branch online at once, after an automatic save has been committed on it. Left unsent, that one small save set off the cloud's end-of-reply check, which woke the chat again and again for nothing
+    (Sam, 30 Dec: "It's a persistent problem which I would like fixed"). Never the main line, never by force; True when the branch is online. A chat on no branch: False, nothing is done."""
+    import subprocess
+    root = root or ROOT
+    git = lambda *a: subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, timeout=60)      # noqa: E731
+    try:
+        b = git('symbolic-ref', '-q', '--short', 'HEAD').stdout.strip()
+        if not b.startswith('claude/') or b == MAIN:
+            return False
+        return git('push', '-q', '-u', remote, f'HEAD:refs/heads/{b}').returncode == 0      # a new chat's branch is made online by it: its first save woke it too
+    except Exception:
+        return False
+
+
 def config(root=None):
     """The ledger merge driver, for this copy (git keeps drivers out of the repo; .gitattributes names it)."""
     root = root or ROOT

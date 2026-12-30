@@ -473,6 +473,7 @@ def push_row(film, row, worked=()):
     git('add', j, md, *also)
     git('commit', '-q', '-m', f'Ledger: {film}, chat {row["chat"]} (automatic, also on the main line)', '--', j, md,
         *also)
+    mainline.push_own(ROOT)                       # never left unsent: it woke the chat for nothing (Sam, 30 Dec)
     return res
 
 

@@ -163,6 +163,7 @@ def _commit_here(msg):
         return
     for a in (['add', REL], ['commit', '-q', '-m', msg, '--', REL]):
         subprocess.run(['git', '-C', ROOT] + a, capture_output=True, timeout=60)
+    __import__('mainline').push_own(ROOT)       # never left unsent (Sam, 30 Dec)
 
 
 def save(rows, msg):

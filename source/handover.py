@@ -817,25 +817,27 @@ def _late(inp, wait=20):
         text += '\n(handover log: not found in the chat record after 20 s; saved as Sam\'s)'
     sid = inp['sid']
     tail = sid.split('_')[-1][-8:].lower()
-    os.makedirs(LOGDIR, exist_ok=True)
     p = os.path.join(LOGDIR, f'{tail}.md')
-    new = not os.path.exists(p)
-    with open(p, 'a', encoding='utf-8') as f:
-        if new:
-            f.write(f'# Sam\'s messages, chat {sid} (handover.py log)\n\n')
-        f.write(f'### {inp["at"]}\n{text}\n\n')
-    if any(os.path.exists(os.path.join(ROOT, '.git', x)) for x in ('MERGE_HEAD', 'rebase-merge', 'rebase-apply')):
-        return
     rel = os.path.relpath(p, ROOT)
     block = f'### {inp["at"]}\n{text}\n\n'
+    head = f'# Sam\'s messages, chat {sid} (handover.py log)\n\n'
+    here = open(p, encoding='utf-8').read() if os.path.exists(p) else head
     import mainline                              # startup-fixes 1 (16 Nov): straight onto the main line, never via
-    add = lambda old: None if old and block in old else (old + block if old else open(p, encoding='utf-8').read())
+    add = lambda old: None if old and block in old else (old or here) + block      # a claude/chat-XXXX branch
     import status                                # Sam, 24 Dec: the "where are we" page follows the notes by itself
-    mainline.to_main({rel: add, status.PAGE: status.from_main}, "Sam's message saved (handover log)", root=ROOT)   # a claude/chat-XXXX branch
-    # (5t3vj4eb and phxjozvs never reached the main line that way)
+    try:
+        mainline.to_main({rel: add, status.PAGE: status.from_main}, "Sam's message saved (handover log)", root=ROOT)   # (5t3vj4eb and phxjozvs never reached the main line the old way)
+    finally:                                     # the copy here comes last and goes online at once: written first and never sent, it set off the cloud's end-of-reply check and woke the chat for nothing (Sam, 30 Dec)
+        os.makedirs(LOGDIR, exist_ok=True)
+        new = not os.path.exists(p)
+        with open(p, 'a', encoding='utf-8') as f:
+            f.write((head if new else '') + block)
+    if any(os.path.exists(os.path.join(ROOT, '.git', x)) for x in ('MERGE_HEAD', 'rebase-merge', 'rebase-apply')):
+        return
     subprocess.run(['git', '-C', ROOT, 'add', rel], capture_output=True)
     subprocess.run(['git', '-C', ROOT, 'commit', '-q', '-m', "Sam's message saved (handover log)", '--', rel],
                    capture_output=True)
+    mainline.push_own(ROOT)
 
 
 
