@@ -340,7 +340,7 @@ class Draw:
             L = .42 * abs(M['it'][-1][0]); self.ink(BF.smooth([(zl - L, my + 2 - 4 * k * sm), (zl - L * .4, my + 1), (zl + 5, my + 1)], 20), 1.4, BF.INK, self.skin)
             return
         w, up, dn, sq, teeth, tongue = BF.Draw.FITTED[name]; w *= k * (.92 if name not in 'OUW' else 1.15); up *= k; dn *= k * (self.big if dn > 9 else 1.); f = zl + 9
-        back = my + (1.5 - 3.6 * sm * (name not in 'OUW')) * k
+        back = my + (1.5 - (2.4 if sm > 0 else 1.) * sm * (name not in 'OUW')) * k
         X = np.array([(f, my - up), (zl - w * .55, my - up * .8), (zl - w, back), (zl - w * (.55 + .2 * sq), my + dn * .86), (f, my + dn)], float); X = np.vstack([BF.smooth(X, 40), X[-1:]])
         if BF.Draw.full_lips(self):                                   # full lips stay round the opening, one flat shape
             hu, hl = (abs(v) * .7 for v in (my - min(y for _, y in M['ot']), max(y for _, y in M['ob']) - my)); mid = my + (dn - up) / 2

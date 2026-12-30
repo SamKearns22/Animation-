@@ -75,7 +75,7 @@ NOSES = dict(plain=[], big=[dict(at=(0, 50), r=(34, 36), s=(1.7, 1.4), z=22)], b
 GLASSES = dict(round=dict(rim=[(53 + 34 * np.cos(t), 6 + 32 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)], z=60, bow=.0042, bridge=[(-19, 2), (0, -3), (19, 2)], arm=(87, 4, -4), w=4.2, c=(52, 46, 46), glint=0, arm_w=3.6),
                square=dict(rim=[(17, -6), (24, -13), (60, -15), (97, -14), (106, -7), (104, 14), (97, 34), (82, 44), (56, 46), (36, 42), (22, 28), (17, 10)], z=60, bow=.0042, bridge=[(-18, 0), (0, -4), (18, 0)], arm=(105, -8, 0), w=7, c=(40, 34, 36), glint=0, arm_w=6))
 BEARD = dict(full=dict(edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=5, down=1.1),
-             stubble=dict(kind='stubble', edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=0, down=0),
+             stubble=dict(kind='stubble', edge=[(0, 80), (6, 79), (14, 77.5), (24, 77.5), (34, 83), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=0, down=0),
              long=dict(kind='long', edge=[(0, 92), (6, 89), (14, 82), (24, 79), (34, 84), (46, 88), (58, 80), (68, 64), (80, 46), (92, 26), (102, 8), (112, 4), (118, 30), (128, 120)], thick=6, down=1.),
              tache=dict(kind='tache', edge=[(0, 84), (8, 79), (18, 83), (27, 96), (33, 113), (35, 122)], foot=[(0, 101), (8, 103), (18, 107), (26, 114), (31, 122), (35, 123)], thick=5, down=.2),
              goatee=dict(kind='goatee', edge=[(0, 92), (6, 88), (14, 84), (22, 92), (28, 108), (32, 126), (35, 148), (38, 170), (42, 230), (128, 230)], thick=4, down=.6),
@@ -132,6 +132,9 @@ def _build(base, hair, shape, nose, glasses, beard, skin, col, wool, old=0):
         P['glasses'] = copy.deepcopy(GLASSES[glasses])
     if beard:
         P['beard'] = copy.deepcopy(BEARD[beard])
+        if P['beard'].get('kind') == 'stubble' and 'nose' in P:        # it grows right up to THIS nose, however long: set at one height for everybody, a bare patch showed over his lip (Sam, 30 Dec: "beard coverage")
+            foot = max(float(np.asarray(q['p'], float)[:, 1].max()) for q in P['nose']['lines'])
+            P['beard']['edge'] = [(a, min(h, foot - 9. + (0 if a < 30 else 6 if a < 40 else 14))) if a < 50 else (a, h) for a, h in P['beard']['edge']]
         c.update(beard=h if hair != 'beanie' else HAIRS[col], beard_ink=(24, 20, 22))
     return P
 

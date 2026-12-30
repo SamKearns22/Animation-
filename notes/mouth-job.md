@@ -44,3 +44,11 @@ On his answer: make it the one way for every film, add it to `guides/satire.md` 
 - **Films already finished** keep their videos. A film drawn again from the main line gets the new mouths.
 - **Sam's words in this chat, as typed (25 Dec):** "Hmm. Maybe just follow the instructions next time." (this chat had stopped to wait instead of starting: a job page is a go) / "I worry you no longer no what Filmcow is as it was the essential style given at the beginning of the project, the very first videos." (now in guides/satire.md) / "Do you see the code for how dialogue was done prior to our recent upgrades?" (yes, source/mouths.py) / "1" (his pick)
 - **This job is finished.** Sent after his pick: `animations/mouths-shots-4-and-6.jpg`.
+
+## Second audit (30 Dec, Keyboard Karen's main chat): why his note came back
+- **Sam:** "Her mouth stays wide open for 'Gaza Gaza Gaza'. The mouth shapes in general aren't quite right and don't look as good as they did in Milburn. Weird shape, too wide, not timed well."
+- **Why the 25 Dec cure did not hold:** it was picked from a clip and never measured against Milburn afterwards. Two faults were in it from the first day:
+  1. **Shapes:** the ten mouths were made again from a formula with Milburn's sizes, not his drawings: teeth filled the opening edge to edge (a white bean), a worried or cross face bent the whole mouth, and a wide-mouthed person's went up to 1.3 times Milburn's width. Now `blocks_face.Draw.MILBURN` is mouths.draw's own points; never wider than Milburn's; a frown hardly tips them.
+  2. **Timing:** a change of mouth cost so much that small sounds were dropped: 2 to 5 changes a second here (Milburn's way 7 to 10), one open mouth held 18 drawings through "Gaza, Gaza, Gaza". Now `Lips.CHANGE, JUMP = .07, .05`: 5 to 8 here, 7.8 on his real takes (Christmas Preach, Patriots 2), shut in the pauses and on m, b, p; and it leads the sound by nearly a drawing, as Milburn's did.
+- **To measure again:** changes a second (5 to 9 is right) and the longest one open mouth is held (over 5 drawings only for a drawn-out vowel).
+- **Looked at:** Charles, Mackie, an invented woman, Farage, Burnham and Badenoch from the side, J and K turned in. Finished films keep their videos.

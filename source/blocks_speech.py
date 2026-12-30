@@ -135,22 +135,22 @@ class _Sounds:
 CUT = ('rest', 'M', 'etc', 'E', 'a', 'A', 'O', 'U', 'W', 'F', 'L')
 OPEN = dict(rest=0, M=0, etc=.22, E=.34, a=.45, A=.8, O=.7, U=.3, W=.2, F=.15, L=.5)
 POSE = dict(rest=(0, 0, 0, 0, 0), M=(0, 0, .1, 0, 0), etc=(.16, .1, 0, 0, 0), E=(.30, .75, 0, 0, 0), a=(.45, .05, 0, 0, 0), A=(.80, .1, 0, 0, 0), O=(.62, 0, .75, 0, 0), U=(.26, 0, .95, 0, 0), W=(.12, 0, 1.1, 0, 0), F=(.08, .15, 0, .45, 0), L=(.42, .15, 0, 0, 0))
-FITS = dict(AA=dict(A=1, a=.6), AE=dict(A=1, E=.6, a=.6), AH=dict(a=1, A=.45, etc=.4), AO=dict(O=1, A=.4), EH=dict(E=1, a=.75), IH=dict(E=.7, etc=.8, a=.3), IY=dict(E=1, etc=.5), UH=dict(U=1, O=.5), UW=dict(U=1, W=.7), ER=dict(U=.8, etc=.5),
-            M=dict(M=1), F=dict(F=1), L=dict(L=1, etc=.5, E=.4, a=.3), S=dict(etc=1, E=.6), T=dict(etc=1, E=.6, a=.5, L=.4), K=dict(etc=.9, a=.6, E=.5), SH=dict(U=.7, etc=.8), W=dict(W=1, U=.8), R=dict(U=.7, etc=.6, a=.3), HH=dict(a=.6, etc=.5, E=.5, A=.5, O=.4, U=.4), rest=dict(rest=1, M=.4))
-SEE = dict(M=3.2, F=2.2, W=1.5, L=.7, S=.55, T=.45, K=.45, SH=.8, R=.5, HH=.2, rest=1.3)      # how much a watcher misses the sound if its mouth is left out
+FITS = dict(AA=dict(A=1, a=.6), AE=dict(A=1, E=.6, a=.6), AH=dict(a=1, A=.45, etc=.4), AO=dict(O=1, A=.4), EH=dict(E=1, a=.75), IH=dict(E=.95, a=.5, etc=.4), IY=dict(E=1, etc=.5), UH=dict(U=1, O=.5), UW=dict(U=1, W=.7), ER=dict(U=.8, etc=.5),
+            M=dict(M=1), F=dict(F=1), L=dict(L=1, etc=.5, E=.4, a=.3), S=dict(etc=1, E=.4), T=dict(etc=1, E=.4, a=.2, L=.4), K=dict(etc=1, a=.25, E=.4), SH=dict(U=.7, etc=.8), W=dict(W=1, U=.8), R=dict(U=.7, etc=.6, a=.3), HH=dict(a=.6, etc=.5, E=.5, A=.5, O=.4, U=.4), rest=dict(rest=1, M=.4))
+SEE = dict(M=3.2, F=2.2, W=1.5, L=1., S=.95, T=.9, K=.9, SH=1.1, R=.8, HH=.3, rest=1.3)      # how much a watcher misses the sound if its mouth is left out
 TICK = 1 / 12.                                                         # one drawing
 
 
 class Lips(_Sounds):
-    """The line in fixed mouths. For all its drawings at once, the row of mouths that fits the sounds best while changing least: a change costs, a jump between unlike mouths costs more, so small sounds that would only flutter are left out
-    and a stressed vowel is held; m, b, p, f and v are never left out. Which mouth, and how big, stays exactly the same while it is held."""
-    CHANGE, JUMP = .26, .24
+    """The line in fixed mouths. For all its drawings at once, the row of mouths that fits the sounds best while changing least: a change costs, a jump between unlike mouths costs more, but only a little: between two open
+    sounds the mouth comes to again, as Milburn's did, 5 to 9 changes a second. (From 25 to 30 Dec a change cost four times as much: under 4 a second, one wide-open mouth held right through "Gaza, Gaza, Gaza": Sam.) m, b, p, f and v are never left out. Which mouth, and how big, stays exactly the same while it is held."""
+    CHANGE, JUMP = .07, .05
 
     def __init__(self, words, voice=None):
         super().__init__(words, voice)
         self.n0 = int(np.floor((self.span[0] - .3) / TICK))
         N = int(np.ceil((self.span[1] + .3) / TICK)) - self.n0 + 1
-        T = (np.arange(N) + self.n0) * TICK + .045                     # a frame early: it reads as in time
+        T = (np.arange(N) + self.n0) * TICK + .06                      # nearly a drawing early, as Milburn's were: it reads as in time
         E, on = np.zeros((N, len(CUT))), np.zeros(N)
         names = [n for n in SHAPE]
         for c, d, pull, S in zip(self.c, self.d, self.pull, self.S):

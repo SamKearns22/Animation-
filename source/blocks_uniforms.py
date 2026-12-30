@@ -469,15 +469,15 @@ def _ballistic(S, G, c):
         S.line([at(x, y) for x, y in _curve([(-180, y1 - .47 * H), (-104, y1 - .43 * H), (-50, y1 - .46 * H), (-12, y1 - .58 * H), (36, y1 - .72 * H), (138, y1 - .765 * H)], False)], .7)
     elif G['view'] == 'front':
         d_, inn = float(G.get('turned') or 0), G.get('inward')                   # turned in, shell, rim, letters and strap go round with the head; the near flap comes forward over the ear (it stayed facing front: 29 Dec)
-        for sg in (1, -1):
-            y = np.r_[np.linspace(y1 - .42 * H, y1 - 16, 16), y1 - 3]                 # on his own jaw, whatever its shape, just inside its edge, and under the chin out of sight. It was three straight lines
-            x = sg * np.minimum(F.hw(y) * .93, 300)                                    # beside the jaw: the neck between looked like two corners of his beard not filled in (Sam, 29 Dec)
-            if d_ and inn:
-                x = np.array([float(inn(p, v)) for p, v in zip(x, y)])
-                if sg != d_:                                                           # in front of the ear, not over it, and round to the chin in one easy bend
-                    P = np.array(_curve([(d_ * -80., y1 - .40 * H), (d_ * -77., y1 - .24 * H), (d_ * -50., y1 - .10 * H), (x[-2], y1 - 12), (x[-1], y1 - 3)], False), float)
-                    x, y = P[:, 0], P[:, 1]
-            S.line([at(p, v) for p, v in zip(x, y)], 2.4, BLACK)
+        on = G.get('on_face') or (lambda x, y: np.stack([x, y], 1))
+        for sg in (1, -1):                                                        # each side goes down in front of the ear and away under the jaw, ending ON the jaw's own line; the two meet under the chin, out of sight. Until 30 Dec both ran on
+            y = np.linspace(y1 - .42 * H, y1 - 2, 60); jaw = on(sg * F.hw(y), y)    # over the chin and stopped short of each other, the near one off the jaw onto the neck, and they stayed put while the chin nodded (Sam: "Check helmet strap")
+            if d_ and inn and sg != d_:                                            # turned in, the near one: in front of the ear, a little forward as it goes down
+                v = np.linspace(0, 1, 60); P = np.stack([d_ * (-80. + 16. * v ** 1.6), y], 1); P[:, 1] += (on(d_ * -60. + 0 * y, y)[:, 1] - y) * v
+            else:                                                                 # the far one, or both from the front: just inside the edge of the face, out to it as the jaw turns under
+                P = on(sg * F.hw(y) * ((.93 if not d_ else .86) + (.07 if not d_ else .14) * np.clip((y - y[0]) / (.26 * H), 0, 1) ** 2), y)
+            past = np.nonzero((P[:, 0] - jaw[:, 0]) * sg >= -.6)[0]; n = (past[past > 4][:1].tolist() or [60])[0] + 1
+            S.line([at(p, q) for p, q in P[:n]], 2.4, BLACK)
         if not d_:
             out, rim = [(-122, .385), (-160, .40), (-164, .52), (-150, .82)], [(122, .385), (116, .56), (88, .69), (0, .72), (-88, .69), (-116, .56)]
             far, band = [(150, .82), (164, .52), (160, .40)], [(-158, .45), (-132, .60), (-96, .74), (0, .77), (96, .74), (132, .60), (158, .45)]

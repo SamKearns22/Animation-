@@ -607,7 +607,7 @@ class Draw:
             X[:, 0] = self._inward(X[:, 0], X[:, 1]) * (1 - g) + (X[:, 0] * np.cos(t) + self.turned * (X[:, 2] - PIVOT[2]) * np.sin(t)) * g
         x, y = X[:, 0].copy(), X[:, 1].copy()
         if self.slide:
-            X[:, 1] = y + 2.0 * self.slide * (1 - .55 * ss(np.abs(x), 35, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(y, self.P['mouth_y'], self.F.y1))
+            X[:, 1] = y + 2.0 * self.slide * (1 - .55 * ss(np.abs(x), 35, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110)) * (1 - .10 * ss(y, self.P['mouth_y'], self.F.y1))      # the chin goes with the mouth: at .35 it closed up and stretched under his lip as he nodded (Sam, 30 Dec: "chin movements")
         if self.shake:
             X[:, 0] = x + 2.0 * self.shake * (1 - SHAKE_EDGE * ss(self._from_middle(x, y), 30, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110))
         return X
@@ -1376,42 +1376,63 @@ class Draw:
         q = {k: np.asarray(self.P['mouth'][k], float)[:, 1] for k in ('ot', 'ob')}
         return bool(self.P['mouth'].get('full', q['ob'].max() - q['ot'].min() > 24))
 
+    # Milburn's own mouths, point for point (mouths.draw): the opening (True: drawn as a curve; a tuple of four: an oval), the row of teeth set INSIDE it with the dark showing all round, the tongue. `a` is a smaller A
+    MILBURN = dict(etc=([(-15, -1), (15, -2), (12, 7), (-12, 7)], False, [(-12, 0), (12, -1), (11, 3), (-11, 4)], None), E=([(-22, -1), (0, -4), (22, -1), (14, 9), (-14, 9)], True, [(-17, -1), (17, -1), (14, 3), (-14, 3)], None),
+                   a=([(-16, -2), (0, -4), (16, -2), (11, 11), (0, 14), (-11, 11)], True, [(-12.5, -1.5), (12.5, -1.5), (11, 2.5), (-11, 2.5)], None),
+                   A=([(-19, -3), (0, -5), (19, -3), (12, 19), (0, 23), (-12, 19)], True, [(-15, -2), (15, -2), (13, 3), (-13, 3)], (0, 17, 9, 4)), O=((0, 7, 11, 13), True, None, (0, 14, 6, 3)),
+                   U=((0, 5, 7, 8), True, None, None), W=((0, 4, 5, 6), True, None, None), F=([(-15, -1), (15, -2), (12, 6), (-12, 6)], False, [(-12, -1), (12, -2), (11, 4), (-11, 4)], None),
+                   L=([(-15, -2), (15, -3), (10, 15), (-10, 15)], True, [(-12, -1), (12, -2), (11, 2), (-11, 2)], (0, 5, 6, 5)))
+
     def fitted(self, clip, name):
-        """One of the ten talking mouths (the series' own cut-outs, mouths.draw, made again for the traced heads: Sam's pick, 25 Dec). Flat, swapped one for the next, the face under them still. As wide as this person's own
-        mouth allows, in the head's own thin line, teeth and tongue cut to the opening, their own lips as one flat shape round it when they are full ones (thin lips are left out, as they always were), and three sets by the feeling: corners level, up or down."""
+        """One of the ten talking mouths: Milburn's own drawings (Sam, 30 Dec: "don't look as good as they did in Milburn. Weird shape, too wide"), in the head's own thin line, laid on the turned or nodding face. Flat, swapped
+        one for the next, the face under them still. Never wider than Milburn's, whoever talks. The feeling only tips the corners: a smile a little, a frown hardly. From 25 to 30 Dec they were made again from a formula: the
+        teeth filled the whole opening edge to edge and a worried or cross face bent it into a bean. Their own lips go round it as one flat shape when they are full ones."""
+        from ink import curve
         P, c, F, ex, M = self.P, self.P['col'], self.F, self.ex, self.P['mouth']; it = np.asarray(M['it'], float)
         cx = (it[0, 0] + it[-1, 0]) / 2; ym = float(np.interp(cx, it[:, 0], it[:, 1])); own = (it[-1, 0] - it[0, 0]) / 2; k = .86 * float(F.hw(np.array([0.]))[0]) / 68.
-        wide = float(np.clip(.6 + .4 * own / (24 * k), .8, 1.3)); line = M.get('w', 2.6) * 1.05
+        wide = float(np.clip(.6 + .4 * own / (24 * k), .8, 1.)); line = M.get('w', 2.6) * 1.05
         put = lambda A: (self._slid(F.on_skin(np.asarray(A, float), 1.5)) - PIVOT) @ self.R.T + PIVOT                                # noqa: E731
         sm = ex.get('smile', 0); sm = 1. if sm > .25 else -1. if sm < -.15 or ex.get('frown', 0) > .8 else 0.
-        lift = lambda x, w: -sm * 3.6 * k * (np.minimum(1.2, np.abs(np.asarray(x) - cx) / max(w, 1.)) ** 2 - .3)                     # noqa: E731
+        tip = 2.4 * k * (sm > 0) - (2.4 if name == 'M' else 1.) * k * (sm < 0)
+        lift = lambda x, w: -tip * (np.minimum(1.2, np.abs(np.asarray(x) - cx) / max(w, 1.)) ** 2 - .3)                               # noqa: E731
         if name == 'M':                                          # pressed thin lips: one firm line, a short one under it
             w = .62 * own; x = np.linspace(-w, w, 40)
             self._ln(put(np.c_[cx + x, ym + 1.5 * k + lift(cx + x, w)]), line * 1.35, clip, (.6, .6)); x = np.linspace(-.42 * w, .42 * w, 20)
             self._ln(put(np.c_[cx + x, 0 * x + ym + 7 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
             return
-        w, up, dn, sq, teeth, tongue = self.FITTED[name]; round_ = name in 'OUW'; w *= k * (wide if not round_ else 1.); up *= k; dn *= k * (self.big if dn > 9 else 1.); sm *= not round_; w *= (1.12 if self.big > 1 else 1.) * (1.3 if ex.get('clench') else 1.)
-        t = np.linspace(0, 2 * np.pi, 97)[:-1]; e = 1 - .55 * sq; x, y = np.sign(np.cos(t)) * np.abs(np.cos(t)) ** e, np.sign(np.sin(t)) * np.abs(np.sin(t)) ** e
-        x = x * np.where(y > 0, 1 - .28 * y * (sq > 0), 1.); y = (dn - up) / 2 + y * (up + dn) / 2 if round_ else np.where(y < 0, y * up, y * dn) * (1 + .05 * x)                        # cut by hand: never quite even
-        X = np.c_[cx + w * x, ym + y]; X[:, 1] += lift(X[:, 0], w)
-        full = lambda i, j: float(np.clip(np.max(np.abs(np.asarray(M[i], float)[:, 1] - np.interp(np.asarray(M[i], float)[:, 0], *np.asarray(M[j], float).T))), 3, 18)) * (.55 if round_ else .8)   # noqa: E731   their own lips, one flat shape round the opening, as full as they are at rest
-        n_ = X - [cx, ym + (dn - up) / 2]; n_ = np.c_[n_[:, 0] / w, n_[:, 1] / ((up + dn) / 2)]; out = np.where(np.sin(t) > 0, full('ob', 'ib'), full('ot', 'it')) * np.abs(np.sin(t)) ** .7
+        gob, bent, teeth, tongue = self.MILBURN[name]; round_, big = name in 'OUW', self.big if name in 'aAOL' else 1.; kx = k * (1. if round_ else wide) * (1.06 if self.big > 1 else 1.)
+
+        def oval(o, n=60):
+            r = np.linspace(0, 2 * np.pi, n, endpoint=False); return np.c_[o[0] + o[2] * np.cos(r), o[1] + o[3] * np.sin(r)]
+
+        def on(Q, tips=True):                                     # their points -> this face, every edge in short steps so that it lies on the turned head
+            Q = np.asarray(Q, float); Q = np.vstack([Q, Q[:1]]); Q = np.vstack([a + (b - a) * np.linspace(0, 1, 9)[:-1, None] for a, b in zip(Q, Q[1:])]) if len(Q) < 24 else Q[:-1]
+            X = np.c_[cx + Q[:, 0] * kx, ym + Q[:, 1] * k * np.where(Q[:, 1] > 0, big, 1.)]
+            if tips and not round_:
+                X[:, 1] += lift(X[:, 0], 20 * kx)
+            return X
+        X = on(oval(gob) if isinstance(gob, tuple) else curve(gob, 9) if bent else gob); lo, hi = X.min(0), X.max(0); n_ = (X - (lo + hi) / 2) / np.maximum((hi - lo) / 2, 1e-6)
         if self.full_lips():
-            self._pg(put(X + np.c_[n_[:, 0] * (.35 * out if not round_ else out * .6), np.sign(np.sin(t)) * out]), c['lip'], clip)
+            full = lambda i, j: float(np.clip(np.max(np.abs(np.asarray(M[i], float)[:, 1] - np.interp(np.asarray(M[i], float)[:, 0], *np.asarray(M[j], float).T))), 3, 18)) * (.55 if round_ else .8)   # noqa: E731   their own lips, one flat
+            out = np.where(n_[:, 1] > 0, full('ob', 'ib'), full('ot', 'it')) * np.minimum(1, np.abs(n_[:, 1])) ** .7
+            self._pg(put(X + np.c_[n_[:, 0] * (.35 * out if not round_ else out * .6), np.sign(n_[:, 1]) * out]), c['lip'], clip)
         T = put(X); m = self._pg(T, c.get('gob', (74, 22, 28)), clip)
         if m is None:
             return
-        if tongue:
-            r = np.linspace(0, 2 * np.pi, 40); at, a, b = (ym + dn * .98, .55 * w, .32 * dn) if tongue == 1 else (ym + .42 * dn, .36 * w, .34 * dn)
-            self._pg(put(np.c_[cx + a * np.cos(r), at + b * np.sin(r)]), c.get('tongue', (158, 66, 72)), m)
-        if teeth or ex.get('clench'):
-            x = np.linspace(-1.2, 1.2, 30) * w + cx; b = ym - up + (up + dn) * (1.2 if ex.get('clench') else teeth); y = b + lift(x, w)
-            self._pg(put(np.vstack([np.c_[x, y - 60], np.c_[x, y][::-1]])), c.get('teeth', (244, 240, 230)), m)
-            if ex.get('clench'):                                  # said through shut teeth
-                x = np.linspace(-.9, .9, 20) * w + cx; self._ln(put(np.c_[x, ym + (dn - up) * .45 + lift(x, w)]), 1.6, m)
+        white = c.get('teeth', (244, 240, 230))
+        if ex.get('clench') and not round_:                       # said through shut teeth: they fill it, one line where they meet
+            self._pg(put((X - (lo + hi) / 2) * [.86, .72] + (lo + hi) / 2), white, m); x = np.linspace(-.8, .8, 20) * (hi[0] - lo[0]) / 2 + cx
+            self._ln(put(np.c_[x, np.full(20, (lo[1] + hi[1]) / 2) + lift(x, 20 * kx)]), 1.6, m)
+        else:
+            if tongue and name != 'L':
+                self._pg(put(on(oval(tongue), False)), c.get('tongue', (158, 66, 72)), m)
+            if teeth:
+                self._pg(put(on(teeth)), white, m)
+            if name == 'L':                                       # the tongue up behind the top teeth, in front of them
+                self._pg(put(on(oval(tongue), False)), c.get('tongue', (158, 66, 72)), m)
         self._ln(np.vstack([T, T[:3]]), line * 1.15, clip, (1, 1))
         if name == 'F':                                           # the lower lip tucked up under the top teeth
-            x = np.linspace(-.55 * w, .55 * w, 20); self._ln(put(np.c_[cx + x, 0 * x + ym + dn + 2.5 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
+            x = np.linspace(-10, 10, 20) * kx; self._ln(put(np.c_[cx + x, 0 * x + ym + 8.6 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
 
     def mouth(self, clip):
         P, c, F, ex = self.P, self.P['col'], self.F, self.ex

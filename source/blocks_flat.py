@@ -2159,6 +2159,7 @@ def _head(S, G):
             d.im = None                                              # (only its outline is asked for again)
             keep[key] = d, im
     G['inward'] = d._inward if tin and hasattr(d, '_inward') else None      # what is worn on the head slides with the face as it turns in (sunglasses)
+    G['on_face'] = (lambda x, y, d=d: d._slid(np.stack([np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float)), 0. * np.atleast_1d(np.asarray(x, float))], 1))[:, :2]) if hasattr(d, '_slid') else None      # where a place on the face is now: turned, nodding or shaking. A chin strap goes with the chin (30 Dec)
     small, scale = scale / d.scale, d.scale                          # small: how much bigger the head would be than it was worked out
     G['throat'] = [A + (q - [0, 130]) * [u, -u] for q in getattr(d, 'throat', getattr(d, 'side_throat', None))] if hasattr(d, 'throat') or hasattr(d, 'side_throat') else None      # the neck's front and back lines as drawn: the collar stands round them
     x0, y0 = int(round(px[0] + d.box[0] * scale)), int(round(px[1] + (d.box[1] - 130) * scale))
