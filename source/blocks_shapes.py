@@ -14,6 +14,7 @@ works it out from the face and how broad the body is (a person's own 'unit' stil
 import blocks_body as B
 import blocks_flat as FL
 import blocks_wear as W
+import blocks_young as YG
 from blocks_body import dk
 
 # neck: short and upright is SAM'S CHOICE (29 Dec: a longer one, leaning forward as real necks do, "looks bad. Keep the old one"). Not a fault, whatever the measuring says.
@@ -40,14 +41,17 @@ WOMEN = dict(
     heavy=dict(size=.915, shx=.150, wide=1.44, waist=1.92, hips=1.52, limb=1.22, belly=.062, bust=.036, seat=.034, hipx=.118, thighs=1.24, shins=1.06, deep=1.12, round=9),
 )
 _K = dict(B.MAN, torso='m2', style='none', skin=B.SK, hair=(40, 34, 32), brow=(40, 34, 32), hipx=.082, ankle=.080, neck=66, thighs=1.10, shins=1.06)
-KIDS = {
-    (5, 'boy'): dict(size=.655, unit=.00120, long=1.13, thigh=.315, shin=.300, uarm=.262, farm=.228, shx=.142, wide=.98, waist=1.20, hips=1.03, belly=.026, limb=.84, deep=1.12, hand=1.02),
-    (8, 'boy'): dict(size=.745, unit=.00113, long=1.12, thigh=.348, shin=.336, uarm=.282, farm=.245, shx=.143, wide=.97, waist=1.10, hips=.98, belly=.010, limb=.78, deep=1.04, hand=1.0),
-    (11, 'boy'): dict(size=.83, unit=.00107, long=1.14, thigh=.364, shin=.360, uarm=.298, farm=.260, shx=.148, wide=.99, waist=1.05, hips=.96, limb=.80, deep=1.02, hand=1.0),
-    (15, 'boy'): dict(size=.94, unit=.00098, long=1.20, neck=72, thigh=.374, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
+KIDS = {                                                               # legs and trunk: a real child's shares of the height (inside leg 44 to 47 in 100), with our bigger head taken off both alike, as on our grown-ups
+    (5, 'boy'): dict(size=.655, long=1.06, thigh=.325, shin=.312, uarm=.262, farm=.228, shx=.142, wide=.98, waist=1.20, hips=1.03, belly=.026, limb=.84, deep=1.12, hand=1.02),
+    (8, 'boy'): dict(size=.745, long=1.08, thigh=.342, shin=.330, uarm=.282, farm=.245, shx=.143, wide=.97, waist=1.04, hips=.98, belly=.004, limb=.78, deep=1.04, hand=1.0),
+    (11, 'boy'): dict(size=.83, long=1.11, thigh=.357, shin=.346, uarm=.298, farm=.260, shx=.148, wide=.99, waist=1.0, hips=.96, belly=0., limb=.80, deep=1.02, hand=1.0),
+    (15, 'boy'): dict(size=.94, long=1.20, thigh=.378, shin=.374, uarm=.316, farm=.278, shx=.160, wide=1.06, waist=.98, hips=.94, limb=.82, deep=.98, hand=1.05),
 }
 for _a, _d in (((5), {}), (8, dict(shx=.140, wide=.95)), (11, dict(size=.835, shx=.143, wide=.97, hips=1.02)), (15, dict(size=.905, torso='f2', shx=.134, wide=1.06, waist=1.10, hips=1.02, limb=.80, bust=.004, long=1.21, hipx=.088, thigh=.378, shin=.376))):
     KIDS[_a, 'girl'] = dict(KIDS[_a, 'boy'], sex='f', **_d)
+_UNIT = dict(boy=B.HEAD_TALL / 348 * .985, girl=B.HEAD_TALL / 337 * .925)      # metres to a unit of the average grown-up's head: a child's face is that same drawing grown back (blocks_young), so it is drawn at that same scale
+for (_a, _g), _d in KIDS.items():
+    _d.update(unit=_UNIT[_g] / _d['size'], neck=YG.body(_a, _g), kid=_a, trainers=1)
 
 
 def shape(word, sex='m', age=None):
@@ -84,6 +88,6 @@ for _p, _T in (('m', MEN), ('w', WOMEN)):
     for _i, _n in enumerate(_T):
         STAND_INS[f'{_p}_{_n}'] = dict(shape(_n, 'f' if _p == 'w' else 'm'), face=HEADS[_p], wear='plain_tee', short=.62, seam=.135, top=_COL[_i % 8], legs=_LEG[_i % 4], shoe=(84, 60, 44) if _i % 2 else (52, 46, 48))
 for _i, (_a, _g) in enumerate(KIDS):
-    STAND_INS[f'{_g}_{_a}'] = dict(shape('', _g, _a), face=HEADS[_g] + ('-15' if _a == 15 else ''), wear='plain_tee', short=.66, seam=.125, top=_COL[(_i * 3 + 2) % 8], legs=_LEG[(_i + 2) % 4], shoe=(178, 62, 54) if _i % 2 else (70, 88, 120))
+    STAND_INS[f'{_g}_{_a}'] = dict(shape('', _g, _a), face=f'made-{_g}-{_a}', wear='plain_tee', short=.66, seam=.125, top=_COL[(_i * 3 + 2) % 8], legs=_LEG[(_i + 2) % 4], shoe=(178, 62, 54) if _i % 2 else (70, 88, 120))
 STAND_INS['m_older']['tint'] = dict(hair=(186, 184, 180), hair_in=(140, 138, 134), strand=(140, 138, 134), brow=(160, 156, 150))
 B.CAST.update(STAND_INS)
