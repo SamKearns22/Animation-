@@ -62,3 +62,7 @@ It's a persistent problem which I would like fixed, it probably costs tokens
 Fire flicker during the Sudan line?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T10:34:34
+The desert dust -- I was thinking small swirls of dust rather than cyclones
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
