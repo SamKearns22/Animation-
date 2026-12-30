@@ -38,6 +38,7 @@ JOINT = (.165, .235), (1.15, 1.04)                                              
 CHEST = .73                                                     # how wide the chest is beside the shoulders, sleeves and all: the arms hang OUTSIDE it (nine cartoon suits and a real one: .67 to .80; ours was .92 to 1.0, so the joint sat inside the chest)
 LEAN = (3.5, 6.)                                                # how far out each hanging upper arm leans, degrees: the two are never the same (references/shoulders: 2 to 7; ours was 11.5 on both)
 SET_BACK = .026                                                 # side on, the shoulder sits this far behind the middle of the chest: the sleeve covers the back half of the coat, not its front
+SIDE = dict(m=(.65, .73, .68), f=(.85, .86, .67), child=(.74, .82, .74))      # how deep a body is from the side beside how wide it is drawn from the front, at the chest, waist and hips (6,068 measured people, clothes allowed for: references/anatomy; ours were .77, .82, .81): one rule for every build, so front and side are the same person. A child under about 12 is rounder: 7,119 measured children
 LINE = .0030                                                    # the pen, metres
 PEN = .5                                                        # every line's thickness, bodies and faces alike (Sam, 23 Dec: "Thinnest is superior by far"; 1 was the first, thicker pen)
 wrap = lambda a: (a + 180) % 360 - 180
@@ -382,11 +383,11 @@ def body(G, pts):
 
 
 # Turned a little towards us (Sam, 25 Dec, the shop queue: "everyone turned slightly inwards"). A fourth FLAT drawing, made from the front one: everything drawn on the body slides across it the way he
-# faces, most in the middle and nothing at the edges, and the body is a little narrower. No solid is turned and nothing is shaded. Every garment is laid by body(), so every garment has it.
-INWARD = 38.                                                    # how far round the limbs hang and the feet point, degrees
-NARROW, ACROSS = .86, .34                                       # how wide the body is beside the front one; how far its middle line goes, share of the half width there
+# faces, most in the middle and nothing at the edges, and the body is as narrow as his own depth makes it. No solid is turned and nothing is shaded. Every garment is laid by body(), so every garment has it.
+INWARD = 27.                                                    # how far round he is, degrees: ONE turn for the whole person, the head's own (blocks_face.TURNED). Until 29 Dec each part had its own, set by eye: the head 27, the feet 38, the trunk as narrow as at 48, the hips as at 52, so
+#                                                                 a turned person was a thinner one under the same head (Sam: "tell me that those are the same faces and body dimensions, just turned"). How wide each height comes out is worked out from that person's own width and depth (_inward)
 HANGS = .62                                                     # how much of a hanging arm's reach ahead of him is taken back
-SHOULDERS, HIPS = (.80, .84), .62                               # the near and the far shoulder's distance from the spine, and the hips', beside the front drawing's
+SHOULDERS, HIPS = (math.cos(math.radians(INWARD)),) * 2, math.cos(math.radians(INWARD))      # the near and the far shoulder's distance from the spine, and the hips', beside the front drawing's
 
 
 def _inward(G, x, y, h=None):
@@ -395,10 +396,17 @@ def _inward(G, x, y, h=None):
         ys = np.linspace(-.12, .43, 23)
         n = _neck_w(G) * 1.18
         G['half'] = np.r_[ys, .475, .505, .60], np.r_[[_w(G, q)[0] for q in ys], (_w(G, .43)[0] + 2 * n) / 3, n, n]
+        c_, s_ = math.cos(math.radians(INWARD)), math.sin(math.radians(INWARD))
+        R = np.array([_w(G, q) for q in ys])                       # his half width, and how far his front and back stand from the middle, at each height
+        wide = [np.hypot(c_, s_ * (f + b) / (2 * w)) for w, f, b in R]       # an oval as wide and as deep as he is, turned
+        G['oval'] = np.r_[ys, .475, .505, .60], np.r_[wide, [wide[-1], .97, .97]], np.r_[[min(s_ * f / w, .46 * q) for (w, f, _), q in zip(R, wide)], [.36, .34, .34]]
     h, d = h or float(np.interp(max(y, .0), *G['half'])), G['turned']
+    narrow, across = (float(np.interp(y, G['oval'][0], G['oval'][i])) for i in (1, 2))      # how wide he is there beside the front drawing; how far his middle line goes, share of the half width
     u = x * d / h                                                 # + the way he faces
     c = min(1., max(-1., u))
-    return d * h * (NARROW * u + ACROSS * (1 - c * c))
+    if G['s']['wear'] == 'armour':                               # a bare neck is round: its sides stay where they are, only what is on the chest goes round
+        across *= float(np.clip((.525 - y) / .025, 0, 1))
+    return d * h * (narrow * u + across * (1 - c * c))
 
 
 # ------------------------------------------------------------------------------------------------ the page
@@ -589,7 +597,8 @@ def _trim(G, g):
         q = min(1., to / c)
         waist = to + (w - c) if w > c else max(w * q, .86 * to, w * (.97 if s['sex'] == 'f' else .92))
         legs = s['hipx'] + .100 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) + .004      # the coat still goes round the trousers
-        G[key] = q, min(1., waist / w), min(1., max(h * q, legs, waist * .94) / h)
+        thigh = s['hipx'] + .086 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) + .006      # (a hem is let out where the thighs are wider than the shirt was cut)
+        G[key] = q, min(1., waist / w), max(min(1., max(h * q, legs, waist * .94) / h), thigh / h)
     return G[key]
 
 
@@ -600,7 +609,25 @@ def _w(G, y, grow=None):
     _, _, _, w, f, b = B.body_ring(J, y, g)
     q = G['s'].get('deep', 1.)                                      # how thick the body is, seen from the side
     t = float(np.interp(y, *_TRIM_Y(G, g)))
+    q *= float(np.interp(y, *_side_trim(G, g)))
     return w / G['k'] * t, f / G['k'] * q, b / G['k'] * q
+
+
+def _side_trim(G, g):
+    """(heights, shares): what the solid body's depth is taken by, so that the side view is as deep as a real person of the width the front view shows (SIDE). Never deeper than it was, and never thinner than his legs."""
+    key = ('side', g)
+    if key not in G:
+        s, J, k = G['s'], G['J'], G['k']
+        deep = s.get('deep', 1.)
+
+        def share(y, r):
+            _, _, _, w, f, b = B.body_ring(J, y, g)
+            return min(1., max(r * 2 * w * float(np.interp(y, *_TRIM_Y(G, g))), least if y < .1 else 0.) / max((f + b) * deep, 1e-6))
+        lk = .35 + .65 * s['limb']
+        least = (2 * LEG_SIDE[0] * lk * s.get('thighs', 1.) * deep + .012) * k
+        c, w, h = (share(y, r) for y, r in zip((.33, .14, 0.), SIDE['child' if s['size'] < .88 else 'm' if s['sex'] == 'm' else 'f']))
+        G[key] = (-.03, .03, .10, .18, .28, .39, .46, .50), (h, h, h * .4 + w * .6, w, c, c, c + (1 - c) * .15, 1.)
+    return G[key]
 
 
 def _TRIM_Y(G, g):
@@ -637,6 +664,9 @@ def _bent(G, a, m, e, r=.05):
     return B.bend(np.r_[a, 0], np.r_[m, 0], np.r_[e, 0], r * k)[:, :2]
 
 
+LEG_SIDE = [.090, .090, .082, .071, .068, .066, .062, .060, .061]    # half a leg's thickness from the side, hip to ankle: a thigh is about as deep as it is wide (it was a fifth deeper)
+
+
 def _legs(S, G, sides):
     s, k = G['s'], G['k']
     if s.get('bare'):                                              # bare legs, for a skirt or dress (blocks_skirts)
@@ -652,7 +682,7 @@ def _legs(S, G, sides):
         if not boot:
             _shoe(S, G, sd, dk(s['shoe'], f))
         if G['side']:
-            r, end = [.100, .100, .088, .073, .069, .067, .062, .060, .061], A + (K - A) * .02
+            r, end = LEG_SIDE, A + (K - A) * .02
         else:
             r, end = [.084, .085, .079, .069, .066, .065, .061, .060, .062], A + (K - A) * .02
             if G['tip'] > TIP and G.get('sat', 0) > .3:                 # his lap shows: the knee, nearest us, runs down into the shin with no bulge
@@ -675,8 +705,9 @@ def _legs(S, G, sides):
             kb = K[1] - .070 * k * lk
             tt, r0, r1 = np.linspace(0, 2 * np.pi, 48), un * .97, (.034 if not G['act'] else .078) * k      # in the air his seat is round, no chair's corner
             ring = lambda c, r: np.asarray(c) + r * np.stack([np.cos(tt), np.sin(tt)], 1)
-            far_ = H[0] - (max(.112, _w(G, 0.)[2] - .034) * k - (r1 - .034 * k)) * g           # his seat is as deep as what he wears over it: no gap between the shirt and the chair, whatever his build
-            S.poly(cv2.convexHull(np.vstack([ring(H + [-.050 * k * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
+            bk_ = (_w(G, 0.)[2] + .001) * k                              # his seat is as deep as what he wears over it, no more and no less: no gap between the shirt and the chair, and no trousers bulging out behind the shirt
+            far_ = H[0] - (bk_ - r1) * g
+            S.poly(cv2.convexHull(np.vstack([ring(H + [-min(.050 * k, bk_ - r0) * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
             if w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
         sat_ = G.get('sat', 0) > .3
@@ -688,6 +719,9 @@ def _legs(S, G, sides):
             m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.86, .92, 1]))
             if not boot:
                 _hem(S, G, sd, m, path[-1], rr[-1])
+        if G['side'] and sd == G['near'] and _high(G):
+            m = m | _seat_side(S, G)
+            m = m | _close(m, .26 * k * S.px) & S.disc(H + [0, .02 * k], .19 * k)      # the crease of the hip in one easy curve, whatever the stride
         S.shape(m, dk(s['legs'], f))
         if lap_:
             S.shape(_thigh(S, H, K, k, lk * th), dk(s['legs'], f))
@@ -702,15 +736,32 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
-    if _high(G) and len(sides) == 2:
+    if _high(G) and len(sides) == 2 and not G['side']:
         _seat(S, G, sides[-1])
 
 
 def _high(G):
     """How high the trousers come over a tucked shirt (metres above the hips), stood up and seen from the front or behind; nought: the shirt ends at the hips, as it did (its people looked all shirt under
-    crossed arms: Sam, 29 Dec, "weird proportions"; a real waistband sits just under the elbows). Side on and sat it still ends at the hips."""
+    crossed arms: Sam, 29 Dec, "weird proportions"; a real waistband sits just under the elbows). Side on too since 29 Dec (her shirt was 10 cm longer there). Sat it still ends at the hips."""
     s = G['s']
-    return 0. if G['side'] or G['act'] or G.get('sat', 0) > 0 or s.get('bare') else s.get('high', 0.)
+    if G['side'] and any(B.unit(G['kn' + sd] - G['hip' + sd])[1] > -.42 for sd in 'LR'):       # a thigh lifted past 65 degrees: he sits
+        return 0.
+    return 0. if G['act'] or G.get('sat', 0) > 0 or s.get('bare') else s.get('high', 0.)
+
+
+def _seat_side(S, G):
+    """Side on, the top of the trousers: waistband, belly and seat, as a mask that is drawn as one piece with the near leg, with one line round both."""
+    s, k, g = G['s'], G['k'], G['face']
+    ys = np.linspace(_high(G) + .004, -.01, 7)
+    r_ = LEG_SIDE[1] * (.35 + .65 * s['limb']) * s.get('thighs', 1.) * (1 + (s.get('deep', 1.) - 1) * .95)
+    H, K = G['hip' + G['near']], G['kn' + G['near']]
+    d = B.unit(K - H)
+    n = np.array([-d[1], d[0]])
+    n = n if n[0] * g > 0 else -n                                   # towards the front
+    at = lambda q, x: H + d * q * k + n * x * k
+    fr = body(G, [((_w(G, y)[1] - .006) * g, y) for y in ys])
+    bk = body(G, [(-(_w(G, y)[2] - .004) * g, y) for y in ys])
+    return S.poly(_curve(np.vstack([fr, [at(.10, r_ - .001), at(.16, r_ * .97 - .004)], [at(.165, 0)], [at(.15, -r_ * .95 + .004), at(.10, -r_ - .001)], bk[::-1]])))
 
 
 def _hip_w(G, y):
@@ -718,7 +769,7 @@ def _hip_w(G, y):
     return float(np.mean([_w(G, max(y + q, -.03))[0] for q in np.linspace(-.09, .09, 13)]))
 
 
-NECK_FAR = .80                                                      # how much of the neck's far half shows turned in, beside its front width
+NECK_FAR = .97                                                      # how much of the neck's far half shows turned in, beside its front width: a neck is round, so all but what the collar's own turn takes (it was .80 to hide inside a collar drawn too narrow, 29 Dec)
 
 
 def _seat(S, G, over):
@@ -1022,8 +1073,9 @@ def _torso(S, G):
         P = np.vstack([c, (c * [-1, 1])[::-1]])
     else:
         g = G['face']
-        fr = [(_w(G, y)[1] * 1.0, y) for y in np.linspace(.455, .02, 13)]
-        bk = [(-(_drape if s['wear'] == 'robe' else _w)(G, y)[2] * 1.0, y) for y in np.linspace(.455, .02, 13)]
+        tuck = _high(G)
+        fr = [(_w(G, y)[1] * 1.0, y) for y in np.linspace(.455, tuck or .02, 13)]
+        bk = [(-(_drape if s['wear'] == 'robe' else _w)(G, y)[2] * 1.0, y) for y in np.linspace(.455, tuck or .02, 13)]
         if s['wear'] == 'bomber':                                    # a padded front: one round line over chest and belly
             fr = _over(fr)
         elif s['belly'] > .03:                                         # cloth hangs from a big belly's furthest point, it does not tuck back in under it
@@ -1034,6 +1086,8 @@ def _torso(S, G):
             fr = [(float(q[i:i + 3] @ (.25, .5, .25)), y) for i, (_, y) in enumerate(fr)]
         fr = [(.050, .492)] + fr + [(fr[-1][0] + (-.008 if s['belly'] > .03 and s['wear'] != 'bomber' else .006), -.06 if hem < -.08 else -.03), (fr[-1][0] + (-.014 if s['belly'] > .03 and s['wear'] != 'bomber' else .010) - 1.6 * gath(hem), hem)]
         bk = ([(-.060, .514), (-.082, .494)] if s.get('short') else [(-.052, .535), (-.075, .505)] if s['wear'] != 'armour' else [(-.040, .497), (-.070, .491)]) + bk + [(bk[-1][0] - .004, -.06 if hem < -.08 else -.03), (bk[-1][0] + .002 + 1.6 * gath(hem), hem)]
+        if tuck:                                                      # the shirt ends at the waistband: no tail over the seat
+            fr, bk = [q for q in fr if q[1] >= tuck - 1e-6], [q for q in bk if q[1] >= tuck - 1e-6]
         a, b = _curve(np.array(fr), False), _curve(np.array(bk), False)
         P = np.vstack([a, b[::-1]]) * [g, 1]
     if not G['side'] and s.get('guard') and not s.get('soft_guard'):                              # a raised arm takes the corner of the chest up with it
@@ -1619,6 +1673,15 @@ def _stand(S, G, n, q):
 SLEEVE = {'coat': [.027, .045, .056, .057, .056, .055, .052, .051], 'robe': [.027, .045, .056, .058, .062, .066, .073, .080], 'bomber': [.028, .046, .058, .060, .059, .057, .050, .045]}
 
 
+BARE = (0, .10, .22, .36, .47, .53, .64, .84, 1), (.048, .062, .060, .056, .0465, .0445, .0465, .0355, .0275)        # half a man's bare arm, shoulder to wrist (a real forearm and wrist: references/anatomy; the wrist was .034)
+
+
+def _bare_r(s, t, lk):
+    """Half a bare arm's thickness along it. Muscle grows with the build, bone hardly does: a strongman's wrist is little thicker than anybody's (it was 80 in 100 too thick)."""
+    bone = np.interp(t, [.30, .50, .64, 1], [0, .35, .45, .75])
+    return np.interp(t, *BARE) * (lk if lk <= 1 else lk - (lk - 1) * bone) * (1. if s['sex'] == 'm' else np.interp(t, [.36, .64], [.84, .94]))
+
+
 def _arm(S, G, sd):
     s, k = G['s'], G['k']
     lk = (.3 + .7 * s['limb']) * s.get('arms', 1.)
@@ -1644,14 +1707,14 @@ def _arm(S, G, sd):
     path = _bent(G, Sh + o, E, Wr, .05 + .10 * hang * (_turn(Sh, E, Wr) < 50))
     t = B.along(path)
     if wear == 'armour':                                             # a bare arm, muscled
-        rr = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk
+        rr = _bare_r(s, t, lk) * k
     else:
         rr = np.interp(t, [0, .08, .20, .35, .5, .62, .85, 1], SLEEVE.get('coat' if s.get('robe_long') else wear) or ([.026, .043, .054, .055, .052, .050, .046, .044] if s['sex'] == 'm' else [.023, .038, .048, .050, .049, .047, .043, .042])) * k * lk
     if s.get('short'):                                               # a short sleeve (its length, share of the upper arm) over a bare, muscled arm
         slim = 1. if s['sex'] == 'm' else .84                          # a woman's bare arm and short sleeve are as much slimmer as her long sleeve is (both were a man's: big round sleeves on Karen; Sam, 29 Dec)
         crossed = not G['side'] and G.get('arm', {}).get(sd) in ('fold_over', 'fold_under')
         cut = s['short'] * np.linalg.norm(E - Sh) / (np.linalg.norm(E - Sh) + np.linalg.norm(Wr - E))
-        ra = np.interp(t, [0, .10, .22, .36, .47, .53, .64, .84, 1], [.048, .062, .060, .057, .049, .048, .052, .040, .034]) * k * lk * slim
+        ra = _bare_r(s, t, lk) * k
         ub = np.linspace(max(0., cut - .06), 1, 60)                     # (the path has few points along a straight bone: the bare arm began below its sleeve)
         ba = S.tube(np.stack([np.interp(ub, t, path[:, j]) for j in (0, 1)], 1), np.interp(ub, t, ra), start=False)
         if crossed and sd not in G.get('tucked', ()):                  # bare arms crossed: forearm and hand are one piece of skin, so no wrist line runs through the hand (Sam, 29 Dec: "stray lines")

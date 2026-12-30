@@ -500,6 +500,7 @@ def _shades(S, G):
     """Sunglasses pushed up on the head, the way they are worn: one frame lying across the front of the hair, its lower rims just at the hairline (higher, it perched on the crown: Sam, 29 Dec, "a bit too high on head"),
     its arms running back over the hair to the tops of the ears. Turned in, they go round with the head, the far lens narrower, and BOTH arms show: the near one whole, the far one down the far edge of the hair
     (Sam, 29 Dec: "no opposite strap is visible at 3/4"). Before that they were two loose discs over the forehead, still facing front on a turned head."""
+    import blocks_face as BF
     import blocks_poses as PO
     from blocks_dd_b import _curve
     if G['view'] == 'back':
@@ -532,7 +533,7 @@ def _shades(S, G):
             z = np.array([edge(sg * (e + 1), ear - 62), ear - 62])
             arm([h_, h_ * .5 + z * .5 + [sg * 5, -4], z], 6.)
         elif tin:                                                               # the near one: back over the hair on our side to the top of the ear
-            z = np.array([edge(sg * (e - 6), ear - 40), ear - 42])
+            z = np.array([edge(sg * (e - 6), ear - 40) + sg * (20 - BF.EAR_IN), ear - 42])      # the top of the ear, wherever the head's own drawing stands it
             arm([h_, h_ * .62 + z * .38 + [sg * 14, -8], h_ * .28 + z * .72 + [sg * 10, -4], z], 6.5)
         else:
             arm([h_, (sg * 107, top + 26), (sg * 119, top + 54), (sg * (e + 6), ear - 40)], 6.5)

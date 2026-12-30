@@ -507,7 +507,7 @@ def said_as(ex):
 PIVOT = np.array([0, 130, -90.0])                 # the head turns on the top of the neck
 
 TURNED = 27.                                      # a head turned a little towards us: how far round, degrees. ONE number for every part of the face; where each part goes is measured (_measured), never set by eye
-EAR_IN, JAW_RUN = 17., 70.                         # turned in: how far inside the edge of the head the near ear sits (the hair shows behind it); how far below its lobe the jaw joins its own line
+EAR_IN, JAW_RUN = 3., 70.                         # turned in: how far inside the edge of the head the near ear sits (the hair shows behind it); how far below its lobe the jaw joins its own line
 SHAKE_EDGE = .7                                   # how much less than the middle of the face its outline, hair and ears move in a head shake
 
 
@@ -546,7 +546,10 @@ class Draw:
         if neck is not None:                                     # filled in between its rings
             if shake or self.turned:                             # the top of the neck goes with the jaw, or its corner shows beside the cheek; at the collar it stands still
                 n_ = np.asarray(neck, float); q = n_.reshape(-1, 3); w = 1 - ss(q[:, 1], F.P['mouth_y'] + 10, max(F.y1 + 30, F.P['mouth_y'] + 60))
-                q = q + (self._slid(q) - q) * w[:, None] * (1 if self.R[0, 0] > 0 else -1); neck = q.reshape(n_.shape)
+                o_ = q; q = q + (self._slid(q) - q) * w[:, None] * (1 if self.R[0, 0] > 0 else -1)
+                if self.turned:                                  # a neck is round: turned, its far side stands as far out as it did
+                    q[:, 0] = np.where(o_[:, 0] * self.turned > 0, self.turned * np.maximum(q[:, 0] * self.turned, o_[:, 0] * self.turned), q[:, 0])
+                neck = q.reshape(n_.shape)
             v = np.concatenate([neck, neck[:, :1]], 1).astype(np.float32); step = .55 if scale > .4 else .8
             nr, nc = int(np.linalg.norm(np.diff(v, axis=0), axis=2).max(1).sum() / step) + 2, int(np.linalg.norm(np.diff(v, axis=1), axis=2).sum(1).max() / step) + 2
             a, b = np.meshgrid(np.linspace(0, v.shape[1] - 1, nc, dtype=np.float32), np.linspace(0, len(v) - 1, nr, dtype=np.float32))
@@ -599,8 +602,9 @@ class Draw:
         if not self.slide and not self.shake and not self.turned:
             return X
         X = np.array(X, float)
-        if self.turned:
-            X[:, 0] = self._inward(X[:, 0], X[:, 1])
+        if self.turned:                                          # the face slides; what stands behind it (the hair over the ears, the back of the skull) goes where its own depth puts it at the same turn. Until 29 Dec it was slid like the face,
+            t, g = np.radians(TURNED), np.maximum(ss(-X[:, 2], 78, 112), ss(-X[:, 1], 70, 130)) * (not self.F.knit)     # (and the crown, whose hair stands further forward than the brow) and the back of the head came out up to a tenth of its width short, with hair hanging down beside the far eye (Sam: "It's also the shape of the skull that seems slightly off")
+            X[:, 0] = self._inward(X[:, 0], X[:, 1]) * (1 - g) + (X[:, 0] * np.cos(t) + self.turned * (X[:, 2] - PIVOT[2]) * np.sin(t)) * g
         x, y = X[:, 0].copy(), X[:, 1].copy()
         if self.slide:
             X[:, 1] = y + 2.0 * self.slide * (1 - .55 * ss(np.abs(x), 35, 125)) * (.45 + .55 * ss(y, self.F.y0, self.F.y0 + 110)) * (1 - .35 * ss(y, self.P['mouth_y'], self.F.y1))
@@ -633,8 +637,9 @@ class Draw:
             c, s_ = np.cos(np.radians(TURNED)), np.sin(np.radians(TURNED)); ys = np.arange(F.y0, F.y1 + 1, 4.); u = np.linspace(-1, 1, 161); hw = np.maximum(F.hw(ys), 24.)[:, None]; h = float(hw.max())
             w = np.maximum(hw, h * np.where(ys < 20, .92, .60)[:, None]); w = gaussian_filter(w, (3, 0), mode='nearest')      # (hair stands out past the skull at the crown and beside the chin: it goes with it, no kink where the skull ends)
             X = u[None] * w; Z = F.Z(np.clip(X, -.96 * hw, .96 * hw).ravel(), np.repeat(ys, len(u))).reshape(X.shape); Z = np.maximum(Z, -96.); q = X * c + (Z - PIVOT[2]) * s_
-            q -= self._past_cheek() * s_ * ss(-X / hw, .55, 1.)      # the near cheek runs on back to the ear
-            m = len(u) // 2; least = .14 * np.abs(np.diff(X, axis=1))
+            lobe = self.P['ear']['y'] + max(p[1] for p in self.P['ear']['shape']) if 'ear' in self.P else 60.
+            q -= self._past_cheek() * s_ * ss(-X / hw, .55, 1.) * (1 - ss(ys, lobe - 30, lobe + 25) * (not F.knit))[:, None]      # the near cheek runs on back to the ear; under the lobe the jaw goes straight down to the chin, as the person's own does (run back all the way down, a narrow jaw came out square and 14 in 100 too wide: Sam, 29 Dec, "something is still off")
+            m = len(u) // 2; least = .05 * np.abs(np.diff(X, axis=1))      # (.14 pushed the far cheek out a tenth past where it is)
             for k in range(m + 1, len(u)):
                 q[:, k] = np.maximum(q[:, k], q[:, k - 1] + least[:, k - 1])
             for k in range(m - 1, -1, -1):
@@ -698,6 +703,11 @@ class Draw:
         m = getattr(self, 'near_ear', None)
         if m is not None:
             self.N[m > 0] = EARL if self.turned > 0 else EARR; self.D[m > 0] = 200; self.near_ear = None
+            j, k = np.nonzero(m); lo = j.max(); r = RES; at = k[j > lo - 5 * r].mean(); X = np.arange(self.N.shape[1])[None]; Y = np.arange(self.N.shape[0])[:, None]      # the lobe runs into the cheek: no notch of hair shut in between them
+            f = np.flatnonzero(np.isin(self.N[min(int(lo + 30 * r), len(self.N) - 1)], (SKIN, BEARD))); f = (f.min() if self.turned > 0 else f.max()) if len(f) else at
+            q = (self.N == HAIR) & (Y > lo - 22 * r) & (Y < lo + 30 * r) & ((X - at - (f - at) * np.clip((Y - lo) / (30 * r), 0, 1)) * self.turned > 0); e = self.N[(cv2.dilate(q.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & np.isin(self.N, (SKIN, BEARD))]
+            if len(e):
+                self.N[q] = np.bincount(e).argmax(); self.D[q] = -90
 
     def _ear_front(self):
         """The stretch down the front of the near ear with no line, between where the rim curls in and the lobe: there the ear grows out of the cheek."""
@@ -715,7 +725,7 @@ class Draw:
         side = np.vstack([np.asarray(q, float)[:, :2] for q in [d.skull] + [q for _, q, _ in d.hair]]); lo, hi = side[:, 0].min(), side[:, 0].max()
         k = (np.hypot(a * np.cos(t), (hi - lo) / 2 * np.sin(t)) - ((lo + hi) / 2 - PIVOT[2]) * np.sin(t)) / max(60., PIVOT[2] - lo)      # an oval as wide as from the front and as deep as from the side, turned: how far back it reaches
         bald = np.asarray(d.skull, float)[:, :2]; bald = bald[bald[:, 1] < 100]
-        return [((np.c_[self.turned * (np.minimum(q[:, 0], -78.) + 90) * k, q[:, 1] + .9 * self.slide, np.full(len(q), -140.)] - PIVOT) @ self.R.T + PIVOT, i) for q, i in ([] if d.hair else [(bald, SKIN)]) + [(np.asarray(q, float)[:, :2], HAIR) for _, q, _ in d.hair + [h for h in d.tail if not h[0].get('top')]]]
+        return [((np.c_[self.turned * (np.minimum(q[:, 0], -78.) + 90) * k, q[:, 1] + .9 * self.slide, np.full(len(q), -140.)] - PIVOT) @ self.R.T + PIVOT, i) for q, i in ([(np.asarray(d.hair[0][1], float)[:, :2] if d.hair else bald, HAIR if d.hair else SKIN)]) + [(np.asarray(q, float)[:, :2], HAIR) for _, q, _ in d.hair[1:] + [h for h in d.tail if not h[0].get('top')]]]
 
     def _crown(self, on):
         """The top of the head as round as this person's own front drawing has it, over what is drawn so far (on): row by row, as wide beside the width at the brow as it is there."""
@@ -725,11 +735,16 @@ class Draw:
             k = np.clip(((C[:, 1] - ys[0]) / 3).astype(int), 0, len(ys) - 1); lo, hi = np.zeros(len(ys)), np.zeros(len(ys)); np.minimum.at(lo, k, C[:, 0]); np.maximum.at(hi, k, C[:, 0])
             lo, hi = lo / lo[-3], hi / hi[-3]; g = np.exp(-.5 * (np.arange(-3, 4) / 1.4) ** 2); g /= g.sum(); f = lambda v: np.convolve(np.pad(v, 3, mode='edge'), g, 'valid')    # noqa: E731
             F._dome = np.r_[ys[0] - 3.5, ys[0] - 2.5, ys], np.r_[.12 * lo[0], .55 * lo[0], f(lo)], np.r_[.12 * hi[0], .55 * hi[0], f(hi)]
-        ys, lo, hi = F._dome; r = RES; row = int((top - self.box[1]) * r); x = np.flatnonzero(on[min(row, len(on) - 1)]); q = np.zeros(on.shape, np.uint8)
+            import blocks_side as SD
+            d = SD.Draw(F, 1., 0., {}, 1., 1.); q = np.vstack([np.asarray(p, float)[:, :2] for p in [d.skull] + [p for _, p, _ in d.hair]]); mid = []
+            for v in F._dome[0]:                                 # and its middle stands as far forward at each height as the side drawing has it
+                z = q[np.abs(q[:, 1] - max(v, q[:, 1].min() + 8)) < 14, 0]; mid.append((z.min() + z.max()) / 2 if len(z) > 1 else np.nan)
+            mid = np.array(mid); ok = np.isfinite(mid); mid = np.interp(F._dome[0], F._dome[0][ok], mid[ok]) if ok.any() else np.zeros(len(mid)); F._dome += ((mid - mid[-1]) * np.sin(np.radians(TURNED)),)
+        ys, lo, hi, fwd = F._dome; r = RES; fwd = fwd * self.turned * r; row = int((top - self.box[1]) * r); x = np.flatnonzero(on[min(row, len(on) - 1)]); q = np.zeros(on.shape, np.uint8)
         if not len(x):
             return q > 0
         a, b = x[0], x[-1] + 1; m = (a + b) / 2; t = np.stack([(np.r_[ys, ys[::-1]] - self.box[1]) * r], 1)
-        e = np.r_[m + (a - m) * lo, (m + (b - m) * hi)[::-1]]; cv2.fillPoly(q, [np.round(np.c_[e, t] * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
+        e = np.r_[m + fwd + (a - m) * lo, (m + fwd + (b - m) * hi)[::-1]]; cv2.fillPoly(q, [np.round(np.c_[e, t] * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
         return q > 0
 
     def _backhead(self):
@@ -746,8 +761,31 @@ class Draw:
                 on = np.isin(self.N, (HAIR, HAIRIN, SKIN)) | (m > 0); q = cv2.copyMakeBorder(on.astype(np.uint8), 80, 80, 80, 80, cv2.BORDER_CONSTANT, value=0)
                 q = self._crown(q[80:-80, 80:-80] > 0)
                 yy = np.arange(self.N.shape[0])[:, None] / r + self.box[1] < -40; m = (m > 0) | (q & yy & (self.N == 0))
-            on = (m > 0) & np.isin(self.N, (0, SKIN, NECK) if i == HAIR else (0,))
+            if not n:
+                yy = np.arange(self.N.shape[0])[:, None] / r + self.box[1] < (-20 if i == HAIR else 95); m = m * yy      # (lower down the hair behind the ear is there already, where its own depth puts it)
+            on = (m > 0) & np.isin(self.N, (0, SKIN, NECK) if i == HAIR and not self._locks() else (0,))      # hair that hangs beside the face is there already: its back lies behind the neck, not over it as a black slab
             on &= ~((self.N == SKIN) & (self.D > -100)); self.N[on] = i; m = (m > 0) & (self.N == i); self.D[m] = np.maximum(self.D[m], -140)
+            if not n and i == HAIR and self._locks():             # hair hanging beside the face is one curtain: no slit where the front drawing's strand and the back of the hair part
+                w = int(15 * r) | 1; q = np.pad((self.N == HAIR).astype(np.uint8), w); q = cv2.morphologyEx(q, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w)))[w:-w, w:-w]
+                X = (np.arange(self.N.shape[1]) / r + self.box[0])[None] * self.turned; Y = (np.arange(self.N.shape[0]) / r + self.box[1])[:, None]
+                q = (q > 0) & (self.N != HAIR) & (X < -70) & (Y > 20); self.N[q] = HAIR; self.D[q] = -90
+            if not n and not self._locks() and 'ear' in self.P:      # behind the ear the back of the hair runs down to the nape in one easy line (it stepped in and out again there)
+                X = (np.arange(self.N.shape[1]) / r + self.box[0])[None] * self.turned; Y = (np.arange(self.N.shape[0]) / r + self.box[1])[:, None]
+                j, k = np.nonzero((self.N == i) & (X < -60) & (Y > -70) & (Y < (150 if i == HAIR else 90)) & ((i == HAIR) | (self.D < -100)))
+                if len(j) > 9:
+                    q = np.zeros(self.N.shape, np.uint8); cv2.fillConvexPoly(q, cv2.convexHull(np.c_[k, j].astype(np.int32)), 1); q = (q > 0) & (self.N == 0); self.N[q] = i; self.D[q] = -140
+
+        if 'ear' in self.P and not self.F.knit:                  # on our side nothing is left open between the neck and the jaw, and no scrap of cheek is shut in between beard and hair
+            N = self.N if self.turned > 0 else self.N[:, ::-1]; mid = int((0 - self.box[0]) * r) if self.turned > 0 else N.shape[1] - int((0 - self.box[0]) * r)
+            q = (N[:, :mid] == 0) & (np.maximum.accumulate(N[:, :mid] == NECK, 1)); N[:, :mid][q] = NECK
+            for ids in ((SKIN,), (0, NECK, EARL, EARR)) if self._locks() else ((SKIN,), (NECK,)):
+                k, lab, st, _ = cv2.connectedComponentsWithStats(np.isin(self.N, ids).astype(np.uint8), connectivity=4)
+                for j in np.flatnonzero(st[:, 4] < 500):
+                    if not j:
+                        continue
+                    q = lab == j; e = self.N[(cv2.dilate(q.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~q]; e = e[np.isin(e, (HAIR, BEARD, SKIN))]
+                    if len(e):
+                        self.N[q] = np.bincount(e).argmax()
 
     def px(self, X):
         return (X[:, :2] - [self.box[0], self.box[1]]) * self.S
@@ -784,7 +822,7 @@ class Draw:
             far = {1.: EARR, -1.: EARL}.get(self.turned)
             for a, C_, I_, mid_, jaw_, hair_ in F.batches():
                 if far and (I_ == far).any():                    # turned in, the far ear is behind the face
-                    C_ = C_.copy(); C_[I_ == far] = C_[I_ == far] * [.5, 1, 1] - [0, 0, 60]
+                    C_ = C_.copy(); C_[I_ == far] = [0, 0, -300]      # (squeezed up to the edge it left specks at the temple)
                 if self.turned and self._front_crown() > -9e3 and not any(h.get('top') for h in self.P['hair']):      # (a bun tied on the crown turns with the front drawing it belongs to)
                     C_ = C_.copy(); q = ((C_[:, 1] < self._front_crown()) | (C_[:, 1] < self._front_crown() + 50) & (C_[:, 2] < -165) & (np.abs(C_[:, 0]) < 50)) & (I_ == HAIR); C_[q] = [0, 0, -300]
                 if far and self._locks():                        # long hair lies over it, as from the front
@@ -1051,6 +1089,8 @@ class Draw:
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
+                if sg * self.turned < 0 and not P.get('hair') and not self.F.knit:      # on a bald head the skull shows behind the ear: the ear's own rim is drawn on it
+                    q = smooth(P['ear']['shape'], 160, True); lo_, hi_ = q.min(0), q.max(0); a_ = np.arctan2(q[:, 1] - (lo_[1] + hi_[1]) / 2, q[:, 0] - (lo_[0] + hi_[0]) / 2); q = q[np.argsort(a_)]; self.stroke(self._near_ear(*q.T), P.get('lw', 2.6), INK, clip=self.mask([i, SKIN]), flat=True)
                 if sg * self.turned < 0:
                     self.stroke(self._near_ear(*self._ear_front().T), 7, c.get('ear', c['skin']), ends=(1, 1), clip=self.mask([i, SKIN]), flat=True)
                 for ln in P['ear'].get('lines', []):
