@@ -4,13 +4,22 @@
 A practice job on the kit, no film. The before picture: animations/children-before.jpg (5, 8 and 11 year olds; front, turned, side; faces under it).
 
 ## Where things stand
-- **Rules that bite next:** Statement Three (house style first: read `guides/satire.md` "The look"), 104 (beside real photos), 30 (why the first go failed, told to him)
-- **Done (chat body-audit, 29 Dec):** looked at, measured, cause found (below). Nothing drawn yet
-- **Next:** Opus, high effort (a new drawing tool). Build it, look, send Sam one before and after picture, his Y. Then switch it on for everyone
-- **Build on branch `claude/magical-galileo-4lu9bl`** (the mended bodies and turned heads; Sam: "very good"). It is NOT on the main line yet: Keyboard Karen's main chat merges it once Sam passes the animatic. So no kit code of this job on the main line before that; notes and pictures may go there
-- **Needs Sam:** nothing yet
-- **Not yours:** Keyboard Karen (it has no children); Harry and Ron (their own traced heads); the neck of the grown-ups (his choice, never raise it)
-- **Read:** this page; notes/body-audit-job.md (its last two parts); guides/satire.md "The look"
+- **Rules that bite next:** Statement Three (house style first), 104 (beside real photos), 30
+- **BUILT 30 Dec** (chat "children", branch `claude/children-kit`, which starts from `claude/magical-galileo-4lu9bl`). Before and after sent to Sam: animations/children-after.jpg
+- **Needs Sam:** Y or N: use these children in every film from now on?
+- **Next, on his Y:** once Keyboard Karen's main chat has merged `claude/magical-galileo-4lu9bl` into the main line, merge `claude/children-kit` too (`git fetch origin claude/children-kit && git merge FETCH_HEAD`). No kit code of it on the main line before that. On a N: his note first, then `blocks_young.STYLE` / `ROUND` (how childlike) or `blocks_shapes.KIDS` (the body)
+- **Not yours:** Keyboard Karen; Harry and Ron (their own traced heads); the neck of the grown-ups (his choice, never raise it)
+
+## How it works now (30 Dec)
+- **`source/blocks_young.py`:** `young(P, age, sex)` takes a finished grown-up head and grows it back; any haircut, nose, face shape, glasses, skin. `GROWN` holds the measured shares, `STYLE` and `ROUND` what is added on top for looks (most at 5).
+- **The growth figures were checked and replaced.** From memory they were near for boys, but girls are further grown at every age. Now the 3D Facial Norms study (2,024 people of 3 to 40, https://stacks.cdc.gov/view/cdc/39061; read the PDF itself: a page reader garbled its charts into the tables). NOT from it, still from memory: skull height, ear, neck.
+- **Asked for by age everywhere:** the stand-ins (boy_5 ... girl_15: face 'made-boy-5'), `blocks_folk.someone` and `folk` (crowds), a film's people file (`head: child 7`). The old 'invented-boy' and 'invented-girl' tracings are no longer used by these.
+- **New cuts:** fringe (boys), bobfringe, longfringe (girls); `KIDCUT` is each age's own when nothing is said. **Bunches were tried and taken out:** on a turned head the far one lay on the face, so the kit can't draw them yet ("hair bunches" in a people file still gives a bun).
+- **Side view:** its chin was one fixed number for everybody (`blocks_side.FLAT`); a child's head now carries its own (`P['side']`).
+- **Body, `blocks_shapes.KIDS`:** longer legs, shorter trunk, neck as short as our grown-ups' (`blocks_young.body`), head drawn at the grown-ups' own scale, trainers (`trainers=1`, `blocks_flat._shoe`).
+- **Looked at:** 8 children in four views; 32 mixes of haircut, skin, glasses, face shape, nose; jumper, skirt, sitting; a mixed crowd; the children of patriot-christmas load. Beside ten real photos (looked at only, not kept: stock pictures). Not looked at: children walking or in uniforms.
+- Grown-ups: six builds, front and side, dot for dot the same. Kit tests: 1 passed, 1 red (knee_one_shape, red since 20 Dec).
+- **Look again:** `notes/learn/body-kit/kidfaces.py` (heads, large), `kidline.py` (whole people on one floor), `kidsheet.py` (the before and after picture).
 
 ## Why they look like elves (measured: `python3 notes/learn/body-kit/facesize_table.py`)
 Share of the head's own width, our grown man, our child of 5 to 11, and what the child should be (our grown man x how a real five-year-old compares with a real man):
@@ -27,7 +36,7 @@ Share of the head's own width, our grown man, our child of 5 to 11, and what the
 2. **One face for every age and both sexes** (`blocks_shapes.HEADS`: 'invented-boy', 'invented-girl' at 5, 8 and 11): the five-year-old is the eleven-year-old made smaller.
 3. **The body:** the T-shirt hangs like a tunic (its hem is .36 of the height from the floor; a real child's is about .46), over short thin legs and big slip-on shoes; a long thin neck like a stalk (`neck=66` in a child's bigger units); the hair is a helmet, with a pointed bit at the nape side on; side on the nose is a box.
 
-## The way to mend it (decided; not started)
+## The way to mend it (as decided 29 Dec; built, above)
 - **Grow the child's face from our grown-up drawings, which look like people:** in `blocks_folk` a function `young(P, age, sex)` that takes a finished head of `invented-man` or `invented-woman` (any haircut, face shape, nose, glasses) and moves every point by how real faces grow. Then every age has its own face and every haircut works. `head(base=...)` and `blocks_shapes.HEADS`, `blocks_people._head`, `blocks_folk.someone` ask for it by age. Keep the grown-up's units, so sizes come out right beside grown-ups (then `unit` = the grown-up's metres a unit / the child's `size`).
 - **Growth, a child's measure as a share of the same grown-up's (5, 8, 11 years):** skull height .94 .96 .975 · skull width .915 .94 .955 · eyes to chin .775 .845 .895 · cheeks' width .835 .875 .92 · jaw's width .82 .865 .91 (rounder, no corners) · eye length .88 .92 .955 · eye opening and iris 1.0 at every age · between the eyes .895 .94 .97 · nose width .80 .84 .88, its height .735 .80 .87, how far it stands out about .65 .75 .85 · lip to nose .80 .86 .91 · mouth .76 .84 .90 · ear .87 .92 .95. **These are Farkas's tables FROM MEMORY: check them first.** What was read (PubMed 1643058, 1643060; 1,594 children): the mandible does most of its growing before 5, face height and width grow evenly after 5; girls finish at 12, boys at 15; upper lip nearly grown at 5, the nose grows most from 5 to 18. A dead end: the free text gives no table
 - Style on top, lightly: iris about a tenth bigger, brows thinner and paler, no lid crease, no lip paint, softer nose line, thinner lashes for girls.
