@@ -786,6 +786,23 @@ class Draw:
                     q = lab == j; e = self.N[(cv2.dilate(q.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~q]; e = e[np.isin(e, (HAIR, BEARD, SKIN))]
                     if len(e):
                         self.N[q] = np.bincount(e).argmax()
+            self._neck_up(mid)
+
+    def _neck_up(self, mid, slope=.12):
+        """Turned in, the neck on our side runs up under the jaw in one line and ends there. It flared out along the jaw in a thin sliver whose round end stood past the face, a nub below the ear on everyone (30 Dec)."""
+        N = self.N if self.turned > 0 else self.N[:, ::-1]
+        m = N[:, :mid] == NECK; rows = np.flatnonzero(m.any(1))
+        if len(rows) < 9:
+            return
+        e = m[rows].argmax(1).astype(float); n = max(3, int(9 * RES))                          # how far out it reaches on each row
+        flat = np.flatnonzero((e[n:] - e[:-n] <= .30 * n) & (np.arange(len(e) - n) > n))          # the first place down it where the flare is over: from there down the neck keeps its whole width
+        if not len(flat):
+            return
+        w = int(flat[0])
+        for y, x in zip(rows[:w], e[:w]):
+            to = int(e[w] - slope * (rows[w] - y))
+            if x < to:
+                q = np.flatnonzero(m[y, :to]); N[y, q] = HAIR if x > 0 and N[y, int(x) - 1] == HAIR else 0      # hair behind it is seen where the sliver was
 
     def px(self, X):
         return (X[:, :2] - [self.box[0], self.box[1]]) * self.S
