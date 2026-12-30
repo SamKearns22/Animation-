@@ -43,3 +43,4 @@ Need a change in the other's column? A new arm pose is yours to add in `blocks_p
 - 29 Dec: opened by chat 3.
 - 29 Dec, chat 4: lines 8 to 12, shots 9 to 13 built. NEW: `gaza strike` (places_gaza), arms `upheld` (blocks_poses), `karen_bits.CARRIED` (the shots she has the cat in), `karen_sound.burning`, flies low under 9, 10, 11, 13, the missile's rush; the blast is Sam's own recording (`sound: explosion`). Clip: animations/keyboard-karen-part-two-clip.mp4.
 - Choices of mine told to Sam: the cat stays in her fist (chat 3's pick); the missile lands just BEFORE "Gaza, Gaza, Gaza", as his script has it; neither of them turns round.
+- 30 Dec, 00:20: clip sent to Sam, clipping and room checks clean, looked at beside shots 3, 5 and 6. His answer is still to come: he has NOT passed shots 9 to 13. The blast is at gain .38: listen to it again under his first "Gaza" once his takes are in.
