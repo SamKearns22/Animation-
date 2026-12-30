@@ -47,7 +47,7 @@ no	kind	name	find it by	from	used in	file
 46	Guns and weapons	dagger	dagger knife blade draw stab	Sam	Milburn	dagger.mp3
 47	Guns and weapons	flamethrower	flame fire burn weapon	Sam	Milburn	flamethrower.mp3
 48	Explosions and fire	big explosion	explosion bomb blast large	Sam	Flying Whales, Protest Tiers, First Strike	big-explosion.mp3
-49	Explosions and fire	explosion	explosion bomb blast	Sam	Flying Whales, The Patriots 3, Protest Tiers, Remakes, First Strike	explosion.mp3
+49	Explosions and fire	explosion	explosion bomb blast	Sam	Flying Whales, The Patriots 3, Protest Tiers, Remakes, First Strike, Keyboard Karen	explosion.mp3
 50	Explosions and fire	tanker explosion	explosion petrol tanker blast	Sam	Ad-Vanced Notice	tanker-explosion.m4a
 51	Explosions and fire	short explosion	explosion boom	made	Mossad	short-explosion.wav
 52	Explosions and fire	artillery	artillery cannon shell war	Sam	The Patriots 3	artillery.mp3
@@ -119,3 +119,5 @@ no	kind	name	find it by	from	used in	file
 118	Explosions and fire	tower collapsing	rumble building fall rubble collapse	made	First Strike	tower-collapsing.wav
 119	Hits and falls	plastic toy clack	toy clack tap plastic	made	First Strike	plastic-toy-clack.wav
 120	Explosions and fire	missile salvo	missiles many blasts barrage whoosh	made	First Strike	missile-salvo.wav
+121	Hits and falls	comic thud	blam bang hit cartoon car cat	made	Keyboard Karen	comic-thud.wav
+122	Animals, sea and weather	flies buzzing	fly dead buzz insects	made	Keyboard Karen	flies-buzzing.wav
