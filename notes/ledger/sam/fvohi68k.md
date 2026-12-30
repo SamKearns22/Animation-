@@ -24,3 +24,14 @@ Look at the front-on and 3/4 build of j and k in latest film and tell me that th
 ### 2026-12-29T23:36:32
 It's also the shape of the skull that seems slightly off
 
+### 2026-12-29T23:53:40
+The fixes look very good.
+
+1. Our children look...not good.
+2. More importantly, once the latest film's animatic is wrapped up I want all these body changes applied to it.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-29T23:57:13
+Our people look like people, our children look like Christmas elves
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

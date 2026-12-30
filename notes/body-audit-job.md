@@ -7,7 +7,9 @@
 - **Sam, 29 Dec: "Y to all."** (mend 1 to 6 for everyone, switched on after Keyboard Karen is finished; lean the side-on neck forward a little, before and after shown; the heavy man's side matches his front, the muscly man's breadth stays as a comic exaggeration).
 - **Sam, 29 Dec, on seeing the neck: "The new neck looks bad. Keep the old one."** Put back exactly, length and lean, on every build, all views (6 and 7 undone; measured the same as before on all 23). A choice, not a fault: never raise it again.
 - **BUILT 29 Dec, all but 6 and 7, on the branch `claude/magical-galileo-4lu9bl` only.** Before and after sent: animations/body-mended.jpg.
-- **TO SWITCH ON, once Keyboard Karen's final is out:** `git fetch origin claude/magical-galileo-4lu9bl && git merge FETCH_HEAD` on the main line, run `bodyaudit.py`, push. Nothing else is needed. It touches `blocks_flat.py`, `blocks_shapes.py`, `blocks_body.py`, `blocks_poses.py`.
+- **SWITCH-ON MOVED FORWARD (Sam, 29 Dec): "once the latest film's animatic is wrapped up I want all these body changes applied to it."** The film's main chat does it when he passes the animatic, before its final: `git fetch origin claude/magical-galileo-4lu9bl && git merge FETCH_HEAD`, one sheet of every shot, push. Written in notes/keyboard-karen.md. All 13 shots tried with it: nothing clashes.
+- **Turned a little (Sam, 29 Dec): "tell me that those are the same faces and body dimensions, just turned" (they were not), then "It's also the shape of the skull that seems slightly off". MENDED, his word: "The fixes look very good."** Picture sent: animations/turned-same-person.jpg. How it works now, below.
+- **The children: a chat of its own, notes/children-job.md.** Sam, 29 Dec: "Our children look...not good", "Our people look like people, our children look like Christmas elves".
 - **Measure again:** `python3 notes/learn/body-kit/bodyaudit.py` (its first lines say how; half a minute).
 - Branches with other films' work, not merged here: claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/dumbsday-v2-final (never to be merged: notes/body-kit.md), claude/patriots-2-new-chat5 (a log).
 
@@ -50,3 +52,19 @@ Our turned head is the FRONT drawing with its features slid across (27 degrees),
 - **Ear:** `blocks_face._near_ear` widens the ear but keeps its back edge on the head's own outline, and with the hair up nothing is drawn behind it. So it sits on the very edge like a flap: large, blank (one faint inner line), no hair or skull behind. Really it stands well in from the edge with hair behind it. Everybody turned with ears showing has it (the average man too): mend it there, not for her.
 - **Sunglasses:** `blocks_uniforms._shades` has only a front and a side drawing. Turned in it draws the front one, in the middle of the head, both lenses alike, both arms showing: it never reads `turned`. The face has slid and the glasses have not. Mend: put its points through the head's own slide, far lens narrower, only the near arm, running back to the ear.
 - **This audit missed both:** it measured from the neck down and never looked at what is on the head.
+
+
+## Turned a little: one person, one turn (29 Dec)
+Before, every part had its own turn, set by eye: head 27 degrees, feet 38, trunk as narrow as at 48, hips as at 52. So a turned person was 14 in 100 thinner under the same head, jaws were 10 to 14 wide, and the back of the skull was up to 26 units (of 255) short. The Christmas Day mend had measured only the features on the face.
+| part | now | where |
+|---|---|---|
+| trunk | as wide as an oval of his own front width and side depth is at 27 degrees; every build within 3 in 100 | `blocks_flat._inward`, `G['oval']` |
+| shoulders, hips, feet, limbs | the same 27 | `INWARD`, `SHOULDERS`, `HIPS` |
+| face | slides as before; under the ear lobe the jaw runs straight to the chin | `blocks_face._measured` |
+| hair, back of the skull, crown | stand where their own depth puts them, not slid; within 5 units of a true turn | `_slid`, `_crown`, `_backhead` |
+| ear, sunglasses' near arm | out where the ear truly stands | `EAR_IN`, `_shades` |
+| neck | round: as wide turned as from the front | `NECK_FAR`, `Draw.__init__` |
+Looked at: 23 builds, J, K, H, May, Blair, Farage, Badenoch, Kemi, Burnham, Harry, Thor, Steve, a bald man, a balaclava; arms folded, on hips, raised, pointing; suit, robe, dress; and every shot of Keyboard Karen.
+
+Sam's other words on it, 29 Dec: "I believe the other chat is fixing the ear and sunglasses for everyone." (it did: the ear drawn whole, the sunglasses turning; this job then moved both out to where the ear truly stands). "I still think something is off with our 3/4 builds." "I just feel like something is still off." (he was right: the table above.)
+**FINISHED 30 Dec** but for the switch-on, which is Keyboard Karen's main chat's.

@@ -3,7 +3,8 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
-- **SWITCH ON THE MENDED BODIES, as soon as Keyboard Karen's final is out** (Sam's "Y to all", 29 Dec): built and looked at, waiting on the branch `claude/magical-galileo-4lu9bl`. Whoever finishes Keyboard Karen merges it: two commands, in notes/body-audit-job.md. Until then never merge that branch: Karen would change mid-film. Before and after: animations/body-mended.jpg.
+- **SWITCH ON THE MENDED BODIES as soon as Sam passes Keyboard Karen's animatic, before its final** (Sam, 29 Dec: "once the latest film's animatic is wrapped up I want all these body changes applied to it"): built, looked at, tried on all 13 shots, waiting on the branch `claude/magical-galileo-4lu9bl`. Keyboard Karen's main chat merges it (told 29 Dec; notes/keyboard-karen.md, notes/body-audit-job.md).
+- **The children** (Sam, 29 Dec: "Our children look...not good", "our children look like Christmas elves"): STARTED 30 Dec, its own chat; do not open it again. notes/children-job.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
 - **The new people look 3D to him:** FINISHED 26 Dec. Shown three flatter ways, Sam said "Keep it with how it is now": nothing changes (notes/look-3d-job.md).
