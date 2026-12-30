@@ -45,15 +45,35 @@ SPEED = float(__import__('os').environ.get('FILM_SPEED', 1.2))   # rule 70, our 
 SIZE, WIDE, BASE, ROW = 64, 900, 1450, 84   # the look on the 1080 x 1920 frame: px size, row width, last row's y, row gap
 
 
+LEANS = set("a an the of to in on at by for from with and but or so my your his her their our its is are was were be as if that who every i you he she we they".split())      # never left hanging at the end of a piece
+STARTS = set("and but because or so who which that if when while as by in of to on for with from".split())                                        # a new piece likes to begin here
+
+
+def _phrases(w, most=4):
+    """The words cut where a speaker would draw breath: pieces of about `most` words, none ending on a word that leans on the next one, a new one gladly begun at "and", "who", "in". It was an even count, which gave
+    "it and you / won't even mention it!" and "The people of / Gaza" (30 Dec)."""
+    n = len(w)
+    if n <= most:
+        return [w]
+    bare = [re.sub(r"[^a-z']", '', q.lower()) for q in w]
+    best = {0: (0., [])}
+    for j in range(1, n + 1):
+        for i in range(max(0, j - most - 1), j):
+            if i in best:
+                m, long_ = j - i, len(' '.join(w[i:j]))
+                c = best[i][0] + 2. + {1: 9., 2: 3.}.get(m, .6 * abs(m - most)) + (3. if long_ > 26 else 0.) + (3. if j < n and bare[j - 1] in LEANS else 0.) - (1.5 if i and bare[i] in STARTS else 0.)
+                if j not in best or c < best[j][0] - 1e-9:
+                    best[j] = c, best[i][1] + [w[i:j]]
+    return best[n][1]
+
+
 def chunks(text, most=4):
     """[(words, share of the line)]: sentence and comma breaks, then even groups of at most `most` words; a lone last
     word joins the words before it; one or two words alone are joined to the next piece."""
     parts = [p.strip().split() for p in re.split(r'(?<=[.,?!])\s+', text) if p.strip()]
     out = []
     for w in parts:
-        k = math.ceil(len(w) / most)
-        cuts = [round(i * len(w) / k) for i in range(k + 1)]
-        for g in [w[cuts[i]:cuts[i + 1]] for i in range(k)]:
+        for g in _phrases(w, most):
             if len(g) == 1 and out and out[-1][-1][-1] not in '.?!' and len(out[-1]) < 5:
                 out[-1] = out[-1] + g
             else:

@@ -4,8 +4,8 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
 - **Two chats:** chat 3 is the film's MAIN chat (shots 1 to 8, and the joining). Chat 4, "Keyboard Karen, part two: shots 9 to 13", builds the new page; who owns which file: notes/keyboard-karen-part-two.md
-- **Done (29 Dec, chat 3):** notes 7 to 15: fourth animatic, ALL 13 shots in one with the body changes on (his asks, 30 Dec), `animations/keyboard-karen-animatic.mp4`; last one beside it: `animations/keyboard-karen-body-changes.mp4`. Sound 4.6 under our usual level (the BLAM's thud holds it down): set it with his voices, each note before and now in `animations/drafts/keyboard-karen-beside.mp4`
-- **Next:** his answer on the fourth animatic (body changes on). He said "Apply the body changes", not yet yes to the final: ask for that one Y. No final without it
+- **Done (29 Dec, chat 3):** notes 7 to 15: fifth animatic, ALL 13 shots, 42 s, body changes on, his new line and the longer "Well—" (30 Dec), `animations/keyboard-karen-animatic.mp4`; last one beside it: `animations/keyboard-karen-body-changes.mp4`. Sound 5.1 under our usual level (the BLAM's thud holds it down): set it with his voices, each note before and now in `animations/drafts/keyboard-karen-beside.mp4`
+- **Next:** his answer on the fifth animatic. Asked and not answered yet: J's close-up, shot 12, his sleeve and hand touch the left edge (move the camera a touch? my pick Y); is the rest right for the final? No final without his clear yes
 - **The mended bodies are ON (30 Dec, Sam: "Apply the body changes"):** `claude/magical-galileo-4lu9bl` merged whole. J and K turned are as wide as from the front, skull and hair behind the ear whole, Karen's trousers and wrists. Do not mend turned heads or bodies in the film: they are the shared tools now
 - **Needs Sam:** his takes; his Hook Text (asked before, never twice in one message)
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
