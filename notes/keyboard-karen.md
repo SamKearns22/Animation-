@@ -5,7 +5,7 @@
 - **Rules that bite next:** 30 (a note given twice), 105 (his notes, before and now, sent with the round), 47 (a small fix is spliced in)
 - **Two chats:** chat 3 is the film's MAIN chat (shots 1 to 8, and the joining). Chat 4, "Keyboard Karen, part two: shots 9 to 13", builds the new page; who owns which file: notes/keyboard-karen-part-two.md
 - **Done (29 Dec, chat 3):** notes 7 to 15: third animatic, ALL 13 shots in one (his ask, 30 Dec), `animations/keyboard-karen-animatic.mp4`, each note before and now in `animations/drafts/keyboard-karen-beside.mp4`
-- **Next:** his answer on the joined animatic. No final without his clear yes
+- **Next:** his answer on the fourth animatic (body changes on). He said "Apply the body changes", not yet yes to the final: ask for that one Y. No final without it
 - **The mended bodies are ON (30 Dec, Sam: "Apply the body changes"):** `claude/magical-galileo-4lu9bl` merged whole. J and K turned are as wide as from the front, skull and hair behind the ear whole, Karen's trousers and wrists. Do not mend turned heads or bodies in the film: they are the shared tools now
 - **Needs Sam:** his takes; his Hook Text (asked before, never twice in one message)
 - **Read:** job-packs "Fixes" (`guides/fix-pack.md`)
@@ -123,6 +123,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 15 | 3 and 4 | corner 11.9 s, picked to compare (his picture: references/keyboard-karen/sam/neck-spillover-29dec.jpg) | "Neck spillover on 3/4." | new | MISTAKE: turned in, the collar comes round and the neck did not. Tool: blocks_flat.NECK_FAR: the neck's far side stays inside any collar | seen by Sam while it was being made | fixed - the neck stays inside the collar on every head turned in; his helmet, its strap and PRESS on helmet and chest now turn with him too |
 | 16 | 3, 4, 9, 11 and 12 | his picture: references/keyboard-karen/sam/arm-over-vest-29dec.jpg | "Inner right arm eating into press jacket?" (typed in chat 4) | new | MISTAKE: the far sleeve was laid over the body only inside a circle, so the order flipped in one step (`blocks_flat._person`); `_far_edge` from the body audit's branch: one curve | fixed in the joined animatic |
 | 17 | all | - | "Combine it with the rough cut of the initial section" | new | choice | done: all 13 shots drawn as one film |
+| 18 | all | - | "Apply the body changes" (30 Dec) | new | choice: the mended bodies on; found while looking, mended in the tools: a nub of neck past the jaw below the ear on everyone turned (`blocks_face._neck_up`), a scrap of hair under the press helmet | in the fourth animatic |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
