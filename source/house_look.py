@@ -199,8 +199,18 @@ def _above(top, under):
     return np.clip((top - under - lo) / (hi - lo), 0, 1).astype(np.float32)
 
 
+SHADE = [None]            # (shadow, light edge) already worked out for this drawing from the drawings round it (steadyshadow.py); None: from this drawing alone
+
+
 def edges(a):
     """The drawing with each shape's soft shadow down-right onto the shapes beneath, and its light top edge."""
+    s, lit = shade(a) if SHADE[0] is None else SHADE[0]
+    a = a * (1 - LOOK['shadow'] * s[..., None])
+    return a + (1 - a) * (LOOK['light'] * lit[..., None])
+
+
+def shade(a):
+    """(where the shadows lie, where the light top edges lie), 0 to 1 each, worked out from this one drawing. On its own it can change its mind from one drawing to the next: a film's go through steadyshadow.py."""
     h, w = a.shape[:2]
     k = w / 1080
     H, ink, thin = shapes(a)
@@ -232,10 +242,27 @@ def edges(a):
             same[dd:] |= (np.abs(a[dd:] - a[:-dd]).max(2) < 0.035) & (low[dd:] < lum[dd:] - 0.012)
         lit[dark & nd.binary_dilation(same, iterations=int(round(2 * k)) + 1)] = 0      # and the soft pixels beside the line
     lit = nd.gaussian_filter(lit, 0.6 * k)
-    return a + (1 - a) * (LOOK['light'] * lit[..., None])
+    return s, lit
 
 
 # ------------------------------------------------------------------------------------------------------------ apply
+def shade_of(img):
+    """(the drawing's colours as the look sees them, 0 to 255; its shadows; its light edges): what apply() would lay on this picture, for steadyshadow.py."""
+    if not rustic.ON[0]:
+        a = np.asarray(img.convert('RGB'), np.float32) / 255
+        return (a * 255 + .5).astype(np.uint8), *shade(a)
+    k = img.size[0] // 1080
+    if k > 1 and img.size[0] == 1080 * k and img.size[1] % k == 0:
+        img = img.convert('RGB').resize((1080, img.size[1] // k), Image.LANCZOS)
+    keep = dict(LOOK)
+    LOOK.update(rustic.LOOK)
+    try:
+        a = np.clip(rustic.colour(np.asarray(img.convert('RGB'), np.float32) / 255), 0, 1).astype(np.float32)
+        return (a * 255 + .5).astype(np.uint8), *shade(a)
+    finally:
+        LOOK.update(keep)
+
+
 def apply(img, sheet=None):
     """The house look on one drawing (PIL image, no captions yet) -> PIL RGB image. sheet: the paper to lay it on (quickrender: the full sheet made smaller)."""
     if rustic.ON[0]:

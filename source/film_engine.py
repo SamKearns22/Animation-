@@ -260,11 +260,11 @@ def _left_told(i):
 def _steady(args):
     """One frame, steady (Vetoed lessons fix 3): a frame during which any drawing size changed (an import mid-frame
     resetting SS) is drawn again from the start, with the size put back, and the cause printed; twice is a stop."""
-    i, reuse = args
+    i, reuse, *only = args
     for attempt in range(2):
         _JOB['set_ss'](_JOB['ss'])
         before = drawing_sizes()
-        out = _frame_once((i, reuse))
+        out = _frame_once((i, reuse, *only))
         moved = size_moved(before)
         if not moved:
             return out
@@ -284,7 +284,7 @@ def _worn(base):
 
 
 def _frame_once(args):
-    i, reuse = args
+    i, reuse, *only = args                        # only: 'draw' in a film's first pass (every drawing, and its own shadows); the look is laid in the second, when each knows the drawings round it
     j = _JOB
     t = i / j['fps']
     j['set_ss'](j['ss'])
@@ -308,17 +308,38 @@ def _frame_once(args):
             json.dump(fx, fh)
     with open(path[:-4] + '.code', 'w') as fh:    # last of all: this frame is whole and kept
         fh.write(j['prints'][i])
+    if only:
+        import quickrender
+        import steadyshadow
+        steadyshadow.leave(j['cache'], i, j['prints'][i], _laid_at(pic, j))
+        return b''
     small = None
     if j.get('look'):                             # rule S7: once, on the clean drawing (the cache stays clean)
         import house_look
         import quickrender
+        house_look.SHADE[0] = None
+        if j.get('shots'):                        # shadows never blink (Sam, 30 Dec): from this drawing and the ones round it in its shot
+            import steadyshadow
+            w = _laid_at(pic, j).size[0]
+            w = 1080 if w % 1080 == 0 else w
+            house_look.SHADE[0] = steadyshadow.steady(j['cache'], i, *j['shots'][i], w)
+            steadyshadow.keep(j['cache'], i, w, house_look.SHADE[0][0])
         small = quickrender.look(pic, j['size']) if j.get('review') else None   # a review copy: laid at its own size (24 Dec)
         small = small or (house_look.apply(pic) if j.get('rough') and pic.size[0] > j['size'][0] else None)      # rough: made at the finished size and handed back big, a square a dot
         pic = (small or house_look.apply(pic)).convert(pic.mode)   # same kind of image back (captions want RGBA)
+        house_look.SHADE[0] = None
     im = j['overlay'](pic, t).convert('RGB').resize(j['size'], Image.BOX if small else Image.LANCZOS)
     if j.get('stamp'):
         stamp(im, t, j['shot_of'](t))
     return np.asarray(im).tobytes()
+
+
+def _laid_at(pic, j):
+    """The clean drawing at the size the look is laid at: a review copy's own size (quickrender.look), otherwise as drawn."""
+    size, k = j['size'], pic.size[0] // j['size'][0]
+    if j.get('review') and k >= 2 and pic.size == (size[0] * k, size[1] * k):
+        return pic.convert('RGB').resize(size, Image.LANCZOS)
+    return pic
 
 
 def stamp(im, t, shot):
@@ -493,16 +514,41 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
                           '-s', f'{size[0]}x{size[1]}', '-r', str(fps), '-i', '-', *(['-ss', f'{first / fps:.3f}'] if first else []), '-i', wav, '-map', '0:v', '-map', '1:a',
                           *(['-r', str(fps * hold)] if hold > 1 else []), '-c:v', 'libx264', '-crf', str(crf), '-preset', preset, '-pix_fmt', 'yuv420p', '-c:a', 'aac',
                           '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    two = bool(look) and (review or size[0] % 1080 == 0 or size[0] < 1080)      # two passes: every drawing, then the paper on them all, its shadows steady (steadyshadow.py)
+    if two:
+        names, runs, a0 = [str(shot_of(i / fps)) for i in range(first, n)], {}, first
+        for i in range(first, n + 1):
+            if i == n or names[i - first] != names[a0 - first]:
+                runs.update({q: (a0, i) for q in range(a0, i)})
+                a0 = i
+        _JOB.update(shots=runs)
+    else:
+        _JOB.pop('shots', None)
+
+    def tell(k):
+        if k % 48 == 0:
+            print(f'frame {k}/{n - first}', flush=True)
+        tot = n - first                    # Sam, 20 Dec: every animatic and final reports at 25%, 50%, 75% (a render
+        for pc in (25, 50, 75):            # once sat dead for six hours unseen): a line the watcher turns into a message
+            if k + 1 == max(1, tot * pc // 100):
+                print(f'PROGRESS {pc}% (frame {k + 1}/{tot}) {time.strftime("%H:%M")}', flush=True)
     try:
         with Helpers() as pool:
-            for k, fr in enumerate(pool.map(_frame, [(i, reuse and i not in redo_set) for i in range(first, n)], chunksize=2)):
+            if two:
+                for k, _ in enumerate(pool.map(_frame, [(i, reuse and i not in redo_set, 'draw') for i in range(first, n)], chunksize=2)):
+                    tell(k)
+                print(f'every drawing is done; now the paper and its shadows ({time.strftime("%H:%M")})', flush=True)
+            for k, fr in enumerate(pool.map(_frame, [(i, two or reuse and i not in redo_set) for i in range(first, n)], chunksize=2)):
                 p.stdin.write(fr)
-                if k % 48 == 0:
-                    print(f'frame {k}/{n - first}', flush=True)
-                tot = n - first            # Sam, 20 Dec: every animatic and final reports at 25%, 50%, 75% (a render
-                for pc in (25, 50, 75):    # once sat dead for six hours unseen): a line the watcher turns into a message
-                    if k + 1 == max(1, tot * pc // 100):
-                        print(f'PROGRESS {pc}% (frame {k + 1}/{tot}) {time.strftime("%H:%M")}', flush=True)
+                if not two:
+                    tell(k)
+                elif k % 96 == 0:
+                    print(f'paper {k}/{n - first}', flush=True)
+            if two:
+                import steadyshadow
+                w = 1080 if size[0] % 1080 == 0 else size[0]
+                rows = [(i, *r) for i, r in zip([i for i in range(first + 1, n) if runs[i] == runs[i - 1]], pool.map(steadyshadow.blinks, [(cache, i, w) for i in range(first + 1, n) if runs[i] == runs[i - 1]], chunksize=2))]
+                print(steadyshadow.report(rows, fps, shot_of), flush=True)
         p.stdin.close()
         p.wait()
         if p.returncode:
