@@ -397,6 +397,23 @@ def limit_check(mix, end=None):
         if d > MAX_LIMIT_DB + 0.3 else []
 
 
+def give_way(voice, rest, sr, under=10., hit=.06, back=.3):
+    """Effects under the voices (Keyboard Karen, 30 Dec: the blast was louder than her "Gaza", the thud lay over "stop to check"). An effect lands at full force and, `hit` seconds
+    later, is `under` dB below whoever is speaking; it comes back over `back` seconds when they stop. Quiet effects are not touched."""
+    h = int(.01 * sr)
+    n = len(voice) // h + 1
+    rms = lambda x, w: np.sqrt(np.convolve(np.pad(x ** 2, (0, n * h - len(x))).reshape(n, h).mean(1), np.ones(w) / w, 'same')) + 1e-9      # noqa: E731
+    v, r = rms(voice, 25), np.roll(rms(rest, 5), 3)                    # the effect is heard before it is turned down, never after: turned down early, a bang has no hit
+    r[:3] = 1e-9
+    talk = v > .08 * np.percentile(v[v > 1e-6], 90) if (v > 1e-6).any() else np.zeros(n, bool)
+    want = np.where(talk, np.clip(20 * np.log10(v / r) - under, -40, 0), 0.)
+    g, now = np.zeros(n), 0.
+    for i, w in enumerate(want):
+        now += (w - now) * (1 - np.exp(-.01 / ((hit if w < now else back) / 2.5)))
+        g[i] = now
+    return rest * 10 ** (np.interp(np.arange(len(rest)), (np.arange(n) + .5) * h, g) / 20)
+
+
 def limit_db(before, after):
     """How hard the limiting pressed anywhere (dB): the most that `after` sits below `before` over 10 ms."""
     w = int(0.01 * SR)

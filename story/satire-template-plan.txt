@@ -5,6 +5,7 @@ hook: Hook Text here | y 880, tilt -7
 
 line 1 A: This is a template line. | at 0.3, takes 2.1
 line 2 B: And this is the reply. | after 0.4, takes 1.8
+effects: under the voices
 
 ## shot two (both of them): to line 2 -0.1
 view: office

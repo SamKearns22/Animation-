@@ -14,6 +14,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s. `voice .55`: his first word is HEARD at .55 s; the recording's own silence before it is cut off (`at` places the recording, silence and all)
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
+    effects: under the voices                         a bang still hits at full force, then drops well under whoever is speaking (audiokit.give_way): in the template, so every new film has it
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
     view: V                                           a camera of story/NAME-places.txt (the set, in metres)
@@ -166,6 +167,10 @@ def parse(text):
             if any(q['no'] == ln['no'] for q in D['lines']):
                 raise bad(f'line {ln["no"]} is there twice')
             D['lines'].append(ln)
+        elif head == 'effects':
+            if val.strip() != 'under the voices':
+                raise bad(f'"effects: {val}" is not `effects: under the voices`')
+            D['under'] = True
         elif head == 'look':
             if val not in ('smooth', 'rough'):
                 raise bad('no look line: every new film has the house look (rustic.py)')
@@ -1993,6 +1998,8 @@ def film(g, name):
                     for at, g in _act(w, k['what'], 'right').get('hits', ()):
                         if k['t0'] + at < min(k['t1'], F.dur):
                             filmkit.place(rest, FA.thud(g, F.sr), at=k['t0'] + at, sr=F.sr, gain=.9)
+        if F.D.get('under'):
+            rest = MA.give_way(voice, rest, F.sr)
         mix, end = voice + rest, int(F.dur * F.sr)
         if np.abs(voice).max() > 1e-6:                                                            # -16 LUFS, never squashed by more than 3 dB (it crackles on a phone)
             mix, k = MA.master(mix, end)

@@ -32,7 +32,7 @@ def _hand(F, t):
     return np.array(P.laid('K', p['f'], p['view'])['handR'], float), p
 
 
-CARRIED = (('5',), ('9', '10', '11', '13'))                 # the shots she has it in, by run: over a cut inside a run it goes on swinging
+CARRIED = (('5',), ('9', '10', '11', '13', '14'))              # the shots she has it in, by run: over a cut inside a run it goes on swinging
 
 
 def _path(F, name):

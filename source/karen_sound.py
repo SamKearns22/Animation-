@@ -84,10 +84,10 @@ def bed(F):
             return 30. if m is None else abs(m[1]) - 2.5 * sg
         return at
     lay(out, car(b - a + .05, lambda q: away('in', 1)(a + q)), a, .32)
-    lay(out, thud(), b, 1.)
+    lay(out, thud(), b, .85)
     c = b + .55                                                                               # it goes off as the burst clears
     lay(out, car(eight['t1'] - c, lambda q: away('out', 1)(min(c + q, eight['t1'] - .01))), c, .26)
-    for n in ('9', '10', '11', '13'):                                                         # part two: the flies are still with the cat, under the words
+    for n in ('9', '10', '11', '13', '14'):                                                      # part two: the flies are still with the cat, under the words
         lay(out, flies(S[n]['t1'] - S[n]['t0'], 5 + int(n)), S[n]['t0'], .13)
     strike = next(r for r in S['11']['changes'] if r['thing'] == 'the strike')
     from places_gaza import LANDS
