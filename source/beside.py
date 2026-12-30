@@ -96,19 +96,25 @@ def when(q, S, speed):
 
 
 def _shots(film, rev=None):
-    """[(name, from, to)] of a film made from its plan, now or as it was at a save; [] for any other film."""
+    """[(name, from, to)] of a film made from its plan, now or as it was at a save; [] for any other film. The films' files are written with - in one place and _ in another: both are tried (30 Dec: keyboard-karen's plan,
+    keyboard_karen, was not found, so shots whose times had moved were set beside the wrong ones). A plan that is there but cannot be read is said aloud."""
     import film_plan as FP
-    try:
-        if rev is None:
-            F = FP.Film(film)
-        else:
-            t = {k: _git('show', f'{rev}:story/{film}-{k}.txt') for k in ('plan', 'people', 'places')}
-            if t['plan'] is None:
-                return []
-            F = FP.Film(film, **t)
-        return [(s['name'], s['t0'], s['t1']) for s in F.D['shots']]
-    except Exception:
-        return []
+    for name in dict.fromkeys((film, film.replace('-', '_'), film.replace('_', '-'))):
+        try:
+            if rev is None:
+                if not os.path.exists(os.path.join(ROOT, 'story', name + '-plan.txt')):
+                    continue
+                F = FP.Film(name)
+            else:
+                t = {k: _git('show', f'{rev}:story/{name}-{k}.txt') for k in ('plan', 'people', 'places')}
+                if t['plan'] is None:
+                    continue
+                F = FP.Film(name, **t)
+            return [(s['name'], s['t0'], s['t1']) for s in F.D['shots']]
+        except Exception as e:
+            print(f'BESIDE: the plan of {name} could not be read ({type(e).__name__}: {e}): moments are matched by the clock alone', flush=True)
+            return []
+    return []
 
 
 def keep_shots(film):
