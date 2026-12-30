@@ -9,3 +9,6 @@ This is Facebook
 ### 2026-12-30T17:45:32
 Oh. I clicked through and it just posts it to my feed a second time.
 
+### 2026-12-30T17:46:21
+God, what a pointless button. Why is Facebook so confusing and shit now?
+
