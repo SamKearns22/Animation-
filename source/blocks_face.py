@@ -1361,6 +1361,8 @@ class Draw:
         up = ex.get('brow', 0) + ex.get('browL' if sg > 0 else 'browR', 0)
         q[:, 1] += -up * 11 + inner * (ex.get('frown', 0) * 9 - ex.get('worry', 0) * 11)
         q[:, 0] -= sg * inner * ex.get('frown', 0) * 4
+        one = max(0., ex.get('browL' if sg > 0 else 'browR', 0) - 1.3)                    # ONE brow raised high ('sceptical') arches: its middle goes up more than its ends, as a real one does
+        q[:, 1] -= one * 9 * np.exp(-0.5 * ((np.abs(q[:, 0]) - 52) / 20) ** 2)
         X = self.F.on_skin(q, 2)
         self.poly(X, b.get('c', self.P['col']['brow']), clip)
         if b.get('ink'):

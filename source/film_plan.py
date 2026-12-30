@@ -1126,7 +1126,7 @@ class Film:
             ex[q] = ex.get(q, 0.) + v * (1 - (.3 if teeth else 1.) * talk) if q in ('jaw', 'wide', 'lip_up') else v * (1 - .22 * talk) if q == 'smile' else v
         blink = f['face'].get('open', 1.)
         f['ex'] = {q: v for q, v in ex.items() if q == 'lids' or abs(v) > .004}
-        if blink < .5:
+        if blink < .5 and max(mood.get('browL', 0.), mood.get('browR', 0.)) < 1.:                # a raised brow is held at them: no blink breaks it (Keyboard Karen's last shot)
             f['ex']['blink'] = 1.
         p, q, u = self.now(K['looks'], t)                                                    # a feeling's own glance up or down is only for eyes nobody has sent anywhere: 'pleading' looked at the sky while the plan said at them (25 Dec)
         sent = (p is not None and p['to'] != 'speaker') * (1. if q is None else 1 - u) + (q is not None and q['to'] != 'speaker') * u

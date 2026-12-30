@@ -151,17 +151,17 @@ K face: irritated clear | exasperated clear from line 12 -0.15 | furious clear f
 K arms: R carry L hip
 K nods: at "obviously"
 
-## shot 14: to end +1.1
+## shot 14: to end +1.5
 view: both
 people: J, K
 camera: view 1.16 times at 540 1056
 changes: the strike age 0 to 60, from line 10 -2.15 by line 10 +57.85, evenly
 J: at -0.24 3.45, faces right, turned in
-J looks: at K | us from line 13 end +.3 over .15
-J face: irritated clear | startled slight from line 13 -0.02 over .12 | exasperated clear from line 13 end +.3
+J looks: at K
+J face: irritated slight | sceptical big from line 13 end +.05 over .2
 J arms: hang
 K: at 0.74 3.45, faces left, turned in
 K looks: at J
 K face: furious slight | furious clear from line 13 -0.12
-K arms: R carry L hip
+K arms: R carry L hip | R dangle L hip from line 13 -0.22 by line 13 +0.08
 K nods: at "Jerk"

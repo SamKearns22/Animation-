@@ -69,6 +69,10 @@ FEELINGS = {
     # ---- sheet 2 (chat 3) ----
     # startled: brows up LEVEL, the stare (white above the coloured part), jaw dropped; over in under a second, so
     # big is the pop's top, never held (S1 1+2+5+26). The stare stops at 0.5 (Sam's Patriot notes: "far too big").
+    # sceptical: ONE brow well up, the other held down, lids level, mouth shut and flat: "really?" (Keyboard Karen's last shot; Sam, 30 Dec: "have him raise his eyebrow").
+    'sceptical': [dict(brow_up=(0.095, -0.01), frown=0.01, lid4=0.14, corners=-0.15),
+                  dict(brow_up=(0.14, -0.02), frown=0.02, lid4=0.14, corners=-0.25),
+                  dict(brow_up=(0.168, -0.03), frown=0.03, lid4=0.12, corners=-0.35)],
     'startled': [dict(brow_up=0.04, wide=0.2),
                  dict(brow_up=0.07, wide=0.4, corners=-0.3),
                  dict(brow_up=0.09, wide=0.5, jaw=0.8)],
