@@ -33,6 +33,7 @@ import json
 import os
 import time
 import subprocess
+import re
 import sys
 
 import numpy as np
@@ -410,6 +411,12 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     # --redo SHOT[,SHOT], for every shot not named. Code changed and no shots named: every frame is drawn.
     if '--redo' in sys.argv:
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
+    if redo:                                      # a name that is no shot kept every old drawing without a word: "shot 2" for "2", and the fire behind Karen's Sudan line stayed in (30 Dec)
+        named = {str(shot_of(i / fps)) for i in range(int(round(dur * fps)))}
+        redo = tuple(dict.fromkeys(q if q in named else re.sub(r'^shot\s+', '', q) for q in (str(v).strip() for v in redo) if q))
+        lost_names = [q for q in redo if q not in named]
+        if lost_names:
+            raise SystemExit(f'--redo: no shot is called {", ".join(lost_names)}. The shots: {", ".join(sorted(named))}')
     import quickrender as Q
     review = Q.review(size, ss)
     code = {i: c + (f' people {Q.FINE}' if review else '') + ('' if wears == 'smooth' else ' ' + wears) for i, c in _prints(main, first, n, fps).items()}     # {picture: its stamp}; drawn as finely as an animatic needs: never mixed with others

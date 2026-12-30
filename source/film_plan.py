@@ -1630,8 +1630,11 @@ class Film:
                     if w is not None and w.REC[0] is not None:                                      # who sits or lies in a thing is not going through it
                         w.REC[0].aboard = dict(getattr(w.REC[0], 'aboard', {}), **{o['who']: b.it['name'] for o in q})
                 actors.append((b.cam_d(*b.mid[:2]), go, *([(b.x0, b.x1, b.z0, b.z1, b.d0, b.d1)] if turned else [])))
+        self._as_written()
         for name, word, v in st.get('changed', ()):
-            next(i for i in self.sets['views'][st['view']]['items'] if i['name'] == name)['raw'][word] = v
+            raw = next(i for i in self.sets['views'][st['view']]['items'] if i['name'] == name)['raw']
+            self._lent.append((raw, word, raw.get(word)))
+            raw[word] = v
         carried = {w for b in st.get('beds', ()) for w in b[-1]}
         for p in sorted((p for p in st['people'] if self.on_screen(p, st['cam']) and p['who'] not in carried), key=lambda p: -p['d']):
             q = dict(p, mark=self.mark(p['who'], t), G=P.laid(p['who'], p['f'], p['view']))
@@ -1718,8 +1721,18 @@ class Film:
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
                            *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
 
+    _lent = []
+
+    def _as_written(self):
+        """Every number a shot's `changes` moved goes back to what the set file says, before the next drawing. It used to stay: a helper that had just drawn a burning shot drew the next frame of an earlier one
+        with the city already bombed, so fire flashed behind Karen's "What about Sudan?" (Sam, 30 Dec: "Fire flicker during the Sudan line?"). The set's fingerprint is taken from the written numbers too."""
+        while self._lent:
+            raw, word, was = self._lent.pop()
+            raw.pop(word, None) if was is None else raw.__setitem__(word, was)
+
     @lru_cache(None)
     def _set_print(self, view):
+        self._as_written()
         v = self.sets['views'][view]
         return hashlib.sha1(json.dumps([v['camera'], v['people'], v['place']['colours'], [[i['kind'], i['raw']] for i in v['items']]], sort_keys=True, default=str).encode()).hexdigest()
 

@@ -6,7 +6,6 @@
   gaza smoke: at X 0, depth D      one drift of grey smoke going up and leaning with the wind; it creeps (a new drawing every half second), seed, rise and girth (metres), lean
   gaza wall: at X 0, depth D, runs X1 D1    the tall grey concrete slabs from X D to X1 D1, a watchtower, lamp poles, coils of wire on top
   gaza dust: at X 0, depth D, across W, along L, n 7, wind 1.3, seed    dust running along the ground on the wind, curling over at the front and thinning away (Sam, 29 Dec: "Add some swirls of dust")
-  gaza whirl: at X 0, depth D, rise 5, drift .35, seed   a dust devil turning a way off, wandering along at `drift` metres a second
   gaza strike: at X 0, depth D, age 0, seed   a missile coming down on the city and what it leaves: fireball, black smoke, flame that stays (Sam, 29 Dec). age: seconds since it comes into sight, by the plan's `changes: the strike age 0 to 60, from TIME by TIME +60, evenly` in every shot that can see it; it lands at LANDS. Nothing is drawn at 0
   scrub: at X 0, depth D, wide 1.1, seed       a dry thorny bush;   stones: at X 0, depth D, seed      a few stones
   scatter: at X 0, depth D, across W, along L, n 14, seed      many of both over a stretch of ground, never on the track
@@ -388,85 +387,54 @@ def _ribbon(pc, pts, ws, ux, ud):
 
 @piece('gaza dust', (1, 1, 1), params={'across': 'n', 'along': 'n', 'n': 'n', 'wind': 'n'}, defaults={'across': 20, 'along': 24, 'n': 7, 'wind': 1.3}, band=True)
 def dust(p, img, cam, a, t):
-    """Dust lifted off the ground by the wind: long thin streaks lying along the sand, the front one rolling over into a loose curl; they swell, run on and thin to nothing. Pale and flat, close to the sand's own
-    colour, twelve drawings a second. (First drawn as rows of lumps: it read as stones.)"""
+    """Small swirls of dust near the ground, never a funnel (Sam, 30 Dec: "I was thinking small swirls of dust rather than cyclones"): a wisp runs along the sand, its front lifts and rolls up into a little spiral,
+    the spiral winds tighter as it drifts, thins and is gone, and another starts somewhere else. At most knee high; pale and flat, twelve drawings a second."""
     pc = a['piece']
     ux, ud = pc._r
     T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0))
     out = []
     for i in range(int(a['n'])):
         r = random.Random(S * 101 + i * 17 + 3)
-        life, lag = r.uniform(3.2, 5.2), r.uniform(0, 6)
+        life, lag = r.uniform(2.6, 4.2), r.uniform(0, 6)
         lap = math.floor((T + lag) / life)
         u = (T + lag) / life - lap                                                              # how far through its life; each time it comes back somewhere else
         q = random.Random(S * 101 + i * 17 + 3 + 1009 * lap)
-        x, d = pc.mid[0] + a['across'] * q.uniform(-.5, .5) + a['wind'] * life * (u - .5), pc.mid[1] + a['along'] * q.uniform(-.5, .5)
-        out.append((x, d, u, q.uniform(.75, 1.35), q.random() * 6.3, q.random() < .62))
-    for x, d, u, size, off, curls in sorted(out, key=lambda v: -pc.cam_d(v[0], v[1])):
+        x, d = pc.mid[0] + a['across'] * ((i + q.random()) / a['n'] - .5) + a['wind'] * life * (u - .5), pc.mid[1] + a['along'] * q.uniform(-.5, .5)      # each in its own stretch of the ground, so two never tangle
+        out.append((x, d, u, q.uniform(.8, 1.25), q.random() * 6.3))
+    for x, d, u, size, off in sorted(out, key=lambda v: -pc.cam_d(v[0], v[1])):
         D = pc.cam_d(x, d)
-        if D < 5:
+        g = math.sin(math.pi * min(1., max(0., u))) ** .7                                       # swelling, then thinning
+        if D < 5 or g < .08:
             continue
-        g = math.sin(math.pi * min(1., max(0., u))) ** .8                                       # swelling, then thinning
-        if g < .05:
-            continue
-        for j, (back, up, long_, thick, col) in enumerate(((.9, .02, 2.6, .10, 2), (.35, .09, 2.1, .085, 1), (0., .17, 1.7, .07, 0))):
-            v = np.linspace(0, 1, 26)
-            P = np.c_[(v - 1) * long_ * size * (.55 + .45 * g) - back * size, up * size + .035 * size * np.sin(v * 5.2 + off + j * 2 - T * 2.4) * (.3 + v)]
-            w = thick * size * g * np.sin(np.pi * np.clip(v, .001, .999)) ** .7 * (1 + .22 * np.sin(v * 11 + off + j - T * 3))
-            if j == 2 and curls:                                                                # the front streak goes over into a curl, tightening
-                e = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * (.45 + .75 * min(1., u * 1.6)), 34)
-                rr = np.linspace(.17, .055, 34) * size * (.5 + .5 * g) * (1 + .10 * np.sin(np.linspace(0, 9, 34) + off))
-                C = np.c_[rr * np.cos(e), P[-1, 1] + rr[0] + rr * np.sin(e)]
-                P = np.vstack([P[:-1], C + [P[-1, 0], 0]])
-                w = np.r_[thick * size * g * np.sin(np.pi / 2 * v[:-1]) ** .7, thick * size * g * np.linspace(1., .10, 34) * 1.15]
+
+        def wisp(P, w, col):
             q = _ribbon(pc, ((x, d), P), w, ux, ud)
             if q:
-                p.poly(q, haze(DUST_C[col], D * .8), None)
+                p.poly(q, haze(col, D * .5), haze(mix(DUST_C[2], (140, 108, 66), .40 * g), D * .5), .55)      # the faintest sandy edge, or it is lost on the pale track
 
-
-@piece('gaza whirl', (2, 1, 6), params={'rise': 'n', 'drift': 'n'}, defaults={'rise': 5., 'drift': .35}, band=True)
-def whirl(p, img, cam, a, t):
-    """A dust devil a way off: one thin leaning funnel of dust, narrow at the foot, wider and fainter going up until it is the sky's own colour, with pale bands winding round it as it turns; a low skirt of dust
-    at its foot. Flat, no line. It wanders along the ground. (First drawn as piled lumps: it read as a stack of stones.)"""
-    pc = a['piece']
-    ux, ud = pc._r
-    T, S = math.floor((t or 0) * 12) / 12, int(a.get('seed', 0)) * 2.7
-    x0, d0 = pc.mid[0] + a['drift'] * T + .3 * math.sin(T * .7 + S), pc.mid[1]
-    D = pc.cam_d(x0, d0)
-    if D < 6:
-        return
-    H = a['rise'] * (1 + .05 * math.sin(T * .9 + S))
-    way = lambda v: H * (.13 * v ** 1.5 + .05 * v * np.sin(3.4 * v - T * 1.7 + S))              # noqa: E731
-    rad = lambda v: a['rise'] * (.020 + .10 * v ** 1.3)                                         # noqa: E731
-    sky = mix(SKY, LOW, .55)
-    tone = lambda c, v: mix(haze(c, D * .8), sky, float(np.clip(.18 + .86 * v ** .9, 0, 1)))    # noqa: E731
-    put = lambda P, c: (lambda q: q and p.poly(q, c, None))(pc.poly3([(x0 + ux * q, max(.005, z), d0 + ud * q) for q, z in P]))      # noqa: E731
-    for k, (w, h, col) in enumerate(((1.5, .34, 2), (1.0, .24, 0))):                            # its skirt
-        put([(w * .5 * math.cos(g) * (1 + .16 * math.sin(3 * g + T * 4 + k)), .10 + h * .5 * math.sin(g) * (1 + .2 * math.cos(2 * g - T * 5 + k))) for g in np.linspace(0, 2 * math.pi, 26, endpoint=False)], tone(DUST_C[col], 0.))
-    n, up = 15, .80
-    for k in range(5):                                                                          # its top is no edge at all: torn streaks going off down the wind, almost the sky's own colour
-        v = np.linspace(0, 1, 16)
-        z0, l = H * (up - .10 + .055 * k), a['rise'] * (.30 + .10 * math.sin(k * 2.1 + S))
-        P = np.c_[way(up) + (k - 2) * rad(up) * .30 + v * l - .1 * l, z0 + .10 * l * np.sin(v * 3 + k - T * 1.6) + .22 * l * v]
-        w = a['rise'] * .050 * np.sin(np.pi * v ** .6) ** .8
-        put(np.vstack([P + np.c_[0 * w, w / 2], (P - np.c_[0 * w, w / 2])[::-1]]), tone(DUST_C[2 if k % 2 else 1], .62 + .05 * k))
-    for i in range(n):                                                                          # the funnel, foot to top: each length a little nearer the sky's colour
-        v = up * np.linspace(i / n, min(1., (i + 1.15) / n), 9)
-        edge = lambda sg: np.c_[way(v) + sg * rad(v) * (1 + .20 * np.sin(v * 17 + sg * 1.3 - T * 6 + S)), v * H]      # noqa: B023,E731
-        q = np.vstack([edge(-1), edge(1)[::-1]])
-        if i > n - 5:                                                                           # torn along its upper edge
-            e = np.linspace(-1, 1, 11)
-            q = np.vstack([edge(-1), np.c_[way(v[-1]) + e * rad(v[-1]), v[-1] * H + H * .030 * (i - n + 5) / 4 * np.sin(e * 9 + i * 2 + T * 3)], edge(1)[::-1]])
-        put(q, tone(DUST_C[2], float(v[0]) * 1.12))
-    for i in range(6):                                                                          # pale bands winding up round it, on the side towards us
-        v0 = ((i + T * .55) / 6.) % 1.
-        if v0 > .62 or v0 < .03:
-            continue
-        s_ = np.linspace(-1, 1, 16)
-        vv = v0 + .055 * (s_ + 1) * (.6 + v0)
-        P = np.c_[way(vv) + rad(vv) * .92 * s_, vv * H - .05 * H * (.3 + v0) * (1 - s_ ** 2)]
-        w = .017 * H * (.45 + v0) * np.sqrt(np.clip(1 - s_ ** 2, 0, 1))
-        put(np.vstack([P + np.c_[0 * w, w], (P - np.c_[0 * w, w])[::-1]]), tone(DUST_C[0], float(v0)))
+        def swirl(x1, s, turns, tail, thick, col):
+            """One wisp: `tail` metres along the ground, then up and over into a spiral of so many turns, thinning to its middle. Wider than tall: it lies along the wind."""
+            R = .155 * s * (.55 + .45 * g)
+            v = np.linspace(0, 1, 18)
+            A = np.c_[x1 - tail * (1 - v), .03 * s + .035 * s * np.sin(v * 4.6 + off - T * 2.2) * (1 - v)]
+            e = np.linspace(0, 2 * math.pi * turns, 44)
+            rr = R * (1 - .84 * e / (2 * math.pi * 1.6)) * (1 + .07 * np.sin(e * 2.3 + off + T * 1.5))      # never a perfect round: dust, not wire
+            C = np.c_[x1 + rr * np.sin(e) * 1.35, .03 * s + R - rr * np.cos(e)]
+            w = np.r_[np.sin(math.pi / 2 * v[:-1]) ** 1.2, np.linspace(1., .10, 44)] * thick * s * g
+            wisp(np.vstack([A[:-1], C]), w, col)
+            return R
+        roll = .60 + .95 * min(1., u * 1.7)
+        v = np.linspace(0, 1, 20)
+        for k in (0, 1):                                                                        # loose streaks behind it, one low, one lifting off its back
+            wisp(np.c_[(-1.5 + .55 * k + v * (1.0 + .2 * k)) * size, (.05 + .10 * k + .03 * np.sin(v * 5 + off + k * 2 - T * 2)) * size], .030 * size * g * np.sin(np.pi * v) ** .8, DUST_C[1 - k])
+        R = swirl(0., size, roll, 1.0 * size, .056, mix(DUST_C[1], (255, 250, 238), .35))
+        for k in range(6):                                                                      # a few grains thrown off it as it turns
+            e, far = off + k * 1.05 + T * 1.6, R * (1.35 + .5 * ((k * .37 + u * 1.3) % 1.))
+            gx, gz, gr = far * math.cos(e) * 1.4, .03 * size + R + far * math.sin(e), .012 * size * g * (.7 + .3 * (k % 3))
+            if gz > .02:
+                q = pc.poly3([(x + ux * (gx + gr * math.cos(b)), gz + gr * math.sin(b), d + ud * (gx + gr * math.cos(b))) for b in np.linspace(0, 2 * math.pi, 7, endpoint=False)])
+                if q:
+                    p.poly(q, haze(mix(DUST_C[2], (150, 118, 76), .35), D * .5), None)
 
 
 # ================================================================================================ the missile strike

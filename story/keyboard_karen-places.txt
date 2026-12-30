@@ -14,9 +14,8 @@ gaza minaret: at -27 0, depth 212 (the minaret)
 gaza wall: at -46 0, depth 74, runs 44 330, seed 1, tower 0.47 (the wall)
 scatter: at 0 0, depth 52, across 60, along 50, n 46, seed 3 (far scrub)
 scatter: at 0 0, depth 17, across 18, along 20, n 26, seed 4 (scrub)
-gaza whirl: at 5.4 0, depth 40, rise 5, drift .12, seed 1 (dust devil)
-gaza dust: at 1 0, depth 24, across 24, along 20, n 9, seed 1 (far dust)
-gaza dust: at 0.6 0, depth 10, across 9, along 6, n 5, wind 1.0, seed 2 (near dust)
+gaza dust: at 1 0, depth 24, across 24, along 20, n 10, seed 1 (far dust)
+gaza dust: at 0.6 0, depth 10, across 10, along 5, n 4, wind 1.0, seed 2 (near dust)
 
 ## view: track (down the track, long lens: him coming, Gaza over his shoulder; shot 1)
 camera: at 0 0, facing 0, up 1.5, horizon 720, lens 3000

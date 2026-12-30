@@ -25,6 +25,7 @@ where the next frame should be, and looks at what is still wrong: a blob that is
 
     python3 source/popcheck.py FRAMES_DIR [--fps 30] [--sheet OUT.jpg] [--max 12]
     python3 source/popcheck.py video FILE.mp4 [T0 T1]     true pops only (still and changed for good), cuts left out
+    python3 source/popcheck.py flash FILE.mp4 ...   a piece that flashes up and is gone again (a frame drawn wrong)
     python3 source/popcheck.py stamp CLEAN.mp4 VIDEO.mp4 [SPEED]   a whole finished video, by hand
     FRAMES_DIR holds f00000.png ...; prints each pop as: time, frame, where on the screen (top/middle/bottom, left/centre/right),
     its size; and with --sheet writes a picture of the worst ones (frame before | frame after | the blob marked).
@@ -249,7 +250,33 @@ def checks_line(delivered):
             + f'; look at every one on {os.path.basename(delivered)}.pops.jpg and name the real ones')
 
 
+def flashes(path, share=.02, step=45):
+    """[(seconds, share of the picture)]: a piece of the picture that comes for under a quarter of a second and goes back exactly as it was (30 Dec: a burning city behind one line of Keyboard Karen; it found 3 of
+    the 4 flashes there, and at most 2 places on each of 8 other videos). By hand, on a finished video."""
+    c=cv2.VideoCapture(path); fps=c.get(5) or 24; F=[]
+    while True:
+        ok,f=c.read()
+        if not ok: break
+        F.append(cv2.blur(cv2.resize(f,(135,240),interpolation=cv2.INTER_AREA),(3,3)).astype(np.int16)); 
+    out=[]; n=int(fps/4)
+    far=lambda a,b: np.abs(a-b).max(2)
+    i=1
+    while i<len(F)-1:
+        if (far(F[i],F[i-1])>step).mean()>share:
+            for k in range(1,n+1):
+                if i+k<len(F):
+                    m=(far(F[i],F[i-1])>step); back=(far(F[i+k],F[i-1])<step*.5)&m
+                    if back.sum()>.93*m.sum() and all(((far(F[i+j],F[i-1])>step)&m).sum()>.8*m.sum() for j in range(k)):
+                        out.append((round(i/fps,2),round(float(m.mean()),3))); i+=k; break
+        i+=1
+    return out
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['flash']:
+        for q in sys.argv[2:]:
+            print(os.path.basename(q), 'flashes:', flashes(q) or 'none')
+        sys.exit()
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit(0)
     if a[0] == 'stamp':                          # python3 source/popcheck.py stamp CLEAN.mp4 DELIVERED.mp4 [SPEED]
