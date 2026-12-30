@@ -88,3 +88,7 @@ Post dialogue of film here for me
 @"/root/.claude/uploads/5f0f7183-90fb-5be1-9a60-c3c00d186442/912a8a1d-New_Recording_35.m4a" Try this one
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T16:28:30
+Please make her point the cat towards him on 'Jerk' and have him raise his eyebrow. Skip animatic and do final. Give time estimate.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
