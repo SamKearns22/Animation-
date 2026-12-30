@@ -92,3 +92,6 @@ Post dialogue of film here for me
 Please make her point the cat towards him on 'Jerk' and have him raise his eyebrow. Skip animatic and do final. Give time estimate.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T20:26:54
+Shadow flicker occurred throughout the video around the faces mostly
+
