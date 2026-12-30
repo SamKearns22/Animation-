@@ -203,15 +203,21 @@
   49.5,
   49.75,
   50.0,
-  50.25
+  50.25,
+  50.5,
+  50.75,
+  51.0,
+  51.25,
+  51.5,
+  51.75
  ],
  "faults": [],
  "untested": [],
  "world": [
-  "THROUGH: RAN on 163 frames of 202",
-  "SEEN: RAN on 163 frames of 202",
-  "OWN: RAN on 163 frames of 202"
+  "THROUGH: RAN on 169 frames of 208",
+  "SEEN: RAN on 169 frames of 208",
+  "OWN: RAN on 169 frames of 208"
  ],
- "sha1": "0008a9c2897d2a16db8131ac98188ee161dd9177",
+ "sha1": "f8d30f8b071bc2bea3016d7dad5dc1856cec704c",
  "made_from": "keyboard-karen-clean.mp4"
 }

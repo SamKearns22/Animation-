@@ -45,7 +45,7 @@ SPEED = float(__import__('os').environ.get('FILM_SPEED', 1.2))   # rule 70, our 
 SIZE, WIDE, BASE, ROW = 64, 900, 1450, 84   # the look on the 1080 x 1920 frame: px size, row width, last row's y, row gap
 
 
-LEANS = set("a an the of to in on at by for from with and but or so my your his her their our its is are was were be as if that who every i you he she we they".split())      # never left hanging at the end of a piece
+LEANS = set("a an the of to in on at by for from with and but or so my your his her their our its is are was were be as if that who every i you he she we they human entire whole other very most more not".split())      # never left hanging at the end of a piece
 STARTS = set("and but because or so who which that if when while as by in of to on for with from".split())                                        # a new piece likes to begin here
 
 
@@ -61,7 +61,7 @@ def _phrases(w, most=4):
         for i in range(max(0, j - most - 1), j):
             if i in best:
                 m, long_ = j - i, len(' '.join(w[i:j]))
-                c = best[i][0] + 2. + {1: 9., 2: 3.}.get(m, .6 * abs(m - most)) + (3. if long_ > 26 else 0.) + (3. if j < n and bare[j - 1] in LEANS else 0.) - (1.5 if i and bare[i] in STARTS else 0.)
+                c = best[i][0] + 2. + {1: 9., 2: 3.}.get(m, .6 * abs(m - most)) + (3. if long_ > 26 else 0.) + (5.5 if j < n and bare[j - 1] in LEANS else 0.) - (1.5 if i and bare[i] in STARTS else 0.)
                 if j not in best or c < best[j][0] - 1e-9:
                     best[j] = c, best[i][1] + [w[i:j]]
     return best[n][1]
