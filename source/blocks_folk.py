@@ -134,7 +134,7 @@ def _build(base, hair, shape, nose, glasses, beard, skin, col, wool, old=0):
         P['beard'] = copy.deepcopy(BEARD[beard])
         if P['beard'].get('kind') == 'stubble' and 'nose' in P:        # it grows right up to THIS nose, however long: set at one height for everybody, a bare patch showed over his lip (Sam, 30 Dec: "beard coverage")
             foot = max(float(np.asarray(q['p'], float)[:, 1].max()) for q in P['nose']['lines'])
-            P['beard']['edge'] = [(a, min(h, foot - 9. + (0 if a < 30 else 6 if a < 40 else 14))) if a < 50 else (a, h) for a, h in P['beard']['edge']]
+            P['beard']['under'] = foot + 3.
         c.update(beard=h if hair != 'beanie' else HAIRS[col], beard_ink=(24, 20, 22))
     return P
 

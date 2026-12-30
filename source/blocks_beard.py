@@ -233,6 +233,9 @@ def front(d, skin, face):
     if kind(d.P) == 'tache':
         return
     q = np.vstack([out(d, TT[1]['full'], 1), out(d, TT[-1]['full'], -1)[::-1]]); d.poly(q, c['full'], face, seen=False)      # both halves in one piece: no seam down the chin
+    if 'under' in d.P['beard']:                                    # stubble grows right up under this nose, in one easy line from cheek to cheek: a bare patch showed over his lip (Sam, 30 Dec: "beard coverage")
+        x = np.linspace(-64, 64, 70); y = d.P['beard']['under'] + 46 * BF.ss(np.abs(x), 18, 64); b = np.full(70, d.P['mouth_y'] - 2.)
+        d.poly(d.F.on_skin(np.vstack([np.c_[x, np.minimum(y, b)], np.c_[x, b][::-1]]), 1.), c['full'], face, seen=False)
     for sg in (1, -1) if d.scale * K['hair'] > 2 else ():          # (far off, a hair is smaller than a dot)
         for h in TT[sg]['edge']:
             d.poly(out(d, h, sg), c['full'], face, seen=False)
