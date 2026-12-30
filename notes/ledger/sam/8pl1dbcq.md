@@ -9,3 +9,9 @@ Is it growing at an acceptable rate? Is this worthwhile? Or are we doomed to spl
 It's hard to compare anything without knowing how similar accounts grew. And what would even constitute a 'similar account'?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-30T19:19:17
+190 followers Insta
+359 followers TikTok
+560 followers FB
+33 followers YTS
+
