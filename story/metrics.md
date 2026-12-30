@@ -510,3 +510,35 @@ Reading (Claude, 29 Dec):
 - Third time a film has broken out on one app after stalling: Elder Scrolls (Instagram), Russell Brand (Facebook, five days late), this one.
 - Facebook earning rules checked 29 Dec: Stars needs 500 followers held 30 days in a row (UK is on the list; crossed 29 Dec, so about
   28 Jan); Subscriptions 5,000 followers; Content Monetisation is by invitation, with an interest form.
+
+## Snapshot: Wed 30 Dec 2026, evening (followers, typed by Sam) and the first like-for-like comparison with other accounts
+
+**Followers:** TikTok 359, Facebook 560, Instagram 190, YouTube Shorts 33: 1,142 in all. (3 Nov: TikTok 177, YouTube 7; Facebook 0 on 14 Nov.)
+TikTok pace: 18 Oct to 3 Nov about 31 a week; 3 Nov to 30 Dec about 22 a week, and about 8 a week without Coplifting's 116.
+Keyboard Karen on TikTok: 314 views on its first day (read from TikTok's search, 30 Dec about 7:20pm).
+
+**Typical TikTok film (median of the last known figure for each):** 31 films to 9 Nov: 1,136. Nine films since with a figure here: 769. Ten or so
+posted 17 Nov to 17 Dec have no figures in this log. Posting pace: about 5 a week to 9 Nov, about 2 to 3 a week since.
+Outside yardstick (viewlify.app, a firm that sells TikTok tools; 1,292 creators, Dec 2025 to Nov 2026): under 1,000 followers the typical
+video gets 406 views and 1,000 views beats 82% of videos; 1,000 to 10,000 followers, 770.
+
+**Similar accounts (what counts as similar: British, original topical or everyday comedy, mostly cartoon or AI-made, opened since 1 Sept 2026).**
+Found by six TikTok searches, 30 Dec; opening date worked out from each account's number. Clip accounts and ones under three weeks old left out.
+Search favours accounts that are doing well, so the real middle is probably lower. An account can be opened before it first posts.
+
+| Account | Opened | Followers |
+|---|---|---|
+| pure.raging (Scottish cartoon, one character; every visible post since 26 Dec) | 8 Sep | 51.4K |
+| thestateofitshow (everyday British life, 207 videos) | 29 Oct | 26.6K |
+| brandbehindbars | 27 Nov | 514 |
+| evernoodled | 16 Nov | 461 |
+| CranbriJoos | 30 Sep | 359 |
+| parodyuknews | 20 Nov | 303 |
+| the.dysfunctional71 | 4 Dec | 230 |
+| ofs0489 / mrsteriotypist / teaandredtape / satirestation1 / ben.donald901 | 2 Sep to 24 Nov | 46 / 17 / 10 / 6 / 5 |
+
+Older political one, for scale: ministryofwit (opened June 2024) 15.1K.
+
+Reading (Claude, 30 Dec): fifth of twelve, but slower than four that opened later or took off later. The two that took off are about everyday life
+(bin night, a GP appointment, a bus driver), not politicians, and post several a day: the same thing Coplifting showed (20 Dec, above). They also
+lean on recurring characters; Sam has ruled a planned series out (19 Dec), so the usable part is the everyday setting.
