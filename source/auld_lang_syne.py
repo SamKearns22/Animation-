@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 FPS = 12
 SONG, FROM = 'auld-lang-syne-film', 0.
 TAIL = 0                         # Sam's ending is drawn (ending1, ending2): nothing after the last scene
+MORE = (('glasses clink', 7.70, .5), ('glasses clink', 84.05, .6), ('fireworks', 0., .12), ('fireworks', 36., .10), ('fireworks', 77.4, .12))      # over the song, quietly: (sound in the store, film second, gain)
 NAME = dict(trump='Trump, Epstein and Hegseth', moscow='Putin and Kim', kyiv='Zelensky and his General Staff', boats="The Patriot's gang", binface='Farage and Count Binface', hutt='Prince Andrew', blessed='Russell Brand and Jesus',
             protest='The old lady, Trafalgar Square', musk='Musk, Jensen and Cortana', ending1='Kemi Badenoch and Andy Burnham', ending2='London, the Earth, the beaver')
 
@@ -77,12 +78,13 @@ def lines(end):
     L = []
     for a, b, w in songs.Song(SONG, FROM).words:
         if FROM - .02 <= a < FROM + end:
-            if w[0].isupper() or not L:
+            if w[0].isupper() or not L or L[-1][2][-1][1] == 'forgot,':
                 L.append([a - FROM, 0., []])
             L[-1][2].append((a - FROM, w))
             L[-1][1] = b - FROM + .25
     for a, b in zip(L, L[1:]):
         a[1] = min(a[1], b[0])
+    L[-1][1] = min(L[-1][1], 94.4)                         # gone by the cut to black
     return L
 
 
@@ -147,7 +149,7 @@ def join(out, full=False):
     x = songs.Song(SONG, FROM, fade=2.5).whole(dur, int(dur * sr))
     ins, fl, at = [], [], 0
     for i, (k, n) in enumerate(T):
-        f = clip(k, full)
+        f = clip(k, full) or clip(k)                      # full size not there yet: the small one, made bigger (said by `state`)
         if f:
             ins += ['-i', f]
             e = effects(k, int(n / FPS * sr), sr)
@@ -159,6 +161,12 @@ def join(out, full=False):
             ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{n / FPS + 1:.3f}', '-i', c]
         fl.append(f'[{i}:v]fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=2,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
         at += n
+    for name, t, g in MORE:
+        import sounds
+        y, a = np.asarray(MA.load(sounds.path(name)), float)[:int(11 * sr)] * g, int(t * sr)
+        k = min(len(y), int(.8 * sr))
+        y[-k:] *= np.linspace(1, 0, k)
+        x[a:a + len(y)] += y[:len(x) - a]
     x, _ = MA.master(x, len(x))
     wav = os.path.join(tmp, 'a.wav')
     soundfile.write(wav, x, sr)

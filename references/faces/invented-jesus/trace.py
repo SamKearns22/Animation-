@@ -21,6 +21,6 @@ P = dict(house=True, lw=2.7, mouth_y=112, jaw_drop=26, rest=dict(lids=.90, worry
     brows=both(dict(p=[(19, -23), (19, -30), (28, -35), (48, -37), (74, -34), (100, -18), (100, -18), (74, -26), (48, -28), (28, -24)])),
     nose=dict(lines=[dict(p=[(-17, 44), (-24, 53), (-25, 65), (-19, 72), (-13, 71)], w=2.1), dict(p=[(17, 44), (24, 53), (25, 65), (19, 72), (13, 71)], w=2.1), dict(p=[(-13, 71), (-7, 76), (0, 78), (7, 76), (13, 71)], w=2.1), dict(p=[(10, 2), (11, 22), (14, 42)], w=1.5)], fill=[[(-15, 71), (-10, 68), (-6, 73), (-11, 75)], [(15, 71), (10, 68), (6, 73), (11, 75)]]),
     lines=[dict(p=q, w=1.5, smile=1) for q in ([(34, 68), (46, 80), (53, 94)], [(-34, 68), (-46, 80), (-53, 94)])],
-    looks=dict(beam=dict(smile=1.3, wide=1., jaw=.42, lip_up=.55, squint=.2, browR=.9, browL=.9, lids=1.04)),      # Auld Lang Syne, the finger guns: "big smiles" (Sam, 31 Dec): top teeth showing, corners well up
+    looks=dict(pleased=dict(smile=1.5, squint=.25, browR=.35, browL=.35, lids=.86), beam=dict(smile=1.3, wide=1., jaw=.42, lip_up=.55, squint=.2, browR=.9, browL=.9, lids=1.04)),      # Auld Lang Syne, the finger guns: "big smiles" (Sam, 31 Dec): top teeth showing, corners well up
     mouth=dict(ot=[(-37, 112), (-19, 106), (-6, 104), (0, 106), (6, 104), (19, 106), (37, 112)], it=[(-37, 112), (-19, 113), (0, 114), (19, 113), (37, 112)], ib=[(-37, 112), (-19, 113), (0, 114), (19, 113), (37, 112)], ob=[(-31, 115), (-18, 122), (0, 124), (18, 122), (31, 115)], w=2.4, teeth=8, corner=[[(37, 112), (41, 110)], [(-37, 112), (-41, 110)]]),
     clothes=[])

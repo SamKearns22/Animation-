@@ -2,4 +2,5 @@ The solid room: auld_moscow 0.00-10.50 s, 43 frames at 12 a second
   THROUGH: RAN on 43 frames of 43
   SEEN: RAN on 43 frames of 43
   OWN: RAN on 43 frames of 43
-  nothing found
+  7.75-7.75 s  THROUGH  kim armL into putin's armR by 7 cm (worst at 7.75 s)  [world-01.jpg]
+  7.75-7.75 s  THROUGH  kim armL into putin's forearmR by 6 cm (worst at 7.75 s)  [world-02.jpg]
