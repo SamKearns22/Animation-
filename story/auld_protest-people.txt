@@ -9,7 +9,7 @@ eyes: 96 118 134 | lips: 196 128 120 | brows: 176 172 166
 outfit: jumper 226 138 170, trousers 236 236 230, shoes 34 34 40
 flat: auld_protest frock
 
-# senior: the senior Met officer (invented)
+# senior: the senior Met officer, in uniform (invented)
 body: 1.85 m, build athletic, man
 skin: 236 190 160 | hair: crop, 58 46 40
 face: jaw_wide ++, aged +
@@ -17,7 +17,7 @@ beard: stubble 58 46 40
 outfit: jumper white, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest senior
 
-# constable: a tall officer in the long yellow coat (invented)
+# constable: a tall officer in the long yellow coat, in uniform (invented)
 body: 1.88 m, build slim, man
 skin: 240 202 176 | hair: crop, 168 96 52
 face: chin_long +, nose_long +
@@ -25,7 +25,7 @@ eyes: 96 122 140
 outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest hivis
 
-# sergeant: a heavy older officer, moustache, in the vest (invented)
+# sergeant: a heavy older officer, moustache, in the vest, in uniform (invented)
 body: 1.76 m, build heavy, man
 skin: 236 190 160 | hair: crop, 150 146 142
 face: face_wide ++, aged ++
@@ -33,14 +33,14 @@ beard: moustache 150 146 142
 outfit: jumper white, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest vest
 
-# policewoman: the woman officer (invented)
+# policewoman: the woman officer, in uniform (invented)
 body: 1.68 m, build athletic, woman
 skin: 142 94 66 | hair: crop, 44 38 40
 face: size 1.0
 outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest hivis
 
-# bobby: a young bearded officer in the vest (invented)
+# bobby: a young bearded officer in the vest, in uniform (invented)
 body: 1.80 m, build average, man
 skin: 186 130 92 | hair: crop, 44 38 40
 face: face_wide -
