@@ -59,3 +59,7 @@ Main: session_01J1JB7WyADyjwBNcf6zC67y ("Auld Lang Syne New Year film handover")
 - The women with Andrew are never the joke, never touched or leered at, fully dressed adults. Nobody in the film is drawn in a sexual way.
 - The boat travellers, Zelensky's people and Jesus are played straight.
 - People front on only, unless the scene needs another view. House style first.
+
+## Where it stands (31 Dec, 15:26)
+- Sam at 96% of the allowance: "we need to join them all as they currently are". Rough film sent: animations/auld-lang-syne-rough.mp4 (82.83 s). Eight scenes move; Trafalgar Square is its still picture (notes/auld-lang-syne-pics/protest-paper.jpg held 136 frames), because its clip was still rendering. The ending is a blank card.
+- To finish: when animations/parts/auld-protest.mp4 is on the main line, `python3 source/auld_lang_syne.py join OUT.mp4`. Sam's to give: the ending, the Hook Text, the yes to full size.
