@@ -1,25 +1,38 @@
-# Auld Lang Syne, the Moscow part: a test of the people and the place, not the film. The main chat writes the film's own plan.
+# Auld Lang Syne, the Moscow scene: 127 drawings, exactly (notes/auld-lang-syne-scenes.md, "Make your own scene"). It starts 7.8333 s into the joined film.
+# Shot 1: the parade on Red Square, fireworks over it, and who is watching. Shot 2: round on their faces; the clink lands on "cup" (7.53).
+pace: 1
+song: auld-lang-syne | from 36.1733
 
-line 1 putin: Should auld acquaintance be forgot, | at 0.3, takes 3.0
-line 2 kim: and never brought to mind? | after 0.1, takes 2.6
-line 3 putin: For auld lang syne, my dear, | after 0.2, takes 2.6
+line 1 putin+kim: For auld lang syne, | at 0, takes 4.93, sung
+line 2 putin+kim: We'll take a cup of kindness yet, | at 4.93, takes 5.65, sung
 
-## shot square (from behind them, looking out over Red Square): to line 2 -0.05
+## shot square (from behind and above them: the parade, the fireworks, the two backs): to 4.93
 view: square
+voice: over
 people: putin, kim
-camera: view
-putin: at -0.56 4.0, faces away
-kim: at 0.56 4.0, faces away
+camera: view 1.9 times at 540 760 | view 1.18 times at 540 930 from 0.9 over 2.6
+putin: at -0.44 4.0, faces away
+kim: at 0.44 4.0, faces away
+putin holds: R champagne
+kim holds: L champagne
+putin hand R: to .30 1.22
+kim hand L: to -.32 1.22
+putin sways: some
+kim sways: some
 
-## shot faces (turned round to them, singing): to end +.6
+## shot faces (turned round to them, singing; the clink): to 10.5833
 view: faces
 people: putin, kim
 camera: view
-putin: at -0.48 4.0, faces us
-kim: at 0.48 4.0, faces us
-putin face: calm
-kim face: calm
-kim nods: at line 3
-putin nods: at line 2
-putin looks: at us
-kim looks: at us
+putin: at -0.41 4.0, faces us
+kim: at 0.41 4.0, faces us
+putin face: joyful
+kim face: joyful big
+putin holds: R champagne
+kim holds: L champagne
+putin hand R: to -.25 1.22 | to -.335 1.41 by "cup" | to -.32 1.40 by 7.9 | to -.27 1.30 by 8.7
+kim hand L: to .25 1.22 | to .335 1.41 by "cup" | to .32 1.40 by 7.9 | to .27 1.30 by 8.7
+putin looks: us | at kim from 6.4 | us from 8.4
+kim looks: us | at putin from 6.5 | us from 8.6
+putin sways: some
+kim sways: some

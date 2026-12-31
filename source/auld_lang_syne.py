@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auld Lang Syne, joined (31 Dec): the nine scene chats' clips, in Sam's order, each cut to its exact frames, with the song laid once, whole, underneath and each scene's own effects over it. A scene whose clip is not there
+"""Auld Lang Syne, joined (31 Dec): the nine scene chats' clips, in Sam's order, each cut to its exact frames, with its sung words put on, the song laid once, whole, underneath and each scene's own effects over it. A scene whose clip is not there
 yet is a card with its name. Lengths and order: the table "Make your own scene" in notes/auld-lang-syne-scenes.md.
 
     python3 source/auld_lang_syne.py state                 which clips are there, how long they are, what is wrong with them
@@ -71,6 +71,29 @@ def effects(part, n, sr):
         return np.zeros(n)
 
 
+def burn(film, f, to):
+    """finish.py's own subtitles on the clip; words that would show for under .8 s ("my dear," as Andrew's scene ends) join the words before them, so they can be read."""
+    import finish
+    M = importlib.import_module(film)
+    L = finish.subtitle_list(M, round(seconds(f) * FPS), FPS)
+    for a, b in zip(L, L[1:]):
+        if b[1] - b[0] < .8 * FPS and a[1] == b[0]:
+            both = f'{a[2]} {b[2]}'
+            M.caption_at = lambda t, w=(a[2], b[2]), both=both, was=M.caption_at: both if was(t) in w else was(t)
+    finish.burn_subtitles(M, f, to)
+
+
+def worded(part, f, tmp):
+    """The clip with its own sung words on it (a scene's whole render leaves them off: rules 62 and 70). One process a scene: nine films' settings never meet. No words, said out loud, if they can't be read."""
+    to = os.path.join(tmp, part + '.mp4')
+    r = subprocess.run([sys.executable, '-c', 'import sys, auld_lang_syne as A; A.burn(*sys.argv[1:])', f'auld_{part}', f, to], cwd=HERE, capture_output=True, text=True)
+    if r.returncode or not os.path.exists(to):
+        print(f'NO WORDS on {part}: {(r.stderr.strip().splitlines() or ["no reason given"])[-1][:200]}')
+        return f
+    print(f'{part}: ' + ' / '.join(x.strip() for x in r.stdout.splitlines() if re.match(r'^ +[\d.]+- *[\d.]+ s', x)))
+    return to
+
+
 def join(out, full=False):
     import audiokit as MA
     import soundfile
@@ -85,7 +108,7 @@ def join(out, full=False):
     for i, (k, n) in enumerate([*T, ('ending', round(TAIL * FPS))]):
         f = clip(k, full)
         if f:
-            ins += ['-i', f]
+            ins += ['-i', worded(k, f, tmp)]
             e = effects(k, int(n / FPS * sr), sr)
             a = int(at / FPS * sr)
             x[a:a + len(e)] += e[:len(x) - a]
