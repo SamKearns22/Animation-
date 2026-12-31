@@ -5,8 +5,8 @@ HE is the joke, never they: floor-length, high-necked, long-sleeved gowns, ordin
   In a people file, one line:   flat: hutt gown [cuff L | cuff R]     the gold gown with its red trim and a plain iron cuff on that wrist (R if left out)
   creature(S, x, z, u, t, ex, ...) .. him on a blocks_flat.Sheet: x, z the middle of his foot in metres; u his size (1: 3.2 m high); breathes and sways by t; ex: a mouth and a face (blocks_speech.Lips.at gives it)
   extra(F, t) ....................... for a film's own extra(t): him on his platform and the chains, wherever the shot's place has a piece `hutt platform`. F: film_plan's FROM_PLAN
-  SINGS[0] .......................... how his mouth is worked out: None: the plan's lines said by `andrew` move it (a line of the plan by somebody the shot's `people:` leaves out), and with no such line it
-                                      sings slow open notes by itself; or a function t -> dict(say=.., jaw=..) or {}
+  SINGS[0] .......................... how his mouth is worked out: None: the plan's lines by `andrew` move it (`line 7 andrew: ... sung, off`: he is in nobody's `people:`), and with no such line in the plan he
+                                      sings slow open notes by himself; or a function t -> dict(say=.., jaw=..) or {}
   SWAY[0] ........................... seconds for one sway, there and back (4.4); or a function t -> -1 (his left of the picture) to 1: the film's shared sway goes here
   LOOK[0] ........................... a function t -> dict(look=(x, y), brow=.., lids=..), or None: his own slow looks
 He faces us only: no side or back view, no walk. His head stays flat and front on (it leans with the sway); his eyes look anywhere. His arms are his own two short ones: he cannot link hands.
@@ -60,6 +60,11 @@ def _gown_collar(S, G):
 
 def _gown_arm(S, G, sd, path, rr, m):
     cuff(S, G, path, rr, m, -.075, -.026, RED, .8)
+    if G['view'] in ('front', 'back'):                                      # where a hanging arm crosses the sash, its own line: gold on red must have one
+        band = S.poly(FL.body(G, np.array([(-.5, .170), (.5, .170), (.5, .085), (-.5, .085)]))) & m
+        near = cv2.dilate(band, np.ones((3, 3), np.uint8), iterations=max(1, int(S.lw)))
+        for e in S.edge(m):
+            S.stroke(e, .8, clip=near, closed=True)
     if sd in G['s'].get('chained', 'R'):                                    # a plain iron cuff over the sleeve's end, and the ring the chain is on
         cuff(S, G, path, rr, m, -.036, -.002, IRON, .9, grow=.008)
         p = path[-1] + np.array([0, -.010]) * G['k']
@@ -484,11 +489,23 @@ def song(t):
     return dict(say=BS.CUT.index(c) + 1, jaw=BS.OPEN[c])
 
 
+def _his(F):
+    return [ln for ln in F.lines if 'andrew' in (ln.get('who'), *(ln.get('also') or ())) and ln.get('_said')]
+
+
 def _mouth(F, t):
     if SINGS[0] is not None:
         return dict(SINGS[0](t) or {})
-    if 'andrew' in F.actor and any('andrew' in (ln.get('who'), *(ln.get('also') or ())) for ln in F.lines):
-        return dict(next(iter(F.actor['andrew'].values())).lips(t)[0])
+    import blocks_speech as BS
+    for ln in _his(F):                                                      # his words straight from the line, whether the plan calls it `off` or not
+        if ln['start'] - .3 <= t <= ln['end'] + .3:
+            k = ('lips', ln['no'], round(ln['start'], 3))
+            if k not in _KEPT:
+                said = [(ln['start'] + a, ln['start'] + b, w) for a, b, w in ln['_said']]
+                _KEPT[k] = BS.Lips(said, (ln['_voice'], F.sr, ln['start']) if ln.get('_voice') is not None else None)
+            return dict(_KEPT[k].at(t)[0])
+    if _his(F):
+        return {}
     return song(t)
 
 
@@ -515,7 +532,7 @@ def _acting(F, t):
     k = ('hutt', round(s['t0'], 3))
     if k not in _KEPT:
         t0, t1 = s['t0'], s['t1']
-        words = sorted((ln['start'] + a, ln['start'] + b) for ln in F.lines if 'andrew' in (ln.get('who'), *(ln.get('also') or ())) for a, b, *_ in (ln.get('_said') or ()))
+        words = sorted((ln['start'] + a, ln['start'] + b) for ln in _his(F) for a, b, *_ in ln['_said'])
         words = [(a, b) for a, b in words if t0 <= a < t1]
         gaps = [(b, c) for (a, b), (c, d) in zip(words, words[1:])] + ([(words[-1][1], t1)] if words else [])
         gaps = [(b, c) for b, c in gaps if c - b >= .55]
