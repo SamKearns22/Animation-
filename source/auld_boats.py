@@ -30,10 +30,10 @@ _load = BF.load
 
 
 def load(name, *a, **k):
-    """The Patriot's eyes (and so his gang's, made from his head) half as open again: at phone size his feelings are all in the slot of the balaclava (Sam, 31 Dec: "active and expressive in line with other films")."""
+    """The Patriot's eyes (and so his gang's, made from his head) a good deal more open: at phone size his feelings are all in the slot of the balaclava (Sam, 31 Dec: "active and expressive in line with other films")."""
     P = _load(name, *a, **k)
     if name == 'patriot':
-        P['eyes'] = {s: dict(e, up=[(x, y * 1.55) for x, y in e['up']], lo=[(x, y * 1.4) for x, y in e['lo']], iris=(*e['iris'][:2], e['iris'][2] * 1.2)) for s, e in P['eyes'].items()}
+        P['eyes'] = {s: dict(e, up=[(x, y * 1.5) for x, y in e['up']], lo=[(x, y * 1.35) for x, y in e['lo']], iris=(*e['iris'][:2], e['iris'][2] * 1.2)) for s, e in P['eyes'].items()}
     return P
 
 

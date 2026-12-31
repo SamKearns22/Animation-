@@ -64,5 +64,5 @@ camera: up 1.9, horizon 600, lens 6200, at 0.33 0, facing 0
 people: dina 7.6
 
 ## view: whole (the whole boat, end to end, and the rib behind her)
-camera: up 4.2, horizon 670, lens 985, at 0.2 0, facing 0
+camera: up 4.2, horizon 500, lens 1000, at 0.24 0, facing 0
 people: dina 7.6
