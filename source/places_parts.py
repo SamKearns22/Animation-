@@ -531,6 +531,7 @@ import places_toyshop  # noqa: E402,F401  (registers a toy superstore: counter, 
 import places_miami   # noqa: E402,F401  (registers Miami from the water and from the air, whole or under attack; First Strike, 28 Dec)
 import places_library  # noqa: E402,F401  (registers the Royal Library at Windsor, and rare cards and their binder on things; Sam, 26 Dec)
 import places_pressroom  # noqa: E402,F401  (registers the Pentagon press room: backdrop, oval sign, flags, lectern with its seal; First Strike, 28 Dec)
+import places_auld_kyiv  # noqa: E402,F401  (registers the command bunker: vault, screens, flag, rack, map table; Auld Lang Syne, 31 Dec)
 import places_havana  # noqa: E402,F401  (registers Havana's naval yard at night, its school bus and its end; First Strike, 28 Dec)
 import places_suburb   # noqa: E402,F401  (registers an American suburb's houses and the big car; Keyboard Karen, 29 Dec)
 import places_auld_protest  # noqa: E402,F401  (registers Trafalgar Square: the Gallery, the column's foot, a lion; Auld Lang Syne, 31 Dec)
