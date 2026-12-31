@@ -202,7 +202,7 @@ def champagne(S, G, sd, how):
     out = (h - c) @ ax / G['k']
     if G['view'] == 'front':
         u = float(np.clip((abs(out) - .285) / .05, 0, 1))
-        how = dict(how, tilt=how.get('tilt', 0.) + 17 * u * u * (3 - 2 * u) * (1 if out > 0 else -1))
+        how = dict(how, tilt=how.get('tilt', 0.) + 20.5 * u * u * (3 - 2 * u) * (1 if out > 0 else -1))
     at, o, k = BP._prop(S, G, sd, how)
     glass, wine = (222, 230, 232), how.get('col', (222, 164, 62))
     cv = lambda P: S.poly(at(_curve(P)))                          # noqa: E731
