@@ -160,7 +160,7 @@ def join(out, full=False):
             c = os.path.join(tmp, k + '.png')
             card(c, NAME.get(k, 'Kemi Badenoch and Andy Burnham'), 'still being drawn' if k in NAME else 'the ending: yours to write', size)
             ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{n / FPS + 1:.3f}', '-i', c]
-        fl.append(f'[{i}:v]fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=2,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
+        fl.append(f'[{i}:v]fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=30,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
         at += n
     for name, t, g in MORE:
         import sounds
@@ -176,6 +176,8 @@ def join(out, full=False):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', str(FPS), bare], check=True)
     subtitled(bare, out, wav, size)
     print(f'{out}: {seconds(out):.2f} s, wanted {dur:.2f}')
+    if abs(seconds(out) - dur) > .1:
+        sys.exit('THE FILM IS THE WRONG LENGTH: a scene is short and the song has slipped; do not send it')
 
 
 if __name__ == '__main__':
