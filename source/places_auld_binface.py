@@ -3,7 +3,7 @@
 plan, straight edges, true from any camera that looks up the green (facing 0). Under `## plan`:
 
   village sky: x -400 to 400, z -5 to 400, depth 399 to 400            the night, a lighter band low down, stars
-  fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3          bursts over the roofs, one after another for ever, each a function of the time; `every 0.9` seconds; `from 2`: none before that second
+  fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3          bursts over the roofs, one after another for ever, each a function of the time; `every 0.62` seconds; `from 2`: none before that second
                                                                        flat pieces that fly out, droop and thin away: no glow, no flash
   village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42     hills, church (its clock at midnight), thatched and slated cottages, lane, walls, bare trees, lamp post, telephone box, the grass
                                                                        `dark`: how much of the night falls on the people (film_plan.shade); the village has its own night colours
@@ -250,20 +250,22 @@ def village_green(p, img, cam, a, t):
     cottage(Y, -11.4, 19.5, 7.9, (240, 236, 224), (156, 134, 98), 3, beams=True, door=.64, lit=(0, 1, 1))
     wall_(Y, -12., -7.1, 17.6, .7), wall_(Y, -5.4, -1.6, 17.6, .7)
     wall_(Y, 1.9, 5.5, 17.6, .7), wall_(Y, 7.2, 12., 17.6, .7)
-    phone_box(Y, -3.05, 12.2)
-    lamp_post(Y, 3.0, 12.2)
-    G([(3.0 + 1.55 * math.cos(q) * (1 + .05 * math.sin(3 * q)), 11.6 + .95 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 40)], mix(GRASS, (236, 206, 130), .34))      # the pool of its light: one flat hard-edged shape
+    phone_box(Y, -3.95, 12.2)
+    lamp_post(Y, 4.0, 12.2)
+    G([(4.0 + 1.55 * math.cos(q) * (1 + .05 * math.sin(3 * q)), 11.6 + .95 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 40)], mix(GRASS, (236, 206, 130), .34))      # the pool of its light: one flat hard-edged shape
     r = random.Random(4)
     for i in range(230):                                                                              # tufts of grass
-        x, d = r.uniform(-7, 7), 1.6 + 11 * r.random() ** 1.3
-        h = r.uniform(.03, .07)
-        Y.poly([(x - .025, 0, d), (x + .025, 0, d), (x + r.uniform(-.02, .03), h, d)], dk(GRASS, .74) if i % 3 else mix(GRASS, (255, 255, 230), .14), None)
+        x, d = r.uniform(-7, 7), 2.2 + 10.5 * r.random() ** 1.2
+        c = dk(GRASS, .76) if i % 3 else mix(GRASS, (255, 255, 230), .12)
+        for s in (-1, 0, 1):
+            h, q = r.uniform(.035, .06), x + s * .011
+            Y.poly([(q - .005, 0, d), (q + .005, 0, d), (q + s * .016, h, d)], c, None)
 
 
 COLOURS = ((244, 200, 92), (226, 84, 72), (120, 176, 226), (238, 232, 214), (126, 196, 138), (214, 130, 190))
 
 
-@kind('fireworks', params={'every': 'n', 'from': 'n', 'low': 'n', 'high': 'n', 'across': 'n', 'big': 'n'}, defaults={'every': .8, 'from': -9., 'low': 34., 'high': 74., 'across': 30., 'big': 13.}, plan=True, band=True)
+@kind('fireworks', params={'every': 'n', 'from': 'n', 'low': 'n', 'high': 'n', 'across': 'n', 'big': 'n'}, defaults={'every': .62, 'from': -9., 'low': 58., 'high': 98., 'across': 48., 'big': 21.}, plan=True, band=True)
 def fireworks(p, img, cam, a, t):
     """Rockets that climb and burst: each piece flies out fast, slows, droops and thins away; no two bursts alike. Metres at the piece's own depth."""
     Y = Pen(p, a)
@@ -286,10 +288,10 @@ def fireworks(p, img, cam, a, t):
             bend = r.uniform(-4, 4)
             at = lambda k: (x + bend * (1 - k) ** 2, z * k)                                          # noqa: E731
             (x1, z1), (x0, z0) = at(q), at(b)
-            Y.flat(d, [(x0, z0), (x1 - .28, z1), (x1, z1 + .5), (x1 + .28, z1)], (250, 224, 164), None, day=False)
+            Y.flat(d, [(x0, z0), (x1 - .42, z1), (x1, z1 + .8), (x1 + .42, z1)], (250, 224, 164), None, day=False)
             continue
         s = t - t0 - UP
-        n, R = r.randrange(16, 23), a['big'] * r.uniform(.72, 1.08)
+        n, R = r.randrange(20, 28), a['big'] * r.uniform(.72, 1.08)
         out = lambda q: 1 - math.exp(-3.4 * max(0., q))                                              # noqa: E731  how far a piece has flown
         for ring, (m, k, col) in enumerate(((n, 1., c), (n * 2 // 3, .58, c2))):
             off = r.uniform(0, 1)
@@ -297,9 +299,9 @@ def fireworks(p, img, cam, a, t):
                 g, far, die = 2 * math.pi * (j + off + r.uniform(-.22, .22)) / m, k * R * r.uniform(.86, 1.10), LIFE * r.uniform(.62, 1.)
                 if s >= die:
                     continue
-                pos = lambda q: np.array([x + far * out(q) * math.cos(g), z + far * out(q) * math.sin(g) - 1.5 * q * q])      # noqa: E731,B023
-                h, tail = pos(s), pos(max(0., s - .20 - .10 * s))
-                w = .52 * (1 if ring == 0 else .8) * (1 - (s / die) ** 2.2)                          # thinner until it is gone
+                pos = lambda q: np.array([x + far * out(q) * math.cos(g), z + far * out(q) * math.sin(g) - 2.6 * q * q])      # noqa: E731,B023
+                h, tail = pos(s), pos(max(0., s - .24 - .30 * s))
+                w = .62 * (1 if ring == 0 else .8) * (1 - (s / die) ** 2.2)                          # thinner until it is gone
                 v = h - tail
                 L = float(np.hypot(*v)) + 1e-6
                 v = v / L
