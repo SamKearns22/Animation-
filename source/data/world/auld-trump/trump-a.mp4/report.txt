@@ -1,0 +1,5 @@
+The solid room: auld_trump 4.50-6.50 s, 9 frames at 12 a second
+  THROUGH: RAN on 9 frames of 9
+  SEEN: RAN on 9 frames of 9
+  OWN: RAN on 9 frames of 9
+  nothing found

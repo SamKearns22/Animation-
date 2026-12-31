@@ -1364,6 +1364,9 @@ class Draw:
         q[:, 0] -= sg * inner * ex.get('frown', 0) * 4
         one = max(0., ex.get('browL' if sg > 0 else 'browR', 0) - 1.3)                    # ONE brow raised high ('sceptical') arches: its middle goes up more than its ends, as a real one does
         q[:, 1] -= one * 9 * np.exp(-0.5 * ((np.abs(q[:, 0]) - 52) / 20) ** 2)
+        slot = (self.P.get('knit') or {}).get('slot') if self.F.knit else None
+        if slot:                                                                          # raised under a balaclava they went up behind the wool and a glad face was left with none (Auld Lang Syne, 31 Dec): they stop at the rim
+            q[:, 1] += max(0., min(y for _, y in slot) + 5 - q[:, 1].min())
         X = self.F.on_skin(q, 2)
         self.poly(X, b.get('c', self.P['col']['brow']), clip)
         if b.get('ink'):
