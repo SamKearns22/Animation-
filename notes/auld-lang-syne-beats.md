@@ -1,6 +1,6 @@
 # Auld Lang Syne: the running order, set to the song
 
-Beat sheet agreed by Sam: (not yet; sent 31 Dec with out/auld-lang-syne-running-order.mp4)
+Beat sheet agreed by Sam: 31 Dec 2026 ("Y")
 
 The film starts at 28.34 s of `music/auld-lang-syne-vocals.mp3` (one beat before the chorus) and plays at the song's own speed (`pace: 1`). Every cut is on a beat (tempo tracked: a beat is .708 s).
 Order: Sam's own list, with the protest put between the cell and the drones, so the drones' HAPPY NEW YEAR leads into the ending. Times below are film seconds; add 28.34 for the track.
