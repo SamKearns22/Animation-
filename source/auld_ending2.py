@@ -64,7 +64,7 @@ def smooth(t, a, b):
 HUB0, HORIZON0, D0 = (514., 733.), 1285., 136.4     # ending1's last picture: the middle of its wheel, its far bank, and how far off that makes us
 
 
-CROWD0 = False                                     # True when source/data/auld_ending1_last.png shows ending1's crowd from behind, as it ends now
+CROWD0 = True                                      # True when source/data/auld_ending1_last.png shows ending1's crowd from behind, as it ends now
 
 
 class Cam:
