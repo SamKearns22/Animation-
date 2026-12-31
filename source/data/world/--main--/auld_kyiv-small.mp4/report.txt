@@ -2,11 +2,10 @@ The solid room: auld_kyiv 0.00-5.50 s, 23 frames at 12 a second
   THROUGH: RAN on 23 frames of 23
   SEEN: RAN on 23 frames of 23
   OWN: RAN on 23 frames of 23
-  0.00-0.50 s  THROUGH  colonel armR into zelensky's armL by 7 cm (worst at 0.00 s)  [world-01.jpg]
-  0.00-3.75 s  THROUGH  general armR into major's armL by 7 cm (worst at 3.50 s)  [world-02.jpg]
-  0.00-5.50 s  THROUGH  general body into zelensky's armR by 7 cm (worst at 0.00 s)  [world-03.jpg]
-  1.00-1.75 s  THROUGH  colonel forearmR into general's forearmL by 7 cm (worst at 1.25 s)  [world-04.jpg]
-  2.25-3.50 s  THROUGH  colonel armR into zelensky's armL by 7 cm (worst at 2.75 s)  [world-05.jpg]
-  3.75-4.75 s  THROUGH  colonel forearmR into general's forearmL by 7 cm (worst at 4.25 s)  [world-06.jpg]
-  4.75-5.50 s  THROUGH  general armR into major's armL by 6 cm (worst at 4.75 s)  [world-07.jpg]
-  5.00-5.50 s  THROUGH  colonel armR into zelensky's armL by 7 cm (worst at 5.50 s)  [world-08.jpg]
+  0.00-5.50 s  THROUGH  colonel forearmR into zelensky's body by 14 cm (worst at 3.25 s)  [world-01.jpg]
+  0.00-1.25 s  THROUGH  general armL into zelensky's body by 14 cm (worst at 0.25 s)  [world-02.jpg]
+  0.00-2.50 s  THROUGH  general forearmL into zelensky's body by 16 cm (worst at 0.50 s)  [world-03.jpg]
+  1.50-5.50 s  THROUGH  colonel handR into zelensky's body by 13 cm (worst at 3.25 s)  [world-04.jpg]
+  1.50-2.50 s  THROUGH  general handL into zelensky's body by 10 cm (worst at 1.50 s)  [world-05.jpg]
+  4.25-5.50 s  THROUGH  general forearmL into zelensky's body by 9 cm (worst at 4.75 s)  [world-06.jpg]
+  4.25-5.50 s  THROUGH  general handL into zelensky's body by 9 cm (worst at 4.75 s)  [world-07.jpg]

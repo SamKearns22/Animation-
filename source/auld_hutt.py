@@ -32,17 +32,21 @@ import math                      # noqa: E402
 
 import numpy as np               # noqa: E402
 
+import blocks_body as B          # noqa: E402
 import blocks_speech as BS       # noqa: E402
 
 JABS = (.10, .55, 1.00, 1.75, 2.20, 3.05, 3.50, 3.95, 4.75, 5.20, 5.65, 6.10)      # when Charles's finger lands
 SHOUTS = 'A E A O A a E A O A E A rest A O E A a E A O E A rest A E O A E A a A O E A rest A E A O'.split()
+NEAR, SH = 'LR', (.195, 1.32)           # the arm on Andrew's side of him, the other; where that shoulder is, metres from between his feet
+for k_ in ('uarm', 'farm'):
+    B.CAST['charles'][k_] *= .61
 _frame = FROM_PLAN.frame         # noqa: F821
 
 
 def tirade(t):
     """Charles telling his brother off: dict(mouth, reach of the jab 0 to 1, where the other hand is)."""
     hit = max([math.exp(-(t - j) / .16) for j in JABS if t >= j] + [max(0., 1 - (j - t) / .10) for j in JABS if t < j] or [0.])
-    return SHOUTS[int(t / (1 / 6.)) % len(SHOUTS)], hit
+    return SHOUTS[int(t / .25) % len(SHOUTS)], hit
 
 
 def frame(s, w, mk, t, plain_=False):
@@ -50,13 +54,14 @@ def frame(s, w, mk, t, plain_=False):
     f, view, back = _frame(s, w, mk, t, plain_)
     if w == 'charles' and not plain_:
         c, hit = tirade(t)
-        ex = dict(f['ex'], say=BS.CUT.index(c) + 1, jaw=1.7 * BS.OPEN[c], wide=.7 * (c in 'AEa'), lip_up=.9 * (c in 'AEa'), brow=-.6, frown=2.4, lids=1.12, look=(.85, -.25))
+        ex = dict(f['ex'], say=BS.CUT.index(c) + 1, jaw=1.7 * BS.OPEN[c], wide=.7 * (c in 'AEa'), lip_up=.9 * (c in 'AEa'), brow=-.6, frown=2.4, lids=1.12, look=(.9, -.05))
         ex.pop('blink', None)
-        g = math.radians(80 - 26 * hit + 3 * math.sin(t * 2.1))              # the arm nearly straight, up at him past Magda's head: it chops down on every jab
-        r = .65 + .07 * hit
+        # at Andrew's face, over the women's heads: the near arm out straight (it goes away from us, so it is drawn short), swung up and brought down on him at every jab
+        g = math.radians(47 + 15 * (1 - hit))
         wave = .5 + .5 * math.sin(2 * math.pi * t / .9)
-        f = dict(f, ex=ex, point_to={'L': (.20 + r * math.cos(g), 1.42 + r * math.sin(g))}, glide='ahead',
-                 arms={'L': [('point', 1.)], 'R': [('upheld', wave), ('hold', 1 - wave)]})
+        near, far = NEAR
+        f = dict(f, ex=ex, point={near: (SH[0] + math.cos(g), SH[1] + math.sin(g))}, glide='ahead',
+                 arms={near: [('point', 1.)], far: [('hold', wave), ('open', 1 - wave)]})
     if w in ('magda', 'oksana', 'irina', 'petra', 'zoya') and not plain_:       # poised and bored, never cross: a smooth brow, heavy lids, the lips just closed
         ex = {q: v for q, v in f['ex'].items() if q not in ('frown', 'browL', 'browR', 'lip_up')}
         f = dict(f, ex=dict(ex, brow=.35, lids=.66, smile=-.12))
@@ -72,11 +77,19 @@ def frame(s, w, mk, t, plain_=False):
 FROM_PLAN.frame = frame          # noqa: F821
 
 
+def sings(t):
+    """Andrew's mouth, one shape held for each sound he sings: Should, auld, ac-quain-tance, be."""
+    c = next((c for a, b, c in ((2.14, 2.82, 'U'), (2.86, 3.80, 'O'), (3.88, 4.28, 'a'), (4.28, 5.10, 'E'), (5.10, 5.55, 'a'), (5.64, 9., 'E')) if a <= t < b), None)
+    return dict(say=BS.CUT.index(c) + 1, jaw=BS.OPEN[c]) if c else {}
+
+
 def extra(t):
     """Andrew the Hutt on his platform, and the chains to the five women's cuffs."""
     import blocks_auld_hutt
-    # by the track's words (Should 2.14, auld 2.85, acquaintance 3.88 to 5.6, be 5.64): two wheezes into the party blower before he sings, a short one on the held end of "auld", one more before "be"
-    blocks_auld_hutt.ACTS[0] = dict(blows=[(.12, .82), (1.10, 1.78), (3.30, 3.78), (4.75, 5.42)])
+    # Sam, 31 Dec: "Too many facial expressions too quickly on Andrew": one long wheeze into the blower before he sings, one gasp, then only his singing, one look held all through
+    blocks_auld_hutt.ACTS[0] = dict(blows=[(.12, 1.62)])
+    blocks_auld_hutt.LOOK[0] = lambda t: dict(look=(.1, .1), brow=.8, lids=.82, squint=.35, smile=.7)
+    blocks_auld_hutt.SINGS[0] = sings
     return blocks_auld_hutt.extra(FROM_PLAN, t)          # noqa: F821
 
 

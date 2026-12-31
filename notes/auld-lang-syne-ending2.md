@@ -9,3 +9,4 @@
 - Traps: Big Ben turned so one clock face looks at us (two looked like a pair of cartoon eyes); lamps are laid after the blocks, or the roofs hide them.
 - The join (16:40): the first picture is ending1's last (source/data/auld_ending1_last.png, from its small clip), shrinking with the wheel and melted into my own drawing by 0.28 s; same wheel, sky, paving and pull-back speed. If ending1 changes its last picture, replace that file and redraw.
 - The parks (Sam: "London parks look a bit weird, rest of city looks great"): smooth dark blobs before; now the real parks in their true shapes with trees, lakes and lamplit paths.
+- The crowd has its backs to us, watching the fireworks (Sam, through the main chat, 31 Dec). Until ending1's new clip is in, only its wheel, sky and far bank melt into mine; then put its last picture in source/data/auld_ending1_last.png and set CROWD0 = True.
