@@ -217,7 +217,7 @@ def wall_(Y, x0, x1, d, h=.8):
 
 
 # ------------------------------------------------------------------------------------------------ the kinds
-@kind('village sky', params={'stars': 'n'}, defaults={'stars': 150}, plan=True, band=True)
+@kind('village sky', params={'stars': 'n'}, defaults={'stars': 95}, plan=True, band=True)
 def village_sky(p, img, cam, a, t):
     """The night: one deep blue, a lighter band low down with a hand-cut edge, small stars."""
     Y = Pen(p, a)

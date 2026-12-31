@@ -8,26 +8,26 @@ line 3 binface: Should auld acquaintance be forgot, and days of auld lang syne? 
 view: village
 people: farage, binface, yusuf, joan, colin, priya, ted, beth
 farage: at 0 5.75, faces us
-binface: at 0.92 5.35, faces us
-yusuf: at -0.92 5.35, faces us
-priya: at 1.36 4.5, faces left
-colin: at -1.36 4.5, faces right
-beth: at 0.96 3.65, faces away
-ted: at -0.96 3.65, faces away
-joan: at 0 3.25, faces away
-farage hand R: to -0.46 0.86 by 0
-farage hand L: to 0.46 0.86 by 0
+binface: at 0.86 5.4, faces us
+yusuf: at -0.86 5.4, faces us
+priya: at 1.42 4.6, faces left
+colin: at -1.42 4.6, faces right
+beth: at 0.78 3.45, faces away
+ted: at -0.78 3.45, faces away
+joan: at 0 3.2, faces away
+farage hand R: to -0.42 0.90 by 0
+farage hand L: to 0.42 0.90 by 0
 yusuf hand L: in farage's R by 0
-yusuf hand R: to -0.40 0.86 by 0
+yusuf hand R: to -0.40 0.90 by 0
 binface hand R: in farage's L by 0
-binface hand L: to 0.40 0.86 by 0
-joan hand L: to -0.46 0.84 by 0
-joan hand R: to 0.46 0.84 by 0
+binface hand L: to 0.40 0.90 by 0
+joan hand L: to -0.40 0.93 by 0
+joan hand R: to 0.40 0.93 by 0
 ted hand R: in joan's L by 0
 ted hand L: to -0.36 0.84 by 0
 beth hand L: in joan's R by 0
 beth hand R: to 0.36 0.84 by 0
-farage face: concerned
+farage face: bewildered
 yusuf face: hopeful
 binface face: calm
 
@@ -35,16 +35,16 @@ binface face: calm
 view: three
 people: farage, binface, yusuf
 farage: at 0 3.3, faces us
-binface: at 0.84 3.25, faces us
-yusuf: at -0.84 3.25, faces us
-farage hand R: to -0.42 0.86 by 0
-farage hand L: to 0.42 0.86 by 0
+binface: at 0.76 3.25, faces us
+yusuf: at -0.76 3.25, faces us
+farage hand R: to -0.38 0.90 by 0
+farage hand L: to 0.38 0.90 by 0
 yusuf hand L: in farage's R by 0
-yusuf hand R: to -0.42 0.86 by 0
+yusuf hand R: to -0.40 0.90 by 0
 binface hand R: in farage's L by 0
-binface hand L: to 0.42 0.86 by 0
-farage face: hopeful big
-yusuf face: proud big
+binface hand L: to 0.40 0.90 by 0
+farage face: wary | merry from 4.2 | grinning from 5
+yusuf face: curious | hopeful big from 4.2
 binface face: calm
 farage looks: at binface | at yusuf from 4.2 | us from 5
 binface turns: -14 from 3.4 | 0 from 5
