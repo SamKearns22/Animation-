@@ -4,6 +4,7 @@ Flat drawings, one colour a shape, front, side and back; blocks_putin.py and blo
   SEVEN['putin'] ........... his own body and a dark suit, white shirt, dark red tie (`head: house putin` is enough)
   SEVEN['kim'] ............. his own body and the black buttoned suit: closed collar, five buttons, four pocket flaps, the small red pin on his left breast
   flat: greatcoat R G B .... for anybody: a long winter overcoat worn buttoned up. `, double`: two rows of buttons, closed high (Kim); else one row with the shirt and tie in its V (Putin). `, pin`: the red pin
+  holds: R champagne ....... for anybody: a tall champagne glass by its stem, bubbles rising (`tilt`, `level` as any held thing)
   fade(D) .................. Kim's shaved sides and back: one flat patch of stubble on the skin under his block of hair, front, side, back and turned (references/faces/kim/trace.py `worn`)
 """
 import re
@@ -191,3 +192,24 @@ def fade(D):
 
 
 fade.flat = 1
+
+
+# ------------------------------------------------------------------------------------------------ the champagne
+def champagne(S, G, sd, how):
+    """A champagne flute held by its stem, the fist round it: foot below, gold wine above (.064 x .25 m, a real one's size). Reached out past his shoulder to meet another it leans that way, so the rims touch and not the fists."""
+    import blocks_poses as BP
+    h, (c, ax, _) = G['hand' + sd], FL._on(G, .25)
+    out = (h - c) @ ax / G['k']
+    if G['view'] == 'front':
+        u = float(np.clip((abs(out) - .285) / .05, 0, 1))
+        how = dict(how, tilt=how.get('tilt', 0.) + 17 * u * u * (3 - 2 * u) * (1 if out > 0 else -1))
+    at, o, k = BP._prop(S, G, sd, how)
+    glass, wine = (222, 230, 232), how.get('col', (222, 164, 62))
+    cv = lambda P: S.poly(at(_curve(P)))                          # noqa: E731
+    S.shape(S.poly(at([(-.031, -.078), (.031, -.078), (.027, -.071), (.005, -.066), (.005, .026), (-.005, .026), (-.005, -.066), (-.027, -.071)])), glass, soft=.7 * S.ss)
+    S.shape(cv([(-.005, .022), (-.005, .022), (-.024, .056), (-.031, .106), (-.028, .172), (-.028, .172), (.028, .172), (.028, .172), (.031, .106), (.024, .056), (.005, .022), (.005, .022)]), glass, soft=.8 * S.ss)
+    S.shape(cv([(-.004, .031), (-.004, .031), (-.0208, .060), (-.0268, .106), (-.0255, .146), (-.0255, .146), (.0255, .146), (.0255, .146), (.0268, .106), (.0208, .060), (.004, .031), (.004, .031)]), wine, soft=.5 * S.ss)
+    BP._fist(S, G, sd, how, S.disc(h, B.hand_r(G['s']) * G['k'] * .98) & S.poly(at([(-.2, -.2), (.2, -.2), (.2, .2), (-.2, .2)])), BP._skin(G), .9)
+
+
+FL.HELD['champagne'] = champagne

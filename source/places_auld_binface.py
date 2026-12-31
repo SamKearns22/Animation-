@@ -4,7 +4,7 @@ plan, straight edges, true from any camera that looks up the green (facing 0). U
 
   village sky: x -400 to 400, z -5 to 400, depth 399 to 400            the night, a lighter band low down, stars
   fireworks: source/fireworks.py (shared: any place can have them)
-  village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42     hills, church (its clock at midnight), thatched and slated cottages, lane, walls, bare trees, lamp post, telephone box, the grass
+  village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42     (from high up: hedged fields, more cottages, a pond, the near lane) hills, church (its clock at midnight), thatched and slated cottages, lane, walls, bare trees, lamp post, telephone box, the grass
                                                                        `dark`: how much of the night falls on the people (film_plan.shade); the village has its own night colours
 Map: pens 25 | houses 45 | church 125 | small things 170 | the green 225
 """
@@ -147,6 +147,10 @@ def church(Y, x, d):
     e = np.linspace(x0 - .15, x1 + .15, 2 * m)
     for i in range(0, 2 * m - 1, 2):
         top += [(e[i], t + 1.0), (e[i + 1], t + 1.0), (e[i + 1], t + .3)] + ([(e[i + 2], t + .3)] if i + 2 < 2 * m else [])
+    if Y.cz > t:                                                                                    # looked down on: its flat lead roof and the far battlements
+        Y.poly([(x0, t, d), (x1, t, d), (x1, t, d + w), (x0, t, d + w)], lead)
+        for i in range(0, 2 * m - 1, 2):
+            Y.flat(d + w, box(e[i], e[i + 1], t, t + 1.0), dk(s, .8))
     Y.flat(d, box(x0, x1, 0, t), s)
     Y.flat(d, top + [(x1 + .15, t)], s)
     Y.flat(d, box(x0 - .15, x1 + .15, t - .3, t), dk(s, .88))
@@ -236,7 +240,14 @@ def village_green(p, img, cam, a, t):
         X = np.linspace(-190, 190, 120)
         Y.flat(d, [(-190, -5), (190, -5)] + [(x, z0 + amp * math.sin(x / 47. + ph) + amp * .4 * math.sin(x / 17. + 2 * ph) + (.5 * math.sin(x * 1.3) if d < 200 else 0)) for x in X[::-1]], c, INK, .8, day=False)
     G = lambda pts, c, line=None: Y.poly([(x, 0, d) for x, d in pts], c, line, DT)                     # noqa: E731
-    G([(-190, -20), (190, -20), (190, 125), (-190, 125)], GRASS)
+    G([(-190, -60), (190, -60), (190, 125), (-190, 125)], GRASS)
+    # the fields behind: seen from high up, behind the houses once we are down
+    for d, x0, x1, h in ((104, -80, 90, 2.4), (82, -80, -8, 2.2), (82, 6, 90, 2.2), (60, -70, 70, 1.8)):      # hedges round the fields, tops clipped a little unevenly
+        X = np.linspace(x0, x1, int((x1 - x0) / 1.6))
+        Y.flat(d, [(x0, 0), (x1, 0)] + [(x, h + .35 * math.sin(x * .9 + d) + .2 * math.sin(x * 2.3)) for x in X[::-1]], dk(WOOD_, .92), INK, .7, day=False)
+    for x, d, h in ((-31, 60, 9), (27, 60, 8), (-14, 82, 10), (41, 82, 10), (3, 104, 9)):
+        tree(Y, x, d, h, int(abs(x)) + 3)
+    G([(-7, 60), (-4, 60), (-9, 104), (-11, 104)], LANE, INK)
     church(Y, -2.6, 37.)
     tree(Y, -9.5, 34., 11., 4)
     tree(Y, 9.4, 31., 9.5, 9)
@@ -244,6 +255,10 @@ def village_green(p, img, cam, a, t):
     G([(-60, 17.2), (60, 17.2), (60, 13.2), (-60, 13.2)], LANE, INK)                                   # the lane past the green
     G([(-.9, 17.2), (1.1, 17.2), (-1.4, 29.), (-2.8, 29.)], LANE, INK)                                 # and up to the church
     cottage(Y, 13.6, 23., 7.4, (206, 176, 150), (110, 112, 124), 6, thatch=False, eave=4.6, ridge=7.2, door=.5)
+    cottage(Y, 24.5, 33., 7.6, (226, 218, 200), (120, 104, 98), 14, thatch=False, eave=4.6, ridge=7.0, door=.4)
+    cottage(Y, -33., 34., 7.6, (208, 186, 164), (112, 110, 120), 17, thatch=False, eave=4.6, ridge=7.1, door=.6)
+    cottage(Y, 15.5, 44., 7.4, (232, 224, 204), (160, 140, 104), 21, door=.5)
+    cottage(Y, -21.5, 46., 7.4, (236, 230, 214), (164, 142, 104), 24, door=.4)
     cottage(Y, -20.6, 23., 7.8, (222, 214, 196), (112, 104, 108), 5, thatch=False, eave=4.6, ridge=7.0, door=.5)
     cottage(Y, 3.6, 19.5, 7.4, (234, 226, 204), (170, 146, 104), 2, door=.36, lit=(1, 0, 1))
     cottage(Y, -11.4, 19.5, 7.9, (240, 236, 224), (156, 134, 98), 3, beams=True, door=.64, lit=(0, 1, 1))
@@ -252,6 +267,14 @@ def village_green(p, img, cam, a, t):
     phone_box(Y, -3.95, 12.2)
     lamp_post(Y, 4.0, 12.2)
     G([(4.0 + 1.55 * math.cos(q) * (1 + .05 * math.sin(3 * q)), 11.6 + .95 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 40)], mix(GRASS, (236, 206, 130), .34))      # the pool of its light: one flat hard-edged shape
+    G([(0.05 + 3.1 * math.cos(q) * (1 + .03 * math.sin(3 * q + 1)), 4.45 + 2.5 * math.sin(q) * (1 + .03 * math.sin(2 * q))) for q in np.linspace(0, 2 * math.pi, 60)], mix(GRASS, (236, 214, 150), .10))      # the grass trodden pale under the ring
+    if Y.cd < 0:                                                                                     # the near side, behind us once we are down: a lane, two more cottages, trees, a pond
+        G([(-60, -6.2), (60, -6.2), (60, -9.4), (-60, -9.4)], LANE, INK)
+        G([(-6.6 + 2.6 * math.cos(q) * (1 + .06 * math.sin(3 * q)), -1.6 + 1.9 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 50)], (88, 108, 150), INK)
+        wall_(Y, 7.0, 16., -4.6, .7), wall_(Y, -19, -10.4, -4.6, .7)
+        tree(Y, 9.6, -3.4, 7.5, 12), tree(Y, -13., -2.4, 7.0, 15)
+        cottage(Y, 8.2, -15.5, 7.6, (238, 232, 216), (168, 146, 106), 8, door=.62, lit=(1, 1, 0))
+        cottage(Y, -16.4, -15.5, 7.8, (228, 206, 176), (156, 136, 100), 11, door=.4, lit=(0, 1, 1), beams=True)
     r = random.Random(4)
     for i in range(230):                                                                              # tufts of grass
         x, d = r.uniform(-7, 7), 2.2 + 10.5 * r.random() ** 1.2

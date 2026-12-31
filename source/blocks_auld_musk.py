@@ -5,6 +5,8 @@ A people file needs only `head: house musk`, `head: house huang` or `head: house
   huang ...... his black leather jacket, open: stand collar with its snap tab, silver zips, chest seams; a black T-shirt (references/faces/huang/02 and 04; Sam, 3 Dec: "I want an open jacket look, black t-shirt")
   hologram ... Musk's AI girlfriend of Halo No-No, our own design: a high-collared suit from neck to wrists and ankles with thin circuit lines, all of her one flat see-through blue (_through: SEEN of what is behind
                her shows, no glow, no shadow on the floor)
+  dancer ..... the dancer in red of Huang-derful (story/huangderful-people.txt, `lin`): a red shirt dress, small white flowers, a turned-down collar, buttons to the waist, short sleeves, a full skirt
+  round_her(F) extra(t) for the film's file: a man's arm round somebody, his hand resting on their FAR arm (in the plan: `huang hand R: on dancer`)
 """
 import cv2
 import numpy as np
@@ -21,12 +23,15 @@ TEE = (33, 33, 38)
 JACKET, JEANS = (72, 74, 84), (50, 54, 68)
 LEATHER, SEAM, ZIP = (54, 54, 62), (112, 112, 124), (176, 178, 184)
 BLUE, DEEP, PALE = (70, 128, 214), (44, 88, 172), (196, 238, 255)
+RED, PETAL, HEART = (190, 40, 52), (244, 226, 214), (236, 186, 92)
 SEEN = .26                       # how much of what is behind her shows through
 
 _man = lambda word, **k: dict({a: b for a, b in SH.shape(word, 'm').items() if a not in ('short', 'seam', 'style', 'skin', 'hair', 'brow')}, hand=.80, arms=.90, limb=1.02, **k)      # noqa: E731  hands and sleeves as Hegseth's
 PEOPLE = dict(
     musk=dict(_man('average'), wide=1.24, waist=1.16, hips=1.05, belly=.010, shx=.170, face='musk', wear='auld_jacket', kit='auld_musk', top=JACKET, legs=JEANS, shoe=(34, 32, 34)),
     huang=dict(_man('average'), face='huang', wear='auld_leather', kit='auld_huang', top=LEATHER, legs=(44, 46, 56), shoe=(32, 30, 32)),
+    dancer=dict({a: b for a, b in SH.shape('straight', 'f').items() if a not in ('short', 'seam', 'style', 'skin', 'hair', 'brow')}, face='dancer', wear='plain_tee', kit='auld_dress', short=.42, seam=.115, bare=True, uni=dict(kind='none'),
+                top=RED, legs=RED, shoe=(120, 28, 36), shoes='pump', heel=.02, hand=.84, arms=.90, skirt=dict(long=.60, flare=.085, col=RED, kind='gather', belt=None, tuck=True)),
     hologram=dict({a: b for a, b in SH.shape('straight', 'f').items() if a not in ('short', 'seam', 'style', 'skin', 'hair', 'brow')}, face='hologram', wear='auld_suit', kit='auld_hologram', uni=dict(kind='none'), afloat=1,
                   top=BLUE, legs=BLUE, shoe=DEEP, hand=.84, arms=.84, waist=1.10, hips=.98, thighs=1.20, shins=.88))
 B.WEAR.update(auld_jacket=dict(hem=-.135, grow=.022, sleeve=1., vneck=0), auld_leather=dict(hem=-.085, grow=.024, sleeve=1., vneck=0), auld_suit=dict(hem=-.058, grow=.007, sleeve=1., vneck=0))
@@ -230,6 +235,7 @@ def _one_piece(S, G):
         r = np.ones((2 * int(S.lw * 2.2 + 2) + 1,) * 2, np.uint8)
         new = band & whole & ~on
         hem = S.poly(body(G, [(-.24, -.036), (.24, -.036), (.24, -.076), (-.24, -.076)])) & cv2.erode(whole, r)
+        hem |= S.poly(body(G, [(-.07, -.030), (.07, -.030), (.07, -.150), (-.07, -.150)])) & cv2.erode(whole, r)      # and no speck of the old seam left in the middle, where the legs begin
         S.im[(cv2.dilate(new, r) & band & cv2.erode(whole, np.ones((3, 3), np.uint8)) | hem) > 0] = np.array(BLUE, np.uint8)
         for e in S.edge(whole):
             S.stroke(e, 1, clip=band, closed=True)
@@ -255,3 +261,107 @@ def _through(S, G):
 
 
 FL.KIT['auld_hologram'] = dict(paint=_suit, collar=_one_piece, arm=_suit_arm, leg=_suit_leg, over=_through)
+
+
+# ------------------------------------------------------------------------------------------------ the dancer in red
+def _dress(S, G, m):
+    """The buttons down the front, to the waist, on one placket line."""
+    o = On(S, G, m)
+    if o.v == 'front':
+        o.line([(.012, .45), (.012, .06)], .7, dk(RED, .66))
+        for y in (.385, .305, .225, .145):
+            o.ball(-.004, y, .0062, PETAL, .5)
+
+
+def _dress_collar(S, G):
+    """A turned-down collar with two points, open at the throat."""
+    n, v, g = _neck_w(G), G['view'], G['face']
+    c = dk(RED, .82)
+    leaf = lambda p, col=c, w=.9: S.shape(S.poly(body(G, _curve(p) * [g, 1])), col, w)                        # noqa: E731
+    if v == 'front':
+        S.shape(S.poly(body(G, [(-n * .92, .53), (n * .92, .53), (n * .80, .485), (.0, .425), (-n * .80, .485)])), B.face_of(G['s']).P['col']['shade'], 0)
+        for sg in (1, -1):
+            leaf([(sg * x, y) for x, y in ((n * .86, .528), (n * .86, .528), (n + .010, .506), (n + .040, .452), (n + .040, .452), (n * .92, .420), (.004, .420), (.004, .420), (n * .52, .468))])
+    elif v == 'back':
+        leaf([(-n * 1.30, .470), (-n * 1.30, .470), (-n * 1.06, .524), (-n * 1.06, .524), (0, .514), (n * 1.06, .524), (n * 1.06, .524), (n * 1.30, .470), (n * 1.30, .470), (0, .448)])
+    else:
+        leaf([(-.078, .532), (-.078, .532), (-.020, .516), (.030, .486), (.050, .446), (.050, .446), (.010, .446), (-.060, .462), (-.092, .470), (-.092, .470)])
+
+
+def _flowers(S, G):
+    """Small flowers all over the cloth, body, sleeves and skirt: five round petals and a heart, each only where the dress itself shows, so nothing in front of it is ever painted on."""
+    if G.get('flowered'):
+        return
+    G['flowered'] = 1
+    k, r = G['k'], np.random.RandomState(11)
+    red = np.abs(S.im.astype(np.int16) - np.array(RED, np.int16)).max(-1) <= 3
+    ys = np.arange(.47, -.60, -.066)
+    for i, y in enumerate(ys):
+        for x in np.arange(-.36, .361, .074):
+            x_, y_ = x + (.037 if i % 2 else 0) + r.uniform(-.009, .009), y + r.uniform(-.009, .009)
+            a0 = r.uniform(0, 1.2)
+            q = body(G, [(x_, max(y_, -.05))])[0] - [0, (max(y_, -.05) - y_) * k]
+            q = q + [G.get('sway', 0.) * max(0., -.05 - y_), 0]
+            disc = S.disc(q, .0150 * k) > 0
+            if not disc.any() or (disc & ~red).any():                                                         # whole ones only: half a flower at an edge reads as a stain
+                continue
+            for j in range(5):
+                e = a0 + j * 2 * np.pi / 5
+                S.fill(S.disc(q + np.array([np.cos(e), np.sin(e)]) * .0082 * k, .0062 * k), PETAL)
+            S.fill(S.disc(q, .0046 * k), HEART)
+
+
+FL.KIT['auld_dress'] = dict(paint=_dress, collar=_dress_collar, over=_flowers)
+
+
+# ------------------------------------------------------------------------------------------------ an arm round somebody
+def round_her(F):
+    """In this film `huang hand R: on dancer` means: his arm goes behind her back and his hand comes to rest on her FAR upper arm. She stands a little nearer to us than he does, so her body hides his arm by itself; seen from
+    behind she stands a little further off, and his arm lies across her back. Returns extra(t) for the film's file: that hand, on top of the arm it holds, wherever the two of them are as they sway."""
+    from blocks_auld_kyiv import B_cam, _hand
+    was, P, deep = F.spot, __import__('blocks_people'), []
+
+    def spot(s, w, mk, sd, to, t, view):
+        if to[0] != 'on' or to[1] not in F.cast or view not in ('front', 'back'):
+            return was(s, w, mk, sd, to, t, view)
+        if deep:                                                                                               # asked only where the other's arms are: his own hang meanwhile
+            return F.named_at(w, mk, sd, 'hang', t, view)
+        cam, _ = F.level(s['view'])
+        x, d = F.seen(s['view'], mk['x'], mk['d'])
+        o = F.mark(to[1], t)
+        deep.append(1)
+        try:
+            f = F.frame(s, to[1], o, t, plain_=True)
+        finally:
+            deep.pop()
+        G = P.laid(to[1], f[0], f[1])
+        ox, od = F.seen(s['view'], o['x'], o['d'])
+        j = max('LR', key=lambda j: abs(ox + G['sh' + j][0] - x))
+        q = G['sh' + j] * .62 + G['el' + j] * .38
+        X, Y = cam.p(ox + q[0], od, o['up'] + q[1])
+        X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
+        k = cam.ppm(d, mk['up'])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, d - od - (.26 if view == 'front' else -.10)])
+    F.spot = spot
+    import flatsolid
+    deep_as, holder = flatsolid.zs, {'huang'}                                                                  # (from the front his whole arm is behind her: worked out from its length alone, his cuff came out through her chest)
+    flatsolid.zs = lambda G, sd: (-.02, -.12, -.12) if sd == 'R' and G.get('view') == 'front' and G['s'].get('face') in holder else deep_as(G, sd)
+
+    def extra(t):
+        s, st = F.shot(t), F.state(t)
+        out = []
+        for p in st['people']:
+            for sd in 'LR':
+                a, b, _ = F.now(F.K[p['who']]['hand ' + sd], t)
+                to = (b or a or {}).get('at')
+                if to and to[0] == 'on' and to[1] in F.cast:
+                    G, c = P.laid(p['who'], p['f'], p['view']), F.cast[p['who']]
+                    X, Y = p['X'] + G['hand' + sd][0] / p['m'], p['Y'] - G['hand' + sd][1] / p['m']
+                    r, skin, cam = B.hand_r(c) * G['k'] / p['m'], tuple(B.face_of(c).P['col']['skin']), B_cam(st)
+                    dim = F.shade(st['view'], p['f'].get('lit', 0.))                                           # the night falls on this hand as on the rest of him
+                    if dim is not None:
+                        skin = tuple(int(v) for v in dim(np.uint8([[skin]]))[0, 0])
+                    near = min(q['d'] for q in st['people']) - .3
+                    out.append((near, lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: _hand(im, cam, X, Y, r, skin, m), (round(X, 2), round(Y, 2), p['who'], sd)))
+        return out
+    return extra

@@ -282,7 +282,7 @@ def bin_(S, G):
     S.line(P(_curve([(-w, TOP - 30), (-w, TOP - 30), (-w * .94, TOP - 62), (-w * .6, TOP - 70), (w * .6, TOP - 70), (w * .94, TOP - 62), (w, TOP - 30), (w, TOP - 30)], False)), 1.2, LID)
     # the drum: cut away in front in a blunt point over his chest
     cut = float(np.clip(math.cos(math.radians(th)), -1, 1))
-    side = [(R_(y), y) for y in np.linspace(NECK_ - 14, LOW, 8)]
+    side = [(R_(y), y) for y in np.r_[min(NECK_ - 14, TOP + 8), np.linspace(NECK_ - 14, LOW, 8)[1:]]]      # up inside the lid, so that nothing shows between them as it tips
     if G['side']:                                                              # from the side the point is at the front only
         foot = [(R_(LOW) * .96, LOW + 24), (R_(FOOT) * .70, FOOT - 8), (R_(FOOT) * .20, FOOT - 6), (-R_(LOW) * .55, LOW + 14), (-R_(LOW), LOW)]
         drum = side + foot + [(-x, y) for x, y in side[::-1]]

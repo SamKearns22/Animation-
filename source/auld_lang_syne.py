@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auld Lang Syne, joined (31 Dec): the nine scene chats' clips, in Sam's order, each cut to its exact frames, with the song laid once, whole, underneath and each scene's own effects over it. A scene whose clip is not there
+"""Auld Lang Syne, joined (31 Dec): the nine scene chats' clips, in Sam's order, each cut to its exact frames, with the song laid once, whole, underneath, each scene's own effects over it, and one set of subtitles for the whole film by the track's own word times. A scene whose clip is not there
 yet is a card with its name. Lengths and order: the table "Make your own scene" in notes/auld-lang-syne-scenes.md.
 
     python3 source/auld_lang_syne.py state                 which clips are there, how long they are, what is wrong with them
@@ -71,6 +71,70 @@ def effects(part, n, sr):
         return np.zeros(n)
 
 
+def lines(end):
+    """The sung lines of the whole film: [(from, to, [(second, word)])], film seconds, by the track's own word times (Sam, 31 Dec: "match the Auld Lang Syne track"). A line begins at a word with a capital."""
+    import songs
+    L = []
+    for a, b, w in songs.Song(SONG, FROM).words:
+        if FROM - .02 <= a < FROM + end:
+            if w[0].isupper() or not L:
+                L.append([a - FROM, 0., []])
+            L[-1][2].append((a - FROM, w))
+            L[-1][1] = b - FROM + .25
+    for a, b in zip(L, L[1:]):
+        a[1] = min(a[1], b[0])
+    return L
+
+
+def words_on(L, t, size, kept={}):
+    """The subtitle at a film second: the line in its place from its first word, each word there from the moment it is sung, over the cuts between scenes. The kit's own subtitle (subtitles.py), drawn whole, then shown
+    word by word, so that nothing shifts as it grows."""
+    import subtitles as SUB
+    from PIL import Image, ImageDraw
+    for n, (a, b, W) in enumerate(L):
+        if a <= t < b:
+            k = sum(x <= t + 1e-6 for x, _ in W)
+            if (n, k) not in kept:
+                text = ' '.join(w for _, w in W)
+                lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+                SUB.draw(lay, text, ss=1)
+                f, R, left = SUB._font(1), SUB.rows(text, 1), k
+                hide = ImageDraw.Draw(lay)
+                for i, row in enumerate(R):
+                    w, y = row.split(), SUB.BASE - SUB.ROW * (len(R) - 1 - i)
+                    here, left = min(left, len(w)), max(0, left - len(w))
+                    if here < len(w):                                                   # what is not sung yet: gone, from the middle of the gap before it
+                        x = 540 - f.getlength(row) / 2 + (f.getlength(' '.join(w[:here]) + ' ') - f.getlength(' ') / 2 + 4 if here else -40)
+                        hide.rectangle((x, y - SUB.ROW / 2, 1080, y + SUB.ROW / 2 + (0 if i + 1 < len(R) else 40)), fill=(0, 0, 0, 0))
+                kept[n, k] = lay if size == (1080, 1920) else lay.resize(size, Image.LANCZOS)
+            return kept[n, k]
+    return None
+
+
+def subtitled(src, out, wav, size):
+    """The joined picture with the sung words on it, and the sound."""
+    from PIL import Image
+    w, h = size
+    n = round(seconds(src) * FPS)
+    L = lines(n / FPS)
+    for a, b, W in L:
+        print(f'  {a:6.2f} to {b:6.2f} s  ' + ' '.join(f'{q}' for _, q in W))
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    for i in range(n):
+        raw = dec.stdout.read(w * h * 3)
+        lay = words_on(L, (i + .5) / FPS, size)
+        if lay is not None:
+            im = Image.frombuffer('RGB', size, raw, 'raw', 'RGB', 0, 1).convert('RGBA')
+            im.alpha_composite(lay)
+            raw = im.convert('RGB').tobytes()
+        enc.stdin.write(raw)
+    enc.stdin.close()
+    if enc.wait() or dec.wait():
+        sys.exit('the subtitles could not be put on')
+
+
 def join(out, full=False):
     import audiokit as MA
     import soundfile
@@ -99,8 +163,9 @@ def join(out, full=False):
     wav = os.path.join(tmp, 'a.wav')
     soundfile.write(wav, x, sr)
     fl.append(''.join(f'[v{i}]' for i in range(len(T) + 1)) + f'concat=n={len(T) + 1}:v=1[v]')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-i', wav, '-filter_complex', ';'.join(fl), '-map', '[v]', '-map', f'{len(T) + 1}:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k',
-                    '-shortest', '-movflags', '+faststart', out], check=True)
+    bare = os.path.join(tmp, 'bare.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', str(FPS), bare], check=True)
+    subtitled(bare, out, wav, size)
     print(f'{out}: {seconds(out):.2f} s, wanted {dur:.2f}')
 
 
