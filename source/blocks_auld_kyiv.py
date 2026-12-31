@@ -564,10 +564,11 @@ def weary(F):
 
     def spot_(s, w, mk, sd, to, t, view):
         if w == 'general' and sd == 'L' and to[0] == 'to':
-            u = _ease(t, 1.5, 2.1)
-            return _hand_at(t) * u + np.array([.42, 1.24, -.16]) * (1 - u)
+            u = _ease(t, 1.35, 2.0)
+            return _hand_at(t) * u + np.array([.585, 1.325, -.16]) * (1 - u)
         if w == 'colonel' and sd == 'R' and to[0] == 'to':                                             # her arm goes behind his back: the whole sleeve is seen as far as his outline
-            return np.array([-.42, 1.24, -.16])
+            u = _ease(t, 1.35, 1.9)
+            return np.array([-.42, 1.24, -.16]) * u + np.array([-.575, 1.325, -.16]) * (1 - u)
         if to[0] == 'to':                                                                              # behind a neighbour: Zelensky's as far as their far shoulders, the major's and the brigadier's as far as their backs
             return np.array([*to[1:3], -.20])
         return spot(s, w, mk, sd, to, t, view)
@@ -606,7 +607,7 @@ def weary(F):
     F.spot, F.frame, F.mark, F.turned_in = spot_, frame_, mark_, turned_
 
     def extra(t):
-        """Zelensky's own arms while they are round the two beside him: behind both of them, in front of the two at the back; and his hands, on top of their far shoulders."""
+        """Zelensky's own arms while they are round the two beside him: behind both of them, in front of the two at the back; and the four hands that lie on a far shoulder (his two, the general's, the colonel's), on top of everybody."""
         if t >= LET_GO:
             return []
         st = F.state(t)
@@ -626,9 +627,11 @@ def weary(F):
             im.paste(Image.fromarray(page).convert(im.mode))
 
         def hands(im):
-            for sd in 'LR':
-                X, Y = at[sd]
-                _hand(im, cam, X, Y, B.hand_r(F.cast['zelensky']) * G['k'] / z['m'], tuple(B.face_of(F.cast['zelensky']).P['col']['skin']), z['m'])
+            for w, sds in (('zelensky', 'LR'), ('general', 'L'), ('colonel', 'R')):
+                q = p[w]
+                H = P.laid(w, q['f'], q['view'])
+                for sd in sds:
+                    _hand(im, cam, q['X'] + H['hand' + sd][0] / q['m'], q['Y'] - H['hand' + sd][1] / q['m'], B.hand_r(F.cast[w]) * H['k'] / q['m'], tuple(B.face_of(F.cast[w]).P['col']['skin']), q['m'])
         back = (max(p['general']['d'], p['colonel']['d']) + min(p['major']['d'], p['brigadier']['d'])) / 2
         out = [(back, arms, [round(float(v), 2) for q in at.values() for v in q])]
         if t < 1.36:
