@@ -414,6 +414,18 @@ def sigh(f, t):
     f['R'][B.B['head']] = B.Rx(-3. * v if v > 0 else -9. * v) @ f['R'][B.B['head']]
 
 
+def laugh(f, t, left, who=0, much=1.):
+    """Laughing, t seconds in, `left` seconds still to go: the shoulders jump three times to a breath, four drawings to a jump, the head goes back and dips with them. who: a number, so that no two shake in step."""
+    on = min(1., t / .25, left / .3) * much
+    beat = t * 12 + who * 1.7
+    burst = 1. if beat % 17 < 13 else .25
+    v = (.5 - .5 * math.cos(2 * math.pi * beat / 4.)) * burst * on
+    f['shrug'] = {sd: .030 * v for sd in 'LR'}
+    f['root'] = np.asarray(f['root'], float) + [0, -.010 * v, 0]
+    f['R'] = np.array(f['R'])
+    f['R'][B.B['head']] = B.Rx(-5. * on + 5. * v) @ f['R'][B.B['head']]
+
+
 # ------------------------------------------------------------------------------------------------ into a film's picture
 boxes = {}
 
