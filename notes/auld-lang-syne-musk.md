@@ -14,6 +14,8 @@
 ## For the film
 - Files: `source/auld_musk.py`, `story/auld_musk-plan.txt`, `-people.txt`, `-places.txt`; clothes and Jensen's arm `source/blocks_auld_musk.py`; the grounds and the drones, the foot of `source/places_auld_musk.py`.
 - The drones' words land at `one`, `two`, `three`, gold from `gold` (seconds of THIS scene's clip): if the scene is ever drawn inside one long plan, add 65.17 to each.
+- A fond look with `worry` over .5 is taken for a grave one, and the brows drop on the sung words: keep `loving` under that (Musk looked stern on "my dear", put right).
+- **The clipping check still flags one drawing** ("not sendable"): Jensen's left arm against his own chest at 5.75 s, as he reaches for her hand. Looked at, big: the arm is drawn in front of him, nothing shows wrong. The full-size render will say the same. (It had found a real one, his sleeve sinking into her back from behind: put right, and the check is now clear there.)
 - The plan check says Jensen's hand is 3 to 4 cm short of the dancer's arm: looked at, it touches. It also says Musk sings with his back to us in the first shot: that is meant.
 
 ## Plan extras (rules 24, 26, 28, 100)

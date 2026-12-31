@@ -19,6 +19,6 @@ camera: at 0 -1.0, facing 0, up 4.0, horizon 640, lens 1250
 people: putin 4.0, kim 4.0
 
 ## view: faces (turned round to their faces, the building behind them, a Kremlin tower beside them)
-camera: at 0 7.7, facing 180, up 1.6, horizon 960, lens 2600
+camera: at 0 7.7, facing 180, up 1.6, horizon 960, lens 2480
 people: putin 3.6, kim 3.6
 falling snow: at 0 0, depth 2.2, n 16, near 1, seed 5 (the near snow)

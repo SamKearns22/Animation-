@@ -101,7 +101,7 @@ def numbers(it, x0, x1, z0, z1):
 from places_parts import kind    # noqa: E402  (last: places_parts reads this file on its own way in)
 
 
-@kind('fireworks', params={'every': 'n', 'from': 'n', 'low': 'n', 'high': 'n', 'across': 'n', 'big': 'n'}, defaults={'every': .62, 'from': -9.}, plan=True, band=True)
+@kind('fireworks', params={'every': 'n', 'from': 'n', 'low': 'n', 'high': 'n', 'across': 'n', 'big': 'n'}, defaults={'every': .62, 'from': -9.}, plan=True, band=True, moves=True)
 def fireworks(p, img, cam, a, t):
     pc = a['piece']
 

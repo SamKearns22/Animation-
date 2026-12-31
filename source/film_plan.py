@@ -1832,7 +1832,8 @@ class Film:
         st = self.state(t)
         return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rustic.ON[0] else []), *([['house', houseline.LW, houseline.DT]] if rustic.fine() else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
-                           *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
+                           *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind],
+                           *[['set moves', round(t, 3)]] * any(p.kind.get('moves') for p in self.pieces(st['view'])))       # a piece that moves by itself, @kind(..., moves=True): a drawing with nobody stirring was used twice and the parade hitched (31 Dec)
 
     _lent = []
 

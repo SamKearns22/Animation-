@@ -1,22 +1,25 @@
 # Auld Lang Syne, scene 1 of Sam's film: the White House (notes/auld-lang-syne-beats.md, shot 1; 0 to 7.8333 s of the film, 94 drawings). The words: the top of source/film_plan.py.
-# Trump swings the Nobel Peace Prize he plainly made himself; Hegseth plays with his plane and rocket; the ghost sings between them, on fire, and nobody minds. The song's chat joins the scenes and lays the track.
+# Sam, 31 Dec, 14:32: "Close up on the shot. Epstein in the middle with his hands round them both." Trump swings the Nobel Peace Prize he plainly made himself; Hegseth plays with his plane and rocket; the ghost stands behind them,
+# on fire, an arm round each, and nobody minds. The song's chat joins the scenes and lays the track.
 pace: 1
 song: auld-lang-syne | from 28.3400
 
 line 1 trump+epstein+hegseth: For auld lang syne, my dear, | at 0, takes 7.83, sung
 
-## shot party (all three, head to foot): to 7.8333
-view: oval party
+## shot party (all three, close, from the hips up): to 7.8333
+view: oval close
 people: trump, epstein, hegseth
-trump: at -0.40 4.05, faces us
-epstein: at 0.03 4.35, faces us
-hegseth: at 0.68 4.05, faces us
-trump face: joyful | joyful big from "syne"
+trump: at -0.29 3.0, faces us
+epstein: at 0 3.3, up .15, faces us
+hegseth: at 0.29 3.05, faces us
+epstein hand R: on trump
+epstein hand L: on hegseth
+trump face: glad | glad big from "syne"
 epstein face: joyful | joyful big from "lang"
 hegseth face: joyful | joyful big from "syne"
 epstein looks: at us | at trump from 1.55 | at us from 3.1 | at hegseth from 4.9 | at us from 6.3
-epstein arms: R chest from "lang" -.3
 trump plays: medal | still from 6.35
-hegseth plays: toys big | hit from "dear"
+hegseth plays: toys near | hit from "dear"
 trump sways: slight
 epstein sways: slight
+hegseth sways: slight
