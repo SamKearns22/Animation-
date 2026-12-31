@@ -35,4 +35,5 @@ Your scene as a finished shot from your own files: exactly 68 frames; its place 
 **It can't:** arm in arm works only standing, facing us, for two people of about these sizes, the one on the left of the picture putting his arm through; finger guns only from the front (turned in up to 14 degrees); closer than 1 m apart the finger guns overlap.
 **On screen:** the small clip carries no words on it (stills do); the words go on with the joined film.
 **Speed:** about 1.4 s a drawing small, 15 to 25 s for a full-size still.
+**The clipping check flags the arm in arm** (Brand's forearm and hand "into jesus's body" by 8 to 9 cm, the whole second shot). Looked at, frame by frame: the drawing shows his hand resting on Jesus's forearm, nothing goes through anything. The check works out where the arm is in depth, and the pose has no depth of its own for a hand laid over by `extra`. Expect the same line again at full size.
 **Not checked:** the blind name test on Brand's head (his likeness was judged by eye beside his photos only); real sizes of the window and the bed (the tool has none to compare with).
