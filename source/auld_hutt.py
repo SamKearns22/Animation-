@@ -90,7 +90,53 @@ def extra(t):
     blocks_auld_hutt.ACTS[0] = dict(blows=[(.12, 1.62)])
     blocks_auld_hutt.LOOK[0] = lambda t: dict(look=(.1, .1), brow=.8, lids=.82, squint=.35, smile=.7)
     blocks_auld_hutt.SINGS[0] = sings
-    return blocks_auld_hutt.extra(FROM_PLAN, t)          # noqa: F821
+    return blocks_auld_hutt.extra(FROM_PLAN, t) + corgis(t)          # noqa: F821
+
+
+RING = dict(x=.64, z=3.00, rx=.52, rz=.38, lap=1.75)      # metres on the palace floor, and seconds a time round
+
+
+def corgis(t):
+    """Sam, 31 Dec: "Add two corgis running around and chasing each other in the empty space to the right": round and round on the open carpet, the dark one after the red one, gaining on it and falling back."""
+    F = FROM_PLAN                    # noqa: F821
+    out, R = [], RING
+
+    def spot(t, back):
+        g = -2 * math.pi * t / R['lap'] + back + 2.4                         # round it goes: away on the left, back towards us on the right
+        k = 1 + .10 * math.sin(1.9 * t + back)                               # never quite the same ring twice
+        return np.array([R['x'] + .05 * math.sin(1.3 * t) + R['rx'] * k * math.cos(g), R['z'] + R['rz'] * k * math.sin(g)])
+    for coat, back, beat in (('red', 0., 0.), ('dark', 1.75 + .35 * math.sin(1.55 * t), .13)):
+        lag = lambda q: spot(q, back)                                        # noqa: B023,E731
+        p, v = lag(t), lag(t + .02) - lag(t - .02)
+        way = math.degrees(math.atan2(v[1], v[0]))
+        out.append((float(p[1]), lambda img, p=p, way=way, coat=coat, beat=beat: _dog(F, img, t, p, way, coat, beat), 'corgi', coat, round(t, 3)))
+    return out
+
+
+def _dog(F, img, t, p, way, coat, beat):
+    import blocks_corgi
+    import blocks_flat as FL
+    import houseline
+    import rustic
+    from PIL import Image
+    st = F.state(t)
+    z, cx, cy = st['cam']
+    lens, _ = F.level(st['view'])
+    sx, d = F.seen(st['view'], float(p[0]), float(p[1]))
+    X, Y = lens.foot(sx, d, 0.)
+    k = img.size[0] / 1080.
+    q, x0, y0 = lens.ppm(d) * z * k, ((X - cx) * z + 540) * k, ((Y - cy) * z + 960) * k
+    l_, r_, lo, hi = max(0, int(x0 - .62 * q)), min(img.size[0], int(x0 + .62 * q)), max(0, int(y0 - .85 * q)), min(img.size[1], int(y0 + .35 * q))
+    S = FL.Sheet((r_ - l_, hi - lo), (((l_ + r_) / 2 - x0) / q, (y0 - (lo + hi) / 2) / q), q, bg=np.asarray(img.crop((l_, lo, r_, hi)).convert('RGB')), ss=2 if k > .9 else 3)
+    S.lw = houseline.nib(S.px, S.ss, k)
+    S.page = k
+    g, w = np.linspace(0, 2 * np.pi, 41)[:-1], math.radians(way)
+    a, b = .30 * np.cos(g), .11 * np.sin(g)
+    S.fill(S.poly(np.c_[a * math.cos(w) - b * math.sin(w), .515 * (a * math.sin(w) + b * math.cos(w)) + .01]), (126, 40, 42))      # its shadow on the carpet
+    bare = S.im.copy()
+    blocks_corgi.corgi(S, way, t + beat, coat, tilt=1.7 / d)
+    rustic.thing(S, bare, (0., 0.), 0.)
+    img.paste(Image.fromarray(S.done()), (l_, lo))
 
 
 if __name__ == '__main__':

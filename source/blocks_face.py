@@ -1103,6 +1103,7 @@ class Draw:
         self.features(skin, face)
         if self.on:
             BD.front_over(self, face)
+        self._cut()
         for sg, i in ((-1, EARL), (1, EARR)):
             if 'ear' in P and (self.N == i).any():
                 f = self.F._earmap(sg); cl = self.mask([i])
@@ -1363,6 +1364,9 @@ class Draw:
         q[:, 0] -= sg * inner * ex.get('frown', 0) * 4
         one = max(0., ex.get('browL' if sg > 0 else 'browR', 0) - 1.3)                    # ONE brow raised high ('sceptical') arches: its middle goes up more than its ends, as a real one does
         q[:, 1] -= one * 9 * np.exp(-0.5 * ((np.abs(q[:, 0]) - 52) / 20) ** 2)
+        slot = (self.P.get('knit') or {}).get('slot') if self.F.knit else None
+        if slot:                                                                          # raised under a balaclava they went up behind the wool and a glad face was left with none (Auld Lang Syne, 31 Dec): they stop at the rim
+            q[:, 1] += max(0., min(y for _, y in slot) + 5 - q[:, 1].min())
         X = self.F.on_skin(q, 2)
         self.poly(X, b.get('c', self.P['col']['brow']), clip)
         if b.get('ink'):
@@ -1399,6 +1403,8 @@ class Draw:
         lift = lambda x, w: -tip * (np.minimum(1.2, np.abs(np.asarray(x) - cx) / max(w, 1.)) ** 2 - .3)                               # noqa: E731
         if name == 'M':                                          # pressed thin lips: one firm line, a short one under it
             w = .62 * own; x = np.linspace(-w, w, 40)
+            if M.get('cut'):
+                q = put(np.array([[cx + (2 * M['cut'] - 1) * w * .8, ym + 2 * k]] * 2))[0]; self.cut_at = q, q + [0, 5, 0], clip
             self._ln(put(np.c_[cx + x, ym + 1.5 * k + lift(cx + x, w)]), line * 1.35, clip, (.6, .6)); x = np.linspace(-.42 * w, .42 * w, 20)
             self._ln(put(np.c_[cx + x, 0 * x + ym + 7 * k]), line * .8, clip, (.5, .5), c.get('line', INK))
             return
@@ -1418,7 +1424,10 @@ class Draw:
             full = lambda i, j: float(np.clip(np.max(np.abs(np.asarray(M[i], float)[:, 1] - np.interp(np.asarray(M[i], float)[:, 0], *np.asarray(M[j], float).T))), 3, 18)) * (.55 if round_ else .8)   # noqa: E731   their own lips, one flat
             out = np.where(n_[:, 1] > 0, full('ob', 'ib'), full('ot', 'it')) * np.minimum(1, np.abs(n_[:, 1])) ** .7
             self._pg(put(X + np.c_[n_[:, 0] * (.35 * out if not round_ else out * .6), np.sign(n_[:, 1]) * out]), c['lip'], clip)
-        T = put(X); m = self._pg(T, c.get('gob', (74, 22, 28)), clip)
+        T = put(X)
+        if M.get('cut'):                                          # the split lower lip, on this mouth's own lower edge
+            i_ = int(np.argmin(np.abs(n_[:, 0] - (2 * M['cut'] - 1)) + 9 * (n_[:, 1] < 0))); self.cut_at = T[i_], T[i_] + [0, 5, 0], clip
+        m = self._pg(T, c.get('gob', (74, 22, 28)), clip)
         if m is None:
             return
         white = c.get('teeth', (244, 240, 230))
@@ -1511,6 +1520,15 @@ class Draw:
         for ln in M.get('corner', []):
             q = smooth(ln, 20); q[:, 1] -= sm * 11; q[:, 0] += np.sign(q[:, 0] - cx) * hw * (.16 * wd + .1 * max(sm, 0) - .34 * pk - .1 * jaw); q[:, 1] += 8 * jaw
             self.stroke(F.on_skin(q), 1.9, c.get('line', INK), (.8, .2), clip=clip)
+        if M.get('cut'):                                         # a split lower lip: cut=(how far along it, 0 to 1): the lip swollen there, the split and a short run of blood below it, carried by the lip as it moves
+            i_ = int(M['cut'] * (n - 1)); self.cut_at = T_ib[i_], T_ob[i_], clip      # painted by _cut, once the beard is on
+
+    def _cut(self):
+        if getattr(self, 'cut_at', None) is not None:
+            (a_, b_, clip), c = self.cut_at, self.P['col']
+            at = lambda P_: np.array([a_ + [x, 0, 0] if y is None else b_ + [x, y, 0] for x, y in P_])      # noqa: E731
+            self._pg(at([(-13, None), (0, None), (13, None), (14, 3), (8, 9), (0, 11), (-8, 9), (-14, 3)]), tuple(int(v * .86) for v in c['lip']), clip)
+            self._pg(at([(-6, None), (6, None), (6, 4), (5, 13), (4, 19), (1, 22), (-3, 19), (-3, 12), (-6, 4)]), c.get('cut', (186, 24, 30)), clip)
 
     def _lip(self, A, low, j, cx, IT):
         X = self.F.on_skin(A, 1.5)
