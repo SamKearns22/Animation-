@@ -10,7 +10,6 @@
 | "base its Trump more like our Trump from MidTerminal, just with the new kit" | Fixed: head traced again off MidTerminal's own drawing (12.0 s) on the kit's grid, same scale: long oval face, tall yellow dome, the pale lick of fringe, pale discs round narrow blue eyes, flat gold brows; his colours measured from that film; the suit buttoned with a narrow V, the tie hanging out over the button, no pockets, the pin on the left. His neck is shorter than there: the kit's shirt collar stands in front of it. Why the first one missed: it was traced from press photos only, though the brief said "the old films say WHO they are" |
 | "Close up on the shot" | Fixed: faces 1.9 times as big (Trump's about 335 dots tall; 171 before). Three abreast in a tall picture cannot be nearer without cutting off the ghost's hands or the plane, so we see them down to their thighs, the words over their hips |
 | "Epstein in the middle with his hands round them both" | Fixed: `epstein hand R: on trump`, `L: on hegseth` (`hold_both` in `source/blocks_epstein.py`). Added so that his fire shows close: flames behind his neck and shoulders |
-
 | 14:55: "Remove the peace prize. Just have Trump look lovingly at Epstein once during the song." | Done. Lost: the medal, his catching it. Added: the look (`loving` in his trace; `_fond` in `source/auld_trump.py` brings his face round and tips his head, because the plan's `turns` hardly shows on a head seen from the front) |
 
 - The toys fly in front of Hegseth's chest (`plays: toys near`).
