@@ -435,7 +435,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     ppm = cam.S(1.) / m                                                 # dots of this picture to a metre
     ss = FINE[0] or (3 if SS <= 1 else 2)
     P = np.array([v for a, v in G.items() if a[:2] in ('sh', 'el', 'wr', 'kn', 'an', 'he', 'ba', 'hi', 'ha') and isinstance(v, np.ndarray) and v.shape == (2,)])
-    top = float(PO.spots(G)['crown'][1]) + .18
+    top = float(PO.spots(G)['crown'][1]) + .18 + G['s'].get('above', 0.)      # above: metres a tall headdress stands over the crown (Count Binface's bin)
     x0, x1 = X + (P[:, 0].min() - .46) * ppm, X + (P[:, 0].max() + .46) * ppm
     y0, y1 = Y - max(top, P[:, 1].max() + .15) * ppm, Y - (P[:, 1].min() - .24) * ppm
     if only and all(q[:3] == 'arm' for q in only):                       # an arm alone (a hand laid on a desk): only its own piece of the page is drawn, not all of him again
