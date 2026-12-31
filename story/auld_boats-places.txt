@@ -37,15 +37,32 @@ sea band: x -14 to 14, z -4 to 0, depth 9.35, rough 0.3, colour near, crests 0.7
 dinghy: at 0.2 0, depth 8, bow right, lively 0.45 (the dinghy)
 sea band: x -10 to 10, z -3 to -0.05, depth 6.95, up 0.2, rough 0.45, colour front, crests 0.8, seed 6 (the near water)
 sea band: x -8 to 8, z -3 to 0, depth 5.4, rough 0.6, colour last, crests 1.2, seed 5 (the nearest water)
+sea band: x -5 to 5, z -5 to -0.1, depth 3.2, rough 0.7, colour last, crests 0.8, seed 9 (the water at our feet)
 
 ## view: leap (from a little above: the dinghy near, the rib right behind her)
-camera: up 3.4, horizon 190, lens 2900, at 0.14 0, facing 0
+camera: up 3.4, horizon 230, lens 2350, at 0.14 0, facing 0
+people: dina 7.6
+
+## view: near (closer on them as they land)
+camera: up 3.2, horizon 230, lens 2800, at 0.16 0, facing 0
 people: dina 7.6
 
 ## view: close (waist up: the two of them, face to face)
-camera: up 1.72, horizon 540, lens 9100, at 0.055 0, facing 0
+camera: up 1.72, horizon 540, lens 8900, at 0.325 0, facing 0
 people: dina 7.6
 
-## view: pair (the two of them, arms round shoulders, the others behind)
-camera: up 1.8, horizon 640, lens 6500, at 0.05 0, facing 0
+## view: closer (the same, a little nearer)
+camera: up 1.72, horizon 530, lens 9600, at 0.325 0, facing 0
+people: dina 7.6
+
+## view: hugged (the two of them in each other's arms)
+camera: up 1.72, horizon 560, lens 8700, at 0.41 0, facing 0
+people: dina 7.6
+
+## view: pair (the two of them, arms round shoulders)
+camera: up 1.9, horizon 600, lens 6200, at 0.33 0, facing 0
+people: dina 7.6
+
+## view: whole (the whole boat, end to end, and the rib behind her)
+camera: up 4.2, horizon 670, lens 985, at 0.2 0, facing 0
 people: dina 7.6
