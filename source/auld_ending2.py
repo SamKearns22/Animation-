@@ -64,6 +64,9 @@ def smooth(t, a, b):
 HUB0, HORIZON0, D0 = (514., 733.), 1285., 136.4     # ending1's last picture: the middle of its wheel, its far bank, and how far off that makes us
 
 
+CROWD0 = False                                     # True when source/data/auld_ending1_last.png shows ending1's crowd from behind, as it ends now
+
+
 class Cam:
     pass
 
@@ -455,6 +458,7 @@ def london():
         # the New Year crowd along the South Bank, on the land side of the wheel
         n = 2600
         s = np.stack([16 + 205 * r.random(n) ** .62, r.uniform(-140, 140, n)], 1)
+        s = np.vstack([s, np.stack([r.uniform(52, 118, 330), r.uniform(-46, 46, 330)], 1)])     # packed close round the lens, as in ending1
         s = s[(from_river(s) > 3) & (np.hypot(s[:, 0] - 32, np.abs(s[:, 1]) - 24) > 5)]
         s = s[np.abs(s[:, None] - _L['blocks'][0][None]).max(2).min(1) > 46]                   # nobody stands in a building
         _L['crowd'] = s[np.argsort(s[:, 0])], r.integers(0, 7, len(s)), r.uniform(0, 6, len(s))
@@ -707,7 +711,7 @@ def city(im, c):
                     fill(im, [(x + sd * .02 * g, y - .3 * g), (x + sd * .13 * g, y - .3 * g), (x + sd * .12 * g, y), (x + sd * .03 * g, y)], (44, 42, 54), ln)
                     fill(im, [(x + sd * .13 * g, y - .80 * g), (x + sd * .20 * g, y - .74 * g), (x + sd * .23 * g, y - .42 * g), (x + sd * .16 * g, y - .40 * g)], darker(coat, .86), ln)
             fill(im, [(x - .17 * g, y - .24 * g), (x - .15 * g, y - .70 * g), (x - .11 * g, y - .82 * g), (x + .11 * g, y - .82 * g), (x + .15 * g, y - .70 * g), (x + .17 * g, y - .24 * g)], coat, ln)
-            back = z[i] < 62                      # the near ones have their backs to us
+            back = z[i] < 62 or i % 7 > 0         # nearly all face the fireworks, their backs to us (Sam, 31 Dec)
             dot(im, x, y - .90 * g, .085 * g, hair if back else skin, ln)
             if g > 16 and not back:
                 a = np.linspace(math.pi, 2 * math.pi, 9)
@@ -1056,6 +1060,8 @@ def finished(t):
         n = np.asarray(last.resize((int(W * k), int(H * k)), Image.LANCZOS), np.float32)
         a = np.minimum(np.minimum(np.arange(n.shape[1]), np.arange(n.shape[1])[::-1])[None], np.minimum(np.arange(n.shape[0]), np.arange(n.shape[0])[::-1])[:, None])
         a = np.clip(a / (26. + 1000 * t), 0, 1) * (1 - smooth(t, 0, .28))
+        if not CROWD0:                            # its crowd left out (it faced the other way): only the wheel, the sky and the far bank melt
+            a = a * np.clip((1300 * k - np.arange(n.shape[0])) / 30., 0, 1)[:, None]
         x0, y0 = int(round(hub[0] - HUB0[0] * k)), int(round(hub[1] - HUB0[1] * k))
         o = np.asarray(im.convert('RGB'), np.float32).copy()
         X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + n.shape[1], W), min(y0 + n.shape[0], H)

@@ -8,18 +8,16 @@ line 1 andrew: Should auld acquaintance be | at 2.0, takes 4.41, sung, off
 
 # one toot on each blow (ACTS in source/auld_hutt.py)
 sound: party blower | at 0.12, gain .6
-sound: party blower | at 1.1, gain .6
-sound: party blower | at 3.3, gain .6
-sound: party blower | at 4.75, gain .6
+sound: party blower | at 0.95, gain .6
 
 ## shot one (all of them): to 6.4167
 view: palace
 people: magda, oksana, irina, petra, zoya, charles
-magda: at -0.32 5, faces us
-oksana: at 0.16 5.2, faces us
-irina: at 0.63 5, faces us
-petra: at 1.13 5.2, faces us
-zoya: at 1.58 5, faces us
+magda: at -0.04 5, faces us
+oksana: at 0.41 5.3, faces us
+irina: at 0.8 5, faces us
+petra: at 1.27 5.3, faces us
+zoya: at 1.62 5, faces us
 magda holds: R smartphone
 magda arms: R hold L hang
 magda looks: reading
@@ -41,8 +39,9 @@ zoya looks: up right | right from 3.0
 zoya face: bored big
 oksana sighs: at 1.2
 zoya sighs: at 4.2
-# Sam, 31 Dec: "Have Charles be telling Andrew off loudly and gesticulating": near us on the left, his mouth, his jabbing arm and the flying hand are in source/auld_hutt.py (tirade)
-charles: at -0.44 2.35, faces us
+# Sam, 31 Dec: "Have Charles be telling Andrew off loudly and gesticulating": 
+# then, same day: "The king should be closer, 3/4 towards him, and pointing at him, not facing forwards and pointing up and behind": near us, turned to Andrew; his mouth, his jabbing arm and the flying hand are in source/auld_hutt.py (tirade)
+charles: at -0.32 1.75, up .36, faces right, turned in
 charles turns: 22
 charles looks: up right
 charles face: furious big
