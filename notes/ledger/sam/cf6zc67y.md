@@ -16,3 +16,9 @@ In terms of film subtitles, I would like them to match the Auld Lang Syne track.
 Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit. Close up on the shot. Epstein in the middle with his hands round them both.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-31T14:53:03
+Once all are ready, join up and send to me here
+
+### 2026-12-31T14:54:53
+Okay. Remove the peace prize. Just have Trump look lovingly at Epstein once during the song.
+

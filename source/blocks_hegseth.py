@@ -89,12 +89,19 @@ def arm(S, G, sd, path, rr, m):
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
     q = S.mask()
     b = BAND * .5 * k
-    for at in np.arange(.075, L[-1] / k, STEP) * k:                                             # round the sleeve
+    way = lambda at: B.unit(np.array([np.interp(at + .035 * k, L, path[:, j]) - np.interp(at - .035 * k, L, path[:, j]) for j in (0, 1)]))      # noqa: E731
+    fold = max(L, key=lambda at: -float(way(at - .035 * k) @ way(at + .035 * k)) if .1 * k < at < L[-1] - .1 * k else -9.)       # the elbow; bent sharply, no band crosses it: they ran over one another like a scribble (31 Dec)
+    tight = float(way(fold - .05 * k) @ way(fold + .05 * k)) < .5
+    for at in np.arange(.075, L[-1] / k, STEP) * k:                                             # round the sleeve, no longer than the sleeve is wide
+        if tight and abs(at - fold) < .055 * k:
+            continue
         c, u, v = (np.array([np.interp(at, L, A[:, j]) for j in (0, 1)]) for A in (path, d, nn))
-        q = S.poly([c + u * b + v * .09 * k, c - u * b + v * .09 * k, c - u * b - v * .09 * k, c + u * b - v * .09 * k], q)
-    i = L > .05 * k
-    mid = path[i] + nn[i] * (rr[i] * .10)[:, None]
-    q = S.poly(np.vstack([mid + nn[i] * b, (mid - nn[i] * b)[::-1]]), q)                        # and one band down it
+        w = min(.09 * k, float(np.interp(at, L, rr)) * (.98 if tight else 9.))
+        q = S.poly([c + u * b + v * w, c - u * b + v * w, c - u * b - v * w, c + u * b - v * w], q)
+    mid = path + nn * (rr * .10)[:, None]
+    for i in ([(L > .05 * k) & (L < fold - .05 * k), L > fold + .05 * k] if tight else [L > .05 * k]):      # and one band down it
+        if i.sum() > 1:
+            q = S.poly(np.vstack([mid[i] + nn[i] * b, (mid[i] - nn[i] * b)[::-1]]), q)
     own = np.abs(S.im.astype(np.int16) - np.array(base, np.int16)).max(-1) <= 3                 # the sleeve's own cloth and nothing else: never a hand or a toy in front of it
     S.im[(q > 127) & (m > 127) & own] = np.array(B.dk(CHECK, FL.FAR if far else 1), np.uint8)
     if sd in G.get('tucked', ()) or far:
