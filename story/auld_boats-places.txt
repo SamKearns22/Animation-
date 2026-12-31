@@ -48,15 +48,15 @@ camera: up 3.2, horizon 230, lens 2800, at 0.16 0, facing 0
 people: dina 7.6
 
 ## view: close (waist up: the two of them, face to face)
-camera: up 1.72, horizon 540, lens 8900, at 0.325 0, facing 0
+camera: up 1.72, horizon 580, lens 7000, at 0.19 0, facing 0
 people: dina 7.6
 
 ## view: closer (the same, a little nearer)
-camera: up 1.72, horizon 530, lens 9600, at 0.325 0, facing 0
+camera: up 1.72, horizon 570, lens 7450, at 0.20 0, facing 0
 people: dina 7.6
 
 ## view: hugged (the two of them in each other's arms)
-camera: up 1.72, horizon 560, lens 8700, at 0.41 0, facing 0
+camera: up 1.72, horizon 570, lens 8000, at 0.37 0, facing 0
 people: dina 7.6
 
 ## view: pair (the two of them, arms round shoulders)
