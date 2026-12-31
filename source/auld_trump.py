@@ -26,18 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_trump')
-import blocks_auld_kyiv as _K        # noqa: E402
-extra = _K.round_shoulders(FROM_PLAN)     # noqa: F821  the ghost's arms round both men: `hand L: on B` goes behind B to the far shoulder
-_far = FROM_PLAN.spot                     # noqa: F821
-
-
-def _hold(s, w, mk, sd, to, t, view):
-    """His hand lies on the shoulder, not on the edge of it (the men fill the picture: Sam, 31 Dec, "Close up on the shot")."""
-    v = _far(s, w, mk, sd, to, t, view)
-    return v + [(-.026 if sd == 'L' else .026), -.030, 0.] if v is not None and to[0] == 'on' and to[1] in FROM_PLAN.cast else v      # noqa: F821
-
-
-FROM_PLAN.spot = _hold                    # noqa: F821
+import blocks_epstein as _E          # noqa: E402
+extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both men: `epstein hand L: on B` goes behind B to the far shoulder
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

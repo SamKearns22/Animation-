@@ -1,13 +1,22 @@
 # Auld Lang Syne: Trump, Hegseth and the ghost in the Oval Office
 
-**Where it stands (31 Dec, afternoon, Sam's other account): finished, both files on the main line.**
-- Picture: `notes/auld-lang-syne-pics/trump-group.jpg`. Small clip: `animations/parts/auld-trump.mp4`, 94 frames at 12 a second (7.8333 s). No full-size render (Sam's rule: not until he says yes to the joined film).
-- The shot (`story/auld_trump-plan.txt`): one still camera, view `oval party`. Trump on the left holds the medal out (to 1.3 s), swings it on its ribbon, furthest over on every beat, catches it at his chest at 6.35 s and holds it up to be read; the ghost between them looks from one to the other and puts a hand on his heart; Hegseth's rocket chases his plane and hits it on "dear". All three sing.
-- To draw it again: `python3 source/auld_trump.py final source/data/auld_trump-small.mp4 --small --nostamp` (about 3 minutes).
+**Where it stands (31 Dec, afternoon): Sam's notes of 14:32 are done; the picture and the clip are on the main line.**
+- Picture: `notes/auld-lang-syne-pics/trump-group.jpg`. Our MidTerminal Trump beside this one at one size: `notes/auld-lang-syne-pics/trump-beside-midterminal.jpg`. Small clip: `animations/parts/auld-trump.mp4`, 94 drawings, 7.8333 s. No full-size render (not until Sam says yes to the joined film).
+- The shot (`story/auld_trump-plan.txt`): one still camera, view `oval close`. The ghost in the middle, a little higher and further back, an arm round each man, his hand on each far shoulder; flames at his neck, on his shoulders and round everybody's legs. Trump holds the medal out (to 1.3 s), swings it on its ribbon in front of his chest, furthest over on every beat, catches it at 6.35 s and shows it; Hegseth's rocket chases his plane in front of his chest and hits it on "dear". All three sing.
+- To draw it again: `python3 source/auld_trump.py final source/data/auld_trump-small.mp4 --small --nostamp` (about 4 minutes).
+
+| Sam's note (31 Dec, 14:32) | what was done |
+|---|---|
+| "base its Trump more like our Trump from MidTerminal, just with the new kit" | Fixed: head traced again off MidTerminal's own drawing (12.0 s) on the kit's grid, same scale: long oval face, tall yellow dome, the pale lick of fringe, pale discs round narrow blue eyes, flat gold brows; his colours measured from that film; the suit buttoned with a narrow V, the tie hanging out over the button, no pockets, the pin on the left. His neck is shorter than there: the kit's shirt collar stands in front of it. Why the first one missed: it was traced from press photos only, though the brief said "the old films say WHO they are" |
+| "Close up on the shot" | Fixed: faces 1.9 times as big (Trump's 330 dots tall; 171 before). Three abreast in a tall picture cannot be nearer without cutting off the ghost's hands or the plane, so we see them down to their thighs, the words over their hips |
+| "Epstein in the middle with his hands round them both" | Fixed: `epstein hand R: on trump`, `L: on hegseth` (`hold_both` in `source/blocks_epstein.py`). Added so that his fire shows close: flames behind his neck and shoulders |
+
+- To fit the close shot: the medal is 27 cm across (it was 38), swung in front of Trump's chest and not beside him; the toys fly in front of Hegseth's chest (`plays: toys near`). Lost: the wide swing out to the side.
 - **Trap:** the ghost's fire needs the film's time: one line in `source/blocks_people.py` (Actor.at) gives it to anybody whose entry says `clock`. Keep it in any merge, or the flames stand still.
-- **Trap:** the ghost is see-through, so whatever stands behind his chest shows in it. The US flag now stands at -1.80 m: at -0.62 its point stuck up out of Trump's hair in this view.
-- **Trap:** the medal swings to the left edge of the picture and the plane comes near the right one: move nobody outwards or the camera nearer without looking at 2.83 s and 2.12 s.
-- Beat: the swing goes by .7083 s from the shot's start, so the shot must start on a beat of the song (it does: 28.34 s).
+- **Trap:** the ghost is see-through, so whatever stands behind his chest shows in it; both flags stand at 1.25 m either side.
+- **Trap:** `joyful` lifts Trump's brows up under his fringe and he loses his MidTerminal look: use his own `glad` and `glad big`.
+- **Trap:** the bunker's `round_shoulders` is for people in one line; here it put the ghost's hands on their chests, so he has `hold_both`.
+- The swing goes by .7083 s from the shot's start, so the shot must start on a beat of the song (it does: 28.34 s).
 
 ## For the film
 - People: the three blocks of `story/auld_trump-people.txt`. Place: `oval office` in `story/auld_trump-places.txt`; `sky day` on the `oval room` line gives daylight.
