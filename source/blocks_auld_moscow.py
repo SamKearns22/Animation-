@@ -174,21 +174,20 @@ STUBBLE = (172, 142, 120)
 
 
 def fade(D):
-    """One flat patch of stubble on the skin, from under his block of hair down to the ears and the nape."""
-    if not (D.N == BF.SKIN).any():
+    """The shaved hair under his block, in stubble's colour, and the block's own lower edge: from behind, turned in and square on (from the side blocks_side draws the piece with its colour itself)."""
+    hair = D.mask([BF.HAIR])
+    e, _ = D.edge(D.field(D.N == BF.HAIR), D.P.get('lw', 2.6))
+    if D.R[2, 2] > .3:                                            # facing us, or turned in: only what stands beside the ear, below his sideburns
+        q = np.array([(-300, -37, -100), (300, -37, -100), (300, 200, -100), (-300, 200, -100.)])
+        D.poly(q, STUBBLE, hair * (1 - e), seen=False)
+        D.stroke(np.c_[np.linspace(-300, 300, 60), np.full(60, -37.), np.full(60, -100.)], 2.4, BF.INK, (1, 1), clip=hair, seen=False)
         return
-    e, _ = D.edge(D.field(np.isin(D.N, (BF.SKIN,))), D.P.get('lw', 2.6))
-    clip = D.mask([BF.SKIN]) * (1 - e)
-    y = D.yaw % 360
-    if 135 < y < 225:                                             # from behind: ear to ear, its foot a soft curve at the nape
-        q = BF.smooth([(-150, -120), (-150, -120), (150, -120), (150, -120), (146, 30), (112, 58), (60, 74), (0, 80), (-60, 74), (-112, 58), (-146, 30)], 90, True)
-        D.poly(np.c_[q, np.full(len(q), -200.)], STUBBLE, clip, seen=False)
-        return
-    for sd in (-1, 1):                                            # in front of the ear a narrow strip; behind it all the way back
-        s_ = np.sin(np.radians(y if y < 180 else y - 360)) * sd
-        if s_ > -.05 and s_ < .25:                                # square on: beside the temple
-            q = BF.smooth([(118, -60), (118, -60), (170, -60), (170, -60), (170, 0), (170, 0), (127, 0), (124, -18)], 50, True)
-            D.poly(np.c_[sd * q[:, 0], q[:, 1], np.full(len(q), -60.)], STUBBLE, clip, seen=False)
-        elif s_ >= .25:                                           # its side turned to us
-            q = BF.smooth([(-74, -80), (-74, -80), (-290, -100), (-290, -100), (-290, 40), (-236, 66), (-196, 70), (-172, 40), (-150, -4), (-126, -12), (-104, 8), (-92, 8), (-92, 8), (-84, -20)], 90, True)
-            D.poly(np.c_[np.full(len(q), -sd * 112.), q[:, 1], q[:, 0]], STUBBLE, clip, seen=False)
+    for sd in (-1, 1):
+        top = BF.smooth([(-70, -36), (-112, -44), (-160, -54), (-215, -60), (-250, -64), (-264, -66)], 60)      # (z, y) of the block's lower edge, its sideburn to the middle of the back
+        x = np.interp(top[:, 0], [-264, -258, -240, -200, -150, -110, -70], [0, 34, 72, 108, 128, 136, 140])
+        X = np.c_[sd * x, top[:, 1], top[:, 0]]
+        D.poly(np.vstack([X, X[::-1] + [0, 190, 0]]), STUBBLE, hair * (1 - e), seen=False)
+        D.stroke(X, 2.4, BF.INK, (1, 1), clip=hair, seen=False, flat=False)
+
+
+fade.flat = 1
