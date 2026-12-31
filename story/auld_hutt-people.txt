@@ -41,3 +41,8 @@ glasses: 60 56 60
 eyes: 98 110 118 | lips: 184 110 102
 outfit: jumper 214 172 74
 flat: hutt gown cuff L
+
+# andrew: Prince Andrew, 66, as a man in a suit. In the film he is never in a shot's `people:`: the creature sings this one's lines (blocks_auld_hutt)
+head: house andrew
+body: 1.83 m, build heavy, man
+outfit: suit 34 36 46, shirt 238 236 230, tie 30 30 36, trousers 34 36 46, shoes 30 28 30
