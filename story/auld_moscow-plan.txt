@@ -15,7 +15,11 @@ kim: at 0.56 4.0, faces away
 view: faces
 people: putin, kim
 camera: view
-putin: at -0.56 4.0, faces us
-kim: at 0.56 4.0, faces us
+putin: at -0.48 4.0, faces us
+kim: at 0.48 4.0, faces us
+putin face: calm
+kim face: calm
+kim nods: at line 3
+putin nods: at line 2
 putin looks: at us
 kim looks: at us
