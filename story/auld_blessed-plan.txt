@@ -1,37 +1,32 @@
-# Auld Lang Syne, the prison cell: Russell Brand and Jesus Christ. This scene as its own finished shot, exactly 68 frames (53.8333 to 59.5 of the film), joined to the others by the song's chat.
+# Auld Lang Syne, round two: Russell Brand and Jesus Christ in Blessed's own cell. ONE unbroken shot, exactly 84 frames (59.0 to 66.0 of the film): finger guns both ways, then Jesus's armpit farts, and Brand helpless with laughter. Nobody sings.
 pace: 1
-song: auld-lang-syne | from 82.1733
+song: auld-lang-syne-film | from 59
 
-line 1 brand+jesus: For auld lang syne, | at 0, takes 5.67, sung
+line 1 brand+jesus: forgot, and never brought to mind? | at 0.3, takes 6.2, sung
 
-## shot one (finger guns): to 2.6
-view: cell night
+# one on each pump (the plan's `wingdown` times)
+sound: armpit fart 1 | at 3.0, gain .9
+sound: armpit fart 2 | at 3.5, gain .9
+sound: armpit fart 3 | at 4.0, gain .9
+sound: armpit fart 4 | at 4.5, gain .9
+sound: armpit fart 2 | at 5.08, gain .9
+sound: armpit fart 1 | at 5.58, gain .9
+sound: armpit fart 4 | at 6.08, gain .9
+sound: armpit fart 3 | at 6.58, gain .9
+
+## shot one (finger guns, then the armpit): to 7
+view: blessed cell
 voice: over
 people: brand, jesus
-camera: waist brand jesus
-brand: at -0.5 2.9, faces us
-jesus: at 0.5 2.9, faces us
+camera: view 1.2 times at 556 1000 | view 1.3 times at 546 990 from .3 over 6.4
+brand: at -0.475 2.9, faces us
+jesus: at 0.485 2.9, faces us
 brand looks: at jesus
-jesus looks: at brand
-brand face: beam
-jesus face: beam
+jesus looks: at brand | us from 2.5 | at brand from 4.7
+brand face: beam | joyful from 2.6 | hysterics from 3.3
+jesus face: beam | calm from 2.35 | pleased from 4.6
 brand turns: 14
-jesus turns: -14
-brand arms: gunsright | firedright by 0.75 fast | gunsright by 1.0 | firedright by 2.0 fast | gunsright by 2.25
-jesus arms: hang | gunsleft by 1.35 | firedleft by 1.6 fast | gunsleft by 1.85 | firedleft by 2.1 fast | gunsleft by 2.35
-
-## shot two (arm in arm, singing): to 5.6667
-view: cell night
-join: later
-people: brand, jesus
-camera: waist brand jesus
-brand: at -0.26 2.9, faces us
-jesus: at 0.26 2.9, faces us
-brand looks: us
-jesus looks: us
-brand face: joyful big
-jesus face: joyful
-brand arms: L through, R hang
-jesus arms: R linked, L hang
-brand sways: some
-jesus sways: some
+jesus turns: -14 | 0 from 2.4 | -10 from 4.7
+brand arms: gunsright | firedright by 0.5 fast | gunsright by .75 | firedright by 1.35 fast | gunsright by 1.6 | hang by 2.6 | R slapup, L belly by 3.8 | R slapdown, L belly by 4.00 fast | R slapup, L belly by 4.30 | R slapdown, L belly by 4.50 fast | R slapup, L belly by 4.88 | R slapdown, L belly by 5.08 fast | R slapup, L belly by 5.47 | R slapdown, L belly by 5.67 fast | R slapup, L belly by 6.05 | R slapdown, L belly by 6.25 fast | R slapup, L belly by 6.63 | R slapdown, L belly by 6.83 fast
+jesus arms: hang | gunsleft by 1.0 | firedleft by 1.2 fast | gunsleft by 1.45 | firedleft by 1.75 fast | gunsleft by 2.0 | L tucked, R wingdown by 2.5 | L tucked, R wingup by 2.83 | L tucked, R wingdown by 3.00 fast | L tucked, R wingup by 3.33 | L tucked, R wingdown by 3.50 fast | L tucked, R wingup by 3.83 | L tucked, R wingdown by 4.00 fast | L tucked, R wingup by 4.33 | L tucked, R wingdown by 4.50 fast | L tucked, R wingup by 4.91 | L tucked, R wingdown by 5.08 fast | L tucked, R wingup by 5.41 | L tucked, R wingdown by 5.58 fast | L tucked, R wingup by 5.91 | L tucked, R wingdown by 6.08 fast | L tucked, R wingup by 6.41 | L tucked, R wingdown by 6.58 fast
+brand laughs: from 2.9 by 7

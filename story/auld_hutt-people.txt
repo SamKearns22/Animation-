@@ -1,45 +1,44 @@
-# Auld Lang Syne, the hutt part (31 Dec): the five models of Andrew the Hutt. Invented women from Eastern Europe, 28 to 36, all different; floor-length, high-necked, long-sleeved gold gowns with a red trim, a plain iron cuff
-# on one wrist. He is the joke, never they: bored, fed up, ordinary standing poses. Prince Andrew himself is no person of this file: source/blocks_auld_hutt.py draws him on the piece `hutt platform`.
+# Auld Lang Syne, the hutt part (31 Dec, round two): the five models of Andrew the Hutt. Invented women, all plainly grown up, 25 to 29, all different: tall, poised fashion models in elegant floor-length,
+# high-necked, long-sleeved gowns, a plain iron cuff on one wrist. He is the joke, never they: on their phones, bored with a champagne glass, yawning. Prince Andrew himself is no person of this file: source/blocks_auld_hutt.py draws him.
 
-# magda: Magda, 34, tall and fair (uniform)
+# magda: Magda, 27, tall and fair, on her phone
 body: 1.80 m, build slim, woman
-skin: 240 202 180 | hair: long, 212 180 112
-face: face_long +
-eyes: 104 130 146 | lips: 190 112 104
-outfit: jumper 214 172 74
+skin: 240 202 180 | hair: long, 222 190 118
+face: face_wide -
+eyes: 104 130 146 | lips: 190 60 74
+outfit: jumper 46 62 118
 flat: hutt gown cuff L
 
-# oksana: Oksana, 35, short and sturdy (uniform)
-body: 1.60 m, build full, woman
-skin: 232 184 156 | hair: bob, 92 62 46
-face: face_wide +
-eyes: 92 72 52 | lips: 178 100 92
-outfit: jumper 214 172 74
-flat: hutt gown cuff L
-
-# irina: Irina, 31, auburn (uniform)
-body: 1.69 m, build hourglass, woman
-skin: 244 208 188 | hair: bun, 150 74 44
+# oksana: Oksana, 28, a sleek dark bob, champagne
+body: 1.76 m, build slim, woman
+skin: 232 184 156 | hair: bob, 60 42 38
 face: jaw_wide -
-eyes: 96 122 88 | lips: 188 104 92
-outfit: jumper 214 172 74
+eyes: 92 72 52 | lips: 170 44 56
+outfit: jumper 222 190 128
+flat: hutt gown cuff L
+
+# irina: Irina, 26, auburn, hair up, her nails and a yawn
+body: 1.82 m, build slim, woman
+skin: 244 208 188 | hair: bun, 160 78 44
+face: face_wide -
+eyes: 96 122 88 | lips: 188 70 66
+outfit: jumper 36 122 98
+flat: hutt gown cuff L
+
+# petra: Petra, 25, black hair tied back, on her phone
+body: 1.79 m, build slim, woman
+skin: 206 152 116 | hair: pony, 40 32 36
+face: jaw_wide -
+eyes: 74 58 46 | lips: 164 50 60
+outfit: jumper 236 226 208
 flat: hutt gown cuff R
 
-# petra: Petra, 29, broad-shouldered, black hair (uniform)
-body: 1.75 m, build athletic, woman
-skin: 222 172 138 | hair: pony, 44 36 40
-face: jaw_wide +, nose_long +
-eyes: 74 58 46 | lips: 168 88 82
-outfit: jumper 214 172 74
-flat: hutt gown cuff R
-
-# zoya: Zoya, 36, brown curls, glasses (uniform)
-body: 1.65 m, build straight, woman
-skin: 238 196 172 | hair: curly, 112 74 50
-face: nose_wide +
-glasses: 60 56 60
-eyes: 98 110 118 | lips: 184 110 102
-outfit: jumper 214 172 74
+# zoya: Zoya, 29, long brown hair, champagne
+body: 1.78 m, build slim, woman
+skin: 150 102 74 | hair: long, 58 40 34
+face: face_wide -
+eyes: 78 56 42 | lips: 142 44 58
+outfit: jumper 172 150 200
 flat: hutt gown cuff R
 
 # andrew: Prince Andrew, 66, as a man in a suit. In the film he is never in a shot's `people:`: the creature sings this one's lines (blocks_auld_hutt)
@@ -47,8 +46,8 @@ head: house andrew
 body: 1.83 m, build heavy, man
 outfit: suit 34 36 46, shirt 238 236 230, tie 30 30 36, trousers 34 36 46, shoes 30 28 30
 
-# charles: King Charles, looking on at his brother and shaking his head (Sam, 31 Dec: "Have Charles looking on at Andy from across the stage and shaking his head in disappointment, just like Christmas Preach"): his clothes there, copied
+# charles: King Charles, telling his brother off (Sam, 31 Dec: "Have Charles be telling Andrew off loudly and gesticulating"): his Christmas Preach clothes, no badge ("Remove the Pikachu badge")
 head: house charles
 body: 1.78 m, build older, man
 outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
-flat: smart 150 122 134, square, pin
+flat: smart 150 122 134, square
