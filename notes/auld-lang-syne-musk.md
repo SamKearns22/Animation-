@@ -1,7 +1,7 @@
 # Auld Lang Syne, the part "musk": the drones over SpaceX
 
 ## Where it stands (31 Dec, round two: Sam's notes of 16:03): redrawn
-- **Small clip:** `animations/parts/auld-musk.mp4`, 69 frames, 12 a second, 540 x 960. Make it again: `python3 source/auld_musk.py final source/data/auld_musk-small.mp4 --small --nostamp`. Full size: the same without `--small`, when the main chat says so.
+- **Small clip:** `animations/parts/auld-musk.mp4`, 69 frames, 12 a second, 540 x 960. Make it again: `python3 source/auld_musk.py final source/data/auld_musk-small.mp4 --small --nostamp`. Full size: `animations/parts/auld-musk-full.mp4` (16:38), on the main line.
 - **What happens** (scene seconds): 0 to 3.0, facing all four: Jensen holds the dancer and looks at her, she glances sideways at him; Musk looks at Cortana on his palm, who laughs at two of his jokes (0.45 to 1.4, 1.8 to 2.95). 2.75 to 3.3: the camera whips right round. To 5.75: from behind them, the drones finish HAPPY NEW YEAR (whole at 4.2, gold, held).
 - **Cortana** is small, as in Halo No-No (dark bob, jagged fringe, big eyes, light belt, scan lines, blue glow, hands at her cheeks), .66 m tall over a little projector on Musk's left palm: `cortana` at the foot of source/blocks_auld_musk.py. Our own drawing, a plain suit from neck to toe, a grown woman; Sam's ask, 31 Dec.
 - Lost: the close shots of each pair, and the life-size Cortana (her old clothes and head are still in the kit).
@@ -11,6 +11,7 @@
 - The turn: the night sky must be wide (x -1600 to 1600), or black shows at the picture's edge as the camera turns; the second shot's turn starts at -28 for the same reason.
 - A fond look with `worry` over .5 is taken for a grave one: keep `loving` under that.
 - The plan check says the hands are about 4 cm short and that Musk sings with his back to us: looked at, they touch, and the back is meant.
+- **The clipping check flags the full-size clip** (0 to 2.75 s: Jensen's left arm and body into Musk's right side, 7 to 12 cm; "not sendable"). Looked at, big: Musk is drawn whole in front of him and nothing shows through. The marks are too close in depth (3.48 and 3.45 m): stand Musk about 20 cm nearer if the scene is ever drawn again.
 - The plain word SPACEX is in our own letters, not the company's logo.
 
 ## Plan extras (rules 24, 26, 28, 100)
