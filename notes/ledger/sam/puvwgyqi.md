@@ -3,3 +3,7 @@
 ### 2026-12-31T16:37:02
 Have them be frowning as soon as they turn.
 
+### 2026-12-31T16:37:48
+I suppose most of the crowd should face the other way to see the fireworks
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
