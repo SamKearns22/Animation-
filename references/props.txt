@@ -174,6 +174,10 @@ suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keybo
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
 gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
 gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg
+dusk sky: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang-syne/boats/beach-dusk-2.jpg
+shingle beach: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang-syne/boats/groyne-2.jpg
+groyne: references/auld-lang-syne/boats/groyne-1.webp; references/auld-lang-syne/boats/groyne-2.jpg
+beached dinghy: references/patriots-2-new/dinghy-2.jpg; references/patriots-2-new/dinghy-1.jpg
 server racks: references/auld-musk/01-aisle-trays-racks.jpg; references/auld-musk/02-rack-doors.jpg
 cable tray: references/auld-musk/01-aisle-trays-racks.jpg
 hologram projector: references/auld-musk/03-round-projector.jpg

@@ -31,7 +31,7 @@ _said = set()
 
 def can(F):
     P = F.P
-    if P.get('worn'):
+    if any(not getattr(f, 'flat', 0) for f in P.get('worn', ())):        # (one marked flat needs nothing here: the side drawing has it already, as Kim's shaved sides, a piece of hair with its own colour `c`)
         return 'a piece worn on this head by its film'
     return ''
 

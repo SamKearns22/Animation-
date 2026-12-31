@@ -857,6 +857,8 @@ def dress_as(s, line):
         return __import__('blocks_auld_moscow').greatcoat(s, nums, [q for q in more if q], line)
     if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
         return _dress_new(s, kind, nums, more, line)
+    if kind == 'gang':                                                  # The Patriot's gang (Auld Lang Syne, 31 Dec)
+        return __import__('blocks_auld_boats').dress(s, line)
     more = [q for q in more if q]
     if kind not in KINDS or not all(re.fullmatch(r'\d+', q) for q in nums) or len(nums) not in (0, 3) or any(q not in ('stethoscope', 'lanyard', 'hood', 'hoodie', 'no helmet') for q in more):
         raise ValueError(f'flat {line!r}: {", ".join(KINDS)} (scrubs, tunic, lifejacket and press with R G B), then stethoscope, lanyard, hood, no helmet')
