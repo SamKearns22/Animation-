@@ -1,6 +1,11 @@
 # Auld Lang Syne: Trump, Hegseth and the ghost in the Oval Office
 
-**Where it stands (31 Dec, afternoon): Sam's notes of 14:32 and 14:55 are done; the picture and the clip are on the main line.**
+**Where it stands (31 Dec, round two): Sam's 16:03 note is done; the new small clip, 102 drawings, 8.5 s, is `animations/parts/auld-trump.mp4`.**
+- "I want Trump and Epstein to lovingly look at each other at the same moment.": at 4.6 s, on "cup of kindness", both heads turn and tip in to each other over .45 s, eyes meeting, mouths closed in soft smiles, held to the end. The two stop singing for it; Hegseth sings on, playing with his toys.
+- How: `_fond` in `source/auld_trump.py` moves both faces (LOOK) and their eyes (EYES); the ghost's `loving` is in `references/faces/epstein/trace.py`.
+- The older lines below that speak of 7.8333 s, 5.85 s and "my dear" are the first round.
+
+**First round:** Where it stands (31 Dec, afternoon): Sam's notes of 14:32 and 14:55 are done; the picture and the clip are on the main line.**
 - Picture: `notes/auld-lang-syne-pics/trump-group.jpg`. Our MidTerminal Trump beside this one at one size: `notes/auld-lang-syne-pics/trump-beside-midterminal.jpg`. Small clip: `animations/parts/auld-trump.mp4`, 94 drawings, 7.8333 s. No full-size render (not until Sam says yes to the joined film).
 - The shot (`story/auld_trump-plan.txt`): one still camera, view `oval close`. The ghost in the middle, a little higher and further back, an arm round each man, his hand on each far shoulder; flames at his neck, on his shoulders and round everybody's legs. Trump sings to us, arms down, swaying; at 5.85 s he turns to the ghost and looks at him lovingly through "my dear" to the end; Hegseth's rocket chases his plane in front of his chest and hits it on "dear". All three sing.
 - To draw it again: `python3 source/auld_trump.py final source/data/auld_trump-small.mp4 --small --nostamp` (about 4 minutes).
