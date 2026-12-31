@@ -847,6 +847,8 @@ def dress_as(s, line):
         return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
+    if kind == 'greatcoat':                                       # an overcoat worn buttoned up (blocks_auld_moscow)
+        return __import__('blocks_auld_moscow').greatcoat(s, nums, [q for q in more if q], line)
     if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
         return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]
