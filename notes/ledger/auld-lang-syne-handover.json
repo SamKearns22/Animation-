@@ -10,81 +10,83 @@
    "notes": 7,
    "repeats": [],
    "model": "opus",
-   "cost": 1.55,
+   "cost": 1.89,
    "src": "estimate",
    "sid": "session_01J1JB7WyADyjwBNcf6zC67y",
    "effort": "xhigh",
-   "steps": 81,
-   "hist_k": 256,
+   "steps": 98,
+   "hist_k": 285,
    "kinds": {
-    "tool search": 14.7,
-    "whole-file .py read": 4.6,
+    "tool search": 13.8,
+    "whole-file .py read": 4.0,
     "page.py": 0.3,
-    "routine": 0.2,
-    "renders": 2.7,
-    "pictures": 5.7,
+    "routine": 0.1,
+    "renders": 2.4,
+    "pictures": 6.2,
     "tool lookups": 0.1,
-    "reading notes": 4.3,
-    "reading chat records": 4.3,
-    "app tools (chats, files sent)": 10.3,
-    "small shell commands (listing, moving, copying)": 0.7,
+    "reading notes": 3.9,
+    "reading chat records": 5.1,
+    "app tools (chats, files sent)": 10.1,
+    "small shell commands (listing, moving, copying)": 0.6,
     "running checks and tools": 0.2,
-    "Claude's words (thinking and writing)": 38.7,
-    "start-up reading": 11.6,
-    "messages and reminders": 1.5
+    "git and saving": 0.1,
+    "Claude's words (thinking and writing)": 39.5,
+    "start-up reading": 11.8,
+    "messages and reminders": 1.8
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 36,
+    "tool search": 39,
     "whole-file .py read": 8,
     "page.py": 1,
     "routine": 1,
-    "renders": 10,
-    "pictures": 13,
-    "other": 79
+    "renders": 11,
+    "pictures": 15,
+    "other": 98
    },
    "split": {
-    "usd": 5.6814,
-    "total": 5.6814,
+    "usd": 6.9328,
+    "total": 6.9328,
     "floor_k": 34,
     "blocks": {
-     "carried history": 34.3,
-     "new writes": 30.9,
-     "Claude's words": 23.0,
-     "start-up floor": 11.8
+     "carried history": 39.6,
+     "new writes": 28.6,
+     "Claude's words": 20.5,
+     "start-up floor": 11.3
     },
     "origins": {
-     "Claude's words": 39.2,
-     "result: tool search": 19.4,
-     "result: other": 17.7,
-     "start-up floor": 11.8,
-     "result: pictures": 7.8,
-     "messages and reminders": 1.5,
-     "result: whole-file .py read": 1.1,
+     "Claude's words": 37.8,
+     "result: other": 19.2,
+     "result: tool search": 18.8,
+     "start-up floor": 11.3,
+     "result: pictures": 8.5,
+     "messages and reminders": 1.7,
+     "result: whole-file .py read": 1.2,
      "result: renders": 1.0,
      "result: page.py": 0.4
     },
     "named": {
-     "reading notes": 13.0,
-     "start-up reading (rules, tools, first files)": 11.8,
-     "thinking": 10.7,
-     "commands": 8.3,
-     "helper and chat prompts": 7.9,
-     "looking at pictures": 7.8,
-     "reading chat records": 7.0,
-     "writing code": 6.6,
-     "app tools (chats, files sent)": 5.7,
-     "reading kit code": 4.1,
-     "writing notes": 4.0,
-     "renders": 2.7,
-     "small shell commands (listing, moving, copying)": 2.7,
+     "reading notes": 12.3,
+     "start-up reading (rules, tools, first files)": 11.3,
+     "thinking": 10.1,
+     "looking at pictures": 8.5,
+     "commands": 8.4,
+     "reading chat records": 7.9,
+     "helper and chat prompts": 7.3,
+     "app tools (chats, files sent)": 6.5,
+     "writing code": 6.4,
+     "reading kit code": 4.2,
+     "writing notes": 3.9,
+     "renders": 2.8,
+     "small shell commands (listing, moving, copying)": 2.6,
      "running checks and tools": 2.3,
-     "start-up and handover tools": 2.1,
-     "messages to Sam": 1.6,
-     "our hooks (start-up, checks after each step)": 0.7,
-     "background-job notices": 0.5,
+     "start-up and handover tools": 2.0,
+     "messages to Sam": 1.8,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "background-job notices": 0.6,
      "the app's notices and reminders": 0.3,
-     "tool lookups": 0.1
+     "tool lookups": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -96,107 +98,107 @@
      [
       "notes/auld-lang-syne-parts.md",
       4.3,
-      0.1011
+      0.1158
      ],
      [
       "notes/auld-lang-syne-blessed.md",
       3.3,
-      0.0722
+      0.0836
      ],
      [
       "notes/auld-lang-syne-scenes.md",
       2.7,
-      0.0628
+      0.0719
      ],
      [
       ".claude/hooks/chainguard.py",
       2.5,
-      0.0568
+      0.0652
      ],
      [
       "notes/auld-lang-syne.md",
       2.0,
-      0.0474
+      0.0543
      ],
      [
       "source/auld_lang_syne.py",
       1.5,
-      0.0335
+      0.0386
      ],
      [
       "notes/auld-lang-syne-handover.md",
       1.4,
-      0.0329
+      0.0376
      ],
      [
       "notes/auld-lang-syne-pics/hutt-group.jpg",
       1.6,
-      0.031
+      0.0365
      ],
      [
       "/home/user/Animation-/out/hutt-picture.jpg",
       1.6,
-      0.0298
+      0.0352
      ],
      [
       "/tmp/hutt.png",
       1.6,
-      0.0275
+      0.033
      ],
      [
       "/tmp/sheet1.jpg",
       1.6,
-      0.0269
+      0.0323
      ],
      [
       "source/film_plan.py",
       1.5,
-      0.0262
-     ],
-     [
-      "source/auld_hutt.py",
-      0.8,
-      0.0147
+      0.0314
      ],
      [
       "source/finish.py",
       0.9,
-      0.0145
+      0.0175
      ],
      [
       "source/subtitles.py",
       0.9,
-      0.0144
+      0.0174
      ],
      [
-      "notes/auld-lang-syne-beats.md",
-      0.6,
-      0.0139
-     ],
-     [
-      ".claude/settings.json",
-      0.6,
-      0.0139
+      "source/auld_hutt.py",
+      0.8,
+      0.0173
      ],
      [
       "source/fireworks.py",
       0.7,
-      0.0139
+      0.0162
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.6,
+      0.016
+     ],
+     [
+      ".claude/settings.json",
+      0.6,
+      0.016
      ],
      [
       "source/house_look.py",
       0.6,
-      0.0118
+      0.014
      ],
      [
       "story/auld_hutt-plan.txt",
       0.6,
-      0.0103
+      0.0123
      ],
      [
       "/tmp/bl.png",
       0.1,
-      0.0021
+      0.0025
      ]
     ],
     "base_pct": 9.7
@@ -207,8 +209,8 @@
      "no show": 0
     },
     "other": {
-     "other": 13,
-     "film notes": 3,
+     "other": 15,
+     "film notes": 4,
      "shared:fireworks.py": 5,
      "shared:chainguard.py": 1,
      "shared:auld_lang_syne.py": 2,
@@ -547,6 +549,33 @@
       "said(\\|\\.words",
       "",
       1214
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "bash /tmp/save.sh | tail -2",
+      "",
+      114
+     ],
+     [
+      162,
+      "other",
+      "other",
+      "",
+      "bash /tmp/save.sh | tail -2",
+      "",
+      114
+     ],
+     [
+      172,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne.md",
+      "python3 - <<'E' p='notes/auld-lang-syne.md'; s=open(p).read() i=s.index('\\nDecis",
+      "",
+      979
      ]
     ]
    },
