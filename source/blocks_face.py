@@ -1583,7 +1583,7 @@ class Draw:
             self.stroke(arm, g.get('arm_w', g['w']), g['c'], (1, 1), tol=7)
             if g.get('edge'):
                 self.stroke(arm, g['edge'], INK, (1, 1), tol=7)
-        br = up(smooth(g['bridge'], 30)); self.stroke(br, g['w'], g['c'], (1, 1), tol=20)
+        br = up(smooth(g['bridge'], 30)); self.stroke(br, g.get('bar', g['w']), g['c'], (1, 1), tol=20)      # bar: half-rim glasses, the top bar thicker than the rim
         if g.get('edge'):
             self.stroke(br, g['edge'], INK, (1, 1), tol=20)
 
