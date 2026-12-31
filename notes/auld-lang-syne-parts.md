@@ -66,3 +66,14 @@ Sam's words, 31 Dec: "please build the following on our modern kits". Modern kit
 
 ### blessed
 **Have:** the cell by day and by moonlight (`story/blessed-places.txt`, `source/places_rooms.py`), photos of Brand (references/blessed, references/blessed/likeness, references/traitors/b01 to b10), beards (`source/blocks_beard.py`). **Build:** 1. Russell Brand, traced, two looks as in Blessed: grey prison sweatshirt and joggers with his hair in a topknot; long wavy hair down, if quick. Grey-streaked beard. 2. Jesus Christ: the familiar church-painting figure, invented face, Middle Eastern, brown skin, long dark hair, beard, off-white robe with a long sleeve, sandals; kind, patient, a little weary; played straight and with respect; a plain flat gold ring behind the head only if it looks right (no glow). 3. The cell, by night with one lamp or the moon, the two of them "hanging out": side by side on the bunk, singing; and both standing. Sitting must work from the front for both, robe included.
+
+## The chats (for the main chat)
+- boats: session_01GznaAS252rebxpNxooaXus, branch claude/auld-boats
+- trump: session_01GznaATZX9u2Yrz7BbHyhJi, branch claude/auld-trump
+- protest: session_01GznaAUdUZhZWkDjwa9Lipr, branch claude/auld-protest
+- hutt: session_01GznaATCeYMCMGS7je7nW9n, branch claude/auld-hutt
+- binface: session_01GznaAVmfDFP2Zyf7sAioRZ, branch claude/auld-binface
+- musk: session_01GznaATtnn38XR3xj9EzZEX, branch claude/auld-musk
+- moscow: session_01GznaATrpxpmtmwyZ4RbMrE, branch claude/auld-moscow
+- kyiv: session_01GznaARVHraMYQfeGJ4PZWP, branch claude/auld-kyiv
+- blessed: session_01GznaAUPBLb5pUYEabZ2aNE, branch claude/auld-blessed (31 Dec 13:41: made, but its start was refused, too many chats at once; it holds its prompt: ask it once to start when another chat has ended)
