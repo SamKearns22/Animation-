@@ -26,12 +26,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_blessed')
+import blocks_auld_blessed      # noqa: E402
+
+SLAPS = (4.0, 4.5, 5.08, 5.67, 6.25, 6.83)                                  # Brand's knee, as in the plan's `slapdown` times
+blocks_auld_blessed.hysterics(FROM_PLAN, 'brand', 3.42, SLAPS, 7.)          # noqa: F821  (film_plan gave it)
+
+PUMPS = (3.0, 3.5, 4.0, 4.5, 5.08, 5.58, 6.08, 6.58)                        # Jesus's elbow, as in the plan's `wingdown` times
+_puff = blocks_auld_blessed.puff(FROM_PLAN, 'jesus', PUMPS)                 # noqa: F821
 
 
 def extra(t):
-    """Arm in arm: Brand's hand comes out of the crook of Jesus's elbow and lies on his forearm."""
-    import blocks_auld_blessed
-    return blocks_auld_blessed.extra(FROM_PLAN, t, 'brand', 'jesus')          # noqa: F821
+    """The air at Jesus's armpit on each pump."""
+    return _puff(t)
+
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

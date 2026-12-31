@@ -48,11 +48,13 @@
  ],
  "faults": [
   "0.00 s (shot square): the parade (36.00 m away) is drawn over Red Square (261.00 m, nearer): passes through it on screen (20 of 43 frames checked, up to 2806 px)",
-  "2.25 s (shot square): putin body (4.88 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (11 of 43 frames checked, up to 17761 px)",
-  "2.25 s (shot square): kim body (4.88 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (11 of 43 frames checked, up to 27613 px)",
-  "2.50 s (shot square): putin legs (4.94 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (10 of 43 frames checked, up to 7881 px)",
-  "2.75 s (shot square): kim legs (4.94 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (9 of 43 frames checked, up to 6257 px)",
-  "6.50 s (shot faces): the near snow (5.00 m away) is drawn over the balcony (9.70 m, nearer): passes through it on screen (9 of 43 frames checked, up to 93 px)"
+  "2.25 s (shot square): putin body (4.88 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (11 of 43 frames checked, up to 17736 px)",
+  "2.25 s (shot square): kim body (4.88 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (11 of 43 frames checked, up to 27611 px)",
+  "2.50 s (shot square): putin legs (4.94 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (10 of 43 frames checked, up to 7921 px)",
+  "2.75 s (shot square): kim legs (4.94 m away) is drawn over the balcony (5.00 m, nearer): passes through it on screen (9 of 43 frames checked, up to 6255 px)",
+  "6.50 s (shot faces): the near snow (5.00 m away) is drawn over the balcony (9.70 m, nearer): passes through it on screen (9 of 43 frames checked, up to 93 px)",
+  "7.75-7.75 s: solid room THROUGH: kim armL into putin's armR by 7 cm (worst at 7.75 s)",
+  "7.75-7.75 s: solid room THROUGH: kim armL into putin's forearmR by 6 cm (worst at 7.75 s)"
  ],
  "untested": [],
  "world": [
@@ -60,5 +62,5 @@
   "SEEN: RAN on 43 frames of 43",
   "OWN: RAN on 43 frames of 43"
  ],
- "sha1": "647e8072d0d99c3a87bb5da72ce23e237aa367d3"
+ "sha1": "d5786ec0847fde9f09c1bb7a0964cc1c485f9cfd"
 }

@@ -26,4 +26,5 @@ P = dict(house=True, skull_to=112, lw=2.7, mouth_y=133, jaw_drop=28, rest=dict(l
     shades=[dict(c=(84, 54, 46), p=q) for q in (      # scorch marks, one flat dark patch each, uneven
         [(58, -168), (100, -150), (116, -110), (114, -78), (96, -92), (86, -118), (66, -126), (52, -146)], [(-122, 40), (-96, 46), (-84, 66), (-92, 92), (-78, 110), (-94, 134), (-122, 128)],
         [(40, 176), (66, 160), (92, 150), (104, 128), (118, 120), (118, 190), (60, 216), (30, 200)], [(-112, -130), (-88, -150), (-60, -166), (-40, -160), (-52, -136), (-38, -122), (-62, -112), (-78, -122), (-92, -100), (-112, -84)], [(70, 44), (92, 32), (118, 22), (118, 70), (100, 66), (90, 80), (80, 62)])],
+    looks=dict(loving=dict(smile=1.5, lids=1.05, squint=.15, browR=.6, browL=.6, worry=.8)),      # his fond look back at Trump (Sam, 31 Dec: "lovingly look at each other at the same moment")
     clothes=suit(shirt=(82, 52, 42), tie=None, jacket_dark=(82, 52, 42), top=234, w=72))

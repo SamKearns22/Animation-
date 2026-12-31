@@ -364,5 +364,137 @@ def round_her(F):
                         skin = tuple(int(v) for v in dim(np.uint8([[skin]]))[0, 0])
                     near = min(q['d'] for q in st['people']) - .3
                     out.append((near, lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: _hand(im, cam, X, Y, r, skin, m), (round(X, 2), round(Y, 2), p['who'], sd)))
+            if p['who'] == 'musk':
+                out.append(cortana(F, st, p, t, P, B_cam(st)))
         return out
     return extra
+
+
+# ------------------------------------------------------------------------------------------------ Cortana, small, as in Halo No-No
+SUIT, SUIT_D, FACE, HAIR, GLOW = (62, 104, 204), (44, 78, 172), (150, 216, 250), (38, 62, 156), (110, 190, 255)
+LAUGHS = ((.45, 1.40), (1.80, 2.95))                                                                         # seconds of the scene: his two jokes
+
+
+def _laugh(t):
+    return max(min(1., max(0., (t - a) / .14)) * min(1., max(0., (b - t) / .14)) for a, b in LAUGHS)
+
+
+def _sprite(H, L, t, back):
+    """Her, H dots tall on a clear page 1.5 H square, feet at its foot: the little hologram of Halo No-No (dark bob with a jagged fringe, big eyes, light belt, scan lines, blue glow), in a suit from neck to toe. L 0 to 1: how much she laughs."""
+    import math
+    from PIL import Image, ImageDraw, ImageFilter
+    n = 3
+    W, foot = int(1.5 * H), int(1.38 * H)
+    im = Image.new('RGBA', (W * n, W * n), (0, 0, 0, 0))
+    d, lw = ImageDraw.Draw(im), max(1.3, .0062 * H) * n
+    ink = (18, 26, 66, 255)
+    hop = L * .010 * abs(math.sin(t * 2 * math.pi * 2.6))
+    at = lambda q: [(float(W * n / 2 + x * H * n), float((foot - (y + hop) * H) * n)) for x, y in q]          # noqa: E731
+
+    def shape(q, col, w=1., smooth=True):
+        q = at(_curve(q) if smooth else q)
+        d.polygon(q, fill=(*col, 255))
+        if w:
+            d.line(q + q[:2], fill=ink, width=max(1, int(round(lw * w))), joint='curve')
+
+    def line(q, col, w=1.):
+        d.line(at(q), fill=(*col, 255), width=max(1, int(round(lw * w))), joint='curve')
+
+    def ball(x, y, r, col, w=1., ry=None):
+        (a, b), e, f = at([(x, y)])[0], r * H * n, (ry or r) * H * n
+        if w:
+            d.ellipse([a - e - lw * w / 2, b - f - lw * w / 2, a + e + lw * w / 2, b + f + lw * w / 2], fill=ink)
+            e, f = e - lw * w / 2, f - lw * w / 2
+        d.ellipse([a - e, b - f, a + e, b + f], fill=(*col, 255))
+    mir = lambda q: q + [(-x, y) for x, y in q[::-1]]                                                        # noqa: E731
+
+    def arm(sg):
+        sh = np.array([sg * .098, .700])
+        rest_h, rest_e = np.array([sg * .088, .835]), np.array([sg * .185, .640])                            # her way of Halo No-No: both hands at her cheeks
+        if sg < 0:
+            lh, le = np.array([-.045, .560]), np.array([-.190, .575])                                       # laughing: one hand on her middle ...
+        else:
+            lh, le = np.array([.080, .800]), np.array([.190, .640])                                         # ... the other by her mouth
+        h, e = rest_h + (lh - rest_h) * L, rest_e + (le - rest_e) * L
+        for w, c in ((.050 * H * n + 2 * lw, ink), (.050 * H * n, (*SUIT, 255))):
+            q = at([sh, e, h])
+            d.line(q, fill=c, width=int(round(w)), joint='curve')
+            for a, b in q:
+                d.ellipse([a - w / 2, b - w / 2, a + w / 2, b + w / 2], fill=c)
+        ball(*h, .035, FACE)
+    if back:
+        arm(1), arm(-1)
+    for sg in (1, -1):                                                                                       # legs, close together, toes down: she floats
+        shape([(sg * x, y) for x, y in ((.004, .43), (.004, .43), (.092, .44), (.092, .40), (.074, .24), (.058, .12), (.044, .02), (.030, -.02), (.018, .02), (.014, .12), (.010, .25))], SUIT)
+        line([(sg * .016, .235), (sg * .070, .228)], PALE, .9)
+        line([(sg * .018, .085), (sg * .050, .080)], PALE, .9)
+    shape(mir([(.0, .765), (.040, .765), (.060, .735), (.112, .715), (.116, .66), (.086, .60), (.070, .54), (.088, .46), (.094, .40), (.0, .385)]), SUIT)
+    line([(-.092, .672), (-.05, .650), (0, .643), (.05, .650), (.092, .672)], PALE, .9)
+    line([(0, .635), (0, .56)], PALE, .9)
+    shape([(-.078, .548), (.078, .548), (.082, .518), (-.082, .518)], PALE, .9, smooth=False)
+    shape([(-.036, .800), (.036, .800), (.044, .742), (-.044, .742)], SUIT_D, .9, smooth=False)                # the high collar
+    # the head: tipped back a little as she laughs, turned to him (the left of the picture)
+    tx, y0 = -.010, .885 + .006 * L
+    shape(mir([(.0, y0 + .118), (.070, y0 + .104), (.112, y0 + .050), (.120, y0 - .020), (.116, y0 - .092), (.100, y0 - .100), (.0, y0 - .096)]), HAIR)
+    if back:
+        line([(-.05, y0 + .070), (-.02, y0 + .084), (.03, y0 + .082)], (96, 140, 226), .9)
+        for x in (-.05, 0, .05):
+            line([(x, y0 - .02), (x * 1.15, y0 - .085)], SUIT_D, .8)
+    else:
+        shape([(tx + x, y0 + y) for x, y in ((-.080, .055), (0, .075), (.080, .055), (.084, -.010), (.060, -.066), (.0, -.100), (-.060, -.066), (-.084, -.010))], FACE)
+        shape([(tx * .5 + x, y0 + y) for x, y in ((-.098, .060), (-.060, .100), (0, .110), (.060, .100), (.098, .060), (.092, -.030), (.074, .036), (.050, .028), (.036, .046), (.008, .022), (-.012, .048), (-.040, .024), (-.058, .042), (-.078, .020), (-.092, -.030))], HAIR, 1., smooth=False)
+        line([(-.045, y0 + .082), (-.01, y0 + .092), (.03, y0 + .088)], (96, 140, 226), .9)
+        for sg in (-1, 1):
+            x, y = tx * 1.6 + sg * .040, y0 - .012
+            if L > .5:                                                                                       # shut tight with laughing
+                line([(x - .026, y - .008), (x - .014, y + .008), (x, y + .013), (x + .014, y + .008), (x + .026, y - .008)], (20, 34, 110), 2.2)
+            else:
+                ball(x, y, .0255, (246, 252, 255), 1., ry=.030)
+                ball(x - .006, y - .002, .0165, (34, 70, 190), 0, ry=.022)
+                ball(x - .007, y - .004, .008, (14, 22, 70), 0, ry=.012)
+                ball(x - .001, y + .008, .006, (255, 255, 255), 0)
+        mx, my = tx * 1.6, y0 - .058
+        if L > .3:
+            o = L * (.75 + .25 * abs(math.sin(t * 2 * math.pi * 2.6)))
+            shape([(mx - .034, my + .010), (mx - .034, my + .010), (mx, my + .006), (mx + .034, my + .010), (mx + .034, my + .010), (mx + .022, my - .022 * o), (mx, my - .032 * o), (mx - .022, my - .022 * o)], (120, 34, 70), 1.)
+            shape([(mx - .026, my + .007), (mx + .026, my + .007), (mx + .022, my - .003), (mx - .022, my - .003)], (250, 252, 255), 0, smooth=False)
+        else:
+            line([(mx - .026, my + .006), (mx - .014, my - .005), (mx, my - .009), (mx + .014, my - .005), (mx + .026, my + .006)], (20, 34, 110), 1.6)
+        arm(1), arm(-1)
+    im = im.resize((W, W), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32)
+    rows = (np.arange(W) // max(1, int(round(.011 * H)))) % 2 == 0                                           # the scan lines of a hologram
+    a[rows, :, :3] = a[rows, :, :3] * .88 + np.array(GLOW, np.float32) * .12
+    glow = np.asarray(im.getchannel('A').filter(ImageFilter.GaussianBlur(.035 * H))).astype(np.float32) / 255
+    al = a[..., 3:] / 255 * .93
+    g = np.clip(glow * 1.25, 0, 1)[..., None] * .62
+    out = al + g * (1 - al)
+    rgb = (a[..., :3] * al + np.array(GLOW, np.float32) * g * (1 - al)) / np.maximum(out, 1e-4)
+    return Image.fromarray(np.dstack([rgb, out * 255]).clip(0, 255).astype(np.uint8), 'RGBA'), W // 2, foot
+
+
+def cortana(F, st, p, t, P, cam, tall=.66):
+    """The small hologram over the little projector on Musk's left palm: (metres away, draw(im), what tells one drawing from the next)."""
+    from PIL import Image, ImageDraw
+    G, back = P.laid(p['who'], p['f'], p['view']), p['view'] == 'back'
+    X, Y = p['X'] + G['handL'][0] / p['m'], p['Y'] - G['handL'][1] / p['m']
+    k = G['k'] / p['m']
+    r, L = B.hand_r(F.cast[p['who']]) * k, 0. if back else _laugh(t)
+    bob = .008 * np.sin(2 * np.pi * t / 1.6)
+
+    def draw(im):
+        x, y = cam.P(X, Y)
+        m = k * cam.S(1.)                                                                                    # dots to a metre
+        top = y - r * cam.S(1.) * .80                                                                        # the top of his palm
+        n = 3
+        w, h = int(.40 * m), int(.24 * m)
+        big = Image.new('RGBA', (w * n, h * n), (0, 0, 0, 0))
+        d, q = ImageDraw.Draw(big), lambda a, b: (w * n / 2 + a * m * n, h * n * .90 - b * m * n)              # noqa: E731
+        d.polygon([q(-.030, .03), q(.030, .03), q(.115, .20), q(-.115, .20)], fill=(*GLOW, 88))
+        d.polygon([q(-.062, 0), q(.062, 0), q(.050, .032), q(-.050, .032)], fill=(70, 76, 94, 255), outline=(20, 22, 30, 255), width=max(1, int(.005 * m * n)))
+        d.ellipse([*q(-.042, .040), *q(.042, .024)], fill=(196, 238, 255, 255))
+        big = big.resize((w, h), Image.LANCZOS)
+        im.paste(big.convert(im.mode), (int(round(x - w / 2)), int(round(top - h * .90))), big.getchannel('A'))
+        s, cx, foot = _sprite(max(24, int(round(tall * m))), L, t, back)
+        im.paste(s.convert(im.mode), (int(round(x)) - cx, int(round(top - (.085 + bob) * m)) - foot), s.getchannel('A'))
+    return min(q['d'] for q in st['people']) - .25, draw, ('cortana', round(X, 3), round(Y, 3), round(L, 2), round(t, 2))
