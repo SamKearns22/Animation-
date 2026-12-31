@@ -28,3 +28,7 @@ Andy and Kemi. Have them run into each other beneath the London eye amongst the 
 
 Open as many chats as needed to get this done asap. 5:15pm posting target.
 
+### 2026-12-31T16:06:32
+Trafalgar clip in -- it's fine.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
