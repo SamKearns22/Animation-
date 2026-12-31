@@ -18,7 +18,8 @@
 - **Trap:** the ghost is see-through, so whatever stands behind his chest shows in it; both flags stand at 1.25 m either side.
 - **Trap:** `joyful` lifts Trump's brows up under his fringe and he loses his MidTerminal look: use his own `glad` and `glad big`.
 - **Trap:** the bunker's `round_shoulders` is for people in one line; here it put the ghost's hands on their chests, so he has `hold_both`.
-- **Trap:** the three stand at 2.95, 3.15 and 3.42 m on purpose: side by side at one distance, Hegseth's sleeve sank 8 cm into Trump's (the clipping check).
+- **The clip in the joined film is the one of 15:17, drawn before the last small move back** (Hegseth 3.15 m, the ghost 3.42): the clipping check flags Hegseth's sleeve 6 to 7 cm into Trump's there; nothing shows in the picture. The plan now has them further back (tested clean at 13 moments, never rendered whole): the full-size render will use it.
+- **Trap:** the three stand at 2.95, 3.23 and 3.49 m on purpose: nearer than that to one another, Hegseth's sleeve sinks 6 to 8 cm into Trump's (the clipping check; it did not show in the picture).
 
 ## For the film
 - People: the three blocks of `story/auld_trump-people.txt`. Place: `oval office` in `story/auld_trump-places.txt`; `sky day` on the `oval room` line gives daylight.

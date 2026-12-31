@@ -11,8 +11,8 @@ line 1 trump+epstein+hegseth: For auld lang syne, my dear, | at 0, takes 7.83, s
 view: oval close
 people: trump, epstein, hegseth
 trump: at -0.29 2.95, faces us
-epstein: at 0 3.42, up .15, faces us
-hegseth: at 0.30 3.15, faces us
+epstein: at 0 3.49, up .15, faces us
+hegseth: at 0.31 3.23, faces us
 epstein hand R: on trump
 epstein hand L: on hegseth
 trump face: glad | glad big from 4.2 | loving from 5.85
