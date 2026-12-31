@@ -14,6 +14,7 @@
 - **Can't do:** no side views of either man; the parade goes to the right only.
 - **Time:** the small clip takes about 2 minutes in all.
 - **Put right in shared tools on the way (31 Dec):** `source/places.py`: the fireworks froze as soon as the camera held still (Python 3.13 hid that they read the time). `source/film_plan.py`: a drawing was used twice when nobody stirred, so moving scenery hitched; a set piece that moves by itself now says `moves=True` (fireworks, falling snow, the parade).
+- **Left for whoever renders full size:** the clipping check says "not sendable" with 6 lines, all read as false alarms (31 Dec): the men stand ON the balcony's floor, the parade ON the square, snow falls in front. No critique was run; no sound effects are laid.
 - Photos: references/red-square (07 to 11 are the parade). The champagne glass is drawn without its own photo (both free photo libraries were limiting requests); its size is a real flute's, .065 x .25 m.
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
