@@ -3,11 +3,10 @@
 plan, straight edges, true from any camera that looks up the green (facing 0). Under `## plan`:
 
   village sky: x -400 to 400, z -5 to 400, depth 399 to 400            the night, a lighter band low down, stars
-  fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3          bursts over the roofs, one after another for ever, each a function of the time; `every 0.62` seconds; `from 2`: none before that second
-                                                                       flat pieces that fly out, droop and thin away: no glow, no flash
+  fireworks: source/fireworks.py (shared: any place can have them)
   village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42     hills, church (its clock at midnight), thatched and slated cottages, lane, walls, bare trees, lamp post, telephone box, the grass
                                                                        `dark`: how much of the night falls on the people (film_plan.shade); the village has its own night colours
-Map: pens 25 | houses 45 | church 125 | small things 170 | the green 225 | fireworks 270
+Map: pens 25 | houses 45 | church 125 | small things 170 | the green 225
 """
 import math
 import random
@@ -260,50 +259,3 @@ def village_green(p, img, cam, a, t):
         for s in (-1, 0, 1):
             h, q = r.uniform(.035, .06), x + s * .011
             Y.poly([(q - .005, 0, d), (q + .005, 0, d), (q + s * .016, h, d)], c, None)
-
-
-COLOURS = ((244, 200, 92), (226, 84, 72), (120, 176, 226), (238, 232, 214), (126, 196, 138), (214, 130, 190))
-
-
-@kind('fireworks', params={'every': 'n', 'from': 'n', 'low': 'n', 'high': 'n', 'across': 'n', 'big': 'n'}, defaults={'every': .62, 'from': -9., 'low': 58., 'high': 98., 'across': 48., 'big': 21.}, plan=True, band=True)
-def fireworks(p, img, cam, a, t):
-    """Rockets that climb and burst: each piece flies out fast, slows, droops and thins away; no two bursts alike. Metres at the piece's own depth."""
-    Y = Pen(p, a)
-    d = a['piece'].d0
-    ev, seed, UP, LIFE = a['every'], int(a.get('seed') or 0), .95, 2.3
-    for i in range(int(math.floor((t - LIFE - UP) / ev)) - 1, int(math.ceil(t / ev)) + 1):
-        r = random.Random(seed * 1009 + i * 37 + 5)
-        t0 = i * ev + r.uniform(0, ev * .7)                                                          # leaves the ground
-        if t0 < a['from'] or not t0 <= t < t0 + UP + LIFE:
-            continue
-        side = (-1, 1, 0)[i % 3]                                                                     # left, right and middle in turn, so that they never sit on one another
-        x = a['across'] * (side * .62 + r.uniform(-.28, .28))
-        z = r.uniform(a['low'], a['high'])
-        c = COLOURS[(i * 5 + r.randrange(2)) % len(COLOURS)]
-        c2 = COLOURS[(i * 5 + 3) % len(COLOURS)] if i % 2 else mix(c, (255, 250, 236), .45)
-        u = (t - t0) / UP
-        if u < 1:                                                                                    # climbing
-            e = lambda q: 1 - (1 - max(0., q)) ** 2                                                  # noqa: E731
-            q, b = e(u), e(u - .16)
-            bend = r.uniform(-4, 4)
-            at = lambda k: (x + bend * (1 - k) ** 2, z * k)                                          # noqa: E731
-            (x1, z1), (x0, z0) = at(q), at(b)
-            Y.flat(d, [(x0, z0), (x1 - .42, z1), (x1, z1 + .8), (x1 + .42, z1)], (250, 224, 164), None, day=False)
-            continue
-        s = t - t0 - UP
-        n, R = r.randrange(20, 28), a['big'] * r.uniform(.72, 1.08)
-        out = lambda q: 1 - math.exp(-3.4 * max(0., q))                                              # noqa: E731  how far a piece has flown
-        for ring, (m, k, col) in enumerate(((n, 1., c), (n * 2 // 3, .58, c2))):
-            off = r.uniform(0, 1)
-            for j in range(m):
-                g, far, die = 2 * math.pi * (j + off + r.uniform(-.22, .22)) / m, k * R * r.uniform(.86, 1.10), LIFE * r.uniform(.62, 1.)
-                if s >= die:
-                    continue
-                pos = lambda q: np.array([x + far * out(q) * math.cos(g), z + far * out(q) * math.sin(g) - 2.6 * q * q])      # noqa: E731,B023
-                h, tail = pos(s), pos(max(0., s - .24 - .30 * s))
-                w = .62 * (1 if ring == 0 else .8) * (1 - (s / die) ** 2.2)                          # thinner until it is gone
-                v = h - tail
-                L = float(np.hypot(*v)) + 1e-6
-                v = v / L
-                q = np.array([-v[1], v[0]]) * w
-                Y.flat(d, [tail, h - q, h - q * .7 + v * w * .8, h + v * w * 1.15, h + q * .7 + v * w * .8, h + q], col, None, day=False)
