@@ -63,6 +63,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 2 | 1, the White House | - | "Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit." (31 Dec) | likeness: our own earlier character | the parts page's brief said trace from photos, and did not say put him beside our own earlier Trump | no critique | open: sent to the scene's chat |
 | 3 | 1, the White House | - | "Close up on the shot." (31 Dec) | framing | choice | no critique | open: sent to the scene's chat |
 | 4 | 1, the White House | - | "Epstein in the middle with his hands round them both." (31 Dec) | action | choice | no critique | open: sent to the scene's chat |
+| 5 | 9, Trafalgar Square | - | "I want this scene based off the characters and crowd from Power Crime Action." (31 Dec, 14:32, said in that scene's own chat) | likeness: our own earlier film | the brief named the old film, but did not say put the new people beside it | no critique | open: that chat is matching its people and crowd to the old film |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
