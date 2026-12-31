@@ -8,7 +8,7 @@
 | Sam's note (31 Dec, 14:32) | what was done |
 |---|---|
 | "base its Trump more like our Trump from MidTerminal, just with the new kit" | Fixed: head traced again off MidTerminal's own drawing (12.0 s) on the kit's grid, same scale: long oval face, tall yellow dome, the pale lick of fringe, pale discs round narrow blue eyes, flat gold brows; his colours measured from that film; the suit buttoned with a narrow V, the tie hanging out over the button, no pockets, the pin on the left. His neck is shorter than there: the kit's shirt collar stands in front of it. Why the first one missed: it was traced from press photos only, though the brief said "the old films say WHO they are" |
-| "Close up on the shot" | Fixed: faces 1.9 times as big (Trump's 330 dots tall; 171 before). Three abreast in a tall picture cannot be nearer without cutting off the ghost's hands or the plane, so we see them down to their thighs, the words over their hips |
+| "Close up on the shot" | Fixed: faces 1.9 times as big (Trump's about 335 dots tall; 171 before). Three abreast in a tall picture cannot be nearer without cutting off the ghost's hands or the plane, so we see them down to their thighs, the words over their hips |
 | "Epstein in the middle with his hands round them both" | Fixed: `epstein hand R: on trump`, `L: on hegseth` (`hold_both` in `source/blocks_epstein.py`). Added so that his fire shows close: flames behind his neck and shoulders |
 
 - To fit the close shot: the medal is 27 cm across (it was 38), swung in front of Trump's chest and not beside him; the toys fly in front of Hegseth's chest (`plays: toys near`). Lost: the wide swing out to the side.
@@ -16,6 +16,7 @@
 - **Trap:** the ghost is see-through, so whatever stands behind his chest shows in it; both flags stand at 1.25 m either side.
 - **Trap:** `joyful` lifts Trump's brows up under his fringe and he loses his MidTerminal look: use his own `glad` and `glad big`.
 - **Trap:** the bunker's `round_shoulders` is for people in one line; here it put the ghost's hands on their chests, so he has `hold_both`.
+- **Trap:** the three stand at 2.95, 3.15 and 3.42 m on purpose: side by side at one distance, Hegseth's sleeve sank 8 cm into Trump's (the clipping check).
 - The swing goes by .7083 s from the shot's start, so the shot must start on a beat of the song (it does: 28.34 s).
 
 ## For the film
