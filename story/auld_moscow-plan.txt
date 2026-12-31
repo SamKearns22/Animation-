@@ -1,10 +1,10 @@
-# Auld Lang Syne, the Moscow scene: 127 drawings, exactly (notes/auld-lang-syne-scenes.md, "Make your own scene"). It starts 7.8333 s into the joined film.
-# Shot 1: the parade on Red Square, fireworks over it, and who is watching. Shot 2: round on their faces; the clink lands on "cup" (7.75).
+# Auld Lang Syne, the Moscow scene: 127 drawings, exactly (notes/auld-lang-syne-scenes.md, "Make your own scene"). It opens the joined film (round two).
+# Shot 1: the parade on Red Square, fireworks over it, and who is watching. Shot 2: round on their faces; the clink lands on the beat (7.8, "For").
 pace: 1
-song: auld-lang-syne | from 36.1733
+song: auld-lang-syne-film | from 0.0000
 
-line 1 putin+kim: For auld lang syne, | at 0, takes 4.93, sung
-line 2 putin+kim: We'll take a cup of kindness yet, | at 4.93, takes 5.65, sung
+line 1 putin+kim: For auld lang syne, my dear, | at 0, takes 7.6, sung
+line 2 putin+kim: For auld lang | at 7.6, takes 2.98, sung
 
 ## shot square (from behind and above them: the parade, the fireworks, the two backs): to 4.93
 view: square
@@ -30,8 +30,8 @@ putin face: joyful
 kim face: joyful big
 putin holds: R champagne
 kim holds: L champagne
-putin hand R: to -.25 1.22 | to -.29 1.33 by 6.8 | to -.374 1.42 from 7.1 by "cup" | to -.362 1.41 by 8.12 | to -.27 1.30 by 8.95
-kim hand L: to .25 1.22 | to .29 1.33 by 6.8 | to .374 1.42 from 7.1 by "cup" | to .362 1.41 by 8.12 | to .27 1.30 by 8.95
+putin hand R: to -.25 1.22 | to -.29 1.33 by 6.8 | to -.374 1.42 from 7.1 by 7.75 | to -.362 1.41 by 8.12 | to -.27 1.30 by 8.95
+kim hand L: to .25 1.22 | to .29 1.33 by 6.8 | to .374 1.42 from 7.1 by 7.75 | to .362 1.41 by 8.12 | to .27 1.30 by 8.95
 putin looks: us | at kim from 6.6 | us from 8.65
 kim looks: us | at putin from 6.7 | us from 8.85
 putin sways: some

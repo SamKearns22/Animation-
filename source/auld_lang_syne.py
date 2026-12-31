@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Auld Lang Syne, joined (31 Dec): the nine scene chats' clips, in Sam's order, each cut to its exact frames, with the song laid once, whole, underneath, each scene's own effects over it, and one set of subtitles for the whole film by the track's own word times. A scene whose clip is not there
-yet is a card with its name. Lengths and order: the table "Make your own scene" in notes/auld-lang-syne-scenes.md.
+yet is a card with its name. Lengths and order: the table in notes/auld-lang-syne-round2.md.
 
     python3 source/auld_lang_syne.py state                 which clips are there, how long they are, what is wrong with them
     python3 source/auld_lang_syne.py join OUT.mp4 [full]   the joined film, 540 x 960 (full: 1080 x 1920, from animations/parts/auld-PART-full.mp4)
@@ -18,16 +18,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 FPS = 12
-SONG, FROM = 'auld-lang-syne', 28.34
-TAIL = 5.5                       # seconds of the song after the last scene, until Sam's ending is there
+SONG, FROM = 'auld-lang-syne-film', 0.
+TAIL = 0                         # Sam's ending is drawn (ending1, ending2): nothing after the last scene
 NAME = dict(trump='Trump, Epstein and Hegseth', moscow='Putin and Kim', kyiv='Zelensky and his General Staff', boats="The Patriot's gang", binface='Farage and Count Binface', hutt='Prince Andrew', blessed='Russell Brand and Jesus',
-            protest='The old lady, Trafalgar Square', musk='Musk, Jensen and Cortana')
+            protest='The old lady, Trafalgar Square', musk='Musk, Jensen and Cortana', ending1='Kemi Badenoch and Andy Burnham', ending2='London, the Earth, the beaver')
 
 
 def table():
     """[(part, frames)] in the film's order."""
-    t = open(os.path.join(ROOT, 'notes', 'auld-lang-syne-scenes.md'), encoding='utf-8').read()
-    return [(k, int(n)) for k, n in re.findall(r'^\| (\w+) \| [\d.]+ s \| [\d.]+ s = (\d+) frames \|', t[t.index('## Make your own scene'):], re.M)]
+    t = open(os.path.join(ROOT, 'notes', 'auld-lang-syne-round2.md'), encoding='utf-8').read()
+    return [(k, int(n)) for k, n in re.findall(r'^\| (\w+) \| [\d.]+ s \| [\d.]+ s = (\d+) frames \|', t[t.index('## The table'):], re.M)]
 
 
 def clip(part, full=False):
@@ -146,7 +146,7 @@ def join(out, full=False):
     dur = frames / FPS
     x = songs.Song(SONG, FROM, fade=2.5).whole(dur, int(dur * sr))
     ins, fl, at = [], [], 0
-    for i, (k, n) in enumerate([*T, ('ending', round(TAIL * FPS))]):
+    for i, (k, n) in enumerate(T):
         f = clip(k, full)
         if f:
             ins += ['-i', f]
@@ -162,7 +162,7 @@ def join(out, full=False):
     x, _ = MA.master(x, len(x))
     wav = os.path.join(tmp, 'a.wav')
     soundfile.write(wav, x, sr)
-    fl.append(''.join(f'[v{i}]' for i in range(len(T) + 1)) + f'concat=n={len(T) + 1}:v=1[v]')
+    fl.append(''.join(f'[v{i}]' for i in range(len(T))) + f'concat=n={len(T)}:v=1[v]')
     bare = os.path.join(tmp, 'bare.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', str(FPS), bare], check=True)
     subtitled(bare, out, wav, size)
