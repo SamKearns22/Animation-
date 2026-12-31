@@ -18,3 +18,6 @@ Open multiple chats on extra to get this done as time is absolutely of the essen
 ### 2026-12-31T13:47:37
 Anything not currently running give to me in a handover note that I can give to my other account
 
+### 2026-12-31T13:59:27
+Tell all chats to save on usage only draw front on images of characters unless required by the scene
+

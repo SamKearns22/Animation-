@@ -33,6 +33,6 @@ Order: Sam's own list, with the protest put between the cell and the drones, so 
 - The old lady holds her sign and sings (its last two words always hidden, never lettered); police and protesters sing too.
 
 **Shot 10: 65.13 to 77.35. SpaceX, California.** "For auld lang syne. For auld lang syne, my dear"
-- The drones gather and spell HAPPY NEW YEAR (whole by about 69). Jensen lovingly holding his Chinese spy. Musk gazing at Cortana, who laughs at his jokes.
+- The drones gather and spell HAPPY NEW YEAR (whole by about 69). Jensen lovingly holding his Chinese spy (one of Huang-derful's dancers in red). Musk gazing at Cortana, who laughs at his jokes.
 
 **Ending: from 77.35. Kemi Badenoch and Andy Burnham.** Sam's to write. The music has natural stops at about 98 s (20 s of ending) and 128 s (51 s, the end of the track).
