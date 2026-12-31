@@ -12,7 +12,7 @@ In a plan (facing us, standing side by side, .52 m from middle to middle; WHO on
                                                        `brand arms: gunsright by 53.5 | firedright by 53.9 fast | gunsright by 54.1`
   brand arms: L through, R hang | jesus arms: R linked, L hang ....... ARM IN ARM: his arm goes behind the other's upper arm, comes out in the crook of that elbow and the hand lies on that forearm. Any two neighbours of these
                                                        bodies' size; the arms that are free do what the plan says
-  jesus arms: R tucked, L wingup | R tucked, L wingdown ... THE ARMPIT FART: one hand in at the neck of the robe and under the other armpit (its lump shows through the cloth), that elbow pumped up and slammed down
+  jesus arms: R tucked, L wingup | R tucked, L wingdown ... THE ARMPIT FART: one hand right across his chest and up under the other armpit, that elbow pumped up and slammed down
   brand arms: L slapup, R belly | L slapdown, R belly ... helpless with laughter: one hand on his belly, the other slapping his knee (with `leans: 30`, `laughs`, face `hysterics`)
   extra(F, t, 'brand', 'jesus') ...... the film module's extra(t) must call it: it lays the hand that comes through over the other's forearm (source/auld_blessed.py shows how)
 """
@@ -125,7 +125,7 @@ def _robe_print(S, G, m, A, Bb):
     _cord(S, G)
 
 
-FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, arm=lambda S, G, sd, path, rr, m: (gun(S, G, sd), _lump(S, G, sd)))
+FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, arm=lambda *a: _robe_arm(*a))
 _FOOT = SK.foot
 
 
@@ -183,8 +183,8 @@ def _st(G, sd, name):
     o = 1. if (Sh - c) @ ax > 0 else -1.                                   # which side of the picture this arm is on
     at = lambda x, y: FL.body(G, [(x, y)])[0]                              # noqa: E731  x to the right of the picture
     if name in PUMP:
-        if name == 'tucked':                                               # across his chest and in at the neck of the robe: the hand itself is under the other armpit (the lump: `_lump`)
-            H = at(o * .016, .375)
+        if name == 'tucked':                                               # right across his chest, the hand up under the other armpit; the pumped arm lies over it (`_arms_in_order`). Sam, 31 Dec: "Shouldn't his hand be going under his armpit?" (inside the robe it stopped mid-chest)
+            H = at(-o * (FL._w(G, .37)[0] - .022), .372)
         elif name == 'belly':
             H = at(o * .035, .150)
         elif name == 'wingup':                                             # the elbow flung up and out, the fist staying by his ribs
@@ -248,20 +248,39 @@ def gun(S, G, sd):
     PO.point_hand(S, H, d, R, sk, up=np.array([0, 1.]))
 
 
-def _lump(S, G, sd):
-    """The hand gone in at the neck of the robe: from the slit to the other armpit it is a lump under the cloth, the four knuckles of it at the far end."""
-    if G.get('arm', {}).get(sd) != 'tucked' or G['side'] or G['view'] == 'back':
+_ARM = FL._arm
+
+
+def _arms_in_order(S, G, sd):
+    """The hand that is `tucked` goes under the other arm: that arm first, the tucked one over the body, then the first arm's own dots laid back over the hand with its edge inked there, so no line of the body crosses it."""
+    A = G.get('arm', {})
+    tuck = next((q for q in 'LR' if A.get(q) == 'tucked'), None)
+    if tuck is None or G['side'] or G['view'] == 'back':
+        return _ARM(S, G, sd)
+    if G.get('tuck_done'):
         return
-    k, col = G['k'], G['s']['top']
-    c, ax, _ = FL._on(G, .25)
-    o = 1. if (G['sh' + sd] - c) @ ax > 0 else -1.
-    q = lambda x, y: FL.body(G, [(-o * x, y - .022)])[0]                           # noqa: E731  x towards the other armpit
-    top = [(.004, .452), (.045, .440), (.085, .436), (.112, .432), (.134, .412), (.139, .385), (.130, .360), (.108, .345), (.080, .340), (.044, .336), (.004, .338)]
-    m = S.poly(_curve([q(*p) for p in top] + [q(.004, .338), q(-.004, .395), q(.004, .452)]))
-    S.shape(m, col, .9)
-    for x in (.088, .108):                                                  # between the fingers, through the cloth
-        S.line([q(x, .425), q(x + .010, .395), q(x + .004, .365)], .6, dk(col, .62), clip=m)
-    S.line([q(-.002, .470), q(.008, .395), q(.0, .325)], 1.1)                # the edge of the slit, over his wrist
+    G['tuck_done'] = True
+    wing = 'L' if tuck == 'R' else 'R'
+    _ARM(S, G, wing)
+    S.did('arm' + wing)
+    was = S.im.copy()
+    _ARM(S, G, tuck)
+    S.did('arm' + tuck)
+    T = np.where((S.im != was).any(2), 255, 0).astype(np.uint8)
+    M = S.disc(G['hand' + wing], B.hand_r(G['s']) * G['k'], G['sleeve'][wing].copy())
+    over = (M > 0) & (T > 0)
+    S.im[over] = was[over]
+    for e in S.edge(M):
+        S.stroke(e, 1, clip=T, closed=True)
+    S.did('arm' + wing)
+
+
+def _robe_arm(S, G, sd, path, rr, m):
+    G.setdefault('sleeve', {})[sd] = m.copy()
+    gun(S, G, sd)
+
+
+FL._arm = _arms_in_order
 
 
 def puff(F, who, times):

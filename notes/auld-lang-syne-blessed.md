@@ -2,7 +2,8 @@
 
 ## Where it stands: ROUND TWO (31 Dec, 16:25; this part wins over everything below)
 **Sam's note:** "use the cell from Blessed. Don't do a cut in the middle of the scene. After they both do finger guns, make Jesus do underarm farts and have Russel burst into hysterical laughter."
-**DONE, small clip:** `animations/parts/auld-blessed.mp4`, 540 x 960, 84 frames (7.0 s), 59.0 to 66.0 of the film. One unbroken shot, the camera easing in slowly. Finger guns both ways to 2.2 s; Jesus, deadpan, one hand in at the neck of his robe and under the other armpit, pumps that elbow; from 3.0 Brand notices, from 3.4 he is doubled over, eyes shut, slapping his knee, to the end; from 4.6 Jesus is pleased. Nobody sings.
+**DONE, small clip:** `animations/parts/auld-blessed.mp4`, 540 x 960, 84 frames (7.0 s), 59.0 to 66.0 of the film. One unbroken shot, the camera easing in slowly. Finger guns both ways to 2.2 s; Jesus, deadpan, one hand right across his chest and up under the other armpit, pumps that elbow; from 3.0 Brand notices, from 3.4 he is doubled over, eyes shut, slapping his knee, to the end; from 4.6 Jesus is pleased. Nobody sings.
+**Sam's note on the first full size (31 Dec, 16:35):** "Shouldn't his hand be going under his armpit?" It had gone inside the robe and stopped mid-chest, like a mitten. Now it is outside the robe, up in the armpit, and the pumped arm lies over it.
 **Pumps land at (clip seconds):** 3.0, 3.5, 4.0, 4.5, 5.08, 5.58, 6.08, 6.58. **Sounds:** one of `armpit fart 1` to `4` on each, in the plan's `sound:` lines; the clip carries them with the song.
 **Added:** three short lines of air under the elbow at each pump, so the joke reads with the sound off. To take them out: delete `extra` in source/auld_blessed.py. The window shows night, not Blessed's day.
 **Lost:** arm in arm and their singing (the brief has nobody sing). The old moonlit cell is still in the places file (`cell night`).
