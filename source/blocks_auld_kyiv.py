@@ -7,6 +7,7 @@ turned in, on any build. References: references/faces/zelensky/08 (his top), ref
                              the blue and yellow flag on both sleeves with a dark olive shield under it, the rank on a tab in the middle of the chest. RANK: major, colonel, brigadier, general
     pixel RANK, fleece ..... an olive fleece jacket, zipped, over the same trousers: flag and tab too
   dress(s, line) ........... puts it on a CAST entry (blocks_uniforms.dress_as calls it)
+  round_shoulders(F) ....... a line of people, arms round each other's shoulders: the two lines it needs are in source/auld_kyiv.py
 
 HOW  Tiles: one fixed sheet of colour squares (seeded) | cloth(S, m, base, X, Y, at) .. lays it on a mask through a lattice of points that bow round the body: only where the cloth's own colour shows, so a hand, a cup or a pen line in front
   is never painted over | _body, _limb .. the lattice of the trunk and of an arm or leg, along its own path, so the squares go with every bend.
@@ -301,3 +302,77 @@ def dress(s, line):
     f = 'fleece' in more
     at = dict(major=5, colonel=23, brigadier=41, general=67)[q[0]]
     return dict(s, wear='plain_jumper', kit='fleece' if f else 'field', top=FLEECE if f else SAND, legs=SAND, shoe=(122, 100, 72), uni=dict(kind='pixel', rank=q[0], fleece=f, at=at), hand=.82 if s.get('hand', 1) >= .8 else s.get('hand', .82))
+
+
+# ------------------------------------------------------------------------------------------------ arms round each other's shoulders
+def round_shoulders(F):
+    """A line of people facing us, arms round each other's shoulders (Sam, 31 Dec: "arms around each other"). F: the film (FROM_PLAN). In its plan `A hand L: on B` then means: his arm goes behind B's back and his hand comes to rest on
+    B's FAR shoulder (everywhere else `on B` is the near one, from the front). The arm is put behind B by its depth, so the kit's own clipping hides what B's body hides. Returns extra(t) for the film's file: those hands, on top of the
+    shoulders they hold, wherever the two of them are as they sway."""
+    was, P, deep = F.spot, __import__('blocks_people'), []
+
+    def spot(s, w, mk, sd, to, t, view):
+        if to[0] != 'on' or to[1] not in F.cast or view != 'front':
+            return was(s, w, mk, sd, to, t, view)
+        if deep:                                                    # asked only where the other's shoulders are: his own arms hang meanwhile (each waited for the other's for ever)
+            return F.named_at(w, mk, sd, 'hang', t, view)
+        cam, _ = F.level(s['view'])
+        x, d = F.seen(s['view'], mk['x'], mk['d'])
+        o = F.mark(to[1], t)
+        deep.append(1)
+        try:
+            f = F.frame(s, to[1], o, t, plain_=True)
+        finally:
+            deep.pop()
+        G = P.laid(to[1], f[0], f[1])
+        ox, od = F.seen(s['view'], o['x'], o['d'])
+        q = max((G['sh' + j] for j in 'LR'), key=lambda j: abs(ox + j[0] - x))
+        X, Y = cam.p(ox + q[0] * 1.02, od, o['up'] + q[1] + .045)
+        X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
+        k = cam.ppm(d, mk['up'])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, d - od - .16])
+    F.spot = spot
+
+    def extra(t):
+        s, st = F.shot(t), F.state(t)
+        out = []
+        for p in st['people']:
+            for sd in 'LR':
+                a, b, _ = F.now(F.K[p['who']]['hand ' + sd], t)
+                to = (b or a or {}).get('at')
+                if to and to[0] == 'on' and to[1] in F.cast:
+                    G = P.laid(p['who'], p['f'], p['view'])
+                    c = F.cast[p['who']]
+                    X, Y = p['X'] + G['hand' + sd][0] / p['m'], p['Y'] - G['hand' + sd][1] / p['m']
+                    r = B.hand_r(c) * G['k'] / p['m']
+                    skin = tuple(B.face_of(c).P['col']['skin'])
+                    cam = B_cam(st)
+                    near = min(q['d'] for q in st['people']) - .3
+                    out.append((near, lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: _hand(im, cam, X, Y, r, skin, m), (round(X, 2), round(Y, 2), p['who'], sd)))
+        return out
+    return extra
+
+
+def B_cam(st):
+    import body
+    return body.Cam(*st['cam']) if not hasattr(st['cam'], 'P') else st['cam']
+
+
+def _hand(img, cam, X, Y, r, skin, m):
+    """A circle hand laid on a shoulder: flat, one thin line, drawn four times too big and brought down."""
+    from PIL import Image, ImageDraw
+    import houseline
+    (x, y), k = cam.P(X, Y), cam.S(1.)
+    R, n = r * k, 4
+    w = max(1., houseline.nib(k / m))
+    a = int(np.ceil(R + 3))
+    x0, y0 = int(np.floor(x)) - a, int(np.floor(y)) - a
+    size = 2 * a + 1
+    big = Image.new('L', (size * n, size * n), 0)
+    c = ((x - x0) * n, (y - y0) * n)
+    disc = lambda q, v, im: ImageDraw.Draw(im).ellipse([c[0] - q * n, c[1] - q * n, c[0] + q * n, c[1] + q * n], fill=v)      # noqa: E731
+    disc(R + w / 2, 255, big)
+    img.paste(Image.new(img.mode, (size, size), tuple(FL.INK) + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), big.resize((size, size), Image.BOX))
+    big = Image.new('L', (size * n, size * n), 0)
+    disc(R - w / 2, 255, big)
+    img.paste(Image.new(img.mode, (size, size), skin + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), big.resize((size, size), Image.BOX))
