@@ -15,4 +15,4 @@
 - Farage's looks: `bewildered`, `wary`, `softening`, `merry`, `grinning` (references/faces/farage/trace.py).
 - A drawing takes about 8 at review size.
 - **`faults` says some hands fall short** (3 to 30 cm): all looked at. Where the ring is seen big (3.1 s) and in the last view they join on the page; the big numbers are the side villagers while the camera is inside the ring and they are out of the picture.
-- Choices of mine: the coat buttoned, a burgundy striped tie, no pint (his hands are held), the clock at midnight, a plain flag on the church, no lettering, six villagers, a pond. Photos: references/auld-binface.
+- Choices of mine: the coat buttoned, a burgundy striped tie, no pint (his hands are held), the clock at midnight, a plain flag on the church, no lettering, six villagers, a pond. A quiet far-off sound of fireworks under the song (`sound: fireworks`, Sam's own recording, no. 57): take that line out of the plan if it is not wanted. Photos: references/auld-binface.

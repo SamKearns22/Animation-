@@ -242,6 +242,11 @@ def creature(S, x, z, u, t, ex=None, act=None, sway=None, beats=(), shadow=True)
     if b_ >= 0:
         ex.update(say=2 if b_ < .30 else 6 if b_ < .86 else 1, jaw=.0 if b_ < .30 else 1., lids=1.05 if b_ < .30 else .35, brow=.9 if b_ < .30 else .3)
 
+    elif act['at_mouth'] > .3 and _said(ex) == 'rest':                      # food at his lips and no word to sing: the mouth opens for it and shuts on each bite
+        import blocks_speech as BS
+        c = 'E' if any(0 <= t - w < .10 for w, _ in act['bites']) else 'a'
+        ex.update(say=BS.CUT.index(c) + 1, jaw=BS.OPEN[c])
+
     def W(p, lean=1., soft=1.):
         """His own metres -> the sheet's: the breath swells his front, the wobble runs up him, the sway bends him over more the higher up."""
         p = np.atleast_2d(np.asarray(p, float))[:, :2].copy()

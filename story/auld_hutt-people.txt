@@ -23,7 +23,7 @@ skin: 244 208 188 | hair: bun, 150 74 44
 face: jaw_wide -
 eyes: 96 122 88 | lips: 188 104 92
 outfit: jumper 214 172 74
-flat: hutt gown cuff L
+flat: hutt gown cuff R
 
 # petra: Petra, 29, broad-shouldered, black hair (uniform)
 body: 1.75 m, build athletic, woman
@@ -46,3 +46,9 @@ flat: hutt gown cuff R
 head: house andrew
 body: 1.83 m, build heavy, man
 outfit: suit 34 36 46, shirt 238 236 230, tie 30 30 36, trousers 34 36 46, shoes 30 28 30
+
+# charles: King Charles, looking on at his brother and shaking his head (Sam, 31 Dec: "Have Charles looking on at Andy from across the stage and shaking his head in disappointment, just like Christmas Preach"): his clothes there, copied
+head: house charles
+body: 1.78 m, build older, man
+outfit: suit 66 70 80, shirt white, tie 206 192 198, trousers 66 70 80, shoes 62 40 32
+flat: smart 150 122 134, square, pin

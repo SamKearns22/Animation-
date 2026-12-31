@@ -60,11 +60,12 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 | whole film | - | "In terms of film subtitles, I would like them to match the Auld Lang Syne track." (31 Dec) | captions in time with the voice | choice: the joining tool (source/auld_lang_syne.py) took each scene's own caption, cut to the scene | no critique | done: one set of subtitles for the whole film, each word as it is sung, over the cuts; the track's saved word times were up to 1.5 s early (mouths too) and were put right by fitting the tune to the recording; every clip is being rendered again on them. New kind |
-| 2 | 1, the White House | - | "Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit." (31 Dec) | likeness: our own earlier character | the parts page's brief said trace from photos, and did not say put him beside our own earlier Trump | no critique | open: sent to the scene's chat |
-| 3 | 1, the White House | - | "Close up on the shot." (31 Dec) | framing | choice | no critique | open: sent to the scene's chat |
-| 4 | 1, the White House | - | "Epstein in the middle with his hands round them both." (31 Dec) | action | choice | no critique | open: sent to the scene's chat |
+| 2 | 1, the White House | - | "Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit." (31 Dec) | likeness: our own earlier character | the parts page's brief said trace from photos, and did not say put him beside our own earlier Trump | no critique | drawn, picture sent to Sam 14:54; clip rendering. New kind |
+| 3 | 1, the White House | - | "Close up on the shot." (31 Dec) | framing | choice | no critique | drawn, picture sent to Sam 14:54; clip rendering. New kind |
+| 4 | 1, the White House | - | "Epstein in the middle with his hands round them both." (31 Dec) | action | choice | no critique | drawn, picture sent to Sam 14:54; clip rendering. New kind |
 | 5 | 9, Trafalgar Square | - | "I want this scene based off the characters and crowd from Power Crime Action." (31 Dec, 14:32, said in that scene's own chat) | likeness: our own earlier film | the brief named the old film, but did not say put the new people beside it | no critique | open: that chat is matching its people and crowd to the old film |
 | 6 | 7, Andrew the Hutt | - | "Have Charles looking on at Andy from across the stage and shaking his head in disappointment, just like Christmas Preach" (31 Dec, said in that scene's own chat) | action | choice | no critique | open: that chat is drawing it |
+| 7 | 1, the White House | - | "Okay. Remove the peace prize. Just have Trump look lovingly at Epstein once during the song." (31 Dec, 14:55) | action | choice | no critique | open: sent to the scene's chat; the look falls on "my dear" |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 

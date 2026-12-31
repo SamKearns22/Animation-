@@ -38,7 +38,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
-    A shakes: at TIME | slight at TIME                no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'). It reads from the front, and side on with `turns: in`; from the side and behind the film says so
+    A shakes: at TIME | slight at TIME | big at TIME  no: the head goes side to side and settles (1.6 s; sized by itself; slight: a small 'no idea'; big: for a face under about 200 dots tall, whose plain shake a phone hardly shows). It reads from the front, and side on with `turns: in`; from the side and behind the film says so
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
@@ -699,11 +699,11 @@ class Film:
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t - .12, t1=t + .45)
             elif ch == 'shakes':
-                m = re.match(r'(slight\s+)?at\s+(.+)$', what)
+                m = re.match(r'((?:slight|big)\s+)?at\s+(.+)$', what)
                 if not m:
-                    raise Bad('`shakes: at TIME` or `shakes: slight at TIME`')
+                    raise Bad('`shakes: at TIME`, `shakes: slight at TIME` or `shakes: big at TIME`')
                 t = round(self.when(m.group(2), n, s) * FPS) / FPS                                # on a drawing, so that each swing's far end is drawn
-                k.update(t0=t, t1=t + SWINGS[-1][0], by=.55 if m.group(1) else 1.)
+                k.update(t0=t, t1=t + SWINGS[-1][0], by=dict(slight=.55, big=1.7).get((m.group(1) or '').strip(), 1.))
             elif ch == 'holds':
                 m = re.match(r'([LR]|both)\s+(\w+)((?:\s+\w+)*)$', what)
                 if not m and what != 'nothing':
