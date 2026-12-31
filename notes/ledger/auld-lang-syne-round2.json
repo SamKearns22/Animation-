@@ -7,79 +7,79 @@
    "chat": "6c7af8bf",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 4.04,
+   "cost": 4.34,
    "src": "estimate",
    "sid": "session_01GznaASUifJrhEmmkuGgCJH",
    "effort": "xhigh",
-   "steps": 189,
-   "hist_k": 193,
+   "steps": 205,
+   "hist_k": 221,
    "kinds": {
-    "tool search": 11.7,
+    "tool search": 11.4,
     "whole-file .py read": 0.5,
     "page.py": 0.9,
-    "renders": 3.7,
-    "pictures": 5.6,
+    "renders": 3.6,
+    "pictures": 5.9,
     "reading chat records": 3.4,
-    "reading notes": 2.3,
+    "reading notes": 2.1,
     "reading kit code": 0.1,
-    "small shell commands (listing, moving, copying)": 0.5,
-    "app tools (chats, files sent)": 9.4,
-    "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 38.5,
-    "start-up reading": 18.6,
-    "messages and reminders": 4.7
+    "small shell commands (listing, moving, copying)": 0.4,
+    "app tools (chats, files sent)": 10.0,
+    "tool lookups": 0.2,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 18.4,
+    "messages and reminders": 4.9
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 97,
+    "tool search": 106,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
-    "renders": 26,
-    "pictures": 27,
-    "other": 131
+    "renders": 27,
+    "pictures": 30,
+    "other": 149
    },
    "split": {
-    "usd": 14.7972,
-    "total": 14.7972,
+    "usd": 15.8886,
+    "total": 15.8886,
     "floor_k": 47,
     "blocks": {
      "carried history": 41.7,
-     "new writes": 24.2,
+     "new writes": 23.9,
      "start-up floor": 17.4,
-     "Claude's words": 16.7
+     "Claude's words": 17.0
     },
     "origins": {
-     "Claude's words": 36.1,
+     "Claude's words": 36.3,
      "start-up floor": 17.4,
-     "result: other": 17.3,
-     "result: tool search": 11.7,
+     "result: other": 17.4,
+     "result: tool search": 11.3,
      "result: pictures": 9.9,
-     "messages and reminders": 4.4,
-     "result: renders": 2.2,
-     "result: whole-file .py read": 0.9,
+     "messages and reminders": 4.6,
+     "result: renders": 2.1,
+     "result: whole-file .py read": 0.8,
      "result: page.py": 0.1
     },
     "named": {
      "start-up reading (rules, tools, first files)": 17.4,
-     "thinking": 12.5,
+     "thinking": 12.3,
      "looking at pictures": 9.9,
-     "reading notes": 9.0,
-     "commands": 8.3,
-     "app tools (chats, files sent)": 8.0,
-     "writing code": 6.5,
-     "helper and chat prompts": 5.4,
-     "reading chat records": 5.0,
-     "reading kit code": 4.1,
-     "renders": 2.7,
-     "messages to Sam": 2.4,
-     "background-job notices": 2.1,
-     "our hooks (start-up, checks after each step)": 1.9,
-     "small shell commands (listing, moving, copying)": 1.8,
-     "running checks and tools": 1.5,
+     "reading notes": 8.5,
+     "commands": 8.4,
+     "app tools (chats, files sent)": 8.3,
+     "writing code": 6.6,
+     "helper and chat prompts": 5.7,
+     "reading chat records": 5.1,
+     "reading kit code": 3.9,
+     "renders": 2.6,
+     "messages to Sam": 2.5,
+     "background-job notices": 2.2,
+     "our hooks (start-up, checks after each step)": 2.0,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "running checks and tools": 1.4,
      "writing notes": 0.9,
      "the app's notices and reminders": 0.4,
      "tool lookups": 0.2
@@ -122,7 +122,7 @@
       0.0596
      ]
     ],
-    "base_pct": 12.1
+    "base_pct": 12.3
    },
    "search": {
     "show": 0,
@@ -130,7 +130,7 @@
      "no show": 0
     },
     "other": {
-     "other": 58,
+     "other": 61,
      "film notes": 4,
      "shared:auld_lang_syne.py": 11,
      "shared:songs.py": 1,
@@ -142,10 +142,11 @@
      "shared:film_engine.py": 3,
      "shared:audiokit.py": 1,
      "shared:sounds.py": 3,
-     "shared:film_plan.py": 2,
+     "shared:film_plan.py": 5,
      "shared:auld_binface.py": 1,
-     "shared:auld_boats.py": 4,
-     "shared:auld_ending2.py": 1
+     "shared:auld_boats.py": 5,
+     "shared:auld_ending2.py": 1,
+     "shared:auld_trump.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -1022,10 +1023,91 @@
       "PROGRESS|frame |Error",
       "",
       28
+     ],
+     [
+      284,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; git fetch -q origin claude/auld-trump2; git worktree a",
+      "",
+      280
+     ],
+     [
+      285,
+      "other",
+      "shared:film_plan.py",
+      "/tmp/wb/source/film_plan.py /tmp/wt/source/film_plan.py",
+      "nosubs",
+      "",
+      807
+     ],
+     [
+      287,
+      "other",
+      "other",
+      "",
+      "sleep 12; tail -1 /tmp/boats_part.log | cut -c1-120; ls /root/.cache/filmcache/a",
+      "",
+      64
+     ],
+     [
+      292,
+      "other",
+      "shared:film_plan.py",
+      "/tmp/wt/source/film_plan.py",
+      "SUBS_IN_PICTURE'\\] =",
+      "",
+      103
+     ],
+     [
+      293,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py",
+      "cd /tmp/wt; mkdir -p /tmp/ts; timeout 100 python3 source/auld_trump.py stills /t",
+      "",
+      372
+     ],
+     [
+      297,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py",
+      "PROGRESS|done|paper|Error",
+      "",
+      359
+     ],
+     [
+      299,
+      "other",
+      "shared:auld_boats.py",
+      "source/auld_boats.py",
+      "pkill -f \"/tmp/wb.*auld_boats\" ; pkill -f \"source/auld_boats.py final out/full\";",
+      "",
+      91
+     ],
+     [
+      303,
+      "other",
+      "other",
+      "",
+      "PROGRESS|frame |paper|Error|picture cache",
+      "",
+      197
+     ],
+     [
+      304,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      42
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
   },
   {
    "date": "2026-12-31",
