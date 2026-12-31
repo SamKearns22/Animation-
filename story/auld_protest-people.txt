@@ -46,9 +46,9 @@ skin: 240 202 176 | hair: side, 92 66 48
 face: chin_long +, face_wide +
 outfit: jumper 36 80 88, trousers 72 58 50, shoes 60 46 40
 
-# leonard: balding, dark hair at the sides, glasses, beige jacket over a white shirt (invented)
+# leonard: short dark hair, glasses, beige jacket over a white shirt (invented)
 body: 1.70 m, build heavy, man
-skin: 240 202 176 | hair: receding, 86 72 64
+skin: 240 202 176 | hair: crop, 86 72 64
 face: aged ++, face_wide ++
 glasses: 60 50 46
 outfit: jumper 236 234 226, trousers 92 80 66, shoes 84 60 44
