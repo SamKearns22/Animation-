@@ -5,7 +5,7 @@
   1. `land` 0 to 2.0 s: twelve travellers sat in the boat; Danny, The Patriot and the seven men drop in from above, one after another, fists up, scowling; the boat dips under each of them; the travellers are frightened.
   2. `threat` to 3.33 s: closer. The Patriot from the left and Danny from the right, fists up; the father holds his boy.
   3. `hug` to 5.25 s: on the word "hand" they throw themselves on the father and the grey-haired man and hug them; the others' arms go round the rest; shock turns to smiles, one after another.
-  4. `joy` to 12 s: the whole boat, 21 people in three rows, arms round shoulders, singing and swaying to the beat, a slow push in.
+  4. `joy` to 12 s: the whole boat, 21 people in three rows, arms round shoulders, singing and swaying to the beat.
 - **Picture:** notes/auld-lang-syne-pics/boats-group.jpg (about 9.3 s, 1080 x 1920). **Small clip:** animations/parts/auld-boats.mp4.
 - **Views:** front on, but The Patriot and Danny side on while they land, threaten and hug.
 

@@ -277,28 +277,28 @@ dina hand L: on boy
 view: joy
 join: later
 people: patriot, tommo, gangbig, gangtall, ganground, gangshort, nick, gangfit, gangold, dina, boy, dinb, dinc, dind, dine, dinf, ding, dinh, dini, dinj, dink
-camera: view | view 1.2 times at 500 940 from 6.0 over 5.6
-dind: at -1.22 7.50, faces us
+camera: view
+dind: at -1.18 7.50, faces us
 patriot: at -0.70 7.66, faces us
-dina: at -0.18 7.50, faces us
-boy: at 0.34 7.40, faces us
-dinc: at 0.86 7.50, faces us
-tommo: at 1.38 7.66, faces us
-dinh: at 1.90 7.50, faces us
-nick: at -1.48 8.18, faces us
-dine: at -0.96 8.02, faces us
-gangshort: at -0.44 8.18, faces us
-dinb: at 0.08 8.02, faces us
-gangold: at 0.60 8.18, faces us
-dini: at 1.12 8.02, faces us
-dink: at 1.64 8.18, faces us
-gangtall: at -1.22 8.68, up .46, faces us
-dinj: at -0.70 8.52, up .46, faces us
+dina: at -0.22 7.50, faces us
+boy: at 0.26 7.40, faces us
+dinc: at 0.74 7.50, faces us
+tommo: at 1.22 7.66, faces us
+dinh: at 1.70 7.50, faces us
+nick: at -1.38 8.18, faces us
+dine: at -0.90 8.02, faces us
+gangshort: at -0.42 8.18, faces us
+dinb: at 0.06 8.02, faces us
+gangold: at 0.54 8.18, faces us
+dini: at 1.02 8.02, faces us
+dink: at 1.50 8.18, faces us
+gangtall: at -1.14 8.68, up .46, faces us
+dinj: at -0.66 8.52, up .46, faces us
 ganground: at -0.18 8.68, up .46, faces us
-dinf: at 0.34 8.52, up .46, faces us
-gangbig: at 0.86 8.68, up .46, faces us
-ding: at 1.38 8.52, up .46, faces us
-gangfit: at 1.90 8.68, up .46, faces us
+dinf: at 0.30 8.52, up .46, faces us
+gangbig: at 0.78 8.68, up .46, faces us
+ding: at 1.26 8.52, up .46, faces us
+gangfit: at 1.74 8.68, up .46, faces us
 patriot rides: the dinghy
 tommo rides: the dinghy
 gangbig rides: the dinghy
