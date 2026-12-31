@@ -1,13 +1,12 @@
-# Auld Lang Syne, the hutt part: a proof of him, the five women and their room on the film's own stretch of the song (shot 7: 47.48 to 53.84 of the film; notes/auld-lang-syne-beats.md).
+# Auld Lang Syne, the hutt scene as it goes in the film: 47.5000 to 53.8333 s of it, 76 frames, no Hook Text here (Sam's goes on the joined film) (shot 7; notes/auld-lang-syne-beats.md).
 # He sings (`line 1 andrew`: he is not in `people:`, the creature is laid in by blocks_auld_hutt.extra); the women do not: miserable, dejected, still.
 
-hook: Practice | y 880, tilt -7
 pace: 1
-song: auld-lang-syne | from 75.82, fade 0.4
+song: auld-lang-syne | from 75.8400
 
-line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.30, sung, off
+line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.33, sung, off
 
-## shot one (all of them): to 6.36
+## shot one (all of them): to 6.3333
 view: palace
 people: magda, oksana, irina, petra, zoya
 magda: at -1.42 5, faces us

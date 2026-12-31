@@ -26,6 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_musk')
+import blocks_auld_musk as _K         # noqa: E402
+extra = _K.round_her(FROM_PLAN)        # noqa: F821  Jensen's arm round the dancer: `huang hand R: on dancer` goes behind her, his hand on her far arm
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

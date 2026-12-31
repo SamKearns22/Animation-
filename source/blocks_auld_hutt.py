@@ -457,8 +457,8 @@ def _pizza(S, W, at, u, left=1., am=0., to=None):
 
 
 # ================================================================================================ the chains
-def chain(S, a, b, sag, link=.075, size=1.):
-    """A hanging chain from a to b (metres on the sheet): links alternately flat on and edge on."""
+def chain(S, a, b, sag, link=.075, size=1., only=None):
+    """A hanging chain from a to b (metres on the sheet): links alternately flat on and edge on. only: a function (x, y) -> which links are drawn."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     k = np.linspace(0, 1, 160)[:, None]
     p = a + (b - a) * k + np.array([0, -1.]) * sag * 4 * k * (1 - k)
@@ -470,6 +470,8 @@ def chain(S, a, b, sag, link=.075, size=1.):
     d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
     g = np.linspace(0, 2 * np.pi, 15)[:-1]
     for i, (c, e) in enumerate(zip(q, d)):
+        if only is not None and not only(*c):
+            continue
         w = (.027 if i % 2 == 0 else .012) * size
         o = np.array([-e[1], e[0]])
         E = lambda m_: c + np.outer(np.cos(g) * link * .66 * m_, e) + np.outer(np.sin(g) * w * m_, o)          # noqa: E731
@@ -595,28 +597,38 @@ def extra(F, t):
     who = [p for p in st['people'] if B.CAST.get(p['who'], {}).get('kit') == 'hutt_gown']
     if not who:
         return [(d, him, 'hutt', round(t, 3), sorted((k, str(v)) for k, v in ex.items()))]
-    near = max(p['d'] for p in who) + .06
+    near, front = max(p['d'] for p in who) + .06, min(p['d'] for p in who) - .06
 
-    def chains(img):
-        """In the plane just behind the row: his fist seen from the lens, brought to it."""
+    def chains(img, over=False):
+        """Behind the row, his fist seen from the lens, brought to it; over: each chain's last stretch once more, in front of the woman who wears it (below her chin, on her side of the gap), down to her cuff."""
         import blocks_people as P
         from PIL import Image
-        S, at = sheet(img, 540., 960., 200., (-2.8, 2.8, -4.9, 4.9))
+        e = fist[0] if fist else np.array([-.06, 1.07])
+        A = np.array([X + e[0] * ppm - 540., 960. - (Y - e[1] * ppm)]) / 200.
+        row, ends = sorted(who, key=lambda p: p['X']), []
+        for p in row:
+            G = P.laid(p['who'], p['f'], p['view'])
+            w = np.asarray(G['wr' + B.CAST[p['who']]['chained']], float)
+            ends.append((np.array([p['X'] + w[0] / p['m'] - 540., 960. - (p['Y'] - w[1] / p['m'])]) / 200., 1. / p['m'] / 200., (960. - p['Y'] + (G['shL'][1] + .02) / p['m']) / 200.))
+        q = np.array([A] + [E for E, _, _ in ends])
+        S, at = sheet(img, 540., 960., 200., (q[:, 0].min() - .25, q[:, 0].max() + .25, q[:, 1].min() - .45, q[:, 1].max() + .25))
         if S is None:
             return
         bare = S.im.copy()
-        e = fist[0] if fist else np.array([-.06, 1.07])
-        A = np.array([X + e[0] * ppm - 540., 960. - (Y - e[1] * ppm)]) / 200.
-        for i, p in enumerate(sorted(who, key=lambda p: p['X'])):
-            G = P.laid(p['who'], p['f'], p['view'])
-            w = np.asarray(G['wr' + B.CAST[p['who']]['chained']], float)
-            E = np.array([p['X'] + w[0] / p['m'] - 540., 960. - (p['Y'] - w[1] / p['m'])]) / 200.
-            m = 1. / p['m'] / 200.
-            chain(S, A, E, .16 + .05 * (i % 3) + .012 * math.sin(1.7 * t + i), .070 * m, m)
-        S.shape(S.disc(A, .138 * ppm / 200.), BF_SKIN, .95)                 # his fist closed round them, over their ends
+        xs = [(p['X'] - 540.) / 200. for p in row]
+        for i, (E, m, chin) in enumerate(ends):
+            only = None
+            if over:
+                lo = (xs[i - 1] + xs[i]) / 2 if i and xs[i] > A[0] else -9.
+                hi = (xs[i] + xs[i + 1]) / 2 if i + 1 < len(xs) and xs[i] < A[0] else 9.
+                only = lambda x, y, lo=lo, hi=hi, c=chin: lo < x < hi and y < c          # noqa: E731
+            chain(S, A, E, .16 + .05 * (i % 3) + .012 * math.sin(1.7 * t + i), .070 * m, m, only)
+        if not over:
+            S.shape(S.disc(A, .138 * ppm / 200.), BF_SKIN, .95)             # his fist closed round them, over their ends
         rustic.thing(S, bare, (0., 0.), 0.)
         img.paste(Image.fromarray(S.done()), at)
-    return [(d, him, 'hutt', round(t, 3), sorted((k, str(v)) for k, v in ex.items())), (near, chains, 'chains', round(t, 3))]
+    return [(d, him, 'hutt', round(t, 3), sorted((k, str(v)) for k, v in ex.items())), (near, chains, 'chains', round(t, 3)),
+            (front, lambda img: chains(img, True), 'chains over', round(t, 3))]
 
 
 if __name__ == '__main__':
