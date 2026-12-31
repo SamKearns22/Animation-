@@ -5,32 +5,22 @@
 colours: paving 150 154 166
 
 ## plan (the grounds of SpaceX, the way they look)
-village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 5, stars 60 (the night sky)
+village sky: x -1600 to 1600, z -5 to 400, depth 399 to 400, seed 5, stars 240 (the night sky)
 spacex grounds: x -60 to 60, z -0.05 to 0, depth -20 to 120, side 0, dark 0.34 (the grounds)
-drone show: x -25 to 25, z 10 to 50, depth 58 to 59 (the drones)
+drone show: x -25 to 25, z 10 to 50, depth 58 to 59, one 3.25, two 3.62, three 4.0, gold 3.95 (the drones)
 
-hologram projector: at -0.99 0, depth 4.75, beam .30 (the projector)
 
 ## view: drones (from behind the four of them: the yard, the factory, the booster, the whole sky)
 camera: up 1.60, horizon 1180, lens 1290, at 0 0, facing 0
-people: hologram 4.7, musk 4.7, huang 4.7, dancer 4.85
+people: musk 4.7, huang 4.7, dancer 4.85
 
 # place: spacex_yard
 colours: paving 150 154 166
 
 ## plan (the grounds of SpaceX, what is behind them)
-village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 2, stars 70 (the night sky)
+village sky: x -1600 to 1600, z -5 to 400, depth 399 to 400, seed 2, stars 280 (the night sky)
 spacex grounds: x -60 to 60, z -0.05 to 0, depth -20 to 120, side 1, dark 0.34 (the grounds)
-hologram projector: at 0.76 0, depth 3.55, beam .30 (the projector)
 
-## view: four (all four from the front, head to foot)
-camera: up 1.45, horizon 640, lens 1400, at 0.03 0, facing 0
-people: dancer 3.35, huang 3.5, musk 3.5, hologram 3.5
-
-## view: pair_jensen (Jensen and the dancer, from the thigh up)
-camera: up 1.50, horizon 740, lens 2450, at -0.50 0.4, facing 0
-people: dancer 2.95, huang 3.1
-
-## view: pair_musk (Musk and Cortana, from the thigh up)
-camera: up 1.50, horizon 736, lens 2520, at 0.56 0.4, facing 0
-people: musk 3.1, hologram 3.1
+## view: four (all four from the front, from the knee up; the little hologram stands on Musk's palm)
+camera: up 1.50, horizon 1050, lens 2275, at 0.09 0, facing 0
+people: dancer 3.35, huang 3.5, musk 3.45

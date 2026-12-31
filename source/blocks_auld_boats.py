@@ -84,9 +84,26 @@ def _helmet(S, G):
 INK_ = (30, 30, 36)
 
 
-def _kit(name, helmet, badge):
+def _cap(S, G):
+    """A plain knitted prayer cap: a low round crown sat on the hair above the brow, a band round its foot, a few stitched ribs."""
+    import blocks_poses as PO
+    from blocks_dd_b import _curve
+    at, F, c = PO.spots(G)['at'], B.face_of(G['s']), G['s']['shell']
+    y0, H = F.y0, F.y1 - F.y0
+    foot, top = y0 + .19 * H, y0 - 26
+    a = float(F.hw(np.arange(y0 + 30, 0., 5.)).max()) + 9
+    h = lambda q, closed=True: S.poly([at(x, y) for x, y in _curve(q, closed)]) if closed else [at(x, y) for x, y in _curve(q, closed)]      # noqa: E731
+    L, R = (-150, 84) if G['side'] else (-a, a)
+    m, w = (L + R) / 2, (R - L) / 2
+    S.shape(h([(L, foot), (L, foot), (L + .02 * w, foot - 34), (L + .16 * w, y0 + 4), (m - .5 * w, top + 5), (m, top), (m + .5 * w, top + 5), (R - .16 * w, y0 + 4), (R - .02 * w, foot - 34), (R, foot), (R, foot), (m + .5 * w, foot + 5), (m, foot + 7), (m - .5 * w, foot + 5)]), c, 1)
+    S.line(h([(L + 2, foot - 24), (m - .5 * w, foot - 18), (m, foot - 16), (m + .5 * w, foot - 18), (R - 2, foot - 24)], False), .8)
+    for q in (-.6, -.2, .2, .6):
+        S.line(h([(m + q * w, foot - 20), (m + q * w * .92, (foot + top) / 2 - 8), (m + q * w * .62, top + 14 + 14 * abs(q))], False), .6)
+
+
+def _kit(name, helmet, badge, cap=False):
     """The kit's own garment with the helmet laid over everything and the badge sewn on his left sleeve."""
-    key = f'{name}+gang{int(helmet)}{int(badge)}'
+    key = f'{name}+gang{int(helmet)}{int(badge)}{int(cap)}'
     if key not in FL.KIT:
         k = dict(FL.KIT[name])
         arm, over = k.get('arm'), k.get('over')
@@ -102,6 +119,8 @@ def _kit(name, helmet, badge):
                 over(S, G)
             if helmet and not G.get('sat', 0) > 1:
                 _helmet(S, G)
+            if cap and not G.get('sat', 0) > 1:
+                _cap(S, G)
         FL.KIT[key] = dict(k, arm=arms, over=overs)
     return key
 
@@ -113,7 +132,7 @@ def dress(s, line):
     what, opt = head.split()[1:] or ['coat'], {}
     for q in more:
         w, *v = q.split()
-        if w not in ('lifejacket', 'helmet', 'badge') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
+        if w not in ('lifejacket', 'helmet', 'badge', 'cap') or v and (len(v) != 3 or not all(re.fullmatch(r'\d+', x) for x in v)):
             raise ValueError(f'flat {line!r}: gang coat or gang hoodie, then lifejacket R G B, helmet R G B, badge')
         opt[w] = tuple(int(x) for x in v) or True
     if what not in (['coat'], ['hoodie']):
@@ -124,7 +143,9 @@ def dress(s, line):
         s = UN.dress_as(s, 'lifejacket %d %d %d, %s' % ((ORANGE if j is True else j) + (under,)))
     else:
         s = UN.dress_as(s, 'hoodie' if under == 'hoodie' else 'coat, hood')
-    h = opt.get('helmet')
+    h, cap = opt.get('helmet'), opt.get('cap')
+    if cap:                                                         # one of the travellers: bare-faced, a prayer cap
+        return dict(s, shell=(240, 236, 224) if cap is True else cap, kit=_kit(s['kit'], False, False, True))
     return dict(s, masked=True, shell=SHELL if h in (True, None) else h, kit=_kit(s['kit'], bool(h), bool(opt.get('badge'))))
 
 
@@ -171,6 +192,86 @@ def leaps(F, G):
             v = (t - b) / .42
             return (0., 0., -.17 * np.sin(np.pi * min(1., v) ** .7)) if v < 1 else None
         return None
+    _moved(F, off)
+
+
+def jumps(F, G, air=.6, rise=.38):
+    """G: {who: (takes off, from this far across his mark, and this far away, and this much higher)}: he is stood on the side of his own boat, crouches, springs, comes over the gap with his knees up and his feet apart, and his knees give as he
+    lands on his mark. He is drawn aboard the boat he lands in all the while (`rides`), so his feet lie over the side he springs from."""
+    leg = .80
+    ease = lambda u: float(np.clip(u, 0, 1)) ** 2 * (3 - 2 * float(np.clip(u, 0, 1)))      # noqa: E731
+
+    def at(w, t):                                                   # (how far along the leap 0..1, how bent his legs are in degrees, whether his feet are on something)
+        a, b = G[w][0], G[w][0] + air
+        if t < a:
+            return 0., 40 * ease((t - a + .30) / .22), True
+        if t < b:
+            u = (t - a) / air
+            return u, 18 + 30 * np.sin(np.pi * u), False
+        return 1., 38 * np.sin(np.pi * min(1., (t - b + .06) / .46) ** .8), True
+
+    def off(w, t):
+        if w not in G or F.shot(t) is not F.D['shots'][0]:
+            return None
+        u, bend, foot = at(w, t)
+        _, dx, dd, up = G[w]
+        z = up * (1 - u) + 4 * rise * u * (1 - u)
+        return dx * (1 - u), dd * (1 - u), z - (leg * (1 - np.cos(np.radians(bend))) if foot else 0.)
+    _moved(F, off)
+    was = F.frame
+
+    def frame(s, w, mk, t, plain_=False):
+        f, *q = was(s, w, mk, t, plain_)
+        if w in G and s is F.D['shots'][0]:
+            e = at(w, t)[1]
+            f['R'] = np.array(f['R'])
+            for sd in 'LR':
+                for m, k in (('thigh', .85), ('shin', -.95), ('foot', .1)):
+                    f['R'][B.B[m + sd]] = B.Rz(B.SG[sd] * e * k) @ f['R'][B.B[m + sd]]
+        return (f, *q)
+    F.frame = frame
+
+
+def held(F, arms=(), hands=()):
+    """What a hug needs that no single drawing has: arms: (who, side, over, shot, from): who's arm is laid over the person he holds, who stands nearer to us than he does. hands: (whose, on whom, metres to the side of his middle, height over his
+    feet, shot, from, over): a hand come round from behind, seen on the far edge of the one he holds (the arm itself is behind him: `arms: L behind`)."""
+    import blocks_auld_kyiv as KY
+    drawn, st_, now = F.draw_one, F.state, {}
+
+    def state(t):
+        st = st_(t)
+        now.update(t=t, shot=F.shot(t)['name'], them={p['who']: p for p in st['people']})
+        return st
+
+    def draw_one(img, cam, p, shadow=True, only=None):
+        G = drawn(img, cam, p, shadow, only)
+        if only:
+            return G
+        for who, sd, over, shot, t0 in arms:
+            if p['who'] == over and who in now['them'] and now['shot'] == shot and now['t'] >= t0:
+                drawn(img, cam, now['them'][who], False, ('arm' + sd,))
+        for who, on, dx, z, shot, t0, over in hands:
+            if p['who'] == on and who in now['them'] and now['shot'] == shot and now['t'] >= t0:
+                c, sh = F.cast[who], (G['shL'] + G['shR']) / 2
+                u = min(1., (now['t'] - t0) / over)
+                k = G['k'] / p['m']                                 # page dots a metre
+                X, Y = p['X'] + sh[0] / p['m'] + dx * k * (.55 + .45 * u), p['Y'] - sh[1] / p['m'] - z * k
+                KY._hand(img, cam, X, Y, B.hand_r(c) * now['r'](who), tuple(B.face_of(c).P['col']['skin']), p['m'])
+        return G
+    import blocks_people as P
+    now['r'] = lambda w: P.laid(w, now['them'][w]['f'], now['them'][w]['view'])['k'] / now['them'][w]['m']
+    F.state, F.draw_one = state, draw_one
+
+
+def starts(F, G):
+    """G: {who: [(at, how far, how long)]}: a sudden jerk of the whole body to the side, and back slower: a lunge that stops short, a flinch."""
+    def off(w, t):
+        x = 0.
+        for a, dx, n in G.get(w, ()):
+            u = (t - a) / n
+            if 0 < u < 1:
+                x += dx * (np.sin(np.pi / 2 * u / .22) if u < .22 else np.cos(np.pi / 2 * (u - .22) / .78) ** 2)
+        return (x, 0., 0.) if x else None
     _moved(F, off)
 
 
@@ -247,6 +348,18 @@ def round_shoulders(F):
         k = cam.ppm(d, mk['up'])
         return np.array([(X - X0) / k, (Y0 - Y) / k, min(-.02, d - od - .20)])
     F.spot = spot
+    frame = F.frame
+
+    def straight(s, w, mk, t, plain_=False):                         # (Kyiv's) an arm round somebody goes straight out behind him, the elbow back, away from us
+        f, view, *q = frame(s, w, mk, t, plain_)
+        if not plain_ and not deep and view == 'front':
+            for sd in 'LR':
+                a, b, _ = F.now(F.K[w]['hand ' + sd], t)
+                to = (b or a or {}).get('at')
+                if to and to[0] == 'on' and to[1] in F.cast:
+                    B.reach(f, w, 'arm' + sd, B.joints(w, f)['wr' + sd], pole=np.array([0, .25, -1.]))
+        return (f, view, *q)
+    F.frame = straight
 
     def extra(t):
         s, st = F.shot(t), F.state(t)

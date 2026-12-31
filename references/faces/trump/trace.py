@@ -36,7 +36,7 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=119, jaw_drop=27, rest=dict(l
     mouth=dict(ot=[(-38, 118), (-24, 114), (-10, 111), (0, 113), (10, 111), (24, 114), (38, 118)], it=[(-38, 118), (-18, 117), (0, 117), (18, 117), (38, 118)], ib=[(-38, 118), (-18, 117), (0, 117), (18, 117), (38, 118)], ob=[(-38, 118), (-22, 128), (0, 131), (22, 128), (38, 118)], w=2.6, teeth=9, corner=[]),
     looks=dict(                                                  # singing and pleased with himself: joyful's smile, but the brows stay down on his eyes in Midterminal's V (joyful lifts them up under his fringe, and they were gone)
         glad=dict(smile=1.2, lids=1.08, squint=.12, browR=-.1, browL=-.1, frown=.55),
-        loving=dict(smile=1.3, lids=1.45, squint=.10, browR=.1, browL=.1, worry=.45),      # the one fond look at the ghost (Sam, 31 Dec: "look lovingly at Epstein once during the song"); worry under .5, or he frowns on a sung word
+        loving=dict(smile=1.3, lids=1.6, squint=.05, browR=.1, browL=.1, worry=.45),      # the one fond look at the ghost (Sam, 31 Dec: "look lovingly at Epstein once during the song"); worry under .5, or he frowns on a sung word
         **{'glad big': dict(smile=1.3, lids=1.16, squint=.10, browR=.1, browL=.1, frown=.45)}),
     clothes=suit(shirt=(240, 238, 234), tie=(186, 34, 42), jacket_dark=(29, 37, 67), top=222, w=80),
     shades=[dict(c=(236, 177, 136), p=q) for q in (_disc(52, 0, 32, 20), _disc(-52, 0, 32, 20))])      # the pale discs round his eyes

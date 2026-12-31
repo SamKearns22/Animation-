@@ -1,13 +1,7 @@
-# Auld Lang Syne, the part "boats": The Patriot, his boss Danny Tommo, his seven men (The Patriots 5), and the twelve from the small boat (The Patriots 2, built again).
+# Auld Lang Syne, the part "boats": The Patriot, his seven men (The Patriots 5), and the twelve from the small boat (The Patriots 2, built again).
 
 # patriot: The Patriot
 head: house patriot
-
-# tommo: Danny Tommo, the gang's boss (his own traced head, references/faces/tommo; the black zipped rain jacket of his photos) (uniform)
-head: house tommo
-body: 1.80 m, build athletic, man
-outfit: jumper 46 47 56, trousers 62 66 82, shoes 44 40 40
-flat: coat, hood
 
 # The Patriot's seven men (invented, nobody real): near-black, each a slightly different black, each a build of his own; balaclavas as The Patriot's, two in helmets, four in life jackets.
 
@@ -55,12 +49,12 @@ flat: gang coat, helmet 66 74 66, badge
 
 # The twelve in the dinghy (all invented; never the joke: cold, wet, worn out, each somebody). Nine wear life jackets.
 
-# dina: a man, thirties, Iraqi; holds the boy close (invented)
+# dina: a Muslim man, thirties, Iraqi, played straight: a short boxed beard, a plain white knitted prayer cap (invented; the scene is his and The Patriot's)
 body: 1.77 m, build average, man
 skin: 206 160 122 | hair: short, 34 28 26 | beard: boxed 34 28 26
 eyes: 52 38 30
-outfit: jumper 62 74 96, trousers 58 54 52, shoes 60 54 50
-flat: lifejacket 238 104 38, hood
+outfit: jumper 62 84 116, trousers 58 54 52, shoes 60 54 50
+flat: gang coat, lifejacket 238 104 38, cap 240 236 224
 
 # boy: his son, eleven (invented)
 body: 1.44 m

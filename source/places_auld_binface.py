@@ -73,6 +73,10 @@ def cottage(Y, x0, d, w, wall, roof, seed, thatch=True, eave=2.5, ridge=5.0, dee
     """One cottage, its front square to us at depth d: the end wall we can see, the front, the roof's near slope, chimneys, windows (lit: which), a door."""
     r = random.Random(seed)
     x1, mid = x0 + w, d + deep / 2
+    o = .38 if thatch else .22                                                                     # the eaves hang out over the wall
+    if Y.cz > ridge and (Y.cz - ridge) / max(.1, mid - Y.cd) > (ridge - eave) / (deep / 2 + o):    # looked down on from high: the roof's far slope
+        far = d + deep + o
+        Y.poly([(x0 - o, eave, far), (x1 + o, eave, far), (x1 + o, ridge + .1, mid), (x0 - o, ridge + .1, mid)], dk(roof, .8), INK, DT)
     for x, seen in ((x0, Y.cx < x0), (x1, Y.cx > x1)):                                            # the end that looks our way
         if seen:
             Y.poly([(x, 0, d), (x, 0, d + deep), (x, eave, d + deep), (x, ridge, mid), (x, eave, d)], dk(wall, .82))
@@ -95,7 +99,6 @@ def cottage(Y, x0, d, w, wall, roof, seed, thatch=True, eave=2.5, ridge=5.0, dee
     Y.flat(d, box(dx - .55, dx + .55, 0, 2.12), (232, 228, 214))
     Y.flat(d, box(dx - .45, dx + .45, 0, 2.02), r.choice(((62, 92, 82), (130, 52, 48), (58, 74, 112))))
     Y.flat(d, box(dx - .22, dx + .22, 1.42, 1.78), LIT2, INK, .7, day=False)
-    o = .38 if thatch else .22                                                                     # the eaves hang out over the wall
     lo, hi = d - o, mid
     X = np.linspace(x0 - o, x1 + o, 25)
     if thatch:                                                                                    # combed straw: a soft lower edge lifted over the upstairs windows
@@ -267,11 +270,18 @@ def village_green(p, img, cam, a, t):
     phone_box(Y, -3.95, 12.2)
     lamp_post(Y, 4.0, 12.2)
     G([(4.0 + 1.55 * math.cos(q) * (1 + .05 * math.sin(3 * q)), 11.6 + .95 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 40)], mix(GRASS, (236, 206, 130), .34))      # the pool of its light: one flat hard-edged shape
-    G([(0.05 + 3.1 * math.cos(q) * (1 + .03 * math.sin(3 * q + 1)), 4.45 + 2.5 * math.sin(q) * (1 + .03 * math.sin(2 * q))) for q in np.linspace(0, 2 * math.pi, 60)], mix(GRASS, (236, 214, 150), .10))      # the grass trodden pale under the ring
+    G([(0.05 + 3.1 * math.cos(q) * (1 + .03 * math.sin(3 * q + 1)), 4.45 + 2.5 * math.sin(q) * (1 + .03 * math.sin(2 * q))) for q in np.linspace(0, 2 * math.pi, 60)], mix(GRASS, (236, 214, 150), .34 if Y.cz > 8 else .10))      # the grass trodden pale under the ring
     if Y.cd < 0:                                                                                     # the near side, behind us once we are down: a lane, two more cottages, trees, a pond
         G([(-60, -6.2), (60, -6.2), (60, -9.4), (-60, -9.4)], LANE, INK)
         G([(-6.6 + 2.6 * math.cos(q) * (1 + .06 * math.sin(3 * q)), -1.6 + 1.9 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 50)], (88, 108, 150), INK)
         wall_(Y, 7.0, 16., -4.6, .7), wall_(Y, -19, -10.4, -4.6, .7)
+        if Y.cz > 8:                                                                                 # from above: the cottages down both sides of the green
+            G([(-13.4, -6.2), (-11.6, -6.2), (-11.6, 14.4), (-13.4, 14.4)], LANE, INK)
+            G([(11.6, -6.2), (13.4, -6.2), (13.4, 14.4), (11.6, 14.4)], LANE, INK)
+            cottage(Y, 14.6, 10.4, 7.2, (240, 232, 210), (164, 142, 102), 31, door=.4)
+            cottage(Y, -21.9, 9.6, 7.4, (222, 200, 172), (112, 110, 120), 32, thatch=False, eave=4.6, ridge=7.0, door=.6)
+            cottage(Y, 15.0, 1.2, 7.4, (208, 186, 164), (120, 104, 98), 33, thatch=False, eave=4.6, ridge=7.0, door=.5, lit=(0, 1, 1))
+            cottage(Y, -22.2, .4, 7.8, (240, 236, 224), (156, 134, 98), 34, beams=True, door=.62)
         tree(Y, 9.6, -3.4, 7.5, 12), tree(Y, -13., -2.4, 7.0, 15)
         cottage(Y, 8.2, -15.5, 7.6, (238, 232, 216), (168, 146, 106), 8, door=.62, lit=(1, 1, 0))
         cottage(Y, -16.4, -15.5, 7.8, (228, 206, 176), (156, 136, 100), 11, door=.4, lit=(0, 1, 1), beams=True)
