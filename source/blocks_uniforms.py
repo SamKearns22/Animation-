@@ -847,6 +847,8 @@ def dress_as(s, line):
         return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
+    if kind in ('trident', 'pixel'):                                                            # Zelensky's top, the Ukrainian field uniform (Auld Lang Syne)
+        return __import__('blocks_auld_kyiv').dress(s, line)
     if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
         return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]

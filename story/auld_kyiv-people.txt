@@ -1,0 +1,35 @@
+# Auld Lang Syne, the part "kyiv": the people in the command bunker. Every person here becomes one of the house's flat 2D people (source/blocks_people.py). Clothes: source/blocks_auld_kyiv.py.
+
+# zelensky: Volodymyr Zelensky (his own traced head, references/faces/zelensky; his black top with the small trident)
+head: house zelensky
+body: 1.70 m, build average, man
+flat: trident
+
+# general: The general, sixty, heavy, grey moustache (invented, nobody real)
+body: 1.80 m, build stocky, man
+skin: 226 172 146 | hair: slick, 172 170 166
+face: jaw_wide +, aged 2
+beard: moustache 138 134 130 | brows: 124 120 116
+eyes: 96 110 122
+flat: pixel general
+
+# colonel: The colonel, forty-eight, a tall woman, dark hair with grey pulled back in a bun (invented, nobody real)
+body: 1.75 m, build athletic, woman
+skin: 232 184 160 | hair: bun, 88 70 62
+face: chin_long +, aged 1
+eyes: 84 98 84
+flat: pixel colonel, fleece
+
+# brigadier: The brigadier, fifty-two, shaved head, short grey beard, glasses (invented, nobody real)
+body: 1.86 m, build athletic, man
+skin: 218 164 136 | hair: bald, 120 114 110
+face: face_long +, aged 2
+beard: short 128 122 118 | brows: 98 88 82 | glasses: 44 44 48
+flat: pixel brigadier
+
+# major: The major, thirty-six, fair hair, clean shaven, tired (invented, nobody real)
+body: 1.78 m, build average, man
+skin: 234 186 162 | hair: side, 158 124 84
+face: face_wide -, aged 1
+eyes: 92 120 140
+flat: pixel major
