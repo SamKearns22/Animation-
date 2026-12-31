@@ -31,6 +31,8 @@ film_plan.film(globals(), 'auld_hutt')
 def extra(t):
     """Andrew the Hutt on his platform, and the chains to the five women's cuffs."""
     import blocks_auld_hutt
+    # by the track's words (For 1.40, auld 2.10, lang 3.50, syne 4.92, my 5.94): he is munching at the cut, belches before he sings, and stuffs in the next bite on the closed end of "auld"
+    blocks_auld_hutt.ACTS[0] = dict(stuff=[-.35, 2.45], belch=[.52])
     return blocks_auld_hutt.extra(FROM_PLAN, t)          # noqa: F821
 
 if __name__ == '__main__':

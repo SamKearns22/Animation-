@@ -1,6 +1,6 @@
 {
  "kind": "checked",
- "film": "auld_hutt",
+ "film": "__main__",
  "times": [
   0.0,
   0.25,
@@ -36,5 +36,5 @@
   "SEEN: RAN on 26 frames of 26",
   "OWN: RAN on 26 frames of 26"
  ],
- "sha1": "f3d31b32f416765535ad9195ab74dbb259ba0311"
+ "sha1": "c1c60680bb6ca5f637bab4647293981a7742167b"
 }
