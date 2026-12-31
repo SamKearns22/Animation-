@@ -32,6 +32,18 @@ Sam, 31 Dec: "Usage will soon run out here and I'll need to use my other account
 - **binface:** saved at 13:55 only, unless its branch is newer when you read this (fetch it first). That holds Farage's coat, Count Binface, the Middle Eastern man (Yusuf), six villagers and the village at midnight. Later work may be missing: stills for the whole scene, and `source/fireworks.py`, which the protest scene needs too. If it isn't there, binface builds the fireworks FIRST and pushes them, before anything else.
 - `source/places_parts.py` and `references/props.txt` had lines from several scenes and were joined keeping every line; they load without error.
 
+## The chats on this account (opened 31 Dec, 14:12, all on Opus, Extra; do not open a second of any)
+Main: session_01J1JB7WyADyjwBNcf6zC67y ("Auld Lang Syne New Year film handover"): every "done" message goes there.
+- binface: session_01J1JB7YF8h5Md1vBLBUoeiL (pushes source/fireworks.py first)
+- moscow: session_01J1JB7YWDHt2XtYASw3yLCY
+- musk: session_01J1JB7VR1B1Cc67AE8xaHrG
+- protest: session_01J1JB7a3gf3yhkk8rDpzomk
+- boats: session_01J1JB7XQsnqzxZxC9RfweRq
+- kyiv: session_01J1JB7WSZU1H5smG3nu148Q
+- trump: session_01J1JB7VkesksAcK6XHQwEY8
+- hutt: session_01J1JB7VM1Zw9EdoF4K4nG9m
+- blessed: session_01J1JB7ZGkSc82QXDfepgLv2 (already running here since 13:49)
+
 ## 1. Open the scene chats (create_session, Opus, effort xhigh, `source_url` this repository, `source_revision` the main line, `outcome_branch` the scene's branch)
 - First merge into the main line any scene branch that is ahead of it. Then look at each PART page: a scene whose clip is already at `animations/parts/auld-PART.mp4` needs no chat.
 - **On the first account only eight chats could start at once, main chat included in the crowd: the ninth was refused.** If one is refused, leave it (don't make a second); message it when another ends. Don't open "blessed" if Sam says that chat is already running.
