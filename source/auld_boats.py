@@ -28,16 +28,20 @@ import film_plan                 # noqa: E402
 film_plan.film(globals(), 'auld_boats')
 import blocks_auld_boats as AB    # noqa: E402
 
-JUMP = dict(patriot=(.75, -.14, 2.12, .50), gangbig=(1.2, -.28, 1.38, .50), gangfit=(1.5, .04, 1.38, .50))      # s he springs; how far across, away and up from his mark he stood: on the side of their own rib
+JUMP = dict(patriot=(.42, -.10, 2.27, .50), gangbig=(.80, -.20, 1.38, .50), gangfit=(1.05, -.14, 1.33, .50))      # s he springs; how far across, away and up from his mark he stood: on the side of their own rib
 AB.sat_sway(FROM_PLAN)            # noqa: F821  whoever is sat sways from the seat up, with everybody else
 AB.jumps(FROM_PLAN, JUMP)         # noqa: F821  across from the rib
-AB.starts(FROM_PLAN, dict(patriot=[(3.5, .07, .6), (4.75, .09, .7)], dina=[(3.54, .035, .8), (4.79, .045, .9)]))      # noqa: F821  he goes for him, stops short; the man flinches
-AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.72, -.11)})      # noqa: F821  into the hug
+AB.starts(FROM_PLAN, dict(patriot=[(3.35, .08, .6, 0.), (4.70, .13, .8, -.03)],      # noqa: F821  he goes for him, stops short; the man flinches and ducks; hugged, he is lifted off his feet
+                          dina=[(3.39, .05, .8, -.03), (4.73, .07, 1.2, -.09), (8.67, .06, .7, 0.), (9.0, 0., 1.0, .10)]))
+AB.rocks(FROM_PLAN, [(('patriot', 'dina'), 9.7, 11.33, .045)])      # noqa: F821  rocking in the hug
+AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.70, -.20)})      # noqa: F821  into the hug
+AB.lunges(FROM_PLAN, {'patriot': (11.3333, 11.80, .14)})      # noqa: F821  and round to his side
 AB.no_shadows(FROM_PLAN)          # noqa: F821
-AB.rock(FROM_PLAN, {w: q[0] + .6 for w, q in JUMP.items()})      # noqa: F821  she dips under each of them
+AB.rock(FROM_PLAN, {w: q[0] + .6 for w, q in JUMP.items()}, .075)      # noqa: F821  she dips under each of them
 extra = AB.round_shoulders(FROM_PLAN)      # noqa: F821  `A hand L: on B`: his arm round B's shoulders
 AB.held(FROM_PLAN, arms=[('dina', 'L', 'patriot', 'hug', 9.70)],      # noqa: F821  his arm comes round The Patriot's back
-        hands=[('patriot', 'dina', .19, -.03, 'hug', 8.72, .2), ('dina', 'patriot', -.09, -.15, 'hug', 9.75, .3), ('dina', 'patriot', -.20, -.03, 'joy', 0, .01)])
+        hands=[('patriot', 'dina', .19, -.03, 'hug', 8.70, .2), ('dina', 'patriot', -.09, -.15, 'hug', 9.75, .3), ('dina', 'patriot', -.20, -.03, 'joy', 0, .01),
+               ('gangbig', 'dinc', .19, -.03, 'joy', 0, .01), ('dinc', 'gangbig', -.09, -.15, 'joy', 0, .01), ('gangfit', 'dind', -.18, -.03, 'joy', 0, .01), ('dind', 'gangfit', .09, -.15, 'joy', 0, .01)])
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

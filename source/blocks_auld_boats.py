@@ -211,7 +211,7 @@ def jumps(F, G, air=.6, rise=.38):
         return 1., 38 * np.sin(np.pi * min(1., (t - b + .06) / .46) ** .8), True
 
     def off(w, t):
-        if w not in G or F.shot(t) is not F.D['shots'][0]:
+        if w not in G or F.shot(t)['name'] != F.D['shots'][0]['name']:
             return None
         u, bend, foot = at(w, t)
         _, dx, dd, up = G[w]
@@ -222,7 +222,7 @@ def jumps(F, G, air=.6, rise=.38):
 
     def frame(s, w, mk, t, plain_=False):
         f, *q = was(s, w, mk, t, plain_)
-        if w in G and s is F.D['shots'][0]:
+        if w in G and s['name'] == F.D['shots'][0]['name']:
             e = at(w, t)[1]
             f['R'] = np.array(f['R'])
             for sd in 'LR':
@@ -264,13 +264,22 @@ def held(F, arms=(), hands=()):
 
 
 def starts(F, G):
-    """G: {who: [(at, how far, how long)]}: a sudden jerk of the whole body to the side, and back slower: a lunge that stops short, a flinch."""
+    """G: {who: [(at, how far across, how long, how far up)]}: a sudden jerk of the whole body, and back slower: a lunge that stops short, a flinch, a duck (up under 0), a lift off the feet."""
     def off(w, t):
-        x = 0.
-        for a, dx, n in G.get(w, ()):
+        x = z = 0.
+        for a, dx, n, dz in G.get(w, ()):
             u = (t - a) / n
             if 0 < u < 1:
-                x += dx * (np.sin(np.pi / 2 * u / .22) if u < .22 else np.cos(np.pi / 2 * (u - .22) / .78) ** 2)
+                k = np.sin(np.pi / 2 * u / .22) if u < .22 else np.cos(np.pi / 2 * (u - .22) / .78) ** 2
+                x, z = x + dx * k, z + dz * k
+        return (x, 0., z) if x or z else None
+    _moved(F, off)
+
+
+def rocks(F, G):
+    """G: [(names, from, to, metres)]: they rock from side to side together, as one, two beats each way (a hug)."""
+    def off(w, t):
+        x = sum(by * F.song.sway(t) * min(1., (t - a) / .4, (b - t) / .3) for names, a, b, by in G if w in names and a < t < b)
         return (x, 0., 0.) if x else None
     _moved(F, off)
 
