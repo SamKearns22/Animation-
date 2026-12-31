@@ -1,10 +1,15 @@
 # Auld Lang Syne, the part "kyiv": Zelensky, four invented officers, their bunker
 
-## Where it stands (31 Dec, stopped by the main chat: this account's allowance was running out)
-- **Done, on the main line:** Zelensky's traced head (references/faces/zelensky, 9 photos with sources), his black trident top and the pixel uniform (`source/blocks_auld_kyiv.py`; words `flat: trident`, `flat: pixel major|colonel|brigadier|general[, fleece]`), the five people (`story/auld_kyiv-people.txt`), the bunker and its two cameras (`source/places_auld_kyiv.py`, `story/auld_kyiv-places.txt`), the 5.5833 s sung plan (`story/auld_kyiv-plan.txt`: wide to 2.8533, then closer; both cut on a beat). They sing `joyful big` and it reads. Stills: `notes/auld-lang-syne-pics/kyiv-group.jpg`, `kyiv-close.jpg` (both BEFORE the arms fix below).
-- **Half done:** arms round each other's shoulders, `round_shoulders(F)` at the foot of `source/blocks_auld_kyiv.py`, used in `source/auld_kyiv.py`. Hands land on the far shoulders, but Zelensky's, the general's and the colonel's arms pass IN FRONT of the neighbours' chests; every arm must go behind every body. Idea, not tried: in `extra(t)`, before the hands, draw all five again far to near without those arms (`blocks_people.draw(..., only=('body','legs','head', the free arm))`), with the depth buffer `sets.ZBUF[0]` set to None while doing it, or the near arms stay on top. The plan check also says each hand is 3 to 4 cm short: stand them about 4 cm nearer.
-- **Next:** that fix; the wood on the paper map that runs over the map's bottom edge (`bunker_table`, blob at .29 -.50: make it smaller); `film_plan.py faults auld_kyiv`; the small clip to `animations/parts/auld-kyiv.mp4`, watched moving; catalogue rows; a "For the film" part here; then the one message to the main chat. Not checked: the sway in motion, the shadows, seconds a drawing.
-- **Traps:** `on B` in this film means B's FAR shoulder (only here). In a trace, `shades` with `over` that lie wholly left of the middle crash the side view of a beard, so his grey hairs are `lines`. Never add words or real places to the maps. Front views only (Sam, 14:00).
+## Where it stands (31 Dec, finished in the second account's chat)
+- **Done, on the main line:** the picture `notes/auld-lang-syne-pics/kyiv-group.jpg`; the clip `animations/parts/auld-kyiv.mp4`, 67 pictures, 5.5833 s; Zelensky's traced head, his black trident top, the pixel uniform, four invented officers, the bunker.
+- **The arms** (`round_shoulders` in `source/blocks_auld_kyiv.py`): each body is drawn once more without the arms that reach behind a neighbour, and laid over them all; the arms show only in the gaps and over the shoulders behind the necks; the hands go on last. A hand is checked against the shoulder it lies on as both sway (12 cm).
+- **The closer shot** (from 2.8533 s, on a beat) is on Zelensky, the general and the colonel, from the waist up; the brigadier stands .05 m further out in it, so that no slice of his face shows at the edge.
+
+## For the film
+- `story/auld_kyiv-plan.txt` is the whole shot, `source/auld_kyiv.py` makes it. People: `story/auld_kyiv-people.txt`; place: `story/auld_kyiv-places.txt`, views `bunker` and `bunker_close`.
+- They can: sing together, sway, hold each other. Front only (Sam, 14:00). Not drawn for this: backs, sides, sitting.
+- Seconds a picture: small about 10; full size about 25 to 50 (each person is drawn three times for the arms).
+- **Traps:** `on B` here means B's FAR shoulder. Check with `python3 source/auld_kyiv.py stills ...` (it prints what cannot be drawn): `film_plan.py faults auld_kyiv` goes round in circles, because two people hold each other and it does not load this film's own file. In a trace, `shades` with `over` that lie wholly left of the middle crash the side view of a beard, so his grey hairs are `lines`. Never add words or real places to the maps.
 
 ## Choices made without asking
 - The black top with the small trident (his, March 2025), not the black jacket of Dec 2026: black on black would not read. The officers are nobody real; rank marks are plain gold bars and diamonds.

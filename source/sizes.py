@@ -29,7 +29,7 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'A4 paper': (0.21, 0.297), 'biro': (0.145, 0.01), 'pencil': (0.175, 0.008), 'mug': (0.085, 0.095), 'champagne': (0.065, 0.25),
     'pint glass': (0.088, 0.15), 'open paperback': (0.22, 0.178), 'clipboard': (0.23, 0.32), 'mjolnir': (0.24, 0.50), 'round shield': (0.76, 0.76),        # what the flat people hold (physical.REAL, 24 Dec)
     'toy missile': (0.17, 0.08), 'toy drone': (0.15, 0.15), 'toy jet': (0.29, 0.15),        # First Strike's toys, our own designs, a chunky toy's real size (toys.py; the drone 30 cm across, drawn from a little above)
-    'card medal': (0.38, 0.60),      # Trump's hand-made Nobel medal (Auld Lang Syne): a disc cut from a cardboard box, 38 cm, on 20 cm of doubled ribbon
+    'card medal': (0.27, 0.43),      # Trump's hand-made Nobel medal (Auld Lang Syne): a disc cut from a cardboard box, 27 cm, on 15 cm of doubled ribbon
     'takeaway cup': (0.09, 0.15), 'can': (0.066, 0.115), 'pen pot': (0.08, 0.1), 'desk plant': (0.15, 0.25),
     'oppose': (0.42, 0.55), 'free': (0.74, 0.30), 'flag': (0.66, 1.08),      # the protest's hand-made signs (A2 card; half an A1 board) and a hand flag of 60 by 40 cm on its stick (Auld Lang Syne)
     'phone': (0.072, 0.15), 'laptop open': (0.33, 0.23), 'monitor': (0.55, 0.36), 'keyboard': (0.44, 0.03),
