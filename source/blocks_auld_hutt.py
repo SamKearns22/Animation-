@@ -5,8 +5,8 @@ HE is the joke, never they: floor-length, high-necked, long-sleeved gowns, ordin
   In a people file, one line:   flat: hutt gown [cuff L | cuff R]     the gold gown with its red trim and a plain iron cuff on that wrist (R if left out)
   creature(S, x, z, u, t, ex, ...) .. him on a blocks_flat.Sheet: x, z the middle of his foot in metres; u his size (1: 3.2 m high); breathes and sways by t; ex: a mouth and a face (blocks_speech.Lips.at gives it)
   extra(F, t) ....................... for a film's own extra(t): him on his platform and the chains, wherever the shot's place has a piece `hutt platform`. F: film_plan's FROM_PLAN
-  SINGS[0] .......................... how his mouth is worked out: None: the plan's lines said by `andrew` move it (a line of the plan by somebody the shot's `people:` leaves out), and with no such line it
-                                      sings slow open notes by itself; or a function t -> dict(say=.., jaw=..) or {}
+  SINGS[0] .......................... how his mouth is worked out: None: the plan's lines by `andrew` move it (`line 7 andrew: ... sung, off`: he is in nobody's `people:`), and with no such line in the plan he
+                                      sings slow open notes by himself; or a function t -> dict(say=.., jaw=..) or {}
   SWAY[0] ........................... seconds for one sway, there and back (4.4); or a function t -> -1 (his left of the picture) to 1: the film's shared sway goes here
   LOOK[0] ........................... a function t -> dict(look=(x, y), brow=.., lids=..), or None: his own slow looks
 He faces us only: no side or back view, no walk. His head stays flat and front on (it leans with the sway); his eyes look anywhere. His arms are his own two short ones: he cannot link hands.
@@ -35,7 +35,7 @@ GOLD, RED, IRON = (214, 172, 74), (146, 34, 44), (92, 94, 102)
 SAND, BELLY, SPOT, FOLD, FOOT = (201, 164, 118), (232, 206, 160), (174, 134, 92), (158, 120, 84), (184, 146, 102)
 SHIRT, TIE = (238, 236, 230), (34, 34, 42)
 CRUST, CHEESE, HAM = (190, 128, 66), (240, 196, 96), (178, 58, 46)
-SINGS, SWAY, LOOK = [None], [4.4], [None]
+SINGS, SWAY, LOOK, ACTS = [None], [4.4], [None], [None]
 dk = B.dk
 C = 'c'                                  # a corner, in a list of points for curve()
 
@@ -44,12 +44,12 @@ C = 'c'                                  # a corner, in a list of points for cur
 def _gown(S, G, m):
     o, n = On(S, G, m), FL._neck_w(G)
     if o.side:
-        o.piece([(-.5, .035), (.5, .035), (.5, -.020), (-.5, -.020)], RED, .8)
+        o.piece([(-.5, .165), (.5, .165), (.5, .060), (-.5, .060)], RED, .8)
         return
     yoke = [(-.5, .7), (.5, .7), (.5, .425), (.16, .405), (0, .392), (-.16, .405), (-.5, .425)]
     o.line(yoke[2:], .8)                                                    # a plain seam across the chest: a yoke, up to the neck
-    o.line([(0, .392), (0, .06)], .7)
-    o.piece([(-.5, .050), (.5, .050), (.5, -.012), (-.5, -.012)], RED, .8)
+    o.line([(0, .392), (0, .165)], .7)
+    o.piece([(-.5, .165), (.5, .165), (.5, .060), (-.5, .060)], RED, .8)             # a sash at the waist: the skirt covers its foot
 
 
 def _gown_collar(S, G):
@@ -60,6 +60,11 @@ def _gown_collar(S, G):
 
 def _gown_arm(S, G, sd, path, rr, m):
     cuff(S, G, path, rr, m, -.075, -.026, RED, .8)
+    if G['view'] in ('front', 'back'):                                      # where a hanging arm crosses the sash, its own line: gold on red must have one
+        band = S.poly(FL.body(G, np.array([(-.5, .170), (.5, .170), (.5, .085), (-.5, .085)]))) & m
+        near = cv2.dilate(band, np.ones((3, 3), np.uint8), iterations=max(1, int(S.lw)))
+        for e in S.edge(m):
+            S.stroke(e, .8, clip=near, closed=True)
     if sd in G['s'].get('chained', 'R'):                                    # a plain iron cuff over the sleeve's end, and the ring the chain is on
         cuff(S, G, path, rr, m, -.036, -.002, IRON, .9, grow=.008)
         p = path[-1] + np.array([0, -.010]) * G['k']
@@ -67,7 +72,7 @@ def _gown_arm(S, G, sd, path, rr, m):
 
 
 def _folds(S, G, m, A, B_):
-    """The skirt: a red sash at the waist, long soft folds, a red band round the hem; A, B_: its two edges, waist to hem. (No red panel down the front, as the old film had: against the red platform it read as a gap
+    """The skirt: long soft folds, a red band round the hem; A, B_: its two edges, waist to hem. (No red panel down the front, as the old film had: against the red platform it read as a gap
     between two trouser legs.)"""
     n = len(A)
     at = lambda x, i: A[i] + (B_[i] - A[i]) * x                             # noqa: E731
@@ -76,9 +81,8 @@ def _folds(S, G, m, A, B_):
         if len(q) > 2:
             S.line(np.array(q), .7, dk(GOLD, .62), clip=m)
     out = .02 * G['k']
-    for i0, i1 in ((0, max(2, int(n * .055))), (int(n * .935), n)):
-        a, b = [A[i] for i in range(i0, i1)], [B_[i] for i in range(i0, i1)]
-        S.shape(S.poly(np.array([q + [-out, 0] for q in a] + [q + [out, 0] for q in b[::-1]])), RED, .8, clip=m)
+    a, b = [A[i] for i in range(int(n * .935), n)], [B_[i] for i in range(int(n * .935), n)]
+    S.shape(S.poly(np.array([q + [-out, 0] for q in a] + [q + [out, 0] for q in b[::-1]])), RED, .8, clip=m)
 
 
 FL.KIT['hutt_gown'] = dict(paint=_gown, collar=_gown_collar, arm=_gown_arm)
@@ -148,9 +152,15 @@ UNIT = .00318                            # metres a unit: the head is 1.45 m tal
 
 
 # ================================================================================================ his body
-def _sway(t):
+def _wag(t, F=None):
+    """His sway, -1 to 1: the film's own shared sway if it has a song, else his own slow one."""
     s = SWAY[0]
-    return float(s(t)) if callable(s) else math.sin(2 * math.pi * t / s)
+    if callable(s):
+        return float(s(t))
+    song_ = getattr(F, 'song', None)
+    if song_ is not None:
+        return float(song_.sway(t))
+    return math.sin(2 * math.pi * t / s)
 
 
 def _breath(t):
@@ -159,84 +169,160 @@ def _breath(t):
     return .5 - .5 * math.cos(math.pi * u / .58) if u < .58 else .5 + .5 * math.cos(math.pi * (u - .58) / .42)
 
 
-BODY = [(-2.30, .10), (-2.42, .24), (-2.40, .42), (-2.28, .50), (-2.12, .44), (-1.86, .42), (-1.50, .52), (-1.14, .76), (-.84, 1.08), (-.62, 1.42), (-.46, 1.76), (-.26, 2.04), (.02, 2.22), (.46, 2.30), (.90, 2.22),
-        (1.18, 2.02), (1.36, 1.74), (1.48, 1.40), (1.62, 1.02), (1.72, .64), (1.74, .30), (1.66, .06, C), (1.66, .06, C), (-2.10, .05, C)]
+ease = lambda q: float(np.clip(q, 0, 1)) ** 2 * (3 - 2 * float(np.clip(q, 0, 1)))                    # noqa: E731
+STUFF, BELCH = 1.25, .85                 # how long pushing food in takes, and a belch
+
+
+def acts(t, plan=None):
+    """What he is up to at t: dict(at_mouth 0 to 1, shove 0 to 1, slice 0 to 1 (how much of the slice is left), fetch 0 to 1, bites [(when, how hard)], belch -1 (none) or 0 to 1). plan: dict(stuff=[times], belch=[times], beats=[times])."""
+    plan = plan or {}
+    st = sorted(plan['stuff']) if plan.get('stuff') is not None else [.9 + 2.124 * k for k in range(int(t / 2.124) + 2)]
+    be = sorted(plan.get('belch') or ())
+    out = dict(at_mouth=0., shove=0., left=1., fetch=0., belch=-1., bites=[(b + .10, 1.8) for b in be if b + .10 <= t] + [(b + .36, 1.4) for b in be if b + .36 <= t])
+    done = 0
+    for k, a in enumerate(st):
+        q = t - a
+        n = k % 3                                                           # three goes at a slice, the last one all of it; then a new one from beside him
+        if q >= .42:
+            out['bites'] += [(a + d, 1.) for d in (.42, .66, .86) if a + d <= t]
+        if q < 0:
+            continue
+        done = k
+        eaten = lambda m: (1., .74, .46, 0.)[m]                             # noqa: E731
+        out['left'] = eaten(n) + (eaten(n + 1) - eaten(n)) * ease((q - .36) / .5)
+        out['at_mouth'] = ease(q / .34) * (1 - ease((q - .95) / .30))
+        out['shove'] = max(0., math.sin(2 * math.pi * (q - .34) / .22)) * (.34 < q < .92)
+        if n == 2 and q > STUFF:                                            # down for another
+            out['fetch'] = ease((q - STUFF) / .28) * (1 - ease((q - STUFF - .34) / .30))
+            out['left'] = 1. if q > STUFF + .30 else 0.
+    for b in be:
+        if 0 <= t - b < BELCH:
+            out['belch'] = (t - b) / BELCH
+    return out
+
+
+def _jig(t, beats, hits):
+    """A wobble that starts at every beat and every bite and dies away: function of a height -> metres across."""
+    B_ = [(b, .5) for b in beats if 0 <= t - b < 1.1] + [(b, w) for b, w in hits if 0 <= t - b < 1.1]
+
+    def go(z):
+        return sum(w * math.exp(-(t - b) / .30) * np.sin(2 * math.pi * 2.6 * (t - b) - 1.9 * np.asarray(z, float)) for b, w in B_) if B_ else 0. * np.asarray(z, float)
+    return go
+
+
+BODY = [(-2.30, .10), (-2.42, .24), (-2.40, .42), (-2.28, .50), (-2.12, .44), (-1.92, .40, C), (-1.92, .40, C), (-1.68, .52), (-1.44, .60), (-1.28, .62, C), (-1.28, .62, C), (-1.10, .86), (-.94, .98), (-.82, 1.00, C), (-.82, 1.00, C),
+        (-.78, 1.30), (-.64, 1.48), (-.52, 1.52, C), (-.52, 1.52, C), (-.46, 1.84), (-.22, 2.08), (.04, 2.22), (.46, 2.30), (.90, 2.22), (1.18, 2.04), (1.36, 1.82), (1.42, 1.56, C), (1.42, 1.56, C), (1.60, 1.42), (1.66, 1.20),
+        (1.58, 1.02, C), (1.58, 1.02, C), (1.80, .90), (1.88, .66), (1.78, .46, C), (1.78, .46, C), (1.92, .34), (1.90, .16), (1.78, .06, C), (-2.10, .05, C)]
 FRONT = [(.02, .06, C), (-.10, .40), (-.13, .80), (-.06, 1.22), (.10, 1.58), (.46, 1.72), (.84, 1.58), (1.04, 1.22), (1.14, .80), (1.12, .40), (1.02, .06, C)]
-SPOTS = [(-1.94, .30, .055), (-1.66, .36, .045), (-1.44, .28, .065), (-1.20, .52, .05), (-1.02, .34, .06), (-.90, .74, .07), (-.68, .50, .05), (-.58, .98, .06), (-.42, .72, .045), (-.36, 1.30, .055), (-.30, 1.02, .04), (1.30, 1.30, .05),
-         (1.44, 1.02, .06), (1.32, .74, .045), (1.52, .52, .055), (1.34, 1.60, .04)]
+SPOTS = [(-1.94, .28, .055), (-1.70, .38, .045), (-1.44, .28, .065), (-1.20, .52, .05), (-1.02, .34, .06), (-.90, .78, .06), (-.68, .50, .05), (-.60, 1.02, .06), (-.42, .72, .045), (-.30, 1.02, .04), (1.44, 1.24, .05), (1.62, .74, .055),
+         (1.32, .74, .045), (1.52, .28, .05), (1.30, 1.52, .035)]
+FOLDS = ([(-1.92, .41), (-1.80, .30), (-1.80, .18)], [(-1.28, .63), (-1.12, .50), (-1.08, .30)], [(-.82, 1.01), (-.62, .84), (-.56, .56)], [(-.52, 1.53), (-.34, 1.40), (-.24, 1.18)], [(1.42, 1.57), (1.28, 1.44), (1.20, 1.24)],
+         [(1.58, 1.03), (1.40, .96), (1.28, .78)], [(1.78, .47), (1.56, .44), (1.36, .30)])
+WET = [(-1.60, .50, .16, .020, 14), (-1.02, .84, .13, .020, 44), (-.68, 1.36, .10, .020, 50), (-.30, 1.90, .16, .024, 46), (1.62, 1.28, .09, .020, -62), (1.80, .76, .09, .020, -66), (1.12, 1.96, .10, .020, -44)]      # wet patches: x, z, half length, half width, lie
+SMEAR = ((-88, 14, 11, 8), (92, 8, 12, 9), (70, 46, 8, 6), (-52, 58, 9, 6), (-104, 34, 5, 4), (24, 70, 7, 5))             # sauce round his mouth, in the head's units from its middle
+STAIN = ((.30, 1.18, .050), (.76, 1.04, .060), (.62, .74, .045), (.18, .86, .035), (.86, 1.30, .030))
 
 
-def creature(S, x, z, u, t, ex=None, shadow=True):
-    """Him on the sheet. Returns the places other things need: dict(fist=(x, z)) of the hand that holds the chains, dict(ring) likewise."""
-    sw, br = _sway(t), _breath(t)
+def _blob(c, r, seed, sq=1., n=20):
+    g = np.linspace(0, 2 * np.pi, n + 1)[:-1]
+    q = r * (1 + .17 * np.sin(3 * g + seed) + .11 * np.sin(2 * g + 2.3 * seed))
+    return np.c_[c[0] + q * np.cos(g), c[1] + sq * q * np.sin(g)]
+
+
+def creature(S, x, z, u, t, ex=None, act=None, sway=None, beats=(), shadow=True):
+    """Him on the sheet. act: acts() at t; sway: -1 to 1; beats: when the song beats. Returns dict(fist=(x, z)): the hand that holds the chains."""
+    act = act or acts(t)
+    sw, br = _wag(t) if sway is None else sway, _breath(t)
+    jig = _jig(t, beats, act['bites'])
+    b_ = act['belch']
+    swell = 0. if b_ < 0 else ease(b_ / .30) * (1 - ease((b_ - .30) / .16))  # the breath before it, then the lurch
+    lurch = 0. if b_ < 0 else ease((b_ - .30) / .10) * (1 - ease((b_ - .62) / .38))
     bare = S.im.copy()
+    ex = dict(ex or {})
+    if b_ >= 0:
+        ex.update(say=2 if b_ < .30 else 6 if b_ < .86 else 1, jaw=.0 if b_ < .30 else 1., lids=1.05 if b_ < .30 else .35, brow=.9 if b_ < .30 else .3)
 
-    def W(p, lean=1.):
-        """His own metres -> the sheet's: the breath swells his front, the sway bends him over more the higher up."""
+    def W(p, lean=1., soft=1.):
+        """His own metres -> the sheet's: the breath swells his front, the wobble runs up him, the sway bends him over more the higher up."""
         p = np.atleast_2d(np.asarray(p, float))[:, :2].copy()
         h = np.clip(p[:, 1] / 2.3, 0, 1.5)
         mid = np.exp(-((p[:, 1] - .95) / .75) ** 2)
-        p[:, 0] = .5 + (p[:, 0] - .5) * (1 + .022 * br * mid * (p[:, 0] > -.8)) + lean * sw * .13 * h ** 1.5
-        p[:, 1] = p[:, 1] * (1 + .012 * br) - .02 * abs(sw) * h
+        out = .5 + (p[:, 0] - .5) * (1 + (.022 * br + .05 * swell) * mid * (p[:, 0] > -.8))
+        w = soft * np.clip(p[:, 1] / .5, 0, 1) * np.exp(-((p[:, 1] - .9) / .85) ** 2)
+        p[:, 0] = out + .034 * w * jig(p[:, 1]) + lean * sw * .13 * h ** 1.5
+        p[:, 1] = p[:, 1] * (1 + .012 * br - .035 * lurch) - .02 * abs(sw) * h + .016 * w * jig(p[:, 0] * 1.3 + 2.)
         return p * u + [x, z]
 
     def cut(pts, closed=True):
         q = curve([(a * 100, b * 100, *c) for a, b, *c in pts], closed)
         return np.asarray(q, float)[:, :2] / 100.
+    # the slime he lies in, running over the platform's edge
     if shadow:
-        S.fill(S.poly(W(np.c_[-.35 + 2.22 * np.cos(np.linspace(0, 6.28, 50)), .045 + .085 * np.sin(np.linspace(0, 6.28, 50))], 0)), (74, 16, 26))
-        bare = S.im.copy()
+        k = np.linspace(-2.44, 2.02, 260)
+        low = -.055 - .012 * np.sin(k * 5.1) - .010 * np.sin(k * 11.7 + 1)
+        for a, d, w, sp in ((-1.98, .20, .050, .31), (-1.22, .34, .060, .23), (-.52, .15, .045, .41), (.16, .26, .055, .27), (.92, .38, .062, .19), (1.52, .18, .050, .36)):
+            low -= d * (.80 + .20 * math.sin(t * sp * 2 + a * 7)) * np.exp(-((k - a) / w) ** 4)
+        e_ = np.sqrt(np.clip(np.minimum(k + 2.44, 2.02 - k) / .16, 0, 1))      # it thins out at both ends
+        S.shape(S.poly(W(np.vstack([np.c_[k, .02 + .02 * e_], np.c_[k, .02 + (low - .02) * e_][::-1]]), 0, 0)), SLIME, .8)
     # the foot: a slug's soft frilled skirt, under everything; it ripples along slowly
     k = np.linspace(0, 1, 120)
     end = np.minimum(1, np.minimum(k, 1 - k) / .02) ** .5                   # rounded off at both ends
-    S.shape(S.poly(W(np.vstack([np.c_[-2.30 + 4.10 * k, .06 + .10 * end], np.c_[1.80 - 4.10 * k, .06 - (.034 + .014 * np.sin(k * 74 - t * .9)) * end]]), 0)), FOOT, .9)
-    # the body, its spots and its folds
+    S.shape(S.poly(W(np.vstack([np.c_[-2.30 + 4.24 * k, .06 + .10 * end], np.c_[1.94 - 4.24 * k, .06 - (.034 + .014 * np.sin(k * 74 - t * .9)) * end]]), 0, 0)), FOOT, .9)
+    # the body, its spots, its rolls, its wet skin
     m = S.poly(W(cut(BODY)))
     S.shape(m, SAND, 1.)
+    slim = cv2.erode(m, np.ones((3, 3), np.uint8), iterations=max(1, int(S.lw)))
     for i, (a, b, r) in enumerate(SPOTS):
-        g = np.linspace(0, 2 * np.pi, 22)[:-1]
-        rr = r * (1 + .16 * np.sin(3 * g + i) + .10 * np.sin(2 * g + 2 * i))
-        S.fill(m & S.poly(W(np.c_[a + 1.25 * rr * np.cos(g), b + .85 * rr * np.sin(g)])), SPOT)
-    for q in ([(-1.62, .52), (-1.52, .34), (-1.54, .20)], [(-1.16, .78), (-1.02, .52), (-1.06, .30)], [(-.78, 1.20), (-.62, .92), (-.64, .60)], [(1.56, 1.14), (1.40, .92), (1.36, .62)]):
-        S.line(W(cut(q, False)), .8, FOLD)
+        S.fill(slim & S.poly(W(_blob((a, b), r * 1.12, i, .72))), SPOT)
+    for a, b, l_, w_, lie in WET:
+        g, c_, s_ = np.linspace(0, 2 * np.pi, 26)[:-1], math.cos(math.radians(lie)), math.sin(math.radians(lie))
+        q = np.c_[l_ * np.cos(g), w_ * np.sin(g) * (1 + .3 * np.cos(2 * g))]
+        S.fill(slim & S.poly(W(q @ np.array([[c_, s_], [-s_, c_]]) + [a, b - .05])), WETSKIN)
+    for q in FOLDS:
+        S.line(W(cut(q, False)), .85, FOLD)
     f = S.poly(W(cut(FRONT)))
     S.shape(f, BELLY, .9, clip=m)
-    for b, a0, a1, d in ((1.32, .10, .92, .06), (1.02, .00, 1.02, .07), (.72, -.05, 1.07, .07), (.42, -.02, 1.04, .06), (.19, .06, .98, .04)):      # the rolls of his front
+    for b, a0, a1, d in ((1.32, .10, .92, .07), (1.02, .00, 1.02, .09), (.72, -.05, 1.07, .09), (.42, -.02, 1.04, .08), (.19, .06, .98, .05)):      # the rolls of his front, hanging one over the next
         a = np.linspace(a0, a1, 30)
-        S.line(W(np.c_[a, b - d * np.sin(np.pi * (a - a0) / (a1 - a0))]), .8, FOLD, clip=f)
+        S.line(W(np.c_[a, b - d * np.sin(np.pi * (a - a0) / (a1 - a0)) ** .7]), .9, FOLD, clip=f)
+    for i, (a, b, r) in enumerate(STAIN):                                   # grease and sauce down his front, a crumb or two on it
+        S.fill(f & S.poly(W(_blob((a, b), r, i + 3, 1.25))), SAUCE if i % 2 == 0 else GREASE)
+    for i, (a, b, c_) in enumerate(((.24, 1.02, CRUST), (.70, 1.20, CHEESE), (.46, .67, CRUST), (.88, .70, HAM), (.06, .66, CHEESE), (.80, .38, CRUST))):
+        S.shape(S.poly(W(_blob((a, b), .024, i, .8, 9))), c_, .6)
     # the collar and the tie, small, under his chins
-    top = 1.62
+    top = 1.46
     S.shape(S.poly(W([(.435, top - .10), (.565, top - .10), (.550, top - .21), (.450, top - .21)])), TIE, .9)
-    S.shape(S.poly(W([(.452, top - .21), (.548, top - .21), (.590, top - .66), (.500, top - .76), (.410, top - .66)])), TIE, .9)
+    S.shape(S.poly(W([(.452, top - .21), (.548, top - .21), (.590, top - .60), (.500, top - .70), (.410, top - .60)])), TIE, .9)
     for sg in (-1, 1):
-        S.shape(S.poly(W([(.5 + sg * .02, top - .10), (.5 + sg * .50, top + .16), (.5 + sg * .46, top - .02), (.5 + sg * .20, top - .25)])), SHIRT, .9)
-    # his arms: short, thick, soft; circle hands
-    lift = .5 + .5 * math.sin(2 * math.pi * t / 7.3 + 1.)
-    slim = cv2.erode(m, np.ones((3, 3), np.uint8), iterations=max(1, int(S.lw)))
-    fist = np.array([-.06, 1.05])
-    P_ = np.array([1.70, 1.66 + .10 * lift])                                # the pizza hand comes up a little and goes down
-    E1, E2 = np.array([-.62, 1.16]), np.array([1.90, 1.16 + .03 * lift])
+        q = S.poly(W([(.5 + sg * .02, top - .08), (.5 + sg * .56, top + .24), (.5 + sg * .56, top + .02), (.5 + sg * .25, top - .30)]))
+        S.shape(q, SHIRT, .9)
+        S.fill(cv2.erode(q, np.ones((3, 3), np.uint8), iterations=max(1, int(S.lw))) & S.poly(W(_blob((.5 + sg * .30, top - .12), .045 if sg > 0 else .03, 4 + sg))), SAUCE)
 
+    # his arms: short, thick, soft; circle hands
     def limb(a, b, r0, r1, root=False):
         q = np.linspace(a, b, 24)
         r = np.linspace(r0, r1, 24) * u
-        S.shape(S.tube(W(q), r, end=not root), SAND, .95)
+        S.shape(S.tube(W(q, 1, .5), r, end=not root), SAND, .95)
         if root:                                                            # the shoulder grows out of him: no line across it
-            S.fill(S.tube(W(q[:15]), r[:15] * np.linspace(1.12, .86, 15)) & slim, SAND)
+            S.fill(S.tube(W(q[:15], 1, .5), r[:15] * np.linspace(1.12, .86, 15)) & slim, SAND)
+    fist = np.array([-.06, 1.05])
+    am, go = act['at_mouth'], act['fetch']
+    lift = .5 + .5 * math.sin(2 * math.pi * t / 5.3 + 1.)
+    rest, mouth_, down = np.array([1.70, 1.62 + .08 * lift]), np.array([1.10 - .13 * act['shove'], 1.80]), np.array([1.92, .62])
+    P_ = rest + (mouth_ - rest) * am + (down - rest) * go
+    P_[1] += .16 * math.sin(math.pi * am) * (0 < am < 1)                    # up and over, not straight across
+    E1, E2 = np.array([-.62, 1.16]), np.array([1.90 - .10 * am + .08 * go, 1.16 + .10 * am - .02 * go])
     limb(np.array([-.24, 1.66]), E1, .215, .165, True)
     limb(E1, fist, .160, .118)
     S.fill(S.disc(W(E1)[0], .140 * u), SAND)
     S.shape(S.disc(W(fist)[0], .138 * u), BF_SKIN, .95)
     limb(np.array([1.20, 1.66]), E2, .215, .165, True)
-    _pizza(S, W, P_, u)
-    limb(E2, P_, .160, .118)
-    S.fill(S.disc(W(E2)[0], .140 * u), SAND)
-    S.shape(S.disc(W(P_)[0], .138 * u), BF_SKIN, .95)
-    # his head
+    # another chin, then his head
+    S.shape(S.poly(W(cut([(.02, 1.70), (.10, 1.50), (.30, 1.385), (.50, 1.36), (.70, 1.385), (.90, 1.50), (.98, 1.70)]))), BF_SKIN, .95)
     px = S.px * UNIT * u                                                    # the sheet's dots to a unit of the head
-    im, box = _head(ex or {}, px, S.lw)
+    im, box = _head(ex, px, S.lw)
     base = W([(.5, 1.50)])[0]
-    ang = -5.0 * sw
+    ang = -5.0 * sw + 1.6 * float(jig(1.5))
     c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     p0 = S.pt(base)
     M = np.array([[1, 0, box[0] * px], [0, 1, (box[1] - CHIN) * px]])       # the picture's dots -> from his chin
@@ -246,22 +332,128 @@ def creature(S, x, z, u, t, ex=None, shadow=True):
     al = a[..., 3:4] / 255.
     on = al[..., 0] > 0
     S.im[on] = np.round(S.im[on] * (1 - al[on]) + a[..., :3][on] * al[on]).astype(np.uint8)
-    rustic.thing(S, bare, tuple(W([(.5, 1.)], 0)[0]), 0.)
+    face = (al[..., 0] > .9).astype(np.uint8) * 255
+
+    def H(p):
+        """Places on his face, in the head's units (x right, y down from between the eyes) -> the sheet's metres."""
+        q = (np.atleast_2d(np.asarray(p, float)) - [0, CHIN]) @ R.T * UNIT * u
+        return base + q * [1, -1]
+    mess = min(1., .35 + .12 * len(act['bites']))                           # dirtier the more he has eaten
+    for i, (a_, b2, rx, ry) in enumerate(SMEAR):
+        S.fill(face & S.poly(H(_blob((a_, MY + b2), rx * (.7 + .5 * mess), i, ry / rx))), SAUCE)
+    said = _said(ex)
+    tip = _tongue(S, H, said, t, lurch)
+    _drool(S, H, t, sw, tip, lurch)
+    # food, and the arm that brings it, over his face
+    if act['left'] > .04:
+        to = H([(18, MY + 4)])[0]
+        _pizza(S, W, P_, u, act['left'], am, to)
+    limb(E2, P_, .160, .118)
+    S.fill(S.disc(W(E2, 1, .5)[0], .140 * u), SAND)
+    S.shape(S.disc(W(P_, 1, .5)[0], .138 * u), BF_SKIN, .95)
+    _bits(S, H([(0, MY + 6)])[0], z + .02, u, t, act['bites'])
+    rustic.thing(S, bare, tuple(W([(.5, 1.)], 0, 0)[0]), 0.)
     return dict(fist=W(fist)[0])
 
 
-BF_SKIN = (233, 182, 164)
+BF_SKIN, SLIME, WETSKIN, SAUCE, GREASE, TONGUE = (233, 182, 164), (188, 194, 132), (222, 192, 146), (186, 78, 48), (214, 176, 104), (198, 96, 98)
+MY = 120.                                # where his mouth is, down from between his eyes
 
 
-def _pizza(S, W, at, u):
-    """A slice of pizza held by its crust, point up to his mouth."""
-    g = math.radians(14)
-    r = np.array([[math.cos(g), -math.sin(g)], [math.sin(g), math.cos(g)]])
-    f = lambda pts: W(np.asarray(pts, float) @ r.T + at)                    # noqa: E731
-    S.shape(S.poly(f([(-.20, .06), (.20, .06), (.03, .60), (-.02, .61)])), CHEESE, .9)
+def _said(ex):
+    import blocks_speech as BS
+    n = int(ex.get('say', 1) or 1)
+    return BS.CUT[n - 1] if n > 1 else 'rest'
+
+
+def _tongue(S, H, said, t, lurch):
+    """A fat tongue that hangs out over his lip whenever the mouth is open, rolls from side to side and flaps in a belch. Returns its tip, or None."""
+    long_ = dict(A=74, a=60, O=62, L=58, E=50, etc=40).get(said, 0)
+    if not long_:
+        return None
+    top = dict(A=22, a=12, O=20, L=14, E=8, etc=6)[said]
+    w = dict(O=19, etc=26).get(said, 33)
+    side = 13 * math.sin(t * 2.3) + 6 * math.sin(t * 5.1) + lurch * 16 * math.sin(t * 38)
+    long_ += 5 * math.sin(t * 3.7) + 16 * lurch
+    k = np.linspace(0, 1, 14)
+    mid = np.c_[side * k ** 1.6, MY + top + (long_ - top) * k + 6 * k ** 2]
+    half = w * (.80 + .34 * np.sin(np.pi * np.clip(k * .82 + .06, 0, 1)))
+    half = np.where(k > .72, half * np.sqrt(np.clip(1 - ((k - .72) / .30) ** 2, 0, 1)), half)
+    q = np.vstack([mid + np.c_[-half, 0 * half], (mid + np.c_[half, 0 * half])[::-1]])
+    S.shape(S.poly(H(q)), TONGUE, .9)
+    S.line(H(mid[2:10]), .8, dk(TONGUE, .66))
+    for i, y in ((-1, .46), (1, .60)):                                      # wet on it: two flat patches
+        S.fill(S.poly(H(_blob((side * y ** 1.6 + i * w * .48, MY + top + (long_ - top) * y), 6.5, 2 + i, 1.7))), (224, 146, 142))
+    return mid[-1] + [0, 1]
+
+
+def _drool(S, H, t, sw, tip, lurch):
+    """Strings of spit from the corners of his mouth and the end of his tongue: they stretch, swing a little behind him, let go and drop, and start again."""
+    for i, (a, b, T, L, w) in enumerate(((-74, 9, 3.1, 128, 5.6), (78, 7, 2.6, 104, 5.0), (None, 0, 1.9, 92, 6.2), (-46, 14, 4.3, 70, 4.2))):
+        if a is None:
+            if tip is None:
+                continue
+            a, b = tip[0], tip[1] - MY - 3
+        q = ((t + i * .83) % T) / T
+        grow = ease(q / .78)
+        fall = max(0., q - .80) * T
+        long_ = L * (.18 + .82 * grow) if q < .80 else L * (1 - .72 * ease((q - .80) / .10))
+        k = np.linspace(0, 1, 16)
+        swing = 12 * math.sin(t * 2.2 + i * 2) * (.4 + .6 * grow) - 14 * sw * grow + lurch * 26 * math.sin(t * 31 + i)
+        mid = np.c_[a + swing * k ** 2, MY + b + long_ * k]
+        half = w * (.30 + .70 * (1 - k) ** 1.4 + (1.15 * np.exp(-((k - .94) / .10) ** 2) if q < .80 else 0.))
+        S.shape(S.poly(H(np.vstack([mid + np.c_[-half, 0 * half], [mid[-1] + [0, half[-1] * 1.1]], (mid + np.c_[half, 0 * half])[::-1]]))), SPIT, .65, soft=.8 * S.ss)
+        if q >= .80:                                                        # the drop, on its own, falling by weight
+            y = MY + b + L + .5 * 9.8 * fall ** 2 / UNIT * .35
+            S.shape(S.poly(H(np.c_[a + swing + 6.4 * np.cos(np.linspace(0, 6.28, 14)[:-1]), y + 9.0 * np.sin(np.linspace(0, 6.28, 14)[:-1])])), SPIT, .65, soft=.8 * S.ss)
+
+
+SPIT = (214, 222, 188)
+
+
+def _bits(S, at, floor, u, t, bites):
+    """Crumbs, cheese and spit flying out of his mouth at every bite and belch: thrown up and out, down again by weight, gone where they land."""
+    for j, (b, hard) in enumerate(bites):
+        age = t - b
+        if not 0 <= age < 1.3:
+            continue
+        r = np.random.default_rng(1000 + int(round(b * 100)))
+        for i in range(int(7 * hard + 2)):
+            g, v = math.radians(float(r.uniform(20, 160))), float(r.uniform(1.2, 2.7)) * (.8 + .25 * hard)
+            p = at + np.array([math.cos(g) * v * age, math.sin(g) * v * age * .9 - 4.9 * age * age]) * u
+            size, c = float(r.uniform(.014, .034)) * u, (CRUST, CHEESE, HAM, SPIT, CHEESE)[int(r.integers(5))]
+            if p[1] < floor:
+                continue
+            S.shape(S.poly(_blob(p, size, float(r.uniform(0, 6)), float(r.uniform(.6, 1.2)), 9)), c, .6, soft=.6 * S.ss)
+
+
+def _pizza(S, W, at, u, left=1., am=0., to=None):
+    """A slice held by its crust: upright at his side, its point to his mouth when he pushes it in (am 1). left: how much of it there still is; what is past his lips is in him."""
+    w = W(at, 1, .5)[0]
+    d = np.array([-.10, 1.])
+    if am > 0 and to is not None:
+        a0, a1 = math.atan2(1., -.10), math.atan2(to[1] - w[1], to[0] - w[0])
+        a1 = a1 + 2 * math.pi if a1 < 0 else a1
+        a_ = a0 + (a1 - a0) * am
+        d = np.array([math.cos(a_), math.sin(a_)])
+    d = d / np.linalg.norm(d)
+    n = np.array([d[1], -d[0]])                                             # across the slice, to its right
+    long_ = .10 + .52 * left
+    if to is not None and am > .9:
+        long_ = min(long_, max(.10, float(np.linalg.norm(to - w)) / u))
+    f = lambda pts: w + (np.outer(np.asarray(pts, float)[:, 0], n) + np.outer(np.asarray(pts, float)[:, 1], d)) * u        # noqa: E731
+    wide = lambda y: .20 * (1 - (y - .06) / .56) + .015                     # noqa: E731
+    e = wide(long_)
+    tip = [(e, long_), (e * .45, long_ - .045), (0, long_ - .015), (-e * .45, long_ - .05), (-e, long_)] if left < .98 else [(.03, long_ - .01), (-.02, long_)]
+    m = S.poly(f([(-.20, .06), (.20, .06), *tip]))
+    S.shape(m, CHEESE, .9)
     for x, y, q in ((-.07, .18, .055), (.08, .25, .052), (.00, .42, .042)):
-        S.shape(S.disc(f([(x, y)])[0], q * u), HAM, .7)
+        if y - q * .4 < long_:
+            S.shape(S.disc(f([(x, y)])[0], q * u), HAM, .7, clip=m)
     S.shape(S.poly(f([(-.235, .00), (-.215, .10), (.215, .10), (.235, .00), (.20, -.03), (-.20, -.03)])), CRUST, .9)
+    if left > .5:                                                           # cheese running off the edge of it
+        q = .10 + .05 * math.sin(at[1] * 9)
+        S.shape(S.poly(np.vstack([f([(-.165, .13)]) + [-.018 * u, .02 * u], f([(-.165, .13)]) + [.022 * u, .02 * u], f([(-.165, .13)]) + [.012 * u, -q * u], f([(-.165, .13)]) + [-.010 * u, -q * u]])), CHEESE, .7)
 
 
 # ================================================================================================ the chains
@@ -297,27 +489,67 @@ def song(t):
     return dict(say=BS.CUT.index(c) + 1, jaw=BS.OPEN[c])
 
 
+def _his(F):
+    return [ln for ln in F.lines if 'andrew' in (ln.get('who'), *(ln.get('also') or ())) and ln.get('_said')]
+
+
 def _mouth(F, t):
     if SINGS[0] is not None:
         return dict(SINGS[0](t) or {})
-    if any(ln.get('who') == 'andrew' for ln in F.lines) and 'andrew' in F.actor:
-        return {k: v for k, v in next(iter(F.actor['andrew'].values())).lips(t)[0].items()}
+    import blocks_speech as BS
+    for ln in _his(F):                                                      # his words straight from the line, whether the plan calls it `off` or not
+        if ln['start'] - .3 <= t <= ln['end'] + .3:
+            k = ('lips', ln['no'], round(ln['start'], 3))
+            if k not in _KEPT:
+                said = [(ln['start'] + a, ln['start'] + b, w) for a, b, w in ln['_said']]
+                _KEPT[k] = BS.Lips(said, (ln['_voice'], F.sr, ln['start']) if ln.get('_voice') is not None else None)
+            return dict(_KEPT[k].at(t)[0])
+    if _his(F):
+        return {}
     return song(t)
 
 
 def looks(t):
-    """Where he looks and how: heavy, pleased with himself; held, then swapped. He glances down at the row, then back to us."""
+    """Where he looks and how: delighted with himself, eyes half shut with pleasure, up at the ceiling, at his pizza; never at the women."""
     if LOOK[0] is not None:
         return dict(LOOK[0](t) or {})
-    u = t % 11.
-    e = dict(look=(0, 0), brow=.15, lids=.84)
-    if 4.0 <= u < 5.6:
-        e = dict(look=(-.7, .55), brow=.55, lids=.80)
-    elif 8.2 <= u < 9.4:
-        e = dict(look=(.55, .55), brow=.05, lids=.72)
+    u = t % 9.
+    e = dict(look=(0, 0), brow=.9, lids=.86, squint=.35, smile=.9)
+    if 2.2 <= u < 3.6:
+        e.update(look=(.8, .0), brow=1.1)
+    elif 5.4 <= u < 6.8:
+        e.update(look=(-.2, -.7), lids=.70)
     if (t % 4.7) > 4.55:
         e['lids'] = 0.
     return e
+
+
+def _acting(F, t):
+    """When he stuffs food in and when he belches: ACTS[0], else worked out: in the shots that show him, three beats apart, and a belch on the longest hole between his words."""
+    if ACTS[0] is not None:
+        return dict(ACTS[0], beats=_beats(F, t))
+    s = F.shot(t)
+    k = ('hutt', round(s['t0'], 3))
+    if k not in _KEPT:
+        t0, t1 = s['t0'], s['t1']
+        words = sorted((ln['start'] + a, ln['start'] + b) for ln in _his(F) for a, b, *_ in ln['_said'])
+        words = [(a, b) for a, b in words if t0 <= a < t1]
+        gaps = [(b, c) for (a, b), (c, d) in zip(words, words[1:])] + ([(words[-1][1], t1)] if words else [])
+        gaps = [(b, c) for b, c in gaps if c - b >= .55]
+        belch = [max(gaps, key=lambda g: g[1] - g[0])[0] + .02] if gaps else [t1 - 1.3] if t1 - t0 > 4 else []
+        stuff = [a for a in np.arange(t0 + .75, t1 - .4, 2.124) if all(not (b - STUFF < a < b + BELCH) for b in belch)]
+        _KEPT[k] = dict(stuff=[float(a) for a in stuff], belch=[float(b) for b in belch])
+    return dict(_KEPT[k], beats=_beats(F, t))
+
+
+def _beats(F, t):
+    g = getattr(F, 'song', None)
+    if g is not None:
+        return [float(b - g.frm) for b in g.beats if t - 1.2 < b - g.frm <= t]
+    return [.708 * i for i in range(max(0, int(t / .708) - 1), int(t / .708) + 1)]
+
+
+_KEPT = {}
 
 
 def extra(F, t):
@@ -334,6 +566,8 @@ def extra(F, t):
     X, Y = lens.foot(sx, d, b.z1)
     ppm = lens.ppm(d)
     ex = dict(looks(t), **_mouth(F, t))
+    plan = _acting(F, t)
+    act = acts(t, plan)
     fist = []
 
     def sheet(img, X, Y, ppm, box):
@@ -352,10 +586,10 @@ def extra(F, t):
 
     def him(img):
         from PIL import Image
-        S, at = sheet(img, X, Y, ppm, (-2.75, 2.35, -.12, 3.5))
+        S, at = sheet(img, X, Y, ppm, (-2.85, 2.45, -.55, 3.6))
         if S is None:
             return
-        g = creature(S, 0., 0., 1., t, ex)
+        g = creature(S, 0., 0., 1., t, ex, act, _wag(t, F), plan['beats'])
         img.paste(Image.fromarray(S.done()), at)
         fist[:] = [g['fist']]
     who = [p for p in st['people'] if B.CAST.get(p['who'], {}).get('kit') == 'hutt_gown']
@@ -391,5 +625,5 @@ if __name__ == '__main__':
     rustic.wear('rough') if hasattr(rustic, 'wear') else None
     S_ = FL.Sheet((1080, 760), (-.25, 1.55), 205., bg=(122, 92, 88), ss=2)
     S_.lw = houseline.nib(S_.px, 2, 1.)
-    creature(S_, 0., 0., 1., t_, dict(looks(t_), **song(t_)))
+    creature(S_, 0., 0., 1., t_, dict(looks(t_), **song(t_)), acts(t_, dict(belch=[5.6])), None, [.708 * i for i in range(20) if t_ - 1.2 < .708 * i <= t_])
     Image.fromarray(S_.done()).save(sys.argv[1])

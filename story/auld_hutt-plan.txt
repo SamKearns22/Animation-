@@ -1,13 +1,13 @@
-# Auld Lang Syne, the hutt part: a proof of the five women, him and their room, not the film (the film's own plan is story/auld_lang_syne-plan.txt).
+# Auld Lang Syne, the hutt part: a proof of him, the five women and their room on the film's own stretch of the song (shot 7: 47.48 to 53.84 of the film; notes/auld-lang-syne-beats.md).
+# He sings (`line 1 andrew`: he is not in `people:`, the creature is laid in by blocks_auld_hutt.extra); the women do not: miserable, dejected, still.
 
-line 1 irina: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 5.4
-line 2 magda: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 5.4
-line 3 oksana: Should auld acquaintance be forgot, and never brought to mind? | at 0.35, takes 5.4
-line 4 petra: Should auld acquaintance be forgot, and never brought to mind? | at 0.32, takes 5.4
-line 5 zoya: Should auld acquaintance be forgot, and never brought to mind? | at 0.36, takes 5.4
-effects: under the voices
+hook: Practice | y 880, tilt -7
+pace: 1
+song: auld-lang-syne | from 75.82, fade 0.4
 
-## shot one (all of them): to 2.6
+line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.30, sung, off
+
+## shot one (all of them): to 6.36
 view: palace
 people: magda, oksana, irina, petra, zoya
 magda: at -1.42 5, faces us
@@ -15,26 +15,20 @@ oksana: at -0.72 5, faces us
 irina: at 0 5, faces us
 petra: at 0.72 5, faces us
 zoya: at 1.42 5, faces us
-magda face: bored
-oksana face: irritated
-irina face: bored
-petra face: sceptical
-zoya face: exasperated
+magda face: defeated
+oksana face: sad
+irina face: defeated big
+petra face: bored
+zoya face: sad big
 magda arms: hang
-oksana arms: hips
-irina arms: clasped
+oksana arms: clasped
+irina arms: hang
 petra arms: folded
-zoya arms: hang
-magda looks: us
+zoya arms: clasped
+magda looks: down
 oksana looks: left
-irina looks: us
-petra looks: up
-zoya looks: us
-
-## shot two (from the waist up): to 4.4
-view: palace waist
-people: magda, oksana, irina, petra, zoya
-
-## shot three (him): to end +0.6
-view: palace him
-people: irina
+irina looks: down
+petra looks: us
+zoya looks: down
+irina sighs: at 3.1
+magda sighs: at 4.6
