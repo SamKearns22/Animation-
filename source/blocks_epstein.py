@@ -114,7 +114,7 @@ def hold_both(F):
         X, Y = cam.p(ox + q[0] * 1.02, od, o['up'] + q[1] + .045)
         X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
         k = cam.ppm(d, mk['up'])
-        return np.array([(X - X0) / k + (-.026 if sd == 'L' else .026), (Y0 - Y) / k - .030, d - od - .16])       # on the shoulder, not on the edge of it
+        return np.array([(X - X0) / k + (-.026 if sd == 'L' else .026), (Y0 - Y) / k - .030, d - od - .20])       # on the shoulder, not on the edge of it
     F.spot = spot
 
     def extra(t):

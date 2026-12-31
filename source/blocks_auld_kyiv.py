@@ -396,18 +396,11 @@ def round_shoulders(F):
             for _, _, _, _, _, _, zone in who:
                 page[zone] = clear.get('im', page)[zone]            # (asked for on its own, by the list of things: the page as it is)
             at = {p['who']: cam.P(p['X'], p['Y'])[0] for p, *_ in who}
-            sh = {p['who']: (p['d'], sorted(cam.P(p['X'] + G['sh' + j][0] / p['m'], 0)[0] for j in 'LR')) for p, G, *_ in who}
             for p, G, arms, whole, _, own, _ in who[::-1]:          # the arms, each as far as the middle of the neighbour it goes behind: never out again past his far shoulder
                 x = at[p['who']]
                 lo, hi = max([v for v in at.values() if v < x], default=x), min([v for v in at.values() if v > x], default=x)
                 m = own.copy()
                 m[:, :max(0, int(lo))] = m[:, int(hi):] = 0
-                d, (l, r) = sh[p['who']]
-                for e, (l2, r2) in sh.values():                      # between two people one whole sleeve shows, the further one's, going in behind the nearer one's closed shoulder: both at once were scraps of cloth
-                    if e > d and (r2 <= l and r2 > lo or l2 >= r and l2 < hi):
-                        w = .035 * cam.S(1.) / p['m']
-                        a, b = (r2, l + w) if r2 <= l else (r - w, l2)
-                        m[:, max(0, int(a)):max(0, int(b))] = 0
                 _lay(page, whole, m)
             for _, _, _, _, body, _, _ in who:                       # the bodies over them all
                 _lay(page, body)

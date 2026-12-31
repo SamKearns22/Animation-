@@ -1,0 +1,51 @@
+{
+ "kind": "checked",
+ "film": "__main__",
+ "times": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5,
+  4.75,
+  5.0,
+  5.25,
+  5.5
+ ],
+ "faults": [
+  "0.00 s (shot group): the vault (7.35 m away) is drawn over brigadier armR (4.88 m, nearer): passes through it on screen (23 of 23 frames checked, up to 621 px)",
+  "0.75 s (shot group): the flag (5.75 m away) is drawn over general armR (4.93 m, nearer): passes through it on screen (6 of 23 frames checked, up to 137 px)",
+  "3.00 s (shot close): the vault (6.25 m away) is drawn over major armL (3.85 m, nearer): passes through it on screen (8 of 23 frames checked, up to 486 px)",
+  "3.00 s (shot close): the vault (6.25 m away) is drawn over colonel armL (3.80 m, nearer): passes through it on screen (11 of 23 frames checked, up to 1941 px)",
+  "3.00 s (shot close): the vault (6.25 m away) is drawn over zelensky armL (3.75 m, nearer): passes through it on screen (11 of 23 frames checked, up to 337 px)",
+  "0.00-0.50 s: solid room THROUGH: colonel armR into zelensky's armL by 7 cm (worst at 0.00 s)",
+  "0.00-3.75 s: solid room THROUGH: general armR into major's armL by 7 cm (worst at 3.50 s)",
+  "0.00-5.50 s: solid room THROUGH: general body into zelensky's armR by 7 cm (worst at 0.00 s)",
+  "1.00-1.75 s: solid room THROUGH: colonel forearmR into general's forearmL by 7 cm (worst at 1.25 s)",
+  "2.25-3.50 s: solid room THROUGH: colonel armR into zelensky's armL by 7 cm (worst at 2.75 s)",
+  "3.75-4.75 s: solid room THROUGH: colonel forearmR into general's forearmL by 7 cm (worst at 4.25 s)",
+  "4.75-5.50 s: solid room THROUGH: general armR into major's armL by 6 cm (worst at 4.75 s)",
+  "5.00-5.50 s: solid room THROUGH: colonel armR into zelensky's armL by 7 cm (worst at 5.50 s)"
+ ],
+ "untested": [],
+ "world": [
+  "THROUGH: RAN on 23 frames of 23",
+  "SEEN: RAN on 23 frames of 23",
+  "OWN: RAN on 23 frames of 23"
+ ],
+ "sha1": "297d6124caf9692036275fccdb2a4617b4ab63cc"
+}

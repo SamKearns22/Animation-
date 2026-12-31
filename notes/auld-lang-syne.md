@@ -65,7 +65,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | 4 | 1, the White House | - | "Epstein in the middle with his hands round them both." (31 Dec) | action | choice | no critique | drawn, picture sent to Sam 14:54; clip rendering. New kind |
 | 5 | 9, Trafalgar Square | - | "I want this scene based off the characters and crowd from Power Crime Action." (31 Dec, 14:32, said in that scene's own chat) | likeness: our own earlier film | the brief named the old film, but did not say put the new people beside it | no critique | open: that chat is matching its people and crowd to the old film |
 | 6 | 7, Andrew the Hutt | - | "Have Charles looking on at Andy from across the stage and shaking his head in disappointment, just like Christmas Preach" (31 Dec, said in that scene's own chat) | action | choice | no critique | open: that chat is drawing it |
-| 7 | 1, the White House | - | "Okay. Remove the peace prize. Just have Trump look lovingly at Epstein once during the song." (31 Dec, 14:55) | action | choice | no critique | open: sent to the scene's chat; the look falls on "my dear" |
+| 7 | 1, the White House | - | "Okay. Remove the peace prize. Just have Trump look lovingly at Epstein once during the song." (31 Dec, 14:55) | action | choice | no critique | drawn, picture sent to Sam 15:14; clip rendering. The first message was not read for 14 minutes: a busy chat reads messages only between turns, so send a stop with priority now |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
