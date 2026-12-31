@@ -48,7 +48,7 @@ def dress(s, line):
         s.pop('design', None)
         return s
     s = {k: v for k, v in s.items() if k not in ('design', 'short', 'seam', 'tie', 'shirt', 'robe')}
-    return dict(s, wear='bin_suit', kit='binface', top=SUIT, legs=SUIT, shoe=BOOT, cape=CAPE, guard=PLATE, draw=person, uni=dict(kind='binface'))
+    return dict(s, wear='bin_suit', kit='binface', top=SUIT, legs=SUIT, shoe=BOOT, cape=CAPE, guard=PLATE, above=.14, draw=person, uni=dict(kind='binface'))
 
 
 # ------------------------------------------------------------------------------------------------ the covert coat
