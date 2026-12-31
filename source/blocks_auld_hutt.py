@@ -246,11 +246,10 @@ def creature(S, x, z, u, t, ex=None, act=None, sway=None, beats=(), shadow=True)
     ex = dict(ex or {})
     if act['at_mouth'] > .6 and not act['gasp']:                            # lips shut round the mouthpiece, straining
         import blocks_speech as BS
-        ex.update(say=BS.CUT.index('U') + 1, jaw=BS.OPEN['U'], smile=0., squint=.8 if act['blow'] else .3, lids=.55 if act['blow'] else .9, brow=.2, look=(.35, .15))
+        ex.update(say=BS.CUT.index('U') + 1, jaw=BS.OPEN['U'], smile=0.)                 # only the mouth changes: one look held (Sam, 31 Dec)
     elif act['gasp'] > .12 and _said(ex) == 'rest':                         # gasping: the mouth wide, the eyes popping
         import blocks_speech as BS
-        c = 'A' if act['gasp'] > .5 else 'a'
-        ex.update(say=BS.CUT.index(c) + 1, jaw=BS.OPEN[c], smile=0., squint=0., lids=1.2, brow=1.3, worry=1.)
+        ex.update(say=BS.CUT.index('a') + 1, jaw=BS.OPEN['a'])
 
     def W(p, lean=1., soft=1.):
         """His own metres -> the sheet's: the breath swells his front, the wobble runs up him, the sway bends him over more the higher up."""
@@ -345,9 +344,8 @@ def creature(S, x, z, u, t, ex=None, act=None, sway=None, beats=(), shadow=True)
         """Places on his face, in the head's units (x right, y down from between the eyes) -> the sheet's metres."""
         q = (np.atleast_2d(np.asarray(p, float)) - [0, CHIN]) @ R.T * UNIT * u
         return base + q * [1, -1]
-    if act['blow'] or act['gasp'] > .3:                                     # red in the face from it
-        for sg in (-1, 1):
-            S.fill(face & S.poly(H(_blob((sg * 92, 74), 27, sg, .8))), (222, 128, 116))
+    for sg in (-1, 1):                                                      # red in the face from it, all through
+        S.fill(face & S.poly(H(_blob((sg * 92, 74), 27, sg, .8))), (222, 128, 116))
     _hat(S, H, t, float(jig(2.6)))
     said = _said(ex)
     tip = _tongue(S, H, said, t, 0.)

@@ -1,0 +1,42 @@
+{
+ "kind": "checked",
+ "film": "__main__",
+ "times": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5,
+  4.75,
+  5.0,
+  5.25,
+  5.5
+ ],
+ "faults": [
+  "0.00-2.75 s: solid room THROUGH: huang armL into musk's body by 11 cm (worst at 2.75 s)",
+  "0.00-2.75 s: solid room THROUGH: huang body into musk's armR by 12 cm (worst at 2.75 s)",
+  "0.00-2.75 s: solid room THROUGH: huang body into musk's forearmR by 11 cm (worst at 2.75 s)",
+  "0.75-2.00 s: solid room THROUGH: huang armL into musk's armR by 7 cm (worst at 1.25 s)"
+ ],
+ "untested": [],
+ "world": [
+  "THROUGH: RAN on 23 frames of 23",
+  "SEEN: RAN on 23 frames of 23",
+  "OWN: RAN on 23 frames of 23"
+ ],
+ "sha1": "71189924c5b37bb73405e01f3c14636baddc7c2b"
+}

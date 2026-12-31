@@ -870,6 +870,13 @@ auld_musk	place	pair_musk	2475305cea71	2026-12-31	notes/phone/auld_musk/place-pa
 auld_moscow	place	faces	bd6d3bad6b1c	2026-12-31	notes/phone/auld_moscow/place-faces.png
 auld_trump	place	oval close	02df1bc3f437	2026-12-31	notes/phone/auld_trump/place-oval-close.png
 auld_trump	place	oval close	9c8a0a3c1d98	2026-12-31	notes/phone/auld_trump/place-oval-close.png
+auld_boats	place	leap	e3f57c4c3525	2026-12-31	notes/phone/auld_boats/place-leap.png
+auld_boats	place	close	9636d20536b3	2026-12-31	notes/phone/auld_boats/place-close.png
+auld_boats	place	pair	7e0f3a0fb0a8	2026-12-31	notes/phone/auld_boats/place-pair.png
+auld_boats	place	leap	5b92f3278a92	2026-12-31	notes/phone/auld_boats/place-leap.png
+auld_boats	place	close	0f4b89fc1fd5	2026-12-31	notes/phone/auld_boats/place-close.png
+auld_boats	place	pair	5727c6ddc4a1	2026-12-31	notes/phone/auld_boats/place-pair.png
+auld_boats	place	close	ebe0497822bb	2026-12-31	notes/phone/auld_boats/place-close.png
 auld_binface	place	above	ad4217c9218e	2026-12-31	notes/phone/auld_binface/place-above.png
 auld_binface	place	lower	b1afa2d93909	2026-12-31	notes/phone/auld_binface/place-lower.png
 auld_binface	place	village	dda1d458b726	2026-12-31	notes/phone/auld_binface/place-village.png
@@ -890,3 +897,5 @@ auld_binface	place	close	8bd9c45bba04	2026-12-31	notes/phone/auld_binface/place-
 auld_binface	place	three	39ae16546fc2	2026-12-31	notes/phone/auld_binface/place-three.png
 auld_blessed	place	blessed cell	80c4063d8df6	2026-12-31	notes/phone/auld_blessed/place-blessed-cell.png
 auld_blessed	place	blessed cell	e2629c1bce0e	2026-12-31	notes/phone/auld_blessed/place-blessed-cell.png
+auld_musk	place	drones	1f9230c60614	2026-12-31	notes/phone/auld_musk/place-drones.png
+auld_musk	place	four	785700c5e9c3	2026-12-31	notes/phone/auld_musk/place-four.png

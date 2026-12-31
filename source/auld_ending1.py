@@ -33,6 +33,7 @@ crowd.lean_glasses()
 
 
 SHRUG = dict(andy=(4.95, 5.95), kemi=(5.05, 6.05))        # shoulders up, held a moment, down
+JOLT = (.72, 1.45)                             # both startle as they see each other (Sam, 31 Dec: "The startled look didn't read ... Try the startled again")
 _frame = FROM_PLAN.frame                      # noqa: F821
 
 
@@ -41,7 +42,15 @@ def _shrugging(s, w, mk, t, plain_=False):
     f, *rest = _frame(s, w, mk, t, plain_)
     if f.get('ex', {}).get('look'):                                  # eyes on each other, the pupils still well inside the lids
         x, y = f['ex']['look']
-        f['ex']['look'] = (max(-.58, min(.58, x)), y)
+        far = .34 if .6 < t < 1.4 else .58                              # startled: the white shows all round
+        f['ex']['look'] = (max(-far, min(far, x)), y)
+    if JOLT[0] < t < JOLT[1]:                                         # they start: a little hop, shoulders up round the ears, then down
+        u = (t - JOLT[0]) / (JOLT[1] - JOLT[0])
+        up = min(1., u / .18) * min(1., (1 - u) / .55)
+        f['shrug'] = {sd: .06 * up for sd in 'LR'}
+        r = [float(v) for v in f['root']]
+        r[1] += .045 * max(0., 1 - abs(u - .2) / .2)
+        f['root'] = r
     a, b = SHRUG[w]
     if a < t < b:
         u = min(1., (t - a) / .25, (b - t) / .3)

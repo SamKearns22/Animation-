@@ -39,7 +39,7 @@ class Song:
 
     def whole(self, dur, n):
         """The song under the whole film: n samples, faded out over the last `fade` seconds of dur."""
-        y = self.cut(0., n / self.sr)[:n]
+        y = self.cut(0., (n + 1) / self.sr)[:n]      # (n / sr can round to one sample short)
         t = np.arange(n) / self.sr
         return y * np.clip(t / .02, 0, 1) * (np.clip((dur - t) / self.fade, 0, 1) if self.fade else 1.)
 
