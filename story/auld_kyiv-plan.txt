@@ -8,10 +8,10 @@ line 1 zelensky+general+colonel+brigadier+major: For auld lang syne. | at 0, tak
 view: bunker
 people: zelensky, general, colonel, brigadier, major
 zelensky: at 0 5.15, faces us
-general: at -0.48 5.2, faces us
-colonel: at 0.46 5.2, faces us
-brigadier: at 0.93 5.25, faces us
-major: at -0.95 5.25, faces us
+general: at -0.435 5.2, faces us
+colonel: at 0.425 5.2, faces us
+brigadier: at 0.88 5.25, faces us
+major: at -0.88 5.25, faces us
 zelensky hand L: on colonel
 zelensky hand R: on general
 general hand L: on zelensky
@@ -39,6 +39,7 @@ major sways: some
 ## shot close: to 5.5833
 view: bunker_close
 people: zelensky, general, colonel, brigadier, major
+brigadier: at 0.93 5.25, faces us
 zelensky sways: some
 general sways: some
 colonel sways: some

@@ -2,8 +2,10 @@
 pace: 1
 song: auld-lang-syne | from 64.3400
 
-line 1 joan+ted+colin+priya+beth+marcus+yusuf+binface: We'll take a cup of kindness yet, | at 0, takes 5.96, sung
-line 2 joan+ted+colin+priya+beth+marcus: For auld | at 5.96, takes 2.40, sung
+sound: fireworks | at 0, gain .15
+
+line 1 colin+ted+joan+priya+beth+marcus+yusuf+binface: We'll take a cup of kindness yet, | at 0, takes 5.96, sung
+line 2 colin+ted+joan+priya+beth+marcus: For auld | at 5.96, takes 2.40, sung
 line 3 farage+yusuf+binface+joan+ted+colin+priya+beth+marcus: lang syne. | at 8.36, takes 3.14, sung
 
 ## shot ring (down over the village to the ring, in on Farage, out a little to who holds his hands; a held moment; laughter; singing on): to 11.5
@@ -47,12 +49,12 @@ binface turns: 0 | -20 from 5.9 | 0 from 6.9 | -18 from 7.4 | 0 from 9.0
 farage laughs: from 7.5 by 9.0
 yusuf laughs: from 7.4 by 8.8
 binface laughs: from 7.6 by 9.1
-farage sways: some
-yusuf sways: some
-binface sways: some
-joan sways: some
-ted sways: some
-colin sways: some
-priya sways: some
-beth sways: some
-marcus sways: some
+farage sways: big
+yusuf sways: big
+binface sways: big
+joan sways: big
+ted sways: big
+colin sways: big
+priya sways: big
+beth sways: big
+marcus sways: big
