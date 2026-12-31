@@ -2092,7 +2092,7 @@ def _head(S, G):
         roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
     roll += float(J['F'].get('tilt', 0.)) * G['face']
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
-    tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.)      # the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
+    tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.) or (float(J['F'].get('head_turn', 0.)) if v == 'front' and facing else 0.)      # `head_turn` 1 | -1: the measured three-quarter head over a body facing us; the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
     nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))), -14, 14)) if facing else 0.
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5

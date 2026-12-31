@@ -23,7 +23,21 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blocks_face as BF          # noqa: E402
 import film_plan                 # noqa: E402
+
+_load = BF.load
+
+
+def load(name, *a, **k):
+    """The Patriot's eyes (and so his gang's, made from his head) a good deal more open: at phone size his feelings are all in the slot of the balaclava (Sam, 31 Dec: "active and expressive in line with other films")."""
+    P = _load(name, *a, **k)
+    if name == 'patriot':
+        P['eyes'] = {s: dict(e, up=[(x, y * 1.5) for x, y in e['up']], lo=[(x, y * 1.35) for x, y in e['lo']], iris=(*e['iris'][:2], e['iris'][2] * 1.2)) for s, e in P['eyes'].items()}
+    return P
+
+
+BF.load = load
 
 film_plan.film(globals(), 'auld_boats')
 import blocks_auld_boats as AB    # noqa: E402
@@ -31,9 +45,10 @@ import blocks_auld_boats as AB    # noqa: E402
 JUMP = dict(patriot=(.42, -.10, 2.27, .50), gangbig=(.80, -.20, 1.38, .50), gangfit=(1.05, -.14, 1.33, .50))      # s he springs; how far across, away and up from his mark he stood: on the side of their own rib
 AB.sat_sway(FROM_PLAN)            # noqa: F821  whoever is sat sways from the seat up, with everybody else
 AB.jumps(FROM_PLAN, JUMP)         # noqa: F821  across from the rib
-AB.starts(FROM_PLAN, dict(patriot=[(3.35, .08, .6, 0.), (4.70, .13, .8, -.03)],      # noqa: F821  he goes for him, stops short; the man flinches and ducks; hugged, he is lifted off his feet
-                          dina=[(3.39, .05, .8, -.03), (4.73, .07, 1.2, -.09), (8.67, .06, .7, 0.), (9.0, 0., 1.0, .10)]))
-AB.rocks(FROM_PLAN, [(('patriot', 'dina'), 9.7, 11.33, .045)])      # noqa: F821  rocking in the hug
+AB.starts(FROM_PLAN, dict(patriot=[(3.0, .06, .4, 0.), (3.42, .08, .5, 0.), (4.70, .13, .8, -.03), (5.6, .06, .5, 0.)],      # noqa: F821  he goes for him, stops short; the man flinches and ducks; hugged, he is lifted off his feet
+                          dina=[(3.39, .05, .8, -.03), (4.73, .07, 1.2, -.09), (8.67, .06, .7, 0.), (9.0, 0., 1.0, .10)], dinc=[(13.4, 0., 1.0, .14), (15.3, 0., 1.0, .14)]))
+AB.hops(FROM_PLAN, 'joy', dict(gangshort=.16, gangtall=.16, gangold=.13, gangfit=.07, dind=.07))      # noqa: F821  up and down on the beat
+AB.rocks(FROM_PLAN, [(('patriot', 'dina'), 9.7, 11.33, .045), (('gangbig', 'dinc'), 11.34, 16.95, .06), (('gangfit', 'dind'), 11.34, 16.95, -.06)])      # noqa: F821  rocking in the hug
 AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.70, -.20)})      # noqa: F821  into the hug
 AB.lunges(FROM_PLAN, {'patriot': (11.3333, 11.80, .14)})      # noqa: F821  and round to his side
 AB.no_shadows(FROM_PLAN)          # noqa: F821
