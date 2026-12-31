@@ -12,3 +12,7 @@ You are taking over my New Year's film, Auld Lang Syne, from my other account, w
 ### 2026-12-31T14:32:53
 In terms of film subtitles, I would like them to match the Auld Lang Syne track.
 
+### 2026-12-31T14:34:29
+Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit. Close up on the shot. Epstein in the middle with his hands round them both.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
