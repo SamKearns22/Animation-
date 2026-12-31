@@ -3,11 +3,71 @@
 
 # oldlady: the little old lady with the sign (invented)
 body: 1.54 m, build straight, woman
-skin: 242 208 186 | hair: curly, 224 222 216
+skin: 242 208 186 | hair: curly, 244 243 238
 face: aged ++, face_wide +
-eyes: 96 118 134 | lips: 196 128 120 | brows: 176 172 166
+eyes: 96 118 134 | lips: 196 128 120 | brows: 206 202 196
 outfit: jumper 226 138 170, trousers 236 236 230, shoes 34 34 40
 flat: auld_protest frock
+
+# walter: the man in rust who holds the FREE PALESTINE board up in front of his face: white beard, keffiyeh, sat low (invented)
+body: 1.56 m, build average, man
+skin: 240 202 176 | hair: bald, 232 230 224
+face: aged ++, nose_long +
+beard: santa 232 230 224
+outfit: jumper 150 64 36, trousers 74 62 56, shoes 60 48 42
+flat: overcoat 152 66 38, scarf 238 236 226
+
+# hassan: the man on the left in maroon: brown skin, short grey hair, dark square glasses (invented)
+body: 1.74 m, build stocky, man
+skin: 176 116 78 | hair: crop, 158 154 150
+face: aged ++, face_wide +
+glasses: 40 34 36
+outfit: jumper 78 30 44, trousers 58 48 58, shoes 52 46 48
+flat: overcoat 98 36 56
+
+# idris: the man on the right in mauve: long grey hair, grey moustache and beard, keffiyeh (invented)
+body: 1.74 m, build average, man
+skin: 214 162 116 | hair: long, 196 194 192
+face: aged ++, nose_long +
+beard: short 200 198 194
+outfit: jumper 104 96 116, trousers 74 70 84, shoes 52 46 48
+flat: overcoat 116 108 130, scarf 238 236 226
+
+# desmond: the tall bald man in a mauve-grey coat over a pale blue shirt (invented)
+body: 1.90 m, build slim, man
+skin: 158 102 70 | hair: bald, 60 50 46
+face: chin_long ++, aged +
+outfit: jumper 196 210 224, trousers 58 58 70, shoes 44 40 44
+flat: overcoat 112 102 126
+
+# graham: the lad in the teal jumper, brown hair (invented)
+body: 1.84 m, build average, man
+skin: 240 202 176 | hair: side, 92 66 48
+face: chin_long +, face_wide +
+outfit: jumper 36 80 88, trousers 72 58 50, shoes 60 46 40
+
+# leonard: balding, dark hair at the sides, glasses, beige jacket over a white shirt (invented)
+body: 1.70 m, build heavy, man
+skin: 240 202 176 | hair: receding, 86 72 64
+face: aged ++, face_wide ++
+glasses: 60 50 46
+outfit: jumper 236 234 226, trousers 92 80 66, shoes 84 60 44
+flat: overcoat 176 150 108
+
+# amina: navy coat, keffiyeh, dark curls going grey (invented)
+body: 1.65 m, build hourglass, woman
+skin: 118 76 54 | hair: curly, 62 54 54
+face: aged +
+outfit: jumper 48 58 92, trousers 44 44 56, shoes 52 46 48
+flat: overcoat 40 50 88, scarf 238 236 226
+
+# steward: a steward in an orange tabard: brown bob, glasses (invented)
+body: 1.66 m, build full, woman
+skin: 168 108 72 | hair: bob, 104 66 44
+face: aged +
+glasses: 50 40 40
+outfit: jumper 96 42 58, trousers 58 58 70, shoes 52 46 48
+flat: auld_protest steward
 
 # senior: the senior Met officer, in uniform (invented)
 body: 1.85 m, build athletic, man
@@ -17,21 +77,37 @@ beard: stubble 58 46 40
 outfit: jumper white, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest senior
 
-# constable: a tall officer in the long yellow coat, in uniform (invented)
+# jenkins: Jenkins, the ginger officer the senior man shouts at: black top and body armour, no cap, never a gun (invented)
 body: 1.88 m, build slim, man
-skin: 240 202 176 | hair: crop, 168 96 52
+skin: 242 206 182 | hair: side, 196 112 56
+face: chin_long +, nose_long +
+eyes: 96 122 140 | brows: 176 104 58
+outfit: jumper 40 42 52, trousers 44 44 52, shoes 34 34 40
+flat: auld_protest armour
+
+# constable: the pale, slim young officer who folds his arms, the long yellow coat, in uniform (invented)
+body: 1.88 m, build slim, man
+skin: 240 202 176 | hair: crop, 96 70 52
 face: chin_long +, nose_long +
 eyes: 96 122 140
 outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest hivis
 
-# sergeant: a heavy older officer, moustache, in the vest, in uniform (invented)
-body: 1.76 m, build heavy, man
-skin: 236 190 160 | hair: crop, 150 146 142
-face: face_wide ++, aged ++
-beard: moustache 150 146 142
-outfit: jumper white, trousers 44 44 52, shoes 34 34 40
-flat: auld_protest vest
+# sergeant: olive skin, stubble, the long yellow coat, in uniform (invented; the film's second officer from the right)
+body: 1.82 m, build athletic, man
+skin: 224 178 136 | hair: crop, 70 50 40
+face: jaw_wide +
+beard: stubble 74 58 46
+outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
+flat: auld_protest hivis
+
+# bobby: the Black officer with the full black beard, the long yellow coat, in uniform (invented)
+body: 1.86 m, build average, man
+skin: 118 76 54 | hair: crop, 44 38 40
+face: face_wide -
+beard: short 40 34 36
+outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
+flat: auld_protest hivis
 
 # policewoman: the woman officer, in uniform (invented)
 body: 1.68 m, build athletic, woman
@@ -40,79 +116,3 @@ face: size 1.0
 outfit: jumper 212 218 62, trousers 44 44 52, shoes 34 34 40
 flat: auld_protest hivis
 
-# bobby: a young bearded officer in the vest, in uniform (invented)
-body: 1.80 m, build average, man
-skin: 186 130 92 | hair: crop, 44 38 40
-face: face_wide -
-beard: short 44 38 40
-outfit: jumper white, trousers 44 44 52, shoes 34 34 40
-flat: auld_protest vest
-
-# walter: the old man who holds up the board, sat low (invented)
-body: 1.56 m, build slim, man
-skin: 240 202 176 | hair: bald, 214 212 206
-face: aged ++, nose_long +
-beard: santa 214 212 206
-outfit: jumper 150 74 48, trousers 92 80 66, shoes 84 60 44
-flat: overcoat 124 78 50, scarf 214 196 150
-
-# maureen: grey bob, plum quilted coat (invented)
-body: 1.61 m, build full, woman
-skin: 240 202 176 | hair: bob, 168 166 164
-face: aged ++, face_wide +
-glasses: 60 52 58
-outfit: jumper 110 62 84, trousers 74 74 78, shoes 58 44 48
-flat: puffer 112 62 86, scarf 206 178 106
-
-# hassan: big man in his fifties, long camel coat (invented)
-body: 1.79 m, build heavy, man
-skin: 186 130 92 | hair: crop, 92 88 88
-face: aged ++, face_wide +
-beard: short 104 100 98
-outfit: jumper 74 78 92, trousers 58 62 78, shoes 52 46 48
-flat: overcoat 168 128 82
-
-# amina: middle aged, dark curls going grey, green coat (invented)
-body: 1.65 m, build hourglass, woman
-skin: 142 94 66 | hair: curly, 62 54 54
-face: aged +
-outfit: jumper 206 160 74, trousers 52 66 98, shoes 84 60 44
-flat: overcoat 70 104 84, scarf 188 84 66
-
-# graham: tall, thin, seventies, navy anorak (invented)
-body: 1.84 m, build older, man
-skin: 236 190 160 | hair: side, 196 194 188
-face: aged ++, chin_long ++, nose_long ++
-glasses: 110 96 84
-outfit: jumper 62 78 108, trousers 118 108 92, shoes 120 74 48
-flat: coat, hood
-
-# dorothy: tiny, eighties, long white hair tied back, mustard coat (invented)
-body: 1.50 m, build slim, woman
-skin: 242 208 186 | hair: bun, 214 212 206
-face: aged ++, face_wide -
-outfit: jumper 188 142 66, trousers 92 80 66, shoes 84 60 44
-flat: overcoat 190 144 70, scarf 92 126 126
-
-# keith: sixty, stocky, flat grey crop, brown jumper under a green quilted coat (invented)
-body: 1.72 m, build stocky, man
-skin: 240 202 176 | hair: crop, 150 146 142
-face: aged ++, jaw_wide ++
-outfit: jumper 92 104 74, trousers 52 66 98, shoes 52 46 48
-flat: puffer 90 102 72
-
-# linda: fifties, copper hair, rust coat (invented)
-body: 1.70 m, build pear, woman
-skin: 240 202 176 | hair: long, 150 86 54
-face: aged +, nose_long +
-outfit: jumper 226 220 206, trousers 58 62 78, shoes 120 74 48
-flat: overcoat 160 82 56, scarf 72 92 122
-
-# desmond: seventies, white beard, beanie (invented)
-body: 1.75 m, build average, man
-skin: 104 68 50 | hair: bald, 200 198 192
-face: aged ++, face_wide +
-beard: short 200 198 192
-glasses: 40 34 36
-outfit: jumper 96 50 56, trousers 44 44 50, shoes 52 46 48
-flat: overcoat 78 82 96, scarf 176 72 62

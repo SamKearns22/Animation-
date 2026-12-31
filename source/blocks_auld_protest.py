@@ -6,6 +6,9 @@ In a people file, one line:   flat: auld_protest WORD[, more]
   senior ................... the senior officer: white shirt tucked in, black tie, black epaulettes, a blank name bar, the chequered peaked cap, blue sunglasses
   hivis .................... an officer's long yellow coat: silver bands, the blue and white chequered band, a POLICE patch, the cap
   vest ..................... the same over a white shirt and black tie, no sleeves; the cap
+  armour ................... Jenkins: black top, black body armour, a white POLICE patch on the chest; no cap, never a gun
+  steward .................. an orange tabard with silver bands over their own jumper
+A scarf of the colour 238 236 226 (`overcoat R G B, scarf 238 236 226`) is drawn as a keffiyeh: white, a black net over it, a fringe.
   hooked [R G B] ........... a protester's zipped autumn coat, a knitted scarf; `scarf R G B`
 
 Held (a plan's `A holds: ...`, with `A arms: placard`, `aloft` or `stick`):  `both oppose` her sign | `both free` the FREE PALESTINE board | `R flag` a Palestinian flag on a stick
@@ -41,7 +44,8 @@ CARD = (240, 238, 228)
 LOWER = [CARD]                          # the colour of the part of her sign that must never be seen (the `sign` check changes it)
 SIGN = ('I OPPOSE', 'GENOCIDE', 'I SUPPORT')      # and nothing else, ever
 
-FO.GLASSES['rims'] = dict(FO.GLASSES['round'], w=6.5, c=(206, 92, 126), arm_w=5)
+RIM = [(54 + 41 * np.cos(t), 6 + 38 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+FO.GLASSES['rims'] = dict(FO.GLASSES['round'], rim=RIM, w=11, c=(224, 104, 144), arm_w=6, bridge=[(-13, 2), (0, -3), (13, 2)], arm=(95, 4, -4))      # the film's: big, round, striped pink and white (the white: _stripes)
 FO.GLASSES['shades'] = dict(rim=[(12, -8), (22, -15), (58, -17), (92, -13), (99, -4), (95, 14), (82, 32), (60, 39), (38, 34), (21, 18)], z=60, bow=.0042, bridge=[(-15, -6), (0, -10), (15, -6)], arm=(97, -6, -6), w=4.6, c=(52, 50, 56),
                             glint=1., lens=LENS, arm_w=4.2)
 
@@ -321,16 +325,93 @@ def _boards(S, G):
             S.shape(S.poly([c + d * r, c + e / np.linalg.norm(e) * r, c - d * r, c - e / np.linalg.norm(e) * r]), SILVER, .4)
 
 
+def _stripes(S, G):
+    """The white stripes on her pink glasses."""
+    import blocks_poses as PO
+    if G['view'] != 'front':
+        return
+    at = PO.spots(G)['at']
+    for sg in (-1, 1):
+        for i in range(9):
+            a, b = 2 * np.pi * i / 9, 2 * np.pi * (i + .5) / 9
+            q = [(r, t) for r, ts in ((1.09, np.linspace(a, b, 5)), (.91, np.linspace(b, a, 5))) for t in ts]
+            S.fill(S.poly(np.array([at(sg * (54 + 41 * r * np.cos(t)), 6 + 38 * r * np.sin(t)) for r, t in q])), WHITE)
+
+
 def _over(S, G):
+    if G['s']['uni'].get('kind') == 'frock':
+        _stripes(S, G)
     if G['s']['uni'].get('kind') == 'senior':
         _boards(S, G)
     if G.get('sat', 0) <= 1 and G['s']['uni'].get('cap'):
         cap(S, G)
 
 
-for _k, _p, _c, _own in (('senior', _senior, 'shirt', False), ('hivis', _coat, 'coat', False), ('vest', _vest, 'shirt', True), ('frock', _frock, 'frock', False)):
+def _armour(S, G, m):
+    """Jenkins: a black vest over a black top, POLICE on a white patch."""
+    o = On(S, G, m)
+    n, w = FL._neck_w(G), o.w
+    c = (52, 54, 64)
+    if not o.side:
+        half = [(n * 1.10, .50), (n + .055, .495), (w(.40) * .74, .40), (w(.30) * .90, .30), (.5, .27), (.5, .03)]
+        o.piece([(-x, y) for x, y in half[::-1]] + half, c, .9)
+    o.piece([(-.074, .335), (.074, .335), (.074, .292), (-.074, .292)], WHITE, .7)
+    UN.letters(S, 'POLICE', lambda a, b: o.at([(a, .3135 + b)])[0], .118, BLACK, m)
+    if o.v == 'front':
+        _radio(o, -.112, .385)
+        for x in (-.105, -.035, .035, .105):
+            o.piece([(x - .029, .150), (x + .029, .150), (x + .029, .062), (x - .029, .062)], (42, 44, 54), .7)
+            o.line([(x - .029, .128), (x + .029, .128)], .6)
+
+
+def _tabard(S, G, m):
+    """The steward's orange waistcoat, two silver bands round it."""
+    o = On(S, G, m)
+    n, w = FL._neck_w(G), o.w
+    half = [(n * 1.10, .55), (n + .060, .515), (w(.44) * .74, .43), (w(.36) * .78, .36), (w(.30) * .90, .30), (w(.24) * 1.1, .262), (.5, .02)]
+    q = [(-x, y) for x, y in half[::-1]] + [(-n * .98, .475), (0, .33), (n * .98, .475)] + half
+    o.piece(q, (232, 120, 40), 1)
+    k = o.S.poly(o.at(q)) & m
+    for y in (.215, .115):
+        o.piece([(-.6, y - .017), (.6, y - .017), (.6, y + .017), (-.6, y + .017)], SILVER, .6, clip=k)
+    o.line([(0, .33), (0, .02)], .9)
+    o.line([(-.6, .02), (.6, .02)], .9)
+
+
+for _k, _p, _c, _own in (('armour', _armour, 'coat', False), ('steward', _tabard, 'none', False), ('senior', _senior, 'shirt', False), ('hivis', _coat, 'coat', False), ('vest', _vest, 'shirt', True), ('frock', _frock, 'frock', False)):
     FL.KIT['protest_' + _k] = dict(paint=_p, collar=_collar(_p, _c), arm=_sleeve(_c), over=_over, **(dict(own=True) if _own else {}))
 
+
+KEFF, _KNIT = (238, 236, 226), UN._scarf
+
+
+def _scarf(S, G, c):
+    """A keffiyeh for a scarf of the colour KEFF (any other colour: the kit's own knitted one): one long end down the front, a black net over it, a fringe."""
+    if tuple(c) != KEFF or G['view'] != 'front':
+        return _KNIT(S, G, c)
+    from blocks_dd_b import stand
+    y0, y1, w = .10, .49, .036
+    P = lambda q: FL.body(G, np.asarray(q, float))                          # noqa: E731
+    for i in range(7):                                                      # the fringe
+        x = -w + .004 + i * (2 * w - .008) / 6
+        S.line(P([(x, y0 + .004), (x + .002, y0 - .026)]), .8)
+    m = S.poly(P([(-w, y0), (w, y0), (w * .92, y1), (-w * .92, y1)]))
+    S.shape(m, KEFF, .9)
+    for i in range(-2, 10):
+        y = y0 + i * .048
+        S.line(P([(-w, y), (w, y + .072)]), .7, clip=m)
+        S.line(P([(w, y), (-w, y + .072)]), .7, clip=m)
+    keep = G.get('stand')
+    stand(S, G, KEFF, .556, .438, 1.46)
+    q, n = G['stand'], FL._neck_w(G)
+    for i in range(-5, 6):
+        S.line(P([(i * .030, .43), (i * .030 + .050, .56)]), .6, clip=q)
+        S.line(P([(i * .030, .43), (i * .030 - .050, .56)]), .6, clip=q)
+    G['stand'] = q if keep is None else q | keep
+    assert n
+
+
+UN._scarf = _scarf
 
 # ------------------------------------------------------------------------------------------------ the signs and the flags
 import blocks_poses as PO               # noqa: E402
@@ -341,7 +422,7 @@ _STATE = PO._st
 
 
 def _st(G, sd, name):
-    """Three more places for a pair of hands: `placard` (the sides of a card in front of the chest), `aloft` (the lower corners of a board held up over the head), `stick` (a flag's stick, up beside the shoulder)."""
+    """Three more places for a pair of hands: `placard` (the sides of a card in front of the chest), `aloft` (the lower corners of a board held up in front of the face, as in the film), `stick` (a flag's stick, up beside the shoulder)."""
     if name not in ('placard', 'aloft', 'stick'):
         return _STATE(G, sd, name)
     s, k = G['s'], G['k']
@@ -354,7 +435,7 @@ def _st(G, sd, name):
         H, d = at(.240 if not G['side'] else FL._w(G, .22)[1] + .16, .365 * s.get('size', 1.) / .92), (ax * o * .10 + up)
     elif name == 'aloft':
         q = PO.spots(G)['crown']
-        H, d = q + ax * o * .325 * k + up * .015 * k, (-ax * o * .10 + up)
+        H, d = q + ax * o * .350 * k - up * .262 * k, (-ax * o * .10 + up)
     else:
         H, d = at(FL._joint(s) + .070 if not G['side'] else FL._w(G, .3)[1] + .20, .370), (ax * o * .22 + up)
     d = B.unit(np.asarray(d, float))
@@ -417,23 +498,44 @@ def oppose(S, G, sd, how):
     if LOWER[0] != CARD:
         S.fill(S.poly(at([(-w / 2, y0), (w / 2, y0), (w / 2, LINE), (-w / 2, LINE)])) & m, LOWER[0])
     if G['view'] != 'back':
-        _words(S, at, SIGN, w * .79, y1 - .028, (36, 34, 40), size=.076, gap=.022)
+        _words(S, at, SIGN, w * .79, y1 - .021, (36, 34, 40), size=.074, gap=.020)
     if not how.get('free'):
         PO._thumbs(S, G, sd, how.get('two'))
 
 
 def free(S, G, sd, how):
-    """The FREE PALESTINE board: a wide one, on the hands of whoever holds it up over his head."""
-    w, y0, y1 = .74, -.030, .248
+    """The FREE PALESTINE board: a wide one, held up in front of the face of the man in rust."""
+    w, y0, y1 = .78, -.062, .304
     got = _card(S, G, sd, how, w, y0, y1)
     if got is None:
         return
     at, m = got
     S.shape(m, CARD, 1)
     if G['view'] != 'back':
-        _words(S, at, ('FREE', 'PALESTINE'), w * .74, y1 - .024, (36, 34, 40), size=.096, gap=.018)
+        _words(S, at, ('FREE', 'PALESTINE'), w * .70, y1 - .032, (36, 34, 40), size=.116, gap=.034)
     if not how.get('free'):
         PO._thumbs(S, G, sd, how.get('two'))
+
+
+def board(S, G, sd, how):
+    """One of the crowd's boards. how: words, ink."""
+    w, y0, y1 = .56, -.10, .235
+    got = _card(S, G, sd, how, w, y0, y1)
+    if got is None:
+        return
+    at, m = got
+    S.shape(m, CARD, 1)
+    _words(S, at, how['words'], w * .84, y1 - .040, how['ink'], size=.108, gap=.030)
+    PO._thumbs(S, G, sd, how.get('two'))
+
+
+def tall(S, G, sd, how):
+    """The big flags at the back: on a long pole, all flying the same way, over everybody's heads."""
+    at, o, k = PO._prop(S, G, sd, dict(how, tilt=how.get('tilt', 0.)))
+    h = how.get('high', 1.35)
+    S.shape(S.poly(at([(-.011, -.30), (.011, -.30), (.011, h + .02), (-.011, h + .02)])), STICK, .8)
+    banner(S, lambda q: at(np.asarray(q, float) + [.011, h]), 1.08, .64, how.get('phase', 0.), 1, .030)
+    PO._thumbs(S, G, sd)
 
 
 def banner(S, at, w, h, phase=0., flip=1, wave=.016):
@@ -464,25 +566,28 @@ def flag(S, G, sd, how):
         PO._thumbs(S, G, sd)
 
 
-FL.HELD.update(oppose=oppose, free=free, flag=flag)
+FL.HELD.update(oppose=oppose, free=free, flag=flag, board=board, tall=tall)
 FL.CHEST_WIDE.update(('oppose', 'free'))
 
 
 # ------------------------------------------------------------------------------------------------ the crowd behind them
-"""The square behind the singers: rows of protesters, mostly older, in autumn coats, some with flags. Each is drawn once for each mouth (and each beat of a flag), kept on disk, and sways as one piece about their feet."""
-ROWS = ((6.3, 7), (7.7, 9), (9.5, 11), (11.8, 13), (14.8, 15))          # metres from the lens, how many
+"""The film's own crowd (Power Crime Action): row upon row of mostly older people sat on folding chairs in coats of maroon, navy, tan, grey, teal and rust, many in keffiyehs, some with boards, and behind them those who stand, a wall of big
+Palestinian flags over their heads. Each is drawn once for each mouth (and each beat of a flag), kept on disk, and sways: who stands, as one piece about their feet; who sits, from the seat up."""
+ROWS = ((4.8, 6, 1.), (5.6, 7, 1.), (6.5, 8, 1.), (7.6, 9, .9), (8.9, 10, .75), (10.4, 12, .3), (12.3, 14, 0.), (14.8, 17, 0.))          # metres from the lens, how many, the share who sit
 LEAN = 2.6                               # how far they sway each way (degrees), on the song's own beat
-HAZE, DARK = (34, 44, 78), (.30, .52)    # the night the far rows sink into; how much of the day is gone from the nearest row and the farthest (the singers in front: .26)
-COATS = ((124, 78, 50), (168, 128, 82), (70, 104, 84), (112, 62, 86), (78, 82, 96), (190, 144, 70), (160, 82, 56), (62, 78, 108), (92, 104, 74), (128, 52, 56), (150, 140, 124), (56, 60, 70))
-SCARVES = ((214, 196, 150), (188, 84, 66), (92, 126, 126), (72, 92, 122), (206, 178, 106), (226, 220, 206), None, None)
+HAZE, DARK = (34, 44, 78), (.26, .46)    # the night the far rows sink into; how much of the day is gone from the nearest row and the farthest (the singers in front: .26)
+SEAT, METAL = .42, (74, 76, 86)
+COATS = ((92, 34, 52), (38, 46, 82), (152, 122, 80), (78, 80, 90), (36, 78, 84), (148, 66, 38), (112, 104, 124), (60, 56, 50), (92, 34, 52), (62, 70, 96), (86, 92, 60), (52, 52, 58))
+SCARVES = (KEFF, None, KEFF, None, None, (206, 178, 106), None)
+SAYS = ((('FREE', 'PALESTINE'), (36, 34, 40)), (('FREE', 'PALESTINE'), (190, 40, 46)), (('CEASEFIRE', 'NOW'), (36, 34, 40)), (('FREE', 'PALESTINE'), (30, 112, 66)))       # what the crowd's boards say in that film, and in what ink
 _CARDS = {}
 
 
-def _marcher(i):
-    """The i-th of the crowd: a CAST entry, whether they carry a flag, and which side."""
+def _marcher(i, sat):
+    """The i-th of the crowd: a CAST entry, and what they hold (None, board or tall)."""
     r = np.random.default_rng(9001 + 17 * i)
     sex = 'mw'[(i * 5 + i // 7) % 2]
-    old = r.random() < .72
+    old = r.random() < .78
     build = str(r.choice(['older', 'average', 'heavy', 'slim', 'stocky'] if sex == 'm' else ['pear', 'full', 'straight', 'slim', 'hourglass']))
     s = FO.someone(4100 + i, sex, None, build, 'jumper')
     a = list(FO.MADE[s['face']])
@@ -490,10 +595,10 @@ def _marcher(i):
     skin = a[6]
     s['face'] = FO.head(base='man' if sex == 'm' else 'woman', hair=hair, shape=a[2], nose=a[3], glasses=str(r.choice(['round', 'square'])) if r.random() < .4 else None, beard=a[5], skin=skin,
                         col=str(r.choice(['grey', 'white'])) if old else a[7], old=2 if old else 1)
-    c, sc = COATS[(i * 7 + 3) % len(COATS)], SCARVES[int(r.integers(len(SCARVES)))]
-    word = ('overcoat', 'puffer', 'overcoat')[i % 3]
-    s = UN.dress_as(s, f'{word} {c[0]} {c[1]} {c[2]}' + (f', scarf {sc[0]} {sc[1]} {sc[2]}' if sc else ''))
-    return s, 'RL'[i % 2] if r.random() < .22 else None
+    c, sc = COATS[(i * 7 + 3) % len(COATS)], SCARVES[(i * 3 + i // 5) % len(SCARVES)]
+    s = UN.dress_as(s, f'overcoat {c[0]} {c[1]} {c[2]}' + (f', scarf {sc[0]} {sc[1]} {sc[2]}' if sc else ''))
+    u = r.random()
+    return s, ('board' if u < .34 else None) if sat else ('tall' if u < .82 else None)
 
 
 def _crowd_cards(view):
@@ -503,7 +608,7 @@ def _crowd_cards(view):
 
     import body as BY
     k = BY.SS
-    key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, DARK, 8)).encode()).hexdigest()[:12]
+    key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, DARK, 13)).encode()).hexdigest()[:12]
     if key in _CARDS:
         return _CARDS[key]
     f = os.path.join(os.path.dirname(HERE), 'out', f'auld_protest-crowd-{key}.pkl')
@@ -513,13 +618,13 @@ def _crowd_cards(view):
     import multiprocessing
     from concurrent.futures import ProcessPoolExecutor
     jobs, i = [], 0
-    for d, n in ROWS:
+    for d, n, sit in ROWS:
         ppm = view['lens'] * k / d
         r = np.random.default_rng(int(d * 10))
         gap = 1080 * k / ppm * 1.12 / n
         for j in range(n):
             x = (j - (n - 1) / 2) * gap + (gap * .25 if n % 2 else -gap * .25) + float(r.uniform(-.12, .12)) * gap
-            jobs.append((i, d, ppm, 540 * k + x * ppm, view['horizon'] * k + view['up'] * ppm, float(r.uniform(-.22, .22)), float(r.uniform(0, 1))))
+            jobs.append((i, d, ppm, 540 * k + x * ppm, view['horizon'] * k + view['up'] * ppm, float(r.uniform(-.22, .22)), float(r.uniform(0, 1)), bool(r.random() < sit), abs(x / d + .039) < .16))      # the last: right behind her sign (she stands at -.14, 3.6): no board there, its letters peeped out beside hers
             i += 1
     if multiprocessing.current_process().daemon or multiprocessing.parent_process() is not None:
         out = [_one(q) for q in jobs]
@@ -540,44 +645,61 @@ def _one(job):
     import blocks_crowd as BC
     import rustic
     rustic.wear(rustic.look_of('auld_protest'))
-    i, d, ppm, ox, oy, late, beat = job
-    s, fl = _marcher(i)
+    i, d, ppm, ox, oy, late, beat, sat, clear = job
+    cv2.setNumThreads(1)
+    import places_parts              # noqa: F401  (first: places_estate and places_furniture read each other)
+    import places_estate as PE
+    from PIL import Image
+    s, thing = _marcher(i, sat)
+    thing = None if clear and thing == 'board' else thing
     who = f'marcher_{i}'
     B.CAST[who] = s
+    r = np.random.default_rng(50 + i)
+    sd = 'RL'[i % 2]
+    words, ink = SAYS[int(r.integers(len(SAYS)))]
+    high = float(r.uniform(1.20, 1.55))
     cards = []
-    for q in range(4 if fl else 2):
-        g = PO.stand(who)
+    for q in range(4 if thing == 'tall' else 2):
+        g = PO.sit(who, SEAT) if sat else PO.stand(who)
         g['ex'] = dict(say=(1, 5, 1, 4)[q], jaw=.6 * (q % 2))
-        if fl:
-            g['arms'], g['held'] = {fl: 'stick', 'RL'[fl == 'R']: 'hang'}, {fl: dict(kind='flag', phase=q / 4)}
+        if thing == 'tall':
+            g['arms'], g['held'] = {sd: 'stick', 'RL'[sd == 'R']: 'hang'}, {sd: dict(kind='tall', phase=q / 4, high=high)}
+        elif thing:
+            g['arms'], g['held'] = {'L': 'placard', 'R': 'placard'}, {k: dict(kind='board', two=True, words=words, ink=ink) for k in 'LR'}
+        elif sat:
+            g['arms'] = {'L': 'lap', 'R': 'lap'}
         G = FL.track(who, [g], view='front')[0]
-        im, x0, y0 = BC.card(G, dict(px=ppm, ox=ox, oy=oy)) if not fl else _wide(BC, G, ppm, ox, oy)
-        import places_parts              # noqa: F401  (first: places_estate and places_furniture read each other)
-        import places_estate as PE
-        from PIL import Image
+        im, x0, y0 = _wide(BC, G, ppm, ox, oy, sat, thing == 'tall')
         far = [ROWS[0][0], ROWS[-1][0]]
         im = np.array(PE.nightfall(Image.fromarray(im), float(np.interp(d, far, DARK))))
-        h = float(np.interp(d, far, [.04, .30]))
+        h = float(np.interp(d, far, [.02, .24]))
         im[..., :3] = np.round(im[..., :3] * (1 - h) + np.array(HAZE) * h).astype(np.uint8)
         cards.append((im, x0, y0))
-    return dict(d=d, foot=(ox, oy), cards=cards, late=late, beat=beat, flag=bool(fl))
+    return dict(d=d, foot=(ox, oy), cards=cards, late=late, beat=beat, flag=thing == 'tall', seat=oy - SEAT * ppm if sat else None)
 
 
-def _wide(BC, G, ppm, ox, oy):
-    """A card with room for a flag: the crowd kit's own card is cut close round the body."""
+def _wide(BC, G, ppm, ox, oy, sat=False, tall_=False):
+    """A card with room for a flag or a board: the crowd kit's own card is cut close round the body."""
     c = G['J']['P'][0]
-    w, h = int(2.6 * ppm), int(2.9 * ppm)
-    x0, y0 = int(ox + (c - 1.3) * ppm), int(oy - 2.75 * ppm)
+    up, left, right = (1.60, .55, .55) if sat else (3.15, .60, 1.75) if tall_ else (2.05, .55, .55)
+    w, h = int((left + right) * ppm), int((up + .12) * ppm)
+    x0, y0 = int(ox + (c - left) * ppm), int(oy - up * ppm)
     at = ((x0 + w / 2 - ox) / ppm, (oy - y0 - h / 2) / ppm)
     im = []
     for bg in ((0, 0, 0), (255, 255, 255)):
         S = FL.Sheet((w, h), at, ppm, bg=bg)
         FL.shadow(S, G)
+        if sat:
+            FL.chair(S, 0., SEAT, col=METAL, front=True)
         FL.person(S, G)
         im.append(S.done().astype(np.float32))
     a = np.clip(1 - (im[1] - im[0]).mean(-1) / 255, 0, 1)
     col = np.where(a[..., None] > .004, im[0] / np.maximum(a[..., None], .004), 0)
-    return np.dstack([np.clip(col, 0, 255), a * 255]).round().astype(np.uint8), x0, y0
+    im = np.dstack([np.clip(col, 0, 255), a * 255]).round().astype(np.uint8)
+    ys, xs = np.nonzero(im[..., 3])                                      # only the drawing itself is kept, and a little round it for the sway
+    p = 6
+    u, v, r_, b_ = max(0, xs.min() - p), max(0, ys.min() - p), xs.max() + p, ys.max() + p
+    return im[v:b_, u:r_].copy(), x0 + int(u), y0 + int(v)
 
 
 def crowd(t, view, sway=lambda t: 0., singing=True):
@@ -598,10 +720,19 @@ def crowd(t, view, sway=lambda t: 0., singing=True):
                 im, x0, y0 = q['cards'][i]
                 p = Image.fromarray(im)
                 c = (q['foot'][0] - x0, q['foot'][1] - y0)
-                p = p.rotate(a, Image.BICUBIC, center=c)
+                if q['seat'] is None:
+                    e = int(abs(math.sin(math.radians(a))) * p.height) + 2      # room at the sides for the lean
+                    p = p.transform((p.width + 2 * e, p.height), Image.AFFINE, (1, 0, -e, 0, 1, 0))
+                    p = p.rotate(a, Image.BICUBIC, center=(c[0] + e, c[1]))
+                    x0 -= e
+                else:                                                      # sat: the chair and the legs stay put, he leans from the seat up
+                    z, u = int(q['seat'] - y0), math.tan(math.radians(a))
+                    up = p.transform(p.size, Image.AFFINE, (1, -u, u * z, 0, 1, 0), Image.BICUBIC).crop((0, 0, p.width, z))
+                    p = p.copy()
+                    p.paste(up, (0, 0))
                 img.paste(p, (x0, y0), p)
         return go
-    return [(d, row(d), ('crowd', d, n)) for d, _ in ROWS]
+    return [(d, row(d), ('crowd', d, n)) for d, *_ in ROWS]
 
 # ------------------------------------------------------------------------------------------------ on a person
 def _face(s, **new):
@@ -628,10 +759,14 @@ def dress(s, words):
         s['face'] = _face(s, glasses='shades')
     elif kind == 'vest':
         s.update(wear='tucked_jumper', top=WHITE, legs=INKY, shoe=BLACK)
+    elif kind == 'armour':
+        s.update(wear='plain_jumper', top=(40, 42, 52), legs=INKY, shoe=BLACK)
+    elif kind == 'steward':
+        s.update(wear='plain_jumper')
     elif kind == 'hivis':
         s.update(wear='plain_jumper', top=YELLOW, legs=INKY, shoe=BLACK)
     else:
-        raise ValueError(f'flat: auld_protest {words!r}: frock, senior, hivis or vest')
+        raise ValueError(f'flat: auld_protest {words!r}: frock, senior, hivis, vest, armour or steward')
     s.pop('short', None), s.pop('seam', None)
-    s.update(kit='protest_' + kind, uni=dict(kind=kind, cap=kind != 'frock' and 'no cap' not in more))
+    s.update(kit='protest_' + kind, uni=dict(kind=kind, cap=kind in ('senior', 'hivis', 'vest') and 'no cap' not in more))
     return s

@@ -27,7 +27,7 @@ import film_plan                 # noqa: E402
 import blocks_auld_protest as protest      # noqa: E402  (their clothes, her sign, the board, the flags, the crowd behind)
 
 film_plan.film(globals(), 'auld_protest')
-VIEWS = {'square': dict(up=1.6, horizon=860, lens=1200), 'square waist': dict(up=1.6, horizon=660, lens=1800)}      # as in story/auld_protest-places.txt
+VIEWS = {'square': dict(up=1.75, horizon=860, lens=1200), 'square waist': dict(up=1.75, horizon=600, lens=1800)}      # as in story/auld_protest-places.txt
 
 protest.B.CAST['walter']['above'] = .32      # the board he holds up stands over his head: his drawing's page is that much taller
 
