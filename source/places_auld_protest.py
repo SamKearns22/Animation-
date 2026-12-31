@@ -7,7 +7,6 @@ column-1, column-lion, lion-1). Pieces, each at its real size, placed as any pla
   column foot .......... Nelson's Column from the ground: steps, pedestal, bronze relief, cornice, and the fluted shaft, which runs out of the top of the picture
   bronze lion .......... one of the four, lying on its granite block, facing left (faces right: `flip 1`)
   square lamp .......... an old lamp post with its glass lantern
-  knee blanket ......... a tartan rug over the knees of somebody sat low, facing us: it hangs to the ground in front of him (put it .10 nearer than he is)
 
 It is NIGHT here (Sam, 31 Dec): every colour goes through places_estate.night, by DARK for the square and by LIGHT_ON for the Gallery front, which is floodlit; windows and lamps are lit and keep their own colour.
 No words or letters on any of it.
@@ -217,33 +216,6 @@ def square_lamp(p, img, cam, a, t):
     F.poly([(-.33, 0, 4.85), (.33, 0, 4.85), (.08, 0, 5.15), (-.08, 0, 5.15)], c, INK, DT)
     F.line([(0, -.01, 4.2), (0, -.01, 4.85)], INK, THIN)
 
-
-
-@piece('knee blanket', (.66, .04, .12), {}, {})
-def knee_blanket(p, img, cam, a, t):
-    F = Fr(a, Dusk(p, .26))                                                # as dark as the people (film_plan.PEOPLE_DARK)
-    c = a['colour'] or (62, 96, 82)
-    P = lambda q: [(x, 0., z) for x, z in q]                              # noqa: E731
-    dark, rust, cream = dk(c, .62), (176, 96, 56), (222, 212, 184)
-    r = random.Random(3)
-    for i in range(30):                                                    # the fringe
-        x = -.315 + i * .0217
-        F.line(P([(x, .045), (x + r.uniform(-.006, .006), .006 + r.uniform(-.006, .006))]), c if i % 5 else rust, DT * 1.5)
-    top = [(-.235, .36), (-.12, .385), (0, .372), (.12, .388), (.235, .355)]
-    out = [(.300, .27), (.322, .16), (.322, .050), (.20, .040), (.06, .048), (-.07, .036), (-.21, .046), (-.326, .042), (-.322, .16), (-.302, .28)]
-    F.poly(P(_smooth(top + out, 1)), c, INK, DT)
-    down = lambda x, w: P([(x - w, .366), (x + w, .366), (x * 1.24 + w * 1.15, .047), (x * 1.24 - w * 1.15, .047)])      # noqa: E731
-    wave = lambda z, h: P([(-.312, z), (-.15, z + .010), (0, z - .004), (.15, z + .010), (.312, z), (.312, z + h), (.15, z + h + .010), (0, z + h - .004), (-.15, z + h + .010), (-.312, z + h)])      # noqa: E731
-    F.poly(down(.115, .046), rust, None)                                   # one wide band down over a knee, one across near the hem, as on the rug in the photo
-    F.poly(wave(.092, .080), rust, None)
-    F.poly(down(.115, .034), dark, None)
-    F.poly(wave(.103, .058), dark, None)
-    for x in (.097, .133):
-        F.poly(down(x, .004), cream, None)
-    for z in (.115, .142):
-        F.poly(wave(z, .007), cream, None)
-    F.line(P([(-.105, .37), (-.05, .30), (-.02, .20)]), INK, THIN)            # the dip between the knees
-    F.line(P([(.09, .37), (.045, .31), (.02, .24)]), INK, THIN)
 
 
 assert mix and LW and night

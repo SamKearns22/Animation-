@@ -49,7 +49,7 @@ if __name__ == '__main__':
         cv2.imwrite(sys.argv[2], np.hstack([cv2.resize(i[..., ::-1].astype(np.uint8), (900, 900 * h // w), interpolation=cv2.INTER_AREA) for i in I]))
         sys.exit()
     J = [((i + .01) / FPS, NEAR) for i in range(N)] + [(.5, NEAR[:1]), (4., NEAR[:1])]
-    with mp.get_context('spawn').Pool(4) as P:
+    with mp.get_context('spawn').Pool(3) as P:
         R = P.map(one, J, chunksize=4)
     bad = [(round(t, 2), n) for t, n in R[:N] if n]
     print(f'SIGN: {N} frames looked at; the part that must be hidden shows in {len(bad)}' + (f': {bad}' if bad else ''))
