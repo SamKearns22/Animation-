@@ -3,6 +3,7 @@
 One short entry a job: what Sam asked (his words, date), state, where its own page is. A finished job leaves this page the day it is finished (its page goes to notes/archive/). `story/status.md` is made from the first two lists here and the films' notes: keep each line's first sentences true.
 
 ## Under way
+- **Auld Lang Syne's people and places, in nine side chats** (Sam, 31 Dec: "Open multiple chats on extra to get this done as time is absolutely of the essence"): STARTED 31 Dec; do not open them again. notes/auld-lang-syne-parts.md.
 - **The children** (Sam, 29 Dec: "Our children look...not good", "our children look like Christmas elves"): STARTED 30 Dec, its own chat; do not open it again. notes/children-job.md.
 - **First Strike's drawings, in four more side chats** (Sam, 28 Dec: "Proceed to open multiple chats to speed up the work."): Hegseth, the press room, Miami, Havana: STARTED 28 Dec; do not open them again. notes/archive/first-strike-parts.md.
 - **First Strike's practice clip, a falling tower and a missile swarm** (Sam's Y, 28 Dec): DONE and passed by Sam 28 Dec ("Yes!"); do not open it again. notes/archive/first-strike-practice-job.md.
