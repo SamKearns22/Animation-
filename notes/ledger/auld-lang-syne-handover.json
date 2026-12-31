@@ -612,75 +612,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.46,
+   "cost": 0.98,
    "src": "estimate",
    "sid": "session_01J1JB7VM1Zw9EdoF4K4nG9m",
    "effort": "xhigh",
-   "steps": 30,
-   "hist_k": 116,
+   "steps": 56,
+   "hist_k": 193,
    "kinds": {
-    "tool search": 25.4,
-    "page.py": 0.8,
-    "renders": 6.3,
-    "pictures": 9.0,
-    "small shell commands (listing, moving, copying)": 0.2,
-    "app tools (chats, files sent)": 1.6,
-    "reading chat records": 2.3,
-    "Claude's words (thinking and writing)": 34.3,
-    "start-up reading": 18.1,
-    "messages and reminders": 2.0
+    "tool search": 22.9,
+    "page.py": 1.1,
+    "renders": 8.3,
+    "pictures": 10.3,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "app tools (chats, files sent)": 1.8,
+    "reading chat records": 1.4,
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 13.1,
+    "messages and reminders": 3.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 31,
+    "tool search": 47,
     "whole-file .py read": 0,
-    "page.py": 1,
+    "page.py": 2,
     "routine": 0,
-    "renders": 4,
-    "pictures": 7,
-    "other": 7
+    "renders": 14,
+    "pictures": 16,
+    "other": 12
    },
    "split": {
-    "usd": 1.6682,
-    "total": 1.6682,
+    "usd": 3.5839,
+    "total": 3.5839,
     "floor_k": 36,
     "blocks": {
-     "new writes": 38.4,
-     "Claude's words": 24.5,
-     "start-up floor": 19.9,
-     "carried history": 17.2
+     "new writes": 35.0,
+     "Claude's words": 25.3,
+     "carried history": 25.2,
+     "start-up floor": 14.5
     },
     "origins": {
-     "Claude's words": 37.8,
-     "result: tool search": 23.8,
-     "start-up floor": 19.9,
-     "result: pictures": 10.2,
-     "result: other": 3.1,
-     "messages and reminders": 2.2,
-     "result: renders": 2.1,
-     "result: page.py": 0.9
+     "Claude's words": 41.6,
+     "result: tool search": 21.3,
+     "start-up floor": 14.5,
+     "result: pictures": 12.8,
+     "messages and reminders": 3.6,
+     "result: other": 2.6,
+     "result: renders": 2.2,
+     "result: page.py": 1.4
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 19.9,
-     "reading notes": 13.3,
-     "commands": 12.0,
-     "thinking": 11.9,
-     "looking at pictures": 10.2,
-     "writing notes": 6.8,
-     "renders": 4.3,
-     "running checks and tools": 4.2,
-     "writing code": 3.4,
-     "reading chat records": 3.0,
-     "reading kit code": 2.2,
-     "start-up and handover tools": 2.1,
-     "messages to Sam": 2.1,
-     "the app's notices and reminders": 1.9,
-     "helper and chat prompts": 1.7,
-     "reading guides": 0.3,
-     "git and saving": 0.3,
-     "our hooks (start-up, checks after each step)": 0.3,
-     "background-job notices": 0.1,
-     "app tools (chats, files sent)": 0.1
+     "thinking": 15.2,
+     "start-up reading (rules, tools, first files)": 14.5,
+     "looking at pictures": 12.8,
+     "commands": 10.6,
+     "reading notes": 9.3,
+     "writing notes": 7.1,
+     "running checks and tools": 5.5,
+     "writing code": 5.1,
+     "renders": 4.6,
+     "reading kit code": 2.7,
+     "the app's notices and reminders": 2.6,
+     "start-up and handover tools": 2.2,
+     "reading chat records": 2.1,
+     "messages to Sam": 2.0,
+     "helper and chat prompts": 1.6,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "app tools (chats, files sent)": 0.5,
+     "background-job notices": 0.4,
+     "reading guides": 0.2,
+     "git and saving": 0.2,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -692,35 +693,35 @@
      [
       "source/blocks_auld_hutt.py",
       2.8,
-      0.0369
+      0.0516
      ],
      [
       "notes/auld-lang-syne-pics/hutt-wip-group.jpg",
       1.6,
-      0.0211
+      0.0294
      ],
      [
       "notes/auld-lang-syne-hutt.md",
       1.1,
-      0.015
+      0.0209
      ],
      [
       "source/auld_hutt.py",
       1.0,
-      0.0138
+      0.0192
      ],
      [
       "notes/auld-lang-syne-beats.md",
       0.7,
-      0.0086
+      0.0121
      ],
      [
       "story/auld_hutt-plan.txt",
       0.4,
-      0.0058
+      0.0081
      ]
     ],
-    "base_pct": 12.6
+    "base_pct": 11.1
    },
    "search": {
     "show": 0,
@@ -729,14 +730,16 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 9,
+     "other": 17,
      "film notes": 6,
-     "shared:auld_hutt.py": 4,
-     "shared:blocks_auld_hutt.py": 5,
-     "shared:film_plan.py": 2,
+     "shared:auld_hutt.py": 5,
+     "shared:blocks_auld_hutt.py": 7,
+     "shared:film_plan.py": 5,
      "guides": 1,
      "shared:film_engine.py": 1,
-     "shared:clipstamp.py": 2
+     "shared:clipstamp.py": 2,
+     "shared:songs.py": 1,
+     "shared:christmas_preach.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -1019,6 +1022,150 @@
       "git add animations/parts/auld-hutt.mp4.clip.json source/data/world && git status",
       "",
       411
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "git status --short && git diff | head -20 | cut -c1-300; git add notes/logs/hand",
+      "",
+      886
+     ],
+     [
+      52,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/blocks_auld_hutt.py",
+      "git status --short | head -4; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      3615
+     ],
+     [
+      53,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py",
+      "act\\b\\|act\\[\\|act\\.get",
+      "",
+      8481
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "pictures are done\\|Traceback",
+      "",
+      98
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "source/data/auld_hutt-small.mp4",
+      "pictures are done\\|Traceback",
+      "",
+      146
+     ],
+     [
+      58,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/data/auld_hutt-small.mp4 source/blocks_auld_hutt.py",
+      "ex\\b.*jaw\\|jaw",
+      "",
+      3183
+     ],
+     [
+      62,
+      "other",
+      "shared:film_plan.py",
+      "source/data/auld_hutt-small.mp4 story/christmas*preach*-people.txt story/christm",
+      "charles",
+      "",
+      2277
+     ],
+     [
+      64,
+      "other",
+      "shared:christmas_preach.py",
+      "story/christmas_preach-people.txt story/christmas_preach-plan.txt source/christm",
+      "extra\\|charles\\|FAMOUS",
+      "",
+      3289
+     ],
+     [
+      66,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/auld_hutt-people.txt story/auld_hutt-plan.txt",
+      "looks\\b\\|'unimpressed'\\|'sorrow'\\|'disdain'\\|'shut'\\|'grave'",
+      "",
+      3171
+     ],
+     [
+      67,
+      "other",
+      "shared:auld_hutt.py",
+      "source/auld_hutt.py",
+      "real\\|Error\\|rror",
+      "",
+      14
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics/hutt-group.jpg",
+      "pictures are done\\|Traceback",
+      "",
+      98
+     ],
+     [
+      76,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_face.py source/blocks_flat.py source/blocks_pe",
+      "shake",
+      "",
+      7445
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "pictures are done\\|Traceback",
+      "",
+      98
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "source/data/",
+      "auld_hutt.py final",
+      "",
+      112
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "source/data/",
+      "auld_hutt.py final",
+      "",
+      1579
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3 4; do git fetch -q origin claude/create-claude-md-oe8z4g && git m",
+      "",
+      248
      ]
     ]
    },
