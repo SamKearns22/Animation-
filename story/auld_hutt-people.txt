@@ -7,7 +7,7 @@ skin: 240 202 180 | hair: long, 212 180 112
 face: face_long +
 eyes: 104 130 146 | lips: 190 112 104
 outfit: jumper 214 172 74
-flat: hutt gown cuff R
+flat: hutt gown cuff L
 
 # oksana: Oksana, 35, short and sturdy (uniform)
 body: 1.60 m, build full, woman
@@ -15,7 +15,7 @@ skin: 232 184 156 | hair: bob, 92 62 46
 face: face_wide +
 eyes: 92 72 52 | lips: 178 100 92
 outfit: jumper 214 172 74
-flat: hutt gown cuff R
+flat: hutt gown cuff L
 
 # irina: Irina, 31, auburn (uniform)
 body: 1.69 m, build hourglass, woman
@@ -31,7 +31,7 @@ skin: 222 172 138 | hair: pony, 44 36 40
 face: jaw_wide +, nose_long +
 eyes: 74 58 46 | lips: 168 88 82
 outfit: jumper 214 172 74
-flat: hutt gown cuff L
+flat: hutt gown cuff R
 
 # zoya: Zoya, 36, brown curls, glasses (uniform)
 body: 1.65 m, build straight, woman
@@ -40,7 +40,7 @@ face: nose_wide +
 glasses: 60 56 60
 eyes: 98 110 118 | lips: 184 110 102
 outfit: jumper 214 172 74
-flat: hutt gown cuff L
+flat: hutt gown cuff R
 
 # andrew: Prince Andrew, 66, as a man in a suit. In the film he is never in a shot's `people:`: the creature sings this one's lines (blocks_auld_hutt)
 head: house andrew

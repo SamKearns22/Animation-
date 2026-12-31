@@ -2,7 +2,7 @@
 # The night is in the colours themselves (Blessed's cream, blue door paint and green-grey, seen by moonlight), so everything stays one flat colour a shape and the two of them stand out in front.
 
 # place: cell
-colours: cell 104 112 138 | cell dark 88 94 116 | cell floor 72 76 94 | steel 96 108 142 | blanket 60 64 80 | mattress 38 60 118 | moonlit 124 132 158
+colours: cell 104 112 138 | cell dark 88 94 116 | cell floor 72 76 94 | steel 96 108 142 | blanket 60 64 80 | mattress 38 60 118 | moonlit 98 106 134
 
 ## view: cell night (dead ahead, both of them whole; `camera: waist brand jesus` for the closer one)
 camera: up 1.3, horizon 860, lens 1500, at 0 0, facing 0
@@ -11,11 +11,11 @@ room: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, fill cell, ceiling cell * 1.08, left
 lines: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, n 10, first 0.128, every 0.2816, inset 0.0192, drop 0.0064, colour cell dark, width 1.2 (the brick courses)
 brick marks: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, colour cell, brick width 0.128, brick height 0.0704, n 30, line 0.8, seed 51 (the painted brick)
 block: x -1.2 to 1.2, z 0 to 0.12, depth 4.2, colour 62 78 116, line 1.6 (the skirting)
-barred window: x -0.3 to 0.3, z 2.14 to 2.62, depth 4.18, frame 122 132 166, glass 30 38 78, ground 30 38 78, bar 128 138 170, sill cell dark, seed 3 (the window)
+barred window: x -0.352 to 0.352, z 2.14 to 2.62, depth 4.18, frame 122 132 166, glass 30 38 78, ground 30 38 78, bar 128 138 170, sill cell dark, seed 3 (the window)
 block: x -1.19 to -0.62, z 1.32 to 1.36, depth 4.19, colour steel, line 1.6 (the shelf)
 block: x -1.1 to -0.98, z 1.36 to 1.46, depth 4.17, colour 138 146 170, line 1.2, on the shelf (a plastic mug)
 block: x -0.9 to -0.74, z 1.36 to 1.6, depth 4.16, colour 92 46 54, line 1.2, on the shelf (a paperback)
 cot along wall: x -0.95 to 0.95, z 0 to 0.45, depth 3.45 to 4.18, frame steel, mattress mattress, blanket blanket (the cot)
-solid: x -0.34 to -0.14, z 0 to 0.002, depth 2.1 to 2.62, colour moonlit, line 0 (the moonlight on the floor, left)
-solid: x -0.1 to 0.1, z 0 to 0.002, depth 2.1 to 2.62, colour moonlit, line 0 (the moonlight on the floor, middle)
-solid: x 0.14 to 0.34, z 0 to 0.002, depth 2.1 to 2.62, colour moonlit, line 0 (the moonlight on the floor, right)
+solid: x -0.34 to -0.14, z 0 to 0.002, depth 1.84 to 2.4, colour moonlit, line 0 (the moonlight on the floor, left)
+solid: x -0.1 to 0.1, z 0 to 0.002, depth 1.84 to 2.4, colour moonlit, line 0 (the moonlight on the floor, middle)
+solid: x 0.14 to 0.34, z 0 to 0.002, depth 1.84 to 2.4, colour moonlit, line 0 (the moonlight on the floor, right)

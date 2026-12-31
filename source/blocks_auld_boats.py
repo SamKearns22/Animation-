@@ -126,3 +126,152 @@ def dress(s, line):
         s = UN.dress_as(s, 'hoodie' if under == 'hoodie' else 'coat, hood')
     h = opt.get('helmet')
     return dict(s, masked=True, shell=SHELL if h in (True, None) else h, kit=_kit(s['kit'], bool(h), bool(opt.get('badge'))))
+
+
+# ------------------------------------------------------------------------------------------------ the crowded boat
+def sat_sway(F):
+    """`A sways: big` for somebody sat (the plan's own is for people on their feet): the seat stays where it is, the back goes over with the song. F: the film (FROM_PLAN)."""
+    was = F.frame
+
+    def frame(s, w, mk, t, plain_=False):
+        f, view, behind = was(s, w, mk, t, plain_)
+        a, _, _ = F.now(F.K[w]['sits'], t)
+        if not plain_ and a and a['h'] is not None:
+            for q in F.K[w]['sways']:
+                if q['t0'] <= t < q['t1']:
+                    x = F.song.sway(t) * q['by'] * min(1., (t - q['t0']) / .5 if q['t0'] > s['t0'] + .02 else 1.)
+                    f['R'] = np.array(f['R'])
+                    for m, k in (('abdomen', 1.), ('chest', 1.35), ('neck', .8), ('head', .5)):
+                        if m in B.B:
+                            f['R'][B.B[m]] = B.Rz(x * 75. * k) @ f['R'][B.B[m]]
+        return f, view, behind
+    F.frame = frame
+
+
+def _moved(F, off):
+    """Everybody's mark, wherever it is asked for, with off(who, t) -> (across, away, up) laid on it."""
+    was = F.mark
+
+    def mark(w, t):
+        m = was(w, t)
+        q = off(w, t) if m else None
+        return dict(m, x=m['x'] + q[0], d=m['d'] + q[1], up=m['up'] + q[2]) if q else m
+    F.mark = mark
+
+
+def leaps(F, G):
+    """G: {who: [('drop', from, lands, across)]}: he comes down into the boat from over the picture, falling as things fall, and his knees give as he lands (.4 s). Before that he is out of the picture."""
+    def off(w, t):
+        for _, a, b, dx in G.get(w, ()):
+            if F.shot(t)['t0'] > b:
+                return None
+            if t < b:
+                u = float(np.clip((t - a) / (b - a), 0., 1.))
+                return dx * (1 - u), 0., 4.2 * (1 - (.35 * u + .65 * u * u))
+            v = (t - b) / .42
+            return (0., 0., -.17 * np.sin(np.pi * min(1., v) ** .7)) if v < 1 else None
+        return None
+    _moved(F, off)
+
+
+def lunges(F, G):
+    """G: {who: (from, there, how far off he was)}: he throws himself at his mark, fast from the first moment, and stops against whoever stands there."""
+    def off(w, t):
+        if w in G and G[w][0] - 1e-3 <= t < G[w][1]:
+            a, b, dx = G[w]
+            u = float(np.clip((t - a) / (b - a), 0., 1.))
+            return dx * (1 - u * (2 - u)), 0., 0.
+        return None
+    _moved(F, off)
+
+
+def no_shadows(F):
+    """Nobody aboard has a shadow of his own on the deck: the near tube hides it, and a man still in the air would have one under his feet."""
+    was = F.draw_one
+    F.draw_one = lambda img, cam, p, shadow=True, only=None: was(img, cam, p, False, only)
+
+
+def rock(F, land, deep=.055):
+    """The dinghy goes down under everybody who lands in her, and comes up again, rocking out (all of places_sea's boats of this film ask ride())."""
+    import places_sea as SEA
+    if hasattr(SEA.ride, 'was'):
+        return
+    was = SEA.ride
+
+    def ride(x, d, t, *a, **k):
+        h, g = was(x, d, t, *a, **k)
+        for i, b in enumerate(sorted(land.values())):
+            q = t - b
+            if 0 < q < 2.:
+                e = np.exp(-2.6 * q)
+                h -= deep * e * np.sin(2 * np.pi * q / .8)
+                g += (.012 if i % 2 else -.014) * e * np.sin(2 * np.pi * q / .9)
+        return float(h), float(g)
+    ride.was = was
+    SEA.ride = ride
+
+
+def round_shoulders(F):
+    """`A hand L: on B` in the plan: A's arm goes round behind B, his hand on B's FAR shoulder (Kyiv's, blocks_auld_kyiv.round_shoulders, for a crowd: B stands or sits a little nearer us than A, so the arm is behind B by its
+    real distance; each person's shoulders are worked out once a drawing). A on B's near side only: a child is held by the shoulder. Returns extra(t), which finds those hands for the drawing and tells one drawing from the next by them."""
+    import blocks_auld_kyiv as KY
+    import blocks_people as P
+    was, deep, kept = F.spot, [], {}
+
+    def shoulders(s, w, t, view):
+        key = (w, round(t, 4), s['name'])
+        if key not in kept:
+            if len(kept) > 400:
+                kept.clear()
+            o = F.mark(w, t)
+            deep.append(1)
+            try:
+                f = F.frame(s, w, o, t, plain_=True)
+            finally:
+                deep.pop()
+            kept[key] = o, P.laid(w, f[0], f[1])
+        return kept[key]
+
+    def spot(s, w, mk, sd, to, t, view):
+        if to[0] != 'on' or to[1] not in F.cast or view != 'front':
+            return was(s, w, mk, sd, to, t, view)
+        if deep:                                                    # asked only where the other's shoulders are: his own arms hang meanwhile
+            return F.named_at(w, mk, sd, 'hang', t, view)
+        cam, _ = F.level(s['view'])
+        x, d = F.seen(s['view'], mk['x'], mk['d'])
+        o, G = shoulders(s, to[1], t, view)
+        ox, od = F.seen(s['view'], o['x'], o['d'])
+        q = max((G['sh' + j] for j in 'LR'), key=lambda j: abs(ox + j[0] - x))
+        X, Y = cam.p(ox + q[0] * 1.02, od, o['up'] + q[1] + .045)
+        X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
+        k = cam.ppm(d, mk['up'])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, min(-.02, d - od - .20)])
+    F.spot = spot
+
+    def extra(t):
+        s, st = F.shot(t), F.state(t)
+        out, on, cam = [], {}, KY.B_cam(st)
+        for p in st['people']:
+            for sd in 'LR':
+                a, b, u = F.now(F.K[p['who']]['hand ' + sd], t)
+                to = (b or a or {}).get('at')
+                if not to or to[0] != 'on' or to[1] not in F.cast or p['view'] != 'front' or b and u < .85:
+                    continue
+                o = next((q for q in st['people'] if q['who'] == to[1]), None)
+                G, c = P.laid(p['who'], p['f'], p['view']), F.cast[p['who']]
+                X, Y = p['X'] + G['hand' + sd][0] / p['m'], p['Y'] - G['hand' + sd][1] / p['m']
+                r, skin = B.hand_r(c) * G['k'] / p['m'], tuple(B.face_of(c).P['col']['skin'])
+                if o:
+                    on.setdefault(o['who'], []).append(lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: KY._hand(im, cam, X, Y, r, skin, m))
+                    out.append((round(X, 2), round(Y, 2), p['who'], sd))
+        F.hands_on = on
+        return [(.3, lambda im: None, out)]
+    drawn = F.draw_one
+
+    def draw_one(img, cam, p, shadow=True, only=None):
+        G = drawn(img, cam, p, shadow, only)
+        for hand in F.hands_on.get(p['who'], ()) if not only else ():       # laid on him as soon as he is drawn, so whoever stands in front of him covers it
+            hand(img)
+        return G
+    F.draw_one, F.hands_on = draw_one, {}
+    return extra

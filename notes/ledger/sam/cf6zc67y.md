@@ -9,3 +9,6 @@ You are taking over my New Year's film, Auld Lang Syne, from my other account, w
 4. Save on usage: draw people front on only, unless the scene needs another view.
 5. Show me each scene's picture as it's finished. Then join the scenes to the song and send me the rough film. No full-size version until I say yes.
 
+### 2026-12-31T14:32:53
+In terms of film subtitles, I would like them to match the Auld Lang Syne track.
+
