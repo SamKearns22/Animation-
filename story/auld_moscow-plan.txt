@@ -24,14 +24,14 @@ kim sways: some
 view: faces
 people: putin, kim
 camera: view
-putin: at -0.404 4.0, faces us
-kim: at 0.404 4.0, faces us
+putin: at -0.45 4.0, faces us
+kim: at 0.45 4.0, faces us
 putin face: joyful
 kim face: joyful big
 putin holds: R champagne
 kim holds: L champagne
-putin hand R: to -.25 1.22 | to -.335 1.41 by "cup" | to -.32 1.40 by 7.9 | to -.27 1.30 by 8.7
-kim hand L: to .25 1.22 | to .335 1.41 by "cup" | to .32 1.40 by 7.9 | to .27 1.30 by 8.7
+putin hand R: to -.25 1.22 | to -.29 1.33 by 6.6 | to -.382 1.42 from 6.88 by "cup" | to -.367 1.41 by 7.9 | to -.27 1.30 by 8.7
+kim hand L: to .25 1.22 | to .29 1.33 by 6.6 | to .382 1.42 from 6.88 by "cup" | to .367 1.41 by 7.9 | to .27 1.30 by 8.7
 putin looks: us | at kim from 6.4 | us from 8.4
 kim looks: us | at putin from 6.5 | us from 8.6
 putin sways: some
