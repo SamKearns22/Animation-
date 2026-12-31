@@ -13,3 +13,19 @@
 - **Open rule requests:** none
 - **For Claude:** parts are auld_PART (story/auld_PART-*.txt, source/blocks_auld_PART.py, source/places_auld_PART.py). Branches named, not merged (other jobs): claude/children-kit, claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5.
 
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/auld-lang-syne-handovers.md)
+- **Rules that bite next:** 86, 3, 38
+- **Main chat:** session_01GznaASUifJrhEmmkuGgCJH. Brief and Sam's words: notes/auld-lang-syne-round2.md (wins over every older page).
+- **Done at full size (animations/parts/auld-PART-full.mp4), looked at:** moscow, protest, binface, hutt, blessed, musk, ending1.
+- **Joined film sent to Sam, 17:06:** `python3 source/auld_lang_syne.py join OUT.mp4 full` (90 seconds to make; 98.0 s long; refuses a wrong length). Nobody has listened to it.
+- **Four chats stopped from Sam's side about 16:51 to 17:01, each waiting for Sam's own Y there (never draw round the stop):**
+  - trump: the two turned heads from 4.6 s ("really horrible and out of proportion"); full clip of 16:47 in the film as a stand-in.
+  - kyiv: one seamless clip, arms round each other at the start; half built on claude/auld-kyiv2 (ba5e4c0), crashes at 1.65 to 1.9 s; 16:47 clip stands in.
+  - boats: seamless, natural, dynamic, whole boat at the end, active expressive gang; claude/auld-boats2 (3b83a83), not looked at. Two faults to fix: a gang arm across the woman in green's face at 13.3 s; end closer. Sam must pass the SMALL clip before any full size.
+  - ending2: first 12 pictures to match ending1's new last one (the crowd jumps at 87.67 s); its fix is drawn in its own chat, not pushed.
+- **Then:** split boats' full size over the free chats with --span --nostamp --nosubs (exact frames, n/12 s), join, look, send.
+- **Needs Sam:** post now or wait for the four (asked 17:07 in the main chat). Hook Text is Sam's to give.
+- **Read:** guides/job-packs.md "Plan"
+- **Open rule requests:** none
+- **For Claude:** source/blocks_face.py changed at 16:56 (split lip): don't merge the main line into a chat with kept pictures before it has drawn. Branches named, not merged (other jobs): claude/children-kit, claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5.
