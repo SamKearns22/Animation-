@@ -1,0 +1,11 @@
+# Sam's messages, chat cse_01J1JB7WyADyjwBNcf6zC67y (handover.py log)
+
+### 2026-12-31T14:09:39
+You are taking over my New Year's film, Auld Lang Syne, from my other account, which has run out of usage. It has to go out for New Year, so time is absolutely of the essence. You are the main chat.
+
+1. Get the newest work: branch claude/create-claude-md-oe8z4g. Check you can save to it. If you can't, stop and tell me in one plain line.
+2. Read CLAUDE.md, then notes/auld-lang-syne-handover.md. That page is the whole handover: every scene, what is done, what is left, and where it all is.
+3. Open a separate chat for each scene, on Opus and Extra, as that page explains. Carry on from what is drawn and redo nothing that is good.
+4. Save on usage: draw people front on only, unless the scene needs another view.
+5. Show me each scene's picture as it's finished. Then join the scenes to the song and send me the rough film. No full-size version until I say yes.
+
