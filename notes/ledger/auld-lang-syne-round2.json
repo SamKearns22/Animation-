@@ -3533,74 +3533,74 @@
    "chat": "426445ef",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 0.98,
+   "cost": 1.23,
    "src": "estimate",
    "sid": "session_01GznaAR4qgST9MBcLNt5mR4",
    "effort": "high",
-   "steps": 46,
-   "hist_k": 205,
+   "steps": 61,
+   "hist_k": 223,
    "kinds": {
-    "tool search": 13.9,
-    "routine": 1.9,
-    "renders": 11.0,
-    "pictures": 12.5,
+    "tool search": 13.7,
+    "routine": 2.0,
+    "renders": 9.1,
+    "pictures": 12.4,
     "reading kit code": 0.1,
-    "app tools (chats, files sent)": 2.6,
-    "Claude's words (thinking and writing)": 34.8,
-    "start-up reading": 17.9,
-    "messages and reminders": 5.4
+    "app tools (chats, files sent)": 2.9,
+    "Claude's words (thinking and writing)": 35.5,
+    "start-up reading": 18.0,
+    "messages and reminders": 6.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 30,
+    "tool search": 39,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 6,
+    "routine": 8,
     "renders": 10,
-    "pictures": 18,
-    "other": 8
+    "pictures": 20,
+    "other": 14
    },
    "split": {
-    "usd": 3.5733,
-    "total": 3.5733,
+    "usd": 4.4875,
+    "total": 4.4875,
     "floor_k": 50,
     "blocks": {
-     "new writes": 34.5,
-     "Claude's words": 23.3,
-     "carried history": 22.9,
-     "start-up floor": 19.4
+     "new writes": 30.6,
+     "carried history": 29.1,
+     "Claude's words": 21.5,
+     "start-up floor": 18.8
     },
     "origins": {
-     "Claude's words": 37.7,
-     "start-up floor": 19.4,
-     "result: pictures": 16.7,
-     "result: tool search": 16.1,
-     "messages and reminders": 5.8,
-     "result: renders": 3.9,
-     "result: routine": 0.3,
+     "Claude's words": 37.1,
+     "start-up floor": 18.8,
+     "result: pictures": 17.6,
+     "result: tool search": 15.7,
+     "messages and reminders": 6.5,
+     "result: renders": 3.7,
+     "result: routine": 0.4,
      "result: other": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 19.4,
-     "looking at pictures": 16.7,
-     "writing notes": 13.5,
-     "thinking": 10.2,
-     "commands": 7.9,
-     "small shell commands (listing, moving, copying)": 6.4,
-     "renders": 6.0,
-     "the app's notices and reminders": 5.3,
-     "reading notes": 4.6,
-     "writing code": 3.6,
-     "running checks and tools": 2.2,
-     "helper and chat prompts": 1.5,
-     "messages to Sam": 1.0,
-     "reading kit code": 0.8,
+     "start-up reading (rules, tools, first files)": 18.8,
+     "looking at pictures": 17.6,
+     "writing notes": 12.5,
+     "thinking": 9.2,
+     "commands": 8.9,
+     "small shell commands (listing, moving, copying)": 6.2,
+     "renders": 5.9,
+     "the app's notices and reminders": 5.6,
+     "reading notes": 4.4,
+     "writing code": 3.1,
+     "running checks and tools": 2.1,
+     "helper and chat prompts": 2.0,
+     "messages to Sam": 1.4,
+     "reading kit code": 1.0,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "background-job notices": 0.4,
      "start-up and handover tools": 0.3,
-     "background-job notices": 0.2,
-     "our hooks (start-up, checks after each step)": 0.2,
      "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
@@ -3613,65 +3613,65 @@
      [
       "notes/auld-lang-syne-musk.md",
       4.4,
-      0.0738
+      0.0869
      ],
      [
       "source/film_plan.py",
       4.0,
-      0.0646
+      0.0766
      ],
      [
       "source/places_auld_musk.py",
       1.7,
-      0.0279
+      0.033
      ],
      [
       "/tmp/w/halo.jpg",
       1.6,
-      0.0262
+      0.031
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0259
+      0.0307
      ],
      [
       "/tmp/claude-limits/sheet2.jpg",
       1.6,
-      0.0256
+      0.0304
      ],
      [
       "story/auld_musk-plan.txt",
       0.2,
-      0.004
+      0.0047
      ],
      [
       "story/auld_musk-people.txt",
       0.2,
-      0.004
+      0.0047
      ],
      [
       "story/auld_musk-places.txt",
       0.2,
-      0.004
+      0.0047
      ],
      [
       "source/auld_musk.py",
       0.2,
-      0.004
+      0.0047
      ],
      [
       "source/blocks_auld_musk.py",
       0.2,
-      0.004
+      0.0047
      ],
      [
       "/tmp/w/musk.jpg",
       0.1,
-      0.0021
+      0.0024
      ]
     ],
-    "base_pct": 12.7
+    "base_pct": 13.5
    },
    "search": {
     "show": 0,
@@ -3680,13 +3680,13 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "film notes": 3,
+     "film notes": 5,
      "shared:auld_musk.py": 1,
      "shared:places_auld_musk.py": 1,
-     "other": 21,
+     "other": 27,
      "shared:blocks_hologram.py": 1,
      "shared:film_plan.py": 1,
-     "shared:blocks_auld_musk.py": 1
+     "shared:blocks_auld_musk.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -3960,10 +3960,91 @@
       "^frame|PROG",
       "",
       62
+     ],
+     [
+      72,
+      "other",
+      "shared:blocks_auld_musk.py",
+      "source/blocks_auld_musk.py",
+      "^frame|PROG",
+      "",
+      207
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; date; tail -n 3 /tmp/w/full3.log | cut -c1-300; f=anim",
+      "",
+      332
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "auld_musk.py final",
+      "",
+      267
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "auld_musk.py final",
+      "",
+      483
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "clipping check",
+      "",
+      1350
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "source/data/world/--main--/auld-musk-full.mp4 source/data/world/--main--/auld-mu",
+      "HEAD ->",
+      "",
+      156
+     ],
+     [
+      88,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-musk.md notes/phone story/auld_musk-plan.txt",
+      " notes/auld-lang-syne-musk.md\ngit add notes/auld-lang-syne-musk.md notes/phone s",
+      "",
+      378
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "SHADOWS|Traceback|Error",
+      "",
+      267
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "story/auld_musk-plan.txt",
+      "in dancer's L",
+      "",
+      377
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
   },
   {
    "date": "2026-12-31",
