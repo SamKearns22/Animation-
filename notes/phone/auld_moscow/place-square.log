@@ -29,4 +29,4 @@ Traceback (most recent call last):
     raise NoPhoto('no reference photo for ' + ', '.join(f'"{n}"' for n in lack) +
                   ' (Sam\'s Y, 7 Dec: every new prop kind is drawn from its own photo): save one under '
                   'references/FILM/ and add a line "NAME: path" to references/props.txt')
-propsheet.NoPhoto: no reference photo for "village sky" (Sam's Y, 7 Dec: every new prop kind is drawn from its own photo): save one under references/FILM/ and add a line "NAME: path" to references/props.txt
+propsheet.NoPhoto: no reference photo for "moscow night" (Sam's Y, 7 Dec: every new prop kind is drawn from its own photo): save one under references/FILM/ and add a line "NAME: path" to references/props.txt

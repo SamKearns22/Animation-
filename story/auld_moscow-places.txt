@@ -1,15 +1,21 @@
-# The film template's place (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera). Copy to story/NAME-places.txt.
-# Start from a furnished room, never a blank one: `ready:` office | grand office | living room | meeting room | waiting room | street | high street
-# (story/ready-places.txt: their pieces and cameras). Then make it the film's own: its colours, `without:` what it would not have, pieces of its own (the words: top of source/places_furniture.py and places_street.py).
+# Auld Lang Syne, the Moscow part: a stone balcony high over Red Square, a winter night. One plan in metres (source/places_auld_moscow.py says what each piece is). z 0 is the balcony's floor.
+# Putin and Kim stand at the parapet, about 4 m on; the wall of the building is 5 m behind them. St Basil's and the clock tower are ahead, the arcade to the left, the Kremlin wall to the right.
 
-# place: office
-colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+# place: moscow
+colours: stone 168 157 142
 
-## plan (the office)
-ready: office
-without: the desk; the desk chair; the bin
-desk: at 0.95 0, depth 3.95, things papers mug phone tray pens, colour wood, seed 1 (the desk)
+## plan (the balcony over Red Square)
+moscow night: at 0 -24, depth 300, seed 1 (the night)
+red square: at 0 -24, depth 160 (Red Square)
+falling snow: at 0 0, depth 30, n 150, seed 2 (the snow)
+moscow terrace: at 0 0, depth 1 (the balcony)
+moscow parapet: at 0 0, depth 4.75 (the parapet)
 
-## view: office (straight on, the whole of two people)
-camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
-people: A 3.6, B 4.7
+## view: square (from behind them, out over Red Square)
+camera: at 0 0, facing 0, up 2.3, horizon 760, lens 1250
+people: putin 4.0, kim 4.0
+
+## view: faces (turned round to their faces, the building behind them, a Kremlin tower beside them)
+camera: at 0 7.6, facing 180, up 1.5, horizon 900, lens 2000
+people: putin 3.6, kim 3.6
+falling snow: at 0 0, depth 2.2, n 16, near 1, seed 5 (the near snow)
