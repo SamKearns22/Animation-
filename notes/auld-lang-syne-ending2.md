@@ -7,3 +7,5 @@
 - The beaver is Dam's, drawn from Dam's own frames (Sam, 31 Dec: "The Beaver is the one from Dam"): scruffy coat of fine hairs, round black eyes with a white dot, two orange teeth, black clawed paws, leaves, blue-white fire. NEVER sleepy lids: that one (from the unused profile picture) Sam hates, and it is deleted from the project.
 - The map is Natural Earth (public domain), kept in source/data/auld_ending2_world.npz; the Thames was placed by hand from its true bends.
 - Traps: Big Ben turned so one clock face looks at us (two looked like a pair of cartoon eyes); lamps are laid after the blocks, or the roofs hide them.
+- The join (16:40): the first picture is ending1's last (source/data/auld_ending1_last.png, from its small clip), shrinking with the wheel and melted into my own drawing by 0.28 s; same wheel, sky, paving and pull-back speed. If ending1 changes its last picture, replace that file and redraw.
+- The parks (Sam: "London parks look a bit weird, rest of city looks great"): smooth dark blobs before; now the real parks in their true shapes with trees, lakes and lamplit paths.
