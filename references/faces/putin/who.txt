@@ -1,0 +1,7 @@
+name: Vladimir Putin / Putin
+a01-turned-commons.jpg: "Vladimir Putin (2025-12-02) (cropped 1)" (Wikimedia Commons, 2 Dec 2025; from kremlin.ru)
+a02-front-atlantic.jpg: Russian President Vladimir Putin at a lectern (Reuters, carried by the Atlantic Council, Oct 2024)
+a03-front-up-atlantic.jpg: Russian President Vladimir Putin looking up, in Uzbekistan (Reuters, carried by the Atlantic Council, May 2024)
+a04-coat-dossier.jpg: Vladimir Putin in a dark overcoat, dark red tie, by the Kremlin wall (Dossier Center, Mar 2025)
+a05-walking-coat-toi.jpg: Vladimir Putin walking in a dark overcoat at a wreath laying (AP, carried by The Times of Israel, 23 Feb 2026)
+a06-side-with-kim-sky.jpg: Vladimir Putin, from the side, with Kim Jong Un (Sky News, 25 Apr 2019)

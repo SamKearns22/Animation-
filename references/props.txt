@@ -174,3 +174,11 @@ suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keybo
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
 gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
 gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg
+square ground: references/power-crime-action/gallery-1.jpg
+national gallery: references/power-crime-action/gallery-1.jpg
+column foot: references/power-crime-action/column-1.jpg
+bronze lion: references/power-crime-action/lion-1.jpg
+square lamp: references/power-crime-action/column-1.jpg
+village sky: references/auld-binface/fireworks-2.jpg
+fireworks: references/auld-binface/fireworks-1.jpg; references/auld-binface/fireworks-2.jpg; references/auld-binface/fireworks-3.jpg
+village green: references/auld-binface/village-1-cavendish-green.jpg; references/auld-binface/village-2-cavendish-church.jpg; references/auld-binface/village-3-church-phone-box.jpg

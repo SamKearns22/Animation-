@@ -1,0 +1,19 @@
+# Auld Lang Syne, the Moscow part: two men on a balcony over Red Square. Their clothes are source/blocks_auld_moscow.py.
+
+# putin: Vladimir Putin, his dark winter overcoat buttoned over a white shirt and dark red tie
+head: house putin
+body: 1.70 m, build average, man
+flat: greatcoat 48 53 72
+
+# putinsuit: Vladimir Putin again, in the suit, no overcoat
+head: house putin
+body: 1.70 m, build average, man
+
+# kim: Kim Jong Un, his long dark double-breasted overcoat buttoned over the black suit, the small red pin on it
+head: house kim
+body: 1.70 m, build heavy, man
+flat: greatcoat 56 54 60, double, pin
+
+# kimsuit: Kim Jong Un again, in the black buttoned suit with the small red pin, no overcoat
+head: house kim
+body: 1.70 m, build heavy, man

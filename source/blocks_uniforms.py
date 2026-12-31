@@ -806,6 +806,7 @@ def _press_collar(S, G):
 
 
 # ------------------------------------------------------------------------------------------------ putting it on
+OWN = dict(covert='blocks_auld_binface', binface='blocks_auld_binface')      # a word whose garment is drawn in a film's own file: the file; its dress(s, line) puts it on
 KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket', 'press')
 
 
@@ -850,6 +851,10 @@ def dress_as(s, line):
         return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
+    if kind in OWN:
+        return __import__(OWN[kind]).dress(s, line)
+    if kind == 'greatcoat':                                       # an overcoat worn buttoned up (blocks_auld_moscow)
+        return __import__('blocks_auld_moscow').greatcoat(s, nums, [q for q in more if q], line)
     if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
         return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]
