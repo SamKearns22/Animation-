@@ -13,6 +13,7 @@
 - **A crowd for any moving camera:** `blocks_auld_ending1.crowd(FROM_PLAN, t)`: each person a card at a place on the plan. Never run its first draw twice at once.
 - **Traps:** `holds: champagne` needs blocks_auld_moscow loaded (`flat: greatcoat` does it). An open-mouthed look with no line becomes a speaking mouth: smile with the lips shut. Eyes at a neighbour roll out of the lids: held to .58 in auld_ending1.py.
 - **Photos:** references/auld-ending1/eye-thames-night.jpg is the only one (the photo library was refusing requests): the Eye is from it; the clock tower and Westminster have no photo of their own, nor has the champagne glass.
+- **Clipping check on the full size: ran on 41 frames, clean (31 Dec).**
 - **Left:** `faults` calls the first 2.8 s "nobody speaks": that is the scene. No sound effects laid; the clink is at 6.67 s if one is wanted.
 
 ## Plan extras (rules 24, 26, 28, 100)
