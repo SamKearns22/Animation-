@@ -4,9 +4,9 @@
 
 pace: 1
 song: auld-lang-syne | from 52.3400
-line 1 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold: And here's a hand, my trusty friend, | at 0, takes 7.36, sung
-line 2 dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: my trusty friend, | at 4.5, takes 2.86, sung
-line 3 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold+dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: And give a hand of thine. | at 7.36, takes 4.64, sung
+line 1 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold: And here's a hand, my trusty friend, | at 0, takes 6.98, sung
+line 2 dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: my trusty friend, | at 4.25, takes 2.73, sung
+line 3 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold+dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: And give a hand of thine. | at 6.98, takes 5.02, sung
 
 ## shot land (the gang drop into the boat): to 2.0000
 view: joy
@@ -124,7 +124,7 @@ gangold arms: R upheld
 patriot arms: R raise L hold
 tommo arms: L raise R hold
 
-## shot threat (closer: about to attack): to 3.3333
+## shot threat (closer: about to attack): to 3.5000
 view: near
 join: later
 voice: over
@@ -232,45 +232,45 @@ gangtall rides: the dinghy
 gangfit rides: the dinghy
 dinf rides: the dinghy
 dinb rides: the dinghy
-patriot hand R: to 0.41 1.34 .22 from 3.62 by 3.88
-patriot hand L: to 0.46 1.05 .02 from 3.62 by 3.92
-tommo hand L: to -0.41 1.34 .22 from 3.64 by 3.92
-tommo hand R: to -0.46 1.05 .02 from 3.64 by 3.96
-gangbig hand L: on dinc from 3.64 by 3.98
-gangbig hand R: on dina from 3.64 by 3.98
-gangtall hand R: on dind from 3.70 by 4.05
-gangfit hand L: on dinh from 3.68 by 4.02
-patriot face: furious big | joyful big from 3.40 over .2
-tommo face: furious big | joyful big from 3.40 over .2
-gangbig face: furious big | joyful big from 3.40 over .2
-gangtall face: furious big | joyful big from 3.40 over .2
-gangfit face: furious big | joyful big from 3.40 over .2
+patriot hand R: to 0.41 1.34 .22 from 3.79 by 4.05
+patriot hand L: to 0.46 1.05 .02 from 3.79 by 4.09
+tommo hand L: to -0.41 1.34 .22 from 3.81 by 4.09
+tommo hand R: to -0.46 1.05 .02 from 3.81 by 4.13
+gangbig hand L: on dinc from 3.81 by 4.15
+gangbig hand R: on dina from 3.81 by 4.15
+gangtall hand R: on dind from 3.87 by 4.22
+gangfit hand L: on dinh from 3.85 by 4.19
+patriot face: furious big | joyful big from 3.57 over .2
+tommo face: furious big | joyful big from 3.57 over .2
+gangbig face: furious big | joyful big from 3.57 over .2
+gangtall face: furious big | joyful big from 3.57 over .2
+gangfit face: furious big | joyful big from 3.57 over .2
 patriot looks: right
 tommo looks: left
 gangbig looks: us
 gangtall looks: us
 gangfit looks: us
-dina face: pleading big | startled big from 3.45 over .15 | joyful big from 4.65 over .3
+dina face: pleading big | startled big from 3.62 over .15 | joyful big from 4.75 over .3
 dina looks: us
-boy face: startled big | startled big from 3.45 over .15 | joyful big from 4.4 over .3
+boy face: startled big | startled big from 3.62 over .15 | joyful big from 4.55 over .3
 boy looks: us
-dinc face: concerned big | startled big from 3.45 over .15 | joyful big from 4.8 over .3
+dinc face: concerned big | startled big from 3.62 over .15 | joyful big from 4.85 over .3
 dinc looks: us
-dinh face: startled big | startled big from 3.45 over .15 | joyful big from 4.55 over .3
+dinh face: startled big | startled big from 3.62 over .15 | joyful big from 4.65 over .3
 dinh looks: us
-dind face: pleading big | startled big from 3.45 over .15 | joyful big from 4.7 over .3
+dind face: pleading big | startled big from 3.62 over .15 | joyful big from 4.8 over .3
 dind looks: us
-dinf face: concerned big | startled big from 3.45 over .15 | joyful big from 4.6 over .3
+dinf face: concerned big | startled big from 3.62 over .15 | joyful big from 4.7 over .3
 dinf looks: us
-dinb face: startled | startled big from 3.45 over .15 | joyful big from 4.5 over .3
+dinb face: startled | startled big from 3.62 over .15 | joyful big from 4.6 over .3
 dinb looks: us
-patriot leans: 0 | 6 from 3.4 by 3.7
-tommo leans: 0 | 6 from 3.4 by 3.75
+patriot leans: 0 | 6 from 3.57 by 3.87
+tommo leans: 0 | 6 from 3.57 by 3.92
 dina arms: hang
 dinc arms: hang
-dinh arms: shock | hang from 4.4 over .35
+dinh arms: shock | hang from 4.57 over .35
 dind arms: clasped
-boy arms: clasped | hang from 4.2 over .3
+boy arms: clasped | hang from 4.37 over .3
 dina hand L: on boy
 
 ## shot joy (out over the whole boat; everybody singing and swaying together): to 12.0000

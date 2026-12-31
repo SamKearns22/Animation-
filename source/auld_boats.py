@@ -31,7 +31,7 @@ import blocks_auld_boats as AB    # noqa: E402
 LAND = dict(patriot=.67, gangbig=.83, tommo=.92, gangfit=1.0, gangshort=1.08, gangtall=1.17, nick=1.25, gangold=1.33, ganground=1.42)      # s: when each of them hits the deck
 AB.sat_sway(FROM_PLAN)            # noqa: F821  whoever is sat sways from the seat up, with everybody else
 AB.leaps(FROM_PLAN, {w: [('drop', t - .5, t, (-.35 if w != 'tommo' else .35))] for w, t in LAND.items()})      # noqa: F821
-AB.lunges(FROM_PLAN, {'patriot': (3.3334, 3.62, -.33), 'tommo': (3.3334, 3.68, .31)})      # noqa: F821  from the threat to the hug
+AB.lunges(FROM_PLAN, {'patriot': (3.5, 3.79, -.33), 'tommo': (3.5, 3.85, .31)})      # noqa: F821  from the threat to the hug
 AB.no_shadows(FROM_PLAN)          # noqa: F821
 AB.rock(FROM_PLAN, LAND)          # noqa: F821  she dips under each of them
 extra = AB.round_shoulders(FROM_PLAN)      # noqa: F821  `A hand L: on B`: his arm round B's shoulders

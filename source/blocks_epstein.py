@@ -33,7 +33,7 @@ FRONT = ((-.28, .32, .095, 6), (-.15, .47, .105, 11), (.01, .38, .110, 2), (.15,
 #       the joint it sits on, aside, up (m), how tall, how wide, which tongue
 ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .105, .032, 7), ('hipR', -.030, .170, .110, .032, 13), ('shR', .030, .000, .115, .034, 10))
 #       the fire at his back: it stands behind his shoulders and shows on both sides of his neck and head, so he burns in a close view too, where his legs are out of it (Sam, 31 Dec: "Close up on the shot")
-AT_BACK = (('shR', -.075, -.06, .250, .062, 6), ('shR', -.005, -.05, .330, .070, 1), ('shR', .070, -.03, .270, .060, 11), ('shL', .080, -.06, .240, .060, 14), ('shL', .010, -.05, .350, .072, 8), ('shL', -.065, -.03, .260, .060, 3))
+AT_BACK = (('shR', -.075, -.06, .250, .062, 6), ('shR', -.005, -.05, .330, .070, 1), ('shR', .070, -.03, .270, .060, 11), ('shL', .080, -.06, .130, .055, 14), ('shL', -.012, -.05, .250, .070, 8), ('shL', -.065, -.03, .240, .058, 3))      # lower on this side: a tip showed over the shorter man's hair like a spike
 
 
 def tongue(S, foot, high, wide, n, t, ink=1.):
