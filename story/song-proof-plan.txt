@@ -1,0 +1,29 @@
+hook: Practice | y 880, tilt -7
+pace: 1
+song: auld-lang-syne | from 28.34, fade 1
+
+line 1 A+B: For auld lang syne, my dear, | at 0.00, takes 7.80, sung
+line 2 A+B: For auld lang syne, | at 7.80, takes 4.94, sung
+line 3 A+B: We'll take a cup of kindness yet, | at 12.74, takes 5.65, sung
+
+## shot one (both singing): to 7.8
+view: office
+people: A, B
+camera: chest A B
+A: at -0.35 3.75, faces us
+B: at 0.35 3.8, faces us
+A face: joyful
+B face: joyful big
+A sways: some
+B sways: some
+
+## shot two (they turn to each other, a smile between the lines): to 18.2
+view: office
+people: A, B
+camera: waist A B
+A looks: us | at B from 12.4 | us from 14.8
+B looks: us | at A from 12.6 | us from 15.0
+A face: joyful big
+B face: joyful big
+A sways: big
+B sways: big

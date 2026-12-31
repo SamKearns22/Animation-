@@ -1,0 +1,34 @@
+# Auld Lang Syne, the hutt part: a proof of him, the five women and their room on the film's own stretch of the song (shot 7: 47.48 to 53.84 of the film; notes/auld-lang-syne-beats.md).
+# He sings (`line 1 andrew`: he is not in `people:`, the creature is laid in by blocks_auld_hutt.extra); the women do not: miserable, dejected, still.
+
+hook: Practice | y 880, tilt -7
+pace: 1
+song: auld-lang-syne | from 75.82, fade 0.4
+
+line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.30, sung, off
+
+## shot one (all of them): to 6.36
+view: palace
+people: magda, oksana, irina, petra, zoya
+magda: at -1.42 5, faces us
+oksana: at -0.72 5, faces us
+irina: at 0 5, faces us
+petra: at 0.72 5, faces us
+zoya: at 1.42 5, faces us
+magda face: defeated
+oksana face: sad
+irina face: defeated big
+petra face: bored
+zoya face: sad big
+magda arms: hang
+oksana arms: clasped
+irina arms: hang
+petra arms: folded
+zoya arms: clasped
+magda looks: down
+oksana looks: left
+irina looks: down
+petra looks: us
+zoya looks: down
+irina sighs: at 3.1
+magda sighs: at 4.6

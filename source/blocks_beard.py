@@ -104,7 +104,7 @@ def colours(P):
     if kind(P) == 'stubble':                                          # one thin flat colour, skin and hair together
         b = mix(c['skin'], b, K['stubble'])
     light = sum(b) > 330
-    return dict(full=b, tache=mix(b, (18, 14, 14), .19), strand=mix(b, (18, 14, 14), .34) if light or sum(b) > 190 else mix(b, (255, 236, 214), .22), ink=mix(b, BF.INK, .62))
+    return dict(full=b, tache=tuple(c.get('tache') or mix(b, (18, 14, 14), .19)), strand=tuple(c.get('beard_strand') or (mix(b, (18, 14, 14), .34) if light or sum(b) > 190 else mix(b, (255, 236, 214), .22))), ink=mix(b, BF.INK, .62))      # (a trace may name its own: Brand's dark moustache on a grey beard)
 
 
 def kind(P):

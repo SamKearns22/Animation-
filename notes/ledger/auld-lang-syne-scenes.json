@@ -1,6 +1,804 @@
 {
  "film": "auld-lang-syne-scenes",
  "estimate": null,
- "chats": [],
+ "chats": [
+  {
+   "date": "2026-12-31",
+   "chat": "2a07d681",
+   "stage": "auto",
+   "round": null,
+   "notes": 9,
+   "repeats": [],
+   "model": "opus",
+   "cost": 3.15,
+   "src": "estimate",
+   "sid": "session_01GznaARa8ZUURXcUbHdNW2W",
+   "effort": "xhigh",
+   "steps": 104,
+   "hist_k": 265,
+   "kinds": {
+    "tool search": 15.5,
+    "page.py": 0.3,
+    "renders": 6.5,
+    "pictures": 1.5,
+    "app tools (chats, files sent)": 15.7,
+    "reading chat records": 4.1,
+    "small shell commands (listing, moving, copying)": 3.7,
+    "Claude's words (thinking and writing)": 37.8,
+    "start-up reading": 13.7,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 75,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 22,
+    "pictures": 7,
+    "other": 107
+   },
+   "split": {
+    "usd": 11.5155,
+    "total": 11.5155,
+    "floor_k": 46,
+    "blocks": {
+     "new writes": 33.1,
+     "Claude's words": 28.8,
+     "carried history": 21.0,
+     "start-up floor": 17.1
+    },
+    "origins": {
+     "Claude's words": 47.1,
+     "result: other": 20.1,
+     "start-up floor": 17.1,
+     "result: tool search": 10.9,
+     "result: renders": 2.0,
+     "messages and reminders": 1.4,
+     "result: pictures": 1.1,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 17.1,
+     "writing code": 16.3,
+     "thinking": 13.1,
+     "app tools (chats, files sent)": 13.0,
+     "reading chat records": 7.1,
+     "commands": 6.5,
+     "helper and chat prompts": 4.4,
+     "writing notes": 4.3,
+     "small shell commands (listing, moving, copying)": 4.0,
+     "reading notes": 3.3,
+     "renders": 2.8,
+     "messages to Sam": 2.6,
+     "reading kit code": 2.5,
+     "looking at pictures": 1.1,
+     "the app's notices and reminders": 0.6,
+     "background-job notices": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "start-up and handover tools": 0.3,
+     "reading guides": 0.3,
+     "running checks and tools": 0.1,
+     "messages from Sam": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 4,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "notes/ledger/sam/ubhdnw2w.md",
+      1.4,
+      0.0269
+     ]
+    ],
+    "base_pct": 8.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 4,
+     "other": 37,
+     "film notes": 12,
+     "shared:words.py": 1,
+     "shared:film_plan.py": 8,
+     "shared:fireworks.py": 3,
+     "shared:first_strike.py": 1,
+     "shared:blocks_speech.py": 1,
+     "shared:blocks_people.py": 1,
+     "shared:audiokit.py": 1,
+     "shared:actingset.py": 3,
+     "shared:song_proof.py": 1,
+     "shared:toys.py": 1,
+     "shared:film_engine.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/*.md source/*music*",
+      "auld lang|new year",
+      "",
+      904
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "cd /tmp && curl -sS -m 40 -A \"music-search/1.0\" \"https://commons.wikimedia.org/w",
+      "",
+      620
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ubhdnw2w.md",
+      "auld|hogmanay|new year",
+      "",
+      5660
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "sleep 45; cd /tmp && curl -sS -m 40 -A \"music-search/1.0 (generic client)\" \"http",
+      "",
+      245
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      " ",
+      "",
+      2268
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/plans",
+      "year|hogmanay|nye|auld|2027",
+      "",
+      1288
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      " -o orchestral.mp3 ) &\n( curl -sS -m 30 -A ",
+      "",
+      1358
+     ],
+     [
+      15,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "WhisperModel",
+      "",
+      1411
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/als/sing.py <<'E' import sys,os,subprocess,numpy as np from faster_wh",
+      "",
+      702
+     ],
+     [
+      19,
+      "other",
+      "guides",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      "bold",
+      "",
+      2521
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "git add music/README.md && git commit -q -m \"Music list: six free Auld Lang Syne",
+      "",
+      584
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "git fetch",
+      "",
+      86
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "T=3ba58b20e4f19671e537e2b9c44b745c1c59b5b3 echo \"base: $(git merge-base HEAD $T)",
+      "",
+      331
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "T=3ba58b20e4f19671e537e2b9c44b745c1c59b5b3 git merge --no-edit -m \"Merge the mai",
+      "",
+      272
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      "cd /tmp/als/pipes; python3 -I - <<'E' import json,glob,re p=glob.glob('/root/.cl",
+      "",
+      3357
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "(mean|max)_volume.*|silence_(start|end).*",
+      "",
+      823
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "rm -f out/auld-lang-syne-lone-piper.mp4 && git add music/README.md && git commit",
+      "",
+      245
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "timeout 60 git fetch -q --no-tags --negotiation-tip=HEAD origin claude/create-cl",
+      "",
+      462
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "git ls-files out | head -3; git status --short; git add out/auld-lang-syne-liste",
+      "",
+      337
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      " -o airforce.mp3 ) &\n( timeout 55 python3 /tmp/als/sing.py /tmp/als/audio/yaks2.",
+      "",
+      692
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      " -o r_{}.json\npython3 -I - <<'E'\nimport json,glob,re\nfor p in sorted(glob.glob('",
+      "",
+      16558
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      "cut -c1-1500 /tmp/claude-0/-home-user-Animation-/2a07d681-99f9-52c6-a5c1-b958ec8",
+      "",
+      15158
+     ],
+     [
+      69,
+      "other",
+      "guides",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      "sound|music",
+      "",
+      12408
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "\ns=s.replace(",
+      "",
+      674
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "git add music/README.md && git commit -q -m \"Music list: modern UK sung versions",
+      "",
+      174
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/*/tool-results/mcp-Firecrawl-blob-*",
+      " -o cole.mp3\ncurl -sSL -m 15 -A ",
+      "",
+      14550
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "[^\"<> ]*auld[^\"<>]{0,160}",
+      "",
+      280
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "https?://www\\.shockwave-sound\\.com/[^\"]*auld-lang-syne[^\"]*|/royalty-free-music-",
+      "",
+      231
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      ".{0,260}Auld Lang Syne.{0,400}",
+      "",
+      1540
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "s \"Auld Lang Syne Choir\"\n(Soundlufs) is computer-made voices.\n",
+      "",
+      174
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "mv out/auld-lang-syne-vocals.mp4 /tmp/als/jukebox/auld-lang-syne-vocals.mp4 && c",
+      "",
+      176
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' p='music/README.md'; s=open(p).read() s=s.replace(\"Found by Sam ",
+      "",
+      193
+     ],
+     [
+      97,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 1,40p guides/job-packs.md | cut -c1-1500",
+      "",
+      5796
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "$n",
+      "",
+      4688
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ic63qxbu.md",
+      "Auld Lang Syne|auld-lang",
+      "",
+      1683
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne.md notes/next-jobs.md",
+      "cat notes/auld-lang-syne-parts.md | cut -c1-1600; echo \"==========\"; cat notes/a",
+      "",
+      17268
+     ],
+     [
+      106,
+      "other",
+      "shared:film_plan.py",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne.md source/film_plan.py source",
+      "^ *(pace|music|song)|music:|sings|sway",
+      "",
+      5675
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne.md notes/ledger/sam/ubhdnw2w.",
+      "^[+-]",
+      "",
+      2443
+     ],
+     [
+      111,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md notes/ledger/sam/ub",
+      "git merge -q --ff-only FETCH_HEAD 2>/dev/null || git merge -q --no-edit -m \"Merg",
+      "",
+      171
+     ],
+     [
+      124,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne.md notes/auld-lang-syne-scene",
+      "ic63qXbu",
+      "",
+      1024
+     ],
+     [
+      133,
+      "other",
+      "film notes",
+      "notes/archive/power-crime-action.md story/archive.md notes/ledger/sam guides/kit",
+      "square|national gallery|whitehall|parliament",
+      "",
+      5380
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "F=$(ls animations/*power-crime*.mp4 | head -1); mkdir -p /tmp/als/pca && D=$(ffp",
+      "",
+      209
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      " sheet.png && ffmpeg -v error -y -ss 12.70 -i $O -frames:v 1 a.png -ss 12.80 -i ",
+      "",
+      1964
+     ],
+     [
+      144,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md notes/auld-lang-syne.md",
+      "For auld lang syne, my dear",
+      "",
+      118
+     ],
+     [
+      146,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-pics source/blocks_auld_* source/places_auld_* source/firew",
+      "auld|firework|trump|epstein|putin|kim|zelensky|musk|andrew|brand",
+      "",
+      1062
+     ],
+     [
+      147,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ic63qxbu.md",
+      "other account",
+      "",
+      8240
+     ],
+     [
+      148,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne.md notes/auld-lang-syne-parts.md. notes/auld-lang-syne-scen",
+      "session_01GznaAUixTyra7wiC63qXbu",
+      "",
+      1704
+     ],
+     [
+      151,
+      "other",
+      "other",
+      "notes/auld-lang-syne*.md",
+      "Who does what",
+      "",
+      520
+     ],
+     [
+      153,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-beats.md notes/auld-lang-syne-pics source/*auld* source/fir",
+      "def |crowd|chorus|together|everybody|unison",
+      "",
+      3944
+     ],
+     [
+      154,
+      "other",
+      "shared:first_strike.py",
+      "source/first_strike.py story/satire-template-plan.txt source/satire_template* st",
+      "cat source/first_strike.py | cut -c1-300 | head -40; echo ----; sed -n 1,60p sto",
+      "",
+      3946
+     ],
+     [
+      155,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "Lips|\\.who|'who'|\\['by'\\]|speaker|speaks\\b|mouth",
+      "",
+      8782
+     ],
+     [
+      156,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py",
+      "sed -n 97,204p source/blocks_speech.py | cut -c1-260",
+      "",
+      6306
+     ],
+     [
+      157,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/audio story/first_strike-plan.txt",
+      "first-strike|first_strike|keyboard",
+      "",
+      7008
+     ],
+     [
+      158,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py source/playing.py source/clipcheck.py ",
+      "line\\\\\\\\s|'lines'|_voice|\\['audio'\\]|sounds'\\]|q\\['who'\\]|\\['who'\\] ==|ln\\['who'",
+      "",
+      4762
+     ],
+     [
+      159,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/playing.py",
+      "^def |^class |    def ",
+      "",
+      5815
+     ],
+     [
+      160,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1910,2010p source/film_plan.py | cut -c1-330",
+      "",
+      5183
+     ],
+     [
+      161,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py",
+      "'shuffles'|shift_weight|restless",
+      "",
+      4763
+     ],
+     [
+      162,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/film_plan.py source/playing.py",
+      "^(def|class) ${f#class }\\b",
+      "",
+      5597
+     ],
+     [
+      163,
+      "other",
+      "shared:audiokit.py",
+      "source/audio/first-strike-1.words.json source/audiokit.py source/words.py source",
+      "def line|def load|^SR",
+      "",
+      2057
+     ],
+     [
+      164,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/blocks_speech.py source/playi",
+      "^class Actor",
+      "",
+      6531
+     ],
+     [
+      165,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/als/before && cat > /tmp/als/keys.py <<'E' # the prints (fingerpri",
+      "",
+      818
+     ],
+     [
+      167,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/als/after; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for n ",
+      "",
+      101
+     ],
+     [
+      169,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/blocks_feel*.py source/*.py guides/acting-set.md note",
+      "sceptical",
+      "",
+      2192
+     ],
+     [
+      170,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/blocks_auld_boats.py source/blocks_auld_kyiv.py sourc",
+      "^(SET|FEEL|FEELINGS|WORDS|MOODS) *= *(dict|\\{)",
+      "",
+      4707
+     ],
+     [
+      171,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py story/song-proof-plan.txt source/film_plan.py story/auld_*",
+      "joyful",
+      "",
+      956
+     ],
+     [
+      172,
+      "other",
+      "shared:song_proof.py",
+      "source/song_proof.py",
+      "export OMP_NUM_THREADS=1; timeout 100 python3 source/song_proof.py stills /tmp/a",
+      "",
+      838
+     ],
+     [
+      173,
+      "other",
+      "other",
+      "",
+      "cd /tmp/als/proof && ffmpeg -y -v error -pattern_type glob -i 't*.jpg' -vf \"scal",
+      "",
+      175
+     ],
+     [
+      177,
+      "other",
+      "shared:toys.py",
+      "notes/archive/huang*.md story/archive.md notes/*huang* guides/kit-catalogue.md s",
+      "spy",
+      "",
+      1915
+     ],
+     [
+      178,
+      "other",
+      "other",
+      "",
+      "F=$(ls animations/*huang*.mp4 | head -1); D=$(ffprobe -v error -show_entries for",
+      "",
+      106
+     ],
+     [
+      180,
+      "other",
+      "other",
+      "notes/archive",
+      "huang.?derful",
+      "",
+      1618
+     ],
+     [
+      182,
+      "other",
+      "other",
+      "",
+      "six invented Chinese dancers",
+      "",
+      3718
+     ],
+     [
+      194,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-beats.md notes/auld-lang-syn",
+      "auld",
+      "",
+      1676
+     ],
+     [
+      196,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/film_plan.py source/data/auld_x-small.mp4 story/aul",
+      "'--small'|--small|--nostamp|small *=",
+      "",
+      3464
+     ],
+     [
+      197,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md",
+      "python3 - <<'E' import re,sys sys.path.insert(0,'source') import songs,film_plan",
+      "",
+      309
+     ],
+     [
+      207,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-blessed.md notes/auld-lang-syne-scenes.md notes/auld-lang-s",
+      "python3 - <<'E' p='notes/auld-lang-syne-blessed.md'; s=open(p).read() if 'auld-b",
+      "",
+      120
+     ]
+    ]
+   },
+   "notes_auto": 9
+  }
+ ],
  "checks": {}
 }

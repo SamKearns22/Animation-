@@ -1313,7 +1313,7 @@ class Draw:
         if rustic.ON[0]:                                            # calmer eyes (rustic.calm)
             op, small = rustic.calm(op, e['iris'][2], float(np.max(lo[:, 1] - up[:, 1])))
             e = {**e, 'low': 2.4, 'lash': 4.6 if small < .958 else 4.0, 'iris': (*e['iris'][:2], e['iris'][2] * small)}
-            c = {**c, 'white': rustic.WHITE}
+            c = {**c, 'white': c.get('own_white', rustic.WHITE)}      # own_white: the hologram's
         op *= 1 - ex.get('blink', 0)                               # both inner corner to outer corner, or left to right
         q = np.linspace(0, 1, 40)
         base = lo.copy()
@@ -1324,7 +1324,7 @@ class Draw:
         m = self.poly(on(X), c.get('white', (246, 244, 240)), clip, seen=sn) if op > .06 else None
         if m is not None:
             gx, gy = ex.get('look', (0, 0)); t = np.linspace(0, 2 * np.pi, 44)
-            ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
+            ix, iy = e['iris'][0] + gx * e.get('far', 15), e['iris'][1] + gy * 8; r = e['iris'][2]      # far: how far a glance goes; less in a very small eye, whose pupil slid out of it (The Patriot, 31 Dec)
             ix -= sg * ex.get('cross', 0.) * 10.5                      # crossed eyes: each iris in towards the nose
             ring = lambda k, dx=0, dy=0: on(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
             if self.hs:                                          # one flat colour and a plain pupil
@@ -1583,7 +1583,7 @@ class Draw:
             self.stroke(arm, g.get('arm_w', g['w']), g['c'], (1, 1), tol=7)
             if g.get('edge'):
                 self.stroke(arm, g['edge'], INK, (1, 1), tol=7)
-        br = up(smooth(g['bridge'], 30)); self.stroke(br, g['w'], g['c'], (1, 1), tol=20)
+        br = up(smooth(g['bridge'], 30)); self.stroke(br, g.get('bar', g['w']), g['c'], (1, 1), tol=20)      # bar: half-rim glasses, the top bar thicker than the rim
         if g.get('edge'):
             self.stroke(br, g['edge'], INK, (1, 1), tol=20)
 

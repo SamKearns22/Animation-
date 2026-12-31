@@ -1,5 +1,5 @@
-The solid room: auld_binface 2.42-5.92 s, 15 frames at 12 a second
-  THROUGH: RAN on 15 frames of 15
-  SEEN: RAN on 15 frames of 15
-  OWN: RAN on 15 frames of 15
+The solid room: auld_trump 2.00-4.50 s, 11 frames at 12 a second
+  THROUGH: RAN on 11 frames of 11
+  SEEN: RAN on 11 frames of 11
+  OWN: RAN on 11 frames of 11
   nothing found

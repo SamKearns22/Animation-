@@ -174,6 +174,35 @@ suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keybo
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
 gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
 gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg
+dusk sky: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang-syne/boats/beach-dusk-2.jpg
+shingle beach: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang-syne/boats/groyne-2.jpg
+groyne: references/auld-lang-syne/boats/groyne-1.webp; references/auld-lang-syne/boats/groyne-2.jpg
+beached dinghy: references/patriots-2-new/dinghy-2.jpg; references/patriots-2-new/dinghy-1.jpg
+server racks: references/auld-musk/01-aisle-trays-racks.jpg; references/auld-musk/02-rack-doors.jpg
+cable tray: references/auld-musk/01-aisle-trays-racks.jpg
+hologram projector: references/auld-musk/03-round-projector.jpg
+oval room: references/midterminal/oval-1-desk-gold.jpg
+oval desk: references/midterminal/oval-1-desk-gold.jpg
+oval chair: references/midterminal/oval-1-desk-gold.jpg
+palace pattern: references/auld-hutt/04-green-damask.jpg; references/auld-hutt/05-our-film-andrew-the-hutt.jpg
+palace curtain: references/auld-hutt/03-throne-room-genoa.jpg; references/auld-hutt/05-our-film-andrew-the-hutt.jpg
+palace painting: references/auld-hutt/01-buckingham-palace.jpg; references/auld-hutt/05-our-film-andrew-the-hutt.jpg
+hutt platform: references/auld-hutt/02-red-dais-madrid.jpg; references/auld-hutt/05-our-film-andrew-the-hutt.jpg
+palace runner: references/auld-hutt/02-red-dais-madrid.jpg; references/auld-hutt/05-our-film-andrew-the-hutt.jpg
+square ground: references/power-crime-action/gallery-1.jpg
+national gallery: references/power-crime-action/gallery-1.jpg
+column foot: references/power-crime-action/column-1.jpg
+bronze lion: references/power-crime-action/lion-1.jpg
+square lamp: references/power-crime-action/column-1.jpg
 village sky: references/auld-binface/fireworks-2.jpg
 fireworks: references/auld-binface/fireworks-1.jpg; references/auld-binface/fireworks-2.jpg; references/auld-binface/fireworks-3.jpg
 village green: references/auld-binface/village-1-cavendish-green.jpg; references/auld-binface/village-2-cavendish-church.jpg; references/auld-binface/village-3-church-phone-box.jpg
+oppose: references/power-crime-action/placard-1.jpg; references/power-crime-action/placard-2.jpg
+free: references/power-crime-action/protest-1.jpg
+flag: references/power-crime-action/police-1.jpg
+# Auld Lang Syne, kyiv (31 Dec: source/places_auld_kyiv.py)
+bunker vault: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg; references/auld-lang-syne/kyiv/uniform-4-bbc2023.jpg
+bunker screens: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker flag: references/faces/zelensky/08-front-britannica-mar2025.jpg
+bunker rack: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker table: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
