@@ -1,9 +1,8 @@
-# Auld Lang Syne, the prison cell: Russell Brand and Jesus Christ. A proof of this scene at its own place in the song (53.84 to 59.49 of the film: `from 82.18` of the track), to copy into the film's plan.
-hook: Practice | y 880, tilt -7
+# Auld Lang Syne, the prison cell: Russell Brand and Jesus Christ. This scene as its own finished shot, exactly 68 frames (53.8333 to 59.5 of the film), joined to the others by the song's chat.
 pace: 1
-song: auld-lang-syne | from 82.18, fade 0.6
+song: auld-lang-syne | from 82.1733
 
-line 1 brand+jesus: For auld lang syne, | at 0.20, takes 5.45, sung
+line 1 brand+jesus: For auld lang syne, | at 0, takes 5.67, sung
 
 ## shot one (finger guns): to 2.6
 view: cell night
@@ -14,15 +13,16 @@ brand: at -0.5 2.9, faces us
 jesus: at 0.5 2.9, faces us
 brand looks: at jesus
 jesus looks: at brand
-brand face: joyful big
-jesus face: joyful big
+brand face: beam
+jesus face: beam
 brand turns: 14
 jesus turns: -14
 brand arms: gunsright | firedright by 0.75 fast | gunsright by 1.0 | firedright by 2.0 fast | gunsright by 2.25
 jesus arms: hang | gunsleft by 1.35 | firedleft by 1.6 fast | gunsleft by 1.85 | firedleft by 2.1 fast | gunsleft by 2.35
 
-## shot two (arm in arm, singing): to 5.65
+## shot two (arm in arm, singing): to 5.6667
 view: cell night
+join: later
 people: brand, jesus
 camera: waist brand jesus
 brand: at -0.26 2.9, faces us

@@ -11,3 +11,7 @@ body: 1.75 m, man
 # hologram: Musk's AI hologram from Halo No-No, invented, a grown woman (references/faces/hologram; the high-collared suit, one flat see-through blue; looks `polite` and `longing`)
 head: house hologram
 body: 1.72 m, woman
+
+# dancer: the dancer in red from Huang-derful, invented, a grown woman (references/faces/dancer; a red flowered shirt dress; Sam's "Chinese spy", 31 Dec: no spy props)
+head: house dancer
+body: 1.66 m, woman

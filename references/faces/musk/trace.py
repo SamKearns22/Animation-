@@ -22,5 +22,6 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=122, jaw_drop=26, rest=dict(l
     lines=[dict(p=q, w=1.9, smile=1) for q in ([(37, 68), (52, 84), (63, 108)], [(-37, 68), (-52, 84), (-63, 108)])]
         + [dict(p=q, w=1.5) for q in ([(88, 8), (97, 12), (104, 19)], [(-88, 8), (-97, 12), (-104, 19)])]
         + [dict(p=[(-15, 153), (0, 150), (15, 153)], w=1.7), dict(p=[(-52, -78), (-16, -75), (22, -76), (58, -79)], w=1.4, brow=1)],
+    looks=dict(loving=dict(smile=1.05, lids=.82, brow=.75, worry=.44, squint=.10), telling=dict(smile=.9, brow=1.2, worry=.25, lids=.96)),      # Auld Lang Syne (Sam, 31 Dec): the fond gaze; a line sung in it moves the mouth on top of it
     mouth=dict(ot=[(-46, 122), (-22, 115), (-8, 112), (0, 114), (8, 112), (22, 114), (46, 119)], it=[(-46, 122), (-18, 122), (0, 123), (18, 121), (46, 119)], ib=[(-46, 122), (-18, 122), (0, 123), (18, 121), (46, 119)], ob=[(-36, 126), (-18, 136), (0, 139), (18, 135), (36, 123)], w=2.6, teeth=9),
     clothes=suit(shirt=(34, 34, 38), tie=None, jacket_dark=(58, 60, 68), top=222, w=74))

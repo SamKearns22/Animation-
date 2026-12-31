@@ -5,8 +5,8 @@ colours: wall 230 219 190
 
 ## plan (the Oval Office, front on; the lens stands at 0 0)
 oval room: at 0 0, depth 7.8, sky night (the curved wall, windows, curtains, floor and blue carpet)
-press flag: at -0.62 0, depth 7.15, shows us, spread 0.27 0.27 (the US flag)
-press flag: at 0.62 0, depth 7.15, shows blue, spread 0.27 0.27 (the blue eagle flag)
+press flag: at -1.25 0, depth 7.15, shows us, spread 0.27 0.27 (the US flag)
+press flag: at 1.25 0, depth 7.15, shows blue, spread 0.27 0.27 (the blue eagle flag)
 oval chair: at 0 0, depth 6.95 (the tall chair)
 oval desk: at 0 0, depth 6.2 (the desk)
 
@@ -17,3 +17,11 @@ people: trump 4.2, hegseth 4.2, epstein 4.2
 ## view: oval waist (all of them, from the waist up)
 camera: at 0.09 0, facing 0, up 1.55, horizon 900, lens 2700
 people: trump 3.85, hegseth 4.0, epstein 4.0
+
+## view: oval party (all three playing, head to foot, room each side for the medal and the toys)
+camera: at -0.02 0, facing 0, up 1.55, horizon 700, lens 1710
+people: trump 4.05, epstein 4.35, hegseth 4.05
+
+## view: oval close (the three of them close, from the hips up)
+camera: at 0 0, facing 0, up 1.55, horizon 860, lens 2680
+people: trump 3.0, epstein 3.3, hegseth 3.05

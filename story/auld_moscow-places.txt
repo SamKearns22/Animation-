@@ -5,17 +5,20 @@
 colours: stone 168 157 142
 
 ## plan (the balcony over Red Square)
-moscow night: at 0 -24, depth 300, seed 1 (the night)
+moscow night: at 0 -24, depth 300, seed 1, swept 1 (the night)
+fireworks: x -120 to 120, z 0 to 150, depth 280 to 281, seed 4, every 0.3, low 62, high 118, across 92, big 30 (the fireworks)
+fireworks: x 0 to 60, z 0 to 90, depth -230 to -229, seed 6, every 0.42, low 44, high 72, across 20, big 13 (the fireworks behind)
 red square: at 0 -24, depth 160 (Red Square)
+red square parade: at 0 -24, depth 100 (the parade)
 falling snow: at 0 0, depth 30, n 150, seed 2 (the snow)
-moscow terrace: at 0 0, depth 1 (the balcony)
+moscow terrace: at 0 0, depth 1, shift -0.72 (the balcony)
 moscow parapet: at 0 0, depth 4.75 (the parapet)
 
 ## view: square (from behind them, out over Red Square)
-camera: at 0 0, facing 0, up 2.3, horizon 760, lens 1250
+camera: at 0 -1.0, facing 0, up 4.0, horizon 640, lens 1250
 people: putin 4.0, kim 4.0
 
 ## view: faces (turned round to their faces, the building behind them, a Kremlin tower beside them)
-camera: at 0 7.6, facing 180, up 1.5, horizon 900, lens 2000
+camera: at 0 7.7, facing 180, up 1.6, horizon 960, lens 2480
 people: putin 3.6, kim 3.6
 falling snow: at 0 0, depth 2.2, n 16, near 1, seed 5 (the near snow)

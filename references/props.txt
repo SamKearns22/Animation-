@@ -213,3 +213,7 @@ red square: references/red-square/01-night-from-above.jpg; references/red-square
 moscow terrace: references/red-square/04-arcade-at-night.jpg; references/red-square/06-balustrade-in-snow.jpg
 moscow parapet: references/red-square/06-balustrade-in-snow.jpg
 falling snow: references/red-square/02-winter-square.jpg; references/red-square/06-balustrade-in-snow.jpg
+red square parade: references/red-square/07-parade-launcher.jpg; references/red-square/08-parade-launcher-square.jpg; references/red-square/09-parade-tank.jpg; references/red-square/10-parade-troops.jpg; references/red-square/11-parade-greatcoats.jpg
+# Auld Lang Syne, musk (31 Dec: the foot of source/places_auld_musk.py)
+spacex grounds: references/auld-musk/04-booster-hawthorne.jpg; references/auld-musk/05-booster-hawthorne-2.jpg
+drone show: references/auld-musk/06-drone-letters.jpg; references/auld-musk/07-drone-show.jpg

@@ -26,6 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_trump')
+import blocks_epstein as _E          # noqa: E402
+extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both men: `epstein hand L: on B` goes behind B to the far shoulder
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

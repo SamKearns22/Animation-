@@ -6,6 +6,7 @@ Our own designs, no brand. Real toy sizes: the missile 25 cm long, the drone 30 
   IN A PLAN (film_plan), anybody facing us and standing:
     A plays: aeroplane | dive from "action"            one arm up, the missile in slow, coaxing up-and-down swoops towards us; on the word it dives. His other hand is the plan's own (`hand L: on the lectern`)
     A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing an F-16 in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
+    A plays: toys near | hit from "dear"           the same chase in front of his own chest, elbows down, for a close shot of several people
     A plays: press | serious from "luckily" -.2 | dive from "action" | play from "action" +.9          the official and the boy (Sam, 28 Dec): between sentences he plays, eyes on the toy; while he speaks he faces us, chin
                                                        up, and the toys act out what he says with nobody at home in his face. `press` starts playing with the missile; `press big` with both toys, and has two more:
                                                        `show from "terrorists"` (he holds the F-16 up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
@@ -26,9 +27,10 @@ import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
 
 RED, WHITE, YELLOW, BLUE, DARK, CREAM = (206, 52, 44), (240, 236, 224), (240, 190, 56), (58, 104, 168), (56, 54, 58), (236, 220, 184)
-MOVES = {'aeroplane': 'dive', 'toys big': 'hit'}        # each move and the thing that happens in it on a word
+MOVES = {'aeroplane': 'dive', 'toys big': 'hit', 'toys near': 'hit'}        # each move and the thing that happens in it on a word
 PRESS = ('press', 'press big')                          # the official and the boy: any of CUES, in any order, each on its word
 CUES = ('serious', 'play', 'dive', 'show', 'hit')
+OWN = {}                                                # a move that belongs to one person's own file (blocks_trump's medal): name -> fn(u, beat); its name and its word go in MOVES
 
 
 # ------------------------------------------------------------------------------------------------ the two toys
@@ -248,10 +250,34 @@ def press(u, cues, big=False):
                 bounce=f((.022 if big else .014) * hop, 0.), shrug=f(.014, 0.))
 
 
+def toys_near(u, beat=None):
+    """`toys big` for a close shot of several people (Sam, 31 Dec: "Close up on the shot"): the same chase and crash, held in front of his own chest, below his chin, elbows down, inside the width of his shoulders."""
+    f, t = 2 * math.pi * u / LOOP, 1e9 if beat is None else u - beat
+    g = f - LAG
+    m, d = _one(-.160 + .025 * math.cos(g), 1.315 + .045 * math.sin(g), 28 * math.cos(g), 1.0, .26), _one(.092 + .020 * math.cos(f), 1.305 + .035 * math.sin(f), 20 * math.cos(f), 1.0, .26)
+    if t > -.40:
+        back, hit = (_one(-.200, 1.300, 0, 1.0, .26), _one(.115, 1.315, 4, 1.0, .26)), (_one(-.050, 1.310, 2, 1.0, .28), _one(.115, 1.315, 4, 1.0, .27))
+        if t <= -.16:
+            q = ease((t + .40) / .24); m, d = mix(m, back[0], q), mix(d, back[1], q)
+        elif t <= 0:
+            q = ((t + .16) / .16) ** 1.6; m, d = mix(back[0], hit[0], q), mix(back[1], hit[1], q)
+        else:
+            q, ring = 1 - math.exp(-t * 9), math.exp(-t * 3.2) * math.sin(t * 17)
+            m, d = mix(hit[0], _one(-.180, 1.300, 8, 1.0, .26), q), mix(hit[1], _one(.105, 1.300, -48, 1.0, .26), q)
+            m['p'][1] += .012 * ring; d['p'][1] += .022 * ring; d['ang'] += 20 * ring
+    still = 0. if beat is None else ease((t - .45) / .40)                                    # then he looks up at us, delighted
+    hop = abs(math.sin(math.pi * u / HOP)) * (1 - still)
+    down = max(0., math.sin(2 * math.pi * u / 2.4 - .6)) ** .5 * (1 - still)                    # his eyes go down to the toys and come back up to us, over and over
+    if beat is not None and -.40 < t < .45:
+        down = 1.
+    toy = lambda kind, q: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3))      # noqa: E731
+    return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=(.12 * down, .10 - .75 * down), nod=-2. + 7. * down - 1. * hop, turn=2. * math.cos(f) * down, lean=1., bounce=.012 * hop, shrug=.010 * hop)
+
+
 def flight(name, u, beat=None):
     if name in PRESS:
         return press(u, beat or [], name == 'press big')
-    return {'aeroplane': aeroplane, 'toys big': toys_big}[name](u, beat)
+    return {'aeroplane': aeroplane, 'toys big': toys_big, 'toys near': toys_near, **OWN}[name](u, beat)
 
 
 # ------------------------------------------------------------------------------------------------ the rule, measured
