@@ -1,47 +1,51 @@
-# Auld Lang Syne, shot 4, the bunker: Zelensky and the General Staff, arms round each other, singing at the top of their lungs, played straight (Sam, 31 Dec: notes/auld-lang-syne-scenes.md). 5.5833 s; starts at 18.4167 s of the film.
+# Auld Lang Syne, the bunker, round two (Sam, 31 Dec, 16:03: notes/auld-lang-syne-round2.md, kyiv): everybody worn out and smiling anyway, singing quietly; closer from the start. Zelensky and the colonel share a weary smile; the general slaps his back.
+# 5.6667 s = 68 frames; starts at 66.0000 s of the film. The tired faces, the slaps and the jolts are in source/auld_kyiv.py.
 
 pace: 1
-song: auld-lang-syne | from 46.7567
-line 1 zelensky+general+colonel+brigadier+major: For auld lang syne. | at 0, takes 5.58, sung
+song: auld-lang-syne-film | from 66.0000
+line 1 zelensky+general+brigadier: Should auld | at 0, takes 1.4, sung
+line 2 general+brigadier+major: acquaintance | at 1.77, takes 1.7, sung
+line 3 zelensky+general+colonel+brigadier+major: be forgot, | at 3.55, takes 2.05, sung
 
-## shot group: to 2.8533
-view: bunker
+## shot group: to 1.4167
+view: bunker_group
 people: zelensky, general, colonel, brigadier, major
-zelensky: at 0 5.15, faces us
-general: at -0.435 5.2, faces us
-colonel: at 0.425 5.2, faces us
-brigadier: at 0.88 5.25, faces us
-major: at -0.88 5.25, faces us
-zelensky hand L: on colonel
-zelensky hand R: on general
-general hand L: on zelensky
-general hand R: on major
-colonel hand R: on zelensky
-colonel hand L: on brigadier
-brigadier hand R: on colonel
-major hand L: on general
-zelensky face: joyful big
-general face: joyful big
-colonel face: joyful big
-brigadier face: joyful big
-major face: joyful big
+zelensky: at 0 5.25, faces us
+general: at -0.43 5.35, faces us
+colonel: at 0.42 5.35, faces us
+brigadier: at 0.70 5.65, faces us
+major: at -0.74 5.65, faces us
+general hand L: to 0.4 1.2
+colonel hand R: to -0.4 1.2
+zelensky face: joyful
+general face: joyful
+colonel face: joyful
+brigadier face: joyful
+major face: joyful
 zelensky looks: at us
 general looks: at us
 colonel looks: at us
 brigadier looks: at us
 major looks: at us
-zelensky sways: some
-general sways: some
-colonel sways: some
-brigadier sways: some
-major sways: some
+zelensky sways: slight
+general sways: slight
+colonel sways: slight
+brigadier sways: slight
+major sways: slight
 
-## shot close: to 5.5833
-view: bunker_close
+## shot close: to 5.6667
+view: bunker_near
 people: zelensky, general, colonel, brigadier, major
-brigadier: at 0.93 5.25, faces us
-zelensky sways: some
-general sways: some
-colonel sways: some
-brigadier sways: some
-major sways: some
+zelensky: at 0 5.15, faces colonel, turned in
+general: at -0.47 5.25, faces zelensky, turned in
+colonel: at 0.45 5.25, faces zelensky, turned in
+brigadier: at 1.5 5.65, faces us
+major: at -1.5 5.65, faces us
+general hand L: to 0.3 1.4
+colonel hand R: to -0.4 1.2
+zelensky looks: at colonel
+colonel looks: at zelensky
+general looks: at zelensky
+zelensky sways: slight
+general sways: slight
+colonel sways: slight
