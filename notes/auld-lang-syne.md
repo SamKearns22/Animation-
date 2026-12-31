@@ -7,6 +7,7 @@
 - **Next:** each chat's picture goes to Sam from the main chat as it lands ("Auld Lang Syne New Year's version"); then his screenplay, the plan, the first animatic.
 - **Needs Sam:** the running order; whether they link crossed arms (asked in the main chat, 31 Dec).
 - **Read:** guides/job-packs.md "Plan"
+- **Done, shared:** the song's Scots words are taught to the mouths (source/data/sounds.json, 31 Dec).
 - **Lost / Added:** places chosen by me where Sam named none: a pub (Farage and Count Binface), a computer hall (Musk, Huang, hologram), a shingle beach (gang and small boat).
 - **Open rule requests:** none
 - **For Claude:** parts are auld_PART (story/auld_PART-*.txt, source/blocks_auld_PART.py, source/places_auld_PART.py). Branches named, not merged (other jobs): claude/children-kit, claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5.
