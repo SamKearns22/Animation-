@@ -1,0 +1,52 @@
+{
+ "kind": "checked",
+ "film": "__main__",
+ "times": [
+  12.667,
+  12.917,
+  13.167,
+  13.417,
+  13.667,
+  13.917,
+  14.167,
+  14.417,
+  14.667,
+  14.917,
+  15.167,
+  15.417,
+  15.667,
+  15.917,
+  16.167,
+  16.417,
+  16.667
+ ],
+ "faults": [
+  "13.17-13.17 s: solid room THROUGH: dinc armL into patriot's body by 7 cm (worst at 13.17 s)",
+  "13.17-13.67 s: solid room THROUGH: dinc forearmL into patriot's body by 8 cm (worst at 13.17 s)",
+  "13.42-13.67 s: solid room THROUGH: dinc handL into patriot's body by 6 cm (worst at 13.67 s)",
+  "13.92-14.42 s: solid room THROUGH: dinc body into patriot's body by 9 cm (worst at 14.17 s)",
+  "14.42-14.42 s: solid room THROUGH: dinf armR into gangshort's body by 8 cm (worst at 14.42 s)",
+  "14.42-14.42 s: solid room THROUGH: dinf forearmR into gangshort's body by 9 cm (worst at 14.42 s)",
+  "14.42-14.42 s: solid room THROUGH: dinf handR into gangshort's body by 9 cm (worst at 14.42 s)",
+  "14.67-14.92 s: solid room THROUGH: dinc forearmL into patriot's body by 6 cm (worst at 14.67 s)",
+  "14.67-15.17 s: solid room THROUGH: dinc handL into patriot's body by 6 cm (worst at 14.92 s)",
+  "14.92-15.17 s: solid room THROUGH: dinc armL into patriot's body by 6 cm (worst at 14.92 s)",
+  "14.92-16.42 s: solid room THROUGH: ding handR into gangtall's armR by 7 cm (worst at 15.42 s)",
+  "15.42-15.67 s: solid room THROUGH: ding forearmR into gangtall's armR by 6 cm (worst at 15.42 s)",
+  "15.67-15.92 s: solid room THROUGH: dinc armL into patriot's body by 6 cm (worst at 15.92 s)",
+  "16.17-16.42 s: solid room THROUGH: dinc forearmL into patriot's body by 7 cm (worst at 16.42 s)",
+  "16.17-16.67 s: solid room THROUGH: dinc handL into patriot's body by 6 cm (worst at 16.42 s)",
+  "16.67-16.67 s: solid room THROUGH: dinc body into patriot's body by 8 cm (worst at 16.67 s)",
+  "16.67-16.67 s: solid room THROUGH: dinf armR into gangshort's body by 7 cm (worst at 16.67 s)",
+  "16.67-16.67 s: solid room THROUGH: dinf forearmR into gangshort's body by 9 cm (worst at 16.67 s)",
+  "16.67-16.67 s: solid room THROUGH: dinf handR into gangshort's body by 9 cm (worst at 16.67 s)"
+ ],
+ "untested": [],
+ "world": [
+  "THROUGH: RAN on 17 frames of 17",
+  "SEEN: RAN on 17 frames of 17",
+  "OWN: RAN on 17 frames of 17",
+  "THROUGH, left out: the dinghy, the rib (not box-shaped as drawn, or deeper than 1.6 m: only who is in front is judged there)"
+ ],
+ "sha1": "aff96c8ef75cc8818464ef449571e1b9f3fc53ae"
+}
