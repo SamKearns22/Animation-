@@ -601,13 +601,39 @@ def _marcher(i, sat):
     return s, ('board' if u < .34 else None) if sat else ('tall' if u < .82 else None)
 
 
+K = 2                                    # the crowd is drawn once, at 2160 dots across, whatever size the film is made at, and scaled from there
+
+
 def _crowd_cards(view):
-    """Every card of the crowd for one camera (dict up, horizon, lens in the film's dots), nearest row last."""
+    """The crowd for one camera (dict up, horizon, lens in the film's dots) at the size the film is being made at now, nearest row last."""
+    import body as BY
+    from PIL import Image
+    C, z = _drawn(view), BY.SS / K
+    if z == 1:
+        return C
+    key = (repr(view), z)
+    if key not in _CARDS:
+        def less(im, x, y):
+            x0, y0 = int(math.floor(x * z)), int(math.floor(y * z))
+            w, h = int(math.ceil((x + im.shape[1]) * z)) - x0, int(math.ceil((y + im.shape[0]) * z)) - y0
+            box = (x0 / z - x, y0 / z - y, (x0 + w) / z - x, (y0 + h) / z - y)
+            e = 4                                                        # clear dots round it, so that the box may run a little over
+            big = np.zeros((im.shape[0] + 2 * e, im.shape[1] + 2 * e, 4), np.float32)
+            big[e:-e, e:-e] = im
+            big[..., :3] *= big[..., 3:] / 255.                          # weighed by how solid each dot is: no dark rim
+            q = np.dstack([np.asarray(Image.fromarray(big[..., c]).resize((w, h), Image.LANCZOS if z > 1 else Image.BOX if z == .5 else Image.HAMMING, box=tuple(np.clip(v + e, 0, m) for v, m in zip(box, (big.shape[1], big.shape[0]) * 2)))) for c in range(4)])
+            a = np.clip(q[..., 3:], 0, 255)
+            return np.dstack([np.clip(q[..., :3] * 255. / np.maximum(a, 1), 0, 255), a]).round().astype(np.uint8), x0, y0
+        _CARDS[key] = [dict(q, foot=(q['foot'][0] * z, q['foot'][1] * z), seat=q['seat'] and q['seat'] * z, cards=[less(*c) for c in q['cards']]) for q in C]
+    return _CARDS[key]
+
+
+def _drawn(view):
+    """Every card of the crowd for one camera at K, kept on disk."""
     import hashlib
     import pickle
 
-    import body as BY
-    k = BY.SS
+    k = K
     key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, DARK, 13)).encode()).hexdigest()[:12]
     if key in _CARDS:
         return _CARDS[key]
@@ -629,7 +655,7 @@ def _crowd_cards(view):
     if multiprocessing.current_process().daemon or multiprocessing.parent_process() is not None:
         out = [_one(q) for q in jobs]
     else:
-        with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context('forkserver')) as ex:
+        with ProcessPoolExecutor(4 if view['lens'] * k < 2600 else 2, mp_context=multiprocessing.get_context('forkserver')) as ex:
             out = list(ex.map(_one, jobs, chunksize=4))
     out.sort(key=lambda q: -q['d'])
     os.makedirs(os.path.dirname(f), exist_ok=True)
