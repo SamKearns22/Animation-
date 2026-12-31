@@ -174,3 +174,8 @@ suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keybo
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
 gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
 gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg
+moscow night: references/red-square/01-night-from-above.jpg; references/red-square/02-winter-square.jpg
+red square: references/red-square/01-night-from-above.jpg; references/red-square/02-winter-square.jpg; references/red-square/03-dusk-tower-and-domes.jpg; references/red-square/04-arcade-at-night.jpg; references/red-square/05-arcade-winter.jpg
+moscow terrace: references/red-square/04-arcade-at-night.jpg; references/red-square/06-balustrade-in-snow.jpg
+moscow parapet: references/red-square/06-balustrade-in-snow.jpg
+falling snow: references/red-square/02-winter-square.jpg; references/red-square/06-balustrade-in-snow.jpg

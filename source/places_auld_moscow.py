@@ -72,7 +72,7 @@ class Tower:
         return self.x0 + u * self.f, self.y0 - z * self.f
 
     def poly(self, P, c, line=INK, w=DT):
-        self.C.p.poly([self.at(*q) for q in P], far(c, self.dist), line, w)
+        self.C.p.poly([self.at(*q) for q in P], c and far(c, self.dist), line, w)
 
     def rect(self, u0, u1, z0, z1, c, line=INK, w=DT):
         self.poly([(u0, z0), (u1, z0), (u1, z1), (u0, z1)], c, line, w)
@@ -367,14 +367,14 @@ def night(p, img, cam, a, t):
 def square(p, img, cam, a, t):
     C = City(p, a)
     J = [(C.D(-7, 236), lambda: basil(C)), (C.D(47, 196), lambda: clock_tower(C)), (C.D(47, 125), lambda: wall(C, (48, 190), (47, 44))), (C.D(38, 126), lambda: tomb(C)),
-         (C.D(-43, 130), lambda: arcade(C)), (C.D(15, 172), lambda: fir(C, 15, 172, 21, 4, 1)), (C.D(36, -130), lambda: clock_tower(C, 36., -130., 1.1, 0))]
+         (C.D(-43, 130), lambda: arcade(C)), (C.D(15, 172), lambda: fir(C, 15, 172, 21, 4, 1)), (C.D(41, -200), lambda: clock_tower(C, 41., -200., 1.1, 0))]
     J += [(C.D(42.5, 66 + 9.4 * i) - 1.5, lambda i=i: fir(C, 42.5, 66 + 9.4 * i, 9.5 + (i * 37 % 5) * .5, i)) for i in range(13) if not 5 <= i <= 7]
     for D, draw in sorted(J, key=lambda q: -q[0]):
         if D > 6:
             draw()
 
 
-@piece('moscow terrace', (16, 6, 9), {'wall': 'n', 'corner': 'n'}, {'wall': 1, 'corner': 1.62}, band=True, ground=True)
+@piece('moscow terrace', (16, 6, 9), {'wall': 'n', 'corner': 'n'}, {'wall': 1, 'corner': 1.30}, band=True, ground=True)
 def terrace(p, img, cam, a, t):
     """The balcony's floor (d -1.2 to 4.9 on the plan) and the front of the building at d -1.2, its corner at x `corner`."""
     C = City(p, a); pc = a['piece']
@@ -410,8 +410,8 @@ def front(C, x1, d):
                 R(x - .006, x + .006, .62 + .56 * i, .62 + .56 * (i + 1), dk(STONE, .84), None)
     R(x0, x1 + .05, 0, .62, dk(STONE, .86))
     pale = mix(STONE, (236, 228, 210), .45)
-    for x in (x1 - .24, 1.14, -1.14, -3.6):
-        if x1 - .5 < x < x1 - .05 or x < x1 - .5:
+    for x in (x1 - .20, -1.42, -3.6):
+        if 1:
             R(x - .17, x + .17, .62, 4.5, pale); R(x - .23, x + .23, .62, .86, pale); R(x - .23, x + .23, 4.28, 4.5, pale)
     R(x0, x1 + .16, 4.5, 4.86, pale); R(x0, x1 + .26, 4.86, 5.06, pale)
     R(x0, x1 + .26, 5.06, 5.16, SNOW)
@@ -435,7 +435,7 @@ def front(C, x1, d):
     opening(-2.38, 1.06, 1.0, 2.55); opening(-4.8, 1.06, 1.0, 2.55)
     for x in (0., -2.38, -4.8):
         opening(x, 1.0, 6.3, 2.3)
-    for x in (1.14, -1.14):                                       # a lantern on each side of the door
+    for x in (.92, -.92):                                       # a lantern on each side of the door
         R(x - .03, x + .03, 2.62, 2.84, (52, 48, 50)); R(x - .11, x + .11, 2.20, 2.56, BULB); R(x - .14, x + .14, 2.55, 2.64, (52, 48, 50)); R(x - .13, x + .13, 2.13, 2.21, (52, 48, 50))
         R(x - .012, x + .012, 2.2, 2.56, (52, 48, 50), None)
 
