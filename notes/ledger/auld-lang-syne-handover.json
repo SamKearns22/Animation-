@@ -10,79 +10,79 @@
    "notes": 9,
    "repeats": [],
    "model": "opus",
-   "cost": 2.44,
+   "cost": 2.73,
    "src": "estimate",
    "sid": "session_01J1JB7WyADyjwBNcf6zC67y",
    "effort": "xhigh",
-   "steps": 124,
-   "hist_k": 321,
+   "steps": 138,
+   "hist_k": 336,
    "kinds": {
-    "tool search": 12.7,
-    "whole-file .py read": 3.2,
+    "tool search": 12.2,
+    "whole-file .py read": 3.0,
     "page.py": 0.3,
     "routine": 0.1,
-    "renders": 2.2,
-    "pictures": 6.7,
-    "reading notes": 3.5,
-    "reading chat records": 4.8,
-    "app tools (chats, files sent)": 10.5,
+    "renders": 2.1,
+    "pictures": 6.8,
+    "reading notes": 3.3,
+    "reading chat records": 4.9,
+    "app tools (chats, files sent)": 10.7,
     "small shell commands (listing, moving, copying)": 0.6,
     "running checks and tools": 0.2,
     "git and saving": 0.1,
-    "Claude's words (thinking and writing)": 40.5,
-    "start-up reading": 12.1,
-    "messages and reminders": 2.5
+    "Claude's words (thinking and writing)": 40.6,
+    "start-up reading": 12.3,
+    "messages and reminders": 2.9
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 43,
+    "tool search": 45,
     "whole-file .py read": 8,
     "page.py": 1,
     "routine": 1,
     "renders": 14,
-    "pictures": 18,
-    "other": 116
+    "pictures": 19,
+    "other": 127
    },
    "split": {
-    "usd": 8.9251,
-    "total": 8.9251,
+    "usd": 10.0043,
+    "total": 10.0043,
     "floor_k": 34,
     "blocks": {
-     "carried history": 46.2,
-     "new writes": 25.3,
-     "Claude's words": 17.6,
-     "start-up floor": 10.8
+     "carried history": 49.5,
+     "new writes": 23.8,
+     "Claude's words": 16.1,
+     "start-up floor": 10.6
     },
     "origins": {
-     "Claude's words": 36.0,
-     "result: other": 20.5,
-     "result: tool search": 18.0,
-     "start-up floor": 10.8,
-     "result: pictures": 9.6,
-     "messages and reminders": 2.2,
+     "Claude's words": 34.9,
+     "result: other": 21.4,
+     "result: tool search": 17.6,
+     "start-up floor": 10.6,
+     "result: pictures": 9.9,
+     "messages and reminders": 2.5,
      "result: whole-file .py read": 1.4,
      "result: renders": 1.1,
      "result: page.py": 0.4
     },
     "named": {
-     "reading notes": 11.5,
-     "start-up reading (rules, tools, first files)": 10.8,
-     "looking at pictures": 9.6,
-     "thinking": 9.4,
-     "app tools (chats, files sent)": 8.2,
-     "commands": 8.0,
-     "reading chat records": 7.7,
-     "helper and chat prompts": 6.7,
-     "writing code": 5.9,
-     "reading kit code": 4.3,
-     "writing notes": 3.9,
-     "renders": 2.8,
-     "small shell commands (listing, moving, copying)": 2.4,
+     "reading notes": 11.2,
+     "start-up reading (rules, tools, first files)": 10.6,
+     "looking at pictures": 9.9,
+     "thinking": 9.0,
+     "app tools (chats, files sent)": 9.0,
+     "reading chat records": 7.9,
+     "commands": 7.8,
+     "helper and chat prompts": 6.4,
+     "writing code": 5.6,
+     "reading kit code": 4.4,
+     "writing notes": 3.8,
+     "renders": 2.9,
+     "small shell commands (listing, moving, copying)": 2.3,
      "running checks and tools": 2.3,
-     "messages to Sam": 2.2,
-     "start-up and handover tools": 1.9,
-     "our hooks (start-up, checks after each step)": 1.1,
-     "background-job notices": 0.8,
+     "messages to Sam": 2.3,
+     "start-up and handover tools": 1.8,
+     "our hooks (start-up, checks after each step)": 1.2,
+     "background-job notices": 0.9,
      "the app's notices and reminders": 0.4,
      "tool lookups": 0.1,
      "git and saving": 0.1
@@ -97,107 +97,107 @@
      [
       "notes/auld-lang-syne-parts.md",
       4.3,
-      0.1382
+      0.1503
      ],
      [
       "notes/auld-lang-syne-blessed.md",
       3.3,
-      0.1009
+      0.1102
      ],
      [
       "notes/auld-lang-syne-scenes.md",
       2.7,
-      0.0858
+      0.0933
      ],
      [
       ".claude/hooks/chainguard.py",
       2.5,
-      0.078
+      0.0849
      ],
      [
       "notes/auld-lang-syne.md",
       2.0,
-      0.0648
+      0.0705
      ],
      [
       "source/auld_lang_syne.py",
       1.5,
-      0.0465
-     ],
-     [
-      "notes/auld-lang-syne-handover.md",
-      1.4,
-      0.0449
+      0.0507
      ],
      [
       "notes/auld-lang-syne-pics/hutt-group.jpg",
       1.6,
-      0.0448
+      0.0493
+     ],
+     [
+      "notes/auld-lang-syne-handover.md",
+      1.4,
+      0.0488
      ],
      [
       "/home/user/Animation-/out/hutt-picture.jpg",
       1.6,
-      0.0435
+      0.048
      ],
      [
       "/tmp/hutt.png",
       1.6,
-      0.0413
+      0.0458
      ],
      [
       "/tmp/sheet1.jpg",
       1.6,
-      0.0406
+      0.0451
      ],
      [
       "source/film_plan.py",
       1.5,
-      0.0393
+      0.0436
      ],
      [
       "source/finish.py",
       0.9,
-      0.0223
+      0.0248
      ],
      [
       "source/subtitles.py",
       0.9,
-      0.0221
+      0.0246
      ],
      [
       "source/auld_hutt.py",
       0.8,
-      0.0213
+      0.0235
      ],
      [
       "source/fireworks.py",
       0.7,
-      0.0198
+      0.0217
      ],
      [
       "notes/auld-lang-syne-beats.md",
       0.6,
-      0.0191
+      0.0208
      ],
      [
       ".claude/settings.json",
       0.6,
-      0.0191
+      0.0208
      ],
      [
       "source/house_look.py",
       0.6,
-      0.0172
+      0.019
      ],
      [
       "story/auld_hutt-plan.txt",
       0.6,
-      0.0155
+      0.0171
      ],
      [
       "/tmp/bl.png",
       0.1,
-      0.0032
+      0.0035
      ]
     ],
     "base_pct": 9.5
@@ -208,7 +208,7 @@
      "no show": 0
     },
     "other": {
-     "other": 16,
+     "other": 18,
      "film notes": 6,
      "shared:fireworks.py": 5,
      "shared:chainguard.py": 1,
@@ -611,6 +611,24 @@
       ": ok",
       "",
       283
+     ],
+     [
+      210,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      82
+     ],
+     [
+      213,
+      "other",
+      "other",
+      "",
+      "bash /tmp/save.sh | tail -1",
+      "",
+      54
      ]
     ]
    },
