@@ -1,0 +1,17 @@
+# Auld Lang Syne: a small English village on New Year's Eve, fireworks above it (Sam, 31 Dec). Pieces: source/places_auld_binface.py. Metres: x across, z up, depth away from the camera.
+
+# place: village
+colours: grass 64 90 70
+
+## plan (the village green at midnight)
+village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 1 (the night sky)
+fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3 (the fireworks)
+village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42 (the village green)
+
+## view: village (the whole circle, from a little above, the church and the sky over them)
+camera: up 2.7, horizon 850, lens 1210, at 0 0, facing 0
+people: farage 6.4, binface 5.9, yusuf 5.9
+
+## view: three (Farage with Yusuf and Count Binface, from the waist up)
+camera: up 1.6, horizon 930, lens 1330, at 0 0, facing 0
+people: farage 3.3, binface 3.25, yusuf 3.25

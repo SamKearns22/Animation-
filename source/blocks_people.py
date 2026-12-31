@@ -357,6 +357,8 @@ class Actor:
         if near < .13:
             f['face']['open'] = .04
         f['ex'] = {k: v for k, v in talk[0].items() if abs(v) > .02}
+        if (B.CAST.get(self.who) or {}).get('clock'):                    # somebody with something on them that moves by itself (the ghost's fire, blocks_epstein) carries the film's time
+            f['t'] = round(float(t), 3)
         if arms:
             f['arms'] = arms
         elif self.seat is None:

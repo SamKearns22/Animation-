@@ -1,0 +1,7 @@
+name: Jeffrey Epstein / Epstein
+a01-front-2006.jpg: Jeffrey Epstein, police photograph, front (copied from references/midterminal/epstein-1-front.jpg, Sam's own photo for Midterminal)
+a02-front-npr2004.jpg: Jeffrey Epstein, 2004 (Getty, carried by NPR, Dec 2025)
+a03-front-smile-nyt2004.jpg: Jeffrey Epstein, 2004 (The New York Times, July 2019)
+a04-side-opb.jpg: Jeffrey Epstein, side view (OPB, Mar 2026)
+a05-front-nyt.jpg: Jeffrey Epstein in glasses (The New York Times, Feb 2026)
+a06-polo.jpg: Jeffrey Epstein in the dark polo shirt (copied from references/midterminal/epstein-3-polo.jpg, Sam's own photo for Midterminal)
