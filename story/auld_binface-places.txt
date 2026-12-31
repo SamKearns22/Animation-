@@ -1,15 +1,17 @@
-# The film template's place (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera). Copy to story/NAME-places.txt.
-# Start from a furnished room, never a blank one: `ready:` office | grand office | living room | meeting room | waiting room | street | high street
-# (story/ready-places.txt: their pieces and cameras). Then make it the film's own: its colours, `without:` what it would not have, pieces of its own (the words: top of source/places_furniture.py and places_street.py).
+# Auld Lang Syne: a small English village on New Year's Eve, fireworks above it (Sam, 31 Dec). Pieces: source/places_auld_binface.py. Metres: x across, z up, depth away from the camera.
 
-# place: office
-colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+# place: village
+colours: grass 64 90 70
 
-## plan (the office)
-ready: office
-without: the desk; the desk chair; the bin
-desk: at 0.95 0, depth 3.95, things papers mug phone tray pens, colour wood, seed 1 (the desk)
+## plan (the village green at midnight)
+village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 1 (the night sky)
+fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3 (the fireworks)
+village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42 (the village green)
 
-## view: office (straight on, the whole of two people)
-camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
-people: A 3.6, B 4.7
+## view: village (the whole circle, from a little above, the church and the sky over them)
+camera: up 2.7, horizon 850, lens 1210, at 0 0, facing 0
+people: farage 6.4, binface 5.9, yusuf 5.9
+
+## view: three (Farage with Yusuf and Count Binface, from the waist up)
+camera: up 1.6, horizon 930, lens 1330, at 0 0, facing 0
+people: farage 3.3, binface 3.25, yusuf 3.25
