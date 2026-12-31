@@ -17,19 +17,20 @@ import blocks_shapes as SH
 import blocks_uniforms as UN
 
 POLO, TROUSERS = (92, 58, 48), (70, 48, 44)
-SEE = .76                                       # how much of him there is; the rest is the room behind him
+NECK = (176, 94, 62)                            # in his open collar: his neck's own colour in references/faces/epstein/trace.py
+SEE = .87                                       # how much of him there is; the rest is the room behind him
 FIRE = ((206, 66, 30), (242, 134, 40), (252, 212, 104))                 # outside, middle, heart
 s = dict({k: v for k, v in SH.shape('average', 'm').items() if k not in ('style', 'skin', 'hair', 'brow')}, face='epstein', top=POLO, legs=TROUSERS, shoe=(52, 38, 36), shirt=POLO, clock=1)
 s = UN.dress_as(s, 'polo %d %d %d, plain' % POLO)
 s.update(kit='epstein', hand=.80, arms=.92, uni=dict(s['uni'], badge=(122, 78, 62)))
 B.SEVEN['epstein'] = s
-B.CAST['epstein'] = dict(dict(style='none', skin=(190, 112, 78), hair=(158, 150, 142), brow=(62, 46, 40)), **s)
+B.CAST['epstein'] = dict(dict(style='none', hair=(158, 150, 142), brow=(62, 46, 40)), **s)
 
 #       x (m from his middle), how tall (m), how wide (m), which tongue
 BACK = ((-.33, .44, .095, 3), (-.22, .70, .110, 8), (-.08, .86, .120, 1), (.09, .78, .115, 12), (.22, .64, .105, 5), (.33, .40, .090, 10))
 FRONT = ((-.28, .32, .095, 6), (-.15, .47, .105, 11), (.01, .38, .110, 2), (.15, .50, .105, 9), (.28, .30, .090, 14))
 #       the joint it sits on, aside, up (m), how tall, how wide, which tongue
-ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .090, .028, 7), ('hipR', -.030, .170, .110, .032, 13), ('shR', .075, -.170, .075, .025, 0), ('elL', .010, -.075, .080, .025, 15))
+ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .105, .032, 7), ('hipR', -.030, .170, .110, .032, 13))
 
 
 def tongue(S, foot, high, wide, n, t, ink=1.):
@@ -56,6 +57,7 @@ def _trial(S):
 
 
 def behind(S, G):
+    G['s'] = dict(G['s'], skin=NECK)
     if _trial(S):
         return
     _row(S, G, BACK, G['J']['F'].get('t', 0.))
