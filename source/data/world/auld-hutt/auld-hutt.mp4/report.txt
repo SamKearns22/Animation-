@@ -1,0 +1,5 @@
+The solid room: auld_hutt 0.00-6.25 s, 26 frames at 12 a second
+  THROUGH: RAN on 26 frames of 26
+  SEEN: RAN on 26 frames of 26
+  OWN: RAN on 26 frames of 26
+  nothing found
