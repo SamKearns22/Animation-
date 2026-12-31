@@ -1,16 +1,14 @@
-# Auld Lang Syne, the English village (Sam, 31 Dec): 11.5 s, 138 drawings. Every word a plan knows is at the top of source/film_plan.py.
+# Auld Lang Syne, the English village, round two (Sam, 31 Dec): 10.9167 s, 131 drawings. Every word a plan knows is at the top of source/film_plan.py.
 pace: 1
-song: auld-lang-syne | from 64.3400
+song: auld-lang-syne-film | from 41.6667
 
 sound: fireworks | at 0, gain .15
 
-line 1 colin+ted+joan+priya+beth+marcus+yusuf+binface: We'll take a cup of kindness yet, | at 0, takes 5.96, sung
-line 2 colin+ted+joan+priya+beth+marcus: For auld | at 5.96, takes 2.40, sung
-line 3 farage+yusuf+binface+joan+ted+colin+priya+beth+marcus: lang syne. | at 8.36, takes 3.14, sung
+line 1 colin+ted+joan+priya+beth+marcus+yusuf+binface: yet, For auld lang syne. | at 0, takes 6.1, sung
 
-## shot ring (down over the village to the ring, in on Farage, out a little to who holds his hands; a held moment; laughter; singing on): to 11.5
+## shot overhead (looking down on the whole village at midnight, the ring small on the green, all singing): to 2.9167
 view: above
-camera travels: village on farage from 0 by 3.0 | close on farage from 3.2 by 4.7 | three on farage from 5.1 by 6.1
+camera travels: lower on farage from 0 by 2.9
 people: farage, binface, yusuf, joan, ted, colin, priya, beth, marcus
 farage: at 0 5.75, faces us
 binface: at 0.62 5.55, faces us
@@ -35,20 +33,14 @@ joan hand L: to -0.38 1.05 by 0
 beth hand R: to 0.41 1.06 by 0
 ted hand R: in joan's L by 0
 marcus hand L: in beth's R by 0
-farage face: bewildered | wary from 5.6 | softening from 7.1 | grinning from 7.5
-yusuf face: joyful | curious from 6.1 | hopeful big from 6.9 | joyful big from 7.4
+farage face: bewildered
+yusuf face: joyful
 joan face: joyful
 ted face: joyful
 colin face: joyful
 priya face: joyful
 beth face: joyful
 marcus face: joyful
-farage looks: us | left from 3.9 | right from 4.4 | at binface from 5.6 | at yusuf from 6.3 | us from 6.9 | at binface from 7.4 | at yusuf from 8.2 | us from 9.2
-yusuf looks: us | at farage from 5.9 | at binface from 8.3 | us from 9.4
-binface turns: 0 | -20 from 5.9 | 0 from 6.9 | -18 from 7.4 | 0 from 9.0
-farage laughs: from 7.5 by 9.0
-yusuf laughs: from 7.4 by 8.8
-binface laughs: from 7.6 by 9.1
 farage sways: big
 yusuf sways: big
 binface sways: big
@@ -58,3 +50,19 @@ colin sways: big
 priya sways: big
 beth sways: big
 marcus sways: big
+
+## shot face (cut to Farage's face, filling the page: puzzled, eyes left, then right; then out, and there is who holds his hands; the awkward look; laughter; swaying on): to 10.9167
+view: close
+camera travels: three on farage from 5.7 by 6.7
+people: farage, binface, yusuf, joan, ted, colin, priya, beth, marcus
+farage looks: us | left from 3.9 | right from 4.8 | us from 5.6 | at binface from 6.6 | at yusuf from 7.2 | us from 7.8 | at binface from 8.4 | at yusuf from 9.1 | us from 9.9
+yusuf looks: us | at farage from 6.3 | at binface from 9.0 | us from 9.9
+binface turns: 0 | -20 from 6.4 | 0 from 7.8 | -18 from 8.2 | 0 from 9.7
+farage laughs: from 8.3 by 9.8
+yusuf laughs: from 8.2 by 9.7
+binface laughs: from 8.4 by 9.8
+farage face: bewildered | wary from 6.4 | softening from 7.8 | grinning from 8.2
+yusuf face: joyful | curious from 6.2 | hopeful big from 7.6 | joyful big from 8.2
+farage sways: slight from 2.9167 by 6.2 | big from 9.4
+yusuf sways: big from 2.9167 by 6.2 | big from 9.4
+binface sways: big from 2.9167 by 6.2 | big from 9.4
