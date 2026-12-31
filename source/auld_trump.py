@@ -29,5 +29,20 @@ film_plan.film(globals(), 'auld_trump')
 import blocks_epstein as _E          # noqa: E402
 extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both men: `epstein hand L: on B` goes behind B to the far shoulder
 
+_was, FOND, FOR = FROM_PLAN.frame, 5.85, .34      # noqa: F821
+
+
+def _fond(s, w, mk, t, plain_=False):
+    """Trump's one loving look (Sam, 31 Dec, 14:55): his face comes round to the ghost and his head tips towards him, and stays. The plan's own `turns` hardly shows on a head drawn from the front, and it has no word for a tip."""
+    f, *q = _was(s, w, mk, t, plain_)
+    if w == 'trump' and not plain_ and t > FOND:
+        u = min(1., (t - FOND) / FOR)
+        u = u * u * (3 - 2 * u)
+        f = dict(f, shake=float(f.get('shake') or 0.) + 20. * u, tilt=float(f.get('tilt') or 0.) + 9. * u)
+    return (f, *q)
+
+
+FROM_PLAN.frame = _fond              # noqa: F821
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
