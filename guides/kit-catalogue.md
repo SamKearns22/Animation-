@@ -36,6 +36,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; any film names it as a place, full House and twelve cameras with it: `source/places_chamber.py` (`ready: house of commons`); the test scene: `story/commons-plan.txt` |
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
+| **Blessed's prison cell at night** (31 Dec): brick, barred window, cot, shelf, moonlight in panes on the floor | `story/auld_blessed-places.txt` (place `cell`, view `cell night`) | the night is in the place's own colours |
 
 ## People
 | who | file | notes |
@@ -53,6 +54,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Working clothes, flat, on any build:** paramedic, doctor's scrubs, nurse's tunic, lifeboat crew (life jacket, helmet), foam life jacket, zipped coat, hoodie, hood; stethoscope, lanyard; oxygen mask with its tube; an open white lab coat, over a royal footman's uniform too (Christmas Preach); long winter overcoat, padded coat, scarf; a shop's polo with a name badge; a suit's dotted tie and pocket square | `source/blocks_uniforms.py` | people file `flat: paramedic`, `flat: scrubs R G B, stethoscope, lanyard` ...; seen with `python3 source/blocks_people.py sheet patriots-2-new OUT.jpg` |
 | The Commons: the Speaker's gown, a printed dress | `source/blocks_chamber.py` | people file `flat: gown` |
 | Superheroes, flat: Steve, Thor, Sam Wilson, Cyclops, Reed, Gambit, Shang-Chi, Mystique, Yelena, Doctor Doom, the hammer and shield | `source/blocks_dd_a.py`, `source/blocks_dd_b.py`, `source/blocks_dd_c.py`, `source/blocks_dd_d.py` | seen in `source/dumbsday_v2_flat.py` |
+| **Russell Brand** (Auld Lang Syne, 31 Dec): traced head with topknot and grey beard, grey prison sweatshirt, joggers, white shoes; a look of his own, `beam` (a big open grin) | `references/faces/brand/`, `source/blocks_auld_blessed.py` (`prison`) | lines to copy: `story/auld_blessed-people.txt`; `notes/auld-lang-syne-blessed.md` |
+| **Jesus Christ** (Auld Lang Syne, 31 Dec): the church-painting figure, an invented face, nobody real: long dark hair, beard, off-white robe with a cord, sandals; `beam` too | `references/faces/invented-jesus/`, `source/blocks_auld_blessed.py` (`robe`) | the robe and sandals fit anybody: `flat: auld_blessed robe` |
 
 ## What people do
 | what | file | notes |
@@ -79,6 +82,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A cloth thing held up in two hands, let fall open, turned (a balaclava) | `source/blocks_fabric.py` | |
 | **A move the plan has no words for,** worked out in metres before drawing | `source/moveplan.py` | rule 102; its MAP |
 | Are a group's movements their own? | `source/unison.py` | names two in step |
+| **Finger guns** at the one beside him (31 Dec): both hands, a finger out and the thumb up, kicked up for a shot; from the front, 1 m apart | `source/blocks_auld_blessed.py` | `arms: gunsright`, `firedright by T fast` (or `gunsleft`, `firedleft`); example `story/auld_blessed-plan.txt` |
+| **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
 
 ## Creatures and machines
 | what | file | notes |
