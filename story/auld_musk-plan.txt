@@ -39,6 +39,8 @@ hologram face: amused
 dancer sways: some
 huang sways: some
 musk sways: some
+dancer hand L: to 0.20 0.96 from 5.2 by 5.95
+huang hand L: in dancer's L from 5.2 by 5.95
 
 ## shot jensen (he holds her, and sings to her): to 9.25
 join: later

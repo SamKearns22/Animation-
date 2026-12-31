@@ -235,6 +235,7 @@ def _one_piece(S, G):
         r = np.ones((2 * int(S.lw * 2.2 + 2) + 1,) * 2, np.uint8)
         new = band & whole & ~on
         hem = S.poly(body(G, [(-.24, -.036), (.24, -.036), (.24, -.076), (-.24, -.076)])) & cv2.erode(whole, r)
+        hem |= S.poly(body(G, [(-.07, -.030), (.07, -.030), (.07, -.150), (-.07, -.150)])) & cv2.erode(whole, r)      # and no speck of the old seam left in the middle, where the legs begin
         S.im[(cv2.dilate(new, r) & band & cv2.erode(whole, np.ones((3, 3), np.uint8)) | hem) > 0] = np.array(BLUE, np.uint8)
         for e in S.edge(whole):
             S.stroke(e, 1, clip=band, closed=True)
