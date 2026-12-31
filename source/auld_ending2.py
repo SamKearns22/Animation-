@@ -31,15 +31,16 @@ F, CX, CY = 1100., 540., 900.
 RE = 6371000.
 LAT0, LON0 = 51.5033, -0.1196
 INK = (20, 16, 16)
-SKY, SPACE = (40, 46, 72), (17, 18, 32)
+SKY, SPACE = (27, 33, 68), (17, 18, 32)
 SEA, LAND, TOWN = (33, 47, 84), (58, 74, 72), (116, 92, 64)
-RIVER, GROUND, PARK = (48, 74, 124), (56, 56, 68), (44, 62, 56)
+RIVER, GROUND, PARK = (48, 74, 124), (56, 56, 68), (54, 70, 62)
+TREE = ((42, 60, 52), (48, 68, 56), (38, 54, 50))
 GLOW, WARM = (246, 196, 104), (236, 160, 76)
 CRAN = (179, 18, 63)
 
 
 # ---------------------------------------------------------------------------------------------- the camera
-def pchip(x, y, t):
+def pchip(x, y, t, first=None):
     """A smooth line through the points that never overshoots."""
     x, y = np.array(x, float), np.array(y, float)
     h, d = np.diff(x), np.diff(y) / np.diff(x)
@@ -48,7 +49,7 @@ def pchip(x, y, t):
         if d[i - 1] * d[i] > 0:
             a, b = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
             m[i] = (a + b) / (a / d[i - 1] + b / d[i])
-    m[0], m[-1] = d[0] * .5, d[-1]
+    m[0], m[-1] = d[0] * .5 if first is None else first, d[-1]
     t = min(max(t, x[0]), x[-1])
     i = min(int(np.searchsorted(x, t, 'right')) - 1, len(h) - 1)
     s = (t - x[i]) / h[i]
@@ -60,6 +61,12 @@ def smooth(t, a, b):
     return k * k * (3 - 2 * k)
 
 
+HUB0, HORIZON0, D0 = (514., 733.), 1285., 136.4     # ending1's last picture: the middle of its wheel, its far bank, and how far off that makes us
+
+
+CROWD0 = False                                     # True when source/data/auld_ending1_last.png shows ending1's crowd from behind, as it ends now
+
+
 class Cam:
     pass
 
@@ -67,12 +74,13 @@ class Cam:
 def camera(t):
     c = Cam()
     c.t = t
-    d = c.d = math.exp(pchip([0, .4, .9, 1.4, 1.9, 2.4, 2.9, 3.5, 4.2, 6.9], [math.log(v) for v in (250, 420, 1900, 9000, 38000, 170000, 760000, 3.4e6, 1.12e7, 1.28e7)], t))
-    e = math.radians(pchip([0, .4, 1.0, 1.6, 2.3, 3.0, 3.6, 6.9], [7, 12, 38, 66, 72, 62, 58, 57], t))
-    a = math.radians(262 + 98 * smooth(t, .3, 3.3))
+    d = c.d = math.exp(pchip([0, .4, .9, 1.4, 1.9, 2.4, 2.9, 3.5, 4.2, 6.9], [math.log(v) for v in (D0, 330, 1900, 9000, 38000, 170000, 760000, 3.4e6, 1.12e7, 1.28e7)], t, .30))
+    e = math.radians(pchip([0, .4, 1.0, 1.6, 2.3, 3.0, 3.6, 6.9], [0, 9, 38, 66, 72, 62, 58, 57], t, 0.))
+    a = math.radians(262 + 98 * smooth(t, .3, 3.3) - 9 * (1 - smooth(t, 0, 1.4)))
+    c.cx, c.cy = CX + (HUB0[0] - CX) * (1 - smooth(t, 0, 1.2)), CY + (HORIZON0 - CY) * (1 - smooth(t, 0, 1.2))      # the page slides: ending1 looks level, with its horizon low on the page
     fw = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), -math.sin(e)])
     up = np.array([math.sin(a) * math.sin(e), math.cos(a) * math.sin(e), math.cos(e)])
-    tgt = np.array([0, 0, 62. * (1 - smooth(t, .4, 1.4))])
+    tgt = np.array([0, 0, 8. * (1 - smooth(t, .4, 1.4))])
     c.C = tgt - d * fw
     k = smooth(t, 2.9, 4.2)
     if k:
@@ -91,7 +99,7 @@ def see(c, P):
     q = np.asarray(P, float) - c.C
     z = q @ c.F
     zz = np.where(z > 1e-3, z, 1e-3)
-    return np.stack([CX + F * (q @ c.R) / zz, CY - F * (q @ c.U) / zz], -1), z
+    return np.stack([c.cx + F * (q @ c.R) / zz, c.cy - F * (q @ c.U) / zz], -1), z
 
 
 _la, _lo = math.radians(LAT0), math.radians(LON0)
@@ -203,7 +211,7 @@ def earth(c):
     sky = tuple(int(round(a + (b - a) * k)) for a, b in zip(SKY, SPACE))
     im = np.empty((H * SS, W * SS, 3), np.uint8)
     im[:] = sky
-    X, Y = np.meshgrid(((np.arange(W * SS) + .5) / SS - CX) / F, (CY - (np.arange(H * SS) + .5) / SS) / F)
+    X, Y = np.meshgrid(((np.arange(W * SS) + .5) / SS - c.cx) / F, (c.cy - (np.arange(H * SS) + .5) / SS) / F)
     v = c.F + X[..., None] * c.R + Y[..., None] * c.U
     v /= np.linalg.norm(v, axis=2, keepdims=True)
     o = c.C + [0, 0, RE]
@@ -272,8 +280,22 @@ _tan /= np.linalg.norm(_tan, axis=1, keepdims=True)
 _nor = np.stack([-_tan[:, 1], _tan[:, 0]], 1)
 BRIDGES = [(-.1218, 51.5009), (-.1200, 51.5062), (-.1168, 51.5086), (-.1045, 51.5096), (-.0945, 51.5088), (-.0877, 51.5078), (-.0754, 51.5055), (-.1225, 51.4945), (-.1267, 51.4875), (-.150, 51.4845),
            (-.172, 51.4815), (-.188, 51.4625), (-.213, 51.4685), (-.229, 51.488), (-.287, 51.4875), (.25, 51.465)]
-PARKS = [(-.165, 51.5073, 1500, 600), (-.155, 51.531, 800, 800), (-.275, 51.44, 1900, 2300), (.0, 51.4765, 700, 600), (-.165, 51.561, 1300, 1100), (-.135, 51.5025, 550, 220), (-.03, 51.546, 700, 900),
-         (-.235, 51.435, 1300, 1300), (.04, 51.64, 900, 2600), (-.15, 51.478, 700, 350)]
+# the real parks, corner by corner; their water; the lamplit paths across them
+PARKS = [[(-.1877, 51.5103), (-.1735, 51.5120), (-.1590, 51.5132), (-.1535, 51.5085), (-.1512, 51.5035), (-.1600, 51.5022), (-.1745, 51.5018), (-.1875, 51.5020)],                                       # Hyde Park
+         [(-.1500, 51.5034), (-.1415, 51.5070), (-.1398, 51.5048), (-.1425, 51.5020)], [(-.1400, 51.5032), (-.1300, 51.5055), (-.1290, 51.5012), (-.1395, 51.5010)],                                      # Green Park, St James's
+         [(-.1630, 51.5362), (-.1540, 51.5368), (-.1460, 51.5360), (-.1440, 51.5300), (-.1475, 51.5245), (-.1560, 51.5235), (-.1640, 51.5270), (-.1690, 51.5320)],                                        # Regent's Park
+         [(-.1660, 51.4818), (-.1500, 51.4828), (-.1480, 51.4790), (-.1640, 51.4765)], [(-.0530, 51.5345), (-.0400, 51.5405), (-.0265, 51.5385), (-.0300, 51.5350), (-.0420, 51.5345)],                  # Battersea, Victoria Park
+         [(-.0070, 51.4808), (.0045, 51.4800), (.0090, 51.4740), (.0020, 51.4710), (-.0040, 51.4740)],                                                                                                  # Greenwich
+         [(-.187, 51.566), (-.178, 51.571), (-.170, 51.573), (-.158, 51.570), (-.150, 51.571), (-.148, 51.558), (-.162, 51.554), (-.166, 51.561), (-.176, 51.559)],                                       # Hampstead Heath
+         [(-.295, 51.452), (-.275, 51.456), (-.262, 51.448), (-.252, 51.446), (-.258, 51.430), (-.280, 51.425), (-.290, 51.436), (-.300, 51.438)],                                                       # Richmond Park
+         [(-.250, 51.444), (-.236, 51.448), (-.225, 51.446), (-.218, 51.430), (-.232, 51.427), (-.245, 51.422)]]                                                                                         # Wimbledon Common
+LAKES = [([(-.1768, 51.5112), (-.1745, 51.5075), (-.1700, 51.5056), (-.1640, 51.5049), (-.1580, 51.5042)], 95), ([(-.1382, 51.5021), (-.1345, 51.5026), (-.1308, 51.5033)], 50),
+         ([(-.1625, 51.5300), (-.1590, 51.5272), (-.1545, 51.5256), (-.1520, 51.5262)], 60), ([(-.1555, 51.4785), (-.1525, 51.4790)], 60)]
+PATHS = [[(-.1590, 51.5132), (-.1512, 51.5035)], [(-.1590, 51.5132), (-.1660, 51.5075), (-.1745, 51.5018)], [(-.1735, 51.5120), (-.1720, 51.5065), (-.1700, 51.5020)], [(-.1877, 51.5060), (-.1790, 51.5068)],
+         [(-.1512, 51.5035), (-.1600, 51.5032), (-.1875, 51.5032)], [(-.1590, 51.5132), (-.1535, 51.5060)], [(-.1500, 51.5034), (-.1398, 51.5048)], [(-.1460, 51.5051), (-.1425, 51.5020)],
+         [(-.1395, 51.5012), (-.1300, 51.5040)], [(-.1475, 51.5245), (-.1500, 51.5300), (-.1560, 51.5366)], [(-.1690, 51.5320), (-.1560, 51.5300), (-.1440, 51.5300)], [(-.1660, 51.4800), (-.1490, 51.4808)],
+         [(-.0530, 51.5345), (-.0265, 51.5385)], [(-.0040, 51.4806), (.0055, 51.4735)], [(-.187, 51.566), (-.148, 51.558)], [(-.170, 51.573), (-.162, 51.554)], [(-.295, 51.452), (-.258, 51.430)],
+         [(-.275, 51.456), (-.280, 51.425)], [(-.236, 51.448), (-.232, 51.427)]]
 
 
 def from_river(P):
@@ -286,12 +308,96 @@ def from_river(P):
     return out
 
 
-def in_park(P):
-    m = np.zeros(len(P), bool)
-    for lo, la, a, b in PARKS:
-        m |= (((P - xy(lo, la)) / [a, b]) ** 2).sum(1) < 1
+def in_shape(P, S):
+    """Which points lie inside a closed shape."""
+    x, y, m = P[:, 0], P[:, 1], np.zeros(len(P), bool)
+    for (x0, y0), (x1, y1) in zip(np.roll(S, 1, 0), S):
+        if y0 != y1:
+            m ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
     return m
 
+
+def park_shapes():
+    """Each park's edge in metres, its corners a little rounded and never ruled."""
+    out = []
+    for p in PARKS:
+        q = xy(*np.array(p).T)
+        q = np.vstack([a + (b - a) * np.array([[.12], [.5], [.88]]) for a, b in zip(q, np.roll(q, -1, 0))])
+        out.append(curve(q, 5, True))
+    return out
+
+
+def lake_shapes():
+    out = []
+    for p, w in LAKES:
+        q = curve(xy(*np.array(p).T), 8)
+        t = np.gradient(q, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        h = w / 2 * np.sin(np.linspace(.12, np.pi - .12, len(q))) ** .4
+        n = np.stack([-t[:, 1], t[:, 0]], 1) * h[:, None]
+        out.append(np.vstack([q + n, (q - n)[::-1]]))
+    return out
+
+
+def in_park(P, by=26.):
+    """Points inside a park, or within a street's width of one."""
+    m = np.zeros(len(P), bool)
+    for S in park_shapes():
+        c = S.mean(0)
+        r = np.linalg.norm(S - c, axis=1, keepdims=True)
+        m |= in_shape(P, c + (S - c) * (r + by) / r)
+    return m
+
+
+def every(P, step):
+    """Points a step apart along a line."""
+    d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    s = np.arange(0, d[-1], step)
+    return np.stack([np.interp(s, d, P[:, i]) for i in (0, 1)], 1)
+
+
+def _green():
+    """The parks' trees (in clumps, thick round the edge, open grass between), and their lamps: along the railings and the paths."""
+    r = np.random.default_rng(31)
+    lakes, T, L = lake_shapes(), [], []
+    paths = np.vstack([every(xy(*np.array(p).T), 20.) for p in PATHS])
+    for S in park_shapes():
+        a, b = S.min(0), S.max(0)
+        big = (b - a).prod() > 3.2e6                                                          # the far, wild ones: fewer, larger clumps
+        st = 105. if big else 36.
+        g = np.stack(np.meshgrid(np.arange(a[0], b[0], st), np.arange(a[1], b[1], st)), -1).reshape(-1, 2)
+        g = g + r.uniform(-.42, .42, g.shape) * st
+        g = g[in_shape(g, S)]
+        edge = np.array([np.hypot(*(S - p).T).min() for p in g])
+        wood = np.sin(g[:, 0] / 130 + 1) + np.sin(g[:, 1] / 105 + g[:, 0] / 260)
+        g = g[((edge < st * 2.2) | (wood > .15)) & (edge > st * .3)]
+        for q in lakes:
+            g = g[~in_shape(g, q)]
+        g = g[np.array([np.hypot(*(paths - p).T).min() for p in g]) > st * .42]
+        T.append(np.column_stack([g, r.uniform(.42, .68, len(g)) * st]))
+        L.append(every(np.vstack([S, S[:1]]), 62.))
+    L.append(np.vstack([every(xy(*np.array(p).T), 78.) for p in PATHS]))
+    T = np.vstack(T)
+    return T, r.integers(0, 3, len(T)), np.vstack(L)
+
+
+def parks(im, c, line, jobs):
+    """The ground of the parks and their water; the trees go in `jobs` with the buildings, the nearest last."""
+    d = c.d
+    if d < 450:
+        return
+    for S in park_shapes():
+        solid(im, c, drop(*S.T), PARK, 0)
+    if d < 40000:
+        for q in lake_shapes():
+            solid(im, c, drop(*q.T), RIVER, line)
+    if d < 26000:
+        T, tone, _ = london()['green']
+        q, z = see(c, drop(T[:, 0], T[:, 1], T[:, 2] * .5))
+        for i in np.nonzero((z > 60) & (q[:, 0] > -20) & (q[:, 0] < W + 20) & (q[:, 1] > -20) & (q[:, 1] < H + 20))[0]:
+            r = T[i, 2] * F / z[i]
+            if r > .7:
+                jobs.append((z[i], lambda i=i, r=r: dot(im, *q[i], r, TREE[tone[i]], 1. if r > 4 else 0)))
 
 def _blocks():
     r = np.random.default_rng(4)
@@ -337,6 +443,8 @@ def _lights():
     P, S = np.vstack(P), np.concatenate(S)
     m = (from_river(P) > 15) & ~in_park(P)
     P, S = P[m], S[m]
+    G = _green()[2]                                # and the parks' own, along their railings and paths
+    P, S = np.vstack([P, G]), np.concatenate([S, np.full(len(G), .95)])
     return P, S, r.integers(0, 4, len(P))
 
 
@@ -345,17 +453,20 @@ _L = {}
 
 def london():
     if not _L:
-        _L['blocks'], _L['lights'] = _blocks(), _lights()
+        _L['blocks'], _L['lights'], _L['green'] = _blocks(), _lights(), _green()
         r = np.random.default_rng(2)
         # the New Year crowd along the South Bank, on the land side of the wheel
-        n = 5200
+        n = 2600
         s = np.stack([16 + 205 * r.random(n) ** .62, r.uniform(-140, 140, n)], 1)
+        s = np.vstack([s, np.stack([r.uniform(52, 118, 330), r.uniform(-46, 46, 330)], 1)])     # packed close round the lens, as in ending1
         s = s[(from_river(s) > 3) & (np.hypot(s[:, 0] - 32, np.abs(s[:, 1]) - 24) > 5)]
+        s = s[np.abs(s[:, None] - _L['blocks'][0][None]).max(2).min(1) > 46]                   # nobody stands in a building
         _L['crowd'] = s[np.argsort(s[:, 0])], r.integers(0, 7, len(s)), r.uniform(0, 6, len(s))
     return _L
 
 
 WALL = ((104, 92, 88), (92, 84, 92), (116, 102, 90), (84, 82, 98), (98, 94, 100))
+PAVE = (92, 88, 112)
 COAT = ((150, 76, 70), (84, 106, 150), (134, 128, 116), (92, 124, 104), (168, 134, 86), (118, 92, 134), (82, 88, 112))
 
 
@@ -402,36 +513,36 @@ def spire(im, c, x, y, hw, z0, z1, ang, col, line):
             solid(im, c, [(*a, z0), (*b, z0), (x, y, z1)], col if i % 2 else darker(col, .8), line)
 
 
+RIM, RIM2, POD, LEG = (106, 126, 222), (74, 80, 176), (206, 212, 234), (182, 184, 208)
+
+
 def eye(im, c, line):
-    """The London Eye, facing the bank it stands on: the rim, the spokes, the pods, its two legs."""
+    """The London Eye as ending1 draws it: two blue rims with white lamps between, pale pods outside, two grey-white legs."""
     k = F / c.d
-    R0, hz = 60., 68.
-    g = np.linspace(0, 2 * np.pi, 97)
-    n = np.array([math.cos(math.radians(8)), math.sin(math.radians(8)), 0])                     # it faces a little north of east
+    R0, hz = 60., 76.
+    g = np.linspace(0, 2 * np.pi, 121)
+    n = np.array([math.cos(math.radians(17)), math.sin(math.radians(17)), 0])                   # it faces where we first stand
     s = np.array([-n[1], n[0], 0])
     at = lambda q, r, o=0.: np.outer(np.cos(q) * r, s) + np.outer(np.sin(q) * r, [0, 0, 1]) + [0, 0, hz] + n * o     # noqa: E731
     lw = lambda m: max(m * k, .8)                                                              # noqa: E731
-    rim, inner = see(c, at(g, R0))[0], see(c, at(g, R0 - 4.5))[0]
     hub = see(c, [[0, 0, hz]])[0][0]
     turn = c.t * .05
-    for q in np.arange(32) * 2 * np.pi / 32 + turn:
-        stroke(im, [hub, see(c, at(np.array([q]), R0 - 4))[0][0]], (150, 160, 190), lw(.28))
-    for q, w in ((rim, 1.5), (inner, .7)):
-        stroke(im, q, INK, lw(w) + 2 * line)
-        stroke(im, q, (226, 96, 128), lw(w))
     for q in np.arange(64) * 2 * np.pi / 64 + turn:
-        a, b = see(c, at(np.array([q]), R0))[0][0], see(c, at(np.array([q]), R0 - 4.5))[0][0]
-        stroke(im, [a, b], (226, 96, 128), lw(.35))
-    for q in np.arange(32) * 2 * np.pi / 32 + turn:
-        x, y = see(c, at(np.array([q]), R0 + 3.6))[0][0]
-        dot(im, x, y, max(2.5 * k, 1.1), (232, 236, 240), line)
-        if k > 1.2:
-            dot(im, x, y, 1.25 * k, GLOW)
+        stroke(im, [hub, see(c, at(np.array([q]), R0 - 5))[0][0]], (66, 70, 118), lw(.10))
     for sd in (-1, 1):                                                                         # the legs, down to the bank
-        foot = see(c, [n * 30 + s * 24 * sd])[0][0]
-        stroke(im, [hub, foot], INK, lw(2.4) + 2 * line)
-        stroke(im, [hub, foot], (222, 226, 232), lw(2.4))
-    dot(im, *hub, max(3.4 * k, 1.2), (222, 226, 232), line)
+        foot = see(c, [n * 12 + s * 23 * sd])[0][0]
+        w = np.array([1., 0]) * k
+        fill(im, [hub - w * 1.4, hub + w * 1.4, foot + w * 2.0, foot - w * 2.0], LEG)
+    for r, w, col in ((R0 - 5.6, 1.1, RIM2), (R0 - .8, 1.7, RIM)):
+        stroke(im, see(c, at(g, r))[0], col, lw(w), True)
+    if k > .5:
+        for x, y in see(c, at(np.arange(120) * 2 * np.pi / 120 + turn, R0 - 3.2))[0]:
+            dot(im, x, y, max(.62 * k, .7), (240, 240, 244))
+    for x, y in see(c, at(np.arange(32) * 2 * np.pi / 32 + turn, R0 + 2.6))[0]:
+        a = np.linspace(0, 2 * np.pi, 21)
+        fill(im, np.stack([x + max(2.9 * k, 1.4) * np.cos(a), y + max(1.75 * k, 1.) * np.sin(a)], 1), POD)
+    dot(im, *hub, max(3.4 * k, 1.2), LEG)
+    dot(im, *hub, max(1.6 * k, .8), RIM)
 
 
 def parliament(im, c, line, lit):
@@ -524,17 +635,15 @@ def city(im, c):
         q = 24500 * (1 + .10 * np.sin(3 * g + 1) + .07 * np.sin(5 * g) + .06 * np.sin(11 * g + 2) + .04 * np.sin(17 * g))
         if d > 400000:
             solid(im, c, drop(q * np.cos(g) * 1.05, q * np.sin(g) * .92), GROUND, 1.)
-    for lo, la, a, b in PARKS:
-        g = np.linspace(0, 2 * np.pi, 28, endpoint=False)
-        q = 1 + .08 * np.sin(3 * g + lo * 90) + .06 * np.sin(5 * g)
-        p = xy(lo, la)
-        if d > 450:
-            solid(im, c, drop(p[0] + a * q * np.cos(g), p[1] + b * q * np.sin(g)), PARK, line)
+    jobs = []
+    parks(im, c, line, jobs)
+    k = smooth(c.t, .1, .9)
+    water = tuple(int(a + (b - a) * k) for a, b in zip((44, 48, 92), RIVER))                   # ending1's river is a dim strip
     e1, e2 = MID + _nor * MW[:, None] / 2, MID - _nor * MW[:, None] / 2
     if d < 4000:                                                                               # near: only the stretch that can be seen, a piece at a time
         a, b = drop(*e1.T), drop(*e2.T)
         for i in range(len(MID) - 1):
-            solid(im, c, [a[i], a[i + 1], b[i + 1], b[i]], RIVER)
+            solid(im, c, [a[i], a[i + 1], b[i + 1], b[i]], water)
         for e in (a, b):
             q, z = see(c, e)
             for i in range(len(q) - 1):
@@ -552,10 +661,16 @@ def city(im, c):
         solid(im, c, np.vstack([drop(*e1.T), drop(*e2.T)[::-1]]), RIVER, line if d < 14000 else 0)
         if d > 14000:
             stroke(im, see(c, drop(*MID.T))[0], RIVER, 3.2)
+    if d < 2600:                                                                               # the paved bank, as ending1 has it
+        j = np.nonzero((np.abs(MID[:, 1]) < 330) & (np.abs(MID[:, 0]) < 420))[0]
+        bank = MID[j] - _nor[j] * (MW[j, None] / 2 + 1)
+        if bank[:, 0].mean() < MID[j, 0].mean():
+            bank = MID[j] + _nor[j] * (MW[j, None] / 2 + 1)
+        j = np.argsort(bank[:, 1])
+        solid(im, c, drop(*np.vstack([bank[j], [[262, 330], [262, -330]]]).T), PAVE)
     for i in range(len(BRIDGES)):
         if d < 14000:
             bridge(im, c, i, line)
-    jobs = []
     if d < 9000:
         B, hw, hd, h, w, a = L['blocks']
         q, z = see(c, drop(*B.T, 10.))
@@ -583,14 +698,24 @@ def city(im, c):
         s, col, ph = L['crowd']
         q0, z = see(c, np.column_stack([s, np.zeros(len(s))]))
         for i in np.argsort(-z):
-            k = F / z[i]
-            if z[i] < 12:
-                continue
+            k = F / max(z[i], 1)
             x, y = q0[i]
-            x += math.sin(c.t * 4.4 + (s[i, 1] * .05)) * .22 * k
-            g = 2.1 * k
-            fill(im, [(x - .27 * g, y), (x - .25 * g, y - .62 * g), (x - .12 * g, y - .76 * g), (x + .12 * g, y - .76 * g), (x + .25 * g, y - .62 * g), (x + .27 * g, y)], COAT[col[i]], 0)
-            dot(im, x, y - .88 * g, .15 * g, ((214, 170, 140), (150, 104, 78), (226, 186, 158))[i % 3], 0)
+            g = 3.7 * k                           # ending1's people are drawn big against its wheel: these match them
+            if z[i] < 15 or not (-g < x < W + g and y < H + 1.2 * g):
+                continue
+            x += math.sin(c.t * 4.4 + ph[i]) * .06 * g
+            coat, skin, hair = darker(COAT[col[i]], .82), ((190, 146, 118), (120, 80, 62), (204, 164, 138))[i % 3], ((44, 36, 38), (92, 66, 48), (150, 122, 84), (132, 130, 138))[i % 4]
+            ln = 1.2 if g > 60 else 0
+            if g > 16:
+                for sd in (-1, 1):
+                    fill(im, [(x + sd * .02 * g, y - .3 * g), (x + sd * .13 * g, y - .3 * g), (x + sd * .12 * g, y), (x + sd * .03 * g, y)], (44, 42, 54), ln)
+                    fill(im, [(x + sd * .13 * g, y - .80 * g), (x + sd * .20 * g, y - .74 * g), (x + sd * .23 * g, y - .42 * g), (x + sd * .16 * g, y - .40 * g)], darker(coat, .86), ln)
+            fill(im, [(x - .17 * g, y - .24 * g), (x - .15 * g, y - .70 * g), (x - .11 * g, y - .82 * g), (x + .11 * g, y - .82 * g), (x + .15 * g, y - .70 * g), (x + .17 * g, y - .24 * g)], coat, ln)
+            back = z[i] < 62 or i % 7 > 0         # nearly all face the fireworks, their backs to us (Sam, 31 Dec)
+            dot(im, x, y - .90 * g, .085 * g, hair if back else skin, ln)
+            if g > 16 and not back:
+                a = np.linspace(math.pi, 2 * math.pi, 9)
+                fill(im, np.stack([x + .09 * g * np.cos(a), y - .915 * g + .085 * g * np.sin(a)], 1), hair)
 
 
 # ---------------------------------------------------------------------------------------------- sky, cloud, small lights
@@ -601,7 +726,7 @@ def stars(im, c, hit):
     v /= np.linalg.norm(v, axis=1, keepdims=True)
     z = v @ c.F
     m = z > .3
-    x, y = CX + F * (v[m] @ c.R) / z[m], CY - F * (v[m] @ c.U) / z[m]
+    x, y = c.cx + F * (v[m] @ c.R) / z[m], c.cy - F * (v[m] @ c.U) / z[m]
     b = r.random(len(v))[m]
     for a, e, q in zip(x, y, b):
         if 0 < a < W and 0 < e < H and not hit[int(e * SS), int(a * SS)] and (k > q * .9):
@@ -620,7 +745,7 @@ def burst(im, x, y, r, u, col, n=9, seed=0):
 def big_fireworks(im, c):
     if c.d > 2500:
         return
-    a = math.radians(262)
+    a = math.radians(253)
     side = np.array([math.cos(a), -math.sin(a), 0]) * -1
     mid = np.array([math.sin(a), math.cos(a), 0]) * 330
 
@@ -926,7 +1051,24 @@ def finished(t):
     house_look.SHADE[0] = None
     if t >= 6.8 - 1e-6:                           # the cut to black stays black; the words keep their cranberry
         return picture(t)
-    return house_look.apply(picture(t))
+    im = house_look.apply(picture(t))
+    if t < .27:                                   # ending1's own last picture, shrinking with the wheel, melts into this one: no jump where the two scenes meet
+        c = camera(t)
+        k = 133. / c.d
+        hub = see(c, [[0, 0, 76.]])[0][0]
+        last = Image.open(os.path.join(HERE, 'data', 'auld_ending1_last.png')).convert('RGB').resize((W, H), Image.LANCZOS)
+        n = np.asarray(last.resize((int(W * k), int(H * k)), Image.LANCZOS), np.float32)
+        a = np.minimum(np.minimum(np.arange(n.shape[1]), np.arange(n.shape[1])[::-1])[None], np.minimum(np.arange(n.shape[0]), np.arange(n.shape[0])[::-1])[:, None])
+        a = np.clip(a / (26. + 1000 * t), 0, 1) * (1 - smooth(t, 0, .28))
+        if not CROWD0:                            # its crowd left out (it faced the other way): only the wheel, the sky and the far bank melt
+            a = a * np.clip((1300 * k - np.arange(n.shape[0])) / 30., 0, 1)[:, None]
+        x0, y0 = int(round(hub[0] - HUB0[0] * k)), int(round(hub[1] - HUB0[1] * k))
+        o = np.asarray(im.convert('RGB'), np.float32).copy()
+        X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + n.shape[1], W), min(y0 + n.shape[0], H)
+        a, n = a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None], n[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+        o[Y0:Y1, X0:X1] = o[Y0:Y1, X0:X1] * (1 - a) + n * a
+        im = Image.fromarray(o.astype(np.uint8))
+    return im
 
 
 def _one(a):
