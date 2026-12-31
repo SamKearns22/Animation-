@@ -178,6 +178,9 @@ dusk sky: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang
 shingle beach: references/auld-lang-syne/boats/beach-dusk-1.jpg; references/auld-lang-syne/boats/groyne-2.jpg
 groyne: references/auld-lang-syne/boats/groyne-1.webp; references/auld-lang-syne/boats/groyne-2.jpg
 beached dinghy: references/patriots-2-new/dinghy-2.jpg; references/patriots-2-new/dinghy-1.jpg
+server racks: references/auld-musk/01-aisle-trays-racks.jpg; references/auld-musk/02-rack-doors.jpg
+cable tray: references/auld-musk/01-aisle-trays-racks.jpg
+hologram projector: references/auld-musk/03-round-projector.jpg
 oval room: references/midterminal/oval-1-desk-gold.jpg
 oval desk: references/midterminal/oval-1-desk-gold.jpg
 oval chair: references/midterminal/oval-1-desk-gold.jpg
