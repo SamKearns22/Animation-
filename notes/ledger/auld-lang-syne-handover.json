@@ -5330,6 +5330,491 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "a30d7172",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.46,
+   "src": "estimate",
+   "sid": "session_01J1JB7YF8h5Md1vBLBUoeiL",
+   "effort": "xhigh",
+   "steps": 51,
+   "hist_k": 286,
+   "kinds": {
+    "tool search": 27.1,
+    "page.py": 0.5,
+    "renders": 10.0,
+    "pictures": 8.6,
+    "reading chat records": 0.4,
+    "reading notes": 1.3,
+    "app tools (chats, files sent)": 0.7,
+    "running checks and tools": 1.1,
+    "reading kit code": 0.1,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 38.4,
+    "start-up reading": 9.3,
+    "messages and reminders": 2.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 35,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 20,
+    "pictures": 18,
+    "other": 12
+   },
+   "split": {
+    "usd": 5.3508,
+    "total": 5.3508,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 37.4,
+     "carried history": 31.4,
+     "Claude's words": 22.1,
+     "start-up floor": 9.1
+    },
+    "origins": {
+     "Claude's words": 37.6,
+     "result: tool search": 31.0,
+     "result: pictures": 10.8,
+     "start-up floor": 9.1,
+     "result: other": 5.1,
+     "result: renders": 3.4,
+     "messages and reminders": 2.4,
+     "result: page.py": 0.7
+    },
+    "named": {
+     "reading kit code": 19.7,
+     "thinking": 15.9,
+     "writing code": 15.4,
+     "looking at pictures": 10.8,
+     "start-up reading (rules, tools, first files)": 9.1,
+     "reading notes": 8.6,
+     "commands": 4.8,
+     "running checks and tools": 4.4,
+     "renders": 4.0,
+     "start-up and handover tools": 1.2,
+     "the app's notices and reminders": 1.1,
+     "messages to Sam": 0.8,
+     "helper and chat prompts": 0.7,
+     "background-job notices": 0.7,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "tool lookups": 0.5,
+     "reading chat records": 0.4,
+     "reading guides": 0.3,
+     "app tools (chats, files sent)": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 6,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "notes/auld-lang-syne-scenes.md",
+      3.9,
+      0.0678
+     ],
+     [
+      "notes/auld-lang-syne-parts.md",
+      3.1,
+      0.0538
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      3.1,
+      0.0538
+     ],
+     [
+      "source/places_auld_binface.py",
+      2.7,
+      0.0466
+     ],
+     [
+      "source/places_parts.py",
+      2.7,
+      0.0466
+     ],
+     [
+      "notes/auld-lang-syne-binface.md",
+      2.5,
+      0.0441
+     ],
+     [
+      "/tmp/b/t1.6.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "source/auld_lang_syne.py",
+      1.0,
+      0.0172
+     ],
+     [
+      "source/auld_binface.py",
+      1.0,
+      0.0172
+     ],
+     [
+      "/tmp/b/t3.6.jpg",
+      0.1,
+      0.0021
+     ]
+    ],
+    "base_pct": 6.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "other": 8,
+     "shared:places_auld_binface.py": 3,
+     "shared:auld_lang_syne.py": 1,
+     "shared:places_parts.py": 1,
+     "shared:auld_binface.py": 2,
+     "shared:places.py": 1,
+     "shared:fireworks.py": 2,
+     "film notes": 2,
+     "shared:film_plan.py": 8,
+     "shared:blocks_auld_binface.py": 1,
+     "shared:songs.py": 1,
+     "shared:catalogue.py": 1,
+     "guides": 1,
+     "shared:film_engine.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5; git log --oneline | head -3; python3 source/handover.py st",
+      "",
+      3383
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "auld|firework",
+      "",
+      4118
+     ],
+     [
+      2,
+      "other",
+      "shared:places_auld_binface.py",
+      "notes/auld-lang-syne-binface.md source/places_auld_binface.py source/*.py story/",
+      "^def\\|^class\\|^[A-Z_]* *=",
+      "",
+      10027
+     ],
+     [
+      5,
+      "other",
+      "shared:places_auld_binface.py",
+      "source/places_auld_binface.py source/places_parts.py",
+      "cat source/places_auld_binface.py; sed -n 525,560p source/places_parts.py # all",
+      "",
+      21420
+     ],
+     [
+      7,
+      "other",
+      "shared:auld_lang_syne.py",
+      "source/auld_lang_syne.py source/auld_binface.py source/film_quality_grep notes/a",
+      "^#",
+      "",
+      7923
+     ],
+     [
+      8,
+      "other",
+      "shared:places_parts.py",
+      "notes/auld-lang-syne-parts.md source/places_parts.py source/*.py notes/auld-lang",
+      "def kind",
+      "",
+      25041
+     ],
+     [
+      9,
+      "other",
+      "shared:auld_binface.py",
+      "source/auld_binface.py notes/auld-lang-syne-pics/",
+      "mkdir -p /tmp/b && (time timeout 600 python3 source/auld_binface.py stills /tmp/",
+      "",
+      2883
+     ],
+     [
+      12,
+      "other",
+      "shared:places.py",
+      "source/places.py source/setparts.py",
+      "poly3\\|cam_at\\|def cam_d\\|d0\\b",
+      "",
+      4365
+     ],
+     [
+      14,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py source/places_auld_binface.py source/places_parts.py story/a",
+      "->",
+      "",
+      430
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "story/song-proof-plan.txt guides/satire.md source/auld_*.py",
+      "cat story/song-proof-plan.txt; sed -n '/^## The look/,/^## /p' guides/satire.md ",
+      "",
+      7896
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "over\\b.*camera\\|'camera'\\|cam_keys\\|def cam\\|def _cam\\|Lens(\\|lens_at\\|follow",
+      "",
+      1439
+     ],
+     [
+      21,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 773,822p source/film_plan.py; sed -n 1404,1535p source/film_plan.py; sed ",
+      "",
+      22920
+     ],
+     [
+      22,
+      "other",
+      "shared:blocks_auld_binface.py",
+      "source/blocks_auld_binface.py source/film_plan.py",
+      "^def ",
+      "",
+      9189
+     ],
+     [
+      23,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/blocks_auld_binface.py",
+      "bewildered\\|wary\\|softening\\|merry\\|grinning",
+      "",
+      9751
+     ],
+     [
+      24,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/places_ source/film_plan.py",
+      "turns'\\|'turns\\|spin\\|at_'",
+      "",
+      15435
+     ],
+     [
+      27,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 524,745p source/film_plan.py; sed -n 1056,1140p source/film_plan.py # all",
+      "",
+      22603
+     ],
+     [
+      28,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py",
+      "sed -n 1140,1345p source/film_plan.py; sed -n 1377,1403p source/film_plan.py; se",
+      "",
+      21731
+     ],
+     [
+      29,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/rustic.py source/songs.py",
+      "^CHAN\\|^WALK\\|^FRAMES",
+      "",
+      9080
+     ],
+     [
+      30,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 877,937p source/film_plan.py; sed -n 938,1055p source/film_plan.py; sed -",
+      "",
+      23251
+     ],
+     [
+      31,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py story/auld_binface-plan.txt source/f",
+      "\\",
+      "",
+      3022
+     ],
+     [
+      39,
+      "other",
+      "shared:places_auld_binface.py",
+      "source/places_auld_binface.py",
+      "sed -n 238,254p source/places_auld_binface.py | cut -c1-150",
+      "",
+      1249
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "cat /tmp/b/clip.log | tail -15; ps aux | grep auld_binface | grep -v grep | head",
+      "",
+      150
+     ],
+     [
+      49,
+      "other",
+      "shared:auld_binface.py",
+      "source/auld_binface.py source/data/auld_binface-small.mp4 notes/auld-lang-syne-p",
+      "(nohup python3 source/auld_binface.py final source/data/auld_binface-small.mp4 -",
+      "",
+      668
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data",
+      "auld_binface",
+      "",
+      1
+     ],
+     [
+      56,
+      "other",
+      "shared:catalogue.py",
+      "notes/*.md source/catalogue.py notes/catalogue* notes/catalogue*.md",
+      "auld",
+      "",
+      3540
+     ],
+     [
+      57,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md source/data",
+      "auld\\|Auld",
+      "",
+      3475
+     ],
+     [
+      59,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-binface.md story/auld_binface-plan.txt notes/auld-lang-syne",
+      "cat > notes/auld-lang-syne-binface.md <<'EOF' # Auld Lang Syne, part \"binface\": ",
+      "",
+      366
+     ],
+     [
+      60,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "PROGRESS\\|Pool\\|workers\\|cpu_count\\|Drawings\\|drawings kept",
+      "",
+      1223
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "sleep 40; ls /root/.cache/filmcache/auld_binface-540x960-ss1 | wc -l; tail -n 2 ",
+      "",
+      114
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "source/data/auld_binface-small.mp4*",
+      "auld_binface.py final",
+      "",
+      1154
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "source/data/auld_binface-small.mp4*",
+      "auld_binface.py final",
+      "",
+      741
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "cd /tmp/b && python3 -c \" from PIL import Image, ImageDraw S=[83,85,87,89]+[*ran",
+      "",
+      221
+     ],
+     [
+      70,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-binface.md",
+      "auld_binface.py final",
+      "",
+      2962
+     ],
+     [
+      83,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^??",
+      "",
+      259
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "git add notes && git commit -qm \"Binface: handover check (log) Co-Authored-By: C",
+      "",
+      71
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
