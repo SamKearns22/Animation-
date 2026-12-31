@@ -1,0 +1,10 @@
+name: Kim Jong Un / Kim Jong-un
+k01-front-commons.jpg: "Kim Jong-un and Vladimir Putin (2023-09-13) 12 (cropped 2)": Kim Jong-un (Wikimedia Commons, 13 Sep 2023; from kremlin.ru)
+k02-glasses-reuters.jpg: North Korean leader Kim Jong Un in his black buttoned suit, with glasses (Reuters, 22 May 2024)
+k03-smile-bbc.jpg: Kim Jong-un, official portrait, smiling (BBC News, May 2016)
+k04-turned-france24.jpg: Kim Jong Un waving (France 24, 10 Oct 2025)
+k05-close-newyorker.jpg: Kim Jong Un, the hair and eyes close (The New Yorker, June 2019; tinted blue)
+k06-coat-france24.jpg: North Korea's Kim Jong Un in a long black double-breasted overcoat at Vladivostok (France 24, 24 Apr 2019)
+k07-coat-scmp.jpg: Kim Jong-un in his long dark coat (South China Morning Post, Dec 2021)
+k08-side-with-putin-sky.jpg: Kim Jong Un, from the side, with Vladimir Putin (Sky News, 25 Apr 2019)
+k09-turned-official.jpg: Kim Jong Un official portrait, turned (KCTV, 2026)

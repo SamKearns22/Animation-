@@ -1,0 +1,28 @@
+# Auld Lang Syne, the Oval Office: a trial of the people and the place, NOT the film (that is source/auld_lang_syne.py). The words: the top of source/film_plan.py.
+
+line 1 trump: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 5.6
+line 2 hegseth: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 5.6
+line 3 epstein: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 5.6
+
+## shot wide (all of them): to 3.2
+view: oval wide
+people: trump, hegseth, epstein
+trump: at 0 4.2, faces us
+hegseth: at -0.74 4.25, faces us
+epstein: at 0.74 4.25, faces us
+trump face: calm
+hegseth face: proud
+epstein face: smug
+trump looks: at us
+hegseth looks: at us
+epstein looks: at us
+
+## shot waist (closer, about to the knees): to end +0.4
+view: oval waist
+people: trump, hegseth, epstein
+trump: at 0 3.85, faces us
+hegseth: at -0.51 4.0, faces us
+epstein: at 0.52 4.0, faces us
+trump looks: at us
+hegseth looks: at us
+epstein looks: at us
