@@ -781,7 +781,8 @@ def _still(kind):
         c = kind['fn'].__code__
         lazy = {'t', 'feed', 'through'}
         import dis
-        reads = {i.argval for i in dis.get_instructions(c) if i.opname.startswith('LOAD') and isinstance(i.argval, str)} | {q for q in c.co_consts if isinstance(q, str)}
+        read = [i.argval for i in dis.get_instructions(c) if 'LOAD' in i.opname]                      # Python 3.13 loads two names in one step and gives them as a pair: read as one word, `t` was missed, and the fireworks stood
+        reads = {q for v in read for q in (v if isinstance(v, tuple) else (v,)) if isinstance(q, str)} | {q for q in c.co_consts if isinstance(q, str)}      # still in the sky as soon as the camera did (Auld Lang Syne, 31 Dec)
         kind['still'] = not c.co_freevars and not (reads | set(c.co_cellvars)) & lazy
     return kind['still']
 
