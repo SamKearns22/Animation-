@@ -183,6 +183,8 @@ def _dressed(s, d, sex, age, no):
         if d['flat'].split()[0] in ('gown', 'swirl'):
             import blocks_chamber as CH
             s = CH.dress_as(s, d['flat'])
+        elif d['flat'].startswith('hutt gown'):                         # Auld Lang Syne: the five women chained to Andrew the Hutt
+            s = __import__('blocks_auld_hutt').dress_as(s, d['flat'])
         else:                                                           # working clothes (blocks_uniforms: The Patriots 2, 24 Dec); one nobody has drawn yet is said, never a crash
             try:
                 import blocks_uniforms as UN
