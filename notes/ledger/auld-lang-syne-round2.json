@@ -10,78 +10,78 @@
    "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 4.34,
+   "cost": 4.65,
    "src": "estimate",
    "sid": "session_01GznaASUifJrhEmmkuGgCJH",
    "effort": "xhigh",
-   "steps": 205,
-   "hist_k": 221,
+   "steps": 225,
+   "hist_k": 240,
    "kinds": {
-    "tool search": 11.4,
+    "tool search": 11.0,
     "whole-file .py read": 0.5,
-    "page.py": 0.9,
-    "renders": 3.6,
-    "pictures": 5.9,
-    "reading chat records": 3.4,
-    "reading notes": 2.1,
+    "page.py": 0.8,
+    "renders": 3.4,
+    "pictures": 6.0,
+    "reading chat records": 3.5,
+    "reading notes": 2.0,
     "reading kit code": 0.1,
     "small shell commands (listing, moving, copying)": 0.4,
-    "app tools (chats, files sent)": 10.0,
+    "app tools (chats, files sent)": 10.3,
     "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 38.3,
-    "start-up reading": 18.4,
-    "messages and reminders": 4.9
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 18.8,
+    "messages and reminders": 5.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 106,
+    "tool search": 111,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
     "renders": 27,
-    "pictures": 30,
-    "other": 149
+    "pictures": 31,
+    "other": 158
    },
    "split": {
-    "usd": 15.8886,
-    "total": 15.8886,
+    "usd": 17.0187,
+    "total": 17.0187,
     "floor_k": 47,
     "blocks": {
-     "carried history": 41.7,
-     "new writes": 23.9,
-     "start-up floor": 17.4,
-     "Claude's words": 17.0
+     "carried history": 43.0,
+     "new writes": 23.2,
+     "start-up floor": 17.7,
+     "Claude's words": 16.2
     },
     "origins": {
-     "Claude's words": 36.3,
-     "start-up floor": 17.4,
-     "result: other": 17.4,
-     "result: tool search": 11.3,
-     "result: pictures": 9.9,
-     "messages and reminders": 4.6,
-     "result: renders": 2.1,
+     "Claude's words": 35.5,
+     "result: other": 18.2,
+     "start-up floor": 17.7,
+     "result: tool search": 10.9,
+     "result: pictures": 10.0,
+     "messages and reminders": 5.0,
+     "result: renders": 1.9,
      "result: whole-file .py read": 0.8,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 17.4,
-     "thinking": 12.3,
-     "looking at pictures": 9.9,
-     "reading notes": 8.5,
+     "start-up reading (rules, tools, first files)": 17.7,
+     "thinking": 11.8,
+     "looking at pictures": 10.0,
+     "app tools (chats, files sent)": 9.1,
      "commands": 8.4,
-     "app tools (chats, files sent)": 8.3,
-     "writing code": 6.6,
-     "helper and chat prompts": 5.7,
-     "reading chat records": 5.1,
-     "reading kit code": 3.9,
-     "renders": 2.6,
-     "messages to Sam": 2.5,
-     "background-job notices": 2.2,
-     "our hooks (start-up, checks after each step)": 2.0,
+     "reading notes": 8.1,
+     "writing code": 6.3,
+     "helper and chat prompts": 5.5,
+     "reading chat records": 5.3,
+     "reading kit code": 3.8,
+     "messages to Sam": 2.6,
+     "renders": 2.5,
+     "background-job notices": 2.3,
+     "our hooks (start-up, checks after each step)": 2.2,
      "small shell commands (listing, moving, copying)": 1.7,
-     "running checks and tools": 1.4,
-     "writing notes": 0.9,
-     "the app's notices and reminders": 0.4,
+     "running checks and tools": 1.3,
+     "writing notes": 0.8,
+     "the app's notices and reminders": 0.5,
      "tool lookups": 0.2
     },
     "leftover": 0.0
@@ -122,7 +122,7 @@
       0.0596
      ]
     ],
-    "base_pct": 12.3
+    "base_pct": 12.6
    },
    "search": {
     "show": 0,
@@ -130,7 +130,7 @@
      "no show": 0
     },
     "other": {
-     "other": 61,
+     "other": 66,
      "film notes": 4,
      "shared:auld_lang_syne.py": 11,
      "shared:songs.py": 1,
@@ -1104,6 +1104,51 @@
       "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
       "",
       42
+     ],
+     [
+      319,
+      "other",
+      "other",
+      "",
+      "PROGRESS|paper|pictures are done",
+      "",
+      100
+     ],
+     [
+      321,
+      "other",
+      "other",
+      "",
+      "date; cat /tmp/auto.log; tail -3 /tmp/trump_part.log | cut -c1-160; ls -la /tmp/",
+      "",
+      599
+     ],
+     [
+      322,
+      "other",
+      "other",
+      "",
+      "the pictures are done",
+      "",
+      297
+     ],
+     [
+      324,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head -6; git add animations/parts",
+      "",
+      280
+     ],
+     [
+      326,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 10); do grep -q READY /tmp/auto.log && break; sleep 5; done; tail",
+      "",
+      268
      ]
     ]
    },
@@ -4692,80 +4737,79 @@
    "chat": "26997ce1",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 2.14,
+   "cost": 2.54,
    "src": "estimate",
    "sid": "session_01GznaARkeaX19LJmEEQFA4X",
-   "effort": "xhigh",
-   "steps": 72,
-   "hist_k": 350,
+   "effort": "high",
+   "steps": 79,
+   "hist_k": 94,
    "kinds": {
-    "tool search": 21.5,
-    "whole-file .py read": 0.6,
-    "page.py": 0.8,
-    "routine": 1.5,
-    "renders": 4.6,
-    "pictures": 10.0,
-    "reading notes": 1.2,
-    "running checks and tools": 1.6,
-    "reading kit code": 0.1,
-    "app tools (chats, files sent)": 3.3,
-    "small shell commands (listing, moving, copying)": 0.4,
-    "Claude's words (thinking and writing)": 38.8,
-    "start-up reading": 10.4,
-    "messages and reminders": 5.2
+    "tool search": 18.6,
+    "whole-file .py read": 0.5,
+    "page.py": 0.7,
+    "routine": 1.3,
+    "renders": 4.7,
+    "pictures": 9.6,
+    "reading notes": 1.0,
+    "running checks and tools": 1.4,
+    "app tools (chats, files sent)": 3.1,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "Claude's words (thinking and writing)": 36.7,
+    "start-up reading": 16.4,
+    "messages and reminders": 4.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 59,
+    "tool search": 62,
     "whole-file .py read": 2,
     "page.py": 2,
-    "routine": 6,
-    "renders": 8,
-    "pictures": 29,
-    "other": 19
+    "routine": 7,
+    "renders": 9,
+    "pictures": 30,
+    "other": 23
    },
    "split": {
-    "usd": 7.8207,
-    "total": 7.8207,
+    "usd": 9.2935,
+    "total": 9.2935,
     "floor_k": 50,
     "blocks": {
-     "carried history": 32.3,
-     "new writes": 30.3,
-     "Claude's words": 25.2,
-     "start-up floor": 12.2
+     "carried history": 29.8,
+     "new writes": 27.1,
+     "Claude's words": 24.0,
+     "start-up floor": 19.1
     },
     "origins": {
-     "Claude's words": 45.3,
-     "result: tool search": 18.5,
-     "start-up floor": 12.2,
-     "result: pictures": 11.6,
-     "messages and reminders": 6.1,
-     "result: other": 3.0,
-     "result: page.py": 1.0,
+     "Claude's words": 42.8,
+     "start-up floor": 19.1,
+     "result: tool search": 16.3,
+     "result: pictures": 10.6,
+     "messages and reminders": 5.5,
+     "result: other": 2.8,
      "result: renders": 0.9,
-     "result: whole-file .py read": 0.9,
+     "result: page.py": 0.9,
+     "result: whole-file .py read": 0.8,
      "result: routine": 0.4
     },
     "named": {
-     "thinking": 19.9,
-     "writing notes": 13.1,
-     "start-up reading (rules, tools, first files)": 12.2,
-     "looking at pictures": 11.6,
-     "reading kit code": 8.5,
-     "reading notes": 8.3,
-     "commands": 5.6,
-     "the app's notices and reminders": 5.1,
-     "writing code": 4.4,
-     "running checks and tools": 3.6,
-     "renders": 1.7,
-     "start-up and handover tools": 1.2,
-     "messages to Sam": 1.1,
-     "helper and chat prompts": 1.1,
-     "small shell commands (listing, moving, copying)": 0.7,
+     "start-up reading (rules, tools, first files)": 19.1,
+     "thinking": 18.7,
+     "writing notes": 13.0,
+     "looking at pictures": 10.6,
+     "reading kit code": 7.5,
+     "reading notes": 7.3,
+     "commands": 5.1,
+     "the app's notices and reminders": 4.6,
+     "writing code": 3.8,
+     "running checks and tools": 3.2,
+     "renders": 1.6,
+     "messages to Sam": 1.2,
+     "start-up and handover tools": 1.0,
+     "helper and chat prompts": 1.0,
      "app tools (chats, files sent)": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
      "our hooks (start-up, checks after each step)": 0.5,
      "background-job notices": 0.4,
      "reading guides": 0.2,
@@ -4781,75 +4825,75 @@
      [
       "source/film_plan.py",
       5.4,
-      0.1169
+      0.1212
      ],
      [
       "source/blocks_auld_boats.py",
       3.8,
-      0.0827
+      0.0857
      ],
      [
       "story/auld_boats-plan.txt",
       3.1,
-      0.0675
+      0.07
      ],
      [
       "source/places_sea.py",
       2.9,
-      0.0612
+      0.0635
      ],
      [
       "story/auld_boats-places.txt",
       2.6,
-      0.057
+      0.0592
      ],
      [
       "notes/auld-lang-syne-round2.md",
       2.1,
-      0.0454
+      0.0471
      ],
      [
       "notes/auld-lang-syne-boats.md",
       2.1,
-      0.0454
+      0.0471
      ],
      [
       "story/auld_moscow-plan.txt",
       1.6,
-      0.0346
+      0.0359
      ],
      [
       "/tmp/w/old.jpg",
       1.6,
-      0.0342
+      0.0355
      ],
      [
       "story/auld_boats-people.txt",
       1.3,
-      0.0273
+      0.0283
      ],
      [
       "source/blocks_poses.py",
       1.0,
-      0.0201
+      0.0208
      ],
      [
       "source/blocks_auld_kyiv.py",
       1.0,
-      0.0201
+      0.0208
      ],
      [
       "source/auld_boats.py",
       0.5,
-      0.0118
+      0.0122
      ],
      [
       "source/places_auld_boats.py",
       0.5,
-      0.0118
+      0.0122
      ]
     ],
-    "base_pct": 9.2
+    "base_pct": 8.5
    },
    "search": {
     "show": 0,
@@ -4868,7 +4912,7 @@
      "shared:blocks_flat.py": 1,
      "shared:limits.py": 1,
      "shared:songs.py": 1,
-     "other": 17,
+     "other": 20,
      "shared:blocks_face.py": 1,
      "guides": 1,
      "shared:actingset.py": 1
@@ -5406,10 +5450,37 @@
       "auld_boats.py final",
       "",
       289
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "auld_boats.py final",
+      "",
+      719
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "pictures are done",
+      "",
+      267
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "date; grep PROGRESS /tmp/w/rc.log; find /root/.cache/filmcache/auld_boats-540x96",
+      "",
+      202
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 3
   },
   {
    "date": "2026-12-31",
