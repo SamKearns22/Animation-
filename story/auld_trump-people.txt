@@ -1,0 +1,13 @@
+# Auld Lang Syne, the Oval Office: who they are. Each is one of the house's flat 2D people (source/blocks_people.py), front, side and back, with a head traced from photos and clothes of their own.
+
+# trump: Donald Trump (references/faces/trump; source/blocks_trump.py: navy suit worn open, white shirt, long red tie, flag pin)
+head: house trump
+body: 1.90 m, build average, man
+
+# hegseth: Pete Hegseth, US Secretary of War, exactly as in First Strike (references/faces/hegseth; source/blocks_hegseth.py)
+head: house hegseth
+body: 1.83 m, build athletic, man
+
+# epstein: Jeffrey Epstein's ghost, as in Midterminal (references/faces/epstein; source/blocks_epstein.py: see-through, in a polo, standing in the fire he brings with him)
+head: house epstein
+body: 1.83 m, build average, man
