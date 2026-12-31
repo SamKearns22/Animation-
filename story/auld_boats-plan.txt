@@ -1,0 +1,136 @@
+# Auld Lang Syne, the part "boats": trial shots that show the people and the places. They are NOT the film (it has no screenplay yet); the main chat copies the marks from here.
+# Everybody sings by having the same line at almost the same moment.
+
+line 1 patriot: Should auld acquaintance be forgot, and never brought to mind? | at 0.40, takes 5.6
+line 2 tommo: Should auld acquaintance be forgot, and never brought to mind? | at 0.43, takes 5.6
+line 3 boy: Should auld acquaintance be forgot, and never brought to mind? | at 0.47, takes 5.6
+line 4 dina: Should auld acquaintance be forgot, and never brought to mind? | at 0.44, takes 5.6
+line 5 dinh: Should auld acquaintance be forgot, and never brought to mind? | at 0.47, takes 5.6
+line 6 gangshort: Should auld acquaintance be forgot, and never brought to mind? | at 0.48, takes 5.6
+line 7 gangold: Should auld acquaintance be forgot, and never brought to mind? | at 0.41, takes 5.6
+line 8 dind: Should auld acquaintance be forgot, and never brought to mind? | at 0.40, takes 5.6
+line 9 dink: Should auld acquaintance be forgot, and never brought to mind? | at 0.50, takes 5.6
+line 10 dini: Should auld acquaintance be forgot, and never brought to mind? | at 0.43, takes 5.6
+line 11 ganground: Should auld acquaintance be forgot, and never brought to mind? | at 0.43, takes 5.6
+line 12 nick: Should auld acquaintance be forgot, and never brought to mind? | at 0.52, takes 5.6
+line 13 dinc: Should auld acquaintance be forgot, and never brought to mind? | at 0.46, takes 5.6
+line 14 ding: Should auld acquaintance be forgot, and never brought to mind? | at 0.50, takes 5.6
+line 15 dinf: Should auld acquaintance be forgot, and never brought to mind? | at 0.46, takes 5.6
+line 16 gangtall: Should auld acquaintance be forgot, and never brought to mind? | at 0.48, takes 5.6
+line 17 gangbig: Should auld acquaintance be forgot, and never brought to mind? | at 0.42, takes 5.6
+line 18 gangfit: Should auld acquaintance be forgot, and never brought to mind? | at 0.48, takes 5.6
+line 19 dine: Should auld acquaintance be forgot, and never brought to mind? | at 0.50, takes 5.6
+line 20 dinb: Should auld acquaintance be forgot, and never brought to mind? | at 0.46, takes 5.6
+line 21 dinj: Should auld acquaintance be forgot, and never brought to mind? | at 0.49, takes 5.6
+line 22 tommo: For auld lang syne, my dear, for auld lang syne. | at 6.6, takes 2.9
+effects: under the voices
+
+## shot group (everybody on the beach): to 6.4
+view: beach
+people: patriot, tommo, boy, dina, dinh, gangshort, gangold, dind, dink, dini, ganground, nick, dinc, ding, dinf, gangtall, gangbig, gangfit, dine, dinb, dinj
+camera: view
+patriot: at -1.32 8, faces us
+tommo: at -0.66 8, faces us
+boy: at 0.06 8, faces us
+dina: at 0.64 8, faces us
+dinh: at 1.29 8, faces us
+gangshort: at -1.15 9, faces us
+gangold: at -0.43 9, faces us
+dind: at 0.38 9, faces us
+dink: at 1.06 9, faces us
+dini: at 1.69 9, faces us
+ganground: at -1.77 10.2, faces us
+nick: at -0.96 10.2, faces us
+dinc: at 0.08 10.2, faces us
+ding: at 0.78 10.2, faces us
+dinf: at 1.56 10.2, faces us
+gangtall: at -1.62 11.7, faces us
+gangbig: at -0.87 11.7, faces us
+gangfit: at -0.18 11.7, faces us
+dine: at 0.50 11.7, faces us
+dinb: at 1.32 11.7, faces us
+dinj: at 2.10 11.7, faces us
+patriot looks: us
+tommo looks: us
+boy looks: us
+dina looks: us
+dinh looks: us
+gangshort looks: us
+gangold looks: us
+dind looks: us
+dink looks: us
+dini looks: us
+ganground looks: us
+nick looks: us
+dinc looks: us
+ding looks: us
+dinf looks: us
+gangtall looks: us
+gangbig looks: us
+gangfit looks: us
+dine looks: us
+dinb looks: us
+dinj looks: us
+
+## shot near (Danny Tommo, The Patriot and the gang, from the waist up): to 9.8
+view: gang-near
+people: patriot, tommo, boy, dina, dinh, gangshort, gangold, dind, dink, dini, ganground, nick, dinc, ding, dinf, gangtall, gangbig, gangfit, dine, dinb, dinj
+camera: view | waist tommo from line 22 +2.2
+patriot looks: us | tommo from line 22 +1.6
+gangshort looks: us | tommo from line 22 +1.6
+nick looks: us | tommo from line 22 +1.6
+gangtall looks: us | tommo from line 22 +1.6
+ganground looks: us | tommo from line 22 +1.6
+tommo looks: us
+tommo arms: hang | folded from line 22 +1.7
+patriot arms: hang | folded from line 22 +1.7
+gangbig arms: folded
+
+## shot boatnear (the boat people, from the waist up): to 12
+view: boat-near
+people: patriot, tommo, boy, dina, dinh, gangshort, gangold, dind, dink, dini, ganground, nick, dinc, ding, dinf, gangtall, gangbig, gangfit, dine, dinb, dinj
+camera: view
+dina hand R: on boy
+dinh arms: folded
+dink arms: folded
+
+## shot atsea (the twelve in the dinghy): to 14.5
+view: atsea
+people: dine, dinf, dind, dinc, dina, boy, dinh, dinb, ding, dini, dinj, dink
+camera: view
+dine: at -2.75 8.72, faces us
+dinf: at -1.9 8.72, faces us
+dind: at -0.94 8.72, faces us
+dinc: at -0.05 8.72, faces us
+dina: at 0.63 8.72, faces us
+boy: at 1.2 8.72, faces us
+dinh: at 1.85 8.72, faces us
+dinb: at 2.65 8.72, faces us
+ding: at -1.94 7.28, faces right
+dini: at -0.54 7.28, faces left
+dinj: at 0.71 7.28, faces right
+dink: at 1.88 7.28, faces left
+dine rides: the dinghy
+dinf rides: the dinghy
+dind rides: the dinghy
+dinc rides: the dinghy
+dina rides: the dinghy
+boy rides: the dinghy
+dinh rides: the dinghy
+dinb rides: the dinghy
+ding rides: the dinghy
+dini rides: the dinghy
+dinj rides: the dinghy
+dink rides: the dinghy
+dine sits: 0.46
+dinf sits: 0.46
+dind sits: 0.46
+dinc sits: 0.46
+dina sits: 0.46
+boy sits: 0.46
+dinh sits: 0.46
+dinb sits: 0.46
+ding sits: 0.46
+dini sits: 0.46
+dinj sits: 0.46
+dink sits: 0.46

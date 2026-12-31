@@ -1,0 +1,41 @@
+# Auld Lang Syne, the part "boats": a shingle beach at dusk, and the same dinghy out at sea (source/places_auld_boats.py; the sea and the boat at sea: source/places_sea.py).
+
+# place: beach
+colours: far 126 132 150 | mid 112 120 138 | near 98 108 126
+
+## plan (the shingle at dusk, the dinghy pulled up at the water's edge, the grey sea behind)
+dusk sky: x -300 to 300, z 0 to 130, depth 300, seed 1 (the sky)
+sea band: x -90 to 90, z -9 to 0, depth 80, rough 0.9, colour far, crests 0.5, seed 1 (the far water)
+sea band: x -40 to 40, z -7 to 0, depth 38, rough 0.55, colour mid, crests 0.6, seed 2 (the water behind)
+sea band: x -28 to 28, z -5 to -0.1, depth 23, rough 0.3, up -0.2, colour near, crests 0.6, seed 3 (the near water)
+groyne: at -6.6 0, depth 24, long 12, seed 1 (the groyne)
+shingle beach: x -18 to 18, depth 16.6, seed 1 (the shingle)
+beached dinghy: at -0.6 0, depth 14.4, bow right (the dinghy)
+
+## view: beach (everybody, head to foot: the gang on the left, the boat people on the right, the dinghy and the sea behind)
+camera: up 3.2, horizon 520, lens 2000, at 0.24 0, facing 0
+people: patriot 8
+
+## view: gang-near (from the waist up: The Patriot, Danny and the gang)
+camera: up 2.2, horizon 340, lens 5400, at -0.90 0, facing 0
+people: patriot 8
+
+## view: boat-near (from the waist up: the boat people)
+camera: up 2.2, horizon 340, lens 4800, at 0.80 0, facing 0
+people: dina 8
+
+# place: atsea
+colours: far 142 156 160 | mid 124 141 146 | near 104 123 130 | front 88 109 118 | last 74 95 105
+
+## plan (The Patriots 2's sea, the dinghy alone on it)
+low sky: x -200 to 200, z 0 to 60, depth 300 (the sky)
+sea band: x -60 to 60, z -9 to 0, depth 60, rough 1.5, colour far, crests 0.6, seed 1 (the far water)
+sea band: x -30 to 30, z -7 to 0, depth 28, rough 1.1, colour far / mid 0.5, seed 2 (the water behind)
+sea band: x -18 to 18, z -5 to 0, depth 16, rough 0.8, colour mid, seed 3 (the water beyond the boat)
+dinghy: at 0.2 0, depth 8, bow right, lively 0.45 (the dinghy)
+sea band: x -10 to 10, z -3 to -0.05, depth 6.95, up 0.2, rough 0.45, colour front, crests 0.8, seed 6 (the near water)
+sea band: x -8 to 8, z -3 to 0, depth 5.4, rough 0.6, colour last, crests 1.2, seed 5 (the nearest water)
+
+## view: atsea (side on, the twelve in the dinghy)
+camera: up 1.9, horizon 800, lens 1130, at 0.1 0, facing 0
+people: dina 8.7
