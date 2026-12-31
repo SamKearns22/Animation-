@@ -1,0 +1,26 @@
+# Auld Lang Syne, the hutt part: the palace room of Andrew the Hutt (pieces: top of source/places_auld_hutt.py). The row of women stands at depth 5, x -1.42 to 1.42; he lies on the platform behind them
+# (blocks_auld_hutt.extra puts him there in every view that sees it). Room for six or seven in the row.
+
+# place: palace
+colours: wall 62 98 82 | floor 148 50 52 | ceiling 226 218 198 | trim 226 214 186
+
+## plan (the palace room)
+dressed room: x -5.4 to 5.6, z 0 to 7.6, depth -3 to 8.6, style grand, wall wall, floor floor, ceiling ceiling, trim trim, floor kind plain, dado 1.0, lights 0 (the room)
+palace pattern: at 0.1 1.2, depth 8.58, wide 10.6, high 6.0 (the pattern of the wall)
+palace painting: at -0.35 3.25, depth 8.55, wide 4.5, high 2.75 (the painting of the palace)
+palace curtain: at -3.2 0, depth 8.4, wide 1.35, high 6.7, tied left (the left curtain)
+palace curtain: at 3.55 0, depth 8.4, wide 1.35, high 6.7, tied right (the right curtain)
+hutt platform: at 0.14 0, depth 6.8, wide 5.7, deep 2.2, high 1.35 (the platform)
+palace runner: at 0.1 0, depth 5.4, wide 10.4, deep 0.42 (the border of the carpet)
+
+## view: palace (all of them, straight on)
+camera: up 1.7, horizon 960, lens 1250, at 0.22 0, facing 0
+people: magda 5, oksana 5, irina 5, petra 5, zoya 5
+
+## view: palace waist (the row from the waist up, him above them)
+camera: up 1.7, horizon 1180, lens 1560, at 0.03 0, facing 0
+people: magda 5, oksana 5, irina 5, petra 5, zoya 5
+
+## view: palace him (him alone, over their heads)
+camera: up 1.7, horizon 1500, lens 2550, at 0.55 0, facing 0
+people: irina 5

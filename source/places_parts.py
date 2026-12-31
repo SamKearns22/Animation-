@@ -521,6 +521,7 @@ import places_grotto    # noqa: E402,F401  (registers the Santa's grotto pieces;
 import places_furniture # noqa: E402,F401  (registers the ordinary rooms and furniture, each at its real size: places and props job, 24 Dec)
 import places_street    # noqa: E402,F401  (registers the ordinary street: houses, shops, car, lamp, tree, sky and horizon: places and props job, 24 Dec)
 import places_gaza     # noqa: E402,F401  (registers the desert scrubland outside Gaza: wall, ruins, smoke, track, scrub; Keyboard Karen, 29 Dec)
+import places_auld_hutt  # noqa: E402,F401  (registers Andrew the Hutt's palace room: pattern, curtains, painting, platform; Auld Lang Syne, 31 Dec)
 import places_chamber    # noqa: E402,F401  (registers the House of Commons: the room, its full benches, the Table and boxes: 24 Dec)
 import places_boxroom   # noqa: E402,F401  (registers a box room at night: computer, curry tubs, cans, unmade bed, screen light; The Patriots 2 again, 24 Dec)
 import places_medical   # noqa: E402,F401  (registers the trolley, the hospital bay, swinging doors and the inside of an ambulance; The Patriots 2 again, 24 Dec)
@@ -532,3 +533,5 @@ import places_library  # noqa: E402,F401  (registers the Royal Library at Windso
 import places_pressroom  # noqa: E402,F401  (registers the Pentagon press room: backdrop, oval sign, flags, lectern with its seal; First Strike, 28 Dec)
 import places_havana  # noqa: E402,F401  (registers Havana's naval yard at night, its school bus and its end; First Strike, 28 Dec)
 import places_suburb   # noqa: E402,F401  (registers an American suburb's houses and the big car; Keyboard Karen, 29 Dec)
+import places_auld_protest  # noqa: E402,F401  (registers Trafalgar Square: the Gallery, the column's foot, a lion; Auld Lang Syne, 31 Dec)
+import places_auld_binface  # noqa: E402,F401  (registers an English village on New Year's Eve: its night sky, moving fireworks, church, cottages and green; Auld Lang Syne, 31 Dec)

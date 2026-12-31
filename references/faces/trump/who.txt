@@ -1,0 +1,6 @@
+name: Donald Trump / Trump
+a01-front-portrait-whitehouse2025.jpg: Donald J. Trump, inaugural portrait, Jan 2025 (whitehouse.gov, "Donald-J-Trump.jpg")
+a02-front-portrait-whitehouse2025.jpg: President Donald J. Trump, official presidential portrait, June 2025 (whitehouse.gov)
+a03-threequarter-cnbcafrica2026.jpg: President Trump, turned to one side, red tie and flag pin (CNBC Africa, Dec 2026)
+a04-front-talking-ap2026.jpg: President Trump speaking (AP photo, carried by NPR, Dec 2026)
+a05-front-close-fulcrum2026.jpg: President Donald Trump, 16 Feb 2026 (The Fulcrum)
