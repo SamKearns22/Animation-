@@ -24,8 +24,8 @@ kim sways: some
 view: faces
 people: putin, kim
 camera: view
-putin: at -0.41 4.0, faces us
-kim: at 0.41 4.0, faces us
+putin: at -0.404 4.0, faces us
+kim: at 0.404 4.0, faces us
 putin face: joyful
 kim face: joyful big
 putin holds: R champagne
