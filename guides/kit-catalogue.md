@@ -8,6 +8,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 ## Whole films and places
 | what | file | notes |
 |---|---|---|
+| Andrew's palace room (flat, one wall): green patterned wall, red curtains, the painting of the palace, the red platform, the carpet's border | `story/auld_hutt-places.txt` (place `palace`), `source/places_auld_hutt.py` | views `palace`, `palace waist`, `palace him`; only `palace` is used and checked in the film |
 | **A whole film from its words:** people, places and shot plan read, joined and drawn; faults said by line number before drawing; only changed drawings drawn again | `source/film_plan.py`, `source/satire_template.py` | `python3 source/film_plan.py new NAME`; example `story/engine-proof-plan.txt` |
 | **Nothing through anything, eyes, joins and acting looked after by themselves** on those films | `source/physical.py`, `source/playing.py` | says what it put right and what it could not |
 | **Places from a description (the places kit):** a place is plain lines in metres, one plan for every camera; 67 kinds of piece and more below | `source/places.py`, `source/places_parts.py`, `source/places_outside.py`, `source/places_rooms.py` | `python3 source/places.py describe FILM` lists a film's; words at the top of the file |
@@ -36,10 +37,12 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | House of Commons chamber: benches, gangway, Table, despatch boxes, Mace, Speaker's chair, galleries, twelve TV cameras (3D) | `source/commons_set.py` | `python3 source/commons_set.py samsheet OUT.jpg`; any film names it as a place, full House and twelve cameras with it: `source/places_chamber.py` (`ready: house of commons`); the test scene: `story/commons-plan.txt` |
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
+| **Blessed's prison cell at night** (31 Dec): brick, barred window, cot, shelf, moonlight in panes on the floor | `story/auld_blessed-places.txt` (place `cell`, view `cell night`) | the night is in the place's own colours |
 
 ## People
 | who | file | notes |
 |---|---|---|
+| **Five glum women in long gold gowns** (Magda, Oksana, Irina, Petra, Zoya: invented, 29 to 36): high neck, long sleeves, red trim, an iron cuff, a chain from the wrist to Andrew's fist | `story/auld_hutt-people.txt`, `source/blocks_auld_hutt.py` | in a people file: `flat: hutt gown cuff L` (or `R`); he is the joke, never they |
 | **Any person, flat, from a few lines** (height, build, skin, hair, clothes): front, side and back. Clothes so far: suit (with or without a tie), jumper, T-shirt, short-sleeved dress, skirt; the named characters' own (school robe, The Patriot's jacket, the heroes) | `source/blocks_people.py`, `source/blocks_flat.py`, `source/blocks_wear.py` | `python3 source/blocks_people.py sheet NAME OUT.jpg`; `missing NAME` says what it can't draw. Uniforms, coats and hoodies: the row "Working clothes" below. Not yet: hats, shorts, long sleeves on a dress, stubble, receding hair. Turned a little towards us: the row below; further round: never |
 | **A flat person turned a little towards us** (a queue seen from its side), left or right, standing: every build, garment, arm place, feeling, talking and head shake; Sam, 25 Dec: "They are much better" | `source/blocks_flat.py` (`_inward`), `source/blocks_face.py` (`_inward`, `_backhead`) | in a plan: `K: at 0.7 3.6, faces C, turned in` (or `faces left, turned in`). Not sat; walking he is side on until he stops. No solid: the front drawing slid sideways, the back of the head from the side drawing |
 | **A real person's head,** traced from their photos: turns, talks, feels | `source/blocks_face.py`, `references/faces/NAME/trace.py` | how: `notes/blocks-faces.md`. **Traced:** Abbott, Badenoch, Burghart, Burnham, Cumming, Evans, Farage, Haigh, Healey, Hegseth (looks of his own `toy`, `toy big`; his suit in `source/blocks_hegseth.py`), Hemsworth, Hoyle, Mackie, Mahmood, Mamdani, Marsden, Meloni, King Charles (with six looks of his own, `looks` in his trace), Pascal, Powell, Pugh, Rayner, Romijn, Sanders, Simu Liu, Tatum, Trott; Harry Potter and Ron Weasley (the HBO series'); The Patriot |
@@ -53,6 +56,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Working clothes, flat, on any build:** paramedic, doctor's scrubs, nurse's tunic, lifeboat crew (life jacket, helmet), foam life jacket, zipped coat, hoodie, hood; stethoscope, lanyard; oxygen mask with its tube; an open white lab coat, over a royal footman's uniform too (Christmas Preach); long winter overcoat, padded coat, scarf; a shop's polo with a name badge; a suit's dotted tie and pocket square | `source/blocks_uniforms.py` | people file `flat: paramedic`, `flat: scrubs R G B, stethoscope, lanyard` ...; seen with `python3 source/blocks_people.py sheet patriots-2-new OUT.jpg` |
 | The Commons: the Speaker's gown, a printed dress | `source/blocks_chamber.py` | people file `flat: gown` |
 | Superheroes, flat: Steve, Thor, Sam Wilson, Cyclops, Reed, Gambit, Shang-Chi, Mystique, Yelena, Doctor Doom, the hammer and shield | `source/blocks_dd_a.py`, `source/blocks_dd_b.py`, `source/blocks_dd_c.py`, `source/blocks_dd_d.py` | seen in `source/dumbsday_v2_flat.py` |
+| **Russell Brand** (Auld Lang Syne, 31 Dec): traced head with topknot and grey beard, grey prison sweatshirt, joggers, white shoes; a look of his own, `beam` (a big open grin) | `references/faces/brand/`, `source/blocks_auld_blessed.py` (`prison`) | lines to copy: `story/auld_blessed-people.txt`; `notes/auld-lang-syne-blessed.md` |
+| **Jesus Christ** (Auld Lang Syne, 31 Dec): the church-painting figure, an invented face, nobody real: long dark hair, beard, off-white robe with a cord, sandals; `beam` too | `references/faces/invented-jesus/`, `source/blocks_auld_blessed.py` (`robe`) | the robe and sandals fit anybody: `flat: auld_blessed robe` |
 
 ## What people do
 | what | file | notes |
@@ -79,10 +84,13 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | A cloth thing held up in two hands, let fall open, turned (a balaclava) | `source/blocks_fabric.py` | |
 | **A move the plan has no words for,** worked out in metres before drawing | `source/moveplan.py` | rule 102; its MAP |
 | Are a group's movements their own? | `source/unison.py` | names two in step |
+| **Finger guns** at the one beside him (31 Dec): both hands, a finger out and the thumb up, kicked up for a shot; from the front, 1 m apart | `source/blocks_auld_blessed.py` | `arms: gunsright`, `firedright by T fast` (or `gunsleft`, `firedleft`); example `story/auld_blessed-plan.txt` |
+| **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
 
 ## Creatures and machines
 | what | file | notes |
 |---|---|---|
+| **Andrew the Hutt** (flat, faces us only): Prince Andrew's traced head on a great slug body; breathes, sways, sings by his plan line, eats pizza, drools, spits bits, belches | `source/blocks_auld_hutt.py` (`creature`, `extra`) | alone: `python3 source/blocks_auld_hutt.py OUT.png T`; in a film: `source/auld_hutt.py` (its `extra`) with a piece `hutt platform` in the place |
 | Wolves: stand, walk, run, leap, land, feed, sit, paw, lunge, skid; hard hat, hi-vis, blood, dust | `source/wolf.py` | `sheet OUT.png`; side and front, no three-quarter |
 | A leap, pounce or attack, and the victim's fall | `source/pounce.py`, `source/attack.py` | wolves and people; other animals: learn first |
 | Humpback whale from any view, five patterns; climbs, dives, blows | `source/whale.py` | `reel OUT.mp4 --small` |

@@ -1,0 +1,274 @@
+{
+ "film": "auld-lang-syne-handover",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-31",
+   "chat": "3cbff014",
+   "stage": "auto",
+   "round": null,
+   "notes": 6,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.37,
+   "src": "estimate",
+   "sid": "session_01J1JB7WyADyjwBNcf6zC67y",
+   "effort": "xhigh",
+   "steps": 16,
+   "hist_k": 117,
+   "kinds": {
+    "tool search": 17.8,
+    "tool lookups": 0.2,
+    "reading notes": 6.1,
+    "reading chat records": 9.3,
+    "app tools (chats, files sent)": 14.2,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "Claude's words (thinking and writing)": 34.6,
+    "start-up reading": 16.9,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 13,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 27
+   },
+   "split": {
+    "usd": 1.3401,
+    "total": 1.3401,
+    "floor_k": 34,
+    "blocks": {
+     "new writes": 49.4,
+     "Claude's words": 23.0,
+     "start-up floor": 16.3,
+     "carried history": 11.2
+    },
+    "origins": {
+     "Claude's words": 33.4,
+     "result: tool search": 25.8,
+     "result: other": 23.9,
+     "start-up floor": 16.3,
+     "messages and reminders": 0.5
+    },
+    "named": {
+     "reading notes": 23.6,
+     "start-up reading (rules, tools, first files)": 16.3,
+     "helper and chat prompts": 15.3,
+     "reading chat records": 12.2,
+     "commands": 8.6,
+     "thinking": 5.7,
+     "small shell commands (listing, moving, copying)": 4.9,
+     "start-up and handover tools": 3.1,
+     "writing notes": 2.9,
+     "app tools (chats, files sent)": 2.7,
+     "reading kit code": 2.0,
+     "running checks and tools": 1.0,
+     "messages to Sam": 0.9,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "tool lookups": 0.2,
+     "the app's notices and reminders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 34,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/auld-lang-syne-parts.md",
+      4.3,
+      0.0449
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      2.7,
+      0.0279
+     ],
+     [
+      "notes/auld-lang-syne-blessed.md",
+      2.5,
+      0.0256
+     ],
+     [
+      ".claude/hooks/chainguard.py",
+      2.5,
+      0.0247
+     ],
+     [
+      "notes/auld-lang-syne.md",
+      2.0,
+      0.0211
+     ],
+     [
+      "notes/auld-lang-syne-handover.md",
+      1.4,
+      0.0148
+     ],
+     [
+      "source/auld_lang_syne.py",
+      1.5,
+      0.014
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.6,
+      0.0061
+     ],
+     [
+      ".claude/settings.json",
+      0.6,
+      0.0061
+     ]
+    ],
+    "base_pct": 7.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 5,
+     "film notes": 3,
+     "shared:fireworks.py": 3,
+     "shared:chainguard.py": 1,
+     "shared:auld_lang_syne.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "date && git status --short | head && git branch -a | head -20 && git fetch origi",
+      "",
+      792
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-handover.md",
+      "wc -c notes/auld-lang-syne-handover.md && cat notes/auld-lang-syne-handover.md; ",
+      "",
+      5575
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git commit -q --allow-empty-message --dry-run >/dev/null 2>&1; git log --since=\"",
+      "",
+      6442
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne.md",
+      "cat notes/auld-lang-syne.md; git fetch origin 'refs/heads/claude/auld-*:refs/rem",
+      "",
+      8102
+     ],
+     [
+      7,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-blessed.md notes/auld-lang-syne- notes/auld-lang-syne-pics ",
+      "cat notes/auld-lang-syne-blessed.md; for p in binface trump kyiv boats hutt prot",
+      "",
+      10039
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md .claude/settings.json",
+      "cat notes/auld-lang-syne-beats.md; git merge --no-edit origin/claude/auld-binfac",
+      "",
+      4801
+     ],
+     [
+      11,
+      "other",
+      "shared:chainguard.py",
+      "notes/ledger/auld-lang-syne-parts.md .claude/hooks/chainguard.py source/ledger.p",
+      "<<<<<<<",
+      "",
+      9872
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/auld-lang-syne-",
+      "for p in binface kyiv boats; do echo \"=== $p\"; head -c 2600 notes/auld-lang-syne",
+      "",
+      7090
+     ],
+     [
+      13,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne- source/fireworks.py source/blocks_auld* source/places_auld",
+      "for p in hutt protest musk; do echo \"=== $p\"; head -c 3300 notes/auld-lang-syne-",
+      "",
+      9291
+     ],
+     [
+      23,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-handover.md source/fireworks.py source/auld_lang_syne.py",
+      "python3 - <<'E' p='notes/auld-lang-syne-handover.md' s=open(p).read() add=''' ##",
+      "",
+      3052
+     ],
+     [
+      25,
+      "other",
+      "shared:auld_lang_syne.py",
+      "source/auld_lang_syne.py",
+      "mkdir -p out && time python3 source/auld_lang_syne.py join out/auld-join-test.mp",
+      "",
+      2962
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "fireworks.py|animations/parts|auld-lang-syne-pics/.*group",
+      "",
+      498
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "notes/ledger/meter.tsv source/*.py .claude/hooks/*.py",
+      "five_hour\\|5-hour\\|five hour",
+      "",
+      1942
+     ]
+    ]
+   },
+   "notes_auto": 6,
+   "repeats_maybe": [
+    "Read CLAUDE.md, then notes/auld-lang-syne-handover.md. That page is the whole handover: ev",
+    "Save on usage: draw people front on only, unless the scene needs another view.",
+    "Show me each scene's picture as it's finished. Then join the scenes to the song and send m"
+   ]
+  }
+ ],
+ "checks": {}
+}

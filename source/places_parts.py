@@ -538,5 +538,6 @@ import places_suburb   # noqa: E402,F401  (registers an American suburb's houses
 import places_auld_boats  # noqa: E402,F401  (registers a shingle beach at dusk with the dinghy pulled up on it; Auld Lang Syne, 31 Dec)
 import places_auld_musk  # noqa: E402,F401  (registers a hall of computers: racks, cable trays, a hologram's projector; Auld Lang Syne, 31 Dec)
 import places_auld_protest  # noqa: E402,F401  (registers Trafalgar Square: the Gallery, the column's foot, a lion; Auld Lang Syne, 31 Dec)
-import places_auld_binface  # noqa: E402,F401  (registers an English village on New Year's Eve: its night sky, moving fireworks, church, cottages and green; Auld Lang Syne, 31 Dec)
+import fireworks  # noqa: E402,F401  (registers fireworks over any place, moving, from a seed; Auld Lang Syne, 31 Dec: how to use it at its top)
+import places_auld_binface  # noqa: E402,F401  (registers an English village on New Year's Eve: its night sky, church, cottages and green; Auld Lang Syne, 31 Dec)
 import places_auld_moscow   # noqa: E402,F401  (registers a stone balcony over Red Square on a winter night: St Basil's, clock tower, arcade, snow; Auld Lang Syne, 31 Dec)
