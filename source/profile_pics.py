@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MAP  profile_pics: the CranbriJoos profile pictures (Sam, 27 Dec: "new profile pictures across all socials. Workshop five options inspired by our films").
-Five faces from the films, each redrawn flat in today's house style on a square page, made to be cut to a circle and read at the size of a thumbnail.
+Faces from the films, each redrawn flat in today's house style on a square page, made to be cut to a circle and read at the size of a thumbnail.
 
   python3 source/profile_pics.py draw OUT_DIR [NAME ...]    the squares, 1080 x 1080, with the paper look
   python3 source/profile_pics.py line OUT.jpg [DIR]         all of them as circles, large and at the size a phone shows them
@@ -165,74 +165,6 @@ def carton(S, c, w=236., turn=0.):
     return at([(.16, -.66)])[0]
 
 
-# ------------------------------------------------------------------------------------------------ 1 the beaver (Dam)
-FUR, FUR2, MUZZLE = (134, 86, 52), (104, 64, 40), (186, 138, 94)
-
-
-def flame(x, y, h, w, sway, k=1.):
-    """One tongue of fire: fat low down, a bend in it, a sharp tip. k: the same tongue smaller, inside it."""
-    h, w, y = h * k, w * k, y - 6 * (1 - k)
-    t = np.linspace(0, 1, 26)
-    mid = x + sway * k * (t ** 2 * 1.5 - .5 * np.sin(t * np.pi))
-    half = w / 2 * np.interp(t, [0, .12, .3, .55, .8, 1], [.62, .92, 1., .66, .26, 0])
-    up = y - h * t
-    return np.vstack([np.stack([mid - half, up], 1), np.stack([mid + half, up], 1)[::-1]])
-
-
-FIRE = [(88, 980, 450, 150, -34), (152, 880, 560, 160, 30), (222, 760, 600, 170, -30), (306, 350, 262, 140, 26), (408, 290, 232, 140, -24), (512, 280, 246, 140, 26),
-        (614, 292, 236, 140, -22), (712, 360, 280, 140, 28), (796, 760, 606, 170, -28), (864, 880, 545, 160, 32), (930, 980, 440, 150, -30)]
-
-
-def fire(S):
-    for k, col in ((1., (112, 166, 224)), (.6, (236, 242, 244))):
-        m = S.mask()
-        for f in FIRE:
-            S.poly(q(flame(*f, k)), m)
-        S.shape(m, col)
-
-
-def beaver():
-    S = page((40, 44, 60))
-    bare, cx = S.im.copy(), 506
-    fire(S)
-    put(S, both([(0, 640), (230, 650), (350, 730), (430, 860), (470, 1010), (480, 1200)], cx), FUR)
-    for s in (-1, 1):
-        dot(S, (cx + s * 268, 250), 60, FUR)
-        dot(S, (cx + s * 272, 252), 31, FUR2)
-    put(S, both([(0, 168), (112, 176), (208, 214), (272, 288), (304, 384), (326, 484), (320, 590), (262, 676), (150, 726), (0, 740)], cx, .015), FUR)
-    for s in (-1, 1):                                            # pencil in the fur
-        for x, y, l in ((40, 206, 44), (96, 226, 40), (-10, 232, 38), (160, 262, 44), (214, 330, 40), (258, 430, 42), (276, 520, 40), (250, 610, 38), (60, 262, 34)):
-            pen(S, [(cx + s * x, y), (cx + s * (x + 9), y + l)], .55, FUR2)
-    put(S, both([(0, 512), (92, 494), (168, 540), (186, 612), (138, 676), (54, 694), (0, 684)], cx), MUZZLE)
-    for s in (-1, 1):
-        e = (cx + s * 158, 392)
-        m = S.disc(q(e), 50 / N)
-        S.shape(m, FUR2)
-        low = S.poly(q([(e[0] - 90, e[1] - 4), (e[0] + 90, e[1] - 4), (e[0] + 90, e[1] + 90), (e[0] - 90, e[1] + 90)]))
-        S.shape(m & low, (244, 238, 222))
-        dot(S, (e[0], e[1] + 8), 22, (22, 18, 20), 0, clip=low)
-        pen(S, [(e[0] - 50, e[1] - 4), (e[0] + 50, e[1] - 4)], 1.5, curve=False)
-        for a, b in (((130, 590), (316, 556)), ((136, 616), (322, 616)), ((128, 642), (306, 676))):
-            pen(S, [(cx + s * a[0], a[1]), (cx + s * b[0], b[1])], .7)
-    put(S, both([(0, 470), (56, 462), (92, 486), (88, 528), (44, 566), (0, 574)], cx), (38, 32, 34))
-    pen(S, [(cx, 574), (cx, 640)])
-    for s in (-1, 1):
-        put(S, [(cx + min(0, s * 42), 640), (cx + max(0, s * 42), 640), (cx + max(0, s * 40), 726), (cx + min(0, s * 40), 728)], (236, 138, 44), curve=False)
-    pen(S, [(cx - 96, 636), (cx - 50, 642), (cx, 640), (cx + 50, 642), (cx + 96, 636)], 1.2)
-    hole(S, (cx + 84, 641), 18, 13)
-    rough(S, bare)
-    c = (706, 868)
-    i = carton(S, c, 246, 4)
-    straw(S, [i + [0, 3], (694, 600), (cx + 86, 641)])
-    bare = S.im.copy()
-    for x, y in ((564, 934), (852, 900)):
-        dot(S, (x, y), 50, (58, 44, 40))
-        for k in (-20, 2, 24):
-            pen(S, [(x + (14 if x < 700 else -14), y + k - 4), (x + (38 if x < 700 else -38), y + k)], .9, (206, 190, 170))
-    rough(S, bare)
-    return S
-
-
 # ------------------------------------------------------------------------------------------------ 2 the pigeon (The Park)
 def pigeon():
     S = page(CRAN)
@@ -357,12 +289,12 @@ def lord():
     return S
 
 
-PICS = dict(beaver=beaver, pigeon=pigeon, patriot=patriot, officer=officer, lord=lord)
+PICS = dict(pigeon=pigeon, patriot=patriot, officer=officer, lord=lord)
 
 
 def save(a):
     name, d = a
-    out = os.path.join(d, f'{list(PICS).index(name) + 1}-{name}.jpg')
+    out = os.path.join(d, f'{list(PICS).index(name) + 2}-{name}.jpg')
     house_look.for_sam(Image.fromarray(PICS[name]().done())).save(out, quality=93, subsampling=0)      # under 2 MB: X takes no more
     return out
 
@@ -372,12 +304,12 @@ def line(out, d):
     f = ImageFont.truetype(FONT, 44)
     W = Image.new('RGB', (480 * len(PICS) + 40, 800), (255, 255, 255))
     for i, n in enumerate(PICS):
-        im = Image.open(os.path.join(d, f'{i + 1}-{n}.jpg')).convert('RGB')
+        im = Image.open(os.path.join(d, f'{i + 2}-{n}.jpg')).convert('RGB')
         for r, x, y in ((440, 40, 90), (150, 110, 590), (72, 320, 629)):
             m = Image.new('L', (r * 4, r * 4))
             ImageDraw.Draw(m).ellipse((0, 0, r * 4 - 1, r * 4 - 1), fill=255)
             W.paste(im.resize((r, r), Image.LANCZOS), (i * 480 + x, y), m.resize((r, r), Image.LANCZOS))
-        ImageDraw.Draw(W).text((i * 480 + 248, 22), str(i + 1), font=f, fill=(20, 20, 20))
+        ImageDraw.Draw(W).text((i * 480 + 248, 22), str(i + 2), font=f, fill=(20, 20, 20))
     W.save(out, quality=93)
     return out
 
