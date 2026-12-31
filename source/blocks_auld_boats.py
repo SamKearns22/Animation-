@@ -167,7 +167,7 @@ def leaps(F, G):
                 return None
             if t < b:
                 u = float(np.clip((t - a) / (b - a), 0., 1.))
-                return dx * (1 - u), 0., 4.2 * (1 - (.35 * u + .65 * u * u))
+                return dx * (1 - u), 0., 5.6 * (1 - (.35 * u + .65 * u * u))
             v = (t - b) / .42
             return (0., 0., -.17 * np.sin(np.pi * min(1., v) ** .7)) if v < 1 else None
         return None
