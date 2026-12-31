@@ -77,7 +77,7 @@ def lines(end):
     L = []
     for a, b, w in songs.Song(SONG, FROM).words:
         if FROM - .02 <= a < FROM + end:
-            if w[0].isupper() or not L:
+            if w[0].isupper() or not L or L[-1][2][-1][1] == 'forgot,':
                 L.append([a - FROM, 0., []])
             L[-1][2].append((a - FROM, w))
             L[-1][1] = b - FROM + .25
