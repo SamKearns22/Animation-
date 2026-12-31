@@ -1,0 +1,972 @@
+{
+ "film": "auld-lang-syne-blessed",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-31",
+   "chat": "34a32cc5",
+   "stage": "auto",
+   "round": null,
+   "notes": 8,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.28,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZGkSc82QXDfepgLv2",
+   "effort": "xhigh",
+   "steps": 85,
+   "hist_k": 133,
+   "kinds": {
+    "tool search": 31.7,
+    "whole-file .py read": 0.6,
+    "page.py": 0.2,
+    "renders": 5.7,
+    "pictures": 9.1,
+    "reading kit code": 0.2,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "app tools (chats, files sent)": 0.2,
+    "reading notes": 0.3,
+    "Claude's words (thinking and writing)": 36.4,
+    "start-up reading": 14.0,
+    "messages and reminders": 1.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 81,
+    "whole-file .py read": 2,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 16,
+    "pictures": 30,
+    "other": 12
+   },
+   "split": {
+    "usd": 8.3514,
+    "total": 8.3514,
+    "floor_k": 34,
+    "blocks": {
+     "new writes": 39.9,
+     "carried history": 26.2,
+     "Claude's words": 20.9,
+     "start-up floor": 13.0
+    },
+    "origins": {
+     "result: tool search": 34.6,
+     "Claude's words": 33.8,
+     "start-up floor": 13.0,
+     "result: pictures": 12.9,
+     "result: renders": 3.2,
+     "messages and reminders": 0.9,
+     "result: whole-file .py read": 0.9,
+     "result: other": 0.4,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "reading kit code": 20.1,
+     "writing code": 14.5,
+     "start-up reading (rules, tools, first files)": 13.0,
+     "looking at pictures": 12.9,
+     "thinking": 10.1,
+     "reading notes": 8.9,
+     "commands": 7.3,
+     "renders": 5.2,
+     "running checks and tools": 2.7,
+     "reading guides": 1.6,
+     "writing notes": 1.3,
+     "the app's notices and reminders": 0.7,
+     "messages to Sam": 0.6,
+     "start-up and handover tools": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 34,
+    "work_step": 13,
+    "work_pct": 0.37,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      5.8,
+      0.0972
+     ],
+     [
+      "source/blocks_people.py",
+      3.5,
+      0.0553
+     ],
+     [
+      "source/blocks_beard.py",
+      2.5,
+      0.0395
+     ],
+     [
+      "source/blocks_auld_protest.py",
+      2.1,
+      0.0359
+     ],
+     [
+      "guides/satire.md",
+      1.8,
+      0.0314
+     ],
+     [
+      "/tmp/w/b.jpg",
+      1.6,
+      0.0269
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0262
+     ],
+     [
+      "/tmp/claude-limits/sheet2.jpg",
+      1.6,
+      0.0253
+     ],
+     [
+      "/tmp/w/g3.jpg",
+      1.6,
+      0.025
+     ],
+     [
+      "source/blocks_folk.py",
+      1.3,
+      0.021
+     ],
+     [
+      "notes/auld-lang-syne-blessed.md",
+      1.1,
+      0.0199
+     ],
+     [
+      "notes/auld-lang-syne-parts.md",
+      1.1,
+      0.0199
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      1.1,
+      0.0199
+     ],
+     [
+      "source/castsheet.py",
+      0.7,
+      0.0106
+     ],
+     [
+      "story/auld_protest-people.txt",
+      0.5,
+      0.009
+     ],
+     [
+      "story/auld_protest-places.txt",
+      0.5,
+      0.009
+     ],
+     [
+      "story/auld_protest-plan.txt",
+      0.5,
+      0.009
+     ],
+     [
+      "source/auld_protest.py",
+      0.5,
+      0.009
+     ],
+     [
+      "notes/blocks-faces.md",
+      0.3,
+      0.005
+     ],
+     [
+      "/tmp/w/blessed.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/w/fs.jpg",
+      0.1,
+      0.0021
+     ]
+    ],
+    "base_pct": 7.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 14,
+     "guides": 2,
+     "shared:film_plan.py": 9,
+     "shared:blocks_auld_protest.py": 3,
+     "other": 17,
+     "shared:blocks_face.py": 4,
+     "shared:blocks_beard.py": 2,
+     "shared:blocks_people.py": 1,
+     "shared:limits.py": 1,
+     "shared:blocks_folk.py": 1,
+     "shared:blocks_flat.py": 3,
+     "shared:blocks_poses.py": 3,
+     "shared:blocks_auld_binface.py": 1,
+     "shared:places.py": 2,
+     "shared:blocks_auld_blessed.py": 7,
+     "shared:places_parts.py": 1,
+     "shared:places_boxroom.py": 1,
+     "shared:propsheet.py": 1,
+     "shared:places_auld_blessed.py": 1,
+     "shared:places_rooms.py": 4,
+     "shared:actingset.py": 1,
+     "shared:auld_blessed.py": 1,
+     "shared:film_engine.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-blessed.md",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      4471
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "",
+      "git diff --stat HEAD@{1} HEAD -- CLAUDE.md 2>/dev/null | tail -2; ls; ls guides ",
+      "",
+      1720
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne-scenes.md",
+      "`blessed`\\|| blessed",
+      "",
+      9043
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/satire.md notes/blocks-faces.md",
+      "sed -n '/^## The look/,/^## /p' guides/satire.md; wc notes/blocks-faces.md",
+      "",
+      7130
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/blocks-faces.md",
+      "^## ",
+      "",
+      1129
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "source/*auld* story/*auld* notes/*auld* notes/auld-lang-syne-pics",
+      "ls -la source/*auld* story/*auld* notes/*auld* notes/auld-lang-syne-pics referen",
+      "",
+      4869
+     ],
+     [
+      6,
+      "other",
+      "shared:film_plan.py",
+      "source/blocks*.py source/film_plan.py source/film_engine.py source/practice.py s",
+      "wc -l source/blocks*.py source/film_plan.py source/film_engine.py source/practic",
+      "",
+      3806
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "story/blessed-people.txt story/blessed-places.txt",
+      "^b",
+      "",
+      7678
+     ],
+     [
+      9,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py",
+      "sed -n 1,130p source/blocks_auld_protest.py # all",
+      "",
+      8349
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/w && cd /home/user/Animation- && ls references/traitors | head -40",
+      "",
+      988
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics",
+      "ffmpeg -v error -i animations/blessed.mp4 -vf \"fps=1/6,scale=300:-1,tile=8x3\" -f",
+      "",
+      6165
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 60,330p source/blocks_face.py # all",
+      "",
+      15524
+     ],
+     [
+      18,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "beard",
+      "",
+      4501
+     ],
+     [
+      19,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py source/blocks_people.py",
+      "def house\\|def profile\\|def skull\\|def both\\|def suit\\|^def ",
+      "",
+      7922
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/*.py",
+      "topbun",
+      "",
+      8467
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "for p in b01-front-courthousenews b03-front-bbc b07-sunglasses-front-guardian w0",
+      "",
+      4000
+     ],
+     [
+      22,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "/tmp/w/g2.jpg",
+      "",
+      10879
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/blocks_people.py source/*sheet*.py source/blocks_be",
+      "cd /home/user/Animation- && sed -n 15,60p source/blocks_folk.py; sed -n '/^if __",
+      "",
+      7944
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/blocks_people.py story/auld_blessed* source/film_p",
+      "shades=\\[.\\{0,700\\}",
+      "",
+      4348
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py",
+      "sed -n 130,420p source/blocks_auld_protest.py # all",
+      "",
+      13030
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_*.py source/blocks*.py",
+      "robe",
+      "",
+      16852
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py source/blocks_skirts.py source/blocks_dd_b.py guid",
+      "^class On",
+      "",
+      17715
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms.py",
+      "def dress_as",
+      "",
+      12728
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_auld_* source/blocks_poses.py source/blocks_auld_*.py source/block",
+      "^STATES\\|^def \\|^    def ",
+      "",
+      8630
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_auld_binface.py",
+      "source/blocks_auld_binface.py source/blocks_auld_moscow.py source/film_plan.py",
+      "circle\\|sway\\|hands",
+      "",
+      16951
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py",
+      "sed -n 123,170p source/blocks_poses.py; sed -n 330,420p source/blocks_poses.py; ",
+      "",
+      19191
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "def draw",
+      "",
+      21485
+     ],
+     [
+      47,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "only=\\|P.draw\\|def state\\|def paint\\|def extra\\|extra(\\|on_who\\|\\['put'\\]\\|'put'",
+      "",
+      4614
+     ],
+     [
+      48,
+      "other",
+      "shared:places.py",
+      "story/blessed-places.txt story/patriots5-places.txt source/places.py",
+      "place: cell",
+      "",
+      9573
+     ],
+     [
+      49,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1479,1522p source/film_plan.py | cut -c1-900; sed -n 1569,1682p source/fi",
+      "",
+      16769
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "source/blocks_auld_blessed.py source/blocks_skirts.py",
+      "python3 - <<'E' f='source/blocks_auld_blessed.py'; s=open(f).read() s=s.replace(",
+      "",
+      2977
+     ],
+     [
+      54,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "source/blocks_auld_blessed.py story/auld_blessed-people.txt source/blocks_auld_*",
+      "through\\|linked\\|round.*shoulder",
+      "",
+      1328
+     ],
+     [
+      55,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_speech.py",
+      "sed -n 1019,1204p source/film_plan.py | cut -c1-420; sed -n 1217,1264p source/fi",
+      "",
+      19921
+     ],
+     [
+      56,
+      "other",
+      "shared:film_plan.py",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md notes/auld-lang-syn",
+      "^[+-]",
+      "",
+      23220
+     ],
+     [
+      57,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/songs.py story/song-proof-plan.txt source/blocks_f",
+      "name == 'point'\\|name == 'put'\\|name == 'fold_over'\\|name in ('fold\\|name == 'wa",
+      "",
+      12333
+     ],
+     [
+      58,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/auld_hutt.py source/rustic.py source/blocks_poses.py ",
+      "ch == 'arms'",
+      "",
+      8783
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "source/blocks_auld_blessed.py source/auld_blessed.py story/auld_blessed-places.t",
+      ":\n        return _STATE(G, sd, ",
+      "",
+      2310
+     ],
+     [
+      62,
+      "other",
+      "shared:places.py",
+      "source/places*.py source/places.py source/film_plan.py source/patriots5*.py stor",
+      "def night\\|def grated_window\\|def moonbeam",
+      "",
+      10039
+     ],
+     [
+      65,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places.py source/places_auld_hutt.py source/places",
+      "hutt\\|binface",
+      "",
+      11063
+     ],
+     [
+      67,
+      "other",
+      "shared:places_boxroom.py",
+      "source/places_boxroom.py source/places_parts.py source/places.py",
+      "^from\\|^import",
+      "",
+      5000
+     ],
+     [
+      68,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "source/blocks_auld_blessed.py source/houseline.py",
+      "            E = Sh + (ax * o * .20 - up) / math.hypot(.20, 1) * lu * .92\n       ",
+      "",
+      788
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "tail -6 /tmp/w/st/0.6.log | cut -c1-500",
+      "",
+      613
+     ],
+     [
+      72,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "light\\|night",
+      "",
+      2471
+     ],
+     [
+      73,
+      "other",
+      "guides",
+      "notes/*.md guides/*.md notes/archive",
+      "moon\\|grated",
+      "",
+      1973
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "cell\\|window\\|light\\|moon",
+      "",
+      79
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "/home/user/Animation-/source/*.py",
+      "commons.wikimedia\\|openverse\\|User-Agent",
+      "",
+      764
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      " --data-urlencode ",
+      "",
+      65
+     ],
+     [
+      80,
+      "other",
+      "shared:places_auld_blessed.py",
+      "source/places_auld_blessed.py source/places_parts.py /home/user/Animation-/story",
+      ",\n    ",
+      "",
+      457
+     ],
+     [
+      82,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/places*.py story/auld_blessed-places.txt",
+      "@kind('solid'\\|@kind('cot along wall'",
+      "",
+      2647
+     ],
+     [
+      85,
+      "other",
+      "shared:places_rooms.py",
+      "source/places*.py source/places_rooms.py source/places.py",
+      "@kind('barred window'",
+      "",
+      6085
+     ],
+     [
+      88,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "story/auld_blessed-plan.txt source/blocks_auld_blessed.py source/auld_blessed.py",
+      "^camera\\|^## shot",
+      "",
+      657
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "notes/phone",
+      "git add notes/phone && git commit -qm \"Auld Lang Syne, blessed: phone-size looks",
+      "",
+      321
+     ],
+     [
+      90,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/auld-lang-syne* notes/auld-lang-syne-protest.md st",
+      "auld\\|Auld",
+      "",
+      3558
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics notes/auld-lang-syne-pics/blessed-people.jpg",
+      "cat > /tmp/w/people.py <<'E' import sys; sys.path.insert(0,'/home/user/Animation",
+      "",
+      48
+     ],
+     [
+      92,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-blessed.md notes/auld-lang-s",
+      "^[+-]",
+      "",
+      11921
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "sleep 40; grep PROGRESS /tmp/w/clip/log.txt | tail -1; tail -3 /tmp/w/clip/log.t",
+      "",
+      399
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "story/auld_blessed-plan.txt notes/auld-lang-syne-blessed.md",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      7577
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/clip && python3 /tmp/w/sheet.py proof.mp4 /tmp/w/s1.jpg 0 12 18 24 36 ",
+      "",
+      240
+     ],
+     [
+      99,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/auld_blessed-places.txt",
+      "at the cut\\|already\\|carry\\|carries\\|snap\\|from the start\\|fresh",
+      "",
+      2113
+     ],
+     [
+      102,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "story/auld_blessed-plan.txt story/auld_blessed-places.txt source/blocks_auld_ble",
+      "s plan.\nhook: Practice | y 880, tilt -7\npace: 1\nsong: auld-lang-syne | from 82.1",
+      "",
+      3242
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-protest.md guides/kit-catalogue.md",
+      "auld",
+      "",
+      3151
+     ],
+     [
+      105,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/film_plan.py source/blocks_speech.py source/blocks_",
+      "'grin\\|grin\\b\\|beaming\\|big smile\\|'smile\\|joyful",
+      "",
+      2480
+     ],
+     [
+      106,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py",
+      "joyful",
+      "",
+      3947
+     ],
+     [
+      107,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/film_plan.py",
+      "actingset\\|ACT\\.\\|FACE_WORDS",
+      "",
+      10097
+     ],
+     [
+      108,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_beard.py",
+      "looks=dict\\|looks = dict",
+      "",
+      9381
+     ],
+     [
+      111,
+      "other",
+      "shared:auld_blessed.py",
+      "notes/auld-lang-syne-pics/ source/auld_blessed.py source/data/auld_blessed-small",
+      "nopaper\\|--paper\\|def stills\\|nosub\\|--clean",
+      "",
+      456
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/auld-lang-syne-kyiv.md notes/auld-lang-syne-*.md",
+      "farage\\|zelensky\\|blocks_auld\\|auld",
+      "",
+      1938
+     ],
+     [
+      113,
+      "other",
+      "shared:blocks_auld_blessed.py",
+      "source/blocks_auld_blessed.py source/auld_blessed.py",
+      "^\\s*#",
+      "",
+      7070
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "auld_blessed.py",
+      "",
+      845
+     ],
+     [
+      117,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/film_plan.py source/paper*.py source/finish.py",
+      "def .*paper\\|paper(",
+      "",
+      172
+     ],
+     [
+      125,
+      "other",
+      "shared:places_rooms.py",
+      "story/auld_blessed-places.txt source/places_rooms.py source/data/world/--main--/",
+      "barred window",
+      "",
+      2474
+     ],
+     [
+      126,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/data/auld_blessed-small.mp4 story/auld_blessed-pla",
+      "@kind('barred window'",
+      "",
+      2928
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-pics/blessed-group.jpg notes/auld-lang-syne-blessed.md sour",
+      "cp /tmp/w/group.jpg notes/auld-lang-syne-pics/blessed-group.jpg && sed -i 's/^\\*",
+      "",
+      357
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "source/data/world/--main--/proof.mp4/report.txt",
+      "PROGRESS 50%",
+      "",
+      410
+     ],
+     [
+      131,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-blessed.md",
+      "clipping check flags",
+      "",
+      79
+     ],
+     [
+      134,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-blessed.md notes/phone notes/auld-lang-syne-pics/blessed-gr",
+      "State",
+      "",
+      3315
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "auld_blessed.py",
+      "",
+      235
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/magical-faraday-wsdawa && git log --oneline -5 FETCH_",
+      "",
+      595
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "",
+      "auld_blessed.py",
+      "",
+      491
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "source/data/world/--main--/ source/data/world/--main--/auld_blessed*/report.txt",
+      "auld_blessed.py final",
+      "",
+      1484
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "source/data/auld_blessed-small-beside-our-films.jpg source/data/auld_blessed-sma",
+      "cp source/data/auld_blessed-small-beside-our-films.jpg /tmp/w/beside.jpg && rm -",
+      "",
+      81
+     ]
+    ]
+   },
+   "notes_auto": 8,
+   "repeats_maybe": [
+    "Russell Brand, as in my film Blessed: grey prison tracksuit, topknot, grey-streaked beard.",
+    "Jesus: the familiar church-painting figure, played straight and with respect.",
+    "The two of them arm in arm, facing us, singing and swaying."
+   ]
+  }
+ ],
+ "checks": {}
+}
