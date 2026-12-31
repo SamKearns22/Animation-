@@ -31,7 +31,7 @@ extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both m
 
 _was, FOND, FOR = FROM_PLAN.frame, 4.6, .45      # noqa: F821
 LOOK = dict(trump=(24., 9.), epstein=(-24., -9.))      # each one's extra turn (+ is to the right of the picture) and tip, towards the other
-EYES = dict(trump=(.72, -.5), epstein=(-.72, .5))       # the eyes meet: his up to the taller ghost, the ghost's down to him (a bigger second number is lower)
+EYES = dict(trump=(.56, -.08), epstein=(-.58, .22))       # the eyes meet; further than this Trump's narrow eyes lose their blue in the corners
 
 
 def _fond(s, w, mk, t, plain_=False):
