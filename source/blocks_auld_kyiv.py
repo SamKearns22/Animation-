@@ -425,12 +425,13 @@ def _alone(im, cam, p, G, arms):
         new = Image.new('RGBA', im.size, (0, 0, 0, 0))
         P.draw(new, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], shadow=False)
         return np.array(new)
-    whole, arm = drawn(), FL._arm
+    whole, arm, edge = drawn(), FL._arm, FL._far_edge
     FL._arm = lambda S, G, sd, *a, **k: None if sd in arms else arm(S, G, sd, *a, **k)
+    FL._far_edge = lambda S, G, sd, was: None if sd in arms else edge(S, G, sd, was)      # (turned in, the kit asks where an arm that is not there ends)
     try:
         body = drawn()
     finally:
-        FL._arm = arm
+        FL._arm, FL._far_edge = arm, edge
     zone = np.zeros(whole.shape[:2], np.uint8)
     for sd in arms:
         cv2.polylines(zone, [np.array([np.round(cam.P(p['X'] + G[j + sd][0] / p['m'], p['Y'] - G[j + sd][1] / p['m'])) for j in ('sh', 'el', 'hand')], np.int32)], False, 255, int(.30 * cam.S(1.) / p['m']))
@@ -527,13 +528,13 @@ def _by_degrees(P):
         head = getattr(B.face_of(who if isinstance(who, dict) else P.CAST[who]), '__dict__', {}) if hasattr(P, 'CAST') else {}
         for q in (head, getattr(head.get('F'), '__dict__', {})):      # (the head keeps how far its dome comes forward, at the angle it was first asked for)
             q.pop('_dome', None)
-        arm = FL._arm
+        arm, edge = FL._arm, FL._far_edge
         if f.get('armless') and not _by_degrees.whole:
-            FL._arm = lambda *b, **c: None
+            FL._arm = FL._far_edge = lambda *b, **c: None
         try:
             return at(f, lambda: draw(img, cam, who, f, *a, **k))
         finally:
-            FL._arm = arm
+            FL._arm, FL._far_edge = arm, edge
     P.draw, P.laid = draw_, lambda who, f, *a, **k: at(f, lambda: laid(who, f, *a, **k))
 
 
