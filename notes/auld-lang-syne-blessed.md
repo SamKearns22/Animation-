@@ -1,6 +1,6 @@
 # Auld Lang Syne: Russell Brand and Jesus in the cell (31 Dec; on Sam's OTHER account)
 
-**State:** NOT STARTED. Its chat on the first account never ran (too many at once) and is closed. Sam, 31 Dec: "Anything not currently running give to me in a handover note that I can give to my other account". The chats on the first account cannot be messaged from the other one: they see this job only through the main line.
+**State:** DONE (31 Dec). Drawn and looked at: Russell Brand, Jesus Christ, their finger guns, arm in arm, the cell at night. The scene as a finished small clip, exactly 68 drawings: `animations/parts/auld-blessed.mp4`. The picture: `notes/auld-lang-syne-pics/blessed-group.jpg`.
 
 **The film:** a New Year's satire for TikTok, to go out for New Year, so time is short. People from Sam's earlier films sing Auld Lang Syne, one scene each, to `music/auld-lang-syne-vocals.mp3`. Another chat does the running order, the timing and the joining; this job is one scene's people, place and pose.
 
@@ -26,4 +26,14 @@
 Your scene as a finished shot from your own files: exactly 68 frames; its place in the song and its line are in the table "Make your own scene" at the foot of `notes/auld-lang-syne-scenes.md` (row `blessed`). What happens: finger guns, both ways, big smiles; then arm in arm, singing (shot 8 in `notes/auld-lang-syne-beats.md`). Small clip only, pushed as `animations/parts/auld-blessed.mp4`; no full-size render until Sam has said yes to the joined film. The shared singing tools are explained in the same scenes page.
 
 ## For the film
-(to fill in: the lines to copy, what it can and can't do, seconds a drawing)
+**The clip:** `animations/parts/auld-blessed.mp4`, 540 x 960, 5.6667 s, no stamp. It starts at 53.8333 s of the film (82.1733 s of the track) and carries that stretch of the song, for checking; lay the whole track over the joined film as planned.
+**Full size, only after Sam's yes to the joined film:** `python3 source/auld_blessed.py final animations/parts/auld-blessed-full.mp4 --nostamp`, in the background, its log watched.
+**To put them in another plan:** copy the two shots from `story/auld_blessed-plan.txt`, the people from `story/auld_blessed-people.txt`, the place `cell` from `story/auld_blessed-places.txt`; the film's own `extra(t)` must call `blocks_auld_blessed.extra(FROM_PLAN, t, 'brand', 'jesus')`, as `source/auld_blessed.py` does (without it Brand's hand does not come through Jesus's elbow).
+- Finger guns: `brand arms: gunsright | firedright by 0.75 fast | gunsright by 1.0` (the one on the left of the picture), `gunsleft` / `firedleft` for the other. Face `beam` is a big open grin, on these two heads only.
+- Arm in arm: `brand arms: L through, R hang` and `jesus arms: R linked, L hang`, .52 m from middle to middle, both `sways: some`.
+- The shot after the finger guns needs `join: later`, or their arms start it still doing finger guns.
+**It can't:** arm in arm works only standing, facing us, for two people of about these sizes, the one on the left of the picture putting his arm through; finger guns only from the front (turned in up to 14 degrees); closer than 1 m apart the finger guns overlap.
+**On screen:** the small clip carries no words on it (stills do); the words go on with the joined film.
+**Speed:** about 1.4 s a drawing small, 15 to 25 s for a full-size still.
+**The clipping check flags the arm in arm** (Brand's forearm and hand "into jesus's body" by 8 to 9 cm, the whole second shot). Looked at, frame by frame: the drawing shows his hand resting on Jesus's forearm, nothing goes through anything. The check works out where the arm is in depth, and the pose has no depth of its own for a hand laid over by `extra`. Expect the same line again at full size.
+**Not checked:** the blind name test on Brand's head (his likeness was judged by eye beside his photos only); real sizes of the window and the bed (the tool has none to compare with).
