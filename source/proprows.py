@@ -65,7 +65,7 @@ def held(F):
     def add(key, name, kind, size):
         out.setdefault(key, dict(key=key, name=name, kind=kind, size=size, set=False))
     fall = [m.group(1) for w in F.cast for k in F.moves[w] if k['kind'] == 'does' for m in re.finditer(r'drops (\w+)', k['what'])]
-    for kind in dict.fromkeys([v['kind'] for w in F.cast for k in F.K[w]['holds'] for v in k['held'].values()] + fall + [q for w in F.cast for k in F.K[w]['plays'] for q in {'aeroplane': ['toymissile'], 'toys big': ['toymissile', 'toyjet'], 'medal': ['medal']}.get(k['what'], ())]):
+    for kind in dict.fromkeys([v['kind'] for w in F.cast for k in F.K[w]['holds'] for v in k['held'].values()] + fall + [q for w in F.cast for k in F.K[w]['plays'] for q in {'aeroplane': ['toymissile'], 'toys big': ['toymissile', 'toyjet'], 'toys near': ['toymissile', 'toyjet'], 'medal': ['medal']}.get(k['what'], ())]):
         if kind in P.FL.HELD:
             fn = P.FL.HELD[kind]
             add(f'{fn.__module__}.{fn.__name__}', f'the {kind} held', PH.REAL.get(kind, kind), PH.held_true(F, kind))

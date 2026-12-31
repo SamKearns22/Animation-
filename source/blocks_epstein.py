@@ -30,7 +30,9 @@ B.CAST['epstein'] = dict(dict(style='none', hair=(158, 150, 142), brow=(62, 46, 
 BACK = ((-.33, .44, .095, 3), (-.22, .70, .110, 8), (-.08, .86, .120, 1), (.09, .78, .115, 12), (.22, .64, .105, 5), (.33, .40, .090, 10))
 FRONT = ((-.28, .32, .095, 6), (-.15, .47, .105, 11), (.01, .38, .110, 2), (.15, .50, .105, 9), (.28, .30, .090, 14))
 #       the joint it sits on, aside, up (m), how tall, how wide, which tongue
-ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .105, .032, 7), ('hipR', -.030, .170, .110, .032, 13))
+ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .105, .032, 7), ('hipR', -.030, .170, .110, .032, 13), ('shR', .030, .000, .115, .034, 10))
+#       the fire at his back: it stands behind his shoulders and shows on both sides of his neck and head, so he burns in a close view too, where his legs are out of it (Sam, 31 Dec: "Close up on the shot")
+AT_BACK = (('shR', -.075, -.06, .250, .062, 6), ('shR', -.005, -.05, .330, .070, 1), ('shR', .070, -.03, .270, .060, 11), ('shL', .080, -.06, .240, .060, 14), ('shL', .010, -.05, .350, .072, 8), ('shL', -.065, -.03, .260, .060, 3))
 
 
 def tongue(S, foot, high, wide, n, t, ink=1.):
@@ -60,7 +62,11 @@ def behind(S, G):
     G['s'] = dict(G['s'], skin=NECK)
     if _trial(S):
         return
-    _row(S, G, BACK, G['J']['F'].get('t', 0.))
+    t, k = G['J']['F'].get('t', 0.), G['k']
+    _row(S, G, BACK, t)
+    for j, a, b, high, wide, n in AT_BACK:
+        if j in G:
+            tongue(S, np.asarray(G[j], float) + np.array([a, b]) * k, high * k, wide * k, n, t, .9)
     G['bare'] = S.im.copy()
 
 
