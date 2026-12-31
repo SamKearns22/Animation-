@@ -5,7 +5,7 @@ hook: Practice | y 880, tilt -7
 pace: 1
 song: auld-lang-syne | from 75.82, fade 0.4
 
-line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.36, sung
+line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.30, sung, off
 
 ## shot one (all of them): to 6.36
 view: palace

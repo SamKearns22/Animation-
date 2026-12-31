@@ -1,0 +1,53 @@
+# Auld Lang Syne, the "musk" group: a test sheet for the people and their place, never a film (no shots or jokes here: the main chat writes those). It proves that all three stand, sing together, cross their arms,
+# hold hands in a row and turn.
+
+line 1 musk: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
+line 2 huang: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
+line 3 hologram: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
+line 4 musk: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
+line 5 huang: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
+line 6 hologram: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
+effects: under the voices
+
+## shot wide (all three, singing): to 2.6
+view: hall
+people: huang, musk, hologram
+huang: at -0.64 3.4, faces us
+musk: at 0 3.4, faces us
+hologram: at 0.55 3.4, up .07, faces us
+musk looks: us
+huang looks: us
+hologram looks: up right
+musk face: calm
+huang nods: at 1.2
+huang face: hopeful slight
+hologram face: longing
+
+## shot hands (the same, hand in hand): to 5.1
+view: hall
+people: huang, musk, hologram
+huang hand L: in musk's R by 3.2
+hologram hand R: in musk's L by 3.2
+hologram looks: at musk
+hologram face: polite
+
+## shot close (the same three close): to 7.6
+join: later
+view: hall_waist
+people: huang, musk, hologram
+huang: at -0.41 3.7, faces us
+musk: at 0 3.4, faces us
+hologram: at 0.42 3.7, up .07, faces us
+musk arms: folded
+huang looks: us
+musk looks: us
+hologram looks: up right
+hologram face: longing
+
+## shot turned (Huang and Musk side on, the hologram between them and us): to end +.5
+join: later
+view: hall
+people: huang, musk, hologram
+huang: at -0.64 3.4, faces right
+musk: at 0 3.4, faces right, turned in
+hologram: at 0.55 3.4, up .07, faces left

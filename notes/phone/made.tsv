@@ -766,6 +766,12 @@ auld_boats	place	boat-near	9067fe690bcd	2026-12-31	notes/phone/auld_boats/place-
 auld_boats	place	atsea	1ab515ff054a	2026-12-31	notes/phone/auld_boats/place-atsea.png
 auld_boats	place	gang-near	0afe563959a0	2026-12-31	notes/phone/auld_boats/place-gang-near.png
 auld_boats	place	boat-near	9b5d15ab6637	2026-12-31	notes/phone/auld_boats/place-boat-near.png
+auld_musk	place	hall	c78870f9dd65	2026-12-31	notes/phone/auld_musk/place-hall.png
+auld_musk	place	hall_waist	45eb6d8acedc	2026-12-31	notes/phone/auld_musk/place-hall_waist.png
+auld_musk	place	hall	6ca6b660655f	2026-12-31	notes/phone/auld_musk/place-hall.png
+auld_musk	place	hall_waist	e308f904c9fa	2026-12-31	notes/phone/auld_musk/place-hall_waist.png
+auld_musk	place	hall	3edc1e8bb168	2026-12-31	notes/phone/auld_musk/place-hall.png
+auld_musk	place	hall_waist	d79402b1fcf9	2026-12-31	notes/phone/auld_musk/place-hall_waist.png
 auld_trump	place	oval wide	52a0c05e7db2	2026-12-31	notes/phone/auld_trump/place-oval-wide.png
 auld_trump	place	oval waist	142642d88fb3	2026-12-31	notes/phone/auld_trump/place-oval-waist.png
 auld_trump	place	oval wide	d49cec073e51	2026-12-31	notes/phone/auld_trump/place-oval-wide.png
@@ -787,5 +793,7 @@ auld_protest	place	square	265c377211ee	2026-12-31	notes/phone/auld_protest/place
 auld_protest	place	square waist	6e3241f4a218	2026-12-31	notes/phone/auld_protest/place-square-waist.png
 auld_binface	place	village	aca91aafa7f3	2026-12-31	notes/phone/auld_binface/place-village.png
 auld_binface	place	three	b5195e00b8bc	2026-12-31	notes/phone/auld_binface/place-three.png
+auld_musk	place	hall	ff2514e3a94c	2026-12-31	notes/phone/auld_musk/place-hall.png
+auld_musk	place	hall_waist	9717b2553524	2026-12-31	notes/phone/auld_musk/place-hall_waist.png
 auld_kyiv	place	bunker	bb98da502829	2026-12-31	notes/phone/auld_kyiv/place-bunker.png
 auld_kyiv	place	bunker_close	a528162ff097	2026-12-31	notes/phone/auld_kyiv/place-bunker_close.png

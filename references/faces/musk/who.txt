@@ -1,0 +1,6 @@
+name: Elon Musk
+01-front.jpg: straight front, close, unsmiling (Sam's own photo for Halo No-No, references/halo-no-no/08)
+02-threequarter-rest.jpg: recent, turned a little, mouth shut, black suit (Sam's own, halo-no-no/07)
+03-front-smile.jpg: front, small smile, white shirt (Sam's own, halo-no-no/09)
+04-threequarter-ted.jpg: sat on a stage in a charcoal jacket over a dark T-shirt, talking (Sam's own, halo-no-no/21): his clothes for Auld Lang Syne
+05-threequarter-talking.jpg: on a stage, talking, turned further (Sam's own, halo-no-no/20)
