@@ -892,3 +892,7 @@ auld_blessed	place	blessed cell	80c4063d8df6	2026-12-31	notes/phone/auld_blessed
 auld_blessed	place	blessed cell	e2629c1bce0e	2026-12-31	notes/phone/auld_blessed/place-blessed-cell.png
 auld_musk	place	drones	1f9230c60614	2026-12-31	notes/phone/auld_musk/place-drones.png
 auld_musk	place	four	785700c5e9c3	2026-12-31	notes/phone/auld_musk/place-four.png
+auld_kyiv	place	bunker	27402a854bdf	2026-12-31	notes/phone/auld_kyiv/place-bunker.png
+auld_kyiv	place	bunker_close	edd30ec063d0	2026-12-31	notes/phone/auld_kyiv/place-bunker_close.png
+auld_kyiv	place	bunker_group	fd9106a06e11	2026-12-31	notes/phone/auld_kyiv/place-bunker_group.png
+auld_kyiv	place	bunker_near	2c8d38327afe	2026-12-31	notes/phone/auld_kyiv/place-bunker_near.png
