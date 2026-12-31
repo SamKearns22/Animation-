@@ -806,7 +806,7 @@ def _press_collar(S, G):
 
 
 # ------------------------------------------------------------------------------------------------ putting it on
-OWN = dict(covert='blocks_auld_binface', binface='blocks_auld_binface')      # a word whose garment is drawn in a film's own file: the file; its dress(s, line) puts it on
+OWN = dict(covert='blocks_auld_binface', binface='blocks_auld_binface', trident='blocks_auld_kyiv', pixel='blocks_auld_kyiv')      # a word whose garment is drawn in a film's own file: the file; its dress(s, line) puts it on
 KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket', 'press')
 
 
