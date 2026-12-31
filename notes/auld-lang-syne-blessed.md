@@ -22,5 +22,8 @@
 ## Done means
 `notes/auld-lang-syne-pics/blessed-group.jpg` (both, arm in arm, mid-song, in the cell, 1080 x 1920) (no sheet of the people); "For the film" below filled in; catalogue rows; **State** at the top changed to DONE; all pushed to the main line. Then send Sam the group picture in your own chat and say it is saved. Ask him nothing about the film; open no further chat.
 
+## Then make the scene itself (added 31 Dec, 14:04, by the chat that joins the film)
+Your scene as a finished shot from your own files: exactly 68 frames; its place in the song and its line are in the table "Make your own scene" at the foot of `notes/auld-lang-syne-scenes.md` (row `blessed`). What happens: finger guns, both ways, big smiles; then arm in arm, singing (shot 8 in `notes/auld-lang-syne-beats.md`). Small clip only, pushed as `animations/parts/auld-blessed.mp4`; no full-size render until Sam has said yes to the joined film. The shared singing tools are explained in the same scenes page.
+
 ## For the film
 (to fill in: the lines to copy, what it can and can't do, seconds a drawing)

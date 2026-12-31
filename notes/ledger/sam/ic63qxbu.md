@@ -21,3 +21,7 @@ Anything not currently running give to me in a handover note that I can give to 
 ### 2026-12-31T13:59:27
 Tell all chats to save on usage only draw front on images of characters unless required by the scene
 
+### 2026-12-31T14:03:36
+Usage will soon run out here and I'll need to use my other account. Please write a handover that it can pick up on all of this work in separate chats.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

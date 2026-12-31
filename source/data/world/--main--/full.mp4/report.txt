@@ -1,0 +1,5 @@
+The solid room: auld_trump 1.00-1.00 s, 1 frames at 12 a second
+  THROUGH: RAN on 1 frames of 1
+  SEEN: RAN on 1 frames of 1
+  OWN: RAN on 1 frames of 1
+  nothing found
