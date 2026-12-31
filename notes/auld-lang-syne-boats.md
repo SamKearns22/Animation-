@@ -9,6 +9,9 @@
   4. `joy` to the end: side by side, arms round shoulders; from 12.7 to 15.4 the camera goes out to the whole boat, 17 aboard hugging, waving and swaying, the rib and its last man behind.
 - The shots are only for the plan: each begins with camera and people where the last one ended. Keep it so (the leg `pair` runs over the cut at 11.33 in both shots).
 
+- **Sam, 16:58: "Patriot and his gang should be active and expressive in line with other films"; 17:15: "Y continue. Read acting notes for patriot films to understand his character".** How he moves (Patriots 3, "Jesus Christ, lads"; notes/learn/acting-weak/README.md; Sam's words in notes/ledger/sam/zjs1hdr8.md, m6nczeea.md): elbows out, both forearms flapping; eyes wide and darting (squint only for hatred); a thumb over the shoulder; each gesture held long enough to read, never a twitch. All in shot `face`. His eyes (and his gang's) are drawn more open for this film (`load` in source/auld_boats.py); brows stop at the rim of any balaclava (source/blocks_face.py `brow`).
+- **Second animatic sent 17:27 (animations/auld-boats-animatic-2.mp4), waiting for Sam's Y to full size.** Small clip without words: animations/parts/auld-boats.mp4 (406 frames at 24 = 203 drawings).
+
 ## For the film
 - Mouths: the gang from "hand" (8.42), the travellers join at "trusty friend" (9.92), everybody "And give a hand of thine". Nobody's mouth moves before 8.42 (`voice: over`). No sound effects.
 - source/blocks_auld_boats.py: `jumps` (crouch, spring, land from the side of a boat behind), `starts` (a lunge that stops short, a flinch), `held` (a hug: one's arm laid over the other; a hand come round from behind), `_cap` (`flat: gang coat, cap R G B`: a prayer cap).
