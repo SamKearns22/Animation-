@@ -1,20 +1,22 @@
-# Auld Lang Syne, the protest: Trafalgar Square (source/places_auld_protest.py: the pieces; the words: the top of source/places.py). Metres: x across, z up, depth away from the camera.
-# Her sign: both views stand on ONE spot, so what the board hides from one it hides from the other. Move the camera and the sign check must be run again (source/blocks_auld_protest.py sign).
+# Auld Lang Syne, the protest: Trafalgar Square on New Year's night (source/places_auld_protest.py: the pieces; the words: the top of source/places.py). Metres: x across, z up, depth away from the camera.
+# Seen from head height, straight on, as in Power Crime Action. Her sign: both views stand on ONE spot, so what walter's board hides from one it hides from the other. Move the camera, her or walter and the sign check must be run again (python3 source/auld_protest_sign.py).
 
 # place: trafalgar square
-colours: stone 214 202 176 | paving 194 188 176
+colours: stone 226 200 150 | paving 150 146 140
 
 ## plan (the square, looking north to the National Gallery)
-square ground: at 0 0, depth 92, colour paving, seed 2 (the square)
+square sky: at 0 0, depth 420 (the night sky)
+fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 5, low 36, high 84, across 50, big 21, every 0.5 (the fireworks)
+square ground: at 0 0, depth 92, colour paving, dark 0.42, seed 2 (the square)
 national gallery: at -12 4, depth 100, colour stone (the National Gallery)
 column foot: at 8.6 0, depth 27 (the foot of Nelson's Column)
 bronze lion: at 4.1 0, depth 20 (the lion)
 square lamp: at -6.6 0, depth 26 (the lamp post)
 
-## view: square (the whole group)
-camera: up 2.3, horizon 700, lens 1334, at 0 0, facing 0
-people: oldlady 4.6, walter 3.45
+## view: square (the whole group, the Gallery and the sky)
+camera: up 1.75, horizon 860, lens 1200, at 0 0, facing 0
+people: oldlady 3.6, walter 2.55
 
-## view: square waist (from the waist up, the same spot)
-camera: up 2.3, horizon 640, lens 2100, at 0 0, facing 0
-people: oldlady 4.6, walter 3.45
+## view: square waist (nearer, the same spot)
+camera: up 1.75, horizon 600, lens 1800, at 0 0, facing 0
+people: oldlady 3.6, walter 2.55

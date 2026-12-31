@@ -1,12 +1,15 @@
 """MAP  places_auld_protest: Trafalgar Square, seen north across the square to the National Gallery (Auld Lang Syne, the protest; 31 Dec 2026). Drawn from references/power-crime-action (gallery-1, gallery-lion,
 column-1, column-lion, lion-1). Pieces, each at its real size, placed as any plan piece (`at X 0, depth D`):
 
-  square ground ........ the sky with flat clouds, the paving with its joints running away, the terrace wall and the wide steps at its far edge (the point: the foot of the terrace)
+  square sky ........... New Year's night: deep blue, a lighter band low down, a few stars (first in the plan; then the `fireworks:` line, then the ground)
+  square ground ........ the paving with its joints running away, the terrace wall and the wide steps at its far edge (the point: the foot of the terrace); `dark`: how much night falls on the people (film_plan.shade)
   national gallery ..... the long front: portico of eight columns, pediment, dome with its lantern, the wings with windows and pilasters, the two small pepper-pot domes (stands on the terrace: z 4)
   column foot .......... Nelson's Column from the ground: steps, pedestal, bronze relief, cornice, and the fluted shaft, which runs out of the top of the picture
   bronze lion .......... one of the four, lying on its granite block, facing left (faces right: `flip 1`)
   square lamp .......... an old lamp post with its glass lantern
+  knee blanket ......... a tartan rug over the knees of somebody sat low, facing us: it hangs to the ground in front of him (put it .10 nearer than he is)
 
+It is NIGHT here (Sam, 31 Dec): every colour goes through places_estate.night, by DARK for the square and by LIGHT_ON for the Gallery front, which is floodlit; windows and lamps are lit and keep their own colour.
 No words or letters on any of it.
 """
 import math
@@ -14,31 +17,32 @@ import random
 
 from body import INK
 from places_furniture import DT, LW, Fr, lt, piece
+from places_estate import Dusk, night      # (after places_furniture: each reads the other)
 from setparts import dk, mix
 
 STONE, PALE, BRONZE, GRANITE = (214, 202, 176), (226, 218, 198), (72, 78, 74), (186, 184, 178)
-SLATE, GLASS, SKY, CLOUD, PAVE = (126, 136, 142), (92, 108, 122), (170, 190, 204), (222, 226, 224), (194, 188, 176)
+SLATE, GLASS, PAVE = (126, 136, 142), (92, 108, 122), (194, 188, 176)
 THIN = DT * .75
+DARK, LIGHT_ON = .74, .36                # how much of the day is gone from the square, and from the floodlit Gallery
+LIT, NIGHT, LOW = (240, 200, 122), (26, 34, 66), (42, 52, 92)
 
 
-@piece('square ground', (400., 1., 1.), {'sky': 'c', 'cloud': 'c'}, {'sky': SKY, 'cloud': CLOUD})
-def square_ground(p, img, cam, a, t):
+@piece('square sky', (900., 1., 1.), {}, {})
+def square_sky(p, img, cam, a, t):
     F = Fr(a, p)
+    F.poly([(-900, 0, -40), (900, 0, -40), (900, 0, 900), (-900, 0, 900)], NIGHT, None)
+    q = [(-900, -.1, -40)] + [(-300 + 20 * i, -.1, 62 + 7 * math.sin(i * .7) + 4 * math.sin(i * 1.9)) for i in range(31)] + [(900, -.1, -40)]
+    F.poly(q, LOW, None)
+    r = random.Random(11)
+    for _ in range(90):
+        x, z, s = r.uniform(-230, 230), r.uniform(95, 420), r.uniform(.35, .75)
+        F.poly([(x - s, -.2, z), (x, -.2, z + s), (x + s, -.2, z), (x, -.2, z - s)], mix(NIGHT, (226, 226, 214), .7), None)
+
+
+@piece('square ground', (400., 1., 1.), {'dark': 'n'}, {'dark': .5})
+def square_ground(p, img, cam, a, t):
+    F = Fr(a, Dusk(p, DARK))
     c = a['colour'] or PAVE
-    far = 60.
-    F.poly([(-400, far, -40), (400, far, -40), (400, far, 400), (-400, far, 400)], a['sky'], None)
-    r = random.Random(int(a.get('seed', 0)) + 5)
-    for x, z, w, h in ((-34, 66, 40, 9), (30, 88, 46, 11), (-10, 118, 52, 11), (62, 60, 36, 8), (-66, 100, 40, 10)):      # long flat clouds, drifting
-        x += t * .12
-        n = 7
-        top = [(x - w / 2, far, z)]
-        for i in range(n):
-            u = (i + .5) / n
-            k = math.sin(math.pi * u) ** .6 * h * r.uniform(.72, 1.05)
-            for q in range(7):
-                g = math.pi * (1 - q / 6)
-                top.append((x - w / 2 + w * u + math.cos(g) * w / n * .62, far, z + k * (.45 + .55 * math.sin(g))))
-        F.poly(top + [(x + w / 2, far, z)], a['cloud'], None)
     back = -a['piece'].mid[1] - 12.                                       # from the terrace's foot to behind the lens
     F.poly([(-400, 0, 0), (400, 0, 0), (400, back, 0), (-400, back, 0)], c, None)
     ln = dk(c, .84)
@@ -61,8 +65,10 @@ def square_ground(p, img, cam, a, t):
 
 @piece('national gallery', (136., 8., 32.), {'glass': 'c'}, {'glass': GLASS})
 def national_gallery(p, img, cam, a, t):
-    F = Fr(a, p)
+    F = Fr(a, Dusk(p, LIGHT_ON))
     c, g = a['colour'] or STONE, a['glass']
+    lamp = Fr(a, p)                                                        # what is lit from inside keeps its own colour
+    glow = random.Random(6)
     d1, d2 = dk(c, .9), dk(c, .8)
     R = lambda u0, u1, z0, z1, col, v=0., lw=DT, line=INK: F.poly([(u0, v, z0), (u1, v, z0), (u1, v, z1), (u0, v, z1)], col, line, lw)      # noqa: E731
     arch = lambda u, w, z0, z1, col, v=0., lw=THIN: F.poly([(u - w, v, z0), (u + w, v, z0), (u + w, v, z1)] + [(u + w * math.cos(q), v, z1 + w * math.sin(q)) for q in [math.pi * i / 8 for i in range(1, 8)]] + [(u - w, v, z1)], col, INK, lw)      # noqa: E731,E501
@@ -89,7 +95,7 @@ def national_gallery(p, img, cam, a, t):
         R(u0, u1, 13.4, 14.8, d1, -.02)
         for i in range(12):
             u = s * (18 + i * 4.3)
-            R(u - .85, u + .85, 5.4, 9.6, g, -.03, THIN)
+            (lambda w: w.poly([(u - .85, -.03, 5.4), (u + .85, -.03, 5.4), (u + .85, -.03, 9.6), (u - .85, -.03, 9.6)], LIT if w is lamp else g, INK, THIN))(lamp if glow.random() < .55 else F)
             F.poly([(u - 1.3, -.04, 9.9), (u + 1.3, -.04, 9.9), (u, -.04, 10.9)], lt(c), INK, THIN)
             arch(u, .75, .6, 1.9, dk(g, .9), -.03)
             q = u + s * 2.15
@@ -100,7 +106,7 @@ def national_gallery(p, img, cam, a, t):
     R(-15, 15, 0, 14.6, d2, -.05)
     for i in range(3):
         u = -8 + 8 * i
-        R(u - 1.3, u + 1.3, 4, 10.2, dk(g, .72), -.06, THIN)
+        lamp.poly([(u - 1.3, -.06, 4), (u + 1.3, -.06, 4), (u + 1.3, -.06, 10.2), (u - 1.3, -.06, 10.2)], LIT, INK, THIN)      # the doors stand open on a lit hall
     R(-16, 16, 0, 3.6, c, -.5)
     for i in range(6):
         F.line([(-16, -.51, .6 * i), (16, -.51, .6 * i)], d2, THIN)
@@ -110,6 +116,8 @@ def national_gallery(p, img, cam, a, t):
         F.poly([(u - .78, -.6, 4.4), (u + .78, -.6, 4.4), (u + .66, -.6, 12.4), (u - .66, -.6, 12.4)], lt(c, .34), INK, DT)
         F.line([(u + .22, -.61, 4.6), (u + .18, -.61, 12.2)], d1, THIN)
         F.poly([(u - .66, -.61, 12.4), (u + .66, -.61, 12.4), (u + 1.05, -.61, 13.9), (u - 1.05, -.61, 13.9)], lt(c), INK, THIN)
+    for u in (-8, 8):                                                      # the two long yellow banners between the columns
+        R(u - 1.0, u + 1.0, 6.2, 13.0, (232, 188, 48), -.58, THIN)
     R(-16, 16, 13.9, 16.2, lt(c, .2), -.65)
     F.line([(-16, -.66, 15.0), (16, -.66, 15.0)], d2, THIN)
     F.poly([(-17, -.7, 16.2), (17, -.7, 16.2), (0, -.7, 22.0)], lt(c, .2), INK, DT)
@@ -118,7 +126,7 @@ def national_gallery(p, img, cam, a, t):
 
 @piece('column foot', (9., 9., 40.), {}, {})
 def column_foot(p, img, cam, a, t):
-    F = Fr(a, p)
+    F = Fr(a, Dusk(p, DARK - .12))
     c = a['colour'] or GRANITE
     for i in range(4):
         q = 4.5 - i * .42
@@ -171,7 +179,7 @@ def _smooth(P, sharp=()):
 
 @piece('bronze lion', (6.6, 2.6, 5.6), {'flip': 'n'}, {'flip': 0})
 def bronze_lion(p, img, cam, a, t):
-    F = Fr(a, p)
+    F = Fr(a, Dusk(p, DARK - .12))
     c, s = a['colour'] or BRONZE, -1 if a['flip'] else 1
     g = a['second'] or GRANITE
     F.box((-3.5, 3.5, -1.5, 1.5, 0, .45), dk(g, .95))
@@ -200,14 +208,42 @@ def bronze_lion(p, img, cam, a, t):
 
 @piece('square lamp', (.6, .6, 5.2), {}, {})
 def square_lamp(p, img, cam, a, t):
-    F = Fr(a, p)
+    F, lamp = Fr(a, Dusk(p, DARK)), Fr(a, p)
     c = a['colour'] or (54, 58, 60)
     F.box((-.22, .22, -.22, .22, 0, .7), c, DT)
     F.poly([(-.07, 0, .7), (.07, 0, .7), (.05, 0, 4.2), (-.05, 0, 4.2)], c, INK, DT)
     F.poly([(-.42, 0, 3.9), (.42, 0, 3.9), (.42, 0, 3.97), (-.42, 0, 3.97)], c, INK, THIN)
-    F.poly([(-.17, 0, 4.2), (.17, 0, 4.2), (.29, 0, 4.85), (-.29, 0, 4.85)], (232, 222, 186), INK, DT)
+    lamp.poly([(-.17, 0, 4.2), (.17, 0, 4.2), (.29, 0, 4.85), (-.29, 0, 4.85)], (250, 224, 160), INK, DT)
     F.poly([(-.33, 0, 4.85), (.33, 0, 4.85), (.08, 0, 5.15), (-.08, 0, 5.15)], c, INK, DT)
     F.line([(0, -.01, 4.2), (0, -.01, 4.85)], INK, THIN)
 
 
-assert mix and LW
+
+@piece('knee blanket', (.66, .04, .12), {}, {})
+def knee_blanket(p, img, cam, a, t):
+    F = Fr(a, Dusk(p, .26))                                                # as dark as the people (film_plan.PEOPLE_DARK)
+    c = a['colour'] or (62, 96, 82)
+    P = lambda q: [(x, 0., z) for x, z in q]                              # noqa: E731
+    dark, rust, cream = dk(c, .62), (176, 96, 56), (222, 212, 184)
+    r = random.Random(3)
+    for i in range(30):                                                    # the fringe
+        x = -.315 + i * .0217
+        F.line(P([(x, .045), (x + r.uniform(-.006, .006), .006 + r.uniform(-.006, .006))]), c if i % 5 else rust, DT * 1.5)
+    top = [(-.235, .36), (-.12, .385), (0, .372), (.12, .388), (.235, .355)]
+    out = [(.300, .27), (.322, .16), (.322, .050), (.20, .040), (.06, .048), (-.07, .036), (-.21, .046), (-.326, .042), (-.322, .16), (-.302, .28)]
+    F.poly(P(_smooth(top + out, 1)), c, INK, DT)
+    down = lambda x, w: P([(x - w, .366), (x + w, .366), (x * 1.24 + w * 1.15, .047), (x * 1.24 - w * 1.15, .047)])      # noqa: E731
+    wave = lambda z, h: P([(-.312, z), (-.15, z + .010), (0, z - .004), (.15, z + .010), (.312, z), (.312, z + h), (.15, z + h + .010), (0, z + h - .004), (-.15, z + h + .010), (-.312, z + h)])      # noqa: E731
+    F.poly(down(.115, .046), rust, None)                                   # one wide band down over a knee, one across near the hem, as on the rug in the photo
+    F.poly(wave(.092, .080), rust, None)
+    F.poly(down(.115, .034), dark, None)
+    F.poly(wave(.103, .058), dark, None)
+    for x in (.097, .133):
+        F.poly(down(x, .004), cream, None)
+    for z in (.115, .142):
+        F.poly(wave(z, .007), cream, None)
+    F.line(P([(-.105, .37), (-.05, .30), (-.02, .20)]), INK, THIN)            # the dip between the knees
+    F.line(P([(.09, .37), (.045, .31), (.02, .24)]), INK, THIN)
+
+
+assert mix and LW and night
