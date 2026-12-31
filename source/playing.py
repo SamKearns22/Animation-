@@ -60,7 +60,10 @@ def spoken_to(F, q):
 def minds(F, who):
     out = []
     for q in F.lines:
-        to, t = (spoken_to(F, q), q['start'] - .15) if q['who'] == who else (q['who'], q['start'] + _wait(who))
+        if q['sung']:                                                       # a song is sung to us; whoever looks at a neighbour while he sings has it written (`looks:`)
+            to, t = q['to'] or 'us', q['start'] - .15
+        else:
+            to, t = (spoken_to(F, q), q['start'] - .15) if q['who'] == who else (q['who'], q['start'] + _wait(who))
         if not out or out[-1]['to'] != to:
             t0 = max(0., t, out[-1]['t1'] if out else 0.)
             out.append(dict(to=to, t0=t0, t1=t0 + .3))
@@ -179,7 +182,7 @@ def acting(F):
                 out.append(f'line {q["no"]}: {w} says it with no feeling written ({w} face: ...; `calm` if that is the joke)')
         if b - a < LISTEN:
             continue
-        others = [v for v in F.cast if v != w and seen(v, mid)]
+        others = [v for v in F.cast if v != w and v not in q['also'] and seen(v, mid)]
         idle = [v for v in others if not _done(F, v, a - .3, min(b + .8, F.shot(mid)['t1'] - .15))]          # (what the next shot opens on is no answer to this line)
         if idle and (len(others) <= 3 or len(idle) == len(others)):
             out.append(f'line {q["no"]}: {" and ".join(idle)} {"does" if len(idle) == 1 else "do"} nothing while {w} says it')

@@ -1,0 +1,378 @@
+"""MAP  blocks_auld_kyiv: clothes for the command bunker of Auld Lang Syne (31 Dec 2026): Volodymyr Zelensky's own black top, and today's Ukrainian field uniform in its pixel pattern. Flat drawings, front, side, back and
+turned in, on any build. References: references/faces/zelensky/08 (his top), references/auld-lang-syne/kyiv/uniform-1 to -4.
+
+  In a people file, one line:   flat: WORDS
+    trident ................ his black long-sleeved top: short stand collar, three-button opening, the small grey trident on his left breast, black belt
+    pixel RANK ............. the field jacket and trousers: sand, tan and olive squares in patches that bend round the body, two slanted breast pockets with flaps, the front flap over the zip, cuffs, a dark olive T-shirt at the neck,
+                             the blue and yellow flag on both sleeves with a dark olive shield under it, the rank on a tab in the middle of the chest. RANK: major, colonel, brigadier, general
+    pixel RANK, fleece ..... an olive fleece jacket, zipped, over the same trousers: flag and tab too
+  dress(s, line) ........... puts it on a CAST entry (blocks_uniforms.dress_as calls it)
+  round_shoulders(F) ....... a line of people, arms round each other's shoulders: the two lines it needs are in source/auld_kyiv.py
+
+HOW  Tiles: one fixed sheet of colour squares (seeded) | cloth(S, m, base, X, Y, at) .. lays it on a mask through a lattice of points that bow round the body: only where the cloth's own colour shows, so a hand, a cup or a pen line in front
+  is never painted over | _body, _limb .. the lattice of the trunk and of an arm or leg, along its own path, so the squares go with every bend.
+"""
+import cv2
+import numpy as np
+
+import blocks_body as B
+import blocks_flat as FL
+import blocks_shapes  # noqa: F401  (the plain garments these go over)
+import blocks_wear as W
+from blocks_dd_b import On
+
+dk = B.dk
+SAND, TAN, OLIVE, DARK = (186, 172, 132), (160, 144, 102), (124, 118, 80), (96, 90, 62)      # the base first; low contrast, as the cloth is at a few paces
+SHIRT, TAB, FLEECE = (78, 82, 62), (84, 84, 60), (100, 104, 76)
+BLUE, YELLOW, GOLD = (44, 98, 176), (246, 206, 70), (226, 204, 138)
+BLACK, GREY = (45, 45, 51), (150, 150, 156)
+CELL = .021                                                      # a square, metres: three dots wide on a phone when five people fill the page
+
+
+def _tiles(n=96, seed=2027):
+    """Which colour each square has: blotches of several squares, ragged at their edges, wrapping round."""
+    r = np.random.RandomState(seed)
+    up = lambda k: np.kron(r.rand(n // k, n // k), np.ones((k, k)))                                # noqa: E731
+    a, b, c = (.62 * (up(4) + np.roll(up(4), 2, 1)) / 2 + .26 * up(2) + .12 * r.rand(n, n) for _ in range(3))
+    q = lambda v, p: v > np.quantile(v, 1 - p)                                                     # noqa: E731
+    out = np.zeros((n, n), int)
+    out[q(a, .34)] = 1
+    out[q(b, .30)] = 2
+    out[q(c, .13)] = 3
+    return out
+
+
+TILES = _tiles()
+
+
+def cloth(S, m, base, X, Y, at=(0, 0)):
+    """The pattern on a mask. X, Y (rows + 1, columns + 1): the lattice's corners in the world; at: where on the sheet of squares it begins."""
+    y, x = np.nonzero(m)
+    if not len(y):
+        return
+    y0, y1, x0, x1 = y.min(), y.max() + 1, x.min(), x.max() + 1
+    p = S.pt(np.stack([X, Y], -1)) - [x0, y0]
+    own = (m[y0:y1, x0:x1] > 127) & (np.abs(S.im[y0:y1, x0:x1].astype(np.int16) - np.array(base, np.int16)).max(-1) <= 3)
+    n = len(TILES)
+    k = TILES[np.add.outer(at[0] + np.arange(X.shape[0] - 1), np.zeros(X.shape[1] - 1, int)) % n, np.add.outer(np.zeros(X.shape[0] - 1, int), at[1] + np.arange(X.shape[1] - 1)) % n]
+    q = np.round(np.stack([p[:-1, :-1], p[:-1, 1:], p[1:, 1:], p[1:, :-1]], 2) * 16).astype(np.int32)
+    box = S.im[y0:y1, x0:x1]
+    for c, col in ((1, TAN), (2, OLIVE), (3, DARK)):
+        f = np.zeros(own.shape, np.uint8)
+        for quad in q[k == c]:
+            cv2.fillConvexPoly(f, quad, 255, cv2.LINE_8, 4)
+        box[(f > 0) & own] = col
+
+
+def _bow(w, n):
+    """n + 1 places across something w wide each way, squares of one size on the cloth: narrower towards its edges."""
+    return w * np.sin(np.linspace(-np.pi / 2, np.pi / 2, n + 1))
+
+
+def _body(S, G, m, base, at):
+    ys = np.arange(.60, -.16, -CELL)
+    half = [(FL._w(G, y)[1] + FL._w(G, y)[2]) / 2 if G['side'] else FL._w(G, y)[0] for y in ys]
+    mid = [(FL._w(G, y)[1] - FL._w(G, y)[2]) / 2 * G['face'] if G['side'] else 0. for y in ys]
+    n = int(round(np.pi * float(np.median(half)) / CELL))
+    P = np.array([FL.body(G, np.c_[c + _bow(h * 1.04, n), np.full(n + 1, y)]) for y, h, c in zip(ys, half, mid)])
+    cloth(S, m, base, P[..., 0], P[..., 1], at)
+
+
+def _limb(S, path, rr, m, base, at):
+    path, rr = np.asarray(path, float), np.asarray(rr, float)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    k = float(np.median(rr)) * 1.0
+    t = np.arange(0, L[-1] + CELL, CELL)
+    c = np.stack([np.interp(t, L, path[:, j]) for j in (0, 1)], 1)
+    d = np.gradient(c, axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+    nn, r = np.stack([-d[:, 1], d[:, 0]], 1), np.interp(t, L, rr) * 1.12
+    n = max(4, int(round(np.pi * k / CELL)))
+    P = c[:, None] + nn[:, None] * (np.sin(np.linspace(-np.pi / 2, np.pi / 2, n + 1))[None, :] * r[:, None])[..., None]
+    cloth(S, m, base, P[..., 0], P[..., 1], at)
+
+
+# ------------------------------------------------------------------------------------------------ on the chest
+def _pockets(o, top, y=.330, hi=.036):
+    """Two slanted breast pockets with their flaps, lower towards the arm."""
+    if o.v == 'front':
+        for sg in (1, -1):
+            a, b = sg * o.w(.33) * .20, sg * o.w(.33) * .74
+            o.line([(a, y - .012), (a + sg * .004, y - .118), (b, y - .128), (b + sg * .004, y - .030)], .7, round_=False)
+            o.piece([(a, y + .018), (b, y - .002), (b, y - .002 - hi), (a, y + .018 - hi)], top, .8)
+    elif o.side:
+        a, b = o.f(.33) - .020, o.f(.33) - .086
+        o.piece([(a, y + .010), (b, y - .002), (b, y - .002 - hi), (a, y + .010 - hi)], top, .7)
+
+
+def _tab(o, rank, col=TAB):
+    """The rank, on its tab over the front flap: gold bars and diamonds, large enough to be seen, no letters."""
+    if o.v != 'front':
+        return
+    y = .262
+    o.piece([(-.027, y + .034), (.027, y + .034), (.027, y - .034), (-.027, y - .034)], col, .8)
+    dia = lambda x, yy, r: o.piece([(x, yy + r * 1.25), (x + r, yy), (x, yy - r * 1.25), (x - r, yy)], GOLD, 0)      # noqa: E731
+    bar = lambda yy: o.piece([(-.017, yy + .0035), (.017, yy + .0035), (.017, yy - .0035), (-.017, yy - .0035)], GOLD, 0)      # noqa: E731
+    if rank == 'general':
+        dia(0, y + .012, .0095), dia(0, y - .014, .0095)
+    elif rank == 'brigadier':
+        dia(0, y + .004, .0125)
+    elif rank == 'colonel':
+        bar(y - .022), dia(-.0095, y - .004, .0072), dia(.0095, y - .004, .0072), dia(0, y + .016, .0072)
+    else:
+        bar(y - .018), dia(0, y + .006, .0085)
+
+
+def _field(S, G, m):
+    s, o = G['s'], On(S, G, m)
+    u, n, top = s['uni'], FL._neck_w(G), s['top']
+    if not u['fleece']:
+        _body(S, G, m, top, (u['at'], {'front': 0, 'back': 31, 'left': 52, 'right': 52}[G['view']]))
+    if o.v == 'front':
+        o.piece([(-n * .80, .54), (n * .80, .54), (n * .52, .468), (0, .440), (-n * .52, .468)], SHIRT, .8)         # the T-shirt at the neck
+        if u['fleece']:
+            o.line([(.0, .44), (.001, .2), (0, -.08)], .9)                                      # its zip and its puller
+            o.piece([(-.004, .418), (.004, .418), (.004, .392), (-.004, .392)], (170, 170, 164), .5)
+            a, b = -o.w(.33) * .66, -o.w(.33) * .24
+            o.line([(a, .338), (b, .338)], .8)
+        else:
+            o.line([(-.021, .435), (-.021, -.10)], .8, round_=False), o.line([(.021, .435), (.021, -.10)], .8, round_=False)      # the flap over the zip
+            _pockets(o, top)
+            for sg in (1, -1):                                                                  # the plain tapes over the pockets (a name and an army: no words)
+                a, b = sg * o.w(.36) * .22, sg * o.w(.36) * .66
+                o.piece([(a, .378), (b, .378), (b, .360), (a, .360)], TAB, .7)
+        _tab(o, u['rank'], TAB if not u['fleece'] else dk(TAB, .8))
+    elif o.side:
+        if not u['fleece']:
+            _pockets(o, top)
+        else:
+            o.line([(o.f(.12) - .05, .10), (o.f(.05) - .07, .0)], .7)
+    else:
+        o.line([(-o.w(.40) * .82, .400), (0, .388), (o.w(.40) * .82, .400)], .7)
+
+
+def _neck(S, G):
+    """The jacket's collar, laid open; a fleece's stands up."""
+    s, n, v = G['s'], FL._neck_w(G), G['view']
+    if G['side'] and G.get('torso') is not None:                                               # from the side the plain garment draws the body itself: what is on it goes on after
+        _field(S, G, G['torso'])
+        for e in S.edge(G['torso']):
+            S.stroke(e, 1, closed=True)
+    c, fl = s['top'], s['uni']['fleece']
+    put = lambda p, col=None: S.shape(S.poly(FL.body(G, np.asarray(p, float) * [{'front': 1, 'right': 1, 'left': -1, 'back': -1}[v], 1])), col or c, .85)      # noqa: E731
+    if v == 'front':
+        for sg in (1, -1):
+            put([(sg * n * .16, .432), (sg * n * .90, .526), (sg * (n + .020), .506), (sg * (n + .016), .462), (sg * n * .50, .400 if not fl else .418)])
+    elif G['side']:
+        put([(-.092, .478), (-.082, .524), (.020, .516), (.072, .482), (.094, .436), (.052, .428), (-.010, .466)])
+    else:
+        put([(-n - .024, .484), (-n - .004, .526), (n + .004, .526), (n + .024, .484), (0, .470)])
+
+
+def _frame(path, rr):
+    d = np.gradient(np.asarray(path, float), axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+    return d, np.stack([-d[:, 1], d[:, 0]], 1), np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+
+
+def _patch(S, path, rr, m, at, box, col, w=.8):
+    """A piece sewn on a sleeve: box = [(across -1..1, metres along)], from the point `at` metres down the arm; it narrows towards the sleeve's edge with the cloth."""
+    path = np.asarray(path, float)
+    d, nn, L = _frame(path, rr)
+    q = []
+    for u, a in box:
+        c, r = np.array([np.interp(at + a, L, path[:, j]) for j in (0, 1)]), np.interp(at + a, L, rr)
+        v = np.array([np.interp(at + a, L, nn[:, j]) for j in (0, 1)])
+        q.append(c + v / (np.linalg.norm(v) + 1e-9) * r * np.sin(np.clip(u, -1, 1) * np.pi / 2))
+    S.shape(S.poly(np.array(q)), col, w, clip=m)
+
+
+def _sleeve(S, G, sd, path, rr, m):
+    s, k = G['s'], G['k']
+    u, top = s['uni'], s['top']
+    path, rr = np.asarray(path, float), np.asarray(rr, float)
+    if not u['fleece']:
+        _limb(S, path, rr, m, top, (u['at'] + 40, 7 if sd == 'L' else 63))
+    skin = tuple((s.get('tint') or {}).get('skin', s.get('skin', B.SK)))
+    d, nn, L = _frame(path, rr)
+    if G['view'] == 'back' and sd in G.get('tucked', ()):
+        return
+    out = 0.
+    if G['view'] in ('front', 'back'):                                                          # the patches sit on the outside of the arm: seen from the front they lie near its outer edge
+        up = np.array([np.interp(.12 * k, L, nn[:, j]) for j in (0, 1)])
+        side = np.sign(path[0, 0] - FL.body(G, [(0, .4)])[0][0]) or 1
+        out = .42 * (1 if up[0] * side > 0 else -1)
+    elif sd != G['near']:
+        return _cuff(S, G, sd, path, rr, m, skin)
+    b = .34
+    a0, h = .088 * k, .036 * k
+    _patch(S, path, rr, m, a0, [(out - b, 0), (out + b, 0), (out + b, h), (out - b, h)], BLUE, .8)
+    _patch(S, path, rr, m, a0, [(out - b * .97, h * .5), (out + b * .97, h * .5), (out + b * .97, h * .97), (out - b * .97, h * .97)], YELLOW, 0)
+    _patch(S, path, rr, m, a0 + h * 1.35, [(out - b, 0), (out + b, 0), (out + b, h * .9), (out, h * 1.6), (out - b, h * .9)], TAB, .75)
+    _cuff(S, G, sd, path, rr, m, skin)
+
+
+def _cuff(S, G, sd, path, rr, m, skin):
+    """The buttoned cuff; the hand, and what it holds, stay in front of it."""
+    if sd in G.get('tucked', ()):
+        return
+    k, L = G['k'], _frame(path, rr)[2]
+    a = L[-1] - .040 * k
+    if a < .1 * k:
+        return
+    i = [np.interp(a, L, path[:, j]) for j in (0, 1)]
+    nn = np.array([np.interp(a, L, _frame(path, rr)[1][:, j]) for j in (0, 1)])
+    r = np.interp(a, L, rr)
+    hand = S.disc(G['hand' + sd], B.hand_r(G['s']) * k * 1.04)
+    S.line(np.array([i + nn * r * q for q in (-1, 0, 1)]), .75, clip=m & ~hand)
+
+
+def _trouser(S, G, sd, path, rr, m):
+    u = G['s']['uni']
+    _limb(S, path, rr, m, G['s']['legs'], (u['at'] + 11, 17 if sd == 'L' else 44))
+    k = G['k']
+    if G.get('sat', 0) > .3 and not G['side']:
+        return
+    path, rr = np.asarray(path, float), np.asarray(rr, float)
+    L = _frame(path, rr)[2]
+    if G['side'] and sd == G['near'] or not G['side']:                                          # the cargo pocket on the outside of the thigh
+        side = np.sign(path[0, 0] - FL.body(G, [(0, .0)])[0][0]) or 1
+        up = _frame(path, rr)[1][len(path) // 4]
+        out = 0. if G['side'] else .62 * (1 if up[0] * side > 0 else -1)
+        a, h, b = L[-1] * .34, .115 * k, .40 if G['side'] else .34
+        for box in ([(out - b, 0), (out + b, 0)], [(out - b, h * .24), (out + b, h * .24)], [(out - b, 0), (out - b, h), (out + b, h), (out + b, 0)]):
+            q = []
+            for uu, aa in box:
+                c, r = np.array([np.interp(a + aa, L, path[:, j]) for j in (0, 1)]), np.interp(a + aa, L, rr)
+                v = np.array([np.interp(a + aa, L, _frame(path, rr)[1][:, j]) for j in (0, 1)])
+                q.append(c + v * r * np.sin(np.clip(uu, -1, 1) * np.pi / 2))
+            S.line(np.array(q), .65, clip=m)
+
+
+FL.KIT['field'] = dict(paint=_field, collar=_neck, arm=_sleeve, leg=_trouser)
+FL.KIT['fleece'] = dict(paint=_field, collar=_neck, arm=_sleeve, leg=_trouser)
+
+
+# ------------------------------------------------------------------------------------------------ his own black top
+TRIDENT = [(0, 1.), (.10, .78), (.085, .30), (.20, .20), (.33, .30), (.33, .62), (.25, .90), (.50, .98), (.50, -.12), (.26, -.12), (.17, -.30), (.05, -.38), (0, -.62)]      # the right half of the small state arms, point up: our own plain cut of it
+
+
+def _black(S, G, m):
+    o, s = On(S, G, m), G['s']
+    n = FL._neck_w(G)
+    line = dk(BLACK, .45)
+    if o.v == 'front':
+        o.line([(-.011, .455), (-.011, .345), (.013, .345), (.013, .455)], .7, line, round_=False)      # the opening, its three buttons
+        for y in (.430, .398, .366):
+            o.ball(.001, y, .0045, (92, 92, 98), 0)
+        x, y, h = o.w(.34) * .46, .322, .024
+        half = [(px * h * 1.05, py * h) for px, py in TRIDENT]
+        o.piece([(x + a, y + b) for a, b in half] + [(x - a, y + b) for a, b in half[::-1]], GREY, 0)
+    elif o.v == 'back':
+        o.line([(-o.w(.42) * .8, .420), (0, .408), (o.w(.42) * .8, .420)], .7, line)
+
+
+def _stand(S, G):
+    s, n, v = G['s'], FL._neck_w(G), G['view']
+    if G['side'] and G.get('torso') is not None:
+        for e in S.edge(G['torso']):
+            S.stroke(e, 1, closed=True)
+    c = dk(BLACK, 1.16)
+    put = lambda p: S.shape(S.poly(FL.body(G, np.asarray(p, float) * [{'front': 1, 'right': 1, 'left': -1, 'back': -1}[v], 1])), c, .85)      # noqa: E731
+    if v == 'front':
+        for sg in (1, -1):
+            put([(sg * .004, .446), (sg * n * .55, .470), (sg * (n + .004), .532), (sg * (n + .012), .500), (sg * n * .72, .446), (sg * .004, .420)])
+    elif G['side']:
+        put([(-.090, .480), (-.082, .518), (.020, .506), (.076, .458), (.086, .426), (.052, .430), (-.010, .468)])
+    else:
+        put([(-n - .016, .488), (-n - .002, .522), (n + .002, .522), (n + .016, .488), (0, .476)])
+
+
+FL.KIT['trident'] = dict(paint=_black, collar=_stand)
+
+
+def dress(s, line):
+    """`flat: trident` | `flat: pixel RANK[, fleece]` of a people file on a person."""
+    head, *more = [q.strip() for q in line.split(',')]
+    kind, *q = head.split()
+    if kind == 'trident':
+        return dict(s, wear='plain_jumper', kit='trident', top=BLACK, legs=(54, 54, 58), shoe=(44, 38, 36), uni=dict(kind='trident'), hand=.80, unit=B.head_unit(s) * 1.09)      # (his traced head came out small beside the others': their size, shoulders and all, set side by side)
+    if kind != 'pixel' or len(q) != 1 or q[0] not in ('major', 'colonel', 'brigadier', 'general') or any(w != 'fleece' for w in more):
+        raise ValueError(f'flat {line!r}: trident, or pixel major | colonel | brigadier | general, then fleece')
+    f = 'fleece' in more
+    at = dict(major=5, colonel=23, brigadier=41, general=67)[q[0]]
+    return dict(s, wear='plain_jumper', kit='fleece' if f else 'field', top=FLEECE if f else SAND, legs=SAND, shoe=(122, 100, 72), uni=dict(kind='pixel', rank=q[0], fleece=f, at=at), hand=.82 if s.get('hand', 1) >= .8 else s.get('hand', .82))
+
+
+# ------------------------------------------------------------------------------------------------ arms round each other's shoulders
+def round_shoulders(F):
+    """A line of people facing us, arms round each other's shoulders (Sam, 31 Dec: "arms around each other"). F: the film (FROM_PLAN). In its plan `A hand L: on B` then means: his arm goes behind B's back and his hand comes to rest on
+    B's FAR shoulder (everywhere else `on B` is the near one, from the front). The arm is put behind B by its depth, so the kit's own clipping hides what B's body hides. Returns extra(t) for the film's file: those hands, on top of the
+    shoulders they hold, wherever the two of them are as they sway."""
+    was, P, deep = F.spot, __import__('blocks_people'), []
+
+    def spot(s, w, mk, sd, to, t, view):
+        if to[0] != 'on' or to[1] not in F.cast or view != 'front':
+            return was(s, w, mk, sd, to, t, view)
+        if deep:                                                    # asked only where the other's shoulders are: his own arms hang meanwhile (each waited for the other's for ever)
+            return F.named_at(w, mk, sd, 'hang', t, view)
+        cam, _ = F.level(s['view'])
+        x, d = F.seen(s['view'], mk['x'], mk['d'])
+        o = F.mark(to[1], t)
+        deep.append(1)
+        try:
+            f = F.frame(s, to[1], o, t, plain_=True)
+        finally:
+            deep.pop()
+        G = P.laid(to[1], f[0], f[1])
+        ox, od = F.seen(s['view'], o['x'], o['d'])
+        q = max((G['sh' + j] for j in 'LR'), key=lambda j: abs(ox + j[0] - x))
+        X, Y = cam.p(ox + q[0] * 1.02, od, o['up'] + q[1] + .045)
+        X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
+        k = cam.ppm(d, mk['up'])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, d - od - .16])
+    F.spot = spot
+
+    def extra(t):
+        s, st = F.shot(t), F.state(t)
+        out = []
+        for p in st['people']:
+            for sd in 'LR':
+                a, b, _ = F.now(F.K[p['who']]['hand ' + sd], t)
+                to = (b or a or {}).get('at')
+                if to and to[0] == 'on' and to[1] in F.cast:
+                    G = P.laid(p['who'], p['f'], p['view'])
+                    c = F.cast[p['who']]
+                    X, Y = p['X'] + G['hand' + sd][0] / p['m'], p['Y'] - G['hand' + sd][1] / p['m']
+                    r = B.hand_r(c) * G['k'] / p['m']
+                    skin = tuple(B.face_of(c).P['col']['skin'])
+                    cam = B_cam(st)
+                    near = min(q['d'] for q in st['people']) - .3
+                    out.append((near, lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: _hand(im, cam, X, Y, r, skin, m), (round(X, 2), round(Y, 2), p['who'], sd)))
+        return out
+    return extra
+
+
+def B_cam(st):
+    import body
+    return body.Cam(*st['cam']) if not hasattr(st['cam'], 'P') else st['cam']
+
+
+def _hand(img, cam, X, Y, r, skin, m):
+    """A circle hand laid on a shoulder: flat, one thin line, drawn four times too big and brought down."""
+    from PIL import Image, ImageDraw
+    import houseline
+    (x, y), k = cam.P(X, Y), cam.S(1.)
+    R, n = r * k, 4
+    w = max(1., houseline.nib(k / m))
+    a = int(np.ceil(R + 3))
+    x0, y0 = int(np.floor(x)) - a, int(np.floor(y)) - a
+    size = 2 * a + 1
+    big = Image.new('L', (size * n, size * n), 0)
+    c = ((x - x0) * n, (y - y0) * n)
+    disc = lambda q, v, im: ImageDraw.Draw(im).ellipse([c[0] - q * n, c[1] - q * n, c[0] + q * n, c[1] + q * n], fill=v)      # noqa: E731
+    disc(R + w / 2, 255, big)
+    img.paste(Image.new(img.mode, (size, size), tuple(FL.INK) + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), big.resize((size, size), Image.BOX))
+    big = Image.new('L', (size * n, size * n), 0)
+    disc(R - w / 2, 255, big)
+    img.paste(Image.new(img.mode, (size, size), skin + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), big.resize((size, size), Image.BOX))

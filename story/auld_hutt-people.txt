@@ -1,16 +1,48 @@
-# The film template's people (source/satire_template.py). Copy this file to story/NAME-people.txt with the template, then change
-# what each person's lines say. Every person here becomes one of the house's flat 2D people (source/blocks_people.py), front, side and back. The words a
-# line may use are at the top of source/people.py. A real person: `head: house NAME`, once references/faces/NAME has their traced head.
+# Auld Lang Syne, the hutt part (31 Dec): the five models of Andrew the Hutt. Invented women from Eastern Europe, 28 to 36, all different; floor-length, high-necked, long-sleeved gold gowns with a red trim, a plain iron cuff
+# on one wrist. He is the joke, never they: bored, fed up, ordinary standing poses. Prince Andrew himself is no person of this file: source/blocks_auld_hutt.py draws him on the piece `hutt platform`.
 
-# A: the one on the left (invented)
-body: 1.80 m, build average, man
-skin: pale | hair: side, 70 56 44
-face: jaw_wide +
-eyes: 90 110 130
-outfit: suit 60 70 90, shirt white, tie 150 40 44, trousers 60 70 90, shoes 40 34 34
+# magda: Magda, 34, tall and fair (uniform)
+body: 1.80 m, build slim, woman
+skin: 240 202 180 | hair: long, 212 180 112
+face: face_long +
+eyes: 104 130 146 | lips: 190 112 104
+outfit: jumper 214 172 74
+flat: hutt gown cuff R
 
-# B: the one on the right (invented)
-body: 1.68 m, build hourglass, woman
-skin: olive | hair: bob, 150 56 40
-eyes: 84 96 70 | lips: 186 96 92
-outfit: jumper 150 60 70, trousers 50 46 50, shoes 60 44 40
+# oksana: Oksana, 35, short and sturdy (uniform)
+body: 1.60 m, build full, woman
+skin: 232 184 156 | hair: bob, 92 62 46
+face: face_wide +
+eyes: 92 72 52 | lips: 178 100 92
+outfit: jumper 214 172 74
+flat: hutt gown cuff R
+
+# irina: Irina, 31, auburn (uniform)
+body: 1.69 m, build hourglass, woman
+skin: 244 208 188 | hair: bun, 150 74 44
+face: jaw_wide -
+eyes: 96 122 88 | lips: 188 104 92
+outfit: jumper 214 172 74
+flat: hutt gown cuff L
+
+# petra: Petra, 29, broad-shouldered, black hair (uniform)
+body: 1.75 m, build athletic, woman
+skin: 222 172 138 | hair: pony, 44 36 40
+face: jaw_wide +, nose_long +
+eyes: 74 58 46 | lips: 168 88 82
+outfit: jumper 214 172 74
+flat: hutt gown cuff L
+
+# zoya: Zoya, 36, brown curls, glasses (uniform)
+body: 1.65 m, build straight, woman
+skin: 238 196 172 | hair: curly, 112 74 50
+face: nose_wide +
+glasses: 60 56 60
+eyes: 98 110 118 | lips: 184 110 102
+outfit: jumper 214 172 74
+flat: hutt gown cuff L
+
+# andrew: Prince Andrew, 66, as a man in a suit. In the film he is never in a shot's `people:`: the creature sings this one's lines (blocks_auld_hutt)
+head: house andrew
+body: 1.83 m, build heavy, man
+outfit: suit 34 36 46, shirt 238 236 230, tie 30 30 36, trousers 34 36 46, shoes 30 28 30

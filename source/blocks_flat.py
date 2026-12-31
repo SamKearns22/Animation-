@@ -2610,6 +2610,8 @@ def proportions(who):
 
 def shadow(S, G, floor=0.):
     """The soft-edged flat shadow under planted feet, a plain ellipse."""
+    if G['s'].get('afloat'):                                         # a hologram stands on nothing and throws no shadow (blocks_auld_musk)
+        return
     x = [G[a + sd][0] for a in ('heel', 'ball') for sd in 'LR']
     if G['J']['F'].get('fall'):                                      # blocks_falls: under all of him that is near the floor
         x = [p[0] for p in (G['J']['P'], G['J']['at'](B.SHY), G['heelL'], G['heelR']) if p[1] < floor + .5] or [G['J']['P'][0]]

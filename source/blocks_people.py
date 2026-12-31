@@ -183,6 +183,8 @@ def _dressed(s, d, sex, age, no):
         if d['flat'].split()[0] in ('gown', 'swirl'):
             import blocks_chamber as CH
             s = CH.dress_as(s, d['flat'])
+        elif d['flat'].startswith('hutt gown'):                         # Auld Lang Syne: the five women chained to Andrew the Hutt
+            s = __import__('blocks_auld_hutt').dress_as(s, d['flat'])
         else:                                                           # working clothes (blocks_uniforms: The Patriots 2, 24 Dec); one nobody has drawn yet is said, never a crash
             try:
                 import blocks_uniforms as UN
@@ -250,7 +252,7 @@ def as_before(film, w, d):
     if not d.get('house'):
         return
     n = d['house']['name'].split('_')[0]
-    want = [k for k in ('height', 'figure', 'outfit') if not d.get(k)]
+    want = [k for k in ('height', 'figure', 'outfit') if not d.get(k) and not (k == 'outfit' and os.path.exists(os.path.join(HERE, f'blocks_{n}.py')))]      # clothes drawn in a file of their own are never swapped for an older film's
     if not want:
         return
     import subprocess
@@ -311,7 +313,7 @@ class Actor:
         import blocks_speech as BS
         self.who, self.seed, self.seat = who, seed, seat
         self.f0 = PO.stand(who) if seat is None else PO.sit(who, h=seat)
-        self.L = [BS.Lips(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None) for q in lines]
+        self.L = [BS.Lips(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None, bool(q.get('sung'))) for q in lines]
         self.beats = [BS.Beats(words(q), (q['_voice'], rate, q['start']) if q.get('_voice') is not None and rate else None, seed + i, q['text']) for i, q in enumerate(lines)]
         r, t, self.blinks = np.random.default_rng(seed + 40), float(np.random.default_rng(seed).uniform(.4, 2.2)), []
         while t < dur:

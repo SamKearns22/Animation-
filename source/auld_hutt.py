@@ -27,5 +27,11 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_hutt')
 
+
+def extra(t):
+    """Andrew the Hutt on his platform, and the chains to the five women's cuffs."""
+    import blocks_auld_hutt
+    return blocks_auld_hutt.extra(FROM_PLAN, t)          # noqa: F821
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
