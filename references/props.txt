@@ -174,3 +174,10 @@ suburb homes: references/keyboard-karen/street/02-detached.jpg; references/keybo
 big car: references/keyboard-karen/car/04-front.jpg; references/keyboard-karen/car/08-rear-ph.jpg
 gaza whirl: references/keyboard-karen/dust/01-amboseli-dust-devil.jpg; references/keyboard-karen/dust/02-dust-devil-uae.jpg
 gaza dust: references/keyboard-karen/dust/03-remolino.jpg; references/keyboard-karen/dust/04-whirlwind--serengeti.jpg
+
+# Auld Lang Syne, kyiv (31 Dec: source/places_auld_kyiv.py)
+bunker vault: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg; references/auld-lang-syne/kyiv/uniform-4-bbc2023.jpg
+bunker screens: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker flag: references/faces/zelensky/08-front-britannica-mar2025.jpg
+bunker rack: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker table: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
