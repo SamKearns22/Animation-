@@ -11,10 +11,11 @@
 - "Anime Cortana was done much better in Halo No No": she is drawn again, measured off that film's own frames (`_sprite`): long bob, one deep lock in the fringe, pointed chin, big eyes with a heavy lash and two lights, scan lines, stronger glow; .72 m tall. The first one was drawn from memory of it, not measured: that was the mistake.
 - "Huang's arm goes behind his back in the next shot": his left hand carried on reaching for hers over the cut. In a shot from behind, give every hand of the shot before a `rest` of its own.
 - "The whoosh effect between cuts not necessary": the camera's turn is gone; a plain cut at 3.0.
+- "Chinese woman's left arm looks small and weird" (17:16): the plan had her hand reach to Jensen's, too near her for a whole arm, so the kit drew the forearm short, pointing at us. Her arm now hangs at its full length and his left hand is down. When the plan check says a hand is "4 cm short", look at the ARM's length too, not only whether the hands touch.
 
 ## Traps
 - A fond look with `worry` over .5 is taken for a grave one: keep `loving` under that.
-- The plan check says the hands are about 4 cm short and that Musk sings with his back to us: looked at, they touch, and the back is meant.
+- The plan check says his right hand is about 4 cm short of her arm and that Musk sings with his back to us: looked at, it touches, and the back is meant.
 - **The clipping check flags the full-size clip** (0 to 2.75 s: Jensen's left arm and body into Musk's right side, 7 to 12 cm; "not sendable"). Looked at, big: Musk is drawn whole in front of him and nothing shows through. The marks are too close in depth (3.48 and 3.45 m): stand Musk about 20 cm nearer if the scene is ever drawn again.
 - The plain word SPACEX is in our own letters, not the company's logo.
 
