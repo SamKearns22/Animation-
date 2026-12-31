@@ -190,3 +190,10 @@ square lamp: references/power-crime-action/column-1.jpg
 village sky: references/auld-binface/fireworks-2.jpg
 fireworks: references/auld-binface/fireworks-1.jpg; references/auld-binface/fireworks-2.jpg; references/auld-binface/fireworks-3.jpg
 village green: references/auld-binface/village-1-cavendish-green.jpg; references/auld-binface/village-2-cavendish-church.jpg; references/auld-binface/village-3-church-phone-box.jpg
+
+# Auld Lang Syne, kyiv (31 Dec: source/places_auld_kyiv.py)
+bunker vault: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg; references/auld-lang-syne/kyiv/uniform-4-bbc2023.jpg
+bunker screens: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker flag: references/faces/zelensky/08-front-britannica-mar2025.jpg
+bunker rack: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg
+bunker table: references/auld-lang-syne/kyiv/bunker-1-npr2024.jpg

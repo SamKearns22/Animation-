@@ -44,12 +44,12 @@ C = 'c'                                  # a corner, in a list of points for cur
 def _gown(S, G, m):
     o, n = On(S, G, m), FL._neck_w(G)
     if o.side:
-        o.piece([(-.5, .035), (.5, .035), (.5, -.020), (-.5, -.020)], RED, .8)
+        o.piece([(-.5, .165), (.5, .165), (.5, .060), (-.5, .060)], RED, .8)
         return
     yoke = [(-.5, .7), (.5, .7), (.5, .425), (.16, .405), (0, .392), (-.16, .405), (-.5, .425)]
     o.line(yoke[2:], .8)                                                    # a plain seam across the chest: a yoke, up to the neck
-    o.line([(0, .392), (0, .06)], .7)
-    o.piece([(-.5, .050), (.5, .050), (.5, -.012), (-.5, -.012)], RED, .8)
+    o.line([(0, .392), (0, .165)], .7)
+    o.piece([(-.5, .165), (.5, .165), (.5, .060), (-.5, .060)], RED, .8)             # a sash at the waist: the skirt covers its foot
 
 
 def _gown_collar(S, G):
@@ -67,7 +67,7 @@ def _gown_arm(S, G, sd, path, rr, m):
 
 
 def _folds(S, G, m, A, B_):
-    """The skirt: a red sash at the waist, long soft folds, a red band round the hem; A, B_: its two edges, waist to hem. (No red panel down the front, as the old film had: against the red platform it read as a gap
+    """The skirt: long soft folds, a red band round the hem; A, B_: its two edges, waist to hem. (No red panel down the front, as the old film had: against the red platform it read as a gap
     between two trouser legs.)"""
     n = len(A)
     at = lambda x, i: A[i] + (B_[i] - A[i]) * x                             # noqa: E731
@@ -76,9 +76,8 @@ def _folds(S, G, m, A, B_):
         if len(q) > 2:
             S.line(np.array(q), .7, dk(GOLD, .62), clip=m)
     out = .02 * G['k']
-    for i0, i1 in ((0, max(2, int(n * .055))), (int(n * .935), n)):
-        a, b = [A[i] for i in range(i0, i1)], [B_[i] for i in range(i0, i1)]
-        S.shape(S.poly(np.array([q + [-out, 0] for q in a] + [q + [out, 0] for q in b[::-1]])), RED, .8, clip=m)
+    a, b = [A[i] for i in range(int(n * .935), n)], [B_[i] for i in range(int(n * .935), n)]
+    S.shape(S.poly(np.array([q + [-out, 0] for q in a] + [q + [out, 0] for q in b[::-1]])), RED, .8, clip=m)
 
 
 FL.KIT['hutt_gown'] = dict(paint=_gown, collar=_gown_collar, arm=_gown_arm)
