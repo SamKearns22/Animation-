@@ -10,8 +10,10 @@ In a people file, one line:   flat: auld_protest WORD[, more]
 
 Held (a plan's `A holds: ...`, with `A arms: placard`, `aloft` or `stick`):  `both oppose` her sign | `both free` the FREE PALESTINE board | `R flag` a Palestinian flag on a stick
 
+A board held `aloft` stands higher than a person's own drawing page: give whoever holds it `above` (metres), as source/auld_protest.py does, or its top is cut off.
+
 HER SIGN (Sam's rule, Power Crime Action): I OPPOSE / GENOCIDE / I SUPPORT, and what comes under it is always hidden behind something. The words that would be there are in no file of this project and no drawing: SIGN holds
-three lines, and nothing here can letter a fourth. The blank part below them must be covered in every picture: `python3 source/blocks_auld_protest.py sign T [T ...]` draws those moments twice, the second time with the lower part in
+three lines, and nothing here can letter a fourth. The blank part below them must be covered in every picture: `python3 source/auld_protest_sign.py` draws every frame of the scene twice, the second time with the lower part in
 another colour, and says how many dots of it can be seen (0 is right).
 
   dress(s, words) .......... puts it on a CAST entry (blocks_uniforms.dress_as calls it)
@@ -349,10 +351,10 @@ def _st(G, sd, name):
     lu, lf = s['uarm'] * k, s['farm'] * k + .72 * r
     at = lambda x, y: FL.body(G, [(x * o, y)])[0]                        # noqa: E731
     if name == 'placard':
-        H, d = at(.218 if not G['side'] else FL._w(G, .22)[1] + .16, .215 * s.get('size', 1.) / .92), (ax * o * .10 + up)
+        H, d = at(.240 if not G['side'] else FL._w(G, .22)[1] + .16, .365 * s.get('size', 1.) / .92), (ax * o * .10 + up)
     elif name == 'aloft':
         q = PO.spots(G)['crown']
-        H, d = q + ax * o * .325 * k + up * .050 * k, (-ax * o * .10 + up)
+        H, d = q + ax * o * .325 * k + up * .015 * k, (-ax * o * .10 + up)
     else:
         H, d = at(FL._joint(s) + .070 if not G['side'] else FL._w(G, .3)[1] + .20, .370), (ax * o * .22 + up)
     d = B.unit(np.asarray(d, float))
@@ -401,7 +403,7 @@ def _card(S, G, sd, how, w, y0, y1):
     return go, S.poly(go([(-w / 2, y0), (w / 2, y0), (w / 2, y1), (-w / 2, y1)]))
 
 
-HERS, LINE = (.43, -.215, .335), .015   # her card: width, foot and top (metres from her hands); everything under LINE must be hidden behind something
+HERS, LINE = (.47, -.300, .242), -.075   # her card: width, foot and top (metres from her hands); everything under LINE must be hidden behind something
 SEEN = []                               # (the last drawing's) where the part that must be hidden lies
 
 
@@ -415,21 +417,21 @@ def oppose(S, G, sd, how):
     if LOWER[0] != CARD:
         S.fill(S.poly(at([(-w / 2, y0), (w / 2, y0), (w / 2, LINE), (-w / 2, LINE)])) & m, LOWER[0])
     if G['view'] != 'back':
-        _words(S, at, SIGN, w * .86, y1 - .028, (36, 34, 40), size=.076, gap=.022)
+        _words(S, at, SIGN, w * .79, y1 - .028, (36, 34, 40), size=.076, gap=.022)
     if not how.get('free'):
         PO._thumbs(S, G, sd, how.get('two'))
 
 
 def free(S, G, sd, how):
     """The FREE PALESTINE board: a wide one, on the hands of whoever holds it up over his head."""
-    w, y0, y1 = .74, -.030, .275
+    w, y0, y1 = .74, -.030, .248
     got = _card(S, G, sd, how, w, y0, y1)
     if got is None:
         return
     at, m = got
     S.shape(m, CARD, 1)
     if G['view'] != 'back':
-        _words(S, at, ('FREE', 'PALESTINE'), w * .74, y1 - .026, (36, 34, 40), size=.108, gap=.020)
+        _words(S, at, ('FREE', 'PALESTINE'), w * .74, y1 - .024, (36, 34, 40), size=.096, gap=.018)
     if not how.get('free'):
         PO._thumbs(S, G, sd, how.get('two'))
 
@@ -468,9 +470,9 @@ FL.CHEST_WIDE.update(('oppose', 'free'))
 
 # ------------------------------------------------------------------------------------------------ the crowd behind them
 """The square behind the singers: rows of protesters, mostly older, in autumn coats, some with flags. Each is drawn once for each mouth (and each beat of a flag), kept on disk, and sways as one piece about their feet."""
-ROWS = ((9.4, 9), (10.9, 11), (12.6, 12), (14.6, 14), (17.0, 15))       # metres from the lens, how many
-SWAY = [dict(turn=2.4, secs=3.2)]        # how far they lean (degrees), seconds for there and back: the film may set it to the song's own beat
-HAZE = (186, 196, 200)
+ROWS = ((6.3, 7), (7.7, 9), (9.5, 11), (11.8, 13), (14.8, 15))          # metres from the lens, how many
+LEAN = 2.6                               # how far they sway each way (degrees), on the song's own beat
+HAZE, DARK = (34, 44, 78), (.30, .52)    # the night the far rows sink into; how much of the day is gone from the nearest row and the farthest (the singers in front: .26)
 COATS = ((124, 78, 50), (168, 128, 82), (70, 104, 84), (112, 62, 86), (78, 82, 96), (190, 144, 70), (160, 82, 56), (62, 78, 108), (92, 104, 74), (128, 52, 56), (150, 140, 124), (56, 60, 70))
 SCARVES = ((214, 196, 150), (188, 84, 66), (92, 126, 126), (72, 92, 122), (206, 178, 106), (226, 220, 206), None, None)
 _CARDS = {}
@@ -501,7 +503,7 @@ def _crowd_cards(view):
 
     import body as BY
     k = BY.SS
-    key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, 7)).encode()).hexdigest()[:12]
+    key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, DARK, 8)).encode()).hexdigest()[:12]
     if key in _CARDS:
         return _CARDS[key]
     f = os.path.join(os.path.dirname(HERE), 'out', f'auld_protest-crowd-{key}.pkl')
@@ -550,7 +552,12 @@ def _one(job):
             g['arms'], g['held'] = {fl: 'stick', 'RL'[fl == 'R']: 'hang'}, {fl: dict(kind='flag', phase=q / 4)}
         G = FL.track(who, [g], view='front')[0]
         im, x0, y0 = BC.card(G, dict(px=ppm, ox=ox, oy=oy)) if not fl else _wide(BC, G, ppm, ox, oy)
-        h = float(np.interp(d, [9, 17], [.16, .40]))
+        import places_parts              # noqa: F401  (first: places_estate and places_furniture read each other)
+        import places_estate as PE
+        from PIL import Image
+        far = [ROWS[0][0], ROWS[-1][0]]
+        im = np.array(PE.nightfall(Image.fromarray(im), float(np.interp(d, far, DARK))))
+        h = float(np.interp(d, far, [.04, .30]))
         im[..., :3] = np.round(im[..., :3] * (1 - h) + np.array(HAZE) * h).astype(np.uint8)
         cards.append((im, x0, y0))
     return dict(d=d, foot=(ox, oy), cards=cards, late=late, beat=beat, flag=bool(fl))
@@ -573,19 +580,18 @@ def _wide(BC, G, ppm, ox, oy):
     return np.dstack([np.clip(col, 0, 255), a * 255]).round().astype(np.uint8), x0, y0
 
 
-def crowd(t, view, singing=True):
-    """For a film's own extra(t): the crowd's rows, [(metres from the lens, draw(img), what tells one drawing from the next)]. view: dict(up=, horizon=, lens=) as the places file has them."""
+def crowd(t, view, sway=lambda t: 0., singing=True):
+    """For a film's own extra(t): the crowd's rows, [(metres from the lens, draw(img), what tells one drawing from the next)]. view: dict(up=, horizon=, lens=) as the places file has them.
+    sway: the song's own (FROM_PLAN.song.sway), so they go the way the singers in front go."""
     from PIL import Image
     C = _crowd_cards(view)
     n = int(round(t * 12)) // 2                                          # they move on every second picture, like the people in front
     t = n / 6.
-    w = SWAY[0]
 
     def row(d):
         def go(img):
             for q in (q for q in C if q['d'] == d):
-                u = t / w['secs'] + q['late'] * .35
-                a = w['turn'] * math.sin(2 * math.pi * u)
+                a = -LEAN * float(sway(t + q['late'] * .3)) * (1 + q['late'] * .8)      # nobody quite in step
                 i = int((t * 2.2 + q['beat'] * 3) % 2) if singing else 0
                 if q['flag']:
                     i = int((t * 2.4 + q['beat'] * 4) % 4)

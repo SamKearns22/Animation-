@@ -1,50 +1,95 @@
-# Auld Lang Syne, the protest: a test of this part's people and place, not the film (the main chat writes that). Every word a plan knows is at the top of source/film_plan.py.
+# Auld Lang Syne, shot 9: Trafalgar Square on New Year's night. The old lady with her sign, the police and the protesters all sing (Sam, 31 Dec). 68 frames, not one more. Every word a plan knows: the top of source/film_plan.py.
 pace: 1
+song: auld-lang-syne | from 87.8400
 
-line 1 oldlady: Should auld acquaintance be forgot, and never brought to mind? | at 0.5, takes 5.5
-line 2 senior: Should auld acquaintance be forgot, and never brought to mind? | at 0.5, takes 5.5
+line 1 oldlady+walter+senior+amina+constable+sergeant+hassan+policewoman+bobby+graham+maureen+dorothy+linda+keith+desmond: We'll take a cup of kindness yet, | at 0, takes 5.67, sung
 
-## shot square (everybody, mid-song): to 3.4
+## shot square (everybody, fireworks over the square): to 2.8333
 view: square
 people: oldlady, walter, senior, amina, constable, sergeant, hassan, policewoman, bobby, graham, maureen, dorothy, linda, keith, desmond
-oldlady: at -0.22 4.6, faces us
+oldlady: at -0.14 3.6, faces us
+senior: at 0.44 3.7, faces us
+hassan: at -0.76 3.7, faces us
+policewoman: at 0.92 3.8, faces us
+linda: at -1.26 3.85, faces us
+constable: at 0.16 4.5, faces us
+graham: at -0.46 4.5, faces us
+desmond: at 0.82 4.55, faces us
+sergeant: at -1.23 4.6, faces us
+bobby: at 1.46 4.6, faces us
+amina: at 1.5 4.0, faces us
+keith: at -1.8 4.6, faces us
+walter: at -0.1 2.55, faces us
+maureen: at -0.66 2.85, faces us
+dorothy: at 0.58 2.85, faces us
+walter sits: 0.04
+maureen sits: 0.42 on a chair
+dorothy sits: 0.42 on a chair
 oldlady holds: both oppose
 oldlady arms: placard
-walter: at -0.17 3.45, faces us
-walter sits: 0.10
 walter holds: both free
 walter arms: aloft
-senior: at 0.46 4.6, faces us
-hassan: at -0.92 4.65, faces us
-policewoman: at 1.12 4.7, faces us
-linda: at -1.52 4.8, faces us
-constable: at 0.14 5.6, faces us
-graham: at -0.58 5.6, faces us
-desmond: at 0.84 5.65, faces us
-sergeant: at -1.28 5.7, faces us
-bobby: at 1.56 5.75, faces us
-amina: at 1.66 5.0, faces us
-keith: at -2.0 5.6, faces us
-maureen: at -0.98 3.6, faces us
-maureen sits: 0.42 on a chair
-dorothy: at 0.72 3.6, faces us
-dorothy sits: 0.42 on a chair
-oldlady face: sincere
-senior face: calm
-walter face: hopeful
-maureen face: sincere
-dorothy face: hopeful
-hassan face: hopeful
-linda face: sincere
-graham face: calm
-desmond face: hopeful
-amina face: hopeful
-keith face: calm
-constable face: calm
-sergeant face: sincere
-policewoman face: hopeful
-bobby face: sincere
+oldlady face: joyful big
+walter face: joyful big
+senior face: joyful
+amina face: joyful
+constable face: joyful
+sergeant face: joyful big
+hassan face: joyful big
+policewoman face: joyful
+bobby face: joyful
+graham face: joyful
+maureen face: joyful
+dorothy face: joyful
+linda face: joyful
+keith face: joyful
+desmond face: joyful big
+oldlady sways: some
+walter sways: some
+senior sways: some
+amina sways: some
+constable sways: some
+sergeant sways: some
+hassan sways: some
+policewoman sways: some
+bobby sways: some
+graham sways: some
+maureen sways: some
+dorothy sways: some
+linda sways: some
+keith sways: some
+desmond sways: some
 
-## shot waist (closer, the same spot): to end +0.6
+## shot waist (nearer, from the same spot: they sing on): to 5.6667
 view: square waist
 people: oldlady, walter, senior, amina, constable, sergeant, hassan, policewoman, bobby, graham, maureen, dorothy, linda, keith, desmond
+oldlady face: joyful big
+walter face: joyful big
+senior face: joyful
+amina face: joyful
+constable face: joyful
+sergeant face: joyful big
+hassan face: joyful big
+policewoman face: joyful
+bobby face: joyful
+graham face: joyful
+maureen face: joyful
+dorothy face: joyful
+linda face: joyful
+keith face: joyful
+desmond face: joyful big
+oldlady sways: some
+walter sways: some
+senior sways: some
+amina sways: some
+constable sways: some
+sergeant sways: some
+hassan sways: some
+policewoman sways: some
+bobby sways: some
+graham sways: some
+maureen sways: some
+dorothy sways: some
+linda sways: some
+keith sways: some
+desmond sways: some

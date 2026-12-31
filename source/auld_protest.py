@@ -27,12 +27,15 @@ import film_plan                 # noqa: E402
 import blocks_auld_protest as protest      # noqa: E402  (their clothes, her sign, the board, the flags, the crowd behind)
 
 film_plan.film(globals(), 'auld_protest')
-VIEWS = {'square': dict(up=2.3, horizon=700, lens=1334), 'square waist': dict(up=2.3, horizon=640, lens=2100)}      # as in story/auld_protest-places.txt
+VIEWS = {'square': dict(up=1.6, horizon=860, lens=1200), 'square waist': dict(up=1.6, horizon=660, lens=1800)}      # as in story/auld_protest-places.txt
+
+protest.B.CAST['walter']['above'] = .32      # the board he holds up stands over his head: his drawing's page is that much taller
 
 
 def extra(t):
     """The crowd behind the singers, between the Gallery and them."""
-    return protest.crowd(t, VIEWS[FROM_PLAN.state(t)['view']])      # noqa: F821
+    return protest.crowd(t, VIEWS[FROM_PLAN.state(t)['view']], FROM_PLAN.song.sway)      # noqa: F821
+
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
