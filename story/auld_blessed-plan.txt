@@ -4,6 +4,16 @@ song: auld-lang-syne-film | from 59
 
 line 1 brand+jesus: forgot, and never brought to mind? | at 0.3, takes 6.2, sung
 
+# one on each pump (the plan's `wingdown` times)
+sound: armpit fart 1 | at 3.0, gain .9
+sound: armpit fart 2 | at 3.5, gain .9
+sound: armpit fart 3 | at 4.0, gain .9
+sound: armpit fart 4 | at 4.5, gain .9
+sound: armpit fart 2 | at 5.08, gain .9
+sound: armpit fart 1 | at 5.58, gain .9
+sound: armpit fart 4 | at 6.08, gain .9
+sound: armpit fart 3 | at 6.58, gain .9
+
 ## shot one (finger guns, then the armpit): to 7
 view: blessed cell
 voice: over
