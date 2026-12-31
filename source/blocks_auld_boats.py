@@ -276,6 +276,19 @@ def starts(F, G):
     _moved(F, off)
 
 
+def shrugs(F, who, a, b, high=.065):
+    """From a to b seconds: his shoulders go up to his ears, stay, and drop (the hands are the plan's: `hand R: to`)."""
+    was = F.frame
+
+    def frame(s, w, mk, t, plain_=False):
+        f, *q = was(s, w, mk, t, plain_)
+        if w == who and a < t < b:
+            u = min(1., (t - a) / .16, (b - t) / .16)
+            f['shrug'] = {sd: high * u for sd in 'LR'}
+        return (f, *q)
+    F.frame = frame
+
+
 def hops(F, shot, G):
     """In that shot: up and down on the beat of the song, down on it. G: {who: how high, metres}."""
     def off(w, t):
