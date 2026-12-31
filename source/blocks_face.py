@@ -1313,7 +1313,7 @@ class Draw:
         if rustic.ON[0]:                                            # calmer eyes (rustic.calm)
             op, small = rustic.calm(op, e['iris'][2], float(np.max(lo[:, 1] - up[:, 1])))
             e = {**e, 'low': 2.4, 'lash': 4.6 if small < .958 else 4.0, 'iris': (*e['iris'][:2], e['iris'][2] * small)}
-            c = {**c, 'white': rustic.WHITE}
+            c = {**c, 'white': c.get('own_white', rustic.WHITE)}      # own_white: the hologram's
         op *= 1 - ex.get('blink', 0)                               # both inner corner to outer corner, or left to right
         q = np.linspace(0, 1, 40)
         base = lo.copy()

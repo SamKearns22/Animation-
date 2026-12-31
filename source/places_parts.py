@@ -532,3 +532,4 @@ import places_library  # noqa: E402,F401  (registers the Royal Library at Windso
 import places_pressroom  # noqa: E402,F401  (registers the Pentagon press room: backdrop, oval sign, flags, lectern with its seal; First Strike, 28 Dec)
 import places_havana  # noqa: E402,F401  (registers Havana's naval yard at night, its school bus and its end; First Strike, 28 Dec)
 import places_suburb   # noqa: E402,F401  (registers an American suburb's houses and the big car; Keyboard Karen, 29 Dec)
+import places_auld_musk  # noqa: E402,F401  (registers a hall of computers: racks, cable trays, a hologram's projector; Auld Lang Syne, 31 Dec)

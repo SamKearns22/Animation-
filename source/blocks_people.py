@@ -250,7 +250,7 @@ def as_before(film, w, d):
     if not d.get('house'):
         return
     n = d['house']['name'].split('_')[0]
-    want = [k for k in ('height', 'figure', 'outfit') if not d.get(k)]
+    want = [k for k in ('height', 'figure', 'outfit') if not d.get(k) and not (k == 'outfit' and os.path.exists(os.path.join(HERE, f'blocks_{n}.py')))]      # clothes drawn in a file of their own are never swapped for an older film's
     if not want:
         return
     import subprocess
