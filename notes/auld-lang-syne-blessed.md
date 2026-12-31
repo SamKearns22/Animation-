@@ -6,7 +6,7 @@
 **Pumps land at (clip seconds):** 3.0, 3.5, 4.0, 4.5, 5.08, 5.58, 6.08, 6.58. **Sounds:** one of `armpit fart 1` to `4` on each, in the plan's `sound:` lines; the clip carries them with the song.
 **Added:** three short lines of air under the elbow at each pump, so the joke reads with the sound off. To take them out: delete `extra` in source/auld_blessed.py. The window shows night, not Blessed's day.
 **Lost:** arm in arm and their singing (the brief has nobody sing). The old moonlit cell is still in the places file (`cell night`).
-**Full size:** `python3 source/auld_blessed.py final animations/parts/auld-blessed-full.mp4 --nostamp`, only when the main chat asks.
+**Full size, DONE (31 Dec, 16:33, Sam's Y in this chat):** `animations/parts/auld-blessed-full.mp4`, 1080 x 1920, 7.0 s, no stamp, the same picture as the small clip. To draw it again: `python3 source/auld_blessed.py final out/auld-blessed-full.mp4 --nostamp` (about 4 minutes).
 **How:** place `blessed cell` in story/auld_blessed-places.txt; arms `tucked`, `wingup`, `wingdown`, `slapup`, `slapdown`, `belly`, and `hysterics` and `puff`, in source/blocks_auld_blessed.py. The pump and slap times stand in the plan's `arms:` lines and in PUMPS and SLAPS of source/auld_blessed.py, the pumps in the `sound:` lines too: change them together. source/blocks_flat.py now reads f['fold'] (how far a body facing us may fold forward; left out, .84 as before, so no other film changes).
 
 # Round one (older)

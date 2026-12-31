@@ -1,18 +1,19 @@
 # Auld Lang Syne, part "binface": the English village
 
-## Where it stands (31 Dec, on Sam's second account)
-- **Done:** the whole scene, one shot, 138 drawings (11.5 s): `story/auld_binface-plan.txt`. Picture: notes/auld-lang-syne-pics/binface-group.jpg (3.1 s). Clip: animations/parts/auld-binface.mp4, 138 drawings, looked at drawing by drawing on sheets, not heard; clean, without subtitles (they go on at the end, with the joined film).
-- **Shared fireworks:** `source/fireworks.py` (how to use it is at its top); any place can have them.
-- **Not made:** a full-size version (only after Sam's yes to the joined film).
+## Where it stands (31 Dec, round two)
+- **Done:** the whole scene again to Sam's round-two notes, two shots, 131 drawings (10.9167 s): `story/auld_binface-plan.txt`. Small clip: animations/parts/auld-binface.mp4, clean, without subtitles; looked at on sheets, not heard.
+- **Not made:** a full-size version (the main chat says when).
 
 ## What happens
-0 to 3.0 s: down from high over the village to the ring, everybody swaying and singing but Farage. 3.2 to 4.7: in on Farage, bewildered, eyes left, then right. 5.1 to 6.1: out a little: Binface on his own left (right of the picture), Yusuf on his own right. To 7.4: the awkward moment: they look at one another, nobody of the three sings. 7.4 to 9.1: all three laugh (Binface with bin and shoulders). From 8.4: all three sing "lang syne" with the ring to the end.
+- 0 to 2.92 s, overhead: down over the whole village, roofs, green, pond, fireworks over the roofs below us, the ring of people small in the middle, singing; the camera sinks slowly.
+- 2.92 (on "lang"): a CUT to Farage's face filling the page, nobody beside him; puzzled, eyes left (3.9), then right (4.8). A cut and not a dive: flying in passed Count Binface at full size and gave the reveal away.
+- 5.7 to 6.7: out: Yusuf on one side, Count Binface on the other, holding his hands. 6.7 to 8.2: the awkward look, nobody singing, hardly swaying. 8.2 to 9.8: all three laugh. From 9.4: they sway together, happy, to the end.
 
 ## For the film
-- People: farage, binface, yusuf, joan, colin, priya, ted, beth, marcus (story/auld_binface-people.txt; `source/blocks_auld_binface.py`). Place `village` (`source/places_auld_binface.py`), views `above`, `village`, `close`, `three`.
-- **New plan words, for any film** (top of `source/film_plan.py`): `camera travels: VIEW on SOMEBODY from TIME by TIME | ...` (the camera itself goes from view to view of one place) and `A laughs: from TIME by TIME`.
-- Binface has no mouth: the bin dips with each sung word, and nods, turns, tilts and shakes when he laughs. No feeling shows on him.
+- People: farage, binface, yusuf, joan, colin, priya, ted, beth, marcus (story/auld_binface-people.txt; `source/blocks_auld_binface.py`). Place `village` (`source/places_auld_binface.py`), views `above`, `lower`, `close`, `three` (and `village`, not used now).
+- **How the overhead is drawn, for any place seen from above:** no tilt. The camera is high (`up 70`) with its horizon far off the top of the page (`horizon -790`), so ground and roofs are seen from steeply above and walls stay upright. The cottages have a far roof slope for it, and extra ones down both sides that show only from above 8 m.
+- **Fireworks under a high camera:** more `fireworks:` lines in the place, nearer and lower, starting at z 7 to 9 so no trail crosses anybody once we are down.
+- `camera travels:` and `A laughs:` are at the top of `source/film_plan.py`. Binface has no mouth: the bin nods, turns and shakes.
 - Farage's looks: `bewildered`, `wary`, `softening`, `merry`, `grinning` (references/faces/farage/trace.py).
-- A drawing takes about 8 at review size.
-- **`faults` says some hands fall short** (3 to 30 cm): all looked at. Where the ring is seen big (3.1 s) and in the last view they join on the page; the big numbers are the side villagers while the camera is inside the ring and they are out of the picture.
-- Choices of mine: the coat buttoned, a burgundy striped tie, no pint (his hands are held), the clock at midnight, a plain flag on the church, no lettering, six villagers, a pond. A quiet far-off sound of fireworks under the song (`sound: fireworks`, Sam's own recording, no. 57): take that line out of the plan if it is not wanted. Photos: references/auld-binface.
+- **`faults` says some hands fall short:** all looked at; they join on the page wherever they are seen, the big numbers are ring people out of the picture.
+- A quiet far-off sound of fireworks under the song (`sound: fireworks`, Sam's own recording, no. 57): take that line out of the plan if it is not wanted. Photos: references/auld-binface.
