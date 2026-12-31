@@ -33,7 +33,8 @@ LAT0, LON0 = 51.5033, -0.1196
 INK = (20, 16, 16)
 SKY, SPACE = (40, 46, 72), (17, 18, 32)
 SEA, LAND, TOWN = (33, 47, 84), (58, 74, 72), (116, 92, 64)
-RIVER, GROUND, PARK = (48, 74, 124), (56, 56, 68), (44, 62, 56)
+RIVER, GROUND, PARK = (48, 74, 124), (56, 56, 68), (54, 70, 62)
+TREE = ((42, 60, 52), (48, 68, 56), (38, 54, 50))
 GLOW, WARM = (246, 196, 104), (236, 160, 76)
 CRAN = (179, 18, 63)
 
@@ -272,8 +273,22 @@ _tan /= np.linalg.norm(_tan, axis=1, keepdims=True)
 _nor = np.stack([-_tan[:, 1], _tan[:, 0]], 1)
 BRIDGES = [(-.1218, 51.5009), (-.1200, 51.5062), (-.1168, 51.5086), (-.1045, 51.5096), (-.0945, 51.5088), (-.0877, 51.5078), (-.0754, 51.5055), (-.1225, 51.4945), (-.1267, 51.4875), (-.150, 51.4845),
            (-.172, 51.4815), (-.188, 51.4625), (-.213, 51.4685), (-.229, 51.488), (-.287, 51.4875), (.25, 51.465)]
-PARKS = [(-.165, 51.5073, 1500, 600), (-.155, 51.531, 800, 800), (-.275, 51.44, 1900, 2300), (.0, 51.4765, 700, 600), (-.165, 51.561, 1300, 1100), (-.135, 51.5025, 550, 220), (-.03, 51.546, 700, 900),
-         (-.235, 51.435, 1300, 1300), (.04, 51.64, 900, 2600), (-.15, 51.478, 700, 350)]
+# the real parks, corner by corner; their water; the lamplit paths across them
+PARKS = [[(-.1877, 51.5103), (-.1735, 51.5120), (-.1590, 51.5132), (-.1535, 51.5085), (-.1512, 51.5035), (-.1600, 51.5022), (-.1745, 51.5018), (-.1875, 51.5020)],                                       # Hyde Park
+         [(-.1500, 51.5034), (-.1415, 51.5070), (-.1398, 51.5048), (-.1425, 51.5020)], [(-.1400, 51.5032), (-.1300, 51.5055), (-.1290, 51.5012), (-.1395, 51.5010)],                                      # Green Park, St James's
+         [(-.1630, 51.5362), (-.1540, 51.5368), (-.1460, 51.5360), (-.1440, 51.5300), (-.1475, 51.5245), (-.1560, 51.5235), (-.1640, 51.5270), (-.1690, 51.5320)],                                        # Regent's Park
+         [(-.1660, 51.4818), (-.1500, 51.4828), (-.1480, 51.4790), (-.1640, 51.4765)], [(-.0530, 51.5345), (-.0400, 51.5405), (-.0265, 51.5385), (-.0300, 51.5350), (-.0420, 51.5345)],                  # Battersea, Victoria Park
+         [(-.0070, 51.4808), (.0045, 51.4800), (.0090, 51.4740), (.0020, 51.4710), (-.0040, 51.4740)],                                                                                                  # Greenwich
+         [(-.187, 51.566), (-.178, 51.571), (-.170, 51.573), (-.158, 51.570), (-.150, 51.571), (-.148, 51.558), (-.162, 51.554), (-.166, 51.561), (-.176, 51.559)],                                       # Hampstead Heath
+         [(-.295, 51.452), (-.275, 51.456), (-.262, 51.448), (-.252, 51.446), (-.258, 51.430), (-.280, 51.425), (-.290, 51.436), (-.300, 51.438)],                                                       # Richmond Park
+         [(-.250, 51.444), (-.236, 51.448), (-.225, 51.446), (-.218, 51.430), (-.232, 51.427), (-.245, 51.422)]]                                                                                         # Wimbledon Common
+LAKES = [([(-.1768, 51.5112), (-.1745, 51.5075), (-.1700, 51.5056), (-.1640, 51.5049), (-.1580, 51.5042)], 95), ([(-.1382, 51.5021), (-.1345, 51.5026), (-.1308, 51.5033)], 50),
+         ([(-.1625, 51.5300), (-.1590, 51.5272), (-.1545, 51.5256), (-.1520, 51.5262)], 60), ([(-.1555, 51.4785), (-.1525, 51.4790)], 60)]
+PATHS = [[(-.1590, 51.5132), (-.1512, 51.5035)], [(-.1590, 51.5132), (-.1660, 51.5075), (-.1745, 51.5018)], [(-.1735, 51.5120), (-.1720, 51.5065), (-.1700, 51.5020)], [(-.1877, 51.5060), (-.1790, 51.5068)],
+         [(-.1512, 51.5035), (-.1600, 51.5032), (-.1875, 51.5032)], [(-.1590, 51.5132), (-.1535, 51.5060)], [(-.1500, 51.5034), (-.1398, 51.5048)], [(-.1460, 51.5051), (-.1425, 51.5020)],
+         [(-.1395, 51.5012), (-.1300, 51.5040)], [(-.1475, 51.5245), (-.1500, 51.5300), (-.1560, 51.5366)], [(-.1690, 51.5320), (-.1560, 51.5300), (-.1440, 51.5300)], [(-.1660, 51.4800), (-.1490, 51.4808)],
+         [(-.0530, 51.5345), (-.0265, 51.5385)], [(-.0040, 51.4806), (.0055, 51.4735)], [(-.187, 51.566), (-.148, 51.558)], [(-.170, 51.573), (-.162, 51.554)], [(-.295, 51.452), (-.258, 51.430)],
+         [(-.275, 51.456), (-.280, 51.425)], [(-.236, 51.448), (-.232, 51.427)]]
 
 
 def from_river(P):
@@ -286,12 +301,96 @@ def from_river(P):
     return out
 
 
-def in_park(P):
-    m = np.zeros(len(P), bool)
-    for lo, la, a, b in PARKS:
-        m |= (((P - xy(lo, la)) / [a, b]) ** 2).sum(1) < 1
+def in_shape(P, S):
+    """Which points lie inside a closed shape."""
+    x, y, m = P[:, 0], P[:, 1], np.zeros(len(P), bool)
+    for (x0, y0), (x1, y1) in zip(np.roll(S, 1, 0), S):
+        if y0 != y1:
+            m ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
     return m
 
+
+def park_shapes():
+    """Each park's edge in metres, its corners a little rounded and never ruled."""
+    out = []
+    for p in PARKS:
+        q = xy(*np.array(p).T)
+        q = np.vstack([a + (b - a) * np.array([[.12], [.5], [.88]]) for a, b in zip(q, np.roll(q, -1, 0))])
+        out.append(curve(q, 5, True))
+    return out
+
+
+def lake_shapes():
+    out = []
+    for p, w in LAKES:
+        q = curve(xy(*np.array(p).T), 8)
+        t = np.gradient(q, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        h = w / 2 * np.sin(np.linspace(.12, np.pi - .12, len(q))) ** .4
+        n = np.stack([-t[:, 1], t[:, 0]], 1) * h[:, None]
+        out.append(np.vstack([q + n, (q - n)[::-1]]))
+    return out
+
+
+def in_park(P, by=26.):
+    """Points inside a park, or within a street's width of one."""
+    m = np.zeros(len(P), bool)
+    for S in park_shapes():
+        c = S.mean(0)
+        r = np.linalg.norm(S - c, axis=1, keepdims=True)
+        m |= in_shape(P, c + (S - c) * (r + by) / r)
+    return m
+
+
+def every(P, step):
+    """Points a step apart along a line."""
+    d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    s = np.arange(0, d[-1], step)
+    return np.stack([np.interp(s, d, P[:, i]) for i in (0, 1)], 1)
+
+
+def _green():
+    """The parks' trees (in clumps, thick round the edge, open grass between), and their lamps: along the railings and the paths."""
+    r = np.random.default_rng(31)
+    lakes, T, L = lake_shapes(), [], []
+    paths = np.vstack([every(xy(*np.array(p).T), 20.) for p in PATHS])
+    for S in park_shapes():
+        a, b = S.min(0), S.max(0)
+        big = (b - a).prod() > 3.2e6                                                          # the far, wild ones: fewer, larger clumps
+        st = 105. if big else 36.
+        g = np.stack(np.meshgrid(np.arange(a[0], b[0], st), np.arange(a[1], b[1], st)), -1).reshape(-1, 2)
+        g = g + r.uniform(-.42, .42, g.shape) * st
+        g = g[in_shape(g, S)]
+        edge = np.array([np.hypot(*(S - p).T).min() for p in g])
+        wood = np.sin(g[:, 0] / 130 + 1) + np.sin(g[:, 1] / 105 + g[:, 0] / 260)
+        g = g[((edge < st * 2.2) | (wood > .15)) & (edge > st * .3)]
+        for q in lakes:
+            g = g[~in_shape(g, q)]
+        g = g[np.array([np.hypot(*(paths - p).T).min() for p in g]) > st * .42]
+        T.append(np.column_stack([g, r.uniform(.42, .68, len(g)) * st]))
+        L.append(every(np.vstack([S, S[:1]]), 62.))
+    L.append(np.vstack([every(xy(*np.array(p).T), 78.) for p in PATHS]))
+    T = np.vstack(T)
+    return T, r.integers(0, 3, len(T)), np.vstack(L)
+
+
+def parks(im, c, line, jobs):
+    """The ground of the parks and their water; the trees go in `jobs` with the buildings, the nearest last."""
+    d = c.d
+    if d < 450:
+        return
+    for S in park_shapes():
+        solid(im, c, drop(*S.T), PARK, 0)
+    if d < 40000:
+        for q in lake_shapes():
+            solid(im, c, drop(*q.T), RIVER, line)
+    if d < 26000:
+        T, tone, _ = london()['green']
+        q, z = see(c, drop(T[:, 0], T[:, 1], T[:, 2] * .5))
+        for i in np.nonzero((z > 60) & (q[:, 0] > -20) & (q[:, 0] < W + 20) & (q[:, 1] > -20) & (q[:, 1] < H + 20))[0]:
+            r = T[i, 2] * F / z[i]
+            if r > .7:
+                jobs.append((z[i], lambda i=i, r=r: dot(im, *q[i], r, TREE[tone[i]], 1. if r > 4 else 0)))
 
 def _blocks():
     r = np.random.default_rng(4)
@@ -337,6 +436,8 @@ def _lights():
     P, S = np.vstack(P), np.concatenate(S)
     m = (from_river(P) > 15) & ~in_park(P)
     P, S = P[m], S[m]
+    G = _green()[2]                                # and the parks' own, along their railings and paths
+    P, S = np.vstack([P, G]), np.concatenate([S, np.full(len(G), .95)])
     return P, S, r.integers(0, 4, len(P))
 
 
@@ -345,7 +446,7 @@ _L = {}
 
 def london():
     if not _L:
-        _L['blocks'], _L['lights'] = _blocks(), _lights()
+        _L['blocks'], _L['lights'], _L['green'] = _blocks(), _lights(), _green()
         r = np.random.default_rng(2)
         # the New Year crowd along the South Bank, on the land side of the wheel
         n = 5200
@@ -524,12 +625,8 @@ def city(im, c):
         q = 24500 * (1 + .10 * np.sin(3 * g + 1) + .07 * np.sin(5 * g) + .06 * np.sin(11 * g + 2) + .04 * np.sin(17 * g))
         if d > 400000:
             solid(im, c, drop(q * np.cos(g) * 1.05, q * np.sin(g) * .92), GROUND, 1.)
-    for lo, la, a, b in PARKS:
-        g = np.linspace(0, 2 * np.pi, 28, endpoint=False)
-        q = 1 + .08 * np.sin(3 * g + lo * 90) + .06 * np.sin(5 * g)
-        p = xy(lo, la)
-        if d > 450:
-            solid(im, c, drop(p[0] + a * q * np.cos(g), p[1] + b * q * np.sin(g)), PARK, line)
+    jobs = []
+    parks(im, c, line, jobs)
     e1, e2 = MID + _nor * MW[:, None] / 2, MID - _nor * MW[:, None] / 2
     if d < 4000:                                                                               # near: only the stretch that can be seen, a piece at a time
         a, b = drop(*e1.T), drop(*e2.T)
@@ -555,7 +652,6 @@ def city(im, c):
     for i in range(len(BRIDGES)):
         if d < 14000:
             bridge(im, c, i, line)
-    jobs = []
     if d < 9000:
         B, hw, hd, h, w, a = L['blocks']
         q, z = see(c, drop(*B.T, 10.))
