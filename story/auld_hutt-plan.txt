@@ -6,6 +6,12 @@ song: auld-lang-syne-film | from 52.5833
 
 line 1 andrew: Should auld acquaintance be | at 2.0, takes 4.41, sung, off
 
+# one toot on each blow (ACTS in source/auld_hutt.py)
+sound: party blower | at 0.12, gain .6
+sound: party blower | at 1.1, gain .6
+sound: party blower | at 3.3, gain .6
+sound: party blower | at 4.75, gain .6
+
 ## shot one (all of them): to 6.4167
 view: palace
 people: magda, oksana, irina, petra, zoya, charles
