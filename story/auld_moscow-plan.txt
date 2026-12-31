@@ -30,8 +30,8 @@ putin face: joyful
 kim face: joyful big
 putin holds: R champagne
 kim holds: L champagne
-putin hand R: to -.25 1.22 | to -.29 1.33 by 6.8 | to -.382 1.42 from 7.1 by "cup" | to -.367 1.41 by 8.12 | to -.27 1.30 by 8.95
-kim hand L: to .25 1.22 | to .29 1.33 by 6.8 | to .382 1.42 from 7.1 by "cup" | to .367 1.41 by 8.12 | to .27 1.30 by 8.95
+putin hand R: to -.25 1.22 | to -.29 1.33 by 6.8 | to -.374 1.42 from 7.1 by "cup" | to -.362 1.41 by 8.12 | to -.27 1.30 by 8.95
+kim hand L: to .25 1.22 | to .29 1.33 by 6.8 | to .374 1.42 from 7.1 by "cup" | to .362 1.41 by 8.12 | to .27 1.30 by 8.95
 putin looks: us | at kim from 6.6 | us from 8.65
 kim looks: us | at putin from 6.7 | us from 8.85
 putin sways: some

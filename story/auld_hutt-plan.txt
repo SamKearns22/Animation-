@@ -8,12 +8,12 @@ line 1 andrew: For auld lang syne, my dear, | at 0, takes 6.33, sung, off
 
 ## shot one (all of them): to 6.3333
 view: palace
-people: magda, oksana, irina, petra, zoya
-magda: at -1.42 5, faces us
-oksana: at -0.72 5, faces us
-irina: at 0 5, faces us
-petra: at 0.72 5, faces us
-zoya: at 1.42 5, faces us
+people: magda, oksana, irina, petra, zoya, charles
+magda: at -1.06 5, faces us
+oksana: at -0.43 5, faces us
+irina: at 0.20 5, faces us
+petra: at 0.83 5, faces us
+zoya: at 1.46 5, faces us
 magda face: defeated
 oksana face: sad
 irina face: defeated big
@@ -31,3 +31,12 @@ petra looks: us
 zoya looks: down
 irina sighs: at 3.1
 magda sighs: at 4.6
+# Sam, 31 Dec: "Have Charles looking on at Andy from across the stage and shaking his head in disappointment, just like Christmas Preach": as there (its shot 5), near us, body side on, face turned in;
+# the women stand a hand closer together and a little to the right to leave him the room. He watches the pizza and the belch (.52 to 1.38), shakes his head; watches the next mouthful (2.45 to 3.7), shakes it again
+charles: at -0.96 3.2, faces right
+charles turns: in
+charles arms: hang
+charles looks: right
+charles face: unimpressed | shut from 1.25 by 1.45 | unimpressed from 2.85 by 3.05 | shut from 4.05 by 4.25 | unimpressed from 5.65 by 5.85
+charles shakes: big at 1.40
+charles shakes: big at 4.20
