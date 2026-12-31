@@ -1,0 +1,16 @@
+# The film template's people (source/satire_template.py). Copy this file to story/NAME-people.txt with the template, then change
+# what each person's lines say. Every person here becomes one of the house's flat 2D people (source/blocks_people.py), front, side and back. The words a
+# line may use are at the top of source/people.py. A real person: `head: house NAME`, once references/faces/NAME has their traced head.
+
+# A: the one on the left (invented)
+body: 1.80 m, build average, man
+skin: pale | hair: side, 70 56 44
+face: jaw_wide +
+eyes: 90 110 130
+outfit: suit 60 70 90, shirt white, tie 150 40 44, trousers 60 70 90, shoes 40 34 34
+
+# B: the one on the right (invented)
+body: 1.68 m, build hourglass, woman
+skin: olive | hair: bob, 150 56 40
+eyes: 84 96 70 | lips: 186 96 92
+outfit: jumper 150 60 70, trousers 50 46 50, shoes 60 44 40
