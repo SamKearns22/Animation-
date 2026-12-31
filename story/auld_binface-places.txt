@@ -7,19 +7,27 @@ colours: grass 64 90 70
 village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 1 (the night sky)
 fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3, low 58, high 98, across 48, big 21 (the fireworks)
 village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42 (the village green)
+fireworks: x -17 to 17, z 9 to 40, depth 17 to 17.2, seed 8, every 0.55, low 17, high 27, across 15, big 6.5 (the fireworks over the roofs)
+fireworks: x -9 to 9, z 9 to 40, depth 10 to 10.2, seed 2, every 0.7, low 9.5, high 13, across 8, big 3.6 (the fireworks over the lane)
+fireworks: x -20 to -8, z 7 to 40, depth 2 to 2.2, seed 5, every 0.9, low 10, high 18, across 4, big 5 (the fireworks to the left of the green)
+fireworks: x 8 to 20, z 7 to 40, depth -2 to -1.8, seed 12, every 0.9, low 10, high 18, across 4, big 5 (the fireworks to the right of the green)
 
-## view: above (high over the village, the ring small on the green)
-camera: up 20, horizon 560, lens 1290, at 0.12 -40, facing 0
+## view: above (from overhead, looking down on the whole village, the ring small on the green)
+camera: up 70, horizon -790, lens 1290, at 0.4 -43, facing 0
+people: farage 5.7
+
+## view: lower (still overhead, the ring in the middle of the roofs)
+camera: up 33, horizon -930, lens 1290, at 0.2 -15.5, facing 0
 people: farage 5.7
 
 ## view: village (the whole circle, from a little above, the church and the sky over them)
 camera: up 2.5, horizon 850, lens 1290, at 0.12 0, facing 0
 people: farage 5.7, binface 5.35, yusuf 5.35
 
-## view: close (Farage by himself, inside the ring)
-camera: up 1.6, horizon 800, lens 2000, at 0 4.2, facing 0
+## view: close (Farage's face, filling the page: nobody beside him shows)
+camera: up 1.6, horizon 830, lens 3300, at 0.02 4.65, facing 0
 people: farage 5.7
 
 ## view: three (Farage with Yusuf and Count Binface, as near as all three heads fit inside the safe part of the page)
-camera: up 1.55, horizon 830, lens 1450, at 0 2.9, facing 0
+camera: up 1.55, horizon 830, lens 1400, at 0.15 2.9, facing 0
 people: farage 5.7, binface 5.5, yusuf 5.5

@@ -147,10 +147,10 @@ def flat(who, f, p):
     G = dict(who=who, s=s, k=k, J=J, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None, turned=inn)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
     sp = np.stack([J['sp'][:, 0], J['sp'][:, 1] - tip * (J['sp'][:, 2] - z0)], 1)
-    if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far)
+    if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far), but for f['fold']: doubled over with laughter on purpose (Auld Lang Syne, blocks_auld_blessed.hysterics)
         d3 = np.diff(J['sp'], axis=0)
         L = np.linalg.norm(d3, axis=1)
-        dy = np.maximum(d3[:, 1] - tip * d3[:, 2], .84 * np.sqrt(np.maximum(L ** 2 - np.minimum(np.abs(d3[:, 0]), .5 * L) ** 2, 0)))
+        dy = np.maximum(d3[:, 1] - tip * d3[:, 2], f.get('fold', .84) * np.sqrt(np.maximum(L ** 2 - np.minimum(np.abs(d3[:, 0]), .5 * L) ** 2, 0)))
         i0 = int(np.argmin(abs(YS)))
         y = np.r_[0, np.cumsum(dy)]
         sp = np.stack([sp[:, 0], y - y[i0] + J['P'][1]], 1)

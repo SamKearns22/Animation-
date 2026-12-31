@@ -1,13 +1,16 @@
-# Auld Lang Syne, scene 1 of Sam's film: the White House (notes/auld-lang-syne-beats.md, shot 1; 0 to 7.8333 s of the film, 94 drawings). The words: the top of source/film_plan.py.
+# Auld Lang Syne, scene 1 of Sam's film: the White House (notes/auld-lang-syne-round2.md; 10.5833 to 19.0833 s of the film, 102 drawings). The words: the top of source/film_plan.py.
 # Sam, 31 Dec, 14:32: "Close up on the shot. Epstein in the middle with his hands round them both." Sam, 14:55: "Remove the peace prize. Just have
-# Trump look lovingly at Epstein once during the song." Trump sings to us, arms down, and turns to the ghost for "my dear"; Hegseth plays with his plane and rocket; the ghost stands behind them,
+# Trump look lovingly at Epstein once during the song." Sam, 31 Dec, 16:03: "I want Trump and Epstein to lovingly look at each other at the same moment." On "cup of kindness" both turn their
+# faces to each other, stop singing, and smile, to the end; Hegseth sings on and plays with his plane and rocket; the ghost stands behind them,
 # on fire, an arm round each, and nobody minds. The song's chat joins the scenes and lays the track.
 pace: 1
-song: auld-lang-syne | from 28.3400
+song: auld-lang-syne-film | from 10.5833
 
-line 1 trump+epstein+hegseth: For auld lang syne, my dear, | at 0, takes 7.83, sung
+line 1 trump+epstein+hegseth: syne, | at 0, takes 2.4, sung
+line 2 trump+epstein+hegseth: We'll take a | at 2.7, takes 2.2, sung
+line 3 hegseth: cup of kindness yet, | at 4.9, takes 3.6, sung
 
-## shot party (all three, close, from the hips up): to 7.8333
+## shot party (all three, close, from the hips up): to 8.5
 view: oval close
 people: trump, epstein, hegseth
 trump: at -0.29 2.95, faces us
@@ -15,13 +18,14 @@ epstein: at 0 3.49, up .15, faces us
 hegseth: at 0.31 3.23, faces us
 epstein hand R: on trump
 epstein hand L: on hegseth
-trump face: glad | glad big from 4.2 | loving from 5.85
-epstein face: joyful | joyful big from "lang"
-hegseth face: joyful | joyful big from "syne"
-trump looks: at us | at epstein from 5.85
-trump turns: 0 | 19 from 5.85
-epstein looks: at us | at trump from 1.55 | at us from 3.1 | at hegseth from 4.9 | at us from 6.3
-hegseth plays: toys near | hit from "dear"
+trump face: glad | glad big from 2.8 | loving from 4.6
+epstein face: joyful | loving from 4.6
+hegseth face: joyful | joyful big from "cup"
+trump looks: at us | at epstein from 4.6
+trump turns: 0 | 22 from 4.6
+epstein looks: at us | at hegseth from 1.55 | at us from 3.1 | at trump from 4.6
+epstein turns: 0 | -22 from 4.6
+hegseth plays: toys near | hit from "kindness"
 trump sways: slight
 epstein sways: slight
 hegseth sways: slight

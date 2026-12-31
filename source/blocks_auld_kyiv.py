@@ -459,3 +459,84 @@ def _hand(img, cam, X, Y, r, skin, m):
     big = Image.new('L', (size * n, size * n), 0)
     disc(R - w / 2, 255, big)
     img.paste(Image.new(img.mode, (size, size), skin + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), big.resize((size, size), Image.BOX))
+
+
+# ------------------------------------------------------------------------------------------------ round two: worn out and smiling (Sam, 31 Dec, 16:03)
+SLAPS = (3.08, 3.66, 4.24)                                          # the hand lands, seconds of the clip
+
+
+def _hand_at(t):
+    """The general's left hand, metres from between his feet: lying on Zelensky's back, up beside his ear, down again with a smack, three times, and there it stays."""
+    on, up = (.36, 1.27, -.16), (.31, 1.80, -.40)                    # (up: also away from us, so that the arm goes nearly straight and does not fold)
+    keys = [(-9., *on), (SLAPS[0] - .50, *on)]
+    for n, q in enumerate(SLAPS):
+        h = up if n == 0 else (up[0], up[1] - .04, up[2])
+        keys += [(q - .25, *h), (q - .10, *h), (q, *on), (q + .12, *on)]
+    keys.append((99., *on))
+    k = np.array(keys)
+    return np.array([np.interp(t, k[:, 0], k[:, j]) for j in (1, 2, 3)])
+
+
+def _jolt(t):
+    """How far each slap knocks him forward, 0 to 1: at once, then back."""
+    return max([float(np.interp(t - q, [-.02, .04, .12, .42], [0, 1, .85, 0])) for q in SLAPS])
+
+
+def _bags(who, F):
+    """One thin line under each eye, on this person's own head. (Sam, 31 Dec, 16:31: "Tiredness under eyes a bit heavy. Weary, war-weary, but still fighting": there were dark pouches here.)"""
+    P = B.face_of(F.cast[who]).P
+    if P.get('weary'):
+        return
+    P['weary'] = 1
+    for e in P['eyes'].values():
+        lo = np.array(e['lo'], float)
+        x0, x1, y = lo[:, 0].min(), lo[:, 0].max(), lo[:, 1].max()
+        m, w = (x0 + x1) / 2, (x1 - x0) / 2
+        e['crease'] = list(e.get('crease', []))[:1] + [dict(p=[(m - w * .66, y + 7), (m, y + 13), (m + w * .66, y + 7)], w=1.8, a=.9)]
+
+
+def weary(F):
+    """War-weary, smiling, still fighting: lids a little down over steady eyes, a line under them, brows nearly level, heads up, small quiet mouths; the general's three slaps, and Zelensky knocked forward by each."""
+    P = __import__('blocks_people')
+    spot, frame = F.spot, F.frame
+    droop = dict(zelensky=(.64, 1., 0.), general=(.64, 1., 1.), colonel=(.62, 1., 0.), brigadier=(.64, 2., -1.), major=(.60, 2., 2.))      # lids, the chin's sink and the head's tip, degrees
+    for w in droop:
+        _bags(w, F)
+
+    def spot_(s, w, mk, sd, to, t, view):
+        if w == 'general' and sd == 'L' and to[0] == 'to':
+            return _hand_at(t) if s['view'] == 'bunker_near' else np.array([.42, 1.24, -.16])
+        if w == 'colonel' and sd == 'R' and to[0] == 'to':                                             # her arm goes behind his back: the whole sleeve is seen as far as his outline
+            return np.array([-.42, 1.24, -.16])
+        return spot(s, w, mk, sd, to, t, view)
+
+    def frame_(s, w, mk, t, plain_=False):
+        f, *q = frame(s, w, mk, t, plain_)
+        lids, sink, tip = droop[w]
+        f = dict(f, R=np.array(f['R']), shrug={sd: -.010 for sd in 'LR'}, ex=dict(f['ex']))
+        ex = f['ex']
+        if w in ('zelensky', 'colonel') and s['view'] == 'bunker_near':                                 # the shared smile: their heads tip in towards each other
+            u = float(np.interp(t, [1.5, 1.9], [0, 1]))
+            tip += (5. if w == 'zelensky' else -5.) * u
+            if w == 'zelensky' and t > SLAPS[0]:                                                       # and each slap shakes a little more of a laugh out of him
+                ex['smile'] = ex.get('smile', 0.) + .15
+        ex.update(lids=lids, worry=.42, browL=0., browR=0., squint=.12, frown=0.)
+        ex['smile'] = max(ex.get('smile', 0.), 1.05)
+        silent = dict(zelensky=1.45 < t < 3.5, colonel=t < 3.5, major=t < 1.5).get(w, False)          # who only smiles, mouth shut, while the others sing (story/auld_kyiv-plan.txt, lines 1 to 3)
+        if silent:
+            ex.update(jaw=0., wide=.25, lip_up=0.)
+        elif ex.get('jaw', 0.) > .05:                                                                 # sung through a smile: the round vowels (this line is nearly all oo and aw) as a smiler sings them, wide and showing teeth, not a small round hole
+            n = {7: 5., 8: 4., 9: 4.}.get(int(round(ex.get('say', 1))))
+            ex.update(wide=.8, lip_up=.30, pucker=0., say=n or ex.get('say', 1.))
+        ex['jaw'] = ex.get('jaw', 0.) * .62
+        f['R'][B.B['head']] = B.Rx(sink) @ f['R'][B.B['head']]
+        f['tilt'] = float(f.get('tilt') or 0.) + tip
+        if w == 'zelensky' and s['view'] == 'bunker_near':
+            j = _jolt(t)
+            if j > .01:
+                P.shift_weight(f, w, .055 * j)
+                f['R'][B.B['head']] = B.Rx(7. * j) @ f['R'][B.B['head']]
+                if j > .8:
+                    ex['lids'] = .12
+        return (f, *q)
+    F.spot, F.frame = spot_, frame_

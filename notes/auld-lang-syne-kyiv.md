@@ -1,6 +1,15 @@
 # Auld Lang Syne, the part "kyiv": Zelensky, four invented officers, their bunker
 
-## Where it stands (31 Dec, finished in the second account's chat)
+## Round two (31 Dec, 16:20): this wins over what is below
+- **The clip:** `animations/parts/auld-kyiv.mp4`, 68 pictures, 5.6667 s (small size). Two shots: `group` to 1.4167 s (all five, waist up), `close` to the end (general, Zelensky, colonel, turned in to each other).
+- **War-weary, still fighting (Sam, 31 Dec, 16:31: "Tiredness under eyes a bit heavy. Weary, war-weary, but still fighting, is what I'm going for"):** `weary()` in `source/blocks_auld_kyiv.py`: lids a little down over steady eyes, one thin line under each eye (the dark pouches are gone), heads up. Picture: `notes/auld-lang-syne-pics/kyiv-faces.jpg`. Zelensky and the colonel only smile, mouths shut, from 1.45 to 3.5 s; then all sing.
+- **Full size:** `animations/parts/auld-kyiv-full.mp4` has these faces; the small clip has the older, heavier eyes.
+- **The clipping check** flags 7 lines, all the two arms behind Zelensky's back (9 to 16 cm "into" his body); they are hidden behind him in the drawings.
+- **The slaps** land at 3.08, 3.66 and 4.24 s (`SLAPS`); the hand's way is `_hand_at`, Zelensky's jolt is `_jolt`.
+- **Arms:** `round_shoulders` is no longer used. The general's and the colonel's inner arms go behind Zelensky's back, so the hands there are hidden; every other hand hangs. Lost: the major's and brigadier's arms round the others.
+- The film's own check says those hidden hands are 3 to 4 cm short (nobody sees them), and that the two men at the back "moved" at the cut (they are outside the closer picture).
+
+## Where it stood after round one (31 Dec, finished in the second account's chat)
 - **Done, on the main line:** the picture `notes/auld-lang-syne-pics/kyiv-group.jpg`; the clip `animations/parts/auld-kyiv.mp4`, 67 pictures, 5.5833 s; Zelensky's traced head, his black trident top, the pixel uniform, four invented officers, the bunker.
 - **Not checked:** the clip was looked at on sheets of its drawings, not heard; no blind name test on Zelensky's head. Captions on the two pictures are the film's own; the clip has none.
 - **The arms** (`round_shoulders` in `source/blocks_auld_kyiv.py`): each body is drawn once more without the arms that reach behind a neighbour, and laid over them all; the arms show in the gaps (both sleeves: with one left out an arm looked missing) and over the shoulders behind the necks; the hands go on last. A hand is checked against the shoulder it lies on as both sway (12 cm).
