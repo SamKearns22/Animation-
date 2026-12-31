@@ -1,21 +1,20 @@
-# Auld Lang Syne, shot 5, the small boat (branch claude/auld-boats; finished 31 Dec on the second account)
+# Auld Lang Syne, the small boat (round two, branch claude/auld-boats2; 31 Dec)
 
-## Where it stands (31 Dec)
-- **The scene, 12.0000 s = 144 drawings** (story/auld_boats-plan.txt), all in the travellers' own dinghy at sea, never the beach:
-  1. `land` 0 to 2.0 s: twelve travellers sat in the boat; Danny, The Patriot and the seven men drop in from above, one after another, fists up, scowling; the boat dips under each of them; the travellers are frightened.
-  2. `threat` to 3.5 s: closer. The Patriot from the left and Danny from the right, fists up; the father holds his boy.
-  3. `hug` to 5.25 s: on the word "hand" they throw themselves on the father and the grey-haired man and hug them; the others' arms go round the rest; shock turns to smiles, one after another.
-  4. `joy` to 12 s: the whole boat, 21 people in three rows, arms round shoulders, singing and swaying to the beat.
-- **Picture:** notes/auld-lang-syne-pics/boats-group.jpg (about 9.3 s, 1080 x 1920). **Small clip:** animations/parts/auld-boats.mp4.
-- **Views:** front on, but The Patriot and Danny side on while they land, threaten and hug.
+## Where it stands (31 Dec, round two)
+- **The scene, 16.9167 s = 203 drawings** (story/auld_boats-plan.txt), song `auld-lang-syne-film` from 19.0833 s. The Patriot and one Muslim man from the dinghy are the scene. Danny Tommo is out everywhere.
+  1. `leap` 0 to 2.83 s: the gang's own dark rib lies close behind the dinghy; The Patriot, then two of his men, crouch on her side, spring across and land; a fourth man stays aboard her. The travellers are frightened.
+  2. `face` to 8.42 s: close, the two face to face. Fists up, he goes for him twice and stops short (3.5, 4.75 s); the man flinches, hands half up. From 6.3 s he falters, his fists come down (6.5 to 7.7); the man is puzzled, then hopeful.
+  3. `hug` to 11.33 s: on "hand" he throws his arms round him; the man's eyes wide; from 9.65 s his arms close round The Patriot too, and he smiles and sings.
+  4. `joy` to the end: arms round each other's shoulders, singing, swaying, a look at each other at 13.6 s; the others behind them singing, arms round one another.
+- **Small clip:** animations/parts/auld-boats.mp4. **No full-size render has been made.**
 
 ## For the film
-- Seconds a drawing, on its own: about 13 to 26 at 1080 x 1920. **No full-size render has been made.**
-- The first 3.5 s nobody's mouth moves (`voice: over`): the song's "And here's a" plays over the gang landing. The gang sing from "hand" (3.50 s), the travellers join at "my trusty friend", everybody sings "And give a hand of thine".
-- The clip has no sound effects (no thuds): the song's chat lays the one track.
-- The leaps, the lunge, the boat's dips, the sway of people sat down and the arms round shoulders in a crowd are in source/blocks_auld_boats.py ("the crowded boat"), called from source/auld_boats.py. So look at the plan's faults through `source/auld_boats.py` (its `stills` or `final` print them): `film_plan.py faults auld_boats` alone stops with an error, because two people each with an arm round the other wait for each other.
-- Still drawn and unused here: the shingle beach at dusk (place `beach`), and the first pictures boats-near, -people, -atsea.
+- Mouths: the gang from "hand" (8.42), the travellers join at "trusty friend" (9.92), everybody "And give a hand of thine". Nobody's mouth moves before 8.42 (`voice: over`). No sound effects.
+- source/blocks_auld_boats.py: `jumps` (crouch, spring, land from the side of a boat behind), `starts` (a lunge that stops short, a flinch), `held` (a hug: one's arm laid over the other; a hand come round from behind), `_cap` (`flat: gang coat, cap R G B`: a prayer cap).
+- The plan's own check still lists: the leapers "off the deck" at the cut (they stand on the rib: right), and arms round shoulders "6 to 8 cm short" (measured from people standing still; look at the picture).
+- source/songs.py `whole`: a length whose samples rounded one short stopped the render; mended for every scene.
+- Look at the plan's faults through `source/auld_boats.py` (its `stills` or `final` print them): `film_plan.py faults auld_boats` alone stops with an error.
 
 ## Choices made
-- Two helmets, four life jackets on the gang; no religious dress (not in the brief); PP badge on the gang's left sleeve. The travellers are ordinary, frightened, then happy: never the joke.
-- They drop from above with no boat of their own in sight: "landing suddenly" is the joke, played straight.
+- The man (`dina`): thirties, short boxed beard, plain white knitted prayer cap, life jacket; played straight. The other travellers as before, never the joke.
+- The Patriot keeps his balaclava: his feelings are in his eyes, brows, fists and body.

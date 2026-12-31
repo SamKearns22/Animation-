@@ -2,7 +2,9 @@
 
 ## Round two (31 Dec, 16:20): this wins over what is below
 - **The clip:** `animations/parts/auld-kyiv.mp4`, 68 pictures, 5.6667 s (small size). Two shots: `group` to 1.4167 s (all five, waist up), `close` to the end (general, Zelensky, colonel, turned in to each other).
-- **Tired and smiling:** `weary()` in `source/blocks_auld_kyiv.py`: lids half down, pouches under the eyes, brows up in the middle, shoulders dropped. Zelensky and the colonel only smile, mouths shut, from 1.45 to 3.5 s; then all sing.
+- **War-weary, still fighting (Sam, 31 Dec, 16:31: "Tiredness under eyes a bit heavy. Weary, war-weary, but still fighting, is what I'm going for"):** `weary()` in `source/blocks_auld_kyiv.py`: lids a little down over steady eyes, one thin line under each eye (the dark pouches are gone), heads up. Picture: `notes/auld-lang-syne-pics/kyiv-faces.jpg`. Zelensky and the colonel only smile, mouths shut, from 1.45 to 3.5 s; then all sing.
+- **Full size:** `animations/parts/auld-kyiv-full.mp4` has these faces; the small clip has the older, heavier eyes.
+- **The clipping check** flags 7 lines, all the two arms behind Zelensky's back (9 to 16 cm "into" his body); they are hidden behind him in the drawings.
 - **The slaps** land at 3.08, 3.66 and 4.24 s (`SLAPS`); the hand's way is `_hand_at`, Zelensky's jolt is `_jolt`.
 - **Arms:** `round_shoulders` is no longer used. The general's and the colonel's inner arms go behind Zelensky's back, so the hands there are hidden; every other hand hangs. Lost: the major's and brigadier's arms round the others.
 - The film's own check says those hidden hands are 3 to 4 cm short (nobody sees them), and that the two men at the back "moved" at the cut (they are outside the closer picture).

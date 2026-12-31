@@ -36,3 +36,6 @@ Trafalgar clip in -- it's fine.
 1 y
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-31T17:17:50
+Wait for the fixes. Stop telling the other films to stop. Get them moving and attached to the film asap when they're ready
+

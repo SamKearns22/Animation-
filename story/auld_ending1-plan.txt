@@ -1,0 +1,30 @@
+# Auld Lang Syne, ending1: 10.25 s, 123 drawings. They do not sing: the song runs on over them. The clink lands at 6.67 ("kindness").
+pace: 1
+song: auld-lang-syne-film | from 77.4167
+
+line 1 andy: We'll take a cup of kindness yet, for | at 2.75, takes 7.4, off
+
+## shot eye (they all but bump into each other, scowl, soften, shrug, clink; then back and up over the crowd): to 10.25
+view: near
+camera travels: eye on andy from 7.9 by 10.7
+people: andy, kemi
+andy: at -0.35 1.8, faces us
+kemi: at 0.35 1.8, faces us
+andy walks: from -0.95 1.8 to -0.35 1.8, from 0 by 0.75
+kemi walks: from 0.95 1.8 to 0.35 1.8, from 0 by 0.75
+andy holds: L champagne
+kemi holds: R champagne
+andy hand L: to .25 1.21 | to .272 1.36 from 6.1 by 6.67 | to .262 1.35 by 7.0
+kemi hand R: to -.25 1.17 | to -.272 1.36 from 6.1 by 6.67 | to -.262 1.35 by 7.0
+andy arms: R shrug from 5.0 | R hang from 5.75
+kemi arms: L shrug from 5.1 | L hang from 5.85
+andy hand R: rest | to -.05 1.27 from 0.93 by 1.08 | rest from 1.4 by 1.75
+kemi hand L: rest | to .05 1.20 from 0.93 by 1.1 | rest from 1.45 by 1.8
+andy face: calm | jolted from 0.6 by 0.72 | scowl from 1.35 by 1.5 | thaw from 3.3 over 1.0 | fond from 4.2 over .7 | ohwell from 4.95 | fond from 5.9 | beam from 6.5
+kemi face: calm | jolted from 0.6 by 0.72 | scowl from 1.35 by 1.5 | thaw from 3.6 over 1.0 | fond from 4.4 over .6 | ohwell from 5.05 | fond from 6.0 | beam from 6.55
+andy looks: right | at kemi from 0.75
+kemi looks: left | at andy from 0.8
+andy turns: 0 | 14 from 1.0 | 20 from 1.6
+kemi turns: 0 | -14 from 1.0 | -20 from 1.6
+andy lit: .7
+kemi lit: .8

@@ -1,77 +1,39 @@
-# Auld Lang Syne, the drones over SpaceX (Sam, 31 Dec: notes/auld-lang-syne-scenes.md). 12.1667 s = 146 frames; starts at 65.1667 s of the film. Every cut is on a beat of the song.
+# Auld Lang Syne, the drones over SpaceX, round two (Sam, 31 Dec, 16:03: notes/auld-lang-syne-round2.md, "musk"). 5.75 s = 69 frames; starts at 71.6667 s of the film.
 
 pace: 1
-song: auld-lang-syne | from 93.5067
-line 1 musk+huang+dancer: For auld lang syne. | at 0, takes 5.39, sung
-line 2 musk+huang+dancer: For auld lang syne, my dear, | at 5.39, takes 6.78, sung
+song: auld-lang-syne-film | from 71.6667
+line 1 musk+huang+dancer: and days of auld lang syne. | at 0, takes 5.3, sung
 
-## shot drones (from behind them: the drones spell HAPPY, NEW, YEAR, a word a beat, whole at 2.8): to 4.25
-view: drones
-people: hologram, musk, huang, dancer
-hologram: at -0.99 4.7, up .07, faces away
-hologram looks: at musk
-hologram turns: 0 | 9 from 3.0
-musk: at -0.45 4.7, faces away
-huang: at 0.31 4.7, faces away
-dancer: at 0.62 4.83, faces away
-huang hand R: on dancer
-musk sways: some
-huang sways: some
-dancer sways: some
-
-## shot four (all four of them, singing up at the drones): to 6.3333
-join: later
+## shot four (all four from the front, each at their own business): to 3.0
 view: four
-people: dancer, huang, musk, hologram
-dancer: at -0.72 3.35, faces us
-huang: at -0.40 3.5, faces us
-musk: at 0.22 3.5, faces us
-hologram: at 0.76 3.5, up .07, faces us
+people: dancer, huang, musk
+dancer: at -0.45 3.35, faces us
+huang: at -0.17 3.48, faces us
+musk: at 0.19 3.45, faces us
 huang hand R: on dancer
-dancer looks: up
-huang looks: up
-musk looks: up
-hologram looks: at musk
-dancer face: joyful
-huang face: joyful
-musk face: joyful
-hologram face: amused
-dancer sways: some
-huang sways: some
-musk sways: some
-dancer hand L: to 0.20 0.96 from 5.2 by 5.95
-huang hand L: in dancer's L from 5.2 by 5.95
-
-## shot jensen (he holds her, and sings to her): to 9.25
-join: later
-view: pair_jensen
-people: dancer, huang
-dancer: at -0.72 3.35, faces us
-huang: at -0.40 3.5, faces us
-huang hand R: on dancer
-dancer hand L: to 0.20 0.96 by 6.3
-huang hand L: in dancer's L by 6.3
 huang looks: at dancer
 huang turns: -14
 huang face: loving
-dancer looks: us | at huang from 7.7
-dancer turns: 0 | 9 from 7.7
+dancer looks: us | at huang from 0.8 | us from 2.0 | at huang from 2.45
+dancer turns: 0 | 8 from 0.8
 dancer face: loving
+musk hand L: to 0.31 1.04
+musk looks: right
+musk turns: 14
+musk face: loving
+musk sways: slight
 dancer sways: some
 huang sways: some
 
-## shot musk (he gazes at her; she laughs at his jokes): to 12.1667
-join: later
-view: pair_musk
-people: musk, hologram
-musk: at 0.22 3.5, faces us
-hologram: at 0.76 3.5, up .07, faces us
-musk looks: at hologram
-musk turns: 13
-musk face: loving
-musk sways: some
-hologram hand R: to -0.05 1.20 by 9.25
-hologram face: amused | laughing from 9.6 over .1 | amused from 10.6 over .1 | laughing from 10.95 over .1
-hologram looks: at musk
-hologram turns: -6 | 4 from 9.6 | -5 from 10.6 | 5 from 10.95
-hologram nods: at 9.8
+## shot drones (turned right round: from behind them, the drones finish spelling HAPPY NEW YEAR, whole at 4.2, gold): to 5.75
+view: drones
+people: musk, huang, dancer
+musk: at -0.45 4.7, faces away
+huang: at 0.31 4.7, faces away
+dancer: at 0.62 4.83, faces away
+musk hand L: to -0.36 1.04
+huang hand R: on dancer
+huang hand L: rest
+dancer hand L: rest
+huang sways: some
+dancer sways: some
