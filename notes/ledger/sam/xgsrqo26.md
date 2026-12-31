@@ -20,3 +20,6 @@ Please swap the Russel and small boat scene. How long on the full render of that
 ### 2026-12-31T18:29:54
 Don't worry about it then. What about the full render of the scene?
 
+### 2026-12-31T18:40:37
+Make a version under 20mb for me
+
