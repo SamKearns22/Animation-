@@ -2,7 +2,8 @@
 
 ## Where it stands (31 Dec)
 - **Small clip:** `animations/parts/auld-ending1.mp4`, 123 drawings, 10.25 s, no subtitles. Again: `python3 source/auld_ending1.py final source/data/auld_ending1-small.mp4 --small --nostamp` (about 2.5 minutes; the crowd's cards about 1 minute more the first time, kept in out/). Not made: full size (when the main chat says).
-- **What happens:** 0 to .75 they come in from both sides through the crowd; .75 startled; 1.5 to 3.3 scowl; to 4.9 the scowls melt; 5.0 to 6.0 the shrug (shoulders, the free hand, brows); **the clink at 6.67 s** ("kindness"); from 7.9 the camera pulls back and up, still moving at the cut, the whole Eye in the picture.
+- **What happens:** 0 to .75 they come in from both sides through the crowd; as they turn to us at .75 they are STARTLED (wide eyes, open mouth, a hop, a hand on the chest; the first startled look was too small and Sam forgot it was there: "The startled look didn't read ... Try the startled again"), scowling from 1.6 to 3.3; to 4.9 the scowls melt; 5.0 to 6.0 the shrug (shoulders, the free hand, brows); **the clink at 6.67 s** ("kindness"); from 7.9 the camera pulls back and up, still moving at the cut, the whole Eye in the picture.
+- **Most of the crowd have their backs to us, watching the fireworks** (Sam, 31 Dec: "most of the crowd should face the other way to see the fireworks"); about one in seven has turned round.
 - **Sam's words:** "Have them run into each other beneath the London eye amongst the crowds. They notice each other, scowl. Then they slowly break into a smile. They shrug and clink champagne glasses. We zoom out."
 
 ## For the film
