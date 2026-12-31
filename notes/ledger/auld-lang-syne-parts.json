@@ -668,6 +668,1745 @@
     ]
    },
    "notes_auto": 2
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "ff0ede74",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.9,
+   "src": "estimate",
+   "sid": "session_01GznaARVHraMYQfeGJ4PZWP",
+   "effort": "xhigh",
+   "steps": 54,
+   "hist_k": 358,
+   "kinds": {
+    "tool search": 27.6,
+    "whole-file .py read": 0.5,
+    "page.py": 1.9,
+    "renders": 8.1,
+    "pictures": 9.6,
+    "start-up and handover tools": 0.2,
+    "reading chat records": 0.3,
+    "app tools (chats, files sent)": 2.5,
+    "running checks and tools": 0.6,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "reading kit code": 0.1,
+    "Claude's words (thinking and writing)": 38.2,
+    "start-up reading": 9.4,
+    "messages and reminders": 0.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 56,
+    "whole-file .py read": 1,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 22,
+    "other": 14
+   },
+   "split": {
+    "usd": 6.9393,
+    "total": 6.9393,
+    "floor_k": 50,
+    "blocks": {
+     "new writes": 35.1,
+     "Claude's words": 27.5,
+     "carried history": 26.2,
+     "start-up floor": 11.2
+    },
+    "origins": {
+     "Claude's words": 45.3,
+     "result: tool search": 24.0,
+     "start-up floor": 11.2,
+     "result: pictures": 9.1,
+     "result: other": 5.1,
+     "result: page.py": 2.7,
+     "result: renders": 1.4,
+     "messages and reminders": 0.8,
+     "result: whole-file .py read": 0.4
+    },
+    "named": {
+     "writing code": 24.8,
+     "thinking": 14.7,
+     "reading kit code": 13.7,
+     "start-up reading (rules, tools, first files)": 11.2,
+     "looking at pictures": 9.1,
+     "running checks and tools": 6.5,
+     "commands": 5.3,
+     "reading notes": 4.3,
+     "app tools (chats, files sent)": 3.8,
+     "start-up and handover tools": 2.8,
+     "renders": 1.4,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "the app's notices and reminders": 0.6,
+     "messages to Sam": 0.5,
+     "reading chat records": 0.3,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 22,
+    "work_pct": 0.79,
+    "reads": [
+     [
+      "source/blocks_flat.py",
+      7.6,
+      0.1136
+     ],
+     [
+      "/tmp/ref/cmp.png",
+      4.8,
+      0.0739
+     ],
+     [
+      "source/blocks_people.py",
+      3.6,
+      0.0551
+     ],
+     [
+      "source/blocks_face.py",
+      3.0,
+      0.0503
+     ],
+     [
+      "source/blocks_uniforms.py",
+      3.2,
+      0.05
+     ],
+     [
+      "source/blocks_beard.py",
+      3.1,
+      0.0494
+     ],
+     [
+      "source/blocks_folk.py",
+      2.7,
+      0.0439
+     ],
+     [
+      "source/wikifetch.py",
+      2.3,
+      0.0407
+     ],
+     [
+      "guides/satire.md",
+      2.2,
+      0.0397
+     ],
+     [
+      "source/blocks_hegseth.py",
+      2.2,
+      0.0384
+     ],
+     [
+      "notes/blocks-faces.md",
+      1.7,
+      0.031
+     ],
+     [
+      "source/film_plan.py",
+      1.7,
+      0.031
+     ],
+     [
+      "/tmp/ref/s2.jpg",
+      1.7,
+      0.0287
+     ],
+     [
+      "/tmp/ref/sheet1.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "/tmp/ref/su.jpg",
+      1.6,
+      0.0269
+     ],
+     [
+      "/tmp/ref/G1.png",
+      1.6,
+      0.0259
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0256
+     ],
+     [
+      "source/people.py",
+      1.1,
+      0.0158
+     ],
+     [
+      "story/first_strike-people.txt",
+      0.8,
+      0.0135
+     ],
+     [
+      "source/blocks_dd_b.py",
+      0.8,
+      0.012
+     ],
+     [
+      "source/blocks_fabric.py",
+      0.8,
+      0.0114
+     ],
+     [
+      "source/blocks_look.py",
+      0.6,
+      0.0094
+     ],
+     [
+      "source/blocks_side.py",
+      0.6,
+      0.0094
+     ],
+     [
+      "source/blocks_wear.py",
+      0.4,
+      0.0058
+     ],
+     [
+      "source/blocks_shapes.py",
+      0.4,
+      0.0058
+     ],
+     [
+      "story/auld_kyiv-people.txt",
+      0.4,
+      0.0057
+     ],
+     [
+      "source/auld_kyiv.py",
+      0.4,
+      0.0057
+     ],
+     [
+      "story/auld_kyiv-places.txt",
+      0.4,
+      0.0057
+     ],
+     [
+      "/tmp/ref/G2.png",
+      0.1,
+      0.002
+     ]
+    ],
+    "base_pct": 7.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 7,
+     "film notes": 4,
+     "shared:film_plan.py": 7,
+     "shared:places.py": 1,
+     "shared:wikifetch.py": 1,
+     "shared:blocks_people.py": 2,
+     "shared:blocks_folk.py": 2,
+     "shared:blocks_face.py": 5,
+     "shared:blocks_beard.py": 4,
+     "shared:blocks_flat.py": 5,
+     "shared:blocks_uniforms.py": 4,
+     "shared:blocks_fabric.py": 1,
+     "shared:blocks_dd_b.py": 1,
+     "shared:people.py": 1,
+     "shared:blocks_auld_kyiv.py": 4,
+     "shared:blocks_body.py": 2,
+     "shared:places_pressroom.py": 1,
+     "shared:auld_kyiv.py": 1,
+     "shared:places_auld_kyiv.py": 2,
+     "guides": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      313
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md",
+      "^#",
+      "",
+      16009
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/satire.md notes/blocks-faces.md source/blocks_*.py source/places*.py",
+      "^#",
+      "",
+      8826
+     ],
+     [
+      6,
+      "other",
+      "shared:film_plan.py",
+      "notes/blocks-faces.md source/film_plan.py",
+      "sed -n '/How to draw a new face/,/^## /p' notes/blocks-faces.md | head -200; hea",
+      "",
+      13765
+     ],
+     [
+      8,
+      "other",
+      "shared:places.py",
+      "source/blocks_*.py source/places.py source/blocks_face.py",
+      "wc -l source/blocks_*.py source/places.py | tail -60; sed -n '1,70p' source/bloc",
+      "",
+      4312
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "cat references/faces/hegseth/trace.py; cat references/faces/hegseth/who.txt | he",
+      "",
+      7563
+     ],
+     [
+      13,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py /root/.claude/projects/-home-user-Animation-/ff0ede74-2208-5",
+      "sed -n 1,40p source/wikifetch.py | cut -c1-300; python3 - <<'E' import json,glob",
+      "",
+      9352
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n 1,75p source/blocks_people.py | cut -c1-900",
+      "",
+      4796
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py",
+      "sed -n 140,235p source/blocks_folk.py | cut -c1-900",
+      "",
+      5831
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "__main__",
+      "",
+      1363
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "sed -n '1,60p' source/blocks_beard.py | cut -c1-900; cat references/faces/huang/",
+      "",
+      4503
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "mkdir -p references/faces/zelensky references/auld-lang-syne/kyiv && python3 - <",
+      "",
+      3796
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "F=references/faces/zelensky && ( python3 source/blocks_face.py points $F/03-fron",
+      "",
+      71
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "beard=",
+      "",
+      4019
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_look.py source/blocks_side.py",
+      "blocks_look\\|def look\\|MAP",
+      "",
+      7015
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "sed -n '60,260p' source/blocks_beard.py | cut -c1-420",
+      "",
+      7775
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "E",
+      "",
+      65
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "over=",
+      "",
+      513
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "python3 - <<'E' import re f='references/faces/zelensky/trace.py'; s=open(f).read",
+      "",
+      8602
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "^(UU|AA|DU|UD)",
+      "",
+      2345
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 60,215p source/blocks_uniforms.py | cut -c1-330",
+      "",
+      4981
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '/^class Sheet/,/^def /p' source/blocks_flat.py | cut -c1-260 | head -150",
+      "",
+      5501
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_fabric.py",
+      "source/blocks_fabric.py",
+      "^def \\|FL\\.\\(KIT\\|GARB\\)\\[\\|W.DESIGN\\[",
+      "",
+      3093
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py source/blocks_uniforms.py",
+      "sed -n '/^class On/,/^def /p' source/blocks_dd_b.py | cut -c1-260; sed -n 812,87",
+      "",
+      6493
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "_kit(s, 'arm')\\|_kit(s, 'leg')\\|_kit(s, 'paint')\\|_kit(\\|'cover'\\|'own'",
+      "",
+      7553
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 700,745p source/blocks_flat.py | cut -c1-260; echo ------; sed -n 1130,12",
+      "",
+      7268
+     ],
+     [
+      51,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_uniforms.py source/blocks_wear.py source/blo",
+      "sed -n 1462,1512p source/blocks_flat.py | cut -c1-240; echo -----; sed -n 1862,1",
+      "",
+      6356
+     ],
+     [
+      52,
+      "other",
+      "shared:people.py",
+      "source/people.py source/blocks_people.py",
+      "sed -n 1,75p source/people.py | cut -c1-420; sed -n 75,122p source/blocks_people",
+      "",
+      8766
+     ],
+     [
+      53,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/blocks_people.py source/blocks_shapes.py source/blo",
+      "MEN = \\|MEN=\\|WOMEN",
+      "",
+      10274
+     ],
+     [
+      55,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "source/blocks_auld_kyiv.py source/blocks_uniforms.py",
+      "s Ukrainian field uniform in its pixel pattern. Flat drawings, front, side, back",
+      "",
+      70
+     ],
+     [
+      58,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py",
+      "sed -n 292,308p source/blocks_beard.py | cut -c1-420",
+      "",
+      1231
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_beard.py",
+      "source/blocks_beard.py source/blocks_side.py source/blocks_face.py",
+      "'lines'\\|'strands'\\|\\",
+      "",
+      2574
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_side.py",
+      "sed -n 1255,1280p source/blocks_face.py | cut -c1-330; echo ----; sed -n 380,402",
+      "",
+      3052
+     ],
+     [
+      61,
+      "other",
+      "film notes",
+      "story/auld_kyiv-people.txt",
+      "python3 - <<'E' f='references/faces/zelensky/trace.py'; s=open(f).read() i=s.ind",
+      "",
+      57
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "story/auld_kyiv-people.txt",
+      "sed -i 's/^body: 1.70 m, build athletic, man/body: 1.70 m, build average, man/' ",
+      "",
+      490
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/ref/one.py /tmp/ref/p3.jpg zelensky,general,colonel,brigadier,major",
+      "",
+      39
+     ],
+     [
+      67,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_flat.py source/blocks_shapes.py /home/user/A",
+      "'unit'\\|unit=",
+      "",
+      7928
+     ],
+     [
+      70,
+      "other",
+      "shared:places_pressroom.py",
+      "story/auld_kyiv-people.txt source/places_pressroom.py source/places_furniture.py",
+      " story/auld_kyiv-people.txt && python3 /tmp/ref/one.py /tmp/ref/p3.jpg zelensky,",
+      "",
+      7765
+     ],
+     [
+      72,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/places_furniture.py",
+      "def \\|class ",
+      "",
+      5527
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "/home/user/Animation-/source/blocks_auld_kyiv.py source/*.py source/places_furni",
+      "places_pressroom",
+      "",
+      6197
+     ],
+     [
+      77,
+      "other",
+      "shared:film_plan.py",
+      "story/auld_kyiv-plan.txt source/film_plan.py",
+      "cat > story/auld_kyiv-plan.txt <<'E' # Auld Lang Syne, the part \"kyiv\": a plan o",
+      "",
+      2489
+     ],
+     [
+      78,
+      "other",
+      "shared:auld_kyiv.py",
+      "source/auld_kyiv.py",
+      "cat /tmp/ref/push.log; mkdir -p /tmp/ref/st && (time timeout 110 python3 source/",
+      "",
+      2416
+     ],
+     [
+      84,
+      "other",
+      "shared:places_auld_kyiv.py",
+      "/home/user/Animation-/source/places_auld_kyiv.py /home/user/Animation-/story/aul",
+      "python3 - <<'E' f='/home/user/Animation-/source/places_auld_kyiv.py'; s=open(f).",
+      "",
+      418
+     ],
+     [
+      85,
+      "other",
+      "shared:places_auld_kyiv.py",
+      "source/places_auld_kyiv.py source/places_parts.py story/auld_kyiv*",
+      "git add -A source/places_auld_kyiv.py source/places_parts.py references story/au",
+      "",
+      275
+     ],
+     [
+      88,
+      "other",
+      "guides",
+      "notes/phone/auld_kyiv notes/phone notes/phone/made.tsv guides/kit-catalogue* not",
+      "^#\\|hegseth\\|pentagon",
+      "",
+      2818
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git diff | head -70 | cut -c1-220",
+      "",
+      3427
+     ],
+     [
+      90,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py notes/auld-lang-syne-parts.md notes/auld-lang-syne*.md",
+      "^OWN",
+      "",
+      4664
+     ],
+     [
+      91,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py notes/auld-lang-syne-scenes.md notes/auld-lang-syne-be",
+      "sed -i \"809s/binface='blocks_auld_binface')/binface='blocks_auld_binface', tride",
+      "",
+      12944
+     ],
+     [
+      93,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py source/blocks_people.py source/blocks_auld_",
+      "shoulder",
+      "",
+      2258
+     ],
+     [
+      94,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 955,1010p source/film_plan.py | cut -c1-420; echo ------; sed -n 1605,170",
+      "",
+      9735
+     ],
+     [
+      95,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py",
+      "def shift_weight",
+      "",
+      5363
+     ],
+     [
+      96,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/keyboard_karen.py source/first_strike.py",
+      "FROM_PLAN",
+      "",
+      6818
+     ],
+     [
+      97,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/setparts.py source/houseline.py source/songs.py sourc",
+      "def poly",
+      "",
+      4462
+     ],
+     [
+      98,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "source/blocks_auld_kyiv.py /home/user/Animation-/source/auld_kyiv.py /home/user/",
+      "s FAR shoulder (everywhere else `on B` is the near one, from the front). The arm",
+      "",
+      1013
+     ],
+     [
+      99,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "/home/user/Animation-/source/blocks_auld_kyiv.py source/auld_kyiv.py",
+      "python3 - <<'E' f='/home/user/Animation-/source/blocks_auld_kyiv.py'; s=open(f).",
+      "",
+      1683
+     ],
+     [
+      101,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/cover.py source/blocks_flat.py source/rustic.py",
+      "zb = \\|zb=",
+      "",
+      5392
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "ed0ec857",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.12,
+   "src": "estimate",
+   "sid": "session_01GznaATtnn38XR3xj9EzZEX",
+   "effort": "xhigh",
+   "steps": 59,
+   "hist_k": 154,
+   "kinds": {
+    "tool search": 32.9,
+    "page.py": 0.7,
+    "renders": 5.5,
+    "pictures": 5.5,
+    "reading notes": 1.2,
+    "reading guides": 0.9,
+    "reading chat records": 0.3,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "app tools (chats, files sent)": 1.4,
+    "Claude's words (thinking and writing)": 36.2,
+    "start-up reading": 13.8,
+    "messages and reminders": 0.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 75,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 19,
+    "other": 19
+   },
+   "split": {
+    "usd": 7.7702,
+    "total": 7.7702,
+    "floor_k": 50,
+    "blocks": {
+     "new writes": 42.0,
+     "Claude's words": 24.6,
+     "carried history": 19.0,
+     "start-up floor": 14.5
+    },
+    "origins": {
+     "Claude's words": 37.9,
+     "result: tool search": 31.9,
+     "start-up floor": 14.5,
+     "result: pictures": 7.1,
+     "result: other": 5.8,
+     "result: page.py": 1.2,
+     "result: renders": 1.0,
+     "messages and reminders": 0.6
+    },
+    "named": {
+     "reading kit code": 19.6,
+     "writing code": 17.3,
+     "start-up reading (rules, tools, first files)": 14.5,
+     "thinking": 13.5,
+     "reading notes": 9.6,
+     "looking at pictures": 7.1,
+     "commands": 6.5,
+     "running checks and tools": 2.5,
+     "renders": 2.2,
+     "app tools (chats, files sent)": 1.9,
+     "reading guides": 1.7,
+     "start-up and handover tools": 1.3,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "messages to Sam": 0.6,
+     "reading chat records": 0.4,
+     "the app's notices and reminders": 0.4,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 22,
+    "work_pct": 0.89,
+    "reads": [
+     [
+      "source/blocks_flat.py",
+      12.3,
+      0.1518
+     ],
+     [
+      "source/blocks_face.py",
+      6.6,
+      0.0929
+     ],
+     [
+      "source/blocks_people.py",
+      7.3,
+      0.0895
+     ],
+     [
+      "guides/satire.md",
+      4.5,
+      0.069
+     ],
+     [
+      "source/blocks_dd_c.py",
+      4.3,
+      0.0581
+     ],
+     [
+      "notes/auld-lang-syne-parts.md",
+      3.8,
+      0.0579
+     ],
+     [
+      "source/film_plan.py",
+      3.6,
+      0.051
+     ],
+     [
+      "source/blocks_hegseth.py",
+      3.2,
+      0.0458
+     ],
+     [
+      "/tmp/w/both_h.jpg",
+      3.3,
+      0.0406
+     ],
+     [
+      "source/blocks_wear.py",
+      3.1,
+      0.0393
+     ],
+     [
+      "source/facehouse.py",
+      2.7,
+      0.0386
+     ],
+     [
+      "source/blocks_uniforms.py",
+      2.5,
+      0.0318
+     ],
+     [
+      "source/blocks_shapes.py",
+      2.6,
+      0.0305
+     ],
+     [
+      "source/blocks_body.py",
+      2.0,
+      0.0271
+     ],
+     [
+      "/tmp/w/halo.jpg",
+      1.6,
+      0.023
+     ],
+     [
+      "/tmp/w/look1.jpg",
+      1.6,
+      0.0224
+     ],
+     [
+      "/tmp/w/mg2.jpg",
+      1.6,
+      0.0214
+     ],
+     [
+      "/tmp/w/grids.png",
+      1.6,
+      0.0208
+     ],
+     [
+      "story/first_strike-people.txt",
+      0.9,
+      0.0125
+     ],
+     [
+      "/home/user/Animation-/source/blocks_face.py",
+      0.9,
+      0.0112
+     ],
+     [
+      "story/huang-people.txt",
+      0.6,
+      0.0092
+     ],
+     [
+      "source/people.py",
+      0.6,
+      0.0092
+     ],
+     [
+      "source/places.py",
+      0.8,
+      0.009
+     ],
+     [
+      "source/places_medical.py",
+      0.8,
+      0.009
+     ],
+     [
+      "story/auld_musk-people.txt",
+      0.6,
+      0.0069
+     ],
+     [
+      "story/auld_musk-places.txt",
+      0.6,
+      0.0069
+     ],
+     [
+      "story/auld_musk-plan.txt",
+      0.6,
+      0.0069
+     ],
+     [
+      "source/auld_musk.py",
+      0.6,
+      0.0069
+     ],
+     [
+      "notes/blocks-faces.md",
+      0.3,
+      0.0045
+     ],
+     [
+      "notes/learn/body-kit/zoom.py",
+      0.3,
+      0.0033
+     ],
+     [
+      "/tmp/w/huang.jpg",
+      0.1,
+      0.0018
+     ],
+     [
+      "/tmp/w/mz.jpg",
+      0.1,
+      0.0017
+     ]
+    ],
+    "base_pct": 7.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 7,
+     "shared:handover.py": 1,
+     "film notes": 9,
+     "shared:blocks_hegseth.py": 2,
+     "shared:people.py": 1,
+     "shared:blocks_face.py": 9,
+     "shared:facehouse.py": 1,
+     "shared:film_plan.py": 7,
+     "shared:blocks_people.py": 4,
+     "shared:blocks_body.py": 2,
+     "shared:blocks_flat.py": 7,
+     "shared:blocks_uniforms.py": 2,
+     "shared:blocks_dd_c.py": 1,
+     "shared:blocks_dd_b.py": 1,
+     "shared:blocks_wear.py": 1,
+     "shared:auld_musk.py": 2,
+     "shared:places.py": 1,
+     "shared:places_furniture.py": 4,
+     "shared:propsheet.py": 1,
+     "shared:catalogue.py": 1,
+     "shared:places_parts.py": 2,
+     "shared:film_engine.py": 1,
+     "guides": 1,
+     "shared:fireworks.py": 1,
+     "shared:places_auld_binface.py": 1,
+     "shared:blocks_folk.py": 1,
+     "shared:blocks_auld_musk.py": 1,
+     "shared:blocks_auld_hutt.py": 2,
+     "shared:places_auld_musk.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch -a | head -20 && git log -1 --format='%h",
+      "",
+      572
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout -B claude/auld-musk origin/claude/create-claude-md-oe8z4g 2>&1 | ta",
+      "",
+      1474
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md guides/satire.md",
+      "wc -c notes/auld-lang-syne-parts.md guides/satire.md && nproc && free -g | head ",
+      "",
+      238
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/blocks-faces.md",
+      "^#",
+      "",
+      1197
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "huang",
+      "",
+      4513
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_hegseth.py",
+      "source/blocks_hegseth.py",
+      "for d in huang hegseth farage halo-no-no roadster roadster/06; do echo \"== $d\"; ",
+      "",
+      2740
+     ],
+     [
+      11,
+      "other",
+      "shared:people.py",
+      "story/first_strike-people.txt story/huang-people.txt notes/next-jobs.md source/p",
+      "huang\\|small and owed",
+      "",
+      7469
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "^def ",
+      "",
+      4396
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cat references/faces/hegseth/trace.py references/faces/hegseth/who.txt; sed -n 1",
+      "",
+      10712
+     ],
+     [
+      18,
+      "other",
+      "shared:facehouse.py",
+      "notes/archive/ source/facehouse.py source/*.py",
+      "musk\\|huang",
+      "",
+      10729
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n '1,110p' source/film_plan.py | cut -c1-900",
+      "",
+      14355
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_wear.py",
+      "sed -n '1,120p' source/blocks_people.py | cut -c1-700; sed -n '1,33p' source/blo",
+      "",
+      6388
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/*.py",
+      "WEAR\\b\\|^WEAR",
+      "",
+      3992
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def \\|^    def ",
+      "",
+      7902
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_hegseth.py",
+      "source/blocks_hegseth.py notes/archive/halo-no-no*.md source/blocks_face.py",
+      "musk\\|07\\.jpg\\|08\\.jpg",
+      "",
+      5311
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_wear.py source/*.py",
+      "^def \\|DESIGN",
+      "",
+      7842
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n '1,60p' source/blocks_uniforms.py | cut -c1-900",
+      "",
+      4284
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_dd_c.py",
+      "source/blocks_dd_c.py",
+      "sed -n '1,60p' source/blocks_dd_c.py | cut -c1-500; sed -n '134,350p' source/blo",
+      "",
+      17082
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n '143,230p' source/blocks_face.py | cut -c1-330; sed -n '475,493p' source/",
+      "",
+      11367
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "glasses",
+      "",
+      3755
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_face.py",
+      "/home/user/Animation-/source/blocks_face.py",
+      "mz.jpg",
+      "",
+      3442
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "E",
+      "",
+      1715
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "INFO|WARN",
+      "",
+      495
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_dd_b.py",
+      "source/blocks_dd_b.py",
+      "class On",
+      "",
+      7869
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "_coat\\b\\|def _coat",
+      "",
+      5552
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n '143,330p' source/blocks_people.py | cut -c1-330 # all",
+      "",
+      10276
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' import re f='references/faces/musk/trace.py'; s=open(f).read() t",
+      "",
+      278
+     ],
+     [
+      46,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_body.py source/*.py source/blocks_hegseth ",
+      "SEVEN\\b\\|^SEVEN\\|SEVEN\\[",
+      "",
+      9001
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/blocks_flat.py",
+      "sed -n '59,100p' source/blocks_wear.py | cut -c1-420; sed -n '1100,1330p' source",
+      "",
+      18307
+     ],
+     [
+      49,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '1685,1880p' source/blocks_flat.py | cut -c1-280 # all",
+      "",
+      16711
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_shapes.py",
+      "plain_tee\\|plain_jumper",
+      "",
+      9752
+     ],
+     [
+      51,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_shapes.py",
+      "sed -n '1040,1099p' source/blocks_flat.py | cut -c1-260; sed -n '1558,1617p' sou",
+      "",
+      11403
+     ],
+     [
+      52,
+      "other",
+      "shared:blocks_people.py",
+      "notes/learn/body-kit/ notes/learn/body-kit/zoom.py story/first_strike-people.txt",
+      "'new'",
+      "",
+      3341
+     ],
+     [
+      53,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "git add references/faces/musk references/faces/huang/trace.py references/faces/h",
+      "",
+      1111
+     ],
+     [
+      54,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py",
+      "git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 source/film_plan.py new a",
+      "",
+      10092
+     ],
+     [
+      55,
+      "other",
+      "shared:auld_musk.py",
+      "story/auld_musk-people.txt story/auld_musk-places.txt story/auld_musk-plan.txt s",
+      "'bob'",
+      "",
+      9581
+     ],
+     [
+      56,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places*.py source/places_medical.py",
+      "sed -n '1,110p' source/places.py | cut -c1-420; ls source/places*.py; sed -n '1,",
+      "",
+      6223
+     ],
+     [
+      57,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_dd_a.py source/blocks_dd_c.py source/blocks_",
+      "^def shadow",
+      "",
+      5754
+     ],
+     [
+      61,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py source/blocks_flat.py notes/learn/body-kit/zoom.py",
+      "BOOTS",
+      "",
+      7754
+     ],
+     [
+      64,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_medical.py source/places*.py",
+      "^def \\|^class \\|^    def \\|^@kind",
+      "",
+      5633
+     ],
+     [
+      65,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py",
+      "nostril\\|'white'\\|col\\.get\\|col'\\]\\.get\\|C\\.get(\\|tongue\\|teeth",
+      "",
+      4048
+     ],
+     [
+      66,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py",
+      "sed -n '62,245p' source/places_furniture.py | cut -c1-230; sed -n '770,800p' sou",
+      "",
+      11539
+     ],
+     [
+      67,
+      "other",
+      "shared:places_furniture.py",
+      "story/blessed-places.txt source/places_furniture.py source/places_parts.py sourc",
+      "cat story/blessed-places.txt 2>/dev/null | head -40 | cut -c1-260; sed -n '246,2",
+      "",
+      8650
+     ],
+     [
+      68,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places*.py",
+      "^PLACE\\|^COL\\b\\|^COL =\\|^DT\\|^LW\\|^CUT\\|^import\\|^from",
+      "",
+      10349
+     ],
+     [
+      72,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "^[+-]",
+      "",
+      1210
+     ],
+     [
+      77,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/blocks_face.py",
+      "own_white",
+      "",
+      1500
+     ],
+     [
+      85,
+      "other",
+      "shared:auld_musk.py",
+      "source/auld_musk.py",
+      "Error|CANNOT|line:|DONE FOR YOU",
+      "",
+      776
+     ],
+     [
+      87,
+      "other",
+      "shared:film_plan.py",
+      "story/auld_musk-plan.txt source/film_plan.py source/auld_musk.py",
+      "^FACES",
+      "",
+      705
+     ],
+     [
+      89,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_auld_musk.py story/auld_musk-places.txt stor",
+      "^UU\\|^AA",
+      "",
+      1081
+     ],
+     [
+      90,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/*.md notes/catalogue* source/film_engine.py",
+      "blocks_hegseth\\|hegseth",
+      "",
+      2261
+     ],
+     [
+      91,
+      "other",
+      "shared:film_plan.py",
+      "notes/phone/made.tsv story/auld_musk-plan.txt story/auld_musk-places.txt source/",
+      "^UU\\|^AA",
+      "",
+      2142
+     ],
+     [
+      92,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py",
+      "import places_auld\\|import places_suburb",
+      "",
+      6065
+     ],
+     [
+      93,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py story/auld_musk-places.txt story/auld_musk-plan.txt",
+      "^[AMDR]  ",
+      "",
+      3518
+     ],
+     [
+      94,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/film_plan.py source/auld_musk.py notes/auld-lang-sy",
+      "subtitle\\|captions",
+      "",
+      3092
+     ],
+     [
+      95,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne-scenes.md notes/auld-lang-syn",
+      "musk\\|huang\\|hologram\\|computer",
+      "",
+      18753
+     ],
+     [
+      97,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "drone\\|night sky\\|fence\\|rocket\\|launch",
+      "",
+      4781
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne-scenes.md notes/auld-lang-syn",
+      "^[+-]",
+      "",
+      377
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "notes/phone/made.tsv notes/phone/auld_musk notes/auld-lang-syne-parts.md notes/a",
+      "^[+-]",
+      "",
+      15535
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "story/*.txt notes/archive/*huang*",
+      "huangderful\\|huang-derful",
+      "",
+      3412
+     ],
+     [
+      101,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py source/swarm.py source/drone.py story/auld_binface-places.tx",
+      "^def \\|^@piece",
+      "",
+      7212
+     ],
+     [
+      102,
+      "other",
+      "shared:film_plan.py",
+      "story/song-proof-plan.txt source/film_plan.py",
+      "sways\\|gazes\\|laugh\\|hug\\|embrace\\|arm round\\|arms round\\|round .*shoulder\\|arou",
+      "",
+      1428
+     ],
+     [
+      103,
+      "other",
+      "shared:places_auld_binface.py",
+      "source/places_auld_binface.py source/film_plan.py",
+      "sed -n 215,330p source/places_auld_binface.py | cut -c1-230; sed -n 20,98p sourc",
+      "",
+      7008
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "story/huangderful-people.txt",
+      "mkdir -p /tmp/w && ffprobe -v error -show_entries format=duration:stream=width,h",
+      "",
+      2478
+     ],
+     [
+      107,
+      "other",
+      "shared:blocks_folk.py",
+      "story/birthday-people.txt source/blocks_folk.py guides/kit-catalogue.md source/b",
+      "dress\\|gown\\|skirt",
+      "",
+      5588
+     ],
+     [
+      108,
+      "other",
+      "shared:blocks_auld_musk.py",
+      "source/blocks_auld_musk.py story/auld_musk-people.txt",
+      "sed -n 1,400p source/blocks_auld_musk.py | cut -c1-210; cat story/auld_musk-peop",
+      "",
+      6735
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "source/blocks_auld_hutt*.py source/blocks_auld_*.py source/*.py",
+      "^def \\|^@\\|FL.KIT\\|B.WEAR\\|WEAR\\[",
+      "",
+      6523
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "sed -n 71,170p /tmp/claude-limits/print-3600-17158.txt",
+      "",
+      5685
+     ],
+     [
+      111,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py source/blocks_people.py source/blocks_folk.py",
+      "sed -n 20,102p source/blocks_auld_hutt.py | cut -c1-260; sed -n 165,200p source/",
+      "",
+      6296
+     ],
+     [
+      112,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_poses.py guides/kit-catalogue.md guides/satire",
+      "PLACES\\|arms_word\\|ROUND\\|'on \\|def reach\\|shoulder",
+      "",
+      8946
+     ],
+     [
+      113,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py source/blocks_skirts.py source/songs.py",
+      "^def ",
+      "",
+      5071
+     ],
+     [
+      118,
+      "other",
+      "film notes",
+      "story/auld_kyiv-plan.txt story/auld_blessed-plan.txt story/auld_moscow-places.tx",
+      "cd /home/user/Animation- && git fetch -q origin claude/create-claude-md-oe8z4g; ",
+      "",
+      3848
+     ],
+     [
+      119,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/auld_blessed.py notes/auld-lang-syne-*.md",
+      "round\\b",
+      "",
+      6104
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "notes/phone",
+      "git add -A references/auld-musk notes/phone && git commit -q -m \"Auld Lang Syne,",
+      "",
+      60
+     ],
+     [
+      121,
+      "other",
+      "shared:places_auld_musk.py",
+      "notes/auld-lang-syne-musk.md source/places_auld_musk.py story/auld_musk-places.t",
+      "cat > notes/auld-lang-syne-musk.md <<'E' # Auld Lang Syne, the part \"musk\" ## Wh",
+      "",
+      883
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' import re f='references/props.txt'; s=open(f).read() s=re.sub(r'",
+      "",
+      704
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
