@@ -2230,7 +2230,7 @@ def beside_ours(g, out, times=()):
 
 
 def main(g, a=None):
-    """cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp]"""
+    """cast OUT | stills DIR T [T ...] | check | final OUT.mp4 [--small] [--redo SHOT,SHOT] [--span T0 T1] [--nostamp] [--nosubs: a stretch without the words, to splice before finish.py]"""
     import audiokit as MA
     import film_engine as E
     a = sys.argv[1:] if a is None else a
@@ -2257,7 +2257,7 @@ def main(g, a=None):
     elif a[0] == 'final':
         small = '--small' in a
         print('\n'.join(tell(g['FROM_PLAN']) + listed(g)))
-        g['SUBS_IN_PICTURE'] = '--span' in a                       # rule 70: a whole render goes on to finish.py
+        g['SUBS_IN_PICTURE'] = '--span' in a and '--nosubs' not in a                       # rule 70: a whole render goes on to finish.py
         g['FROM_PLAN'].rendering = '--span' not in a
         E.render(name, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=g['FPS'], dur=g['DUR'], picture=g['picture'], overlay=g['overlay'], shot_of=g['shot_of'], sound=g['soundtrack'],
                  write_wav=MA.write_wav, set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, reuse='--reuse' in a, redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),

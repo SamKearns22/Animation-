@@ -371,7 +371,7 @@ def round_her(F):
 
 
 # ------------------------------------------------------------------------------------------------ Cortana, small, as in Halo No-No
-SUIT, SUIT_D, FACE, HAIR, GLOW = (62, 104, 204), (44, 78, 172), (150, 216, 250), (38, 62, 156), (110, 190, 255)
+SUIT, SUIT_D, FACE, HAIR, GLOW = (60, 98, 206), (42, 62, 150), (140, 212, 252), (44, 62, 160), (110, 190, 255)
 LAUGHS = ((.45, 1.40), (1.80, 2.95))                                                                         # seconds of the scene: his two jokes
 
 
@@ -380,25 +380,42 @@ def _laugh(t):
 
 
 def _sprite(H, L, t, back):
-    """Her, H dots tall on a clear page 1.5 H square, feet at its foot: the little hologram of Halo No-No (dark bob with a jagged fringe, big eyes, light belt, scan lines, blue glow), in a suit from neck to toe. L 0 to 1: how much she laughs."""
+    """Her, H dots tall on a clear page 1.5 H square, feet at its foot: the little hologram as Halo No-No drew her (measured off that film: a long bob past the chin with a jagged fringe parted by one deep lock, a pointed chin,
+    very big eyes with a heavy lash and two lights in them, pale neck and upper arms, dark balls at the shoulders, a light belt, scan lines, blue glow). L 0 to 1: how much she laughs."""
     import math
     from PIL import Image, ImageDraw, ImageFilter
-    n = 3
+    n = 3 if H < 500 else 2
     W, foot = int(1.5 * H), int(1.38 * H)
     im = Image.new('RGBA', (W * n, W * n), (0, 0, 0, 0))
-    d, lw = ImageDraw.Draw(im), max(1.3, .0062 * H) * n
-    ink = (18, 26, 66, 255)
+    d, lw = ImageDraw.Draw(im), max(1.1, .0046 * H) * n
+    ink = (16, 24, 58, 255)
     hop = L * .010 * abs(math.sin(t * 2 * math.pi * 2.6))
     at = lambda q: [(float(W * n / 2 + x * H * n), float((foot - (y + hop) * H) * n)) for x, y in q]          # noqa: E731
+
+    def stroke(q, col, w, ends=True):
+        d.line(q, fill=col, width=max(1, int(round(w))), joint='curve')
+        if ends and w > 2:
+            for a, b in (q[0], q[-1]):
+                d.ellipse([a - w / 2, b - w / 2, a + w / 2, b + w / 2], fill=col)
 
     def shape(q, col, w=1., smooth=True):
         q = at(_curve(q) if smooth else q)
         d.polygon(q, fill=(*col, 255))
         if w:
-            d.line(q + q[:2], fill=ink, width=max(1, int(round(lw * w))), joint='curve')
+            stroke(q + q[:2], ink, lw * w, False)
 
     def line(q, col, w=1.):
-        d.line(at(q), fill=(*col, 255), width=max(1, int(round(lw * w))), joint='curve')
+        """A smooth line through its points."""
+        q = np.array(q, float)
+        thin = w <= 1.2 or len(q) < 3
+        u, v = np.arange(len(q)), np.linspace(0, len(q) - 1, (6 if w <= 1.2 else 16) * len(q))
+        if len(q) > 2:
+            from scipy.interpolate import CubicSpline
+            q = np.stack([CubicSpline(u, q[:, k])(v) for k in (0, 1)], 1)
+        r = max(.5, lw * w / 2)
+        stroke(at(q), (*col, 255), lw * w if thin else lw * w * .5, False)
+        for a, b in () if thin else at(q):                                                                 # a thick curve is laid down as dots: PIL's own joints come out as a fringe
+            d.ellipse([a - r, b - r, a + r, b + r], fill=(*col, 255))
 
     def ball(x, y, r, col, w=1., ry=None):
         (a, b), e, f = at([(x, y)])[0], r * H * n, (ry or r) * H * n
@@ -409,71 +426,98 @@ def _sprite(H, L, t, back):
     mir = lambda q: q + [(-x, y) for x, y in q[::-1]]                                                        # noqa: E731
 
     def arm(sg):
-        sh = np.array([sg * .098, .700])
-        rest_h, rest_e = np.array([sg * .088, .835]), np.array([sg * .185, .640])                            # her way of Halo No-No: both hands at her cheeks
-        if sg < 0:
-            lh, le = np.array([-.045, .560]), np.array([-.190, .575])                                       # laughing: one hand on her middle ...
+        sh = np.array([sg * .094, .640])
+        if back:
+            e, h = np.array([sg * .158, .560]), np.array([sg * .092, .500])
         else:
-            lh, le = np.array([.080, .800]), np.array([.190, .640])                                         # ... the other by her mouth
-        h, e = rest_h + (lh - rest_h) * L, rest_e + (le - rest_e) * L
-        for w, c in ((.050 * H * n + 2 * lw, ink), (.050 * H * n, (*SUIT, 255))):
-            q = at([sh, e, h])
-            d.line(q, fill=c, width=int(round(w)), joint='curve')
-            for a, b in q:
-                d.ellipse([a - w / 2, b - w / 2, a + w / 2, b + w / 2], fill=c)
-        ball(*h, .035, FACE)
+            rest_h, rest_e = np.array([sg * .098, .788]), np.array([sg * .150, .572])                        # her way of Halo No-No: both hands at her cheeks
+            lh, le = (np.array([-.030, .565]), np.array([-.172, .560])) if sg < 0 else (np.array([.082, .752]), np.array([.158, .572]))      # laughing: one on her middle, one by her mouth
+            h, e = rest_h + (lh - rest_h) * L, rest_e + (le - rest_e) * L
+        w = .040 * H * n
+        for q, c in (([sh, e], FACE), ([e + (sh - e) * .30, e, h], SUIT)):                                   # a pale upper arm, a long glove
+            for ww, cc in ((w + 2 * lw, ink), (w, (*c, 255))):
+                stroke(at(q), cc, ww)
+                for a, b in at(q)[1:-1]:
+                    d.ellipse([a - ww / 2, b - ww / 2, a + ww / 2, b + ww / 2], fill=cc)
+        ball(*h, .029, FACE)
+        ball(*sh, .030, SUIT_D)
+    for sg in (1, -1):                                                                                       # legs, close together, toes down: she floats
+        shape([(sg * x, y) for x, y in ((.004, .41), (.004, .41), (.084, .42), (.084, .37), (.066, .24), (.052, .12), (.038, .02), (.026, -.02), (.017, .02), (.014, .12), (.010, .25))], SUIT)
+        line([(sg * .018, .236), (sg * .040, .226), (sg * .062, .236)], PALE, 1.)
+        line([(sg * .020, .206), (sg * .038, .200), (sg * .056, .206)], PALE, 1.)
+        line([(sg * .019, .070), (sg * .042, .070)], PALE, 1.)
     if back:
         arm(1), arm(-1)
-    for sg in (1, -1):                                                                                       # legs, close together, toes down: she floats
-        shape([(sg * x, y) for x, y in ((.004, .43), (.004, .43), (.092, .44), (.092, .40), (.074, .24), (.058, .12), (.044, .02), (.030, -.02), (.018, .02), (.014, .12), (.010, .25))], SUIT)
-        line([(sg * .016, .235), (sg * .070, .228)], PALE, .9)
-        line([(sg * .018, .085), (sg * .050, .080)], PALE, .9)
-    shape(mir([(.0, .765), (.040, .765), (.060, .735), (.112, .715), (.116, .66), (.086, .60), (.070, .54), (.088, .46), (.094, .40), (.0, .385)]), SUIT)
-    line([(-.092, .672), (-.05, .650), (0, .643), (.05, .650), (.092, .672)], PALE, .9)
-    line([(0, .635), (0, .56)], PALE, .9)
-    shape([(-.078, .548), (.078, .548), (.082, .518), (-.082, .518)], PALE, .9, smooth=False)
-    shape([(-.036, .800), (.036, .800), (.044, .742), (-.044, .742)], SUIT_D, .9, smooth=False)                # the high collar
-    # the head: tipped back a little as she laughs, turned to him (the left of the picture)
-    tx, y0 = -.010, .885 + .006 * L
-    shape(mir([(.0, y0 + .118), (.070, y0 + .104), (.112, y0 + .050), (.120, y0 - .020), (.116, y0 - .092), (.100, y0 - .100), (.0, y0 - .096)]), HAIR)
+    shape([(-.022, .760), (.022, .760), (.022, .680), (-.022, .680)], FACE, 1., smooth=False)
+    shape(mir([(.0, .694), (.034, .694), (.060, .682), (.098, .660), (.100, .62), (.078, .575), (.056, .530), (.074, .460), (.086, .400), (.0, .372)]), SUIT)
+    shape([(-.034, .704), (.034, .704), (.037, .680), (-.037, .680)], SUIT_D, 1., smooth=False)               # the suit's collar
+    line([(-.028, .692), (.028, .692)], PALE, 1.)
+    line([(-.080, .634), (-.045, .617), (0, .611), (.045, .617), (.080, .634)], PALE, 1.)
+    line([(0, .596), (0, .553)], PALE, 1.)
+    shape([(-.058, .546), (0, .541), (.058, .546), (.060, .522), (0, .517), (-.060, .522)], PALE, 1., smooth=False)
+    for x in (-.020, .020):
+        line([(x, .542), (x, .519)], SUIT, .8)
+    # the head: 1 dot of the old picture = .00046 of her height; its middle at x, its chin at y
+    tx, c, y0 = 0. if back else -.006, .00046, .744 + .006 * L
+    P_ = lambda q: [(tx + (x - 485) * c, y0 + (1575 - y) * c) for x, y in q]                                 # noqa: E731
+    shape(P_([(485, 1000), (600, 1020), (695, 1085), (742, 1180), (755, 1300), (757, 1430), (748, 1530), (735, 1578), (690, 1590), (485, 1560), (280, 1590), (235, 1578), (222, 1530), (213, 1430), (215, 1300), (228, 1180), (275, 1085), (370, 1020)]), HAIR)
     if back:
-        line([(-.05, y0 + .070), (-.02, y0 + .084), (.03, y0 + .082)], (96, 140, 226), .9)
-        for x in (-.05, 0, .05):
-            line([(x, y0 - .02), (x * 1.15, y0 - .085)], SUIT_D, .8)
+        line(P_([(395, 1060), (485, 1090), (575, 1060)]), (96, 140, 226), 1.)
+        for x in (330, 420, 550, 640):
+            line(P_([(x, 1330), (x + (x - 485) * .10, 1540)]), SUIT_D, .9)
     else:
-        shape([(tx + x, y0 + y) for x, y in ((-.080, .055), (0, .075), (.080, .055), (.084, -.010), (.060, -.066), (.0, -.100), (-.060, -.066), (-.084, -.010))], FACE)
-        shape([(tx * .5 + x, y0 + y) for x, y in ((-.098, .060), (-.060, .100), (0, .110), (.060, .100), (.098, .060), (.092, -.030), (.074, .036), (.050, .028), (.036, .046), (.008, .022), (-.012, .048), (-.040, .024), (-.058, .042), (-.078, .020), (-.092, -.030))], HAIR, 1., smooth=False)
-        line([(-.045, y0 + .082), (-.01, y0 + .092), (.03, y0 + .088)], (96, 140, 226), .9)
+        shape(P_([(336, 1150), (634, 1150), (634, 1425), (610, 1465), (560, 1520), (510, 1568), (485, 1577), (460, 1568), (410, 1520), (360, 1465), (336, 1425)]), FACE, 1., smooth=False)
+        shut = L > .5 and not (t < .62 or 1.72 < t < 2.20)
         for sg in (-1, 1):
-            x, y = tx * 1.6 + sg * .040, y0 - .012
-            if L > .5:                                                                                       # shut tight with laughing
-                line([(x - .026, y - .008), (x - .014, y + .008), (x, y + .013), (x + .014, y + .008), (x + .026, y - .008)], (20, 34, 110), 2.2)
+            x, f = 485 + sg * 80, sg
+            if shut:                                                                                         # shut tight with laughing
+                line(P_([(x - 54, 1368), (x - 34, 1332), (x, 1314), (x + 34, 1332), (x + 54, 1368)]), (18, 28, 84), 2.6)
+                line(P_([(x + f * 50, 1360), (x + f * 68, 1346)]), (18, 28, 84), 1.8)
             else:
-                ball(x, y, .0255, (246, 252, 255), 1., ry=.030)
-                ball(x - .006, y - .002, .0165, (34, 70, 190), 0, ry=.022)
-                ball(x - .007, y - .004, .008, (14, 22, 70), 0, ry=.012)
-                ball(x - .001, y + .008, .006, (255, 255, 255), 0)
-        mx, my = tx * 1.6, y0 - .058
+                shape(P_([(x - 56, 1335), (x - 46, 1298), (x - 14, 1276), (x + 18, 1276), (x + 48, 1298), (x + 56, 1335), (x + 48, 1385), (x + 20, 1408), (x - 20, 1408), (x - 48, 1385)]), (247, 252, 255), 0)
+                ex, ey = P_([(x - 8, 1345)])[0]                                                              # her eyes go a little to him
+                ball(ex, ey, 40 * c, (56, 66, 186), 0, ry=57 * c)
+                ball(ex, ey - 6 * c, 25 * c, (22, 26, 96), 0, ry=38 * c)
+                ball(ex, ey - 34 * c, 22 * c, (110, 140, 236), 0, ry=14 * c)
+                ball(ex - 15 * c, ey + 25 * c, 17 * c, (255, 255, 255), 0, ry=21 * c)
+                ball(ex + 17 * c, ey - 22 * c, 9 * c, (255, 255, 255), 0, ry=11 * c)
+                line(P_([(x - 58, 1338), (x - 46, 1296), (x - 14, 1273), (x + 18, 1273), (x + 48, 1296), (x + 58, 1338)]), (16, 24, 58), 2.7)      # the heavy lash, a flick at its outer end
+                line(P_([(x + f * 52, 1312), (x + f * 70, 1296)]), (16, 24, 58), 1.8)
+                line(P_([(x - 28, 1411), (x + 28, 1411)]), (16, 24, 58), 1.7)
+            line(P_([(x - 38, 1236 - 14 * L), (x, 1222 - 16 * L), (x + 38, 1236 - 14 * L)]), HAIR, 1.3)
+        line(P_([(480, 1432), (488, 1440)]), (70, 130, 200), 1.)
         if L > .3:
-            o = L * (.75 + .25 * abs(math.sin(t * 2 * math.pi * 2.6)))
-            shape([(mx - .034, my + .010), (mx - .034, my + .010), (mx, my + .006), (mx + .034, my + .010), (mx + .034, my + .010), (mx + .022, my - .022 * o), (mx, my - .032 * o), (mx - .022, my - .022 * o)], (120, 34, 70), 1.)
-            shape([(mx - .026, my + .007), (mx + .026, my + .007), (mx + .022, my - .003), (mx - .022, my - .003)], (250, 252, 255), 0, smooth=False)
+            o = L * (.78 + .22 * abs(math.sin(t * 2 * math.pi * 2.6)))
+            lip = [(428, 1462), (428, 1462), (485, 1470), (542, 1462), (542, 1462), (528, 1462 + 48 * o), (485, 1462 + 76 * o), (442, 1462 + 48 * o)]
+            shape(P_(lip), (112, 32, 66), 1.)
+            shape(P_([(456, 1462 + 52 * o), (485, 1462 + 40 * o), (514, 1462 + 52 * o), (485, 1462 + 70 * o)]), (232, 112, 140), 0)
+            shape(P_([(440, 1469), (485, 1475), (530, 1469), (526, 1484), (485, 1490), (444, 1484)]), (250, 252, 255), 0, smooth=False)
         else:
-            line([(mx - .026, my + .006), (mx - .014, my - .005), (mx, my - .009), (mx + .014, my - .005), (mx + .026, my + .006)], (20, 34, 110), 1.6)
+            line(P_([(446, 1490), (464, 1508), (485, 1514), (506, 1508), (524, 1490)]), (18, 28, 84), 1.6)
+        # the hair in front: the fringe with its one deep lock, then a long lock down each side of her face
+        shape(P_([(300, 1120), (300, 1250), (336, 1300), (342, 1178), (362, 1222), (384, 1206), (428, 1190), (434, 1250), (460, 1322), (478, 1252), (512, 1206), (545, 1172), (586, 1228), (628, 1172), (634, 1300), (670, 1250), (670, 1120), (600, 1060), (485, 1040), (370, 1060)]), HAIR, 1., smooth=False)
+        shape(P_([(310, 1100), (350, 1060), (485, 1035), (620, 1060), (660, 1100), (640, 1165), (485, 1150), (330, 1165)]), HAIR, 0)      # (no line across the crown)
+        for sg in (-1, 1):
+            q = [(485 + sg * x, y) for x, y in ((143, 1215), (143, 1215), (150, 1330), (147, 1440), (158, 1550), (166, 1592), (166, 1592), (222, 1585), (240, 1480), (238, 1300), (216, 1180), (180, 1110))]
+            shape(P_(q), HAIR, 0)
+            line(P_([(485 + sg * x, y) for x, y in ((143, 1215), (150, 1330), (147, 1440), (158, 1550), (166, 1590))]), (16, 24, 58), 1.)
+            line(P_([(485 + sg * x, y) for x, y in ((186, 1100), (206, 1230), (204, 1400), (212, 1560))]), (24, 40, 110), 1.)
+        line(P_([(395, 1056), (440, 1080), (485, 1088), (530, 1080), (575, 1056)]), (112, 156, 236), 1.1)
         arm(1), arm(-1)
     im = im.resize((W, W), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32)
-    rows = (np.arange(W) // max(1, int(round(.011 * H)))) % 2 == 0                                           # the scan lines of a hologram
-    a[rows, :, :3] = a[rows, :, :3] * .88 + np.array(GLOW, np.float32) * .12
-    glow = np.asarray(im.getchannel('A').filter(ImageFilter.GaussianBlur(.035 * H))).astype(np.float32) / 255
-    al = a[..., 3:] / 255 * .93
-    g = np.clip(glow * 1.25, 0, 1)[..., None] * .62
+    rows = (np.arange(W) // max(1, int(round(.0105 * H)))) % 2 == 0                                          # the scan lines of a hologram
+    a[rows, :, :3] = a[rows, :, :3] * .84 + np.array(GLOW, np.float32) * .16
+    k = max(1, W // 400)                                                                                     # the glow is soft: worked out small
+    glow = im.getchannel('A').resize((W // k, W // k), Image.BOX).filter(ImageFilter.GaussianBlur(.040 * H / k)).resize((W, W), Image.BILINEAR)
+    al = a[..., 3:] / 255 * .90
+    g = np.clip(np.asarray(glow).astype(np.float32) / 255 * 1.35, 0, 1)[..., None] * .70
     out = al + g * (1 - al)
     rgb = (a[..., :3] * al + np.array(GLOW, np.float32) * g * (1 - al)) / np.maximum(out, 1e-4)
     return Image.fromarray(np.dstack([rgb, out * 255]).clip(0, 255).astype(np.uint8), 'RGBA'), W // 2, foot
 
 
-def cortana(F, st, p, t, P, cam, tall=.66):
+def cortana(F, st, p, t, P, cam, tall=.72):
     """The small hologram over the little projector on Musk's left palm: (metres away, draw(im), what tells one drawing from the next)."""
     from PIL import Image, ImageDraw
     G, back = P.laid(p['who'], p['f'], p['view']), p['view'] == 'back'

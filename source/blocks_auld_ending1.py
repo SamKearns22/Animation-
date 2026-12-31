@@ -1,6 +1,6 @@
 """MAP  blocks_auld_ending1: the New Year crowd under the London Eye (Auld Lang Syne, 31 Dec 2026). crowd(film, t) for a film's extra(t): invented people in winter coats, each drawn once as a card
-(front: singing, two mouths; back: watching the fireworks), standing at their own places on the plan, so any camera, moving or not, sees them where they are; they sway with the song.
-WHERE: rows (depth on the plan, how many, gap in metres, front or back). The aisle in front of the two leads is left clear.
+(front: singing, two mouths; back: watching the fireworks, which is most of them), standing at their own places on the plan, so any camera, moving or not, sees them where they are; they sway with the song.
+WHERE: rows (depth on the plan, how many, gap in metres, 'front': beyond the two leads, 'back': on our side of them, seen as the camera leaves). The aisle in front of the two leads is left clear.
 """
 import hashlib
 import math
@@ -15,7 +15,7 @@ ROWS = ((3.1, 7, .80, 'front'), (3.9, 9, .82, 'front'), (4.9, 11, .86, 'front'),
         (.4, 8, 1.0, 'back'), (-1.4, 8, 1.0, 'back'), (-3.4, 8, 1.0, 'back'), (-5.6, 7, 1.0, 'back'), (-7.8, 6, 1.0, 'back'))
 COATS = ((150, 52, 58), (46, 60, 104), (176, 142, 92), (84, 88, 102), (40, 100, 104), (178, 86, 50), (128, 104, 148), (72, 104, 76), (196, 160, 60), (62, 74, 112), (150, 84, 112), (66, 62, 74))
 SCARVES = ((226, 214, 190), None, (206, 70, 66), None, (86, 140, 170), (222, 176, 80), None)
-NF, NB, PPM = 40, 18, 620
+NF, NB, PPM = 14, 46, 620
 HAZE = (40, 46, 90)
 _C = {}
 
@@ -69,11 +69,11 @@ def _one(job):
 
 def cards():
     if not _C:
-        f = os.path.join(os.path.dirname(HERE), 'out', 'auld_ending1-crowd-%s.pkl' % hashlib.md5(repr((NF, NB, PPM, COATS, SCARVES, 5)).encode()).hexdigest()[:10])
+        f = os.path.join(os.path.dirname(HERE), 'out', 'auld_ending1-crowd-%s.pkl' % hashlib.md5(repr((NF, NB, PPM, COATS, SCARVES, 6)).encode()).hexdigest()[:10])
         if not os.path.exists(f):
             import multiprocessing
             from concurrent.futures import ProcessPoolExecutor
-            jobs = [(i, 'front', PPM) for i in range(NF)] + [(100 + i, 'back', PPM * .6) for i in range(NB)]
+            jobs = [(i, 'front', PPM) for i in range(NF)] + [(100 + i, 'back', PPM) for i in range(NB)]
             if multiprocessing.parent_process() is not None:
                 raw = [_one(j) for j in jobs]
             else:
@@ -88,7 +88,7 @@ def cards():
             for im, ox, oy in L:
                 a = im.astype(np.float32)
                 a[..., :3] *= a[..., 3:] / 255.                         # weighed by how solid each dot is: no dark rim when it is made smaller
-                _C[k].append((a, ox, oy, PPM if k[1] == 'front' else PPM * .6))
+                _C[k].append((a, ox, oy, PPM))
     return _C
 
 
@@ -102,12 +102,13 @@ def places():
                 x = (j - (k - 1) / 2) * gap + (gap * .25 if k % 4 == 1 else -gap * .25)
             else:
                 x = (1.25 + (j // 2) * gap) * (1 if j % 2 else -1)
-            i = n[side]
-            n[side] += 1
+            way = 'back' if side == 'back' or (j * 5 + int(d * 10)) % 7 or abs(x) < .16 * d else 'front'      # most watch the fireworks behind the Eye, about one in seven has turned round, nobody between the two leads (Sam, 31 Dec)
+            i = n[way]
+            n[way] += 1
             if 0 < d < 4.5 and abs(x - .02) < .42 * d / 3.1:             # nobody right behind the glasses
                 continue
-            who = (i, side) if side == 'front' and i < NF else (int(i * 7 + d) % NF, side) if side == 'front' else (100 + i % NB, side)
-            out.append((x + float(r.uniform(-.1, .1)), d + float(r.uniform(-.15, .15)), who, side == 'front' and i >= NF and bool(i % 2), float(r.uniform(-.2, .2)), float(r.random())))
+            who = (i % NF, way) if way == 'front' else (100 + i % NB, way)
+            out.append((x + float(r.uniform(-.1, .1)), d + float(r.uniform(-.15, .15)), who, bool((i // (NF if way == 'front' else NB)) % 2), float(r.uniform(-.2, .2)), float(r.random())))
     return out
 
 

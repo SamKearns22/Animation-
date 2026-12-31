@@ -19,23 +19,23 @@ huang face: loving
 dancer looks: us | at huang from 0.8 | us from 2.0 | at huang from 2.45
 dancer turns: 0 | 8 from 0.8
 dancer face: loving
-musk hand L: to 0.31 1.08
+musk hand L: to 0.31 1.04
 musk looks: right
 musk turns: 14
 musk face: loving
 musk sways: slight
-camera turns: 0 to 55, from 2.75 by 3.0
 dancer sways: some
 huang sways: some
 
 ## shot drones (turned right round: from behind them, the drones finish spelling HAPPY NEW YEAR, whole at 4.2, gold): to 5.75
 view: drones
-camera turns: -28 to 0, from 3.0 by 3.3
 people: musk, huang, dancer
 musk: at -0.45 4.7, faces away
 huang: at 0.31 4.7, faces away
 dancer: at 0.62 4.83, faces away
-musk hand L: to -0.36 1.08
+musk hand L: to -0.36 1.04
 huang hand R: on dancer
+huang hand L: rest
+dancer hand L: rest
 huang sways: some
 dancer sways: some
