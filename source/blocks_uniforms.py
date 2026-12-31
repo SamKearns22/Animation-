@@ -806,6 +806,7 @@ def _press_collar(S, G):
 
 
 # ------------------------------------------------------------------------------------------------ putting it on
+OWN = dict(covert='blocks_auld_binface', binface='blocks_auld_binface', trident='blocks_auld_kyiv', pixel='blocks_auld_kyiv')      # a word whose garment is drawn in a film's own file: the file; its dress(s, line) puts it on
 KINDS = ('paramedic', 'scrubs', 'tunic', 'crew', 'coat', 'hoodie', 'lifejacket', 'press')
 
 
@@ -838,6 +839,9 @@ def _dress_new(s, kind, nums, more, line):
 
 def dress_as(s, line):
     """`flat: ...` of a people file on a person (CAST entry): see the MAP."""
+    if line.startswith('auld_'):                                               # `flat: auld_PART words`: a part of Auld Lang Syne draws its own clothes (source/blocks_auld_PART.py, dress(s, words))
+        import importlib
+        return importlib.import_module('blocks_' + line.split()[0].strip(',')).dress(s, line.split(None, 1)[1])
     if line.strip() == 'oxygen':
         old = s.get('kit') or s['wear']
         name = f'{old}+oxygen'
@@ -847,8 +851,10 @@ def dress_as(s, line):
         return dict(s, kit=name, uni=s.get('uni') or dict(kind='none'))
     head, *more = [q.strip() for q in line.split(',')]
     kind, *nums = head.split()
-    if kind in ('trident', 'pixel'):                                                            # Zelensky's top, the Ukrainian field uniform (Auld Lang Syne)
-        return __import__('blocks_auld_kyiv').dress(s, line)
+    if kind in OWN:
+        return __import__(OWN[kind]).dress(s, line)
+    if kind == 'greatcoat':                                       # an overcoat worn buttoned up (blocks_auld_moscow)
+        return __import__('blocks_auld_moscow').greatcoat(s, nums, [q for q in more if q], line)
     if kind in ('smart', 'labcoat', 'overcoat', 'polo', 'puffer'):
         return _dress_new(s, kind, nums, more, line)
     more = [q for q in more if q]

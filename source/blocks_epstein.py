@@ -1,0 +1,78 @@
+"""MAP  blocks_epstein: Jeffrey Epstein's ghost as in our film Midterminal (Auld Lang Syne, 31 Dec 2026): scorched, half see-through, in a short-sleeved polo, standing in the fire he brings with him. A people file needs only
+`head: house epstein`: blocks_people finds this file by the head's name. Flat: he is one even tint over what is behind him (SEE), the flames are solid, hard-edged and move with the film's own clock.
+
+  behind(S, G) ... before him: keeps the picture as it was (so he can be see-through), and lays the back row of flames
+  over(S, G) ..... after him: makes him see-through, then the front row of flames round his legs and the small ones on him
+  tongue(...) .... one flame, three flat colours, its height and lean a function of time from its seed
+His time: blocks_people.Actor.at puts the clock in the frame of anybody whose CAST entry says `clock` (f['t']).
+"""
+import math
+
+import numpy as np
+
+import blast
+import blocks_body as B
+import blocks_flat as FL
+import blocks_shapes as SH
+import blocks_uniforms as UN
+
+POLO, TROUSERS = (92, 58, 48), (70, 48, 44)
+SEE = .76                                       # how much of him there is; the rest is the room behind him
+FIRE = ((206, 66, 30), (242, 134, 40), (252, 212, 104))                 # outside, middle, heart
+s = dict({k: v for k, v in SH.shape('average', 'm').items() if k not in ('style', 'skin', 'hair', 'brow')}, face='epstein', top=POLO, legs=TROUSERS, shoe=(52, 38, 36), shirt=POLO, clock=1)
+s = UN.dress_as(s, 'polo %d %d %d, plain' % POLO)
+s.update(kit='epstein', hand=.80, arms=.92, uni=dict(s['uni'], badge=(122, 78, 62)))
+B.SEVEN['epstein'] = s
+B.CAST['epstein'] = dict(dict(style='none', skin=(190, 112, 78), hair=(158, 150, 142), brow=(62, 46, 40)), **s)
+
+#       x (m from his middle), how tall (m), how wide (m), which tongue
+BACK = ((-.33, .44, .095, 3), (-.22, .70, .110, 8), (-.08, .86, .120, 1), (.09, .78, .115, 12), (.22, .64, .105, 5), (.33, .40, .090, 10))
+FRONT = ((-.28, .32, .095, 6), (-.15, .47, .105, 11), (.01, .38, .110, 2), (.15, .50, .105, 9), (.28, .30, .090, 14))
+#       the joint it sits on, aside, up (m), how tall, how wide, which tongue
+ON_HIM = (('shL', -.035, -.010, .130, .036, 4), ('elR', -.020, -.010, .090, .028, 7), ('hipR', -.030, .170, .110, .032, 13), ('shR', .075, -.170, .075, .025, 0), ('elL', .010, -.075, .080, .025, 15))
+
+
+def tongue(S, foot, high, wide, n, t, ink=1.):
+    """One flame standing on `foot`: it grows, sinks and leans on its own slow, uneven clock."""
+    w = lambda per, k: math.sin(2 * math.pi * t / per + n * k)                                # noqa: E731
+    tall = high * (1 + .15 * w(.83 + .05 * (n % 5), 1.7) + .10 * w(.47 + .03 * (n % 3), 2.9))
+    lean = .30 * w(1.31 + .07 * (n % 4), 2.3) + .16 * w(.61, 1.1)
+    for k, col in enumerate(FIRE if wide > .026 else FIRE[:2]):
+        q = blast.TONGUE[n % 16].copy()
+        v, kh, kw = -q[:, 1], (1., .68, .38)[k], (1., .66, .36)[k]
+        x = (q[:, 0] + lean * v ** 2) * wide * kw
+        S.shape(S.poly(np.stack([foot[0] + x, foot[1] + v * tall * kh + .004 * k], 1)), col, ink if k == 0 else 0)
+
+
+def _row(S, G, row, t, ink=1.):
+    k, y = G['k'], min(G['anL'][1], G['anR'][1]) - .085 * G['k']
+    x = (G['anL'][0] + G['anR'][0]) / 2
+    for a, high, wide, n in row:
+        tongue(S, (x + a * k, y - .012 * k * math.cos(a * 4)), high * k, wide * k, n, t, ink)
+
+
+def _trial(S):
+    return S.alone is not None or getattr(S, 'again', False)              # a trial drawing for his shape only, or an arm laid over again: no fire, no tint
+
+
+def behind(S, G):
+    if _trial(S):
+        return
+    _row(S, G, BACK, G['J']['F'].get('t', 0.))
+    G['bare'] = S.im.copy()
+
+
+def over(S, G):
+    if _trial(S) or 'bare' not in G:
+        return
+    bare, t, k = G.pop('bare'), G['J']['F'].get('t', 0.), G['k']
+    if (bare[::9, ::9] != bare[0, 0]).any():                            # alone on a clear page there is nothing to see through him
+        him = (S.im != bare).any(-1)
+        S.im[him] = np.round(S.im[him] * SEE + bare[him] * (1 - SEE)).astype(np.uint8)
+    for j, a, b, high, wide, n in ON_HIM:
+        if j in G:
+            tongue(S, np.asarray(G[j], float) + np.array([a, b]) * k, high * k, wide * k, n, t, .85)
+    _row(S, G, FRONT, t)
+
+
+FL.KIT['epstein'] = dict(FL.KIT['polo'], behind=behind, over=over)

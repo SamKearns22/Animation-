@@ -1,0 +1,24 @@
+# Auld Lang Syne, the village: a test of this part's people and place, not the film (the main chat writes that). Every word a plan knows is at the top of source/film_plan.py.
+
+line 1 farage: Should auld acquaintance be forgot, and never brought to mind? | at 0.5, takes 5.5
+line 2 yusuf: Should auld acquaintance be forgot, and days of auld lang syne? | at 0.5, takes 5.5
+line 3 binface: Should auld acquaintance be forgot, and days of auld lang syne? | at 0.5, takes 5.5
+
+## shot circle (everybody in the ring, hand in hand): to 3.0
+view: village
+people: farage, binface, yusuf, joan, colin, priya, ted, beth
+farage: at 0 6.5, faces us
+binface: at 1.06 6.05, faces us
+yusuf: at -1.06 6.05, faces us
+priya: at 1.5 5.0, faces left
+colin: at -1.5 5.0, faces right
+beth: at 1.06 3.95, faces away
+ted: at -1.06 3.95, faces away
+joan: at 0 3.5, faces away
+
+## shot three (the three of them): to end +0.6
+view: three
+people: farage, binface, yusuf
+farage: at 0 3.3, faces us
+binface: at 0.80 3.25, faces us
+yusuf: at -0.80 3.25, faces us
