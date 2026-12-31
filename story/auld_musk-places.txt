@@ -32,5 +32,5 @@ camera: up 1.50, horizon 740, lens 2450, at -0.50 0.4, facing 0
 people: dancer 2.95, huang 3.1
 
 ## view: pair_musk (Musk and Cortana, from the thigh up)
-camera: up 1.50, horizon 740, lens 2450, at 0.56 0.4, facing 0
+camera: up 1.50, horizon 736, lens 2520, at 0.56 0.4, facing 0
 people: musk 3.1, hologram 3.1

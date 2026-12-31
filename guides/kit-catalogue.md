@@ -40,6 +40,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
 | **Blessed's prison cell at night** (31 Dec): brick, barred window, cot, shelf, moonlight in panes on the floor | `story/auld_blessed-places.txt` (place `cell`, view `cell night`) | the night is in the place's own colours |
 | **English village at New Year** (Auld Lang Syne, 31 Dec): church with its clock at midnight, thatched and slated cottages, green, telephone box, lamp post, pond, fields; true from high above down to the green | `source/places_auld_binface.py`, `story/auld_binface-places.txt` (place `village`) | views `above`, `village`, `close`, `three`; the camera faces up the green (facing 0) |
+| **Red Square on a winter night from a Kremlin balcony** (31 Dec): St Basil's, clock tower, wall, arcade, stone balustrade; a PARADE that moves (troops in step with the song, tanks, missile launchers, flags, crowd); view `square` from behind and above, view `faces` turned round on them | `source/places_auld_moscow.py`, `story/auld_moscow-places.txt` | `red square parade`, `moscow terrace`, `moscow parapet`; photos references/red-square |
+| **The grounds of SpaceX at night** (31 Dec): white factory with lit windows, a rocket booster on its black legs, palms, hedge, paved yard; `side 1` is the other way, the office block. The name in plain letters, no logo | `story/auld_musk-places.txt`, the foot of `source/places_auld_musk.py` | kind `spacex grounds`; views `drones`, `four`, `pair_jensen`, `pair_musk` |
 
 ## People
 | who | file | notes |
@@ -65,6 +67,9 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Nigel Farage** in his fawn covert coat with the velvet collar (31 Dec); looks of his own: `bewildered`, `wary`, `softening`, `merry`, `grinning` | `references/faces/farage/`, `source/blocks_auld_binface.py` (`flat: covert`) | lines to copy: `story/auld_binface-people.txt` |
 | **Count Binface** (31 Dec): the silver bin with its lid, plates, cape; no mouth: the bin dips with each sung word, nods, turns, laughs | `source/blocks_auld_binface.py` (`flat: binface`) | front, side, back |
 | **Yusuf and six villagers** (invented, 31 Dec): Joan, Colin, Priya, Ted, Beth, Marcus, in winter coats and scarves | `story/auld_binface-people.txt` | any kit move |
+| **Vladimir Putin and Kim Jong Un** (Auld Lang Syne, 31 Dec): traced, front and back; long overcoats, or the suit; Kim's red pin and shaved sides | `references/faces/putin/`, `references/faces/kim/`, `source/blocks_auld_moscow.py` | `flat: greatcoat R G B, double, pin` for anybody; no side views |
+| **Elon Musk** in an open jacket, **Jensen Huang** in his leather jacket, **Musk's AI girlfriend** (a see-through blue hologram; `amused`, `laughing`, `polite`, `longing`) (Auld Lang Syne, 31 Dec); the men have a `loving` look | `references/faces/musk/`, `huang/`, `hologram/`, `source/blocks_auld_musk.py` | lines to copy: `story/auld_musk-people.txt` |
+| **The dancer in red** (31 Dec): an invented Chinese woman of about 30, long black hair, a red shirt dress with small white flowers | `references/faces/dancer/`, `source/blocks_auld_musk.py` (`auld_dress`) | `head: house dancer`; example `story/auld_musk-people.txt` |
 
 ## What people do
 | what | file | notes |
@@ -94,6 +99,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Finger guns** at the one beside him (31 Dec): both hands, a finger out and the thumb up, kicked up for a shot; from the front, 1 m apart | `source/blocks_auld_blessed.py` | `arms: gunsright`, `firedright by T fast` (or `gunsleft`, `firedleft`); example `story/auld_blessed-plan.txt` |
 | **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
 | **Laughing** (31 Dec): shoulders shake in bursts, head goes back, no two in step | `source/blocks_people.py` (`laugh`) | plan words: `A laughs: from TIME by TIME`, with `face: joyful big` |
+| **Champagne glasses that clink** (31 Dec): two people side by side, a flute each, the rims touch on a word | `source/blocks_auld_moscow.py` (`holds: R champagne`) | .81 m apart, `hand R: to -.335 1.41 by "cup"`; `FROM_PLAN.elbows` as in `source/auld_moscow.py` |
+| **An arm round somebody** (31 Dec), standing, from the front or from behind: his arm behind her, his hand on her far arm, both swaying | `source/blocks_auld_musk.py` (`round_her`) | `huang hand R: on dancer`, she .15 m nearer to us; the film's `extra(t)` must call it. Written for Jensen's right arm only (`holder`) |
 
 ## Creatures and machines
 | what | file | notes |
@@ -136,6 +143,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Things held in 3D: the hands and holds | `source/held3d.py` | old solid people; the weapons themselves are in the history, below |
 | **Fireworks** over any place (31 Dec): rockets climb, burst, droop, thin away; flat, no glow | `source/fireworks.py` | one line in a places file; how at the top of the file; `bangs()` gives the times for sound |
 | **A camera that travels** through a place from one view to the next (31 Dec): things near it go by | `source/film_plan.py` (`camera travels:`) | example: `story/auld_binface-plan.txt` |
+| **A drone show that spells words** (31 Dec): 200-odd lights swarm, then a word is whole on each beat, then gold sweeps across | `source/places_auld_musk.py` (`drone show`; the words in `_show`, letters in `STROKES`) | in a places file: `drone show: ... one 1.38, two 2.10, three 2.82, gold 3.50` (seconds of the film) |
 
 ## Sound and words
 | what | file | notes |

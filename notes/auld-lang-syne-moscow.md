@@ -1,6 +1,6 @@
 # Auld Lang Syne: Putin and Kim Jong Un on the Kremlin balcony over Red Square (31 Dec)
 
-**State:** pictures done (31 Dec): `notes/auld-lang-syne-pics/moscow-group.jpg` (the clink), `notes/auld-lang-syne-pics/moscow-parade.jpg` (from behind, the parade). The clip: see the end of this page.
+**State:** pictures done (31 Dec): `notes/auld-lang-syne-pics/moscow-group.jpg` (the clink), `notes/auld-lang-syne-pics/moscow-parade.jpg` (from behind, the parade). **The clip is done:** `animations/parts/auld-moscow.mp4` (small, 127 drawings, 10.5833 s, no subtitles).
 
 **Sam's words:** "Putin and Kim Jong-un clicking champagne glasses over the Red Square from the Kremlin on a balcony"; "showstopper scene of celebrations over red square, troops tanks and mobile missile launchers parading through the square below and fireworks above" (31 Dec).
 
@@ -12,7 +12,8 @@
 - **They change sides at the cut** (Putin on the left from behind, on the right from the front): that is where they really are when the camera goes round to the other side. The plan's checker flags it; left so on purpose.
 - **Can do:** `red square parade` works in any view of place `moscow` that looks out over the square; `holds: R champagne` for anybody (a hand held out past the shoulder tips the glass to meet another). `FROM_PLAN.elbows` in `source/auld_moscow.py` keeps the elbow hanging under a raised glass.
 - **Can't do:** no side views of either man; the parade goes to the right only.
-- **Seconds a drawing:** about 5 with the parade, about 3 on their faces (small).
+- **Time:** the small clip takes about 2 minutes in all.
+- **Put right in shared tools on the way (31 Dec):** `source/places.py`: the fireworks froze as soon as the camera held still (Python 3.13 hid that they read the time). `source/film_plan.py`: a drawing was used twice when nobody stirred, so moving scenery hitched; a set piece that moves by itself now says `moves=True` (fireworks, falling snow, the parade).
 - Photos: references/red-square (07 to 11 are the parade). The champagne glass is drawn without its own photo (both free photo libraries were limiting requests); its size is a real flute's, .065 x .25 m.
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief

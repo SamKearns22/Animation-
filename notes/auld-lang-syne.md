@@ -59,7 +59,10 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
-| 1 |      |      |      |      |                    |                  | open   |
+| 1 | whole film | - | "In terms of film subtitles, I would like them to match the Auld Lang Syne track." (31 Dec) | captions in time with the voice | choice: the joining tool (source/auld_lang_syne.py) took each scene's own caption, cut to the scene | no critique | done: one set of subtitles for the whole film, each word as it is sung, over the cuts; the track's saved word times were up to 1.5 s early (mouths too) and were put right by fitting the tune to the recording; every clip is being rendered again on them. New kind |
+| 2 | 1, the White House | - | "Tell the White House scene to base its Trump more like our Trump from MidTerminal, just with the new kit." (31 Dec) | likeness: our own earlier character | the parts page's brief said trace from photos, and did not say put him beside our own earlier Trump | no critique | open: sent to the scene's chat |
+| 3 | 1, the White House | - | "Close up on the shot." (31 Dec) | framing | choice | no critique | open: sent to the scene's chat |
+| 4 | 1, the White House | - | "Epstein in the middle with his hands round them both." (31 Dec) | action | choice | no critique | open: sent to the scene's chat |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 
