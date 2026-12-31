@@ -28,13 +28,16 @@ import film_plan                 # noqa: E402
 film_plan.film(globals(), 'auld_boats')
 import blocks_auld_boats as AB    # noqa: E402
 
-LAND = dict(patriot=.67, gangbig=.83, tommo=.92, gangfit=1.0, gangshort=1.08, gangtall=1.17, nick=1.25, gangold=1.33, ganground=1.42)      # s: when each of them hits the deck
+JUMP = dict(patriot=(.75, -.14, 2.12, .50), gangbig=(1.2, -.28, 1.38, .50), gangfit=(1.5, .04, 1.38, .50))      # s he springs; how far across, away and up from his mark he stood: on the side of their own rib
 AB.sat_sway(FROM_PLAN)            # noqa: F821  whoever is sat sways from the seat up, with everybody else
-AB.leaps(FROM_PLAN, {w: [('drop', t - .5, t, (-.35 if w != 'tommo' else .35))] for w, t in LAND.items()})      # noqa: F821
-AB.lunges(FROM_PLAN, {'patriot': (3.5, 3.79, -.33), 'tommo': (3.5, 3.85, .31)})      # noqa: F821  from the threat to the hug
+AB.jumps(FROM_PLAN, JUMP)         # noqa: F821  across from the rib
+AB.starts(FROM_PLAN, dict(patriot=[(3.5, .07, .6), (4.75, .09, .7)], dina=[(3.54, .035, .8), (4.79, .045, .9)]))      # noqa: F821  he goes for him, stops short; the man flinches
+AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.72, -.11)})      # noqa: F821  into the hug
 AB.no_shadows(FROM_PLAN)          # noqa: F821
-AB.rock(FROM_PLAN, LAND)          # noqa: F821  she dips under each of them
+AB.rock(FROM_PLAN, {w: q[0] + .6 for w, q in JUMP.items()})      # noqa: F821  she dips under each of them
 extra = AB.round_shoulders(FROM_PLAN)      # noqa: F821  `A hand L: on B`: his arm round B's shoulders
+AB.held(FROM_PLAN, arms=[('dina', 'L', 'patriot', 'hug', 9.70)],      # noqa: F821  his arm comes round The Patriot's back
+        hands=[('patriot', 'dina', .19, -.03, 'hug', 8.72, .2), ('dina', 'patriot', -.09, -.15, 'hug', 9.75, .3), ('dina', 'patriot', -.20, -.03, 'joy', 0, .01)])
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
