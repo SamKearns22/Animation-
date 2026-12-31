@@ -30,6 +30,7 @@ SIZES = {   # kind: (width m, height m), the face we usually see (UK where it ma
     'pint glass': (0.088, 0.15), 'open paperback': (0.22, 0.178), 'clipboard': (0.23, 0.32), 'mjolnir': (0.24, 0.50), 'round shield': (0.76, 0.76),        # what the flat people hold (physical.REAL, 24 Dec)
     'toy missile': (0.17, 0.08), 'toy drone': (0.15, 0.15), 'toy jet': (0.29, 0.15),        # First Strike's toys, our own designs, a chunky toy's real size (toys.py; the drone 30 cm across, drawn from a little above)
     'takeaway cup': (0.09, 0.15), 'can': (0.066, 0.115), 'pen pot': (0.08, 0.1), 'desk plant': (0.15, 0.25),
+    'oppose': (0.42, 0.55), 'free': (0.74, 0.30), 'flag': (0.66, 1.08),      # the protest's hand-made signs (A2 card; half an A1 board) and a hand flag of 60 by 40 cm on its stick (Auld Lang Syne)
     'phone': (0.072, 0.15), 'laptop open': (0.33, 0.23), 'monitor': (0.55, 0.36), 'keyboard': (0.44, 0.03),
     'lanyard card': (0.054, 0.086), 'playing card': (0.063, 0.088), 'poker chip': (0.039, 0.0033), 'small handbag': (0.25, 0.18), 'briefcase': (0.42, 0.32), 'briefcase, end on': (0.11, 0.32),
     # The Patriots 2 again (24 Dec): a UK 440 ml can 6.6 x 15 cm; a no. 6 foil tray 20 x 14.5 x 5 cm; a UK single bed 0.92 x 1.9 m; an emergency trolley 2.05 x 0.7 m, mattress at 80 cm

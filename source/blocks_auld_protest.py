@@ -466,6 +466,137 @@ FL.HELD.update(oppose=oppose, free=free, flag=flag)
 FL.CHEST_WIDE.update(('oppose', 'free'))
 
 
+# ------------------------------------------------------------------------------------------------ the crowd behind them
+"""The square behind the singers: rows of protesters, mostly older, in autumn coats, some with flags. Each is drawn once for each mouth (and each beat of a flag), kept on disk, and sways as one piece about their feet."""
+ROWS = ((9.4, 9), (10.9, 11), (12.6, 12), (14.6, 14), (17.0, 15))       # metres from the lens, how many
+SWAY = [dict(turn=2.4, secs=3.2)]        # how far they lean (degrees), seconds for there and back: the film may set it to the song's own beat
+HAZE = (186, 196, 200)
+COATS = ((124, 78, 50), (168, 128, 82), (70, 104, 84), (112, 62, 86), (78, 82, 96), (190, 144, 70), (160, 82, 56), (62, 78, 108), (92, 104, 74), (128, 52, 56), (150, 140, 124), (56, 60, 70))
+SCARVES = ((214, 196, 150), (188, 84, 66), (92, 126, 126), (72, 92, 122), (206, 178, 106), (226, 220, 206), None, None)
+_CARDS = {}
+
+
+def _marcher(i):
+    """The i-th of the crowd: a CAST entry, whether they carry a flag, and which side."""
+    r = np.random.default_rng(9001 + 17 * i)
+    sex = 'mw'[(i * 5 + i // 7) % 2]
+    old = r.random() < .72
+    build = str(r.choice(['older', 'average', 'heavy', 'slim', 'stocky'] if sex == 'm' else ['pear', 'full', 'straight', 'slim', 'hourglass']))
+    s = FO.someone(4100 + i, sex, None, build, 'jumper')
+    a = list(FO.MADE[s['face']])
+    hair = a[1] if a[1] not in ('quiff',) else 'parted'
+    skin = a[6]
+    s['face'] = FO.head(base='man' if sex == 'm' else 'woman', hair=hair, shape=a[2], nose=a[3], glasses=str(r.choice(['round', 'square'])) if r.random() < .4 else None, beard=a[5], skin=skin,
+                        col=str(r.choice(['grey', 'white'])) if old else a[7], old=2 if old else 1)
+    c, sc = COATS[(i * 7 + 3) % len(COATS)], SCARVES[int(r.integers(len(SCARVES)))]
+    word = ('overcoat', 'puffer', 'overcoat')[i % 3]
+    s = UN.dress_as(s, f'{word} {c[0]} {c[1]} {c[2]}' + (f', scarf {sc[0]} {sc[1]} {sc[2]}' if sc else ''))
+    return s, 'RL'[i % 2] if r.random() < .22 else None
+
+
+def _crowd_cards(view):
+    """Every card of the crowd for one camera (dict up, horizon, lens in the film's dots), nearest row last."""
+    import hashlib
+    import pickle
+
+    import body as BY
+    k = BY.SS
+    key = hashlib.md5(repr((view, k, ROWS, COATS, HAZE, 7)).encode()).hexdigest()[:12]
+    if key in _CARDS:
+        return _CARDS[key]
+    f = os.path.join(os.path.dirname(HERE), 'out', f'auld_protest-crowd-{key}.pkl')
+    if os.path.exists(f):
+        _CARDS[key] = pickle.load(open(f, 'rb'))
+        return _CARDS[key]
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    jobs, i = [], 0
+    for d, n in ROWS:
+        ppm = view['lens'] * k / d
+        r = np.random.default_rng(int(d * 10))
+        gap = 1080 * k / ppm * 1.12 / n
+        for j in range(n):
+            x = (j - (n - 1) / 2) * gap + (gap * .25 if n % 2 else -gap * .25) + float(r.uniform(-.12, .12)) * gap
+            jobs.append((i, d, ppm, 540 * k + x * ppm, view['horizon'] * k + view['up'] * ppm, float(r.uniform(-.22, .22)), float(r.uniform(0, 1))))
+            i += 1
+    if multiprocessing.current_process().daemon or multiprocessing.parent_process() is not None:
+        out = [_one(q) for q in jobs]
+    else:
+        with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context('forkserver')) as ex:
+            out = list(ex.map(_one, jobs, chunksize=4))
+    out.sort(key=lambda q: -q['d'])
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    tmp = f'{f}.{os.getpid()}'
+    pickle.dump(out, open(tmp, 'wb'))
+    os.replace(tmp, f)
+    _CARDS[key] = out
+    return out
+
+
+def _one(job):
+    """One of the crowd, each drawing they need."""
+    import blocks_crowd as BC
+    import rustic
+    rustic.wear(rustic.look_of('auld_protest'))
+    i, d, ppm, ox, oy, late, beat = job
+    s, fl = _marcher(i)
+    who = f'marcher_{i}'
+    B.CAST[who] = s
+    cards = []
+    for q in range(4 if fl else 2):
+        g = PO.stand(who)
+        g['ex'] = dict(say=(1, 5, 1, 4)[q], jaw=.6 * (q % 2))
+        if fl:
+            g['arms'], g['held'] = {fl: 'stick', 'RL'[fl == 'R']: 'hang'}, {fl: dict(kind='flag', phase=q / 4)}
+        G = FL.track(who, [g], view='front')[0]
+        im, x0, y0 = BC.card(G, dict(px=ppm, ox=ox, oy=oy)) if not fl else _wide(BC, G, ppm, ox, oy)
+        h = float(np.interp(d, [9, 17], [.16, .40]))
+        im[..., :3] = np.round(im[..., :3] * (1 - h) + np.array(HAZE) * h).astype(np.uint8)
+        cards.append((im, x0, y0))
+    return dict(d=d, foot=(ox, oy), cards=cards, late=late, beat=beat, flag=bool(fl))
+
+
+def _wide(BC, G, ppm, ox, oy):
+    """A card with room for a flag: the crowd kit's own card is cut close round the body."""
+    c = G['J']['P'][0]
+    w, h = int(2.6 * ppm), int(2.9 * ppm)
+    x0, y0 = int(ox + (c - 1.3) * ppm), int(oy - 2.75 * ppm)
+    at = ((x0 + w / 2 - ox) / ppm, (oy - y0 - h / 2) / ppm)
+    im = []
+    for bg in ((0, 0, 0), (255, 255, 255)):
+        S = FL.Sheet((w, h), at, ppm, bg=bg)
+        FL.shadow(S, G)
+        FL.person(S, G)
+        im.append(S.done().astype(np.float32))
+    a = np.clip(1 - (im[1] - im[0]).mean(-1) / 255, 0, 1)
+    col = np.where(a[..., None] > .004, im[0] / np.maximum(a[..., None], .004), 0)
+    return np.dstack([np.clip(col, 0, 255), a * 255]).round().astype(np.uint8), x0, y0
+
+
+def crowd(t, view, singing=True):
+    """For a film's own extra(t): the crowd's rows, [(metres from the lens, draw(img), what tells one drawing from the next)]. view: dict(up=, horizon=, lens=) as the places file has them."""
+    from PIL import Image
+    C = _crowd_cards(view)
+    n = int(round(t * 12)) // 2                                          # they move on every second picture, like the people in front
+    t = n / 6.
+    w = SWAY[0]
+
+    def row(d):
+        def go(img):
+            for q in (q for q in C if q['d'] == d):
+                u = t / w['secs'] + q['late'] * .35
+                a = w['turn'] * math.sin(2 * math.pi * u)
+                i = int((t * 2.2 + q['beat'] * 3) % 2) if singing else 0
+                if q['flag']:
+                    i = int((t * 2.4 + q['beat'] * 4) % 4)
+                im, x0, y0 = q['cards'][i]
+                p = Image.fromarray(im)
+                c = (q['foot'][0] - x0, q['foot'][1] - y0)
+                p = p.rotate(a, Image.BICUBIC, center=c)
+                img.paste(p, (x0, y0), p)
+        return go
+    return [(d, row(d), ('crowd', d, n)) for d, _ in ROWS]
+
 # ------------------------------------------------------------------------------------------------ on a person
 def _face(s, **new):
     """The same invented head with something about it changed (glasses, haircut, beard)."""
