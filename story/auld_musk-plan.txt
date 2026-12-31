@@ -11,8 +11,6 @@ dancer: at -0.45 3.35, faces us
 huang: at -0.17 3.48, faces us
 musk: at 0.19 3.45, faces us
 huang hand R: on dancer
-dancer hand L: to 0.17 0.99
-huang hand L: in dancer's L
 huang looks: at dancer
 huang turns: -14
 huang face: loving
