@@ -38,6 +38,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
 | **Blessed's prison cell at night** (31 Dec): brick, barred window, cot, shelf, moonlight in panes on the floor | `story/auld_blessed-places.txt` (place `cell`, view `cell night`) | the night is in the place's own colours |
+| **The grounds of SpaceX at night** (31 Dec): white factory with lit windows, a rocket booster on its black legs, palms, hedge, paved yard; `side 1` is the other way, the office block. The name in plain letters, no logo | `story/auld_musk-places.txt`, the foot of `source/places_auld_musk.py` | kind `spacex grounds`; views `drones`, `four`, `pair_jensen`, `pair_musk` |
 
 ## People
 | who | file | notes |
@@ -58,6 +59,8 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Superheroes, flat: Steve, Thor, Sam Wilson, Cyclops, Reed, Gambit, Shang-Chi, Mystique, Yelena, Doctor Doom, the hammer and shield | `source/blocks_dd_a.py`, `source/blocks_dd_b.py`, `source/blocks_dd_c.py`, `source/blocks_dd_d.py` | seen in `source/dumbsday_v2_flat.py` |
 | **Russell Brand** (Auld Lang Syne, 31 Dec): traced head with topknot and grey beard, grey prison sweatshirt, joggers, white shoes; a look of his own, `beam` (a big open grin) | `references/faces/brand/`, `source/blocks_auld_blessed.py` (`prison`) | lines to copy: `story/auld_blessed-people.txt`; `notes/auld-lang-syne-blessed.md` |
 | **Jesus Christ** (Auld Lang Syne, 31 Dec): the church-painting figure, an invented face, nobody real: long dark hair, beard, off-white robe with a cord, sandals; `beam` too | `references/faces/invented-jesus/`, `source/blocks_auld_blessed.py` (`robe`) | the robe and sandals fit anybody: `flat: auld_blessed robe` |
+| **Elon Musk** in an open jacket, **Jensen Huang** in his leather jacket, **Musk's AI girlfriend** (a see-through blue hologram; `amused`, `laughing`, `polite`, `longing`) (Auld Lang Syne, 31 Dec); the men have a `loving` look | `references/faces/musk/`, `huang/`, `hologram/`, `source/blocks_auld_musk.py` | lines to copy: `story/auld_musk-people.txt` |
+| **The dancer in red** (31 Dec): an invented Chinese woman of about 30, long black hair, a red shirt dress with small white flowers | `references/faces/dancer/`, `source/blocks_auld_musk.py` (`auld_dress`) | `head: house dancer`; example `story/auld_musk-people.txt` |
 
 ## What people do
 | what | file | notes |
@@ -86,6 +89,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Are a group's movements their own? | `source/unison.py` | names two in step |
 | **Finger guns** at the one beside him (31 Dec): both hands, a finger out and the thumb up, kicked up for a shot; from the front, 1 m apart | `source/blocks_auld_blessed.py` | `arms: gunsright`, `firedright by T fast` (or `gunsleft`, `firedleft`); example `story/auld_blessed-plan.txt` |
 | **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
+| **An arm round somebody** (31 Dec), standing, from the front or from behind: his arm behind her, his hand on her far arm, both swaying | `source/blocks_auld_musk.py` (`round_her`) | `huang hand R: on dancer`, she .15 m nearer to us; the film's `extra(t)` must call it. Written for Jensen's right arm only (`holder`) |
 
 ## Creatures and machines
 | what | file | notes |
@@ -125,6 +129,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Flat magic: night opening out as a hard-edged circle, a gold star with curling arms, a ring of light on the ground, a black hole that opens and snaps shut; anyone or anything drawn into it whole, turning and shrinking; loose stones lifted in | `source/cosmic.py` | passed by Sam, 25 Dec ("Perfect") |
 | Axe swing, and a pour, match and fire on a desk (Sam's yes, 17 Dec) | `notes/learn/vetoed-props/vetoed_axe.py`, `notes/learn/vetoed-props/pourmatch.py` | the flames: `source/fxsprites.py`. FAILED, never reuse: `notes/learn/vetoed-props/vetoed_practice.py` |
 | Things held in 3D: the hands and holds | `source/held3d.py` | old solid people; the weapons themselves are in the history, below |
+| **A drone show that spells words** (31 Dec): 200-odd lights swarm, then a word is whole on each beat, then gold sweeps across | `source/places_auld_musk.py` (`drone show`; the words in `_show`, letters in `STROKES`) | in a places file: `drone show: ... one 1.38, two 2.10, three 2.82, gold 3.50` (seconds of the film) |
 
 ## Sound and words
 | what | file | notes |
