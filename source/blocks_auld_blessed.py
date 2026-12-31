@@ -12,6 +12,8 @@ In a plan (facing us, standing side by side, .52 m from middle to middle; WHO on
                                                        `brand arms: gunsright by 53.5 | firedright by 53.9 fast | gunsright by 54.1`
   brand arms: L through, R hang | jesus arms: R linked, L hang ....... ARM IN ARM: his arm goes behind the other's upper arm, comes out in the crook of that elbow and the hand lies on that forearm. Any two neighbours of these
                                                        bodies' size; the arms that are free do what the plan says
+  jesus arms: R tucked, L wingup | R tucked, L wingdown ... THE ARMPIT FART: one hand right across his chest and up under the other armpit, that elbow pumped up and slammed down
+  brand arms: L slapup, R belly | L slapdown, R belly ... helpless with laughter: one hand on his belly, the other slapping his knee (with `leans: 30`, `laughs`, face `hysterics`)
   extra(F, t, 'brand', 'jesus') ...... the film module's extra(t) must call it: it lays the hand that comes through over the other's forearm (source/auld_blessed.py shows how)
 """
 import math
@@ -123,7 +125,7 @@ def _robe_print(S, G, m, A, Bb):
     _cord(S, G)
 
 
-FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, arm=lambda S, G, sd, path, rr, m: gun(S, G, sd))
+FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, arm=lambda *a: _robe_arm(*a))
 _FOOT = SK.foot
 
 
@@ -167,18 +169,43 @@ import blocks_poses as PO               # noqa: E402
 _STATE = PO._st
 APART = .52                               # from the middle of one to the middle of the other, arm in arm (metres)
 LINK = dict(up=.128, over=.040)           # the hand on the other's forearm: how high (metres over the hips), and how far short of his middle
+PUMP = ('tucked', 'wingup', 'wingdown', 'slapup', 'slapdown', 'belly')
 GUNS = tuple(a + b for a in ('guns', 'fired') for b in ('right', 'left'))
 
 
 def _st(G, sd, name):
-    if name not in (*GUNS, 'linked', 'through') or G['side'] or G['view'] == 'back':
-        return _STATE(G, sd, name) if name not in (*GUNS, 'linked', 'through') else _STATE(G, sd, 'out')
+    if name not in (*GUNS, *PUMP, 'linked', 'through') or G['side'] or G['view'] == 'back':
+        return _STATE(G, sd, name) if name not in (*GUNS, *PUMP, 'linked', 'through') else _STATE(G, sd, 'out')
     s, k = G['s'], G['k']
     c, ax, up = FL._on(G, .25)
     Sh, r = G['sh' + sd], B.hand_r(s) * k
     lu, lf = s['uarm'] * k, s['farm'] * k + .72 * r
     o = 1. if (Sh - c) @ ax > 0 else -1.                                   # which side of the picture this arm is on
     at = lambda x, y: FL.body(G, [(x, y)])[0]                              # noqa: E731  x to the right of the picture
+    if name in PUMP:
+        if name == 'tucked':                                               # right across his chest, the hand up under the other armpit; the pumped arm lies over it (`_arms_in_order`). Sam, 31 Dec: "Shouldn't his hand be going under his armpit?" (inside the robe it stopped mid-chest)
+            H = at(-o * (FL._w(G, .37)[0] - .022), .372)
+        elif name == 'belly':
+            H = at(o * .035, .150)
+        elif name == 'wingup':                                             # the elbow flung up and out, the fist staying by his ribs
+            E = Sh + ax * o * math.sin(math.radians(82)) * lu * .96 - up * math.cos(math.radians(82)) * lu * .96
+            return E, E + B.unit(-ax * o * .42 - up) * lf * .80
+        elif name == 'wingdown':                                           # the elbow slammed in against his ribs
+            E = Sh + ax * o * math.sin(math.radians(9)) * lu * .97 - up * math.cos(math.radians(9)) * lu * .97
+            return E, E + B.unit(ax * o * .30 + up * .55) * lf * .62
+        else:                                                              # his own knee: slapped, or the hand up over it for the next
+            K, Hp = G['kn' + sd], G['hip' + sd]
+            H = Hp + (K - Hp) * .86 - ax * o * .015 * k
+            if name == 'slapup':
+                H = H + np.array([ax[0] * o * .07, .36]) * k
+        v = H - Sh
+        n = np.linalg.norm(v)
+        if n > (lu + lf) * .985:
+            H, n = Sh + v * (lu + lf) * .985 / n, (lu + lf) * .985
+        a = math.acos(float(np.clip((lu * lu + n * n - lf * lf) / (2 * lu * n), -1, 1)))      # the elbow out to his side
+        u = B.unit(H - Sh)
+        E = max((Sh + lu * (u * math.cos(a) + q * math.sin(a)) for q in (np.array([-u[1], u[0]]), np.array([u[1], -u[0]]))), key=lambda e: (e @ ax) * o)
+        return E, H
     if name in GUNS:
         way, kick = (1. if name.endswith('right') else -1.), name.startswith('fired')
         near = o == way                                                    # the arm on their side, held out from his own; the other comes across his chest, higher
@@ -202,7 +229,7 @@ def _st(G, sd, name):
 
 
 PO._st = _st
-PO.STATES = tuple(PO.STATES) + (*GUNS, 'linked', 'through')
+PO.STATES = tuple(PO.STATES) + (*GUNS, *PUMP, 'linked', 'through')
 PO.BOTH.update({q: dict(L=q, R=q) for q in GUNS})
 
 
@@ -219,6 +246,101 @@ def gun(S, G, sd):
     p = lambda x, y: H + (d * x + n * y) * R                                # noqa: E731  ahead, up: in hands
     S.shape(S.tube(np.array([p(-.42, .55), p(-.46, 1.15), p(-.34, 1.78)]), np.array([.34, .31, .27]) * R, end=True), sk)
     PO.point_hand(S, H, d, R, sk, up=np.array([0, 1.]))
+
+
+_ARM = FL._arm
+
+
+def _arms_in_order(S, G, sd):
+    """The hand that is `tucked` goes under the other arm: that arm first, the tucked one over the body, then the first arm's own dots laid back over the hand with its edge inked there, so no line of the body crosses it."""
+    A = G.get('arm', {})
+    tuck = next((q for q in 'LR' if A.get(q) == 'tucked'), None)
+    if tuck is None or G['side'] or G['view'] == 'back':
+        return _ARM(S, G, sd)
+    if G.get('tuck_done'):
+        return
+    G['tuck_done'] = True
+    wing = 'L' if tuck == 'R' else 'R'
+    _ARM(S, G, wing)
+    S.did('arm' + wing)
+    was = S.im.copy()
+    _ARM(S, G, tuck)
+    S.did('arm' + tuck)
+    T = np.where((S.im != was).any(2), 255, 0).astype(np.uint8)
+    M = S.disc(G['hand' + wing], B.hand_r(G['s']) * G['k'], G['sleeve'][wing].copy())
+    over = (M > 0) & (T > 0)
+    S.im[over] = was[over]
+    for e in S.edge(M):
+        S.stroke(e, 1, clip=T, closed=True)
+    S.did('arm' + wing)
+
+
+def _robe_arm(S, G, sd, path, rr, m):
+    G.setdefault('sleeve', {})[sd] = m.copy()
+    gun(S, G, sd)
+
+
+FL._arm = _arms_in_order
+
+
+def puff(F, who, times):
+    """[(depth, draw, key)] at the pumped armpit of `who`: three short lines of air, for two drawings from each of `times`."""
+    def at(t):
+        u = [round((t - q) * 12) for q in times if -.02 < t - q < .15]
+        if not u:
+            return []
+        import film_plan
+        st = F.state(t)
+        p = next((p for p in st['people'] if p['who'] == who), None)
+        if p is None:
+            return []
+
+        def draw(img):
+            from PIL import ImageDraw
+            cam = film_plan.B.Cam(*st['cam'])
+            G = film_plan.P.laid(p['who'], p['f'], p['view'])
+            k = G['k']
+            A = FL.body(G, [(0, .30)])[0] + np.array([-.215, -.13]) * k                     # just outside the pumped arm's side of him, below the elbow, clear of the fist
+            dr = ImageDraw.Draw(img)
+            for d in (-18, -46, -74):
+                e = np.array([-math.cos(math.radians(d)), math.sin(math.radians(d))])
+                r0 = .055 + .035 * u[0]
+                q = [A + e * r * k for r in (r0, r0 + .075)]
+                m = p['m']
+                Q = [np.array(cam.P(p['X'], p['Y'])) + np.array([v[0], -v[1]]) * cam.S(1.) / m for v in q]
+                sc = img.size[0] / 1080.
+                dr.line([tuple(v) for v in Q], fill=tuple(B.INK) + ((255,) if img.mode == 'RGBA' else ()), width=max(2, int(round(5 * sc))))
+        return [(p['d'] - .05, draw, ('puff', u[0]))]
+    return at
+
+
+def hysterics(F, who, t0, slaps, end):
+    """`who` doubled over with laughter from t0, facing us: he folds at the hips (the trunk really shortens: f['fold']), knees giving, tipped towards the knee he slaps, and heaves up and down with each ha; at each time of `slaps` he goes deepest."""
+    was = F.frame
+
+    def frame(s, w, mk, t, plain_=False):
+        out = was(s, w, mk, t, plain_)
+        if w != who or t < t0:
+            return out
+        f = dict(out[0])
+        on = min(1., (t - t0) / .45)
+        on = on * on * (3 - 2 * on)
+        near = min(abs(t - q) for q in slaps)
+        hit = max(0., 1 - near / .22)
+        ha = .5 - .5 * math.cos(2 * math.pi * (t - t0) * 4)
+        deg = on * (47 + 12 * hit + 5 * ha)
+        tip = on * (5 + 3 * hit)
+        f['R'] = np.array(f['R'])
+        for m, part in (('abdomen', .55), ('chest', 1.), ('neck', .75), ('head', .25)):
+            f['R'][B.B[m]] = B.Rz(tip * part) @ B.Rx(deg * part) @ f['R'][B.B[m]]
+        f['fold'] = .30
+        f['ex'] = dict(f['ex'], jaw=on * (1.5 + .9 * ha), blink=0.)          # his mouth goes wide with every ha, to the very end
+        J = B.joints(who, f)
+        f['root'] = np.asarray(f['root'], float) - [0, on * (.13 + .035 * hit + .015 * ha), 0]      # the hips lower, both feet where they stand
+        for sd in 'LR':
+            B.reach(f, who, 'leg' + sd, J['an' + sd])
+        return (f, *out[1:])
+    F.frame = frame
 
 
 def extra(F, t, a, b):

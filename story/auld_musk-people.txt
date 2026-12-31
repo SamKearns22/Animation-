@@ -8,9 +8,7 @@ body: 1.88 m, man
 head: house huang
 body: 1.75 m, man
 
-# hologram: Musk's AI hologram from Halo No-No, invented, a grown woman (references/faces/hologram; the high-collared suit, one flat see-through blue; looks `polite` and `longing`)
-head: house hologram
-body: 1.72 m, woman
+# (Cortana, the small hologram of Halo No-No, is not one of the kit's people: source/blocks_auld_musk.py `cortana`, on Musk's left palm.)
 
 # dancer: the dancer in red from Huang-derful, invented, a grown woman (references/faces/dancer; a red flowered shirt dress; Sam's "Chinese spy", 31 Dec: no spy props)
 head: house dancer

@@ -1,0 +1,13 @@
+# Auld Lang Syne, the first ending (Sam, 31 Dec): Andy Burnham and Kemi Badenoch run into each other under the London Eye. The words a line may use: source/people.py
+
+# andy: Andy Burnham, the Prime Minister: a dark winter overcoat buttoned over his suit, white shirt and Labour-red tie, his dark square glasses
+head: house burnham
+body: 1.78 m, build average, man
+outfit: suit 40 44 66, shirt white, tie 190 38 48, trousers 40 44 66, shoes 34 30 32
+flat: greatcoat 62 68 98
+
+# kemi: Kemi Badenoch, the Leader of the Opposition: a royal blue winter coat, a white scarf, her long plaits
+head: house badenoch
+body: 1.70 m, build straight, woman
+outfit: jumper 240 240 242, trousers 34 38 62, shoes 34 30 32
+flat: overcoat 44 92 176, scarf 236 232 222

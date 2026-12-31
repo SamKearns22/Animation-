@@ -14,7 +14,7 @@
 
 ## Where it stands
 - **Done, 27 Dec:** five drawn and sent (`profile/options/`, 1080 x 1080, each under 0.5 MB, so one file fits every app). Made by `source/profile_pics.py`.
-  1 the beaver (Dam) with the CranbriJoos carton; 2 the pigeon with lips (The Park); 3 The Patriot drinking through his balaclava; 4 the Coplifting officer with a sausage roll; 5 the lord (The Salt) with a straw in his wine glass.
+  (1, a sleepy-eyed beaver, deleted 31 Dec, picture and code: Sam, "Delete that sleep eyed one from the project, I hate him". The beaver is only ever Dam's own.) 2 the pigeon with lips (The Park); 3 The Patriot drinking through his balaclava; 4 the Coplifting officer with a sausage roll; 5 the lord (The Salt) with a straw in his wine glass.
 - **Why the old one goes:** pencil fur that turns to mush at thumbnail size, and it no longer looks like the films (flat paper cut-outs).
 - **Closed 28 Dec:** Sam chose from the second set (above).
 - **Was next, on his pick:** the picture's line in `guides/tiktok-design.md` and "My accounts" in `guides/job-packs.md`; ask whether the sign-off's beaver (`source/signoff.py`, still the old pencil one) should match.

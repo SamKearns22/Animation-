@@ -34,7 +34,14 @@ for k in range(5):                                           # and across the ba
         _pl.append(_v(x, y, 8, back=1, face=.3)); y += 13
     if k < 4:
         _pl.append(dict(p=[(x + 11.5, -76), (x + 11.5, 120), (x + 11.5, 316)], w=2.2, c=(18, 15, 17), back=1, face=.3))
-P = dict(house=True, lw=2.7, mouth_y=101, jaw_drop=26, rest=dict(lids=1.02),
+P = dict(house=True,
+    looks=dict(                                                 # Auld Lang Syne (31 Dec): they meet under the London Eye
+        scowl=dict(smile=-1.1, frown=1.5, lids=.72, squint=.35, brow=-.45),
+        thaw=dict(smile=.45, frown=.25, lids=.92, browR=.7),
+        fond=dict(smile=1.2, wide=.5, lids=.92, brow=.5, squint=.25),
+        beam=dict(smile=2.0, wide=1.15, lids=1.0, brow=.7, squint=.3),
+        ohwell=dict(smile=.7, brow=1.7, worry=.45, lids=1.08)),
+    lw=2.7, mouth_y=101, jaw_drop=26, rest=dict(lids=1.02),
     push=[dict(at=(0, 100), r=(60, 28), s=(1.08, 1.12)), dict(at=(54, -2), r=(40, 24), s=(1.08, 1.1), both=1), dict(at=(0, 70), r=(120, 60), s=(1.04, 1.0))],
     col=dict(skin=(140, 98, 70), neck=(126, 87, 61), shade=(114, 77, 53), hair=(34, 29, 31), hair_in=(24, 20, 22), strand=(98, 90, 93), brow=(44, 30, 25), lip=(122, 66, 60), line=(66, 40, 30), iris=(54, 34, 26), nostril=(62, 36, 28), cloth=(34, 38, 62)),
     head=[(-160, 0), (-152, 44), (-132, 74), (-102, 94), (-62, 105), (-15, 109), (30, 109), (65, 106), (95, 99), (120, 87), (142, 69), (160, 45), (171, 22), (175, 0)],
