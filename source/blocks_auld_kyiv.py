@@ -14,6 +14,7 @@ HOW  Tiles: one fixed sheet of colour squares (seeded) | cloth(S, m, base, X, Y,
 """
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw
 
 import blocks_body as B
 import blocks_flat as FL
@@ -307,8 +308,8 @@ def dress(s, line):
 # ------------------------------------------------------------------------------------------------ arms round each other's shoulders
 def round_shoulders(F):
     """A line of people facing us, arms round each other's shoulders (Sam, 31 Dec: "arms around each other"). F: the film (FROM_PLAN). In its plan `A hand L: on B` then means: his arm goes behind B's back and his hand comes to rest on
-    B's FAR shoulder (everywhere else `on B` is the near one, from the front). The arm is put behind B by its depth, so the kit's own clipping hides what B's body hides. Returns extra(t) for the film's file: those hands, on top of the
-    shoulders they hold, wherever the two of them are as they sway."""
+    B's FAR shoulder (everywhere else `on B` is the near one, from the front). Returns extra(t) for the film's file, laid over the five once the kit has drawn them: every BODY again, far to near, without the arms that reach behind
+    a neighbour (each cut off at its shoulder seam, _cut), so every such arm is behind every body and shows only in the gaps between them; then those hands, on top of the shoulders they hold, wherever everybody is as they sway."""
     was, P, deep = F.spot, __import__('blocks_people'), []
 
     def spot(s, w, mk, sd, to, t, view):
@@ -327,30 +328,120 @@ def round_shoulders(F):
         G = P.laid(to[1], f[0], f[1])
         ox, od = F.seen(s['view'], o['x'], o['d'])
         q = max((G['sh' + j] for j in 'LR'), key=lambda j: abs(ox + j[0] - x))
-        X, Y = cam.p(ox + q[0] * 1.02, od, o['up'] + q[1] + .045)
+        X, Y = cam.p(ox + q[0] * .72, od, o['up'] + q[1] + .040)
         X0, Y0 = cam.foot(x, d, mk['up'], F.hang(w, t))
         k = cam.ppm(d, mk['up'])
-        return np.array([(X - X0) / k, (Y0 - Y) / k, d - od - .16])
+        return np.array([(X - X0) / k, (Y0 - Y) / k, -.27])                    # well behind his own chest: the kit then draws the whole arm behind his body, which ends it on his own outline
     F.spot = spot
+    frame, reaches = F.frame, F.reaches
+
+    def behind_(w, t):
+        """The sides whose hand is round a neighbour's shoulders at t."""
+        out = []
+        for sd in 'LR':
+            a, b, _ = F.now(F.K[w]['hand ' + sd], t)
+            to = (b or a or {}).get('at')
+            if to and to[0] == 'on' and to[1] in F.cast:
+                out.append((sd, to[1]))
+        return out
+
+    def straight(s, w, mk, t, plain_=False):                         # an arm round somebody goes straight out behind him: the elbow back, away from us, not drooping below his shoulder
+        f, view, *q = frame(s, w, mk, t, plain_)
+        if not plain_ and view == 'front':
+            for sd, _ in behind_(w, t):
+                B.reach(f, w, 'arm' + sd, B.joints(w, f)['wr' + sd], pole=np.array([0, .25, -1.]))
+        return (f, view, *q)
+    F.frame = straight
+
+    def there():                                                     # each hand against the shoulder it is on as they both sway (the plan's own check measures from him standing still)
+        out = [q for q in reaches() if not any(f"{w}'s {dict(L='left', R='right')[sd]} hand cannot get on {o}:" in q for w in F.cast for sd, o in behind_(w, .001))]
+        for s in F.D['shots']:
+            for t in np.arange(s['t0'] + .01, s['t1'], .25):
+                P_ = {p['who']: (p, P.laid(p['who'], p['f'], p['view'])) for p in F.state(t)['people']}
+                for w, (p, G) in P_.items():
+                    for sd, o in behind_(w, t):
+                        if o in P_:
+                            b, H = P_[o]
+                            x = [(b['X'] + H['sh' + j][0] / b['m'], b['Y'] - H['sh' + j][1] / b['m']) for j in 'LR']
+                            x = max(x, key=lambda q: abs(q[0] - p['X']))
+                            off = np.hypot(p['X'] + G['hand' + sd][0] / p['m'] - x[0], p['Y'] - G['hand' + sd][1] / p['m'] - x[1]) * p['m']
+                            if off > .12:
+                                out.append(f"{w}'s hand is {off * 100:.0f} cm from {o}'s far shoulder at {t:.2f} s")
+        return out
+    F.reaches = there
 
     def extra(t):
         s, st = F.shot(t), F.state(t)
-        out = []
+        cam, near = B_cam(st), min(q['d'] for q in st['people']) - .2
+        hands, bodies = [], []
         for p in st['people']:
+            G, arms = P.laid(p['who'], p['f'], p['view']), []
             for sd in 'LR':
                 a, b, _ = F.now(F.K[p['who']]['hand ' + sd], t)
                 to = (b or a or {}).get('at')
                 if to and to[0] == 'on' and to[1] in F.cast:
-                    G = P.laid(p['who'], p['f'], p['view'])
-                    c = F.cast[p['who']]
+                    arms.append(sd)
                     X, Y = p['X'] + G['hand' + sd][0] / p['m'], p['Y'] - G['hand' + sd][1] / p['m']
-                    r = B.hand_r(c) * G['k'] / p['m']
-                    skin = tuple(B.face_of(c).P['col']['skin'])
-                    cam = B_cam(st)
-                    near = min(q['d'] for q in st['people']) - .3
-                    out.append((near, lambda im, X=X, Y=Y, r=r, skin=skin, m=p['m']: _hand(im, cam, X, Y, r, skin, m), (round(X, 2), round(Y, 2), p['who'], sd)))
-        return out
+                    hands.append((X, Y, B.hand_r(F.cast[p['who']]) * G['k'] / p['m'], tuple(B.face_of(F.cast[p['who']]).P['col']['skin']), p['m']))
+            bodies.append((p['d'], p, G, arms))
+
+        clear = {}
+
+        def behind(im):                                              # the bunker before anybody stands in it: what shows in a gap where no arm is
+            clear['im'] = np.array(im.convert('RGB'))
+
+        def go(im):
+            page = np.array(im.convert('RGB'))
+            who = [(p, G, arms, *_alone(im, cam, p, G, arms)) for _, p, G, arms in sorted(bodies, key=lambda q: -q[0])]
+            for _, _, _, _, _, _, zone in who:
+                page[zone] = clear['im'][zone]
+            at = {p['who']: cam.P(p['X'], p['Y'])[0] for p, *_ in who}
+            sh = {p['who']: (p['d'], sorted(cam.P(p['X'] + G['sh' + j][0] / p['m'], 0)[0] for j in 'LR')) for p, G, *_ in who}
+            for p, G, arms, whole, _, own, _ in who[::-1]:          # the arms, each as far as the middle of the neighbour it goes behind: never out again past his far shoulder
+                x = at[p['who']]
+                lo, hi = max([v for v in at.values() if v < x], default=x), min([v for v in at.values() if v > x], default=x)
+                m = own.copy()
+                m[:, :max(0, int(lo))] = m[:, int(hi):] = 0
+                d, (l, r) = sh[p['who']]
+                for e, (l2, r2) in sh.values():                      # between two people one whole sleeve shows, the further one's, going in behind the nearer one's closed shoulder: both at once were scraps of cloth
+                    if e > d and (r2 <= l and r2 > lo or l2 >= r and l2 < hi):
+                        w = .035 * cam.S(1.) / p['m']
+                        a, b = (r2, l + w) if r2 <= l else (r - w, l2)
+                        m[:, max(0, int(a)):max(0, int(b))] = 0
+                _lay(page, whole, m)
+            for _, _, _, _, body, _, _ in who:                       # the bodies over them all
+                _lay(page, body)
+            im.paste(Image.fromarray(page).convert(im.mode))
+            for X, Y, r, skin, m in hands:
+                _hand(im, cam, X, Y, r, skin, m)
+        far = max(q['d'] for q in st['people']) + .25
+        return [(far, behind, 0), (near, go, [[round(float(v), 2) for v in q[:2]] for q in hands])] if hands else []
     return extra
+
+
+def _lay(page, rgba, m=None):
+    a = rgba[..., 3:] / 255. * (1. if m is None else m[..., None])
+    page[:] = np.round(rgba[..., :3] * a + page * (1 - a)).astype(np.uint8)
+
+
+def _alone(im, cam, p, G, arms):
+    """One of the line drawn alone on a clear page, twice: (whole, without the arms that reach behind a neighbour, where those arms are: whatever differs; the ground they cover)."""
+    import blocks_people as P
+
+    def drawn():
+        new = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        P.draw(new, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], shadow=False)
+        return np.array(new)
+    whole, arm = drawn(), FL._arm
+    FL._arm = lambda S, G, sd, *a, **k: None if sd in arms else arm(S, G, sd, *a, **k)
+    try:
+        body = drawn()
+    finally:
+        FL._arm = arm
+    zone = np.zeros(whole.shape[:2], np.uint8)
+    for sd in arms:
+        cv2.polylines(zone, [np.array([np.round(cam.P(p['X'] + G[j + sd][0] / p['m'], p['Y'] - G[j + sd][1] / p['m'])) for j in ('sh', 'el', 'hand')], np.int32)], False, 255, int(.30 * cam.S(1.) / p['m']))
+    return whole, body, (whole != body).any(-1).astype(np.float32), zone > 0
 
 
 def B_cam(st):
@@ -360,7 +451,6 @@ def B_cam(st):
 
 def _hand(img, cam, X, Y, r, skin, m):
     """A circle hand laid on a shoulder: flat, one thin line, drawn four times too big and brought down."""
-    from PIL import Image, ImageDraw
     import houseline
     (x, y), k = cam.P(X, Y), cam.S(1.)
     R, n = r * k, 4

@@ -39,6 +39,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Dusk sky and sea for one locked camera; `glow()` lights it under a fire | `source/seascape.py` | about 0.2 s a picture |
 | Any plan's rooms blocked out in 3D, the next room seen through every door | `source/sets.py` | only with Sam's yes to 3D |
 | **Blessed's prison cell at night** (31 Dec): brick, barred window, cot, shelf, moonlight in panes on the floor | `story/auld_blessed-places.txt` (place `cell`, view `cell night`) | the night is in the place's own colours |
+| **Red Square on a winter night from a Kremlin balcony** (31 Dec): St Basil's, clock tower, wall, arcade, stone balustrade; a PARADE that moves (troops in step with the song, tanks, missile launchers, flags, crowd); view `square` from behind and above, view `faces` turned round on them | `source/places_auld_moscow.py`, `story/auld_moscow-places.txt` | `red square parade`, `moscow terrace`, `moscow parapet`; photos references/red-square |
 | **The grounds of SpaceX at night** (31 Dec): white factory with lit windows, a rocket booster on its black legs, palms, hedge, paved yard; `side 1` is the other way, the office block. The name in plain letters, no logo | `story/auld_musk-places.txt`, the foot of `source/places_auld_musk.py` | kind `spacex grounds`; views `drones`, `four`, `pair_jensen`, `pair_musk` |
 
 ## People
@@ -62,6 +63,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Superheroes, flat: Steve, Thor, Sam Wilson, Cyclops, Reed, Gambit, Shang-Chi, Mystique, Yelena, Doctor Doom, the hammer and shield | `source/blocks_dd_a.py`, `source/blocks_dd_b.py`, `source/blocks_dd_c.py`, `source/blocks_dd_d.py` | seen in `source/dumbsday_v2_flat.py` |
 | **Russell Brand** (Auld Lang Syne, 31 Dec): traced head with topknot and grey beard, grey prison sweatshirt, joggers, white shoes; a look of his own, `beam` (a big open grin) | `references/faces/brand/`, `source/blocks_auld_blessed.py` (`prison`) | lines to copy: `story/auld_blessed-people.txt`; `notes/auld-lang-syne-blessed.md` |
 | **Jesus Christ** (Auld Lang Syne, 31 Dec): the church-painting figure, an invented face, nobody real: long dark hair, beard, off-white robe with a cord, sandals; `beam` too | `references/faces/invented-jesus/`, `source/blocks_auld_blessed.py` (`robe`) | the robe and sandals fit anybody: `flat: auld_blessed robe` |
+| **Vladimir Putin and Kim Jong Un** (Auld Lang Syne, 31 Dec): traced, front and back; long overcoats, or the suit; Kim's red pin and shaved sides | `references/faces/putin/`, `references/faces/kim/`, `source/blocks_auld_moscow.py` | `flat: greatcoat R G B, double, pin` for anybody; no side views |
 | **Elon Musk** in an open jacket, **Jensen Huang** in his leather jacket, **Musk's AI girlfriend** (a see-through blue hologram; `amused`, `laughing`, `polite`, `longing`) (Auld Lang Syne, 31 Dec); the men have a `loving` look | `references/faces/musk/`, `huang/`, `hologram/`, `source/blocks_auld_musk.py` | lines to copy: `story/auld_musk-people.txt` |
 | **The dancer in red** (31 Dec): an invented Chinese woman of about 30, long black hair, a red shirt dress with small white flowers | `references/faces/dancer/`, `source/blocks_auld_musk.py` (`auld_dress`) | `head: house dancer`; example `story/auld_musk-people.txt` |
 
@@ -92,6 +94,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | Are a group's movements their own? | `source/unison.py` | names two in step |
 | **Finger guns** at the one beside him (31 Dec): both hands, a finger out and the thumb up, kicked up for a shot; from the front, 1 m apart | `source/blocks_auld_blessed.py` | `arms: gunsright`, `firedright by T fast` (or `gunsleft`, `firedleft`); example `story/auld_blessed-plan.txt` |
 | **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
+| **Champagne glasses that clink** (31 Dec): two people side by side, a flute each, the rims touch on a word | `source/blocks_auld_moscow.py` (`holds: R champagne`) | .90 m apart, `hand R: to -.29 1.33 by 6.6 \| to -.382 1.42 from 6.88 by "cup"` (nearer, the elbows cross); `FROM_PLAN.elbows` as in `source/auld_moscow.py` |
 | **An arm round somebody** (31 Dec), standing, from the front or from behind: his arm behind her, his hand on her far arm, both swaying | `source/blocks_auld_musk.py` (`round_her`) | `huang hand R: on dancer`, she .15 m nearer to us; the film's `extra(t)` must call it. Written for Jensen's right arm only (`holder`) |
 
 ## Creatures and machines
