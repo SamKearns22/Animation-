@@ -1324,7 +1324,7 @@ class Draw:
         m = self.poly(on(X), c.get('white', (246, 244, 240)), clip, seen=sn) if op > .06 else None
         if m is not None:
             gx, gy = ex.get('look', (0, 0)); t = np.linspace(0, 2 * np.pi, 44)
-            ix, iy = e['iris'][0] + gx * 15, e['iris'][1] + gy * 8; r = e['iris'][2]
+            ix, iy = e['iris'][0] + gx * e.get('far', 15), e['iris'][1] + gy * 8; r = e['iris'][2]      # far: how far a glance goes; less in a very small eye, whose pupil slid out of it (The Patriot, 31 Dec)
             ix -= sg * ex.get('cross', 0.) * 10.5                      # crossed eyes: each iris in towards the nose
             ring = lambda k, dx=0, dy=0: on(np.c_[ix + dx + k * r * np.cos(t), iy + dy + k * r * np.sin(t)])
             if self.hs:                                          # one flat colour and a plain pupil

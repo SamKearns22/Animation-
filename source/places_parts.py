@@ -535,5 +535,6 @@ import places_auld_trump  # noqa: E402,F401  (registers the Oval Office: its cur
 import places_auld_kyiv  # noqa: E402,F401  (registers the command bunker: vault, screens, flag, rack, map table; Auld Lang Syne, 31 Dec)
 import places_havana  # noqa: E402,F401  (registers Havana's naval yard at night, its school bus and its end; First Strike, 28 Dec)
 import places_suburb   # noqa: E402,F401  (registers an American suburb's houses and the big car; Keyboard Karen, 29 Dec)
+import places_auld_boats  # noqa: E402,F401  (registers a shingle beach at dusk with the dinghy pulled up on it; Auld Lang Syne, 31 Dec)
 import places_auld_protest  # noqa: E402,F401  (registers Trafalgar Square: the Gallery, the column's foot, a lion; Auld Lang Syne, 31 Dec)
 import places_auld_binface  # noqa: E402,F401  (registers an English village on New Year's Eve: its night sky, moving fireworks, church, cottages and green; Auld Lang Syne, 31 Dec)
