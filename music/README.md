@@ -35,6 +35,13 @@ Dougie Mathieson & Mags Macfarlane, "A Tribute to Rabbie Burns" (Free Music Arch
 their permission; The Whistlebinkies (Rare Tunes) is 1982 and CC BY-NC-SA; Static Yaks (CC BY 3.0, sung, Internet Archive `AuldLangSyne_961`) are American.
 Routes offered: a UK artist's recording added inside TikTok (personal accounts only), or Sam's own recording of people singing, laid over a free band track.
 
+**Paid, real UK singers (found 31 Dec, nothing bought):** (A) Bobby Cole (UK composer), male vocal, 0:54, clear words, no bass or drums measured, so voice
+only; the free copy (Internet Archive `jamendo-634828`) is CC BY-NC-ND, listening only; ask hello@bobbycole.co.uk for a licence (a different voices-only
+version of his is $30 on soundee.com, capped at 50,000 streams). (B) Two women of the Bobby Cole Chamber Choir, Wales, live in studio, 0:43 or 1:25:
+https://www.neosounds.com/royalty-free-music/songs/18379/auld-lang-syne-vocal-duet-lynnemusic (AudioSparx lists it at $39.95, Pond5 at $125).
+Plan if bought: lay a free band track (no. 1 or 2 above) under the voices, once the licence is checked to allow it. AudioJungle's "Auld Lang Syne Choir"
+(Soundlufs) is computer-made voices.
+
 Do not use: Les Deux Love Orchestra's big band version (its owner's Wikimedia page says CC BY-SA, so the film would have to be given away under the
 same licence, though the Internet Archive copy says public domain); Bobby Cole, Jazzaria, Kara Square and the Rare Tunes versions (non-commercial, and
 most also no-changes); the UCD Choral Scholars upload (marked public domain by an uploader, not shown to be the choir's own release).
