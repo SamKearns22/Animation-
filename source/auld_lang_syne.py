@@ -20,7 +20,8 @@ sys.path.insert(0, HERE)
 FPS = 12
 SONG, FROM = 'auld-lang-syne-film', 0.
 TAIL = 0                         # Sam's ending is drawn (ending1, ending2): nothing after the last scene
-MORE = (('glasses clink', 7.70, .5), ('glasses clink', 84.05, .6), ('fireworks', 0., .12), ('fireworks', 36., .10), ('fireworks', 77.4, .12))      # over the song, quietly: (sound in the store, film second, gain)
+MORE = (('glasses clink', 7.70, .5), ('glasses clink', 84.05, .6), ('fireworks', 0., .12), ('fireworks', 36., .10), ('fireworks', 77.4, .12),
+        ('pat on the back', 69.08, .45), ('pat on the back', 69.66, .45), ('pat on the back', 70.24, .45), ('whoosh', 92.4, .35))      # over the song, quietly: (sound in the store, film second, gain)
 NAME = dict(trump='Trump, Epstein and Hegseth', moscow='Putin and Kim', kyiv='Zelensky and his General Staff', boats="The Patriot's gang", binface='Farage and Count Binface', hutt='Prince Andrew', blessed='Russell Brand and Jesus',
             protest='The old lady, Trafalgar Square', musk='Musk, Jensen and Cortana', ending1='Kemi Badenoch and Andy Burnham', ending2='London, the Earth, the beaver')
 
@@ -159,7 +160,7 @@ def join(out, full=False):
             c = os.path.join(tmp, k + '.png')
             card(c, NAME.get(k, 'Kemi Badenoch and Andy Burnham'), 'still being drawn' if k in NAME else 'the ending: yours to write', size)
             ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{n / FPS + 1:.3f}', '-i', c]
-        fl.append(f'[{i}:v]fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=2,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
+        fl.append(f'[{i}:v]fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=30,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
         at += n
     for name, t, g in MORE:
         import sounds
@@ -175,6 +176,8 @@ def join(out, full=False):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-r', str(FPS), bare], check=True)
     subtitled(bare, out, wav, size)
     print(f'{out}: {seconds(out):.2f} s, wanted {dur:.2f}')
+    if abs(seconds(out) - dur) > .1:
+        sys.exit('THE FILM IS THE WRONG LENGTH: a scene is short and the song has slipped; do not send it')
 
 
 if __name__ == '__main__':

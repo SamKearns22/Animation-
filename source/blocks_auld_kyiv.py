@@ -483,27 +483,23 @@ def _jolt(t):
 
 
 def _bags(who, F):
-    """Dark, heavy pouches under both eyes, on this person's own head."""
+    """One thin line under each eye, on this person's own head. (Sam, 31 Dec, 16:31: "Tiredness under eyes a bit heavy. Weary, war-weary, but still fighting": there were dark pouches here.)"""
     P = B.face_of(F.cast[who]).P
     if P.get('weary'):
         return
     P['weary'] = 1
-    skin = P['col']['skin']
-    tone = tuple(int(a * b) for a, b in zip(skin, (.86, .79, .80)))
-    P['shades'] = list(P.get('shades', []))
     for e in P['eyes'].values():
         lo = np.array(e['lo'], float)
         x0, x1, y = lo[:, 0].min(), lo[:, 0].max(), lo[:, 1].max()
         m, w = (x0 + x1) / 2, (x1 - x0) / 2
-        P['shades'].append(dict(c=tone, p=[(m - w * .92, y - 3), (m - w * .5, y + 1), (m, y + 2), (m + w * .5, y + 1), (m + w * .92, y - 3), (m + w * .62, y + 11), (m, y + 16), (m - w * .62, y + 11)]))
-        e['crease'] = list(e.get('crease', []))[:1] + [dict(p=[(m - w * .80, y + 6), (m, y + 17), (m + w * .80, y + 6)], w=1.9)]
+        e['crease'] = list(e.get('crease', []))[:1] + [dict(p=[(m - w * .66, y + 7), (m, y + 13), (m + w * .66, y + 7)], w=1.8, a=.9)]
 
 
 def weary(F):
-    """Everybody worn out and smiling all the same: lids half down, brows up in the middle, pouches, shoulders dropped, chins sunk, small quiet mouths; the general's three slaps, and Zelensky knocked forward by each."""
+    """War-weary, smiling, still fighting: lids a little down over steady eyes, a line under them, brows nearly level, heads up, small quiet mouths; the general's three slaps, and Zelensky knocked forward by each."""
     P = __import__('blocks_people')
     spot, frame = F.spot, F.frame
-    droop = dict(zelensky=(.50, 5., 0.), general=(.52, 4., 2.), colonel=(.50, 4., 0.), brigadier=(.50, 6., -3.), major=(.44, 6., 4.))      # lids, the chin's sink and the head's tip, degrees
+    droop = dict(zelensky=(.64, 1., 0.), general=(.64, 1., 1.), colonel=(.62, 1., 0.), brigadier=(.64, 2., -1.), major=(.60, 2., 2.))      # lids, the chin's sink and the head's tip, degrees
     for w in droop:
         _bags(w, F)
 
@@ -517,14 +513,14 @@ def weary(F):
     def frame_(s, w, mk, t, plain_=False):
         f, *q = frame(s, w, mk, t, plain_)
         lids, sink, tip = droop[w]
-        f = dict(f, R=np.array(f['R']), shrug={sd: -.028 for sd in 'LR'}, ex=dict(f['ex']))
+        f = dict(f, R=np.array(f['R']), shrug={sd: -.010 for sd in 'LR'}, ex=dict(f['ex']))
         ex = f['ex']
         if w in ('zelensky', 'colonel') and s['view'] == 'bunker_near':                                 # the shared smile: their heads tip in towards each other
             u = float(np.interp(t, [1.5, 1.9], [0, 1]))
             tip += (5. if w == 'zelensky' else -5.) * u
             if w == 'zelensky' and t > SLAPS[0]:                                                       # and each slap shakes a little more of a laugh out of him
                 ex['smile'] = ex.get('smile', 0.) + .15
-        ex.update(lids=lids, worry=.75, browL=0., browR=0., squint=.12, frown=0.)
+        ex.update(lids=lids, worry=.42, browL=0., browR=0., squint=.12, frown=0.)
         ex['smile'] = max(ex.get('smile', 0.), 1.05)
         silent = dict(zelensky=1.45 < t < 3.5, colonel=t < 3.5, major=t < 1.5).get(w, False)          # who only smiles, mouth shut, while the others sing (story/auld_kyiv-plan.txt, lines 1 to 3)
         if silent:

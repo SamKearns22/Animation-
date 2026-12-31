@@ -3,6 +3,7 @@
 **Where it stands (31 Dec, round two): Sam's 16:03 note is done; the new small clip, 102 drawings, 8.5 s, is `animations/parts/auld-trump.mp4`.**
 - "I want Trump and Epstein to lovingly look at each other at the same moment.": at 4.6 s, on "cup of kindness", both heads turn and tip in to each other over .45 s, eyes meeting, mouths closed in soft smiles, held to the end. The two stop singing for it; Hegseth sings on, playing with his toys.
 - How: `_fond` in `source/auld_trump.py` moves both faces (LOOK) and their eyes (EYES); the ghost's `loving` is in `references/faces/epstein/trace.py`.
+- Full size, 1080 x 1920, no words on it: `animations/parts/auld-trump-full.mp4` (clipping check clean). Its Trump has bluer, wider eyes in the look than the small clip; the rest is the same.
 - The older lines below that speak of 7.8333 s, 5.85 s and "my dear" are the first round.
 
 **First round:** Where it stands (31 Dec, afternoon): Sam's notes of 14:32 and 14:55 are done; the picture and the clip are on the main line.**
