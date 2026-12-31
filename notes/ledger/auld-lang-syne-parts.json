@@ -2407,6 +2407,742 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "37fb4e7d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.76,
+   "src": "estimate",
+   "sid": "session_01GznaATZX9u2Yrz7BbHyhJi",
+   "effort": "xhigh",
+   "steps": 51,
+   "hist_k": 349,
+   "kinds": {
+    "tool search": 31.1,
+    "whole-file .py read": 0.8,
+    "page.py": 0.2,
+    "renders": 4.3,
+    "pictures": 8.8,
+    "start-up and handover tools": 0.2,
+    "reading chat records": 0.3,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "running checks and tools": 0.5,
+    "app tools (chats, files sent)": 2.3,
+    "Claude's words (thinking and writing)": 39.1,
+    "start-up reading": 10.7,
+    "messages and reminders": 1.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 54,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 22,
+    "other": 11
+   },
+   "split": {
+    "usd": 6.4409,
+    "total": 6.4409,
+    "floor_k": 50,
+    "blocks": {
+     "new writes": 36.7,
+     "Claude's words": 26.0,
+     "carried history": 25.7,
+     "start-up floor": 11.6
+    },
+    "origins": {
+     "Claude's words": 42.4,
+     "result: tool search": 24.8,
+     "start-up floor": 11.6,
+     "result: pictures": 11.5,
+     "result: other": 5.7,
+     "result: whole-file .py read": 1.7,
+     "messages and reminders": 1.1,
+     "result: renders": 0.9,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "writing code": 22.0,
+     "thinking": 14.1,
+     "reading kit code": 12.4,
+     "start-up reading (rules, tools, first files)": 11.6,
+     "looking at pictures": 11.5,
+     "running checks and tools": 7.4,
+     "reading notes": 5.9,
+     "commands": 5.6,
+     "app tools (chats, files sent)": 4.0,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "renders": 1.2,
+     "start-up and handover tools": 0.9,
+     "the app's notices and reminders": 0.8,
+     "messages to Sam": 0.8,
+     "reading chat records": 0.4,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "git and saving": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 19,
+    "work_pct": 0.61,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      4.4,
+      0.068
+     ],
+     [
+      "notes/auld-lang-syne-parts.md",
+      3.8,
+      0.0673
+     ],
+     [
+      "source/blocks_hegseth.py",
+      2.9,
+      0.05
+     ],
+     [
+      "notes/archive/midterminal.md",
+      2.0,
+      0.0334
+     ],
+     [
+      "source/blocks_people.py",
+      2.2,
+      0.0324
+     ],
+     [
+      "guides/satire.md",
+      1.7,
+      0.03
+     ],
+     [
+      "notes/blocks-faces.md",
+      1.7,
+      0.03
+     ],
+     [
+      "/tmp/w/fs.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "/tmp/w/both.jpg",
+      1.6,
+      0.0269
+     ],
+     [
+      "/tmp/w/tsheet.jpg",
+      1.6,
+      0.0256
+     ],
+     [
+      "/tmp/w/G.png",
+      1.6,
+      0.025
+     ],
+     [
+      "/tmp/w/s2.png",
+      1.7,
+      0.0249
+     ],
+     [
+      "/tmp/w/head-trump.jpg",
+      1.6,
+      0.024
+     ],
+     [
+      "/tmp/w/s1.jpg",
+      1.6,
+      0.0237
+     ],
+     [
+      "source/people.py",
+      1.3,
+      0.0206
+     ],
+     [
+      "source/fxsprites.py",
+      0.9,
+      0.0143
+     ],
+     [
+      "source/signoff.py",
+      0.9,
+      0.0143
+     ],
+     [
+      "source/wikifetch.py",
+      0.8,
+      0.0134
+     ],
+     [
+      "source/blocks_wear.py",
+      0.8,
+      0.0118
+     ],
+     [
+      "story/first_strike-people.txt",
+      0.6,
+      0.0104
+     ],
+     [
+      "story/auld_trump-people.txt",
+      0.5,
+      0.0082
+     ],
+     [
+      "story/first_strike-places.txt",
+      0.5,
+      0.0082
+     ],
+     [
+      "/tmp/w/mt.jpg",
+      0.1,
+      0.0021
+     ],
+     [
+      "/tmp/w/G1.png",
+      0.1,
+      0.002
+     ],
+     [
+      "/tmp/w/G2.png",
+      0.1,
+      0.002
+     ]
+    ],
+    "base_pct": 7.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 7,
+     "film notes": 4,
+     "shared:fxsprites.py": 2,
+     "shared:blocks_face.py": 6,
+     "shared:wikifetch.py": 1,
+     "shared:blocks_people.py": 3,
+     "shared:film_plan.py": 8,
+     "shared:blocks_wear.py": 1,
+     "shared:auld_trump.py": 2,
+     "shared:blocks_flat.py": 3,
+     "shared:blocks_shapes.py": 1,
+     "shared:places_estate.py": 1,
+     "shared:places_pressroom.py": 2,
+     "shared:places_furniture.py": 1,
+     "shared:blocks_epstein.py": 3,
+     "shared:places_auld_trump.py": 2,
+     "shared:blocks_uniforms.py": 2,
+     "shared:catalogue.py": 1,
+     "shared:toys.py": 1,
+     "shared:places_parts.py": 2,
+     "shared:blocks_trump.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      586
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md",
+      "wc notes/auld-lang-syne-parts.md && cat notes/auld-lang-syne-parts.md | head -c ",
+      "",
+      15295
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/satire.md notes/blocks-faces.md",
+      "sed -n '/^## The look/,/^## /p' guides/satire.md; echo ------; cat notes/blocks-",
+      "",
+      13778
+     ],
+     [
+      6,
+      "other",
+      "shared:fxsprites.py",
+      "story/first_strike-people.txt source/blocks_*.py source/places*.py source/fxspri",
+      "mid|first",
+      "",
+      2396
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "sed -n '71,147p' /tmp/claude-limits/print-21009-6469.txt; ls references | head -",
+      "",
+      2582
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/archive",
+      "mkdir -p /tmp/w && ffmpeg -v error -y -i animations/first-strike-vertical.mp4 -v",
+      "",
+      1161
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_face.py",
+      "notes/archive/midterminal.md source/blocks_face.py",
+      "^def \\|^class ",
+      "",
+      7864
+     ],
+     [
+      15,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py source/whophotos.py source/blocks_face.py",
+      "^def \\|argv\\|usage",
+      "",
+      6451
+     ],
+     [
+      18,
+      "other",
+      "shared:fxsprites.py",
+      "source/fxsprites.py source/signoff.py",
+      "sed -n '71,140p' /tmp/claude-limits/print-21188-32290.txt; sed -n 330,420p sourc",
+      "",
+      6986
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "https?://[^\" ]+\\.(jpg|jpeg|png|webp)",
+      "",
+      4437
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "D=references/faces/trump && python3 - <<'E' from PIL import Image D='references/",
+      "",
+      5284
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "'patches'\\|'shades'\\|'outer'\\|'turn'\\|inner_from\\|'lift'\\|'jaw_drop'\\|'over'\\|'c",
+      "",
+      3428
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/people.py",
+      "sed -n 1,75p source/blocks_people.py | cut -c1-700; sed -n 1,40p source/people.p",
+      "",
+      10705
+     ],
+     [
+      31,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/auld_trump-people.txt story/first_strike-places.txt",
+      "python3 source/film_plan.py new auld_trump 2>&1 | tail -20; cat story/auld_trump",
+      "",
+      4263
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_face.py",
+      "source/*.py source/blocks_hegseth source/toys source/blocks_face.py",
+      "blocks_%s\\|blocks_{\\|import_module\\|find_spec\\|blocks_' *+",
+      "",
+      8175
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "/tmp/w/head-%s.jpg",
+      "",
+      315
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "python3 - <<'E' p='references/faces/trump/trace.py';s=open(p).read() def r(a,b):",
+      "",
+      365
+     ],
+     [
+      41,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/blocks_*.py source/people.py source/blocks_people.p",
+      "polo\\|'suit'\\|two_piece",
+      "",
+      6563
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_people.py source/blocks_flat.py source/film_",
+      "fade\\|alpha\\|see.through\\|'under'\\|'over'\\|KIT\\b\\|KIT\\[",
+      "",
+      2288
+     ],
+     [
+      43,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py /home/user/Animation-/source/blocks_flat.py source/block",
+      "^def \\|^class \\|^    def ",
+      "",
+      7354
+     ],
+     [
+      44,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py",
+      "sed -n 420,530p source/blocks_people.py | cut -c1-260",
+      "",
+      7396
+     ],
+     [
+      45,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py story/auld_trump-plan.txt story/auld_trump-places.txt",
+      "sed -n 1,60p source/auld_trump.py | cut -c1-250; cat story/auld_trump-plan.txt s",
+      "",
+      3993
+     ],
+     [
+      47,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_side.py source/blocks_wear.py source/blocks_",
+      "_kit(",
+      "",
+      9166
+     ],
+     [
+      48,
+      "other",
+      "shared:blocks_shapes.py",
+      "source/blocks_shapes.py source/blocks_people.py source/blocks_uniforms.py source",
+      "class Sheet",
+      "",
+      8515
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' p='references/faces/trump/trace.py';s=open(p).read() i=s.index(\"",
+      "",
+      438
+     ],
+     [
+      50,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_people.py",
+      "git push -q origin HEAD:refs/heads/claude/auld-trump HEAD:refs/heads/claude/crea",
+      "",
+      6721
+     ],
+     [
+      51,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blast.py source/signoff.py",
+      "    def shape\\|    def line\\|    def stroke\\|    def ink",
+      "",
+      5948
+     ],
+     [
+      52,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py source/rustic.py source/cover.py sourc",
+      "BP.draw\\|people.draw\\|\\.draw(img",
+      "",
+      6531
+     ],
+     [
+      53,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places*.py source/places.py",
+      "^def \\|^class ",
+      "",
+      4485
+     ],
+     [
+      54,
+      "other",
+      "shared:places_estate.py",
+      "source/places_estate.py source/film_plan.py",
+      "'t'\\] *=\\|f\\['t\\|t=t",
+      "",
+      7538
+     ],
+     [
+      56,
+      "other",
+      "shared:places_pressroom.py",
+      "/home/user/Animation-/notes/first-strike-pics source/places_pressroom.py",
+      "^def \\|^# ====",
+      "",
+      3110
+     ],
+     [
+      58,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/*.py",
+      "^class Fr",
+      "",
+      5656
+     ],
+     [
+      59,
+      "other",
+      "shared:places_pressroom.py",
+      "source/places_pressroom.py",
+      "sed -n 95,166p source/places_pressroom.py | cut -c1-260; sed -n 236,336p source/",
+      "",
+      6513
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_epstein.py",
+      "/home/user/Animation-/source/blocks_epstein.py source/blocks_trump.py source/blo",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_epstein.py';s=open(p).rea",
+      "",
+      31
+     ],
+     [
+      61,
+      "other",
+      "shared:places_auld_trump.py",
+      "source/places_auld_trump.py /home/user/Animation-/source/places_parts.py source/",
+      "\n    F = Fr(a, p)\n    c, w, h = a['colour'] or LEATHER, F.w / 2, F.h\n    F.box((",
+      "",
+      3143
+     ],
+     [
+      62,
+      "other",
+      "shared:places_auld_trump.py",
+      "/home/user/Animation-/source/places_auld_trump.py /home/user/Animation-/story/au",
+      "INFO\\|WARN",
+      "",
+      2857
+     ],
+     [
+      63,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/auld_trump.py",
+      "press",
+      "",
+      2581
+     ],
+     [
+      65,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_epstein.py story/auld_trump-places.txt story/a",
+      "looks\\|arms\\|sway\\|face\\b",
+      "",
+      3494
+     ],
+     [
+      67,
+      "other",
+      "shared:auld_trump.py",
+      "story/auld_trump-plan.txt source/auld_trump.py",
+      "error\\|bad:\\|real",
+      "",
+      14
+     ],
+     [
+      69,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_wear.py source/blocks_people.py source/b",
+      "skin\\|SK",
+      "",
+      2338
+     ],
+     [
+      70,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py source/blocks_people.py",
+      "^def _skin\\|^_skin",
+      "",
+      1630
+     ],
+     [
+      71,
+      "other",
+      "shared:blocks_epstein.py",
+      "/home/user/Animation-/source/blocks_epstein.py story/auld_trump-plan.txt source/",
+      "error\\|bad:\\|real",
+      "",
+      2031
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_epstein.py",
+      "/home/user/Animation-/source/blocks_epstein.py source/auld_trump.py",
+      "error\\|bad:\\|SHADOW",
+      "",
+      1393
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "INFO\\|WARN",
+      "",
+      120
+     ],
+     [
+      81,
+      "other",
+      "shared:catalogue.py",
+      "notes/*catalog* guides/*catalog* story/*catalog* source/catalogue.py",
+      "INFO\\|WARN",
+      "",
+      3380
+     ],
+     [
+      85,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md",
+      "^[+-]",
+      "",
+      12966
+     ],
+     [
+      86,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ubhdnw2w.md notes/auld-lang-syne-scenes.md",
+      "nobel\\|trump\\|hesketh\\|front on\\|usage",
+      "",
+      1961
+     ],
+     [
+      87,
+      "other",
+      "shared:toys.py",
+      "story/first_strike-plan.txt source/toys.py",
+      "^def ",
+      "",
+      6742
+     ],
+     [
+      88,
+      "other",
+      "shared:film_plan.py",
+      "story/song-proof-plan.txt source/film_plan.py source/*.py",
+      "sways\\|holds:\\|swings\\|'held'\\|joyful",
+      "",
+      3246
+     ],
+     [
+      89,
+      "other",
+      "shared:places_parts.py",
+      "/home/user/Animation-/source/places_parts.py source/places_parts.py notes/auld-l",
+      "places_auld\\|<<<<\\|>>>>",
+      "",
+      2844
+     ],
+     [
+      90,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/toys.py",
+      "plays\\|flight",
+      "",
+      7807
+     ],
+     [
+      91,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py notes/auld-lang-syne-beats.md source/toys.py source/film_",
+      "plays",
+      "",
+      8494
+     ],
+     [
+      92,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/toys.py source/*.py",
+      "What .plays:. has him do",
+      "",
+      3541
+     ],
+     [
+      93,
+      "other",
+      "shared:blocks_trump.py",
+      "notes/auld-lang-syne-trump.md source/blocks_trump.py source/blocks_epstein.py so",
+      "cat > notes/auld-lang-syne-trump.md <<'E' # Auld Lang Syne: Trump, Hegseth and t",
+      "",
+      490
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
