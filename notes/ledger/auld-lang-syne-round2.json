@@ -10,78 +10,78 @@
    "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 4.34,
+   "cost": 4.65,
    "src": "estimate",
    "sid": "session_01GznaASUifJrhEmmkuGgCJH",
    "effort": "xhigh",
-   "steps": 205,
-   "hist_k": 221,
+   "steps": 225,
+   "hist_k": 240,
    "kinds": {
-    "tool search": 11.4,
+    "tool search": 11.0,
     "whole-file .py read": 0.5,
-    "page.py": 0.9,
-    "renders": 3.6,
-    "pictures": 5.9,
-    "reading chat records": 3.4,
-    "reading notes": 2.1,
+    "page.py": 0.8,
+    "renders": 3.4,
+    "pictures": 6.0,
+    "reading chat records": 3.5,
+    "reading notes": 2.0,
     "reading kit code": 0.1,
     "small shell commands (listing, moving, copying)": 0.4,
-    "app tools (chats, files sent)": 10.0,
+    "app tools (chats, files sent)": 10.3,
     "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 38.3,
-    "start-up reading": 18.4,
-    "messages and reminders": 4.9
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 18.8,
+    "messages and reminders": 5.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 106,
+    "tool search": 111,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
     "renders": 27,
-    "pictures": 30,
-    "other": 149
+    "pictures": 31,
+    "other": 158
    },
    "split": {
-    "usd": 15.8886,
-    "total": 15.8886,
+    "usd": 17.0187,
+    "total": 17.0187,
     "floor_k": 47,
     "blocks": {
-     "carried history": 41.7,
-     "new writes": 23.9,
-     "start-up floor": 17.4,
-     "Claude's words": 17.0
+     "carried history": 43.0,
+     "new writes": 23.2,
+     "start-up floor": 17.7,
+     "Claude's words": 16.2
     },
     "origins": {
-     "Claude's words": 36.3,
-     "start-up floor": 17.4,
-     "result: other": 17.4,
-     "result: tool search": 11.3,
-     "result: pictures": 9.9,
-     "messages and reminders": 4.6,
-     "result: renders": 2.1,
+     "Claude's words": 35.5,
+     "result: other": 18.2,
+     "start-up floor": 17.7,
+     "result: tool search": 10.9,
+     "result: pictures": 10.0,
+     "messages and reminders": 5.0,
+     "result: renders": 1.9,
      "result: whole-file .py read": 0.8,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 17.4,
-     "thinking": 12.3,
-     "looking at pictures": 9.9,
-     "reading notes": 8.5,
+     "start-up reading (rules, tools, first files)": 17.7,
+     "thinking": 11.8,
+     "looking at pictures": 10.0,
+     "app tools (chats, files sent)": 9.1,
      "commands": 8.4,
-     "app tools (chats, files sent)": 8.3,
-     "writing code": 6.6,
-     "helper and chat prompts": 5.7,
-     "reading chat records": 5.1,
-     "reading kit code": 3.9,
-     "renders": 2.6,
-     "messages to Sam": 2.5,
-     "background-job notices": 2.2,
-     "our hooks (start-up, checks after each step)": 2.0,
+     "reading notes": 8.1,
+     "writing code": 6.3,
+     "helper and chat prompts": 5.5,
+     "reading chat records": 5.3,
+     "reading kit code": 3.8,
+     "messages to Sam": 2.6,
+     "renders": 2.5,
+     "background-job notices": 2.3,
+     "our hooks (start-up, checks after each step)": 2.2,
      "small shell commands (listing, moving, copying)": 1.7,
-     "running checks and tools": 1.4,
-     "writing notes": 0.9,
-     "the app's notices and reminders": 0.4,
+     "running checks and tools": 1.3,
+     "writing notes": 0.8,
+     "the app's notices and reminders": 0.5,
      "tool lookups": 0.2
     },
     "leftover": 0.0
@@ -122,7 +122,7 @@
       0.0596
      ]
     ],
-    "base_pct": 12.3
+    "base_pct": 12.6
    },
    "search": {
     "show": 0,
@@ -130,7 +130,7 @@
      "no show": 0
     },
     "other": {
-     "other": 61,
+     "other": 66,
      "film notes": 4,
      "shared:auld_lang_syne.py": 11,
      "shared:songs.py": 1,
@@ -1104,6 +1104,51 @@
       "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
       "",
       42
+     ],
+     [
+      319,
+      "other",
+      "other",
+      "",
+      "PROGRESS|paper|pictures are done",
+      "",
+      100
+     ],
+     [
+      321,
+      "other",
+      "other",
+      "",
+      "date; cat /tmp/auto.log; tail -3 /tmp/trump_part.log | cut -c1-160; ls -la /tmp/",
+      "",
+      599
+     ],
+     [
+      322,
+      "other",
+      "other",
+      "",
+      "the pictures are done",
+      "",
+      297
+     ],
+     [
+      324,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head -6; git add animations/parts",
+      "",
+      280
+     ],
+     [
+      326,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 10); do grep -q READY /tmp/auto.log && break; sleep 5; done; tail",
+      "",
+      268
      ]
     ]
    },
