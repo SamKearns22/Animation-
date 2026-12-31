@@ -179,3 +179,6 @@ national gallery: references/power-crime-action/gallery-1.jpg
 column foot: references/power-crime-action/column-1.jpg
 bronze lion: references/power-crime-action/lion-1.jpg
 square lamp: references/power-crime-action/column-1.jpg
+village sky: references/auld-binface/fireworks-2.jpg
+fireworks: references/auld-binface/fireworks-1.jpg; references/auld-binface/fireworks-2.jpg; references/auld-binface/fireworks-3.jpg
+village green: references/auld-binface/village-1-cavendish-green.jpg; references/auld-binface/village-2-cavendish-church.jpg; references/auld-binface/village-3-church-phone-box.jpg

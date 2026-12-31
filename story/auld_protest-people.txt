@@ -64,7 +64,7 @@ glasses: 60 52 58
 outfit: jumper 110 62 84, trousers 74 74 78, shoes 58 44 48
 flat: puffer 112 62 86, scarf 206 178 106
 
-# yusuf: big man in his fifties, long camel coat (invented)
+# hassan: big man in his fifties, long camel coat (invented)
 body: 1.79 m, build heavy, man
 skin: 186 130 92 | hair: crop, 92 88 88
 face: aged ++, face_wide +
