@@ -1,0 +1,10 @@
+name: Volodymyr Zelensky / Zelensky
+01-front-france24-dec2026.jpg: Zelensky at a podium in Paris (Reuters photo carried by France 24, 16 Dec 2026)
+02-front-times2025.jpg: Zelensky among photographers (The Times, 2025, "How Zelensky is holding up after three years of war")
+03-front-clashreport2026.jpg: Zelensky at his desk, his own video address (Clash Report, 2026)
+04-threequarter-kyivindependent-dec2026.jpg: Zelensky, slightly turned (Getty photo carried by the Kyiv Independent, 9 Dec 2026)
+05-threequarter-ap-nov2026.jpg: Zelensky, turned (AP photo carried by France 24, 24 Nov 2026)
+06-side-nbc2024.jpg: Zelensky side on (NBC News, Nov 2024)
+07-front-dw-dec2026.jpg: Zelensky with two EU leaders, he is in the middle (DW, Dec 2026)
+08-front-britannica-mar2025.jpg: Zelensky in the black top with the small trident (Britannica, 15 Mar 2025): the clothes drawn
+09-clothes-reuters-dec2026.jpg: Zelensky in the black stand-collar top he wears now (Reuters, 28 Dec 2026)

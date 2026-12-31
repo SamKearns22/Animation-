@@ -47,6 +47,11 @@ FEELINGS = {
               dict(corners=1.1, squint=0.3, brow_up=0.025, lid4=0.0),
               dict(corners=1.5, squint=0.45, brow_up=0.03, lid4=0.0)],
     # (chat 7: proud's own marks against smug: EVEN corners, eyes OPEN and straight out (lids up, not heavy).)
+    # joyful: plain happiness, nothing sly in it: BOTH corners well up, the cheeks up a little, brows well lifted and easy, eyes open and bright, straight on us (Auld Lang Syne, 31 Dec: a whole film of people glad to be
+    # singing together). Apart from proud: lifted brows, brighter eyes. (Tried first with the lower lids pushed well up: it read as doubt, not joy.) While somebody sings, the lids and brows carry it; the smile itself comes back between the lines.
+    'joyful': [dict(corners=1.0, squint=0.1, brow_up=0.06, wide=0.05),
+               dict(corners=1.6, squint=0.18, brow_up=0.10, wide=0.12),
+               dict(corners=2.0, squint=0.25, brow_up=0.14, wide=0.16)],
     # bored: heavy lids, flat brows, eyes drifting off, mouth flat or pushed to one side; mostly the body (S8).
     'bored': [dict(lid4=0.45, look=0.45, smirk=-0.2),
               dict(lid4=0.6, look=0.7, corners=-0.1, smirk=-0.45),

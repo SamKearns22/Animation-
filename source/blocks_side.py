@@ -428,6 +428,8 @@ class Draw:
         g = P['glasses']; ys = [y for _, y in g['rim']]; t, b = min(ys), max(ys)
         w = g['w'] * self.scale / self.lw; z = float(self.fz(-4.)) + 10
         if not arm:                                                   # a lens seen edge on: narrow, close to the eye, never past the nose
+            if g.get('lens'):                                         # sunglasses: the lens is a colour
+                self.paint(self.mask(BF.smooth([(z, t + 2), (z + 2, (t + b) / 2), (z - 4, b - 1), (z - 16, b), (z - 22, (t + b) / 2 + 2), (z - 20, t + 3), (z - 10, t)], 60, True)), g['lens'])
             self.ink(BF.smooth([(z, t + 2), (z + 2, (t + b) / 2), (z - 4, b - 1), (z - 16, b), (z - 22, (t + b) / 2 + 2), (z - 20, t + 3), (z - 10, t)], 60, True), w * .72, g['c'], None, closed=True)
             return
         e = P.get('ear', dict(y=30, z=-118))

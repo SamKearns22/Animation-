@@ -1,0 +1,63 @@
+# Auld Lang Syne, the English village (Sam, 31 Dec): Nigel Farage in a swaying circle, Count Binface on his left, a Middle Eastern man on his right, villagers. The words a line may use: source/people.py; `flat: covert` and `flat: binface`: source/blocks_auld_binface.py
+
+# farage: Nigel Farage (his covert coat with the velvet collar, a checked shirt, a striped tie)
+head: house farage
+body: 1.78 m
+outfit: suit 52 56 74, shirt 238 240 240, tie 116 34 48, trousers 52 56 74, shoes 74 48 34
+flat: covert
+
+# binface: Count Binface, the comedy election candidate (his costume of 2026)
+body: 1.78 m, build average, man
+skin: 36 36 42 | hair: bald, 40 40 46
+outfit: jumper 78 80 88, trousers 78 80 88, shoes 40 40 46
+flat: binface
+
+# yusuf: a Middle Eastern man, a neighbour in the village (invented)
+body: 1.76 m, build average, man
+skin: 198 150 112 | hair: side, 40 32 30
+face: jaw_wide +, nose_long +
+eyes: 74 50 34 | beard: short 44 36 34
+outfit: jumper 150 62 48, trousers 58 60 72, shoes 56 42 34
+flat: overcoat 56 76 82, scarf 214 176 96
+
+# joan: an elderly villager (invented)
+body: 1.58 m, build full, woman
+skin: 240 208 188 | hair: curly, 222 220 216
+face: aged ++
+glasses: 96 70 60
+outfit: jumper 224 214 196, trousers 88 84 96, shoes 70 54 48
+flat: puffer 140 108 150, scarf 232 224 206
+
+# colin: a broad villager in his fifties (invented)
+body: 1.84 m, build stocky, man
+skin: 226 172 146 | hair: crop, 132 120 110
+beard: short 146 134 122
+outfit: jumper 112 124 96, trousers 84 72 58, shoes 60 46 36
+flat: overcoat 70 78 54
+
+# priya: a villager in her thirties (invented)
+body: 1.65 m, build slim, woman
+skin: 168 116 84 | hair: long, 34 28 30
+outfit: jumper 236 230 216, trousers 54 58 78, shoes 60 40 36
+flat: overcoat 186 132 52, scarf 96 52 78
+
+# ted: a thin old villager (invented)
+body: 1.72 m, build older, man
+skin: 238 200 180 | hair: bald, 214 212 206
+face: aged ++, nose_long +
+glasses: 50 48 50
+outfit: jumper 170 74 60, trousers 96 92 84, shoes 62 44 34
+flat: overcoat 92 88 82, scarf 60 92 120
+
+# beth: a young villager (invented)
+body: 1.70 m, build straight, woman
+skin: 244 212 192 | hair: bob, 172 86 44
+outfit: jumper 90 110 130, trousers 60 70 98, shoes 80 56 44
+flat: puffer 44 74 104, scarf 196 62 54
+
+# marcus: a villager in his forties (invented)
+body: 1.80 m, build average, man
+skin: 112 76 56 | hair: crop, 30 26 26
+beard: stubble 0.8
+outfit: jumper 206 196 172, trousers 70 66 72, shoes 48 38 34
+flat: puffer 128 52 50

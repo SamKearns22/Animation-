@@ -14,7 +14,7 @@ view: hall
 people: huang, musk, hologram
 huang: at -0.64 3.4, faces us
 musk: at 0 3.4, faces us
-hologram: at 0.60 3.4, up .10, faces us
+hologram: at 0.55 3.4, up .07, faces us
 musk looks: us
 huang looks: us
 hologram looks: up right
@@ -37,7 +37,7 @@ view: hall_waist
 people: huang, musk, hologram
 huang: at -0.41 3.7, faces us
 musk: at 0 3.4, faces us
-hologram: at 0.42 3.7, up .10, faces us
+hologram: at 0.42 3.7, up .07, faces us
 musk arms: folded
 huang looks: us
 musk looks: us
@@ -50,4 +50,4 @@ view: hall
 people: huang, musk, hologram
 huang: at -0.64 3.4, faces right
 musk: at 0 3.4, faces right, turned in
-hologram: at 0.60 3.4, up .10, faces left
+hologram: at 0.55 3.4, up .07, faces left

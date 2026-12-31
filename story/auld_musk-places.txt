@@ -16,7 +16,7 @@ cable tray: at -2.45 2.62, depth 9.4, faces right (the cable tray on the left, f
 cable tray: at 2.45 2.62, depth 3.4, faces left (the cable tray on the right, near)
 cable tray: at 2.45 2.62, depth 9.4, faces left (the cable tray on the right, far)
 cable tray: at 0 2.86, depth 11.2, faces us (the cable tray across)
-hologram projector: at 0.60 0, depth 3.4, beam .28 (the projector)
+hologram projector: at 0.55 0, depth 3.4, beam .24 (the projector)
 
 ## view: hall (the whole group, heads to feet, all three side by side; they stand left of the middle, clear of TikTok's buttons)
 camera: up 1.45, horizon 800, lens 1400, at 0.15 0, facing 0
