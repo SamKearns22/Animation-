@@ -276,6 +276,13 @@ def starts(F, G):
     _moved(F, off)
 
 
+def hops(F, shot, G):
+    """In that shot: up and down on the beat of the song, down on it. G: {who: how high, metres}."""
+    def off(w, t):
+        return (0., 0., G[w] * abs(np.sin(np.pi * F.song.beat(t)))) if w in G and F.shot(t)['name'] == shot else None
+    _moved(F, off)
+
+
 def rocks(F, G):
     """G: [(names, from, to, metres)]: they rock from side to side together, as one, two beats each way (a hug)."""
     def off(w, t):

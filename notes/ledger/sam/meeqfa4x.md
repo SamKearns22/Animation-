@@ -18,3 +18,6 @@ Patriot and his gang should be  active and expressive in line with other films
 ### 2026-12-31T17:15:51
 Y continue. Read acting notes for patriot films to understand his character
 
+### 2026-12-31T17:29:04
+The people disappear when we zoom on patriot. Make sure that doesn't happen. Get him into fight pose, give him a moment of reconsidering, have him shrug, have him pull the guy into a hug
+
