@@ -1,53 +1,75 @@
-# Auld Lang Syne, the "musk" group: a test sheet for the people and their place, never a film (no shots or jokes here: the main chat writes those). It proves that all three stand, sing together, cross their arms,
-# hold hands in a row and turn.
+# Auld Lang Syne, the drones over SpaceX (Sam, 31 Dec: notes/auld-lang-syne-scenes.md). 12.1667 s = 146 frames; starts at 65.1667 s of the film. Every cut is on a beat of the song.
 
-line 1 musk: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
-line 2 huang: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
-line 3 hologram: Should auld acquaintance be forgot, and never brought to mind? | at 0.3, takes 4.6
-line 4 musk: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
-line 5 huang: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
-line 6 hologram: For auld lang syne, my dear, for auld lang syne. | at 5.2, takes 4.2
-effects: under the voices
+pace: 1
+song: auld-lang-syne | from 93.5067
+line 1 musk+huang+dancer: For auld lang syne. | at 0, takes 5.39, sung
+line 2 musk+huang+dancer: For auld lang syne, my dear, | at 5.39, takes 6.78, sung
 
-## shot wide (all three, singing): to 2.6
-view: hall
-people: huang, musk, hologram
-huang: at -0.64 3.4, faces us
-musk: at 0 3.4, faces us
-hologram: at 0.55 3.4, up .07, faces us
-musk looks: us
-huang looks: us
-hologram looks: up right
-musk face: calm
-huang nods: at 1.2
-huang face: hopeful slight
-hologram face: longing
-
-## shot hands (the same, hand in hand): to 5.1
-view: hall
-people: huang, musk, hologram
-huang hand L: in musk's R by 3.2
-hologram hand R: in musk's L by 3.2
+## shot drones (from behind them: the drones spell HAPPY, NEW, YEAR, a word a beat, whole at 2.8): to 4.25
+view: drones
+people: hologram, musk, huang, dancer
+hologram: at -0.99 4.7, up .07, faces away
 hologram looks: at musk
-hologram face: polite
+hologram turns: 0 | 9 from 3.0
+musk: at -0.45 4.7, faces away
+huang: at 0.31 4.7, faces away
+dancer: at 0.62 4.83, faces away
+huang hand R: on dancer
+musk sways: some
+huang sways: some
+dancer sways: some
 
-## shot close (the same three close): to 7.6
+## shot four (all four of them, singing up at the drones): to 6.3333
 join: later
-view: hall_waist
-people: huang, musk, hologram
-huang: at -0.41 3.7, faces us
-musk: at 0 3.4, faces us
-hologram: at 0.42 3.7, up .07, faces us
-musk arms: folded
-huang looks: us
-musk looks: us
-hologram looks: up right
-hologram face: longing
+view: four
+people: dancer, huang, musk, hologram
+dancer: at -0.72 3.35, faces us
+huang: at -0.40 3.5, faces us
+musk: at 0.22 3.5, faces us
+hologram: at 0.76 3.5, up .07, faces us
+huang hand R: on dancer
+dancer looks: up
+huang looks: up
+musk looks: up
+hologram looks: at musk
+dancer face: joyful
+huang face: joyful
+musk face: joyful
+hologram face: amused
+dancer sways: some
+huang sways: some
+musk sways: some
 
-## shot turned (Huang and Musk side on, the hologram between them and us): to end +.5
+## shot jensen (he holds her, and sings to her): to 9.25
 join: later
-view: hall
-people: huang, musk, hologram
-huang: at -0.64 3.4, faces right
-musk: at 0 3.4, faces right, turned in
-hologram: at 0.55 3.4, up .07, faces left
+view: pair_jensen
+people: dancer, huang
+dancer: at -0.72 3.35, faces us
+huang: at -0.40 3.5, faces us
+huang hand R: on dancer
+dancer hand L: to 0.20 0.96 by 6.3
+huang hand L: in dancer's L by 6.3
+huang looks: at dancer
+huang turns: -14
+huang face: loving
+dancer looks: us | at huang from 7.7
+dancer turns: 0 | 9 from 7.7
+dancer face: loving
+dancer sways: some
+huang sways: some
+
+## shot musk (he gazes at her; she laughs at his jokes): to 12.1667
+join: later
+view: pair_musk
+people: musk, hologram
+musk: at 0.22 3.5, faces us
+hologram: at 0.76 3.5, up .07, faces us
+musk looks: at hologram
+musk turns: 13
+musk face: loving
+musk sways: some
+hologram hand R: to -0.05 1.20 by 9.25
+hologram face: amused | laughing from 9.6 over .1 | amused from 10.6 over .1 | laughing from 10.95 over .1
+hologram looks: at musk
+hologram turns: -6 | 4 from 9.6 | -5 from 10.6 | 5 from 10.95
+hologram nods: at 9.8
