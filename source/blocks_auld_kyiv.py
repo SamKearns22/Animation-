@@ -7,7 +7,7 @@ turned in, on any build. References: references/faces/zelensky/08 (his top), ref
                              the blue and yellow flag on both sleeves with a dark olive shield under it, the rank on a tab in the middle of the chest. RANK: major, colonel, brigadier, general
     pixel RANK, fleece ..... an olive fleece jacket, zipped, over the same trousers: flag and tab too
   dress(s, line) ........... puts it on a CAST entry (blocks_uniforms.dress_as calls it)
-  round_shoulders(F) ....... a line of people, arms round each other's shoulders: the two lines it needs are in source/auld_kyiv.py
+  round_shoulders(F) ....... a line of people, arms round each other's shoulders, every arm behind every body: the two lines it needs are in source/auld_kyiv.py
 
 HOW  Tiles: one fixed sheet of colour squares (seeded) | cloth(S, m, base, X, Y, at) .. lays it on a mask through a lattice of points that bow round the body: only where the cloth's own colour shows, so a hand, a cup or a pen line in front
   is never painted over | _body, _limb .. the lattice of the trunk and of an arm or leg, along its own path, so the squares go with every bend.
@@ -394,20 +394,13 @@ def round_shoulders(F):
             page = np.array(im.convert('RGB'))
             who = [(p, G, arms, *_alone(im, cam, p, G, arms)) for _, p, G, arms in sorted(bodies, key=lambda q: -q[0])]
             for _, _, _, _, _, _, zone in who:
-                page[zone] = clear['im'][zone]
+                page[zone] = clear.get('im', page)[zone]            # (asked for on its own, by the list of things: the page as it is)
             at = {p['who']: cam.P(p['X'], p['Y'])[0] for p, *_ in who}
-            sh = {p['who']: (p['d'], sorted(cam.P(p['X'] + G['sh' + j][0] / p['m'], 0)[0] for j in 'LR')) for p, G, *_ in who}
             for p, G, arms, whole, _, own, _ in who[::-1]:          # the arms, each as far as the middle of the neighbour it goes behind: never out again past his far shoulder
                 x = at[p['who']]
                 lo, hi = max([v for v in at.values() if v < x], default=x), min([v for v in at.values() if v > x], default=x)
                 m = own.copy()
                 m[:, :max(0, int(lo))] = m[:, int(hi):] = 0
-                d, (l, r) = sh[p['who']]
-                for e, (l2, r2) in sh.values():                      # between two people one whole sleeve shows, the further one's, going in behind the nearer one's closed shoulder: both at once were scraps of cloth
-                    if e > d and (r2 <= l and r2 > lo or l2 >= r and l2 < hi):
-                        w = .035 * cam.S(1.) / p['m']
-                        a, b = (r2, l + w) if r2 <= l else (r - w, l2)
-                        m[:, max(0, int(a)):max(0, int(b))] = 0
                 _lay(page, whole, m)
             for _, _, _, _, body, _, _ in who:                       # the bodies over them all
                 _lay(page, body)
