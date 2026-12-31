@@ -31,3 +31,6 @@ Render Trafalgar and add it in
 ### 2026-12-31T15:38:45
 All working?
 
+### 2026-12-31T15:39:30
+Hmm. Things don't usually render like that. Maybe the clip was incomplete somehow.
+
