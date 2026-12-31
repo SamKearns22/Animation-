@@ -2,40 +2,48 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate ?% of a week; spent 7.08%; 6 chats, 0 rounds, 7 notes, 0 repeated.**
+**Estimate ?% of a week; spent 10.46%; 8 chats, 0 rounds, 9 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
 | date | chat | source | model | stage | round | cost % | $ | notes | repeated |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 3cbff014 | est | opus | auto |  | 1.89 |  | 7 | 0 |
+| 2026-12-31 | 3cbff014 | est | opus | auto |  | 2.14 |  | 9 | 0 |
 | 2026-12-31 | cdb7c928 | est | opus | auto |  | 0.46 |  | 0 | 0 |
 | 2026-12-31 | edb7e4d0 | est | opus | auto |  | 0.74 |  | 0 | 0 |
 | 2026-12-31 | 512fb148 | est | opus | auto |  | 0.95 |  | 0 | 0 |
 | 2026-12-31 | af242816 | est | opus | auto |  | 1.36 |  | 0 | 0 |
 | 2026-12-31 | 81b5a851 | est | opus | auto |  | 1.68 |  | 0 | 0 |
+| 2026-12-31 | 1b41c82a | est | opus | auto |  | 1.33 |  | 0 | 0 |
+| 2026-12-31 | c6a53e59 | est | opus | auto |  | 1.8 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
-- 2026-12-31 3cbff014 (auto): 98 steps, history 285k at the end; Claude's words (thinking and writing) 39.5%, tool search 13.8%, start-up reading 11.8%, app tools (chats, files sent) 10.1%, pictures 6.2%, reading chat records 5.1%, whole-file .py read 4%, reading notes 3.9%, renders 2.4%, messages and reminders 1.8%, small shell commands (listing, moving, copying) 0.6%, page.py 0.3%, running checks and tools 0.2%, routine 0.1%, tool lookups 0.1%, git and saving 0.1%
+- 2026-12-31 3cbff014 (auto): 110 steps, history 300k at the end; Claude's words (thinking and writing) 40.2%, tool search 13.3%, start-up reading 12%, app tools (chats, files sent) 10.2%, pictures 6.3%, reading chat records 5%, reading notes 3.7%, whole-file .py read 3.6%, renders 2.3%, messages and reminders 2%, small shell commands (listing, moving, copying) 0.6%, page.py 0.3%, running checks and tools 0.2%, routine 0.1%, git and saving 0.1%
 - 2026-12-31 cdb7c928 (auto): 30 steps, history 116k at the end; Claude's words (thinking and writing) 34.3%, tool search 25.4%, start-up reading 18.1%, pictures 9%, renders 6.3%, reading chat records 2.3%, messages and reminders 2%, app tools (chats, files sent) 1.6%, page.py 0.8%, small shell commands (listing, moving, copying) 0.2%
 - 2026-12-31 edb7e4d0 (auto): 27 steps, history 177k at the end; Claude's words (thinking and writing) 36%, tool search 35.5%, pictures 11.1%, start-up reading 9.1%, renders 3.3%, page.py 1.6%, messages and reminders 1.2%, reading chat records 1%, small shell commands (listing, moving, copying) 0.7%, app tools (chats, files sent) 0.6%
 - 2026-12-31 512fb148 (auto): 39 steps, history 203k at the end; tool search 38.4%, Claude's words (thinking and writing) 38.3%, start-up reading 10.2%, pictures 6%, page.py 3.3%, messages and reminders 1.1%, reading notes 0.9%, small shell commands (listing, moving, copying) 0.7%, app tools (chats, files sent) 0.7%, tool lookups 0.3%, reading chat records 0.2%, renders 0.1%
 - 2026-12-31 af242816 (auto): 46 steps, history 259k at the end; Claude's words (thinking and writing) 37.1%, tool search 34.2%, start-up reading 11.1%, pictures 6.7%, renders 4.6%, whole-file .py read 1.9%, messages and reminders 1.7%, app tools (chats, files sent) 0.7%, page.py 0.5%, reading notes 0.5%, routine 0.4%, reading chat records 0.4%, small shell commands (listing, moving, copying) 0.1%, tool lookups 0.1%
 - 2026-12-31 81b5a851 (auto): 64 steps, history 289k at the end; Claude's words (thinking and writing) 39.6%, tool search 26.8%, pictures 8.8%, start-up reading 8.8%, renders 3.5%, small shell commands (listing, moving, copying) 3%, routine 2.3%, page.py 1.5%, messages and reminders 1.5%, app tools (chats, files sent) 1.3%, whole-file .py read 1%, git and saving 0.9%, reading notes 0.7%, reading chat records 0.3%, tool lookups 0.1%
+- 2026-12-31 1b41c82a (auto): 59 steps, history 241k at the end; Claude's words (thinking and writing) 37.7%, tool search 26.9%, pictures 16.2%, start-up reading 9.7%, messages and reminders 2.6%, renders 2.3%, running checks and tools 2.1%, reading notes 1.3%, routine 0.4%, app tools (chats, files sent) 0.4%, reading chat records 0.2%, small shell commands (listing, moving, copying) 0.2%, tool lookups 0.1%
+- 2026-12-31 c6a53e59 (auto): 61 steps, history 312k at the end; Claude's words (thinking and writing) 40.4%, tool search 30.1%, start-up reading 8.8%, pictures 7.9%, whole-file .py read 4.3%, renders 2.4%, messages and reminders 1.8%, reading notes 1.4%, routine 1.1%, running checks and tools 0.8%, reading chat records 0.6%, app tools (chats, files sent) 0.5%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
-- 2026-12-31 3cbff014 (auto): carried history 39.6%, new writes 28.6%, Claude's words 20.5%, start-up floor 11.3%. Biggest origins: Claude's words 37.8%, result: other 19.2%, result: tool search 18.8%. Leftover 0%
+- 2026-12-31 3cbff014 (auto): carried history 42.8%, new writes 26.8%, Claude's words 19.3%, start-up floor 11.1%. Biggest origins: Claude's words 37.3%, result: other 19.5%, result: tool search 18.4%. Leftover 0%
 - 2026-12-31 cdb7c928 (auto): new writes 38.4%, Claude's words 24.5%, start-up floor 19.9%, carried history 17.2%. Biggest origins: Claude's words 37.8%, result: tool search 23.8%, start-up floor 19.9%. Leftover 0%
 - 2026-12-31 edb7e4d0 (auto): new writes 41.9%, Claude's words 29.7%, carried history 16.9%, start-up floor 11.5%. Biggest origins: Claude's words 45.8%, result: tool search 24.7%, start-up floor 11.5%. Leftover 0%
 - 2026-12-31 512fb148 (auto): new writes 38.7%, Claude's words 27%, carried history 22.8%, start-up floor 11.5%. Biggest origins: Claude's words 43.3%, result: tool search 30.5%, start-up floor 11.5%. Leftover 0%
 - 2026-12-31 af242816 (auto): new writes 35.9%, carried history 26.4%, Claude's words 25.3%, start-up floor 12.4%. Biggest origins: Claude's words 41.6%, result: tool search 30.4%, start-up floor 12.4%. Leftover 0%
 - 2026-12-31 81b5a851 (auto): carried history 33.2%, new writes 33%, Claude's words 24.4%, start-up floor 9.5%. Biggest origins: Claude's words 42.8%, result: tool search 23.8%, result: pictures 9.5%. Leftover 0%
+- 2026-12-31 1b41c82a (auto): new writes 33.7%, carried history 30.3%, Claude's words 24.9%, start-up floor 11.1%. Biggest origins: Claude's words 43.3%, result: tool search 23.2%, result: pictures 16.4%. Leftover 0%
+- 2026-12-31 c6a53e59 (auto): carried history 35.8%, new writes 33.6%, Claude's words 22.1%, start-up floor 8.5%. Biggest origins: Claude's words 39.2%, result: tool search 28.8%, result: pictures 10.8%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 30% of the film (2.15% of a week over 6 chats: start 2.07, re-learning 0.08; 0.36% a chat; step-1 context re-read is 9% of a chat on average).
+A new chat's start and re-learning cost 29% of the film (3.02% of a week over 8 chats: start 2.82, re-learning 0.20; 0.38% a chat; step-1 context re-read is 8% of a chat on average).
 - 2026-12-31 3cbff014: step-1 context 34k; first real work at step 41 (0.69% of a week); read before it: notes/auld-lang-syne-parts.md 4.3k, notes/auld-lang-syne-blessed.md 3.3k, notes/auld-lang-syne-scenes.md 2.7k, .claude/hooks/chainguard.py 2.5k, notes/auld-lang-syne.md 2k, source/auld_lang_syne.py 1.5k
 - 2026-12-31 cdb7c928: step-1 context 36k; first real work at step 5 (0.11% of a week); read before it: source/blocks_auld_hutt.py 2.8k, notes/auld-lang-syne-pics/hutt-wip-group.jpg 1.6k, notes/auld-lang-syne-hutt.md 1.1k, source/auld_hutt.py 1k, notes/auld-lang-syne-beats.md 0.7k, story/auld_hutt-plan.txt 0.4k
 - 2026-12-31 edb7e4d0: step-1 context 36k; first real work at step 8 (0.31% of a week); read before it: source/toys.py 5.6k, source/film_plan.py 3.8k, notes/auld-lang-syne-scenes.md 3k, source/blocks_flat.py 2.2k, source/auld_trump.py 1.8k, notes/auld-lang-syne-pics/trump-waist.jpg 1.6k
 - 2026-12-31 512fb148: step-1 context 36k; first real work at step 13 (0.38% of a week); read before it: source/blocks_auld_protest.py 6.4k, source/film_plan.py 3.6k, source/places_auld_protest.py 3.3k, notes/auld-lang-syne-scenes.md 2.6k, source/auld_protest.py 1.7k, notes/auld-lang-syne-pics/protest-people-draft.jpg 1.6k
 - 2026-12-31 af242816: step-1 context 36k; first real work at step 5 (0.19% of a week); read before it: notes/auld-lang-syne-parts.md 2.4k, story/auld_boats-places.txt 2.2k, notes/auld-lang-syne-scenes.md 1.9k, guides/satire.md 1.9k, story/auld_boats-people.txt 1.7k, source/places_auld_boats.py 1.7k
 - 2026-12-31 81b5a851: step-1 context 36k; first real work at step 11 (0.39% of a week); read before it: source/film_plan.py 8.5k, source/places_auld_moscow.py 6.9k, source/fireworks.py 1.9k, source/blocks_auld_moscow.py 1.6k, notes/phone/auld_moscow/place-square.png 1.6k, source/blocks_poses.py 1.5k
+- 2026-12-31 1b41c82a: step-1 context 36k; first real work at step 11 (0.29% of a week); read before it: notes/auld-lang-syne-parts.md 2.9k, source/film_plan.py 2.7k, source/blocks_people.py 2.5k, source/blocks_auld_kyiv.py 2.3k, guides/satire.md 1.7k, notes/auld-lang-syne-kyiv.md 1.6k
+- 2026-12-31 c6a53e59: step-1 context 36k; first real work at step 11 (0.46% of a week); read before it: source/film_plan.py 5.8k, notes/auld-lang-syne-scenes.md 4.6k, source/blocks_people.py 4.8k, source/blocks_auld_musk.py 3.8k, source/blocks_folk.py 3.3k, source/places.py 3k
