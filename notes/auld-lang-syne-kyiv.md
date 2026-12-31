@@ -2,6 +2,7 @@
 
 ## Where it stands (31 Dec, finished in the second account's chat)
 - **Done, on the main line:** the picture `notes/auld-lang-syne-pics/kyiv-group.jpg`; the clip `animations/parts/auld-kyiv.mp4`, 67 pictures, 5.5833 s; Zelensky's traced head, his black trident top, the pixel uniform, four invented officers, the bunker.
+- **Not checked:** the clip was looked at drawing by drawing on a sheet, not heard; no blind name test on Zelensky's head. `kyiv-group.jpg` is from before the track's word times were corrected (its open mouths come a moment later in the clip).
 - **The arms** (`round_shoulders` in `source/blocks_auld_kyiv.py`): each body is drawn once more without the arms that reach behind a neighbour, and laid over them all; the arms show only in the gaps and over the shoulders behind the necks; the hands go on last. A hand is checked against the shoulder it lies on as both sway (12 cm).
 - **The closer shot** (from 2.8533 s, on a beat) is on Zelensky, the general and the colonel, from the waist up; the brigadier stands .05 m further out in it, so that no slice of his face shows at the edge.
 

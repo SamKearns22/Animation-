@@ -45,5 +45,5 @@ camera: up 2.0, horizon 800, lens 2050, at 0.38 0, facing 0
 people: dina 7.6
 
 ## view: near (closer on the middle of the dinghy: the threat and the hugs)
-camera: up 1.75, horizon 700, lens 3300, at 0.36 0, facing 0
+camera: up 1.75, horizon 700, lens 3020, at 0.36 0, facing 0
 people: dina 7.7
