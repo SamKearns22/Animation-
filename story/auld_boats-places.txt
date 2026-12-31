@@ -40,11 +40,11 @@ sea band: x -8 to 8, z -3 to 0, depth 5.4, rough 0.6, colour last, crests 1.2, s
 sea band: x -5 to 5, z -5 to -0.1, depth 3.2, rough 0.7, colour last, crests 0.8, seed 9 (the water at our feet)
 
 ## view: leap (from a little above: the dinghy near, the rib right behind her)
-camera: up 3.4, horizon 230, lens 2350, at 0.14 0, facing 0
+camera: up 3.4, horizon 420, lens 2450, at 0.14 0, facing 0
 people: dina 7.6
 
 ## view: near (closer on them as they land)
-camera: up 3.2, horizon 230, lens 2800, at 0.16 0, facing 0
+camera: up 3.2, horizon 400, lens 2900, at 0.16 0, facing 0
 people: dina 7.6
 
 ## view: close (waist up: the two of them, face to face)
