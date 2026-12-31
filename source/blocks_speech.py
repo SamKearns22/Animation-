@@ -104,7 +104,7 @@ def loud(voice, rate, step=.01, win=.05):
 
 class _Sounds:
     """Where each sound of a line falls in time."""
-    def __init__(self, words, voice=None):
+    def __init__(self, words, voice=None, sung=False):
         self.e = None if voice is None else (loud(voice[0], voice[1]), float(voice[2]))
         K = []
         for a, b, w in words:
@@ -115,6 +115,11 @@ class _Sounds:
                 on = q[self.level(q) > .10]
                 b = max(a + min(.12, b - a), min(b, on[-1] + .03)) if len(on) else b
             tot, t = sum(p[1] for p in ps) or 1, a
+            if sung:                                                     # a held note is a held vowel: the sounds round it are as short as in speech
+                f, v = min(1., (b - a) / (tot * .085)), {n for q in TWO.values() for n in q} | {AS.get(x, x) for x in VOWELS}
+                long = sum(d for s, d, _ in ps if s in v)
+                k = ((b - a) - sum(d * .085 * f for s, d, _ in ps if s not in v)) / long if long else (b - a) / tot
+                ps, tot = [(s, d * (k if s in v or not long else .085 * f), u) for s, d, u in ps], b - a
             for s, d, pull in ps:
                 d *= (b - a) / tot
                 K.append((t + d / 2, d, s, pull))
@@ -146,8 +151,8 @@ class Lips(_Sounds):
     sounds the mouth comes to again, as Milburn's did, 5 to 9 changes a second. (From 25 to 30 Dec a change cost four times as much: under 4 a second, one wide-open mouth held right through "Gaza, Gaza, Gaza": Sam.) m, b, p, f and v are never left out. Which mouth, and how big, stays exactly the same while it is held."""
     CHANGE, JUMP = .07, .05
 
-    def __init__(self, words, voice=None):
-        super().__init__(words, voice)
+    def __init__(self, words, voice=None, sung=False):
+        super().__init__(words, voice, sung)
         self.n0 = int(np.floor((self.span[0] - .3) / TICK))
         N = int(np.ceil((self.span[1] + .3) / TICK)) - self.n0 + 1
         T = (np.arange(N) + self.n0) * TICK + .06                      # nearly a drawing early, as Milburn's were: it reads as in time

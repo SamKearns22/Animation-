@@ -13,6 +13,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     hook: WORDS | y 880, tilt -7                      Sam's Hook Text
     line 1 A: What A says. | at 0.3, takes 2.1        (`line 1 A to B:` when it is not said to whoever spoke before) a line: at a TIME, or `after .4` (seconds after the line before; .35 if left out). takes: only until Sam's recording
                                                       (source/audio/NAME-1.m4a, or `audio X`) is there. `off`: laid over the picture: nobody seen says it (he may be in the shot, his mouth shut). `pauses .4`: the silence round his words is cut off and any longer pause between them closed to .4 s. `voice .55`: his first word is HEARD at .55 s; the recording's own silence before it is cut off (`at` places the recording, silence and all)
+    song: auld-lang-syne | from 28.34, fade 2.5       one piece of music all through, from there in the track, faded out at the end (source/audio/NAME.m4a, its words' times in NAME.words.json, its beats in NAME.beats.json: songs.py)
+    line 1 A+B+C: The words. | at 0, takes 7.8, sung  a line of the song, sung by all of them together: their mouths go by the track's own words; a held note is a held vowel. The track itself is laid once, whole (`song:`), so nothing is cut in it
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
     effects: under the voices                         a bang still hits at full force, then drops well under whoever is speaking (audiokit.give_way): in the template, so every new film has it
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
@@ -31,6 +33,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
     A points: R at the notice from TIME               the finger on a thing beside him, the arm at its real length, laid over the thing; `nothing from TIME`: down again
     A shuffles: some from TIME by TIME                restless: his weight goes from foot to foot at his own uneven pace (no two people in step), feet planted; `big`, `slight`
+    A sways: some from TIME by TIME                   side to side with the song (`song:`), two beats each way, everybody the same way at the same time; feet planted; `big`, `slight`; `other way`: he starts to the other side
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
@@ -93,7 +96,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sighs', 'plays')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sways', 'sighs', 'plays')
 
 
 class Bad(ValueError):
@@ -137,7 +140,7 @@ def keys(s):
 
 def parse(text):
     """The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts)]). Every part keeps its line number."""
-    D = dict(look=None, pace=None, hook=None, lines=[], sounds=[], shots=[])
+    D = dict(look=None, pace=None, hook=None, song=None, lines=[], sounds=[], shots=[])
     shot = None
     for n, raw in enumerate(text.splitlines(), 1):
         s = re.sub(r'(^|\s)#(?!#).*$', '', raw).strip() if not raw.startswith('##') else raw.strip()
@@ -155,18 +158,29 @@ def parse(text):
         m = re.match(r'line\s+(\d+)\s+(\S+)(?:\s+to\s+(\S+))?$', head)
         if m:
             words, *opt = split(val, r'\s\|\s')
-            ln = dict(no=int(m.group(1)), who=m.group(2), to=m.group(3), text=words, at=None, after=.35, takes=None, audio=None, voice=None, off=False, n=n)
+            who, *also = m.group(2).split('+')
+            ln = dict(no=int(m.group(1)), who=who, also=also, to=m.group(3), text=words, at=None, after=.35, takes=None, audio=None, voice=None, off=False, sung=False, n=n)
             for o in split(opt[0], ',') if opt else ():
                 k, _, v = o.partition(' ')
-                if k == 'off':
-                    ln['off'] = True
+                if k in ('off', 'sung'):
+                    ln[k] = True
                 elif k in ('at', 'after', 'takes', 'audio', 'pauses', 'voice') and v:
                     ln[k] = v if k in ('at', 'audio') else float(v)
                 else:
-                    raise bad(f'"{o}" is not at, after, takes, audio, pauses, voice or off')
+                    raise bad(f'"{o}" is not at, after, takes, audio, pauses, voice, sung or off')
+            if ln['sung'] and (D['song'] is None or not ln['takes']):
+                raise bad('a sung line needs the song above it (`song: NAME | from 28.34`) and how long it lasts (`takes 5.6`)')
+            if also and not ln['sung']:
+                raise bad('several people on one line: only for a line of a song (`sung`)')
             if any(q['no'] == ln['no'] for q in D['lines']):
                 raise bad(f'line {ln["no"]} is there twice')
             D['lines'].append(ln)
+        elif head == 'song':
+            words, *opt = split(val, r'\s\|\s')
+            o = dict(x.split(' ', 1) for x in split(opt[0], ',')) if opt else {}
+            if set(o) - {'from', 'fade'}:
+                raise bad('`song: NAME | from 28.34, fade 2.5`')
+            D['song'] = dict(name=words, frm=float(o.get('from', 0)), fade=float(o.get('fade', 0)), n=n)
         elif head == 'effects':
             if val.strip() != 'under the voices':
                 raise bad(f'"effects: {val}" is not `effects: under the voices`')
@@ -424,28 +438,37 @@ class Film:
             raise Bad(f'the people file, {e}{hint}') from None
         self.sets = PL.parse(places) if places is not None else PL.load(name)
         self.pieces = lru_cache(None)(lambda v: PL.pieces(self.sets, v))
-        for w in {w for s in self.D['shots'] for w in [*(s['people'] or ()), *s['marks']]} | {q['who'] for q in self.D['lines']}:
+        for w in {w for s in self.D['shots'] for w in [*(s['people'] or ()), *s['marks']]} | {w for q in self.D['lines'] for w in (q['who'], *q['also'])}:
             who = next((p.kind['member'] for v in self.sets['views'] for p in self.pieces(v) if 'member' in p.kind), None) if w not in self.cast else None
             if who and who(w):                                                               # one of the place's own crowd, by their name in it (mp214)
                 self.cast[w] = P.B.CAST[w]
         self.moved, self.blocked, self.kept = {}, {}, {}                                     # physical: marks put on clear floor, marks that could not be, and what it works out once
         self._time_lines()
         self._time_shots()
-        self.lines = [dict(who=q['who'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
+        self.lines = [dict(who=q['who'], also=q['also'], sung=q['sung'], to=q['to'], text=q['text'], start=q['start'], end=q['end'], audio=q['audio'], no=q['no'], off=q['off'], _voice=q['_voice'], _stretches=q['_stretches'],
                            _dur=q['end'] - q['start'], _pace=self.D['pace'], **({'words': q['heard'], '_said': q['_said']} if q.get('_said') else {'guess': q['heard']} if q['_voice'] is None else {})) for q in self.D['lines']]
-        self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if q['who'] == w for a, b, sh in (HW.track(q['_said']) if q.get('_said') else mouths.track(q['text'], q['_stretches']))] for w in self.cast}
+        self.track = {w: [(a + q['start'], b + q['start'], sh) for q in self.lines if w in (q['who'], *q['also']) for a, b, sh in (HW.track(q['_said']) if q.get('_said') else mouths.track(q['text'], q['_stretches']))] for w in self.cast}
         self._tracks()
 
     # -------------------------------------------------------- times
     def _time_lines(self):
         import audiokit as MA
         self.sr, t = MA.SR, 0.
+        self.song = None
+        if self.D['song']:
+            import songs
+            self.song = songs.Song(**{k: v for k, v in self.D['song'].items() if k != 'n'})
         for i, q in enumerate(self.D['lines']):
             both = [f'{self.name}-{q["no"]}', f'{self.name}-{q["no"]}'.replace('_', '-')]            # christmas_preach-1 or christmas-preach-1
             q['audio'] = q['audio'] or next((x for x in both if os.path.exists(os.path.join(HERE, 'audio', x + '.m4a'))), both[0])
             q['_voice'] = MA.line(q['audio']) if os.path.exists(os.path.join(HERE, 'audio', q['audio'] + '.m4a')) else None
             q['start'] = self.when(q['at'], q['n']) if q['at'] is not None else t + (q['after'] if i else .3)
-            if q['_voice'] is not None:
+            if q['sung']:
+                d = q['takes']
+                q['_voice'], q['_said'], q['_stretches'] = self.song.cut(q['start'], q['start'] + d), self.song.said(q['start'], q['start'] + d), [(0., d)]
+                if [plain(x) for x in q['text'].split()] != [plain(x) for *_, x in q['_said']]:
+                    raise Bad(f"line {q['n']}: the song has \"{' '.join(x for *_, x in q['_said'])}\" there, not \"{q['text']}\"")
+            elif q['_voice'] is not None:
                 if q.get('pauses'):
                     q['_voice'], q['_said'] = closed(q['_voice'], q['pauses'], os.path.join(HERE, 'audio', q['audio'] + '.m4a'))
                 if q['voice'] is not None:                                                   # by his first word, not by the silence the recording begins with (Sam, 28 Dec: First Strike began a second late)
@@ -565,7 +588,16 @@ class Film:
         for i, w in enumerate(self.cast):
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
-                self.actor[w][h] = P.Actor(w, [q for q in self.lines if q['who'] == w and not q['off']], seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+                self.actor[w][h] = P.Actor(w, self._says(w), seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+
+    def _says(self, w):
+        """What w says, a line at a time; what w sings is one line from the first word to the last, so the end of one line of a song never shuts the mouth on the next."""
+        L = [q for q in self.lines if w in (q['who'], *q['also']) and not q['off']]
+        S = [q for q in L if q['sung']]
+        if S:
+            a, b = S[0]['start'], S[-1]['end']
+            L = [q for q in L if not q['sung']] + [dict(S[0], who=w, start=a, end=b, text=' '.join(q['text'] for q in S), _heard=None, _said=[(x + q['start'] - a, y + q['start'] - a, v) for q in S for x, y, v in q['_said']], _voice=self.song.cut(a, b))]
+        return L
 
     def acts(self, w, h, t):
         """Who acts him at t: the one who says his lines, or in a `voice: over` shot one who has none, so his mouth is shut."""
@@ -629,6 +661,11 @@ class Film:
                 if what not in ('', 'some', 'big', 'slight'):
                     raise Bad('`shuffles: some`, `big` or `slight`, all through the shot or from TIME by TIME')
                 k.update(by={'': .042, 'some': .042, 'big': .064, 'slight': .026}[what], t0=k['given'][0] if k['given'][0] is not None else s['t0'], t1=k['given'][1] if k['given'][1] is not None else s['t1'])
+            elif ch == 'sways':
+                m = re.fullmatch(r'(some|big|slight)?\s*(other way)?', what)
+                if not m or self.song is None:
+                    raise Bad('`sways: some`, `big` or `slight` (and `other way`), all through the shot or from TIME by TIME; it needs the song (`song: NAME`)')
+                k.update(by={None: .05, 'some': .05, 'big': .08, 'slight': .03}[m.group(1)] * (-1 if m.group(2) else 1), t0=k['given'][0] if k['given'][0] is not None else s['t0'], t1=k['given'][1] if k['given'][1] is not None else s['t1'])
             elif ch == 'sighs':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t, t1=max(s['t1'], t + 2.))
@@ -1088,6 +1125,9 @@ class Film:
             for q in K['shuffles']:
                 if q['t0'] <= t < q['t1']:
                     P.shift_weight(f, w, P.restless(t - s['t0'], self.cast_no(w)) * q['by'])
+            for q in K['sways']:
+                if q['t0'] <= t < q['t1']:
+                    P.shift_weight(f, w, self.song.sway(t) * q['by'] * min(1., (t - q['t0']) / .5 if q['t0'] > s['t0'] + .02 else 1., (q['t1'] - t) / .5 if q['t1'] < s['t1'] - .02 else 1.))
             for q in K['sighs']:
                 if q['t0'] <= t < q['t1']:
                     P.sigh(f, t - q['t0'])
@@ -1985,10 +2025,12 @@ def film(g, name):
         n = int((F.dur + .3) * F.sr)
         voice, rest = np.zeros(n), np.zeros(n)                                                    # no room tone: it comes up as a hiss (Sam, 19 Oct)
         for ln in F.lines:
-            if ln['_voice'] is not None:
+            if ln['_voice'] is not None and not ln['sung']:
                 i = int(ln['start'] * F.sr)
                 seg = swearcheck.bleeped(ln['_voice'], F.sr, ln.get('_said') or ())[:max(0, n - i)]       # rule 26: every swear he says, by itself
                 voice[i:i + len(seg)] += seg
+        if F.song:                                                                                # the song, whole, once: what everybody sings to
+            voice += F.song.whole(F.dur, n)
         for q in F.D['sounds']:
             f = _sound(q)
             filmkit.place(rest, MA.load(f), at=F.when(q['at'], q['n']), sr=F.sr, gain=q['gain'])

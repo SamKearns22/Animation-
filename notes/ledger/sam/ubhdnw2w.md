@@ -44,3 +44,26 @@ And obviously she still holds the sign
 ### 2026-12-31T13:50:30
 Y
 
+### 2026-12-31T13:56:46
+Notes for scenes:
+
+Trump: Swinging about a fake Nobel peace price that has obviously been carelessly hand made. Hegseth is still playing with his plane and rocket as he sings
+
+ Putin and Kim: showstopper scene of celebrations over red square, troops tanks and mobile missile launchers parading through the square below and fireworks above 
+
+The patriot's gang: the gang are originally looking aggrressive like they are going to attack, the refugees are scared, before suddenly embracing and accepting them into the song and everyone is happy and smiling and swaying 
+
+Farage: zooming down on cosy traditional English village, seeing the ring of people singing and swaying, zooming in on Farage and then zooming out a bit to notice who he is next to, a moment of awkwardness, then laughter, acceptance, singing
+
+Jensen: lovingly holding his Chinese spy
+
+Musk: staring lovingly at AI Cortana girlfriend who is laughing at his jokes
+
+Andrew: make him really quite vile in a manner consistent with Jabba
+
+Brand: doing finger guns at Jesus who does finger guns back, big smiles
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-31T13:59:44
+B) any of them
+

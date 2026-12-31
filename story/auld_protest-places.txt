@@ -1,15 +1,20 @@
-# The film template's place (source/places.py: the words; one piece a line, metres: x across, z up, depth away from the camera). Copy to story/NAME-places.txt.
-# Start from a furnished room, never a blank one: `ready:` office | grand office | living room | meeting room | waiting room | street | high street
-# (story/ready-places.txt: their pieces and cameras). Then make it the film's own: its colours, `without:` what it would not have, pieces of its own (the words: top of source/places_furniture.py and places_street.py).
+# Auld Lang Syne, the protest: Trafalgar Square (source/places_auld_protest.py: the pieces; the words: the top of source/places.py). Metres: x across, z up, depth away from the camera.
+# Her sign: both views stand on ONE spot, so what the board hides from one it hides from the other. Move the camera and the sign check must be run again (source/blocks_auld_protest.py sign).
 
-# place: office
-colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+# place: trafalgar square
+colours: stone 214 202 176 | paving 194 188 176
 
-## plan (the office)
-ready: office
-without: the desk; the desk chair; the bin
-desk: at 0.95 0, depth 3.95, things papers mug phone tray pens, colour wood, seed 1 (the desk)
+## plan (the square, looking north to the National Gallery)
+square ground: at 0 0, depth 92, colour paving, seed 2 (the square)
+national gallery: at -12 4, depth 100, colour stone (the National Gallery)
+column foot: at 8.6 0, depth 27 (the foot of Nelson's Column)
+bronze lion: at 4.1 0, depth 20 (the lion)
+square lamp: at -6.6 0, depth 26 (the lamp post)
 
-## view: office (straight on, the whole of two people)
-camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
-people: A 3.6, B 4.7
+## view: square (the whole group)
+camera: up 2.3, horizon 700, lens 1334, at 0 0, facing 0
+people: oldlady 4.6, walter 3.45
+
+## view: square waist (from the waist up, the same spot)
+camera: up 2.3, horizon 640, lens 2100, at 0 0, facing 0
+people: oldlady 4.6, walter 3.45

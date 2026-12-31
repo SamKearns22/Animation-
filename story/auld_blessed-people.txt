@@ -1,0 +1,16 @@
+# Auld Lang Syne, Russell Brand and Jesus Christ in the cell (31 Dec 2026). Who Brand is: our film Blessed (brand_prison). Page: notes/auld-lang-syne-blessed.md.
+# The words a line may use: the top of source/people.py; `flat: auld_blessed ...`: source/blocks_auld_blessed.py.
+
+# brand: Russell Brand (prison: grey sweatshirt and joggers, topknot)
+head: house brand
+body: 1.86 m, build slim, man
+skin: 226 172 138 | hair: knot, 66 50 44
+outfit: jumper 134 136 140, trousers 134 136 140, shoes 236 236 236
+flat: auld_blessed prison
+
+# jesus: Jesus Christ (the church-painting figure; an invented face, nobody real)
+head: house invented-jesus
+body: 1.82 m, build slim, man
+skin: 176 122 86 | hair: long, 66 46 38
+outfit: jumper 236 228 208, trousers 236 228 208, shoes 124 84 54
+flat: auld_blessed robe

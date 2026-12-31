@@ -269,7 +269,8 @@ def _on_side(S, G, paint):
 
 def _collar(paint, kind):
     def f(S, G):
-        _on_side(S, G, paint)
+        if kind != 'frock':                                              # (a dress is one piece from the side: nothing drawn on it, no line round its top)
+            _on_side(S, G, paint)
         if kind == 'shirt':
             _shirt_collar(S, G)
         elif kind == 'coat':
@@ -293,6 +294,9 @@ def _sleeve(kind):
             cuff(S, G, path, rr, m, -.052, -.020, dk(BLACK, far), .6)
         elif kind == 'shirt':
             cuff(S, G, path, rr, m, -.050, -.018, dk(WHITE, far), .6)
+        how = (G['J']['F'].get('held') or {}).get(sd)                     # what the hand holds goes in front of its own cuff
+        if how and sd not in G.get('laid', ()):
+            FL.hold(S, G, sd, how)
     return f
 
 
@@ -348,7 +352,7 @@ def _st(G, sd, name):
         H, d = at(.218 if not G['side'] else FL._w(G, .22)[1] + .16, .215 * s.get('size', 1.) / .92), (ax * o * .10 + up)
     elif name == 'aloft':
         q = PO.spots(G)['crown']
-        H, d = q + ax * o * .285 * k + up * .050 * k, (-ax * o * .10 + up)
+        H, d = q + ax * o * .325 * k + up * .050 * k, (-ax * o * .10 + up)
     else:
         H, d = at(FL._joint(s) + .070 if not G['side'] else FL._w(G, .3)[1] + .20, .370), (ax * o * .22 + up)
     d = B.unit(np.asarray(d, float))
@@ -418,14 +422,14 @@ def oppose(S, G, sd, how):
 
 def free(S, G, sd, how):
     """The FREE PALESTINE board: a wide one, on the hands of whoever holds it up over his head."""
-    w, y0, y1 = .66, -.030, .270
+    w, y0, y1 = .74, -.030, .275
     got = _card(S, G, sd, how, w, y0, y1)
     if got is None:
         return
     at, m = got
     S.shape(m, CARD, 1)
     if G['view'] != 'back':
-        _words(S, at, ('FREE', 'PALESTINE'), w * .88, y1 - .026, (36, 34, 40), size=.108, gap=.020)
+        _words(S, at, ('FREE', 'PALESTINE'), w * .74, y1 - .026, (36, 34, 40), size=.108, gap=.020)
     if not how.get('free'):
         PO._thumbs(S, G, sd, how.get('two'))
 
