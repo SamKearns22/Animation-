@@ -4,11 +4,11 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/auld-lang-syne-handovers.md)
 - **Rules that bite next:** 86, 3, 38
 - **Done:** 31 Dec: nine side chats opened, one a group, Opus on Extra, as Sam asked; who draws what: notes/auld-lang-syne-parts.md. Song chosen by Sam: music/auld-lang-syne-vocals.mp3.
-- **Next:** each chat's picture goes to Sam from the main chat as it lands ("Auld Lang Syne New Year's version"); then his screenplay, the plan, the first animatic.
-- **Needs Sam:** the running order; whether they link crossed arms (asked in the main chat, 31 Dec).
+- **Next:** each chat's picture goes to Sam from the main chat as it lands ("Auld Lang Syne New Year's version"); the running order, the timing and the joining are done in the song's chat (session_01GznaARa8ZUURXcUbHdNW2W) from notes/auld-lang-syne-scenes.md.
+- **Needs Sam:** asked in the song's chat only: whose boat the gang land in; whether the protest is in the film; the ending with Badenoch and Burnham is his to write.
 - **Read:** guides/job-packs.md "Plan"
 - **Done, shared:** the song's Scots words are taught to the mouths (source/data/sounds.json, 31 Dec).
-- **Lost / Added:** places chosen by me where Sam named none: a pub (Farage and Count Binface), a computer hall (Musk, Huang, hologram), a shingle beach (gang and small boat).
+- **Lost / Added:** my first places (a pub, a computer hall, a beach) went when Sam's scenes came: notes/auld-lang-syne-scenes.md.
 - **Open rule requests:** none
 - **For Claude:** parts are auld_PART (story/auld_PART-*.txt, source/blocks_auld_PART.py, source/places_auld_PART.py). Branches named, not merged (other jobs): claude/children-kit, claude/dumbsday-v2-beards, freeze/dumbsday-v2, claude/patriots-2-new-chat5.
 
