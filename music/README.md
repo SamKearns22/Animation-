@@ -30,6 +30,11 @@ download it, add it to the table above, and put any credit in the post's caption
 | 9 | SUNG: Nellie Melba with chorus and the Band of H.M. Coldstream Guards, London, Sept 1905 (HMV; tune starts about 0:14) | 3:11 | out of copyright by age, UK and US | https://archive.org/details/78_auld-lang-syne_nellie-melba-the-band-of-hm-coldstream-guards-lt-col-mackenzie-r_gbia7019893a |
 | 10 | Lone Scottish bagpiper, ScottishPerson (Pixabay), no singing | 0:48 | Pixabay Content Licence, no credit needed (not Creative Commons) | https://pixabay.com/sound-effects/musical-sound-effect-bagpipes-lone-piper-auld-lang-syne-01-237759/ |
 
+**Sam then asked (31 Dec) for contemporary (last 30 years), singing and band, UK voices.** No free recording found that ticks all of that:
+Dougie Mathieson & Mags Macfarlane, "A Tribute to Rabbie Burns" (Free Music Archive) is CC BY-NC-ND, so it can't go in a video without
+their permission; The Whistlebinkies (Rare Tunes) is 1982 and CC BY-NC-SA; Static Yaks (CC BY 3.0, sung, Internet Archive `AuldLangSyne_961`) are American.
+Routes offered: a UK artist's recording added inside TikTok (personal accounts only), or Sam's own recording of people singing, laid over a free band track.
+
 Do not use: Les Deux Love Orchestra's big band version (its owner's Wikimedia page says CC BY-SA, so the film would have to be given away under the
 same licence, though the Internet Archive copy says public domain); Bobby Cole, Jazzaria, Kara Square and the Rare Tunes versions (non-commercial, and
 most also no-changes); the UCD Choral Scholars upload (marked public domain by an uploader, not shown to be the choir's own release).
