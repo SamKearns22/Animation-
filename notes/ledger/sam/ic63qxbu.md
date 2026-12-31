@@ -25,3 +25,6 @@ Tell all chats to save on usage only draw front on images of characters unless r
 Usage will soon run out here and I'll need to use my other account. Please write a handover that it can pick up on all of this work in separate chats.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-31T14:07:57
+Okay, write a new handover for what all the chats have right now and how to continue. We still have 9% usage left on this account, so choose the scene that needs the least work and restart that one here, and don't include it in the handover. Does that make sense?
+
