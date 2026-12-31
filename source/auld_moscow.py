@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_moscow')
+FROM_PLAN.elbows = {'putin': {'R': 0.}, 'kim': {'L': 0.}}      # noqa: F821  a raised glass: the elbow hangs under it (straight out, the two arms crossed)
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

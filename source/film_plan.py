@@ -1102,7 +1102,7 @@ class Film:
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         best = (9., None)
         for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
-            act.elbows = {sd: .45 for sd in toy['hands']} if toy else {}                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
+            act.elbows = {sd: .45 for sd in toy['hands']} if toy else dict(getattr(self, 'elbows', {}).get(w, {}))                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
