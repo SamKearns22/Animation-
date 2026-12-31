@@ -14,7 +14,7 @@
 
 ## Auld Lang Syne candidates for the New Year's video (found 31 Dec; waiting for Sam's pick, not downloaded here)
 
-The tune itself is out of copyright; these are the licences of the recordings. All six tested for the tune, and no sung words were found. When Sam picks,
+The tune itself is out of copyright; these are the licences of the recordings. Nos. 1 to 6 are instrumental; Sam then asked for "the one they play in the UK" and "traditional new years singing" (7 to 10). When Sam picks,
 download it, add it to the table above, and put any credit in the post's caption.
 
 | No. | Recording | Length | Licence | Download |
@@ -25,6 +25,10 @@ download it, add it to the table above, and put any credit in the post's caption
 | 4 | Lo-fi, John Bartmann ("Lofi Xmas Sludge") | 2:27 | CC0, no credit needed | https://freemusicarchive.org/music/John_Bartmann/public-domain-lofi-xmas-sludge/auld-lang-syne |
 | 5 | Synth wave, HoliznaCC0 | 2:34 | CC0, no credit needed | https://freemusicarchive.org/music/holiznacc0/a-synth-wave-christmas-special/auld-lang-syne-synth-wave |
 | 6 | Short brass band, US Navy Band | 1:05 | as no. 3 | https://archive.org/download/AuldLangSyne_151/AuldLangeSyne.mp3 |
+| 7 | SUNG: full mixed choir, Columbia Mixed Chorus, 1912 (closest to everyone singing at midnight; singing starts about 0:22) | 3:16 | out of copyright by age, UK and US | https://archive.org/download/loc-jukebox-647677-auld-lang-syne/jukebox-647677_auld-lang-syne.mp3 |
+| 8 | SUNG: four men, no band, Peerless Quartet, 1918 (clearest words, singing starts at once) | 2:56 | out of copyright by age, UK and US | https://archive.org/download/loc-jukebox-28325-auld-lang-syne/jukebox-28325_auld-lang-syne.mp3 |
+| 9 | SUNG: Nellie Melba with chorus and the Band of H.M. Coldstream Guards, London, Sept 1905 (HMV; tune starts about 0:14) | 3:11 | out of copyright by age, UK and US | https://archive.org/details/78_auld-lang-syne_nellie-melba-the-band-of-hm-coldstream-guards-lt-col-mackenzie-r_gbia7019893a |
+| 10 | Lone Scottish bagpiper, ScottishPerson (Pixabay), no singing | 0:48 | Pixabay Content Licence, no credit needed (not Creative Commons) | https://pixabay.com/sound-effects/musical-sound-effect-bagpipes-lone-piper-auld-lang-syne-01-237759/ |
 
 Do not use: Les Deux Love Orchestra's big band version (its owner's Wikimedia page says CC BY-SA, so the film would have to be given away under the
 same licence, though the Internet Archive copy says public domain); Bobby Cole, Jazzaria, Kara Square and the Rare Tunes versions (non-commercial, and
