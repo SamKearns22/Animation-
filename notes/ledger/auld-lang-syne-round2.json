@@ -4353,79 +4353,84 @@
    "chat": "26997ce1",
    "stage": "auto",
    "round": null,
-   "notes": 1,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 1.45,
+   "cost": 2.14,
    "src": "estimate",
    "sid": "session_01GznaARkeaX19LJmEEQFA4X",
    "effort": "xhigh",
-   "steps": 47,
-   "hist_k": 281,
+   "steps": 72,
+   "hist_k": 350,
    "kinds": {
-    "tool search": 24.1,
-    "whole-file .py read": 0.7,
-    "page.py": 0.9,
-    "routine": 2.1,
-    "renders": 5.1,
-    "pictures": 8.3,
-    "reading notes": 1.4,
-    "running checks and tools": 2.3,
+    "tool search": 21.5,
+    "whole-file .py read": 0.6,
+    "page.py": 0.8,
+    "routine": 1.5,
+    "renders": 4.6,
+    "pictures": 10.0,
+    "reading notes": 1.2,
+    "running checks and tools": 1.6,
     "reading kit code": 0.1,
-    "app tools (chats, files sent)": 3.4,
-    "Claude's words (thinking and writing)": 37.0,
-    "start-up reading": 10.2,
-    "messages and reminders": 4.5
+    "app tools (chats, files sent)": 3.3,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "Claude's words (thinking and writing)": 38.8,
+    "start-up reading": 10.4,
+    "messages and reminders": 5.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 43,
+    "tool search": 59,
     "whole-file .py read": 2,
     "page.py": 2,
     "routine": 6,
-    "renders": 4,
-    "pictures": 19,
-    "other": 10
+    "renders": 8,
+    "pictures": 29,
+    "other": 19
    },
    "split": {
-    "usd": 5.3098,
-    "total": 5.3098,
+    "usd": 7.8207,
+    "total": 7.8207,
     "floor_k": 50,
     "blocks": {
-     "new writes": 34.3,
-     "Claude's words": 29.6,
-     "carried history": 22.9,
-     "start-up floor": 13.2
+     "carried history": 32.3,
+     "new writes": 30.3,
+     "Claude's words": 25.2,
+     "start-up floor": 12.2
     },
     "origins": {
-     "Claude's words": 47.9,
-     "result: tool search": 17.7,
-     "start-up floor": 13.2,
-     "result: pictures": 9.3,
-     "messages and reminders": 5.8,
-     "result: other": 2.8,
-     "result: whole-file .py read": 1.0,
+     "Claude's words": 45.3,
+     "result: tool search": 18.5,
+     "start-up floor": 12.2,
+     "result: pictures": 11.6,
+     "messages and reminders": 6.1,
+     "result: other": 3.0,
      "result: page.py": 1.0,
-     "result: renders": 0.8,
+     "result: renders": 0.9,
+     "result: whole-file .py read": 0.9,
      "result: routine": 0.4
     },
     "named": {
-     "thinking": 21.7,
-     "writing notes": 14.8,
-     "start-up reading (rules, tools, first files)": 13.2,
-     "reading kit code": 9.3,
-     "looking at pictures": 9.3,
-     "reading notes": 7.7,
-     "commands": 5.3,
+     "thinking": 19.9,
+     "writing notes": 13.1,
+     "start-up reading (rules, tools, first files)": 12.2,
+     "looking at pictures": 11.6,
+     "reading kit code": 8.5,
+     "reading notes": 8.3,
+     "commands": 5.6,
      "the app's notices and reminders": 5.1,
-     "writing code": 4.7,
-     "running checks and tools": 3.9,
-     "renders": 1.6,
+     "writing code": 4.4,
+     "running checks and tools": 3.6,
+     "renders": 1.7,
      "start-up and handover tools": 1.2,
-     "helper and chat prompts": 0.8,
-     "messages to Sam": 0.7,
+     "messages to Sam": 1.1,
+     "helper and chat prompts": 1.1,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "app tools (chats, files sent)": 0.6,
+     "our hooks (start-up, checks after each step)": 0.5,
      "background-job notices": 0.4,
-     "our hooks (start-up, checks after each step)": 0.3
+     "reading guides": 0.2,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -4437,75 +4442,75 @@
      [
       "source/film_plan.py",
       5.4,
-      0.0898
+      0.1169
      ],
      [
       "source/blocks_auld_boats.py",
       3.8,
-      0.0636
+      0.0827
      ],
      [
       "story/auld_boats-plan.txt",
       3.1,
-      0.0519
+      0.0675
      ],
      [
       "source/places_sea.py",
       2.9,
-      0.0468
+      0.0612
      ],
      [
       "story/auld_boats-places.txt",
       2.6,
-      0.0438
+      0.057
      ],
      [
       "notes/auld-lang-syne-round2.md",
       2.1,
-      0.0351
+      0.0454
      ],
      [
       "notes/auld-lang-syne-boats.md",
       2.1,
-      0.0351
+      0.0454
      ],
      [
       "story/auld_moscow-plan.txt",
       1.6,
-      0.0264
+      0.0346
      ],
      [
       "/tmp/w/old.jpg",
       1.6,
-      0.0262
+      0.0342
      ],
      [
       "story/auld_boats-people.txt",
       1.3,
-      0.021
+      0.0273
      ],
      [
       "source/blocks_poses.py",
       1.0,
-      0.0153
+      0.0201
      ],
      [
       "source/blocks_auld_kyiv.py",
       1.0,
-      0.0153
+      0.0201
      ],
      [
       "source/auld_boats.py",
       0.5,
-      0.0091
+      0.0118
      ],
      [
       "source/places_auld_boats.py",
       0.5,
-      0.0091
+      0.0118
      ]
     ],
-    "base_pct": 8.7
+    "base_pct": 9.2
    },
    "search": {
     "show": 0,
@@ -4514,8 +4519,8 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "shared:auld_boats.py": 6,
-     "film notes": 9,
+     "shared:auld_boats.py": 8,
+     "film notes": 14,
      "shared:blocks_auld_boats.py": 3,
      "shared:film_plan.py": 5,
      "shared:places_sea.py": 2,
@@ -4524,8 +4529,10 @@
      "shared:blocks_flat.py": 1,
      "shared:limits.py": 1,
      "shared:songs.py": 1,
-     "other": 10,
-     "shared:blocks_face.py": 1
+     "other": 17,
+     "shared:blocks_face.py": 1,
+     "guides": 1,
+     "shared:actingset.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -4916,10 +4923,154 @@
       "brow_up\\|'brow'\\|brow_dy\\|\\['brows'\\]",
       "",
       7183
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git branch --show-current; git status --short; git dif",
+      "",
+      956
+     ],
+     [
+      87,
+      "other",
+      "shared:auld_boats.py",
+      "notes/auld-lang-syne-boats.md notes/phone/made.tsv notes/phone/auld_boats source",
+      "cd /home/user/Animation-; git add notes/auld-lang-syne-boats.md notes/phone/made",
+      "",
+      192
+     ],
+     [
+      90,
+      "other",
+      "guides",
+      "guides/*.md",
+      "patriot\\|acting\\|character",
+      "",
+      3893
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "notes/*atriot*.md",
+      "acting|character|gestur|swagger|deadpan|expressive|proud|poin(t|ting) |thump|tem",
+      "",
+      4414
+     ],
+     [
+      93,
+      "other",
+      "film notes",
+      "notes/patriots-2-new-beats.md story/patriots5-staging.txt",
+      "The Patriot|patriot-christmas|Patriot Christmas",
+      "",
+      5027
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "Wants:|Feels:|Move:|acting",
+      "",
+      10182
+     ],
+     [
+      95,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-weak/README.md notes/ledger/sam/m6nczeea.md notes/ledger/sam/",
+      "patriot",
+      "",
+      11813
+     ],
+     [
+      96,
+      "other",
+      "film notes",
+      "/home/user/Animation-/story/*.txt /home/user/Animation-/source/patriots3*.py",
+      "patriots-3\\|patriots3",
+      "",
+      657
+     ],
+     [
+      100,
+      "other",
+      "shared:auld_boats.py",
+      "story/auld_boats-places.txt source/auld_boats.py story/auld_boats-plan.txt",
+      "Error\\|Bad",
+      "",
+      1782
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "story/auld_boats-places.txt",
+      "sleep 88; date; tail -1 /tmp/w/ra.log; cd /home/user/Animation-; find /root/.cac",
+      "",
+      43
+     ],
+     [
+      107,
+      "other",
+      "film notes",
+      "story/auld_boats-places.txt",
+      "sleep 100; cd /home/user/Animation-; date; find /root/.cache/filmcache/auld_boat",
+      "",
+      138
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "story/auld_boats-places.txt",
+      "auld_boats.py final",
+      "",
+      561
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A story notes; git commit -qm \"The small boat",
+      "",
+      266
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "SHADOWS",
+      "",
+      150
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "auld_boats.py final",
+      "",
+      517
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "auld_boats.py final",
+      "",
+      289
      ]
     ]
    },
-   "notes_auto": 1
+   "notes_auto": 2
   },
   {
    "date": "2026-12-31",
