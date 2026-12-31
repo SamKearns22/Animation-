@@ -7,81 +7,82 @@
    "chat": "6c7af8bf",
    "stage": "auto",
    "round": null,
-   "notes": 1,
+   "notes": 2,
    "repeats": [],
    "model": "opus",
-   "cost": 3.69,
+   "cost": 4.04,
    "src": "estimate",
    "sid": "session_01GznaASUifJrhEmmkuGgCJH",
    "effort": "xhigh",
-   "steps": 169,
-   "hist_k": 147,
+   "steps": 189,
+   "hist_k": 193,
    "kinds": {
-    "tool search": 12.0,
-    "whole-file .py read": 0.6,
-    "page.py": 1.0,
-    "renders": 3.9,
-    "pictures": 5.3,
-    "reading chat records": 3.0,
-    "reading notes": 2.5,
-    "reading kit code": 0.2,
-    "small shell commands (listing, moving, copying)": 0.4,
-    "app tools (chats, files sent)": 8.9,
-    "Claude's words (thinking and writing)": 38.9,
-    "start-up reading": 18.7,
-    "messages and reminders": 4.5
+    "tool search": 11.7,
+    "whole-file .py read": 0.5,
+    "page.py": 0.9,
+    "renders": 3.7,
+    "pictures": 5.6,
+    "reading chat records": 3.4,
+    "reading notes": 2.3,
+    "reading kit code": 0.1,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "app tools (chats, files sent)": 9.4,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 38.5,
+    "start-up reading": 18.6,
+    "messages and reminders": 4.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 86,
+    "tool search": 97,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
-    "renders": 25,
-    "pictures": 24,
-    "other": 107
+    "renders": 26,
+    "pictures": 27,
+    "other": 131
    },
    "split": {
-    "usd": 13.5177,
-    "total": 13.5177,
+    "usd": 14.7972,
+    "total": 14.7972,
     "floor_k": 47,
     "blocks": {
-     "carried history": 42.5,
-     "new writes": 23.8,
-     "start-up floor": 17.3,
-     "Claude's words": 16.4
+     "carried history": 41.7,
+     "new writes": 24.2,
+     "start-up floor": 17.4,
+     "Claude's words": 16.7
     },
     "origins": {
      "Claude's words": 36.1,
-     "start-up floor": 17.3,
-     "result: other": 16.7,
-     "result: tool search": 12.3,
+     "start-up floor": 17.4,
+     "result: other": 17.3,
+     "result: tool search": 11.7,
      "result: pictures": 9.9,
-     "messages and reminders": 4.2,
-     "result: renders": 2.4,
-     "result: whole-file .py read": 1.0,
+     "messages and reminders": 4.4,
+     "result: renders": 2.2,
+     "result: whole-file .py read": 0.9,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 17.3,
-     "thinking": 13.1,
+     "start-up reading (rules, tools, first files)": 17.4,
+     "thinking": 12.5,
      "looking at pictures": 9.9,
-     "reading notes": 9.7,
-     "commands": 7.7,
-     "app tools (chats, files sent)": 7.6,
-     "writing code": 7.0,
-     "helper and chat prompts": 5.5,
-     "reading chat records": 4.6,
-     "reading kit code": 4.3,
-     "renders": 2.9,
-     "messages to Sam": 2.1,
+     "reading notes": 9.0,
+     "commands": 8.3,
+     "app tools (chats, files sent)": 8.0,
+     "writing code": 6.5,
+     "helper and chat prompts": 5.4,
+     "reading chat records": 5.0,
+     "reading kit code": 4.1,
+     "renders": 2.7,
+     "messages to Sam": 2.4,
      "background-job notices": 2.1,
-     "small shell commands (listing, moving, copying)": 1.9,
-     "our hooks (start-up, checks after each step)": 1.7,
-     "running checks and tools": 1.6,
-     "writing notes": 0.7,
+     "our hooks (start-up, checks after each step)": 1.9,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "running checks and tools": 1.5,
+     "writing notes": 0.9,
      "the app's notices and reminders": 0.4,
-     "tool lookups": 0.1
+     "tool lookups": 0.2
     },
     "leftover": 0.0
    },
@@ -121,7 +122,7 @@
       0.0596
      ]
     ],
-    "base_pct": 11.9
+    "base_pct": 12.1
    },
    "search": {
     "show": 0,
@@ -129,8 +130,8 @@
      "no show": 0
     },
     "other": {
-     "other": 49,
-     "film notes": 3,
+     "other": 58,
+     "film notes": 4,
      "shared:auld_lang_syne.py": 11,
      "shared:songs.py": 1,
      "shared:auld_moscow.py": 3,
@@ -143,7 +144,7 @@
      "shared:sounds.py": 3,
      "shared:film_plan.py": 2,
      "shared:auld_binface.py": 1,
-     "shared:auld_boats.py": 3,
+     "shared:auld_boats.py": 4,
      "shared:auld_ending2.py": 1
     },
     "ticked": 0,
@@ -922,10 +923,109 @@
       "^real",
       "",
       209
+     ],
+     [
+      245,
+      "other",
+      "other",
+      "notes/ledger/sam",
+      "^$",
+      "",
+      692
+     ],
+     [
+      246,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ffmpeg -v error -y -i animations/parts/auld-binface-fu",
+      "",
+      377
+     ],
+     [
+      248,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add animations/parts/auld-binface-full.mp4 && git ",
+      "",
+      91
+     ],
+     [
+      252,
+      "other",
+      "other",
+      "notes/ledger/sam notes/ledger/sam/",
+      "handover log",
+      "",
+      730
+     ],
+     [
+      256,
+      "other",
+      "other",
+      "",
+      "^real",
+      "",
+      300
+     ],
+     [
+      258,
+      "other",
+      "other",
+      "",
+      "cd /tmp/s; f=/home/user/Animation-/out/auld-v3.mp4; i=0; for t in 41.75 44.5 49.",
+      "",
+      99
+     ],
+     [
+      263,
+      "other",
+      "film notes",
+      "notes/ledger/sam notes/auld-lang-syne.md",
+      "^$",
+      "",
+      3516
+     ],
+     [
+      267,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      106
+     ],
+     [
+      276,
+      "other",
+      "other",
+      "source/data/auld_* /home/user/Animation-/source/data/auld_*",
+      "cd /home/user/Animation-; git fetch -q origin claude/auld-boats2; du -sh --exclu",
+      "",
+      1965
+     ],
+     [
+      277,
+      "other",
+      "shared:auld_boats.py",
+      "source/auld_boats.py",
+      "cd /tmp/wb && nohup python3 source/auld_boats.py final out/full/auld-boats-small",
+      "",
+      395
+     ],
+     [
+      282,
+      "other",
+      "other",
+      "",
+      "PROGRESS|frame |Error",
+      "",
+      28
      ]
     ]
    },
-   "notes_auto": 1
+   "notes_auto": 2
   },
   {
    "date": "2026-12-31",
