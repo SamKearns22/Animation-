@@ -838,6 +838,9 @@ def _dress_new(s, kind, nums, more, line):
 
 def dress_as(s, line):
     """`flat: ...` of a people file on a person (CAST entry): see the MAP."""
+    if line.startswith('auld_'):                                               # `flat: auld_PART words`: a part of Auld Lang Syne draws its own clothes (source/blocks_auld_PART.py, dress(s, words))
+        import importlib
+        return importlib.import_module('blocks_' + line.split()[0].strip(',')).dress(s, line.split(None, 1)[1])
     if line.strip() == 'oxygen':
         old = s.get('kit') or s['wear']
         name = f'{old}+oxygen'
