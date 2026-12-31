@@ -1,0 +1,19 @@
+# Auld Lang Syne: the South Bank on New Year's Eve, under the lit London Eye (Sam, 31 Dec). Pieces: source/places_auld_ending1.py. Metres: x across, z up, depth away from the camera.
+
+# place: south bank
+colours: stone 150 146 140
+
+## plan (the South Bank at midnight)
+bank sky: at 0 -40, depth 900 (the night sky)
+fireworks: x -130 to 130, z 0 to 290, depth 300 to 301, seed 7, every 0.34, low 105, high 285, across 112, big 46 (the fireworks)
+bank skyline: at 0 -40, depth 500 (Westminster over the river)
+london eye: at 0 150, depth 4 (the London Eye)
+bank ground: at 0 -40, depth 186, dark 0.36 (the South Bank)
+
+## view: near (the two of them, waist up, the foot of the wheel behind their heads)
+camera: up 1.45, horizon 830, lens 1710, at 0.045 0, facing 0
+people: andy 1.8, kemi 1.8
+
+## view: eye (back and up over the crowd: the whole wheel)
+camera: up 6.5, horizon 1370, lens 1290, at 0 -15, facing 0
+people: andy 1.8, kemi 1.8
