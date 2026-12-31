@@ -216,3 +216,7 @@ red square parade: references/red-square/07-parade-launcher.jpg; references/red-
 # Auld Lang Syne, musk (31 Dec: the foot of source/places_auld_musk.py)
 spacex grounds: references/auld-musk/04-booster-hawthorne.jpg; references/auld-musk/05-booster-hawthorne-2.jpg
 drone show: references/auld-musk/06-drone-letters.jpg; references/auld-musk/07-drone-show.jpg
+bank sky: references/auld-ending1/eye-thames-night.jpg
+bank skyline: references/auld-ending1/eye-thames-night.jpg
+london eye: references/auld-ending1/eye-thames-night.jpg
+bank ground: references/auld-ending1/eye-thames-night.jpg
