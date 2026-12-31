@@ -1,447 +1,214 @@
-# Auld Lang Syne, shot 5, the small boat: 12.0000 s (144 drawings), starting at 24.0000 s of the film (Sam's words: notes/auld-lang-syne-scenes.md). In the travellers' own dinghy at sea.
-# land: the gang drop in, about to attack; the travellers are scared. threat: closer, fists up. hug: on "hand", sudden hugs. joy: out over the whole boat, everybody hugged, then everybody singing and swaying.
-# The leaps and the lunge are in source/auld_boats.py (AB.leaps): a mark here is where somebody ends up.
+# Auld Lang Syne, the small boat, round two, second go (Sam, 31 Dec 16:50: "make it seamless ... positions more natural ... more dynamic in movement. A whole boat shot at the end"): 203 drawings = 16.9167 s.
+# One unbroken take: every shot below begins with the camera and the people where the one before left them. The gang spring across from their own rib; in on The Patriot and one man; threat, a falter, a hug; out to the whole boat.
+# The leaps, lunges, the lift and the arms of the hug are in source/auld_boats.py: a mark here is where somebody ends up.
 
 pace: 1
-song: auld-lang-syne | from 52.3400
-line 1 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold: And here's a hand, my trusty friend, | at 0, takes 6.98, sung
-line 2 dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: my trusty friend, | at 4.25, takes 2.73, sung
-line 3 patriot+tommo+gangbig+gangtall+ganground+gangshort+nick+gangfit+gangold+dina+boy+dinb+dinc+dind+dine+dinf+ding+dinh+dini+dinj+dink: And give a hand of thine. | at 6.98, takes 5.02, sung
+song: auld-lang-syne-film | from 19.0833
+line 1 patriot+gangbig+gangfit: And here's a hand, my trusty friend, | at 6.36, takes 5.6, sung
+line 2 dina+dinh+dinc+dind: trusty friend, | at 9.9, takes 2.06, sung
+line 3 patriot+dina+gangold+gangbig+dinc+gangfit+dind+dinh+gangshort+dinf+boy+dinb+dine+gangtall+dini+ding: And give a hand of thine. | at 12.0, takes 4.9167, sung
 
-## shot land (the gang drop into the boat): to 2.0000
-view: joy
+## shot leap (they spring across from their own boat; in on the two of them): to 2.8333
+view: leap
+camera travels: near on patriot from 0 by 1.35 | close on dina from 1.4 by 2.8333
 voice: over
-people: patriot, tommo, gangbig, gangtall, ganground, gangshort, nick, gangfit, gangold, dina, boy, dinb, dinc, dind, dine, dinf, ding, dinh, dini, dinj, dink
-camera: view
-dind: at -0.86 7.55, faces us
-dina: at -0.36 7.55, faces us
-boy: at 0.14 7.45, faces us
-dinc: at 0.64 7.55, faces us
-dinh: at 1.14 7.55, faces us
-dini: at 1.64 7.55, faces us
-dinf: at -0.98 8.05, faces us
-dine: at -0.47 8.05, faces us
-ding: at 0.04 8.05, faces us
-dinj: at 0.55 8.05, faces us
-dink: at 1.06 8.05, faces us
-dinb: at 1.57 8.05, faces us
-gangtall: at -1.36 8.62, up .16, faces us
-nick: at -0.85 8.62, up .16, faces us
-ganground: at -0.34 8.62, up .16, faces us
-gangbig: at 0.18 8.62, up .16, faces us
-gangshort: at 0.68 8.62, up .16, faces us
-gangfit: at 1.16 8.62, up .16, faces us
-gangold: at 1.64 8.62, up .16, faces us
-patriot: at -1.32 7.62, faces right
-tommo: at 2.08 7.62, faces left
+people: patriot, gangbig, gangfit, gangold, dina, dinh, dinc, dind
+dinh: at -0.94 7.60, faces us
+dinc: at -0.44 7.75, faces us
+dina: at 0.53 7.60, faces us
+dind: at 1.08 7.70, faces us
+patriot: at 0.00 7.55, faces us
+gangbig: at -0.74 8.45, faces us
+gangfit: at 1.00 8.50, faces us
+gangold: at -0.62 10.6, faces us
 patriot rides: the dinghy
-tommo rides: the dinghy
 gangbig rides: the dinghy
-gangtall rides: the dinghy
-ganground rides: the dinghy
-gangshort rides: the dinghy
-nick rides: the dinghy
 gangfit rides: the dinghy
-gangold rides: the dinghy
+gangold rides: the rib
 dina rides: the dinghy
-boy rides: the dinghy
-dinb rides: the dinghy
+dinh rides: the dinghy
 dinc rides: the dinghy
 dind rides: the dinghy
-dine rides: the dinghy
-dinf rides: the dinghy
-ding rides: the dinghy
-dinh rides: the dinghy
-dini rides: the dinghy
-dinj rides: the dinghy
-dink rides: the dinghy
-dind sits: 0.28
-dina sits: 0.28
-boy sits: 0.28
-dinc sits: 0.28
 dinh sits: 0.28
-dini sits: 0.28
-dinf sits: 0.46
-dine sits: 0.46
-ding sits: 0.46
-dinj sits: 0.46
-dink sits: 0.46
-dinb sits: 0.46
-dina looks: down | up from 0.42 over .12 | patriot from 0.95 over .15
-dina face: calm | startled big from 0.62 over .12 | concerned big from 1.35 over .2
-boy looks: us | up from 0.45 over .12 | patriot from 0.99 over .15
-boy face: calm | startled big from 0.65 over .12 | pleading big from 1.39 over .2
-dinb looks: down | up from 0.48 over .12 | up left from 1.03 over .15
-dinb face: calm | startled big from 0.68 over .12 | concerned big from 1.43 over .2
-dinc looks: down | up from 0.51 over .12 | tommo from 1.07 over .15
-dinc face: calm | startled big from 0.71 over .12 | pleading big from 1.35 over .2
-dind looks: right | up from 0.42 over .12 | patriot from 1.11 over .15
-dind face: calm | startled big from 0.62 over .12 | concerned big from 1.39 over .2
-dine looks: left | up from 0.45 over .12 | patriot from 0.95 over .15
-dine face: calm | startled big from 0.65 over .12 | pleading big from 1.43 over .2
-dinf looks: us | up from 0.48 over .12 | up from 0.99 over .15
-dinf face: calm | startled big from 0.68 over .12 | concerned big from 1.35 over .2
-ding looks: right | up from 0.51 over .12 | up from 1.03 over .15
-ding face: calm | startled big from 0.71 over .12 | pleading big from 1.39 over .2
-dinh looks: left | up from 0.42 over .12 | tommo from 1.07 over .15
-dinh face: calm | startled big from 0.62 over .12 | concerned big from 1.43 over .2
-dini looks: us | up from 0.45 over .12 | tommo from 1.11 over .15
-dini face: calm | startled big from 0.65 over .12 | pleading big from 1.35 over .2
-dinj looks: left | up from 0.48 over .12 | up right from 0.95 over .15
-dinj face: calm | startled big from 0.68 over .12 | concerned big from 1.39 over .2
-dink looks: down | up from 0.51 over .12 | tommo from 0.99 over .15
-dink face: calm | startled big from 0.71 over .12 | pleading big from 1.43 over .2
-dina hand L: on boy
-dinh arms: lap | shock from 0.80 over .2
-dini arms: lap | R chest from 0.95 over .2
-dind arms: lap | clasped from 0.95 over .25
-dinj arms: lap | shock from 1.10 over .2
-patriot looks: dina
+dinc sits: 0.28
+dina sits: 0.28 | stands from 1.35 over .55
+dind sits: 0.28
+patriot looks: down | dina from 1.1 over .12
 patriot face: furious big
-tommo looks: dinc
-tommo face: furious big
-gangbig looks: us
 gangbig face: furious big
-gangtall looks: us
-gangtall face: furious big
-ganground looks: us
-ganground face: furious big
-gangshort looks: us
-gangshort face: furious big
-nick looks: us
-nick face: furious big
-gangfit looks: us
 gangfit face: furious big
-gangold looks: us
 gangold face: furious big
-gangtall arms: R upheld
-nick arms: L upheld
-ganground arms: hips
-gangbig arms: R upheld L upheld
-gangshort arms: R upheld L upheld
-gangfit arms: folded
-gangold arms: R upheld
-patriot arms: R raise L hold
-tommo arms: L raise R hold
-
-## shot threat (closer: about to attack): to 3.5000
-view: near
-join: later
-voice: over
-people: patriot, tommo, dina, boy, dinc, gangbig, dinh, dind, gangtall, gangfit, dinf, dinb
-camera: view
-patriot: at -0.64 7.56, faces right
-tommo: at 1.36 7.56, faces left
-dina: at -0.07 7.68, faces us
-boy: at 0.37 7.44, faces us
-dinc: at 0.81 7.68, faces us
-gangbig: at 0.37 8.12, faces us
-dinh: at 1.61 8.10, faces us
-dind: at -0.88 8.10, faces us
-gangtall: at -0.50 8.40, faces us
-gangfit: at 1.33 8.36, faces us
-dinf: at -1.10 8.45, faces us
-dinb: at 1.84 8.45, faces us
-patriot rides: the dinghy
-tommo rides: the dinghy
-dina rides: the dinghy
-boy rides: the dinghy
-dinc rides: the dinghy
-gangbig rides: the dinghy
-dinh rides: the dinghy
-dind rides: the dinghy
-gangtall rides: the dinghy
-gangfit rides: the dinghy
-dinf rides: the dinghy
-dinb rides: the dinghy
-patriot sits: stands
-tommo sits: stands
-dina sits: stands
-boy sits: stands
-dinc sits: stands
-gangbig sits: stands
-dinh sits: stands
-dind sits: stands
-gangtall sits: stands
-gangfit sits: stands
-dinf sits: stands
-dinb sits: stands
-dina face: pleading big
-dina looks: patriot
-boy face: startled big
-boy looks: left
-dinc face: concerned big
-dinc looks: tommo
-dinh face: startled big
-dinh looks: tommo
-dind face: pleading big
-dind looks: patriot
-dinf face: concerned big
-dinf looks: patriot
-dinb face: startled
-dinb looks: tommo
-boy looks: patriot | tommo from 2.7 over .15
-dina hand L: on boy
-dinc arms: R upheld L upheld
-dinh arms: shock
-dind arms: clasped
-dinb arms: hang
-boy arms: clasped
-dina arms: R upheld
-patriot face: furious big
-tommo face: furious big
-gangbig face: furious big
-gangtall face: furious big
-gangfit face: furious big
-patriot looks: dina
-tommo looks: dinc
 gangbig looks: down
-gangtall looks: dina
-gangfit looks: dinc
-patriot arms: R raise L hold
-tommo arms: L raise R hold
-gangbig arms: R upheld L upheld
-gangtall arms: R upheld
-gangfit arms: L upheld
-
-## shot hug (on "hand": sudden hugs): to 5.2500
-view: near
-people: patriot, tommo, dina, boy, dinc, gangbig, dinh, dind, gangtall, gangfit, dinf, dinb
-camera: view
-patriot: at -0.31 7.56, faces right
-tommo: at 1.05 7.56, faces left
-dina: at -0.07 7.68, faces us
-boy: at 0.37 7.44, faces us
-dinc: at 0.81 7.68, faces us
-gangbig: at 0.37 8.12, faces us
-dinh: at 1.61 8.10, faces us
-dind: at -0.88 8.10, faces us
-gangtall: at -0.50 8.40, faces us
-gangfit: at 1.33 8.36, faces us
-dinf: at -1.10 8.45, faces us
-dinb: at 1.84 8.45, faces us
-patriot rides: the dinghy
-tommo rides: the dinghy
-dina rides: the dinghy
-boy rides: the dinghy
-dinc rides: the dinghy
-gangbig rides: the dinghy
-dinh rides: the dinghy
-dind rides: the dinghy
-gangtall rides: the dinghy
-gangfit rides: the dinghy
-dinf rides: the dinghy
-dinb rides: the dinghy
-patriot hand R: to 0.41 1.34 .22 from 3.79 by 4.05
-patriot hand L: to 0.46 1.05 .02 from 3.79 by 4.09
-tommo hand L: to -0.41 1.34 .22 from 3.81 by 4.09
-tommo hand R: to -0.46 1.05 .02 from 3.81 by 4.13
-gangbig hand L: on dinc from 3.81 by 4.15
-gangbig hand R: on dina from 3.81 by 4.15
-gangtall hand R: on dind from 3.87 by 4.22
-gangfit hand L: on dinh from 3.85 by 4.19
-patriot face: furious big | joyful big from 3.57 over .2
-tommo face: furious big | joyful big from 3.57 over .2
-gangbig face: furious big | joyful big from 3.57 over .2
-gangtall face: furious big | joyful big from 3.57 over .2
-gangfit face: furious big | joyful big from 3.57 over .2
-patriot looks: right
-tommo looks: left
-gangbig looks: us
-gangtall looks: us
-gangfit looks: us
-dina face: pleading big | startled big from 3.62 over .15 | joyful big from 4.75 over .3
-dina looks: us
-boy face: startled big | startled big from 3.62 over .15 | joyful big from 4.55 over .3
-boy looks: us
-dinc face: concerned big | startled big from 3.62 over .15 | joyful big from 4.85 over .3
-dinc looks: us
-dinh face: startled big | startled big from 3.62 over .15 | joyful big from 4.65 over .3
-dinh looks: us
-dind face: pleading big | startled big from 3.62 over .15 | joyful big from 4.8 over .3
-dind looks: us
-dinf face: concerned big | startled big from 3.62 over .15 | joyful big from 4.7 over .3
-dinf looks: us
-dinb face: startled | startled big from 3.62 over .15 | joyful big from 4.6 over .3
-dinb looks: us
-patriot leans: 0 | 6 from 3.57 by 3.87
-tommo leans: 0 | 6 from 3.57 by 3.92
-dina arms: hang
-dinc arms: hang
-dinh arms: shock | hang from 4.57 over .35
-dind arms: clasped
-boy arms: clasped | hang from 4.37 over .3
-dina hand L: on boy
-
-## shot joy (out over the whole boat; everybody singing and swaying together): to 12.0000
-view: joy
-join: later
-people: patriot, tommo, gangbig, gangtall, ganground, gangshort, nick, gangfit, gangold, dina, boy, dinb, dinc, dind, dine, dinf, ding, dinh, dini, dinj, dink
-camera: view
-dind: at -1.18 7.50, faces us
-patriot: at -0.70 7.66, faces us
-dina: at -0.22 7.50, faces us
-boy: at 0.26 7.40, faces us
-dinc: at 0.74 7.50, faces us
-tommo: at 1.22 7.66, faces us
-dinh: at 1.70 7.50, faces us
-nick: at -1.38 8.18, faces us
-dine: at -0.90 8.02, faces us
-gangshort: at -0.42 8.18, faces us
-dinb: at 0.06 8.02, faces us
-gangold: at 0.54 8.18, faces us
-dini: at 1.02 8.02, faces us
-dink: at 1.50 8.18, faces us
-gangtall: at -1.14 8.68, up .46, faces us
-dinj: at -0.66 8.52, up .46, faces us
-ganground: at -0.18 8.68, up .46, faces us
-dinf: at 0.30 8.52, up .46, faces us
-gangbig: at 0.78 8.68, up .46, faces us
-ding: at 1.26 8.52, up .46, faces us
-gangfit: at 1.74 8.68, up .46, faces us
-patriot rides: the dinghy
-tommo rides: the dinghy
-gangbig rides: the dinghy
-gangtall rides: the dinghy
-ganground rides: the dinghy
-gangshort rides: the dinghy
-nick rides: the dinghy
-gangfit rides: the dinghy
-gangold rides: the dinghy
-dina rides: the dinghy
-boy rides: the dinghy
-dinb rides: the dinghy
-dinc rides: the dinghy
-dind rides: the dinghy
-dine rides: the dinghy
-dinf rides: the dinghy
-ding rides: the dinghy
-dinh rides: the dinghy
-dini rides: the dinghy
-dinj rides: the dinghy
-dink rides: the dinghy
-patriot sits: 0.28
-tommo sits: 0.28
-gangbig sits: stands
-gangtall sits: stands
-ganground sits: stands
-gangshort sits: stands
-nick sits: stands
-gangfit sits: stands
-gangold sits: stands
-dina sits: 0.28
-boy sits: 0.28
-dinb sits: stands
-dinc sits: 0.28
-dind sits: 0.28
-dine sits: stands
-dinf sits: stands
-ding sits: stands
-dinh sits: 0.28
-dini sits: stands
-dinj sits: stands
-dink sits: stands
-patriot arms: lap
-tommo arms: lap
-gangbig arms: hang
-gangtall arms: R raise
-ganground arms: hang
-gangshort arms: hang
-nick arms: hang
-gangfit arms: L raise
-gangold arms: hang
-dina arms: lap
-boy arms: lap
-dinb arms: hang
-dinc arms: lap
-dind arms: lap
-dine arms: hang
-dinf arms: hang
-ding arms: hang
-dinh arms: L chest
-dini arms: hang
-dinj arms: hang
-dink arms: hang
-patriot leans: 0
-tommo leans: 0
-patriot hand R: on dind
-patriot hand L: on dina
-tommo hand R: on dinc
-tommo hand L: on dinh
-nick hand L: on dine
-gangshort hand R: on dine
-gangshort hand L: on dinb
-gangold hand R: on dinb
-gangold hand L: on dini
-dink hand R: on dini
-gangtall hand L: on dinj
-ganground hand R: on dinj
-ganground hand L: on dinf
-gangbig hand R: on dinf
-gangbig hand L: on ding
-gangfit hand R: on ding
-dina hand L: on boy
-dinc hand R: on boy
-patriot looks: us
-patriot face: joyful big
-patriot sways: big from 6.6
-tommo looks: us
-tommo face: joyful big
-tommo sways: big from 6.6
-gangbig looks: us
-gangbig face: joyful big
-gangbig sways: big from 6.6
-gangtall looks: us
-gangtall face: joyful big
-gangtall sways: big from 6.6
-ganground looks: us
-ganground face: joyful big
-ganground sways: big from 6.6
-gangshort looks: us
-gangshort face: joyful big
-gangshort sways: big from 6.6
-nick looks: us
-nick face: joyful big
-nick sways: big from 6.6
-gangfit looks: us
-gangfit face: joyful big
-gangfit sways: big from 6.6
+gangfit looks: down
 gangold looks: us
-gangold face: joyful big
-gangold sways: big from 6.6
+patriot arms: R upheld | R raise from 0.05 over .1 | hang from 0.2 over .18 | R raise L raise from 0.42 over .16 | R upheld L upheld from 1.05 over .15 | R raise L upheld from 1.5 over .15 | R upheld L raise from 1.85 over .15
+patriot hand R: to 0.02 1.24 .25 from 2.15 by 2.4
+patriot hand L: to 0.15 1.43 .28 from 2.15 by 2.4
+gangbig arms: R upheld | R raise from 0.05 over .12 | R upheld from 0.28 over .12 | R raise from 0.5 over .1 | R raise L raise from 0.76 over .2 | R upheld L upheld from 1.45 over .2 | R raise L upheld from 1.75 over .12 | R upheld L raise from 2.0 over .12 | R raise L upheld from 2.25 over .12
+gangfit arms: L upheld | L raise from 0.15 over .12 | L upheld from 0.4 over .12 | R raise L raise from 1.0 over .15 | L raise R upheld from 1.7 over .12 | L upheld R raise from 1.95 over .12 | L raise R upheld from 2.2 over .12
+gangold arms: R raise | R upheld from 0.3 over .15 | R raise from 0.6 over .15 | R upheld from 0.9 over .15 | R raise from 1.2 over .15 | R upheld from 1.6 over .15 | R raise from 2.0 over .15
+dina face: calm | startled big from 0.5 over .12
+dinh face: calm | startled big from 0.55 over .12
+dinc face: calm | startled big from 0.6 over .12
+dind face: calm | startled big from 0.5 over .12 | concerned big from 1.8 over .2
+dina looks: left | up left from 0.42 over .12 | patriot from 1.0 over .12
+dinh looks: down | up right from 0.45 over .12 | patriot from 1.1 over .15
+dinc looks: right | up right from 0.5 over .12 | patriot from 1.1 over .15
+dind looks: us | up left from 0.42 over .12 | patriot from 1.2 over .15
+dina arms: lap | R upheld L upheld from 1.5 over .4
+dinh arms: clasped
+dinc arms: lap | R chest from 1.1 over .2
+dind arms: lap | shock from 1.1 over .2
+
+## shot face (he threatens; the man is frightened; then he falters): to 8.4167
+view: close
+camera travels: closer on dina from 2.8333 by 6.2
+voice: over
+people: patriot, dina
+patriot: at 0.00 7.55, faces right, turned in
+dina: at 0.53 7.60, faces left, turned in
+dina sits: stands
+patriot arms: hang
+patriot hand R: to 0.02 1.24 .25 | to 0.13 1.36 .3 from 3.0 by 3.1 fast | to 0.00 1.24 .25 from 3.15 by 3.32 | to 0.15 1.38 .3 from 3.40 by 3.5 fast | to -0.34 1.50 .15 from 3.72 by 3.95 | to -0.28 1.42 .15 from 4.0 by 4.1 | to -0.36 1.52 .15 from 4.12 by 4.22 fast | to -0.20 1.42 .12 from 4.35 by 4.58 | to 0.17 1.43 .30 from 4.68 by 4.80 fast | to 0.00 1.26 .25 from 5.25 by 5.5 | to 0.14 1.38 .3 from 5.6 by 5.7 fast | to 0.00 1.24 .25 from 5.8 by 6.1 | to -0.33 1.00 .15 from 6.5 by 6.8 | to -0.35 1.42 .2 from 7.05 by 7.2 fast | to -0.35 1.06 .2 from 7.35 by 7.5 | to -0.35 1.44 .2 from 7.62 by 7.76 fast | to -0.40 1.28 .2 from 8.0 by 8.3
+patriot hand L: to 0.15 1.43 .28 | to 0.10 1.22 .28 from 3.72 by 3.95 | to 0.15 1.42 .28 from 4.35 by 4.55 | to 0.06 1.22 .28 from 4.66 by 4.80 fast | to 0.15 1.41 .28 from 5.25 by 5.5 | to 0.30 1.00 .3 from 6.5 by 6.8 | to 0.40 1.38 .32 from 7.05 by 7.2 fast | to 0.38 1.06 .32 from 7.35 by 7.5 | to 0.40 1.40 .32 from 7.62 by 7.76 fast | to 0.42 1.30 .32 from 8.0 by 8.3
+patriot looks: dina | left from 3.72 over .1 | dina from 4.25 over .1 | left from 6.55 over .1 | us from 6.95 over .1 | dina from 7.3 over .1
+patriot face: furious big | startled from 3.7 over .1 | furious big from 4.35 over .15 | startled big from 6.3 over .12 | concerned from 7.0 over .2 | joyful big from 7.95 over .2
+patriot nods: at 3.05
+patriot shuffles: some from 2.9 by 6.0
+dina looks: patriot
+dina face: startled big | pleading big from 3.9 over .3 | startled big from 4.7 over .08 | pleading big from 5.7 over .3 | curious from 6.9 over .4 | startled big from 8.0 over .2
+dina arms: hang
+dina hand R: to -0.11 1.43 .28 | to -0.09 1.55 .28 from 4.72 by 4.84 fast | to -0.11 1.40 .28 from 5.7 by 6.2 | to -0.08 1.18 .28 from 7.2 by 7.9
+dina hand L: to 0.11 1.31 .28 | to 0.08 1.44 .28 from 4.72 by 4.84 fast | to 0.11 1.29 .28 from 5.7 by 6.2 | to 0.10 1.06 .25 from 7.2 by 7.9
+
+## shot hug (on "hand" he throws his arms round him, lifts him off his feet, rocks him): to 11.3333
+view: closer
+camera travels: hugged on dina from 8.4167 by 9.3 | pair on dina from 10.4 by 12.6
+people: patriot, dina
+patriot: at 0.20 7.48, faces right
+dina: at 0.53 7.60, faces us
+patriot arms: hang
+patriot hand R: to 0.49 1.20 .12 from 8.42 by 8.68 fast | to 0.47 1.33 .16 from 9.95 by 10.08 | to 0.49 1.19 .12 from 10.1 by 10.2 fast | to 0.47 1.33 .16 from 10.35 by 10.48 | to 0.49 1.19 .12 from 10.5 by 10.6 fast | rest from 10.95 by 11.3
+patriot hand L: rest
+patriot face: joyful big
+patriot looks: right
+patriot leans: 0 | 7 from 8.42 by 8.65 | -7 from 8.95 by 9.2 | 3 from 9.75 by 10.1 | 0 from 11.0 by 11.3
+dina arms: hang
+dina hand L: to -0.36 1.43 .30 from 9.65 by 9.95 fast | rest from 10.9 by 11.25
+dina hand R: rest
 dina looks: us
+dina face: startled big | joyful big from 9.7 over .4
+dina sways: some from 9.7
+
+## shot joy (side by side, arms round shoulders; out to the whole boat, everybody hugging, waving, singing, swaying): to 16.9167
+view: hugged
+camera travels: pair on dina from 10.4 by 12.6 | whole on dina from 12.7 by 15.0
+people: patriot, dina, gangold, gangbig, dinc, gangfit, dind, dinh, gangshort, dinf, boy, dinb, dine, gangtall, dini, ding
+patriot: at 0.06 7.60, faces us
+patriot rides: the dinghy
+patriot arms: hang | R raise from 12.59 over .14 | R upheld from 13.28 over .14 | R raise from 13.99 over .14 | R upheld from 14.70 over .14 | R raise from 15.41 over .14 | R upheld from 16.11 over .14
+patriot face: joyful big
+patriot looks: us | dina from 11.5 over .12 | left from 12.1 over .12 | us from 12.6 over .12 | dina from 13.6 over .12 | us from 14.2 over .12
+patriot sways: big
+dina: at 0.53 7.50, faces us
+dina rides: the dinghy
+dina arms: L chest | L raise from 13.9 over .3 | L upheld from 14.8 over .3 | L raise from 15.6 over .3
 dina face: joyful big
-dina sways: big from 6.6
-boy looks: us
-boy face: joyful big
-boy sways: big from 6.6
-dinb looks: us
-dinb face: joyful big
-dinb sways: big from 6.6
-dinc looks: us
+dina looks: us | patriot from 12.1 over .2 | us from 13.3 over .2
+dina sways: big
+gangold: at -0.62 10.6, faces us
+gangold rides: the rib
+gangold arms: R upheld L raise | R raise L upheld from 11.88 over .14 | R upheld L raise from 12.59 over .14 | R raise L upheld from 13.28 over .14 | R upheld L raise from 13.99 over .14 | R raise L upheld from 14.70 over .14 | R upheld L raise from 15.41 over .14 | R raise L upheld from 16.11 over .14
+gangold face: joyful big
+gangold looks: us
+gangold sways: big
+gangbig: at -1.52 7.55, faces right
+gangbig rides: the dinghy
+gangbig arms: hang
+gangbig face: joyful big
+gangbig looks: right
+dinc: at -1.17 7.70, faces us
+dinc rides: the dinghy
+dinc sits: stands
+dinc arms: hang
 dinc face: joyful big
-dinc sways: big from 6.6
-dind looks: us
+dinc looks: us
+dinc sways: big
+gangfit: at 1.47 7.55, faces left
+gangfit rides: the dinghy
+gangfit arms: hang
+gangfit face: joyful big
+gangfit looks: left
+dind: at 1.12 7.70, faces us
+dind rides: the dinghy
+dind sits: stands
+dind arms: hang
 dind face: joyful big
-dind sways: big from 6.6
-dine looks: us
-dine face: startled big | joyful big from 5.97 over .3
-dine sways: big from 6.6
-dinf looks: us
-dinf face: joyful big
-dinf sways: big from 6.6
-ding looks: us
-ding face: startled big | joyful big from 6.23 over .3
-ding sways: big from 6.6
-dinh looks: us
+dind looks: us
+dind sways: big
+dinh: at -0.69 8.35, faces us
+dinh rides: the dinghy
+dinh sits: stands
+dinh arms: R raise L raise
 dinh face: joyful big
-dinh sways: big from 6.6
+dinh looks: us
+dinh sways: big
+gangshort: at -3.18 7.75, faces us
+gangshort rides: the dinghy
+gangshort arms: R upheld L upheld | R raise L raise from 11.88 over .14 | R upheld L upheld from 12.59 over .14 | R raise L raise from 13.28 over .14 | R upheld L upheld from 13.99 over .14 | R raise L raise from 14.70 over .14 | R upheld L upheld from 15.41 over .14 | R raise L raise from 16.11 over .14
+gangshort face: joyful big
+gangshort looks: us
+gangshort sways: big
+dinf: at -2.80 7.95, faces us
+dinf rides: the dinghy
+dinf arms: R raise | R upheld from 11.88 over .14 | R raise from 12.59 over .14 | R upheld from 13.28 over .14 | R raise from 13.99 over .14 | R upheld from 14.70 over .14 | R raise from 15.41 over .14 | R upheld from 16.11 over .14
+dinf face: joyful big
+dinf looks: us
+dinf sways: big
+boy: at -2.38 7.55, faces us
+boy rides: the dinghy
+boy sits: 0.28
+boy arms: R raise L raise
+boy face: joyful big
+boy looks: us
+boy sways: big
+dinb: at -2.02 7.85, faces us
+dinb rides: the dinghy
+dinb arms: L raise
+dinb face: joyful big
+dinb looks: us
+dinb sways: big
+dine: at 1.98 7.85, faces us
+dine rides: the dinghy
+dine arms: L raise | L upheld from 11.88 over .14 | L raise from 12.59 over .14 | L upheld from 13.28 over .14 | L raise from 13.99 over .14 | L upheld from 14.70 over .14 | L raise from 15.41 over .14 | L upheld from 16.11 over .14
+dine face: joyful big
+dine looks: us
+dine sways: big
+gangtall: at 2.42 8.05, faces us
+gangtall rides: the dinghy
+gangtall arms: L upheld | L raise from 11.88 over .14 | L upheld from 12.59 over .14 | L raise from 13.28 over .14 | L upheld from 13.99 over .14 | L raise from 14.70 over .14 | L upheld from 15.41 over .14 | L raise from 16.11 over .14
+gangtall face: joyful big
+gangtall looks: us
+gangtall sways: big
+dini: at 2.85 7.65, faces us
+dini rides: the dinghy
+dini sits: 0.28
+dini arms: R raise
+dini face: joyful big
 dini looks: us
-dini face: startled big | joyful big from 6.49 over .3
-dini sways: big from 6.6
-dinj looks: us
-dinj face: startled big | joyful big from 6.02 over .3
-dinj sways: big from 6.6
-dink looks: us
-dink face: startled big | joyful big from 6.15 over .3
-dink sways: big from 6.6
+dini sways: big
+ding: at 3.25 7.95, faces us
+ding rides: the dinghy
+ding arms: R raise L raise
+ding face: joyful big
+ding looks: us
+ding sways: big
+patriot laughs: from 11.45 by 12.0
+dina laughs: from 11.5 by 12.0
+patriot leans: 0
+patriot hand L: on dina
+dina hand R: rest
+dinb hand R: on boy
+gangtall hand R: on dine
+gangbig hand R: to 0.49 1.20 .12
+gangfit hand L: to -0.49 1.20 .12
