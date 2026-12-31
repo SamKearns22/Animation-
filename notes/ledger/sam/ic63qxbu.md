@@ -1,0 +1,17 @@
+# Sam's messages, chat cse_01GznaAUixTyra7wiC63qXbu (handover.py log)
+
+### 2026-12-31T13:35:26
+For our New Year's Auld Lang Syne version please build the following on our modern kits:
+
+The Patriot's Gang and small boat people/small boat (Patriot 2 and 5)
+Trump, Hesgeth and Fiery Ghost Epstein (MidTerminal and First Strike)
+Met Police and Palestine Protestors including sign old lady (Met protest film whose title I can't remember)
+Prince Andrew as Jabba and enslaved Eastern European models
+Nigel Farage and count binface
+Elon musk, Jensen Huang and Musk's AI Cortana girlfriend
+Putin and Kim Jon Un looking out over red square 
+Zelensky and Ukrainian Military senior staff in a command bunker.
+Russel brand and Jesus Christ hanging out in his prison cell (Blessed)
+
+Open multiple chats on extra to get this done as time is absolutely of the essence
+
