@@ -6,6 +6,13 @@ In a people file, one line:   flat: auld_blessed WORD
   robe [R G B] ............. a long plain robe to the ankles with long sleeves, a slit at the neck, a cord at the waist; bare feet in leather sandals (Jesus)
 
   dress(s, words) .......... puts it on a CAST entry (blocks_uniforms.dress_as calls it)
+
+In a plan (facing us, standing side by side, .52 m from middle to middle; WHO on the left of the picture first):
+  brand arms: gunsright | jesus arms: gunsleft ....... FINGER GUNS at whoever is that side of the picture: both hands, one finger out and the thumb up. `firedright` / `firedleft`: the same, kicked up (a shot):
+                                                       `brand arms: gunsright by 53.5 | firedright by 53.9 fast | gunsright by 54.1`
+  brand arms: L through, R hang | jesus arms: R linked, L hang ....... ARM IN ARM: his arm goes behind the other's upper arm, comes out in the crook of that elbow and the hand lies on that forearm. Any two neighbours of these
+                                                       bodies' size; the arms that are free do what the plan says
+  extra(F, t, 'brand', 'jesus') ...... the film module's extra(t) must call it: it lays the hand that comes through over the other's forearm (source/auld_blessed.py shows how)
 """
 import math
 import os
@@ -23,6 +30,10 @@ import blocks_uniforms as UN            # noqa: E402
 from blocks_dd_b import On, _curve, cuff      # noqa: E402
 
 dk = B.dk
+for _t in (B.WEAR, UN.W.DESIGN, FL.GARB):                                    # the top of the robe ends at the cord: lower down its corners stood out beside the skirt
+    if 'tucked_jumper' in _t:
+        _t['robe_top'] = _t['tucked_jumper']
+B.WEAR['robe_top'] = dict(B.WEAR['tucked_jumper'], hem=.07)
 ROBE, CORD, LEATHER = (236, 228, 208), (150, 112, 72), (124, 84, 54)
 
 
@@ -39,7 +50,8 @@ def _sweat(S, G, m):
 
 def _sweat_arm(S, G, sd, path, rr, m):
     far = FL.FAR if G['side'] and sd != G['near'] else 1
-    cuff(S, G, path, rr, m, -.052, -.014, dk(G['s']['top'], .86 * far), .7)
+    cuff(S, G, path, rr, m, -.050, -.0005, dk(G['s']['top'], .86 * far), .7)
+    gun(S, G, sd)
 
 
 def _sweat_collar(S, G):
@@ -88,7 +100,7 @@ def _cord(S, G):
         g = G['face']
         q = [(-g * (b + .004), y0), (g * (f + .004), y0), (g * (f + .004), y1), (-g * (b + .004), y1)]
     else:
-        w = FL._w(G, y0)[0] + .004
+        w = FL._w(G, y0)[0] + .012
         q = [(-w, y0), (0, y0 - .010), (w, y0), (w, y1), (0, y1 - .010), (-w, y1)]
     S.shape(S.poly(FL.body(G, q)), CORD, .8)
     if G['view'] == 'front':
@@ -111,7 +123,7 @@ def _robe_print(S, G, m, A, Bb):
     _cord(S, G)
 
 
-FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, over=lambda S, G: None)
+FL.KIT['blessed_robe'] = dict(paint=_robe, collar=_robe_collar, arm=lambda S, G, sd, path, rr, m: gun(S, G, sd))
 _FOOT = SK.foot
 
 
@@ -149,6 +161,122 @@ def _sandal(S, G, sd, leg, skin):
 SK.foot = _sandal
 
 
+# ------------------------------------------------------------------------------------------------ finger guns, and arm in arm
+import blocks_poses as PO               # noqa: E402
+
+_STATE = PO._st
+APART = .52                               # from the middle of one to the middle of the other, arm in arm (metres)
+LINK = dict(up=.128, over=.040)           # the hand on the other's forearm: how high (metres over the hips), and how far short of his middle
+GUNS = tuple(a + b for a in ('guns', 'fired') for b in ('right', 'left'))
+
+
+def _st(G, sd, name):
+    if name not in (*GUNS, 'linked', 'through') or G['side'] or G['view'] == 'back':
+        return _STATE(G, sd, name) if name not in (*GUNS, 'linked', 'through') else _STATE(G, sd, 'out')
+    s, k = G['s'], G['k']
+    c, ax, up = FL._on(G, .25)
+    Sh, r = G['sh' + sd], B.hand_r(s) * k
+    lu, lf = s['uarm'] * k, s['farm'] * k + .72 * r
+    o = 1. if (Sh - c) @ ax > 0 else -1.                                   # which side of the picture this arm is on
+    at = lambda x, y: FL.body(G, [(x, y)])[0]                              # noqa: E731  x to the right of the picture
+    if name in GUNS:
+        way, kick = (1. if name.endswith('right') else -1.), name.startswith('fired')
+        near = o == way                                                    # the arm on their side, held out from his own; the other comes across his chest, higher
+        d = B.unit(ax * way + up * ((.95 if near else .58) if kick else (.30 if near else .16)))
+        if near:
+            E = Sh + (ax * o * .06 - up) / math.hypot(.06, 1) * lu * .90     # the elbow back by his side: the forearm comes half towards us
+            return E, E + d * lf * .62
+        H = at(way * .075, .335 + (.03 if kick else 0.))
+        E = H - d * lf * .86
+        n = np.linalg.norm(E - Sh)
+        if n > lu:
+            E = Sh + B.unit(E - Sh) * lu
+        return E, H
+    if name == 'linked':                                                    # his elbow out a little, the forearm laid across his own belly
+        E = Sh + (ax * o * .16 - up) / math.hypot(.16, 1) * lu * .97
+        H = at(-o * .030, .128)
+        return E, E + B.unit(H - E) * min(lf, np.linalg.norm(H - E))
+    H = at(o * (APART - LINK['over'] - .045), LINK['up'] + .046)               # through: on to the other's forearm
+    E = Sh + (ax * o * .13 - up) / math.hypot(.13, 1) * lu * .98
+    return E, H
+
+
+PO._st = _st
+PO.STATES = tuple(PO.STATES) + (*GUNS, 'linked', 'through')
+PO.BOTH.update({q: dict(L=q, R=q) for q in GUNS})
+
+
+def gun(S, G, sd):
+    """The hand of a finger gun: our circle, the pointing finger of blocks_poses, and the thumb straight up behind it."""
+    s, k = G['s'], G['k']
+    if G.get('arm', {}).get(sd) not in GUNS or G['side'] or G['view'] == 'back':
+        return
+    H, E = G['hand' + sd], G['el' + sd]
+    d = B.unit(H - E)
+    n = np.array([-d[1], d[0]])
+    n = n if n[1] > 0 else -n
+    R, sk = B.hand_r(s) * k, B.face_of(s).P['col']['skin']
+    p = lambda x, y: H + (d * x + n * y) * R                                # noqa: E731  ahead, up: in hands
+    S.shape(S.tube(np.array([p(-.42, .55), p(-.46, 1.15), p(-.34, 1.78)]), np.array([.34, .31, .27]) * R, end=True), sk)
+    PO.point_hand(S, H, d, R, sk, up=np.array([0, 1.]))
+
+
+def extra(F, t, a, b):
+    """The hand of `a` (on the left of the picture, `L through`) over the forearm of `b` (`R linked`): drawn once more after them both, only inside b's upper arm, so that the arm comes out of the crook of his elbow."""
+    import film_plan
+    st = F.state(t)
+    P = {p['who']: p for p in st['people']}
+    if a not in P or b not in P:
+        return []
+    arms = lambda p: {sd: dict(q) for sd, q in PO.named(p['f'].get('arms')).items()}      # noqa: E731
+    for one, sd, two, td in ((a, 'L', b, 'R'), (b, 'R', a, 'L')):
+        if arms(P[one]).get(sd, {}).get('through', 0) > .5 and arms(P[two]).get(td, {}).get('linked', 0) > .5:
+            break
+    else:
+        return []
+    p, q = P[one], P[two]
+
+    def draw(img):
+        from PIL import Image, ImageDraw
+        cam = film_plan.B.Cam(*st['cam'])
+        G = film_plan.P.laid(q['who'], q['f'], q['view'])
+        k = G['k']
+        lk = (.3 + .7 * G['s']['limb']) * G['s'].get('arms', 1.)
+        Sh, E = G['sh' + td], G['el' + td]
+        d = B.unit(E - Sh)
+        inn = np.array([1. if td == 'R' else -1., 0.])                        # from that arm towards his own middle
+        n = np.array([-d[1], d[0]])
+        n = n if n @ inn > 0 else -n
+        w = .0525 * k * lk + .004 * k
+        far = inn * .60
+        poly = [Sh + n * w - d * .10, E + n * w + d * .02, E + n * w + d * .16, E + far + d * .16, Sh + far - d * .10]
+        dot = lambda v: cam.P(q['X'] + v[0] / q['m'], q['Y'] - v[1] / q['m'])      # noqa: E731
+        over = img.copy()
+        F.draw_one(over, cam, p, shadow=False, only=('arm' + sd,))
+        big = Image.new('L', (img.size[0] * 2, img.size[1] * 2))
+        ImageDraw.Draw(big).polygon([tuple(2 * float(c) for c in dot(v)) for v in poly], fill=255)
+        was = np.asarray(img.convert('RGB')).astype(int)
+        mask = big.resize(img.size, Image.LANCZOS)
+        img.paste(over, (0, 0), mask)
+        # the pen line where his sleeve goes in behind the other's upper arm
+        y, x = np.nonzero((np.abs(np.asarray(over.convert('RGB')).astype(int) - was).sum(-1) > 30))
+        a_, b_ = np.array(dot(poly[1])), np.array(dot(poly[0]))
+        if len(y):
+            e = B.unit(b_ - a_)
+            far_ = (x - a_[0]) * e[1] - (y - a_[1]) * e[0]
+            near_ = np.abs(far_) < 2.5
+            if near_.any():
+                v = ((x - a_[0]) * e[0] + (y - a_[1]) * e[1])[near_]
+                ends = [a_ + e * v.min(), a_ + e * v.max()]
+                w_ = 1.8 * img.size[0] / 1080.
+                x0, y0 = (int(min(q_[j] for q_ in ends)) - 6 for j in (0, 1))
+                x1, y1 = (int(max(q_[j] for q_ in ends)) + 7 for j in (0, 1))
+                tile = Image.new('L', ((x1 - x0) * 4, (y1 - y0) * 4))
+                ImageDraw.Draw(tile).line([tuple((q_ - [x0, y0]) * 4) for q_ in ends], fill=255, width=int(round(4 * w_)))
+                img.paste(tuple(B.INK) + ((255,) if img.mode == 'RGBA' else ()), (x0, y0), tile.resize((x1 - x0, y1 - y0), Image.LANCZOS))
+    return [(min(p['d'], q['d']) - .05, draw, ('arm in arm', round(t * 12)))]
+
+
 def dress(s, words):
     head, *more = [q.strip() for q in words.split(',')]
     kind, *nums = head.split() or ['']
@@ -158,7 +286,7 @@ def dress(s, words):
         s.update(wear='plain_jumper', kit='blessed_prison')
     elif kind == 'robe':
         c = tuple(int(v) for v in nums) or ROBE
-        s.update(wear='tucked_jumper', kit='blessed_robe', top=c, bare=True, shoes='sandal', shoe=LEATHER, skirt=dict(long=.90, flare=.055, col=c, kind='plain', belt=None, tuck=True, print=_robe_print))
+        s.update(wear='robe_top', kit='blessed_robe', top=c, bare=True, shoes='sandal', shoe=LEATHER, skirt=dict(long=.90, flare=.055, col=c, kind='plain', belt=None, tuck=True, print=_robe_print))
     else:
         raise ValueError(f'flat: auld_blessed {words!r}: prison or robe')
     s['uni'] = dict(kind=kind)

@@ -27,5 +27,11 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_blessed')
 
+
+def extra(t):
+    """Arm in arm: Brand's hand comes out of the crook of Jesus's elbow and lies on his forearm."""
+    import blocks_auld_blessed
+    return blocks_auld_blessed.extra(FROM_PLAN, t, 'brand', 'jesus')          # noqa: F821
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
