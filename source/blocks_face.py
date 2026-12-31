@@ -1572,7 +1572,7 @@ class Draw:
             if g.get('glint', .1):
                 T = self.turn(X); vis = self.seen(T, 40)
                 if vis.sum() > 30:
-                    self.poly(X, (255, 255, 255), a=g.get('glint', .1), seen=False, clip=self.mask([SKIN, BEARD, HAIR, EARL, EARR]))
+                    self.poly(X, g.get('lens', (255, 255, 255)), a=g.get('glint', .1), seen=False, clip=self.mask([SKIN, BEARD, HAIR, EARL, EARR]))
             self.stroke(R, g['w'], g['c'], (1, 1), tol=14)
             if g.get('edge'):
                 self.stroke(R, g['edge'], INK, (1, 1), tol=14)
