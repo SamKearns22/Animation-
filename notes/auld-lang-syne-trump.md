@@ -1,8 +1,10 @@
 # Auld Lang Syne: Trump, Hegseth and the ghost in the Oval Office
 
 **Where it stands (31 Dec, round two): Sam's 16:03 note is done; the new small clip, 102 drawings, 8.5 s, is `animations/parts/auld-trump.mp4`.**
-- "I want Trump and Epstein to lovingly look at each other at the same moment.": at 4.6 s, on "cup of kindness", both heads turn and tip in to each other over .45 s, eyes meeting, mouths closed in soft smiles, held to the end. The two stop singing for it; Hegseth sings on, playing with his toys.
-- How: `_fond` in `source/auld_trump.py` moves both faces (LOOK) and their eyes (EYES); the ghost's `loving` is in `references/faces/epstein/trace.py`.
+- "I want Trump and Epstein to lovingly look at each other at the same moment.": at 4.6 s, on "cup of kindness", both heads turn to each other over .45 s, eyes meeting, mouths closed in soft smiles, held to the end. The two stop singing for it; Hegseth sings on, playing with his toys.
+- Sam, 16:48: "Their side turn faces look really horrible and out of proportion." Why: the turn was a head shake (`shake`) pushed to 24, twice its limit of 12, which stretched the near cheek; it was only looked at small and passed as "good". Fixed 17:22: both now turn with the kit's measured three-quarter head over a body facing us (`head_turn` 1 or -1 in the frame, new in `source/blocks_flat.py`), checked beside photos; only 4.6 s to the end redrawn.
+- **Trap: a turn is `head_turn`, never a big `shake`.** Trump does not tip his head: tipped, his jaw shows a bump. A nick of about 5 dots is left there at full size.
+- How: `_fond` in `source/auld_trump.py` (LOOK: which way and how far each tips; EYES: where they look); the ghost's `loving` is in `references/faces/epstein/trace.py`.
 - Full size, 1080 x 1920, no words on it: `animations/parts/auld-trump-full.mp4` (clipping check clean). Its Trump has bluer, wider eyes in the look than the small clip; the rest is the same.
 - The older lines below that speak of 7.8333 s, 5.85 s and "my dear" are the first round.
 

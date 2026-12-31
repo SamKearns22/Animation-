@@ -30,19 +30,24 @@ import blocks_epstein as _E          # noqa: E402
 extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both men: `epstein hand L: on B` goes behind B to the far shoulder
 
 _was, FOND, FOR = FROM_PLAN.frame, 4.6, .45      # noqa: F821
-LOOK = dict(trump=(24., 9.), epstein=(-24., -9.))      # each one's extra turn (+ is to the right of the picture) and tip, towards the other
+LOOK = dict(trump=(1., 0.), epstein=(-1., -6.))         # which way each turns (+ is to the right of the picture) and tips. Trump does not tip: tipped, his turned head shows a bigger bump at the jaw
+# Sam, 31 Dec, 16:48: "Their side turn faces look really horrible and out of proportion." The turn had been a head shake pushed to 24, twice its limit, which stretched the near cheek: a turn is `head_turn`, never a big `shake`.
 EYES = dict(trump=(.56, -.08), epstein=(-.58, .22))       # the eyes meet; further than this Trump's narrow eyes lose their blue in the corners
 
 
 def _fond(s, w, mk, t, plain_=False):
-    """The one loving look (Sam, 31 Dec, 16:03: "Trump and Epstein to lovingly look at each other at the same moment"): both faces come round to each other together and tip in, and stay.
+    """The one loving look (Sam, 31 Dec, 16:03: "Trump and Epstein to lovingly look at each other at the same moment"): both faces come round to each other together and stay.
     The plan's own `turns` hardly shows on a head drawn from the front, and it has no word for a tip."""
     f, *q = _was(s, w, mk, t, plain_)
     if w in LOOK and not plain_ and t > FOND:
         u = min(1., (t - FOND) / FOR)
         u = u * u * (3 - 2 * u)
         turn, tip = LOOK[w]
-        f = dict(f, shake=float(f.get('shake') or 0.) + turn * u, tilt=float(f.get('tilt') or 0.) + tip * u)
+        f = dict(f, tilt=float(f.get('tilt') or 0.) + tip * u)
+        if u < .5:                                              # into the turn: the front head slides a little (never past 9: a head shake's own limit is 12)
+            f['shake'] = 18. * turn * u
+        else:                                                   # then the kit's measured three-quarter head, easing round to its full turn
+            f.update(head_turn=turn, shake=-10. * turn * (1 - u))
         x, y = f['ex']['look']
         f['ex'] = dict(f['ex'], look=(x + (EYES[w][0] - x) * u, y + (EYES[w][1] - y) * u))
     return (f, *q)

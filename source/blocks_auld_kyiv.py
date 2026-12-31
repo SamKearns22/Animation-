@@ -425,12 +425,13 @@ def _alone(im, cam, p, G, arms):
         new = Image.new('RGBA', im.size, (0, 0, 0, 0))
         P.draw(new, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], shadow=False)
         return np.array(new)
-    whole, arm = drawn(), FL._arm
+    whole, arm, edge = drawn(), FL._arm, FL._far_edge
     FL._arm = lambda S, G, sd, *a, **k: None if sd in arms else arm(S, G, sd, *a, **k)
+    FL._far_edge = lambda S, G, sd, was: None if sd in arms else edge(S, G, sd, was)      # (turned in, the kit asks where an arm that is not there ends)
     try:
         body = drawn()
     finally:
-        FL._arm = arm
+        FL._arm, FL._far_edge = arm, edge
     zone = np.zeros(whole.shape[:2], np.uint8)
     for sd in arms:
         cv2.polylines(zone, [np.array([np.round(cam.P(p['X'] + G[j + sd][0] / p['m'], p['Y'] - G[j + sd][1] / p['m'])) for j in ('sh', 'el', 'hand')], np.int32)], False, 255, int(.30 * cam.S(1.) / p['m']))
@@ -495,19 +496,81 @@ def _bags(who, F):
         e['crease'] = list(e.get('crease', []))[:1] + [dict(p=[(m - w * .66, y + 7), (m, y + 13), (m + w * .66, y + 7)], w=1.8, a=.9)]
 
 
+TURN = dict(zelensky=(1, 1.30, 1.80), colonel=(-1, 1.40, 1.90), general=(1, 1.50, 2.00))      # which way each comes round to the others, from when, by when
+STEP = dict(zelensky=(0., 5.15), general=(-.47, 5.25), colonel=(.45, 5.25), brigadier=(1.06, 5.65), major=(-1.08, 5.65))     # where each stands once the camera is in, on the place's plan (from 1.15 by 2.35, as it travels)
+LET_GO = 1.76                                                        # until then Zelensky's arms are behind the two beside him
+
+
+def _ease(t, a, b):
+    u = min(1., max(0., (t - a) / (b - a)))
+    return u * u * (3 - 2 * u)
+
+
+def _by_degrees(P):
+    """A person part of the way round (f['turned'] = .4): the kit's turned-in drawing is made for 27 degrees; its angle is ONE number in the body and one in the head, so it is drawn at that share of it."""
+    import math
+    import blocks_face as BF
+
+    def at(f, go):
+        u = abs(float(f.get('turned') or 0.))
+        if not 0 < u < 1:
+            return go()
+        was = FL.INWARD, FL.SHOULDERS, FL.HIPS, BF.TURNED
+        c = math.cos(math.radians(27. * u))
+        FL.INWARD, FL.SHOULDERS, FL.HIPS, BF.TURNED = 27. * u, (c, c), c, 27. * u
+        try:
+            return go()
+        finally:
+            FL.INWARD, FL.SHOULDERS, FL.HIPS, BF.TURNED = was
+    draw, laid = P.draw, P.laid
+
+    def draw_(img, cam, who, f, *a, **k):
+        head = getattr(B.face_of(who if isinstance(who, dict) else P.CAST[who]), '__dict__', {}) if hasattr(P, 'CAST') else {}
+        for q in (head, getattr(head.get('F'), '__dict__', {})):      # (the head keeps how far its dome comes forward, at the angle it was first asked for)
+            q.pop('_dome', None)
+        arm, edge = FL._arm, FL._far_edge
+        if f.get('armless') and not _by_degrees.whole:
+            FL._arm = FL._far_edge = lambda *b, **c: None
+        try:
+            return at(f, lambda: draw(img, cam, who, f, *a, **k))
+        finally:
+            FL._arm, FL._far_edge = arm, edge
+    P.draw, P.laid = draw_, lambda who, f, *a, **k: at(f, lambda: laid(who, f, *a, **k))
+
+
+_by_degrees.whole = False
+
+
 def weary(F):
     """War-weary, smiling, still fighting: lids a little down over steady eyes, a line under them, brows nearly level, heads up, small quiet mouths; the general's three slaps, and Zelensky knocked forward by each."""
     P = __import__('blocks_people')
-    spot, frame = F.spot, F.frame
+    spot, frame, mark, turned_in = F.spot, F.frame, F.mark, F.turned_in
+    _by_degrees(P)
+
+    def mark_(w, t):
+        m = mark(w, t)
+        u = _ease(t, 1.15, 2.35)
+        return m and dict(m, x=m['x'] + (STEP[w][0] - m['x']) * u, d=m['d'] + (STEP[w][1] - m['d']) * u)
+
+    def turned_(w, mk, v, t):
+        if w not in TURN:
+            return turned_in(w, mk, v, t)
+        sg, a, b = TURN[w]
+        u = round(_ease(t, a, b), 3)
+        return sg * u if u > .04 else 0
     droop = dict(zelensky=(.64, 1., 0.), general=(.64, 1., 1.), colonel=(.62, 1., 0.), brigadier=(.64, 2., -1.), major=(.60, 2., 2.))      # lids, the chin's sink and the head's tip, degrees
     for w in droop:
         _bags(w, F)
 
     def spot_(s, w, mk, sd, to, t, view):
         if w == 'general' and sd == 'L' and to[0] == 'to':
-            return _hand_at(t) if s['view'] == 'bunker_near' else np.array([.42, 1.24, -.16])
+            u = _ease(t, 1.35, 2.0)
+            return _hand_at(t) * u + np.array([.585, 1.325, -.16]) * (1 - u)
         if w == 'colonel' and sd == 'R' and to[0] == 'to':                                             # her arm goes behind his back: the whole sleeve is seen as far as his outline
-            return np.array([-.42, 1.24, -.16])
+            u = _ease(t, 1.35, 1.9)
+            return np.array([-.42, 1.24, -.16]) * u + np.array([-.575, 1.325, -.16]) * (1 - u)
+        if to[0] == 'to':                                                                              # behind a neighbour: Zelensky's as far as their far shoulders, the major's and the brigadier's as far as their backs
+            return np.array([*to[1:3], -.20])
         return spot(s, w, mk, sd, to, t, view)
 
     def frame_(s, w, mk, t, plain_=False):
@@ -515,7 +578,7 @@ def weary(F):
         lids, sink, tip = droop[w]
         f = dict(f, R=np.array(f['R']), shrug={sd: -.010 for sd in 'LR'}, ex=dict(f['ex']))
         ex = f['ex']
-        if w in ('zelensky', 'colonel') and s['view'] == 'bunker_near':                                 # the shared smile: their heads tip in towards each other
+        if w in ('zelensky', 'colonel'):                                 # the shared smile: their heads tip in towards each other
             u = float(np.interp(t, [1.5, 1.9], [0, 1]))
             tip += (5. if w == 'zelensky' else -5.) * u
             if w == 'zelensky' and t > SLAPS[0]:                                                       # and each slap shakes a little more of a laugh out of him
@@ -531,7 +594,9 @@ def weary(F):
         ex['jaw'] = ex.get('jaw', 0.) * .62
         f['R'][B.B['head']] = B.Rx(sink) @ f['R'][B.B['head']]
         f['tilt'] = float(f.get('tilt') or 0.) + tip
-        if w == 'zelensky' and s['view'] == 'bunker_near':
+        if w == 'zelensky' and t < LET_GO:
+            f['armless'] = 1
+        if w == 'zelensky' and t > 2.5:
             j = _jolt(t)
             if j > .01:
                 P.shift_weight(f, w, .055 * j)
@@ -539,4 +604,37 @@ def weary(F):
                 if j > .8:
                     ex['lids'] = .12
         return (f, *q)
-    F.spot, F.frame = spot_, frame_
+    F.spot, F.frame, F.mark, F.turned_in = spot_, frame_, mark_, turned_
+
+    def extra(t):
+        """Zelensky's own arms while they are round the two beside him: behind both of them, in front of the two at the back; and the four hands that lie on a far shoulder (his two, the general's, the colonel's), on top of everybody."""
+        if t >= LET_GO:
+            return []
+        st = F.state(t)
+        p = {q['who']: q for q in st['people']}
+        z = p['zelensky']
+        cam, G = B_cam(st), P.laid('zelensky', z['f'], z['view'])
+        at = {sd: (z['X'] + G['hand' + sd][0] / z['m'], z['Y'] - G['hand' + sd][1] / z['m']) for sd in 'LR'}
+
+        def arms(im):
+            _by_degrees.whole = True
+            try:
+                whole, _, own, _ = _alone(im, cam, z, G, ['L', 'R'])
+            finally:
+                _by_degrees.whole = False
+            page = np.array(im.convert('RGB'))
+            _lay(page, whole, own)
+            im.paste(Image.fromarray(page).convert(im.mode))
+
+        def hands(im):
+            for w, sds in (('zelensky', 'LR'), ('general', 'L'), ('colonel', 'R')):
+                q = p[w]
+                H = P.laid(w, q['f'], q['view'])
+                for sd in sds:
+                    _hand(im, cam, q['X'] + H['hand' + sd][0] / q['m'], q['Y'] - H['hand' + sd][1] / q['m'], B.hand_r(F.cast[w]) * H['k'] / q['m'], tuple(B.face_of(F.cast[w]).P['col']['skin']), q['m'])
+        back = (max(p['general']['d'], p['colonel']['d']) + min(p['major']['d'], p['brigadier']['d'])) / 2
+        out = [(back, arms, [round(float(v), 2) for q in at.values() for v in q])]
+        if t < 1.36:
+            out.append((min(q['d'] for q in p.values()) - .2, hands, [round(float(v), 2) for q in at.values() for v in q]))
+        return out
+    return extra

@@ -27,7 +27,7 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'auld_kyiv')
 import blocks_auld_kyiv as _K        # noqa: E402
-_K.weary(FROM_PLAN)                  # noqa: F821  round two: worn-out faces, slumped shoulders, the general's slaps on Zelensky's back
+extra = _K.weary(FROM_PLAN)                  # noqa: F821  round two: worn-out faces, slumped shoulders, the general's slaps on Zelensky's back
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
